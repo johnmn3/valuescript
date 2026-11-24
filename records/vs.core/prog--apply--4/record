@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--apply--4
 source src/vs/core.vs
 span sha256:c773eb72d89c05c94cbebadbd0822257eeac29c851b662013e3b4e0a517f2737 99
-order 332
 module fn fn.wasm sha256:f70e74d42e93e6b0ca587e20d00e10df84848d388e5576cd60ac36f0fed4b116 421 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-accpush"
 leaf fn 2 "vs.core/prog-h-hof-applyv"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

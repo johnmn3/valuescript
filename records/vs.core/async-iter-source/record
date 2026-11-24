@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/async-iter-source
 source src/vs/core.vs
 span sha256:15ae78c93b618a3a80cfe8645906099c7095ec2a0d0be0e6f20b03bffe5e6016 321
-order 42
 module fn fn.wasm sha256:2e0f5aa71c2034320444c2f9b0ab74ce3bd6576dd85ac723d4a6df695d03440f 839 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
@@ -15,4 +14,4 @@ leaf fn 7 "vs.core/prog--seq"
 leaf fn 8 "vs.core/prog-h-aiter-seq"
 inline vs.core/prog-h-async-iterable?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

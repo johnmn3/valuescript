@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/rd-row-on?
 source src/vs/analyzer.vs
 span sha256:4e5e9803ae8e6b2b245b48681af5eca46eae28b8cdd5b7b1323ab7661bd532f4 188
-order 525
 module fn fn.wasm sha256:298e3f2c97070313b4df48e3c35e5863cbeae7f72f5ba45ec146af5c2d48b592 779 kind=1
 leaf fn 0 "vs.analyzer/rd-row-mode"
 leaf fn 1 "lookup-value"
@@ -13,4 +12,4 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "0"
 leaf fn 7 "reset!"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--update-keys--2
 source src/vs/core.vs
 span sha256:9a62e0f7255037ea9fcf20baf5f83f7e5d36ca4a88508e07f0bba432e600b7bf 134
-order 970
 module fn fn.wasm sha256:f76912c52759cab39ddef365e7d04e12effd4ba173c7ebbbb0161e36389f1b3b 640 kind=1
 module clo-79edd35d7ae8d8e3 clo-79edd35d7ae8d8e3.wasm sha256:4866042ca2c1283019c530cda0a4d7f7245d3d5484f1240e94ddc646226161c8 380 kind=1 cid=clo-79edd35d7ae8d8e3 capc=1 argc=3
 leaf fn 0 "clo-79edd35d7ae8d8e3"
@@ -15,4 +14,4 @@ leaf clo-79edd35d7ae8d8e3 0 "vs.core/rt-call1"
 leaf clo-79edd35d7ae8d8e3 1 "vs.core/rt-passoc"
 inline vs.core/prog-h-keep-meta
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

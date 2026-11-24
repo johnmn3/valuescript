@@ -2,12 +2,11 @@ vs-record 1
 name vs.core/prog-h-ds-pmap
 source src/vs/core.vs
 span sha256:562286cc49bb7f4e362a154d286999840c746d4bbcc7967c524506b2bc38f4f4 1795
-order 1112
-module fn fn.wasm sha256:73822db6333d65613e94e1d13cbf839a7afe3b6581662fa07313566afc4d20ed 2714 kind=1
+module fn fn.wasm sha256:55086d9686feb34f58a6bfdbe2291ab68fb1500c8dfc8f12700e130630725c14 2715 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "map__"
 leaf fn 2 "vs.core/rt-str1"
-leaf fn 3 "vs.core/rt-gensym-next"
+leaf fn 3 "vs.core/prog-h-gensym-label"
 leaf fn 4 "vs.core/rt-scat"
 leaf fn 5 "vs.core/rt-mksym2"
 leaf fn 6 "\x02:or"
@@ -49,4 +48,4 @@ inline vs.core/prog--list--3
 inline vs.core/prog--list--4
 inline vs.core/prog-h-ds-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

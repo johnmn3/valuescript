@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-hof?
 source src/vs/analyzer.vs
 span sha256:2708a9e17d6825ae92a3566e90e97fe37e8579c09b8808e161f9661b10febf3d 879
-order 252
 module fn fn.wasm sha256:33a1518c78ca2333833b5a50c65580cd79756f2bb38c29e0e9c3d84fdc22e80a 5480 kind=1
 leaf fn 0 "map"
 leaf fn 1 "values-equal"
@@ -53,4 +52,4 @@ leaf fn 45 "trampoline"
 leaf fn 46 "swap!"
 leaf fn 47 "vswap!"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

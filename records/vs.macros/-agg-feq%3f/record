@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-feq?
 source src/vs/macros.vs
 span sha256:dd4622d2aeffc747215d82ee9983f4c520f49daae48e9630d786200ab0a4370e 650
-order 426
 module fn fn.wasm sha256:89dd468af3cd584a8262ddf752c17552a8bb0ce0ed1dc4001b4e69966aebe46e 2668 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.macros/-fnth"
 leaf fn 6 "vs.macros/-agg-feq?"
 inline vs.macros/-val-eq
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

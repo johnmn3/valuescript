@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-cache-has?
 source src/vs/macros.vs
 span sha256:5446ab4975abeeed6f25892bc39eccdefe1fb18e66de41a1653dfe932ecca009 61
-order 563
 module fn fn.wasm sha256:b8c1a5710475ef3254712641fd65da7d188e0235f47d056b8e138d0b696dd17f 1046 kind=1
 leaf fn 0 "aget"
 leaf fn 1 "vs.macros/-defined?"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.macros/-strict-eq"
 leaf fn 3 ""
 inline vs.macros/-truthy?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

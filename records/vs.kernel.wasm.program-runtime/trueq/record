@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/trueq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fd5cceb0378612d0b78c1f03529db0ebeb6ed307a5037fc008c414688132f0a8 197
-module kbody k1.body sha256:4686dc3738a03ac84212784b4baffb4bb8c4fac8bdee0dcaa4de9dcc60622962 46 mode=k1
+module kbody k1.body sha256:ee51356012e64bb9f215211150c91def230686f2ab7639c097942bfc605f60d6 46 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

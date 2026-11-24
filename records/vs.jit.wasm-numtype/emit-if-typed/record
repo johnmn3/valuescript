@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-numtype/emit-if-typed
 source src/vs/jit/wasm_numtype.vs
 span sha256:439cece982286bb67b2b4eac875212ad4272f6334a5394a3a3dba4af9ffbd3f6 777
-order 47
 module fn fn.wasm sha256:c15fcce47a3169a8867e1f39c10b7afc5bcd628cc420130fa0f5f9fb9686759b 2349 kind=1
 leaf fn 0 "vs.jit.wasm-numtype/infer-if"
 leaf fn 1 "\x02:mixed"
@@ -32,4 +31,4 @@ inline vs.jit.wasm-numtype/if-test
 inline vs.jit.wasm-numtype/if-then
 inline vs.jit.wasm-numtype/machine-type
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

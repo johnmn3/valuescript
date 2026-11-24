@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-note-form!
 source src/vs/analyzer.vs
 span sha256:bfa86d8688a88dd31a060069e868b52d4baa7e5a06acda1aa5e3b9fee73b9299 1905
-order 626
-module fn fn.wasm sha256:aa409371c19c98038ab27fbaac7427825953aa4b7713c0b3bfa9195b6213b154 4571 kind=1
+module fn fn.wasm sha256:646d47ddbde1eeeeb3ca569d825f1ba44406f643e449cffd617e90e1639fc750 4771 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,33 +12,37 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "0"
 leaf fn 7 "why"
 leaf fn 8 "reset!"
-leaf fn 9 "vs.analyzer-scope/nsc-name"
-leaf fn 10 "form-count"
-leaf fn 11 "js-nth"
-leaf fn 12 "ns"
-leaf fn 13 "in-ns"
-leaf fn 14 "vs.analyzer/f6-fwd-discharge!"
-leaf fn 15 "vs.analyzer/f6-fwd-unit"
-leaf fn 16 "vs.analyzer/f1-top-name"
-leaf fn 17 "vs.analyzer/reader-accum-new"
-leaf fn 18 "vs.analyzer/make-vector"
-leaf fn 19 "vs.analyzer/f6-fwd-walk"
-leaf fn 20 "/"
-leaf fn 21 "str"
-leaf fn 22 "def"
-leaf fn 23 "defn"
-leaf fn 24 "vs.analyzer/f6-fwd-bump!"
-leaf fn 25 "greater-or-equal"
-leaf fn 26 "vs.analyzer/f6-fwd-forms"
-leaf fn 27 "vs.analyzer/reader-accum-push"
-leaf fn 28 "vs.analyzer/accumulator-2"
-leaf fn 29 "vs.analyzer/make-list"
-leaf fn 30 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 31 "vs.analyzer/f1-meta-rebind?"
-leaf fn 32 "rebind"
-leaf fn 33 "vs.analyzer/f1-form-locals"
+leaf fn 9 "vs.analyzer-scope/ns-context-abs"
+leaf fn 10 "nsc: not an NsContext (no NSCTX)"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "form-count"
+leaf fn 14 "js-nth"
+leaf fn 15 "ns"
+leaf fn 16 "in-ns"
+leaf fn 17 "vs.analyzer/f6-fwd-discharge!"
+leaf fn 18 "vs.analyzer/f6-fwd-unit"
+leaf fn 19 "vs.analyzer/f1-top-name"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/make-vector"
+leaf fn 22 "vs.analyzer/f6-fwd-walk"
+leaf fn 23 "/"
+leaf fn 24 "str"
+leaf fn 25 "def"
+leaf fn 26 "defn"
+leaf fn 27 "vs.analyzer/f6-fwd-bump!"
+leaf fn 28 "greater-or-equal"
+leaf fn 29 "vs.analyzer/f6-fwd-forms"
+leaf fn 30 "vs.analyzer/reader-accum-push"
+leaf fn 31 "vs.analyzer/accumulator-2"
+leaf fn 32 "vs.analyzer/make-list"
+leaf fn 33 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 34 "vs.analyzer/f1-meta-rebind?"
+leaf fn 35 "rebind"
+leaf fn 36 "vs.analyzer/f1-form-locals"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f6-fwd-forms-put!
 inline vs.analyzer/f6-fwd-on?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

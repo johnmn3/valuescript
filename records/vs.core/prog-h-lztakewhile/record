@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lztakewhile
 source src/vs/core.vs
 span sha256:20a5d4bdd2921d9e90c518476e34781685ae7235d5e72af2e8b5cc09673b74f9 301
-order 193
 module fn fn.wasm sha256:c4023c39a7b8fe97fe98c520fdaea8e3b5e3a10be6dc32e11add832724e04bcc 415 kind=1
 module clo-3ce6f1b0ed166562 clo-3ce6f1b0ed166562.wasm sha256:9bbda2c14aab98dd7354e93d2d3e7a1ac04fa52291a031aa1dda733708c776dc 990 kind=1 cid=clo-3ce6f1b0ed166562 capc=2 argc=0
 leaf fn 0 "clo-3ce6f1b0ed166562"
@@ -18,4 +17,4 @@ leaf clo-3ce6f1b0ed166562 7 "vs.core/prog-h-lztakewhile"
 leaf clo-3ce6f1b0ed166562 8 "vs.core/frame-create"
 inline vs.core/lazy-cell
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,11 +2,10 @@ vs-record 1
 name vs.macros/f6-capture-sym
 source src/vs/macros.vs
 span sha256:469452383720e7102371ec38ee09ac7acacf2d1ed2b61de7c65c5e982254d55b 171
-order 360
 module fn fn.wasm sha256:70bcf26484006a9d96372a3c1603cf1697d4f4038020af7789c3715bf09f7bb3 626 kind=1
 leaf fn 0 "__f6cap"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
 inline vs.macros/-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

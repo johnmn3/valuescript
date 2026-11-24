@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # eve-mint <list> <out-root> [<work>] — EVE-IN-LANDING-PLAN E3: the records of eve's closure, minted through THE SESSION
-# as the CLI runs it (vs-embed `--exec-load abi`, the macro image, `session lazy macros`), ONE FILE PER REQUEST in the
+# as the CLI runs it (vs-embed `--exec-load abi`, the macro image, `session lazy macros library` — `library`: every form's
+# records in the loader's flavor, since `inst` runs them by the ABI loader), ONE FILE PER REQUEST in the
 # list's order, so each file's macros are loaded when the next file expands them. `lazy` (THE DEFERRED EMIT, the CLI's
 # posture: a macro load installs the pending definitions its expansion reaches — MEASURED, the session without it failed
 # eve.flat.chunk's four defmaphandle expansions on vs.interop/java-str), then ONE `emit` before the dump frames every
@@ -58,10 +59,22 @@ id=$((id+1)); req emit "$id" ""
 id=$((id+1)); req dump "$id" ""; DUMP=$id
 echo "eve-mint: $i sources, $id requests · image $IMG · work $W · start $(TZ=America/New_York date +%T) ET" >&2
 t0=$(date +%s)
-"$VS/term/hosts/c/vs-embed" --exec-load abi "${CWA[@]}" --dir "$SES::/" "$IMG" session lazy macros "e000.vs" \
+"$VS/term/hosts/c/vs-embed" --exec-load abi "${CWA[@]}" --dir "$SES::/" "$IMG" session lazy macros library "e000.vs" \
   < "$W/reqs" > "$W/rows" 2> "$W/err"; rc=$?
 echo "eve-mint: session rc $rc · $(( $(date +%s)-t0 )) s · V $(grep -cE '^V ' "$W/rows") · E $(grep -cE '^E ' "$W/rows")" >&2
 if grep -qE '^E ' "$W/rows"; then grep -E '^E ' "$W/rows" | head -20 >&2; echo "eve-mint: REFUSED (E rows)" >&2; exit 1; fi
 grep -qE "^D $DUMP " "$W/rows" && [ -s "$SES/p.rec" ] || { echo "eve-mint: the dump did not answer (no D $DUMP / p.rec)" >&2; exit 1; }
+# THE FAMILY IS REPLACED, NOT OVERLAID (as eve-mint-par): every record of a list source leaves <out-root> before the write
+# (write --forms deletes nothing: 46 orphan closures and a stale link-flavored copy survived a whole-family re-mint, 2026-11-23)
+python3 - "$OUT" "$LIST" "$VS" <<'PY2' || exit 1
+import importlib.util, os, shutil, sys
+out, lst, vs = sys.argv[1:]
+s = importlib.util.spec_from_file_location('records', os.path.join(vs, 'toolchain', 'records.py'))
+R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
+srcs = {l.strip() for l in open(lst) if l.strip()}; gone = 0
+for _ns, _n, d in list(R.all_defs(out)):
+    if R.read_record(d).get('source') in srcs: shutil.rmtree(d); gone += 1
+print(f'eve-mint: {gone} records of the list\'s sources removed from {out} before the write', file=sys.stderr)
+PY2
 python3 "$VS/toolchain/records.py" write "$SES" "$W/rows" "$OUT" "${map[@]}" --forms "--minter=$MINTER" && \
 python3 "$VS/toolchain/records.py" stamps "$OUT" && python3 "$VS/toolchain/records.py" check "$OUT"

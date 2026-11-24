@@ -2,27 +2,29 @@ vs-record 1
 name vs.wasm.backend/d-emit-typekey-pred-sf
 source src/vs/wasm/backend.vs
 span sha256:5c34e976bd329549a601fc1c2b6a123f8f96e329875d85babb48ff06be036fe8 533
-order 204
-module fn fn.wasm sha256:b272d0a4951bca4de537e78777ad1281c198b1f716a06ed095e7fbb5ad6a9bb3 946 kind=1
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "\x01wasm\x00if"
-leaf fn 2 "\x02:-"
-leaf fn 3 "\x02:i32"
-leaf fn 4 "vs.compiler-utils/dsl-list1"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.compiler-utils/form-nth"
-leaf fn 8 "vs.jit-wasm/boxbool-fi"
-leaf fn 9 "vs.wasm.backend/tk-disj"
-leaf fn 10 "vs.jit-wasm/wu-fi-d1"
-leaf fn 11 "vs.compiler-utils/form-conj"
-leaf fn 12 "vs.compiler-utils/dsl-list6"
-leaf fn 13 "vs.wasm.backend/host-type"
-leaf fn 14 "lookup-value"
-leaf fn 15 "vs.compiler-utils/pair"
+module fn fn.wasm sha256:73ca58075ab26bdd7b23fc9b8ce28e9c2a6315b10149490acda30fdc8d6d1723 989 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "\x01wasm\x00if"
+leaf fn 4 "\x02:-"
+leaf fn 5 "\x02:i32"
+leaf fn 6 "vs.compiler-utils/dsl-list1"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "vs.compiler-utils/form-nth"
+leaf fn 10 "vs.jit-wasm/boxbool-fi"
+leaf fn 11 "vs.wasm.backend/tk-disj"
+leaf fn 12 "vs.jit-wasm/wu-fi-d1"
+leaf fn 13 "vs.compiler-utils/form-conj"
+leaf fn 14 "vs.compiler-utils/dsl-list6"
+leaf fn 15 "vs.wasm.backend/host-type"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/pred-box-fi
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

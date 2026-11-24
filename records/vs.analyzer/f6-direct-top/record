@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-direct-top
 source src/vs/analyzer.vs
 span sha256:bd2d57ec2b0cc5259a5541bbdea7c9543df5bf68791d4787e6d26b20b75b50e5 877
-order 605
-module fn fn.wasm sha256:9b01ab6c7a3b70239b647d7319597864ee4415532cef56c257c8b82d52bd31b3 1649 kind=1
+module fn fn.wasm sha256:21282959db91cecebf71e82cc71796138feb64bd89ee1e972b2dfccc2a7ab3a3 1849 kind=1
 leaf fn 0 "vs.macros/f6-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -18,11 +17,15 @@ leaf fn 10 "vs.analyzer/accumulator-2"
 leaf fn 11 "atom"
 leaf fn 12 "vs.analyzer/agg-defs"
 leaf fn 13 "vs.analyzer/f6-walk-ns"
-leaf fn 14 "vs.analyzer-scope/nsc-name"
-leaf fn 15 "/"
-leaf fn 16 "str"
-leaf fn 17 "vs.analyzer/accumulator-6"
-leaf fn 18 "vs.analyzer/f6-direct-walk"
+leaf fn 14 "vs.analyzer-scope/ns-context-abs"
+leaf fn 15 "nsc: not an NsContext (no NSCTX)"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "/"
+leaf fn 19 "str"
+leaf fn 20 "vs.analyzer/accumulator-6"
+leaf fn 21 "vs.analyzer/f6-direct-walk"
+inline vs.analyzer-scope/nsc-name
 inline vs.macros/f6-on?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

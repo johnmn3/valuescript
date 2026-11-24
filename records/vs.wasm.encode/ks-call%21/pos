@@ -9,8 +9,8 @@ vs-pos 1 relative
 591 2 5 20 5 66 vs.wasm.encode/refuse!
 593 2 -7 20 -7 64 vs.wasm.encode/refuse!
 703 2 5 20 5 66 vs.wasm.encode/refuse!
-705 2 -24 27 -24 47 vs.wasm.encode/b!
-811 2 -6 14 -6 31
+705 2 -3 7 -3 19 vs.wasm.encode/b!
+811 2 -15 22 -15 44
 818 2 5 20 5 66 vs.wasm.encode/refuse!
 859 2 4 3 6 47
 862 2 6 5 6 17 vs.wasm.encode/b!

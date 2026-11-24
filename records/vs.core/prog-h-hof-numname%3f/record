@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-numname?
 source src/vs/core.vs
 span sha256:fd9664ee6713bd598671ad29e53bebcc08f579b026856e581cab23a0ab62bbdc 513
-order 927
 module fn fn.wasm sha256:582d0d4924d2054a708bd59312de20ff9962c3f435a515f79c61dc98b3b1e6d7 1793 kind=1
 leaf fn 0 "vs.core/num-add"
 leaf fn 1 "values-equal"
@@ -19,4 +18,4 @@ leaf fn 11 "vs.core/num-bor"
 leaf fn 12 "vs.core/num-bxor"
 leaf fn 13 "vs.core/num-bandn"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

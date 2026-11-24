@@ -2,20 +2,26 @@ vs-record 1
 name vs.analyzer/rd-hook?
 source src/vs/analyzer.vs
 span sha256:fb11b6189157e99ed68281701971d88ffcbfba1359c27d58b33dcb809c9cf00f 645
-order 586
-module fn fn.wasm sha256:cabbec434c088fe4e78f2c4d14a9d1488308353b626a4496b219c8b4adec292d 2089 kind=1
+module fn fn.wasm sha256:275664d01c6f954567842f725687a5bf10b49c2ac756812c506497ba0d625b0f 2574 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
-leaf fn 1 "vs.analyzer-scope/sc-parent"
-leaf fn 2 "vs.analyzer/opt-allow-unresolved"
-leaf fn 3 "vs.analyzer-scope/nsc-name"
-leaf fn 4 "vs."
-leaf fn 5 "vs.analyzer/rd-busy"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.analyzer/rd-rewrite"
-leaf fn 9 "vs.analyzer/rd-forms"
-leaf fn 10 "conj"
-leaf fn 11 "reset!"
-leaf fn 12 "vs.analyzer/rd-pending"
+leaf fn 1 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/opt-allow-unresolved"
+leaf fn 7 "vs.analyzer-scope/ns-context-abs"
+leaf fn 8 "nsc: not an NsContext (no NSCTX)"
+leaf fn 9 "vs."
+leaf fn 10 "vs.analyzer/rd-busy"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.analyzer/rd-rewrite"
+leaf fn 14 "vs.analyzer/rd-forms"
+leaf fn 15 "conj"
+leaf fn 16 "reset!"
+leaf fn 17 "vs.analyzer/rd-pending"
+inline vs.analyzer-scope/nsc-name
+inline vs.analyzer-scope/sc-parent
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

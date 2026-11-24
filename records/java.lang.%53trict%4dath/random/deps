@@ -1,8 +1,0 @@
-deref
-java.lang.StrictMath/-dbl
-java.lang.StrictMath/-rng
-nil?
-reset!
-vs.interop/construct
-vs.interop/invoke
-vs.macros/defn-core

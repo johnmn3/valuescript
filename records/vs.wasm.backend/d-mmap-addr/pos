@@ -1,17 +1,16 @@
 == fn
 vs-pos 1 relative
-327 2 2 3 2 122
-342 2 2 34 2 76
-349 2 2 59 2 75 vs.wasm.backend/int-form
-460 2 -3 73 -3 83 vs.wasm.backend/slab-end
-532 2 2 59 2 75 vs.wasm.backend/int-form
-534 2 -5 59 -5 75 vs.wasm.backend/int-form
-616 2 2 59 2 75 vs.wasm.backend/int-form
-618 2 -5 34 -5 76
-625 2 -3 48 -3 84
-628 2 2 59 2 75 vs.wasm.backend/int-form
-770 2 2 34 2 76
-777 2 2 3 2 122
-779 2 2 79 2 121
-802 2 2 3 2 122
-809 0 0 0 0 0
+b0+11 2 2 3 2 122
+b0+17 2 2 34 2 76
+b0+21 2 2 59 2 75 vs.wasm.backend/int-form
+b0+200 2 -5 59 -5 75 vs.wasm.backend/int-form
+b0+284 2 -3 17 -1 33
+b0+294 2 -5 59 -5 75 vs.wasm.backend/int-form
+b0+308 2 2 59 2 75 vs.wasm.backend/int-form
+b0+394 2 -5 3 -1 34
+b0+416 2 2 59 2 75 vs.wasm.backend/int-form
+b0+427 2 2 34 2 76
+b0+431 2 2 3 2 122
+b0+433 2 2 79 2 121
+b0+447 2 2 3 2 122
+b0+451 0 0 0 0 0

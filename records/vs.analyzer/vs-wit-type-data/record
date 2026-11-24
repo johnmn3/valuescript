@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-wit-type-data
 source src/vs/analyzer.vs
 span sha256:7abef49ff4fe055a500db696c7ab40ba3084efa7afb78e3242d1604f4e7a117e 972
-order 805
 module fn fn.wasm sha256:4a93c954912f6f836cda87f57d2bb07507fb4fa79ca9d8cafaf12fe6ec86f4eb 2970 kind=1
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 "prim"
@@ -41,4 +40,4 @@ inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-kw
 inline vs.analyzer/vs-wit-types-data
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

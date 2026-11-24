@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-vfuture-slot-claim
 source src/vs/core.vs
 span sha256:e7d234a851e065e0ad01dc5d0eacf50a615dba9125079f8f40cc972cec813cdb 44
-order 3114
 module fn fn.wasm sha256:bb83092d103faa1b94c471b0a2527cf5fb093525616a14883c345aa182e82ee7 315 kind=1
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

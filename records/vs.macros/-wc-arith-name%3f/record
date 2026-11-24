@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-wc-arith-name?
 source src/vs/macros.vs
 span sha256:7dd468891d256c790f8c29e48efce9c8e5f1d48464603036a3f9c281665531b2 309
-order 489
 module fn fn.wasm sha256:d7554e3b5f3bd487da4550ec22707eaa75040bb7397aeddb4d36178933ab7555 4218 kind=1
 leaf fn 0 "+"
 leaf fn 1 "vs.macros/-strict-eq"
@@ -17,4 +16,4 @@ leaf fn 9 "min"
 leaf fn 10 "max"
 inline vs.macros/-val-eq
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,18 +1,18 @@
 == fn
 vs-pos 1 relative
-341 2 2 12 2 38 vs.core/prog-h-stream-takers
-362 2 2 3 7 99
-364 2 3 9 3 36 vs.core/prog-h-stream-closed?
-472 2 3 5 7 98
-477 2 5 14 5 28
-486 2 5 11 5 31
-577 2 5 7 7 97
-582 2 7 36 7 67
-588 2 7 52 7 66
-597 2 7 36 7 67
-604 2 7 9 7 96 vs.core/prog-h-stream-state
-606 2 7 68 7 95 vs.core/prog-h-stream-putters
-627 2 7 9 7 96 vs.core/prog-h-stream-state
-680 2 5 7 7 97
-681 2 3 5 7 98
-682 0 0 0 0 0
+b0+11 2 2 12 2 38 vs.core/prog-h-stream-takers
+b0+23 2 2 3 7 99
+b0+25 2 3 9 3 36 vs.core/prog-h-stream-closed?
+b0+121 2 3 5 7 98
+b0+126 2 5 14 5 28
+b0+132 2 5 11 5 31
+b0+220 2 5 7 7 97
+b0+225 2 7 36 7 67
+b0+231 2 7 52 7 66
+b0+237 2 7 36 7 67
+b0+241 2 7 9 7 96 vs.core/prog-h-stream-state
+b0+243 2 7 68 7 95 vs.core/prog-h-stream-putters
+b0+255 2 7 9 7 96 vs.core/prog-h-stream-state
+b0+287 2 5 7 7 97
+b0+288 2 3 5 7 98
+b0+289 0 0 0 0 0

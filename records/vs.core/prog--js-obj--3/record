@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--js-obj--3
 source src/vs/core.vs
 span sha256:e680ae225a2c627b195aa7f6a78312515f20bf13d8417550f6121bc037c56ba3 54
-order 1190
 module fn fn.wasm sha256:5074f06ca54f7367b5fdb6efe0c34ec8aa37914cf1355fb858f7e6fefb85aca8 450 kind=1
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "js-obj: odd number of args"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "throw-error"
 inline vs.core/prog-h-coll-jsobj-odd
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,45 +2,51 @@ vs-record 1
 name vs.wasm.backend/d-emit-jsobj-fold
 source src/vs/wasm/backend.vs
 span sha256:758815aaa55bdb13798d1161fbce6c8feeb0c10629cffda7833d589a394bdb41 939
-order 276
-module fn fn.wasm sha256:ab307e72faa5d4608093385ae5c450a05a9aa9b4bdcb2805eee060fd2b5e1ecf 2256 kind=1
-module clo-97bb78c816d9e92e clo-97bb78c816d9e92e.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-97bb78c816d9e92e capc=3 argc=1
+module fn fn.wasm sha256:8f5140c51179afda29bb3243ad7cbfe5ca6abd9c53a2a1c44f2dd945efe80fe7 2597 kind=1
+module clo-97bb78c816d9e92e clo-97bb78c816d9e92e.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-97bb78c816d9e92e capc=3 argc=1
 module clo-e02bd6d5fc75c378 clo-e02bd6d5fc75c378.wasm sha256:de5a2d01d4e4da681ff61853aa2143d2a4951f424fed210d29e5282b0d7446ce 408 kind=1 cid=clo-e02bd6d5fc75c378 capc=1 argc=1
-leaf fn 0 "clo-97bb78c816d9e92e"
-leaf fn 1 "identity"
-leaf fn 2 "values-equal"
-leaf fn 3 "\x01wasm\x00do"
-leaf fn 4 "clo-e02bd6d5fc75c378"
-leaf fn 5 "vs.compiler-utils/form-range"
-leaf fn 6 "vs.compiler-utils/dsl-list1"
-leaf fn 7 "vs.compiler-utils/form-conj"
-leaf fn 8 "vs.wasm.backend/callee"
-leaf fn 9 "vs.compiler-utils/dsl-list*"
-leaf fn 10 "vs.wasm.backend/host-type"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.compiler-utils/pair"
-leaf fn 13 "vs.jit-wasm/-w5-objasg-off"
-leaf fn 14 "vs.wasm.backend/gap-mode"
-leaf fn 15 "deref"
-leaf fn 16 "vs.wasm.backend/gap-why-mode"
-leaf fn 17 "VS_UNI_FRAME"
-leaf fn 18 "System/getenv"
-leaf fn 19 "why"
-leaf fn 20 "reset!"
-leaf fn 21 "UNI-GAP"
-leaf fn 22 "w5-emit-jsobj-fold: an un-internable object-assign name (the current frame gaps)"
-leaf fn 23 "println"
-leaf fn 24 "vs.jit-wasm/emit-gap"
-leaf fn 25 "\x02:dsl-gap"
-leaf fn 26 "vs.core/rt-kvmap-own"
-leaf fn 27 "throw-error"
-leaf fn 28 "vs.compiler-utils/dsl-list2"
-leaf fn 29 "vs.compiler-utils/dsl-list3"
-leaf clo-97bb78c816d9e92e 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "clo-97bb78c816d9e92e"
+leaf fn 4 "identity"
+leaf fn 5 "values-equal"
+leaf fn 6 "\x01wasm\x00do"
+leaf fn 7 "clo-e02bd6d5fc75c378"
+leaf fn 8 "vs.compiler-utils/form-range"
+leaf fn 9 "vs.compiler-utils/dsl-list1"
+leaf fn 10 "vs.compiler-utils/form-conj"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "vs.wasm.backend/host-type"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.compiler-utils/pair"
+leaf fn 16 "vs.jit-wasm/-w5-objasg-off"
+leaf fn 17 "vs.wasm.backend/gap-mode"
+leaf fn 18 "deref"
+leaf fn 19 "vs.wasm.backend/gap-why-mode"
+leaf fn 20 "VS_UNI_FRAME"
+leaf fn 21 "System/getenv"
+leaf fn 22 "why"
+leaf fn 23 "reset!"
+leaf fn 24 "UNI-GAP"
+leaf fn 25 "w5-emit-jsobj-fold: an un-internable object-assign name (the current frame gaps)"
+leaf fn 26 "println"
+leaf fn 27 "vs.jit-wasm/emit-gap"
+leaf fn 28 "\x02:dsl-gap"
+leaf fn 29 "vs.core/rt-kvmap-own"
+leaf fn 30 "throw-error"
+leaf fn 31 "vs.compiler-utils/dsl-list2"
+leaf fn 32 "vs.compiler-utils/dsl-list3"
+leaf clo-97bb78c816d9e92e 0 "args"
+leaf clo-97bb78c816d9e92e 1 "vs.jit-wasm/ir-get"
+leaf clo-97bb78c816d9e92e 2 "vs.wasm.backend/d-host-operand-c"
 leaf clo-e02bd6d5fc75c378 0 "\x01wasm\x00drop"
 leaf clo-e02bd6d5fc75c378 1 "vs.compiler-utils/dsl-list2"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

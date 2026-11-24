@@ -2357,3 +2357,716 @@ unset), so nothing changes for a program that does not ask.
   step is the form (1031's source) and then the producer — bind the row in programs, or keep a wide environment off
   vs-vector — not a workaround at the one site. Tree: the branch at 5826fd6020 (REPL source with 21a7b4fdd8), CP17's
   pair, cohost not involved.
+
+## 2026-11-23 12:17 PM ET — stream 8 (lane D4) handed over: Clojure-semantics reds
+
+Everything is on the branch through `88ad4dce5a` (lane-d4 worktree clean: nothing uncommitted, build outputs removed). No
+fix below is proven on a pair yet. Each one is a source edit; the corpus edits need their records re-minted and the
+kernel-port edits their kernel records, then ONE probe pair carrying all of them.
+
+### The fixes written
+
+| fix (merge)                                                                                                                                                                                                            | file(s)                                                     | proves it: test → expected                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `runtime_is_slab_form` compared signed and wrapped at a 2 GiB memory (every REPL-mode program under the mesh); compile-forms needs `^:vs/repl`; gc-arrays' guard (`e47840dfc2`)                                        | `kernel/wasm/runtime.vs`, bench/jolt                        | ships in CP18; jolt `compile-forms` end to end → exit 0 with a `mean:` line; `gc-arrays` → non-zero ms |
+| qualified/aliased `clojure.test` heads (`clojure.test/is`, `t/is`, `cljs.test/…`) get the built-in expansion (`146d93fb2a`)                                                                                            | `analyzer.vs` (clj-test-head?)                              | `vs test qualified_macro_heads` → all pass (session-checked)                                           |
+| non-ASCII unresolved names give Clojure's "Unable to resolve symbol" (`f4b1475917`)                                                                                                                                    | `analyzer.vs`, `analyzer_scope.vs`                          | `vs test analyzer_nonascii_name` → all pass                                                            |
+| `with-redefs` reaches callers of the names it binds; other calls stay direct (`f4b1475917`)                                                                                                                            | `program_runtime.vs` (dfs_redefs), analyzer                 | `vs test with_redefs_reaches_callers` → 9/9 (= JVM 9/9)                                                |
+| self-test `core link` row accepts the core+lib link (`f4b1475917`)                                                                                                                                                     | `scripts/vs-wasm-leg`                                       | `scripts/vs-wasm-leg --self-test` → no `core link` row                                                 |
+| door_tuple's 4 reds: lngp/lngv read longs exactly past 2^53, lit-typed-fields' Ratio and layout-id comparison, the test's misplaced paren (`4e725276fc`)                                                               | `program_runtime.vs`, `analyzer.vs`, test                   | `vs test door_tuple` → 42/42                                                                           |
+| macro breadcrumb: the session emptied the IR position table while a deferred fn was still pending (measured: root module 3 marks, the deferred `user/inc2` 0); session compiles attach their source map (`5d5a919d20`) | `boot.vs` (ses_npend, ses_unit, ses_emitall), `vs-wasm-leg` | `scripts/vs-wasm-leg --self-test` → no `user macro breadcrumb` row                                     |
+| the boot snapshot (docs/mesh-in-the-link.md item 9): `vs_boot`/`vs_run`/`vs_restore` in the link; TCB placed after the data trim by transform.py's formulas; base/bump inits patched in the output (`5d5a919d20`)      | `boot.vs` (lk_mesh_snap, lk_mesh_final, lk_mesh_patch)      | `scripts/check-mesh-link` → sidecar rows 6/6; `dsl-port-gate boot` already EMITTED 478/478 defns       |
+| fleet lint on this branch's files: cljfmt 63 files (whitespace only), kondo 10 errors + 9 warnings → 0/0 (`88ad4dce5a`)                                                                                                | bench/jolt, bench/runs-2026-11-23, membench binary_trees    | `bb lint-kondo` 0/0, `bb fmt-check` clean, `bb lint-docs` red only on vendor/eve-text/README.md        |
+
+Expected residual on the sidecar check: transform.py's `n_snap` also counts the prims globals it appends itself
+(vs_tid, vs_adopted, vs_cur_task, vs_has_task, …), so the `snap` count can differ by those while `tcb_base`,
+`tcb_size` and the area match. The link's data end is the max over its trimmed runs; merged foreign modules' segments
+are not in it.
+
+### Open
+
+- `pscr_agg_test`'s `with-redefs-runs-the-original-form` (test/vs/pscr_agg_test.vs:86): not re-derived by this lane.
+- `pkt_a2_numbers` 240/4 (as docs/handoff/streams-2026-11-23.md:128 states it): not re-derived by this lane.
+- jolt `compile-forms` end to end, after CP18 (needs CP18's unsigned-compare fix).
+- `bb lint-splint`: not run (Maven Central HTTP 429 on clojure-1.12.5.pom, twice). `bb carve-report`: not run
+  (`carve` is not installed on this box).
+
+### The probe pair (procedure.md §1 step 7 and §3's rows, no land)
+
+Rebase onto CP18 first. Every step runs under `flock /home/user/w/heavy.lock`, one at a time, each with a log. `R` is
+the dev-image root holding `vs -> ../..`.
+
+1. Corpus records: in THE SESSION on CP18's dev image,
+   `python3 vs/toolchain/session-start.py harvest $R/vs/src/vs/analyzer.vs=src/vs/analyzer.vs $R/vs/src/vs/analyzer_scope.vs=src/vs/analyzer_scope.vs`.
+2. Kernel records, for each of `boot` and `program_runtime`:
+   - `vs/bin/vs compile vs/toolchain/kernel-encode.vs -o $W/ke.wasm` (once);
+   - `KERNEL_KEYSTREAM=1 bash vs/toolchain/kernel-census vs/src/vs/kernel/wasm/<port>.vs k1 $W/ke.wasm $W/<port>`;
+   - `python3 vs/toolchain/kernel-records vs/src/vs/kernel/wasm/<port>.vs <its ns> $W/<port> $W/<port>/encode.out <minter sha16> vs/records`.
+3. `python3 vs/toolchain/records.py check`: stale 0.
+4. `python3 vs/toolchain/records.py linkstream vs/records $D/stream` (from `$R`).
+5. `KERNEL_KEYSTREAM=1 vs/toolchain/byform-link $D/link $D/stream` (from `$R`).
+
+Over `$D/link`'s pair, run: `scripts/vs-wasm-leg --self-test` (breadcrumb row), `scripts/check-mesh-link` (sidecars
+6/6), and `vs test door_tuple with_redefs_reaches_callers analyzer_nonascii_name qualified_macro_heads` (42/42, 9/9,
+pass, pass). Then jolt `compile-forms` end to end.
+
+Provenance: steps 2–5 are assembled from the tools' own headers (`kernel-census`, `kernel-records`, `records.py`,
+`byform-link`) and procedure.md §3. This lane has not executed them on this tree.
+
+**Coordinator correction to the stream 8 handover above (2026-11-23):** its "Splint (HTTP 429) and Carve (not
+installed)" open item is resolved — both installed on this box, and `bb lint` passes end to end on the branch at
+`150a8e19e6` (kondo 0/0, Splint 0 over 140 files, Carve, cljfmt, dprint).
+
+## 2026-11-23 12:55 PM ET — stream 5 (plan item G, the build as a library) handed over
+
+State on claude/pensive-einstein-3n121g at or after this entry, the worktree's last commits:
+
+- **Determinism, proven:** a split eve mint equals the serial mint byte for byte. eve files 1-60 and 1-75, serial
+  against a 4-group split, bases without their records: **0 files differ, 0 cross-copy disagreements, 0 E rows** (before:
+  523 files, 459 cross-copies). Walls: 556 / 294 s (60), 1,410 / 613 s (75). The 75 hold eve.core/caching-hash's gensym
+  `h__f1272908738_0__auto__`, byte-identical: the per-form gensym numbering holds. Commits f03f88fbb1 (compiler gensyms),
+  635fffd0c1 (boot.vs one-flavor framing), 9b7559a59d (records.py --forms homing), merged at 95802b37ed. Receipts:
+  `/home/user/w/gS/proof5/p60.verify7`, `p75.verify7` (logs only; the trees were cleaned).
+- **Lever 2, the sliced emit, OPEN:** 185638e464 (core.vs declares prog-h-hof-xfdone — the tip did not compile from
+  source: harvest `E … Unable to resolve symbol: prog-h-hof-xfdone`), abcee0a11d (boot.vs slices by six_hash of the
+  entry's name and frames the roots its own framing added; eve-mint-par keeps a record's fullest copy; byform-link's two
+  checks side by side; records.py `RECORDS_FORMS_POS=1`). Its probe, built at the tip (harvest of the seven compiler
+  files whose records were stale there, boot re-encoded K1 479 defns parity clean, one :redef link 622 s): VALID
+  4f383a04, `/home/user/w/gT/L/link/byform.wasm`, tree `/home/user/w/gT/t`. The proof on it (serial / sliced / split,
+  eve 1-75, pos ON) was QUEUED behind a timed measurement at handover: `/home/user/w/gT/proof.log`, outputs
+  `/home/user/w/gT/proof/`. The index-sliced first version measured 370 files apart (60 files).
+- **Position files, OPEN:** D4's ses_npend (5d5a919d20) is in the probe; the proof above writes pos (RECORDS_FORMS_POS=1).
+  If `sliced.verify` and `split.verify` read 0 with pos, drop the --forms pos suppression in records.py write_unit.
+- **Full eve wall, NOT measured:** the exclusive slot was held by landings. COMPUTED: ~0.58 of serial at 4 slices.
+
+Next, in order:
+
+1. The proof (one heavy slot): `/home/user/w/heavy-run bash /home/user/w/gT/tools/proofT.sh > /home/user/w/gT/proof.log
+   2>&1` (if the queued one died) — bar: `sliced vs serial` and `split vs serial` VERIFY 0 differ. A miss: write again
+   without re-running sessions, `eve-mint-par <list> <out> <work> --root /home/user/w/gT/t --slices 4 --write-only …`.
+2. Full eve wall: `/home/user/w/timed-run` over `proofT.sh`'s runner with `full` = `/home/user/w/gT/t/toolchain/eve-closure.txt`,
+   serial (`--groups 1`) then `--slices 4`; the serial eve mint was 5,081 s on CP16's image.
+3. Position files: as above.
+4. build-as-library.md change list steps 5-8: byform-land's concurrent checks (the speed gate stays alone), `vs build`
+   over records.py check's stale set, named tests `--jobs 4`, and step 8 — the build in `.vs`
+   (records.py / session-start.py / pmint2.py / mint-records into `src/vs/toolchain/`, each deleted at byte-identical
+   records).
+   The landing owes: boot's K1 records re-encoded on the tree (the probe's live in `/home/user/w/gT/t/records`), the
+   seven compiler files' records harvested, the eve family re-minted (records.py's --forms homing changes its records).
+
+Probe and proof scripts: `/home/user/w/gT/tools/` (probeT.sh, proofT.sh, meter.py, clean.py).
+
+## 2026-11-23 1:30 PM ET — stream 6 (D1, sister runtimes) handed over
+
+Lane D1 (worktree `vs/.claude/worktrees/lane-d1`) stops here; everything is on its branch at the commit carrying this
+entry, merged with `claude/pensive-einstein-3n121g` at `00c077868a`. The atom.broker TeaVM work lives in a local clone
+with no remote (`/home/user/w/d1-wip25/repo`, branch `d1/sister-unit2` at `eb5b792`, base `b4ff5be` on
+`lane-m/teavm-u-repl-j6-wip25`); its commits are banked as `specs/sister/atom-broker-patches/0001`–`0005`.
+
+**State.**
+
+- **The TeaVM sister inside the VS module — GREEN.** `test-hosts/sister/inmodule_test.py`:
+  `HOST-TEST: sister-inmodule checks=5 pass=5 fail=0` — one process (`hosts/teavm-sister/vs_host.py`), the sister
+  booted by the first pump of VS's await and serving on the second, `VS-CALL "101010"` = JVM Clojure 1.12.0's
+  `(Long/toBinaryString 42)` (`6730b3df5e`). The process binding too: `test-hosts/sister/slice_test.py` 4/4
+  (`9461ea7f82`). The Python embedder is `hosts/teavm-sister/` (gcwasm.py adapter, late.py, region.py, sister.py).
+- **vs.eve-disk join! — GREEN** (`2029ef1b59`): `test-hosts/eve-mmap/registry_test.py` 9/9.
+- **eve.host defcore on the macro route — GREEN** (`test/vs/eve_host_macro_route_test.vs` 9/9, `d314859f32`).
+- **wip25 gate on `91795e1`** (patches 0001–0003, full run 09:07–09:14 ET): MINI 168, FNSIZES x3, EVEFILL 13/13,
+  OPEN 40/40, EXC 28/28, DIVCHECK x2, COHOST-PAST-NS-EVAL YES, PREFLIGHT-COHOST 1699/1699, PREFLIGHT-REPL 1372/1372;
+  red COHOST-EVAL 3/4, BATTERY 166/221. With 0004 (the clone's state, `eb5b792`): the cohost mini's battery 221/221,
+  COHOST-EVAL 4/4, and PREFLIGHT-COHOST back to its pin25 red 1692/1699 (measured 10:02 and 10:44 ET; the full gate
+  was not re-run at `eb5b792`).
+- **basilisp on CPython-WASI — runs** (`f40053f50c`): CPython 3.13.18 (python.org source, its own
+  `Tools/wasm/wasi.py build`, wasi-sdk 24 as its CI pins) + basilisp 0.5.1 and deps from PyPI (sha256-verified):
+  `LPY 42 <class 'int'>`. Every URL + sha256: `specs/sister/lpy/SOURCES`.
+
+**Open, in order.**
+
+1. **EveBackedVector in-image on the TeaVM seat.** Both ways of resolving the preflight's last refusal (patch 0001's
+   Comparator.reversed bridge key; patch 0005's late-compiler rule, which adds no key) let cohost.memory-eve's
+   EveBackedVector COMPILE in-image, and then the cohost seat's boot breaks: battery 166/221,
+   `COHOST-BOOT-ERR destructure "Unable to resolve symbol: quote"`, 139 boot errors. Keys that leave it refused
+   (List/SequencedCollection only) stay 221/221. The JVM seat is 221/221 with it. Find what the in-image EveBackedVector
+   does differently (its reversed() bridges dispatch through Comparator; start there), fix it, then apply 0005: that
+   gives PREFLIGHT-COHOST 1699/1699 with battery 221/221.
+2. Re-run the full wip25 gate end to end on the result; rebuild the sister image from it (the kept image below was
+   built WITH 0001) and re-run both sister tests on it.
+3. **basilisp mailbox leg:** eve's `:lpy` adapters need what WASI CPython lacks — region (ctypes, mmap), process
+   (mmap, threading), thread (ctypes, threading), journal-file (fcntl), crypto (ctypes libcrypto). A WASI adapter set
+   (region over os.pread/os.pwrite — sound under the one-thread binding's alternation), then the same
+   cohost.bodies call shape as the TeaVM sister, checked against JVM/basilisp.
+
+**Kept on the box.** The sister image `/home/user/w/d1-wip25/build-narrow/out-sister/classes.wasm` (+
+`classes.wasm.py.cwasm`, the embedder's serialized compile); `/home/user/w/d1-call1.wasm`, `/home/user/w/d1-call2.wasm`
+(the slice programs, compiled at CP17's landing records); the clone with its built fork jars; CPython-WASI at
+`/home/user/w/d1-lpy` (`run.sh`, `lpy.sh`, `site/`, `pypi/` + MANIFEST).
+
+**Next commands.**
+
+```
+# the TeaVM tree from the patches (no remote: a fresh clone of the base, then the patches)
+git -C <atom.broker> fetch origin lane-m/teavm-u-repl-j6-wip25          # b4ff5be
+git clone --branch lane-m/teavm-u-repl-j6-wip25 --depth 1 file://<atom.broker> $W/repo   # or reuse /home/user/w/d1-wip25/repo
+git -C $W/repo am <vs>/specs/sister/atom-broker-patches/000{1,2,3,4}-*.patch            # 0005 only with open item 1 fixed
+# the gate (JDK 21, node 24 on PATH; prep builds the fork jars when absent)
+/home/user/w/heavy-run env WORK=$W PIN=$(git -C $W/repo rev-parse --short HEAD) BRANCH=x bash $W/repo/multi-bodied/teavm/late/jobs/wip25.sh
+# the sister image (seed build.sh's lib set first: its own fetch omits jzlib)
+mkdir -p $W/build-narrow/w-sister/lib && cp $W/libsrc/*.jar $W/build-narrow/w-sister/lib/ && touch $W/build-narrow/w-sister/lib/.done
+/home/user/w/heavy-run env OUTLINE=1 bash $W/repo/multi-bodied/teavm/jobs/p3-sister/build-p3.sh $W narrow
+/home/user/w/timed-run python3 -I hosts/teavm-sister/sister.py $W/build-narrow/out-sister/classes.wasm --precompile
+# the slice programs: compile at the landing's records (HEAD's lane-A records read STALE): check out 28dc8f141f's
+# src/vs/{analyzer,core,interop}.vs + records (delete records files absent there), then with
+# VS_CLI_SESSION_IMAGE=~/.cache/vs-hosts/dev-image/9556c54e4560cc06-366658fcb03191dd/byform.wasm:
+bin/vs compile specs/sister/probes/call2.vs -o /home/user/w/d1-call2.wasm     # and call1.vs; restore HEAD after
+# the tests
+SISTER_IMAGE=$W/build-narrow/out-sister/classes.wasm CALL2_WASM=/home/user/w/d1-call2.wasm python3 test-hosts/sister/inmodule_test.py
+SISTER_IMAGE=$W/build-narrow/out-sister/classes.wasm CALL1_WASM=/home/user/w/d1-call1.wasm python3 test-hosts/sister/slice_test.py
+```
+
+### Nov 22, 11:45 PM ET — CP18 (wave 3 landing), CHANGE LIST FROZEN (rule 22)
+
+Tree: detached d9b2467e9c (the branch tip; 4eb1eceea1, the per-form gensyms, is NOT an ancestor — kept out). Installed
+pair CP17: builder 9556c54e, core b2d4555b, kernel ad3b0e7f, runtime 7173432c. `records.py check` at the tip: 15,351
+definitions · stale 210 · doubled 9 (vs.interop 89, vs.core 73 + 9 doubled, vs.macros 22, vs.analyzer 8, program-runtime
+4, java.lang Math 3 / StrictMath 3, jit-wasm 2, backend 1, 10 closures; most of them "minted by 9556c54e, which diverged
+from the tree's builder of record 3535c2e5"). Minter and encoder throughout: the installed CP17 builder 9556c54e.
+
+1. Kernel leg: `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild` (fresh KERNEL_REBUILD_DIR, window 160) → wat2wasm → census
+   (`ks_lowered` present, else stop). Kernel sources since CP15's kernel: tally.vs (F2 THE READ FLOOR), alloc.vs (cell
+   924, tid >= 2), eve_core.vs (ec_aget marks), header-map.vs (row 924). Runtime leg: `KERNEL_KEYSTREAM=1
+   kernel-module-build runtime` (kept when byte-identical).
+2. The program_runtime port re-encoded WHOLE (census k1 · dsl-emit · wat2wasm · parity · kernel-records, the CP5 reenc
+   recipe): F2 added three imports, so every body moves in the port's index space. boot.vs is already re-encoded (lane C,
+   6ce9f63ef8: start + module-form).
+3. The universe (the thirteen corpus files) minted by 9556c54e INTO the existing records tree, file-parallel (pmint2's
+   whole-file sessions, jobs 4 — mint-records' default unit; written by records.py write into the tree as the serial
+   path writes, so cutoff=/diverged= provenance is kept: mint-records' cold path copies a fresh-root tree over the
+   existing one, which keeps no cutoff and leaves superseded built/ stamps behind).
+4. The eve family: a :redef dev image of the step-2/3 records over the step-1 kernel (linkstream + byform-link
+   BYFORM_LINK_POLICY=redef) → `toolchain/eve-mint toolchain/eve-closure.txt` (130 sources: vs.interop, eve, java.lang
+   Math / StrictMath among them) by 9556c54e into the tree; orphan closure records deleted if the check names any.
+5. `records.py check`: stale 0 · doubled 0. Commit sources + records + kernel.wasm (+ runtime.wasm if it moved).
+6. linkstream → byform-link (KERNEL_KEYSTREAM=1) → byform-land (SPEED-GATE vs CP17, tolerance 1.034; a STOP is
+   re-measured ALONE with toolchain/speed-gate, the tolerance never raised) → the nine pair files →
+   check-unresolved-callees → kernel-provenance.json (kernel leg / template leg / census / runtime leg).
+7. Named tests: splice_real_site, agg_stage_splice, pscr_agg, fold_par, fold_site, small_vector_tuple, door_tuple,
+   d2_stream_alloc, pkt_a6b_java_io, eve_host_macro_route, reduced_tag_tally, retire_class15_proof, bit_door,
+   aget_inline, tatwd_u2_kernel_rows, tatwd_u3_view, auto_par_scan, reduce_range_long, nested_anon_fn; the quick smoke
+   vs CP17; vanilla_main v500k hash 9259dd6c5f124c92 at 1 and 4 workers; F2's acceptance: matmul 500 completes, matmul
+   200 peak RSS vs CP17's 540 MB.
+   Every heavy step under `flock /home/user/w/heavy.lock`, leashed at 2x its prices.tsv row (kernel-rebuild 2,472 s,
+   mint-universe 938 s; link-redef / link / land by price-guard); the re-encode and the eve mint have no row: 2x their
+   receipts (CP5b re-encode 619 s → 1,238 s; W3-D eve mint 5,576 s → 11,152 s).
+   Named residual, not this landing's to chase: the corpus and eve records are emitted by 9556c54e, whose L4 aget inline
+   predates F2's floor mark — an inline aget in those records reads a slot uncounted WITHOUT marking its depth until the
+   next landing re-mints them with CP18's builder (procedure §1.5). The corpus has 7 aset sites (macros 3, analyzer 1,
+   core 2, jit_wasm 1).
+
+- **AMENDED before the kernel leg (coordinator, 11:55 PM ET):** the tree is e47840dfc2 (fast-forward from d9b2467e9c),
+  carrying fde23ec814 — runtime.vs runtime_is_slab_form compares the memory end UNSIGNED (the signed compare wraps at a
+  2 GiB memory: every REPL-mode program under the mesh failed "page … is not resident"). Step 1's runtime leg must now
+  MOVE runtime.wasm (the driver stops if it is byte-identical). Named tests add threading_qualified_heads_test and the
+  jolt compile-forms bench (`bin/vs run bench/jolt/compile_forms.clj`, expected to pass the page fault and stop at the
+  known qualified-deftest blocker). The chain (steps 1-6) runs as ONE `flock /home/user/w/heavy.lock` (CP18_HELD=1, no
+  nested lock), and the tests as one more.
+- **AMENDED again before the lock (coordinator, 12:10 AM ET Nov 23):** the tree is 0a0a91e369 (fast-forward), adding D3
+  (core.vs stage runner; analyzer.vs F1 eduction/sequence/into fusion + the C9-before-F1 fix; its branch-side records are
+  re-minted by step 3 with the rest of the universe; no kernel source). Named tests add tatwd_d3_bars_test and
+  canonical_form_test (66 passed / 17 failed on CP17, pre-existing). The two-hour bound of a background task cuts the
+  one-lock chain into three locked segments (kernel..dev image · eve mint, check, commit · link and land).
+- **AMENDED a third time before the lock (coordinator, 12:20 AM ET):** the tree is 7f1bde70c4 (fast-forward): W3-B's
+  records.py fix (span-less closure records refused eve's served stream), vs.interop/register-class!'s rest arity restored
+  (re-minted through eve-mint), F2's release PER THREAD (23b155ba3f: tally.vs, the program_runtime port, alloc.vs's 924
+  store removed, header-map row 924 now TALLY_UNITS_OFF — carried by steps 1-2 unchanged), pkt_a2's subset following record
+  sources, vendor/eve-text. Named tests add blob_enc, shape_list, net_walk, tl_01b_blob_roundtrip, src_registry,
+  pkt_a2_numbers. The chain's segments run under their OWN lock, /home/user/w/landing.lock (the heavy queue is ~20 deep
+  and flock is not FIFO): the box is shared with at most one other heavy job, so a price-guard trip is read with its load
+  and re-measured alone, that step only.
+- **12:09 AM ET — step 1 stopped at its first fragment, a tooling defect fixed at its source:** `scripts/kernel-rebuild`
+  sources lib_chain's helpers out of vs-wasm-leg by name, and L3 wave 2 (a9fa7bee3f, CP17) made ns_requires read through
+  two helpers the list did not name (`read_dialect`, `ns_read`; lib_path also probes `eve_stream_has_ns` /
+  `eve_stream_has_file`). MEASURED: `read_dialect: command not found` · `ns_read: command not found`, the driver compiled
+  over an empty prelude, fragment `count` → `RUN-TRIP form 2 vs.wasm.transpile/build-module-ctx` (28 s). No kernel had
+  been rebuilt since CP15, so nothing met it. Fixed: the four helpers added to the sourced list; the prelude walk now
+  reads 38 files with no missing command. Not a change to the kernel's inputs: step 1 re-runs as frozen.
+- **12:47 AM ET — step 3 done, step 4 NARROWED by the check (rule 22: an amendment from a measurement, made before step 4
+  ran):** kernel-rebuild 326 s (load 4.3; K1 ac32fb38, 401,532 B, F2 exports present — a first stop at 12:15 was my
+  driver's census line, `grep -q` on a pipe under pipefail SIGPIPEs wasm-objdump, a false stop; fixed, the kernel kept);
+  runtime leg 69 s (runtime.wasm cba89232, ONE byte from CP17's 7173432c: fde23ec814); program_runtime re-encode 1,077 s
+  (load 6.1; 3,017 -> 3,020 records, 2,373 bodies moved); universe mint 724 s (sessions 565 s, 2,239 s summed, jobs 4;
+  macros 536 · core 530 · analyzer 483 · jit_wasm 404 s). Check after it: 15,368 definitions · stale 91 · doubled 0 ·
+  minter 3535c2e5 11,728 "shown equivalent per file: 9556c54e" — the 9556/3535 divergence is gone, and EVERY stale record
+  is src/vs/interop.vs's (84 vs.interop + vavs.interop + 10 of its closures: unverified, 4 spans D2 moved, 1 layout). No
+  eve-family record is stale: the universe re-mint moved no eve stamp. So step 4 mints vs.interop alone through eve-mint's
+  closure route (it is the closure's first source: it mints alone in its own context, as 960308f11d did), on the :redef
+  dev image of these records — not the whole family (~5,100 s). If the check after it names any eve record, the family
+  mint runs.
+- **12:59 AM ET — step 4 (vs.interop alone through eve-mint, the :redef dev image d22d39ac of these records, linked
+  630 s): session 39 s, V 89 · E 0, records changed 18, diverged 0 — and the check read stale 101 (was 91), every one
+  `minted by 9556c54e, unverified: no record of src/vs/interop.vs shows it reproducing the output of the tree's builder of
+  record 3535c2e5`. A check defect, fixed at its source (records.py cmd_check): the evidence set paired a record's minter
+  with each cutoff but never two cutoffs with each other, and vs.interop/__form0 (/__form29, 56, 59, 79) reads `minter
+  a5e9… cutoff=3535…,9556…` — 3535c2e5 and 9556c54e each reproduced its bytes, so they are shown equal FOR THIS FILE.
+  No mint could give the old pairing what it wanted: CP17 shipped vs.interop minted by a5e9058a (cutoff 3535), so no
+  3535-primary interop record has existed since, and a re-mint only adds a cutoff. After: 15,368 definitions · stale 0 ·
+  doubled 0 · minter 3535c2e5 11,818 (shown equivalent per file: 9556c54e). The eve family is not re-minted: no eve record
+  reads stale (the CHANGE LIST's "if the check after it names any eve record" did not fire).
+
+### Nov 23, 1:01-1:30 AM ET — CP18 STOPPED at THE SPEED GATE (ratio 1.12, re-measured alone): not landed
+
+Source commit aab08ae66c (records + kernel.wasm ac32fb38 + runtime.wasm cba89232 + the two tool fixes; check stale 0 ·
+doubled 0). linkstream 5 s · byform-link 419 s (byform VALID 157f8457a9582706, 17,540,044 B; unresolved callees CLEAN; arm
+check CLEAN) · byform-land 218 s: SYMTAB-VERIFY OK on both, then `SPEED-GATE: new 157f8457a9582706 7.23 s · previous
+9556c54e4560cc06 6.57 s · ratio 1.10 (tolerance 1.034) -> STOP` (load 2.5; runs new 8.50/7.78/7.23, previous 7.78/6.57/7.36).
+Re-measured ALONE (`toolchain/speed-gate <link>/land src/vs/kernel/wasm <w>`, landing lock, load 2.0, one harvest beside
+it): new 7.51/7.68/7.87 s, previous 6.83/6.69/7.02 s, **ratio 1.12 -> STOP** — every round slower, so not noise. Nothing
+installed: the pair in src/vs/kernel/wasm is still CP17's, and aab08ae66c (kernel.wasm/runtime.wasm beside CP17's pair) is
+a landing source commit, not a tree to ship on its own. Receipts: cp8/cp18-attr/ (sg1.txt, land-speed-gate.txt, attr.txt).
+Attribution, measured (cp8/cp18-attr/attr.sh: aget-only and aset-only loops, 5M steps, each pair compiling and running its
+own, alternating, load 1.3-2.1):
+
+- The probe's hex function, compiled by the candidate, carries exactly 22 more calls than CP17's — one per `aget` site —
+  each to `vs.core/rt-floor-mark` -> kernel `tally_floor_mark` (depth global, clamp to 31, OR a bit into RMASK): F2's
+  read-floor mark, through the emitter's in-place arm (805abc582f items 10-11).
+- aget-only: CP17 208/217/218 ms · CP18 233/231/248 ms — the mark costs ~5 ns an aget (+11% on a pure aget loop); the
+  probe's ~5 M aget reads make ~25 ms of its ~0.8 s gap.
+- aset-only (values past the wide table, so every store releases a box): CP17 10,528/10,369/10,425 ms · CP18
+  10,590/11,062/11,432 ms — +2-10% (tally_store_rel's floor chain); the probe's ~1.1 M asets make ~0.05-0.2 s.
+- ~0.6 s of the gap is NOT attributed by these two loops. Other candidates in the tree, not measured: the corpus now minted
+  by 9556c54e (L4 inline / U4 run-time split decisions in core's own code, where CP17's corpus was 3535c2e5's), D2's
+  invoke call cache, D3's stage runner, the splice fix.
+  The gate is a STOP: the tolerance is not raised and the land is not re-run. What it needs is a producer change to cut F2's
+  per-read and per-store cost (or a gap attribution down to the remaining ~0.6 s by probe pairs), then this landing's
+  relink: its records, kernel and dev image stand (/home/user/w/cp18).
+
+### Nov 23, 1:15-1:50 AM ET — CP18's speed-gate gap attributed: all of it on F2's per-byte path (Lane B's), none elsewhere
+
+Static first (rule 6): the probe compiled by each pair with `vs compile` (names tables), names attached (toolchain
+attach-names), every function reachable from vs.tool.speed-probe/hex and /msg-byte walked in parallel, call lists aligned,
+bodies normalized (call targets by name, global indices) — 1,771 function pairs (cp8/cp18-attr/pwalk2.py, pwalk2-probe.txt).
+Changed and on the per-byte path, every one F2's (805abc582f / 23b155ba3f):
+
+- hex: +22 calls, one per inline aget, to rt-floor-mark -> tally_floor_mark;
+- rt-acc-set (the aset row): pstore -> tally_store_rel (#2847) -> #912, the old release (#839) plus #898 and #904
+  (the floor keep: RMASK ctz, an `i32.atomic.rmw.cmpxchg`, a chain append) where CP17 called the release (#2838) alone;
+- tally_scope_toss (#913, reached from leg:r.sc, 14 sites in hex — every loop iteration's toss): now calls #909,
+  tl_floor_toss (96 instr: clears RMASK bits >= d, walks the floor chain, frees the kept boxes of depth >= d);
+- aget1's row mark (#910); #903 (release by bottom) one compare more.
+  Changed but NOT on the per-byte path: vs.core/-c2-get3 (the tuple arm), coll-get-rest, coll-lazy?, coll-node?, prog--nth--2,
+  vs-first, the printers — reached only through count, nth at init, the cast-error and print paths, once a run. So the corpus
+  re-mint, D2's invoke cache, D3's stage runner and the splice put no changed code on the probe's loop.
+  Micro-benchmarks, landing lock (the heavy queue 15 min without the lock), 5 alternating rounds, min: tossl (a loop, no
+  array) 11 vs 7 ms — nothing; sched (the schedule loop's shape) 4,736 vs 4,738 ms, 1.000; **tossa (an aget, an aset and the
+  iteration's toss) 4,256 vs 4,588 ms, 1.078 min / 1.091 median, CP18 slower every round** — the probe's 1.10-1.12 shape:
+  read marks the depth, the store releases into the floor chain, the toss frees it (CP17 run-kept the box and never freed
+  it: the memory F2 exists to reclaim). The aget-only loop's +11% is the marks alone. (Two loops of mine, rounds.vs and an
+  overflow control, threw `integer overflow` on both pairs — my int ranges, not a pair difference — and were dropped.)
+  The gap goes to Lane B (F2's design). This landing relinks ONCE from /home/user/w/cp18 when F2's producer change lands.
+
+### Nov 23, 2:00 AM ET — CP18 RELINK, CHANGE LIST FROZEN (rule 22): lane B's floor fix on the CP18 state
+
+Tree: a2d25eb544 = this lane's 77261e1b15 + 0c103cc618 (lane B: 9645ce9ec8 THE READ FLOOR AT THE SCOPE — no mark call on an
+inline aget, the scope-open row marks; 0c103cc618 the cheap arms — a plain release with no mark open, the innermost mark the
+scope's own keep, the floor chain only for an outer mark, the gate's CAS only once another thread exists (header cell 928),
+the toss tested inline). Both tool fixes (kernel-rebuild's helpers, records.py's cutoff pairs) kept. Lane B's port gate
+(.work/b/dslgate3.log) has not run (queued on the heavy lock since 1:27 AM ET, empty); its earlier run (dslgate2) emitted
+3,020/3,020 before 9645ce9ec8. Step 2's re-encode runs the same emit (dsl-emit of the whole port, wabt, encode parity) and
+stops the chain on any failure.
+
+1. kernel-rebuild (fresh dir, K1, census + F2 exports incl. tally_scope_open_mark) · runtime leg (≠ CP17's 7173432c).
+2. program_runtime re-encoded whole.
+3. core.vs, jit_wasm.vs, wasm/backend.vs, jit/runtime_abi.vs minted by 9556c54e into the tree (whole-file sessions, jobs 4).
+4. records check stale 0 · doubled 0 (if eve records read stale, the chain stops: the family mint is then its own segment).
+5. commit · linkstream · byform-link · byform-land (SPEED-GATE vs CP17, tolerance 1.034, never raised).
+6. THE BAR BEFORE INSTALL: cp18-attr/tossa.vs (aget + aset + toss) and ag.vs, 5 alternating rounds, CP17 pair from git
+   (28dc8f141f) vs the candidate: tossa min ratio <= 1.01, else stop and report, nothing installed.
+7. install the nine files · unresolved callees · kernel-provenance.json; then the named tests, the smoke, the hashes, matmul.
+   One landing lock for 1-6 (~55 min by this session's walls: 326 + 69 + 1,077 + ~700 + 13 + 5 + 419 + 218 + ~150 s).
+
+- **2:25 AM ET — step 3 stopped, a producer defect fixed at its source:** kernel-rebuild 337 s (K1 c76d88a8, 401,763 B,
+  F2 exports + tally_scope_open_mark present) · runtime leg 10 s (cba89232 again: byte-identical to the first build) ·
+  program_runtime re-encode 957 s (census/emit/wabt/parity clean — the port gate lane B had not run; 2,371 bodies moved) ·
+  the four-file mint 419 s: core / backend / runtime_abi E 0, **jit_wasm.vs E 1 `Unable to resolve symbol: w5-floor-row in
+  this context`** — 9645ce9ec8's w5-aget? (line 5869) names w5-floor-row, defined at line 10667; a session that already
+  held it never saw the forward reference, a whole-file mint does. do_files writes nothing on an E row, so no record moved.
+  Fixed: `(declare w5-floor-row)` beside jit_wasm.vs's other declares (a new statement form; no other form's span moves).
+  The chain re-runs from step 3 over the same kernel and port records.
+- **2:33-2:50 AM ET — the relink STOPPED at THE SPEED GATE again; not installed:** four-file mint 379 s (all E 0 with the
+  declare), check 15,375 definitions · stale 0 · doubled 0, source commit 21abaaa057, linkstream 5 s, byform-link 412 s,
+  byform-land 209 s: SYMTAB OK, `SPEED-GATE: new 55c3cb9cdfb3aa87 7.31 s · previous 9556c54e4560cc06 6.54 s · ratio 1.12 ->
+  STOP` (load 3.9). Re-measured ALONE (load 5.8 -> 4.9): new 8.65/8.35/7.70 · previous 7.68/6.82/6.80 -> **1.13 STOP**.
+  The micro bar PASSES (tossa min 0.988 / median 1.020; aget-only 0.937) — lane B's fix cured the loop that reproduced the
+  gap, but not the probe. Static walk of the probe on this candidate (cp18-attr/pwalk2-relink.txt): hex's 22 floor marks are
+  6 rt-scope-open-mark calls now (scope opens 8 -> 2); still on the per-byte path, all F2: the aset row -> tally_store_rel
+  (#2848); #903 -> #904 -> #905 (66 instr, the release by bottom); every iteration's toss #914 (201 instr with the inline
+  test) still reaching the floor toss #910 (96). The probe's loops open MARKING scopes (their reads of w, h and k-table), so
+  their stores take the floor arms the micro does not.
+  Coordinator, 2:50 AM ET: lane B found a soundness gap in its fix (cell 928 set by the worker at startup: main can skip the
+  CAS before a late worker sets it). F2 is NOT landed (nothing installed); this relink's kernel predates that fix.
+
+### Nov 23, 3:00 AM ET — CP18 WITHOUT F2, CHANGE LIST FROZEN (rule 22; coordinator's decision: F2 lands at CP19 when it passes the gate on its own)
+
+Reverted (one commit): 0c103cc618, 9645ce9ec8, 23b155ba3f, 805abc582f (805abc582f carries no E15b change — its other hunks
+are F2's own bench/STATUS.md and docs/memory-model.md prose — reverted whole) and this lane's `(declare w5-floor-row)`.
+Measured after the revert: tally.vs, alloc.vs, header-map.vs, eve_core.vs, program_runtime.vs, runtime_abi.vs, backend.vs,
+jit_wasm.vs byte-equal to 805abc582f^; core.vs differs from it only by the other lanes' hunks (D2, D3, tuple; no floor
+symbol anywhere in src/vs). Kept: E15b, D2, D3, D4, W3-A, W3-C, the runtime.vs unsigned compare, both tool fixes.
+Against CP17's commit 28dc8f141f the kernel tree now differs ONLY in boot.vs (a port, lane C's K1 records) and runtime.vs
+(runtime.wasm cba89232, built twice this landing, byte-identical): NO kernel-rebuild input changed, so per procedure §3
+("only when a kernel source changed") the kernel leg does not run — kernel.wasm is CP17's ad3b0e7f (K1, CP15's build)
+restored from 28dc8f141f — and the program_runtime port, byte-equal to CP17's, takes CP17's K1 records back from
+28dc8f141f (records.py check holds them to the port's bytes) instead of a re-encode.
+
+1. restore kernel.wasm + records/vs.kernel.wasm.program-runtime from 28dc8f141f; runtime.wasm stays cba89232 (census K1).
+2. mint core.vs, jit_wasm.vs, wasm/backend.vs, jit/runtime_abi.vs by 9556c54e into the tree (whole-file sessions, jobs 4).
+3. records check stale 0 · doubled 0 (an eve record stale stops the chain).
+4. commit · linkstream · byform-link · byform-land (SPEED-GATE vs CP17, 1.034; a STOP without F2 is a different producer:
+   stop and attribute) · install · unresolved callees · kernel-provenance.json.
+5. named tests, the quick smoke vs CP17, vanilla_main hashes at 1 and 4 workers, matmul 500/200 RSS (reported; not a bar).
+
+### Nov 23, 2:51-7:10 AM ET — CP18 LANDED WITHOUT F2 (builder a1e26109, core 9f218e05, kernel ad3b0e7f unchanged, runtime cba89232; speed gate 0.98)
+
+Source 204d9ec934 (the F2 revert 8a49849654 + core / jit_wasm / backend / runtime_abi minted by 9556c54e: 411 s, E 0;
+records.py check 15,365 definitions · stale 0 · doubled 0). linkstream 4 s · byform-link 420 s · byform-land under the
+landing AND heavy locks (heavy lock held 3:48:47 AM ET after 2,548 s in its queue; the land 277 s): SYMTAB OK both,
+`SPEED-GATE: new a1e26109de831770 6.36 s · previous 9556c54e4560cc06 6.52 s · ratio 0.98 -> PASS` (load 2.66 -> 1.14);
+unresolved callees CLEAN; landed af4b6d1feb (the nine files + kernel-provenance.json). A driver edit of mine truncated the
+running mint phase's script (an in-place write; the mint had finished and written) — resumed from the check, nothing lost.
+After the land: six ORPHAN vs.interop statement records deleted (2ea56086e9) — __form29/56/59/62/65/79, each an exact
+duplicate (span + module sha) of __form30/58/61/64/67/81 under an older form numbering, their meta.wasm gone since
+960308f11d (W3-B's interop re-mint): every Java-prelude and eve stream build died on them (FileNotFoundError
+__form29/meta.wasm) — on the branch tip too (another lane's tree logged it at 9:00 UTC). `write --forms` never deletes, so
+a renumbered statement's old record stays; records.py check does not see a record naming a missing module (open).
+Named tests on CP18 (vs test, one at a time, landing lock):
+
+- PASS: splice_real_site, fold_par, fold_site, d2_stream_alloc, reduced_tag_tally, retire_class15_proof, bit_door,
+  aget_inline, tatwd_u2_kernel_rows, tatwd_u3_view, auto_par_scan, reduce_range_long, nested_anon_fn, tatwd_d3_bars.
+- FAIL, pre-existing: pscr_agg 166/1 (the with-redefs row; 164/1 on W3-A's probe), door_tuple 38/4 (= CP17),
+  pkt_a2_numbers 240/4 (walled its 60 s compile on CP15-CP17; compiles now through E15b).
+- WALL, this landing's change exposes a deeper defect: small_vector_tuple — 934faa9295's compares class Long/MIN_VALUE
+  as long (5) and the code-5 field door refuses it (`rt-long?` false: literals past 2^53 already read inexact —
+  -9007199254740993 -> ...992, 4611686018427387903 -> ...904), ClassCastException at load. Producer fix: prog-h-tup-class
+  returns 5 only when (rt-long? e), else 0 (a vector) — a core.vs change and a relink, NOT made here.
+- WALL (compile 60 s): agg_stage_splice, pkt_a6b_java_io, threading_qualified_heads, canonical_form, eve_host_macro_route
+  (600 s), blob_enc, shape_list, net_walk, tl_01b_blob_roundtrip, src_registry. The eve ones measured: THE SESSION's
+  install of eve's bundle answers `E 6 0 5 … vs.interop/register-class!` (stage 5: a top-level form's run threw) and the
+  session then waits to its leash (1,800 s) instead of failing. The SAME E on the CP17 pair with CP17's dev image over this
+  tree's records: a RECORDS defect, not the pair. At the branch tip the stream could not be built at all (the orphans).
+  Bench: vanilla_main v500k hash 9259dd6c5f124c92 at 1 and 4 workers (fold 26-31 ms) · quick smoke vs CP17 0.906 (matmul
+  0.36; nqueen 1.01, sudoku 1.16, bedcov 1.12, fib 1.06, transients 1.09; fresh compile+run, load ~2) · matmul 200 29.1 s,
+  peak RSS 572 MB (CP17 540 MB) · matmul 500 traps `unreachable` at 2,024 MB, 118 s (CP17's defect; F2 is out) · jolt
+  compile_forms: the REPL-mode compile finished (2,353 s, mesh linked) and stopped at "the source map was not attached"
+  (the source-map tool's session image trapped `unreachable`), rc 1 — past nothing to judge "page not resident" by.
+
+### Nov 23, 7:15-8:45 AM ET — the eve install's `E 6 0 5 … vs.interop/register-class!`: re-derived and bisected
+
+Every eve program fails at THE SESSION's install of eve's bundle (`inst`), then the session hangs (the prelude's `load
+5` never answers) until the compile's bound. Re-derived per Phantom defects:
+
+- TREE: the bundle alone (`inst` + `quit` into one image, no program): CP17's records (28dc8f141f) 0 E; W3-B's 9f9be81863
+  (orphans removed) and this tree 1 E — the same row; CP17's records also clean in CP18's dev image: NOT the pair.
+- 127 of 130 closure sources swapped back to CP17's records: E stays; Math/StrictMath on W3-B's records: E stays; all 66
+  same-span vs.interop records on CP17's: E stays. Prefixes in closure order: vs.interop alone 0 E; + java/util/TimeZone
+  (the first caller of register-class!) 1 E. vs.interop re-minted alone with D2's or C11's interop.vs change reverted:
+  E stays. vs.interop + TimeZone minted together: E stays. The one clean producer is the whole closure minted in ONE
+  session (CP17's records); every vs.interop minted through a sub-list (W3-B's 960308f11d, this landing's step 4) fails.
+- Found on the way, both fixed at the producer here: (1) 8 lifted closures named by java.util.AbstractMap's records and
+  carried by no record (CP17 carried them in vs.interop/invoke, invoke*, -read-builtin; a vs.interop-only re-mint rewrote
+  those without them) — records.py check now reports a named-but-uncarried closure as STALE (it read stale 0 here; it
+  reads stale 6 now); (2) the session compile now ends at its first E row (scripts/vs-wasm-leg compile_session: a
+  watcher kills the embedder; the compile already failed on any E row, it only ran on to the bound).
+- The fix: the eve family re-minted in ONE session (toolchain/eve-mint over the whole eve-closure.txt, CP18's dev image,
+  minter CP18's builder a1e26109) — then check, the bundle install test, the ten walled tests. Records only: the pair
+  does not link eve's records, so no relink.
+
+### Nov 23, 9:00 AM-12:15 PM ET — the eve install's `E 6 … register-class!`: ROOT-CAUSED to E15b's java.lang.Math / StrictMath in eve's closure
+
+Bisected on the bundle alone (`inst` + `quit`, CP18's dev image unless noted), every step a measured install:
+
+- CP17's records (28dc8f141f): 0 E, in CP17's image and in CP18's. CP17's tree + this tree's interop.vs (C11 431044a2a5,
+  D2 a2ba00de61, each and both), vs.interop minted alone by CP18's builder: 0 E. So neither the builder, the minting
+  context nor interop.vs.
+- The same records with java/lang/Math.vs OR java/lang/StrictMath.vs added to the closure (E15b, 73818d8cf8): 1 E; with
+  both: 1 E; their records re-minted in the full family: byte-identical, 1 E; their duplicate closure copies dropped:
+  1 E. This tree's own records with the two out of the closure: **0 E** (8,549 loads).
+- Spent on wrong theories, recorded so they are not re-run: the closure-carrier move (W3-B's note), the sub-list mint
+  context, a full family mint by CP18's builder (5,036 s session, 0 session E rows; its records then read stale 164 —
+  CP18's builder diverges from the builder of record — and were discarded), D2's and C11's interop changes.
+- The mechanism inside the install (why a vs/lang namespace's records at the closure's end trip `register-class!` for
+  every program, while the same call from a plain program runs) is NOT pinned: an open item for E15b's owner (W3-B).
+  The fix, at the producer (E15b's closure addition), records only — the pair does not link eve's records, so no relink:
+- toolchain/eve-closure.txt: StrictMath.vs and Math.vs removed (128 sources); their 203 records removed (records.py
+  linkstream refuses records of a source outside the corpus). A program whose Java prelude needs Math compiles that
+  prelude again instead of being served (E15b's speedup, lost until the install defect is fixed).
+- The 8 lifted closures java.util.AbstractMap's records name and no record carried (CP17 carried them in vs.interop's
+  invoke, invoke*, -read-builtin; vs.interop's sub-list re-mint dropped them): restored from 28dc8f141f byte for byte as
+  lifted-closure records `_/<cid>` (source AbstractMap.vs, unchanged since CP17; their minter lines kept).
+- records.py check (30bfc48670) now refuses a named-but-uncarried closure; the session compile ends at its first E row.
+  After: records.py check 15,164 definitions · stale 0 · doubled 0; linkstream clean.
+
+### Nov 23, 2:20 PM ET — HANDOVER (landing lane, stream 1): CP18 state, what passed, what is open, the next commands
+
+**State.** Worktree `/home/user/valuescript/.claude/worktrees/lane-land`, detached, NOT pushed. CP18 landed at af4b6d1feb
+(without F2): builder `valuescript.wasm` a1e26109de831770 · core 9f218e056fc18496 · kernel ad3b0e7f423d5238 (CP17's,
+unchanged) · runtime cba89232d69736b6 (fde23ec814's one byte). After it: 2ea56086e9 (six orphan interop statements),
+00785bbe8c (tests banked), 30bfc48670 (records.py closure guard; session compile ends at its first E row), 52dfdf36d4
+(Math/StrictMath out of eve's closure, AbstractMap's 8 closures restored), this entry. records.py check: 15,164
+definitions · stale 0 · doubled 0. Land SPEED-GATE 6.36 vs 6.52 s, ratio 0.98 PASS; unresolved callees CLEAN.
+**Passed on CP18** (VS-TEST: files=1 pass=1 fail=0 walled=0): splice_real_site, fold_par, fold_site, d2_stream_alloc,
+reduced_tag_tally, retire_class15_proof, bit_door, aget_inline, tatwd_u2_kernel_rows, tatwd_u3_view, auto_par_scan,
+reduce_range_long, nested_anon_fn, tatwd_d3_bars. vanilla_main v500k hash 9259dd6c5f124c92 at 1 and 4 workers. Quick smoke
+0.906 vs CP17. Failing as on CP17/the probe: pscr_agg 166/1, door_tuple 38/4, pkt_a2_numbers 240/4 (before 52dfdf36d4).
+**The eve compile wall is PRE-EXISTING, measured (timed-run, VS_TEST_TIMEOUT=1800, a row probe each 60 s):** blob_enc on
+CP17's pair + records 1,817 s WALLED, shape_list 1,818 s WALLED; blob_enc on CP18 1,815 s WALLED — the same row profile
+(bundle install to ~8,560 rows in ~2 min, ~9 min with no new row, then the prelude's forms a few rows per minute). No E
+row now (52dfdf36d4). The ten walled named tests (blob_enc, shape_list, net_walk, tl_01b_blob_roundtrip, src_registry,
+eve_host_macro_route, agg_stage_splice, pkt_a6b_java_io, threading_qualified_heads, canonical_form) cannot finish at
+their bounds on CP17 either; receipts /home/user/w/cp18/keep/meas-cp17.log, meas-cp18.log, /home/user/w/cp18/meas/*/probe.log.
+**Open, in order:**
+
+1. Collation: the branch tip (claude/pensive-einstein-3n121g 42486bcc4f) does NOT merge into this tree — a trial merge
+   conflicts in 3,508 files, among them src/vs/kernel/wasm/tally.vs and src/vs/wasm/backend.vs (the branch carries F2;
+   this tree reverts it: a semantic conflict, procedure §2 — not resolved here) and the records. The coordinator decides
+   which side's F2 state and records CP18 ships with; the pair here was linked from THIS tree's records.
+2. The eve session compile's slowness (pre-existing): the ~9-minute flat stretch after the install and the minutes per
+   prelude form, in THE SESSION (vs-embed --exec-load abi, `session lazy macros`) — measure where (VS_SESSION_KEEP=1 keeps
+   the rows) before any change.
+3. CP19: E15b's java.lang.Math / StrictMath in eve's closure make the install trip `E 6 0 5 … vs.interop/register-class!`
+   for every eve program (bisected: either source alone triggers it; their records are what the compiler emits; a plain
+   program making the same call runs). Restore them to toolchain/eve-closure.txt (and re-mint their records with
+   toolchain/eve-mint over the whole closure) only with that install fixed. pkt_a2_numbers loses E15b's speedup until.
+4. CP19: small_vector_tuple — core.vs prog-h-tup-class returns 5 only when (rt-long? e), else 0 (Long/MIN_VALUE and longs
+   past 2^53 are not rt-long?: the code-5 field door throws ClassCastException at load).
+5. F2 (lane B's floor fix + the cell-928 soundness fix) lands at CP19 on its own speed gate; this tree's records are
+   minted without it.
+6. Source-map tool trap after jolt compile_forms (lane C): attach_end (scripts/vs-wasm-leg 2537-2570) `unreachable` with
+   r0 among the windows; repro `VS_SESSION_KEEP=1 bin/vs run bench/jolt/compile_forms.clj` (~40 min).
+   **Next commands** (in the worktree): `python3 toolchain/records.py check records` (expect stale 0 · doubled 0);
+   `bash scripts/check-unresolved-callees`; an eve install alone: build `python3 toolchain/served-stream records records
+   <d>/s $PWD`, then `{ printf 'inst 6 8\neve.vsrb'; printf 'quit 4 0\n'; } | term/hosts/c/vs-embed --exec-load abi --dir
+   <d>/r0::/ ~/.cache/vs-hosts/dev-image/a1e26109de831770-<HEAD:records16>/byform.wasm session lazy macros x.vs` with
+   eve.vsrb copied into <d>/r0 (0 E expected). Kept for the next agent: /home/user/w/cp18/cp17pair (CP17's nine pair files,
+   for A/B), /home/user/w/cp18/keep/ (logs), /home/user/w/cp18/meas/ (probe logs), the dev images
+   ~/.cache/vs-hosts/dev-image/a1e26109de831770-* and 9556c54e4560cc06-366658fcb03191dd. Drivers:
+   specs/fold-fix/cohost-parfuse/cp8/land-cp18.sh, cp18-tests.sh, cp18-provenance.py, cp18-attr/. dprint: no config in this
+   tree (it comes with the branch's lint merge, item 1), so this LOG is not dprint-formatted.
+
+## 2026-11-23 2:30-6:30 PM ET — streams 1 and 5 (one agent, fresh box): the tree at stale 0, the sliced and split eve mints PROVEN, eve's install traps root-caused
+
+Branch `claude/zealous-lamport-t99phl` (from `claude/pensive-einstein-3n121g` db433ce18d; main 2ff1489375 merged at
+e486259671). Box: 4 cores, 16 GB, fresh (`term/hosts/c/build`, the pinned lint tools; `bb lint` rc 0).
+
+### The tree
+
+- `records.py check records` at the start: 15,164 definitions · stale 67 · doubled 0 (re-derived). Now: 15,258 · stale
+  0 · doubled 0 (5cb7bcc3aa). The seven stale compiler files harvested on CP18's builder (1,105 s, 0 E); boot and
+  program_runtime re-encoded K1 (parity 479/479 and 3,031/3,031 equal). These records carry F2 (the sources do).
+- The tree's program_runtime records need kernel exports CP18's kernel lacks (`bake: kernel.hm_cur_init not a kernel
+  export`): every pair from this tree needs the kernel leg (K1 rebuild: 288 s here; cc4bbbed80e69ea2, 402,859 B).
+- Fixed on the way, each at its producer: `kernel-records` took a sha16 minter that check rejects (480 boot records
+  stale; 08de13021c); `byform-link`'s side-by-side checks raced on a cold `$TOOLS` (`Bus error`, THE ARM CHECK FATAL
+  over a VALID pair; 09622c68da); `kernel-census` reused a stale span plan after a port edit (56 of 479 defns failed;
+  354a2c88f2) and now runs its chunks on N jobs (boot 332 → 70 s, encode.out byte-identical; 0b131180f); `kernel-records`
+  kept a removed defn's record (5cb7bcc3aa).
+
+### Item 1 — PROVEN: sliced and split eve mints equal the serial mint
+
+Probe 2 (68fdc7689570d17e), eve files 1-75, position files off: sliced vs serial 0 files differ, split vs serial 0;
+E 0 everywhere; walls serial 1,186 s · sliced 788 s · split 546 s. Three producers fixed (late-body `order`; a rest arm
+judged per session → RECORDS_VANAMES; body-qualified closures in eve-mint-par). Details and the correction of a wrong
+first mechanism: `docs/build-as-library.md` §5. Full-eve serial vs split: at CP19 (below).
+
+### Item 2 — eve's install traps: ROOT-CAUSED
+
+Re-derived on the probe: 547 of eve's 2,045 install statements trap, 97 in `vs.interop/register-class!`; every thrown
+name is a record loaded without a row. Producer: link-flavored fn records (no invoke.d0-d3) — 58 of vs.interop's 60, 102
+of eve.atom's 134 — from fast-loop harvests (a2ba00de61) and mints before 635fffd0c1; the ABI loader gives them no row,
+their Var never publishes. After the install `vs.interop/registry` is an empty atom. Math/StrictMath only exposed it: the
+embedder answered a request with its LAST form, and Math.vs's register-class! was the stream's final module — moved off
+the end, the same 549 traps read E 0. Fixed (c0612ab479): the harvest refuses eve-closure sources; eve's bundle refuses a
+link-flavored fn module; vs-embed answers the FIRST trapped form. (A macro-time "hang" I reported was a phantom: the
+second defmacro's compile, > 5 min at 99% CPU, is the eve compile wall — item 3, unexplained.) The bisect: a delegated
+session, 4 installs; census reproduced here.
+
+### CP19 — change list (rule 22), and the one open input
+
+1. Kernel leg (K1): stream 7's kernel exports the tree's program_runtime records need; with F2's kernel edits.
+2. The records at 5cb7bcc3aa (the corpus incl. small_vector_tuple's fix cae6a6460 and stream 8's fixes; boot,
+   program_runtime).
+3. `.unresolved-callees`: delete `vs.analyzer-scope/char-code-at-0` (the probe link: 1 STALE).
+4. `toolchain/eve-closure.txt`: java/lang/StrictMath.vs and Math.vs back at 129-130; the eve family re-minted on CP19's
+   dev image (loader flavor) — serial and split, diffed and timed (the full-scale proof of item 1).
+5. Validation: SPEED-GATE; named tests on `--jobs 4` (CP18's 14 + small_vector_tuple, door_tuple,
+   with_redefs_reaches_callers, analyzer_nonascii_name, qualified_macro_heads); stream 8's self-test breadcrumb row and
+   `check-mesh-link`; eve's install 0 traps; blob_enc / shape_list; quick smoke; vanilla hashes at 1 and 4 workers.
+6. Landed through `toolchain/vs-build --land <work> <commit> --kernel --tests …` (BUILD-CUTOVER.md C1's receipt).
+
+**Open: F2.** The tree carries it (six commits 805abc582f…05062b22e9; its owner measured 1.08 / 1.13 / 1.11 alone, STOP at
+1.034). A revert for CP19 conflicts in jit_wasm.vs (three hunks: w5-holds? / w5-num-consumer? / w5-rel-free? are built
+on it) — a semantic conflict in the F2 owner's in-flight code (procedure.md §2: reported, not resolved here). CP19 waits on
+the F2 owner (claude/gracious-babbage-0odvl3, streams 2/3/4/7) for either F2 passing its gate alone or their revert, and
+merges their handover in the same build.
+
+Kept for the next agent: `/home/user/w/{probe.sh,probe2.sh,kleg.sh,proof.sh,rewrite.sh,ab-install.sh}`, probe images
+`/home/user/R/probe/link` (4015a349) and `/home/user/R/probe2/link` (68fdc768), proof logs `/home/user/w/proof2`.
+
+## 2026-11-23 2:40–4:25 PM ET — streams 6 and 8 (one agent): stream 6 item 1 root-caused; stream 8's probe pair P8 measured
+
+Provenance: valuescript `claude/blissful-ritchie-cp130i` from `db433ce18`; atom.broker `claude/blissful-ritchie-cp130i`
+= b4ff5be + patches 0001–0006; JDK 21.0.13, node 24.22.3, wasmtime 45.0.1, wabt 1.0.39; a fresh box (nothing from the
+handovers' kept files survived).
+
+### Stream 6 — item 1 CLOSED at its producer (CORRECTION: not EveBackedVector's in-image behaviour)
+
+The in-image cohost seat was **retaken as `:clj`**: `cohost.shim` requires `cohost.hosts.auto`, which on a `:clj` reader
+loads `cohost.hosts.jvm`, whose top-level `install!` reset the `:teavm` adapter `hosts.teavm` had installed. As `:clj`,
+`boot!` wants the Eve fill and requires `cohost.memory-eve`; with 0004 EveBackedVector refused, the require failed inside
+`try-all` and the fill stayed off (221); with 0005 it compiled and core booted over Eve collections (166, 139 errors).
+Fix: `hosts/jvm.clj` installs only when no adapter is installed (atom.broker `8dec2a769` = patch 0006; cohost.cljc
+`af4b1be`). Cohost mini (wip25 step 3) per variant — `specs/sister/d1-cohost-mini.sh`:
+
+| variant                     | ADAPTER | battery | COHOST-EVAL | boot errors |
+| --------------------------- | ------- | ------- | ----------- | ----------- |
+| V0 0004                     | :clj    | 221/221 | 4/4         | 0           |
+| V5 0004+0005                | :clj    | 166/221 | 3/4         | 139         |
+| VP static Map.of only       | :clj    | 221/221 | 4/4         | 0           |
+| VR Comparator.reversed only | :clj    | 221/221 | 4/4         | 0           |
+| VF0 0004+0006               | :teavm  | 221/221 | 4/4         | 0           |
+| VF5 0004+0005+0006          | :teavm  | 221/221 | 4/4         | 0           |
+
+The JVM cohost preflight runs the body's own seat, so it was retaken too. With 0006 it censuses the seat's load:
+1422/1422 refused 0 (battery 221). With `cohost.memory-eve` required explicitly: 1525/1525 refused 0 with 0005,
+1518/1525 refused 7 without (the seven 0005 resolves). Full wip25 on 0005+0006: MINI 168, EVEFILL 13/13, OPEN 40/40,
+EXC 28/28, FNSIZES x3, DIVCHECK x2, COHOST-PAST-NS-EVAL YES, COHOST-EVAL 4/4, BATTERY 221/221, PREFLIGHT-REPL
+1372/1372; PREFLIGHT-COHOST FAIL only on its `1699` literal. **Open (operator):** the gate's target — 1525 with the
+explicit memory-eve require (recommended), or 1422 as written. Not edited. Item 2's sister image + sister tests: next.
+
+### Stream 8 — probe pair P8 (`specs/fold-fix/cohost-parfuse/cp8/probe-s8.sh`)
+
+The tip held 67 stale records (F2, A2, D3, W3-D and stream 8's edits over CP18's records) and kernel inputs past
+CP17's kernel, so P8 carries them all: kernel-rebuild K1 `cc4bbbed80e69ea2` (282 s; runtime.wasm = CP18's `cba89232`),
+ports re-encoded (boot 472→480, program_runtime 3017→3032, parity 3031/3031), harvest of seven corpus files (stale 0),
+records.py check 15,258 definitions · stale 0 · doubled 0, link 628 s, land: builder `d348c7de9fc30869`, core
+`0e45dc54ab27f5d9`, SPEED-GATE ratio 1.13 STOP (the tip's F2; CP18 measured 1.12 with F2) — pair complete, not installable.
+
+| check                       | CP18           | P8                                  |
+| --------------------------- | -------------- | ----------------------------------- |
+| with_redefs_reaches_callers | —              | pass                                |
+| analyzer_nonascii_name      | —              | pass                                |
+| qualified_macro_heads       | —              | pass                                |
+| pscr_agg (with-redefs row)  | 166/1          | pass                                |
+| door_tuple                  | 38/42          | 41/42 (meta :tag row, below)        |
+| pkt_a2_numbers              | 240/4          | walls 60 s; 240/4 at a 1800 s bound |
+| self-test                   | 87 ok · 1 FAIL | 84 ok · 4 FAIL (below)              |
+
+- **self-test**: `core link` ok on both. `user macro breadcrumb`: CP18 rc 3; P8 compiles, but the map carries only
+  `um.vs:7:*`, not `um.vs:5:3 inc2` — still open. `eval def / nil` and `test summary drift`: NEW on P8 — `(println "a")`
+  printed no newline: D2's `f_wline` gave fd_write two iovecs once, and wasmtime 45.0.1 writes one iovec a call
+  (`nwritten` 1, /home/user/w/iov/t.wat). Fixed (`a25f879ab`, loop on nwritten; logic checked as WAT) — proof rides the
+  next probe pair. `windowed compile`: ok on CP18 and P8's first run, FAIL once under load — not a defect claim.
+- **door_tuple** `(nil? (meta ^Stats [1.5 2 3 4]))` (TUP-2): JVM 1.12.0 answers `{:tag user.Stats}` (the :tag
+  evaluated: `(= Stats (:tag m))` true); VS answers `{:tag Stats}` (a symbol: analyzer.vs lit-meta-wrap's
+  meta-tag-quoted), and the typed-tuple arm does not fire on P8. Other literal meta matches JVM. Open (operator): TUP-2
+  and the :tag quoting both depart from the 2026-10-04 ruling "expression metadata as in Clojure".
+- **pkt_a2_numbers**' four rows are `hash` of numbers: the test expects Clojure's hasheq (= JVM); VS hashes by eve's
+  scheme (program_runtime.vs:4288, 13364: "Merkle Phase 2 … plan §1b", identical across VS / eve-JVM / eve-CLJS). Not a
+  slip — two decisions disagree; no persisted layout depends on it. core.vs:21039's header still claims Clojure's hash
+  (stale). Open (operator).
+- kernel-rebuild sourced no `art_sha_prime` (`87b11d636`): its symtab check died silently every rebuild.
+- Not yet run on P8: check-mesh-link (running), jolt compile_forms.
+
+## 2026-11-23 5:20–6:10 PM ET — stream 8: probe pair P9 PROVES the fixes; hand-off to the pipeline agent for CP19. Stream 6 reopened (operator)
+
+Provenance: valuescript `claude/blissful-ritchie-cp130i` at `2be1d6747` (+ test rows `111c9431c`); P9 = P8's records and
+kernel (no kernel input moved) + boot / program_runtime re-encoded + analyzer harvested; records.py check 15,261
+definitions · stale 0 · doubled 0; link 427 s; land: builder `8ffc41a331d08880`, core `a509ab7f9713d1d3`, **SPEED-GATE
+0.97 PASS** (P8 1.13 STOP). Driver `specs/fold-fix/cohost-parfuse/cp8/probe-s8.sh` (P9 parameters in its header).
+
+| check                                 | CP18           | P8             | P9                                       |
+| ------------------------------------- | -------------- | -------------- | ---------------------------------------- |
+| self-test                             | 87 ok · 1 FAIL | 84 ok · 4 FAIL | **87 ok · 1 FAIL** (breadcrumb row only) |
+| door_tuple                            | 38/42          | 41/42          | **pass**                                 |
+| with_redefs_reaches_callers           | —              | pass           | **pass**                                 |
+| analyzer_nonascii_name                | —              | pass           | **pass**                                 |
+| qualified_macro_heads                 | —              | pass           | **pass**                                 |
+| pscr_agg                              | 166/1          | pass           | **pass**                                 |
+| pkt_a2_numbers (VS_TEST_TIMEOUT=1800) | 240/4          | 240/4          | **244/1** (the -0.0 hash row, eve-wide)  |
+| check-mesh-link                       | 29 ok · 7 FAIL | 27 ok · 9 FAIL | 28 ok · 8 FAIL                           |
+
+**For CP19 (proven on P9):** `a25f879ab` println's newline (self-test eval def / nil + test summary drift green;
+thread_smoke answers back), `2be1d6747` literal :tag evaluated (door_tuple 42/42), `111c9431c` hash rows, `87b11d636`
+kernel-rebuild sources art_sha_prime, plus D4's written fixes the earlier entry lists (with_redefs, nonascii, qualified
+heads, door longs, core-link self-test row) — all green on P9. `3dd756f47` (mesh image / TCB) moves image_globals off 0
+but the side files stay 0/6: the link links over the BUILDER template (~9,100 globals: hello image 9,102, snap 9,253)
+where transform.py's input is the plain link (1,762; image 910) — the snapshot must choose its globals after the live
+walk to match (the earlier entry's point (c)); not fixed.
+
+**Still open in stream 8:** `user macro breadcrumb` (P9 compiles; the map carries um.vs:7:* only, not `um.vs:5:3 inc2`);
+pkt_a2's walled 60 s compile at the default bound (stream 1's E15b / Math closure item); the -0.0 hash row (eve's
+canonical bytes keep -0.0's sign on every eve host while (= 0.0 -0.0): an eve-wide decision); jolt compile_forms not run.
+
+**REGRESSION ON THE TIP, not stream 8's (for the pipeline agent / stream 2):** `(println (vec (->> [1 2 3] (map inc))))`
+alone → `RUN-TRIP form 0 quot` on P8 and P9; `(vec (map inc [1 2 3]))`, `(into [] (map inc) …)`, `(quot 7 2)` answer;
+CP18 answers [2 3 4]. Only `->>` trips — the threading macro's expansion path (the tip's macros.vs: A2's byte loop
+1f9eda6e2 "WIP, UNPROVEN", the splice detection). check-mesh-link's burndown_probe_thread_last answers row and
+`vs test burndown_probe_thread_last` (WALLED run: form 9 quot) are this. Must not reach CP19 unfixed.
+
+**Stream 6 — item 1 REOPENED (operator, 2026-11-23: "We want sisters to always be working with the eve memory model in
+which they sit").** 0006 (seat keeps :teavm) is right but, alone, leaves the Eve fill OFF on the seat. Target now: the
+TeaVM seat boots with the fill ON. Measured: JVM seat with `boot!` wanting the fill on :teavm → battery 221/221,
+preflight 1526/1526 refused 0 (memory-eve loads naturally). In-image, three blockers peeled in order: (1) an Eve
+deftype's static getBasis not reflectable (Compiler.emitValue) — FIXED by the supplier opening IType classes;
+(2) Reflector/invokeNoArgInstanceMember on an eve.vec.EveVector ("meta", "count") traps `dereferencing a null pointer`
+in Method.invoke — the generator wrote a NULL caller (ReflectionMetadataGenerator `!reflection.isCalled`) because the
+type never reaches Method.invoke's receiver in build-time analysis (instances meet the Reflector only from run-time
+code); two ReflectionDependencyListener seeds (receiver seed in handleInvoke's consumer; IType Class values forwarded
+from allClasses) left the image byte-size unchanged and the trap in place — next: confirm the listener's consumers fire
+(the image has no eve.vec.EveVector.meta…@caller); (3) an Eve map embedded as a code constant ("Can't embed …
+[Leve.region.TeavmHeap;") — likely downstream of (2). The unproven edits: `specs/sister/experiments/s6-eve-fill-teavm-wip.patch`
+(boot.cljc fill policy, OpenReflectionSupplier IType rule, the listener seeds; three checkstyle LineLength lines in it).
+Item 2 (sister image + sister tests) and item 3 (basilisp's mailbox leg) not started.
+
+## 2026-11-23 6:00-8:05 PM ET — streams 1 and 5: eve's install traps closed at their producers; item 3 root-caused; item 8 ports landing
+
+### Eve's install, every trap's producer (each re-derived on a probe)
+
+- **The family overlaid, not replaced** (a944ce85d0): `write --forms` deletes nothing, so a whole-family re-mint kept 46
+  orphan closure records and one stale link-flavored copy; eve-mint / eve-mint-par now remove the family's records before
+  writing. Full family, loader flavor, probe 2: bundle refusals 35 → 0, `register-class!` traps 97 → 0.
+- **Statements emitted in link flavor** (ce51ce3794, `library` posture): under `macros` only a form that loads now got
+  the loader's flavor; an installed statement minted a closure from its bare content cid and the chain threw it. The eve
+  mints now pass `library` (every form loader-flavored; a program's compile unchanged). Probe 3 (e39123abf7f2ef52), eve
+  1-75, same install: without `library` 77 traps (`E 6 0 5 … clo-adaa98e8663d0b59`), with it **0 traps, no E row**.
+- **Protocol tables filed under a `declare`** (2a1c41e8cf): `write`'s reach rule re-homed value defs too; eve.flat.chunk's
+  IHandlePos / IRecordInfo / IMapSource tables ran ahead of their protocol's atom def. Value defs now stay; eve's bundle
+  refuses a table registered ahead of its protocol. Full family re-written: the 9 `@` traps → 0, 395 → 386 (= the link
+  flavor above, those sessions predating `library`).
+- **The embedder answered a request's last form** (c0612ab479) and **was never rebuilt** (697279a14f, `build --if-stale`).
+
+### Item 3 — the eve compile wall: ROOT-CAUSED (a delegated probe; fix written, not built)
+
+A trip unwinding through `swap!`'s pinned region leaks the reader's epoch pin (core.vs `prog-h-state-swap-loop!` pins;
+a trip is re-thrown past `rt-epoch-unpin`). A session keeps going, min-safe freezes, the tally's zero-queue grows past
+TALLY_ZQ_CAP/2 and every toss flushes a walk of the whole queue that frees nothing. After eve's install (385 leaked pins)
+a one-line `def` took 71 s and a `defmacro` 181 s; with the pins released, 0.15-0.26 s. Reproduced with no eve:
+`(declare g) (def a (atom 0)) (def z (swap! a (fn [x] (g x))))`. With the install's traps closed (above) the install
+leaks nothing; a trip in any session still freezes reclamation. The probe wrote a kernel fix (per-thread pin notes in
+retire.vs + `retire_thread_unpin_all`, `tally_pins_reset`, boot.vs `ses_unpin` at each request's end) as
+`session-trip-unpin.patch` in worktree-agent-a965b275a48eee9d5 (1b6cfea142) — not merged here: its commit went in after
+a refused first attempt, so its merge is the operator's; the patch is reviewed against rule 12 before any build.
+
+### Item 8 — the build in `.vs`
+
+- records.vs `check`: byte-identical to records.py check (re-derived here: same 5 lines, both exit 1; 143 s vs ~12 s).
+- session-start.vs build side: 7 of 7 comparisons byte-identical (968 lines; 5aa72dd63a). Python file kept: its boot is
+  the native lane's C2, its write waits on records.vs `write`.
+- pmint2 / mint-records / vs-build planner: ported and plan-identical (1,260 lines) but UNCOMMITTED — the commit was
+  refused by the session's permission check; staged in worktree-agent-a678bd0fa0b9a65c7, the operator's to land.
+- The `.vs` records verbs run 19-31× the Python's wall (correct, slow): a cost on the harvest path, open.
+
+### CP19 change list, revised
+
+Adds to the 2:30-6:30 PM entry's list: the `library` posture (boot K1 records in the tree); the eve family re-minted with
+`toolchain/eve-mint` (family replaced, `library`) on CP19's dev image, Math/StrictMath back in the closure; validation adds
+eve's install: 0 traps. Open as before: F2 (its owner's).

@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-345 2 1 43 1 61 vs.jit-wasm/w5-guard-on?
-370 2 1 38 1 104 and
-456 2 1 77 1 97 vs.jit-wasm/w5-guard-smask
-547 2 0 25 0 82 vs.jit-wasm/w5-guard-has?
-956 2 1 38 1 104 and
-960 0 0 0 0 0
+b0+15 2 1 43 1 61 vs.jit-wasm/w5-guard-on?
+b0+34 2 1 38 1 104 and
+b0+120 2 1 77 1 97 vs.jit-wasm/w5-guard-smask
+b0+208 2 1 62 1 103 vs.jit-wasm/w5-guard-has?
+b0+608 2 1 38 1 104 and
+b0+612 0 0 0 0 0

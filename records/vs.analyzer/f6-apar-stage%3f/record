@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-apar-stage?
 source src/vs/analyzer.vs
 span sha256:7cb52ba125497a9687fa0d7108ec3fe5db029c13d868930cedf714f160331c38 415
-order 383
 module fn fn.wasm sha256:6e734498e27aa0fe248fa607e09b210d4c258c001deba43f42d545d1110cdecb 1420 kind=1
 leaf fn 0 "vs.analyzer/f6-walk-ns"
 leaf fn 1 "lookup-value"
@@ -19,4 +18,4 @@ leaf fn 11 "values-equal"
 leaf fn 12 "vs.analyzer/f1-arg-purity"
 inline vs.analyzer/f1-step-pure?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,8 +2,7 @@ vs-record 1
 name vs.reader/vs-hex-chars
 source src/vs/reader.vs
 span sha256:7ff455952bc8627b7054a93c43beb7f7834c71619ae77ea853dffb2889de2487 45
-order 34
 module value value.wasm sha256:08bcd49924d3000148a82b9d8c723dc3c0b4edce237ecc9043e7eedcfc83ca07 341 kind=2
 leaf value 0 "0123456789abcdefABCDEF"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -1,0 +1,21 @@
+vs-record 1
+name vs.core/prog-h-gensym-label
+source src/vs/core.vs
+span sha256:140ab38f3bd4289b6b33fd57c47ce6545acd8e9b3367f101124fafe2b904f2c5 258
+module fn fn.wasm sha256:ade6473249e6f75e51219f844955101673bb390b05318a24f215bd90007dbae5 1050 kind=1
+leaf fn 0 " vs-gensym-tag"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-atom-new"
+leaf fn 5 "vs.core/rt-var-put-absent!"
+leaf fn 6 "vs.core/rt-atom-peek"
+leaf fn 7 "vs.core/rt-gensym-next"
+leaf fn 8 "vs.core/rt-str1"
+leaf fn 9 " vs-gensym-k"
+leaf fn 10 "vs.core/rt-atom-write!"
+leaf fn 11 "vs.core/rt-scat"
+inline vs.core/prog-h-gsym-k
+inline vs.core/prog-h-gsym-tag
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

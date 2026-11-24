@@ -1,11 +1,13 @@
 == fn
 vs-pos 1 relative
-341 2 2 32 2 44 vs.wasm.backend/lsym
-366 2 2 45 2 57 vs.wasm.backend/lsym
-391 2 2 18 2 58
-398 2 2 3 2 90 vs.wasm.backend/dcall-form
-400 2 2 59 2 75
-409 2 2 3 2 90 vs.wasm.backend/dcall-form
-411 2 2 76 2 89
-418 2 2 3 2 90 vs.wasm.backend/dcall-form
-453 0 0 0 0 0
+b0+11 2 2 32 2 44 vs.wasm.backend/lsym
+b0+27 2 2 45 2 57 vs.wasm.backend/lsym
+b0+35 2 -6 14 -6 36 vs.jit-wasm/ir-call-argc
+b0+39 2 2 45 2 57 vs.wasm.backend/lsym
+b0+43 2 2 18 2 58
+b0+47 2 2 3 2 90 vs.wasm.backend/dcall-form
+b0+49 2 2 59 2 75
+b0+55 2 2 3 2 90 vs.wasm.backend/dcall-form
+b0+57 2 2 76 2 89
+b0+61 2 2 3 2 90 vs.wasm.backend/dcall-form
+b0+87 0 0 0 0 0

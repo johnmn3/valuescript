@@ -631,11 +631,16 @@ def units_of(sdir, out, reqsrc, every=False):
             first = (u.get('idxs') or [u['r0']])[0]
             key = ('own', recs[first]['form']) if lo <= first < hi else ('late',)
             groups.setdefault(key, []).append((first, u))
+        # A LATE BODY'S ORDER IS ONE VALUE, 1000000 (2026-11-23): its rank among the request's late units counted the
+        # bodies THIS session framed there, and a sliced emit's session frames a subset — MEASURED (eve's first 75 files,
+        # serial against 4 slices): 101 records apart, `order 1000001` against `order 1000000`, nothing else. Every
+        # consumer sorts a form's units by (order, name) (evestream), so one value for every late unit is the same
+        # load order the name-sorted rank gave, whatever session framed which body; a body re-homed by reach (below)
+        # was already written 1000000
         for key, us in groups.items():
             us.sort(key=(lambda fu: fu[0]) if key[0] == 'own' else (lambda fu: fu[1]['name'] or ''))
-            base = 0 if key[0] == 'own' else 1000000
             for rank, (_, u) in enumerate(us):
-                u['seq'] = base + rank
+                u['seq'] = rank if key[0] == 'own' else 1000000
         result.setdefault(src, []).extend(units)
     if every:
         # A DEFINITION FRAMED BY REACH GOES HOME (`write --forms`): a pending root THE DEFERRED EMIT framed in another
@@ -714,7 +719,14 @@ def units_of(sdir, out, reqsrc, every=False):
                         u['idxs'] = stay; u['r0'] = stay[0]; u['nr'] = len(stay)
                     else:   # nothing of its own left but closures: they travel with the first moved name
                         moved_out.setdefault(next(iter(go)), []).extend(stay); continue
-                if u.get('req') not in vreqs.get(u['name'], ()) and isinstance(u.get('req'), int):
+                # only a FN definition is framed by reach (THE DEFERRED EMIT defers fn roots alone): a value def no V row
+                # names — a defprotocol's `<P>--vs-t--<m>` table, a deftype's `--vs-shape` — was analyzed where its form's
+                # request emitted it and stays there. MEASURED (the eve family, 2026-11-23): eve.flat.chunk's IHandlePos /
+                # IRecordInfo / IMapSource tables went to the `(declare …)` form (the earliest chunk request naming them, via
+                # ->Flat*'s lifted closures), ahead of their protocol's atom def: 9 install traps (`@`)
+                own = next((i for i in (u.get('idxs') or range(u['r0'], u['r0'] + u['nr'])) if recs[i]['name'] == u['name']), None)
+                if u.get('req') not in vreqs.get(u['name'], ()) and isinstance(u.get('req'), int) \
+                        and (own is None or recs[own]['kind'] in (1, 3, 4)):
                     # the unit's own definition, framed by reach in a request that did not analyze it
                     tgt = home_req(u['name'], u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr'])))
                     if tgt is not None and tgt in reqsrc and tgt != u['req']:
@@ -957,7 +969,8 @@ def write_unit(root, u, recs, clos, sdir, srcbytes):
     # 2026-11-23: eve.codec/flat-vec->eve-bytes and clo-8d01a18447cffcbb wrote a pos serially and none in a split group.
     # The pos file is debug text no tool reads (the link takes the modules and the record); the kernel keeping a pending
     # root's marks with it is the fix that would bring it back
-    pt = '' if FORMS_WRITE else ''.join(f'== {role}\n{p}' for role, p in poss if p)
+    pt = '' if FORMS_WRITE and os.environ.get('RECORDS_FORMS_POS') != '1' else \
+        ''.join(f'== {role}\n{p}' for role, p in poss if p)
     pp = os.path.join(d, 'pos')
     if pt: open(pp, 'w').write(pt)
     elif FORMS_WRITE and os.path.exists(pp): os.remove(pp)
@@ -1073,6 +1086,13 @@ def cmd_write(sdir, out, root, pairs):
     units, recs, clos = units_of(sdir, out, reqsrc, every=forms)
     ARITY.clear(); ARITY.update({int(f[2]): int(f[3]) for f in parse_rows(out) if f[0] == 'A'})   # count + 64, | 65536 rest
     VANAMES.clear(); VANAMES.update(r['name'] for r in recs if r['name'].startswith('\x01va'))
+    # a split defn's REST ARM is the definition's, not the session's: a sliced emit frames it in ONE session while every
+    # session holds the defn's fixed arms (a reach-framed arity is in all), and a session without the rest arm wrote them
+    # rest-shaped — MEASURED (eve 1-75, 4 slices): vs.interop/invoke's and construct's five fixed arms `rest=1` from the
+    # slice whose copy the merge kept. RECORDS_VANAMES names a file of the rest-arm names every session dumped
+    # (toolchain/eve-mint-par writes it), one a line, added here
+    if os.environ.get('RECORDS_VANAMES'):
+        VANAMES.update(l.rstrip('\n') for l in open(os.environ['RECORDS_VANAMES'], encoding='latin1') if l.strip())
     for _, (s_, _) in reqsrc.items():
         if s_ not in STMT_NS:
             sp = os.path.join(VSDIR, s_)
@@ -1304,7 +1324,8 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
     """templates: after a definition's cache entry (tag 8), tag 9 · namelen · name when the tree inlines it, so THE
     SESSION's cache hit on its source stores its template (boot.vs ses_tmpl); only for a builder whose boot reads tag 9
     (session-start.py asks its .names sidecar for program/iltmpl — an older boot answers an unknown tag with an E row)"""
-    b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0
+    b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0; lf = []
+    defat = {}; preg = []   # a name -> its LAST defining module (the one boot.vs ses_sup keeps) · ptab-reg statements
     tset = template_names(root) if templates else set()
     for form, n in enumerate(names if keep_order else order_defs(root, names)):
         d = def_dir(root, n); r = read_record(d)
@@ -1313,12 +1334,19 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
         # at.vs's session link 172 unresolved callees and a missing closure)
         if r['link'] == 'drop-hc' and not keep_drophc: continue
         mods = def_modules(d, r)
+        # THE INSTALL BUNDLE (keep_drophc: eve's, run by the ABI loader): a fn module without invoke.d0-d3 (the link
+        # flavor) gets no row there, its Var never publishes and every by-name call throws its name (vs-embed
+        # table_fill; backend.vs invoke-defns). Refused here, loudly, instead of 547 silent install traps (2026-11-23)
+        if keep_drophc:
+            lf += [mod_name(m, r) or r['name'] for m, mod, _, _ in mods if mod_kind(m) in (1, 5) and b'invoke.d0' not in mod]
         for m, mod, lv, sites in mods:
             nm = mod_name(m, r).encode('latin1')
             b += enc_u(1) + enc_u(form) + enc_u(mod_kind(m)) + enc_u(len(nm)) + nm + enc_u(len(lv))
             for leaf, ss in zip(lv, sites):
                 b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
             b += enc_u(len(mod)) + mod; nrec += 1; nleaf += len(lv)
+            if mod_kind(m) in (1, 2, 3, 4) and mod_name(m, r): defat[mod_name(m, r)] = nrec
+            elif mod_kind(m) == 0 and lv and b'vs.core/prog-h-ptab-reg!' in lv: preg.append((nrec, lv[0].decode('latin1')))
             if m.get('arity'): b += enc_u(10) + enc_u(m['arity'] | (0x10000 if m.get('rest') else 0))   # THE ARMS: the arm count (+ 64), | 65536 a rest def; boot ses_install's tag 10
         for m, _, _, _ in mods:
             if m.get('cid'):
@@ -1333,6 +1361,15 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
                 for dep in deps: x = dep.encode('latin1'); b += enc_u(len(x)) + x
                 nent += 1
                 if r['name'] in tset: b += enc_u(9) + enc_u(len(nm)) + nm; ntpl += 1
+    # A PROTOCOL TABLE REGISTERED AHEAD OF ITS PROTOCOL (eve's install bundle): the statement swaps an unbound protocol
+    # and throws at `inst` — refused here, loudly (2026-11-23: 9 of 131 in the eve family, records.py write's reach rule)
+    late = [(k, p) for k, p in preg if defat.get(p, 1 << 30) > k]
+    if keep_drophc and late:
+        raise SystemExit(f'RECORDS-BUNDLE: {len(late)} protocol-table registrations ahead of their protocol\'s def (first '
+                         f'{late[0][1]}, module {late[0][0]}) — records.py write filed them under an earlier form')
+    if lf:
+        raise SystemExit(f'RECORDS-BUNDLE: {len(lf)} link-flavored fn modules (first {lf[0]}) — re-mint their sources with '
+                         'toolchain/eve-mint (loader flavor: invoke.d0-d3)')
     b += enc_u(0)
     open(outp, 'wb').write(b)
     print(f'RECORDS-BUNDLE: {outp} {len(b)} B · records {nrec} · leaves {nleaf} · entries {nent}'
@@ -1853,6 +1890,25 @@ def cmd_check(root, builder_of_record=None, quiet=False):
             why.append((n, f'minted by {p[:16]}, unverified: no record of {src} shows it reproducing the output of the'
                            f' tree\'s builder of record {str(bor)[:16]} (a copied or fresh-root record)')); continue
         nbor += 1; equiv.add(p)
+    # A LIFTED CLOSURE NAMED IS A LIFTED CLOSURE CARRIED: every `clo-<cid>` a record names as a leaf is a module some
+    # record carries (its own `_/<cid>` record, or a module of another's). The deferred emit files a closure under the
+    # definition framed before it, sometimes another source's; a re-mint of that other source alone (toolchain/eve-mint
+    # over a sub-list) rewrites the carrier without it and orphans the namer. MEASURED (CP18, 2026-11-23): vs.interop
+    # re-minted alone (960308f11d, then CP18's step 4) dropped 8 closures java.util.AbstractMap's records name (CP17 carried
+    # them in vs.interop/invoke, invoke*, -read-builtin): eve's bundle install answered `E 6 0 5 … register-class!` and
+    # every eve program failed — while this check read stale 0
+    carried = set(); named = {}
+    for d, r in defs:
+        if r['name'].startswith('clo-'): carried.add(r['name'])
+        for l in open(os.path.join(d, 'record'), 'rb').read().decode('latin1').split('\n'):
+            if l.startswith('module clo-'): carried.add(l.split(' ', 2)[1])
+            elif l.startswith('leaf '):
+                m = re.search(r'"(clo-[0-9a-f]{16})"$', l)
+                if m: named.setdefault(m.group(1), r['name'])
+    for c, n in sorted(named.items()):
+        if c not in carried:
+            why.append((n, f'names the lifted closure {c}, which no record carries (a re-mint of its carrier\'s source'
+                           f' alone dropped it): re-mint the closure\'s sources together'))
     members = [bor] + sorted(equiv)
     for d, r in defs:
         bd = os.path.join(d, 'built'); n = r['name']

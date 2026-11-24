@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-pp-deep?
 source src/vs/core.vs
 span sha256:aaed1b8e811df3bcb808a5d40ec0b2c70b0a0db660f1afdf76901d13100c2120 101
-order 2770
 module fn fn.wasm sha256:c3e500c95a9f8c08d7b7116c22e90534cd0c3ed26bdf3e0576e528f4464d1150 544 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-int"
 leaf fn 3 "greater-or-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

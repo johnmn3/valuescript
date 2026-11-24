@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--vary-meta--2
 source src/vs/core.vs
 span sha256:d0450b9a6ec29e36de2c817bac6cd359db0259145ed721a42f602716a83bf03f 85
-order 428
 module fn fn.wasm sha256:a195d8d9d1e869e00408e4b69dadebedd82a82b06bd0141302ce479a8e539353 418 kind=1
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/rt-call1"
 leaf fn 2 "vs.core/prog--with-meta--2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

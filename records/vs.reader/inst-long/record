@@ -2,11 +2,10 @@ vs-record 1
 name vs.reader/inst-long
 source src/vs/reader.vs
 span sha256:5d625acaa55b251308b7d98109132bc38df7c1682f4bce9e8979ba8a5812a2ea 121
-order 104
 module fn fn.wasm sha256:c5f6347ce23c82ef8c9799867ed3fc11243e82b2f00c4e7066c7d672def87684 730 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "str"
 leaf fn 3 "vs.core/rt-int-token"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-direct-pushv
 source src/vs/analyzer.vs
 span sha256:c69c9286cacdf3d0488903c389daa21303ff4100c7d38c2489120b3284ef9af9 140
-order 370
 module fn fn.wasm sha256:37acf9a4770489ab08e8da52863b9e7caebd0c112b68011e10a313df2025d2a4 769 kind=1
 leaf fn 0 "deref"
 leaf fn 1 "form-count"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.analyzer/make-vector"
 leaf fn 6 "reset!"
 inline vs.analyzer/f1-acc-from
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

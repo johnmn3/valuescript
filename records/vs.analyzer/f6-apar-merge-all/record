@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-apar-merge-all
 source src/vs/analyzer.vs
 span sha256:5489d22b10b1310f5333f6a3daaabc9a64322623c66b2f59c8012c21f5e3fd13 292
-order 396
 module fn fn.wasm sha256:9d238c9cfcf2c13e86fe614c639d07b51dbf1dd62367d5a5bafc0d6e86b833f8 814 kind=1
 leaf fn 0 "vs.analyzer/f6-apar-merge-once"
 leaf fn 1 "js-nth"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.analyzer/reader-accum-push"
 leaf fn 4 "vs.analyzer/make-vector"
 inline vs.analyzer/f6-apar-v3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

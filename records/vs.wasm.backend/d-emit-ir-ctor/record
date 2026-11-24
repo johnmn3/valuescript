@@ -2,9 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-ir-ctor
 source src/vs/wasm/backend.vs
 span sha256:94aea8d9cbc8c96015f2b95f6338425f61c544b22d311e2ef4b4055d84731925 2701
-order 287
 module fn fn.wasm sha256:93e7ea0b40b2c47b960d28e14a6167a36f5b1ab287a4372553ec5872374c1b08 8184 kind=1
-module clo-94235c47c59115af clo-94235c47c59115af.wasm sha256:a61c71560fda7de353a9ea07895965ec3ec71eeb43a54ec144f9fecbd3d34af3 419 kind=1 cid=clo-94235c47c59115af capc=1 argc=1
+module clo-94235c47c59115af clo-94235c47c59115af.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-94235c47c59115af capc=1 argc=1
 module clo-6ae909aa307c1691 clo-6ae909aa307c1691.wasm sha256:b6a8d8ca4fafb43d10a49229faba79adcb3369dbd6c6638ca0253bb19fd35bfc 423 kind=1 cid=clo-6ae909aa307c1691 capc=3 argc=1
 module clo-7cc50d073704bcc9 clo-7cc50d073704bcc9.wasm sha256:a38d12d99a9c36d84d150b2dca8f5f431155545ea3e00f246e97aced109e7df1 657 kind=1 cid=clo-7cc50d073704bcc9 capc=3 argc=1
 module clo-a99100eb6f1dd3a5 clo-a99100eb6f1dd3a5.wasm sha256:3d994a4216166421c4166129e0773e093827a0ca3cbe52560870ca8ebe0477c1 469 kind=1 cid=clo-a99100eb6f1dd3a5 capc=3 argc=1
@@ -64,6 +63,8 @@ leaf fn 51 "vs.jit-wasm/emit-gap"
 leaf fn 52 "\x02:dsl-gap"
 leaf fn 53 "vs.core/rt-kvmap-own"
 leaf fn 54 "throw-error"
+leaf clo-94235c47c59115af 0 "args"
+leaf clo-94235c47c59115af 1 "vs.jit-wasm/ir-get"
 leaf clo-6ae909aa307c1691 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-7cc50d073704bcc9 0 "vs.jit-wasm/w5-rung-type?"
 leaf clo-7cc50d073704bcc9 1 "vs.wasm.backend/d-emit-rung"
@@ -79,6 +80,7 @@ leaf clo-4f8ea822aca31b75 3 "vs.compiler-utils/dsl-list*"
 leaf clo-4f8ea822aca31b75 4 "vs.wasm.backend/host-type"
 leaf clo-4f8ea822aca31b75 5 "lookup-value"
 leaf clo-4f8ea822aca31b75 6 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-anode-push-field
 inline vs.wasm.backend/d-anode-push-i32
@@ -86,4 +88,4 @@ inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

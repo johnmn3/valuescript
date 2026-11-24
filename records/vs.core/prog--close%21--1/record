@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--close!--1
 source src/vs/core.vs
 span sha256:5c562c2a3d34dd116705cb4b8fbc9a3dd5121e5f61b9792f8798d06c2cff69a9 757
-order 953
 module fn fn.wasm sha256:7e99cc0090e60ec3cf3be8b7e126f4c82744695952401cd131f0b4f6932d5349 1662 kind=1
 module clo-91a69a7c336667ad clo-91a69a7c336667ad.wasm sha256:545ac891348dee9f98d88d1805c0b34f2f7b5b6d22c9f0aba3a648c555bee7c3 655 kind=1 cid=clo-91a69a7c336667ad capc=0 argc=1
 leaf fn 0 "vs.core/rt-map?"
@@ -45,4 +44,4 @@ inline vs.core/prog-h-stream-putters
 inline vs.core/prog-h-stream-state
 inline vs.core/prog-h-stream-takers
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -20,8 +20,6 @@ vs-pos 1 relative
 657 2 7 85 7 113
 664 2 7 50 7 121
 677 2 7 44 7 122 vs.wasm.encode/strv
-770 2 -6 3 0 119
-819 2 7 44 7 122 vs.wasm.encode/strv
 868 2 7 12 7 124 when-not
 881 2 2 3 11 9
 883 2 8 12 8 38

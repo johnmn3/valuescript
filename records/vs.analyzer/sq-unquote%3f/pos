@@ -1,10 +1,9 @@
 == fn
 vs-pos 1 relative
-376 2 1 23 1 47 vs.analyzer/sq-marker?
-949 2 -1 26 -1 40
-1136 2 -1 23 -1 43
-1171 2 -1 26 -1 40
-1187 2 -1 23 -1 43
-1222 2 -1 26 -1 40
-1241 2 1 23 1 47 vs.analyzer/sq-marker?
-1253 0 0 0 0 0
+b0+11 2 0 8 0 50
+b0+44 2 1 23 1 47 vs.analyzer/sq-marker?
+b0+482 2 -49 90 -49 105
+b0+564 2 1 23 1 47 vs.analyzer/sq-marker?
+b0+566 2 -1 44 -1 75
+b0+834 2 1 23 1 47 vs.analyzer/sq-marker?
+b0+846 0 0 0 0 0

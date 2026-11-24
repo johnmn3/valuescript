@@ -1,56 +1,66 @@
 == fn
 vs-pos 1 relative
-348 2 6 11 6 21 vs.wasm.backend/w6k-s
-395 2 6 3 22 71
-397 2 7 13 7 32 vs.wasm.backend/d-w6k-emit-tag
-466 2 6 3 22 71
-468 2 8 14 22 64
-473 2 8 37 8 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch
-549 2 9 12 22 63
-564 2 9 43 9 71
-578 2 9 12 22 63
-582 2 -24 25 -24 61
-597 2 10 49 10 73 vs.wasm.backend/d-w6k-emit-handle-p
-1101 2 -24 25 -24 61
-1105 2 -19 21 -19 65 vs.wasm.backend/d-host-operand
-1120 2 11 55 11 88 vs.wasm.backend/d-w6k-emit-lo-eq
-1607 2 12 30 12 147
-1622 2 12 61 12 138
-1627 2 12 89 12 135
-1651 2 12 61 12 138
-1662 2 12 30 12 147
-1679 2 13 30 22 60
-1694 2 13 61 13 93 vs.wasm.backend/d-w6k-emit-lo-eq
-2181 2 13 30 22 60
-2185 2 14 36 22 59
-2200 2 14 67 14 98 vs.wasm.backend/d-w6k-emit-lo-eq
-2687 2 14 36 22 59
-2691 2 15 42 22 58
-2706 2 15 73 15 97 vs.wasm.backend/d-w6k-emit-lo-eq
-3173 2 16 48 19 87
-3188 2 17 54 17 141
-3193 2 17 81 17 110
-3211 2 17 111 17 140
-3229 2 17 54 17 141
-3236 2 16 48 19 87
-3238 2 19 54 19 86
-3250 2 16 48 19 87
-3257 2 20 48 22 57
-3272 2 20 79 20 124
-3277 2 20 105 20 123 vs.wasm.backend/d-w6k-emit-lo
-3282 2 -9 55 -9 90
-3302 2 20 105 20 123 vs.wasm.backend/d-w6k-emit-lo
-3336 2 20 79 20 124
-3343 2 21 54 21 122
-3358 2 -17 22 -17 95 vs.wasm.backend/slab-guard-form
-3376 2 21 54 21 122
-3391 2 20 48 22 57
-3402 2 15 42 22 58
-3409 2 14 36 22 59
-3416 2 13 30 22 60
-3423 2 -19 21 -19 65 vs.wasm.backend/d-host-operand
-3430 2 -24 25 -24 61
-3437 2 9 12 22 63
-3444 2 8 14 22 64
-3451 2 8 5 22 70
-3463 0 0 0 0 0
+b0+11 2 -27 11 -27 54 vs.wasm.backend/w6k-s
+b0+43 2 6 3 22 71
+b0+45 2 7 13 7 32 vs.wasm.backend/d-w6k-emit-tag
+b0+90 2 6 3 22 71
+b0+92 2 -3 22 -3 131 vs.wasm.backend/slab-guard-form
+b0+94 2 8 37 8 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+b0+146 2 9 12 22 63
+b0+152 2 9 43 9 71
+b0+160 2 9 12 22 63
+b0+164 2 10 18 22 62
+b0+170 2 10 49 10 73 vs.wasm.backend/d-w6k-emit-handle-p
+b0+221 2 -14 89 -14 109 vs.jit-wasm/call-arg
+b0+228 2 10 49 10 73 vs.wasm.backend/d-w6k-emit-handle-p
+b0+320 2 -124 54 -124 70
+b0+327 2 10 49 10 73 vs.wasm.backend/d-w6k-emit-handle-p
+b0+626 2 10 18 22 62
+b0+630 2 -21 45 -21 120 vs.wasm.backend/ld32
+b0+636 2 11 55 11 88 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+1081 2 12 30 12 147
+b0+1087 2 12 61 12 138
+b0+1089 2 12 89 12 135
+b0+1104 2 12 61 12 138
+b0+1112 2 12 30 12 147
+b0+1126 2 13 30 22 60
+b0+1132 2 13 61 13 93 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+1577 2 13 30 22 60
+b0+1581 2 14 36 22 59
+b0+1587 2 14 67 14 98 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+1607 2 -9 55 -9 90
+b0+1623 2 14 67 14 98 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+1650 2 -5 14 -5 24
+b0+1678 2 -16 62 -16 83
+b0+1703 2 -5 14 -5 24
+b0+1732 2 14 67 14 98 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+1759 2 -16 25 -16 57
+b0+1771 2 14 67 14 98 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+2032 2 14 36 22 59
+b0+2036 2 15 42 22 58
+b0+2042 2 15 73 15 97 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+2467 2 16 48 19 87
+b0+2473 2 17 54 17 141
+b0+2475 2 17 81 17 110
+b0+2487 2 17 111 17 140
+b0+2499 2 17 54 17 141
+b0+2503 2 16 48 19 87
+b0+2505 2 19 54 19 86
+b0+2511 2 16 48 19 87
+b0+2515 2 20 48 22 57
+b0+2521 2 20 79 20 124
+b0+2523 2 20 105 20 123 vs.wasm.backend/d-w6k-emit-lo
+b0+2561 2 20 79 20 124
+b0+2565 2 21 54 21 122
+b0+2571 2 -33 22 -33 59 vs.wasm.backend/slab-guard-form
+b0+2583 2 21 54 21 122
+b0+2595 2 20 48 22 57
+b0+2603 2 15 42 22 58
+b0+2607 2 14 36 22 59
+b0+2611 2 13 30 22 60
+b0+2615 2 -21 45 -21 120 vs.wasm.backend/ld32
+b0+2619 2 10 18 22 62
+b0+2623 2 9 12 22 63
+b0+2627 2 -3 22 -3 131 vs.wasm.backend/slab-guard-form
+b0+2631 2 8 5 22 70
+b0+2640 0 0 0 0 0

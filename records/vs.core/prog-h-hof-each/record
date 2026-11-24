@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-each
 source src/vs/core.vs
 span sha256:5d7c7b6279dcaaae61c4cd347324a28e24895730ff4a047c24fffc27aa5fd348 584
-order 657
 module fn fn.wasm sha256:3fa8aa64d038205efac0dfc764e2bb7f58a3a8c0152cce1512c9e554ea02d5fa 1426 kind=1
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
@@ -15,4 +14,4 @@ leaf fn 7 "vs.core/rt-truthy?"
 leaf fn 8 "vs.core/rt-nil?"
 inline vs.core/prog-h-hof-cat
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

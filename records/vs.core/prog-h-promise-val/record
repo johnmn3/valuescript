@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-promise-val
 source src/vs/core.vs
 span sha256:b914937aecd72a6102951c12ea58af782d670c217b224e79a085828b901856cc 142
-order 1661
 module fn fn.wasm sha256:870f626c94a7ce42215754558cfcc445de7ba44b44096f883da7c72503fc1b3e 953 kind=1
 leaf fn 0 "vs.core/rt-vfn?"
 leaf fn 1 "vs.core/rt-clo?"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/rt-seqat"
 leaf fn 6 "values-equal"
 inline vs.core/prog-h-promise-cell
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

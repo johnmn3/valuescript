@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-form-locals
 source src/vs/analyzer.vs
 span sha256:5702b4a8389171dfab6eca8f60f80946444e46d86a4afeb26223e99489152ac7 2404
-order 300
 module fn fn.wasm sha256:354789d61936c9d4b7e3bd79207fa72eea5699f1ee4781cc471e6ae6fb12454d 3964 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
@@ -20,4 +19,4 @@ leaf fn 12 "as->"
 leaf fn 13 "areduce"
 leaf fn 14 "amap"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

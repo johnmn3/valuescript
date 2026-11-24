@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-coll-sorted-set
 source src/vs/core.vs
 span sha256:dba9d7b64124c2c07d638ae23ca5362d9fe6b48db315d1dbb2dc7065471f4f48 169
-order 1066
 module fn fn.wasm sha256:209a90962c0fb16ef89e381123c7856985795b3221cfe4dcfafc970e69497743 619 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-sorted-set0"
 leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 "vs.core/rt-set-assoc"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

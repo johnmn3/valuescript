@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/callees
 source src/vs/wasm/encode.vs
 span sha256:e2bcfa8dff513e9b40fa65d1ec9759594b049f7564b0a43f79078fc4636fabe5 217
-order 158
 module fn fn.wasm sha256:ecfa9997f84e299bdcfa77302cca023bdd2f5afcf875052011d2bd08062b34c9 1126 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.wasm.encode/ks-shims"
 leaf fn 4 "conj"
 inline vs.wasm.encode/shim?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

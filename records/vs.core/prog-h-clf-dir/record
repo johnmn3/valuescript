@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-clf-dir
 source src/vs/core.vs
 span sha256:a8047fd8333a7fec52379a7302cb11bb4aa8fd63521e5bc999dcc65bad8b76a3 1388
-order 1155
 module fn fn.wasm sha256:a62669f43e992e8fa690445d018a1c89051cf3483831a6ac0b0c7410eccdc5ae 5162 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-strlen-gt?"
@@ -50,4 +49,4 @@ inline vs.core/prog-h-cs-char-at
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-throwable
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

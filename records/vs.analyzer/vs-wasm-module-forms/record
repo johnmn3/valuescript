@@ -2,42 +2,41 @@ vs-record 1
 name vs.analyzer/vs-wasm-module-forms
 source src/vs/analyzer.vs
 span sha256:d1b7c7e880fe2dc65e314dcf5b5d2c0acc0f5079da2a26f0b2e69e16fb9bf3f5 1032
-order 784
-module fn fn.wasm sha256:fa737149e0a63df285504654b81e620aedff9b90f4dcc85164e5e681817c62d2 11623 kind=1
-leaf fn 0 "vs.analyzer-scope/nsmod-from"
-leaf fn 1 "vs.analyzer-scope/nsmod-ns"
-leaf fn 2 "vs.analyzer/rt-slurp"
-leaf fn 3 ":require-wasm"
-leaf fn 4 " "
-leaf fn 5 " \xe2\x80\x94 cannot read \""
-leaf fn 6 "\" (looked from the source's directory and the working directory)"
-leaf fn 7 "str"
-leaf fn 8 "vs.reader/reader-error!"
-leaf fn 9 "vs.analyzer/wm-refusal"
-leaf fn 10 ":require-wasm "
-leaf fn 11 " \xe2\x80\x94 "
-leaf fn 12 ": "
-leaf fn 13 "vs.analyzer/wm-types"
-leaf fn 14 "vs.analyzer/wm-ftypes"
-leaf fn 15 "vs.analyzer/wm-exports"
-leaf fn 16 "vs.analyzer-scope/nsmod-bind"
-leaf fn 17 "vs.analyzer/vs-bind-validate"
-leaf fn 18 "form-count"
-leaf fn 19 "vs.analyzer/reader-accum-new"
-leaf fn 20 "js-nth"
-leaf fn 21 "values-equal"
-leaf fn 22 "vs.analyzer/reader-accum-push"
-leaf fn 23 "identity"
-leaf fn 24 "vs.analyzer/vs-foreign-init"
-leaf fn 25 "|"
-leaf fn 26 "vs.analyzer/vs-foreign-defn"
-leaf fn 27 "vs.analyzer/accumulator-push"
-leaf fn 28 "vs.analyzer/vs-foreign-safe-name"
-leaf fn 29 "vs.analyzer/vs-foreign-tail"
-leaf fn 30 "vs.analyzer/accumulator-2"
+module fn fn.wasm sha256:af94196ba1ab6bd017af1215be63efc962edb9bdb05017ef4cb0c8d7551d2af9 11890 kind=1
+leaf fn 0 "vs.analyzer/rt-slurp"
+leaf fn 1 ":require-wasm"
+leaf fn 2 " "
+leaf fn 3 " \xe2\x80\x94 cannot read \""
+leaf fn 4 "\" (looked from the source's directory and the working directory)"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader/reader-error!"
+leaf fn 7 "vs.analyzer/wm-refusal"
+leaf fn 8 ":require-wasm "
+leaf fn 9 " \xe2\x80\x94 "
+leaf fn 10 ": "
+leaf fn 11 "vs.analyzer/wm-types"
+leaf fn 12 "vs.analyzer/wm-ftypes"
+leaf fn 13 "vs.analyzer/wm-exports"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.analyzer/vs-bind-validate"
+leaf fn 16 "form-count"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "js-nth"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "identity"
+leaf fn 21 "vs.analyzer/vs-foreign-init"
+leaf fn 22 "|"
+leaf fn 23 "vs.analyzer/vs-foreign-defn"
+leaf fn 24 "vs.analyzer/accumulator-push"
+leaf fn 25 "vs.analyzer/vs-foreign-safe-name"
+leaf fn 26 "vs.analyzer/vs-foreign-tail"
+leaf fn 27 "vs.analyzer/accumulator-2"
+inline vs.analyzer-scope/nsmod-bind
+inline vs.analyzer-scope/nsmod-from
+inline vs.analyzer-scope/nsmod-ns
 inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-foreign-bytes
 inline vs.analyzer/wm-export-names
 inline vs.analyzer/wm-sig
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

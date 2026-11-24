@@ -1,9 +1,8 @@
 vs-record 1
 name vs.macros/-wc-comp
 source src/vs/macros.vs
-span sha256:c420ca8fbfe3a1f680835bef1e767a7635b68ec86b3db957e182a4eaf14edfd8 3136
-order 495
-module fn fn.wasm sha256:32d25748491c8982ccaf12466e36041abfad7e603e75eb995f646e20a4bfc920 16795 kind=1
+span sha256:5f1b1219b859740564cec269e16aaaaada8cae67a73152f32f78c6c3cac86aa7 3263
+module fn fn.wasm sha256:e227307f8561eb92fb0208483866f0901fa8b96f2893875a883f6bda0803d5ab 17262 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-wc-adesc"
@@ -17,20 +16,20 @@ leaf fn 9 "__agg"
 leaf fn 10 "str"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "bsa"
-leaf fn 13 "long"
-leaf fn 14 "vs.kernel-collections/reader_accum_new"
-leaf fn 15 "vs.kernel-collections/reader_accum_push"
-leaf fn 16 "vs.form-runtime/isList"
-leaf fn 17 "vs.form-runtime/makeList"
-leaf fn 18 "bw__agg"
-leaf fn 19 "_"
-leaf fn 20 "i64"
-leaf fn 21 "mmap"
-leaf fn 22 "vs.macros/-wc-fa"
-leaf fn 23 "vs.macros/-agg-combine"
-leaf fn 24 "do"
-leaf fn 25 "i64!"
-leaf fn 26 "let"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "bw__agg"
+leaf fn 16 "_"
+leaf fn 17 "i64"
+leaf fn 18 "mmap"
+leaf fn 19 "vs.macros/-wc-fa"
+leaf fn 20 "vs.form-runtime/isList"
+leaf fn 21 "vs.form-runtime/makeList"
+leaf fn 22 "vs.macros/-agg-combine"
+leaf fn 23 "do"
+leaf fn 24 "i64!"
+leaf fn 25 "let"
+leaf fn 26 "long"
 leaf fn 27 "probe"
 leaf fn 28 "vs.ThreadUnsafePscr"
 leaf fn 29 "+"
@@ -67,4 +66,4 @@ inline vs.macros/-vec2
 inline vs.macros/-wc-kw
 inline vs.macros/-wc-long
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

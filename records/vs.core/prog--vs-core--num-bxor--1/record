@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--vs-core--num-bxor--1
 source src/vs/core.vs
 span sha256:c13784780cc4c228431701e1be83a85b43740ae68c38caa2e3d74a85c002abaa 68
-order 574
 module fn fn.wasm sha256:ba04b90eab03770ce8dac332cc47e81c3665c0d45e55c72e8f80940df6bfcf50 372 kind=1
 leaf fn 0 "bit-xor"
 leaf fn 1 "vs.core/prog-h-bit-arity"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -1,5 +1,7 @@
 +
 deref
 reset!
+str
 vs.analyzer/mx-gensym-n
+vs.analyzer/mx-gensym-tag
 vs.macros/defn-core

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-expand
 source src/vs/analyzer.vs
 span sha256:d55a9a4dd53841f86d1951ce0785d8f9a6d05091a7984aa6d1032ebc2c7cd846 1239
-order 1135
 module fn fn.wasm sha256:332d83b2f63b1ec824e026cb96e8227135fcea28a3a6f18d5b8a873837c8689d 3100 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-macro-ref-for-head"
@@ -30,4 +29,4 @@ leaf fn 22 "vs.analyzer/mx-call-loaded"
 inline vs.analyzer/mx-lookup
 inline vs.analyzer/vs-compile-error!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

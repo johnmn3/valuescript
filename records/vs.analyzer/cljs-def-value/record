@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-def-value
 source src/vs/analyzer.vs
 span sha256:d3d3417cc13b8322086dfadcc8678e75c5f45d2d626c9c104abf669c23e7ed7d 484
-order 1058
 module fn fn.wasm sha256:2c37342ad2cdb6da3f88ef37593dc2aee13643e90d5d7fa67d0e7d11587468e1 2780 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "def"
@@ -20,4 +19,4 @@ inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

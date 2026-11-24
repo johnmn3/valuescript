@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit.wasm-numtype/args-all-pred?
 source src/vs/jit/wasm_numtype.vs
 span sha256:57634bb142547a9ebef8768e92fdf7605d2da19d8e48de97514134e4120fd9eb 190
-order 32
 module fn fn.wasm sha256:4fcdf6ed5652f03616bd2b6cc9a957146e9a0a9caec7841fa79d7ff6896a5b30 620 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

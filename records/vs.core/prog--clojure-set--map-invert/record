@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-set--map-invert
 source src/vs/core.vs
 span sha256:a9df60fb78d8961d6bf00be859b04f24df302ead8da4298fa2fdfec3d5970616 246
-order 910
 module fn fn.wasm sha256:c63b46c987bec91060577955893e62bff35a62eb1d4f5b44e7569cea8da69bf9 1591 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-map0"
@@ -30,4 +29,4 @@ leaf fn 22 "vs.core/flat-promote"
 leaf fn 23 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

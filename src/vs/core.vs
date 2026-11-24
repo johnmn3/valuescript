@@ -17559,7 +17559,10 @@
   (if (= (rt-nkind e) 0)
     ;; the int range by compares: a sign-word test (bit-shift-right e 31) reads the low 32 bits only — MEASURED on the
     ;; C11 probe pair b8e87796 (2026-11-23): 4294967296 classed int32 and stored as 0 (small_vector_tuple_test)
-    (if (< e -2147483648) 5 (if (< 2147483647 e) 5 1))
+    ;; class 5 only for what the code-5 field door admits, (rt-long? e) — MEASURED on CP18 (2026-11-23):
+    ;; Long/MIN_VALUE classed 5 and the door threw ClassCastException at load (small_vector_tuple_test form 147);
+    ;; an integer the door refuses is a field of no class (0: the tuple is a vector)
+    (if (< e -2147483648) (if (rt-long? e) 5 0) (if (< 2147483647 e) (if (rt-long? e) 5 0) 1))
     0))
 (defn prog-h-tup-join [a b]
   (if (= a b) a (if (= a 0) 0 (if (= b 0) 0 5))))
@@ -21043,7 +21046,9 @@
 (defn prog--vector-of--1 [t] (prog-h-vector-of t (rt-nil)))
 (defn prog--vector-of--& [v] (prog-h-vector-of (rt-seqat v 1 0) (prog--subvec--2 v 1)))
 
-;; ══ UP1 FINISH, unit 15 — CLOJURE'S HASH (program-runtime $hash_raw: Murmur3 as clojure.lang.Murmur3 / Util.hasheq) ══
+;; ══ UP1 FINISH, unit 15 — THE HASH ROWS. `hash` is eve's scheme since Merkle Phase 2 (program_runtime.vs $hash_raw:
+;; xxh3-128 of a value's canonical eve.codec bytes, folded to 32 bits), not clojure.lang.Murmur3 — the heading this
+;; replaced still named Murmur3 (stream 8, 2026-11-23; operator: "Yes, eve hashes") ══
 ;; MEASURED before (570ba338): hash-ordered-coll, hash-unordered-coll, mix-collection-hash, hash-combine unresolved;
 ;; (hash "hello") an FNV-1a of its bytes, (hash [1 2 3]) a 31-fold with no Murmur3 mix.
 (defn prog--hash-ordered-coll--1 [coll] (rt-hash-ordered coll))

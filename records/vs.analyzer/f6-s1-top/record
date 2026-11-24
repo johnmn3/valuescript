@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f6-s1-top
 source src/vs/analyzer.vs
 span sha256:687a86e750d5950b79d2ccca204c8b1ef440d7e3f358d6a6b98d502ad7a441d0 1891
-order 348
-module fn fn.wasm sha256:aeedded80aa7b9aef2ca3900b8b122550cc70caf58acb6553a11d9816d793115 4339 kind=1
+module fn fn.wasm sha256:6ae48cc1794c9b00fbfa598dbdadc2a5bc86ea9ab768c13637c5ccb0b7f3a74c 4356 kind=1
 leaf fn 0 "vs.macros/f6-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -23,13 +22,15 @@ leaf fn 15 "vs.analyzer/f6-emitted"
 leaf fn 16 "form-count"
 leaf fn 17 "js-nth"
 leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "vs.macros/f6-descriptor"
-leaf fn 20 "vs.macros/f6-identity-wrap"
-leaf fn 21 "do"
-leaf fn 22 "vs.reader-host/sym"
-leaf fn 23 "vs.macros/f6-cap-defn"
-leaf fn 24 "vs.analyzer/make-list"
+leaf fn 19 "\x02:step"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "vs.macros/f6-identity-wrap"
+leaf fn 22 "do"
+leaf fn 23 "vs.reader-host/sym"
+leaf fn 24 "vs.macros/f6-cap-defn"
+leaf fn 25 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
+inline vs.macros/f6-descriptor
 inline vs.macros/f6-on?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

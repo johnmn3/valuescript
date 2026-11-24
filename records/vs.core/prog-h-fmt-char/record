@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-char
 source src/vs/core.vs
 span sha256:a47b493c95309d72bc283d9dee0e46479cf9eab4e6697640c1a1fda4b280a8bc 544
-order 1253
 module fn fn.wasm sha256:a20f531389c583c531e0a92369e5b61e1574d1e5e7dd71e1999988356f477f88 2466 kind=1
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-str1"
@@ -39,4 +38,4 @@ inline vs.core/prog-h-fmt-ex
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-text
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

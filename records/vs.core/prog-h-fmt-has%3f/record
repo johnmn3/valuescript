@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog-h-fmt-has?
 source src/vs/core.vs
 span sha256:f1b2c1fd3fb1bc4a6ac983ffa7c0af9e2b0cab0950353c677b07812256dce709 73
-order 2199
 module fn fn.wasm sha256:d8589a6295438a7c09518b1f637cf4653a772a0eb9369801d45de875475ff2b4 489 kind=1
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

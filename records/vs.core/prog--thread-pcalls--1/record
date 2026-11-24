@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--thread-pcalls--1
 source src/vs/core.vs
 span sha256:47cdeda8383b302bce57595c6e4c63edf2d461b4c35c29e2a6a6bd4e93be166f 72
-order 647
 module fn fn.wasm sha256:2697dc48a89e8c2386e8823eedfd0a212271d6017992552fec1a56a8a0c33e58 410 kind=1
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/prog-h-pcalls-of"
 inline vs.core/prog--vector--1
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

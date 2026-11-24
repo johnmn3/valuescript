@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/coll-nth-checked
 source src/vs/core.vs
 span sha256:ec931bfa2c42e25f06402cc83c063668ca416258b1e74b6603b093de418944fc 1042
-order 154
 module fn fn.wasm sha256:2b291177eda8849ab8f78f90185e5c1bf7b084acb0c3785c5974d1112717b9a4 3022 kind=1
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "java.lang.IndexOutOfBoundsException"
@@ -29,4 +28,4 @@ leaf fn 21 "vs.core/rt-jstype"
 inline vs.core/coll-nth-oob
 inline vs.core/consish?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

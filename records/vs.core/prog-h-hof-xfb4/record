@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-xfb4
 source src/vs/core.vs
 span sha256:36f5cf2ffb8a3582fa24a1396e1f345de803e8bc81a363bc6dc09258e5bd9aff 1262
-order 313
 module fn fn.wasm sha256:a4a03c153330f867a0c13bb812e0925614526cdf319d83786c3234d63a983177 2580 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "less-than"
@@ -16,4 +15,4 @@ leaf fn 8 "vs.core/rt-map-assoc"
 leaf fn 9 "vs.core/rt-call2"
 inline vs.core/prog-h-hof-bump
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

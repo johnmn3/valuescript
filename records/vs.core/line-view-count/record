@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/line-view-count
 source src/vs/core.vs
 span sha256:9284dacd230fe31d0b2a51b44127defd2a94b3213634dd966cf7d5fa2f851474 403
-order 2667
 module fn fn.wasm sha256:c362e20a04263dcdb8203410a7ffcc9e52ec2d0446ee8366a007c416a986f7c9 1196 kind=1
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/rt-struct-get"
@@ -15,4 +14,4 @@ leaf fn 7 "vs.core/line-view-grow-once!"
 inline vs.core/line-view-first-past
 inline vs.core/line-view-offs-count
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

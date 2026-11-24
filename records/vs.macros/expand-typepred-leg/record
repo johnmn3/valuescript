@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/expand-typepred-leg
 source src/vs/macros.vs
 span sha256:87c501f9a808d0062fe4b619dfc9a209b5e284a2b4346246f1a4b3faccc0c8cf 280
-order 207
 module fn fn.wasm sha256:7f2b210a0527a840a3d4f978f49fd21f90210883f6ab3400bf419a535bf962ad 2486 kind=1
 leaf fn 0 "satisfies?"
 leaf fn 1 "values-equal"
@@ -24,4 +23,4 @@ inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

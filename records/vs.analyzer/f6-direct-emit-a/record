@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-direct-emit-a
 source src/vs/analyzer.vs
 span sha256:6cb06b9c345bd7798580d7c59b01e859c501ada2ff019df465ce05fd695e17b3 2162
-order 590
 module fn fn.wasm sha256:9513d5a3a06193ede88b5a73a3b06759f568c1e52d0d45e31becf17708bb29b5 3161 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "n__f6"
@@ -51,4 +50,4 @@ inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/f6-lines-on?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

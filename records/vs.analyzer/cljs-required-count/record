@@ -2,11 +2,10 @@ vs-record 1
 name vs.analyzer/cljs-required-count
 source src/vs/analyzer.vs
 span sha256:26d6810a2b11d6693caed3fe33c73db997663933d2cb537a7acefa94ad41d7dc 248
-order 1061
 module fn fn.wasm sha256:ab622348e4f9871e3c79a2614df318921b5dc81e01c9fb876281a66fd7008bbb 1330 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "&"
 leaf fn 3 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

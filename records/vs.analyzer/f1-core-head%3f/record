@@ -2,27 +2,29 @@ vs-record 1
 name vs.analyzer/f1-core-head?
 source src/vs/analyzer.vs
 span sha256:033b62646df043f4f9ab081263dad174543bd2f0a33f771b836a5bbbd72c6da1 794
-order 250
-module fn fn.wasm sha256:eed9586d10034a1528f97c13697d5ae08d16efdcd6a10993d0a8f2eda2a13146 2942 kind=1
+module fn fn.wasm sha256:d7b61fc4f3e48457d5baadedfd62082916f946c1cc6c3d934bd4737f716c66de 3559 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 4 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 5 "vs.analyzer-scope/nsc-core-referred?"
-leaf fn 6 "cohost.core/"
-leaf fn 7 "clojure.core/"
-leaf fn 8 "str"
-leaf fn 9 "cljs.core/"
-leaf fn 10 "cohost.string/"
-leaf fn 11 "clojure.string/"
-leaf fn 12 "vs.analyzer/mx-macro-for-head"
-leaf fn 13 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 14 "clojure.core"
-leaf fn 15 "cljs.core"
-leaf fn 16 "cohost.core"
+leaf fn 5 "--vs-exclude/"
+leaf fn 6 "str"
+leaf fn 7 "--vs-only-restricted"
+leaf fn 8 "--vs-only/"
+leaf fn 9 "cohost.core/"
+leaf fn 10 "clojure.core/"
+leaf fn 11 "cljs.core/"
+leaf fn 12 "cohost.string/"
+leaf fn 13 "clojure.string/"
+leaf fn 14 "vs.analyzer/mx-macro-for-head"
+leaf fn 15 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 16 "clojure.core"
+leaf fn 17 "cljs.core"
+leaf fn 18 "cohost.core"
+inline vs.analyzer-scope/nsc-core-referred?
 inline vs.analyzer/f1-core-ns?
 inline vs.analyzer/f1-core-qnorm
 inline vs.analyzer/f1-local?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

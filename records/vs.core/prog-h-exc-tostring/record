@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-exc-tostring
 source src/vs/core.vs
 span sha256:c1054e6e6c8c2df1a9717820edf24547e0710c8bba347458134f3e6a573ea5c7 357
-order 1245
 module fn fn.wasm sha256:f02b9095907fda65997b4c22cba5f0c90f55512342c1e495f66fc10c7966da7e 928 kind=1
 leaf fn 0 "vs.core/prog-h-throwable?"
 leaf fn 1 "\x02:vs-type"
@@ -18,4 +17,4 @@ leaf fn 10 "values-equal"
 leaf fn 11 " "
 leaf fn 12 "\x02:data"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

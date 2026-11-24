@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-out
 source src/vs/core.vs
 span sha256:22a1ab4448c574890a0aef011d7e319e6c3ca31d70e969bc24c8e97fd9fb2708 55
-order 1529
 module fn fn.wasm sha256:df4be19db2c301899bd91dd45a7fd00c9177e8ee3ffb6ce96d9cbb8d3cc6dfa4 391 kind=1
 leaf fn 0 "*out*"
 leaf fn 1 "vs.core/rt-stream-std"
 leaf fn 2 "vs.core/rt-dyn"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

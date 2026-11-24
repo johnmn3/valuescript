@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-339 2 1 49 1 69 vs.core/prog-h-var-check
-443 2 1 31 1 70
-530 2 0 42 0 70 vs.core/prog--thread-bound?--2
-537 2 1 76 1 96
-546 2 0 42 0 70 vs.core/prog--thread-bound?--2
-547 0 0 0 0 0
+b0+9 2 1 49 1 69 vs.core/prog-h-var-check
+b0+107 2 1 31 1 70
+b0+191 2 1 27 1 97
+b0+198 2 1 76 1 96
+b0+204 2 1 27 1 97
+b0+205 0 0 0 0 0

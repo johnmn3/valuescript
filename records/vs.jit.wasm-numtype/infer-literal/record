@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-numtype/infer-literal
 source src/vs/jit/wasm_numtype.vs
 span sha256:87dd3eab6a69aabf29ef7b90ee2683a3fb0d85667564f5cd82c41fd964ecc390 226
-order 27
 module fn fn.wasm sha256:5a721ef8587aaf5ed43d3dca95aa1f75e84737aa4187347a8a97cb3864ff2ec0 1464 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:int"
@@ -18,4 +17,4 @@ inline vs.jit.wasm-numtype/in-i32-range?
 inline vs.jit.wasm-numtype/lit-type
 inline vs.jit.wasm-numtype/lit-value
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

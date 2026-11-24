@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-sym-hash
 source src/vs/core.vs
 span sha256:e06232fd9b67c1bbb96f4c2e98f41430033830e49dc0a4045155ec2953ec08e7 136
-order 2237
 module fn fn.wasm sha256:a0286d7ba8480887e88bd079cdf82d0b86b00a985528677d3bf1dd6268f003bf 810 kind=1
 leaf fn 0 "vs.core/prog-h-fmt-str-hash32"
 leaf fn 1 "vs.core/rt-nil?"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.core/prog--bit-or--2"
 leaf fn 5 "vs.core/prog--bit-xor--2"
 inline vs.core/prog-h-fmt-hash-combine
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

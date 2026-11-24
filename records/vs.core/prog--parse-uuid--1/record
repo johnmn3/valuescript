@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--parse-uuid--1
 source src/vs/core.vs
 span sha256:9a499759e5153aa3a6bcf01be53599c1c3a82b687b4c0db345108ff17b998898 1430
-order 1173
 module fn fn.wasm sha256:057cb6750a14ecfa32b42a608325f5f39d579b6b65920d2dc7a66412a5e25fe9 3521 kind=1
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"
@@ -31,4 +30,4 @@ leaf fn 23 " cannot be cast to class java.lang.String"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-uuid-of
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

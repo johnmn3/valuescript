@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-edn-deftag?
 source src/vs/core.vs
 span sha256:2c3e04d87ee139ebd77f026aea59227c9fac68b11b07d376f9af69a128a41b52 107
-order 2385
 module fn fn.wasm sha256:be520d1b8bce021a7bbd0b127ebccd000fad4bb142ba71f2a2bb6070918bb73f 541 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--name--1"
 leaf fn 3 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

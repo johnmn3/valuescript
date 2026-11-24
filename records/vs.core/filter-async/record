@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/filter-async
 source src/vs/core.vs
 span sha256:6cc9f599e0fa08a021dc6a9958bd045210ea1f78382fa8f915cbc2395000691d 264
-order 66
 module fn fn.wasm sha256:015eea25be07f2b8e5ef7d4d2e433e2965fcb8f8556fb0376f7bd799945fda14 1447 kind=1
 module clo-e131176136d55803 clo-e131176136d55803.wasm sha256:0ca3a1db38fd3f6d7a3e274238cf4a66d99934af1e029a7e73d1be06ecaf77d2 356 kind=1 cid=clo-e131176136d55803 capc=1 argc=0
 leaf fn 0 "vs.core/rt-map?"
@@ -29,4 +28,4 @@ inline vs.core/async-iter-source
 inline vs.core/async-st
 inline vs.core/prog-h-async-iterable?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/tuple-nth
 source src/vs/core.vs
 span sha256:9bcfec2f3d1d68c49b8df39fa17212ac1b3cdc185c5d8523ed4dff5fd04aec46 131
-order 187
 module fn fn.wasm sha256:541b57984f6d51d773ddf817e3be74f5f41f0a61818b09fc2a48b1d2d9ac4ec9 677 kind=1
 leaf fn 0 "vs.core/rt-trunc"
 leaf fn 1 "greater-or-equal"
@@ -11,4 +10,4 @@ leaf fn 3 "less-than"
 leaf fn 4 "vs.core/rt-seqat"
 leaf fn 5 "vs.core/coll-nth-oob"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

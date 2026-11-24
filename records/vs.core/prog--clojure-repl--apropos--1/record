@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--clojure-repl--apropos--1
 source src/vs/core.vs
 span sha256:ca4f83db11bad643e2b6965f1a67cb8507e9e4f95521023dd7ac5a633e403dc9 649
-order 1125
 module fn fn.wasm sha256:98e81b2a80fcc0ec7fd587b676097b9a5e76410e5d5f6c4b1ad5700630da8e0a 661 kind=1
 module clo-ef39a9d240caffe4 clo-ef39a9d240caffe4.wasm sha256:dc981ffc835c0e00a4bec4c0e9e5480b76e646c74af82a0752e01d001a479b6b 891 kind=1 cid=clo-ef39a9d240caffe4 capc=2 argc=1
 module clo-3fac15bc2c29bed4 clo-3fac15bc2c29bed4.wasm sha256:aa20c4c4a95790481e9e8f205b290ee6dc9a54814f516715bd2ab17ef876a235 1239 kind=1 cid=clo-3fac15bc2c29bed4 capc=2 argc=1
@@ -57,4 +56,4 @@ inline vs.core/prog--keys--1
 inline vs.core/prog--ns-publics--1
 inline vs.core/prog-h-repl-match?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-mmap-load?
 source src/vs/jit_wasm.vs
 span sha256:7fc4c9af171e9ec2027d431145d8ef054b1f6dd13ce1bf14863c90d13bf24230 191
-order 520
 module fn fn.wasm sha256:db5050e45c356a824112e901db175a03071412ef7a700cc9d44b5ae38cda443d 1260 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "values-equal"
@@ -17,4 +16,4 @@ leaf fn 9 "vs.jit-wasm/-wcoff"
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

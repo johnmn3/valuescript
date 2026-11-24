@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--clojure-pprint--pprint--2
 source src/vs/core.vs
 span sha256:c7cf6c42706149cfb2800ac73d39db0ea5086b1962ba629247d71dbadca73320 98
-order 1140
 module fn fn.wasm sha256:bd27e34f11a896a4a31bc0f83d8a13c309116e6d49b0b74f10c43a43cb78bd2b 424 kind=1
 leaf fn 0 "vs.core/prog-h-pp-text"
 leaf fn 1 "\x0a"
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "vs.core/prog-h-pp-to"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

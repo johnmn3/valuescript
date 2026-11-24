@@ -2,15 +2,19 @@ vs-record 1
 name vs.analyzer/recur-refusal
 source src/vs/analyzer.vs
 span sha256:ff13a06f8ea7f8c4874f76ce9d357c00de4635e84be3b6eed375d0b8f1717eb4 1664
-order 205
-module fn fn.wasm sha256:e7df96f1cf25fa242e7cb3ba85d10891c5ca4425650ba775f3e1bc61782e09e8 1219 kind=1
+module fn fn.wasm sha256:4a17ba682f31131c57b2dc270cb3dfbae1b8eec9bd06988961178d2f85e18462 2258 kind=1
 leaf fn 0 "recur outside of loop or fn"
 leaf fn 1 "vs.analyzer/vs-compile-error!"
-leaf fn 2 "vs.analyzer-scope/sc-try?"
-leaf fn 3 "Cannot recur across try"
-leaf fn 4 "vs.analyzer-scope/sc-try-tail?"
-leaf fn 5 "vs.analyzer-scope/sc-parent"
-leaf fn 6 "vs.analyzer-scope/sc-loop?"
-leaf fn 7 "vs.analyzer-scope/sc-fn?"
+leaf fn 2 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "values-equal"
+leaf fn 7 "Cannot recur across try"
+inline vs.analyzer-scope/sc-fn?
+inline vs.analyzer-scope/sc-loop?
+inline vs.analyzer-scope/sc-parent
+inline vs.analyzer-scope/sc-try-tail?
+inline vs.analyzer-scope/sc-try?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

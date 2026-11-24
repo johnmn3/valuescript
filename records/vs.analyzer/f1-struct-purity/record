@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f1-struct-purity
 source src/vs/analyzer.vs
 span sha256:cc6d575ef69d461eca2d1d000a350e17a8d908b2bd57029d0384061a7d2c120c 728
-order 265
 module fn fn.wasm sha256:ebdb56e52ed46b44af4785bea0cf68684a009530882115c031679b84e82b7489 3604 kind=1
 leaf fn 0 "quote"
 leaf fn 1 "values-equal"
@@ -32,4 +31,4 @@ leaf fn 24 "impure"
 leaf fn 25 "unknown"
 inline vs.analyzer/f1-kids-purity
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

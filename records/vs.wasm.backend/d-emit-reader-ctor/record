@@ -2,22 +2,28 @@ vs-record 1
 name vs.wasm.backend/d-emit-reader-ctor
 source src/vs/wasm/backend.vs
 span sha256:9043c494637bd04bbdc6fd9b90a9bcd4b1382aec30671300577b975253a0f793 591
-order 293
-module fn fn.wasm sha256:a8fe5ae8df935e9d3e214d1c39fbcf4d3446bd01b893ad6c2dd9dac6557d3eda 1307 kind=1
-module clo-63691313c5342ca6 clo-63691313c5342ca6.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-63691313c5342ca6 capc=3 argc=1
-leaf fn 0 "clo-63691313c5342ca6"
-leaf fn 1 "reader-keyword"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf fn 4 "vs.wasm.backend/callee"
-leaf fn 5 "vs.compiler-utils/dsl-list*"
-leaf fn 6 "vs.wasm.backend/host-type"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.compiler-utils/pair"
-leaf fn 9 "reader-wrap-symbol"
-leaf fn 10 "vs.compiler-utils/dsl-list1"
-leaf clo-63691313c5342ca6 0 "vs.wasm.backend/d-host-operand-c"
+module fn fn.wasm sha256:e32d89028dd3f69050e2c53f0bc7136dd0ba00a47f81885f540251c071c30a31 1513 kind=1
+module clo-63691313c5342ca6 clo-63691313c5342ca6.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-63691313c5342ca6 capc=3 argc=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "clo-63691313c5342ca6"
+leaf fn 4 "reader-keyword"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "vs.wasm.backend/host-type"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.compiler-utils/pair"
+leaf fn 12 "reader-wrap-symbol"
+leaf fn 13 "vs.compiler-utils/dsl-list1"
+leaf clo-63691313c5342ca6 0 "args"
+leaf clo-63691313c5342ca6 1 "vs.jit-wasm/ir-get"
+leaf clo-63691313c5342ca6 2 "vs.wasm.backend/d-host-operand-c"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,14 +1,9 @@
 == fn
 vs-pos 1 relative
-341 2 -105 33 -105 52 vs.macros/-val-eq
-343 2 -217 45 -216 69 vs.macros/-agg-sym-is?
-345 2 2 11 2 39 vs.macros/-agg-pscr
-362 2 2 3 2 44 vs.macros/-list2
-364 2 -27 19 -17 26
-371 2 2 3 2 44 vs.macros/-list2
-391 2 -102 29 -102 62
-590 2 -18 43 -18 68 vs.macros/-acc-push
-686 2 -102 26 -102 65
-695 2 -18 43 -18 68 vs.macros/-acc-push
-772 2 -102 29 -102 62
-783 0 0 0 0 0
+b0+15 2 2 11 2 39 vs.macros/-agg-pscr
+b0+23 2 2 3 2 44 vs.macros/-list2
+b0+25 2 -10 67 -10 118
+b0+29 2 2 3 2 44 vs.macros/-list2
+b0+233 2 -10 59 -9 86 vs.macros/-list3
+b0+406 2 2 3 2 44 vs.macros/-list2
+b0+414 0 0 0 0 0

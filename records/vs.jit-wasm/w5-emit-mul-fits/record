@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mul-fits
 source src/vs/jit_wasm.vs
 span sha256:17d613c94cb05be37ec6cf7b60d9f0c8473e052dd806829e2bfc7caa520c3ffd 437
-order 400
 module fn fn.wasm sha256:2ab4548adf7e031b6e06a0b8bb18a07cff6ac52d1399d3d7c767674a309055d6 1589 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
@@ -15,4 +14,4 @@ inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-mul-window
 inline vs.jit-wasm/w5-op
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

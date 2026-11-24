@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/fn-arities-error
 source src/vs/analyzer.vs
 span sha256:a26190c73ca90518644078ea45ec0bd4828d5e3172ef6355c6317c9a1820013d 1547
-order 128
 module fn fn.wasm sha256:25b4c61d97f3bba58d1a49e58292ac0030dc781f03c957bcb5c22dc1d89bcf02 11056 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
@@ -19,4 +18,4 @@ inline vs.analyzer/fn-arity-amp
 inline vs.analyzer/fn-arity-cnt
 inline vs.analyzer/vs-fn-arities-valid?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

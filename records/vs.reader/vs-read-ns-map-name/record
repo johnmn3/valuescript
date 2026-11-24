@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-read-ns-map-name
 source src/vs/reader.vs
 span sha256:b15a7cd59256cc1e9f615495f0c0daebd6f43cf99aac28b82c82aadff22f1f4c 437
-order 11
 module fn fn.wasm sha256:7e438f58bb07d90a3a028f3f0ef5ad5fadc620760a5fb1f1409117a2f075e34f 1892 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -13,4 +12,4 @@ leaf fn 5 "Namespaced map must specify a namespace"
 leaf fn 6 "vs.reader/reader-error!"
 leaf fn 7 "vs.reader/cursor-slice"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

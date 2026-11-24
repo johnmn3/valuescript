@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/struct-get-arm
 source src/vs/core.vs
 span sha256:8af8fa3895804f61b82e8485a9b0e8a544f53856d9bfcfd208a766c8a1858446 134
-order 2489
 module fn fn.wasm sha256:e00e306c64d1b79b78f6218fada07d6edf79f91f1f88822a233b82dac03bccb4 523 kind=1
 leaf fn 0 " vs-struct-get"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-call3"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

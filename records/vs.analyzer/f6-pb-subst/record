@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-pb-subst
 source src/vs/analyzer.vs
 span sha256:ec1994b79629efc9e20dd4830b54222e8fd16873472730768ad8a3ddd523167e 434
-order 359
 module fn fn.wasm sha256:f008c02e59f88859d0b396df340cc778f4696c084edbcf1c220878e11db57c84 2360 kind=1
 leaf fn 0 "vs.macros/f6-mode"
 leaf fn 1 "lookup-value"
@@ -24,4 +23,4 @@ inline vs.analyzer/f6-pb-hinted
 inline vs.analyzer/f6-subst-first
 inline vs.macros/f6-on?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

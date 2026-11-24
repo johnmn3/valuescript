@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/lu-push-recur
 source src/vs/analyzer.vs
 span sha256:6c51cf39f29600e859da952c44dc12495baa05a45778f5dc4c8ebe28a8bda62f 864
-order 1236
-module fn fn.wasm sha256:a27f018050fe26cdfca4decfedc317ab8c7bd489d115ef301fcc0e001c7d5eb6 2520 kind=1
+module fn fn.wasm sha256:de8d8eda7d7349bfeaa38f9306868090bc58f2930a1df3102a79d109eb05bcfa 2565 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "js-length"
@@ -14,17 +13,18 @@ leaf fn 6 "vs.analyzer/mx-gensym-n"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
 leaf fn 9 "reset!"
-leaf fn 10 "vs.analyzer/reader-accum-new"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "lu__a"
-leaf fn 13 "_"
-leaf fn 14 "str"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "let*"
-leaf fn 17 "vs.analyzer/make-vector"
-leaf fn 18 "rt-drop-own"
-leaf fn 19 "vs.core"
-leaf fn 20 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/mx-gensym-tag"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "lu__a"
+leaf fn 15 "_"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "let*"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "rt-drop-own"
+leaf fn 20 "vs.core"
+leaf fn 21 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-drops-onto
@@ -32,4 +32,4 @@ inline vs.analyzer/lu-mentions-any?
 inline vs.analyzer/lu-sym
 inline vs.analyzer/mx-next-n
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

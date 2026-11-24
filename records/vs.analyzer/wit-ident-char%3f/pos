@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-327 2 1 31 1 45 vs.analyzer/wit-alpha?
-757 2 1 27 1 70 or
-846 2 1 46 1 60 vs.analyzer/wit-digit?
-962 2 1 27 1 70 or
-1051 2 1 61 1 69
-1064 2 1 27 1 70 or
-1066 0 0 0 0 0
+b0+11 2 1 31 1 45 vs.analyzer/wit-alpha?
+b0+426 2 1 27 1 70 or
+b0+515 2 1 46 1 60 vs.analyzer/wit-digit?
+b0+625 2 1 27 1 70 or
+b0+714 2 1 61 1 69
+b0+724 2 1 27 1 70 or
+b0+726 0 0 0 0 0

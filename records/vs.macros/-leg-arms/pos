@@ -1,26 +1,48 @@
 == fn
 vs-pos 1 relative
-367 2 2 3 6 23
-395 2 3 9 3 46
-397 2 3 14 3 45
-406 2 3 9 3 46
-437 2 -21 48 -21 99
-439 2 -14 23 -6 39 or
-497 2 4 48 4 89
-504 2 4 30 4 90 vs.macros/-leg-params
-718 2 4 16 4 91 vs.macros/-make-vector
-741 2 -11 70 -11 92
-754 2 4 16 4 91 vs.macros/-make-vector
-1112 2 4 7 5 94
-1114 2 5 16 5 23
-1120 2 5 71 5 85 vs.macros/-acc1
-1136 2 5 60 5 89 vs.macros/-acc-into
-1320 2 -24 27 -20 34 vs.macros/-make-list
-1714 2 5 37 5 91 vs.macros/-list2
-2135 2 5 24 5 92 vs.macros/-acc-push
-2148 2 4 7 5 94
-2170 2 -21 48 -21 99
-2171 2 6 7 6 21 vs.macros/-make-list
-2571 2 -21 48 -21 99
-2572 2 2 3 6 23
-2573 0 0 0 0 0
+b0+37 2 2 3 6 23
+b0+65 2 3 9 3 46
+b0+67 2 3 14 3 45
+b0+73 2 3 9 3 46
+b0+104 2 -15 25 -15 54
+b0+106 2 -14 23 -6 39 or
+b0+152 2 -56 84 -56 101 vs.macros/-leg-syms
+b0+156 2 -14 23 -6 39 or
+b0+161 2 4 48 4 89
+b0+165 2 4 30 4 90 vs.macros/-leg-params
+b0+203 2 -11 70 -11 92
+b0+219 2 -70 15 -56 106 vs.macros/-acc-push
+b0+224 2 -11 70 -11 92
+b0+357 2 4 30 4 90 vs.macros/-leg-params
+b0+358 2 4 16 4 91 vs.macros/-make-vector
+b0+500 2 -11 42 -11 60
+b0+505 2 4 16 4 91 vs.macros/-make-vector
+b0+635 2 -46 60 -46 72 vs.macros/-acc1
+b0+667 2 4 16 4 91 vs.macros/-make-vector
+b0+731 2 4 7 5 94
+b0+733 2 5 16 5 23
+b0+739 2 -48 43 -48 76 vs.macros/-acc1
+b0+749 2 5 60 5 89 vs.macros/-acc-into
+b0+751 2 -86 30 -86 59 vs.macros/-acc2
+b0+757 2 5 60 5 89 vs.macros/-acc-into
+b0+924 2 5 48 5 90 vs.macros/-make-list
+b0+926 2 -65 87 -65 94 vs.macros/-acc0
+b0+1091 2 -11 111 -11 118
+b0+1103 2 -65 87 -65 94 vs.macros/-acc0
+b0+1108 2 5 48 5 90 vs.macros/-make-list
+b0+1129 2 -50 26 -50 43 vs.macros/-sym
+b0+1133 2 5 48 5 90 vs.macros/-make-list
+b0+1235 2 -11 37 -11 98 and
+b0+1238 2 5 48 5 90 vs.macros/-make-list
+b0+1297 2 5 37 5 91 vs.macros/-list2
+b0+1688 2 5 24 5 92 vs.macros/-acc-push
+b0+1690 2 -74 57 -74 106
+b0+1698 2 4 7 5 94
+b0+1720 2 -15 25 -15 54
+b0+1721 2 6 7 6 21 vs.macros/-make-list
+b0+1816 2 -7 95 -7 102
+b0+1822 2 6 7 6 21 vs.macros/-make-list
+b0+2092 2 -48 91 -48 138 vs.macros/-acc-push
+b0+2100 2 -15 25 -15 54
+b0+2101 2 2 3 6 23
+b0+2102 0 0 0 0 0

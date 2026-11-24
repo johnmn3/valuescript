@@ -1,40 +1,44 @@
 vs-record 1
 name vs.macros/expand-auto-explain
 source src/vs/macros.vs
-span sha256:f93eb3acc0bc2138edf42e2ac15bc5fa42e18a83e84f8911b5b72f2b7ccab214 722
-order 172
-module fn fn.wasm sha256:334143e7f197c955fc7e9466b368d4756895b43ee0d1dddfc0093585e62c1c08 3746 kind=1
+span sha256:9cc7de46df64b87dc8408040827f74f302e7511753c296a3ce80456c6a2e41cc 968
+module fn fn.wasm sha256:f713ee05b038b667c598d9312c00ff714ae34fe89b68c4ff33852696d0296f96 5222 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-last-segment"
-leaf fn 3 "vs.macros/-strict-eq"
-leaf fn 4 ""
-leaf fn 5 "vs.macros/builtin-macro-name?"
-leaf fn 6 "vs.macros/builtin-macro-form?"
-leaf fn 7 "vs.macros/expand-by-name"
-leaf fn 8 "quote"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.kernel-collections/reader_accum_new"
-leaf fn 11 "vs.kernel-collections/reader_accum_push"
-leaf fn 12 "vs.form-runtime/isVector"
-leaf fn 13 "vs.form-runtime/formCount"
-leaf fn 14 "vs.form-runtime/makeList"
-leaf fn 15 "vs.reader-host/isSet"
-leaf fn 16 "vs.macros/-explain-meta"
-leaf fn 17 "with-meta"
-leaf fn 18 "clojure.core"
-leaf fn 19 "dispatch"
-leaf fn 20 "vs"
-leaf fn 21 "vs.reader-host/keyword"
-leaf fn 22 "warning"
-leaf fn 23 "vs.form-runtime/makeVector"
-leaf fn 24 "vs.macros/-make-map"
+leaf fn 3 "vs.macros/-explain-ctx"
+leaf fn 4 "vs.macros/-explain-cf"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 ""
+leaf fn 7 "vs.macros/builtin-macro-name?"
+leaf fn 8 "vs.macros/builtin-macro-form?"
+leaf fn 9 "vs.macros/expand-by-name"
+leaf fn 10 "quote"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.kernel-collections/reader_accum_new"
+leaf fn 13 "vs.kernel-collections/reader_accum_push"
+leaf fn 14 "vs.form-runtime/isVector"
+leaf fn 15 "vs.form-runtime/formCount"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "vs.reader-host/isSet"
+leaf fn 18 "vs.macros/-explain-meta"
+leaf fn 19 "unknown"
+leaf fn 20 "vs.form-runtime/makeVector"
+leaf fn 21 "with-meta"
+leaf fn 22 "clojure.core"
+leaf fn 23 "dispatch"
+leaf fn 24 "vs"
+leaf fn 25 "vs.reader-host/keyword"
+leaf fn 26 "warning"
+leaf fn 27 "vs.macros/-make-map"
 inline vs.macros/-form-head-name
 inline vs.macros/-kw
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-truthy?
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
 inline vs.macros/-vec4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

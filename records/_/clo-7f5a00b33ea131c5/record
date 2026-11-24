@@ -1,0 +1,25 @@
+vs-record 1
+name clo-7f5a00b33ea131c5
+source src/java/util/AbstractMap.vs
+module clo-7f5a00b33ea131c5 clo-7f5a00b33ea131c5.wasm sha256:6f0dde52058b4c5880942a76ef92c630dfdddf3090a03778db7a5e5c6cb09831 1676 kind=1 cid=clo-7f5a00b33ea131c5 capc=1 argc=1 arity=66
+leaf clo-7f5a00b33ea131c5 0 "identical?"
+leaf clo-7f5a00b33ea131c5 1 "(this Map)"
+leaf clo-7f5a00b33ea131c5 2 "null"
+leaf clo-7f5a00b33ea131c5 3 "string?"
+leaf clo-7f5a00b33ea131c5 4 "vs.interop/class-name-of"
+leaf clo-7f5a00b33ea131c5 5 "#"
+leaf clo-7f5a00b33ea131c5 6 "toString"
+leaf clo-7f5a00b33ea131c5 7 "str"
+leaf clo-7f5a00b33ea131c5 8 "vs.interop/-methods"
+leaf clo-7f5a00b33ea131c5 9 "lookup-value"
+leaf clo-7f5a00b33ea131c5 10 "deref"
+leaf clo-7f5a00b33ea131c5 11 "contains?"
+leaf clo-7f5a00b33ea131c5 12 "get"
+leaf clo-7f5a00b33ea131c5 13 "vs.interop/find-method*"
+leaf clo-7f5a00b33ea131c5 14 "vs.core/rt-win-open"
+leaf clo-7f5a00b33ea131c5 15 "vs.core/rt-win-q1"
+leaf clo-7f5a00b33ea131c5 16 "vs.core/rt-win-q2"
+leaf clo-7f5a00b33ea131c5 17 "assoc"
+leaf clo-7f5a00b33ea131c5 18 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

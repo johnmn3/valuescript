@@ -2,11 +2,10 @@ vs-record 1
 name vs.jit.wasm-numtype/arith-binop?
 source src/vs/jit/wasm_numtype.vs
 span sha256:0e52db97df675cbd4e596eeea27607f6a33fba24a3d6de46eb21e749d18d7e0b 66
-order 25
 module fn fn.wasm sha256:f96048e0786d5606f2c3b02121260698749e6b2b3601d46a268ff3a4324862c2 572 kind=1
 leaf fn 0 "\x02:+"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x02:-"
 leaf fn 3 "\x02:*"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

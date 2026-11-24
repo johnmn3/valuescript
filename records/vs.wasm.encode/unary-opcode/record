@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/unary-opcode
 source src/vs/wasm/encode.vs
 span sha256:b834d19da2f0bfd7205eb37389cfb07e49118b70b21faaa76d2556d570e5c13a 1249
-order 39
 module fn fn.wasm sha256:ed951e590cf0e60e36f6caa1f8d8832554b6b24a8d27f2e8c26204c140932fe5 3466 kind=1
 leaf fn 0 "\x01wasm\x00f64-convert-i32"
 leaf fn 1 "values-equal"
@@ -32,4 +31,4 @@ leaf fn 24 "\x01wasm\x00i64-reinterpret-f64"
 leaf fn 25 "\x01wasm\x00i64-trunc-f64"
 leaf fn 26 "\x01wasm\x00i64-trunc-f64-u"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/wit-parse-type-or-underscore
 source src/vs/analyzer.vs
 span sha256:b45812c7c60013ea0ffface5164fef9c3c43f65f25704f04fa4e87809e1e7da7 159
-order 923
 module fn fn.wasm sha256:ba86b11ebd56a1c94bf74bb40bd7554e913543eb99cebb7d4de622c68280518c 1174 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.analyzer/wit-parse-type"
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-parse-result
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

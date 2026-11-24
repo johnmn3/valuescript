@@ -7,21 +7,37 @@ package spike.modc;
 // control stack (blocks, loops and ifs become labels and gotos; a branch copies its arity of values down to its
 // target's height). Unreachable code after a branch is skipped to its block's end, as Wasm's typing allows.
 //
-// Scope (M1 + M2): numeric ops, memory (defined or imported), atomics, locals and globals, structured control, calls,
-// call_indirect over funcref tables filled by active element segments, exceptions (exnref: tags, throw, throw_ref,
-// try_table with all four catch kinds), references (ref.null, ref.is_null, ref.func), select/drop, data segments,
-// the start function, function imports and exports. Refused, named: SIMD, GC types, table ops other than
-// call_indirect, imported globals/tables/tags, multi-result functions, memory.atomic.wait/notify. A module this class
-// cannot compile stays on the interpreter tier.
+// Scope (M1-M3, vsmod.h ABI 3): numeric ops, memory (defined or imported), atomics with wait/notify, locals and
+// globals (defined or imported), structured control, calls (an import through its bound vs_ref, in its own instance),
+// call_indirect, table.get/set/size/grow/fill over funcref tables (defined or imported) and active element segments,
+// exceptions (exnref: tags defined or imported, throw, throw_ref, try_table with all four catch kinds), references
+// (ref.null, ref.is_null, ref.func), select/drop, data segments, the start function, every import and export kind.
+// Refused, named: SIMD, GC types, table.init/copy and elem.drop, multi-result functions. A module this class cannot
+// compile stays on the interpreter tier.
 //
-//   ModC <module.wasm> <out.c>
+//   ModC <module.wasm> <out.c> [--split K] [--names <file>]
+//
+// --names (C2, docs/chicory-selfhost/STATUS.md "C2: the incremental native build"): the link's names file
+// (`<index>\t<label>`, boot.vs §8.5) makes every emitted file's text independent of where a landing put things, so a
+// file's text alone decides its object and an unchanged file is never compiled twice (vs-aot's object cache). A
+// defined function is the symbol of its label (F_<mangled>, an ordinal for a repeated label; U_<index> without one);
+// a global pl:init fills from a literal is the literal's content (G_<hash>); a data segment is its bytes (D_<hash>);
+// the indices they stand for are `extern const`s the main file defines. Functions are grouped by namespace (the
+// label's part before '/'), a large namespace in stable hash buckets of about 16, a giant in a file of its own, and
+// every file carries exactly the declarations it uses — no shared header.
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import run.endive.wasm.Parser;
 import run.endive.wasm.WasmModule;
 import run.endive.wasm.types.ActiveDataSegment;
@@ -37,6 +53,10 @@ import run.endive.wasm.types.FunctionBody;
 import run.endive.wasm.types.FunctionImport;
 import run.endive.wasm.types.FunctionType;
 import run.endive.wasm.types.Global;
+import run.endive.wasm.types.GlobalImport;
+import run.endive.wasm.types.TableImport;
+import run.endive.wasm.types.TagImport;
+import run.endive.wasm.types.PassiveElement;
 import run.endive.wasm.types.Import;
 import run.endive.wasm.types.Instruction;
 import run.endive.wasm.types.MemoryLimits;
@@ -56,25 +76,96 @@ public final class ModC {
     private final StringBuilder hdr = new StringBuilder();  // prelude, import trampolines, prototypes (+ externs: split)
     private final StringBuilder defs = new StringBuilder(); // data segments, tags, tables
     private final List<String> bodies = new ArrayList<>();
+    int files; // written by write()
     int split = 1; // > 1: functions are hidden-visibility symbols shared through a header, bodies across files
-    String fq() { return split > 1 ? "VS_HIDDEN " : "static "; }
+    String fq() { return split > 1 || named ? "VS_HIDDEN " : "static "; }
     String dq() { return split > 1 ? "VS_HIDDEN " : "static "; }
     private final List<FunctionImport> fimports = new ArrayList<>();
+    private final List<GlobalImport> gimports = new ArrayList<>();
+    private final List<TableImport> timports = new ArrayList<>();
+    private final List<TagImport> tagimports = new ArrayList<>();
+    private final List<Import> allImports = new ArrayList<>();
     private MemoryLimits importedMemory;
-    private final java.util.Map<String, Integer> sigIds = new java.util.LinkedHashMap<>();
 
-    int sigId(String sig) {
-        return sigIds.computeIfAbsent(sig, k -> sigIds.size());
+    // a signature's code: the same function as vsmod.h's vs_sigcode, so call_indirect compares one word
+    static long sigcode(String s) {
+        if (s.length() <= 20) {
+            long c = 1;
+            for (char ch : s.toCharArray()) {
+                int p = "ilfdr:".indexOf(ch);
+                c = (c << 3) | (p >= 0 ? p + 1 : 7);
+            }
+            return c;
+        }
+        long h = 0xcbf29ce484222325L;
+        for (byte b : s.getBytes(StandardCharsets.UTF_8)) {
+            h ^= (b & 0xff);
+            h *= 0x100000001b3L;
+        }
+        return h | (1L << 63);
     }
+
+    static String sigLit(String sig) {
+        return "0x" + Long.toHexString(sigcode(sig)) + "ull";
+    }
+
+    // the index spaces: imports first
+    int ngi() { return gimports.size(); }
+    static String gsig(ValType t, run.endive.wasm.types.MutabilityType mu) {
+        return "" + letter(t) + (mu == run.endive.wasm.types.MutabilityType.Var ? "m" : "");
+    }
+    ValType gtype(int g) { return g < ngi() ? gimports.get(g).type() : m.globalSection().getGlobal(g - ngi()).valueType(); }
+    String gslot(int g) {
+        if (g >= ngi() && named && gsym[g - ngi()] != null) {
+            if (cur != null) cur.consts.add(gsym[g - ngi()]);
+            return "(I->globals + " + gsym[g - ngi()] + ")";
+        }
+        return g < ngi() ? "I->gimp[" + g + "]" : "(I->globals + " + (g - ngi()) + ")";
+    }
+    // a data segment's bytes, and its index in I->dropped (a body's: through the main file's constant)
+    String dname(int seg) {
+        if (!named) return "data" + seg;
+        if (cur != null) cur.datas.add(seg);
+        return dsym[seg];
+    }
+    String dropIdx(int seg) {
+        if (!named || cur == null) return "" + seg;
+        cur.consts.add("N" + dsym[seg]);
+        return "N" + dsym[seg];
+    }
+    String fref(int f) {
+        if (named && cur != null && f >= fimports.size()) { // a body: the index through its main-file constant
+            String k = "IX" + fsym[f - fimports.size()];
+            cur.consts.add(k);
+            ixUsed.add(f);
+            return "(&I->frefs[" + k + "])";
+        }
+        return "(&I->" + (f < fimports.size() ? "fimp[" + f + "]" : "frefs[" + (f - fimports.size()) + "]") + ")";
+    }
+    int tagTypeIdx(int tag) {
+        return tag < tagimports.size() ? tagimports.get(tag).tagType().typeIdx()
+                : m.tagSection().get().getTag(tag - tagimports.size()).typeIdx();
+    }
+    int ntags() { return tagimports.size() + (m.tagSection().isPresent() ? m.tagSection().get().tagCount() : 0); }
+    int ntables() { return timports.size() + m.tableSection().tableCount(); }
 
     ModC(WasmModule m) {
         this.m = m;
         for (int i = 0; i < m.importSection().importCount(); i++) {
             Import im = m.importSection().getImport(i);
+            allImports.add(im);
             if (im.importType() == ExternalType.FUNCTION) {
                 fimports.add((FunctionImport) im);
             } else if (im.importType() == ExternalType.MEMORY) {
                 importedMemory = ((MemoryImport) im).limits();
+            } else if (im.importType() == ExternalType.GLOBAL) {
+                gimports.add((GlobalImport) im);
+            } else if (im.importType() == ExternalType.TABLE) {
+                TableImport ti = (TableImport) im;
+                if (!ti.entryType().equals(ValType.FuncRef)) throw new Unsupported("an imported table of " + ti.entryType());
+                timports.add(ti);
+            } else if (im.importType() == ExternalType.TAG) {
+                tagimports.add((TagImport) im);
             } else {
                 throw new Unsupported("import of a " + im.importType() + " (" + im.module() + "." + im.name() + ")");
             }
@@ -86,11 +177,18 @@ public final class ModC {
         byte[] bytes = Files.readAllBytes(Path.of(a[0]));
         WasmModule module = Parser.parse(bytes);
         long t1 = System.nanoTime();
-        int split = a.length > 3 && a[2].equals("--split") ? Integer.parseInt(a[3]) : 1;
+        int split = 1;
+        Path names = null;
+        for (int i = 2; i + 1 < a.length; i += 2) {
+            if (a[i].equals("--split")) split = Integer.parseInt(a[i + 1]);
+            else if (a[i].equals("--names")) names = Path.of(a[i + 1]);
+            else throw new IllegalArgumentException("ModC: unknown option " + a[i]);
+        }
         ModC mc;
         try {
             mc = new ModC(module);
             mc.split = split;
+            if (names != null) mc.readNames(names);
             mc.emit();
         } catch (Unsupported e) {
             System.err.println("emit-c: not compiled: " + e.getMessage());
@@ -101,21 +199,49 @@ public final class ModC {
         long total = mc.write(Path.of(a[1]));
         System.err.printf(
                 "emit-c: %s %d B -> %s (%d file%s) %d B; parse+validate %.1f ms, emit %.1f ms%n",
-                a[0], bytes.length, a[1], split > 1 ? split + 2 : 1, split > 1 ? "s" : "", total, (t1 - t0) / 1e6,
+                a[0], bytes.length, a[1], mc.files, mc.files > 1 ? "s" : "", total, (t1 - t0) / 1e6,
                 (t2 - t1) / 1e6);
     }
 
-    // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail) and <base>.p<k>.c (bodies, balanced by size)
+    // A giant function (over BIG_LINES lines of C) is compiled with its own options. GCC's passes over a function's
+    // whole flow graph are superlinear in its size; MEASURED on the builder's two giants (this box, 2026-11-23, -ftime-
+    // report): `pl:init` (89,916 lines) 552 s at -O2, 267 s at -O1 (156 s "tree PTA"); `invoke/d1` (134,780 lines) 205 s
+    // at -O2, 169 s at -O1 (115 s "dominator optimization"), and with points-to off at -O2 the value-range passes took
+    // 880 s of 1,144. At -O1 with dominator opts and points-to off: `invoke/d1` 27 s, `pl:init` 36 s — under an ordinary
+    // part's 40-64 s. So the body is wrapped in a GCC-only pragma setting exactly that, for it alone, and under --split
+    // it gets a part file of its own. The policy is in the C, so every recipe stays one set of flags and the emitter's
+    // hash (the cache key) carries it; clang never sees it.
+    static final int BIG_LINES = 40000;
+    static final String BIG_OPT = "\"O1\", \"no-tree-dominator-opts\", \"no-tree-pta\"";
+
+    static boolean big(String body) {
+        int n = 0;
+        for (int i = 0; i < body.length() && n <= BIG_LINES; i++) if (body.charAt(i) == '\n') n++;
+        return n > BIG_LINES;
+    }
+
+    static String wrapBig(String body) {
+        return "#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC push_options\n#pragma GCC optimize (" + BIG_OPT
+                + ")\n#endif\n" + body + "#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC pop_options\n#endif\n";
+    }
+
+    // single: <out.c>. split K: <base>.h, <base>.c (definitions + tail), <base>.p<k>.c (bodies, balanced by size)
+    // and <base>.big<k>.c (one giant function each)
     long write(Path outC) throws IOException {
+        if (named) return writeNamed(outC);
         if (split <= 1) {
-            String c = hdr.toString() + defs + String.join("", bodies) + out;
+            StringBuilder all = new StringBuilder();
+            for (String b : bodies) all.append(big(b) ? wrapBig(b) : b);
+            String c = hdr.toString() + defs + all + out;
             Files.write(outC, c.getBytes(StandardCharsets.UTF_8));
+            files = 1;
             return c.length();
         }
         String base = outC.getFileName().toString().replaceFirst("\\.c$", "");
         Path dir = outC.toAbsolutePath().getParent();
         long total = 0;
         Files.write(dir.resolve(base + ".h"), hdr.toString().getBytes(StandardCharsets.UTF_8));
+        files = 2; // the header and the main file
         total += hdr.length();
         String main = "#include \"" + base + ".h\"\n" + defs + out;
         Files.write(outC, main.getBytes(StandardCharsets.UTF_8));
@@ -123,7 +249,15 @@ public final class ModC {
         StringBuilder[] parts = new StringBuilder[split];
         long[] sizes = new long[split];
         for (int k = 0; k < split; k++) parts[k] = new StringBuilder("#include \"" + base + ".h\"\n");
-        List<String> order = new ArrayList<>(bodies);
+        List<String> order = new ArrayList<>();
+        int nbig = 0;
+        for (String b : bodies) {
+            if (!big(b)) { order.add(b); continue; }
+            String bc = "#include \"" + base + ".h\"\n" + wrapBig(b);
+            Files.write(dir.resolve(base + ".big" + (nbig++) + ".c"), bc.getBytes(StandardCharsets.UTF_8));
+            files++;
+            total += bc.length();
+        }
         order.sort((x, y) -> Integer.compare(y.length(), x.length())); // largest first, to the lightest part
         for (String b : order) {
             int k = 0;
@@ -131,11 +265,99 @@ public final class ModC {
             parts[k].append(b);
             sizes[k] += b.length();
         }
+        // a part with no bodies is not written (each part is a cc process: a 2-function module split 8 wrote 7 empty
+        // ones, ~22 ms each); the written parts are numbered p0..p<n-1> without gaps
+        int w = 0;
         for (int k = 0; k < split; k++) {
-            Files.write(dir.resolve(base + ".p" + k + ".c"), parts[k].toString().getBytes(StandardCharsets.UTF_8));
+            if (sizes[k] == 0) continue;
+            Files.write(dir.resolve(base + ".p" + (w++) + ".c"), parts[k].toString().getBytes(StandardCharsets.UTF_8));
+            files++;
             total += parts[k].length();
         }
         return total;
+    }
+
+    // named: <base>.c (every prototype, the index constants, the data, the tail), <base>.n.<namespace>.<bucket>.c
+    // (a namespace's functions; one bucket below 2*BUCKET of them, else the power of two that keeps each near BUCKET,
+    // chosen by the label's hash so a function stays in its bucket while its namespace's size stays in its octave) and
+    // <base>.big<k>.c (a giant each). A file's declarations are exactly what its bodies use, sorted: no index, no
+    // order of the module's, reaches a bundle's text.
+    static final int BUCKET = 16;
+
+    String nsOf(Body b) {
+        String l = label[b.idx - fimports.size()];
+        if (l == null) return "(unnamed)";
+        int sl = l.indexOf('/');
+        return sl > 0 ? l.substring(0, sl) : "(no-ns)";
+    }
+
+    long writeNamed(Path outC) throws IOException {
+        String base = outC.getFileName().toString().replaceFirst("\\.c$", "");
+        Path dir = outC.toAbsolutePath().getParent();
+        int nfi = fimports.size();
+        String head = "/* emitted by emit-c (spike.modc.ModC --names) — docs/chicory-selfhost/MODULES-SCOPE.md */\n"
+                + "#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n\n"
+                + PRELUDE + "\n";
+        files = 0;
+        StringBuilder main = new StringBuilder(head).append('\n');
+        for (Body b : nbodies) main.append("VS_HIDDEN ").append(decl(b.idx)).append(";\n");
+        for (int g = 0; g < gsym.length; g++) {
+            if (gsym[g] != null) main.append("VS_HIDDEN const uint32_t ").append(gsym[g]).append(" = ").append(g).append("u;\n");
+        }
+        for (int f : ixUsed) main.append("VS_HIDDEN const uint32_t IX").append(fsym[f - nfi]).append(" = ").append(f - nfi).append("u;\n");
+        main.append(defs).append(out);
+        Files.write(outC, main.toString().getBytes(StandardCharsets.UTF_8));
+        files++;
+        long total = main.length();
+        Map<String, List<Body>> byNs = new TreeMap<>();
+        List<Body> giants = new ArrayList<>();
+        for (Body b : nbodies) {
+            if (big(b.text)) giants.add(b);
+            else byNs.computeIfAbsent(nsOf(b), k -> new ArrayList<>()).add(b);
+        }
+        for (var e : byNs.entrySet()) {
+            List<Body> l = e.getValue();
+            int nb = 1;
+            while (nb * 2 * BUCKET <= l.size()) nb *= 2;
+            List<List<Body>> bk = new ArrayList<>();
+            for (int k = 0; k < nb; k++) bk.add(new ArrayList<>());
+            for (Body b : l) {
+                String lb = label[b.idx - nfi];
+                bk.get((int) Long.remainderUnsigned(fnv(lb != null ? lb : "#" + b.idx), nb)).add(b);
+            }
+            for (int k = 0; k < nb; k++) {
+                if (!bk.get(k).isEmpty()) total += writeBundle(dir.resolve(base + ".n." + mangle(e.getKey()) + "." + k + ".c"), head, bk.get(k), false);
+            }
+        }
+        giants.sort((x, y) -> fsym[x.idx - nfi].compareTo(fsym[y.idx - nfi]));
+        for (int k = 0; k < giants.size(); k++) total += writeBundle(dir.resolve(base + ".big" + k + ".c"), head, List.of(giants.get(k)), true);
+        return total;
+    }
+
+    long writeBundle(Path file, String head, List<Body> bs, boolean giant) throws IOException {
+        int nfi = fimports.size();
+        List<Body> sorted = new ArrayList<>(bs);
+        sorted.sort((x, y) -> fsym[x.idx - nfi].compareTo(fsym[y.idx - nfi]));
+        TreeSet<Integer> imps = new TreeSet<>();
+        TreeSet<String> consts = new TreeSet<>(), datas = new TreeSet<>();
+        TreeMap<String, Integer> protos = new TreeMap<>();
+        for (Body b : sorted) {
+            imps.addAll(b.imps);
+            consts.addAll(b.consts);
+            for (int d : b.datas) datas.add(dsym[d]);
+            protos.put(fsym[b.idx - nfi], b.idx);
+            for (int f : b.calls) protos.put(fsym[f - nfi], f);
+        }
+        StringBuilder c = new StringBuilder(head).append('\n');
+        for (int i : imps) c.append(importMacro(i));
+        for (String k : consts) c.append("extern VS_HIDDEN const uint32_t ").append(k).append(";\n");
+        for (String d : datas) c.append("extern VS_HIDDEN const uint8_t ").append(d).append("[];\n");
+        for (int f : protos.values()) c.append("VS_HIDDEN ").append(decl(f)).append(";\n");
+        c.append('\n');
+        for (Body b : sorted) c.append(giant ? wrapBig(b.text) : b.text);
+        Files.write(file, c.toString().getBytes(StandardCharsets.UTF_8));
+        files++;
+        return c.length();
     }
 
     // ---- types ----
@@ -179,7 +401,125 @@ public final class ModC {
     }
 
     String fname(int funcIdx) {
-        return "f" + funcIdx;
+        if (cur != null) (funcIdx < fimports.size() ? cur.imps : cur.calls).add(funcIdx);
+        return named && funcIdx >= fimports.size() ? fsym[funcIdx - fimports.size()] : "f" + funcIdx;
+    }
+
+    // ---- named mode (--names) ----
+
+    boolean named;
+    String[] label;  // defined function -> its label, with "~<ordinal>" on a repeat; null: unnamed
+    String[] fsym;   // defined function -> its C symbol
+    String[] gsym;   // defined global -> its offset's constant (G_…), null: by index (the template's own)
+    String[] dsym;   // data segment -> its bytes' symbol (D_…); N<dsym> is its index
+    final TreeSet<Integer> ixUsed = new TreeSet<>(); // functions a body takes ref.func of: IX<fsym> in the main file
+    Body cur;        // the body being emitted: what it references, for its file's declarations
+
+    static final class Body {
+        final int idx;
+        String text;
+        final TreeSet<Integer> calls = new TreeSet<>(), imps = new TreeSet<>(), datas = new TreeSet<>();
+        final TreeSet<String> consts = new TreeSet<>();
+        Body(int idx) { this.idx = idx; }
+    }
+    final List<Body> nbodies = new ArrayList<>();
+
+    static String hex16(byte[] b) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-1").digest(b)).substring(0, 16);
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    // a label as a C identifier: [A-Za-z0-9] kept, '_' doubled, every other byte _<hex>; a long one cut and hashed
+    static String mangle(String l) {
+        StringBuilder b = new StringBuilder();
+        for (byte x : l.getBytes(StandardCharsets.UTF_8)) {
+            int c = x & 0xff;
+            if (c < 128 && Character.isLetterOrDigit(c)) b.append((char) c);
+            else if (c == '_') b.append("__");
+            else b.append('_').append(String.format("%02x", c));
+        }
+        return b.length() <= 120 ? b.toString() : b.substring(0, 80) + "_h" + hex16(l.getBytes(StandardCharsets.UTF_8));
+    }
+
+    static long fnv(String s) {
+        long h = 0xcbf29ce484222325L;
+        for (byte b : s.getBytes(StandardCharsets.UTF_8)) {
+            h ^= (b & 0xff);
+            h *= 0x100000001b3L;
+        }
+        return h;
+    }
+
+    void readNames(Path p) throws IOException {
+        int nfi = fimports.size(), nf = m.functionSection().functionCount();
+        TreeMap<Integer, String> raw = new TreeMap<>();
+        for (String l : Files.readAllLines(p, StandardCharsets.UTF_8)) {
+            int t = l.indexOf('\t');
+            if (t <= 0) continue;
+            int ix;
+            try { ix = Integer.parseInt(l.substring(0, t)); } catch (NumberFormatException e) { continue; }
+            if (ix >= nfi && ix < nfi + nf && !l.substring(t + 1).isEmpty()) raw.put(ix, l.substring(t + 1));
+        }
+        label = new String[nf];
+        fsym = new String[nf];
+        Map<String, Integer> seen = new HashMap<>();
+        for (var e : raw.entrySet()) {
+            int o = seen.merge(e.getValue(), 1, Integer::sum) - 1;
+            label[e.getKey() - nfi] = o == 0 ? e.getValue() : e.getValue() + "~" + o;
+        }
+        for (int i = 0; i < nf; i++) fsym[i] = label[i] != null ? "F_" + mangle(label[i]) : "U_" + (nfi + i);
+        // data segments by content
+        DataSegment[] segs = m.dataSection().dataSegments();
+        dsym = new String[segs.length];
+        Map<String, Integer> dseen = new HashMap<>();
+        for (int s = 0; s < segs.length; s++) {
+            String k = "D_" + hex16(segs[s].data());
+            int o = dseen.merge(k, 1, Integer::sum) - 1;
+            dsym[s] = o == 0 ? k : k + "_" + o;
+        }
+        // globals filled from a literal: a memory.init of a segment, then (within 6 instructions, calls by label) the
+        // global.set — named by the segment's bytes and those instructions; a global set so twice keeps its index
+        int ng = m.globalSection().globalCount();
+        gsym = new String[ng];
+        String[] key = new String[ng];
+        boolean[] twice = new boolean[ng];
+        for (int i = 0; i < nf; i++) {
+            int at = -100, n = 0, seg = -1;
+            StringBuilder between = new StringBuilder();
+            for (AnnotatedInstruction in : m.codeSection().getFunctionBody(i).instructions()) {
+                OpCode op = in.opcode();
+                if (op == OpCode.MEMORY_INIT) { seg = (int) in.operand(0); at = n; between.setLength(0); }
+                else if (op == OpCode.GLOBAL_SET && n - at <= 6 && in.operand(0) >= ngi()) {
+                    int g = (int) in.operand(0) - ngi();
+                    byte[] d = segs[seg].data(), t = between.toString().getBytes(StandardCharsets.UTF_8);
+                    byte[] both = new byte[d.length + 1 + t.length];
+                    System.arraycopy(d, 0, both, 0, d.length);
+                    both[d.length] = '|';
+                    System.arraycopy(t, 0, both, d.length + 1, t.length);
+                    if (key[g] != null) twice[g] = true;
+                    key[g] = "G_" + hex16(both);
+                    at = -100;
+                } else if (n - at <= 6) {
+                    between.append(op.name());
+                    if (op == OpCode.CALL) {
+                        int f = (int) in.operand(0);
+                        between.append(' ').append(f < nfi ? "f" + f : label[f - nfi] != null ? label[f - nfi] : "#" + f);
+                    } else for (long x : in.operands()) between.append(' ').append(x);
+                    between.append(';');
+                }
+                n++;
+            }
+        }
+        Map<String, Integer> gseen = new HashMap<>();
+        for (int g = 0; g < ng; g++) {
+            if (key[g] == null || twice[g]) continue;
+            int o = gseen.merge(key[g], 1, Integer::sum) - 1;
+            gsym[g] = o == 0 ? key[g] : key[g] + "_" + o;
+        }
+        named = true;
     }
 
     // ---- the module ----
@@ -190,85 +530,72 @@ public final class ModC {
         prelude();
         int nf = m.functionSection().functionCount();
         // import trampolines and forward declarations
-        for (int i = 0; i < fimports.size(); i++) {
-            FunctionType t = ftype(i);
-            hdr.append("#define ").append(fname(i)).append("(I, ...) ((").append(ret(t)).append(" (*)(vs_inst *");
-            for (ValType p : t.params()) hdr.append(", ").append(ctype(letter(p)));
-            hdr.append(")) (I)->imports[").append(i).append("])(I, ##__VA_ARGS__)\n");
-        }
+        for (int i = 0; i < fimports.size(); i++) hdr.append(importMacro(i));
         for (int i = 0; i < nf; i++) {
             int idx = fimports.size() + i;
             hdr.append(fq()).append(decl(idx)).append(";\n");
         }
         hdr.append('\n');
         // globals: one 64-bit slot each
-        int ng = m.globalSection().globalCount();
-        for (int g = 0; g < ng; g++) letter(m.globalSection().getGlobal(g).valueType()); // refuse non-numeric
+        int ng = m.globalSection().globalCount(); // defined globals
+        for (int g = 0; g < ng; g++) letter(m.globalSection().getGlobal(g).valueType());
+        for (GlobalImport gi : gimports) letter(gi.type());
         // data segments
         DataSegment[] segs = m.dataSection().dataSegments();
         for (int s = 0; s < segs.length; s++) {
             byte[] d = segs[s].data();
             int dl = Math.max(d.length, 1);
-            (split > 1 ? defs : hdr).append(dq()).append("const uint8_t data").append(s).append("[").append(dl).append("] = {");
-            StringBuilder db = split > 1 ? defs : hdr;
+            (split > 1 || named ? defs : hdr).append(named ? "VS_HIDDEN " : dq()).append("const uint8_t ").append(dname(s))
+                    .append("[").append(dl).append("] = {");
+            StringBuilder db = split > 1 || named ? defs : hdr;
             for (int k = 0; k < d.length; k++) {
                 if (k % 24 == 0) db.append("\n  ");
                 db.append(d[k] & 0xff).append(',');
             }
-            db.append("\n};\n").append(dq()).append("int data").append(s).append("_dropped;\n");
-            if (split > 1) hdr.append("extern VS_HIDDEN const uint8_t data").append(s).append("[").append(dl).append("];\nextern VS_HIDDEN int data").append(s).append("_dropped;\n");
+            db.append("\n};\n");
+            if (named) db.append("VS_HIDDEN const uint32_t N").append(dsym[s]).append(" = ").append(s).append("u;\n");
+            if (split > 1 && !named) hdr.append("extern VS_HIDDEN const uint8_t data").append(s).append("[").append(dl).append("];\n");
         }
-        // tags: one vs_tag each, its address the tag's identity (vsmod.h)
-        int ntags = m.tagSection().isPresent() ? m.tagSection().get().tagCount() : 0;
-        for (int t = 0; t < ntags; t++) {
-            FunctionType tt = m.typeSection().getType(m.tagSection().get().getTag(t).typeIdx());
-            for (ValType v : tt.params()) letter(v);
-            (split > 1 ? defs : hdr).append(dq()).append("const vs_tag TAG").append(t).append(" = {\"").append(t).append("\", ")
-                    .append(tt.params().size()).append("};\n");
-            if (split > 1) hdr.append("extern VS_HIDDEN const vs_tag TAG").append(t).append(";\n");
-        }
-        // tables: funcref arrays of {signature id, function}; call_indirect checks bounds, null and the signature
+        // tags and tables are the instance's: the loader allocates defined ones from the descriptor (vsmod.h)
+        for (int t = 0; t < ntags(); t++) for (ValType v : m.typeSection().getType(tagTypeIdx(t)).params()) letter(v);
         for (int t = 0; t < m.tableSection().tableCount(); t++) {
             var tb = m.tableSection().getTable(t);
             if (!tb.elementType().equals(ValType.FuncRef)) throw new Unsupported("a table of " + tb.elementType());
-            long n = tb.limits().min();
-            if (n > (1L << 24)) throw new Unsupported("a table of " + n + " entries");
-            (split > 1 ? defs : hdr).append(dq()).append("vs_tblent T").append(t).append("[").append(Math.max(n, 1)).append("];\n")
-                    .append(dq()).append("const uint32_t T").append(t).append("_size = ").append(n).append("u;\n");
-            if (split > 1) hdr.append("extern VS_HIDDEN vs_tblent T").append(t).append("[").append(Math.max(n, 1))
-                    .append("];\nextern VS_HIDDEN const uint32_t T").append(t).append("_size;\n");
+            if (tb.limits().min() > (1L << 24)) throw new Unsupported("a table of " + tb.limits().min() + " entries");
         }
         // bodies
         for (int i = 0; i < nf; i++) {
             int idx = fimports.size() + i;
+            if (named) cur = new Body(idx);
             new Fn(idx, ftype(idx), m.codeSection().getFunctionBody(i)).emit();
+            if (named) {
+                cur.text = bodies.get(bodies.size() - 1);
+                nbodies.add(cur);
+                cur = null;
+            }
         }
         // init: globals, then active data segments
         out.append("static void vsmod_init(vs_inst *I) {\n");
         for (int g = 0; g < ng; g++) {
             Global gl = m.globalSection().getGlobal(g);
-            out.append("  gset_").append(letter(gl.valueType())).append("(I, ").append(g).append(", ")
+            out.append("  gset_").append(letter(gl.valueType())).append("(I->globals + ").append(g).append(", ")
                     .append(constExpr(gl.initInstructions(), letter(gl.valueType()))).append(");\n");
         }
         for (int e = 0; e < m.elementSection().elementCount(); e++) {
             Element el = m.elementSection().getElement(e);
-            if (!(el instanceof ActiveElement)) {
-                if (el.getClass().getSimpleName().contains("Declarative")) continue;
-                throw new Unsupported("element segment kind " + el.getClass().getSimpleName());
-            }
+            if (!(el instanceof ActiveElement)) continue; // passive and declarative: only table.init reads a passive one (refused)
             ActiveElement ae = (ActiveElement) el;
             int t = ae.tableIndex();
-            out.append("  { uint32_t o = (uint32_t) ").append(constExpr(ae.offset(), 'i')).append("; if ((uint64_t) o + ")
-                    .append(ae.initializers().size()).append(" > T").append(t)
-                    .append("_size) vs_trap(I, \"out of bounds table access\");\n");
+            out.append("  { uint32_t o = (uint32_t) ").append(constExpr(ae.offset(), 'i')).append("; vs_table *const tb = I->tables[")
+                    .append(t).append("]; if ((uint64_t) o + ").append(ae.initializers().size())
+                    .append(" > tb->size) vs_trap(I, \"out of bounds table access\");\n");
             for (int k = 0; k < ae.initializers().size(); k++) {
                 Instruction init = ae.initializers().get(k).get(0);
                 if (init.opcode() == OpCode.REF_FUNC) {
-                    int f = (int) init.operand(0);
-                    String fn = f < fimports.size() ? "I->imports[" + f + "]" : "(void *) " + fname(f);
-                    out.append("    T").append(t).append("[o + ").append(k).append("] = (vs_tblent) {")
-                            .append(sigId(sig(ftype(f)))).append(", ").append(fn).append("};\n");
-                } else if (init.opcode() != OpCode.REF_NULL) {
+                    out.append("    tb->e[o + ").append(k).append("] = ").append(fref((int) init.operand(0))).append(";\n");
+                } else if (init.opcode() == OpCode.REF_NULL) {
+                    out.append("    tb->e[o + ").append(k).append("] = 0;\n");
+                } else {
                     throw new Unsupported("element initializer " + init.opcode());
                 }
             }
@@ -278,41 +605,85 @@ public final class ModC {
             if (segs[s] instanceof ActiveDataSegment) {
                 ActiveDataSegment a = (ActiveDataSegment) segs[s];
                 out.append("  { uint64_t o = (uint32_t) ").append(constExpr(a.offsetInstructions(), 'i'))
-                        .append("; VS_CHECK(I, o, ").append(a.data().length).append("); memcpy(I->mem + o, data")
-                        .append(s).append(", ").append(a.data().length).append("); data").append(s)
-                        .append("_dropped = 1; }\n");
+                        .append("; VS_BCHECK(I, o, ").append(a.data().length).append("); memcpy(I->mem + o, ")
+                        .append(dname(s)).append(", ").append(a.data().length).append("); I->dropped[").append(s)
+                        .append("] = 1; }\n");
             } else if (!(segs[s] instanceof PassiveDataSegment)) {
                 throw new Unsupported("data segment kind " + segs[s].getClass().getSimpleName());
             }
         }
         out.append("}\n\n");
-        // start
-        String start = "0";
-        if (m.startSection().isPresent()) {
-            int si = (int) m.startSection().get().startIndex();
-            out.append("static void vsmod_start(vs_inst *I) { ").append(fname(si)).append("(I); }\n");
-            start = "vsmod_start";
-        }
-        // imports and exports tables
+        int start = m.startSection().isPresent() ? (int) m.startSection().get().startIndex() : -1;
+        // every import, every export, by kind and index (vsmod.h)
         out.append("static const vsmod_import IMPORTS[] = {\n");
-        for (int i = 0; i < fimports.size(); i++) {
-            out.append("  {").append(cstr(fimports.get(i).module())).append(", ").append(cstr(fimports.get(i).name()))
-                    .append(", \"").append(sig(ftype(i))).append("\"},\n");
+        int fi = 0, gi = 0, ti = 0;
+        for (Import im : allImports) {
+            String kind, sg;
+            switch (im.importType()) {
+                case FUNCTION: kind = "VSMOD_FUNC"; sg = sig(ftype(fi++)); break;
+                case GLOBAL: {
+                    GlobalImport g = gimports.get(gi++);
+                    kind = "VSMOD_GLOBAL";
+                    sg = gsig(g.type(), g.mutabilityType());
+                    break;
+                }
+                case TABLE: kind = "VSMOD_TABLE"; sg = ""; ti++; break;
+                case MEMORY: kind = "VSMOD_MEMORY"; sg = ""; break;
+                default: {
+                    kind = "VSMOD_TAG";
+                    StringBuilder t = new StringBuilder();
+                    for (ValType v : m.typeSection().getType(((TagImport) im).tagType().typeIdx()).params()) t.append(letter(v));
+                    sg = t.toString();
+                }
+            }
+            out.append("  {").append(cstr(im.module())).append(", ").append(cstr(im.name())).append(", ").append(kind)
+                    .append(", \"").append(sg).append("\"},\n");
         }
-        out.append("  {0, 0, 0}\n};\nstatic const vsmod_export EXPORTS[] = {\n");
+        out.append("  {0, 0, 0, 0}\n};\nstatic const vsmod_export EXPORTS[] = {\n");
         int nexp = 0;
         for (int e = 0; e < m.exportSection().exportCount(); e++) {
             var ex = m.exportSection().getExport(e);
-            if (ex.exportType() == ExternalType.FUNCTION) {
-                out.append("  {").append(cstr(ex.name())).append(", (void *) ").append(fname(ex.index()))
-                        .append(", \"").append(sig(ftype(ex.index()))).append("\"},\n");
-                nexp++;
+            String kind;
+            switch (ex.exportType()) {
+                case FUNCTION: kind = "VSMOD_FUNC"; break;
+                case TABLE: kind = "VSMOD_TABLE"; break;
+                case MEMORY: kind = "VSMOD_MEMORY"; break;
+                case GLOBAL: kind = "VSMOD_GLOBAL"; break;
+                case TAG: kind = "VSMOD_TAG"; break;
+                default: throw new Unsupported("an export of a " + ex.exportType());
             }
+            out.append("  {").append(cstr(ex.name())).append(", ").append(kind).append(", ").append(ex.index()).append("u},\n");
+            nexp++;
         }
         out.append("  {0, 0, 0}\n};\n");
-        int hasMem = 0;
-        int memInit = 0;
-        int memMax = 65536;
+        int nfi = fimports.size(), nfd = m.functionSection().functionCount();
+        out.append("static void *const FUNCS[] = {");
+        for (int i = 0; i < nfd; i++) out.append(i % 8 == 0 ? "\n  " : " ").append("(void *) ").append(fname(nfi + i)).append(',');
+        out.append(nfd == 0 ? "0" : "").append("\n};\nstatic const uint64_t FSIGS[] = {");
+        for (int i = 0; i < nfi + nfd; i++) out.append(i % 8 == 0 ? "\n  " : " ").append(sigLit(sig(ftype(i)))).append(',');
+        out.append(nfi + nfd == 0 ? "0" : "").append("\n};\nstatic const char *const GSIGS[] = {");
+        for (GlobalImport g : gimports) out.append('"').append(gsig(g.type(), g.mutabilityType())).append("\", ");
+        for (int g = 0; g < ng; g++) {
+            Global gl = m.globalSection().getGlobal(g);
+            out.append('"').append(gsig(gl.valueType(), gl.mutabilityType())).append("\", ");
+        }
+        out.append("0};\n");
+        StringBuilder tmin = new StringBuilder(), tmax = new StringBuilder();
+        for (TableImport t : timports) {
+            tmin.append(t.limits().min()).append("u, ");
+            tmax.append(Math.min(t.limits().max(), 0xffffffffL)).append("u, ");
+        }
+        for (int t = 0; t < m.tableSection().tableCount(); t++) {
+            var tl = m.tableSection().getTable(t).limits();
+            tmin.append(tl.min()).append("u, ");
+            tmax.append(Math.min(tl.max(), 0xffffffffL)).append("u, ");
+        }
+        StringBuilder tagn = new StringBuilder();
+        for (int t = 0; t < ntags(); t++) tagn.append(m.typeSection().getType(tagTypeIdx(t)).params().size()).append("u, ");
+        out.append("static const uint32_t TMIN[] = {").append(tmin).append("0}, TMAX[] = {").append(tmax)
+                .append("0}, TAGN[] = {").append(tagn).append("0};\n");
+        int hasMem = 0, memImported = importedMemory != null ? 1 : 0;
+        long memInit = 0, memMax = 65536;
         int shared = 0;
         MemoryLimits lim = importedMemory;
         if (lim == null && m.memorySection().isPresent() && m.memorySection().get().memoryCount() > 0) {
@@ -324,12 +695,22 @@ public final class ModC {
             memMax = lim.maximumPages();
             shared = lim.shared() ? 1 : 0;
         }
-        out.append("static const vsmod_desc DESC = {VSMOD_ABI, ").append(fimports.size()).append(", IMPORTS, ")
-                .append(nexp).append(", EXPORTS, ").append(hasMem).append(", ").append(memInit).append("u, ")
-                .append(memMax).append("u, ").append(shared).append(", ").append(ng).append(", vsmod_init, ")
-                .append(start).append("};\n");
+        out.append("static const vsmod_desc DESC = {VSMOD_ABI, ").append(allImports.size()).append(", IMPORTS, ")
+                .append(nexp).append(", EXPORTS, ").append(nfi).append(", ").append(nfi + nfd).append(", FUNCS, FSIGS, ")
+                .append(ngi()).append(", ").append(ngi() + ng).append(", GSIGS, ").append(timports.size()).append(", ")
+                .append(ntables()).append(", TMIN, TMAX, ").append(tagimports.size()).append(", ").append(ntags())
+                .append(", TAGN, ").append(hasMem).append(", ").append(memImported).append(", ").append(memInit)
+                .append("u, ").append(memMax).append("u, ").append(shared).append(", ").append(segs.length)
+                .append(", vsmod_init, ").append(start).append("};\n");
         out.append("__attribute__((visibility(\"default\"))) const vsmod_desc *vsmod_describe(void) { return &DESC; }\n");
         return out.toString();
+    }
+
+    String importMacro(int i) {
+        FunctionType t = ftype(i);
+        StringBuilder h = new StringBuilder("#define f").append(i).append("(I, ...) ((").append(ret(t)).append(" (*)(vs_inst *");
+        for (ValType p : t.params()) h.append(", ").append(ctype(letter(p)));
+        return h.append(")) (I)->fimp[").append(i).append("].fn)((I)->fimp[").append(i).append("].inst, ##__VA_ARGS__)\n").toString();
     }
 
     String decl(int idx) {
@@ -358,7 +739,9 @@ public final class ModC {
             case I64_CONST: return lit('l', i.operand(0));
             case F32_CONST: return lit('f', i.operand(0));
             case F64_CONST: return lit('d', i.operand(0));
-            case GLOBAL_GET: return "gget_" + k + "(I, " + i.operand(0) + ")";
+            case GLOBAL_GET: return "gget_" + k + "(" + gslot((int) i.operand(0)) + ")";
+            case REF_NULL: return "((void *) 0)";
+            case REF_FUNC: return "((void *) " + fref((int) i.operand(0)) + ")";
             default: throw new Unsupported("constant expression " + i.opcode());
         }
     }
@@ -492,7 +875,7 @@ public final class ModC {
         void popHandlers(int target) {
             for (int c = ctrls.size() - 1; c >= target; c--) {
                 Ctrl k = ctrls.get(c);
-                if (k.kind.equals("try") && (c > target || !k.kind.equals("loop"))) line("I->handlers = " + k.handler + ".prev;");
+                if (k.kind.equals("try")) line("I->thr->handlers = " + k.handler + ".prev;");
             }
         }
 
@@ -513,7 +896,8 @@ public final class ModC {
             int ti = ctrls.size() - 1 - depth;
             Ctrl t = ctrls.get(ti);
             if (t.kind.equals("func")) {
-                if (hasTry) line("I->handlers = hsave;");
+                if (hasTry) line("I->thr->handlers = hsave;");
+                line("VS_NOTAIL;");
                 if (vals.isEmpty()) line("return;");
                 else line("return " + vals.get(0) + ";");
                 return;
@@ -524,7 +908,8 @@ public final class ModC {
         }
 
         void emitReturn() {
-            if (hasTry) line("I->handlers = hsave;");
+            if (hasTry) line("I->thr->handlers = hsave;");
+            line("VS_NOTAIL;");
             if (type.returns().isEmpty()) line("return;");
             else line("return " + top(0) + ";");
         }
@@ -550,7 +935,7 @@ public final class ModC {
         }
 
         List<Character> tagTypes(int tag) {
-            return letters(m.typeSection().getType(m.tagSection().get().getTag(tag).typeIdx()).params());
+            return letters(m.typeSection().getType(tagTypeIdx(tag)).params());
         }
 
         void unreachableNow() {
@@ -570,7 +955,7 @@ public final class ModC {
             StringBuilder fo = new StringBuilder();
             fo.append(fq()).append(head).append(" {\n");
             if (hasTry) {
-                fo.append("  vs_handler *const hsave = I->handlers;\n");
+                fo.append("  vs_handler *const hsave = I->thr->handlers;\n");
                 for (int p = 0; p < type.params().size(); p++) {
                     fo.append("  ").append(vol).append(ctype(locals.get(p))).append(" l").append(p).append(" = p").append(p).append(";\n");
                 }
@@ -579,10 +964,14 @@ public final class ModC {
             for (int l = type.params().size(); l < locals.size(); l++) {
                 fo.append("  ").append(vol).append(ctype(locals.get(l))).append(" l").append(l).append(" = 0;\n");
             }
+            // Stack slots are never volatile: a catch truncates the operand stack to its try_table's entry height, so a
+            // slot below that height is not written between the setjmp and a longjmp to it (Wasm validation keeps the
+            // body above its entry height), which C 7.13.2.1 makes determinate, and a slot above it is dead after the
+            // catch, which writes its payload there. Only the locals can change inside the body and be read after it.
             for (int ki = 0; ki < 5; ki++) {
                 char k = "ilfdr".charAt(ki);
                 for (int d = 0; d < maxSlot[0][ki]; d++) {
-                    fo.append("  ").append(vol).append(ctype(k)).append(" s").append(k).append(d).append(";\n");
+                    fo.append("  ").append(ctype(k)).append(" s").append(k).append(d).append(";\n");
                 }
             }
             fo.append(code).append("}\n\n");
@@ -650,12 +1039,12 @@ public final class ModC {
                     Ctrl b = ctrls.remove(ctrls.size() - 1);
                     if (b.kind.equals("try")) {
                         if (!b.unreachable) {
-                            line("I->handlers = " + b.handler + ".prev;");
+                            line("I->thr->handlers = " + b.handler + ".prev;");
                             line("goto " + b.endLabel + ";");
                         }
                         line(b.elseLabel + ": ;"); // the catch dispatch, entered from setjmp's second return
-                        line("I->handlers = " + b.handler + ".prev;");
-                        line("{ vs_exn *const ex = I->exn;");
+                        line("I->thr->handlers = " + b.handler + ".prev;");
+                        line("{ vs_exn *const ex = I->thr->exn;");
                         for (CatchOpCode.Catch k : b.catches) {
                             boolean all = k.opcode() == CatchOpCode.CATCH_ALL || k.opcode() == CatchOpCode.CATCH_ALL_REF;
                             boolean ref = k.opcode() == CatchOpCode.CATCH_REF || k.opcode() == CatchOpCode.CATCH_ALL_REF;
@@ -672,7 +1061,7 @@ public final class ModC {
                                 vals.add("(void *) ex");
                                 ks.add('r');
                             }
-                            code.append("  if (").append(all ? "1" : "ex->tag == &TAG" + k.tag()).append(") {\n");
+                            code.append("  if (").append(all ? "1" : "ex->tag == I->tags[" + k.tag() + "]").append(") {\n");
                             branchWith(k.label(), vals, ks);
                             code.append("  }\n");
                         }
@@ -749,7 +1138,7 @@ public final class ModC {
                     b.elseLabel = "L" + (labels++);
                     b.catches = in.catches();
                     ctrls.add(b);
-                    line(b.handler + ".prev = I->handlers; I->handlers = &" + b.handler + ";");
+                    line(b.handler + ".prev = I->thr->handlers; I->thr->handlers = &" + b.handler + ";");
                     line("if (setjmp(" + b.handler + ".jb)) goto " + b.elseLabel + ";");
                     return;
                 }
@@ -757,7 +1146,7 @@ public final class ModC {
                     int tag = (int) in.operand(0);
                     List<Character> tt = tagTypes(tag);
                     int n = tt.size();
-                    StringBuilder b = new StringBuilder("{ vs_exn *const ex = vs_exn_new(I, &TAG" + tag + ", " + n + ");");
+                    StringBuilder b = new StringBuilder("{ vs_exn *const ex = vs_exn_new(I, I->tags[" + tag + "], " + n + ");");
                     for (int v = 0; v < n; v++) b.append(" ex->v[").append(v).append("] = ").append(encode(tt.get(v), top(n - 1 - v))).append(';');
                     for (int v = 0; v < n; v++) pop();
                     line(b.append(" vs_throw(I, ex); }").toString());
@@ -786,10 +1175,11 @@ public final class ModC {
                     }
                     ptype.append(')');
                     for (int q = 0; q < n; q++) pop();
-                    line("{ uint32_t ci = (uint32_t) " + ix + "; if (ci >= T" + tb + "_size) vs_trap(I, \"undefined element\"); "
-                            + "if (!T" + tb + "[ci].fn) vs_trap(I, \"uninitialized element\"); if (T" + tb + "[ci].sig != "
-                            + sigId(sig(t)) + ") vs_trap(I, \"indirect call type mismatch\");");
-                    String call = "((" + ptype + ") T" + tb + "[ci].fn)(I" + args + ")";
+                    line("{ vs_table *const tb_ = I->tables[" + tb + "]; uint32_t ci = (uint32_t) " + ix
+                            + "; if (ci >= tb_->size) vs_trap(I, \"undefined element\"); const vs_ref *const rf = tb_->e[ci]; "
+                            + "if (!rf) vs_trap(I, \"uninitialized element\"); if (rf->sig != " + sigLit(sig(t))
+                            + ") vs_trap(I, \"indirect call type mismatch\");");
+                    String call = "((" + ptype + ") rf->fn)(rf->inst" + args + ")";
                     if (t.returns().isEmpty()) line("  " + call + "; }");
                     else if (t.returns().size() == 1) line("  " + push(letter(t.returns().get(0))) + " = " + call + "; }");
                     else throw new Unsupported("call_indirect with " + t.returns().size() + " results");
@@ -806,7 +1196,7 @@ public final class ModC {
                 }
                 case REF_FUNC: {
                     int f = (int) in.operand(0);
-                    line(push('r') + " = " + (f < fimports.size() ? "I->imports[" + f + "]" : "(void *) " + fname(f)) + ";");
+                    line(push('r') + " = (void *) " + fref(f) + ";");
                     return;
                 }
                 case ATOMIC_FENCE:
@@ -840,14 +1230,14 @@ public final class ModC {
                 }
                 case GLOBAL_GET: {
                     int g = (int) in.operand(0);
-                    char k = letter(m.globalSection().getGlobal(g).valueType());
-                    line(push(k) + " = gget_" + k + "(I, " + g + ");");
+                    char k = letter(gtype(g));
+                    line(push(k) + " = gget_" + k + "(" + gslot(g) + ");");
                     return;
                 }
                 case GLOBAL_SET: {
                     int g = (int) in.operand(0);
-                    char k = letter(m.globalSection().getGlobal(g).valueType());
-                    line("gset_" + k + "(I, " + g + ", " + top(0) + ");");
+                    char k = letter(gtype(g));
+                    line("gset_" + k + "(" + gslot(g) + ", " + top(0) + ");");
                     pop();
                     return;
                 }
@@ -855,19 +1245,19 @@ public final class ModC {
                 case I64_CONST: line(push('l') + " = " + lit('l', in.operand(0)) + ";"); return;
                 case F32_CONST: line(push('f') + " = " + lit('f', in.operand(0)) + ";"); return;
                 case F64_CONST: line(push('d') + " = " + lit('d', in.operand(0)) + ";"); return;
-                case MEMORY_SIZE: line(push('i') + " = (int32_t) I->mem_pages;"); return;
+                case MEMORY_SIZE: line(push('i') + " = (int32_t) I->memory->pages;"); return;
                 case MEMORY_GROW: line(top(0) + " = vs_memory_grow(I, (uint32_t) " + top(0) + ");"); return;
                 case MEMORY_FILL: {
                     String n = top(0), v = top(1), d = top(2);
                     pop(); pop(); pop();
-                    line("VS_CHECK(I, (uint32_t) " + d + ", (uint32_t) " + n + "); memset(I->mem + (uint32_t) " + d
+                    line("VS_BCHECK(I, (uint32_t) " + d + ", (uint32_t) " + n + "); memset(I->mem + (uint32_t) " + d
                             + ", (int) " + v + ", (uint32_t) " + n + ");");
                     return;
                 }
                 case MEMORY_COPY: {
                     String n = top(0), s = top(1), d = top(2);
                     pop(); pop(); pop();
-                    line("VS_CHECK(I, (uint32_t) " + s + ", (uint32_t) " + n + "); VS_CHECK(I, (uint32_t) " + d
+                    line("VS_BCHECK(I, (uint32_t) " + s + ", (uint32_t) " + n + "); VS_BCHECK(I, (uint32_t) " + d
                             + ", (uint32_t) " + n + "); memmove(I->mem + (uint32_t) " + d + ", I->mem + (uint32_t) "
                             + s + ", (uint32_t) " + n + ");");
                     return;
@@ -877,15 +1267,53 @@ public final class ModC {
                     String n = top(0), s = top(1), d = top(2);
                     pop(); pop(); pop();
                     int len = m.dataSection().getDataSegment(seg).data().length;
-                    line("{ uint32_t sl = data" + seg + "_dropped ? 0u : " + len + "u; if ((uint64_t)(uint32_t) " + s
-                            + " + (uint32_t) " + n + " > sl) vs_trap(I, \"out of bounds memory access\"); VS_CHECK(I, "
+                    line("{ uint32_t sl = I->dropped[" + dropIdx(seg) + "] ? 0u : " + len + "u; if ((uint64_t)(uint32_t) " + s
+                            + " + (uint32_t) " + n + " > sl) vs_trap(I, \"out of bounds memory access\"); VS_BCHECK(I, "
                             + "(uint32_t) " + d + ", (uint32_t) " + n + "); memcpy(I->mem + (uint32_t) " + d
-                            + ", data" + seg + " + (uint32_t) " + s + ", (uint32_t) " + n + "); }");
+                            + ", " + dname(seg) + " + (uint32_t) " + s + ", (uint32_t) " + n + "); }");
                     return;
                 }
                 case DATA_DROP:
-                    line("data" + in.operand(0) + "_dropped = 1;");
+                    line("I->dropped[" + dropIdx((int) in.operand(0)) + "] = 1;");
                     return;
+                case TABLE_GET: {
+                    String ix = top(0);
+                    pop();
+                    line("{ vs_table *const tb_ = I->tables[" + in.operand(0) + "]; uint32_t ti = (uint32_t) " + ix
+                            + "; if (ti >= tb_->size) vs_trap(I, \"out of bounds table access\"); " + push('r')
+                            + " = (void *) tb_->e[ti]; }");
+                    return;
+                }
+                case TABLE_SET: {
+                    String v = top(0), ix = top(1);
+                    pop();
+                    pop();
+                    line("{ vs_table *const tb_ = I->tables[" + in.operand(0) + "]; uint32_t ti = (uint32_t) " + ix
+                            + "; if (ti >= tb_->size) vs_trap(I, \"out of bounds table access\"); tb_->e[ti] = (const vs_ref *) "
+                            + v + "; }");
+                    return;
+                }
+                case TABLE_SIZE:
+                    line(push('i') + " = (int32_t) I->tables[" + in.operand(0) + "]->size;");
+                    return;
+                case TABLE_GROW: {
+                    String d = top(0), v = top(1);
+                    pop();
+                    pop();
+                    line(push('i') + " = vs_table_grow(I, I->tables[" + in.operand(0) + "], (uint32_t) " + d + ", (const vs_ref *) "
+                            + v + ");");
+                    return;
+                }
+                case TABLE_FILL: {
+                    String n = top(0), v = top(1), d = top(2);
+                    pop();
+                    pop();
+                    pop();
+                    line("{ vs_table *const tb_ = I->tables[" + in.operand(0) + "]; uint32_t td = (uint32_t) " + d
+                            + ", tn = (uint32_t) " + n + "; if ((uint64_t) td + tn > tb_->size) vs_trap(I, \"out of bounds table access\"); "
+                            + "for (uint32_t k = 0; k < tn; k++) tb_->e[td + k] = (const vs_ref *) " + v + "; }");
+                    return;
+                }
                 default:
                     if (load(op, in) || store(op, in) || numeric(op) || atomic(op, in)) return;
                     throw new Unsupported("opcode " + op + " in function " + idx);
@@ -922,6 +1350,25 @@ public final class ModC {
         // consistent __atomic builtins on the guest's memory, aligned or trapping; narrow results zero-extended
         boolean atomic(OpCode op, AnnotatedInstruction in) {
             String n = op.name();
+            if (n.equals("MEM_ATOMIC_WAIT32") || n.equals("MEM_ATOMIC_WAIT64")) {
+                boolean w64 = n.endsWith("64");
+                String to = top(0), exp = top(1), a = top(2);
+                pop();
+                pop();
+                pop();
+                line(push('i') + " = vs_atomic_wait" + (w64 ? "64" : "32") + "(I, aea(I, (uint32_t) " + a + ", "
+                        + Long.toUnsignedString(in.operand(1)) + "u, " + (w64 ? 8 : 4) + "), (" + (w64 ? "uint64_t" : "uint32_t")
+                        + ") " + exp + ", (int64_t) " + to + ");");
+                return true;
+            }
+            if (n.equals("MEM_ATOMIC_NOTIFY")) {
+                String c = top(0), a = top(1);
+                pop();
+                pop();
+                line(push('i') + " = vs_atomic_notify(I, aea(I, (uint32_t) " + a + ", " + Long.toUnsignedString(in.operand(1))
+                        + "u, 4), (uint32_t) " + c + ");");
+                return true;
+            }
             java.util.regex.Matcher mm = java.util.regex.Pattern
                     .compile("(I32|I64)_ATOMIC_(LOAD|STORE|RMW)(8|16|32)?(?:_(ADD|SUB|AND|OR|XOR|XCHG|CMPXCHG))?(_U)?").matcher(n);
             if (!mm.matches()) return false;
@@ -1144,34 +1591,52 @@ public final class ModC {
     }
 
     static final String PRELUDE = String.join("\n",
-            "typedef struct { int32_t sig; void *fn; } vs_tblent;",
+            // VS_NOTAIL, before every return: a call is never the function's last act, so the C compiler cannot make it
+            // a jump. Wasm has no tail calls (wasmtime exhausts the stack and traps on a recursion without end); GCC's
+            // sibling-call and tail-recursion passes (accumulators included) made one a loop without end — MEASURED
+            // (the M6 agent's traps case p, re-derived 2026-11-23): wasmtime rc 134, native killed after its timeout.
+            // An empty volatile asm emits nothing; it only keeps the call from being last.
+            "#define VS_NOTAIL __asm__ __volatile__(\"\")",
             "static inline void *aea(vs_inst *I, uint32_t a, uint32_t off, uint32_t w) { uint64_t e = (uint64_t) a + off; "
-                    + "VS_CHECK(I, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return I->mem + e; }",
+                    + "VS_BCHECK(I, e, w); if (e & (w - 1)) vs_trap(I, \"unaligned atomic\"); return I->mem + e; }",
             "static inline float f32_bits(uint32_t b) { float f; memcpy(&f, &b, 4); return f; }",
             "static inline double f64_bits(uint64_t b) { double d; memcpy(&d, &b, 8); return d; }",
             "static inline uint32_t f32_to_bits(float f) { uint32_t b; memcpy(&b, &f, 4); return b; }",
             "static inline uint64_t f64_to_bits(double d) { uint64_t b; memcpy(&b, &d, 8); return b; }",
-            "#define LDF(name, T, W, CAST) static inline CAST name(vs_inst *I, uint32_t a, uint32_t off) { "
-                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); T v; memcpy(&v, I->mem + e, W); return (CAST) v; }",
-            "LDF(ld_i32, int32_t, 4, int32_t) LDF(ld_i64, int64_t, 8, int64_t) LDF(ld_f32, float, 4, float)",
-            "LDF(ld_f64, double, 8, double) LDF(ld_i32_8s, int8_t, 1, int32_t) LDF(ld_i32_8u, uint8_t, 1, int32_t)",
-            "LDF(ld_i32_16s, int16_t, 2, int32_t) LDF(ld_i32_16u, uint16_t, 2, int32_t)",
-            "LDF(ld_i64_8s, int8_t, 1, int64_t) LDF(ld_i64_8u, uint8_t, 1, int64_t) LDF(ld_i64_16s, int16_t, 2, int64_t)",
-            "LDF(ld_i64_16u, uint16_t, 2, int64_t) LDF(ld_i64_32s, int32_t, 4, int64_t) LDF(ld_i64_32u, uint32_t, 4, int64_t)",
+            // VS_GUARD: a load whose value is dropped must still trap past the end, so its value is forced to exist
+            // (an empty asm reading it) or the C compiler deletes the load and the fault with it (wasm2c's FORCE_READ)
+            "#ifdef VS_GUARD",
+            "#define VS_FORCE_READ(v) __asm__(\"\" :: \"r\"(v))",
+            "#else",
+            "#define VS_FORCE_READ(v) ((void) 0)",
+            "#endif",
+            // the bytes are read as an unsigned integer of the access width (U), forced into a register, then
+            // reinterpreted as T: "r", not "g", which GCC may satisfy with the guest location itself and read nothing
+            "#define LDF(name, T, U, W, CAST) static inline CAST name(vs_inst *I, uint32_t a, uint32_t off) { "
+                    + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); U u; memcpy(&u, I->mem + e, W); VS_FORCE_READ(u); "
+                    + "T v; memcpy(&v, &u, W); return (CAST) v; }",
+            "LDF(ld_i32, int32_t, uint32_t, 4, int32_t) LDF(ld_i64, int64_t, uint64_t, 8, int64_t)",
+            "LDF(ld_f32, float, uint32_t, 4, float) LDF(ld_f64, double, uint64_t, 8, double)",
+            "LDF(ld_i32_8s, int8_t, uint8_t, 1, int32_t) LDF(ld_i32_8u, uint8_t, uint8_t, 1, int32_t)",
+            "LDF(ld_i32_16s, int16_t, uint16_t, 2, int32_t) LDF(ld_i32_16u, uint16_t, uint16_t, 2, int32_t)",
+            "LDF(ld_i64_8s, int8_t, uint8_t, 1, int64_t) LDF(ld_i64_8u, uint8_t, uint8_t, 1, int64_t)",
+            "LDF(ld_i64_16s, int16_t, uint16_t, 2, int64_t) LDF(ld_i64_16u, uint16_t, uint16_t, 2, int64_t)",
+            "LDF(ld_i64_32s, int32_t, uint32_t, 4, int64_t) LDF(ld_i64_32u, uint32_t, uint32_t, 4, int64_t)",
             "#define STF(name, T, W, ARG) static inline void name(vs_inst *I, uint32_t a, uint32_t off, ARG x) { "
                     + "uint64_t e = (uint64_t) a + off; VS_CHECK(I, e, W); T v = (T) x; memcpy(I->mem + e, &v, W); }",
             "STF(st_i32, int32_t, 4, int32_t) STF(st_i64, int64_t, 8, int64_t) STF(st_f32, float, 4, float)",
             "STF(st_f64, double, 8, double) STF(st_i32_8, uint8_t, 1, int32_t) STF(st_i32_16, uint16_t, 2, int32_t)",
             "STF(st_i64_8, uint8_t, 1, int64_t) STF(st_i64_16, uint16_t, 2, int64_t) STF(st_i64_32, uint32_t, 4, int64_t)",
-            "#define GSLOT(I, g) ((I)->globals + (g))",
-            "static inline int32_t gget_i(vs_inst *I, int g) { int32_t v; memcpy(&v, GSLOT(I, g), 4); return v; }",
-            "static inline int64_t gget_l(vs_inst *I, int g) { int64_t v; memcpy(&v, GSLOT(I, g), 8); return v; }",
-            "static inline float gget_f(vs_inst *I, int g) { float v; memcpy(&v, GSLOT(I, g), 4); return v; }",
-            "static inline double gget_d(vs_inst *I, int g) { double v; memcpy(&v, GSLOT(I, g), 8); return v; }",
-            "static inline void gset_i(vs_inst *I, int g, int32_t v) { memcpy(GSLOT(I, g), &v, 4); }",
-            "static inline void gset_l(vs_inst *I, int g, int64_t v) { memcpy(GSLOT(I, g), &v, 8); }",
-            "static inline void gset_f(vs_inst *I, int g, float v) { memcpy(GSLOT(I, g), &v, 4); }",
-            "static inline void gset_d(vs_inst *I, int g, double v) { memcpy(GSLOT(I, g), &v, 8); }",
+            "static inline int32_t gget_i(const uint64_t *p) { int32_t v; memcpy(&v, p, 4); return v; }",
+            "static inline int64_t gget_l(const uint64_t *p) { int64_t v; memcpy(&v, p, 8); return v; }",
+            "static inline float gget_f(const uint64_t *p) { float v; memcpy(&v, p, 4); return v; }",
+            "static inline double gget_d(const uint64_t *p) { double v; memcpy(&v, p, 8); return v; }",
+            "static inline void *gget_r(const uint64_t *p) { void *v; memcpy(&v, p, sizeof v); return v; }",
+            "static inline void gset_i(uint64_t *p, int32_t v) { memcpy(p, &v, 4); }",
+            "static inline void gset_l(uint64_t *p, int64_t v) { memcpy(p, &v, 8); }",
+            "static inline void gset_f(uint64_t *p, float v) { memcpy(p, &v, 4); }",
+            "static inline void gset_d(uint64_t *p, double v) { memcpy(p, &v, 8); }",
+            "static inline void gset_r(uint64_t *p, void *v) { memcpy(p, &v, sizeof v); }",
             "static inline int32_t i32_clz(int32_t a) { return a ? __builtin_clz((uint32_t) a) : 32; }",
             "static inline int32_t i32_ctz(int32_t a) { return a ? __builtin_ctz((uint32_t) a) : 32; }",
             "static inline int64_t i64_clz(int64_t a) { return a ? __builtin_clzll((uint64_t) a) : 64; }",
@@ -1210,17 +1675,19 @@ public final class ModC {
                     + "if (a == b) return signbit(a) ? a : b; return a < b ? a : b; }",
             "static inline double f64_max(double a, double b) { if (a != a || b != b) return a + b; "
                     + "if (a == b) return signbit(a) ? b : a; return a > b ? a : b; }",
-            "#define TRUNC(name, R, F, LO_OK, HI) static inline R name(vs_inst *I, F x) { if (x != x) "
+            // the value converts through the unsigned type of its width (U): `(int32_t) 3e9` is out of int32_t's range
+            // (MEASURED: 80000000 where Wasm gives b2d05e00; found by the M6 agent's ops case, re-derived 2026-11-23)
+            "#define TRUNC(name, R, U, F, LO_OK, HI) static inline R name(vs_inst *I, F x) { if (x != x) "
                     + "vs_trap(I, \"invalid conversion to integer\"); if (!(LO_OK) || !(x < HI)) "
-                    + "vs_trap(I, \"integer overflow\"); return (R) x; }",
-            "TRUNC(i32_trunc_f32_s, int32_t, float, x >= -2147483648.0f, 2147483648.0f)",
-            "TRUNC(i32_trunc_f32_u, int32_t, float, x > -1.0f, 4294967296.0f)",
-            "TRUNC(i32_trunc_f64_s, int32_t, double, x > -2147483649.0, 2147483648.0)",
-            "TRUNC(i32_trunc_f64_u, int32_t, double, x > -1.0, 4294967296.0)",
-            "TRUNC(i64_trunc_f32_s, int64_t, float, x >= -9223372036854775808.0f, 9223372036854775808.0f)",
-            "TRUNC(i64_trunc_f32_u, int64_t, float, x > -1.0f, 18446744073709551616.0f)",
-            "TRUNC(i64_trunc_f64_s, int64_t, double, x >= -9223372036854775808.0, 9223372036854775808.0)",
-            "TRUNC(i64_trunc_f64_u, int64_t, double, x > -1.0, 18446744073709551616.0)",
+                    + "vs_trap(I, \"integer overflow\"); return (R) (U) x; }",
+            "TRUNC(i32_trunc_f32_s, int32_t, int32_t, float, x >= -2147483648.0f, 2147483648.0f)",
+            "TRUNC(i32_trunc_f32_u, int32_t, uint32_t, float, x > -1.0f, 4294967296.0f)",
+            "TRUNC(i32_trunc_f64_s, int32_t, int32_t, double, x > -2147483649.0, 2147483648.0)",
+            "TRUNC(i32_trunc_f64_u, int32_t, uint32_t, double, x > -1.0, 4294967296.0)",
+            "TRUNC(i64_trunc_f32_s, int64_t, int64_t, float, x >= -9223372036854775808.0f, 9223372036854775808.0f)",
+            "TRUNC(i64_trunc_f32_u, int64_t, uint64_t, float, x > -1.0f, 18446744073709551616.0f)",
+            "TRUNC(i64_trunc_f64_s, int64_t, int64_t, double, x >= -9223372036854775808.0, 9223372036854775808.0)",
+            "TRUNC(i64_trunc_f64_u, int64_t, uint64_t, double, x > -1.0, 18446744073709551616.0)",
             "#define TSAT(name, R, U, F, LO, HI, RMIN, RMAX) static inline R name(F x) { if (x != x) return 0; "
                     + "if (x <= LO) return (R) RMIN; if (x >= HI) return (R) RMAX; return (R) (U) x; }",
             "TSAT(i32_trunc_sat_f32_s, int32_t, int32_t, float, -2147483648.0f, 2147483648.0f, INT32_MIN, INT32_MAX)",

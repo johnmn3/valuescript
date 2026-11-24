@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--thread-warm-pool!--1
 source src/vs/core.vs
 span sha256:14d466b255ea81152a6ec4365835d2b503b1435b3d1a04ca34cab4f18e95131b 149
-order 757
 module fn fn.wasm sha256:5d47f123ae44d62da346bcd7397696917765499c052d25c59647e94fadb8414c 658 kind=1
 module clo-e1d240d6269c4ef2 clo-e1d240d6269c4ef2.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-e1d240d6269c4ef2 capc=1 argc=0
 leaf fn 0 "vs.core/prog--available-processors--0"
@@ -17,4 +16,4 @@ leaf fn 8 "vs.core/rt-volatile-new"
 leaf fn 9 "vs.core/prog-h-delay-force"
 inline vs.core/prog--delay*
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

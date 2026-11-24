@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/default-data-readers-map
 source src/vs/core.vs
 span sha256:2dfc40d6688e9ad09737e173e4ec48440c00ec949a0be2379c6970a37e8cad27 145
-order 731
 module fn fn.wasm sha256:9053460c54dfd822dbbd06b1906800be8b7e56beb0a02244b3fcef190bd254d7 481 kind=1
 module clo-8665cc090297851a clo-8665cc090297851a.wasm sha256:075bfe7de697cee991b241316b9ba72c0cb0d54ef538a4568de63318d00ab4e1 998 kind=1 cid=clo-8665cc090297851a capc=0 argc=1
 leaf fn 0 "vs.core/rt-map0"
@@ -25,4 +24,4 @@ leaf clo-8665cc090297851a 11 "vs.core/rt-nil?"
 leaf clo-8665cc090297851a 12 "vs.core/prog--with-meta--2"
 inline vs.core/prog-h-misc-read1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

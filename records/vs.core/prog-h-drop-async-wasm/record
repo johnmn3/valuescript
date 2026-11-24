@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-drop-async-wasm
 source src/vs/core.vs
 span sha256:bce22e5d456a1bfb2e1100e21a83f78f9810d0c056d317a4e662b460ca6c41ab 344
-order 36
 module fn fn.wasm sha256:55024bfb2e566a5d861c742decaca37c3882ca23c2679a88b860b18d349e6a84 526 kind=1
 module clo-cd2488be2707db1f clo-cd2488be2707db1f.wasm sha256:84bc8f01052099d14568fb0cc10a5eb592b840bfd020a40a820bf8f79503bb38 928 kind=1 cid=clo-cd2488be2707db1f capc=2 argc=0
 leaf fn 0 "clo-cd2488be2707db1f"
@@ -25,4 +24,4 @@ inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-async-step
 inline vs.core/prog-h-vfuture-done
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

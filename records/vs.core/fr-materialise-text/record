@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/fr-materialise-text
 source src/vs/core.vs
 span sha256:a93ea1154acddec5d633dc45d14cc90e8ec2cffff6b3312597247e2138646ecd 646
-order 1036
 module fn fn.wasm sha256:a9b37f99307e15791346e6b31a4ce714e8c3cad32e302d785b6e76605b7a96c6 516 kind=1
 module clo-2cae554c8d4f67cd clo-2cae554c8d4f67cd.wasm sha256:b493fed1302601d4d5f6ee7d54e64da25b0aa3e6855302059cd0147c14b80f8c 2387 kind=1 cid=clo-2cae554c8d4f67cd capc=2 argc=0
 module clo-598455a52ce57f93 clo-598455a52ce57f93.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-598455a52ce57f93 capc=1 argc=0
@@ -33,4 +32,4 @@ inline vs.core/bw-view
 inline vs.core/fr-restamp!
 inline vs.core/prog--max--2
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

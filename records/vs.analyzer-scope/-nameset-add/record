@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/-nameset-add
 source src/vs/analyzer_scope.vs
 span sha256:ed27b902d477e6f92782410aa6714f6074cde6c32102288d3732448cd843ca69 1249
-order 77
 module fn fn.wasm sha256:a934f45b8bc2c9b92aa8668068bbf870c0fdffcdcb9768c0319d1c14e3184c1f 5075 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.analyzer-scope/-FORM-SET-TK"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.analyzer-scope/-nameset-add"
 inline vs.analyzer-scope/-nameset-new
 inline vs.analyzer-scope/-nameset-probe
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

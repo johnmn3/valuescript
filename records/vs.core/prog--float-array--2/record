@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog--float-array--2
 source src/vs/core.vs
 span sha256:dfeecfad3faf5c4e91d4e4db6d5e88de4327a2e4023b898d451b451344e018be 54
-order 1234
 module fn fn.wasm sha256:ddfcc5f88929ddf66a293448c17bceef24b52624cef3ab9ad32d0eccc00beefd 357 kind=1
 leaf fn 0 "vs.core/prog-h-arr-2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

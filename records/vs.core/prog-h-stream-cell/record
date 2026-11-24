@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-stream-cell
 source src/vs/core.vs
 span sha256:205f3292c9c7af9e82dec76d71ca62beac84435f0421913b2a3c6dccd2d23bee 58
-order 1355
 module fn fn.wasm sha256:ec92198e1672f4ec4dc1bf5c11c4fa0ecdd8309284828df73b5919355700f33d 386 kind=1
 leaf fn 0 "\x02:state"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

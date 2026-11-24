@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-c9-opaque-head?
 source src/vs/analyzer.vs
 span sha256:9ab8d43840f39487a8525f421366a0b19363f85399130cc99c707ab752fe7c23 364
-order 601
 module fn fn.wasm sha256:88339e6fb580110bb09992efb72afb019b89d6fbaf6e572a1fbbf5028dfadf2d 2352 kind=1
 leaf fn 0 "->"
 leaf fn 1 "values-equal"
@@ -25,4 +24,4 @@ leaf fn 17 "extend-protocol"
 leaf fn 18 "proxy"
 leaf fn 19 "letfn"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

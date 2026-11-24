@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/vs-emit-meta-map
 source src/vs/ir.vs
 span sha256:6311c9466ae6db000d7118305c2c64ed4f9dff794e02bf3ee18f80a4adbbbc42 270
-order 26
 module fn fn.wasm sha256:f452438d12a529c99b992865f91b419e85621a9279ade861ac8ddad1d132b541 1477 kind=1
 module clo-f43f985388f1a72c clo-f43f985388f1a72c.wasm sha256:a16f33aec59e5987a7e64de49c0923935030cabca8d794da9f78a53c126e888a 348 kind=1 cid=clo-f43f985388f1a72c capc=0 argc=1
 module clo-2c6f2855e795a5a4 clo-2c6f2855e795a5a4.wasm sha256:3d66895b7af03312b61a8f983f9f30777de4c6d543bb10f8f5c8248729ac2e2a 348 kind=1 cid=clo-2c6f2855e795a5a4 capc=0 argc=1
@@ -20,4 +19,4 @@ leaf clo-f43f985388f1a72c 0 "vs.ir/meta-key-of"
 leaf clo-2c6f2855e795a5a4 0 "vs.ir/meta-val-of"
 inline vs.ir/map-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

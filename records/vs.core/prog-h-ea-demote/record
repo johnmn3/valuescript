@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-ea-demote
 source src/vs/core.vs
 span sha256:b590eb025242c8e8aa40a44d98f90ca1fc09241f3ff75ab7b18b64e5aa50a14b 83
-order 3058
 module fn fn.wasm sha256:1d1b50ed55605615f1f266558551b75d36b1b9b4c6490d7884a78f6f0bf85259 399 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs--ea-b"
 leaf fn 2 "vs.core/rt-passoc"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

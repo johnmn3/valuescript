@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/form-slice
 source src/vs/analyzer.vs
 span sha256:e05158ac300542d449d182746016e21da081b9740857917c79ffab0453fd1eed 191
-order 951
 module fn fn.wasm sha256:6538959399706953de8e2fb5fd0809622774e5c71092e9b6b5376af8d5f7a3cb 867 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
@@ -10,4 +9,4 @@ leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-count
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

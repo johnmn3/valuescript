@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-operand
 source src/vs/macros.vs
 span sha256:ab5a3e1691ac4355764e835d1e53a808631d8ea3fc05ab48db65685b33314ef7 457
-order 434
 module fn fn.wasm sha256:29f6ad0d1a3665946018457cad460ee95deb71d45c8e591d517b1cf6e0a45667 4330 kind=1
 leaf fn 0 "__agg_v"
 leaf fn 1 "vs.macros/-strict-eq"
@@ -20,4 +19,4 @@ inline vs.macros/-agg-sym-is?
 inline vs.macros/-kw
 inline vs.macros/-val-eq
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-376 2 3 53 3 74
-390 2 3 34 3 75 vs.core/prog-h-async-next
-413 2 3 24 3 76
-420 2 4 5 8 61
-430 2 -1 36 -1 68
-437 0 0 0 0 0
+b0+11 2 3 53 3 74
+b0+19 2 3 34 3 75 vs.core/prog-h-async-next
+b0+33 2 3 24 3 76
+b0+37 2 4 5 8 61
+b0+43 2 -1 7 -1 33 vs.core/prog-h-async-iterable?
+b0+47 0 0 0 0 0
 == clo-078a2bcaa0bb9eef
 vs-pos 1 relative
-479 2 -1 36 -1 68
-567 0 0 0 0 0
+b0+128 2 -1 7 -1 33 vs.core/prog-h-async-iterable?
+b0+189 0 0 0 0 0

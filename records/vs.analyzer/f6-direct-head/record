@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-direct-head
 source src/vs/analyzer.vs
 span sha256:fa406e08c70ae1a6d7a780eb534e78404ffd9e530193dc14d81ff6160bebc48d 495
-order 369
 module fn fn.wasm sha256:ddf69fb89a2d8d06f4e7a8ad73b7e997cf4a2400c13d88be9ce653bbe3792e2d 1454 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
@@ -15,4 +14,4 @@ leaf fn 7 "vs.analyzer/accumulator-2"
 leaf fn 8 "vs.analyzer/make-vector"
 inline vs.analyzer/f1-core-ns-name?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

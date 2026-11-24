@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-sorted-map
 source src/vs/core.vs
 span sha256:c99906c63d3c3180c9c699300b97dd73c6e0cf4e29402649cc3701e3090e63e6 361
-order 40
 module fn fn.wasm sha256:c274caa34289e7b5acba6cfb4c82db490c6db8199d8fb4f1e3d992ee6c3a50bb 408 kind=1
 leaf fn 0 "js/$"
 leaf fn 1 "lookup-value"
@@ -10,4 +9,4 @@ leaf fn 2 "\x02:sorted_map_by"
 leaf fn 3 "get"
 leaf fn 4 "apply"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

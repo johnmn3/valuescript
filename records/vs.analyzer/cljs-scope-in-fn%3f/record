@@ -2,9 +2,13 @@ vs-record 1
 name vs.analyzer/cljs-scope-in-fn?
 source src/vs/analyzer.vs
 span sha256:2b5f6a50a486fbd907ec5663b90e558c925f3ef2cc3e3ad9f8dfbbb61011370c 177
-order 1076
-module fn fn.wasm sha256:53107fb0cf0a11cf6bf1a19d324f4561d298cd8775e3095e9fe842bd26620d58 705 kind=1
-leaf fn 0 "vs.analyzer-scope/sc-fn?"
-leaf fn 1 "vs.analyzer-scope/sc-parent"
+module fn fn.wasm sha256:3305ce736328bed42f89af08e8bf3f0ab9beead4e78f52c0e678cc48f2b62a6c 1207 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "values-equal"
+inline vs.analyzer-scope/sc-fn?
+inline vs.analyzer-scope/sc-parent
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

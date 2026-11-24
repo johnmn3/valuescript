@@ -14,17 +14,16 @@ vs.macros/-acc-into
 vs.macros/-acc-push
 vs.macros/-acc0
 vs.macros/-acc1
-vs.macros/-acc2
 vs.macros/-acc3
 vs.macros/-acc4
 vs.macros/-acc5
+vs.macros/-acc6
 vs.macros/-core-sym
 vs.macros/-fnth
 vs.macros/-kw
 vs.macros/-kw-is?
 vs.macros/-list2
 vs.macros/-list3
-vs.macros/-list5
 vs.macros/-make-list
 vs.macros/-make-vector
 vs.macros/-sym
@@ -50,4 +49,3 @@ vs.macros/-wc-sub
 vs.macros/-wc-u8
 vs.macros/cond-core
 vs.macros/defn-core
-vs.reader-host/sym

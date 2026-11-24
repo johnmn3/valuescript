@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/lu-in-a-vector?
 source src/vs/analyzer.vs
 span sha256:9b218e0c1aee2426a1950ed5a9dc56597e50704ff5608523b776c24e1d8e27c2 269
-order 1212
 module fn fn.wasm sha256:db5c660bf7ed40748a2fc33c9889d91d0e14fbd1749f3a7395963be8307dc7c8 1279 kind=1
 leaf fn 0 "vs.analyzer/lu-mentions?"
 leaf fn 1 "vs.analyzer/form-set?"
@@ -10,4 +9,4 @@ leaf fn 2 "form-count"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/lu-in-a-vector?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

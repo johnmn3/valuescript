@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-wit-tokenize
 source src/vs/analyzer.vs
 span sha256:b3282fad1e5765f8b31bb909759e3cd0ad10b816946c0cfedb2810bdb7b8b2f6 2178
-order 911
 module fn fn.wasm sha256:d291db95788653888bf9e791487dd74ddf642fb71a5b2196678389f9fbf8dcce 6059 kind=1
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "<wit>"
@@ -44,4 +43,4 @@ inline vs.analyzer/wit-file-name
 inline vs.analyzer/wit-whitespace?
 inline vs.analyzer/wm-cursor
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6-tail-throw-expr
 source src/vs/jit_wasm.vs
 span sha256:8e863ed76b0799fa23baecce0baaeaa26f9203c2e617441147bb13f35d7bb0e6 364
-order 890
 module fn fn.wasm sha256:87d1eb29e75e08aea3f18826f31268132e467a81bf5aba9c31652e29ccdbf145 1153 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "expr"
@@ -13,4 +12,4 @@ inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-throw-expr
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

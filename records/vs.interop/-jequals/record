@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-jequals
 source src/vs/interop.vs
 span sha256:77d7a3810a300fda1c65d3c3327363718c3519faa0ee9684d4548c8b6117ba97 197
-order 1000094
+order 1000000
 module fn fn.wasm sha256:230034231a9b907133182967fae3ea43d2cf31bc58c504464ffc2de62814dcf6 1305 kind=1 arity=66
 module clo-afc5e1239637ca95 clo-afc5e1239637ca95.wasm sha256:2f836fc2cfcfbb3c502f13d37554272013ba9763853409f15ecb744080bd4045 736 kind=1 cid=clo-afc5e1239637ca95 capc=0 argc=2 arity=66
 module clo-426a2029e2decdea clo-426a2029e2decdea.wasm sha256:08a57260fe229f30002d3b72ffd792381770b8a4165ca52f17855cfe55f569ac 1392 kind=1 cid=clo-426a2029e2decdea capc=0 argc=1 arity=65

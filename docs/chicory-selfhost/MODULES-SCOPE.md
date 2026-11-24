@@ -33,17 +33,17 @@ list ends "eventually a statically compiled VS program".
 
 **What is slow is shipping, not editing** (`toolchain/prices.tsv`, the one citable source of a build price):
 
-| leg | seconds | what |
-|---|---|---|
-| `t-edit` | 0.556 | a form edited in THE SESSION (the fast loop) |
-| `t-dep` | 0.039 | a dependent recompiled |
-| `t-fresh` | 0.823 | `wasmtime run` of the precompiled builder |
-| `mint-file` | 234.5 | one corpus file minted to records (`core.vs`) |
-| `link` | 1,500 (row; 533 in the landing sum) | `byform-link`: the pair from the records tree |
-| `land` | 435 | `byform-land` |
-| `landing-records` | 972 | linkstream 4 + link 533 + land 435 |
-| `kernel-rebuild` | 1,236 | |
-| `landing-kernel` | 2,208 | kernel-rebuild + linkstream + link + land |
+| leg               | seconds                             | what                                          |
+| ----------------- | ----------------------------------- | --------------------------------------------- |
+| `t-edit`          | 0.556                               | a form edited in THE SESSION (the fast loop)  |
+| `t-dep`           | 0.039                               | a dependent recompiled                        |
+| `t-fresh`         | 0.823                               | `wasmtime run` of the precompiled builder     |
+| `mint-file`       | 234.5                               | one corpus file minted to records (`core.vs`) |
+| `link`            | 1,500 (row; 533 in the landing sum) | `byform-link`: the pair from the records tree |
+| `land`            | 435                                 | `byform-land`                                 |
+| `landing-records` | 972                                 | linkstream 4 + link 533 + land 435            |
+| `kernel-rebuild`  | 1,236                               |                                               |
+| `landing-kernel`  | 2,208                               | kernel-rebuild + linkstream + link + land     |
 
 Every landing relinks the whole records tree into one module: `valuescript.wasm` (17,175,363 B; the core
 `valuescript-core.wasm` 3,178,299 B). The cost of a landing grows with VS, not with the change.
@@ -139,7 +139,7 @@ records tree, no `link` or `land` leg sized by VS.
   import bindings are cached with it. They do not speed the interpreted code itself: on HotSpot, Endive's interpreter
   runs p.wasm's `_start` in 6,968 ms (JFR run, 2026-11-23 3:55 PM ET), against 103–131 ms native (~60×) and wasmtime's
   32–35 ms (~200×), so the tier fits a form until its object lands, not a hot loop; its speed in the native engine
-  is not measured. *Correction, banked:* this item first said "108 s on HotSpot, ~1,000×". That figure is STATUS's
+  is not measured. _Correction, banked:_ this item first said "108 s on HotSpot, ~1,000×". That figure is STATUS's
   step-3 row, which ran the same interpreter TeaVM-compiled to WasmGC under Node (image 3,927,672 B), not HotSpot:
   the error overstated the interpreter's cost about 15×. On the same JVM the interpreter is ~13× Endive's own AOT
   code (`_start` 476–556 ms): an ordinary ratio for an interpreter of this design (STATUS.md, "Interpreter"). Done: an
@@ -168,11 +168,11 @@ JIT compiled only when needed by certain programs."
 So the engine of §2 is not one blob. It is three dependencies, each precompiled once per toolchain and host,
 cached like any module, and loaded only by a program that needs it:
 
-| dependency | what it is | which programs load it |
-|---|---|---|
-| **the loader** | instantiate, resolve imports by exact name, tables and rows, WASI, the `vs.load` group, threads | every program; the only part a static output carries |
-| **the module compiler** | Endive's analyzer + C emitter (Java → TeaVM C → native), driving the host's `cc` | a program that compiles modules at run time (a VS that keeps `eval`, the dev session, a landing): its "JIT", run on a cache miss only |
-| **the JVM sister** | TeaVM's classlib and a program's JVM-only classes | a program that makes JVM calls (stream 6's sister, below) |
+| dependency              | what it is                                                                                      | which programs load it                                                                                                                |
+| ----------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **the loader**          | instantiate, resolve imports by exact name, tables and rows, WASI, the `vs.load` group, threads | every program; the only part a static output carries                                                                                  |
+| **the module compiler** | Endive's analyzer + C emitter (Java → TeaVM C → native), driving the host's `cc`                | a program that compiles modules at run time (a VS that keeps `eval`, the dev session, a landing): its "JIT", run on a cache miss only |
+| **the JVM sister**      | TeaVM's classlib and a program's JVM-only classes                                               | a program that makes JVM calls (stream 6's sister, below)                                                                             |
 
 A static VS output loads the loader and its own reachable records, nothing else; a dynamic one adds the module
 compiler; a cohost program adds the sister.

@@ -2,44 +2,45 @@ vs-record 1
 name vs.analyzer/lu-push
 source src/vs/analyzer.vs
 span sha256:b73e415735004de5987d1d5b600f09bfb62e7920ac5f182fe37a15d9e52a89f2 4047
-order 1238
-module fn fn.wasm sha256:a2a7b921cf7d4da97f53e29c7fb6cf38f9df2566b3309fcef69c701cbbb3f272 14288 kind=1
+module fn fn.wasm sha256:33b6ec10d4d41536d965b6cae463b66c62b28b501e88eeef3eda30a577a43fd9 14342 kind=1
 leaf fn 0 "vs.analyzer/lu-has-recur?"
 leaf fn 1 "vs.analyzer/form-set?"
 leaf fn 2 "vs.analyzer/mx-gensym-n"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 leaf fn 5 "reset!"
-leaf fn 6 "vs.analyzer/lu-after"
-leaf fn 7 "vs.analyzer/lu-then"
-leaf fn 8 "form-count"
-leaf fn 9 "greater-than"
-leaf fn 10 "js-nth"
-leaf fn 11 "vs.analyzer-scope/sc-lookup"
-leaf fn 12 "recur"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.analyzer/lu-push-recur"
-leaf fn 15 "do"
-leaf fn 16 "vs.analyzer/lu-push"
-leaf fn 17 "vs.analyzer/reader-accum-new"
-leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "vs.analyzer/make-list"
-leaf fn 20 "if"
-leaf fn 21 "if-not"
-leaf fn 22 "less-than"
-leaf fn 23 "when"
-leaf fn 24 "when-not"
-leaf fn 25 "vs.reader-host/sym"
-leaf fn 26 "cond"
-leaf fn 27 "case"
-leaf fn 28 "let"
-leaf fn 29 "let*"
-leaf fn 30 "js-length"
-leaf fn 31 "vs.analyzer/lu-mentions?"
-leaf fn 32 "if-let"
-leaf fn 33 "if-some"
-leaf fn 34 "when-let"
-leaf fn 35 "when-some"
+leaf fn 6 "vs.analyzer/mx-gensym-tag"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer/lu-after"
+leaf fn 9 "vs.analyzer/lu-then"
+leaf fn 10 "form-count"
+leaf fn 11 "greater-than"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.analyzer-scope/sc-lookup"
+leaf fn 14 "recur"
+leaf fn 15 "values-equal"
+leaf fn 16 "vs.analyzer/lu-push-recur"
+leaf fn 17 "do"
+leaf fn 18 "vs.analyzer/lu-push"
+leaf fn 19 "vs.analyzer/reader-accum-new"
+leaf fn 20 "vs.analyzer/reader-accum-push"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "if"
+leaf fn 23 "if-not"
+leaf fn 24 "less-than"
+leaf fn 25 "when"
+leaf fn 26 "when-not"
+leaf fn 27 "vs.reader-host/sym"
+leaf fn 28 "cond"
+leaf fn 29 "case"
+leaf fn 30 "let"
+leaf fn 31 "let*"
+leaf fn 32 "js-length"
+leaf fn 33 "vs.analyzer/lu-mentions?"
+leaf fn 34 "if-let"
+leaf fn 35 "if-some"
+leaf fn 36 "when-let"
+leaf fn 37 "when-some"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-4
@@ -52,4 +53,4 @@ inline vs.analyzer/lu-with-last
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-next-n
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

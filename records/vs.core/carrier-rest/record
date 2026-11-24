@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/carrier-rest
 source src/vs/core.vs
 span sha256:901f333e246c86c5c34b0c3c600252080bd44a779fe87f4358bf2b93322b0f37 77
-order 88
 module fn fn.wasm sha256:09582536843196639699931b1d2d8392fead2729635fe548b22e494a8a5ac06e 464 kind=1
 leaf fn 0 "vs.core/coll-node?"
 leaf fn 1 "vs.core/cons-rest"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

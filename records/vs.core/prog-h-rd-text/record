@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-rd-text
 source src/vs/core.vs
 span sha256:dc05f9be7c7c30a54e6b2dd898f1a8f256482b9113a63ad1da7b6a20e4d7f91f 77
-order 1537
 module fn fn.wasm sha256:62dc643c6a330bc53f3083319e19a538078095a8a5e042d2e70fe327f4f9f0ce 481 kind=1
 leaf fn 0 "vs.core/rt-stream-ref"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 ""
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

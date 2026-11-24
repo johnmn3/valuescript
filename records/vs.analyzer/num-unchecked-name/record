@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/num-unchecked-name
 source src/vs/analyzer.vs
 span sha256:b4401bb9eba749c5aa3eb67cf61d0d03a928c55add806f073b7aaf3b1d6e31c8 1217
-order 969
 module fn fn.wasm sha256:cd2df85ab283b72f6b04b37fe039f6119c9d0871db4b09c823e71cecde877a76 3286 kind=1
 leaf fn 0 "unchecked-add"
 leaf fn 1 "values-equal"
@@ -47,4 +46,4 @@ leaf fn 39 "unchecked-double"
 leaf fn 40 "vs.core/num-double"
 leaf fn 41 "unchecked-float"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

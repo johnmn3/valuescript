@@ -9,7 +9,7 @@ order, so each file's macros are loaded when a later file expands them. A file's
 before it, and of that only what its ns form names (its requires) and theirs: its CLOSURE. This tool owns each file to
 one of K groups; a group's session loads the union of its owned files' closures, in the list's order, with the same
 requests eve-mint sends (one form a request, file names e<i>_f<j>_<base> with i the file's place in the WHOLE list,
-`emit`, `dump`), on the same image and posture (vs-embed --exec-load abi, `session lazy macros`). Groups run --jobs
+`emit`, `dump`), on the same image and posture (vs-embed --exec-load abi, `session lazy macros library`). Groups run --jobs
 at a time.
 
 THE WRITE IS eve-mint's: each group's session is written by records.py write --forms, every request mapped, into its
@@ -128,8 +128,15 @@ def closures(root, L, edges=None):
     for i, t in enumerate(txt):
         f = ns_form(t)
         c = {i, 0}
+        # an earlier file is in the closure when the ns form names its namespace OR the body calls into it by a
+        # qualified name (`<ns>/<name>`): a file may call a namespace it cannot require (eve.slab-io calls
+        # eve.encoding/bytes= and eve.deftype-proto.alloc/… by full name — alloc requires slab-io). MEASURED before
+        # (eve 1-75, 4 groups, pos off): the group owning slab_io.vs did not load encoding.vs, so bytes-equal-at? called
+        # eve.encoding/bytes= by name where the serial session INLINED it — 8 files apart, the whole split remainder.
+        # An earlier file only: the serial session had loaded every one of them (an extra one never moves a group away)
         for j in range(i):
-            if ns[j] and re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'(?!' + B + r')', f):
+            if ns[j] and (re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'(?!' + B + r')', f)
+                          or re.search(r'(?<!' + B + r'|\.)' + re.escape(ns[j]) + r'/', t)):
                 c |= clos[j]
         for j in (edges or {}).get(i, ()):
             c |= clos[j]
@@ -254,7 +261,7 @@ def main():
         with open(os.path.join(gd, 'reqs'), 'rb') as fi, open(os.path.join(gd, 'rows'), 'wb') as fo, \
                 open(os.path.join(gd, 'rows.t'), 'w') as ft, open(os.path.join(gd, 'err'), 'wb') as fe:
             pr = subprocess.Popen([embed, '--exec-load', 'abi'] + cwa + ['--dir', ses + '::/', img, 'session', 'lazy',
-                                                                        'macros', 'e000.vs'],
+                                                                        'macros', 'library', 'e000.vs'],
                                   stdin=fi, stdout=subprocess.PIPE, stderr=fe)
             for line in pr.stdout:
                 fo.write(line); ft.write(f'{time.time() - t0:.2f} {" ".join(line[:24].decode("latin1").split(" ")[:2])}\n')
@@ -288,6 +295,17 @@ def main():
     t_ses = time.time() - t_all
     if any(r['e'] or r['rc'] or not r['dumped'] for r in res):
         print('EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)', flush=True); return 1
+    # THE FAMILY IS REPLACED, NOT OVERLAID: this mint is the only producer of its sources' records, so every record of a
+    # list source leaves <out-root> before the write. `write --forms` deletes nothing — MEASURED (2026-11-23, the whole
+    # family minted loader-flavored on probe 2 over the tree's records): 46 orphan closure records the new mint no longer
+    # emits stayed (30 of them link-flavored), and one live closure (clo-e05a8dec63968c1f) kept its old link-flavored
+    # record over the session's loader-flavored module; eve's bundle refused 35 modules. With the family removed first:
+    # 0 refused, register-class! traps 97 -> 0
+    srcs = set(L); gone = 0
+    for _ns, _n, d in list(R.all_defs(out)):
+        if R.read_record(d).get('source') in srcs:
+            shutil.rmtree(d); gone += 1
+    print(f'EVE-PAR: {gone} records of the list\'s sources removed from {out} before the write', flush=True)
     # the write: each group into its own copy of the tree, then its owned sources' records into <out-root>
     t0 = time.time()
     taken = {}; taken_key = {}; clo_best = {}; framed = {}; formix = {}
@@ -298,6 +316,16 @@ def main():
             formix[src] = {R.sha(f): i for i, f in enumerate(R.split_forms(open(os.path.join(root, src), 'rb').read()))}
         sp = (rec.get('span') or '').split(':', 1)[-1].split(' ')[0]
         return (L.index(src), formix[src].get(sp, 1 << 30))
+    # THE REST ARMS OF EVERY SESSION (records.py RECORDS_VANAMES): a split defn's rest arm is framed in one session,
+    # its fixed arms in all — each session's write is told every rest arm any session dumped
+    van = os.path.join(work, 'vanames')
+    with open(van, 'w', encoding='latin1') as fv:
+        for r in res:
+            pr = os.path.join(r['ses'], 'p.rec')
+            if os.path.exists(pr):
+                for rec in R.parse_prec(open(pr, 'rb').read())[0]:
+                    if rec['name'].startswith('\x01va'): fv.write(rec['name'] + '\n')
+    os.environ['RECORDS_VANAMES'] = van
     for r in res:
         own = {L[j] for j in groups[r['g']][0]}
         groot = os.path.join(r['gd'], 'root')
@@ -325,10 +353,10 @@ def main():
                     clo_best[rel] = (k, d)
                 continue
             if slices:   # the copy its slice FRAMED (a `module fn` line); else the first, every session's the same
-                if src in loaded:
-                    isf = '\nmodule fn ' in open(os.path.join(d, 'record'), encoding='latin1').read()
-                    if rel not in framed or (isf and not framed[rel][0]):
-                        framed[rel] = (isf, d)
+                if src in loaded:   # the session that framed it holds the most modules (a reach-framed arity is in all)
+                    nmod = open(os.path.join(d, 'record'), encoding='latin1').read().count('\nmodule ')
+                    if rel not in framed or nmod > framed[rel][0]:
+                        framed[rel] = (nmod, d)
                 continue
             if src in own:
                 # a definition two groups file (one framed by reach goes to the earliest file NAMING it, records.py, and a

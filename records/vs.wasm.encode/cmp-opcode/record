@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/cmp-opcode
 source src/vs/wasm/encode.vs
 span sha256:82f8a93028057fe72ea06146653f15d598fcfaadc5db8bc1930c17aa38a8d489 528
-order 35
 module fn fn.wasm sha256:8d8d906d8938df73d3cba61e81c566931f9127f80e68f9fd924880717e005bda 5260 kind=1
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "values-equal"
@@ -21,4 +20,4 @@ leaf fn 13 "\x01wasm\x00<=u"
 leaf fn 14 "\x01wasm\x00>=u"
 inline vs.wasm.encode/by-type
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

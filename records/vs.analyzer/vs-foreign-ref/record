@@ -2,33 +2,32 @@ vs-record 1
 name vs.analyzer/vs-foreign-ref
 source src/vs/analyzer.vs
 span sha256:b68108781c814c68f88cbdc12bfb1fc5e0a520ea0df1dcd9844f928f86c8ad9b 758
-order 821
-module fn fn.wasm sha256:004e10c42fec64d3262f08c1160b72548da0bf9475f61a3af9f0115cae1d7af8 3007 kind=1
-leaf fn 0 "vs.analyzer-scope/nsmod-bound"
-leaf fn 1 "vs.analyzer-scope/nsmod-ns"
-leaf fn 2 "vs.analyzer/vs-mem-accessor"
-leaf fn 3 "/"
-leaf fn 4 "vs.analyzer/__vs-internId"
-leaf fn 5 "|"
-leaf fn 6 "str"
-leaf fn 7 "/wasm$"
-leaf fn 8 "@mem"
-leaf fn 9 "wasm:"
-leaf fn 10 "vs.analyzer-scope/nsmod-from"
-leaf fn 11 "/@"
-leaf fn 12 "Unable to resolve symbol: "
-leaf fn 13 " \xe2\x80\x94 the ns form binds no "
-leaf fn 14 " from "
-leaf fn 15 " (bound: "
-leaf fn 16 ""
-leaf fn 17 "subs"
-leaf fn 18 "values-equal"
-leaf fn 19 " "
-leaf fn 20 ")"
-leaf fn 21 "vs.core/rt-scat"
-leaf fn 22 "vs.reader/reader-error!"
+module fn fn.wasm sha256:1fc51f46cd04652d4d56fdaf5545ac6e1f4984026ebab3148b8a58bf5410138e 3344 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/vs-mem-accessor"
+leaf fn 2 "/"
+leaf fn 3 "vs.analyzer/__vs-internId"
+leaf fn 4 "|"
+leaf fn 5 "str"
+leaf fn 6 "/wasm$"
+leaf fn 7 "@mem"
+leaf fn 8 "wasm:"
+leaf fn 9 "/@"
+leaf fn 10 "Unable to resolve symbol: "
+leaf fn 11 " \xe2\x80\x94 the ns form binds no "
+leaf fn 12 " from "
+leaf fn 13 " (bound: "
+leaf fn 14 ""
+leaf fn 15 "subs"
+leaf fn 16 " "
+leaf fn 17 ")"
+leaf fn 18 "vs.core/rt-scat"
+leaf fn 19 "vs.reader/reader-error!"
+inline vs.analyzer-scope/nsmod-bound
+inline vs.analyzer-scope/nsmod-from
+inline vs.analyzer-scope/nsmod-ns
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-bound-text
 inline vs.analyzer/vs-compile-error!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

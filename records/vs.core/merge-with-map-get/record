@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/merge-with-map-get
 source src/vs/core.vs
 span sha256:f70af8068d627e5263d34baeffb000d156ae94170b38a93f7e884e716afe80b0 353
-order 17
 module fn fn.wasm sha256:3dc6af7e87b9807e3b6550b20158e897c25160ce3a1e593b244d07a85a3aff6e 1966 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amGetArm"

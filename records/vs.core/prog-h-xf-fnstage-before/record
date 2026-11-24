@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-xf-fnstage-before
 source src/vs/core.vs
 span sha256:a3c3aa13abb00c4e31b5d3b9d372aa8a7438b78227a7dbc00fe79bb7267966c0 139
-order 832
 module fn fn.wasm sha256:6edf32f88bd17aab4f8db6a3c8c6215e3de75e655089dbdb867ee7e1963cffff 697 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-xf-kind"
 leaf fn 2 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

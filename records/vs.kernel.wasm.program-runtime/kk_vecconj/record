@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/kk_vecconj
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4bd0432ce867a53c7b447d928297cc0d14329a0ce7c22c671a0a460ab2602fea 517
-module kbody k1.body sha256:02db693697e8372ef4d17a5808846cd295b11fb112af8dd715dbfe733797c6d4 67 mode=k1
+module kbody k1.body sha256:4587224a6c85e7c9a847c10d4500b45931a1c34fc5a0a819d7d3f174d85eb365 67 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-tiny-digits
 source src/vs/core.vs
 span sha256:c3dec2fdfe9ecc558b5777c1e0bd03e1397f15617c449d496f9241aa28dccd42 285
-order 2262
 module fn fn.wasm sha256:2da22e7feb4ec3ad2c9580478bf4a3297c685e39f4b11bc8be89e7ace3fafa5d 1794 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "vs.core/rt-floor-div"
@@ -20,4 +19,4 @@ leaf fn 12 "vs.core/rt-accpush"
 inline vs.core/prog-h-fmt-radix
 inline vs.core/prog-h-fmt-strip0
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-notify
 source src/vs/core.vs
 span sha256:c1227a0fd88571722c86bb7456d5c05db20a3c0cc58d947a5db29f5bfe9a1d94 189
-order 496
 module fn fn.wasm sha256:beac63209190d7c61211ccb1f6f00cc79c706f03e3411a2694d9474c6a305ea4 577 kind=1
 leaf fn 0 "watches"
 leaf fn 1 "vs.core/rt-atom-meta-get"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/rt-map?"
 leaf fn 3 "watch-order"
 leaf fn 4 "vs.core/prog-h-state-notify-w"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzix
 source src/vs/core.vs
 span sha256:7020f82d3807cc72bc83c74d957127834dc740010f83961e537262c6c567a39d 530
-order 667
 module fn fn.wasm sha256:258b53ad8bafb61b32ed2193106a591ee94a3e92d9490863213bfcc88d1ce03b 2157 kind=1
 module clo-8d66d513f4d1fd3f clo-8d66d513f4d1fd3f.wasm sha256:8264719b131699db0162529403ce03332cb4ed4e85784bc827313e15d12e0a1d 356 kind=1 cid=clo-8d66d513f4d1fd3f capc=4 argc=0
 module clo-8796203d894de17b clo-8796203d894de17b.wasm sha256:13ab7b1ad8d35fc22e05768e307c055078d12d90e94ec56aa38e1fc6b122b656 435 kind=1 cid=clo-8796203d894de17b capc=4 argc=0
@@ -20,4 +19,4 @@ leaf clo-8796203d894de17b 0 "vs.core/prog-h-lzix"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzchunk
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

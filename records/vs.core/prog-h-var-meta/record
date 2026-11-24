@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-var-meta
 source src/vs/core.vs
 span sha256:2f16a5a27f4609b940fcea94334b86b079eaea15fbf5502aa1c7a03e4099a6dc 864
-order 426
 module fn fn.wasm sha256:5188138b295db882c3a0d8a2966c4c034d2a91a2916fb2ab08a1e4481fb13d13 2070 kind=1
 leaf fn 0 "vs.core/rt-var-meta"
 leaf fn 1 "vs.core/rt-nil?"
@@ -39,4 +38,4 @@ leaf fn 31 "vs.core/rt-var-cas-meta!"
 inline vs.core/prog--list--1
 inline vs.core/prog-h-doc-meta-of
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,11 +2,10 @@ vs-record 1
 name vs.analyzer/cljs-goog-global?
 source src/vs/analyzer.vs
 span sha256:188dacbcd4bcd8875a491e40a0568810582d02ca6c4f03fcbc23b26fe9d9b3d3 116
-order 1029
 module fn fn.wasm sha256:44b7874f791f511860ce15a15fb060cbfb3472be9ef38cce01d66620b0f8e492 641 kind=1
 leaf fn 0 "goog"
 leaf fn 1 "values-equal"
 leaf fn 2 "global."
 leaf fn 3 "greater-than"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

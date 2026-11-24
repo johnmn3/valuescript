@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/ir-variadic?
 source src/vs/jit_wasm.vs
 span sha256:6046e2ac0b8fa3f007fd7ae4e8621d3d4dc66246b2b96dd60b20aa84b1fb07dc 57
-order 98
 module fn fn.wasm sha256:df28fa1a8cb202a8b3b79266da41dbb7df91b2e4a40b1ab54cf7f69e76f55b70 391 kind=1
 leaf fn 0 "variadic"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

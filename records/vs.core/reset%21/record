@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/reset!
 source src/vs/core.vs
 span sha256:e6899395c8e43cb56d44a5fb027bd05769a8fe28f02fe66130d8094cd8f77c21 257
-order 7
 module fn fn.wasm sha256:b51ecf754fd9acf5b208397aa8d0980a7789d7d3a35e8e54f9cff629dcd0e17e 400 kind=1
 leaf fn 0 "reset!"
 leaf fn 1 "vs.core/-atom-check!"
 leaf fn 2 "vs.core/prog--reset!--2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

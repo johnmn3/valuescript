@@ -14,6 +14,8 @@ vs.macros/-acc-push
 vs.macros/-acc0
 vs.macros/-acc1
 vs.macros/-acc5
+vs.macros/-acc6
+vs.macros/-agg-byte-loop-defn
 vs.macros/-agg-cap-defn
 vs.macros/-agg-core-ok?
 vs.macros/-agg-core-shadowed?
@@ -41,4 +43,5 @@ vs.macros/-vec3
 vs.macros/agg-emit-site
 vs.macros/agg-recognise
 vs.macros/and-core
+vs.macros/byterow-on?
 vs.macros/defn-core

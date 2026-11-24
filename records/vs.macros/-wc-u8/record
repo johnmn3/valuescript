@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-wc-u8
 source src/vs/macros.vs
 span sha256:0892a8dc22d284dcf42f9f3990112b5fda398759ef9ed8794e723b0426259c7c 96
-order 484
 module fn fn.wasm sha256:260f68cce9b6da8ea0af7abca2f667c84a7c5b27d47cfb7de61dc2e7b2cc62b6 1431 kind=1
 leaf fn 0 "u8"
 leaf fn 1 "mmap"
@@ -19,4 +18,4 @@ inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

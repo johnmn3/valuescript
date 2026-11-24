@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/map-async
 source src/vs/core.vs
 span sha256:78d4effdf2d1ee0262712a946b558ec6ddd6a2a5e06b7338cb845b834b0fe28a 246
-order 62
 module fn fn.wasm sha256:63f45eb54d6f0d18113ddbf5849d33902b7cb12fd10ce691e550d0e264868d08 1444 kind=1
 module clo-97576a1b2cf51872 clo-97576a1b2cf51872.wasm sha256:3d2bbf7f3ca50d4b44945d2270ba13567fb7fd7e1ee0c34244ecca3254cbc19b 353 kind=1 cid=clo-97576a1b2cf51872 capc=1 argc=0
 leaf fn 0 "vs.core/rt-map?"
@@ -29,4 +28,4 @@ inline vs.core/async-iter-source
 inline vs.core/async-st
 inline vs.core/prog-h-async-iterable?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

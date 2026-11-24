@@ -7,7 +7,7 @@
 ;; (analyzer.vs native-field-hints) read as int64 (code 5) / float64 (code 2) in macros.vs -leg-* layout;
 ;; a ^long field stores through the checked num-long door (TUP-3 default: throws on out-of-range and
 ;; fractional — no silent truncation); and a ^T vector literal whose elements already have their
-;; fields' classes is built as a typed tuple (flags 0x40, its own shape, meta nil — TUP-2) with the
+;; fields' classes is built as a typed tuple (flags 0x40, its own shape; its meta is the literal's, evaluated — TUP-2's nil retired 2026-11-23) with the
 ;; elements stored as written: the hint never coerces (B-2.1). Any element that fails the door — wrong
 ;; class, wrong count, a code 1/3 field in T (TUP-12), other meta beside the tag — keeps today's
 ;; (with-meta … {:tag T}) vector, exactly: a hint chooses the arm, never replaces the door test (Q2).
@@ -46,21 +46,22 @@
   (is (= 3 (nth ^Stats [1.5 2 3 4] 2)))
   (is (= 4 (nth ^Stats [1.5 2 3 4] 3)))
   (is (= 4 (count ^Stats [1.5 2 3 4])))
-  (is (nil? (meta ^Stats [1.5 2 3 4])) "the arm fired: a typed tuple carries no meta (TUP-2)"))
+  (is (= {:tag Stats} (meta ^Stats [1.5 2 3 4]))
+      "the tag is evaluated, as Clojure evaluates a literal's metadata: {:tag <the Stats type>} (JVM 1.12.0); TUP-2's nil retired (operator, 2026-11-23: \"VS should match clojure\")"))
 
 ;; ── the door refuses: the literal stays today's with-meta vector (Q2) ───────────────────────────────
 (deftest typed-literal-refusals
   (testing "an element of the wrong class"
-    (is (= {:tag 'Stats} (meta ^Stats [1.5 2 3 "x"])) "a String for a ^long field: no tuple")
+    (is (= {:tag Stats} (meta ^Stats [1.5 2 3 "x"])) "a String for a ^long field: no tuple")
     (is (= "x" (nth ^Stats [1.5 2 3 "x"] 3)) "the value is the plain vector, elements as written")
-    (is (= {:tag 'Stats} (meta ^Stats [1 2 3 4])) "a Long for a ^double field: the hint does not coerce it in"))
+    (is (= {:tag Stats} (meta ^Stats [1 2 3 4])) "a Long for a ^double field: the hint does not coerce it in"))
   (testing "the element count differs from the field count"
-    (is (= {:tag 'Stats} (meta ^Stats [1.5 2]))))
+    (is (= {:tag Stats} (meta ^Stats [1.5 2]))))
   (testing "a type holding a code-1 field refuses the arm whole (TUP-12)"
-    (is (= {:tag 'HintRefused} (meta ^HintRefused [1 2])))
+    (is (= {:tag HintRefused} (meta ^HintRefused [1 2])))
     (is (= 2 (nth ^HintRefused [1 2] 1))))
   (testing "meta beside the tag is kept, not dropped"
-    (is (= {:tag 'Stats :other 1} (meta ^{:tag Stats :other 1} [1.5 2 3 4])))))
+    (is (= {:tag Stats :other 1} (meta ^{:tag Stats :other 1} [1.5 2 3 4])))))
 
 ;; ── DOOR rows (L-SEQPORT kind 4 + L-CORE TUPc, added at collation): a typed tuple against its vector ──
 (deftest door-tuple-semantics

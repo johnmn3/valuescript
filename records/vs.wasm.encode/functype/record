@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/functype
 source src/vs/wasm/encode.vs
 span sha256:2c69039525bc095df82044d683de3e25c85abe35f1dab1c6b67d0595946b000a 225
-order 147
 module fn fn.wasm sha256:613d1f2b0ccfc5d11b669701cdf9efebe471cc4f7c99f90dc7e72b55a393fc99 2043 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
@@ -31,4 +30,4 @@ inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vt
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

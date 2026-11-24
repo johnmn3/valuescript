@@ -1,4 +1,4 @@
 == fn
 vs-pos 1 relative
-341 2 -2 11 -2 18
-515 0 0 0 0 0
+b0+11 2 -4 11 -4 22 vs.core/line-view-vec
+b0+167 0 0 0 0 0

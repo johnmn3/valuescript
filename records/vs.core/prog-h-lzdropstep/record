@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog-h-lzdropstep
 source src/vs/core.vs
 span sha256:519936ab641283b9e7b2224132ee3ac7146c522c27b888be9f5422562e6c0cd5 176
-order 107
 module fn fn.wasm sha256:a76d80f13ab17d62089523e7cf25d8e47ee2715fd8c036e52b57d8e1d9dbe31d 702 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--rest"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

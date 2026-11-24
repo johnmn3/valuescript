@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-in-ns
 source src/vs/core.vs
 span sha256:1e78fda1b30a33ee0a5bc3adcb532ecedb932c53a84c241c66b20cbe792a6216 132
-order 2397
 module fn fn.wasm sha256:537827047380f27b61d916ec31d48c36fead1b988bd74125e83db218b26c298a 580 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"
@@ -12,4 +11,4 @@ leaf fn 4 "\x02:in-ns"
 leaf fn 5 "vs.core/rt-call2"
 leaf fn 6 "vs.core/rt-ns-of"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

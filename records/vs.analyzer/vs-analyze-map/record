@@ -2,11 +2,10 @@ vs-record 1
 name vs.analyzer/vs-analyze-map
 source src/vs/analyzer.vs
 span sha256:36d6fda17c5d0aca6bccdef1cf84f09cb97f289b33289724dbab40a9ce0a40d9 342
-order 28
 module fn fn.wasm sha256:d982225ff723e783b0e4c90399abb9d60101f0df99f9766c8874fb0ada6a000d 803 kind=1
 leaf fn 0 "vs.analyzer/literal-dup-node"
 leaf fn 1 "vs.analyzer/lu-literal-form"
 leaf fn 2 "vs.analyzer/vs-analyze-map0"
 leaf fn 3 "vs.analyzer/vs-analyze"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

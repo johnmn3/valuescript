@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog--chunk-append--2
 source src/vs/core.vs
 span sha256:17b1ad5adbc7bb25134f1a2f099b5b7c6ad9bebce8ed14985407518432fe858f 65
-order 765
 module fn fn.wasm sha256:873ba2781b1f5716ccdc41f5412913415f3c828260292f37e634da937f09f66c 376 kind=1
 leaf fn 0 "vs.core/rt-accpush"
 leaf fn 1 "vs.core/rt-nil"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

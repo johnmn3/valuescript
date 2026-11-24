@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/mx-definline
 source src/vs/analyzer.vs
 span sha256:52c6682c7712d436c752c87cfdf74daf684a50d8b3ba6bf0645a4d22fab1007b 987
-order 1140
 module fn fn.wasm sha256:a0efefcc92ac80d395554cfabfdd24667e434a5e15258370fe2a3d6f9a242ecc 2178 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "less-than"
@@ -24,4 +23,4 @@ inline vs.analyzer/accumulator-1
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/vs-compile-error!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

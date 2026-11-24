@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/leafeq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:98c8238a955478b77029e85218678fc6df1724d0d188a3c73234e805ee3ff30a 315
-module kbody k1.body sha256:ee5d913bfe3d956fce5b084e88f7069597ee49cc1a0193019889384bf485aa6d 57 mode=k1
+module kbody k1.body sha256:160f089bc3506ff77174e0f1c5960b3e871a4b5ba988bae8235b18ea176f0689 57 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

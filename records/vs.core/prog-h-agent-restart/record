@@ -2,28 +2,29 @@ vs-record 1
 name vs.core/prog-h-agent-restart
 source src/vs/core.vs
 span sha256:3d9c5dbed965a25ce72af7318acb789a28217dfcac61a5b727f6aefc91d926fb 358
-order 614
-module fn fn.wasm sha256:778f80799b11d2cd798efd084e119438e81e706148bc3508a6ea8fb91d9f6d98 1266 kind=1
-leaf fn 0 "agent"
-leaf fn 1 "vs.core/prog-h-kind?"
-leaf fn 2 "vs.core/prog-h-cast-error"
-leaf fn 3 "error"
-leaf fn 4 "vs.core/rt-atom-meta-get"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "java.lang.RuntimeException"
-leaf fn 7 "Agent does not need a restart"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
-leaf fn 10 "validator"
-leaf fn 11 "vs.core/rt-call1"
-leaf fn 12 "vs.core/rt-truthy?"
-leaf fn 13 "java.lang.IllegalStateException"
-leaf fn 14 "Invalid reference state"
-leaf fn 15 "vs.core/rt-atom-write!"
-leaf fn 16 "vs.core/rt-atom-mark!"
-leaf fn 17 "vs.core/rt-nil"
-leaf fn 18 "vs.core/prog-h-atom-meta-assoc!"
+module fn fn.wasm sha256:df24b76683dd8ba35c907769e8cc63cc7092776aa0e092bfb02f588f76c1bc8a 1500 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "kind"
+leaf fn 2 "vs.core/rt-atom-meta-get"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "agent"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-cast-error"
+leaf fn 7 "error"
+leaf fn 8 "java.lang.RuntimeException"
+leaf fn 9 "Agent does not need a restart"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf fn 12 "validator"
+leaf fn 13 "vs.core/rt-call1"
+leaf fn 14 "vs.core/rt-truthy?"
+leaf fn 15 "java.lang.IllegalStateException"
+leaf fn 16 "Invalid reference state"
+leaf fn 17 "vs.core/rt-atom-write!"
+leaf fn 18 "vs.core/rt-atom-mark!"
+leaf fn 19 "vs.core/rt-nil"
+leaf fn 20 "vs.core/prog-h-atom-meta-assoc!"
 inline vs.core/prog-h-agent-cast
 inline vs.core/prog-h-ref-validate
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

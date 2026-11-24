@@ -2,10 +2,9 @@ vs-record 1
 name vs.analyzer/string-literal-node
 source src/vs/analyzer.vs
 span sha256:63366a24ad02397449fc5c098a0271182ef95bf56ba1ee06606e9758060a270e 155
-order 17
 module fn fn.wasm sha256:9541b7633e0e4780b141c235df389b26b6af0df635c52a04e7fc5bc6418f9cfe 528 kind=1
 leaf fn 0 "count"
 leaf fn 1 "vs.analyzer/long-string-node"
 inline vs.analyzer/long-str-chunk
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

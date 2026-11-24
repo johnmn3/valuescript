@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-bare-fn
 source src/vs/jit_wasm.vs
 span sha256:7432179881aad140045f2ffe6cd74cf217bccdefa20c8dfa23fc4e101e095827 479
-order 1066
 module fn fn.wasm sha256:f58defa4b805534133e233d8f6a4883f5bc72f6b0611640d0246f2ccf8616c42 1617 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
@@ -16,4 +15,4 @@ inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-wu-map-obj
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

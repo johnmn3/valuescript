@@ -1,10 +1,7 @@
-*
 +
--
-/
 <
 =
-bit-or
+bit-and
 deref
 form-count
 form-nth
@@ -15,6 +12,7 @@ vs.analyzer/lit-hints-of
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/vs-kw-text
 vs.macros/-leg-layout
 vs.macros/and-core
 vs.macros/defn-core

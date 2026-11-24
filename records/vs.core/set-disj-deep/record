@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/set-disj-deep
 source src/vs/core.vs
 span sha256:7c4fc73c577a6ef89ec630fb6e14e72ded6d2c181e483771a6fa815617f54e09 130
-order 6
 module fn fn.wasm sha256:cdf917bee53e1bd34f17010106ffe4507931c4a5758d6a33fb0abd1b50358e48 1843 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "aget"

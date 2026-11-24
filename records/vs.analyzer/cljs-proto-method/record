@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-proto-method
 source src/vs/analyzer.vs
 span sha256:2c4985ab3e475de31e723761f06071ed2b7696d7d2b1de5ced83ff0f6a3f04a4 1111
-order 1046
 module fn fn.wasm sha256:d7c33eb3f5fa02fbd9d0c13625fa91f5f0e0c955e58ce620f1c2b3dd3eff2f1b 3699 kind=1
 leaf fn 0 "-lookup"
 leaf fn 1 "values-equal"
@@ -62,4 +61,4 @@ leaf fn 54 "reset!"
 leaf fn 55 "-realized?"
 leaf fn 56 "realized?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

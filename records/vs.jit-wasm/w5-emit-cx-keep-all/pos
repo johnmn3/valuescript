@@ -1,26 +1,23 @@
 == fn
 vs-pos 1 relative
-345 2 2 11 2 26 vs.jit-wasm/-vcount
-851 2 2 3 6 27
-853 2 3 5 6 26
-864 2 4 13 4 20
-897 2 -1 93 -1 105 vs.jit-wasm/-vnth
-899 2 5 34 5 49 vs.jit-wasm/-vnth
-1138 2 -1 51 -1 107 vs.jit-wasm/w5-emit-cx-keep
-1142 2 5 34 5 49 vs.jit-wasm/-vnth
-1546 2 -1 43 -1 50
-1553 2 5 34 5 49 vs.jit-wasm/-vnth
-1692 2 -1 25 -1 125
-1701 2 5 34 5 49 vs.jit-wasm/-vnth
-1847 2 5 17 5 50 vs.jit-wasm/w5-cx-index
-2019 2 5 9 5 114
-2021 2 5 58 5 66
-2027 2 5 52 5 113 when
-2029 2 5 96 5 111 vs.jit-wasm/-vnth
-2977 2 5 67 5 112 vs.jit-wasm/w5-emit-cx-keep
-3232 2 5 52 5 113 when
-3238 2 -1 93 -1 105 vs.jit-wasm/-vnth
-3239 2 6 16 6 23
-3251 2 -1 93 -1 105 vs.jit-wasm/-vnth
-3272 2 3 5 6 26
-3273 0 0 0 0 0
+b0+15 2 2 11 2 26 vs.jit-wasm/-vcount
+b0+506 2 2 3 6 27
+b0+508 2 4 7 6 25 when
+b0+519 2 4 13 4 20
+b0+552 2 4 7 6 25 when
+b0+554 2 5 34 5 49 vs.jit-wasm/-vnth
+b0+1191 2 -1 43 -1 50
+b0+1263 2 5 34 5 49 vs.jit-wasm/-vnth
+b0+1327 2 -1 37 -1 124 when
+b0+1339 2 5 34 5 49 vs.jit-wasm/-vnth
+b0+1481 2 5 17 5 50 vs.jit-wasm/w5-cx-index
+b0+1650 2 5 9 5 114
+b0+1652 2 5 58 5 66
+b0+1658 2 5 52 5 113 when
+b0+1660 2 5 96 5 111 vs.jit-wasm/-vnth
+b0+2587 2 5 67 5 112 vs.jit-wasm/w5-emit-cx-keep
+b0+2821 2 5 52 5 113 when
+b0+2827 2 4 7 6 25 when
+b0+2828 2 6 16 6 23
+b0+2840 2 4 7 6 25 when
+b0+2862 0 0 0 0 0

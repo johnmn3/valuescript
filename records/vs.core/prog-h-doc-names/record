@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-doc-names
 source src/vs/core.vs
 span sha256:70f1b477b780a63ae456b6a93e449d3fcfc0db61ccc34315d2dc5a7d80702d9d 741
-order 1574
 module fn fn.wasm sha256:d6e54f95f4d643fb0552a03ae36d1ba4ad91dbd2033255576edb0e255608089c 1486 kind=1
 leaf fn 0 "vs.core/prog-h-doc-chunks"
 leaf fn 1 "\x1e"
@@ -21,4 +20,4 @@ leaf fn 13 "vs.core/rt-strlen"
 leaf fn 14 "vs.core/rt-accpush"
 leaf fn 15 "vs.core/rt-accvec"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

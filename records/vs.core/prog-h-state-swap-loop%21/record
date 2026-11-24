@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-swap-loop!
 source src/vs/core.vs
 span sha256:12fdec07bc355dbf8914fa02792fc13e337e1a055b875d0a2bfff8bd9a1e55a1 1894
-order 512
 module fn fn.wasm sha256:adf48b283fa52579cdba9d8432b003f35b56391e07cc74f9d9fd688cf13405af 1942 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
@@ -30,4 +29,4 @@ inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-pinned-apply
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

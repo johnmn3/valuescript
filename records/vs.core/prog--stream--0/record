@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--stream--0
 source src/vs/core.vs
 span sha256:a7e728823cb269e8afb2f6cafa50f06861ce0329bd9a715f344be6e5fa2254ec 162
-order 2435
 module fn fn.wasm sha256:e2920223391d38736a1b2cac34c90a57f1994ccb2c3ea385a2e57cf1d60b457d 582 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
@@ -16,4 +15,4 @@ leaf fn 8 "\x02:putters"
 leaf fn 9 "vs.core/rt-atom-new"
 inline vs.core/prog-h-stream-state
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

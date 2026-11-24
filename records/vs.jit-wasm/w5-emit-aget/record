@@ -1,8 +1,7 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-aget
 source src/vs/jit_wasm.vs
-span sha256:9ad203a061cb6f802f964b81086571411bd7fce22de426d1868eac1aa1cb5f9e 1573
-order 513
+span sha256:138a4b5d1f9778f9fc00428f11caa52151e58ef91dc7ce4051e50d33efd564cb 1733
 module fn fn.wasm sha256:761c82f08c21d4c30cbda9d32a0658a24108e06ad7a4c6403b76aaeb0e66bc92 2905 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -38,4 +37,4 @@ inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 inline vs.jit-wasm/w5-rung-s
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

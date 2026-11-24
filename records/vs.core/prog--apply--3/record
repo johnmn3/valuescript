@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--apply--3
 source src/vs/core.vs
 span sha256:44aeb0d9a771292e6829dc63b9ea0440ffa207a92ff23683557d2b238110f3bc 59
-order 331
 module fn fn.wasm sha256:4e0352dfb2881c83f020bc13ab3ec9bc5263978b2c6e891015c916f4e93c6076 804 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/rt-var-get"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.core/prog-h-hof-lzapply"
 leaf fn 5 "vs.core/prog-h-hof-apply-eager"
 inline vs.core/prog-h-hof-apply
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog--bit-and-not--4
 source src/vs/core.vs
 span sha256:668dee648af66fcadf7e21dbf716becca75204a78111f28bdd4b1d84b6feed36 114
-order 639
 module fn fn.wasm sha256:e84e03c915487ec1824fcfcd5b9307e9c63f3e8b28bde8c8a4c5d747f6301559 373 kind=1
 leaf fn 0 "vs.core/prog--bit-and-not--2"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

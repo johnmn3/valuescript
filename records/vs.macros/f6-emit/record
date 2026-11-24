@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-emit
 source src/vs/macros.vs
 span sha256:6a9fa60f383657b19cc80158f2f7f04ee2229c1522e62b3f26eadc499806b9eb 175
-order 359
 module fn fn.wasm sha256:2f3651b60ac156b698587b5b39fe9eda8be806c7e02c7c94cbfef2478a79e0e4 1996 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
@@ -19,4 +18,4 @@ inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,11 +2,10 @@ vs-record 1
 name vs.macros/expand-deftype-leg*
 source src/vs/macros.vs
 span sha256:eec2983131f040a67fe3f846ae6f8f852695b6c796201a119741f26abb2203fd 136
-order 208
 module fn fn.wasm sha256:6649154539c379fe2bbc5173846f5f0cad6e7dcf0fa3a6116889eb45e3c43bd7 427 kind=1
 leaf fn 0 "cell"
 leaf fn 1 "vs.cljs"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.macros/expand-deftype-leg-k*"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

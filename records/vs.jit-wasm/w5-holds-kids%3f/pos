@@ -1,0 +1,30 @@
+== fn
+vs-pos 1 relative
+b0+15 2 2 18 2 60
+b0+23 2 2 7 2 117 vs.jit-wasm/w5-any-n?
+b0+25 2 2 61 2 92
+b0+31 2 2 7 2 117 vs.jit-wasm/w5-any-n?
+b0+33 2 2 93 2 116
+b0+39 2 2 7 2 117 vs.jit-wasm/w5-any-n?
+b0+270 2 2 3 5 42 or
+b0+359 2 3 18 3 59
+b0+367 2 3 7 5 41 vs.jit-wasm/w5-any-n?
+b0+369 2 4 26 4 125 and
+b0+375 2 3 7 5 41 vs.jit-wasm/w5-any-n?
+b0+377 2 5 18 5 40
+b0+383 2 3 7 5 41 vs.jit-wasm/w5-any-n?
+b0+385 2 -4 13 -4 30
+b0+396 2 -10 99 -10 112 vs.jit-wasm/nbinds
+b0+570 2 -9 67 -9 81 vs.jit-wasm/ir-body
+b0+578 2 -10 99 -10 112 vs.jit-wasm/nbinds
+b0+613 2 -4 13 -4 30
+b0+614 2 2 3 5 42 or
+b0+615 0 0 0 0 0
+== clo-96afb687955df3e0
+vs-pos 1 relative
+b0+9 2 2 3 5 42 or
+b0+23 0 0 0 0 0
+== clo-959425ba796cc681
+vs-pos 1 relative
+b0+235 2 -9 67 -9 81 vs.jit-wasm/w5-any-n?
+b0+488 0 0 0 0 0

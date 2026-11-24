@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-extract
 source src/vs/macros.vs
 span sha256:2e297bdd20114121db7337c78ad0ad9d5ed717cd2d014680047993ba9a15d35f 706
-order 447
 module fn fn.wasm sha256:2ba4011b68023f62d06216d67a086aa59b6b4010744de0fc6b672667018c4c35 1384 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -20,4 +19,4 @@ inline vs.macros/-agg-ksym
 inline vs.macros/-agg-vsym
 inline vs.macros/-kw
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

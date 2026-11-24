@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-has-rest-arg?
 source src/vs/reader.vs
 span sha256:3dcc24b8152bf68b44f7ba089ea84d6f42f8c76dd547f8096fd3a52516d47f0c 336
-order 87
 module fn fn.wasm sha256:8918d003f7fbad541e5db94876f8579731e1ecf19216c1d1c8f96162a8b66237 1243 kind=1
 leaf fn 0 "%&"
 leaf fn 1 "values-equal"
@@ -12,4 +11,4 @@ leaf fn 4 "form-count"
 leaf fn 5 "js-nth"
 leaf fn 6 "vs.reader/vs-has-rest-arg?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

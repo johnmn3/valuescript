@@ -1,5 +1,7 @@
 == fn
 vs-pos 1 relative
-341 2 1 52 1 63
-350 2 1 33 1 64 vs.core/prog--aset--3
-780 0 0 0 0 0
+b0+11 2 1 52 1 63
+b0+17 2 1 33 1 64 vs.core/prog--aset--3
+b0+380 2 0 54 0 72 vs.core/prog--short--1
+b0+392 2 1 33 1 64 vs.core/prog--aset--3
+b0+402 0 0 0 0 0

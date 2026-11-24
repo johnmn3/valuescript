@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-fmt-int-of
 source src/vs/core.vs
 span sha256:6fa9940614acc2de72c0829744c218d81de40ccd8d64723aaae089044032641a 277
-order 2263
 module fn fn.wasm sha256:65987456a6fc748e24fa00566403f153bf0b82deb5c90fb4903de537023f0901 1040 kind=1
 leaf fn 0 "vs.core/rt-str-byte?"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-ssub"
 leaf fn 3 "vs.core/rt-char-code"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

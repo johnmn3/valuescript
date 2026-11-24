@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-coll-range
 source src/vs/core.vs
 span sha256:45366c78619343bf294215318e7cc74cd0bb0733bc66ea6f938cd663bb1703d5 853
-order 1126
 module fn fn.wasm sha256:b92e68e7a24ca42816c00446c28355bfa8a9b02fe88a0d6c88f1107dc351d597 1011 kind=1
 module clo-fd328c55018a3afd clo-fd328c55018a3afd.wasm sha256:7ea5cc89069dcfbc7d0ec842b64b71c114d759c82d87e0dc1e61457211c66d43 354 kind=1 cid=clo-fd328c55018a3afd capc=1 argc=0
 module clo-c4f6e4e58974679e clo-c4f6e4e58974679e.wasm sha256:f0dc9e123ea81be6f672a978208a7ad60d42727d34882fd69f839797d0a2ffd4 361 kind=1 cid=clo-c4f6e4e58974679e capc=3 argc=0
@@ -23,4 +22,4 @@ leaf clo-549dfdf399f40f41 0 "vs.core/rt-accnew"
 leaf clo-549dfdf399f40f41 1 "vs.core/rt-seq-mark"
 leaf clo-549dfdf399f40f41 2 "vs.core/rt-accpush"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-wc-let
 source src/vs/macros.vs
 span sha256:fe1e5da09250632e9acbb494ea41d2173a3acf9306d2ebffe66a44c1a949ab52 592
-order 476
 module fn fn.wasm sha256:db1a4f3c71b83a94dc432b7cea9216fd63e4d432205f4af2a125b5593f3f8237 3230 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
@@ -31,4 +30,4 @@ inline vs.macros/-sym
 inline vs.macros/-vec3
 inline vs.macros/-wc-sym
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

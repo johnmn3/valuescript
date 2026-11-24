@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ref-validate
 source src/vs/core.vs
 span sha256:53dc84dd4698dd37f5076c44c6badd7c829bcaeaac6dc91f50684b2e57e27aed 158
-order 1567
 module fn fn.wasm sha256:72fc5979a1634d4e986b76cb6e853606e7f28e31975c90d4d9f70cc58b28c36d 760 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
@@ -15,4 +14,4 @@ leaf fn 7 "vs.core/prog-h-throwable"
 leaf fn 8 "throw-error"
 inline vs.core/prog-h-invalid-state
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-rd-head?
 source src/vs/core.vs
 span sha256:4c9e220adf7e6e90233e497d8118643b7395577e90750d6a2b5056c248a2747c 254
-order 1193
 module fn fn.wasm sha256:6ccdaa12862e40d0737ce99fe67ba0ed4693984c67c6eb3ac09db86f0d7ef010 791 kind=1
 leaf fn 0 "vs.core/rt-klist?"
 leaf fn 1 "vs.core/prog--first"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.core/prog--name--1"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.core/prog--namespace--1"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

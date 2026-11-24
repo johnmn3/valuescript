@@ -2,13 +2,16 @@ vs-record 1
 name vs.core/prog--ref-max-history--2
 source src/vs/core.vs
 span sha256:d88cf407091779346dedeb25e199e5252d95947b1d0d4fd0d090f45afce6e476 66
-order 592
-module fn fn.wasm sha256:c2f57a2f117cc2d46a7853803365de8000d797f6ed57d389700620b7c400ec26 550 kind=1
-leaf fn 0 "ref"
-leaf fn 1 "vs.core/prog-h-kind?"
-leaf fn 2 "vs.core/prog-h-cast-error"
-leaf fn 3 "max"
-leaf fn 4 "vs.core/prog-h-atom-meta-assoc!"
+module fn fn.wasm sha256:1ba8a7c3d41c32048953c9e85e0ebb0d5e8dcd19fd0dbc12cfd7b7110aef0157 835 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "kind"
+leaf fn 2 "vs.core/rt-atom-meta-get"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "ref"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-cast-error"
+leaf fn 7 "max"
+leaf fn 8 "vs.core/prog-h-atom-meta-assoc!"
 inline vs.core/prog-h-ref-hist!
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

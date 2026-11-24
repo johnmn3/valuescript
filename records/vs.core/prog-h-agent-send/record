@@ -2,26 +2,27 @@ vs-record 1
 name vs.core/prog-h-agent-send
 source src/vs/core.vs
 span sha256:e09983d7f9fdbaac8c2f29777edc7652cd54dcdaf08a5d5fa45d08e727036142 574
-order 599
-module fn fn.wasm sha256:7c5defaad7597d5ae427fed4a7f5c56882281a0797fabcecb74a64648ea64180 1247 kind=1
-leaf fn 0 "agent"
-leaf fn 1 "vs.core/prog-h-kind?"
-leaf fn 2 "vs.core/prog-h-cast-error"
-leaf fn 3 "error"
-leaf fn 4 "vs.core/rt-atom-meta-get"
-leaf fn 5 "vs.core/rt-txn"
-leaf fn 6 "vs.core/rt-nil?"
-leaf fn 7 "java.lang.RuntimeException"
-leaf fn 8 "Agent is failed, needs restart"
-leaf fn 9 "vs.core/prog-h-throwable"
-leaf fn 10 "\x02:cause"
-leaf fn 11 "vs.core/rt-passoc"
-leaf fn 12 "throw-error"
-leaf fn 13 " vs-agent-held"
-leaf fn 14 "vs.core/rt-var-find"
-leaf fn 15 "vs.core/prog-h-agent-run"
-leaf fn 16 "vs.core/rt-accpush"
-leaf fn 17 "vs.core/rt-seqat"
+module fn fn.wasm sha256:057792abe8ac2129c50d62766bdc8c3096e7e53f8c5f2c412157d00cb343d908 1481 kind=1
+leaf fn 0 "vs.core/-atom?"
+leaf fn 1 "kind"
+leaf fn 2 "vs.core/rt-atom-meta-get"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "agent"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-cast-error"
+leaf fn 7 "error"
+leaf fn 8 "vs.core/rt-txn"
+leaf fn 9 "java.lang.RuntimeException"
+leaf fn 10 "Agent is failed, needs restart"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "\x02:cause"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "throw-error"
+leaf fn 15 " vs-agent-held"
+leaf fn 16 "vs.core/rt-var-find"
+leaf fn 17 "vs.core/prog-h-agent-run"
+leaf fn 18 "vs.core/rt-accpush"
+leaf fn 19 "vs.core/rt-seqat"
 inline vs.core/prog-h-agent-cast
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

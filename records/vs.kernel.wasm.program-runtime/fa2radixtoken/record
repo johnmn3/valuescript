@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa2radixtoken
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:81773734f4a0fec28994b1174efe627e9f9a90d6da105a28912d39ece7fa9035 130
-module kbody k1.body sha256:4a55655e15696d628980e6ddecdb16888a9cc50e8cbb1bb4b5d387008dfa0963 19 mode=k1
+module kbody k1.body sha256:9f03208d54e844374c68b1f48cd08f600ceea8ecf42b3a34446c388bfd44234f 19 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-radix-token"
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,11 +1,5 @@
 == fn
 vs-pos 1 relative
-327 2 1 50 1 70 vs.core/prog-h-type-kind
-898 2 1 33 1 73 vs.core/prog-h-arr-from
-939 2 0 63 0 84
-1054 2 0 40 0 85 vs.core/prog-h-arr-class-kind
-1063 2 0 63 0 84
-1078 2 -1 11 -1 26
-1087 2 0 63 0 84
-1108 2 1 33 1 73 vs.core/prog-h-arr-from
-1109 0 0 0 0 0
+b0+11 2 1 50 1 70 vs.core/prog-h-type-kind
+b0+531 2 1 33 1 73 vs.core/prog-h-arr-from
+b0+718 0 0 0 0 0

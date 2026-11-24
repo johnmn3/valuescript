@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--update--4
 source src/vs/core.vs
 span sha256:b26d710a88877e27113829553eeba2237aed2e0890d0d8f96f1a9e6684ac5a88 154
-order 551
 module fn fn.wasm sha256:9c88a2498e096e6c517247ee84190e4e7f3cf79f50642be9b2ae004654f64178 1453 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-vec"
@@ -28,4 +27,4 @@ leaf fn 20 "vs.core/flat-promote"
 leaf fn 21 "vs.core/rt-call3"
 inline vs.core/prog--assoc--3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.backend/invoke-export
 source src/vs/wasm/backend.vs
 span sha256:b1e6739ea3bff29993c05cf5774fe5177328c251b3417f5615c0421b72643b7d 335
-order 21
 module fn fn.wasm sha256:6d670cc2099fb30689fa048841148f94ae40d4c31b88194f58b78c799dd056f0 858 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x02:export"
@@ -15,4 +14,4 @@ leaf fn 7 "invoke.d1"
 leaf fn 8 "invoke.d2"
 leaf fn 9 "invoke.d3"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

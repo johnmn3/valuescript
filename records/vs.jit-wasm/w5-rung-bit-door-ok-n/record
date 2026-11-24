@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-rung-bit-door-ok-n
 source src/vs/jit_wasm.vs
 span sha256:ff1c614efad9cade452dc6b9538012ace0d50036b5850f0625fff0ead43ac5a9 225
-order 321
 module fn fn.wasm sha256:ff58bd46092171ca4ebfe99eb48dd83f82886f23b6ac74c5eb787568fd4edc78 648 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.jit-wasm/w5-rung-mt"
 leaf fn 3 "values-equal"
 inline vs.jit-wasm/call-arg
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,9 +1,8 @@
 == fn
 vs-pos 1 relative
-327 2 3 5 3 25 vs.analyzer/f1-core-ns-name?
-446 2 -169 36 -169 61
-548 2 3 5 3 25 vs.analyzer/f1-core-ns-name?
-629 2 2 3 5 13 cond
-637 2 4 5 4 26
-731 2 2 3 5 13 cond
-743 0 0 0 0 0
+b0+11 2 3 5 3 25 vs.analyzer/f1-core-ns-name?
+b0+295 2 2 3 5 13 cond
+b0+300 2 4 5 4 26
+b0+388 2 0 53 0 70
+b0+396 2 2 3 5 13 cond
+b0+397 0 0 0 0 0

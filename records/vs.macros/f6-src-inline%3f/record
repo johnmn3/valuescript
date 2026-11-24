@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-src-inline?
 source src/vs/macros.vs
 span sha256:6a7bafba49a81e9eb15e62f843d28eb5bd96c8d977fd20269c3828fc33d2a968 765
-order 354
 module fn fn.wasm sha256:9ed99a3d1c2b1b2de8f588c9216f2ee11c36327ed639854d14d80a7e4b10f35f 14336 kind=1
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/isList"
@@ -28,4 +27,4 @@ leaf fn 20 "vs.macros/f6-src-inline?"
 leaf fn 21 "vs.macros/-f6-range-lits?"
 inline vs.macros/f6-sym-named?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

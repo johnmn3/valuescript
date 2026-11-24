@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-xfstep
 source src/vs/core.vs
 span sha256:1ac759b8f4a2836e339f40e197cb37f4b8783f6dc90fae37fa8687d30d0589f9 3777
-order 248
 module fn fn.wasm sha256:22a86b8a59f903949b1f7b25af739ea010ec33459991908f2804a80b1c5d3abe 7440 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-seqat"
@@ -26,4 +25,4 @@ inline vs.core/prog--ensure-reduced--1
 inline vs.core/prog--reduced--1
 inline vs.core/prog-h-hof-bump
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

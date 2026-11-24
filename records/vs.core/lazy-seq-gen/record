@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/lazy-seq-gen
 source src/vs/core.vs
 span sha256:d8e9030b99f77abc64bbea6bfd50edbfa31c46f3a53d7fad0e7fb49a0342f1e3 716
-order 70
 module fn fn.wasm sha256:e6b3c0f1bfe5687bdfce0cd33ff77302302c7650e54167ec0c55b2147a656fed 1906 kind=1
 module clo-f48c139a1d750c9f clo-f48c139a1d750c9f.wasm sha256:911a1eadc8830c23df0f1df74d45713692abbef7039a95dc5a1264cb8066788e 349 kind=1 cid=clo-f48c139a1d750c9f capc=1 argc=0
 leaf fn 0 "vs.core/frame-create"
@@ -13,4 +12,4 @@ leaf fn 4 "identity"
 leaf fn 5 "clo-f48c139a1d750c9f"
 leaf clo-f48c139a1d750c9f 0 "vs.core/lazy-force"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

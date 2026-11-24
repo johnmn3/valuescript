@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-letfn-bindings
 source src/vs/analyzer.vs
 span sha256:01c52b9b0b9c0a2fa047e79c67eb58f2d58220447729119d20c535c8f52d6f26 1715
-order 1054
 module fn fn.wasm sha256:51927c7704aff8847c6ed49ae608ac890b70bd5b324814e0e938a7d24b5ba20b 1833 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "args--vs-lf"
@@ -26,4 +25,4 @@ inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/cljs-letfn-cell
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/java-served-node
 source src/vs/analyzer.vs
 span sha256:a7ad09d95782adcd62278e11282f055afa0cfd047d7f6ad6b240f060048bd04c 5492
-order 984
-module fn fn.wasm sha256:928f2e71e6d7630aa9af272f86860f42a2702f7403e1360917c8207c2b868085 7458 kind=1
+module fn fn.wasm sha256:466fa914f468251d441724083b896e36f65f8408eff0f851750158933368bdba 9649 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "if"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -20,26 +19,28 @@ leaf fn 12 "values-equal"
 leaf fn 13 "rt-var?"
 leaf fn 14 "vs.analyzer/vs-analyze"
 leaf fn 15 "vs.analyzer/java-invoke-node"
-leaf fn 16 "vs.analyzer-scope/host-coll-method?"
-leaf fn 17 "coll?"
-leaf fn 18 "form-count"
-leaf fn 19 "charAt"
-leaf fn 20 "nth"
+leaf fn 16 "count"
+leaf fn 17 "nth"
+leaf fn 18 "coll?"
+leaf fn 19 "form-count"
+leaf fn 20 "charAt"
 leaf fn 21 "vs.analyzer/__vs-internId"
 leaf fn 22 "vs.analyzer/vs-child-opts"
-leaf fn 23 "vs.analyzer-scope/form-vec-from-acc"
-leaf fn 24 "substring"
-leaf fn 25 "vs.core/char-subs"
-leaf fn 26 "indexOf"
-leaf fn 27 "lastIndexOf"
-leaf fn 28 "prog--string?--1"
-leaf fn 29 "vs.core/prog-h-jindex-of"
-leaf fn 30 "vs.core/prog-h-jlast-index-of"
-leaf fn 31 "js-length"
-leaf fn 32 "vs.analyzer/form-vec"
-leaf fn 33 "let"
-leaf fn 34 "java-o__"
-leaf fn 35 "vs.analyzer/make-vector"
+leaf fn 23 "scope-form-count"
+leaf fn 24 "vs.analyzer-scope/frame-create-form"
+leaf fn 25 "substring"
+leaf fn 26 "vs.core/char-subs"
+leaf fn 27 "indexOf"
+leaf fn 28 "lastIndexOf"
+leaf fn 29 "prog--string?--1"
+leaf fn 30 "vs.core/prog-h-jindex-of"
+leaf fn 31 "vs.core/prog-h-jlast-index-of"
+leaf fn 32 "js-length"
+leaf fn 33 "vs.analyzer/form-vec"
+leaf fn 34 "let"
+leaf fn 35 "java-o__"
+leaf fn 36 "vs.analyzer/make-vector"
+inline vs.analyzer-scope/host-coll-method?
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -49,4 +50,4 @@ inline vs.analyzer/form-vec
 inline vs.analyzer/vs-analyze-child
 inline vs.analyzer/vs-analyze-children
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

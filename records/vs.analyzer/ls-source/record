@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ls-source
+source src/vs/analyzer.vs
+span sha256:2128e737f7130b4e31d7dc925de55dce7c6df73efb624a4cffee198810b4b671 111
+module fn fn.wasm sha256:75b5cf9e9a172bce13337cdf752af3c24a3992414cb8023fdf6bed4749363393 501 kind=1
+leaf fn 0 "line-source"
+leaf fn 1 "vs.interop"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/accumulator-2"
+leaf fn 5 "vs.analyzer/make-list"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

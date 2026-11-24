@@ -126,5 +126,3 @@ vendor/eve/src/eve/array.cljc
 vendor/eve/src/eve/obj/impl.cljc
 vendor/eve/src/eve/obj.cljc
 vendor/eve/src/eve/atom.cljc
-src/java/lang/StrictMath.vs
-src/java/lang/Math.vs

@@ -2,19 +2,13 @@ vs-record 1
 name vs.core/prog-h-xv-fill
 source src/vs/core.vs
 span sha256:f7a914ce40ffb842432e10dff935dbccb43e57aa033d298e22c4581f32c3b1b3 305
-order 267
-module fn fn.wasm sha256:31fae78bed65ac00e02fbd52c9344575663c03b5d43a7d3dbb66e936464d48f1 1141 kind=1
+module fn fn.wasm sha256:63d296105aa4d89436b58c6ad29a86e347d03412fb35bbdc29e738fc1a7ffa42 757 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "false?"
-leaf fn 2 "vs.core/rt-acc-set"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/prog-h-fxpull"
-leaf fn 5 "vs.core/prog-h-lzxfpull"
-leaf fn 6 "vs.core/prog-h-xv-pullix"
-leaf fn 7 "vs.core/rt-accnew"
-leaf fn 8 "vs.core/rt-accpush"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/prog-h-xv-node"
-inline vs.core/prog-h-xv-pull
+leaf fn 2 "vs.core/prog-h-xv-pull"
+leaf fn 3 "vs.core/rt-accnew"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/prog-h-xv-node"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

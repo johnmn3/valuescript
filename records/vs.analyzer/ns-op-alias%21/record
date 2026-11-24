@@ -2,25 +2,29 @@ vs-record 1
 name vs.analyzer/ns-op-alias!
 source src/vs/analyzer.vs
 span sha256:1cf62becc622396b494f60a1cba6a9f0399cbdca6d4550170437ded5b5fa7f9a 384
-order 1187
-module fn fn.wasm sha256:d7237f60c9de4387567e64ae33cd1136865989f46ee1476c21f5dab7af14a9d4 1373 kind=1
+module fn fn.wasm sha256:c88847c2eb0d7040463186fb438d6b4ddb97be0db14fa828e0dfc9fae44d7b6f 1810 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "values-equal"
 leaf fn 2 "Alias "
 leaf fn 3 " already exists in namespace "
-leaf fn 4 "vs.analyzer-scope/nsc-name"
-leaf fn 5 ", aliasing "
-leaf fn 6 "str"
-leaf fn 7 "throw"
-leaf fn 8 "vs.analyzer/reader-symbol"
-leaf fn 9 "prog-h-throwable"
-leaf fn 10 "vs.core"
-leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "java.lang.IllegalStateException"
-leaf fn 15 "vs.analyzer/make-list"
-leaf fn 16 "vs.analyzer-scope/nsc-add-alias!"
+leaf fn 4 "vs.analyzer-scope/ns-context-abs"
+leaf fn 5 "nsc: not an NsContext (no NSCTX)"
+leaf fn 6 "ex-info"
+leaf fn 7 "throw-error"
+leaf fn 8 ", aliasing "
+leaf fn 9 "str"
+leaf fn 10 "throw"
+leaf fn 11 "vs.analyzer/reader-symbol"
+leaf fn 12 "prog-h-throwable"
+leaf fn 13 "vs.core"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/reader-accum-push"
+leaf fn 17 "java.lang.IllegalStateException"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "vs.analyzer-scope/-map-put"
+inline vs.analyzer-scope/nsc-add-alias!
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/ns-op-throw
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

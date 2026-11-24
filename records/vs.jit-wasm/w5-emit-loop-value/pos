@@ -1,6 +1,4 @@
 == fn
 vs-pos 1 relative
-321 2 -2 67 -2 88 vs.jit-wasm/ir-bind-slot
-325 2 1 40 1 72
-342 2 -2 67 -2 88 vs.jit-wasm/ir-bind-slot
-346 0 0 0 0 0
+b0+9 2 1 40 1 72
+b0+23 0 0 0 0 0

@@ -11,6 +11,7 @@ the end; the spike does not build past those.
 The runner is Chicory's `InterpreterMachine` (`runtime` + `wasm` 1.7.5) and nothing else.
 
 Chicory's compilers can't be used:
+
 - The runtime compiler generates JVM bytecode with ASM and defines it through a class loader at run time (the
   `compiler` module).
 - A TeaVM image has no JVM, no bytecode loader and no dynamic class definition. cohost.cljc's adapter states it for
@@ -24,6 +25,7 @@ Moving on.
 
 Every import is bound as a `com.dylibso.chicory.runtime.HostFunction(module, name, FunctionType, WasmFunctionHandle)`
 inside an `ImportValues` builder. The following are excluded:
+
 - The `annotations/*` modules (`@HostModule` + annotation processor).
 - Chicory's `wasi` module: it imports `java.nio.file.*` / `java.nio.channels.*` (SCOPE §1(b)).
 - Any reflection path.
@@ -36,19 +38,20 @@ therefore states its exact `FunctionType`, copied from `p.wasm`'s import section
 Instantiation forces all 21 `wasi_snapshot_preview1` imports to be bound with exact types
 (`Instance.java:919-921`). The run of §0.4 calls five of them, and those five get behavior:
 
-| import | behavior | parity with the contract run |
-|---|---|---|
-| `fd_write(fd, iovs, iovs_len, nwritten)` | fd 1 and 2: gather the iovecs from guest memory, append the bytes to that fd's buffer, store the count; other fds → errno 8 (`EBADF`) | wasmtime writes the bytes to the real fds |
-| `proc_exit(code)` | throw the runner's own `ProcExit(code)` (a plain `RuntimeException`, never a `WasmException`); it unwinds past every guest `try_table` (SCOPE §1(d)) | wasmtime ends the instance; guest code cannot catch it |
-| `environ_sizes_get(count, size)` | store 0, 0 | `wasmtime run` with no `--env` passes no variables |
-| `environ_get(env, buf)` | return 0, write nothing | same |
-| `random_get(buf, len)` | fill from `java.security.SecureRandom` (`TSecureRandom` is in the fork classlib) | random bytes |
+| import                                   | behavior                                                                                                                                             | parity with the contract run                           |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `fd_write(fd, iovs, iovs_len, nwritten)` | fd 1 and 2: gather the iovecs from guest memory, append the bytes to that fd's buffer, store the count; other fds → errno 8 (`EBADF`)                | wasmtime writes the bytes to the real fds              |
+| `proc_exit(code)`                        | throw the runner's own `ProcExit(code)` (a plain `RuntimeException`, never a `WasmException`); it unwinds past every guest `try_table` (SCOPE §1(d)) | wasmtime ends the instance; guest code cannot catch it |
+| `environ_sizes_get(count, size)`         | store 0, 0                                                                                                                                           | `wasmtime run` with no `--env` passes no variables     |
+| `environ_get(env, buf)`                  | return 0, write nothing                                                                                                                              | same                                                   |
+| `random_get(buf, len)`                   | fill from `java.security.SecureRandom` (`TSecureRandom` is in the fork classlib)                                                                     | random bytes                                           |
 
 The other 16 are bound with their exact types. Each throws
 `UnsupportedOperationException("wasi <name>: not provided by the spike runner")`. A program that needs one fails
 loudly and by name; none returns a plausible errno that would steer the guest down a different path.
 
 Two consequences:
+
 - There are **no preopens**. The contract's `--dir "$PWD::/"` grants a directory the §0.4 program never opens. A
   program that probes preopens (`fd_prestat_get`) stops, named. See fork F5.
 - Stdout is captured, not streamed. After `_start` returns or `ProcExit` unwinds, the runner prints fd 1's bytes, then
@@ -69,6 +72,7 @@ reimplementation of Chicory's memory, not Chicory.
 **What guest shared memory means here.** `p.wasm` declares `(memory 263 32768 shared)`. Chicory honors the flag by
 creating a wait-state map (`ByteBufferMemory.java:63-67`) and implementing atomics over the pages. A TeaVM body has
 exactly one thread (`plugin/spike/SyncOps.java:2-4`). So there is exactly one agent on the guest memory, and:
+
 - every atomic RMW is trivially atomic;
 - `atomic.fence` orders nothing that another agent could observe;
 - the bytes cannot be shared with any other wasm thread or process — a WasmGC array is not a `SharedArrayBuffer`.
@@ -86,6 +90,7 @@ one, though, is a change to the sister's JDK surface or to Chicory, so the spike
 
 The runner reads `add.wasm` and `p.wasm` as class-path resources (`Runner.class.getResourceAsStream`). Those resources
 are compiled into the image by the sister's own mechanism:
+
 - `gen/spike/GenResources.java` → `spike.Resources`, chunked at 8,192 chars per literal (`:34`);
 - answered at run time through `plugin/spike/ResourceHandler` / `ResourceUrls`.
 
@@ -96,6 +101,7 @@ This avoids a filesystem path whose existence inside a WasmGC body is unproven. 
 
 **The runner entry is Java.** `spike/chicory-selfhost/src/spike/chicory/Runner.java`, a `main(String[])` over
 Chicory's API. It is not Clojure:
+
 - The sister's `build.sh` wraps its TeaVM step in Clojure-only steps (AOT-compile a Clojure main, `:118-121`; record its
   `__init` loads on a stock JVM, step 4). A Clojure entry would pull the whole Clojure runtime into the image only to
   call a Java API. The sister's own Clojure images run to 27.4 MB (`driver/spike/Build.java`, comment on names: "12.3 MB
@@ -109,6 +115,7 @@ Java is the sister's input language. It is not JavaScript, and it is spike code,
 
 **The build script.** `spike/chicory-selfhost/build-runner.sh` (bash) runs the sister's steps verbatim, reading the
 sister from an atom.broker checkout at `8023e82ae`:
+
 - 1b: the fork jars, the same `relocateJar` task list (`build.sh:84-95`) and `fork-classpath.sh`;
 - 2: compile `stubs/` (including the `org/xml` legacy-mode pass) and `driver/` (`:102-114`);
 - 5: `GenNsTable` → `spike.NsTable`, `GenResources` → `spike.Resources`, compile `plugin/` (`:185-190`);
@@ -130,6 +137,7 @@ spike step.
 ## D7 — The self-hosting proof, defined exactly
 
 Artifacts:
+
 - **R** — the runner image: `classes.wasm` (WasmGC) built by D6, plus the sister glue (`wasm-gc-runtime.js`,
   `run-gc.js`).
 - **A** — `add.wasm`, assembled from `spike/chicory-selfhost/add.wat`:
@@ -138,12 +146,12 @@ Artifacts:
 
 Levels and their exact observable results:
 
-| step | who loads whom | invocation | counts as **ran** when |
-|---|---|---|---|
-| 1 | — | `build-runner.sh` | `spike.Build` prints `severe 0` and exits 0, and `classes.wasm` exists |
-| 2 | host → R → A | `node run-gc.js classes.wasm add` | stdout line `add 42` (R calls A's `add(40, 2)`), exit 0 |
-| 3 | host → R → P | `node run-gc.js classes.wasm vs p.wasm` | stdout exactly `add3 42\nkerr 7\n` then `exit 0`. That needs EH (`kerr` throws through `try_table`) and shared-memory atomics running in Chicory's interpreter, not stubbed. |
-| 4 (stretch) | host → R → R′ → A, where R′ is R's own `classes.wasm` bytes loaded as a guest | `node run-gc.js classes.wasm nest` | stdout `nest add 42`, produced by the outer R printing what the inner R′ wrote through its console import after R′ called A |
+| step        | who loads whom                                                                | invocation                              | counts as **ran** when                                                                                                                                                       |
+| ----------- | ----------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1           | —                                                                             | `build-runner.sh`                       | `spike.Build` prints `severe 0` and exits 0, and `classes.wasm` exists                                                                                                       |
+| 2           | host → R → A                                                                  | `node run-gc.js classes.wasm add`       | stdout line `add 42` (R calls A's `add(40, 2)`), exit 0                                                                                                                      |
+| 3           | host → R → P                                                                  | `node run-gc.js classes.wasm vs p.wasm` | stdout exactly `add3 42\nkerr 7\n` then `exit 0`. That needs EH (`kerr` throws through `try_table`) and shared-memory atomics running in Chicory's interpreter, not stubbed. |
+| 4 (stretch) | host → R → R′ → A, where R′ is R's own `classes.wasm` bytes loaded as a guest | `node run-gc.js classes.wasm nest`      | stdout `nest add 42`, produced by the outer R printing what the inner R′ wrote through its console import after R′ called A                                                  |
 
 For step 4, the outer R must bind every import of R′ (`env.memory` plus the `teavmJso` / `wasm:js-string` / `teavm*`
 surface, SCOPE R16) as Chicory host functions, in Java. Step 4 is attempted only if steps 1–3 are green.

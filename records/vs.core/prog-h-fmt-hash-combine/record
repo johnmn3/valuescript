@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-hash-combine
 source src/vs/core.vs
 span sha256:50bd039fd2165dfafb29eed92397a44df4847b1061085ec71c46b562ca0f4aa1 218
-order 2236
 module fn fn.wasm sha256:628fccde4b98d30667231a0482be95f47c980413668d6261fb37f91eb6a3f16b 642 kind=1
 leaf fn 0 "vs.core/prog--bit-shift-left--2"
 leaf fn 1 "vs.core/prog--bit-shift-right--2"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/prog--bit-or--2"
 leaf fn 3 "vs.core/prog--bit-xor--2"
 inline vs.core/prog-h-fmt-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

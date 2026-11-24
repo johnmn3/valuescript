@@ -1,34 +1,34 @@
 == fn
 vs-pos 1 relative
-348 2 5 12 5 22 vs.wasm.backend/cx-mb
-361 2 5 3 10 100
-363 2 6 11 6 31
-399 2 5 3 10 100
-401 2 7 40 7 65 vs.wasm.backend/d-host-operand
-418 2 7 26 7 66
-425 2 7 11 7 98 vs.wasm.backend/dcall-form
-427 2 7 67 7 83
-436 2 7 11 7 98 vs.wasm.backend/dcall-form
-438 2 7 84 7 97
-445 2 7 11 7 98 vs.wasm.backend/dcall-form
-480 2 5 3 10 100
-482 2 8 14 10 73
-497 2 8 45 8 106
-502 2 8 69 8 94 vs.wasm.backend/d-host-operand
-519 2 8 95 8 105 vs.wasm.backend/slab-end
-964 2 8 45 8 106
-971 2 9 12 9 93
-1055 2 9 21 9 90
-1060 2 9 46 9 77
-1074 2 9 21 9 90
-1089 2 9 12 9 93
-1093 2 10 12 10 72
-1182 2 10 35 10 53
-1191 2 10 23 10 71 vs.wasm.backend/call-fi
-1193 2 10 54 10 70
-1204 2 10 23 10 71 vs.wasm.backend/call-fi
-1226 2 10 12 10 72
-1227 2 8 14 10 73
-1234 2 10 74 10 98
-1337 2 8 5 10 99
-1344 0 0 0 0 0
+b0+11 2 5 12 5 22 vs.wasm.backend/cx-mb
+b0+21 2 5 3 10 100
+b0+23 2 6 11 6 31 vs.jit-wasm/call-arg
+b0+68 2 5 3 10 100
+b0+70 2 7 40 7 65 vs.wasm.backend/d-host-operand
+b0+84 2 7 26 7 66
+b0+88 2 7 11 7 98 vs.wasm.backend/dcall-form
+b0+90 2 7 67 7 83
+b0+96 2 7 11 7 98 vs.wasm.backend/dcall-form
+b0+98 2 7 84 7 97
+b0+102 2 7 11 7 98 vs.wasm.backend/dcall-form
+b0+128 2 5 3 10 100
+b0+130 2 8 14 10 73
+b0+136 2 8 45 8 106
+b0+138 2 8 69 8 94 vs.wasm.backend/d-host-operand
+b0+152 2 8 95 8 105 vs.wasm.backend/slab-end
+b0+570 2 8 45 8 106
+b0+574 2 9 12 9 93
+b0+658 2 9 21 9 90
+b0+660 2 9 46 9 77
+b0+668 2 9 21 9 90
+b0+680 2 9 12 9 93
+b0+684 2 10 12 10 72
+b0+773 2 10 35 10 53
+b0+779 2 10 23 10 71 vs.wasm.backend/call-fi
+b0+781 2 10 54 10 70
+b0+789 2 10 23 10 71 vs.wasm.backend/call-fi
+b0+805 2 10 12 10 72
+b0+806 2 8 14 10 73
+b0+810 2 10 74 10 98
+b0+907 2 -9 3 -1 111
+b0+911 0 0 0 0 0

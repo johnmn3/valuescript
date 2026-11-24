@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--partial--4
 source src/vs/core.vs
 span sha256:c1cf4c2b579980c78b34e2b0e60714906632dfe725cfa1a330129cac5245cbed 142
-order 366
 module fn fn.wasm sha256:4810d6c9dd80f225cf5e2daf3e5c03cd5ebb9ea181fd150f94c12b6f4f051c78 420 kind=1
 module clo-527c22ac0e462290 clo-527c22ac0e462290.wasm sha256:08fd293fbc94de663071b464e2ef3f5de3d9e21ff72b0e82f4af25a39886fa0c 427 kind=1 cid=clo-527c22ac0e462290 capc=4 argc=1
 leaf fn 0 "clo-527c22ac0e462290"
@@ -11,4 +10,4 @@ leaf clo-527c22ac0e462290 0 "vs.core/rt-accnew"
 leaf clo-527c22ac0e462290 1 "vs.core/rt-accpush"
 leaf clo-527c22ac0e462290 2 "vs.core/prog-h-hof-applyv"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

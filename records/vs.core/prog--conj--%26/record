@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--conj--&
 source src/vs/core.vs
 span sha256:9ed7af9ea3a1d29e129414ea2f9e630db556c2059ed6d4ea3e67fe14c16037a6 131
-order 835
 module fn fn.wasm sha256:711733ee4df95733bff59df746d83b5b54965896bc4a6c65f2deebc3fe8b8a26 595 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/prog--conj"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

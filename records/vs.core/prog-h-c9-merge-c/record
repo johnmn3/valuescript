@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-c9-merge-c
 source src/vs/core.vs
 span sha256:f15dc862ebb79892ef267ddea95ed4cb4808eb1e36bd89a49fe7b0f0eadee2cf 419
-order 1051
 module fn fn.wasm sha256:b4e774a8c21dd6b30a8c072d4c37e67fe87c8df3a2088f664f99b071e031bef3 560 kind=1
 module clo-da012fda7d74c0c7 clo-da012fda7d74c0c7.wasm sha256:d26995423cc80ecbc785d57f33548e459137b4d0def9a93e3ac9084d9a987522 864 kind=1 cid=clo-da012fda7d74c0c7 capc=1 argc=3
 leaf fn 0 "vs.core/rt-map?"
@@ -19,4 +18,4 @@ leaf clo-da012fda7d74c0c7 6 "vs.core/frame-create"
 leaf clo-da012fda7d74c0c7 7 "vs.core/rt-passoc"
 inline vs.core/prog--reduced--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

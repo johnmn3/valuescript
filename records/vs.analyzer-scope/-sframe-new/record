@@ -2,10 +2,9 @@ vs-record 1
 name vs.analyzer-scope/-sframe-new
 source src/vs/analyzer_scope.vs
 span sha256:bd77c2165c71f8a602962cd9866f06e48cb86933e92de5681da8ed18b30cb087 299
-order 80
 module fn fn.wasm sha256:4c46a898ebd3d8fbeaf0ccf6c721fdc62f483e1f45bf885116d856909127022c 1058 kind=1
 leaf fn 0 "vs.analyzer-scope/-SFRAME-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.analyzer-scope/frame-create"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

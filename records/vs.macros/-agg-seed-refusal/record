@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-seed-refusal
 source src/vs/macros.vs
 span sha256:13fe5588ac15673e687fafd5fcca3b0838b7374bbcf2d2af4070844cea3f265d 1260
-order 558
 module fn fn.wasm sha256:5e2b99599356ad682fa7c456f7f693324f1fe7b57bb80e55f026c00fc26f710f 2907 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "held-source"
@@ -23,4 +22,4 @@ leaf fn 15 "vs.macros/-agg-def-fold-p1?"
 inline vs.macros/-agg-defs-find
 inline vs.macros/-kw
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

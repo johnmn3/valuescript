@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/inst-scan
 source src/vs/reader.vs
 span sha256:e5bc8c38d12861cf5ca8e22b9f0852eaad4084bbfa7a9c85fdd116fc052ced85 259
-order 100
 module fn fn.wasm sha256:e4acda1326fbc5fbce5d1eeb62eb068121ab29fa9fbdbe9481890646b94f8610 1060 kind=1
 leaf fn 0 "vs.reader/inst-group"
 leaf fn 1 "nth"
@@ -10,4 +9,4 @@ leaf fn 2 "conj"
 leaf fn 3 "vs.reader/inst-scan"
 leaf fn 4 "vs.reader/inst-zone"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

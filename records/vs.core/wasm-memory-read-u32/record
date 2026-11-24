@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/wasm-memory-read-u32
 source src/vs/core.vs
 span sha256:de2a2729a2e012a165a52914e7a90ab48dd8982fa6d38382765f580f6aef0e42 247
-order 1276
 module fn fn.wasm sha256:26604a394c98f372f48262c0f8cf5a25bbf1d569e4f6eba7c19f336b3643b17e 779 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/i32"
 leaf fn 2 "vs.core/num-neg?"
 leaf fn 3 "vs.core/num-add"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

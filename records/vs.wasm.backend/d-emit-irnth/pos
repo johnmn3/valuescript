@@ -1,12 +1,14 @@
 == fn
 vs-pos 1 relative
-341 2 5 32 5 52
-377 2 5 13 5 57 vs.wasm.backend/d-host-operand
-396 2 5 3 6 125
-398 2 6 81 6 101
-434 2 6 66 6 106 vs.wasm.backend/d-emit-idx
-857 2 6 43 6 109 vs.wasm.backend/elem-addr-form
-907 2 -1 14 -1 79 vs.wasm.backend/ld32
-1045 2 6 14 6 113 vs.wasm.backend/slab-guard-form
-1534 2 -1 5 -1 90
-1553 0 0 0 0 0
+b0+11 2 -24 23 -22 38 vs.jit-wasm/call-arg
+b0+56 2 5 13 5 57 vs.wasm.backend/d-host-operand
+b0+72 2 5 3 6 125
+b0+74 2 6 81 6 101 vs.jit-wasm/call-arg
+b0+119 2 -103 11 -103 50 vs.wasm.backend/d-emit-idx
+b0+454 2 -19 37 -19 57
+b0+469 2 -103 11 -103 50 vs.wasm.backend/d-emit-idx
+b0+500 2 6 43 6 109 vs.wasm.backend/elem-addr-form
+b0+532 2 -97 11 -97 50 vs.wasm.backend/ld32
+b0+652 2 6 14 6 113 vs.wasm.backend/slab-guard-form
+b0+1096 2 6 5 6 124
+b0+1106 0 0 0 0 0

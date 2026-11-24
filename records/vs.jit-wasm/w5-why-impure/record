@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-why-impure
 source src/vs/jit_wasm.vs
 span sha256:2ac583aaee77c6bc259eaaa2510e03953b19e975ede5620a9bdecc0162f296a7 1641
-order 701
 module fn fn.wasm sha256:97c35542f39a2971d0a5713eba8ea000306b24aa69273187fe9ce26a71efb16f 6590 kind=1
 module clo-9312569f7ccc32dc clo-9312569f7ccc32dc.wasm sha256:a09a2fbd7b191212a3bf8b67cd644be6ef711e5d9ab57ce1d5204c7a2d9e70ff 463 kind=1 cid=clo-9312569f7ccc32dc capc=1 argc=1
 module clo-160455f38b6880ba clo-160455f38b6880ba.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-160455f38b6880ba capc=1 argc=1
@@ -63,4 +62,4 @@ inline vs.jit-wasm/w5-rung-op
 inline vs.jit-wasm/w5-sc-rung-call?
 inline vs.jit-wasm/w5-why-impure-n
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

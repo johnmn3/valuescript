@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-fmt-str-hash32
 source src/vs/core.vs
 span sha256:9295bd757efb99c17354c373b3daaea03a7f4b61e18c78b29b1d5e882fcf02b8 524
-order 2235
 module fn fn.wasm sha256:23c7515784d23b89066d47a27207b9f0227d94a092d9079ecd97a0b9b9273ab1 1287 kind=1
 leaf fn 0 "vs.core/rt-text-count"
 leaf fn 1 "vs.core/rt-nil"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.core/rt-floor-div"
 leaf fn 5 "vs.core/prog--bit-or--2"
 inline vs.core/prog-h-fmt-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

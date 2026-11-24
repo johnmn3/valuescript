@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/f6-row-subs4?
 source src/vs/analyzer.vs
 span sha256:4bf94d1c19f8d20f99872be95df7289b5371f3e6d4ed006e87f32d726923c38f 305
-order 458
 module fn fn.wasm sha256:b6701f807f539029ee84b66f8fc922a4ef4c44cc3f4055d9635f4908f9d74869 1943 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.analyzer/rd-form=?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-row-call?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

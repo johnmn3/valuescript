@@ -31793,12 +31793,16 @@
      ;; compiled program, per line): (println s) 3,904 B; (println-cap [s]) 1,280 B, of which the one-item vector [s]
      ;; 1,152 B. A StringWriter, a rope, a keyword or a symbol (the 0x01-marked string: $vsprintx prints its ns/name)
      ;; takes $vsprintx over [s] as before — the same bytes in every case.
-     ;; A SHORT WRITE is finished from where it stopped (MEASURED 2026-11-23, probe pair over d5862b0a49: wasmtime 45's
-     ;; fd_write wrote only the first non-empty iovec and answered its count, so every line lost its newline and a
-     ;; program's lines ran together — CP17 six lines, the pair one line of 42,000 B): whole iovecs written are stepped
-     ;; over, a partly written one advanced in place, until none is left, an errno, or a write of nothing.
+     ;; WASI's fd_write may write fewer bytes than its iovecs hold and says how many in nwritten. MEASURED (wasmtime 45.0.1,
+     ;; stream 8's probe pair, 2026-11-23): it writes ONE iovec a call (two iovecs "a" "\n" -> nwritten 1, pipe or file),
+     ;; so a single fd_write here printed `(println "a")` with no newline — the self-test's `eval def / nil` ([a|nil] read
+     ;; `anil`) and `test summary drift` rows, green on CP18. The loop below writes until both iovecs are out: a short count
+     ;; inside the leaf advances iov 0; past it, iov 0 empties and the next call writes the newline. A call that writes
+     ;; nothing (a closed fd, an error) ends the loop, as the one call did before. The same defect MEASURED on streams
+     ;; 2/3/7's probe pair over d5862b0a49 (2026-11-23): six printlns came out as one line of 42,000 B where CP17 printed
+     ;; six — its fix (c763f64935, an iovec-stepping loop) composed into this one at the merge of the native lane.
      (wasm/defn f_wline {:export "prog:vs.core/rt-write-line"} [s]
-       (wasm/let [w 0 fd 0 io 0 cur 0 cnt 0 c 0]
+       (wasm/let [w 0 fd 0 io 0 n 0 k 0]
          (wasm/when (wasm/<=u s 65535) (wasm/return (vsprintx (vjl (vec_create) s) 1)))
          (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
            (wasm/return (vsprintx (vjl (vec_create) s) 1)))
@@ -31815,25 +31819,19 @@
          (wasm/i32-store io 1 :offset 12)
          (wasm/i32-store io 0 :offset 16)                                    ;; nwritten
          (wasm/i32-store8 io 10 :offset 20)
-         (wasm/set! cur io)
-         (wasm/set! cnt 2)
-         (wasm/block wdone
-           (wasm/loop wl
-             (wasm/br-if wdone (wasi_snapshot_preview1/fd_write fd cur cnt (wasm/+ io 16)))
-             (wasm/set! c (wasm/i32-load io :offset 16))
-             (wasm/br-if wdone (wasm/zero? c))
-             (wasm/block adv
-               (wasm/loop sk
-                 (wasm/br-if adv (wasm/zero? cnt))
-                 (wasm/br-if adv (wasm/<u c (wasm/i32-load cur :offset 4)))
-                 (wasm/set! c (wasm/- c (wasm/i32-load cur :offset 4)))
-                 (wasm/set! cur (wasm/+ cur 8))
-                 (wasm/set! cnt (wasm/- cnt 1))
-                 (wasm/br sk)))
-             (wasm/br-if wdone (wasm/zero? cnt))
-             (wasm/i32-store cur (wasm/+ (wasm/i32-load cur) c))
-             (wasm/i32-store cur (wasm/- (wasm/i32-load cur :offset 4) c) :offset 4)
-             (wasm/br wl)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/drop (wasi_snapshot_preview1/fd_write fd io 2 (wasm/+ io 16)))
+             (wasm/set! n (wasm/i32-load io :offset 16))
+             (wasm/when (wasm/zero? n) (wasm/br d))
+             (wasm/set! k (wasm/i32-load io :offset 4))
+             (wasm/when (wasm/<u n k)
+               (wasm/i32-store io (wasm/+ (wasm/i32-load io) n))
+               (wasm/i32-store io (wasm/- k n) :offset 4)
+               (wasm/br l))
+             (wasm/i32-store io 0 :offset 4)
+             (wasm/when (wasm/>u (wasm/- n k) 0) (wasm/br d))
+             (wasm/br l)))
          (free_sized io 24)
          0))
      ;; ── NUMPRINT boundary rows: compare, sort, gensym, write ── end

@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/array-map-assoc-rest
 source src/vs/core.vs
 span sha256:dfb7e8347458e2ba9da1845de41bad27e5a1c2f8b35b669c3a5d74918d5961c0 180
-order 20
-module fn fn.wasm sha256:c103c3050802d31ace873d8a6a9a21888d3d35d66e90e740b4f7c45dddb1cc35 677 kind=1
+module fn fn.wasm sha256:cbfcf8e5e1f01c74a0c99dedb4f0aee364f02e49c993d26813b033bad3bad860 1043 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "aget"
 leaf fn 2 "vs.core/-c2-assoc3"
 leaf fn 3 "vs.core/array-map-assoc-rest"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

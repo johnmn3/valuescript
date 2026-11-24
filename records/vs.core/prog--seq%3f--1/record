@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--seq?--1
 source src/vs/core.vs
 span sha256:27beff3fb1897de703eb335dc93a4d6e401bef0b0f21708791d3ec2942cb92dc 105
-order 426
 module fn fn.wasm sha256:07ece90ef3f15969560287c86f8511d02fa29307562ead89b6d9f4d82fb70de0 869 kind=1
 leaf fn 0 "clojure.lang.ISeq"
 leaf fn 1 "vs.core/prog-h-implements?"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.core/rt-lazy?"
 leaf fn 5 "vs.core/line-range?"
 inline vs.core/prog-h-pred-seq?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

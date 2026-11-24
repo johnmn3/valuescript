@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/vs-equal
 source src/vs/core.vs
 span sha256:d17fb064468c7a7003bc16b992f2b5eb6acd14c2428e56196c4415c92635efeb 1734
-order 60
 module fn fn.wasm sha256:e7fe9350a9acc5bdde9cabeffba94208782b888d6734a72f785e4204a777e72d 4647 kind=1
 leaf fn 0 "vs.core/strict-equal?"
 leaf fn 1 "values-equal"

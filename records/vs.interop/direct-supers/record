@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/direct-supers
 source src/vs/interop.vs
 span sha256:e6fda2f8003cc8620ed118d31ad5c9148a596a913fa79ec7eb4d4341fc235cd5 390
-order 1000051
+order 1000000
 module fn fn.wasm sha256:d6473d2ce792e0d790a91ac3c3d1b42051974356dbaad90a369ee3f34a7aa4d4 1483 kind=1 arity=65
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"

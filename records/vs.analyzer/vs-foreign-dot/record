@@ -2,23 +2,21 @@ vs-record 1
 name vs.analyzer/vs-foreign-dot
 source src/vs/analyzer.vs
 span sha256:99466cded20e290d6eb2ffc7bf9f7857c53fc2864c21080f503c4525fe010305 554
-order 825
-module fn fn.wasm sha256:63ffcfa16c297ccad172da155cdfcb701ae66ad79327109a6c4c9363d24d15d9 2397 kind=1
+module fn fn.wasm sha256:97e2494129d6bb545afc860e8a7ee0fe68182e2927578c370228541ea09219a2 2429 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/sc-lookup"
-leaf fn 2 "vs.analyzer-scope/bind-scope"
-leaf fn 3 "local"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 6 "vs.analyzer/vs-foreign-mod"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/accumulator-1"
-leaf fn 9 "form-count"
-leaf fn 10 "vs.analyzer/reader-accum-new"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "vs.analyzer/accumulator-concat"
-leaf fn 13 "vs.analyzer/make-list"
+leaf fn 2 "local"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 5 "vs.analyzer/vs-foreign-mod"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/accumulator-1"
+leaf fn 8 "form-count"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/accumulator-concat"
+leaf fn 12 "vs.analyzer/make-list"
 inline vs.analyzer/scope-local
 inline vs.analyzer/vs-form-tail
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

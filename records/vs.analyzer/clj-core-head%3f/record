@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/clj-core-head?
 source src/vs/analyzer.vs
 span sha256:1bc38a79cef93f49bfb110e4585630e02ce9cb178ca9122d5bf688ffbd368dd6 400
-order 232
 module fn fn.wasm sha256:b977f18cc54a918499b7f7d28dff81e5ae0bfb4c9658fd1435487cbc6b779673 3591 kind=1
 leaf fn 0 "vs.analyzer/mx-core-ns?"
 leaf fn 1 "="
@@ -22,4 +21,4 @@ inline vs.analyzer/core-sync-name?
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/stmt-swap-form
 source src/vs/analyzer.vs
 span sha256:7beb2bd3d102e48e2c6c031ecde2524254c1074ac77212c9e2c8147fda1406ff 756
-order 34
 module fn fn.wasm sha256:f4f6716fdfee02aa62447d6820305f487ca75f463493f82fdc673ecd68515e84 1162 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -20,4 +19,4 @@ leaf fn 12 "vs.analyzer/accumulator-4"
 leaf fn 13 "js-nth"
 leaf fn 14 "vs.analyzer/reader-accum-push"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

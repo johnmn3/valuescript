@@ -2,9 +2,8 @@ vs-record 1
 name vs.reader/inst-field
 source src/vs/reader.vs
 span sha256:3ed3a20dee67468b0c087a52c4fb7f9b8a03edea25630dd7cfc728e585158fe9 65
-order 101
 module fn fn.wasm sha256:5870d112bcdccf3d3f7ed779df2d571f9a73cdbc9711c92f51839b4e65f114aa 434 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

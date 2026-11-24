@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-pp-to
 source src/vs/core.vs
 span sha256:debdc97ace255b64ef0d15dd9eeaedc88c4cdfbdc4747ba836a7b4ee50436caf 170
-order 1137
 module fn fn.wasm sha256:204092d22796ecc1a4d81c3de8bd1b0dfeae4b21b45aa3caa4e71be533458aa6 691 kind=1
 module clo-8c7e0a60c4c6a833 clo-8c7e0a60c4c6a833.wasm sha256:cf70c427fcad53c7cf4dec1df28754c60979de5945d36467485b24dde7e8c7ec 347 kind=1 cid=clo-8c7e0a60c4c6a833 capc=1 argc=0
 leaf fn 0 "vs.core/rt-nil?"
@@ -16,4 +15,4 @@ leaf fn 7 "vs.core/prog--with-bindings*--2"
 leaf fn 8 "vs.core/rt-nil"
 leaf clo-8c7e0a60c4c6a833 0 "vs.core/rt-write"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

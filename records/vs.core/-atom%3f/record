@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/-atom?
 source src/vs/core.vs
 span sha256:9857f7c01a309634e8ec0f2469aedc19eeebd49d0f25ccaf9f867d25013491d1 48
-order 203
 module fn fn.wasm sha256:8fe5798fd71c8625b936cb6211526392439c95927e27ba60a85094440da235c5 377 kind=1
 leaf fn 0 "js/kr.runtime_atom_p"
 leaf fn 1 "values-equal"

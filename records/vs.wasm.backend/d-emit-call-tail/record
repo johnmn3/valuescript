@@ -2,33 +2,36 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-tail
 source src/vs/wasm/backend.vs
 span sha256:380b9439cc5adcd51b17937b48817aed0f51946c093dcae947808878a49a8618 1134
-order 252
-module fn fn.wasm sha256:d530246bf86198e952e7b04a934909b278a4e6ea2c8b43eff6d4d8f906f69d86 2839 kind=1
+module fn fn.wasm sha256:99d78779de2672c79807d8dbf80ef3e5999541f6a1d59b1c16b829962d12b2e7 3031 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/call-indirect-idx"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit-wasm/arity-typeidx"
-leaf fn 5 "vs.wasm.backend/gap-mode"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.wasm.backend/gap-why-mode"
-leaf fn 9 "VS_UNI_FRAME"
-leaf fn 10 "System/getenv"
-leaf fn 11 "why"
-leaf fn 12 "reset!"
-leaf fn 13 "UNI-GAP"
-leaf fn 14 "w5-emit-call-tail#0: no functype framed for this arity (the current frame gaps)"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:dsl-gap"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "throw-error"
-leaf fn 20 "w5-emit-call-tail#0: call_indirect through a framed functype (a closure frame, never the UNI frame)"
-leaf fn 21 "vs.jit-wasm/uni-flag"
-leaf fn 22 "vs.wasm.backend/d-emit-uni-call"
-leaf fn 23 "w5-emit-call-tail#1: a host-call frame (never the UNI frame, which always sets uni-flag)"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/call-indirect-idx"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.jit-wasm/arity-typeidx"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.wasm.backend/gap-why-mode"
+leaf fn 12 "VS_UNI_FRAME"
+leaf fn 13 "System/getenv"
+leaf fn 14 "why"
+leaf fn 15 "reset!"
+leaf fn 16 "UNI-GAP"
+leaf fn 17 "w5-emit-call-tail#0: no functype framed for this arity (the current frame gaps)"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "w5-emit-call-tail#0: call_indirect through a framed functype (a closure frame, never the UNI frame)"
+leaf fn 24 "vs.jit-wasm/uni-flag"
+leaf fn 25 "vs.wasm.backend/d-emit-uni-call"
+leaf fn 26 "w5-emit-call-tail#1: a host-call frame (never the UNI frame, which always sets uni-flag)"
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

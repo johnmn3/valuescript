@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-spreadkind
 source src/vs/core.vs
 span sha256:bacd2297e8133ee8ebd971c68987c30b3a889754dd29a73d06af3d2c0c0eb947 545
-order 935
 module fn fn.wasm sha256:b890d4671caf62f5c4e424c4e1a3f6707ea2929de783cfbba10f61b44bbee6d9 2768 kind=1
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-raw?"
@@ -30,4 +29,4 @@ leaf fn 22 "vs.core/num-not-equals"
 leaf fn 23 "vs.core/prog-h-hof-spreadkind2"
 inline vs.core/prog-h-hof-numcmp?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

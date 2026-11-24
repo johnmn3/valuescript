@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-dup-key
 source src/vs/core.vs
 span sha256:01df0d2ad13138bcafa9cc48340da0373af5a124d432e46a4a181e10ca24ca7f 135
-order 1683
 module fn fn.wasm sha256:dc4262daba32a599724efdf1e10a8cbe332cbf7ac9d491a45da4689869be15fb 557 kind=1
 leaf fn 0 "Duplicate key: "
 leaf fn 1 "vs.core/prog-h-str1"
@@ -15,4 +14,4 @@ leaf fn 7 "\x02:message"
 leaf fn 8 "throw-error"
 inline vs.core/prog-h-throwable
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

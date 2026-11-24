@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/char-trim
 source src/vs/core.vs
 span sha256:ed1a885a7fd2828f7bf44d02ab2151f10c18c3a9947dfdf0c02f4c70ae03f850 158
-order 1271
 module fn fn.wasm sha256:1722b697790aa7cf2335e96794be02f594a4bf893714592e14ef881422e11667 493 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/prog-h-cs-ws"
 leaf fn 3 "vs.core/rt-ssub"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

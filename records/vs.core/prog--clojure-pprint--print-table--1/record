@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--clojure-pprint--print-table--1
 source src/vs/core.vs
 span sha256:ae55e764de2432fc1a2a4afa2dae2fae6a8f4066503183fb101934d60226eb7b 129
-order 1154
 module fn fn.wasm sha256:2ba31236900c9fb082e10ef3ce96eba96d40f0f576022c0e9e84c3f215eea185 443 kind=1
 leaf fn 0 "vs.core/prog--first"
 leaf fn 1 "vs.core/prog-h-kv"
 leaf fn 2 "vs.core/prog--clojure-pprint--print-table--2"
 inline vs.core/prog--keys--1
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

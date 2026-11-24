@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--promise--0
 source src/vs/core.vs
 span sha256:50e8ec2070804b42936c52b3d7d8488176ef746fce944aa3964d44431bb26fab 746
-order 623
 module fn fn.wasm sha256:0cf5118e0374c2f5073ec883a565ae581a7ae7635a6458d08ca87fbe6415bacb 624 kind=1
 module clo-1adb2f2dd53a0562 clo-1adb2f2dd53a0562.wasm sha256:e1d7f8a40428471d8ab4b3695faa6f26a8c35491704a9463062f7433109bf791 425 kind=1 cid=clo-1adb2f2dd53a0562 capc=1 argc=2
 leaf fn 0 "vs.core/rt-nil"
@@ -20,4 +19,4 @@ leaf clo-1adb2f2dd53a0562 1 "vs.core/rt-seqat"
 leaf clo-1adb2f2dd53a0562 2 "vs.core/prog-h-promise-deliver"
 inline vs.core/prog-h-promise-atom
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

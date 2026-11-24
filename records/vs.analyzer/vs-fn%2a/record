@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-fn*
 source src/vs/analyzer.vs
 span sha256:337a94207331191a1fa302704ef5024f3bdad19929515282e8b6d1f822c45677 205
-order 138
 module fn fn.wasm sha256:381683a736d1e3f1bf80c246e0fe2c7b44fc0ee4e5a76a05d71cc3826ea4957d 625 kind=1
 leaf fn 0 "vs.analyzer/fn*-bad-params?"
 leaf fn 1 "java.lang.IllegalArgumentException"
@@ -11,4 +10,4 @@ leaf fn 3 "vs.analyzer/ns-op-throw"
 leaf fn 4 "vs.analyzer/vs-analyze"
 leaf fn 5 "vs.analyzer/vs-fn"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

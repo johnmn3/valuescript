@@ -2,8 +2,17 @@ vs-record 1
 name vs.analyzer/scope-bind-self
 source src/vs/analyzer.vs
 span sha256:d53d3be21154b80fd2bf2ecf68e79f354410e50647edfdc4f455d286166c18d5 98
-order 727
-module fn fn.wasm sha256:9e57e29a58174fb53aac3f3f249d736573afb889ecf5b00a104c0eedac42018a 385 kind=1
-leaf fn 0 "vs.analyzer-scope/sc-bind-self!"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+module fn fn.wasm sha256:49bdef5c6e5cab65c81089cbd66ad4497f7df5f365e5d629b967622e90396991 1405 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.analyzer-scope/-SBIND-TK"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.analyzer-scope/frame-create"
+leaf fn 7 "fnself"
+leaf fn 8 "vs.analyzer-scope/-map-put"
+leaf fn 9 "vs.core/rt-drop-own"
+inline vs.analyzer-scope/sc-bind-self!
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

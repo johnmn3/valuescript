@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-sym-text
 source src/vs/core.vs
 span sha256:94aedc7fa2e2cbf4752d331e46df60a5e7c0af4d0b6e90c54416ba03ac19e783 140
-order 1751
 module fn fn.wasm sha256:25e2bbc39475b91cb6980a98e2a1c110506001c702b85802631dc149d323a494 553 kind=1
 leaf fn 0 "vs.core/prog--namespace--1"
 leaf fn 1 "vs.core/rt-nil?"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/prog--name--1"
 leaf fn 3 "/"
 leaf fn 4 "vs.core/rt-scat"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

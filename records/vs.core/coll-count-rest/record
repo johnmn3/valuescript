@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/coll-count-rest
 source src/vs/core.vs
 span sha256:4a62a2f898d52ce80554e78122707671c0cd6eb048152da1f0974d819a23e0f5 1089
-order 302
-module fn fn.wasm sha256:c96d1e605a8b58220f22970c5da17ef0dd60576db1715e519be1eea591787d6c 3201 kind=1
+module fn fn.wasm sha256:ec6a711297807a176350c7f2b6b0d38ec75a5de629a1fb4e4523266d33d7bd16 3384 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vs-count"
 leaf fn 2 "java.lang.UnsupportedOperationException"
@@ -32,4 +31,4 @@ leaf fn 24 "count: can't apply to "
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

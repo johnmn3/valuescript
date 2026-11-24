@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-typed-host?
 source src/vs/interop.vs
 span sha256:58f5840b3c42d46192d4e5906be0d049466f14d8c2d6ba58718bd16e2fc95d81 177
-order 1000043
+order 1000000
 module fn fn.wasm sha256:545ba782b9d9ec0aee9debe3e8f0ab571ccaad07b816b8e6595796a47064d061 375 kind=1 arity=65
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"

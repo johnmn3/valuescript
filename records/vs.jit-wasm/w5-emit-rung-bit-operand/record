@@ -2,11 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-bit-operand
 source src/vs/jit_wasm.vs
 span sha256:bf5293fb610d2e0c8551543b8a17e550a2e32bca7d89b1e8eb6d46dc5e23febb 139
-order 496
 module fn fn.wasm sha256:53043132514240d8926c5888bb70761784c2378a958d6f792b14b324cebfe1e7 562 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w5-emit-rung"
 leaf fn 3 "vs.jit-wasm/w5-emit-rung-bit-door"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

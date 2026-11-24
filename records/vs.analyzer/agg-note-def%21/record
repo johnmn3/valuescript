@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/agg-note-def!
 source src/vs/analyzer.vs
 span sha256:15b5487554659217a558937ac6fc2f2e93c4e87444316eeaa03c7013d4d52327 5336
-order 334
-module fn fn.wasm sha256:d0b09845e3233b5331f13fa96c5edd7228188440eb23c5073cdcd41b21a4834a 6823 kind=1
+module fn fn.wasm sha256:18f1478814d2fc2662eb7699229b83e923221399b1064b7f422b2322c76691ea 7023 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "defn"
@@ -11,32 +10,36 @@ leaf fn 3 "values-equal"
 leaf fn 4 "defn-"
 leaf fn 5 "def"
 leaf fn 6 "defmacro"
-leaf fn 7 "vs.analyzer-scope/nsc-name"
-leaf fn 8 "/"
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer/agg-defs"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "identity"
-leaf fn 14 "vs.analyzer/reader-accum-new"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "vs.analyzer/agg-flags"
-leaf fn 17 "vs.analyzer/f1-verdicts"
-leaf fn 18 "vs.analyzer/agg-census-text"
-leaf fn 19 "vs.analyzer/accumulator-5"
-leaf fn 20 "vs.analyzer/make-vector"
-leaf fn 21 "reset!"
-leaf fn 22 "vs.analyzer/agg-def-epochs"
-leaf fn 23 "vs.analyzer/agg-mark-epoch"
-leaf fn 24 "vs.analyzer/accumulator-2"
-leaf fn 25 "vs.analyzer/auto-walk-busy"
-leaf fn 26 "vs.analyzer/f1-walk-q"
-leaf fn 27 "vs.analyzer/agg-defn-expansion?"
-leaf fn 28 "\x02:twice-defined"
-leaf fn 29 "unknown"
-leaf fn 30 "vs.analyzer/accumulator-4"
+leaf fn 7 "vs.analyzer-scope/ns-context-abs"
+leaf fn 8 "nsc: not an NsContext (no NSCTX)"
+leaf fn 9 "ex-info"
+leaf fn 10 "throw-error"
+leaf fn 11 "/"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/agg-defs"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "identity"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "vs.analyzer/agg-flags"
+leaf fn 20 "vs.analyzer/f1-verdicts"
+leaf fn 21 "vs.analyzer/agg-census-text"
+leaf fn 22 "vs.analyzer/accumulator-5"
+leaf fn 23 "vs.analyzer/make-vector"
+leaf fn 24 "reset!"
+leaf fn 25 "vs.analyzer/agg-def-epochs"
+leaf fn 26 "vs.analyzer/agg-mark-epoch"
+leaf fn 27 "vs.analyzer/accumulator-2"
+leaf fn 28 "vs.analyzer/auto-walk-busy"
+leaf fn 29 "vs.analyzer/f1-walk-q"
+leaf fn 30 "vs.analyzer/agg-defn-expansion?"
+leaf fn 31 "\x02:twice-defined"
+leaf fn 32 "unknown"
+leaf fn 33 "vs.analyzer/accumulator-4"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/agg-vec-append
 inline vs.analyzer/agg-verdict-of
 inline vs.analyzer/f1-acc-from
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

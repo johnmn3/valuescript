@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--uuid--1
 source src/vs/core.vs
 span sha256:2556af36d21e685ab3273778a6e328613cbd3109df893b30615353c22e06cfdd 133
-order 2187
 module fn fn.wasm sha256:1500fb27202942a567d76939e896c4507ecfc88d32037b6ed7aadac5e2d00d37 1188 kind=1
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"
@@ -25,4 +24,4 @@ inline vs.core/prog-h-assert-fail
 inline vs.core/prog-h-fmt-lower
 inline vs.core/prog-h-uuid-of
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

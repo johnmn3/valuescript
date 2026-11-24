@@ -2,11 +2,10 @@ vs-record 1
 name vs.analyzer/cljs-dots
 source src/vs/analyzer.vs
 span sha256:d206ad2f83d45aefb7b2a94d901f586bdb47342ce7cba18c9e5188dcf3569bf8 262
-order 1014
 module fn fn.wasm sha256:7678434f48c0714d07c1beb6b18afe41635fafdb1c0f601de252f97115600f2e 1003 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "subs"
 leaf fn 2 "conj"
 leaf fn 3 "."
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

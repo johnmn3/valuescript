@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-numtype/arg-int32?
 source src/vs/jit/wasm_numtype.vs
 span sha256:41033eead2acbe2d481d0038fe86cfae5e80845841f7e303bf7b1b4da81ed25e 61
-order 33
 module fn fn.wasm sha256:bd7a0f32a2e8733884b3e52810a78167b2980a486b5c803656dff4df80294ce4 1170 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
@@ -21,4 +20,4 @@ leaf fn 13 "\x02:unknown"
 leaf fn 14 "\x02:int32"
 inline vs.jit.wasm-numtype/infer-type
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/inst-zone
 source src/vs/reader.vs
 span sha256:6250bb38f476319caa2b9355f3c76f320cc5d109f0dbb791408544dbc161c3b1 488
-order 99
 module fn fn.wasm sha256:920ca858bfe1c93435c391ddf65147d41838e31715060fbeda7c991865adad86 2733 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "subs"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.reader/instant-digits?"
 leaf fn 6 ":"
 leaf fn 7 "vs.reader/vs-parse-radix"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

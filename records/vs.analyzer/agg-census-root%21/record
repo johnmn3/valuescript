@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/agg-census-root!
 source src/vs/analyzer.vs
 span sha256:8d373fe0057d20e27eeec8fa2522dac04bf58a47b610b6b4a8a8605853523eae 571
-order 338
 module fn fn.wasm sha256:805653a89dcc43276a528e053d4010aa4b8311cc96dfaef3604a0c09eb379b62 1694 kind=1
 leaf fn 0 "vs.analyzer/agg-root-count"
 leaf fn 1 "lookup-value"
@@ -18,4 +17,4 @@ leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 "reset!"
 inline vs.analyzer/agg-vec-append
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

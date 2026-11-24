@@ -2,10 +2,9 @@ vs-record 1
 name vs.analyzer/deftype-kind
 source src/vs/analyzer.vs
 span sha256:e623327bd4c1b2acd0b2300e256758b8a577a2df000b4b1f7d61c11fc74384d5 113
-order 165
 module fn fn.wasm sha256:ea186eff1302b921caac906d0de4ad74d3726e1b503525f51bc0c19ab200f271 487 kind=1
 leaf fn 0 "--vs-record/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

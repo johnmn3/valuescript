@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-partitionv-all
 source src/vs/core.vs
 span sha256:4270c8bb34235baf8023e04146b4c2c9bf49c7f351c87bec916e889558abf9c7 234
-order 1092
 module fn fn.wasm sha256:9f8ed3c047441914ca16f9ec7fd4da1150b1548d5560f49f994f4edaea88c554 417 kind=1
 module clo-2514a373be49cbe6 clo-2514a373be49cbe6.wasm sha256:d9580baf8983c94a2adff38c9dee3002c1bed8f990eb3ebfbee36d906d45f237 888 kind=1 cid=clo-2514a373be49cbe6 capc=3 argc=0
 leaf fn 0 "clo-2514a373be49cbe6"
@@ -18,4 +17,4 @@ leaf clo-2514a373be49cbe6 7 "vs.core/frame-create"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-vtake
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

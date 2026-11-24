@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/vs-new
 source src/vs/analyzer.vs
 span sha256:9f9f563cc4c18bda805d3d5f67eb906c54cbf3c97556bfeb7a791cb414f40c75 655
-order 156
 module fn fn.wasm sha256:5f61b7cd2c99f8e93aa80e85d7d82b3e823f1a195f0adedb68ecae11d82856c3 1566 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/leg-class"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.analyzer/vs-analyze"
 leaf fn 6 "vs.analyzer/java-call-node"
 leaf fn 7 "vs.analyzer/host-new"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

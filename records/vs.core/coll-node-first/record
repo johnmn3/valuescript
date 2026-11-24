@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/coll-node-first
 source src/vs/core.vs
 span sha256:6de0a7794c48792e4b8ad9312312e201f0274474b0ef1211ab581925f60db5e3 134
-order 2
 module fn fn.wasm sha256:229eba210a266e07af7c7eba00aea4525d30ac79fe5df7954a40db8c6b6191cd 1397 kind=1
 leaf fn 0 "_isChunked"
 leaf fn 1 "aget"
@@ -14,4 +13,4 @@ leaf fn 6 "\x02:_first"
 inline vs.core/coll-chunked?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzpmap-fill
 source src/vs/core.vs
 span sha256:e57bf6c6db2b194b05713c7cc5b2d29c6d70cc9f5c532746a2be7fabddde0a4e 375
-order 164
 module fn fn.wasm sha256:71aa3c1d58b09d722c34ae8b6d086ade809a92b591d9264819cda30b2749e1f9 1018 kind=1
 module clo-3ac6f2be29bcbad3 clo-3ac6f2be29bcbad3.wasm sha256:e045cfe4ff521e6621511c4c3355037f2d88b61248ec5dcb9fd705363304dae2 640 kind=1 cid=clo-3ac6f2be29bcbad3 capc=2 argc=0
 leaf fn 0 "vs.core/prog--seq"
@@ -25,4 +24,4 @@ leaf clo-3ac6f2be29bcbad3 3 "vs.core/rt-call1"
 leaf clo-3ac6f2be29bcbad3 4 "vs.core/rt-vconj-lin"
 inline vs.core/prog-h-pmap-run
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

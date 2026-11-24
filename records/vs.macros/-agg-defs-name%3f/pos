@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-345 2 2 35 2 51
-356 2 2 14 2 52 vs.macros/-agg-defs-find
-584 2 -5 15 -5 62 or
-786 2 2 14 2 52 vs.macros/-agg-defs-find
-961 2 2 8 2 53
-1016 2 2 3 2 54
-1097 0 0 0 0 0
+b0+15 2 2 35 2 51
+b0+23 2 2 14 2 52 vs.macros/-agg-defs-find
+b0+234 2 -5 15 -5 62 or
+b0+238 2 2 14 2 52 vs.macros/-agg-defs-find
+b0+613 2 2 8 2 53
+b0+668 2 2 3 2 54
+b0+749 0 0 0 0 0

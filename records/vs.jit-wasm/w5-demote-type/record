@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-demote-type
 source src/vs/jit_wasm.vs
 span sha256:926c4ab0558b80a7b123020606be968ee843ab1f644b1c33c7ec6bf6d2e7407f 272
-order 251
 module fn fn.wasm sha256:3ec7a2c5e1f519a680a323b5a64a3f9a98aa4c73edcf361f27f47b931dade726 1340 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/w5-demote?
 inline vs.jit-wasm/w5-rung-undemote?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

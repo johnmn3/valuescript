@@ -2070,7 +2070,13 @@ compose_argv() {
     local rstart=""
     if [ -f "$file" ] && repl_mode "$file"; then
       local udefs nsf
-      udefs="$(program_defs "${libs[@]}" "$file")"
+      # clojure.test's runtime too, when the prelude composes it (the file names clojure.test): `is` expands to bare
+      # report-pass! / report-fail! (macros.vs m08-report), which the REPL reads as user/<name> (vs.repl.eval
+      # resolve-key) — the prelude has no ns form, so its defs are user's. MEASURED before (stream 8, 2026-11-23, probe
+      # pair P9): jolt compile_forms' load-string of a deftest tripped `Unable to resolve symbol: report-fail!` at form
+      # 1321; user/report-pass! was in neither program-vars nor the var registry
+      local ctpre=(); grep -q 'clojure\.test' "$file" && ctpre=("$VSROOT/src/vs/kernel/wasm/vs1_clojure_test.vs")
+      udefs="$(program_defs "${ctpre[@]}" "${libs[@]}" "$file")"
       # vs.fetch, which embed.vs requires (js/fetch at the REPL, C25), only over a link that keeps a bare core name the
       # core's (link_core_first); over an older link it and the libraries only it requires are not composed, and the
       # REPL names the miss: `Unable to resolve symbol: vs.fetch/fetch in this context` (vs.repl.eval c-js-var) — a
@@ -2158,10 +2164,11 @@ compose_argv() {
 # `wasmtime run` — the host that serves the dynamic-link ABI's loader (vs/docs/dynamic-link-abi.md), so a compile can
 # load a definition into the running builder (a defmacro before the forms after it). The image is the .wasm itself,
 # precompiled once into <cache>/vs-embed/<sha16>.cwasm (the embedder's own cache: the CLI's precompiled image is
-# wasmtime-CLI-serialized). Built by vs/term/hosts/c/build when absent. Unset (the default): `wasmtime run`, unchanged.
+# wasmtime-CLI-serialized). Built by vs/term/hosts/c/build when absent or older than its source (--if-stale). Unset (the
+# default): `wasmtime run`, unchanged.
 cli_embed() {
   local e="$VSROOT/term/hosts/c/vs-embed"
-  [ -x "$e" ] || bash "$VSROOT/term/hosts/c/build" >&2 || die "VS_CLI_HOST=embed: vs-embed did not build" 4
+  bash "$VSROOT/term/hosts/c/build" --if-stale >&2 || die "VS_CLI_HOST=embed: vs-embed did not build" 4
   printf '%s\n' "$e"
 }
 cli_embed_cwasm() {
@@ -3133,7 +3140,16 @@ compile_session() {
   { [ -z "$ib" ] || printf 'inst 6 %d\n%s' "${#ib}" "$ib"
     [ -z "$pl" ] || printf 'load 5 %d\n%s' "${#pl}" "$pl"
     printf 'load 1 %d\n%s' "$n" "$stem.vs"; printf 'emit 2 0\n'; printf 'dump 3 0\n'; printf 'quit 4 0\n'; } \
-    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err"; rc=$?
+    | "$e" --exec-load abi --cwasm "$cw" --dir "$ses::/" "$img" session lazy macros "$stem.vs" > "$rows" 2> "$lk/err" &
+  # THE FIRST E ROW ENDS THE SESSION: an E row of any stage already fails the compile (the rule below), so the session is
+  # stopped when one appears instead of being left to run on. MEASURED before (CP18, 2026-11-23): eve's `inst` answered
+  # `E 6 0 5 … vs.interop/register-class!`, the prelude's `load 5` then never answered, and every eve test walled at its
+  # bound (blob_enc: 1,800 s, no row after the sixth prelude form)
+  local epid=$! ewatch
+  { tail -n +1 -f --pid="$epid" "$rows" 2> /dev/null | grep -qm1 '^E ' && kill "$epid" 2> /dev/null; } &
+  ewatch=$!
+  wait "$epid"; rc=$?
+  kill "$ewatch" 2> /dev/null; wait "$ewatch" 2> /dev/null
   # The dump's record stream is p.rec (boot.vs $pair_dump, written by the session's `dump` request); the
   # d<unit>.rec files beside it are ses_pub's per-unit DELTAS, not the compile's product. The session's `quit`
   # after a complete dump traps `unreachable`, rc 134 with a bare `X 4 0 0 0` — the dump is whole, the trap is
@@ -4367,9 +4383,10 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   [ -f "$file" ] || die "no such program file: $file" 2
   case "$host" in embed|wasmtime|node) ;; *) die "mesh: --host is embed, wasmtime or node, not '$host'" 2 ;; esac
   # THE C EMBEDDER is the default host (2026-11-16): vs-embed mesh (term/hosts/c/mesh.c) over the prebuilt wasmtime C
-  # library — no interpreter in the run. Built on first use, as VS_CLI_HOST=embed builds it.
-  if [ "$host" = embed ] && [ ! -x "$VSROOT/term/hosts/c/vs-embed" ]; then
-    if ! bash "$VSROOT/term/hosts/c/build" >&2; then
+  # library — no interpreter in the run. Built on first use, and again when its source is newer (--if-stale), as
+  # VS_CLI_HOST=embed builds it.
+  if [ "$host" = embed ]; then
+    if ! bash "$VSROOT/term/hosts/c/build" --if-stale >&2; then
       [ "${VS_MESH_FALLBACK:-0}" = 1 ] && { echo "vs: no mesh host here (term/hosts/c/build failed): running on one thread" >&2
                                              FILE="$file"; PROG_ARGS=(${args[@]+"${args[@]}"}); return 0; }
       die "mesh: vs-embed did not build (term/hosts/c/build)" 4

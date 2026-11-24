@@ -1,0 +1,108 @@
+diff --git a/multi-bodied/route2-teavm/vendor/cohost/boot.cljc b/multi-bodied/route2-teavm/vendor/cohost/boot.cljc
+index 04cb8b770..8ee18ad32 100644
+--- a/multi-bodied/route2-teavm/vendor/cohost/boot.cljc
++++ b/multi-bodied/route2-teavm/vendor/cohost/boot.cljc
+@@ -1247,7 +1247,9 @@
+   [eve-collections]
+   (memory/set-fill! false)
+   (let [forced (some? eve-collections)
+-        want (if forced (boolean eve-collections) (= :clj (host/host-name)))]
++        ;; the sister seats sit in the Eve memory model as the JVM seat does (operator, 2026-11-23: "We want sisters
++        ;; to always be working with the eve memory model in which they sit"): the TeaVM seat wants the fill too
++        want (if forced (boolean eve-collections) (contains? #{:clj :teavm} (host/host-name)))]
+     (when want
+       (when-not (memory/hosting-registered?)
+         (host/try-all (fn [] (host/eval-form '(require (quote cohost.memory-eve))))))
+diff --git a/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java b/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
+index f40143db2..c4a4f75ce 100644
+--- a/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
++++ b/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
+@@ -174,7 +174,7 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
+ 
+     @Override
+     public Collection<MethodDescriptor> getAccessibleMethods(ReflectionContext context, String className) {
+-        if (!reflectable(className) && !openWorldInterface(context, className)) {
++        if (!reflectable(className) && !openWorldInterface(context, className) && !itype(context, className)) {
+             return List.of();
+         }
+         ClassReader cls = context.getClassSource().get(className);
+@@ -330,8 +330,37 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
+         return found[0];
+     }
+ 
++    // A deftype / defrecord class (it implements clojure.lang.IType): Clojure's compiler embeds a constant of the type
++    // by Reflector.invokeStaticMethod(cls, "getBasis") and Reflector.getInstanceField(value, field) for each basis
++    // field, then its constructor (Compiler.emitValue's IType arm). MEASURED (stream 6, 2026-11-23, the cohost seat's
++    // Eve fill on in-image): every core fn holding a {} constant (an eve.map.EveHashMap) failed "No matching method
++    // getBasis found taking 0 args" — 11 of the boot's 139 errors directly, destructure's and its dependents' after it.
++    // A deftype's methods are opened whole, under the same filters as a named package's: opening getBasis alone gave the
++    // class partial metadata, and the image's Reflector then listed every method of it with no caller behind the rest
++    // (MEASURED: Reflector/invokeNoArgInstanceMember of an eve.vec.EveVector "meta" or "count" trapped `dereferencing
++    // a null pointer` in Method.invoke; an EmptyList, with no metadata at all, answered). Its instance fields are
++    // opened too (the basis is those fields): a deftype's fields hold Clojure values, not the platform / JS-backed
++    // types the field-getter exclusion names.
++    private static boolean itype(ReflectionContext context, String className) {
++        ClassReader cls = context.getClassSource().get(className);
++        return cls != null && cls.getInterfaces().contains("clojure.lang.IType");
++    }
++
++    private static Collection<String> itypeFields(ReflectionContext context, String className) {
++        List<String> result = new ArrayList<>();
++        for (FieldReader field : context.getClassSource().get(className).getFields()) {
++            if (!field.hasModifier(org.teavm.model.ElementModifier.STATIC)) {
++                result.add(field.getName());
++            }
++        }
++        return result;
++    }
++
+     @Override
+     public Collection<String> getAccessibleFields(ReflectionContext context, String className) {
++        if (itype(context, className)) {
++            return itypeFields(context, className);
++        }
+         if (!reflectable(className)) {
+             return List.of();
+         }
+diff --git a/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java b/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java
+index c36fc367b..6048ba95d 100644
+--- a/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java
++++ b/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java
+@@ -557,6 +557,18 @@ public class ReflectionDependencyListener extends AbstractDependencyListener {
+                 .addLocation(location)
+                 .getVariable(0).getClassValueNode();
+         callReached = true;
++        // spike fix (stream 6, 2026-11-23): every reached Clojure deftype's Class value counts as reflected. Its instances
++        // meet the Reflector only in RUN-TIME code (late-compiled fns), so its Class never flowed into getDeclaredMethods
++        // here and the consumer below never ran for it (MEASURED: seeding the receiver inside that consumer alone left
++        // the image unchanged and Method.invoke on an eve.vec.EveVector still trapped on a null caller).
++        allClasses.addConsumer(reached -> {
++            if (reached.getValueType() instanceof ValueType.Object) {
++                var reachedCls = agent.getClassSource().get(((ValueType.Object) reached.getValueType()).getClassName());
++                if (reachedCls != null && reachedCls.getInterfaces().contains("clojure.lang.IType")) {
++                    classValueNode.propagate(reached);
++                }
++            }
++        });
+         classValueNode.addConsumer(reflectedType -> {
+             if (!(reflectedType.getValueType() instanceof ValueType.Object)) {
+                 return;
+@@ -589,6 +601,18 @@ public class ReflectionDependencyListener extends AbstractDependencyListener {
+                     instanceCalls(agent, method, location).add(calledMethod.getReference(), virtual);
+                 }
+             }
++            // spike fix (stream 6, 2026-11-23): a Clojure deftype's instances reach Method.invoke from RUN-TIME code (the
++            // image's late-compiled fns, cohost's member calls), which this analysis never sees, so no type of the class
++            // reached invoke's receiver node, link() never ran, and the generator wrote a NULL caller for every instance
++            // method (ReflectionMetadataGenerator: `!reflection.isCalled` -> ref.null). MEASURED: Reflector's
++            // invokeNoArgInstanceMember of an eve.vec.EveVector "meta" / "count" trapped `dereferencing a null pointer` in
++            // Method.invoke (MethodInfo.call's call_ref). The reflected class is seeded as a receiver of its own queued
++            // instance calls — not added to invoke's shared node — and only for clojure.lang.IType classes, so the
++            // java.* surface is not pulled in whole.
++            if (cls != null && !accessibleMethods.isEmpty() && cls.getInterfaces().contains("clojure.lang.IType")
++                    && !cls.hasModifier(ElementModifier.ABSTRACT) && !cls.hasModifier(ElementModifier.INTERFACE)) {
++                instanceCalls(agent, method, location).consume(agent.getType(ValueType.object(className)));
++            }
+         });
+     }
+ 

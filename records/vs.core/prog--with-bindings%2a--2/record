@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--with-bindings*--2
 source src/vs/core.vs
 span sha256:3e341c2ee909410ba7279924a57f12a1cfbaac61331126cf54b58a83eb7ea337 149
-order 541
 module fn fn.wasm sha256:0c35e3da6fc9c7264b5233705c0840b7550a6ce21f95d2855454fdd5fed3f49e 508 kind=1
 module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
 module clo-d52fcbc267d4a9c4 clo-d52fcbc267d4a9c4.wasm sha256:c0dc8525be097bc56a6a1bd467c3e0d897898758216bf25417d3f741964dde47 384 kind=1 cid=clo-d52fcbc267d4a9c4 capc=0 argc=0
@@ -15,4 +14,4 @@ leaf clo-ee2983d5dcad2f34 0 "vs.core/rt-call0"
 leaf clo-d52fcbc267d4a9c4 0 "vs.core/prog-h-tbox-drop!"
 leaf clo-d52fcbc267d4a9c4 1 "vs.core/rt-bind-pop"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

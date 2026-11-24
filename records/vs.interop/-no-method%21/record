@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-no-method!
 source src/vs/interop.vs
 span sha256:72a0a5e04acb21467f938ff5465541986c7d5455ab623dad3c5c4eda78dc70d3 315
-order 1000080
+order 1000000
 module fn fn.wasm sha256:1ebd98fb9d542dbe0666c7c8129538074b5d044ea5559b6cee1d919729343d89 822 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "values-equal"

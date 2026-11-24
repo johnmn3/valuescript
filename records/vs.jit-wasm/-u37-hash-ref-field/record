@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-ref-field
 source src/vs/jit_wasm.vs
 span sha256:11f954ee4251346023dbdd9853bc922296a799784b3c96932c512083bdee0029 534
-order 1018
 module fn fn.wasm sha256:39174e02e22bef70ff20c463d206c10b72818e1a1e5d438277995244fd9d16c5 2044 kind=1
 leaf fn 0 "vs.jit-wasm/-u37-ref-word"
 leaf fn 1 "vs.jit-wasm/-cid-byte"
@@ -16,4 +15,4 @@ leaf fn 8 "vs.jit-wasm/-u37-hash-children"
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-u37-children-block?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

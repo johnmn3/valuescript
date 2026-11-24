@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--bit-or--0
 source src/vs/core.vs
 span sha256:0f2d825ca5574dec32410f36530646e5d248ad9f8a3766fddfb9b402c7107080 55
-order 620
 module fn fn.wasm sha256:8c7038f5d6a52d0290492a799e098cddb7a778a75e5c580d0359eeaf0b9fd88b 491 kind=1
 leaf fn 0 "clojure.lang.ArityException"
 leaf fn 1 "Wrong number of args ("
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
 inline vs.core/prog-h-bit-arity
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

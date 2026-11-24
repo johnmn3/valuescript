@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mix_coll
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:62e2d1af5e837d1c404124a9f4cc5bdbd65159068229ce678bf20ae0d12e884e 363
-module kbody k1.body sha256:c35ed263d8b4aec2d1b2bb4c9cad3dfeafecf02447b43a9931f7e6675f3f9ef9 58 mode=k1
+module kbody k1.body sha256:02ac76112afae0184e30fe73cd1ce6ad4a3e779db4240f9dd3dd4f48233749a5 58 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

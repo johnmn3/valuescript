@@ -1,22 +1,22 @@
 == fn
 vs-pos 1 relative
-346 2 25 11 25 28
+346 2 -261 70 -261 77 vs.core/known-collection-type?
 529 2 25 7 25 53
 531 2 25 29 25 46
 634 2 25 7 25 53
 720 2 25 3 28 25
 722 2 26 24 26 35
-811 2 -12 44 -12 66 vs.core/sequential-type?
+811 2 -40 15 -40 24 vs.core/map-type?
 813 2 26 36 26 68
-827 2 -12 44 -12 66 vs.core/sequential-type?
+827 2 -40 15 -40 24 vs.core/map-type?
 828 2 26 69 26 81
-843 2 -12 44 -12 66 vs.core/sequential-type?
+843 2 -40 15 -40 24 vs.core/map-type?
 844 2 27 24 27 35
-933 2 27 20 27 82
+933 2 -6 52 -6 80 vs.core/known-collection-type?
 935 2 27 36 27 68
-949 2 27 20 27 82
+949 2 -6 52 -6 80 vs.core/known-collection-type?
 950 2 27 69 27 81
-965 2 27 20 27 82
+965 2 -6 52 -6 80 vs.core/known-collection-type?
 966 2 26 5 27 83
 973 2 25 3 28 25
 974 2 28 5 28 24

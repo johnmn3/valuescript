@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/comp-step
 source src/vs/core.vs
 span sha256:c4fe851f0667ffd89afcb46844f27b3f73b46b96f245d715ea2fa1d2cbaac992 239
-order 167
-module fn fn.wasm sha256:f4c28d240b409721e19fe5a910c745769d2e036cb1616b68c344fcd832c4ce49 588 kind=1
+module fn fn.wasm sha256:b8bb7424fc59a66158b160053b8817223504b990eba49803ea250c7427ac2835 771 kind=1
 leaf fn 0 "aget"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

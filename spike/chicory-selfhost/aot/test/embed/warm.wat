@@ -1,0 +1,35 @@
+;; The resident emitter's warm-up module (vs-embed-native.c WARM[]: these bytes, `wasm-tools parse` 1.263.0, validated
+;; with --features all): shaped like a session record, so the emitter's paths a record takes are compiled before the
+;; first one arrives. Never run; only emitted.
+(module
+  (import "env" "memory" (memory 1 32768 shared))
+  (import "c" "tbl" (table 1 funcref))
+  (import "c" "t0" (tag $t0 (param i32)))
+  (import "c" "g0" (global $g (mut i32)))
+  (import "r" "bi" (func $bi (param i32 i32) (result i32)))
+  (import "u" "d1" (func $d1 (param i32 i32) (result i32)))
+  (import "u" "d3" (func $d3 (param i32 i32 i32 i32) (result i32)))
+  (import "k" "vj" (func $vj (param i64 i32) (result i64)))
+  (type $t1 (func (param i32) (result i32)))
+  (func $entry (export "$entry") (param $a i32) (param $b i32) (result i32) (local $i i32) (local $x i64)
+    (local.set $i (i32.const 0))
+    (block $out
+      (loop $l
+        (br_if $out (i32.ge_u (local.get $i) (local.get $b)))
+        (i32.store offset=8 (local.get $a) (i32.add (i32.load offset=4 (local.get $a)) (local.get $i)))
+        (i64.store (local.get $a) (i64.mul (i64.load (local.get $a)) (i64.const 3)))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $l)))
+    (drop (block $h (result i32)
+      (try_table (result i32) (catch $t0 $h)
+        (call $d1 (local.get $a) (call_indirect (type $t1) (local.get $b) (i32.const 0))))
+      (return)))
+    (drop (i32.atomic.rmw.add (i32.const 664) (i32.const 1)))
+    (local.set $x (call $vj (i64.extend_i32_u (local.get $a)) (global.get $g)))
+    (global.set $g (i32.wrap_i64 (local.get $x)))
+    (select (call $bi (local.get $a) (local.get $b)) (call $d3 (local.get $a) (local.get $b) (i32.const 1) (i32.const 2))
+            (i32.eqz (local.get $a))))
+  (func (export "invoke.d0") (param i32 i32) (result i32) (call $entry (local.get 0) (local.get 1)))
+  (func (export "invoke.d1") (param i32) (result i32)
+    (block $b2 (block $b1 (block $b0 (br_table $b0 $b1 $b2 (local.get 0))) (return (i32.const 10))) (return (i32.const 20)))
+    (if (result i32) (i32.lt_s (local.get 0) (i32.const 0)) (then (throw $t0 (local.get 0))) (else (i32.const 30)))))

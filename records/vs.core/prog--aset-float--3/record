@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--aset-float--3
 source src/vs/core.vs
 span sha256:b3df708ea4e3fe23302de77e0bef47fd7d9a42879d91193afe9e2911e5169705 75
-order 1248
 module fn fn.wasm sha256:ed8cf65b369b996f625a82413605e6d965fb919c7c3ac7c219936dae43302f60 1127 kind=1
 leaf fn 0 "vs.core/num-float"
 leaf fn 1 "vs.core/rt-acc?"
@@ -23,4 +22,4 @@ leaf fn 15 "throw-error"
 inline vs.core/prog--aset--3
 inline vs.core/prog--float--1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

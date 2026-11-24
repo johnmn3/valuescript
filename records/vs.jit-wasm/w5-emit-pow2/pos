@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-345 2 2 7 2 15
-379 2 2 3 4 66
-381 2 -1 54 -1 61 vs.jit-wasm/w5-guard-bit
-479 2 3 5 3 39 vs.jit-wasm/w5-i64-const
-554 2 2 3 4 66
-555 2 4 5 4 65
-611 2 4 49 4 64 vs.jit-wasm/w5-op
-625 2 2 3 4 66
-626 0 0 0 0 0
+b0+15 2 2 7 2 15
+b0+49 2 2 3 4 66
+b0+51 2 3 22 3 38 vs.jit-wasm/w5-guard-bit
+b0+149 2 3 5 3 39 vs.jit-wasm/w5-i64-const
+b0+218 2 2 3 4 66
+b0+219 2 4 5 4 65
+b0+263 2 4 49 4 64 vs.jit-wasm/w5-op
+b0+274 2 2 3 4 66
+b0+275 0 0 0 0 0

@@ -1,0 +1,8 @@
+served true
+run 3 "out-ok\n" "err\n"
+cat 0 "héllo\n"
+cwd "/tmp\n"
+spawn (0 5) true
+inherited
+threw proc: no-such-cmd-xyz: No such file or directory
+done

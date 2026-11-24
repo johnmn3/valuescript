@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-hof-applyv
 source src/vs/core.vs
 span sha256:30bc0032ecf9b6cb042531946b8e6be2441c2a850ed5128e5c487f58376e0f7c 247
-order 329
 module fn fn.wasm sha256:8ed29ca200cbf9f23d81cb9d9af4413936a68e2425c3c448c2354a713e331785 1589 kind=1
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-var?"
@@ -22,4 +21,4 @@ leaf fn 14 "vs.core/prog-h-hof-apply-eager"
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-hof-cat
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

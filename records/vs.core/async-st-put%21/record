@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/async-st-put!
 source src/vs/core.vs
 span sha256:d9a3ceb6040396879b7b0f6ca9a62cdf93063286c64ee5f1d01d2f6c7d0ad855 90
-order 222
 module fn fn.wasm sha256:334f0876d41c631abd965244c40a96d025746ec778e6befc66bcfa52c261ad0f 415 kind=1
 leaf fn 0 "js/kr.runtime_deref"
 leaf fn 1 "vs.core/rt-passoc"
 leaf fn 2 "vs.core/rt-atom-write!"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,10 +2,9 @@ vs-record 1
 name vs.macros/-agg-vsym
 source src/vs/macros.vs
 span sha256:6b1b19f1fd858deb551113e99ed63355252b3304d14e2e8172f2ff7d237d9fc2 39
-order 429
 module fn fn.wasm sha256:469f48869a43cacbaaab76bb07ef861dd854d68544ea3faa95ccf100e5f5d2e3 380 kind=1
 leaf fn 0 "__agg_v"
 leaf fn 1 "vs.reader-host/sym"
 inline vs.macros/-sym
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

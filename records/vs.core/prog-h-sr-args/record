@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-sr-args
 source src/vs/core.vs
 span sha256:b0a8a1d73b08ad2afb0264666056433e4702efcee27e4443bc11f7f73e3b2be9 56
-order 970
 module fn fn.wasm sha256:f07f459286c716dabd54e9ab01b664eb148b330540ab37c465f1457d5ca83dc9 843 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil?"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/rt-hof-at"
 leaf fn 6 "vs.core/rt-accpush"
 inline vs.core/prog-h-hof-cat
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

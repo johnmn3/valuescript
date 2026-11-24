@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzpmap
 source src/vs/core.vs
 span sha256:1d16c0fa2067c75b4408e6fe454dbeadd597a5431d584737d51ed6df1998e2e0 398
-order 166
 module fn fn.wasm sha256:9083970288ffbbc99272acd95aeb191eded6948d6168b395d68850878362b9c5 419 kind=1
 module clo-c8d0c4ec077fd61d clo-c8d0c4ec077fd61d.wasm sha256:db2f7c6816559dd9994f5a4fb02a75920c373ebc68bf1e35235d8e84ab91ea7a 747 kind=1 cid=clo-c8d0c4ec077fd61d capc=4 argc=0
 leaf fn 0 "clo-c8d0c4ec077fd61d"
@@ -17,4 +16,4 @@ leaf clo-c8d0c4ec077fd61d 6 "vs.core/prog--subvec--3"
 leaf clo-c8d0c4ec077fd61d 7 "vs.core/prog-h-lzpmap"
 leaf clo-c8d0c4ec077fd61d 8 "vs.core/prog--concat--2"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

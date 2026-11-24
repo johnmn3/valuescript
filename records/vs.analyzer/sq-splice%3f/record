@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/sq-splice?
 source src/vs/analyzer.vs
 span sha256:6b0016542029e607b07f1926debea045c7396fa356915e2de8eaf2a6a88560bc 55
-order 1161
 module fn fn.wasm sha256:89400f55133d9135aa8b41b1208bdf978b18e674f36029381fbf174b30d6c0dc 1293 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
@@ -11,4 +10,4 @@ leaf fn 3 "unquote-splicing"
 leaf fn 4 "clojure.core"
 inline vs.analyzer/sq-marker?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

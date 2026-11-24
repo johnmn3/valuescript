@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/coll-cons?
 source src/vs/core.vs
 span sha256:9050e440bf7f478c45d89d386659dcca64a9d7f527d51a96b7c94f85b7dd885c 71
-order 294
-module fn fn.wasm sha256:c4120b4d2b750f60ca444af92731bc49ffea003312d8f3054dfcc33990c74c09 537 kind=1
+module fn fn.wasm sha256:ab16fecff23372d11cc715a1b90a202c49183986a8c3ae83ef0537373855b614 720 kind=1
 leaf fn 0 "_isCons"
 leaf fn 1 "aget"
 leaf fn 2 "values-equal"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

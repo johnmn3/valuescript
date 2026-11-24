@@ -2,11 +2,10 @@ vs-record 1
 name vs.analyzer/cljs-core-alias?
 source src/vs/analyzer.vs
 span sha256:e5512156b5af921848e0e9306332529332a9817bda288e6b92aa668ac649b80c 160
-order 1024
 module fn fn.wasm sha256:b562496cfb25d5dcc471e26c96e301771c1aac315e014e38bec9b9f43950c30b 623 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"
 leaf fn 2 "values-equal"
 leaf fn 3 "clojure.core"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

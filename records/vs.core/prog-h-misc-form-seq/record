@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-misc-form-seq
 source src/vs/core.vs
 span sha256:9ae4b5e040951a45d519b4a741ef794b1fbd6e1dafa38561f737918dba26ee20 326
-order 700
 module fn fn.wasm sha256:503616226a9203512b0d7af6e70c3b473a465e637660c2f0ee5c3459aa55cd36 1004 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-form-in?"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.core/rt-acclist"
 leaf fn 7 "vs.core/rt-accvec"
 leaf fn 8 "vs.core/rt-setof"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

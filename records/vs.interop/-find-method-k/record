@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-find-method-k
 source src/vs/interop.vs
 span sha256:a526a0937459cda5d828d4015eb08b216c598b3bafbdcc5bc1697dbe6176f5d1 282
-order 1000074
+order 1000000
 module fn fn.wasm sha256:89a082ef166458dee253092a861dce8731668993cb877f47cd8e5caf7195908d 745 kind=1 arity=67
 leaf fn 0 "vs.interop/-methods"
 leaf fn 1 "lookup-value"

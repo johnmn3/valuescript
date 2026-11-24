@@ -2,21 +2,24 @@ vs-record 1
 name vs.analyzer/mx-macro-ref-for-head
 source src/vs/analyzer.vs
 span sha256:d8c7ff7656b46a365d538dedbbb826b45dbc51cdbbc062b8de8ac2576da4e173 656
-order 1120
-module fn fn.wasm sha256:33fd69c436016e5081d57574facd88637b73f4e3401921ce514cd3cb58df06b7 2211 kind=1
+module fn fn.wasm sha256:8096a8ceeb4f8d60e7094d8960584ac736048d25ebe2b8aee864f6a9e55e1220 2537 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 1 "vs.analyzer-scope/nsc-name"
-leaf fn 2 "/"
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer/mx-table"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "form-count"
-leaf fn 8 "js-nth"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 11 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 12 "vs.analyzer/mx-macro-ref"
+leaf fn 1 "vs.analyzer-scope/ns-context-abs"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/mx-table"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "form-count"
+leaf fn 11 "js-nth"
+leaf fn 12 "values-equal"
+leaf fn 13 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 14 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 15 "vs.analyzer/mx-macro-ref"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/mx-lookup
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

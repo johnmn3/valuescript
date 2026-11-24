@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--newline--0
 source src/vs/core.vs
 span sha256:6a89ea6afcb39cd18fbd9c7fa25685edd02be90d435011b0722c858595fdc4b1 51
-order 1536
 module fn fn.wasm sha256:2f7edbf8d1e76a757e1b1d1d6d9f7a132c0ddaca0b5e6dbf982e696f9badbce0 379 kind=1
 leaf fn 0 "\x0a"
 leaf fn 1 "vs.core/rt-write"
 leaf fn 2 "vs.core/rt-nil"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

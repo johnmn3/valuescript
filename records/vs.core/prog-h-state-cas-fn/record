@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-cas-fn
 source src/vs/core.vs
 span sha256:efb25100763222bbed0020d20378ff5e13d8911d7ce50a84434713bee89138b7 178
-order 501
 module fn fn.wasm sha256:b0af24719e09f89a2a910d041a6cab89d370373a2b7e2e274b4f20c2b8f4c288 588 kind=1
 module clo-e71f7ee560de88fa clo-e71f7ee560de88fa.wasm sha256:01e8828927a419950fdecd98ccc0c866f43d825070c28938a525b697bcb5f661 364 kind=1 cid=clo-e71f7ee560de88fa capc=0 argc=3
 leaf fn 0 " vs-try-cas"
@@ -12,4 +11,4 @@ leaf fn 3 "clo-e71f7ee560de88fa"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf clo-e71f7ee560de88fa 0 "vs.core/prog-h-state-cas-once"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

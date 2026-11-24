@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ea-wake-all!
 source src/vs/core.vs
 span sha256:c74593642f54e6c8682f04ba4c6e3402c7eaede082ed99734edc890bfaf2ad63 455
-order 1806
 module fn fn.wasm sha256:62db6e40d50850af638810a87ab67a3b3d69ed2a0a9e9cadda528b824369c2ca 1438 kind=1
 leaf fn 0 " vs-arr-parked"
 leaf fn 1 "vs.core/rt-var-find"
@@ -24,4 +23,4 @@ leaf fn 16 "vs.core/prog-h-ea-relin!"
 inline vs.core/prog-h-ea-parked
 inline vs.core/prog-h-ea-wake1
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

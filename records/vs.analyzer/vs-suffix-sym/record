@@ -2,10 +2,9 @@ vs-record 1
 name vs.analyzer/vs-suffix-sym
 source src/vs/analyzer.vs
 span sha256:4b45bcc56797a221c78995ab8a6242ccba4152d690ce2fbcbce3138b7e11b953 201
-order 823
 module fn fn.wasm sha256:ba2b91007f32cf7861bceebddb2f8f452b31a78c566879a8491bced68351c426 594 kind=1
 leaf fn 0 "str"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.analyzer/reader-symbol"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

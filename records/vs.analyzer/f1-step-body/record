@@ -2,32 +2,35 @@ vs-record 1
 name vs.analyzer/f1-step-body
 source src/vs/analyzer.vs
 span sha256:18f66290d6f24639a2e67786a9715cae75d8beb697744e567bb79456b070a1a9 1309
-order 307
-module fn fn.wasm sha256:49d3e9b600a6dac2910a2c90e394b1d6288459eb06408884b7e6b6812091c071 5333 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-name"
-leaf fn 1 "clojure.core"
-leaf fn 2 "values-equal"
-leaf fn 3 "cljs.core"
-leaf fn 4 "cohost.core"
-leaf fn 5 "vs.core"
-leaf fn 6 "vs.analyzer/agg-defs"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "/"
-leaf fn 10 "str"
-leaf fn 11 "form-count"
-leaf fn 12 "js-nth"
-leaf fn 13 "\x02:dynamic"
-leaf fn 14 "\x02:macro"
-leaf fn 15 "\x02:twice-defined"
-leaf fn 16 "\x02:prim-hint"
-leaf fn 17 "\x02:spine-meta"
-leaf fn 18 "count"
-leaf fn 19 "greater-or-equal"
-leaf fn 20 "subs"
-leaf fn 21 "vs."
-leaf fn 22 "vs.analyzer/f1-defn-shape-ok?"
+module fn fn.wasm sha256:2c99d9b724448bf3beaa821cb1afddcbd44a5b0bf6675e9e76f27b6dd5244bc0 5533 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "clojure.core"
+leaf fn 5 "values-equal"
+leaf fn 6 "cljs.core"
+leaf fn 7 "cohost.core"
+leaf fn 8 "vs.core"
+leaf fn 9 "vs.analyzer/agg-defs"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "/"
+leaf fn 13 "str"
+leaf fn 14 "form-count"
+leaf fn 15 "js-nth"
+leaf fn 16 "\x02:dynamic"
+leaf fn 17 "\x02:macro"
+leaf fn 18 "\x02:twice-defined"
+leaf fn 19 "\x02:prim-hint"
+leaf fn 20 "\x02:spine-meta"
+leaf fn 21 "count"
+leaf fn 22 "greater-or-equal"
+leaf fn 23 "subs"
+leaf fn 24 "vs."
+leaf fn 25 "vs.analyzer/f1-defn-shape-ok?"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-core-ns-name?
 inline vs.analyzer/f1-flags-has?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

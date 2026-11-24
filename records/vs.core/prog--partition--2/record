@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--partition--2
 source src/vs/core.vs
 span sha256:789d355d02fb1c53e1d2fb4545147e12af9e23271729fa2f12bc62740c084ddb 112
-order 290
 module fn fn.wasm sha256:a83685107983739ba5f4497f2d60f395cedd7b90678153fc9c680b11c5977381 472 kind=1
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "vs.core/rt-trap"
 leaf fn 2 "vs.core/prog-h-lzpartition"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

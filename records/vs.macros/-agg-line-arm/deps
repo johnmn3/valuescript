@@ -1,8 +1,8 @@
 nil?
 vs.macros/-acc-push
-vs.macros/-acc5
 vs.macros/-acc6
-vs.macros/-agg-byte-row
+vs.macros/-agg-byte-loop-name
+vs.macros/-agg-byte-trace
 vs.macros/-agg-deopt-form
 vs.macros/-agg-line-byte
 vs.macros/-agg-promote-form
@@ -15,6 +15,7 @@ vs.macros/-list2
 vs.macros/-list3
 vs.macros/-list4
 vs.macros/-list5
+vs.macros/-make-list
 vs.macros/-make-vector
 vs.macros/-sym
 vs.macros/-vec2

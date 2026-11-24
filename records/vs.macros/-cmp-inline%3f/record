@@ -2,11 +2,10 @@ vs-record 1
 name vs.macros/-cmp-inline?
 source src/vs/macros.vs
 span sha256:c830c8d71679b5aed7da20f30b148bb96be07553733a06d5303e35b740c67c3c 190
-order 127
 module fn fn.wasm sha256:295b55a452fc5c55577a35d45b05991939f308256b2dc40387998225f47c7dd6 1123 kind=1
 leaf fn 0 "vs.form-runtime/isNumberForm"
 leaf fn 1 "vs.macros/-strict-eq"
 inline vs.macros/-nil-or-bool?
 inline vs.macros/-num?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

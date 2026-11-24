@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ns-load!
 source src/vs/core.vs
 span sha256:1ffda7e63c2acffe86629619dfeff5836bacb6e9e7d1381cd27a5328231210d2 2126
-order 669
 module fn fn.wasm sha256:897b1f0288c7f5a0e9461d7f76293fee3e4619f453d70282bc674fefa905a250 2006 kind=1
 module clo-d80bef2eb5a9a0a3 clo-d80bef2eb5a9a0a3.wasm sha256:3836308ecd4866213d33c650e499b9f31e97629d249bb6a9eaca3abe8a7b6535 699 kind=1 cid=clo-d80bef2eb5a9a0a3 capc=2 argc=1
 module clo-5b15bf1005ee768c clo-5b15bf1005ee768c.wasm sha256:0e88df4faac3c751a356ca6a3704dca15b3496e90d7aecbb3e1e203b75cbee71 732 kind=1 cid=clo-5b15bf1005ee768c capc=2 argc=1
@@ -57,4 +56,4 @@ leaf clo-07141718180c2dd8 1 "vs.core/prog--contains?--2"
 leaf clo-07141718180c2dd8 2 "vs.core/rt-passoc"
 inline vs.core/prog-h-core-map
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/ed-seq
 source src/vs/analyzer.vs
 span sha256:5b2ca12c82bfa0981a65d38054a378f1dc5eaee3147cfd6c6fff715c51268b07 122
-order 216
 module fn fn.wasm sha256:45d28e3213ed241c49ce500e1d62c5e79e7ab827236304686c8d498964d4ddaf 1063 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.analyzer/ed-seq-walk"
 leaf fn 5 "vs.analyzer/ed-seq-nth"
 inline vs.analyzer/ed-has-amp?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

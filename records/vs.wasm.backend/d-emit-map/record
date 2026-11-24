@@ -2,29 +2,37 @@ vs-record 1
 name vs.wasm.backend/d-emit-map
 source src/vs/wasm/backend.vs
 span sha256:5ad90cbd7c219dd3c2f3fbc13ac64b04b47ef83d4958a9d6c3affba4052f6370 392
-order 161
-module fn fn.wasm sha256:791300d4e4048779c3c0db566fabfcada471add866cb1f24557651e87e25753c 1406 kind=1
-module clo-7e834685c97de395 clo-7e834685c97de395.wasm sha256:b137f1a1cbf0b378b235d833ac223248b7e2926368eb3aef67626e9eacdaf1b9 352 kind=1 cid=clo-7e834685c97de395 capc=1 argc=1
-module clo-d95ec7379023bc3b clo-d95ec7379023bc3b.wasm sha256:ab6e93f52622a45cb85ee58688ce478e5b0a232e68c8798ec24e1d57728f495c 352 kind=1 cid=clo-d95ec7379023bc3b capc=1 argc=1
-leaf fn 0 "vs.jit-wasm/map-count"
-leaf fn 1 "clo-7e834685c97de395"
-leaf fn 2 "vs.jit-wasm/wu-fi-vc"
-leaf fn 3 "vs.compiler-utils/dsl-list0"
-leaf fn 4 "vs.wasm.backend/callee"
-leaf fn 5 "vs.compiler-utils/dsl-list*"
-leaf fn 6 "vs.jit-wasm/wu-fi-vj"
-leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
-leaf fn 9 "clo-d95ec7379023bc3b"
-leaf fn 10 "vs.jit-wasm/wu-fi-d2"
-leaf fn 11 "vs.jit-wasm/uni-zipmap-off"
-leaf fn 12 "vs.compiler-utils/dsl-list3"
-leaf fn 13 "vs.wasm.backend/host-type"
-leaf fn 14 "lookup-value"
-leaf fn 15 "vs.compiler-utils/pair"
-leaf clo-7e834685c97de395 0 "vs.jit-wasm/map-key"
-leaf clo-d95ec7379023bc3b 0 "vs.jit-wasm/map-val"
+module fn fn.wasm sha256:1606888a640a0662f3b6ab2a6998ac1c997791b37b99bd5f2554b6ea7c796f11 1460 kind=1
+module clo-7e834685c97de395 clo-7e834685c97de395.wasm sha256:70c67250aba0680491e1964a819c01e5b6b381abe2f527414a06d664e3431cb9 462 kind=1 cid=clo-7e834685c97de395 capc=1 argc=1
+module clo-d95ec7379023bc3b clo-d95ec7379023bc3b.wasm sha256:9f286105a183b6d8b37b0747ec007b66bb3ff90840ad6214c49bedc345b1b005 462 kind=1 cid=clo-d95ec7379023bc3b capc=1 argc=1
+leaf fn 0 "keys"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "clo-7e834685c97de395"
+leaf fn 4 "vs.jit-wasm/wu-fi-vc"
+leaf fn 5 "vs.compiler-utils/dsl-list0"
+leaf fn 6 "vs.wasm.backend/callee"
+leaf fn 7 "vs.compiler-utils/dsl-list*"
+leaf fn 8 "vs.jit-wasm/wu-fi-vj"
+leaf fn 9 "vs.wasm.backend/d-host-operand-c"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "clo-d95ec7379023bc3b"
+leaf fn 12 "vs.jit-wasm/wu-fi-d2"
+leaf fn 13 "zipmap"
+leaf fn 14 "vs.jit-wasm/wasm-intern-str"
+leaf fn 15 "vs.compiler-utils/dsl-list3"
+leaf fn 16 "vs.wasm.backend/host-type"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.compiler-utils/pair"
+leaf clo-7e834685c97de395 0 "keys"
+leaf clo-7e834685c97de395 1 "vs.jit-wasm/ir-get"
+leaf clo-d95ec7379023bc3b 0 "vals"
+leaf clo-d95ec7379023bc3b 1 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/map-count
+inline vs.jit-wasm/map-key
+inline vs.jit-wasm/map-val
+inline vs.jit-wasm/uni-zipmap-off
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

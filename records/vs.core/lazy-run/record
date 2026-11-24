@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/lazy-run
 source src/vs/core.vs
 span sha256:f9a791dd6543bd9850cc4ee415bebd314aca2f728b7fac1929f1c0803f1bbb0f 669
-order 81
 module fn fn.wasm sha256:55410aeb662a2d8bbae16f53bd06b6ee4cafa94803bfb0f1f0e549feb53ba990 1560 kind=1
 leaf fn 0 "vs.core/rt-try0"
 leaf fn 1 "vs.core/rt-thrown?"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.core/lazy-cas!"
 leaf fn 5 "vs.core/rt-rethrow"
 leaf fn 6 "vs.core/lazy-force"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

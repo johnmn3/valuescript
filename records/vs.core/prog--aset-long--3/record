@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--aset-long--3
 source src/vs/core.vs
 span sha256:a91f032aa75e45130c117da384db2485708fecf867644ca1c988b312e440fe4c 68
-order 1247
 module fn fn.wasm sha256:c76a32d404cd63a70eb183e72e3a144969fb5ab15d1a752bcbc4f58e06b1438d 1126 kind=1
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-acc?"
@@ -22,4 +21,4 @@ leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 inline vs.core/prog--aset--3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

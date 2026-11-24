@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-clf-f
 source src/vs/core.vs
 span sha256:1d27ce5e71e6132703155ab5ef9300c996cea3dda5351c7d9dbeeee80940ec55 739
-order 1158
 module fn fn.wasm sha256:3ccc3c6827888230a9108ee2121647073d04bf6b61f62cbf3ace64ce22b5727f 4101 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-vcount"
@@ -48,4 +47,4 @@ inline vs.core/prog-h-clf-rep
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-pp-w
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f1-note-def!
 source src/vs/analyzer.vs
 span sha256:72bc360d392b9820b5ca1f0b60c30b2689cd3f3457b4ded0a05b973fbf8b1122 1741
-order 280
-module fn fn.wasm sha256:6abda4ec33d03715d53d7dc92b9bb47c547e8a29f52e7351778fac3cfd522cee 4666 kind=1
+module fn fn.wasm sha256:37a6a3e87ee9f17d3b32261d1cc0777e796a31420324eeb99bcc0bc6527d68c5 4866 kind=1
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,25 +15,29 @@ leaf fn 8 "form-count"
 leaf fn 9 "js-nth"
 leaf fn 10 "vs.analyzer/f1-walk-q"
 leaf fn 11 "vs.analyzer/auto-walk-busy"
-leaf fn 12 "vs.analyzer-scope/nsc-name"
-leaf fn 13 "/"
-leaf fn 14 "str"
-leaf fn 15 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 16 "vs.analyzer/f1-meta-rebind?"
-leaf fn 17 "defn"
-leaf fn 18 "defn-"
-leaf fn 19 "unknown"
-leaf fn 20 "vs.analyzer/reader-accum-new"
-leaf fn 21 "vs.analyzer/make-vector"
-leaf fn 22 "vs.analyzer/f1-fn-purity"
-leaf fn 23 "vs.analyzer/f1-verdict!"
-leaf fn 24 "def"
-leaf fn 25 "fn"
-leaf fn 26 "vs.analyzer/f1-core-head?"
-leaf fn 27 "fn*"
-leaf fn 28 "vs.analyzer/f1-purity"
+leaf fn 12 "vs.analyzer-scope/ns-context-abs"
+leaf fn 13 "nsc: not an NsContext (no NSCTX)"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "/"
+leaf fn 17 "str"
+leaf fn 18 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 19 "vs.analyzer/f1-meta-rebind?"
+leaf fn 20 "defn"
+leaf fn 21 "defn-"
+leaf fn 22 "unknown"
+leaf fn 23 "vs.analyzer/reader-accum-new"
+leaf fn 24 "vs.analyzer/make-vector"
+leaf fn 25 "vs.analyzer/f1-fn-purity"
+leaf fn 26 "vs.analyzer/f1-verdict!"
+leaf fn 27 "def"
+leaf fn 28 "fn"
+leaf fn 29 "vs.analyzer/f1-core-head?"
+leaf fn 30 "fn*"
+leaf fn 31 "vs.analyzer/f1-purity"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f1-on?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/filter-async-step
 source src/vs/core.vs
 span sha256:f22964197fcf8fd10788d776f7f9de310fc1ae1b90585e80ab981c8d043c69f9 468
-order 64
 module fn fn.wasm sha256:57f93cae262d5f7f7c3fec415714b2dd4a3c183e4781b50a0f598f03a35ea611 472 kind=1
 module clo-926659a6384ec622 clo-926659a6384ec622.wasm sha256:410614b781c5727fc2be87e4b3f8b2e9d95a4e4cccca15a2a0e9833667c94508 2943 kind=1 cid=clo-926659a6384ec622 capc=1 argc=1
 leaf fn 0 "vs.core/async-iter-next"
@@ -28,4 +27,4 @@ inline vs.core/async-iter-end
 inline vs.core/js-falsy?
 inline vs.core/strict-equal?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

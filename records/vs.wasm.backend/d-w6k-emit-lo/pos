@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-348 2 2 3 2 43
-353 2 2 32 2 42 vs.wasm.backend/w6k-s
-400 2 2 3 2 43
-407 0 0 0 0 0
+b0+11 2 2 3 2 43
+b0+13 2 2 32 2 42 vs.wasm.backend/w6k-s
+b0+45 2 2 3 2 43
+b0+49 0 0 0 0 0

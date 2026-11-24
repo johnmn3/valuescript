@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer/ns-form-lib-names
 source src/vs/analyzer.vs
 span sha256:83eba0dfb1f62298c4f204ee6a6f1f9e198595cc2a5ca793cd17b2891cede1dd 1713
-order 1176
-module fn fn.wasm sha256:7d23bd55e511e873ec91e76f5c8fa4fe22a8376c69b2a757f41cc6b3a4af5ff8 3239 kind=1
+module fn fn.wasm sha256:7f4be2d71b10a7045d26321be29cf3acd4ba6dec8c0df45d9e15cc33fbb4eba7 3732 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "greater-than"
 leaf fn 3 "name"
 leaf fn 4 "use"
 leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer-scope/ns-qual-name"
-leaf fn 7 "conj"
-leaf fn 8 "require"
+leaf fn 6 "."
+leaf fn 7 "str"
+leaf fn 8 "conj"
+leaf fn 9 "require"
+inline vs.analyzer-scope/ns-qual-name
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

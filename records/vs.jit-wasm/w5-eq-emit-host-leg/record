@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-eq-emit-host-leg
 source src/vs/jit_wasm.vs
 span sha256:bac7b829a87d604ec17cd903f8190c9d6b80dd8e92361d11aa3426c889232ddb 446
-order 615
 module fn fn.wasm sha256:493f403a622f10c6f86b8cd918374ef9bdf64d2af248fda99739d62ca1805891 812 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.jit.wasm-builder/i32-const"
 leaf fn 7 "vs.jit.wasm-builder/i32-ne"
 inline vs.jit-wasm/call-arg
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

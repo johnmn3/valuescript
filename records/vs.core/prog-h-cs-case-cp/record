@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-cs-case-cp
 source src/vs/core.vs
 span sha256:468087b8246576cbd6ac7c2b35eccc20b59061410f132e5e57031ad95b92b628 2806
-order 2313
 module fn fn.wasm sha256:d540e6b947bf8e96c500cd24ac757fd0ded6426c2b4e3084c752c9a9ba82f4bd 13351 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "values-equal"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/prog-h-quot-finite"
 leaf fn 6 "vs.core/prog-h-cs-case-cp"
 inline vs.core/prog--rem--2
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

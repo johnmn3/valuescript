@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-call-form
 source src/vs/analyzer.vs
 span sha256:80915c8443b414a3557a3c94f18435953ae799fe03619116bad56ae381a43a43 2352
-order 1019
-module fn fn.wasm sha256:4cb006c0f174dc6e7bab6a4b66f598f45cf12d4ee58eac060b0caaf339715c15 12443 kind=1
+module fn fn.wasm sha256:988866f76c9603b837b842fcad2443eea8f246906c7d1b6ee007c7d849f46445 12482 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/cljs-js-ns?"
@@ -34,8 +33,7 @@ leaf fn 26 "--vs-field/"
 leaf fn 27 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 28 "goog."
 leaf fn 29 "vs.analyzer-scope/sc-lookup"
-leaf fn 30 "vs.analyzer-scope/bind-scope"
-leaf fn 31 "local"
+leaf fn 30 "local"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -45,4 +43,4 @@ inline vs.analyzer/cljs-sym
 inline vs.analyzer/form-slice
 inline vs.analyzer/scope-local
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

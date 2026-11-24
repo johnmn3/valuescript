@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/cljs-core-protocol?
 source src/vs/analyzer.vs
 span sha256:a8e1e7b9b74078da345fc12c447df49b7cfd041877ca1b3fad7e42f606374164 1107
-order 1036
 module fn fn.wasm sha256:60f083abe71d7d2f7ec8c88b6c1bee54535eaf51c3cfe83e6da881a53008f2c1 6342 kind=1
 leaf fn 0 "IFn"
 leaf fn 1 "values-equal"
@@ -60,4 +59,4 @@ leaf fn 52 "IDrop"
 leaf fn 53 "IUUID"
 leaf fn 54 "Fn"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

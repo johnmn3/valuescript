@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-stream-state
 source src/vs/core.vs
 span sha256:4367118e61ad451f739e84cab635a4e6400285a945c5217959791fca7f5e9b5a 145
-order 2428
 module fn fn.wasm sha256:06c8399c2f1b8eca23700ae2b06fd9ec9959284e2c3afeaba0fd3f5faf23edf4 434 kind=1
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:closed"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.core/rt-passoc"
 leaf fn 3 "\x02:takers"
 leaf fn 4 "\x02:putters"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

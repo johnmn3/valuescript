@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/print-seq-items
 source src/vs/core.vs
 span sha256:9a1a9c226c072870019f463b873032493def0f317e53bffb1b40d448e6b779e9 1409
-order 53
 module fn fn.wasm sha256:147fa2a5338251bd52a331d100f663f031fd4bb37fdc0de9a00d90c19e9dbe66 6174 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"
@@ -26,4 +25,4 @@ leaf fn 18 "vs.core/line-view-print-items"
 leaf fn 19 "js-array?"
 inline vs.core/print-array-items
 layout value collection
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

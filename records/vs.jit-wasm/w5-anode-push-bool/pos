@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-339 2 2 3 2 37 vs.jit-wasm/w6-emit-host-operand
-356 0 0 0 0 0
-357 2 3 3 3 55
-370 0 0 0 0 0
+b0+9 2 2 3 2 37 vs.jit-wasm/w6-emit-host-operand
+b0+23 0 0 0 0 0
+b0+24 2 3 3 3 55
+b0+34 0 0 0 0 0

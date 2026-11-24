@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog--js-obj--8
 source src/vs/core.vs
 span sha256:1bd783bef28b5293f2f3743ff50af247aac8d1b3953b044558656786dca52b3f 86
-order 1195
 module fn fn.wasm sha256:0314678059cc124c5d04e797de5461b5b2cfc55b778928d9b07aacf159dba53e 454 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-zipmap"
 leaf fn 2 "vs.core/rt-passoc"
 inline vs.core/prog--js-obj--6
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

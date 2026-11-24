@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/rd-site-form-chunk
 source src/vs/analyzer.vs
 span sha256:568a6251c3ced34eba2ef8183d0ab1ee0257fa71693fac98067a3aeca53c191c 2831
-order 534
-module fn fn.wasm sha256:3886cf314263f73d6ed84a97a36f9446f413cb4179f217eb036178550bc8d704 3847 kind=1
+module fn fn.wasm sha256:c1644c5223a3a133d818604a1439f2ea5b683d31a7ea8759700c4bf15691025c 4047 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-5"
 leaf fn 2 "vs.reader-host/sym"
@@ -29,33 +28,37 @@ leaf fn 21 "__row-run"
 leaf fn 22 "nil?"
 leaf fn 23 "fn"
 leaf fn 24 "vs.analyzer/reader-accum-new"
-leaf fn 25 "vs.analyzer-scope/nsc-name"
-leaf fn 26 "vs.analyzer/rd-force-form"
-leaf fn 27 "vs.analyzer/accumulator-6"
-leaf fn 28 "(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) "
-leaf fn 29 "(def __row-tk \""
-leaf fn 30 "\") (def __row-mk "
-leaf fn 31 ") "
-leaf fn 32 "str"
-leaf fn 33 "vs.analyzer/rd-helper-text"
-leaf fn 34 "vs.reader/read-string-all"
-leaf fn 35 "form-count"
-leaf fn 36 "do"
-leaf fn 37 "vs.macros/f6-cap-defn"
-leaf fn 38 "site: "
-leaf fn 39 " takes the streamed row fold over "
-leaf fn 40 " ("
-leaf fn 41 " helper forms)"
-leaf fn 42 "vs.analyzer/rd-trace-mode"
-leaf fn 43 "lookup-value"
-leaf fn 44 "deref"
-leaf fn 45 "values-equal"
-leaf fn 46 "VS_ROW_TRACE"
-leaf fn 47 "System/getenv"
-leaf fn 48 "1"
-leaf fn 49 "reset!"
-leaf fn 50 "VS_ROW_TRACE "
-leaf fn 51 "println"
+leaf fn 25 "vs.analyzer-scope/ns-context-abs"
+leaf fn 26 "nsc: not an NsContext (no NSCTX)"
+leaf fn 27 "ex-info"
+leaf fn 28 "throw-error"
+leaf fn 29 "vs.analyzer/rd-force-form"
+leaf fn 30 "vs.analyzer/accumulator-6"
+leaf fn 31 "(def __row-tk nil) (def __row-mk (fn [a b c d] [a b c d])) "
+leaf fn 32 "(def __row-tk \""
+leaf fn 33 "\") (def __row-mk "
+leaf fn 34 ") "
+leaf fn 35 "str"
+leaf fn 36 "vs.analyzer/rd-helper-text"
+leaf fn 37 "vs.reader/read-string-all"
+leaf fn 38 "form-count"
+leaf fn 39 "do"
+leaf fn 40 "vs.macros/f6-cap-defn"
+leaf fn 41 "site: "
+leaf fn 42 " takes the streamed row fold over "
+leaf fn 43 " ("
+leaf fn 44 " helper forms)"
+leaf fn 45 "vs.analyzer/rd-trace-mode"
+leaf fn 46 "lookup-value"
+leaf fn 47 "deref"
+leaf fn 48 "values-equal"
+leaf fn 49 "VS_ROW_TRACE"
+leaf fn 50 "System/getenv"
+leaf fn 51 "1"
+leaf fn 52 "reset!"
+leaf fn 53 "VS_ROW_TRACE "
+leaf fn 54 "println"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f6-direct-core
 inline vs.analyzer/f6-direct-l2
 inline vs.analyzer/f6-direct-l3
@@ -65,4 +68,4 @@ inline vs.analyzer/rd-helper-forms
 inline vs.analyzer/rd-row-vars
 inline vs.analyzer/rd-trace!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

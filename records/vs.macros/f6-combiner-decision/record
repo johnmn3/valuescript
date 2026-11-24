@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/f6-combiner-decision
 source src/vs/macros.vs
 span sha256:bb8e432b502df8b3c3cb1718d60340d7cd7a9d34a9ad3412a5cd848dfddfa356 872
-order 351
 module fn fn.wasm sha256:a7a7b7ddc5735db246fc6c4f182d81a739c35fbabd333ec994dc1fd8f4a95122 3558 kind=1
 leaf fn 0 "vs.macros/f6-combiner-op"
 leaf fn 1 "vs.macros/-strict-eq"
@@ -14,4 +13,4 @@ leaf fn 6 "vs.macros/f6-xf-bounds-ok"
 leaf fn 7 "vs.macros/f6-lattice"
 inline vs.macros/-val-eq
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--remove-tap--1
 source src/vs/core.vs
 span sha256:06fd050c05d1d42dd66b85fb919634f2f022fe008d7e781c5d7b33c3eef22139 262
-order 493
 module fn fn.wasm sha256:cd8532a1e0dc1581cfb7840a11bf43728fd004def6acfdf1f307260ac7d427f0 512 kind=1
 module clo-22dc768cd4afec35 clo-22dc768cd4afec35.wasm sha256:23c28c4350647565934c512958398a6c6ad64838a5ef368de78217e3eec11c3a 722 kind=1 cid=clo-22dc768cd4afec35 capc=1 argc=1
 leaf fn 0 " vs-taps"
@@ -17,4 +16,4 @@ leaf clo-22dc768cd4afec35 3 "values-equal"
 leaf clo-22dc768cd4afec35 4 "vs.core/rt-vconj"
 inline vs.core/prog-h-taps-place
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

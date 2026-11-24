@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-state-reset-vals-fn
 source src/vs/core.vs
 span sha256:d567915a11ccc815464242a424b581b616e4f17acb6ba2cf5edac751d3f79d34 194
-order 503
 module fn fn.wasm sha256:f78581c747d07dc0fe86dc5ae6327d60df7ed240919d821cb43691da466dfed0 595 kind=1
 module clo-cc4865f1a10ebac0 clo-cc4865f1a10ebac0.wasm sha256:fa3c78cbd468bb589f96eae809f139ae680515d79950c2f66c77eb626a6fad86 369 kind=1 cid=clo-cc4865f1a10ebac0 capc=0 argc=2
 leaf fn 0 " vs-try-reset-vals"
@@ -12,4 +11,4 @@ leaf fn 3 "clo-cc4865f1a10ebac0"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf clo-cc4865f1a10ebac0 0 "vs.core/prog-h-state-reset-vals-once"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6-fn-call-method?
 source src/vs/jit_wasm.vs
 span sha256:24f606b84ec8a5dcff4a76e52fd073ebe2c3068c2343a830c8a4915a7690e458 444
-order 775
 module fn fn.wasm sha256:51355cd71c1788c5df31db08b15f2eb7103a3b15ef95e539d9df53afacb503fa 1962 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -22,4 +21,4 @@ inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w6-call-pure?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-var-check
 source src/vs/macros.vs
 span sha256:6c082a7af71d0cb6eaea7639353cbc3d0aa037a4afb2cffd5ccb1a923d673d39 135
-order 461
 module fn fn.wasm sha256:739338ff722015a31e3a229cbea4196647d9a53e0377c374e2a6920fe8297184 1865 kind=1
 leaf fn 0 "identical?"
 leaf fn 1 "clojure.core"
@@ -21,4 +20,4 @@ inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

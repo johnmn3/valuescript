@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog--dissoc--2
 source src/vs/core.vs
 span sha256:f15aa5588053b7f688abd29f1f156ca4e24050808bf1064f22eec458ab7ebd27 928
-order 563
 module fn fn.wasm sha256:0cee68d8a4f9d39cdb557602fb73bfa1647d250d874f8b2a6c793ff0eee4c1df 1643 kind=1
 leaf fn 0 "clojure.lang.IPersistentMap"
 leaf fn 1 "without"
@@ -27,4 +26,4 @@ leaf fn 19 "vs.core/prog-h-throwable"
 leaf fn 20 "throw-error"
 leaf fn 21 "vs.core/rt-call2"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

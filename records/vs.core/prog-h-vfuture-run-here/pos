@@ -1,17 +1,17 @@
 == fn
 vs-pos 1 relative
-327 2 2 32 2 40
-334 2 2 12 2 50 vs.core/prog-h-vfuture-new
-336 2 2 41 2 49
-343 2 2 12 2 50 vs.core/prog-h-vfuture-new
-433 2 -8 3 -3 29
-435 2 3 11 3 22
-444 2 -8 3 -3 29
-446 2 4 9 4 23
-535 2 4 5 6 39
-537 2 5 36 5 55
-546 2 5 7 5 56 vs.core/prog-h-vfuture-settle!
-591 2 4 5 6 39
-592 2 6 7 6 38 vs.core/prog-h-vfuture-settle!
-635 2 4 5 6 39
-636 0 0 0 0 0
+b0+11 2 2 32 2 40
+b0+15 2 2 12 2 50 vs.core/prog-h-vfuture-new
+b0+17 2 2 41 2 49
+b0+21 2 2 12 2 50 vs.core/prog-h-vfuture-new
+b0+75 2 2 3 6 40
+b0+77 2 3 11 3 22
+b0+83 2 2 3 6 40
+b0+85 2 4 9 4 23
+b0+171 2 4 5 6 39
+b0+173 2 5 36 5 55
+b0+179 2 5 7 5 56 vs.core/prog-h-vfuture-settle!
+b0+212 2 4 5 6 39
+b0+213 2 6 7 6 38 vs.core/prog-h-vfuture-settle!
+b0+244 2 4 5 6 39
+b0+245 0 0 0 0 0

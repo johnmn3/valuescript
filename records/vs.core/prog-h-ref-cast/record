@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-ref-cast
 source src/vs/core.vs
 span sha256:2950153f82e5b8d18fe17b48a5d29185c633f110ea199007f571e131e6c79923 71
-order 791
 module fn fn.wasm sha256:14d56c34301c3d7c0519f3b5cc5c1e43c1fb527d728742f563ef02b88a5f3746 774 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
@@ -13,4 +12,4 @@ leaf fn 5 "values-equal"
 leaf fn 6 "vs.core/prog-h-cast-error"
 inline vs.core/prog-h-ref?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

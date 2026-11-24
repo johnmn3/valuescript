@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-name
 source src/vs/analyzer.vs
 span sha256:569a8f8d9038f37531f9843b96097d7a00220597c6f79e24cbd1c78d5c39b889 456
-order 1171
-module fn fn.wasm sha256:e5f37643aa166ea8b1eb5caf9791ff8fd7ce4af1b5528b713eec1c78f82deea7 2210 kind=1
+module fn fn.wasm sha256:b6f094f6895177306e556a05afec7ab6f5581139d70b45c7a889c6208ea00319 2242 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "values-equal"
 leaf fn 2 "require"
@@ -13,9 +12,8 @@ leaf fn 5 "alias"
 leaf fn 6 "in-ns"
 leaf fn 7 "refer-clojure"
 leaf fn 8 "vs.analyzer-scope/sc-lookup"
-leaf fn 9 "vs.analyzer-scope/bind-scope"
-leaf fn 10 "local"
-leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 9 "local"
+leaf fn 10 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/scope-local
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
