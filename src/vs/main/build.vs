@@ -762,7 +762,8 @@
                 (errln! ctx (str "WINDOWED " (count wins) " forms=" (first (numeric-lines (first outs))) " bytes=" total
                              " peak=" (long (reduce max 0 (map (fn [l] (parse-double* (field l 3))) vrows))))))
               (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" i)))
-              (fs/write-file (str lk "/" stem ".rec") (str/join (map (fn [i] (or (fs/read-text (str lk "/r" i "/p.rec")) "")) (range (count wins)))))
+              (fs/write-file (str lk "/" stem ".rec") "")
+              (doseq [i (range (count wins))] (fs/append-file (str lk "/" stem ".rec") (or (fs/read-text (str lk "/r" i "/p.rec")) "")))
               (let [rc (link-stream ctx lk stem)]
                 (cond
                   (not= rc 0) (do (fs/rm-rf lk) rc)

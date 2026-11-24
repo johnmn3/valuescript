@@ -171,6 +171,15 @@
   [p bytes]
   (= 0 (wasi/path-write p bytes 0)))
 
+(defn append-file
+  "Appends the string `bytes` to `p` (creating it); true when it was written. Binary data is joined this way, never
+   through `str`: MEASURED (2026-11-23, the shipped pair, wasmtime 45.0.1 and the native engine alike) `str` and
+   str/join of a byte string read by wasi/path-read are not the identity when it holds NUL bytes — a 381-byte record
+   stream `01 00 00 00 00 2f …` came back 380 bytes, `2f 2f 2f 2f 2f 01 …` — and the link of such a stream stopped at
+   boot.vs pairlink's `die 92` (a record tag that is not 1), exit 92."
+  [p bytes]
+  (= 0 (wasi/path-write p bytes 1)))
+
 (defn mkdir
   "Creates the directory `p`; true when it was created (false when it exists or cannot be made)."
   [p]
