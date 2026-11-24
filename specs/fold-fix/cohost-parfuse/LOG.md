@@ -3884,7 +3884,7 @@ unit's 28 ms toward 4; the fold's 555–637 ms at 4 workers toward ~350, the mer
   read a FAMILY of shapes (a map of key -> vector of numbers, six combiners), and a program outside it — twin_parse:
   maps, a char loop — gets none of it and still takes 16 s.
 
-### 11:07–11:12 AM ET — R1d's link refused a record of mine; fixed at its source; charged
+### 11:07–11:09 AM ET — R1d's link refused a record of mine; fixed at its source; charged
 
 R1d's harvest passed (analyzer.vs, core.vs, macros.vs: 544 s, 0 E rows, stale 0) and the link's first step stopped:
 
@@ -3907,7 +3907,7 @@ change went into the build on reading alone; the inline probe, gated by hand, di
 harvest writing a span-less record for a closure inlined from another form — it should either carry the callee
 form's span or refuse at the harvest, where it costs seconds, not at the link.
 
-### 11:10–11:16 AM ET — R1d's second start failed the same way; my first reading of the cause was wrong; the change is taken back
+### 11:10–11:13 AM ET — R1d's second start failed the same way; my first reading of the cause was wrong; the change is taken back
 
 The second start (core.vs alone harvested, 34 s, 0 E rows, stale 0) stopped at the same step with TWO records:
 
@@ -3919,7 +3919,7 @@ clo-1a5d0dd7e32281b0 · clo-598455a52ce57f93`. The two closures belong to forms 
 test (leaves rt-struct-shape, values-equal) and `fr-materialise-text` / `file-range-of`'s `(finally (wasi/close fd))`
 — and the committed tree holds no `records/_` entry for either. The harvested form frames them again (it reaches
 their forms' bodies) and the harvest files what it framed under `records/_/<cid>` with no span, `order 1000000`.
-At 11:12 I wrote that a hop defn "of materialise-text!'s shape, which always linked" would cure it. That was an
+At 11:09 I wrote that a hop defn "of materialise-text!'s shape, which always linked" would cure it. That was an
 inference from a form minted whole, not harvested; the hop moved the framing and added a second closure.
 
 **Taken back** (branch 4th commit after 749a23348a; probe worktree 14b2d1d6c3 = 749a23348a's analyzer.vs and
@@ -3928,7 +3928,7 @@ of that change is the analyzer's half — the hook no longer forces the text at 
 file's string instead of two.
 
 **Charged to me:** the second start's 5 minutes, on top of the first's 9, and a wrong cause written into a commit
-message (543a9020ac) and this log at 11:12 — corrected here. The rule I broke is this file's own: a defect is
+message (543a9020ac) and this log at 11:09 — corrected here. The rule I broke is this file's own: a defect is
 re-derived before it is fixed; I fixed the first from one log line.
 **NAMED, NOT FIXED (toolchain):** a harvested form that frames a closure another form holds gets a span-less
 record, caught only at the link. Until it is fixed, the text's seal (one SHA-256 of the file) stays in the fold.
