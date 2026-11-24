@@ -7,6 +7,45 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## The session image linked natively: change list (rule 22), written before the probe build (11:26 AM ET, 2026-11-24)
+
+Branch `native-seslink` (from `7de190a6ca`). The operator's ruling: the native front links THE SESSION's dev image
+itself, no bash or Python on the path. Every change the probe build must carry, frozen here:
+
+1. `src/vs/wasm/encode.vs` (corpus): `wasm/global-set` (the value at the global's type, then `0x24 <globalidx>`; a
+   statement, in `no-fall-through?` as transpile.vs's `no-fall-through-ops` has it) and `wasm/atomic-rmw-sub`
+   (`0xfe 0x25` i32 / `0xfe 0x26` i64 at natural alignment, then the offset; typed in `ftype` beside add and cas).
+   Its records harvested through THE SESSION (`session-start.py harvest`, procedure.md §1 step 5).
+2. The probe pair: `records.py linkstream` + one `byform-link` (`:direct`) over that records tree, with
+   `/home/user/w/kleg/{kernel,runtime}.wasm` swapped in for the link only and the shipped pair's restored after.
+3. Over the probe builder: `toolchain/kernel-encode.vs` compiled, `kernel-census` over `mesh.vs` (K1), held to wabt by
+   `kernel-encode-parity` (dsl-emit + wat2wasm 1.0.39), then `records/vs.kernel.wasm.mesh` by `kernel-records`;
+   `records.py check` read after.
+4. `toolchain/serving-table.py` ported into `.vs` (`vs.toolchain.serving`, beside records/served), held byte for byte to
+   C4's `serving.tsv`.
+5. vs.main's session-image fallback: the `:redef` dev image linked in-process from the records tree when none is given,
+   cached at the bash front's place (`<cache>/vs-hosts/dev-image/<artifact sha16>-<records id16>/`).
+
+**Unit 1, measured** (one heavy job at a time, private `XDG_CACHE_HOME` / `VS_AOT_CACHE`, load 8–13 on 4 shared cores):
+
+| step                                                                                   | result                                                                                                            | when (ET)            |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `session-start.py harvest src/vs/wasm/encode.vs` (shipped builder a1e26109)            | 110 s · 3 records changed (`no-fall-through?`, `ftype`, `enc-form!`), the rest span moves · check **stale 0**     | 11:27:14–11:29:04 AM |
+| probe pair: `records.py linkstream` + `byform-link` (`:direct`, kleg kernel cc4bbbed)  | rc 0, **987 s** (template 345 s, pairlink 177 s) · `byform VALID 17965396 B sha 03c9f59e414cb1e0` · CLEAN · CLEAN | 11:30:24–11:46:51 AM |
+| shipped `kernel.wasm` / `runtime.wasm` restored after the link                         | ad3b0e7f423d5238 / cba89232d69736b6 (`git status` clean)                                                          | 11:46:51 AM          |
+| `kernel-encode.vs` compiled by the probe builder                                       | 21 s, `2d08d7393c195e90`                                                                                          | 11:47:16 AM          |
+| `kernel-census mesh.vs k1` (3 jobs)                                                    | 130 s · defns 81 · **written 81 · refused 0** · failed 0 (before: 76 written, 5 refused)                          | 11:47:16–11:49:26 AM |
+| `kernel-encode-parity` against dsl-emit + `wat2wasm` 1.0.39                            | **81/81 equal** · 0 refused · 0 differ; the wabt module 4,826 B, byte-equal to C4's `wat/mesh.wasm`               | 11:49:29 AM          |
+| `kernel-records … vs.kernel.wasm.mesh` (minter: the probe builder's sha256)            | 81 defns + context (82 records)                                                                                   | 11:49:29 AM          |
+| `records.py check records`                                                             | **stale 0 · doubled 0**; kernel-port records 3,691 (minter 03c9f59e414cb1e0: 82)                                  | 11:49:51 AM          |
+| `kernel-assemble k1 records:records/vs.kernel.wasm.mesh` (bake-cut's leg for the port) | 4,826 B, 82 functions, K1 — **byte-equal to wabt's module and to C4's**                                           | 11:49:51 AM          |
+
+What the landing re-mints of this: the 82 `vs.kernel.wasm.mesh` records (their `minter` is the probe builder, a pair
+that never ships — `kernel-records` again over the landed builder) and `vs.wasm.encode`'s three changed records with
+the corpus (minted by the shipped builder a1e26109, the tree's builder of record). Nothing else reads stale. With the
+records in the tree, bake-cut's loop takes `kernel-assemble` for mesh too, so no port of the template comes from WAT
+text any more. Not traced: this probe's template is 1,875,909 B where C4's was 1,875,908 B over the pre-harvest records.
+
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 
 Branch `native-modc`, after the table.copy unit below. Same box and private cache; one-minute load 4.2 at the end.
