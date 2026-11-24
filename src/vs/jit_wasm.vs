@@ -6093,7 +6093,21 @@
 ;; · f64.store 0x39, each align 3 and the offset; i32.trunc_sat_f64_s 0xfc 0x02
 (defn w5-raw-mem [mb opc off] (w5-op mb opc) (w5-op mb 0x03) (w5-op mb off))   ;; off below 128: one byte
 (defn w5-emit-trunc-sat [mb] (w5-op mb 0xfc) (w5-op mb 0x02))
-;; the raw handle's length (@+8: 0 for a handle of value slots, so no index is below it) and its element kind (@+12)
+;; is local lw a RAW array: a builder (w5-emit-acc-test) whose class word @+4 is exactly 1 or 2 — an i32 0 / 1. Never "non-zero":
+;; a frame-made handle (this file's own vectors, -acc-handle-new over frame-create) holds the FORM mark there and its typekey's
+;; complement @+8, where a raw handle keeps its length. MEASURED (probe pair R1's first link, 2026-11-24 6:15 AM ET): the
+;; kernel's reader took any non-zero class for raw, read the compiler's own vectors as arrays of numbers and trapped out of
+;; bounds in program/aget1 compiling the speed probe. Every arm below asks this before it reads @+8 or @+12
+(defn w5-emit-raw-test [mb lw]
+  (w5-emit-acc-test mb lw)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 4)
+  (vs.jit.wasm-builder/i32-const mb 1) (vs.jit.wasm-builder/i32-sub mb)
+  (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+;; the raw handle's length (@+8, read under w5-emit-raw-test) and its element kind (@+12)
 (defn w5-emit-raw-len [mb lw] (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 8))
 (defn w5-emit-raw-kind [mb lw] (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 12))
 ;; (kind - lo) <u 2: kind is lo or lo + 1
@@ -6140,7 +6154,7 @@
 ;; and the boxed index. A slab offset is left on the stack
 (defn w5-emit-raw-boxed-read [mb node env lw ik li]
   (let [ix (call-arg node 1) nb (numbox-scratch mb)]
-    (w5-emit-acc-test mb lw)
+    (w5-emit-raw-test mb lw)
     (vs.jit.wasm-builder/if-result-i32 mb)
     (w5-emit-raw-ix-ok mb ix env ik li lw)
     (vs.jit.wasm-builder/if-result-i32 mb)
@@ -6235,7 +6249,7 @@
   (vs.jit.wasm-builder/wasm-buffer-end mb))
 (defn w5-emit-door-arr? [mb node env]             ;; (aget L i): L an f64 array whose length bounds i
   (let [lw (local-windex mb (call-arg node 0)) ix (call-arg node 1)]
-    (w5-emit-acc-test mb lw)
+    (w5-emit-raw-test mb lw)
     (vs.jit.wasm-builder/if-result-i32 mb)
     (w5-emit-raw-ix-ok mb ix env 5 -1 lw)
     (vs.jit.wasm-builder/if-result-i32 mb)
@@ -6289,7 +6303,7 @@
     (if (or (= vt 0xF3) (= vt 0xF4))
       ;; a Double, or THE DOUBLE DOOR: the value is computed in the arm that stores it
       (do
-        (w5-emit-acc-test mb lw)
+        (w5-emit-raw-test mb lw)
         (vs.jit.wasm-builder/if-result-i32 mb)
         (w5-emit-raw-ix-ok mb ix env ik li lw)
         (vs.jit.wasm-builder/if-result-i32 mb)
@@ -6312,7 +6326,7 @@
       (let [sv (w5-raw-sv mb vt)]
         (w5-emit-as mb v env vt)
         (vs.jit.wasm-builder/local-set mb sv)
-        (w5-emit-acc-test mb lw)
+        (w5-emit-raw-test mb lw)
         (vs.jit.wasm-builder/if-result-i32 mb)
         (w5-emit-raw-ix-ok mb ix env ik li lw)
         (vs.jit.wasm-builder/if-result-i32 mb)
@@ -6382,7 +6396,7 @@
           :else (w5-emit-as-boxed mb ix env (w6-mt-host)))
     (vs.jit.wasm-builder/local-set mb li)
     ;; a raw short / int array (kinds 2 3) or float / double array (5 6) whose length bounds it
-    (w5-emit-acc-test mb lw)
+    (w5-emit-raw-test mb lw)
     (vs.jit.wasm-builder/if-result-i32 mb)
     (w5-emit-raw-ix-ok mb ix env ik li lw)
     (vs.jit.wasm-builder/if-result-i32 mb)

@@ -19685,9 +19685,12 @@
      ;; the slot to hold, so THE STORE RULE and THE READ FLOOR have no work there. MEASURED before (stream 3, LOG
      ;; 2026-11-24 12:35 AM ET, mm_ops.vs): an `aset` of a double 4,399 ns on CP18, 5,721 ns with F2's release of the
      ;; overwritten box (+30 %); the speed gate 1.06–1.13 against 1.034.
-     ;; The HANDLE says so, not the block (a SEQ view's data pointer is inside its block): the class @+4 — 0 a builder of
-     ;; value slots (every builder $acc_handle makes: it writes the 0), 1 i64 elements, 2 f64 elements — the length @+8,
-     ;; and 0 @+28. The 0 @+28 is the old readers' answer: code compiled before this (a record's inline `aget`, which
+     ;; The HANDLE says so, not the block (a SEQ view's data pointer is inside its block): the class @+4 — 1 i64 elements,
+     ;; 2 f64 elements; ANY OTHER WORD there is a builder of value slots ($acc_handle writes 0; a frame-made handle — the
+     ;; emitter's own vectors, jit_wasm.vs -acc-handle-new over frame-create — carries the FORM mark @+4 and its typekey's
+     ;; complement @+8, so the class is tested as exactly 1 or 2, never as non-zero: MEASURED, probe pair R1's first link
+     ;; read every one of the compiler's vectors raw and trapped out of bounds in aget1) — the length @+8, read only under
+     ;; that class, and 0 @+28. The 0 @+28 is the old readers' answer: code compiled before this (a record's inline `aget`, which
      ;; tests the type word and bounds the index by @+28, then loads a 4-byte slot) finds no index in bounds and calls
      ;; the row, which reads the element here. Every reader in this module reads a length through $acc_len and an element
      ;; through $acc_get; a writer that appends (accpush, accconj) first gives the handle value slots back ($acc_unraw:
@@ -19696,7 +19699,7 @@
      ;; store cannot change a value a reader already took.
      ;; ($acc_rawk, $acc_get, $acc_boxed, $acc_unraw, $acc_mkraw are defined at the module's end: no landed index moves)
      (wasm/defn- acc_len [h]
-       (wasm/if (wasm/i32-load h :offset 4) (wasm/i32-load h :offset 8) (wasm/i32-load (wasm/+ h 28))))
+       (wasm/if (wasm/<u (wasm/- (wasm/i32-load h :offset 4) 1) 2) (wasm/i32-load h :offset 8) (wasm/i32-load (wasm/+ h 28))))
      ;; THE READ FLOOR (tally.vs tl_floor_rel): every builder slot read here may hand its value out uncounted — its mark
      ;; (the depth it is read at) bounds how long pstore's release keeps an overwritten value; a copy marks too (a leak of
      ;; precision, never a free)
@@ -92757,12 +92760,16 @@
            (kernel/thw_memo_set 6 b))
          b))
      ;; THE RAW ARRAY's accessors (THE SLAB VECTOR BUILDER names them; defined here so no landed index moves)
-     (wasm/defn- acc_rawk [h] (wasm/i32-load h :offset 4))
+     ;; the handle's raw class: 1 or 2 exactly (see THE RAW ARRAY: a frame-made handle holds the FORM mark there), else 0
+     (wasm/defn- acc_rawk [h]
+       (wasm/let [m 0]
+         (wasm/set! m (wasm/i32-load h :offset 4))
+         (wasm/if (wasm/<u (wasm/- m 1) 2) m 0)))
      ;; element i of handle h, as a value: a value slot's own word ($acc_slot, which marks the read), a raw element a
      ;; fresh Long / Double (THE RAW ARRAY). i is inside the handle's length (the caller's bound)
      (wasm/defn- acc_get [h i]
        (wasm/let [k 0]
-         (wasm/set! k (wasm/i32-load h :offset 4))
+         (wasm/set! k (acc_rawk h))
          (wasm/when (wasm/zero? k) (wasm/return (acc_slot (acc_data h) i)))
          (wasm/when (wasm/= k 1)
            (wasm/return (mk_lng (wasm/i64-load (wasm/+ (wasm/+ (acc_data h) 24) (wasm/shl i 3))))))
@@ -92785,7 +92792,7 @@
      ;; array is an int array whichever way it holds its elements). Answers h
      (wasm/defn- acc_unraw [h]
        (wasm/let [n 0 d 0 od 0]
-         (wasm/when (wasm/zero? (wasm/i32-load h :offset 4)) (wasm/return h))
+         (wasm/when (wasm/zero? (acc_rawk h)) (wasm/return h))
          (wasm/set! n (wasm/i32-load h :offset 8))
          (wasm/set! d (acc_boxed h n (acc_cap_for n)))
          (wasm/set! od (acc_data h))
@@ -92801,7 +92808,10 @@
      ;; pointer is inside another handle's block). The raw block's every word is written before the handle names it
      (wasm/defn- acc_mkraw [h cls]
        (wasm/let [n 0 d 0 od 0 i 0 x 0]
-         (wasm/when (wasm/i32-load h :offset 4) (wasm/return (wasm/= (wasm/i32-load h :offset 4) cls)))
+         (wasm/when (acc_rawk h) (wasm/return (wasm/= (acc_rawk h) cls)))
+         ;; only a handle $acc_handle made is given raw words (it wrote 0 @+4; a frame-made one holds the FORM mark
+         ;; there, which the tally reads), and never a SEQ view
+         (wasm/when (wasm/i32-load h :offset 4) (wasm/return 0))
          (wasm/when (wasm/i32-load h :offset 20) (wasm/return 0))
          (wasm/set! n (wasm/i32-load (wasm/+ h 28)))
          (wasm/set! od (acc_data h))

@@ -466,9 +466,11 @@
        (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
        (wasm/= (wasm/i32-load x) 1111704385))
      ;; THE RAW ARRAY (program_runtime.vs, THE SLAB VECTOR BUILDER): a handle whose class word @+4 is 1 holds i64
-     ;; elements, 2 f64 elements, 8 B each @+24 of its data, its length @+8 and 0 @+28; 0 is a handle of value slots
+     ;; elements, 2 f64 elements, 8 B each @+24 of its data, its length @+8 and 0 @+28; any other word there is a
+     ;; handle of value slots (0, or a frame-made handle's FORM mark)
+     (wasm/defn- ec_acc_rawp [x] (wasm/<u (wasm/- (wasm/i32-load x :offset 4) 1) 2))
      (wasm/defn- ec_acc_len [x]
-       (wasm/if :- :i32 (wasm/i32-load x :offset 4) (wasm/i32-load x :offset 8) (wasm/i32-load (wasm/+ x 28))))
+       (wasm/if :- :i32 (ec_acc_rawp x) (wasm/i32-load x :offset 8) (wasm/i32-load (wasm/+ x 28))))
      (wasm/defn- ec_acc_raw [x i]   ;; raw element i of the raw handle x, a fresh box
        (wasm/let [a 0]
          (wasm/set! a (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ x 24)) 24) (wasm/shl i 3)))
@@ -479,7 +481,7 @@
          (wasm/set! i (ec_lng k))
          (wasm/set! n (ec_acc_len x))
          (wasm/when (wasm/bit-or (wasm/< i 0N) (wasm/>= i (wasm/i64-extend-i32-u n))) (wasm/unreachable))
-         (wasm/when (wasm/i32-load x :offset 4) (wasm/return (ec_acc_raw x (wasm/i32-wrap-i64 i))))
+         (wasm/when (ec_acc_rawp x) (wasm/return (ec_acc_raw x (wasm/i32-wrap-i64 i))))
          ;; THE READ FLOOR (tally.vs): a builder's slot handed out uncounted — its depth marked inline (same module: no call)
          (wasm/global-set ThreadUnsafe_TALLY_RMASK
            (wasm/bit-or (wasm/global-get ThreadUnsafe_TALLY_RMASK)
@@ -2897,7 +2899,7 @@
          (wasm/set! n (ec_acc_len a))
          (wasm/set! d (wasm/i32-load (wasm/+ a 24)))
          (wasm/block dl (wasm/loop l (wasm/br-if dl (wasm/>=u i n))
-           (wasm/set! r (ec_vpush r (wasm/if :- :i32 (wasm/i32-load a :offset 4)
+           (wasm/set! r (ec_vpush r (wasm/if :- :i32 (ec_acc_rawp a)
                                       (ec_acc_raw a i)   ;; THE RAW ARRAY: the element boxed
                                       (wasm/i32-load (wasm/+ (wasm/+ d 24) (wasm/shl i 2))))))
            (wasm/set! i (wasm/+ i 1)) (wasm/br l)))

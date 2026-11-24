@@ -3473,3 +3473,36 @@ ONE build carries (the tree at this entry's commit; nothing is added after the k
 Long to no double parameter); VS's row coerces it and stores 5.0 (core.vs prog-h-aset-coerce, written to VSv1's typed
 arrays). The inline store keeps the row's answer exactly, whichever path runs; the test asserts neither. Changing the
 row's contract is `aset`'s own unit (the kind-by-class matrix of Reflector.paramArgTypeMatch), not F2's fix.
+
+### 6:15–6:40 AM ET — R1's first link: a defect of this fix, found at the gate, root-caused, fixed. One rebuild, charged
+
+R1's phases ran clean to the land: kernel-rebuild 260 s (K1 5b00ef71f2fd2d86, 403,637 B; `hm_cur_init`, `thw_pin_top`,
+`tally_store_rel` exported), runtime leg 54 s (cba89232, unchanged), boot re-encoded 481/481 equal, program_runtime
+**3,076/3,076 equal** (341 s), harvest 896 s · **0 E rows · stale 0**, linkstream 4 s, byform-link 537 s **VALID**
+(17,726,082 B, sha eec1235c51deb9a3; unresolved callees CLEAN, arm check CLEAN), SYMTAB-VERIFY OK twice — then
+`SPEED-GATE: UNMEASURED — the NEW pair eec1235c51deb9a3 cannot compile the probe`.
+
+The trap (speed/compile-new.log, names from valuescript.names): `out of bounds memory access` under
+`vs.jit.wasm-numtype/infer-type -> vs.core/-c2-nth2 -> coll-nth-total -> coll-node? -> program/aget1 -> acc_get`.
+Cause, read in the tree: **the builder handle has a second maker.** The emitter's own vectors are
+`(frame-create 'ACCB' 2)` (jit_wasm.vs -acc-handle-new), and program_runtime.vs `fcre` writes THE FORM MARK @+4 and the
+typekey's complement @+8 on every block it makes — the two words this fix took for free and gave to the raw class and
+the raw length. `acc_rawk` read "non-zero @+4" as raw, so every one of the compiler's vectors was an array of numbers.
+I searched the makers by the constant's decimal spelling (1111704385) and missed the one that spells it 0x42434341
+through `frame-create`: mine.
+
+Fixed at the producer (kernel and both code generators): the class is tested as **exactly 1 or 2** — `acc_rawk`,
+`acc_len`, `acc_get`, `acc_unraw`, eve_core's `ec_acc_rawp` — `acc_mkraw` gives raw words only to a handle `acc_handle`
+made (0 @+4), and every inline arm asks `w5-emit-raw-test` / `d-raw-test` (a builder whose class word is 1 or 2)
+before it reads @+8 or @+12; a frame-made handle's @+8 would have bounded any index and its @+12 is unwritten. The
+makers in the linked pair, all read now: `acc_handle` (0 @+4), `fcre` (the FORM mark), eve_core `ec_arr_new` (0).
+kernel_collections.vs's `-acc-handle` has no record in the tree (the JS runtime's twin).
+
+**Charged (rule 22):** the rebuild is this defect's — kernel leg, program_runtime re-encode, the two emitter files'
+harvest, link, land. Lost: the first attempt's link 537 s + land 165 s and the kernel leg 314 s + re-encode 381 s run
+twice — 23 min. The harvest of analyzer / core / macros / runtime-abi stands (their records are in the probe tree).
+
+**A reader not taught, named:** the link's `u.m1` / `u.mp` / `u.mc` legs (`(.map arr f)`, a `{:vs/lang true}`
+namespace's interop; toolchain bake.vs slab-io-arm) read a builder's length @+28 and 4-byte slots. A raw array reads
+empty there. No Clojure program reaches it (a Java array has no `.map`); it is the link's arm to teach, not this
+build's.

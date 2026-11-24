@@ -1244,7 +1244,13 @@
 
 ;; ══ THE RAW ARRAY IN THE EMITTER — the DSL twins of jit_wasm.vs's w5-emit-raw-* / w5-door-* / w5-emit-aset-stmt, form for
 ;; form (every decision is jw/'s: w5-raw-ix-kind, w5-aset-stmt-vt, w5-door-leaf, w5-door-op, w5-raw-read-ik) ══
-(defn d-raw-len "w5-emit-raw-len: the raw handle's length @+8 (0 for a handle of value slots)" [lw]
+(defn d-raw-test
+  "w5-emit-raw-test: local lw (its DSL name) is a RAW array — a builder whose class word @+4 is exactly 1 or 2"
+  [lw]
+  (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/- (cu/dsl-list4 'wasm/i32-load lw :offset 4) 1) 2)
+                0))
+(defn d-raw-len "w5-emit-raw-len: the raw handle's length @+8 (read under d-raw-test)" [lw]
   (cu/dsl-list4 'wasm/i32-load lw :offset 8))
 (defn d-raw-kind "w5-emit-raw-kind: the handle's element kind @+12" [lw]
   (cu/dsl-list4 'wasm/i32-load lw :offset 12))
@@ -1326,7 +1332,7 @@
   "w5-emit-door-arr?: (aget L i) — L an f64 array whose length bounds i"
   [cx node env]
   (let [lw (lsym (jw/local-windex (cx-mb cx) (jw/call-arg node 0))) ix (jw/call-arg node 1)]
-    (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+    (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test lw)
                   (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env 5 -1 lw)
                                 (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) 2)
                                 0)
@@ -1365,7 +1371,7 @@
         ik (jw/w5-raw-ix-kind mb ix env) li (if (or (= ik 1) (= ik 5)) -1 (jw/local-windex mb ix))
         vt (jw/w5-aset-stmt-vt mb node env) t (lsym (jw/w5-mmap-scratch mb))]
     (if (or (= vt 0xF3) (= vt 0xF4))
-      (let [g0 (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+      (let [g0 (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test lw)
                              (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw) (d-raw-kind= lw 6) 0)
                              0)
             g (if (= vt 0xF4) (d-door-guard cx v env g0) g0)]
@@ -1378,7 +1384,7 @@
         (cu/dsl-list3 'wasm/do
                       (cu/dsl-list3 'wasm/set! sv (cu/pair-form (d-emit-as cx v env vt)))
                       (cu/dsl-list6 'wasm/if :- :none
-                                    (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                                    (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test lw)
                                                   (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw) (d-raw-kind-ok vt sv lw) 0)
                                                   0)
                                     (d-raw-store cx ix env ik li lw vt sv)
@@ -1402,7 +1408,7 @@
   [cx node env lw ik li]
   (let [mb (cx-mb cx) ix (jw/call-arg node 1) nb (lsym (jw/numbox-scratch mb))]
     (cu/dsl-list6 'wasm/if :- :i32
-                  (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                  (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test lw)
                                 (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw)
                                               (cu/dsl-list3 'wasm/bit-or (d-raw-kind2 lw 2) (d-raw-kind2 lw 5))
                                               0)
@@ -1427,7 +1433,7 @@
                              (cu/pair-form (cond (= ik 3) (d-emit-as cx ix env 0x7c)
                                                  (= ik 2) (d-emit-as cx ix env 0x7f)
                                                  :else (d-emit-as-boxed cx ix env host-type))))
-        ok (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+        ok (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test lw)
                          (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw)
                                        (cu/dsl-list3 'wasm/bit-or (d-raw-kind2 lw 2) (d-raw-kind2 lw 5))
                                        0)
