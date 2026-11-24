@@ -5577,19 +5577,123 @@
           (-kw "combiner-shape")
           (-agg-extract-3 split acc rowp bang? merge? (-vec3 updf nf ops)))))))
 
+;; ── THE DESTRUCTURING READING (2026-11-24) ────────────────────────────────────
+;; A step that takes its row and its stored value apart with vector destructuring in a let says what the step that
+;; destructures the row in its parameter and reads the stored value by (nth s j) says: MEASURED before (CP18, v500k,
+;; probes/gen/twin_let.vs — the 1BRC step written (let [[station t] row old (get acc station)] (if old (let [[lo sum
+;; hi n] old] (assoc! …)) (assoc! …)))): refused :step-shape, the fold as written, 3.9-4.4 s against 18 ms for the
+;; same step spelled the other way. The two readings below are for the shape gate only (never emitted — the lowering
+;; is made from the extracted fields, and a deopt runs the step as written): a reading that does not fit the field
+;; language is refused as before, so a pattern that shadows the key, the value or the accumulator can only refuse.
+;; is p a vector pattern of plain, distinct bare symbols (no &, no :as, nothing nested)
+(defn- -agg-plain-pattern? [p]
+  (if (vs.form-runtime/isVector p)
+    (let [n (vs.form-runtime/formCount p)]
+      (if (> n 0)
+        (loop [i 0]
+          (if (< i n)
+            (let [e (-fnth p i)]
+              (if (if (reader-symbol? e)
+                    (if (nil? (reader-symbol-ns e)) (not (-val-eq (reader-symbol-name e) "&")) false)
+                    false)
+                (if (loop [j 0]
+                      (if (< j i)
+                        (if (-val-eq (reader-symbol-name (-fnth p j)) (reader-symbol-name e)) false (recur (+ j 1)))
+                        true))
+                  (recur (+ i 1))
+                  false)
+                false))
+            true))
+        false))
+    false))
+;; the occurrences in f of a symbol named nm (any position, quoted or not)
+(defn- -agg-sym-count [f nm]
+  (if (reader-symbol? f)
+    (if (-val-eq (reader-symbol-name f) nm) 1 0)
+    (if (or (vs.form-runtime/isList f) (vs.form-runtime/isVector f))
+      (loop [i 0 c 0]
+        (if (< i (vs.form-runtime/formCount f)) (recur (+ i 1) (+ c (-agg-sym-count (-fnth f i) nm))) c))
+      0)))
+;; [rowp' body'] — a symbol row param taken apart by the body's own let, (let [… [k v] ROW …] B), ROW named nowhere
+;; else and no earlier binding of the let binding k or v: the pair as the row's pattern and the let without that
+;; binding (the body itself when it was the only one), as (fn [acc [k v]] …) writes it. Anything else: unchanged.
+(defn- -agg-hoist-row [rowp body]
+  (if (if (reader-symbol? rowp)
+        (if (vs.form-runtime/isList body)
+          (if (-val-eq (-agg-head body) "let")
+            (if (= (vs.form-runtime/formCount body) 3) (vs.form-runtime/isVector (-fnth body 1)) false)
+            false)
+          false)
+        false)
+    (let [bv (-fnth body 1)
+          nb (vs.form-runtime/formCount bv)
+          rn (reader-symbol-name rowp)
+          j (loop [i 0]
+              (if (< (+ i 1) nb)
+                (let [p (-fnth bv i) x (-fnth bv (+ i 1))]
+                  (if (if (reader-symbol? x) (-val-eq (reader-symbol-name x) rn) false)
+                    (if (if (-agg-plain-pattern? p) (= (vs.form-runtime/formCount p) 2) false) i -1)
+                    (recur (+ i 2))))
+                -1))]
+      (if (if (< j 0) false (= 1 (-agg-sym-count body rn)))
+        (let [p (-fnth bv j)
+              clash (loop [i 0]
+                      (if (< i j)
+                        (if (if (> (-agg-sym-count (-fnth bv i) (reader-symbol-name (-fnth p 0))) 0)
+                              true
+                              (> (-agg-sym-count (-fnth bv i) (reader-symbol-name (-fnth p 1))) 0))
+                          true
+                          (recur (+ i 2)))
+                        false))
+              rest (-make-vector (loop [i 0 a (-acc0)]
+                                   (if (< i nb)
+                                     (recur (+ i 1) (if (if (= i j) true (= i (+ j 1))) a (-acc-push a (-fnth bv i))))
+                                     a)))]
+          (if clash
+            (-vec2 rowp body)
+            (-vec2 p (if (= (vs.form-runtime/formCount rest) 0) (-fnth body 2) (-list3 (-fnth body 0) rest (-fnth body 2))))))
+        (-vec2 rowp body)))
+    (-vec2 rowp body)))
+;; a hit branch written (let [[f0 f1 …] S] E), S the stored value's symbol: E with each fj read as (nth S j) — the
+;; field language's own spelling. Any other branch: unchanged.
+(defn- -agg-fields-reading [branch s]
+  (if (if (vs.form-runtime/isList branch)
+        (if (-val-eq (-agg-head branch) "let")
+          (if (= (vs.form-runtime/formCount branch) 3)
+            (if (vs.form-runtime/isVector (-fnth branch 1)) (= (vs.form-runtime/formCount (-fnth branch 1)) 2) false)
+            false)
+          false)
+        false)
+    (let [p (-fnth (-fnth branch 1) 0)
+          x (-fnth (-fnth branch 1) 1)]
+      (if (if (-agg-plain-pattern? p)
+            (if (reader-symbol? x) (-val-eq (reader-symbol-name x) (reader-symbol-name s)) false)
+            false)
+        (loop [j 0 e (-fnth branch 2)]
+          (if (< j (vs.form-runtime/formCount p))
+            (recur (+ j 1) (-agg-subst e (-fnth p j) (-list3 (-sym "nth") s j)))
+            e))
+        branch))
+    branch))
+
 (defn- -agg-extract [parts mode bang? merge?]
   (let [params (-fnth parts 1)
-        body0 (-fnth parts 2)]
+        body00 (-fnth parts 2)]
     (if (not (= (vs.form-runtime/formCount params) 2))
       (-kw "step-shape")
       (let [acc (-fnth params 0)
-            rowp (-fnth params 1)
+            hr (if merge? (-vec2 (-fnth params 1) body00) (-agg-hoist-row (-fnth params 1) body00))
+            rowp (-fnth hr 0)
+            body0 (-fnth hr 1)
             binds (if (reader-symbol? acc) (-agg-row-bindings rowp) nil)]
         (if (nil? binds)
           (-kw "step-shape")
           (let [body (-agg-subst (-agg-subst body0 (-fnth binds 0) (-agg-ksym))
                                  (-fnth binds 1) (-agg-vsym))
-                split (-agg-get-split body acc)]
+                split0 (-agg-get-split body acc)
+                split (if (nil? split0)
+                        nil
+                        (-vec3 (-fnth split0 0) (-agg-fields-reading (-fnth split0 1) (-fnth split0 0)) (-fnth split0 2)))]
             (if (nil? split)
               (-kw "step-shape")
               (-agg-extract-2 split acc rowp mode bang? merge?))))))))
