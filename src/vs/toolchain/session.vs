@@ -290,9 +290,26 @@
                 (recur todo (conj stack [x (get deps x)]) (assoc state x 1) out)
                 (recur todo stack state out)))))))))
 
+(defn- backslash-before
+  "the first backslash in t at or past p and before e, or -1 — searched within [p, e) only: a file of many strings and
+   few backslashes (program_runtime.vs: 112,640 quotes, 160 backslash lines) made an unbounded search quadratic"
+  [t p e]
+  (if (< p e) (let [b (find-str (subs t p e) "\\" 0)] (if (>= b 0) (+ p b) -1)) -1))
+
+(defn- string-end
+  "the position past a string's closing quote, the string's body starting at p (records.py's scan: a backslash skips
+   the byte after it); past n when it never closes"
+  [t p n]
+  (loop [p p]
+    (let [q (find-str t "\"" p) b (backslash-before t p (if (< q 0) n q))]
+      (cond (>= b 0) (recur (+ b 2))
+            (< q 0) (inc (max p n))
+            :else (inc q)))))
+
 (defn split-forms
   "a source's top-level forms, as bytes (records.py split_forms: comments, strings, chars, brackets; a byte is a
-   Latin-1 character to its space and alphanumeric tests)"
+   Latin-1 character to its space and alphanumeric tests). Comments and strings are crossed by search, the rest a byte
+   at a time"
   [t]
   (let [n (count t)
         piece (fn [s e] (subs t s (min e n)))]
@@ -301,10 +318,8 @@
         (if (>= start 0) (conj out (subs t start)) out)
         (let [c (vs.core/rt-str-byte-at t i)]
           (cond
-            (= c 59) (recur (let [j (index-of t 10 i)] (if (< j 0) n j)) depth start out)
-            (= c 34) (let [st (if (< start 0) i start)
-                           j (inc (loop [j (inc i)]
-                                    (if (and (< j n) (not= (vs.core/rt-str-byte-at t j) 34)) (recur (if (= (vs.core/rt-str-byte-at t j) 92) (+ j 2) (inc j))) j)))]
+            (= c 59) (recur (let [j (find-str t "\n" i)] (if (< j 0) n j)) depth start out)
+            (= c 34) (let [st (if (< start 0) i start) j (string-end t (inc i) n)]
                        (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
             (= c 92) (let [st (if (< start 0) i start)
                            j (loop [j (+ i 2)] (if (and (< j n) (py-alnum? (vs.core/rt-str-byte-at t j))) (recur (inc j)) j))]
@@ -318,35 +333,51 @@
                                           (recur (inc i) depth start out))
             :else (recur (inc i) depth (if (< start 0) i start) out)))))))
 
+(defn- cp-len
+  "the byte length of the UTF-8 character at p (1 past the end or for a stray byte)"
+  [t p n]
+  (let [c (vs.core/rt-str-byte-at t p)
+        k (cond (< c 128) 1 (< c 224) 2 (< c 240) 3 :else 4)]
+    (if (> (+ p k) n) 1 k)))
+
+(defn- cp-at "the code point at p" [t p] (if (< (vs.core/rt-str-byte-at t p) 128) (vs.core/rt-str-byte-at t p) (first (utf8-at t p))))
+
+(defn- text-string-end
+  "the position past a string's closing quote as ses.py's text scan finds it, the body starting at p: a backslash
+   skips itself and the character after it; n when it never closes"
+  [t p n]
+  (loop [p p]
+    (let [q (find-str t "\"" p) b (backslash-before t p (if (< q 0) n q))]
+      (cond (>= b 0) (recur (if (< (inc b) n) (+ b 1 (cp-len t (inc b) n)) (inc b)))
+            (< q 0) n
+            :else (inc q)))))
+
 (defn split-forms-text
   "a source's top-level forms as ses.py splits its text (session-start.py split_forms_text), each as its bytes: a
-   comment runs through its newline, a string does not end a form, a character literal skips two characters"
+   comment runs through its newline, a string does not end a form, a character literal skips two characters.
+   Comments and strings are crossed by search, the rest a character at a time"
   [t]
   (let [n (count t)
-        adv (fn [i k] (loop [i i k k] (if (or (= k 0) (>= i n)) i (recur (+ i (second (utf8-at t i))) (dec k)))))
         piece (fn [s e] (subs t s (min e n)))]
-    (loop [i 0 depth 0 start -1 in-str false in-cmt false out []]
+    (loop [i 0 depth 0 start -1 out []]
       (if (>= i n)
         (if (>= start 0) (conj out (subs t start)) out)
-        (let [[c k] (utf8-at t i)]
+        (let [c (cp-at t i) k (cp-len t i n)]
           (cond
-            in-cmt (recur (+ i k) depth start in-str (not= c 10) out)
-            in-str (cond (= c 92) (recur (adv i 2) depth start true false out)
-                         (= c 34) (recur (+ i k) depth start false false out)
-                         :else (recur (+ i k) depth start true false out))
-            (= c 59) (recur (+ i k) depth start false true out)
-            (= c 34) (recur (+ i k) depth (if (< start 0) i start) true false out)
+            (= c 59) (recur (let [j (find-str t "\n" i)] (if (< j 0) n (inc j))) depth start out)
+            (= c 34) (recur (text-string-end t (inc i) n) depth (if (< start 0) i start) out)
             (= c 92) (let [st (if (< start 0) i start)
-                           j (loop [j (adv i 2)] (if (and (< j n) (py-alnum? (first (utf8-at t j)))) (recur (+ j (second (utf8-at t j)))) j))]
-                       (if (= depth 0) (recur j depth -1 false false (conj out (piece st j))) (recur j depth st false false out)))
-            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start) false false out)
+                           j (if (< (inc i) n) (+ i 1 (cp-len t (inc i) n)) (inc i))
+                           j (loop [j j] (if (and (< j n) (py-alnum? (cp-at t j))) (recur (+ j (cp-len t j n))) j))]
+                       (if (= depth 0) (recur j depth -1 (conj out (piece st j))) (recur j depth st out)))
+            (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc depth) (if (< start 0) i start) out)
             (or (= c 41) (= c 93) (= c 125)) (if (and (= depth 1) (>= start 0))
-                                                (recur (inc i) 0 -1 false false (conj out (subs t start (inc i))))
-                                                (recur (inc i) (dec depth) start false false out))
+                                                (recur (inc i) 0 -1 (conj out (subs t start (inc i))))
+                                                (recur (inc i) (dec depth) start out))
             (or (py-space? c) (= c 44)) (if (and (= depth 0) (>= start 0))
-                                          (recur (+ i k) depth -1 false false (conj out (subs t start i)))
-                                          (recur (+ i k) depth start false false out))
-            :else (recur (+ i k) depth (if (< start 0) i start) false false out)))))))
+                                          (recur (+ i k) depth -1 (conj out (subs t start i)))
+                                          (recur (+ i k) depth start out))
+            :else (recur (+ i k) depth (if (< start 0) i start) out)))))))
 
 ;; ── a form's defined name (session-start.py DEF_HEAD, its backtracking order) ──────────────────────────────────────
 
