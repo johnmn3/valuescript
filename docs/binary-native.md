@@ -80,7 +80,10 @@ None of these was a real choice: each follows from "default to Clojure" and the 
   designed to be an efficient wire format... That was the plan for them."): the disk form is eve's flat `EVS1`
   chunks. Open inside that: FORMAT-V1 §12 defers the persistent spine over chunk leaves and the directory's zone maps,
   so a flat value larger than a chunk is rewritten whole on any interior edit; the rope (B3) is that spine, its leaves
-  chunks. Per eve `doc/flat/STATUS.md:84` the research ran on no disk domain and no second process; IMPL-PLAN H1 is
+  chunks. One binary encoding (operator, same day: "the scalar binary blob that gets written in to the disk atom
+  persistent blob store should be the same as we store in flat data and on disk. Those binary on disk types should not
+  be different."): a binary value's bytes are the same in an atom's blob store, a flat chunk and a file, moved by
+  copy, never re-encoded. Per eve `doc/flat/STATUS.md:84` the research ran on no disk domain and no second process; IMPL-PLAN H1 is
   the disk-domain lane.
 - **The leaf width and the flat/rope threshold**: measured, not chosen here.
 
