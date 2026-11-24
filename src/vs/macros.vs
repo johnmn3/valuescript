@@ -6635,10 +6635,11 @@
 (defn- -wb-ld [nm a] (-list2 (vs.reader-host/sym nm "mmap") a))
 ;; ((h xor w) * 16777619) and 0xFFFFFFFF
 (defn- -wb-step [h w m32] (-wb "bit-and" (-wb "*" (-wb "bit-xor" h w) 16777619) m32))
-;; the names the byte loop binds for the row: [m32 seed mask ctrl slots stride]
+;; the names the byte loop binds for the row: [m32 seed mask ctrl slots stride m1] — m1 a LONG LOCAL holding -1
 (defn- -wb-tab-syms [k]
-  (-make-vector (-acc6 (-agg-t "bm32" k) (-agg-t "bseed" k) (-agg-t "bmask" k) (-agg-t "bctrl" k) (-agg-t "bslots" k)
-                       (-agg-t "bstride" k))))
+  (-make-vector (-acc-push (-acc6 (-agg-t "bm32" k) (-agg-t "bseed" k) (-agg-t "bmask" k) (-agg-t "bctrl" k)
+                                  (-agg-t "bslots" k) (-agg-t "bstride" k))
+                           (-agg-t "bm1" k))))
 (defn- -wc-probe-hash [k kp kn]
   (let [ts (-wb-tab-syms k) m32 (-fnth ts 0) seed (-fnth ts 1)
         i (-agg-t "bhi" k) h (-agg-t "bhh" k) j (-agg-t "bhj" k) g (-agg-t "bhg" k)]
@@ -6652,7 +6653,7 @@
                             (-wb-if (-wb "<" j kn)
                                     (-list3 (-sym "recur") (-wb "+" j 1) (-wb-step g (-wb-ld "u8" (-wb "+" kp j)) m32))
                                     g))))))
-;; 1 when the n bytes at a and at kp are equal, else 0
+;; 1 when the n bytes at a and at kp are equal, else 0 — a an EXPRESSION (the slot's key address), written at each use
 (defn- -wc-probe-memeq [k a kp kn]
   (let [e (-agg-t "bei" k) f (-agg-t "bej" k)]
     (-list3 (-sym "loop") (-vec2 e 0)
@@ -6666,40 +6667,55 @@
                                             (-list2 (-sym "recur") (-wb "+" f 1))
                                             0)
                                     1))))))
-(defn- -wc-probe-inline [k kp kn]
+;; THE SHAPE IS MEASURED, NOT CHOSEN (2026-11-24, probe pair R1c: hand-written copies of this text under VS_RUNG=why
+;; and timed over v500k — specs/fold-fix/probes/gen/probe_inline_check.vs, and the LOG's 10:39-11:00 AM entries).
+;; The emitter keeps a local raw only while no binding it shares a slot with has another valtype (jit_wasm.vs
+;; w5-demote-type), a let is a raw value only when the whole let is pure (w5-rung-let-mt), and one boxed local turns
+;; every compare and memory read over it into a call. Written first with the walk's byte, slot address and hit flag
+;; let-bound inside the walk, and then with the slot bound to an if over a let, the frame read `SCOPE-OPEN … loop
+;; first-impure=boxed-arm:mmap/i32` and `…=call:vs.core/num-lt` and ran slower than the kernel probe it replaced. So
+;; the text is FLAT: four bindings, each a loop or plain arithmetic, in the row's own let, as the line's end already
+;; is ((let [le (loop …)] …)) —
+;;   hh   the hash, a loop (its tail bytes a second loop in its exit)
+;;   h32  hh xor-folded;  tag  h32 >> 25
+;;   slot the walk, a loop that binds nothing but its two variables: the key guard, the ctrl byte, the stored hash
+;;        and length and the byte compare are tests written inline, the slot's address is written out at each use, and
+;;        "none" is the long local m1, never the literal -1 joined with a long.
+;; -wc-probe-binds answers those eight forms (name init, four times) for the row's binding vector.
+(defn- -wc-probe-binds [k kp kn slot]
   (let [ts (-wb-tab-syms k) m32 (-fnth ts 0) mask (-fnth ts 2) ctrl (-fnth ts 3) slots (-fnth ts 4) stride (-fnth ts 5)
-        c0 (-agg-t "bc0" k) hh (-agg-t "bh" k) h32 (-agg-t "bh32" k) tag (-agg-t "btag" k) idx (-agg-t "bidx" k)
-        n (-agg-t "bn" k) c (-agg-t "bc" k) s (-agg-t "bs" k) a (-agg-t "bka" k) hit (-agg-t "bhit" k)
+        m1 (-fnth ts 6)
+        hh (-agg-t "bh" k) h32 (-agg-t "bh32" k) tag (-agg-t "btag" k) idx (-agg-t "bidx" k) n (-agg-t "bn" k)
+        s (-wb "+" slots (-wb "*" idx stride))
+        cb (-wb-ld "u8" (-wb "+" ctrl idx))
+        c0 (-wb-ld "u8" kp)
+        ;; a key this text reads: 0 < kn < 4097 and its first byte none of 58, 3..7
+        guard (-wb-if (-wb "<" 0 kn)
+                      (-wb-if (-wb "<" kn 4097)
+                              (-wb-if (-wb "=" c0 58) false (-wb-if (-wb "<" 2 c0) (-wb-if (-wb "<" c0 8) false true) true))
+                              false)
+                      false)
         walk (-list3 (-sym "loop") (-vec4 idx (-wb "bit-and" h32 mask) n 0)
-                     (-list3 (-sym "let") (-vec2 c (-wb-ld "u8" (-wb "+" ctrl idx)))
-                             (-wb-if (-wb "=" c 128)
-                                     -1
-                                     (-list3 (-sym "let")
-                                             (-vec4 s (-wb "+" slots (-wb "*" idx stride))
-                                                    hit (-wb-if (-wb "=" c tag)
-                                                                (-wb-if (-wb "=" (-wb "bit-and" (-wb-ld "i32" s) m32) h32)
-                                                                        (-wb-if (-wb "=" (-wb-ld "i32" (-wb "+" s 8)) kn)
-                                                                                (-list3 (-sym "let")
-                                                                                        (-vec2 a (-wb-ld "i32" (-wb "+" s 4)))
-                                                                                        (-wc-probe-memeq k a kp kn))
-                                                                                0)
-                                                                        0)
-                                                                0))
-                                             (-wb-if (-wb "=" hit 1)
-                                                     s
-                                                     (-wb-if (-wb "<" n 4096)
-                                                             (-list3 (-sym "recur") (-wb "bit-and" (-wb "+" idx 1) mask) (-wb "+" n 1))
-                                                             -1))))))]
-    (-wb-if (-wb-if (-wb "<" 0 kn) (-wb "<" kn 4097) false)
-            (-list3 (-sym "let") (-vec2 c0 (-wb-ld "u8" kp))
-                    (-wb-if (-wb-if (-wb "=" c0 58) true (-wb-if (-wb "<" 2 c0) (-wb "<" c0 8) false))
-                            -1
-                            (-list3 (-sym "let")
-                                    (-vec6 hh (-wc-probe-hash k kp kn)
-                                           h32 (-wb "bit-xor" hh (-wb "unsigned-bit-shift-right" hh 16))
-                                           tag (-wb "unsigned-bit-shift-right" h32 25))
-                                    walk)))
-            -1)))
+                     (-wb-if guard
+                             (-wb-if (-wb "=" cb 128)
+                                     m1
+                                     (-wb-if (-wb-if (-wb "=" cb tag)
+                                                     (-wb-if (-wb "=" (-wb "bit-and" (-wb-ld "i32" s) m32) h32)
+                                                             (-wb-if (-wb "=" (-wb-ld "i32" (-wb "+" s 8)) kn)
+                                                                     (-wb "=" 1 (-wc-probe-memeq k (-wb-ld "i32" (-wb "+" s 4)) kp kn))
+                                                                     false)
+                                                             false)
+                                                     false)
+                                             s
+                                             (-wb-if (-wb "<" n 4096)
+                                                     (-list3 (-sym "recur") (-wb "bit-and" (-wb "+" idx 1) mask) (-wb "+" n 1))
+                                                     m1)))
+                             m1))]
+    (-make-vector (-acc-push (-acc-push (-acc6 hh (-wc-probe-hash k kp kn)
+                                               h32 (-wb "bit-xor" hh (-wb "unsigned-bit-shift-right" hh 16))
+                                               tag (-wb "unsigned-bit-shift-right" h32 25))
+                                        slot)
+                             walk))))
 
 ;; T compiled under env: a form answering true (deopt this row) or false (the row is in the table); nil when refused.
 ;; cx2's seventh item, when there, is the MODE: 1 the hit-only row over THE INLINE PROBE (true = this row is not a hit
@@ -6747,8 +6763,11 @@
             (let [kp (-agg-t "bkp" k)
                   kn (-agg-t "bkn" k)]
               (-list3 (-sym "let")
-                      (-make-vector (-acc6 kp (-list3 (-sym "+") base ks) kn (-list3 (-sym "-") ke ks)
-                                           slot (-wc-probe-inline k kp kn)))
+                      (-make-vector
+                        (loop [i 0
+                               pb (-wc-probe-binds k kp kn slot)
+                               a (-acc4 kp (-list3 (-sym "+") base ks) kn (-list3 (-sym "-") ke ks))]
+                          (if (< i (vs.form-runtime/formCount pb)) (recur (+ i 1) pb (-acc-push a (-fnth pb i))) a)))
                       (-list4 (-sym "if") (-list3 (-core-sym "<") slot 0)
                               true
                               (-list3 (-sym "let") (-make-vector ws) stores))))
@@ -6891,7 +6910,7 @@
                           (-list4 (-sym "if") (-list3 (-sym "<") p lim)
                                   (-list3 (-sym "let") lece
                                           (-list4 (-sym "if") row1 p (-list2 (-sym "recur") (-list3 (-sym "+") le 1))))
-                                  -1))
+                                  (-fnth ts 6)))
             outer (-list3 (-sym "loop") (-vec2 q0 (-list2 (-sym "long") (-sym "lo0")))
                           (-list3 (-sym "let")
                                   (-make-vector
@@ -6912,21 +6931,16 @@
         (-list4 (-sym "defn") (-sym nm)
                 (-make-vector (-acc6 tab leaf (-sym "base0") (-sym "lo0") (-sym "hi0") (-sym "lim0")))
                 (-list3 (-sym "let")
+                        ;; [base hi lim  tb (long tab)  m32 2^32-1  seed 2166136261 (FNV-1a's basis, as two i32s)  m1 -1]
                         (-make-vector
-                          (-acc-push
-                            (-acc-push
-                              (-acc-push
-                                (-acc-push
-                                  (-acc-push
-                                    (-acc-push (-acc6 base (-list2 (-sym "long") (-sym "base0"))
-                                                      hi (-list2 (-sym "long") (-sym "hi0"))
-                                                      lim (-list2 (-sym "long") (-sym "lim0")))
-                                               tb)
-                                    (-list2 (-sym "long") tab))
-                                  (-fnth ts 0))
-                                (-wb "-" (-wb "bit-shift-left" 1 32) 1))
-                              (-fnth ts 1))
-                            (-wb "+" 2147483647 18652614)))
+                          (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push
+                            (-acc6 base (-list2 (-sym "long") (-sym "base0"))
+                                   hi (-list2 (-sym "long") (-sym "hi0"))
+                                   lim (-list2 (-sym "long") (-sym "lim0")))
+                            tb) (-list2 (-sym "long") tab))
+                            (-fnth ts 0)) (-wb "-" (-wb "bit-shift-left" 1 32) 1))
+                            (-fnth ts 1)) (-wb "+" 2147483647 18652614))
+                            (-fnth ts 6)) (-wb "-" (-wb "-" tb tb) 1)))
                         outer))))))
 
 ;; VS_BYTEROW=trace: the arm's answer wrapped in one BYTEROW line a chunk — the loop's name and where it stopped
