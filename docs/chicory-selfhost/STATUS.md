@@ -1,9 +1,107 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 7:31 PM ET (the section below); before it, 5:14 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 7:58 PM ET (vs.main, the section below); before it, 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## vs.main — the `vs` front and its program composition in VS (BUILD-CUTOVER §5a groups 1–2; 7:58 PM ET)
+
+Branch `wip/vs-main-2` (from `819a7903b7`). This box, 2026-11-23: wasmtime 45.0.1, the shipped pair, `bin/vs`, 4 cores; at most
+three runs at once (each a single-threaded wasmtime or bash process; compiles with VS_COMPILE_JOBS=1). No landing: none of the new namespaces is a corpus file (docs/build.md) or carried by the artifact
+(its symbol table's 41 namespaces), so a program that requires one has its source compiled in front of it, as vs.cli's.
+
+**Files.** `src/vs/main.vs` (`vs.main`: the front), `src/vs/main/read.vs` (`vs.main.read`: scripts/cljs-ns's reader —
+requires, guarded, gitdeps, scan — and the leg's awk scanners code_text, ns_form_src, first_form_is_ns, the top-level
+require grep), `src/vs/main/fs.vs` (`vs.main.fs`: the WASI file arms and bash's path arithmetic), `src/vs/main/compose.vs`
+(`vs.main.compose`: file_dialect, read_dialect, ns_requires, requires_of, lib_roots, eve_vs_roots, lib_path,
+eve_internal_requirer, lib_chain, foreign_dirs, art_has_ns over the sealed symbol table, eve_stream_has_ns / _has_file,
+git_deps, carried_data, alias_libs, default_libs, prelude_of), `src/vs/main/java.vs` (`vs.main.java`: java_scan,
+java_tables, java_builtin, java_roots, java_regs, java_classes, java_libs, cljs_libs); `test/vs/main_test.vs`; under
+`test/vs/main/`: `ab.vs` (the composition A/B), `front.vs` (vs.main as a program), fixtures (`.vs-test-fixtures`).
+Every function reads a context map (the tree, the working directory, the environment, the symbol table) instead of
+globals, so it is pure over the files it reads; vs.main reads no host state itself (front.vs hands it the environment).
+
+**Group 1, the front.** The verb table of `cli_entry` — `-h`/`--help`/`-?`, `-V`/`--version`, `-q`, `-e`/`--eval`, `run`,
+`eval`, `count`, `compile`, `detranspile`, `dwarf`, `test`, `mesh`, `edit`, `inspect`, `src`, `src!`, the clj grammar
+(`-S*`, `-M`, `-X`, `-T`, `-A`, `-P`, `-J*`, `-m`, `-i`, `-r`, `--report`, `-`, `--`: `cli_clj` / `clj_main`), `<file>.vs`,
+no argument — each verb's options as vs.cli option specs read by `vs.cli/parse-opts`, its errors answered in the bash's
+words and exit codes. `vs --help` and `vs test --help` are the bash's texts byte for byte (main_test reads them out of
+scripts/vs-wasm-leg and compares). Program arguments after the file pass through verbatim, `--` and `-q` included
+(`vs run f.vs a -- -- b` → `("a" "--" "--" "b")`). THE WAIT: a verb whose work needs the compiler in the running image
+or a host process (compile, run, eval, -e, count, test, detranspile, dwarf, src, mesh, edit, inspect, the REPL, the clj
+grammar's runs) is parsed and checked as the bash checks it, then answered by a stub naming what it waits on (C2, the
+image booted from records, and the §5a group that ports the work): **exit 69** (sysexits EX_UNAVAILABLE; no code of the
+bash's table). Deliberate differences, named in main.vs's header: tools.cli's spellings accepted (`-oout.wasm`,
+`--port=8000`, clusters; an unknown option in a cluster is named alone); `vs compile a.vs b.vs` refused (the bash
+compiled a.vs and dropped b.vs).
+
+**The front's A/B** (scratch harness; 7:33 PM ET, again at `ddda1187d2` 7:56 PM ET): 122 argvs through `bin/vs` and through front.vs compiled and run
+under wasmtime (`/` preopened, the environment by `--env`) — 96 the bash answers itself (help, version, `-Sdescribe`,
+every verb's usage errors, every clj refusal): stdout, stderr and exit code byte-equal, 96/96; 26 that start work in
+the bash: exit 69 from vs.main, 26/26. **122 pass, 0 fail.**
+
+**Group 2, composition — the A/B.** `test/vs/main/ab.vs` (VS) reads the bash function's answer for each of the 721
+files `vs test --list` discovers (at `819a7903b7`: 707 .vs, 14 .cljs; no .clj or .cljc file is a test — the .clj and
+.cljc files are reached as libraries by lib_path, lib_chain and the preludes) — recorded by sourcing scripts/vs-wasm-leg's
+functions (its dispatch stripped; scratch, not committed) with VS_SOURCE_DIR the file's own directory — renders the VS
+function's answer as the bash prints it, and compares byte for byte, exit code included:
+
+| function | files | equal | differing | bash answers that are non-empty |
+|---|---|---|---|---|
+| file_dialect | 721 | 721 | 0 | 721 |
+| read_dialect | 721 | 721 | 0 | 721 |
+| first_form_is_ns (its exit code) | 721 | 721 | 0 | 720 exit 0, 1 exit 1 |
+| ns_form_src | 721 | 721 | 0 | 720 |
+| code_text | 721 | 721 | 0 | 721 |
+| ns_requires (= requires_of; scripts/cljs-ns requires + the top-level require grep) | 721 | 721 | 0 | 721 |
+| lib_roots | 721 | 721 | 0 | 721 |
+| foreign_dirs | 721 | 721 | 0 | 721 |
+| lib_path (each namespace ns_requires names, with file_dialect) | 721 | 721 | 0 | 707 |
+| lib_chain | 721 | 721 | 0 | 200 |
+| git_deps (scripts/cljs-ns gitdeps) | 721 | 721 | 0 | **0** — main_test's fixture names three |
+| alias_libs | 721 | 721 | 0 | **0** — main_test's fixture spells js/fetch |
+| default_libs | 721 | 721 | 0 | **0** — main_test's fixture spells vs.eve-disk/… |
+| carried_data | 721 | 721 | 0 | 22 |
+| java_scan | 721 | 721 | 0 | 720 |
+| java_libs (java_roots, java_tables, java_regs, java_classes, java_builtin under it) | 721 | 721 | 0 | 720 |
+| cljs_libs (scripts/cljs-ns scan under it) | 721 | 721 | 0 | 14 |
+
+The same A/B over the **339 further files those chains reach** (286 .vs, 38 .cljc, 12 .cljs, 3 .clj — the corpus's
+.clj and .cljc files are libraries, never tests): file_dialect, read_dialect, first_form_is_ns, ns_form_src, code_text,
+ns_requires, java_scan, git_deps, lib_chain — **339 equal, 0 differing each** (git_deps 0 non-empty, lib_chain 283).
+Runs (ET): 7:13–7:29 PM the first ten (the two bugs below found and fixed on the way), 7:36–7:51 PM the rest, 7:49–7:53 PM
+the library files, 7:54–7:55 PM carried_data again at `ddda1187d2` (its line scan rewritten by index: 721/0, 40 s). A run reads every file through the WASI arms: the 721-file A/B of lib_roots, foreign_dirs, lib_path
+and lib_chain took 4 min 23 s; java_libs alone 9 min (lib_path, file_dialect, the table lookup and the class trees' reads
+are memoized per context, as the bash memoizes ns_requires).
+
+**`vs test -v 'main_test'`** at `ddda1187d2`: `PASS vs/main_test.vs (122 passed, 0 failed)` · **`VS-TEST: files=1 pass=1
+fail=0 walled=0`**, 105 s wall, 7:56:44–7:58:29 PM ET. Its expected values are the bash's own answers: the help texts
+read out of scripts/vs-wasm-leg, the usage errors' words and codes, the composition on the fixtures under
+test/vs/main/fixtures/ (every require shape, both dialects, the extension orders, THE INTERNAL EVE, git coordinates, a
+js/ alias, a default module, THE JAVA and CLJS PRELUDES), scripts/cljs-ns's and the awk's answers on literal texts.
+
+**VS gaps found** (each re-derived here; none is in this lane's files):
+1. `.substring`, `.indexOf` and `.lastIndexOf` index **characters**, in a user namespace and a `{:vs/lang true}` one
+   alike, while `.charCodeAt`, `.-length` and `.slice` index bytes — docs/semantics.md §Strings says every host method
+   is the byte view. `vs run` of a file holding `(def s "héllo") (println (.-length s) (count s) (.substring s 0 3)
+   (.slice s 0 3) (.lastIndexOf s "l") (.charCodeAt s 1))` prints `6 5 hél hé 3 195` (a `{:vs/lang true}` namespace:
+   `count` 6, the rest the same). vs.main reads bytes through `.charCodeAt`, `.-length` and `.slice` only; the first A/B
+   run mixed `.charCodeAt` with `.substring` and threw NullPointerException on every file holding a non-ASCII byte.
+2. `wasi/path-filestat` and `wasi/path-readdir` answer a byte value that is not `string?` (`(string? (wasi/path-filestat
+   "/src"))` false, `.-length` 64, `.charCodeAt` 16 → 3), where `wasi/path-read` answers a string; docs/abi.md calls
+   all three byte strings. vs.main.fs tests an errno with `number?`.
+3. Not minimized: with vs.main's `env-context` (a defn reducing `(System/getenv k)` over env-names) the compile of
+   test/vs/main/front.vs stopped at analyze, `X 2 0 1937 No such namespace: System`, rc 75; a two-file repro (a library
+   defn calling System/getenv, required by a program) compiles and runs. The environment is read in front.vs instead.
+
+**Not ported here** (named, with the reason): `git_fetch_root` / `git_prefetch` (a `git clone`: a host capability, a
+named import group with a loud fallback, vs/CLAUDE.md); `eve_stream_dir` / `_ready` / `_mint` / `_decide` (`git
+rev-parse` of the records tree, `sha256sum -c`, `python3 toolchain/served-stream`: host processes and a Python tool that
+§5 C9 retires — eve_stream_has_ns / _has_file, which the chain reads, are ported); `art_table`'s fallback (`wasmtime …
+symtab -`, a process; the sealed sidecar is read directly — its seal check is a sha256 of the 17 MB artifact, which the
+caller makes); `missing_ns`, `program_defs`, `repl_mode` (not in §5a group 2's list). `prelude_of` is ported and
+unit-tested; its A/B needs compose_argv's argv (group 3).
 
 ## C2: the incremental native build — a records-only landing's builder rebuilds in 81 s instead of 254 s (5ddb471716)
 
