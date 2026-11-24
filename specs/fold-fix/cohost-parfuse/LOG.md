@@ -3172,3 +3172,32 @@ The producer (jit_wasm.vs:3836 `w5-body-rung-frame?`): a frame's numbers are raw
 (`call 4044` / `4045`) and a generic `=` (`call 2750`) on every byte. 08b9c8ff28's `num-long` casts added a num-* call
 (mode 1) and left the vetoing intrinsics (mode 2) — why probe pair 8 read the same 10.5 s. The fix is the loop spelled
 in the tower's rows (`num-add`, `num-lt`, `num-equals`), as the analyzer spells a program's; unproven until a pair.
+
+### 1:27–1:32 AM ET — THE SCOREBOARD BEFORE ANY CHANGE: the shipped pair on the program and three reworded twins
+
+Twins, `specs/fold-fix/probes/gen/`: `twin_rename.vs` (every function and local renamed, shapes and order kept) ·
+`twin_let.vs` (lets reordered, vectors destructured instead of read by nth, if-let written as let + if, the file work
+in one function's let instead of top-level defs) · `twin_parse.vs` (the line cut at its last `;`, the temperature read
+digit by digit in a loop, the per-station value a map `{:lo :sum :hi :n}`, the merge `merge-with`). Each answers
+cfast's answer on JVM Clojure 1.12.0 (`/home/user/w/logs/jvm-twins.log`).
+CP18 (builder a1e26109), `vs mesh --workers 4`, `VS_MESH_FOLD=0` (the result store off), v500k fe8c15df, chunk 20,000,
+load 1.0–2.4, three runs each, every answer be977f024144 = cfast's; JVM Clojure 1.12.0, one cold run each, 4 cores:
+
+| program        | CP18 path taken                       | CP18 slurp-ms | CP18 split-ms | CP18 fold-ms             | JVM fold-ms (slurp / split) |
+| -------------- | ------------------------------------- | ------------- | ------------- | ------------------------ | --------------------------- |
+| vanilla_main   | the row fold (the recognizer)         | 2             | 0             | 16 · 18 · 16 · 19 · 17   | 468 (57 / 140)              |
+| twin_rename    | the row fold (names are not matched)  | 2–4           | 0             | 18 · 18 · 18             | 554 (60 / 165)              |
+| twin_let       | generic (no deferral: let-bound)      | 17            | 333–368       | 4,359 · 4,106 · 3,910    | 701 (57 / 147)              |
+| twin_parse     | generic over the deferred file vars   | 2             | 0–2           | 17,922 · 14,340 · 14,431 | 538 (69 / 145)              |
+
+One computation, four spellings: 17 ms, 18 ms, 4.1 s, 14–18 s on the shipped pair — a 230x and an 840x cliff — where
+the JVM reads 470–700 ms for all four. The 17 ms is the recognizer's; VS's general path is 6–33x slower than a cold JVM.
+
+### 1:33 AM ET — what it costs to HOLD the 6.85 MB text (probes/gen/slot_cost.vs, CP18, three rounds, ms)
+
+a var's root (`def`) 46.8 / 67.9 / 69.3 · a map value 46.9 / 34.0 / 33.8 · an atom 47.3 / 34.8 / 40.1 · a struct field
+(`vs.core/line-range`) 47.8 / 34.0 / 39.9 · a transient map's `assoc!` 35.9 / 35.7 / 48.9 · **a vector slot 0.0 · a
+closure's environment 0.0 · a pmap over a fn closing over it 1.0–2.5**. The producer (kernel eve.vs, the slot's tier
+3): a STRING_LEAF stored in an ExtCID-headed slot is stored under the SHA-256 of its bytes, computed at every store
+(~34 ms for 6.85 MB). So arm A''s 25 LineRange structs pay 25 hashes (851–870 ms measured), and a top-level
+`(def text (slurp f))` pays 47–69 ms before any fold. A chunk held as a VECTOR `[leaf lo hi lim]` pays none.
