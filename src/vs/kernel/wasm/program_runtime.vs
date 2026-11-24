@@ -91875,7 +91875,7 @@
                (wasm/br qd))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ql)))
-         (wasm/when v (wasm/return v))
+         (wasm/when v (wasm/return (vl_val name v)))   ;; THE SESSION, a redefined linked rest name: its raw callers' 'vfn '
          (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
          (wasm/set! e (wasm/+ (tmemo 3 8192) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 3)))
          (wasm/set! c (wasm/i32-load e :offset 4))
@@ -92595,6 +92595,21 @@
        (wasm/let [v 0 w 0]
          (wasm/set! v (redef_var name))
          (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
+         (wasm/when (wasm/zero? (vl_on name)) (wasm/return v))
+         (wasm/set! w (vars/vr-find-str (vlw_key name)))
+         (wasm/when (wasm/zero? (vfnp w)) (wasm/return v))
+         (wasm/when (wasm/not= (wasm/i32-load w :offset 24) v) (wasm/return v))   ;; the wrapper of THIS root only
+         w))
+     ;; A LOADED record's VALUE read of such a name (`prog:lookup-value/L`, $ld_value's qualified arm): the registry value $v
+     ;; of name $name, but for a vl: name whose Var holds the raw row its wl: 'vfn ' wraps, that 'vfn ' — `redef-vax`'s gate.
+     ;; MEASURED (2026-11-24, probe 6ff03c90b49e6d11, rest_flavor.vs `linked` row 7): `(defn h0 [] (let [h vs.core/vs-disj]
+     ;; (h #{1 2} 7 8)))`, compiled before a session request redefined `vs-disj [coll & ks]`, reads the name as `i32.const
+     ;; <vs.core/vs-disj> · i32.const <lookup-value> · call u.d1` (its record, d2.rec) — not make-fn-value — and its 3-arg
+     ;; call of the raw row trapped `unreachable` in the redefined record's invoke.d3. A read compiled after the
+     ;; redefinition is `(make-variadic-fn (lookup-value name) k)` ($sv_fix), which answers this 'vfn ' itself ($f936).
+     (wasm/defn- vl_val [name v]
+       (wasm/let [w 0]
          (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
          (wasm/when (wasm/zero? (vl_on name)) (wasm/return v))
          (wasm/set! w (vars/vr-find-str (vlw_key name)))
