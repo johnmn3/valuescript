@@ -138,10 +138,10 @@ int main(int argc, char **argv) {
   { char *x[] = {"-rdynamic"}; cc("vs-load", x, 1); }
   snprintf(aotdef, sizeof aotdef, "-DVS_AOT_DIR=\"%s\"", AOT);
   { char *x[] = {aotdef, "-Wno-format-truncation"}; cc("vs-aot", x, 2); }
-  /* the `vs` command (vs.c): the tree it was built from compiled in, two directories above this one's parent */
+  /* the `vs` command (vs.c): the tree it was built from compiled in — <tree>/spike/chicory-selfhost/aot */
   {
-    char up[PATH_MAX + 8], root[PATH_MAX], rootdef[PATH_MAX + 32];
-    snprintf(up, sizeof up, "%s/../..", AOT);
+    char up[PATH_MAX + 16], root[PATH_MAX], rootdef[PATH_MAX + 32];
+    snprintf(up, sizeof up, "%s/../../..", AOT);
     if (!realpath(up, root)) { perror("build: the tree"); return 1; }
     snprintf(rootdef, sizeof rootdef, "-DVS_ROOT=\"%s\"", root);
     char *x[] = {aotdef, rootdef};
