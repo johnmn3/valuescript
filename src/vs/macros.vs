@@ -3119,7 +3119,7 @@
 ;;   helper  arm 1's defn name, a symbol, or false for no arm 1.
 ;; It answers [site helper-defn], helper-defn false when there is none. The site:
 ;;   (let [<the temps, in Clojure's order of evaluation>]
-;;     (if (vs.core/line-range? s) (<helper> s init <every fn but a direct symbol>)   ;; ARM 1, a LineRange (with a helper)
+;;     (let [lp (vs.core/prog-h-line-parts s)] (if lp (<helper> lp init <every fn but a direct symbol>)   ;; ARM 1, a line chunk or a LineRange (with a helper)
 ;;       (if (vs.core/rt-indexed? s)
 ;;         (let [n (count s)] (loop [i 0 acc init] (if (< i n) (let [x (nth s i)] BODY) acc)))      ;; ARM 2, a vector
 ;;         (let [rp (vs.core/rt-range-parts s)]                                    ;; the ARM 4 door: a range [start step count], or false
@@ -3564,15 +3564,13 @@
                             (-f1-body cx 0 i acc (-list3 (-sym "+") i st))
                             acc)))))
 
-;; (vs.core/rt-field lr <lid> <ak of field i> :<nm>) — a LineRange's field i, read against its layout lay = [lid aks]
-(defn- -f1-lr-field [lr lay i nm]
-  (-make-list (-acc5 (vs.reader-host/sym "rt-field" "vs.core") lr (-fnth lay 0) (-fnth (-fnth lay 1) i) (-kw nm))))
 ;; (mmap/u8 (+ base off)) — the leaf's byte at off
 (defn- -f1-byte-at [base off] (-list2 (vs.reader-host/sym "u8" "mmap") (-list3 (-sym "+") base off)))
-;; ARM 1's defn: (defn <helper> [lr acc0 fp…] …), cx's callees the helper's view (a direct symbol, else its param)
+;; ARM 1's defn: (defn <helper> [lr acc0 fp…] …), lr the line door's parts [leaf lo hi lim] (vs.core/prog-h-line-parts: a
+;; line chunk's or a LineRange's — 2026-11-24, before: the LineRange struct itself, read by rt-field, so a line chunk
+;; never took the arm); cx's callees the helper's view (a direct symbol, else its param)
 (defn- -f1-helper [cx helper params]
   (let [k (-fnth cx 3)
-        lay (-leg-layout "vs.core/LineRange" (-vec4 "leaf" "lo" "hi" "lim") (-vec4 "ref" "int32" "int32" "int32"))
         lr (-f1-t "lr" k) acc0 (-f1-t "acc0" k) leaf (-f1-t "leaf" k) hi (-f1-t "hi" k) lim (-f1-t "lim" k)
         base (-f1-t "base" k) p (-f1-t "p" k) acc (-f1-t "acc" k) q (-f1-t "q" k) le (-f1-t "le" k)
         ce (-f1-t "ce" k) x (-f1-t "x" k)
@@ -3585,7 +3583,7 @@
                            (-list4 (-sym "if") (-list3 (-sym "=") (-f1-byte-at base (-list2 (-sym "dec") le)) 13) (-list2 (-sym "dec") le) le)
                            le)
                    le)
-        lines (-list3 (-sym "loop") (-vec4 p (-f1-lr-field lr lay 1 "lo") acc acc0)
+        lines (-list3 (-sym "loop") (-vec4 p (-list2 (-sym "long") (-list3 (-core-sym "nth") lr 1)) acc acc0)
                       (-list4 (-sym "if") (-list3 (-sym "<") p lim)
                               (-list3 (-sym "let")
                                       (-vec6 le scan ce cr x (-list4 (vs.reader-host/sym "bw-view" "vs.core") leaf p ce))
@@ -3593,9 +3591,9 @@
                               acc))]
     (-list4 (-sym "defn") helper (-make-vector (-acc-into (-acc2 lr acc0) params))
             (-list3 (-sym "let")
-                    (-make-vector (-acc-push (-acc-push (-acc6 leaf (-f1-lr-field lr lay 0 "leaf")
-                                                              hi (-f1-lr-field lr lay 2 "hi")
-                                                              lim (-f1-lr-field lr lay 3 "lim"))
+                    (-make-vector (-acc-push (-acc-push (-acc6 leaf (-list3 (-core-sym "nth") lr 0)
+                                                              hi (-list2 (-sym "long") (-list3 (-core-sym "nth") lr 2))
+                                                              lim (-list2 (-sym "long") (-list3 (-core-sym "nth") lr 3)))
                                                         base)
                                              (-list2 (-sym "long") (-list3 (-sym "+")
                                                                           (-list2 (vs.reader-host/sym "rt-addr" "vs.core") leaf)
@@ -3616,14 +3614,14 @@
           (-acc-push (-acc-push a2 s-t) x))))))
 ;; B1 (W3 corpus half, Landing B): the source spellings arm (a) admits. A seed spelled (split-lines s) —
 ;; clojure.string's split-lines, bare or through its str / clojure.string qualifier — is passed to the site as
-;; (line-range-of s): core's door answers a LineRange over a leaf and split-lines itself for a rope, "" or a
+;; (line-chunk-of s): core's door answers ONE line chunk over a leaf and split-lines itself for a rope, "" or a
 ;; non-string, so the value the site's arms see is the value the seed spelled, either way; arm 1 then walks the
 ;; LineRange instead of never firing on a split-lines seed (a vector). Any other seed passes untouched.
 (defn- -f1-source [x]
   (if (and (vs.form-runtime/isList x) (= (vs.form-runtime/formCount x) 2) (reader-symbol? (-fnth x 0))
            (-val-eq (reader-symbol-name (-fnth x 0)) "split-lines")
            (let [q (reader-symbol-ns (-fnth x 0))] (or (nil? q) (-val-eq q "str") (-val-eq q "clojure.string"))))
-    (-list2 (vs.reader-host/sym "line-range-of" "vs.core") (-fnth x 1))
+    (-list2 (vs.reader-host/sym "line-chunk-of" "vs.core") (-fnth x 1))
     x))
 (defn auto-walk-fold [spec]
   (let [mode (-fnth spec 0) f (-fnth spec 1) init (-fnth spec 2) kinds (-fnth spec 3) fns (-fnth spec 4)
@@ -3660,10 +3658,12 @@
                                      (-f1-armc site-cx rp-t init-t)
                                      (-f1-arm3 site-cx s-t init-t))))
         has-helper (reader-symbol? helper)
+        lp-t (-f1-t "lp" k)
         fold (if has-helper
-               (-list4 (-sym "if") (-list2 (vs.reader-host/sym "line-range?" "vs.core") s-t)
-                       (-make-list (-acc-into (-acc3 helper s-t init-t) (-fnth views 5)))
-                       arms)
+               (-list3 (-sym "let") (-vec2 lp-t (-list2 (vs.reader-host/sym "prog-h-line-parts" "vs.core") s-t))
+                       (-list4 (-sym "if") lp-t
+                               (-make-list (-acc-into (-acc3 helper lp-t init-t) (-fnth views 5)))
+                               arms))
                arms)
         r-t (-f1-t "r" k)
         body (if (-val-eq mode "transduce")
@@ -6591,23 +6591,20 @@
 ;; THE BYTE ROW of a site, or nil: rg = -agg-loop's [detail kinds fns tab k tier splice]; lb = [leaf base ws we helper] —
 ;; the leaf, its byte base (a Long), the line's window, tier 1's helper (the miss path). Taken when the site splices its ONE stage (a map); the row is the
 ;; stage body compiled with its parameter bound to the window.
-;; VS_BYTEROW: "1" turns THE BYTE ROW on; anything else, unset included, leaves every site its row of before. OFF by
-;; measurement — probe pair 28e7c53d (2026-11-23, lane A2; specs/fold-fix/probes/a2/lr2.vs, one worker, chunk 20,000 of
-;; v500k): the byte row allocates 2,204 B a row (51 class-3 INT32 boxes a row) against the spliced row's 190, 31 us a row
-;; against 5.9: inside the fused fold's frame no numeric temporary is unboxed (jit_wasm.vs's rung refuses a frame holding
-;; a numeric call it cannot class — w5-why-veto, `RUNG-OFF … not-numeric-frame`), so every byte read, offset and digit
-;; is a box. It comes back on when the row is a rung frame of its own (a defn whose operands are proven longs, as the row
-;; fold's __row-scan is). Read once a process, as f5-splice-on? reads VS_F5_SPLICE.
+;; THE BYTE ROW IS THE ROW WHEREVER ITS TESTS HOLD — no switch (2026-11-24; VS_BYTEROW=1 is deleted). It was off by
+;; measurement on probe pair 28e7c53d (2026-11-23): inside the fused fold's own frame every byte read, offset and digit
+;; was a box (the emitter types no frame holding a numeric call it cannot class). The row now runs in a frame of its own
+;; (THE BYTE LOOP below, a rung frame: lr2.vs on probe pair 3, 115 B and 1,676 ns a row against the boxed 3,886 B and
+;; 80,860 ns). VS_BYTEROW=trace prints one BYTEROW line a chunk — a witness, it changes no path.
 (def byterow-mode (atom 0))
-(defn byterow-on? []
+(defn byterow-on? [] true)
+(defn byterow-trace? []
   (let [m (deref byterow-mode)]
     (if (= m 0)
-      (let [e (System/getenv "VS_BYTEROW")
-            b (if (= e "1") true (= e "trace"))]
-        (reset! byterow-mode (if b (if (= e "trace") 3 2) 1))
+      (let [b (= (System/getenv "VS_BYTEROW") "trace")]
+        (reset! byterow-mode (if b 3 1))
         b)
-      (>= m 2))))
-(defn byterow-trace? [] (if (byterow-on?) (= (deref byterow-mode) 3) false))
+      (= m 3))))
 
 (defn- -agg-byte-row [rg lb]
   (let [sd (if (byterow-on?) (-fnth rg 6) nil)
@@ -6732,7 +6729,7 @@
                            le)
                    le)
         ldeopt (-agg-deopt-form site kinds fns tab wrapped
-                                (-list5 (vs.reader-host/sym "line-range" "vs.core") lf p lhi llim))
+                                (-list4 (vs.reader-host/sym "prog-h-line-chunk" "vs.core") lf p llim))
         row (-agg-row rg (-vec3 ldeopt (-list2 (-sym "recur") (-list2 (-sym "inc") le)) helper) 0 x)
         bname (-agg-byte-loop-name rg)]
     (-list3 (-sym "let")

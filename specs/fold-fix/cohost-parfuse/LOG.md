@@ -3201,3 +3201,53 @@ closure's environment 0.0 · a pmap over a fn closing over it 1.0–2.5**. The p
 3): a STRING_LEAF stored in an ExtCID-headed slot is stored under the SHA-256 of its bytes, computed at every store
 (~34 ms for 6.85 MB). So arm A''s 25 LineRange structs pay 25 hashes (851–870 ms measured), and a top-level
 `(def text (slurp f))` pays 47–69 ms before any fold. A chunk held as a VECTOR `[leaf lo hi lim]` pays none.
+CORRECTION (1:40 AM ET, probes/gen/carrier_cost.vs and door_cost.vs, CP18): a vector holding the text pays nothing
+when BUILT (a literal, `vs.core/prog--vector--4`, the line arm's door: 0.0 ms a call) and 33–35 ms when it is conj'd
+into another vector (25 of them 825–871 ms). A generator carrier (`vs.core/lazy-seq-gen-w`: the text held by the
+carrier's force closure, lo / hi raw words) pays nothing either way: 25 built 0.28–0.30 ms, 25 LineRange structs
+827–984 ms; each kind through pmap 2.3–3.6 ms. The byte loop's 1.7 us a row is the row's own (the door is 0.0 ms).
+
+### 1:35–1:46 AM ET — PROBE PAIR G1, CHANGE LIST FROZEN (rule 22): the row fold deleted, the general path its only path
+
+Built in `/home/user/w/bt1` with `specs/fold-fix/cohost-parfuse/cp8/probe-s8.sh` (stream 8's script: a throwaway worktree,
+nothing of the pair committed). Kernel and ports are the tip's, no edit of mine: K1 kernel-rebuild 1:34–1:38 AM ET →
+kernel.wasm e18ec6317fc77cd0 (probe pair 8's), runtime cba89232 (CP18's); boot re-encoded 107 s, program_runtime
+re-encoding. The harvest (shipped builder a1e26109) of analyzer.vs, analyzer_scope.vs, core.vs, macros.vs,
+wasm/backend.vs, jit_wasm.vs, jit/runtime_abi.vs — the tip's state plus, and nothing else:
+
+1. **analyzer.vs — THE ROW FOLD DELETED**: 117 definitions, 1,373 lines. The hand-written byte scanner carried as text
+   (rd-tpl-0…22, rd-tpl-vsf / vsf2 / vsf-off, rd-helper-text), the 1BRC shape matchers (f6-row-tenths? / -parse? /
+   -step? / -seed? / -assoc? / -sum? / -slot? / -nth? / -subs3? / -subs4? / -pl? / -str? / -num? / -call? / -iflet /
+   -no-shift?, rd-merge? / -merge-fn? / -merge-assoc? / rd-nth-pair?, rd-form=?), the record row (rd-row-type … rd-step-rt),
+   the row plan and its site forms (rd-site-plan / -plan2 / -plan-row / -plan-f1, rd-row-of, rd-cfn-f1, rd-site-form /
+   -row / -chunk, rd-helper-forms / -let, rd-idents, rd-row-prelude), the `VS_ROW` switch (rd-row-on?), the flat-map
+   cursor sites (rd-fc-*: 40 definitions) and rd-core-ok? / rd-names-free? / rd-tinit?. SORTED, not swept: the cut is
+   the set of definitions the kept entry points no longer reach once rd-rewrite holds no row plan and no flat arm
+   (`/home/user/w/closure.py`: 64 kept, each named with its caller in the block's new header). KEPT, with the general
+   path's use of each: the deferral record and its forces (rd-rewrite → arm A' reads the text, lines unread);
+   rd-reads? (the hook's test; ses-file-work?); f6-row-fn-parts / -defn-parts (F1's f1-tl-rf-purity, C9's
+   f6-c9-rf-code); rd-f1-site / rd-pa? (arm A's site, f6-direct-a-site); EAGERMAP (rd-eager-root); THE TRANSIENT-LOCAL
+   FOLD (f1-tl-*: the purity rule by which arm A proves a chunk fn pure — a rule over any reducer on a local
+   transient, relabelled, not the row fold's).
+2. **analyzer.vs — arm A' with no switch**: `VS_F6_LINES` / f6-lines-on? deleted (rd-aprime-site?, f6-direct-aprime-t).
+3. **core.vs — the cutter typed**: prog-h-line-skip's arithmetic in the tower's rows (num-add, num-lt, num-equals), its
+   base through the long door.
+4. **core.vs — THE LINE CHUNK**: a chunk of a text's lines is a generator carrier of kind 9 (prog-h-line-chunk: the
+   seq of the lines of [lo, end) of the leaf; prog-h-line-vec its lines; prog-h-reduce-linechunk its reduce arm in
+   prog-h-reduce-gen); prog-h-line-chunks / prog-h-fold-line-chunks cut these, and no LineRange of the whole text is
+   built; prog-h-line-parts answers a line chunk's parts as well as a LineRange's; line-chunk-of is F1's source door.
+5. **macros.vs**: F1's arm 1 enters through prog-h-line-parts (its helper reads the parts, not a LineRange's fields);
+   `-f1-source` hands a `(split-lines s)` seed as `(vs.core/line-chunk-of s)`; THE BYTE ROW with no switch
+   (`VS_BYTEROW=1` deleted, `=trace` kept as a witness line); the line arm's deopt continues over a line chunk.
+6. **host**: `term/hosts/c/mesh.c` THE FOLD STORE deleted (doorbell ops 11 / 12, db_fold, db_fold_entry, `VS_MESH_FOLD`);
+   `scripts/mesh-fast` GUEST_SWITCHES without `VS_F6_LINES` and `VS_ROW`.
+
+Then check · linkstream · byform-link (K1) · byform-land. No second link.
+**Measured on the pair, against CP18's table above:** cut_parts.vs (the cutter); vanilla_main and the three twins,
+fold-ms at 4 workers and 1, every answer against cfast's; the tests fold_par, fold_site, fold_fusion, fold_engine_reduced,
+auto_par_fuse, auto_par_scan, line_range_seq, line_view, split_lines_contract, d2_line_source, file_range,
+runtime_undefer, byte_row, pscr_agg, agg_stage_splice, splice_real_site, par_dispatch_drain.
+**NOT in this build, named now (the next unit's list):** the dead code this deletion leaves with no producer — core.vs's
+FlatMap (its type and its arms in ~25 core rows), THE ROW TYPE, `rt-row-map`, the kernel port's flat rows and
+`rowmap` export (a port re-encode); the deferral's top-level-def spelling dependence (twin_let); the cutter as a
+word-at-a-time scan; the merge.

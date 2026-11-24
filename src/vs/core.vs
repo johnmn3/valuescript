@@ -7181,7 +7181,7 @@
 ;; rows read by index, prog-h-reduce-window); the else arm is kind 4, a cycle, ONLY — a new kind needs its own arm here.
 ;; TATWD U3 (wave 2): kind 6, a `sequence` view, reduced by its chunks' items (prog-h-reduce-xview: no cell made); kind 7,
 ;; an eduction, reduced by running its transformation afresh (prog-h-reduce-educ: Clojure's Eduction.reduce, no cache)
-(declare prog-h-reduce-xview prog-h-reduce-educ prog-h-reduce-lines)
+(declare prog-h-reduce-xview prog-h-reduce-educ prog-h-reduce-lines prog-h-reduce-linechunk)
 (defn prog-h-reduce-gen [f init c seeded]
   (let [g (frame-slot-int c 4)]
     (if (= g 1)
@@ -7198,7 +7198,9 @@
                 (prog-h-reduce-educ f init c seeded)
                 (if (= g 8)
                   (prog-h-reduce-lines f init c seeded)
-                  (prog-h-reduce-cycle f init c seeded))))))))))
+                  (if (= g 9)
+                    (prog-h-reduce-linechunk f init c seeded)   ;; a LINE CHUNK of a text (prog-h-line-chunk)
+                    (prog-h-reduce-cycle f init c seeded)))))))))))
 (defn prog--reduce--3 [f init c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -17856,11 +17858,67 @@
 ;; handed its chunks as LineRanges over the text's ONE leaf instead of vectors of line strings: no line is made on the
 ;; caller, each worker walks its own byte range (the aggregation loop's line arm, macros.vs -agg-loop; F1's arm 1), and
 ;; the chunks are exactly partition-all's — n lines each, the last one shorter — so the site answers what it answered.
-;; [leaf lo hi lim] of a LineRange, nil for anything else: the line arm's door (rt-window-parts' pattern)
+;; A LINE CHUNK (2026-11-24): the lines of the byte range [lo, end) of ONE string leaf, as the seq of them — a GENERATOR
+;; carrier of kind 9 (lazy-seq-gen-w's layout: the leaf's word at slot 5, held by the carrier's force closure for the
+;; carrier's life; lo and end raw words at 6 and 7). lo is a line start; a line ends at the first \n at or past its
+;; start before end, else at end, a \r before that \n left out (line-range-eol / line-range-line with hi = end), and the
+;; next starts one past the \n while it is below end — the LineRange [leaf lo end end]'s rule. It is what partition-all's
+;; chunk of a text's lines IS in Clojure: a seq of the lines. Unfused code reads it as that (the thunk makes the lines
+;; once, first / next / count / map over the cells); reduce walks the bytes by its own loop (prog-h-reduce-linechunk);
+;; the fused loops take its three words through prog-h-line-parts and never make a line.
+;; WHY NOT A LineRange STRUCT. A struct's ref slot is stored under the SHA-256 of the value it holds (kernel eve.vs, the
+;; slot's tier 3), computed at every store: MEASURED 2026-11-24 on CP18 (probes/gen/carrier_cost.vs, 25 chunks over
+;; v500k's 6.85 MB text) 25 LineRange structs 827-984 ms, 25 vectors [text lo hi] conj'd into one vector 825-871 ms,
+;; 25 of these carriers 0.28-0.30 ms; each then handed through pmap 2.3-3.6 ms, all three. A closure's environment and a
+;; frame's word are not stores under a digest.
+(declare prog-h-line-vec)
+(defn prog-h-line-chunk [leaf lo end]
+  (lazy-seq-gen-w (fn [] (let [v (prog-h-line-vec leaf lo end)] (prog-h-lzpvcells v 0 (rt-vcount v)))) nil 9 leaf lo end))
+;; the lines of [lo, end) of leaf as a vector (line-range-lines' walk over [leaf lo end end])
+(defn prog-h-line-vec [leaf lo end]
+  (let [o (rt-accnew)]
+    (loop [p lo]
+      (if (< p end)
+        (let [le (line-range-eol leaf p end)]
+          (rt-accpush o (line-range-line leaf p le end))
+          (recur (+ le 1)))
+        (rt-accvec o)))))
+;; reduce over a line chunk's lines, each made when it is reached; a reduced value ends the walk; with no init the first
+;; line seeds it and an empty chunk answers (f) — prog--reduce--3 / prog--reduce--2's rules (line-range-reduce's loop)
+(defn prog-h-reduce-linechunk [f init c seeded]
+  (let [leaf (frame-slot-offset c 5)
+        lo (frame-slot-int c 6)
+        end (frame-slot-int c 7)]
+    (if (if seeded false (if (< lo end) false true))
+      (rt-call0 f)
+      (let [le0 (if seeded lo (line-range-eol leaf lo end))]
+        (loop [p (if seeded lo (+ le0 1))
+               acc (if seeded init (line-range-line leaf lo le0 end))]
+          (if (< p end)
+            (let [le (line-range-eol leaf p end)
+                  r (rt-call2 f acc (line-range-line leaf p le end))]
+              (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ le 1) r)))
+            acc))))))
+;; [leaf lo hi lim] of a line chunk (kind 9: [leaf lo end end]) or of a LineRange, nil for anything else: the line arm's
+;; door (rt-window-parts' pattern)
 (defn prog-h-line-parts [s]
-  (if (line-range? s)
-    (prog--vector--4 (rt-struct-get s 0) (rt-struct-get s 1) (rt-struct-get s 2) (rt-struct-get s 3))
-    (rt-nil)))
+  (if (= 9 (prog-h-gen-kind s))
+    (prog--vector--4 (frame-slot-offset s 5) (num-long (frame-slot-int s 6)) (num-long (frame-slot-int s 7))
+                     (num-long (frame-slot-int s 7)))
+    (if (line-range? s)
+      (prog--vector--4 (rt-struct-get s 0) (rt-struct-get s 1) (rt-struct-get s 2) (rt-struct-get s 3))
+      (rt-nil))))
+;; (str/split-lines s) as ONE line chunk over the whole of s when s is a STRING_LEAF of 1 to 2^31 - 1 bytes; otherwise
+;; (str/split-lines s) itself (a rope, "", a non-string's own refusal) — F1's source door (macros.vs -f1-source: a fold's
+;; seed spelled (split-lines s) is handed to the site as this, and the site's line arm walks the bytes). It replaces
+;; line-range-of there: that door built a LineRange struct, whose ref slot hashes the whole text at the build.
+(defn line-chunk-of [s]
+  (if (line-range-leaf? s)
+    (let [n (rt-strlen s)]
+      (if (if (< 0 n) (< n 2147483647) false)
+        (prog-h-line-chunk s 0 (line-range-lim s n))
+        (prog--clojure-string--split-lines s)))
+    (prog--clojure-string--split-lines s)))
 ;; lr's lines n at a time, each chunk a LineRange over the same leaf. A chunk's lines are lr's own: its hi and lim are
 ;; the byte past its last line's \n (never past lr's), so the line rule ends each line where lr's walk ends it — the \r
 ;; before a \n left out, a last line with no \n ending at hi — and the chunk's walk stops at the next chunk's start.
@@ -17869,29 +17927,37 @@
 ;; before hi, else at hi, and the next starts one past it). A byte loop over the leaf's own bytes (a STRING_LEAF's at
 ;; +24, rt-scan16's read): MEASURED on pair 23818e80 (2026-11-14, 500,000 lines), the first body asked
 ;; line-range-eol once a line and cut the chunks in 1,849 ms on the caller; the same count by a byte loop took 22 ms.
-;; Its operands go through num-long, as prog-h-reduce-range's do (a bare + < = here is the generic call on boxed
-;; operands; num-long is the long door, jit_wasm.vs F3f). MEASURED before (probe pair 7 a943066f, 2026-11-23,
-;; probes/s2/cut_parts.vs): untyped, this loop took 10,037-10,618 ms to cut v500k's 25 chunks of 20,000 lines — 10.5 of
-;; the cutter's 11.1-11.9 s — where the same body as a program's defn took 19-22 ms (probes/s2/line_skip.vs)
+;; ITS ARITHMETIC IS THE TOWER'S ROWS BY NAME (num-add, num-lt, num-equals) — what the analyzer writes for a program's
+;; + < = — and no bare + < = : the emitter keeps a frame's numbers as raw i64 only when its body calls a vs.core/num-*
+;; row and holds NO language-intrinsic numeric call (jit_wasm.vs w5-body-rung-frame?: w5-rung-scan mode 1 and not mode
+;; 2), and in this file a bare + < = IS the intrinsic. MEASURED before (2026-11-23/24, probes/s2/cut_parts.vs): spelled
+;; with bare + < = this loop took 8,584-10,618 ms to cut v500k's 25 chunks of 20,000 lines (CP18 and probe pairs 7-8;
+;; the compiled body, function 14147 of CP18's valuescript.wasm: f64 arithmetic over boxes, a box allocation, a scope
+;; open / close and a generic `=` call on every byte), where the same body as a program's defn took 19-22 ms
+;; (probes/s2/line_skip.vs). 08b9c8ff28's num-long casts of the operands added a num-* call and left the vetoing
+;; intrinsics, so probe pair 8 read the same 10.5 s.
 (defn prog-h-line-skip [leaf p hi n]
-  (let [base (num-long (+ (rt-addr leaf) 24))
+  (let [base (num-long (num-add (rt-addr leaf) 24))   ;; the long door over the sum: a long whatever class rt-addr's answer is read as
         h (num-long hi)
         m (num-long n)]
     (loop [q (num-long p) k 0]
-      (if (< k m)
-        (if (< q h)
-          (recur (+ q 1) (if (= (mmap/u8 (+ base q)) 10) (+ k 1) k))
-          (+ h 1))
+      (if (num-lt k m)
+        (if (num-lt q h)
+          (recur (num-add q 1) (if (num-equals (mmap/u8 (num-add base q)) 10) (num-add k 1) k))
+          (num-add h 1))
         q))))
+;; the chunks of [leaf lo hi lim]'s lines, n lines each: line chunks (prog-h-line-chunk) [p, (min e lim)), e the start of
+;; the line n lines past p. A chunk that ends at lim is the range's last: the bytes of [lim, hi) are its trailing run of
+;; empty lines (\r?\n to the end, line-range-lim), which split-lines drops, so the last line ends at lim exactly as it
+;; ends at the \n before lim under [.. hi lim].
+(defn prog-h-line-chunks-of [leaf lo hi lim n]
+  (loop [p lo acc (rt-vec0)]
+    (if (< p lim)
+      (let [e (prog-h-line-skip leaf p hi n)]
+        (recur e (rt-vconj acc (prog-h-line-chunk leaf p (prog--min--2 e lim)))))
+      acc)))
 (defn prog-h-line-chunks [lr n]
-  (let [leaf (rt-struct-get lr 0)
-        hi (rt-struct-get lr 2)
-        lim (rt-struct-get lr 3)]
-    (loop [p (rt-struct-get lr 1) acc (rt-vec0)]
-      (if (< p lim)
-        (let [e (prog-h-line-skip leaf p hi n)]
-          (recur e (rt-vconj acc (line-range leaf p (prog--min--2 e hi) (prog--min--2 e lim)))))
-        acc))))
+  (prog-h-line-chunks-of (rt-struct-get lr 0) (rt-struct-get lr 1) (rt-struct-get lr 2) (rt-struct-get lr 3) n))
 ;; the n-line chunks of the text t's lines, or nil — t is not a flat string leaf of 1 to 2^31 - 1 bytes (a rope, "", a
 ;; non-string), or n reads as no positive count: the site then runs its own form. n is read by partition-all's own
 ;; rule (prog-h-lzcount, prog--partition-all--3's first line), so the chunks are partition-all's for every n it takes —
@@ -17904,7 +17970,7 @@
         (if (line-range-leaf? s)
           (let [len (rt-strlen s)]
             (if (if (< 0 len) (< len 2147483647) false)
-              (prog-h-line-chunks (line-range s 0 len (line-range-lim s len)) k)
+              (prog-h-line-chunks-of s 0 len (line-range-lim s len) k)   ;; no LineRange of the whole text: its build hashes it
               (rt-nil)))
           (rt-nil)))
       (rt-nil))))
