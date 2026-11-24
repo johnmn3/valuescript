@@ -268,12 +268,13 @@
 #   once by `vs compile` into ${XDG_CACHE_HOME:-~/.cache}/vs-edit/edit-<key>.wasm — the key the sha256 of every input
 #   of that compile (the program, the sources lib_chain compiles in front of it, the builder, the core, this launcher)
 #   — and run with <file>'s directory preopened as `/` and its name as the program's one argument, so the editor
-#   reads it with `slurp` and saves it with `spit` (a new file is created at the first edit). The host is
-#   vs/term/hosts/wasmtime/vs-term: on a terminal it keeps the terminal layer's byte-pump contract and the editor
-#   draws itself on the alternate screen; anywhere else it runs plain wasmtime, the editor draws nothing and stdin's
-#   bytes are its keys (`vs edit f < keys`). `--browser` serves the same module through vs/term/hosts/browser/serve.py
-#   instead (xterm.js; the browser worker preopens <file> alone, and a save reaches the disk through serve.py's PUT
-#   /file).
+#   reads it with `slurp` and saves it with `spit` (a new file is created at the first edit). The host is the native
+#   terminal host, spike/chicory-selfhost/aot/out/vs-term (aot/vs-term.c over vs-load --term, aot/vs-term.h; built by
+#   aot/build.c; the module runs as native code, its object built by vs-aot once per module): on a terminal it keeps
+#   the terminal layer's byte-pump contract and the editor draws itself on the alternate screen; anywhere else the
+#   guest's stdio are left as they are, the editor draws nothing and stdin's bytes are its keys (`vs edit f < keys`).
+#   `--browser` serves the same module through vs/term/hosts/browser/serve.py instead (xterm.js; the browser worker
+#   preopens <file> alone, and a save reaches the disk through serve.py's PUT /file).
 #   `--dom` serves THE VEIL PAGE instead, the editor Veil's app was written as: veil/src/veil/app.vs as written, booted by
 #   veil/src/veil/app/page.vs and rendered by vs.replicant into the page's DOM through the vs.dom bridge (the CLJS shims;
 #   docs/cljs-compat/design.md §9). The page is compiled once by `vs compile`, veil/src (VEIL_SRC) a
@@ -288,12 +289,13 @@
 #   program has no collector and the page renders the whole app on every change of its state (decision 9, measured):
 #   so `--browser` stays the text editor, and `--dom` says so on stderr when it starts.
 #   Either is served on --port <n> (default: any free port), opening the page when there is a display unless
-#   --no-open. The compile saves the module's names beside it (edit-<key>.names) and the wasmtime host is handed them
+#   --no-open. The compile saves the module's names beside it (edit-<key>.names) and the terminal host is handed them
 #   (`vs-term --names`): a trap ends the session with the host's report — the trap, the program's last stderr lines,
-#   the backtrace read through the names — in place of wasmtime's raw error. `--debug` runs the debug copy instead,
+#   the backtrace read through the names — in place of the loader's one line. `--debug` runs the debug copy instead,
 #   edit-<key>.debug.wasm: the cached module's bytes and a `name` section from its names (attach_names, once per key),
 #   so wasmtime itself prints VS names. The exit code is the host's: the editor's 0 (134 a trap), or 2 usage (no file,
-#   a directory, a second file) · 3 the program absent (or Veil's page) · 4 wasmtime or python3 absent · 1 the editor
+#   a directory, a second file) · 3 the program absent (or Veil's page) · 4 the native terminal host not built, or
+#   python3 absent for --browser / --dom · 1 the editor
 #   did not compile (its compile output on stderr), or --debug's names did not attach.
 #
 # INSPECT CONTRACT
@@ -4189,6 +4191,7 @@ edit_page() {
 
 cli_edit() {   # [--debug] [--browser | --dom] [--port <n>] [--no-open] [--] <file>
   local browser=0 dom=0 port=0 open=1 debug=0 file="" a dir base wasm names opt=()
+  local nterm="$VSROOT/spike/chicory-selfhost/aot/out/vs-term"   # the native terminal host (aot/vs-term.c, vs-term.h)
   while [ $# -gt 0 ]; do
     a="$1"; shift
     case "$a" in
@@ -4211,7 +4214,11 @@ cli_edit() {   # [--debug] [--browser | --dom] [--port <n>] [--no-open] [--] <fi
   dir="$(cd "$(dirname "$file")" 2>/dev/null && pwd)" || die "edit: no such directory: $(dirname "$file")" 2
   base="$(basename "$file")"
   check_env
-  command -v python3 >/dev/null 2>&1 || die "edit: python3 absent (the hosts are Python: vs/term/hosts)" 4
+  if [ "$dom" = 1 ] || [ "$browser" = 1 ]; then
+    command -v python3 >/dev/null 2>&1 || die "edit: python3 absent (the browser host's server is Python: vs/term/hosts/browser/serve.py)" 4
+  else
+    [ -x "$nterm" ] || die "edit: the native terminal host is not built ($nterm): cc -o $VSROOT/spike/chicory-selfhost/aot/out/build $VSROOT/spike/chicory-selfhost/aot/build.c && $VSROOT/spike/chicory-selfhost/aot/out/build" 4
+  fi
   [ "$open" = 1 ] && opt+=(--open)
   if [ "$dom" = 1 ]; then          # THE VEIL PAGE in the vs.dom host: <file>'s directory the project, through serve.py's /api
     wasm="$(edit_page)" || exit $?
@@ -4227,8 +4234,7 @@ cli_edit() {   # [--debug] [--browser | --dom] [--port <n>] [--no-open] [--] <fi
     *.debug.wasm) names="${wasm%.debug.wasm}.names" ;;
     *)            names="${wasm%.wasm}.names" ;;
   esac
-  exec python3 "$VSROOT/term/hosts/wasmtime/vs-term" --wasmtime "$WASMTIME" --names "$names" --dir "$dir::/" \
-    "$wasm" "$base"
+  exec "$nterm" --names "$names" --dir "$dir::/" "$wasm" "$base"
 }
 
 # ── vs inspect (INSPECT CONTRACT) ────────────────────────────────────────────────────────────────────────────────────
