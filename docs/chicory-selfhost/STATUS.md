@@ -1,10 +1,45 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 3:58 AM ET (THE LIBRARY STREAM in vs.main, the section below); before it, 1:26 AM ET (group 5
+Last updated 2026-11-24, 4:10 AM ET (tatwd_d3_bars re-derived, the section below); before it, 3:58 AM ET (THE LIBRARY
+STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## tatwd_d3_bars 73/3 re-derived: not a regression — CORRECTION (4:00–4:10 AM ET, 2026-11-24)
+
+The section below and the native lane's brief carried "`vs test -v tatwd_d3_bars` gives 73 passed / 3 failed; group 5
+recorded it PASS at `6cd7833751`; collation 2 (`fae5d858b7`) since". Re-derived at this pin before any fix (branch
+`native-next` from `e2327a65b3`):
+
+- **TREE.** `bin/vs test -v tatwd_d3_bars` at the tip: `FAIL vs/tatwd_d3_bars_test.vs (73 passed, 3 failed)`, 49.7 s
+  (4:00:42–4:01:37 AM ET, load 8.4). In a worktree of `6cd7833751` itself, the same command: **the same verdict**, 56.9 s
+  (4:08:36–4:09:33 AM ET, load 6–8). Both ends of the range fail, so there is nothing to bisect between them. Every
+  non-source file of `src/vs/kernel/wasm/` (the pair, its core, names, symtab, `kernel.wasm`, `runtime.wasm`, the
+  manifests) is byte-identical at the two commits, and the test file is unchanged since `d324a671a2` (Nov 23, 05:48 UTC).
+- **The rows**, compiled by `bin/vs compile` and run by `wasmtime run`: the three failing rows are lane D3 unit 2's
+  allocation bars — `(< a (* 1024 1024))` (a view's mapcat stopping at its quota), `(< a (* 1024 n))` (reduce-kv a step
+  at a time) and `(< a2 (* 1400 n))` (reduce over a map's entries). A probe printing the numbers, run twice: 48,918,960
+  B for the first output (bar 1 MiB; "before" 59,165,408), 1,761 B an entry for reduce-kv (bar 1,024; "before" 2,087),
+  2,913 B an entry for reduce (bar 1,400; "before" 3,236) — identical on both runs. The two trees' modules are
+  byte-identical through the link's 2,156,613 code bytes (they differ in the source map's paths only).
+- **FRESHNESS.** With VS_COMPILE_CACHE=0, VS_LIB_STREAM=0, VS_EVE_STREAM=0 the probe's module is byte-identical; with a
+  fresh core-variant cache (VS_CORE_MODULES_CACHE a scratch dir, 33.2 s) the derived `valuescript-core+lib.wasm` and the
+  module are byte-identical to the shared cache's.
+- **The producer.** Unit 2's producers are not in the shipped pair: `prog-h-xv-resume` (core.vs, the pull's quota) is
+  absent from `valuescript.names` and `valuescript-core.names`; `hm_cur_init` (hamt.vs, the map's step) is absent from
+  `kernel.wasm` and the pair; `rt_map_reduce_kv` (program_runtime.vs) from `runtime.wasm` and the pair. CP18 shipped
+  with "kernel ad3b0e7f unchanged" (10f679cadb), and unit 2's own commit says it waits on a landing: d324a671a2 "STALE
+  (kernel.wasm and records at the post-CP18 heavy sequence)". The records already carry it: `records.py check records`
+  at the tip reads `definitions 15311 · stale 0 · doubled 0` (12.6 s), and `records/vs.core/prog-h-xv-resume/` is there.
+
+So the three rows fail on CP18 by construction and pass only on a pair that carries unit 2's kernel and corpus — the
+next landing (CP19). Collation 2 changed none of it. The fix is already at its producer (`ae9d6e990c`, `d324a671a2`);
+what remains is a kernel landing, which a lane does not build, and proving the rows green needs a probe pair (a kernel
+port is not on the fast loop). Not done here: no source changed by this unit. Group 5's PASS reading at `6cd7833751`
+does not reproduce at this pin and its cause is not known (CP18's own landing read it PASS on the landing lane's tree,
+`af4b6d1feb`, which is not in this repository's history); the claim is withdrawn, not explained.
 
 ## THE LIBRARY STREAM in vs.main — served and minted natively, byte-equal to the bash (2:48–3:58 AM ET, 2026-11-24)
 
