@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/char-trim
 source src/vs/core.vs
 span sha256:ed1a885a7fd2828f7bf44d02ab2151f10c18c3a9947dfdf0c02f4c70ae03f850 158
+order 1000000
 module fn fn.wasm sha256:1722b697790aa7cf2335e96794be02f594a4bf893714592e14ef881422e11667 493 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"

@@ -1,0 +1,5 @@
+vs.core/lazy-seq-gen-w
+vs.core/prog-h-line-vec
+vs.core/prog-h-lzpvcells
+vs.core/rt-vcount
+vs.macros/defn-core

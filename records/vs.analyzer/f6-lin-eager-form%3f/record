@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/f6-lin-eager-form?
+source src/vs/analyzer.vs
+span sha256:593211b2073cd0d768780bfaff7c325e75369a42ab0ab46d4d7646eaf400901c 270
+module fn fn.wasm sha256:b714635c6e89de992a3c4c44f389075772450a8fce2641baa9a9b27e45fa0b56 1882 kind=1
+leaf fn 0 "if"
+leaf fn 1 "values-equal"
+leaf fn 2 "do"
+leaf fn 3 "let"
+leaf fn 4 "let*"
+leaf fn 5 "and"
+leaf fn 6 "or"
+leaf fn 7 "not"
+leaf fn 8 "when"
+leaf fn 9 "when-not"
+leaf fn 10 "if-not"
+leaf fn 11 "if-let"
+leaf fn 12 "when-let"
+leaf fn 13 "if-some"
+leaf fn 14 "when-some"
+leaf fn 15 "cond"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

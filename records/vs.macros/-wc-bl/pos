@@ -2,10 +2,8 @@
 vs-pos 1 relative
 b0+15 2 1 28 1 39 vs.macros/-kw
 b0+25 2 1 21 1 44 vs.macros/-vec3
-b0+235 2 -3 11 -3 35
-b0+239 2 1 21 1 44 vs.macros/-vec3
-b0+277 2 -10 21 -10 45 vs.macros/-list3
-b0+310 2 1 21 1 44 vs.macros/-vec3
-b0+320 2 -2 57 -2 64 vs.macros/-vec0
-b0+375 2 1 21 1 44 vs.macros/-vec3
+b0+277 2 -12 11 -12 18
+b0+318 2 -2 11 -2 37
+b0+379 2 -12 11 -12 18
+b0+413 2 1 21 1 44 vs.macros/-vec3
 b0+422 0 0 0 0 0

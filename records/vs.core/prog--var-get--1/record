@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/prog--var-get--1
 source src/vs/core.vs
 span sha256:5db5bb6b66feb9769aaf45d2d0cbad01cc899e953d097fa71c34db4d974440fe 92
+order 1000000
 module fn fn.wasm sha256:14b275d3d69013856971cb8cac66f76299e08d05907a10cef1067f46b236e3dc 508 kind=1
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-get-forced"

@@ -7,8 +7,7 @@ b0+133 2 2 53 2 101 vs.macros/-val-eq
 b0+437 2 2 12 2 102 and
 b0+441 2 2 7 2 103
 b0+602 2 2 3 16 19
-b0+604 2 2 12 2 102 and
-b0+686 2 3 17 5 60
+b0+604 2 3 17 5 60
 b0+694 2 3 5 5 61 vs.macros/-throw-err
 b0+708 2 2 3 16 19
 b0+709 2 6 15 6 37 vs.macros/tmp-sym
@@ -31,11 +30,8 @@ b0+1663 2 14 20 14 38
 b0+1673 2 14 13 14 43 vs.macros/-vec2
 b0+2064 2 13 11 15 18 vs.macros/-list3
 b0+2461 2 9 9 16 16 vs.macros/-list4
-b0+2683 2 -24 17 -24 52
-b0+2691 2 9 9 16 16 vs.macros/-list4
 b0+2864 2 7 7 16 17 vs.macros/-list3
-b0+3088 2 -19 21 -19 57 vs.macros/-acc-into
-b0+3091 2 -10 23 -10 49 vs.macros/-list2
+b0+3088 2 -10 3 -10 60 vs.macros/-list4
 b0+3253 2 7 7 16 17 vs.macros/-list3
 b0+3261 2 2 3 16 19
 b0+3262 0 0 0 0 0

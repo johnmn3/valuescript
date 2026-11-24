@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/char-ends-with?
 source src/vs/core.vs
 span sha256:9053c14b585ea69750e1a390e34d2141ed4b19becdcd96e083b1fd3db78061e8 198
+order 1000000
 module fn fn.wasm sha256:7a1c795e07556f32f6d778740cc6484ffbd3f8c585514cc9139a8c90c85e501f 658 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"

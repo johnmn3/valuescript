@@ -29,8 +29,6 @@ b0+987 0 0 0 0 0
 b0+991 2 -16 7 -16 29 vs.core/prog-h-named?
 b0+999 0 0 0 0 0
 b0+1009 2 6 19 6 37 vs.core/prog-h-hier-atom
-b0+1031 2 -50 61 -50 84
-b0+1102 2 6 19 6 37 vs.core/prog-h-hier-atom
 b0+1107 2 -18 62 -18 70
 b0+1111 2 -13 12 -13 44
 b0+1123 2 -19 7 -19 27 vs.core/prog--=

@@ -1,22 +1,31 @@
 vs-record 1
 name vs.macros/-agg-extract
 source src/vs/macros.vs
-span sha256:2e297bdd20114121db7337c78ad0ad9d5ed717cd2d014680047993ba9a15d35f 706
-module fn fn.wasm sha256:2ba4011b68023f62d06216d67a086aa59b6b4010744de0fc6b672667018c4c35 1384 kind=1
+span sha256:e3536dc1fc89edfddabb724aa6dcd3b55dbec32c49f5656cb43e431d978ff9e8 1026
+module fn fn.wasm sha256:51cbf457302b26af97b00ef10a10c629c25ecbd6d07f6dd2443a8a28c7ce2b27 2745 kind=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "values-equal"
 leaf fn 3 "step-shape"
 leaf fn 4 "vs.reader-host/keyword"
-leaf fn 5 "vs.macros/-agg-row-bindings"
-leaf fn 6 "__agg_k"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.macros/-agg-subst"
-leaf fn 9 "__agg_v"
-leaf fn 10 "vs.macros/-agg-get-split"
-leaf fn 11 "vs.macros/-agg-extract-2"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-agg-hoist-row"
+leaf fn 11 "vs.macros/-agg-row-bindings"
+leaf fn 12 "__agg_k"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.macros/-agg-subst"
+leaf fn 15 "__agg_v"
+leaf fn 16 "vs.macros/-agg-get-split"
+leaf fn 17 "vs.macros/-agg-fields-reading"
+leaf fn 18 "vs.macros/-agg-extract-2"
 inline vs.macros/-agg-ksym
 inline vs.macros/-agg-vsym
 inline vs.macros/-kw
+inline vs.macros/-vec2
+inline vs.macros/-vec3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

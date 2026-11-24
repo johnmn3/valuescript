@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog-h-lin-asis?
+source src/vs/core.vs
+span sha256:d4594003ad1f1c16b938f81eb6c744620ab17badf4edf3fddc672ba30586b84d 45
+module fn fn.wasm sha256:4d583fbd885b4fb297ca673de3f0b04f62e5d24563071e582c35f8037fe9253e 352 kind=1
+leaf fn 0 "vs.core/rt-transient?"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,0 +1,7 @@
+<
+vs.core/line-range-leaf?
+vs.core/line-range-lim
+vs.core/prog--clojure-string--split-lines
+vs.core/prog-h-line-chunk
+vs.core/rt-strlen
+vs.macros/defn-core

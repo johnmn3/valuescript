@@ -1,0 +1,16 @@
+form-nth
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/auto-walk-skip-head?
+vs.analyzer/core-macro-var-name?
+vs.analyzer/f1-core-ns-name?
+vs.analyzer/f6-direct-bound?
+vs.analyzer/mx-macro-for-head
+vs.analyzer/ns-macro-get
+vs.analyzer/ns-refer-macro
+vs.macros/builtin-macro-name?
+vs.macros/defn-core
+vs.macros/or-core

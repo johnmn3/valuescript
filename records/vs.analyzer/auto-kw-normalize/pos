@@ -3,9 +3,9 @@ vs-pos 1 relative
 b0+11 2 3 10 3 26
 b0+17 2 3 5 3 27
 b0+178 2 2 3 8 55 cond
-b0+183 2 -1 47 -1 54 vs.analyzer/auto-kw?
+b0+183 2 4 5 4 17 vs.analyzer/auto-kw?
 b0+628 2 2 3 8 55 cond
-b0+630 2 -2 9 -2 23
+b0+630 2 4 18 4 40
 b0+638 2 2 3 8 55 cond
 b0+639 2 5 5 5 19
 b0+752 2 2 3 8 55 cond

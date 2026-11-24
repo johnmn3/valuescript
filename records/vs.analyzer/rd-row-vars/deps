@@ -1,6 +1,0 @@
-form-nth
-nil?
-vs.analyzer/f6-direct-sym
-vs.analyzer/make-vector
-vs.analyzer/reader-accum-push
-vs.macros/defn-core

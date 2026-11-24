@@ -1,0 +1,28 @@
+vs-record 1
+name vs.macros/-agg-hoist-row
+source src/vs/macros.vs
+span sha256:cf4a13f9fdc02f6d7e9b4d9d0b7f8a9c308d158c0db32ea9c8a579f75c44ca52 1776
+module fn fn.wasm sha256:5e415206c873c276e8d90805cf513c10626f5e5c69a529de838e460500875450 6775 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "let"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.macros/-agg-plain-pattern?"
+leaf fn 8 "vs.macros/-agg-sym-count"
+leaf fn 9 "greater-than"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.form-runtime/makeList"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-agg-head
+inline vs.macros/-list3
+inline vs.macros/-make-vector
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/char-starts-with?
 source src/vs/core.vs
 span sha256:379d09fde59cc07eed907b3e21401979e2c6233a2fa8fdfc6b06a85e1d1bd102 178
+order 1000000
 module fn fn.wasm sha256:699a8a69fcefcd6db71336a9f2447475742e1fe539c79bbf3dbbce31248d5d33 552 kind=1
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"

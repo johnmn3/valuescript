@@ -14,16 +14,31 @@ The tip's sources are the last state a probe pair PROVED (pair R1c), not the las
   for a six-line note at `prog-h-fold-line-chunks`.
 - Three later changes were built or written and are NOT in the tip. They sit in `handoff/` as patches with their
   tests, and their commits stay in history (§4).
-- Records: F2's fix is banked (`8313c9c719`). The fold lane's (analyzer, core, macros) — see §2.
+- Records: F2's fix is banked (`8313c9c719`); the fold lane's (analyzer, core, macros) are banked with §2's commit.
+  `records.py check` reads stale 0 on the tip.
 
 A pair linked from this branch needs the kernel leg rebuilt (`KERNEL_KEYSTREAM=1 scripts/kernel-rebuild`; the shipped
 kernel lacks `hm_cur_init`), swapped in for the link only. The probe worktree's rebuilt leg is K1 `6cc7602c7d4de711`.
 
-## 2. The tip re-proved (pair H)
+## 2. The tip re-proved (pair H), and its records
 
-PENDING — a rebuild from exactly the tip's sources (harvest of analyzer.vs, core.vs, macros.vs; link; land;
-vanilla_main; the lane's tests) was running when this file was first written. Its results and the records commit
-replace this paragraph.
+A rebuild from exactly the tip's sources (probe worktree commit 474b5f17a7 = the tip's `src/`), 2026-11-24
+12:19–12:39 PM ET: harvest of analyzer.vs, core.vs, macros.vs 524 s, 0 E rows, stale 0 · byform-link 314 s ·
+byform-land 144 s.
+
+- Builder `cdacfd502aad9537`, core `9de0605374856676` — **byte for byte pair R1c's**. The tip reproduces the pair
+  that was measured this morning.
+- SPEED-GATE 4.63 s against CP18's 5.43 s: **0.85** (tolerance 1.034).
+- vanilla_main, v500k, load 1.2: fold-ms **594 · 643 · 602 · 617** at 4 workers, **934** at 1; answers = cfast's.
+- Tests on the pair: `fold_site`, `linear_accumulator`, `line_chunk`, `pscr_agg`, `raw_array`, `door_tuple` pass.
+  **`byte_row_test` hits the 60 s wall** (63 s, no assertion read) — on the tip, so it is this lane's own and not
+  the patches': since ef6a635bba the byte loop is generated wherever its tests hold (CP18 generated it only under
+  `VS_BYTEROW=1`), and compiling it takes about a minute (§5). It is RED until that compile is faster; whether its
+  assertions hold is the line below.
+- **Records banked in the commit that carries this section:** the worktree's `records/` mirrored into the branch
+  (985 files changed, 453 added, 1,466 removed — vs.analyzer, vs.core, vs.macros and the stamps that name them).
+  `python3 toolchain/records.py check records`: `definitions 15294 · stale 0 · doubled 0`. `bb lint`: rc 0.
+  The kernel leg is NOT in the branch (§1): `kernel.wasm` stays the shipped one.
 
 ## 3. Scoreboard
 

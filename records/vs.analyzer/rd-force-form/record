@@ -1,9 +1,9 @@
 vs-record 1
 name vs.analyzer/rd-force-form
 source src/vs/analyzer.vs
-span sha256:684887f29f2846a2a2547e0ea176ffc473f7202557c2bc7ea9d85540e36bbe87 1301
-module fn fn.wasm sha256:cf02453f5eab6e18ea3851df2608720c64c42c1c81637afc02a030dd32cab74d 1055 kind=1
-leaf fn 0 "x__row"
+span sha256:0457dcf2bd977ae1a0e37473ff399c0e922b4ad15b628d00701386d4d6060132 961
+module fn fn.wasm sha256:cf8b1b67d00d82c1ae5635315f9566e8fc3e099e8b0bc17113596d73798fd513 955 kind=1
+leaf fn 0 "x__dfr"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "if"
 leaf fn 3 "alter-var-root"
@@ -18,14 +18,12 @@ leaf fn 11 "vs.core"
 leaf fn 12 "materialise-text!"
 leaf fn 13 "file-range?"
 leaf fn 14 "fr-materialise-lines"
-leaf fn 15 "flat-map?"
-leaf fn 16 "flat-map->map"
-leaf fn 17 "vs.analyzer/accumulator-4"
-leaf fn 18 "vs.analyzer/accumulator-3"
+leaf fn 15 "vs.analyzer/accumulator-4"
+leaf fn 16 "vs.analyzer/accumulator-3"
 inline vs.analyzer/f6-direct-core
 inline vs.analyzer/f6-direct-l2
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-sym
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

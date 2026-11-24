@@ -13,8 +13,10 @@ reader-symbol-ns
 reader-symbol?
 vs.analyzer/accumulator-2
 vs.analyzer/f6-apar-drop-last
+vs.analyzer/f6-apar-lines-form?
 vs.analyzer/f6-apar-subst-children
 vs.analyzer/f6-direct-head
+vs.analyzer/f6-direct-l3
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new

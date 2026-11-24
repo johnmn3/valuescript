@@ -9,7 +9,7 @@ b0+137 2 5 22 5 63
 b0+141 2 5 9 6 69 and
 b0+143 2 -5 19 -3 68 vs.macros/-acc-into
 b0+227 2 6 50 6 64
-b0+237 2 -11 34 -11 56 vs.macros/-acc1
+b0+237 2 -46 36 -46 66 vs.macros/-acc-push
 b0+241 2 6 14 6 68 vs.macros/-val-eq
 b0+545 2 -5 19 -3 68 vs.macros/-acc-into
 b0+549 2 5 9 6 69 and

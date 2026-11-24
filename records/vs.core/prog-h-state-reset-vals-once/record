@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-state-reset-vals-once
 source src/vs/core.vs
-span sha256:426cf906a1cdf0f9922de390ecb68a2287a5745622efb4334cc9baf55799c1d3 376
-module fn fn.wasm sha256:177e425bc592c06a055dd38ed42369e82a5a05a2e7e299b30768d1be67a0e608 1815 kind=1
+span sha256:8a2a5712421c60505863fc2f28fe213ac8a23e60824589a01e36db91fe2f752a 369
+module fn fn.wasm sha256:77c6acc9dcc5d8cd65f243fb9de2445c4cd1a0a0d2db7b5abe2756d08beee5fa 1816 kind=1
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -19,7 +19,7 @@ leaf fn 12 "Validator rejected reference state"
 leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
 leaf fn 15 "vs.core/prog-h-state-take"
-leaf fn 16 "js/kr.runtime_cas_BANG"
+leaf fn 16 "vs.core/rt-atom-cas-id!"
 leaf fn 17 "values-equal"
 leaf fn 18 "vs.core/rt-atom-retire!"
 leaf fn 19 "watches"
@@ -31,4 +31,4 @@ inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

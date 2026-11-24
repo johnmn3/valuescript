@@ -1,0 +1,6 @@
+vs.core/prog--meta--1
+vs.core/prog--persistent!--1
+vs.core/prog--with-meta--2
+vs.core/rt-nil?
+vs.core/rt-transient?
+vs.macros/defn-core

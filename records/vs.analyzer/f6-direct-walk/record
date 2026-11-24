@@ -1,22 +1,35 @@
 vs-record 1
 name vs.analyzer/f6-direct-walk
 source src/vs/analyzer.vs
-span sha256:c826973f11e55654164cce42b78d8978c77363a246b00cd283631c50bc85719d 1126
-module fn fn.wasm sha256:13ced62fca7eb6ae8873239fe82f1ee03a9106899f2cd4a2b5924d9054f71948 3961 kind=1
+span sha256:818bdb0f7d53164dd3673e33cb9f16f7675dbd2d0258dea86f0d84612246d171 1196
+module fn fn.wasm sha256:4682f2f55dc8cef4a04af9865f19aff5f47967b89206df17137e1bdfa00a055b 5029 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.analyzer/auto-walk-skip-head?"
 leaf fn 4 "comment"
 leaf fn 5 "vs.analyzer/mx-macro-for-head"
-leaf fn 6 "vs.analyzer/f6-direct-arm-a"
-leaf fn 7 "vs.analyzer/f6-c9-opaque-head?"
-leaf fn 8 "vs.analyzer/f6-c9-site"
-leaf fn 9 "vs.analyzer/f6-c9-opaque"
-leaf fn 10 "vs.analyzer/f6-direct-let"
-leaf fn 11 "vs.analyzer/f6-direct-kids"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/f6-direct-walk"
-leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 6 "vs.analyzer/f6-direct-a-site"
+leaf fn 7 "vs.analyzer/f6-direct-emit-a"
+leaf fn 8 "vs.analyzer/rd-trace-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "VS_ROW_TRACE"
+leaf fn 12 "System/getenv"
+leaf fn 13 "1"
+leaf fn 14 "reset!"
+leaf fn 15 "VS_ROW_TRACE "
+leaf fn 16 "str"
+leaf fn 17 "println"
+leaf fn 18 "vs.analyzer/f6-c9-opaque-head?"
+leaf fn 19 "vs.analyzer/f6-c9-site"
+leaf fn 20 "vs.analyzer/f6-lin-site"
+leaf fn 21 "vs.analyzer/f6-c9-opaque"
+leaf fn 22 "vs.analyzer/f6-direct-let"
+leaf fn 23 "vs.analyzer/f6-direct-kids"
+leaf fn 24 "vs.analyzer/make-list"
+leaf fn 25 "vs.analyzer/f6-direct-walk"
+leaf fn 26 "vs.analyzer/make-vector"
+inline vs.analyzer/f6-direct-arm-a
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

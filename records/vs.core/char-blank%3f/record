@@ -2,6 +2,7 @@ vs-record 1
 name vs.core/char-blank?
 source src/vs/core.vs
 span sha256:737b156e09a9d87e4444d0218921950913ecb0f051b2b4f4685a0d5fa6ecdd59 150
+order 1000000
 module fn fn.wasm sha256:8d424d883c60d46c24d1c42f3d8b1abaf7f7983cec527b95dd525f03558a1b25 589 kind=1
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog-h-cs-text"
