@@ -121,7 +121,10 @@ public final class ModI {
             + "AOR8 AOR16 AOR32 AOR64 AXOR8 AXOR16 AXOR32 AXOR64 AXCHG8 AXCHG16 AXCHG32 AXCHG64 "
             + "ACMPXCHG8 ACMPXCHG16 ACMPXCHG32 ACMPXCHG64 AWAIT32 AWAIT64 ANOTIFY AFENCE "
             // tables
-            + "TGET TSET TSIZE TGROW TFILL TCOPY TINIT EDROP").split(" ");
+            + "TGET TSET TSIZE TGROW TFILL TCOPY TINIT EDROP "
+            // multi-value: a call whose results go to its destination's slot and the ones after it; a return of n
+            // values from consecutive slots
+            + "CALLN CALLIN RETN").split(" ");
     static final List<String> ISA = new ArrayList<>();
     static final Map<String, Integer> OP = new HashMap<>();
 
@@ -516,7 +519,6 @@ public final class ModI {
             for (ValType p : type.params()) locals.add(letter(p));
             for (ValType l : body.localTypes()) locals.add(letter(l));
             nloc = locals.size();
-            if (type.returns().size() > 1) throw new Unsupported("a function with " + type.returns().size() + " results");
         }
 
         final class Ctrl {
@@ -780,6 +782,13 @@ public final class ModI {
                 emit(-1, op("RET0"));
                 return;
             }
+            int nr = type.returns().size();
+            if (nr > 1) { // the values in their own (consecutive) slots, then RETN; the entries are left as they were
+                int base = stack.size() - nr;
+                moveTo(letters(type.returns()), base);
+                emit(-1, op("RETN"), canon(base), nr);
+                return;
+            }
             int d = stack.size() - 1;
             int s = src.a[d];
             if (s == CONST) {
@@ -800,10 +809,12 @@ public final class ModI {
             // with its value in the first stack slot
             int stub = pc();
             label();
-            if (type.returns().isEmpty()) emit(-1, op("RET0"));
-            else emit(-1, op("RET"), canon(0));
+            int nr = type.returns().size();
+            if (nr == 0) emit(-1, op("RET0"));
+            else if (nr == 1) emit(-1, op("RET"), canon(0));
+            else emit(-1, op("RETN"), canon(0), nr);
             for (int k = 0; k < f.fixups.n; k++) code.a[f.fixups.a[k]] = stub;
-            if (!type.returns().isEmpty() && maxDepth < 1) maxDepth = 1;
+            if (maxDepth < nr) maxDepth = nr;
         }
 
         // the frame: locals, the stack's depths, then one scratch slot a void call writes its (absent) result to
@@ -1004,7 +1015,6 @@ public final class ModI {
                 case CALL: {
                     int f = (int) in.operand(0);
                     FunctionType t = ftype(f);
-                    if (t.returns().size() > 1) throw new Unsupported("a call with " + t.returns().size() + " results");
                     int n = t.params().size();
                     int[] opr = new int[3 + n];
                     opr[0] = canon(stack.size() - n);
@@ -1014,15 +1024,16 @@ public final class ModI {
                     for (int p = 0; p < n; p++) pop();
                     callSigs.add(sigOf(sig(t)));
                     if (t.returns().isEmpty()) scratch.add(code.n + 1); // after the operands: use() may emit
-                    emit(t.returns().isEmpty() ? -1 : 0, op("CALL"), opr);
-                    if (!t.returns().isEmpty()) pushCanon(letter(t.returns().get(0)));
+                    // more than one result: CALLN, its destination fixed (the results' consecutive slots)
+                    int nr = t.returns().size();
+                    emit(nr == 1 ? 0 : -1, op(nr > 1 ? "CALLN" : "CALL"), opr);
+                    for (ValType r : t.returns()) pushCanon(letter(r));
                     return;
                 }
                 case CALL_INDIRECT: {
                     int ti = (int) in.operand(0);
                     int tb = (int) in.operand(1);
                     FunctionType t = m.typeSection().getType(ti);
-                    if (t.returns().size() > 1) throw new Unsupported("call_indirect with " + t.returns().size() + " results");
                     int ix = use(0);
                     pop();
                     int n = t.params().size();
@@ -1036,8 +1047,9 @@ public final class ModI {
                     for (int p = 0; p < n; p++) pop();
                     callSigs.add(opr[2]);
                     if (t.returns().isEmpty()) scratch.add(code.n + 1); // after the operands: use() may emit
-                    emit(t.returns().isEmpty() ? -1 : 0, op("CALLI"), opr);
-                    if (!t.returns().isEmpty()) pushCanon(letter(t.returns().get(0)));
+                    int nr = t.returns().size();
+                    emit(nr == 1 ? 0 : -1, op(nr > 1 ? "CALLIN" : "CALLI"), opr);
+                    for (ValType r : t.returns()) pushCanon(letter(r));
                     return;
                 }
                 case DROP:

@@ -15,8 +15,9 @@ valuescript-relative; `docs/procedure.md` writes the same tools with a `vs/` pre
   or `--split K` parts + giant functions in files of their own) → one native object. It compiles **the builder image
   itself** (17 MB, 18,826 functions) with no refusal, and since ABI 3 everything records need: imported globals,
   tables and tags, table.get/set/size/grow/fill, `memory.atomic.wait/notify`, every import and export kind.
-  Refused, named: multi-result functions, SIMD. (table.copy, table.init and elem.drop compile since 2026-11-24, ABI 5:
-  STATUS.md, "ModC: table.copy, table.init and elem.drop".)
+  Refused, named: SIMD. (table.copy, table.init and elem.drop compile since 2026-11-24, ABI 5, and multi-result
+  functions and multi-value blocks since the same day, on every tier: STATUS.md, "ModC: table.copy, table.init and
+  elem.drop" and "ModC and the interpreter tier: multi-value".)
 - **ABI 3** (`aot/vsmod.h`, `a774a682a9`): modules that link to modules — every function a `vs_ref` carrying its own
   instance, one memory at a base that never moves (guard pages: no bounds checks on loads and stores), per-thread
   exception chain, per-instance tables/tags/state.

@@ -16,8 +16,10 @@
  * catch in another.
  *
  * Signatures are strings of value letters, params ':' results: i = i32, l = i64, f = f32, d = f64, r = reference.
- * Every compiled function takes its instance as its first C argument; one result is returned, none is void (more
- * than one result: not yet). Little-endian hosts only (x86_64, aarch64): Wasm memory is little-endian, loads memcpy.
+ * Every compiled function takes its instance as its first C argument; one result is returned, none is void, and more
+ * than one are returned by value as a struct of them in order, `typedef struct { T0 r0; T1 r1; ... } vs_r_<result
+ * letters>;` (each file defines the ones it uses, guarded by VS_R_<result letters>; ModC.resultStruct). Little-endian
+ * hosts only (x86_64, aarch64): Wasm memory is little-endian, loads memcpy.
  */
 #ifndef VSMOD_H
 #define VSMOD_H

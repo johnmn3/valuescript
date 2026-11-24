@@ -11,7 +11,7 @@
  * compiled, holds an import slot bound to the promoted function.
  *
  *   cc -o <aot>/out/test-run <aot>/test/run.c && <aot>/out/test-run [case...]
- *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy link (default: all)
+ *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy multi link (default: all)
  *   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), JAVA (default java), LIMIT (seconds per run,
  *        default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own), VS_TEST_NAMED (1: every
  *        module built named — a names file beside it: ModC --names and vs-aot's object cache)
@@ -273,7 +273,7 @@ int main(int argc, char **argv) {
   }
   mkdir(WORK, 0755);
   if (chdir(WORK) != 0) die("cannot enter ", WORK);
-  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "link"};
+  const char *all[] = {"ops", "ctl", "exn", "atomics", "traps", "args-exit", "hot-loop", "tablecopy", "multi", "link"};
   int nc = argc > 1 ? argc - 1 : (int) (sizeof all / sizeof *all);
   for (int c = 0; c < nc; c++) {
     const char *cs = argc > 1 ? argv[c + 1] : all[c];

@@ -7,6 +7,43 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
+
+Branch `native-modc`, after the table.copy unit below. Same box and private cache; one-minute load 4.2 at the end.
+
+The named refusal "a function with N results" is closed on both tiers, so a module with multi-value no longer leaves
+the compiled tier, and its functions are interpretable:
+
+- **The C ABI** (`aot/vsmod.h`, the layout unchanged, so still ABI 5): a function with more than one result returns
+  them by value as a struct of them in order, `typedef struct { T0 r0; T1 r1; … } vs_r_<result letters>`. Each emitted
+  file defines the module's ones (guarded by `VS_R_<letters>`, `ModC.resultStruct`), so a struct is spelled one way in
+  every file and module and an import or a table entry crossing modules agrees on it.
+- **ModC**: calls and call_indirect unpack the struct into the result slots; a return, a branch to the function's
+  label and a catch delivered to it build one (`return (vs_r_il) {…}`). Multi-value blocks, loops and ifs with
+  parameters already compiled (the stack-slot copies took any arity); `multi.wat` now proves them.
+- **ModI and vs-interp**: three opcodes at the ISA's end — `CALLN`/`CALLIN` (a call whose results land in its
+  destination slot and the ones after it) and `RETN` (n values from consecutive slots); the return stub of a function
+  with n results returns `canon(0..n-1)`, which a return from inside a try_table and a catch to the function's label
+  fill.
+- **The adapters** (`Adapters.java`): a multi-result signature's ENTRY returns the struct built from the interpreter's
+  result slots; its CALLOUT (`outn`, a new `vs_adapter` field) writes the members to consecutive slots, an i32 or f32
+  zero-extended. `vs-interp.sigs` adds the case's six signatures (`i:il i:ll ii:ii ii:il i:fldi ii:iil`); harvest no
+  longer skips multi-result types.
+
+`aot/test/multi.wat` (a new case, `run.c`'s list): functions of two to four results of every value type, called
+directly and through call_indirect; returns of two values from a block by br_if, from an if, from a loop by br and by
+br_table's default, from inside a try_table, and a catch whose label is the function's; a two-value exception payload
+delivered to a block; a recursive two-result function (the pair (fib 80, fib 81)); a block with two params and two
+results, an if with params both ways, a loop that carries two values back by br_if; and function 17, compiled on the
+mixed tier, calling interpreted functions 8 and 12 through the table — measured with `--stats` on the mixed tier:
+`compiled->interp 13`, `interp->compiled/host 95`, so both adapter directions run.
+
+| run (private cache)                                | result                                                   |
+| -------------------------------------------------- | -------------------------------------------------------- |
+| `aot/out/test-run multi`                           | **4 passed, 0 failed** — interp, native, mixed, promoted |
+| `VS_TEST_NAMED=1 aot/out/test-run multi tablecopy` | **52 passed, 0 failed** — every module built named (C2)  |
+| `aot/out/test-run` (every case)                    | **162 passed, 0 failed**, no skip (10:31:37–10:31:48)    |
+
 ## ModC: table.copy, table.init and elem.drop — tablecopy on every tier, aot/test/run 158 passed, 0 failed (10:23–10:24 AM ET, 2026-11-24)
 
 Branch `native-modc` (from `84a1630608`). This box: 4 cores, two other agents running heavy jobs (one-minute load 5.5 at

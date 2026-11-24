@@ -12,8 +12,10 @@ package spike.modc;
 // call_indirect, table.get/set/size/grow/fill/copy/init and elem.drop over funcref tables (defined or imported) and
 // element segments (active, passive, declarative),
 // exceptions (exnref: tags defined or imported, throw, throw_ref, try_table with all four catch kinds), references
-// (ref.null, ref.is_null, ref.func), select/drop, data segments, the start function, every import and export kind.
-// Refused, named: SIMD, GC types, multi-result functions. A module this class cannot
+// (ref.null, ref.is_null, ref.func), select/drop, data segments, the start function, every import and export kind,
+// multi-value (functions, calls and call_indirect with more than one result: a struct vs_r_<letters> returned by
+// value, vsmod.h; blocks, loops and ifs with parameters and results). Refused, named: SIMD, GC types. A module this
+// class cannot
 // compile stays on the interpreter tier.
 //
 //   ModC <module.wasm> <out.c> [--split K] [--names <file>]
@@ -298,7 +300,7 @@ public final class ModC {
         int nfi = fimports.size();
         String head = "/* emitted by emit-c (spike.modc.ModC --names) — docs/chicory-selfhost/MODULES-SCOPE.md */\n"
                 + "#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n\n"
-                + PRELUDE + "\n";
+                + PRELUDE + resultStructs() + "\n";
         files = 0;
         StringBuilder main = new StringBuilder(head).append('\n');
         for (Body b : nbodies) main.append("VS_HIDDEN ").append(decl(b.idx)).append(";\n");
@@ -392,8 +394,35 @@ public final class ModC {
     }
 
     static String ret(FunctionType t) {
-        if (t.returns().size() > 1) throw new Unsupported("a function with " + t.returns().size() + " results");
+        if (t.returns().size() > 1) return "vs_r_" + results(t);
         return t.returns().isEmpty() ? "void" : ctype(letter(t.returns().get(0)));
+    }
+
+    static String results(FunctionType t) {
+        StringBuilder s = new StringBuilder();
+        for (ValType r : t.returns()) s.append(letter(r));
+        return s.toString();
+    }
+
+    // more than one result (vsmod.h): returned by value as a struct of them in order, members r0, r1, ...; named by
+    // the result letters, so every file and every module spells one layout one way (each definition guarded)
+    static String resultStruct(String rs) {
+        StringBuilder b = new StringBuilder("#ifndef VS_R_").append(rs).append("\n#define VS_R_").append(rs)
+                .append("\ntypedef struct { ");
+        for (int k = 0; k < rs.length(); k++) b.append(ctype(rs.charAt(k))).append(" r").append(k).append("; ");
+        return b.append("} vs_r_").append(rs).append(";\n#endif\n").toString();
+    }
+
+    // every multi-result type of the module's type section (a function's, an import's, a call_indirect's), sorted
+    String resultStructs() {
+        TreeSet<String> rs = new TreeSet<>();
+        for (int t = 0; t < m.typeSection().typeCount(); t++) {
+            FunctionType ft = m.typeSection().getType(t);
+            if (ft.returns().size() > 1) rs.add(results(ft));
+        }
+        StringBuilder b = new StringBuilder();
+        for (String r : rs) b.append(resultStruct(r));
+        return b.toString();
     }
 
     FunctionType ftype(int funcIdx) {
@@ -529,6 +558,7 @@ public final class ModC {
         hdr.append("/* emitted by emit-c (spike.modc.ModC) — docs/chicory-selfhost/MODULES-SCOPE.md */\n");
         hdr.append("#include \"vsmod.h\"\n#include <math.h>\n#define VS_HIDDEN __attribute__((visibility(\"hidden\")))\n\n");
         prelude();
+        hdr.append(resultStructs());
         int nf = m.functionSection().functionCount();
         // import trampolines and forward declarations
         for (int i = 0; i < fimports.size(); i++) hdr.append(importMacro(i));
@@ -904,7 +934,8 @@ public final class ModC {
                 if (hasTry) line("I->thr->handlers = hsave;");
                 line("VS_NOTAIL;");
                 if (vals.isEmpty()) line("return;");
-                else line("return " + vals.get(0) + ";");
+                else if (vals.size() == 1) line("return " + vals.get(0) + ";");
+                else line("return (" + ret(type) + ") {" + String.join(", ", vals) + "};");
                 return;
             }
             for (int i = 0; i < vals.size(); i++) line(slot(t.height + i, ks.get(i)) + " = " + vals.get(i) + ";");
@@ -912,11 +943,26 @@ public final class ModC {
             line("goto " + t.branchLabel() + ";");
         }
 
+        // a call with more than one result: its struct, then each member pushed in order
+        String unpack(FunctionType t, String call) {
+            StringBuilder b = new StringBuilder("{ const " + ret(t) + " r_ = " + call + ";");
+            for (int k = 0; k < t.returns().size(); k++) {
+                b.append(' ').append(push(letter(t.returns().get(k)))).append(" = r_.r").append(k).append(';');
+            }
+            return b.append(" }").toString();
+        }
+
         void emitReturn() {
             if (hasTry) line("I->thr->handlers = hsave;");
             line("VS_NOTAIL;");
-            if (type.returns().isEmpty()) line("return;");
-            else line("return " + top(0) + ";");
+            int nr = type.returns().size();
+            if (nr == 0) line("return;");
+            else if (nr == 1) line("return " + top(0) + ";");
+            else {
+                List<String> vals = new ArrayList<>();
+                for (int k = 0; k < nr; k++) vals.add(top(nr - 1 - k));
+                line("return (" + ret(type) + ") {" + String.join(", ", vals) + "};");
+            }
         }
 
         String encode(char k, String v) {
@@ -1130,7 +1176,7 @@ public final class ModC {
                     String call = fname(f) + "(I" + args + ")";
                     if (t.returns().isEmpty()) line(call + ";");
                     else if (t.returns().size() == 1) line(push(letter(t.returns().get(0))) + " = " + call + ";");
-                    else throw new Unsupported("a call with " + t.returns().size() + " results");
+                    else line(unpack(t, call));
                     return;
                 }
                 case DROP:
@@ -1187,7 +1233,7 @@ public final class ModC {
                     String call = "((" + ptype + ") rf->fn)(rf->inst" + args + ")";
                     if (t.returns().isEmpty()) line("  " + call + "; }");
                     else if (t.returns().size() == 1) line("  " + push(letter(t.returns().get(0))) + " = " + call + "; }");
-                    else throw new Unsupported("call_indirect with " + t.returns().size() + " results");
+                    else line("  " + unpack(t, call) + " }");
                     return;
                 }
                 case REF_NULL:

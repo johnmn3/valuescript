@@ -90,3 +90,11 @@ d:
 f:
 ld:
 li:
+# The multi-value case (aot/test/multi.wat, 2026-11-24): its signatures of more than one result (vsmod.h: a struct
+# returned by value; Adapters.emitMulti).
+i:il
+i:ll
+ii:ii
+ii:il
+i:fldi
+ii:iil

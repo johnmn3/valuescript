@@ -54,7 +54,10 @@ typedef union val { uint64_t u; int64_t l; uint32_t ui; int32_t i; float f; doub
 typedef struct ifn ifn;
 typedef struct imod imod;
 typedef uint64_t (*callout_fn)(const vs_ref *, const val *, const uint32_t *);
-typedef struct { const char *sig; void *entry; callout_fn out; } vs_adapter;
+/* a signature with more than one result: its CALLOUT writes them to consecutive slots (vsmod.h: the callee returns
+ * them as a struct) */
+typedef void (*calloutn_fn)(const vs_ref *, const val *, const uint32_t *, val *);
+typedef struct { const char *sig; void *entry; callout_fn out; calloutn_fn outn; } vs_adapter;
 static void interp_entry(ifn *F, const val *A, val *ret);
 #include "vs-interp-adapters.h"
 
@@ -67,7 +70,7 @@ static void interp_entry(ifn *F, const val *A, val *ret);
   X(AADD8) X(AADD16) X(AADD32) X(AADD64) X(ASUB8) X(ASUB16) X(ASUB32) X(ASUB64) X(AAND8) X(AAND16) X(AAND32) \
   X(AAND64) X(AOR8) X(AOR16) X(AOR32) X(AOR64) X(AXOR8) X(AXOR16) X(AXOR32) X(AXOR64) X(AXCHG8) X(AXCHG16) \
   X(AXCHG32) X(AXCHG64) X(ACMPXCHG8) X(ACMPXCHG16) X(ACMPXCHG32) X(ACMPXCHG64) X(AWAIT32) X(AWAIT64) X(ANOTIFY) \
-  X(AFENCE) X(TGET) X(TSET) X(TSIZE) X(TGROW) X(TFILL) X(TCOPY) X(TINIT) X(EDROP)
+  X(AFENCE) X(TGET) X(TSET) X(TSIZE) X(TGROW) X(TFILL) X(TCOPY) X(TINIT) X(EDROP) X(CALLN) X(CALLIN) X(RETN)
 #define ISA_NUM(X) X(I32_EQZ) X(I32_EQ) X(I32_NE) X(I32_LT_S) X(I32_LT_U) X(I32_GT_S) X(I32_GT_U) X(I32_LE_S) \
   X(I32_LE_U) X(I32_GE_S) X(I32_GE_U) X(I32_CLZ) X(I32_CTZ) X(I32_POPCNT) X(I32_ADD) X(I32_SUB) X(I32_MUL) \
   X(I32_DIV_S) X(I32_DIV_U) X(I32_REM_S) X(I32_REM_U) X(I32_AND) X(I32_OR) X(I32_XOR) X(I32_SHL) X(I32_SHR_S) \
@@ -108,6 +111,7 @@ typedef struct {
   const vs_adapter *ad;            /* its adapter pair, or 0: no function of this signature is interpretable */
   void *entry;                     /* ad->entry, or a value no ref holds */
   callout_fn out;
+  calloutn_fn outn;                /* ad->outn: more than one result */
 } isig;
 
 struct ifn {
@@ -516,6 +520,10 @@ static uint32_t run(ifn *F, val *R, const uint32_t *pc, int depth, int *odepth, 
   }
   OP(RET) *ret = S(1); return RUN_RET;
   OP(RET0) return RUN_RET;
+  OP(RETN) { /* n values from consecutive slots, to the caller's n (its destination and the slots after it) */
+    for (uint32_t k = 0; k < pc[2]; k++) ret[k] = R[pc[1] + k];
+    return RUN_RET;
+  }
   OP(LOOP)
     if (__builtin_expect(++F->count == M->threshold, 0)) hot(F);
     pc += 1;
@@ -562,6 +570,35 @@ static uint32_t run(ifn *F, val *R, const uint32_t *pc, int depth, int *odepth, 
     void *fn = __atomic_load_n(&r->fn, __ATOMIC_RELAXED);
     if (fn == g->entry) { M->n_direct++; interp_call((ifn *) r->inst, R, s, &S(1)); }
     else { M->n_out++; S(1).u = g->out(r, R, s); }
+    pc = s + n;
+    NEXT;
+  }
+
+  /* more than one result: the callee writes them from the destination slot on, interpreted (RETN) or through the
+   * signature's multi-result CALLOUT */
+  OP(CALLN) {
+    uint32_t f = pc[2], n = pc[3];
+    const uint32_t *s = pc + 4;
+    const vs_ref *r = f < M->nfi ? &I->fimp[f] : &I->frefs[f - M->nfi];
+    const isig *g = &M->sig[M->fsig[f]];
+    void *fn = __atomic_load_n(&r->fn, __ATOMIC_RELAXED);
+    if (fn == g->entry) { M->n_direct++; interp_call((ifn *) r->inst, R, s, &S(1)); }
+    else { M->n_out++; g->outn(r, R, s, &S(1)); }
+    pc = s + n;
+    NEXT;
+  }
+  OP(CALLIN) {
+    uint32_t ix = S(4).ui, n = pc[5];
+    const uint32_t *s = pc + 6;
+    vs_table *t = I->tables[pc[2]];
+    if (ix >= t->size) vs_trap(I, "undefined element");
+    const vs_ref *r = t->e[ix];
+    if (!r) vs_trap(I, "uninitialized element");
+    const isig *g = &M->sig[pc[3]];
+    if (r->sig != g->code) vs_trap(I, "indirect call type mismatch");
+    void *fn = __atomic_load_n(&r->fn, __ATOMIC_RELAXED);
+    if (fn == g->entry) { M->n_direct++; interp_call((ifn *) r->inst, R, s, &S(1)); }
+    else { M->n_out++; g->outn(r, R, s, &S(1)); }
     pc = s + n;
     NEXT;
   }
@@ -863,6 +900,7 @@ static imod *ir_read(const uint8_t *map, size_t size, const char *path) {
     M->sig[k].ad = adapter_of(M->sig[k].code);
     M->sig[k].entry = M->sig[k].ad ? M->sig[k].ad->entry : (void *) &no_entry;
     M->sig[k].out = M->sig[k].ad ? M->sig[k].ad->out : 0;
+    M->sig[k].outn = M->sig[k].ad ? M->sig[k].ad->outn : 0;
     free(s);
   }
   vsmod_desc *d = &M->desc;
