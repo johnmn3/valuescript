@@ -33,8 +33,9 @@ byform-land 144 s.
 - Tests on the pair: `fold_site`, `linear_accumulator`, `line_chunk`, `pscr_agg`, `raw_array`, `door_tuple` pass.
   **`byte_row_test` hits the 60 s wall** (63 s, no assertion read) — on the tip, so it is this lane's own and not
   the patches': since ef6a635bba the byte loop is generated wherever its tests hold (CP18 generated it only under
-  `VS_BYTEROW=1`), and compiling it takes about a minute (§5). It is RED until that compile is faster; whether its
-  assertions hold is the line below.
+  `VS_BYTEROW=1`), and compiling it takes about a minute (§5). Run with `VS_TEST_TIMEOUT=600` on the same pair it
+  PASSES (`VS-TEST: files=1 pass=1 fail=0 walled=0`, ~75 s): its assertions hold and only the wall is missed. I
+  have not raised the test's own limit — that would hide the compile time, which is the defect.
 - **Records banked in the commit that carries this section:** the worktree's `records/` mirrored into the branch
   (985 files changed, 453 added, 1,466 removed — vs.analyzer, vs.core, vs.macros and the stamps that name them).
   `python3 toolchain/records.py check records`: `definitions 15294 · stale 0 · doubled 0`. `bb lint`: rc 0.
