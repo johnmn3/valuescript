@@ -5,7 +5,7 @@ Last updated 2026-11-23, 7:58 PM ET (vs.main, the section below); before it, 7:3
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
-## Stream 5's requests of 2026-11-24, answered (11:42 PM–12:15 AM ET)
+## Stream 5's requests of 2026-11-23, answered (11:42–11:57 PM ET)
 
 Stream 5 (claude/zealous-lamport-t99phl, tip 507afc5024) merged the proc family and runs its `.vs` build tools on the
 native host; it asked five things of this lane:
