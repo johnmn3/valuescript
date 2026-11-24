@@ -3070,3 +3070,31 @@ a refused first attempt, so its merge is the operator's; the patch is reviewed a
 Adds to the 2:30-6:30 PM entry's list: the `library` posture (boot K1 records in the tree); the eve family re-minted with
 `toolchain/eve-mint` (family replaced, `library`) on CP19's dev image, Math/StrictMath back in the closure; validation adds
 eve's install: 0 traps. Open as before: F2 (its owner's).
+
+### Nov 23–24, 9:15 PM–12:30 AM ET — the native lane merged; CP18 re-baselined; probe pair 8 (the branch's whole delta over CP18)
+
+- **Merged** `origin/spike/chicory-selfhost` (tip 8be590a0f4, stream 5's collation 3ad13fb268, CP18) with `--no-ff`:
+  ea279d256f. Five conflicts composed: scripts/kernel-rebuild, boot.vs's mesh image test and program_runtime.vs's short
+  `fd_write` — the same defects fixed on both sides; one implementation each (the native lane's, which CP18 ships) with
+  both receipts — core.vs's declare line (the same names, two orders) and this LOG (both blocks). Marker sweep: 21 files
+  in HEAD and in each parent, none new.
+- **CP18 re-baselined** (builder a1e26109, core 9f218e05, kernel ad3b0e7f; alone, load 1.0–1.7; every answer cfast's):
+  vanilla row 23 / 20 ms; `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=1` 21 / 22 ms — the trace reads `stats takes the streamed
+  row fold`, so CP18 has no generic baseline; core's cutter 11,124–11,432 ms (prog-h-line-skip 10,205–10,433, 25
+  structs 995–1,054); matmul 200 24.35 / 24.36 s, 530 / 439 MB; matmul 500 traps at 2,039 MB (119 s);
+  kcas_displaced_old 10 / 2; fold_par PASS; tatwd_d3_bars 73 / 3.
+- **Probe pair 8** (builder b4671168, core bc568281, kernel e18ec631; `/home/user/w/build-p8.sh`): K1 kernel rebuild
+  338 s; harvest of core / analyzer / macros / jit_wasm / jit/runtime_abi / wasm/backend 1,194 s, 0 E rows; the
+  program_runtime re-encode under `ndefn.sh --all` walled its 3,600 s bound (rc 124) — rerun with ndefn-batch.sh
+  (program_runtime 81 s, boot 18 s, vars 3 s); link 631 s, land 253 s, SPEED-GATE 1.10 STOP (stream 3's residue).
+  Against CP18 (alone, load 1.0–1.5, every answer cfast's): vanilla row 24 / 29 ms (same); generic 13,178 / 13,217 ms
+  (pair 7's); **the cutter unmoved** — prog-h-line-skip 10,564 / 10,805 ms with num-long (08b9c8ff28 cast nothing that
+  costs: the producer is elsewhere in core's compile of that loop, named not found); matmul 200 **28.59 / 28.14 s**,
+  558 / 469 MB (CP18 24.4 s — the branch's delta is ~16 % slower, as pair 4 was); matmul 500 traps at 2,039 MB;
+  **kcas_displaced_old 11 / 1** (10 / 2); **tatwd_d3_bars 75 / 1** (73 / 3); fold_par 67 / 1.
+- **fold_par's row was false on JVM Clojure 1.12.0** (1768b2bfce): `(with-redefs [fold-chunk (fn [_] {})] …)` compared
+  s1-serial — which never calls fold-chunk: the JVM answers the 7-station map — with the site — the JVM answers {}.
+  Pair 8 answered both sides as the JVM does; CP18 passed with a left side of {}. The row now compares the written form
+  kept unfused: PASS on pair 8 and CP18.
+- Open, in order: matmul 200's ~16 % (the branch's delta; pair 4 measured the same after THE LAZY MARK); the cutter's
+  loop in core (10.5 s where the same body as a program defn is 19–22 ms); matmul 500.
