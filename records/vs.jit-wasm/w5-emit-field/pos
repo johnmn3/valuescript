@@ -85,6 +85,10 @@ b0+1666 2 2 3 43 18
 b0+1667 2 31 48 31 65 vs.jit-wasm/call-arg
 b0+1712 2 31 36 31 66 vs.jit-wasm/ir-lit-int
 b0+1722 2 31 11 31 67 vs.jit-wasm/w5-emit-field-read
+b0+1960 2 -25 19 -25 50
+b0+2015 2 31 11 31 67 vs.jit-wasm/w5-emit-field-read
+b0+2050 2 -26 32 -26 49 vs.jit-wasm/call-arg
+b0+2062 2 31 11 31 67 vs.jit-wasm/w5-emit-field-read
 b0+2179 2 2 3 43 18
 b0+2180 2 32 11 32 52
 b0+2186 2 2 3 43 18

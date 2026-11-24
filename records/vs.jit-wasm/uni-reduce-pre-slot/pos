@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 11 2 31
-b0+17 2 -40 25 -40 40
+b0+17 2 2 3 3 68
 b0+19 2 3 9 3 17
 b0+156 2 3 5 3 67
 b0+163 2 3 24 3 43 vs.jit-wasm/w7i-rd-pre-self

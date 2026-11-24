@@ -18,8 +18,8 @@
 (defn hex [v] (apply str (map #(let [s "0123456789abcdef"] (str (subs s (quot % 16) (inc (quot % 16))) (subs s (mod % 16) (inc (mod % 16))))) v)))
 
 (def payload (binary 1 0 255 195 40 128))
-;; a binary of a byte-array piece: (apply binary xs) walls past 3 pieces on this pin (binary-native.md §7.1.6, named)
-(defn bin-of [xs] (binary (byte-array (map unchecked-byte xs))))
+;; a binary of its pieces through `apply` (binary-native.md §7.2.2: walled past 3 pieces before core.vs's applyrest)
+(defn bin-of [xs] (apply binary xs))
 (def big (bin-of (map #(mod (* 7 %) 256) (range 200))))
 (def jvm-payload [0 1 2 253 254 255 128 127])
 
@@ -89,7 +89,7 @@
     (fact "jvm-j" (when (binary? jb) (hex (ubytes jb))))
     (ok "the JVM's byte[] reads back here as a binary" (binary? jb))
     (ok "its bytes = the JVM's (000102fdfeff807f)" (and (binary? jb) (= (ubytes jb) jvm-payload)))
-    (ok "the JVM read VS's binary root as a byte[]" (= true (:root-was-bytes j)))
+    (ok "the JVM read VS's binary root as eve's binary (eve.bin)" (= true (:root-was-bin j)))
     (ok "VS's own atom still = payload after the JVM's write" (= (:b (ed/value (ed/named-atom d "b1/bytes"))) payload))
     (ed/close! d)))
 

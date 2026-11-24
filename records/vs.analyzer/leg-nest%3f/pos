@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 12 2 37
+b0+11 2 4 5 6 82 and
 b0+34 2 2 3 6 83
-b0+36 2 0 12 0 29 vs.analyzer/leg-nest-cut
+b0+36 2 3 13 3 30 vs.analyzer/leg-nest-cut
 b0+508 2 2 3 6 83
 b0+510 2 4 15 4 38
 b0+533 2 4 10 4 39

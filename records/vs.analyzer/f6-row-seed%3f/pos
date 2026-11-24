@@ -31,10 +31,12 @@ b0+3328 2 -19 7 -19 53 vs.analyzer/rd-row-slot
 b0+3652 2 -18 5 -3 13 vs.analyzer/f6-direct-is-sym?
 b0+3654 2 9 62 9 84
 b0+3677 2 -18 5 -3 13 vs.analyzer/f6-direct-is-sym?
+b0+3679 2 -95 42 -95 57
+b0+3972 2 -89 111 -89 133
+b0+3985 2 -95 42 -95 57
+b0+4013 2 -18 5 -3 13 vs.analyzer/f6-direct-is-sym?
 b0+4093 2 9 17 13 25
 b0+4095 2 10 42 10 63 vs.analyzer/rd-row-slot
-b0+4201 2 -95 42 -95 57
-b0+4213 2 10 42 10 63 vs.analyzer/rd-row-slot
 b0+4419 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?
 b0+4421 2 10 64 10 86
 b0+4444 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?

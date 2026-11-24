@@ -3,6 +3,8 @@ vs-pos 1 relative
 b0+9 2 1 23 1 39 vs.jit-wasm/-acc-handle?
 b0+416 2 0 23 0 39 vs.jit-wasm/-acc-handle?
 b0+418 2 1 40 1 54 vs.jit-wasm/-acc-nth
+b0+863 2 -185 25 -185 92
+b0+869 2 1 40 1 54 vs.jit-wasm/-acc-nth
 b0+888 2 0 23 0 39 vs.jit-wasm/-acc-handle?
 b0+889 2 1 55 1 64
 b0+897 2 0 23 0 39 vs.jit-wasm/-acc-handle?

@@ -23,6 +23,8 @@ b0+597 2 10 53 10 60
 b0+603 2 -14 12 -14 32 vs.analyzer/rd-helper-forms
 b0+615 2 9 11 11 92
 b0+616 2 11 21 11 40 vs.analyzer/rd-def-head?
+b0+1799 2 -65 91 -65 113 vs.analyzer/f6-direct-sym
+b0+1803 2 11 21 11 40 vs.analyzer/rd-def-head?
 b0+1884 2 -40 11 -40 35 vs.analyzer/f6-direct-sym
 b0+1886 2 -3 5 -3 112
 b0+1894 2 -47 14 -47 31

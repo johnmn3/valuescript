@@ -5,6 +5,10 @@ b0+17 2 2 3 2 75
 b0+19 2 2 37 2 45
 b0+156 2 2 33 2 74
 b0+163 2 2 57 2 72 vs.jit-wasm/w7i-am-caps
+b0+949 2 -109 49 -109 70 vs.jit-wasm/ir-interop-kind
+b0+961 2 2 57 2 72 vs.jit-wasm/w7i-am-caps
+b0+963 2 -109 46 -109 73
+b0+969 2 2 57 2 72 vs.jit-wasm/w7i-am-caps
 b0+1000 2 2 48 2 73 vs.jit-wasm/-vcount
 b0+1243 2 0 37 0 45
 b0+1327 2 2 48 2 73 vs.jit-wasm/-vcount

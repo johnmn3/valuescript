@@ -9,15 +9,18 @@ b0+51 2 5 13 5 20
 b0+84 2 5 7 8 25 when
 b0+86 2 -15 9 -15 56 vs.jit-wasm/map-key
 b0+132 2 -16 13 -16 20 vs.jit-wasm/w6-emit-host-operand
-b0+148 2 5 7 8 25 when
+b0+148 2 -234 21 -234 71 vs.jit-wasm/w6-emit-host-operand
 b0+149 2 7 9 7 61
-b0+159 2 5 7 8 25 when
+b0+151 2 -255 46 -255 56
+b0+155 2 7 9 7 61
+b0+159 2 -234 21 -234 71 vs.jit-wasm/w6-emit-host-operand
 b0+160 2 8 16 8 23
-b0+172 2 5 7 8 25 when
+b0+172 2 -234 21 -234 71 vs.jit-wasm/w6-emit-host-operand
+b0+183 2 5 7 8 25 when
 b0+193 2 4 5 8 26
 b0+194 2 3 3 14 27
 b0+195 2 9 5 9 57
-b0+205 2 3 3 14 27
+b0+205 2 -231 55 -231 65
 b0+206 2 10 5 14 26
 b0+217 2 11 13 11 20
 b0+250 2 11 7 14 25 when

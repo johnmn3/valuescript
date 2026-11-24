@@ -22,7 +22,7 @@ b0+551 2 4 77 4 97 vs.jit-wasm/w5-rng-hi-key
 b0+588 2 4 17 4 108
 b0+635 2 4 98 4 107
 b0+645 2 4 17 4 108
-b0+649 2 5 17 5 38 vs.jit-wasm/w5-rng-has-key
+b0+649 2 -32 51 -32 83 vs.jit-wasm/w5-rng-has-key
 b0+686 2 4 5 5 41
 b0+741 2 2 3 6 9
 b0+745 0 0 0 0 0

@@ -10,13 +10,13 @@ b0+217 2 -25 5 -25 42
 b0+221 2 4 5 10 25
 b0+222 2 -22 5 -22 49 vs.jit-wasm/call-arg
 b0+267 2 7 11 7 58 vs.jit-wasm/w6-emit-host-operand
-b0+283 2 7 7 10 24
+b0+283 2 -54 5 -54 41
 b0+284 2 8 36 8 53 vs.jit-wasm/call-arg
 b0+329 2 8 11 8 58 vs.jit-wasm/w6-emit-host-operand
-b0+345 2 7 7 10 24
+b0+345 2 -54 5 -54 41
 b0+346 2 -41 5 -41 45
 b0+352 2 9 11 9 54 vs.jit-wasm/w5-emit-dcall
-b0+373 2 7 7 10 24
+b0+373 2 -54 5 -54 41
 b0+377 2 4 5 10 25
 b0+380 2 2 3 169 34 cond
 b0+381 2 12 5 12 32

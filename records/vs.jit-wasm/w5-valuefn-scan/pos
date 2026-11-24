@@ -21,7 +21,7 @@ b0+736 2 11 17 11 43
 b0+744 2 -50 33 -50 52 vs.jit-wasm/ir-set-count
 b0+826 2 -88 7 -88 24
 b0+828 2 12 28 12 52 vs.jit-wasm/ir-interop-target
-b0+836 2 -47 82 -47 89
+b0+836 2 12 11 12 53
 b0+840 2 -88 7 -88 24
 b0+841 2 13 32 13 56 vs.jit-wasm/ir-interop-target
 b0+849 2 -72 29 -72 63

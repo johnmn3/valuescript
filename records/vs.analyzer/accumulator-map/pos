@@ -1,13 +1,13 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 11 2 32 vs.analyzer/accumulator-count
-b0+241 2 2 3 6 15
+b0+241 2 -88 85 -88 103 vs.analyzer/wit-parse-node
 b0+243 2 3 5 6 14
 b0+248 2 3 20 3 38
 b0+252 2 3 5 6 14
-b0+273 2 4 11 4 18
+b0+273 2 -84 42 -84 59 vs.analyzer/wit-parse-pos
 b0+279 2 4 7 6 13
-b0+281 2 -169 3 -160 104
+b0+281 2 5 16 5 23
 b0+287 2 5 24 5 66
 b0+289 2 5 47 5 65
 b0+291 2 5 50 5 64

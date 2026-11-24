@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+19 2 -4 9 -4 20
+b0+19 2 2 11 2 33 vs.core/prog-h-child-ref
 b0+322 2 2 3 16 21
 b0+324 2 3 16 3 42
 b0+338 2 2 3 16 21

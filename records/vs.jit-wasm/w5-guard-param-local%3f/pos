@@ -6,7 +6,7 @@ b0+73 2 2 3 2 88 and
 b0+159 2 2 43 2 60 vs.jit-wasm/ir-local-slot
 b0+167 2 2 39 2 63
 b0+175 2 2 3 2 88 and
-b0+261 2 -157 74 -157 84
+b0+261 2 2 67 2 84 vs.jit-wasm/ir-local-slot
 b0+269 2 2 64 2 87
 b0+275 2 2 3 2 88 and
 b0+283 0 0 0 0 0

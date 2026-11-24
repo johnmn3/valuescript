@@ -22,12 +22,12 @@ b0+581 2 3 5 8 19 cond
 b0+583 2 6 34 6 54 vs.jit-wasm/ir-local-slot
 b0+591 2 6 30 6 57
 b0+599 2 6 25 7 87 and
-b0+601 2 -4 39 -4 58 vs.jit-wasm/ir-call-argc
+b0+601 2 -3 5 0 57 or
 b0+685 2 7 33 7 83
 b0+687 2 7 61 7 81 vs.jit-wasm/ir-local-slot
 b0+695 2 7 49 7 82 vs.jit-wasm/w5-nummark
 b0+734 2 7 33 7 83
 b0+785 2 7 30 7 86
-b0+793 2 -4 39 -4 58 vs.jit-wasm/ir-call-argc
+b0+793 2 -3 5 0 57 or
 b0+797 2 3 5 8 19 cond
 b0+805 0 0 0 0 0

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/leaf_of_buf
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:c0aad4b4b8e1cc4c3828e8205b5d2ee2b03153680c4860a5a17a631d5e60e094 279
-module kbody k1.body sha256:ee7fa6663922d852c4f592fb21ebbe7c7ab86bef95e027d61b8105acf232a713 47 mode=k1
+span sha256:0c95229d8f81faf3783ead5a80aef0c46aa5244480a0d7fb7d6f6b2fb81961d2 414
+module kbody k1.body sha256:937400d6c9344130413d1f1ab33b0e075be8fb0bd9c97c6cb8cb34f1a5291e96 53 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

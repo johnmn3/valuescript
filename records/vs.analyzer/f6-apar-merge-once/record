@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-apar-merge-once
 source src/vs/analyzer.vs
-span sha256:bba90abe04e90c7f8a2eb7fda689658767f9074acc5ee661b7f2099611969577 3651
-module fn fn.wasm sha256:430db9cd6f7a8816b11166f81119e9baeaab1510bc96f0cf10a2622fa4604a94 6666 kind=1
+span sha256:dc5cb82ce62873f2565ec3643bb225bbd3e31a1dd7b371ecbb1d7cfb6481827a 3668
+module fn fn.wasm sha256:350df0f6140c8430a84506118951abb9ebb9210c85a33526ed225c314f088ab8 6683 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/f6-walk-ns"
@@ -19,10 +19,10 @@ leaf fn 12 "vs.analyzer/reader-accum-push"
 leaf fn 13 "vs.analyzer/f6-apar-uses"
 leaf fn 14 "vs.analyzer/f6-apar-subst"
 leaf fn 15 "vs.analyzer/accumulator-2"
-leaf fn 16 "quot"
+leaf fn 16 "vs.core/prog--quot--2"
 inline vs.analyzer/f6-apar-extend-one
 inline vs.analyzer/f6-apar-pipeline?
 inline vs.analyzer/f6-apar-v3
 inline vs.analyzer/f6-direct-bound?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

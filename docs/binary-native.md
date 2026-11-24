@@ -23,6 +23,16 @@ layout) is read against this file in §6; B1, the flat value, is §7.
 - "We don't need to be backward compatible in alpha, pre-release."
 - "Transient builder is fine." · "We do want SIMD. We want to accellerate with it." · "We can make tagged reader for
   hex bytes."
+- (2026-11-24, on eve and binaries) "Why doesn't eve speak in these binary values natively?"
+- (2026-11-24, the design) "Okay, so our deftype has two outputs. A persistent construction And a flat construction
+  What I'm proposing: A third, pure-view construction, that is allocationless, like the goose-language. When you
+  construct a deftype, it also creates the views over that data that can create the allocationless functions that map
+  inputs to outputs, using our transducers-all-the-way-down work. And, WRT the, 'Each host has to be taught what a
+  binary is,' what if we just had an eve.bin ns that ships with eve, and all clj*s have to do is plug in their low
+  level handlers to the eve.bin adapters and then it'll automatically conform to the bin handling. So, the
+  allocationless, third representation of eve objects, will allow for allocationless mapping between flat types and
+  persistent types, whenever the atom comms with IO or disk. Whenever it is IO/IO, disk/IO or disk/disk, we should be
+  able to do flat-to-flat, or flat-to-any target shape, without allocation involving eve persistent data."
 
 ## 2. What they add up to
 
@@ -86,21 +96,31 @@ None of these was a real choice: each follows from "default to Clojure" and the 
   copy, never re-encoded. Per eve `doc/flat/STATUS.md:84` the research ran on no disk domain and no second process; IMPL-PLAN H1 is
   the disk-domain lane.
 - **The leaf width and the flat/rope threshold**: measured, not chosen here.
+- **eve speaks binary natively: `eve.bin`** (operator, 2026-11-24, §1). One namespace in eve's shared code owns a
+  binary's semantics — the value, `=` and hash by content over its `0x28` bytes, compare, slice, signed and unsigned
+  reads — over eve's existing per-host byte seams (eve.flat-io's chunk handlers, eve.slab-io's block reads), so a host
+  conforms by plugging in its low-level byte handlers and nothing else. A binary is a view where its run lies (a flat
+  chunk, a slab block, an mmap'd domain); host byte arrays appear only by explicit conversion. It replaces the
+  per-host recognition patch (round A's first (b)). Design and change list: §7.2.
+- **"Like the goose-language"** — the operator's reference for the third, pure-view construction (§1), identified by
+  the coordinator (2026-11-24): Goose, by Wouter van Oortmerssen (`https://aardappel.github.io/goose/`; the spec
+  `docs/goose_spec.html`, `docs/design/serialization.html`, `docs/design/root_structs.html`, read live for §5.2's
+  quotes). §5.2 builds B2 on its five techniques, each mapped to this tree.
 
 ## 5. Implementation plan, in dependency order
 
 Each phase ends at a done bar measured on a probe pair (kernel or corpus changes) or in THE SESSION (a form the fast
 loop serves); Clojure 1.12.0 is the oracle for every semantic row, as for the Clojure-semantics reds.
 
-| phase | what                                                                                                                                                                                                                                                                                          | done bar                                                                                                                                                                                    |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| B0    | Read `spike/binary-native` (the other lane's scoping spike: a `byte` leaf type-key on the string layout, `rt-bin-*`, four proofs) against §2-§3; keep what fits, name what does not                                                                                                           | a written verdict per spike commit, in this file                                                                                                                                            |
-| B1    | The flat value: binary (immutable, value-equal, never `=` text, signed byte reads) and text as UTF-8 bytes with an all-ASCII flag and a cached UTF-16 unit count; `count` / `subs` / `nth` / `.charAt` / `compare` in UTF-16 units, as Clojure; lone surrogates held; hash and `=` by content | `deftest` rows against Clojure 1.12.0 for every row above, non-BMP and lone-surrogate cases included; the non-UTF-8 byte round trip (`slurp-bytes` / `spit`) cmp-identical with `sha256sum` |
-| B2    | Cursors over byte windows: a file or socket read in windows, fields as `(offset, length)` views, typed reads of i32 / i64 / f64 in place, a window dropped when the cursor leaves it, an escaping value copied once                                                                           | vanilla 1BRC through the cursor path: bytes allocated per row and fold ms against today's row fold; a file larger than memory streamed with flat resident memory                            |
-| B3    | The persistent rope: wide byte leaves (width measured), per-node summaries (bytes, UTF-16 units, line breaks), structural sharing, a transient builder, auto-compaction to the flat value below a measured threshold; `eve.text`'s line view over it                                          | narcis's `text_test` rows pass over the rope; edit and lookup at a 1,000,000-line document against narcis's figures                                                                         |
-| B4    | Atom and wire: the rope as an atom's value (persistent, structurally shared across swaps), flat on the wire, the disk form decided (§4)                                                                                                                                                       | a rope round-trips an mmap atom across a restart; wire bytes equal the flat value's                                                                                                         |
-| B5    | SIMD: VS's link reads the `0xfd` prefix (`lk_inext`), the native lane's `ModC.java` translates it; byte scanning moves to it                                                                                                                                                                  | a module with SIMD links and runs under wasmtime and natively; 1BRC fold ms against B2's word-at-a-time                                                                                     |
-| B6    | Retire the byte view: the 479 files carrying `{:vs/lang true}`'s byte addressing, the 921 `.charCodeAt` sites and the toolchain's 204 byte-access sites move to binary values and cursors; `#bytes "<hex>"` reader; `#eve/i64` with 64-bit arithmetic over 32-bit halves for JS hosts         | the census at 0 byte-view sites; records.vs and the build tools re-measured against records.py (today 6-50x)                                                                                |
+| phase | what                                                                                                                                                                                                                                                                                          | done bar                                                                                                                                                                                                        |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B0    | Read `spike/binary-native` (the other lane's scoping spike: a `byte` leaf type-key on the string layout, `rt-bin-*`, four proofs) against §2-§3; keep what fits, name what does not                                                                                                           | a written verdict per spike commit, in this file                                                                                                                                                                |
+| B1    | The flat value: binary (immutable, value-equal, never `=` text, signed byte reads) and text as UTF-8 bytes with an all-ASCII flag and a cached UTF-16 unit count; `count` / `subs` / `nth` / `.charAt` / `compare` in UTF-16 units, as Clojure; lone surrogates held; hash and `=` by content | `deftest` rows against Clojure 1.12.0 for every row above, non-BMP and lone-surrogate cases included; the non-UTF-8 byte round trip (`slurp-bytes` / `spit`) cmp-identical with `sha256sum`                     |
+| B2    | THE VIEW, deftype's third construction (operator, §1; replaces the hand-written cursors) — §5.2                                                                                                                                                                                               | vanilla 1BRC through views, bytes allocated per row measured, fold ms against today's row fold; a file larger than memory streamed with flat resident memory; `records.vs check` within 2x of records.py (§5.1) |
+| B3    | The persistent rope: wide byte leaves (width measured), per-node summaries (bytes, UTF-16 units, line breaks), structural sharing, a transient builder, auto-compaction to the flat value below a measured threshold; `eve.text`'s line view over it                                          | narcis's `text_test` rows pass over the rope; edit and lookup at a 1,000,000-line document against narcis's figures                                                                                             |
+| B4    | Atom and wire: the rope as an atom's value (persistent, structurally shared across swaps), flat on the wire, the disk form decided (§4)                                                                                                                                                       | a rope round-trips an mmap atom across a restart; wire bytes equal the flat value's                                                                                                                             |
+| B5    | SIMD: VS's link reads the `0xfd` prefix (`lk_inext`), the native lane's `ModC.java` translates it; byte scanning moves to it                                                                                                                                                                  | a module with SIMD links and runs under wasmtime and natively; 1BRC fold ms against B2's word-at-a-time                                                                                                         |
+| B6    | Retire the byte view: the 479 files carrying `{:vs/lang true}`'s byte addressing, the 921 `.charCodeAt` sites and the toolchain's 204 byte-access sites move to binary values and cursors; `#bytes "<hex>"` reader; `#eve/i64` with 64-bit arithmetic over 32-bit halves for JS hosts         | the census at 0 byte-view sites; records.vs and the build tools re-measured against records.py (today 6-50x)                                                                                                    |
 
 ### 5.1 The build tools are a named use case of B2 and B6
 
@@ -129,6 +149,50 @@ cannot be used on byte data (they read a string led by 0x01 as the symbol carrie
   records.vs verb, session-start.vs's harvest and vs-build.vs's build within 2x of the Python on the same inputs, with
   their outputs still byte-identical. Where the floor is a runtime cost (assoc, conj, lazy step), the fix is the
   runtime's, named and measured.
+
+### 5.2 B2: THE VIEW — deftype's third construction, on Goose's five techniques
+
+`eve/deftype` emits, beside the persistent type and the flat sister, a VIEW type: the schema plus an offset over bytes
+that already exist (a window of a file or socket, a slab block, a flat chunk), no owned memory, every field read in
+place. Views feed transducers whose sink is a flat builder, so IO/IO, disk/IO and disk/disk are flat-to-flat (or flat to
+any target shape) with no persistent allocation; persistent structure is built only on entry to an atom. `eve.bin`
+(§7.2) is the first view: a binary is its run where it lies. The design takes five techniques from Goose (§4), quoted
+from the live spec (read 2026-11-24):
+
+1. **The root rule.** Goose §9.1: "A reference/slice must not outlive the variable that owns its target, and must never
+   observe its target at a wrong type. … This outlives-rule is the only "borrow checker" the language has." §9.2:
+   "Every reference/slice value has one or more static roots. Each root is a local or global variable, or a temporary
+   …, that bounds the scope the target lives in." Here a view's root is its window, block or chunk. THE ANALYZER checks
+   statically that a view never escapes its root — stored into an atom, captured by a closure, returned past the
+   window; where that cannot be proven the value is copied once at the boundary (`eve.bin/own`). §2's "a view must not
+   outlive its window" becomes a compile-time check, not a convention; until the check exists, the runtime rule holds
+   it (a block view carries its read's pin, `eve.bin/pinned`; a host without a GC hook copies).
+2. **Destination-passing construction.** Goose §4.3: "A constructed nonfixed value is built directly in its receiving
+   storage, including through calls and the selected branch of an if/match/case-dispatch." Here the pipeline's sink —
+   a flat builder over the output buffer (eve.flat-io's `buf`), or an atom's block on `swap!` — is passed down and every
+   step writes into it, so flat-to-flat has no intermediate value.
+3. **Compile-time function values.** Goose §7.6: "Function values are compile-time entities passed as generic parameters,
+   not runtime data." Here a transducer pipeline known at its call site fuses into one allocationless loop (the
+   analyzer's fold walk and the auto-par-fuse rewrite already do part of this); a pipeline composed at run time falls
+   back to the ordinary path.
+4. **Narrow self-relative offsets, 0 = null.** Goose §3.9: a relative reference is "stored as a narrow offset instead
+   of an address", self-relative by default, and "Both forms can be made optional … which reserves offset 0 for null."
+   FORMAT-V1 already does this inside a 64 KiB chunk (u16 offsets, WIDE u32).
+5. **Bump scratch freed at scope exit.** Goose §1.2: "Each data stack is a bump pointer. Growth never moves memory";
+   values "are pushed in lifetime order and popped en masse when the owning scope exits." Here: rule 12's per-thread
+   scratch for a builder (`ThreadUnsafe…`, never published, fully overwritten before any read, thrown away by its
+   thread) — never an arena the tally or the epoch knows about.
+
+Where this design goes past Goose:
+
+- **Verify, then VIEW.** Goose's `from_bytes` "checks the prefix, runs the verifier over the payload, and then copies
+  the payload into the result's element region" (serialization.html §5); only `bytes_of` "copies nothing". Here eve's
+  verifier (`open-checked` / `enter-checked-extent!`) answers a view, not a copy.
+- **Sharing.** Goose has single owners. Eve's persistent tier keeps structural sharing and THE TALLY; views are the IO
+  and disk tier, and a persistent value is built from a view only on entry to an atom.
+
+The view type offers no way to be stored, only read or written into a builder (rule 12's discipline). Its done bars are
+B2's row above. Its first measurement is §7.3's.
 
 ## 6. B0 verdict: `spike/binary-native` read against §2-§3 (2026-11-23)
 
@@ -617,3 +681,83 @@ and separable: reverted, the branch reads stale 0.
 (with the closure above and item 7's root on eve's side, plus `host-bytes?` / the byte-array codec's `:vs` arm
 `binary?`), the pair landed over the rebuilt kernel (`hm_cur_init`); then `eve_disk_test`, `binary_disk.vs` under
 vs-eve-host and `binary_disk_jvm.clj read` / `write` run as written.
+
+### 7.2 Round A — eve.bin, `(apply binary xs)`, the re-vendor, the symbol class's generation 1 (2026-11-24, from 10:00 AM ET)
+
+Branch `binary-finish` off `claude/zealous-lamport-t99phl` at `7de190a6ca`; eve at `claude/zealous-lamport-t99phl`
+`4804aab` (its vendored files byte-equal to `8e46085`'s, compared file by file).
+
+#### 7.2.1 (b) redirected: eve speaks binary natively — `eve.bin`
+
+The per-host recognition patch (a `:vs` arm in `host-bytes?`) is dropped (§1, the operator's two messages). Eve gets a
+binary value of its own, in its shared code, written once over the byte seams each host already plugs in; the design is
+eve's `doc/flat/BIN.md` (beside FORMAT-V1 §3, which now points at it). In short:
+
+- `src/eve/bin.cljc`, one `eve/host-deftype` `Bin [c sio blk off n pin]`: a VIEW of a `0x28` run where it lies — a
+  flat-io chunk (`c`: the JVM's byte[], JavaScript's Uint8Array, VS's B1 binary), or a block of an eve domain (`sio`,
+  `blk`; a heap slab or an mmap'd disk domain). `count`; `nth` signed; `ubyte` unsigned; `seq` signed; `=` by content
+  and never to text or a host array; hash = the HAMT key hash of `[EE DB 28][len varint][run]`; `compare` unsigned
+  lexicographic; `slice` a view; `of-bytes` / `->bytes` the only host-array edges; `own` the escape copy.
+- Decoding never copies the run: the byte-array codec's `0x28` arm (was `enc/copy-of-range` into a byte[]) answers a
+  view of its own buffer; `chunk/unpack`'s `scalar-at` a view of the chunk; `eve.map`'s HAMT get (both descents) a
+  block view (`bin-at`: the tag and varint read in place, no `node-bytes` of the value). The JS and squint codecs view
+  their decode buffer and copy once from a SharedArrayBuffer slab (no pin there).
+- Lifetime (§2, Goose's root rule §5.2): `eve.view`'s `wrap` hands a block view the read's cell (`pinned`); on a
+  read-end-C host (no GC hook — VS's `gc/none`) it is copied once (`own`).
+- Layering: the codec and the flat reader load below eve.deftype's macros, so they reach `eve.bin` through
+  `serialize`'s binary slot (`register-bin!`); `eve.map` and `eve.view` require `eve.bin`. A `0x28` decode with no
+  `eve.bin` loaded throws `:eve/no-bin`.
+- VS: `hosts.edn`'s `:vs` row takes `adapters/flat-io/vs/src` (item 7's root: a chunk is a B1 binary) before portable,
+  so an eve binary on VS views a VS binary. A VS byte-array handed to `fio/chunk` is copied once into a binary (B6).
+
+**MEASURED on the JVM** (OpenJDK 21.0.13, Clojure CLI 1.12.0.1530, eve `4804aab` + this patch in a scratch copy,
+`clojure -M:jvm-test`): `eve.bytes-scalar-test` (rewritten for the binary: its semantics; codec, chunk, file and
+disk-atom hops; **the disk atom's `(:b @a)` is a block view — `slab-view?` true — equal to the bytes written, and
+`own` copies it once**), with `eve.eve-bytes-fixture-test` (75 rows), `eve.flat.chunk-test`, `build-test`,
+`contract-test`, `column-test`, `flat-smoke-test`, `char-key-test` and `keyring-test`: **59 tests, 10,461 assertions, 0
+failures** (1:40 PM ET). Two reds on the way, fixed at their producer: `chunk-test`'s round trip compared a host byte[]
+with what it now reads back (its `value=` takes the binary of the same bytes), and `build-test`'s
+`direct-build-fallback` mapped over a binary (`Bin` is `Seqable`: its signed bytes, as a `byte[]`'s seq). A wider run
+of 19 namespaces in one JVM ends in the same OutOfMemoryError cascade on eve `4804aab` unpatched (86 errors there, the
+same tests; `place-exact-on-loss-and-throw` red on both); `image-read-speed`'s 1.2x bound is red on the unpatched tree
+too under this box's load (map ratio 1.28 / 1.33 / 1.37 unpatched; 1.30 / 1.67 / 0.78 patched — timing, not the
+patch). **nbb** (the JS codec's arm, eve.bin on SCI): `eve.eve-bytes-fixture-test` 56 rows, 129 assertions, 0
+failures — after one fix: `enc/copy-of-range` is the JVM encoding's alone, so `eve.bin` copies through
+`make-bytes` + `arraycopy`, which every encoding adapter has (12 of 12).
+
+#### 7.2.2 (c) `(apply binary xs)`: re-derived, and its producer
+
+Re-derived on the `:redef` dev image of the tree's records (`/home/user/valuescript/.claude/worktrees/agent-a8623dacc8fed50e5/.work/c4/img/link/byform.wasm`, `vs run`):
+`(let [f binary] (f 1 2 3 4))`, `(f … 8 args)` and `(apply binary (range 16))` throw "Wrong number of args (n) passed to a
+fn"; `(binary 1 2 3 4 5)` answers 5. The same class: `distinct?` at 4 and 5 args and `(apply distinct? [1 2 3 4 5])`
+throw; `str`, `max`, `vector`, `hash-set`, `concat`, `juxt`, `interleave`, `hash-map`, `max-key` (6) answer. The
+producer is not the vars port's table: a four-plus-arg call through a value is rewritten to `apply`
+(program_runtime.vs `$sv_callv`), and `apply` past three args reaches core.vs `prog-h-hof-applyall`, which serves
+`concat` / `str` / `vector` by name and hands every other core fn value to `rt-calln` — whose `$calln` gates a core fn
+value out of the packed call (`clo_core`) to the arity error. The symtab rows of `binary` and `juxt` are alike (an
+`arity` row `0+` / `1+`, members `--&` with one param), so the link was never the gap. The fix: core.vs
+`prog-h-hof-applyrest`, the spread row `prog--<name>--&` over every arg for `binary`, `distinct?` and `format` (format
+measured at 2-3 args only), with a `declare` of the two spread rows defined later in the file (the first harvest
+refused: `Unable to resolve symbol: prog--binary--&`, 1 E row).
+
+#### 7.2.3 The change list (rule 22: frozen at 12:14 PM ET, before the census)
+
+1. `src/vs/kernel/wasm/program_runtime.vs`: generation 1 of the symbol class, round 3's corrected list re-applied
+   (`4a3e068959`, the revert of `338f1d341a`). K1 re-encode: census · dsl-emit · wat2wasm · parity · kernel-records.
+2. `src/vs/jit_wasm.vs` (the three inlined isSym arms, `-w1-lit-mark`), `src/vs/analyzer.vs` (`f6-apar-merge-once`'s
+   `quot`), `src/vs/merkle.vs` (a comment): harvested through THE SESSION (generation 1's emitter, minted by the
+   shipped builder's lineage), every caller built against an edited form recompiled with it.
+3. `src/vs/core.vs`: (c), `prog-h-hof-applyrest`; harvested.
+4. `records.py check` stale 0; `records.py linkstream`; ONE `byform-link` at the `:redef` policy over the kernel leg
+   `/home/user/w/kleg` (`cc4bbbed80e69ea2` / `cba89232d69736b6`, swapped in for the link only, the shipped files and
+   their shas restored after): the probe image serves THE SESSION (the eve mint) and the tests.
+5. After the link, never before it (the link reads the records the sources make): (e) the re-vendor from eve `8e46085`
+   (the revert of `4217e66cbd`) with eve's patch overlaid (`eve.bin`, serialize, the byte-array codec, chunk, map,
+   view, `hosts.edn`, the VS flat-io root), and `toolchain/eve-closure.txt` (journal-file/unsupported out; fast-proto,
+   jlog, fsync, crc32 and `eve.bin` in; the VS flat-io root in portable's place).
+6. The eve family minted loader-flavored (`toolchain/eve-mint`, `library`, the family replaced) by the probe image into
+   a SCRATCH copy of `records/` — not a landing.
+7. Tests on the probe image, with the scratch records: (a) `test-hosts/eve-mmap/progs/binary_disk.vs` under
+   vs-eve-host and `binary_disk_jvm.clj` both ways (VS writes, the JVM reads; the JVM writes, VS reads), `cmp` and `=`
+   at every hop; `eve_disk_test`; `b1_binary`; `b1_text_utf16` 64/64; the (c) rows; `b1_text_u0001` (generation 1:
+   not expected at 31/31 until round B's generation 2).

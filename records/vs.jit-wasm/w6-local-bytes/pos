@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+23 2 2 15 2 56
 b0+25 2 2 38 2 52 vs.jit-wasm/w5-env-empty
-b0+129 2 -52 29 -52 47 vs.jit-wasm/catch-body
+b0+129 2 -14 23 -14 60
 b0+280 2 2 38 2 52 vs.jit-wasm/w5-env-empty
 b0+404 2 -21 12 -21 30
 b0+485 2 2 38 2 52 vs.jit-wasm/w5-env-empty
