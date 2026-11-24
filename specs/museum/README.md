@@ -95,7 +95,61 @@ bench/museum/run.sh <vs-tree> [--sizes "s m"] [--sets base|lanes] [--only ID-REG
   hash ok, hash, allocs, units, allocs per unit, ns per unit, load1, whether the timing is valid and rc. It then
   re-renders `SCOREBOARD.md`, which has one column per builder, so progress reads left to right.
 
-## Baseline (2026-11-24, builder a1e26109 = CP18 on claude/zealous-lamport-t99phl)
+## Baseline (2026-11-24, 2:15–3:04 PM ET, builder a1e26109 = CP18 on claude/zealous-lamport-t99phl)
 
-See `bench/museum/SCOREBOARD.md`. The box was loaded (load1 3.6–8), so every timing there is marked `~` and is
-informational. The allocation counts and hashes are the baseline.
+The builder ran from tree `wt-sbv`, whose launcher differs from the tip only by naming VS_SBV in GUEST_SWITCHES.
+The base set unsets every lane switch. Nothing was minted.
+
+**Correctness:** 89 of 92 runs (46 probes × 2 sizes) hash-equal to JVM Clojure. All 46 pass at the small size.
+
+**Three traps.** All are medium-size and all are the same failure class, rc 134, a wasm `unreachable` trap:
+
+| probe           | n         | where it traps                           |
+| --------------- | --------- | ---------------------------------------- |
+| reduce_kv       | 500,000   | `program/zipmap` (the 50k run passes)    |
+| fib_lazy        | 1,000,000 | a 1M-deep lazy-seq / iterate realization |
+| seq_combinators | 1,000,000 | interleave / partition / mapcat over 1M  |
+
+This is a runtime limit hit by large collections or lazy chains, not a probe bug: JVM Clojure runs all three. It
+is reported for the owning lane and not fixed here (two failures the same way means stop).
+
+**Allocations per unit, medium size** (load-independent; full table in `bench/museum/SCOREBOARD.md`):
+
+| category       | allocations per unit                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| c01            | brc_plain 42.7, log_status 130, sales_rollup 396 (map-valued state with update-in)                        |
+| c02            | log_to_tsv 40.7, csv_project 63.7, number_lines 410 (writer and format per line)                          |
+| c03 / c04      | lines_to_sink 53, source_to_file 71, report_to_sink 161, source_wordfreq 403                              |
+| c05 / c06      | snapshot_to_sink 91, events_to_sink 139, swap_stats 274, swap_counts 576 (the worst of the I/O shapes)    |
+| c07            | map_filter_sum 8.8, partition_window 18, transduce_xf 27, keep_mapcat_remove 71                           |
+| c08            | group_merge 79, sum_frequencies 144                                                                       |
+| c09            | minmax_reduce 8.7, particles 21.6 (≈ SBV g1 on ef7d4a5d: 21.64M), welford 30                              |
+| c10            | bank_sim 66, fsm_scan 75, record_bodies 231                                                               |
+| c11            | conj_into 20, assoc_build 40, update_in_nested 75                                                         |
+| c12            | split_parse 71, str_join_build 182, format_pad 209                                                        |
+| c13 (per unit) | collatz 0.99, binary_trees 3.1, spectral_norm 10.9, sieve 48, mandelbrot 281, fannkuch 2,097, nbody 5,216 |
+| c14            | anagrams 239, word_freq 486, levenshtein 3,163 per pair                                                   |
+| c15            | lazy_primes 5,719 per prime                                                                               |
+
+**Timings:** the box was shared, with load1 between 2.2 and 10.7. Only 7 of 92 runs were calm, all c11–c12 at the
+end of the window: update_in_nested 51.9 µs, str_join_build 79.6 µs, split_parse 63.0 µs and format_pad 259 µs per
+unit at the medium size. Every other ns/unit is marked `~` and is informational. Even the calm numbers are 1–3
+orders above the ≤113 ns/row target. The first-class progress signal is allocations per unit.
+
+## Gaps: shapes no lane covers yet
+
+- **c04 socket → disk and c06 atom → socket.** Chunked net/read joined once, and snapshot serialization. Nothing
+  makes single-use intermediates (the chunk vector, the joined string, the per-event line) allocation-free.
+- **c05 disk → atom.** swap! with a pure update fn on an atom no other thread sees. A linear in-place update
+  (a transient behind swap!) would take swap_counts from 576 per row toward the frequencies shape. This is the worst
+  I/O shape measured.
+- **c10 small maps and records as state.** Scalar replacement of keyed state: SBV does it for literal vectors only.
+  record_bodies allocates 231 per step, bank_sim 66.
+- **c12 strings.** A single-use str / str/join / format builder, and split on a one-char regex without the regex
+  engine.
+- **c13 numerics beyond tuples.** Maps of doubles (nbody, 5.2k allocations per step), boxed doubles in mandelbrot's
+  loop (281 per point), fannkuch's vector flips (2.1k per permutation).
+- **c15 lazy pipelines.** Deforestation of iterate / take / map / interleave chains and self-referential lazy-seqs.
+  PAR covers only chains that end in a reduce, and these three also hit the trap above.
+- **Runtime trap at about 500k–1M lazy or zipmap elements.** Not a lane: a robustness bug for whoever owns the
+  runtime. It blocks the medium size of three exhibits.

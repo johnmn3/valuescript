@@ -87,4 +87,6 @@ while IFS=$'\t' read -r id cat file mode input ns nm lanes; do
 done < <(manifest_rows "$only")
 find "$MUSEUM_DATA" -maxdepth 1 -name '*.txt' -delete
 python3 "$MUSEUM_DIR/lib/render.py" "$MUSEUM_DIR" && log "SCOREBOARD.md rendered"
+# lint-docs (dprint) covers bench/**/*.md: keep the rendered board in the repo's markdown format
+command -v dprint > /dev/null && (cd "$MUSEUM_DIR/../.." && dprint fmt bench/museum/SCOREBOARD.md > /dev/null 2>&1)
 log "END builder $builder"
