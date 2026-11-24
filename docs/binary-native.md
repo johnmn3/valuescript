@@ -47,23 +47,33 @@ Bytes are the base; text is a typed view over bytes; both are persistent.
 - **Source form.** `#bytes "0a1b…"`: the bytes in hex, no layout. Typed data prints as its numbers under its own tag.
   Disk and wire never carry hex.
 
-## 3. Consequences to settle before a spec
+## 3. Settled by the operator (2026-11-24), and the work each one is
 
-1. **`eve.text` on VS counts code points today**; its docstring says so ("UTF-16 code units on the JVM … code points
-   on basilisp, jolt and ValueScript"). "Default to Clojure" changes VS to UTF-16 units.
-2. **A VS string cannot be `eve.text` as it stands.** `eve.text` counts a CRLF as one character and splits leaves by
-   line; Clojure's `count` counts two. The string rope keeps every byte and chunks by size, with line breaks as a
-   summary; `eve.text` becomes a view over it.
-3. **Lone surrogates.** Clojure strings can hold them; UTF-8 cannot. Either leaves use generalized UTF-8 (WTF-8), or
-   a leaf carries an encoding flag with a UTF-16 arm for that rare case.
-4. **`compare`.** Clojure orders strings by UTF-16 units; UTF-8 byte order differs above U+FFFF. `compare` needs the
-   known fix-up, or its answers differ from Clojure's.
-5. **Equality and hash are the content's, never the tree's.** Two ropes of different shape, and a flat value, with
-   the same bytes are `=` and hash the same (narcis notes equal content can have different shapes).
-6. **SIMD has two refusals today**: VS's link (`lk_inext` reads no `0xfd` opcode) and the native lane's C emitter
-   (BUILD-CUTOVER.md §1: "Refused, named: … SIMD"). Word-at-a-time scanning works without either.
-7. **i64 in JS.** A JS number is exact to 2^53; a 64-bit view there yields BigInts. What a JS consumer of an i64
-   projection receives is undecided.
-8. **On disk inside an atom.** narcis keeps the tree itself in the mmap atom (an edit copies one path; undo survives a
-   restart). A file written by `spit` is flat UTF-8. Whether an atom's on-disk rope needs anything beyond narcis's
-   node layout is open.
+None of these was a real choice: each follows from "default to Clojure" and the decisions above.
+
+1. **UTF-16 units, as Clojure.** VS's `eve.text` counts code points today (its docstring: "code points on basilisp,
+   jolt and ValueScript"); VS's text moves to UTF-16 units.
+2. **One generic string type** (operator: "a generically useful string type, that acts more like a vector, but works
+   well in editor buffers and as general purpose, high performance strings as well. The can be much longer leafs than
+   vectors than 32 maybe, since its typed data"). Leaves are byte chunks far wider than a vector's 32, every byte
+   kept, line breaks a cached summary; `eve.text`'s line view (CRLF one break, lines per leaf) is built over it.
+3. **Lone surrogates: "Follow clojure behavior".** A string can hold one. Leaves carry it (generalized UTF-8, or a
+   per-leaf UTF-16 arm): an implementation choice, measured when built.
+4. **`compare`: "Fix it up, to work like clojure".** Text orders by UTF-16 units; the byte comparison gets the known
+   fix-up above U+FFFF.
+5. **Equality and hash are the content's**, never the tree's shape.
+6. **SIMD is two unfinished parts of our own tools, not a limit of wasm or C.** Verified at 4e0f32e3d0: VS's linker
+   walks instructions in `lk_inext` (src/vs/kernel/wasm/boot.vs), which reads the `0xfc` and `0xfe` opcode prefixes
+   and not `0xfd`, SIMD's, so a module using SIMD stops the link (`die 81`); the native lane's wasm-to-C translator
+   (spike/chicory-selfhost/emit-c/spike/modc/ModC.java) lists SIMD among the instructions it does not translate yet.
+   Both are work items. Word-at-a-time scanning needs neither and comes first.
+7. **i64 in a JS host** (operator: "A cljs or similar consumer can let it ride their runtime as a `#eve/i64` or
+   something. Like we do with the rest of our types that don't have host representations. Then we give it a 2^64 impl
+   using js bit shift stuff"). A tagged value with its own 64-bit arithmetic over two 32-bit halves.
+
+## 4. Still open
+
+- **On disk inside an atom.** narcis keeps the tree itself in the mmap atom (an edit copies one path; undo survives a
+  restart). A file written by `spit` is flat UTF-8. Whether an atom's on-disk rope needs anything beyond narcis's node
+  layout is not decided.
+- **The leaf width and the flat/rope threshold**: measured, not chosen here.
