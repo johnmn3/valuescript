@@ -133,6 +133,7 @@ program's MAIN line.
 - Under VS_F6=0 the caller's split-lines (7 s at m5) is sequential, so whole-run ns/row at m5 4w is about
   (469 + 7393 + 10300) ms / 5M ≈ 3,630 ns/row (phases), against seq's ≈ 6,820. The next lever for this shape is
   the caller split, which F6's A' already avoids. PAR composes with A' only where A' does not take the site.
+
 ## On the integration tip's shipped pair — this box (2026-11-24)
 
 Provenance: worktree of grok/par-fused-reduce-z on claude/zealous-lamport-t99phl @ 6d7de39c9f;
@@ -151,6 +152,7 @@ under the TIP's F1/F2 walks needs a scoped mint of this branch's analyzer — th
 item 1 measurement, not a shipped-pair question.
 
 Correctness on the tip's pair (both switch arms, 1 and 4 workers):
+
 - par_collatz (n=200,000) answers the babashka reference exactly (best [156159 382],
   odd-total 12084762, capped 1000162, long-ones 324 (26623 34239 35497 35655 37503) 199449).
 - par_lines (NK1 v500k) is arm-identical (checksum 401982383, longest-name 26, neg-count 43487);
@@ -163,4 +165,3 @@ defn-step/line-view site (line-sum, whose body is a reduce; diag sum-ms ~138,651
 So on the shipped pair a VS_PAR-independent path (not A' — these are not partition-all shapes)
 parallelises plain reduce sites, and the line-sum shape stays sequential. The VS_F6=0 matrix
 arms are queued to name that path.
-
