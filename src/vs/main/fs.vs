@@ -52,7 +52,7 @@
         (let [nl (+ (.charCodeAt buf (+ k 16)) (* 256 (.charCodeAt buf (+ k 17))))]
           (if (> (+ k 24 nl) n)
             [out cookie]
-            (recur (+ k 24 nl) (conj out (.substring buf (+ k 24) (+ k 24 nl))) (u64 buf k))))))))
+            (recur (+ k 24 nl) (conj out (.slice buf (+ k 24) (+ k 24 nl))) (u64 buf k))))))))
 
 (defn list-names
   "The names in the directory `p` (neither `.` nor `..`), in the order the host lists them; nil when it cannot be
@@ -67,33 +67,39 @@
           (if (or (< (.-length r) 16384) (nil? c)) acc (recur c acc)))))))
 
 ;; ── bash's path arithmetic ───────────────────────────────────────────────────────────────────────────────────────────
+;; Paths are cut by byte (.charCodeAt, .-length, .slice): `.substring` and `.lastIndexOf` index characters.
+
+(defn last-slash
+  "The byte index of the last `/` in `p`, or -1."
+  [p]
+  (loop [i (dec (.-length p))] (cond (neg? i) -1 (= 47 (.charCodeAt p i)) i :else (recur (dec i)))))
 
 (defn- strip-trailing-slashes [p]
   (loop [p p]
-    (if (and (> (.-length p) 1) (str/ends-with? p "/")) (recur (.substring p 0 (dec (.-length p)))) p)))
+    (if (and (> (.-length p) 1) (str/ends-with? p "/")) (recur (.slice p 0 (dec (.-length p)))) p)))
 
 (defn dirname
   "POSIX dirname: the path without its last component (trailing slashes ignored); `.` when it has no slash, `/` for a
    component under the root."
   [p]
   (let [p (strip-trailing-slashes p)
-        i (.lastIndexOf p "/")]
+        i (last-slash p)]
     (cond
       (= p "/") "/"
       (neg? i) "."
-      :else (let [d (strip-trailing-slashes (.substring p 0 i))] (if (= d "") "/" d)))))
+      :else (let [d (strip-trailing-slashes (.slice p 0 i))] (if (= d "") "/" d)))))
 
 (defn basename
   "POSIX basename: the last component (trailing slashes ignored); `/` for the root."
   [p]
   (let [p (strip-trailing-slashes p)
-        i (.lastIndexOf p "/")]
-    (if (or (= p "/") (neg? i)) p (.substring p (inc i) (.-length p)))))
+        i (last-slash p)]
+    (if (or (= p "/") (neg? i)) p (.slice p (inc i) (.-length p)))))
 
 (defn strip-one-slash
   "bash `${d%/}`: one trailing slash removed."
   [d]
-  (if (str/ends-with? d "/") (.substring d 0 (dec (.-length d))) d))
+  (if (str/ends-with? d "/") (.slice d 0 (dec (.-length d))) d))
 
 (defn normalize
   "An absolute path with `.` and empty components removed and each `..` folding the component before it (the root's

@@ -6,9 +6,11 @@
 ;; ns_form_src, first_form_is_ns) and greps (ns_requires_raw's top-level require scan). Each answers what the tool it
 ;; replaces answers on the same bytes; test/vs/main/ab.vs compares them against the bash, file by file.
 ;;
-;; Text is read by BYTE, through the host methods (.charCodeAt, .substring, .indexOf, .-length — the byte view in
-;; every namespace, docs/semantics.md §Strings): the bash front runs in the POSIX locale, where mawk, grep and sed read
-;; bytes, and cljs-ns's structural characters are all ASCII, so a byte reading and its code-point reading agree.
+;; Text is read by BYTE, through the three host methods that index bytes in every namespace — .charCodeAt, .-length
+;; and .slice (MEASURED 2026-11-23 on the shipped pair: `.substring`, `.indexOf` and `.lastIndexOf` index characters,
+;; in a user namespace and a {:vs/lang true} one alike, although docs/semantics.md §Strings says bytes; so none of
+;; them is used here): the bash front runs in the POSIX locale, where mawk, grep and sed read bytes, and cljs-ns's
+;; structural characters are all ASCII, so a byte reading and its code-point reading agree.
 ;; A user namespace (Clojure's model); requires clojure.string only.
 
 (ns vs.main.read
@@ -59,17 +61,17 @@
    (let [n (.-length src)]
      (loop [i 0 start 0 out []]
        (if (>= i n)
-         (str/join (conj out (.substring src start n)))
+         (str/join (conj out (.slice src start n)))
          (let [c (.charCodeAt src i)]
            (cond
              (= c 59) (let [j (line-end src i n)]
-                        (recur j j (conj out (.substring src start i))))
+                        (recur j j (conj out (.slice src start i))))
              (= c 34) (let [j (string-end src (inc i) n)
                             k (min (inc j) n)]
-                        (recur k k (conj out (.substring src start i)
-                                         (if keep-strings (.substring src i k) "\"\""))))
+                        (recur k k (conj out (.slice src start i)
+                                         (if keep-strings (.slice src i k) "\"\""))))
              (and (= c 92) (< (inc i) n)) (let [j (token-end src (+ i 2) n)]
-                                            (recur j j (conj out (.substring src start i) " ")))
+                                            (recur j j (conj out (.slice src start i) " ")))
              :else (recur (inc i) start out))))))))
 
 ;; ── cljs-ns Reader ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -146,14 +148,14 @@
           (= c 34)
           (if keep
             (let [j (string-end s (inc i) n)]
-              [[:str (.substring s (inc i) (min j n))] (min (inc j) n)])
+              [[:str (.slice s (inc i) (min j n))] (min (inc j) n)])
             (let [j (loop [j (inc i)] (cond (>= j n) -1 (= 34 (.charCodeAt s j)) j :else (recur (inc j))))]
               ["\"" (if (neg? j) n (inc j))]))
 
           :else
           (let [j (token-end s i n)
                 j (if (= j i) (inc j) j)]
-            [(.substring s i j) j]))))))
+            [(.slice s i j) j]))))))
 
 (defn read-forms
   "Every top-level form of the (noise-stripped) text `s`, in order."
@@ -313,7 +315,7 @@
             :else (let [j (loop [j (inc i)]
                             (if (and (< j n) (let [d (.charCodeAt src j)] (not (or (= d 10) (= d 34) (= d 59) (= d 92)))))
                               (recur (inc j)) j))]
-                    (recur j false (conj line (.substring src i j)) out))))))))
+                    (recur j false (conj line (.slice src i j)) out))))))))
 
 ;; ── vs-wasm-leg ns_requires_raw's top-level require scan ─────────────────────────────────────────────────────────────
 
@@ -328,7 +330,7 @@
   [c]
   (or (alpha? c) (and (>= c 48) (<= c 57)) (contains? #{46 42 43 33 63 95 36 45} c)))
 
-(defn- starts-at? [s i lit] (= lit (.substring s i (min (.-length s) (+ i (.-length lit))))))
+(defn- starts-at? [s i lit] (= lit (.slice s i (min (.-length s) (+ i (.-length lit))))))
 
 (defn- require-form-end
   "The end (exclusive) of grep's `\\((clojure\\.core/)?(require|use)[[:space:]]([^()]|\\([^()]*\\))*\\)` matched at `i`
@@ -367,7 +369,7 @@
                           (inc r) r))]
           (if (and r (< r n) (alpha? (.charCodeAt m r)))
             (let [e (loop [e (inc r)] (if (and (< e n) (lib-byte? (.charCodeAt m e))) (recur (inc e)) e))]
-              (recur e (conj out (.substring m r e))))
+              (recur e (conj out (.slice m r e))))
             (recur (inc q) out)))))))
 
 (defn top-level-requires
@@ -383,7 +385,7 @@
         out
         (if (= 40 (.charCodeAt s i))
           (if-let [e (require-form-end s i n)]
-            (recur e (into out (quoted-libs (.substring s i e))))
+            (recur e (into out (quoted-libs (.slice s i e))))
             (recur (inc i) out))
           (recur (inc i) out))))))
 
@@ -398,7 +400,7 @@
       (if (>= i n)
         out
         (let [j (line-end src i n)]
-          (recur (inc j) (conj out (.substring src i j))))))))
+          (recur (inc j) (conj out (.slice src i j))))))))
 
 (defn- blanks-end
   "The index of the first byte of `line` at or after `i` that is neither a space nor a tab."
@@ -425,16 +427,16 @@
         [(str/join o) d ins false]
         (let [c (.charCodeAt line i)]
           (cond
-            ins (cond (= c 92) (recur (+ i 2) d ins (conj o (.substring line i (min n (+ i 2)))))
+            ins (cond (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
                       (= c 34) (recur (inc i) d false (conj o "\""))
-                      :else (recur (inc i) d ins (conj o (.substring line i (inc i)))))
+                      :else (recur (inc i) d ins (conj o (.slice line i (inc i)))))
             (= c 34) (recur (inc i) d true (conj o "\""))
             (= c 59) [(str/join o) d ins false]
-            (= c 92) (recur (+ i 2) d ins (conj o (.substring line i (min n (+ i 2)))))
+            (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
             :else (let [d (cond (or (= c 40) (= c 91) (= c 123)) (inc d)
                                 (or (= c 41) (= c 93) (= c 125)) (dec d)
                                 :else d)
-                        o (conj o (.substring line i (inc i)))]
+                        o (conj o (.slice line i (inc i)))]
                     (if (= d 0) [(str/join o) d ins true] (recur (inc i) d ins o)))))))))
 
 (defn ns-form-src
@@ -449,7 +451,7 @@
         (if (>= k (count ls))
           out
           (let [line (nth ls k)
-                line (if (= k start) (.substring line (blanks-end line 0) (.-length line)) line)
+                line (if (= k start) (.slice line (blanks-end line 0) (.-length line)) line)
                 [text d ins done] (ns-form-line line d ins)]
             (if done (conj out text) (recur (inc k) d ins (conj out text)))))))))
 

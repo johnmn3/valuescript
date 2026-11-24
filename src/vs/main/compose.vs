@@ -62,8 +62,8 @@
 (defn libs-dir
   "LIBS_DIR: the libs/ beside the vs tree (\"${VSROOT%/*}/libs\")."
   [ctx]
-  (let [v (:vsroot ctx) i (.lastIndexOf v "/")]
-    (str (if (neg? i) v (.substring v 0 i)) "/libs")))
+  (let [v (:vsroot ctx) i (fs/last-slash v)]
+    (str (if (neg? i) v (.slice v 0 i)) "/libs")))
 
 ;; ── the artifact's symbol table (art_has_ns) ─────────────────────────────────────────────────────────────────────────
 
@@ -78,7 +78,7 @@
    @16), the pool at @32."
   [table]
   (let [o (if (str/starts-with? table "VSYMSEAL") 52 0)]
-    (when (= "VSYM" (.substring table o (min (.-length table) (+ o 4))))
+    (when (= "VSYM" (.slice table o (min (.-length table) (+ o 4))))
       (let [nrows (u32 table (+ o 16))
             roff (+ o (u32 table (+ o 20)))
             poff (+ o (u32 table (+ o 32)))]
@@ -88,9 +88,9 @@
                        (let [r (+ roff (* 24 i))
                              ko (u32 table r)
                              kl (+ (.charCodeAt table (+ r 4)) (* 256 (.charCodeAt table (+ r 5))))
-                             key (.substring table (+ poff ko) (+ poff ko kl))
-                             j (.indexOf key "/")]
-                         (recur (inc i) (if (pos? j) (conj acc (.substring key 0 j)) acc)))))))))))
+                             key (.slice table (+ poff ko) (+ poff ko kl))
+                             j (loop [j 0] (cond (>= j kl) -1 (= 47 (.charCodeAt key j)) j :else (recur (inc j))))]
+                         (recur (inc i) (if (pos? j) (conj acc (.slice key 0 j)) acc)))))))))))
 
 (defn with-table
   "The context with the artifact's symbol table `table` (its bytes, art_table's file) and the namespaces it carries."
@@ -205,7 +205,7 @@
    one that starts `:vs ` (after spaces) through the next that holds a `]`, every double-quoted run on them."
   [text]
   (let [start? (fn [l] (let [i (loop [i 0] (if (and (< i (.-length l)) (= 32 (.charCodeAt l i))) (recur (inc i)) i))]
-                         (str/starts-with? (.substring l i (.-length l)) ":vs ")))
+                         (str/starts-with? (.slice l i (.-length l)) ":vs ")))
         lines (loop [ls (rd/source-lines text) in false out []]
                 (if (empty? ls)
                   out
@@ -214,7 +214,7 @@
                       in (recur (rest ls) (not (str/includes? l "]")) (conj out l))
                       (start? l) (recur (rest ls) true (conj out l))
                       :else (recur (rest ls) false out)))))]
-    (vec (mapcat (fn [l] (map (fn [m] (.substring m 1 (dec (.-length m)))) (re-seq #"\"[^\"]*\"" l))) lines))))
+    (vec (mapcat (fn [l] (map (fn [m] (.slice m 1 (dec (.-length m)))) (re-seq #"\"[^\"]*\"" l))) lines))))
 
 (defn eve-vs-roots
   "eve_vs_roots: eve's src and its hosts.edn :vs adapter roots, absolute, in order; [] without an eve tree (VS_EVE_ROOT,

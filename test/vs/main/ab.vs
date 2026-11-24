@@ -12,7 +12,7 @@
 ;; else of the front's environment set. For each <fn> the same answer is computed by vs.main and rendered as the bash
 ;; prints it; the two are compared byte for byte, exit code included. Printed: `AB <fn> files=<n> equal=<e>
 ;; differ=<d> missing=<m>` (missing: a file of the list with no record), then each difference (the first 40 a function)
-;; as `DIFF <fn> <file>` and both answers, `pr-str`'d.
+;; as `DIFF <fn> <file>` and both answers, `pr-str`'d; an exception vs.main throws is its answer, exit code -2.
 ;;
 ;; The functions, and the record each answer is rendered as:
 ;;   file_dialect read_dialect   the dialect and a newline
@@ -43,14 +43,14 @@
       (if (>= i n)
         acc
         (let [nl (index-from text i)
-              header (.substring text i nl)
-              sp (.lastIndexOf header " ")
-              file (.substring header 4 sp)
-              len (parse-long (.substring header (inc sp) (.-length header)))
-              body (.substring text (inc nl) (+ (inc nl) len))
+              header (.slice text i nl)
+              sp (loop [j (dec (.-length header))] (if (= 32 (.charCodeAt header j)) j (recur (dec j))))
+              file (.slice header 4 sp)
+              len (parse-long (.slice header (inc sp) (.-length header)))
+              body (.slice text (inc nl) (+ (inc nl) len))
               k (+ (inc nl) len 1)
               nl2 (index-from text k)
-              rc (parse-long (.substring text (+ k 4) nl2))]
+              rc (parse-long (.slice text (+ k 4) nl2))]
           (recur (inc nl2) (assoc acc file [body rc])))))))
 
 (defn- lines [xs] (str/join (map (fn [x] (str x "\n")) xs)))
@@ -83,7 +83,8 @@
                                        (assoc-in [:env "VS_SOURCE_DIR"] (fs/cd-pwd (:pwd base) (fs/dirname file)))
                                        (dissoc :roots)
                                        c/with-roots)
-                               got (answer ctx fname file)]
+                               got (try (answer ctx fname file)
+                                        (catch :default e [(str "EXCEPTION " (pr-str e)) -2]))]
                            [(if (= want got) :equal :differ) file want got])
                          [:missing file nil nil]))
                      files)
