@@ -3,7 +3,7 @@ name eve.net.xxh3/len0
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:c1bc8ca1461ec6566c74353c8a6fb246ee762e5f1a5c4222ea1e99caa4c4a302 97
 module meta meta.wasm sha256:0d7e023c735ba0b07a6e1bc1a321dfa03cad26830d6399bb64f3934e5ed9b166 673 kind=0
-module fn fn.wasm sha256:a89fd85bb7843806c8650fdeea22e517be2c77197b1ce4416b5fbd5799127350 886 kind=1 arity=64
+module fn fn.wasm sha256:5475b47ba273d48961c3f6b30d9aa03f61aff4c7b00e7a977fda06d70042208c 2439 kind=1 arity=64
 leaf meta 0 "eve.net.xxh3/len0"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,12 +22,13 @@ leaf fn 0 "eve.net.xxh3/SECRET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.net.u64/from-le"
 leaf fn 3 "nth"
-leaf fn 4 "vs.core/num-bxor"
-leaf fn 5 "eve.net.u64/TWO32"
-leaf fn 6 "vs.core/num-mod"
-leaf fn 7 "identity"
-leaf fn 8 "eve.net.xxh3/avalanche64"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "eve.net.u64/TWO32"
+leaf fn 7 "vs.core/num-mod"
+leaf fn 8 "identity"
+leaf fn 9 "eve.net.xxh3/avalanche64"
 inline eve.net.u64/xor
 inline eve.net.xxh3/s64
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

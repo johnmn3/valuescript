@@ -1,0 +1,9 @@
+false?
+vs.core/rt-accnew
+vs.core/rt-accpush
+vs.core/rt-count
+vs.core/rt-nil
+vs.core/rt-range-parts
+vs.core/rt-seqat
+vs.core/rt-vec?
+vs.macros/defn-core

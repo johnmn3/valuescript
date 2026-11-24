@@ -8,9 +8,6 @@ vs-pos 1 relative
 403 2 4 5 4 52
 405 2 4 17 4 25
 412 2 4 5 4 52
-413 2 -5 13 -5 20
-430 2 4 26 4 51 vs.core/flat-map-entry-g
-451 2 -13 9 -13 22
-529 2 4 26 4 51 vs.core/flat-map-entry-g
+413 2 4 26 4 51 vs.core/flat-map-entry-g
 1141 2 4 5 4 52
 1142 0 0 0 0 0

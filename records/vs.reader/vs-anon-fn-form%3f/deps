@@ -1,0 +1,15 @@
++
+-
+<
+=
+>
+form-count
+form-list?
+form-nth
+form-vector?
+reader-symbol-name
+reader-symbol?
+str
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

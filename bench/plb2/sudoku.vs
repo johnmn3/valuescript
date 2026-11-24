@@ -1,5 +1,14 @@
 ;; plb2 sudoku — Kudoku algorithm for hard Sudoku puzzles
 ;; Same algorithm as plb2/src/javascript/sudoku.js
+;;
+;; PORT (bench/language-suites-port, 2026-11-20): the spring file printed
+;; rows with (.join row "") — JS Array.prototype.join interop from the
+;; JS-host era. Present-day VS has no .join method on arrays (measured:
+;; RUN-TRIP "No matching method join found taking 1 args for class
+;; [Ljava.lang.Object;"); the array interop methods it does rewrite are
+;; .push/.pop/.sort. clojure.string/join is the supported spelling.
+
+(require '[clojure.string :as str])
 
 (defn build-tables []
   (let [C (make-array 729)
@@ -222,5 +231,5 @@
     (dotimes [j (count hard20)]
       (let [results (sd-solve C R (nth hard20 j))]
         (dotimes [k (alength results)]
-          (println (.join (aget results k) "")))
+          (println (str/join "" (aget results k))))
         (println)))))

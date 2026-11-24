@@ -3,7 +3,7 @@
 **Claim (gap doc §11):** VSv2's kernel HAMT handles true hash collisions via
 collision nodes (`vs/src/vs/kernel/wasm/hamt.vs:900-1000`): `make_collision_node_kv`,
 `collision_assoc` inserts at the key's order position, `collision_dissoc` removes
-in place, `collision_split` for a foreign hash. VSv1's April kernel *trapped* on a
+in place, `collision_split` for a foreign hash. VSv1's April kernel _trapped_ on a
 true collision — VSv2 is ahead here.
 
 **Why a static guard, not a WAT driver:** the test plan specifies a white-box WAT

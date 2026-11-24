@@ -1,0 +1,140 @@
+diff --git a/src/vs/core.vs b/src/vs/core.vs
+index cbbb1888e5..22c618c68a 100644
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -7169,6 +7169,77 @@
+           (if (= g 5)
+             (prog-h-reduce-window f init c seeded)
+             (prog-h-reduce-cycle f init c seeded)))))))
++;; a STRING by its characters, as (seq s) yields them (U2's "a string by code points", TATWD wave 1 L2): a byte cursor over
++;; s — each character read where it lies (prog-h-str-char), the next one at its byte width (prog-h-str-cw) — with no
++;; character builder (pitems' $str_chars) and nothing kept a character. The byte reads are rt-str-byte-at's; a character
++;; is the canonical char rt-char-of-code answers (ASCII: the constant table). Still one transient a character (ch_of_cp's
++;; 8-B staging block, freed in the call) and an INT32 box an index past byte 4,095: the kernel rows drafted in
++;; u2/u2.1/core3/port-rows.txt §1 (rt-str-char-b / rt-str-cw-b, index halves) remove both at a kernel landing.
++;; the byte width of the character that starts at byte i (lead byte b, 128 or more) of the n-byte s, as the kernel's
++;; $utf8_width cuts it: a well-formed UTF-8 sequence (Unicode Table 3-7) is one character of 2-4 bytes, any other lead a
++;; character of that one byte
++(defn prog-h-str-cw [s n i b]
++  (if (< b 194)
++    1
++    (if (> b 244)
++      1
++      (let [w (if (< b 224) 2 (if (< b 240) 3 4))
++            lo (if (= b 224) 160 (if (= b 240) 144 128))
++            hi (if (= b 237) 159 (if (= b 244) 143 191))]
++        (if (> (+ i w) n)
++          1
++          (let [c1 (rt-str-byte-at s (+ i 1))]
++            (if (if (< c1 lo) true (> c1 hi))
++              1
++              (if (< w 3)
++                w
++                (if (= (bit-and (rt-str-byte-at s (+ i 2)) 192) 128)
++                  (if (< w 4) w (if (= (bit-and (rt-str-byte-at s (+ i 3)) 192) 128) 4 1))
++                  1)))))))))
++;; the character of width w at byte i (lead byte b) of s: its code point's canonical char; a stray byte (width 1, 128 or
++;; more) the char $str_chars cuts for it, read by its character index
++(defn prog-h-str-char [s i b w]
++  (if (= w 1)
++    (if (< b 128) (rt-char-of-code b) (rt-str-char-at s (rt-str-cidx s i) (rt-nil)))
++    (rt-char-of-code
++      (if (= w 2)
++        (bit-or (bit-shift-left (bit-and b 31) 6) (bit-and (rt-str-byte-at s (+ i 1)) 63))
++        (if (= w 3)
++          (bit-or (bit-or (bit-shift-left (bit-and b 15) 12) (bit-shift-left (bit-and (rt-str-byte-at s (+ i 1)) 63) 6))
++                  (bit-and (rt-str-byte-at s (+ i 2)) 63))
++          (bit-or (bit-or (bit-shift-left (bit-and b 7) 18) (bit-shift-left (bit-and (rt-str-byte-at s (+ i 1)) 63) 12))
++                  (bit-or (bit-shift-left (bit-and (rt-str-byte-at s (+ i 2)) 63) 6) (bit-and (rt-str-byte-at s (+ i 3)) 63))))))))
++;; seeded false: reduce/2's arity — the first character the accumulator, uncalled; "" (f)
++(defn prog-h-reduce-str [f init s seeded]
++  (let [n (rt-strlen s)]
++    (if (< n 1)
++      (if seeded init (rt-call0 f))
++      (let [b0 (rt-str-byte-at s 0)
++            w0 (if (< b0 128) 1 (prog-h-str-cw s n 0 b0))]
++        (loop [i (if seeded 0 w0) acc (if seeded init (prog-h-str-char s 0 b0 w0))]
++          (if (< i n)
++            (let [b (rt-str-byte-at s i)
++                  w (if (< b 128) 1 (prog-h-str-cw s n i b))
++                  r (rt-call2 f acc (prog-h-str-char s i b w))]
++              (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ i w) r)))
++            acc))))))
++;; a kernel LIST (seq kind 2) by its nodes (U2's "a list by its nodes", TATWD wave 1 L2): each element read off the node
++;; it sits in (rt-seqat, item 0) and the next node the list's own rest (rt-seq-from at 1: the tail shared, never a copy)
++;; — no builder ($lix's copy of every element), nothing kept an element. The count is read once; the last node's rest is
++;; never asked for
++(defn prog-h-reduce-list [f init l seeded]
++  (let [n (rt-seqn l 2)]
++    (if (< n 1)
++      (if seeded init (rt-call0 f))
++      (loop [k (if seeded 0 1)
++             nd (if seeded l (if (< 1 n) (rt-seq-from l 2 1) l))
++             acc (if seeded init (rt-seqat l 2 0))]
++        (if (< k n)
++          (let [r (rt-call2 f acc (rt-seqat nd 2 0))]
++            (if (prog-h-reduced? r)
++              (frame-slot-offset r 0)
++              (recur (+ k 1) (if (< (+ k 1) n) (rt-seq-from nd 2 1) nd) r)))
++          acc)))))
+ (defn prog--reduce--3 [f init c]
+   (let [c (prog-h-jview c)]
+   (if (rt-lazy? c)
+@@ -7196,6 +7267,10 @@
+       (rt-call3 (rt-var-find " vs-file-range-reduce") f init c)
+       (if (line-range? c)
+         (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
++        (if (rt-text? c)
++          (prog-h-reduce-str f init c true)   ;; a string by its characters, no builder (TATWD wave 1 L2)
++        (if (= (rt-seqkind c) 2)
++          (prog-h-reduce-list f init c true)   ;; a kernel list by its nodes, no copy (TATWD wave 1 L2)
+         (if (prog-h-kv-map? c)
+           (prog-h-reduce-map f c true init)
+         (if (flat-map? c)
+@@ -7208,7 +7283,7 @@
+                 (if (prog-h-reduced? r)
+                   (frame-slot-offset r 0)
+                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+-              acc))))))))))
++              acc))))))))))))
+ (defn prog--reduce--2 [f c]
+   (let [c (prog-h-jview c)]
+   (if (rt-lazy? c)
+@@ -7216,6 +7291,10 @@
+       (prog-h-reduce-gen f (rt-nil) c false)
+       (let [s (prog--seq c)]
+         (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s)))))
++    (if (rt-text? c)
++      (prog-h-reduce-str f (rt-nil) c false)   ;; a string by its characters, no builder (TATWD wave 1 L2)
++    (if (= (rt-seqkind c) 2)
++      (prog-h-reduce-list f (rt-nil) c false)   ;; a kernel list by its nodes, no copy (TATWD wave 1 L2)
+     (if (prog-h-kv-map? c)
+       (prog-h-reduce-map f c false (rt-nil))
+       (if (flat-map? c)
+@@ -7230,7 +7309,7 @@
+                 (if (prog-h-reduced? r)
+                   (frame-slot-offset r 0)
+                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
+-              acc)))))))))
++              acc)))))))))))
+ ;; a map whose seq is its entries as the map holds them — no set (its seq is its members), no record or deftype
+ ;; instance (pitems leaves their :vs-type entry out) — reduced, or reduce-kv'd, by its key and value vectors
+ (defn prog-h-kv-map? [c]
+@@ -13847,7 +13926,16 @@
+ (defn prog--re-find--1 [m] (rt-re-find-m m))
+ (defn prog--re-find--2 [re s] (rt-re-find re s))
+ (defn prog--re-matches--2 [re s] (rt-re-matches re s))
+-(defn prog--re-seq--2 [re s] (rt-re-seq re s))
++;; re-seq is Clojure's (decision (n), operator 2026-11-22: "re-seq is a lazy cursor over the matcher"): one matcher, its
++;; first match found at the call and every later one when the seq is walked to it — (cons (re-groups m) (lazy-seq
++;; (step))) over Matcher.find, nil when there is none. The step holds re and s beside the matcher, so the subject the
++;; matcher reads lives as long as the seq does. (The eager builder rt-re-seq stays, unused here, until the kernel's.)
++(defn prog-h-re-seq-step [m re s]
++  (let [x (rt-re-find-m m)]
++    (if (rt-nil? x)
++      (rt-nil)
++      (prog--cons x (lazy-seq* (fn [] (prog-h-re-seq-step m re s)))))))
++(defn prog--re-seq--2 [re s] (prog-h-re-seq-step (rt-re-matcher re s) re s))
+ (defn prog--re-matcher--2 [re s] (rt-re-matcher re s))
+ (defn prog--re-groups--1 [m] (rt-re-groups m))
+ ;; ── UP1 B3 / C5: the bodies lane — clojure.core names that had no body, or not the arity called ── begin

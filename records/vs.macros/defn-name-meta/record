@@ -1,9 +1,8 @@
 vs-record 1
 name vs.macros/defn-name-meta
 source src/vs/macros.vs
-span sha256:eb5dac1759fb8bb07a11b633aeb78d1f46976d3cb1a265f4b6fc070b1bae933c 1544
-order 141
-module fn fn.wasm sha256:00ae93b83a88af54ba08824b5b59bd13db4b4c92f2af78c115b25b130ee5eae7 5963 kind=1
+span sha256:da5ad31044ccefc421fd772a130087a0c1745a1e828564714913cda03b24f1d8 2666
+module fn fn.wasm sha256:2debfcf0454e38ca6f47971ec09986553c71494613acea83d40681731ca52c63 6780 kind=1
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "greater-than"
 leaf fn 2 "vs.macros/-fnth"
@@ -21,8 +20,11 @@ leaf fn 13 "arglists"
 leaf fn 14 "quote"
 leaf fn 15 "vs.reader-host/sym"
 leaf fn 16 "vs.form-runtime/makeList"
-leaf fn 17 "vs.macros/defn-meta-entries"
-leaf fn 18 "vs.reader/__vs-attachMeta"
+leaf fn 17 "vs.core/rt-reader-meta-form"
+leaf fn 18 "vs.macros/-strict-eq"
+leaf fn 19 ""
+leaf fn 20 "vs.reader/__vs-attachMeta"
+leaf fn 21 "vs.macros/defn-meta-entries"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc1
@@ -30,6 +32,7 @@ inline vs.macros/-kw
 inline vs.macros/-list2
 inline vs.macros/-make-vector
 inline vs.macros/-sym
+inline vs.macros/-truthy?
 inline vs.macros/-vec2
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

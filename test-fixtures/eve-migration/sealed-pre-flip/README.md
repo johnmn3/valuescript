@@ -5,10 +5,10 @@ of what was written, read back by every later builder — every value equal, eve
 refused. A value that does not read back blocks landing C. EM6 C5 reads this directory after its change; EM9 C4 reads
 it again on the flipped builder.
 
-| directory | sealed by | when |
-|---|---|---|
+| directory    | sealed by                                                                                                                 | when                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
 | `landing-a/` | landing A's builder, `valuescript.wasm` `60ae551b…` (source `a5e3038b8`), with landing A's own library tree (`3659ca036`) | 2026-10-19 ET, before EM6's first change (EM6 C5) |
-| `landing-b/` | landing B's builder (the last pre-flip one) | at landing B |
+| `landing-b/` | landing B's builder (the last pre-flip one)                                                                               | at landing B                                      |
 
 Each holds `MANIFEST.edn` (the builder's SHA-256, the commit sealed at) and one directory a kind:
 

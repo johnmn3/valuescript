@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w9e-arity-walk
 source src/vs/jit_wasm.vs
 span sha256:bc9aabdad07642aafadd297267daf76bd882dbce5b906ad5c047cd012e9c46aa 358
-order 1059
 module fn fn.wasm sha256:f0d30b536a06871c7e43ffd0dc5b7bddf8db679ec95aa40236f08f0ebe23158a 2681 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
@@ -18,4 +17,4 @@ inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w7i-self-local?
 inline vs.jit-wasm/w9e-none?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

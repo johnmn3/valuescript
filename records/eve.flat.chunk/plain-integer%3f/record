@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/plain-integer?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:90375c61c67298eecb077911db05d469f28d74c6b4cc19cec02974e6f9322641 774
-order 1009126
+order 1009135
 module fn fn.wasm sha256:03a6f6ccb3794f713ccf26d2a11b0150cdfe47f84faa6a439b08b39a260292e0 3346 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "clojure.lang/BigInt"
@@ -21,4 +21,4 @@ leaf fn 13 "rest"
 leaf fn 14 "java.math/BigInteger"
 leaf fn 15 "java.math/BigDecimal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

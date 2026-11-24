@@ -3,7 +3,7 @@ name eve.hamt-util/s64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:46ac10e91ab281fd1c4b9ef058c6ea753a8fb449fb4cae8545225b4edbbaac75 48
 module meta meta.wasm sha256:08556e51a03e1845a0f79aa950684f1adf427df6a7192ec82ae0dafdd9b9de97 691 kind=0
-module fn fn.wasm sha256:6ec4ebb0c245c716f8be0cc25af88453af1cd2b8e545d3b0cc92869f026dead5 4474 kind=1 arity=65
+module fn fn.wasm sha256:3db45f5133089f7630c1459b20402e21afe84782b53ded6896bd932aebdb50c6 9146 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/s64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,10 +24,10 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "aget"
-leaf fn 5 "vs.core/num-band"
+leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "vs.core/num-mul"
 leaf fn 7 "identity"
 leaf fn 8 "vs.core/num-long"
 inline eve.hamt-util/read-u64le
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

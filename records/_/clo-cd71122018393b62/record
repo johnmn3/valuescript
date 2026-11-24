@@ -2,8 +2,8 @@ vs-record 1
 name clo-cd71122018393b62
 source vendor/eve/src/eve/set.cljc
 span sha256:c08d59c5fd935f05cf556a4e8c4c68ccbb7bcb3a401ad09fe3720e3c31f5fdac 1747
-order 1011182
-module clo-cd71122018393b62 clo-cd71122018393b62.wasm sha256:c44ba3ebdc60ae743fc85613fe9db7f5f03feb9528d1b8c608afd6d906c1a062 16157 kind=1 cid=clo-cd71122018393b62 capc=2 argc=2 arity=68
+order 1011197
+module clo-cd71122018393b62 clo-cd71122018393b62.wasm sha256:64a6331aa70dd714395460843ea1e52cf3f385ae8b7acc487c831f7aff634854 23065 kind=1 cid=clo-cd71122018393b62 capc=2 argc=2 arity=68
 leaf clo-cd71122018393b62 0 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf clo-cd71122018393b62 1 "lookup-value"
 leaf clo-cd71122018393b62 2 "vs.core/num-not-equals"
@@ -18,18 +18,15 @@ leaf clo-cd71122018393b62 10 "mmap/u8"
 leaf clo-cd71122018393b62 11 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf clo-cd71122018393b62 12 "eve.set/NODE_TYPE_BITMAP"
 leaf clo-cd71122018393b62 13 "=="
-leaf clo-cd71122018393b62 14 "vs.core/num-band"
-leaf clo-cd71122018393b62 15 "vs.core/num-zero?"
-leaf clo-cd71122018393b62 16 "mmap/load-i32"
-leaf clo-cd71122018393b62 17 "mmap/i32"
-leaf clo-cd71122018393b62 18 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-cd71122018393b62 19 "vs.core/num-sub"
-leaf clo-cd71122018393b62 20 "eve.set/NODE_HEADER_SIZE"
-leaf clo-cd71122018393b62 21 "vs.core/num-dec"
-leaf clo-cd71122018393b62 22 "vs.core/num-long"
-leaf clo-cd71122018393b62 23 "vs.core/num-ulong"
-leaf clo-cd71122018393b62 24 "clo-cd71122018393b62"
-leaf clo-cd71122018393b62 25 "vs.core/num-inc"
-leaf clo-cd71122018393b62 26 "vs.core/num-ushr"
+leaf clo-cd71122018393b62 14 "vs.core/num-bnot"
+leaf clo-cd71122018393b62 15 "mmap/load-i32"
+leaf clo-cd71122018393b62 16 "mmap/i32"
+leaf clo-cd71122018393b62 17 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-cd71122018393b62 18 "vs.core/num-sub"
+leaf clo-cd71122018393b62 19 "eve.set/NODE_HEADER_SIZE"
+leaf clo-cd71122018393b62 20 "vs.core/num-dec"
+leaf clo-cd71122018393b62 21 "vs.core/num-ulong"
+leaf clo-cd71122018393b62 22 "clo-cd71122018393b62"
+leaf clo-cd71122018393b62 23 "vs.core/num-inc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

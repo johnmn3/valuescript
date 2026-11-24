@@ -16,10 +16,10 @@ ride order + re-run the miniature before the push):
   ~/workspace/1brc-pickup/lanes/DOOR/ (proof 85/85, staged analyzer
   480968ed…, jit ac495f97…, backend 104b471c…). NOT a plain fragment join:
   the producer needs the DESIGN §5 driver steps (door-finalize! at unit end
-  + apply at the next compile / second pass) added to the delta, and its
-  compiled witnesses (CENSUS-1..4, DESIGN §6) ride the build's battery.
-  Elision stays gated VS_DOOR_CLS=1 default OFF. Landing debt: core_vars
-  roster regen for the new analyzer→jw refs.
+  - apply at the next compile / second pass) added to the delta, and its
+    compiled witnesses (CENSUS-1..4, DESIGN §6) ride the build's battery.
+    Elision stays gated VS_DOOR_CLS=1 default OFF. Landing debt: core_vars
+    roster regen for the new analyzer→jw refs.
 - CTIME — round 1 receipts (heron #6, commit 613068c5) confirm: a3 83 s /
   429 vrows, hand_vanilla3 86 s / 433, a6 13 s / 79, hv1 ≈ vanilla_main —
   the ex-info blowup (b) does NOT reproduce on pair 6 (dead claim). The
@@ -67,6 +67,7 @@ claude/upbeat-fermi-4xc6x4 (git blobs/trees API; read-back verify).
 The build dispatches only on the operator's word.
 
 ## SCAN join (2026-11-14 ~19:35 ET, lane SCAN6 COMPLETE)
+
 - fragments/scan/: apply_scan_fix.py + prove_scan_fix.py (42/42 PASS) + program_runtime-staged.vs.
 - Fix: program_runtime.vs, 11 sites — bw_scan clauses 5/8/11/14, bw_intro ×2, shared predicates bw_is_eq/bw_is_plus/bw_is_minus/bw_is_first/bw_is_parselong ×5: add the `clojure.core/…` spelling as a third admitted alternative (the analyzer interns clojure.core/…; the clauses admitted only bare or vs.core/… names, so the pass refused every loop at the loop test). Anchor-checked, idempotent, --reverse restores the pin byte-for-byte. program_runtime.vs is a KERNEL-side source: the join rides the kernel mint/re-encode path, not the analyzer mint set.
 - Battery consumer (named by SCAN6): compile probes/probe0.vs + probe9.vs against the pair-7 kernel — PASS = each gains >=1 rt-scan16 caller, answers unchanged, bytewin_d_test 34/34.

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Float/max
 source src/java/lang/Float.vs
 span sha256:114f343bfdab10d9ec8707eeaf34b2e12f6523c03082a355044e009f606a6426 28
-order 1007088
+order 1007097
 module fn fn.wasm sha256:a7c9687d59ad530bc21d7f9242ec7d9c1c0bdf02b6513af750a07f32cdeded83 1012 kind=1 arity=66
 module clo-fbf29f9b853c91a6 clo-fbf29f9b853c91a6.wasm sha256:a8da21db7ad95bcadb46b57f7f11df79bb02edd528970e622857b8154130f480 3772 kind=1 cid=clo-fbf29f9b853c91a6 capc=0 argc=1 arity=65
 leaf fn 0 "NaN?"
@@ -50,4 +50,4 @@ leaf clo-fbf29f9b853c91a6 39 "Value out of range for float: "
 leaf clo-fbf29f9b853c91a6 40 "java.lang.Double/toString"
 leaf clo-fbf29f9b853c91a6 41 "java.lang.IllegalArgumentException"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

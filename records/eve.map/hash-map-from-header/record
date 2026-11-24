@@ -2,15 +2,14 @@ vs-record 1
 name eve.map/hash-map-from-header
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-order 1006527
-module fn fn.wasm sha256:c39b6464bc0ccbcbee3ea5f1fb55c000fab3d6a1acc77158400746581fe1aef6 1312 kind=1 arity=66
+order 1006535
+module fn fn.wasm sha256:37e686294541eba2c24aef9a4a75fdd435f7fba3c48794953bbe1609d7b2d0ad 1241 kind=1 arity=66
 leaf fn 0 "eve.map/EveHashMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-184380227"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/rt-struct-set-mut"
-leaf fn 7 "vs.core/num-long"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 6 "vs.core/num-long"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -5,4 +5,5 @@ vs.analyzer-scope/nsc-add-def!
 vs.analyzer-scope/nsc-add-import!
 vs.analyzer-scope/nsc-name
 vs.analyzer/dashes-to-underscores
+vs.core/rt-drop-own
 vs.macros/defn-core

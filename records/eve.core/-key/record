@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/-key
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
-order 1008166
+order 1008175
 module fn fn.wasm sha256:f48d02c580693e41d0e2d4f9f8ff7a6566280f780cbc65933e9625a90bcf81f6 411 kind=1 arity=65
 module clo-aa83b412182fbd3e clo-aa83b412182fbd3e.wasm sha256:b90990da254d0eac41942356455e4fb859914b1aeaba2b159ddec13d43030599 5415 kind=1 cid=clo-aa83b412182fbd3e capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/IMapEntry--vs-t--key"
@@ -78,4 +78,4 @@ leaf clo-aa83b412182fbd3e 66 "vs.core/prog-h-throwable"
 leaf clo-aa83b412182fbd3e 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,8 +2,7 @@ vs-record 1
 name vs.reader/instant-divide
 source src/vs/reader.vs
 span sha256:c2876cc7770bbe54f04823df5bbc4aeaff85178f0deb97ab6ac9b1b30a4f2066 211
-order 92
 module fn fn.wasm sha256:5ca46e66b774927108965381278a11e8e80f20b82a45939b25afd28d8666edde 910 kind=1
 inline vs.reader/instant-unsigned-divide
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

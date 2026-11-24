@@ -3,7 +3,7 @@ name eve.vec/write-node!
 source vendor/eve/src/eve/vec.cljc
 span sha256:a676756c619dc8fe932f23d1e22849ebd13a6f57d1edf25619d1d8acdf10c77e 628
 module meta meta.wasm sha256:50daf526814da064895fecc590bc0427b66a6a618c84c6493308c98ff19584ca 1073 kind=0
-module fn fn.wasm sha256:00aa1552880b421ce8d85a8203c61bd1650f2d5166615f66035b3a93b1842aee 5524 kind=1 arity=66
+module fn fn.wasm sha256:2ac9222045c5850c8dc454f3bbe2ed1ebc3c4b198f246736baa1a34b9dc73439 9001 kind=1 arity=66
 leaf meta 0 "eve.vec/write-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,16 +45,14 @@ leaf fn 19 "int-array"
 leaf fn 20 "alength"
 leaf fn 21 "byte-array"
 leaf fn 22 "aget"
-leaf fn 23 "vs.core/num-shr"
-leaf fn 24 "vs.core/num-band"
-leaf fn 25 "vs.core/num-ubyte"
-leaf fn 26 "aset"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "vs.core/num-ushr"
-leaf fn 29 "mmap/u8!"
-leaf fn 30 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "vs.core/num-ubyte"
+leaf fn 25 "aset"
+leaf fn 26 "vs.core/num-inc"
+leaf fn 27 "mmap/u8!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.encoding/i32s->bytes-le
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-349 2 2 28 2 67
-358 2 2 11 2 72 vs.analyzer/vs-foreign-find
-613 2 -17 38 -17 63
-615 2 3 9 3 17
-752 2 3 5 3 81
-754 2 3 35 3 73
-763 2 3 18 3 78 vs.analyzer/vs-foreign-find
-1018 2 3 5 3 81
-1022 0 0 0 0 0
+b0+19 2 2 28 2 67 vs.analyzer-scope/nsc-wasm-modules
+b0+151 2 2 11 2 72 vs.analyzer/vs-foreign-find
+b0+697 2 -3 11 -3 18
+b0+699 2 3 9 3 17
+b0+836 2 3 5 3 81
+b0+838 2 3 35 3 73 vs.analyzer-scope/nsc-wit-modules
+b0+970 2 -2 9 -1 73 vs.analyzer/vs-foreign-find
+b0+1516 2 3 5 3 81
+b0+1520 0 0 0 0 0

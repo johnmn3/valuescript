@@ -15,12 +15,12 @@ argv, `slurp` and `spit` as a program's only host reach. So the work begins with
 `vs/src/vs/kernel/wasm/program-runtime.wat` (commit `e9aa768`), each one WASI call over an import every artifact
 already carries — the import floor did not move (13 functions when this was written; the shipped artifacts import 19 today, `wasm-objdump -x -j Import`):
 
-| spelling in `.vs` | WASI call | answers |
-|---|---|---|
-| `(System/getenv name)` | `environ_get` | the value, or nil |
-| `(wasi/fd-read fd max)` | one `fd_read` | 1..max bytes as a byte string; nil at end of input |
-| `(wasi/fd-filetype fd)` | `fd_filestat_get` @16 | the WASI filetype (2 = terminal); nil on error |
-| `(wasi/fd-ready? fd ms)` | `poll_oneoff` (fd_read + clock) | would a read block? |
+| spelling in `.vs`        | WASI call                       | answers                                            |
+| ------------------------ | ------------------------------- | -------------------------------------------------- |
+| `(System/getenv name)`   | `environ_get`                   | the value, or nil                                  |
+| `(wasi/fd-read fd max)`  | one `fd_read`                   | 1..max bytes as a byte string; nil at end of input |
+| `(wasi/fd-filetype fd)`  | `fd_filestat_get` @16           | the WASI filetype (2 = terminal); nil on error     |
+| `(wasi/fd-ready? fd ms)` | `poll_oneoff` (fd_read + clock) | would a read block?                                |
 
 Measured before writing them (scratch WAT probes, then again from a compiled program on the landed artifact): over a
 pipe `fd_read` on fd 0 answers each write as it arrives (3 bytes, then 2, then 1) — not a filled buffer; stdout is
@@ -40,11 +40,11 @@ one 5-byte index-keeping stub per added core function (vs/docs/build.md, Sizes).
 
 `vs/src/vs/term/lineedit.vs` (602 lines) + `vs/src/vs/term/io.vs` (109 lines).
 
-| | (a) VS | (b) noline (Rust) | (c) linenoise (C) | (d) busybox lineedit via vs2wat |
-|---|---|---|---|---|
-| rule 4a | **is** `.vs` — no port step | a Rust→wasm toolchain, then a second module THE LINK cannot link (it links `.vs` records over the core), or a port to `.vs` anyway | same as (b) with a C toolchain; wasi-sh's `wasistubs.c` shows the stubs, not a `.vs` path | a transpile through an unsupported experiment, entangled with libbb |
-| completion hook | a VS fn value `(fn [prefix] candidates)` — the REPL passes a closure over its vars | crosses a language boundary per call | a C callback; same | filename-oriented; must be rewritten for VS vars |
-| testability | IO-free value; `deftest` in the language's own runner + the PTY suite | its own Rust tests; ours would only reach it through the PTY | PTY only | PTY only |
+|                 | (a) VS                                                                             | (b) noline (Rust)                                                                                                                  | (c) linenoise (C)                                                                         | (d) busybox lineedit via vs2wat                                     |
+| --------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| rule 4a         | **is** `.vs` — no port step                                                        | a Rust→wasm toolchain, then a second module THE LINK cannot link (it links `.vs` records over the core), or a port to `.vs` anyway | same as (b) with a C toolchain; wasi-sh's `wasistubs.c` shows the stubs, not a `.vs` path | a transpile through an unsupported experiment, entangled with libbb |
+| completion hook | a VS fn value `(fn [prefix] candidates)` — the REPL passes a closure over its vars | crosses a language boundary per call                                                                                               | a C callback; same                                                                        | filename-oriented; must be rewritten for VS vars                    |
+| testability     | IO-free value; `deftest` in the language's own runner + the PTY suite              | its own Rust tests; ours would only reach it through the PTY                                                                       | PTY only                                                                                  | PTY only                                                            |
 
 What was taken from the candidates rather than their code: noline's shape (an IO-free state machine — bytes in,
 bytes out, the caller owns IO) is the core's shape (`feed`: editor × chunk → editor with `:out` and `:done`);
@@ -75,20 +75,20 @@ otherwise — plain lines, no prompt, no escapes.
 in-band (below). wasi-libc has no `ioctl`, so `TIOCGWINSZ` is not reachable from a guest under the CLI.
 
 **Resize and interrupt — the hardest problem: in-band, on the stream the guest is already parked on.** A guest
-blocked in `fd_read` returns when bytes arrive, so the host delivers events *as bytes* on stdin:
+blocked in `fd_read` returns when bytes arrive, so the host delivers events _as bytes_ on stdin:
 
-| event | bytes | why this shape |
-|---|---|---|
-| resize | `ESC [ 8 ; rows ; cols t` | the xterm size report — the exact reply a real xterm sends to `CSI 18 t`; no key produces it; a decoder written for real terminals already has the CSI grammar |
-| interrupt | `0x03` | what raw mode produces for C-c anyway (ISIG off: there is no SIGINT); a signal sent to the host maps to the same byte |
-| end | `fd_read` of 0 bytes | the stream's own end |
+| event     | bytes                     | why this shape                                                                                                                                                 |
+| --------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| resize    | `ESC [ 8 ; rows ; cols t` | the xterm size report — the exact reply a real xterm sends to `CSI 18 t`; no key produces it; a decoder written for real terminals already has the CSI grammar |
+| interrupt | `0x03`                    | what raw mode produces for C-c anyway (ISIG off: there is no SIGINT); a signal sent to the host maps to the same byte                                          |
+| end       | `fd_read` of 0 bytes      | the stream's own end                                                                                                                                           |
 
 No signal, no ioctl, no extra import — it works on stock `wasmtime run` today, and the same encoding serves the Node
 ring and the browser ring, so the guest has exactly one decoder. The host inserts an event **only at a key
 boundary**: never inside an escape sequence the terminal is still sending (a held lone ESC releases after 100 ms) and
 never inside a bracketed paste. This is wasi-sh's synthesized SIGWINCH, made host-independent.
 
-*A busy guest* (computing, not reading) sees the bytes when it next reads; for cooperative interruption it can poll
+_A busy guest_ (computing, not reading) sees the bytes when it next reads; for cooperative interruption it can poll
 `(wasi/fd-ready? 0 ms)` — measured above.
 
 **Piped-stdin fallback.** No `VS_TERM` → the editor is never constructed: `vs.term.io/next-line` reads plain lines
@@ -114,7 +114,7 @@ no binary per platform; it is on every Unix box that has wasmtime; and VS's own 
 embedder (decision 2's import group), C for a dependency-free binary; for ~330 lines of glue neither earns a
 toolchain. Windows is not served (no termios; a ConPTY host is the embedder's).
 
-*One pump direction, deliberately.* The brief sketches a wrapper that pumps both directions. This one pumps stdin
+_One pump direction, deliberately._ The brief sketches a wrapper that pumps both directions. This one pumps stdin
 (required: injection needs it) and gives the child the terminal itself as stdout/stderr: zero copies, no added
 latency, and no tearing beyond the guest's own write granularity — which is one redraw per input chunk (the editor
 batches every key of a chunk into one `fd_write`; that is the "batch until the guest blocks" pattern, done in the
@@ -125,7 +125,7 @@ libraries it requires (transitively) and the builder and core that compile it (`
 
 **Node (P1) and browser (P2): committed as JavaScript — a recorded exception to rule 16.**
 
-*The operator's decision, 2026-10-03, verbatim:* "Decision: authorize the JS hosts. Commit the Node host and the
+_The operator's decision, 2026-10-03, verbatim:_ "Decision: authorize the JS hosts. Commit the Node host and the
 browser host to the branch: Port the scratch prototypes faithfully (Node ~69 lines, browser ~79 lines plus the
 xterm.js wiring). Make sure the browser host is tested against the final `repl.wasm` with the ^C fix, not the stale
 copy that failed the first Chromium run. Keep them thin — no feature growth beyond what the prototypes proved (23/23
@@ -133,23 +133,23 @@ PTY on Node, 8/8 in headless Chromium). Record the exception in `SCOPE-DECISIONS
 platforms, that the guest `.wasm` is identical across hosts, and the new census counts with the committed lines
 included. Push when green. Do not rebase — the coordinator will rebase onto main and merge."
 
-*Why JavaScript is unavoidable here.* Node and a browser execute only JavaScript and wasm, and a wasm module cannot
+_Why JavaScript is unavoidable here._ Node and a browser execute only JavaScript and wasm, and a wasm module cannot
 instantiate itself — something must call `WebAssembly.instantiate`, put the terminal in raw mode (`setRawMode`) or
 receive its keys (xterm.js `onData`), and own a `SharedArrayBuffer` + `Atomics.wait` so the guest can block in
 `fd_read`. The repo's sanctioned form for host calls, `.vs` with `js/` interop (rule 16 arm b), has no execution path
 on either platform today: the JS backend is retired and the wasm leg traps `js/` names. So the hosts are JavaScript,
 confined to platform calls; every edit, key decode and redraw stays in the guest.
 
-*The guest is identical across hosts — measured, one file.* `vs/bin/vs compile vs/term/demo/repl.vs` is
+_The guest is identical across hosts — measured, one file._ `vs/bin/vs compile vs/term/demo/repl.vs` is
 deterministic (two compiles: sha256 `72aa6bc2728f2f9b…`), and that one file passed on all three hosts:
 
-| host | files | result on `repl.wasm` sha256 `72aa6bc2…` |
-|---|---|---|
-| wasmtime CLI | `hosts/wasmtime/vs-term` (Python) | `PROGRAM=… python3 vs/term/test/pty_test.py` → `PTY-TEST: tests=25 pass=25 fail=0` |
-| Node 24 | `hosts/node/vs-term-node.mjs` + `worker.mjs` | `PROGRAM=… HOST=…/vs-term-node.mjs python3 vs/term/test/pty_test.py` → `PTY-TEST: tests=25 pass=25 fail=0` |
-| browser | `hosts/browser/index.html` + `host.js` + `worker.js` + `serve.py` | `PROGRAM=… node vs/term/test/browser_test.cjs` (headless Chromium, xterm.js 5.5.0) → `BROWSER-TEST: checks=8 pass=8 fail=0`, no page errors |
+| host         | files                                                             | result on `repl.wasm` sha256 `72aa6bc2…`                                                                                                    |
+| ------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| wasmtime CLI | `hosts/wasmtime/vs-term` (Python)                                 | `PROGRAM=… python3 vs/term/test/pty_test.py` → `PTY-TEST: tests=25 pass=25 fail=0`                                                          |
+| Node 24      | `hosts/node/vs-term-node.mjs` + `worker.mjs`                      | `PROGRAM=… HOST=…/vs-term-node.mjs python3 vs/term/test/pty_test.py` → `PTY-TEST: tests=25 pass=25 fail=0`                                  |
+| browser      | `hosts/browser/index.html` + `host.js` + `worker.js` + `serve.py` | `PROGRAM=… node vs/term/test/browser_test.cjs` (headless Chromium, xterm.js 5.5.0) → `BROWSER-TEST: checks=8 pass=8 fail=0`, no page errors |
 
-*Faithful to the prototypes, with two named exceptions.* The Node files are the prototype line for line plus a usage
+_Faithful to the prototypes, with two named exceptions._ The Node files are the prototype line for line plus a usage
 check and a `node --no-warnings` shebang (the prototype was always run that way; `node:wasi` otherwise prints an
 experimental warning onto the terminal). The browser files are the prototype with the program served as
 `program.wasm` by `serve.py`, xterm.js 5.5.0 loaded from jsdelivr with SRI (the CDN's bytes were checked equal to the
@@ -165,15 +165,15 @@ npm package the prototype used), and a dead line removed. Beyond them:
 2. **Browser: `poll_oneoff` waits on the ring's write count** (the prototype waited on a slot nothing notifies, so a
    `wasi/fd-ready?` with a timeout slept its whole timeout even when a key arrived) — the Node worker's behavior.
 
-*The census, with the committed lines included* (`vs/scripts/js-census --worktree`; banked in
+_The census, with the committed lines included_ (`vs/scripts/js-census --worktree`; banked in
 `vs/.js-census-baseline` in the same commit, with an attribution line):
 
-| row | before | after |
-|---|---:|---:|
-| other (RATCHET) | 0 lines, 0 files | **174 lines, 4 files**: `vs-term-node.mjs` 45, `node/worker.mjs` 45, `browser/host.js` 24, `browser/worker.js` 60 |
-| tests (report-only) | 84,655 lines, 331 files | 84,719 lines, 332 files (`vs/term/test/browser_test.cjs`, 64) |
-| generated · tooling · lang-src · parent-src | 0 · 9,343 · 108 · 685 | unchanged |
-| js-refs · host-lines | 3,999 · 0 | unchanged |
+| row                                         |                  before |                                                                                                             after |
+| ------------------------------------------- | ----------------------: | ----------------------------------------------------------------------------------------------------------------: |
+| other (RATCHET)                             |        0 lines, 0 files | **174 lines, 4 files**: `vs-term-node.mjs` 45, `node/worker.mjs` 45, `browser/host.js` 24, `browser/worker.js` 60 |
+| tests (report-only)                         | 84,655 lines, 331 files |                                                     84,719 lines, 332 files (`vs/term/test/browser_test.cjs`, 64) |
+| generated · tooling · lang-src · parent-src |   0 · 9,343 · 108 · 685 |                                                                                                         unchanged |
+| js-refs · host-lines                        |               3,999 · 0 |                                                                                                         unchanged |
 
 The wasm ratchet (`.wasm-ratchet` 0 lines, `.wasm-ratchet-bridges` empty) is unchanged: nothing here is a bridge
 into the compiler, and the language implementation under `vs/src/vs` gained no JavaScript.
@@ -198,14 +198,14 @@ the demo's fixed list of ~90 core names.
 
 ## Decision 6 — the non-negotiables, verified
 
-* Piped stdin → plain line reads, editor never engaged: `test_piped_stdin_plain_lines_no_escapes`,
+- Piped stdin → plain line reads, editor never engaged: `test_piped_stdin_plain_lines_no_escapes`,
   `test_script_redirect_plain` (`< script`), `test_piped_stdin_with_a_terminal_stdout`.
-* Non-TTY stdout → no escape byte: the same tests plus `test_terminal_stdin_with_a_piped_stdout` (`vs-term … | cat`)
+- Non-TTY stdout → no escape byte: the same tests plus `test_terminal_stdin_with_a_piped_stdout` (`vs-term … | cat`)
   assert `b"\x1b" not in output`; `test_bare_wasmtime_on_a_cooked_terminal` asserts it with no host shim at all.
 
 ## Decision 7 — the browser host's file edge (`vs edit --browser`, B1)
 
-*The operator's decision (the veil-edit work's brief, 2026-10-04), verbatim:* "DESIGN DECISION A2 + B1. A text-mode
+_The operator's decision (the veil-edit work's brief, 2026-10-04), verbatim:_ "DESIGN DECISION A2 + B1. A text-mode
 renderer running inside the compiled program, displayed through the browser host's xterm.js (no DOM, no
 replicant/nexus rewrite). File open/save via a single-file preopen in the browser worker plus a save route in
 `serve.py`. (If the operator keeps the JS freeze on the browser host, fall back to B3: save only through terminal
@@ -244,7 +244,7 @@ no remote write, so no proof gate applies.
 
 ## Decision 8 — the DOM host of the vs.dom bridge (CLJSJ, Phase 3)
 
-*The CLJSJ work's brief (2026-10-05):* "PHASE 3: build the bridge; shim the 20 DOM APIs … Host shims stay thin (the
+_The CLJSJ work's brief (2026-10-05):_ "PHASE 3: build the bridge; shim the 20 DOM APIs … Host shims stay thin (the
 terminal-layer decision applies). The .vs side carries the logic." The design is `docs/cljs-compat/design.md` §4; the
 guest side is `vs/src/vs/dom.vs` (vs.dom: the shadow document, listeners, location and history, fetch and XHR).
 
@@ -279,7 +279,7 @@ history (pushState from the program, popstate from the back button) is.
 
 ## Decision 9 — `vs edit --dom` serves Veil's page; `--browser` stays the text editor (the DOM path's wall)
 
-*The operator's design note (the veil-finish work's brief, 2026-10-06), verbatim:* "Design note: the old plan (A2+B1:
+_The operator's design note (the veil-finish work's brief, 2026-10-06), verbatim:_ "Design note: the old plan (A2+B1:
 text-mode renderer via xterm.js, no DOM) predates the shims — its premise was "no replicant/nexus rewrite." That
 premise is now false: the replicant path is proven 8/8. Prefer the replicant/DOM path the app was written for. If you
 hit a wall with it, fall back to the text-mode renderer and document exactly what blocked the DOM path — the operator
@@ -359,12 +359,12 @@ the session. The demo proves the terminal layer; the eval loop is the REPL proje
 
 ## Defects found on the way (named so they are not lost; two handled here)
 
-| defect | measured by | why not fixed here |
-|---|---|---|
+| defect                                                                                                                                                                                                                                         | measured by                                                                   | why not fixed here                                                                                                                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | a string that starts with `:` IS a keyword in a linked program: `(string? ":size")` false, `(keyword? ":size")` true, `(= ":size" :size)` true, `pr-str` prints it bare — so a typed line `:eof` compared with `:eof` ended the demo's session | the transcript's first recording echoed `:sizex]…` unquoted; a one-form probe | the representation is the language's (corpus); **the editor's API no longer exposes it**: `read-line!` answers `[editor kind text]`, the demo quotes text byte by byte; pinned by `a-typed-keyword-is-still-a-line` and `test_a_typed_keyword_is_just_a_line` |
-| `read-string` on an unterminated form traps (rc 134) in a linked program instead of throwing | `(try (read-string "(+ 1") (catch Exception e …))` | the reader is corpus (a landing) |
-| `println` with more than 8 arguments traps | a 9-argument `println` | core printing rows (corpus) |
-| `(apply max coll)` traps; `clojure.string/split` with a regex traps; `take-last`, `Math/max`, `format`, `with-out-str` are named trips | one-form programs | core surface (corpus) |
-| a stray top-level `)` makes `vs compile` trap (rc 134, `DIRECT/dispatch-2`) instead of naming a reader error | the editor test file with one extra paren | the compile driver (corpus) |
-| inside a linked git worktree the pre-commit `js-census --check` reads 0 lines in every category, so it cannot fail there | every commit of this work printed `tooling=0/9343 …` | tooling outside the work; the manual `vs/scripts/js-census --check` is correct |
-| the chain's FATAL hint `git fetch --depth=1 origin <sha>` fails with the short sha it prints (`a8888c878`) in a shallow clone; the full sha works | `stage_land` on this clone | **fixed here**: `vs/toolchain/chain` defaults `CHAIN_KEPT_FROM` to the full sha and its hint says so |
+| `read-string` on an unterminated form traps (rc 134) in a linked program instead of throwing                                                                                                                                                   | `(try (read-string "(+ 1") (catch Exception e …))`                            | the reader is corpus (a landing)                                                                                                                                                                                                                              |
+| `println` with more than 8 arguments traps                                                                                                                                                                                                     | a 9-argument `println`                                                        | core printing rows (corpus)                                                                                                                                                                                                                                   |
+| `(apply max coll)` traps; `clojure.string/split` with a regex traps; `take-last`, `Math/max`, `format`, `with-out-str` are named trips                                                                                                         | one-form programs                                                             | core surface (corpus)                                                                                                                                                                                                                                         |
+| a stray top-level `)` makes `vs compile` trap (rc 134, `DIRECT/dispatch-2`) instead of naming a reader error                                                                                                                                   | the editor test file with one extra paren                                     | the compile driver (corpus)                                                                                                                                                                                                                                   |
+| inside a linked git worktree the pre-commit `js-census --check` reads 0 lines in every category, so it cannot fail there                                                                                                                       | every commit of this work printed `tooling=0/9343 …`                          | tooling outside the work; the manual `vs/scripts/js-census --check` is correct                                                                                                                                                                                |
+| the chain's FATAL hint `git fetch --depth=1 origin <sha>` fails with the short sha it prints (`a8888c878`) in a shallow clone; the full sha works                                                                                              | `stage_land` on this clone                                                    | **fixed here**: `vs/toolchain/chain` defaults `CHAIN_KEPT_FROM` to the full sha and its hint says so                                                                                                                                                          |

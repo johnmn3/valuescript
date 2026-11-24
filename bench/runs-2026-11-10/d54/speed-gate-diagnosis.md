@@ -13,10 +13,10 @@ loop, `toolchain/speed-probe.vs`, compiled by each pair), call / global / type i
 **The re-measurement** (`speed-remeasure.txt`: 7 alternating rounds of each probe, the gate's own command line, every
 digest the input's known sha256):
 
-| probe | n | min | median | max |
-|---|---|---|---|---|
-| new 756da5f952c5649d | 7 | 7.151 s | 7.445 | 7.506 |
-| previous ef1da003b0a1aefe | 7 | 7.530 s | 7.653 | 8.100 |
+| probe                     | n | min     | median | max   |
+| ------------------------- | - | ------- | ------ | ----- |
+| new 756da5f952c5649d      | 7 | 7.151 s | 7.445  | 7.506 |
+| previous ef1da003b0a1aefe | 7 | 7.530 s | 7.653  | 8.100 |
 
 ratio of the fastest new/previous **0.950**; of the medians **0.973**. Same finding as the 2026-11-06 diagnosis
 (`../../runs-2026-11-06/u1/relink2/speed-gate-diagnosis.md`): this box's same-pair fastest-of-3 spread (1.042 measured

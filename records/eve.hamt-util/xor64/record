@@ -3,7 +3,7 @@ name eve.hamt-util/xor64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9fd6497df06839f7e4294b62ab604747f6ac2f2a33cacabb678c7aaf70c0ec48 63
 module meta meta.wasm sha256:3ea7fde84e786ec5a64125376c7eccedd2ae94a1f826b5f6767b7643c9cfb62d 763 kind=0
-module fn fn.wasm sha256:99b2565441cf67ce24849a49a37455972d7f1e65ec421086512a3cdc3f031c17 621 kind=1 arity=66
+module fn fn.wasm sha256:49f47c43e3f10eb807ebd384bf1ed9f66f44617b9bc720ab3bb59f625ee71ae6 1335 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xor64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,11 +23,9 @@ leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
-leaf fn 1 "vs.core/num-bxor"
+leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-band"
-leaf fn 4 "vs.core/num-ushr"
-leaf fn 5 "identity"
+leaf fn 3 "identity"
 inline eve.hamt-util/xor32
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

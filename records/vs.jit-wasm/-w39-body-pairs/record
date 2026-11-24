@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/-w39-body-pairs
 source src/vs/jit_wasm.vs
 span sha256:4882a64b5a5bab9015c4f78c444e199227a910866747a4969b0b13e95a3b3057 237
-order 206
 module fn fn.wasm sha256:61459a20b286be7083cc90736f91bb223115e15565482797cf9617fc56b8196b 2123 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "body"
@@ -20,4 +19,4 @@ inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-w39-memo-get
 inline vs.jit-wasm/ir-body
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

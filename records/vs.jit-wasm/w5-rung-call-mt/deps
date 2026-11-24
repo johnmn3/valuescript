@@ -7,6 +7,7 @@ vs.jit-wasm/ir-call-argc
 vs.jit-wasm/w5-dbl-lit?
 vs.jit-wasm/w5-f3f?
 vs.jit-wasm/w5-field-int32?
+vs.jit-wasm/w5-rung-bit-mt
 vs.jit-wasm/w5-rung-fold-mt
 vs.jit-wasm/w5-rung-long-n
 vs.jit-wasm/w5-rung-mt

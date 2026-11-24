@@ -7,7 +7,7 @@ module value value.wasm sha256:f6ac7b0bb5a80d7401674e42970dadc26cb304d2d4ce4bb02
 module meta.1 meta.1.wasm sha256:c696bc131cdeaf0247bd158ff758d5b9bf20e783161b261b3cef6a595a1e217d 616 kind=0
 module value.1 value.1.wasm sha256:f6ac7b0bb5a80d7401674e42970dadc26cb304d2d4ce4bb02415d2afbf0d156b 395 kind=2
 module meta.2 meta.2.wasm sha256:c696bc131cdeaf0247bd158ff758d5b9bf20e783161b261b3cef6a595a1e217d 616 kind=0
-module fn fn.wasm sha256:310b9e2bb017d505423fb3da8bb816d71651cefec19d209ed2cac00af0193a6b 9997 kind=1 arity=65
+module fn fn.wasm sha256:e7db637849405a3feb70db3592119b175b31acd8ed817bd41607fda03c42b7b5 10729 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/unpack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -145,4 +145,4 @@ inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/open
 inline vs.interop/instance-of?
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-agg-kind-is?
 source src/vs/macros.vs
 span sha256:c719029cc07dd5c1e4077a6229957422799280279702997069aa186df20d43c0 86
-order 511
 module fn fn.wasm sha256:70ec8c97ac2d00a4d3c06da0959f46803ddba25f472ca5846043755757483ad4 814 kind=1
 leaf fn 0 "vs.macros/-kw-is?"
 leaf fn 1 "str"
@@ -10,4 +9,4 @@ leaf fn 2 ":"
 leaf fn 3 "vs.macros/-strict-eq"
 inline vs.macros/-val-eq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-mem-op?
+source src/vs/jit_wasm.vs
+span sha256:a89e74d1f7531842a6d1160493bfed75ce14a63d80ffb2d929738bb53b58002e 114
+module fn fn.wasm sha256:78cf42aa10b292486048c76aa9456f37963f527f3c60228027dc49d4e20bcf99 919 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/uni-callee-name"
+leaf fn 2 "vs.jit-wasm/w5-rung-opname"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-or-equal"
+inline vs.jit-wasm/w5-rung-op
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

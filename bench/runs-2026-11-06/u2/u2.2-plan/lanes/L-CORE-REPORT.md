@@ -56,6 +56,7 @@ vector deftest set is vacuous for split-lines (0 corpus files call it), so it is
 not claimed as proof; line_view_test carries the battery.
 
 ## First-step answers (banked in STATUS before coding)
+
 - **TUP-11:** the link aliases bare `nth` to `-c2-nth2` (its own comment);
   `prog--nth--2` is also live. Both armed.
 - **LV-10a:** (1) a fresh struct's `rt-struct-set-mut` takes tally_store's
@@ -71,6 +72,7 @@ not claimed as proof; line_view_test carries the battery.
   which coincides with force on every input the representation can hold.
 
 ## Proof
+
 - Session: all 61 LV/SPL/dispatcher forms compile in THE SESSION over the
   installed pair 61a516ab with core.vs's own declare context mirrored (zero
   resolve/balance errors). The session's answer path is broken in this
@@ -124,6 +126,7 @@ read inside that gap could differ. The claim/publish CAS discipline itself
 (LV-2) is unaffected.
 
 ## Remainders (named owners)
+
 - **L-SEQPORT (pair 1, its own lane):** the port kind-5 arms (seqkind/seqn/seqat,
   pcompare's walk, kcanon's promotion) — LV's `=`/hash/seq answers and the
   cross-walker identical? proof ride its delivery; the contract (shape, fields,

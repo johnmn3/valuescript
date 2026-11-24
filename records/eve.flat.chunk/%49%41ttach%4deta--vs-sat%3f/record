@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/IAttachMeta--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
-order 1009156
+order 1009165
 module fn fn.wasm sha256:ffb1296e0a1b195a27e1b2eb0fe8664e98106870ae98a8ea375b5a8f71abf15a 2757 kind=1 arity=65
 module clo-c39c7dcefe884b35 clo-c39c7dcefe884b35.wasm sha256:df6dd908f254c5de44a9d7b9d9e870cea9de58b768685474db03c38078c670df 5449 kind=1 cid=clo-c39c7dcefe884b35 capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-c39c7dcefe884b35 66 "vs.core/prog-h-throwable"
 leaf clo-c39c7dcefe884b35 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -17,5 +17,7 @@ vs-pos 1 relative
 1455 2 5 5 5 47
 1457 2 5 32 5 45
 1466 2 5 14 5 46 vs.core/line-range-lim
+1600 2 -10 14 -10 34
+1605 2 5 14 5 46 vs.core/line-range-lim
 1945 2 5 5 5 47
 1952 0 0 0 0 0

@@ -1,0 +1,6 @@
+vs.core/lazy-seq-gen-v
+vs.core/prog-h-stream-lines
+vs.core/rt-call1
+vs.core/rt-nil?
+vs.core/rt-var-find
+vs.macros/defn-core

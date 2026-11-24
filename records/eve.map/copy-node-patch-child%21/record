@@ -3,7 +3,7 @@ name eve.map/copy-node-patch-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:f95bc66d99774bc62c650306cb232f097ecf75cc5b44a16aad659f997857d6f3 414
 module meta meta.wasm sha256:4ab0ac0871b389a14af126709b67a74c1578435e46e2ec44075cc56f85e68ba6 950 kind=0
-module fn fn.wasm sha256:101279dba9bf763199f55fbdc947b3189eba62d6aaf288f9476f09fd29b305a6 8102 kind=1 arity=70
+module fn fn.wasm sha256:61a3a56956f62ce487d048d45ea013adc72018592a17a4503a1e5182f81d00d4 12065 kind=1 arity=70
 leaf meta 0 "eve.map/copy-node-patch-child!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,19 +41,17 @@ leaf fn 11 "mmap/i32"
 leaf fn 12 "nth"
 leaf fn 13 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 14 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf fn 15 "vs.core/num-band"
-leaf fn 16 "vs.core/num-ushr"
-leaf fn 17 "mmap/copy!"
-leaf fn 18 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 19 "vs.core/num-zero?"
-leaf fn 20 "mmap/store-i32!"
-leaf fn 21 "mmap/i32!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 23 "vs.core/num-long"
-leaf fn 24 "vs.core/num-uint"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "mmap/copy!"
+leaf fn 17 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 18 "mmap/store-i32!"
+leaf fn 19 "mmap/i32!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 21 "vs.core/num-long"
+leaf fn 22 "vs.core/num-uint"
 inline eve.map/node-byte-size
 inline eve.slab-io/alloc!
 inline eve.slab-io/copy-block!
 inline eve.slab-io/write-i32!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

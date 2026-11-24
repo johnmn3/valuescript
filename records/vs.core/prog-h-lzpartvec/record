@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-lzpartvec
 source src/vs/core.vs
 span sha256:8948620a2547b5d3508ebbd568c50f7022985fa94b320ed958ee699d270fe7ea 263
-order 900
 module fn fn.wasm sha256:8f26b4894c0411c31a41bfd167b04723bd1eb020bb8ab84db1f9a9ce38f579f5 433 kind=1
 module clo-14c8e3f85a7e31c4 clo-14c8e3f85a7e31c4.wasm sha256:1c50765e1f18c67f47c038e8c708c46c8e8de1750eb65eb1ad4681e605452df5 1071 kind=1 cid=clo-14c8e3f85a7e31c4 capc=4 argc=0
 module clo-55a2cabe153ac2a2 clo-55a2cabe153ac2a2.wasm sha256:b4500c7e1e6c8b95144275b33d08a7d7ba9cb53bd7173f779b238d299877853c 359 kind=1 cid=clo-55a2cabe153ac2a2 capc=3 argc=0
@@ -17,4 +16,4 @@ leaf clo-14c8e3f85a7e31c4 5 "vs.core/rt-nil"
 leaf clo-55a2cabe153ac2a2 0 "vs.core/prog-h-lzpvcells"
 inline vs.core/lazy-cell
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

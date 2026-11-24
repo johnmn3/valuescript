@@ -3,7 +3,7 @@ name eve.atom/read-root-value
 source vendor/eve/src/eve/atom.cljc
 span sha256:cbf220491c1a1b07bba460a9ecd2ed9394b89203339b6d576df2749a1dffb4f1 482
 module meta meta.wasm sha256:03aac314106acc8d432d0159cadbd13b4a265d770e9129ad099bebfdb5656485 830 kind=0
-module fn fn.wasm sha256:919322877e394985f84b3afffc7939f21fd040601aee60b0b53172d264e1f34c 7538 kind=1 arity=66
+module fn fn.wasm sha256:2334df66f2f0fdcfd8ca488dcbc64fb0791044ae0b9ab3e99e1eb26a87cb9556 9959 kind=1 arity=66
 leaf meta 0 "eve.atom/read-root-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,7 +35,7 @@ leaf fn 9 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 10 "eve.deftype-proto.serialize/SCALAR_BLOCK_TYPE_ID"
 leaf fn 11 "=="
 leaf fn 12 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 13 "vs.core/num-ushr"
+leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "vs.core/num-int"
 leaf fn 15 "vs.core/num-equals"
 leaf fn 16 "java.lang.IllegalArgumentException"
@@ -47,24 +47,25 @@ leaf fn 21 "vs.core/num-dec"
 leaf fn 22 "byte-array"
 leaf fn 23 "vs.core/num-lt"
 leaf fn 24 "vs.core/num-ubyte"
-leaf fn 25 "aset"
-leaf fn 26 "vs.core/num-inc"
-leaf fn 27 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 28 "eve.codec/eve-bytes->value"
-leaf fn 29 "eve.deftype-proto.serialize/header-constructors"
-leaf fn 30 "deref"
-leaf fn 31 "get"
-leaf fn 32 "mmap-atom: unknown root value type-id"
-leaf fn 33 "\x02:type-id"
-leaf fn 34 "\x02:ptr"
-leaf fn 35 "vs.core/rt-kvmap-own"
-leaf fn 36 "ex-info"
-leaf fn 37 "vs.core/num-band"
-leaf fn 38 "mmap/i32"
-leaf fn 39 "vs.core/num-long"
+leaf fn 25 "vs.core/rt-store!"
+leaf fn 26 "vs.core/rt-acc-set"
+leaf fn 27 "aset"
+leaf fn 28 "vs.core/num-inc"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 30 "eve.codec/eve-bytes->value"
+leaf fn 31 "eve.deftype-proto.serialize/header-constructors"
+leaf fn 32 "deref"
+leaf fn 33 "get"
+leaf fn 34 "mmap-atom: unknown root value type-id"
+leaf fn 35 "\x02:type-id"
+leaf fn 36 "\x02:ptr"
+leaf fn 37 "vs.core/rt-kvmap-own"
+leaf fn 38 "ex-info"
+leaf fn 39 "mmap/i32"
+leaf fn 40 "vs.core/num-long"
 inline eve.atom/live-ptr?
 inline eve.deftype-proto.alloc/read-header-tag
 inline eve.deftype-proto.alloc/scalar-block->value
 inline eve.deftype-proto.serialize/get-header-constructor
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.macros/-wc-lookup
+source src/vs/macros.vs
+span sha256:4d25d782eb817d01b13b9a0be41b3a718a82e816872210766b2b2a5c9aa66f95 201
+module fn fn.wasm sha256:34ff35bb2958247adaa09d33313f1a1ab410aeb4befd7c5257a34395709c0042 966 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-strict-eq"
+inline vs.macros/-val-eq
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

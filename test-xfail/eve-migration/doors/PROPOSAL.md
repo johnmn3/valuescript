@@ -1,24 +1,24 @@
 # EM4 C8 — the contention-domain doors on VS, proposed
 
-*EM4's C8, suite-first half, 2026-10-19 ET. A **proposal only**: no
+_EM4's C8, suite-first half, 2026-10-19 ET. A **proposal only**: no
 line of VS's atom implementation changes in this dispatch, and the plan decides none of it. Readings are PRE-BRANCH-A
 (main `620e4c4f06`'s builder; eve at this branch's tree). The frame is `vs/docs/contention-domains.md`; the operator
-directions it records (2026-10-18: the atom-boundary rule; contention domains) are applied, not re-argued.*
+directions it records (2026-10-18: the atom-boundary rule; contention domains) are applied, not re-argued._
 
-*Steer, 2026-10-19 ET: the eve at this branch's tree is the working lineage's fork, not canonical eve (VSv1 is
+_Steer, 2026-10-19 ET: the eve at this branch's tree is the working lineage's fork, not canonical eve (VSv1 is
 `e3acd6dad`), so every eve-side statement below — eve's store door, its tag space, FORMAT-DECISIONS' numbering — is
 fork-relative, and the tag named below is a placeholder in the fork's tag space, not a format decision. VS's side (the
-boundary gate, the doors' shape, the pointer-value's fields) is unchanged by it.*
+boundary gate, the doors' shape, the pointer-value's fields) is unchanged by it._
 
 ## 0. What stands today, measured
 
-| reading | result | where |
-|---|---|---|
-| the boundary gate on VS's kernel atoms — a nested value from atom A stored into B through `swap!`, `reset!`, `compare-and-set!`, a watch, a transient over A's value, a def-held atom; A churned 200 writes | **PASS**, all six (`VS-TEST: files=1 pass=1`) — the hold ledger (`retire.vs`) keeps B whole today | `boundary_gate_test.vs` |
-| eve's root store door (eve's `src/eve/atom.cljc:435` `resolve-new-ptr`) | an eve root of the **same slab domain** is stored as its header offset — shared, even when it is another atom's tree (spike S7's shape: two atoms of one heap domain); one of a **different** domain is **refused**: `swap!: Eve value was allocated in a different slab domain; construct it with the atom's domain sio` (the differential suite met it: `differential/replay.sh jvm`, atom rows, before the driver handed eve atoms host data) | read; ran |
-| eve's nested store | a nested eve value inside a stored host collection becomes a pointer at the codec's `IEveRoot` branch (ARCHITECTURE.md §4.0 cites `codec.clj:561-600`) — the same "same domain ⇒ share" rule | read |
-| eve's deref door | plain `deref` materializes (`mmap-deref` → `d/eve->clj`); `$` (`atom.cljc:723`) runs `f` over the lazy value under the pinned epoch, "f's result must not keep the value" | read |
-| eve's atoms on the JVM answer no `swap-vals!` / `reset-vals!` | `ClassCastException: eve.atom.MmapAtom cannot be cast to clojure.lang.IAtom2` (the differential suite's `:atom` seeds 1, 2) — `atom.cljc`'s, EM2's file: reported, not changed here | ran |
+| reading                                                                                                                                                                                                     | result                                                                                                                                                                                                                                                                                                                                                                                                                                           | where                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- |
+| the boundary gate on VS's kernel atoms — a nested value from atom A stored into B through `swap!`, `reset!`, `compare-and-set!`, a watch, a transient over A's value, a def-held atom; A churned 200 writes | **PASS**, all six (`VS-TEST: files=1 pass=1`) — the hold ledger (`retire.vs`) keeps B whole today                                                                                                                                                                                                                                                                                                                                                | `boundary_gate_test.vs` |
+| eve's root store door (eve's `src/eve/atom.cljc:435` `resolve-new-ptr`)                                                                                                                                     | an eve root of the **same slab domain** is stored as its header offset — shared, even when it is another atom's tree (spike S7's shape: two atoms of one heap domain); one of a **different** domain is **refused**: `swap!: Eve value was allocated in a different slab domain; construct it with the atom's domain sio` (the differential suite met it: `differential/replay.sh jvm`, atom rows, before the driver handed eve atoms host data) | read; ran               |
+| eve's nested store                                                                                                                                                                                          | a nested eve value inside a stored host collection becomes a pointer at the codec's `IEveRoot` branch (ARCHITECTURE.md §4.0 cites `codec.clj:561-600`) — the same "same domain ⇒ share" rule                                                                                                                                                                                                                                                     | read                    |
+| eve's deref door                                                                                                                                                                                            | plain `deref` materializes (`mmap-deref` → `d/eve->clj`); `$` (`atom.cljc:723`) runs `f` over the lazy value under the pinned epoch, "f's result must not keep the value"                                                                                                                                                                                                                                                                        | read                    |
+| eve's atoms on the JVM answer no `swap-vals!` / `reset-vals!`                                                                                                                                               | `ClassCastException: eve.atom.MmapAtom cannot be cast to clojure.lang.IAtom2` (the differential suite's `:atom` seeds 1, 2) — `atom.cljc`'s, EM2's file: reported, not changed here                                                                                                                                                                                                                                                              | ran                     |
 
 So the wall is closed on VS today by a counter (the ledger) and on eve by a refusal that tests the **slab domain**, not
 the **atom**: two atoms of one domain share freely. Neither is the door the direction names.
@@ -75,12 +75,12 @@ replaced by a copy.**
 contention-domains §2: (domain, atom, version, path); designates, never grants; resolves at its deref or fails
 cleanly. Two forms: the **atom reference** (version unpinned) and the **lens** (version-pinned).
 
-| component | proposed encoding | why |
-|---|---|---|
-| domain | `[peer:u32 local:u32]` — the peer (a process, a broker participant) and the page-owner domain within it | the brief left "peer id, domain id or both" as a naming detail; both, so a pointer-value is meaningful across peers and the local half is §1's page owner |
-| atom | `u32`, the atom's slot in its domain (eve.atom's registry slot) | what `eve.atom` already names an atom by |
-| version | `u64` epoch at the pin, or **nil** for an atom reference | the epoch is what the retire queue keys by (`{offsets, epoch}`) |
-| path | a vector of keys (the lens's `get-in` path) — **never slab offsets** | classical pointers never travel (§3); a path re-resolves against the version's root |
+| component | proposed encoding                                                                                       | why                                                                                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| domain    | `[peer:u32 local:u32]` — the peer (a process, a broker participant) and the page-owner domain within it | the brief left "peer id, domain id or both" as a naming detail; both, so a pointer-value is meaningful across peers and the local half is §1's page owner |
+| atom      | `u32`, the atom's slot in its domain (eve.atom's registry slot)                                         | what `eve.atom` already names an atom by                                                                                                                  |
+| version   | `u64` epoch at the pin, or **nil** for an atom reference                                                | the epoch is what the retire queue keys by (`{offsets, epoch}`)                                                                                           |
+| path      | a vector of keys (the lens's `get-in` path) — **never slab offsets**                                    | classical pointers never travel (§3); a path re-resolves against the version's root                                                                       |
 
 **In eve's bytes** (when a pointer-value is stored inside an eve collection or sent to a peer): a value tag of its
 own — in the fork's tag space **0x20**, a placeholder (no tag decided, steer 2026-10-19) — the first free value tag (0x01–0x1C are assigned, 0x1D–0x1F are block type ids, FORMAT-DECISIONS
@@ -104,16 +104,16 @@ the (EM4-REPORT.md), where they are tabled with VS's kernel's.
 
 ## 5. What this proposal asks of whom
 
-| piece | owner | precondition |
-|---|---|---|
-| the page-owner id in page headers; `materialize-into`; `resolve-new-ptr` and the codec's `IEveRoot` branch per atom, the throw a copy | EM2 (eve's store path, every host) | — |
-| VS's store door at the CAS drivers; plain deref and `$`'s exit through the walk | EM4's held half / EM9 | the flip (VS's values are eve's) |
-| `vs.domain` (ref, lens, resolution) and tag 0x20 in FORMAT-DECISIONS | EM4's held half; FORMAT-DECISIONS on every eve host | §1's page owner |
+| piece                                                                                                                                 | owner                                               | precondition                     |
+| ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------- |
+| the page-owner id in page headers; `materialize-into`; `resolve-new-ptr` and the codec's `IEveRoot` branch per atom, the throw a copy | EM2 (eve's store path, every host)                  | —                                |
+| VS's store door at the CAS drivers; plain deref and `$`'s exit through the walk                                                       | EM4's held half / EM9                               | the flip (VS's values are eve's) |
+| `vs.domain` (ref, lens, resolution) and tag 0x20 in FORMAT-DECISIONS                                                                  | EM4's held half; FORMAT-DECISIONS on every eve host | §1's page owner                  |
 
 ## 6. The held half (2026-10-20 ET): re-read on the post-Branch-A analyzer, the pointer contract run, the costs on VS
 
-*Still a proposal: no line of VS's atom implementation changes. Base: `claude/EM4-eve-types-vs` after unit 0 (main
-`281b20e73` merged: the post-Branch-A analyzer and the declare fix; committed builder `4fdc2474`).*
+_Still a proposal: no line of VS's atom implementation changes. Base: `claude/EM4-eve-types-vs` after unit 0 (main
+`281b20e73` merged: the post-Branch-A analyzer and the declare fix; committed builder `4fdc2474`)._
 
 - **The boundary gate** (`boundary_gate_test.vs`, unchanged) on the post-Branch-A builder: **7 passed, 0 failed**
   [ran] — swap!, reset!, compare-and-set!, a watch, a transient over A's value and a def-held atom; A reset and churned

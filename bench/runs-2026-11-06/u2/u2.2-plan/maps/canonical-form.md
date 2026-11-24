@@ -1,6 +1,6 @@
 # CF — the canonical form: rows CF, ARM, ST, HOOK, FWD
 
-*Read-only area map for the U2.2 planning workflow, re-run after the original workflow was stopped
+_Read-only area map for the U2.2 planning workflow, re-run after the original workflow was stopped
 (journal line 6: `read:CF` started, no result). Read at HEAD `bb4813bbd43e` on `claude/vs-1brc-o4c`
 (= `9fb32dd21` + two banking/doc commits; the analyzer/macros/core blobs are unchanged from
 `9fb32dd21`, so line numbers agree with the banked TUP/LV maps where they overlap). Sources read:
@@ -10,7 +10,7 @@
 (5,033), `vs/src/vs/core.vs`. Unlike the CHANGES list's 3605388ae lines, every line below is a
 HEAD line I read — the CF sites happen to match the frozen list exactly (`auto-walk-has?` :3824,
 `f1-on?` :3885, `auto-walk-fold` :3222, `-estimate-seed-size` :2789); HINT's `-leg-slab-body`
-already drifted (:1979 → :1973), so every lane re-greps its own rows.*
+already drifted (:1979 → :1973), so every lane re-greps its own rows._
 
 **What exists today (the baseline every row builds on).** Unit 1's F1 is a two-file mechanism.
 The analyzer (`analyzer.vs:3804-4427`, the WHOLE-PROGRAM HOOK + F1 sections) walks each root-scope
@@ -41,6 +41,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
 ## Rows
 
 ### CF — normalisation to `(rt-reduce CTX SRC XF RF INIT)`
+
 - **files/forms:** `analyzer.vs`: `auto-walk-has?` :3824, `f1-on?` :3885 (the `VS_F1` switch
   read, :3888), `f1-has?` :4182, `f1-step-kind` :4200, `f1-site` :4218-4255, `f1-emit` :4331,
   `f1-walk` :4362, `f1-walk-top` :4404, `auto-walk-eligible?` :4409, `auto-walk-analyze` :4417;
@@ -86,6 +87,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
   probes (see Probes).
 
 ### ARM — the source-arm table
+
 - **files/forms:** `macros.vs`: `auto-walk-fold` :3222 (the arm dispatch :3251-3263 today:
   `line-range?` → `rt-indexed?` → seq walk), `-f1-arm2` :3140, `-f1-arm3` :3149, `-f1-helper`
   :3181ff; `analyzer.vs`: `f1-emit`'s helper rule :4345-4350 (arm 1 only where the seed can be
@@ -119,6 +121,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
   representation).
 
 ### ST — the stage set
+
 - **files/forms:** `macros.vs`: `-f1-body` :3113-3135 (the per-kind `cond` — today `map`,
   `filter`, `remove`, else-`keep`), `-f1-bindings` :3203 (evaluation order), `auto-walk-fold`'s
   views loop :3240 (per-fn temps/beta flags — the state temps join here); `analyzer.vs`:
@@ -155,6 +158,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
 - **validate_in:** probe-pair (pair 1).
 
 ### HOOK — the `->>` hook emits the canonical form; the cost gate and `auto-par>>` die
+
 - **files/forms:** `analyzer.vs`: THE WHOLE-PROGRAM HOOK :3804-3822 (the ruling comment),
   `auto-walk-has?` :3824, `auto-walk-analyze` :4417-4427 (F1 first, then the arrow walk);
   `macros.vs`: `auto-walk-form` :2876, `auto-walk-list` :2888 (the `->>` arm :2894-2900 →
@@ -191,6 +195,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
 - **validate_in:** probe-pair (pair 3, with F6 and FWD — CHANGES §2.5).
 
 ### FWD — the def-elision proof
+
 - **files/forms:** **no existing site.** Grep at HEAD: `F6_FWD`, `F6-FWD`, `def-elision` — 0
   hits in analyzer.vs, macros.vs, core.vs. The nearest machinery is the analyzer's per-unit
   def bookkeeping: `f1-note-def!` / `f1-verdicts` (:3894-3903 — every root-scope defn of a
@@ -226,6 +231,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
 - **validate_in:** probe-pair (pair 3).
 
 ## depends_on
+
 - **LV (line view)** — ARM(a)'s door test for the view and its partition recognition; FWD's
   `lines` case (the var holds LV's view; SPL's O(1) answer). LV-0 (frame vs slab struct) is
   LV's open decision; ARM(a)'s helper-defn shape cannot be finalised until it settles —
@@ -247,8 +253,9 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
   row; FWD's proof is inert until the switch plumbing lands (pair 1 carries the plumbing).
 
 ## blocks
+
 - **F5a (`agg-walk-form`)** — P1/P2 recognition reads canonical forms, and its tier-1 helper
-  call is legal *inside the fused arm only*: it needs ARM's emitted shape and CF's stage
+  call is legal _inside the fused arm only_: it needs ARM's emitted shape and CF's stage
   records as its input contract. Probe pair 2 is CF+ARM landed first, then F5.
 - **F6a / F6c** — S1–S4 recognition and the fold engine consume the canonical form (the
   `(rt-reduce CTX SRC XF RF INIT)` spelling, the CTX tags, the `acc-unset` marker are this
@@ -263,6 +270,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
   (d) is a named gap. `thread-last`'s row is HOOK's direct consequence.
 
 ## files_owned
+
 - `vs/src/vs/analyzer.vs` — the hook + F1 sections (:3804-4427): `auto-walk-has?`,
   `auto-walk-skip-head?`, `f1-on?`, `f1-has?`, `f1-step-kind`, `f1-site`, `f1-emit`,
   `f1-walk`, `f1-walk-top`, `auto-walk-eligible?`, `auto-walk-analyze`; FWD's proof state
@@ -279,6 +287,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
   for the planner to assign), the `-leg-*` helpers (HINT/TUP), `agg-walk-form` (F5a).
 
 ## risks
+
 - **§1a is one file pair carrying four areas.** CF, F5a, F6a and HINT all edit
   `analyzer.vs`/`macros.vs` (F5a's `agg-walk-form` is a new macros.vs form; HINT's
   `-leg-hint-code`/`-leg-slab-body` are macros.vs :1925/:1973; TUP owns analyzer
@@ -311,6 +320,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
   probe lands risks a rewrite of the most expensive arm.
 
 ## unclear (genuine forks, with evidence)
+
 - **D1 — is `rt-reduce` a runtime value or a compile-time-only spelling?** The brief §2.3
   table maps `reduce`/`transduce` to "`rt-reduce` with CTX", and §2.1 names `rt-reduce*`
   "the native loop" — but the frozen list's §1d (core.vs) has **no `rt-reduce` row**, and
@@ -367,6 +377,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
   named in the plan.
 
 ## probes (smallest first; REPL/session on the installed pair 61a516ab unless noted)
+
 1. **Baseline spellings.** In THE SESSION: `(auto-explain (reduce + 0 (map inc (filter odd?
    [1 2 3]))))`, the same for `(transduce (comp (map inc) (filter odd?)) + 0 [1 2 3])`, and
    `(macroexpand-1 '(->> [1 2 3] (map inc) (filter odd?)))` — prints today's emitted shape
@@ -396,6 +407,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
    cheap confirmation that all three are plain descriptors a lowering could carry.
 
 ## first_steps
+
 1. Run probes 1-4 in THE SESSION on the installed pair and bank the answers as
    `canonical_form_test`'s baseline (no code changes; this is the row's "before" record).
 2. Write the D1-D5 settlements into `U2.2-CHANGES.md` as amendments (rule 22) **before**
@@ -409,7 +421,7 @@ anywhere in analyzer/macros/core at HEAD (grep: 0 hits each) — CF creates the 
    take it to probe pair 1 — reading `VS_RUNG=why` on arm (a) before F5 is written
    (CHANGES §2.3: any reason other than F5's missing table joins pair 1's list first).
 
-*Scope note for the coordinator: READERS-STATUS.md names `~/workspace/wt/u22-readers/canonical-form.md`
+_Scope note for the coordinator: READERS-STATUS.md names `~/workspace/wt/u22-readers/canonical-form.md`
 as this map's landing path; the dispatch for this re-run named
 `~/workspace/u22-plan-areas/canonical-form.md`, which is where it is written. One of the
-two paths should be retired so the planner reads exactly one copy.*
+two paths should be retired so the planner reads exactly one copy._

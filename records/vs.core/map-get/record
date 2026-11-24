@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/map-get
 source src/vs/core.vs
-span sha256:1e3985584213560b508ac58b1be3e26a23bd97a235c431f271442dee731c727f 136
-order 132
-module fn fn.wasm sha256:fe761716c363108c2c6d721f01423cf3f406f1829aa29223bcced93e4e61b567 1639 kind=1
+span sha256:defa9f12f36d35c47f2cce6f932341c36422155e66c19f62ce01b370266a6c96 180
+module fn fn.wasm sha256:0720ff354fa87375cb48748329222126886a15cbb458f8e2bea3c646292f2348 1792 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/__vs-amGetArm"
-leaf fn 2 "vs.core/hash-map-get-arm"
+leaf fn 2 "vs.core/prog-h-tuple?"
+leaf fn 3 "vs.core/rt-hm-get3"
+leaf fn 4 "vs.core/hash-map-get-arm"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

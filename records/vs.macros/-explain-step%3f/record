@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/-explain-step?
+source src/vs/macros.vs
+span sha256:b17d9946ffdba2c7e4cb13ab33a3be4de7897751664249d31f4015c251327e70 238
+module fn fn.wasm sha256:b246ae077c82f52297d3e16bedb17933acee1d3268b3d61bf1ab6c5e0e93160e 2533 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-last-segment"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "values-equal"
+leaf fn 5 "map"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "filter"
+leaf fn 8 "remove"
+leaf fn 9 "keep"
+inline vs.macros/-form-head-name
+inline vs.macros/-val-eq
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

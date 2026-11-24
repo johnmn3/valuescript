@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/clj-test-head?
+source src/vs/analyzer.vs
+span sha256:250427f75816da173eee237b2c81b6ad20cef0db410c83157ffe2309d8aa4473 428
+module fn fn.wasm sha256:be63e2da363a551eb88544b661ae1ce9c4509394994785415087b66e87703906 1738 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 1 "clojure.test"
+leaf fn 2 "values-equal"
+leaf fn 3 "cljs.test"
+leaf fn 4 "deftest"
+leaf fn 5 "is"
+leaf fn 6 "testing"
+leaf fn 7 "are"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

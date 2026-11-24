@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/quote-coll-wrap
 source src/vs/ir.vs
 span sha256:ca6c3e5ca983a7a60f84302aaf1d3c9af97e7fb3bb76a8d16c48c1ecd7d20165 182
-order 91
 module fn fn.wasm sha256:73abc877723572533d593f77c0ef7169c3105e8d53989f56e1ab5268140530cf 450 kind=1
 leaf fn 0 "vs.ir/reader-accum-new"
 leaf fn 1 "t"
@@ -10,4 +9,4 @@ leaf fn 2 "vs.ir/reader-accum-push"
 leaf fn 3 "i"
 leaf fn 4 "vs.reader-host/makeMap"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,10 +2,10 @@ vs-record 1
 name eve.type-readers/-type-fields
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:e1f793347b2aa653cb435eaeffc8b675ea273c8669ea66e48949712790ef2791 95
-order 1007890
+order 1007899
 module fn fn.wasm sha256:d0fe0fe495d61dbb2e6e3028d11054234025910389acc236a7257df06a375c38 429 kind=1 arity=65
 leaf fn 0 "eve.type-readers/ITypeFields--vs-t--type-fields"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

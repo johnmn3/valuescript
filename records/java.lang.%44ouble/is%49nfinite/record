@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/isInfinite
 source src/java/lang/Double.vs
 span sha256:82ab30b132aeab8b2a801190b9f96b7f023fec178cbc61f0e8d624113a62bd00 51
-order 1007020
+order 1007029
 module fn fn.wasm sha256:4854a925943b69ebc810da4b2f4748df07f1eeb19326c4c9d22eaf447c8c6bff 555 kind=1 arity=65
 leaf fn 0 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

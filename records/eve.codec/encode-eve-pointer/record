@@ -3,7 +3,7 @@ name eve.codec/encode-eve-pointer
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:0a753d1f8f5e3dda7c1c55c7c6ecebf89bfd7d0e9f1c4a8c19104718e33f1894 489
 module meta meta.wasm sha256:6bd59a0c1e5157f446002b6eb0914954d19807e30d227e62342810cb4a098bc8 830 kind=0
-module fn fn.wasm sha256:e03fe416b6a94c906437de20948b08f828e7fa740f10294805fd20ab232ff012 1540 kind=1 arity=65
+module fn fn.wasm sha256:81da554037d5c9549e54f76d4884f06bddd339351ac44c33b2f2aa02bc241813 2448 kind=1 arity=65
 leaf meta 0 "eve.codec/encode-eve-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,10 +35,12 @@ leaf fn 11 "throw-error"
 leaf fn 12 "byte-array"
 leaf fn 13 "vs.core/num-long"
 leaf fn 14 "vs.core/num-ubyte"
-leaf fn 15 "aset"
-leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-store!"
+leaf fn 16 "vs.core/rt-acc-set"
+leaf fn 17 "aset"
+leaf fn 18 "vs.core/rt-lng-bits"
 inline eve.codec/encode-sab-pointer
 inline eve.deftype-proto.data/-direct-serialize
 inline eve.deftype-proto.data/-sab-tag
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

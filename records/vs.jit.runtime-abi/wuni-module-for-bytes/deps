@@ -2,6 +2,7 @@
 <
 >
 not
+vs.core/rt-drop-own
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
 vs.jit-wasm/body-has-anode-ctor
@@ -33,7 +34,7 @@ vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-cx-keep-ps
 vs.jit-wasm/w5-emit-guarded
 vs.jit-wasm/w5-emit-sc-close-all
-vs.jit-wasm/w5-emit-sc-open
+vs.jit-wasm/w5-emit-sc-open-for
 vs.jit-wasm/w5-emit-tail
 vs.jit-wasm/w5-eq-arm-env
 vs.jit-wasm/w5-fn-cx-positions

@@ -3,7 +3,7 @@
 Per plan §5: a fixed set of allocation-pattern workloads run
 against glibc malloc, jemalloc, mimalloc, and the VS slab (via a
 VS program performing the same alloc/free pattern). Labelled
-honestly, as the plan requires: this compares *workload-level*
+honestly, as the plan requires: this compares _workload-level_
 memory behaviour, not allocator APIs — the slab is not a malloc.
 Lane C's deliverable is the pattern and its correctness; the
 memory numbers are the pilot's, on the server.
@@ -27,19 +27,19 @@ memory numbers are the pilot's, on the server.
 
 ## Columns and verification
 
-| Column | Vehicle | State |
-|---|---|---|
-| glibc | `c/alloc_pattern.c`, plain malloc/free | full card: checksum `964c9ebc15ccb473` (reference) |
-| jemalloc 5.3.0 | same binary, `LD_PRELOAD=libjemalloc.so.2` | full card MATCH |
-| mimalloc 2.1.2 | same binary, `LD_PRELOAD=libmimalloc.so.2` | full card MATCH |
-| VS slab | `vs/alloc_pattern.vs`, one byte-array per allocation | verified at 2 rounds × 3000 on **both hosts** (checksum `8fc7c3d96c18ddb2` = C at the same parameters); the full card is the pilot's server run |
+| Column         | Vehicle                                              | State                                                                                                                                           |
+| -------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| glibc          | `c/alloc_pattern.c`, plain malloc/free               | full card: checksum `964c9ebc15ccb473` (reference)                                                                                              |
+| jemalloc 5.3.0 | same binary, `LD_PRELOAD=libjemalloc.so.2`           | full card MATCH                                                                                                                                 |
+| mimalloc 2.1.2 | same binary, `LD_PRELOAD=libmimalloc.so.2`           | full card MATCH                                                                                                                                 |
+| VS slab        | `vs/alloc_pattern.vs`, one byte-array per allocation | verified at 2 rounds × 3000 on **both hosts** (checksum `8fc7c3d96c18ddb2` = C at the same parameters); the full card is the pilot's server run |
 
 jemalloc/mimalloc were installed on this box for these runs
 (`apt-get install libjemalloc2 libmimalloc2.0`); on the server
 the pilot links/preloads the same way. Checksum equality across
 allocators is expected — the pattern's contents do not depend
 on the allocator — and is the row's correctness gate; what the
-allocators do with the pattern's *memory* is the measurement.
+allocators do with the pattern's _memory_ is the measurement.
 
 ## Porting note (recorded for the register)
 

@@ -33,30 +33,30 @@ divergence, so every port follows one parameter card exactly.
 
 ## Ports and variant labels
 
-| column | file | variant | representation |
-|---|---|---|---|
-| C | `c/sawtooth-churn.c` | rules-faithful | malloc'd word arrays, pointer array |
-| Rust | `rust/sawtooth-churn.rs` | rules-faithful | `Vec<u32>` in a `Vec` |
-| Go | `go/sawtooth-churn.go` | rules-faithful | `[]uint32` in a slice, default GC |
-| Java | `java/SawtoothChurn.java` | rules-faithful | `int[]` in an `ArrayList`, **default GC untuned** |
-| Node | `node/sawtooth-churn.js` | rules-faithful | plain Arrays |
-| Clojure/JVM | `clojure/sawtooth_churn.clj` | idiomatic | persistent vectors of vectors, dropped by rebinding (per Amendment 3) |
-| VS (both hosts) | `vs/sawtooth-churn.vs` | idiomatic | persistent vectors of vectors |
+| column          | file                         | variant        | representation                                                        |
+| --------------- | ---------------------------- | -------------- | --------------------------------------------------------------------- |
+| C               | `c/sawtooth-churn.c`         | rules-faithful | malloc'd word arrays, pointer array                                   |
+| Rust            | `rust/sawtooth-churn.rs`     | rules-faithful | `Vec<u32>` in a `Vec`                                                 |
+| Go              | `go/sawtooth-churn.go`       | rules-faithful | `[]uint32` in a slice, default GC                                     |
+| Java            | `java/SawtoothChurn.java`    | rules-faithful | `int[]` in an `ArrayList`, **default GC untuned**                     |
+| Node            | `node/sawtooth-churn.js`     | rules-faithful | plain Arrays                                                          |
+| Clojure/JVM     | `clojure/sawtooth_churn.clj` | idiomatic      | persistent vectors of vectors, dropped by rebinding (per Amendment 3) |
+| VS (both hosts) | `vs/sawtooth-churn.vs`       | idiomatic      | persistent vectors of vectors                                         |
 
 ## Verification (sha256 of stdout; hatch box, correctness runs only)
 
-| parameters | result |
-|---|---|
-| 6 rounds × 20,000 | C, Rust, Go, Java, Node, Clojure identical: `69b058e8b07f3d70f668745e4d3d14a480acc0400cbdb50fa720be1fbbfecab3` |
+| parameters              | result                                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 6 rounds × 20,000       | C, Rust, Go, Java, Node, Clojure identical: `69b058e8b07f3d70f668745e4d3d14a480acc0400cbdb50fa720be1fbbfecab3`         |
 | 24 × 200,000 (the card) | C, Rust, Go, Java, Node identical: `b64a14b9a8f37f964976c65ea35675048495f53c4f3658ff2d39bd1d360825aa`; Clojure pending |
-| VS, 6 × 2,000 | both hosts identical to C at same size: `ae7e455d519f7ae67539ce0724f8fe6ae61d479ffd68987ae6f4ac0af2c790a2` |
+| VS, 6 × 2,000           | both hosts identical to C at same size: `ae7e455d519f7ae67539ce0724f8fe6ae61d479ffd68987ae6f4ac0af2c790a2`             |
 
 **VS at the card (disposition, also in the lane STATUS):** the port
 is verified correct — full-output equality at 6×2,000 on both hosts,
 and at 6×20,000 its round 0 line matches the reference before the
-program dies in round 1 with the runtime's own error: *"out of
+program dies in round 1 with the runtime's own error: _"out of
 memory: no memory left in the slab, building a vector. A compiled
-program frees only what an atom's write replaces."* On current main,
+program frees only what an atom's write replaces."_ On current main,
 dropped burst objects and dropped retained slices are never reclaimed
 inside a compiled program, so the slab fills at a few percent of the
 card. This is precisely Amendment 3's survival question; the pilot

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.core/prog-h-tup-key
+source src/vs/core.vs
+span sha256:edc052a672332c4c21ee00c7aa9be12053fa494a6b4ff20ca069b2491756d701 456
+module fn fn.wasm sha256:8329ca5a84fd7b66ed12f33f7f440f1a0fb8d09a7c070909d8d0603755c4d1be 1697 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 " vs-tuple-shape-1/1"
+leaf fn 2 " vs-tuple-shape-2/1"
+leaf fn 3 " vs-tuple-shape-3/1"
+leaf fn 4 " vs-tuple-shape-4/1"
+leaf fn 5 " vs-tuple-shape-5/1"
+leaf fn 6 " vs-tuple-shape-6/1"
+leaf fn 7 " vs-tuple-shape-1/5"
+leaf fn 8 " vs-tuple-shape-2/5"
+leaf fn 9 " vs-tuple-shape-3/5"
+leaf fn 10 " vs-tuple-shape-4/5"
+leaf fn 11 " vs-tuple-shape-5/5"
+leaf fn 12 " vs-tuple-shape-6/5"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

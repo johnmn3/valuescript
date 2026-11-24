@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/def-var-meta-form
 source src/vs/analyzer.vs
 span sha256:8c4281910c0eb43d9a9dc88b6583c8212001bdbd4b115035732726253ab12a57 1333
-order 93
-module fn fn.wasm sha256:ee347dd45e8ec815b8458e5d96e0d13207a1db9b46d6011f908bd5fcef17bd00 2002 kind=1
+module fn fn.wasm sha256:bafcf452155b39b58e6edf6734ebd895aec869a23c69ecc308c436338bb5aca1 2202 kind=1
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "merge"
@@ -13,17 +12,21 @@ leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "ns"
 leaf fn 7 "rt-ns-of"
 leaf fn 8 "vs.core"
-leaf fn 9 "vs.analyzer-scope/nsc-name"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "name"
-leaf fn 13 "quote"
-leaf fn 14 "vs.analyzer/reader-symbol"
-leaf fn 15 "vs.analyzer/accumulator-4"
-leaf fn 16 "vs.analyzer/reader-map"
-leaf fn 17 "vs.analyzer/meta-tag-quoted"
-leaf fn 18 "doc"
-leaf fn 19 "declared"
+leaf fn 9 "vs.analyzer-scope/ns-context-abs"
+leaf fn 10 "nsc: not an NsContext (no NSCTX)"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "name"
+leaf fn 16 "quote"
+leaf fn 17 "vs.analyzer/reader-symbol"
+leaf fn 18 "vs.analyzer/accumulator-4"
+leaf fn 19 "vs.analyzer/reader-map"
+leaf fn 20 "vs.analyzer/meta-tag-quoted"
+leaf fn 21 "doc"
+leaf fn 22 "declared"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/kw-map-form
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

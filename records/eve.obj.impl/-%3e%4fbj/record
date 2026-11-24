@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/->Obj
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
-order 1010400
-module fn fn.wasm sha256:23016a795ae0a863c7f8c9e07ebad58440dc663acee9133954dfe44a00bf671e 645 kind=1 arity=69
+order 1010410
+module fn fn.wasm sha256:df0c7e810c767d8fe7c3b8b3059033c386fdfd48f17af65065f226ff6c2832cd 550 kind=1 arity=69
 module clo-54eb0a6d01b1a87d clo-54eb0a6d01b1a87d.wasm sha256:a09ff58036bbb2110ad80e0e164fb330c55e73810c42917553cf89b5773e7def 1001 kind=1 cid=clo-54eb0a6d01b1a87d capc=0 argc=1 arity=65
 module clo-791e5a617a7de279 clo-791e5a617a7de279.wasm sha256:f123452027c0f4d95a42cb04072a8e050c90427146187fc12ad39e59a7fb322c 379 kind=1 cid=clo-791e5a617a7de279 capc=2 argc=1 arity=67
 module clo-a78fd635c5918e72 clo-a78fd635c5918e72.wasm sha256:b5bf14550d022e8600863e38f95a279b60fc22109166e0d0e3d195c011fb12a3 352 kind=1 cid=clo-a78fd635c5918e72 capc=0 argc=1 arity=65
@@ -18,7 +18,7 @@ module clo-b841b0c50f96838d clo-b841b0c50f96838d.wasm sha256:2ae47b82b7378b829b1
 module clo-ef6831539105b9cf clo-ef6831539105b9cf.wasm sha256:f6b062aff404eb58241c8d12e4acae31c79e964e4f6f43e2477ba91f22c77ecd 545 kind=1 cid=clo-ef6831539105b9cf capc=0 argc=1 arity=65
 module clo-770404b213624465 clo-770404b213624465.wasm sha256:ca67dae75991865bfbe2c448863caa795f4ca82f292e03d8589b0c9b79d74f99 385 kind=1 cid=clo-770404b213624465 capc=2 argc=1 arity=67
 module clo-b4d90c5774297c21 clo-b4d90c5774297c21.wasm sha256:4ac7448cc96e7f3557a2789d900d0f57618e458c6f69b19887d6d1e8f2941d1d 376 kind=1 cid=clo-b4d90c5774297c21 capc=2 argc=1 arity=67
-module clo-6015b4a939228de0 clo-6015b4a939228de0.wasm sha256:c1a483ec67b1408cc36a79f54db0e3321de9982cd0f96c90a29ea0f6516dd48c 1281 kind=1 cid=clo-6015b4a939228de0 capc=0 argc=2 arity=66
+module clo-6015b4a939228de0 clo-6015b4a939228de0.wasm sha256:6e72a4d88bd663b049513958061ffb074ed1017fb5b36b6d18f46f477abddbb0 1188 kind=1 cid=clo-6015b4a939228de0 capc=0 argc=2 arity=66
 module clo-dd5870af6113d39d clo-dd5870af6113d39d.wasm sha256:21d9205cfa6f131c2c65ddc34a1ec1204ef7da05f893844302fcfa828e44a34d 379 kind=1 cid=clo-dd5870af6113d39d capc=2 argc=1 arity=67
 module clo-e5d308e6efa14742 clo-e5d308e6efa14742.wasm sha256:26b6c20cdfa9fecd2b291d9788e4bf9d05f2b2b659cf112c85bb1bf236850c1b 350 kind=1 cid=clo-e5d308e6efa14742 capc=0 argc=2 arity=66
 module clo-e5dea8ad6bab65c5 clo-e5dea8ad6bab65c5.wasm sha256:b5521be0d8ae81ff6515fa29162db95c1bf680fb92f6a84727362cc0a8e8c44a 375 kind=1 cid=clo-e5dea8ad6bab65c5 capc=2 argc=1 arity=67
@@ -41,7 +41,7 @@ module clo-804a10d81b50ede5 clo-804a10d81b50ede5.wasm sha256:0c87aee57c8681390ed
 module clo-a54dd0d2270e1bc9 clo-a54dd0d2270e1bc9.wasm sha256:499d639b7015f074ba19d15b51f546d78dc640930ce500bc477b7db594f10c60 503 kind=1 cid=clo-a54dd0d2270e1bc9 capc=0 argc=1 arity=65
 module clo-085d440289be51be clo-085d440289be51be.wasm sha256:b90139b1128db70a8454429b43b0620c0b60c32f677dbb970862951688c6dfbd 559 kind=1 cid=clo-085d440289be51be capc=0 argc=1 arity=65
 module clo-864b7e333b28ec51 clo-864b7e333b28ec51.wasm sha256:af66884f80a1cfa4ad5ae8297effd08e3cc99353eca8ebf29220b5a6a2e3ec54 377 kind=1 cid=clo-864b7e333b28ec51 capc=0 argc=1 arity=65
-module clo-d8e44aa6d81dc4df clo-d8e44aa6d81dc4df.wasm sha256:b070145f5f5229b3a0ce4fa16b41ff0f872a9cd02a8bd2168877471e70fded53 770 kind=1 cid=clo-d8e44aa6d81dc4df capc=0 argc=2 arity=66
+module clo-d8e44aa6d81dc4df clo-d8e44aa6d81dc4df.wasm sha256:970addfee8463268d9f7fc79d42c1bc1c9b65cca82b1bc3f9d9bc93923afdfd3 677 kind=1 cid=clo-d8e44aa6d81dc4df capc=0 argc=2 arity=66
 module clo-afd2121ec4dc8366 clo-afd2121ec4dc8366.wasm sha256:26b6c20cdfa9fecd2b291d9788e4bf9d05f2b2b659cf112c85bb1bf236850c1b 350 kind=1 cid=clo-afd2121ec4dc8366 capc=0 argc=2 arity=66
 module clo-8ae7383e0d69925f clo-8ae7383e0d69925f.wasm sha256:d174bf4c96d940df1acce5a72962fadf21a27a367fca92a698590c9f71009646 372 kind=1 cid=clo-8ae7383e0d69925f capc=0 argc=1 arity=65
 module clo-aa7af46946d62efa clo-aa7af46946d62efa.wasm sha256:005de0e18e07d748dae3c16c70f0dca5e3189cf148b0652a4ddac84096d2d7f2 434 kind=1 cid=clo-aa7af46946d62efa capc=0 argc=3 arity=67
@@ -54,8 +54,7 @@ leaf fn 0 "eve.obj.impl/Obj--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--96311099"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf clo-54eb0a6d01b1a87d 0 "\x02:vs-lay--96311099"
 leaf clo-54eb0a6d01b1a87d 1 "vs.core/rt-slot-ref"
 leaf clo-54eb0a6d01b1a87d 2 "\x02:schema"
@@ -138,8 +137,7 @@ leaf clo-6015b4a939228de0 6 "\x02:data-off"
 leaf clo-6015b4a939228de0 7 "eve.obj.impl/Obj--vs-shape"
 leaf clo-6015b4a939228de0 8 "lookup-value"
 leaf clo-6015b4a939228de0 9 "vs.core/rt-struct-alloc-t"
-leaf clo-6015b4a939228de0 10 "vs.core/rt-dbl-bits"
-leaf clo-6015b4a939228de0 11 "vs.core/rt-struct-set-mut"
+leaf clo-6015b4a939228de0 10 "vs.core/rt-struct-set-mut"
 leaf clo-dd5870af6113d39d 0 "-with-meta"
 leaf clo-dd5870af6113d39d 1 "get"
 leaf clo-dd5870af6113d39d 2 "assoc"
@@ -239,8 +237,7 @@ leaf clo-d8e44aa6d81dc4df 5 "eve.obj.impl/Obj--vs-shape"
 leaf clo-d8e44aa6d81dc4df 6 "lookup-value"
 leaf clo-d8e44aa6d81dc4df 7 "\x02:vs-lay--96311099"
 leaf clo-d8e44aa6d81dc4df 8 "vs.core/rt-struct-alloc-t"
-leaf clo-d8e44aa6d81dc4df 9 "vs.core/rt-dbl-bits"
-leaf clo-d8e44aa6d81dc4df 10 "vs.core/rt-struct-set-mut"
+leaf clo-d8e44aa6d81dc4df 9 "vs.core/rt-struct-set-mut"
 leaf clo-afd2121ec4dc8366 0 "eve.obj.impl/obj="
 leaf clo-8ae7383e0d69925f 0 "\x02:sio"
 leaf clo-8ae7383e0d69925f 1 "vs.core/prog-h-raw-get"
@@ -274,4 +271,4 @@ leaf clo-e3726cad07fd870c 0 "eve.core/IHash--vs-t--hash"
 leaf clo-e3726cad07fd870c 1 "lookup-value"
 leaf clo-e3726cad07fd870c 2 "vs.core/rt-ptab-call1"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

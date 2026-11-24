@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/IChunkedSeq--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:943d31e525b42509b305b880b1ccc71e0a93dc2acbc4512ca4fcc75994eae59b 72
-order 1008154
+order 1008163
 module fn fn.wasm sha256:9c4261faec01ff67676080ba12a4e6480a9303bb28c78635355930397aa67012 2751 kind=1 arity=65
 module clo-79d2b2e6c03b340d clo-79d2b2e6c03b340d.wasm sha256:2382f11e47736efa9bee564a101fb7d1bba291e946166a859517b96d2a3cf769 5431 kind=1 cid=clo-79d2b2e6c03b340d capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-79d2b2e6c03b340d 66 "vs.core/prog-h-throwable"
 leaf clo-79d2b2e6c03b340d 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

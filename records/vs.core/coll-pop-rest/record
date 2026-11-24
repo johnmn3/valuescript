@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/coll-pop-rest
 source src/vs/core.vs
 span sha256:1ca083f381ce3cd4c688de096f145b01c2aeb6c7d64163625de530ff1f404930 998
-order 84
-module fn fn.wasm sha256:03420440b66af57d5f17e5f68a790d947f2ce7fced49b413c1c8f0f2adff0f46 2458 kind=1
+module fn fn.wasm sha256:120075cac719befb68a1ec985179f107313f50db9fcee4f26c50dcce999e6460 2641 kind=1
 leaf fn 0 "js/Array.isArray"
 leaf fn 1 "_type"
 leaf fn 2 "aget"
@@ -38,4 +37,4 @@ inline vs.core/-hostless-wall
 inline vs.core/tag-list
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

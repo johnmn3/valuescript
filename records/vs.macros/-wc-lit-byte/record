@@ -1,0 +1,15 @@
+vs-record 1
+name vs.macros/-wc-lit-byte
+source src/vs/macros.vs
+span sha256:5153e1d909d2366be788d561a724e9330e6fda93b6404bd5da9b70ec223b535e 260
+module fn fn.wasm sha256:9cf4510521f9584f9f271b71697387d40958a9ac720d10e4b7bb2aad061a0dda 850 kind=1
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "ch"
+leaf fn 2 "vs.macros/-kw-is?"
+leaf fn 3 "s"
+leaf fn 4 "vs.core/rt-strlen"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/rt-str-byte-at"
+inline vs.macros/-wc-kw
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -22,7 +22,7 @@ this program is written in VS) with the identical operation order.
 
 ## Verification
 
-| parameters | result |
-|---|---|
-| n=100 | **all 8 cells print `1.274219991`** (identical output bytes) |
+| parameters           | result                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| n=100                | **all 8 cells print `1.274219991`** (identical output bytes)                                                                                                  |
 | n=5500 (C reference) | `1.274224153` — **matches the Benchmarks Game's published value for this task**, validating the reference against an external number, not just against itself |

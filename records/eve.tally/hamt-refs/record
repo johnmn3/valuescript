@@ -3,7 +3,7 @@ name eve.tally/hamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:902a42944e95e963031f5a9364caba57f7bfb34535ff3ca065b72ee791fef5f3 488
 module meta meta.wasm sha256:9424c32c1a1fb9de05657304be859d257c37fb2c4705a4eef09c6d9890d95139 862 kind=0
-module fn fn.wasm sha256:16e91306f84d0b3f700fd04ed8bf88f0a59d3376e5d29be3cef8293da4343a9a 24452 kind=1 arity=66
+module fn fn.wasm sha256:fe05c05e3d644338ddb2d5a5e70b3e3dd2ac9dd9f9fe03985a6066139d841b85 34164 kind=1 arity=66
 leaf meta 0 "eve.tally/hamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,28 +29,26 @@ leaf fn 3 "vs.core/num-add"
 leaf fn 4 "mmap/u8"
 leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 6 "=="
-leaf fn 7 "vs.core/num-band"
-leaf fn 8 "vs.core/num-zero?"
-leaf fn 9 "mmap/load-i32"
-leaf fn 10 "mmap/i32"
-leaf fn 11 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 12 "vs.core/num-long"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "vs.core/num-ulong"
-leaf fn 15 "vs.core/num-ge"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 18 "lookup-value"
-leaf fn 19 "vs.core/num-ushr"
-leaf fn 20 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 21 "vs.core/num-lt"
-leaf fn 22 "\x02:hamt"
-leaf fn 23 "conj"
-leaf fn 24 "eve.tally/value-ref"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "mmap/i32"
+leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-ulong"
+leaf fn 14 "vs.core/num-ge"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 17 "lookup-value"
+leaf fn 18 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "\x02:hamt"
+leaf fn 21 "conj"
+leaf fn 22 "eve.tally/value-ref"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/children
 inline eve.tally/kv-refs
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

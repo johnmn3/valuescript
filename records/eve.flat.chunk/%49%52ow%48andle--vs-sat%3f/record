@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/IRowHandle--vs-sat?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:bd8dd38783b2850612b7b6df93a45c50dadb53e4b60ffa08a8757c5b8876f679 41
-order 1009246
+order 1009255
 module fn fn.wasm sha256:4c03a15694ac825c28f4e4c9a704e7186811830fa46143bfefe7f4685f35a469 2756 kind=1 arity=65
 module clo-3a5493fdcb29c432 clo-3a5493fdcb29c432.wasm sha256:2710ba15ea9c14beda5da38cb0cc7c06880ec267bfc715e21c948a6e000c50a8 5442 kind=1 cid=clo-3a5493fdcb29c432 capc=0 argc=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-3a5493fdcb29c432 66 "vs.core/prog-h-throwable"
 leaf clo-3a5493fdcb29c432 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

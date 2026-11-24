@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/coll-print-str-symbol
 source src/vs/core.vs
 span sha256:c1b746b21009fa67c1e17d0cd52e0ca9297428d8b8ed578ca29b321f5d8ac3ac 331
-order 86
 module fn fn.wasm sha256:8580e48c8c9d6343fc7fbac7a2df118cc07738e3d614649bb07c152b426eeeae 1034 kind=1
 leaf fn 0 "length"
 leaf fn 1 "charCodeAt"
@@ -13,4 +12,4 @@ leaf fn 5 "vs.core/__vs-strConcat"
 leaf fn 6 "vs.core/vs-json-escape-str"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

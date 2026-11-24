@@ -1,0 +1,17 @@
++
+<
+=
+>
+form-count
+form-list?
+form-nth
+form-vector?
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+vs.analyzer/auto-walk-skip-head?
+vs.analyzer/f6-c9-stage-head?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

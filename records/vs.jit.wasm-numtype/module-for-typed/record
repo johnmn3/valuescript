@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit.wasm-numtype/module-for-typed
 source src/vs/jit/wasm_numtype.vs
 span sha256:70306c3622b20a950bb67c2376a1e6e7c18b8cbb3889ba45efbdef62c2ea812f 562
-order 48
 module fn fn.wasm sha256:66fdf77478c2f46a79ab133884af30018e36eae1f261702a789160f11e9f9cd2 2450 kind=1
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
@@ -40,4 +39,4 @@ inline vs.jit.wasm-numtype/machine-type
 inline vs.jit.wasm-numtype/mt->result-byte
 inline vs.jit.wasm-numtype/numeric-type?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

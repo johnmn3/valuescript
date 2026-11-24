@@ -1,22 +1,28 @@
 == fn
 vs-pos 1 relative
-327 2 4 3 6 103
-332 2 5 17 5 130
-337 2 5 41 5 126
-342 2 5 103 5 123
-378 2 5 88 5 124
-394 2 5 103 5 123
-430 2 5 88 5 124
-434 2 5 78 5 125 vs.wasm.backend/int-form
-436 2 -3 17 -1 117
-832 2 5 41 5 126
-839 2 5 17 5 130
-850 2 6 17 6 102
-855 2 6 79 6 99
-891 2 6 64 6 100
-907 2 6 79 6 99
-943 2 6 64 6 100
-947 2 6 54 6 101 vs.wasm.backend/int-form
-1345 2 6 17 6 102
-1352 2 4 3 6 103
-1359 0 0 0 0 0
+b0+11 2 4 3 6 103
+b0+13 2 5 17 5 130
+b0+15 2 5 41 5 126
+b0+17 2 5 103 5 123 vs.jit-wasm/call-arg
+b0+62 2 5 88 5 124 vs.jit-wasm/ir-lit-int
+b0+72 2 5 78 5 125 vs.wasm.backend/int-form
+b0+74 2 -19 89 -19 135 vs.jit-wasm/ir-lit-int
+b0+76 2 -2 92 -2 139 vs.wasm.backend/int-form
+b0+83 2 -19 89 -19 135 vs.jit-wasm/ir-lit-int
+b0+89 2 5 78 5 125 vs.wasm.backend/int-form
+b0+91 2 -2 55 -2 140
+b0+173 2 5 78 5 125 vs.wasm.backend/int-form
+b0+175 2 -3 17 -1 117
+b0+237 2 -12 37 -9 84 vs.wasm.backend/int-form
+b0+323 2 -4 3 -1 118
+b0+394 2 -12 37 -9 84 vs.wasm.backend/int-form
+b0+408 2 5 78 5 125 vs.wasm.backend/int-form
+b0+581 2 5 41 5 126
+b0+585 2 5 17 5 130
+b0+593 2 6 17 6 102
+b0+595 2 6 79 6 99 vs.jit-wasm/call-arg
+b0+640 2 6 64 6 100 vs.jit-wasm/ir-lit-int
+b0+650 2 6 54 6 101 vs.wasm.backend/int-form
+b0+1159 2 6 17 6 102
+b0+1163 2 4 3 6 103
+b0+1167 0 0 0 0 0

@@ -5,7 +5,7 @@ span sha256:5721403ea888fd048e9cd19cce8dea70c8f8bd26888c1061cb954a8a7cb919a7 610
 module meta meta.wasm sha256:0edd5479598cdf632cd909bf52aa1ad8ffbddece019ef5ceafd2b52247e25be3 1119 kind=0
 module value value.wasm sha256:901ba76d3ab97b89d9b01951743fce49570dfb75db9abbe2cee9d48461461ba2 399 kind=2
 module meta.1 meta.1.wasm sha256:09ad7ae1647b5b0e0ed694aa960ff211e51496d83a07c031df40c82145c0d4f1 624 kind=0
-module fn fn.wasm sha256:5027982fc0c8b2ded1f80ff4189bc6d5bcc3a7e62df621077f86df323066be6b 5007 kind=1 arity=67
+module fn fn.wasm sha256:75c1237724847d3d6ec1aab83deea1bd76367cdaecb67bc0b0072f025c47d298 4876 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/row-handle"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,12 +69,11 @@ leaf fn 23 "eve.flat.chunk/batch-field-cols"
 leaf fn 24 "eve.flat.chunk/RowSource--vs-shape"
 leaf fn 25 "\x02:vs-lay--1724047067"
 leaf fn 26 "vs.core/rt-struct-alloc-t"
-leaf fn 27 "vs.core/rt-dbl-bits"
-leaf fn 28 "vs.core/rt-struct-set-mut"
-leaf fn 29 "eve.flat.chunk/->FlatRow"
-leaf fn 30 "vs.core/num-long"
+leaf fn 27 "vs.core/rt-struct-set-mut"
+leaf fn 28 "eve.flat.chunk/->FlatRow"
+leaf fn 29 "vs.core/num-long"
 inline eve.flat.chunk/->RowSource
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/sister-factory
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

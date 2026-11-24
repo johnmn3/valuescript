@@ -2,10 +2,9 @@ vs-record 1
 name vs.ir/-ir-hb-i32le
 source src/vs/ir.vs
 span sha256:4581dbdbb64ef8d9c5aa9325a4a44ef5559ddf041b051d041b057e46b39260ca 293
-order 94
 module fn fn.wasm sha256:bef44317a138eb75d0151d4e555f2c7f1d239a0428e791cde43f96459ba92ccd 909 kind=1
 leaf fn 0 "char"
 leaf fn 1 "str"
 inline vs.ir/ir-hashbuf-u8
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

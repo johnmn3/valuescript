@@ -11,6 +11,8 @@ vs.analyzer/apply-macro
 vs.analyzer/carried-macro-qname
 vs.analyzer/check-reserved-defmacro
 vs.analyzer/clj-core-head?
+vs.analyzer/clj-test-head?
+vs.analyzer/cljs-bare-head
 vs.analyzer/cljs-core-head?
 vs.analyzer/cljs-lowering?
 vs.analyzer/cljs-special-form
@@ -20,6 +22,7 @@ vs.analyzer/dialect-directive?
 vs.analyzer/dots-form
 vs.analyzer/head-never-shadowed?
 vs.analyzer/iife-let-form
+vs.analyzer/line-src-form
 vs.analyzer/local-head?
 vs.analyzer/make-literal-node
 vs.analyzer/mx-definline

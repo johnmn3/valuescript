@@ -44,15 +44,15 @@ byte-exactly by the C port (the row's reference):
 
 ## Ports and variants
 
-| Column | File | Variant |
-|---|---|---|
-| C | `c/brainfuck.c` | rules-faithful (reference) |
-| Rust | `rust/brainfuck.rs` | rules-faithful |
-| Go | `go/brainfuck.go` | rules-faithful |
-| Java | `java/KostyaBrainfuck.java` | rules-faithful |
-| Node | `node/brainfuck.js` | rules-faithful (mirrors the original JS construction) |
-| Clojure | `clojure/kostya_brainfuck.clj` | idiomatic (atoms holding an int-array tape + position) |
-| VS | `vs/brainfuck.vs` | idiomatic (op vectors; tape = atom holding an int-array, copy-loop growth) |
+| Column  | File                           | Variant                                                                    |
+| ------- | ------------------------------ | -------------------------------------------------------------------------- |
+| C       | `c/brainfuck.c`                | rules-faithful (reference)                                                 |
+| Rust    | `rust/brainfuck.rs`            | rules-faithful                                                             |
+| Go      | `go/brainfuck.go`              | rules-faithful                                                             |
+| Java    | `java/KostyaBrainfuck.java`    | rules-faithful                                                             |
+| Node    | `node/brainfuck.js`            | rules-faithful (mirrors the original JS construction)                      |
+| Clojure | `clojure/kostya_brainfuck.clj` | idiomatic (atoms holding an int-array tape + position)                     |
+| VS      | `vs/brainfuck.vs`              | idiomatic (op vectors; tape = atom holding an int-array, copy-loop growth) |
 
 Input vehicle note (VS): the program path comes from argv (see
 the suite README); the Node host wants an absolute path, wasmtime

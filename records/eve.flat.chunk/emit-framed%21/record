@@ -5,7 +5,7 @@ span sha256:e35d6ce876e7e04e084200794626a1dfb32811547582e2ce44d800a1cde40572 196
 module meta meta.wasm sha256:8bff494ae38c3bd816780e2ca97b947b2330def537a0ea5991d721c3933d25b5 729 kind=0
 module value value.wasm sha256:b7eba9dc155f6659102343fed00b676d999bf0232d3c405d166ab092a9388685 401 kind=2
 module meta.1 meta.1.wasm sha256:ff160af8d401cf4ffbfbbdf32f3f6a8849be7c72887d8ec5765aa44e576847b9 628 kind=0
-module fn fn.wasm sha256:c0f40a62c99ca26111a373fa23607222ace5c026b3bb43f516b800f46c538dff 856 kind=1 arity=66
+module fn fn.wasm sha256:a83ecfb5dbb0df44656a0959a3b3ee00b35de4bdf5abd030a707e28939a800e2 1676 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-framed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,14 +45,14 @@ leaf fn 5 "eve.flat-io/ba-copy-of"
 leaf fn 6 "eve.flat-io/chunk-bytes"
 leaf fn 7 "alength"
 leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "vs.core/num-band"
+leaf fn 9 "vs.core/num-bnot"
 leaf fn 10 "wU8"
-leaf fn 11 "vs.core/num-shr"
+leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "wBytes"
 inline eve.flat-io/buf-bytes
 inline eve.flat.chunk/buf-bytes-out
 inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/emit-flat-value!
 inline eve.flat.chunk/emit-i32le
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/lazy-cell?
 source src/vs/core.vs
 span sha256:7041e86ad5163085bd78cf1635c58bce914ed2dcd2cebe2c16e924351bf53e0e 49
-order 64
 module fn fn.wasm sha256:5ca433a7a5951a44d8c202184c1641dda45bfe9c5b78bab8d2e2e0d3810bcee4 573 kind=1
 leaf fn 0 "values-equal"
 inline vs.core/lazy-tag
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

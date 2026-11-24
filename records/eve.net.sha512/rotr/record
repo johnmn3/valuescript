@@ -3,7 +3,7 @@ name eve.net.sha512/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:b9ab4492aa84fcd43b71ab10562d68c2e84182c1840cf6b9c2e9e5f70dc56f18 57
 module meta meta.wasm sha256:c9aba619cdf3b4d90d163b70028a51b6050860ed06709f0bdf327e076c917893 711 kind=0
-module fn fn.wasm sha256:8419d79d7d6ec02c461e4051ed1b4cabc938eb5ffa02b51894e451b63f7f8cb6 3591 kind=1 arity=66
+module fn fn.wasm sha256:a47358ea55bedb71c7f14da2a29e58c617cd10ebc1a8f9a546ab04234dbede3f 5120 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/rotr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,11 +31,11 @@ leaf fn 7 "vs.core/num-mod"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "eve.net.u64/TWO32"
-leaf fn 11 "vs.core/num-bor"
+leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "vs.core/num-zero?"
 leaf fn 13 "vs.core/num-lt"
 inline eve.net.u64/or*
 inline eve.net.u64/shl
 inline eve.net.u64/shr
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

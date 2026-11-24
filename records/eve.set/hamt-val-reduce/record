@@ -3,7 +3,7 @@ name eve.set/hamt-val-reduce
 source vendor/eve/src/eve/set.cljc
 span sha256:d87654562d616113494b9586a97f3e07160bdfbab7aa1f4db299070e1b9bfb95 1598
 module meta meta.wasm sha256:1bc0f11e08a7538da0bd8c9db313128c139bac322e03001f5235410bd5739a84 703 kind=0
-module fn fn.wasm sha256:5588d50aebfcc3c00425ff45c8af67384fe9c9e71f46365f1031341746076eeb 26411 kind=1 arity=68
+module fn fn.wasm sha256:4592d3f74d49aff3fd75c392cd3860de5442cf81453051e97eb55ec875d16881 35593 kind=1 arity=68
 leaf meta 0 "eve.set/hamt-val-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,27 +31,27 @@ leaf fn 7 "mmap/u8"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 9 "vs.core/num-int"
 leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.core/num-band"
-leaf fn 12 "vs.core/num-zero?"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "mmap/i32"
-leaf fn 15 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 16 "vs.core/num-long"
-leaf fn 17 "vs.core/num-sub"
-leaf fn 18 "vs.core/num-ulong"
-leaf fn 19 "eve.set/NODE_HEADER_SIZE"
-leaf fn 20 "vs.core/num-ge"
-leaf fn 21 "reduced?"
-leaf fn 22 "byte-array"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "vs.core/num-ubyte"
-leaf fn 25 "aset"
-leaf fn 26 "vs.core/num-inc"
-leaf fn 27 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 28 "eve.codec/eve-bytes->value"
-leaf fn 29 "eve.set/hamt-val-reduce"
-leaf fn 30 "eve.set/COLLISION_HEADER_SIZE"
-leaf fn 31 "vs.core/num-ushr"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "mmap/load-i32"
+leaf fn 13 "mmap/i32"
+leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-ulong"
+leaf fn 18 "eve.set/NODE_HEADER_SIZE"
+leaf fn 19 "vs.core/num-ge"
+leaf fn 20 "reduced?"
+leaf fn 21 "byte-array"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/num-ubyte"
+leaf fn 24 "vs.core/rt-store!"
+leaf fn 25 "vs.core/rt-acc-set"
+leaf fn 26 "aset"
+leaf fn 27 "vs.core/num-inc"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 29 "eve.codec/eve-bytes->value"
+leaf fn 30 "eve.set/hamt-val-reduce"
+leaf fn 31 "eve.set/COLLISION_HEADER_SIZE"
 inline eve.hamt-util/popcount32
 inline eve.set/deserialize-val-bytes
 inline eve.set/values-start-off
@@ -59,4 +59,4 @@ inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

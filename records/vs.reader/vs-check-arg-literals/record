@@ -1,9 +1,8 @@
 vs-record 1
 name vs.reader/vs-check-arg-literals
 source src/vs/reader.vs
-span sha256:0c31bd9e33dc84463def1fb7db12beccd4ef6ea7147483005b9efc4e22ff6a4a 535
-order 88
-module fn fn.wasm sha256:131c8cc22c05af8df3c62c7175b4b795176184e8c4c8f82eb5aae624d8cdfc4e 1795 kind=1
+span sha256:2548bfa1cc961fdaa2e52630475d807731bf8fa2d3168c9173c49939de7998f4 567
+module fn fn.wasm sha256:0e9af357106a8b19860a5096e82691df804d3613711c1548fda48dddc2d8456b 1921 kind=1
 leaf fn 0 "count"
 leaf fn 1 "greater-than"
 leaf fn 2 "subs"
@@ -14,9 +13,10 @@ leaf fn 6 "java.lang.IllegalStateException"
 leaf fn 7 "arg literal must be %, %& or %integer"
 leaf fn 8 "vs.core/prog-h-throwable"
 leaf fn 9 "throw-error"
-leaf fn 10 "reader-array?"
-leaf fn 11 "form-count"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.reader/vs-check-arg-literals"
+leaf fn 10 "vs.reader/vs-anon-fn-form?"
+leaf fn 11 "reader-array?"
+leaf fn 12 "form-count"
+leaf fn 13 "js-nth"
+leaf fn 14 "vs.reader/vs-check-arg-literals"
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

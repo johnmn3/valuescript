@@ -1,0 +1,22 @@
+load 5.64 4.58 3.23 01:47:00 AM ET
+cp17 tossl run 1 :: tossl 5000000 816128 11 ms
+cp18 tossl run 1 :: tossl 5000000 816128 7 ms
+cp17 tossl run 2 :: tossl 5000000 816128 11 ms
+cp18 tossl run 2 :: tossl 5000000 816128 11 ms
+cp17 tossl run 3 :: tossl 5000000 816128 12 ms
+cp18 tossl run 3 :: tossl 5000000 816128 11 ms
+cp17 tossl run 4 :: tossl 5000000 816128 11 ms
+cp18 tossl run 4 :: tossl 5000000 816128 7 ms
+cp17 tossl run 5 :: tossl 5000000 816128 12 ms
+cp18 tossl run 5 :: tossl 5000000 816128 11 ms
+cp17 tossa run 1 :: tossa 2000000 230305 4317 ms
+cp18 tossa run 1 :: tossa 2000000 230305 4690 ms
+cp17 tossa run 2 :: tossa 2000000 230305 4369 ms
+cp18 tossa run 2 :: tossa 2000000 230305 4749 ms
+cp17 tossa run 3 :: tossa 2000000 230305 4351 ms
+cp18 tossa run 3 :: tossa 2000000 230305 4588 ms
+cp17 tossa run 4 :: tossa 2000000 230305 4256 ms
+cp18 tossa run 4 :: tossa 2000000 230305 4995 ms
+cp17 tossa run 5 :: tossa 2000000 230305 4561 ms
+cp18 tossa run 5 :: tossa 2000000 230305 4911 ms
+load 5.61 5.17 3.65

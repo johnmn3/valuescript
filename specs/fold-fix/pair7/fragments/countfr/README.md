@@ -1,6 +1,7 @@
 # COUNTFR — DRAFT, NOT MINTED (box 2026-11-15 4:40 PM ET; FRRANGE lane stopped by the two-failure rule)
 
 ## The defect, re-derived on pair 7e (builder d3102962c248, core 40cf6b87388d, kernel b8e2bf4c8f78)
+
 probes: vol/1brc/diag/frr/p7e/wf.vs, ph.vs (box)
 
 - `(count (slurp f))` -> `RUN-TRIP form 409 UnsupportedOperationException "count not supported on this type: DeferredText"` (main AND worker, 1w and 4w).
@@ -15,6 +16,7 @@ refuses every other type-26 block (`pthrow_nocount_t`). core.vs `prog--count--1`
 of gap is in `$pitems` (vec / into / seq over the structs), which gives the "ISeq from: object" row.
 
 ## The fix (at the producer)
+
 1. program_runtime.vs, `cnt`, before the type-26 refusal: a FileRange / DeferredText (tested by type word, as `lvp` tests
    LineView's -254797750; the two words read with `(vs.core/rt-type-word "vs.core/FileRange")` / `"vs.core/DeferredText"`
    on the pair) goes to core: `(closures/clo-invoke1 (fnval (bake/vs.core/prog--count--1)) x)`.
@@ -26,6 +28,7 @@ of gap is in `$pitems` (vec / into / seq over the structs), which gives the "ISe
 4. `$pitems` over the two structs: the same delegation, to core `rt-items` (a FileRange -> fr-range-lines' LineView).
 
 ## Proof owed (pre-registered)
+
 wf7e: count / vec / first / reduce on a FileRange chunk and count on the DeferredText answer the 6K values at 1w and 4w.
 Then the vanilla ladder (v500k and m5, 1w/4w): hash = cfast.
 

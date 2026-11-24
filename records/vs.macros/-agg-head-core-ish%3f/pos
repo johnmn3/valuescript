@@ -1,0 +1,27 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 11 2 31
+b0+34 2 2 3 3 118
+b0+36 2 3 9 3 17
+b0+173 2 3 5 3 117
+b0+180 2 3 27 3 53 vs.macros/-val-eq
+b0+414 2 -91 41 -91 90
+b0+471 2 3 27 3 53 vs.macros/-val-eq
+b0+504 2 -77 50 -74 63 vs.macros/-list4
+b0+509 2 3 27 3 53 vs.macros/-val-eq
+b0+516 2 -91 33 -89 44 vs.macros/-list4
+b0+521 2 3 27 3 53 vs.macros/-val-eq
+b0+558 2 3 23 3 116
+b0+565 2 3 63 3 80 vs.macros/-val-eq
+b0+743 2 -88 23 -88 37 vs.macros/-sym
+b0+768 2 3 63 3 80 vs.macros/-val-eq
+b0+799 2 -93 28 -93 51 vs.macros/-agg-promote-form
+b0+804 2 3 63 3 80 vs.macros/-val-eq
+b0+943 2 3 59 3 115
+b0+950 2 3 86 3 114 vs.macros/-val-eq
+b0+984 2 -84 31 -84 42 vs.macros/-sym
+b0+1036 2 3 86 3 114 vs.macros/-val-eq
+b0+1248 2 3 59 3 115
+b0+1249 2 3 23 3 116
+b0+1250 2 3 5 3 117
+b0+1251 0 0 0 0 0

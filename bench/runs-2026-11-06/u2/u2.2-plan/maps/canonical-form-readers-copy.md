@@ -12,11 +12,12 @@ all line numbers below are HEAD lines read at that commit, via `git grep` /
 
 **Read.** U2.2-CHANGES.md §1a (the five rows) and its §0 corrections; closing brief
 `docs/vs-in-vs/closing-briefs/c-speed-unit2-transducer-core.md` §2.1 (step protocol
-+ the CTX table + completion rules), §2.4 (views; the fused-temporary rule), §2.5
-(the canonical form), §2.8 (def-elision ruling); HANDOFF.md and the U2.1 lessons it
-carries (core spellings inside vs.core; declare forward references; mint preflight
-before every corpus mint; a try in core.vs lowers into lifted closures; verify a fix
-on a real pair); the banked TUP and LV maps (format + collision partners).
+
+- the CTX table + completion rules), §2.4 (views; the fused-temporary rule), §2.5
+  (the canonical form), §2.8 (def-elision ruling); HANDOFF.md and the U2.1 lessons it
+  carries (core spellings inside vs.core; declare forward references; mint preflight
+  before every corpus mint; a try in core.vs lowers into lifted closures; verify a fix
+  on a real pair); the banked TUP and LV maps (format + collision partners).
 
 **Fidelity of the change list at HEAD.** §1a's cited lines still land: analyzer
 `auto-walk-has?` :3824, `f1-on?` :3885, the hook comment block :3805–3819 (change
@@ -195,4 +196,4 @@ are new, as the change list says.
   wrote them).
 - **Test.** `canonical_form_test`: a `->>` chain's CTX in `auto-explain`;
   no walked expansion contains `auto-par>>`; answers equal to the un
-...[truncated 13571 chars]
+  ...[truncated 13571 chars]

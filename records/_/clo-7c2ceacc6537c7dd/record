@@ -2,8 +2,8 @@ vs-record 1
 name clo-7c2ceacc6537c7dd
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
-order 1011070
-module clo-7c2ceacc6537c7dd clo-7c2ceacc6537c7dd.wasm sha256:b2862f78a30c1c50f2300245b519d9d7d04a3ac4a86e56c84942cb1c30890e96 11337 kind=1 cid=clo-7c2ceacc6537c7dd capc=4 argc=0 arity=68
+order 1011085
+module clo-7c2ceacc6537c7dd clo-7c2ceacc6537c7dd.wasm sha256:7d1639dd4c2cf6680b24403fd82f30fd42058ea1bf93e1c071e59c1e9d160090 12703 kind=1 cid=clo-7c2ceacc6537c7dd capc=4 argc=0 arity=68
 leaf clo-7c2ceacc6537c7dd 0 "\x02:vs-lay--1363630886"
 leaf clo-7c2ceacc6537c7dd 1 "vs.core/rt-slot-ref"
 leaf clo-7c2ceacc6537c7dd 2 "\x02:vs-lay-910311519"
@@ -47,7 +47,7 @@ leaf clo-7c2ceacc6537c7dd 39 "wU8"
 leaf clo-7c2ceacc6537c7dd 40 "wVarint"
 leaf clo-7c2ceacc6537c7dd 41 "wOff"
 leaf clo-7c2ceacc6537c7dd 42 "vs.core/num-add"
-leaf clo-7c2ceacc6537c7dd 43 "vs.core/num-band"
+leaf clo-7c2ceacc6537c7dd 43 "vs.core/num-bnot"
 leaf clo-7c2ceacc6537c7dd 44 "vs.core/num-lt"
 leaf clo-7c2ceacc6537c7dd 45 "eve.flat.chunk/CHUNK-TARGET"
 leaf clo-7c2ceacc6537c7dd 46 "vs.core/num-gt"
@@ -74,4 +74,4 @@ leaf clo-7c2ceacc6537c7dd 66 "seq-rest"
 leaf clo-7c2ceacc6537c7dd 67 "eve.flat.chunk/->Ctx"
 leaf clo-7c2ceacc6537c7dd 68 "eve.flat.chunk/read-value"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

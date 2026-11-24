@@ -2,9 +2,8 @@ vs-record 1
 name vs.ir/vs-emit-set
 source src/vs/ir.vs
 span sha256:34a81ad8266b113eb7cad72a9c90c98eab755abcc8a0cdc82663642a8574b5d6 85
-order 38
 module fn fn.wasm sha256:76d816fbd736f5220d5e58aaf2aae2dc61b3b4293031c04c0d71083cce561ad2 519 kind=1
 leaf fn 0 "items"
 leaf fn 1 "vs.ir/vs-emit-children"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

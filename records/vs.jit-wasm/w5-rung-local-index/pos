@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-341 2 2 14 2 34 vs.jit-wasm/ir-local-slot
-355 2 2 3 3 89
-357 2 3 9 3 35
-448 2 3 5 3 88
-450 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
-671 2 3 5 3 88
-719 2 3 65 3 87
-730 2 3 5 3 88
-731 0 0 0 0 0
+b0+11 2 2 14 2 34 vs.jit-wasm/ir-local-slot
+b0+19 2 2 3 3 89
+b0+21 2 3 9 3 35
+b0+109 2 3 5 3 88
+b0+111 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
+b0+323 2 3 5 3 88
+b0+371 2 3 65 3 87
+b0+379 2 3 5 3 88
+b0+380 0 0 0 0 0

@@ -2,18 +2,16 @@ vs-record 1
 name clo-de0178bd78376c31
 source vendor/eve/src/eve/map.cljc
 span sha256:cf1b3eb721eb2c6e9a3424ea09bb8521de000392713719d3cc183924bd78663a 5505
-order 1011122
-module clo-de0178bd78376c31 clo-de0178bd78376c31.wasm sha256:e8a34dd35424ba3e58ba72c4c2d96be25954ab01adfe099b10a9ee8daddd34ef 3080 kind=1 cid=clo-de0178bd78376c31 capc=4 argc=2 arity=70
+order 1011137
+module clo-de0178bd78376c31 clo-de0178bd78376c31.wasm sha256:7b2cc504b78ceb337cde54930308dcc35740fa5f365b901ec69b392d32c57006 3836 kind=1 cid=clo-de0178bd78376c31 capc=4 argc=2 arity=70
 leaf clo-de0178bd78376c31 0 "vs.core/rt-lng-bits"
 leaf clo-de0178bd78376c31 1 "vs.core/num-mul"
 leaf clo-de0178bd78376c31 2 "vs.core/num-add"
 leaf clo-de0178bd78376c31 3 "number?"
-leaf clo-de0178bd78376c31 4 "vs.core/num-band"
-leaf clo-de0178bd78376c31 5 "vs.core/num-zero?"
-leaf clo-de0178bd78376c31 6 "mmap/load-i32"
-leaf clo-de0178bd78376c31 7 "mmap/i32"
-leaf clo-de0178bd78376c31 8 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-de0178bd78376c31 9 "vs.core/num-not-equals"
-leaf clo-de0178bd78376c31 10 "vs.core/num-ushr"
+leaf clo-de0178bd78376c31 4 "vs.core/num-bnot"
+leaf clo-de0178bd78376c31 5 "mmap/load-i32"
+leaf clo-de0178bd78376c31 6 "mmap/i32"
+leaf clo-de0178bd78376c31 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-de0178bd78376c31 8 "vs.core/num-not-equals"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

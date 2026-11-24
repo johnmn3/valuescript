@@ -2,8 +2,8 @@ vs-record 1
 name clo-53508fdfe551248f
 source vendor/eve/src/eve/digest.cljc
 span sha256:57871f2f7b309269e905847f8cfb4dde8d9260c86ae1f62aa9d6fcab730cf30a 683
-order 1011105
-module clo-53508fdfe551248f clo-53508fdfe551248f.wasm sha256:8eaaa12217dea2c8d2867c9b3026933f2512032104c2e354996dac52b3a7459e 2432 kind=1 cid=clo-53508fdfe551248f capc=3 argc=0 arity=67
+order 1011120
+module clo-53508fdfe551248f clo-53508fdfe551248f.wasm sha256:f275d6b8481e2e3a5ca387c0da0591688fd3d0739ccde7cd651a816652700f5e 3188 kind=1 cid=clo-53508fdfe551248f capc=3 argc=0 arity=67
 leaf clo-53508fdfe551248f 0 "eve.digest/F_HASHWORD"
 leaf clo-53508fdfe551248f 1 "lookup-value"
 leaf clo-53508fdfe551248f 2 "number?"
@@ -11,12 +11,10 @@ leaf clo-53508fdfe551248f 3 "vs.core/rt-lng-bits"
 leaf clo-53508fdfe551248f 4 "vs.core/num-mul"
 leaf clo-53508fdfe551248f 5 "vs.core/num-add"
 leaf clo-53508fdfe551248f 6 "mmap/i32"
-leaf clo-53508fdfe551248f 7 "vs.core/num-band"
-leaf clo-53508fdfe551248f 8 "vs.core/num-zero?"
-leaf clo-53508fdfe551248f 9 "mmap/store-i32!"
-leaf clo-53508fdfe551248f 10 "mmap/i32!"
-leaf clo-53508fdfe551248f 11 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf clo-53508fdfe551248f 12 "vs.core/num-ushr"
-leaf clo-53508fdfe551248f 13 "vs.core/num-uint"
+leaf clo-53508fdfe551248f 7 "vs.core/num-bnot"
+leaf clo-53508fdfe551248f 8 "mmap/store-i32!"
+leaf clo-53508fdfe551248f 9 "mmap/i32!"
+leaf clo-53508fdfe551248f 10 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-53508fdfe551248f 11 "vs.core/num-uint"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

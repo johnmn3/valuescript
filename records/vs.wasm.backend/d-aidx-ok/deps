@@ -1,0 +1,7 @@
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list4
+vs.compiler-utils/dsl-list6
+vs.macros/defn-core
+vs.wasm.backend/d-aidx
+vs.wasm.backend/d-guard-test-one
+vs.wasm.backend/lsym

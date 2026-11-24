@@ -2,8 +2,8 @@ vs-record 1
 name clo-d1cb612c64f70156
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:75f6a9cd4e045febe746357281e1aa4007d6739e05dfc9fd5ef2591c1870a7cf 690
-order 1011072
-module clo-d1cb612c64f70156 clo-d1cb612c64f70156.wasm sha256:17878d556ad918ca9238b411d0104f02afc763d702d37eac3ace4a7a1559a821 7641 kind=1 cid=clo-d1cb612c64f70156 capc=4 argc=0 arity=68
+order 1011087
+module clo-d1cb612c64f70156 clo-d1cb612c64f70156.wasm sha256:669e0d6a6e1c387c7d5a4dd712fe4e242b23579193efda03dfff020a785e87c9 8885 kind=1 cid=clo-d1cb612c64f70156 capc=4 argc=0 arity=68
 leaf clo-d1cb612c64f70156 0 "\x02:vs-lay--1363630886"
 leaf clo-d1cb612c64f70156 1 "vs.core/rt-slot-ref"
 leaf clo-d1cb612c64f70156 2 "\x02:vs-lay-910311519"
@@ -24,8 +24,8 @@ leaf clo-d1cb612c64f70156 16 "eve.flat.chunk/append-vec-node"
 leaf clo-d1cb612c64f70156 17 "vs.core/num-long"
 leaf clo-d1cb612c64f70156 18 "wPos"
 leaf clo-d1cb612c64f70156 19 "vs.core/num-add"
-leaf clo-d1cb612c64f70156 20 "vs.core/rt-lng-bits"
-leaf clo-d1cb612c64f70156 21 "vs.core/num-band"
+leaf clo-d1cb612c64f70156 20 "vs.core/num-bnot"
+leaf clo-d1cb612c64f70156 21 "vs.core/rt-lng-bits"
 leaf clo-d1cb612c64f70156 22 "vs.core/num-lt"
 leaf clo-d1cb612c64f70156 23 "wU8"
 leaf clo-d1cb612c64f70156 24 "vs.core/num-inc"
@@ -56,4 +56,4 @@ leaf clo-d1cb612c64f70156 48 "seq-rest"
 leaf clo-d1cb612c64f70156 49 "eve.flat.chunk/->Ctx"
 leaf clo-d1cb612c64f70156 50 "eve.flat.chunk/read-value"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

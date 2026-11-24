@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/unknown-alias?
 source src/vs/analyzer.vs
 span sha256:cd175e31ae27ea6dc6121b2f5a77bfe29bc3fe649c4d22a82fb7fda9f96a488e 590
-order 1157
-module fn fn.wasm sha256:adf78f76ba8090a4d20e06c95f19d8e9a54fd82408d870941f3a653a3fe92f20 3010 kind=1
+module fn fn.wasm sha256:c6f676fca33872a85ae3b9c666a9b065471e5955244ad84173cf6e38c13148d1 3871 kind=1
 leaf fn 0 "vs.analyzer/str-has-dot?"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved-ns?"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-alias"
@@ -12,17 +11,24 @@ leaf fn 4 "vs.analyzer/ns-loaded?"
 leaf fn 5 "mmap"
 leaf fn 6 "values-equal"
 leaf fn 7 "wasi"
-leaf fn 8 "vs.analyzer-scope/nsc-name"
-leaf fn 9 "--vs-new"
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 12 "vs."
-leaf fn 13 "vs.analyzer/cljs-lowering?"
-leaf fn 14 "vs.analyzer-scope/class-name-for"
-leaf fn 15 "vs.analyzer/cljs-dialect"
-leaf fn 16 "lookup-value"
-leaf fn 17 "deref"
+leaf fn 8 "vs.analyzer-scope/ns-context-abs"
+leaf fn 9 "nsc: not an NsContext (no NSCTX)"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "--vs-new"
+leaf fn 13 "str"
+leaf fn 14 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 15 "vs."
+leaf fn 16 "vs.analyzer/cljs-lowering?"
+leaf fn 17 "vs.analyzer-scope/nsc-import-get"
+leaf fn 18 "vs.analyzer-scope/dotted-class-name?"
+leaf fn 19 "vs.analyzer-scope/java-implicit-import"
+leaf fn 20 "vs.analyzer-scope/bare-class-name"
+leaf fn 21 "vs.analyzer/cljs-dialect"
+leaf fn 22 "lookup-value"
+leaf fn 23 "deref"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/java-class-symbol
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

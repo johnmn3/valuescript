@@ -2,7 +2,6 @@ vs-record 1
 name vs.ir/meta-val-of
 source src/vs/ir.vs
 span sha256:5c6371e5525a4a59ce8018ab811b574b02fa7cdbd603f85ae6443749b9ec16ff 49
-order 25
 module fn fn.wasm sha256:07699b8b5b806446261e2837b0691816fadc181a3c570c20af36c606603e201c 1272 kind=1
 leaf fn 0 "v"
 leaf fn 1 "values-equal"
@@ -16,4 +15,4 @@ leaf fn 8 "vs.ir/__vs-irQuoteFromEncoded"
 leaf fn 9 "vs.ir/__vs-metaStrNode"
 inline vs.ir/vs-emit-meta-val
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

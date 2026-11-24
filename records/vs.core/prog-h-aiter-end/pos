@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-327 2 1 48 1 56
-334 2 1 27 1 57 vs.core/prog-h-vfuture-done
-370 0 0 0 0 0
+b0+11 2 1 48 1 56
+b0+15 2 1 27 1 57 vs.core/prog-h-vfuture-done
+b0+39 0 0 0 0 0

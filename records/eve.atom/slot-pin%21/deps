@@ -1,3 +1,4 @@
+clojure.core/map
 clojure.core/merge
 empty?
 eve.atom/mmap-pin-epoch!
@@ -8,6 +9,7 @@ map
 reduce
 vals
 vs.core/num-min
+vs.core/prog-h-c9-site
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

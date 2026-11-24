@@ -1,0 +1,53 @@
+From 91795e1d3bd2642e46e1ad1e5d96510efc71cafd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 23 Nov 2026 11:33:16 +0000
+Subject: [PATCH 3/3] =?UTF-8?q?OpenReflectionSupplier:=20the=20classlib's?=
+ =?UTF-8?q?=20own=20impl=20classes=20are=20not=20the=20runtime's=20native?=
+ =?UTF-8?q?=20layer=20=E2=80=94=20Long/Integer=20radix=20formatters=20refl?=
+ =?UTF-8?q?ectable?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+callsRuntimeNativeLayer counted ANY org.teavm.* callee as the native layer (GC / ShadowStack / ExceptionHandling, the
+hooks the reflection caller generator cannot wrap), so every member delegating to org.teavm.classlib.impl.* was
+dropped: Long/Integer toBinaryString / toHexString / toOctalString (-> impl.IntegerUtil.toUnsignedLogRadixString).
+MEASURED: 'toBinaryString' absent from the route2 sister image; the sister's invoke-member answered VS's
+{:op :static :class "java.lang.Long" :member "toBinaryString" :args [42]} with no-applicable-method.
+
+Change: org.teavm.classlib.* callees are not counted (linkable() still judges each body).
+
+MEASURED 2026-11-23 06:27-06:33 ET (build-p3.sh narrow, OUTLINE=1, the fork's shared vtable wrappers):
+BUILD-MS 92966 classes 10207 severe 0; REFLECT-CENSUS java.lang.Long methods 37 -> 40, java.lang.Integer 39 -> 42;
+'toBinaryString' in the image 0 -> 16. The D1 slice (valuescript test-hosts/sister/slice_test.py: VS under
+vs-eve-host posts, this image under the Python wasmtime embedder serves): VS-CALL "101010" = JVM Clojure 1.12.0,
+HOST-TEST: sister checks=4 pass=4 fail=0.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4CXgvZmRE88zjQLu3G
+---
+ .../teavm/plugin/spike/OpenReflectionSupplier.java         | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java b/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
+index 42017a0..f40143d 100644
+--- a/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
++++ b/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
+@@ -287,7 +287,14 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
+                             org.teavm.model.MethodReference ref,
+                             java.util.List<? extends org.teavm.model.VariableReader> parameters,
+                             org.teavm.model.instructions.InvocationType type) {
++                        // D1 (sister slice, 2026-11-23): the classlib's own implementation classes
++                        // (org.teavm.classlib.*, e.g. impl.IntegerUtil behind Long.toBinaryString /
++                        // toHexString / toOctalString) are ordinary Java bodies, not the runtime's native
++                        // layer this test exists for (GC, ShadowStack, ExceptionHandling); counting them
++                        // dropped every Long/Integer radix formatter from the reflectable surface
++                        // (MEASURED: 'toBinaryString' absent from the route2 sister image).
+                         if ((ref.getClassName().startsWith("org.teavm.")
++                                && !ref.getClassName().startsWith("org.teavm.classlib.")
+                                 && !(surfaceScope && !testedStatic
+                                         && (ref.getClassName().startsWith(
+                                                 "org.teavm.runtime.reflect.")
+-- 
+2.43.0
+

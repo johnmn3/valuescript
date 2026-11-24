@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-348 2 2 3 2 57
-353 2 2 25 2 43 vs.wasm.backend/d-w6k-emit-lo
-412 2 2 44 2 56 vs.wasm.backend/int-form
-934 2 2 3 2 57
-941 0 0 0 0 0
+b0+11 2 2 3 2 57
+b0+13 2 2 25 2 43 vs.wasm.backend/d-w6k-emit-lo
+b0+51 2 2 44 2 56 vs.wasm.backend/int-form
+b0+558 2 2 3 2 57
+b0+562 0 0 0 0 0

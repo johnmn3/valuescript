@@ -136,6 +136,7 @@ and was never the build's gate). No pair has been built from this tree.
 
 Three pre-existing toolchain warts on hatch, all reproduced on the
 PRISTINE assembly tree (not caused by any edit in this ledger):
+
 - `vs run` of a program pulling lib:par-xf-apply dies in the lib-template
   reader: RecursionError in scripts/cljs-ns (form/ws), then
   "Unmatched delimiter: } (line 7739, col 78)" against macros.vs.
@@ -143,9 +144,9 @@ PRISTINE assembly tree (not caused by any edit in this ledger):
 - wasm-threads/transform.py dies with IndexError on a plain
   `vs compile` output module (the bench build's modules differ).
 - vs-mesh refuses the untransformed module (no TCB sidecar).
-The pair-based test harness (how every landing proved its gates) is the
-working probe route; it needs a built pair, which the operator has
-deferred ("we'll deal with the pair later").
+  The pair-based test harness (how every landing proved its gates) is the
+  working probe route; it needs a built pair, which the operator has
+  deferred ("we'll deal with the pair later").
 
 ## Drafting copies
 
@@ -161,6 +162,7 @@ deferred ("we'll deal with the pair later").
   vs-mesh).
 
 ## Small-test vehicle findings (2026-11-13 evening, measured on J + Mac)
+
 - The dev image (redef link of the impl records) builds BYTE-IDENTICAL on J and
   macOS: ee0829288156bc47, 16,458,456 B. Mint of the five corpus files reads
   stale 0 on both boxes. core_vars.vs is NOT a corpus file — never mint it
@@ -184,6 +186,7 @@ deferred ("we'll deal with the pair later").
   on John's Mac yet (reason in his embed-build.log, requested).
 
 ## P-B diagnosis + fix (2026-11-13 ~23:00 ET, from source)
+
 - Why the offer never fired: agg's own admission refuses EVERY P2 merge —
   -agg-admit (macros.vs) answers :p2-unwired for any non-P1 extraction
   ("A P2 merge is not lowered", C-14 header). agg-recognise therefore
@@ -202,25 +205,27 @@ deferred ("we'll deal with the pair later").
   unreachable pre-fix (the battery asserts values, so it never showed).
 
 ## P-B replaced by the DIRECT WALK (2026-11-13 ~23:05 ET, John's directive)
+
 John: "Walk every fucking form. Look at the name in the operator
 position. Is it a `reduce` word? You know what to do." The seed offer
 and the :p2-unwired hook are DELETED (macros.vs is byte-identical to
 the composed HEAD again, plus one 10-line parse: f6-merge-form?).
 New: analyzer.vs f6-direct — a walk over every form in agg-walk-top's
 result handling. Operator `reduce`:
-  A. (reduce rf init (pmap cfn (partition-all n src))), rf a unit
-     defn that parses as a merge (the parse is the one soundness
-     check), cfn any unit defn → (prog-h-fold-slices rf (fn [c]
-     (cfn c)) (partition-all n src) init (fn [] site)), C-9 identity
-     wrap over rf+cfn, cap defns in the fresh-defs assembly.
-  B. (reduce combiner init (range …)) → split's slices folded from
-     the combiner identity, combined seeded once with init.
+A. (reduce rf init (pmap cfn (partition-all n src))), rf a unit
+defn that parses as a merge (the parse is the one soundness
+check), cfn any unit defn → (prog-h-fold-slices rf (fn [c]
+(cfn c)) (partition-all n src) init (fn [] site)), C-9 identity
+wrap over rf+cfn, cap defns in the fresh-defs assembly.
+B. (reduce combiner init (range …)) → split's slices folded from
+the combiner identity, combined seeded once with init.
 Quote/comment/no-fuse subtrees and binder-shadowed rf/cfn are left
 as written. Proof job on J: 20261114T040538 (fresh staging; the
 earlier offer-proof job 20261114T035753 is moot — its emission shape
 is the only part the direct walk shares).
 
 ## The auto-par pass — f6-apar (2026-11-13 ~23:40 ET, John's injest/VSv1 directive)
+
 John: study injest's code walking + the VSv1 auto-par-fuse machinery;
 "Unroll the whole namespace. Unroll all threads in the namespace.
 Reorganize the namespaces lets and bindings for optimal folding. Then
@@ -240,12 +245,14 @@ impl_apar_test.vs. NOT yet run anywhere — its proof waits on the pb
 diagnosis below (same staging).
 
 ## Proof job 040538 (direct-walk image) — ran 2026-11-13 ~23:44 ET
+
 Mint CLEAN 5510 stale 0 (5496 + 14 direct-walk defns); dev image
 31d95fccc80c8595 linked. Sheet verdicts VOID as evidence: the clone
 predated the sheet fixes (serial full-tree census, old driver), pb
 load=WALL, door never ran. The pb wall was chased down separately:
 
 ## The pb hang — diagnosis (2026-11-14 ~00:00–01:45 ET, J session probes)
+
 - Bisect over the pb file's first defn (parse-tenths) on image 31d95f:
   let+first OK, subs OK, shadowing binding OK, parse-long arithmetic
   OK. The trigger is a QUALIFIED call through an UNDECLARED alias:
@@ -285,6 +292,7 @@ load=WALL, door never ran. The pb wall was chased down separately:
   the declare fix its rows are owed from the Mac run).
 
 ## Hatch write fault — characterized (2026-11-14 ~02:2x ET)
+
 The local mint saga's root: on hatch, process file writes fail with
 EPERM in TIME WINDOWS (minutes long): inside a window, 300/300 probe
 writes fail (python, bash cp, rsync — every route), files land at
@@ -298,6 +306,7 @@ loop shelved on John's order (2026-11-14 ~02:42 ET: wrap it up for
 the Mac) — run-local.sh + shim remain in impl-tests/ if resumed.
 
 ## Mac wrap-up (2026-11-14 ~02:47 ET, shipped, read-back verified)
+
 specs/impl-tests on lane-m/1brc-landing-specs: session_tests.py
 (fixed driver, sha 4242e749…), formprobe.py (new, sha 68e429b3…),
 run-mac.sh (session output tee'd; pb form-bisect fallback; embed-build

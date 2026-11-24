@@ -18,6 +18,7 @@ field reads go to column[row]; registration, the layout fingerprint, the writer'
 changed: the chunk now runs over eve.flat-io on the JVM, bb (portable) and Node (the js root).
 
 **The work.**
+
 1. Re-derive the sister suite on the JVM at your base (the `:jvm-test` alias, namespace filter) — numbers + provenance.
 2. Sister field reads through `eve.flat-io` alone: a sister's field read is the seam's typed read at column[row]
    (`fio/i64` / `fio/f64` / … or a `fio/tuple` row), with no host branch left in sister.cljc's byte reads (as U2a did to
@@ -48,6 +49,7 @@ core arm (U1). A fold whose value is a RECORD — `(defrecord Stats [mn sm mx ct
 compile of the variant below).
 
 **The work.**
+
 1. The variant specimen: `specs/fold-fix/race-nk/flat/u4b/vanilla_record.vs` — vanilla_stream.vs
    (specs/fold-fix/probes/) with the station value a `Stats` record and every `(nth s J)` spelled `(:field s)`; its
    output must equal cfast's (the hash in `r7/r7hash.tsv` for each input). Measure it on R8 as written (time + hash).

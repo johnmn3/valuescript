@@ -1,0 +1,19 @@
+; Fleet clj-kondo config — copied byte-identical to
+; .clj-kondo/config.edn in each adopted repo (see cljfmt.edn header
+; for the sync law). v1 pins the tool floor and otherwise runs the
+; clj-kondo DEFAULT linter levels: the Phase 1 census measures the
+; default gate. Linter levels are never demoted to make a repo pass;
+; off-by-default idiom linters are enabled in deliberate fleet-wide
+; batches, recorded here.
+{:min-clj-kondo-version "2026.10.26"
+ ;; Repo-local addition (proposed to the fleet in RETRO.md): teach
+ ;; kondo vs.host.wasmtime/defc. A defc form defines one FFI var per
+ ;; C function; its return/layout forms are FFM layout values, not
+ ;; bindings, so it is not defn-shaped and is taught by the
+ ;; analyze-call hook in .clj-kondo/hooks/vs_host_wasmtime.cljc.
+ ;; eve.deftype/eve-deftype IS deftype-shaped (same grammar: name,
+ ;; fields, protocol impls), so it is taught by :lint-as. (Eve
+ ;; shipping clj-kondo exports for eve.deftype would retire this
+ ;; line; that is the Eve Phase 2 lane's question, noted in RETRO.)
+ :lint-as {eve.deftype/eve-deftype clojure.core/deftype}
+ :hooks {:analyze-call {vs.host.wasmtime/defc hooks.vs-host-wasmtime/defc}}}

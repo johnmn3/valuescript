@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/to-number-whitespace?
 source src/vs/core.vs
 span sha256:77a92f4c1344f96c0443837f7d24f8f1ac9e76bc90ac2b8007a8284e7c7739e6 72
-order 180
 module fn fn.wasm sha256:089b04b5fd7f4b8cd548b515fbb3f5df10f37a4ec0e607f6d3fc0730a6ef1f70 592 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "greater-or-equal"
 leaf fn 2 "less-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

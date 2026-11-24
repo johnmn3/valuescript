@@ -2,28 +2,31 @@ vs-record 1
 name vs.analyzer/f6-pa-cap!
 source src/vs/analyzer.vs
 span sha256:2419b3c349d7ca9101b18fd1ea399809373bdd5483b6f3c5a61d4db3bdab81fe 1362
-order 302
-module fn fn.wasm sha256:87112d598593aac4e595e392eb72e496d494df236629cd457f4088500ba55cc4 2118 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-name"
-leaf fn 1 "/"
-leaf fn 2 "__f6cap"
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer/f6-pa-emitted"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/make-vector"
-leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.analyzer/reader-accum-push"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.analyzer/f1-helpers"
-leaf fn 15 "do"
-leaf fn 16 "vs.reader-host/sym"
-leaf fn 17 "identity"
-leaf fn 18 "vs.macros/f6-cap-defn"
-leaf fn 19 "vs.analyzer/make-list"
+module fn fn.wasm sha256:f46877415b9f108a373dddef4f4f950165c9f5febbd60a0468fe4f06110d42f4 2318 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-context-abs"
+leaf fn 1 "nsc: not an NsContext (no NSCTX)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "/"
+leaf fn 5 "__f6cap"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/f6-pa-emitted"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "form-count"
+leaf fn 13 "js-nth"
+leaf fn 14 "values-equal"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "reset!"
+leaf fn 17 "vs.analyzer/f1-helpers"
+leaf fn 18 "do"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "identity"
+leaf fn 21 "vs.macros/f6-cap-defn"
+leaf fn 22 "vs.analyzer/make-list"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-acc-from
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

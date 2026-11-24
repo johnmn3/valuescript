@@ -51,6 +51,7 @@ stands on this arm existing.
 Claimed: kind-1 generator carriers = finite integer ranges whose
 start/step/count/last fit i32 (incl. the >2^20 lazy `prog-h-lzrange`
 shape). NOT claimed, keep arm (d), answers unchanged:
+
 - kind 2 `(range)` unbounded count — brief §2.2 puts it in the
   generators row, not the range row;
 - LongRanges past the i32 gate (named carrier, no state slots);
@@ -157,9 +158,10 @@ NEXT: claim a heavy-queue slot when load < 10 and a slot is free
 (6 claims stood at STATUS time, CAP 5, load ~12.5 — no claim
 made); run pair.sh with MINT_FILES="core.vs macros.vs"
 (PAIR_PHASE=mint first: inspect the records diff, commit sources
-+ records; then PAIR_PHASE=link); run canonical_form_test +
-fold_fusion_test on the probe pair; baseline-probe + bench-probe
-on both pairs for the firing proof and the priced comparison.
+
+- records; then PAIR_PHASE=link); run canonical_form_test +
+  fold_fusion_test on the probe pair; baseline-probe + bench-probe
+  on both pairs for the firing proof and the priced comparison.
 
 ## Queue wait (2026-11-08 ~2:25 PM ET)
 

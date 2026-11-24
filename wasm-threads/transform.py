@@ -383,14 +383,24 @@ def orig_nparams(wat, fidx):
     return sum(len(m.split()) for m in re.findall(r'\(param ([^)]*)\)', line))
 
 
+_NAMES_INDEX = {}   # names_path -> {name: [indices, sorted]}: the names file read once a run (it does not change during one)
+
+
 def find_all_funcs(names_path, target):
-    idxs = []
-    with open(names_path) as f:
-        for line in f:
-            parts = line.strip().split('\t')
-            if len(parts) >= 2 and parts[1] == target:
-                idxs.append(int(parts[0]))
-    return sorted(idxs)
+    """every index the names file gives `target`, ascending. MEASURED before (cProfile, a hello's module): the file
+    re-read and re-split for each of 123 lookups, 1.0 s of the transform"""
+    ix = _NAMES_INDEX.get(names_path)
+    if ix is None:
+        ix = {}
+        with open(names_path) as f:
+            for line in f:
+                parts = line.strip().split('\t')
+                if len(parts) >= 2:
+                    ix.setdefault(parts[1], []).append(int(parts[0]))
+        for v in ix.values():
+            v.sort()
+        _NAMES_INDEX[names_path] = ix
+    return list(ix.get(target, ()))
 
 
 def find_func(names_path, target):
@@ -1156,6 +1166,91 @@ def boot_split(wat, names_path, area, cap):
     return '\n'.join(L), {'globals': len(gl), 'area': area, 'exports': ['vs_boot', 'vs_run', 'vs_restore']}
 
 
+def port_prims(port_path, rows, tcb_base, bump_target, img):
+    """THE PORT'S PARITY (docs/mesh-in-the-link.md, change 12; VS_MESH_PRIMS=<module.wat>): the mesh primitives from the
+    link-parametric module — src/vs/kernel/wasm/mesh.vs emitted, or the standalone text it was converted from — as the
+    fields this transform appends, with what THE LINK will write written here instead: each `program` / `kernel` import
+    becomes the program's function index (`rows`, the indices main() resolved), the `link` imports image-publish /
+    image-adopt the image's stores and loads, the three link globals' inits tcb_base / bump_target / the image count, the
+    tag the program's tag 0; the memory import and the `mesh:` exports (the re-point table, which main()'s rewires by
+    name serve here) are dropped. Every row must resolve: the port links only the current corpus."""
+    text = open(port_path).read().strip()
+    assert text.startswith('(module') and text.endswith(')'), f'{port_path}: not a (module …) text'
+    text = re.sub(r';;[^\n]*', '', text[len('(module'):-1])   # its comments: a field's text is cut by balance below
+
+    def end_of(i):   # the index past the s-expression opening at text[i]
+        d = 0
+        while True:
+            c = text[i]
+            if c == '(':
+                d += 1
+            elif c == ')':
+                d -= 1
+                if d == 0:
+                    return i + 1
+            elif c == '"':
+                i = text.index('"', i + 1)
+            i += 1
+    fields, i = [], 0
+    while True:
+        i = text.find('(', i)
+        if i < 0:
+            break
+        j = end_of(i)
+        fields.append(text[i:j])
+        i = j
+    subs, absent, tags, link, kept, nhooks = [], [], [], {}, [], 0
+    for f in fields:
+        m = re.match(r'\(import "(\w+)" "([^"]+)" \((func|memory|tag)\s*(\$[^\s()]+)?', f)
+        if m:
+            mod, field, kind, name = m.groups()
+            if kind == 'tag':
+                tags.append(name)
+            elif kind == 'func' and mod == 'link':
+                link[field] = name
+            elif kind == 'func':
+                idx = rows.get(field if mod == 'program' else f'{mod}/{field}')
+                # a row this program does not carry (prims() emits no call of it): a dropped call of it is no call;
+                # THE LINK roots every row the module imports, so there it always resolves
+                (absent if idx is None else subs).append((name, f'{mod}/{field}' if idx is None else str(idx)))
+            continue
+        m = re.match(r'\(tag (\$[^\s()]+)', f)
+        if m:
+            tags.append(m.group(1))
+            continue
+        if re.match(r'\(export "mesh:', f):
+            nhooks += 1
+            continue
+        kept.append(f)
+    text = '\n'.join(kept)
+    for name, idx in subs:
+        text = re.sub(r'\b(call|return_call) ' + re.escape(name) + r'(?![\w.:/$?*!-])', r'\1 ' + idx, text)
+    for name, row in absent:
+        text = re.sub(r'\(drop \(call ' + re.escape(name) + r'\)\)', '(nop)', text)
+        if re.search(re.escape(name) + r'(?![\w.:/$?*!-])', text):
+            print(f'FATAL: VS_MESH_PRIMS: the port calls {row}, which this program does not resolve', file=sys.stderr)
+            sys.exit(1)
+    for t in tags:
+        text = re.sub(r'\b(throw|catch) ' + re.escape(t) + r'(?![\w.:/$?*!-])', r'\1 0', text)
+    publish = ' '.join(f'(i32.store (i32.const {tcb_base + IMAGE + 4 * k}) (global.get {g}))' for k, g in enumerate(img))
+    adopt = ' '.join(f'(global.set {g} (i32.load (i32.const {tcb_base + IMAGE + 4 * k})))' for k, g in enumerate(img))
+    for field, code in (('image-publish', publish), ('image-adopt', adopt)):
+        nm = link.get(field)
+        assert nm, f'{port_path}: no link/{field} import'
+        text = re.sub(r'\(call ' + re.escape(nm) + r'\)', f'(block {code})', text)
+        text = re.sub(r'\bcall ' + re.escape(nm) + r'(?![\w.:/$?*!-])', f'block {code} end', text)
+    for g, v in (('$vs_tcb_base', tcb_base), ('$vs_tcb_bump', bump_target), ('$vs_image_n', len(img))):
+        text, n = re.subn(r'\(global ' + re.escape(g) + r' i32 \(i32\.const 0\)\)', f'(global {g} i32 (i32.const {v}))', text)
+        assert n == 1, f'{port_path}: link global {g} not found once ({n})'
+    nhooks += len(re.findall(r'\(export "mesh:[^"]+"', text))
+    text = re.sub(r' ?\(export "(mesh:[^"]+|ks_lowered)"\)', '', text)   # inline: the re-point table; K1's marker
+    left = [n for n in list(link.values()) + tags if re.search(re.escape(n) + r'(?![\w.:/$?*!-])', text)]
+    assert not left and '(import ' not in text, f'{port_path}: unresolved link inputs {left[:4]}'
+    print(f'mesh primitives: the port {port_path} ({len(subs)} rows, {nhooks} mesh: hooks, image {len(img)})',
+          file=sys.stderr)
+    return text
+
+
 def main():
     wasm_path, names_path, out_path = sys.argv[1], sys.argv[2], sys.argv[3]
     workdir = os.path.dirname(os.path.abspath(out_path))
@@ -1321,15 +1416,29 @@ def main():
 
     wat = wat.rstrip()
     assert wat.endswith(')')
-    wat = wat[:-1].rstrip() + '\n' + prims(invoke_idx, tcb_base, bump_target, img, release_idx, ks_idx,
-                                           cancel_throw, hold_mark_idx, hold_rel_idx, endhold_idx, take_idx, mesh_hold_idx, ls_idx=ls_idx, so_idx=so_idx, sc_idx=sc_idx) + ')\n'
-    spans = func_spans(wat)
-    box_idx = box_i32_idx(wat, names_path, spans)
-    take1 = ''
-    if take_idx is not None and mesh_hold_idx is not None:   # the same pairing prims() takes under (take_ok)
-        take1 = (f'(if (i32.le_u (i32.sub (i32.and (local.get $w) (i32.const 7)) (i32.const 3)) (i32.const 1)) '
-                 f'(then (drop (call {take_idx} (local.get $res)))))')
-    wat = wat.rstrip()[:-1].rstrip() + '\n' + vfuture_box_prims(box_idx, tcb_base + T_NW, take1) + ')\n'
+    if os.environ.get('VS_MESH_PRIMS'):
+        # THE PORT'S PARITY (docs/mesh-in-the-link.md, change 12): the primitives from the link-parametric module
+        # (src/vs/kernel/wasm/mesh.vs, emitted) in place of prims() / vfuture_box_prims(), its link inputs written here
+        spans = func_spans(wat)
+        box_idx = box_i32_idx(wat, names_path, spans)
+        rows = {'leg:utility.apply-value-0': invoke_idx, 'leg:runtime.box-i32': box_idx,
+                'kernel/alloc_release_thread_pages': release_idx, 'kernel/ks_sync': ks_idx,
+                'vs.core/prog-h-future-cancelled-throw': cancel_throw, 'prog:vs.core/rt-unit-begin': hold_mark_idx,
+                'prog:vs.core/rt-unit-end': hold_rel_idx, 'prog:vs.core/rt-unit-end-hold': endhold_idx,
+                'prog:vs.core/rt-take': take_idx, 'prog:vs.core/rt-mesh-hold': mesh_hold_idx,
+                'leg:r.ls': ls_idx, 'leg:r.so': so_idx, 'leg:r.sc': sc_idx}
+        body = port_prims(os.environ['VS_MESH_PRIMS'], rows, tcb_base, bump_target, img)
+        wat = wat[:-1].rstrip() + '\n' + body + ')\n'
+    else:
+        wat = wat[:-1].rstrip() + '\n' + prims(invoke_idx, tcb_base, bump_target, img, release_idx, ks_idx,
+                                               cancel_throw, hold_mark_idx, hold_rel_idx, endhold_idx, take_idx, mesh_hold_idx, ls_idx=ls_idx, so_idx=so_idx, sc_idx=sc_idx) + ')\n'
+        spans = func_spans(wat)
+        box_idx = box_i32_idx(wat, names_path, spans)
+        take1 = ''
+        if take_idx is not None and mesh_hold_idx is not None:   # the same pairing prims() takes under (take_ok)
+            take1 = (f'(if (i32.le_u (i32.sub (i32.and (local.get $w) (i32.const 7)) (i32.const 3)) (i32.const 1)) '
+                     f'(then (drop (call {take_idx} (local.get $res)))))')
+        wat = wat.rstrip()[:-1].rstrip() + '\n' + vfuture_box_prims(box_idx, tcb_base + T_NW, take1) + ')\n'
 
     # --- vs.thread/thread-future: legacy thread.vs (the leg ends with the closure dispatcher's call) spawns a
     # BOXED handle; a thread.vs that delegates to the core row needs no rewire.
@@ -1346,6 +1455,8 @@ def main():
     else:
         print(f'thread-future legs {tf_idxs}: none ends with the closure dispatcher (the core row serves them)',
               file=sys.stderr)
+
+    refset = [None]   # rewire's note: the indices the module calls or tables (one scan, below)
 
     def rewire(target, header, body, quiet=False):
         nonlocal wat
@@ -1365,7 +1476,15 @@ def main():
             print(f'FATAL: func {idx} ({target}) not found in wat', file=sys.stderr)
             sys.exit(1)
         wat = wat2
-        refs = len(re.findall(r'\bcall %d\b' % idx, wat)) + len(re.findall(r'\(elem[^\n]*\b%d\b' % idx, wat))
+        # the note's question — is idx called or in a table — answered from ONE scan of the module, taken at the first
+        # rewire (a rewire replaces its target's own body; the bodies it writes call $vs_* helpers by name, so no other
+        # function's references move). MEASURED before (cProfile, a hello's 1.4 MB module): two whole-text regexes a
+        # rewire, 9,633 findall calls, 2.9 s of the transform's 7.6
+        if refset[0] is None:
+            refset[0] = set(int(n) for n in re.findall(r'\bcall (\d+)\b', wat))
+            for line in re.findall(r'\(elem[^\n]*', wat):
+                refset[0].update(int(n) for n in re.findall(r'\b(\d+)\b', line))
+        refs = idx in refset[0]
         print(f'rewired {target} (func {idx}){"" if refs else " -- note: no call site and no table entry in this program (unused here, or inlined into every caller, which a rewire cannot reach)"}',
               file=sys.stderr)
         return idx

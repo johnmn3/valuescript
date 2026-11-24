@@ -9,19 +9,20 @@ Analysis only: no fix is proposed or chosen here. The fix options come next, fro
 - **Pair:** compiled on main's pair, valuescript.wasm d96a5aa51e72963b with core d05c7d289148e479.
 - **Run:** `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y` with chunk-lines 250000. This is the serial leg; no mesh.
 
-| run | wall | maxrss | output vs C reference |
-|---|---|---|---|
-| serial 1 | 55,883 ms | 1,284,168 KB | identical |
-| serial 2 | 53,872 ms | 1,167,700 KB | identical |
-| serial 3 | 52,808 ms | 1,167,692 KB | identical |
-| guest-profiled (1 ms) | 71,278 ms | — | identical |
-| C reference (`gcc -O3`, 1 worker) | 20 ms | — | — |
+| run                               | wall      | maxrss       | output vs C reference |
+| --------------------------------- | --------- | ------------ | --------------------- |
+| serial 1                          | 55,883 ms | 1,284,168 KB | identical             |
+| serial 2                          | 53,872 ms | 1,167,700 KB | identical             |
+| serial 3                          | 52,808 ms | 1,167,692 KB | identical             |
+| guest-profiled (1 ms)             | 71,278 ms | —            | identical             |
+| C reference (`gcc -O3`, 1 worker) | 20 ms     | —            | —                     |
 
 The vanilla program is about 2,650× slower than C. That is about 106 µs per row, and about 1.17 GB resident for a 6.8 MB input.
 
 **Profile:** wasmtime's guest profiler, run on a copy whose `_start` returns instead of calling `proc_exit` (otherwise the profile is never written). It took 62,517 weighted samples.
 
-**Names:** the profile's function numbers are *defined-function* indices, so absolute index = profile index + 21 imports.
+**Names:** the profile's function numbers are _defined-function_ indices, so absolute index = profile index + 21 imports.
+
 - This program links over the whole artifact: its 16,968 functions match the old valuescript.wasm signature for signature, and the program's own 88 functions follow them.
 - The artifact names come from the o4c land's `valuescript.names`, shifted by its one inserted function at old index 1071.
 - The kernel range (316–1338) is named by aligning its signature sequence against `kernel.wasm`'s 1,716 functions. Names are in the keystream rebuild's order: 925 aligned, 878 of them size-agreeing.
@@ -29,16 +30,16 @@ The vanilla program is about 2,650× slower than C. That is about 106 µs per ro
 
 ## Where the time goes — self time by family (`categories.txt`)
 
-| family | self |
-|---|---|
-| THE TALLY (`tl_*`, `tally_*`) | **33.7%** |
-| allocator: pages, bitmaps, free, region checks | **20.3%** |
-| SHA-256 block sealing / canonical hashing | **10.9%** |
+| family                                                      | self      |
+| ----------------------------------------------------------- | --------- |
+| THE TALLY (`tl_*`, `tally_*`)                               | **33.7%** |
+| allocator: pages, bitmaps, free, region checks              | **20.3%** |
+| SHA-256 block sealing / canonical hashing                   | **10.9%** |
 | keystream (`eek_pool_fill`, `ks_on`, `ks_load*`, `ks_fill`) | **10.5%** |
-| collections (vec/slot builders) | 5.2% |
-| **the program and vs.core together** | **4.6%** |
-| debug trace (`w7dbg_trace`, in the allocator path) | 1.7% |
-| other (mostly allocator size helpers) | 13.1% |
+| collections (vec/slot builders)                             | 5.2%      |
+| **the program and vs.core together**                        | **4.6%**  |
+| debug trace (`w7dbg_trace`, in the allocator path)          | 1.7%      |
+| other (mostly allocator size helpers)                       | 13.1%     |
 
 Memory management (tally + allocator + its helpers) is well over half the run. The program's own computation is under 5%.
 

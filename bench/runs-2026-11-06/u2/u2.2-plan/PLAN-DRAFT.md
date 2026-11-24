@@ -1,11 +1,11 @@
 # U2.2 PLAN-DRAFT — lanes, order, contracts, decisions
 
-*Planner draft at branch `claude/vs-1brc-o4c` HEAD `6567536a` (maps read at
+_Planner draft at branch `claude/vs-1brc-o4c` HEAD `6567536a` (maps read at
 `11b29751fb3a` / `bb4813bbd43e` / `9fb32dd21` — every lane re-greps its own rows before
 editing; line numbers below are the maps' HEAD lines). Inputs: U2.2-CHANGES.md (frozen),
 the eight area maps (CF ×2, F6/FWD, EMIT, TOOL, F4, F5, LV, TUP), U2.1-RESULT.md §5.
 Nothing here amends the frozen list: every (c) item in §4 that changes a row's shape must
-be written into U2.2-CHANGES.md (rule 22) before the affected lane starts.*
+be written into U2.2-CHANGES.md (rule 22) before the affected lane starts._
 
 ## 1. The lanes
 
@@ -16,6 +16,7 @@ shared form in two different pairs (seqkind family, core dispatchers) are **one 
 spanning both pairs**, so the form still has exactly one editor across the unit.
 
 ### L-TOOL — tooling, drivers, ledgers (no mint; live on edit)
+
 - **Rows:** §1e SW (nine switches), B7 (`transform.py`), DRV (driver repoint), LEDG
   coordination.
 - **Owns:** `vs/scripts/vs-wasm-leg` — `GUEST_SWITCHES` :1557, header list :377-381
@@ -31,6 +32,7 @@ spanning both pairs**, so the form still has exactly one editor across the unit.
 - **validate_in:** static / both (end-to-end switch proof rides pair 1).
 
 ### L-WALK — canonical form, source arms, stage set (analyzer/macros walk core)
+
 - **Rows:** CF, ARM, ST (§1a).
 - **Owns:** `analyzer.vs` — `f1-on?` :3885, `f1-has?` :4182, `f1-step-kind` :4200,
   `f1-site` :4218-4255, `f1-emit` :4331, `f1-walk` :4362, `f1-walk-top` :4404,
@@ -50,6 +52,7 @@ spanning both pairs**, so the form still has exactly one editor across the unit.
 - **validate_in:** both (session baselines first; the gate is probe-pair).
 
 ### L-AGG — F5a aggregation recognition (macros, new forms only)
+
 - **Rows:** F5a (§1a).
 - **Owns:** `macros.vs` — `agg-walk-form` (new) + its emission helpers, tier-1 helper
   `add-row__agg`, the site-entry var-identity check form (shared shape, §3 C-9);
@@ -65,6 +68,7 @@ spanning both pairs**, so the form still has exactly one editor across the unit.
 - **validate_in:** probe-pair.
 
 ### L-ENGINE — F6 parallel fold (F6-0 measurement, F6a classifier, F6c core engine)
+
 - **Rows:** F6-0 (measurement, no source edit), F6a, F6c (§1a/§1d); `docs/semantics.md`
   §Parallel dispatch text (§1e, wording gated on DEC F6-2).
 - **Owns:** `macros.vs` — the S1–S4 site classifier (new forms beside `auto-walk-fold`),
@@ -89,6 +93,7 @@ spanning both pairs**, so the form still has exactly one editor across the unit.
 - **validate_in:** probe-pair (pair 3); F6-0 static.
 
 ### L-HOOKFWD — the `->>` hook retarget, cost-gate deletion, def-elision proof
+
 - **Rows:** HOOK, FWD (§1a). **FWD has exactly one owner: this lane** (the fold/split
   map's prompt also carried FWD; the CF map covers it too — both are superseded by this
   assignment).
@@ -115,6 +120,7 @@ spanning both pairs**, so the form still has exactly one editor across the unit.
 - **validate_in:** probe-pair (pair 3).
 
 ### L-EMIT — jit_wasm.vs + wasm/backend.vs twins
+
 - **Rows:** F3r′, OP68, WHY (§1b); F3e's emitter half is verification-only (the IR half
   is L-PORTPASS's); F2's emitter consumers are verified, edited only if pair 1's why-read
   names one.
@@ -139,6 +145,7 @@ spanning both pairs**, so the form still has exactly one editor across the unit.
   `61a516ab`; the rest probe-pair).
 
 ### L-PORTPASS — the clobox pre-pass sequence + F4 byte windows (port, pair 1)
+
 - **Rows:** F3e (IR half), F2 (`sr_root`), F4 (`bw_root`, `rt-text-ascii-base`) (§1b/§1c).
 - **Owns:** `program_runtime.vs` — `clobox` :15991 (the **only** editor of this form:
   sequence inliner → F3e unique-slot → F2 `sr_root` → F4 `bw_root`, after
@@ -159,7 +166,9 @@ spanning both pairs**, so the form still has exactly one editor across the unit.
 - **validate_in:** probe-pair (pair 1).
 
 ### L-SEQPORT — the shared port dispatchers: LVp (kind 5, pair 1) → TUP + DOOR (kind 4, pair 2)
+
 One lane, two waves, because these forms serve both kinds and may have only one editor.
+
 - **Rows:** LVp, TUP (TUP-1…TUP-5), DOOR (§1c).
 - **Owns (port):** `seqkind` :23599-23605, `seqn` :23606-23608, `seqat` :23609-23611,
   `eqv_m` :23638-23712, `wide_of` :13542-13601, `coll_hash` :13604-13610, `hc_kind`
@@ -188,7 +197,9 @@ One lane, two waves, because these forms serve both kinds and may have only one 
 - **validate_in:** probe-pair (pairs 1 and 2 respectively).
 
 ### L-CORE — core.vs views and tuples: LV + SPL (pair 1) → TUPc (pair 2)
+
 One lane, two waves — same one-editor reason as L-SEQPORT (§3 C-4).
+
 - **Rows:** LV, SPL (§1d, pair 1); TUPc (§1d, pair 2).
 - **Owns (core.vs):** the line view's new forms beside THE LINE RANGE :16186-16337
   (constructor, `prog-h-*` door — never an `rt-*` session defn, LV L3), its caches,
@@ -227,6 +238,7 @@ One lane, two waves — same one-editor reason as L-SEQPORT (§3 C-4).
 - **validate_in:** both.
 
 ### L-PSCR — F5p port table + mesh obligations (pair 2, mesh leg pair 3)
+
 - **Rows:** F5p (§1c), F5-MESH.
 - **Owns:** `program_runtime.vs` — the `vs.ThreadUnsafePscr/*` rows (new names only:
   claim F5p-1, `open!`/`close!` + FRAME check + frame layout F5p-2, the one
@@ -244,6 +256,7 @@ One lane, two waves — same one-editor reason as L-SEQPORT (§3 C-4).
 - **validate_in:** probe-pair (pair 2 serial parts; mesh leg on pair 3).
 
 ### L-HINT — field hints and the typed-literal arm (pair 2)
+
 - **Rows:** HINT (§1a).
 - **Owns:** `analyzer.vs` — `native-field-hints` :2636-2652, `lit-meta-wrap`
   :1641-1650; `macros.vs` — `-leg-coerce` :1916, `-leg-hint-code` :1925,
@@ -266,11 +279,11 @@ is impossible without it); **LV-0 probe** (§4, DEC LV-4) runs on the installed 
 its answer is written into U2.2-CHANGES; both censuses are re-grepped/remapped at HEAD
 and amended (rule 22); WHY's static name-source experiment runs (DEC EMIT-6).
 
-| Wave | Rows (CHANGES §2) | Lanes in parallel | Why this order |
-|---|---|---|---|
+| Wave              | Rows (CHANGES §2)                                                              | Lanes in parallel                                                                                                | Why this order                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Pair 1** (§2.3) | CF, ARM, ST, F2, F4, LV, SPL, switch plumbing (+ LVp, F3e-IR, WHY — see below) | L-TOOL (done pre-wave), L-WALK, L-PORTPASS, L-SEQPORT (kind 5), L-CORE (LV/SPL), L-EMIT (WHY + F3e verification) | ARM(a) cannot be written before LV-0 settles the view's representation — they land together so the why-read can judge both. LVp rides pair 1 although §2.3 names only LV/SPL: LV's `=`/hash/seq go through the port (DEC LV-6, settled). F3e precedes F2 inside `clobox` (PLAN.md:62 sequence). WHY precedes pair 1's own step — the `VS_RUNG=why` read on arm (a) is meaningless while every frame prints `fn/<arity>`. Gate: why-read names **no reason other than F5's missing table**; anything else joins pair 1's list before F5 is written. |
-| **Pair 2** (§2.4) | + F5, TUP, DOOR, HINT | L-AGG, L-PSCR, L-SEQPORT (kind 4 + DOOR), L-CORE (TUPc), L-HINT, L-EMIT (OP68, F3r′ start) | F5's tier emission needs ARM's landed arm table + CF's stage records (pair 1) as its input contract. OP68 lands with F5, its only consumer (tier-1 key base is `rt-addr`). TUPc rides pair 2 although §2.4 doesn't name it: `rt-indexed?` may answer true for a tuple only with `cnt` and `prog--nth--2` armed in the same landing (§0 item 5; DEC TUP-9, settled). The `sst_alloc_t` arity edit (port + macros + core callers) is one atomic edit across L-SEQPORT/L-HINT/L-CORE in this wave. |
-| **Pair 3** (§2.5) | + F6, HOOK, FWD — the tests run on it | L-ENGINE, L-HOOKFWD, L-PSCR (mesh leg), L-EMIT (F3r′ bar) | F6a-2 cannot be written without F5a's predicate (pair 2). HOOK's deletion is safe only because F6's engine is the parallel path replacing `auto-par>>`. FWD's consumer is F6c's seeding. Inside the pair: L-HOOKFWD retires the `auto_par_fuse` "inverts" clause **before** L-ENGINE moves `=>>`'s dispatch under that test. F3r′'s test file runs here; its bar is graded at the landing. |
+| **Pair 2** (§2.4) | + F5, TUP, DOOR, HINT                                                          | L-AGG, L-PSCR, L-SEQPORT (kind 4 + DOOR), L-CORE (TUPc), L-HINT, L-EMIT (OP68, F3r′ start)                       | F5's tier emission needs ARM's landed arm table + CF's stage records (pair 1) as its input contract. OP68 lands with F5, its only consumer (tier-1 key base is `rt-addr`). TUPc rides pair 2 although §2.4 doesn't name it: `rt-indexed?` may answer true for a tuple only with `cnt` and `prog--nth--2` armed in the same landing (§0 item 5; DEC TUP-9, settled). The `sst_alloc_t` arity edit (port + macros + core callers) is one atomic edit across L-SEQPORT/L-HINT/L-CORE in this wave.                                                    |
+| **Pair 3** (§2.5) | + F6, HOOK, FWD — the tests run on it                                          | L-ENGINE, L-HOOKFWD, L-PSCR (mesh leg), L-EMIT (F3r′ bar)                                                        | F6a-2 cannot be written without F5a's predicate (pair 2). HOOK's deletion is safe only because F6's engine is the parallel path replacing `auto-par>>`. FWD's consumer is F6c's seeding. Inside the pair: L-HOOKFWD retires the `auto_par_fuse` "inverts" clause **before** L-ENGINE moves `=>>`'s dispatch under that test. F3r′'s test file runs here; its bar is graded at the landing.                                                                                                                                                         |
 
 Session-first (§2.1/§2.2): every `core.vs` row goes per-form in THE SESSION first
 (L-CORE, L-ENGINE's core rows); compiler/emitter/macro rows go to the probe pairs. The
@@ -360,7 +373,7 @@ L-ENGINE's engine forms, sequenced after L-CORE's wave rows).
   **stateless** (1 map, 2 filter, 3 remove, 6 keep, 7 mapcat — today's
   `prog-h-xf-par-safe?` true set, which becomes the column's stateless row),
   **split-merge** (16 dedupe, 17 distinct), **sequential** (everything else), plus
-  **`:per-chunk`** as a *site* recipe (decision (d): `=>>`'s documented per-chunk
+  **`:per-chunk`** as a _site_ recipe (decision (d): `=>>`'s documented per-chunk
   semantics, semantics.md:571-574), never a twentieth kind. L-WALK's ST stage list and
   L-ENGINE's F6a-4 veto read the same table: kinds 4 take / 8 take-while veto a fold
   (plus `halt-when` and any rf not proven `reduced`-free), `:per-chunk` sites exempt.
@@ -390,8 +403,10 @@ Dispositions: **(a)** SETTLED-BY-RECORD (citation + the answer it dictates) ·
 (c) 46** of 63 entries (two entries each merge an LV+TUP duplicate, counted once).
 
 ### CF reconciliation — the two CF maps disagree, and it matters
+
 The `u22-readers` copy and the `u22-plan-areas` copy are **not two readings of one
 map**; the union below is what the plan folds in, with the supported reading named:
+
 1. **Completeness.** The readers copy (13,066 B) ends mid-sentence in HOOK-1's test
    with a literal `...[truncated 13571 chars]` as its last line — it has **no HOOK-2,
    no FWD row, no collisions, no decision list**. The plan-areas copy (415 lines) is
@@ -425,7 +440,7 @@ map**; the union below is what the plan folds in, with the supported reading nam
    `prog-h-hof-xfstep`/`xfdone`. **Supported: plan-areas** (named forms + lines);
    L-WALK/L-ENGINE mirror the five-slot layout as loop locals.
 6. **Partition doors.** Readers ARM-1/ARM-2: partition of a line view → (a), F-C1a
-   carrier → (b). LV's map adds: vanilla's partition carrier over a *view* is arm
+   carrier → (b). LV's map adds: vanilla's partition carrier over a _view_ is arm
    (a)'s shape to recognise. Both stand, distinguished by parent: view parent → (a),
    vector parent (`prog-h-lzpvcells`) → (b). Written into C-2.
 7. **HOOK shape.** Readers split HOOK-1 (retarget) / HOOK-2 (gate deletion);
@@ -436,6 +451,7 @@ map**; the union below is what the plan folds in, with the supported reading nam
    (§1); L-ENGINE consumes its edge record via C-11.
 
 ### CF (plan-areas D1–D5 + readers-only references + mechanics)
+
 - **CF-D1** `rt-reduce`: runtime value in core.vs, or compile-time-only spelling the
   lowering consumes? (plan-areas D1; readers D1 same question). Evidence both ways:
   brief §2.3/§2.1 name `rt-reduce*` "the native loop"; CHANGES §1d has **no**
@@ -489,6 +505,7 @@ map**; the union below is what the plan folds in, with the supported reading nam
   in THE SESSION) before the fixture is written.
 
 ### F6 / fold-split (7)
+
 - **F6-1** K floor's swap analog: (g2) fixes K = `(max floor (ceil-div N P))` and
   names Eve's ten-times rule "as measured in U2.0", but no VS swap-cost number is
   banked (U2.0 2d banked a 1.9 scaling ratio only). (a) F6-0's protocol
@@ -498,9 +515,9 @@ map**; the union below is what the plan folds in, with the supported reading nam
 - **F6-2** `pmap-sync` re-pin: contract-only (combiner binds where the engine
   engages; standalone 3-arity keeps today's eager body) vs behaviour change
   (`prog--pmap-sync--3` combines standalone partials). Evidence: semantics.md:547-549
-  + core.vs:6267-6268 pin today's contract to VSv1 / `fin_u6_semantics`; no F6 site
-  needs (b). **(c) OPERATOR-ONLY** — the §1e semantics.md rewrite cannot be finalised
-  until answered.
+  - core.vs:6267-6268 pin today's contract to VSv1 / `fin_u6_semantics`; no F6 site
+    needs (b). **(c) OPERATOR-ONLY** — the §1e semantics.md rewrite cannot be finalised
+    until answered.
 - **F6-3** S4's set: "the associative reducers" names no list (PLAN.md:365; brief §4).
   (a) lattice-provable `+`/`*` only, (b) auto-par-fuse phase-4's known-associative set
   (`+ * min max conj`, into-shaped merges; docs/auto-par-fuse/README.md:101),
@@ -528,10 +545,11 @@ map**; the union below is what the plan folds in, with the supported reading nam
   switch-semantics question. **(c) OPERATOR-ONLY.**
 
 ### TOOL (OD-1–OD-6)
+
 - **TOOL-1** B7 mechanism: (A) emitter discipline only (tier 2 never inlines a
   `ThreadUnsafe_` set; transform.py unchanged — spends nothing but leaves no
-  tripwire), (B) transform gains a name channel and *excludes*, (C) same channel,
-  transform *refuses* (FATAL). transform.py selects by index alone (:283-297); its
+  tripwire), (B) transform gains a name channel and _excludes_, (C) same channel,
+  transform _refuses_ (FATAL). transform.py selects by index alone (:283-297); its
   `.names` sidecar carries no kernel names by design (:986-988, L05).
   **(c) OPERATOR-ONLY** — first build the fixture against a real linked module's WAT
   (TOOL first step 2): if no name channel exists in the real artifact, B/C are
@@ -547,10 +565,10 @@ map**; the union below is what the plan folds in, with the supported reading nam
   precedent is a boot cell. **(c) OPERATOR-ONLY** — L-CORE specifies; L-TOOL forwards
   the value verbatim either way.
 - **TOOL-4** Self-test strength: CHANGES' checks (`--print-argv`, `--self-test` case
-  1) cannot catch a missing array member (case 1 builds its expectation from
-  `guest_env_args` itself, :3374). Accept as-is, or add a case (set `VS_F5`, assert
-  `--env VS_F5=` in `--print-argv` output + cache key changes)? **(c) OPERATOR-ONLY**
-  — (B) makes Unit 1's measured defect mechanically unrepeatable.
+  1. cannot catch a missing array member (case 1 builds its expectation from
+     `guest_env_args` itself, :3374). Accept as-is, or add a case (set `VS_F5`, assert
+     `--env VS_F5=` in `--print-argv` output + cache key changes)? **(c) OPERATOR-ONLY**
+     — (B) makes Unit 1's measured defect mechanically unrepeatable.
 - **TOOL-5** Driver repoint ownership: tooling lane / coordinator-as-setup / each
   lane itself. **(c) OPERATOR-ONLY** — this plan provisionally assigns L-TOOL (row
   DRV) because every probe-pair validation rides `pair.sh`; (C) re-derives the same
@@ -560,6 +578,7 @@ map**; the union below is what the plan folds in, with the supported reading nam
   **(c) OPERATOR-ONLY** (scheduling) — this plan puts it in the pre-wave (§2).
 
 ### EMIT (D1–D8)
+
 - **EMIT-1** Where F2/F3e-IR live: clobox (port) vs analyzer vs jit_wasm pre-pass.
   **(a) SETTLED-BY-RECORD** — PLAN.md:62 gives the explicit sequence + file:line
   (inliner → F3e → F2 → F4 inside `clobox`, after `(il_root root)`) and the brief §4
@@ -609,17 +628,18 @@ map**; the union below is what the plan folds in, with the supported reading nam
   its test (§2.5 "the tests run on it"), bar graded at the landing.
 
 ### F4 / byte-windows (D1–D6)
+
 - **F4-1** What gates `bw_root`: unconditional like the inliner (no `VS_` string
   exists anywhere in program_runtime.vs today), compiler-side read
   (`w5-f3-read-mask` pattern) with the port pass always on, or a new in-kernel env
-  read (no precedent in the file). The done bar's `VS_F4=0` A/B needs *some* off
+  read (no precedent in the file). The done bar's `VS_F4=0` A/B needs _some_ off
   position. **(c) OPERATOR-ONLY.**
 - **F4-2** Fused scan: port call on `$lf_find` :23746 (no emitter work; a call per
   scan, against §2.4's "one call-free loop") vs emitter-inline SWAR with `i64.ctz`
   (PLAN :63 + brief's "inline scan"; needs an emitter row the frozen list does not
   name — a rule-22 miss to record if chosen). **(c) OPERATOR-ONLY.**
 - **F4-3** Inline scan's final-word discipline: mask to valid length (PLAN :347 —
-  stated for the *file-range* source) vs `$lf_find`'s bound discipline (load only
+  stated for the _file-range_ source) vs `$lf_find`'s bound discipline (load only
   when `i + 8 ≤ n`, byte tail). Both sound for a leaf window. **(c) OPERATOR-ONLY.**
 - **F4-4** `key-base`/`key-len` home: core.vs beside `bw-view`, a port export, or
   pure macros-side rewrite targets with no definition. PLAN :358 names the
@@ -631,12 +651,13 @@ map**; the union below is what the plan folds in, with the supported reading nam
   inline (today's `six_class` caller pattern, gate :22101). The stale-word hazard
   (INDEX WORD header :86478-86480; PLAN C-1.3) constrains both. **(c)
   OPERATOR-ONLY** — `bytewin_test`'s rows differ by the answer.
-- **F4-6** Fused door's pin discipline: the door *is* `leaf_addr` :23738 (pin held
+- **F4-6** Fused door's pin discipline: the door _is_ `leaf_addr` :23738 (pin held
   across the loop, `pm_enter`/`pm_unpin` as in `cs_find` :23793) vs `bw_root` emits
   its own admission under the F5 frame's existing pin. The arm-1 comment
   (macros.vs:3081) names the base computation but no pin. **(c) OPERATOR-ONLY.**
 
 ### F5 / aggregation-tables (D-F5-1–D-F5-6)
+
 - **F5-1** Which form `agg-walk-form` recognises: (i) the agg arm runs **before** CF
   normalisation in the hook and stamps its sites `no-fuse` (PLAN §2.D's forms are
   source text; P2's trigger is a source-level shape), or (ii) it reads CF's
@@ -670,6 +691,7 @@ map**; the union below is what the plan folds in, with the supported reading nam
   **(c) OPERATOR-ONLY** — small, but every P2 site crosses this seam.
 
 ### LV (unclear array, 10 bullets → 11 entries; LV-7/LV-9 merge TUP duplicates)
+
 - **LV-1** Cache location: closure slot (LZSQ precedent, core.vs:1405-1418 /
   `cv_lzhead` program_runtime.vs:21733-21739) vs a cache built in the port itself.
   CHANGES puts the caches in core.vs, LVp puts `seqat` in the port, K4 forbids an
@@ -732,6 +754,7 @@ map**; the union below is what the plan folds in, with the supported reading nam
   the attribution this item lacks.
 
 ### TUP (unclear array, 12 bullets; TUP-7/TUP-8 merged into LV-7/LV-9 above)
+
 - **TUP-1** `VS_TUPLE=force`: mechanism and "the whole vector deftest set" both
   undefined (brief :445, :1181; PLAN :738, :769; CHANGES :61). TUP's proposed
   mechanism (typed-literal arm treats every vector literal ≤ 127 elements as
@@ -778,44 +801,44 @@ map**; the union below is what the plan folds in, with the supported reading nam
 
 From U2.1-RESULT.md §5, each gap assigned or explicitly excluded:
 
-| Gap (§5) | Rides | Why |
-|---|---|---|
-| **Map rows** — `map-reduce-kv` 2,109 B, `map-reduce-entries` 3,258 B per entry vs < 1,024 bar | **NOT-U2.2** (split below) | §5 names two next steps; neither is a CHANGES row. |
-| ↳ cheaper MapEntry via the tuple | **NOT-U2.2** | TUP's MAPENTRY analysis: feasible but **not in the frozen list**; a 392 B struct rounds to the 576-B class, taking entries 3,258 → ≈2,679 B — still above the bar; needs a third tuple kind (typed, REF fields, per-ref `tally_store`), a flag keeping `mentp`/class apart from a `[k v]` tuple, and turns two census "none" rows into arms. It is not on the 1BRC path. Recommendation carried: a later unit's row on this basis (rule 22). |
-| ↳ per-step key decoding from the kernel's key vector (two port exports, ≈690 B/entry expected) | **NOT-U2.2** | Named in §5 as a next step; no §1c row carries it and no lane above owns `hm_keys` decoding. |
-| **`sst_alloc_t` flags operand** (sstruct-tuple's RED row) | **L-SEQPORT, pair 2** (TUP-3) | It *is* a CHANGES row (§1c TUP: "the flags operand (U2.1's K6a)"); the kernel half landed in U2.1, the rig `code5_alloc_flags` turns GREEN on this lane's static check. The three-site arity edit is contract C-5. |
-| **K7** — transduce kept 105.6 B/element vs < 4 B (and `iterate-take-lazy`'s kept 792 B, same retention) | **NOT-U2.2** | §5: the per-chunk tally scope measured +125 % of the step loop against a 5 % bar and **was not applied** — the fix route itself failed its measurement, and CHANGES carries no K7/tally-scope row. Needs a re-measured design, not a lane. |
-| **K8 local multi-arity fn** — 2.06× vs 2× bar (0 B/call; the last 3 % is the `afn_pick` list walk) | **NOT-U2.2** | No CHANGES row touches `afn_pick` or multi-arity dispatch; it is a 3 % miss on a landed mechanism, not a U2.2 shape. |
-| **CORE-3's three NR rows** (string by characters, list by nodes, `re-seq` as a cursor) | **NOT-U2.2** | §5: they need **new program_runtime exports**; the rows are drafted in `u2.1/core3/port-rows.txt` but CHANGES §1c carries no such row. Correct today through `seq`. They are a port-row amendment (rule 22) if the operator wants them in a later unit. |
-| **cat over a lazy inner coll** (walks its cells; ≈ +30 % on xf_bench3's juxt-first-sequence-mapcat row, reviewer estimate, unmeasured) | **NOT-U2.2** | No CHANGES row; ST's `mapcat`/`cat` lowering (L-WALK) is over the fused arms, not the lazy-cell walk §5 names, and the +30 % is an estimate with no measurement behind it. |
-| Older-than-U2.1 reds (`up1_value_model`, `async_protocol_pins` on `strict-equal?`; `pkt_b3_bodies` on `java.lang.Double/def-nan`) | **NOT-U2.2** | §5: red in the same form on Unit 1's pair; pre-existing, no row. They stay named so pair-3's test run is not read as regressing them. |
+| Gap (§5)                                                                                                                               | Rides                         | Why                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Map rows** — `map-reduce-kv` 2,109 B, `map-reduce-entries` 3,258 B per entry vs < 1,024 bar                                          | **NOT-U2.2** (split below)    | §5 names two next steps; neither is a CHANGES row.                                                                                                                                                                                                                                                                                                                                                                                           |
+| ↳ cheaper MapEntry via the tuple                                                                                                       | **NOT-U2.2**                  | TUP's MAPENTRY analysis: feasible but **not in the frozen list**; a 392 B struct rounds to the 576-B class, taking entries 3,258 → ≈2,679 B — still above the bar; needs a third tuple kind (typed, REF fields, per-ref `tally_store`), a flag keeping `mentp`/class apart from a `[k v]` tuple, and turns two census "none" rows into arms. It is not on the 1BRC path. Recommendation carried: a later unit's row on this basis (rule 22). |
+| ↳ per-step key decoding from the kernel's key vector (two port exports, ≈690 B/entry expected)                                         | **NOT-U2.2**                  | Named in §5 as a next step; no §1c row carries it and no lane above owns `hm_keys` decoding.                                                                                                                                                                                                                                                                                                                                                 |
+| **`sst_alloc_t` flags operand** (sstruct-tuple's RED row)                                                                              | **L-SEQPORT, pair 2** (TUP-3) | It _is_ a CHANGES row (§1c TUP: "the flags operand (U2.1's K6a)"); the kernel half landed in U2.1, the rig `code5_alloc_flags` turns GREEN on this lane's static check. The three-site arity edit is contract C-5.                                                                                                                                                                                                                           |
+| **K7** — transduce kept 105.6 B/element vs < 4 B (and `iterate-take-lazy`'s kept 792 B, same retention)                                | **NOT-U2.2**                  | §5: the per-chunk tally scope measured +125 % of the step loop against a 5 % bar and **was not applied** — the fix route itself failed its measurement, and CHANGES carries no K7/tally-scope row. Needs a re-measured design, not a lane.                                                                                                                                                                                                   |
+| **K8 local multi-arity fn** — 2.06× vs 2× bar (0 B/call; the last 3 % is the `afn_pick` list walk)                                     | **NOT-U2.2**                  | No CHANGES row touches `afn_pick` or multi-arity dispatch; it is a 3 % miss on a landed mechanism, not a U2.2 shape.                                                                                                                                                                                                                                                                                                                         |
+| **CORE-3's three NR rows** (string by characters, list by nodes, `re-seq` as a cursor)                                                 | **NOT-U2.2**                  | §5: they need **new program_runtime exports**; the rows are drafted in `u2.1/core3/port-rows.txt` but CHANGES §1c carries no such row. Correct today through `seq`. They are a port-row amendment (rule 22) if the operator wants them in a later unit.                                                                                                                                                                                      |
+| **cat over a lazy inner coll** (walks its cells; ≈ +30 % on xf_bench3's juxt-first-sequence-mapcat row, reviewer estimate, unmeasured) | **NOT-U2.2**                  | No CHANGES row; ST's `mapcat`/`cat` lowering (L-WALK) is over the fused arms, not the lazy-cell walk §5 names, and the +30 % is an estimate with no measurement behind it.                                                                                                                                                                                                                                                                   |
+| Older-than-U2.1 reds (`up1_value_model`, `async_protocol_pins` on `strict-equal?`; `pkt_b3_bodies` on `java.lang.Double/def-nan`)      | **NOT-U2.2**                  | §5: red in the same form on Unit 1's pair; pre-existing, no row. They stay named so pair-3's test run is not read as regressing them.                                                                                                                                                                                                                                                                                                        |
 
 ## 6. U2.1 lessons checklist
 
-*Verbatim in every lane brief above; a lane that cannot check a line stops and reports
-rather than working around it.*
+_Verbatim in every lane brief above; a lane that cannot check a line stops and reports
+rather than working around it._
 
 - [ ] **Core spellings inside vs.core:** `num-long`, not `long`; `rt-ident?`, not
-  `identical?` — names that resolve in a program may name nothing inside the corpus
-  (U2.1 charged 30 min, three stops, to exactly this).
+      `identical?` — names that resolve in a program may name nothing inside the corpus
+      (U2.1 charged 30 min, three stops, to exactly this).
 - [ ] **Declare forward references** and **run `tools/preflight-mint.py` before every
-  corpus mint** (FORWARD-UNDECLARED / FORWARD-NEW; the preflight exists because of a
-  6-minute mint stop and a 3-minute relink stop).
+      corpus mint** (FORWARD-UNDECLARED / FORWARD-NEW; the preflight exists because of a
+      6-minute mint stop and a 3-minute relink stop).
 - [ ] **A `try` in core.vs lowers into lifted closures** — add no `try` in core.vs;
-  if one is unavoidable, the mesh-hook audit (transform.py HOOK_CALLERS) must cover
-  the lifted `clo-*` functions. (The F5 arm's `try`/`finally` is program code, not
-  core — the lesson binds only where a part lands in core.vs, and none is planned.)
+      if one is unavoidable, the mesh-hook audit (transform.py HOOK_CALLERS) must cover
+      the lifted `clo-*` functions. (The F5 arm's `try`/`finally` is program code, not
+      core — the lesson binds only where a part lands in core.vs, and none is planned.)
 - [ ] **THE SESSION runs the old kernel/pair** — emitter and kernel-port changes
-  (L-EMIT, L-PORTPASS, L-SEQPORT, L-PSCR) validate on **probe pairs**, never on
-  session behaviour; session-first applies to core.vs forms only.
+      (L-EMIT, L-PORTPASS, L-SEQPORT, L-PSCR) validate on **probe pairs**, never on
+      session behaviour; session-first applies to core.vs forms only.
 - [ ] **Deleted names come off `toolchain/serving-names.txt` and
-  `.unresolved-callees`** in the same edit (32 stale serving names stopped a link in
-  8 s in U2.1). Applies to HOOK's deletions and any rename; `sst_alloc_t` keeps its
-  name precisely so neither file moves for it.
+      `.unresolved-callees`** in the same edit (32 stale serving names stopped a link in
+      8 s in U2.1). Applies to HOOK's deletions and any rename; `sst_alloc_t` keeps its
+      name precisely so neither file moves for it.
 - [ ] **`frame-create` is link-renamed in THE SESSION** — session probes of frame
-  shapes need `ses-frame-create` doubles (u2.1/core.md L2), and any measurement
-  needing real frames or `vs.memstat`/`lap!` (LV-0, WHY's experiment) runs as a
-  compiled program on the installed pair, not in the session.
+      shapes need `ses-frame-create` doubles (u2.1/core.md L2), and any measurement
+      needing real frames or `vs.memstat`/`lap!` (LV-0, WHY's experiment) runs as a
+      compiled program on the installed pair, not in the session.
 
 ## 7. Risks that change the plan
 
@@ -858,6 +881,6 @@ rather than working around it.*
 - **Unfused-path memory is the maxrss bar's real risk.** Any door miss, `VS_F6=0`
   run or deopt rerun fills LV's string cache at ≈ today's vector cost (323 MB at
   500k; U2.0-RESULT.md:57) against done-bar maxrss 98 MiB at 500k/1w. The bar
-  therefore grades the door's *hit rate on vanilla*, not the table's size (≈303 KB)
+  therefore grades the door's _hit rate on vanilla_, not the table's size (≈303 KB)
   — a single missed door on vanilla's path fails the unit's headline numbers, which
   is why pair 1's why-read gate (§2) exists.

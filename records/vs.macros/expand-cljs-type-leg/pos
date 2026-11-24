@@ -1,21 +1,9 @@
 == fn
 vs-pos 1 relative
-345 2 -21 19 -21 37 vs.macros/-make-vector
-362 2 2 3 3 87 vs.macros/-list3
-364 2 3 49 3 74
-373 2 -20 44 -20 126 vs.macros/-leg-field-impls*
-392 2 3 11 3 86
-399 2 2 3 3 87 vs.macros/-list3
-401 2 -20 35 -20 127 vs.macros/-vec2
-435 2 2 3 3 87 vs.macros/-list3
-535 2 -32 15 -32 47 vs.macros/-leg-field-impls
-544 2 2 3 3 87 vs.macros/-list3
-627 2 -16 15 -9 22
-634 2 -24 15 -21 39
-636 2 -8 5 -8 36 vs.macros/-make-list
-710 2 -12 34 -10 81 vs.macros/-acc6
-716 2 -8 5 -8 36 vs.macros/-make-list
-787 2 -10 41 -10 56 vs.macros/-kw
-795 2 -8 5 -8 36 vs.macros/-make-list
-818 2 2 3 3 87 vs.macros/-list3
-829 0 0 0 0 0
+b0+15 2 2 11 2 58
+b0+23 2 2 3 3 87 vs.macros/-list3
+b0+25 2 3 49 3 74
+b0+31 2 -18 17 -18 131 vs.macros/-acc-push
+b0+47 2 3 11 3 86
+b0+51 2 2 3 3 87 vs.macros/-list3
+b0+448 0 0 0 0 0

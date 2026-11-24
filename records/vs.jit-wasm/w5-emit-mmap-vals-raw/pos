@@ -1,19 +1,19 @@
 == fn
 vs-pos 1 relative
-341 2 2 3 6 24
-409 2 3 11 3 36
-417 2 3 16 3 35 vs.jit-wasm/ir-call-argc
-587 2 3 11 3 36
-618 2 -2 5 -2 14
-620 2 4 7 4 51
-622 2 -5 15 -5 77 vs.jit-wasm/call-arg
-686 2 4 7 4 51
-700 2 -2 5 -2 14
-701 2 -1 47 -1 59 vs.jit-wasm/w5-op
-864 2 -2 5 -2 14
-866 2 5 24 5 39 vs.jit-wasm/w5-op
-880 2 -2 5 -2 14
-883 2 6 14 6 21
-901 2 -2 5 -2 14
-937 2 2 3 6 24
-938 0 0 0 0 0
+b0+11 2 -4 48 -4 60 vs.jit-wasm/w5-op
+b0+79 2 3 11 3 36
+b0+87 2 3 16 3 35 vs.jit-wasm/ir-call-argc
+b0+248 2 3 11 3 36
+b0+279 2 -4 19 -4 34 vs.jit-wasm/w5-op
+b0+281 2 4 7 4 51
+b0+283 2 -5 5 -5 14 vs.jit-wasm/call-arg
+b0+335 2 4 7 4 51
+b0+346 2 -4 19 -4 34 vs.jit-wasm/w5-op
+b0+347 2 5 13 5 23
+b0+510 2 -4 19 -4 34 vs.jit-wasm/w5-op
+b0+512 2 5 24 5 39 vs.jit-wasm/w5-op
+b0+523 2 -4 19 -4 34 vs.jit-wasm/w5-op
+b0+526 2 6 14 6 21
+b0+544 2 -4 19 -4 34 vs.jit-wasm/w5-op
+b0+580 2 -4 48 -4 60 vs.jit-wasm/w5-op
+b0+581 0 0 0 0 0

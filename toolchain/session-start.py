@@ -584,9 +584,33 @@ def mode_exec(opts, cmds):
         shutil.rmtree(work, ignore_errors=True)
     return 0 if rc == 0 else 1
 
+# a metadata prefix is `^tag`, `^:kw` or a `^{…}` map (one level of braces): MEASURED 2026-11-22, `\^\S+` stopped a map at
+# its first space, so two `(defn ^{:private true} …)` forms read as one name `true}` and the harvest refused the file
+DEF_HEAD = re.compile(r'\s*\((defn-?|def|defmacro|defonce|defmulti|deftype|defrecord|defprotocol)\s+'
+                      r'(?:\^(?:\{[^{}]*\}|\S+)\s+)*([^\s()\[\]{}]+)')
+
+def duplicate_defs(forms):
+    """[(name, [form indices])] for every name two top-level forms define (empty when none)"""
+    seen = {}
+    for i, f in enumerate(forms):
+        m = DEF_HEAD.match(f)
+        if m:
+            seen.setdefault(m.group(2), []).append(i)
+    return [(nm, ix) for nm, ix in seen.items() if len(ix) > 1]
+
 def mode_harvest(opts, specs):
     """THE LANE LOOP: <path>=<logical> per edited file — the records a file mint of it would write, by the session"""
     report = {}
+    # eve's family is minted by toolchain/eve-mint only: THE SESSION here runs without the macros posture, so it writes
+    # every fn module in the LINK flavor (no invoke.d0-d3: backend.vs invoke-defns), and the ABI loader gives such a record
+    # no row — its Var never publishes and every by-name call throws its name. MEASURED 2026-11-23: vs.interop's
+    # register-class! harvested so (a2ba00de61) threw at all 97 of eve's install statements calling it (547 traps, each a
+    # name loaded without a row), and an eve install's E row named only the stream's LAST module (vs-embed)
+    eve = {l.strip() for l in open(os.path.join(HERE, 'eve-closure.txt')) if l.strip()}
+    bad = [sp.split('=', 1)[1] for sp in specs if sp.split('=', 1)[1] in eve]
+    if bad:
+        raise SystemExit(f'harvest: {", ".join(bad)} — eve-closure sources; mint them with toolchain/eve-mint (the whole '
+                         'closure, on the dev image), which writes the loader flavor the install needs')
     # every file the closure reaches is harvested too: a caller left out would keep its old record and be re-stamped
     _, _, _, _, closure_files, _ = partition(opts.records, opts.ns, cache_dir(opts.cache), True)
     named = [sp.split('=', 1)[1] for sp in specs]
@@ -606,6 +630,13 @@ def mode_harvest(opts, specs):
         base = os.path.basename(path)
         shutil.copy(path, os.path.join(work, base))
         forms = split_forms_text(open(path, encoding='utf-8').read())
+        dup = duplicate_defs(forms)
+        if dup:
+            # a file's records are one per name: a second top-level form of one name is silently one record (the other
+            # form's body under a hashed export) and every call site of the name binds to neither. MEASURED 2026-11-22:
+            # jit_wasm.vs's w5-emit-bit-operand defined twice harvested stale 0, and the link read `UNRESOLVED x6`
+            raise SystemExit(f'harvest: {path} defines a name twice — ' +
+                             '; '.join(f'{nm} at forms {", ".join(map(str, ix))}' for nm, ix in dup))
         ns = next((f for f in forms if f.lstrip().startswith('(ns ')), None)
         if ns is None:
             raise SystemExit(f'harvest: {path} has no (ns …) form')

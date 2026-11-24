@@ -1,0 +1,557 @@
+diff --git a/adapters/crypto/vshost/src/eve/crypto.lpy b/adapters/crypto/vshost/src/eve/crypto.lpy
+new file mode 100644
+index 0000000..8b3a3c3
+--- /dev/null
++++ b/adapters/crypto/vshost/src/eve/crypto.lpy
+@@ -0,0 +1,86 @@
++(ns eve.crypto
++  "eve's crypto feature (adapters/README.md) on basilisp under CPython for WASI: adapters/crypto/python without its
++   libcrypto rows — CPython for WASI has no foreign-function module, so the system's OpenSSL cannot load, and the
++   python adapter's own fallback is what runs: SHA-256 / SHA-384 / SHA-512 (hashlib), HMAC-SHA256 (hmac.digest), the
++   big-integer and edwards25519 rows over Python's int; AES-256-CTR, AES-256-GCM and Ed25519 eve.net.portable-crypto's
++   (Ed25519's verify first refuses what eve.net.ed25519/well-formed? refuses, as the python adapter's); XXH3 portable;
++   random bytes the process feature's. Bytes are vectors of 0..255 in and out."
++  (:import hashlib hmac)
++  (:require [eve.host-completion] ; interns +' -' *' on this seat (basilisp.core has none)
++            [eve.net.bigops :as bo]
++            [eve.net.edwards :as edw]
++            [eve.net.gcm :as gcm]
++            [eve.net.portable-crypto :as p]
++            [eve.net.ed25519 :as ed]
++            [eve.process :as process]))
++
++(defn- b [bs] (python/bytes (python/list bs)))
++
++(defn sha256 "the 32-byte digest" [bs] (vec (.digest (hashlib/sha256 (b bs)))))
++
++(defn hmac-sha256 "RFC 2104 over SHA-256" [key msg] (vec (hmac/digest (b key) (b msg) "sha256")))
++
++(defn aes256-ctr "data XOR the AES-256-CTR keystream from the 16-byte iv under a 32-byte key" [key iv data]
++  (p/aes256-ctr key iv data))
++
++(defn xxh3-128 "the 16-byte XXH3-128 digest, big-endian hi then lo (portable: CPython has none)" [bs] (p/xxh3-128 bs))
++(defn random-bytes "n bytes of the operating system's entropy" [n] (process/random-bytes n))
++
++
++(defn- seed-of [seed]
++  (let [seed (vec seed)]
++    (when-not (= 32 (count seed))
++      (throw (ex-info (str "ed25519: a seed is 32 bytes, not " (count seed)) {:count (count seed)})))
++    seed))
++
++(defn ed25519-public-key "the 32-byte public key of a 32-byte secret seed" [seed]
++  (p/ed25519-public-key (seed-of seed)))
++
++(defn ed25519-sign "the 64-byte signature of the message under a 32-byte secret seed" [seed msg]
++  (p/ed25519-sign (seed-of seed) (vec msg)))
++
++(defn ed25519-verify "is sig a valid signature of the message under the 32-byte public key" [pub msg sig]
++  (boolean (and (ed/well-formed? pub sig) (p/ed25519-verify pub (vec msg) sig))))
++
++;; ── the aegis clear-evaluation rows: SHA-384 (hashlib), the big-integer and edwards25519 rows
++;; over Python's int (pow for the exponentiation and the inverse) through eve.net.bigops / eve.net.edwards
++;; The big-integer rows are promoting arithmetic by contract (+' -' *': the operator's 2026-11-07
++;; arithmetic decision, doc/arithmetic-overflow.md — checked + - * throw past i64 on every host, the
++;; primed ops promote). A 32-byte value is ~2^256, so this ops map and the :from-be fold name the
++;; primed ops; with the checked + and * the fold threw ArithmeticException at load (edwards' make reads
++;; (from-be P-BE)) — F-LPY-CRYPTO-FROM-BE-OVERFLOW; the same change as lane-m/lpy-standing d847c0760e.
++;; The names are written basilisp.core-qualified: the completion interns them into basilisp.core when it
++;; loads, and a namespace refers basilisp.core's vars when its ns form starts — before its :require
++;; runs — so a bare +' resolves only when something loaded the completion earlier (measured: required
++;; first, bare +' is 'unable to resolve symbol'). The :require of eve.host-completion makes the vars exist.
++(def ^:private OPS
++  (bo/complete
++   {:int (fn [n] n)
++    :from-be (fn [bs] (reduce (fn [acc b] (basilisp.core/+' (basilisp.core/*' acc 256) b)) 0 bs))
++    :to-be (fn [x len] (bo/to-be-by {:int identity :mod mod :quot quot} identity x len))
++    :add basilisp.core/+' :sub basilisp.core/-' :mul basilisp.core/*' :quot quot :mod mod
++    :modpow (fn [b e m] (python/pow b e m))
++    :modinv (fn [a m] (try (python/pow a -1 m) (catch python/ValueError _ nil)))
++    :even? even? :zero? zero? :eq =}))
++(def ^:private ED (edw/make OPS))
++(defn sha384 "the 48-byte SHA-384 digest" [bs] (vec (.digest (hashlib/sha384 (b bs)))))
++(defn modpow "base^exp mod n over big-endian bytes; the result is as long as n" [base exp n] (bo/modpow-bytes OPS base exp n))
++(defn modmul "a·b mod n over big-endian bytes; the result is as long as n" [a b n] (bo/modmul-bytes OPS a b n))
++(defn modinv "a^-1 mod n over big-endian bytes, or nil when gcd(a, n) ≠ 1" [a n] (bo/modinv-bytes OPS a n))
++(defn ed25519-scalarmult "the encoding of [s]P: s 32 little-endian bytes, P a 32-byte encoding" [s p] ((:scalarmult ED) s p))
++(defn ed25519-mul-add "the encoding of [a]P + [b]Q" [a p b q] ((:mul-add ED) a p b q))
++(defn x25519 "X25519 (RFC 7748): the 32-byte u-coordinate of [k]u, k and u 32 little-endian bytes" [k u] ((:x25519 ED) k u))
++(defn sha512 "the 64-byte SHA-512 digest" [bs] (vec (.digest (hashlib/sha512 (b bs)))))
++
++(defn aes256-gcm-seal "AES-256-GCM: ciphertext ‖ 16-byte tag (eve.net.gcm over the CTR row)" [key iv aad pt]
++  (gcm/seal aes256-ctr key iv aad pt))
++
++(defn aes256-gcm-open "the plaintext of AES-256-GCM ciphertext ‖ tag, or nil when it does not authenticate"
++  [key iv aad sealed]
++  (gcm/open aes256-ctr key iv aad sealed))
++
++(defn ed25519-map-to-point
++  "the 32-byte encoding of clear_cofactor(map_to_curve(u0) + map_to_curve(u1)) on edwards25519 (RFC 9380 G.2.1–G.2.2),
++   u0 and u1 32 little-endian bytes (bit 255 dropped) — eve.net.portable-crypto's map over this adapter's modpow"
++  [u0 u1]
++  (p/ed25519-map-to-point u0 u1 modpow))
+diff --git a/adapters/journal-file/vshost/src/eve/journal_file.lpy b/adapters/journal-file/vshost/src/eve/journal_file.lpy
+new file mode 100644
+index 0000000..6ecf8bd
+--- /dev/null
++++ b/adapters/journal-file/vshost/src/eve/journal_file.lpy
+@@ -0,0 +1,168 @@
++(ns eve.journal-file
++  "The commit journal's file handle (eve.atom's durability mode): an
++   append-only per-domain file beside the domain root, holding commit
++   records only. This host: basilisp under CPython for WASI — an os fd
++   (WASI file I/O), positioned with lseek. CPython for WASI has no fcntl,
++   and a lock taken inside the module would exclude nobody, so the
++   journal's lock is the host's: a `journal` frame of the vs.host bridge
++   (eve.region/host-op!, adapters/region/vshost), lock / unlock by path,
++   which the host (valuescript's hosts/lpy/lpy_host.py) takes as an fcntl
++   POSIX lock (LOCK_EX) on its own fd for the path — the lock
++   adapters/journal-file/python takes in-process, so a WASI seat
++   serializes with every other seat on the journal. The paths are the
++   host's (the host maps the domain's directory at the same path).
++
++   Record format (identical bytes on every host):
++     [magic i32][len i32][epoch i32][table-len i32][table bytes][crc32 i32]
++   magic = \"EVJ1\" (0x45564A31); all integers big-endian; len counts the
++   bytes after itself (epoch + table-len + table + crc); the CRC-32
++   covers the epoch..table-end bytes. The commit point is lock, write
++   blocks, force slab, append record, force journal — eve.atom runs
++   that sequence over this file.
++
++   binascii.crc32 (CPython for WASI has no zlib; the same CRC-32, the
++   same value as zlib.crc32) returns the UNSIGNED checksum; the record stores the
++   signed i32, so conversions happen at the boundary (to-signed)."
++  (:require [eve.host :refer [locking]]
++            [eve.mem :as mem]
++            [eve.deftype-proto.data :as d]
++            [eve.region :as region])
++  (:import os binascii struct))
++
++(def ^:private journal-magic 0x45564A31)   ;; "EVJ1"
++(def ^:private journal-table-bytes (* d/MAX_ATOM_SLOTS d/ATOM_SLOT_SIZE))
++
++(defn- to-signed
++  "An unsigned 32-bit CRC value as the signed i32 the record stores."
++  [u]
++  (if (>= u 2147483648) (- u 4294967296) u))
++
++(defn- bytes-slice
++  "Python bytes slicing through __getitem__ (basilisp has no aget for
++   Python bytes)."
++  [b a z]
++  ((python/getattr b "__getitem__") (python/slice a z)))
++
++(defn open-journal
++  "Open (creating if needed) the journal file at PATH for read+write.
++   Returns the file handle {:fd :path}."
++  [path]
++  {:fd (os/open (str path) (bit-or os/O_RDWR os/O_CREAT) 420)   ;; 0644
++   :path (str path)})
++
++(defn with-journal-lock
++  "Run F holding the journal file's exclusive lock: the host's fcntl
++   POSIX lock on the journal's path."
++  [{:keys [fd path]} f]
++  (locking fd
++    (region/host-op! "journal" "lock" path)
++    (try (f) (finally (region/host-op! "journal" "unlock" path)))))
++
++(defn journal-record-of
++  "The commit record for an explicit EPOCH and TABLE (Python bytes)."
++  [epoch table]
++  (let [tlen (python/len table)
++        len  (+ 4 4 tlen 4)
++        out  (bytearray)]
++    (.extend out (struct/pack ">iiii" journal-magic len (int epoch) tlen))
++    (.extend out table)
++    (.extend out (struct/pack ">i" (to-signed (binascii/crc32 (bytes-slice (python/bytes out) 8 (+ 16 tlen))))))
++    (python/bytes out)))
++
++(defn journal-record
++  "The commit record for ROOT-R's CURRENT epoch and atom table."
++  [root-r]
++  (journal-record-of (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET)
++                     (python/bytes (mem/-read-bytes root-r d/ATOM_TABLE_START journal-table-bytes))))
++
++(defn- read-all
++  "The journal file's whole content as Python bytes."
++  [{:keys [fd]}]
++  (let [size (.-st_size (os/fstat fd))
++        buf  (bytearray)]
++    (os/lseek fd 0 os/SEEK_SET)
++    (loop [left size]
++      (if (pos? left)
++        (let [chunk (os/read fd (min left 1048576))]
++          (if (zero? (python/len chunk))
++            (python/bytes buf)
++            (do (.extend buf chunk)
++                (recur (- left (python/len chunk))))))
++        (python/bytes buf)))))
++
++(defn journal-scan
++  "Scan the journal's records in order. Returns {:newest {:epoch :table}
++   :oldest epoch :torn? bool} — a record is accepted iff its framing
++   survives (magic + length in range) and its CRC matches; a record whose
++   framing survives but whose CRC fails is SKIPPED (its length still
++   advances the scan); a framing failure ends the scan. The table is
++   Python bytes, ready for eve.mem/-write-bytes!."
++  [h]
++  (let [data (read-all h)
++        total (python/len data)]
++    (loop [pos 0 newest nil oldest nil torn? false]
++      (let [remaining (- total pos)]
++        (cond
++          (< remaining 8)
++          {:newest newest :oldest oldest
++           :torn? (or torn? (pos? remaining))}
++
++          :else
++          (let [magic (first (struct/unpack_from ">i" data pos))
++                len   (first (struct/unpack_from ">i" data (+ pos 4)))]
++            (if (or (not= magic journal-magic)
++                    (not (pos? len))
++                    (> len (- remaining 8)))
++              {:newest newest :oldest oldest :torn? true}
++              (let [epoch (first (struct/unpack_from ">i" data (+ pos 8)))
++                    tlen  (first (struct/unpack_from ">i" data (+ pos 12)))]
++                (if (> (+ 4 4 tlen 4) len)
++                  {:newest newest :oldest oldest :torn? true}
++                  (let [stored (first (struct/unpack_from ">i" data (+ pos 16 tlen)))
++                        calc   (to-signed (binascii/crc32 (bytes-slice data (+ pos 8) (+ pos 16 tlen))))]
++                    (if (= stored calc)
++                      (recur (+ pos 8 len)
++                             {:epoch epoch
++                              :table (bytes-slice data (+ pos 16) (+ pos 16 tlen))}
++                             (or oldest epoch)
++                             torn?)
++                      (recur (+ pos 8 len) newest oldest true))))))))))))
++
++(defn- write-all
++  "Write all of Python-bytes B to FD at its current position."
++  [fd b]
++  (let [total (python/len b)]
++    (loop [off 0]
++      (when (< off total)
++        (recur (+ off (os/write fd (bytes-slice b off total))))))))
++
++(defn journal-append!
++  "Write BYTES (Python bytes) at the end of the journal file. Does not
++   force — the caller forces at the commit point."
++  [{:keys [fd]} b]
++  (os/lseek fd 0 os/SEEK_END)
++  (write-all fd b))
++
++(defn journal-write-at!
++  "Write BYTES (Python bytes) at absolute offset POS."
++  [{:keys [fd]} b pos]
++  (os/lseek fd (int pos) os/SEEK_SET)
++  (write-all fd b))
++
++(defn journal-truncate!
++  "Truncate the journal file to zero length (no force; the caller
++   forces as part of its checkpoint/recovery sequence)."
++  [{:keys [fd]}]
++  (os/ftruncate fd 0))
++
++(defn journal-force!
++  "Force the journal file to storage. os.fsync forces data and
++   metadata alike — FULL? is ignored (the stronger force is taken on
++   both paths)."
++  [{:keys [fd]} full?]
++  (os/fsync fd))
++
++(defn journal-close!
++  "Close the journal file; never throws."
++  [{:keys [fd]}]
++  (try (os/close fd) (catch python/Exception _ nil)))
+diff --git a/adapters/process/vshost/src/eve/process.lpy b/adapters/process/vshost/src/eve/process.lpy
+new file mode 100644
+index 0000000..dee1d4b
+--- /dev/null
++++ b/adapters/process/vshost/src/eve/process.lpy
+@@ -0,0 +1,105 @@
++(ns eve.process
++  "eve's process primitives (HOST-CONTRACT §5) over Python's (basilisp) under CPython for
++   WASI: the clock, a thread's identity, sleep, a periodic timer, a hook at normal exit, and
++   files' existence, their exclusive creation and directories, and standard input's lines.
++
++   CPython for WASI starts no thread, so the periodic timer is the one thread's: start-timer!
++   records it and its due calls run where this seat waits — in sleep-ms!, the only place a
++   one-thread seat blocks — and in run-due-timers!, for a loop that waits elsewhere. A domain's
++   heartbeat (eve.atom, every 10 s) therefore beats while the program sleeps or pumps, and a
++   program that computes for longer than the period beats late, never concurrently.
++
++   Standard input carries the host's frame answers on this host (eve.region, adapters/region/
++   vshost): read-line is the process's, and a program that reads it takes what the bridge reads."
++  (:refer-clojure :exclude [read-line])
++  (:import atexit os os.path sys threading time))
++
++(defn now-ms []
++  (python/int (* 1000 (time/time))))
++
++(defn thread-id
++  "The identity a pinned epoch is kept under (threads share a worker slot)."
++  []
++  (threading/get-ident))
++
++
++
++(def ^:private timers (volatile! {}))   ;; handle -> {:period ms :next ms :f f}
++(def ^:private next-handle (volatile! 0))
++
++(defn run-due-timers!
++  "Call every timer whose time has come, once, and schedule its next call; the number called."
++  []
++  (let [now (now-ms)
++        due (filterv (fn [[_ t]] (<= (:next t) now)) @timers)]
++    (doseq [[h t] due]
++      (when (contains? @timers h)
++        (vswap! timers assoc-in [h :next] (+ now (:period t)))
++        ((:f t))))
++    (count due)))
++
++(defn sleep-ms!
++  "Block this thread for about ms milliseconds, running the timers that fall due meanwhile."
++  [ms]
++  (let [until (+ (now-ms) ms)]
++    (loop []
++      (run-due-timers!)
++      (let [now (now-ms)
++            nxt (reduce min until (map :next (vals @timers)))]
++        (when (< now until)
++          (time/sleep (/ (max 0 (- (min nxt until) now)) 1000.0))
++          (recur))))))
++
++(defn start-timer!
++  "Call f every period-ms until stop-timer! — from this thread, where it waits (sleep-ms!,
++   run-due-timers!). Returns the host's handle."
++  [period-ms f]
++  (let [h (vswap! next-handle inc)]
++    (vswap! timers assoc h {:period period-ms :next (+ (now-ms) period-ms) :f f})
++    h))
++
++(defn stop-timer! [h]
++  (when h
++    (vswap! timers dissoc h)))
++
++(defn on-process-exit!
++  "Run f when the process exits normally."
++  [f]
++  (atexit/register f))
++
++(defn file-exists? [path]
++  (os.path/exists path))
++
++(defn create-exclusive!
++  "Create the file at path, empty, if no file is there — one atomic step
++   against every other process: true for the process that created it, false
++   when it already existed (an mmap domain's creator is the one that gets true).
++   Here: os.open O_CREAT|O_EXCL."
++  [path]
++  (try (os/close (os/open path (bit-or os/O_CREAT os/O_EXCL os/O_WRONLY))) true
++       (catch python/FileExistsError _ false)))
++
++(defn ensure-parent-dir!
++  "Create the directory a domain's files live in (the default domain's ./eve/)."
++  [base-path]
++  (let [root-file (str base-path ".root")]
++    (os/makedirs (os.path/dirname (os.path/abspath root-file)) ** :exist-ok true)))
++
++(defn identity-hash
++  "An object's identity hash: equal for one object, whatever its own equality
++   or hash (a host object may answer none) — what eve's reference table keys
++   by (FORMAT-DECISIONS.md §9)."
++  [x]
++  (python/id x))
++
++(defn random-bytes
++  "n bytes from the operating system's entropy (os.urandom), as a vector of 0..255 — the one crypto input no portable
++   code can supply (eve.crypto/random-bytes)"
++  [n]
++  (vec (os/urandom n)))
++
++(defn read-line
++  "the next line of the process's standard input, its line end dropped; nil at the end of the input. Blocking"
++  []
++  (let [l (.readline sys/stdin)]
++    (when (pos? (python/len l)) (.rstrip l "\r\n"))))
+diff --git a/adapters/region/vshost/src/eve/region.lpy b/adapters/region/vshost/src/eve/region.lpy
+new file mode 100644
+index 0000000..11016fe
+--- /dev/null
++++ b/adapters/region/vshost/src/eve/region.lpy
+@@ -0,0 +1,156 @@
++(ns eve.region
++  "eve's regions (eve.mem's IMemRegion and IHostAtomics; HOST-CONTRACT §1-2) on basilisp under CPython for WASI,
++   which has no ctypes, no mmap and no threads: no code inside the module can map a file or make an atomic operation
++   on another process's memory. A file-backed region is therefore its host's: each operation is one frame of the
++   vs.host bridge (valuescript's vs/src/vs/host.vs, family `region`) on fd 1, its answer one JSON line on fd 0, and the
++   host (valuescript's hosts/lpy/lpy_host.py) makes the operation on its own MAP_SHARED mapping of the file with the
++   system libatomic and futex — the same calls adapters/region/ctypes makes in-process. So the atomics are real
++   atomics on the shared file, and a WASI body sits in the same domain as every other seat.
++
++     ESC _ vshost SP [rid,\"region\",verb,arg…] ESC \\        {\"t\":\"ans\",\"r\":rid,\"v\":value} (or \"error\":why)
++
++   verbs: open path size → handle · load-i32/i64 h off · store-i32/i64 h off v · cas-i32/i64 h off expected desired
++   (the witness) · add-i32/i64 h off delta (the old value) · xchg-i32 h off v · wait-i32 h off expected timeout-ms
++   (\"ok\" \"not-equal\" \"timed-out\") · notify-i32 h off n · read h off len (base64) · write h off base64 ·
++   sync h · sync-range h off len.
++
++   One request is outstanding at a time (this module has one thread), so an answer is the next line on fd 0. Under no
++   host — the stock wasmtime CLI — the first open fails loudly: no host serves op family :region.
++
++   make-heap-region is in-module: a bytearray this one thread alone reaches, so a load or store is the operation and
++   a wait whose word still holds its value times out at once (nothing else can change it)."
++  (:refer-clojure :exclude [aget aset alength byte-array int-array long-array object-array
++                            into-array unchecked-byte unchecked-int unchecked-long
++                            unchecked-inc-int unsigned-bit-shift-right long double class
++                            locking transient persistent! conj! assoc! bytes objects
++                            const-bytes const-objects])
++  (:require
++   [eve.host :refer [aget aset alength byte-array int-array long-array object-array
++                     into-array unchecked-byte unchecked-int unchecked-long
++                     unchecked-inc-int unsigned-bit-shift-right long double class locking
++                     transient persistent! conj! assoc! bytes objects const-bytes
++                     const-objects]]
++   [eve.mem :as mem :refer [-byte-length -load-i32 -store-i32! -cas-i32!
++                     -add-i32! -sub-i32! -exchange-i32! -load-i64 -store-i64! -cas-i64!
++                     -add-i64! -sub-i64! -wait-i32! -notify-i32! -supports-watch?
++                     -read-bytes -write-bytes! -atomic-rmw? -with-file-lock]])
++  (:import array base64 json math struct sys))
++
++;; Every region has atomic RMW unless it says otherwise.
++(extend-protocol mem/IHostAtomics
++  Object
++  (-atomic-rmw? [_] true)
++  (-with-file-lock [_ _byte-off f] (f)))
++
++(def ^:private esc (python/chr 27))
++(def ^:private next-rid (volatile! 0))
++
++(defn host-op!
++  "One operation of `family` (a string) on the host: the frame out on fd 1, its answer read from fd 0; the answer's
++   value. eve.journal-file (adapters/journal-file/vshost) takes its lock through it."
++  [family verb & args]
++  (let [rid (vswap! next-rid inc)]
++    (.write sys/stdout (str esc "_vshost " (json/dumps (python/list (concat [rid family verb] args))) esc "\\"))
++    (.flush sys/stdout)
++    (let [line (.readline sys/stdin)
++          m (when (pos? (count line)) (try (json/loads line) (catch python/Exception _ nil)))]
++      (cond
++        (not (and (instance? python/dict m) (= "ans" (.get m "t")) (= rid (.get m "r"))))
++        (throw (python/OSError (str "eve.region: no host serves op family :" family " (verb " verb ", fd 0 answered "
++                                    (pr-str (subs line 0 (min 120 (count line)))) ")")))
++        (some? (.get m "error"))
++        (throw (python/OSError (str "eve.region: the host refused " family " " verb ": " (.get m "error"))))
++        :else (.get m "v")))))
++
++(defn- op! [verb & args] (apply host-op! "region" verb args))
++
++(defn- timeout-arg [ms] (if (or (nil? ms) (and (float? ms) (math/isinf ms))) nil ms))
++
++(deftype VshostRegion [h size]
++  mem/IMemRegion
++  (-byte-length [_] size)
++  (-load-i32 [_ off] (op! "load-i32" h off))
++  (-store-i32! [_ off v] (op! "store-i32" h off (unchecked-int v)) nil)
++  (-cas-i32! [_ off expected desired] (op! "cas-i32" h off (unchecked-int expected) (unchecked-int desired)))
++  (-add-i32! [_ off delta] (op! "add-i32" h off (unchecked-int delta)))
++  (-sub-i32! [_ off delta] (op! "add-i32" h off (unchecked-int (- delta))))
++  (-exchange-i32! [_ off v] (op! "xchg-i32" h off (unchecked-int v)))
++  (-load-i64 [_ off] (op! "load-i64" h off))
++  (-store-i64! [_ off v] (op! "store-i64" h off (unchecked-long v)) nil)
++  (-cas-i64! [_ off expected desired] (op! "cas-i64" h off (unchecked-long expected) (unchecked-long desired)))
++  (-add-i64! [_ off delta] (op! "add-i64" h off (unchecked-long delta)))
++  (-sub-i64! [_ off delta] (op! "add-i64" h off (unchecked-long (- delta))))
++  (-wait-i32! [_ off expected timeout-ms]
++    (keyword (op! "wait-i32" h off (unchecked-int expected) (timeout-arg timeout-ms))))
++  (-notify-i32! [_ off n] (op! "notify-i32" h off (if (number? n) (int n) 2147483647)))
++  (-supports-watch? [_] true)
++  (-read-bytes [_ off len] (array/array "b" (base64/b64decode (op! "read" h off len))))
++  (-write-bytes! [_ off src]
++    (op! "write" h off (.decode (base64/b64encode (python/bytes src)) "ascii"))
++    nil)
++  mem/ISyncableRegion
++  (-sync! [_] (op! "sync" h) nil)
++  (-sync-range! [_ off len] (op! "sync-range" h off len) nil))
++
++(defn- wait-local [cur expected]
++  (if (not= cur (unchecked-int expected)) :not-equal :timed-out))
++
++(deftype HeapRegion [buf size]
++  mem/IMemRegion
++  (-byte-length [_] size)
++  (-load-i32 [_ off] (first (struct/unpack-from "<i" buf off)))
++  (-store-i32! [_ off v] (struct/pack-into "<i" buf off (unchecked-int v)) nil)
++  (-cas-i32! [_ off expected desired]
++    (let [cur (first (struct/unpack-from "<i" buf off))]
++      (when (= cur (unchecked-int expected)) (struct/pack-into "<i" buf off (unchecked-int desired)))
++      cur))
++  (-add-i32! [_ off delta]
++    (let [cur (first (struct/unpack-from "<i" buf off))]
++      (struct/pack-into "<i" buf off (unchecked-int (+ cur delta)))
++      cur))
++  (-sub-i32! [this off delta] (-add-i32! this off (- delta)))
++  (-exchange-i32! [_ off v]
++    (let [cur (first (struct/unpack-from "<i" buf off))]
++      (struct/pack-into "<i" buf off (unchecked-int v))
++      cur))
++  (-load-i64 [_ off] (first (struct/unpack-from "<q" buf off)))
++  (-store-i64! [_ off v] (struct/pack-into "<q" buf off (unchecked-long v)) nil)
++  (-cas-i64! [_ off expected desired]
++    (let [cur (first (struct/unpack-from "<q" buf off))]
++      (when (= cur (unchecked-long expected)) (struct/pack-into "<q" buf off (unchecked-long desired)))
++      cur))
++  (-add-i64! [_ off delta]
++    (let [cur (first (struct/unpack-from "<q" buf off))]
++      (struct/pack-into "<q" buf off (unchecked-long (+ cur delta)))
++      cur))
++  (-sub-i64! [this off delta] (-add-i64! this off (- delta)))
++  (-wait-i32! [_ off expected _timeout-ms] (wait-local (first (struct/unpack-from "<i" buf off)) expected))
++  (-notify-i32! [_ _off _n] 0)
++  (-supports-watch? [_] true)
++  (-read-bytes [_ off len] (array/array "b" (python/bytes (.__getitem__ buf (python/slice off (+ off len))))))
++  (-write-bytes! [_ off src]
++    (let [b (python/bytes src)]
++      (.__setitem__ buf (python/slice off (+ off (python/len b))) b))
++    nil)
++  mem/ISyncableRegion
++  (-sync! [_] nil)
++  (-sync-range! [_ _off _len] nil))
++
++(defn open-mmap-region
++  "Open (or create) a file-backed region of size-bytes at path-str, mapped MAP_SHARED by the host. The file grows to
++   size-bytes when it is shorter and is never truncated."
++  ([path-str size-bytes] (open-mmap-region path-str size-bytes nil))
++  ([path-str size-bytes opts]
++   (when (:lustre? opts)
++     (throw (python/NotImplementedError "eve on basilisp (WASI): no lustre regions")))
++   (VshostRegion. (op! "open" path-str size-bytes) size-bytes)))
++
++(defn make-heap-region
++  "An IMemRegion over a zero-initialized buffer of size-bytes, this module's own."
++  [size-bytes]
++  (HeapRegion. (python/bytearray size-bytes) size-bytes))
++
++(defn lustre-region?
++  "true for a region whose atomics are fcntl byte-range locks (a Lustre mount)."
++  [_r]
++  false)
+diff --git a/hosts.edn b/hosts.edn
+index 6a4729a..07e6157 100644
+--- a/hosts.edn
++++ b/hosts.edn
+@@ -78,6 +78,13 @@
+         "adapters/core/clojure/src" "adapters/completion/basilisp/src" "adapters/coll/basilisp/src" "adapters/slab/heap/src" "adapters/region/ctypes/src"
+         "adapters/encoding/python/src" "adapters/int32/portable/src" "adapters/codec/byte-array/src" "adapters/process/python/src" "adapters/gc/python/src" "adapters/thread/python/src"
+         "adapters/types/basilisp/src" "adapters/journal-file/python/src" "adapters/http-server/python/src" "adapters/flat-io/portable/src"]
++ ;; basilisp on CPython for WASI (no ctypes, mmap, fcntl or threads): the :lpy row with the region, the journal lock
++ ;; crypto and the process primitives (a one-thread timer) from adapters/*/vshost — the region and the lock are the host's, over the vs.host frame bridge
++ ;; (valuescript hosts/lpy/lpy_host.py makes them on its own MAP_SHARED mappings with libatomic and futex)
++ :lpy-wasi ["apps/network-atoms/src" "adapters/slab-io/protocol/src" "adapters/http/python/src" "adapters/crypto/vshost/src" "adapters/crypto/portable/src"
++        "adapters/core/clojure/src" "adapters/completion/basilisp/src" "adapters/coll/basilisp/src" "adapters/slab/heap/src" "adapters/region/vshost/src"
++        "adapters/encoding/python/src" "adapters/int32/portable/src" "adapters/codec/byte-array/src" "adapters/process/vshost/src" "adapters/gc/python/src" "adapters/thread/python/src"
++        "adapters/types/basilisp/src" "adapters/journal-file/vshost/src" "adapters/http-server/python/src" "adapters/flat-io/portable/src"]
+  :jolt ["apps/network-atoms/src" "adapters/slab-io/protocol/src" "adapters/http/socket/src" "adapters/crypto/jolt/src" "adapters/crypto/portable/src"
+         "adapters/core/clojure/src" "adapters/completion/jolt/src" "adapters/coll/jvm/src" "adapters/slab/heap/src" "adapters/region/jolt-ffi/src"
+         "adapters/encoding/jolt/src" "adapters/int32/jolt/src" "adapters/codec/byte-array/src" "adapters/process/jolt/src" "adapters/gc/jolt/src" "adapters/thread/jvm/src"

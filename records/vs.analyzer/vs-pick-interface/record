@@ -2,18 +2,16 @@ vs-record 1
 name vs.analyzer/vs-pick-interface
 source src/vs/analyzer.vs
 span sha256:9c96b99ee5589335a5f2048786ec4c02715e77121c1a9c573b55d41606b6dba9 316
-order 695
-module fn fn.wasm sha256:44bb805f636c1ee87e66a0fd02ea425a417273abb6b5ebe042ff6e963644e681 992 kind=1
-module clo-fea01e5b1a8bd762 clo-fea01e5b1a8bd762.wasm sha256:170bd394a02f896c17b427a699d260b5ca1fd3ffae4427aa45c20bbd82de6481 418 kind=1 cid=clo-fea01e5b1a8bd762 capc=1 argc=1
+module fn fn.wasm sha256:fa039661d537cc463287c1b1726bda132ba4b8fb6071e10e5ba8c418de6e6e40 1019 kind=1
+module clo-fea01e5b1a8bd762 clo-fea01e5b1a8bd762.wasm sha256:e63fb7dc8f885037c712c8241736153ff2553386ead1a8415892cb0e4c570536 445 kind=1 cid=clo-fea01e5b1a8bd762 capc=1 argc=1
 leaf fn 0 "vs.analyzer/wit-interfaces"
 leaf fn 1 "vs.analyzer/accumulator-count"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer-scope/nsmod-interface"
-leaf fn 4 "clo-fea01e5b1a8bd762"
-leaf fn 5 "vs.analyzer/accumulator-find"
-leaf fn 6 "js-nth"
+leaf fn 3 "clo-fea01e5b1a8bd762"
+leaf fn 4 "vs.analyzer/accumulator-find"
+leaf fn 5 "js-nth"
 leaf clo-fea01e5b1a8bd762 0 "vs.analyzer/wit-name"
-leaf clo-fea01e5b1a8bd762 1 "vs.analyzer-scope/nsmod-interface"
-leaf clo-fea01e5b1a8bd762 2 "values-equal"
+leaf clo-fea01e5b1a8bd762 1 "values-equal"
+inline vs.analyzer-scope/nsmod-interface
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,0 +1,35 @@
+(ns vecp
+  (:require [vs.memstat :as ms]))
+
+(def c0 (vec (range 20000)))
+(def m (count c0))
+
+(defn lap [label n t0]
+  (let [l (ms/lap!) ab (ms/lap-bytes l) a (nth ab 0) us (quot (- (System/nanoTime) t0) 1000)]
+    (println label "B/row" (quot a n) "ns/row" (quot (* 1000 us) n)
+             "allocs-by-class" (subvec l 0 16) "frees" (subvec l 16 32))))
+
+(println "block-sizes" (ms/block-sizes))
+(ms/lap!)
+(def t (System/nanoTime))
+(def r0 (reduce (fn [a l] (+ a 1)) 0 c0))
+(lap "empty" m t)
+(def t (System/nanoTime))
+(def r0b (reduce (fn [a l] (+ a l)) 0 c0))
+(lap "sum" m t)
+(def t (System/nanoTime))
+(def r1 (reduce (fn [a l] (+ a (count [l l]))) 0 c0))
+(lap "vec2-literal" m t)
+(def t (System/nanoTime))
+(def r2 (reduce (fn [a l] (+ a (nth [l l l 1] 3))) 0 c0))
+(lap "vec4-literal" m t)
+(def t (System/nanoTime))
+(def r3 (reduce (fn [a l] (+ a (nth (vector l l l 1) 3))) 0 c0))
+(lap "vector-fn-4" m t)
+(def t (System/nanoTime))
+(def r4 (reduce (fn [a l] (let [[x y] [l 2]] (+ a y))) 0 c0))
+(lap "vec2+destructure" m t)
+(def t (System/nanoTime))
+(def r5 (reduce (fn [a l] (+ a (count (list l l l 1)))) 0 c0))
+(lap "list4" m t)
+(println "check" r0 r0b r1 r2 r3 r4 r5)

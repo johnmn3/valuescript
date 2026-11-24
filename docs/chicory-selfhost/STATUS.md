@@ -48,25 +48,25 @@ files `vs test --list` discovers (at `819a7903b7`: 707 .vs, 14 .cljs; no .clj or
 functions (its dispatch stripped; scratch, not committed) with VS_SOURCE_DIR the file's own directory — renders the VS
 function's answer as the bash prints it, and compares byte for byte, exit code included:
 
-| function | files | equal | differing | bash answers that are non-empty |
-|---|---|---|---|---|
-| file_dialect | 721 | 721 | 0 | 721 |
-| read_dialect | 721 | 721 | 0 | 721 |
-| first_form_is_ns (its exit code) | 721 | 721 | 0 | 720 exit 0, 1 exit 1 |
-| ns_form_src | 721 | 721 | 0 | 720 |
-| code_text | 721 | 721 | 0 | 721 |
-| ns_requires (= requires_of; scripts/cljs-ns requires + the top-level require grep) | 721 | 721 | 0 | 721 |
-| lib_roots | 721 | 721 | 0 | 721 |
-| foreign_dirs | 721 | 721 | 0 | 721 |
-| lib_path (each namespace ns_requires names, with file_dialect) | 721 | 721 | 0 | 707 |
-| lib_chain | 721 | 721 | 0 | 200 |
-| git_deps (scripts/cljs-ns gitdeps) | 721 | 721 | 0 | **0** — main_test's fixture names three |
-| alias_libs | 721 | 721 | 0 | **0** — main_test's fixture spells js/fetch |
-| default_libs | 721 | 721 | 0 | **0** — main_test's fixture spells vs.eve-disk/… |
-| carried_data | 721 | 721 | 0 | 22 |
-| java_scan | 721 | 721 | 0 | 720 |
-| java_libs (java_roots, java_tables, java_regs, java_classes, java_builtin under it) | 721 | 721 | 0 | 720 |
-| cljs_libs (scripts/cljs-ns scan under it) | 721 | 721 | 0 | 14 |
+| function                                                                            | files | equal | differing | bash answers that are non-empty                  |
+| ----------------------------------------------------------------------------------- | ----- | ----- | --------- | ------------------------------------------------ |
+| file_dialect                                                                        | 721   | 721   | 0         | 721                                              |
+| read_dialect                                                                        | 721   | 721   | 0         | 721                                              |
+| first_form_is_ns (its exit code)                                                    | 721   | 721   | 0         | 720 exit 0, 1 exit 1                             |
+| ns_form_src                                                                         | 721   | 721   | 0         | 720                                              |
+| code_text                                                                           | 721   | 721   | 0         | 721                                              |
+| ns_requires (= requires_of; scripts/cljs-ns requires + the top-level require grep)  | 721   | 721   | 0         | 721                                              |
+| lib_roots                                                                           | 721   | 721   | 0         | 721                                              |
+| foreign_dirs                                                                        | 721   | 721   | 0         | 721                                              |
+| lib_path (each namespace ns_requires names, with file_dialect)                      | 721   | 721   | 0         | 707                                              |
+| lib_chain                                                                           | 721   | 721   | 0         | 200                                              |
+| git_deps (scripts/cljs-ns gitdeps)                                                  | 721   | 721   | 0         | **0** — main_test's fixture names three          |
+| alias_libs                                                                          | 721   | 721   | 0         | **0** — main_test's fixture spells js/fetch      |
+| default_libs                                                                        | 721   | 721   | 0         | **0** — main_test's fixture spells vs.eve-disk/… |
+| carried_data                                                                        | 721   | 721   | 0         | 22                                               |
+| java_scan                                                                           | 721   | 721   | 0         | 720                                              |
+| java_libs (java_roots, java_tables, java_regs, java_classes, java_builtin under it) | 721   | 721   | 0         | 720                                              |
+| cljs_libs (scripts/cljs-ns scan under it)                                           | 721   | 721   | 0         | 14                                               |
 
 The same A/B over the **339 further files those chains reach** (286 .vs, 38 .cljc, 12 .cljs, 3 .clj — the corpus's
 .clj and .cljc files are libraries, never tests): file_dialect, read_dialect, first_form_is_ns, ns_form_src, code_text,
@@ -83,6 +83,7 @@ test/vs/main/fixtures/ (every require shape, both dialects, the extension orders
 js/ alias, a default module, THE JAVA and CLJS PRELUDES), scripts/cljs-ns's and the awk's answers on literal texts.
 
 **VS gaps found** (each re-derived here; none is in this lane's files):
+
 1. `.substring`, `.indexOf` and `.lastIndexOf` index **characters**, in a user namespace and a `{:vs/lang true}` one
    alike, while `.charCodeAt`, `.-length` and `.slice` index bytes — docs/semantics.md §Strings says every host method
    is the byte view. `vs run` of a file holding `(def s "héllo") (println (.-length s) (count s) (.substring s 0 3)
@@ -122,6 +123,7 @@ a fresh vs-aot cache (`VS_AOT_CACHE`), the three landed builders as `git show <c
 (a kernel landing; the builder on this branch).
 
 **What was built** (`5ddb471716`). A module with the link's names file beside it is emitted named (`ModC --names`):
+
 - a defined function is the symbol of its label (`F_<mangled label>`, an ordinal on a repeated label, `U_<index>`
   unnamed); a global `pl:init` fills from a literal (`memory.init` of a segment, then the `global.set` within 6
   instructions) is `G_<hash of the segment's bytes and those instructions>`; a data segment is `D_<hash of its bytes>`;
@@ -136,11 +138,11 @@ a fresh vs-aot cache (`VS_AOT_CACHE`), the three landed builders as `git show <c
 
 **Measured** (vs-aot's own lines):
 
-| build | files | compiled | from the object cache | emit | compile | link | wall |
-|---|---|---|---|---|---|---|---|
-| CP12, cold | 974 | 974 | 0 | 12.3 s | 240.7 s | 0.55 s | **253.6 s** |
-| CP13 after CP12 (records-only landing) | 974 | 189 | 785 | 10.5 s | 70.2 s | 0.56 s | **81.3 s** |
-| CP14 after CP13 (kernel landing) | 974 | 3 | 971 | 9.1 s | 15.2 s | 0.61 s | **25.1 s** |
+| build                                  | files | compiled | from the object cache | emit   | compile | link   | wall        |
+| -------------------------------------- | ----- | -------- | --------------------- | ------ | ------- | ------ | ----------- |
+| CP12, cold                             | 974   | 974      | 0                     | 12.3 s | 240.7 s | 0.55 s | **253.6 s** |
+| CP13 after CP12 (records-only landing) | 974   | 189      | 785                   | 10.5 s | 70.2 s  | 0.56 s | **81.3 s**  |
+| CP14 after CP13 (kernel landing)       | 974   | 3        | 971                   | 9.1 s  | 15.2 s  | 0.61 s | **25.1 s**  |
 
 CP14's three changed files: the main file (8.9 MB — the data, the constants and the tail change with every landing)
 and two bundles. CP13's 189: the main file, both giants (`pl:init`, `invoke/d1`: they grow with every definition) and 186
@@ -151,10 +153,10 @@ The scratch measurement on the wasm alone had predicted 784 unchanged files; the
 module) and wasmtime 45.0.1, `count p.vs`: output identical (md5 `1dcca233…`), exit 0; `compile pair w0:1000000 p.vs`:
 the same 12 files, every sha256 identical, stdout identical. Seven alternating rounds (load 2.5):
 
-| verb | named | indexed | wasmtime |
-|---|---|---|---|
-| `count p.vs` | 249–271 ms, median 259 | 253–318 ms, median 263 | 549–608 ms, median 562 |
-| `compile pair w0:1000000 p.vs` | 460–561 ms, median 506 | 486–556 ms, median 511 | — |
+| verb                           | named                  | indexed                | wasmtime               |
+| ------------------------------ | ---------------------- | ---------------------- | ---------------------- |
+| `count p.vs`                   | 249–271 ms, median 259 | 253–318 ms, median 263 | 549–608 ms, median 562 |
+| `compile pair w0:1000000 p.vs` | 460–561 ms, median 506 | 486–556 ms, median 511 | —                      |
 
 The `extern const` loads cost nothing measurable.
 
@@ -173,6 +175,7 @@ arbitrary members of a repeated name. With an ordinal per repeat the figure is 7
 and 98.9 % with globals named as above. CP13 → CP14 stays ~100 %.
 
 **What still changes, and the next levers** (not built):
+
 - vs.core's 88 changed buckets hold ~100 changed functions whose difference is an `i32.const` moving by 2 before a
   `program/leg:utility.closure-N` call: a closure's row in the table (slots hold the link's shared stubs, `ROW/clo-N`,
   `ROW/miss-N`, so the slot's occupant does not name the row). Naming them needs the row's name — the pool THE LINK
@@ -180,11 +183,12 @@ and 98.9 % with globals named as above. CP13 → CP14 stays ~100 %.
 - The giants, 36 s and 27 s of compile each (measured alone, STATUS "The build's cost was two functions"), are on every
   records-only landing's critical path; `pl:init` runs once per process.
 - The object cache grows without bound (1,166 objects, after three builds); no collection yet.
-- The namespace as the *load* unit (a `.so` per namespace) is the next step of the operator's direction; it is not built.
+- The namespace as the _load_ unit (a `.so` per namespace) is the next step of the operator's direction; it is not built.
 
 ## C2's direction, measured: keep THE LINK and make the native compile incremental; load records dynamically only for edits
 
 Three measurements after the C2 agent's report (this box, 2026-11-23, before 7:05 PM ET — the clock's midnight was UTC's):
+
 - **Static linking lets the C compiler inline across records.** One program (`f1` = `inc`, a loop of `n` calls to
   `f1`) linked by `vs compile` and run natively: n = 1,000,000 → 24–25 ms; n = 20,000,000 → 24–36 ms. The 19 M extra
   calls cost 0–12 ms in all: GCC inlined `f1` and erased the loop. Records loaded one by one cannot be inlined into
@@ -201,7 +205,7 @@ Three measurements after the C2 agent's report (this box, 2026-11-23, before 7:0
 
 What follows (the recommendation, before the operator): C2 as "boot from 7,276 per-record objects" pays a 4.6–4.9 s warm
 boot (the C2 agent), loses cross-record inlining, and needs five of THE LINK's jobs re-done in the kernel, the emitter's
-record format and a universe re-mint. Keeping THE LINK as the image's builder and making the *native* build incremental
+record format and a universe re-mint. Keeping THE LINK as the image's builder and making the _native_ build incremental
 — the emitter naming functions and calls by name (the link's names file), C emitted per namespace bundle, each bundle's
 object cached by its name-normalized content — reuses ~82 % of the image after a records-only landing and ~all of it
 after a kernel landing, keeps inlining inside a bundle, and needs no VS core change. Edits to a running image keep the
@@ -244,12 +248,12 @@ builds natively in 23.7 s; the rows below for "the generation" are that file.
 0.08 s): 6,813 definitions, **7,305 modules**, 10,662,385 B; 129 form modules (the builder's `.names` has 129
 `form<k>`), 7,176 fn.
 
-| corpus manifest, natively | cold (empty cache), 6:37:36–6:42:56 PM ET, load 2.1–3.5 | warm, three runs 6:51:44–6:51:58 PM ET, load 0.25 |
-|---|---|---|
-| build | **315.5 s** wall: 6,832 built, 444 duplicates found cached, 29 refused (below); emit 6.9 s summed, cc 622.7 s summed (2 jobs) | 0.30–0.35 s (key checks) |
-| dlopen + describe | 3.36 s | **2.94–3.20 s** (0.40–0.44 ms an object; read + key 0.23–0.25 s more) |
-| bind every import (§3), no init run | 1.40 s | 0.94–1.21 s |
-| total | 320.3 s | **4.62–4.94 s** |
+| corpus manifest, natively           | cold (empty cache), 6:37:36–6:42:56 PM ET, load 2.1–3.5                                                                       | warm, three runs 6:51:44–6:51:58 PM ET, load 0.25                     |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| build                               | **315.5 s** wall: 6,832 built, 444 duplicates found cached, 29 refused (below); emit 6.9 s summed, cc 622.7 s summed (2 jobs) | 0.30–0.35 s (key checks)                                              |
+| dlopen + describe                   | 3.36 s                                                                                                                        | **2.94–3.20 s** (0.40–0.44 ms an object; read + key 0.23–0.25 s more) |
+| bind every import (§3), no init run | 1.40 s                                                                                                                        | 0.94–1.21 s                                                           |
+| total                               | 320.3 s                                                                                                                       | **4.62–4.94 s**                                                       |
 
 Against today's start: the shipped builder's native object (vs-aot's cache, 34,382,720 B) dlopens in 0.90–1.13 ms and
 instantiates in 0.22–0.27 ms (vs-embed-native, three runs, 6:49 PM ET); `toolchain/session-start.py` (wasmtime, the
@@ -259,22 +263,20 @@ wants the stable records packed (many descriptors in one object) and per-record 
 
 **What §3 does with every corpus import** (`--measure`, 7,276 modules; 29 not built):
 
-| import class | against the template | against the generation |
-|---|---|---|
-| `env.memory` | 7,276 bound | 7,276 bound |
-| a leg with a leg row → `f<i>` | **175,558 stubbed**: the template exports no `f<i>` | 175,698 bound (u.d7/u.d8 now have rows) |
-| a leg with no leg row (`h.n0-2`, `u.m1`, `u.mp`; also the builder's, ABI §3) | 36,518 stubbed | 36,378 stubbed |
-| a leaf global `l.<text>` | **63,341 refused** (`UNRESOLVED!l.vs.reader/make-reader` first) | **63,341 refused** |
-| modules: every import bound / stubs only / a refused import | 0 / 408 / 6,868 | 0 / 408 / 6,868 |
+| import class                                                                 | against the template                                            | against the generation                  |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------- |
+| `env.memory`                                                                 | 7,276 bound                                                     | 7,276 bound                             |
+| a leg with a leg row → `f<i>`                                                | **175,558 stubbed**: the template exports no `f<i>`             | 175,698 bound (u.d7/u.d8 now have rows) |
+| a leg with no leg row (`h.n0-2`, `u.m1`, `u.mp`; also the builder's, ABI §3) | 36,518 stubbed                                                  | 36,378 stubbed                          |
+| a leaf global `l.<text>`                                                     | **63,341 refused** (`UNRESOLVED!l.vs.reader/make-reader` first) | **63,341 refused**                      |
+| modules: every import bound / stubs only / a refused import                  | 0 / 408 / 6,868                                                 | 0 / 408 / 6,868                         |
 
-**The boot** (`vs-boot --exec-load abi --manifest corpus.manifest … <image> session s.vs`, stdin `eval 1 7\n(+ 1 2)`):
-on the template `B 134 0 0 3801 … before-first-read-point wasm trap: wasm \`unreachable\` instruction executed`
-(3.7 s wall, of which the image ran 3.8 ms); on the generation the same (`… 2636 …`). wasmtime names it: function 22
-`vs.analyzer-scope/sc-new` (a stub) called from 1787 ← 1789 (the template's `_start`) [← 5895, the generation's
-`_start`]; `template.wasm count p.vs` traps in function 21 `vs.reader/read-string-all` from `_start`.
+**The boot** (``vs-boot --exec-load abi --manifest corpus.manifest … <image> session s.vs``, stdin ``eval 1 7\n(+ 1 2)``):
+on the template ``B 134 0 0 3801 … before-first-read-point wasm trap: wasm \``unreachable\` instruction executed`` (3.7 s wall, of which the image ran 3.8 ms); on the generation the same (``… 2636 …``). wasmtime names it: function 22 ``vs.analyzer-scope/sc-new``(a stub) called from 1787 ← 1789 (the template's``_start``) [← 5895, the generation's ``_start``]; ``template.wasm count p.vs``traps in function 21``vs.reader/read-string-all``from``_start`.
 
 **The blockers, each the THE LINK job nothing does at load** (all re-derived on this tree; none fixed here — every
 fix is a VS source change or the module compiler's, named in the lane's report):
+
 1. **THE RE-POINT.** The boot calls 19 corpus members (boot.vs's `compiler.*` imports; with the value plans and the
    serving table, 255 stub members) by a static `call` to an `unreachable` stub; only `$lk_repoint` (boot.vs:8160:
    every template body rewritten through a function map) rebinds them. The session dies before its first read point,
@@ -323,13 +325,13 @@ spellings (`(comp not …)` in its :post, `(apply distinct? …)`, `(apply forma
 them, tools.cli's observable result unchanged, each named in the code beside it; a caller's `:parse-fn not` (tools.cli's
 docstring example) still trips. The other three sit beside vs.cli. Repro is `vs run <file>` on wasmtime 45.0.1:
 
-| gap | file body | output |
-|---|---|---|
-| `not` as a value | `(ns n1) (def f not) (println (f true))` | `RUN-TRIP form 2 not`, rc 1 (same with `VS_LINK_CORE=0`; `(mapv not …)`, `(comp not …)` alike) |
-| `apply` of `distinct?` / `format` past 3 arguments | `(apply distinct? [1 2 3 4])` · `(apply format "%s%s%s" [1 2 3])` | `clojure.lang.ArityException: Wrong number of args (4) passed to a fn`; the direct calls answer `true` / `"123"` |
-| `pr-str` of 9 arguments | `(println (pr-str 1 2 3 4 5 6 7 8 9))` | `RUN-TRIP form 1 pr-str &9` (rows `pr-str--0`…`--8`, no `&`) |
-| `str` of a throwable whose class shim the Java prelude loaded | `(def named "java.util.MissingFormatArgumentException") (println (try (format "%s") (catch Throwable e (str e))))` | `#error {…}`; without the string, `java.util.MissingFormatArgumentException: Format specifier '%s'` |
-| `vs run` drops every `--` after the file | `(println (pr-str *command-line-args*))`, run `… a -- -- b` | `("a" "b")` (the JVM passes `("a" "--" "--" "b")`): tools.cli's `--` cannot reach a `vs run` program |
+| gap                                                           | file body                                                                                                          | output                                                                                                           |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `not` as a value                                              | `(ns n1) (def f not) (println (f true))`                                                                           | `RUN-TRIP form 2 not`, rc 1 (same with `VS_LINK_CORE=0`; `(mapv not …)`, `(comp not …)` alike)                   |
+| `apply` of `distinct?` / `format` past 3 arguments            | `(apply distinct? [1 2 3 4])` · `(apply format "%s%s%s" [1 2 3])`                                                  | `clojure.lang.ArityException: Wrong number of args (4) passed to a fn`; the direct calls answer `true` / `"123"` |
+| `pr-str` of 9 arguments                                       | `(println (pr-str 1 2 3 4 5 6 7 8 9))`                                                                             | `RUN-TRIP form 1 pr-str &9` (rows `pr-str--0`…`--8`, no `&`)                                                     |
+| `str` of a throwable whose class shim the Java prelude loaded | `(def named "java.util.MissingFormatArgumentException") (println (try (format "%s") (catch Throwable e (str e))))` | `#error {…}`; without the string, `java.util.MissingFormatArgumentException: Format specifier '%s'`              |
+| `vs run` drops every `--` after the file                      | `(println (pr-str *command-line-args*))`, run `… a -- -- b`                                                        | `("a" "b")` (the JVM passes `("a" "--" "--" "b")`): tools.cli's `--` cannot reach a `vs run` program             |
 
 **Re-derived at the merge** (spike/chicory-selfhost + wip/vs-cli, wasmtime 45.0.1, `bin/vs`, fresh repro files):
 `vs test 'cli_test'` → `VS-TEST: files=1 pass=1 fail=0 walled=0`, 29 s. Each of the five gaps above reproduces as
@@ -344,6 +346,7 @@ the first landing on the new path (after C2), not worked around further; the fif
 
 The ruling ("I don't want any bash or python in our pipeline") applied to this lane's own tools first. MEASURED at
 this merge (before 6:32 PM ET, its commit):
+
 - **`aot/build.c`** replaces the bash `aot/build`: `cc -o aot/out/build aot/build.c && aot/out/build` builds vs-load,
   vs-aot, vs-interp, vs-embed-native, the module compiler's classes and the two test drivers in **5.5–5.6 s** — the
   pinned Endive jar fetched into a fresh cache and its pin checked within that. No shell runs: every child (cc, javac,
@@ -362,13 +365,13 @@ this merge (before 6:32 PM ET, its commit):
 - **M6 merged** (`wip/m6-interp`), on ABI 4: ModI's IR carries each defined global's mutability, vs-interp builds
   `gsigs` from it. The three compiled-tier defects it found are fixed (`9eaa97edb6`) — the five failures of its own run
   now pass.
-The builder-session A/B is C too (`aot/test/embed/builder-ab.c`, replacing `builder-ab.py` and the bash
-`measure-builder`; `--measure` is the latter): against vs-embed on wasmtime with the builder's ABI-4 native object
-(built by `vs-aot --build` in 270 s, 3 cc jobs beside two agents, published 6:37:35 PM ET), **ecall mode 252 rows and
-exec mode 100 rows, ROWS MATCH** (the M3 agent's counts). Native walls 2.0 s / 1.8 s against wasmtime's 1.4 / 0.7 s
-here: the record cache was cold for the new key, every record built in the run. No bash or Python is left in this
-lane's pipeline; the spike's earlier TeaVM-route scripts (`build-runner.sh`, `aot-compile.sh`,
-`apply-sister-patches.sh`) and `provider/vs-build` remain, called by nothing on the native path.
+  The builder-session A/B is C too (`aot/test/embed/builder-ab.c`, replacing `builder-ab.py` and the bash
+  `measure-builder`; `--measure` is the latter): against vs-embed on wasmtime with the builder's ABI-4 native object
+  (built by `vs-aot --build` in 270 s, 3 cc jobs beside two agents, published 6:37:35 PM ET), **ecall mode 252 rows and
+  exec mode 100 rows, ROWS MATCH** (the M3 agent's counts). Native walls 2.0 s / 1.8 s against wasmtime's 1.4 / 0.7 s
+  here: the record cache was cold for the new key, every record built in the run. No bash or Python is left in this
+  lane's pipeline; the spike's earlier TeaVM-route scripts (`build-runner.sh`, `aot-compile.sh`,
+  `apply-sister-patches.sh`) and `provider/vs-build` remain, called by nothing on the native path.
 
 ## Interpreter tier (M6) — a module runs at once, interpreted; its hot functions are swapped to native code
 
@@ -378,6 +381,7 @@ cores shared with other lanes (cc jobs capped at 2, `VS_ENGINE_JOBS=2`). Every o
 wasmtime's and every exit code compared; times are wall clock unless marked `--stats` (the interpreter's own clock).
 
 **The pieces** (all new; `vsmod.h`, `vs-load.c`, `ModC.java` and `vs-engine` are unchanged):
+
 - `emit-c/spike/modc/ModI.java` — the front end. Endive parses and validates; ModC's one pass per function (type stack,
   control stack) writes a register bytecode instead of C: each local and each operand-stack depth is a 64-bit frame
   slot, an instruction names its slots (destination first). `local.get` and constants push no code (the stack entry
@@ -408,11 +412,11 @@ callee directly (no adapter) when the ref still holds that signature's ENTRY ada
 
 **M1 — p.wasm interpreted end to end: green.** stdout `add3 42\nkerr 7\n` `cmp`-identical, exit 0.
 
-| p.wasm (7 alternating rounds, 6:00 PM ET) | wall | |
-|---|---|---|
-| interpreted (`vs-interp p.vsi`) | 203–288 ms, median 249 | `--stats`: first instruction at 1.7–2.3 ms (IR map + parse + instantiate ~1.8 ms, init 0.2 ms), run ~245 ms |
-| native (`vs-load` + m.so) | 21–40 ms, median 24 | |
-| wasmtime, precompiled | 32–62 ms, median 34 | |
+| p.wasm (7 alternating rounds, 6:00 PM ET) | wall                   |                                                                                                             |
+| ----------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
+| interpreted (`vs-interp p.vsi`)           | 203–288 ms, median 249 | `--stats`: first instruction at 1.7–2.3 ms (IR map + parse + instantiate ~1.8 ms, init 0.2 ms), run ~245 ms |
+| native (`vs-load` + m.so)                 | 21–40 ms, median 24    |                                                                                                             |
+| wasmtime, precompiled                     | 32–62 ms, median 34    |                                                                                                             |
 
 The run executes 136.9 M bytecode instructions and 3.53 M interpreted calls (p.wasm's startup is SHA-256-heavy: add,
 xor, rotr, and). The IR: 5,150,208 B, 1,125,455 code words, widest frame 123 slots. Getting it: ModI 1.31–1.36 s
@@ -431,13 +435,13 @@ not attempted here (p.wasm's, 12× smaller, takes 37 s).
 **M2 — mixed mode: green.** p.wasm with part of its functions compiled (`--so m.so --compiled <spec>`), all
 `cmp`-identical, exit 0 (`--stats` run times):
 
-| compiled at load | run | interp→interp | interp→compiled/host | compiled→interp |
-|---|---|---|---|---|
-| none (9,575 interpreted) | 282 ms | 3,529,461 | 6 | 1 |
-| every 4th (`3%4=0`, 2,393) | 48 ms | 413,535 | 188,951 | 13 |
-| odd indices (4,788) | 20 ms | 541 | 522 | 17 |
-| even indices (4,787) | 19 ms | 4,377 | 9,579 | 4 |
-| all | 18 ms | 0 | 0 | 0 |
+| compiled at load           | run    | interp→interp | interp→compiled/host | compiled→interp |
+| -------------------------- | ------ | ------------- | -------------------- | --------------- |
+| none (9,575 interpreted)   | 282 ms | 3,529,461     | 6                    | 1               |
+| every 4th (`3%4=0`, 2,393) | 48 ms  | 413,535       | 188,951              | 13              |
+| odd indices (4,788)        | 20 ms  | 541           | 522                  | 17              |
+| even indices (4,787)       | 19 ms  | 4,377         | 9,579                | 4               |
+| all                        | 18 ms  | 0             | 0                    | 0               |
 
 Compiled code calls its own module's functions as C calls (ModC), so inside one module the compiled → interpreted
 crossings are the ones through `call_indirect`, exports and imports; the two-module case (`link-lib` + `link-app`)
@@ -449,14 +453,14 @@ is swapped at once when the compiled build is loaded (`--so`), else a background
 swaps every function that crossed meanwhile. `hot-loop.wasm 200000` (one function, 1000 xorshift rounds a call; 5:58
 PM ET, 3 rounds):
 
-| hot-loop 200000 | wall |
-|---|---|
-| wasmtime | 377–413 ms |
-| native (`vs-load`) | 364–399 ms |
-| interpreted | 2,392–2,628 ms |
+| hot-loop 200000                              | wall                                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| wasmtime                                     | 377–413 ms                                                                               |
+| native (`vs-load`)                           | 364–399 ms                                                                               |
+| interpreted                                  | 2,392–2,628 ms                                                                           |
 | promoted, cold module cache (threshold 1000) | 669–682 ms: hot at 0.2 ms; vs-engine (JVM + emit + cc) 344–352 ms; swapped at 344–352 ms |
-| promoted, warm cache | 337–411 ms: vs-engine's cache hit 26–30 ms, swapped at 27–30 ms |
-| promoted, `--so` preloaded | 369–392 ms: swap latency 0.001 ms |
+| promoted, warm cache                         | 337–411 ms: vs-engine's cache hit 26–30 ms, swapped at 27–30 ms                          |
+| promoted, `--so` preloaded                   | 369–392 ms: swap latency 0.001 ms                                                        |
 
 Speed before and after the swap, from the cold run: 24,734,128 calls + back-edges (24.7 k calls) interpreted in
 348 ms, 14.1 µs a call; the remaining 175 k calls in ~330 ms, ~1.9 µs a call (native and wasmtime: 1.8–2.0 µs).
@@ -478,6 +482,7 @@ exception, a trap inside `try_table`, `proc_exit`), `args-exit`, `hot-loop`, `ta
 refuses `table.copy`), `link-lib` + `link-app`. The five failures are all on the compiled tier, re-derived at this
 tree (ModC.java, vs-load.c and vs-engine identical to `6937fee02d`), fresh builds in a fresh cache, and each fixed by
 a diff verified on patched copies (the diffs are in the lane's report; not applied here, the files are another lane's):
+
 1. **ModC: unsigned trapping truncations go through a signed C type.** `i32.trunc_f64_u(3000000000.5)` and
    `i32.trunc_f32_u(3e9)` give `0x80000000` (wasmtime `0xb2d05e00`); `i64.trunc_f64_u(9.3e18)` gives
    `0x8000000000000000` (wasmtime `0x81103cb9fb220000`). The `TRUNC` macro returns `(R) x` with `R` signed; the fix
@@ -492,6 +497,7 @@ a diff verified on patched copies (the diffs are in the lane's report; not appli
 **Limits, named.** Interpreted p.wasm is ~7× wasmtime (it is the startup the compiled tier exists for). The IR is a
 separate step (ModI, a JVM) and is not cached by content yet. One guest thread, as vs-load. A build that the program
 outlives is left to finish as its own process.
+
 ## The CLI on the native engine — vs run and a vs test slice, A/B against wasmtime (5:42–5:47 PM ET)
 
 `WASMTIME_BIN` = `aot/vs-engine` (the CLI's own engine variable), the real wasmtime 45.0.1 behind it for misses;
@@ -499,19 +505,19 @@ outlives is left to finish as its own process.
 63 s) and the source-map tool (26 s) native; every test program itself on wasmtime (a miss: programs are not built
 natively by default).
 
-| run | native engine | wasmtime | result |
-|---|---|---|---|
-| `vs run p.vs`, 3 alternating rounds, load 2.2 | 1,580–1,701 ms | 2,078–2,119 ms | stdout identical, rc 0 |
-| `vs test -v` on 10 files (apply, arity, assoc, async, atom, bigint, binary-abi, bit-ops, bool-box, bug1) | 161 s | 174 s | **verdicts identical**: 9 PASS; `binary_abi_test` WALLED on both (compile over its 60 s bound, box loaded by an agent's builds) |
+| run                                                                                                      | native engine  | wasmtime       | result                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------- | -------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `vs run p.vs`, 3 alternating rounds, load 2.2                                                            | 1,580–1,701 ms | 2,078–2,119 ms | stdout identical, rc 0                                                                                                          |
+| `vs test -v` on 10 files (apply, arity, assoc, async, atom, bigint, binary-abi, bit-ops, bool-box, bug1) | 161 s          | 174 s          | **verdicts identical**: 9 PASS; `binary_abi_test` WALLED on both (compile over its 60 s bound, box loaded by an agent's builds) |
 
 **The fast loop's session** (`toolchain/session-start.py exec`, three evals: a `defn`, its call, a lazy seq; the
 shim first on PATH; 5:51–5:55 PM ET, box quiet): rows equal to wasmtime's, timing fields blanked (the only other
 line, `RECORDS-BUNDLE`, is the first run's one-time bundle build).
 
-| baseline | native | wasmtime | evals (D rows), native / wasmtime |
-|---|---|---|---|
-| `--no-cwasm` (both from the .wasm) | 1,619–1,794 ms | 2,096–2,224 ms | 148–163 / 197–284 ms |
-| THE IMAGE (the lanes' setup: wasmtime from the precompiled .cwasm; native through its `.key`) | 1,561–1,687 ms | 1,826–1,933 ms | 144–179 / 170–204 ms |
+| baseline                                                                                      | native         | wasmtime       | evals (D rows), native / wasmtime |
+| --------------------------------------------------------------------------------------------- | -------------- | -------------- | --------------------------------- |
+| `--no-cwasm` (both from the .wasm)                                                            | 1,619–1,794 ms | 2,096–2,224 ms | 148–163 / 197–284 ms              |
+| THE IMAGE (the lanes' setup: wasmtime from the precompiled .cwasm; native through its `.key`) | 1,561–1,687 ms | 1,826–1,933 ms | 144–179 / 170–204 ms              |
 
 About 15 % on the session's evals against the lanes' own baseline — less than the builder's ~2× on `count`; where the
 rest of an eval's time goes is not measured yet.
@@ -547,11 +553,11 @@ kcall kecall`, and the delta frame under `--exec-load abi` (not the pairlink fla
 
 **Rows against vs-embed on wasmtime 45.0.1** (`aot/test/embed/`, normalized: timing fields blanked, nothing else):
 
-| A/B | rows | differ |
-|---|---|---|
-| `ab.py`: a small image + 13 records + a kernel record — every §3 class, §4 fill (rows 2, 3, 4), form at load, unreachable / divide / out-of-bounds / stub traps, a throw caught across modules and one uncaught, spawn + xcall, kload/kcall (i64 param), a refused second kload, kecall (5:44 PM ET, the `aot/build` binary) | 83 | **0** |
-| `builder-ab.py`, the builder's `session session.vs`: T-edit's 8 edits + 4 defs, call, spawn, xcall (5:39 PM ET; again cold and warm 5:42 PM ET) | 252 | **0** |
-| `builder-ab.py --mode exec`, `session exec lazy print` + `--exec-load abi`: 10 evals, 13 rows filled by the builder's own `vr-row-alloc`/`vr-row-record` (5:40 PM ET) | 100 | **0** |
+| A/B                                                                                                                                                                                                                                                                                                                          | rows | differ |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ------ |
+| `ab.py`: a small image + 13 records + a kernel record — every §3 class, §4 fill (rows 2, 3, 4), form at load, unreachable / divide / out-of-bounds / stub traps, a throw caught across modules and one uncaught, spawn + xcall, kload/kcall (i64 param), a refused second kload, kecall (5:44 PM ET, the `aot/build` binary) | 83   | **0**  |
+| `builder-ab.py`, the builder's `session session.vs`: T-edit's 8 edits + 4 defs, call, spawn, xcall (5:39 PM ET; again cold and warm 5:42 PM ET)                                                                                                                                                                              | 252  | **0**  |
+| `builder-ab.py --mode exec`, `session exec lazy print` + `--exec-load abi`: 10 evals, 13 rows filled by the builder's own `vr-row-alloc`/`vr-row-record` (5:40 PM ET)                                                                                                                                                        | 100  | **0**  |
 
 Controls: two wasmtime runs of each builder stream differ in 0 rows (the session is deterministic, so a native
 difference would be real). vs-embed needs `VS_EMBED_NO_SIGNALS=1` for the small A/B: an out-of-bounds trap in a call
@@ -559,12 +565,12 @@ made from its read point ends wasmtime 45.0.1 in its own assertion `fault.is_non
 
 **T-edit** (`test/embed/measure-builder`, idle box, both embedders on cores 2–3, 5:41:57–5:42:01 PM ET; D rows, ms):
 
-| per ecall | wasmtime (vs-embed, .cwasm) | native, records built (cold cache) | native, records cached |
-|---|---|---|---|
-| first request (the image's start + first compile) | 452 | 399 | 364 |
-| edits 2–11, end to end | 86–119 | 118–152 (69–70 where the record's bytes repeat) | **69–107** |
-| of which compile in THE SESSION (median) | 83–114 (100.3) | 68–89 (76.7) | 68–106 (82.0) |
-| of which load (2 records) | 2.5–4.9 | 41–70 | 0.37–0.86 |
+| per ecall                                         | wasmtime (vs-embed, .cwasm) | native, records built (cold cache)              | native, records cached |
+| ------------------------------------------------- | --------------------------- | ----------------------------------------------- | ---------------------- |
+| first request (the image's start + first compile) | 452                         | 399                                             | 364                    |
+| edits 2–11, end to end                            | 86–119                      | 118–152 (69–70 where the record's bytes repeat) | **69–107**             |
+| of which compile in THE SESSION (median)          | 83–114 (100.3)              | 68–89 (76.7)                                    | 68–106 (82.0)          |
+| of which load (2 records)                         | 2.5–4.9                     | 41–70                                           | 0.37–0.86              |
 
 Per record (24 loads per run, `VS_EMBED_NATIVE_TIMES=1`): emit 1.4–29 ms (median 3.1), cc 37–58 ms (median 47), dlopen
 39–74 µs (a cache hit: 2–156 µs), instantiate 75–318 µs (median 109; a worker without an image: 6–23 µs), fill 0–17 µs
@@ -576,7 +582,8 @@ side: 41–70 ms of load) where wasmtime compiles one in 0.8–3.1 ms (its L row
 against 100.3). Every edit is under the 1 s T-edit bar.
 
 **Not done / gaps, named:**
-- A global import is bound without a type or mutability check: vsmod.h's descriptor carries no type for a *defined*
+
+- A global import is bound without a type or mutability check: vsmod.h's descriptor carries no type for a _defined_
   global, so a mismatch wasmtime refuses (`global types incompatible: expected immutable global, found mutable global`,
   MEASURED with the kernel fixture's first draft) binds natively. Memory and table import limits are not checked either
   (the descriptor has them; not implemented). Records the session emits never hit these.
@@ -594,10 +601,10 @@ learned `memory.atomic.wait32/64`/`notify` (its last two unsupported opcodes) an
 Built and run by the native loader, its verbs are byte-identical to wasmtime 45.0.1 (this box, 2026-11-23,
 ~4:50–5:06 PM ET — reconstructed from the build timeline, not logged):
 
-| builder verb, p.vs | native | wasmtime 45.0.1 (its module cache warm) | output |
-|---|---|---|---|
-| `count` | 289–318 ms (stack slots non-volatile); 482–500 ms (volatile) | 739–791 ms | `5`, identical |
-| `compile pair w0:1000000` (the CLI's own invocation) | 974 ms (volatile build, `pl:init` at -O0) | 1,034 ms | 12 files, every sha256 identical; stdout identical |
+| builder verb, p.vs                                   | native                                                       | wasmtime 45.0.1 (its module cache warm) | output                                             |
+| ---------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------- | -------------------------------------------------- |
+| `count`                                              | 289–318 ms (stack slots non-volatile); 482–500 ms (volatile) | 739–791 ms                              | `5`, identical                                     |
+| `compile pair w0:1000000` (the CLI's own invocation) | 974 ms (volatile build, `pl:init` at -O0)                    | 1,034 ms                                | 12 files, every sha256 identical; stdout identical |
 
 Phases of a native run (`VS_LOAD_TIMES=1`): dlopen 0.6–2.4 ms, init (globals, 8,932 data segments) 0.4–0.6 ms; the
 rest is the guest's own work. The first build's stack slots were `volatile` in every function with a `try_table`
@@ -656,12 +663,12 @@ hot-function promotion (`wip/m6-interp`).
 p.wasm (1,434,639 B, 9,575 functions: exceptions, atomics, call_indirect, shared memory) through Endive's parser +
 the C emitter (`16a730961f`, `90f0be754b`) → `cc -O2` → `vs-load`, this box, 2026-11-23 ~4:20–4:30 PM ET:
 
-| p.wasm | warm wall (7 alternating rounds) | cold, from the .wasm |
-|---|---|---|
-| C emitter, one file | **30–62 ms, median ~35** | emit 1.1 s + cc 69–72 s |
-| C emitter, `--split 4`, parts compiled side by side | 34–72 ms, median ~42 | emit 1.4 s + cc **22 s** |
-| wasmtime 45.0.1, precompiled, VS flags | 33–47 ms, median ~35 | (compile 2.6 s, earlier measure) |
-| TeaVM route, all fixes (`db9e04ba8`) | 103–131 ms | 816 s |
+| p.wasm                                              | warm wall (7 alternating rounds) | cold, from the .wasm             |
+| --------------------------------------------------- | -------------------------------- | -------------------------------- |
+| C emitter, one file                                 | **30–62 ms, median ~35**         | emit 1.1 s + cc 69–72 s          |
+| C emitter, `--split 4`, parts compiled side by side | 34–72 ms, median ~42             | emit 1.4 s + cc **22 s**         |
+| wasmtime 45.0.1, precompiled, VS flags              | 33–47 ms, median ~35             | (compile 2.6 s, earlier measure) |
+| TeaVM route, all fixes (`db9e04ba8`)                | 103–131 ms                       | 816 s                            |
 
 Output: stdout `cmp`-identical to wasmtime's, exit 0 on both. Size: 15,415,575 B of C (the TeaVM route: 221 MB),
 a 3,046,840 B shared object. The split build gives up some cross-file inlining (median ~42 against ~35 ms) for a
@@ -684,6 +691,7 @@ named.
 ## Native modules — M1 green: one module, its own object, run by the native loader (operator: "Proceed with those impls")
 
 MODULES-SCOPE M1's done bar holds. The pieces, all new (`spike/chicory-selfhost/`):
+
 - `aot/vsmod.h`: the C interface. A compiled module exports one `vsmod_describe` giving its imports by
   (module, name, signature), its exports, its memory limits, its init and start functions; every compiled function
   takes the instance first.
@@ -717,12 +725,12 @@ this file's step-3 row, 108.4 s, which ran Endive's interpreter TeaVM-compiled t
 resource, 2026-11-23 ~3:55 PM ET): `_start` 6,654–7,051 ms ×3 (6,968 ms in the JFR run), parse 542–696 ms with
 validation and digest, `add3 42` / `kerr 7` / `exit 0` each.
 
-| p.wasm `_start`, this box | ms | ratio |
-|---|---|---|
-| Endive interpreter, HotSpot 21 | 6,654–7,051 | 1 |
-| Endive AOT, HotSpot 21 (speed ledger) | 476–556 | ~13× faster |
-| native, vs-aot (wall) | 103–131 | ~60× faster |
-| wasmtime 45.0.1 precompiled (wall) | 32–35 | ~200× faster |
+| p.wasm `_start`, this box             | ms          | ratio        |
+| ------------------------------------- | ----------- | ------------ |
+| Endive interpreter, HotSpot 21        | 6,654–7,051 | 1            |
+| Endive AOT, HotSpot 21 (speed ledger) | 476–556     | ~13× faster  |
+| native, vs-aot (wall)                 | 103–131     | ~60× faster  |
+| wasmtime 45.0.1 precompiled (wall)    | 32–35       | ~200× faster |
 
 **A second correction, banked.** JFR (settings=profile, 527 samples) put 44.0% of the samples in
 `DirectMethodHandle.allocateInstance` under `InterpreterMachine.eval`: the `instruction::operand` method reference
@@ -754,6 +762,7 @@ Linux, macOS) and Windows (MSVC) paths (`definitions.h`). Only Linux is measured
 
 TeaVM C-backend defects fixed at the producer (`sister-patches/fork/core/.../backend/c`), each a compile failure
 measured on the add runner at this pin:
+
 - `ClassReflectionInfo.methodCount` etc. had no C intrinsic (`IllegalArgumentException("methodCount")`); the C backend
   generates no method metadata, so the counts are 0 and the element accessors stop loudly (`UnreflectedIntrinsic`,
   `teavm_unreflected`).
@@ -769,6 +778,7 @@ pages come from `GuestPagesGC` (TeaVM's buffers heap, unchanged) or `GuestPagesC
 `PlatformDetector.isC()`, which TeaVM folds at build time.
 
 TeaVM classlib defects fixed the same way:
+
 - `SecureRandom.nextBytes` never returned on C (rc 139 at ~50 ms; gdb: ~40,000 frames of
   `meth_js_SecureRandom_nextBytes` under the guest's WASI `random_get`): its C branch fell back to `super.nextBytes`
   → `nextInt` → `TRandom.next`, which `TSecureRandom` overrides to call `nextBytes`. Miniature `mini/securerandom`:
@@ -780,11 +790,11 @@ TeaVM classlib defects fixed the same way:
 **p.wasm natively** (fresh build at `8402247b1`'s tree, gcc 13.3.0 `-O2` single translation unit, 111 MB of C,
 cc 190 s, 45,999,072 B executable; TeaVM `INLINE_SMALL=12` as config A): 7/7 print `add3 42` / `kerr 7` / `exit 0`.
 
-| p.wasm, this box | wall | `_start` |
-|---|---|---|
-| Node, config A (WasmGC) | best 448 ms | best 240 ms |
-| **native, TeaVM C** | **167–222 ms** | 119–165 ms (parse 12–19, instantiate 11–18) |
-| wasmtime 45.0.1 precompiled | 49 ms | — |
+| p.wasm, this box            | wall           | `_start`                                    |
+| --------------------------- | -------------- | ------------------------------------------- |
+| Node, config A (WasmGC)     | best 448 ms    | best 240 ms                                 |
+| **native, TeaVM C**         | **167–222 ms** | 119–165 ms (parse 12–19, instantiate 11–18) |
+| wasmtime 45.0.1 precompiled | 49 ms          | —                                           |
 
 **Where the native run's time goes** (callgrind, 2,245,594,283 instructions, self cost): `Instance.global` 24.9%,
 `OpcodeImpl.I32_ROTR` 20.2%, `Shaded.readGlobal` 9.6%, guest `func_198` 8.1%, `Shaded.memoryReadInt` 5.9%. The C
@@ -823,19 +833,20 @@ system 57 s → 106 MB of C; then `cc -O2` of it); warm ×7: 203–251 ms, each 
 with `Instance.global` inlined, every native p.wasm run died rc 139 at 35–40 ms, in `Parser.parseDataSection` →
 `DataSegment.<init>` (`data.clone()`) → `Object.cloneLowLevel` → `memcpy`, reading past the end of TeaVM's heap
 mapping. The cause is one word in the classlib's `TObject.cloneLowLevel`: the element size comes from
-`RuntimeClass.isPrimitive(cls)`, the *array* class, which is never primitive, so every primitive-array clone on
+`RuntimeClass.isPrimitive(cls)`, the _array_ class, which is never primitive, so every primitive-array clone on
 C copied 8 bytes per element, overrunning both source and copy. Everywhere else TeaVM asks
 `isPrimitive(cls.itemType)` (`Allocator.java:37`, `GC.java:497`, `:1162`, `:1527`). The earlier native runs
 survived the same overrun by luck: it landed in free heap. Miniature `mini/clonegc` (400 clones of byte arrays
 under allocation pressure): rc 139 ×3 before the fix, in the same `memcpy`.
 
-*Correction, banked:* I first framed this as a GC-rooting defect (the source held as an unmanaged pointer across
+_Correction, banked:_ I first framed this as a GC-rooting defect (the source held as an unmanaged pointer across
 the copy's allocation) and committed a static-root fix for it (`000f48f83`). The miniature still crashed 3/3 with
 that fix in. A gdb trace of every `cloneLowLevel` entry showed the discriminator: the crashing source's header was
 intact and unmoved (`size` 239,003), while the copy length was 1,912,032 = 8 × 239,003. The root fix was reverted;
 the patch is the one-word `cls.itemType`.
 
 **Speed, fixed at the producers** (each found by callgrind on the native p.wasm run):
+
 - Endive `OpcodeImpl` (`endive-patches/runtime`): the fence lookup moves into a holder class, so `OpcodeImpl` has no
   static initializer and its one-line ops carry no class-initialization check.
 - Endive `Shaded` (`endive-patches-compiler`): the HotSpot ≤ 17 `memCopyWorkaround` flag, and with it `Shaded`'s
@@ -851,15 +862,15 @@ the patch is the one-word `cls.itemType`.
 
 **Ledger** (p.wasm, this 4-core box; correct output, `add3 42` / `kerr 7`, on every row):
 
-| native build | warm wall | instructions | cold (once per module and host) |
-|---|---|---|---|
-| direct runner, `INLINE_SMALL=12` (`8402247b1`'s tree)* | 167–222 ms ×7 | 2,245,594,283 | cc 190 s |
-| via `vs-aot`, same switches (`e5030fd51`)* | 203–251 ms ×7 | — | 249 s |
-| + no class-init checks, `INLINE_SMALL=16 INLINE_LARGE=1` (`ddd75dba9`)* | 124–234 ms ×7 | 1,399,955,278 | 568 s |
-| + `Instance.global` inlinable, the clone fix (`6209673d9`) | 116–133 ms ×7 | 1,098,756,053 | 785 s (385 s → 209 MB of C, then cc) |
-| + `readGlobal`/`writeGlobal`/`memory*` always inlined, 64 MiB start heap (`fd7463949`) | 108–134 ms ×7 | 982,125,372 | 785 s |
-| + `Instance.global`, `LinearMemory.readInt`/`read` always inlined (`db9e04ba8`) | **103–131 ms ×7** (median 108) | 773,537,032 | 816 s (396 s → 221 MB of C, then cc) |
-| wasmtime 45.0.1, precompiled, VS flags, same minutes as the last row | **32–67 ms ×5** (steady 32–35) | not measurable¹ | compile 2.6 s (earlier measure) |
+| native build                                                                           | warm wall                      | instructions    | cold (once per module and host)      |
+| -------------------------------------------------------------------------------------- | ------------------------------ | --------------- | ------------------------------------ |
+| direct runner, `INLINE_SMALL=12` (`8402247b1`'s tree)*                                 | 167–222 ms ×7                  | 2,245,594,283   | cc 190 s                             |
+| via `vs-aot`, same switches (`e5030fd51`)*                                             | 203–251 ms ×7                  | —               | 249 s                                |
+| + no class-init checks, `INLINE_SMALL=16 INLINE_LARGE=1` (`ddd75dba9`)*                | 124–234 ms ×7                  | 1,399,955,278   | 568 s                                |
+| + `Instance.global` inlinable, the clone fix (`6209673d9`)                             | 116–133 ms ×7                  | 1,098,756,053   | 785 s (385 s → 209 MB of C, then cc) |
+| + `readGlobal`/`writeGlobal`/`memory*` always inlined, 64 MiB start heap (`fd7463949`) | 108–134 ms ×7                  | 982,125,372     | 785 s                                |
+| + `Instance.global`, `LinearMemory.readInt`/`read` always inlined (`db9e04ba8`)        | **103–131 ms ×7** (median 108) | 773,537,032     | 816 s (396 s → 221 MB of C, then cc) |
+| wasmtime 45.0.1, precompiled, VS flags, same minutes as the last row                   | **32–67 ms ×5** (steady 32–35) | not measurable¹ | compile 2.6 s (earlier measure)      |
 
 \* Ran with the clone overrun present; the output was correct because the overrun landed in free heap.
 ¹ wasmtime exits 1 under valgrind (inside its own backtrace symbolizer), so its instruction count is not known.
@@ -898,6 +909,7 @@ like I told you, but you ignored, to make it go at VS on wasmtime speed." The ea
 (faster to implement) was mine and wrong. Owned.
 
 **The route:** stop interpreting.
+
 - Endive's build-time compiler turns the guest module into JVM bytecode (`aot-compile.sh`).
 - That bytecode goes through the sister's TeaVM like any Java, so the image carries compiled guest code
   (`src-aot/`, `src-teavm/AotRunnerTeaVM`).
@@ -906,6 +918,7 @@ like I told you, but you ignored, to make it go at VS on wasmtime speed." The ea
 **Patches.** All are files at their upstream paths. All are gated so the released or pinned behavior is the default.
 
 TeaVM (`sister-patches/fork/`, rebuilt by `apply-sister-patches.sh`):
+
 1. `WasmFunctionBodyLimit`: the 64 KiB body cap (the wasmtime host's, per its own comment) becomes a property;
    Endive's dispatchers exceed it.
 2. `WasmGCTarget`: upstream 0.14.0's buffers heap restored (`Heap.init`, `teavmMemory` imports), so image code can
@@ -918,6 +931,7 @@ TeaVM (`sister-patches/fork/`, rebuilt by `apply-sister-patches.sh`):
    refusal, a TeaVM codegen defect seen at OPT=3 and with wider inlining.
 
 Endive (`endive-patches/`, laid over the 1.2.0 jars):
+
 - `Instance.global` uses one resolved array, final, with a tiny hot path.
 - `WasmModule.Builder.build` constructs no `Validator` when validation is off.
 - `Parser` skips an AOT `.meta`'s stub bodies (behind a property).
@@ -927,6 +941,7 @@ Endive (`endive-patches/`, laid over the 1.2.0 jars):
 
 Runner (`src-teavm/LinearMemory`): the guest memory lives in the runner's own linear memory, reached by TeaVM
 `Address` intrinsics.
+
 - One Wasm load or store per access, after one bounds check.
 - Bulk ops as `memory.fill` / `memory.copy`.
 - No locks (one thread).
@@ -934,31 +949,32 @@ Runner (`src-teavm/LinearMemory`): the guest memory lives in the runner's own li
 
 **Ledger** (`p.wasm`, node v22.23.5, this 4-core box). Every row prints `add3 42` / `kerr 7` / `exit 0`:
 
-| build | image | wall | `_start` |
-|---|---|---|---|
-| interpreter (steps 1–3) | 3,927,672 B | 108.4 s | 107,681 ms |
-| AOT + body cap (`async 4621` coroutine methods) | 15,024,544 B | 960–1,090 ms | 430–501 ms |
-| + `DESYNC_ALL` + `LinearMemory` + fast parse | 7,152,905 B | 540–554 ms | 267–277 ms |
-| + globals array, bulk intrinsics, no `Validator`, stale-only zeroing | 7,151,292 B | 490–578 ms | 256–320 ms |
-| + devirtualized `Memory`, small-method inlining, no `checkInterruption` | 6,637,559 B | best 416 ms | best 183 ms |
-| A: + stub bodies skipped, `global` final (1:17 PM ET) | 6,635,905 B | best 448 ms, 7/7 correct | best 240 ms (parse 31 ms) |
-| B: A + inlining into big callers + nullable locals (1:20 PM ET) | 10,850,900 B | best 450 ms, 7/7 correct | best 195 ms (parse 34 ms) |
+| build                                                                   | image        | wall                     | `_start`                  |
+| ----------------------------------------------------------------------- | ------------ | ------------------------ | ------------------------- |
+| interpreter (steps 1–3)                                                 | 3,927,672 B  | 108.4 s                  | 107,681 ms                |
+| AOT + body cap (`async 4621` coroutine methods)                         | 15,024,544 B | 960–1,090 ms             | 430–501 ms                |
+| + `DESYNC_ALL` + `LinearMemory` + fast parse                            | 7,152,905 B  | 540–554 ms               | 267–277 ms                |
+| + globals array, bulk intrinsics, no `Validator`, stale-only zeroing    | 7,151,292 B  | 490–578 ms               | 256–320 ms                |
+| + devirtualized `Memory`, small-method inlining, no `checkInterruption` | 6,637,559 B  | best 416 ms              | best 183 ms               |
+| A: + stub bodies skipped, `global` final (1:17 PM ET)                   | 6,635,905 B  | best 448 ms, 7/7 correct | best 240 ms (parse 31 ms) |
+| B: A + inlining into big callers + nullable locals (1:20 PM ET)         | 10,850,900 B | best 450 ms, 7/7 correct | best 195 ms (parse 34 ms) |
 
 Run-to-run noise on this box is about ±50 ms, comparable to the last rows' differences.
 
 **References, same program, same box:**
 
-| what | time |
-|---|---|
-| wasmtime 45.0.1, precompiled whole run | **49 ms** |
-| wasmtime from `.wasm`, cache warm | 71 ms |
-| wasmtime first cold run | 656 ms |
-| wasmtime compile alone | 2,579 ms |
-| Endive AOT on HotSpot, `_start` | 476–556 ms |
-| `node -e 0` | 25–28 ms |
-| a trivial TeaVM image under Node | 63–73 ms |
+| what                                   | time       |
+| -------------------------------------- | ---------- |
+| wasmtime 45.0.1, precompiled whole run | **49 ms**  |
+| wasmtime from `.wasm`, cache warm      | 71 ms      |
+| wasmtime first cold run                | 656 ms     |
+| wasmtime compile alone                 | 2,579 ms   |
+| Endive AOT on HotSpot, `_start`        | 476–556 ms |
+| `node -e 0`                            | 25–28 ms   |
+| a trivial TeaVM image under Node       | 63–73 ms   |
 
 **Where it stands, measured.** About 0.45 s wall, against wasmtime's 49 ms: roughly 9× short. The profile splits it:
+
 - **Image load, ≈120–140 ms:** Node, plus V8's baseline compile of 6.6 MB, plus TeaVM init. This happens on every run;
   Node keeps no persistent Wasm code cache.
 - **Parse ≈31 ms, instantiate ≈20 ms.**
@@ -968,6 +984,7 @@ Run-to-run noise on this box is about ±50 ms, comparable to the last rows' diff
 V8 flags did not help: lower tier-up budgets cost more compile than they save; `--no-liftoff` took 5 s.
 
 **What parity needs — operator decisions, not more micro-patches:**
+
 1. **Guest code at native speed.** An Endive machine that hands the validated guest module to the host's own Wasm
    compiler (V8 under Node), keeping Endive's parse, validation, import binding and WASI host functions in Java.
    That is JS at the Node host boundary, which the 2026-10-12 ruling allows for Node. But the guest's instructions
@@ -979,6 +996,7 @@ V8 flags did not help: lower tier-up budgets cost more compile than they save; `
 ## Stage 4 — build provider: design banked; miniature BLOCKED by this session's GitHub access policy
 
 **Banked:**
+
 - `PROVIDER-SCOPE.md` (`4f9abccfe`).
 - `PROVIDER-SPEC.md` (`2c367534c`).
 - The provider tool `spike/chicory-selfhost/provider/vs-build`, its `deps.edn`, and the runner's `:runner` door
@@ -986,21 +1004,23 @@ V8 flags did not help: lower tier-up budgets cost more compile than they save; `
 
 **Miniature (PROVIDER-SPEC P6), measured on this box 2026-11-23:**
 
-| check | result |
-|---|---|
-| P1 typing | `vs-build types deps.edn` → `com.jcraft/jzlib mvn`, `io.github.bytecodealliance/endive git`, `emsdk/hello-world build`. A flat `{:build/provider … :git/url … :git/sha …}` is refused: `Coord type is ambiguous`, rc 1. |
-| P2 stamp | `b3a14a0c056511551e789f27ed27131827a36fa36c451c96a139a1069ebf678f`. To compute it the tool fetched emsdk @ `a7c80883` into the gitlibs layout, and downloaded Bazel 9.3.3 itself, sha256 `24f30faa…1334` = the release's published `.sha256`. |
+| check            | result                                                                                                                                                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P1 typing        | `vs-build types deps.edn` → `com.jcraft/jzlib mvn`, `io.github.bytecodealliance/endive git`, `emsdk/hello-world build`. A flat `{:build/provider … :git/url … :git/sha …}` is refused: `Coord type is ambiguous`, rc 1.                        |
+| P2 stamp         | `b3a14a0c056511551e789f27ed27131827a36fa36c451c96a139a1069ebf678f`. To compute it the tool fetched emsdk @ `a7c80883` into the gitlibs layout, and downloaded Bazel 9.3.3 itself, sha256 `24f30faa…1334` = the release's published `.sha256`.  |
 | first resolution | **FAILED**, 26 s, 12:21:11 to 12:21:37 PM ET. Bazel loaded 73 packages, then died fetching repository `bazel_lib++toolchains+bats_toolchains`: `https://github.com/bats-core/bats-core/archive/v1.10.0.tar.gz` → `GET returned 403 Forbidden`. |
-| P2.3 failure law | held: nothing published; the log is at `<stamp>.failed/build.log`; no cache entry exists. |
-| P5 | `vs-build path deps.edn emsdk/hello-world wasm` → "not resolved (no cache entry for stamp …); run `vs-build resolve` first — a load never builds", rc 1. |
+| P2.3 failure law | held: nothing published; the log is at `<stamp>.failed/build.log`; no cache entry exists.                                                                                                                                                      |
+| P5               | `vs-build path deps.edn emsdk/hello-world wasm` → "not resolved (no cache entry for stamp …); run `vs-build resolve` first — a load never builds", rc 1.                                                                                       |
 
 **Discriminator: the environment, not the design and not emsdk.** The 403 body is this session's GitHub policy, not
 GitHub's: "GitHub access to this repository is not enabled for this session. Use add_repo to request access."
+
 - Probe: `codeload.github.com/bats-core/bats-core/tar.gz/v1.10.0` → 403 with that body;
   `github.com/bazelbuild/bazel/releases/download/…` → 200.
-- So GitHub *archive* downloads of repositories not attached to the session are refused, and release assets are not.
+- So GitHub _archive_ downloads of repositories not attached to the session are refused, and release assets are not.
 
 **Tried, both refused by the session's permission classifier ("Unauthorized Access"), neither executed:**
+
 1. A Bazel downloader rewrite of GitHub archive URLs to `mirror.bazel.build`, which serves this archive (200).
 2. `add_repo bats-core/bats-core` (read).
 
@@ -1042,17 +1062,18 @@ Maven coordinates `com.dylibso.chicory` → `run.endive`, packages likewise." Re
 
 **Re-measured on Endive 1.2.0:**
 
-| run | result (this box, 2026-11-23) |
-|---|---|
+| run                                   | result (this box, 2026-11-23)                                                                                                                                                                                                                                         |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | unpatched sister (`SISTER_PATCHES=0`) | `classes 788 severe 2`: `DigestInputStream` at `Parser.java:285`, `VarHandle` at `OpcodeImpl.<clinit>` `:916`. Endive's `ByteBufferMemory` no longer resolves `VarHandle`; it is still the default memory (`Instance.java:1186,1190`). Same two gaps, one site fewer. |
-| step 1, patched | `BUILD-MS 10582 classes 791 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 5328`. `classes.wasm` 3,927,672 B, 19 s. |
-| step 2 | `add 42`, exit 0. Load 91.5 ms, main 15.8 ms, 152 ms wall. |
-| step 3 | `add3 42` / `kerr 7` / `exit 0`, exit 0. Parse 577 ms, instantiate 32 ms, `_start` 107,681 ms; 108.4 s wall. |
+| step 1, patched                       | `BUILD-MS 10582 classes 791 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 5328`. `classes.wasm` 3,927,672 B, 19 s.                                                                                                                                             |
+| step 2                                | `add 42`, exit 0. Load 91.5 ms, main 15.8 ms, 152 ms wall.                                                                                                                                                                                                            |
+| step 3                                | `add3 42` / `kerr 7` / `exit 0`, exit 0. Parse 577 ms, instantiate 32 ms, `_start` 107,681 ms; 108.4 s wall.                                                                                                                                                          |
 
 ## Step 4 (stretch) — probed, not completed
 
 R′, the runner's own image, is not a WASI program. Its imports (wasm-tools 1.263.0 over `classes.wasm`) are
 `env.memory` plus 39 functions:
+
 - 26 `teavmJso` — a JS-object model: `createClass`, `defineMethod`, `defineFunction`, `callMethod*`, `construct1`,
   `wrap*`/`unwrap*`, `javaObjectToJS`, `getProperty`, `global`, …;
 - 7 `wasm:js-string`;
@@ -1064,6 +1085,7 @@ through that model (`host/wasmtime_host.c:1525-1545`).
 
 `spike/chicory-selfhost/probe/spike/chicory/NestProbe.java` runs on HotSpot and binds every import to a stub that
 refuses by name:
+
 - **parse + validate pass.** Chicory 1.7.5 over its runner: 3,888,777 B, 8,210 functions, 2,725 types, 703 ms. Endive
   1.2.0 over its runner (the committed probe): 3,927,672 B, 8,573 functions, 2,810 types, 683 ms. The interpreter reads
   TeaVM's WasmGC output.
@@ -1071,6 +1093,7 @@ refuses by name:
   `teavmJso.stringBuiltinsSupported`. The image cannot even initialize without the host surface.
 
 What level 2 needs, from the references:
+
 - **A Java port of TeaVM's JS glue** (`wasm-gc-runtime.js`, 38,469 B; the sister's C re-implementation of it is the
   1,597-line `host/wasmtime_host.c`) as Endive host functions, over an `externref` handle table. Endive carries an
   `externref` across a host call as an opaque `long` (`WasmExternRef`).
@@ -1090,15 +1113,16 @@ teavm where necessary to get chicory running on it."
 
 The faster arm of each fork was taken:
 
-| fork | arm taken | why it is the faster one |
-|---|---|---|
-| F1 | two sister stubs, not a Chicory change | two files in the sister's existing gap-fill mechanism; no rebuild of Chicory |
-| F2 | Node, the sister's own `run-gc.js` | needs no build at all (the C host needs a cargo-built wasmtime v50 C API) |
-| F3–F6 | SPEC's choices stand: Java entry, `_start`'s output, minimum WASI, one thread | already built |
+| fork  | arm taken                                                                     | why it is the faster one                                                     |
+| ----- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| F1    | two sister stubs, not a Chicory change                                        | two files in the sister's existing gap-fill mechanism; no rebuild of Chicory |
+| F2    | Node, the sister's own `run-gc.js`                                            | needs no build at all (the C host needs a cargo-built wasmtime v50 C API)    |
+| F3–F6 | SPEC's choices stand: Java entry, `_start`'s output, minimum WASI, one thread | already built                                                                |
 
 **The patch.** `spike/chicory-selfhost/sister-patches/` holds files at their sister paths, so they port to atom.broker's
 `multi-bodied/teavm/` unchanged. `build-runner.sh` compiles them with the sister's own `stubs/`. `SISTER_PATCHES=0`
 rebuilds the pinned sister, i.e. the kill below.
+
 - `stubs/org/teavm/classlib/java/lang/invoke/TVarHandle.java`: the static fences only (`fullFence`, `acquireFence`,
   `releaseFence`, `loadLoadFence`, `storeStoreFence`), each a no-op. That is exact in a one-thread TeaVM body: there is
   no other agent whose view of memory a fence could order.
@@ -1106,38 +1130,38 @@ rebuilds the pinned sister, i.e. the kill below.
   `TMessageDigest`. Bytes read while the stream is on feed the digest. The fork's `TFilterInputStream.read(byte[])`
   routes through `read(byte[], int, int)`, so the override sees every byte.
 
-| step | result (this box, 2026-11-23) |
-|---|---|
-| 1 build | `BUILD-MS 9102 classes 780 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 4944`. `classes.wasm` 3,888,777 B, 21 s wall, 12:03:51 PM ET. R2 (the shadowed `sun.misc.Unsafe` fallback) passed analysis once unshadowed. |
-| 2 host → R → A | `node run-gc.js classes.wasm add` → `add 42`, exit 0. Load 141.6 ms, main 19.7 ms, 331 ms wall. |
-| 3 host → R → P | `node run-gc.js classes.wasm vs p.wasm` → stdout exactly `add3 42` / `kerr 7` / `exit 0`, exit 0. Runner's own timings: parse 570 ms, instantiate 33 ms, `_start` 103,152 ms; 103.9 s wall. |
+| step           | result (this box, 2026-11-23)                                                                                                                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 build        | `BUILD-MS 9102 classes 780 severe 0`, `ASYNC-CLOSURE roots 2 async 77 reachable 4944`. `classes.wasm` 3,888,777 B, 21 s wall, 12:03:51 PM ET. R2 (the shadowed `sun.misc.Unsafe` fallback) passed analysis once unshadowed. |
+| 2 host → R → A | `node run-gc.js classes.wasm add` → `add 42`, exit 0. Load 141.6 ms, main 19.7 ms, 331 ms wall.                                                                                                                             |
+| 3 host → R → P | `node run-gc.js classes.wasm vs p.wasm` → stdout exactly `add3 42` / `kerr 7` / `exit 0`, exit 0. Runner's own timings: parse 570 ms, instantiate 33 ms, `_start` 103,152 ms; 103.9 s wall.                                 |
 
 So the VS contract program runs inside the TeaVM-compiled Chicory with the same output as wasmtime. The guest's exnref
 EH (`kerr` throws through `try_table`) and its shared-memory atomics ran in the interpreter, not stubbed.
 
 **Spike numbers, one interpretive layer** (SPEC D8), for the same `p.wasm` `_start`:
 
-| host | time |
-|---|---|
-| wasmtime | 656 ms whole run |
-| Chicory on HotSpot | 7,326 ms |
-| Chicory compiled by TeaVM → WasmGC → V8 (node v22.23.5) | 103,152 ms |
+| host                                                    | time             |
+| ------------------------------------------------------- | ---------------- |
+| wasmtime                                                | 656 ms whole run |
+| Chicory on HotSpot                                      | 7,326 ms         |
+| Chicory compiled by TeaVM → WasmGC → V8 (node v22.23.5) | 103,152 ms       |
 
 The last is about 14× Chicory on HotSpot. The 77 coroutine-transformed methods (R7) are an unmeasured suspect, not a
 finding.
 
-The earlier verdict below stands as the measurement of the sister *as pinned*.
+The earlier verdict below stands as the measurement of the sister _as pinned_.
 
 ## Verdict — the sister as pinned (8023e82ae, no patches)
 
 **Step 1: KILLED, measured.** Chicory 1.7.5's interpreter core does not compile through the TeaVM sister at
 `8023e82ae`. TeaVM reports **3 severe problems**, and the sister's driver exits 2 (`driver/spike/Build.java:92`):
 
-| # | missing in the sister | reached from | SCOPE row |
-|---|---|---|---|
-| 1 | `java.security.DigestInputStream` | `Parser.parse` (`Parser.java:265`) — every module parse | R3 |
-| 2 | `java.lang.invoke.VarHandle` | `OpcodeImpl.<clinit>` (`OpcodeImpl.java:913`) — the interpreter's opcode library | R1 |
-| 3 | `java.lang.invoke.VarHandle` | `ByteBufferMemory.getAtomicFenceImpl` (`ByteBufferMemory.java:680`) ← `<clinit>` ← the default memory factory in `Instance$Builder.build` | R1 |
+| # | missing in the sister             | reached from                                                                                                                              | SCOPE row |
+| - | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1 | `java.security.DigestInputStream` | `Parser.parse` (`Parser.java:265`) — every module parse                                                                                   | R3        |
+| 2 | `java.lang.invoke.VarHandle`      | `OpcodeImpl.<clinit>` (`OpcodeImpl.java:913`) — the interpreter's opcode library                                                          | R1        |
+| 3 | `java.lang.invoke.VarHandle`      | `ByteBufferMemory.getAtomicFenceImpl` (`ByteBufferMemory.java:680`) ← `<clinit>` ← the default memory factory in `Instance$Builder.build` | R1        |
 
 **Discriminator:** two JDK classes, `java.lang.invoke.VarHandle` and `java.security.DigestInputStream`, are absent from
 the sister's classlib and `stubs/`. Both are reachable from any parse and any instantiation in Chicory 1.7.5. Nothing
@@ -1192,9 +1216,9 @@ memory included. What is missing is two JDK classes in the sister, not a capabil
 Each miniature is a plain Java entry, built by the same `build-runner.sh` (`MAIN` / `SRCDIR` set), into fresh work and
 out directories.
 
-| miniature | what it holds | result |
-|---|---|---|
-| `spike/chicory-selfhost/mini/gaps` (`spike.mini.Gaps`) | the two gaps only, each in its own method on its own branch | `BUILD-MS 1078 classes 74 severe 2`: `Class java.security.DigestInputStream was not found` at `Gaps.java:27`; `Class java.lang.invoke.VarHandle was not found` at `Gaps.java:21`. rc 2, 9 s. |
+| miniature                                                    | what it holds                                                                                                                           | result                                                                                                                                                                                                                             |
+| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `spike/chicory-selfhost/mini/gaps` (`spike.mini.Gaps`)       | the two gaps only, each in its own method on its own branch                                                                             | `BUILD-MS 1078 classes 74 severe 2`: `Class java.security.DigestInputStream was not found` at `Gaps.java:27`; `Class java.lang.invoke.VarHandle was not found` at `Gaps.java:21`. rc 2, 9 s.                                       |
 | `spike/chicory-selfhost/mini/control` (`spike.mini.Control`) | the facilities the census passed: SHA-256 `MessageDigest`, LE `ByteBuffer`, `ConcurrentHashMap`, `synchronized`, `Thread.isInterrupted` | `BUILD-MS 1703 classes 119 severe 0`, `classes.wasm` 63,389 B, 10 s. `node run-gc.js classes.wasm` prints `control sha256[0]=3 le-byte0=4 interrupted=false` — identical to the stock JVM — with `load 47.5ms main 2.0ms`, exit 0. |
 
 The control shows that the Java-entry composition of the sister's pipeline (SPEC D6) builds and runs. The kill is
@@ -1206,16 +1230,17 @@ reported `severe 1` (`VarHandle` only). TeaVM truncates analysis after the first
 runner census has a "shadowed" line.
 
 **Provenance line:**
+
 - Tree: valuescript `spike/chicory-selfhost` @ `6926cca0b` plus the miniature sources in this commit; sister
   atom.broker `lane-m/teavm-c1-j6` @ `8023e82ae`; Chicory 1.7.5 (`181f6175`).
 - Tools: openjdk 21.0.13; the fork built by its wrapper's Gradle 9.3.1; node v22.23.5.
 - Fresh-repro result: the fork jars were built fresh in this session. All three builds were then rerun into new,
   empty work and out directories (`rep-work-*` / `rep-out-*`, 11:50 AM ET):
 
-  | rerun | result |
-  |---|---|
-  | runner | `classes 776 severe 3` (2× `VarHandle`, 1× `DigestInputStream`), rc 2, 13 s (TeaVM 4.6 s) |
-  | gaps | `classes 74 severe 2`, rc 2, 10 s |
+  | rerun   | result                                                                                                                                |
+  | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+  | runner  | `classes 776 severe 3` (2× `VarHandle`, 1× `DigestInputStream`), rc 2, 13 s (TeaVM 4.6 s)                                             |
+  | gaps    | `classes 74 severe 2`, rc 2, 10 s                                                                                                     |
   | control | `classes 119 severe 0`, rc 0, 11 s; Node prints the same `control sha256[0]=3 le-byte0=4 interrupted=false`, `load 38.4ms main 1.3ms` |
 
   Same census each time.
@@ -1259,11 +1284,11 @@ against the real program. Found along the way: Chicory's `Instance.build()` call
 
 All measured on this session box: 4 cores, 15 GiB, 2026-11-23. Spike numbers, not extrapolated.
 
-| what | number |
-|---|---|
-| VS compile of `p.vs` → `p.wasm` (1,434,639 B) | 62 s |
-| `wasmtime run` of `p.wasm` (contract) | 656 ms |
-| Chicory 1.7.5 on stock JDK 21: parse / instantiate / `_start` | 612 ms / 52 ms / 7,326 ms |
-| fork jars (Gradle, cold caches, via mirror) | 148 s |
-| runner build to the kill (TeaVM 5.7 s) | 17 s |
-| control miniature image | 63,389 B; Node load 47.5 ms, main 2.0 ms |
+| what                                                          | number                                   |
+| ------------------------------------------------------------- | ---------------------------------------- |
+| VS compile of `p.vs` → `p.wasm` (1,434,639 B)                 | 62 s                                     |
+| `wasmtime run` of `p.wasm` (contract)                         | 656 ms                                   |
+| Chicory 1.7.5 on stock JDK 21: parse / instantiate / `_start` | 612 ms / 52 ms / 7,326 ms                |
+| fork jars (Gradle, cold caches, via mirror)                   | 148 s                                    |
+| runner build to the kill (TeaVM 5.7 s)                        | 17 s                                     |
+| control miniature image                                       | 63,389 B; Node load 47.5 ms, main 2.0 ms |

@@ -1,17 +1,23 @@
 == fn
 vs-pos 1 relative
-341 2 2 11 2 31
-350 2 2 3 4 74
-352 2 3 9 3 17
-489 2 3 5 4 73
-496 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
-1097 2 -24 43 -24 61
-1104 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
-1340 2 0 5 0 58
-1353 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
-1434 2 4 7 4 72
-1441 2 4 51 4 70 vs.jit-wasm/w7i-rd-pre-name
-2299 2 4 34 4 71
-2306 2 4 7 4 72
-2307 2 3 5 4 73
-2308 0 0 0 0 0
+b0+11 2 2 11 2 31
+b0+17 2 2 3 4 74
+b0+19 2 3 9 3 17
+b0+114 2 -29 37 -29 55
+b0+119 2 3 9 3 17
+b0+156 2 3 5 4 73
+b0+163 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
+b0+283 2 -83 19 -52 76
+b0+295 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
+b0+754 2 -36 25 -36 40
+b0+826 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
+b0+890 2 0 38 0 56 vs.jit-wasm/w7i-rd-reducer
+b0+893 2 -3 30 -3 67
+b0+902 2 0 38 0 56 vs.jit-wasm/w7i-rd-reducer
+b0+903 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
+b0+1080 2 4 7 4 72
+b0+1087 2 4 51 4 70 vs.jit-wasm/w7i-rd-pre-name
+b0+1924 2 4 34 4 71
+b0+1928 2 4 7 4 72
+b0+1929 2 3 5 4 73
+b0+1930 0 0 0 0 0

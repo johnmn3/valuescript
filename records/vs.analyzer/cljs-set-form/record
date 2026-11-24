@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-set-form
 source src/vs/analyzer.vs
 span sha256:967dc1e7d73353c862bd3afc09e6e110a34e01fd16c94cc8dafa3d45960daa05 2380
-order 1000
-module fn fn.wasm sha256:1c579717fd7df52d0b13b95a2d1bd1d62afe979aa768778a769bcfb51c69e52f 9226 kind=1
+module fn fn.wasm sha256:b10cccf1a55074065e31574917e6393ad6ad1191f10896bad98b1d92bc01ef7e 9258 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/cljs-cell-local"
 leaf fn 2 "cell-set!"
@@ -18,27 +17,26 @@ leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "js"
 leaf fn 12 "values-equal"
 leaf fn 13 "vs.analyzer-scope/sc-lookup"
-leaf fn 14 "vs.analyzer-scope/bind-scope"
-leaf fn 15 "local"
-leaf fn 16 "set-var!"
-leaf fn 17 "vs.analyzer/cljs-var-name"
-leaf fn 18 ".-"
-leaf fn 19 "set-prop!"
-leaf fn 20 "substring-from"
-leaf fn 21 "form-count"
-leaf fn 22 "greater-than"
-leaf fn 23 ".."
-leaf fn 24 "-"
-leaf fn 25 "aget"
-leaf fn 26 "js-aset"
-leaf fn 27 "subs"
-leaf fn 28 "conj"
-leaf fn 29 "."
-leaf fn 30 "count"
-leaf fn 31 "set-global!"
-leaf fn 32 "nth"
-leaf fn 33 "global"
-leaf fn 34 "get-prop"
+leaf fn 14 "local"
+leaf fn 15 "set-var!"
+leaf fn 16 "vs.analyzer/cljs-var-name"
+leaf fn 17 ".-"
+leaf fn 18 "set-prop!"
+leaf fn 19 "substring-from"
+leaf fn 20 "form-count"
+leaf fn 21 "greater-than"
+leaf fn 22 ".."
+leaf fn 23 "-"
+leaf fn 24 "aget"
+leaf fn 25 "js-aset"
+leaf fn 26 "subs"
+leaf fn 27 "conj"
+leaf fn 28 "."
+leaf fn 29 "count"
+leaf fn 30 "set-global!"
+leaf fn 31 "nth"
+leaf fn 32 "global"
+leaf fn 33 "get-prop"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/cljs-dots
@@ -46,4 +44,4 @@ inline vs.analyzer/cljs-path-form
 inline vs.analyzer/cljs-sym
 inline vs.analyzer/scope-local
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-356 2 2 22 4 79
-396 2 4 42 4 69 vs.analyzer/wm-export-names
-825 2 4 27 4 74 vs.analyzer/vs-join-names
-1276 2 2 22 4 79
-1295 2 2 3 4 80 vs.analyzer/vs-compile-error!
-1310 0 0 0 0 0
+b0+19 2 2 22 4 79
+b0+41 2 4 42 4 69 vs.analyzer/wm-export-names
+b0+449 2 4 27 4 74 vs.analyzer/vs-join-names
+b0+876 2 2 22 4 79
+b0+886 2 2 3 4 80 vs.analyzer/vs-compile-error!
+b0+898 0 0 0 0 0

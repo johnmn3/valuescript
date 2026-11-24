@@ -3,7 +3,7 @@ name eve.slab-io/write-u8!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8f5620e243c5497150b4d98d096c1c4f7816c0d2ed5cd3fd7c753b57342d2abf 158
 module meta meta.wasm sha256:17d4d295149ae3ee467d0137bbebcb24c127a9bffdb2a25f24004848d24335e9 689 kind=0
-module fn fn.wasm sha256:064a574756aea84f05f0159d761d806bee7152ac9a1f96cbeba65a71c2910960 2134 kind=1 arity=68
+module fn fn.wasm sha256:f6ba489b666768139a373de0014988cad8f6e81ca5cee856f0279075ffef4d1a 3211 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-u8!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,9 +26,8 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "mmap/u8!"
 leaf fn 5 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 6 "vs.core/num-band"
-leaf fn 7 "vs.core/num-ushr"
-leaf fn 8 "mmap/i32"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/i32"
 inline eve.slab-io/addr
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.encode/write-uni-module!
 source src/vs/wasm/encode.vs
 span sha256:6722676060debfa0521401999dbea0fc540d5b1100977c53cf081181ba9b2c68 3993
-order 89
-module fn fn.wasm sha256:8c9d89abf5a14753dab4349814b5d4784e110ad5f07394b8755eb736fba6a4cf 6951 kind=1
+module fn fn.wasm sha256:bf92f17b640bcb4ade6676cb0d149a6efb56446d2edb949caab57cf5f05692e4 6903 kind=1
 module clo-aac8127470d30041 clo-aac8127470d30041.wasm sha256:3f199214682e18ed50c4b42d5f40431396806c657137c0ad9975b11be1b8a177 401 kind=1 cid=clo-aac8127470d30041 capc=1 argc=1
 module clo-5c0f4c4ad355be1d clo-5c0f4c4ad355be1d.wasm sha256:4428b57c9f9995dfdc4dadced059bc5010ecacc836a841f8e6940c57044c046c 449 kind=1 cid=clo-5c0f4c4ad355be1d capc=1 argc=1
 module clo-8b6fad2ac99778b6 clo-8b6fad2ac99778b6.wasm sha256:1c7656b2aab53309561f0452572c1eadd2cf8b306db4255a518124e368ad2f76 445 kind=1 cid=clo-8b6fad2ac99778b6 capc=1 argc=1
@@ -120,4 +119,4 @@ inline vs.wasm.encode/head?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/vt-byte
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -11,7 +11,9 @@ module clo-6a226f0f39bd1d56 clo-6a226f0f39bd1d56.wasm sha256:2b01cbe5e17effd6837
 module clo-af156fe72f619b40 clo-af156fe72f619b40.wasm sha256:9b1a88cd1f12a4bd78075b1518cad282073b0afeb5daf3b26f1138b7d07ca812 534 kind=1 cid=clo-af156fe72f619b40 capc=0 argc=1 arity=65
 module clo-75c9dbf3e53614a8 clo-75c9dbf3e53614a8.wasm sha256:4034b835b947b1635edacc88f88f43dfae1b9dd4b2e8f2e163af4cec20444dfe 589 kind=1 cid=clo-75c9dbf3e53614a8 capc=0 argc=1 arity=65
 module clo-b7985a75d6cb941b clo-b7985a75d6cb941b.wasm sha256:954785cef2161cf2d474457d4839bb5c3b36e6231144c82d074c5ce57c22cd27 1988 kind=1 cid=clo-b7985a75d6cb941b capc=0 argc=1 arity=65
-module clo-8a0cbafa41f4f1cf clo-8a0cbafa41f4f1cf.wasm sha256:fc196e3d00e94ed01c3a87a43001ffb1e27ec0375591725fb41bc9e49100f246 565 kind=1 cid=clo-8a0cbafa41f4f1cf capc=1 argc=1 arity=66
+module clo-0827dca63e41bb46 clo-0827dca63e41bb46.wasm sha256:19e146e07b16503b41edc52d585444c76fdd82dc458e06349addac3bb50a3326 455 kind=1 cid=clo-0827dca63e41bb46 capc=1 argc=0 arity=65
+module clo-284e15c674066a37 clo-284e15c674066a37.wasm sha256:fc196e3d00e94ed01c3a87a43001ffb1e27ec0375591725fb41bc9e49100f246 565 kind=1 cid=clo-284e15c674066a37 capc=1 argc=1 arity=66
+module clo-5d8fa78c242c02b7 clo-5d8fa78c242c02b7.wasm sha256:27055cbe0dfc6d936c1a795ddc90a8ae6b584caaec31a24931b2f7905a6a42ce 451 kind=1 cid=clo-5d8fa78c242c02b7 capc=1 argc=0 arity=65
 module clo-2f2605ae6980754d clo-2f2605ae6980754d.wasm sha256:a0203ae5daeaef0693eb4f942cb7c6af040c9b2ee4cc6bebd48815e97926956b 541 kind=1 cid=clo-2f2605ae6980754d capc=0 argc=1 arity=65
 module clo-1f8732030ffd9fdf clo-1f8732030ffd9fdf.wasm sha256:e1fb775892291c125158c61bd51d45a152b473f8d4ac9b62bd0e580cc4f5356e 749 kind=1 cid=clo-1f8732030ffd9fdf capc=0 argc=1 arity=65
 module clo-f8b2fc5a6b7a9f56 clo-f8b2fc5a6b7a9f56.wasm sha256:9d348616cba0c074b27f4605eac9ebd9ce5718d8d99f030c78d5b5d601ddcf3a 505 kind=1 cid=clo-f8b2fc5a6b7a9f56 capc=1 argc=1 arity=66
@@ -116,8 +118,12 @@ leaf clo-b7985a75d6cb941b 18 "contains?"
 leaf clo-b7985a75d6cb941b 19 "eve.types/eve-core-protocols"
 leaf clo-b7985a75d6cb941b 20 "eve.core"
 leaf clo-b7985a75d6cb941b 21 "assoc"
-leaf clo-8a0cbafa41f4f1cf 0 "clo-efb111fe82618072"
-leaf clo-8a0cbafa41f4f1cf 1 "some"
+leaf clo-0827dca63e41bb46 0 "\x02:protocol"
+leaf clo-0827dca63e41bb46 1 "group-by"
+leaf clo-284e15c674066a37 0 "clo-efb111fe82618072"
+leaf clo-284e15c674066a37 1 "some"
+leaf clo-5d8fa78c242c02b7 0 "\x02:name"
+leaf clo-5d8fa78c242c02b7 1 "group-by"
 leaf clo-2f2605ae6980754d 0 "\x02:methods"
 leaf clo-2f2605ae6980754d 1 "clo-86e3b7ac61cb1177"
 leaf clo-2f2605ae6980754d 2 "update"
@@ -145,4 +151,4 @@ leaf clo-67a2b551c012801c 8 "name"
 leaf clo-67a2b551c012801c 9 "symbol"
 leaf clo-67a2b551c012801c 10 "assoc"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

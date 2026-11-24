@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Map/of
 source src/java/util/Map.vs
 span sha256:04be332bc9cb493cc3113989ac68b07bd32d77f75ddc33cc944466ee06126e45 184
-order 1006931
+order 1006940
 module fn fn.wasm sha256:0576d3691378249c4fcc44436012360503fa5aa8fa4106e58f0130da25b460a2 703 kind=1 arity=65 rest=1
 leaf fn 0 "count"
 leaf fn 1 "odd?"
@@ -16,4 +16,4 @@ leaf fn 8 "throw-error"
 leaf fn 9 "partition"
 leaf fn 10 "java.util.Map/-map-of"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

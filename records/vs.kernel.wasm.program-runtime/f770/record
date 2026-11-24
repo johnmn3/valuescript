@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f770
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ef22c921d5e3e143027cef973049f1487bf7645f768ac838591eda86dd6fe14f 77
-module kbody k1.body sha256:17b5bbc3f5dcc136d1269403f8e72764ce18242044c70b4dd7e8d76f008f2b29 9 mode=k1
+module kbody k1.body sha256:d118b1ae360db4eace0ebb9ed07a2c39184efe6ae6077a37366b1007100f0d0e 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ir/reader-accum-push"
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

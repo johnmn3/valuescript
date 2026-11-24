@@ -3,7 +3,7 @@ name eve.flat.chunk/finish-append
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1cb694efff6523cf643f719bad5627860071577b8969812ced38bc627d4fcb2d 994
 module meta meta.wasm sha256:b781fd7391d57401294abe2fbd33e5f96aaf76ba09ad7b1fdb9db32e1b26829d 1055 kind=0
-module fn fn.wasm sha256:60646c53f75066a6a125f1f05193150089d7da85b0717c3cc5972c3ab7f941bb 6497 kind=1 arity=67
+module fn fn.wasm sha256:51756cdb94c8ce3d5d0863f7c4fd32b79607b4ab2067046ad0d8ddbf94f254d0 7741 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/finish-append"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,7 +31,7 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "wPos"
 leaf fn 2 "vs.interop/invoke"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-band"
+leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "wU8"
 leaf fn 7 "vs.core/num-inc"
@@ -74,4 +74,4 @@ inline eve.flat-io/buf-seek
 inline eve.flat-io/buf-u8
 inline eve.flat-io/u8
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

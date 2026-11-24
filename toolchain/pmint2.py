@@ -130,6 +130,62 @@ def run_session2(builder_path, sdir, stem, precompiled):
     return rc, time.time() - t0
 
 
+# ── whole-file sessions, file-parallel (mint-records' default since 2026-11-22) ──
+def do_files(work, out_root, builder, jobs, files, prev_walls=None):
+    """THE FILE-PARALLEL MINT: the serial reference's own unit — one whole-file session per file, the
+    same bytes in, the same session — run `jobs` at a time on the precompiled builder, longest first
+    (LPT list scheduling by the previous mint's per-file wall, else by source size). A file's session
+    reads only the builder and that file, so its records cannot depend on what runs beside it: the
+    tree is the serial tree by construction (and verified so against it, 2026-11-22, build-as-library.md).
+    Writes, stamps and checks exactly as do_serial; the session dumps land in <work>/serial/<stem>
+    (the reference layout plan2 reads). Returns per-file rows; each row's `jobs` says how contended
+    its wall was."""
+    cwasm, built_s = ensure_cwasm(os.path.join(work, 'cache'), builder)
+    print(f'FILES builder: {cwasm} (precompile {built_s:.1f}s, once per builder sha)', flush=True)
+    prev_walls = prev_walls or {}
+    order = sorted(files, key=lambda f: (-prev_walls.get(f[1], 0.0), -os.path.getsize(f[0])))
+    sroot = os.path.join(work, 'serial')
+    os.makedirs(sroot, exist_ok=True)
+    rows = []
+
+    def one(spec):
+        srcpath, logical, base = spec
+        stem = base[:-3] if base.endswith('.vs') else base
+        d = os.path.join(sroot, stem)
+        os.makedirs(d, exist_ok=True)
+        for junk in os.listdir(d):
+            if junk.startswith('m') and junk.endswith('.wasm') or junk in ('p.rec', 'ses.out', 'ses.err'):
+                os.remove(os.path.join(d, junk))
+        shutil.copy(srcpath, os.path.join(d, base))
+        json.dump(dict(logical=logical, base=base), open(os.path.join(d, 'meta.json'), 'w'))
+        open(os.path.join(d, 'in.txt'), 'wb').write(P.load_in_txt(base))
+        rc, wall = run_session2(cwasm, d, stem, True)
+        r = dict(file=logical, rc=rc, wall=wall, errors=P.count_rows(d, 'E'), dir=d, jobs=jobs)
+        rows.append(r)
+        print(f"FILES {logical}: rc {rc} · session {wall:.1f}s · E {r['errors']}", flush=True)
+        return r
+
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        list(ex.map(one, order))
+    sessions_s = time.time() - t0
+    bad = [r['file'] for r in rows if r['rc'] != 0 or r['errors'] != 0]
+    if bad:
+        raise SystemExit(f'file sessions failed: {bad}')
+    t0 = time.time()
+    for srcpath, logical, base in files:
+        stem = base[:-3] if base.endswith('.vs') else base
+        d = os.path.join(sroot, stem)
+        MINT.cmd_write(d, os.path.join(d, 'ses.out'), out_root, [f'1={logical}:{base}'])
+    MINT.cmd_stamps(out_root)
+    st, db = MINT.cmd_check(out_root)
+    print(f'FILES: sessions {sessions_s:.1f}s wall ({sum(r["wall"] for r in rows):.1f}s summed, '
+          f'jobs {jobs}) · write+stamps+check {time.time() - t0:.1f}s', flush=True)
+    if st or db:
+        raise SystemExit('file-parallel tree check failed')
+    return rows
+
+
 # ── serial control (round 1's own do_serial; rows persisted for plan2) ──
 def do_serial2(work, out_root, builder, jobs, files):
     rows = P.do_serial(work, out_root, builder, jobs, files)
@@ -139,13 +195,26 @@ def do_serial2(work, out_root, builder, jobs, files):
 
 # ── planner ───────────────────────────────────────────────────────────
 def reaches(names, deps12):
+    """reach[i] = bitset of def i's transitive in-file kind-1/2 closure (itself included).
+    Most edges point backward in source order, so one in-order pass settles them; a SELF edge
+    (a recursive def's row names itself — vs.macros/defn-core under the CP16 builder) and a
+    FORWARD edge (a def calling a later, declared one) do not: the old one-pass form indexed
+    reach[] past its end on them (IndexError, the 2026-11-22 incremental re-mint). Self edges
+    add nothing; forward edges are settled by re-passing until no set grows (a fixpoint — the
+    same closure closure_of() computes for run2's compile sets)."""
     idx = {n: i for i, n in enumerate(names)}
-    reach = []
-    for i, n in enumerate(names):
-        bits = 1 << i
-        for d in deps12[n]:
-            bits |= reach[idx[d]]
-        reach.append(bits)
+    reach = [1 << i for i in range(len(names))]
+    edges = [[idx[d] for d in deps12[n] if idx[d] != i] for i, n in enumerate(names)]
+    changed = True
+    while changed:
+        changed = False
+        for i, ds in enumerate(edges):
+            bits = reach[i]
+            for j in ds:
+                bits |= reach[j]
+            if bits != reach[i]:
+                reach[i] = bits
+                changed = True
     return reach
 
 
@@ -438,6 +507,9 @@ def do_run2(work, plan, out_root, builder, jobs):
             cset = sorted(closure_of(deps12, t['owned']), key=lambda n: order[n])
             assert len(cset) == t['set_size'], (f['source'], len(cset), t['set_size'])
             tasks.append((fi, ti, finfo, t['owned'], cset))
+    # longest predicted first — the LPT order plan2's makespan assumes (file order put core and
+    # macros, the two longest tasks, behind four short ones: measured 2026-11-22)
+    tasks.sort(key=lambda x: -plan['files'][x[0]]['tasks'][x[1]]['pred_s'])
     print(f"RUN2: {len(tasks)} tasks over {len(plan['files'])} files · jobs {jobs} · "
           f"compiled {sum(len(t[4]) for t in tasks)} defs", flush=True)
     results = []

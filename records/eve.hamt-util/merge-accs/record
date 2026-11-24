@@ -3,7 +3,7 @@ name eve.hamt-util/merge-accs
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:77bb713193528b514cf71a4a311e1c2fc9286f676ffed7198e660153c7dec6fc 717
 module meta meta.wasm sha256:26a1be4b510f2866f3a33158c31207b4e225f0aab51d4f28edc6ed584cda37ff 749 kind=0
-module fn fn.wasm sha256:9ef0ad3fe73c79b90d6bce2e3ba959f809f3c9975cff62f32cd6f9e9328ed64a 12799 kind=1 arity=67
+module fn fn.wasm sha256:d7a307f83e1fa06a09210693fe9446012d42f07a1e1304c06cf2e9478e144c2c 28189 kind=1 arity=67
 module clo-ba2136b9d82e210f clo-ba2136b9d82e210f.wasm sha256:10f5f1b23c58a4a7544f0501331dcc1854efffa25000e62ee8dd529433b5cc2f 880 kind=1 cid=clo-ba2136b9d82e210f capc=0 argc=1 arity=65
 module clo-4669d33c2ee162b2 clo-4669d33c2ee162b2.wasm sha256:832e9698c7d7c9c614b992108441d427657d728b27904f7db2bcbc0e96dff208 485 kind=1 cid=clo-4669d33c2ee162b2 capc=0 argc=1 arity=65
 module clo-182ede573589b13b clo-182ede573589b13b.wasm sha256:3f9de056fca60100337f5304961b9a17a6c5dbb7542b7814d72d14a2b008cb7f 862 kind=1 cid=clo-182ede573589b13b capc=0 argc=1 arity=65
@@ -32,17 +32,15 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "eve.hamt-util/xxh3-secret"
 leaf fn 4 "lookup-value"
 leaf fn 5 "aget"
-leaf fn 6 "vs.core/num-band"
+leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "identity"
-leaf fn 9 "vs.core/num-bxor"
-leaf fn 10 "vs.core/num-ushr"
-leaf fn 11 "eve.hamt-util/mul128"
-leaf fn 12 "eve.hamt-util/u32-range"
-leaf fn 13 "vs.core/num-ge"
-leaf fn 14 "vs.core/num-sub"
-leaf fn 15 "eve.hamt-util/xxh3-avalanche"
-leaf fn 16 "vs.core/num-long"
+leaf fn 9 "eve.hamt-util/mul128"
+leaf fn 10 "eve.hamt-util/u32-range"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "eve.hamt-util/xxh3-avalanche"
+leaf fn 14 "vs.core/num-long"
 leaf clo-ba2136b9d82e210f 0 "\x02:name"
 leaf clo-ba2136b9d82e210f 1 "get"
 leaf clo-ba2136b9d82e210f 2 "identity"
@@ -80,4 +78,4 @@ inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

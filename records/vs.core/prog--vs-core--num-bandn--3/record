@@ -2,8 +2,8 @@ vs-record 1
 name vs.core/prog--vs-core--num-bandn--3
 source src/vs/core.vs
 span sha256:1334e7beac7cb5585ef3113ac14d307e6436940174e6a5b3fda9f3f3dec547c8 74
-order 567
-module fn fn.wasm sha256:54d7e7a271de3a22928edc451c3b6ca1fbcbe0c38b90aea05934c1e52e5c7a48 360 kind=1
-leaf fn 0 "vs.core/num-bandn"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+module fn fn.wasm sha256:1345606b8a410d3a5a11a01ec6db4561ab2f1d3b76f5f4364db50ecfc6ec399f 941 kind=1
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

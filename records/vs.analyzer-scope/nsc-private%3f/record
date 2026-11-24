@@ -2,10 +2,9 @@ vs-record 1
 name vs.analyzer-scope/nsc-private?
 source src/vs/analyzer_scope.vs
 span sha256:49495f0fdcfd49cdfd07f7d70cdffc0d622b3460520d4caa6740493a786e5da6 71
-order 26
 module fn fn.wasm sha256:efa548ac8f5c07573a257d4fc820496a04a603068ac25f284969e9c1a20b18fa 398 kind=1
 leaf fn 0 "--vs-private/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -3,7 +3,7 @@ name eve.array/array-values
 source vendor/eve/src/eve/array.cljc
 span sha256:e6afd189eaac880f7bc04960fd8bc2e46142ad84db40b1b787b2f45e43878714 187
 module meta meta.wasm sha256:c3517a0dac39d241150e17fcdd4977a3d2dd6123a0101872defdee37142e6214 773 kind=0
-module fn fn.wasm sha256:f9b8741bb4bc4fed4f0a0d17ce0d2bec6e5fe67d11dcb01bb76ee2251703e3b1 4915 kind=1 arity=66
+module fn fn.wasm sha256:bc1a840288a5abb010b7d1e5d4c98a560f4b10581c28fdce283718f134d6fc61 5798 kind=1 arity=66
 leaf meta 0 "eve.array/array-values"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,10 +54,9 @@ leaf fn 29 "lookup-value"
 leaf fn 30 "vs.core/rt-ptab-call1"
 leaf fn 31 "range"
 leaf fn 32 "mapv"
-leaf fn 33 "vs.core/num-band"
-leaf fn 34 "vs.core/num-ushr"
-leaf fn 35 "mmap/i32"
+leaf fn 33 "vs.core/num-bnot"
+leaf fn 34 "mmap/i32"
 inline eve.array/eve-array-from-offset
 inline eve.core/count
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

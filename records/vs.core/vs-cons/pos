@@ -6,8 +6,9 @@ vs-pos 1 relative
 568 2 19 9 19 49 or
 657 2 19 31 19 48
 676 2 19 9 19 49 or
-759 2 20 7 20 30 vs.core/lazy-cell-cons
-883 2 -70 11 -70 24
+759 2 -61 13 -61 125
+778 2 20 7 20 30 vs.core/lazy-cell-cons
+883 2 -69 5 -56 32
 985 2 20 7 20 30 vs.core/lazy-cell-cons
 1070 2 19 9 19 49 or
 1071 2 21 7 21 34

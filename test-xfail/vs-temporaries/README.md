@@ -12,9 +12,9 @@ no runtime count, no ledger tier for frame positions.
   (§9 M16). Red on main's builder: 1,000 runs of `(first (keep f [1 2]))`, each in a
   unit, leave +2,017 blocks of 576 B (the control, an empty unit, +17); vs.host's await shape the same. vs.host no
   longer makes that shape (its loops test counts and scan by reduce, f2623b1cb); this pin is the kernel's.
-- **C1** runs on eve's tree, outside `vs test`: <eve-on-vs>/run.sh /tmp/evs l4c1` — l4's write (eve.map-core
-  through eve.slab-io, the walk, the free) 100,000 times with a `vs.memstat` snapshot every 10,000. PASS when the run
-  completes and live VS-slab bytes at 50,000 and at 100,000 differ by less than 1 MB (`L4C1 C1 PASS|FAIL` is its last
+- **C1** runs on eve's tree, outside ``vs test``: <eve-on-vs>/run.sh /tmp/evs l4c1``— l4's write (eve.map-core
+  through eve.slab-io, the walk, the free) 100,000 times with a``vs.memstat`` snapshot every 10,000. PASS when the run
+  completes and live VS-slab bytes at 50,000 and at 100,000 differ by less than 1 MB (``L4C1 C1 PASS|FAIL` is its last
   line). l4 replaces l5 here: L19 retired l5 and its direct-slab experiment, and l4 now runs the same HAMT functions on
   eve's real direct path.
 

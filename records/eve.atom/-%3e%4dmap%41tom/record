@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/->MmapAtom
 source vendor/eve/src/eve/atom.cljc
 span sha256:9ab831329d98f2db9dfc5c6c5d9eb9874212a62885be0aea78e8d485b13306e6 1803
-order 1010592
-module fn fn.wasm sha256:e1ec0e75ddcd142a6a0d79220141412db9eae3d32a2b136b41f7347fd89a3389 562 kind=1 arity=66
+order 1010601
+module fn fn.wasm sha256:4241050dcca2199cb44b1498c8b52bde1cf879e9bf6af54f10a9e975c5b358c8 514 kind=1 arity=66
 module clo-8f84d8956e5bfa06 clo-8f84d8956e5bfa06.wasm sha256:0f0701ff575d266d3785a1f9ca1b5d4df6d6d7ac4c04e405703f4833aa225c82 1076 kind=1 cid=clo-8f84d8956e5bfa06 capc=0 argc=1 arity=65
 module clo-9b7fb59806f33fd1 clo-9b7fb59806f33fd1.wasm sha256:1102283852a45c0ed74855590848b1703f4862151e007a1b9a72823628b5e632 375 kind=1 cid=clo-9b7fb59806f33fd1 capc=2 argc=1 arity=67
 module clo-f13a189c7c933c69 clo-f13a189c7c933c69.wasm sha256:40cccdc3759a8b76a9cd9abd2ba2559d295b14d41d1347b9ed07e98bb4b903e6 551 kind=1 cid=clo-f13a189c7c933c69 capc=0 argc=1 arity=65
@@ -21,8 +21,7 @@ leaf fn 0 "eve.atom/MmapAtom--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1739884453"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf clo-8f84d8956e5bfa06 0 "\x02:vs-lay--1739884453"
 leaf clo-8f84d8956e5bfa06 1 "vs.core/rt-slot-ref"
 leaf clo-8f84d8956e5bfa06 2 "\x02:domain-state"
@@ -103,4 +102,4 @@ leaf clo-723e69ab45a3d680 6 "cons"
 leaf clo-723e69ab45a3d680 7 "seq-rest"
 leaf clo-723e69ab45a3d680 8 "vs.interop/java-str"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

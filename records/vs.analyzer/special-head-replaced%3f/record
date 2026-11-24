@@ -2,17 +2,17 @@ vs-record 1
 name vs.analyzer/special-head-replaced?
 source src/vs/analyzer.vs
 span sha256:4bed046d11460e8db05834261300c517a764f53aafaed41865af972224b94ef1 326
-order 146
-module fn fn.wasm sha256:a8a39c68098acbd5ec79777198bbbb0bd2cb8af44dcca25577f0a3e484affbf2 3256 kind=1
+module fn fn.wasm sha256:eec795115c6a85de2f4fd1b41792f00bb34c1f940dfaeaaf907c966764cf96e8 3253 kind=1
 leaf fn 0 "vs.analyzer/head-never-shadowed?"
 leaf fn 1 "syntax-quote"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer-scope/nsc-excluded?"
-leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 5 "vs.analyzer/mx-macro-for-head"
-leaf fn 6 "vs.analyzer/mx-special-macro?"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
+leaf fn 3 "--vs-exclude/"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 6 "vs.analyzer/mx-macro-for-head"
+leaf fn 7 "vs.analyzer/mx-special-macro?"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
 inline vs.analyzer/special-name-excluded?
 layout value collection
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

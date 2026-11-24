@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/mx-gensym-form!
+source src/vs/analyzer.vs
+span sha256:ab945b8a9da4445628340047370c3724eb504ce4c0497d466ce4fc87141a07e9 227
+module fn fn.wasm sha256:c053e85149481e9640b42f3edcc91dde16678a77c42193c566e4161a85a836c3 673 kind=1
+leaf fn 0 "f"
+leaf fn 1 "vs.analyzer/vs-form-to-string"
+leaf fn 2 "vs.core/rt-str-hash32"
+leaf fn 3 "_"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/mx-gensym-n"
+leaf fn 6 "lookup-value"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/mx-gensym-tag"
+leaf fn 9 "r"
+leaf fn 10 "vs.core/prog-h-gensym-form!"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

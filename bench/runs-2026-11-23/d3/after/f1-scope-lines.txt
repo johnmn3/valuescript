@@ -1,0 +1,8 @@
+e 0
+s 0
+i 5
+VS_F5=0: 5 scope lines; 
+VS_F6=0: 5 scope lines; 
+VS_F5=0 VS_F6=0: 5 scope lines; 
+
+[exited with code 0]

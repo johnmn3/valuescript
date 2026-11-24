@@ -427,9 +427,14 @@ static void inst_new(inst_t *in, const char *who) {
   wasi_config_inherit_stdin(wc);
   wasi_config_inherit_stdout(wc);
   wasi_config_inherit_stderr(wc);
-  if (!wasi_config_preopen_dir(wc, "/", "/", WASMTIME_WASI_DIR_PERMS_READ | WASMTIME_WASI_DIR_PERMS_WRITE,
+  /* the guest's "/": the host's "/" (`vs mesh`), or VS_MESH_PREOPEN — `vs run`'s RUN CONTRACT, the working directory
+     preopened at "/" (THE DEFAULT MESH, scripts/vs-wasm-leg run_default_mesh: before, a meshed `vs run` read a relative
+     path against the host's root — the self-test's rl.vs, (slurp "in.txt"), FileNotFoundException) */
+  const char *pre = getenv("VS_MESH_PREOPEN");
+  if (!pre || !*pre) pre = "/";
+  if (!wasi_config_preopen_dir(wc, pre, "/", WASMTIME_WASI_DIR_PERMS_READ | WASMTIME_WASI_DIR_PERMS_WRITE,
                                WASMTIME_WASI_FILE_PERMS_READ | WASMTIME_WASI_FILE_PERMS_WRITE))
-    die(1, "cannot preopen /", NULL, NULL);
+    die(1, "cannot preopen the guest's /", NULL, NULL);
   wasmtime_error_t *err;
   if ((err = wasmtime_context_set_wasi(in->cx, wc))) die(1, who, err, NULL);
   wasmtime_linker_t *lk = wasmtime_linker_new(engine);

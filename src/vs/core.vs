@@ -238,7 +238,7 @@
 (declare prog-h-has-root? prog-h-hexdigit? prog-h-hexval prog-h-hier-class? prog-h-hier-set prog-h-hier-union)
 (declare prog-h-mm-atom prog-h-mm-st prog-h-mm-methods prog-h-mm-state0 prog-h-mm-add prog-h-mm-rm)
 (declare prog-h-hof-apply prog-h-hof-applyv prog-h-hof-bitfn? prog-h-hof-cat prog-h-hof-lzapply-afn prog-h-hof-lzmapn prog-h-hof-lzsrcs)
-(declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
+(declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfdone prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
 (declare prog-h-host-unseqable? prog-h-ident-key? prog-h-idrop-count prog-h-int-cast prog-h-interleave prog-h-jdouble-small)
 (declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
@@ -255,7 +255,7 @@
 (declare prog-h-rgx-text prog-h-sioobe prog-h-sq prog-h-sr-args prog-h-sr-nokv prog-h-state-aset-body)
 (declare prog-h-state-bsnap prog-h-state-cas-once prog-h-state-meta prog-h-state-notify-a prog-h-state-reset-vals-once prog-h-state-swapn)
 (declare prog-h-str-object prog-h-str1 prog-h-struct-call prog-h-struct? prog-h-takedrop prog-h-takedrop-finite)
-(declare prog-h-tuple? prog-h-tuple-pr prog-h-tuple-shape prog-h-tuple-build prog-h-force-tuple)
+(declare prog-h-tuple? prog-h-tuple-pr prog-h-tuple-shape prog-h-tuple-build prog-h-force-tuple prog-h-tup-class prog-h-tup-join prog-h-tup-key prog-h-tup-new prog-h-tuple-lit1 prog-h-tuple-lit2 prog-h-tuple-lit3 prog-h-tuple-lit4 prog-h-tuple-lit5 prog-h-tuple-lit6)
 (declare prog-h-throwable prog-h-throwable? prog-h-tr-check prog-h-trampoline prog-h-txn-deref prog-h-type-kind)
 (declare prog-h-typed-cname prog-h-unbound? prog-h-uncell prog-h-uuid? prog-h-var-add-watch prog-h-var-local? prog-h-var-ns prog-h-var-sym)
 (declare prog-h-var-field-miss! prog-h-var-remove-watch prog-h-var-root! prog-h-var-set-check prog-h-var-set-validator prog-h-var-state prog-h-var-validate)
@@ -297,9 +297,12 @@
 (declare rt-ns? rt-num rt-num? rt-parse-dbl rt-passoc rt-persisted?)
 (declare rt-pint rt-range-n rt-ratio? rt-raw? rt-re-find rt-re-find-m)
 (declare rt-re-groups rt-re-matcher rt-re-matches rt-re-pattern rt-re-seq rt-read-mark)
+(declare rt-reduce-str rt-reduce-list rt-re-seq-from)   ;; TATWD U2 wave 2: program_runtime.vs rows of the next kernel landing
+(declare rt-map-reduce-kv)   ;; lane D3: program_runtime.vs THE MAP'S STEP, a row of the next kernel landing (hamt.vs hm_cur_*)
 (declare rt-reader-meta-form rt-regex? rt-region-ctr rt-rethrow rt-rgxl rt-root-meta)
 (declare rt-root-with-meta rt-roster rt-scat rt-seal-eq rt-seq-from rt-seq-from-raw rt-seq-mark)
 (declare rt-scatn)   ;; PAIR12-STRN (box 2026-11-16)
+(declare rt-scope-open-mark rt-floor-reset rt-floor-main)   ;; THE READ FLOOR (tally.vs tl_floor_rel): program_runtime.vs rows of the next kernel landing
 (declare rt-row-map)   ;; RACE-NK-ROWMAP (box 2026-11-16): the ROW helpers' result map (race-nk/r1)
 (declare rt-xxh3-128!)   ;; RACE-NK VSF (box 2026-11-16): the ROW helpers' key hash for the flat map's order (race-nk/r7)
 (declare rt-typed-t)   ;; RACE-NK FLAT U4b (2026-11-17): a typed flat map's row read whole as its record (flat-map-rec)
@@ -564,9 +567,11 @@
   ;; map-key / set-membership (incl. the content-equal deep scan) /
   ;; vec-index arms; every other rep → `coll-contains-rest`.
   (let [tb (type-byte coll)]
-    (if (= tb 237) (hash-map-has-arm coll k)
+    ;; a TUPLE key (prog-h-tuple-lit<n>, C11) reads through the kernel's own key mint ($k7tokey keys it by its fields): the
+    ;; emitter's inline arms classify no struct block (MEASURED CP17, 2026-11-23: (get {[1 2] :g} t) trapped `unreachable`)
+    (if (= tb 237) (if (prog-h-tuple? k) (rt-coll-map-has? coll k) (hash-map-has-arm coll k))
       (if (= tb 22) (__vs-amContains coll k)   ;; 0x16 T_ARRAYMAP
-        (if (= tb 238) (set-has-arm coll k)
+        (if (= tb 238) (if (prog-h-tuple? k) (rt-coll-map-has? coll k) (set-has-arm coll k))
           (if (= tb 18) (vector-has-index-arm coll k)
             (coll-contains-rest coll k)))))))
 
@@ -933,7 +938,7 @@
   ;; `hash-map-get-arm` (nil not-found; k is present so unused).
   (if (= (type-byte m) 22)
     (__vs-amGetArm m k)
-    (hash-map-get-arm m k nil)))
+    (if (prog-h-tuple? k) (rt-hm-get3 m k nil) (hash-map-get-arm m k nil))))   ;; a tuple key: vs-contains?'s note
 
 (defn merge-with-into [f acc m]
   ;; Merge every entry of map `m` into HAMT accumulator `acc`. The
@@ -2391,13 +2396,13 @@
   (loop [i 1
          acc (let [k (aget ks 0)]
                (__vs-strConcat (__vs-strConcat (vs-pr-str k) " ")
-                               (vs-pr-str (hash-map-get-arm x k nil))))]
+                               (vs-pr-str (if (prog-h-tuple? k) (rt-hm-get3 x k nil) (hash-map-get-arm x k nil)))))]
     (if (>= i (alength ks))
       (__vs-strConcat "{" (__vs-strConcat acc "}"))
       (recur (+ i 1)
              (let [k (aget ks i)
                    pair (__vs-strConcat (__vs-strConcat (vs-pr-str k) " ")
-                                        (vs-pr-str (hash-map-get-arm x k nil)))]
+                                        (vs-pr-str (if (prog-h-tuple? k) (rt-hm-get3 x k nil) (hash-map-get-arm x k nil))))]
                (__vs-strConcat (__vs-strConcat acc ", ") pair))))))
 
 (defn print-array-map
@@ -2577,7 +2582,7 @@
                              (__vs-strConcat (__vs-strConcat acc (if (= i 0) sep " "))
                                              (__vs-strConcat
                                               (__vs-strConcat (__vs-strConcat "[" (vs-pr-str k)) " ")
-                                              (__vs-strConcat (vs-pr-str (hash-map-get-arm t k nil)) "]")))))))))
+                                              (__vs-strConcat (vs-pr-str (if (prog-h-tuple? k) (rt-hm-get3 t k nil) (hash-map-get-arm t k nil))) "]")))))))))
             (if (line-view? t)
               (line-view-print-items t sep)
               (if (js-array? t)
@@ -2726,9 +2731,9 @@
 (defn map-keys "Wrapped key array for AM (0x16) or HAMT (0xED)." [x tb]
   (if (= tb 22) (__vs-amKeysArm x) (__vs-hmKeysArm x)))
 (defn map-get "Value for key `k` in AM (0x16) or HAMT (0xED)." [x tb k]
-  (if (= tb 22) (__vs-amGetArm x k) (hash-map-get-arm x k nil)))
+  (if (= tb 22) (__vs-amGetArm x k) (if (prog-h-tuple? k) (rt-hm-get3 x k nil) (hash-map-get-arm x k nil))))
 (defn map-has "Membership of key `k` in AM (0x16) or HAMT (0xED)." [x tb k]
-  (if (= tb 22) (__vs-amContains x k) (hash-map-has-arm x k)))
+  (if (= tb 22) (__vs-amContains x k) (if (prog-h-tuple? k) (rt-coll-map-has? x k) (hash-map-has-arm x k))))
 
 (defn equal-maps
   "Order-independent map equality (any AM/HAMT mix). Equal counts, then
@@ -3328,11 +3333,15 @@
     (let [tb (type-byte coll)]
      ;; a text key over a kernel hash map: one probe, its mint freed (program-runtime rt-hm-get3); MEASURED before (the
      ;; vanilla 1BRC fold): the inline arm's contains? + get, two probes and two key mints a `get`, 17 % of the process
-     (if (= tb 237) (if (rt-text? k) (rt-hm-get3 coll k not-found) (if (prog-h-ident-key? k)
+     ;; a TUPLE key too (C11): the kernel's mint keys it by its fields, where the inline arm below classifies no struct
+     ;; EVERY key but an identity key (lane D2, 2026-11-23): a keyword, a number, a boolean, nil, a collection — the one
+     ;; probe over one mint, as a text key's. MEASURED before (pair 9556c54e, a compiled program, per call): (get m :k)
+     ;; 608 B a hit and 320 B a miss — the inline arm's contains? then get, two mints — against rt-hm-get3's 288 B
+     (if (= tb 237) (if (if (prog-h-tuple? k) false (prog-h-ident-key? k))
                       ;; a key by identity (a fn, an atom, a Java array; UP1 finish unit 9) is read through the map's own
                       ;; lookup: the emitter's inline arm classifies no such key (MEASURED on bake 6: (get {f 1} f) trapped)
                       (if (__vs-amContains coll k) (__vs-amGetArm coll k) not-found)
-                      (hash-map-get-arm coll k not-found)))
+                      (rt-hm-get3 coll k not-found))
        ;; ArrayMap (0x16=22) arm: `__vs-amContains` decides
        ;; present-vs-absent; a present key reads through the pure
        ;; `__vs-amGetArm`, an absent one answers `not-found` (so a
@@ -5238,6 +5247,11 @@
   ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold)
   (if (if (= (type-byte c) 18) (rt-int32? i) false)
    (vector-nth2 c i)
+  ;; a tuple at an INT32 index next (C11: a small vector as one block, prog-h-tuple-lit<n>): its field, no walk down the
+  ;; text / view / lazy arms (MEASURED CP17 2026-11-23: 4 nth of a tuple 485-506 B and 17-32 us a row against a vector's
+  ;; 229 B and 11-13 us, specs/fold-fix/probes/c11/door2.vs)
+  (if (if (= (type-byte c) 26) (if (rt-int32? i) (prog-h-tuple? c) false) false)
+   (tuple-nth c i)
   (if (if (rt-num? i) (rt-bigint? i) true)
     (coll-nth-index-error i)
     (if (rt-text? c)
@@ -5265,7 +5279,7 @@
           (if (prog-h-ea? c)
             (prog-h-ea-nth c i (rt-nil) false)   ;; an eventually-linear array (L09 C11)
             (let [f (prog-h-nth-method c)]
-              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
+              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i)))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
 (defn prog--nth--3 [c i d]
   (if (if (= (type-byte c) 18) (rt-int32? i) false)   ;; a kernel VEC at an INT32 index first (as prog--nth--2)
    (if (if (< i 0) true (if (< i (rt-vcount c)) false true)) d (vector-nth2 c i))
@@ -7102,23 +7116,30 @@
 ;; MEASURED (u2/u2.1/probe/rshape3.vs, a user fn of this shape compiled by the installed pair's emitter, the one that
 ;; mints this form) 30 B an element at 10^5 — the one box x is handed to f in — against 61 B untyped; the landed pair's
 ;; prog-h-reduce-range of the compared shape measured 126 B (native_reduce_test red)
+;; Every element is handed to f as a Long ((num-long x), the seed's a too): this frame types x as the uni frame's f64
+;; counter and boxes it as a FLOAT box (w5-normalize-float-box; the a5e9a058 record and the 3535c2e5 harvest alike), and
+;; a vector reads no Double key (-c2-get3, CP10) — MEASURED on pair 3535c2e5: (reduce (fn [c i] (conj c (get [10 20] i)))
+;; [] (range 2)) →
+;; [nil nil]; eve's type-id / name-hash derivation (eve.deftype.registry/string-hash: the portable xxh3, whose mul128 is
+;; `(update c (+ i j) + …)` over (range 4)) threw ClassCastException inside every eve/deftype expansion (the eve mint's
+;; E rows from eve.vec's EveVector on, the same on CP15 59fb28bf)
 (defn prog-h-reduce-range [f init c seeded]
   (let [a (num-long (frame-slot-int c 5))
         s (num-long (frame-slot-int c 6))
         n (num-long (frame-slot-int c 7))]
     (if (< n 1)
       (if seeded init (rt-call0 f))
-      (loop [k (if seeded 0 1) x (if seeded a (+ a s)) acc (if seeded init a)]
+      (loop [k (if seeded 0 1) x (if seeded a (+ a s)) acc (if seeded init (num-long a))]
         (if (< k n)
-          (let [r (rt-call2 f acc x)]
+          (let [r (rt-call2 f acc (num-long x))]
             (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (inc k) (+ x s) r)))
           acc)))))
 ;; kind 2, an unbounded count [start]: start, start + 1, … ((range), Clojure's (iterate inc' 0)); its start read through
 ;; num-long as kind 1's slots are
 (defn prog-h-reduce-count [f init c seeded]
   (let [n0 (num-long (frame-slot-int c 5))]
-    (loop [x (if seeded n0 (+ n0 1)) acc (if seeded init n0)]
-      (let [r (rt-call2 f acc x)]
+    (loop [x (if seeded n0 (+ n0 1)) acc (if seeded init (num-long n0))]
+      (let [r (rt-call2 f acc (num-long x))]
         (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ x 1) r))))))
 ;; kind 3, iterate [f x]: x, (f x), (f (f x)) …, Clojure's Iterate.reduce: f is called for the next element only after the
 ;; reducing fn has taken this one, so a reduced answer leaves no call of f past the element it ended on
@@ -7157,7 +7178,10 @@
 ;; Iterate.reduce calls f again from the seed, Cycle.reduce walks the seq it cycles). seeded false is reduce/2's arity:
 ;; the first element the accumulator, uncalled. A reduced answer ends the loop with its value; an unbounded generator
 ;; runs until one does, as Clojure's does. The kinds: 1 a range, 2 a count, 3 iterate, 5 a window (O2.2: a vector's
-;; rows read by index, prog-h-reduce-window); the else arm is kind 4, a cycle, ONLY — a new kind needs its own arm here
+;; rows read by index, prog-h-reduce-window); the else arm is kind 4, a cycle, ONLY — a new kind needs its own arm here.
+;; TATWD U3 (wave 2): kind 6, a `sequence` view, reduced by its chunks' items (prog-h-reduce-xview: no cell made); kind 7,
+;; an eduction, reduced by running its transformation afresh (prog-h-reduce-educ: Clojure's Eduction.reduce, no cache)
+(declare prog-h-reduce-xview prog-h-reduce-educ prog-h-reduce-lines)
 (defn prog-h-reduce-gen [f init c seeded]
   (let [g (frame-slot-int c 4)]
     (if (= g 1)
@@ -7168,7 +7192,13 @@
           (prog-h-reduce-iterate f init c seeded)
           (if (= g 5)
             (prog-h-reduce-window f init c seeded)
-            (prog-h-reduce-cycle f init c seeded)))))))
+            (if (= g 6)
+              (prog-h-reduce-xview f init c seeded)
+              (if (= g 7)
+                (prog-h-reduce-educ f init c seeded)
+                (if (= g 8)
+                  (prog-h-reduce-lines f init c seeded)
+                  (prog-h-reduce-cycle f init c seeded))))))))))
 (defn prog--reduce--3 [f init c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -7196,6 +7226,13 @@
       (rt-call3 (rt-var-find " vs-file-range-reduce") f init c)
       (if (line-range? c)
         (rt-call3 (rt-var-find " vs-line-range-reduce") f init c)
+        ;; TATWD U2 wave 2: a STRING by its characters and a kernel LIST by its nodes, each ONE native walk in the kernel
+        ;; (program_runtime.vs rt_reduce_str / rt_reduce_list: no builder, no copy, the reducing fn the only call back,
+        ;; a Reduced answered unwrapped) — before, pitems' $str_chars / $lix builder of every element
+        (if (rt-text? c)
+          (rt-reduce-str f init c true)
+        (if (= (rt-seqkind c) 2)
+          (rt-reduce-list f init c true)
         (if (prog-h-kv-map? c)
           (prog-h-reduce-map f c true init)
         (if (flat-map? c)
@@ -7208,7 +7245,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc))))))))))
+              acc))))))))))))
 (defn prog--reduce--2 [f c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -7216,6 +7253,10 @@
       (prog-h-reduce-gen f (rt-nil) c false)
       (let [s (prog--seq c)]
         (if (rt-nil? s) (rt-call0 f) (prog--reduce--3 f (prog--first s) (prog--rest s)))))
+    (if (rt-text? c)
+      (rt-reduce-str f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by characters (reduce/3's note)
+    (if (= (rt-seqkind c) 2)
+      (rt-reduce-list f (rt-nil) c false)   ;; TATWD U2 wave 2: one native walk by nodes (reduce/3's note)
     (if (prog-h-kv-map? c)
       (prog-h-reduce-map f c false (rt-nil))
       (if (flat-map? c)
@@ -7230,7 +7271,7 @@
                 (if (prog-h-reduced? r)
                   (frame-slot-offset r 0)
                   (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-              acc)))))))))
+              acc)))))))))))
 ;; a map whose seq is its entries as the map holds them — no set (its seq is its members), no record or deftype
 ;; instance (pitems leaves their :vs-type entry out) — reduced, or reduce-kv'd, by its key and value vectors
 (defn prog-h-kv-map? [c]
@@ -7244,15 +7285,9 @@
   (let [n (rt-count m)]
     (if (< n 1)
       (if seeded init (rt-call0 f))
-      (let [ks (rt-map-keys m)
-            vs (rt-map-vals m)]
-        (loop [hi 0 lo (if seeded 0 1) acc (if seeded init (rt-map-entry (rt-hof-at ks 0 0) (rt-hof-at vs 0 0)))]
-          (if (< (+ (* 4096 hi) lo) n)
-            (let [r (rt-call2 f acc (rt-map-entry (rt-hof-at ks hi lo) (rt-hof-at vs hi lo)))]
-              (if (prog-h-reduced? r)
-                (frame-slot-offset r 0)
-                (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-            acc))))))
+      ;; lane D3: the entries a step at a time through the kernel's cursor (rt-map-reduce-kv, mode 1 seeded, 2 reduce/2) —
+      ;; before, the key and value vectors first (rt-map-keys / rt-map-vals: 1,523 + 480 B an entry, CP17)
+      (rt-map-reduce-kv f init m (if seeded 1 2)))))
 
 ;; REDUCED — `reduced` `reduced?` `unreduced` `ensure-reduced` (CLJSJ: core.async's put! asks (reduced? (add! buf
 ;; v)); reitit's trie and cljs-ajax's request interceptors stop a reduce with one). A reduced value is a one-slot FORM
@@ -7405,9 +7440,12 @@
      (do
   (if (line-view? c)
     (prog--rseq--1 (line-view-vec c))
-    (if (if (or (rt-vec? c) (prog-h-tuple? c)) true (rt-sorted? c))
+    ;; a tuple as the vector of its fields (C11; MEASURED CP17 2026-11-23: (rseq t) of a uniform tuple answered nil)
+    (if (prog-h-tuple? c)
+    (prog--rseq--1 (prog--vec--1 c))
+    (if (if (rt-vec? c) true (rt-sorted? c))
     (if (= (rt-count c) 0) (rt-nil) (lazy-seq-named (fn [] (prog-h-reversed c)) "clojure.lang.APersistentVector$RSeq"))
-    (throw (prog-h-throwable "java.lang.ClassCastException" "rseq: not a vector or a sorted collection")))))
+    (throw (prog-h-throwable "java.lang.ClassCastException" "rseq: not a vector or a sorted collection"))))))
      (rt-call1 jm-- c))))
 
 ;; THE TRANSDUCERS — map/1 filter/1 remove/1 take/1 drop/1 keep/1 mapcat/1 take-while/1 drop-while/1
@@ -7563,20 +7601,24 @@
 ;; THE RUN'S RECORD r is its stages' five slots each (prog-h-hof-xfprep) and then, in its LAST slot, the reducing fn the
 ;; run feeds (prog-h-xf-run): a step closure over r captures r alone — MEASURED in THE SESSION over the dev image
 ;; 5402ddae60e45ed8, a closure whose captures and params pass three traps `unreachable` there (.work/core-lane/w8: two
-;; captures and one param answered, three and one did not), and the pair's 4-8-arg closures ride a pack besides
-(defn prog-h-hof-xfstep [r i0 acc x0]
+;; captures and one param answered, three and one did not), and the pair's 4-8-arg closures ride a pack besides.
+;; The stages are walked by a call a stage, not a loop (lane D3): a loop whose carried local is a slab offset (x here)
+;; opens a carry scope and mints its 128-B keep block on every entry (L24 K7, jit_wasm.vs) — this fn is entered once an
+;; element, so that was a block allocated and freed per element of every transducer the runner reads. MEASURED on CP17
+;; 9556c54e: transduce over a held xf 1,000,017 class-5 blocks at 10^6 (td-map / td-filter / td-comp alike); a 3-step
+;; loop carrying an offset 100,007 class-5 at 10^5 calls against 7 for the same walk by self-calls (scratchpad carry.vs)
+(defn prog-h-hof-xfstep [r i acc x]
   (let [m (- (rt-hof-len r) 1)]
-  (loop [i i0 x x0]
     (if (< (* 5 i) m)
       (let [b (* 5 i)
             kd (rt-seqat r 3 b)
             a (rt-seqat r 3 (+ b 1))]
         (if (< kd 4)
           (if (< kd 2)
-            (recur (+ i 1) (rt-call1 a x))
+            (prog-h-hof-xfstep r (+ i 1) acc (rt-call1 a x))
             (if (rt-truthy? (rt-call1 a x))
-              (if (< kd 3) (recur (+ i 1) x) acc)
-              (if (< kd 3) acc (recur (+ i 1) x))))
+              (if (< kd 3) (prog-h-hof-xfstep r (+ i 1) acc x) acc)
+              (if (< kd 3) acc (prog-h-hof-xfstep r (+ i 1) acc x))))
           (if (< kd 6)
             (let [lo (rt-seqat r 3 (+ b 3))
                   hi (rt-seqat r 3 (+ b 4))]
@@ -7592,22 +7634,22 @@
                         (if (>= (+ (+ (* 4096 hi) lo) 1) a) (prog--ensure-reduced--1 r2) r2))))
                 (if (< (+ (* 4096 hi) lo) a)
                   (do (prog-h-hof-bump r b lo hi) acc)
-                  (recur (+ i 1) x))))
+                  (prog-h-hof-xfstep r (+ i 1) acc x))))
             (if (< kd 8)
               (if (< kd 7)
                 (let [y (rt-call1 a x)]
-                  (if (rt-nil? y) acc (recur (+ i 1) y)))
+                  (if (rt-nil? y) acc (prog-h-hof-xfstep r (+ i 1) acc y)))
                 (prog-h-hof-xfcat r (+ i 1) acc (rt-call1 a x)))
               (if (< kd 9)
-                (if (rt-truthy? (rt-call1 a x)) (recur (+ i 1) x) (prog--reduced--1 acc))
+                (if (rt-truthy? (rt-call1 a x)) (prog-h-hof-xfstep r (+ i 1) acc x) (prog--reduced--1 acc))
                 (if (< kd 10)
                   (if (rt-nil? (rt-seqat r 3 (+ b 2)))
                     (if (rt-truthy? (rt-call1 a x))
                       acc
-                      (do (rt-acc-set r (+ b 2) true) (recur (+ i 1) x)))
-                    (recur (+ i 1) x))
+                      (do (rt-acc-set r (+ b 2) true) (prog-h-hof-xfstep r (+ i 1) acc x)))
+                    (prog-h-hof-xfstep r (+ i 1) acc x))
                   (if (< kd 11)
-                    (recur (+ i 1) x)
+                    (prog-h-hof-xfstep r (+ i 1) acc x)
                     (if (< 11 kd)
                       (if (< 12 kd)
                         (if (< kd 16)
@@ -7619,7 +7661,7 @@
                         (let [lo (rt-seqat r 3 (+ b 3))
                               hi (rt-seqat r 3 (+ b 4))]
                           (prog-h-hof-bump r b lo hi)
-                          (recur (+ i 1) (rt-call2 a (+ (* 4096 hi) lo) x))))
+                          (prog-h-hof-xfstep r (+ i 1) acc (rt-call2 a (+ (* 4096 hi) lo) x))))
                     (let [ch0 (rt-seqat r 3 (+ b 2))
                           ch (if (rt-nil? ch0) (rt-acc-set r (+ b 2) (rt-accnew)) ch0)
                           lo (rt-seqat r 3 (+ b 3))
@@ -7631,8 +7673,8 @@
                         (do (rt-acc-set r (+ b 2) (rt-nil))
                             (rt-acc-set r (+ b 3) 0)
                             (rt-acc-set r (+ b 4) 0)
-                            (recur (+ i 1) (rt-accvec ch)))))))))))))
-      (rt-call2 (rt-seqat r 3 m) acc x)))))
+                            (prog-h-hof-xfstep r (+ i 1) acc (rt-accvec ch)))))))))))))
+      (rt-call2 (rt-seqat r 3 m) acc x))))
 ;; mapcat's stage (Clojure's (comp (map f) cat)): y's items through the stages i.., reduced as cat reduces its input —
 ;; natively, so an unbounded y is read only as far as the run takes (before, y was realized whole first); a reduced
 ;; result ends it and stays reduced (preserving-reduced: prog--reduce--3 unwraps the one level added here)
@@ -7640,20 +7682,88 @@
 ;; seq, a list, a map, a set, a string, an array, a value seq refuses) through prog--seq — before, a non-lazy input went
 ;; to rt-items, which iterates an ExceptionInfo's or a map-form deftype's own entries where seq throws, and throws on an
 ;; eventually-linear array seq reads (MEASURED, u2/u2.1/probe/review1.vs on 8ce22d33; the U2.1 review, sp-run)
+;; THE PULL'S QUOTA (lane D3, TATWD U3's `mapcat` bounded by the quota; docs/transducers-from-the-ground-up.md §5.4): a
+;; view's run (prog--sequence--2's descriptor arm) gives each mapcat stage a PAUSE CELL in its state slot, a builder
+;; [quota kind payload index]: the stage stops its inner reduce once the chunk it fills holds the quota — the remainder
+;; parked in the cell (kind 1 a seq left, kind 2 an indexed input and its next index) — and the next pull drains the
+;; parked remainders, the latest stage first, before it reads the source again; so the buffer is the chunk plus one
+;; inner step, never a whole inner input. MEASURED before on CP17 9556c54e: (first (sequence (mapcat (fn [_] (range
+;; 100000))) [1 2 3])) allocated 59,165,408 B (its bar 1 MB) — the construction's one buffered output reduced the whole
+;; inner range into the chunk. Any other run (transduce, into, a fn transducer's view) has no cell and reduces whole, as
+;; Clojure's step does
+(defn prog-h-xv-full? [pc a]
+  (if (rt-nil? pc) false (if (prog-h-reduced? a) false (>= (rt-hof-len a) (rt-hof-at pc 0 0)))))
+(defn prog-h-xv-park [pc kind payload j]
+  (rt-acc-set pc 1 kind)
+  (rt-acc-set pc 2 payload)
+  (rt-acc-set pc 3 j))
+;; a seq s's items through stages i.. from acc: the result, reduced or parked (pc) as above
+(defn prog-h-xv-cat-seq [r i acc s0 pc]
+  (loop [s s0 a acc]
+    (if (rt-nil? s)
+      a
+      (let [a2 (prog-h-hof-xfstep r i a (prog--first s))]
+        (if (prog-h-reduced? a2)
+          a2
+          (if (prog-h-xv-full? pc a2)
+            (do (prog-h-xv-park pc 1 (prog--next s) 0) a2)
+            (recur (prog--next s) a2)))))))
+;; an indexed input's items it[j0..) through stages i.. from acc, as prog-h-xv-cat-seq
+(defn prog-h-xv-cat-ix [r i acc it j0 pc]
+  (let [m (rt-hof-len it)]
+    (loop [j j0 a acc]
+      (if (< j m)
+        (let [a2 (prog-h-hof-xfstep r i a (rt-hof-at it (bit-shift-right j 12) (bit-and j 4095)))]
+          (if (prog-h-reduced? a2)
+            a2
+            (if (prog-h-xv-full? pc a2)
+              (do (prog-h-xv-park pc 2 it (+ j 1)) a2)
+              (recur (+ j 1) a2))))
+        a))))
 (defn prog-h-hof-xfcat [r i acc y]
-  (if (not (prog-h-lzchunked? y))
-    (loop [s (prog--seq y) a acc]
-      (if (rt-nil? s)
-        a
-        (let [a2 (prog-h-hof-xfstep r i a (prog--first s))]
-          (if (prog-h-reduced? a2) a2 (recur (prog--next s) a2)))))
-    (let [it (rt-lix (rt-items y))
-          m (rt-hof-len it)]
-      (loop [hi 0 lo 0 a acc]
-        (if (< (+ (* 4096 hi) lo) m)
-          (let [a2 (prog-h-hof-xfstep r i a (rt-hof-at it hi lo))]
-            (if (prog-h-reduced? a2) a2 (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) a2)))
-          a)))))
+  (let [pc (rt-seqat r 3 (+ (* 5 (- i 1)) 2))]
+    (if (not (prog-h-lzchunked? y))
+      (prog-h-xv-cat-seq r i acc (prog--seq y) pc)
+      (prog-h-xv-cat-ix r i acc (rt-lix (rt-items y)) 0 pc))))
+;; the view run's pause cells: one builder [0 0 nil 0] in each mapcat stage's state slot; answers r
+(defn prog-h-xv-cells! [r]
+  (let [m (- (rt-hof-len r) 1)]
+    (loop [b 0]
+      (if (< b m)
+        (do (if (= 7 (rt-seqat r 3 b))
+              (rt-acc-set r (+ b 2) (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 0) 0) (rt-nil)) 0))
+              nil)
+            (recur (+ b 5)))
+        r))))
+;; before a pull of a view run: each pause cell's quota set to want, then the parked remainders drained, the latest
+;; stage first (its outputs come before any later input of an earlier stage) — answers true when the run ended (a stage
+;; or the reducing fn answered reduced: the completion is flushed into items), else false (the chunk may be full)
+(defn prog-h-xv-resume [r items want]
+  (let [m (- (rt-hof-len r) 1)]
+    (loop [b 0]
+      (if (< b m)
+        (do (if (= 7 (rt-seqat r 3 b))
+              (let [pc (rt-seqat r 3 (+ b 2))] (if (rt-nil? pc) nil (rt-acc-set pc 0 want)))
+              nil)
+            (recur (+ b 5)))
+        nil)))
+  (loop [st (- (quot (- (rt-hof-len r) 1) 5) 1)]
+    (if (< st 0)
+      false
+      (let [b (* 5 st)
+            pc (if (= 7 (rt-seqat r 3 b)) (rt-seqat r 3 (+ b 2)) (rt-nil))
+            kind (if (rt-nil? pc) 0 (rt-hof-at pc 0 1))]
+        (if (= kind 0)
+          (recur (- st 1))
+          (let [payload (rt-hof-at pc 0 2)
+                j (rt-hof-at pc 0 3)
+                _ (prog-h-xv-park pc 0 (rt-nil) 0)
+                a (if (= kind 1)
+                    (prog-h-xv-cat-seq r (+ st 1) items payload pc)
+                    (prog-h-xv-cat-ix r (+ st 1) items payload j pc))]
+            (if (prog-h-reduced? a)
+              (do (prog-h-hof-xfdone r items) true)
+              (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false))))))))
 ;; completion: each partition-all stage's open chunk (a partition-by's open run), in stage order, through the stages
 ;; after it into the run's reducing fn — the result unreduced after each, as Clojure's partition-all completion is
 ;; (unreduced (rf result v)) — answers the result (the caller then calls the reducing fn's own completion)
@@ -7779,14 +7889,155 @@
 ;; prog-h-fxseq) — before, sequence/2 read one as a descriptor: MEASURED (sequence cat [[1 2] [3]]) threw (message
 ;; "cat") where Clojure answers (1 2 3). A descriptor with a fn stage is read that way too, through its step fn: its
 ;; completion is the fn's own (c-speed U2.1 SP)
+;; ── TATWD U3 (wave 2, lane L1): THE VIEW — the chunk chain [items count next] behind `sequence` and `eduction`
+;; (docs/transducers-from-the-ground-up.md §5.4; operator rulings 2026-11-22 (b) "the new chunk chain" and (a) "Clojure's":
+;; eduction re-runs its transducer on every reduce). A chunk is ONE items builder of the run's outputs (32 a pull, Clojure's
+;; chunk; one source step past it when a step makes several), its successor and its pull state, behind ONE atom: the pull
+;; carrier P's (a lazy-seq* no reader is handed, forced by lazy-realize: one claim CAS, one publish CAS, a self-claim
+;; throws — the realize-once protocol every carrier keeps, so a chunk is pulled once and every thread reads the one chunk;
+;; lazy-seq* builds its frames, so no frame-create here: THE SESSION's exec image serves none). P's thunk captures one builder
+;; [st x items] (st the run, x the source left, items the buffer the pull fills; the closure note at prog-h-hof-xfstep:
+;; captures stay at one or two) and realizes to the chunk record, a builder [items next]: every slot written by rt-accpush,
+;; the counted store, so dropping the head frees the chain — none is a frame-set-slot-offset hold. The node a reader sees
+;; is a generator carrier of kind 6 (lazy-seq-gen-v: the LZSQ frame every reader knows, its class nil — a LazySeq),
+;; holding P through its force closure (slot 5 P's word, never a hold). Two faces over the one P:
+;;   reduce (prog-h-reduce-gen's kind 6, prog-h-reduce-xview): each chunk's items read by index — no cell made;
+;;   seq (the carrier's own atom; prog-h-xv-cells): the chunk's items as today's chunk cells, the last one's rest the next
+;;     node — so first / rest / chunk-first / chunked-seq? / class / count / = / print read what they read before.
+;; Before: the run pushed every output into one `out` builder held for the seq's life, and a chunk of 32 cells was minted
+;; per 32 outputs whichever face read them (prog-h-lzxf, still sequence/3+'s).
+(declare prog-h-fxpull prog--transduce--4 prog--completing--1 prog-h-xv-node prog-h-xv-cells prog--sequence--2 rt-range-parts)
+;; the run's next outputs pushed onto items until it holds want: answers the source left, or false once the run is over
+;; (its completion flushed into items). st is [r n nil cur] for a descriptor run (the stages' last reducing fn pushes onto
+;; the accumulator, items) or [rf -1 cell cur] for a fn transducer's (rf's bottom pushes onto the builder cell names,
+;; pointed at items first). cur nil: the source is a seq read one step at a time (prog-h-lzxfpull / prog-h-fxpull), x
+;; the seq left. cur a CURSOR (prog-h-xv-cursor): the source read by index, x the next index — no cell a source item
+;; (the step a seq walk pays: a realized cell of the source per item, MEASURED the larger part of the view's cost)
+(declare prog-h-xv-pullix prog-h-xv-resume)
+(defn prog-h-xv-pull [st x items want]
+  (let [r (rt-hof-at st 0 0)
+        n (rt-hof-at st 0 1)]
+    (if (< n 0) (rt-acc-set (rt-hof-at st 0 2) 0 items) nil)
+    ;; a descriptor run's parked mapcat remainders first (THE PULL'S QUOTA, prog-h-xv-resume)
+    (if (if (< n 0) false (prog-h-xv-resume r items want))
+      false
+      (if (if (< n 0) false (>= (rt-hof-len items) want))
+        x
+        (if (rt-nil? (rt-hof-at st 0 3))
+          (if (< n 0) (prog-h-fxpull r n x items want) (prog-h-lzxfpull r n x items want))
+          (prog-h-xv-pullix st x items want))))))
+;; a source's cursor, or nil: a Long range carrier not yet walked (kind 1: [1 count start step], each item start + i·step,
+;; as prog-h-reduce-range makes it) or a vector ([0 count v], each item by index) — the representations whose reduce is
+;; already an index loop (U2 §5.2); any other source is stepped as a seq
+(defn prog-h-xv-cursor [c]
+  (let [rp (rt-range-parts c)]
+    (if (false? rp)
+      (if (rt-vec? c) (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 0) (rt-count c)) c) (rt-nil))
+      (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 1) (rt-seqat rp 1 2)) (rt-seqat rp 1 0)) (rt-seqat rp 1 1)))))
+;; one source item v through the run: true once the run is over (a stage or rf answered a reduced; the completion is
+;; flushed into items), else false
+(defn prog-h-xv-step1 [r n v items]
+  (if (< n 0)
+    (if (prog-h-reduced? (rt-call2 r (rt-nil) v)) (do (rt-call1 r (rt-nil)) true) false)
+    (if (prog-h-reduced? (prog-h-hof-xfstep r 0 items v)) (do (prog-h-hof-xfdone r items) true) false)))
+;; the cursor pull: items from index i0 on until items holds want — the next index, or false once the run is over (the
+;; source's end runs the completion, as the seq pulls do)
+(defn prog-h-xv-pullix [st i0 items want]
+  (let [r (rt-hof-at st 0 0)
+        n (rt-hof-at st 0 1)
+        cur (rt-hof-at st 0 3)
+        k (rt-hof-at cur 0 0)
+        cnt (rt-hof-at cur 0 1)
+        src (rt-hof-at cur 0 2)]
+    (loop [i i0]
+      (if (>= (rt-hof-len items) want)
+        i
+        (if (>= i cnt)
+          (do (if (< n 0) (rt-call1 r (rt-nil)) (prog-h-hof-xfdone r items)) false)
+          (if (prog-h-xv-step1 r n (if (= k 0)
+                                     (rt-hof-at src (bit-shift-right i 12) (bit-and i 4095))
+                                     (+ src (* i (rt-hof-at cur 0 3))))
+                               items)
+            false
+            (recur (+ i 1))))))))
+;; a fn transducer's bottom reducing fn: each output pushed onto the builder cell's slot 0 names (the chunk being pulled)
+(defn prog-h-xv-rb [cell]
+  (rt-afn [0 (fn [] (rt-nil)) 1 (fn [a] a) 2 (fn [a x] (rt-accpush (rt-hof-at cell 0 0) x) a)]))
+;; P's thunk: the chunk filled to 32 outputs (or the run's end), then its record [items next] — next the node over the
+;; source left, its own P pending, or nil when the run is over
+(defn prog-h-xv-fill [pk]
+  (let [st (rt-hof-at pk 0 0)
+        x (rt-hof-at pk 0 1)
+        items (rt-hof-at pk 0 2)
+        x2 (if (false? x) x (prog-h-xv-pull st x items 32))]
+    (rt-accpush (rt-accpush (rt-accnew) items)
+                (if (false? x2) (rt-nil) (prog-h-xv-node st x2 (rt-accnew))))))
+;; a node: P over [st x items] (items may already hold outputs: sequence's construction buffers one), and the kind-6
+;; carrier whose seq face is P's chunk as cells
+(defn prog-h-xv-node [st x items]
+  (let [pk (rt-accpush (rt-accpush (rt-accpush (rt-accnew) st) x) items)
+        p (lazy-seq* (fn [] (prog-h-xv-fill pk)))]
+    (lazy-seq-gen-v (fn [] (prog-h-xv-cells p)) (rt-nil) 6 p (rt-nil))))
+;; the seq face: P's chunk as chunk cells (prog-h-lzc: k cells left in the chunk) in front of the next node; an empty
+;; chunk (the source ended without an output past the last chunk) is the seq after it
+(defn prog-h-xv-cells [p]
+  (let [ch (lazy-realize p)
+        items (rt-hof-at ch 0 0)
+        nxt (rt-hof-at ch 0 1)
+        m (rt-hof-len items)]
+    (if (< m 1)
+      nxt
+      (loop [j (- m 1) tail nxt]
+        (if (< j 0)
+          tail
+          (recur (- j 1) (prog-h-lzc (rt-hof-at items (bit-shift-right j 12) (bit-and j 4095)) tail (- m j))))))))
+;; items[j0..m) into f from acc0: the result, or the Reduced f answered (left wrapped: the caller ends its walk)
+(defn prog-h-xv-walk [f acc0 items j0 m]
+  (loop [j j0 acc acc0]
+    (if (< j m)
+      (let [r (rt-call2 f acc (rt-hof-at items (bit-shift-right j 12) (bit-and j 4095)))]
+        (if (prog-h-reduced? r) r (recur (+ j 1) r)))
+      acc)))
+;; reduce over a view (kind 6): its chunks in order, each pulled once through P (a chunk the seq face realized is read
+;; from the same record), each chunk's items by index; seeded false is reduce/2 — the first output the accumulator,
+;; uncalled, and no output at all (f)
+(defn prog-h-reduce-xview [f init c seeded]
+  (loop [nd c acc init fresh (not seeded)]
+    (if (rt-nil? nd)
+      (if fresh (rt-call0 f) acc)
+      (let [ch (lazy-realize (frame-slot-offset nd 5))
+            items (rt-hof-at ch 0 0)
+            nxt (rt-hof-at ch 0 1)
+            m (rt-hof-len items)]
+        (if (< m 1)
+          (recur nxt acc fresh)
+          (let [r (if fresh (prog-h-xv-walk f (rt-hof-at items 0 0) items 1 m) (prog-h-xv-walk f acc items 0 m))]
+            (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur nxt r false))))))))
+;; realized? of a view: its first chunk pulled (by either face), as a LazySeq is realized once its seq is
+(defn prog-h-xv-realized? [x]
+  (if (lazy-realized? (frame-slot-offset x 5)) true (lazy-realized? x)))
+;; the view over a run: the run fed at construction until ONE output is buffered (Clojure's chunkIteratorSeq asks
+;; hasNext; pkt_a4_lazy_test.vs pins the one realization), () when the run makes none
+(defn prog-h-xv-start [st c]
+  (let [items (rt-accnew)
+        x (prog-h-xv-pull st (if (rt-nil? (rt-hof-at st 0 3)) c 0) items 1)]
+    (if (< (rt-hof-len items) 1) (rt-list0) (prog-h-xv-node st x items))))
+;; eduction's reduce (kind 7): Clojure's Eduction.reduce, (transduce xform (completing f) init coll) run afresh on every
+;; reduce — nothing cached, whatever its seq face holds; reduce/2 is Clojure's coll-reduce over its iterator: a fresh view
+(defn prog-h-reduce-educ [f init c seeded]
+  (let [xf (frame-slot-offset c 5)
+        coll (frame-slot-offset c 6)]
+    (if seeded
+      (prog--transduce--4 xf (prog--completing--1 f) init coll)
+      (prog--reduce--2 f (prog--sequence--2 xf coll)))))
 (defn prog--sequence--2 [xf c]
   (if (prog-h-xf-plain? xf)
     (let [n (rt-seqn (prog-h-hof-stages xf) 3)
-          r (prog-h-xf-run xf (fn [o y] (rt-accpush o y)))   ;; the run feeds a push onto the buffer (U2.1 SP)
-          out (rt-accnew)
-          x (prog-h-lzxfpull r n c out 1)]
-      (if (< (rt-hof-len out) 1) (rt-list0) (prog-h-lzxf (rt-accpush (rt-accpush (rt-accpush (rt-accnew) r) n) out) 0 x)))
-    (prog-h-fxseq (if (rt-xf? xf) (fn [rf] (prog-h-xf-stepfn xf rf)) xf) c -1)))
+          r (prog-h-xv-cells! (prog-h-xf-run xf (fn [o y] (rt-accpush o y))))]   ;; the run feeds a push onto the chunk it fills (U2.1 SP); its mapcat stages pause at the pull's quota
+      (prog-h-xv-start (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) r) n) (rt-nil)) (prog-h-xv-cursor c)) c))
+    (let [cell (rt-accpush (rt-accnew) (rt-nil))
+          rf (rt-call1 (if (rt-xf? xf) (fn [rf] (prog-h-xf-stepfn xf rf)) xf) (prog-h-xv-rb cell))]
+      (prog-h-xv-start (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) rf) -1) cell) (prog-h-xv-cursor c)) c))))
 (defn prog--into--3 [to xf from]
   ;; Clojure's into/3 (U2.1 SP, CTX :into; u2/reviews/completion-{1,2}.md): an IEditableCollection target is filled
   ;; through its transient, (transduce xf rf (transient to) from), rf's completion its persistent! and the target's
@@ -8858,18 +9109,11 @@
         ;; a plain map by its key and value vectors (U2.1 NR, the brief's §2.2): (f acc k v), NO MapEntry made — before,
         ;; each step read an entry pitems minted for the whole map, then its key and value back out of it (U2.0-RESULT §3
         ;; Table C: map-reduce-kv 13,082 B allocated an entry)
-        (let [n (rt-count m)]
-          (if (< n 1)
-            init
-            (let [ks (rt-map-keys m)
-                  vs (rt-map-vals m)]
-              (loop [hi 0 lo 0 acc init]
-                (if (< (+ (* 4096 hi) lo) n)
-                  (let [r (rt-call3 f acc (rt-hof-at ks hi lo) (rt-hof-at vs hi lo))]
-                    (if (prog-h-reduced? r)
-                      (frame-slot-offset r 0)
-                      (recur (if (< lo 4095) hi (+ hi 1)) (if (< lo 4095) (+ lo 1) 0) r)))
-                  acc)))))
+        ;; lane D3: a step at a time through the kernel's cursor (rt-map-reduce-kv mode 0) — before, the key and value
+        ;; vectors first: 2,087 B an entry over 100,000 entries on CP17 (bar 1,024)
+        (if (< (rt-count m) 1)
+          init
+          (rt-map-reduce-kv f init m 0))
         (if (flat-map? m)
           (flat-map-reduce-kv f init m)   ;; RACE-NK FLAT U1: a flat map's rows in its order, no entry made
         ;; a record or deftype instance, a seq of entries: the entries its seq walks (pitems leaves :vs-type out)
@@ -10240,6 +10484,7 @@
 ;; (rt-unit-end 0: a top-level form is the outermost unit of its thread). A task of the loop (task-run!) and a request
 ;; (vs.http.server/serve) are units of their own, nested: each releases only what it held.
 (defn prog--vs--form-end--0 []
+  (rt-floor-reset)   ;; THE READ FLOOR (tally.vs): no frame of the form holds what it read — the run's mark goes
   (rt-unit-end 0))
 ;; THE RUN'S BEGINNING (L04 MF1 round 2b, M3): THE LINK calls prog--vs--run-begin--0 once, before the first top-level form
 ;; of a program link (boot.vs lk_runbegin, found by name as lk_formend finds the form-end hook): the region hold counts
@@ -10247,6 +10492,7 @@
 ;; the counts live in the free list's region, where no host clears them.
 (defn prog--vs--run-begin--0 []
   (rt-hold-reset)
+  (rt-floor-main)   ;; THE READ FLOOR (tally.vs): this thread is the run's main — its releases may go to its own floor
   ;; THE COMPOSITION (Oct 25 23:24): the spawn-hold row (program-runtime prog:vs.core/rt-mesh-hold) is reachable from
   ;; every program's run-begin hook — a program link keeps only what corpus code reaches, and the mesh transform
   ;; (wasm-threads/transform.py) needs the row in every program it rewires, whichever thread API the program used.
@@ -11326,7 +11572,8 @@
     (if (if (-atom? x) (= (rt-atom-meta-get x "kind") "future") false)
       (prog-h-future-done? x)
       (if (if (rt-lazy? x) (not (rt-cell? x)) false)
-        (if (= 5 (prog-h-gen-kind x)) true (lazy-realized? x))
+        (let [g (prog-h-gen-kind x)]
+          (if (= 5 g) true (if (= 6 g) (prog-h-xv-realized? x) (lazy-realized? x))))   ;; 6: a view (TATWD U3)
         (if (prog-h-promise? x)
           (not (= (rt-seqat (js/kr.runtime_deref (prog-h-promise-cell x)) 1 0) 0))
           (throw (prog-h-throwable "java.lang.ClassCastException" "realized?: not a delay, a future or a lazy seq"))))))))
@@ -11489,6 +11736,34 @@
 (defn prog-h-stream-lines [r]
   (let [line (prog-h-read-line r)]
     (if (rt-nil? line) line (prog--cons line (lazy-seq* (fn [] (prog-h-stream-lines r)))))))
+;; THE LINE SOURCE (lane D2, 2026-11-23; docs/transducers-from-the-ground-up.md §5.2, "line-seq a reader position"): a
+;; reader's lines as a GENERATOR carrier, kind 8 [r b] — r the stream read-line reads, b the java.io.BufferedReader it is
+;; the text mode of, or nil. The compiler makes one only where a `(line-seq x)` is the collection of a reduce, transduce,
+;; into, run! or doseq and nothing else can hold it (analyzer.vs THE LINE SOURCE): no program names it, so no program can
+;; walk it again after the reduce. reduce runs read-line straight into the reducing fn (prog-h-reduce-lines): a line's
+;; string and nothing else — no Cons, no LazySeq a line. MEASURED before (pair 9556c54e, a compiled program, per line):
+;; (reduce f 0 (line-seq *in*)) 2,240 B, the line 159 B of it; cons + lazy-seq alone 928 B. Its seq is line-seq's own
+;; (the thunk), should any reader walk it as a seq. A BufferedReader that leaves its text mode mid-reduce (a .read inside
+;; the reducing fn) marks the stream (its third field -1, java/io/BufferedReader.vs demote!) and the walk reads the rest
+;; through the reader's readLine, as line-seq would.
+(defn prog-h-lines-source [r b]
+  (lazy-seq-gen-v (fn [] (if (rt-nil? b) (prog-h-stream-lines r) (rt-call1 (rt-var-find " vs-line-seq") b))) nil 8 r b))
+(defn prog-h-lines-next [r b]
+  (if (rt-nil? b)
+    (prog-h-read-line r)
+    (if (= -1 (rt-stream-ref r 3)) (rt-call3 (rt-var-find " vs-invoke") b "readLine" (rt-vec0)) (prog-h-read-line r))))
+(defn prog-h-reduce-lines [f init c seeded]
+  (let [r (frame-slot-offset c 5)
+        b (frame-slot-offset c 6)
+        l0 (if seeded (rt-nil) (prog-h-lines-next r b))]
+    (if (if seeded false (rt-nil? l0))
+      (rt-call0 f)
+      (loop [acc (if seeded init l0)]
+        (let [l (prog-h-lines-next r b)]
+          (if (rt-nil? l)
+            acc
+            (let [x (rt-call2 f acc l)]
+              (if (prog-h-reduced? x) (frame-slot-offset x 0) (recur x)))))))))
 
 ;; THE STM (UP1 C6) — Clojure's Ref on one thread. A REF is an atom block (deref reads the kernel ATOM block) whose aux
 ;; map holds "kind" "ref", its validator, watches and meta (an atom's own keys: add-watch, set-validator!, meta read
@@ -13694,7 +13969,15 @@
 ;; rows bind before the alias `vs-println` (boot.vs st_resolve step 0b), which reaches program-runtime's `vsprintln`
 ;; sink and rendered a nested string quoted: MEASURED before, `(println ["a" "b"])` wrote `["a" "b"]` (JVM `[a b]`).
 (defn prog--println--0 [] (rt-write (rt-scat (prog-h-pr-join (rt-nil) true) "\n")))
-(defn prog--println--1 [a] (rt-write (rt-scat (prog-h-pr-join [a] true) "\n")))
+;; a STRING's line goes to the sink as it is (lane D2, 2026-11-23): one write of its bytes and the newline, with no
+;; rendering joined, no "\n" concatenated and (unit 3) no one-item vector made. MEASURED on pair 9556c54e (vs run
+;; --workers 1, 1,000 vs 2,000 lines of 16 B): (println l) 3,904 B a line; (vs.core/println-cap [l]) 1,280 B, of which
+;; the vector [l] 1,152 B — rt-write-line writes the leaf's bytes where they lie
+(declare rt-write-line)
+(defn prog--println--1 [a]
+  (if (rt-str? a)
+    (rt-write-line a)   ;; the kernel's write of one string and a newline, no vector (program_runtime.vs WRITE-LINE)
+    (rt-write (rt-scat (prog-h-pr-join [a] true) "\n"))))
 (defn prog--println--2 [a b] (rt-write (rt-scat (prog-h-pr-join [a b] true) "\n")))
 (defn prog--println--3 [a b c] (rt-write (rt-scat (prog-h-pr-join [a b c] true) "\n")))
 (defn prog--println--4 [a b c d] (rt-write (rt-scat (prog-h-pr-join [a b c d] true) "\n")))
@@ -13704,9 +13987,29 @@
 (defn prog--println--8 [a b c d e f g h] (rt-write (rt-scat (prog-h-pr-join [a b c d e f g h] true) "\n")))
 
 ;; GENSYM: a fresh symbol — `(gensym)` G__<n>, `(gensym prefix)` <prefix><n> (the prefix as `str` renders
-;; it) — n from the program's one counter (`rt-gensym-next`: a private registry key, from 1, one more per call)
-(defn prog--gensym--0 [] (rt-mksym2 (rt-nil) (rt-scat "G__" (rt-str1 (rt-gensym-next)))))
-(defn prog--gensym--1 [p] (rt-mksym2 (rt-nil) (rt-scat (rt-str1 p) (rt-str1 (rt-gensym-next)))))
+;; it) — n from the program's one counter (`rt-gensym-next`: a private registry key, from 1, one more per call).
+;; THE FORM'S GENSYMS (plan item G, 2026-11-23): while THE SESSION compiles a top-level form it names the form
+;; (vs.analyzer/mx-gensym-form!: a tag from the form's own text) and n is then <tag><k>, k counting from 0 in that
+;; form — so a macro's expansion names the same symbols whatever the session compiled before the form. MEASURED before:
+;; the serial eve mint and a split one wrote the same form's records with other gensym numbers (this__134__auto__
+;; against this__100__auto__), 794 files of difference (docs/build-as-library.md §4). With no tag (a program's run
+;; outside a session's compile) n is the program's counter, as before.
+(defn prog-h-gsym-tag [] (let [c (rt-var-find " vs-gensym-tag")] (if (rt-nil? c) (rt-var-put-absent! " vs-gensym-tag" (rt-atom-new (rt-nil))) c)))
+(defn prog-h-gsym-k [] (let [c (rt-var-find " vs-gensym-k")] (if (rt-nil? c) (rt-var-put-absent! " vs-gensym-k" (rt-atom-new 0)) c)))
+(defn prog-h-gensym-form! [t]
+  (rt-atom-write! (prog-h-gsym-k) 0)
+  (rt-atom-write! (prog-h-gsym-tag) t)
+  t)
+(defn prog-h-gensym-label []
+  (let [t (rt-atom-peek (prog-h-gsym-tag))]
+    (if (rt-nil? t)
+      (rt-str1 (rt-gensym-next))
+      (let [c (prog-h-gsym-k)
+            k (rt-atom-peek c)]
+        (rt-atom-write! c (+ k 1))
+        (rt-scat t (rt-str1 k))))))
+(defn prog--gensym--0 [] (rt-mksym2 (rt-nil) (rt-scat "G__" (prog-h-gensym-label))))
+(defn prog--gensym--1 [p] (rt-mksym2 (rt-nil) (rt-scat (rt-str1 p) (prog-h-gensym-label))))
 
 ;; TRANSIENTS. A vector's transient is a fresh BUILDER of its items (the runtime's growable array): `conj!` pushes in
 ;; place, `assoc!` sets a slot (at the end, pushes), `pop!` drops the last, `persistent!` answers one kernel vector of
@@ -13847,7 +14150,35 @@
 (defn prog--re-find--1 [m] (rt-re-find-m m))
 (defn prog--re-find--2 [re s] (rt-re-find re s))
 (defn prog--re-matches--2 [re s] (rt-re-matches re s))
-(defn prog--re-seq--2 [re s] (rt-re-seq re s))
+;; re-seq is Clojure's (decision (n), operator 2026-11-22: "re-seq is a lazy cursor over the matcher"; TATWD U2 wave 2):
+;; its first match found at the call, nil when there is none, and every later one when the seq is walked to it — in
+;; CHUNKS of the kernel's rt-re-seq-from (program_runtime.vs rt_re_seq_from: up to k matches under one compiled program
+;; and one subject state, then the byte position to resume at), k doubling 32 -> 4,096, so a walk of M matches compiles
+;; the pattern O(log M) times where a find per match (rt-re-find-m) recompiles and recopies the subject every time
+;; (wave 1 MEASURED 13.4 s / 57.0 MB for 10,000 matches over 50 KB, the eager row 38.8 ms). Each match a Cons cell
+;; (Clojure's re-seq is unchunked), the chunk's last one in front of the delayed rest. The step state rides one builder
+;; [re s pos k] (the closure note at prog-h-hof-xfstep: captures stay at one or two). Before: rt-re-seq, the eager
+;; builder of every match (kept in the kernel, unused here)
+(declare prog-h-re-seq-more)
+(defn prog-h-re-seq-cells [re s b k]
+  (let [m (rt-hof-len b)
+        e (if (> m k) k m)
+        tail (if (> m k)
+               (prog-h-re-seq-more (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) re) s)
+                                                           (rt-hof-at b (bit-shift-right k 12) (bit-and k 4095)))
+                                               (if (< k 2048) (* 2 k) 4096)))
+               (rt-nil))]
+    (loop [j (- e 1) t tail]
+      (if (< j 0) t (recur (- j 1) (lazy-cell-cons (rt-hof-at b (bit-shift-right j 12) (bit-and j 4095)) t))))))
+(defn prog-h-re-seq-next [v]
+  (let [re (rt-hof-at v 0 0)
+        s (rt-hof-at v 0 1)
+        k (rt-hof-at v 0 3)]
+    (prog-h-re-seq-cells re s (rt-re-seq-from re s (rt-hof-at v 0 2) k) k)))
+(defn prog-h-re-seq-more [v] (lazy-seq* (fn [] (prog-h-re-seq-next v))))
+(defn prog--re-seq--2 [re s]
+  (let [b (rt-re-seq-from re s 0 32)]
+    (if (< (rt-hof-len b) 1) (rt-nil) (prog-h-re-seq-cells re s b 32))))
 (defn prog--re-matcher--2 [re s] (rt-re-matcher re s))
 (defn prog--re-groups--1 [m] (rt-re-groups m))
 ;; ── UP1 B3 / C5: the bodies lane — clojure.core names that had no body, or not the arity called ── begin
@@ -14288,8 +14619,13 @@
                    (rt-call2 (rt-seqat h 1 2) result input)))])))
 (defn prog--halt-when--2 [pred retf] (let [pv [pred retf]] (fn [rf] (prog-h-halt-rf pv rf))))
 (defn prog--halt-when--1 [pred] (prog--halt-when--2 pred (rt-nil)))
-;; eduction [xform* coll]: the xforms composed left to right over coll, read as `sequence` reads it (lazily — an
-;; unbounded coll is fine); no xform is coll's seq
+;; eduction [xform* coll]: the xforms composed left to right over coll — Clojure's Eduction (operator ruling 2026-11-22
+;; (a), TATWD U3): nothing runs at construction; every reduce runs the transformation afresh (prog-h-reduce-gen's kind 7,
+;; prog-h-reduce-educ: no cache); its seq is the view `sequence` makes over the same run (lazy, so an unbounded coll or
+;; an unbounded cat is fine: (first (eduction cat (repeat [1]))) is 1). A kind-7 carrier: xf and coll held by its force
+;; closure (slots 5, 6 their words), its class nil (a LazySeq, as before). Named divergence: the seq face is realized
+;; once and kept, where Clojure's Eduction makes a fresh iterator per seq. no xform is coll's seq. Before: a descriptor
+;; answered a cached view, a fn transducer an eager (seq (transduce …)) — so (eduction cat (repeat [1])) never returned
 (defn prog--eduction--& [v]
   (let [n (rt-vcount v)]
     (if (< n 1)
@@ -14298,9 +14634,7 @@
         (if (< n 2)
           (let [s (prog--seq c)] (if (rt-nil? s) (rt-list0) s))
           (let [xf (loop [i 1 x (rt-seqat v 1 0)] (if (< i (- n 1)) (recur (+ i 1) (prog-h-hof-comp x (rt-seqat v 1 i))) x))]
-            (if (rt-xf? xf)
-              (prog--sequence--2 xf c)
-              (prog--seq (prog--transduce--4 xf (prog-h-conj-rf) (rt-vec0) c)))))))))
+            (lazy-seq-gen-v (fn [] (prog--sequence--2 xf c)) (rt-nil) 7 xf c)))))))
 ;; an int parameter's cast as Clojure 1.12 compiles it (RT.intCast(Object)): RT.longCast first — A2's num-long, Clojure's
 ;; own (NaN 0, a fraction truncated, a BigInt / ratio / BigDecimal as Clojure reads it, past the long range the
 ;; IllegalArgumentException "Value out of range for long: <x>") — then the exact narrowing to int, past the int range
@@ -17198,6 +17532,73 @@
         (if (= c 0)
           v
           (prog-h-tuple-build (prog-h-tuple-shape n c) (+ 128 n) v))))))
+;; THE SMALL VECTOR (C11, wave 3 lane A, 2026-11-23): a vector literal of 1 to 6 numeric elements in a user namespace
+;; (analyzer.vs tuple-lit?) is built here, ONE block, never a vector first: a uniform tuple of int32 fields when every
+;; element is a Long in the int range (6 fields fit the 288-B class), of long fields (code 5) when every element is a
+;; Long and one is past it; any other element — a Double, a ratio, a BigInt, nil, a string — and the elements are
+;; `vector`'s, unchanged. Doubles stay vectors: a code-2 field reads back through mk_dbl, and an integral one came back a
+;; Long (MEASURED CP17 2026-11-23: (nth t 1) of a double tuple over [1.5 2.0] printed 2, and (= t [1.5 2]) true). A tuple IS a vector (vector?,
+;; =, hash, nth, print, compare: the TUPc arms and program-runtime's kind 4), its fields read back as the numbers stored.
+;; MEASURED before (CP17, specs/fold-fix/probes/c11, 2026-11-23): `[a b c d]` of Longs is a kernel VEC root (576 B) and
+;; a leaf (576 B) — 1,181 B, 88 % of the vanilla 1BRC row's allocation (its stats vector) and ~2.6 µs a build.
+;; prog-h-tup-class: an element's field class (1 int32-range Long · 5 Long · 0 anything else); -join the narrowest
+;; class holding both (1 and 5 join to 5; any 0 is 0)
+(defn prog-h-tup-class [e]
+  (if (= (rt-nkind e) 0)
+    ;; the int range by compares: a sign-word test (bit-shift-right e 31) reads the low 32 bits only — MEASURED on the
+    ;; C11 probe pair b8e87796 (2026-11-23): 4294967296 classed int32 and stored as 0 (small_vector_tuple_test)
+    ;; class 5 only for what the code-5 field door admits, (rt-long? e) — MEASURED on CP18 (2026-11-23):
+    ;; Long/MIN_VALUE classed 5 and the door threw ClassCastException at load (small_vector_tuple_test form 147);
+    ;; an integer the door refuses is a field of no class (0: the tuple is a vector)
+    (if (< e -2147483648) (if (rt-long? e) 5 0) (if (< 2147483647 e) (if (rt-long? e) 5 0) 1))
+    0))
+(defn prog-h-tup-join [a b]
+  (if (= a b) a (if (= a 0) 0 (if (= b 0) 0 5))))
+;; the uniform shape of arity n, class c, through prog-h-tuple-shape's own cell — the key a constant (no key string is
+;; built per construction); a fresh tuple block of it, flags 0x80|n (program-runtime tupp: a uniform tuple)
+(defn prog-h-tup-key [n c]
+  (if (= c 1)
+    (if (= n 1) " vs-tuple-shape-1/1" (if (= n 2) " vs-tuple-shape-2/1" (if (= n 3) " vs-tuple-shape-3/1"
+      (if (= n 4) " vs-tuple-shape-4/1" (if (= n 5) " vs-tuple-shape-5/1" " vs-tuple-shape-6/1")))))
+    (if (= n 1) " vs-tuple-shape-1/5" (if (= n 2) " vs-tuple-shape-2/5" (if (= n 3) " vs-tuple-shape-3/5"
+      (if (= n 4) " vs-tuple-shape-4/5" (if (= n 5) " vs-tuple-shape-5/5" " vs-tuple-shape-6/5")))))))
+(defn prog-h-tup-new [n c]
+  (let [id (rt-var-find (prog-h-tup-key n c))]
+    (rt-struct-alloc-t (if (rt-nil? id) (prog-h-tuple-shape n c) id) 0 0 (+ 128 n))))
+(defn prog-h-tuple-lit1 [a]
+  (let [k (prog-h-tup-class a)]
+    (if (= k 0) (prog--vector--1 a)
+      (let [t (prog-h-tup-new 1 k)] (rt-struct-set-mut t 0 a) t))))
+(defn prog-h-tuple-lit2 [a b]
+  (let [k (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))]
+    (if (= k 0) (prog--vector--2 a b)
+      (let [t (prog-h-tup-new 2 k)] (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) t))))
+(defn prog-h-tuple-lit3 [a b c]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b)) (prog-h-tup-class c))]
+    (if (= k 0) (prog--vector--3 a b c)
+      (let [t (prog-h-tup-new 3 k)] (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) t))))
+(defn prog-h-tuple-lit4 [a b c d]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))
+                           (prog-h-tup-join (prog-h-tup-class c) (prog-h-tup-class d)))]
+    (if (= k 0) (prog--vector--4 a b c d)
+      (let [t (prog-h-tup-new 4 k)]
+        (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) (rt-struct-set-mut t 3 d) t))))
+(defn prog-h-tuple-lit5 [a b c d e]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))
+                                            (prog-h-tup-join (prog-h-tup-class c) (prog-h-tup-class d)))
+                           (prog-h-tup-class e))]
+    (if (= k 0) (prog--vector--5 a b c d e)
+      (let [t (prog-h-tup-new 5 k)]
+        (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) (rt-struct-set-mut t 3 d)
+        (rt-struct-set-mut t 4 e) t))))
+(defn prog-h-tuple-lit6 [a b c d e f]
+  (let [k (prog-h-tup-join (prog-h-tup-join (prog-h-tup-join (prog-h-tup-class a) (prog-h-tup-class b))
+                                            (prog-h-tup-join (prog-h-tup-class c) (prog-h-tup-class d)))
+                           (prog-h-tup-join (prog-h-tup-class e) (prog-h-tup-class f)))]
+    (if (= k 0) (prog--vector--6 a b c d e f)
+      (let [t (prog-h-tup-new 6 k)]
+        (rt-struct-set-mut t 0 a) (rt-struct-set-mut t 1 b) (rt-struct-set-mut t 2 c) (rt-struct-set-mut t 3 d)
+        (rt-struct-set-mut t 4 e) (rt-struct-set-mut t 5 f) t))))
 ;; a value `(.-f x)` / `(set! (.-f x) v)` reads as an instance of a deftype: a map instance or a struct block (analyzer.vs)
 (defn prog-h-fieldable? [x] (if (rt-map? x) true (prog-h-struct? x)))
 ;; the hook var nm applied to x: nil when no fixed-layout type was ever defined (the var is unset)
@@ -18152,6 +18553,137 @@
                       ls)
                     (finally (wasi/close fd)))]
         (prog-h-fold-reduce reducef seed lines)))))
+
+;; ══ C9 (U4): THE AUTOMATIC REDUCE SITE ═══════════════════════════════════════════
+;; The analyzer (analyzer.vs f6-c9-site) proves a written reduction splittable — its reducer a known combiner, its
+;; stages pure by F1's inference, no early exit — and emits (prog-h-c9-site CODE RF XF INIT COLL RERUN). The split
+;; is decided HERE, at run time, from the source's count and the core count (prog-h-fold-slices-of, K =
+;; max(117, ceil(n/W))): fewer than two slices (an unsplittable source — a lazy seq, a map, a set — or one core) runs
+;; RERUN, the site as written. Otherwise the slices run under prog-h-fold-site's protocol (each unit's exception or
+;; deopt captured, the partials combined in slice order); a deopt anywhere — a slice's, or the combine's — runs
+;; RERUN, so the answer is the written form's, exception included. CODE, the combiner family:
+;;   0 an associative RF (min max bit-and bit-or bit-xor concat merge, merge-with over one): each slice reduced from
+;;     NONE (its first element is its partial's start — no identity is assumed), the partials combined by RF;
+;;   1 + / 2 * over Longs only: an element or a partial outside (-2^62, 2^62) for + ((-2^31, 2^31) for *), or not a
+;;     Long, deopts — so no serial prefix sum (product) of the site can overflow and the regrouped answer is the
+;;     serial one; a Double, a ratio, a bigint, an overflow all rerun the written form;
+;;   3 / 4 merge-with + / * (RF's own op checked per key as 1 / 2);
+;;   5 conj / into: each slice's elements in order into [] (by RF), conj'd onto the accumulator in slice order;
+;;   6 frequencies, 7 group-by (RF the key fn), 8 count — a slice's map (count) merged by key in slice order.
+;; XF is nil or the site's stateless transducer (map / filter / remove / keep stages), applied inside each slice.
+;; a Long strictly inside (-2^b, 2^b)
+(defn prog-h-c9-small? [x b]
+  (if (rt-num? x)
+    (if (rt-float? x)
+      false
+      (if (rt-xnum? x)
+        false
+        (let [lim (bit-shift-left 1 b)
+              y (rt-num x)]
+          (if (< y lim) (< (- 0 lim) y) false))))
+    false))
+;; checked + (b 62) and * (b 31): both operands and the answer inside the bound, else a deopt
+(defn prog-h-c9-arith [code a x]
+  (let [b (if (= code 2) 31 62)]
+    (if (prog-h-c9-small? x b)
+      (if (prog-h-c9-small? a b)
+        (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+          (if (prog-h-c9-small? r b) r (prog-h-fold-deopt!)))
+        (prog-h-fold-deopt!))
+      (prog-h-fold-deopt!))))
+;; the combine's checked + / *: the answer, or :vs.fold/c9-deopt when an operand or the answer leaves the bound. The
+;; combine never throws its deopt: a try there needs a closure over the engine's arguments, and a try's closure of five
+;; slots or more goes through vs-vector -> eve-vector-raw, unbound in a program (MEASURED on this change's probe pairs
+;; 254e7b9d and 2f8a549d, 4 workers: RUN-TRIP vs.core/eve-vector-raw — prog-h-file-slice-fold's FRFOLD wall). It answers
+;; (reduced :vs.fold/c9-deopt) instead, which stops prog-h-fold-site's walk; the site reruns on that answer
+(defn prog-h-c9-arith-c [code a x]
+  (let [b (if (= code 2) 31 62)]
+    (if (if (prog-h-c9-small? x b) (prog-h-c9-small? a b) false)
+      (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+        (if (prog-h-c9-small? r b) r :vs.fold/c9-deopt))
+      :vs.fold/c9-deopt)))
+(defn prog-h-c9-merge-c [code a p]
+  (if (rt-map? a)
+    (prog--reduce-kv (fn [m k v]
+                       (if (rt-coll-map-has? m k)
+                         (let [r (prog-h-c9-arith-c code (-c2-get3 m k (rt-nil)) v)]
+                           (if (rt-ident? r :vs.fold/c9-deopt) (prog--reduced--1 r) (rt-passoc m k r)))
+                         (rt-passoc m k v)))
+                     a p)
+    :vs.fold/c9-deopt))
+;; the combine: acc (the site's INIT, or :vs.fold/none for a two-argument reduce) with one slice's boxed partial p0
+(defn prog-h-c9-comb [code rf a p0]
+  (if (= (rt-vcount p0) 0)
+    a
+    (let [p (prog--nth--2 p0 0)]
+    (if (rt-ident? a :vs.fold/none)
+      p
+      (if (< code 3)
+        (if (= code 0)
+          (rt-call2 rf a p)
+          (let [r (prog-h-c9-arith-c code a p)] (if (rt-ident? r :vs.fold/c9-deopt) (prog--reduced--1 r) r)))
+        (if (< code 5)
+          (let [r (prog-h-c9-merge-c (- code 2) a p)] (if (rt-ident? r :vs.fold/c9-deopt) (prog--reduced--1 r) r))
+          (if (= code 5)
+            (prog--reduce--3 (fn [m x] (prog--conj m x)) a p)
+            (if (= code 7)
+              (prog--reduce-kv (fn [m k v]
+                                 (if (rt-coll-map-has? m k)
+                                   (rt-passoc m k (prog--into (-c2-get3 m k (rt-nil)) v))
+                                   (rt-passoc m k v)))
+                               a p)
+              (if (= code 6)
+                (prog--reduce-kv (fn [m k v] (rt-passoc m k (+ (rt-num (-c2-get3 m k 0)) (rt-num v)))) a p)
+                (+ (rt-num a) (rt-num p)))))))))))
+;; one slice's step (before XF) and its start
+(defn prog-h-c9-step [code rf]
+  (if (= code 0)
+    (fn [a x] (if (rt-ident? a :vs.fold/none) x (rt-call2 rf a x)))
+    (if (< code 3)
+      (fn [a x] (prog-h-c9-arith code a x))
+      (if (< code 5)
+        (fn [a x] (prog--merge-with--3 (fn [u v] (prog-h-c9-arith (- code 2) u v)) a x))
+        (if (= code 5)
+          rf
+          (if (= code 6)
+            (fn [m x] (rt-passoc m x (+ (rt-num (-c2-get3 m x 0)) 1)))
+            (if (= code 7)
+              (fn [m x]
+                (let [k (rt-call1 rf x)]
+                  (rt-passoc m k (if (rt-coll-map-has? m k)
+                                   (rt-vconj (-c2-get3 m k (rt-nil)) x)
+                                   (prog--vector--1 x)))))
+              (fn [n x] (+ (rt-num n) 1)))))))))
+(defn prog-h-c9-seed [code]
+  (if (= code 0)
+    :vs.fold/none
+    (if (= code 1)
+      0
+      (if (= code 2)
+        1
+        (if (< code 5)
+          (prog-h-coll-map0)
+          (if (= code 5) (rt-vec0) (if (= code 8) 0 (prog-h-coll-map0))))))))
+(defn prog-h-c9-slice [code rf xf s]
+  (let [st (prog-h-c9-step code rf)
+        f (if (rt-nil? xf) st (rt-call1 xf st))
+        seed (prog-h-c9-seed code)
+        r0 (if (file-slice-desc? s) (prog-h-file-slice-fold s f seed) (prog-h-fold-reduce f seed s))
+        r (if (prog-h-reduced? r0) (frame-slot-offset r0 0) r0)]
+    ;; the partial crosses to the combining thread boxed: [] for a slice that met no element (code 0's NONE, tested
+    ;; here on the thread that made it), [r] otherwise
+    (if (rt-ident? r :vs.fold/none) (rt-vec0) (prog--vector--1 r))))
+(defn prog-h-c9-site [code rf xf init coll rerun]
+  (let [slices (prog-h-fold-slices-of (rt-nil) coll)
+        acc0 (if (< code 6) init (prog-h-c9-seed code))]
+    (if (< (rt-vcount slices) 2)
+      (rerun)
+      (if (if (< code 3) (if (= code 0) false (if (rt-ident? init :vs.fold/none) false (not (prog-h-c9-small? init (if (= code 2) 31 62))))) false)
+        (rerun)
+        (let [r (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
+                                  (fn [s] (prog-h-c9-slice code rf xf s))
+                                  slices acc0 rerun)]
+          (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract
@@ -19981,7 +20513,7 @@
   (let [m (rt-atom-peek env)
         hit (-c2-get3 m n (rt-nil))]
     (if (rt-nil? hit)
-      (let [g (rt-mksym2 (rt-nil) (rt-scat (rt-scat (rt-scat (rt-ssub n 0 (- (rt-strlen n) 1)) "__") (prog-h-str1 (rt-gensym-next)))
+      (let [g (rt-mksym2 (rt-nil) (rt-scat (rt-scat (rt-scat (rt-ssub n 0 (- (rt-strlen n) 1)) "__") (prog-h-gensym-label))
                                            "__auto__"))]
         (rt-atom-write! env (rt-passoc m n g))
         g)
@@ -20507,7 +21039,9 @@
 (defn prog--vector-of--1 [t] (prog-h-vector-of t (rt-nil)))
 (defn prog--vector-of--& [v] (prog-h-vector-of (rt-seqat v 1 0) (prog--subvec--2 v 1)))
 
-;; ══ UP1 FINISH, unit 15 — CLOJURE'S HASH (program-runtime $hash_raw: Murmur3 as clojure.lang.Murmur3 / Util.hasheq) ══
+;; ══ UP1 FINISH, unit 15 — THE HASH ROWS. `hash` is eve's scheme since Merkle Phase 2 (program_runtime.vs $hash_raw:
+;; xxh3-128 of a value's canonical eve.codec bytes, folded to 32 bits), not clojure.lang.Murmur3 — the heading this
+;; replaced still named Murmur3 (stream 8, 2026-11-23; operator: "Yes, eve hashes") ══
 ;; MEASURED before (570ba338): hash-ordered-coll, hash-unordered-coll, mix-collection-hash, hash-combine unresolved;
 ;; (hash "hello") an FNV-1a of its bytes, (hash [1 2 3]) a 31-fold with no Murmur3 mix.
 (defn prog--hash-ordered-coll--1 [coll] (rt-hash-ordered coll))

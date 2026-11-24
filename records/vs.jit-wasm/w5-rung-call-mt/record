@@ -1,9 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-call-mt
 source src/vs/jit_wasm.vs
-span sha256:295d894132f63e9e595a3f523a39811c24fac122b69eb16fa5a666daa1fa3d05 2538
-order 321
-module fn fn.wasm sha256:494302fea9e110812399000991a45c47cd5b97fab045765fa1ba61524c6f5c05 9568 kind=1
+span sha256:bf57215dff5169a56b17f3aab1c9b0c0f570a0fa7a7832911cc88303bba760ad 2553
+module fn fn.wasm sha256:ccbf0428c8baea33b1deb86c1f74eb125c296073acab48a29200fa526142d155 9190 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -14,13 +13,14 @@ leaf fn 6 "vs.jit-wasm/w5-dbl-lit?"
 leaf fn 7 "greater-or-equal"
 leaf fn 8 "less-or-equal"
 leaf fn 9 "vs.jit-wasm/w5-rung-mt"
-leaf fn 10 "less-than"
-leaf fn 11 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 15 "reset!"
-leaf fn 16 "vs.jit-wasm/w5-field-int32?"
+leaf fn 10 "vs.jit-wasm/w5-rung-bit-mt"
+leaf fn 11 "less-than"
+leaf fn 12 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 16 "reset!"
+leaf fn 17 "vs.jit-wasm/w5-field-int32?"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-f3f?
@@ -28,4 +28,4 @@ inline vs.jit-wasm/w5-rung-fold-mt
 inline vs.jit-wasm/w5-rung-long-n
 inline vs.jit-wasm/w5-rung-op
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

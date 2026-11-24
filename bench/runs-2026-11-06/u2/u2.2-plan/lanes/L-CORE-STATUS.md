@@ -3,6 +3,7 @@
 Lane: L-CORE · Branch: `claude/vs-1brc-o4c-lcore` · Worktree: `~/workspace/wt/vs-1brc-lcore`
 
 ## Base discrepancy (recorded, not blocking)
+
 - Dispatch named base tip `665829386` for `origin/claude/vs-1brc-o4c`. That object does
   NOT exist in this clone (`git rev-parse 665829386` → "Not a valid object name").
 - After `git fetch origin`, the fetched `origin/claude/vs-1brc-o4c` tip is
@@ -13,6 +14,7 @@ Lane: L-CORE · Branch: `claude/vs-1brc-o4c-lcore` · Worktree: `~/workspace/wt/
 ## First-step reads (banked before coding)
 
 ### TUP-11 — bare `nth` alias (ANSWERED, static read at HEAD)
+
 core.vs `-c2-nth2` (:3213) carries the comment, verbatim in substance: "a delayed
 carrier / cell walks its index: **a linked program's 2-arg `nth` lands HERE (the link
 aliases the bare `nth` to this member)**". The census's `prog--nth--2` (:5027) is the
@@ -21,6 +23,7 @@ member a program's `prog--nth--2` call / by-value use reaches. So: bare `nth` �
 kind 4 in the same forms, per C-4).
 
 ### LV-10a — the four reads
+
 1. **tally_store arm for a fresh struct's `rt-struct-set-mut` (LIVE for the struct
    route).** Port `sst_put` (program_runtime.vs:85750) for a ref field (t=4) calls
    `kernel/tally_store s 0 v`. A freshly allocated struct (rt-struct-alloc-t) is
@@ -49,6 +52,7 @@ kind 4 in the same forms, per C-4).
    LV; recorded as charged.
 
 ### TOOL-3 — System/getenv inside vs.core (ANSWERED by session probe)
+
 `System/getenv` does NOT resolve inside vs.core: a defn in `(in-ns 'vs.core)`
 referencing `(System/getenv k)` fails to compile, "No such namespace: System"
 (session E row, pair 61a516ab). Other namespaces use it (analyzer.vs `f1-on?`,
@@ -68,9 +72,11 @@ view, `""` must answer `[""]`, and a leaf at/past 2^31 bytes has no i32 bounds
 ever needs force to differ from auto on a non-representable input.
 
 ## Design contract published for L-SEQPORT (LVp pair 1) — SUPERSEDES the fields-4/5 draft above/below in git history
+
 The view is a slab struct of FOUR fields, mirroring LineRange exactly. Shape
 signature `vs.core/LineView|leaf:4|lo:1|hi:1|lim:1` (own shape, type-byte 26
 genus, per LV-0). Fields by index (rt-struct-get / pg_struct_get):
+
 - 0 `leaf` — the STRING_LEAF (ref)
 - 1 `lo`, 2 `hi`, 3 `lim` — i32 byte bounds, exactly LineRange's line rule
   (a line starts at p while p < lim; ends at first \n at/past p before hi, \r
@@ -103,6 +109,7 @@ arms use the core fns directly, never rt-seqat, so core answers do not depend
 on the port arm's landing order.
 
 ## Constructor (LV-0 condition)
+
 Shape/word/lay are held ONCE in the one registry var `" vs-line-view-bundle"`
 (a `[shape word lay]` vector), installed on first build together with the
 hooks and the caches atom — ONE rt-var-find per build total, never
@@ -111,6 +118,7 @@ core.vs:16216–16252, the three per-build rt-var-finds LV-0's decision record
 attributes the >=34 ms build cost to).
 
 ## BLOCKER — `vs src!` does not run in this sandbox (shared; coordinator/L-TOOL)
+
 Every `vs src` / `vs src!` invocation on any file (incl. a 2-line scratch file)
 fails with `RUN-TRIP form 3 vs.src-api/abs-path` when run as a freshly compiled
 program on the installed pair 61a516ab in this environment (diagnosed
@@ -130,11 +138,13 @@ the moment it runs, or via the session harvest route if the coordinator
 directs it.**
 
 ## Wave scope reminder (self)
+
 Pair 1 ONLY: LV + SPL + kind-5 arms in the C-4 dispatchers. NOT this wave:
 TUPc forms, the line-range sst_alloc_t call-site edit (pair 2, C-5), port forms
 (L-SEQPORT's), seqkind/seqn/seqat edits.
 
 ## Session proof (2026-11-07, ses.sh over the installed pair 61a516ab)
+
 - All 61 LV/SPL/dispatcher forms (every form in core.vs mentioning line-view)
   COMPILE in THE SESSION with the file's own declare context mirrored
   (`.work/ses8/rows`: zero resolve/balance errors; every install answered clean).
@@ -150,6 +160,7 @@ TUPc forms, the line-range sst_alloc_t call-site edit (pair 2, C-5), port forms
   file balance 0). The texts are the ones the session compiled.
 
 ## Landed in the working tree (this lane, pair 1)
+
 - core.vs: the LV block beside THE LINE RANGE (registry cache design above),
   SPL (`prog--clojure-string--split-lines` answers `line-view-of`), and the
   kind-5 arms: vs-count, as-host-array, vs-first, print-seq-items, vs-pr-str,

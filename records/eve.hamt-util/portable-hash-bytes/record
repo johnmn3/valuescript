@@ -3,7 +3,7 @@ name eve.hamt-util/portable-hash-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:99dcfc72c83fc8e52cdc2c5fd6f4a4ce80b787a5c8de0fe062a1ed73b0bbd2d3 2858
 module meta meta.wasm sha256:0a52ee2ec0b2b74eba8c7c387a0228bb13643eeb97102fa816d7241a8b71a189 998 kind=0
-module fn fn.wasm sha256:d707ac8bf1bb4dcd3daab8586ec9c446e34d2321d1c667ac7c4967b7bd3e695b 10671 kind=1 arity=65
+module fn fn.wasm sha256:a0c6285080c369e81ac384b7d06178cf38ad58e6125cf846ba83b98a1fe70b2e 21358 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/portable-hash-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,28 +24,22 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-band"
-leaf fn 3 "vs.core/num-ushr"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "aget"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-shl"
-leaf fn 9 "vs.core/num-bor"
-leaf fn 10 "vs.core/num-uint"
-leaf fn 11 "vs.core/num-umul-int"
-leaf fn 12 "vs.core/num-long"
-leaf fn 13 "vs.core/num-bxor"
-leaf fn 14 "vs.core/num-inc"
-leaf fn 15 "vs.core/num-int"
-leaf fn 16 "vs.core/num-equals"
-leaf fn 17 "identity"
-leaf fn 18 "vs.core/num-pos?"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-umul-int"
+leaf fn 7 "vs.core/num-uint"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/num-int"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "identity"
 inline eve.hamt-util/ubyte
 inline eve.int32/i32
 inline eve.int32/imul
 inline eve.int32/rotl
 inline eve.int32/ushr
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

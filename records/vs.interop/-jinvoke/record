@@ -2,10 +2,10 @@ vs-record 1
 name vs.interop/-jinvoke
 source src/vs/interop.vs
 span sha256:39eb4dba4db8aa3ee1be136b3a831be93e0fb8fb2192c7759ad09392dc25cd93 246
-order 1006672
+order 1000000
 module fn fn.wasm sha256:5742d5d6f69d3a930a13a3b49bce59d0197727e3f63de722ecb1b17b87f470bd 1374 kind=1 arity=66
-module clo-9853e4671fa19356 clo-9853e4671fa19356.wasm sha256:5fdd597aa363a3897f4741a0114808e7e28a7e972778ddfd1204ee9352718e79 356 kind=1 cid=clo-9853e4671fa19356 capc=0 argc=2 arity=66
-module clo-7446dcbed08fd12c clo-7446dcbed08fd12c.wasm sha256:812fb4b9a321661e762365b4193681a1261aecc1cde875bb166f53a29dd0db18 360 kind=1 cid=clo-7446dcbed08fd12c capc=0 argc=3 arity=67
+module clo-2ba1e7c01a04aa88 clo-2ba1e7c01a04aa88.wasm sha256:a67441776b7e365f4e318a078edb7ab2cc11df69ace406bf89bcbb63269c6115 486 kind=1 cid=clo-2ba1e7c01a04aa88 capc=0 argc=2 arity=66
+module clo-3693d33367720bfe clo-3693d33367720bfe.wasm sha256:e087ecbfda804d162f824dd8317050dee9976dbb0c281eb7dad9b69fcbe09cc8 494 kind=1 cid=clo-3693d33367720bfe capc=0 argc=3 arity=67
 module clo-f66aa7bed540713c clo-f66aa7bed540713c.wasm sha256:06b2fbb4872bd4f3cbe55550dcc75819d281685d13c6039a2c132e4ed59a61fd 812 kind=1 cid=clo-f66aa7bed540713c capc=0 argc=2 arity=66
 module clo-e5a2efa681a5003d clo-e5a2efa681a5003d.wasm sha256:e7ff12ad48968856af24af2d864f122c16cceca8275d3c761ce8d21df43519e6 845 kind=1 cid=clo-e5a2efa681a5003d capc=0 argc=1 arity=65
 module clo-2038f3ac7f43acb6 clo-2038f3ac7f43acb6.wasm sha256:b106d31b84b7131ada07b33f426bfa89236ac33bf8e749cfc75dd3f365c04c17 1566 kind=1 cid=clo-2038f3ac7f43acb6 capc=0 argc=1 arity=65
@@ -28,8 +28,12 @@ leaf fn 15 "\x02:cause"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "apply"
-leaf clo-9853e4671fa19356 0 "vs.interop/-jinvoke"
-leaf clo-7446dcbed08fd12c 0 "vs.interop/-jinvoke"
+leaf clo-2ba1e7c01a04aa88 0 "vs.core/rt-tuple?"
+leaf clo-2ba1e7c01a04aa88 1 "nth"
+leaf clo-2ba1e7c01a04aa88 2 "vs.interop/-jinvoke"
+leaf clo-3693d33367720bfe 0 "vs.core/rt-tuple?"
+leaf clo-3693d33367720bfe 1 "nth"
+leaf clo-3693d33367720bfe 2 "vs.interop/-jinvoke"
 leaf clo-f66aa7bed540713c 0 "vs.interop/class-name-of"
 leaf clo-f66aa7bed540713c 1 "values-equal"
 leaf clo-f66aa7bed540713c 2 "vs.interop/linearize"
@@ -58,4 +62,4 @@ leaf clo-2038f3ac7f43acb6 11 "conj"
 leaf clo-2038f3ac7f43acb6 12 "vs.core/rt-supersede"
 leaf clo-2038f3ac7f43acb6 13 "vec"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

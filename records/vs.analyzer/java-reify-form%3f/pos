@@ -1,17 +1,20 @@
 == fn
 vs-pos 1 relative
-369 2 2 8 2 29
-420 2 -13 57 -13 102
-506 2 2 36 2 59
-529 2 2 30 2 60
-584 2 -13 57 -13 102
-670 2 2 64 2 89
-693 2 2 61 2 98
-705 2 -13 57 -13 102
-791 2 3 14 3 41 vs.analyzer/scope-local
-1063 2 3 8 3 42
-1118 2 -13 57 -13 102
-1204 2 -2 81 -2 132
-1218 2 -2 63 -2 80
-1273 2 -13 57 -13 102
-1289 0 0 0 0 0
+b0+11 2 2 8 2 29
+b0+62 2 2 3 3 93 and
+b0+148 2 2 36 2 59
+b0+171 2 2 30 2 60
+b0+226 2 -9 15 -9 46 vs.analyzer-scope/nsc-name
+b0+312 2 2 64 2 89
+b0+335 2 2 61 2 98
+b0+341 2 -9 15 -9 46 vs.analyzer-scope/nsc-name
+b0+427 2 3 14 3 41 vs.analyzer/scope-local
+b0+750 2 3 8 3 42
+b0+805 2 -9 15 -9 46 vs.analyzer-scope/nsc-name
+b0+807 2 -27 9 -13 109 vs.analyzer/form-slice
+b0+891 2 3 49 3 91 vs.analyzer-scope/nsc-resolve
+b0+1131 2 3 43 3 92
+b0+1186 2 -27 9 -13 109 vs.analyzer/form-slice
+b0+1190 2 -9 15 -9 46 vs.analyzer-scope/nsc-name
+b0+1198 2 2 3 3 93 and
+b0+1202 0 0 0 0 0

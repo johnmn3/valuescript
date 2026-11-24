@@ -2,32 +2,31 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-desc-of
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
-order 1006545
-module fn fn.wasm sha256:dcdf60d410942f9731651486b0161d1779e4efee6f95bc8ce0fd8a57cdfce020 5704 kind=1 arity=66
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/num-ushr"
+order 1006553
+module fn fn.wasm sha256:289ddb65340f7aad5ea03bd6217d1f783c4a8e61264ad6db88619b6947e996c5 8116 kind=1 arity=66
+leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 7 "vs.core/num-band"
-leaf fn 8 "\x02:vs-lay--1267614709"
-leaf fn 9 "vs.core/rt-slot-ref"
-leaf fn 10 "\x02:desc-regions"
-leaf fn 11 "vs.core/rt-field"
-leaf fn 12 "aget"
-leaf fn 13 "\x02:desc-flags-regions"
-leaf fn 14 "\x02:desc-pointer-regions"
-leaf fn 15 "\x02:desc-offsets"
-leaf fn 16 "identical?"
-leaf fn 17 "\x02:total-blocks"
-leaf fn 18 "vs.core/num-mul"
-leaf fn 19 "vs.core/num-add"
-leaf fn 20 "=="
-leaf fn 21 "\x02:regions"
-leaf fn 22 "eve.deftype-proto.coalesc/row-of"
-leaf fn 23 "nth"
-leaf fn 24 "vs.core/num-long"
+leaf fn 7 "\x02:vs-lay--1267614709"
+leaf fn 8 "vs.core/rt-slot-ref"
+leaf fn 9 "\x02:desc-regions"
+leaf fn 10 "vs.core/rt-field"
+leaf fn 11 "aget"
+leaf fn 12 "\x02:desc-flags-regions"
+leaf fn 13 "\x02:desc-pointer-regions"
+leaf fn 14 "\x02:desc-offsets"
+leaf fn 15 "identical?"
+leaf fn 16 "\x02:total-blocks"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "=="
+leaf fn 20 "\x02:regions"
+leaf fn 21 "eve.deftype-proto.coalesc/row-of"
+leaf fn 22 "nth"
+leaf fn 23 "vs.core/num-long"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

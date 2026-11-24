@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/->EveVector
 source vendor/eve/src/eve/vec.cljc
 span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
-order 1009598
-module fn fn.wasm sha256:d7979149ef02ef71fadcd501b6f7c8f7f9c21cf6a964ba318611b01bcd8f4754 561 kind=1 arity=66
+order 1009607
+module fn fn.wasm sha256:7b80afbafd9be796433a63ad43d97186b45498125b8a25774934ddd87afa4107 513 kind=1 arity=66
 module clo-f9003d08f9598d57 clo-f9003d08f9598d57.wasm sha256:3e2a615bd772c9c36bcaabfe2147b8b16718216f717bd134824a32132f0f777e 336 kind=1 cid=clo-f9003d08f9598d57 capc=0 argc=1 arity=65
 module clo-5901d3c7c71898a1 clo-5901d3c7c71898a1.wasm sha256:753547998895a05cc2d0ac7f2360e21a0edaa41a337a0649fbabd51e44dfc0df 383 kind=1 cid=clo-5901d3c7c71898a1 capc=2 argc=1 arity=67
 module clo-5c990f7a321a7dd8 clo-5c990f7a321a7dd8.wasm sha256:f779e1f8e07652c8456f924eaf1b6c846e8cf3e46374795ffaa1fe0f50184e3d 899 kind=1 cid=clo-5c990f7a321a7dd8 capc=0 argc=1 arity=65
@@ -17,7 +17,7 @@ module clo-5fda8f2b9ab1b7d3 clo-5fda8f2b9ab1b7d3.wasm sha256:a7d3b9fb2b6f1ed34f6
 module clo-adaa98e8663d0b59 clo-adaa98e8663d0b59.wasm sha256:bd332453544c06b7087934ffbc40ee6938f6cbb87121344507952592dd83f330 377 kind=1 cid=clo-adaa98e8663d0b59 capc=2 argc=1 arity=67
 module clo-c8c1aadac30aeb3d clo-c8c1aadac30aeb3d.wasm sha256:8f153a9c6472b515b158384387e234e228a93672fcdc0f582b96a5f194baf254 815 kind=1 cid=clo-c8c1aadac30aeb3d capc=0 argc=1 arity=65
 module clo-ee5496066b137171 clo-ee5496066b137171.wasm sha256:7b17cd6c6bca8e5a802740ace858385e223792fe70e9ab66b7412b50a3a4f348 377 kind=1 cid=clo-ee5496066b137171 capc=2 argc=1 arity=67
-module clo-85d9a6187331106d clo-85d9a6187331106d.wasm sha256:7d540b1c3ba54fa3feb063db21a2f5f7c21aa859377e37a6490747f4802c0e68 2015 kind=1 cid=clo-85d9a6187331106d capc=0 argc=2 arity=66
+module clo-85d9a6187331106d clo-85d9a6187331106d.wasm sha256:409c69ecafd449b9c7f335a99b0ed21b87aceb7dda17d50d7ba5c2a6396f0679 2923 kind=1 cid=clo-85d9a6187331106d capc=0 argc=2 arity=66
 module clo-730c50fc5e96c9af clo-730c50fc5e96c9af.wasm sha256:26e4a0599d64f63ce87153de858b946611184e8143afd5606fa6a93f0d934c1d 380 kind=1 cid=clo-730c50fc5e96c9af capc=2 argc=1 arity=67
 module clo-f24ced3b47b15d69 clo-f24ced3b47b15d69.wasm sha256:343f1f8e2c4ac909f09a46f8b6cf199cc8f7f2d9501c431401d08ec0370fc030 816 kind=1 cid=clo-f24ced3b47b15d69 capc=0 argc=2 arity=66
 module clo-275ff420bcf4ab99 clo-275ff420bcf4ab99.wasm sha256:55852b4bde32304e5892b874da282b012c529964452d3afc5a3d3154efdbf178 381 kind=1 cid=clo-275ff420bcf4ab99 capc=2 argc=1 arity=67
@@ -28,7 +28,7 @@ module clo-7b902032d2a76091 clo-7b902032d2a76091.wasm sha256:c3282ff4bb3c9ca320e
 module clo-7dab236abf2b52e6 clo-7dab236abf2b52e6.wasm sha256:54bf36aab0616b4e147fb11313a9f8428f7ac3f199385e8c65f2f1cc5c1a4d36 800 kind=1 cid=clo-7dab236abf2b52e6 capc=0 argc=1 arity=65
 module clo-770404b213624465 clo-770404b213624465.wasm sha256:ca67dae75991865bfbe2c448863caa795f4ca82f292e03d8589b0c9b79d74f99 385 kind=1 cid=clo-770404b213624465 capc=2 argc=1 arity=67
 module clo-03c6b76026f75031 clo-03c6b76026f75031.wasm sha256:fa748521893225f9e23c5dfb0a50050a28e5c06699481f7278d76c91f3162655 386 kind=1 cid=clo-03c6b76026f75031 capc=2 argc=1 arity=67
-module clo-1270749b40b1ee58 clo-1270749b40b1ee58.wasm sha256:afba038e383894d0467c4ce59789ab15ca89a1b3a3ecae464c5133967a3a6f82 1226 kind=1 cid=clo-1270749b40b1ee58 capc=0 argc=1 arity=65
+module clo-1270749b40b1ee58 clo-1270749b40b1ee58.wasm sha256:45e801d6cbf27dde2a7a072634283c1e2874b9087c8f704626c16729192864bb 1163 kind=1 cid=clo-1270749b40b1ee58 capc=0 argc=1 arity=65
 module clo-77c58fefc4ceb217 clo-77c58fefc4ceb217.wasm sha256:eea255f8093c1f81dd21707b7879900a6bb9aae2772a6655a9170f69aba10108 374 kind=1 cid=clo-77c58fefc4ceb217 capc=2 argc=1 arity=67
 module clo-a344022d5af1ab35 clo-a344022d5af1ab35.wasm sha256:ef740cb555e8fbac3e414a35a199213b6ad446bf911fc52bc355b0d2c27e2f58 1212 kind=1 cid=clo-a344022d5af1ab35 capc=0 argc=2 arity=66
 module clo-7641c7d62cab33b7 clo-7641c7d62cab33b7.wasm sha256:4e50b40466a893ed11e9880d9a233d2e449cf839b7d2867b6911bfa2e630ec76 1210 kind=1 cid=clo-7641c7d62cab33b7 capc=0 argc=3 arity=67
@@ -56,7 +56,7 @@ module clo-9f99e02fdfb5e63e clo-9f99e02fdfb5e63e.wasm sha256:04fb56bb41e31e4ba54
 module clo-cd7a8e80d67c6b81 clo-cd7a8e80d67c6b81.wasm sha256:2c601dff4b2b4d16cc2581aae3e1f6cd9ef980e034b577b2752647978bc7cf2a 374 kind=1 cid=clo-cd7a8e80d67c6b81 capc=2 argc=1 arity=67
 module clo-598e0ffa64fe4566 clo-598e0ffa64fe4566.wasm sha256:6cf1e87012ed5fcaeadad631aa201b1ced62b378edfa452016c363888e2cb02e 1087 kind=1 cid=clo-598e0ffa64fe4566 capc=0 argc=1 arity=65
 module clo-3cd53b8d71488ec1 clo-3cd53b8d71488ec1.wasm sha256:04d0c5cb054f4c2e17eade72cbb1c107a721a0278a5fc0b33f3f53c506138142 373 kind=1 cid=clo-3cd53b8d71488ec1 capc=2 argc=1 arity=67
-module clo-92f7453426a53533 clo-92f7453426a53533.wasm sha256:5bd70b7f5daac5530ac60403dc4a8269385fc95f1e59fccd9d7dfb8f6675c542 2603 kind=1 cid=clo-92f7453426a53533 capc=0 argc=1 arity=65
+module clo-92f7453426a53533 clo-92f7453426a53533.wasm sha256:37b9aad3be80172fb15fb9c899b7d47bd610ea0e69c7fcaf237be106c31c55fe 3522 kind=1 cid=clo-92f7453426a53533 capc=0 argc=1 arity=65
 module clo-b930f21dde3238b9 clo-b930f21dde3238b9.wasm sha256:a8a8fdf65c29b19dfff3cba3eebb08cb3ef86ef223c4a82f5834f84f0865f065 375 kind=1 cid=clo-b930f21dde3238b9 capc=2 argc=1 arity=67
 module clo-0c5b0bfd81db3226 clo-0c5b0bfd81db3226.wasm sha256:447c5e74175b4fbcb98f700ec7e34ac644ba13f67d1ac40326401ce9a47eafdb 833 kind=1 cid=clo-0c5b0bfd81db3226 capc=0 argc=1 arity=65
 module clo-0bdb11dc85b2ba5f clo-0bdb11dc85b2ba5f.wasm sha256:19a373f65dda9d550fad84d12ee5331c18738fd7863846b76f69960c65ce19c9 382 kind=1 cid=clo-0bdb11dc85b2ba5f capc=2 argc=1 arity=67
@@ -69,12 +69,12 @@ module clo-b4f57fc905ea6281 clo-b4f57fc905ea6281.wasm sha256:847cf60fc86519e2114
 module clo-5a5cfde50a0bd3f5 clo-5a5cfde50a0bd3f5.wasm sha256:db04e9750032185c94a2c15268c25cacd92822052d139b79dd31d53071d04327 880 kind=1 cid=clo-5a5cfde50a0bd3f5 capc=0 argc=3 arity=67
 module clo-8d2c3a5b522fd1da clo-8d2c3a5b522fd1da.wasm sha256:60959f450c4e7b746ca62dcdc60bd5c0ffc7d7544bbd2a3af57e5e8bc2b09eef 508 kind=1 cid=clo-8d2c3a5b522fd1da capc=0 argc=1 arity=65
 module clo-1fbe676d33278027 clo-1fbe676d33278027.wasm sha256:f992904ba3647f6bb5f42e683d8b81c070aa74e6f0b7b0c6c5c9dfde65e563e7 523 kind=1 cid=clo-1fbe676d33278027 capc=0 argc=1 arity=65
-module clo-a91598f99897c8a1 clo-a91598f99897c8a1.wasm sha256:f8a6612abbda6136283c1d35e4ff4b9e5c12b4ea4f4fca3141f9bfd418635eb5 1725 kind=1 cid=clo-a91598f99897c8a1 capc=0 argc=2 arity=66
+module clo-a91598f99897c8a1 clo-a91598f99897c8a1.wasm sha256:25264e979f72f70aa22e15b56ecdd9e486667325bfa78f91da67b0ca1ec61a1b 2633 kind=1 cid=clo-a91598f99897c8a1 capc=0 argc=2 arity=66
 module clo-018db95e0d742154 clo-018db95e0d742154.wasm sha256:ee4836cebaf84775b3805f5fc469d4268a92a9d72d7fb518b0e56407603dc16a 524 kind=1 cid=clo-018db95e0d742154 capc=0 argc=2 arity=66
 module clo-9ff49ab3ccb589a8 clo-9ff49ab3ccb589a8.wasm sha256:cdb470d40bd548319190f91a4312a5fd3611588840ea6414912997db33652d00 705 kind=1 cid=clo-9ff49ab3ccb589a8 capc=0 argc=1 arity=65
 module clo-59b4480e715e82e6 clo-59b4480e715e82e6.wasm sha256:95389a33a93b47ec9dc7baa9aa24950f155f82d76d9f01c22459fac52d57005d 783 kind=1 cid=clo-59b4480e715e82e6 capc=0 argc=1 arity=65
 module clo-529d517f9e1f5b65 clo-529d517f9e1f5b65.wasm sha256:01a11179c9bb94b13d87bc14d97453236f0384f50e50818a61826b8b7a17aa83 508 kind=1 cid=clo-529d517f9e1f5b65 capc=0 argc=1 arity=65
-module clo-d7a1043060b04335 clo-d7a1043060b04335.wasm sha256:dd6d50edc59ce3b7b66c835aec0f0984e7fb57d53f0a635a124abe8d98f94641 936 kind=1 cid=clo-d7a1043060b04335 capc=0 argc=1 arity=65
+module clo-d7a1043060b04335 clo-d7a1043060b04335.wasm sha256:adeaadce24dcc653dd762ddc0303e6e37b5f3b24f4e9727d7d498b394472425d 873 kind=1 cid=clo-d7a1043060b04335 capc=0 argc=1 arity=65
 module clo-d4e7fb753bd471a5 clo-d4e7fb753bd471a5.wasm sha256:2f8475c99f3d229ace6175fda1a8713899b2f118719b0451d708d139d197adc5 524 kind=1 cid=clo-d4e7fb753bd471a5 capc=0 argc=1 arity=65
 module clo-ba3b64ad3e62158a clo-ba3b64ad3e62158a.wasm sha256:1c47295166057618e4e312f890f1082065cabd8940790c1c2a8e0a1008423d53 595 kind=1 cid=clo-ba3b64ad3e62158a capc=0 argc=1 arity=65
 module clo-b5c36ef8d3f94c4e clo-b5c36ef8d3f94c4e.wasm sha256:1e975af7c8e43aea3330120e5001ce912695664164e105e41536fb3dd8acdc70 922 kind=1 cid=clo-b5c36ef8d3f94c4e capc=0 argc=2 arity=66
@@ -91,15 +91,14 @@ module clo-5e008d0dea99691e clo-5e008d0dea99691e.wasm sha256:7b1e10ae42300397561
 module clo-c2f9fe0421850fd4 clo-c2f9fe0421850fd4.wasm sha256:92298fe03d7b2a883fe71075c0cb7e4c7330f4d2c97d259054c24c7391b8fa34 524 kind=1 cid=clo-c2f9fe0421850fd4 capc=0 argc=1 arity=65
 module clo-64faabd3628a26ca clo-64faabd3628a26ca.wasm sha256:08c0c72186ab8a94a6794db03956bd563db079a06368e16c8674e2d1b73afaf9 590 kind=1 cid=clo-64faabd3628a26ca capc=0 argc=2 arity=66
 module clo-67b0e7c645b2fe2f clo-67b0e7c645b2fe2f.wasm sha256:9c2c6122151964efb84582040ce05b5b20a7821f06886da0f3228cbc8cd6f12f 797 kind=1 cid=clo-67b0e7c645b2fe2f capc=0 argc=1 arity=65
-module clo-7c8d0b6de23c29db clo-7c8d0b6de23c29db.wasm sha256:d4ec15cd4f44288d22a68b82d84b3054139cbf4b53297751fe8d6356de415248 2313 kind=1 cid=clo-7c8d0b6de23c29db capc=0 argc=1 arity=65
+module clo-7c8d0b6de23c29db clo-7c8d0b6de23c29db.wasm sha256:aef36e2b12dbb2c95f1fd5e65d838c87be2330cc416110685e68cf393d925e2e 3232 kind=1 cid=clo-7c8d0b6de23c29db capc=0 argc=1 arity=65
 module clo-d04ca20c7fb5d345 clo-d04ca20c7fb5d345.wasm sha256:e10c78edd584917cf7358bb4ec909b7d2df9e2e801ee405762bc2360a581a339 541 kind=1 cid=clo-d04ca20c7fb5d345 capc=0 argc=1 arity=65
 module clo-a62c04097f9ac66d clo-a62c04097f9ac66d.wasm sha256:c35f0592f474199821d82ea158c4eb81e373132882c37e311ae5a312598afeca 1279 kind=1 cid=clo-a62c04097f9ac66d capc=0 argc=3 arity=67
 leaf fn 0 "eve.vec/EveVector--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--163166450"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf clo-f9003d08f9598d57 0 "eve.vec/EveVector"
 leaf clo-5901d3c7c71898a1 0 "-sabp-type-key"
 leaf clo-5901d3c7c71898a1 1 "get"
@@ -196,8 +195,10 @@ leaf clo-85d9a6187331106d 17 "throw-error"
 leaf clo-85d9a6187331106d 18 "byte-array"
 leaf clo-85d9a6187331106d 19 "vs.core/num-long"
 leaf clo-85d9a6187331106d 20 "vs.core/num-ubyte"
-leaf clo-85d9a6187331106d 21 "aset"
-leaf clo-85d9a6187331106d 22 "vs.core/rt-lng-bits"
+leaf clo-85d9a6187331106d 21 "vs.core/rt-store!"
+leaf clo-85d9a6187331106d 22 "vs.core/rt-acc-set"
+leaf clo-85d9a6187331106d 23 "aset"
+leaf clo-85d9a6187331106d 24 "vs.core/rt-lng-bits"
 leaf clo-730c50fc5e96c9af 0 "-sab-encode"
 leaf clo-730c50fc5e96c9af 1 "get"
 leaf clo-730c50fc5e96c9af 2 "assoc"
@@ -261,8 +262,7 @@ leaf clo-1270749b40b1ee58 8 "eve.rseq/RSeq--vs-shape"
 leaf clo-1270749b40b1ee58 9 "lookup-value"
 leaf clo-1270749b40b1ee58 10 "\x02:vs-lay-955158652"
 leaf clo-1270749b40b1ee58 11 "vs.core/rt-struct-alloc-t"
-leaf clo-1270749b40b1ee58 12 "vs.core/rt-dbl-bits"
-leaf clo-1270749b40b1ee58 13 "vs.core/rt-struct-set-mut"
+leaf clo-1270749b40b1ee58 12 "vs.core/rt-struct-set-mut"
 leaf clo-77c58fefc4ceb217 0 "-rseq"
 leaf clo-77c58fefc4ceb217 1 "get"
 leaf clo-77c58fefc4ceb217 2 "assoc"
@@ -507,16 +507,14 @@ leaf clo-92f7453426a53533 16 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf clo-92f7453426a53533 17 "vs.core/rt-lng-bits"
 leaf clo-92f7453426a53533 18 "vs.core/num-lt"
 leaf clo-92f7453426a53533 19 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf clo-92f7453426a53533 20 "vs.core/num-band"
-leaf clo-92f7453426a53533 21 "vs.core/num-ushr"
-leaf clo-92f7453426a53533 22 "vs.core/num-zero?"
-leaf clo-92f7453426a53533 23 "vs.core/num-uint"
-leaf clo-92f7453426a53533 24 "mmap/store-i32!"
-leaf clo-92f7453426a53533 25 "mmap/i32!"
-leaf clo-92f7453426a53533 26 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf clo-92f7453426a53533 27 "vs.core/num-inc"
-leaf clo-92f7453426a53533 28 "eve.vec/SHIFT_STEP"
-leaf clo-92f7453426a53533 29 "eve.vec/make-vec-impl"
+leaf clo-92f7453426a53533 20 "vs.core/num-bnot"
+leaf clo-92f7453426a53533 21 "vs.core/num-uint"
+leaf clo-92f7453426a53533 22 "mmap/store-i32!"
+leaf clo-92f7453426a53533 23 "mmap/i32!"
+leaf clo-92f7453426a53533 24 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-92f7453426a53533 25 "vs.core/num-inc"
+leaf clo-92f7453426a53533 26 "eve.vec/SHIFT_STEP"
+leaf clo-92f7453426a53533 27 "eve.vec/make-vec-impl"
 leaf clo-b930f21dde3238b9 0 "-empty"
 leaf clo-b930f21dde3238b9 1 "get"
 leaf clo-b930f21dde3238b9 2 "assoc"
@@ -620,8 +618,10 @@ leaf clo-a91598f99897c8a1 15 "throw-error"
 leaf clo-a91598f99897c8a1 16 "byte-array"
 leaf clo-a91598f99897c8a1 17 "vs.core/num-long"
 leaf clo-a91598f99897c8a1 18 "vs.core/num-ubyte"
-leaf clo-a91598f99897c8a1 19 "aset"
-leaf clo-a91598f99897c8a1 20 "vs.core/rt-lng-bits"
+leaf clo-a91598f99897c8a1 19 "vs.core/rt-store!"
+leaf clo-a91598f99897c8a1 20 "vs.core/rt-acc-set"
+leaf clo-a91598f99897c8a1 21 "aset"
+leaf clo-a91598f99897c8a1 22 "vs.core/rt-lng-bits"
 leaf clo-018db95e0d742154 0 "\x02:sio__"
 leaf clo-018db95e0d742154 1 "vs.core/prog-h-raw-get"
 leaf clo-018db95e0d742154 2 "\x02:offset__"
@@ -657,8 +657,7 @@ leaf clo-d7a1043060b04335 6 "eve.rseq/RSeq--vs-shape"
 leaf clo-d7a1043060b04335 7 "lookup-value"
 leaf clo-d7a1043060b04335 8 "\x02:vs-lay-955158652"
 leaf clo-d7a1043060b04335 9 "vs.core/rt-struct-alloc-t"
-leaf clo-d7a1043060b04335 10 "vs.core/rt-dbl-bits"
-leaf clo-d7a1043060b04335 11 "vs.core/rt-struct-set-mut"
+leaf clo-d7a1043060b04335 10 "vs.core/rt-struct-set-mut"
 leaf clo-d4e7fb753bd471a5 0 "\x02:sio__"
 leaf clo-d4e7fb753bd471a5 1 "vs.core/prog-h-raw-get"
 leaf clo-d4e7fb753bd471a5 2 "\x02:offset__"
@@ -846,16 +845,14 @@ leaf clo-7c8d0b6de23c29db 14 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf clo-7c8d0b6de23c29db 15 "vs.core/rt-lng-bits"
 leaf clo-7c8d0b6de23c29db 16 "vs.core/num-lt"
 leaf clo-7c8d0b6de23c29db 17 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf clo-7c8d0b6de23c29db 18 "vs.core/num-band"
-leaf clo-7c8d0b6de23c29db 19 "vs.core/num-ushr"
-leaf clo-7c8d0b6de23c29db 20 "vs.core/num-zero?"
-leaf clo-7c8d0b6de23c29db 21 "vs.core/num-uint"
-leaf clo-7c8d0b6de23c29db 22 "mmap/store-i32!"
-leaf clo-7c8d0b6de23c29db 23 "mmap/i32!"
-leaf clo-7c8d0b6de23c29db 24 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf clo-7c8d0b6de23c29db 25 "vs.core/num-inc"
-leaf clo-7c8d0b6de23c29db 26 "eve.vec/SHIFT_STEP"
-leaf clo-7c8d0b6de23c29db 27 "eve.vec/make-vec-impl"
+leaf clo-7c8d0b6de23c29db 18 "vs.core/num-bnot"
+leaf clo-7c8d0b6de23c29db 19 "vs.core/num-uint"
+leaf clo-7c8d0b6de23c29db 20 "mmap/store-i32!"
+leaf clo-7c8d0b6de23c29db 21 "mmap/i32!"
+leaf clo-7c8d0b6de23c29db 22 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-7c8d0b6de23c29db 23 "vs.core/num-inc"
+leaf clo-7c8d0b6de23c29db 24 "eve.vec/SHIFT_STEP"
+leaf clo-7c8d0b6de23c29db 25 "eve.vec/make-vec-impl"
 leaf clo-d04ca20c7fb5d345 0 "\x02:sio__"
 leaf clo-d04ca20c7fb5d345 1 "vs.core/prog-h-raw-get"
 leaf clo-d04ca20c7fb5d345 2 "\x02:offset__"
@@ -883,4 +880,4 @@ leaf clo-a62c04097f9ac66d 18 "ex-info"
 leaf clo-a62c04097f9ac66d 19 "throw-error"
 leaf clo-a62c04097f9ac66d 20 "eve.vec/vec-assoc-n-impl"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

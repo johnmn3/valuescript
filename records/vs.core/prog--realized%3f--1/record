@@ -1,9 +1,8 @@
 vs-record 1
 name vs.core/prog--realized?--1
 source src/vs/core.vs
-span sha256:0231a9cea38f33b56bf54161dda4fc5d102123d074cdf7d54a050a32eb8ee255 949
-order 1500
-module fn fn.wasm sha256:4a774c64bb37705eddcc72133db9ad0247886caae59a27653acd95606db5e135 3803 kind=1
+span sha256:4d3fe4b3cf2b521d64aff1a0558588886aa756281ec03c360df0e94ed6a52f8f 1034
+module fn fn.wasm sha256:99a55abdcaaa01df07d466a56f8d8529b079d08575bb48967d64ea28e2c661b8 3942 kind=1
 leaf fn 0 "clojure.lang.IPending"
 leaf fn 1 "isRealized"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -28,20 +27,21 @@ leaf fn 20 "vs.core/rt-atom-meta-get"
 leaf fn 21 "future"
 leaf fn 22 "vs.core/rt-lazy?"
 leaf fn 23 "vs.core/rt-cell?"
-leaf fn 24 "vs.core/rt-epoch-pin"
-leaf fn 25 "vs.core/rt-epoch-unpin"
-leaf fn 26 "vs.core/prog-h-promise?"
-leaf fn 27 "vs.core/prog-h-promise-cell"
-leaf fn 28 "java.lang.ClassCastException"
-leaf fn 29 "realized?: not a delay, a future or a lazy seq"
-leaf fn 30 "vs.core/prog-h-throwable"
-leaf fn 31 "throw-error"
-leaf fn 32 "vs.core/rt-call1"
-leaf fn 33 "vs.core/rt-truthy?"
+leaf fn 24 "vs.core/prog-h-xv-realized?"
+leaf fn 25 "vs.core/rt-epoch-pin"
+leaf fn 26 "vs.core/rt-epoch-unpin"
+leaf fn 27 "vs.core/prog-h-promise?"
+leaf fn 28 "vs.core/prog-h-promise-cell"
+leaf fn 29 "java.lang.ClassCastException"
+leaf fn 30 "realized?: not a delay, a future or a lazy seq"
+leaf fn 31 "vs.core/prog-h-throwable"
+leaf fn 32 "throw-error"
+leaf fn 33 "vs.core/rt-call1"
+leaf fn 34 "vs.core/rt-truthy?"
 inline vs.core/-atom-or-volatile?
 inline vs.core/lazy-realized?
 inline vs.core/prog-h-delay?
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-vfuture?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

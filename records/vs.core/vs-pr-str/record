@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/vs-pr-str
 source src/vs/core.vs
 span sha256:aaa73add7250b1bd5b09838b8e4c1f78e37c0ba627cbc5a745c917eb9bac1c3d 2480
-order 121
-module fn fn.wasm sha256:b0dc51b73074deb8d25996d5ee3df2ab1f2d8ef38d02e748530c3bd7163ce6dc 5247 kind=1
+module fn fn.wasm sha256:bc33935c79f59c7ccdf952b816dd0c2e4c44cd23a44c86597c8e122d8f543ae9 5979 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/vector-count"
 leaf fn 2 "[]"
@@ -43,4 +42,4 @@ leaf fn 35 "vs.core/rt-nil?"
 leaf fn 36 "vs.core/coll-print-str-rest"
 inline vs.core/print-elems
 layout value collection
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -5,7 +5,7 @@ span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 685
 order 4
 module value value.wasm sha256:2aea4c62e44664e1eb982729468d8f3e9791d1f47657a3548132593da61ddc8a 412 kind=2
 module meta meta.wasm sha256:7db2f0c4a6034a18656f809028ac2d428528b38f1eba2cba9c92c1e95c6e5e0d 650 kind=0
-module fn fn.wasm sha256:2c31f18a5d6abe9899e6ebb23b6cd8e5fd66b841c13adf2ae727929d23272927 18174 kind=1 arity=67
+module fn fn.wasm sha256:5d88ff2cf851dbd34e75a445c489793a1409c86b819a42dfba4cde2904ebb4c8 24279 kind=1 arity=67
 leaf value 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc-run!"
@@ -54,7 +54,7 @@ leaf fn 30 "mmap/load-i32"
 leaf fn 31 "mmap/cas-i32!"
 leaf fn 32 "vs.core/num-inc"
 leaf fn 33 "vs.core/num-dec"
-leaf fn 34 "vs.core/num-band"
+leaf fn 34 "vs.core/num-bnot"
 leaf fn 35 "vs.thread/worker-id*"
 leaf fn 36 "mmap/i32"
 leaf fn 37 "mmap/i32!"
@@ -80,10 +80,8 @@ leaf fn 56 "vs.core/num-uint"
 leaf fn 57 "mmap/store-i32!"
 leaf fn 58 "eve.mem/-store-i32!"
 leaf fn 59 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 60 "vs.core/num-shl"
-leaf fn 61 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 62 "vs.core/num-bor"
-leaf fn 63 "clo-4de55c62ef30b7ad"
-leaf fn 64 "clo-1feb87435354dee3"
+leaf fn 60 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 61 "clo-4de55c62ef30b7ad"
+leaf fn 62 "clo-1feb87435354dee3"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

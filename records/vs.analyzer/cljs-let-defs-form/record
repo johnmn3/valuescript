@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-let-defs-form
 source src/vs/analyzer.vs
 span sha256:bd69c80406a8d6d018c98fdc78d181bd7fefb3f78de9db40f52f7e7ea210c5ed 1308
-order 1038
-module fn fn.wasm sha256:facfc07e350bc5fc57ee0241e3a86e9e1d9090defd55fe94f896fc2e51e921cb 1746 kind=1
+module fn fn.wasm sha256:4932f1bd5f8f86c7c4e5da8299d819a53b24b16e077faa299f96b15ef8033aea 1946 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "do"
@@ -18,11 +17,15 @@ leaf fn 10 "cljs.core"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "set-var!"
 leaf fn 13 "vs.cljs"
-leaf fn 14 "vs.analyzer-scope/nsc-name"
-leaf fn 15 "/"
-leaf fn 16 "str"
-leaf fn 17 "vs.analyzer/cljs-def-value"
+leaf fn 14 "vs.analyzer-scope/ns-context-abs"
+leaf fn 15 "nsc: not an NsContext (no NSCTX)"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "/"
+leaf fn 19 "str"
+leaf fn 20 "vs.analyzer/cljs-def-value"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/cljs-sym
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

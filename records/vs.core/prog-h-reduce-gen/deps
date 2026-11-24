@@ -2,7 +2,10 @@
 vs.core/frame-slot-int
 vs.core/prog-h-reduce-count
 vs.core/prog-h-reduce-cycle
+vs.core/prog-h-reduce-educ
 vs.core/prog-h-reduce-iterate
+vs.core/prog-h-reduce-lines
 vs.core/prog-h-reduce-range
 vs.core/prog-h-reduce-window
+vs.core/prog-h-reduce-xview
 vs.macros/defn-core

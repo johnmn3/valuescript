@@ -3,7 +3,7 @@ name eve.deftype.slab-runtime/slab-stored!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:876c86fc9c686b4d09b406d1552ce74e278005bb354cd230555067f540037ba3 250
 module meta meta.wasm sha256:31f8898981fd264e7c511709d2e727b9f697bb8db138a926a8ed35592cb54d8a 929 kind=0
-module fn fn.wasm sha256:eaa75ab954ca09fcdd74e7d21265f14921a1d2f4a169fd6b14929b892c254097 2529 kind=1 arity=69
+module fn fn.wasm sha256:224f4d07ec1300bb67c221f5825104fd90d1a41c25e5c86c0f8a89ca7e6476f3 3285 kind=1 arity=69
 leaf meta 0 "eve.deftype.slab-runtime/slab-stored!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,14 +28,12 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-band"
-leaf fn 5 "vs.core/num-zero?"
-leaf fn 6 "mmap/load-i32"
-leaf fn 7 "mmap/i32"
-leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 9 "eve.tally/store!"
-leaf fn 10 "vs.core/num-ushr"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 8 "eve.tally/store!"
 inline eve.deftype.slab-runtime/ref-stored!
 inline eve.slab-io/read-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

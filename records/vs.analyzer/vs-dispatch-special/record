@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/vs-dispatch-special
 source src/vs/analyzer.vs
 span sha256:2df51658c8d5e9dcb48f1d5997a16f4299f13642185a6dc6b719a4a2ab777842 1656
-order 175
-module fn fn.wasm sha256:8568c077c443c79797088509a688e29367d08eebd3bc6751f28a5bf0e5f1b242 6386 kind=1
+module fn fn.wasm sha256:514cbf6f9ee5e5339d1d2f46cabd1d4ebbedb66ff7bc0dade50e67c137eec943 6586 kind=1
 leaf fn 0 "def"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/vs-def"
@@ -62,15 +61,18 @@ leaf fn 54 "vs.analyzer/letfn-specs-valid"
 leaf fn 55 "vs.analyzer/cljs-letfn-form"
 leaf fn 56 "vs.analyzer/vs-letfn-core"
 leaf fn 57 "defprotocol"
-leaf fn 58 "vs.analyzer-scope/nsc-name"
-leaf fn 59 "/"
-leaf fn 60 "str"
-leaf fn 61 "vs.macros/expand-defprotocol-leg"
-leaf fn 62 "deftype"
-leaf fn 63 "vs.analyzer/vs-deftype"
-leaf fn 64 "extend-type"
-leaf fn 65 "vs.analyzer/vs-extend-type"
-leaf fn 66 "vs.analyzer/vs-unported-throw"
+leaf fn 58 "vs.analyzer-scope/ns-context-abs"
+leaf fn 59 "nsc: not an NsContext (no NSCTX)"
+leaf fn 60 "ex-info"
+leaf fn 61 "throw-error"
+leaf fn 62 "/"
+leaf fn 63 "str"
+leaf fn 64 "vs.macros/expand-defprotocol-leg"
+leaf fn 65 "deftype"
+leaf fn 66 "vs.analyzer/vs-deftype"
+leaf fn 67 "extend-type"
+leaf fn 68 "vs.analyzer/vs-extend-type"
+leaf fn 69 "vs.analyzer/vs-unported-throw"
 inline vs.analyzer/vs-defprotocol
 inline vs.analyzer/vs-do
 inline vs.analyzer/vs-fn*
@@ -84,4 +86,4 @@ inline vs.analyzer/vs-set!
 inline vs.analyzer/vs-throw
 inline vs.analyzer/vs-try
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

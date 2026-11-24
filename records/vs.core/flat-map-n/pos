@@ -8,7 +8,5 @@ vs-pos 1 relative
 431 2 3 29 3 48
 569 2 3 24 3 49
 600 2 3 21 3 52
-604 2 3 5 3 53 vs.core/flat-varint-at
-788 2 -10 15 -10 37
-932 2 3 5 3 53 vs.core/flat-varint-at
+604 2 -11 17 -11 24
 1463 0 0 0 0 0

@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/->FlatSet
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
-order 1009395
+order 1009404
 module fn fn.wasm sha256:4fdff3931b57fb59269f38617b3c9d24855c650a006efcb8539e8400da14fb47 573 kind=1 arity=69
-module clo-79ee4db9c78391b5 clo-79ee4db9c78391b5.wasm sha256:851cd70a3a3e8a5ee7a398674cf8f6c6793600b58482dbfd535abc6000194fc7 966 kind=1 cid=clo-79ee4db9c78391b5 capc=0 argc=1 arity=65
+module clo-79ee4db9c78391b5 clo-79ee4db9c78391b5.wasm sha256:40a2b834216660e5f44ae154160ede95e8e9a31dfe211261b56203cd6d22b8c5 918 kind=1 cid=clo-79ee4db9c78391b5 capc=0 argc=1 arity=65
 module clo-3e8c349aa7d1ef0c clo-3e8c349aa7d1ef0c.wasm sha256:0cd9ad98d751971ba513ebd67f14bd0dcb9a1d7d1a73a7bdba5347981a066f4c 654 kind=1 cid=clo-3e8c349aa7d1ef0c capc=0 argc=1 arity=65
 module clo-35d70919eefed083 clo-35d70919eefed083.wasm sha256:47f3dc1d3e6e11d838a88042084d890ff70178cdc31164e3ba1fbe73642be66a 372 kind=1 cid=clo-35d70919eefed083 capc=0 argc=1 arity=65
 module clo-99c19605cf425c4b clo-99c19605cf425c4b.wasm sha256:e32f9de4a4fc44a41109bfcf227f88fe7bb3962cc8049268da7cf4f41f00a4a7 372 kind=1 cid=clo-99c19605cf425c4b capc=0 argc=1 arity=65
@@ -29,7 +29,7 @@ module clo-9767ea4faf40eb1f clo-9767ea4faf40eb1f.wasm sha256:9ad73ec5af8df72d41e
 module clo-ce033ee6ab6f9665 clo-ce033ee6ab6f9665.wasm sha256:0567d7726d848faf3c78ab2db785413b17a5c7b58b875559a48b1ee7832c2048 747 kind=1 cid=clo-ce033ee6ab6f9665 capc=0 argc=1 arity=65
 module clo-e8e70447f1063c05 clo-e8e70447f1063c05.wasm sha256:f1131e77f173af7984a2db565784c5e2626e1c36a694ee487718b503e1fb3852 778 kind=1 cid=clo-e8e70447f1063c05 capc=0 argc=1 arity=65
 module clo-12af0d0b89952940 clo-12af0d0b89952940.wasm sha256:3579175e233cc970eb5a459b3067449486d4bcd04c1b073d295107e251938a33 356 kind=1 cid=clo-12af0d0b89952940 capc=0 argc=1 arity=65
-module clo-d29188e2912f0989 clo-d29188e2912f0989.wasm sha256:8c019c6dd9f382c221bf5f5fd2f0b4aaee1cdac17226e0efa1bc88f405107832 1435 kind=1 cid=clo-d29188e2912f0989 capc=0 argc=2 arity=66
+module clo-d29188e2912f0989 clo-d29188e2912f0989.wasm sha256:946af173c296a3420cba0c81440aedc19b6298c41e0e6758b7524d794b6c52e9 1784 kind=1 cid=clo-d29188e2912f0989 capc=0 argc=2 arity=66
 module clo-07c2d30c7a3dfec8 clo-07c2d30c7a3dfec8.wasm sha256:f227fc269864e4a09ecd6798e568516f32a6c2a1c5a5ada5214172543c23cd2c 417 kind=1 cid=clo-07c2d30c7a3dfec8 capc=0 argc=2 arity=66
 module clo-1cbdc1daf9fad468 clo-1cbdc1daf9fad468.wasm sha256:f2898384692f710261731d07c06e79b2ab0f2c127526c0e5f49fcc207aa36b9b 404 kind=1 cid=clo-1cbdc1daf9fad468 capc=0 argc=2 arity=66
 module clo-db70b1d198f51c65 clo-db70b1d198f51c65.wasm sha256:79c78be0b8ede64c075c9352b70c868ad7797fb5dd0552be76d0e775451e038b 417 kind=1 cid=clo-db70b1d198f51c65 capc=0 argc=1 arity=65
@@ -59,8 +59,7 @@ leaf clo-79ee4db9c78391b5 12 "eve.flat.chunk/MetaVal--vs-shape"
 leaf clo-79ee4db9c78391b5 13 "lookup-value"
 leaf clo-79ee4db9c78391b5 14 "\x02:vs-lay--249236041"
 leaf clo-79ee4db9c78391b5 15 "vs.core/rt-struct-alloc-t"
-leaf clo-79ee4db9c78391b5 16 "vs.core/rt-dbl-bits"
-leaf clo-79ee4db9c78391b5 17 "vs.core/rt-struct-set-mut"
+leaf clo-79ee4db9c78391b5 16 "vs.core/rt-struct-set-mut"
 leaf clo-3e8c349aa7d1ef0c 0 "\x02:ctx"
 leaf clo-3e8c349aa7d1ef0c 1 "vs.core/prog-h-raw-get"
 leaf clo-3e8c349aa7d1ef0c 2 "\x02:vs-lay--1363630886"
@@ -235,9 +234,11 @@ leaf clo-d29188e2912f0989 9 "seq"
 leaf clo-d29188e2912f0989 10 "object-array"
 leaf clo-d29188e2912f0989 11 "vs.core/rt-lng-bits"
 leaf clo-d29188e2912f0989 12 "nth"
-leaf clo-d29188e2912f0989 13 "aset"
-leaf clo-d29188e2912f0989 14 "vs.core/num-inc"
-leaf clo-d29188e2912f0989 15 "vs.core/num-gt"
+leaf clo-d29188e2912f0989 13 "vs.core/rt-store!"
+leaf clo-d29188e2912f0989 14 "vs.core/rt-acc-set"
+leaf clo-d29188e2912f0989 15 "aset"
+leaf clo-d29188e2912f0989 16 "vs.core/num-inc"
+leaf clo-d29188e2912f0989 17 "vs.core/num-gt"
 leaf clo-07c2d30c7a3dfec8 0 "java.lang.UnsupportedOperationException"
 leaf clo-07c2d30c7a3dfec8 1 "vs.interop/construct"
 leaf clo-07c2d30c7a3dfec8 2 "throw-error"
@@ -247,4 +248,4 @@ leaf clo-db70b1d198f51c65 0 "java.lang.UnsupportedOperationException"
 leaf clo-db70b1d198f51c65 1 "vs.interop/construct"
 leaf clo-db70b1d198f51c65 2 "throw-error"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

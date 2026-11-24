@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/rd-lines-def?
 source src/vs/analyzer.vs
 span sha256:5d6ae3b6fefdf55ec4e4f5af77c9917b0d6ffedb0f433353828b9153ffef919b 540
-order 507
-module fn fn.wasm sha256:6cfcbbf80c5cb359c9c498c0fc1f30b98cba582926fe12dfc1f4fcad3093abcd 3688 kind=1
+module fn fn.wasm sha256:a71433c02556975673e5b49ddeba87d22a3b79bb11bcedba84213674776a5dbf 3888 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
@@ -15,20 +14,23 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
 leaf fn 9 "vs.analyzer/reader-accum-new"
 leaf fn 10 "vs.analyzer/make-vector"
-leaf fn 11 "vs.analyzer-scope/nsc-name"
-leaf fn 12 "/"
-leaf fn 13 "str"
-leaf fn 14 "vs.analyzer/accumulator-6"
-leaf fn 15 "vs.analyzer/f6-direct-split-lines-arg"
-leaf fn 16 "vs.analyzer/rd-count"
-leaf fn 17 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 18 "vs.analyzer/rd-forms"
-leaf fn 19 "count"
-leaf fn 20 "nth"
-leaf fn 21 "vs.analyzer/rd-reads?"
+leaf fn 11 "vs.analyzer-scope/ns-context-abs"
+leaf fn 12 "nsc: not an NsContext (no NSCTX)"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "/"
+leaf fn 16 "str"
+leaf fn 17 "vs.analyzer/accumulator-6"
+leaf fn 18 "vs.analyzer/f6-direct-split-lines-arg"
+leaf fn 19 "vs.analyzer/rd-count"
+leaf fn 20 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 21 "vs.analyzer/rd-forms"
+leaf fn 22 "count"
+leaf fn 23 "nth"
+leaf fn 24 "vs.analyzer/rd-reads?"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/rd-cx
 inline vs.analyzer/rd-def-head?
 inline vs.analyzer/rd-earlier-reads?
 layout value
-minter a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/-aset!
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
-order 1010245
+order 1010255
 module fn fn.wasm sha256:322919c7a62c09dd1552a7d6edfd3810e8bc6473eb58a467433e3493f2cb0b55 418 kind=1 arity=67
 module clo-c689740de14df4d0 clo-c689740de14df4d0.wasm sha256:cea7d3212e91fe45a3be94ae47af90f677958b2fe39a7c839f387afe05a2ded8 5431 kind=1 cid=clo-c689740de14df4d0 capc=0 argc=3 arity=67
 leaf fn 0 "eve.array/IEveArray--vs-t--aset!"
@@ -78,4 +78,4 @@ leaf clo-c689740de14df4d0 66 "vs.core/prog-h-throwable"
 leaf clo-c689740de14df4d0 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

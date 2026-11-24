@@ -35,19 +35,19 @@ boolean? A fix that boxes such a value canonically changes exactly those sites' 
    argv `vs/scripts/corpus-emit` runs — keeping every `m<k>.wasm`; `W <form> <module> <bytes>` rows map modules to
    forms. All ten `rc 0`, 0 gaps:
 
-   | file | forms | modules |
-   |---|---:|---:|
-   | reader.vs | 79 | 80 |
-   | ir.vs | 113 | 121 |
-   | analyzer_scope.vs | 111 | 111 |
-   | macros.vs | 285 | 288 |
-   | analyzer.vs | 291 | 325 |
-   | core.vs | 971 | 1,071 |
-   | jit/wasm_numtype.vs | 50 | 50 |
-   | jit/wasm_builder.vs | 135 | 135 |
-   | jit_wasm.vs | 829 | 956 |
-   | jit/runtime_abi.vs | 157 | 157 |
-   | **total** | **3,021** | **3,294** |
+   | file                |     forms |   modules |
+   | ------------------- | --------: | --------: |
+   | reader.vs           |        79 |        80 |
+   | ir.vs               |       113 |       121 |
+   | analyzer_scope.vs   |       111 |       111 |
+   | macros.vs           |       285 |       288 |
+   | analyzer.vs         |       291 |       325 |
+   | core.vs             |       971 |     1,071 |
+   | jit/wasm_numtype.vs |        50 |        50 |
+   | jit/wasm_builder.vs |       135 |       135 |
+   | jit_wasm.vs         |       829 |       956 |
+   | jit/runtime_abi.vs  |       157 |       157 |
+   | **total**           | **3,021** | **3,294** |
 
 2. **Frame.** Each module's frame read from its import section: UNI (`u.tr` imported) 3,257 — 1,702 of them with the
    bool boxes (`r.bn` / `r.bb`, the frame's `nb?`); wext (`h.E`, no collection ABI) 19 — 3 with the boxes; wxc
@@ -63,16 +63,16 @@ boolean? A fix that boxes such a value canonically changes exactly those sites' 
 
 ## Result — the corpus (13,731 `box_i32` calls)
 
-| what pushed the boxed value | sites |
-|---|---:|
+| what pushed the boxed value                                                               | sites |
+| ----------------------------------------------------------------------------------------- | ----: |
 | **a raw boolean: a compare, a raw-0/1 import, or an and/or / join / local built of them** | **0** |
-| a 0/1 constant, or a join / local of 0/1 constants, in a UNI frame | 4,512 |
-| a 0/1 constant in a wext or wxc frame (read in source below) | 9 |
-| another constant | 4,948 |
-| an f64 truncated to i32 (the runtime number box) | 1,453 |
-| arithmetic, shifts, masks, loads (numbers) | 1,368 |
-| a local with a non-boolean definition | 993 |
-| an if-join with a non-boolean arm | 448 |
+| a 0/1 constant, or a join / local of 0/1 constants, in a UNI frame                        | 4,512 |
+| a 0/1 constant in a wext or wxc frame (read in source below)                              |     9 |
+| another constant                                                                          | 4,948 |
+| an f64 truncated to i32 (the runtime number box)                                          | 1,453 |
+| arithmetic, shifts, masks, loads (numbers)                                                | 1,368 |
+| a local with a non-boolean definition                                                     |   993 |
+| an if-join with a non-boolean arm                                                         |   448 |
 
 In a UNI frame a nil / true / false literal is never raw at a crossing (`w5-emit-literal` boxes it with `r.bn` /
 `r.bb`; a body with such a literal always plans them), so a UNI 0/1 constant there is a number literal — read in source
@@ -82,11 +82,11 @@ nil or a boolean in the IR.
 
 The nine wext / wxc sites, read in source:
 
-| site | frame | today | after the fix |
-|---|---|---|---|
-| analyzer_scope.vs `nsc-add-wit-module!` (line 808): the `nil` it passes to `-nsmod-mid!` (slot 7) | wext + boxes | `box_i32(0)` | `r.bn` — nil. **No caller**: nothing in the tree calls it (only its definition and two fixture copies) |
-| core.vs `subvec-3` (line 1414): the `0` in `(< s2 0)` | wext + boxes | `box_i32(0)` | unchanged (a number) |
-| core.vs `prog--pr-str--8` `prog--prn-str--8` `prog--print-str--8` `prog--println-str--8` `prog--pr--8` `prog--prn--8` `prog--print--8` (lines 7637–7688): the `false` / `true` flag to `prog-h-pr-join` | wxc | `box_i32(0/1)` — an 8-argument `pr-str` prints its strings unquoted | `r.bb` — `false` / `true`, with the wxc frame's boxes |
+| site                                                                                                                                                                                                    | frame        | today                                                               | after the fix                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| analyzer_scope.vs `nsc-add-wit-module!` (line 808): the `nil` it passes to `-nsmod-mid!` (slot 7)                                                                                                       | wext + boxes | `box_i32(0)`                                                        | `r.bn` — nil. **No caller**: nothing in the tree calls it (only its definition and two fixture copies) |
+| core.vs `subvec-3` (line 1414): the `0` in `(< s2 0)`                                                                                                                                                   | wext + boxes | `box_i32(0)`                                                        | unchanged (a number)                                                                                   |
+| core.vs `prog--pr-str--8` `prog--prn-str--8` `prog--print-str--8` `prog--println-str--8` `prog--pr--8` `prog--prn--8` `prog--print--8` (lines 7637–7688): the `false` / `true` flag to `prog-h-pr-join` | wxc          | `box_i32(0/1)` — an 8-argument `pr-str` prints its strings unquoted | `r.bb` — `false` / `true`, with the wxc frame's boxes                                                  |
 
 **Classification: no box site in the corpus's 3,257 UNI modules boxes a raw nil or boolean**, so the fix changes no UNI
 module's bytes; it changes one site in wext (`nsc-add-wit-module!`, which nothing calls) and the seven wxc `pr`/`print`
@@ -123,9 +123,9 @@ case and no pin on a boolean printed as an integer.
 
 ## Not changed, measured
 
-* `quote-finite?` is not in `w6-bool-op-names`, so a body whose only bool op it is plans no box and its arm's box call
+- `quote-finite?` is not in `w6-bool-op-names`, so a body whose only bool op it is plans no box and its arm's box call
   names the frame's default funcidx 24. Measured: every `js-nan?` / `quote-finite?` box call in the corpus and the
   toolchain (3) targets `r.bb`. Left as it is.
-* A raw nil beside a raw false (an if whose arms are a nil and a boolean, outside the UNI frame, or a one-armed `when`
+- A raw nil beside a raw false (an if whose arms are a nil and a boolean, outside the UNI frame, or a one-armed `when`
   over a raw boolean there) cannot be boxed right at the crossing: both are the raw 0. Nor can an empty `(do)` in a
   frame that planned no box.

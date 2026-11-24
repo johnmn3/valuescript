@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/f1-tl-rf-purity
 source src/vs/analyzer.vs
 span sha256:98ab7a9f756596aec9e1cda6b46c8352ca238d63c94c595acee6f7a3213656ce 1116
-order 264
-module fn fn.wasm sha256:54df9a5f8b962d3126440a099bd0f418af9d4c6428122d5ae8303534ed9a64f0 3247 kind=1
+module fn fn.wasm sha256:ae8a4173c5347e61ccaa91efe573697f217eb1add31d3eab1e9193e5465d1803 3447 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -14,20 +13,24 @@ leaf fn 6 "unknown"
 leaf fn 7 "vs.analyzer/agg-defs"
 leaf fn 8 "lookup-value"
 leaf fn 9 "deref"
-leaf fn 10 "vs.analyzer-scope/nsc-name"
-leaf fn 11 "/"
-leaf fn 12 "vs.analyzer/f6-direct-def-ent"
-leaf fn 13 "\x02:dynamic"
-leaf fn 14 "vs.analyzer/f6-direct-flag?"
-leaf fn 15 "\x02:macro"
-leaf fn 16 "vs.analyzer/f6-row-defn-parts"
-leaf fn 17 "fn"
-leaf fn 18 "clojure.core"
-leaf fn 19 "vs.reader-host/sym"
-leaf fn 20 "vs.analyzer/f1-tl-rewrite"
-leaf fn 21 "vs.analyzer/accumulator-3"
-leaf fn 22 "vs.analyzer/make-list"
-leaf fn 23 "vs.analyzer/f1-fn-purity"
+leaf fn 10 "vs.analyzer-scope/ns-context-abs"
+leaf fn 11 "nsc: not an NsContext (no NSCTX)"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "/"
+leaf fn 15 "vs.analyzer/f6-direct-def-ent"
+leaf fn 16 "\x02:dynamic"
+leaf fn 17 "vs.analyzer/f6-direct-flag?"
+leaf fn 18 "\x02:macro"
+leaf fn 19 "vs.analyzer/f6-row-defn-parts"
+leaf fn 20 "fn"
+leaf fn 21 "clojure.core"
+leaf fn 22 "vs.reader-host/sym"
+leaf fn 23 "vs.analyzer/f1-tl-rewrite"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/f1-fn-purity"
+inline vs.analyzer-scope/nsc-name
 inline vs.analyzer/f1-local?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

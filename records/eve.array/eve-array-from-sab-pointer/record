@@ -3,7 +3,7 @@ name eve.array/eve-array-from-sab-pointer
 source vendor/eve/src/eve/array.cljc
 span sha256:0a0373664be8f2271aeddc2c7629e4266430ee9beb3bd222fc669ff7728f35fc 275
 module meta meta.wasm sha256:d2a84c61f3d4cc8dd50620d90012cca768d3da984efdaab1039c919fc6902210 754 kind=0
-module fn fn.wasm sha256:c3a8929ed0ff92dbd6e276b8fb462f842a88abf666a0cfee61aaa301fa101b5f 8397 kind=1 arity=66
+module fn fn.wasm sha256:ec2a1aa31c8de7344c66d86897abee8970c3ca997a240b9e7b9b4700f5872424 10185 kind=1 arity=66
 leaf meta 0 "eve.array/eve-array-from-sab-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,13 +46,12 @@ leaf fn 22 "\x02:hash-cache__"
 leaf fn 23 "vs.core/prog-h-field-cell"
 leaf fn 24 "vs.core/rt-kvmap-own"
 leaf fn 25 "vs.core/rt-typed-t"
-leaf fn 26 "vs.core/num-band"
-leaf fn 27 "vs.core/num-ushr"
-leaf fn 28 "mmap/i32"
+leaf fn 26 "vs.core/num-bnot"
+leaf fn 27 "mmap/i32"
 inline eve.array/->EveArray
 inline eve.array/make-eve-array-instance
 inline eve.array/subtype->atomic?
 inline eve.array/subtype->elem-shift
 inline eve.slab-io/read-u8
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,0 +1,9 @@
+-
+<
+bit-and
+bit-shift-right
+vs.core/lazy-realize
+vs.core/prog-h-lzc
+vs.core/rt-hof-at
+vs.core/rt-hof-len
+vs.macros/defn-core

@@ -1,7 +1,4 @@
 == value
 vs-pos 1 relative
-321 2 -180 54 -180 61 vs.jit.runtime-abi/wu-d1
-325 2 -183 54 -183 61 vs.jit.runtime-abi/wh-n1
-329 2 -180 47 -180 53 vs.jit.runtime-abi/ra-u
-336 2 -184 47 -184 53 vs.jit.runtime-abi/ra-h
-340 0 0 0 0 0
+b0+9 2 -191 11 -191 76
+b0+17 0 0 0 0 0

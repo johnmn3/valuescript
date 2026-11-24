@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/-chunked-first
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:943d31e525b42509b305b880b1ccc71e0a93dc2acbc4512ca4fcc75994eae59b 72
-order 1008156
+order 1008165
 module fn fn.wasm sha256:6b23ffd40102d08b8793b5269be65c2e5230f282a36ae1e691273fc4fe047ac8 423 kind=1 arity=65
 module clo-2a4b797998c0dee4 clo-2a4b797998c0dee4.wasm sha256:c2ff99ecd67e45f49fecaf5d3f09d4ecae452b0f4f8d173d3944055a1c2b532b 5430 kind=1 cid=clo-2a4b797998c0dee4 capc=0 argc=1 arity=65
 leaf fn 0 "eve.core/IChunkedSeq--vs-t--chunked-first"
@@ -78,4 +78,4 @@ leaf clo-2a4b797998c0dee4 66 "vs.core/prog-h-throwable"
 leaf clo-2a4b797998c0dee4 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

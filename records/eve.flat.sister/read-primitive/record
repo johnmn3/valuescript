@@ -3,7 +3,7 @@ name eve.flat.sister/read-primitive
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:be6181f6685d368176d43431f6187be74d467a41b9250fcd94b2b6e6e0e86480 854
 module meta meta.wasm sha256:64853e8f3ac4c4023b509595bff34c1ae020a95b8fd489fbde41af19af5c4bc6 937 kind=0
-module fn fn.wasm sha256:c378485cdf165bc3b2c3d03aec0a0329c6b86c8d1a7940280f0b6089de7d9411 17542 kind=1 arity=67
+module fn fn.wasm sha256:4cb4893770c7fe162d368625c8dec4801c42a6aebda3fa66fa9b543bfe6960a5 25457 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-primitive"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,27 +43,27 @@ leaf fn 16 "mmap/u16"
 leaf fn 17 "eve.deftype-proto.alloc/-sio-read-u16"
 leaf fn 18 "uint16"
 leaf fn 19 "int32"
-leaf fn 20 "vs.core/num-band"
-leaf fn 21 "vs.core/num-zero?"
-leaf fn 22 "mmap/load-i32"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 24 "uint32"
-leaf fn 25 "float32"
-leaf fn 26 "byte-array"
-leaf fn 27 "vs.core/num-ubyte"
-leaf fn 28 "aset"
-leaf fn 29 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 30 "eve.flat-io/chunk"
-leaf fn 31 "eve.flat-io/f32"
-leaf fn 32 "float"
-leaf fn 33 "float64"
-leaf fn 34 "vs.core/num-inc"
-leaf fn 35 "eve.flat-io/f64"
-leaf fn 36 "vs.core/num-ushr"
+leaf fn 20 "vs.core/num-bnot"
+leaf fn 21 "mmap/load-i32"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 23 "uint32"
+leaf fn 24 "float32"
+leaf fn 25 "byte-array"
+leaf fn 26 "vs.core/num-ubyte"
+leaf fn 27 "vs.core/rt-store!"
+leaf fn 28 "vs.core/rt-acc-set"
+leaf fn 29 "aset"
+leaf fn 30 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 31 "eve.flat-io/chunk"
+leaf fn 32 "eve.flat-io/f32"
+leaf fn 33 "float"
+leaf fn 34 "float64"
+leaf fn 35 "vs.core/num-inc"
+leaf fn 36 "eve.flat-io/f64"
 inline eve.flat.sister/read-f32
 inline eve.flat.sister/read-f64
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u16
 inline eve.slab-io/read-u8
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

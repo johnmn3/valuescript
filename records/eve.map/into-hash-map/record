@@ -2,9 +2,9 @@ vs-record 1
 name eve.map/into-hash-map
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-order 1009885
+order 1009894
 module fn fn.wasm sha256:03db29815ade47ecb61810c6817d9ec741456afc038649e52a274a21036992d0 712 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:f6a2cb5e9fda6d29c0f1366fe858490611adf68e508df994a38010707cc9cda7 1583 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:68029bad49c3c5c47abd93f5f31c46e84e4c1107a0aa8b17c87e91b9ef2036a7 1512 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -23,8 +23,7 @@ leaf fn.1 5 "eve.map/write-map-header!"
 leaf fn.1 6 "eve.map/EveHashMap--vs-shape"
 leaf fn.1 7 "\x02:vs-lay-184380227"
 leaf fn.1 8 "vs.core/rt-struct-alloc-t"
-leaf fn.1 9 "vs.core/rt-dbl-bits"
-leaf fn.1 10 "vs.core/rt-struct-set-mut"
-leaf fn.1 11 "reduce"
+leaf fn.1 9 "vs.core/rt-struct-set-mut"
+leaf fn.1 10 "reduce"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

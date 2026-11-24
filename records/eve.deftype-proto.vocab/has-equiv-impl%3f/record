@@ -5,7 +5,7 @@ span sha256:d2b75911956f2e90a9e6f529079f6812bcafd644fce628ad502e4bf0a37fdd27 220
 module meta meta.wasm sha256:25fa793ee294655c317f51dc4dcb4e8b754c3e119a4b4822105daba6af6f45c5 686 kind=0
 module fn fn.wasm sha256:13a60240c16684c761f528ce68a622185940ff56aa7fd05c0c7e0e9ababc5d20 536 kind=1 arity=65
 module clo-e9d238fcc87e8e7b clo-e9d238fcc87e8e7b.wasm sha256:6b26e586e599a4747a9333c01592b6171a795bfee8ff4cd76313362682d6c78f 1491 kind=1 cid=clo-e9d238fcc87e8e7b capc=0 argc=1 arity=65
-module clo-8132d254e78d164b clo-8132d254e78d164b.wasm sha256:fa2728a091d9ceb11e5d08fec5edc3ee1d379011c7989f5484fd46374c5d1fbe 558 kind=1 cid=clo-8132d254e78d164b capc=1 argc=2 arity=67
+module clo-8132d254e78d164b clo-8132d254e78d164b.wasm sha256:3de0af67a424ab77f6b3e2e933a26aac83c20b4308d974dfea4b1ffe9ad4e77f 788 kind=1 cid=clo-8132d254e78d164b capc=1 argc=2 arity=67
 module clo-522e71791b39834a clo-522e71791b39834a.wasm sha256:2e281aba350657826a385e5f5efe356c37ef0433d0813d413b4798e38a3f22b5 965 kind=1 cid=clo-522e71791b39834a capc=3 argc=1 arity=68
 module clo-5de9bc103570b57f clo-5de9bc103570b57f.wasm sha256:18308dde01ac9d5f5608b227406b8d276800e1985574b416dd8c12b1d604c63f 562 kind=1 cid=clo-5de9bc103570b57f capc=0 argc=2 arity=66
 leaf meta 0 "eve.deftype-proto.vocab/has-equiv-impl?"
@@ -44,8 +44,10 @@ leaf clo-e9d238fcc87e8e7b 17 "meta"
 leaf clo-e9d238fcc87e8e7b 18 "\x02:unsynchronized-mutable"
 leaf clo-e9d238fcc87e8e7b 19 "assoc"
 leaf clo-8132d254e78d164b 0 "vs.core/num-ubyte"
-leaf clo-8132d254e78d164b 1 "aset"
-leaf clo-8132d254e78d164b 2 "vs.core/num-inc"
+leaf clo-8132d254e78d164b 1 "vs.core/rt-store!"
+leaf clo-8132d254e78d164b 2 "vs.core/rt-acc-set"
+leaf clo-8132d254e78d164b 3 "aset"
+leaf clo-8132d254e78d164b 4 "vs.core/num-inc"
 leaf clo-522e71791b39834a 0 "vs.core/char-count"
 leaf clo-522e71791b39834a 1 "vs.core/rt-kvmap-own"
 leaf clo-522e71791b39834a 2 "assoc"
@@ -55,4 +57,4 @@ leaf clo-5de9bc103570b57f 1 "vs.core/num-int"
 leaf clo-5de9bc103570b57f 2 "vs.core/num-sub"
 leaf clo-5de9bc103570b57f 3 "vs.core/num-addp"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

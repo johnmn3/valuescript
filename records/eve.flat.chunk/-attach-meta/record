@@ -2,7 +2,7 @@ vs-record 1
 name eve.flat.chunk/-attach-meta
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
-order 1009158
+order 1009167
 module fn fn.wasm sha256:c40471d15abe5177affc420dcb972e533fc5f746480f2d40bf418275eb259abf 429 kind=1 arity=66
 module clo-da0925d1ece15aad clo-da0925d1ece15aad.wasm sha256:680c0086cd5dc1f89e72a7d007b5a03550a88d0fe2f1f251bb6f705ef03f9bb5 5441 kind=1 cid=clo-da0925d1ece15aad capc=0 argc=1 arity=65
 leaf fn 0 "eve.flat.chunk/IAttachMeta--vs-t--attach-meta"
@@ -78,4 +78,4 @@ leaf clo-da0925d1ece15aad 66 "vs.core/prog-h-throwable"
 leaf clo-da0925d1ece15aad 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

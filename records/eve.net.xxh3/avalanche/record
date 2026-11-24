@@ -3,7 +3,7 @@ name eve.net.xxh3/avalanche
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:fd4133528ff00fce606fc18a562901cff4cc74c78dac470732f2a7121f424fa9 117
 module meta meta.wasm sha256:2ff3f0ac9f5b08b7c62561c2c73eaadfcb2b91aacf838251f6e76dddff62f814 748 kind=0
-module fn fn.wasm sha256:2107ed7edfe1152afac5947555bc76894cdd17f08c01b46f653d3b6d5037afe4 1784 kind=1 arity=65
+module fn fn.wasm sha256:d4e158dc1f5434473b02316db605c745c79e9cf6492579e6f525e4231b292b3b 3312 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/avalanche"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,10 +32,10 @@ leaf fn 7 "vs.core/num-mod"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "eve.net.u64/TWO32"
-leaf fn 11 "vs.core/num-bxor"
+leaf fn 11 "vs.core/num-bnot"
 leaf fn 12 "eve.net.xxh3/PMX1"
 leaf fn 13 "eve.net.u64/mul"
 inline eve.net.u64/shr
 inline eve.net.u64/xor
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

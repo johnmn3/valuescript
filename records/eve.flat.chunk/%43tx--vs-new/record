@@ -2,15 +2,14 @@ vs-record 1
 name eve.flat.chunk/Ctx--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e5851c5787e4c11093e702e342a6299aa9dae553892bccff815dc5abd5958b9a 264
-order 1009148
-module fn fn.wasm sha256:1ea125388548157803d7c8bd37393a36d3623cc01ccb10a8aa125abf00ae59e9 918 kind=1 arity=71 rest=1
+order 1009157
+module fn fn.wasm sha256:871e89ec9dd1a2499bb8be35b58c2b42da2f6dfd83713eeccbaf20525f2afbff 735 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 "eve.flat.chunk/Ctx--vs-shape"
 leaf fn 2 "lookup-value"
 leaf fn 3 "\x02:vs-lay--1363630886"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
-leaf fn 5 "vs.core/rt-dbl-bits"
-leaf fn 6 "vs.core/rt-struct-set-mut"
-leaf fn 7 "vs.core/num-long"
+leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf fn 6 "vs.core/num-long"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

@@ -1,0 +1,126 @@
+; Fleet Splint config — copied byte-identical to .splint.edn in each
+; adopted repo (see cljfmt.edn header for the sync law). v1 runs ALL
+; default Splint rules: the Phase 1 census measures the default gate.
+; A rule is disabled only fleet-wide, here, with the reason recorded —
+; never per repo to make a repo pass. Where a Splint rule duplicates a
+; clj-kondo idiom linter, the dedup choice is recorded here too.
+;
+; ── Repo-local exceptions (valuescript, Phase 2; proposed to the fleet
+; in RETRO.md). Splint 1.25 has no per-path config: a rule is excepted
+; per file through the rule's :excludes matchers, so every excepted
+; file is named below and every other file keeps every rule.
+;
+; lint/prefer-method-values (18 files): Splint's suggestion is not
+; actionable as printed in this repo — in 155 of 160 findings it emits
+; a literal CLASS placeholder ((CLASS/.append ...) etc.), because the
+; receiver's class is not known to it. The receivers are Panama FFM
+; MemorySegments (hosts/jvm: .get/.set/.reinterpret are heavily
+; overloaded, and method-value resolution is by static type, which
+; the Object-typed FFI callback arguments do not have), JS-host
+; values (.toFixed on JS numbers in the bench harness output — no
+; JVM class exists), and Benchmarks Game ports whose interop mirrors
+; the reference text. Converting per site means proving each
+; receiver's class by hand for a style-only change across the FFI
+; surface.
+;
+; naming/single-segment-namespace (44 files): every flagged
+; namespace is a leaf test, fixture, probe, page, script, or
+; Benchmarks Game port whose single-segment name is its identity in
+; a harness, a test report, or a results table (dom-test, n-body,
+; flatx, bridge-page, the class-load libs the .vs tests load by
+; name). The rule's purpose — preventing collisions among shared
+; library namespaces — does not apply to leaf namespaces nothing
+; requires as a library; the repo's source namespaces (vs.host.*,
+; eve-kernel-test.*, em4.*) are all segmented and keep the rule.
+;
+; bench/jolt/ (whole tree, every rule that fires there — 343 findings
+; across 18 rules, measured 2026-11-23): an upstream copy of jolt's
+; benchmark suite (bench/jolt/UPSTREAM-README.md). Each file is a
+; measurement; the Java interop forms the rules would rewrite
+; (Math/sqrt, .toString, method calls, single-segment bench ns) are
+; what the bench times against JVM Clojure, so rewriting them changes
+; the measurement. Excepted by directory, not per file, because the
+; tree is synced from upstream as a whole.
+{
+ lint/prefer-method-values {:excludes [
+   "bench/jolt/"
+   "bench/languages/benchmark\\.clj$"
+   "bench/languages/fibonacci\\.clj$"
+   "bench/languages/levenshtein\\.clj$"
+   "bench/languages/loops\\.clj$"
+   "bench/membench/workloads/binary-trees/clojure/binary_trees\\.clj$"
+   "bench/membench/workloads/fasta/clojure/fasta\\.clj$"
+   "bench/membench/workloads/json/clojure/json_roundtrip\\.clj$"
+   "bench/membench/workloads/k-nucleotide/clojure/k_nucleotide\\.clj$"
+   "bench/membench/workloads/kostya-base64/clojure/kostya_base64\\.clj$"
+   "bench/membench/workloads/kostya-brainfuck/clojure/kostya_brainfuck\\.clj$"
+   "bench/membench/workloads/regex-redux/clojure/regex_redux\\.clj$"
+   "bench/membench/workloads/reverse-complement/clojure/reverse_complement\\.clj$"
+   "hosts/jvm/src/vs/host/jvm\\.clj$"
+   "hosts/jvm/src/vs/host/wasmtime\\.clj$"
+   "test-xfail/eve-migration/tools/expand_types\\.clj$"
+   "test-xfail/eve-migration/tools/macro_time_census\\.clj$"
+   "test/eve-kernel/jvm_codec\\.clj$"
+   "test/eve-kernel/jvm_values\\.clj$"]}
+ naming/single-segment-namespace {:excludes [
+   "bench/jolt/"
+   "bench/membench/workloads/binary-trees/clojure/binary_trees\\.clj$"
+   "bench/membench/workloads/fannkuch-redux/clojure/fannkuch\\.clj$"
+   "bench/membench/workloads/fasta/clojure/fasta\\.clj$"
+   "bench/membench/workloads/json/clojure/json_roundtrip\\.clj$"
+   "bench/membench/workloads/k-nucleotide/clojure/k_nucleotide\\.clj$"
+   "bench/membench/workloads/kostya-base64/clojure/kostya_base64\\.clj$"
+   "bench/membench/workloads/kostya-brainfuck/clojure/kostya_brainfuck\\.clj$"
+   "bench/membench/workloads/kostya-matmul/clojure/kostya_matmul\\.clj$"
+   "bench/membench/workloads/micro-ops/clojure/micro_ops\\.clj$"
+   "bench/membench/workloads/n-body/clojure/n_body\\.clj$"
+   "bench/membench/workloads/pidigits/clojure/pidigits\\.clj$"
+   "bench/membench/workloads/regex-redux/clojure/regex_redux\\.clj$"
+   "bench/membench/workloads/reverse-complement/clojure/reverse_complement\\.clj$"
+   "bench/membench/workloads/sawtooth-churn/clojure/sawtooth_churn\\.clj$"
+   "bench/membench/workloads/spectral-norm/clojure/spectral_norm\\.clj$"
+   "specs/fold-fix/cohost-parfuse/probes/quoted_require\\.clj$"
+   "specs/fold-fix/race-nk/eve/flatx\\.clj$"
+   "specs/fold-fix/race-nk/eve/packloop\\.clj$"
+   "specs/fold-fix/race-nk/eve/packonly\\.clj$"
+   "specs/fold-fix/race-nk/flat/probe/vsfread\\.clj$"
+   "test-browser/cljs/bridge_page\\.cljs$"
+   "test-browser/cljs/prevent_page\\.cljs$"
+   "test-cljs-thread/p3_cljs_shapes\\.cljs$"
+   "test-xfail/eve-migration/tools/expand_types\\.clj$"
+   "test-xfail/eve-migration/tools/macro_time_census\\.clj$"
+   "test-xfail/reader-analyzer/a\\.clj$"
+   "test-xfail/reader-analyzer/deftype_type_object_cljs_test\\.cljs$"
+   "test-xfail/reader-analyzer/mutable_fields_cljs_test\\.cljs$"
+   "test/cljs/bidi_test\\.cljs$"
+   "test/cljs/cljs_struct_fields_test\\.cljs$"
+   "test/cljs/core_async_test\\.cljs$"
+   "test/cljs/dom_test\\.cljs$"
+   "test/cljs/fin_u7_cljs_arrays_test\\.cljs$"
+   "test/cljs/hiccups_test\\.cljs$"
+   "test/cljs/js_string_test\\.cljs$"
+   "test/cljs/js_weakmap_test\\.cljs$"
+   "test/cljs/nexus_test\\.cljs$"
+   "test/cljs/reitit_frontend_test\\.cljs$"
+   "test/cljs/reitit_test\\.cljs$"
+   "test/cljs/replicant_test\\.cljs$"
+   "test/cljs/secretary_test\\.cljs$"
+   "test/cljs/test_check_test\\.cljs$"
+   "test/vs/java_static_load_lib\\.clj$"
+   "test/vs/register_class_load_lib\\.clj$"]}
+ style/prefer-clj-math {:excludes ["bench/jolt/"]}
+ style/prefer-clj-string {:excludes ["bench/jolt/"]}
+ style/plus-one {:excludes ["bench/jolt/"]}
+ style/apply-str {:excludes ["bench/jolt/"]}
+ naming/lisp-case {:excludes ["bench/jolt/"]}
+ style/minus-one {:excludes ["bench/jolt/"]}
+ style/tostring {:excludes ["bench/jolt/"]}
+ lint/identical-branches {:excludes ["bench/jolt/"]}
+ style/apply-str-interpose {:excludes ["bench/jolt/"]}
+ style/redundant-nested-call {:excludes ["bench/jolt/"]}
+ lint/let-when {:excludes ["bench/jolt/"]}
+ style/neg-checks {:excludes ["bench/jolt/"]}
+ style/eq-zero {:excludes ["bench/jolt/"]}
+ lint/catch-throwable {:excludes ["bench/jolt/"]}
+ style/nested-multiply {:excludes ["bench/jolt/"]}
+ lint/into-literal {:excludes ["bench/jolt/"]}}

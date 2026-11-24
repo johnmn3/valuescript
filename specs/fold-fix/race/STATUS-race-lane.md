@@ -1,4 +1,3 @@
-
 ## 2026-11-15 — the race lane (branch `claude/fermi-race-4xc6x4`, base `1669cc96c8`), times ET read from this box's clock
 
 **5:50 PM — PAIR 7 LANDED HERE** (the staged batch of `pair7/`, every applier rc 0, the four source hashes equal to
@@ -8,16 +7,17 @@ the Mac's; job C3: link 538 s, land 341 s). Builder `5e80a2b4da5ee9d9`, core `d1
 **5:52–5:55 PM — first look at pair 7** (`race/pair7-first-look.log`; main's vanilla, 500,000 rows, answers cfast's
 `b8bc86228a959bc4` on every row):
 
-| | pair 6 (the entry above) | pair 7 |
-|---|---|---|
-| wall, 1 worker | 5.2–5.7 s | 17.6 s (fold-ms 16,594; slurp-ms 3, split-ms 0) |
-| wall, 4 workers | 3.3–4.8 s | 13.9 s (fold-ms 13,509) |
-| the fold walk off (`VS_F6=0`) | — | 17.6 s · 14.6 s |
-| edge probe | 64 / 64 | RUN-TRIP form 11: `Don't know how to create ISeq from: object` |
-| fold_site_test | 30 / 30 | 30 / 30 |
-| fold_par_test | — | 67 passed, 1 failed: `FAIL: (pos? 0)` |
+|                               | pair 6 (the entry above) | pair 7                                                         |
+| ----------------------------- | ------------------------ | -------------------------------------------------------------- |
+| wall, 1 worker                | 5.2–5.7 s                | 17.6 s (fold-ms 16,594; slurp-ms 3, split-ms 0)                |
+| wall, 4 workers               | 3.3–4.8 s                | 13.9 s (fold-ms 13,509)                                        |
+| the fold walk off (`VS_F6=0`) | —                        | 17.6 s · 14.6 s                                                |
+| edge probe                    | 64 / 64                  | RUN-TRIP form 11: `Don't know how to create ISeq from: object` |
+| fold_site_test                | 30 / 30                  | 30 / 30                                                        |
+| fold_par_test                 | —                        | 67 passed, 1 failed: `FAIL: (pos? 0)`                          |
 
 Three reds, each root-caused (two independent readers a red, workflow `pair7-red-triage`):
+
 1. **vanilla 4× slower.** SLURP makes `(slurp f)` a deferred text and its split-lines a file-range; ROW v1 does not fire
    on vanilla (`f6-row-single-use?` refuses a unit whose chunk fn names its parameter `lines`: `f6-apar-uses` answers
    -1 for a binder of the name), so the written fold walks the file-range, whose every `first` / seq step re-reads and
@@ -38,12 +38,12 @@ the word after the `;` before it is used — any other byte answers nil and the 
 merged in unit order with new stations appended in first-seen order, one map is built. Three rounds, every answer
 cfast's (`b8bc86228a959bc4`, `e1037b4a65aad44a`):
 
-| rows · workers | hand program: wall (fold-ms) | bench_stream: wall (workers-ms) | cfast wall |
-|---|---|---|---|
-| 500k · 1 | 0.27–0.31 s (44–49) | 0.24–0.27 s (34–44) | 0.014–0.025 s |
-| 500k · 4 | 0.26–0.28 s (33–38) | 0.23–0.28 s (19–24) | 0.014–0.016 s |
-| 5M · 1 | 0.57–0.61 s (333–372) | 0.49–0.53 s (293–323) | 0.10–0.11 s |
-| 5M · 4 | 0.38–0.41 s (121–161) | 0.32–0.37 s (106–138) | 0.04–0.05 s |
+| rows · workers | hand program: wall (fold-ms) | bench_stream: wall (workers-ms) | cfast wall    |
+| -------------- | ---------------------------- | ------------------------------- | ------------- |
+| 500k · 1       | 0.27–0.31 s (44–49)          | 0.24–0.27 s (34–44)             | 0.014–0.025 s |
+| 500k · 4       | 0.26–0.28 s (33–38)          | 0.23–0.28 s (19–24)             | 0.014–0.016 s |
+| 5M · 1         | 0.57–0.61 s (333–372)        | 0.49–0.53 s (293–323)           | 0.10–0.11 s   |
+| 5M · 4         | 0.38–0.41 s (121–161)        | 0.32–0.37 s (106–138)           | 0.04–0.05 s   |
 
 Measured pieces of the fixed cost (407 stations): the final map 7–9 ms (a 4-vector 4.5–5.5 µs, `mmap/bytes` 1.4 µs,
 `assoc!` 12 µs each); the program's own format phase 55–65 ms; process start to first form about 0.17 s. A window's

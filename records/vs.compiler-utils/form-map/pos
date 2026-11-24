@@ -10,6 +10,8 @@ vs-pos 1 relative
 452 2 2 67 2 74
 464 2 2 83 2 102
 466 2 2 86 2 101 vs.compiler-utils/form-nth
+472 2 -56 3 -56 26
+504 2 2 86 2 101 vs.compiler-utils/form-nth
 524 2 2 83 2 102
 526 2 2 75 2 103 vs.compiler-utils/acc+
 539 2 2 48 2 118

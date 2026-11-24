@@ -2,7 +2,7 @@
 vs-pos 1 relative
 325 2 2 9 2 22
 419 2 2 3 11 17 cond
-421 2 -2 98 -2 115 vs.wasm.encode/by-type
+421 2 2 23 2 54 vs.wasm.encode/by-type
 827 2 2 3 11 17 cond
 828 2 2 55 2 68
 922 2 2 3 11 17 cond
@@ -24,7 +24,7 @@ vs-pos 1 relative
 2932 2 2 3 11 17 cond
 2934 2 4 69 4 94 vs.wasm.encode/by-type
 3338 2 2 3 11 17 cond
-3339 2 5 9 5 26
+3339 2 -3 7 -3 20
 3433 2 2 3 11 17 cond
 3435 2 5 27 5 52 vs.wasm.encode/by-type
 3839 2 2 3 11 17 cond
@@ -57,11 +57,12 @@ vs-pos 1 relative
 6942 2 9 25 9 50 vs.wasm.encode/by-type
 7346 2 2 3 11 17 cond
 7347 2 9 51 9 65
-7441 2 2 3 11 17 cond
+7441 2 -2 98 -2 115
 7443 2 9 66 9 91 vs.wasm.encode/by-type
-7847 2 2 3 11 17 cond
+7847 2 -2 98 -2 115
 7848 2 10 9 10 25
-7942 2 2 3 11 17 cond
+7942 2 -2 98 -2 115
 7944 2 10 26 10 51 vs.wasm.encode/by-type
-8348 2 2 3 11 17 cond
+8348 2 -2 98 -2 115
+8353 2 2 3 11 17 cond
 8367 0 0 0 0 0

@@ -1,157 +1,156 @@
 == fn
 vs-pos 1 relative
-466 2 2 15 2 27
-479 2 2 3 45 30
-481 2 2 32 2 44
-494 2 2 3 45 30
-496 2 2 49 2 61
-509 2 2 3 45 30
-511 2 2 64 2 76
-524 2 2 3 45 30
-526 2 3 12 3 24
-539 2 2 3 45 30
-541 2 3 27 3 39
-554 2 2 3 45 30
-556 2 4 11 4 26 vs.macros/-agg-t
-590 2 2 3 45 30
-592 2 4 30 4 46 vs.macros/-agg-t
-626 2 2 3 45 30
-628 2 4 50 4 66 vs.macros/-agg-t
-662 2 2 3 45 30
-664 2 4 70 4 86 vs.macros/-agg-t
-698 2 2 3 45 30
-700 2 4 90 4 106 vs.macros/-agg-t
-734 2 2 3 45 30
-736 2 5 11 5 26 vs.macros/-agg-t
-770 2 2 3 45 30
-772 2 5 29 5 44 vs.macros/-agg-t
-806 2 2 3 45 30
-808 2 5 48 5 64 vs.macros/-agg-t
-842 2 2 3 45 30
-844 2 5 67 5 82 vs.macros/-agg-t
-878 2 2 3 45 30
-880 2 6 16 6 93
-970 2 6 28 6 51 vs.macros/-agg-promote-form
-1434 2 6 16 6 93
-1435 2 6 60 6 87 vs.macros/-agg-pscr
-1452 2 6 52 6 92 vs.macros/-list2
-1899 2 6 16 6 93
-1900 2 2 3 45 30
-1902 2 7 13 14 27
-1904 2 8 30 11 59
-1914 2 9 55 9 104
-1931 2 9 47 11 58 vs.macros/-list4
-1933 2 10 63 10 78 vs.macros/-core-sym
-1950 2 10 55 10 113 vs.macros/-list3
-1952 2 10 87 10 102 vs.macros/-core-sym
-1969 2 10 79 10 110 vs.macros/-list3
-2428 2 10 55 10 113 vs.macros/-list3
-2430 2 -45 35 -45 42
-2464 2 10 55 10 113 vs.macros/-list3
-2884 2 9 47 11 58 vs.macros/-list4
-3375 2 8 30 11 59
-3382 2 8 23 13 37 vs.macros/-vec3
-3385 2 12 38 12 52 vs.macros/-sym
-3401 2 12 30 12 82 vs.macros/-list2
-3404 2 12 61 12 78 vs.macros/-core-sym
-3421 2 12 53 12 81 vs.macros/-list2
-3896 2 12 30 12 82 vs.macros/-list2
-4372 2 8 23 13 37 vs.macros/-vec3
-4857 2 7 13 14 27
-4870 2 2 3 45 30
-4872 2 15 23 15 36 vs.macros/-sym
-4888 2 15 15 21 36 vs.macros/-list3
-4891 2 15 54 15 65 vs.macros/-sym
-4907 2 15 46 16 94 vs.macros/-list4
-4910 2 15 74 15 89 vs.macros/-core-sym
-4927 2 15 66 15 95 vs.macros/-list3
-5411 2 15 46 16 94 vs.macros/-list4
-5414 2 16 61 16 82 vs.macros/-core-sym
-5431 2 16 53 16 91 vs.macros/-list3
-5918 2 15 46 16 94 vs.macros/-list4
-6415 2 15 37 16 95 vs.macros/-vec2
-6890 2 15 15 21 36 vs.macros/-list3
-6893 2 17 31 17 42 vs.macros/-sym
-6909 2 17 23 21 35 vs.macros/-list4
-6912 2 17 51 17 66 vs.macros/-core-sym
-6929 2 17 43 17 72 vs.macros/-list3
-7413 2 17 23 21 35 vs.macros/-list4
-7416 2 18 39 18 51 vs.macros/-sym
-7432 2 18 31 20 43 vs.macros/-list3
-7435 2 19 56 19 98
-7452 2 19 48 19 105 vs.macros/-list4
-7945 2 19 39 19 106 vs.macros/-vec2
-8420 2 18 31 20 43 vs.macros/-list3
-8905 2 17 23 21 35 vs.macros/-list4
-9402 2 15 15 21 36 vs.macros/-list3
-9888 2 2 3 45 30
-9890 2 22 23 22 35 vs.macros/-sym
-9906 2 22 15 31 34 vs.macros/-list3
-9909 2 23 40 23 52 vs.macros/-sym
-9925 2 23 32 28 46 vs.macros/-list3
-9928 2 24 58 24 69 vs.macros/-sym
-9944 2 24 50 27 63 vs.macros/-list4
-9947 2 24 78 24 93 vs.macros/-core-sym
-9964 2 24 70 24 99 vs.macros/-list3
-10448 2 24 50 27 63 vs.macros/-list4
-10451 2 25 66 25 83 vs.macros/-core-sym
-10468 2 25 58 26 132 vs.macros/-list2
-10471 2 26 74 26 95 vs.macros/-core-sym
-10488 2 26 66 26 131 vs.macros/-list3
-10491 2 26 104 26 121 vs.macros/-core-sym
-10508 2 26 96 26 125 vs.macros/-list2
-10983 2 26 66 26 131 vs.macros/-list3
-11471 2 25 58 26 132 vs.macros/-list2
-11947 2 24 50 27 63 vs.macros/-list4
-12445 2 24 40 27 64 vs.macros/-vec2
-12920 2 23 32 28 46 vs.macros/-list3
-13405 2 23 23 28 47 vs.macros/-vec2
-13880 2 22 15 31 34 vs.macros/-list3
-13883 2 29 31 29 42 vs.macros/-sym
-13899 2 29 23 31 33 vs.macros/-list4
-13902 2 29 51 29 69 vs.macros/-core-sym
-13919 2 29 43 29 72 vs.macros/-list2
-14394 2 29 23 31 33 vs.macros/-list4
-14397 2 30 39 30 53 vs.macros/-sym
-14413 2 30 31 30 83 vs.macros/-list2
-14416 2 30 62 30 79 vs.macros/-core-sym
-14433 2 30 54 30 82 vs.macros/-list2
-14908 2 30 31 30 83 vs.macros/-list2
-15384 2 29 23 31 33 vs.macros/-list4
-15879 2 22 15 31 34 vs.macros/-list3
-16365 2 2 3 45 30
-16367 2 32 13 32 25 vs.macros/-sym
-16383 2 35 62 37 104
-16385 2 35 79 35 96
-16397 2 35 71 35 102
-16410 2 35 62 37 104
-16412 2 36 80 36 97
-16424 2 36 72 36 103
-16437 2 35 62 37 104
-16439 2 37 80 37 97
-16451 2 37 72 37 103
-16464 2 35 62 37 104
-16471 2 34 60 38 65
-16480 2 39 68 39 97
-16492 2 39 60 39 104
-16505 2 34 49 39 105
-16512 2 34 38 40 53
-16521 2 41 48 41 77
-16533 2 41 86 41 103
-16545 2 41 78 41 107
-16554 2 41 40 41 111
-16565 2 34 27 41 112
-16572 2 34 13 41 113
-16579 2 42 21 42 32
-16591 2 42 41 42 56
-16603 2 42 33 42 63
-16614 2 43 29 43 42
-16626 2 43 43 43 55
-16637 2 44 37 44 48
-16649 2 44 57 44 73
-16661 2 44 49 44 79
-16672 2 44 29 44 93
-16683 2 43 21 44 94
-16690 2 42 13 45 28
-16699 2 32 5 45 29
-16706 0 0 0 0 0
+b0+136 2 2 15 2 27
+b0+146 2 2 3 43 30
+b0+148 2 -37 72 -37 89 vs.macros/-core-sym
+b0+158 2 2 3 43 30
+b0+160 2 2 49 2 61
+b0+170 2 2 3 43 30
+b0+172 2 2 64 2 76
+b0+182 2 2 3 43 30
+b0+184 2 3 12 3 24
+b0+194 2 2 3 43 30
+b0+196 2 3 27 3 39
+b0+206 2 2 3 43 30
+b0+208 2 4 11 4 26 vs.macros/-agg-t
+b0+230 2 2 3 43 30
+b0+232 2 4 30 4 46 vs.macros/-agg-t
+b0+254 2 2 3 43 30
+b0+256 2 4 50 4 66 vs.macros/-agg-t
+b0+278 2 2 3 43 30
+b0+280 2 4 70 4 86 vs.macros/-agg-t
+b0+302 2 2 3 43 30
+b0+304 2 4 90 4 106 vs.macros/-agg-t
+b0+326 2 2 3 43 30
+b0+328 2 5 11 5 26 vs.macros/-agg-t
+b0+350 2 2 3 43 30
+b0+352 2 5 29 5 44 vs.macros/-agg-t
+b0+374 2 2 3 43 30
+b0+376 2 5 48 5 64 vs.macros/-agg-t
+b0+398 2 2 3 43 30
+b0+400 2 5 67 5 82 vs.macros/-agg-t
+b0+422 2 2 3 43 30
+b0+424 2 6 16 6 93
+b0+514 2 6 28 6 51 vs.macros/-agg-promote-form
+b0+939 2 6 16 6 93
+b0+940 2 6 60 6 87 vs.macros/-agg-pscr
+b0+948 2 6 52 6 92 vs.macros/-list2
+b0+1365 2 6 16 6 93
+b0+1366 2 2 3 43 30
+b0+1368 2 7 16 10 45
+b0+1378 2 8 41 8 90
+b0+1386 2 8 33 10 44 vs.macros/-list4
+b0+1388 2 9 49 9 64 vs.macros/-core-sym
+b0+1396 2 9 41 9 99 vs.macros/-list3
+b0+1398 2 9 73 9 88 vs.macros/-core-sym
+b0+1406 2 9 65 9 96 vs.macros/-list3
+b0+1832 2 9 41 9 99 vs.macros/-list3
+b0+2255 2 8 33 10 44 vs.macros/-list4
+b0+2710 2 7 16 10 45
+b0+2714 2 2 3 43 30
+b0+2716 2 11 23 11 37 vs.macros/-sym
+b0+2726 2 11 15 11 67 vs.macros/-list2
+b0+2729 2 11 46 11 63 vs.macros/-core-sym
+b0+2737 2 11 38 11 66 vs.macros/-list2
+b0+3182 2 11 15 11 67 vs.macros/-list2
+b0+3628 2 2 3 43 30
+b0+3630 2 12 13 12 58
+b0+3632 2 12 26 12 53 vs.macros/-vec3
+b0+4079 2 12 13 12 58
+b0+4089 2 2 3 43 30
+b0+4091 2 13 23 13 36 vs.macros/-sym
+b0+4101 2 13 15 19 36 vs.macros/-list3
+b0+4104 2 13 54 13 65 vs.macros/-sym
+b0+4114 2 13 46 14 94 vs.macros/-list4
+b0+4117 2 13 74 13 89 vs.macros/-core-sym
+b0+4125 2 13 66 13 95 vs.macros/-list3
+b0+4576 2 13 46 14 94 vs.macros/-list4
+b0+4579 2 14 61 14 82 vs.macros/-core-sym
+b0+4587 2 14 53 14 91 vs.macros/-list3
+b0+5041 2 13 46 14 94 vs.macros/-list4
+b0+5502 2 13 37 14 95 vs.macros/-vec2
+b0+5947 2 13 15 19 36 vs.macros/-list3
+b0+5950 2 15 31 15 42 vs.macros/-sym
+b0+5960 2 15 23 19 35 vs.macros/-list4
+b0+5963 2 15 51 15 66 vs.macros/-core-sym
+b0+5971 2 15 43 15 72 vs.macros/-list3
+b0+6422 2 15 23 19 35 vs.macros/-list4
+b0+6425 2 16 39 16 51 vs.macros/-sym
+b0+6435 2 16 31 18 43 vs.macros/-list3
+b0+6438 2 17 56 17 98
+b0+6446 2 17 48 17 105 vs.macros/-list4
+b0+6903 2 17 39 17 106 vs.macros/-vec2
+b0+7348 2 16 31 18 43 vs.macros/-list3
+b0+7800 2 15 23 19 35 vs.macros/-list4
+b0+8261 2 13 15 19 36 vs.macros/-list3
+b0+8714 2 2 3 43 30
+b0+8716 2 20 23 20 35 vs.macros/-sym
+b0+8726 2 20 15 29 34 vs.macros/-list3
+b0+8729 2 21 40 21 52 vs.macros/-sym
+b0+8739 2 21 32 26 46 vs.macros/-list3
+b0+8742 2 22 58 22 69 vs.macros/-sym
+b0+8752 2 22 50 25 63 vs.macros/-list4
+b0+8755 2 22 78 22 93 vs.macros/-core-sym
+b0+8763 2 22 70 22 99 vs.macros/-list3
+b0+9214 2 22 50 25 63 vs.macros/-list4
+b0+9217 2 23 66 23 83 vs.macros/-core-sym
+b0+9225 2 23 58 24 132 vs.macros/-list2
+b0+9228 2 24 74 24 95 vs.macros/-core-sym
+b0+9236 2 24 66 24 131 vs.macros/-list3
+b0+9239 2 24 104 24 121 vs.macros/-core-sym
+b0+9247 2 24 96 24 125 vs.macros/-list2
+b0+9692 2 24 66 24 131 vs.macros/-list3
+b0+10147 2 23 58 24 132 vs.macros/-list2
+b0+10593 2 22 50 25 63 vs.macros/-list4
+b0+11055 2 22 40 25 64 vs.macros/-vec2
+b0+11500 2 21 32 26 46 vs.macros/-list3
+b0+11952 2 21 23 26 47 vs.macros/-vec2
+b0+12397 2 20 15 29 34 vs.macros/-list3
+b0+12400 2 27 31 27 42 vs.macros/-sym
+b0+12410 2 27 23 29 33 vs.macros/-list4
+b0+12413 2 27 51 27 69 vs.macros/-core-sym
+b0+12421 2 27 43 27 72 vs.macros/-list2
+b0+12866 2 27 23 29 33 vs.macros/-list4
+b0+12869 2 28 39 28 53 vs.macros/-sym
+b0+12879 2 28 31 28 83 vs.macros/-list2
+b0+12882 2 28 62 28 79 vs.macros/-core-sym
+b0+12890 2 28 54 28 82 vs.macros/-list2
+b0+13335 2 28 31 28 83 vs.macros/-list2
+b0+13781 2 27 23 29 33 vs.macros/-list4
+b0+14240 2 20 15 29 34 vs.macros/-list3
+b0+14693 2 2 3 43 30
+b0+14695 2 30 13 30 25 vs.macros/-sym
+b0+14705 2 33 62 35 104
+b0+14707 2 33 79 33 96
+b0+14713 2 33 71 33 102
+b0+14723 2 33 62 35 104
+b0+14725 2 34 80 34 97
+b0+14731 2 34 72 34 103
+b0+14741 2 33 62 35 104
+b0+14743 2 35 80 35 97
+b0+14749 2 35 72 35 103
+b0+14759 2 33 62 35 104
+b0+14763 2 32 60 36 65
+b0+14769 2 37 68 37 97
+b0+14775 2 37 60 37 104
+b0+14785 2 32 49 37 105
+b0+14789 2 32 38 38 53
+b0+14795 2 39 48 39 77
+b0+14801 2 39 86 39 103
+b0+14807 2 39 78 39 107
+b0+14813 2 39 40 39 111
+b0+14821 2 32 27 39 112
+b0+14825 2 32 13 39 113
+b0+14829 2 40 21 40 32
+b0+14835 2 40 41 40 56
+b0+14841 2 40 33 40 63
+b0+14849 2 41 29 41 42
+b0+14855 2 41 43 41 55
+b0+14863 2 42 37 42 48
+b0+14869 2 42 57 42 73
+b0+14875 2 42 49 42 79
+b0+14883 2 42 29 42 93
+b0+14891 2 41 21 42 94
+b0+14895 2 40 13 43 28
+b0+14901 2 30 5 43 29
+b0+14905 0 0 0 0 0

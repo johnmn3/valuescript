@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer/leg-class
 source src/vs/analyzer.vs
 span sha256:f29f3fd3458a33ccc5651659c8793a0ec3cab24bc69fcc660bcc5eca786d584d 308
-order 176
 module fn fn.wasm sha256:9743d775a2ee6d9de2e677294f98e02afdf58973bf9940e0e097531bf56b0e65 1526 kind=1
 leaf fn 0 "--vs-new"
 leaf fn 1 "str"
@@ -16,4 +15,4 @@ leaf fn 8 "Date"
 leaf fn 9 "URL"
 leaf fn 10 "js/"
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

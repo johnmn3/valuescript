@@ -1,9 +1,8 @@
 vs-record 1
 name vs.core/prog--reduce--2
 source src/vs/core.vs
-span sha256:a9605dd9fb2ebe56c7943710027db513350d4f52ad14eaa98a14d13167af1f44 1042
-order 214
-module fn fn.wasm sha256:f669f9a33ca370f6758ec14aa0b23eb8d6225d36cb6c50815a8e781abf189e3b 3123 kind=1
+span sha256:a27f359dde8d966ed357ef318aeb2c4b621ab0db1502c64b73b6da7c67be0070 1312
+module fn fn.wasm sha256:ec035b229e2efd60679c68dd7e84bb230d417976fe237c58250749591c3358f8 3444 kind=1
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "seq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -23,20 +22,24 @@ leaf fn 15 "vs.core/rt-call0"
 leaf fn 16 "vs.core/prog--first"
 leaf fn 17 "vs.core/prog--rest"
 leaf fn 18 "vs.core/prog--reduce--3"
-leaf fn 19 "vs.core/prog-h-kv-map?"
-leaf fn 20 "vs.core/prog-h-reduce-map"
-leaf fn 21 "vs.core/flat-map?"
-leaf fn 22 "vs.core/flat-map-reduce"
-leaf fn 23 "vs.core/line-range?"
-leaf fn 24 " vs-line-range-lines"
-leaf fn 25 "vs.core/prog-h-struct-call"
-leaf fn 26 "vs.core/rt-items"
-leaf fn 27 "vs.core/rt-lix"
-leaf fn 28 "vs.core/rt-hof-len"
-leaf fn 29 "vs.core/rt-hof-at"
-leaf fn 30 "vs.core/rt-call2"
-leaf fn 31 "vs.core/prog-h-reduced?"
+leaf fn 19 "vs.core/rt-text?"
+leaf fn 20 "vs.core/rt-reduce-str"
+leaf fn 21 "vs.core/rt-seqkind"
+leaf fn 22 "vs.core/rt-reduce-list"
+leaf fn 23 "vs.core/prog-h-kv-map?"
+leaf fn 24 "vs.core/prog-h-reduce-map"
+leaf fn 25 "vs.core/flat-map?"
+leaf fn 26 "vs.core/flat-map-reduce"
+leaf fn 27 "vs.core/line-range?"
+leaf fn 28 " vs-line-range-lines"
+leaf fn 29 "vs.core/prog-h-struct-call"
+leaf fn 30 "vs.core/rt-items"
+leaf fn 31 "vs.core/rt-lix"
+leaf fn 32 "vs.core/rt-hof-len"
+leaf fn 33 "vs.core/rt-hof-at"
+leaf fn 34 "vs.core/rt-call2"
+leaf fn 35 "vs.core/prog-h-reduced?"
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-jview
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

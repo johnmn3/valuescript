@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/view-bytes-equal?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:8b4da910759e72a11537558acc38889696f7661ae4e1186cedb5bebf0153b3c3 543
 module meta meta.wasm sha256:e32eebb5222fbc530f0a8885da7cd48c450a80a2fc3ec11a7eb6f04ea12153de 977 kind=0
-module fn fn.wasm sha256:8613e38b0924561f565c5c1467247c718dddf592d6da49b74b72d320d7093db3 4762 kind=1 arity=67
+module fn fn.wasm sha256:8853b5515d718fc3b710ad3652de8cbc1a99cbce05b9af498fb30d24bd5397b8 5566 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/view-bytes-equal?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 13 "vs.core/num-int"
 inline eve.encoding/bytes=
 inline eve.mem/-read-bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

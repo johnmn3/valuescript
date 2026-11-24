@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-inst-text
 source src/vs/core.vs
 span sha256:ede548b1d7a8a82f953256fb07c64f6c1f310d5a359eb7e46101163bfde16ede 1323
-order 1870
 module fn fn.wasm sha256:7419c5d3443475c8ab17f7c9cb42f00fc9a79e71f090daa2ca139bce55b76f79 3115 kind=1
 leaf fn 0 "\x02:millis"
 leaf fn 1 "vs.core/-c2-get3"
@@ -20,4 +19,4 @@ leaf fn 12 "."
 leaf fn 13 "-00:00\""
 inline vs.core/prog-h-inst-pad
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

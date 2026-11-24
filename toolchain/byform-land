@@ -64,6 +64,12 @@ STREAM=$(cat $WORK/byform.stream 2>/dev/null || echo $WORK/genB/stream)
 
 # the manifest tool is recompiled: the tree's manifest.vs carries the byform verb (this lane)
 rm -f $TOOLS/manifest.wasm
+# THE TOOLS AT ONCE (docs/build-as-library.md change list step 5): every tool this land runs, compiled side by side before
+# the first is needed — vs-wasm-leg --tool's cache writes each by temp file + rename, and each has its own $TOOLS file,
+# so no two branches below compile or copy the same tool
+LAND_TOOLS="manifest sha256 symtab core-modules"
+for t in $LAND_TOOLS; do ( tool $t > /dev/null ) & done; wait
+for t in $LAND_TOOLS; do [ -s $TOOLS/$t.wasm ] || fatal "compile $t.vs (logs/compile-$t.log)"; done
 
 land=$WORK/land; rm -rf $land; mkdir -p $land
 for x in wasm symtab names; do cp $WORK/byform.$x $land/valuescript.$x || fatal "no byform.$x"; done
@@ -98,7 +104,13 @@ grep -q '^wrote ' $WORK/logs/land-manifest.log || fatal "builder manifest (logs/
 say "land: $(grep '^wrote ' $WORK/logs/land-manifest.log | sed "s|$land/||")"
 
 # ── the core, derived from the by-form builder exactly as stage_land derives it from gen3 ──
-core=$land/core; mkdir -p $core; cp $land/valuescript.wasm $land/valuescript.names $land/valuescript.manifest.json $core/
+# TWO BRANCHES SIDE BY SIDE (build-as-library step 5): the core's chain (core-modules → the core verb → seal → manifest →
+# its sidecar verified) reads only the builder; the builder's sidecar verify reads only the builder. Each branch's lines go
+# to its own file and are printed after both end; a branch's `fatal` ends that branch only, so both rcs are checked here.
+# THE SPEED GATE stays ALONE after them (a timing beside other work is not a timing).
+core=$land/core
+land_core() {
+mkdir -p $core; cp $land/valuescript.wasm $land/valuescript.names $land/valuescript.manifest.json $core/
 run core-modules $land/valuescript.wasm $VS/toolchain/core-set.tsv $core/valuescript-core.modules > $WORK/logs/land-core-modules.log 2>&1
 grep -q '^CORE-MODULES: ' $WORK/logs/land-core-modules.log && [ -s $core/valuescript-core.modules ] || fatal "core-modules"
 say "land: $(grep '^CORE-MODULES: ' $WORK/logs/land-core-modules.log | sed "s| -> .*||")"
@@ -116,10 +128,18 @@ run manifest core --core $core/valuescript-core.wasm --builder $core/valuescript
 grep -q '^wrote ' $WORK/logs/land-core-manifest.log || fatal "core manifest"
 for x in wasm symtab names manifest.json modules; do cp $core/valuescript-core.$x $land/; done
 say "land: core $(grep '^wrote ' $WORK/logs/land-core-manifest.log | sed "s|$core/||")"
-for module in valuescript valuescript-core; do
-  verify_seal $land/$module.wasm $land/$module.symtab > $WORK/logs/land-verify-$module.log 2>&1 || fatal "$module sidecar"
-  say "land: $(grep -h 'SYMTAB-VERIFY' $WORK/logs/land-verify-$module.log)"
-done
+verify_module valuescript-core
+}
+verify_module() {
+  verify_seal $land/$1.wasm $land/$1.symtab > $WORK/logs/land-verify-$1.log 2>&1 || fatal "$1 sidecar"
+  say "land: $(grep -h 'SYMTAB-VERIFY' $WORK/logs/land-verify-$1.log)"
+}
+land_core > $WORK/logs/land-branch-core.out 2>&1 & pid_core=$!
+verify_module valuescript > $WORK/logs/land-branch-verify.out 2>&1 & pid_verify=$!
+wait $pid_core; rc_core=$?; wait $pid_verify; rc_verify=$?
+cat $WORK/logs/land-branch-core.out $WORK/logs/land-branch-verify.out
+[ $rc_core = 0 ] || fatal "the core branch rc=$rc_core (logs/land-branch-core.out)"
+[ $rc_verify = 0 ] || fatal "the builder sidecar branch rc=$rc_verify (logs/land-branch-verify.out)"
 # THE SPEED GATE (toolchain/speed-gate; Act 4 G2, D4-11): the fixed probe compiled by the landed pair and by the tree's
 # committed pair (the one this landing replaces), timed over the same 1,000,000 bytes — a new pair slower beyond the
 # gate's measured tolerance stops the landing (the 7.6× of U1.5's pair would have stopped here)

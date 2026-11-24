@@ -9,19 +9,19 @@ Citation form: `<repo>@<sha>:<path>:<line>`. The four trees cited are pinned in 
 
 ## §0 Step 0 — gates
 
-| # | gate | result | evidence |
-|---|---|---|---|
-| 1 | fresh clone, HEAD = base tip | **PASS** | `git ls-remote origin main` → `6b3cda03e7d2bc451b248bdede1f92b09e81dd3b`; local HEAD the same; branch `spike/chicory-selfhost` cut from it. main has not moved. |
-| 2 | TeaVM sister located, from the tree | **PASS, with a correction** (below) | directory `multi-bodied/teavm/`, build entry `multi-bodied/teavm/build.sh`, carries Clojure 1.12.0 and jzlib 1.1.3 — §1(a) |
-| 3 | Chicory pinned from its own sources | **PASS, with a correction** (below) | `com.dylibso.chicory:runtime:1.7.5`, `com.dylibso.chicory:wasm:1.7.5`; git tag `1.7.5` = `181f6175ec08d3a08de1bbad8db09b8f20ef271c` |
-| 4 | one linked VS program + its wasmtime invocation | **PASS** | §0.4 |
+| # | gate                                            | result                              | evidence                                                                                                                                                        |
+| - | ----------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 | fresh clone, HEAD = base tip                    | **PASS**                            | `git ls-remote origin main` → `6b3cda03e7d2bc451b248bdede1f92b09e81dd3b`; local HEAD the same; branch `spike/chicory-selfhost` cut from it. main has not moved. |
+| 2 | TeaVM sister located, from the tree             | **PASS, with a correction** (below) | directory `multi-bodied/teavm/`, build entry `multi-bodied/teavm/build.sh`, carries Clojure 1.12.0 and jzlib 1.1.3 — §1(a)                                      |
+| 3 | Chicory pinned from its own sources             | **PASS, with a correction** (below) | `com.dylibso.chicory:runtime:1.7.5`, `com.dylibso.chicory:wasm:1.7.5`; git tag `1.7.5` = `181f6175ec08d3a08de1bbad8db09b8f20ef271c`                             |
+| 4 | one linked VS program + its wasmtime invocation | **PASS**                            | §0.4                                                                                                                                                            |
 
 ### Correction 1 — the sister is not in valuescript's tree
 
-At base `6b3cda03` the valuescript tree only *names* the sister (`scripts/vs-wasm-leg:58`, `:629`, `:3911` — clj
+At base `6b3cda03` the valuescript tree only _names_ the sister (`scripts/vs-wasm-leg:58`, `:629`, `:3911` — clj
 options "whose semantics belong to the deps resolver or the TeaVM sister" are refused by name). Neither the
 valuescript tree nor atom.broker's checked-out tree contains TeaVM code (`git grep -il teavm` in atom.broker: 0 files).
-cohost.cljc@`1db42b2` carries only the adapter that *talks to* the sister (`src/cohost/hosts/teavm.clj`, "stock
+cohost.cljc@`1db42b2` carries only the adapter that _talks to_ the sister (`src/cohost/hosts/teavm.clj`, "stock
 Clojure 1.12 compiled to WasmGC by the campaign's TeaVM fork", sister-only by ruling).
 
 The sister's code lives on **unmerged atom.broker branches** `lane-m/teavm-*` (52 refs on the remote). The newest tip,
@@ -42,6 +42,7 @@ GC opcodes. The sister emits WasmGC (§1(a)). On 1.6.0, stage 3 step 4 (the runn
 starts; 1.7.5 at least keeps it open.
 
 EH and threads, verified in the 1.7.5 interpreter itself:
+
 - EH: `TRY_TABLE` / `THROW` / `THROW_REF` at `runtime/…/InterpreterMachine.java:193`, `:249`, `:261`.
   `OpCode.java` defines `THROW(0x08)`, `THROW_REF(0x0A)`, `TRY_TABLE(0x1F)` and **no legacy** `TRY`/`CATCH`/`DELEGATE`/`RETHROW`.
 - Threads: atomics plus `MEM_ATOMIC_WAIT32/64` and `MEM_ATOMIC_NOTIFY` at `InterpreterMachine.java:1002-1008`; shared
@@ -80,6 +81,7 @@ plus the published-jar deltas of `TThread.java` and `Renderer.java`). Its only t
 `driver/spike/Build.java:71` `tool.setTargetType(TeaVMTargetType.WEBASSEMBLY_GC)`.
 
 **Build entry.** `multi-bodied/teavm/build.sh <work> <main-ns> <out> <src-root>…`. The pipeline:
+
 1. Fetch Clojure 1.12.0, spec.alpha, core.specs.alpha and ASM 9.8 (`:70-75`), and jzlib 1.1.3 (`:78`).
 2. Build the fork's per-module jars with Gradle (`:84-95`; wrapper wants Gradle 9.3.1,
    `fork/gradle/wrapper/gradle-wrapper.properties`; the wrapper jar itself is not in git — `fetch-fork-upstream.sh`
@@ -100,12 +102,14 @@ is reachable from the entry. The only build-script route for classes not on that
 
 **JDK surface.** TeaVM 0.14 classlib (`fork/classlib/src/main/java/org/teavm/classlib/java/**`), plus `stubs/**`
 mapped to `java.*` / `javax.*` by `stubs/META-INF/teavm.properties`. The stubs add, among others:
+
 - `TMessageDigest` (SHA-256 only, `:32-37`), `TUUID`;
 - `java.util.concurrent` locks, latches and executors;
 - `TMethodHandles` / `TMethodHandle` / `TMethodType`;
 - `TFileChannel`, `TProcess`, `TSocket`, `TProxy`.
 
 `plugin/` does three things:
+
 - Answers `Class.forName` from a build-time table (`ForName.java`, `NsTable`).
 - Serves class-path resources compiled in (`Resource*.java`).
 - Rewrites TeaVM's `@Async` (coroutine) primitives (`StubPlugin.java:365-395`). It keeps
@@ -117,12 +121,14 @@ mapped to `java.*` / `javax.*` by `stubs/META-INF/teavm.properties`. The stubs a
 (`fork/core/…/backend/wasm/WasmGCTarget.java:304-305`), with an optional `eve.region` memory (`:306-311`). EH is emitted
 as `try_table` (0x1F): the fork lowers legacy `try`/`catch` at emission (`render/WasmBinaryRenderingVisitor.java:1139-1162`).
 The host-import surface the sister's C host supplies (`host/wasmtime_host.c:553-945`):
+
 - `teavmJso` (a JS-object emulation: `getProperty`, `createClass`, `callMethod`, `wrap*`/`unwrap*`, …);
 - `wasm:js-string` builtins;
 - `teavm`, `teavmDate`, `teavmMath`, `teavmConsole`, `teavmAsync`;
 - `eve.region` / `eve.journal` / `eve.body` / `late`.
 
 **How the output runs.** Two ways, both outside the stock wasmtime CLI:
+
 1. Node: `node run-gc.js classes.wasm` → `TeaVM.wasmGC.load` + `exports.main(argv)` (`run/run-gc.js:30,36`).
 2. The sister's C host (`host/wasmtime_host.c`, 1,597 lines) over a **custom-built wasmtime v50.0.1 C API with cargo
    feature `gc-copying`**. `host/wasmtime_host.sh:30-49` refuses anything else, and `:8` says
@@ -135,49 +141,50 @@ only the stock wasmtime CLI (§0.4).
 
 The root `pom.xml` lists 28 modules; the interpreter path needs **two**:
 
-| artifact | needed? | why (evidence) |
-|---|---|---|
-| `wasm` (parser, types, validation) | **yes** | no compile-scope deps (`wasm/pom.xml`: only test-scoped `wasm-corpus`, junit) |
-| `runtime` (Instance, InterpreterMachine, Memory) | **yes** | compile deps: `wasm` only (`runtime/pom.xml`); runtime+wasm = 123 main `.java` files, 21,326 lines |
-| `wasi` | **no** | needs `log`, `runtime`, `wasm` plus build-time `annotations-processor`. Its sources import `java.nio.file.*` (Files, Path, SimpleFileVisitor, attribute views…) and `java.nio.channels.*` (FileChannel, SeekableByteChannel) — a filesystem stack TeaVM's WasmGC classlib does not back. The 21 WASI imports VS needs are bound by hand instead (§1(d)). |
-| `compiler`, `build-time-compiler(-cli)`, `compiler-maven-plugin`, `codegen` | **no** | AOT: generates JVM bytecode (ASM) to run on a JVM — no JVM exists inside a TeaVM image |
-| `annotations/*` | **no** | host-module codegen machinery; the runner binds host functions through the programmatic API |
-| `simd` | **no** | separate module (profile-gated in `pom.xml`); VS output has 0 `v128` instructions |
-| `log` | **no** | neither `runtime` nor `wasm` main imports `com.dylibso.chicory.log` |
-| `wabt`, `wasm-tools`, `dircache`, `cli`, `fuzz`, `jmh`, `*-tests`, `test-gen-*`, `wasm-corpus`, `docs-lib`, `bom` | **no** | tooling / tests |
+| artifact                                                                                                          | needed? | why (evidence)                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wasm` (parser, types, validation)                                                                                | **yes** | no compile-scope deps (`wasm/pom.xml`: only test-scoped `wasm-corpus`, junit)                                                                                                                                                                                                                                                                            |
+| `runtime` (Instance, InterpreterMachine, Memory)                                                                  | **yes** | compile deps: `wasm` only (`runtime/pom.xml`); runtime+wasm = 123 main `.java` files, 21,326 lines                                                                                                                                                                                                                                                       |
+| `wasi`                                                                                                            | **no**  | needs `log`, `runtime`, `wasm` plus build-time `annotations-processor`. Its sources import `java.nio.file.*` (Files, Path, SimpleFileVisitor, attribute views…) and `java.nio.channels.*` (FileChannel, SeekableByteChannel) — a filesystem stack TeaVM's WasmGC classlib does not back. The 21 WASI imports VS needs are bound by hand instead (§1(d)). |
+| `compiler`, `build-time-compiler(-cli)`, `compiler-maven-plugin`, `codegen`                                       | **no**  | AOT: generates JVM bytecode (ASM) to run on a JVM — no JVM exists inside a TeaVM image                                                                                                                                                                                                                                                                   |
+| `annotations/*`                                                                                                   | **no**  | host-module codegen machinery; the runner binds host functions through the programmatic API                                                                                                                                                                                                                                                              |
+| `simd`                                                                                                            | **no**  | separate module (profile-gated in `pom.xml`); VS output has 0 `v128` instructions                                                                                                                                                                                                                                                                        |
+| `log`                                                                                                             | **no**  | neither `runtime` nor `wasm` main imports `com.dylibso.chicory.log`                                                                                                                                                                                                                                                                                      |
+| `wabt`, `wasm-tools`, `dircache`, `cli`, `fuzz`, `jmh`, `*-tests`, `test-gen-*`, `wasm-corpus`, `docs-lib`, `bom` | **no**  | tooling / tests                                                                                                                                                                                                                                                                                                                                          |
 
 Bytecode level: `maven.compiler.release` 11 (`pom.xml:51`).
 
 ## §1(c) Intersection risk list — JDK facilities the interpreter core touches vs what the sister carries
 
 Each JDK facility the interpreter core touches is a row with a status:
+
 - **present**: the sister's classlib or stubs provide it.
 - **absent**: proven missing from both.
 - **unknown**: the spike decides.
 
 The `runtime`+`wasm` main-source import census is the input: `grep '^import java'` over the 123 files.
 
-| # | facility | where Chicory uses it | reachable? | sister | status |
-|---|---|---|---|---|---|
-| R1 | `java.lang.invoke.VarHandle.fullFence()` | `OpcodeImpl.java:906-939` (static init of the opcode library); `ByteBufferMemory.java:33` → `:676` (static init of the default memory) | **yes, from any instantiation**: `OpcodeImpl` is the interpreter; `ByteBufferMemory::new` is the default factory (`Instance.java:1005,1009`) | no `TVarHandle` in `fork/classlib/…/java/lang/invoke/` (holds only `TMethodHandle*`, `TMethodType`, `TLambdaMetafactory`, …); none in `stubs/` | **absent** — predicted build kill at step 1 (driver exits 2 on severe, `Build.java:92`) |
-| R2 | `sun.misc.Unsafe` via `Class.forName` + `getDeclaredField` + `setAccessible` + `getMethod` + `Method.invoke` | fallback when R1 throws `NoSuchMethodError`: `OpcodeImpl.java:916-936`, `ByteBufferMemory.java:681-700` | only if R1's call is rewritten to throw | not in classlib; the plugin's `Class.forName` answers from a build-time table only | **absent at run time**; matters only if R1 is resolved by a throwing stub |
-| R3 | `java.security.DigestInputStream` | `Parser.java:264-265`, on **every** parse (`parse(byte[])`/`parse(InputStream)` → `parse(Supplier)`, `:231-237`, `:259-266`) | **yes** (digest is on unless the system property says `none`, `:100-101`) | not in `fork/classlib/…/java/security/` (11 files, none DigestInputStream); not in `stubs/` | **absent** — second predicted build kill |
-| R4 | `MessageDigest.getInstance("SHA-256")` | `Parser.java:263` | yes | `stubs/…/security/TMessageDigest.java:32-37` (SHA-256 only) | **present** |
-| R5 | `ByteBuffer` / `ByteOrder` absolute LE `get/put{Short,Int,Long,Float,Double}` | `ByteBufferMemory.java` page buffers (`:52-59`) | yes | `fork/classlib/…/nio/TByteBuffer.java` declares every one | **present** |
-| R6 | `ConcurrentHashMap` | shared-memory wait states (`ByteBufferMemory.java:64`) | yes (VS memory is shared) | `TConcurrentHashMap` | **present** |
-| R7 | `synchronized` + `Object.wait(long,int)` / `notifyAll` | atomic wait/notify (`ByteBufferMemory.java:112-204`), grow lock (`:223`) | compiled in; VS output executes 0 `memory.atomic.wait`/`notify` | monitors and `Object.waitImpl` stay coroutine-async under the plugin's default arm (`StubPlugin.java:365-370`) | **unknown** — must compile; never runs for VS today |
-| R8 | `Thread.currentThread().isInterrupted()` | `InterpreterMachine.java:3141` (`checkInterruption`, every call) | yes | `TThread.java:114,194` | **present** |
-| R9 | `MethodHandles.byteArrayViewVarHandle` / `arrayElementVarHandle` | `ByteArrayMemory.java:35-45` | **no** — no reference outside its own file | `TMethodHandles` has no such method | **not on path**: the runner must not name `ByteArrayMemory` |
-| R10 | `java.nio.file.Files` / `Path` | `Parser.parse(Path)`, `:243-252` | no — the runner calls `parse(byte[])` | `TFiles`/`TPath` exist in the fork classlib | **not on path** |
-| R11 | dynamic class loading / reflection in the core | none besides R2 (`ImportFunction.java:29` only formats `getClass().getCanonicalName()` into an error) | — | `getCanonicalName` in classlib | **present** (no reflection needed) |
-| R12 | threads | none created: the only `Thread` uses are R8 and `interrupt()` after an `InterruptedException` (`ByteBufferMemory.java:132`) | — | one-thread body | **present** (not needed) |
-| R13 | lambdas / indy string concat (release 11 bytecode) | throughout (`Function`, `Supplier`, method refs) | yes | `TLambdaMetafactory` in classlib | **unknown** — TeaVM handles both in general; spike decides for this code |
-| R14 | Java recursion per wasm call | `InterpreterMachine.java:63-110`: every wasm `call` → Java `call()` → `eval()`; `StackOverflowError` → `ChicoryException("call stack exhausted")` (`:101`) | yes | in a TeaVM WasmGC image, Java recursion is host-engine recursion, and an engine stack overflow is a trap, not a catchable Java `StackOverflowError` | **unknown** — the VS contract asks for a 64 MiB wasm stack (`max-wasm-stack=67108864`) |
-| R15 | exnref registry | `THROW` registers a `WasmException` in the instance (`InterpreterMachine.java:249-259`) | yes (197 `throw` sites in `p.wasm`) | plain Java collections | **unknown** for long runs (growth not measured); harmless for the spike's programs |
-| R16 | stage 4 only: running a sister image | the runner's own imports: `env.memory` + `teavmJso` / `wasm:js-string` / `teavm*` (§1(a)) | stage 4 only | the C host re-implements a JS object model in 1,597 lines of C | **unknown** — the runner would have to carry the same emulation, in Java, as Chicory host functions |
+| #   | facility                                                                                                     | where Chicory uses it                                                                                                                                      | reachable?                                                                                                                                   | sister                                                                                                                                              | status                                                                                              |
+| --- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| R1  | `java.lang.invoke.VarHandle.fullFence()`                                                                     | `OpcodeImpl.java:906-939` (static init of the opcode library); `ByteBufferMemory.java:33` → `:676` (static init of the default memory)                     | **yes, from any instantiation**: `OpcodeImpl` is the interpreter; `ByteBufferMemory::new` is the default factory (`Instance.java:1005,1009`) | no `TVarHandle` in `fork/classlib/…/java/lang/invoke/` (holds only `TMethodHandle*`, `TMethodType`, `TLambdaMetafactory`, …); none in `stubs/`      | **absent** — predicted build kill at step 1 (driver exits 2 on severe, `Build.java:92`)             |
+| R2  | `sun.misc.Unsafe` via `Class.forName` + `getDeclaredField` + `setAccessible` + `getMethod` + `Method.invoke` | fallback when R1 throws `NoSuchMethodError`: `OpcodeImpl.java:916-936`, `ByteBufferMemory.java:681-700`                                                    | only if R1's call is rewritten to throw                                                                                                      | not in classlib; the plugin's `Class.forName` answers from a build-time table only                                                                  | **absent at run time**; matters only if R1 is resolved by a throwing stub                           |
+| R3  | `java.security.DigestInputStream`                                                                            | `Parser.java:264-265`, on **every** parse (`parse(byte[])`/`parse(InputStream)` → `parse(Supplier)`, `:231-237`, `:259-266`)                               | **yes** (digest is on unless the system property says `none`, `:100-101`)                                                                    | not in `fork/classlib/…/java/security/` (11 files, none DigestInputStream); not in `stubs/`                                                         | **absent** — second predicted build kill                                                            |
+| R4  | `MessageDigest.getInstance("SHA-256")`                                                                       | `Parser.java:263`                                                                                                                                          | yes                                                                                                                                          | `stubs/…/security/TMessageDigest.java:32-37` (SHA-256 only)                                                                                         | **present**                                                                                         |
+| R5  | `ByteBuffer` / `ByteOrder` absolute LE `get/put{Short,Int,Long,Float,Double}`                                | `ByteBufferMemory.java` page buffers (`:52-59`)                                                                                                            | yes                                                                                                                                          | `fork/classlib/…/nio/TByteBuffer.java` declares every one                                                                                           | **present**                                                                                         |
+| R6  | `ConcurrentHashMap`                                                                                          | shared-memory wait states (`ByteBufferMemory.java:64`)                                                                                                     | yes (VS memory is shared)                                                                                                                    | `TConcurrentHashMap`                                                                                                                                | **present**                                                                                         |
+| R7  | `synchronized` + `Object.wait(long,int)` / `notifyAll`                                                       | atomic wait/notify (`ByteBufferMemory.java:112-204`), grow lock (`:223`)                                                                                   | compiled in; VS output executes 0 `memory.atomic.wait`/`notify`                                                                              | monitors and `Object.waitImpl` stay coroutine-async under the plugin's default arm (`StubPlugin.java:365-370`)                                      | **unknown** — must compile; never runs for VS today                                                 |
+| R8  | `Thread.currentThread().isInterrupted()`                                                                     | `InterpreterMachine.java:3141` (`checkInterruption`, every call)                                                                                           | yes                                                                                                                                          | `TThread.java:114,194`                                                                                                                              | **present**                                                                                         |
+| R9  | `MethodHandles.byteArrayViewVarHandle` / `arrayElementVarHandle`                                             | `ByteArrayMemory.java:35-45`                                                                                                                               | **no** — no reference outside its own file                                                                                                   | `TMethodHandles` has no such method                                                                                                                 | **not on path**: the runner must not name `ByteArrayMemory`                                         |
+| R10 | `java.nio.file.Files` / `Path`                                                                               | `Parser.parse(Path)`, `:243-252`                                                                                                                           | no — the runner calls `parse(byte[])`                                                                                                        | `TFiles`/`TPath` exist in the fork classlib                                                                                                         | **not on path**                                                                                     |
+| R11 | dynamic class loading / reflection in the core                                                               | none besides R2 (`ImportFunction.java:29` only formats `getClass().getCanonicalName()` into an error)                                                      | —                                                                                                                                            | `getCanonicalName` in classlib                                                                                                                      | **present** (no reflection needed)                                                                  |
+| R12 | threads                                                                                                      | none created: the only `Thread` uses are R8 and `interrupt()` after an `InterruptedException` (`ByteBufferMemory.java:132`)                                | —                                                                                                                                            | one-thread body                                                                                                                                     | **present** (not needed)                                                                            |
+| R13 | lambdas / indy string concat (release 11 bytecode)                                                           | throughout (`Function`, `Supplier`, method refs)                                                                                                           | yes                                                                                                                                          | `TLambdaMetafactory` in classlib                                                                                                                    | **unknown** — TeaVM handles both in general; spike decides for this code                            |
+| R14 | Java recursion per wasm call                                                                                 | `InterpreterMachine.java:63-110`: every wasm `call` → Java `call()` → `eval()`; `StackOverflowError` → `ChicoryException("call stack exhausted")` (`:101`) | yes                                                                                                                                          | in a TeaVM WasmGC image, Java recursion is host-engine recursion, and an engine stack overflow is a trap, not a catchable Java `StackOverflowError` | **unknown** — the VS contract asks for a 64 MiB wasm stack (`max-wasm-stack=67108864`)              |
+| R15 | exnref registry                                                                                              | `THROW` registers a `WasmException` in the instance (`InterpreterMachine.java:249-259`)                                                                    | yes (197 `throw` sites in `p.wasm`)                                                                                                          | plain Java collections                                                                                                                              | **unknown** for long runs (growth not measured); harmless for the spike's programs                  |
+| R16 | stage 4 only: running a sister image                                                                         | the runner's own imports: `env.memory` + `teavmJso` / `wasm:js-string` / `teavm*` (§1(a))                                                                  | stage 4 only                                                                                                                                 | the C host re-implements a JS object model in 1,597 lines of C                                                                                      | **unknown** — the runner would have to carry the same emulation, in Java, as Chicory host functions |
 
 Aside: cohost.cljc@`1db42b2:src/cohost/hosts/teavm.clj` (ns docstring) says "the fork classlib has no java.nio.file".
-At `8023e82ae` the fork classlib *does* contain `nio/file/TFiles.java` and `TPath.java`. The adapter's real claim is
+At `8023e82ae` the fork classlib _does_ contain `nio/file/TFiles.java` and `TPath.java`. The adapter's real claim is
 narrower ("the fork's dependency analysis rejects File.toPath in this namespace"). That claim is not re-derived here
 because nothing on the runner's path needs it.
 
