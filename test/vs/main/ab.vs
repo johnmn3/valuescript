@@ -22,6 +22,9 @@
 ;;   lib_roots foreign_dirs      the lines
 ;;   lib_path                    for each namespace ns_requires names: `<ns> <file_dialect>\t<lib_path's line>\n`
 ;;   lib_chain                   the lines
+;;   git_deps                    `<ns>\t<repo>\t<pin>` a line
+;;   carried_data                the text
+;;   alias_libs default_libs     the lines
 
 (ns main-ab
   (:require [clojure.string :as str]
@@ -73,6 +76,10 @@
                                    (c/requires-of ctx file)))
                     0])
       "lib_chain" [(lines (c/lib-chain ctx file)) 0]
+      "git_deps" [(lines (map (fn [d] (str/join "\t" d)) (c/git-deps ctx file))) 0]
+      "carried_data" [(c/carried-data ctx file) 0]
+      "alias_libs" [(lines (c/alias-libs ctx file)) 0]
+      "default_libs" [(lines (c/default-libs ctx file)) 0]
       ["?" -1])))
 
 (defn- run-ab [base oracle-dir files fname]

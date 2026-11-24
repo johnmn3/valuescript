@@ -51,11 +51,6 @@
    "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT"
    "VS_PROGRAM_COPY" "VS_PROGRAM_SOURCE" "VS_RUN_COPY" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP"])
 
-(defn env-context
-  "The front's context with the environment the program runs in (System/getenv of each of env-names)."
-  [vsroot pwd]
-  (context vsroot pwd (reduce (fn [m k] (if-let [v (System/getenv k)] (assoc m k v) m)) {} env-names)))
-
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
 (defn- path [ctx p] (fs/absolute (:pwd ctx) p))

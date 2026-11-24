@@ -465,3 +465,76 @@
     (if-let [line (first (remove blank? (source-lines src)))]
       (ns-line? line)
       false)))
+
+;; ── cljs-ns gitdeps ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- atom-text
+  "cljs-ns _atom_text: the text of a token or a kept string, else nil."
+  [x]
+  (cond (string? x) x
+        (and (vector? x) (= :str (nth x 0))) (nth x 1)
+        :else nil))
+
+(defn unescape
+  "cljs-ns _unescape: every backslash that escapes a byte other than a newline removed (re.sub(r'\\\\(.)', r'\\1', t))."
+  [t]
+  (let [n (.-length t)]
+    (loop [i 0 start 0 out []]
+      (cond
+        (>= i n) (str/join (conj out (.slice t start n)))
+        (and (= 92 (.charCodeAt t i)) (< (inc i) n) (not= 10 (.charCodeAt t (inc i))))
+        (recur (+ i 2) (inc i) (conj out (.slice t start i)))
+        :else (recur (inc i) start out)))))
+
+(defn- meta-map
+  "cljs-ns _meta_map: a ^meta form as {key text} — a map {:k v …} (a kept string's text unescaped), or a bare keyword
+   ^:k → {\":k\" \"true\"}."
+  [m]
+  (cond
+    (and (string? m) (str/starts-with? m ":")) {m "true"}
+    (coll-form? m "{")
+    (let [items (nth m 2) n (count items)]
+      (loop [k 0 out {}]
+        (if (>= k (dec n))
+          out
+          (let [key (atom-text (nth items k)) v (nth items (inc k)) val (atom-text v)]
+            (recur (+ k 2) (if (and (string? key) (some? val)) (assoc out key (if (vector? v) (unescape val) val)) out))))))
+    :else {}))
+
+(defn- spec-git-dep
+  "The [ns repo pin] one :require spec names, or nil (cljs-ns git_deps' body for one spec)."
+  [spec]
+  (when (and (coll-form? spec "[") (seq (nth spec 2)))
+    (let [items (nth spec 2)
+          h (first items)
+          [meta head] (if (and (vector? h) (= :meta (nth h 0))) [(meta-map (nth h 1)) (nth h 2)] [{} h])]
+      (when-not (or (not (string? head)) (str/starts-with? head ":") (contains? meta ":js"))
+        (let [opts (loop [k 1 o {}]
+                     (if (>= k (dec (count items)))
+                       o
+                       (let [key (atom-text (nth items k)) v (nth items (inc k)) val (atom-text v)]
+                         (recur (+ k 2) (if (and (string? key) (str/starts-with? key ":") (some? val))
+                                          (assoc o key (if (vector? v) (unescape val) val))
+                                          o)))))
+              pick (fn [ks] (some (fn [[from k]] (let [v (get (if (= from :meta) meta opts) k)] (when (and v (not= v "")) v))) ks))
+              repo (or (pick [[:meta ":git/repo"] [:opts ":git/repo"]]) "")
+              pin (or (pick [[:meta ":git/sha"] [:opts ":sha"] [:meta ":git/tag"] [:opts ":tag"] [:meta ":git/branch"] [:opts ":branch"]]) "")
+              repo (if (= repo "")
+                     (if-let [m (re-matches #"io\.(github|gitlab)\.([^.]+)\.(.+)" head)]
+                       (str "https://" (nth m 1) ".com/" (nth m 2) "/" (nth m 3))
+                       "")
+                     repo)]
+          (when-not (= repo "") [head repo pin]))))))
+
+(defn git-deps
+  "The git dependencies the first ns form of `src` names, its reader conditionals selected for `feature`: [ns repo
+   pin] each, each once — a :require spec whose lib symbol carries ^{:git/repo R :git/sha S} (or :git/tag,
+   :git/branch), whose options carry :git/repo / :sha / :tag / :branch, or whose lib is io.github.<user>.<repo> /
+   io.gitlab.<user>.<repo> (https://github.com/<user>/<repo>); none for a spec naming a JavaScript module (a string
+   head, ^:js) or naming no repo — cljs-ns git_deps."
+  [src feature]
+  (if-let [f (ns-form-of (strip-noise src true) true)]
+    (let [specs (reduce (fn [acc clause] (if (require-clause? clause) (into acc (rest (nth clause 2))) acc))
+                        [] (rest (select (nth f 2) feature)))]
+      (distinct-strings (keep spec-git-dep specs)))
+    []))

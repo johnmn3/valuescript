@@ -7,10 +7,16 @@
 ;;     --env VSROOT=<vsroot> --env PWD=<pwd> [--env <NAME>=<value>…] <front.wasm> <argv…>
 ;;
 ;; VSROOT and PWD name the tree and the working directory; every other variable vs.main reads (vs.main/env-names) is
-;; read from the environment the module is run with.
+;; read from the environment the module is run with. The environment is read here, in the program, and handed to
+;; vs.main as data (vs.main reads no host state of its own). MEASURED 2026-11-23: the same reduce over env-names as a
+;; defn of vs.main stopped this file's compile at analyze, `X 2 0 1937 No such namespace: System`, rc 75; a two-file
+;; repro (a library whose defn calls System/getenv, required by a program) compiles and runs — not minimized further.
 
 (ns main-front
   (:require [vs.main :as main]))
 
-(System/exit (main/main (main/env-context (or (System/getenv "VSROOT") "") (or (System/getenv "PWD") "/"))
+(def environment
+  (reduce (fn [m k] (if-let [v (System/getenv k)] (assoc m k v) m)) {} main/env-names))
+
+(System/exit (main/main (main/context (or (System/getenv "VSROOT") "") (or (System/getenv "PWD") "/") environment)
                         (vec *command-line-args*)))

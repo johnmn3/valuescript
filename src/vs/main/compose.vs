@@ -328,3 +328,121 @@
    (VS_SOURCE_DIR, else the working directory) at /vs1-src, the working directory at /vs1-cwd — as wasmtime words."
   [ctx]
   ["--dir" (str (or (env ctx "VS_SOURCE_DIR") (:pwd ctx)) "::/vs1-src") "--dir" (str (:pwd ctx) "::/vs1-cwd")])
+
+;; ── git coordinates, carried data, the JS aliases, the default modules ───────────────────────────────────────────────
+
+(defn git-deps
+  "git_deps: the file's git dependencies, [ns repo pin] each (vs.main.read/git-deps over its read_dialect)."
+  [ctx file]
+  (rd/git-deps (or (read-source ctx file) "") (read-dialect ctx file)))
+
+(defn top-level-defs
+  "The top-level `(def …)` forms of `src` — never defn / defmacro — each as its lines' text up to a `;` outside a
+   string, every line with its newline (carried_data's awk: a form is the lines from one where the bracket depth is
+   0 to the next line ending at depth 0 outside a string, kept when it starts `(def` then a blank, a newline or `^`)."
+  [src]
+  (loop [ls (rd/source-lines src) d 0 ins false buf [] out []]
+    (if (empty? ls)
+      (str/join out)
+      (let [line (first ls)
+            n (.-length line)
+            [o d ins] (loop [i 0 d d ins ins o []]
+                        (if (>= i n)
+                          [(str/join o) d ins]
+                          (let [c (.charCodeAt line i)]
+                            (cond
+                              ins (cond (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
+                                        (= c 34) (recur (inc i) d false (conj o "\""))
+                                        :else (recur (inc i) d ins (conj o (.slice line i (inc i)))))
+                              (= c 59) [(str/join o) d ins]
+                              (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
+                              (= c 34) (recur (inc i) d true (conj o "\""))
+                              :else (recur (inc i)
+                                           (cond (or (= c 40) (= c 91) (= c 123)) (inc d)
+                                                 (or (= c 41) (= c 93) (= c 125)) (dec d)
+                                                 :else d)
+                                           ins (conj o (.slice line i (inc i))))))))
+            buf (conj buf o "\n")]
+        (if (and (= d 0) (not ins))
+          (let [b (str/join buf)]
+            (recur (rest ls) d ins [] (if (re-find #"^[ \t\n]*\(def[ \t\n^]" b) (conj out b) out)))
+          (recur (rest ls) d ins buf out))))))
+
+(defn carried-data
+  "carried_data: for each namespace the file requires that the artifact already carries and that has a source at
+   <vsroot>/src/<ns>.vs, `(ns <ns>)` and that source's top-level value defs — compiled in front of the file so a
+   carried member reads its namespace's defs. The text."
+  [ctx file]
+  (str/join
+   (keep (fn [ns]
+           (let [p (str (:vsroot ctx) "/src/" (ns-rel ns) ".vs")]
+             (when (and (file? ctx p) (art-has-ns? ctx ns))
+               (str "(ns " ns ")\n" (top-level-defs (or (read-source ctx p) ""))))))
+         (requires-of ctx file))))
+
+(defn- clj-files
+  "The file and every file of its chain whose dialect is clj (alias_libs' and default_libs' `files`)."
+  [ctx file]
+  (vec (concat (when (= "clj" (file-dialect ctx file)) [file])
+               (filter (fn [f] (and (file? ctx f) (= "clj" (file-dialect ctx f)))) (lib-chain ctx file)))))
+
+(defn- code-lines-of [ctx files]
+  (mapcat (fn [f] (rd/code-lines (or (read-source ctx f) ""))) files))
+
+(defn js-aliases
+  "THE JS ALIASES the analyzer reads a `js/` name as (analyzer_scope.vs's JS-ALIASES block): [[name \"ns/var\"] …]."
+  [ctx]
+  (let [src (or (read-source ctx (str (:vsroot ctx) "/src/vs/analyzer_scope.vs")) "")
+        block (loop [ls (rd/source-lines src) on false out []]
+                (if (empty? ls)
+                  out
+                  (let [l (first ls)]
+                    (cond (str/starts-with? l ";; BEGIN JS-ALIASES") (recur (rest ls) true out)
+                          (str/starts-with? l ";; END JS-ALIASES") (recur (rest ls) false out)
+                          on (recur (rest ls) on (conj out l))
+                          :else (recur (rest ls) on out)))))]
+    (vec (mapcat (fn [l] (map (fn [m] [(nth m 1) (nth m 2)])
+                              (re-seq #"\(= nm \"([A-Za-z0-9_$.]+)\"\) \"([a-z][a-z0-9_.-]*/[A-Za-z0-9_$!?*-]+)\"" l)))
+                 block))))
+
+(defn- composes
+  "The sources a namespace composes: its lib_chain, then its own file (nil when it has none)."
+  [ctx ns]
+  (when-let [p (lib-path ctx ns)]
+    (conj (lib-chain ctx p) p)))
+
+(defn alias-libs
+  "alias_libs, THE JS ALIASES: for each alias whose `js/<name>` the file or a Clojure-dialect library of its chain
+   spells in its code (code_text: not in a comment or a string), the library's chain, then the library."
+  [ctx file]
+  (if-not (file? ctx file)
+    []
+    (let [files (clj-files ctx file)
+          lines (code-lines-of ctx files)]
+      (if (empty? files)
+        []
+        (vec (mapcat (fn [[nm q]]
+                       (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
+                         (when (some (fn [l] (re-find re l)) lines)
+                           (composes ctx (first (str/split q #"/"))))))
+                     (js-aliases ctx)))))))
+
+(def default-modules
+  "THE DEFAULT MODULES (ruling D1, 2026-10-19): composed when a program spells a name of theirs."
+  ["vs.eve-disk" "vs.mmap"])
+
+(defn default-libs
+  "default_libs, THE DEFAULT MODULES: for each default module whose namespace the file or a Clojure-dialect library of
+   its chain spells by a qualified name in its code, the module's chain, then the module."
+  [ctx file]
+  (if-not (file? ctx file)
+    []
+    (let [files (clj-files ctx file)
+          lines (code-lines-of ctx files)]
+      (if (empty? files)
+        []
+        (vec (mapcat (fn [ns]
+                       (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
+                         (when (some (fn [l] (re-find re l)) lines)
+                           (composes ctx ns))))
+                     default-modules))))))

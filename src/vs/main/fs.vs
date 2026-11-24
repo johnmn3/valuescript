@@ -16,10 +16,12 @@
 
 (defn file-type
   "The WASI filetype of the file at `p`, symlinks followed — 3 a directory, 4 a regular file — or nil when it cannot
-   be read (absent, outside the preopen)."
+   be read (absent, outside the preopen). The arm answers the 64-byte filestat or the errno, a number; the filestat
+   is a byte value, not a `string?` (MEASURED: (string? (wasi/path-filestat \"/\")) is false), read through
+   .charCodeAt."
   [p]
   (let [r (wasi/path-filestat p)]
-    (when (string? r) (.charCodeAt r 16))))
+    (when-not (number? r) (.charCodeAt r 16))))
 
 (defn file?
   "bash `[ -f p ]`: a regular file (symlinks followed)."
@@ -32,11 +34,10 @@
   (= 3 (file-type p)))
 
 (defn read-text
-  "The bytes of the file at `p` as a string (one character per byte read by the host methods), or nil when it cannot
-   be read."
+  "The bytes of the file at `p` as a string, or nil when it cannot be read (the arm answers the errno, a number)."
   [p]
   (let [r (wasi/path-read p)]
-    (when (string? r) r)))
+    (when-not (number? r) r)))
 
 (defn- u64 [s k]
   (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (.charCodeAt s (+ k j)))))))
