@@ -2279,3 +2279,33 @@ exiting one included; `perf` is not installed.
   the two programs' code (cohost 1.03x, core 1.01x, the analyzer 1.00x the bytes). Not this item's: these ops cost
   microseconds on both builders (a map get ~7 us, a small map ~44 us), and keyword making grows with the table (50 ->
   66 us over 100,000 new keywords) on both.
+
+### Nov 23, 6:45–8:00 PM ET — probe pair 5 (builder 197d2048, core e134e586, kernel e18ec631): stream 4 item 1 PROVEN
+
+Change list (frozen, `/home/user/w/build-p5.sh`): core.vs — prog-h-repl sweeps no var, the REPL reads a program var
+through prog-h-var-get-forced (4dbb32bdfa); macros.vs — the splice admits a docstring (286b2eeac1). Everything else pair
+4's. harvest 376 s (0 E rows; rc 1 the provenance verdict, 548 records minted by 9556c54e), linkstream 5 s, byform-link
+599 s (CLEAN), byform-land 216 s: SPEED-GATE 1.06 STOP (7.20 vs 6.79 s, load ~1.1) — stream 3's named residue (boxed
+int array elements' release), not this pair's two changes.
+
+- **The undefer contract** (alone, load 0.8–1.7): runtime_undefer_test `VS-TEST: files=1 pass=1 fail=0`; the eval path's
+  `undefer_probe.vs` compiled `--repl` (249 s), v500k: eval / resolve / ns-interns of lines -> PersistentVector 500000,
+  var-get of text -> String 6853754 (v500k's bytes) — JVM Clojure's answers on every path.
+- **The boot** — the boot program rebuilt on pair 5 from the branch tip (1,741 s), record-emit11 run alone (load 1.9):
+
+| boot program                   | core.clj boot | codemod | eval    | eval-str  | whole run |
+| ------------------------------ | ------------- | ------- | ------- | --------- | --------- |
+| boot19's configuration (CP11)  | 47,019 ms     | 4.2 s   | 30.2 s  | 4,125 ms  | 211 s     |
+| the tree before the fix (CP17) | 282,432 ms    | 70.8 s  | 198.9 s | 33,306 ms | 3,119 s   |
+| **pair 5 (the fix)**           | **45,946 ms** | 3.5 s   | 31.4 s  | 3,991 ms  | **188 s** |
+
+The same boot (421 ok, 61 replaced, 191 host, 137 skipped, 0 errors), 833 events, emit failures 0.
+
+- **The emitted program changed in 16 lines and still answers right.** Pair 5's emit (sha 67268e1f) writes
+  core.clj's definline bodies (`booleans` and its kin) as the reader's `(clojure.core/syntax-quote …)` form where the
+  sweep-era emit wrote its expansion `(clojure.core/seq (clojure.core/concat …))` — the swept var reads had realised the
+  REPL's lazily expanded macro forms as a side effect. Compiled and run on the mesh by pair 5 (the cohost prelude served,
+  VS_HOST_ROOTS = cohost 7b35acd), 4 workers, v500k chunk 20,000: compile + first run 1,216 s, **fold-ms 28 and 33,
+  answer 3b3841e5f97b = cfast's** both runs (load 0.5–1.1).
+- Open in stream 4: item 5's served compile (1,216 s here, compile + first run, against the target ~83 s + 205 s);
+  up1_ns_reflection reruns alone (it walled at its 60 s compile bound at load 5 beside a build).
