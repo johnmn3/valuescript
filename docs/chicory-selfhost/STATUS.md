@@ -5,6 +5,37 @@ Last updated 2026-11-23, 7:58 PM ET (vs.main, the section below); before it, 7:3
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## Stream 5's requests of 2026-11-24, answered (11:42 PM–12:15 AM ET)
+
+Stream 5 (claude/zealous-lamport-t99phl, tip 507afc5024) merged the proc family and runs its `.vs` build tools on the
+native host; it asked five things of this lane:
+
+- **Its `bb lint` on this branch:** `dprint check` with the repository's dprint.json (@dprint/markdown 0.29.0) over all
+  287 tracked `.md` files reads clean at this tip (the 7 files it saw were an older tip's, before the collation's
+  formatting). clj-kondo (v2025.10.23 from npm; the config's floor is 2026.10.26) gives the 9 warnings it named, all in
+  vs.main's fixtures `test/vs/main/fixtures/app/{deps,util}.clj`, intrinsic to what they test (VS-only require options,
+  js/ aliases, required-but-unused libraries); the vs.main agent owns them and is making them pass without changing what
+  they exercise.
+- **Interleaved pipes for session-start's serve:** the proc family's streams as pipes (the UI-hosts unit, 9504e726fa,
+  merged at 23f7a39ad5): `proc spawn` with "in"/"out"/"err" "pipe" answers each as a handle of the net family's table;
+  `vs.host/proc-open` (new) returns {:id :in :out :err}, written with `net-write`, read as it comes with `net-read` (nil
+  at its end), closed with `net-close`; `proc-kill` (new). Receipt: `aot/test/bridge/pipe_probe.vs` run as
+  `vs-aot --host --dir /::/` prints `pipe_probe.expected` exactly (two round trips through a live `cat`, UTF-8 intact,
+  end of input after closing stdin, exit 0; a killed child 137).
+- **`..` under `--dir /::/`:** vs-load refused any `..` component; it now resolves the path lexically and refuses only
+  an escape, as wasmtime does (2f120908d7): `docs/../README.md` read natively and under wasmtime gives the same 7,850
+  characters; climbing out of `/` is refused by both. Conformance 111/0 after it.
+- **`--inherit-env`:** by design, as wasmtime: a module sees no environment unless given one (`--env K=V`,
+  `--inherit-env`); `aot/out/vs` passes `--inherit-env`. The empty `/.cache/vs-session/images` it saw is a program's
+  `$HOME/.cache` read with no HOME.
+- **The 8-argument ArityException (an agent's report):** re-derived — it is a VS defect, not the native host's.
+  `aot/test/bridge/arity9_repro.vs` throws `RUN-TRIP form 6 … ArityException "Wrong number of args (9) passed to a fn"`
+  under wasmtime 45.0.1 and natively alike (output identical). The trigger is not isolated: the same calls with
+  constant bodies, other declare orders, one call alone and a declared 9-argument call alone all pass. Queued with the
+  language gaps for the first landing on the new path.
+- **SIMD in the module compiler** (binary-native B5): noted; ModC refuses the 0xfd group today. Taken when B5 is
+  scheduled.
+
 ## vs.main — the `vs` front and its program composition in VS (BUILD-CUTOVER §5a groups 1–2; 7:58 PM ET)
 
 Branch `wip/vs-main-2` (from `819a7903b7`). This box, 2026-11-23: wasmtime 45.0.1, the shipped pair, `bin/vs`, 4 cores; at most
