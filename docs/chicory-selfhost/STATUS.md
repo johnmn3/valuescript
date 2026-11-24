@@ -73,6 +73,33 @@ dropdel reads (`<repo>/vs/.dropdel-declared` and the corpus); the runtime has no
 the bash's does. `test/vs/main_test.vs` (`the-session-image-link`) pins the preflight and the serving table's two
 readers (`fn-type`, `file-sigs`, their expected values the Python's own answers on the same bytes).
 
+**Unit 3, measured** (`aot/out/vs compile twomac.vs -o …`: two defmacros, `twice` and `unless`, used at top level;
+no `VS_CLI_SESSION_IMAGE`, an empty `<cache>/vs-hosts/dev-image`, `VS_COMPILE_CACHE=0`, private caches; the kleg kernel
+leg swapped in for the runs, since the committed `kernel.wasm` ad3b0e7f predates `hm_cur_init`, which program_runtime's
+records import — the bash's link needs the same leg — and the shipped one restored after each; load 11–21 on 4 cores
+shared with other agents' builds):
+
+| step                                                                         | result                                                                                                                                                       | when (ET)            |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| `aot/build` (C launcher, loader, embedder, interpreter)                      | 24 s                                                                                                                                                         | 11:57:12–11:57:36 AM |
+| the front rebuilt from these sources (`vs --help`)                           | 2,815 s — the builder's own native build inside it (982 C files), then the front's compile and its native build                                              | 11:57:36–12:44:31 PM |
+| run 1: the link's stream, in-process                                         | 142 s · **byte-equal to records.py linkstream's** (7,525 modules, all.rec)                                                                                   | 12:44:46–12:47:08 PM |
+| run 1: the template (every tool compiled and natively built cold)            | 1,316 s · **276a6aab6ac3b6ce, byte-equal to the bash probe's template**, its `.names` and its in-process seal byte-equal too                                 | to 1:09 PM           |
+| run 1: the serving table, in-process                                         | 23 s · byte-equal to serving-table.py's                                                                                                                      |                      |
+| run 1: pairlink `:redef` (native)                                            | rc 0, 175 s, `L 18433143 16601 5 9077`                                                                                                                       |                      |
+| run 1: the image's native build (for its `symtab -`)                         | **failed: the disk** — `error writing to /tmp/cchM6P0Q.s: No space left on device` (the volume at 100 %, 3.7 MB free). Not a product defect                  | 1:27:22 PM           |
+| run 2 (my finished-build C dirs and probe scratch freed): **the first link** | **2,104 s** (its own clock) · `byform VALID: 18433143 B sha 8b219f0337910ae1` · dropdel `--verify` 22,656 of 22,656 reachable · arm check rc 0               | from 1:28:52 PM      |
+| … of which                                                                   | stream 192 s · template 79 s (tools warm) · pairlink 200 s · the image's native build (1,121 C files) and its `symtab -` ~1,150 s · the rest the tools' runs |                      |
+| run 2: THE SESSION's compile over it (vs-embed-native) and the program link  | rc 0, the whole compile **2,209 s** · `twomac.out.wasm` 1,560,529 B · `vs-session-renumber: 14 records renumbered (base 0)`                                  | 1:28:52–2:05:41 PM   |
+
+**A defect found and fixed at the producer** (`vs-tool-src`, src/vs/main/build.vs): a tool's compile validated it
+with its `.names` beside it — vs-aot keys such a module on both (`names:<sha256>`) — and the tool cache then dropped
+the names, so its first run built the whole module again, unnamed. MEASURED in run 1 (the `vs-aot --build` processes, watched): wat-port.wasm,
+kernel-assemble.wasm, bake.wasm and dropdel.wasm each natively built twice (bake: 12:59–1:02 PM as `bake-<key>.<n>.wasm`,
+then 1:03–1:06 PM as `bake-<key>.wasm`). The
+names now move with the module. Read from vs-aot's key code (vs-aot.c native_object); not yet run (the front's
+rebuild is the next launch's).
+
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 
 Branch `native-modc`, after the table.copy unit below. Same box and private cache; one-minute load 4.2 at the end.

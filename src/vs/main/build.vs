@@ -888,8 +888,15 @@
         (do (fs/mkdirs cache)
             (let [tmp (str cache "/" name "-" key "." (fs/unique) ".wasm")
                   r (compile-file (assoc-in ctx [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
+              ;; the names move with the module: vs-aot keys a module with <stem>.names beside it on both (its cache law,
+              ;; "names:<sha256>"), so the compile's validation built the named key, and a tool left without its names
+              ;; was built a second time, whole, unnamed, at its first run. MEASURED (2026-11-24, 12:47 PM–1:05 PM ET, the native
+              ;; session-image link, load 11–20): wat-port.wasm, kernel-assemble.wasm and bake.wasm each built twice
               (if (and (= 0 (:exit r)) (fs/file? tmp))
-                (do (fs/rename tmp out) (fs/unlink (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")) out)
+                (let [tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")]
+                  (fs/rename tmp out)
+                  (when-not (and (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names"))) (fs/unlink tn))
+                  out)
                 (do (err! ctx (:log r)) (errln! ctx (str "vs: the tool " src " did not compile")) nil))))))))
 
 (defn vs-tool
