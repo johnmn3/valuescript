@@ -3098,3 +3098,15 @@ eve's install: 0 traps. Open as before: F2 (its owner's).
   kept unfused: PASS on pair 8 and CP18.
 - Open, in order: matmul 200's ~16 % (the branch's delta; pair 4 measured the same after THE LAZY MARK); the cutter's
   loop in core (10.5 s where the same body as a program defn is 19–22 ms); matmul 500.
+
+### Nov 24, 12:35–12:50 AM ET — stream 3: matmul 200's ~16 % on the branch is F2's release on every `aset`
+
+matmul's hot function compiles identically on CP18 and probe pair 8 (1,067 instructions, 43 loads, 107 calls — box-i32
+48, rt-lng-bits 16, prog--aget--2 6; pair 8 opens two scopes fewer), so the cost is in what it calls.
+`specs/fold-fix/probes/s3/mm_ops.vs`, both pairs, alternating, two rounds, load 0.6–0.9, ns a pass: `(aget (aget m i)
+j)` 2,805 / 2,850 CP18 against 2,814 / 2,963; **`aset` of a double 4,399 / 4,374 against 5,721 / 5,725 (+30 %)**;
+mul-add 4,293 / 4,306 against 4,215 / 4,363; a let per pass 3,208 / 3,103 against 3,097 / 3,174. CP18 is "wave 3 minus
+F2"; the branch carries F2 — an overwritten element released to THE READ FLOOR (tally.vs tl_floor_rel) — so every store
+pays it, and matmul stores one per inner iteration. The same producer as the speed gate's residue: array elements are
+boxes, so a store has an old box to release. The fix named: primitive arrays (double-array, long-array, int-array) hold
+raw 8-byte values — a store releases nothing — a representation change of the kernel's arrays, its own unit.
