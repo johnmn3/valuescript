@@ -1,7 +1,8 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 11:00 AM ET (the native front's remainder: the sections below, newest first); before it,
+Last updated 2026-11-24, 3:00 PM ET (the session image linked natively: the section below); before it, 11:00 AM ET (the
+native front's remainder),
 5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
@@ -91,6 +92,43 @@ shared with other agents' builds):
 | run 2 (my finished-build C dirs and probe scratch freed): **the first link** | **2,104 s** (its own clock) · `byform VALID: 18433143 B sha 8b219f0337910ae1` · dropdel `--verify` 22,656 of 22,656 reachable · arm check rc 0               | from 1:28:52 PM      |
 | … of which                                                                   | stream 192 s · template 79 s (tools warm) · pairlink 200 s · the image's native build (1,121 C files) and its `symtab -` ~1,150 s · the rest the tools' runs |                      |
 | run 2: THE SESSION's compile over it (vs-embed-native) and the program link  | rc 0, the whole compile **2,209 s** · `twomac.out.wasm` 1,560,529 B · `vs-session-renumber: 14 records renumbered (base 0)`                                  | 1:28:52–2:05:41 PM   |
+
+**The bar, against `bin/vs`** (its own cache, `XDG_CACHE_HOME` empty of images; the same program, the same kernel leg):
+
+| step                                                                                                | result                                                                                                                                                                                          | when (ET)          |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| bash run 1: `bin/vs compile` links its own image (`records.py linkstream` + `byform-link` `:redef`) | **stopped by its price guard** at 1,048 s (2× `link-redef`): its template 878 s, its tools compiled cold — this harness's `VS_COMPILE_CACHE=0` reached bake-cut's own `vs compile`s; load 17–20 | 2:05:58–2:23:53 PM |
+| the bash cache warmed (bake-cut's three compiles, the link's four tools), the leak removed          | 451 s                                                                                                                                                                                           | 2:25:14–2:32:45 PM |
+| bash run 2                                                                                          | **stopped by its price guard** again (1,066 s): template 497 s, pairlink 350 s at load 18–20, killed in the seal's VS sha256 of the image                                                       | 2:33:11–2:50:57 PM |
+| bash run 2's pairlink output against the native link's image                                        | **`all.wasm` byte-equal to the native `byform.wasm` (8b219f0337910ae1), its `.names` too**                                                                                                      | 2:49 PM            |
+| its last two steps run as byform-link runs them (`all.wasm symtab -`, the symtab tool's `seal`)     | 139 s · **`all.symtab` byte-equal to the native link's in-process seal**; the three placed in the bash's cache, where its link would put them                                                   | 2:51:19–2:53:38 PM |
+| `bin/vs compile twomac.vs -o …` over it (vs-embed)                                                  | rc 0, 150 s                                                                                                                                                                                     | 2:53:38–2:56:08 PM |
+| **the two modules**                                                                                 | **byte-identical**: 1,560,529 B, sha 8eaa6a1962f4f0b9, `.names` identical, the session's stderr rows equal; the module prints `42`, `two macros`                                                | 2:56 PM            |
+
+So the bar holds on the bytes: the native front's own link makes the image the bash's link makes (byte for byte,
+through pairlink and the seal), and the module compiled over it is bin/vs's. What the bash run did not finish on this
+box is its own price guard's, at a load the ledger's `link-redef` row (524 s) was not measured under; its image was
+already made. **The first link, natively: 2,104 s** at load 18–21, of which the image's native build (~1,150 s) is the
+object THE SESSION loads anyway; with the tools already built and compiled (run 2) the template is 79 s.
+
+**The change's own test, not green here:** `bin/vs test main_test` (2:56:59–3:08:15 PM ET) **WALLED** at its 600 s compile
+bound, `VS-TEST: files=1 pass=0 fail=0 walled=1`, at load 20–31 (the file's header measured its compile at 133–185 s at
+load 6–11). Not re-run at the same load (rule 7). A program with the test's serving assertions was stopped at the
+wind-down before it printed.
+
+**Handoff (wind-down, 3:12 PM ET), the remaining steps:**
+
+1. `vs test main_test` on a quieter box: `the-session-image-link` (the preflight, `ports`, `fn-type`, `file-sigs`;
+   expected values the Python's own) and the file's other deftests.
+2. The `vs-tool-src` names fix runs at the front's next rebuild (any `aot/out/vs` launch rebuilds it: its sources
+   changed); check that a tool's first run then hits vs-aot's cache (one `--build` per tool, not two).
+3. A bash `macro_image_link` end to end on a box where its price guard holds (`link-redef` 524 s): both runs here
+   stopped at 1,048 s (2x the row) at load 17–20; the image they made up to the stop is byte-equal to the native one.
+4. CP19 (the landing) carries this branch's corpus change: `vs.wasm.encode`'s two ops, its three changed records, and
+   the 82 `vs.kernel.wasm.mesh` records re-minted by `kernel-records` over the landed builder (their minter now is
+   the probe builder 03c9f59e414cb1e0). The committed `kernel.wasm` (ad3b0e7f) predates `hm_cur_init`; until the
+   landing's kernel rebuild, every link of these records (bash or native) needs the kleg leg (cc4bbbed) swapped in.
+5. `toolchain/serving-table.py` stays while bake-cut calls it; bake-cut's call can move to `serving-table.vs`.
 
 **A defect found and fixed at the producer** (`vs-tool-src`, src/vs/main/build.vs): a tool's compile validated it
 with its `.names` beside it — vs-aot keys such a module on both (`names:<sha256>`) — and the tool cache then dropped
@@ -238,6 +276,9 @@ core, the launcher, the lib_chain sources). eve's network itself stays bb (eve's
 ported here; the A/B it would take is the endpoints' answers against launch.py's over one `bb net:local`.
 
 ## The session image when none is given: the link half is not finished in .vs — what is missing, measured (10:20–10:30 AM ET, 2026-11-24)
+
+**Closed 2026-11-24, 3:00 PM ET** by the section at the top ("The session image linked natively"): encode.vs's two ops,
+the mesh records, the serving table in .vs and vs.main.seslink — the front links the image itself.
 
 Branch `native-front` (from `6843e538c5`). With no `VS_CLI_SESSION_IMAGE` and no image in the box cache, vs.main's
 compile-session still exits 3 where the bash links one (`macro_image_link`: `records.py linkstream` +
