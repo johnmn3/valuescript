@@ -8,23 +8,35 @@
                                            exit 1 (a line on stderr) when a stale record is of no known family.
                                            <check-out>: the records check's output over <tree>/records (its
                                            RECORDS-STALE / RECORDS-DOUBLED lines); <tree> defaults to `.`
-     vs-build mint <repo> <cwd> <work-dir> <out-root> [options] core|universe|<path>=<logical> …
+     vs-build mint <tree> <cwd> <work-dir> <out-root> [options] core|universe|<path>=<logical> …
                                            mint-records' run: its options, refusals and lines, the reference's reuse and
-                                           the product's copy; <repo> holds `vs/`, <cwd> resolves relative paths
+                                           the sessions (vs.host proc) and the product's copy;
+                                           <tree> the tree mint-records lives in, <cwd> resolves relative paths
      vs-build probes <work>                pmint2.py plan2's parse probes' inputs under <work>/parseprobe/<stem>/
      vs-build plan2 <work> <jobs> <out>    pmint2.py plan2 over <work>'s reference dumps and the probes' walls
                                            (<work>/parseprobe/<stem>/wall); PMINT2_RATE_FACTOR (WASI env) as pmint2.py's
      vs-build tasks <work> <plan> <jobs>   pmint2.py run2's tasks: each closure checked, each worker input written to
                                            <work>/par2/f<i>t<j>/ses/, the `RUN2:` line, the tasks longest first
 
-   Where Python or bash spawns a process — a session (a probe, a file mint, a task), the builder's precompile, the
-   records check and write, the kernel census, the harvest, the eve mint, linkstream, the link, the land — this program
-   names it (a SPAWN line; `mint` stops with exit 3): spawning is the launcher's capability (BUILD-CUTOVER.md C9). Run
-   compiled, with `/` preopened (`wasmtime run … --dir /::/`). Exit 0 · 1 a refusal · 2 usage · 3 a spawn reached.
+     vs-build build <tree> [--plan] [--jobs N] [--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]
+                                           toolchain/vs-build's run: the kernel ports beside session-start.vs's harvest
+                                           (VS_HOST_CMD runs it: default `vs-aot --host --inherit-env --dir /::/`), the
+                                           check, the link and the land — each tool spawned with its argv, cwd and env
+     vs-build eve-mint <tree> <list> <out-root> [<work>]
+                                           toolchain/eve-mint: one form a request on the macro image's session, the
+                                           family's records replaced, write --forms, stamps, check
+
+   `mint` runs its sessions and the builder's precompile through vs.host's proc family (the native host:
+   `vs-aot --host --dir /::/ vs-build.wasm …`), `jobs` at a time, and writes, stamps and checks the records in process
+   (vs.toolchain.records) — pmint2.py's / pmint.py's argv, cwd, stdin and outputs; `mint --partition` runs plan2's
+   probes, run2's tasks, merge2 and the verify the same way. `probes` and `tasks` only write their inputs and print the
+   sessions as SPAWN lines (the partitioned mint runs them). Exit 0 · 1 a refusal · 2 usage.
    Solution code (rule 16): every computation here is the language's own."
   {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
+            [vs.toolchain.records :as records]
+            [vs.host :as host]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.text :as text]
             [vs.file :as file]))
@@ -89,8 +101,9 @@
           (mp/buf-str out)))))
 
 (defn stale-names
-  "the names the check's RECORDS-STALE and RECORDS-DOUBLED lines name, in order"
-  [text]
+  "the names the check's RECORDS-STALE and RECORDS-DOUBLED lines name, in order; py?: the lines records.py printed (a
+   name read as latin-1 and printed as UTF-8, read back), else the in-process check's (the names' own bytes)"
+  [text py?]
   (let [n (count text) out (mp/buf)]
     (loop [p 0]
       (when (< p n)
@@ -99,10 +112,10 @@
           (cond
             (mp/starts-with? line "RECORDS-STALE ")
             (let [rest (subs line 14) sp (let [i (.indexOf rest " ")] (if (< i 0) (count rest) i)) t (subs rest 0 sp)]
-              (mp/buf-add! out (latin1-of-utf8 (if (mp/starts-with? rest (str t " built against an older ")) t (subs t 0 (dec (count t)))))))
+              (mp/buf-add! out ((if py? latin1-of-utf8 identity) (if (mp/starts-with? rest (str t " built against an older ")) t (subs t 0 (dec (count t)))))))
             (mp/starts-with? line "RECORDS-DOUBLED ")
             (let [rest (subs line 16) sp (let [i (.indexOf rest " ")] (if (< i 0) (count rest) i))]
-              (mp/buf-add! out (latin1-of-utf8 (subs rest 0 sp)))))
+              (mp/buf-add! out ((if py? latin1-of-utf8 identity) (subs rest 0 sp)))))
           (recur (inc e)))))
     out))
 
@@ -110,7 +123,7 @@
   "every record of the tree (records.py all_defs: <root>/<ns>/<name>/record, a namespace dir not starting with `.`)
    -> [names sources]: each record's `name` line and its last `source` line's first field (records.py read_record)"
   [root]
-  (let [names (mp/buf) srcs (mp/buf)
+  (let [names (mp/buf) srcs (mp/buf) dirs (mp/buf)
         pre (str root "/") np (count pre)]
     (doseq [p (file-seq root)]
       (let [n (count p)]
@@ -127,8 +140,8 @@
                             (= tok "source") (recur (inc e) name (let [z (let [i (if (< (inc sp) e) (mp/index-of (subs t (inc sp) e) " " 0) -1)] (if (< i 0) e (+ (inc sp) i)))]
                                                                    (subs t (min (inc sp) e) z)))
                             :else (recur (inc e) name src)))
-                    (do (mp/buf-add! names name) (mp/buf-add! srcs src))))))))))
-    [names srcs]))
+                    (do (mp/buf-add! names name) (mp/buf-add! srcs src) (mp/buf-add! dirs (subs p 0 (- n 7))))))))))))
+    [names srcs dirs]))
 
 (def kernel-ports (mapv (fn [p] (str "src/vs/kernel/wasm/" p ".vs")) ["boot" "slab_io" "vars" "program_runtime" "closures"]))
 
@@ -154,12 +167,12 @@
 
 (defn plan
   "the stale set by file: [[kind source count] …] sorted by source (a record no tree record names: source `None`)"
-  [tree check-text]
+  [tree check-text py?]
   (let [[names srcs] (record-sources (str tree "/records"))
         tab (mp/name-table (aget names 0) (mp/buf-n names))
         eve (let [t (file/read-file (str tree "/toolchain/eve-closure.txt"))]
               (lines-of t))
-        stale (stale-names check-text)
+        stale (stale-names check-text py?)
         ;; per source, its distinct names
         by (loop [i 0 acc {}]
              (if (< i (mp/buf-n stale))
@@ -276,12 +289,180 @@
   (println (str "MINT-RECORDS-SPAWN: " what " — a host spawn (the launcher's capability); stopping here"))
   (System/exit 3))
 
+;; ── sessions, run by the host (vs.host proc: the native host's process family) ──────────────────────────────────
+
+(def wasm-flags ["-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y" "-W" "max-wasm-stack=67108864"])
+
+(defn- now-s [] (/ (System/currentTimeMillis) 1000.0))
+
+(defn- secs [t0] (- (now-s) t0))
+
+(defn- f1 [x] (mp/py-fixed x 1))
+
+(defn ensure-cwasm
+  "pmint2.py ensure_cwasm: the builder's digest-keyed .cwasm under cache (`wasmtime compile` once per builder sha256)
+   -> [path seconds]"
+  [cache builder]
+  (mp/mkdir! cache)
+  (let [out (str cache "/builder-" (sha-file builder) ".cwasm")]
+    (if (exists? out)
+      [out 0.0]
+      (let [tmp (str out ".tmp-" (System/currentTimeMillis)) t0 (now-s)
+            r (host/proc-run (into (into ["wasmtime" "compile"] wasm-flags) [builder "-o" tmp]))]
+        (when (not= (:exit r) 0) (fail (str "wasmtime compile of builder failed rc=" (:exit r))))
+        (wasi/path-rename tmp out)
+        [out (secs t0)]))))
+
+(defn run-sessions!
+  "each spec {:builder :dir :stem :pre} a whole-file session — `wasmtime run <flags> [--allow-precompiled] --dir <dir>::/
+   <builder> session <stem>`, cwd the dir, stdin its in.txt, stdout ses.out, stderr ses.err (pmint.py run_session /
+   pmint2.py run_session2) — `jobs` at a time, in the specs' order; (done spec rc wall) as each ends"
+  [jobs specs done]
+  (let [n (count specs)]
+    (loop [nx 0 running {}]
+      (cond
+        (and (< nx n) (< (count running) jobs))
+        (let [spec (nth specs nx) builder (:builder spec) dir (:dir spec) stem (:stem spec) pre (:pre spec)
+              argv (-> ["wasmtime" "run"] (into wasm-flags) (into (if pre ["--allow-precompiled"] []))
+                       (into ["--dir" (str dir "::/") builder "session" stem]))
+              id (host/proc-spawn argv {:cwd dir :in :text :in-text (file/read-file (str dir "/in.txt"))
+                                        :out :file :out-file (str dir "/ses.out") :err :file :err-file (str dir "/ses.err")})]
+          (recur (inc nx) (assoc running id [spec (now-s)])))
+        (seq running)
+        (let [r (host/proc-wait nil) [spec t0] (get running (:id r))]
+          (done spec (:exit r) (secs t0))
+          (recur nx (dissoc running (:id r))))
+        :else nil))))
+
+(defn- count-rows
+  "pmint.py count_rows: the lines of <dir>/ses.out starting `<tag> `, -1 when there is none"
+  [dir tag]
+  (let [t (try (file/read-file (str dir "/ses.out")) (catch Exception e nil))]
+    (if (nil? t)
+      -1
+      (let [n (count t) pre (str tag " ")]
+        (loop [p 0 c 0]
+          (if (>= p n)
+            c
+            (let [e (let [i (mp/index-of t "\n" p)] (if (< i 0) n i))]
+              (recur (inc e) (if (mp/starts-with? (subs t p (min e (+ p 2))) pre) (inc c) c)))))))))
+
+(defn- prepare-dump!
+  "a reference dump's dir for one file (pmint.py do_serial / pmint2.py do_files): the last session's outputs removed,
+   the source copied, meta.json and in.txt written"
+  [d srcpath logical base]
+  (mp/mkdir! d)
+  (doseq [j (mp/list-dir d)]
+    (when (or (and (mp/starts-with? j "m") (>= (count j) 5) (= (subs j (- (count j) 5)) ".wasm")) (= j "p.rec") (= j "ses.out") (= j "ses.err"))
+      (mp/delete! (str d "/" j))))
+  (file/write-file (str d "/" base) (file/read-file srcpath))
+  (file/write-file (str d "/meta.json") (str "{\"logical\": " (mp/json-str logical) ", \"base\": " (mp/json-str base) "}"))
+  (file/write-file (str d "/in.txt") (mp/load-in-txt base)))
+
+;; JSON with indent=1, as json.dump(…, indent=1) writes the work dir's state: [:obj [k v] …] · a vector · a string ·
+;; an integer · [:float x] · [:raw text] (a value read and written back as it was)
+(defn- pj [v ind]
+  (let [pad (fn [k] (apply str (repeat k " ")))]
+    (cond
+      (string? v) (mp/json-str v)
+      (and (vector? v) (= (first v) :obj))
+      (if (= (count v) 1) "{}"
+          (str "{\n" (apply str (interpose ",\n" (map (fn [[k x]] (str (pad (inc ind)) (mp/json-str k) ": " (pj x (inc ind)))) (rest v))))
+               "\n" (pad ind) "}"))
+      (and (vector? v) (= (first v) :float)) (mp/py-repr (second v))
+      (and (vector? v) (= (first v) :raw)) (second v)
+      (vector? v) (if (empty? v) "[]" (str "[\n" (apply str (interpose ",\n" (map (fn [x] (str (pad (inc ind)) (pj x (inc ind)))) v))) "\n" (pad ind) "]"))
+      :else (str v))))
+
+(defn- write-json! [p v] (file/write-file p (pj v 0)))
+
+(defn- raw-rows
+  "serial-rows.json's rows as [:obj [k [:raw text]] …] (Python's load and dump give each scalar back as it was written)"
+  [work]
+  (try (let [s (file/read-file (str work "/serial-rows.json"))]
+         (mapv (fn [p] (into [:obj] (map (fn [[k at]] [k [:raw (subs s at (b/json-skip s at))]]) (b/json-entries s p))))
+               (b/json-array-positions s 0)))
+       (catch Exception e [])))
+
+(defn- row-get [row k] (some (fn [[rk v]] (when (= rk k) v)) (rest row)))
+
+(defn- prev-walls
+  "mint-records prev_walls: file -> its last session wall"
+  [work]
+  (into {} (map (fn [r] [(b/json-str (second (row-get r "file")) 0) (mp/parse-float (second (row-get r "wall")))]) (raw-rows work))))
+
+(defn- write-records!
+  "records.py write of each file's dump into root (request 1 its whole file), then stamps and check (in process:
+   vs.toolchain.records) -> the check's exit (1 stale or doubled)"
+  [vsdir sroot root files minter]
+  (doseq [[_ logical base] files]
+    (let [d (str sroot "/" (stem-of base))]
+      (records/write vsdir d (str d "/ses.out") root [(str "1=" logical ":" base) (str "--minter=" minter)] nil)))
+  (records/stamps vsdir root)
+  (records/check vsdir root nil))
+
+(defn- py-str-list [xs] (str "[" (apply str (interpose ", " (map text/quote-str xs))) "]"))
+
+(defn do-files
+  "pmint2.py do_files: one whole-file session per file on the precompiled builder, `jobs` at a time, longest first (the
+   previous mint's wall, else the source's size); then write, stamps, check into out-root -> the rows"
+  [vsdir work out-root builder jobs files prev minter]
+  (let [[cwasm built] (ensure-cwasm (str work "/cache") builder)
+        _ (println (str "FILES builder: " cwasm " (precompile " (f1 built) "s, once per builder sha)"))
+        sroot (str work "/serial")
+        o (b/sort-indices (fn [i j] (let [a (nth files i) c (nth files j)
+                                          wa (get prev (second a) 0.0) wc (get prev (second c) 0.0)]
+                                      (or (> wa wc) (and (not (< wa wc)) (> (mp/file-size (first a)) (mp/file-size (first c)))))))
+                          (count files))
+        order (mapv (fn [k] (nth files (aget o k))) (range (count files)))
+        rows (atom [])]
+    (mp/mkdir! sroot)
+    (doseq [[srcpath logical base] order] (prepare-dump! (str sroot "/" (stem-of base)) srcpath logical base))
+    (let [t0 (now-s)]
+      (run-sessions! jobs (mapv (fn [[_ logical base]] {:builder cwasm :dir (str sroot "/" (stem-of base)) :stem (stem-of base) :pre true :file logical}) order)
+                     (fn [spec rc wall]
+                       (let [e (count-rows (:dir spec) "E")]
+                         (swap! rows conj [:obj ["file" (:file spec)] ["rc" rc] ["wall" [:float wall]] ["errors" e] ["dir" (:dir spec)] ["jobs" jobs]])
+                         (println (str "FILES " (:file spec) ": rc " rc " · session " (f1 wall) "s · E " e)))))
+      (let [sessions (secs t0)
+            bad (keep (fn [r] (when (or (not= (row-get r "rc") 0) (not= (row-get r "errors") 0)) (row-get r "file"))) @rows)]
+        (when (seq bad) (fail (str "file sessions failed: " (py-str-list bad))))
+        (let [t1 (now-s) rc (write-records! vsdir sroot out-root files minter)]
+          (println (str "FILES: sessions " (f1 sessions) "s wall (" (f1 (reduce + 0.0 (map (fn [r] (second (row-get r "wall"))) @rows)))
+                        "s summed, jobs " jobs ") · write+stamps+check " (f1 (secs t1)) "s"))
+          (when (not= rc 0) (fail "file-parallel tree check failed"))
+          @rows)))))
+
+(defn do-serial
+  "pmint.py do_serial at jobs 1 (mint-records --serial): the whole-file sessions on the builder itself, the SERIAL lines
+   by file, then write, stamps, check -> the rows"
+  [vsdir work out-root builder files minter]
+  (let [sroot (str work "/serial") rows (atom [])]
+    (mp/mkdir! sroot)
+    (doseq [[srcpath logical base] files]
+      (let [d (str sroot "/" (stem-of base))]
+        (prepare-dump! d srcpath logical base)
+        (run-sessions! 1 [{:builder builder :dir d :stem (stem-of base) :pre false}]
+                       (fn [spec rc wall]
+                         (swap! rows conj [:obj ["file" logical] ["rc" rc] ["wall" [:float wall]] ["errors" (count-rows d "E")] ["dir" d]])))))
+    (doseq [r (b/sort-by-index (fn [x y] (< (b/cmp-bytes (row-get x "file") (row-get y "file")) 0)) @rows)]
+      (println (str "SERIAL " (row-get r "file") ": rc " (row-get r "rc") " · wall " (f1 (second (row-get r "wall"))) "s · E rows " (row-get r "errors")))
+      (when (or (not= (row-get r "rc") 0) (not= (row-get r "errors") 0)) (fail (str "serial session failed for " (row-get r "file")))))
+    (when (not= (write-records! vsdir sroot out-root files minter) 0) (fail "serial tree check failed"))
+    @rows))
+
+(defn- files-state [bsha files] [:obj ["builder_sha" bsha] ["files" (vec files)]])
+
+(declare partition!)
+
 (defn mint
   "toolchain/mint-records' run, its decisions in the language: the arguments, the refusals, the mode, the reference's
-   reuse and the product's copy; where a session must run, the spawn it needs is named (exit 3). repo: the directory
-   holding `vs/` (mint-records' REPO); cwd: the directory relative paths are taken against"
-  [repo cwd args]
+   reuse, the sessions (vs.host proc), the records written in process (vs.toolchain.records) and the product's copy.
+   tree: the tree mint-records lives in (its REPO is tree's parent, its sets REPO/vs/<logical>); cwd: the directory
+   relative paths are taken against. --partition: plan2 with its probes, run2, merge2, verify"
+  [tree cwd args]
   (let [t-all (System/currentTimeMillis)
+        repo (let [i (.lastIndexOf tree "/")] (if (<= i 0) "/" (subs tree 0 i)))
         work (normpath cwd (nth args 0)) out-root (normpath cwd (nth args 1))
         [builder jobs serial fresh into partition specs]
         (loop [i 2 builder (str repo "/vs/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
@@ -301,7 +482,8 @@
       (binding [*out* *err*]
         (print (str "DECOMMISSIONED: this is being decommissioned - use the fast path.\n"
                     "  A file mint into the records tree is the old harvest. Write the edited files' records through THE SESSION:\n"
-                    "    python3 vs/toolchain/session-start.py harvest " (apply str (interpose " " specs)) "\n"
+                    "    vs-aot --host --inherit-env --dir /::/ \"$(vs/scripts/vs-wasm-leg --tool session-start)\" --root \"$PWD\" harvest "
+                    (apply str (interpose " " specs)) "\n"
                     "  (vs/docs/procedure.md §1 step 5; ~10x faster, the same records). A kernel port is encoded by its own tool.\n"
                     "  Override, with the reason named in your commit: VS_DECOMMISSIONED_FLOW=1\n"))
         (flush))
@@ -314,25 +496,892 @@
                  "--into-existing for per-def replacement)")))
     (mp/mkdir! work)
     (let [files (resolve-files repo cwd specs)
-          bsha (sha-file builder)]
+          bsha (sha-file builder)
+          vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
+          rs (str work "/root-serial")
+          wall (fn [] (f1 (/ (- (System/currentTimeMillis) t-all) 1000.0)))]
       (println (str "MINT-RECORDS: builder " builder " sha256 " (subs bsha 0 12) "… · " (count files) " file(s) · jobs " jobs
                     " · mode " (if serial "serial" "parallel")))
-      (when serial (spawn-gap (str "the serial mint: one whole-file session per file at jobs 1 over " (count files) " file(s)")))
+      (when serial
+        (file/write-file (str work "/builder.txt") builder)
+        (let [rows (do-serial vsdir work out-root builder files bsha)]
+          (write-json! (str work "/serial-rows.json") rows)
+          (write-json! (str work "/files.json") (files-state bsha files))
+          (println (str "MINT-RECORDS-SERIAL: wall " (wall) "s · tree at " out-root " · session wall-sum "
+                        (f1 (reduce + 0.0 (map (fn [r] (second (row-get r "wall"))) rows))) "s"))
+          (System/exit 0)))
       (let [t (state-text work)]
         (when (and (some? t) (not= (state-get t "files") files))
           (println "MINT-RECORDS: file set differs from the recorded one — clearing the reference state (serial/, par2/, root-serial/, plan + rows)")
           (doseq [sub ["serial" "par2" "root-serial" "plan2.json" "serial-rows.json"]] (delete-tree! (str work "/" sub)))))
-      (let [cur (and (not fresh) (reference-current? work bsha files))
-            changed (if cur (stale-files work files) files)]
-        (cond
-          (not cur) (spawn-gap (str "the reference mint: " (count files) " whole-file session(s), file-parallel, jobs " jobs))
-          (seq changed) (spawn-gap (str "the reference refresh: " (count changed) " changed file(s) ("
-                                        (apply str (interpose ", " (map second changed))) "), file-parallel, jobs " jobs))
-          :else (println "MINT-RECORDS: reference dump reused (builder sha + every copied source byte-identical to the live tree)"))
-        (when partition (spawn-gap "the partitioned path: plan2's parse probes, then run2's sessions"))
-        (copy-tree! (str work "/root-serial") out-root)
-        (println (str "MINT-RECORDS: wall " (mp/py-fixed (/ (- (System/currentTimeMillis) t-all) 1000.0) 1)
-                      "s (file sessions 0.0s · incremental: the current reference shipped as the product) · tree at " out-root))))))
+      (let [t0 (now-s)
+            cur (and (not fresh) (reference-current? work bsha files))
+            changed (if cur (stale-files work files) files)
+            serial-s
+            (cond
+              (not cur)
+              (let [walls (prev-walls work)]
+                (delete-tree! rs)
+                (file/write-file (str work "/builder.txt") builder)
+                (let [rows (do-files vsdir work rs builder jobs files walls bsha)]
+                  (write-json! (str work "/serial-rows.json") rows)
+                  (write-json! (str work "/files.json") (files-state bsha files)))
+                (let [s (secs t0)]
+                  (println (str "MINT-RECORDS: reference minted (file-parallel, jobs " jobs ") in " (f1 s) "s (tree at " rs ")"))
+                  s))
+              (seq changed)
+              (let [rows (do-files vsdir work rs builder jobs changed (prev-walls work) bsha)
+                    old (raw-rows work)
+                    fname (fn [r] (let [v (row-get r "file")] (if (string? v) v (b/json-str (second v) 0))))
+                    merged (reduce (fn [acc r] (let [i (loop [i 0] (cond (= i (count acc)) -1 (= (fname (nth acc i)) (fname r)) i :else (recur (inc i))))]
+                                                 (if (< i 0) (conj acc r) (assoc acc i r))))
+                                   old rows)
+                    s (secs t0)]
+                (write-json! (str work "/serial-rows.json") merged)
+                (println (str "MINT-RECORDS: reference refreshed for " (count changed) " changed file(s) ("
+                              (apply str (interpose ", " (map second changed))) ") in " (f1 s) "s — the other "
+                              (- (count files) (count changed)) " file(s) reused their dumps"))
+                s)
+              :else
+              (do (println "MINT-RECORDS: reference dump reused (builder sha + every copied source byte-identical to the live tree)")
+                  0.0))]
+        (when (and partition cur)
+          (partition! {:vsdir vsdir :work work :out-root out-root :builder builder :jobs jobs :minter bsha :t-all t-all :serial-s serial-s})
+          (System/exit 0))
+        (copy-tree! rs out-root)
+        (if (not cur)
+          (do (println (str "MINT-RECORDS-COLD: no reusable reference — shipped the whole-file sessions' tree (file-parallel, the "
+                            "serial reference's own unit) as the product and banked the reference dump at " rs "; the next mint in "
+                            "this work dir re-runs only the files whose bytes changed"))
+              (println (str "MINT-RECORDS: wall " (wall) "s (file sessions " (f1 serial-s) "s · cold: reference tree shipped as "
+                            "product, reference banked) · tree at " out-root)))
+          (println (str "MINT-RECORDS: wall " (wall) "s (file sessions " (f1 serial-s)
+                        "s · incremental: the current reference shipped as the product) · tree at " out-root)))))))
+
+(defn- split-words "the space-separated words of t" [t]
+  (let [n (count t)]
+    (loop [p 0 out []]
+      (if (>= p n) out
+          (let [e (let [i (mp/index-of t " " p)] (if (< i 0) n i))]
+            (recur (inc e) (if (> e p) (conj out (subs t p e)) out)))))))
+
+;; ── one build (toolchain/vs-build's run): the stale set, the kernel ports beside the corpus harvest, the check, the
+;; link and the land — each tool vs-build runs spawned through vs.host proc with its argv, cwd and env ────────────────
+
+(defn- say [& xs] (println (str "VS-BUILD " (apply str xs) " (" (et-clock (System/currentTimeMillis)) ")")))
+
+(defn- mkdirs! [p] (loop [i 1] (let [j (mp/index-of p "/" i)] (when (>= j 0) (mp/mkdir! (subs p 0 j)) (recur (inc j))))) (mp/mkdir! p))
+
+(defn- last-line
+  "tail -1 of a text: its last line (a trailing line end ignored)"
+  [t]
+  (let [t (if (and (> (count t) 0) (= (.charCodeAt t (dec (count t))) 10)) (subs t 0 (dec (count t))) t)
+        i (.lastIndexOf t "\n")]
+    (if (< i 0) t (subs t (inc i)))))
+
+(defn- text-lines [t] (let [n (count t)] (loop [p 0 out []] (if (>= p n) out (let [e (let [i (mp/index-of t "\n" p)] (if (< i 0) n i))] (recur (inc e) (conj out (subs t p e))))))))
+
+(defn- run-log!
+  "runs argv (opts: :cwd :env) with stdout and stderr into the log file `log` (a shell's `> log 2>&1`: the two as one
+   text, stdout first) -> the exit code"
+  [argv opts log]
+  (let [r (host/proc-run argv (merge opts {:in :null :out :capture :err :capture}))]
+    (file/write-file log (str (or (:out r) "") (or (:err r) "")))
+    (:exit r)))
+
+(defn- contains-text? [t x] (>= (mp/index-of t x 0) 0))
+
+(defn- kernel-leg
+  "toolchain/vs-build kernel_leg: kernel-encode.vs compiled once into <W>/ke.wasm, then per stale kernel port the census
+   (K1, N jobs) → dsl-emit + wat2wasm → kernel-encode-parity → kernel-records -> [rc the leg's output]"
+  [tree w ports jobs minter]
+  (let [out (mp/buf) say! (fn [s] (mp/buf-add! out (str s "\n")))
+        kdir (str tree "/.work/vs-build-k") ke (str w "/ke.wasm")]
+    (if (and (not (> (mp/file-size ke) 0))
+             (not= 0 (run-log! [(str tree "/bin/vs") "compile" "toolchain/kernel-encode.vs" "-o" ke] {:cwd tree} (str w "/ke.log"))))
+      (do (say! (str "vs-build: kernel-encode did not compile (" w "/ke.log)")) [1 (mp/buf-str out)])
+      (do
+        (mkdirs! kdir)
+        (file/write-file (str kdir "/ke.wasm") (file/read-file ke))
+        (loop [ps ports]
+          (if (empty? ps)
+            [0 (mp/buf-str out)]
+            (let [port (first ps) p (let [b (basename port)] (subs b 0 (- (count b) 3)))
+                  d (str ".work/vs-build-k/" p) ns (str "vs.kernel.wasm." (apply str (map (fn [i] (if (= (.charCodeAt p i) 95) "-" (subs p i (inc i)))) (range (count p)))))
+                  cl (str w "/census-" p ".log") pl (str w "/parity-" p ".log") el (str w "/emit-" p ".log") rl (str w "/records-" p ".log")
+                  _ (mp/delete! (str tree "/" d "/encode.out"))
+                  crc (run-log! ["bash" "toolchain/kernel-census" port "k1" ".work/vs-build-k/ke.wasm" d]
+                                {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_CENSUS_JOBS" (str jobs)}} cl)
+                  ctext (file/read-file cl)]
+              (cond
+                (not= crc 0) (do (say! (str "vs-build: census " p " (" cl ")")) [1 (mp/buf-str out)])
+                (not (contains-text? ctext "refused 0 · failed 0")) (do (say! (str "vs-build: census " p ": " (last-line ctext))) [1 (mp/buf-str out)])
+                :else
+                (let [ok (and (= 0 (run-log! ["bash" "toolchain/dsl-emit" (str d "/wat-port.wasm") port (str d "/port.wat") (str d "/emit")]
+                                             {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} el))
+                              (let [r (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" (str d "/port.wat") "-o" (str d "/port.wasm")]
+                                                     {:cwd tree :out :capture :err :capture})]
+                                (mp/buf-add! out (str (or (:out r) "") (or (:err r) "")))
+                                (= 0 (:exit r)))
+                              (= 0 (run-log! ["python3" "toolchain/kernel-encode-parity" (str d "/port.wasm") (str d "/encode.out")] {:cwd tree} pl)))]
+                  (cond
+                    (not ok) (do (say! (str "vs-build: parity " p ": " (try (last-line (file/read-file pl)) (catch Exception e "")))) [1 (mp/buf-str out)])
+                    (not= 0 (run-log! ["python3" "toolchain/kernel-records" port ns d (str d "/encode.out") minter "records"] {:cwd tree} rl))
+                    (do (say! (str "vs-build: kernel-records " p " (" rl ")")) [1 (mp/buf-str out)])
+                    :else
+                    (let [cline (last-line ctext) di (mp/index-of cline "· defns" 0)]
+                      (say! (str "kernel " p ": " (if (>= di 0) (subs cline (+ di 3)) cline) " · " (last-line (file/read-file pl))))
+                      (recur (rest ps)))))))))))))
+
+(def corpus-order ["reader" "ir" "analyzer_scope" "macros" "analyzer" "core" "jit/wasm_numtype" "jit/wasm_builder" "jit_wasm"
+                   "jit/runtime_abi" "compiler_utils" "wasm/backend" "wasm/encode"])
+
+(defn- harvest-argv
+  "the corpus leg's session (toolchain/vs-build corpus_leg: session-start's harvest of every stale corpus file, in
+   corpus order) as session-start.vs runs it under the native host, or nil when no corpus file is stale"
+  [tree root w files host-cmd ss]
+  (let [stale (set files)
+        specs (vec (keep (fn [c] (let [f (str "src/vs/" c ".vs")] (when (contains? stale f) (str root "/vs/" f "=" f)))) corpus-order))]
+    (when (seq specs)
+      (-> host-cmd (into [ss "--root" root "--work" (str w "/harvest") "harvest"]) (into specs)))))
+
+(defn build
+  "toolchain/vs-build's run: [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel]
+   [--tests <names>] over the tree"
+  [tree args]
+  (let [[plan? jobs link land src kernel tests]
+        (loop [a args plan? false jobs nil link nil land false src nil kernel false tests nil]
+          (if (empty? a)
+            [plan? jobs link land src kernel tests]
+            (let [x (first a)]
+              (cond (= x "--plan") (recur (rest a) true jobs link land src kernel tests)
+                    (= x "--jobs") (recur (drop 2 a) plan? (second a) link land src kernel tests)
+                    (= x "--link") (recur (drop 2 a) plan? jobs (second a) land src kernel tests)
+                    (= x "--land") (recur (drop 3 a) plan? jobs (second a) true (nth (vec a) 2) kernel tests)
+                    (= x "--kernel") (recur (rest a) plan? jobs link land src true tests)
+                    (= x "--tests") (recur (drop 2 a) plan? jobs link land src kernel (second a))
+                    :else (fail (str "vs-build: unknown argument " x))))))
+        jobs (or jobs (trimmed (or (:out (host/proc-run ["nproc"] {:out :capture})) "4")))
+        w (str tree "/.work/vs-build") root (str tree "/.work/layout")
+        _ (mkdirs! w) _ (mkdirs! root)
+        _ (host/proc-run ["ln" "-sfn" "../.." (str root "/vs")])
+        rows (plan tree (with-out-str (records/check tree (str tree "/records") nil)) false)
+        _ (file/write-file (str w "/plan") (apply str (map (fn [[k s n]] (str k " " s " " n "\n")) rows)))]
+    (say "stale set: " (reduce + 0 (map (fn [r] (nth r 2)) rows)) " records in " (count rows) " files")
+    (doseq [[k s n] rows] (println (str "  " k " " s " " n)))
+    (when (some (fn [r] (= (first r) "other")) rows) (fail "vs-build: a stale record of no known family (above): re-mint it by hand"))
+    (when plan? (System/exit 0))
+    (let [minter (sha-file (str tree "/src/vs/kernel/wasm/valuescript.wasm"))
+          of (fn [kind] (vec (keep (fn [[k s _]] (when (= k kind) s)) rows)))
+          host-cmd (let [h (System/getenv "VS_HOST_CMD")] (if (and h (not= h "")) (split-words h) ["vs-aot" "--host" "--inherit-env" "--dir" "/::/"]))
+          ss (let [s (System/getenv "VS_SESSION_START_WASM")] (if (and s (not= s "")) s (str w "/session-start.wasm")))
+          _ (say "kernel ports and corpus harvest side by side (jobs " jobs ")")
+          hv (harvest-argv tree root w (of "corpus") host-cmd ss)
+          ;; the session-start tool, compiled once into the build's work dir when no other is named (as ke.wasm)
+          _ (when (and hv (not (> (mp/file-size ss) 0)))
+              (run-log! [(str tree "/bin/vs") "compile" "toolchain/session-start.vs" "-o" ss] {:cwd tree} (str w "/ss.log")))
+          hid (when hv (host/proc-spawn hv {:cwd root :in :null :out :file :out-file (str w "/harvest.log") :err :file :err-file (str w "/harvest.err")}))
+          [rk kout] (kernel-leg tree w (of "kernel") jobs minter)
+          [rc cout] (if (nil? hid)
+                      [0 ""]
+                      (let [r (host/proc-wait hid)
+                            log (str (file/read-file (str w "/harvest.log")) (try (file/read-file (str w "/harvest.err")) (catch Exception e "")))
+                            hl (last (filter (fn [l] (mp/starts-with? l "HARVEST:")) (text-lines log)))
+                            ok (and hl (or (contains-text? hl "stale 0")
+                                           (let [i (mp/index-of hl " doubled 0" 0)] (and (>= i 0) (contains-text? (subs hl 0 i) "stale ")))))]
+                        (file/write-file (str w "/harvest.log") log)
+                        [(if ok 0 1) (str (if hl (str hl "\n") "") (if ok "" (str "vs-build: harvest (" w "/harvest.log)\n")))]))]
+      (print kout) (print cout) (flush)
+      (when (or (not= rk 0) (not= rc 0)) (say "FAILED (kernel rc " rk " · corpus rc " rc ")") (System/exit 1))
+      (let [chk (with-out-str (records/check tree (str tree "/records") nil))
+            _ (file/write-file (str w "/check.log") chk)
+            cl (or (first (filter (fn [l] (mp/starts-with? l "RECORDS-CHECK:")) (text-lines chk))) "")]
+        (say (subs cl 0 (min 80 (count cl))))
+        (when (not (contains-text? chk "stale 0 · doubled 0"))
+          (when (seq (of "eve")) (say "the eve family is stale (" (count (of "eve")) " files): toolchain/eve-mint toolchain/eve-closure.txt records, on the dev image"))
+          (System/exit 1)))
+      (when (nil? link) (System/exit 0))
+      (let [k (str tree "/src/vs/kernel/wasm")]
+        (when kernel
+          (delete-tree! (str w "/krb")) (mkdirs! (str w "/krb"))
+          (when (not (and (= 0 (run-log! ["bash" "scripts/kernel-rebuild" (str w "/kernel.wat") "160"]
+                                         {:cwd tree :env {"KERNEL_KEYSTREAM" "1" "KERNEL_REBUILD_DIR" (str w "/krb")}} (str w "/kernel-rebuild.log")))
+                          (= 0 (:exit (host/proc-run ["wat2wasm" "--enable-threads" "--enable-exceptions" "--enable-multi-memory" (str w "/kernel.wat") "-o" (str w "/kernel.wasm")] {:cwd tree})))))
+            (say "kernel-rebuild FAILED (" w "/kernel-rebuild.log)") (System/exit 1))
+          (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str w "/kernel.wasm")] {:cwd tree :out :capture :err :null})]
+            (file/write-file (str w "/kernel.exports") (or (:out x) ""))
+            (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: the rebuilt kernel.wasm is not K1 — refused") (System/exit 1)))
+          (file/write-file (str k "/kernel.wasm") (file/read-file (str w "/kernel.wasm")))
+          (when (not= 0 (run-log! ["bash" "scripts/kernel-module-build" "runtime"] {:cwd tree :env {"KERNEL_KEYSTREAM" "1"}} (str w "/runtime-leg.log")))
+            (say "runtime leg FAILED (" w "/runtime-leg.log)") (System/exit 1))
+          (let [x (host/proc-run ["wasm-objdump" "-x" "-j" "Export" (str k "/runtime.wasm")] {:cwd tree :out :capture :err :null})]
+            (file/write-file (str w "/runtime.exports") (or (:out x) ""))
+            (when (not (contains-text? (or (:out x) "") "\"ks_lowered\"")) (say "census: runtime.wasm is not K1 — refused") (System/exit 1)))
+          (say "kernel K1 " (subs (sha-file (str k "/kernel.wasm")) 0 16) " " (mp/file-size (str k "/kernel.wasm")) " B · runtime K1 "
+               (subs (sha-file (str k "/runtime.wasm")) 0 16) " (census ks_lowered: both)"))
+        (let [link (normpath tree link)]
+          (mkdirs! link)
+          (when (not (try (let [t (with-out-str (records/linkstream tree (str tree "/records") (str link "/stream") (str link "/stream")))]
+                            (file/write-file (str w "/linkstream.log") t) true)
+                          (catch Exception e (file/write-file (str w "/linkstream.log") (str (ex-message e) "\n")) false)))
+            (say "linkstream FAILED (" w "/linkstream.log)") (System/exit 1))
+          (when (not= 0 (run-log! [(str root "/vs/toolchain/byform-link") (str link "/link") (str link "/stream")]
+                                  {:cwd root :env {"KERNEL_KEYSTREAM" "1"}} (str w "/link.log")))
+            (say "byform-link FAILED (" w "/link.log)") (System/exit 1))
+          (say "linked " link "/link/byform.wasm " (subs (sha-file (str link "/link/byform.wasm")) 0 16))
+          (when (not land) (System/exit 0))
+          (when (not= 0 (run-log! [(str root "/vs/toolchain/byform-land") (str link "/link") src] {:cwd root} (str w "/land.log")))
+            (say "byform-land FAILED (" w "/land.log)") (System/exit 1))
+          (say (apply str (map (fn [l] (str l " ")) (filter (fn [l] (or (contains-text? l "SPEED-GATE") (contains-text? l "BYFORM-LAND DONE"))) (text-lines (file/read-file (str w "/land.log")))))))
+          (doseq [f ["valuescript.wasm" "valuescript.symtab" "valuescript.names" "valuescript.manifest.json" "valuescript-core.wasm"
+                     "valuescript-core.symtab" "valuescript-core.names" "valuescript-core.manifest.json" "valuescript-core.modules"]]
+            (when (not (> (mp/file-size (str link "/link/land/" f)) 0)) (say "landed " f " missing") (System/exit 1))
+            (file/write-file (str k "/" f) (file/read-file (str link "/link/land/" f))))
+          (say "INSTALLED builder " (subs (sha-file (str k "/valuescript.wasm")) 0 16) " core " (subs (sha-file (str k "/valuescript-core.wasm")) 0 16)
+               " kernel " (subs (sha-file (str k "/kernel.wasm")) 0 16) " runtime " (subs (sha-file (str k "/runtime.wasm")) 0 16))
+          (run-log! ["bash" "scripts/check-unresolved-callees"] {:cwd tree} (str w "/callees.log"))
+          (say "callees: " (last-line (file/read-file (str w "/callees.log"))))
+          (when (nil? tests) (System/exit 0))
+          (run-log! (into [(str tree "/bin/vs") "test" "--jobs" jobs] (split-words tests))
+                    {:cwd tree :env {"VS_TEST_JOBS" jobs}} (str w "/tests.log"))
+          (say "named tests (--jobs " jobs "): " (or (last (filter (fn [l] (mp/starts-with? l "VS-TEST:")) (text-lines (file/read-file (str w "/tests.log"))))) "")))))))
+
+;; ── the eve family's mint (toolchain/eve-mint) ───────────────────────────────────────────────────────────────────
+
+(defn- eprint [& xs] (binding [*out* *err*] (println (apply str xs))))
+
+(defn- clock24
+  "date +%T under TZ=America/New_York: HH:MM:SS"
+  [ms]
+  (let [c (et-clock ms) h (parse-long (subs c 0 2)) pm (= (subs c 9 11) "PM")
+        h24 (cond (and pm (< h 12)) (+ h 12) (and (not pm) (= h 12)) 0 :else h)]
+    (str (two h24) (subs c 2 8))))
+
+(defn- count-tag [t tag] (count (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
+
+(defn eve-requests!
+  "eve-mint's request stream: ONE SOURCE FORM A REQUEST (records.py split_forms), each form written into ses as
+   e<i>_f<j>_<base>, `load <id> <len>\\n<name>` per form in the list's order, then `emit` and `dump` -> [the stream, the
+   write's <id>=<source>:<file> map, the number of sources, the dump's id]"
+  [tree srcs ses]
+  (let [out (mp/buf) req (fn [op id p] (mp/buf-add! out (str op " " id " " (count p) "\n" p)))
+        [i id m] (reduce (fn [[i id m] src]
+                           (let [i (inc i) t (file/read-file (str tree "/" src)) [ss es] (mp/split-forms t)
+                                 pre (str "e" (let [s (str i)] (str (apply str (repeat (- 3 (count s)) "0")) s)))]
+                             (loop [j 0 id id m m]
+                               (if (< j (mp/buf-n ss))
+                                 (let [js (str j) nm (str pre "_f" (apply str (repeat (- 4 (count js)) "0")) js "_" (basename src))
+                                       id (inc id)]
+                                   (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss j) (mp/buf-get es j)))
+                                   (req "load" id nm)
+                                   (recur (inc j) id (conj m (str id "=" src ":" nm))))
+                                 [i id m]))))
+                         [0 0 []] srcs)]
+    (req "emit" (inc id) "")
+    (req "dump" (+ id 2) "")
+    [(mp/buf-str out) m i (+ id 2)]))
+
+(defn eve-mint
+  "toolchain/eve-mint <list> <out-root> [<work>]: eve's closure minted through THE SESSION on the macro image
+   (vs-embed --exec-load abi … session lazy macros library), one form a request, the family's records replaced in
+   out-root, then write --forms, stamps, check (in process) -> exits with the check's code"
+  [tree list out w]
+  (let [srcs (vec (remove (fn [l] (= l "")) (text-lines (file/read-file list))))
+        w (or w (str "/tmp/eve-mint." (System/currentTimeMillis)))
+        pair (str tree "/src/vs/kernel/wasm/valuescript.wasm")
+        minter0 (sha-file pair)
+        r16 (let [g (host/proc-run ["git" "-C" tree "rev-parse" "HEAD:records"] {:out :capture :err :capture})
+                  o (or (:out g) "")]
+              (when (seq (:err g)) (binding [*out* *err*] (print (:err g)) (flush)))   ;; git's complaint, where bash lets it through
+              (subs o 0 (min 16 (count o))))
+        home (or (System/getenv "HOME") "")
+        img (let [v (System/getenv "VS_CLI_SESSION_IMAGE")] (if (and v (not= v "")) v (str home "/.cache/vs-hosts/dev-image/" (subs minter0 0 16) "-" r16 "/byform.wasm")))
+        _ (when (not (exists? img))
+            (eprint "eve-mint: no macro image at " img " (run any `vs run` of a macro-defining file once, or set VS_CLI_SESSION_IMAGE)")
+            (System/exit 2))
+        id16 (let [d (subs img 0 (.lastIndexOf img "/")) b (basename d)] (subs b 0 (min 16 (count b))))
+        minter (if (= id16 (subs minter0 0 16))
+                 minter0
+                 (let [e (or (System/getenv "EVE_MINT_MINTER") "")]
+                   (when (not (and (>= (count e) 16) (= (subs e 0 16) id16) (= (count e) 64)))
+                     (eprint "eve-mint: the image " img " is pair " id16 "'s, not the shipped pair's: set EVE_MINT_MINTER to its full sha256")
+                     (System/exit 2))
+                   e))
+        cw (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm")
+        cwa (if (exists? cw) ["--cwasm" cw] [])
+        ses (str w "/r0")
+        _ (mkdirs! ses)
+        [reqs m nsrc dump] (eve-requests! tree srcs ses)
+        _ (file/write-file (str w "/reqs") reqs)
+        _ (file/write-file (str w "/rows") "")
+        _ (eprint "eve-mint: " nsrc " sources, " dump " requests · image " img " · work " w " · start " (clock24 (System/currentTimeMillis)) " ET")
+        t0 (System/currentTimeMillis)
+        r (host/proc-run (-> [(str tree "/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
+                             (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                         {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")})
+        rows (file/read-file (str w "/rows"))]
+    (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
+    (when (> (count-tag rows "E ") 0)
+      (doseq [l (take 20 (filter (fn [l] (mp/starts-with? l "E ")) (text-lines rows)))] (eprint l))
+      (eprint "eve-mint: REFUSED (E rows)") (System/exit 1))
+    (when (not (and (> (count-tag rows (str "D " dump " ")) 0) (> (mp/file-size (str ses "/p.rec")) 0)))
+      (eprint "eve-mint: the dump did not answer (no D " dump " / p.rec)") (System/exit 1))
+    ;; THE FAMILY IS REPLACED, NOT OVERLAID: every record of a list source leaves out-root before the write
+    (let [[names sources dirs] (record-sources out) srcset (set srcs)
+          gone (loop [k 0 gone 0]
+                 (if (< k (mp/buf-n names))
+                   (if (contains? srcset (mp/buf-get sources k))
+                     (do (delete-tree! (mp/buf-get dirs k)) (recur (inc k) (inc gone)))
+                     (recur (inc k) gone))
+                   gone))]
+      (eprint "eve-mint: " gone " records of the list's sources removed from " out " before the write"))
+    (let [v (System/getenv "RECORDS_VANAMES")]
+      (records/write tree ses (str w "/rows") out (conj m "--forms" (str "--minter=" minter)) (when (and v (not= v "")) v)))
+    (records/stamps tree out)
+    (System/exit (records/check tree out nil))))
+
+(defn run-sessions-with!
+  "each spec {:argv :in :out :err} a process — stdin the file :in, stdout and stderr the files :out and :err — `jobs` at
+   a time in the specs' order (vs.host proc); (done spec rc wall) as each ends"
+  [jobs specs done]
+  (let [n (count specs)]
+    (loop [nx 0 running {}]
+      (cond
+        (and (< nx n) (< (count running) jobs))
+        (let [spec (nth specs nx)
+              id (host/proc-spawn (:argv spec) {:in :text :in-text (file/read-file (:in spec)) :out :file :out-file (:out spec) :err :file :err-file (:err spec)})]
+          (recur (inc nx) (assoc running id [spec (now-s)])))
+        (seq running)
+        (let [r (host/proc-wait nil) [spec t0] (get running (:id r))]
+          (done spec (:exit r) (secs t0))
+          (recur nx (dissoc running (:id r))))
+        :else nil))))
+
+;; ── the eve family by parallel sessions (toolchain/eve-mint-par) ─────────────────────────────────────────────────
+
+(defn- word-byte?
+  "eve-mint-par's B, [\\w\\-*+!?<>=$]: a byte Python's \\w takes (alnum or _) or one of - * + ! ? < > = $"
+  [c]
+  (or (mp/alnum? c) (= c 95) (= c 45) (= c 42) (= c 43) (= c 33) (= c 63) (= c 60) (= c 62) (= c 61) (= c 36)))
+
+(defn ns-form-text
+  "eve-mint-par ns_form: the text of the first `(ns ` form, brackets matched outside strings and comments ('' when none)"
+  [t]
+  (let [i (mp/index-of t "(ns " 0) n (count t)]
+    (if (< i 0)
+      ""
+      (loop [j i d 0 instr false]
+        (if (>= j n)
+          (subs t i)
+          (let [c (.charCodeAt t j)]
+            (cond
+              instr (cond (= c 92) (recur (+ j 2) d true) (= c 34) (recur (inc j) d false) :else (recur (inc j) d true))
+              (= c 34) (recur (inc j) d true)
+              (= c 59) (let [k (mp/index-of t "\n" j)] (if (< k 0) (subs t i) (recur k d false)))
+              (or (= c 40) (= c 91) (= c 123)) (recur (inc j) (inc d) false)
+              (or (= c 41) (= c 93) (= c 125)) (if (= (dec d) 0) (subs t i (inc j)) (recur (inc j) (dec d) false))
+              :else (recur (inc j) d false))))))))
+
+(defn- ns-name-of
+  "re.search(r'\\(ns\\s+([^\\s()\\[\\]{}]+)', t): the first namespace name after `(ns` and whitespace, or nil"
+  [t]
+  (let [n (count t)
+        stop? (fn [c] (or (mp/space? c) (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125)))]
+    (loop [from 0]
+      (let [i (mp/index-of t "(ns" from)]
+        (if (< i 0)
+          nil
+          (let [a (loop [k (+ i 3)] (if (and (< k n) (mp/space? (.charCodeAt t k))) (recur (inc k)) k))
+                e (loop [k a] (if (and (< k n) (not (stop? (.charCodeAt t k)))) (recur (inc k)) k))]
+            (if (and (> a (+ i 3)) (> e a)) (subs t a e) (recur (inc i)))))))))
+
+(defn- names-ns?
+  "an occurrence of name x in t not preceded by a B byte or `.`, and followed by `/` (slash?) or by no B byte"
+  [t x slash?]
+  (let [n (count t) m (count x)]
+    (loop [from 0]
+      (let [i (mp/index-of t x from)]
+        (cond (< i 0) false
+              (and (or (= i 0) (let [c (.charCodeAt t (dec i))] (not (or (word-byte? c) (= c 46)))))
+                   (if slash?
+                     (and (< (+ i m) n) (= (.charCodeAt t (+ i m)) 47))
+                     (or (>= (+ i m) n) (not (word-byte? (.charCodeAt t (+ i m)))))))
+              true
+              :else (recur (inc i)))))))
+
+(defn- reqs-files
+  "a serial eve-mint work dir's reqs: request id -> its list file's index (from the e<i>_f<j>_ name)"
+  [wdir]
+  (let [d (file/read-file (str wdir "/reqs")) n (count d)]
+    (loop [p 0 fof {}]
+      (if (>= p n)
+        fof
+        (let [nl (mp/index-of d "\n" p) hdr (split-words (subs d p nl)) id (parse-long (nth hdr 1)) k (parse-long (nth hdr 2))
+              body (subs d (inc nl) (+ nl 1 k))
+              fi (when (and (mp/starts-with? body "e") (> (count body) 2))
+                   (let [z (loop [q 1] (if (and (< q (count body)) (<= 48 (.charCodeAt body q) 57)) (recur (inc q)) q))]
+                     (when (and (> z 1) (mp/starts-with? (subs body z) "_f")
+                                (let [y (loop [q (+ z 2)] (if (and (< q (count body)) (<= 48 (.charCodeAt body q) 57)) (recur (inc q)) q))]
+                                  (and (> y (+ z 2)) (< y (count body)) (= (.charCodeAt body y) 95))))
+                       (dec (parse-long (subs body 1 z))))))]
+          (recur (+ nl 1 k) (if fi (assoc fof id fi) fof)))))))
+
+(defn- row-fields "line.split(' ')" [l] (let [n (count l)] (loop [p 0 out []] (let [e (let [i (mp/index-of l " " p)] (if (< i 0) n i))] (if (>= e n) (conj out (subs l p)) (recur (inc e) (conj out (subs l p e))))))))
+
+(defn template-edges
+  "eve-mint-par template_edges: file i -> the earlier files whose definitions a form of i inlined (J rows, by the V row
+   that defined the name)"
+  [wdir n]
+  (let [fof (reqs-files wdir)
+        [ends vdef js] (reduce (fn [[ends vdef js] l]
+                                 (let [f (row-fields l)]
+                                   (cond (and (= (first f) "D") (> (count f) 6)) [(conj ends [(parse-long (nth f 6)) (parse-long (nth f 1))]) vdef js]
+                                         (and (= (first f) "V") (> (count f) 7) (mp/starts-with? (nth f 7) "#'")) [ends (assoc vdef (subs (nth f 7) 2) (parse-long (nth f 1))) js]
+                                         (and (= (first f) "J") (> (count f) 7)) [ends vdef (conj js [(parse-long (nth f 1)) (nth f 7)])]
+                                         :else [ends vdef js])))
+                               [[] {} []] (text-lines (file/read-file (str wdir "/rows"))))
+        ends (b/sort-by-index (fn [x y] (or (< (first x) (first y)) (and (= (first x) (first y)) (< (second x) (second y))))) ends)]
+    (reduce (fn [edges [r0 name]]
+              (let [j (loop [j 0] (if (and (< j (count ends)) (<= (first (nth ends j)) r0)) (recur (inc j)) j))]
+                (if (or (>= j (count ends)) (not (contains? vdef name)))
+                  edges
+                  (let [a (get fof (second (nth ends j))) b (get fof (get vdef name))]
+                    (if (and (some? a) (some? b) (< b a) (< a n)) (update edges a (fn [s] (conj (or s #{}) b))) edges)))))
+            {} js)))
+
+(defn serial-weights
+  "eve-mint-par serial_weights: each list file's share of a serial session's T rows (fields 3 + 5), by request"
+  [wdir n]
+  (let [fof (reqs-files wdir)]
+    (reduce (fn [w l]
+              (if (mp/starts-with? l "T ")
+                (let [f (split-words l) i (get fof (parse-long (nth f 1)))]
+                  (if (and (some? i) (< i n)) (update w i + (parse-long (nth f 3)) (parse-long (nth f 5))) w))
+                w))
+            (vec (repeat n 0)) (text-lines (file/read-file (str wdir "/rows"))))))
+
+(defn par-closures
+  "eve-mint-par closures: each list file's closure (itself, the list's first, and every earlier file whose namespace
+   its ns form names or its body calls by `<ns>/`; a template edge's file's too) and its byte count"
+  [root lst edges]
+  (let [txt (mapv (fn [p] (file/read-file (str root "/" p))) lst)
+        nss (mapv ns-name-of txt)]
+    [(reduce (fn [clos i]
+               (let [t (nth txt i) f (ns-form-text t)
+                     c (reduce (fn [c j] (let [x (nth nss j)] (if (and x (or (names-ns? f x false) (names-ns? t x true))) (into c (nth clos j)) c)))
+                               #{i 0} (range i))
+                     c (reduce (fn [c j] (into c (nth clos j))) c (get edges i))]
+                 (conj clos c)))
+             [] (range (count lst)))
+     (mapv count txt)]))
+
+(defn par-plan
+  "eve-mint-par plan: files owned largest closure first, each to the group whose loaded set grows the makespan least ->
+   [[owned loaded] …] (both sorted) for the groups that own a file"
+  [clos w k]
+  (let [cost (fn [s] (reduce + 0 (map (fn [j] (nth w j)) s)))
+        order (b/sort-by-index (fn [a c] (let [ca (cost (nth clos a)) cc (cost (nth clos c))] (or (> ca cc) (and (= ca cc) (> a c))))) (vec (range (count clos))))
+        [loads owned] (reduce (fn [[loads owned] i]
+                                (let [best (reduce (fn [best g]
+                                                     (let [new (cost (into (nth loads g) (nth clos i)))
+                                                           span (reduce max new (map (fn [h] (cost (nth loads h))) (remove (fn [h] (= h g)) (range k))))
+                                                           key [span (- new (cost (nth loads g))) g]]
+                                                       (if (or (nil? best) (let [[a1 a2 a3] key [b1 b2 b3] (first best)] (or (< a1 b1) (and (= a1 b1) (or (< a2 b2) (and (= a2 b2) (< a3 b3))))))) [key g] best)))
+                                                   nil (range k))
+                                      g (second best)]
+                                  [(assoc loads g (into (nth loads g) (nth clos i))) (update owned g conj i)]))
+                              [(vec (repeat k #{})) (vec (repeat k []))] order)]
+    (vec (keep (fn [g] (when (seq (nth owned g)) [(vec (sort (nth owned g))) (vec (sort (nth loads g)))])) (range k)))))
+
+(defn- par-reqs!
+  "eve-mint-par stage: a group's request stream into <gd>/reqs and its form files into <gd>/r0 -> [mapping dump-id]"
+  [root lst gd own-load slices g prefix]
+  (let [ses (str gd "/r0") out (mp/buf) mapping (atom [])
+        add (fn [op id body] (mp/buf-add! out (str op " " id " " (count body) "\n" body)))]
+    (delete-tree! gd) (mkdirs! ses)
+    (let [rid (if prefix
+                (let [t (file/read-file prefix) [ss es] (mp/split-forms t)
+                      r (loop [j 0 rid 0] (if (< j (mp/buf-n ss)) (do (add "eval" (inc rid) (subs t (mp/buf-get ss j) (mp/buf-get es j))) (recur (inc j) (inc rid))) rid))]
+                  (add "emit" (inc r) "") (inc r))
+                0)
+          rid (reduce (fn [rid j]
+                        (let [src (nth lst j) t (file/read-file (str root "/" src)) [ss es] (mp/split-forms t)
+                              js (str (inc j)) pre (str "e" (apply str (repeat (- 3 (count js)) "0")) js)]
+                          (loop [fi 0 rid rid]
+                            (if (< fi (mp/buf-n ss))
+                              (let [fs (str fi) nm (str pre "_f" (apply str (repeat (- 4 (count fs)) "0")) fs "_" (basename src)) rid (inc rid)]
+                                (file/write-file (str ses "/" nm) (subs t (mp/buf-get ss fi) (mp/buf-get es fi)))
+                                (add "load" rid nm) (swap! mapping conj (str rid "=" src ":" nm))
+                                (recur (inc fi) rid))
+                              rid))))
+                      rid (second own-load))
+          rid (inc rid)
+          _ (if (> slices 0) (add "emit" rid (str g " " slices)) (add "emit" rid "0 1"))
+          rid (inc rid)]
+      (add "dump" rid "")
+      (file/write-file (str gd "/reqs") (mp/buf-str out))
+      [@mapping rid])))
+
+(defn- py-names-list [xs] (str "[" (apply str (interpose ", " (map text/quote-str xs))) "]"))
+
+(defn eve-mint-par
+  "toolchain/eve-mint-par <list> <out-root> <work> [--groups K] [--jobs N] [--weights <serial-work>] [--root <tree>]
+   [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--write-only]: the plan printed as its EVE-PAR lines;
+   the groups' sessions (vs.host proc, N at a time); the family replaced; each group written into its own copy of
+   out-root, its owned sources' records taken (a closure's and a sliced copy's home rule), the cross-check, stamps,
+   check (in process)"
+  [tool-tree cwd args]
+  (when (< (count args) 3) (println "usage: eve-mint-par <list> <out-root> <work> [options]") (System/exit 2))
+  (let [[lst out work] (mapv (fn [x] (normpath cwd x)) (take 3 args))
+        o (loop [a (drop 3 args) o {"--groups" "4" "--jobs" "4" "--root" tool-tree}]
+            (if (empty? a) o
+                (let [x (first a)]
+                  (cond (= x "--plan-only") (recur (rest a) (assoc o :plan-only true))
+                        (= x "--write-only") (recur (rest a) (assoc o :write-only true))
+                        (contains? #{"--groups" "--jobs" "--weights" "--root" "--minter" "--prefix" "--slices"} x) (recur (drop 2 a) (assoc o x (second a)))
+                        :else (fail (str "eve-mint-par: unknown option " x))))))
+        root (normpath cwd (get o "--root")) k (parse-long (get o "--groups")) jobs (parse-long (get o "--jobs"))
+        wdir (get o "--weights")
+        L (vec (remove (fn [l] (= l "")) (map trimmed (text-lines (file/read-file lst)))))
+        [clos sizes] (par-closures root L (when wdir (template-edges wdir (count L))))
+        w (if wdir (serial-weights wdir (count L)) sizes)
+        tot (reduce + 0 w)
+        slices (if (get o "--slices") (parse-long (get o "--slices")) 0)
+        groups (if (> slices 0)
+                 (let [allf (vec (range (count L)))] (vec (repeat slices [allf allf])))
+                 (par-plan clos w k))
+        cost (fn [s] (reduce + 0 (map (fn [j] (nth w j)) s)))]
+    (doseq [g (range (count groups))]
+      (let [[own load] (nth groups g)]
+        (println (str "EVE-PAR plan g" g ": owns " (count own) " files · loads " (count load) " · cost "
+                      (mp/py-fixed (/ (cost load) tot) 3) " of the serial · owns " (py-names-list (map (fn [j] (basename (nth L j))) (take 6 own)))
+                      (if (> (count own) 6) "…" "")))))
+    (println (str "EVE-PAR plan: " (count groups) " groups · critical group " (mp/py-fixed (/ (reduce max 0 (map (fn [[_ l]] (cost l)) groups)) tot) 3)
+                  " of the serial · total work " (mp/py-fixed (/ (reduce + 0 (map (fn [[_ l]] (cost l)) groups)) tot) 2) "x"))
+    (when (:plan-only o) (System/exit 0))
+    (let [img (System/getenv "VS_CLI_SESSION_IMAGE")
+          _ (when (and (not (:write-only o)) (or (nil? img) (= img "") (not (exists? img)) (dir? img)))
+              (fail "eve-mint-par: set VS_CLI_SESSION_IMAGE to the macro image (as eve-mint)"))
+          minter (or (get o "--minter") (sha-file (str root "/src/vs/kernel/wasm/valuescript.wasm")))
+          embed (str tool-tree "/term/hosts/c/vs-embed")
+          home (or (System/getenv "HOME") "")
+          cw (if (:write-only o) "" (str home "/.cache/vs-hosts/vs-embed/" (subs (sha-file img) 0 16) ".cwasm"))
+          cwa (if (and (not= cw "") (exists? cw)) ["--cwasm" cw] [])
+          _ (mkdirs! work)
+          _ (file/write-file (str work "/plan.json")
+                             (str "{\"groups\": [" (apply str (interpose ", " (map (fn [[a c]] (str "[[" (apply str (interpose ", " a)) "], [" (apply str (interpose ", " c)) "]]")) groups)))
+                                  "], \"list\": [" (apply str (interpose ", " (map mp/json-str L))) "]}"))
+          t-all (now-s)
+          order (b/sort-by-index (fn [a c] (> (cost (second (nth groups a))) (cost (second (nth groups c))))) (vec (range (count groups))))
+          res (atom {})
+          _ (if (:write-only o)
+              (doseq [g (range (count groups))]
+                (let [gd (str work "/g" g)
+                      pre (if (get o "--prefix") (inc (mp/buf-n (first (mp/split-forms (file/read-file (get o "--prefix")))))) 0)
+                      m (second (reduce (fn [[rid m] j]
+                                          (let [src (nth L j) [ss _] (mp/split-forms (file/read-file (str root "/" src))) js (str (inc j))
+                                                pre3 (str "e" (apply str (repeat (- 3 (count js)) "0")) js)]
+                                            (reduce (fn [[rid m] fi] (let [fs (str fi) rid (inc rid)]
+                                                                       [rid (conj m (str rid "=" src ":" pre3 "_f" (apply str (repeat (- 4 (count fs)) "0")) fs "_" (basename src)))]))
+                                                    [rid m] (range (mp/buf-n ss)))))
+                                        [pre []] (second (nth groups g))))]
+                  (swap! res assoc g {:g g :rc 0 :wall 0.0 :e 0 :dumped true :gd gd :ses (str gd "/r0") :mp m})))
+              (let [staged (into {} (map (fn [g] [g (par-reqs! root L (str work "/g" g) (nth groups g) slices g (get o "--prefix"))]) order))]
+                (run-sessions-with! jobs
+                                    (mapv (fn [g] (let [gd (str work "/g" g)]
+                                                    {:g g :argv (-> [embed "--exec-load" "abi"] (into cwa) (into ["--dir" (str gd "/r0::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                                                     :in (str gd "/reqs") :out (str gd "/rows") :err (str gd "/err")}))
+                                          order)
+                                    (fn [spec rc wall]
+                                      (let [g (:g spec) gd (str work "/g" g) ses (str gd "/r0") [m dump] (get staged g)
+                                            rows (text-lines (file/read-file (str gd "/rows")))
+                                            e (filter (fn [r] (mp/starts-with? r "E ")) rows)
+                                            dumped (and (exists? (str ses "/p.rec")) (some (fn [r] (mp/starts-with? r (str "D " dump " "))) rows) (> (mp/file-size (str ses "/p.rec")) 0))]
+                                        (println (str "EVE-PAR g" g ": session rc " rc " · " (mp/py-fixed wall 0) " s · " (count m) " requests · E " (count e)
+                                                      " · dump " (if dumped "ok" "MISSING")))
+                                        (doseq [r (take 10 e)] (println (str "EVE-PAR g" g ": " (subs r 0 (min 200 (count r))))))
+                                        (swap! res assoc g {:g g :rc rc :wall wall :e (count e) :dumped (boolean dumped) :gd gd :ses ses :mp m}))))))
+          t-ses (secs t-all)
+          res (mapv (fn [g] (get @res g)) (range (count groups)))]
+      (when (some (fn [r] (or (> (:e r) 0) (not= (:rc r) 0) (not (:dumped r)))) res)
+        (println "EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)") (System/exit 1))
+      (let [srcs (set L) [names sources dirs] (record-sources out)
+            gone (count (filter (fn [k2] (when (contains? srcs (mp/buf-get sources k2)) (delete-tree! (mp/buf-get dirs k2)) true)) (range (mp/buf-n names))))]
+        (println (str "EVE-PAR: " gone " records of the list's sources removed from " out " before the write")))
+      ;; the write: each group into its own copy of the tree, then its owned sources' records into out-root
+      (let [t0 (now-s)
+            van (str work "/vanames")
+            _ (file/write-file van (apply str (for [r res
+                                                    :let [pr (str (:ses r) "/p.rec")]
+                                                    :when (exists? pr)
+                                                    rec (first (records/parse-prec (file/read-file pr)))
+                                                    :when (mp/starts-with? (:name rec) (str (char 1) "va"))]
+                                                (str (:name rec) "\n"))))
+            formix (atom {})
+            lidx (into {} (map (fn [i] [(nth L i) i]) (reverse (range (count L)))))   ;; L.index: the first place wins
+            home-key (fn [src rec]
+                       (when (not (contains? @formix src))
+                         (let [t (file/read-file (str root "/" src)) [ss es] (mp/split-forms t)]
+                           (swap! formix assoc src (reduce (fn [m j] (let [h (sha/hex (subs t (mp/buf-get ss j) (mp/buf-get es j)))] (assoc m h j)))
+                                                           {} (range (mp/buf-n ss))))))
+                       (let [sp (or (:span rec) "") c (mp/index-of sp ":" 0) sp (if (< c 0) sp (subs sp (inc c)))
+                             s2 (mp/index-of sp " " 0) sp (if (< s2 0) sp (subs sp 0 s2))]
+                         [(get lidx src) (get (get @formix src) sp 1073741824)]))
+            key< (fn [[a b] [c d]] (or (< a c) (and (= a c) (< b d))))
+            acc (reduce
+                 (fn [acc r]
+                   (let [g (:g r) own (set (map (fn [j] (nth L j)) (first (nth groups g))))
+                         loaded (set (map (fn [j] (nth L j)) (second (nth groups g))))
+                         groot (str (:gd r) "/root")
+                         _ (delete-tree! groot)
+                         _ (copy-tree! out groot)
+                         [wrc log] (try [0 (with-out-str (records/write root (:ses r) (str (:gd r) "/rows") groot (conj (:mp r) "--forms" (str "--minter=" minter)) van))]
+                                        (catch Exception e [1 (str (ex-message e) "\n")]))
+                         _ (file/write-file (str (:gd r) "/write.log") log)
+                         wl (first (filter (fn [l] (mp/starts-with? l "RECORDS-WRITE:")) (text-lines log)))
+                         _ (println (str "EVE-PAR g" g ": write rc " wrc " · " (or wl "?")))
+                         _ (when (not= wrc 0) (System/exit wrc))]
+                     (reduce (fn [acc [rel d raw]]
+                               (let [rec (records/read-record raw) src (:source rec)]
+                                 (cond
+                                   (and (mp/starts-with? (or (:name rec) "") "clo-") (contains? loaded src))
+                                   (let [k (home-key src rec) cur (get (:clo acc) rel)]
+                                     (if (or (nil? cur) (key< k (first cur))) (assoc-in acc [:clo rel] [k d]) acc))
+                                   (and (> slices 0) (contains? loaded src))
+                                   (let [nmod (loop [p 0 c 0] (let [i (mp/index-of raw "\nmodule " p)] (if (< i 0) c (recur (inc i) (inc c)))))
+                                         cur (get (:framed acc) rel)]
+                                     (if (or (nil? cur) (> nmod (first cur))) (assoc-in acc [:framed rel] [nmod d]) acc))
+                                   (> slices 0) acc
+                                   (contains? own src)
+                                   (let [k (home-key src rec) cur (get (:taken-key acc) rel)]
+                                     (if (or (nil? cur) (key< k cur)) (-> acc (assoc-in [:taken rel] d) (assoc-in [:taken-key rel] k)) acc))
+                                   (contains? loaded src) (update-in acc [:copies g] (fn [v] (conj (or v []) rel)))
+                                   :else acc)))
+                             acc (records/all-defs groot))))
+                 {:taken {} :taken-key {} :clo {} :framed {} :copies {}} res)
+            taken (reduce (fn [t [rel [_ d]]] (assoc t rel d)) (:taken acc) (:clo acc))
+            taken (reduce (fn [t [rel [_ d]]] (assoc t rel d)) taken (:framed acc))]
+        (doseq [[rel d] taken]
+          (let [dst (str out "/" rel)]
+            (when (dir? dst) (delete-tree! dst))
+            (mkdirs! (subs dst 0 (.lastIndexOf dst "/")))
+            (copy-tree! d dst)))
+        ;; cross-check: a non-owned copy against its owner's (filecmp.dircmp: the entries' names, the files' bytes)
+        (let [same-dir? (fn [a c] (let [la (set (mp/list-dir a)) lc (set (mp/list-dir c))]
+                                    (and (= la lc) (every? (fn [f] (or (dir? (str a "/" f)) (= (file/read-file (str a "/" f)) (file/read-file (str c "/" f))))) la))))
+              [xn xd] (reduce (fn [[xn xd] r]
+                                (reduce (fn [[xn xd] rel]
+                                          (let [a (str (:gd r) "/root/" rel) c (str out "/" rel)]
+                                            [(inc xn) (if (or (not (dir? c)) (not (same-dir? a c))) (inc xd) xd)]))
+                                        [xn xd] (get (:copies acc) (:g r))))
+                              [0 0] res)]
+          (println (str "EVE-PAR XCHECK: " xn " non-owned copies compared with their owners' · " xd " differ")))
+        (let [t-write (secs t0)
+              rc1 (records/stamps root out)
+              rc2 (records/check root out nil)]
+          (println (str "EVE-PAR: wall " (mp/py-fixed (secs t-all) 0) " s (sessions " (mp/py-fixed t-ses 0) " s, longest "
+                        (mp/py-fixed (reduce max 0.0 (map :wall res)) 0) " s, summed " (mp/py-fixed (reduce + 0.0 (map :wall res)) 0)
+                        " s · writes " (mp/py-fixed t-write 0) " s) · " (count taken) " records taken"))
+          (System/exit (if (not= rc1 0) rc1 rc2)))))))
+
+;; ── the partitioned path (pmint2.py plan2 → run2 → merge2, pmint.py verify; mint-records --partition) ──────────────
+
+(def known-cid-defs #{"vs.analyzer/mx-fn-value"})
+
+(defn probe-walls!
+  "pmint2.py plan2's parse probes: every reference file's all-blanked input under <work>/parseprobe/<stem>, its session
+   on the builder <work>/builder.txt names (pmint.py run_session), 4 at a time -> stem -> its wall (s)"
+  [work]
+  (let [b (trimmed (file/read-file (str work "/builder.txt")))
+        fis (mp/reference-files work) walls (atom {})]
+    (mkdirs! (str work "/parseprobe"))
+    (doseq [fi fis]
+      (let [d (str work "/parseprobe/" (:stem fi))]
+        (mp/mkdir! d)
+        (file/write-file (str d "/" (:base fi)) (first (mp/blanked-file fi (fn [_] false))))
+        (file/write-file (str d "/in.txt") (mp/load-in-txt (:base fi)))))
+    (run-sessions! 4 (mapv (fn [fi] {:builder b :dir (str work "/parseprobe/" (:stem fi)) :stem (:stem fi) :pre false}) fis)
+                   (fn [spec rc wall] (swap! walls assoc (:stem spec) wall)))
+    @walls))
+
+(defn- tree-files
+  "every file under d as [relative path, full path] (os.walk), the names `skip` left out"
+  [d skip]
+  (let [pre (str d "/") np (count pre)]
+    (vec (keep (fn [p] (when (and (> (count p) np) (not (dir? p)) (not (contains? skip (basename p)))) [(subs p np) p])) (rest (file-seq d))))))
+
+(defn- dir-bytes "pmint.py dir_bytes: relative path -> sha256 of every file under d (but `skip`)" [d skip]
+  (into {} (map (fn [[rel p]] [rel (sha-file p)]) (tree-files d skip))))
+
+(defn- parse-pos
+  "pmint.py parse_pos: a pos file's marks as [role fields macro] (the raw offset left out: no identity)"
+  [p]
+  (loop [ls (text-lines (file/read-file p)) role nil out []]
+    (if (empty? ls)
+      out
+      (let [l (first ls)]
+        (cond (mp/starts-with? l "== ") (recur (rest ls) (subs l 3) out)
+              (mp/starts-with? l "vs-pos") (recur (rest ls) role out)
+              :else (let [f (row-fields l)]
+                      (recur (rest ls) role (conj out [role (subvec f 1 (min 6 (count f))) (if (> (count f) 6) (nth f 6) "")]))))))))
+
+(defn- pos-relation
+  "pmint.py pos_relation: same | offset-only | structural | presence"
+  [pa pb]
+  (let [ea (exists? pa) eb (exists? pb)]
+    (cond (and (not ea) (not eb)) "same"
+          (not= ea eb) "presence"
+          (= (file/read-file pa) (file/read-file pb)) "same"
+          (= (parse-pos pa) (parse-pos pb)) "offset-only"
+          :else "structural")))
+
+(defn- defs-of
+  "pmint.py MINT.all_defs as names: [name dir] of every definition directory with a record (`_` names bare)"
+  [root]
+  (mapv (fn [[rel d _]] (let [i (mp/index-of rel "/" 0) ns (records/unesc (subs rel 0 i)) n (records/unesc (subs rel (inc i)))]
+                          [(if (= ns "_") n (str ns "/" n)) d]))
+        (records/all-defs root)))
+
+(defn run2!
+  "pmint2.py do_run2: the plan's tasks, their sessions on the precompiled builder `jobs` at a time (longest predicted
+   first), each task's records written into its scratch root (the write's lines kept from stdout) -> the results"
+  [vsdir work planp builder jobs minter]
+  (let [[cwasm built] (ensure-cwasm (str work "/cache") builder)
+        _ (println (str "RUN2 builder: " cwasm " (precompile " (f1 built) "s, once per builder sha)"))
+        tasks (mp/run2-tasks work planp jobs)
+        results (atom [])]
+    (run-sessions! jobs (mapv (fn [[tag src no nc sdir stem owned cset base]] {:builder cwasm :dir sdir :stem stem :pre true :tag tag :file src :owned owned :cset cset :base base}) tasks)
+                   (fn [spec rc wall]
+                     (let [sdir (:dir spec) d (subs sdir 0 (- (count sdir) 4)) errs (count-rows sdir "E") scratch (str d "/root")
+                           t0 (now-s)
+                           ww (if (and (= rc 0) (= errs 0))
+                                (do (with-out-str (records/write vsdir sdir (str sdir "/ses.out") scratch [(str "1=" (:file spec) ":" (:base spec)) (str "--minter=" minter)] nil))
+                                    (secs t0))
+                                0.0)]
+                       (swap! results conj {:tag (:tag spec) :file (:file spec) :shard (:owned spec) :set (:cset spec) :rc rc :wall wall :write ww :errors errs :scratch scratch})
+                       (println (str "RUN2 " (:tag spec) " " (:file spec) " owned " (count (:owned spec)) "+closure " (- (count (:cset spec)) (count (:owned spec)))
+                                     ": rc " rc " · session " (f1 wall) "s · write " (f1 ww) "s · E " errs)))))
+    (let [bad (filter (fn [r] (or (not= (:rc r) 0) (not= (:errors r) 0))) @results)]
+      (when (seq bad) (fail (str (count bad) " worker sessions failed: " (py-str-list (map :tag bad))))))
+    (write-json! (str work "/par2/results.json")
+                 (mapv (fn [r] [:obj ["tag" (:tag r)] ["file" (:file r)] ["shard" (vec (:shard r))] ["set" (vec (:set r))] ["rc" (:rc r)]
+                                ["wall" [:float (:wall r)]] ["write_wall" [:float (:write r)]] ["errors" (:errors r)] ["scratch" (:scratch r)]])
+                       @results))
+    @results))
+
+(defn merge2!
+  "pmint2.py do_merge2: every definition's scratch copies verified identical (pos offset-only allowed; the known cid def
+   excepted), the owner's copy renamed into out-root (its provenance carried), the divergence marked, the stamps, the
+   check"
+  [vsdir out names results minter]
+  (let [owner (into {} (for [r results n (:shard r)] [n r]))
+        copies (reduce (fn [m r] (if (dir? (:scratch r)) (reduce (fn [m [nm dd]] (update m nm (fn [v] (conj (or v []) [(:tag r) dd])))) m (defs-of (:scratch r))) m))
+                       {} results)
+        t0 (now-s)
+        [disagree npos] (reduce (fn [[dis npos] nm]
+                                  (let [cs (get copies nm) ref (dir-bytes (second (first cs)) #{"pos"}) refpos (str (second (first cs)) "/pos")
+                                        [diffs posbad np] (reduce (fn [[diffs posbad np] [tag dd]]
+                                                                    (let [rel (pos-relation refpos (str dd "/pos"))]
+                                                                      [(if (not= (dir-bytes dd #{"pos"}) ref) (conj diffs tag) diffs)
+                                                                       (if (or (= rel "offset-only") (= rel "same")) posbad (conj posbad [tag rel]))
+                                                                       (if (= rel "offset-only") (inc np) np)]))
+                                                                  [[] [] 0] (rest cs))]
+                                    [(if (or (seq diffs) (seq posbad)) (conj dis nm) dis) (+ npos np)]))
+                                [[] 0] (b/sort-strings (vec (keys copies))))
+        unexpected (remove (fn [n] (contains? known-cid-defs n)) disagree)]
+    (when (seq unexpected)
+      (fail (str "merge2: " (count unexpected) " definitions have non-identical scratch copies beyond the known cid def: " (py-str-list unexpected))))
+    (doseq [nm disagree] (println (str "MERGE2-CID " nm ": copies disagree (known prefix-sensitive cid def) — owner copy wins")))
+    (println (str "MERGE2: cross-copy identity verified for " (count copies) " definitions (" npos " pos offset-only) in " (f1 (secs t0)) "s"))
+    (let [t0 (now-s)
+          _ (mkdirs! out)
+          snap (records/snapshot out)]
+      (doseq [n names]
+        (let [r (get owner n) src (str (:scratch r) "/" (records/def-rel n)) dst (str out "/" (records/def-rel n))
+              rp (str dst "/record") old (when (exists? rp) (file/read-file rp))]
+          (when (dir? dst) (delete-tree! dst))
+          (mkdirs! (subs dst 0 (.lastIndexOf dst "/")))
+          (wasi/path-rename src dst)
+          (when (some? old) (records/carry-provenance! dst old))))
+      (let [marked (records/mark-divergence! out snap names minter)]
+        (println (str "MERGE2: diverged " (count marked))))
+      (let [rename-s (secs t0) t1 (now-s)
+            _ (records/stamp-all vsdir out names)
+            stamps-s (secs t1)
+            nst (reduce + 0 (map (fn [[_ d]] (let [bd (str d "/built")] (if (dir? bd) (count (mp/list-dir bd)) 0))) (defs-of out)))
+            _ (println (str "MERGE2: " nst " stamps over " (count names) " definitions in " (f1 stamps-s) "s"))
+            t2 (now-s)
+            chk (with-out-str (records/check vsdir out nil))
+            _ (print chk)
+            st (count-tag chk "RECORDS-STALE ") db (count-tag chk "RECORDS-DOUBLED ")]
+        (println (str "MERGE2: renames " (f1 rename-s) "s · stamps " (f1 stamps-s) "s · check (serial) " (f1 (secs t2)) "s · tree at " out
+                      " · stale " st " · doubled " db))
+        (when (or (> st 0) (> db 0)) (fail "merged tree check failed"))))))
+
+(defn do-verify
+  "pmint.py do_verify: two records trees compared file by file (a record by its digest) -> [its printed lines, hard]"
+  [a c]
+  (let [tree (fn [root] (into {} (map (fn [[rel p]] (let [t (file/read-file p)] [rel (if (= (basename rel) "record") (records/record-digest t) (sha/hex t))])) (tree-files root #{}))))
+        ta (tree a) tb (tree c)
+        diffs (b/sort-strings (vec (filter (fn [p] (not= (get ta p) (get tb p))) (distinct (concat (keys ta) (keys tb))))))
+        out (mp/buf)
+        [hard posoff] (reduce (fn [[hard posoff] p]
+                                (let [note (cond (not (contains? tb p)) " (only in A)" (not (contains? ta p)) " (only in B)" :else "")]
+                                  (if (and (= (basename p) "pos") (= note ""))
+                                    (let [rel (pos-relation (str a "/" p) (str c "/" p))]
+                                      (if (= rel "offset-only")
+                                        (do (mp/buf-add! out (str "POS-OFFSET-DIFF " p "\n")) [hard (inc posoff)])
+                                        (do (mp/buf-add! out (str "DIFF " p " (pos: " rel ")\n")) [(inc hard) posoff])))
+                                    (do (mp/buf-add! out (str "DIFF " p note "\n")) [(inc hard) posoff]))))
+                              [0 0] diffs)]
+    (mp/buf-add! out (str "VERIFY: " (count ta) " files vs " (count tb) " · " (count diffs) " differ · " hard " on the identity surface · " posoff " pos offset-only\n"))
+    [(mp/buf-str out) hard]))
+
+(defn- classify-verify
+  "mint-records classify_verify -> [hard paths, the cid def's diffs, pos offset-only]"
+  [text]
+  (let [mx (str (records/esc "vs.analyzer") "/" (records/esc "mx-fn-value"))]
+    (reduce (fn [[hard m posoff] l]
+              (cond (mp/starts-with? l "POS-OFFSET-DIFF ") [hard m (inc posoff)]
+                    (mp/starts-with? l "DIFF ")
+                    (let [r (subs l 5) i (mp/index-of r " (" 0) p (if (< i 0) r (subs r 0 i))
+                          caused (or (= p mx) (mp/starts-with? p (str mx "/"))
+                                     (and (contains-text? p "/built/")
+                                          (let [st (basename p) k (mp/index-of st "@" 0)]
+                                            (and (>= k 0) (= (records/unesc (subs st 0 k)) "vs.analyzer/mx-fn-value")))))]
+                      (if caused [hard (inc m) posoff] [(conj hard p) m posoff]))
+                    :else [hard m posoff]))
+            [[] 0 0] (text-lines text))))
+
+(defn partition!
+  "mint-records' partitioned path: plan2 (its probes run), run2, merge2, verify against root-serial; the MINT-RECORDS
+   lines"
+  [{:keys [vsdir work out-root builder jobs minter t-all serial-s]}]
+  (let [rf (let [e (System/getenv "PMINT2_RATE_FACTOR")] (mp/parse-float (if (and e (not= e "")) e (get {1 "1.0" 2 "1.03" 3 "1.38" 4 "1.68"} jobs "1.68"))))
+        t (now-s)
+        walls (probe-walls! work)
+        per (mp/plan2 work jobs (str work "/plan2.json") rf (fn [stem] (get walls stem)))
+        plan-s (secs t)
+        names (vec (mapcat (fn [p] (let [fi (:fi p)] (map (fn [q] (aget (:names fi) q)) (range (:n fi))))) per))
+        t (now-s)
+        results (run2! vsdir work (str work "/plan2.json") builder jobs minter)
+        _ (merge2! vsdir out-root names results minter)
+        run-s (secs t)
+        t (now-s)
+        [vtext _] (do-verify (str work "/root-serial") out-root)
+        [hard mx posoff] (classify-verify vtext)
+        verify-s (secs t)]
+    (when (seq hard)
+      (print vtext) (flush)
+      (fail (str "MINT-RECORDS-VERIFY: FAILED — " (count hard) " differing file(s) on the identity surface beyond the named exception, first: "
+                 (py-str-list (take 5 hard)))))
+    (when (> mx 0)
+      (println (str "MINT-RECORDS-CID-EXCEPTION: " mx " file(s) differ, every one caused by vs.analyzer/mx-fn-value (the known "
+                    "prefix-sensitive cid def) — owner copy accepted, as merge2 prints it")))
+    (println (str "MINT-RECORDS-VERIFY: parallel tree identical to the serial tree (" mx " cid-caused diffs classified above, " posoff
+                  " pos offset-only) in " (f1 verify-s) "s"))
+    (println (str "MINT-RECORDS: wall " (f1 (/ (- (System/currentTimeMillis) t-all) 1000.0)) "s (serial reference " (f1 serial-s) "s · plan2 "
+                  (f1 plan-s) "s · run2 " (f1 run-s) "s · verify " (f1 verify-s) "s) · tree at " out-root))))
 
 ;; ── the parse probes and the plan (pmint2.py plan2) ──────────────────────────────────────────────────────────────
 
@@ -356,17 +1405,20 @@
 
 (def usage
   (str "usage: vs-build plan <check-out> [<tree>]\n"
-       "       vs-build mint <repo> <cwd> <work-dir> <out-root> [--builder <wasm>] [--jobs N] [--serial] [--fresh]"
+       "       vs-build mint <tree> <cwd> <work-dir> <out-root> [--builder <wasm>] [--jobs N] [--serial] [--fresh]"
        " [--into-existing] [--partition] core|universe|<path>=<logical> ...\n"
        "       vs-build probes <work>\n"
        "       vs-build plan2 <work> <jobs> <plan2.json>\n"
-       "       vs-build tasks <work> <plan2.json> <jobs>"))
+       "       vs-build tasks <work> <plan2.json> <jobs>\n"
+       "       vs-build eve-mint <tree> <list> <out-root> [<work>]\n"
+       "       vs-build eve-mint-par <tool-tree> <cwd> <list> <out-root> <work> [--groups K] [--jobs N] [--weights <dir>] [--root <tree>] [--minter <sha>] [--prefix <file>] [--slices M] [--plan-only] [--write-only]\n"
+       "       vs-build build <tree> [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] [--kernel] [--tests <names>]"))
 
 (let [args (vec *command-line-args*) verb (first args) n (count args)]
   (cond
     (and (= verb "plan") (>= n 2) (<= n 3))
     (let [tree (if (= n 3) (nth args 2) ".")
-          rows (plan tree (file/read-file (nth args 1)))]
+          rows (plan tree (file/read-file (nth args 1)) true)]
       (println (str "VS-BUILD stale set: " (reduce + 0 (map (fn [r] (nth r 2)) rows)) " records in " (count rows) " files ("
                     (et-clock (System/currentTimeMillis)) ")"))
       (doseq [[kind src k] rows] (println (str "  " kind " " src " " k)))
@@ -378,6 +1430,9 @@
     (and (= verb "plan2") (= n 4))
     (let [rf (System/getenv "PMINT2_RATE_FACTOR")]
       (mp/plan2 (nth args 1) (parse-long (nth args 2)) (nth args 3) (if (nil? rf) 1.0 (mp/parse-float rf)) (wall-of (nth args 1))))
+    (and (= verb "eve-mint") (or (= n 4) (= n 5))) (eve-mint (nth args 1) (nth args 2) (nth args 3) (when (= n 5) (nth args 4)))
+    (and (= verb "eve-mint-par") (>= n 3)) (eve-mint-par (nth args 1) (nth args 2) (vec (drop 3 args)))
+    (and (= verb "build") (>= n 2)) (build (nth args 1) (vec (drop 2 args)))
     (and (= verb "tasks") (= n 4))
     (doseq [[tag src owned cset sdir stem] (mp/run2-tasks (nth args 1) (nth args 2) (parse-long (nth args 3)))]
       (println (str "SPAWN " tag " " src " owned " owned "+closure " (- cset owned) ": wasmtime run " wflags
