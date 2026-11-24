@@ -23,7 +23,7 @@
    delete, list) and idb (get, put, delete, keys) — the browser's storage (L14 C16); worker (the messages of the
    page that started this program as a Web Worker, and its posts back; and the parent's side — worker-spawn!, worker-send!,
    worker-next!, worker-close! — a page starting a wasm program in a Web Worker) and prove (the page's Noir prover:
-   compile-noir, execute, prove, verify, vk, chonk — L18-ops); random (bytes of the host's CSPRNG). A wrapper
+   compile-noir, execute, prove, verify, vk, chonk — L18-ops); random (bytes of the host's CSPRNG); proc (another program run by the host: run, spawn, wait — the native host, aot/vs-bridge.h). A wrapper
    decides nothing: each op is one platform call, each answer its result; what a request MEANS is the program's —
    including the order of a listing and the page a limit cuts (vs.cf.kv)." {:vs/lang true}
   (:require [vs.cljs.json :as json]))
@@ -575,6 +575,41 @@
       {:chonk-proof (or (get v "chonk-proof") (get v "chonk_proof"))
        :chonk-vk (or (get v "chonk-vk") (get v "chonk_vk"))}
       v)))
+
+;; ── proc: another program, run by the host (the native host, vs-load --host: aot/vs-bridge.h) ─────────────────────
+(defn- -proc-opts
+  "opts as the wire carries them: keys and keyword values as their names, an :env map's keys as strings"
+  [opts]
+  (reduce (fn [m [k v]]
+            (assoc m (name k)
+                   (cond (keyword? v) (name v)
+                         (map? v) (reduce (fn [e [ek ev]] (assoc e (if (keyword? ek) (name ek) ek) ev)) {} v)
+                         :else v)))
+          {} opts))
+
+(defn- -proc-end
+  [v]
+  {:id (long (get v "id")) :exit (long (get v "exit")) :out (get v "out") :err (get v "err")
+   :signal (when (get v "signal") (long (get v "signal")))})
+
+(defn proc-run
+  "runs `argv` (a vector of strings; its first searched on the host's PATH) and waits for it: {:exit n :out s :err s
+   :signal n}. `opts`: :cwd a host directory; :env a map of overrides over the host's environment (a nil value unsets);
+   :in :inherit (default) | :null | :text with :in-text the bytes; :out / :err :inherit (default) | :capture | :null |
+   :file with :out-file / :err-file a path. :out / :err hold the bytes of a :capture, else nil; an exit by signal reads
+   128 + the signal, with :signal set. Throws `no host serves op family :proc` where no host runs programs."
+  ([argv] (proc-run argv {}))
+  ([argv opts] (-proc-end (value! [:proc :run (vec argv) (-proc-opts opts)]))))
+
+(defn proc-spawn
+  "starts `argv` as proc-run would and returns at once: the child's id, for proc-wait"
+  ([argv] (proc-spawn argv {}))
+  ([argv opts] (long (get (value! [:proc :spawn (vec argv) (-proc-opts opts)]) "id"))))
+
+(defn proc-wait
+  "waits for the child `id` (nil: whichever spawned child ends first): proc-run's map, with its :id"
+  [id]
+  (-proc-end (value! [:proc :wait id])))
 
 ;; the core's task loop (core.vs THE TASK LOOP, L15 C24) waits through the host's `timer` op when the host serves one —
 ;; under a Worker the wrapper's setTimeout, under Node its event loop, under the wasmtime host its bridge's selector —

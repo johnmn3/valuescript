@@ -1,13 +1,14 @@
 /*
  * vs-load — the loader for native modules (docs/chicory-selfhost/MODULES-SCOPE.md, M1; the C interface: vsmod.h).
  *
- *   vs-load [--dir <host>[::<guest>]]... <module.so> <argv0> [args...]
+ *   vs-load [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host]... <module.so> <argv0> [args...]
  *
  * dlopen the module, read its vsmod_desc, own its memory and globals, bind each import by exact (module, name) and
  * signature, run its init, its start function and its `_start` export, and exit with the guest's code. It moves bytes
  * and indices and decides nothing a program means (dynamic-link ABI §3, the embedder rule).
  *
- * WASI (wasi_snapshot_preview1): args, environ (empty), proc_exit, random_get, clock_time_get, poll_oneoff (clocks;
+ * --host serves the vs.host bridge (vs-bridge.h: the proc family). WASI (wasi_snapshot_preview1): args, environ (--env,
+ * --inherit-env; else empty), proc_exit, random_get, clock_time_get, poll_oneoff (clocks;
  * fds report ready), and the file calls over an fd table — stdio, the --dir preopens, files and directories opened
  * under them (fd_read/write/pread/seek/close/fdstat_get/filestat_get/readdir/prestat_get/prestat_dir_name, path_open/
  * filestat_get/create_directory/unlink_file/remove_directory/rename). A path is resolved under its directory fd and
@@ -239,14 +240,30 @@ static int32_t w_args_get(vs_inst *I, int32_t argv_p, int32_t buf_p) {
   return E_SUCCESS;
 }
 
+#include "vs-bridge.h"
+
+/* environ: what --env / --inherit-env / --host gave the guest (vs-bridge.h's GENV), else nothing, as wasmtime */
 static int32_t w_environ_sizes_get(vs_inst *I, int32_t count_p, int32_t size_p) {
+  uint32_t size = 0;
+  for (int i = 0; i < GENVC; i++) size += (uint32_t) strlen(GENV[i]) + 1;
   if (!span(I, (uint32_t) count_p, 4) || !span(I, (uint32_t) size_p, 4)) return E_INVAL;
-  put32(I, (uint32_t) count_p, 0);
-  put32(I, (uint32_t) size_p, 0);
+  put32(I, (uint32_t) count_p, (uint32_t) GENVC);
+  put32(I, (uint32_t) size_p, size);
   return E_SUCCESS;
 }
 
-static int32_t w_environ_get(vs_inst *I, int32_t a, int32_t b) { (void) I; (void) a; (void) b; return E_SUCCESS; }
+static int32_t w_environ_get(vs_inst *I, int32_t env_p, int32_t buf_p) {
+  uint32_t p = (uint32_t) env_p, b = (uint32_t) buf_p;
+  for (int i = 0; i < GENVC; i++) {
+    uint32_t n = (uint32_t) strlen(GENV[i]) + 1;
+    if (!span(I, p, 4) || !span(I, b, n)) return E_INVAL;
+    put32(I, p, b);
+    memcpy(I->mem + b, GENV[i], n);
+    p += 4;
+    b += n;
+  }
+  return E_SUCCESS;
+}
 
 static void w_proc_exit(vs_inst *I, int32_t code) { thread_exit(I, code); }
 
@@ -365,8 +382,35 @@ static int32_t iovs(vs_inst *I, int32_t fd, int32_t iov0, int32_t n, int32_t don
   return E_SUCCESS;
 }
 
-static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) { return iovs(I, fd, iov, n, p, io_wr, 1, 0); }
-static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) { return iovs(I, fd, iov, n, p, io_rd, 0, 0); }
+/* --host: fd 1 goes through the frame cutter (vs-bridge.h) and fd 0 gives queued answers before the real stdin */
+static int32_t bridge_iovs(vs_inst *I, int32_t iov0, int32_t n, int32_t done_p, int rd) {
+  uint32_t total = 0;
+  for (int32_t k = 0; k < n; k++) {
+    uint32_t iov = (uint32_t) iov0 + 8u * (uint32_t) k;
+    if (!span(I, iov, 8)) return E_INVAL;
+    uint32_t ptr = get32(I, iov), len = get32(I, iov + 4);
+    if (!span(I, ptr, len)) return E_INVAL;
+    if (rd) {
+      size_t got = ans_take(I->mem + ptr, len);
+      total += (uint32_t) got;
+      if (got < len) break;
+    } else {
+      bridge_write(I->mem + ptr, len);
+      total += len;
+    }
+  }
+  if (!span(I, (uint32_t) done_p, 4)) return E_INVAL;
+  put32(I, (uint32_t) done_p, total);
+  return E_SUCCESS;
+}
+static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
+  if (BRIDGE && fd == 1) return bridge_iovs(I, iov, n, p, 0);
+  return iovs(I, fd, iov, n, p, io_wr, 1, 0);
+}
+static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
+  if (BRIDGE && fd == 0 && ANS.n > ANS_AT) return bridge_iovs(I, iov, n, p, 1);
+  return iovs(I, fd, iov, n, p, io_rd, 0, 0);
+}
 static int32_t w_fd_pread(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
   return iovs(I, fd, iov, n, p, io_prd, 1, off);
 }
@@ -888,7 +932,19 @@ int main(int argc, char **argv) {
     a++;
     QUIET_REFUSALS = 1;
   }
-  for (; a + 1 < argc && !strcmp(argv[a], "--dir"); a += 2) {
+  for (;;) {
+    /* --env K=V (wasmtime's flag), --inherit-env (this process's whole environment), --host (the vs.host bridge:
+     * vs-bridge.h; announces VS_HOST=native VS_HOST_OPS=proc) */
+    if (a + 1 < argc && !strcmp(argv[a], "--env")) { genv_set(argv[a + 1]); a += 2; continue; }
+    if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(*e); a++; continue; }
+    if (a < argc && !strcmp(argv[a], "--host")) {
+      BRIDGE = 1;
+      genv_set("VS_HOST=native");
+      genv_set("VS_HOST_OPS=proc");
+      a++;
+      continue;
+    }
+    if (!(a + 1 < argc && !strcmp(argv[a], "--dir"))) break;
     /* --dir <host>[::<guest>]: a preopened directory, as wasmtime's flag of the same name */
     char *spec = argv[a + 1], *sep = strstr(spec, "::");
     const char *guest = sep ? sep + 2 : spec;
@@ -897,9 +953,11 @@ int main(int argc, char **argv) {
     if (h < 0) { fprintf(stderr, "vs-load: --dir %s: %s\n", spec, strerror(errno)); return 66; }
     int32_t g = fdnew(h, 1);
     FD[g].pre = guest;
+    a += 2;
   }
   if (argc - a < 2) {
-    fprintf(stderr, "usage: vs-load [--or-exec <argv...> --] [--dir <host>[::<guest>]]... <module.so> <argv0> [args...]\n");
+    fprintf(stderr, "usage: vs-load [--or-exec <argv...> --] [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host]... "
+                    "<module.so> <argv0> [args...]\n");
     return 64;
   }
   argv += a - 1;

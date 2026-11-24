@@ -4,7 +4,9 @@
  * speed." and "I don't want any bash or python in our pipeline"). No shell runs anywhere: every child (curl, javac,
  * java, cc) is spawned with its own argv.
  *
- *   vs-aot <module.wasm> [args...]     run the module as native code, building it first when its object is absent
+ *   vs-aot [loader opts] <module.wasm> [args...]
+ *                                       run the module as native code, building it first when its object is absent;
+ *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
  *   vs-aot --jar                        the pinned Endive jar (fetched and checked once): print its path
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
@@ -679,17 +681,27 @@ int main(int argc, char **argv) {
     printf("%s\n", obj);
     return 0;
   }
+  /* the loader's own options, in front of the module: passed to vs-load as given */
+  int lo = 1;
+  while (lo < argc) {
+    if ((!strcmp(argv[lo], "--dir") || !strcmp(argv[lo], "--env")) && lo + 1 < argc) lo += 2;
+    else if (!strcmp(argv[lo], "--inherit-env") || !strcmp(argv[lo], "--host")) lo++;
+    else break;
+  }
+  if (lo >= argc) die(64, "usage", "vs-aot [loader opts] <module.wasm> [args...]");
   if (!exists(loader)) die(74, "loader (vs-load, built beside vs-aot)", loader);
-  native_object(argv[1], obj, sizeof obj);
+  native_object(argv[lo], obj, sizeof obj);
   /* tier 1: vs-load <object> <module path as given> [args...]; the loader makes the module path the guest's argv[0],
    * as wasmtime does, and exits with the guest's code */
   {
     char **largv = malloc((size_t) (argc + 2) * sizeof *largv);
+    int n = 0;
     if (!largv) die(71, "memory", "out of memory");
-    largv[0] = loader;
-    largv[1] = obj;
-    for (int i = 1; i < argc; i++) largv[i + 1] = argv[i];
-    largv[argc + 1] = 0;
+    largv[n++] = loader;
+    for (int i = 1; i < lo; i++) largv[n++] = argv[i];
+    largv[n++] = obj;
+    for (int i = lo; i < argc; i++) largv[n++] = argv[i];
+    largv[n] = 0;
     fflush(stdout);
     fflush(stderr);
     execv(loader, largv);
