@@ -93,16 +93,28 @@ rep("""(defn f1-call-purity [f h locals ns]""", M + """: THE TRANSIENT-LOCAL FOL
       (let [e (form-nth i 1)] (if (or (form-map? e) (form-vector? e) (form-set? e)) (= (form-count e) 0) false))
       false)
     false))
+;; a fold's collection: (map|filter|remove|keep|mapcat F C) of clojure.core's calls only F (judged as called) over C's
+;; value (judged by this rule again); anything else as F1 reads a form. f1-purity alone judges every argument of a
+;; fn-calling core fn as CALLED — C included, so a local or a var of a seq read "unknown" (MEASURED, pair 13 dev builder
+;; 240d00b9: (map parse-line lines) "unknown", fold-chunk's verdict "unknown")
+(defn f1-tl-coll-purity [c locals ns]
+  (if (if (form-list? c) (= (form-count c) 3) false)
+    (let [h (form-nth c 0)]
+      (if (or (f1-core-head? h "map" locals ns) (f1-core-head? h "filter" locals ns) (f1-core-head? h "remove" locals ns)
+              (f1-core-head? h "keep" locals ns) (f1-core-head? h "mapcat" locals ns))
+        (f1-join (f1-arg-purity (form-nth c 1) locals ns) (f1-tl-coll-purity (form-nth c 2) locals ns))
+        (f1-purity c locals ns)))
+    (f1-purity c locals ns)))
 ;; the argument x of a (persistent! x) call: a transient-local reduce / transduce, else x as F1 reads any form
 (defn f1-tl-purity [x locals ns]
   (cond
     (if (form-list? x) (if (= (form-count x) 4) (f1-core-head? (form-nth x 0) "reduce" locals ns) false) false)
       (if (f1-tl-init? (form-nth x 2) locals ns)
-        (f1-join (f1-purity (form-nth x 3) locals ns) (f1-tl-rf (form-nth x 1) locals ns))
+        (f1-join (f1-tl-coll-purity (form-nth x 3) locals ns) (f1-tl-rf (form-nth x 1) locals ns))
         (f1-purity x locals ns))
     (if (form-list? x) (if (= (form-count x) 5) (f1-core-head? (form-nth x 0) "transduce" locals ns) false) false)
       (if (f1-tl-init? (form-nth x 3) locals ns)
-        (f1-join (f1-join (f1-purity (form-nth x 1) locals ns) (f1-purity (form-nth x 4) locals ns))
+        (f1-join (f1-join (f1-purity (form-nth x 1) locals ns) (f1-tl-coll-purity (form-nth x 4) locals ns))
                  (f1-tl-rf (form-nth x 2) locals ns))
         (f1-purity x locals ns))
     :else (f1-purity x locals ns)))
