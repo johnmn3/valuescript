@@ -79,3 +79,46 @@ this branch the pass is source, not an applier: the block is in `src/vs/analyzer
   counting (zh-half), not with quot. This is not verified by a build yet: it needs the stream 1 landing.
 - **The fnil rebuild per row.** THE HOIST builds update's constant fn builder once (README).
 - **New sites.** loop/recur accumulators and assoc-in / update-in accumulators (README).
+
+## ZH lane verification at the integration tip (2026-11-24, this seat)
+
+Provenance: tree grok/zero-heap-z @ c481425a05b6 over claude/zealous-lamport-t99phl
+@ 6d7de39c9f; worktree ~/workspace/1brc-z/zh-wt; scratch probe tree
+~/workspace/1brc-z/zh-work/vs. Every claim below was re-derived at this pin.
+
+**Item 1 — the rc=75 `X … rem` compiles: producer found, fix read firsthand.**
+The old-base defect re-derives textually: the pre-port block (grok/zero-heap's
+zh_block.vs, line 156) had zh-lin-cond call core `rem` — `(= (rem (- n 1) 2) 0)` —
+inside compiler code, which cannot call core rem; any linear step under a `cond`
+(the two battery programs' folds) tripped the compiler with `X … rem`. On this
+branch the same test (analyzer.vs:8983) reads `(= 0 (bit-and (- n 1) 1))` — the
+same parity ((n−1) even ⟺ n odd), the analyzer's own idiom; zh-half (9086) counts
+pairs instead of calling quot, and zh-tail-cond / zh-loop-site use the same
+bit-and parity. A word scan of the whole ZH region (analyzer.vs 8780–9350) finds
+no rem / quot / mod call left in compiler code. The branch diff against the tip
+is only the ZH block, its eligibility gate and dispatch, the two switch lists,
+and this lane's docs/probes — no records. Build-level proof (both programs
+compile with VS_ZH on; battery at the control line) is recorded below when the
+probe pair exists.
+
+**Item 4 — scoping, as built by c481425a05b6 and read firsthand.**
+The port built the two extensions instead of only scoping them; their gates, as
+written, are conservative in the same style as the fold sites:
+- loop/recur (zh-loop-site, zh-tail, zh-exit): the seed must be an empty
+  collection literal bound to a plain name no other binding shadows; every tail
+  (through if / if-let / if-some / let / do / cond with a keyword last test) must
+  be a recur whose accumulator argument is linear (zh-lin), whose earlier
+  arguments only read the accumulator and whose later arguments never name it,
+  or an exit — an exit that is the accumulator becomes (persistent! a), an exit
+  naming it is wrapped so it reads the persistent value, any other exit passes
+  as written. A tail the walk does not recognize leaves the whole loop as
+  written.
+- assoc-in / update-in (zh-lin-in): only the outer level goes in place —
+  (let [t T! k' k] (assoc! t k' INNER)) — with INNER the ordinary persistent
+  assoc-in / update-in on (get t k'), or the value / hoisted fn call at one key.
+  The path must be a non-empty vector literal; anything else is not a site.
+Both stand or fall by the same evidence as the fold sites: the battery and the
+allocation probes below. The Goose bump-stack / data-stack half remains NOT
+built: it is an arena in VS's terms and conflicts with docs/memory-model.md's
+"No arenas" ruling (2026-10-29); it needs John's ruling and has not been given
+it. Nothing in this lane builds it.
