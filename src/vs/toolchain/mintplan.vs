@@ -158,6 +158,12 @@
 
 (defn dir? "p names a directory (path_filestat_get's filetype 3)" [p] (let [r (stat p)] (and (not (number? r)) (= (.charCodeAt r 16) 3))))
 
+(defn file-size
+  "p's size in bytes (path_filestat_get's u64 @32), 0 when p is no file"
+  [p]
+  (let [r (stat p)]
+    (if (number? r) 0 (loop [i 7 v 0] (if (< i 0) v (recur (dec i) (+ (* v 256) (.charCodeAt r (+ 32 i)))))))))
+
 (defn mkdir! "creates directory p (an existing one is left as it is); nil" [p] (wasi/path-create-directory p) nil)
 
 (defn delete!

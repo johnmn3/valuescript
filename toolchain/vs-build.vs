@@ -8,23 +8,27 @@
                                            exit 1 (a line on stderr) when a stale record is of no known family.
                                            <check-out>: the records check's output over <tree>/records (its
                                            RECORDS-STALE / RECORDS-DOUBLED lines); <tree> defaults to `.`
-     vs-build mint <repo> <cwd> <work-dir> <out-root> [options] core|universe|<path>=<logical> …
+     vs-build mint <tree> <cwd> <work-dir> <out-root> [options] core|universe|<path>=<logical> …
                                            mint-records' run: its options, refusals and lines, the reference's reuse and
-                                           the product's copy; <repo> holds `vs/`, <cwd> resolves relative paths
+                                           the sessions (vs.host proc) and the product's copy;
+                                           <tree> the tree mint-records lives in, <cwd> resolves relative paths
      vs-build probes <work>                pmint2.py plan2's parse probes' inputs under <work>/parseprobe/<stem>/
      vs-build plan2 <work> <jobs> <out>    pmint2.py plan2 over <work>'s reference dumps and the probes' walls
                                            (<work>/parseprobe/<stem>/wall); PMINT2_RATE_FACTOR (WASI env) as pmint2.py's
      vs-build tasks <work> <plan> <jobs>   pmint2.py run2's tasks: each closure checked, each worker input written to
                                            <work>/par2/f<i>t<j>/ses/, the `RUN2:` line, the tasks longest first
 
-   Where Python or bash spawns a process — a session (a probe, a file mint, a task), the builder's precompile, the
-   records check and write, the kernel census, the harvest, the eve mint, linkstream, the link, the land — this program
-   names it (a SPAWN line; `mint` stops with exit 3): spawning is the launcher's capability (BUILD-CUTOVER.md C9). Run
-   compiled, with `/` preopened (`wasmtime run … --dir /::/`). Exit 0 · 1 a refusal · 2 usage · 3 a spawn reached.
+   `mint` runs its sessions and the builder's precompile through vs.host's proc family (the native host:
+   `vs-aot --host --dir /::/ vs-build.wasm …`), `jobs` at a time, and writes, stamps and checks the records in process
+   (vs.toolchain.records) — pmint2.py's / pmint.py's argv, cwd, stdin and outputs. Still named, not run (a SPAWN line;
+   `mint --partition` exits 3): the partitioned path, the probes and tasks of `probes` / `tasks`, and the build steps
+   `plan` names. Exit 0 · 1 a refusal · 2 usage · 3 a step not yet run from here.
    Solution code (rule 16): every computation here is the language's own."
   {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.mintplan :as mp]
+            [vs.toolchain.records :as records]
+            [vs.host :as host]
             [vs.toolchain.sha256 :as sha]
             [vs.toolchain.text :as text]
             [vs.file :as file]))
@@ -276,12 +280,178 @@
   (println (str "MINT-RECORDS-SPAWN: " what " — a host spawn (the launcher's capability); stopping here"))
   (System/exit 3))
 
+;; ── sessions, run by the host (vs.host proc: the native host's process family) ──────────────────────────────────
+
+(def wasm-flags ["-W" "threads=y" "-W" "shared-memory=y" "-W" "exceptions=y" "-W" "max-wasm-stack=67108864"])
+
+(defn- now-s [] (/ (System/currentTimeMillis) 1000.0))
+
+(defn- secs [t0] (- (now-s) t0))
+
+(defn- f1 [x] (mp/py-fixed x 1))
+
+(defn ensure-cwasm
+  "pmint2.py ensure_cwasm: the builder's digest-keyed .cwasm under cache (`wasmtime compile` once per builder sha256)
+   -> [path seconds]"
+  [cache builder]
+  (mp/mkdir! cache)
+  (let [out (str cache "/builder-" (sha-file builder) ".cwasm")]
+    (if (exists? out)
+      [out 0.0]
+      (let [tmp (str out ".tmp-" (System/currentTimeMillis)) t0 (now-s)
+            r (host/proc-run (into (into ["wasmtime" "compile"] wasm-flags) [builder "-o" tmp]))]
+        (when (not= (:exit r) 0) (fail (str "wasmtime compile of builder failed rc=" (:exit r))))
+        (wasi/path-rename tmp out)
+        [out (secs t0)]))))
+
+(defn run-sessions!
+  "each spec {:builder :dir :stem :pre} a whole-file session — `wasmtime run <flags> [--allow-precompiled] --dir <dir>::/
+   <builder> session <stem>`, cwd the dir, stdin its in.txt, stdout ses.out, stderr ses.err (pmint.py run_session /
+   pmint2.py run_session2) — `jobs` at a time, in the specs' order; (done spec rc wall) as each ends"
+  [jobs specs done]
+  (let [n (count specs)]
+    (loop [nx 0 running {}]
+      (cond
+        (and (< nx n) (< (count running) jobs))
+        (let [spec (nth specs nx) builder (:builder spec) dir (:dir spec) stem (:stem spec) pre (:pre spec)
+              argv (-> ["wasmtime" "run"] (into wasm-flags) (into (if pre ["--allow-precompiled"] []))
+                       (into ["--dir" (str dir "::/") builder "session" stem]))
+              id (host/proc-spawn argv {:cwd dir :in :text :in-text (file/read-file (str dir "/in.txt"))
+                                        :out :file :out-file (str dir "/ses.out") :err :file :err-file (str dir "/ses.err")})]
+          (recur (inc nx) (assoc running id [spec (now-s)])))
+        (seq running)
+        (let [r (host/proc-wait nil) [spec t0] (get running (:id r))]
+          (done spec (:exit r) (secs t0))
+          (recur nx (dissoc running (:id r))))
+        :else nil))))
+
+(defn- count-rows
+  "pmint.py count_rows: the lines of <dir>/ses.out starting `<tag> `, -1 when there is none"
+  [dir tag]
+  (let [t (try (file/read-file (str dir "/ses.out")) (catch Exception e nil))]
+    (if (nil? t)
+      -1
+      (let [n (count t) pre (str tag " ")]
+        (loop [p 0 c 0]
+          (if (>= p n)
+            c
+            (let [e (let [i (mp/index-of t "\n" p)] (if (< i 0) n i))]
+              (recur (inc e) (if (mp/starts-with? (subs t p (min e (+ p 2))) pre) (inc c) c)))))))))
+
+(defn- prepare-dump!
+  "a reference dump's dir for one file (pmint.py do_serial / pmint2.py do_files): the last session's outputs removed,
+   the source copied, meta.json and in.txt written"
+  [d srcpath logical base]
+  (mp/mkdir! d)
+  (doseq [j (mp/list-dir d)]
+    (when (or (and (mp/starts-with? j "m") (>= (count j) 5) (= (subs j (- (count j) 5)) ".wasm")) (= j "p.rec") (= j "ses.out") (= j "ses.err"))
+      (mp/delete! (str d "/" j))))
+  (file/write-file (str d "/" base) (file/read-file srcpath))
+  (file/write-file (str d "/meta.json") (str "{\"logical\": " (mp/json-str logical) ", \"base\": " (mp/json-str base) "}"))
+  (file/write-file (str d "/in.txt") (mp/load-in-txt base)))
+
+;; JSON with indent=1, as json.dump(…, indent=1) writes the work dir's state: [:obj [k v] …] · a vector · a string ·
+;; an integer · [:float x] · [:raw text] (a value read and written back as it was)
+(defn- pj [v ind]
+  (let [pad (fn [k] (apply str (repeat k " ")))]
+    (cond
+      (string? v) (mp/json-str v)
+      (and (vector? v) (= (first v) :obj))
+      (if (= (count v) 1) "{}"
+          (str "{\n" (apply str (interpose ",\n" (map (fn [[k x]] (str (pad (inc ind)) (mp/json-str k) ": " (pj x (inc ind)))) (rest v))))
+               "\n" (pad ind) "}"))
+      (and (vector? v) (= (first v) :float)) (mp/py-repr (second v))
+      (and (vector? v) (= (first v) :raw)) (second v)
+      (vector? v) (if (empty? v) "[]" (str "[\n" (apply str (interpose ",\n" (map (fn [x] (str (pad (inc ind)) (pj x (inc ind)))) v))) "\n" (pad ind) "]"))
+      :else (str v))))
+
+(defn- write-json! [p v] (file/write-file p (pj v 0)))
+
+(defn- raw-rows
+  "serial-rows.json's rows as [:obj [k [:raw text]] …] (Python's load and dump give each scalar back as it was written)"
+  [work]
+  (try (let [s (file/read-file (str work "/serial-rows.json"))]
+         (mapv (fn [p] (into [:obj] (map (fn [[k at]] [k [:raw (subs s at (b/json-skip s at))]]) (b/json-entries s p))))
+               (b/json-array-positions s 0)))
+       (catch Exception e [])))
+
+(defn- row-get [row k] (some (fn [[rk v]] (when (= rk k) v)) (rest row)))
+
+(defn- prev-walls
+  "mint-records prev_walls: file -> its last session wall"
+  [work]
+  (into {} (map (fn [r] [(b/json-str (second (row-get r "file")) 0) (mp/parse-float (second (row-get r "wall")))]) (raw-rows work))))
+
+(defn- write-records!
+  "records.py write of each file's dump into root (request 1 its whole file), then stamps and check (in process:
+   vs.toolchain.records) -> the check's exit (1 stale or doubled)"
+  [vsdir sroot root files minter]
+  (doseq [[_ logical base] files]
+    (let [d (str sroot "/" (stem-of base))]
+      (records/write vsdir d (str d "/ses.out") root [(str "1=" logical ":" base) (str "--minter=" minter)] nil)))
+  (records/stamps vsdir root)
+  (records/check vsdir root nil))
+
+(defn- py-str-list [xs] (str "[" (apply str (interpose ", " (map text/quote-str xs))) "]"))
+
+(defn do-files
+  "pmint2.py do_files: one whole-file session per file on the precompiled builder, `jobs` at a time, longest first (the
+   previous mint's wall, else the source's size); then write, stamps, check into out-root -> the rows"
+  [vsdir work out-root builder jobs files prev minter]
+  (let [[cwasm built] (ensure-cwasm (str work "/cache") builder)
+        _ (println (str "FILES builder: " cwasm " (precompile " (f1 built) "s, once per builder sha)"))
+        sroot (str work "/serial")
+        o (b/sort-indices (fn [i j] (let [a (nth files i) c (nth files j)
+                                          wa (get prev (second a) 0.0) wc (get prev (second c) 0.0)]
+                                      (or (> wa wc) (and (not (< wa wc)) (> (mp/file-size (first a)) (mp/file-size (first c)))))))
+                          (count files))
+        order (mapv (fn [k] (nth files (aget o k))) (range (count files)))
+        rows (atom [])]
+    (mp/mkdir! sroot)
+    (doseq [[srcpath logical base] order] (prepare-dump! (str sroot "/" (stem-of base)) srcpath logical base))
+    (let [t0 (now-s)]
+      (run-sessions! jobs (mapv (fn [[_ logical base]] {:builder cwasm :dir (str sroot "/" (stem-of base)) :stem (stem-of base) :pre true :file logical}) order)
+                     (fn [spec rc wall]
+                       (let [e (count-rows (:dir spec) "E")]
+                         (swap! rows conj [:obj ["file" (:file spec)] ["rc" rc] ["wall" [:float wall]] ["errors" e] ["dir" (:dir spec)] ["jobs" jobs]])
+                         (println (str "FILES " (:file spec) ": rc " rc " · session " (f1 wall) "s · E " e)))))
+      (let [sessions (secs t0)
+            bad (keep (fn [r] (when (or (not= (row-get r "rc") 0) (not= (row-get r "errors") 0)) (row-get r "file"))) @rows)]
+        (when (seq bad) (fail (str "file sessions failed: " (py-str-list bad))))
+        (let [t1 (now-s) rc (write-records! vsdir sroot out-root files minter)]
+          (println (str "FILES: sessions " (f1 sessions) "s wall (" (f1 (reduce + 0.0 (map (fn [r] (second (row-get r "wall"))) @rows)))
+                        "s summed, jobs " jobs ") · write+stamps+check " (f1 (secs t1)) "s"))
+          (when (not= rc 0) (fail "file-parallel tree check failed"))
+          @rows)))))
+
+(defn do-serial
+  "pmint.py do_serial at jobs 1 (mint-records --serial): the whole-file sessions on the builder itself, the SERIAL lines
+   by file, then write, stamps, check -> the rows"
+  [vsdir work out-root builder files minter]
+  (let [sroot (str work "/serial") rows (atom [])]
+    (mp/mkdir! sroot)
+    (doseq [[srcpath logical base] files]
+      (let [d (str sroot "/" (stem-of base))]
+        (prepare-dump! d srcpath logical base)
+        (run-sessions! 1 [{:builder builder :dir d :stem (stem-of base) :pre false}]
+                       (fn [spec rc wall]
+                         (swap! rows conj [:obj ["file" logical] ["rc" rc] ["wall" [:float wall]] ["errors" (count-rows d "E")] ["dir" d]])))))
+    (doseq [r (b/sort-by-index (fn [x y] (< (b/cmp-bytes (row-get x "file") (row-get y "file")) 0)) @rows)]
+      (println (str "SERIAL " (row-get r "file") ": rc " (row-get r "rc") " · wall " (f1 (second (row-get r "wall"))) "s · E rows " (row-get r "errors")))
+      (when (or (not= (row-get r "rc") 0) (not= (row-get r "errors") 0)) (fail (str "serial session failed for " (row-get r "file")))))
+    (when (not= (write-records! vsdir sroot out-root files minter) 0) (fail "serial tree check failed"))
+    @rows))
+
+(defn- files-state [bsha files] [:obj ["builder_sha" bsha] ["files" (vec files)]])
+
 (defn mint
   "toolchain/mint-records' run, its decisions in the language: the arguments, the refusals, the mode, the reference's
-   reuse and the product's copy; where a session must run, the spawn it needs is named (exit 3). repo: the directory
-   holding `vs/` (mint-records' REPO); cwd: the directory relative paths are taken against"
-  [repo cwd args]
+   reuse, the sessions (vs.host proc), the records written in process (vs.toolchain.records) and the product's copy.
+   tree: the tree mint-records lives in (its REPO is tree's parent, its sets REPO/vs/<logical>); cwd: the directory
+   relative paths are taken against. The partitioned path (--partition) is still named, not run (exit 3)"
+  [tree cwd args]
   (let [t-all (System/currentTimeMillis)
+        repo (let [i (.lastIndexOf tree "/")] (if (<= i 0) "/" (subs tree 0 i)))
         work (normpath cwd (nth args 0)) out-root (normpath cwd (nth args 1))
         [builder jobs serial fresh into partition specs]
         (loop [i 2 builder (str repo "/vs/src/vs/kernel/wasm/valuescript.wasm") jobs 4 serial (= (System/getenv "VS_MINT") "serial")
@@ -314,25 +484,65 @@
                  "--into-existing for per-def replacement)")))
     (mp/mkdir! work)
     (let [files (resolve-files repo cwd specs)
-          bsha (sha-file builder)]
+          bsha (sha-file builder)
+          vsdir (if (exists? (str repo "/vs/toolchain/records.py")) (str repo "/vs") tree)
+          rs (str work "/root-serial")
+          wall (fn [] (f1 (/ (- (System/currentTimeMillis) t-all) 1000.0)))]
       (println (str "MINT-RECORDS: builder " builder " sha256 " (subs bsha 0 12) "… · " (count files) " file(s) · jobs " jobs
                     " · mode " (if serial "serial" "parallel")))
-      (when serial (spawn-gap (str "the serial mint: one whole-file session per file at jobs 1 over " (count files) " file(s)")))
+      (when serial
+        (file/write-file (str work "/builder.txt") builder)
+        (let [rows (do-serial vsdir work out-root builder files bsha)]
+          (write-json! (str work "/serial-rows.json") rows)
+          (write-json! (str work "/files.json") (files-state bsha files))
+          (println (str "MINT-RECORDS-SERIAL: wall " (wall) "s · tree at " out-root " · session wall-sum "
+                        (f1 (reduce + 0.0 (map (fn [r] (second (row-get r "wall"))) rows))) "s"))
+          (System/exit 0)))
       (let [t (state-text work)]
         (when (and (some? t) (not= (state-get t "files") files))
           (println "MINT-RECORDS: file set differs from the recorded one — clearing the reference state (serial/, par2/, root-serial/, plan + rows)")
           (doseq [sub ["serial" "par2" "root-serial" "plan2.json" "serial-rows.json"]] (delete-tree! (str work "/" sub)))))
-      (let [cur (and (not fresh) (reference-current? work bsha files))
-            changed (if cur (stale-files work files) files)]
-        (cond
-          (not cur) (spawn-gap (str "the reference mint: " (count files) " whole-file session(s), file-parallel, jobs " jobs))
-          (seq changed) (spawn-gap (str "the reference refresh: " (count changed) " changed file(s) ("
-                                        (apply str (interpose ", " (map second changed))) "), file-parallel, jobs " jobs))
-          :else (println "MINT-RECORDS: reference dump reused (builder sha + every copied source byte-identical to the live tree)"))
-        (when partition (spawn-gap "the partitioned path: plan2's parse probes, then run2's sessions"))
-        (copy-tree! (str work "/root-serial") out-root)
-        (println (str "MINT-RECORDS: wall " (mp/py-fixed (/ (- (System/currentTimeMillis) t-all) 1000.0) 1)
-                      "s (file sessions 0.0s · incremental: the current reference shipped as the product) · tree at " out-root))))))
+      (let [t0 (now-s)
+            cur (and (not fresh) (reference-current? work bsha files))
+            changed (if cur (stale-files work files) files)
+            serial-s
+            (cond
+              (not cur)
+              (let [walls (prev-walls work)]
+                (delete-tree! rs)
+                (file/write-file (str work "/builder.txt") builder)
+                (let [rows (do-files vsdir work rs builder jobs files walls bsha)]
+                  (write-json! (str work "/serial-rows.json") rows)
+                  (write-json! (str work "/files.json") (files-state bsha files)))
+                (let [s (secs t0)]
+                  (println (str "MINT-RECORDS: reference minted (file-parallel, jobs " jobs ") in " (f1 s) "s (tree at " rs ")"))
+                  s))
+              (seq changed)
+              (let [rows (do-files vsdir work rs builder jobs changed (prev-walls work) bsha)
+                    old (raw-rows work)
+                    fname (fn [r] (let [v (row-get r "file")] (if (string? v) v (b/json-str (second v) 0))))
+                    merged (reduce (fn [acc r] (let [i (loop [i 0] (cond (= i (count acc)) -1 (= (fname (nth acc i)) (fname r)) i :else (recur (inc i))))]
+                                                 (if (< i 0) (conj acc r) (assoc acc i r))))
+                                   old rows)
+                    s (secs t0)]
+                (write-json! (str work "/serial-rows.json") merged)
+                (println (str "MINT-RECORDS: reference refreshed for " (count changed) " changed file(s) ("
+                              (apply str (interpose ", " (map second changed))) ") in " (f1 s) "s — the other "
+                              (- (count files) (count changed)) " file(s) reused their dumps"))
+                s)
+              :else
+              (do (println "MINT-RECORDS: reference dump reused (builder sha + every copied source byte-identical to the live tree)")
+                  0.0))]
+        (when (and partition cur) (spawn-gap "the partitioned path: plan2's parse probes, then run2's sessions"))
+        (copy-tree! rs out-root)
+        (if (not cur)
+          (do (println (str "MINT-RECORDS-COLD: no reusable reference — shipped the whole-file sessions' tree (file-parallel, the "
+                            "serial reference's own unit) as the product and banked the reference dump at " rs "; the next mint in "
+                            "this work dir re-runs only the files whose bytes changed"))
+              (println (str "MINT-RECORDS: wall " (wall) "s (file sessions " (f1 serial-s) "s · cold: reference tree shipped as "
+                            "product, reference banked) · tree at " out-root)))
+          (println (str "MINT-RECORDS: wall " (wall) "s (file sessions " (f1 serial-s)
+                        "s · incremental: the current reference shipped as the product) · tree at " out-root)))))))
 
 ;; ── the parse probes and the plan (pmint2.py plan2) ──────────────────────────────────────────────────────────────
 
@@ -356,7 +566,7 @@
 
 (def usage
   (str "usage: vs-build plan <check-out> [<tree>]\n"
-       "       vs-build mint <repo> <cwd> <work-dir> <out-root> [--builder <wasm>] [--jobs N] [--serial] [--fresh]"
+       "       vs-build mint <tree> <cwd> <work-dir> <out-root> [--builder <wasm>] [--jobs N] [--serial] [--fresh]"
        " [--into-existing] [--partition] core|universe|<path>=<logical> ...\n"
        "       vs-build probes <work>\n"
        "       vs-build plan2 <work> <jobs> <plan2.json>\n"

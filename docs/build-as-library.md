@@ -360,3 +360,17 @@ Defects found in the Python (each kept in the port for identity, none fixed here
   repeated definition name breaks (set_size counts positions, the closure names).
 - plan2's output depends on measured walls (the serial rows and the probes), so it is not reproducible run to run:
   identity holds only with the walls fixed.
+
+**mint-records' runs, spawned (2026-11-23, 9:40 PM ET).** `vs-build mint <tree> <cwd> …` now runs what it named: the
+builder's `wasmtime compile` (pmint2.py `ensure_cwasm`), the whole-file sessions through vs.host's proc family —
+`proc-spawn` / `proc-wait`, `jobs` at a time, longest first, pmint2.py's argv (`wasmtime run <flags>
+--allow-precompiled --dir <d>::/ <cwasm> session <stem>`; `--serial`: pmint.py's, on the `.wasm`), cwd the dump dir,
+stdin its in.txt, stdout ses.out, stderr ses.err — and `records write` / `stamps` / `check` in process
+(vs.toolchain.records), the cold, refreshed, reused and serial paths with their state files (`files.json`,
+`serial-rows.json`: json.dump indent=1). Run under the native host: `vs-aot --host --dir /::/ vs-build.wasm mint …`.
+Identity (`m1.sh py|vs` + `m1-cmp.sh` in the scratchpad): `toolchain/mint-records` and `vs-build mint` over
+compiler_utils.vs + wasm_numtype.vs, jobs 2, in fresh work dirs: cold, reused, refreshed (one copy edited outside every
+form) and `--serial` — stdout and stderr identical with the walls and each side's own path masked (stderr adds
+vs-aot's first native build, 4 lines); the four product trees, root-serial (446 files each), files.json,
+serial-rows.json and the dumps (but the sessions' own ses.out / ses.err) identical. Still exit 3: `--partition`
+(plan2's probes, run2, merge2, verify).
