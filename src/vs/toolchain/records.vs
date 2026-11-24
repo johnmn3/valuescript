@@ -117,7 +117,7 @@
 
 (def ^:private hexd "0123456789abcdef")
 
-(defn- esc [s]
+(defn esc [s]
   (let [n (count s)]
     (b/join-bytes
      (map (fn [i] (let [c (.charCodeAt s i)]
@@ -128,7 +128,7 @@
 
 (defn- hexv [c] (cond (<= 48 c 57) (- c 48) (<= 97 c 102) (- c 87) :else -1))
 
-(defn- unesc [s]
+(defn unesc [s]
   (let [n (count s)]
     (b/join-bytes
      (loop [i 0 out []]
@@ -141,7 +141,7 @@
   (let [i (if (and (> (count nm) 0) (= (.charCodeAt nm 0) 47)) -1 (index-of-byte nm 47 1))]
     (if (> i 0) [(subs nm 0 i) (subs nm (inc i))] ["_" nm])))
 
-(defn- def-rel "a definition's directory under the root: <esc ns>/<esc name>" [nm]
+(defn def-rel "a definition's directory under the root: <esc ns>/<esc name>" [nm]
   (let [[ns n] (split-name nm)] (cat* (esc ns) "/" (esc n))))
 
 ;; ── the record file (records.py read_record, record_digest, parse_minter) ───────────────────────────────────────
@@ -165,7 +165,7 @@
                           (recur e (conj cuts [i e]))))))))
             (if first-cut [first-cut] []) provenance)))
 
-(defn- record-digest
+(defn record-digest
   "sha256 of a `record` file's bytes with its provenance lines left out (the stamps' and seals' digest)"
   [raw]
   (let [cuts (provenance-cuts raw)]
@@ -215,7 +215,7 @@
                          (assoc m k (if (contains? int-keys k) (parse-int v) v))))
             {"role" (nth f 1) "file" (nth f 2)} (drop 5 f))))
 
-(defn- read-record
+(defn read-record
   "a record file's text -> {:name :source :span :link :layout :order :mods [{…}] :leafq [[role quoted] …]}; a
    module's leaves are (leaves-of r role)"
   [raw]
@@ -241,7 +241,7 @@
 (defn- leaves-of "a module's leaves (by its role), in the record's order, as bytes" [r role]
   (into [] (keep (fn [[ro q]] (when (= ro role) (unq q)))) (:leafq r)))
 
-(defn- all-defs
+(defn all-defs
   "[[relpath dir raw] …] — every definition directory holding a `record`, namespaces then names in byte order"
   [root]
   (reduce (fn [out ns]
@@ -668,17 +668,12 @@
 
 ;; ── stamps: the final pass ──────────────────────────────────────────────────────────────────────────────────────
 
-(defn stamps
-  "records.py stamps: every definition's built/ stamps against the whole tree's current records — one empty file
-   <esc dep>@<digest12> per dependency that has a record here; a stamp superseded by a new one goes, a stamp whose
-   dependency's record is gone stays (a tombstone check reports) -> 0"
-  [vsdir root]
-  (reset! vs-dir vsdir)
-  (let [entries (all-defs root)
-        have (set (map first entries))
+(defn- stamp-all*
+  "records.py stamp_all over the tree's entries: the built/ stamps of the named definitions"
+  [root entries names]
+  (let [have (set (map first entries))
         st (new-stamp-state root have (into {} (map (fn [[rel _ raw]] [rel raw]) entries)))
-        memo (atom {})
-        names (mapv (fn [[_ _ raw]] (:name (read-record raw))) entries)]
+        memo (atom {})]
     (doseq [nm names]
       (let [d (join-path root (def-rel nm)) bd (join-path d "built")
             deps (text-lines (read-bytes (join-path d "deps")))
@@ -697,6 +692,24 @@
         (doseq [f (b/sort-strings (vec want))]
           (when-not (contains? hs f) (write-bytes! (join-path bd f) "")))
         (when (and (dir? bd) (empty? (list-dir bd))) (wasi/path-remove-directory bd))))
+    nil))
+
+(defn stamp-all
+  "records.py stamp_all(root, names): the named definitions' built/ stamps against the tree's current records, nothing
+   printed -> nil"
+  [vsdir root names]
+  (reset! vs-dir vsdir)
+  (stamp-all* root (all-defs root) names))
+
+(defn stamps
+  "records.py stamps: every definition's built/ stamps against the whole tree's current records — one empty file
+   <esc dep>@<digest12> per dependency that has a record here; a stamp superseded by a new one goes, a stamp whose
+   dependency's record is gone stays (a tombstone check reports) -> 0"
+  [vsdir root]
+  (reset! vs-dir vsdir)
+  (let [entries (all-defs root)
+        names (mapv (fn [[_ _ raw]] (:name (read-record raw))) entries)]
+    (stamp-all* root entries names)
     (let [n (reduce (fn [n [_ d _]] (let [bd (join-path d "built")] (+ n (if (dir? bd) (count (list-dir bd)) 0)))) 0 entries)]
       (println (cat* "RECORDS-STAMPS: " (str n) " stamps over " (str (count names)) " definitions")))
     0))
@@ -1120,7 +1133,7 @@
   (into [] (keep (fn [l] (let [f (split-max l 32 7)] (when (and (>= (count f) 2) (contains? row-tags (first f))) f))))
         (text-lines t)))
 
-(defn- parse-prec
+(defn parse-prec
   "records.py parse_prec: a session's p.rec -> [[{:form :kind :name :leaves [[address bytes] …]} …] [[cid capc argc] …]]"
   [b]
   (let [n (count b)
@@ -1646,6 +1659,14 @@
         (cat* rec "minter " p (if (seq cut) (cat* " cutoff=" (b/join-bytes (interpose "," cut))) "") "\n"))
       (cat* rec "minter " minter "\n"))))
 
+(defn carry-provenance!
+  "records.py carry_provenance: a definition directory just replaced by a parallel mint's copy — its minter line merged
+   with the old record's (the early cutoff across the merge)"
+  [d old]
+  (let [rp (join-path d "record") raw (read-bytes rp) m (parse-minter (lines raw))
+        new (with-minter raw old (when m (first m)))]
+    (when (not= new raw) (write-bytes! rp new))))
+
 (defn- rm-tree! [p]
   (if (dir? p)
     (do (doseq [f (or (list-dir p) [])] (rm-tree! (join-path p f))) (wasi/path-remove-directory p))
@@ -1806,7 +1827,7 @@
 
 ;; ── the divergence mark (records.py snapshot / mark_divergence) ─────────────────────────────────────────────────
 
-(defn- snapshot [root]
+(defn snapshot [root]
   (if (not (dir? root)) {}
       (reduce (fn [m [_ d raw]]
                 (let [bd (join-path d "built")
@@ -1818,7 +1839,7 @@
 
 (defn- span-line [raw] (first (filter (fn [l] (starts? l "span ")) (lines raw))))
 
-(defn- mark-divergence! [root snap names minter]
+(defn mark-divergence! [root snap names minter]
   (if (or (nil? minter) (= minter "") (= minter "unknown"))
     []
     (let [cur (atom {})

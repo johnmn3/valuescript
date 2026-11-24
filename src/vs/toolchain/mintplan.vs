@@ -278,14 +278,14 @@
 
 ;; ── the source's top-level forms (records.py split_forms) ──────────────────────────────────────────────────────
 
-(defn- alnum?
+(defn alnum?
   "Python's chr(c).isalnum() for a byte (latin-1)"
   [c]
   (or (and (>= c 48) (<= c 57)) (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122))
       (= c 170) (= c 178) (= c 179) (= c 181) (= c 185) (= c 186) (= c 188) (= c 189) (= c 190)
       (and (>= c 192) (<= c 214)) (and (>= c 216) (<= c 246)) (>= c 248)))
 
-(defn- space?
+(defn space?
   "Python's chr(c).isspace() for a byte (latin-1)"
   [c]
   (or (and (>= c 9) (<= c 13)) (and (>= c 28) (<= c 32)) (= c 133) (= c 160)))
@@ -882,7 +882,7 @@
                 (mkdir! d) (mkdir! sdir)
                 (file/write-file (str sdir "/" (:base fi)) (first (blanked-file fi (fn [nm] (>= (name-pos tab nm) 0)))))
                 (file/write-file (str sdir "/in.txt") (load-in-txt (:base fi)))
-                (buf-add! tasks [pred tag src (count owned) (buf-n cset) sdir (:stem fi)]))
+                (buf-add! tasks [pred tag src (count owned) (buf-n cset) sdir (:stem fi) owned (buf-vec cset) (:base fi)]))
               (recur (inc t))))
           (recur (inc f)))))
     (let [v (buf-vec tasks)
