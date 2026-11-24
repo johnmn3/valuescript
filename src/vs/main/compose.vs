@@ -1,0 +1,330 @@
+;; compose.vs — what a program is composed of (ns vs.main.compose), BUILD-CUTOVER §5a group 2.
+;;
+;; scripts/vs-wasm-leg decides, before any compile, which sources are compiled in front of a program: the libraries
+;; its requires name (lib_chain, over the library roots lib_roots and lib_path), each read in its dialect
+;; (file_dialect, read_dialect). These are those functions in ValueScript, each answering what the bash function it
+;; replaces answers — test/vs/main/ab.vs compares them, file by file, over every file `vs test --list` discovers.
+;;
+;; THE CONTEXT. The bash reads globals and the environment; these functions read a context map instead, so they are
+;; pure over the files they read:
+;;   :vsroot   VSROOT, the vs tree's root ("" when the tree is the preopen's root, as under `vs test`)
+;;   :pwd      the working directory (PWD) relative paths are read against
+;;   :env      {name value} — the environment variables the front reads (VS_SOURCE_DIR, VS_CLJ_ROOTS, VS_CLJS_ROOTS,
+;;             VS_LIB_ROOTS, VS_GIT_ROOTS, VS_HOST_ROOTS, VS_EVE_ROOT, VS_PROGRAM_COPY, VS_PROGRAM_SOURCE,
+;;             VS_RUN_COPY, VS_EVE_STREAM_USE, LIB_CHAIN_SKIP); an empty value is unset, as bash's ${X:-} reads it
+;;   :table    the artifact's symbol table's bytes (art_table's file: the sealed sidecar `<artifact>.symtab`), or nil
+;;   :carried  the namespaces the table carries (vs.main.read/symtab-namespaces), computed by `with-table`
+;;   :roots    lib_roots, computed once by `with-roots` (lib_path reads it when it is there)
+;;   :memo     an atom of answers already read (ns_requires per file), as the bash's TMPDIR cache keeps them
+;; A user namespace (Clojure's model); paths and text are read by byte through the host methods.
+
+(ns vs.main.compose
+  "Program composition for the `vs` front — lib_roots, lib_path, file_dialect, read_dialect, ns_requires, lib_chain
+   — in ValueScript (BUILD-CUTOVER §5a group 2)."
+  (:require [clojure.string :as str]
+            [vs.main.fs :as fs]
+            [vs.main.read :as rd]))
+
+;; ── the context ──────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn context
+  "A composition context over the vs tree at `vsroot`, read from the working directory `pwd` with the environment
+   `env` ({name value})."
+  [vsroot pwd env]
+  {:vsroot vsroot :pwd pwd :env (or env {}) :memo (atom {})})
+
+(defn env
+  "The environment variable `k` of the context; nil when it is unset or empty (bash ${k:-})."
+  [ctx k]
+  (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
+
+(defn with-env
+  "The context with the environment variable `k` set to `v` (nil unsets it); its memo and roots start afresh."
+  [ctx k v]
+  (-> ctx
+      (assoc :env (if (nil? v) (dissoc (:env ctx) k) (assoc (:env ctx) k v)))
+      (assoc :memo (atom {}))
+      (dissoc :roots)))
+
+(defn- path
+  "The path `p` as the WASI arms read it: absolute against the context's working directory."
+  [ctx p]
+  (fs/absolute (:pwd ctx) p))
+
+(defn- file? [ctx p] (fs/file? (path ctx p)))
+(defn- directory? [ctx p] (fs/directory? (path ctx p)))
+
+(defn read-source
+  "The bytes of the file at `p`, or nil."
+  [ctx p]
+  (fs/read-text (path ctx p)))
+
+(defn libs-dir
+  "LIBS_DIR: the libs/ beside the vs tree (\"${VSROOT%/*}/libs\")."
+  [ctx]
+  (let [v (:vsroot ctx) i (.lastIndexOf v "/")]
+    (str (if (neg? i) v (.substring v 0 i)) "/libs")))
+
+;; ── the artifact's symbol table (art_has_ns) ─────────────────────────────────────────────────────────────────────────
+
+(defn- u32 [s k]
+  (+ (.charCodeAt s k) (* 256 (.charCodeAt s (+ k 1))) (* 65536 (.charCodeAt s (+ k 2)))
+     (* 16777216 (.charCodeAt s (+ k 3)))))
+
+(defn symtab-namespaces
+  "The namespaces a symbol table carries — the part before the first `/` of every row key, sorted, once each — or nil
+   when `table` is no table: scripts/cljs-ns symtab-ns. A sealed sidecar is `VSYMSEAL` + 44 bytes + the image; the
+   image is `VSYM`, its rows (24 bytes: key offset u32 into the pool, key length u16, …) at its offset @20 (their count
+   @16), the pool at @32."
+  [table]
+  (let [o (if (str/starts-with? table "VSYMSEAL") 52 0)]
+    (when (= "VSYM" (.substring table o (min (.-length table) (+ o 4))))
+      (let [nrows (u32 table (+ o 16))
+            roff (+ o (u32 table (+ o 20)))
+            poff (+ o (u32 table (+ o 32)))]
+        (vec (sort (loop [i 0 acc #{}]
+                     (if (>= i nrows)
+                       acc
+                       (let [r (+ roff (* 24 i))
+                             ko (u32 table r)
+                             kl (+ (.charCodeAt table (+ r 4)) (* 256 (.charCodeAt table (+ r 5))))
+                             key (.substring table (+ poff ko) (+ poff ko kl))
+                             j (.indexOf key "/")]
+                         (recur (inc i) (if (pos? j) (conj acc (.substring key 0 j)) acc)))))))))))
+
+(defn with-table
+  "The context with the artifact's symbol table `table` (its bytes, art_table's file) and the namespaces it carries."
+  [ctx table]
+  (assoc ctx :table table :carried (when table (set (symtab-namespaces table)))))
+
+(defn art-has-ns?
+  "art_has_ns: does the artifact carry the namespace `ns` — a row of its table is keyed `<ns>/<name>`."
+  [ctx ns]
+  (contains? (:carried ctx) ns))
+
+(defn core-serves-ns?
+  "Does the artifact's table hold `prog--<ns with . as ->--`: the core's members of a Clojure library (clojure.set's
+   vs.core/prog--clojure-set--union …), which link by name for a Clojure-dialect requirer (lib_chain's grep)."
+  [ctx ns]
+  (let [t (:table ctx)]
+    (boolean (and t (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))))
+
+(defn eve-stream-has-ns?
+  "eve_stream_has_ns: is the compile in hand served by THE SERVED STREAM (VS_EVE_STREAM_USE names its directory) and
+   does the stream carry `ns` (a line of its `namespaces`)."
+  [ctx ns]
+  (if-let [d (env ctx "VS_EVE_STREAM_USE")]
+    (boolean (some (fn [l] (= l ns)) (rd/source-lines (or (read-source ctx (str d "/namespaces")) ""))))
+    false))
+
+;; ── dialects ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- under-root?
+  "Does the file `f` (absolute) lie under one of the directories the colon-separated variable `k` lists (each read
+   as `cd d && pwd`; one that is no directory is skipped)."
+  [ctx f k]
+  (boolean (some (fn [d] (when-let [a (fs/cd-pwd (:pwd ctx) d)] (fs/under? f a)))
+                 (fs/colon-fields (env ctx k)))))
+
+(defn- program-source
+  "The file `f` (absolute) read where it came from: VS_PROGRAM_SOURCE when `f` is the scratch copy VS_PROGRAM_COPY."
+  [ctx f]
+  (if (and (env ctx "VS_PROGRAM_COPY") (= f (env ctx "VS_PROGRAM_COPY")))
+    (or (env ctx "VS_PROGRAM_SOURCE") f)
+    f))
+
+(defn file-dialect
+  "file_dialect: \"cljs\" for a .cljs file, \"clj\" for a .cljc file (the ruling of 2026-10-11), else \"clj\" under
+   a VS_CLJ_ROOTS directory, \"cljs\" under a VS_CLJS_ROOTS one, \"clj\" otherwise — the file read where it came
+   from (VS_PROGRAM_COPY → VS_PROGRAM_SOURCE)."
+  [ctx file]
+  (cond
+    (str/ends-with? file ".cljs") "cljs"
+    (str/ends-with? file ".cljc") "clj"
+    :else (let [f (program-source ctx (fs/abs-file (:pwd ctx) file))]
+            (cond (under-root? ctx f "VS_CLJ_ROOTS") "clj"
+                  (under-root? ctx f "VS_CLJS_ROOTS") "cljs"
+                  :else "clj"))))
+
+(defn read-dialect
+  "read_dialect: THE READ's dialect — \"vs\" for a file under a VS_HOST_ROOTS directory (a portable source written for
+   many hosts: its :vs branches and :default), else file_dialect's answer."
+  [ctx file]
+  (if (and (env ctx "VS_HOST_ROOTS")
+           (let [f (fs/abs-file (:pwd ctx) file)]
+             (some (fn [r] (when (directory? ctx r) (fs/under? f (fs/cd-pwd (:pwd ctx) r))))
+                   (fs/colon-fields (env ctx "VS_HOST_ROOTS")))))
+    "vs"
+    (file-dialect ctx file)))
+
+;; ── requires ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- memo
+  "The answer kept in the context's memo under `k`, computed by (f) the first time."
+  [ctx k f]
+  (if-let [m (:memo ctx)]
+    (let [hit (get @m k :vs.main.compose/none)]
+      (if (= hit :vs.main.compose/none)
+        (let [v (f)] (swap! m assoc k v) v)
+        hit))
+    (f)))
+
+(defn ns-requires
+  "ns_requires: the namespaces the file requires, each once, in order — its ns form's :require and :use specs (read in
+   its read_dialect; vs.main.read/requires), then the libraries its top-level require / use forms quote
+   (vs.main.read/top-level-requires), then vs.wasm.cabi when its code holds a :require-wit clause. [] for a file that
+   cannot be read. (The bash prints an empty first line when the ns form names nothing; `ns-requires-lines` keeps it.)"
+  [ctx file]
+  (memo ctx [:ns-requires file]
+        (fn []
+          (let [src (or (read-source ctx file) "")
+                py (rd/requires src (read-dialect ctx file))]
+            [py
+             (rd/distinct-strings
+              (concat py
+                      (rd/top-level-requires src)
+                      (when (some (fn [l] (str/includes? l "(:require-wit")) (rd/code-lines src))
+                        ["vs.wasm.cabi"])))]))))
+
+(defn requires-of
+  "requires_of: the namespaces the file requires (ns-requires)."
+  [ctx file]
+  (nth (ns-requires ctx file) 1))
+
+(defn ns-requires-lines
+  "ns_requires's output, line for line: its names, after an empty first line when the ns form names nothing (the
+   bash prints scripts/cljs-ns's empty answer as a line)."
+  [ctx file]
+  (let [[py names] (ns-requires ctx file)]
+    (if (empty? py) (into [""] names) names)))
+
+;; ── the library roots and paths ──────────────────────────────────────────────────────────────────────────────────────
+
+(defn- hosts-vs-strings
+  "The strings of hosts.edn's :vs row: `sed -n '/^ *:vs /,/\\]/p' | grep -o '\"[^\"]*\"' | tr -d '\"'` — the lines from
+   one that starts `:vs ` (after spaces) through the next that holds a `]`, every double-quoted run on them."
+  [text]
+  (let [start? (fn [l] (let [i (loop [i 0] (if (and (< i (.-length l)) (= 32 (.charCodeAt l i))) (recur (inc i)) i))]
+                         (str/starts-with? (.substring l i (.-length l)) ":vs ")))
+        lines (loop [ls (rd/source-lines text) in false out []]
+                (if (empty? ls)
+                  out
+                  (let [l (first ls)]
+                    (cond
+                      in (recur (rest ls) (not (str/includes? l "]")) (conj out l))
+                      (start? l) (recur (rest ls) true (conj out l))
+                      :else (recur (rest ls) false out)))))]
+    (vec (mapcat (fn [l] (map (fn [m] (.substring m 1 (dec (.-length m)))) (re-seq #"\"[^\"]*\"" l))) lines))))
+
+(defn eve-vs-roots
+  "eve_vs_roots: eve's src and its hosts.edn :vs adapter roots, absolute, in order; [] without an eve tree (VS_EVE_ROOT,
+   else <vsroot>/vendor/eve, holding hosts.edn)."
+  [ctx]
+  (let [eve (or (env ctx "VS_EVE_ROOT") (str (:vsroot ctx) "/vendor/eve"))
+        hosts (str eve "/hosts.edn")]
+    (if-not (file? ctx hosts)
+      []
+      (into (if (directory? ctx (str eve "/src")) [(str (fs/cd-pwd (:pwd ctx) eve) "/src")] [])
+            (for [r (hosts-vs-strings (or (read-source ctx hosts) ""))
+                  :when (and (not= r "") (directory? ctx (str eve "/" r)))]
+              (fs/cd-pwd (:pwd ctx) (str eve "/" r)))))))
+
+(defn- root-dirs
+  "The directories the colon-separated variable `k` lists, each as written but its one trailing slash, in order."
+  [ctx k]
+  (vec (for [d (fs/colon-fields (env ctx k)) :when (directory? ctx d)] (fs/strip-one-slash d))))
+
+(defn lib-roots
+  "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
+   VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
+   vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots)."
+  [ctx]
+  (let [own (env ctx "VS_SOURCE_DIR")]
+    (vec (concat (when (and own (directory? ctx own)) [(fs/strip-one-slash own)])
+                 (root-dirs ctx "VS_CLJ_ROOTS")
+                 (root-dirs ctx "VS_GIT_ROOTS")
+                 [(str (:vsroot ctx) "/src")]
+                 (fs/glob-dirs (:pwd ctx) (libs-dir ctx) "src")
+                 (fs/glob-dirs (:pwd ctx) (str (:vsroot ctx) "/vendor/cljs") "")
+                 (root-dirs ctx "VS_CLJS_ROOTS")
+                 (root-dirs ctx "VS_LIB_ROOTS")
+                 (eve-vs-roots ctx)))))
+
+(defn with-roots
+  "The context with lib_roots computed once (lib-path reads it)."
+  [ctx]
+  (assoc ctx :roots (lib-roots ctx)))
+
+(defn eve-internal-requirer?
+  "eve_internal_requirer: may the file `file` require eve.* — it lies in VS's own trees (src, test, test-hosts, specs
+   under <vsroot>) or in eve's (VS_EVE_ROOT, else the vendored tree). A scratch copy is read where it came from
+   (VS_PROGRAM_COPY → VS_PROGRAM_SOURCE; `vs run`'s VS_RUN_COPY → VS_SOURCE_DIR)."
+  [ctx file]
+  (if (or (nil? file) (= file ""))
+    false
+    (let [eve (or (env ctx "VS_EVE_ROOT") (str (:vsroot ctx) "/vendor/eve"))
+          f (program-source ctx (fs/abs-file (:pwd ctx) file))
+          f (if (and (env ctx "VS_RUN_COPY") (env ctx "VS_SOURCE_DIR") (= f (env ctx "VS_RUN_COPY")))
+              (str (env ctx "VS_SOURCE_DIR") "/" (fs/basename f))
+              f)
+          f (fs/absolute (:pwd ctx) f)
+          v (:vsroot ctx)]
+      (boolean (some (fn [d] (when (directory? ctx d) (fs/under? f (fs/cd-pwd (:pwd ctx) d))))
+                     [(str v "/src") (str v "/test") (str v "/test-hosts") (str v "/specs") eve])))))
+
+(defn- eve-ns? [ns] (or (= ns "eve") (str/starts-with? ns "eve.")))
+
+(defn ns-rel
+  "A namespace's path under a root, without its extension: a.b-c → a/b_c."
+  [ns]
+  (-> ns (str/replace "." "/") (str/replace "-" "_")))
+
+(defn lib-path
+  "lib_path: the first file that defines the namespace `ns` over the roots (lib_roots) and the extensions — .vs, .clj,
+   .cljc, .cljs; for a ClojureScript requirer (`dialect` \"cljs\") .vs, .cljs, .clj, .cljc — or nil. An eve.*
+   namespace is found only for an internal requirer (eve-internal-requirer?)."
+  ([ctx ns] (lib-path ctx ns nil nil))
+  ([ctx ns dialect requirer]
+   (when (or (not (eve-ns? ns)) (eve-internal-requirer? ctx requirer))
+     (let [rel (ns-rel ns)
+           exts (if (= dialect "cljs") ["vs" "cljs" "clj" "cljc"] ["vs" "clj" "cljc" "cljs"])]
+       (some (fn [root]
+               (some (fn [ext] (let [p (str root "/" rel "." ext)] (when (file? ctx p) p))) exts))
+             (or (:roots ctx) (lib-roots ctx)))))))
+
+;; ── the chain ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- chain-step
+  "lib_chain's walk of the file `f` over [seen out]: each namespace it requires whose source is found, is not carried
+   by the artifact, the served stream or (for a Clojure-dialect file) the core's members, and is not seen yet, is
+   walked, then appended."
+  [ctx f acc]
+  (let [dl (file-dialect ctx f)
+        skip (set (str/split (or (env ctx "LIB_CHAIN_SKIP") "") #" "))]
+    (reduce (fn [[seen out :as acc] ns]
+              (if (contains? skip ns)
+                acc
+                (let [p (lib-path ctx ns dl f)]
+                  (cond
+                    (nil? p) acc
+                    (art-has-ns? ctx ns) acc
+                    (eve-stream-has-ns? ctx ns) acc
+                    (and (= dl "clj") (core-serves-ns? ctx ns)) acc
+                    (contains? seen p) acc
+                    :else (let [[seen out] (chain-step ctx p [(conj seen p) out])]
+                            [seen (conj out p)])))))
+            acc (requires-of ctx f))))
+
+(defn lib-chain
+  "lib_chain: the sources the file's requires name, transitively, each after the libraries it requires, each once —
+   the file itself excluded. A namespace with no source on the roots (clojure.test), one the artifact carries, one
+   the served stream carries, one LIB_CHAIN_SKIP names, and, for a Clojure-dialect requirer, one the core's members
+   serve, is not a library here."
+  [ctx file]
+  (nth (chain-step ctx file [#{} []]) 1))
+
+(defn foreign-dirs
+  "foreign_dirs: the two preopens a compile reads foreign modules through — the requiring file's own directory
+   (VS_SOURCE_DIR, else the working directory) at /vs1-src, the working directory at /vs1-cwd — as wasmtime words."
+  [ctx]
+  ["--dir" (str (or (env ctx "VS_SOURCE_DIR") (:pwd ctx)) "::/vs1-src") "--dir" (str (:pwd ctx) "::/vs1-cwd")])
