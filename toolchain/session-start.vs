@@ -1,37 +1,48 @@
 (ns vs.tool.session-start
-  "session-start — the build side of THE SESSION's start, from records (vs.toolchain.session; the port of
-   toolchain/session-start.py's partition, caches and harvest — build-as-library item 8, BUILD-CUTOVER C9). Run
-   compiled, with `/` preopened as `/` (absolute paths):
+  "session-start — THE SESSION started from records (vs.toolchain.session; the port of toolchain/session-start.py —
+   build-as-library item 8, BUILD-CUTOVER C9). Run under a host that serves vs.host's :proc family, the environment
+   passed through, `/` preopened as `/` (absolute paths, no `..`):
+     vs-aot --host --inherit-env --dir /::/ session-start.wasm --root <dir> [opts] <mode> …
 
-     session-start --root <dir> [opts] prepare
+     prepare
          PARTITION the startup set (every record of --ns, default vs.core) against the current sources by the records
-         rules — installable, drop-hc (the template's member serves it), stale with its reason — and select the install
-         bundle for the fresh set from the cache by its key, built here (vs.toolchain.records bundle) when absent; print
-         the plan as JSON (session-start.py's `--no-cwasm prepare`, byte for byte but for total_s and the bundle's
+         rules — installable, drop-hc (the template's member serves it), stale with its reason — select the install
+         bundle for the fresh set from the cache by its key (built here, vs.toolchain.records bundle, when absent) and
+         the builder's image (vs.toolchain.image: looked up, made once when absent; refused, the .wasm and the
+         refusal); print the plan as JSON (session-start.py's, byte for byte but for total_s and a built bundle's
          temporary name). Starts nothing.
-     session-start --root <dir> [opts] harvest <path>=<logical>…
-         THE LANE LOOP (session-start.py `--no-cwasm harvest`): refuse an eve-closure source, a file that defines a name
-         twice or has no ns form; add every file the stamps' closure reaches (HARVEST-CLOSURE); select the bundle; lay
-         out the work dir (the bundle as bundle.vsrb, each file under its base name); spawn THE SESSION as
-         session-start.py does (`wasmtime run <flags> --dir <work>::/ [--wt] <builder> session [--word…] session.vs`)
-         through vs.host's proc family, its request stream (`inst bundle.vsrb`, per file `eval` of its ns form and
-         `load` of its base name, `dump`) on stdin and its rows into <work>/session.out; keep the rows session-start.py
-         keeps (<work>/harvest.rows); refuse on any E row (a mint requires 0, the first ten printed); else records
-         write · stamps · check in-process (vs.toolchain.records) and the HARVEST line. The work dir is removed unless
-         --work or --keep-work names it kept.
+     harvest <path>=<logical>…
+         THE LANE LOOP: refuse an eve-closure source, a file that defines a name twice or has no ns form; add every file
+         the stamps' closure reaches (HARVEST-CLOSURE); lay out the work dir (the bundle as bundle.vsrb, each file under
+         its base name); spawn THE SESSION as session-start.py does (`wasmtime run <flags> [--allow-precompiled] --dir
+         <work>::/ [--wt] <image or builder> session [--word…] session.vs`), its whole request stream (`inst
+         bundle.vsrb`, per file `eval` of its ns form and `load` of its base name, `dump`) on stdin and its rows into
+         <work>/session.out; keep the rows session-start.py keeps (<work>/harvest.rows); refuse on any E row (a mint
+         requires 0, the first ten printed); else records write · stamps · check in-process (vs.toolchain.records)
+         and the HARVEST line.
+     exec <cmd>…
+         THE SESSION driven in batch: inst, every stale file's forms re-presented (drop-hc names left out), then the
+         commands — eval <form> · evalfile <path> · forms <path> [n] · load <name> · stat · dump · quit — as one request
+         stream; each command's rows printed (--quiet: E, D and S rows only), START on stderr, the SES line. A
+         re-presented form answered with an E row is refused (session-start.py then loads its file whole, on that
+         answer: an interleaved pipe).
 
    Options: --builder <wasm> (default <root>/vs/src/vs/kernel/wasm/valuescript.wasm) · --records <dir> (default
    <root>/vs/records) · --ns <ns> (repeatable) · --cache <dir> (else VS_SESSION_CACHE, XDG_CACHE_HOME/vs-session,
    HOME/.cache/vs-session) · --work <dir> (else <cache>/work/work-<ms>) · --keep-work · --word <w> (repeatable: a
-   posture word of the session) · --wt <words> (wasmtime flags) · --no-cwasm (accepted; the builder's .wasm always
-   runs: THE IMAGE, its precompiled form, is looked up by scripts/wasm-image, not ported). <root> is the layout root
-   holding vs/ (session-start.py's REPO). Run under a host that serves vs.host's :proc family:
-   `vs-aot --host --dir /::/ session-start.wasm …`.
+   posture word of the session) · --wt <words> (wasmtime flags) · --no-cwasm (the builder's .wasm, no image) ·
+   --quiet. <root> is the layout root holding vs/ (session-start.py's REPO). The work dir is removed unless --work or
+   --keep-work keeps it.
 
-   NOT HERE: the exec / serve modes (an interactive session) and THE IMAGE lookup. Exit 0 · 1 refused (the reason on
-   stderr) or the records check stale · 2 usage." {:vs/lang true}
-  (:require [vs.toolchain.session :as s]
+   NOT HERE: `serve` — session-start.py's proxy writes `inst` (and the stale forms) into the session's stdin and reads
+   their rows off its stdout before it pumps the caller's streams through: a live stdin prefix and stdout filter, which
+   vs.host's proc family (a stream in as text or a file, out to a file or inherited) does not express. Exit 0 · 1
+   refused (the reason on stderr), the records check stale or the session's exit not 0 · 2 usage or an unknown exec
+   command." {:vs/lang true}
+  (:require [vs.toolchain.bytes :as b]
+            [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]
+            [vs.toolchain.image :as image]
             [vs.host :as host]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
@@ -41,7 +52,7 @@
   [code & xs]
   (throw (ex-info (apply str xs) {:exit code})))
 
-(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] prepare | harvest <path>=<logical>…"))
+(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>…"))
 
 (def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt"})
 
@@ -91,7 +102,9 @@
      :work (get o "work")
      :keep-work (get o "keep-work")
      :wt (or (get o "wt") "")
-     :word (or (get o "word") [])}))
+     :word (or (get o "word") [])
+     :no-cwasm (get o "no-cwasm")
+     :quiet (get o "quiet")}))
 
 (def wflags ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
 
@@ -123,12 +136,54 @@
         (s/rename! tmp out)
         [out true]))))
 
+(defn- last-line [t] (last (remove (fn [l] (= l "")) (s/text-lines (or t "")))))
+
+(defn- builder!
+  "[path built? refused] — session-start.py ensure_builder_cwasm: the builder's precompiled image from THE IMAGE cache
+   (vs.toolchain.image lookup); absent, made here once (image make!) and looked up again; refused or unbuildable, the
+   builder's .wasm with the refusal. --no-cwasm: the .wasm, nothing looked up"
+  [c]
+  (if (:no-cwasm c)
+    [(:builder c) false nil]
+    (let [b (:builder c) r (image/lookup b)]
+      (case (:rc r)
+        0 [(:path r) false nil]
+        2 [b false (:why r)]
+        (let [m (image/make! b (s/sha (slurp b)))]
+          (if (:path m)
+            (let [r (image/lookup b)]
+              (case (:rc r) 0 [(:path r) true nil] 2 [b false (:why r)] [b false nil]))
+            [b false (str "IMAGE-UNBUILT: " (or (last-line (:error m)) "wasmtime compile failed"))]))))))
+
+(defn- session-argv
+  "session-start.py start_session's command: wasmtime run <flags> [--allow-precompiled] --dir <work>::/ [--wt]
+   <builder or image> session [--word…] session.vs"
+  [c work builder-path]
+  (vec (concat [(find-wasmtime) "run"] wflags (if (not= builder-path (:builder c)) ["--allow-precompiled"] [])
+               ["--dir" (str work "::/")] (words (:wt c)) [builder-path "session"] (:word c) ["session.vs"])))
+
+(defn- run-session!
+  "THE SESSION run once over a whole request stream (no interleaving): stdin the stream, stdout into <work>/session.out,
+   stderr into <work>/session.err -> [proc-run's map, the stdout bytes]"
+  [argv work stream]
+  (let [r (host/proc-run argv {:in :text :in-text stream
+                               :out :file :out-file (s/join work "session.out")
+                               :err :file :err-file (s/join work "session.err")})]
+    [r (slurp (s/join work "session.out"))]))
+
+(defn- inst-refused? [inst] (or (some (fn [x] (s/starts? x "E")) inst) (not (some (fn [x] (s/starts? x "I")) inst))))
+
+(defn- refuse-inst [inst work]
+  (die 1 "inst refused: [" (apply str (interpose ", " (map (fn [x] (str "'" x "'")) inst)))
+       "] (session stderr in " work "/session.err)"))
+
 (defn- prepare [c]
   (let [t0 (now)
         p (partition! c false)
-        [bundle built?] (bundle! c p)]
+        [bundle built?] (bundle! c p)
+        [bpath bbuilt refused] (builder! c)]
     (println (s/json [:object
-                      "image_refused" nil
+                      "image_refused" refused
                       "fresh" (count (:fresh p))
                       "stale" (count (:stale p))
                       "builtin" (count (:builtin p))
@@ -137,8 +192,8 @@
                       "stale_why" (vec (cons :object (mapcat (fn [n] [n (get (:why p) n)]) (:stale p))))
                       "bundle" bundle
                       "bundle_built" built?
-                      "builder" (:builder c)
-                      "builder_built" false
+                      "builder" bpath
+                      "builder_built" bbuilt
                       "total_s" [:seconds (- (now) t0)]]
                      1 0))))
 
@@ -201,21 +256,16 @@
                     specs)
         [stream mapping reqs] (s/harvest-requests files)
         _ (spit (s/join work "requests") stream)
-        ;; THE SESSION, spawned as session-start.py start_session spawns it (the builder's .wasm: --no-cwasm), the whole
-        ;; request stream on its stdin and its rows into a file — no interleaving: every request is known before the first
-        ;; answer, as session-start.py also sends each one whatever the last answered
-        r (host/proc-run (vec (concat [(find-wasmtime) "run"] wflags ["--dir" (str work "::/")] (words (:wt c))
-                                      [(:builder c) "session"] (:word c) ["session.vs"]))
-                         {:in :text :in-text stream
-                          :out :file :out-file (s/join work "session.out")
-                          :err :file :err-file (s/join work "session.err")})
-        {:keys [rows missing]} (s/answer-rows (slurp (s/join work "session.out")) reqs)
+        ;; THE SESSION, spawned as session-start.py start_session spawns it, the whole request stream on its stdin and its
+        ;; rows into a file — no interleaving: every request is known before the first answer, as session-start.py also
+        ;; sends each one whatever the last answered
+        [bpath _ _] (builder! c)
+        [r sout] (run-session! (session-argv c work bpath) work stream)
+        {:keys [rows missing]} (s/answer-rows sout reqs)
         inst (first rows)
         _ (when (and missing (empty? rows))
             (die 1 "session ended during " (first missing) " " (second missing) " (rc=" (:exit r) ")"))
-        _ (when (or (some (fn [x] (s/starts? x "E")) inst) (not (some (fn [x] (s/starts? x "I")) inst)))
-            (die 1 "inst refused: [" (apply str (interpose ", " (map (fn [x] (str "'" x "'")) inst)))
-                 "] (session stderr in " work "/session.err)"))
+        _ (when (inst-refused? inst) (refuse-inst inst work))
         _ (err "START " (s/json [:object "fresh" (count (:fresh p)) "stale" (count (:stale p)) "builtin" (count (:builtin p))
                                  "partition_s" [:seconds partition-ms] "bundle_s" [:seconds bundle-ms]]
                                 nil 0))
@@ -244,6 +294,116 @@
         (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
         (when (not (and (= st 0) (= db 0))) (die 1))))))
 
+(defn- exec-requests
+  "the user's commands as [op payload] requests (session-start.py mode_exec's verbs): eval <form> · evalfile <path> ·
+   forms <path> [n] (its top-level forms as ses.py splits its text, the first n) · load <name> · stat · dump · quit;
+   [requests unknown-command-or-nil]"
+  [cmds]
+  (loop [i 0 out []]
+    (if (>= i (count cmds))
+      [out nil]
+      (let [c (get cmds i) a (get cmds (inc i))]
+        (cond
+          (and (= c "eval") a) (recur (+ i 2) (conj out ["eval" a]))
+          (and (= c "evalfile") a) (recur (+ i 2) (conj out ["eval" (slurp a)]))
+          (and (= c "forms") a)
+          (let [fs (s/split-forms-text (s/universal-newlines (slurp a)))
+                k (get cmds (+ i 2))
+                digit? (and k (> (count k) 0) (every? (fn [j] (<= 48 (vs.core/rt-str-byte-at k j) 57)) (range (count k))))
+                n (if digit? (min (count fs) (reduce (fn [v j] (+ (* 10 v) (- (vs.core/rt-str-byte-at k j) 48))) 0 (range (count k)))) (count fs))]
+            (recur (+ i (if digit? 3 2)) (into out (map (fn [f] ["eval" f]) (take n fs)))))
+          (and (= c "load") a) (recur (+ i 2) (conj out ["load" a]))
+          (contains? #{"stat" "dump" "quit"} c) (recur (inc i) (conj out [c ""]))
+          :else [out c])))))
+
+(defn- v-name
+  "the name a V row compiled (session-start.py: r.split(None, 7) — seven fields, then the rest from its first
+   non-space byte — the rest when it starts #'), or nil"
+  [r]
+  (let [n (count r)
+        ws? (fn [i] (let [c (vs.core/rt-str-byte-at r i)] (or (= c 32) (<= 9 c 13))))
+        skip (fn [i] (loop [i i] (if (and (< i n) (ws? i)) (recur (inc i)) i)))
+        field-end (fn [i] (loop [i i] (if (and (< i n) (not (ws? i))) (recur (inc i)) i)))
+        p (loop [k 0 i (skip 0)] (cond (= k 7) i (>= i n) nil :else (recur (inc k) (skip (field-end i)))))]
+    (when (and p (< p n))
+      (let [x (subs r p)] (when (s/starts? x "#'") (subs x 2))))))
+
+(defn- exec-mode
+  "session-start.py exec, batch: THE SESSION started (inst, every stale file's forms re-presented) and the user's
+   commands, one request stream; each command's rows printed (--quiet: E, D, S rows only), START on stderr, the SES
+   line. A re-presented form answered with an E row is refused: session-start.py then loads that file whole before the
+   next request — a choice made on the session's answer, which a request stream written before the first answer
+   cannot make"
+  [c cmds]
+  (let [t0 (now)
+        p (partition! c false)
+        partition-ms (- (now) t0)
+        t1 (now)
+        [bundle bbuilt] (bundle! c p)
+        bundle-ms (- (now) t1)
+        t2 (now)
+        [bpath built? refused] (builder! c)
+        builder-ms (- (now) t2)
+        plan (if (seq (:stale p)) (s/present-plan (:vsdir c) (:stale-files p) (set (:builtin p))) [])
+        work (or (:work c) (s/join (s/join (:cache c) "work") (str "work-" (now))))
+        _ (s/mkdirs! work)
+        _ (spit (s/join work "bundle.vsrb") (slurp bundle))
+        [user unknown] (exec-requests cmds)
+        plan-reqs (vec (mapcat (fn [[_ forms]] (map (fn [f] ["eval" f]) forms)) plan))
+        all (vec (concat [["inst" "bundle.vsrb"]] plan-reqs user))
+        reqs (vec (map-indexed (fn [i [op _]] [op (inc i)]) all))
+        stream (b/join-bytes (vec (map-indexed (fn [i [op x]] (s/request op (inc i) x)) all)))
+        _ (spit (s/join work "requests") stream)
+        argv (session-argv c work bpath)
+        t3 (now)
+        [r sout] (run-session! argv work stream)
+        wall (- (now) t3)
+        {:keys [rows missing rest]} (s/answer-rows sout reqs)
+        np (count plan-reqs)
+        inst (first rows)
+        dead (fn [[op rid]] (die 1 "session ended during " op " " rid " (rc=" (:exit r) ")"))
+        _ (when (and missing (empty? rows)) (dead missing))
+        _ (when (inst-refused? inst) (refuse-inst inst work))
+        plan-rows (subvec (vec (rest rows)) 0 (min np (count (rest rows))))
+        _ (when (and missing (< (count rows) (+ 1 np))) (dead missing))
+        _ (when (some (fn [g] (some (fn [x] (s/starts? x "E")) g)) plan-rows)
+            (die 1 "exec: a re-presented stale form answered an E row; session-start.py then loads its file whole before the"
+                 " next request, on the session's answer — an interleaved request/answer pipe, which this batch mode does"
+                 " not build"))
+        prow (vec (apply concat plan-rows))
+        counts (reduce (fn [[ks m] x] (if (= x "") [ks m] (let [k (subs x 0 1)] [(if (contains? m k) ks (conj ks k)) (update m k (fnil inc 0))])))
+                       [[] {}] prow)
+        report (vec (concat [:object "fresh" (count (:fresh p)) "stale" (count (:stale p)) "builtin" (count (:builtin p))
+                             "stale_names" (:stale p) "stale_files" (:stale-files p) "partition_s" [:seconds partition-ms]
+                             "bundle" bundle "bundle_built" bbuilt "bundle_s" [:seconds bundle-ms]
+                             "builder" bpath "builder_built" built?]
+                            (if refused ["image_refused" refused] [])
+                            ["builder_s" [:seconds builder-ms] "cmd" (apply str (interpose " " argv))
+                             "inst_row" (first (filter (fn [x] (s/starts? x "I")) inst)) "inst_s" [:seconds wall]
+                             "compile_counts" (vec (cons :object (mapcat (fn [k] [k (get (second counts) k)]) (first counts))))
+                             "compiled" (vec (keep v-name (filter (fn [x] (s/starts? x "V")) prow)))
+                             "presented" np "load_fallback_files" [] "load_s" [:seconds 0]
+                             "startup_total_s" [:seconds (- (now) t0)] "work" work]))
+        _ (err "START " (s/json report nil 0))
+        ;; the user's requests: each one's rows, through the first that ends it; a quit the output ends before is answered
+        ;; by what was left (session-start.py: `quit` reads to the end of the output)
+        ugroups (vec (drop (+ 1 np) rows))
+        ugroups (if (and missing (= (first missing) "quit")) (conj ugroups rest) ugroups)
+        shown (reduce (fn [st x]
+                        (let [tag (if (= x "") "" (subs x 0 1))]
+                          (when (or (not (:quiet c)) (contains? #{"" "E" "D" "S"} tag)) (println x))
+                          (if (contains? #{"V" "N" "E" "C"} tag) (update st tag inc) st)))
+                      {"V" 0 "N" 0 "E" 0 "C" 0} (apply concat ugroups))
+        _ (when (and missing (< (count ugroups) (count user)))
+            (dead (nth reqs (+ 1 np (count ugroups)))))]
+    (when unknown
+      (err "unknown command " unknown)
+      (die 2))
+    (println (str "SES: requests=" (count user) " V=" (get shown "V") " N=" (get shown "N") " E=" (get shown "E")
+                  " C=" (get shown "C") " wall=" (let [d (quot (+ wall 50) 100)] (str (quot d 10) "." (rem d 10))) "s rc=" (:exit r)))
+    (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
+    (when (not= (:exit r) 0) (die 1))))
+
 (defn- main [args]
   (let [parsed (parse-args args)
         _ (when (nil? parsed) (usage))
@@ -252,6 +412,7 @@
     (cond
       (= mode "prepare") (if (= (count pos) 1) (prepare (config opts)) (usage))
       (= mode "harvest") (harvest (config opts) (vec (rest pos)))
+      (= mode "exec") (exec-mode (config opts) (vec (rest pos)))
       :else (usage))))
 
 (let [code (try (main (vec *command-line-args*)) 0

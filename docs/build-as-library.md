@@ -204,40 +204,54 @@ Each port is held byte-identical to the Python or bash it replaces before that f
 
 ### session-start
 
-`toolchain/session-start.vs` (the tool, 262 lines) over `src/vs/toolchain/session.vs` (the library, 758 lines): the
-BUILD side of `toolchain/session-start.py`, its scope fixed by the coordinator. Ported: the partition of the startup set
-by the records rules (installable · drop-hc · stale with its reason; the stamp digest with THE MACRO EDGE), the
-forms-digest cache, the install bundle's key and its selection — built in-process by `vs.toolchain.records/bundle` when
-absent — and the harvest, whole: the eve-closure refusal, HARVEST-CLOSURE, the duplicate-name and ns-form refusals, the
-work dir, THE SESSION spawned through `vs.host/proc-run` with session-start.py's argv (`wasmtime run <flags> --dir
-<work>::/ [--wt] <builder> session [--word…] session.vs`), its whole request stream on stdin (`:in :text`: `inst`, per
-file `eval` of its ns form and `load` of its base name, `dump`) and its rows into a file (`:out :file`) — no interleaved
-pipe: every request is known before the first answer, and session-start.py sends each one whatever the last answered —
-then the rows cut per request as `Session.request` reads them, the E-row refusal, and `records/write`, `records/stamps`
-and `records/check` in-process with the HARVEST line. Run as `vs-aot --host --dir /::/ session-start.wasm …` (the first
-run of a module builds it natively once: 78 s here). Commits 2f61e9168f, 05b12d91e3 and this unit's.
+`toolchain/session-start.vs` (the tool, 423 lines) over `src/vs/toolchain/session.vs` (the library, 783 lines), and
+`toolchain/wasm-image.vs` (31) over `src/vs/toolchain/image.vs` (157): `toolchain/session-start.py` but `serve`, and
+`scripts/wasm-image` whole. Ported: the partition of the startup set by the records rules (installable · drop-hc ·
+stale with its reason; the stamp digest with THE MACRO EDGE), the forms-digest cache, the install bundle's key and its
+selection — built in-process by `vs.toolchain.records/bundle` when absent; THE IMAGE (the builder's `.cwasm`: the
+per-host cache, its key, the stat memo, `make` by temp file and rename, THE CHECK and a refused image's `.wasm`
+fallback); the harvest, whole: the eve-closure refusal, HARVEST-CLOSURE, the duplicate-name and ns-form refusals, the
+work dir, THE SESSION spawned through `vs.host/proc-run` with session-start.py's argv (`wasmtime run <flags>
+[--allow-precompiled] --dir <work>::/ [--wt] <image or builder> session [--word…] session.vs`), its whole request stream
+on stdin (`:in :text`) and its rows into a file (`:out :file`) — no interleaved pipe: every request is known before the
+first answer, and session-start.py sends each one whatever the last answered — then the rows cut per request as
+`Session.request` reads them, the E-row refusal, and `records/write`, `records/stamps` and `records/check` in-process
+with the HARVEST line; and `exec`, in batch: inst, the stale files' forms re-presented, the commands, each command's
+rows, START and SES. Run as `vs-aot --host --inherit-env --dir /::/ <tool>.wasm …`: without `--inherit-env` the program
+sees no environment (HOME, PATH, VS_IMAGE_CACHE — MEASURED: `wasm-image dir` read `/.cache/vs-session/images`); paths
+are absolute, without `..` (the preopen does not resolve it). A module's first run builds it natively once (78 s here).
+Commits 2f61e9168f, 05b12d91e3, cf280118f5, 0b0d3b3fcd, 070d34ddda, 6e8b9a9b65.
 
-Not here: THE IMAGE (the builder's `.cwasm`, looked up and made by `scripts/wasm-image`, bash) — the tool always runs
-the builder's `.wasm`, as `session-start.py --no-cwasm` does; and the exec / serve modes (an interactive session, the
-dev flow, not a build step). The ruling at the end of §6 names the dev image's `vs-embed --exec-load abi … session …` as
-the session a tool spawns; the harvest spawns what session-start.py spawns, so the two stay byte-comparable, and moves
-with session-start.py. The bundle's key still hashes `records.py`'s bytes, as Python's does; it moves to `records.vs`
-with the deletion of `records.py`.
+Not here: `serve`. session-start.py's proxy writes `inst` (and the stale forms) into the session's stdin and reads their
+rows off its stdout, then pumps the caller's stdin and stdout through: a live stdin prefix and stdout filter. `vs.host`'s
+proc family takes a stream in as text, a file or the caller's own, and sends it out to a file or the caller's own;
+the session takes no install word (its words: units, exec, lazy, pair), so `:inherit` alone would hand the caller the
+startup rows and no bundle. Serving needs an interleaved pipe the host does not offer; it is not built around. Also
+not here: exec's fallback — a re-presented form answered with an E row makes session-start.py load that file whole
+before the next request, a choice on the session's answer; the batch exec refuses it, named. The ruling at the end of
+§6 names the dev image's `vs-embed --exec-load abi … session …` as the session a tool spawns; these spawn what
+session-start.py spawns, so the two stay byte-comparable, and move with it. The bundle's key still hashes
+`records.py`'s bytes, as Python's does; it moves to `records.vs` with the deletion of `records.py`.
 
 Identity, Python against `.vs`, 2026-11-24 (a nested root `R/vs` → this tree; fixture `rec2`: a records copy with six
 constructed stale cases — a span moved, a source gone, a deleted and a changed dependency, the macro edge through
 cond-core, a drop-hc record):
 
-| piece                                                      | compared                                                                                             | result                                                                         | wall, Python / `.vs`            |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------- |
-| prepare, this tree                                         | `session-start.py --no-cwasm prepare` stdout                                                         | identical but `total_s` (fresh 2,761 · stale 0)                                | 0.16 / 3.8 s                    |
-| prepare, fixture, cold forms cache                         | the same; the forms cache written                                                                    | identical (stale 93); forms cache identical                                    | 0.16 / 6.3 s                    |
-| prepare, fixture, cold bundle cache                        | the same; the bundle built                                                                           | identical but the bundle's tmp suffix; bundle 4,404,897 B identical            | 1.9 / 58.8 s (`records/bundle`) |
-| split-forms, split-forms-text, def names, ns form, doubles | records.py `split_forms`, session-start.py `split_forms_text`, `DEF_HEAD`, `duplicate_defs`          | identical over all 494 `.vs` files (30.3 MB)                                   | 5.9 / 127 s                     |
-| harvest (text.vs, session.vs; the closure adds core.vs)    | the request stream (the session stubbed), the records steps, HARVEST-CLOSURE, START counts           | identical (2,680 B)                                                            | partition 0.47 / 6.5 s          |
-| harvest of an eve-closure source                           | stderr, exit code                                                                                    | identical (rc 1)                                                               | —                               |
-| harvest-check written                                      | records.py `cmd_stamps` + `cmd_check` + mode_harvest's HARVEST line, on hard-linked copies of `rec2` | stdout identical (stale 2, rc 1); stamped trees identical (42,274 stamps)      | 12.4 / 236 s                    |
-| harvest, whole (one corpus edit, below)                    | `session-start.py --no-cwasm --work … harvest`, into two real copies of `records/`                   | `diff -r` empty; stdout identical (15 lines, rc 1); rows identical but timings | 18.6 / 220.6 s                  |
+| piece                                                      | compared                                                                                             | result                                                                                                                                                            | wall, Python / `.vs`            |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| prepare, this tree                                         | `session-start.py --no-cwasm prepare` stdout                                                         | identical but `total_s` (fresh 2,761 · stale 0)                                                                                                                   | 0.16 / 3.8 s                    |
+| prepare, fixture, cold forms cache                         | the same; the forms cache written                                                                    | identical (stale 93); forms cache identical                                                                                                                       | 0.16 / 6.3 s                    |
+| prepare, fixture, cold bundle cache                        | the same; the bundle built                                                                           | identical but the bundle's tmp suffix; bundle 4,404,897 B identical                                                                                               | 1.9 / 58.8 s (`records/bundle`) |
+| split-forms, split-forms-text, def names, ns form, doubles | records.py `split_forms`, session-start.py `split_forms_text`, `DEF_HEAD`, `duplicate_defs`          | identical over all 494 `.vs` files (30.3 MB)                                                                                                                      | 5.9 / 127 s                     |
+| harvest (text.vs, session.vs; the closure adds core.vs)    | the request stream (the session stubbed), the records steps, HARVEST-CLOSURE, START counts           | identical (2,680 B)                                                                                                                                               | partition 0.47 / 6.5 s          |
+| harvest of an eve-closure source                           | stderr, exit code                                                                                    | identical (rc 1)                                                                                                                                                  | —                               |
+| harvest-check written                                      | records.py `cmd_stamps` + `cmd_check` + mode_harvest's HARVEST line, on hard-linked copies of `rec2` | stdout identical (stale 2, rc 1); stamped trees identical (42,274 stamps)                                                                                         | 12.4 / 236 s                    |
+| harvest, whole (one corpus edit, below)                    | `session-start.py --no-cwasm --work … harvest`, into two real copies of `records/`                   | `diff -r` empty; stdout identical (15 lines, rc 1); rows identical but timings                                                                                    | 18.6 / 220.6 s                  |
+| harvest, whole, THE IMAGE on                               | `session-start.py --work … harvest` (no `--no-cwasm`), fresh `cp -a` copies                          | `diff -r` empty; stdout identical (7 lines, stale 0, rc 0); rows identical but timings (70)                                                                       | 17.6 / 223.6 s                  |
+| prepare, THE IMAGE on                                      | `session-start.py prepare`                                                                           | identical but `total_s` (builder = the image)                                                                                                                     | —                               |
+| exec: eval ×4 · stat · quit (this tree, fresh)             | `session-start.py exec …` stdout and START                                                           | 30 rows identical but timings (13); START keys in order, values but timings, work, cmd identical                                                                  | 1.5 / 4.6 s                     |
+| exec on the fixture (stale 93)                             | the request stream, session-start.py's session stubbed                                               | identical (1,054,087 B: inst, 3,099 re-presented forms, eval, stat)                                                                                               | —                               |
+| THE IMAGE (wasm-image.vs against scripts/wasm-image)       | dir · host · make · path on the shipped builder; refusals                                            | identical: `.cwasm` 81,899,600 B and `.key`; memo name and contents; `.ok`; memo hit; VS_IMAGE=0; corrupt, another host, truncated re-keyed (rc 2, the same line) | make 17.1 / 22.4 s              |
 
 The whole harvest (2026-11-24, at 95cf5b9b69 + this unit): a scratch tree `T/vs` (hard links of this tree) with one
 corpus edit — `vs.compiler-utils/form-repeat`'s docstring in `compiler_utils.vs`, the smallest corpus file — harvested
@@ -250,7 +264,18 @@ elapsed µs, a T row's analyze / ir / emit µs). Not exercised: the work dir's r
 `.vs` wall's excess is the in-process records verbs (write, stamps, check; stamps + check alone took 236 s on the
 fixture above): the session is the same `wasmtime` process on both sides, and the partition took 4.7 s.
 
-**A defect found and fixed:** the string scans searched for the next backslash without a bound, so a file of many
+**Callers (2026-11-24, `grep` of toolchain/ scripts/ bin/ test-hosts/).** session-start.py: `toolchain/vs-build` (bash)
+runs its harvest — it waits on vs-build.vs, which replaces it (the driver's lane); `toolchain/vs-build.vs`'s decommissioned
+file mint printed its command — SWITCHED (6e8b9a9b65); `toolchain/mint-records` (Python) prints it — retires with
+mint-records; `toolchain/byform-link`, `toolchain/eve-mint`, `toolchain/pmint2.py`, `toolchain/README.md` name it in
+text. scripts/wasm-image: `scripts/vs-wasm-leg` sources it for every run of the pair — FROZEN, waits on the native lane's
+`vs.main`; `toolchain/land-prime` (bash) makes the landed pair's and the tools' images — waits on its own port;
+session-start.py — retires with it. Nothing is deleted: session-start.py keeps `serve` and its callers, wasm-image is
+sourced by the frozen launcher. A stray, empty `/.cache/vs-session/images` was left by the first run without
+`--inherit-env`; removing it was refused by a safety check, so it stays for the operator.
+
+**Two defects found and fixed:** a stat's mtime read as one number lost its ninth digit (~1.8e18 ns is past 2^53;
+the memo name read `.743423488` against stat's `.743423434`): `image/stat-key` divides over 16-bit limbs. And the string scans searched for the next backslash without a bound, so a file of many
 strings and few backslashes was quadratic (program_runtime.vs: 112,640 quotes, 160 backslash lines — the split did not
 finish in 140 s); bounded to the string's own span, all 494 files split in 127 s. **Open, not this lane's:** the
 in-process records verbs run far behind Python (the cold-bundle prepare 58.8 s against 1.9 s, 31x; stamps + check
