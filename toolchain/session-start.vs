@@ -239,9 +239,6 @@
         work (or (:work c) (s/join (s/join (:cache c) "work") (str "work-" (now))))
         _ (s/mkdirs! work)
         _ (spit (s/join work "bundle.vsrb") (slurp bundle))
-        _ (err "START " (s/json [:object "fresh" (count (:fresh p)) "stale" (count (:stale p)) "builtin" (count (:builtin p))
-                                 "partition_s" [:seconds partition-ms] "bundle_s" [:seconds bundle-ms]]
-                                nil 0))
         files (mapv (fn [sp]
                       (let [[path logical] (spec-parts sp)
                             base (base-name path)

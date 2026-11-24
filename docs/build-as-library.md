@@ -286,6 +286,28 @@ in-process records verbs run far behind Python (the cold-bundle prepare 58.8 s a
 236 s against 12.4 s, 19x) — measured here, owned by the records port. The harvest partitions once where session-start.py partitioned twice with
 nothing written between.
 
+**The late-body harvest defect (2026-11-24, ~6:10 AM ET, at 2f30959e44).** Reported by the B1 lane (a harvest of
+core.vs rewrote 16 records carrying an `order 100000x` line: `fn` + `fn.1`, the order line gone, 12 `diverged=`, check 431
+STALE). RE-DERIVED here with no edit at all: `session-start.py harvest src/vs/core.vs=src/vs/core.vs` into a `cp -a` copy
+of `records/` — `RECORDS-WRITE: units 25 · records changed 16 · diverged 12`, `stale 431 · doubled 0`. The 16 are exactly
+the 16 vs.core records with a span and no `deps` file: late bodies (THE DEFERRED EMIT framed them, `order 1000000` to
+`1000010`; no Y rows, so no deps and no stamps). ROOT CAUSE, the bundle: `records.py bundle` (and `records.vs`'s twin)
+wrote a definition's cache entry (tag 8) only when its `deps` file exists, so these were installed with no entry and THE
+SESSION recompiled all 16 forms (25 K rows where 9 recompile otherwise); `units_of` then filed each installed copy (in the
+ns-eval request's window, named by the load's V row — the `late` path) into the recompiled unit: two modules, its rank in
+its own form (0: no order line), new bytes read as an emitter divergence. FIX at the producer, both ports: every record
+with a span is a cache entry, its deps the `deps` file's lines, none when there is none (records.py `cmd_bundle`,
+`vs.toolchain.records/bundle`; the bundle key hashes records.py's bytes, so a cached bundle is not reused). RECEIPT, the
+same no-edit harvest on fresh copies, each side: entries 2,757 → 2,773, `RECORDS-WRITE: units 9 · records changed 0 ·
+diverged 0`, `stale 0 · doubled 0`, rc 0; the bundle byte-identical across the two ports (5,027,109 B); the two written
+trees identical and stdout identical; against `records/` one added file —
+`vs.core/prog--slurp-bytes--1/built/vs.core%2fprog-h-throwable@4de0e1a22b52`, which `records.py stamps` alone adds to an
+untouched copy too (pre-existing tree state: its `deps` names `prog-h-throwable` and the tree has no stamp for it; not
+written into the tree here, its provenance unknown). Also fixed: the `.vs` harvest printed its START line twice (a
+leftover of the stream-only version); now once, after `inst`, as session-start.py. NOT CHANGED: `units_of` still merges an
+installed copy into a unit the session recompiles under the same name; with every installed definition now an entry and
+the harvest's closure keeping stamped callers out of the bundle, no harvest at this pin reaches it.
+
 ### records.vs (`toolchain/records.py` → `src/vs/toolchain/records.vs`)
 
 The library `vs.toolchain.records` (each verb a function a `.vs` build program calls in-process) and the tool

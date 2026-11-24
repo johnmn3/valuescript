@@ -1021,12 +1021,15 @@
                                        (let [c (get m "cid")] (into parts [(b/uleb 2) (b/uleb (count c)) c (b/uleb (get m "capc")) (b/uleb (get m "argc"))]))
                                        parts))
                                    parts mods)
+                     ;; every record with a span is a cache entry, its deps its `deps` file's lines — none when it has
+                     ;; none: a late body (`order 1000000`, no Y rows, so no deps file) is an entry with no dependencies
+                     ;; (records.py cmd_bundle: installed with no entry, the session recompiled it in every harvest)
                      dtext (read-bytes (join-path d "deps"))
-                     span (when (and (some? (:span r)) (some? dtext)) (source-span r))
+                     span (when (some? (:span r)) (source-span r))
                      [parts nent ntpl]
                      (if (nil? span)
                        [parts nent ntpl]
-                       (let [deps (text-lines dtext) nm (:name r)
+                       (let [deps (if (some? dtext) (text-lines dtext) []) nm (:name r)
                              parts (into parts (concat [(b/uleb 8) (b/uleb (count nm)) nm (b/uleb (count span)) span (b/uleb (count mods)) (b/uleb (count deps))]
                                                        (mapcat (fn [x] [(b/uleb (count x)) x]) deps)))]
                          (if (contains? tset nm)
