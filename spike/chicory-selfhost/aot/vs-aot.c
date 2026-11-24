@@ -6,7 +6,8 @@
  *
  *   vs-aot [loader opts] <module.wasm> [args...]
  *                                       run the module as native code, building it first when its object is absent;
- *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host) go to vs-load
+ *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host, --term, --plain,
+ *                                       --names <file>) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
  *   vs-aot --jar                        the pinned Endive jar (fetched and checked once): print its path
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
@@ -684,8 +685,9 @@ int main(int argc, char **argv) {
   /* the loader's own options, in front of the module: passed to vs-load as given */
   int lo = 1;
   while (lo < argc) {
-    if ((!strcmp(argv[lo], "--dir") || !strcmp(argv[lo], "--env")) && lo + 1 < argc) lo += 2;
-    else if (!strcmp(argv[lo], "--inherit-env") || !strcmp(argv[lo], "--host")) lo++;
+    if ((!strcmp(argv[lo], "--dir") || !strcmp(argv[lo], "--env") || !strcmp(argv[lo], "--names")) && lo + 1 < argc) lo += 2;
+    else if (!strcmp(argv[lo], "--inherit-env") || !strcmp(argv[lo], "--host") || !strcmp(argv[lo], "--term")
+             || !strcmp(argv[lo], "--plain")) lo++;
     else break;
   }
   if (lo >= argc) die(64, "usage", "vs-aot [loader opts] <module.wasm> [args...]");

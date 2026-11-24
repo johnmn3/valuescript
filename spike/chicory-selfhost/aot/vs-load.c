@@ -1,15 +1,18 @@
 /*
  * vs-load — the loader for native modules (docs/chicory-selfhost/MODULES-SCOPE.md, M1; the C interface: vsmod.h).
  *
- *   vs-load [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host]... <module.so> <argv0> [args...]
+ *   vs-load [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host | --term | --plain | --names <file>]...
+ *           <module.so> <argv0> [args...]
  *
  * dlopen the module, read its vsmod_desc, own its memory and globals, bind each import by exact (module, name) and
  * signature, run its init, its start function and its `_start` export, and exit with the guest's code. It moves bytes
  * and indices and decides nothing a program means (dynamic-link ABI §3, the embedder rule).
  *
- * --host serves the vs.host bridge (vs-bridge.h: the proc family). WASI (wasi_snapshot_preview1): args, environ (--env,
- * --inherit-env; else empty), proc_exit, random_get, clock_time_get, poll_oneoff (clocks;
- * fds report ready), and the file calls over an fd table — stdio, the --dir preopens, files and directories opened
+ * --host serves the vs.host bridge (vs-bridge.h: the proc family; vs-bridge-net.h: net, fetch, timer). --term is the
+ * terminal host (raw mode, the byte pump, in-band events, the terminal restored on every exit), --plain keeps it cooked,
+ * --names <file> turns a trap into THE TRAP REPORT (vs-term.h). WASI (wasi_snapshot_preview1): args, environ (--env,
+ * --inherit-env; else empty), proc_exit, random_get, clock_time_get, poll_oneoff (clocks; fd subscriptions a real
+ * poll(2)), and the file calls over an fd table — stdio, the --dir preopens, files and directories opened
  * under them (fd_read/write/pread/seek/close/fdstat_get/filestat_get/readdir/prestat_get/prestat_dir_name, path_open/
  * filestat_get/create_directory/unlink_file/remove_directory/rename). A path is resolved under its directory fd and
  * refused (ENOTCAPABLE) when absolute or holding a ".." component, so a guest reaches only its preopens. Any other WASI function whose
@@ -58,13 +61,20 @@ static void thread_exit(vs_inst *I, int code) {
   longjmp(t->exit_frame, 1);
 }
 
+/* vs-term.h (included after the instances below): the terminal host (--term) and THE TRAP REPORT (--names) */
+static const char *NAMES;
+static void term_restore(void);
+static int term_trap_here(const char *what);
+static int term_trap(const char *what, void **bt, int nbt);
+static void t_stderr(const uint8_t *p, size_t n);
+
 /* ---- the loader's exports to modules (vsmod.h) ---- */
 __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what) {
   thost *t = (thost *) I->thr->host;
   snprintf(t->trap, sizeof t->trap, "%s", what);
   if (!QUIET_TRAPS) {
     fflush(stdout);
-    fprintf(stderr, "vs-load: trap: %s\n", what);
+    if (!(NAMES && term_trap_here(what))) fprintf(stderr, "vs-load: trap: %s\n", what);
   }
   thread_exit(I, 134);
 }
@@ -405,9 +415,16 @@ static int32_t bridge_iovs(vs_inst *I, int32_t iov0, int32_t n, int32_t done_p, 
 }
 static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
   if (BRIDGE && fd == 1) return bridge_iovs(I, iov, n, p, 0);
+  if (NAMES && fd == 2)   /* the report's "last lines on stderr" (vs-term.h) */
+    for (int32_t k = 0; k < n; k++) {
+      uint32_t v = (uint32_t) iov + 8u * (uint32_t) k;
+      if (!span(I, v, 8) || !span(I, get32(I, v), get32(I, v + 4))) break;
+      t_stderr(I->mem + get32(I, v), get32(I, v + 4));
+    }
   return iovs(I, fd, iov, n, p, io_wr, 1, 0);
 }
 static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
+  if (BRIDGE && fd == 0 && ANS.n == ANS_AT && bridge_busy()) bridge_pump(-1);   /* an op outstanding: its answer */
   if (BRIDGE && fd == 0 && ANS.n > ANS_AT) return bridge_iovs(I, iov, n, p, 1);
   return iovs(I, fd, iov, n, p, io_rd, 0, 0);
 }
@@ -582,18 +599,24 @@ static int32_t w_fd_readdir(vs_inst *I, int32_t fd, int32_t buf, int32_t len, in
   return E_SUCCESS;
 }
 
-/* poll_oneoff: clock subscriptions sleep until the earliest deadline and report it; fd subscriptions report ready at
- * once (reads and writes here block, so a ready answer is never wrong, only early). */
+/* poll_oneoff: clock subscriptions alone sleep until the earliest deadline and report it. With fd subscriptions it is
+ * a real wait: poll(2) on the fds' host descriptors until one is ready (each reported, with HANGUP at end of input) or
+ * the earliest clock passes (that clock reported). Under --host, fd 0's read is the bridge's: ready at once while an
+ * answer is queued; while an op is outstanding the wait runs the bridge's loop (vs-bridge-net.h) until one is. */
 static int32_t w_poll_oneoff(vs_inst *I, int32_t in, int32_t out, int32_t nsubs, int32_t nev_p) {
   if (nsubs <= 0) return E_INVAL;
   if (!span(I, (uint32_t) in, 48u * (uint32_t) nsubs) || !span(I, (uint32_t) out, 32u * (uint32_t) nsubs)
       || !span(I, (uint32_t) nev_p, 4)) return E_INVAL;
-  int any_fd = 0, best = -1;
+  int any_fd = 0, best = -1, bridge0 = 0;
   uint64_t best_ns = 0;
   for (int32_t k = 0; k < nsubs; k++) {
     uint32_t s = (uint32_t) in + 48u * (uint32_t) k;
     uint8_t tag = I->mem[s + 8];
-    if (tag != 0) { any_fd = 1; continue; }
+    if (tag != 0) {
+      any_fd = 1;
+      if (BRIDGE && tag == 1 && get32(I, s + 16) == 0) bridge0 = 1;
+      continue;
+    }
     uint32_t id; uint64_t to; uint16_t fl;
     memcpy(&id, I->mem + s + 16, 4); memcpy(&to, I->mem + s + 24, 8); memcpy(&fl, I->mem + s + 40, 2);
     if (fl & 1) { /* absolute */
@@ -608,17 +631,54 @@ static int32_t w_poll_oneoff(vs_inst *I, int32_t in, int32_t out, int32_t nsubs,
     struct timespec ts = { (time_t) (best_ns / 1000000000u), (long) (best_ns % 1000000000u) };
     while (nanosleep(&ts, &ts) != 0 && errno == EINTR) {}
   }
+  /* the fd subscriptions' readiness: 0 not ready, else 1 + (1 at end of input / hang-up); a bad fd is ready with
+   * its error */
+  uint8_t *ready = any_fd ? calloc((size_t) nsubs, 1) : 0;
+  uint16_t *err = any_fd ? calloc((size_t) nsubs, sizeof *err) : 0;
+  int nready = 0;
+  if (any_fd) {
+    int64_t wait_ms = best < 0 ? -1 : (int64_t) ((best_ns + 999999) / 1000000);
+    if (bridge0 && ANS.n == ANS_AT && bridge_busy()) { bridge_pump(wait_ms < 0 ? -1 : (double) best_ns / 1e6); wait_ms = 0; }
+    struct pollfd *pf = calloc((size_t) nsubs, sizeof *pf);
+    int *of = calloc((size_t) nsubs, sizeof *of), np = 0;
+    for (int32_t k = 0; k < nsubs; k++) {
+      uint32_t s = (uint32_t) in + 48u * (uint32_t) k;
+      uint8_t tag = I->mem[s + 8];
+      if (tag == 0) continue;
+      int32_t fd = (int32_t) get32(I, s + 16);
+      wfd *f = fdget(fd);
+      if (bridge0 && fd == 0 && tag == 1 && ANS.n > ANS_AT) { ready[k] = 1; nready++; continue; }
+      if (!f) { ready[k] = 1; err[k] = E_BADF; nready++; continue; }
+      pf[np] = (struct pollfd) {f->host, (short) (tag == 1 ? POLLIN : POLLOUT), 0};
+      of[np++] = k;
+    }
+    if (np) {
+      int r;
+      while ((r = poll(pf, (nfds_t) np, nready ? 0 : wait_ms > INT32_MAX ? INT32_MAX : (int) wait_ms)) < 0 && errno == EINTR) {}
+      for (int q = 0; r > 0 && q < np; q++)
+        if (pf[q].revents) { ready[of[q]] = (pf[q].revents & (POLLHUP | POLLERR)) ? 2 : 1; nready++; }
+    }
+    free(pf);
+    free(of);
+  }
   uint32_t ne = 0;
   for (int32_t k = 0; k < nsubs; k++) {
     uint32_t s = (uint32_t) in + 48u * (uint32_t) k;
     uint8_t tag = I->mem[s + 8];
-    if (tag == 0 && (any_fd || k != best)) continue;
+    if (tag == 0 ? (nready || k != best) : !ready[k]) continue;
     uint32_t e = (uint32_t) out + 32u * ne++;
     memset(I->mem + e, 0, 32);
     memcpy(I->mem + e, I->mem + s, 8);
     I->mem[e + 10] = tag;
-    if (tag != 0) put64(I, e + 16, 1);
+    if (tag != 0) {
+      uint16_t ev = err[k], hup = ready[k] == 2 ? 1 : 0;
+      memcpy(I->mem + e + 8, &ev, 2);
+      put64(I, e + 16, 1);
+      memcpy(I->mem + e + 24, &hup, 2);
+    }
   }
+  free(ready);
+  free(err);
   put32(I, (uint32_t) nev_p, ne);
   return E_SUCCESS;
 }
@@ -870,6 +930,8 @@ static run_args RUN;
 static vs_thread MAIN_THR;
 static thost MAIN_TH;
 
+#include "vs-term.h"
+
 static double now_ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
 static double T0, T_DL, T_INIT, T_END;
 
@@ -910,6 +972,12 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
   static const char m1[] = "vs-load: trap: out of bounds memory access\n";
   static const char m2[] = "vs-load: trap: call stack exhausted (or a native fault)\n";
   fflush(stdout);
+  if (NAMES) {   /* THE TRAP REPORT (vs-term.h), the frames read through the signal's own frame */
+    void *bt[256];
+    int n = backtrace(bt, 256);
+    if (term_trap(oob ? "out of bounds memory access" : "call stack exhausted", bt, n)) _exit(134);
+  }
+  term_restore();
   if (oob ? write(2, m1, sizeof m1 - 1) : write(2, m2, sizeof m2 - 1)) {}
   _exit(134);
 }
@@ -940,10 +1008,14 @@ int main(int argc, char **argv) {
     if (a < argc && !strcmp(argv[a], "--host")) {
       BRIDGE = 1;
       genv_set("VS_HOST=native");
-      genv_set("VS_HOST_OPS=proc");
+      genv_set("VS_HOST_OPS=proc,net,fetch,timer");
       a++;
       continue;
     }
+    /* --term (the terminal host), --plain (never raw), --names <file> (THE TRAP REPORT): vs-term.h */
+    if (a < argc && !strcmp(argv[a], "--term")) { TERM_ON = 1; a++; continue; }
+    if (a < argc && !strcmp(argv[a], "--plain")) { TERM_PLAIN = 1; a++; continue; }
+    if (a + 1 < argc && !strcmp(argv[a], "--names")) { NAMES = argv[a + 1]; a += 2; continue; }
     if (!(a + 1 < argc && !strcmp(argv[a], "--dir"))) break;
     /* --dir <host>[::<guest>]: a preopened directory, as wasmtime's flag of the same name */
     char *spec = argv[a + 1], *sep = strstr(spec, "::");
@@ -956,8 +1028,8 @@ int main(int argc, char **argv) {
     a += 2;
   }
   if (argc - a < 2) {
-    fprintf(stderr, "usage: vs-load [--or-exec <argv...> --] [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host]... "
-                    "<module.so> <argv0> [args...]\n");
+    fprintf(stderr, "usage: vs-load [--or-exec <argv...> --] [--dir <host>[::<guest>] | --env K=V | --inherit-env | --host"
+                    " | --term | --plain | --names <file>]... <module.so> <argv0> [args...]\n");
     return 64;
   }
   argv += a - 1;
@@ -996,8 +1068,11 @@ int main(int argc, char **argv) {
   pthread_attr_init(&at);
   pthread_attr_setstacksize(&at, stack);
   pthread_t th;
-  if (pthread_create(&th, &at, run_guest, 0) != 0) { fprintf(stderr, "vs-load: cannot start the guest thread\n"); return 70; }
+  if (NAMES) { void *warm[1]; backtrace(warm, 1); }   /* the unwinder loaded now, not first inside a fault's handler */
+  term_start();                                        /* --term: raw mode and the pump, when the terminal is ours */
+  if (pthread_create(&th, &at, run_guest, 0) != 0) { term_restore(); fprintf(stderr, "vs-load: cannot start the guest thread\n"); return 70; }
   pthread_join(th, 0);
+  term_restore();
   if (!T_END) T_END = now_ms();
   fflush(stdout);
   if (getenv("VS_LOAD_TIMES"))

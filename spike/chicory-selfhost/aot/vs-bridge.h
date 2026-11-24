@@ -8,7 +8,8 @@
  * fd_write to fd 1 is the host's own code, so a frame is served inside that call and its answer queued; the guest's
  * next fd_read of fd 0 takes queued answers before any byte of the real stdin.
  *
- * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc (vs.host's `served`).
+ * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer (vs.host's `served`). net, fetch and timer are
+ * vs-bridge-net.h's: their answers come later, from the loop the guest's next wait on fd 0 runs.
  *
  * THE proc FAMILY — a genuine host capability (running another program), so an op of the bridge, never computation:
  *   [rid "proc" "run"   argv opts]  runs argv (a vector of strings; argv[0] searched on PATH), waits for it:
@@ -342,10 +343,23 @@ static int proc_start(jv *argv, jv *opts, kid *k, char *why, size_t whyn) {
 #endif
     fflush(stdout);
     fflush(stderr);
+    /* the child starts with no signal blocked and the loader's signals at their defaults (the loader's own mask and
+     * dispositions — vs-term.h blocks the terminal's signals in every thread and ignores SIGPIPE — are not a program's) */
+    posix_spawnattr_t sa;
+    sigset_t none, all;
+    posix_spawnattr_init(&sa);
+    sigemptyset(&none);
+    sigemptyset(&all);
+    for (int k = 0; k < 8; k++)
+      sigaddset(&all, (int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH}[k]);
+    posix_spawnattr_setsigmask(&sa, &none);
+    posix_spawnattr_setsigdefault(&sa, &all);
+    posix_spawnattr_setflags(&sa, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF);
     if (ok) {
-      int r = posix_spawnp(&pid, av[0], &fa, 0, av, ev);
+      int r = posix_spawnp(&pid, av[0], &fa, &sa, av, ev);
       if (r != 0) { snprintf(why, whyn, "proc: %s: %s", av[0], strerror(r)); ok = 0; }
     }
+    posix_spawnattr_destroy(&sa);
     posix_spawn_file_actions_destroy(&fa);
   }
   if (fds[0] >= 0) close(fds[0]);
@@ -431,6 +445,8 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
   answer_error(rid, why);
 }
 
+#include "vs-bridge-net.h"
+
 static void bridge_frame(const char *s, size_t n) {
   const char *p = s, *e = s + n;
   jv v;
@@ -440,6 +456,9 @@ static void bridge_frame(const char *s, size_t n) {
     return;
   }
   if (!strcmp(v.a[1].s, "proc")) serve_proc(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "net")) serve_net(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "timer")) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else {
     char why[300];
     snprintf(why, sizeof why, "no host serves op family :%s", v.a[1].s);
