@@ -1,7 +1,7 @@
 # Binary-native VS: the operator's decisions and what they add up to (2026-11-24)
 
-A decision record, not an implementation plan. Nothing here is built. `spike/binary-native` (another lane's scoping
-spike: a `byte` leaf type-key on the string layout) is not read against this file yet.
+A decision record and its plan. `spike/binary-native` (another lane's scoping spike: a `byte` leaf type-key on the string
+layout) is read against this file in §6; B1, the flat value, is §7.
 
 ## 1. The decisions (operator, 2026-11-23/24, verbatim)
 
@@ -92,3 +92,77 @@ loop serves); Clojure 1.12.0 is the oracle for every semantic row, as for the Cl
 | B4    | Atom and wire: the rope as an atom's value (persistent, structurally shared across swaps), flat on the wire, the disk form decided (§4)                                                                                                                                                       | a rope round-trips an mmap atom across a restart; wire bytes equal the flat value's                                                                                                         |
 | B5    | SIMD: VS's link reads the `0xfd` prefix (`lk_inext`), the native lane's `ModC.java` translates it; byte scanning moves to it                                                                                                                                                                  | a module with SIMD links and runs under wasmtime and natively; 1BRC fold ms against B2's word-at-a-time                                                                                     |
 | B6    | Retire the byte view: the 479 files carrying `{:vs/lang true}`'s byte addressing, the 921 `.charCodeAt` sites and the toolchain's 204 byte-access sites move to binary values and cursors; `#bytes "<hex>"` reader; `#eve/i64` with 64-bit arithmetic over 32-bit halves for JS hosts         | the census at 0 byte-view sites; records.vs and the build tools re-measured against records.py (today 6-50x)                                                                                |
+
+## 6. B0 verdict: `spike/binary-native` read against §2-§3 (2026-11-23)
+
+The spike is six commits over main `6b3cda03e7` (2026-11-23 11:21-11:47 AM ET), written and never built or run: its J job
+(`run-on-j.sh`) was filed and no log came back. Read commit by commit at `9a622fc8a9`:
+
+- **`05740c5f1f`** STATUS opened, base recorded — **drop**: a lane log of another box; nothing in it binds this tree.
+- **`e4b4a35809`** SPEC: the census (479 `{:vs/lang true}` files, 921 `.charCodeAt` sites, …), the layout, decisions
+  D1-D7, five forks — **adapt**. Keep the census (it is §5 B6's count), D1 (a binary is the flat-bytes leaf under its
+  own type-CID, typekey `'byte'`), D4 (the symbol carrier unchanged), D5 (`=` binary-binary by bytes, never = text, its
+  own hash arm) and forks 1, 2, 4 (not the byte-array kind, not a prefix byte; the predicate is `binary?`). Drop D2 and
+  D3 where they contradict §1-§3: D2 makes a char a code point and refuses invalid UTF-8 as text, where the operator
+  ruled UTF-16 units and lone surrogates held ("default to clojure"); D3's lossy `slurp` is a change no row of B1 asks
+  for. D6's printed `#bytes"…"` waits for §2's tagged reader (B6).
+- **`34e6171e8c`** STATUS: the construction path — **keep** as a reading: the leaf is CID @0, length @16, word @20, bytes
+  @24, and `string_is_string` compares the CID, so a binary is no string with no other change.
+- **`e3871956dd`** the code: kernel `binary_create` / `binary_is_binary` (string.vs), kval `fvk` arm 21,
+  `rt-bin-of/str/?/len/byte/slice`, an `eq_raw` binary arm, spit verbatim, core `bytes` / `byte` answering binaries,
+  `binary?`, `slurp-bytes` — **adapt**. Keep the CID (LO `0xC1C2C3C462797465`, HI `0xC8C8…`), `rt-bin?/of/str/len`, the
+  `eq_raw` arm, spit's binary arm, `binary?` and `slurp-bytes`. Move the constructor into the program_runtime port
+  (`alloc_sized`, as `leaf_new` builds a string): `binary_create` in string.vs rebuilds the kernel for a body the port
+  already has the pieces of, and the spike's `rt-bin-of` traps past 10,216 bytes (`string_create`'s cap) where a file
+  is any size. Drop `bytes` and `byte` answering binaries: the 236 `(bytes …)` sites and every `{:vs/lang true}` caller
+  read the result as a string (`.charCodeAt`, `.-length`, `=` against text) — that is B6's migration, not a flag day in
+  B1; the binary is built by its own name, `binary`. Drop the unsigned `rt-bin-byte` as the only read (§2: a byte reads
+  signed; the unsigned read is a named fn). The kval arm and `typekey-bytes` wait for B4 (eve's codec).
+- **`a9c3f90e1f`** proofs `test/vs/binary_native_spike_test.vs` and the J driver — **adapt**: the round-trip and class
+  rows carry into `test/vs/b1_binary_test.vs` (with signed reads, hash, a split pair kept apart in bytes); the
+  wasm-through-binary row waits for B6 (`wasm/parse` reads strings); the driver is bash for another box and is dropped
+  (§7 says how B1 is proved here).
+- **`9a622fc8a9`** STATUS: the J job filed — **drop**: no result exists.
+
+What the spike lacks for B1 is every text row: its strings keep VS's code-point chars, so `(count "😀")` stays 1 where
+Clojure's is 2. Missing, each a §3 item: the **UTF-16 unit count** (the leaf's index word caches code points); **count,
+subs, nth, `.charAt`, seq and index-of in UTF-16 units**, a 4-byte sequence two units and a cut through it a lone
+surrogate; **lone surrogates held** (the port's `utf8_width` refuses `ED A0-BF`, so `(str (char 0xD83D))` counts 3);
+**a pair joined from its halves is the pair**, so `=` and hash by content hold; **`compare` as Clojure** past a lone
+surrogate (the comparator read a BMP char against a pair's second unit as 0). The **all-ASCII flag** exists already as
+the index word's state 1 (program_runtime.vs THE INDEX WORD); B1 keeps it and moves the word's count to UTF-16 units.
+
+## 7. B1: the flat value (2026-11-23/24)
+
+**The change list** (rule 22: frozen before the probe pair's build; one build carries all of it):
+
+1. `src/vs/kernel/wasm/program_runtime.vs` (a kernel port: K1 re-encode; no kernel source changes, so no `kernel.wasm`
+   rebuild):
+   1. `utf8_width`: `ED A0-BF xx` is a character (a lone surrogate, one UTF-16 unit).
+   2. Units: `str_ccount`, `six_class` (the index word's count) and `rt-str-cidx` count UTF-16 units; `six_table`'s
+      entries are unit positions (byte offset << 1, | 1 for a pair's low half), walked by the new `str_uwalk`;
+      `str_upos` replaces `str_cpos` in `subs` and `rt-str-char-at`; `u16_char` answers a pair's surrogate chars;
+      `u16_slice` cuts a pair; `str_chars` (seq), `rt-first-char` and `rt-reduce-str` yield units.
+   3. `bytes_cmp` compares unit streams past the first differing byte (`u16_cmp_from`).
+   4. Text joins join a lone high surrogate with a following lone low one (`wtf8_pair`, `wtf8_join`): `scat`,
+      `scatn` (`str` of 3-8 parts) and `pstr_all` (`apply str`, through `pconcat_txt`). `rt-bytes` (`bytes`) keeps a
+      verbatim copy (`bcat`).
+   5. The binary value: `binp`, `bin_new`, `bin_eq` (an `eq_raw` arm), `wide_bin` (a `wide_of` arm, tags 98 / 99),
+      spit's binary arm; rows `rt-bin?`, `rt-bin-of`, `rt-bin-str`, `rt-bin-len`, `rt-bin-ubyte`.
+2. `src/vs/core.vs`: `binary` (arities 0-3 and the spread row), `binary?`, `binary-ubyte`, `slurp-bytes`,
+   `prog-h-bin-nth` (signed); binary arms in `nth` (2, 3), `count` and `char-count`.
+3. `src/vs/core_vars.vs`: the four names in the roster — so the vars port's context record re-encodes (its
+   `roster-source`).
+4. Tests: `test/vs/b1_text_utf16_test.vs`, `test/vs/b1_binary_test.vs`.
+
+**The build** (procedure.md §1 step 7, a probe pair): program_runtime and vars K1-re-encoded (census k1 · dsl-emit ·
+wat2wasm · parity · kernel-records), core.vs harvested, `records.py check` stale 0, `records.py linkstream`, one
+`toolchain/byform-link` at the default `:direct` policy; the named tests run with `VALUESCRIPT_PATH` at its image.
+
+**The oracle.** Clojure 1.12.0 on the JVM (JDK 21), fetched by the Clojure CLI:
+`clojure -J-Dfile.encoding=UTF-8 -Sdeps '{:deps {org.clojure/clojure {:mvn/version "1.12.0"}}}' -M -e '(load-file
+"test/vs/b1_text_utf16_test.vs") (clojure.test/run-tests (quote b1-text-utf16-test))'` — 64 assertions, 0 failures:
+the text test runs unchanged on the JVM. The binary test's signed reads are Clojure's: `(vec (.getBytes "é€" "UTF-8"))`
+is `[-61 -87 -30 -126 -84]` and `(vec (byte-array (map unchecked-byte [1 0 255 195 40 128])))` is
+`[1 0 -1 -61 40 -128]`. Clojure has no binary value, so the binary equality and hash rows are §2's. On the shipped
+pair `a1e26109` before B1, `b1_text_utf16_test`: 24 passed, 40 failed.
