@@ -75,10 +75,15 @@ static void mkdirs(const char *path) {
 /* the front's argv in front of its own arguments: vs-aot, the loader options, the module. VS_FRONT names the module to
  * the front itself: a front that runs a second process of itself (the test runner's bounded compiles, vs.main.test)
  * starts that module, not the seed (2026-11-24: without it `vs test` compiled main_test in the seed — a front older than
- * its --compile-core — and walled, rc 2). */
+ * its --compile-core — and walled, rc 2). VSROOT, PWD and VS_FRONT are also set in this process's own environment,
+ * not only given to the loader: the front's children (proc-run, --inherit-env) inherit the process environment, and
+ * a child front with no VSROOT built /src/vs/kernel/wasm/valuescript.wasm (exit 66; the test walled, rc 1). */
 static int front_argv(char **av, const char *front) {
   int n = 0;
   snprintf(ENVFRONT, sizeof ENVFRONT, "VS_FRONT=%s", front);
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_FRONT", front, 1);
   av[n++] = AOT;
   av[n++] = "--host";
   av[n++] = "--inherit-env";
