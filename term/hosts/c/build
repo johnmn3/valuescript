@@ -1,10 +1,23 @@
 #!/usr/bin/env bash
 # build — compile vs-embed against the PREBUILT libwasmtime of wasmtime 45.0.1 (the c-api release tarball; no Rust build).
-#   vs/term/hosts/c/build [<c-api dir>]     -> vs/term/hosts/c/vs-embed (gitignored)
+#   vs/term/hosts/c/build [--if-stale] [<c-api dir>]     -> vs/term/hosts/c/vs-embed (gitignored)
 # The c-api dir defaults to $WASMTIME_C_API, then ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api, which this
 # script fills from the release once (sha256 below, measured 2026-10-30).
+# --if-stale: nothing to do when vs-embed exists and no source beside it (a .c file, this script) is newer. The
+# callers (the CLI's cli_embed, the mesh host, fast-loop) built only when the binary was ABSENT, so a box kept running
+# an embedder older than its source. MEASURED (2026-11-23): this box's vs-embed, built 19:32 UTC, predated
+# c0612ab479's vs-embed.c (22:18 UTC: a request answers its FIRST trapped form) — eve's link-flavored install
+# answered R 6, its 547 traps silent, and the session walled at its bound; the source's binary answered
+# `E 6 0 5 … register-class!` at 63 s. The binary is written beside and renamed into place, so a compile running
+# vs-embed meanwhile never execs half a file.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
+if [ "${1:-}" = --if-stale ]; then
+  shift
+  newer="$(find "$HERE" -maxdepth 1 \( -name '*.c' -o -name build \) -newer "$HERE/vs-embed" -print -quit \
+             2> /dev/null || :)"
+  if [ -x "$HERE/vs-embed" ] && [ -z "$newer" ]; then exit 0; fi
+fi
 VER=45.0.1
 TAR="wasmtime-v$VER-x86_64-linux-c-api"
 SHA=641417c7b86324e3dd986cebd33da68e88963f2b7707a86551c366f178086d79
@@ -17,6 +30,7 @@ if [ ! -f "$API/lib/libwasmtime.a" ]; then
   tar -C "$(dirname "$API")" -xf "$t/c-api.tar.xz"
   rm -rf "$t"
 fi
-cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-embed" "$HERE/vs-embed.c" "$HERE/bench.c" "$HERE/mesh.c" \
+cc -O2 -Wall -Wextra -Wno-unused-parameter -I"$API/include" -o "$HERE/vs-embed.$$" "$HERE/vs-embed.c" "$HERE/bench.c" "$HERE/mesh.c" \
   "$API/lib/libwasmtime.a" -lpthread -ldl -lm
+mv -f "$HERE/vs-embed.$$" "$HERE/vs-embed"
 echo "built $HERE/vs-embed against $API ($(sha256sum "$API/lib/libwasmtime.a" | cut -c1-16) libwasmtime.a)"

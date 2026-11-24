@@ -2158,10 +2158,11 @@ compose_argv() {
 # `wasmtime run` — the host that serves the dynamic-link ABI's loader (vs/docs/dynamic-link-abi.md), so a compile can
 # load a definition into the running builder (a defmacro before the forms after it). The image is the .wasm itself,
 # precompiled once into <cache>/vs-embed/<sha16>.cwasm (the embedder's own cache: the CLI's precompiled image is
-# wasmtime-CLI-serialized). Built by vs/term/hosts/c/build when absent. Unset (the default): `wasmtime run`, unchanged.
+# wasmtime-CLI-serialized). Built by vs/term/hosts/c/build when absent or older than its source (--if-stale). Unset (the
+# default): `wasmtime run`, unchanged.
 cli_embed() {
   local e="$VSROOT/term/hosts/c/vs-embed"
-  [ -x "$e" ] || bash "$VSROOT/term/hosts/c/build" >&2 || die "VS_CLI_HOST=embed: vs-embed did not build" 4
+  bash "$VSROOT/term/hosts/c/build" --if-stale >&2 || die "VS_CLI_HOST=embed: vs-embed did not build" 4
   printf '%s\n' "$e"
 }
 cli_embed_cwasm() {
@@ -4372,9 +4373,10 @@ cli_mesh() {   # <file.vs> [--host embed|wasmtime|node] [--workers N] [-- args�
   [ -f "$file" ] || die "no such program file: $file" 2
   case "$host" in embed|wasmtime|node) ;; *) die "mesh: --host is embed, wasmtime or node, not '$host'" 2 ;; esac
   # THE C EMBEDDER is the default host (2026-11-16): vs-embed mesh (term/hosts/c/mesh.c) over the prebuilt wasmtime C
-  # library — no interpreter in the run. Built on first use, as VS_CLI_HOST=embed builds it.
-  if [ "$host" = embed ] && [ ! -x "$VSROOT/term/hosts/c/vs-embed" ]; then
-    if ! bash "$VSROOT/term/hosts/c/build" >&2; then
+  # library — no interpreter in the run. Built on first use, and again when its source is newer (--if-stale), as
+  # VS_CLI_HOST=embed builds it.
+  if [ "$host" = embed ]; then
+    if ! bash "$VSROOT/term/hosts/c/build" --if-stale >&2; then
       [ "${VS_MESH_FALLBACK:-0}" = 1 ] && { echo "vs: no mesh host here (term/hosts/c/build failed): running on one thread" >&2
                                              FILE="$file"; PROG_ARGS=(${args[@]+"${args[@]}"}); return 0; }
       die "mesh: vs-embed did not build (term/hosts/c/build)" 4
