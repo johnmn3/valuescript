@@ -9046,17 +9046,25 @@
 ;; force before the site — an alter-var-root of lines in the site's own root form — read as a meaning shift after
 ;; lines' def, so f6-direct-lines-of refused lines and A' was never emitted (no __f6cap var in the module): the chunks
 ;; were partition-all windows, fold 1.9-2.0 s at 4 workers, and no chunk reached the byte loop
+;; The walk's predicates read the walk's namespace from f6-walk-ns (f6-direct-seqpos?: the symbol check of a seq head),
+;; which only f6-direct-top sets; the hook runs outside the walk, so the namespace is set for the call and the previous
+;; value put back. MEASURED before (probe pair 6, 2026-11-23): unset, nsc-defs-has? read nil — the compile trapped,
+;; `memory fault at wasm address 0xffffffff` under f6-direct-line-fn?.
 (defn rd-aprime-site? [form ns lnm]
   (if (if (vs.macros/f6-on?) (f6-lines-on?) false)
     (if (if (rd-def-head? form) (= (form-count form) 3) false)
       (if (agg-emit-names-ok? (f1-locals0) ns)
         (let [cx (rd-cx ns)
-              s2 (f6-direct-a-site (form-nth form 2) cx)]
-          (if (form-list? s2)
-            (if (f6-direct-is-sym? (form-nth (form-nth (form-nth s2 3) 2) 2) lnm)
-              (not (nil? (f6-direct-aprime-t s2 cx)))
-              false)
-            false))
+              old (deref f6-walk-ns)
+              _ (reset! f6-walk-ns ns)
+              s2 (f6-direct-a-site (form-nth form 2) cx)
+              r (if (form-list? s2)
+                  (if (f6-direct-is-sym? (form-nth (form-nth (form-nth s2 3) 2) 2) lnm)
+                    (not (nil? (f6-direct-aprime-t s2 cx)))
+                    false)
+                  false)]
+          (reset! f6-walk-ns old)
+          r)
         false)
       false)
     false))
