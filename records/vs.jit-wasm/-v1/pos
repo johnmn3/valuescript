@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+15 2 1 23 1 32 vs.jit-wasm/-vempty
-b0+291 2 -218 56 -218 102
 b0+478 2 1 15 1 35 vs.jit-wasm/-vconj
 b0+1047 2 -5 23 -5 39 vs.jit-wasm/-acc-handle?
 b0+1060 2 1 15 1 35 vs.jit-wasm/-vconj

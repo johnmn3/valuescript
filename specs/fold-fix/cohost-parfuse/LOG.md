@@ -3552,3 +3552,53 @@ core.vs prog-h-seq-plain takes an array down the vector's chunked arm (rt-lix co
 measurements as `test-xfail/collections/array_seq_live_test.vs` (4 JVM-true rows); `test/vs/raw_array_test.vs` is 85
 assertions, 0 failures on the JVM. Its fix is core's seq (what an array's seq is: its class, its chunking, its
 liveness), with its own JVM rows — not carried by this build.
+
+## 2026-11-24 7:35 AM ET — F2's FIX PROVEN ON ONE PROBE PAIR: the speed gate 0.87 (0.84 alone) against 1.034; matmul 200 0.49 s against 21 s
+
+Pair R1 as relinked with the corrected mark word (tree e66cec6c4c): builder `635314f72d2f1ec9` · core
+`7f4a2bd03cca1617` · kernel leg K1 `6cc7602c7d4de711` (rebuilt for the link, in the probe worktree only: the checkout's
+shipped kernel.wasm ad3b0e7f is untouched) · runtime leg cba89232. Harvest of the two emitter files 260 s, 0 E rows ·
+byform-link 329 s VALID (17,727,585 B; unresolved callees CLEAN, arm check CLEAN) · byform-land 173 s.
+
+| measure (this box, load 1.0–1.3)         | CP18 (a1e26109)         | R1 (635314f7)           | ratio     |
+| ---------------------------------------- | ----------------------- | ----------------------- | --------- |
+| THE SPEED GATE, the land's own           | 5.69 s                  | 4.93 s                  | **0.87**  |
+| THE SPEED GATE, run again alone          | 5.54 s                  | 4.68 s                  | **0.84**  |
+| the branch without the fix (G1, 3:15 AM) | 5.77 s                  | 6.12 s                  | 1.06      |
+| matmul 200, three alternating warm runs  | 21.26 · 21.30 · 21.90 s | 0.488 · 0.485 · 0.497 s | **0.023** |
+
+matmul's answer is the same on both (-18.9179166625). Its 44x is THE DOUBLE DOOR on the inner statement; nothing in
+the arm names the program (dbg/kern2.vs: the same statement over arrays read out of an Object array, 52 ns an
+iteration; with a literal multiplier 38 ns against CP18's 3,399 ns).
+
+Tests on the pair (`vs test`, the pair's builder and core): raw_array PASS (85 assertions) · linear_accumulator PASS ·
+line_chunk PASS (184; its one red row was the test's own sum, 16 where the five lines' lengths add to 18 — JVM-checked,
+corrected) · pscr_agg PASS · door_tuple PASS. pkt_a2_numbers: walled at its 60 s compile on R1 and on CP18 alike; with a
+300 s bound **244 passed, 1 failed on both pairs** — the same count, so not this fix's (which row, not read).
+
+**Banked on the branch:** the fix's records — vs.jit-wasm, vs.wasm.backend, vs.jit.runtime-abi (THE SESSION's
+harvest, builder a1e26109) and the program_runtime port (re-encoded, 3,076/3,076 equal). `records.py check`:
+**stale 153 · doubled 0** — vs.analyzer 130, vs.core 13, vs.macros 10: the fold lane's unlanded edits, and nothing
+else. A landing needs the kernel leg rebuilt (K1) as every pair of this branch does.
+
+**For CP19 (stream 1/5): what is ready and what is not.**
+
+- READY — F2 with its producer fix: the kernel sources (tally.vs, eve_core.vs and the branch's other kernel inputs),
+  the program_runtime port, jit_wasm.vs, wasm/backend.vs, jit/runtime_abi.vs, and their records as banked here.
+  Commits cdca119aa9, bf35293dce, 23e6dc05e1 (sources) and this one (records).
+- NOT READY — the fold lane's analyzer.vs / core.vs / macros.vs edits (and term/hosts/c/mesh.c's fold store removal,
+  scripts/mesh-fast): their records are deliberately not banked. Measured on this same pair, which carries them:
+
+| program (v500k fe8c15df, chunk 20,000, `vs mesh`, answers = cfast's be977f024144) | workers | fold-ms on R1                               | CP18                   |
+| --------------------------------------------------------------------------------- | ------- | ------------------------------------------- | ---------------------- |
+| vanilla_main                                                                      | 4       | 11,719 · 11,947 · 11,279                    | 16–19 (the recognizer) |
+| vanilla_main                                                                      | 1       | 12,007                                      | 25 (the recognizer)    |
+| twin_rename                                                                       | 4       | 11,641 · 11,921 · 11,837                    | 18 (the recognizer)    |
+| twin_rename                                                                       | 1       | 11,517                                      | —                      |
+| twin_let                                                                          | 4       | does not compile (rc 75, `X 2 0 1937 quot`) | 3,910–4,359            |
+| twin_parse                                                                        | 4       | not run (the job reached its 30-min limit)  | 14,340–17,922          |
+
+With the recognizer deleted, vanilla_main folds on the general path at 23 µs a row — VSv1's measured rate (27–31 µs a
+row, 13.5–15.5 s for these rows) and 600x the recognizer's 17 ms. Four workers read the same as one: the fold is
+not running in parallel. Landing these three files now would move vanilla_main from 17 ms to 11.7 s. They stay
+unlanded until the general path is fast; that is this lane's open work, not CP19's.

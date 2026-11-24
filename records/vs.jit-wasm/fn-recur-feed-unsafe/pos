@@ -3,8 +3,7 @@ vs-pos 1 relative
 b0+11 2 2 14 2 37
 b0+19 2 -33 11 -33 28
 b0+21 2 -35 9 -35 17
-b0+158 2 -41 30 -41 50 vs.jit-wasm/w9e-w2-int-lit?
-b0+274 2 -22 11 0 62 vs.jit-wasm/w9e-none?
+b0+158 2 -22 11 0 62 vs.jit-wasm/w9e-none?
 b0+354 2 3 5 3 57
 b0+356 2 -24 13 -24 53 or
 b0+360 2 3 5 3 57

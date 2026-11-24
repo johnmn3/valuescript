@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-raw-read-ik
+source src/vs/jit_wasm.vs
+span sha256:3f83bcc8e3a65ba0a53664df540b964462d070f3003d6661ab86f8000efa6ad3 201
+module fn fn.wasm sha256:90f653ffba3ee4d8544f2915d1b8c1891a9e36064afe4d8981c7fdd7d1bc1f03 833 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-value-mt"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/w5-nilbool-kind"
+inline vs.jit-wasm/call-arg
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

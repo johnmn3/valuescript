@@ -1,0 +1,30 @@
+vs-record 1
+name vs.wasm.backend/d-raw-ix-ok
+source src/vs/wasm/backend.vs
+span sha256:9205ddbcf111cbed6875a9fece3aff2b4360866abea0b1b0e2eb7e3464eb9465 943
+module fn fn.wasm sha256:1f7009ebb3cb3b71f982cf9f134020773f014c3138e19e947ffd2690bfd2fc02 1453 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "\x01wasm\x00if"
+leaf fn 2 "\x02:-"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "\x01wasm\x00="
+leaf fn 5 "\x01wasm\x00f64-convert-i32"
+leaf fn 6 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 7 "l"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "\x01wasm\x00<u"
+leaf fn 13 "vs.wasm.backend/d-raw-idx"
+leaf fn 14 "\x01wasm\x00i32-load"
+leaf fn 15 "\x02:offset"
+leaf fn 16 "vs.compiler-utils/dsl-list4"
+leaf fn 17 "vs.compiler-utils/dsl-list6"
+leaf fn 18 "vs.wasm.backend/d-guard-test-one"
+leaf fn 19 "vs.wasm.backend/d-emit-rung"
+leaf fn 20 "\x01wasm\x00i64-extend-i32-u"
+inline vs.wasm.backend/d-raw-len
+inline vs.wasm.backend/lsym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

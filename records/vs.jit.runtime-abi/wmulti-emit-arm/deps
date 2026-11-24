@@ -9,7 +9,7 @@ vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-sc-close-all
 vs.jit-wasm/w5-emit-sc-open-for
 vs.jit-wasm/w5-eq-arm-env
-vs.jit-wasm/w5-fn-sc-env
+vs.jit-wasm/w5-fn-sc-env-for
 vs.jit-wasm/w5-getvar-env
 vs.jit-wasm/w5-sc-base
 vs.jit-wasm/w5-sc-pure?

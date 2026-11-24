@@ -1,0 +1,11 @@
+vs-record 1
+name vs.jit-wasm/w5-sc-open-env-lazy
+source src/vs/jit_wasm.vs
+span sha256:4485e0db0b3abd155d0b4b8905afe58797c5bc410c8d4d49e1d5c0cb3ab432b5 79
+module fn fn.wasm sha256:7adea81943ba71cdb8c3b7001221fa025e1e62e0425b5897c7ee015076ec0120 660 kind=1
+leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/w5-sc-depth
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

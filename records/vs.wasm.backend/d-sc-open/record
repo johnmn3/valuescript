@@ -1,22 +1,23 @@
 vs-record 1
 name vs.wasm.backend/d-sc-open
 source src/vs/wasm/backend.vs
-span sha256:19312ab948d40ab62de398a4722332bccecf12a9f24beaab367141a5e26aeb39 484
-module fn fn.wasm sha256:03a510b43021557736b0480fd71c88e19affad1121fed106200249fd733c4c34 907 kind=1
+span sha256:acce5b6fe5c0a94717e8321d0a1aa610665e221339daf9adc8b8c9b8911f2d76 537
+module fn fn.wasm sha256:adc71a416cd326d3032dc523480cbbdc8b5c3b3a3b46736d0fc4dd7b05fe8687 1129 kind=1
 leaf fn 0 "\x01wasm\x00set!"
 leaf fn 1 "l"
 leaf fn 2 "str"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "vs.compiler-utils/form-nth"
 leaf fn 5 "vs.jit-wasm/w5-sc-open-mark?"
-leaf fn 6 "vs.compiler-utils/dsl-list0"
-leaf fn 7 "vs.jit-wasm/w5-floor-row"
-leaf fn 8 "vs.jit-wasm/wu-fi-d0"
-leaf fn 9 "vs.compiler-utils/form-conj"
-leaf fn 10 "vs.wasm.backend/callee"
-leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "vs.jit-wasm/w5-sc-fi-open"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 6 "vs.jit-wasm/w5-sc-let-lazy?"
+leaf fn 7 "vs.compiler-utils/dsl-list0"
+leaf fn 8 "vs.jit-wasm/w5-floor-row"
+leaf fn 9 "vs.jit-wasm/wu-fi-d0"
+leaf fn 10 "vs.compiler-utils/form-conj"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "vs.jit-wasm/w5-sc-fi-open"
+leaf fn 14 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/dcall-form

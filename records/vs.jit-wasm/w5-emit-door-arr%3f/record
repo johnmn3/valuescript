@@ -1,0 +1,23 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-door-arr?
+source src/vs/jit_wasm.vs
+span sha256:9099bc5658eea838dee93b408b38360faaba8ee7068bc56ba2ef13ac5c2e3e4b 746
+module fn fn.wasm sha256:1172889e80e1b0620fb39058320f9da663a64c6b2c40d51cbf8dfed82b1d677a 1108 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/local-windex"
+leaf fn 3 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 4 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 5 "vs.jit.wasm-builder/local-get"
+leaf fn 6 "vs.jit.wasm-builder/i32-load"
+leaf fn 7 "vs.jit.wasm-builder/i32-const"
+leaf fn 8 "vs.jit.wasm-builder/i32-sub"
+leaf fn 9 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 12 "vs.jit-wasm/w5-emit-raw-ix-ok"
+leaf fn 13 "vs.jit.wasm-builder/i32-eq"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-raw-test
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

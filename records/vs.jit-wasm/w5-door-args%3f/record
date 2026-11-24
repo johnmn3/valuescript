@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-door-args?
+source src/vs/jit_wasm.vs
+span sha256:953ed848032dfa4c5db572b3f7af1543be5fd293ae128b805940783faeba28f9 181
+module fn fn.wasm sha256:97f43b2288fa170b700ae8ebbf6c032d66d99c35204bcfa6a92cdef428d70067 823 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.jit-wasm/w5-door-tree?"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

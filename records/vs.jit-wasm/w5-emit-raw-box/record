@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-raw-box
+source src/vs/jit_wasm.vs
+span sha256:f8cf678e943c8e3ba7171e9513d2ad5f7fa213094a461e8a1607e0f501ddc7f7 170
+module fn fn.wasm sha256:2ab57dcd4b340c69a2a5c362fbb8472f262aa97a5a1a6ec5d1224d42d632f11a 693 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.jit-wasm/w5-emit-box-local"
+leaf fn 2 "vs.jit.wasm-builder/local-get"
+leaf fn 3 "vs.jit-wasm/w6-mt-host"
+leaf fn 4 "vs.jit-wasm/w5-coerce"
+inline vs.jit-wasm/w5-rung-type?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

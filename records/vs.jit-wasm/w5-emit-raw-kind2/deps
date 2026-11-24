@@ -1,0 +1,5 @@
+vs.jit-wasm/w5-emit-raw-kind
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-lt-u
+vs.jit.wasm-builder/i32-sub
+vs.macros/defn-core

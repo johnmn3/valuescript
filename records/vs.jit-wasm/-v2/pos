@@ -1,12 +1,18 @@
 == fn
 vs-pos 1 relative
-b0+19 2 1 33 1 42 vs.jit-wasm/-vempty
+b0+19 2 -200 26 -200 33
 b0+482 2 1 25 1 45 vs.jit-wasm/-vconj
-b0+725 2 -193 27 -193 59
-b0+729 2 -191 29 -191 68
-b0+731 2 -193 27 -193 59
-b0+740 2 1 25 1 45 vs.jit-wasm/-vconj
-b0+759 2 -191 76 -191 83
-b0+764 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+524 2 -191 25 -191 88
+b0+529 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+549 2 -195 25 -195 35
+b0+620 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+765 2 -202 50 -202 72 vs.jit-wasm/wclo-param-env
+b0+777 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+823 2 -202 21 -201 51
+b0+830 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+849 2 -195 19 -191 91 when
+b0+861 2 1 25 1 45 vs.jit-wasm/-vconj
+b0+862 2 -201 23 -201 50 vs.jit-wasm/wclo-emit-fn-body
+b0+874 2 1 25 1 45 vs.jit-wasm/-vconj
 b0+1396 2 0 23 0 32 vs.jit-wasm/-vempty
 b0+2310 0 0 0 0 0

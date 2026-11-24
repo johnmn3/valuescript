@@ -1,0 +1,13 @@
+=
+>
+nil?
+vs.jit-wasm/bind-init
+vs.jit-wasm/forms-count
+vs.jit-wasm/forms-nth
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/nbinds
+vs.jit-wasm/w5-any-n?
+vs.jit-wasm/w5-ci?
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

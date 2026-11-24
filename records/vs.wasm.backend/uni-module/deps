@@ -22,7 +22,6 @@ vs.compiler-utils/form-map
 vs.compiler-utils/form-nth
 vs.compiler-utils/fresh-label
 vs.compiler-utils/pair-form
-vs.core/rt-drop-own
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
 vs.jit-wasm/body-has-anode-ctor
@@ -54,7 +53,7 @@ vs.jit-wasm/w5-cursor-env
 vs.jit-wasm/w5-eq-arm-env
 vs.jit-wasm/w5-fn-cx-positions
 vs.jit-wasm/w5-fn-cx?
-vs.jit-wasm/w5-fn-sc-env
+vs.jit-wasm/w5-fn-sc-env-for
 vs.jit-wasm/w5-getvar-env
 vs.jit-wasm/w5-guarded?
 vs.jit-wasm/w5-hold-env

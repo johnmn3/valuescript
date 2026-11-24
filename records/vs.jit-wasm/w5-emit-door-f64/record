@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-door-f64
+source src/vs/jit_wasm.vs
+span sha256:4f69e1d9f9b12e1a4aa22ac7020224fe5375e11eac0e01db88e7db642050b1ae 837
+module fn fn.wasm sha256:e0fd32d2cf522428533231f78a7a05d0cc638ae3f51d356a6b6c805dff1e64f8 2100 kind=1
+leaf fn 0 "vs.jit-wasm/w5-door-leaf"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.jit-wasm/w5-emit-rung"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 5 "vs.jit-wasm/local-windex"
+leaf fn 6 "vs.jit.wasm-builder/local-get"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit.wasm-builder/i32-load"
+leaf fn 10 "vs.jit-wasm/w5-emit-raw-idx"
+leaf fn 11 "vs.jit.wasm-builder/i32-const"
+leaf fn 12 "vs.jit.wasm-builder/i32-shl"
+leaf fn 13 "vs.jit.wasm-builder/i32-add"
+leaf fn 14 "vs.jit-wasm/ir-count"
+leaf fn 15 "vs.jit-wasm/w5-door-op"
+leaf fn 16 "vs.jit-wasm/w5-emit-door-f64"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-emit-raw-addr
+inline vs.jit-wasm/w5-op
+inline vs.jit-wasm/w5-raw-mem
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

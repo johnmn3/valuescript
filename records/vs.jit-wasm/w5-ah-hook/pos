@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 7 2 23 vs.jit-wasm/w5-hold-mt?
+b0+111 2 -38 76 -38 93 vs.jit-wasm/call-arg
+b0+122 2 2 7 2 23 vs.jit-wasm/w5-hold-mt?
 b0+203 2 2 3 10 8
 b0+205 2 3 9 3 32
 b0+291 2 3 5 9 10

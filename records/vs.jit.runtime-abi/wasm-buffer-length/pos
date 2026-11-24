@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+5 2 -27 11 -27 63
-b0+7 2 -30 11 -30 63
-b0+9 2 -71 43 -71 82
-b0+15 0 0 0 0 0
+b0+5 2 -36 47 -36 53 vs.jit.runtime-abi/ra-r
+b0+7 2 -36 54 -36 61 vs.jit.runtime-abi/ra-bf
+b0+9 2 -54 54 -54 61
+b0+15 2 -39 54 -39 61 vs.jit.runtime-abi/ra-hc
+b0+19 0 0 0 0 0

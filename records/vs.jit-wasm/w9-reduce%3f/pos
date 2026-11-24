@@ -66,6 +66,8 @@ b0+7091 2 26 55 26 69
 b0+7124 2 26 47 26 78 vs.jit-wasm/w9-el?
 b0+7809 2 26 43 32 51
 b0+7811 2 27 55 27 72 vs.jit-wasm/ir-type-key
+b0+7950 2 -6 29 -6 56
+b0+7954 2 27 55 27 72 vs.jit-wasm/ir-type-key
 b0+8298 2 27 45 31 62
 b0+8300 2 -31 37 -31 69 vs.jit-wasm/-u5-strget
 b0+8396 2 28 47 31 61 cond

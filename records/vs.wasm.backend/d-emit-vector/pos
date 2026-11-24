@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+15 2 4 29 4 51 vs.jit-wasm/ir-vec-count
-b0+27 2 4 12 4 82 vs.wasm.backend/conj-all
-b0+29 2 4 52 4 81
-b0+35 2 4 12 4 82 vs.wasm.backend/conj-all
-b0+268 2 4 3 4 93
-b0+278 0 0 0 0 0
+b0+15 2 4 29 4 51
+b0+21 2 4 12 4 82 vs.wasm.backend/conj-all
+b0+23 2 4 52 4 81
+b0+29 2 4 12 4 82 vs.wasm.backend/conj-all
+b0+262 2 4 3 4 93
+b0+272 0 0 0 0 0

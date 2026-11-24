@@ -1,0 +1,11 @@
+=
+vs.compiler-utils/dsl-list2
+vs.compiler-utils/dsl-list3
+vs.compiler-utils/dsl-list6
+vs.macros/cond-core
+vs.macros/defn-core
+vs.wasm.backend/d-emit-rung
+vs.wasm.backend/d-guard-test-one
+vs.wasm.backend/d-raw-idx
+vs.wasm.backend/d-raw-len
+vs.wasm.backend/lsym

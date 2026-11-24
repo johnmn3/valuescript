@@ -1,0 +1,36 @@
+vs-record 1
+name vs.wasm.backend/d-emit-aget-tail
+source src/vs/wasm/backend.vs
+span sha256:2b0f8b28f854a735d9c13fcca675ff9106bf4899d74642ee81bdacd940892793 588
+module fn fn.wasm sha256:f729ceb244b0c2593fdf19a4832dfc75c30ef6d964031b771a7d15fe2362e8f4 1486 kind=1
+leaf fn 0 "l"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "\x01wasm\x00if"
+leaf fn 4 "\x02:-"
+leaf fn 5 "\x02:i32"
+leaf fn 6 "vs.wasm.backend/d-acc-test"
+leaf fn 7 "vs.wasm.backend/d-aidx-ok"
+leaf fn 8 "vs.compiler-utils/dsl-list6"
+leaf fn 9 "\x01wasm\x00i32-load"
+leaf fn 10 "\x01wasm\x00+"
+leaf fn 11 "\x02:offset"
+leaf fn 12 "vs.compiler-utils/dsl-list4"
+leaf fn 13 "\x01wasm\x00shl"
+leaf fn 14 "\x01wasm\x00<u"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "less-than"
+leaf fn 17 "values-equal"
+leaf fn 18 "\x01wasm\x00bit-xor"
+leaf fn 19 "vs.compiler-utils/dsl-list3"
+leaf fn 20 "vs.compiler-utils/dsl-list2"
+leaf fn 21 "vs.jit-wasm/-wcoff"
+leaf fn 22 "vs.jit-wasm/wu-fi-d2"
+leaf fn 23 "vs.compiler-utils/form-conj"
+leaf fn 24 "vs.wasm.backend/callee"
+leaf fn 25 "vs.compiler-utils/dsl-list*"
+inline vs.wasm.backend/d-aidx
+inline vs.wasm.backend/dcall-form
+inline vs.wasm.backend/lsym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

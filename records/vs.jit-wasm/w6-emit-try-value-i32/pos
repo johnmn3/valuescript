@@ -4,7 +4,7 @@ b0+11 2 2 19 2 37 vs.jit-wasm/ir-try-body
 b0+19 2 2 3 32 25
 b0+21 2 3 19 3 37 vs.jit-wasm/try-catches
 b0+29 2 2 3 32 25
-b0+31 2 4 19 4 37 vs.jit-wasm/try-finally
+b0+31 2 -419 15 -419 75 vs.jit-wasm/try-finally
 b0+39 2 2 3 32 25
 b0+41 2 5 19 5 57 and
 b0+129 2 5 35 5 53 vs.jit-wasm/catch-count
@@ -25,9 +25,7 @@ b0+633 2 8 19 8 52
 b0+639 2 2 3 32 25
 b0+641 2 9 19 9 44 vs.jit-wasm/w6-tail-throw-expr
 b0+1368 2 2 3 32 25
-b0+1370 2 14 7 14 28 and
-b0+1374 2 -2 10 -2 32
-b0+1464 2 14 7 14 28 and
+b0+1370 2 -446 15 -446 41
 b0+1544 2 10 5 32 24 cond
 b0+1546 2 15 17 15 45 vs.jit-wasm/w6-emit-value
 b0+1939 2 15 7 19 14

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.wasm.backend/d-raw-addr
+source src/vs/wasm/backend.vs
+span sha256:6ee8365f413caf46a523bac998b4d9af2b1153efbfe958db12f0d95ee4f7c88e 216
+module fn fn.wasm sha256:e4000fd2f9c145942bfb4e9d7ccd236c9aca434642127d22d7c9f8aa6fd4043e 522 kind=1
+leaf fn 0 "\x01wasm\x00+"
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "\x02:offset"
+leaf fn 3 "vs.compiler-utils/dsl-list4"
+leaf fn 4 "\x01wasm\x00shl"
+leaf fn 5 "vs.wasm.backend/d-raw-idx"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

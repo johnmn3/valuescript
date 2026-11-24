@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit.runtime-abi/wuni-module-for-bytes
 source src/vs/jit/runtime_abi.vs
-span sha256:b19bb4c24945c080c3cd5a2f02f8da8bb2a0b43e185edc7e53562f78b73d65e9 29715
-module fn fn.wasm sha256:96228ace3d8ec48d10f5ca872c0b1ef328883c391042692d3558df84b320fd58 24511 kind=1
+span sha256:5de74bd9c1aa51451ba0bee6f877534405bfeda6391f9fc4e68b4a8bc43b67b7 29735
+module fn fn.wasm sha256:8a8a9f0341b81ec3fa848b17531b0adca0245d83a959b04cf0d1f496db24574d 24580 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -137,7 +137,7 @@ leaf fn 130 "vs.jit-wasm/w5-fn-cx-positions"
 leaf fn 131 "vs.jit-wasm/-vempty"
 leaf fn 132 "vs.jit-wasm/-vcount"
 leaf fn 133 "vs.jit-wasm/w5-fn-cx?"
-leaf fn 134 "vs.jit-wasm/w5-fn-sc-env"
+leaf fn 134 "vs.jit-wasm/w5-fn-sc-env-for"
 leaf fn 135 "vs.jit-wasm/w5-sc-base"
 leaf fn 136 "vs.jit-wasm/w5-emit-sc-open-for"
 leaf fn 137 "vs.jit-wasm/w5-emit-cx-keep-ps"
