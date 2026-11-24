@@ -104,6 +104,14 @@ symtab -`, a process; the sealed sidecar is read directly — its seal check is 
 caller makes); `missing_ns`, `program_defs`, `repl_mode` (not in §5a group 2's list). `prelude_of` is ported and
 unit-tested; its A/B needs compose_argv's argv (group 3).
 
+**Re-derived at the merge** (`c31dcc8b5a` + `afad784a39`, this box, 2026-11-23, wasmtime 45.0.1, `bin/vs`):
+`bin/vs test -v main_test` — `PASS vs/main_test.vs (131 passed, 0 failed)`, `VS-TEST: files=1 pass=1 fail=0 walled=0`,
+96 s, 8:03:54–8:05:31 PM ET (the agent's 122 assertions and 9 new: THE WAIT names its §5a group and not C2).
+`scripts/check-js` OK, `scripts/check-wasm-ratchet` OK. VS gap 1 reproduces through `bin/vs run` (8:02 PM ET):
+`6 5 hél hé 3 195`. VS gap 2 reproduces: `(string? (wasi/path-filestat "/"))` false, `(number? …)` false,
+`(string? (wasi/path-read …))` true. Gap 3 (the analyze refusal on `System/getenv`) was not re-derived: the report
+says it did not minimize. The gaps join the four corpus gaps queued for the first landing on the new path.
+
 ## C2: the incremental native build — a records-only landing's builder rebuilds in 81 s instead of 254 s (5ddb471716)
 
 The operator's C2 choice ("Incremental static", BUILD-CUTOVER §5) and the follow-up ("maybe they should be grouped by
