@@ -1,11 +1,68 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 4:10 AM ET (tatwd_d3_bars re-derived, the section below); before it, 3:58 AM ET (THE LIBRARY
-STREAM in vs.main), 1:26 AM ET (group 5
-re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-24, 4:45 AM ET (stream 5's front delta in vs.main, the section below); before it, 4:37 AM ET
+(`vs run` on the interpreter tier), 4:10 AM ET (tatwd_d3_bars re-derived), 3:58 AM ET (THE LIBRARY STREAM in vs.main),
+1:26 AM ET (group 5 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Stream 5's front delta in vs.main: the served Java prelude, its source map, the mesh link (4:11–4:45 AM ET, 2026-11-24)
+
+Branch `native-next`. Five changes stream 5 made to the bash front (scripts/vs-wasm-leg, frozen, read only) that
+vs.main did not carry: the served Java prelude and its source map are ported, the mesh link's default path in its
+compile half; `697279a14f`, `3314983067` and the mesh verb's half have no consumer in the native front, named below.
+
+**Ported:**
+
+1. **THE JAVA PRELUDE SERVED** (java_stream_decide / _dir / _ready / _mint, E15b). `vs.main.build/java-stream-decide`
+   and `served-ctx`: a Clojure-dialect program reaching no eve namespace whose Java prelude (java_libs) lies wholly in
+   toolchain/eve-closure.txt is served from that prelude's records as run 0 — the stream minted in-process by
+   `vs.toolchain.served`'s java-closure and records (no Python), at the bash's key and directory
+   (`<cache>/vs-hosts/eve-stream/jp-<key>`: the records tree's git id, the closure list, eve's pin, the tools, the
+   prelude's paths), decided once per file as eve_stream_decide is (cli_compile before the cache key, compile_here,
+   the windowed compile, test_one). Every later step reads VS_EVE_STREAM_USE: the Java prelude's carried test
+   (java-libs: a namespace the stream carries), compose's THE SHAPES (the stream's rest stubs first), the windowed
+   compile's run 0 (the stream staged as r0, the program's windows r1…, joined by `served/join` with the shapes' forms
+   dropped), the compile cache's `eve-stream=<dir>` line.
+2. **The served compile's source map** (`1a2fb53780`'s rule): run 0 is not walked (records keep no position marks); the
+   tool reads the program's runs numbered after the stream's forms, `--form-base <r0/forms>` — in the attach and in the
+   threads module's map.
+3. **THE MESH LINK** (mesh_link, mesh_link_outputs, mesh_link_map, mesh_move): under VS_LINK_MESH=1 a successful link
+   is followed by `pairlink <builder> program mesh`, its threads module given its own source map and its
+   `.threads.wasm.tcb.json` written from the `MESH` receipt; the outputs travel with the module (the windowed compile,
+   `compile -o`) and with the compile cache's entry.
+
+**A/B through `aot/out/vs`** against `bin/vs` (VSROOT unset, a private VS_AOT_CACHE, VS_COMPILE_CACHE=0,
+VS_LIB_STREAM=0, a scratch TMPDIR a side; the front rebuilt by the launcher 4:27:00–4:30:48 AM ET; the mint's
+six-character directory suffix normalized):
+
+| argv                                            | stdout, stderr, rc | files                                                                                       | bash   | native | when (ET), load |
+| ----------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------- | ------ | ------ | --------------- |
+| `compile jp.vs -o out.wasm` (Long/, Character/) | equal              | out.wasm (3,059,045 B), out.names equal                                                     | 42.2 s | 92.2 s | 4:32–4:34, 1.9  |
+| VS_LINK_MESH=1 `compile mesh.vs -o out.wasm`    | equal              | out.wasm, .names, .threads.wasm (1,670,355 B), .threads.names, .threads.wasm.tcb.json equal | 2.8 s  | 3.0 s  | 4:34, 2.8       |
+
+The Java program's stream key is the same on both fronts (`jp-ba2e465e26619f6aaf9126fd`), and **both refuse to mint it
+at this pin**, the same words: `RECORDS-BUNDLE: 269 link-flavored fn modules (first clo-2038f3ac7f43acb6) — re-mint
+their sources with toolchain/eve-mint` — the eve family's loader-flavored re-mint is CP19's (`af89d170b8`); every
+`jp-*.log` on this box (17, the first written 00:04 UTC) is the same refusal, each with its own module count. So the program is compiled with its prelude in front on both,
+and the served arm itself — run 0 staged, the join, the form base — is not exercised by any A/B here: it waits on a
+records tree whose eve family mints (not measured; no estimate). `vs test -v main_test`: PASS 212/0 on `bin/vs`
+(4:27:21–4:31:21 AM ET) and through `aot/out/vs` (111.6 s, ending 4:34:04 AM ET).
+
+**Not ported, with the reason:**
+
+- **`697279a14f`** (vs-embed rebuilt when stale, `term/hosts/c/build --if-stale`): its callers are the bash's
+  cli_embed (VS_CLI_HOST=embed, the builder under the C embedder instead of `wasmtime run`) and cli_mesh. vs.main
+  runs every module on vs-aot, so VS_CLI_HOST has no meaning there, and `vs mesh` is THE WAIT (§5a group 6);
+  `mesh-host-argv` only forms the host's argv. The port lands with the mesh verb's run. (`term/hosts/c/build` is bash
+  as well; on this box there is no vs-embed built: `ls term/hosts/c`, this session.)
+- **`3314983067`** (the session compile attaches its source map): the change is inside compile_session, and vs.main
+  has no session compile — a program that defines a macro exits 69 ("waits on C4, records loaded natively"). Its dev
+  image is linked by `records.py linkstream` + `byform-link` (Python) and run under vs-embed; this box has neither
+  (`~/.cache/vs-hosts/dev-image` absent).
+- **The mesh link's default** (cli_mesh's VS_MESH_LINK, default 1: the compile asks for the threads module): its
+  consumer is the mesh verb — THE WAIT. The compile half is item 3 above; the default is one line of the mesh run's port.
 
 ## `vs run` on the interpreter tier by default, measured (BUILD-CUTOVER §5b R3; 4:18–4:37 AM ET, 2026-11-24)
 

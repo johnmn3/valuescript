@@ -575,7 +575,9 @@
   [ctx file]
   (let [root (jsrc ctx)
         roots (java-roots ctx file)
-        carried? (fn [ns] (c/art-has-ns? ctx ns))
+        ;; a namespace the artifact carries, or THE SERVED STREAM of this compile does (run 0 of its link: THE JAVA
+        ;; PRELUDE SERVED) — it links by name, its source never compiled in front
+        carried? (fn [ns] (or (c/art-has-ns? ctx ns) (c/eve-stream-has-ns? ctx ns)))
         state (volatile! {:seen #{} :out []})
         seen? (fn [p] (contains? (:seen @state) p))
         add-out (fn [p] (vswap! state (fn [s] (-> s (update :seen conj p) (update :out conj p)))))
