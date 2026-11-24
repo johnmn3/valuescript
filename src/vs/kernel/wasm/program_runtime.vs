@@ -14118,9 +14118,14 @@
      ;; name (U2.3 producer 8's value half). A linked program's def roots are by-name values (cid a leaf), so its
      ;; answer is $fnval's, as before.
      ;; (3) $fnval.
+     ;; Arm (1) reads through `redef-vax` ($redef_var_ld): under THE SESSION, a linked rest name the session redefined (vl:)
+     ;; whose Var holds the raw row its wl: 'vfn ' wraps answers that 'vfn ', so a raw call of the value packs once.
+     ;; MEASURED (2026-11-24, probe3, rest_flavor.vs `linked` row 7): `(defn h0 [] (let [h vs.core/vs-disj] (h #{1 2} 7 8)))`,
+     ;; then a session request's `(defn vs-disj [coll & ks] …)`, then `(h0)` trapped `unreachable` in the redefined
+     ;; record's invoke.d3 — this export answered the raw row (two params, its rest packed) to a 3-arg call.
      (wasm/defn f614 {:export "prog:make-fn-value/1"} [name]
        (wasm/let [v 0 p 0]
-         (wasm/set! v (redef_var name))
+         (wasm/set! v (redef_var_ld name))
          (wasm/when v (wasm/return v))
          (wasm/set! p (vars/vr-find-str name))
          (wasm/when (wasm/bit-and (wasm/not= p 0) (closures/clo-is p))
@@ -25110,7 +25115,14 @@
          (wasm/i32-store b f :offset 24)
          (wasm/i32-store b (wasm/i32-wrap-i64 (pint64 nf)) :offset 28)
          b))
-     (wasm/defn f936 {:export "prog:make-variadic-fn/2"} [f nf] (vfn_new f nf))
+     ;; a 'vfn ' f of the same fixed count is already that variadic fn: f itself. The image's own read of a linked rest name
+     ;; is `(make-variadic-fn (make-fn-value name) k)`, and make-fn-value answers the session's wl: 'vfn ' of count k for a
+     ;; redefined vl: name ($f614) — a second wrap would pack the rest twice
+     (wasm/defn f936 {:export "prog:make-variadic-fn/2"} [f nf]
+       (wasm/when (vfnp f)
+         (wasm/when (wasm/= (wasm/i32-load f :offset 28) (wasm/i32-wrap-i64 (pint64 nf)))
+           (wasm/return f)))
+       (vfn_new f nf))
      ;; the same fn object for core.vs's rows, which the corpus compiles without the link's pre-pass: a row's `(fn [& xs]
      ;; …)` would reach no invoke arm, so a row writes `(__vs-rt-vfn (fn [xs] …) 0)` — the fixed-arity lambda the corpus
      ;; lifts, packed as $sv_vlam packs a program's
