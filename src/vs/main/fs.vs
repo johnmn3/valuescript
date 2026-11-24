@@ -150,3 +150,101 @@
                :let [p (str dir "/" nm (if (= sub "") "" (str "/" sub)))]
                :when (directory? (absolute pwd p))]
            p))))
+
+;; ── writing (groups 3 and 4: the compile's scratch directories, the prelude, the outputs) ────────────────────────────
+;; Each arm answers 0 or the WASI errno; these answer true / false (rm-rf: nil).
+
+(defn size
+  "The byte size of the file at `p` (symlinks followed), or nil."
+  [p]
+  (let [r (wasi/path-filestat p)]
+    (when-not (number? r) (u64 r 32))))
+
+(defn mtime
+  "The modification time of the file at `p` in nanoseconds, or nil."
+  [p]
+  (let [r (wasi/path-filestat p)]
+    (when-not (number? r) (u64 r 48))))
+
+(defn write-file
+  "Writes the string `bytes` to `p`, creating or truncating it; true when it was written."
+  [p bytes]
+  (= 0 (wasi/path-write p bytes 0)))
+
+(defn mkdir
+  "Creates the directory `p`; true when it was created (false when it exists or cannot be made)."
+  [p]
+  (= 0 (wasi/path-create-directory p)))
+
+(defn mkdirs
+  "`mkdir -p p`: true when `p` is a directory afterwards."
+  [p]
+  (or (directory? p)
+      (do (when (not= (dirname p) p) (mkdirs (dirname p)))
+          (mkdir p)
+          (directory? p))))
+
+(defn rename
+  "Moves `from` to `to` (one rename: same file system); true when it moved."
+  [from to]
+  (= 0 (wasi/path-rename from to)))
+
+(defn unlink [p] (= 0 (wasi/path-unlink-file p)))
+
+(defn rm-rf
+  "`rm -rf p`: the file, or the directory and everything under it (a symlink is unlinked, never followed)."
+  [p]
+  (if (= 0 (wasi/path-unlink-file p))
+    nil
+    (do (doseq [nm (or (list-names p) [])] (rm-rf (str p "/" nm)))
+        (wasi/path-remove-directory p)
+        nil)))
+
+(defn copy-file
+  "`cp from to`: the bytes of `from` written to `to`; true when copied."
+  [from to]
+  (if-let [b (read-text from)] (write-file to b) false))
+
+(defn last-byte
+  "The byte index of the last byte `b` in `s`, or -1."
+  [s b]
+  (loop [i (dec (.-length s))] (cond (neg? i) -1 (= b (.charCodeAt s i)) i :else (recur (dec i)))))
+
+(defn stem
+  "A file name without its extension (bash `${base%.*}`)."
+  [base]
+  (let [i (last-byte base 46)] (if (neg? i) base (.slice base 0 i))))
+
+(defn newlines
+  "The number of newline bytes in `s` (wc -l)."
+  [s]
+  (let [n (.-length s)] (loop [i 0 k 0] (if (>= i n) k (recur (inc i) (if (= 10 (.charCodeAt s i)) (inc k) k))))))
+
+(defn relative
+  "`realpath -m --relative-to=<from> <p>` over absolute, normalized paths (no symlink resolved)."
+  [from p]
+  (let [a (vec (remove (fn [x] (= x "")) (str/split (normalize from) #"/")))
+        b (vec (remove (fn [x] (= x "")) (str/split (normalize p) #"/")))
+        k (loop [k 0] (if (and (< k (count a)) (< k (count b)) (= (nth a k) (nth b k))) (recur (inc k)) k))
+        parts (concat (repeat (- (count a) k) "..") (drop k b))]
+    (if (empty? parts) "." (str/join "/" parts))))
+
+(def ^:private hex-digits "0123456789abcdef")
+
+(defn hex
+  "The bytes [from, to) of `s` as lowercase hex."
+  [s from to]
+  (str/join (map (fn [i] (let [b (.charCodeAt s i)] (str (nth hex-digits (quot b 16)) (nth hex-digits (rem b 16)))))
+                 (range from (min to (.-length s))))))
+
+(def ^:private temp-counter (atom 0))
+
+(defn temp-dir
+  "`mktemp -d <parent>/<prefix>.XXXXXX`: a new directory under `parent`, its name the prefix and a suffix no other
+   holds (the clock and a counter, retried while the name exists); its path, or nil when none can be made."
+  [parent prefix]
+  (loop [k 0]
+    (when (< k 1000)
+      (let [n (swap! temp-counter inc)
+            p (str parent "/" prefix "." (System/currentTimeMillis) "-" n "-" k)]
+        (if (mkdir p) p (recur (inc k)))))))

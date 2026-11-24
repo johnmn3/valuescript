@@ -1,0 +1,1011 @@
+;; build.vs — the compile (ns vs.main.build), BUILD-CUTOVER §5a group 3: scripts/vs-wasm-leg's compose_argv,
+;; compile_here, compile_windowed, form_starts, window_cuts, link_stream, core_variant (and scripts/core-modules, its
+;; Python helper), the compile cache, validate_module and the source map's attach, ported.
+;;
+;; THE ENGINE. Every `wasmtime run <flags> --dir H::G [--env K=V] <module> <args>` the bash makes is here a run of
+;; `<aot> --dir H::G [--env K=V] <module> <args>` through the vs.host bridge's proc family — <aot> the native launcher
+;; (spike/chicory-selfhost/aot/out/vs-aot, VS_AOT overrides), which builds a module's native object once (its cache law:
+;; the module's bytes, its names) and runs it. The -W flags drop (the native engine needs none), and so does THE IMAGE
+;; (wasmtime's precompiled .cwasm: the native object is the image). A module is built first by `<aot> --build`, its
+;; output captured, so a first run's build messages never reach the compile's receipts; a build that fails is named.
+;;
+;; What stays a host program, each a genuine one: <aot> itself (the engine), `git` (a git coordinate's clone,
+;; git_fetch_root), `getconf _NPROCESSORS_ONLN` (the windowed compile's default job count, asked only when a compile has
+;; more than one window) and the validator (`wasm-tools validate`, VS_WASM_TOOLS or on PATH — wasmtime's `compile` is the
+;; bash's; validation is skipped, named on stderr once, where neither is found). Everything the bash spawned that is
+;; computation is VS here: sha256sum (vs.crypto), cksum (the prelude's key: sha256 here), mktemp / cp / mv / rm / cat /
+;; wc (the WASI arms, vs.main.fs), the awk and grep scans, scripts/core-modules.
+;;
+;; Not served (named, exit 69): a source THE MACRO ROUTE sends to THE SESSION (it or a library spells a defmacro: the
+;; session compile runs vs-embed over a :redef dev image linked by the Python toolchain — waits on C4, records loaded
+;; natively) and a program THE SERVED STREAM would serve (its chain reaches the vendored eve: the stream is minted and
+;; joined by toolchain/served-stream, Python).
+;; A user namespace (Clojure's model); text is read by byte through .charCodeAt, .-length and .slice.
+
+(ns vs.main.build
+  "The `vs` front's compile, in ValueScript: compose_argv, the windowed compile, the link, the source map, the compile
+   cache and validation, run on the native engine through the vs.host bridge (BUILD-CUTOVER §5a group 3)."
+  (:require [clojure.string :as str]
+            [vs.crypto :as crypto]
+            [vs.host :as h]
+            [vs.main.compose :as c]
+            [vs.main.fs :as fs]
+            [vs.main.java :as j]
+            [vs.main.read :as rd]))
+
+;; ── the context and the answers ──────────────────────────────────────────────────────────────────────────────────────
+
+(declare program-def-emit link-core-first? link-builder parse-double* git-fetch-root attach-names)
+
+(defn env [ctx k] (c/env ctx k))
+
+(defn die
+  "bash die: ends the front with `vs: <msg>` on stderr and exit `code` (thrown; vs.main.run's execute catches it)."
+  [msg code]
+  (throw (ex-info (str "vs: " msg) {:vs.main/exit code})))
+
+(defn out!
+  "Writes `s` to the front's stdout, flushed (a child's output follows it) — or, under a compile whose output is
+   captured, appends it to the context's :sink-out (an atom)."
+  [ctx s]
+  (when (and s (not= s ""))
+    (if-let [k (:sink-out ctx)] (swap! k str s) (do (print s) (flush)))))
+
+(defn err!
+  "Writes `s` to the front's stderr, flushed — or to the context's :sink-err."
+  [ctx s]
+  (when (and s (not= s ""))
+    (if-let [k (:sink-err ctx)] (swap! k str s) (binding [*out* *err*] (print s) (flush)))))
+
+(defn errln! [ctx s] (err! ctx (str s "\n")))
+
+(defn path [ctx p] (fs/absolute (:pwd ctx) p))
+
+(defn artifact
+  "ARTIFACT: VALUESCRIPT_PATH, else <vsroot>/src/vs/kernel/wasm/valuescript.wasm."
+  [ctx]
+  (or (env ctx "VALUESCRIPT_PATH") (str (:vsroot ctx) "/src/vs/kernel/wasm/valuescript.wasm")))
+
+(defn core
+  "CORE: VALUESCRIPT_CORE_PATH, else valuescript-core.wasm beside the artifact."
+  [ctx]
+  (or (env ctx "VALUESCRIPT_CORE_PATH") (str (fs/dirname (artifact ctx)) "/valuescript-core.wasm")))
+
+(defn core-modules-file
+  "CORE_MODULES: the module index beside the core."
+  [ctx]
+  (let [k (core ctx)] (str (if (str/ends-with? k ".wasm") (.slice k 0 (- (.-length k) 5)) k) ".modules")))
+
+(defn tmpdir [ctx] (or (env ctx "TMPDIR") "/tmp"))
+
+(defn cache-home [ctx] (or (env ctx "XDG_CACHE_HOME") (str (or (env ctx "HOME") "") "/.cache")))
+
+(defn aot
+  "The native launcher: VS_AOT, else <vsroot>/spike/chicory-selfhost/aot/out/vs-aot."
+  [ctx]
+  (or (env ctx "VS_AOT") (str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/vs-aot")))
+
+(defn memo [ctx k f] (c/memo ctx k f))
+
+;; ── bytes, digests ───────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn sha256-hex
+  "The SHA-256 of a byte string, 64 hex characters."
+  [bytes]
+  (crypto/sha256-hex bytes))
+
+(defn file-sha
+  "The SHA-256 of the file at `p` (\"absent\" when it cannot be read), kept per context with the file's size and
+   mtime (THE DIGEST MEMO's rule: a rewritten file is a new key)."
+  [ctx p]
+  (let [a (path ctx p)]
+    (memo ctx [:sha a (fs/size a) (fs/mtime a)]
+          (fn [] (if-let [b (fs/read-text a)] (sha256-hex b) "absent")))))
+
+(defn sha-line
+  "`sha256sum < p` as the bash prints it: the hex, two spaces, `-`, a newline."
+  [ctx p]
+  (str (file-sha ctx p) "  -\n"))
+
+(defn lines-of [s] (rd/source-lines (or s "")))
+
+(defn- render-lines [xs] (str/join (map (fn [x] (str x "\n")) xs)))
+
+;; ── the native engine ────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn check-env*
+  "check_env: the artifact and the engine must be there (3, 4)."
+  [ctx]
+  (when-not (fs/file? (path ctx (artifact ctx)))
+    (die (str "artifact absent: " (artifact ctx) " (VALUESCRIPT_PATH overrides)") 3))
+  (when-not (fs/file? (path ctx (aot ctx)))
+    (die (str "the native engine is absent: " (aot ctx) " (VS_AOT overrides; spike/chicory-selfhost/aot/build.c builds it)") 4)))
+
+(defn native-build!
+  "The native object of `module` built (or found) by `<aot> --build`, its messages captured; once per module bytes per
+   context. A build that fails ends the front: its output on stderr, exit 1."
+  [ctx module]
+  (let [m (path ctx module)]
+    (memo ctx [:built m (fs/size m) (fs/mtime m)]
+          (fn []
+            (let [r (h/proc-run [(aot ctx) "--build" m] {:out :capture :err :capture :in :null})]
+              (when-not (= 0 (:exit r))
+                (err! ctx (:err r))
+                (die (str "the native build of " m " failed (" (aot ctx) " --build, exit " (:exit r) ")") 1))
+              true)))))
+
+(defn run-module
+  "Runs `module` on the native engine: `<aot> <loader opts> <module> <args>`, `opts` the proc-run options (stdin,
+   stdout, stderr, cwd). Its map {:exit :out :err :signal}."
+  [ctx loader-opts module args opts]
+  (native-build! ctx module)
+  (h/proc-run (vec (concat [(aot ctx)] loader-opts [module] args)) opts))
+
+(defn guest-env-args
+  "guest_env_args: --env pairs of the switches the guest reads with System/getenv, each only when set: VS_UNI_FRAME,
+   then THE COMPILER'S SWITCHES (scripts/mesh-fast GUEST_SWITCHES)."
+  [ctx]
+  (vec (mapcat (fn [n] (when-let [v (env ctx n)] ["--env" (str n "=" v)]))
+               ["VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h"
+                "VS_F3r" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC"
+                "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES"])))
+
+(def guest-switches
+  ["VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_RUNG" "VS_F2"
+   "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES"])
+
+;; ── the artifact's table, the core ───────────────────────────────────────────────────────────────────────────────────
+
+(defn table-ctx
+  "The composition context with the artifact's symbol table: its sealed sidecar <artifact stem>.symtab when the seal
+   (its bytes 16..48) is the artifact's sha256 — art_table; nil table otherwise (its fallback, `wasmtime … symtab -`,
+   is a process run this front does not make)."
+  [ctx]
+  (if (:table ctx)
+    ctx
+    (let [a (artifact ctx)
+          sc (str (.slice a 0 (- (.-length a) 5)) ".symtab")
+          t (fs/read-text (path ctx sc))
+          seal (when (and t (>= (.-length t) 48)) (fs/hex t 16 48))]
+      (c/with-table ctx (when (and seal (= seal (file-sha ctx a))) t)))))
+
+(defn core-usable?
+  "core_usable: VS_LINK_CORE is not 0, the core is on disk, and its manifest names the artifact's sha256 as its
+   builder."
+  [ctx]
+  (memo ctx [:core-usable]
+        (fn []
+          (let [k (core ctx) mf (str (.slice k 0 (- (.-length k) 5)) ".manifest.json")]
+            (boolean
+             (and (not= "0" (env ctx "VS_LINK_CORE")) (fs/file? (path ctx k)) (fs/file? (path ctx (artifact ctx)))
+                  (when-let [m (fs/read-text (path ctx mf))]
+                    (when-let [want (some (fn [l] (second (re-find #"\"builderSha256\": *\"([0-9a-f]{64})\"" l))) (lines-of m))]
+                      (= want (file-sha ctx (artifact ctx)))))))))))
+
+(defn cljs-supported?
+  "cljs_supported: does the artifact read THE DIALECT — its table holds vs.analyzer/dialect-directive."
+  [ctx]
+  (boolean (when-let [t (:table ctx)] (not (neg? (.indexOf t "vs.analyzer/dialect-directive"))))))
+
+;; ── THE ABSENT NAMESPACE (missing_ns) ────────────────────────────────────────────────────────────────────────────────
+
+(defn missing-ns
+  "missing_ns: the first namespace the file or a library it composes requires that nothing serves, as [ns requirer
+   basename]; nil when every one is served (a source on the roots, the artifact, the core's members, clojure.test,
+   vs.wasm, clojure.core, a guarded probe's caught absence, THE SERVED STREAM)."
+  [ctx file]
+  (let [walk (fn walk [f seen]
+               (if-not (= "clj" (c/file-dialect ctx f))
+                 [nil seen]
+                 (let [g (set (rd/guarded (or (c/read-source ctx f) "") "clj"))]
+                   (loop [nss (c/requires-of ctx f) seen seen]
+                     (if (empty? nss)
+                       [nil seen]
+                       (let [ns (first nss)]
+                         (if (contains? #{"clojure.test" "vs.wasm" "clojure.core"} ns)
+                           (recur (rest nss) seen)
+                           (let [p (c/lib-path ctx ns nil f)]
+                             (if (nil? p)
+                               (cond
+                                 (contains? g ns) (recur (rest nss) seen)
+                                 (if (or (= ns "eve") (str/starts-with? ns "eve."))
+                                   (and (c/eve-internal-requirer? ctx f) (c/art-has-ns? ctx ns))
+                                   (c/art-has-ns? ctx ns)) (recur (rest nss) seen)
+                                 (c/core-serves-ns? ctx ns) (recur (rest nss) seen)
+                                 :else (let [who (if (and (env ctx "VS_PROGRAM_COPY") (= f (env ctx "VS_PROGRAM_COPY")))
+                                                   (or (env ctx "VS_PROGRAM_SOURCE") f) f)]
+                                         [[ns (fs/basename who)] seen]))
+                               (cond
+                                 (c/art-has-ns? ctx ns) (recur (rest nss) seen)
+                                 (c/eve-stream-has-ns? ctx ns) (recur (rest nss) seen)
+                                 (contains? seen p) (recur (rest nss) seen)
+                                 :else (let [[m seen] (walk p (conj seen p))]
+                                         (if m [m seen] (recur (rest nss) seen))))))))))))]
+    (first (walk file #{}))))
+
+(defn missing-ns-row
+  "missing_ns_row: the refusal row on stderr (`X 2 0 0 Could not locate …`) and 75, or nil when nothing is missing."
+  [ctx file]
+  (when-let [[ns who] (missing-ns ctx file)]
+    (let [rel (c/ns-rel ns)]
+      (errln! ctx (str "X 2 0 0 Could not locate " rel ".vs, " rel ".clj, " rel ".cljc or " rel ".cljs on the library roots: no source for namespace " ns " (required by " who ")"))
+      75)))
+
+;; ── THE REPL MODE ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn repl-mode?
+  "repl_mode: VS_REPL=1 yes, VS_REPL=0 no, else the file's ns form carries ^:vs/repl or {:vs/repl true}."
+  [ctx file]
+  (case (get (:env ctx) "VS_REPL")
+    "1" true
+    "0" false
+    (boolean (and (c/file? ctx file)
+                  (let [s (str/join " " (rd/ns-form-src (or (c/read-source ctx file) "")))]
+                    (re-find #"\^:vs/repl([^a-zA-Z0-9*+!?_/-]|$)|:vs/repl[ \t\n\r\f\v,]+true" s))))))
+
+(defn program-defs
+  "program_defs: THE REPL MODE's map of the program — each top-level def of the files, in order, as `\"<ns>/<name>\"
+   \"<kind>\" ` (value for def / defonce / defmulti, fn for defn / defn- and a def of a (fn …)), the namespace the last
+   ns / in-ns form before it named (user before any)."
+  [ctx files]
+  (str/join
+   (mapcat
+    (fn [f]
+      (let [src (or (c/read-source ctx f) "")]
+        (loop [ls (lines-of src) d 0 ins false buf [] ns "user" out []]
+          (if (empty? ls)
+            out
+            (let [line (first ls) n (.-length line)
+                  [k d ins] (loop [i 0 d d ins ins]
+                              (if (>= i n)
+                                [n d ins]
+                                (let [ch (.charCodeAt line i)]
+                                  (cond ins (cond (= ch 92) (recur (+ i 2) d ins) (= ch 34) (recur (inc i) d false) :else (recur (inc i) d ins))
+                                        (= ch 59) [i d ins]
+                                        (= ch 92) (recur (+ i 2) d ins)
+                                        (= ch 34) (recur (inc i) d true)
+                                        (or (= ch 40) (= ch 91) (= ch 123)) (recur (inc i) (inc d) ins)
+                                        (or (= ch 41) (= ch 93) (= ch 125)) (recur (inc i) (dec d) ins)
+                                        :else (recur (inc i) d ins)))))
+                  buf (conj buf (.slice line 0 (min k n)) "\n")]
+              (if (and (= d 0) (not ins))
+                (let [b (str/join buf)
+                      [ns out] (if (re-find #"^[ \t\n]*\(" b) (program-def-emit b ns out) [ns out])]
+                  (recur (rest ls) d ins [] ns out))
+                (recur (rest ls) d ins buf ns out)))))))
+    files)))
+
+(defn- program-def-emit
+  "program_defs' emit: one top-level form's head and name."
+  [b ns out]
+  (let [b (str/replace-first b #"^[ \t\n]*\(" "")]
+    (if-let [h (re-find #"^[^ \t\n()\[\]{}\"]+" b)]
+      (let [rest0 (.slice b (.-length h) (.-length b))
+            rest1 (loop [r rest0]
+                    (let [r (str/replace-first r #"^[ \t\n]+" "")]
+                      (cond (str/starts-with? r "^{") (recur (str/replace-first r #"^\^\{[^}]*\}" ""))
+                            (str/starts-with? r "^") (recur (str/replace-first r #"^\^[^ \t\n]+" ""))
+                            :else r)))
+            rest1 (if (= h "in-ns") (-> rest1 (str/replace-first #"^'" "") (str/replace-first #"^\(quote[ \t\n]+" "")) rest1)]
+        (if-let [nm (re-find #"^[^ \t\n()\[\]{}\"^']+" rest1)]
+          (cond
+            (or (= h "ns") (= h "in-ns")) [nm out]
+            (contains? #{"def" "defonce" "defmulti"} h)
+            (let [after (str/replace-first (.slice rest1 (.-length nm) (.-length rest1)) #"^[ \t\n]+" "")]
+              [ns (conj out (str "\"" ns "/" nm "\" \"" (if (and (= h "def") (re-find #"^\(fn[ \t\n*\[]" after)) "fn" "value") "\" "))])
+            (contains? #{"defn" "defn-"} h) [ns (conj out (str "\"" ns "/" nm "\" \"fn\" "))]
+            :else [ns out])
+          [ns out]))
+      [ns out])))
+
+;; ── compose_argv ─────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- dedupe-into
+  "`libs` with each of `more` appended unless it is there already."
+  [libs more]
+  (reduce (fn [v l] (if (some (fn [x] (= x l)) v) v (conj v l))) libs more))
+
+(defn- served-stream-reached?
+  "Does the file's chain compose a source of the vendored eve tree (eve_stream_decide's test before a mint)."
+  [ctx file]
+  (let [eve (str (:vsroot ctx) "/vendor/eve/")]
+    (boolean (and (not= "0" (env ctx "VS_EVE_STREAM")) (not (env ctx "VS_EVE_ROOT"))
+                  (some (fn [p] (str/starts-with? p eve)) (c/lib-chain ctx file))))))
+
+(defn macro-source?
+  "macro_source: does the file or a file of its chain spell a defmacro form (`(defmacro` at a line's head, or as a
+   reader conditional arm's first form on it, never inside a string)."
+  [ctx file]
+  (let [re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
+        has (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f))))]
+    (boolean (or (has file) (some has (c/lib-chain ctx file))))))
+
+(defn compose
+  "compose_argv for `compile` over the file (absolute): the libraries compiled in front of it, in order, and the
+   prelude written to TMPDIR — {:libs [path…] :pre <pre.vs path or nil> :sources [path…] :dirs [[host guest]…]
+   :toks [word…]}, :dirs the preopens after the file's own (the artifact's at /vs1, the prelude's at /vs1-lib, the
+   foreign modules' two), :toks the verb's words before the file (link <artifact> [test <prelude>]). :sources is every
+   source the prelude composes, in order (`vs compile --print-sources`). `write?` false composes without writing."
+  ([ctx file] (compose ctx file true))
+  ([ctx file write?]
+   (let [ctx (table-ctx ctx)
+         v (:vsroot ctx)
+         art (artifact ctx)
+         clj? (= "clj" (c/file-dialect ctx file))
+         libs0 (c/lib-chain ctx file)
+         ljlibs (reduce (fn [acc lf]
+                          (if (or (not= "clj" (c/file-dialect ctx lf)) (str/starts-with? lf (str v "/src/")))
+                            acc
+                            (dedupe-into acc (remove (fn [l] (= l "NS")) (j/java-libs ctx lf)))))
+                        [] libs0)
+         libs (if (seq ljlibs) (into ljlibs (remove (fn [l] (some (fn [x] (= x l)) ljlibs)) libs0)) libs0)
+         libs (if clj? (dedupe-into libs (remove (fn [l] (= l "NS")) (j/java-libs ctx file))) libs)
+         libs (dedupe-into libs (c/alias-libs ctx file))
+         libs (dedupe-into libs (c/default-libs ctx file))
+         libs (if (env ctx "VS_EVE_STREAM_USE") (vec (remove (fn [l] (c/eve-stream-has-file? ctx l)) libs)) libs)
+         data (c/carried-data ctx file)
+         carried (vec (keep (fn [ns] (let [p (str v "/src/" (c/ns-rel ns) ".vs")]
+                                        (when (and (c/file? ctx p) (c/art-has-ns? ctx ns)) p)))
+                            (c/requires-of ctx file)))
+         host-dial (and (env ctx "VS_HOST_ROOTS") (cljs-supported? ctx)
+                        (some (fn [l] (and (c/file? ctx l) (= "vs" (c/read-dialect ctx l)))) (conj libs file)))
+         clibs (j/cljs-libs ctx (into [file] libs))
+         _ (when (and (seq clibs) (not (cljs-supported? ctx)))
+             (errln! ctx "vs-wasm-leg: this artifact reads no dialect (vs.analyzer/dialect-directive!): ClojureScript files compile as plain Clojure"))
+         dial (or host-dial (and (seq clibs) (cljs-supported? ctx)))
+         libs (if (seq clibs) (into clibs (remove (fn [l] (some (fn [x] (= x l)) clibs)) libs)) libs)
+         repl? (repl-mode? ctx file)
+         [libs rstart] (if repl?
+                         (let [udefs (program-defs ctx (conj libs file))
+                               embed (str v "/src/vs/repl/embed.vs")
+                               ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.fetch"))
+                               libs (dedupe-into libs (conj (c/lib-chain ctx2 embed) embed))
+                               nsf (rd/ns-form-src (or (c/read-source ctx file) ""))]
+                           [libs (if (seq nsf)
+                                   (str "(vs.repl.embed/start! '" (str/join "\n" nsf) " [" udefs "])")
+                                   (str "(vs.repl.embed/start! nil [" udefs "])"))])
+                         [libs nil])
+         nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "")) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
+         ctest (str v "/src/vs/kernel/wasm/vs1_clojure_test.vs")
+         names-test (boolean (some (fn [l] (str/includes? l "clojure.test")) (lines-of (c/read-source ctx file))))
+         sources (vec (concat (when names-test [ctest]) libs carried [file]))
+         base {:libs libs :sources sources}]
+     (cond
+       (or (seq libs) (not= data ""))
+       (let [pieces (concat (when names-test [(or (c/read-source ctx ctest) "")])
+                            (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
+                                             (or (c/read-source ctx l) "") "\n"])
+                                    libs)
+                            (when (not= data "") [(str data "\n")])
+                            (when rstart [(str rstart "\n")])
+                            (when nsuser ["(ns user)\n"])
+                            (when dial [(str "#vs/dialect \"" (c/read-dialect ctx file) "\"\n")]))
+             pre (let [s (str/join pieces)]
+                   (str (loop [s s] (if (str/ends-with? s "\n") (recur (.slice s 0 (dec (.-length s)))) s)) "\n"))
+             d (str (tmpdir ctx) "/vs1-prelude-" (.slice (sha256-hex pre) 0 16))
+             pmap (loop [n 1 out [] ps (concat (when names-test [["src/vs/kernel/wasm/vs1_clojure_test.vs" (fs/newlines (or (c/read-source ctx ctest) ""))]])
+                                               (map (fn [l] [(if (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l)) l)
+                                                             (inc (fs/newlines (or (c/read-source ctx l) "")))])
+                                                    libs))]
+                    (if (empty? ps)
+                      (str/join (if (or (not= data "") rstart nsuser) (conj out (str n "\t<prelude>\n")) out))
+                      (let [[label k] (first ps)] (recur (+ n k) (conj out (str n "\t" label "\n")) (rest ps)))))]
+         (when write?
+           (fs/mkdirs d)
+           (when-not (fs/file? (str d "/pre.vs")) (fs/write-file (str d "/pre.vs") pre))
+           (when-not (fs/file? (str d "/pre.map")) (fs/write-file (str d "/pre.map") pmap)))
+         (merge base {:pre (str d "/pre.vs") :pre-text pre
+                      :dirs (into [[(fs/dirname art) "/vs1"] [d "/vs1-lib"]] (c/foreign-dir-pairs ctx))
+                      :toks ["link" (fs/basename art) "test" "pre.vs"]}))
+       names-test
+       (merge base {:pre (str v "/src/vs/kernel/wasm/vs1_clojure_test.vs") :pre-text nil
+                    :dirs (into [[(fs/dirname art) "/vs1"] [(str v "/src/vs/kernel/wasm") "/vs1-lib"]] (c/foreign-dir-pairs ctx))
+                    :toks ["link" (fs/basename art) "test" "vs1_clojure_test.vs"]})
+       :else
+       (merge base {:pre nil :dirs (into [[(fs/dirname art) "/vs1"]] (c/foreign-dir-pairs ctx))
+                    :toks ["link" (fs/basename art)]})))))
+
+(defn link-core-first?
+  "link_core_first: does the artifact's program link bind a bare core name to the core first — the probe's answer
+   cached in TMPDIR by the artifact's sha (vs-wasm-leg-corefirst-<sha16>, the bash's own cache file); absent, the
+   probe is not run here and the answer is no (THE REPL MODE then composes no vs.fetch)."
+  [ctx]
+  (= "1" (str/trim (or (fs/read-text (str (tmpdir ctx) "/vs-wasm-leg-corefirst-" (.slice (file-sha ctx (artifact ctx)) 0 16))) ""))))
+
+(defn builder-argv
+  "The builder's invocation on the native engine: guest switches, the file's directory at /, the other preopens, the
+   artifact, the verb and its words, the file's basename last."
+  [ctx file-dir mode toks dirs base]
+  (vec (concat (guest-env-args ctx)
+               ["--dir" (str file-dir "::/")]
+               (mapcat (fn [[hd g]] ["--dir" (str hd "::" g)]) dirs))))
+
+;; ── form_starts, window_cuts ─────────────────────────────────────────────────────────────────────────────────────────
+
+(def ^:private skip-bytes #{32 9 13 44 35 39 96 126 64 94})
+(def ^:private delim-bytes #{32 9 13 44 40 41 91 93 123 125 59 34})
+
+(defn form-starts
+  "form_starts: the byte offset (from `base`) of every top-level form of `src`, the reader's boundaries closely
+   enough to cut windows at."
+  [base src]
+  (loop [ls (lines-of src) off base d 0 ins false out []]
+    (if (empty? ls)
+      out
+      (let [line (first ls) n (.-length line)
+            [d ins out] (loop [i 0 d d ins ins out out]
+                          (if (>= i n)
+                            [d ins out]
+                            (let [ch (.charCodeAt line i)]
+                              (cond
+                                ins (cond (= ch 92) (recur (+ i 2) d ins out) (= ch 34) (recur (inc i) d false out) :else (recur (inc i) d ins out))
+                                (= ch 59) [d ins out]
+                                (= ch 92) (recur (+ i 2) d ins (if (= d 0) (conj out (+ off i)) out))
+                                (= ch 34) (recur (inc i) d true (if (= d 0) (conj out (+ off i)) out))
+                                (or (= ch 40) (= ch 91) (= ch 123)) (recur (inc i) (inc d) ins (if (= d 0) (conj out (+ off i)) out))
+                                (or (= ch 41) (= ch 93) (= ch 125)) (recur (inc i) (dec d) ins out)
+                                (and (= d 0) (not (contains? skip-bytes ch)))
+                                (let [j (loop [j i] (if (and (< (inc j) n) (not (contains? delim-bytes (.charCodeAt line (inc j))))) (recur (inc j)) j))]
+                                  (recur (inc j) d ins (conj out (+ off i))))
+                                :else (recur (inc i) d ins out)))))]
+        (recur (rest ls) (+ off n 1) d ins out)))))
+
+(defn window-cuts
+  "window_cuts: the first form of every window after the first — ceil(total/slice) windows (at least two), each cut
+   at the first form starting past its share."
+  [total slice starts]
+  (let [k (max 2 (quot (+ total slice -1) slice))
+        n (count starts)]
+    (loop [f 1 i 1 out []]
+      (if (or (>= f n) (>= i k))
+        out
+        (let [s (nth starts f)]
+          (if (>= s (/ (* i total) k))
+            (recur (inc f) (loop [i i] (if (and (< i k) (>= s (/ (* i total) k))) (recur (inc i)) i)) (conj out f))
+            (recur (inc f) i out)))))))
+
+;; ── THE CORE'S MODULES (scripts/core-modules) ────────────────────────────────────────────────────────────────────────
+
+(defn- module-rows
+  "The index's rows: [[module funcidx name] …] drop rows and {leaf #{module}} leaf rows."
+  [text]
+  (reduce (fn [[drops leaves] line]
+            (let [p (str/split line #"\t" -1)]
+              (cond (and (= "drop" (first p)) (= 4 (count p))) [(conj drops (vec (rest p))) leaves]
+                    (and (= "leaf" (first p)) (= 3 (count p))) [drops (update leaves (nth p 2) (fnil conj #{}) (nth p 1))]
+                    :else [drops leaves])))
+          [[] {}] (lines-of text)))
+
+(defn stream-leaves
+  "Every leaf of a record stream's records (tag 1: form, kind, name, the leaves — address, length, bytes —, the
+   module's length; tag 2: a closure table; tag 0: a window's end), in order."
+  [d]
+  (let [n (.-length d)
+        u (fn [i] (loop [i i r 0 s 0]
+                    (if (>= i n) [r i]
+                        (let [b (.charCodeAt d i) r (+ r (bit-shift-left (bit-and b 127) s))]
+                          (if (< b 128) [r (inc i)] (recur (inc i) r (+ s 7)))))))]
+    (loop [i 0 out []]
+      (if (>= i n)
+        out
+        (let [[t i] (u i)]
+          (case t
+            0 (recur i out)
+            1 (let [[_ i] (u i) [_ i] (u i) [nl i] (u i) i (+ i nl) [k i] (u i)
+                    [out i] (loop [m 0 i i out out]
+                              (if (>= m k) [out i]
+                                  (let [[_ i] (u i) [ln i] (u i)]
+                                    (recur (inc m) (+ i ln) (conj out (.slice d i (min n (+ i ln))))))))
+                    [_ i] (u i)]
+                (recur i out))
+            2 (let [[k i] (u i)
+                    i (loop [m 0 i i] (if (>= m k) i (let [[cl i] (u i) i (+ i cl) [_ i] (u i) [_ i] (u i)] (recur (inc m) i))))]
+                (recur i out))
+            out))))))
+
+(defn modules-needed
+  "core-modules need: [\"rx+lib\" \"rx:<leaf> lib:<leaf>\"] — the modules the stream's leaves need, in the order rx
+   lib (a rx.text leaf needs rx only beside a rx.read one), and the first leaf each was needed for."
+  [index-text stream]
+  (let [[_ leaves] (module-rows index-text)
+        need (reduce (fn [need leaf] (reduce (fn [need m] (if (contains? need m) need (assoc need m leaf))) need (get leaves leaf)))
+                     {} (stream-leaves stream))
+        need (if (and (not (contains? need "rx")) (contains? need "rx.text") (contains? need "rx.read"))
+               (assoc need "rx" (str (get need "rx.text") "+" (get need "rx.read")))
+               need)
+        ms (filter (fn [m] (contains? need m)) ["rx" "lib"])]
+    [(str/join "+" ms) (str/join " " (map (fn [m] (str m ":" (get need m))) ms))]))
+
+(defn module-drops
+  "core-modules drops: the drop list (`<funcidx>\\t<name>` lines) of the template carrying `keep`."
+  [index-text keep]
+  (let [[drops _] (module-rows index-text)]
+    (str/join (keep (fn [[m fi nm]] (when-not (contains? (set keep) m) (str fi "\t" nm "\n"))) drops))))
+
+(defn core-variant
+  "core_variant: the template carrying `mods` (rx, lib, rx+lib) — the core verb's output over the builder with every
+   other module dropped — derived once per builder and module index into <cache>/vs/core-modules/<key>; its path, or
+   nil."
+  [ctx mods]
+  (let [key (.slice (sha256-hex (str (sha-line ctx (artifact ctx)) (sha-line ctx (core-modules-file ctx)))) 0 24)
+        dir (str (or (env ctx "VS_CORE_MODULES_CACHE") (str (cache-home ctx) "/vs/core-modules")) "/" key)
+        out (str dir "/valuescript-core+" mods ".wasm")]
+    (if (and (fs/size out) (pos? (fs/size out)))
+      out
+      (let [_ (fs/mkdirs dir)
+            tmp (fs/temp-dir dir ".derive")
+            art (artifact ctx)
+            drop (module-drops (or (fs/read-text (path ctx (core-modules-file ctx))) "") (str/split mods #"\+"))]
+        (when (and tmp (fs/copy-file (path ctx art) (str tmp "/valuescript.wasm"))
+                   (fs/copy-file (path ctx (str (.slice art 0 (- (.-length art) 5)) ".names")) (str tmp "/valuescript.names"))
+                   (fs/write-file (str tmp "/drop.txt") drop))
+          (let [r (run-module ctx ["--dir" (str tmp "::/")] (str tmp "/valuescript.wasm")
+                              (concat ["core"] (when (not= drop "") ["drop" "drop.txt"]) ["valuescript.wasm"])
+                              {:out :null :err :null :in :null :cwd tmp})]
+            (if (and (= 0 (:exit r)) (fs/size (str tmp "/valuescript-core.wasm")))
+              (do (fs/rename (str tmp "/valuescript-core.names") (str dir "/valuescript-core+" mods ".names"))
+                  (fs/rename (str tmp "/valuescript-core.wasm") out)
+                  (fs/rm-rf tmp)
+                  out)
+              (do (fs/rm-rf tmp) nil))))))))
+
+;; ── the link (link_stream, unres_policy) ─────────────────────────────────────────────────────────────────────────────
+
+(defn unres-policy
+  "unres_policy: the link's rows on stderr; under VS_UNRESOLVED=strict a link that names an unresolved callee is
+   refused — its rows as `X 5 0 0 … cannot link`, the module removed, 75."
+  [ctx err-text rc wasm names]
+  (if (and (= rc 0) (= "strict" (env ctx "VS_UNRESOLVED")) (some (fn [l] (str/starts-with? l "unresolved callee ")) (lines-of err-text)))
+    (do (err! ctx (render-lines (concat (remove (fn [l] (str/starts-with? l "unresolved callee ")) (lines-of err-text))
+                                    (keep (fn [l] (when-let [m (re-matches #"unresolved callee (.*), called in (.*)" l)]
+                                                    (str "X 5 0 0 " (nth m 1) ": cannot link: unresolved callee, called in " (nth m 2))))
+                                          (lines-of err-text)))))
+        (fs/unlink wasm) (fs/unlink names)
+        75)
+    (do (err! ctx err-text) rc)))
+
+(defn link-stream
+  "link_stream: the record stream <lk>/<stem>.rec linked by the template's `pairlink … program` — over the core (or
+   the core carrying the modules the stream's leaves need) when it links, again over the builder when the core does
+   not carry a name the program names (its U row) — into <lk>/<stem>.wasm; the link's rows on stderr, then
+   `LINK-TEMPLATE …`; the link's rc."
+  [ctx lk stem]
+  (let [fdirs (mapcat (fn [[hd g]] ["--dir" (str hd "::" g)]) (c/foreign-dir-pairs ctx))
+        usable (core-usable? ctx)
+        [mods need] (if (and usable (fs/file? (path ctx (core-modules-file ctx))))
+                      (modules-needed (fs/read-text (path ctx (core-modules-file ctx))) (or (fs/read-text (str lk "/" stem ".rec")) ""))
+                      ["" ""])
+        tmpl (if (= mods "") (core ctx) (core-variant ctx mods))
+        link (fn [t]
+               (let [r (run-module ctx (concat ["--dir" (str lk "::/") "--dir" (str (fs/cd-pwd (:pwd ctx) (fs/dirname t)) "::/vs1")] fdirs)
+                                   t ["pairlink" (fs/basename t) "program" (str stem ".rec")]
+                                   {:out :file :out-file (str lk "/link.out") :err :file :err-file (str lk "/link.err") :in :null})]
+                 [(:exit r) (or (fs/read-text (str lk "/link.err")) "")]))]
+    (if (and tmpl usable)
+      (let [[rc e] (link tmpl)
+            u (some (fn [l] (second (re-matches #"U ([^ ]+).*" l))) (lines-of e))]
+        (if (or (not= rc 0) (nil? u))
+          (let [rc (unres-policy ctx e rc (str lk "/" stem ".wasm") (str lk "/" stem ".names"))]
+            (when (= rc 0) (errln! ctx (str "LINK-TEMPLATE " (fs/basename tmpl) (if (= mods "") "" (str " (the " mods " module the core leaves out: " need ")")))))
+            rc)
+          (do (err! ctx (render-lines (filter (fn [l] (str/starts-with? l "U ")) (lines-of e))))
+              (fs/unlink (str lk "/" stem ".wasm")) (fs/unlink (str lk "/" stem ".names"))
+              (link-builder ctx lk stem link (str " (the core does not carry " u " name(s) this program names: U " u ")")))))
+      (link-builder ctx lk stem link (if (not= mods "") (str " (the " mods " module the core leaves out could not be derived)") "")))))
+
+(defn- link-builder [ctx lk stem link why]
+  (let [[rc e] (link (artifact ctx))
+        rc (unres-policy ctx e rc (str lk "/" stem ".wasm") (str lk "/" stem ".names"))]
+    (when (= rc 0) (errln! ctx (str "LINK-TEMPLATE " (fs/basename (artifact ctx)) why)))
+    rc))
+
+;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
+
+(declare compile-file compile-file*)
+
+(defn launcher-id
+  "This front's identity in a cache key: the SHA-256 of its own sources (src/vs/main.vs and src/vs/main/*.vs) — the
+   bash keys on its own bytes ($0)."
+  [ctx]
+  (memo ctx [:launcher-id]
+        (fn []
+          (let [d (str (:vsroot ctx) "/src/vs/main")]
+            (sha256-hex (str/join (map (fn [p] (sha-line ctx p))
+                                       (cons (str (:vsroot ctx) "/src/vs/main.vs")
+                                             (map (fn [nm] (str d "/" nm)) (sort (filter (fn [nm] (str/ends-with? nm ".vs")) (fs/list-names (path ctx d))))))))))))))
+
+(defn vs-tool
+  "vs_tool: the toolchain program toolchain/<name>.vs compiled once into <cache>/vs-tools (the key: the program, its
+   chain, the builder, the core, this front — each by its SHA-256), its own compile attaching no source map; its path.
+   A tool that does not compile: its compile output on stderr, nil."
+  [ctx name]
+  (let [src (str (:vsroot ctx) "/toolchain/" name ".vs")]
+    (if-not (c/file? ctx src)
+      (do (errln! ctx (str "vs: the tool " src " is absent")) nil)
+      (let [cache (str (cache-home ctx) "/vs-tools")
+            files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
+            key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (launcher-id ctx) "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
+            out (str cache "/" name "-" key ".wasm")]
+        (if (and (fs/size out) (pos? (fs/size out)))
+          out
+          (do (fs/mkdirs cache)
+              (let [tmp (str cache "/" name "-" key "." (System/currentTimeMillis) ".wasm")
+                    r (compile-file (assoc-in ctx [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
+                (if (and (= 0 (:exit r)) (fs/file? tmp))
+                  (do (fs/rename tmp out) (fs/unlink (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")) out)
+                  (do (err! ctx (:log r)) (errln! ctx (str "vs: the tool toolchain/" name ".vs did not compile")) nil)))))))))
+
+(defn attach-sourcemap
+  "attach_begin + attach_end, in sequence: the source map's tool over the windows <lk>/r<i>/ and the linked
+   <lk>/<stem>.wasm, `go` on its stdin; its module takes the link's place. VS_SOURCEMAP=0 attaches nothing. true, or
+   false with the reason on stderr."
+  [ctx lk stem file pre]
+  (if (= "0" (env ctx "VS_SOURCEMAP"))
+    true
+    (let [tool (vs-tool ctx "attach-sourcemap")
+          pm (when pre (str (.slice pre 0 (- (.-length pre) 3)) ".map"))
+          args (vec (concat [(str lk "/" stem ".wasm") (str lk "/" stem ".names") (or (env ctx "VS_SOURCEMAP_SOURCE") (fs/basename file))
+                             "-o" (str lk "/" stem ".sm.wasm") "--wait"]
+                            (when-let [f (env ctx "VS_SOURCEMAP_FILE")] ["--file" f])
+                            (when-let [f (env ctx "VS_SOURCEMAP_CONTENT")] ["--content" f])
+                            (when (and pm (fs/file? pm)) ["--prelude-map" pm])
+                            (loop [i 0 out []] (if (fs/directory? (str lk "/r" i)) (recur (inc i) (conj out (str lk "/r" i))) out))))
+          r (when tool (run-module ctx ["--dir" "/::/"] tool args {:in :text :in-text "go\n" :out :capture :err :capture}))]
+      (if (and r (= 0 (:exit r)) (fs/size (str lk "/" stem ".sm.wasm")) (pos? (fs/size (str lk "/" stem ".sm.wasm"))))
+        (do (fs/rename (str lk "/" stem ".sm.wasm") (str lk "/" stem ".wasm")) true)
+        (do (fs/unlink (str lk "/" stem ".sm.wasm"))
+            (errln! ctx (str "vs: compile: the source map was not attached: " (str/trimr (str (:out r) (:err r)))))
+            false)))))
+
+;; ── THE WINDOWED COMPILE (compile_windowed) ──────────────────────────────────────────────────────────────────────────
+
+(defn- numeric-lines [s] (filter (fn [l] (re-matches #"[0-9]+" l)) (lines-of s)))
+
+(defn- jobs [ctx nwin]
+  (let [v (env ctx "VS_COMPILE_JOBS")]
+    (cond (and v (re-matches #"[0-9]+" v) (pos? (parse-long v))) (parse-long v)
+          (<= nwin 1) 1
+          :else (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})
+                      n (when (= 0 (:exit r)) (parse-long (str/trim (or (:out r) ""))))]
+                  (if (and n (pos? n)) n 2)))))
+
+(defn- run-windows
+  "Runs the windows [[S E last?] …], `jobs` at a time, each `compile pair w<S>:<C>` in <lk>/s<S>."
+  [ctx lk file base comp wins njobs]
+  (let [start (fn [[s e last]]
+                (let [wd (str lk "/s" s)
+                      cnt (if last 1000000 (- e s))]
+                  (fs/rm-rf wd) (fs/mkdirs wd) (fs/copy-file file (str wd "/" base))
+                  (native-build! ctx (artifact ctx))
+                  (h/proc-spawn (vec (concat [(aot ctx)] (builder-argv ctx wd "compile" nil (:dirs comp) base)
+                                             [(artifact ctx) "compile" "pair" (str "w" s ":" cnt)]
+                                             (drop 2 (:toks comp)) [base]))
+                                {:out :file :out-file (str wd "/out.txt") :err :file :err-file (str wd "/err.txt") :in :null})))]
+    (loop [todo wins running {}]
+      (cond
+        (and (seq todo) (< (count running) njobs))
+        (let [w (first todo)] (recur (rest todo) (assoc running (start w) w)))
+        (seq running)
+        (let [r (h/proc-wait nil) w (get running (:id r))]
+          (fs/write-file (str lk "/s" (first w) "/rc.txt") (str (:exit r) "\n"))
+          (recur todo (dissoc running (:id r))))
+        :else nil))))
+
+(defn compile-windowed
+  "compile_windowed: THE WINDOWED COMPILE of the source `file` (a scratch copy) — `single` one window over the whole
+   file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the receipts on
+   stdout and stderr as the in-process compile prints them; the rc."
+  [ctx file single]
+  (let [dir (fs/dirname file) base (fs/basename file)
+        stem (fs/stem base)
+        comp (compose ctx file)
+        pre (:pre comp)
+        pre-text (when pre (fs/read-text pre))
+        pb (if pre-text (inc (.-length pre-text)) 0)
+        src (or (fs/read-text file) "")
+        total (+ pb (.-length src))
+        lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))
+        starts (vec (concat (when pre-text (form-starts 0 pre-text)) (form-starts pb src)))
+        nf (count starts)
+        cuts (vec (concat [0] (if single [] (window-cuts total (let [v (env ctx "VS_COMPILE_WINDOW_SLICE")] (if v (parse-long v) 131072)) starts)) [nf]))
+        nw (dec (count cuts))
+        wins0 (vec (for [i (range nw)] [(nth cuts i) (nth cuts (inc i)) (= (inc i) nw)]))
+        njobs (jobs ctx nw)
+        rd! (fn [s f] (or (fs/read-text (str lk "/s" s "/" f)) ""))
+        result
+        (loop [wins wins0 todo wins0]
+          (if (seq todo)
+            (do
+              (run-windows ctx lk file base comp todo njobs)
+              (if-let [[s] (some (fn [w] (when (some (fn [l] (str/starts-with? l "X ")) (lines-of (rd! (first w) "err.txt"))) w)) wins)]
+                (do (out! ctx (rd! s "out.txt"))
+                    (err! ctx (render-lines (filter (fn [l] (re-find #"^(V|X) " l)) (lines-of (rd! s "err.txt")))))
+                    {:rc (or (parse-long (str/trim (rd! s "rc.txt"))) 1)})
+                (let [step (reduce
+                            (fn [{:keys [rep todo] :as acc} [s e l :as w]]
+                              (if (:stop acc)
+                                acc
+                                (let [ok (and (= "0" (str/trim (rd! s "rc.txt"))) (fs/file? (str lk "/s" s "/p.rec")))]
+                                  (cond
+                                    ok (update acc :rep conj w)
+                                    (or single (<= (- e s) 1))
+                                    (do (when single (out! ctx (rd! s "out.txt")))
+                                        (doseq [[x] wins :when (< x s)] (err! ctx (render-lines (filter (fn [ln] (str/starts-with? ln "V ")) (lines-of (rd! x "err.txt"))))))
+                                        (err! ctx (render-lines (remove (fn [ln] (re-find #"^(W|P|N) " ln)) (lines-of (rd! s "err.txt")))))
+                                        (assoc acc :stop {:rc (or (parse-long (str/trim (rd! s "rc.txt"))) 1)}))
+                                    :else (let [m (+ s (quot (- e s) 2))]
+                                            (-> acc (update :rep conj [s m false] [m e l]) (update :todo conj [s m false] [m e l])))))))
+                            {:rep [] :todo []} wins)]
+                  (if (:stop step) (:stop step) (recur (:rep step) (:todo step))))))
+            {:wins wins}))]
+    (if (:rc result)
+      (do (fs/rm-rf lk) (:rc result))
+      (let [wins (:wins result)
+            outs (map (fn [[s]] (rd! s "out.txt")) wins)
+            errs (map (fn [[s]] (rd! s "err.txt")) wins)
+            _ (err! ctx (render-lines (mapcat (fn [o] (filter (fn [l] (re-find #"^(RUNG-OFF|SCOPE-OPEN|UNI-GAP) " l)) (lines-of o))) outs)))
+            _ (out! ctx (render-lines (take 3 (numeric-lines (first outs)))))
+            vrows (vec (mapcat (fn [e] (filter (fn [l] (str/starts-with? l "V ")) (lines-of e))) errs))
+            field (fn [l k] (nth (str/split l #"[ \t]+") k nil))
+            gap (some (fn [[i l]] (when (= 0 (parse-double* (field l 2))) i)) (map-indexed vector vrows))]
+        (if gap
+          (do (out! ctx (str (long (reduce + 0 (map (fn [l] (parse-double* (field l 2))) (take (inc gap) vrows)))) "\n"))
+              (err! ctx (render-lines (concat (take (inc gap) vrows) ["L 0 1 0 0"])))
+              (fs/rm-rf lk)
+              77)
+          (do (out! ctx (str (long (reduce + 0 (map (fn [o] (parse-double* (nth (vec (numeric-lines o)) 3 "0"))) outs))) "\n"))
+              (err! ctx (render-lines vrows))
+              (when-not single
+                (errln! ctx (str "WINDOWED " (count wins) " forms=" (first (numeric-lines (first outs))) " bytes=" total
+                             " peak=" (long (reduce max 0 (map (fn [l] (parse-double* (field l 3))) vrows))))))
+              (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" i)))
+              (fs/write-file (str lk "/" stem ".rec") (str/join (map (fn [i] (or (fs/read-text (str lk "/r" i "/p.rec")) "")) (range (count wins)))))
+              (let [rc (link-stream ctx lk stem)]
+                (cond
+                  (not= rc 0) (do (fs/rm-rf lk) rc)
+                  (or (some (fn [l] (str/starts-with? l "R ")) (lines-of (fs/read-text (str lk "/link.err"))))
+                      (not (fs/file? (str lk "/" stem ".wasm"))))
+                  (do (fs/rm-rf lk) (die (str "compile: the stream's link wrote no program " stem ".wasm — this artifact's pairlink has no `program` flavor") 65))
+                  (not (attach-sourcemap ctx lk stem file pre)) (do (fs/rm-rf lk) 1)
+                  :else
+                  (do (when-not (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
+                        (die (str "compile: cannot write " dir "/" stem ".wasm") 1))
+                      (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
+                      (fs/rm-rf lk)
+                      0))))))))))
+
+(defn parse-double*
+  "awk's numeric reading of a field: its leading number, 0 when none."
+  [s]
+  (if-let [m (re-find #"^[-+]?[0-9]+(\.[0-9]+)?" (or s ""))]
+    (parse-double (if (string? m) m (first m)))
+    0))
+
+;; ── compile_here ─────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn git-prefetch
+  "git_prefetch: every git dependency of the file and of its libraries fetched (`git clone` into
+   ${VS_HOME:-~/.valuescript}/gitlibs, once per repository and pin) and its source root appended to VS_GIT_ROOTS; the
+   context, or a die 3 naming the dependency that cannot be fetched."
+  [ctx file]
+  (loop [ctx ctx]
+    (let [roots (set (fs/colon-fields (env ctx "VS_GIT_ROOTS")))
+          deps (distinct (mapcat (fn [f] (c/git-deps ctx f)) (cons file (c/lib-chain ctx file))))
+          new (reduce (fn [acc [_ repo pin]]
+                        (let [r (git-fetch-root ctx repo pin)]
+                          (if (or (contains? roots r) (some (fn [x] (= x r)) acc)) acc (conj acc r))))
+                      [] deps)]
+      (if (empty? new)
+        ctx
+        (recur (-> ctx (assoc-in [:env "VS_GIT_ROOTS"] (str/join ":" (concat (fs/colon-fields (env ctx "VS_GIT_ROOTS")) new)))
+                   (assoc :memo (atom {}))))))))
+
+(defn git-fetch-root
+  "git_fetch_root: the fetched tree's source root (its src/ when it has one); `git` is the host program kept."
+  [ctx repo pin]
+  (let [home (str (or (env ctx "VS_HOME") (str (or (env ctx "HOME") "/tmp") "/.valuescript")) "/gitlibs")
+        repo (if (re-find #"^\.\.?(/|$)" repo) (fs/absolute (or (env ctx "VS_SOURCE_DIR") (:pwd ctx)) repo) repo)
+        nm (-> (fs/basename (fs/strip-one-slash repo)) (str/replace #"\.git$" "") (str/replace #"[^A-Za-z0-9._-]" "_"))
+        dir (str home "/" nm "-" (.slice (sha256-hex repo) 0 8) "/" (if (= pin "") "HEAD" pin))]
+    (when-not (fs/file? (str dir "/.vs-fetched"))
+      (fs/mkdirs (fs/dirname dir))
+      (let [tmp (str dir ".tmp." (System/currentTimeMillis))
+            r (h/proc-run ["git" "clone" "--quiet" repo tmp] {:env {:GIT_TERMINAL_PROMPT "0"} :out :null :err :capture :in :null})
+            r (if (and (= 0 (:exit r)) (not= pin ""))
+                (h/proc-run ["git" "-C" tmp "checkout" "--quiet" pin] {:out :null :err :capture :in :null})
+                r)]
+        (when-not (= 0 (:exit r))
+          (fs/rm-rf tmp)
+          (die (str "git dependency " repo (if (= pin "") "" (str " at " pin)) ": cannot be fetched ("
+                    (str/replace (let [e (or (:err r) "")] (.slice e 0 (min 300 (.-length e)))) "\n" " ") ")") 3))
+        (fs/rm-rf (str tmp "/.git"))
+        (fs/write-file (str tmp "/.vs-fetched") "")
+        (fs/rm-rf dir)
+        (when-not (fs/rename tmp dir) (die (str "git dependency " repo ": cannot write " dir) 3))))
+    (if (fs/directory? (str dir "/src")) (str dir "/src") dir)))
+
+(defn compile-here
+  "compile_here: the compile of the scratch copy `src` — THE WINDOWED COMPILE past the threshold, else THE MINIMAL
+   CORE's one window when the core links, else in-process (the builder's own `compile link`); <stem>.wasm and
+   <stem>.names beside `src`, the receipts on stdout and stderr; the rc."
+  [ctx src]
+  (let [ctx (table-ctx (git-prefetch ctx src))]
+    (cond
+      (served-stream-reached? ctx src)
+      (die "compile: this program composes the vendored eve, which THE SERVED STREAM serves (toolchain/served-stream, Python): not served by the native front — waits on the stream's port (BUILD-CUTOVER §5a group 3)" 69)
+      (macro-source? ctx src)
+      (die "compile: this program defines a macro, which compiles in THE SESSION (vs-embed over a :redef dev image): not served by the native front — waits on C4, records loaded natively (BUILD-CUTOVER §5 C4)" 69)
+      :else
+      (or (missing-ns-row ctx src)
+          (let [comp (compose ctx src)
+                bytes (+ (or (fs/size src) 0) (if (:pre comp) (inc (or (fs/size (:pre comp)) 0)) 0))
+                wb (let [v (env ctx "VS_COMPILE_WINDOW_BYTES")] (if v (parse-long v) 327680))]
+            (cond
+              (> bytes wb) (compile-windowed ctx src false)
+              (core-usable? ctx) (compile-windowed ctx src true)
+              :else
+              (let [r (run-module ctx (builder-argv ctx (fs/dirname src) "compile" nil (:dirs comp) (fs/basename src))
+                                  (artifact ctx) (concat ["compile"] (:toks comp) [(fs/basename src)])
+                                  {:out (if (:sink-out ctx) :capture :inherit) :err :capture :in :null})
+                    _ (when (:sink-out ctx) (out! ctx (:out r)))
+                    stem (str (fs/dirname src) "/" (fs/stem (fs/basename src)))]
+                (unres-policy ctx (or (:err r) "") (:exit r) (str stem ".wasm") (str stem ".names")))))))))
+
+;; ── validation, the compile cache ────────────────────────────────────────────────────────────────────────────────────
+
+(defn validator
+  "The validator's argv prefix: VS_WASM_TOOLS, else wasm-tools on PATH (`validate --features all`); nil when neither."
+  [ctx]
+  (let [w (or (env ctx "VS_WASM_TOOLS")
+              (some (fn [d] (let [p (str d "/wasm-tools")] (when (fs/file? (path ctx p)) p))) (fs/colon-fields (env ctx "PATH"))))]
+    (when w [w "validate" "--features" "all"])))
+
+(defn validate-module
+  "validate_module: the linked module validated (wasm-tools; the bash's is `wasmtime compile`): on a refusal the
+   failing function by index and by its names entry on stderr, false."
+  [ctx m names]
+  (if-let [v (validator ctx)]
+    (let [r (h/proc-run (conj v m) {:out :capture :err :capture :in :null})]
+      (if (= 0 (:exit r))
+        true
+        (let [o (str (:out r) (:err r))
+              fn (second (re-find #"func(?:tion)?\[?([0-9]+)" o))
+              nm (when (and fn (fs/file? names)) (some (fn [l] (let [p (str/split l #"\t")] (when (= (first p) fn) (second p)))) (lines-of (fs/read-text names))))]
+          (errln! ctx (str "vs: compile: the linked module does not validate: function[" (or fn "?") "]" (if nm (str " " nm) "") ": "
+                       (str/trim (first (lines-of o))) " (left at " m ")"))
+          false)))
+    (do (when-not (:validator-said @(:memo ctx))
+          (swap! (:memo ctx) assoc :validator-said true)
+          (errln! ctx "vs: compile: no validator (wasm-tools: VS_WASM_TOOLS or PATH) — the linked module is not validated"))
+        true)))
+
+(defn compile-cache-key
+  "compile_cache_key: the SHA-256 of every input of the compile — the program, its chain, the composed prelude, THE
+   REPL MODE's engine, the builder, the core and its module index, this front, the flags and THE COMPILER'S SWITCHES."
+  [ctx file flags]
+  (let [comp (compose ctx file false)
+        repl? (repl-mode? ctx file)
+        v (:vsroot ctx)]
+    (sha256-hex
+     (str "vs-main-compile-cache-v1\nprogram\n" (sha-line ctx file)
+          "libs\n" (str/join (map (fn [l] (sha-line ctx l)) (filter (fn [l] (c/file? ctx l)) (c/lib-chain ctx file))))
+          (if (:pre-text comp) (str "prelude\n" (sha256-hex (:pre-text comp)) "  -\n") "")
+          (if repl? (str "repl-libs\n" (str/join (map (fn [l] (sha-line ctx l)) (conj (c/lib-chain ctx (str v "/src/vs/repl/embed.vs")) (str v "/src/vs/repl/embed.vs"))))) "")
+          "builder\n" (sha-line ctx (artifact ctx))
+          "eve-stream=none\n"
+          (if (c/file? ctx (core ctx)) (str "core\n" (sha-line ctx (core ctx))) "no-core\n")
+          (if (c/file? ctx (core-modules-file ctx)) (str "modules\n" (sha-line ctx (core-modules-file ctx))) "")
+          "launcher\n" (launcher-id ctx) "\n"
+          "flags " (pr-str flags) " repl=" (or (env ctx "VS_REPL") "") " linkcore=" (or (env ctx "VS_LINK_CORE") "1")
+          " sourcemap=" (or (env ctx "VS_SOURCEMAP") "1") " uniframe=" (or (env ctx "VS_UNI_FRAME") "")
+          " wbytes=" (or (env ctx "VS_COMPILE_WINDOW_BYTES") "") " wslice=" (or (env ctx "VS_COMPILE_WINDOW_SLICE") "")
+          " unres=" (or (env ctx "VS_UNRESOLVED") "warn") "\n"
+          "switches" (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"))))
+
+(defn compile-cache-root [ctx] (str (cache-home ctx) "/vs/compile"))
+
+(defn compile-cache-get
+  "compile_cache_get: the entry's module and names copied to `dest` / `names`; true on a hit."
+  [ctx key dest names]
+  (let [d (str (compile-cache-root ctx) "/" key)]
+    (and (not= "0" (env ctx "VS_COMPILE_CACHE"))
+         (fs/file? (str d "/out.wasm"))
+         (fs/copy-file (str d "/out.wasm") dest)
+         (or (not (fs/file? (str d "/out.names"))) (fs/copy-file (str d "/out.names") names)))))
+
+(defn compile-cache-put
+  "compile_cache_put: the module and its names kept under the key (built beside, moved in whole), then the cache
+   trimmed to its newest 64 entries when it holds more than 80."
+  [ctx key dest names]
+  (when (and (not= "0" (env ctx "VS_COMPILE_CACHE")) key (fs/file? dest))
+    (let [root (compile-cache-root ctx)
+          tmp (str root "/.tmp." key "." (System/currentTimeMillis))]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp) (fs/copy-file dest (str tmp "/out.wasm")))
+        (when (fs/file? names) (fs/copy-file names (str tmp "/out.names")))
+        (when-not (fs/rename tmp (str root "/" key)) (fs/rm-rf tmp))
+        (let [es (remove (fn [nm] (str/starts-with? nm ".")) (or (fs/list-names root) []))]
+          (when (> (count es) 80)
+            (doseq [e (drop 64 (sort-by (fn [e] (- (or (fs/mtime (str root "/" e)) 0))) es))]
+              (fs/rm-rf (str root "/" e)))))))))
+
+;; ── the verb: vs compile (cli_compile) ───────────────────────────────────────────────────────────────────────────────
+
+(defn print-sources
+  "`vs compile <file> --print-sources`: every source the compile of `file` composes — clojure.test's runtime when
+   the file names it, the libraries compose_argv puts in front (THE JAVA, CLJS and REPL preludes, the JS aliases, the
+   default modules among them), the sources of the carried namespaces whose value defs it composes — then the file,
+   absolute, one a line."
+  [ctx file]
+  (let [ctx (table-ctx ctx)
+        f (fs/abs-file (:pwd ctx) file)
+        comp (compose (assoc-in ctx [:env "VS_SOURCE_DIR"] (fs/dirname f)) f false)]
+    (render-lines (map (fn [p] (fs/absolute (:pwd ctx) p)) (:sources comp)))))
+
+(defn compile-file
+  "cli_compile's work for the parsed verb: `file` compiled into :out (default <stem>.wasm beside it) and its names —
+   the compile cache first, then a scratch copy compiled (compile_here), moved, validated, attached (--debug), kept in
+   the cache, precompiled (--aot: `<aot> --build`). With :quiet the receipts are captured into :log instead of
+   printed (vs_tool). {:exit n :log s}."
+  [ctx file opts]
+  (if (:quiet opts)
+    (let [k (atom "")
+          r (try (compile-file (assoc ctx :sink-out k :sink-err k) file (dissoc opts :quiet))
+                 (catch :default e (if-let [x (:vs.main/exit (ex-data e))] {:exit x :log (str (ex-message e) "\n")} (throw e))))]
+      (assoc r :log (str @k (or (:log r) ""))))
+    (compile-file* ctx file opts)))
+
+(defn- compile-file*
+  [ctx file opts]
+  (let [dir (or (fs/cd-pwd (:pwd ctx) (fs/dirname file)) (die (str "no such program file: " file) 2))
+        base (fs/basename file)
+        stem (fs/stem base)
+        dest (if (:out opts) (path ctx (:out opts)) (str dir "/" stem ".wasm"))
+        names (str (if (str/ends-with? dest ".wasm") (.slice dest 0 (- (.-length dest) 5)) dest) ".names")
+        ctx (-> ctx (assoc-in [:env "VS_SOURCE_DIR"] dir)
+                (cond-> (:repl opts) (assoc-in [:env "VS_REPL"] "1"))
+                (cond-> (:no-repl opts) (assoc-in [:env "VS_REPL"] "0")))
+        validate (if (:validate opts) true (not= "0" (env ctx "VS_COMPILE_VALIDATE")))
+        flags {:smap (boolean (:sourcemap opts)) :debug (boolean (:debug opts)) :validate validate}
+        _ (check-env* ctx)
+        key (when (not= "0" (env ctx "VS_COMPILE_CACHE")) (compile-cache-key ctx (str dir "/" base) flags))]
+    (if (and key (compile-cache-get ctx key dest names))
+      (do (when (:aot opts) (native-build! ctx dest)) {:exit 0 :log ""})
+      (let [tmp (or (fs/temp-dir (tmpdir ctx) "vs-compile") (die "compile: no scratch directory" 1))
+            src (str tmp "/" base)
+            _ (when-not (fs/copy-file (str dir "/" base) src) (die (str "compile: cannot copy " file " into " tmp) 1))
+            ctx (-> ctx (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] (str dir "/" base)))
+            _ (when (repl-mode? ctx src)
+                (fs/write-file src (str (fs/read-text src) "\n(vs.repl.embed/repl-if-asked!)\n")))
+            smsrc (fs/relative (fs/dirname dest) (str dir "/" base))
+            cctx (-> ctx (assoc-in [:env "VS_SOURCEMAP_SOURCE"] (or smsrc base))
+                     (assoc-in [:env "VS_SOURCEMAP_CONTENT"] (when (:sourcemap opts) src)))
+            rc (compile-here cctx src)
+            produced (str tmp "/" stem ".wasm")]
+        (cond
+          (not= rc 0) (do (fs/rm-rf tmp) {:exit rc})
+          (not (fs/file? produced))
+          (do (fs/rm-rf tmp) (die (str "compile: the artifact completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
+          :else
+          (do (when-not (fs/rename produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
+              (when (fs/file? (str tmp "/" stem ".names"))
+                (when-not (fs/rename (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
+              (fs/rm-rf tmp)
+              (cond
+                (and validate (not (validate-module ctx dest names))) {:exit 66}
+                :else
+                (do (when (:debug opts) (attach-names ctx "compile --debug" dest names dest))
+                    (when key (compile-cache-put ctx key dest names))
+                    (when (:aot opts) (native-build! ctx dest))
+                    {:exit 0}))))))))
+
+(defn attach-names
+  "attach_names: the debug copy — the module's bytes and one name section from its names (toolchain/attach-names.vs,
+   compiled once as a tool) written to `out`."
+  [ctx label m names out]
+  (let [tool (or (vs-tool ctx "attach-names") (die (str label ": the attach-names tool (toolchain/attach-names.vs) did not compile") 1))
+        tmp (str out ".debug." (System/currentTimeMillis))
+        r (run-module ctx ["--dir" "/::/"] tool [m names "-o" tmp] {:out :capture :err :capture :in :null})]
+    (if (and (= 0 (:exit r)) (fs/rename tmp out))
+      true
+      (do (fs/unlink tmp) (die (str label ": cannot attach " names " (" (let [o (str/trim (str (:out r) (:err r)))] (if (= o "") "no output" o)) ")") 1)))))

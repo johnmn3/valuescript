@@ -264,10 +264,18 @@
   [ctx k]
   (vec (for [d (fs/colon-fields (env ctx k)) :when (directory? ctx d)] (fs/strip-one-slash d))))
 
+(declare lib-roots*)
+
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
    VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
    vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots)."
+  [ctx]
+  (memo ctx [:lib-roots (:vsroot ctx) (:pwd ctx)
+             (map (fn [k] (env ctx k)) ["VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_GIT_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_EVE_ROOT"])]
+        (fn [] (lib-roots* ctx))))
+
+(defn- lib-roots*
   [ctx]
   (let [own (env ctx "VS_SOURCE_DIR")]
     (vec (concat (when (and own (directory? ctx own)) [(fs/strip-one-slash own)])
@@ -356,6 +364,12 @@
    serve, is not a library here."
   [ctx file]
   (nth (chain-step ctx file [#{} []]) 1))
+
+(defn foreign-dir-pairs
+  "foreign_dirs as [[host guest] …]: the requiring file's own directory (VS_SOURCE_DIR, else the working directory)
+   at /vs1-src, the working directory at /vs1-cwd."
+  [ctx]
+  [[(or (env ctx "VS_SOURCE_DIR") (:pwd ctx)) "/vs1-src"] [(:pwd ctx) "/vs1-cwd"]])
 
 (defn foreign-dirs
   "foreign_dirs: the two preopens a compile reads foreign modules through — the requiring file's own directory
