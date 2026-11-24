@@ -234,7 +234,7 @@
                 {:kind "WALLED" :nrow nrow :line (line (str "WALLED(compile rc " rc (if why (str ": " why) "") ")") nil)})
               (let [names (str t "/" stem ".names")
                     opts (vec (concat (b/repl-source-args ctx f) ["--dir" (str (:pwd ctx) "::/")]))
-                    argv (b/program-argv ctx opts module [])
+                    argv (b/program-argv ctx opts module [] "interp")
                     native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
                     r (bounded ctx ftmo (if (= (first argv) (b/aot ctx)) (native) argv) {})
                     ;; a trap on the interpreter tier is run again natively for THE TRAP REPORT's frames
