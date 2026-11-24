@@ -2709,3 +2709,12 @@ lane cannot re-mint), and the landing re-mints the eve family anyway. CP19 carri
 replaced). Validation adds `eve_disk_test` (its `binary-is-eves-bytes-scalar` row), the round trip
 `test-hosts/eve-mmap/progs/binary_disk.vs` (cmp and `=` at every hop) and its JVM hop `binary_disk_jvm.clj` both ways —
 all walled on this pin at the eve family's link-flavored records (docs/binary-native.md §7.1.6).
+
+### CP19 change list, added: vs.wasm.encode's two missing ops (2026-11-24 ~11:40 AM ET, the coordinator)
+
+The native front's session-image link (no bash or Python) stops at the kernel's mesh port: `kernel-encode` over
+`mesh.vs` encodes 76 of 81 functions and refuses 5, because `vs.wasm.encode` (`src/vs/wasm/encode.vs`, a corpus file)
+has no `wasm/global-set` and no `wasm/atomic-rmw-sub` — and the tools run the builder's own copy of it, so the ops reach
+them only through a landing. CP19 carries: the two ops in `encode.vs` (re-minted with the corpus), then
+`records/vs.kernel.wasm.mesh` minted by `kernel-records` (it does not exist today). Receipt: docs/chicory-selfhost/
+STATUS.md, "Native front remainder" unit 2.
