@@ -7,6 +7,29 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## `vs inspect` re-derived: the named block (bb, eve's tree) is not real at this pin; the host is Python (10:31 AM ET, 2026-11-24)
+
+STATUS carried "inspect: blocked on bb and eve's tree". Re-derived on this box: `bb --version` → babashka v1.13.229 on
+PATH; eve's tree is at `/home/user/eve` with `bb.edn`'s `net:local` task (launch.py's default, `<parent of the tree>/eve`,
+for the main checkout; a worktree under `.claude/worktrees/` names it with `VS_INSPECT_EVE`). So that block is a
+**CORRECTION**: it does not hold here.
+
+What `vs inspect` runs (scripts/vs-wasm-leg cli_inspect): check_env, `command -v python3` and `bb`, the dashboard
+compiled (`inspect/dashboard.vs` with its lib_chain, `edit_compile` into the edit cache), then
+`exec python3 inspect/launch.py <dashboard.wasm> <port> [--open]`. launch.py (Python, 330 lines) is the host: it starts
+`bb net:local --no-open --no-build --port P --threads 3` in eve's tree as a process group, reads its ready line (the
+broker, the store, the domain, the API key), and serves on one origin: `/` (page.html with `window.__INSPECT__`),
+`/api/topology` (each node's pid, url, alive, uptime and its `/health`), `/api/store`, `/api/broker-log`, `POST /api/eval`
+(a fresh `vs -e`), `POST /api/job` (`bb -e` submitting eve.thread.probe/who to the pool) — and imports
+term/hosts/browser/serve.py (Python) for `/program.wasm`, dom.js and worker.js.
+
+**What a port needs, exactly:** launch.py as a .vs host on vs-aot `--host` (the bridge's proc family for `bb net:local`,
+`bb -e` and `vs -e`; its net family for the server and the `/health` fetches), with serve.vs's routes (the browser host's
+server in .vs, which `vs edit --browser` already uses: main.vs edit-host-argv) composed in, not serve.py's; the
+dashboard's compile through vs.main's compile into the edit cache (`edit_compile`'s key: the source, the builder, the
+core, the launcher, the lib_chain sources). eve's network itself stays bb (eve's own runtime, not this front's). Not
+ported here; the A/B it would take is the endpoints' answers against launch.py's over one `bb net:local`.
+
 ## The session image when none is given: the link half is not finished in .vs — what is missing, measured (10:20–10:30 AM ET, 2026-11-24)
 
 Branch `native-front` (from `6843e538c5`). With no `VS_CLI_SESSION_IMAGE` and no image in the box cache, vs.main's
