@@ -266,6 +266,14 @@
                   (let [s (str/join " " (rd/ns-form-src (or (c/read-source ctx file) "")))]
                     (re-find #"\^:vs/repl([^a-zA-Z0-9*+!?_/-]|$)|:vs/repl[ \t\n\r\f\v,]+true" s))))))
 
+(defn repl-source-args
+  "repl_source_args: a REPL-mode program reads files beside its source — VS_SOURCE_DIR at /vs-source, VS_REPL_SOURCE."
+  [ctx file]
+  (let [d (env ctx "VS_SOURCE_DIR")]
+    (if (and (repl-mode? ctx file) d (fs/directory? (path ctx d)))
+      ["--dir" (str d "::/vs-source") "--env" "VS_REPL_SOURCE=/vs-source"]
+      [])))
+
 (defn program-defs
   "program_defs: THE REPL MODE's map of the program — each top-level def of the files, in order, as `\"<ns>/<name>\"
    \"<kind>\" ` (value for def / defonce / defmulti, fn for defn / defn- and a def of a (fn …)), the namespace the last

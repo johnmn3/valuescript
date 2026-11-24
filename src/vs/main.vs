@@ -11,24 +11,28 @@
 ;; verb whose work is a compile or a run (§5a groups 3 and 4: vs.main.run/execute does it); THE WAIT below for the
 ;; rest. (main ctx argv) prints a plan, or executes it, and answers the exit code.
 ;;
-;; PROGRAM ARGUMENTS. The tokens after a program's file are the program's, verbatim — `--` and `-q` included (the
-;; JVM's `clojure f.clj a -- -- b` gives ("a" "--" "--" "b")). The bash front drops every `--` and `-q` after the
-;; file (STATUS, vs.cli's gap 5: `vs run g5.vs a -- -- b` gives ("a" "b")); vs.main does not. Before the file, `--`
-;; still ends the options (the next token is the file) and `-q` is accepted and changes nothing.
+;; PROGRAM ARGUMENTS. The tokens after a program's file are the program's but `-q`, `--quiet` and `--`, which the
+;; bash's split_file_args drops there too (its header's PROGRAM ARGUMENTS says verbatim; the code is what runs:
+;; `vs run f.vs a -- -- b` gives ("a" "b") from both, measured 2026-11-23). Before the file, `--` still ends the options
+;; (the next token is the file) and `-q` is accepted and changes nothing.
 ;;
-;; THE WORK (§5a groups 3 and 4): compile (and `--print-sources`), run, `<file>.vs`, eval, -e, count, detranspile,
-;; dwarf, src, src! and the clj grammar's script / stdin / -e runs are done by vs.main.run on the native engine
-;; (vs.main.build: every program the bash ran under wasmtime runs as `<aot> … <module>` through the vs.host bridge).
+;; THE WORK (§5a groups 3, 4 and 5): compile (and `--print-sources`), run, `<file>.vs`, eval, -e, count, detranspile,
+;; dwarf, src, src!, the clj grammar's script / stdin / -e runs and test are done by vs.main.run (vs.main.test for test)
+;; on the native engine (vs.main.build: every program the bash ran under wasmtime runs as `<aot> … <module>` through
+;; the vs.host bridge). Three argvs are the front's own children, never typed: `--test-one <file> <result> <dir>
+;; <timeout> <core>` (a --jobs file) and `--compile-windowed` / `--compile-core <file>` (a bounded compile) — the
+;; bash's test_one subshell and `vs-wasm-leg --compile-windowed`; through bin/vs the bash calls them unknown options.
 ;;
 ;; THE WAIT (exit 69, sysexits' EX_UNAVAILABLE; no exit code of the bash's table is 69). A verb whose work is a host
-;; the front launches — test (§5a group 5), mesh, edit, inspect and the REPL (group 6: the REPL's engine is
-;; repl/vs-repl, Python) — is parsed and checked as the bash checks it (its usage errors keep the bash's codes), then
-;; answered by a stub that names the group of BUILD-CUTOVER §5a that ports the work.
+;; the front launches — mesh, edit, inspect and the REPL (group 6: the REPL's engine is repl/vs-repl, Python) — is
+;; parsed and checked as the bash checks it (its usage errors keep the bash's codes), then answered by a stub that
+;; names the group of BUILD-CUTOVER §5a that ports the work.
 ;;
-;; Differences from the bash, each deliberate: (1) program arguments verbatim (above); (2) tools.cli's spellings are
+;; Differences from the bash, each deliberate: (1) the front's own children (above); (2) tools.cli's spellings are
 ;; accepted where the bash's loops took only the spaced one — `-o out.wasm` and `-oout.wasm`, `--port 8000` and
 ;; `--port=8000`, `-vj2` a cluster — and an unknown option inside a cluster is named alone (`-x` of `-vx`, where the
-;; bash names `-vx`); (3) `vs compile` refuses a second file (the bash compiled the first and ignored the rest).
+;; bash names `-vx`); (3) `vs compile` refuses a second file and an unknown option after the file (the bash compiled
+;; the first file and dropped the rest).
 ;; A user namespace (Clojure's model).
 
 (ns vs.main
@@ -63,7 +67,9 @@
    "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE"
    "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
    ;; THE DEFAULT MESH's count and its one-thread conditions (run_default_mesh); THE MESH LINK's switch (the cache key)
-   "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM"])
+   "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM"
+   ;; group 5: the test runner
+   "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
@@ -428,7 +434,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (die "test: --rebank banks the whole suite with both legs (VS_TEST_LEGS=0 skips them; over a VS_TEST_DIR the legs need VS_TEST_LEGS=1)")
       (and (:rebank o) (env ctx "VS_TEST_DIR") (not (env ctx "VS_TEST_RECEIPT")))
       (die "test: --rebank with VS_TEST_DIR set needs VS_TEST_RECEIPT (a receipt of another tree is never banked as this one's)")
-      :else (wait "test" :test {:options o :patterns (vec pats) :dir dir}))))
+      :else {:do :test :verb "test" :options o :patterns (vec pats) :dir dir :jobs jobs})))
 
 ;; ── mesh, edit, inspect ──────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -711,6 +717,11 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (= verb "inspect") (inspect-verb ctx args)
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
       (clj-word? verb) (clj ctx argv)
+      ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
+      ;; `vs-wasm-leg --compile-windowed` and its test_one subshell
+      (and (= verb "--test-one") (= 5 (count args))) {:do :test-one :args args}
+      (and (contains? #{"--compile-windowed" "--compile-core"} verb) (= 1 (count args)))
+      {:do :compile-windowed :file (first args) :single (= verb "--compile-core")}
       (str/starts-with? verb "-") (unknown-option verb)
       (str/ends-with? verb ".vs") (file-verb ctx "run" argv)
       :else (die (str "unknown verb '" verb "' (see `vs --help`)")))))
