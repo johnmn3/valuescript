@@ -122,3 +122,30 @@ allocation probes below. The Goose bump-stack / data-stack half remains NOT
 built: it is an arena in VS's terms and conflicts with docs/memory-model.md's
 "No arenas" ruling (2026-10-29); it needs John's ruling and has not been given
 it. Nothing in this lane builds it.
+
+**RULING (John, 2026-11-24 15:16 ET) — the arena is allowed under this
+project.** John's words: "We can allow it under this project — the arena must
+be built according to these semantics. Fully thread local unless made thread
+safe explicitly." This supersedes the closing sentences of the item-4 scoping
+above for THIS project; the memory-model ruling stands elsewhere.
+
+Binding semantics for the build:
+- The arena is FULLY THREAD-LOCAL by default: per-thread bump state; a value
+  allocated in one thread's arena is never reachable from another thread — no
+  cross-thread pointers into another thread's arena, ever.
+- A thread-safe arena exists only when a site makes it thread-safe
+  EXPLICITLY — named / opted-in at the site, in the source, where a reader can
+  see it. Nothing is silently shared: no site becomes shared by inference, by
+  escaping analysis failing to prove locality, or by a default flipping. An
+  unproven site stays thread-local or is not an arena site at all.
+- The design (written before any build, on the fast loop like everything
+  else) must state: the per-thread bump state's shape and lifetime (scope
+  exit frees with one store, per the Goose method), what an explicit
+  thread-safe arena costs (synchronization on bump / free, contention under
+  the fold's workers) and where it may be requested.
+
+Sequencing: item 1's build-level proof (probe pair → the two compiles →
+battery at the ZH-off control line → allocation A/B) stays FIRST and
+blocking. The arena is a new item after it, under the same generality rules:
+no shape keyed to a literal program, allocation counts first, timings only
+behind the calm gate.
