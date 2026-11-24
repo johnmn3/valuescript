@@ -1,9 +1,25 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 12:25 AM ET (vs.main groups 3–4, the section below); before it, 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-24, 12:35 AM ET (`vs` natively end to end, the section below); before it, 12:25 AM ET (vs.main groups 3–4); before it, 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## `vs` runs natively end to end: the C launcher, the self-rebuilding front, its seed (12:29–12:35 AM ET, 2026-11-24)
+
+On the merged tree (vs.main groups 3–4 `1217521b2a`, the UI hosts `23f7a39ad5`): `aot/out/vs` (aot/vs.c) with its front
+cache removed rebuilt the front from the committed seed `src/vs/main/front.wasm` (`6cd7833751`; bin/vs compiled it,
+72 s) — `compile --print-sources`, then `compile -o` with its native validation build — in 83 s, and answered `vs -V`:
+`vs 0.0.1`; the next launch 126 ms. Same tree: main_test 189/0 (92 s), main_hosts_test pass, clj-kondo 0 warnings on
+vs.main's fixtures, check-js and check-wasm-ratchet OK.
+
+Through the launcher against bin/vs (load 1.5), stdout and exit code equal on all six: `count q.vs` 469 ms vs 530 ms;
+`count test/vs/arity_error_test.vs` 469 vs 510 ms; `run q.vs` 2.6 s vs 7.2 s; `q.vs` 2.3 s vs 51 ms (the bash's compile
+cache served it whole); `eval q.vs` 12.2 s vs 4.8 s (eval's wrapper is a new module: its native build is in the
+time); `-e (+ 1 2)` unquoted, a usage error both, 131 ms vs 22 ms (the front's start). A built program runs natively in
+25–33 ms against wasmtime's 509–604 ms (the vs.main unit's measurement); a new module pays its native build first. That
+cost against a suite of new programs is §5a group 5's measured question (the library stream, the object cache's hits,
+the interpreter tier), dispatched before 12:35 AM ET to the vs.main agent.
 
 ## vs.main groups 3–4 — the compile and the run, natively (BUILD-CUTOVER §5a groups 3–4; 2026-11-24 12:25 AM ET)
 
