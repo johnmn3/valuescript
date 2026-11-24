@@ -1,0 +1,187 @@
+;; vs-test-timeout: 180
+(ns main-test
+  "vs.main (src/vs/main.vs) is the `vs` command's front and vs.main.compose / .read / .fs its program composition,
+   ported from scripts/vs-wasm-leg (BUILD-CUTOVER §5a groups 1 and 2). Every expected value here is the bash's own
+   answer: the help texts are read out of scripts/vs-wasm-leg itself and compared byte for byte; the usage errors are
+   the bash's words and exit codes; the composition answers on the fixtures under test/vs/main/fixtures/ are what the
+   bash functions answered on them (sourced from scripts/vs-wasm-leg, VS_SOURCE_DIR the fixtures' directory,
+   2026-11-23), and the reader answers on literal texts are scripts/cljs-ns's and the leg's awk's on the same bytes.
+   The run preopens the tree at `/` (vs test runs from it), so the tree's root is \"\" and its paths are rooted."
+  (:require [clojure.test :refer [deftest is testing]]
+            [clojure.string :as str]
+            [vs.main :as main]
+            [vs.main.compose :as c]
+            [vs.main.fs :as fs]
+            [vs.main.read :as rd]))
+
+(def ctx (main/context "" "/" {}))
+
+(def fx "/test/vs/main/fixtures/app/core.vs")
+
+(def fixtures "/test/vs/main/fixtures")
+
+(defn- heredoc
+  "The text of the shell function `fname`'s `cat <<'EOF'` in scripts/vs-wasm-leg."
+  [fname]
+  (let [src (fs/read-text "/scripts/vs-wasm-leg")
+        start (str "\n" fname "() {\n  cat <<'EOF'\n")
+        i (str/index-of src start)
+        j (str/index-of src "\nEOF\n" i)]
+    (str (subs src (+ i (count start)) j) "\n")))
+
+(defn- err [m] (select-keys m [:exit :err]))
+
+;; ── the front ────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(deftest help-and-version
+  (let [usage (heredoc "usage")]
+    (is (= 63 (count (str/split-lines usage))))
+    (is (= {:exit 0 :out usage} (main/plan ctx ["--help"])))
+    (is (= {:exit 0 :out usage} (main/plan ctx ["-h"])))
+    (is (= {:exit 0 :out usage} (main/plan ctx ["-?"])))
+    (is (= {:exit 0 :out usage} (main/plan ctx ["-q" "--help"])))
+    (is (= {:exit 0 :out usage} (main/plan ctx ["-M" "--help"]))))
+  (is (= {:exit 0 :out (heredoc "test_usage")} (main/plan ctx ["test" "--help"])))
+  (is (= {:exit 0 :out "vs 0.0.1\n"} (main/plan ctx ["-V"])))
+  (is (= {:exit 0 :out "vs 0.0.1\n"} (main/plan ctx ["--version"]))))
+
+(deftest verbs-and-options
+  (is (= {:exit 2 :err "vs: unknown verb 'bogus' (see `vs --help`)"} (main/plan ctx ["bogus"])))
+  (is (= {:exit 2 :err "vs: unknown option '--bogus' (see `vs --help`)"} (main/plan ctx ["--bogus"])))
+  (is (= {:exit 2 :err "vs: run: no program file (`vs run <file.vs>`)"} (main/plan ctx ["run"])))
+  (is (= {:exit 2 :err "vs: unknown option '-x' (see `vs --help`)"} (main/plan ctx ["run" "-x" fx])))
+  (is (= {:exit 2 :err "vs: no such program file: nope.vs"} (main/plan ctx ["run" "nope.vs"])))
+  (is (= {:exit 2 :err "vs: no such program file: nope.txt — `vs eval` takes a .vs file"} (main/plan ctx ["eval" "nope.txt"])))
+  (is (= {:exit 2 :err "vs: `vs count` takes one program file and no program arguments"} (main/plan ctx ["count" fx "a"])))
+  (is (= {:exit 2 :err "vs: -e needs a form (`vs -e '(+ 1 2)'`)"} (main/plan ctx ["-e"])))
+  (is (= {:exit 2 :err "vs: -e takes one form and no program arguments (program arguments follow `--`)"}
+         (main/plan ctx ["-e" "(+ 1 2)" "x"])))
+  (is (= {:exit 2 :err "vs: compile: no program file (`vs compile <file.vs> [-o <out.wasm>]`)"} (main/plan ctx ["compile"])))
+  (is (= {:exit 2 :err "vs: compile: -o needs a path"} (main/plan ctx ["compile" fx "-o"])))
+  (is (= {:exit 2 :err "vs: unknown option '--bogus' (see `vs --help`)"} (main/plan ctx ["compile" "--bogus" fx])))
+  (is (= {:exit 2 :err (str "vs: compile: the output " fx " is the source " fx)} (main/plan ctx ["compile" fx "-o" fx])))
+  (is (= {:exit 2 :err "vs: test: --jobs takes a positive number, not '0'"} (main/plan ctx ["test" "--jobs" "0"])))
+  (is (= {:exit 2 :err "vs: test: -j needs a number (`vs test --jobs N`)"} (main/plan ctx ["test" "-j"])))
+  (is (= {:exit 2 :err "vs: test: unknown option '--frob' (`vs test [-v] [--jobs N] [--rebank] [--list] [pattern…]`; --help)"}
+         (main/plan ctx ["test" "--frob"])))
+  (is (= {:exit 2 :err "vs: test: --rebank banks the whole suite — no pattern"} (main/plan ctx ["test" "--rebank" "x"])))
+  (is (= {:exit 2 :err "vs: detranspile: one module (`vs detranspile <module.wasm> [-o <out>] [--map | --mappings | --dsl]`)"}
+         (main/plan ctx ["detranspile"])))
+  (is (= {:exit 2 :err "vs: dwarf: --comp-dir needs a directory"} (main/plan ctx ["dwarf" "x.wasm" "--comp-dir"])))
+  (is (= {:exit 2 :err "vs: no such module: nope.wasm"} (main/plan ctx ["dwarf" "nope.wasm"])))
+  (is (= {:exit 2 :err "vs: mesh: no program file (`vs mesh <file.vs> [--host embed|wasmtime|node] [--workers N]`)"}
+         (main/plan ctx ["mesh"])))
+  (is (= {:exit 2 :err "vs: mesh: --host is embed, wasmtime or node, not 'jvm'"} (main/plan ctx ["mesh" fx "--host" "jvm"])))
+  (is (= {:exit 2 :err "vs: mesh: --workers is a count >= 1, not '0'"} (main/plan ctx ["mesh" fx "--workers" "0"])))
+  (is (= {:exit 2 :err "vs: edit: no file (`vs edit [--browser | --dom] <file>`)"} (main/plan ctx ["edit"])))
+  (is (= {:exit 2 :err "vs: edit: /test is a directory — `vs edit` edits one file"} (main/plan ctx ["edit" "/test"])))
+  (is (= {:exit 2 :err "vs: edit: --port takes a number, not 'x'"} (main/plan ctx ["edit" "--port" "x" "f"])))
+  (is (= {:exit 2 :err "vs: `vs inspect` takes no file (`vs inspect [--port <n>] [--no-open]`)"} (main/plan ctx ["inspect" "f"]))))
+
+(deftest program-arguments-verbatim
+  (testing "every token after the file is the program's, `--` and -q included"
+    (let [p (main/plan ctx ["run" fx "a" "--" "--" "b"])]
+      (is (= [69 "run" fx ["a" "--" "--" "b"]] [(:exit p) (:verb p) (:file p) (:args p)])))
+    (let [p (main/plan ctx [fx "-q" "--" "x"])]
+      (is (= ["run" fx ["-q" "--" "x"]] [(:verb p) (:file p) (:args p)])))
+    (let [p (main/plan ctx ["-q" "eval" "-q" "--" fx "a"])]
+      (is (= ["eval" fx ["a"]] [(:verb p) (:file p) (:args p)])))
+    (let [p (main/plan ctx ["-e" "(+ 1 2)" "-q" "--" "a" "--" "b"])]
+      (is (= ["(+ 1 2)" ["a" "--" "b"]] [(:form p) (:args p)])))
+    (let [p (main/plan ctx ["mesh" fx "--" "a" "--"])]
+      (is (= ["mesh" ["a" "--"]] [(:verb p) (:args p)])))
+    (let [p (main/plan ctx ["-M" fx "a" "--" "b"])]
+      (is (= [69 fx ["a" "--" "b"]] [(:exit p) (:file p) (:args p)])))
+    (let [p (main/plan ctx ["--" fx "a"])]
+      (is (= [fx ["a"]] [(:file p) (:args p)])))))
+
+(deftest the-wait
+  (testing "a verb whose work needs the compiler or a host is parsed, then waits on C2 (exit 69)"
+    (doseq [argv [["run" fx] ["count" fx] ["compile" fx "--aot"] ["test" "-v" "--jobs" "2" "cli_test"] ["src" "f.vs"]
+                  ["edit" fx] ["inspect" "--port" "8000"] ["-e" "1"] []]]
+      (let [p (main/plan ctx argv)]
+        (is (= 69 (:exit p)) (pr-str argv))
+        (is (str/includes? (:err p) "waits on C2") (pr-str argv)))))
+  (is (= {:aot true :out "/tmp/o.wasm"} (:options (main/plan ctx ["compile" fx "--aot" "-o" "/tmp/o.wasm"]))))
+  (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"]))))
+  (is (= "src-eval" (:program (main/plan ctx ["src!" "f.vs" "x" "--eval"]))))
+  (is (= "src" (:program (main/plan ctx ["src!" "f.vs" "x" "--" "--eval"])))))
+
+(deftest the-clj-grammar
+  (is (= {:exit 2 :err "vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it"}
+         (main/plan ctx ["-Spath"])))
+  (is (= {:exit 2 :err "vs: -Sdeps needs an EDN string"} (main/plan ctx ["-Sdeps"])))
+  (is (= {:exit 2 :err "vs: unknown option '-Sbogus' (see `vs --help`)"} (main/plan ctx ["-Sbogus"])))
+  (is (= {:exit 2 :err "vs: '-J-Xmx1g' is not answered by the vs shell — parity row P25: a JVM option: no JVM stands in vs's path, and vs refuses it by name rather than swallowing it silently"}
+         (main/plan ctx ["-J-Xmx1g"])))
+  (is (= "vs: '-X:deps' is not answered by the vs shell — parity row P31: an exec function from a clj lib runs through the sister — the execution family owns it (Phase 3)"
+         (:err (main/plan ctx ["-X:deps"]))))
+  (is (str/includes? (:err (main/plan ctx ["-M:dev"])) "parity row P34: aliases on -M"))
+  (is (str/includes? (:err (main/plan ctx ["-A:dev"])) "parity row P34: aliases are inputs"))
+  (is (= "vs: '-m foo.core' is not answered by the vs shell — parity row P22: a main namespace is clj code and runs through the sister — the execution family owns it (Phase 3)"
+         (:err (main/plan ctx ["-M" "-m" "foo.core"]))))
+  (is (str/includes? (:err (main/plan ctx ["-M" "x.clj"])) "parity row P27"))
+  (is (= {:exit 2 :err "vs: no such program file: x.txt — a clj-shaped invocation takes a .vs file"} (main/plan ctx ["-M" "x.txt"])))
+  (is (= {:exit 2 :err "vs: -i x.vs with no main-opt would continue into a REPL in stock clj; a vs REPL session cannot inherit init state in this build — refused rather than silently dropped (give the inits a script to run with)"}
+         (main/plan ctx ["-M" "-i" "x.vs"])))
+  (is (= {:exit 2 :err "vs: -i: no such file or resource: nope.vs"} (main/plan ctx ["-M" "-i" "nope.vs" fx])))
+  (is (= 2 (:exit (main/plan ctx ["-M" "-r" "a"]))))
+  (let [d (:out (main/plan ctx ["-Sdescribe"]))]
+    (is (str/starts-with? d "{:version \"0.0.1\"\n :config-files [\"/deps.edn\" \"/.config/clojure/deps.edn\" \"//deps.edn\"]\n"))
+    (is (str/ends-with? d " :sister :unloaded\n :repl \"/repl/vs-repl\"}\n"))))
+
+;; ── composition: the bash's answers on the fixtures ──────────────────────────────────────────────────────────────────
+
+(def cctx (-> (c/context "" "/" {"VS_SOURCE_DIR" fixtures})
+              (c/with-table (fs/read-text "/src/vs/kernel/wasm/valuescript.symtab"))))
+
+(defn- app [& names] (mapv (fn [n] (str fixtures "/app/" n)) names))
+
+(deftest requires-and-chain
+  (is (= ["app.util" "clojure.string" "app.jvm" "app.pre.one" "app.pre.two" "app.dual" "app.legacy" "app.extra"]
+         (c/requires-of cctx fx)))
+  (is (= (app "base.vs" "util.clj" "jvm.cljc" "pre/one.vs" "pre/two.vs" "dual.clj" "legacy.cljc" "extra.vs")
+         (c/lib-chain cctx fx)))
+  (let [cljs (c/with-env cctx "VS_CLJS_ROOTS" fixtures)]
+    (is (= ["app.util" "clojure.string" "app.web" "app.pre.one" "app.pre.two" "app.dual" "app.legacy" "app.extra"]
+           (c/requires-of cljs fx)))
+    (is (= (app "base.vs" "util.clj" "web.cljs" "pre/one.vs" "pre/two.vs" "dual.cljs" "legacy.cljc" "extra.vs")
+           (c/lib-chain cljs fx))))
+  (is (= ["/test/vs/main/fixtures" "/src"] (take 2 (c/lib-roots cctx))))
+  (is (= "/test/vs/main/fixtures/app/dual.clj" (c/lib-path cctx "app.dual" "clj" fx)))
+  (is (= "/test/vs/main/fixtures/app/dual.cljs" (c/lib-path cctx "app.dual" "cljs" fx)))
+  (testing "THE INTERNAL EVE: eve.* resolves only for a requirer inside VS's own trees"
+    (is (nil? (c/lib-path cctx "eve.map" "clj" "/tmp/user.vs")))
+    (is (= "/vendor/eve/src/eve/map.cljc" (c/lib-path cctx "eve.map" "clj" fx))))
+  (is (= ["--dir" "/test/vs/main/fixtures::/vs1-src" "--dir" "/::/vs1-cwd"] (c/foreign-dirs cctx)))
+  (is (contains? (set (c/symtab-namespaces (:table cctx))) "clojure.string")))
+
+(deftest dialects
+  (is (= ["clj" "cljs" "clj"] (mapv (fn [f] (c/file-dialect cctx f)) (app "core.vs" "web.cljs" "jvm.cljc"))))
+  (is (= "cljs" (c/file-dialect (c/with-env cctx "VS_CLJS_ROOTS" fixtures) fx)))
+  (is (= "clj" (c/file-dialect (-> cctx (c/with-env "VS_CLJS_ROOTS" fixtures) (c/with-env "VS_CLJ_ROOTS" (str fixtures "/app"))) fx)))
+  (is (= "vs" (c/read-dialect (c/with-env cctx "VS_HOST_ROOTS" fixtures) fx)))
+  (is (= "clj" (c/read-dialect cctx fx))))
+
+;; ── the readers: scripts/cljs-ns's and the awk's answers on literal texts ────────────────────────────────────────────
+
+(def t1 "(require (quote [x.y :as y]) 'z)\n(use 'w.v) ; (require 'no.c)\n\"(require 'no.s)\" (clojure.core/require 'k.l (f (g)))\n")
+(def t2 ";; c\n\n  (ns a.b ; x\n  \"doc;\\\"\" (:require [c]))\n(ns later)\n")
+(def t3 "#!/bin/x\n(ns a)\n")
+(def t4 "(ns x (:require #?@(:clj [a.b c.d] :cljs [e.f]) [g.h :as h] (p [q :as q] r) #_[skip.me] ^:m [m.n]) (:use u.v))")
+
+(deftest readers
+  (is (= "(a \"\" \n   b)" (rd/strip-noise "(a \"s;x\" ; c\n \\( b)")))
+  (is (= "(a \"s;x\" \n   b)" (rd/strip-noise "(a \"s;x\" ; c\n \\( b)" true)))
+  (is (= ["a.b" "c.d" "g.h" "p.q" "p.r" "m.n" "u.v"] (rd/requires t4 "clj")))
+  (is (= ["e.f" "g.h" "p.q" "p.r" "m.n" "u.v"] (rd/requires t4 "cljs")))
+  (is (= ["g.h" "p.q" "p.r" "m.n" "u.v"] (rd/requires t4 "vs")))
+  (is (= [] (rd/requires "(def x 1)" "clj")))
+  (is (= ["opt.lib"] (rd/guarded "(ns g (:require [a])) (try (require 'opt.lib) (catch Exception _ nil)) (try (require 'a) (catch Exception _ nil))" "clj")))
+  (is (= ["(require (quote [x.y :as y]) 'z)" "(use 'w.v) " " (clojure.core/require 'k.l (f (g)))"] (rd/code-lines t1)))
+  (is (= ["x.y" "z" "w.v"] (rd/top-level-requires t1)))
+  (is (= ["" "" "  (ns a.b " "   (:require [c]))" "(ns later)"] (rd/code-lines t2)))
+  (is (= ["(ns a.b " "  \"doc;\\\"\" (:require [c]))"] (rd/ns-form-src t2)))
+  (is (= ["(ns a)"] (rd/ns-form-src t3)))
+  (is (= [false true false] (mapv rd/first-form-is-ns? [t1 t2 t3])))
+  (is (= ["c"] (rd/requires t2 "clj"))))
