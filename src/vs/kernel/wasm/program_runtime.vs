@@ -1947,7 +1947,7 @@
              (wasm/i32-store8 (wasm/+ d i) (pg_string_byte_at name i))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br NM)))
-         (leaf_of_stg stg tot tot)))
+         (txt1_clear (leaf_of_stg stg tot tot))))   ;; B1 round 3: a symbol, never TXT1
      ;; ── `=` — scalar value equality (the uni string-= arm's V._EQ_ semantics
      ;; over the reader's measured operand domain) ──────────────────────────
      (wasm/defn- str_content_eq [a b]
@@ -2023,8 +2023,9 @@
          ;; STRING / SYMBOL leaves: content compare (str_len + str_byte_at are
          ;; CID-dispatched, so symbol leaves ride the same walk; their canonical
          ;; lead byte participates, which is exactly the JS marker-string comparison).
+         ;; B1 round 3: a symbol and a text of the same bytes (a 0x01 lead) differ in their TXT1 mark
          (wasm/when (wasm/bit-and (kernel/string_is_string a) (kernel/string_is_string b))
-           (wasm/return (str_content_eq a b)))
+           (wasm/return (wasm/bit-and (str_content_eq a b) (wasm/= (txt1p a) (txt1p b)))))
          ;; BINARY (B1, docs/binary-native.md §2): two binaries by their bytes; a binary is never = a string ($binp is false
          ;; of every string, string_is_string of every binary)
          (wasm/when (wasm/bit-and (binp a) (binp b))
@@ -2363,7 +2364,7 @@
          (wasm/when (wasm/< r 0)
            (wasm/set! r (st_big a b)))
          (wasm/when (wasm/< r 0) (wasm/unreachable))
-         r))
+         (txt1_as r (wasm/if (kernel/string_length a) a b))))   ;; B1 round 3: text when its lead piece is
      ;; two STRING_LEAF blocks joined into one leaf of any size (-1 when either is not a leaf). Every header
      ;; field is written (the full-init rule): the 16-B CID copied from a kernel-minted empty leaf (never spelled here,
      ;; as boot.wat's source leaf), the byte length @16, the index word @20 as 0 (THE INDEX WORD: not the empty
@@ -4689,7 +4690,8 @@
        (wasm/when (wasm/<= x 0) (wasm/return 0))
        (wasm/when (wasm/zero? (kernel/string_is_string x)) (wasm/return 0))
        (wasm/when (wasm/<= (kernel/string_length x) 0) (wasm/return 0))
-       (wasm/= (pg_string_byte_at x 0) 1))
+       ;; B1 round 3: text whose first byte is 0x01 carries TXT1 in its index word ($txt1p) and is no symbol
+       (wasm/bit-and (wasm/= (pg_string_byte_at x 0) 1) (wasm/zero? (txt1p x))))
      (wasm/defn- is_form_blk [x]
        (wasm/let [tk 0]
          (wasm/when (wasm/<= x 0) (wasm/return 0))
@@ -5293,7 +5295,7 @@
          (wasm/set! stg (alloc_sized 17))
          (wasm/i64-store stg p0)
          (wasm/i64-store (wasm/+ stg 8) p1)
-         (wasm/set! r (leaf_of_buf stg n))
+         (wasm/set! r (txt1_clear (leaf_of_buf stg n)))   ;; B1 round 3: a 0x01-led literal of the module is a symbol
          (free_sized stg 17)
          r))
      ;; $kw_of_str — 'keyw' block whose content is the string's bytes (the
@@ -8535,7 +8537,7 @@
            (wasm/set! r (leaf_of_buf (wasm/+ la a) n))
            (pm_unpin g)
            (wasm/when (wasm/< r 0) (oom_str))
-           (wasm/return r))
+           (wasm/return (txt1_slice r s a)))   ;; B1 round 3
          (wasm/set! stg (alloc_sized (wasm/+ n 1)))
          (wasm/set! i 0)
          (wasm/block done
@@ -8544,7 +8546,7 @@
              (wasm/i32-store8 (wasm/+ stg i) (pg_string_byte_at s (wasm/+ a i)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br L)))
-         (leaf_of_stg stg n (wasm/+ n 1))))
+         (txt1_slice (leaf_of_stg stg n (wasm/+ n 1)) s a)))
      ;; substring: JS clamp semantics (negative -> 0, > len -> len, a > b swaps).
      (wasm/defn- sub_clamped [s a b]
        (wasm/let [len 0 t 0]
@@ -9068,7 +9070,7 @@
          (wasm/set! stg (leaf_new (wasm/+ n m)))
          (wasm/set! w (put_str (wasm/+ stg 24) 0 sa n))
          (wasm/drop (put_str (wasm/+ stg 24) w sb m))
-         (leaf_seal stg)))
+         (leaf_seal (txt1_as stg (wasm/if n sa sb)))))   ;; B1 round 3: text when its lead piece is
      ;; __vs-substr — `(s,i) => s.slice(i)` (intern.vs): the h.c1 slice body
      ;; behind a receiver guard the name-keyed u.f2 dispatch does not carry.
      (wasm/defn subs [s i]
@@ -10009,6 +10011,9 @@
          (wasm/when (wasm/= tk 544366966) (wasm/return (var_key x)))   ;; a VAR (UP1 A5)
          (wasm/when (kernel/string_is_string x)
            (wasm/set! span (kernel/string_canonical_span x))
+           ;; B1 round 3: a TXT1 text keys apart from the symbol of its bytes ($txt1_key: [1][0x03][text])
+           (wasm/when (txt1p x)
+             (wasm/return (txt1_key x (wasm/i32-wrap-i64 (wasm/shr-u span 32)) (wasm/i32-wrap-i64 span))))
            ;; K6 (ExtCID v3 Phase B, B0's build): a long text keys CONTENT-addressed, as a collection does — the kernel's
            ;; `tkr` leaf [4][sha32], the SHA-256 of the string's canonical bytes read where they lie (eve.vs _slot_image
            ;; tier 3, _val_canon_sha: no copy, no buffer), the string interned under it ($k7_fromkey's kind-5 arm answers
@@ -10551,7 +10556,8 @@
                (wasm/return (var_of (wasm/+ p 1) (wasm/- n 1) 0)))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load8-u p) 7) (wasm/= n 5))   ;; an IDENTITY key's ($ident_key)
                (wasm/return (wasm/i32-load (wasm/+ p 1)))))
-           (wasm/return (leaf_of_buf p n)))
+           ;; B1 round 3: an unescaped 0x01-led key is a symbol's (a TXT1 text's is escaped, read back by the 0x03 arm)
+           (wasm/return (txt1_clear (leaf_of_buf p n))))
          (wasm/when (wasm/= kind 3)
            (wasm/return (box_bool (kernel/fkb k))))
          (wasm/when (wasm/= kind 4) (wasm/return 0))
@@ -14241,7 +14247,7 @@
          (wasm/i32-store8 (wasm/+ buf 2) 97)
          (wasm/memory-copy (wasm/+ buf 3) (kernel/string_bytes_off nm) nl)
          (write_dec (wasm/+ buf (wasm/+ 3 nl)) dl cnt)
-         (intern_leaf (leaf_of_stg buf (wasm/+ (wasm/+ 3 nl) dl) (wasm/+ (wasm/+ 3 nl) dl)))))
+         (intern_leaf (txt1_clear (leaf_of_stg buf (wasm/+ (wasm/+ 3 nl) dl) (wasm/+ (wasm/+ 3 nl) dl))))))
      ;; a WIDE fn def — `(defn f [p0 … p(n-1)] body)`, eight or more fixed params — is
      ;; re-framed as a rest-param def of six params and a rest r, its body `(let [p6 (nth r 0) … p(n-1) (nth r n-7)]
      ;; body)`: the closure-minting UNI frame takes seven params at most (runtime_abi.vs wuni-arity-typeidx) and THE
@@ -17093,7 +17099,7 @@
     (wasm/i64-store (wasm/+ stg 8) p1)
     (wasm/i64-store (wasm/+ stg 16) p2)
     (wasm/i64-store (wasm/+ stg 24) p3)
-    (wasm/set! r (leaf_of_buf stg n))
+    (wasm/set! r (txt1_clear (leaf_of_buf stg n)))   ;; B1 round 3: as $mklit
     (free_sized stg 33)
     r))
 ;; bw_name for names up to 32 bytes
@@ -20087,7 +20093,8 @@
          (wasm/when (wasm/= k 4)
            (wasm/when (wasm/> (kernel/string_length s) 0)
              (wasm/set! c (pg_string_byte_at s 0))
-             (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 2) (wasm/= c 3)) (wasm/= c 4))
+             ;; B1 round 3: and 0x01 — the text a symbol's bytes would otherwise be read as
+             (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= c 2) (wasm/= c 3)) (wasm/bit-or (wasm/= c 4) (wasm/= c 1)))
                (wasm/return (scat (mklit 3 0 1) s)))))
          s))
      ;; vs.jit-wasm/__vs-w-irget-field [node] -- the 'WBUF' field offset an __vs-irGet call
@@ -21339,7 +21346,7 @@
            (wasm/set! r (leaf_of_buf (wasm/+ la a) (wasm/- b a)))
            (pm_unpin g)
            (wasm/when (wasm/< r 0) (oom_str))
-           (wasm/return r))
+           (wasm/return (txt1_slice r s a)))   ;; B1 round 3
          (wasm/set! buf (alloc_sized (wasm/+ (wasm/- b a) 1)))
          (wasm/block d
            (wasm/loop l
@@ -21347,11 +21354,11 @@
              (wasm/i32-store8 (wasm/+ buf i) (pg_string_byte_at s (wasm/+ a i)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (leaf_of_stg buf (wasm/- b a) (wasm/+ (wasm/- b a) 1))))
+         (txt1_slice (leaf_of_stg buf (wasm/- b a) (wasm/+ (wasm/- b a) 1)) s a)))
      (wasm/defn- mksym2 [ns nm]
        (wasm/when (nilp ns)
-         (wasm/return (scat (mklit 1 0 1) nm)))
-       (scat (scat (mklit 1 0 1) ns) (scat (mklit 0 0 1) nm)))
+         (wasm/return (txt1_clear (scat (mklit 1 0 1) nm))))   ;; B1 round 3: a symbol, never TXT1
+       (txt1_clear (scat (scat (mklit 1 0 1) ns) (scat (mklit 0 0 1) nm))))
      ;; a 'rgxp' block?
      (wasm/defn- rgxp [x]
        (wasm/when (wasm/<=u x 65535) (wasm/return 0))
@@ -27063,11 +27070,12 @@
      ;; over reader.vs's 53 KB text trapped in program/cnt ($slice_str's leaf was the sentinel).
      (wasm/defn- leaf_of_buf [buf len]
        (wasm/let [r 0]
+         ;; B1 round 3: a 0x01-led result is text ($txt1_mark), marked before the seal (one word holds either)
          (wasm/when (wasm/<=u (wasm/+ len 24) 10240)
-           (wasm/return (kernel/string_create buf len)))
+           (wasm/return (txt1_mark (kernel/string_create buf len))))
          (wasm/set! r (leaf_big len))
          (wasm/memory-copy (wasm/+ r 24) buf len)
-         (leaf_seal r)))
+         (leaf_seal (txt1_mark r))))
      ;; a STRING_LEAF of `len` payload bytes past the largest bitmap class,
      ;; its header written in place — string.vs's layout: the 16-B STRING_LEAF CID (string.vs:31-32), the
      ;; length @+16, the pad @+20 (written: never zero on reuse) — the caller writes the bytes @+24. It replaces the empty
@@ -27123,12 +27131,13 @@
              (wasm/set! w (put_str stg w p (kernel/string_length p)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
+         ;; B1 round 3: text when its lead piece (the first non-empty one) is
          (wasm/when (wasm/zero? r)
            (wasm/set! r (kernel/string_create stg w))
            (wasm/when (wasm/< r 0) (oom_str))
            (free_sized stg (wasm/+ tot 1))
-           (wasm/return r))
-         (leaf_seal r)))
+           (wasm/return (txt1_as r (txt1_tab tab n))))
+         (leaf_seal (txt1_as r (txt1_tab tab n)))))
      ;; ── BYTES (vs/docs/abi.md, BINARY): a binary value is an ordinary string — byte-addressed, `count`
      ;; bytes long, no new leaf kind (a STRING_LEAF is length-prefixed raw bytes). core.vs `prog--byte--1` and
      ;; `prog--bytes--0..8` reach the two rows below, core.vs's `apply` the third; `spit` writes a string verbatim.
@@ -28260,7 +28269,13 @@
              (wasm/return (ch_intern (wasm/+ p 1) (wasm/- n 1))))
            (wasm/when (wasm/= (wasm/i32-load8-u p) 3)   ;; 0x03: a string literal, escaped
              (wasm/set! p (wasm/+ p 1))
-             (wasm/set! n (wasm/- n 1))))
+             (wasm/set! n (wasm/- n 1))
+             ;; B1 round 3: text led by 0x01 is a fresh TXT1 leaf ($leaf_of_buf marks it) — the intern table holds that
+             ;; text's symbol
+             (wasm/when (wasm/= (wasm/i32-load8-u p) 1)
+               (wasm/set! r (leaf_of_buf p n))
+               (wasm/when (wasm/<= r 0) (wasm/unreachable))
+               (wasm/return r))))
          (wasm/set! r (pg_string_intern p n))
          (wasm/when (wasm/<= r 0) (wasm/unreachable))
          r))
@@ -31464,7 +31479,9 @@
            (wasm/set! w (put_str (wasm/+ stg 24) w sf lf))
            (wasm/set! w (put_str (wasm/+ stg 24) w sg lg))
            (wasm/set! w (put_str (wasm/+ stg 24) w sh lh))
-           (leaf_seal stg)))
+           ;; B1 round 3: text when its lead piece (the first non-empty part) is
+           (leaf_seal (txt1_as stg (txt1_pick (txt1_pick (txt1_pick (txt1_pick (txt1_pick (txt1_pick (txt1_pick (txt1_pick 0
+                                     sa la) sb lb) sc lc) sd ld) se le) sf lf) sg lg) sh lh)))))
      ;; nil as the rows answer it: the 0 sentinel, `__vs-rt-nil` above (a `nil` literal in core.vs mints a
      ;; NIL block per evaluation)
      ;; a string's bytes: is byte i the byte c (a BOOL; one string_byte_at — family PRED's `__vs-rt-str-byte?`, the same
@@ -31526,7 +31543,12 @@
      (wasm/defn rt_strleaf {:export "prog:__vs-rt-strleaf"} [n] (leaf_big (uzp n)))
      (wasm/defn f1221 {:export "prog:vs.core/rt-strleaf"} [n] (rt_strleaf n))
      (wasm/defn rt_strput {:export "prog:__vs-rt-strput"} [r p c]
-       (cbox_i32 (put_str (wasm/+ r 24) (uzp p) c (kernel/string_length c))))
+       ;; B1 round 3: a piece put at byte 0 leads the leaf — THE LEAD RULE ($txt1_as; the byte joins that never call
+       ;; rt-strleaf-done, vs.toolchain.bytes/join-bytes among them)
+       (wasm/let [w 0]
+         (wasm/set! w (put_str (wasm/+ r 24) (uzp p) c (kernel/string_length c)))
+         (wasm/when (wasm/bit-and (wasm/zero? (uzp p)) (wasm/>u (kernel/string_length c) 0)) (wasm/drop (txt1_as r c)))
+         (cbox_i32 w)))
      (wasm/defn f1223 {:export "prog:vs.core/rt-strput"} [r p c] (rt_strput r p c))
      ;; REGEX and BIGINT: a 'rgxp' block? ($rgxp, kept) · a string's 'rgxp' block ($rgxl, kept: the reader's own) · a
      ;; decimal string's canonical 'bign' block ($bigl, kept; walls outside [+-]?[0-9]+) · a string's number as
@@ -89127,7 +89149,7 @@
          (wasm/when (wasm/zero? (meta_off r)) (wasm/return r))
          (wasm/when (wasm/= (root_meta r) m) (wasm/return r))
          (f1298 r m)))   ;; L08: a sorted root's comparator box (and a record's type mark) rides the carry — root_with_meta wrote m over it
-     (wasm/defn f1300 {:export "prog:vs.core/rt-sym-copy"} [x] (leaf_of_buf (str_flat x) (kernel/string_length x)))
+     (wasm/defn f1300 {:export "prog:vs.core/rt-sym-copy"} [x] (txt1_clear (leaf_of_buf (str_flat x) (kernel/string_length x))))
      (wasm/defn f1301 {:export "prog:vs.core/rt-fn-copy"} [f] (fn_copy f))
      ;; UP1 finish unit 5, THE TYPE MARK's rows ($rtypp): a copy of the map m marked kind k (1 a record, 2 a deftype
      ;; instance), its metadata kept · x's mark (0: none) · a copy of x without its mark, its metadata kept
@@ -90188,7 +90210,7 @@
          (wasm/drop (wasi_snapshot_preview1/fd_close fd))
          (wasm/when big
            (wasm/i32-store s got :offset 16)   ;; the leaf's length is what was read (a file shorter than its stat)
-           (wasm/return (leaf_seal s)))
+           (wasm/return (leaf_seal (txt1_mark s))))   ;; B1 round 3: a file's text, marked before the seal
          ;; the leaf through $leaf_of_buf (string_create has no class past 10,240 B). MEASURED: slurp
          ;; of the 71,553-B kernel skeleton (vs-to-wat-big.vs) hit the unreachable below.
          (wasm/set! s (leaf_of_buf buf got))
@@ -90403,7 +90425,7 @@
          s))
      ;; the corpus's builders: a leaf from rt-strleaf, every payload byte written (rt-strput), sealed before its builder
      ;; returns it
-     (wasm/defn f1301z_seal {:export "prog:vs.core/rt-strleaf-done"} [s] (leaf_seal s))
+     (wasm/defn f1301z_seal {:export "prog:vs.core/rt-strleaf-done"} [s] (leaf_seal (txt1_mark s)))   ;; B1 round 3
      ;; ── THE PACKED VAR ROUTE (model-migration D0-32) ── appended after every function the module had, so no function
      ;; index moves. boot.vs $lk_dredef's u.d4–u.d8 member applies a name's Var value to four to eight args the image's one
      ;; way for a 4-8-param fn ($calln): ONE 'pak ' block through apply-value-1 → clo-invoke1 → the row's invoke.d1 packed
@@ -92323,7 +92345,7 @@
                (wasm/set! q p))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l2)))
-         (leaf_of_stg stg w (wasm/+ tot 8))))
+         (txt1_as (leaf_of_stg stg w (wasm/+ tot 8)) (txt1_tab tab n))))   ;; B1 round 3: the lead rule
      ;; `(bytes a b)`'s join: $scat's copy without its surrogate join — bytes verbatim
      (wasm/defn- bcat [a b]
        (wasm/let [n 0 m 0 stg 0 w 0]
@@ -92332,7 +92354,7 @@
          (wasm/set! stg (leaf_new (wasm/+ n m)))
          (wasm/set! w (put_str (wasm/+ stg 24) 0 a n))
          (wasm/drop (put_str (wasm/+ stg 24) w b m))
-         (leaf_seal stg)))
+         (leaf_seal (txt1_mark stg))))   ;; B1 round 3: a byte join is text, never a symbol
      ;; ── THE BINARY VALUE (docs/binary-native.md §2 "Binary"; B0's verdict on spike/binary-native's D1): a flat run of
      ;; bytes, immutable, value-equal, never = text. STRING_LEAF's layout under its own type-CID — @0 the CID (LO
      ;; 0xC1C2C3C462797465, its low i32 the typekey 'byte' 0x62797465; HI 0xC8C8C8C8C8C8C8C8), @16 the byte count, @20 0,
@@ -92623,6 +92645,73 @@
          (wasm/when (wasm/not= (wasm/i32-load w :offset 24) v) (wasm/return v))   ;; the wrapper of THIS root only
          w))
      ;; ── THE SESSION'S RAW CALLERS OF A LINKED REST NAME ── end (the module's close follows)
+     ;; ── B1 ROUND 3: TXT1, THE MARK OF TEXT LED BY 0x01 (docs/binary-native.md §7 round 3) ── appended after every function
+     ;; the module had, so no function index moves. A symbol is a STRING_LEAF `\x01[ns\0]name` (vs/docs/abi.md §Bytes), so
+     ;; text whose first byte is 0x01 was the same bytes and read as one: `(str (char 1) "ab")` printed `ab`. Such text
+     ;; carries TXT1 (0x54585405 = 1415050245) in its index word @+20: = 1 mod 4 and > 1, a value none of THE INDEX WORD's
+     ;; states takes (the readers walk on it; retire.vs's rt_leaf_ix reads no table from it), outside every seal and CID,
+     ;; so content images are unchanged. Symbols stay exactly today's leaf. Who marks: $leaf_of_buf (every raw byte
+     ;; source: a char's text, a slurp, a binary's bytes, a decode), the byte joins ($bcat, rt-strleaf-done), the
+     ;; concatenations by THE LEAD RULE (text when the first non-empty piece is: $scat, $scatn, $pconcat_tab, $pconcat_txt,
+     ;; $st — program_runtime's own symbol builders concatenate an $mklit 0x01 lead with a name), and the slices by THE
+     ;; SLICE RULE (a slice from byte 0 is text when its source is; from a later byte, when it begins with 0x01). Who
+     ;; clears: the symbol builders ($sym2, $mksym2, rt-sym-copy, $wa_leaf, a symbol key read back) and the module's own
+     ;; literals ($mklit, $bw_lit4).
+     ;; is x a STRING_LEAF carrying TXT1
+     (wasm/defn- txt1p [x]
+       (wasm/when (wasm/<=u x 65535) (wasm/return 0))
+       (wasm/when (wasm/>=u x (wasm/- (wasm/shl (wasm/memory-size) 16) 25)) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/i64-load x) (wasm/i64-const "-7523094288207667918")) (wasm/return 0))   ;; STRING_LEAF_CID_LO
+       (wasm/= (wasm/i32-load x :offset 20) 1415050245))
+     ;; leaf s marked as text when its first byte is 0x01 and its word is free (0); answers s (a negative sentinel too)
+     (wasm/defn- txt1_mark [s]
+       (wasm/when (wasm/<=u s 65535) (wasm/return s))
+       (wasm/when (wasm/>=u s (wasm/- (wasm/shl (wasm/memory-size) 16) 25)) (wasm/return s))
+       (wasm/when (wasm/not= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918")) (wasm/return s))
+       (wasm/when (wasm/zero? (wasm/i32-load s :offset 16)) (wasm/return s))
+       (wasm/when (wasm/not= (wasm/i32-load8-u s :offset 24) 1) (wasm/return s))
+       (wasm/when (wasm/i32-load s :offset 20) (wasm/return s))
+       (wasm/i32-store s 1415050245 :offset 20)
+       s)
+     ;; leaf s without the mark (a symbol); answers s
+     (wasm/defn- txt1_clear [s]
+       (wasm/when (txt1p s) (wasm/i32-store s 0 :offset 20))
+       s)
+     ;; THE LEAD RULE: a fresh leaf s whose bytes begin with piece `lead`'s is text when lead is
+     (wasm/defn- txt1_as [s lead]
+       (wasm/if (txt1p lead) (txt1_mark s) (txt1_clear s)))
+     ;; the lead so far, else piece p when it has bytes (pl its length)
+     (wasm/defn- txt1_pick [lead p pl]
+       (wasm/when lead (wasm/return lead))
+       (wasm/if pl p 0))
+     ;; the first non-empty of table tab's n strings, 0 when none
+     (wasm/defn- txt1_tab [tab n]
+       (wasm/let [i 0 p 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! p (wasm/i32-load (wasm/+ tab (wasm/shl i 2))))
+             (wasm/when (kernel/string_length p) (wasm/return p))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         0))
+     ;; THE SLICE RULE: r, the bytes of src from byte a, as $leaf_of_buf left it (marked when 0x01-led) — a slice from byte 0
+     ;; is text only when src is (a symbol's own prefix stays a symbol)
+     (wasm/defn- txt1_slice [r src a]
+       (wasm/when a (wasm/return r))
+       (txt1_as r src))
+     ;; a TXT1 text's map key: [1][0x03][text] ($str_key's escape, which $k7_fromkey's 0x03 arm reads back as TXT1 text);
+     ;; at 1,950 bytes and past them, the content-addressed long key ($pg_tkr)
+     (wasm/defn- txt1_key [x p n]
+       (wasm/let [s 0 r 0]
+         (wasm/when (wasm/>=u n 1950) (wasm/return (pg_tkr x)))
+         (wasm/set! s (alloc_sized (wasm/+ n 1)))
+         (wasm/i32-store8 s 3)
+         (wasm/memory-copy (wasm/+ s 1) p n)
+         (wasm/set! r (kernel/tks s (wasm/+ n 1)))
+         (free_sized s (wasm/+ n 1))
+         r))
+     ;; ── B1 ROUND 3: TXT1 ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
