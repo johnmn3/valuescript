@@ -1,10 +1,88 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 3:58 AM ET (THE LIBRARY STREAM in vs.main, the section below); before it, 1:26 AM ET (group 5
+Last updated 2026-11-24, 4:30 AM ET (C4: THE SESSION on the native embedder, the section below); before it, 3:58 AM ET
+(THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## C4: THE SESSION over a `:redef` dev image on the native embedder — 40/40, the fast loop GREEN, THE MACRO ROUTE served (3:46–4:30 AM ET, 2026-11-24)
+
+Branch `native-c4` (spike `0e169e6928` + `claude/zealous-lamport-t99phl` rows 1–7, then `e2327a65b3` merged). This
+box: 4 cores shared with two other building agents (one-minute load 2.3–11.9 across the runs; each row gives its
+window). Private caches throughout (`VS_AOT_CACHE`, `XDG_CACHE_HOME` in the scratchpad); wasmtime 45.0.1 and
+`term/hosts/c/vs-embed` for the wasmtime side, `aot/out/vs-embed-native` (built by `aot/build`, 15.7 s) for the native.
+
+**The one dev image** (rule 22): `:redef` link of this tree's records (`VS_DECOMMISSIONED_FLOW=1
+BYFORM_LINK_POLICY=redef KERNEL_KEYSTREAM=1 toolchain/byform-link`, the kernel leg `/home/user/w/kleg/kernel.wasm`
+cc4bbbed80e69ea2 — K1, with `hm_cur_init` — swapped in for the link only: no kernel-leg source changed since it was built,
+re-derived by `git log` over `src/vs/kernel/wasm` and `src/vs/wasm`; the shipped `kernel.wasm` ad3b0e7f423d5238 and
+`runtime.wasm` cba89232d69736b6 restored, sha-checked): **526 s** (3:46:26–3:55:18 AM ET), `byform VALID: 18431480 B sha
+726e80500e27dbad`, unresolved callees CLEAN, arm check CLEAN — the same bytes as the row-7 green probe of `2302057827`,
+so the link is reproducible across worktrees. (The `e2327a65b3` merge, after the link, changes one program_runtime record
+— a binary's hash image, item 8 — so the image predates that record; nothing below reaches it.) Its native build (vs-aot,
+named, 3 jobs): **363 s**, 88 of 1,121 C files from the object cache warmed by probe3's image (567 s cold, 0 hits) — so
+the C2 object cache barely carries across two `:redef` images whose records differ in a few forms; the builder's native
+build 294 s (36 of 979 hits).
+
+**Step 1 — where native stood, measured.** No divergence and no refusal on any request. The one gap found in the
+embedder's interface: `--cwasm <file>` (vs-embed's precompiled image, passed by `scripts/vs-wasm-leg` compile_session and
+`toolchain/fast-loop`) was read as the image name; now read and unused, as `-W` already was (the native object is the
+image). The gaps found were in the callers, closed below: vs.main had no session compile (exit 69), session-start.vs and
+fast-loop could only spawn wasmtime's embedder.
+
+| measured (the same image, the same driver)                                               | wasmtime (vs-embed)                                     | native (vs-embed-native)                                                                       | when (ET)              |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------- |
+| `test-hosts/session/rest_flavor.vs` (5 scenarios, probe3's lib75 bundle for `installed`) | **40/40**, 132.7 s                                      | **40/40**, 18.7 s (records built); 10.9 s (records cached)                                     | 3:59–4:04 AM, load 6–8 |
+| `builder-ab --mode exec` over the dev image (`session exec lazy print`, 10 evals)        | 101 rows, 25.4 s (its image compiled in the run)        | 101 rows, 1.6 s — **ROWS MATCH**, 0 differ                                                     | 4:04 AM, load 6        |
+| `toolchain/fast-loop` (THE FAST LOOP's receipt, 30 edits over 13 cases)                  | **GREEN** 30/30, T-edit 140–753 ms (median 245), 38.3 s | **GREEN** 30/30, T-edit 103–628 ms (median 267), 22.8 s                                        | 4:05–4:06 AM, load 5–7 |
+| of which THE SESSION's compile (its D row), per edit                                     | 93–408 ms (median 152)                                  | 73–458 ms (median 139)                                                                         |                        |
+| of which the load (the Q row), per edit                                                  | 2–14 ms (median 6)                                      | 0–221 ms (median 57)                                                                           |                        |
+| a record's compile (L rows, 242 loads)                                                   | Cranelift 0.84–7.3 ms (median 1.58)                     | 104 built: emit 0.8–178 ms (median 3.0) + cc 44–205 ms (median 101); 138 cached: dlopen 2–3 µs |                        |
+| a record's instantiate (L rows, 242)                                                     | 23–415 µs (median 151)                                  | 1–218 µs (median 82)                                                                           |                        |
+| the kernel-file edit (`kecall`, D row: eval · load · call µs)                            | 93,836 · 1,828 · 8                                      | 162,474 · 92,748 · 319                                                                         |                        |
+| harvest of one core.vs edit (`session-start.wasm … harvest`, THE SESSION's builder)      | 151.9 s, records written                                | 149.5 s (`--aot`), records **byte-identical** (`diff -r`: none)                                | 4:13–4:18 AM, load 4–7 |
+
+The fast loop's PENDING set is the same on both (the one red, `var-apply`, Lane C's (i) on both; every other pending
+case now green on both). **T-edit is within its 1 s bar natively** (max 628 ms over 30 edits; the §8-shaped case, five
+edits of `vs-prim-size`: 164–267 ms native, 140–175 ms wasmtime — §8's 121–175 ms on an idle box). **ABI §8's per-record
+figures, natively:** instantiate reproduced and better (median 82 µs against §8's 59–139); **the compile is not** — a new
+record costs a C compile, 44–205 ms under this load (37–58 ms idle, STATUS "M3"), against Cranelift's 1.0–1.6 ms (§8) /
+1.58 ms median here; a record whose bytes were built before loads in microseconds. MEASURED where the cc time goes
+(4:07 AM ET, load 4–6, one 600 B record's C): `-O2` 153–178 ms, `-O1` 147–165, `-O0` 176–185 — the optimization level
+does not matter; an empty shared object costs 24–25 ms. The floor is the C toolchain's process start, not the code, so
+closing it is an in-process compiler — C8's interpreter tier (an edited record runs at once interpreted) — not a flag.
+
+**Step 2 — closed at the producer:**
+
+- `vs.main.build` (`src/vs/main/build.vs`): THE MACRO ROUTE ported — the bash's `compile_session`, `macro_image`,
+  `session_route` and `scripts/vs-session-renumber` (Python, 72 lines) as `compile-session`, `session-image`,
+  `session-route?`, `session-moves` / `session-renumber`. A source that defines a macro compiles in THE SESSION
+  (`<embedder> --exec-load abi --dir <lk>/r0::/ <image> session lazy macros <stem>.vs`, the embedder `VS_EMBED` else
+  `vs-embed-native` beside vs-aot); the first E row ends the session (proc-open, the bash's watch); the dump is
+  renumbered, linked over the core and mapped as the windowed compile's. compile-windowed takes the route first, as the
+  bash's does; the compile cache key names the session image. An absent image is named (exit 3), never linked: the bash
+  links one with records.py and byform-link (Python and bash). `vs.main/env-names` gains the eight variables the route
+  reads — MEASURED before: the first run's front saw no `VS_CLI_SESSION_IMAGE` and answered exit 3 (4:16 AM ET).
+  `test/vs/main_test.vs` pins `session-moves`.
+- `toolchain/session-start.vs`: `--aot <vs-aot>` runs THE SESSION (harvest, exec, serve) on the native launcher.
+- `toolchain/fast-loop`: `VS_EMBED` names the embedder.
+
+**Step 3 — THE MACRO ROUTE through the command a user types.** A program defining two macros (`twice`, `sq`) used in a
+defn and at top level, `aot/out/vs run mp.vs` with `VS_CLI_SESSION_IMAGE` the dev image: `hi 7`, `hi 7`, `sq 49`,
+**exit 0** (4:16:55–4:21:43 AM ET, 287.8 s, the front's own rebuild after the env-names edit inside it); again with the
+front current, 3.5 s and 3.2 s (4:24:04–4:24:11 AM ET; the bash's `vs run` 124 s cold in a fresh cache — its tools
+compiled and the image's .cwasm made — then 71 ms from bin/vs's mesh run cache, which no compile-cache switch reaches).
+Against the bash, `vs compile mp.vs -o …` with `VS_COMPILE_CACHE=0` (4:24:40–4:24:57 AM ET, load 8.0–8.4): bash 5.4 s
+and 5.6 s, native front **3.3 s and 3.4 s**; the two modules **byte-identical** (1,551,114 B), stdout + stderr equal
+(the `vs-session-renumber: 15 records renumbered (base 0)` line and the I/B/L rows included), both run `hi 7 · hi 7 ·
+sq 49`, exit 0; the native session's kept scratch (`VS_SESSION_KEEP=1`) names vs-embed-native (image ready: dlopen
+1.2 ms, instantiate 0.28 ms, 22,655 functions). **vs.main's macro route no longer exits 69.**
+
+**Not done, named:** the native per-record compile (above: C8's); the box's dev image is found, not made, by the native
+front; the session image of a landed pair (`valuescript-dev.wasm`) does not exist yet, so a user names one
+(`VS_CLI_SESSION_IMAGE`) or the bash links one into the box cache the native front then finds.
 
 ## THE LIBRARY STREAM in vs.main — served and minted natively, byte-equal to the bash (2:48–3:58 AM ET, 2026-11-24)
 
