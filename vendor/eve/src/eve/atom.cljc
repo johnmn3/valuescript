@@ -17,7 +17,7 @@
    hold around each swap (ROOT_HOLD/ROOT_INFLIGHT, eve.deftype-proto.data)."
   (:refer-clojure :exclude [atom
                             aget alength long class
-                            volatile! vswap! locking transient persistent! conj! bytes get-validator])
+                            volatile! vswap! locking transient persistent! conj! bytes])
   (:require
    ;; jank's clojure.core has none of these. eve.host-completion interns
    ;; them, but this namespace is created (refer-clojure) before that
@@ -50,7 +50,6 @@
    [eve.process-slab]
    [eve.deftype-proto.serialize :as ser]
    [eve.region :as region]
-   #?(:jolt [jolt.scheme :as scheme])
    [eve.mem :as mem]
    [eve.hamt-util :as hu]
    [eve.map :as eve-map]
@@ -78,11 +77,6 @@
 ;; was recent and the queue is small. Only ever delays a free.
 (def ^:const FLUSH_INTERVAL_MS 50)
 (def ^:const FLUSH_QUEUE_THRESHOLD 64)
-;; ... counted in commits too: the queue passes FLUSH_QUEUE_THRESHOLD on nearly every commit (a swap retires a
-;; path's nodes), so the node count alone never held the scan back (REPORT.md 3.6 #1). The scan runs when the last
-;; is FLUSH_INTERVAL_MS old, FLUSH_COMMIT_THRESHOLD commits ago, or the queue is past FLUSH_QUEUE_CAP nodes.
-(def ^:const FLUSH_COMMIT_THRESHOLD 16)
-(def ^:const FLUSH_QUEUE_CAP 1024)
 
 ;; CAS retry backoff — jittered exponential backoff after the third failure.
 (def ^:const BACKOFF_CAP_MS 8)
@@ -184,8 +178,9 @@
   [root-r slot-idx]
   (mem/-store-i32! root-r (worker-slot-offset slot-idx d/OFFSET_WS_CURRENT_EPOCH) 0))
 
-(defn- mmap-min-safe-epoch-loop
-  "mmap-min-safe-epoch's loop: two -load-i32 per slot."
+(defn- mmap-min-safe-epoch
+  "The minimum CURRENT_EPOCH among live, pinned slots; nil when none is
+   pinned (every retired entry is reclaimable)."
   [root-r]
   (loop [i 0 result nil]
     (if (>= i d/MAX_WORKERS)
@@ -197,26 +192,6 @@
                  (not (heartbeat-stale? root-r i)))
           (recur (inc i) (if (nil? result) epoch (min result epoch)))
           (recur (inc i) result))))))
-
-(defn- mmap-min-safe-epoch
-  "The minimum CURRENT_EPOCH among live, pinned slots; nil when none is
-   pinned (every retired entry is reclaimable)."
-  [root-r]
-  #?(:jolt
-     ;; jolt: the scan is eve.region's fused loop (one Scheme procedure: the same loads in the same order); each slot
-     ;; it stops at takes the heartbeat check as the loop does. nil (no fused scan for this region): the loop.
-     (let [scan (fn [i] (region/scan-pinned-slot root-r d/ROOT_WORKER_REGISTRY_START i d/MAX_WORKERS d/WORKER_SLOT_SIZE
-                                                 d/OFFSET_WS_STATUS d/OFFSET_WS_CURRENT_EPOCH d/WORKER_STATUS_ACTIVE))
-           hit0 (scan 0)]
-       (if (nil? hit0)
-         (mmap-min-safe-epoch-loop root-r)
-         (loop [hit hit0 result nil]
-           (if (= :none hit)
-             result
-             (let [[j epoch] hit
-                   result (if (heartbeat-stale? root-r j) result (if (nil? result) epoch (min result epoch)))]
-               (recur (scan (inc j)) result))))))
-     :default (mmap-min-safe-epoch-loop root-r)))
 
 ;; ---------------------------------------------------------------------------
 ;; The exclusive hold — how a host without atomic RMW takes part
@@ -384,200 +359,6 @@
 
 (declare park-fn)
 
-#?(:jolt
-   (do
-     ;; jolt: a mutable pin table (threads + views) and one publish of the worker-slot
-     ;; CURRENT_EPOCH word. Same min-epoch, nesting, and view-count rules as the portable
-     ;; PersistentMap / sorted-map path, without a new map or [epoch depth] vector on
-     ;; every pin or unpin. The store is mmap-pin-epoch! (IMemRegion/-store-i32!, the
-     ;; seq-cst libatomic store): the pin is visible before pin-epoch! / view-pin! returns
-     ;; and the reader loads the root, and the unpin store happens in the caller's finally.
-     (scheme/eval-string
-      "(begin
-         ;; slots 4 and 5: a binary min-heap of view epochs (vector, size), so the least view epoch after the
-         ;; least one's last view goes is the heap's top once the gone epochs above it are popped, not a scan of
-         ;; every live epoch (the sorted map's first key on the portable path). An epoch whose views all went
-         ;; stays in the heap until it reaches the top; the heap is rebuilt from the table when those outnumber it.
-         ;; slots 6-8: the table's mutex, the address of this participant's worker-slot CURRENT_EPOCH word (#f where
-         ;; the region has none to store to here) and the root region that address lies in, kept live by the table.
-         (define eve-pt-store4
-           (and eve-region-libatomic (foreign-procedure \"__atomic_store_4\" (uptr integer-32 int) void)))
-         (define (eve-pt-new addr keep)
-           (vector (make-eq-hashtable) (make-eq-hashtable) #f #f (make-vector 16 0) 0
-                   (make-mutex) (and eve-pt-store4 (fixnum? addr) addr) keep))
-         (define (eve-pt-threads pt) (vector-ref pt 0))
-         (define (eve-pt-views pt) (vector-ref pt 1))
-         (define (eve-pt-tmin pt) (vector-ref pt 2))
-         (define (eve-pt-vmin pt) (vector-ref pt 3))
-         (define (eve-pt-tmin-set! pt v) (vector-set! pt 2 v))
-         (define (eve-pt-vmin-set! pt v) (vector-set! pt 3 v))
-         ;; an empty table (the last reader's unpin) answers #f without collecting the entries
-         (define (eve-pt-recompute-tmin! pt)
-           (if (fx= (hashtable-size (eve-pt-threads pt)) 0)
-             (begin (eve-pt-tmin-set! pt #f) #f)
-           (let-values (((_ vs) (hashtable-entries (eve-pt-threads pt))))
-             (let loop ((i 0) (m #f))
-               (if (fx>= i (vector-length vs))
-                   (begin (eve-pt-tmin-set! pt m) m)
-                   (let ((e (car (vector-ref vs i))))
-                     (loop (fx+ i 1) (if (or (not m) (< e m)) e m))))))))
-         (define (eve-pt-heap-push! pt e)
-           (let* ((n (vector-ref pt 5))
-                  (h (let ((h0 (vector-ref pt 4)))
-                       (if (fx< n (vector-length h0))
-                           h0
-                           (let ((g (make-vector (fx* 2 (vector-length h0)) 0)))
-                             (do ((i 0 (fx+ i 1))) ((fx= i n)) (vector-set! g i (vector-ref h0 i)))
-                             (vector-set! pt 4 g)
-                             g)))))
-             (let up ((i n))
-               (if (fx= i 0)
-                   (vector-set! h 0 e)
-                   (let* ((p (fxsrl (fx- i 1) 1)) (pv (vector-ref h p)))
-                     (if (< e pv)
-                         (begin (vector-set! h i pv) (up p))
-                         (vector-set! h i e)))))
-             (vector-set! pt 5 (fx+ n 1))))
-         (define (eve-pt-heap-pop! pt)
-           (let* ((h (vector-ref pt 4)) (n (fx- (vector-ref pt 5) 1)) (e (vector-ref h n)))
-             (vector-set! pt 5 n)
-             (when (fx> n 0)
-               (let down ((i 0))
-                 (let* ((l (fx+ (fx* 2 i) 1)) (r (fx+ l 1)))
-                   (if (fx>= l n)
-                       (vector-set! h i e)
-                       (let* ((c (if (and (fx< r n) (< (vector-ref h r) (vector-ref h l))) r l))
-                              (cv (vector-ref h c)))
-                         (if (< cv e)
-                             (begin (vector-set! h i cv) (down c))
-                             (vector-set! h i e)))))))))
-         (define (eve-pt-heap-add! pt e)
-           (let ((ht (eve-pt-views pt)))
-             (if (fx> (vector-ref pt 5) (fx+ 64 (fx* 2 (hashtable-size ht))))
-                 (let ((ks (hashtable-keys ht)))
-                   (vector-set! pt 5 0)
-                   (do ((i 0 (fx+ i 1))) ((fx= i (vector-length ks))) (eve-pt-heap-push! pt (vector-ref ks i))))
-                 (eve-pt-heap-push! pt e))))
-         (define (eve-pt-recompute-vmin! pt)
-           (let ((ht (eve-pt-views pt)))
-             (let loop ()
-               (if (fx= (vector-ref pt 5) 0)
-                   (begin (eve-pt-vmin-set! pt #f) #f)
-                   (let ((m (vector-ref (vector-ref pt 4) 0)))
-                     (if (hashtable-contains? ht m)
-                         (begin (eve-pt-vmin-set! pt m) m)
-                         (begin (eve-pt-heap-pop! pt) (loop))))))))
-         (define (eve-pt-publish-val pt)
-           (let ((tm (eve-pt-tmin pt)) (vm (eve-pt-vmin pt)))
-             (cond ((and tm vm) (min tm vm))
-                   (tm tm)
-                   (vm vm)
-                   (else 0))))
-         (define (eve-pt-pin! pt tid epoch)
-           (let* ((ht (eve-pt-threads pt))
-                  (cur (hashtable-ref ht tid #f)))
-             (if cur
-                 (let ((e (min (car cur) epoch)) (d (fx+ (cdr cur) 1)))
-                   (hashtable-set! ht tid (cons e d))
-                   (let ((tm (eve-pt-tmin pt)))
-                     (when (or (not tm) (< e tm)) (eve-pt-tmin-set! pt e))))
-                 (begin
-                   (hashtable-set! ht tid (cons epoch 1))
-                   (let ((tm (eve-pt-tmin pt)))
-                     (when (or (not tm) (< epoch tm)) (eve-pt-tmin-set! pt epoch)))))
-             (eve-pt-publish-val pt)))
-         (define (eve-pt-unpin! pt tid)
-           (let* ((ht (eve-pt-threads pt))
-                  (cur (hashtable-ref ht tid #f)))
-             (when cur
-               (let ((e (car cur)) (d (cdr cur)))
-                 (if (fx> d 1)
-                     (hashtable-set! ht tid (cons e (fx- d 1)))
-                     (begin
-                       (hashtable-delete! ht tid)
-                       (let ((tm (eve-pt-tmin pt)))
-                         (when (and tm (= e tm)) (eve-pt-recompute-tmin! pt)))))))
-             (eve-pt-publish-val pt)))
-         (define (eve-pt-view-pin! pt epoch)
-           (let* ((ht (eve-pt-views pt))
-                  (n (hashtable-ref ht epoch 0)))
-             (hashtable-set! ht epoch (fx+ n 1))
-             (when (fx= n 0)
-               (eve-pt-heap-add! pt epoch)
-               (let ((vm (eve-pt-vmin pt)))
-                 (when (or (not vm) (< epoch vm)) (eve-pt-vmin-set! pt epoch))))
-             (eve-pt-publish-val pt)))
-         (define (eve-pt-view-unpin! pt epoch)
-           (let* ((ht (eve-pt-views pt))
-                  (n (hashtable-ref ht epoch 0)))
-             (cond
-               ((fx<= n 1)
-                (when (fx= n 1)
-                  (hashtable-delete! ht epoch)
-                  (let ((vm (eve-pt-vmin pt)))
-                    (when (and vm (= epoch vm)) (eve-pt-recompute-vmin! pt)))))
-               (else (hashtable-set! ht epoch (fx- n 1))))
-             (eve-pt-publish-val pt)))
-         ;; a pin or unpin and the publish of its least epoch (the seq-cst libatomic store -store-i32! makes, at the
-         ;; slot word's address) under the table's mutex, as eve.atom's locking + mmap-pin-epoch! did: #t, or #f with
-         ;; nothing done where the table has no address (the caller takes that path)
-         (define-syntax eve-pt-locked-pub
-           (syntax-rules ()
-             ((_ pt e)
-              (let ((a (vector-ref pt 7)))
-                (if a
-                    (let ((m (vector-ref pt 6)))
-                      (mutex-acquire m)
-                      (let ((v e)) (eve-pt-store4 a v 5) (keep-live (vector-ref pt 8)) (mutex-release m) #t))
-                    #f)))))
-         (define (eve-pt-pin-pub! pt epoch) (eve-pt-locked-pub pt (eve-pt-pin! pt (get-thread-id) epoch)))
-         (define (eve-pt-unpin-pub! pt) (eve-pt-locked-pub pt (eve-pt-unpin! pt (get-thread-id))))
-         (define (eve-pt-view-pin-pub! pt epoch) (eve-pt-locked-pub pt (eve-pt-view-pin! pt epoch)))
-         (define (eve-pt-view-unpin-pub! pt epoch) (eve-pt-locked-pub pt (eve-pt-view-unpin! pt epoch)))
-         (define (eve-pt-snapshot pt assoc-fn empty-map views-key sm-empty vec-fn)
-           (let-values (((tks tvs) (hashtable-entries (eve-pt-threads pt))))
-             (let loop ((i 0) (m empty-map))
-               (if (fx>= i (vector-length tks))
-                   (if (fx> (hashtable-size (eve-pt-views pt)) 0)
-                       (let-values (((vks vvs) (hashtable-entries (eve-pt-views pt))))
-                         (let vloop ((j 0) (sm sm-empty))
-                           (if (fx>= j (vector-length vks))
-                               (assoc-fn m views-key sm)
-                               (vloop (fx+ j 1)
-                                      (assoc-fn sm (vector-ref vks j) (vector-ref vvs j))))))
-                       m)
-                   (let ((p (vector-ref tvs i)))
-                     (loop (fx+ i 1)
-                           (assoc-fn m (vector-ref tks i)
-                                     (vec-fn (car p) (cdr p)))))))))
-         #t)")
-     (def ^:private pt-new* (scheme/proc "eve-pt-new"))
-     (def ^:private pt-pin!* (scheme/proc "eve-pt-pin!"))
-     (def ^:private pt-unpin!* (scheme/proc "eve-pt-unpin!"))
-     (def ^:private pt-view-pin!* (scheme/proc "eve-pt-view-pin!"))
-     (def ^:private pt-view-unpin!* (scheme/proc "eve-pt-view-unpin!"))
-     (def ^:private pt-pin-pub!* (scheme/proc "eve-pt-pin-pub!"))
-     (def ^:private pt-unpin-pub!* (scheme/proc "eve-pt-unpin-pub!"))
-     (def ^:private pt-view-pin-pub!* (scheme/proc "eve-pt-view-pin-pub!"))
-     (def ^:private pt-view-unpin-pub!* (scheme/proc "eve-pt-view-unpin-pub!"))
-     (def ^:private pt-snapshot* (scheme/proc "eve-pt-snapshot"))
-     (defn- pt-snapshot [pt]
-       (pt-snapshot* pt assoc {} ::views (sorted-map) vector))
-     (deftype JoltPins [pt]
-       clojure.lang.IDeref
-       (deref [_] (pt-snapshot pt)))
-     (defn- jolt-pins
-       "The domain's pin table. Where root-r is a region whose worker-slot word can be stored to from Chez (a
-        JoltRegion on Linux x86-64: eve.region/word-address), the table's own mutex and that store publish each pin;
-        else (no address) pin-epoch! and the rest take the pin lock and mmap-pin-epoch!, as before."
-       [root-r slot-idx]
-       (JoltPins. (pt-new* (or (when (some? slot-idx)
-                                 (region/word-address root-r (worker-slot-offset slot-idx d/OFFSET_WS_CURRENT_EPOCH)))
-                               false)
-                           root-r)))
-     (defn- pt-of [pins]
-       (.-pt ^JoltPins pins))))
-
 (defn- make-domain-state
   [root-r rmap-r sio base-path slot-idx heartbeat]
   (let [ds {:root-r root-r :rmap-r rmap-r :sio sio :base-path base-path
@@ -589,8 +370,7 @@
             ;; yet, {class one-offset-of-it}: the next commit's force sweeps them with its own (take-unforced!)
             :unforced (clojure.core/atom {})
             :flush-ts (clojure.core/atom 0)
-            :flush-n (volatile! 0)
-            :pins #?(:jolt (jolt-pins root-r slot-idx) :default (clojure.core/atom {}))
+            :pins (clojure.core/atom {})
             :pin-lock (token)
             :holder (clojure.core/atom nil)
             :closed? (clojure.core/atom false)
@@ -652,37 +432,18 @@
   FLUSH_QUEUE_THRESHOLD — so a force here was a second whole-class
   force per commit, ~3.9 ms of an add-5 commit's 17.9 on the bench
   box.)"
-  [ds]
-  (let [{:keys [root-r sio retire-q journal durable-commits? base-path unforced]} ds
-        note? (and durable-commits? base-path unforced)]
-    ;; jolt: this process's own published pin already bounds the safe epoch from above (the safe epoch is the least
-    ;; live slot's, this slot among them, and the floor only lowers it): when this slot is live and pinned at or
-    ;; below the queue's head epoch, tally/flush! answers 0 at its head test with no other effect, so the 256-slot
-    ;; scan is skipped. A queue past FLUSH_QUEUE_CAP runs the flush on every commit while a view pins an old epoch
-    ;; (views go when jolt's collector finds them, thousands of commits apart). Not on a noting (durable) domain.
-    (when-not #?(:jolt (and (not note?)
-                            (some? (:slot-idx ds))
-                            (let [slot-idx (:slot-idx ds)
-                                  head (first @retire-q)
-                                  e (when head
-                                      (mem/-load-i32 root-r (worker-slot-offset slot-idx d/OFFSET_WS_CURRENT_EPOCH)))]
-                              (and head
-                                   (not (zero? e))
-                                   (>= (:epoch head) e)
-                                   (== (mem/-load-i32 root-r (worker-slot-offset slot-idx d/OFFSET_WS_STATUS))
-                                       d/WORKER_STATUS_ACTIVE)
-                                   (not (heartbeat-stale? root-r slot-idx)))))
-                 :default false)
-      (let [queued (when note? (mapv :off @retire-q))]
-        (tally/flush! sio retire-q
-                      (fn [] (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET))
-                      (fn [] (let [readers (mmap-min-safe-epoch root-r)
-                                   floor   (some-> journal :floor deref)]
-                               (cond (and readers floor) (min readers floor)
-                                     floor   floor
-                                     :else   readers))))
-        (when note?
-          (swap! unforced into (map (fn [o] [(alloc/decode-class-idx o) o])) queued))))))
+  [{:keys [root-r sio retire-q journal durable-commits? base-path unforced]}]
+  (let [note? (and durable-commits? base-path unforced)
+        queued (when note? (mapv :off @retire-q))]
+    (tally/flush! sio retire-q
+                  (fn [] (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET))
+                  (fn [] (let [readers (mmap-min-safe-epoch root-r)
+                               floor   (some-> journal :floor deref)]
+                           (cond (and readers floor) (min readers floor)
+                                 floor   floor
+                                 :else   readers))))
+    (when note?
+      (swap! unforced into (map (fn [o] [(alloc/decode-class-idx o) o])) queued))))
 
 (defn- claim-slot-as-participant!
   "Claim a worker slot as a write to the root: a lock-only host holds the
@@ -1004,135 +765,30 @@
 ;; their pinned epochs. A thread's pins nest (a deref inside a swap keeps the
 ;; swap's older epoch): depth counts them, the first wins.
 
-(defn- slot-pin!
-  "Publish this process's pin: the least epoch any reader holds — the
-   threads' pins (one entry per pinning thread) and the views' (::views, a
-   sorted map epoch -> count, so its least is its first key however many
-   views are alive)."
-  [root-r slot-idx pins]
-  ;; one pass over the entries (no dissoc, no lazy seqs: on jolt they and the sorted map's seqs were a fifth of a
-  ;; small deref), and the views' first key read only where there are views
-  (let [views (get pins ::views)
-        tmin (reduce-kv (fn [m k v] (if (= k ::views) m (let [e (first v)] (if (or (nil? m) (< e m)) e m))))
-                        nil pins)
-        vmin (when (pos? (count views)) (key (first views)))]
-    (if (and (nil? tmin) (nil? vmin))
-      (mmap-unpin-epoch! root-r slot-idx)
-      (mmap-pin-epoch! root-r slot-idx (min (or tmin vmin) (or vmin tmin))))))
+(defn- slot-pin! [root-r slot-idx pins]
+  (if (empty? pins)
+    (mmap-unpin-epoch! root-r slot-idx)
+    (mmap-pin-epoch! root-r slot-idx (reduce min (map first (vals pins))))))
 
-(defn- pin-epoch! [ds epoch]
-  ;; jolt: the table's own mutex and publish (one Chez call, no domain-state lookups) where it has the slot word's
-  ;; address; else the pin lock, as on every host
-  (when-not #?(:jolt (pt-pin-pub!* (pt-of (:pins ds)) epoch) :default false)
-    (let [{:keys [root-r slot-idx pins pin-lock]} ds]
-      (locking pin-lock
-        #?(:jolt (mmap-pin-epoch! root-r slot-idx (pt-pin!* (pt-of pins) (proc/thread-id) epoch))
-           :default
-           (let [tid (proc/thread-id)
-                 p   (swap! pins (fn [m]
-                                   (if-let [[e depth] (get m tid)]
-                                     (assoc m tid [(min e epoch) (inc depth)])
-                                     (assoc m tid [epoch 1]))))]
-             (slot-pin! root-r slot-idx p)))))))
+(defn- pin-epoch! [{:keys [root-r slot-idx pins pin-lock]} epoch]
+  (locking pin-lock
+    (let [tid (proc/thread-id)
+          p   (swap! pins (fn [m]
+                            (if-let [[e depth] (get m tid)]
+                              (assoc m tid [(min e epoch) (inc depth)])
+                              (assoc m tid [epoch 1]))))]
+      (slot-pin! root-r slot-idx p))))
 
-(defn- unpin-epoch! [ds]
-  (when-not #?(:jolt (pt-unpin-pub!* (pt-of (:pins ds))) :default false)
-    (let [{:keys [root-r slot-idx pins pin-lock]} ds]
-      (locking pin-lock
-        #?(:jolt (mmap-pin-epoch! root-r slot-idx (pt-unpin!* (pt-of pins) (proc/thread-id)))
-           :default
-           (let [tid (proc/thread-id)
-                 p   (swap! pins (fn [m]
-                                   (if-let [[e depth] (get m tid)]
-                                     (if (> depth 1)
-                                       (assoc m tid [e (dec depth)])
-                                       (dissoc m tid))
-                                     m)))]
-             (slot-pin! root-r slot-idx p)))))))
-
-(defn- view-pin!
-  "A view's pin: counted under its epoch in ::views, not under a thread, so
-   any thread (the GC's, when it collects the read's last view) releases it."
-  [ds epoch]
-  (when-not #?(:jolt (pt-view-pin-pub!* (pt-of (:pins ds)) epoch) :default false)
-    (let [{:keys [root-r slot-idx pins pin-lock]} ds]
-      (locking pin-lock
-        #?(:jolt (mmap-pin-epoch! root-r slot-idx (pt-view-pin!* (pt-of pins) epoch))
-           :default
-           ;; (update m ::views (fnil update (sorted-map)) epoch (fnil inc 0)), spelled out: no fnil closures, no
-           ;; update's apply (a count is never nil)
-           (slot-pin! root-r slot-idx
-                      (swap! pins (fn [m]
-                                    (let [vs (or (get m ::views) (sorted-map))]
-                                      (assoc m ::views (assoc vs epoch (inc (get vs epoch 0)))))))))))))
-
-(defn- view-unpin! [ds epoch]
-  (when-not #?(:jolt (pt-view-unpin-pub!* (pt-of (:pins ds)) epoch) :default false)
-    (let [{:keys [root-r slot-idx pins pin-lock]} ds]
-      (locking pin-lock
-        #?(:jolt (mmap-pin-epoch! root-r slot-idx (pt-view-unpin!* (pt-of pins) epoch))
-           :default
-           (slot-pin! root-r slot-idx
-                      (swap! pins (fn [m]
-                                    (let [vs (get m ::views)
-                                          n (dec (get vs epoch 0))
-                                          vs (if (pos? n) (assoc vs epoch n) (dissoc vs epoch))]
-                                      (if (pos? (count vs)) (assoc m ::views vs) (dissoc m ::views)))))))))))
-
-(defonce ^:private view-read-hook
-  ;; eve.view's registration (it requires this namespace): (fn [raw ctx]
-  ;; -> the read's answer), loaded on first need (view-read-fn); ::none where
-  ;; no view layer loads (basilisp), whose reads outside `$` deliver flat.
-  (clojure.core/atom nil))
-
-(defn register-view-read!
-  "eve.view's registration of the view a read outside `$` answers."
-  [f]
-  (reset! view-read-hook f))
-
-(declare deliver-value deref-deliver)
-
-(defn- view-read-fn
-  "The registered view read, loading eve.view (which registers it) the first
-   time a read needs it — a program that reads an atom need not have required
-   eve.view (or eve.alpha) first. ::none caches its absence (a host with no
-   flat layer yet: basilisp)."
-  []
-  (let [h @view-read-hook]
-    (cond
-      (fn? h) h
-      (= ::none h) nil
-      :else #?(:cljs nil
-               :clje nil
-               :lpy (do (reset! view-read-hook ::none) nil)
-               :default (do (try (requiring-resolve 'eve.view/wrap)
-                                 (catch #?(:cljd dynamic :cljr Exception :glj go/any :jank jank.runtime.object_ref :default Throwable) _ nil))
-                            (let [h @view-read-hook]
-                              (if (fn? h) h (do (reset! view-read-hook ::none) nil))))))))
-
-(defn- read-answer
-  "The answer a read gives for raw, read now under the caller's pin: a view
-   holding a pin of its own (from the current epoch) when views are built
-   here, else raw delivered flat."
-  [{:keys [root-r] :as ds} atom-slot-idx raw]
-  (if-let [h (view-read-fn)]
-    (let [epoch (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET)]
-      ;; the read api eve.view chooses from: a pin of the read's own (:hold,
-      ;; answering its release), or per-access pins (:enter / :exit) checked
-      ;; against the epoch the read was taken at
-      (h raw {:epoch epoch
-              :hold (fn [] (view-pin! ds epoch) (fn [] (view-unpin! ds epoch)))
-              :enter (fn [] (let [e (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET)]
-                              (pin-epoch! ds e)
-                              e))
-              :exit (fn [] (unpin-epoch! ds))}))
-    ;; no views here: the new value delivered flat; on a host with no flat
-    ;; layer yet (basilisp), the value as before — eve->clj would refuse
-    ;; an eve array on every swap!
-    (if-let [deliver (deref-deliver)]
-      (deliver raw)
-      raw)))
-
+(defn- unpin-epoch! [{:keys [root-r slot-idx pins pin-lock]}]
+  (locking pin-lock
+    (let [tid (proc/thread-id)
+          p   (swap! pins (fn [m]
+                            (if-let [[e depth] (get m tid)]
+                              (if (> depth 1)
+                                (assoc m tid [e (dec depth)])
+                                (dissoc m tid))
+                              m)))]
+      (slot-pin! root-r slot-idx p))))
 
 (defn- refresh-slabs! [{:keys [base-path sio]}]
   (when base-path (alloc/refresh! sio)))
@@ -1277,18 +933,13 @@
 ;; every block a value owns.
 
 (defn- try-flush-retires!
-  "The zero queue's flush, throttled: the 256-slot pin scan runs when the last one is FLUSH_INTERVAL_MS old, or
-   FLUSH_COMMIT_THRESHOLD commits ago with the queue past FLUSH_QUEUE_THRESHOLD, or the queue is past
-   FLUSH_QUEUE_CAP. Only ever delays a free."
-  [{:keys [retire-q flush-ts flush-n] :as ds}]
-  (let [now (proc/now-ms)
-        n (vswap! flush-n inc)]
+  "The zero queue's flush, throttled: the 256-slot pin scan runs when the last one is FLUSH_INTERVAL_MS old or the
+   queue is past FLUSH_QUEUE_THRESHOLD. Only ever delays a free."
+  [{:keys [retire-q flush-ts] :as ds}]
+  (let [now (proc/now-ms)]
     (when (or (> (- now @flush-ts) FLUSH_INTERVAL_MS)
-              (let [q (count @retire-q)]
-                (or (and (>= n FLUSH_COMMIT_THRESHOLD) (> q FLUSH_QUEUE_THRESHOLD))
-                    (> q FLUSH_QUEUE_CAP))))
+              (> (count @retire-q) FLUSH_QUEUE_THRESHOLD))
       (reset! flush-ts now)
-      (vreset! flush-n 0)
       (flush-zero-queue! ds))))
 
 ;; ---------------------------------------------------------------------------
@@ -1372,22 +1023,6 @@
     (finally
       (unpin-epoch! ds))))
 
-(declare read-root-value)
-
-(defn- view-deref
-  "deref outside `$` (and outside a swap!), where views are built: the root
-   read under a pin and answered as a view that holds a pin of its own until
-   the GC collects it (eve.view)."
-  [{:keys [root-r sio] :as ds} atom-slot-idx]
-  (refresh-slabs! ds)
-  (pin-epoch! ds (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET))
-  (try
-    (let [ptr (mem/-load-i32 root-r (d/atom-slot-offset atom-slot-idx d/ATOM_SLOT_PTR_OFFSET))]
-      (refresh-slabs! ds)
-      (read-answer ds atom-slot-idx (read-root-value sio ptr)))
-    (finally
-      (unpin-epoch! ds))))
-
 (defn- flat-deref
   "The atom's value as a flat object (FLAT-IN-ATOM R5): read under a
    pinned epoch, the root converted by the registered delivery INSIDE
@@ -1444,7 +1079,6 @@
   (cond
     (rr/active?) (region-deref ds atom-slot-idx)
     #?@(:bb [] :glj [] :clj [(guard/active?) (guard-deref ds atom-slot-idx)])
-    (and (some? (view-read-fn)) (nil? d/*parent-atom*)) (view-deref ds atom-slot-idx)
     :else (flat-deref ds atom-slot-idx)))
 
 ;; ---------------------------------------------------------------------------
@@ -1550,15 +1184,12 @@
   (doseq [[k cb] watches]
     (cb k target old new)))
 
-(declare swap-attempt-vals!)
-
 (defn- swap-attempt!
   "One CAS attempt: read the old root, apply f, write the new value, CAS the
    root pointer. Returns [:ok new-val delivery] or [:retry nil ::none] —
    delivery is [old-delivered new-delivered], the deref-law deliveries of
-   the old and new roots computed under this attempt's pin — the new one
-   always (swap!'s return), the old one when the atom is watched or
-   want-vals? asks (spec clause 6: the :ok tuple threads the old root's
+   the old and new roots computed under this attempt's pin when the atom
+   is watched (spec clause 6: the :ok tuple threads the old root's
    delivered value through), else ::none. Runs under the
    epoch pin for the whole attempt — the old value is lazy, and the commit's
    hold reads the new tree (round 2, 0008). exclusive? is the call
@@ -1573,22 +1204,9 @@
    f
    args
    exclusive?]
-  (swap-attempt-vals! ds ptr-off atom-slot-idx f args exclusive? false))
-
-
-(defn- swap-attempt-vals!
-  [{:keys [root-r sio durable-commits? journal] :as ds}
-   ptr-off
-   atom-slot-idx
-   f
-   args
-   exclusive?
-   want-vals?]
   (refresh-slabs! ds)
   (pin-epoch! ds (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET))
-  ;; the touched set feeds the durable sweeps alone (every read of it below is inside a durable-commits? arm):
-  ;; an in-memory domain binds none, and tally/note-touch! is one nil check (it was a set conj per mutation)
-  (binding [tally/*touches* (when durable-commits? (clojure.core/atom #{}))]
+  (binding [tally/*touches* (clojure.core/atom #{})]
     (try
       (let [old-ptr (mem/-load-i32 root-r ptr-off)
             _ (refresh-slabs! ds)  ;; behind the load (0004/0007)
@@ -1611,13 +1229,10 @@
           ;; the same value: nothing to publish, nothing to retire — but
           ;; the swap SUCCEEDED, so a watched atom still notifies (spec
           ;; clause 2: notification is not gated by the change decision)
-          ;; swap!'s return is the new value delivered flat (the value
-          ;; model: what leaves an atom is flat), under this attempt's pin
-          (let [delivery (let [w? (or want-vals? (watched? ds atom-slot-idx))
-                               dv (when w? (deliver-value ds atom-slot-idx old-val))]
-                           [dv dv (read-answer ds atom-slot-idx old-val)])]
-            ;; nothing published: whatever f allocated on the way to the old value is held by nothing
-            (tally/free-unreached! sio (alloc/logged-allocs lsio))
+          (let [delivery (if (watched? ds atom-slot-idx)
+                           (let [dv (deliver-value ds atom-slot-idx old-val)]
+                             [dv dv])
+                           ::none)]
             (alloc/stop-logging! lsio)
             [:ok new-val delivery])
           ;; the slot's hold of new, taken before the CAS publishes it (eve.tally/hold-root!)
@@ -1644,10 +1259,6 @@
             (if (== w old-ptr)
               (do
                 (mem/-add-i32! root-r d/ROOT_EPOCH_OFFSET 1)
-                ;; what the attempt allocated that the new root does not reach (the swap function's intermediates)
-                ;; is held by nothing: freed now, before the drop and the durable sweeps below, which cover these
-                ;; classes through the logged allocations they already name
-                (tally/free-unreached! sio (alloc/logged-allocs lsio))
                 (if (and durable-commits? journal (<= (:limit journal) 1))
                   ;; J1 (journal, per-commit durability): the slot lets
                   ;; old go FIRST, so the drop's descriptor writes join
@@ -1685,20 +1296,16 @@
                     ;; the drop's descriptor writes are forced too (the root
                     ;; force above covered the root's own range only)
                     (when (and durable-commits? (nil? journal))
-                      (alloc/sync-touched! sio (into @tally/*touches* (alloc/logged-allocs lsio))))))
+                      (alloc/sync-touched! sio @tally/*touches*))))
                 ;; delivery computed HERE, under the attempt's pin: the old
                 ;; root is retired by this commit, so converting it after
                 ;; the pin drops would read retired blocks (the discipline
                 ;; flat-deref's in-pin conversion obeys)
-                ;; the new value delivered flat always (swap!'s return); the
-                ;; old one only when a watcher or swap-vals! reads it
-                ;; [old new] flat when a watcher or swap-vals! reads them;
-                ;; swap!'s answer (a view, or flat) for the new root always
-                (let [w? (or want-vals? (watched? ds atom-slot-idx))
-                      new-raw (read-root-value sio new-ptr)
-                      delivery [(when w? (deliver-value ds atom-slot-idx old-val))
-                                (when w? (deliver-value ds atom-slot-idx new-raw))
-                                (read-answer ds atom-slot-idx new-raw)]]
+                (let [delivery (if (watched? ds atom-slot-idx)
+                                 [(deliver-value ds atom-slot-idx old-val)
+                                  (deliver-value ds atom-slot-idx
+                                                 (read-root-value sio new-ptr))]
+                                 ::none)]
                   (alloc/stop-logging! lsio)
                   [:ok new-val delivery]))
               (let [offs (alloc/logged-allocs lsio)]
@@ -1729,33 +1336,25 @@
    collection, a scalar or nil. A successful attempt notifies the atom's
    watchers with the delivered old/new its :ok tuple threaded through
    (spec clauses 2–4) — here, outside the domain write hold, so a
-   callback that swaps cannot deadlock the domain. It answers the new value
-   delivered flat under the attempt's pin (the value model: what leaves an
-   atom is flat); with want-vals?, [old new], both delivered flat
-   (swap-vals!, reset-vals!)."
-  ([ds atom-slot-idx f args] (mmap-swap! ds atom-slot-idx f args false))
-  ([ds atom-slot-idx f args want-vals?]
+   callback that swaps cannot deadlock the domain."
+  [ds atom-slot-idx f args]
   (let [ptr-off (d/atom-slot-offset atom-slot-idx d/ATOM_SLOT_PTR_OFFSET)]
     (loop [attempt 0]
       (when (>= attempt d/MAX_SWAP_RETRIES)
         (throw (ex-info "mmap-atom swap!: max retries exceeded" {:attempts attempt})))
       (let [[tag result delivery] (with-domain-write ds false
                                     (fn [exclusive?]
-                                      (let [r (if want-vals?
-                                                (swap-attempt-vals! ds ptr-off atom-slot-idx f args exclusive? true)
-                                                (swap-attempt! ds ptr-off atom-slot-idx f args exclusive?))]
+                                      (let [r (swap-attempt! ds ptr-off atom-slot-idx f args exclusive?)]
                                         (when (= :ok (first r))
                                           (try-flush-retires! ds))
                                         r)))]
         (case tag
-          :ok (do (when (and (not= ::none delivery) (watched? ds atom-slot-idx))
+          :ok (do (when (not= ::none delivery)
                     (notify-watchers! ds atom-slot-idx
                                       (nth delivery 0) (nth delivery 1)))
-                  (cond want-vals? [(nth delivery 0) (nth delivery 1)]
-                        (= ::none delivery) result
-                        :else (nth delivery 2)))
+                  result)
           :retry (do (cas-backoff! attempt)
-                     (recur (inc attempt)))))))))
+                     (recur (inc attempt))))))))
 
 (defn- mmap-compare-and-set!
   "Set the atom to new-val iff its value equals old-val. One CAS loop: f
@@ -1767,7 +1366,7 @@
                   ;; f runs once per attempt; only the attempt whose CAS
                   ;; commits counts, so every attempt overwrites the flag (a
                   ;; matching attempt that lost its CAS used to leave it true)
-                  (let [hit? (= (d/eve->clj cur) (d/eve->clj old-val))]
+                  (let [hit? (= (d/eve->clj cur) old-val)]
                     (vreset! set? hit?)
                     (if hit? new-val cur)))
                 [])
@@ -1785,71 +1384,12 @@
 (defn- atom-domain-state [a]
   (-domain-state a))
 
-(defn persistent?
-  "True for a value inside an atom: slab-backed, rooted in a domain (built in
-   a swap!, or read inside a swap! or a $ region). False for flat data — what
-   every exit from an atom delivers, and what eve constructors give outside
-   every atom (the value model, docs/ds-in-eve/EVE-FIX-PLAN.md §0)."
-  [x]
-  (boolean
-   (and (some? x)
-        (not (or (string? x) (number? x) (keyword? x) (symbol? x) (boolean? x)))
-        (satisfies? d/IEveRoot x)
-        (satisfies? d/IEveSio x)
-        (some? (d/-eve-sio x))
-        (not (== -1 (d/-root-header-off x))))))
-
-(defn eve->clj
-  "Eve data as this host's Clojure data (eve->cljs's rule, on every host):
-   eve maps, vectors, sets, lists → host collections, recursively; an
-   eve-deftype → its flat instance. Inside an atom, storing the result back
-   makes it eve data again; outside, it runs on flat data."
-  [v]
-  (d/eve->clj v))
-
-(defn same?
-  "Inside an atom (a swap! fn or a $ region): true when x and y are the same
-   block of the same domain. Outside every atom values have no identity, and
-   same? throws (:eve/no-identity)."
-  [x y]
-  (when-not (or (rr/active?) (some? d/*parent-atom*))
-    (throw (ex-info "eve/same?: values have no identity outside an atom (use it inside swap! or $)"
-                    {:type :eve/no-identity})))
-  (boolean
-   (and (persistent? x) (persistent? y)
-        (identical? (alloc/sio-root (d/-eve-sio x)) (alloc/sio-root (d/-eve-sio y)))
-        (== (d/-root-header-off x) (d/-root-header-off y)))))
-
-(defn- env-setting
-  "A setting from the environment (NAME) or a JVM system property (prop),
-   else nil."
-  [name prop]
-  #?(:clj (or (System/getenv name) (System/getProperty prop))
-     :cljs (when (and (exists? js/process) (.-env js/process))
-             (aget (.-env js/process) name))
-     :default nil))
-
-(defonce ^:private region-off
-  ;; EVE_REGION=off / eve.region=off: `$` runs its body as a plain call —
-  ;; the measurement of how much code needs `$` (its reads answer views,
-  ;; ended by EVE_READ_END's rule)
-  (clojure.core/atom (= "off" (env-setting "EVE_REGION" "eve.region"))))
-
-(defn- region-off? [] @region-off)
-
-(defn set-region-off!
-  "true: `$` runs its body as a plain call (measurement only)."
-  [off?]
-  (reset! region-off off?))
-
 (defn $*
   "`$`'s region (eve.alpha/$ expands to it): (f) with every eve atom deref'd inside answering its lazy, slab-backed
    value under a pin held until the outermost region exits; f's result materialized (d/eve->clj, lazy seqs
    realized) before the pins go. A region inside another joins it."
   [f]
-  (if (region-off?)
-    (d/eve->clj (f))
-    (rr/run f d/eve->clj)))
+  (rr/run f d/eve->clj))
 
 ;; PROTOTYPE (step 2)
 (defn set-foreign-policy!
@@ -1869,15 +1409,12 @@
   [a f & args]
   (let [{:keys [root-r sio] :as ds} (atom-domain-state a)
         slot (-atom-slot-idx a)]
-    ;; jolt: the refresh's test inline (refresh-slabs! is a call and two map lookups on every read)
-    #?(:jolt (when (:base-path ds) (alloc/refresh! sio)) :default (refresh-slabs! ds))
+    (refresh-slabs! ds)
     (pin-epoch! ds (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET))
     (try
       (let [ptr (mem/-load-i32 root-r (d/atom-slot-offset slot d/ATOM_SLOT_PTR_OFFSET))]
-        #?(:jolt (when (:base-path ds) (alloc/refresh! sio)) :default (refresh-slabs! ds))
-        ;; jolt: (f v) where there are no args (apply builds the arg list, ~90 ns on jolt)
-        #?(:jolt (if (nil? args) (f (read-root-value sio ptr)) (apply f (read-root-value sio ptr) args))
-           :default (apply f (read-root-value sio ptr) args)))
+        (refresh-slabs! ds)
+        (apply f (read-root-value sio ptr) args))
       (finally
         (unpin-epoch! ds)))))
 
@@ -1955,12 +1492,6 @@
   (reset [_ v] (mmap-swap! domain-state atom-slot-idx (constantly v) []))
   (compareAndSet [_ old-val new-val]
     (mmap-compare-and-set! domain-state atom-slot-idx old-val new-val))
-  clojure.lang.IAtom2
-  (swapVals [_ f] (mmap-swap! domain-state atom-slot-idx f [] true))
-  (swapVals [_ f a] (mmap-swap! domain-state atom-slot-idx f [a] true))
-  (swapVals [_ f a b] (mmap-swap! domain-state atom-slot-idx f [a b] true))
-  (swapVals [_ f a b xs] (mmap-swap! domain-state atom-slot-idx f (concat [a b] xs) true))
-  (resetVals [_ v] (mmap-swap! domain-state atom-slot-idx (constantly v) [] true))
   ;; the watch/validator surface (spec clause 1): the host's add-watch /
   ;; set-validator! land here; the bodies are the trunk fns above, and
   ;; each host's types adapter realizes IRef the way it realizes
@@ -2022,12 +1553,6 @@
   (reset [_ v] (mmap-swap! domain-state 0 (constantly v) []))
   (compareAndSet [_ old-val new-val]
     (mmap-compare-and-set! domain-state 0 old-val new-val))
-  clojure.lang.IAtom2
-  (swapVals [_ f] (mmap-swap! domain-state 0 f [] true))
-  (swapVals [_ f a] (mmap-swap! domain-state 0 f [a] true))
-  (swapVals [_ f a b] (mmap-swap! domain-state 0 f [a b] true))
-  (swapVals [_ f a b xs] (mmap-swap! domain-state 0 f (concat [a b] xs) true))
-  (resetVals [_ v] (mmap-swap! domain-state 0 (constantly v) [] true))
   ;; the domain is slot 0's atom: the same watch/validator surface
   clojure.lang.IRef
   (addWatch [this k f] (add-watch* this k f))
@@ -2092,24 +1617,30 @@
    opening a fresh domain together both pass (each initialised the domain
    over the other's writes).
 
-   Durability is the shape of a disk domain: the domain is
-   JOURNALED — commits append a record to
+   Durability is the default shape of a disk domain: unless the opener
+   says otherwise, the domain is JOURNALED — commits append a record to
    <base>.journal and the journal force is the commit point; the .root
    file is a checkpoint (cleanup-sweep journal verdict, 2026-11-07: the
-   disk tier is journaled by design). :mem-budget (bytes) caps the domain's total
+   disk tier is journaled by design). The named opt-outs: :journal? false
+   keeps durable commits without the journal file (the pre-CAS sweep +
+   root-range force per commit carry durability alone); :durable? false
+   is the non-durable comms form — no journal, no forces, sync! is the
+   caller's explicit barrier. :mem-budget (bytes) caps the domain's total
    region growth — refused growth names the budget, never the host's
    out-of-memory; the MEM-BUDGET-* constants are the per-target defaults.
    :segment-bytes (a power of two) sets the region mapping window —
    presentation, not format: it is stored nowhere in the domain's
    files, and processes may join the same domain with different
    windows."
-  [base-path & {:keys [capacities lustre? durable? journal-batch journal-window-ms coalesc-descriptors mem-budget segment-bytes] :or {capacities {} lustre? false durable? true}}]
+  [base-path & {:keys [capacities lustre? durable? journal? journal-batch journal-window-ms coalesc-descriptors mem-budget segment-bytes] :or {capacities {} lustre? false durable? true}}]
   (or (get @domain-cache base-path)
       (let [_  (proc/ensure-parent-dir! base-path)
             ds (open-mmap-domain! base-path (cond-> {:capacities capacities
                                                      :lustre? lustre?
                                              :durable? durable?
-                                             :journal? (not (false? durable?))
+                                             :journal? (if (nil? journal?)
+                                                         (not (false? durable?))
+                                                         journal?)
                                              :journal-batch journal-batch
                                              :journal-window-ms journal-window-ms
                                              :create? (proc/create-exclusive! (str base-path ".root"))}
@@ -2177,16 +1708,9 @@
       (swap! domain-cache dissoc base-path))))
 
 (defn close!
-  "Close the domain this atom belongs to: release the worker slot, stop
-   the heartbeat, and — for a disk domain — forget the domain, so
-   reopening its path opens it fresh from disk (close-atom-domain!'s
-   semantics, addressed by atom). Idempotent: a second close is a
-   no-op. Atoms of the domain are invalid after this."
+  "Release the worker slot of the domain this atom belongs to. Idempotent."
   [a]
-  (let [{:keys [base-path] :as ds} (atom-domain-state a)]
-    (release-domain! ds)
-    (when base-path
-      (swap! domain-cache dissoc base-path))))
+  (release-domain! (atom-domain-state a)))
 
 (defn sync!
   "Force everything this atom's (or domain's) domain has written to
