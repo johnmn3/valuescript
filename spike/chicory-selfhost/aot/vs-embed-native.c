@@ -4,6 +4,8 @@
  *
  *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] --dir <host>::<guest> [--dir …]
  *                   <image.wasm> <argv…>
+ *   vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]   the worker mesh
+ *                   (vs-embed-native-mesh.c: vs-embed mesh's protocol, term/hosts/c/mesh.c, over native modules)
  *
  * vs-embed's argv is taken as it stands: its `-W <flag>` and `--cwasm <file>` are read and unused (natively every
  * proposal is on, and the image's native object is vs-aot's, found by its cache law), so a caller written for vs-embed
@@ -1902,7 +1904,12 @@ static void serve(void) {
   }
 }
 
+/* `vs-embed-native mesh`: the worker mesh (vs-embed mesh's protocol) over native modules */
+#include <math.h>
+#include "vs-embed-native-mesh.c"
+
 int main(int argc, char **argv) {
+  if (argc > 1 && !strcmp(argv[1], "mesh")) return mesh_main(argc - 1, argv + 1);   /* its own argument shape */
   QUIET_TRAPS = 1; /* traps and refusals are this host's rows, never the loader's stderr lines */
   if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
   {

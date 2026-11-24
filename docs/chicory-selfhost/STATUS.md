@@ -1,11 +1,85 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 11:00 AM ET (the native front's remainder: the sections below, newest first); before it,
+Last updated 2026-11-24, 12:52 PM ET (`vs mesh` on the native embedder); before it, 11:00 AM ET (the native front's remainder: the sections below it, newest first),
 5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## `vs mesh` on the native embedder: `vs-embed-native mesh`, and vs.main's mesh host points at it (11:21 AM–12:52 PM ET, 2026-11-24)
+
+Branch `native-mesh` (from `7de190a6ca`). The `vs mesh` section further down left the mesh host on wasmtime: `vs mesh` and THE DEFAULT MESH
+ran `term/hosts/c/vs-embed mesh`, because vs-embed-native had no mesh mode. Now it has one, and vs.main runs it:
+
+- **`vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]`**
+  (`spike/chicory-selfhost/aot/vs-embed-native-mesh.c`, included by vs-embed-native.c; `main` dispatches on the verb).
+  It follows term/hosts/c/mesh.c step for step, with wasmtime replaced by the module runtime the embedder's session
+  already runs on. There is one shared memory, sized from the sidecar's `mem_initial`/`mem_maximum` and grown to hold
+  the TCB. There is one native object, `vs-aot --build <module>`: the launcher's cache law, with the `.threads.names`
+  beside it joining the key. Its build lines are shown only if it fails. There are N+1 OS threads. Each thread
+  instantiates the module over that memory with `instantiate_with` and runs the init and the start function, as a
+  wasmtime instantiation does. The spawn/xcall workers use the same thread state, protected calls (`pcall`), trap
+  causes and fault handler. Each thread then stamps its ids (`vs_mesh_set_worker_id`, then the sidecar's setters), and
+  the threads meet at READY and GO. Main calls `vs_thread_init(N)` and `_start`; each worker calls
+  `vs_worker_loop(tcb, w)`. After main ends, the host calls `vs_mesh_shutdown`, waits up to 2 s for the workers, and
+  exits with main's code. Carried over as they are: THE EVE-MMAP DOORBELL (ops 10/4/12/11, on unless VS_MESH_MMAP=0),
+  THE BOOT SNAPSHOT (a module that exports vs_boot/vs_run/vs_restore), VS_MESH_PRECOMPILE_ONLY, VS_MESH_STATS and
+  VS_MESH_THP. Their store is `~/.cache/vs-hosts/vs-embed-native-mesh` (or VS_MESH_CWASM_DIR), keyed by the module's
+  sha256, which is memoised by dev, inode, size and mtime as mesh.c does. Not carried: `--cache-entry` (THE MESH RUN
+  CACHE's hit test, which execs the bash leg on a miss) is refused with its name, and VS_MESH_PROFILER is wasmtime's
+  JIT perf map.
+- **vs.main** (`src/vs/main/run.vs`): `mesh-host-argv`'s default host `embed` is now
+  `<aot>/out/vs-embed-native mesh …`. `--host wasmtime` is term/hosts/c/vs-embed, the old default, still built by
+  `embed-build!` when it is stale. `--host node` is unchanged. If the native embedder is absent, `vs mesh` exits 4 with
+  its name, and THE DEFAULT MESH runs on one thread and says so. `test/vs/main_hosts_test.vs`'s embed pin is updated to
+  the new argv.
+
+**On the embedders directly** (bin/vs compiled with VS_LINK_MESH=1; `mh.vs` prints the sum of a `pmap` over
+`(range 100)`, its arguments and a line on stderr; `mt.vs` prints a line, then recurses without bound):
+
+| run (`--workers 2 -- a --b`)                  | vs-embed (wasmtime)                                 | vs-embed-native                                           | compared                                                                                                              |
+| --------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `mh.threads.wasm`, first                      | rc 0, 2.73 s (its `.cwasm` compiled)                | rc 0, 34.26 s (the native object built: `vs-aot --build`) | stdout (`sum 328350`, `args [a --b]`), stderr (`to stderr`) and rc **equal**                                          |
+| `mt.threads.wasm`, first                      | rc 134, 3.11 s                                      | rc 134, 54.82 s (built)                                   | stdout (`before`) and rc **equal**; stderr not (below)                                                                |
+| `mh.threads.wasm`, 7 warm runs, alternating   | 40.0–59.3 ms, median 48.5                           | 53.5–108.2 ms, median 58.3                                | 11:33:01–11:33:02 AM ET, load 9.8                                                                                     |
+| the same, VS_MESH_STATS=1 (ms from the start) | module 2.9 · ready 6.9 · main ends 73.8 · exit 74.1 | module 65.2 · ready 71.1 · main ends 98.2 · exit 98.4     | the program's run (ready → main ends): **native 27.0 ms, wasmtime 66.9 ms**; the native front cost is the module step |
+
+The native module step is `vs-aot --build`'s cache hit, 19.9–27.9 ms measured alone (it hashes the toolchain's inputs
+and the module on every call), plus the dlopen and binding of the program's object. wasmtime maps its `.cwasm` in
+2.9 ms. Nothing memoises the native object's path past vs-aot: such a memo would outlive a change to the toolchain id's
+inputs that vs-aot itself would notice.
+
+**The trap's text differs:** wasmtime stops ``mt`` at its 64 MiB wasm stack: ``call stack exhausted``, after a 19-frame
+``wasm backtrace`` (1,082 B). Natively, the guest thread's stack is 1 GiB (VS_LOAD_STACK_MB), so the program reaches a
+wasm ``unreachable`` first: ``vs-mesh: crash: main trapped: wasm trap: wasm \``unreachable\` instruction executed``. Both
+exit 134. With no backtrace in the native text, vs.main's ``trap-frames``reads nothing, so it adds nothing. This is the
+native engine's own gap, the one the``vs run`` section records (``vs-load: trap: unreachable` on one thread). It is not
+the mesh's.
+
+`aot/out/embed-ab --cold` (wasm-tools 1.263.0, `/home/user/valuescript/term/hosts/c/vs-embed`): **ROWS MATCH**,
+11:33:20–11:33:26 AM ET.
+
+**A/B through `aot/out/vs`** against `bin/vs`. Settings: VSROOT unset, a private VS_AOT_CACHE, XDG_CACHE_HOME and
+TMPDIR under `.work/ab`, VS_COMPILE_CACHE=0, VS_LIB_STREAM=0 and VS_MESH_RUN_CACHE=0, so the bash takes the slow path,
+as the native front always does. The box has 4 CPUs.
+
+The launcher rebuilt the front from the committed seed in 18 min 10 s (12:04:15–12:22:25 PM ET, load up to 27.9: two
+other agents' builds were running). The first attempt, started at 11:33 AM ET, was stopped at its 30-minute background
+bound before the front was published. That front also carries the next section's vs.main change (`vs inspect`), since
+the launcher compiles the tree's sources; the mesh code it runs is this commit's.
+
+| argv                              | bash                                           | native                                        | compared                                                                                                                                   | ended (ET), load |
+| --------------------------------- | ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| `mesh mh.vs --workers 2 -- a --b` | rc 0, 215.7 s (first: the bash built vs-embed) | rc 0, 259.1 s (first: builder, core, program) | stdout and rc **equal**; stderr equal except the bash's 5 lines building `term/hosts/c/vs-embed` (its first use in this worktree)          | 12:30:20, 21.1   |
+| `run mh.vs a --b` (default mesh)  | rc **1**, 8.6 s                                | rc 0, 6.5 s                                   | stdout equal; stderr equal except the bash's two lines after the program: `line 4466: $!: unbound variable`, `line 1: t: unbound variable` | 12:30:35, 22.4   |
+| `run mt.vs` (default mesh)        | rc **1**, 10.0 s                               | rc 134, 112.7 s (first: its objects built)    | stdout (`before`) equal; stderr: the trap text as above (the native line against wasmtime's backtrace), then the bash's same two lines     | 12:32:38, 22.4   |
+
+The bash's rc 1 is the frozen-script defect recorded in the section below (scripts/vs-wasm-leg:4466, `wait $!` under
+`set -u`). It was re-derived here on the same lines: the program's own answer is rc 0 for `mh` and 134 for `mt`, which
+is what the native front exits with. The comparison is against the program's own output and exit code.
+
+`vs test -v main_hosts_test` through `aot/out/vs` (its mesh pin: the embed host's argv) WALLED twice at the runner's 180 s compile bound (12:32:51–12:36:12 and 12:36:32–12:39:55 PM ET, load 19–22). The same file compiled by `aot/out/vs compile` with no bound took 738 s (12:40:05–12:52:23 PM ET, load 15–20), and its module, run by `vs-aot`, answered **9 passed, 0 failed** (12:52:24 PM ET). The bound was left as it is.
 
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 

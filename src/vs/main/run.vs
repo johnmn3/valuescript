@@ -435,17 +435,23 @@
 
 (defn- embed-dir [ctx] (str (:vsroot ctx) "/term/hosts/c"))
 
+(defn- native-embedder
+  "vs-embed-native, beside the native launcher (aot/build.c builds both)."
+  [ctx]
+  (str (fs/dirname (b/aot ctx)) "/vs-embed-native"))
+
 (defn mesh-host-argv
   "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
-   `--`. embed (the default) and wasmtime are the C embedder, term/hosts/c/vs-embed mesh — the wasmtime engine through
-   its C library; wasmtime was the Python host vs-mesh, retired (its answers equal the embedder's: wip/ui-hosts'
-   mesh receipts); node is wasm-threads/mesh.mjs."
+   `--`. embed (the default) is the native embedder, vs-embed-native mesh (spike/chicory-selfhost/aot: vs-embed mesh's
+   protocol over the module's native object); wasmtime is the C embedder over wasmtime's C library, term/hosts/c/vs-embed
+   mesh (the bash's embed host; the Python host vs-mesh that named it is retired); node is wasm-threads/mesh.mjs."
   [ctx host threads workers args]
   (let [tail (if (seq args) (into ["--"] args) [])
         w (str workers)]
-    (if (= host "node")
-      (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
-      (into [(str (embed-dir ctx) "/vs-embed") "mesh" threads "--workers" w] tail))))
+    (case host
+      "node" (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
+      "wasmtime" (into [(str (embed-dir ctx) "/vs-embed") "mesh" threads "--workers" w] tail)
+      (into [(native-embedder ctx) "mesh" threads "--workers" w] tail))))
 
 (defn embed-build!
   "term/hosts/c/build --if-stale: true when vs-embed exists and no source beside it (a .c file, `build`) is newer, else
@@ -509,8 +515,12 @@
   (let [host (or (:host options) "embed")
         one (fn [why] (b/errln! ctx (str "vs: " why ": running on one thread")) :fallback)]
     (cond
-      (and (= host "embed") (not (embed-build! ctx)))
-      (if fallback (one "no mesh host here (term/hosts/c/build failed)") (die "mesh: vs-embed did not build (term/hosts/c/build)" 4))
+      (and (= host "embed") (not (fs/file? (native-embedder ctx))))
+      (if fallback
+        (one (str "no mesh host here (" (native-embedder ctx) " is absent: spike/chicory-selfhost/aot/out/build)"))
+        (die (str "mesh: the native embedder is absent (" (native-embedder ctx) "): spike/chicory-selfhost/aot/out/build") 4))
+      (and (= host "wasmtime") (not (embed-build! ctx)))
+      (die "mesh: vs-embed did not build (term/hosts/c/build)" 4)
       :else
       (do
         (when (and (= host "wasmtime") (let [v (env ctx "VS_INLINING")] (and v (not= v "0"))))
