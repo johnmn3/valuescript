@@ -282,14 +282,19 @@ static void pin_of(char out[65]) { /* the jar's pin, from the spike's pins.sha25
   fclose(f);
   if (!out[0]) die(64, "toolchain: no pin for " JAR_NAME " in", path);
 }
+static void encoding_patch(char *out, size_t n) { /* the module compiler's Endive patch (strict UTF-8 names) */
+  snprintf(out, n, "%s/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java", aot_dir());
+}
 static void toolchain_id(char out[65]) {
-  char modc[4300], hdr[4300], a[65], b[65], pin[65], line[512];
+  char modc[4300], hdr[4300], enc[4400], a[65], b[65], e[65], pin[65], line[640];
   snprintf(modc, sizeof modc, "%s/../emit-c/spike/modc/ModC.java", aot_dir());
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
+  encoding_patch(enc, sizeof enc);
   if (!sha_file(modc, a)) die(64, "toolchain: the emitter's source", modc);
   if (!sha_file(hdr, b)) die(64, "toolchain: the ABI header", hdr);
+  if (!sha_file(enc, e)) die(64, "toolchain: the Endive patch", enc);
   pin_of(pin);
-  snprintf(line, sizeof line, "emit-c %s\nvsmod.h %s\njar %s\nsplit %s\n", a, b, pin, SPLIT);
+  snprintf(line, sizeof line, "emit-c %s\nvsmod.h %s\nendive-encoding %s\njar %s\nsplit %s\n", a, b, e, pin, SPLIT);
   sha_str(line, out);
 }
 
@@ -341,7 +346,13 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
   snprintf(modc, sizeof modc, "%s/ModC.java", src);
-  if (ok && !sha_file(modc, srchex)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
+  char enc[4400];
+  encoding_patch(enc, sizeof enc);
+  if (ok) { /* the classes' directory is named by both sources: the emitter and its Endive patch */
+    char a[65], e[65], both[200];
+    if (!sha_file(modc, a) || !sha_file(enc, e)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
+    else { snprintf(both, sizeof both, "%s\n%s\n", a, e); sha_str(both, srchex); }
+  }
   if (ok) {
     snprintf(cls, sizeof cls, "%s/emit-c-%.16s", tc, srchex);
     snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
@@ -352,7 +363,7 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
       rm_rf(clstmp);
       mkdirs(clstmp);
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
-                      "-d", clstmp, modc, 0};
+                      "-d", clstmp, modc, enc, 0};
       if (!run(argv, log, 1)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
       else {
         if (!exists(cls)) rename(clstmp, cls);

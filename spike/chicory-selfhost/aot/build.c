@@ -180,6 +180,13 @@ int main(int argc, char **argv) {
       }
     }
     closedir(d);
+    /* the module compiler's Endive patch: its name decoding (strict UTF-8, the spec's rule), shadowing the jar's
+     * class because modc/ precedes the jar on every classpath */
+    {
+      char *ep = malloc(PATH_MAX);
+      snprintf(ep, PATH_MAX, "%s/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java", AOT);
+      x[a++] = ep;
+    }
     x[a] = 0;
     snprintf(log, sizeof log, "%s/javac.log", OUT);
     if (!run(x, log, 0, 1)) fail("javac of the module compiler", log);
