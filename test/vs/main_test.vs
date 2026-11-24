@@ -1,4 +1,4 @@
-;; vs-test-timeout: 180
+;; vs-test-timeout: 600 — measured 2026-11-23: the file composes vs.main.build and vs.main.run now (groups 3-4); its compile walled the 180 s bound at load 13 (9:43 PM EST), and the front, the same libraries, compiled in 133-185 s at load 6-11
 (ns main-test
   "vs.main (src/vs/main.vs) is the `vs` command's front and vs.main.compose / .read / .fs its program composition,
    ported from scripts/vs-wasm-leg (BUILD-CUTOVER §5a groups 1 and 2). Every expected value here is the bash's own
@@ -10,6 +10,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.main :as main]
+            [vs.main.build :as b]
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
             [vs.main.java :as j]
@@ -36,7 +37,7 @@
 
 (deftest help-and-version
   (let [usage (heredoc "usage")]
-    (is (= 63 (count (str/split-lines usage))))
+    (is (= 66 (count (str/split-lines usage))))   ; 63 before stream 5's `vs run [--workers N]` (bcb7673fb4)
     (is (= {:exit 0 :out usage} (main/plan ctx ["--help"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-h"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-?"])))
@@ -79,12 +80,13 @@
   (is (= {:exit 2 :err "vs: edit: --port takes a number, not 'x'"} (main/plan ctx ["edit" "--port" "x" "f"])))
   (is (= {:exit 2 :err "vs: `vs inspect` takes no file (`vs inspect [--port <n>] [--no-open]`)"} (main/plan ctx ["inspect" "f"]))))
 
-(deftest program-arguments-verbatim
-  (testing "every token after the file is the program's, `--` and -q included"
-    (let [p (main/plan ctx ["run" fx "a" "--" "--" "b"])]
-      (is (= [69 "run" fx ["a" "--" "--" "b"]] [(:exit p) (:verb p) (:file p) (:args p)])))
-    (let [p (main/plan ctx [fx "-q" "--" "x"])]
-      (is (= ["run" fx ["-q" "--" "x"]] [(:verb p) (:file p) (:args p)])))
+(deftest program-arguments
+  (testing "every token after the file is the program's but -q, --quiet and `--`, which split_file_args drops there
+            (the bash's code; its header's PROGRAM ARGUMENTS says verbatim — the code is what runs)"
+    (let [p (main/plan ctx ["run" fx "a" "--" "--" "b" "-x"])]
+      (is (= [:run "run" fx ["a" "b" "-x"]] [(:do p) (:verb p) (:file p) (:args p)])))
+    (let [p (main/plan ctx [fx "-q" "--" "x" "--quiet"])]
+      (is (= ["run" fx ["x"]] [(:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["-q" "eval" "-q" "--" fx "a"])]
       (is (= ["eval" fx ["a"]] [(:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["-e" "(+ 1 2)" "-q" "--" "a" "--" "b"])]
@@ -92,22 +94,74 @@
     (let [p (main/plan ctx ["mesh" fx "--" "a" "--"])]
       (is (= ["mesh" ["a" "--"]] [(:verb p) (:args p)])))
     (let [p (main/plan ctx ["-M" fx "a" "--" "b"])]
-      (is (= [69 fx ["a" "--" "b"]] [(:exit p) (:file p) (:args p)])))
+      (is (= [:clj fx ["a" "--" "b"]] [(:do p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["--" fx "a"])]
       (is (= [fx ["a"]] [(:file p) (:args p)])))))
 
+(deftest the-default-mesh-count
+  (testing "`vs run --workers N <file>`: the count before the file, run only, digits and at least 1 (run_default_mesh)"
+    (let [p (main/plan ctx ["run" "--workers" "4" fx "a"])]
+      (is (= [:run "4" ["a"]] [(:do p) (:workers p) (:args p)])))
+    (is (= ["--workers" "2"] (:args (main/plan ctx ["run" fx "--workers" "2"]))))
+    (is (nil? (:workers (main/plan ctx ["run" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers needs a count"} (err (main/plan ctx ["run" "--workers"]))))
+    (is (= {:exit 2 :err "vs: run: no program file (`vs run <file.vs>`)"} (err (main/plan ctx ["run" "--workers" "2"]))))
+    (is (= {:exit 2 :err "vs: unknown option '--workers' (see `vs --help`)"} (err (main/plan ctx ["eval" "--workers" "2" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '0'"} (err (main/plan ctx ["run" "--workers" "0" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not 'x'"} (err (main/plan ctx ["run" "--workers" "x" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '1a'"}
+           (err (main/plan (main/context "" "/" {"VS_WORKERS" "1a"}) [fx]))))
+    (is (= "3" (:workers (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["run" "--workers" "" fx]))))))
+
+(deftest the-macro-route
+  (testing "macro_live: a (defmacro the read keeps — the bash's awk answers (2026-11-23, its rc 0 read as true) on
+            the same texts, under the clj dialect and the vs one (VS_HOST_ROOTS)"
+    (doseq [[text clj vs] [["(defmacro m [] 1)\n" true true]
+                           [";; (defmacro x [])\n(def y 1)\n" false false]
+                           ["(def s \"(defmacro x [])\")\n" false false]
+                           ["#?(:clj (defmacro m [] 1))\n" true false]
+                           ["#?(:vs (defmacro m [] 1))\n" true true]
+                           ["#?(:cljs (defmacro m [] 1) :default (defmacro n [] 2))\n" true true]
+                           ["#_(defmacro m [] 1)\n" true true]
+                           ["#?(:clj\n (defmacro m [] 1))\n" true false]
+                           ["#?(:cljs (defmacro m [] 1))\n" false false]
+                           ["#?(:clj (do (defmacro m [] 1)))\n" true false]
+                           ["#?(:cljs #_(x) (defmacro m [] 1) :clj 2)\n" false false]
+                           ["(defmacro\n m [] 1)\n" true true]
+                           ["(defmacrox m [] 1)\n" false false]
+                           ["#?@(:clj [(defmacro m [] 1)])\n" true false]
+                           ["#?(:cljs ^:x (defmacro m [] 1))\n" false false]]]
+      (is (= clj (b/macro-live? text "clj")) (pr-str text))
+      (is (= vs (b/macro-live? text "vs")) (pr-str text)))))
+
 (deftest the-wait
-  (testing "a verb whose work needs the compiler or a host is parsed, then waits on its §5a group (exit 69)"
-    (doseq [argv [["run" fx] ["count" fx] ["compile" fx "--aot"] ["test" "-v" "--jobs" "2" "cli_test"] ["src" "f.vs"]
-                  ["edit" fx] ["inspect" "--port" "8000"] ["-e" "1"] []]]
+  (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
+    (doseq [argv [["test" "-v" "--jobs" "2" "cli_test"] ["edit" fx] ["inspect" "--port" "8000"] ["mesh" fx] []]]
       (let [p (main/plan ctx argv)]
         (is (= 69 (:exit p)) (pr-str argv))
         (is (str/includes? (:err p) "§5a group") (pr-str argv))
-        (is (not (str/includes? (:err p) "C2")) (pr-str argv)))))
+        (is (nil? (:do p)) (pr-str argv)))))
+  (is (str/includes? (:err (main/plan ctx [])) "§5a group 6"))
+  (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"])))))
+
+(deftest the-work
+  (testing "the verbs groups 3 and 4 port are planned as work (vs.main.run/execute), not waited on"
+    (doseq [[argv w] [[["run" fx] :run] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
+                      [["compile" fx "--aot"] :compile] [["compile" fx "--print-sources"] :print-sources]
+                      [["-e" "1"] :eval-form] [["src" "f.vs"] :src] [["dwarf" fx] :dwarf] [["detranspile" fx] :detranspile]
+                      [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]]]
+      (let [p (main/plan ctx argv)]
+        (is (= w (:do p)) (pr-str argv))
+        (is (nil? (:exit p)) (pr-str argv)))))
   (is (= {:aot true :out "/tmp/o.wasm"} (:options (main/plan ctx ["compile" fx "--aot" "-o" "/tmp/o.wasm"]))))
-  (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"]))))
   (is (= "src-eval" (:program (main/plan ctx ["src!" "f.vs" "x" "--eval"]))))
-  (is (= "src" (:program (main/plan ctx ["src!" "f.vs" "x" "--" "--eval"])))))
+  (is (= "src" (:program (main/plan ctx ["src!" "f.vs" "x" "--" "--eval"]))))
+  (is (= [[:eval "(+ 1 2)"] [:file fx]] (:inits (main/plan ctx ["-M" "-e" "(+ 1 2)" "-i" fx fx]))))
+  (testing "`vs compile <file> --print-sources`: what the bash's compose_argv composes for the file (2026-11-23, its
+            pre.map's pieces, then the file; VS_SOURCE_DIR the file's directory, as compile sets it)"
+    (is (= "/src/vs/cljs.vs\n/src/vs/cljs/string.vs\n/src/vs/cljs/seq.vs\n/test/vs/main/fixtures/app/web.cljs\n"
+           (b/print-sources ctx "/test/vs/main/fixtures/app/web.cljs")))
+    (is (= (str fx "\n") (b/print-sources ctx fx)))))
 
 (deftest the-clj-grammar
   (is (= {:exit 2 :err "vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it"}

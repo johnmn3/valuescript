@@ -1,9 +1,137 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 7:58 PM ET (vs.main, the section below); before it, 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-24, 12:30 AM ET (vs.main groups 3–4, the section below); before it, 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## vs.main groups 3–4 — the compile and the run, natively (BUILD-CUTOVER §5a groups 3–4; 2026-11-24 12:30 AM ET)
+
+Branch `wip/vs-main-3` (from `127152f247`; stream 5's collation `3ad13fb268` merged at `f6dfe01263`, so the bash,
+`bin/vs` and the pair A/B'd against are that tree's: CP18, builder `a1e26109`). This box, 2026-11-23/24: 4 cores shared
+with other sessions (the one-minute load ran 1.1–13 across the runs; each row gives its own), wasmtime 45.0.1 for the
+bash side, the native engine `spike/chicory-selfhost/aot/out/vs-aot` for the front.
+
+**Files.** `src/vs/main/build.vs` (`vs.main.build`: the compile — compose_argv, compile_here, compile_windowed,
+form_starts, window_cuts, link_stream, scripts/core-modules' need and drop, core_variant, unres_policy, vs_tool,
+attach_begin/attach_end, git_prefetch / git_fetch_root, macro_source + macro_live, missing_ns, program_defs, repl_mode,
+validate_module, the compile cache, cli_compile, `--print-sources`, attach_names), `src/vs/main/run.vs` (`vs.main.run`:
+run_program, eval_source and its last-form reader, run_eval_file_bb, cli_eval_form, the clj grammar's runs, count,
+cli_detranspile, cli_dwarf, cli_src with src_index, THE DEFAULT MESH's count), additions to `vs.main` (the work verbs
+return `{:do …}`; `vs.main.run/execute` does them), `vs.main.compose` (eve.text's roots) and `vs.main.fs` (the file arms:
+write, append, rename, unlink, rm -rf, mkdir -p, mktemp, copy, size, mtime). The entry moved to `src/vs/main/front.vs`
+(`aot/vs.c` runs `<tree>/src/vs/main/front.wasm`). Built by `bin/vs compile src/vs/main/front.vs` (91–185 s) and
+`vs-aot --build` (25–60 s with the object cache warm).
+
+**The mapping.** Every `wasmtime run <flags> --dir H::G [--env K=V] <module> <args>` of the bash is a proc-run of
+`<aot> --dir H::G [--env K=V] <module> <args>` through the vs.host bridge (the -W flags and THE IMAGE drop: the native
+object is the image). Computation the bash spawned is VS: sha256sum and cksum (vs.crypto; the prelude's directory is
+keyed by SHA-256, not cksum), mktemp / cp / mv / rm / cat / wc / mkdir (WASI arms), every awk and grep scan,
+scripts/core-modules (Python) and its awk port. **Host programs kept, each a genuine one:** `vs-aot` (the engine; its
+`--build` is also the validation — the counterpart of the bash's `wasmtime compile` — and `--aot`'s artifact, the
+native object in vs-aot's cache instead of `<out>.cwasm`), `git` (a git coordinate's clone), `getconf
+_NPROCESSORS_ONLN` (the default job count, asked only for a compile of more than one window, and THE DEFAULT MESH's
+count).
+
+**A/B** — each argv through `bin/vs` and through `vs-aot --host --inherit-env --dir /::/ front.wasm <argv>`: stdout,
+stderr and exit code byte-equal, and for a compile the written module and names byte for byte. NORMALIZATION: a scratch
+path under TMPDIR the two fronts name differently (`vs-run.*`, `vs-compile.*`, `vs-windows.*`, `vs1-prelude-*`,
+`vs-e.*` / mktemp's `tmp.*`, `vs-clj.*`, `vs-src.*`) reads `<tmp>`; an output or copied-file placeholder reads as
+itself; nothing else is rewritten. CONDITIONS: `WASMTIME_BIN` set (the bash's run then keeps one thread: THE DEFAULT
+MESH is §5a group 6's), `VS_LIB_STREAM=0` and `VS_EVE_STREAM=0` (THE LIBRARY STREAM and THE SERVED STREAM, the Java
+prelude served among them, off: the front composes every library in front, as the bash then does),
+`VS_COMPILE_CACHE=0` except the cache rows, `VS_COMPILE_JOBS=2` for both sides, a scratch TMPDIR, each side its own
+`VS_SRC_CACHE`. The sample: the 60 smallest discovered test files that neither take THE MACRO ROUTE nor reach the
+vendored eve (by the merged bash's macro_source and lib_chain) plus all 12 files under `test/vs/main/fixtures/`.
+
+| verb (corpus)                                                                              | argvs | equal | differ | bash total · median | native total · median | when (ET), load        |
+| ------------------------------------------------------------------------------------------ | ----- | ----- | ------ | ------------------- | --------------------- | ---------------------- |
+| `count` (every file `vs test --list` discovers on this tree)                               | 740   | 740   | 0      | 538 s · 0.70 s      | 469 s · 0.58 s        | 9:39–9:56 PM, 3–13     |
+| `compile <f> --print-sources` vs the bash's compose_argv                                   | 740   | 740   | 0      | 1,290 s (oracle)    | 1,287 s · 1.7 s       | 9:59–10:21 PM, 5–11    |
+| `compile <f> -o <out>` (the sample)                                                        | 72    | 72    | 0      | 605 s · 3.8 s       | 1,390 s · 12.2 s      | 9:57–10:31 PM, 2–9     |
+| `run <f>` (the sample)                                                                     | 72    | 70    | 2 → 1  | 634 s · 4.3 s       | 926 s · 7.0 s         | 10:04–10:30 PM, 5–9    |
+| `eval <f>` (the sample)                                                                    | 72    | 71    | 1      | 665 s · 5.0 s       | 1,190 s · 11.9 s      | 11:47 PM–12:18 AM, 1–5 |
+| run / eval / `-e` / `<f>.vs` / compile options, usage errors                               | 37    | 34    | 3      | 129 s · 2.2 s       | 226 s · 2.1 s         | 11:47–11:53 PM, 2–4    |
+| `detranspile` (11 argvs) and `dwarf` (5) on bash-built modules                             | 16    | 16    | 0      | 0.28 s median       | 0.76 s median ¹       | 12:02–12:05 AM, 3      |
+| `src` / `src!` (list, print, json, find, refs, callers, overview, status, replace, remove) | 15    | 15    | 0      | 11 s · 0.75 s       | 26 s · 1.7 s          | 12:13–12:14 AM, 4      |
+| the compile cache ON: compile, the same again (served), `--sourcemap` twice, run           | 5     | 5     | 0      | 13 s                | 50 s (served: 0.68 s) | 12:14–12:15 AM, 4      |
+
+¹ each tool's first run compiled it (53 s, 51 s). The `run` row's two differences: `base.vs` lost a race on vs-aot's
+build lock (below; fixed, re-run equal at 12:18 AM with the changed fixtures: compile 4/4, run 3/4), and `deps.clj`,
+the named difference below — the `eval` row's one difference is the same file.
+
+**Named differences** (each measured): (1) `vs run|eval` of a program whose git coordinate cannot be fetched: both exit
+3, the bash silently — compile_here's `git_prefetch … || exit 3` exits the shell while its stderr is redirected into
+the run's compile.err, which the EXIT trap removes unread (its comment: "stops here, named") — the front prints the
+reason (`vs: git dependency https://example.com/r.git at abc123: cannot be fetched (…)`); repro `bin/vs run
+test/vs/main/fixtures/app/deps.clj` → rc 3, empty stderr. (2) A token after the file of `vs compile`: the bash's
+split_file_args takes it as a program argument and drops it (`compile smb.vs --no-validate -o o` compiles); the front
+refuses an unknown option (exit 2) — groups 1–2's deliberate difference, and `--print-sources` is the front's own. (3) A
+trap: wasmtime prints its error and a wasm backtrace, which trap_frames maps through the source map; vs-load prints
+`vs-load: trap: call stack exhausted (or a native fault)` and no frames, so there are none to map (both exit 134).
+
+**What stays, named:** THE MACRO ROUTE (a program or library whose read keeps a defmacro compiles in THE SESSION,
+vs-embed over a `:redef` dev image — exit 69 here, waits on records loaded natively, §5 C4); THE SERVED STREAM for an
+eve program (exit 69 unless VS_EVE_STREAM=0; Python's toolchain/served-stream) and the Java prelude served and THE
+LIBRARY STREAM (not served: their libraries are composed in front, as under VS_EVE_STREAM=0 / VS_LIB_STREAM=0 — slower,
+the same program); THE DEFAULT MESH and THE MESH LINK (§5a group 6: where the bash would mesh — workers > 1, no
+VS_INLINING, no WASMTIME_BIN — the front says `vs: no mesh host in the native front (§5a group 6): running on one
+thread` and runs one thread); the REPL verbs, test, edit, inspect, mesh (THE WAIT, groups 5–6); `detranspile --dsl`
+(wasm2wat's reading: exit 69 where wasm2wat is on PATH, the bash's exit 4 where it is not); trap frames (above);
+stats_render's pretty mode (the rows pass through raw, as the bash's default).
+
+**Wall clock, where it goes** (12:20 AM ET, load 1.1–1.5, three fresh one-function programs, the same module from
+both): the front's compile without validation or map 1.6–1.8 s against the bash's validated 1.7–1.8 s; `vs-aot
+--build` of the new module 5.1–5.9 s (the C emitter and cc, object cache warm); the built program's run 25–33 ms
+against `wasmtime run`'s 509–604 ms. So the native compile's extra ~5 s is the validation's build, which the program's
+native run then reuses; `count` is faster natively (0.58 s against 0.70 s median).
+
+**Gaps found, with repros** (wasmtime 45.0.1 and the native engine alike, the shipped pair):
+
+1. A byte string whose FIRST byte is 0x01 is not `string?` and `str` drops that byte — the runtime reads it as a symbol:
+   `(def a (str (char 1) "ab"))` → `(string? a)` false, `(count (str a))` 2, `(str "x" a)` `"xab"`; a NUL inside a
+   string survives `str`. Two consequences met here: a record stream (tag 1 first) joined with str/join reached the link
+   one byte short and boot.vs pairlink stopped `die 92` (fixed: `vs.main.fs/append-file`); and **vs.crypto/sha256-hex
+   refuses one input in 256** — every input whose digest begins with 0x01: `(vs.crypto/sha256-hex "178")` throws
+   `vs.crypto: expected bytes …` (sha256 `01d54579…`); the front's `vs src` stopped there on compose.vs's digest
+   `014b9884…` (fixed: vs.main.build hexes the digest by `.charCodeAt`). vs.crypto still refuses an INPUT led by 0x01.
+   (`9a5029ee6b`'s message and fs.vs first blamed NUL bytes; CORRECTED, the discriminator is the first byte.)
+2. A library namespace named `vs.*` cannot call a Java class's statics: `(ns vs.slpprobe) (defn s [ms] (Thread/sleep ms)
+   ms)` required by a one-line program → `X 2 0 1537 No such namespace: Thread`, rc 75; the same library named
+   `xx.slpprobe` prints 300, rc 0 (`System/` the same). front.vs reads the environment and hands Thread/sleep in.
+3. vs-aot answers exit 75 `build: being built (lock): <key>.lock` while another process emits the same module (it does
+   not wait); MEASURED at 10:21 PM when the run A/B's first native build of the CP18 core met the compile A/B's. The
+   front waits for the lock to go and asks again (`vs.main.build/aot-build`).
+4. Mine, fixed: `vs.main/context` held no memo and the validation dereferenced it — a NullPointerException after every
+   link (RUN-TRIP form 513 of the front); and the first windowed compile joined records through `str` (gap 1).
+
+**Stream 5's front commits** (the 27 to scripts/vs-wasm-leg since `4cf8c5784b`). Accommodated: `bcb7673fb4` and
+`19c244dc19` (`--workers N`, its checks, the usage text, the one-thread conditions; the mesh run itself stays, above),
+`77dc9780e7` (the tool key without the launcher), `6ce9f63ef8` (the last window first; receipts from the last window),
+`87e1f87f62` (eve.text's roots), `7ed64258a2` (macro_live — THE MACRO ROUTE reads #? arms, comments and strings; the
+`--workers` fast path is bin/vs's), `9ae660469b` (the REPL map with clojure.test's runtime), `c67d1de2e9`'s map-source
+key, `657ea979b6`'s mesh-link cache-key line, `f4e8b4f410` / `fef35ceb07` / `f56cc42354` (VS_F3j, VS_ROW, VS_BYTEROW
+among THE COMPILER'S SWITCHES), `a9fa7bee3f` (no python3 on the run path: the front reads ns forms and module needs in
+VS), `21e12e9e5e` (the builder hashed once: the digest memo), `10f679cadb` (CP18: the pair A/B'd against).
+Remain (named above): `31f3d05ddb`, `21a7b4fdd8` (THE LIBRARY STREAM), `73818d8cf8`, `938daee7c4` (the Java prelude
+served), `4fcb6d4795` (a served compile's map), `f88c35337e`, `dde8d176b6`, `657ea979b6`, `f3a2113565`, `00d794f3d7`,
+`f97fa80a74` (the mesh link, the default mesh, its trap frames and run cache), `697279a14f` (vs-embed --if-stale),
+`3314983067` (THE SESSION's breadcrumbs and the boot snapshot); `57cc6336b1` is the self-test's.
+
+**main_test**: `bin/vs test -v main_test` — `PASS vs/main_test.vs (189 passed, 0 failed)`, VS-TEST files=1 pass=1 fail=0
+walled=0, 80 s, 12:24–12:25 AM ET on the final bytes (81 s at 12:18 AM before the re-indent): the work verbs planned as `{:do …}`, `--workers` and THE DEFAULT MESH's count,
+program arguments as the bash's code drops `-q`/`--`, macro_live's answers (the bash's awk on 15 texts × 2 dialects),
+`--print-sources` on two fixtures, the usage text (66 lines since `bcb7673fb4`; the 6 reds the UI-hosts agent measured
+on `3ad13fb268` fit this text — its line count and the five `--help` spellings compared to the heredoc — derived from
+the test, not re-run on their tree). Its bound is 600 s now: the compile walled 180 s at load 13. The fixtures
+`deps.clj` and `util.clj` pass clj-kondo v2025.10.23 (9 warnings → 0) by a namespace-local `:clj-kondo/config` in the
+ns form's attr-map; the bash's readers answer as on the old bytes (only ns_form_src and code_text, which echo the text,
+carry it), vs.main's readers agree with them on the new bytes (the composition driver test/vs/main/ab.vs, 17 functions × 3 files,
+12:21–12:23 AM), `--print-sources` on all 12 fixtures 12/12, and the compile / run / eval rows include them (re-run at
+12:18 AM; the attr-map's continuation lines were then re-indented, whitespace only, before the readers' re-check). `scripts/check-js` and `scripts/check-wasm-ratchet` OK;
+clj-kondo over `test/vs/main/fixtures` 0 warnings; `dprint check` of this file OK (dprint 0.65.0, @dprint/markdown
+0.29.0). Not run here: cljfmt (the fleet's fmt-check; executing its downloaded binary was refused in this session),
+splint and carve.
 
 ## Stream 5's requests of 2026-11-23, answered (11:42–11:57 PM ET)
 
@@ -58,8 +186,11 @@ globals, so it is pure over the files it reads; vs.main reads no host state itse
 (`-S*`, `-M`, `-X`, `-T`, `-A`, `-P`, `-J*`, `-m`, `-i`, `-r`, `--report`, `-`, `--`: `cli_clj` / `clj_main`), `<file>.vs`,
 no argument — each verb's options as vs.cli option specs read by `vs.cli/parse-opts`, its errors answered in the bash's
 words and exit codes. `vs --help` and `vs test --help` are the bash's texts byte for byte (main_test reads them out of
-scripts/vs-wasm-leg and compares). Program arguments after the file pass through verbatim, `--` and `-q` included
-(`vs run f.vs a -- -- b` → `("a" "--" "--" "b")`). THE WAIT: a verb whose work needs the compiler in the running image
+scripts/vs-wasm-leg and compares). ~~Program arguments after the file pass through verbatim, `--` and `-q` included
+(`vs run f.vs a -- -- b` → `("a" "--" "--" "b")`).~~ **CORRECTED (groups 3–4, below):** the bash's split_file_args
+drops `-q`, `--quiet` and `--` after the file too (its header's PROGRAM ARGUMENTS says verbatim; the code is what
+runs) — `vs run sm.vs a -- -- b` prints `args ("a" "b")` from both fronts, measured by execution; the first claim was
+read from the header, never run. THE WAIT: a verb whose work needs the compiler in the running image
 or a host process (compile, run, eval, -e, count, test, detranspile, dwarf, src, mesh, edit, inspect, the REPL, the clj
 grammar's runs) is parsed and checked as the bash checks it, then answered by a stub naming what it waits on (the §5a
 group that ports the work; the first text also named C2's boot from records — removed at the merge, C2 being decided

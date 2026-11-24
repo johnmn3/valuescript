@@ -247,14 +247,17 @@
     (vec (mapcat (fn [l] (map (fn [m] (.slice m 1 (dec (.-length m)))) (re-seq #"\"[^\"]*\"" l))) lines))))
 
 (defn eve-vs-roots
-  "eve_vs_roots: eve's src and its hosts.edn :vs adapter roots, absolute, in order; [] without an eve tree (VS_EVE_ROOT,
+  "eve_vs_roots: eve's src, eve.text's src (<vsroot>/vendor/eve-text/src: the rope vs.src-api holds a buffer in; eve's
+   own pin carries none) and eve's hosts.edn :vs adapter roots, absolute, in order; [] without an eve tree (VS_EVE_ROOT,
    else <vsroot>/vendor/eve, holding hosts.edn)."
   [ctx]
   (let [eve (or (env ctx "VS_EVE_ROOT") (str (:vsroot ctx) "/vendor/eve"))
-        hosts (str eve "/hosts.edn")]
+        hosts (str eve "/hosts.edn")
+        text (str (:vsroot ctx) "/vendor/eve-text")]
     (if-not (file? ctx hosts)
       []
-      (into (if (directory? ctx (str eve "/src")) [(str (fs/cd-pwd (:pwd ctx) eve) "/src")] [])
+      (into (vec (concat (when (directory? ctx (str eve "/src")) [(str (fs/cd-pwd (:pwd ctx) eve) "/src")])
+                         (when (directory? ctx (str text "/src")) [(str (fs/cd-pwd (:pwd ctx) text) "/src")])))
             (for [r (hosts-vs-strings (or (read-source ctx hosts) ""))
                   :when (and (not= r "") (directory? ctx (str eve "/" r)))]
               (fs/cd-pwd (:pwd ctx) (str eve "/" r)))))))
@@ -264,10 +267,18 @@
   [ctx k]
   (vec (for [d (fs/colon-fields (env ctx k)) :when (directory? ctx d)] (fs/strip-one-slash d))))
 
+(declare lib-roots*)
+
 (defn lib-roots
   "lib_roots: the roots a required namespace is found under, in order — the program's own directory (VS_SOURCE_DIR),
    VS_CLJ_ROOTS, the git libraries' roots (VS_GIT_ROOTS), <vsroot>/src, each libs/<lib>/src beside the tree, each
    vendored library under <vsroot>/vendor/cljs/, VS_CLJS_ROOTS, VS_LIB_ROOTS, then eve's (eve-vs-roots)."
+  [ctx]
+  (memo ctx [:lib-roots (:vsroot ctx) (:pwd ctx)
+             (map (fn [k] (env ctx k)) ["VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_GIT_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_EVE_ROOT"])]
+        (fn [] (lib-roots* ctx))))
+
+(defn- lib-roots*
   [ctx]
   (let [own (env ctx "VS_SOURCE_DIR")]
     (vec (concat (when (and own (directory? ctx own)) [(fs/strip-one-slash own)])
@@ -287,7 +298,7 @@
 
 (defn eve-internal-requirer?
   "eve_internal_requirer: may the file `file` require eve.* — it lies in VS's own trees (src, test, test-hosts, specs
-   under <vsroot>) or in eve's (VS_EVE_ROOT, else the vendored tree). A scratch copy is read where it came from
+   under <vsroot>), in eve's (VS_EVE_ROOT, else the vendored tree) or in eve.text's (<vsroot>/vendor/eve-text). A scratch copy is read where it came from
    (VS_PROGRAM_COPY → VS_PROGRAM_SOURCE; `vs run`'s VS_RUN_COPY → VS_SOURCE_DIR)."
   [ctx file]
   (if (or (nil? file) (= file ""))
@@ -300,7 +311,7 @@
           f (fs/absolute (:pwd ctx) f)
           v (:vsroot ctx)]
       (boolean (some (fn [d] (when (directory? ctx d) (fs/under? f (fs/cd-pwd (:pwd ctx) d))))
-                     [(str v "/src") (str v "/test") (str v "/test-hosts") (str v "/specs") eve])))))
+                     [(str v "/src") (str v "/test") (str v "/test-hosts") (str v "/specs") eve (str v "/vendor/eve-text")])))))
 
 (defn- eve-ns? [ns] (or (= ns "eve") (str/starts-with? ns "eve.")))
 
@@ -356,6 +367,12 @@
    serve, is not a library here."
   [ctx file]
   (nth (chain-step ctx file [#{} []]) 1))
+
+(defn foreign-dir-pairs
+  "foreign_dirs as [[host guest] …]: the requiring file's own directory (VS_SOURCE_DIR, else the working directory)
+   at /vs1-src, the working directory at /vs1-cwd."
+  [ctx]
+  [[(or (env ctx "VS_SOURCE_DIR") (:pwd ctx)) "/vs1-src"] [(:pwd ctx) "/vs1-cwd"]])
 
 (defn foreign-dirs
   "foreign_dirs: the two preopens a compile reads foreign modules through — the requiring file's own directory
