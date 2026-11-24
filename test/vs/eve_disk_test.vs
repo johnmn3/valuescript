@@ -76,7 +76,7 @@
   (let [b (binary 1 0 255 195 40 128)]
     (is (= [238 219 40 6 1 0 255 195 40 128] (ed/eve-bytes b)))
     (is (= [238 219 40 0] (ed/eve-bytes (binary))))
-    (let [big (apply binary (map #(mod (* 7 %) 256) (range 200)))
+    (let [big (binary (byte-array (map #(unchecked-byte (mod (* 7 %) 256)) (range 200))))
           e (ed/eve-bytes big)]
       (is (= 205 (count e)))
       (is (= [238 219 40 200 1 0 7 14] (subvec e 0 8)) "a run past 127 bytes takes a two-byte varint")

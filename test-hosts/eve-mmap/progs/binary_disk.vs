@@ -18,7 +18,9 @@
 (defn hex [v] (apply str (map #(let [s "0123456789abcdef"] (str (subs s (quot % 16) (inc (quot % 16))) (subs s (mod % 16) (inc (mod % 16))))) v)))
 
 (def payload (binary 1 0 255 195 40 128))
-(def big (apply binary (map #(mod (* 7 %) 256) (range 200))))
+;; a binary of a byte-array piece: (apply binary xs) walls past 3 pieces on this pin (binary-native.md §7.1.6, named)
+(defn bin-of [xs] (binary (byte-array (map unchecked-byte xs))))
+(def big (bin-of (map #(mod (* 7 %) 256) (range 200))))
 (def jvm-payload [0 1 2 253 254 255 128 127])
 
 ;; eve's JVM (af8fd4e), MEASURED 2026-11-24 2:24 AM ET (binary_disk_jvm.clj chunk): (ch/bytes-of (ch/pack {:b payload})),
@@ -60,7 +62,7 @@
       ;; (header, digest, tables, the MAP root), so the chunk built here equals eve's chunk/pack only if the node does
       (let [node (subvec (ed/eve-bytes b) 2)
             off 86
-            chunk (apply binary (concat (subvec jvm-chunk 0 off) node (subvec jvm-chunk (+ off (count node)))))]
+            chunk (bin-of (concat (subvec jvm-chunk 0 off) node (subvec jvm-chunk (+ off (count node)))))]
         (fact "node" (hex node))
         (ok "chunk: the node = eve's JVM chunk's bytes node (28060100ffc32880)" (= (hex node) "28060100ffc32880"))
         (ok "chunk: = eve's JVM chunk/pack of {:b payload}, byte for byte" (= (ubytes chunk) jvm-chunk))
