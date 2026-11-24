@@ -7,6 +7,37 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## §5a's remainder: every bash function and its vs.main home (10:40 AM ET, 2026-11-24)
+
+MEASURED: scripts/vs-wasm-leg now holds **151** functions (`grep -oE '^[a-z_][a-z0-9_]*\(\)'`; §5a's 132 was an
+earlier count). 121 were named in vs.main's sources (measured before the mesh unit above) in one spelling or the other (`foo_bar` / `foo-bar`); the other 30,
+each read:
+
+| bash function                                                | vs.main home, or why none                                                                                          |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `art_sha_prime`, `content_shas`, `vs_tool_stamp`             | `vs.main.build/file-sha` and `memo`: one digest memo a run, keyed by path, size and mtime                          |
+| `compile_bytes`                                              | `compile-here`'s `bytes` (inline)                                                                                  |
+| `compile_cache_trim`                                         | `compile-cache-put` (inline: the newest 64 kept past 80)                                                           |
+| `head_c`                                                     | `.slice` (inline)                                                                                                  |
+| `link_err_policy`, `unres_count_line`                        | `unres-policy`; run-program's `unresolved callees: n` line                                                         |
+| `rpath_abs`, `rpath_rel`                                     | `vs.main.fs/absolute`, `relative`                                                                                  |
+| `ns_read`                                                    | `vs.main.read`                                                                                                     |
+| `window_argv`                                                | `builder-argv`                                                                                                     |
+| `run_leg`                                                    | `compile-here`'s in-process arm (`run-module … compile`)                                                           |
+| `session_done`                                               | `compile-session`'s `done`                                                                                         |
+| `mod_args`                                                   | none: THE IMAGE is wasmtime's `.cwasm`; natively the module's object is the image                                  |
+| `cli_embed`, `cli_embed_cwasm`                               | none: VS_CLI_HOST=embed (the builder under vs-embed) has no meaning natively; THE SESSION's embedder is `embedder` |
+| `mesh_trace_rebase`                                          | none: Python, for transform.py's module, which the native front does not make (the mesh unit below)                |
+| `stats_pretty_on`, `stats_render`                            | none: the terminal's pretty mode; the raw rows pass, the bash's default off a terminal                             |
+| `detranspile_dsl`                                            | none: wasm2wat's reading; exit 69 where wasm2wat is on PATH (run.vs header)                                        |
+| `self_test`                                                  | none: the bash's own assertions; vs.main's are test/vs/main_test.vs                                                |
+| `eve_stream_mint`, `eve_stream_ready`                        | none: THE SERVED STREAM for an eve program (toolchain/served-stream, Python); compile-here stops naming it         |
+| `macro_image_link`                                           | none yet: the session-image unit above (the mesh port's encode arms)                                               |
+| `edit_compile`, `edit_page`, `edit_program`, `serve_program` | none yet: `vs edit` is THE WAIT (group 6); its hosts' argv is `edit-host-argv`                                     |
+| `inspect_program`                                            | none yet: `vs inspect` (the unit above)                                                                            |
+
+Named but still a stub: `launch_repl` (THE WAIT: repl/vs-repl is Python), `cli_edit`, `cli_inspect`.
+
 ## `vs inspect` re-derived: the named block (bb, eve's tree) is not real at this pin; the host is Python (10:31 AM ET, 2026-11-24)
 
 STATUS carried "inspect: blocked on bb and eve's tree". Re-derived on this box: `bb --version` → babashka v1.13.229 on
