@@ -141,7 +141,6 @@ struct imod {
   uint32_t ndata, nelem;
   idata *data;
   ielem *elem;
-  uint8_t *edropped;
   vsmod_desc desc;
   module mod;
   vs_inst *I;
@@ -678,7 +677,7 @@ static uint32_t run(ifn *F, val *R, const uint32_t *pc, int depth, int *odepth, 
   OP(TINIT) {
     vs_table *t = I->tables[pc[1]];
     const ielem *el = &M->elem[pc[2]];
-    uint32_t d = S(3).ui, s = S(4).ui, n = S(5).ui, sl = M->edropped[pc[2]] ? 0 : el->n;
+    uint32_t d = S(3).ui, s = S(4).ui, n = S(5).ui, sl = I->edropped[pc[2]] ? 0 : el->n;
     if ((uint64_t) s + n > sl || (uint64_t) d + n > t->size) vs_trap(I, "out of bounds table access");
     for (uint32_t k = 0; k < n; k++) {
       int32_t f = el->items[s + k];
@@ -687,7 +686,7 @@ static uint32_t run(ifn *F, val *R, const uint32_t *pc, int depth, int *odepth, 
     pc += 6;
     NEXT;
   }
-  OP(EDROP) M->edropped[pc[1]] = 1; pc += 2; NEXT;
+  OP(EDROP) I->edropped[pc[1]] = 1; pc += 2; NEXT;
 
   /* ---- i32 ---- */
   OP(I32_EQZ) WI(1, S(2).i == 0); pc += 3; NEXT;
@@ -941,7 +940,7 @@ static imod *ir_read(const uint8_t *map, size_t size, const char *path) {
   }
   M->nelem = r32(&r);
   M->elem = calloc(M->nelem + 1, sizeof *M->elem);
-  M->edropped = calloc(M->nelem + 1, 1);
+  d->nelem = M->nelem;
   for (uint32_t e = 0; e < M->nelem; e++) {
     M->elem[e].kind = r32(&r);
     M->elem[e].table = r32(&r);
@@ -1100,7 +1099,7 @@ static void ir_init(imod *M) {
   for (uint32_t g = M->ngi; g < M->ng; g++) *M->gp[g] = ceval(M, M->ginit[g]);
   for (uint32_t e = 0; e < M->nelem; e++) {
     const ielem *el = &M->elem[e];
-    if (el->kind == 2) { M->edropped[e] = 1; continue; }
+    if (el->kind == 2) { I->edropped[e] = 1; continue; }
     if (el->kind != 0) continue;
     uint32_t o = (uint32_t) ceval(M, el->off);
     vs_table *t = I->tables[el->table];
@@ -1109,7 +1108,7 @@ static void ir_init(imod *M) {
       int32_t f = el->items[k];
       t->e[o + k] = f < 0 ? 0 : (uint32_t) f < M->nfi ? &I->fimp[f] : &I->frefs[(uint32_t) f - M->nfi];
     }
-    M->edropped[e] = 1;
+    I->edropped[e] = 1;
   }
   for (uint32_t s = 0; s < M->ndata; s++) {
     if (!M->data[s].active) continue;

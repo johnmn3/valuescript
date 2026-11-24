@@ -9,10 +9,11 @@ package spike.modc;
 //
 // Scope (M1-M3, vsmod.h ABI 3): numeric ops, memory (defined or imported), atomics with wait/notify, locals and
 // globals (defined or imported), structured control, calls (an import through its bound vs_ref, in its own instance),
-// call_indirect, table.get/set/size/grow/fill over funcref tables (defined or imported) and active element segments,
+// call_indirect, table.get/set/size/grow/fill/copy/init and elem.drop over funcref tables (defined or imported) and
+// element segments (active, passive, declarative),
 // exceptions (exnref: tags defined or imported, throw, throw_ref, try_table with all four catch kinds), references
 // (ref.null, ref.is_null, ref.func), select/drop, data segments, the start function, every import and export kind.
-// Refused, named: SIMD, GC types, table.init/copy and elem.drop, multi-result functions. A module this class cannot
+// Refused, named: SIMD, GC types, multi-result functions. A module this class cannot
 // compile stays on the interpreter tier.
 //
 //   ModC <module.wasm> <out.c> [--split K] [--names <file>]
@@ -583,7 +584,10 @@ public final class ModC {
         }
         for (int e = 0; e < m.elementSection().elementCount(); e++) {
             Element el = m.elementSection().getElement(e);
-            if (!(el instanceof ActiveElement)) continue; // passive and declarative: only table.init reads a passive one (refused)
+            if (el instanceof PassiveElement) continue; // read by table.init (Fn.tableInit) until an elem.drop
+            // an active segment is applied and then dropped, a declarative one dropped at once (the spec's instantiation)
+            out.append("  I->edropped[").append(e).append("] = 1;\n");
+            if (!(el instanceof ActiveElement)) continue;
             ActiveElement ae = (ActiveElement) el;
             int t = ae.tableIndex();
             out.append("  { uint32_t o = (uint32_t) ").append(constExpr(ae.offset(), 'i')).append("; vs_table *const tb = I->tables[")
@@ -701,7 +705,8 @@ public final class ModC {
                 .append(ntables()).append(", TMIN, TMAX, ").append(tagimports.size()).append(", ").append(ntags())
                 .append(", TAGN, ").append(hasMem).append(", ").append(memImported).append(", ").append(memInit)
                 .append("u, ").append(memMax).append("u, ").append(shared).append(", ").append(segs.length)
-                .append(", vsmod_init, ").append(start).append("};\n");
+                .append(", vsmod_init, ").append(start).append(", ").append(m.elementSection().elementCount())
+                .append("u};\n");
         out.append("__attribute__((visibility(\"default\"))) const vsmod_desc *vsmod_describe(void) { return &DESC; }\n");
         return out.toString();
     }
@@ -1314,10 +1319,57 @@ public final class ModC {
                             + "for (uint32_t k = 0; k < tn; k++) tb_->e[td + k] = (const vs_ref *) " + v + "; }");
                     return;
                 }
+                case TABLE_COPY: { // operands: destination table, source table; both ranges checked before any entry moves
+                    String n = top(0), s = top(1), d = top(2);
+                    pop();
+                    pop();
+                    pop();
+                    line("{ vs_table *const td_ = I->tables[" + in.operand(0) + "], *const ts_ = I->tables[" + in.operand(1)
+                            + "]; uint32_t td = (uint32_t) " + d + ", ts = (uint32_t) " + s + ", tn = (uint32_t) " + n
+                            + "; if ((uint64_t) ts + tn > ts_->size || (uint64_t) td + tn > td_->size) "
+                            + "vs_trap(I, \"out of bounds table access\"); "
+                            + "memmove((void *) (td_->e + td), ts_->e + ts, (size_t) tn * sizeof *td_->e); }");
+                    return;
+                }
+                case TABLE_INIT: { // operands: element segment, table
+                    String n = top(0), s = top(1), d = top(2);
+                    pop();
+                    pop();
+                    pop();
+                    tableInit((int) in.operand(0), (int) in.operand(1), d, s, n);
+                    return;
+                }
+                case ELEM_DROP:
+                    line("I->edropped[" + in.operand(0) + "] = 1;");
+                    return;
                 default:
                     if (load(op, in) || store(op, in) || numeric(op) || atomic(op, in)) return;
                     throw new Unsupported("opcode " + op + " in function " + idx);
             }
+        }
+
+        // table.init: a passive segment's entries as this instance's refs (an active or declarative one is dropped from
+        // instantiation on, so it has none); the source range is checked against the segment's length, 0 once dropped,
+        // and the destination against the table, both before any entry is written
+        void tableInit(int seg, int tab, String d, String s, String n) {
+            Element el = m.elementSection().getElement(seg);
+            StringBuilder b = new StringBuilder("{ vs_table *const tb_ = I->tables[" + tab + "]; uint32_t td = (uint32_t) " + d
+                    + ", ts = (uint32_t) " + s + ", tn = (uint32_t) " + n + ", sl = I->edropped[" + seg + "] ? 0u : ");
+            int len = el instanceof PassiveElement ? el.initializers().size() : 0;
+            b.append(len).append("u; if ((uint64_t) ts + tn > sl || (uint64_t) td + tn > tb_->size) "
+                    + "vs_trap(I, \"out of bounds table access\");");
+            if (len > 0) {
+                b.append(" const vs_ref *const it_[").append(len).append("] = {");
+                for (int k = 0; k < len; k++) {
+                    Instruction init = el.initializers().get(k).get(0);
+                    if (init.opcode() == OpCode.REF_FUNC) b.append(fref((int) init.operand(0)));
+                    else if (init.opcode() == OpCode.REF_NULL) b.append('0');
+                    else throw new Unsupported("element initializer " + init.opcode());
+                    b.append(k + 1 < len ? ", " : "");
+                }
+                b.append("}; for (uint32_t k = 0; k < tn; k++) tb_->e[td + k] = it_[ts + k];");
+            }
+            line(b.append(" }").toString());
         }
 
         boolean load(OpCode op, AnnotatedInstruction in) {

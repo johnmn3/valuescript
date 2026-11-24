@@ -915,6 +915,7 @@ static vs_inst *instantiate_with(const module *m, vs_thread *thr, binder_fn bind
     I->tags[t] = tg;
   }
   I->dropped = zalloc(d->ndata, 1);
+  I->edropped = zalloc(d->nelem, 1);
   if (d->has_memory && !d->memory_imported && !(I->memory = memory_new(d->mem_initial, d->mem_max, d->mem_shared))) {
     if (why) *why = strdup("cannot reserve its memory");
     refused("%s: cannot reserve its memory", m->path);

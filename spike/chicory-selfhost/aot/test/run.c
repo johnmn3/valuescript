@@ -286,6 +286,15 @@ int main(int argc, char **argv) {
         char *x[] = {arg};
         tiers("traps", l, x, 1);
       }
+    } else if (!strcmp(cs, "tablecopy")) { /* the copies and inits, then each of its traps (a letter, its argv[1]) */
+      prep("tablecopy");
+      tiers("tablecopy", "tablecopy", 0, 0);
+      for (char k = 'a'; k <= 'k'; k++) {
+        char l[32], arg[2] = {k, 0};
+        snprintf(l, sizeof l, "tablecopy-%c", k);
+        char *x[] = {arg};
+        tiers("tablecopy", l, x, 1);
+      }
     } else if (!strcmp(cs, "args-exit")) {
       prep("args-exit");
       char *x[] = {"a", "b"};

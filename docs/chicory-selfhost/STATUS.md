@@ -7,6 +7,40 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## ModC: table.copy, table.init and elem.drop — tablecopy on every tier, aot/test/run 158 passed, 0 failed (10:23–10:24 AM ET, 2026-11-24)
+
+Branch `native-modc` (from `84a1630608`). This box: 4 cores, two other agents running heavy jobs (one-minute load 5.5 at
+the start, 10.1 at the end). Private `VS_AOT_CACHE` in the scratchpad. `aot/build` 10:23:44–10:24:08 AM ET.
+
+The C emitter's named refusal "opcode TABLE_COPY" is closed. ModC compiles, with the spec's semantics:
+
+- **table.copy** (between any two funcref tables, imported or defined): both ranges checked in 64 bits before any entry
+  moves (`out of bounds table access`), then one `memmove` of the entry pointers, so an overlapping copy is right in
+  either direction;
+- **table.init**: a passive segment's entries made the instance's refs at the call (`ref.func` → its `vs_ref`,
+  `ref.null` → 0); the source range checked against the segment's length — 0 once dropped — and the destination
+  against the table, both before any write;
+- **elem.drop**, and the instantiation's drops: an active segment is dropped once applied, a declarative one at once,
+  so a later non-empty table.init of either traps, as wasmtime's does.
+
+The dropped flags are the instance's, so the interpreted and compiled functions of one instance (the mixed and promoted
+tiers) see one state: **ABI 5** (`aot/vsmod.h`) adds `vsmod_desc.nelem` and `vs_inst.edropped`, allocated by vs-load's
+instantiate; vs-interp's TINIT/EDROP now read and write `I->edropped` (before: a per-module array the compiled tier could
+not see).
+
+`aot/test/tablecopy.wat` grew from one line of output to the module's whole cover, each compared with wasmtime 45.0.1 on
+the interp, native, mixed and promoted tiers: copies within and across tables, overlap in both directions (by five
+entries and by one), table.init at an offset into a segment with `ref.null` entries, zero-length copies and inits at the
+table's and the segment's ends, a copy into a grown table, elem.drop twice; and eleven traps (`aot/test/run` passes a
+letter): copy past the destination, past the source, init past the segment, past the table, after elem.drop, of an active
+segment, of a declarative one, d + n past 2^32, a zero-length copy at size + 1, a zero-length init at len + 1, and a trap
+after an in-range init whose effect was printed.
+
+| run (10:24 AM ET, private cache)          | result                                                                              |
+| ----------------------------------------- | ----------------------------------------------------------------------------------- |
+| `aot/out/test-run tablecopy`              | **48 passed, 0 failed** (12 runs × 4 tiers; 10:24:08–10:24:13)                      |
+| `aot/out/test-run` (every case, the tier) | **158 passed, 0 failed**, no skip (before: 111 passed, one skip; 10:24:26–10:24:44) |
+
 ## The two native harnesses, run with wasm-tools installed (coordinator, 10:18 AM ET, 2026-11-24)
 
 C4's last-gap section (below) left `aot/test/run` and `embed-ab` unrun for want of wasm-tools. Installed: wasm-tools

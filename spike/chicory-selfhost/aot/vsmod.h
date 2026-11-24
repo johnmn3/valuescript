@@ -25,7 +25,8 @@
 #include <stdint.h>
 #include <string.h>
 
-#define VSMOD_ABI 4u /* 4: every global's type and mutability (gsigs), checked at binding */
+#define VSMOD_ABI 5u /* 4: every global's type and mutability (gsigs), checked at binding; 5: element segments'
+                           * dropped flags (nelem, edropped: table.init and elem.drop) */
 #define VSMOD_PAGE 65536u
 /* The address window reserved for every memory on 64-bit hosts: any i32 address plus any u32 offset plus the widest
  * access lands inside it, so a module built with VS_GUARD needs no explicit bounds check on a load or store — an
@@ -68,6 +69,8 @@ struct vs_inst {
   uint8_t *dropped;                /* per data segment: dropped (data.drop, or an active segment once applied) */
   vs_thread *thr;
   void *host;                      /* the loader's */
+  uint8_t *edropped;               /* per element segment: dropped (elem.drop, or an active or declarative segment
+                                    * once the instance is initialized) */
 };
 
 enum { VSMOD_FUNC = 0, VSMOD_TABLE = 1, VSMOD_MEMORY = 2, VSMOD_GLOBAL = 3, VSMOD_TAG = 4 };
@@ -98,6 +101,7 @@ typedef struct {
   uint32_t ndata;
   void (*init)(vs_inst *);         /* globals' initial values, element segments, then active data segments */
   int32_t start;                   /* the Wasm start function's index, or -1 */
+  uint32_t nelem;                  /* element segments (I->edropped's size) */
 } vsmod_desc;
 
 /* Provided by the loader (exported from its executable; modules link against them at dlopen). */
