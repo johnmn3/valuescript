@@ -109,3 +109,27 @@ fired there. On this program the honest PAR A/B is under VS_F6=0 (VS_ROW unset):
 and the only parallel path is PAR's, over `(vec (partition-all n lines))`. The par_collatz / par_lines probes are not
 A' shapes (no partition-all over a split-lines def; F is not a unit-def chunk fold), so their VS_PAR=0 rows are
 sequential. That matches collatz: VS_PAR=0 4w 34,309 ms against PAR 1w 34,192 ms.
+
+## A/B on one builder, VS_F6=0, VS_ROW unset (2026-11-24, 1:40-1:58 PM ET)
+
+Builder 2584197d49401e07 (the old base's PAR + HOFDATA pair, box-local; NOT a -z build, since a -z builder needs a
+stream-1 landing). vanilla_stream.vs was compiled twice on that one builder: seq_van (VS_PAR=0) and par_van (PAR on).
+Chunk-lines are 250,000, as in the ladder. Every row started behind the calm gate (load1 < 3 at start; the per-row load1
+line was lost with the log). Every hash equals cfast's (m5 3499125e058dcd12, v500k 0dbaefdd9d9be356). fold-ms is the
+program's MAIN line.
+
+| file  | w | seq_van fold-ms | par_van fold-ms | split-ms (caller, both) |
+| ----- | - | --------------- | --------------- | ----------------------- |
+| v500k | 1 | 2731            | 2636            | ~700                    |
+| v500k | 4 | 2674            | 1463            | ~700                    |
+| m5    | 1 | 27366           | 26314           | ~7000-7400              |
+| m5    | 4 | 26644           | 10300           | ~7000-7400              |
+
+- VS_PAR=0 4w equals 1w here (2674 vs 2731; 26644 vs 27366). With F6 off nothing else parallelises the site, which
+  confirms that the earlier PAR-off 4w speedup was F6 arm A'.
+- PAR 1w costs nothing against seq (1w par ≤ seq on both files).
+- Scaling: m5 4w/1w is 2.55× (20 units of 250,000 lines over 4 workers). v500k's 1.80× is bounded by its 2 units,
+  since 2 chunks can reach 2× at most. Part of the old "1.8–2×" was the unit count, not the allocator.
+- Under VS_F6=0 the caller's split-lines (7 s at m5) is sequential, so whole-run ns/row at m5 4w is about
+  (469 + 7393 + 10300) ms / 5M ≈ 3,630 ns/row (phases), against seq's ≈ 6,820. The next lever for this shape is
+  the caller split, which F6's A' already avoids. PAR composes with A' only where A' does not take the site.
