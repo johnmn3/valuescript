@@ -3941,3 +3941,49 @@ message (543a9020ac) and this log at 11:09 — corrected here. The rule I broke 
 re-derived before it is fixed; I fixed the first from one log line.
 **NAMED, NOT FIXED (toolchain):** a harvested form that frames a closure another form holds gets a span-less
 record, caught only at the link. Until it is fixed, the text's seal (one SHA-256 of the file) stays in the fold.
+
+### Nov 24, 3:00–3:20 PM ET — CP20 item: a view's mapcat over a range stops at the quota (core.vs prog-h-xv-cat-range) — UNPROVEN on a pair (wind-down)
+
+**Re-derived** (`vs run --workers 1|4`, VS_COMPILE_CACHE=0, the task's probe `d3q.vs`: bytes for the first output of
+`(sequence (mapcat (fn [_] (range n))) [1 2 3])`):
+
+| pair                                   | n = 100,000 (1st / 2nd run) | 10,000    | 1,000   |
+| -------------------------------------- | --------------------------- | --------- | ------- |
+| CP18 (a1e26109, this tree's committed) | 45–48 MB                    | 4,361,184 | 463,552 |
+| CP19 (cdacfd502aad9537, w=4)           | 4,822,960 / 2,713,008       | 133,232   | 47,136  |
+| CP19, w=1                              | 4,863,920 / 2,713,008       | 133,232   | 47,136  |
+
+The same CP19 run: `(first (seq (range 100000)))` 2,691,152 B, a `reduce` over `(range 100000)` stopped at the first
+element 4,672 B. **The producer:** prog-h-hof-xfcat handed a range to `(prog--seq y)`. A range of up to 2^20 numbers is a
+kind-1 generator carrier whose thunk builds EVERY number into one builder (prog-h-coll-range's eager arm), so the seq
+was the whole inner range before prog-h-xv-cat-seq's quota test ran once. The quota (D3 unit 2) works; its input was
+already expanded.
+
+**Fix** (core.vs): `prog-h-xv-cat-range` reads a kind-1 carrier by its numbers — start + k·step, read as
+prog-h-reduce-range reads them (num-long over slots 5–7) — through the stages, stopping at the quota and parking
+kind 3 (the carrier and its next index); prog-h-hof-xfcat takes it for any kind-1 input; prog-h-xv-resume drains a
+kind-3 cell. Clojure's cat is `(reduce rrf result input)` and LongRange's reduce walks its numbers without a seq, so
+this is Clojure's reading, for transduce / into / eduction too (no cell there: the whole range, no builder).
+No arena or scratch: the park is the existing cell.
+
+**Harvest** (THE SESSION, builder a1e26109, 365 s at load 27–29, 0 E rows): RECORDS-CHANGED prog-h-xv-cat-range (new),
+prog-h-hof-xfcat, prog-h-xv-resume — and two forms I did not edit, prog--all-ns--0 and prog--remove-ns--1: the
+session compiled `(prog-h-ns-gone)` as a call where their 3535c2e5 records had it inlined (leaf "gone" → leaf
+vs.core/prog-h-ns-gone). Same meaning; committed as written (procedure §1.5). The rest are `pos` line shifts.
+`records.py check`: stale 0 · doubled 0.
+
+**JVM Clojure 1.12.0** (`clojure -M`, the probe's printed outputs): every first output 0; ROW1 true · ROW2 [0 0 1 0 1 2] ·
+ROW3 300 · ROW4 [[0 1] [2 0] [1 2]] · ROW5 [0 0 1 0 1 2 0 1 2 3] · ROW6 [0 1 2] · ROW7 5870 · ROW8 100 ·
+ROW9 (take 70 of (mapcat #(range % 1000 7)) [3 5]) 3 10 … 486 · ROW10 `(transduce (mapcat range) + 0 [10 100000 3])`
+4999950048 · ROW11 `(into [] (comp (mapcat #(range % -5 -2)) (take 9)) [4 6])` [4 2 0 -2 -4 6 4 2 0] · ROW12
+java.lang.Long · ROW13 eduction [0 1 2 0 1 2 3] · ROW14 [33 27 100]. Not yet compared on VS: no pair carries the fix.
+
+**Not proven — wind-down.** No dev image of these records on the box (CP19's :redef link, started 2:54 PM by
+another seat, ended without writing its cache), so THE SESSION could not serve the forms, and the probe pair was not
+started. **Next step, one probe pair:** with CP19's kernel leg 6cc7602c in src/vs/kernel/wasm/kernel.wasm for the link
+and land only (this tree holds CP18's ad3b0e7f; /home/user/w/kleg's cc4bbbed is P8's older leg, not the one these
+records were linked with), then the shipped kernel restored: `records.py linkstream vs/records <P>/stream` ·
+`KERNEL_KEYSTREAM=1 byform-link <P>/link <P>/stream` · `byform-land <P>/link <this commit>` · then with
+`VALUESCRIPT_PATH=<P>/link/land/valuescript.wasm`: `vs run --workers 1 d3q.vs` (bar: flat in n, < 1 MB at 100,000),
+the ROW probe against the JVM lines above, and `vs test` of tatwd_d3_bars (bar 76/76; CP19 75/1), tatwd_u2_kernel_rows,
+tatwd_u3_view, d2_stream_alloc (unchanged against CP19, measured the same way).
