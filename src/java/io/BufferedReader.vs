@@ -4,7 +4,17 @@
    past it (then `Mark invalid`), the LF owed after a CR-ended readLine skipped by the next read and saved with a
    mark, the large-read bypass of read(cbuf off len). State keys: :in :cb (the buffer, a vector of code points)
    :nc nChars :nx nextChar :mk markedChar (-1 unmarked, -2 invalidated) :lim readAheadLimit :slf skipLF
-   :mslf markedSkipLF :cap cb.length :closed." {:vs/lang true}
+   :mslf markedSkipLF :cap cb.length :closed.
+   THE TEXT BUFFER (fast-lines): over a reader that answers `-readText` (InputStreamReader, FileReader: :rt, its fn,
+   looked up once), an unmarked BufferedReader whose code-point buffer is empty keeps what it read as ONE STRING, :tb,
+   read from byte :tp (the language's own namespaces index strings in bytes; \\n and \\r are ASCII, and no UTF-8
+   continuation byte is either). readLine finds the line's end with vs.core/rt-str-find (natively) and answers
+   (rt-ssub tb tp e): one string a line, no code point vector, no per-character step. :cr caches the next \\r at or past
+   :tp (-1 not known), so a file with none is searched for one once a buffer. `-readLines` (vs.interop/line-seq's
+   batch) answers every whole line left in the buffer at once — clojure.string/split-lines of their bytes, a line
+   view whose strings are made only when read — when no lone \\r can be among them. Every other method (read, skip,
+   ready, mark, reset, close) first moves the rest of :tb into the code-point buffer (spill!), so each keeps the
+   JDK's algorithm exactly." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.nio.charset.Charset :as cs]
@@ -14,7 +24,80 @@
   "a BufferedReader's fields over the reader `in`, buffer size `sz`"
   [in sz]
   (if (<= sz 0) (i/throw! "java.lang.IllegalArgumentException" "Buffer size <= 0"))
-  {:in in :cb [] :nc 0 :nx 0 :mk -1 :lim 0 :slf false :mslf false :cap sz :closed false})
+  {:in in :cb [] :nc 0 :nx 0 :mk -1 :lim 0 :slf false :mslf false :cap sz :closed false
+   :rt (if (i/-object? in) (i/-own-method (i/class-name-of in) "-readText") nil) :tb nil :tp 0 :cr -1})
+
+;; ── the text buffer (fast-lines) ───────────────────────────────────────────────────────────────────────────────────
+;; Byte positions, read with the byte rows vs.core/rt-str-find, rt-str-find-last, rt-str-byte-at and rt-ssub.
+;; MEASURED (fast-lines probe, box 2026-11-24): `.indexOf` here answered a CHAR index on non-ASCII text ("héllo;1\n":
+;; 7, the byte is 8), which no byte slice pairs with.
+(def -text-chunk 1048576)
+
+(defn- text-mode?
+  "can readLine read the text buffer: a -readText reader, unmarked, the code-point buffer empty"
+  [s]
+  (and (some? (get s :rt)) (< (get s :mk) 0) (>= (get s :nx) (get s :nc))))
+
+(defn- spill
+  "the state with the text buffer's rest moved into the code-point buffer (the JDK algorithm's own state)"
+  [s]
+  (let [tb (get s :tb)]
+    (if (nil? tb)
+      s
+      (let [tp (get s :tp)
+            cps (if (< tp (count tb)) (cs/-code-points (vs.core/rt-ssub tb tp (count tb))) [])]
+        (assoc s :tb nil :tp 0 :cr -1 :cb cps :nx 0 :nc (count cps))))))
+
+(defn- spill! [st] (let [s @st] (if (nil? (get s :tb)) s (let [s2 (spill s)] (reset! st s2) s2))))
+
+(defn- refill
+  "the state with a fresh text buffer, or nil at end of input (the state then has none)"
+  [st s]
+  (loop [k 0]
+    (let [t ((get s :rt) (get s :in) -text-chunk)]
+      (cond (nil? t) (do (reset! st (assoc s :tb nil :tp 0 :cr -1)) nil)
+            (= 0 (count t)) (recur (inc k))
+            :else (let [s2 (assoc s :tb t :tp 0 :cr -1)] (reset! st s2) s2)))))
+
+(defn- next-cr
+  "the next \\r at or past p in s's text buffer, (count tb) when none; the state carries it"
+  [s p]
+  (let [c (get s :cr)]
+    (if (>= c p)
+      c
+      (let [tb (get s :tb) i (vs.core/rt-str-find tb "\r" p)] (if (nil? i) (count tb) i)))))
+
+(defn- text-line
+  "readLine over the text buffer: [line terminated?], line nil at end of input"
+  [st omit0]
+  (loop [acc nil omit omit0]
+    (let [s @st
+          s (if (or (nil? (get s :tb)) (>= (get s :tp) (count (get s :tb)))) (refill st s) s)]
+      (if (nil? s)
+        [(if (and (some? acc) (> (count acc) 0)) acc nil) false]
+        (let [tb (get s :tb) n (count tb) tp (get s :tp)
+              p (if (and omit (= 10 (vs.core/rt-str-byte-at tb tp))) (inc tp) tp)]
+          (if (>= p n)
+            (do (reset! st (assoc s :tp p :slf false)) (recur acc false))
+            (let [nl (vs.core/rt-str-find tb "\n" p)
+                  nl (if (nil? nl) n nl)
+                  cr (next-cr s p)
+                  e (min nl cr)]
+              (if (< e n)
+                (let [line (vs.core/rt-ssub tb p e)]
+                  (reset! st (assoc s :tp (inc e) :slf (= e cr) :cr cr))
+                  [(if (nil? acc) line (str acc line)) true])
+                (do (reset! st (assoc s :tp n :slf false :cr cr))
+                    (recur (if (nil? acc) (vs.core/rt-ssub tb p n) (str acc (vs.core/rt-ssub tb p n))) false))))))))))
+
+(defn- last-whole
+  "the end (exclusive) of the last whole line at or past p in tb whose next line is not empty — so split-lines
+   (which drops a trailing run of empty lines) answers every line readLine would — or p when there is none"
+  [tb p]
+  (let [e (vs.core/rt-str-find-last tb "\n")]
+    (if (or (nil? e) (< e p))
+      p
+      (loop [e e] (if (and (> e p) (= 10 (vs.core/rt-str-byte-at tb (dec e)))) (recur (dec e)) (if (> e p) (inc e) p))))))
 
 (defn- ensure-open [s] (if (get s :closed) (r/-closed!) s))
 
@@ -42,6 +125,7 @@
   "BufferedReader.read(): the next code point, -1 at end of input"
   [this]
   (let [st (r/-st this)]
+    (spill! st)
     (loop []
       (let [s (ensure-open @st)]
         (cond
@@ -86,7 +170,7 @@
   "read(cbuf, off, len) as code points: one read1, then more while the underlying reader is ready"
   [this len]
   (let [st (r/-st this)]
-    (ensure-open @st)
+    (ensure-open (spill! st))
     (let [v (read1 st len)]
       (if (nil? v)
         nil
@@ -110,7 +194,9 @@
 (defn -read-line
   "BufferedReader.readLine(ignoreLF, term): [line terminated?] — line nil at end of input"
   [this ignore-lf]
-  (let [st (r/-st this)]
+  (let [st (r/-st this) s0 (ensure-open @st)]
+    (if (text-mode? s0)
+      (text-line st (or ignore-lf (get s0 :slf)))
     (loop [acc nil omit (or ignore-lf (get (ensure-open @st) :slf))]
       (let [s (ensure-open @st)
             s (if (>= (get s :nx) (get s :nc)) (let [s2 (fill s)] (reset! st s2) s2) s)]
@@ -126,11 +212,37 @@
               (do (reset! st (assoc s :nx (inc e) :slf (= 13 (c-at s e))))
                   [(cs/-from-code-points acc) true])
               (do (reset! st (assoc s :nx e))
-                  (recur acc false)))))))))
+                  (recur acc false))))))))))
+
+(defn -read-lines
+  "`-readLines` (vs.interop/line-seq's batch): the whole lines left in the text buffer, at least one, as one
+   clojure.string/split-lines — or the next line alone, as readLine reads it — nil at end of input"
+  [this]
+  (let [st (r/-st this) s (ensure-open @st)]
+    (cond
+      ;; a subclass (LineNumberReader) keeps its own readLine: its lines one at a time, through it
+      (not= "java.io.BufferedReader" (i/class-name-of this))
+        (let [l (i/invoke this "readLine")] (if (nil? l) nil [l]))
+      (not (text-mode? s))
+        (let [l (first (-read-line this false))] (if (nil? l) nil [l]))
+      :else
+      (let [s (if (or (nil? (get s :tb)) (>= (get s :tp) (count (get s :tb)))) (refill st s) s)]
+        (if (nil? s)
+          nil
+          (let [tb (get s :tb) tp (get s :tp)
+                tp (if (and (get s :slf) (= 10 (vs.core/rt-str-byte-at tb tp))) (inc tp) tp)
+                s (assoc s :tp tp :slf false)
+                e (last-whole tb tp)
+                cr (if (> e tp) (next-cr s tp) 0)]
+            (reset! st s)
+            (if (or (<= e tp) (< cr e))
+              (let [l (first (-read-line this false))] (if (nil? l) nil [l]))
+              (do (reset! st (assoc s :tp e :cr cr))
+                  (str/split-lines (vs.core/rt-ssub tb tp e))))))))))
 
 (defn -ready [this]
   (let [st (r/-st this)
-        s (ensure-open @st)
+        s (ensure-open (spill! st))
         s (if (get s :slf)
             (let [s (if (and (>= (get s :nx) (get s :nc)) (in-ready? (get s :in))) (fill s) s)]
               (if (< (get s :nx) (get s :nc))
@@ -143,7 +255,7 @@
 (defn -skip [this n]
   (if (< n 0) (i/throw! "java.lang.IllegalArgumentException" "skip value is negative"))
   (let [st (r/-st this)]
-    (ensure-open @st)
+    (ensure-open (spill! st))
     (loop [left n]
       (if (<= left 0)
         n
@@ -161,7 +273,7 @@
 
 (defn -mark [this limit]
   (if (< limit 0) (i/throw! "java.lang.IllegalArgumentException" "Read-ahead limit < 0"))
-  (let [s (ensure-open @(r/-st this))]
+  (let [s (ensure-open (spill! (r/-st this)))]
     (reset! (r/-st this) (assoc s :lim limit :mk (get s :nx) :mslf (get s :slf)))
     nil))
 
@@ -177,7 +289,7 @@
     (if (get s :closed)
       nil
       (do (i/invoke (get s :in) "close")
-          (reset! (r/-st this) (assoc s :closed true :cb []))
+          (reset! (r/-st this) (assoc s :closed true :cb [] :tb nil))
           nil))))
 
 ;; ── THE TEXT MODE (lane D2, 2026-11-23): a window over decoded text, no buffer ───────────────────────────────────────
@@ -246,4 +358,5 @@
              "mark"          (dm -mark)
              "reset"         (dm -reset)
              "close"         (dm -close)
-             "lines"         -lines}})
+             "lines"         -lines
+             "-readLines"    -read-lines}})
