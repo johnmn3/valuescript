@@ -59,7 +59,7 @@
     (testing "read twice, it is the same lines"
       (is (= (vec c) (vec c))))
     (testing "reduce: with an init, without one, and stopped by reduced"
-      (is (= 16 (reduce (fn [n l] (+ n (count l))) 0 c)))
+      (is (= 18 (reduce (fn [n l] (+ n (count l))) 0 c)))   ;; 3 + 4 + 5 + 0 + 6 (JVM Clojure 1.12.0 over the same five lines)
       (is (= "a;1bb;2ccc;3dddd;5" (reduce str c)))
       (is (= ["a;1" "bb;2"] (reduce (fn [acc l] (if (= (count acc) 2) (reduced acc) (conj acc l))) [] c))))
     (testing "map, filter, into, sequence over it"
