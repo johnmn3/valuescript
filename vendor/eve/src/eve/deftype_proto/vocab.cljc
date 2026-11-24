@@ -146,7 +146,7 @@
   ;; same body with the unqualified name and gets the same disposition
   ;; (its group is dropped by the proto map's Object entry, here its
   ;; toString and equals are re-homed as below)
-  (let [object? #(contains? (hash-set 'java.lang.Object 'Object) (:protocol %))
+  (let [object? #(contains? '#{java.lang.Object Object} (:protocol %))
         ms (mapcat :methods (filter object? parsed-protos))
         equiv? (some (fn [{:keys [protocol methods]}]
                        (or (= 'IEquiv protocol)
@@ -338,7 +338,7 @@
    as a JVM deftype's impls. Answers {:impls [{:protocol :methods}] :print
    (fn form, from IPrintWithWriter's -pr-writer, or nil)}."
   [parsed-protos]
-  (let [object? #(contains? (hash-set 'Object 'java.lang.Object) (:protocol %))
+  (let [object? #(contains? '#{Object java.lang.Object} (:protocol %))
         {objects true others false} (group-by (comp boolean object?) parsed-protos)
         print (some (fn [{:keys [protocol methods]}]
                       (when (= 'IPrintWithWriter (strip-cljs-core protocol))
@@ -593,9 +593,7 @@
       (if (:cached? field-spec)
         ;; Cached fields use normal set! (they're real JVM/JS fields)
         form
-        ;; an in-place write noted for a redo-log commit (eve.deftype-proto.alloc/note-write!)
-        (list 'do (list 'eve.deftype-proto.alloc/note-write! 'offset__)
-              (sio-write-expr field-spec 'offset__ (:offset field-spec) val-expr))))
+        (sio-write-expr field-spec 'offset__ (:offset field-spec) val-expr)))
 
     ;; Recurse into forms
     (seq? form)
@@ -612,26 +610,11 @@
       (meta form))
     :else form))
 
-#?(:jolt
-   (defn- body-symbols
-     "Every symbol in form, at any depth."
-     [form]
-     (cond (symbol? form) #{form}
-           (seq? form) (reduce into #{} (map body-symbols form))
-           (vector? form) (reduce into #{} (map body-symbols form))
-           (map? form) (reduce into #{} (map body-symbols (concat (keys form) (vals form))))
-           (set? form) (reduce into #{} (map body-symbols form))
-           :else #{})))
-
 (defn transform-method-body
-  "Wrap method body with field-read let-bindings and set! rewriting. On jolt a method binds only the fields its body
-   names: each binding is a slab read the compiler cannot drop (EveHashMap's valAt read cnt and root-off on every
-   lookup, ~7% of atom-$-get-map-1k, 2026-11-23 ET); a field the body never names is never read by it."
+  "Wrap method body with field-read let-bindings and set! rewriting."
   [body fields field-map]
-  (let [rewritten (map #(rewrite-set!-forms % field-map) body)
-        field-read-bindings #?(:jolt (let [used (body-symbols rewritten)]
-                                       (field-bindings (filter #(contains? used (symbol (:name %))) fields)))
-                               :default (field-bindings fields))]
+  (let [field-read-bindings (field-bindings fields)
+        rewritten (map #(rewrite-set!-forms % field-map) body)]
     (if (empty? field-read-bindings)
       rewritten
       (list (apply list 'let field-read-bindings (vec rewritten))))))

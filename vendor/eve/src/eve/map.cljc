@@ -12,10 +12,10 @@
 
    Uses eve/deftype macro: CLJ protocol names, auto-translated on CLJS."
   (:refer-clojure :exclude [hash-map
-                            aget aset alength object-array unsigned-bit-shift-right volatile! vswap! transient
+                            aget alength unsigned-bit-shift-right volatile! vswap! transient
                             persistent! conj! long bytes])
   (:require
-   [eve.host :refer [field aget aset alength object-array unsigned-bit-shift-right volatile! vswap! transient
+   [eve.host :refer [field aget alength unsigned-bit-shift-right volatile! vswap! transient
                      persistent! conj! long bytes]]
    [eve.slab-io :as slab]
    [eve.deftype-proto.alloc :as alloc]
@@ -37,9 +37,7 @@
    [eve.type-readers]
    [eve.vec :as evec]
    [eve.codec :as codec]
-   [eve.digest :as dg]
-   #?(:jolt [jolt.scheme :as scheme])
-   #?(:jolt [eve.region :as region])))
+   [eve.digest :as dg]))
 
 ;;=============================================================================
 ;; Shared Constants
@@ -89,48 +87,17 @@
 (def ^:private key-memo (enc/new-cache))
 (def ^:private ^:const KEY-MEMO-MAX 4096)
 
-;; Integers of the same magnitude are one HAMT key (codec §8, (= 5 5N)) but
-;; not one object, so they cannot use the identity-keyed keyword memo. A
-;; value-indexed array (host number, 0..4095) is exact and does not use
-;; Clojure =, which would also treat 1 and 1.0 as one key on some hosts.
-(def ^:private ^:const INT-KEY-MEMO-N 4096)
-; the tag is a JVM array class: ClojureCLR's reader is :cljr and
-; cannot resolve [Ljava.lang.Object; (bb test:cljr, 2026-11-23).
-(def ^:private #?(:clj ^{:tag "[Ljava.lang.Object;"} int-key-memo
-                  :default int-key-memo)
-  (object-array INT-KEY-MEMO-N))
-
-#?(:jolt
-   (do
-     ;; jolt: a small non-negative integer key's memo slot in one Chez call (the integer?/number?/neg?/</aget
-     ;; checks priced ~60 ns a lookup): the slot's pair, nil where it is still empty, or miss for any other key
-     (scheme/eval-string
-      "(define (eve-map-int-memo-ref k memo n miss)
-         (if (and (fixnum? k) (fx>= k 0) (fx< k n)) (vector-ref (jolt-array-vec memo) k) miss))")
-     (def ^:private int-memo-ref* (scheme/proc "eve-map-int-memo-ref"))
-     (def ^:private int-memo-miss (Object.))))
-
 (defn- key-bytes+hash
   "The [kb kh] a HAMT lookup needs for k."
   [k]
-  (if-let [p #?(:jolt (let [p (int-memo-ref* k int-key-memo INT-KEY-MEMO-N int-memo-miss)]
-                        (when-not (identical? p int-memo-miss) p))
-                :default nil)]
-    p
-    (if (keyword? k)
-      (or (enc/cache-get key-memo k)
-          (let [kb (serialize-key-bytes k)
-                pair [kb (portable-hash-bytes kb)]]
-            (enc/cache-put! key-memo k pair KEY-MEMO-MAX)
-            pair))
-      (if (and (integer? k) (number? k) (not (neg? k)) (< k INT-KEY-MEMO-N))
-        (or (aget #?(:clj ^{:tag "[Ljava.lang.Object;"} int-key-memo :default int-key-memo) (int k))
-            (let [kb (serialize-key-bytes k)
-                  pair [kb (portable-hash-bytes kb)]]
-              (aset #?(:clj ^{:tag "[Ljava.lang.Object;"} int-key-memo :default int-key-memo) (int k) pair)
-              pair))
-        (let [kb (serialize-key-bytes k)]
-          [kb (portable-hash-bytes kb)])))))
+  (if (keyword? k)
+    (or (enc/cache-get key-memo k)
+        (let [kb (serialize-key-bytes k)
+              pair [kb (portable-hash-bytes kb)]]
+          (enc/cache-put! key-memo k pair KEY-MEMO-MAX)
+          pair))
+    (let [kb (serialize-key-bytes k)]
+      [kb (portable-hash-bytes kb)])))
 
 (defn- serialize-val-bytes
   "Serialize a value to bytes (platform-specific).
@@ -412,29 +379,6 @@
                   (recur (inc i) (+ sp entry-size) (+ dp entry-size)))))))
         dst-off))))
 
-;; jolt: the same-size replace (a counter's swap) as two Chez calls around the alloc! (replace-geom* /
-;; replace-write*): its dispatched reads, copy and writes were ~8% of atom-swap-counter there (profile q5,
-;; 2026-11-23 ET). The same block, the same bytes; any other case is copy-node-replace-kv!.
-#?(:jolt (declare ^:private replace-geom* ^:private replace-write*))
-#?(:jolt
-   (defn- copy-node-replace-kv-fast!
-     [sio src-off data-bm node-bm data-idx kh kb vb]
-     (let [g (replace-geom* sio src-off data-bm node-bm data-idx (bytes-length kb) (bytes-length vb))]
-       (if (neg? g)
-         (copy-node-replace-kv! sio src-off data-bm node-bm data-idx kh kb vb)
-         (let [nsize (unsigned-bit-shift-right g 32)
-               kv-pos (bit-and g 0xFFFFFFFF)
-               dst-off (slab/alloc! sio nsize)
-               hoff (+ (hashes-start-off node-bm) (* data-idx 4))]
-           (when-not (true? (replace-write* sio dst-off src-off nsize kv-pos kb vb kh hoff))
-             (slab/copy-block! sio dst-off 0 src-off 0 nsize)
-             (slab/write-i32! sio dst-off kv-pos (bytes-length kb))
-             (slab/write-bytes! sio dst-off (+ kv-pos 4) kb)
-             (slab/write-i32! sio dst-off (+ kv-pos 4 (bytes-length kb)) (bytes-length vb))
-             (slab/write-bytes! sio dst-off (+ kv-pos 4 (bytes-length kb) 4) vb)
-             (slab/write-i32! sio dst-off hoff kh))
-           dst-off)))))
-
 (defn- copy-node-add-kv!
   "Copy a bitmap node, inserting a new KV at data-idx."
   [sio src-off src-data-bm new-data-bm node-bm
@@ -682,240 +626,6 @@
               ;; Unknown
               not-found))))))))
 
-#?(:jolt
-   (do
-     ;; jolt: walk a published HAMT in Chez. Each node is resolved once
-     ;; (eve-sio-at), then its words are plain-load-i32/u8 at base+field.
-     ;; Key bytes are compared in place against the array's bytevector.
-     ;; Same layout and answers as hamt-get-view (including the shift-30
-     ;; node-bit compatibility); a sio that is not a JvmSlabCtx under its
-     ;; logging wrappers returns the fallback sentinel and hamt-get keeps
-     ;; the portable view/words descent. Value bytes are deserialized in
-     ;; Clojure, as before.
-     (scheme/eval-string
-      "(begin
-         ;; the node helpers are macros (eval-string's top-level procedures are called, not inlined); a word load is a
-         ;; signed 32-bit fixnum, and the walk normalises kh to one once
-         (define-syntax eve-hamt-popc
-           (syntax-rules () ((_ n) (fxpopcount32 (fxand n #xFFFFFFFF)))))
-         (define-syntax eve-hamt-bitpos
-           (syntax-rules ()
-             ((_ kh shift)
-              (if (fx< shift 32) (fxsll 1 (fxand (fxsrl (fxand kh #xFFFFFFFF) shift) #x1f)) 1))))
-         (define-syntax eve-hamt-has-bit?
-           (syntax-rules () ((_ bm bit) (not (fxzero? (fxlogand bm bit))))))
-         (define-syntax eve-hamt-node-bit
-           (syntax-rules ()
-             ((_ dbm nbm kh shift)
-              (let ((bit (eve-hamt-bitpos kh shift)))
-                (if (and (fx= shift 30) (fx< kh 0)
-                         (not (eve-hamt-has-bit? dbm bit))
-                         (not (eve-hamt-has-bit? nbm bit)))
-                    (let ((old (fxsll bit 28)))
-                      (if (or (eve-hamt-has-bit? dbm old)
-                              (eve-hamt-has-bit? nbm old))
-                          old
-                          bit))
-                    bit)))))
-         (define-syntax eve-hamt-index
-           (syntax-rules () ((_ bm bit) (eve-hamt-popc (fxlogand bm (fx- bit 1))))))
-         ;; one node's step of the walk, over the word loads i32 / u8 and the byte read rb (macro keywords bound by the
-         ;; caller): on a JoltRegion with a fixnum base they are the open-coded #3%foreign-ref at base + address (the
-         ;; region resolved once per node), else the region's own ops (the same loads, each resolving the region).
-         ;; next descends to a child node at the next shift.
-         (define-syntax eve-hamt-bytes-eq
-           (syntax-rules ()
-             ((_ i32 u8 p bv n)
-              (let cmp ((j 0))
-                (cond
-                  ((fx>= j n) #t)
-                  ((fx<= (fx+ j 4) n)
-                   (if (fx= (fxand (i32 (fx+ p j)) #xFFFFFFFF)
-                            (bytevector-u32-ref bv j (endianness little)))
-                       (cmp (fx+ j 4))
-                       #f))
-                  (else
-                   (if (fx= (u8 (fx+ p j))
-                            (bytevector-u8-ref bv j))
-                       (cmp (fx+ j 1))
-                       #f)))))))
-         (define-syntax eve-hamt-step
-           (syntax-rules ()
-             ((_ i32 u8 rb a kh bv klen shift next)
-              (let ((nt (u8 a)))
-                (cond
-                  ((fx= nt 1)
-                   (let* ((dbm (i32 (fx+ a 4)))
-                          (nbm (i32 (fx+ a 8)))
-                          (bit (eve-hamt-node-bit dbm nbm kh shift)))
-                     (cond
-                       ((eve-hamt-has-bit? nbm bit)
-                        (next (i32 (fx+ a 12 (fx* (eve-hamt-index nbm bit) 4)))
-                              (fx+ shift 5)))
-                       ((eve-hamt-has-bit? dbm bit)
-                        (let* ((di (eve-hamt-index dbm bit))
-                               (hs (fx+ 12 (fx* 4 (eve-hamt-popc nbm))))
-                               (sh (i32 (fx+ a hs (fx* di 4)))))
-                          (if (not (fx= sh kh))
-                              jolt-nil
-                              (let* ((kvs (fx+ hs (fx* 4 (eve-hamt-popc dbm))))
-                                     (pos (let kvp ((i 0) (p kvs))
-                                            (if (fx= i di)
-                                                p
-                                                (let* ((kl (i32 (fx+ a p)))
-                                                       (vo (fx+ p 4 kl)))
-                                                  (kvp (fx+ i 1) (fx+ vo 4 (i32 (fx+ a vo))))))))
-                                     (kl (i32 (fx+ a pos))))
-                                (if (and (fx= kl klen)
-                                         (eve-hamt-bytes-eq i32 u8 (fx+ a pos 4) bv klen))
-                                    (let* ((vo (fx+ pos 4 kl))
-                                           (vl (i32 (fx+ a vo))))
-                                      (rb (fx+ a vo 4) vl))
-                                    jolt-nil)))))
-                       (else jolt-nil))))
-                  ((fx= nt 3)
-                   (if (not (fx= (i32 (fx+ a 4)) kh))
-                       jolt-nil
-                       (let ((cc (u8 (fx+ a 1))))
-                         (let clp ((i 0) (pos 8))
-                           (if (fx>= i cc)
-                               jolt-nil
-                               (let ((kl (i32 (fx+ a pos))))
-                                 (if (and (fx= kl klen)
-                                          (eve-hamt-bytes-eq i32 u8 (fx+ a pos 4) bv klen))
-                                     (let* ((vo (fx+ pos 4 kl))
-                                            (vl (i32 (fx+ a vo))))
-                                       (rb (fx+ a vo 4) vl))
-                                     (let ((vo (fx+ pos 4 kl)))
-                                       (clp (fx+ i 1)
-                                            (fx+ vo 4 (i32 (fx+ a vo))))))))))))
-                  (else jolt-nil))))))
-         (define (eve-hamt-walk rs dos bss off kh kb i32op u8op rbop)
-           (let* ((bv (jolt-array-vec kb)) (klen (bytevector-length bv)) (kh (eve-i32-i32 kh)))
-             (let loop ((off off) (shift 0))
-               (if (eqv? off -1)
-                   jolt-nil
-                   (eve-sio-at rs dos bss off 0 r a
-                     (let ((b (and (fixnum? a) (eve-region-base r))))
-                       (if b
-                           (let ((v (let-syntax ((i32 (syntax-rules () ((_ x) (#3%foreign-ref 'integer-32 b x))))
-                                                 (u8 (syntax-rules () ((_ x) (#3%foreign-ref 'unsigned-8 b x))))
-                                                 ;; an int32 value (EVE tag 3 at byte 2, 7 bytes) is read in place,
-                                                 ;; as eve.codec's decode reads it, without the byte array
-                                                 (rb (syntax-rules ()
-                                                       ((_ x n)
-                                                        (if (and (fx= n 7) (fx= (#3%foreign-ref 'unsigned-8 b (fx+ x 2)) 3))
-                                                            (#3%foreign-ref 'integer-32 b (fx+ x 3))
-                                                            (eve-region-rb r b x n))))))
-                                      (eve-hamt-step i32 u8 rb a kh bv klen shift loop))))
-                             (keep-live r)
-                             v)
-                           (let-syntax ((i32 (syntax-rules () ((_ x) (i32op r x))))
-                                        (u8 (syntax-rules () ((_ x) (u8op r x))))
-                                        (rb (syntax-rules () ((_ x n) (rbop r x n)))))
-                             (eve-hamt-step i32 u8 rb a kh bv klen shift loop)))))))))
-         ;; the walk's answer as the value: absent where the key is not there, an int32 the walk read in place, else
-         ;; (dec value-bytes sio) — eve.map's deserialize-value-bytes
-         (define (eve-hamt-get-val ctag ltag i32op u8op rbop fallback absent dec)
-           (let ((cd #f) (ld #f))
-             (lambda (sio root-off kh kb)
-               (eve-alloc-unwrap sio s ctag ltag cd ld
-                 (let* ((v (jrec*-vals s))
-                        (vb (eve-hamt-walk (vector-ref v 0) (vector-ref v 2) (vector-ref v 5)
-                                           root-off kh kb i32op u8op rbop)))
-                   (cond ((eq? vb jolt-nil) absent)
-                         ((fixnum? vb) vb)
-                         (else (dec vb sio))))
-                 fallback))))
-         ;; the same lookup from the map's header block at hoff: its root word (at roff, the plain load the root-off
-         ;; field reads) and the walk in one call
-         (define (eve-hamt-get-val-at ctag ltag i32op u8op rbop fallback absent dec roff)
-           (let ((cd #f) (ld #f))
-             (lambda (sio hoff kh kb)
-               (eve-alloc-unwrap sio s ctag ltag cd ld
-                 (let* ((v (jrec*-vals s)) (rs (vector-ref v 0)) (dos (vector-ref v 2)) (bss (vector-ref v 5))
-                        (root (eve-sio-at rs dos bss hoff roff r a
-                                (let ((b (and (fixnum? a) (eve-region-base r))))
-                                  (if b
-                                      (let ((x (#3%foreign-ref 'integer-32 b a))) (keep-live r) x)
-                                      (i32op r a)))))
-                        (vb (eve-hamt-walk rs dos bss root kh kb i32op u8op rbop)))
-                   (cond ((eq? vb jolt-nil) absent)
-                         ((fixnum? vb) vb)
-                         (else (dec vb sio))))
-                 fallback))))
-         ;; copy-node-replace-kv!'s same-size copy in two calls around its alloc!: (geom) the bitmap node at src's
-         ;; size and its data-idx'th pair's position, packed (size << 32 | pos), -2 where the new pair's size differs
-         ;; (the splice path), -1 where src is not in a JoltRegion here; (write) the node's bytes copied to dst and the
-         ;; pair and hash written over them, the plain stores slab/copy-block!, write-i32! and write-bytes! make, #t,
-         ;; or -1 before any write
-         (define-syntax eve-map-at
-           (syntax-rules ()
-             ((_ rs dos bss off b body)
-              (eve-sio-at rs dos bss off 0 r a
-                (let ((b (let ((rb (and (fixnum? a) (eve-region-base r)))) (and rb (fx+ rb a)))))
-                  (if b (let ((x body)) (keep-live r) x) -1))))))
-         (define (eve-map-replace-geom ctag ltag)
-           (let ((cd #f) (ld #f))
-             (lambda (sio src dbm nbm di klen vlen)
-               (eve-alloc-unwrap sio s ctag ltag cd ld
-                 (let ((v (jrec*-vals s)))
-                   (eve-map-at (vector-ref v 0) (vector-ref v 2) (vector-ref v 5) src b0
-                     (let-syntax ((i32 (syntax-rules () ((_ x) (#3%foreign-ref 'integer-32 b0 x))))
-                                  (u16 (syntax-rules () ((_ x) (#3%foreign-ref 'unsigned-16 b0 x)))))
-                       (let* ((dc (eve-hamt-popc dbm)) (cc (eve-hamt-popc nbm))
-                              (kvs (fx+ 12 (fx* 4 cc) (fx* 4 dc)))
-                              (skip (lambda (p) (let ((vo (fx+ p 4 (i32 p)))) (fx+ vo 4 (i32 vo)))))
-                              (pos (let loop ((i 0) (p kvs)) (if (fx= i di) p (loop (fx+ i 1) (skip p)))))
-                              (old (fx- (skip pos) pos)))
-                         (if (not (fx= old (fx+ 8 klen vlen)))
-                             -2
-                             (let* ((cached (u16 2))
-                                    (kvt (if (fx> cached 0)
-                                             cached
-                                             (let loop ((i 0) (p kvs))
-                                               (if (fx>= i dc) (fx- p kvs) (loop (fx+ i 1) (skip p)))))))
-                               (fxior (fxsll (fx+ kvs kvt) 32) pos)))))))
-                 -1))))
-         (define (eve-map-replace-write ctag ltag)
-           (let ((cd #f) (ld #f))
-             (lambda (sio dst src nsize pos kb vb kh hoff)
-               (eve-alloc-unwrap sio s ctag ltag cd ld
-                 (let* ((v (jrec*-vals s)) (rs (vector-ref v 0)) (dos (vector-ref v 2)) (bss (vector-ref v 5)))
-                   (eve-map-at rs dos bss src bs
-                     (eve-map-at rs dos bss dst bd
-                       (let* ((kbv (jolt-array-vec kb)) (vbv (jolt-array-vec vb))
-                              (kl (bytevector-length kbv)) (vl (bytevector-length vbv))
-                              (tmp (make-bytevector nsize)))
-                         (sa-foreign-bytes-ref! bs tmp nsize)
-                         (sa-foreign-bytes-set! bd tmp nsize)
-                         (#3%foreign-set! 'unsigned-32 bd pos kl)
-                         (when (fx> kl 0) (sa-foreign-bytes-set! (fx+ bd pos 4) kbv kl))
-                         (#3%foreign-set! 'unsigned-32 bd (fx+ pos 4 kl) vl)
-                         (when (fx> vl 0) (sa-foreign-bytes-set! (fx+ bd pos 8 kl) vbv vl))
-                         (#3%foreign-set! 'unsigned-32 bd hoff (bitwise-and kh #xFFFFFFFF))
-                         #t))))
-                 -1))))
-         #t)")
-     (def ^:private hamt-fallback (Object.))
-     (def ^:private hamt-absent (Object.))
-     (def ^:private hamt-val*
-       (let [tags (alloc/jolt-ctx-tags)]
-         ((scheme/proc "eve-hamt-get-val")
-          (nth tags 0) (nth tags 1)
-          region/plain-load-i32-op region/plain-load-u8-op region/read-bytes-op
-          hamt-fallback hamt-absent deserialize-value-bytes)))
-     (def ^:private hamt-val-at*
-       (let [tags (alloc/jolt-ctx-tags)]
-         ((scheme/proc "eve-hamt-get-val-at")
-          (nth tags 0) (nth tags 1)
-          region/plain-load-i32-op region/plain-load-u8-op region/read-bytes-op
-          hamt-fallback hamt-absent deserialize-value-bytes SABMAPROOT_ROOT_OFF_OFFSET)))
-     (def ^:private replace-geom*
-       (let [tags (alloc/jolt-ctx-tags)] ((scheme/proc "eve-map-replace-geom") (nth tags 0) (nth tags 1))))
-     (def ^:private replace-write*
-       (let [tags (alloc/jolt-ctx-tags)] ((scheme/proc "eve-map-replace-write") (nth tags 0) (nth tags 1))))))
-
 (defn- hamt-get
   "Find key k in HAMT rooted at root-off. Returns value or not-found.
    The descent resolves each node once and reads its words through
@@ -944,31 +654,9 @@
       not-found
       ;; kbkh is [kb kh]: both descents start at shift 0 when it has no third
       ;; element, so it is passed as it is (no per-lookup vector)
-      #?(:jolt
-         (let [v (hamt-val* sio root-off (nth kbkh 1) (nth kbkh 0))]
-           (cond
-             (identical? v hamt-fallback)
-             (if (alloc/node-viewable? sio)
-               (hamt-get-view sio root-off kbkh not-found)
-               (hamt-get-words sio root-off kbkh not-found))
-             (identical? v hamt-absent) not-found
-             :else v))
-         :default
-         (if (alloc/node-viewable? sio)
-           (hamt-get-view sio root-off kbkh not-found)
-           (hamt-get-words sio root-off kbkh not-found))))))
-
-#?(:jolt
-   (defn- hamt-get-at
-     "hamt-get of the map whose header block is at hdr-off: its root-off word and the walk in one Chez call (the
-      field's read was ~7% of atom-$-get-map-1k on jolt, profile q4, 2026-11-23 ET); the same answer."
-     [sio hdr-off k not-found]
-     (let [kbkh (key-bytes+hash k)
-           v (hamt-val-at* sio hdr-off (nth kbkh 1) (nth kbkh 0))]
-       (cond
-         (identical? v hamt-fallback) (hamt-get sio (slab/read-i32 sio hdr-off SABMAPROOT_ROOT_OFF_OFFSET) k not-found)
-         (identical? v hamt-absent) not-found
-         :else v))))
+      (if (alloc/node-viewable? sio)
+        (hamt-get-view sio root-off kbkh not-found)
+        (hamt-get-words sio root-off kbkh not-found)))))
 
 ;;=============================================================================
 ;; HAMT Assoc (unified)
@@ -1065,8 +753,7 @@
                     (if (and (== vl (bytes-length vb))
                              (slab/bytes-equal-at? sio root-off (+ val-off 4) vb))
                       [root-off false]
-                      [#?(:jolt (copy-node-replace-kv-fast! sio root-off data-bm node-bm data-idx kh kb vb)
-                          :default (copy-node-replace-kv! sio root-off data-bm node-bm data-idx kh kb vb))
+                      [(copy-node-replace-kv! sio root-off data-bm node-bm data-idx kh kb vb)
                        false]))
                   ;; Different key — push down
                   (let [kl (slab/read-i32 sio root-off pos)
@@ -1418,9 +1105,9 @@
   (withMeta [this m] this)
 
   clojure.lang.ILookup
-  (valAt [_ k] #?(:jolt (hamt-get-at sio__ offset__ k nil) :default (hamt-get sio__ root-off k nil)))
+  (valAt [_ k] (hamt-get sio__ root-off k nil))
   (valAt [_ k not-found]
-    #?(:jolt (hamt-get-at sio__ offset__ k not-found) :default (hamt-get sio__ root-off k not-found)))
+    (hamt-get sio__ root-off k not-found))
 
   clojure.lang.Associative
   (containsKey [_ k]
@@ -1510,6 +1197,8 @@
   (invoke [this k] (hamt-get sio__ root-off k nil))
   (invoke [this k nf] (hamt-get sio__ root-off k nf))
 
+  
+
   d/IDirectSerialize
   (-direct-serialize [this] offset__)
 
@@ -1531,6 +1220,8 @@
   ;; eve->clj's (map? v) branch cannot see this type on every host — on
   ;; jank the core predicates are false for Eve types — so the type
   ;; carries its own conversion, as the int-map and the sorted types do.
+  d/IPlain
+  (-plain [this] (into {} (map (fn [kv] [(d/eve->clj (key kv)) (d/eve->clj (val kv))])) (ecore/seq this)))
 
   ;; --- the JVM's (dropped on ClojureScript, but IEditableCollection; on the
   ;; CLR java.util.Map is dropped and Iterable is IEnumerable) ---
@@ -1538,7 +1229,7 @@
 
   java.lang.Iterable
   (iterator [this]
-    (clojure.lang.SeqIterator. (.seq this)))
+            (clojure.lang.SeqIterator. (.seq this)))
 
   java.util.Map
   (size [_] (int cnt))
@@ -1560,9 +1251,9 @@
   java.lang.Object
   (toString [this] (pr-str this))
   (equals [this other]
-    (clojure.lang.APersistentMap/mapEquals this other))
+          (clojure.lang.APersistentMap/mapEquals this other))
   (hashCode [this]
-    (enc/map-hash-code this))) ;; end eve/deftype
+            (enc/map-hash-code this))) ;; end eve/deftype
 
 ;;=============================================================================
 ;; Constructors
