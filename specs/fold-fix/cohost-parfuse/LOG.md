@@ -3640,3 +3640,26 @@ analyzer.vs or macros.vs.
 **The next relink carries exactly these two** (core.vs prog-h-line-chunks-of; analyzer.vs f6-apar-merge-once), the
 kernel and the emitter untouched: harvest of the two files, link, land; then phase_cost and the four programs at 4
 workers and 1.
+
+### 8:04–8:13 AM ET — pair R1b (the cut's frame raw, the merge's quot gone): the cut 11,815 ms -> 29 ms; the scoreboard
+
+Tree 70fe596fb4 · builder `d3a2aa402bbfdb71` · core `7f4a2bd03cca1617` · kernel leg 6cc7602c (unchanged). Harvest of
+core.vs and analyzer.vs 0 E rows, stale 0 · byform-link 357 s VALID · byform-land 198 s · SPEED-GATE 4.64 s against
+5.57 s, **0.83**. `probes/gen/phase_cost.vs`, one worker: slurp 18 ms · **cut 29 ms** (25 chunks; 11,815 before) · a
+20,000-line chunk walked 70 ms · its lengths summed 59 ms · each line split at `;` 548 ms.
+
+v500k fe8c15df, chunk 20,000, `vs mesh`, load 1.1–2.6, every answer be977f024144 = cfast's:
+
+| program      | fold-ms, 4 workers       | 1 worker | R1 before this relink | CP18                   | JVM 1.12.0, cold |
+| ------------ | ------------------------ | -------- | --------------------- | ---------------------- | ---------------- |
+| vanilla_main | 1,649 · 1,788 · 1,572    | 1,850    | 11,279–11,947         | 16–19 (the recognizer) | 468              |
+| twin_rename  | 1,816 · 1,745 · 1,639    | 1,876    | 11,641–11,921         | 18 (the recognizer)    | 554              |
+| twin_let     | 665 · 720 · 618          | 884      | did not compile       | 3,910–4,359            | 701              |
+| twin_parse   | 16,433 · 14,112 · 16,772 | 39,230   | not run               | 14,340–17,922          | 538              |
+
+Read plainly: the general path now folds the vanilla program in 1.6–1.8 s — 3.3 µs a row, eight times VSv1's rate,
+3.5 times a cold JVM, and still ~100 times the deleted recognizer's 17 ms. vanilla_main and twin_rename read the same
+(names are not matched); twin_let, the same computation with its lines let-bound, is 2.5 times FASTER than vanilla,
+and twin_parse 9 times slower: the spelling still decides the speed, so the generality bar is not met. vanilla gains
+10 % from four workers, twin_let 25 %, twin_parse 2.4–2.8x: the vanilla units are not running in parallel, or the
+time is on the caller. Next measured: the units and the merges apart (`probes/gen/unit_cost.vs`).
