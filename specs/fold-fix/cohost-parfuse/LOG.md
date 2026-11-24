@@ -3883,3 +3883,26 @@ unit's 28 ms toward 4; the fold's 555–637 ms at 4 workers toward ~350, the mer
   raw fields, the merge (written in place; next, through one table). Said plainly: the step and the table merge still
   read a FAMILY of shapes (a map of key -> vector of numbers, six combiners), and a program outside it — twin_parse:
   maps, a char loop — gets none of it and still takes 16 s.
+
+### 11:07–11:12 AM ET — R1d's link refused a record of mine; fixed at its source; charged
+
+R1d's harvest passed (analyzer.vs, core.vs, macros.vs: 544 s, 0 E rows, stale 0) and the link's first step stopped:
+
+    RECORDS-LINKSTREAM-STALE clo-598455a52ce57f93 (span matches no form of the current source)
+    linkstream: 1 stale records — re-mint their files before linking
+
+The record is a closure of `src/vs/core.vs` whose one leaf is `wasi/close`, written by this harvest under
+`records/_/` with NO span line (every other record there has one). It is the `(finally (wasi/close fd))` of
+`fr-materialise-text`: 196da740dd made `prog-h-fold-line-chunks` call `fr-materialise-text` itself, THE INLINER
+copied that body into the caller, and the harvest wrote the copied closure as a record of its own without a source
+span. Before, the caller reached that read through `materialise-text!`, one defn further, and always linked.
+
+Fix (core.vs, 543a9020ac): the private read is a defn of its own, `deferred-text-private`, beside
+`materialise-text!` and of its shape. The probe worktree builds from fe09ace7f2 (749a23348a + that one change; the
+branch tip also holds the table merge, which this relink must not carry), core.vs harvested again, the stale record
+removed.
+
+**Charged to me:** 9 minutes — a 544 s harvest whose link could not run, for a change I did not gate (the text
+change went into the build on reading alone; the inline probe, gated by hand, did not fail). NAMED, NOT FIXED: the
+harvest writing a span-less record for a closure inlined from another form — it should either carry the callee
+form's span or refuse at the harvest, where it costs seconds, not at the link.
