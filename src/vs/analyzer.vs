@@ -934,6 +934,15 @@
 ;; evaluate. MEASURED before (builder ef7d4a5d, specs/static-vecs/probes/a_loop.vs): the 4-slot loop 6,219 ms and
 ;; 779,640 allocs per 100k iterations; the same loop written by hand over scalars 2 ms and 203.
 (declare iife-sym-in? local-head? lookup-macro carried-macro-qname)
+;; VS_SBV=0 leaves every binding site as written (perf-eval, 2026-11-24: the lane's on/off switch, as VS_ZH)
+(def sbv-mode (atom 0))
+(defn sbv-on? []
+  (let [m (deref sbv-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_SBV") "0"))]
+        (reset! sbv-mode (if b 2 1))
+        b)
+      (= m 2))))
 ;; p: a vector pattern of symbols and nested patterns, without `&` or `:as` (the vector itself is never named)
 (defn sbv-pat? [p]
   (if (form-vector? p)
@@ -1090,7 +1099,7 @@
     (vs-let-core form scope nsc opts)))
 (defn vs-let-core [form scope nsc opts]
   (let [bindings (polymorphic-nth form 1)
-        sf (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)) (sbv-let-hit? bindings))
+        sf (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)) (sbv-on?) (sbv-let-hit? bindings))
              (sbv-let-form form) nil)   ;; SBV: a literal vector under a vector pattern is never built
         lf (if (and (nil? sf) (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))) (lu-let-form form nsc scope) nil)]
     (if (not (nil? sf))
@@ -1147,7 +1156,7 @@
                         (loop-budget form)))
       (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))
            (reader-symbol? (form-nth form 0)) (= (reader-symbol-name (form-nth form 0)) "loop"))
-        (vs-analyze (let [sf (sbv-loop-form form scope nsc)]        ;; SBV: literal-vector pairs on slots, recurs spread
+        (vs-analyze (let [sf (if (sbv-on?) (sbv-loop-form form scope nsc) nil)]        ;; SBV: literal-vector pairs on slots, recurs spread
                       (if (nil? sf) (loop-destructure-form form) sf))
                     scope nsc opts)     ;; `loop` destructures; `loop*` does not (UP1 D4)
       :else nil)))

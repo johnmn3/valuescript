@@ -8,12 +8,12 @@ builder ef7d4a5d14613bb0, core b8c971fb42844798, kernel 533eb89131d4cc57, runtim
 
 ## What was measured first (baseline, pair 13 builder, box, 1 worker)
 
-| probe (file) | per line | load1 | gate |
-|---|---|---|---|
-| `lc_split2` slurp + split-lines + reduce, 500k-line CSV `g500k` | count 734 ms, sum 1,316 ms (≈1.5 + 2.6 µs) | 2.98 | passed |
-| `lc_lseq2` `(line-seq (io/reader f))`, 5k lines `g5k` | count 3,979 ms, sum 3,959 ms (≈796 µs) | 2.87 | passed |
-| `lc_rl` `.readLine` loop, `g5k` | 3,837 ms (≈767 µs) | 2.96 | passed |
-| `lc_lseq` (older shape) 500k lines | > 300 s, killed | 2.46 | passed |
+| probe (file)                                                    | per line                                   | load1 | gate   |
+| --------------------------------------------------------------- | ------------------------------------------ | ----- | ------ |
+| `lc_split2` slurp + split-lines + reduce, 500k-line CSV `g500k` | count 734 ms, sum 1,316 ms (≈1.5 + 2.6 µs) | 2.98  | passed |
+| `lc_lseq2` `(line-seq (io/reader f))`, 5k lines `g5k`           | count 3,979 ms, sum 3,959 ms (≈796 µs)     | 2.87  | passed |
+| `lc_rl` `.readLine` loop, `g5k`                                 | 3,837 ms (≈767 µs)                         | 2.96  | passed |
+| `lc_lseq` (older shape) 500k lines                              | > 300 s, killed                            | 2.46  | passed |
 
 Phase probes (`lc_phase`, `lc_phase2`, load1 2.94 gate passed) showed that slurp + split-lines already had no
 substring per line: split-lines is the LineView (O(1), a line made only when read) and slurp is one path read
@@ -60,10 +60,10 @@ a code-point vector entry per character, a `from-code-points` string build per l
 
 ## Measured after (box, 1 worker)
 
-| probe | result | load1 | gate |
-|---|---|---|---|
-| `lc_lseq2` g500k (before the chunk-cons and BufferedInputStream fixes) | count 6,832 ms, sum 8,438 ms (13.7 / 16.9 µs a line, vs ≈796 before: ≈58×), output equal | 2.98 | passed |
-| `seqp`/`seqp2` (shape diagnostics only, not results) | concat walk ≈7 µs/line; chunk-cons count 2.6, reduce 4.4 µs/line | 4.6–7.6 | not passed (diagnostic) |
+| probe                                                                  | result                                                                                   | load1   | gate                    |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------- | ----------------------- |
+| `lc_lseq2` g500k (before the chunk-cons and BufferedInputStream fixes) | count 6,832 ms, sum 8,438 ms (13.7 / 16.9 µs a line, vs ≈796 before: ≈58×), output equal | 2.98    | passed                  |
+| `seqp`/`seqp2` (shape diagnostics only, not results)                   | concat walk ≈7 µs/line; chunk-cons count 2.6, reduce 4.4 µs/line                         | 4.6–7.6 | not passed (diagnostic) |
 
 The final configuration (chunk-cons + BufferedInputStream bypass) has NOT been benchmarked behind the calm gate: the
 box stayed at load1 4–11 from 12:13 PM ET on (sibling lanes), and the lane paused at 12:44 PM ET. No number for it is
@@ -82,6 +82,7 @@ claimed here.
 5. Per line, the remaining cost is the generic seq/reduce step (≈1.5–4 µs), items 1/3/4's work.
 
 ## Ported to grok/fast-lines-z (2026-11-24, on claude/zealous-lamport-t99phl @ 6d7de39c9f)
+
 - Both lane commits cherry-picked. One conflict: BufferedReader.vs — the tip's `str` alias and its
   `(dm ...)` method wrappers kept; the lane's `-readLines` registration added; the lane's one
   `cstr/split-lines` call renamed to the tip's alias.
