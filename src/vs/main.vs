@@ -505,7 +505,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       a a
       (seq (:arguments r)) (die "`vs inspect` takes no file (`vs inspect [--port <n>] [--no-open]`)")
       (not (digits? port)) (die (str "inspect: --port takes a number, not '" port "'"))
-      :else (wait "inspect" :host {:options (:options r)}))))
+      :else {:do :inspect :verb "inspect" :options (assoc (:options r) :port port)})))
 
 ;; ── THE UI HOSTS (BUILD-CUTOVER §5a group 6): what edit, the REPL and mesh launch, natively ──────────────────────────
 ;; Each function answers the argv of the host process a verb execs once its programs are compiled (§5a group 3) — the

@@ -1,11 +1,86 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 12:52 PM ET (`vs mesh` on the native embedder); before it, 11:00 AM ET (the native front's remainder: the sections below it, newest first),
+Last updated 2026-11-24, 3:11 PM ET (`vs inspect` without Python: the host written, the A/B handed off); before it, 12:52 PM ET (`vs mesh` on the native embedder), 11:00 AM ET (the native front's remainder: the sections below it, newest first),
 5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## `vs inspect` without Python: the host in VS (`inspect/launch.vs`) — written, compiled; the A/B against launch.py NOT run (handoff) (12:54 PM–3:11 PM ET, 2026-11-24)
+
+Branch `native-mesh`. This unit was stopped at the coordinator's wind-down. What is done is measured below; the bar (the
+HTTP answers diffed against launch.py's) is **not met**, and the steps that remain are at the end.
+
+**Written:**
+
+- **`inspect/launch.vs`** (`vs-inspect-launch`): launch.py's host in VS, on `vs-aot --host --inherit-env --dir /::/
+  launch.wasm <vsroot> <dashboard.wasm> [port] [--open]`. It does what launch.py does, in the same order:
+  - starts `bb net:local --no-open --no-build --port P --threads 3` in eve's tree (VS_INSPECT_EVE, else `<vsroot>/../eve`)
+    through the bridge's proc family, P being the first of five consecutive free ports (net-listen probes);
+  - reads its ready line, domain and API key with launch.py's patterns, polling with `timer-wait` 200 ms for up to
+    600 s;
+  - serves `/`, `/index.html`, `/api/topology`, `/api/store`, `/api/broker-log`, `POST /api/eval` and `POST /api/job`,
+    with launch.py's own-page checks (403), answers (400, 404) and key order. The JSON is written as json.dumps writes
+    it: an ordered emitter over vs.browser.serve's `py-str`, and an ordered reader for `/health` and the POST bodies;
+  - hands every other request to the browser host's server.
+
+  pids and liveness are read from `/proc` (bb's own pid is the host's child named `bb`). The two subprocesses get
+  launch.py's 120 s bound from coreutils `timeout`, whose exit 124 is launch.py's timeout answer. Its docstring names
+  every difference from launch.py:
+  - one request is answered at a time;
+  - the network's stdout and stderr go to two files, so the log lists stdout's lines before stderr's;
+  - the network is not its own process group;
+  - the host does not notice the network exiting;
+  - a `/health` fetch has no 1.5 s bound;
+  - `started` and `uptime_s` are written from millisecond clocks;
+  - the server node names `vs/inspect/launch.vs`.
+
+  The embedded bb program's lines are indented (bb ignores the whitespace): unindented, its column-0 `(` lines were
+  the suspect for the compile failure below, which turned out to be the library order.
+- **`src/vs/browser/serve.vs`** (`vs.browser.serve`): serve.vs as a library, so launch.vs composes its `handler` the
+  way launch.py subclassed serve.py's Handler. `with-isolation` and `open-page!` are now public.
+  `term/hosts/browser/serve.vs` is its three-line program, with the same command line.
+  **Defect found and fixed:** as a library it is composed _before_ THE JAVA PRELUDE's `java/lang/System.vs` (it
+  followed it as a program). Its `System/getenv` then failed the compile: `X 2 0 2257 No such namespace: System`, 3 runs,
+  1:26–1:33 PM ET; `vs compile --print-sources` shows the order. It now requires `[java.lang.System :as System]`.
+- **vs.main**: `vs inspect` is planned as work (`{:do :inspect}`), no longer THE WAIT, and `test/vs/main_test.vs` moves
+  it to the-work. `vs.main.run/inspect-run` does what cli_inspect does:
+  - checks bb on PATH (exit 4, the bash's text);
+  - compiles `inspect/dashboard.vs` and `inspect/launch.vs` into `<XDG cache>/vs-edit` (`edit-compile`: keyed by the
+    source, the builder, the core, VS_FRONT and the lib_chain sources);
+  - runs the host on the native launcher with VS_BIN set to the native `vs` unless already set.
+
+  The dashboard is compiled with **VS_EVE_STREAM=0**: it composes the vendored eve, which the bash serves through THE
+  SERVED STREAM (Python); natively compile-here refuses that, exit 69 (measured 12:54:15–12:54:56 PM ET).
+
+**Measured** (this box, private VS_AOT_CACHE / XDG_CACHE_HOME / TMPDIR under `.work/ab`):
+
+| step                                                                                      | result                                                                                                                                                                                                                                                       | ET, 2026-11-24                      |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `aot/out/vs compile inspect/launch.vs`                                                    | rc 0, 443 s, then 220 s after the fixes; the link names one unresolved callee, `vs.core/prog-h-lines-source` in `vs.interop/line-source`, which launch.vs does not call (its own `str/split-lines` call, which also reached it, was replaced)                | 1:33:39–1:41:02, 1:41:35–1:45:15 PM |
+| native `vs inspect`, the dashboard with the stream off, no session image                  | refused: `no macro image for THE SESSION … the native front does not link one` (the session-image gap recorded below)                                                                                                                                        | 12:55:25–12:57:10 PM                |
+| the same with VS_CLI_SESSION_IMAGE = the C4 `:redef` dev image (726e80500e27dbad, copied) | the image's native object (1,121 C files) failed in cc: **ENOSPC**, the box's disk at 99 % (907 MB free) from other jobs; my failed build was deleted                                                                                                        | 12:59:25–1:25:36 PM                 |
+| `bin/vs inspect` (the reference), cold cache                                              | also fails: eve's records make no stream (`4762 link-flavored fn modules … re-mint with toolchain/eve-mint`), and the macro image's link fails in bake-cut's template: `bake: kernel.hm_cur_init not a kernel export` — a defect at this pin, not fixed here | 1:45:28–1:58:53 PM                  |
+| `bin/vs inspect` with VS_CLI_SESSION_IMAGE = the dev image                                | the dashboard compile was still running after 86 min (windowed, load 15–18), and was stopped at the wind-down                                                                                                                                                | 1:45 PM start; stopped 3:11 PM      |
+
+**Handoff: what remains, in order.**
+
+1. A dashboard.wasm: `bin/vs inspect` with `VS_CLI_SESSION_IMAGE=<a :redef dev image>` (its compile is over 86 min at
+   load 15+), or fix one of the two pin defects above (the eve stream's link-flavored records, or bake's missing
+   `kernel.hm_cur_init` export) so the reference compiles from a cold cache.
+2. The A/B on the same input: start `python3 inspect/launch.py <dashboard.wasm> P1` and
+   `vs-aot --host --inherit-env --dir /::/ <launch.wasm> <vsroot> <dashboard.wasm> P2` in turn (VS_INSPECT_EVE=/home/user/eve,
+   the same VS_BIN), probe each route launch.py serves (`.work/ab/probe2.sh` in this worktree: 18 requests — the page,
+   /index.html, /program.wasm, dom.js, worker.js, a missing file, the three GET /api routes, an unknown /api route, a
+   foreign Host, POST /api/eval good / not-JSON / foreign Origin, POST /api/job bad x / x=7, an unknown POST, DELETE),
+   normalise the per-run values (ports, pid, domain, API key, uptime_s, started, ms, Server/Date headers — the last two
+   serve.vs's named difference) and diff. launch.vs is not yet run end to end: its first run is that A/B.
+3. Natively, `vs inspect` needs the dashboard compiled: today that means a session image (the session-image unit's
+   link half) or THE SERVED STREAM's port; either unblocks inspect-run unchanged. On a box with disk to spare,
+   `VS_CLI_SESSION_IMAGE` plus the image's native build (about 1 GB of C and objects) is the measured path.
+
+launch.py and serve.py are not deleted: launch.py is the bash's `vs inspect` host and the A/B's reference.
 
 ## `vs mesh` on the native embedder: `vs-embed-native mesh`, and vs.main's mesh host points at it (11:21 AM–12:52 PM ET, 2026-11-24)
 
