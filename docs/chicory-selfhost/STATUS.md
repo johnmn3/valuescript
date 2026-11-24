@@ -30,8 +30,9 @@ words and exit codes. `vs --help` and `vs test --help` are the bash's texts byte
 scripts/vs-wasm-leg and compares). Program arguments after the file pass through verbatim, `--` and `-q` included
 (`vs run f.vs a -- -- b` → `("a" "--" "--" "b")`). THE WAIT: a verb whose work needs the compiler in the running image
 or a host process (compile, run, eval, -e, count, test, detranspile, dwarf, src, mesh, edit, inspect, the REPL, the clj
-grammar's runs) is parsed and checked as the bash checks it, then answered by a stub naming what it waits on (C2, the
-image booted from records, and the §5a group that ports the work): **exit 69** (sysexits EX_UNAVAILABLE; no code of the
+grammar's runs) is parsed and checked as the bash checks it, then answered by a stub naming what it waits on (the §5a
+group that ports the work; the first text also named C2's boot from records — removed at the merge, C2 being decided
+incremental static): **exit 69** (sysexits EX_UNAVAILABLE; no code of the
 bash's table). Deliberate differences, named in main.vs's header: tools.cli's spellings accepted (`-oout.wasm`,
 `--port=8000`, clusters; an unknown option in a cluster is named alone); `vs compile a.vs b.vs` refused (the bash
 compiled a.vs and dropped b.vs).

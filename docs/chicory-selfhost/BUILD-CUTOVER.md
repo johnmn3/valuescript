@@ -158,8 +158,11 @@ grouped by what each group needs, in the order it can land:
    capability — a named import group with a loud `.vs` fallback, vs/CLAUDE.md).
 3. **The compile** — `compose_argv`, `compile_here`, `compile_windowed`, `window_cuts`, `link_stream`, `core_variant`,
    `compile_cache_*`, `validate_module`, `attach_names`/`attach_begin`/`attach_end`: today `wasmtime run valuescript.wasm
-   compile pair …` subprocesses; in `vs.main` direct calls of the compiler in the same image — **needs C2** (the image
-   holding the compiler, booted from records).
+   compile pair …` subprocesses; in `vs.main` direct calls of the compiler in the same image — **needs `vs.main` inside the
+   image that holds the compiler**: the builder (`valuescript.wasm`, built natively and incrementally since C2 — STATUS
+   "C2: the incremental native build") with `vs.main`'s records loaded into its session (M3) or carried by it (a
+   landing). (This line said "needs C2 (the image holding the compiler, booted from records)" until 2026-11-23 8:04 PM
+   ET; C2 was decided incremental static, so the compile never waited on a boot from records.)
 4. **The run** — `run_program`, `run_eval_file_bb`, `eval_source`, `trap_frames`, `launch_repl`, `repl_*`: the linked
    program's module run — loaded into the running image (M3) or handed to the launcher (`vs-aot`); a process spawn is a
    host capability (a named import group).

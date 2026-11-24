@@ -19,9 +19,10 @@
 ;; THE WAIT (exit 69, sysexits' EX_UNAVAILABLE; no exit code of the bash's table is 69). A verb whose work needs the
 ;; compiler in the running image — compile, run, eval, -e, count, test, detranspile, dwarf, src, the clj grammar's
 ;; runs — or a host the front launches — mesh, edit, inspect, the REPL — is parsed and checked as the bash checks it
-;; (its usage errors keep the bash's codes), then answered by a stub that names what it waits on: C2, the image as a
-;; module set booted from records (docs/chicory-selfhost/BUILD-CUTOVER.md §5 C2), and the group of §5a that ports the
-;; work. vs.main spawns no process and never runs the bash front.
+;; (its usage errors keep the bash's codes), then answered by a stub that names what it waits on: the group of
+;; BUILD-CUTOVER §5a that ports the work (docs/chicory-selfhost/BUILD-CUTOVER.md §5a). (The stub's first text named C2's
+;; boot from records; C2 was decided otherwise — incremental static, BUILD-CUTOVER §5 — and the work never waited on
+;; it.) vs.main spawns no process and never runs the bash front.
 ;;
 ;; Differences from the bash, each deliberate: (1) program arguments verbatim (above); (2) tools.cli's spellings are
 ;; accepted where the bash's loops took only the spaced one — `-o out.wasm` and `-oout.wasm`, `--port 8000` and
@@ -196,7 +197,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
 ;; ── answers ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (def wait-exit
-  "THE WAIT's exit code (sysexits EX_UNAVAILABLE): the verb's work waits on C2."
+  "THE WAIT's exit code (sysexits EX_UNAVAILABLE): the verb's work waits on its §5a group."
   69)
 
 (defn- die
@@ -219,8 +220,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
   "THE WAIT: the parsed verb, answered by a stub that names what its work waits on."
   [verb kind m]
   (merge {:exit wait-exit :verb verb
-          :err (str "vs: " verb ": waits on C2 — " (get waits-on kind)
-                    " — the image as a module set booted from records (docs/chicory-selfhost/BUILD-CUTOVER.md §5 C2)")}
+          :err (str "vs: " verb ": waits on " (get waits-on kind) " (docs/chicory-selfhost/BUILD-CUTOVER.md §5a)")}
          m))
 
 (defn- repl
@@ -605,7 +605,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
 
 (defn plan
   "What `vs <argv…>` does, as data (cli_entry): {:exit n} with :out or :err for an answer the front gives itself, or
-   THE WAIT's {:exit 69 :verb … :err …} for a verb whose work waits on C2."
+   THE WAIT's {:exit 69 :verb … :err …} for a verb whose work waits on its §5a group."
   [ctx argv]
   (let [[verb & args] argv
         args (vec args)]

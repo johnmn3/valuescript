@@ -97,12 +97,13 @@
       (is (= [fx ["a"]] [(:file p) (:args p)])))))
 
 (deftest the-wait
-  (testing "a verb whose work needs the compiler or a host is parsed, then waits on C2 (exit 69)"
+  (testing "a verb whose work needs the compiler or a host is parsed, then waits on its §5a group (exit 69)"
     (doseq [argv [["run" fx] ["count" fx] ["compile" fx "--aot"] ["test" "-v" "--jobs" "2" "cli_test"] ["src" "f.vs"]
                   ["edit" fx] ["inspect" "--port" "8000"] ["-e" "1"] []]]
       (let [p (main/plan ctx argv)]
         (is (= 69 (:exit p)) (pr-str argv))
-        (is (str/includes? (:err p) "waits on C2") (pr-str argv)))))
+        (is (str/includes? (:err p) "§5a group") (pr-str argv))
+        (is (not (str/includes? (:err p) "C2")) (pr-str argv)))))
   (is (= {:aot true :out "/tmp/o.wasm"} (:options (main/plan ctx ["compile" fx "--aot" "-o" "/tmp/o.wasm"]))))
   (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"]))))
   (is (= "src-eval" (:program (main/plan ctx ["src!" "f.vs" "x" "--eval"]))))
