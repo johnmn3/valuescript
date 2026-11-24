@@ -3602,3 +3602,41 @@ With the recognizer deleted, vanilla_main folds on the general path at 23 µs a 
 row, 13.5–15.5 s for these rows) and 600x the recognizer's 17 ms. Four workers read the same as one: the fold is
 not running in parallel. Landing these three files now would move vanilla_main from 17 ms to 11.7 s. They stay
 unlanded until the general path is fast; that is this lane's open work, not CP19's.
+
+### 7:40–8:05 AM ET — the fold lane on pair R1: the general path's 11.7 s is the CUT (11,815 ms), and why; twin_let's compile wall
+
+Both re-derived on the pair (builder 635314f7), not carried from an earlier entry.
+
+**vanilla_main takes arm A' and folds in 11.3–12.0 s, the same at 1 and 4 workers.** Its trace (VS_ROW_TRACE=1
+VS_F5_TRACE=1, read from the kept windows — the frozen bash launcher does not forward the lines; vs.main does):
+`add-row tier 1` · `text: deferred` · `lines: the file-range of text` · `site: arm A' cuts the chunks from the text's
+leaf; lines stays deferred`. Phase by phase (`probes/gen/phase_cost.vs`, one worker, v500k):
+
+| phase                                             | ms         |
+| ------------------------------------------------- | ---------- |
+| slurp (6,851,896 B)                               | 18         |
+| the cut into 25 chunks (prog-h-fold-line-chunks)  | **11,815** |
+| one 20,000-line chunk walked (reduce, count only) | 60         |
+| the same, each line's length summed               | 68         |
+| the same, each line split at `;` (str/split)      | 592        |
+
+The cut is the fold. It runs on the caller before any unit starts, which is why workers do not matter. My 1:15 AM
+rewrite of prog-h-line-skip (every operation a num-* row, to make its loop raw) did not reach the program: THE INLINER
+copies that loop into its caller, prog-h-line-chunks-of, and a frame is raw only when its WHOLE body holds no
+language-intrinsic numeric call (jit_wasm.vs w5-body-rung-frame?). The caller compared with `(< p lim)`. In the linked
+vanilla_main, prog-h-line-skip's two bodies are `unreachable` stubs and prog-h-line-chunks-of holds both loops: no i64
+instruction, 51 calls (num-add 5, num-long 4, runtime.box-i32 7, r.so / r.sc 5 / 9) — a scope opened and closed and
+two tower calls a byte, 1.7 µs a byte. I wrote "the cutter fix is written, unproven" at 1:15 AM; proven wrong here.
+
+Fix (core.vs): prog-h-line-chunks-of's own compare and min are the tower's rows by name (num-lt, num-min, num-long),
+as the copied loop's are — one frame, every number a long.
+
+**twin_let does not compile on the pair:** `X 2 0 1937 quot`, exit 75. The let merge this lane extended (a let-bound
+`(split-lines T)` used once as partition-all's source) reaches analyzer.vs f6-apar-merge-once's `pj (quot j 2)`, and a
+compiler member cannot call `quot` by name (the wall stream 5 fixed in core, 035be6b05a). On CP18 no merge happened
+for this program, so the line never ran. Fix: `(bit-shift-right j 1)`; no other by-name numeric callee stands in
+analyzer.vs or macros.vs.
+
+**The next relink carries exactly these two** (core.vs prog-h-line-chunks-of; analyzer.vs f6-apar-merge-once), the
+kernel and the emitter untouched: harvest of the two files, link, land; then phase_cost and the four programs at 4
+workers and 1.

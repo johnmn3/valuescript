@@ -18046,12 +18046,23 @@
 ;; the line n lines past p. A chunk that ends at lim is the range's last: the bytes of [lim, hi) are its trailing run of
 ;; empty lines (\r?\n to the end, line-range-lim), which split-lines drops, so the last line ends at lim exactly as it
 ;; ends at the \n before lim under [.. hi lim].
+;; THE FRAME THE CUT RUNS IN (2026-11-24). THE INLINER copies prog-h-line-skip's loop into this defn, and a frame's
+;; numbers are raw only when its body calls a num-* row and holds NO language-intrinsic numeric call (jit_wasm.vs
+;; w5-body-rung-frame?: a core defn's bare `+ < =` are the intrinsics). This body compared with `(< p lim)` and took its
+;; min through prog--min--2, so the copied loop ran boxed — a scope opened and closed, two num-add calls and a box a
+;; BYTE. MEASURED (probe pair R1, builder 635314f7, v500k fe8c15df, probes/gen/phase_cost.vs, one worker): the cut of
+;; 6,851,896 bytes into 25 chunks **11,815 ms** — the whole of vanilla_main's 11.3–12.0 s fold on the general path, and
+;; why four workers read the same as one (it runs on the caller before a unit starts); a 20,000-line chunk then walks
+;; in 60 ms. In the linked program prog-h-line-skip's own two bodies are `unreachable` stubs and this defn holds two
+;; loops, no i64 op, 51 calls (num-add 5, num-long 4, runtime.box-i32 7, r.so / r.sc 5 / 9). So the compare and the
+;; min here are the tower's rows by name, as the loop's are: one frame, every number a long.
 (defn prog-h-line-chunks-of [leaf lo hi lim n]
-  (loop [p lo acc (rt-vec0)]
-    (if (< p lim)
-      (let [e (prog-h-line-skip leaf p hi n)]
-        (recur e (rt-vconj acc (prog-h-line-chunk leaf p (prog--min--2 e lim)))))
-      acc)))
+  (let [l (num-long lim)]
+    (loop [p (num-long lo) acc (rt-vec0)]
+      (if (num-lt p l)
+        (let [e (num-long (prog-h-line-skip leaf p hi n))]
+          (recur e (rt-vconj acc (prog-h-line-chunk leaf p (num-min e l)))))
+        acc))))
 (defn prog-h-line-chunks [lr n]
   (prog-h-line-chunks-of (rt-struct-get lr 0) (rt-struct-get lr 1) (rt-struct-get lr 2) (rt-struct-get lr 3) n))
 ;; the n-line chunks of the text t's lines, or nil — t is not a flat string leaf of 1 to 2^31 - 1 bytes (a rope, "", a

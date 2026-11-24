@@ -6886,7 +6886,7 @@
                             (make-vector (accumulator-2 (make-vector a) done))))]
                 (if (form-nth sub 1)
                   (let [all (form-nth sub 0)
-                        pj (quot j 2)
+                        pj (bit-shift-right j 1)   ;; j / 2 (j is a binding vector's even index). Not `quot`: a compiler member cannot call it by name — MEASURED, probe pair R1: twin_let's merge tripped `X 2 0 1937 quot`
                         n-later (- (form-count all) (form-count body))
                         bv2 (make-vector
                               (loop [p 0 a (reader-accum-new)]
