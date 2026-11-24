@@ -7,6 +7,11 @@
                                                          every session's rest-arm names; VS_RECORDS_MINTER the minter)
      records linkstream <root> <out-dir>                exit 1 on a refused stream (its reason on stderr, as records.py's)
      records verify <root> <artifact> <artifact.seal>   exit 1 when the artifact is not the root's sealed selection
+     records seal <root> <artifact> <d<id>.rec> <builder> [closure]   <artifact>.seal; exit 1 when a record is outside
+     records stream <root> <out-dir> [--session=<dir>] <name>… | @<names-file>   a program link's input
+     records closure|keepset <root> <session-dir | d<id>.rec | names-file> [--out f]   THE SELECTION CLOSURE
+     records restream <session-dir> <d<id>.rec> <out-dir> [stem]   the census stream as a program link's run
+     records stats <root> [names…] · records layout <root> · records census <root> · records minter <root> <sha|unknown>
      records stamps <root>                              every definition's built/ stamps
      records family <root> <value|collection|none>     the records a change to that layout family re-emits
      records evestream <root> <out-dir> [<sources-file>]  eve's vendored records as one run (a subset: the file's)
@@ -22,6 +27,8 @@
 
 (def ^:private pwd (or (System/getenv "PWD") "/"))
 
+(defn- starts-with? [s p] (and (>= (count s) (count p)) (= (subs s 0 (count p)) p)))
+
 (defn- abs-path [p] (if (and (> (count p) 0) (= (.charCodeAt p 0) 47)) p (str pwd "/" p)))
 
 (defn- run [a]
@@ -35,6 +42,24 @@
                      (let [v (System/getenv "RECORDS_VANAMES")] (when (and v (not= v "")) (abs-path v))))
       (and (= verb "verify") (= (count a) 4))
       (records/verify vs-dir (abs-path (get a 1)) (abs-path (get a 2)) (abs-path (get a 3)))
+      (and (= verb "stream") (>= (count a) 3))
+      (let [rest (subvec a 3)
+            [ex rest] (if (and (seq rest) (starts-with? (first rest) "--session=")) [(abs-path (subs (first rest) 10)) (subvec rest 1)] [nil rest])
+            names (if (and (seq rest) (= (.charCodeAt (first rest) 0) 64))
+                    (mapv records/strip (records/text-lines (slurp (abs-path (subs (first rest) 1)))))
+                    rest)]
+        (records/stream vs-dir (abs-path (get a 1)) (abs-path (get a 2)) (get a 2) names ex))
+      (and (or (= verb "closure") (= verb "keepset")) (>= (count a) 3))
+      (records/keepset vs-dir (abs-path (get a 1)) (abs-path (get a 2)) (when (and (> (count a) 4) (= (get a 3) "--out")) (abs-path (get a 4))))
+      (and (= verb "restream") (or (= (count a) 4) (= (count a) 5)))
+      (records/restream (abs-path (get a 1)) (abs-path (get a 2)) (abs-path (get a 3)) (get a 3) (if (= (count a) 5) (get a 4) "app"))
+      (and (= verb "seal") (or (= (count a) 5) (= (count a) 6)))
+      (records/seal (abs-path (get a 1)) (get a 1) (abs-path (get a 2)) (get a 2) (abs-path (get a 3)) (abs-path (get a 4))
+                    (when (= (count a) 6) (abs-path (get a 5))))
+      (and (= verb "stats") (>= (count a) 2)) (records/stats (abs-path (get a 1)) (subvec a 2))
+      (and (= verb "layout") (= (count a) 2)) (records/layout (abs-path (get a 1)))
+      (and (= verb "census") (= (count a) 2)) (records/census (abs-path (get a 1)))
+      (and (= verb "minter") (= (count a) 3)) (records/minter (abs-path (get a 1)) (get a 2))
       (and (= verb "linkstream") (= (count a) 3))
       (records/linkstream vs-dir (abs-path (get a 1)) (abs-path (get a 2)) (get a 2))
       (and (= verb "stamps") (= (count a) 2))
