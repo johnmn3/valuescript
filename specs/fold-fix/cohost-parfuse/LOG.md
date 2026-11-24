@@ -3761,3 +3761,43 @@ could get wrong. Expected, from the profile: a unit's 28 ms toward 4–6 ms.
 
 **Charged:** one relink start lost 15 s to my own wrong argument (`P8_HARVEST` takes names under `src/vs`; I passed
 `src/vs/analyzer.vs`); two profile runs lost to the guest profiler's silence before I tested it on a tiny module.
+
+### 10:18–10:38 AM ET — pair R1c (the two analyzer fixes): vanilla_main 1,572–1,788 ms -> 555–637 ms at 4 workers
+
+Tree 991636ec9e · builder `cdacfd502aad9537` · core `9de0605374856676` · kernel leg 6cc7602c (unchanged). Harvest of
+analyzer.vs 232 s, 0 E rows, stale 0 · byform-link 348 s VALID · byform-land 187 s · SPEED-GATE 5.74 s against 6.27 s,
+**0.92**.
+
+**What the compile decided** (`tools/site-witness.sh`, VS_ROW_TRACE / VS_RUNG=why):
+
+    text def text: deferred
+    lines def lines: the file-range of text
+    site: arm A' cuts the chunks from the text's leaf; lines stays deferred
+    site emission: lines stays deferred (arm A' reads its root raw and forces it before its fallback)
+    force vanilla-1brc/text before a form that may read it
+    LIN: reduce-kv's accumulator m is written in place
+    SCOPE-OPEN fn/6 loop first-impure=call:vs.ThreadUnsafePscr/probe        (31 lines)
+
+No `force …/lines`. LIN reads merge-stats. The last line is the emitter saying what the 10:11 profile showed: the
+byte loop opens a scope a row because of `probe`.
+
+**vanilla_main, v500k fe8c15df, chunk 20,000, `vs mesh`, load 1.3–1.8, every answer be977f024144 = cfast's:**
+
+| workers | R1c fold-ms           | R1b                   |
+| ------- | --------------------- | --------------------- |
+| 4       | 585 · 609 · 637 · 555 | 1,649 · 1,788 · 1,572 |
+| 1       | 1,072                 | 1,850                 |
+
+**The pieces on R1c** (`probes/gen/site_cost.vs`), ms:
+
+| workers | text forced | cut | engine | written | pmap, all | merges | `merge-with` |
+| ------- | ----------- | --- | ------ | ------- | --------- | ------ | ------------ |
+| 4       | 123         | 92  | 422    | 417     | 297       | 225    | 233          |
+| 1       | 110         | 91  | 843    | 820     | 749       | 260    | 278          |
+
+The merges fell from 462–502 ms to 225–260 (LIN, as core's own merge-with) — still 9 ms a 407-entry merge. The
+units are unchanged (297 ms through pmap at 4 workers, 749 at 1): that is the scope a row, fixed in 8af6d38696, not
+in this pair. The text still costs 110–123 ms to force: fixed in 196da740dd, not in this pair.
+
+**Tests on R1c: not run.** My measure script handed `vs test` absolute paths; it takes a path under the tree, and
+said `no .vs test file matched` six times in 12 s. They run on the next pair, whose tree holds the new files.
