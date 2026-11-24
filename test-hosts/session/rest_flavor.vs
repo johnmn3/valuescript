@@ -17,9 +17,11 @@
    row 2 trapped; `defined` and `installed` answered. On the first probe of the flavor (image aad0f92de62849c2) every
    `defined` row trapped `\\x01vauser/<name>`: under `lazy` the packed call's private leaf reached no pending definition
    (boot.vs $ses_nmatch, now taught the leaf). `linked-callers` holds a linked rest defn RAW for its LINKED callers (they
-   pack): with linked names WRAPPER (image 140bbf65cb014710) it answered [:seen (nil)]. `linked` row 2 is THE OPEN GAP,
-   red on probe3 and on the RAW-for-linked flavor alike: a session caller compiled raw against a linked rest name, called
-   after a session request redefined the name. Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
+   pack): with linked names WRAPPER (image 140bbf65cb014710) it answered [:seen (nil)]. `linked` rows 2, 6 and 7 — a session
+   caller compiled raw against a linked rest name (its args 3, its args at the rest's own count, a value read), called
+   after a session request redefined the name — were red on probe3 and on the RAW-for-linked flavor alike (row 2 trapped
+   `unreachable`); THE MEMBER now reads such a name's Var through `redef-vax` (program_runtime.vs THE SESSION'S RAW
+   CALLERS OF A LINKED REST NAME). Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
    at F = 0 and N > 0."
   (:require [vs.host :as host]
             [clojure.string :as str]))
@@ -88,7 +90,10 @@
 
 (def linked
   [["(defn t1 [] (vs.core/vs-disj #{1 2 3} 1 2))"]
+   ["(defn t3 [] (vs.core/vs-disj #{1 2 3} 1))"]
+   ["(defn h0 [] (let [h vs.core/vs-disj] (h #{1 2} 7 8)))"]
    ["(println \"CHK\" 1 (t1))" "#{3}"]
+   ["(println \"CHK\" 5 (t3))" "#{2 3}"]
    ["(ns vs.core)"]
    ["(defn vs-disj [coll & ks] [:new (count coll) ks])"]
    ["(ns user)"]
@@ -96,7 +101,9 @@
    ["(println \"CHK\" 2 (run user/t1))" "[:new 3 (1 2)]"]
    ["(defn t2 [] (vs.core/vs-disj #{1 2 3} 1 2))"]
    ["(println \"CHK\" 3 (run t2))" "[:new 3 (1 2)]"]
-   ["(println \"CHK\" 4 (apply vs.core/vs-disj #{1} [5 6]))" "[:new 1 (5 6)]"]])
+   ["(println \"CHK\" 4 (apply vs.core/vs-disj #{1} [5 6]))" "[:new 1 (5 6)]"]
+   ["(println \"CHK\" 6 (run user/t3))" "[:new 3 (1)]"]
+   ["(println \"CHK\" 7 (run user/h0))" "[:new 2 (7 8)]"]])
 
 ;; a linked rest defn redefined, called by its LINKED caller: vs.macros/readFusionFlags (the image's own body, compiled
 ;; by a file mint with the def-index's va: marks) calls `(-obj)` packed — its record: `i32.const 0 · call r.bn ·
