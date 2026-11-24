@@ -3110,3 +3110,65 @@ F2"; the branch carries F2 — an overwritten element released to THE READ FLOOR
 pays it, and matmul stores one per inner iteration. The same producer as the speed gate's residue: array elements are
 boxes, so a store has an old box to release. The fix named: primitive arrays (double-array, long-array, int-array) hold
 raw 8-byte values — a store releases nothing — a representation change of the kernel's arrays, its own unit.
+
+## 2026-11-24 1:15 AM ET — auto-par-fuse taken over (one agent, fresh box): the row fold is to be deleted, the general path made the only path
+
+Branch `claude/gifted-fermi-gid8t3`, fast-forwarded to `claude/gracious-babbage-0odvl3` @ 5edfb45bab. Shipped pair CP18
+(builder a1e26109). Box: 4 vCPU, 15 GB, fresh — `/home/user/w` (probe pair 8, the JVM jars, v500k) did not exist here.
+Installed this session: wasmtime 45.0.1 CLI + c-api (the C embedder built), npm wabt 1.0.39, Clojure 1.12.0 +
+spec.alpha 0.5.238 + core.specs.alpha 0.4.74 from Maven Central (`/home/user/w/jvm-clj`, runner `/home/user/w/clj.sh`).
+v500k REGENERATED (`bench/1brc/generate.js` is unseeded): sha256 fe8c15dfe3a36444, 6,851,896 B, 500,000 rows; cfast's
+answer on it (sha256 of its two output lines) be977f024144. Every fold-ms below is this file's, chunk 20,000, `vs mesh`.
+
+### 1:22 AM ET — THE ROW FOLD HAS A RESULT STORE IN THE HOST (found by reading; not in the handoff)
+
+`term/hosts/c/mesh.c` "THE FOLD STORE" (doorbell ops 11 PUT / 12 GET, `db_fold`): the row fold's finished, merged table
+is written to `~/.cache/vs-hosts/vs-embed-mesh/fold/<sha>.row`, keyed by the module's sha256 and the input file's dev /
+ino / size / mtime / ctime; `__row-run` asks for it first (`__row-cget`, analyzer.vs rd-tpl-20) and a later run of the
+same program on the same unchanged file loads the stored answer and folds nothing. `VS_MESH_FOLD=0` turns it off.
+MEASURED (CP18, vanilla_main.vs, default = the row fold, load 0.6–1.0, every answer = cfast's):
+
+| run                                  | workers | fold-ms                |
+| ------------------------------------ | ------- | ---------------------- |
+| first run of the file (store empty)  | 4       | 18                     |
+| repeats, store on (the default)      | 4       | 7 · 7                  |
+| repeat, store on                     | 1       | 11                     |
+| store off (`VS_MESH_FOLD=0`), 5 runs | 4       | 16 · 18 · 16 · 19 · 17 |
+| store off                            | 1       | 25                     |
+
+So a repeated default run of the row fold reports a cached answer's load time, not a fold. The store is part of the
+row fold and is deleted with it. The row fold's own number on this box: 16–19 ms at 4 workers, 25 ms at 1.
+
+### 1:20–1:30 AM ET — VSv1's measured number, with its source
+
+VSv1's auto-par-fuse was the JavaScript fusor `src/vs/macros.js` (2,988 lines at atom.broker b8fb6a8712fa, the parent
+of a8f5151791ae "D1 CLOSES: retire the auto-par-fuse fusor", 2026-08-05; copied to `/home/user/w/v1/` for reading). Its
+recorded number: `docs/auto-par-fuse/perf-tracking.md` and `docs/auto-par-fuse/README.md` at atom.broker 19371a631 —
+reference bench `bench/1brc/idiomatic_1brc_fold.vs` (the reducer tagged `^{:combiner merge-stats}`), `--no-cache`,
+4-core sandbox, auto-fold + auto-deftype: **10k rows 0.66 s · 100k rows 3.1 s · 1M rows 27 s** (plain serial 2.6 s /
+30 s / 381 s). That is 27–31 µs a row; no 500k figure is recorded (3.1 s × 5 = 15.5 s, 27 s / 2 = 13.5 s by its own
+rows). Its design, read: unwind the form to a step list; classify each step (transducible and parallel-safe /
+stateful / other) with an inferred purity gate; fuse the stages into one transducer; a reduce whose reducer is in the
+associative roster (+ * min max bit-or bit-and bit-xor; str / concat ordered; into [] #{} {}) or carries a user
+`^{:combiner m}` becomes `(reduce m init (pmap-sync (fn [chunk] (transduce xf f init chunk)) (partition-all N coll)))`.
+No byte scanner, no shape matcher for one program.
+
+### 1:27 AM ET — the reference a general runtime reaches: JVM Clojure 1.12.0 on the same program, same file, this box
+
+`/home/user/w/clj.sh specs/fold-fix/probes/vanilla_main.vs data/v500k.txt 20000 phases` (one cold JVM run, 4 cores):
+slurp-ms 57 · split-ms 140 · **fold-ms 468** · answer be977f024144 = cfast's.
+
+### 1:24 AM ET — the cutter's defect, re-derived on CP18 and located in the emitter's frame rule (static)
+
+Re-derived (tree 5edfb45bab, CP18 a1e26109, wasmtime 45.0.1, fresh v500k, `vs mesh --workers 1
+specs/fold-fix/probes/s2/cut_parts.vs`, two passes): core's prog-h-line-skip over the 25 chunk starts 8,584 / 8,623 ms;
+25 line-range structs 870 / 851 ms; the whole cutter 9,026 / 9,748 ms.
+The producer (jit_wasm.vs:3836 `w5-body-rung-frame?`): a frame's numbers are raw i64 only when its body calls a
+`vs.core/num-*` row (`w5-rung-scan` mode 1) AND holds no language-intrinsic numeric call (mode 2:
+`w5-intrinsic-numeric-call?` — the core names `+ - * < > = inc dec zero?` …). A user namespace's `+` is rewritten to
+`vs.core/num-add` by the analyzer, so the loop as a program defn is a typed frame (19–22 ms). In core.vs a bare `+ <
+=` IS the intrinsic, so core's copy is vetoed whole: CP18's compiled body (function 14147 of valuescript.wasm,
+`wasm-objdump -d`) is f64 arithmetic over boxed operands with a box allocation (`call 3097`), a scope open and close
+(`call 4044` / `4045`) and a generic `=` (`call 2750`) on every byte. 08b9c8ff28's `num-long` casts added a num-* call
+(mode 1) and left the vetoing intrinsics (mode 2) — why probe pair 8 read the same 10.5 s. The fix is the loop spelled
+in the tower's rows (`num-add`, `num-lt`, `num-equals`), as the analyzer spells a program's; unproven until a pair.
