@@ -934,6 +934,15 @@
 ;; evaluate. MEASURED before (builder ef7d4a5d, specs/static-vecs/probes/a_loop.vs): the 4-slot loop 6,219 ms and
 ;; 779,640 allocs per 100k iterations; the same loop written by hand over scalars 2 ms and 203.
 (declare iife-sym-in? local-head? lookup-macro carried-macro-qname)
+;; VS_SBV, read once per process (f5-on?'s pattern): SBV is off only when exactly "0" — the on/off A/B on one builder
+(def sbv-mode (atom -1))
+(defn sbv-on? []
+  (let [m (deref sbv-mode)]
+    (if (= m -1)
+      (let [on (if (= (System/getenv "VS_SBV") "0") 0 1)]
+        (reset! sbv-mode on)
+        (= on 1))
+      (= m 1))))
 ;; p: a vector pattern of symbols and nested patterns, without `&` or `:as` (the vector itself is never named)
 (defn sbv-pat? [p]
   (if (form-vector? p)
@@ -964,10 +973,12 @@
                    (if (< i n) (reader-accum-push (reader-accum-push b p) (if (< i m) g nil)) b))))
         (accumulator-2 t b)))))
 (defn sbv-let-hit? [bv]
-  (loop [i 0]
-    (if (< (+ i 1) (form-count bv))
-      (if (and (sbv-pat? (form-nth bv i)) (form-vector? (form-nth bv (+ i 1)))) true (recur (+ i 2)))
-      false)))
+  (if (sbv-on?)
+    (loop [i 0]
+      (if (< (+ i 1) (form-count bv))
+        (if (and (sbv-pat? (form-nth bv i)) (form-vector? (form-nth bv (+ i 1)))) true (recur (+ i 2)))
+        false))
+    false))
 ;; the let with every (pattern literal) pair flattened; nil when none is
 (defn sbv-let-form [form]
   (let [bv (form-nth form 1) n (form-count bv)]
@@ -985,6 +996,8 @@
       nil)))
 ;; ---- the loop: plan = per binding pair its pattern's width, or -1 for a pair kept as it was ----
 (defn sbv-loop-plan [bv]
+  (if (sbv-on?) (sbv-loop-plan0 bv) nil))
+(defn sbv-loop-plan0 [bv]
   (loop [i 0 a (reader-accum-new) hit false]
     (if (< (+ i 1) (form-count bv))
       (let [u (and (sbv-pat? (form-nth bv i)) (form-vector? (form-nth bv (+ i 1))))]
@@ -1077,6 +1090,171 @@
                 (make-list (reader-accum-push (mx-acc-onto (accumulator-2 (vs.reader-host/sym "let" nil) (make-vector inner)) form 2 (- nf 1))
                                               (js-nth lastr 0)))))))))))))
 
+;; ---- SBV for a fn's self-recur: (fn [[a b] x] … (recur [p q] y)) → (fn [g x] (let [[t0 t1] g] (loop [[a b] [t0 t1] x x]
+;; …))), the loop then on slots (sbv-loop-form): the param is read once on entry, every recur passes plain values. Only
+;; where exact: fixed params (no &), no param or param vector metadata (a hint keeps its param), every non-symbol param
+;; a plain vector pattern, the body holds a recur and no pre/post map, and sbv-loop-form reads every tail
+(defn sbv-arity-ok? [ps]
+  (if (nil? (.-_meta ps))
+    (loop [i 0 hit false]
+      (if (< i (form-count ps))
+        (let [p (form-nth ps i)]
+          (cond (reader-symbol? p) (if (or (= (reader-symbol-name p) "&") (not (nil? (reader-symbol-meta p)))) false (recur (+ i 1) hit))
+                (sbv-pat? p) (recur (+ i 1) true)
+                :else false))
+        hit))
+    false))
+;; (params body…) at [from, n) of x as the rewritten pair [params' body'], or nil
+(defn sbv-arity [ps x from scope nsc]
+  (let [n (form-count x)]
+    (if (and (sbv-arity-ok? ps) (> n from)
+             (not (and (> (- n from) 1) (form-map? (form-nth x from))))
+             (loop [i from] (if (< i n) (if (iife-sym-in? (form-nth x i) "recur") true (recur (+ i 1))) false)))
+      (let [k (mx-next-n)
+            r (loop [i 0 nps (reader-accum-new) ent (reader-accum-new) lb (reader-accum-new)]
+                (if (< i (form-count ps))
+                  (let [p (form-nth ps i)]
+                    (if (reader-symbol? p)
+                      (recur (+ i 1) (reader-accum-push nps p) ent (reader-accum-push (reader-accum-push lb p) p))
+                      (let [g (vs.reader-host/sym (str "sbvp__" k "_" i) nil)
+                            ts (loop [j 0 a (reader-accum-new)]
+                                 (if (< j (form-count p)) (recur (+ j 1) (reader-accum-push a (vs.reader-host/sym (str "sbvp__" k "_" i "_" j) nil))) a))
+                            tv (make-vector ts)]
+                        (recur (+ i 1) (reader-accum-push nps g) (reader-accum-push (reader-accum-push ent tv) g)
+                               (reader-accum-push (reader-accum-push lb p) tv)))))
+                  (accumulator-3 nps ent lb)))
+            lf (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "loop" nil) (make-vector (js-nth r 2))) x from n))
+            sl (sbv-loop-form lf scope nsc)]
+        (if (nil? sl)
+          nil
+          (accumulator-2 (make-vector (js-nth r 0))
+                         (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (js-nth r 1)) sl)))))
+      nil)))
+;; the fn with its self-recurring arities on slots; nil when none is
+(defn sbv-fn-form [form scope nsc]
+  (if (sbv-on?) (sbv-fn-form0 form scope nsc) nil))
+(defn sbv-fn-form0 [form scope nsc]
+  (let [n (form-count form)
+        i0 (if (and (> n 1) (reader-symbol? (form-nth form 1))) 2 1)
+        h (if (> n i0) (form-nth form i0) nil)]
+    (cond
+      (form-vector? h)
+        (let [r (sbv-arity h form (+ i0 1) scope nsc)]
+          (if (nil? r) nil
+            (make-list (reader-accum-push (reader-accum-push (mx-acc-onto (reader-accum-new) form 0 i0) (js-nth r 0)) (js-nth r 1)))))
+      (form-list? h)
+        (loop [i i0 a (mx-acc-onto (reader-accum-new) form 0 i0) hit false]
+          (if (< i n)
+            (let [ar (form-nth form i)
+                  r (if (and (form-list? ar) (> (form-count ar) 0) (form-vector? (form-nth ar 0))) (sbv-arity (form-nth ar 0) ar 1 scope nsc) nil)]
+              (recur (+ i 1) (reader-accum-push a (if (nil? r) ar (make-list (accumulator-2 (js-nth r 0) (js-nth r 1))))) (or hit (not (nil? r)))))
+            (if hit (make-list a) nil)))
+      :else nil)))
+;; ---- SBV for a reduce accumulator: (reduce (fn [[a b] x] … [p q]) [i j] c), every tail of the step a literal of the
+;; init's width, is a slot loop when c is a vector at run time — (nth c k) over k, the accumulator on slots, the vector
+;; built once at the end — and the reduce it was otherwise. Exact: the step's tails are literals, so no `reduced` can
+;; end it early; a vector reduces in index order; init's elements evaluate before c. Only where exact: an unqualified
+;; core reduce (not a local, not excluded, not redefined), an unnamed one-arity fn of two params (no &, no metadata),
+;; the first a plain vector pattern, no recur and no pre/post map in the body, every tail a literal of the width (a
+;; when, an if without else, a cond without a true test or a case without a default may answer nil: not read).
+;; MEASURED before (builder ef7d4a5d, 1M-element vector, load1 9.3): reduce 3,709 ms and 4,000,019 allocs; the vector
+;; index loop over plain values 695 ms and 995,916.
+(defn sbv-core-fn-head? [h nm scope nsc]
+  (and (reader-symbol? h) (= (reader-symbol-name h) nm)
+       (or (nil? (reader-symbol-ns h)) (= (reader-symbol-ns h) "clojure.core"))
+       (not (local-head? nm scope))
+       (nil? (mx-macro-for-head h nsc))
+       (not (vs.analyzer-scope/nsc-excluded? nsc nm))
+       (not (vs.analyzer-scope/nsc-defs-has? nsc (str "--vs-redef/" nm)))))
+(declare sbv-wrap)
+;; x with its elements at from, from+step, … (< stop) read as wrapped tails; [x'] or nil
+(defn sbv-wrap-each [x from step stop w kk scope nsc]
+  (loop [i 0 a (reader-accum-new)]
+    (if (< i (form-count x))
+      (if (and (>= i from) (< i stop) (= 0 (bit-and (- i from) (- step 1))))
+        (let [r (sbv-wrap (form-nth x i) w kk scope nsc)]
+          (if (nil? r) nil (recur (+ i 1) (reader-accum-push a (js-nth r 0)))))
+        (recur (+ i 1) (reader-accum-push a (form-nth x i))))
+      (accumulator-1 (make-list a)))))
+;; a cond whose last test is a keyword or true answers on every path
+(defn sbv-cond-total? [x]
+  (let [n (form-count x)]
+    (and (> n 2) (= 1 (bit-and n 1))
+         (let [t (form-nth x (- n 2))] (or (reader-keyword? t) (= t true))))))
+;; a tail of the step: every literal of width w → (recur lit (inc kk)); [x'] or nil when a tail is anything else
+(defn sbv-wrap [x w kk scope nsc]
+  (cond
+    (form-vector? x)
+      (if (= (form-count x) w)
+        (accumulator-1 (make-list (accumulator-3 (vs.reader-host/sym "recur" nil) x
+                                                 (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") kk)))))
+        nil)
+    (form-list? x)
+      (let [n (form-count x)
+            h (if (> n 0) (form-nth x 0) nil)
+            nm (if (and (reader-symbol? h) (or (nil? (reader-symbol-ns h)) (= (reader-symbol-ns h) "clojure.core"))
+                        (not (local-head? (reader-symbol-name h) scope))
+                        (nil? (mx-macro-for-head h nsc)))
+                 (reader-symbol-name h) nil)]
+        (cond
+          (nil? nm) nil
+          (= nm "do") (if (> n 1) (sbv-wrap-each x (- n 1) 1 n w kk scope nsc) nil)
+          (or (= nm "let") (= nm "let*")) (if (> n 2) (sbv-wrap-each x (- n 1) 1 n w kk scope nsc) nil)
+          (sbv-if-head? nm) (if (= n 4) (sbv-wrap-each x 2 1 4 w kk scope nsc) nil)
+          (= nm "cond") (if (sbv-cond-total? x) (sbv-wrap-each x 2 2 n w kk scope nsc) nil)
+          (= nm "case") (if (and (> n 2) (= 1 (bit-and (- n 2) 1))) (sbv-wrap-each x 3 2 n w kk scope nsc) nil)
+          :else nil))
+    :else nil))
+(defn sbv-sym [k s] (vs.reader-host/sym (str "sbvr__" k "_" s) nil))
+(defn sbv-syms [k s w]
+  (loop [j 0 a (reader-accum-new)] (if (< j w) (recur (+ j 1) (reader-accum-push a (sbv-sym k (str s j)))) a)))
+;; the reduce as a vector slot loop beside the reduce; nil when not exact
+(defn sbv-reduce-form [form scope nsc]
+  (if (and (sbv-on?) (= (form-count form) 4) (sbv-core-fn-head? (form-nth form 0) "reduce" scope nsc))
+    (let [f (form-nth form 1) init (form-nth form 2) c (form-nth form 3)
+          nf (if (form-list? f) (form-count f) 0)
+          ps (if (> nf 2) (form-nth f 1) nil)]
+      (if (and (> nf 2) (reader-symbol? (form-nth f 0)) (nil? (reader-symbol-ns (form-nth f 0)))
+               (or (= (reader-symbol-name (form-nth f 0)) "fn") (= (reader-symbol-name (form-nth f 0)) "fn*"))
+               (form-vector? ps) (nil? (.-_meta ps)) (= (form-count ps) 2)
+               (sbv-pat? (form-nth ps 0))
+               (let [x (form-nth ps 1)] (if (reader-symbol? x) (not (= (reader-symbol-name x) "&")) (or (form-vector? x) (form-map? x))))
+               (not (and (> nf 3) (form-map? (form-nth f 2))))
+               (not (loop [i 2] (if (< i nf) (if (iife-sym-in? (form-nth f i) "recur") true (recur (+ i 1))) false)))
+               (form-vector? init) (> (form-count init) 0))
+        (let [w (form-count init)
+              k (mx-next-n)
+              kk (sbv-sym k "k") nn (sbv-sym k "n") cc (sbv-sym k "c")
+              wr (sbv-wrap (form-nth f (- nf 1)) w kk scope nsc)]
+          (if (nil? wr)
+            nil
+            (let [ts (make-vector (sbv-syms k "t" w))
+                  gs (make-vector (sbv-syms k "g" w))
+                  outer (loop [j 0 a (reader-accum-new)]
+                          (if (< j w) (recur (+ j 1) (reader-accum-push (reader-accum-push a (form-nth ts j)) (form-nth init j)))
+                              (reader-accum-push (reader-accum-push a cc) c)))
+                  body (make-list (reader-accum-push
+                                    (mx-acc-onto (accumulator-2 (vs.reader-host/sym "let" nil)
+                                                                (make-vector (accumulator-4 (form-nth ps 0) gs (form-nth ps 1)
+                                                                                            (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") cc kk)))))
+                                                 f 2 (- nf 1))
+                                    (js-nth wr 0)))
+                  lp (make-list (accumulator-3 (vs.reader-host/sym "loop" nil) (make-vector (accumulator-4 gs ts kk 0))
+                                  (make-list (accumulator-4 (vs.reader-host/sym "if" nil)
+                                                            (make-list (accumulator-3 (vs.reader-host/sym "<" "clojure.core") kk nn))
+                                                            body gs))))
+                  fb (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") f
+                                               (make-list (mx-acc-onto (accumulator-1 (vs.reader-host/sym "vector" "clojure.core")) ts 0 w))
+                                               cc))]
+              (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector outer)
+                           (make-list (accumulator-4 (vs.reader-host/sym "if" nil)
+                                                     (make-list (accumulator-2 (vs.reader-host/sym "vector?" "clojure.core") cc))
+                                                     (make-list (accumulator-3 (vs.reader-host/sym "let" nil)
+                                                                               (make-vector (accumulator-2 nn (make-list (accumulator-2 (vs.reader-host/sym "count" "clojure.core") cc))))
+                                                                               lp))
+                                                     fb)))))))
+        nil))
+    nil))
 ;; ---- let / let* ----------------------------------------------------
 
 ;; The let guard is "vector of EVEN length", so DESTRUCTURING bindings
@@ -2504,7 +2682,8 @@
         (vs-analyze (cljs-self-cell-form form) scope ns opts)            ;; CLJS INTEROP: a named variadic fn in a fn
       (and (not di) (named-dispatch-fn? form))
         (vs-analyze (named-dispatch-form form) scope ns opts)            ;; a named fn's arity dispatch (UP1 finish)
-      :else (vs-fn-core form scope ns opts))))
+      :else (let [sf (sbv-fn-form form scope ns)]                          ;; SBV: self-recurring arities on slots
+              (vs-fn-core (if (nil? sf) form sf) scope ns opts)))))
 
 ;; ── a named fn whose arities need dispatch — several arities, or a variadic one — and that is not a def's own init
 ;; (UP1 finish, unit 10: packet D4's remainder). MEASURED before, on the b8 builder: ((fn cnt [acc & xs] (if (seq xs)
@@ -4462,11 +4641,13 @@
                  (carried-macro-qname head ns scope)
                  nil)
             iife (if (form-list? head) (iife-let-form form scope) nil)  ;; L12 C7: ((fn [p …] body) a …) as a let, when exact
+            sr (if (= uname "reduce") (sbv-reduce-form form scope ns) nil)  ;; SBV: a literal-vector accumulator on slots
             ls (line-src-form form uname scope ns)]   ;; THE LINE SOURCE: a reduced (line-seq x), its reader's own walk
         (cond
           ls (vs-analyze ls scope ns opts)
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
           iife (vs-analyze iife scope ns opts)
+          sr (vs-analyze sr scope ns opts)
           (dialect-directive? head) (dialect-directive! form)  ;; (--vs-dialect "cljs"): CLJS INTEROP's dialect (end of file)
           (sq-nested? form) (vs-syntax-quote form scope ns opts)  ;; `x — the reader's (clojure.core/syntax-quote x) (UP1 D3)
           cw (vs-analyze cw scope ns opts)  ;; (new js/X …), (exists? js/x), (defmacro …), (satisfies? IMeta x)

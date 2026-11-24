@@ -1,10 +1,11 @@
 (ns sbv-static-binding-vecs-test
   (:require [clojure.test :refer [deftest is testing]]))
 
-;; STATIC BINDING VECTORS (analyzer.vs sbv-*): a literal vector under a vector pattern at a let / loop / self-recurring fn
-;; binding is never built. Every expected value below is what the builder before SBV printed (ef7d4a5d,
-;; specs/static-vecs/probes/b_cases.vs and f_fn.vs): the rewrite must not change a value, an order of effects, or a
-;; vector that escapes (`:as`, `&`, a non-literal recur, a returned or compared vector).
+;; STATIC BINDING VECTORS (analyzer.vs sbv-*): a literal vector under a vector pattern at a let / loop binding, a
+;; self-recurring fn's destructured param, or a reduce's literal accumulator is never built. Every expected value
+;; below is what the builder before SBV printed (ef7d4a5d; specs/static-vecs/probes/b_cases.vs, f_fn.vs, h_reduce.vs):
+;; the rewrite must not change a value, an order of effects, or a vector that escapes (`:as`, `&`, a non-literal
+;; recur, a returned or compared vector, a coll that is no vector).
 
 (def log (atom []))
 (defn note [x] (swap! log conj x) x)
@@ -16,6 +17,7 @@
 (defn nonlit [[a b] n] (if (pos? n) (recur (mapv inc [a b]) (dec n)) [a b]))
 (defn norecur [[a b]] (+ a b))
 (defn ^long hinted [[a b] ^long n] (if (pos? n) (recur [(inc a) b] (dec n)) a))
+(defn mnmx [c] (reduce (fn [[mn mx] x] [(min mn x) (max mx x)]) [100 -100] c))
 
 (deftest sbv-let-loop
   (is (= "3" (pr-str (let [[a b] [1 2]] (+ a b)))) ":let-basic")
@@ -67,3 +69,25 @@
   (is (= "[2 1]" (pr-str ((fn [[a b] n] (if (pos? n) (recur [b a] (dec n)) [a b])) [1 2] 3))) ":anon")
   (is (= "[2 1 [2 1]]" (pr-str ((fn [[a b :as v] n] (if (pos? n) (recur [b a] (dec n)) [a b v])) [1 2] 3))) ":as-param")
   (is (= "55" (pr-str (fib '(0 1) 10))) ":fib-seq-arg"))
+
+(deftest sbv-reduce-acc
+  (is (= "[-2 9]" (pr-str (mnmx [3 9 -2 7]))) ":vec")
+  (is (= "[-2 9]" (pr-str (mnmx '(3 9 -2 7)))) ":list")
+  (is (= "[0 4]" (pr-str (mnmx (range 5)))) ":range")
+  (is (= "[100 -100]" (pr-str (mnmx []))) ":empty-vec")
+  (is (= "[100 -100]" (pr-str (mnmx nil))) ":nil")
+  (is (= "[1 8]" (pr-str (mnmx (subvec [5 1 8 2] 1 3)))) ":subvec")
+  (is (= "[3 6]" (pr-str (reduce (fn [[n s] [k v]] [(inc n) (+ s v)]) [0 0] {:a 1 :b 2 :c 3}))) ":map-entries")
+  (is (= "[2 3]" (pr-str (reduce (fn [[e o] x] (if (even? x) [(inc e) o] [e (inc o)])) [0 0] [1 2 3 4 5]))) ":if-tail")
+  (is (= "[2 1 2]" (pr-str (reduce (fn [[a b c] x] (cond (< x 0) [(inc a) b c] (= x 0) [a (inc b) c] :else [a b (inc c)])) [0 0 0] [-1 0 3 4 -5]))) ":cond-tail")
+  (is (= "[2 2]" (pr-str (reduce (fn [[a b] x] (case x 1 [(inc a) b] [a (inc b)])) [0 0] [1 2 1 3]))) ":case-tail")
+  (is (= "[6 14]" (pr-str (reduce (fn [[s q] x] (let [y (* x x)] [(+ s x) (+ q y)])) [0 0] [1 2 3]))) ":let-tail")
+  (is (= "[4]" (pr-str (reduce (fn [[s] x] (when (pos? x) [(+ (or s 0) x)])) [0] [1 2 -3 4]))) ":when-tail")
+  (is (= "[6]" (pr-str (reduce (fn [[a b] x] [(+ a x)]) [0 0] [1 2 3]))) ":width-change")
+  (is (= "[[5 1] [0 1 [5]]]" (pr-str (do (reset! log []) [(reduce (fn [[a b] x] [(+ a x) b]) [(note 0) (note 1)] (note [5])) @log]))) ":order")
+  (is (= "[[3 :b] [:b :b :b]]" (pr-str (do (reset! log []) [(reduce (fn [[a b] x] [(+ a x) (note b)]) [0 (note :b)] [1 2]) @log]))) ":order2")
+  (is (= "[14]" (pr-str (reduce (fn [[s] [p q]] [(+ s (* p q))]) [0] [[1 2] [3 4]]))) ":x-pattern")
+  (is (= "[3 2]" (pr-str (reduce (fn [[a b :as v] x] [(+ a x) (count v)]) [0 0] [1 2]))) ":as-acc")
+  (is (= "[3]" (pr-str (reduce (fn [[n] ch] [(inc n)]) [0] "abc"))) ":str-coll")
+  (is (= "[6 [3 9]]" (pr-str (reduce (fn [[a [b c]] x] [(+ a x) [(inc b) c]]) [0 [0 9]] [1 2 3]))) ":nested")
+  (is (= "[[3] [1 2]]" (pr-str (do (reset! log []) [(reduce (fn [[s] x] (note x) [(+ s x)]) [0] [1 2]) @log]))) ":side-body"))
