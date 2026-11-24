@@ -12,9 +12,11 @@
    (rt-ssub tb tp e): one string a line, no code point vector, no per-character step. :cr caches the next \\r at or past
    :tp (-1 not known), so a file with none is searched for one once a buffer. `-readLines` (vs.interop/line-seq's
    batch) answers every whole line left in the buffer at once — clojure.string/split-lines of their bytes, a line
-   view whose strings are made only when read — when no lone \\r can be among them. Every other method (read, skip,
-   ready, mark, reset, close) first moves the rest of :tb into the code-point buffer (spill!), so each keeps the
-   JDK's algorithm exactly." {:vs/lang true}
+   view whose strings are made only when read — when no \\r can be among them; when one can (a lone \\r, or a
+   CRLF's), the batch is scanned line by line (-scan-batch: the lines made as readLine makes them, the per-line
+   state traffic saved), because split-lines does not split on a lone \\r and drops trailing empty lines. Every
+   other method (read, skip, ready, mark, reset, close) first moves the rest of :tb into the code-point buffer
+   (spill!), so each keeps the JDK's algorithm exactly." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.nio.charset.Charset :as cs]
@@ -98,6 +100,32 @@
     (if (or (nil? e) (< e p))
       p
       (loop [e e] (if (and (> e p) (= 10 (vs.core/rt-str-byte-at tb (dec e)))) (recur (dec e)) (if (> e p) (inc e) p))))))
+
+(defn- -scan-batch
+  "the whole lines of tb from p, as [lines new-p cr] — a line counts when its terminator (\\n, \\r, or \\r\\n)
+   is wholly in tb: a \\r at the buffer's last byte may be half of a \\r\\n and stops the batch before its
+   line, as does a line with no terminator in tb (both are -read-line's, whose skip-LF state reads them
+   exactly). cr is that stopping \\r, or (count tb) when the batch stopped at an unterminated line (no \\r
+   at or past new-p in tb). nil when no line is whole. The lines are made one by one (rt-ssub), as readLine
+   makes them — the batch saves the per-line state traffic, not the line strings"
+  [tb p]
+  (let [n (count tb)]
+    (loop [p p lines []]
+      (let [nl (vs.core/rt-str-find tb "\n" p)
+            nl (if (nil? nl) n nl)
+            cr (vs.core/rt-str-find tb "\r" p)
+            cr (if (nil? cr) n cr)
+            e (min nl cr)]
+        (cond
+          (>= e n)
+            (if (empty? lines) nil [lines p n])
+          (= e cr)
+            (cond
+              (= (inc e) n) (if (empty? lines) nil [lines p e])
+              (= 10 (vs.core/rt-str-byte-at tb (inc e)))
+                (recur (+ e 2) (conj lines (vs.core/rt-ssub tb p e)))
+              :else (recur (inc e) (conj lines (vs.core/rt-ssub tb p e))))
+          :else (recur (inc e) (conj lines (vs.core/rt-ssub tb p e))))))))
 
 (defn- ensure-open [s] (if (get s :closed) (r/-closed!) s))
 
@@ -216,7 +244,8 @@
 
 (defn -read-lines
   "`-readLines` (vs.interop/line-seq's batch): the whole lines left in the text buffer, at least one, as one
-   clojure.string/split-lines — or the next line alone, as readLine reads it — nil at end of input"
+   clojure.string/split-lines — or, when a \\r can be among them, as -scan-batch's vector of them — or the
+   next line alone, as readLine reads it — nil at end of input"
   [this]
   (let [st (r/-st this) s (ensure-open @st)]
     (cond
@@ -229,16 +258,26 @@
       (let [s (if (or (nil? (get s :tb)) (>= (get s :tp) (count (get s :tb)))) (refill st s) s)]
         (if (nil? s)
           nil
-          (let [tb (get s :tb) tp (get s :tp)
+          (let [tb (get s :tb) n (count tb) tp (get s :tp)
                 tp (if (and (get s :slf) (= 10 (vs.core/rt-str-byte-at tb tp))) (inc tp) tp)
                 s (assoc s :tp tp :slf false)
                 e (last-whole tb tp)
-                cr (if (> e tp) (next-cr s tp) 0)]
+                cr (next-cr s tp)]
             (reset! st s)
-            (if (or (<= e tp) (< cr e))
-              (let [l (first (-read-line this false))] (if (nil? l) nil [l]))
-              (do (reset! st (assoc s :tp e :cr cr))
-                  (str/split-lines (vs.core/rt-ssub tb tp e))))))))))
+            (cond
+              ;; a \r the split-lines batch would cross (inside it, or ending the lines when the batch
+              ;; is empty): split-lines does not split on a lone \r and drops trailing empty lines, so
+              ;; the batch is scanned line by line instead — CRLF files batch too (fast-lines item 3)
+              (or (< cr e) (and (<= e tp) (< cr n)))
+                (let [b (-scan-batch tb tp)]
+                  (if (nil? b)
+                    (let [l (first (-read-line this false))] (if (nil? l) nil [l]))
+                    (do (reset! st (assoc s :tp (nth b 1) :cr (nth b 2))) (nth b 0))))
+              (<= e tp)
+                (let [l (first (-read-line this false))] (if (nil? l) nil [l]))
+              :else
+                (do (reset! st (assoc s :tp e :cr cr))
+                    (str/split-lines (vs.core/rt-ssub tb tp e))))))))))
 
 (defn -ready [this]
   (let [st (r/-st this)
