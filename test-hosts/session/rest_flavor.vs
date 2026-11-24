@@ -21,8 +21,21 @@
    caller compiled raw against a linked rest name (its args 3, its args at the rest's own count, a value read), called
    after a session request redefined the name — were red on probe3 and on the RAW-for-linked flavor alike (row 2 trapped
    `unreachable`, 6 answered [:new 3 1], 7 trapped); THE MEMBER now reads such a name's Var through `redef-vax`
-   (program_runtime.vs THE SESSION'S RAW CALLERS OF A LINKED REST NAME), which greens 2 and 6. Row 7 is OPEN: the value
-   read is a by-name fn value invoked through the image's named row (boot.vs ROW/fnv-<k>), not THE MEMBER. Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
+   (program_runtime.vs THE SESSION'S RAW CALLERS OF A LINKED REST NAME), which greens 2 and 6. Row 7 is OPEN.
+   ROW 7's TRACE (2026-11-24, probe3, VS_EMBED_TRAP_TRACE=1 — vs-embed now traces a loaded record's trap; frames
+   innermost first, image functions named from probe3's byform.names): `unreachable` at func 31 (+477) of the redefined
+   vs-disj's record — its `invoke.d3` (by its index: a session fn module exports invoke.d0-d3 as funcs 28-31, a
+   two-param row's d3 arm `unreachable`) — <- closures/clo-invoke3 <-
+   program/leg:utility.apply-value-3 <- h0's body (func 31 +452) <- h0's $entry <- closures/clo-invoke0 <-
+   apply-value-0 <- DIRECT/redef-0 (the member, `(user/h0)`). So h0's read `(make-fn-value \"vs.core/vs-disj\")`, run
+   after the redefinition, answered the Var's RAW ROW (two params, its rest packed), and the raw 3-arg call hit its
+   invoke.d3. Not ROW/fnv, not THE CELL: the static read of the previous unit was wrong.
+   CHANGE LIST for row 7 (not built): (1) program_runtime.vs $fnval (`prog:make-fn-value/1`): for a vl: name whose Var
+   holds the raw row its wl: 'vfn ' wraps, answer that 'vfn ' (the gate $redef_var_ld uses); (2) `prog:make-variadic-fn/2`
+   ($f936): `(make-variadic-fn f k)` of a 'vfn ' f of fixed count k answers f — the image's own read of a linked rest name
+   is `(make-variadic-fn (make-fn-value name) k)`, which (1) would otherwise pack twice; (3) re-encode program_runtime,
+   one probe pair; bar: this file 40/40, the lib75 install 0 ran-trapped, declared_rest_call 12/12, the 8 neighbours.
+   Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
    at F = 0 and N > 0."
   (:require [vs.host :as host]
             [clojure.string :as str]))
