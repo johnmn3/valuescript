@@ -71,3 +71,12 @@ No bar is claimed. vanilla_stream.vs at m5 is ~7,000 ns/row (honest unarmed) bef
 4. Prefer F6's producer when F has a known combiner (parallel F too); counted ranges as seeds; mapcat/take-while steps
    (F1 kinds); compile-time trace visibility (VS_PAR_TRACE / VS_ROW_TRACE println does not reach `vs compile`).
 5. Battery / tests (fold_fusion_test etc.) not run on the PAR pair yet.
+
+## Ported to grok/par-fused-reduce-z (2026-11-24, on claude/zealous-lamport-t99phl @ 6d7de39c9f)
+- Commit 7f73008b1 (carry pair 13's landed sources: ROWF1, PSORT, VS_ROW_TRACE) was NOT carried: the
+  integration tip already carries the fold lane's work in its own form, and ROW/applier material stays
+  behind per the porting order. PAR (84432a215) and PAR-HOFDATA (da1f3034f) cherry-picked on top.
+- Conflicts resolved against the tip: f1-walk's tail keeps the tip's structure with the callee renamed
+  f1-emit -> par-or-emit; VS_PAR/VS_PAR_TRACE join GUEST_SWITCHES in scripts/mesh-fast (the tip's single
+  home for the list) instead of an inline redefinition in scripts/vs-wasm-leg.
+- Open, unchanged: calm-gated m5 rows, the VS_PAR=0 4w parallelism explanation, scaling past ~2x.
