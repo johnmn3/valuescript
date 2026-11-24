@@ -20,7 +20,8 @@
             [vs.main.build :as b]
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
-            [vs.main.read :as rd]))
+            [vs.main.read :as rd]
+            [vs.main.test :as t]))
 
 (defn- env [ctx k] (c/env ctx k))
 
@@ -157,14 +158,6 @@
 
 ;; ── run_program ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn- repl-source-args
-  "repl_source_args: a REPL-mode program reads files beside its source — VS_SOURCE_DIR at /vs-source, VS_REPL_SOURCE."
-  [ctx file]
-  (let [d (env ctx "VS_SOURCE_DIR")]
-    (if (and (b/repl-mode? ctx file) d (fs/directory? (b/path ctx d)))
-      ["--dir" (str d "::/vs-source") "--env" "VS_REPL_SOURCE=/vs-source"]
-      [])))
-
 (defn run-program
   "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`): a scratch copy of `file` (eval: of its
    eval_source) compiled and linked (compile_here, the receipts kept, shown only on a failure), then run on the native
@@ -198,7 +191,7 @@
           (let [n (count (filter (fn [l] (str/starts-with? l "unresolved callee ")) (rd/source-lines @cerr)))]
             (when (pos? n)
               (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)")))
-            (let [r (b/run-module ctx (concat (repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")])
+            (let [r (b/run-module ctx (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")])
                                   (str tmp "/" stem ".wasm") args
                                   {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
               {:exit (:exit r) :out (or (:out r) "")}))))
@@ -458,7 +451,15 @@
       :clj (clj-run ctx p)
       :detranspile (detranspile ctx p)
       :dwarf (dwarf ctx p)
-      :src (src ctx p))
+      :src (src ctx p)
+      :test (t/test-mode ctx p)
+      :test-one (let [[f res dir tmo core] (:args p)]
+                  (t/test-one-to (b/table-ctx ctx) f res dir (parse-long tmo) (= core "1")))
+      :compile-windowed (let [ctx (b/table-ctx ctx)]
+                          (when (and (:single p) (not (b/core-usable? ctx)))
+                            (die (str "compile: no core to link over — " (b/core ctx) " with a manifest naming " (b/artifact ctx)
+                                      " (VS_LINK_CORE=0 turns it off)") 3))
+                          (b/compile-windowed ctx (:file p) (:single p))))
     (catch :default e
       (if-let [x (:vs.main/exit (ex-data e))]
         (do (b/errln! ctx (ex-message e)) x)

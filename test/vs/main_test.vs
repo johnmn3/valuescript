@@ -14,7 +14,8 @@
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
             [vs.main.java :as j]
-            [vs.main.read :as rd]))
+            [vs.main.read :as rd]
+            [vs.main.test :as t]))
 
 (def ctx (main/context "" "/" {}))
 
@@ -113,6 +114,25 @@
            (err (main/plan (main/context "" "/" {"VS_WORKERS" "1a"}) [fx]))))
     (is (= "3" (:workers (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["run" "--workers" "" fx]))))))
 
+(deftest the-test-runner
+  (testing "test_mode's argv planned as the runner's work: options, patterns, the job count as given"
+    (let [p (main/plan ctx ["test" "-v" "--jobs" "2" "cli_test" "main_test"])]
+      (is (= [:test {:verbose true :jobs "2"} ["cli_test" "main_test"] "/test" "2"]
+             [(:do p) (:options p) (:patterns p) (:dir p) (:jobs p)])))
+    (is (= "1" (:jobs (main/plan ctx ["test"])))))
+  (testing "symbolize: a frame named by the names file's row, `function[N]` followed by `::<name>` (the bash's awk's
+            answer on the same bytes)"
+    (is (= "  0: 0x1 - vs.core/inc\nfunction[9]::user/f and function[3]\n<wasm function 4>\nfunction[9]:: kept"
+           (t/symbolize-names "  0: 0x1 - <wasm function 7>\nfunction[9] and function[3]\n<wasm function 4>\nfunction[9]:: kept"
+                              "7\tvs.core/inc\n9\tuser/f\n"))))
+  (testing "the receipt's clock: `TZ=America/New_York date '+%Y-%m-%d %I:%M %p ET'` (EST and EDT, the DST edges)"
+    (is (= "2026-11-24 12:25 AM ET" (t/et-stamp 1795497900000)))
+    (is (= "2026-07-04 01:05 PM ET" (t/et-stamp 1783184700000)))
+    (is (= "2026-03-08 01:59 AM ET" (t/et-stamp 1772953140000)))
+    (is (= "2026-03-08 03:00 AM ET" (t/et-stamp 1772953200000)))
+    (is (= "2026-11-01 01:59 AM ET" (t/et-stamp 1793512740000)))
+    (is (= "2026-11-01 01:00 AM ET" (t/et-stamp 1793512800000)))))
+
 (deftest the-macro-route
   (testing "macro_live: a (defmacro the read keeps — the bash's awk answers (2026-11-23, its rc 0 read as true) on
             the same texts, under the clj dialect and the vs one (VS_HOST_ROOTS)"
@@ -136,7 +156,7 @@
 
 (deftest the-wait
   (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
-    (doseq [argv [["test" "-v" "--jobs" "2" "cli_test"] ["edit" fx] ["inspect" "--port" "8000"] ["mesh" fx] []]]
+    (doseq [argv [["edit" fx] ["inspect" "--port" "8000"] ["mesh" fx] []]]
       (let [p (main/plan ctx argv)]
         (is (= 69 (:exit p)) (pr-str argv))
         (is (str/includes? (:err p) "§5a group") (pr-str argv))
@@ -149,7 +169,10 @@
     (doseq [[argv w] [[["run" fx] :run] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
                       [["compile" fx "--aot"] :compile] [["compile" fx "--print-sources"] :print-sources]
                       [["-e" "1"] :eval-form] [["src" "f.vs"] :src] [["dwarf" fx] :dwarf] [["detranspile" fx] :detranspile]
-                      [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]]]
+                      [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]
+                      [["test" "-v" "--jobs" "2" "cli_test"] :test]
+                      [["--test-one" fx "/tmp/r" "/test" "60" "1"] :test-one]
+                      [["--compile-windowed" fx] :compile-windowed] [["--compile-core" fx] :compile-windowed]]]
       (let [p (main/plan ctx argv)]
         (is (= w (:do p)) (pr-str argv))
         (is (nil? (:exit p)) (pr-str argv)))))

@@ -1,9 +1,52 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 12:35 AM ET (`vs` natively end to end, the section below); before it, 12:25 AM ET (vs.main groups 3–4); before it, 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-24, 1:16 AM ET (vs.main group 5, the section below); before it, 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## vs.main group 5 — `vs test` natively (BUILD-CUTOVER §5a group 5; 2026-11-24 1:16 AM ET)
+
+Branch `wip/vs-main-5` (from `6cd7833751`). `src/vs/main/test.vs` (`vs.main.test`): test_mode, test_one, test_leg,
+test_rebank, test_kernel_modules and symbolize. A compile runs as `vs compile` does here (a windowed or core compile in a
+bounded child of the front — `--compile-windowed` / `--compile-core`, the bash's `vs-wasm-leg --compile-windowed`; an
+in-process compile under `timeout`); the linked program runs `timeout <s> <aot> --dir <PWD>::/ <module>` (vs-aot builds
+its object inside the bound); `--jobs N` runs N `--test-one` children of the front (proc-spawn / proc-wait), as the bash
+runs N subshells; --rebank writes the receipt as python's `json.dump(indent=2)` does, its ET minute from the clock
+front.vs hands in. Host programs kept: vs-aot, `timeout` (a process's bound), `git` (the receipt's commit), `bash` for
+the legs' harness scripts and scripts/kernel-module-build. The front's module for the children: `VS_FRONT`, else
+`<tree>/src/vs/main/front.wasm`.
+
+**A/B** (`bin/vs test` against `vs-aot --host --inherit-env --dir /::/ front.wasm test`, stdout, stderr and exit code
+byte-equal; normalization and conditions as groups 3–4's: WASMTIME_BIN set, VS_LIB_STREAM=0, VS_EVE_STREAM=0, scratch
+paths read `<tmp>`): `test -v test/vs/<t>_test.vs` for the 14 CP18's landing names (splice_real_site, fold_par,
+fold_site, d2_stream_alloc, reduced_tag_tally, retire_class15_proof, bit_door, aget_inline, tatwd_u2_kernel_rows,
+tatwd_u3_view, auto_par_scan, reduce_range_long, nested_anon_fn, tatwd_d3_bars) and main_test, cli_test,
+main_hosts_test — **17/17 equal**, every one PASS on both; `--jobs 3` over four files and `-j 2` over two patterns,
+`--list`, a pattern that matches nothing, `--jobs 0`, an unknown option — **7/7 equal** (12:47 AM–1:13 AM ET, load
+0.9–3.9). `--rebank` over a scratch suite of three tests with the legs stubbed (VS_TEST_LEGS=1, `true` for each leg):
+stdout, stderr and the receipt (1,077 B) equal with its path and minute normalized; a red suite's refusal equal (1:13 AM).
+`main_test` PASS 203/0 through `bin/vs test` (99 s) and through the native front's `test` (76 s), 1:13–1:16 AM ET.
+
+**The speed question, measured** (12:37–1:11 AM ET, load 0.1–4.0, one file at a time; the 17 named files compiled by
+`bin/vs`, then each engine on the same module):
+
+| per file, the 12 whose native build was cold (1,519 of 6,870 C files compiled)                | total      | × bash |
+| --------------------------------------------------------------------------------------------- | ---------- | ------ |
+| compile (the same on both fronts)                                                             | 249 s      |        |
+| bash: `wasmtime run`                                                                          | 24 s       | 1.00   |
+| native: `vs-aot --build` (object cache warm: 65–86 % of C files hit) + run                    | 149 + 10 s | 1.50   |
+| interpreter tier: ModI (java) + `vs-interp`                                                   | 18 + 208 s | 1.74   |
+| interpreter + promotion (derived bound: ModI + min(interpreted, build + native run); not run) | 82 s       | ≤ 1.21 |
+
+The native build costs 7.6–29.6 s a file (median 10.7 s) for a run that then takes 0.03–5.2 s (wasmtime: 0.7–8.0 s);
+the interpreter starts at once (ModI 1.2–2.8 s) but runs compute-heavy tests 7–16× slower than wasmtime (auto_par_scan
+124.8 s against 8.0 s, main_test 138.1 s against 12.3 s). THE LIBRARY STREAM (unported) cuts the compile, which both
+fronts pay, where a test composes large libraries: main_test 114 → 33 s, main_hosts_test 105 → 22 s (served by
+main_test's stream); the other 15 compose under its 64 KiB floor and gain nothing. Over all 17 the compile is 534 s with
+it off, 368 s at best with it on. **Projected suite wall** from the measured per-file ratio and the cited suite price
+(prices.tsv `suite`: 4,800 s, `--jobs 3`, 2026-10-23): native build ≈ 1.50 × 4,800 ≈ 7,200 s; interpreter + promotion ≤
+1.21 × 4,800 ≈ 5,800 s — a projection that assumes the 12 represent the suite's mix.
 
 ## Packaging measurements: a native binary that is also a jar (2026-11-24, this box, OpenJDK 21.0.13, load 0.6)
 

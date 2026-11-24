@@ -26,5 +26,7 @@
 
 (System/exit (main/main (assoc (main/context (or (System/getenv "VSROOT") "") (or (System/getenv "PWD") "/") environment)
                                ;; the wait on another process's build of the same module (vs.main.build/aot-build)
-                               :sleep (fn [ms] (Thread/sleep ms)))
+                               :sleep (fn [ms] (Thread/sleep ms))
+                               ;; the clock (vs test --rebank's measured_et)
+                               :now (fn [] (System/currentTimeMillis)))
                         (vec *command-line-args*)))
