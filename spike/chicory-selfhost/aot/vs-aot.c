@@ -264,6 +264,14 @@ static int ensure_jar(const char *cache, char *jar, size_t jarn, const char *log
   return 1;
 }
 
+/* the emit lock: its pid file, then the directory */
+static void unlock(const char *lock) {
+  char pidf[4400];
+  snprintf(pidf, sizeof pidf, "%s/pid", lock);
+  remove(pidf);
+  rmdir(lock);
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
@@ -274,7 +282,30 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   snprintf(lib, sizeof lib, "%s/lib", tc);
   mkdirs(lib);
   snprintf(lock, sizeof lock, "%s.lock", keydir);
-  if (mkdir(lock, 0755) != 0) die(75, "build: being built (lock)", lock);
+  /* one emit per key: a launch that finds the lock waits for it — the other build's publish is this one's result —
+   * and takes over a lock whose builder is gone (its pid, recorded in the lock, no longer runs). Before 2026-11-24 a
+   * second launch exited 75 here (reported by vs.main's A/B, which raced two runs of one module). */
+  for (;;) {
+    char pidf[4400], b[4400];
+    snprintf(pidf, sizeof pidf, "%s/pid", lock);
+    snprintf(b, sizeof b, "%s/c/BUILD", keydir);
+    if (mkdir(lock, 0755) == 0) {
+      FILE *pf = fopen(pidf, "w");
+      if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); }
+      if (exists(b)) { unlock(lock); return; }   /* published while this one waited for the lock */
+      break;
+    }
+    if (errno != EEXIST) die(75, "build: lock", lock);
+    if (exists(b)) return;
+    {
+      FILE *pf = fopen(pidf, "r");
+      long other = 0;
+      if (pf) { if (fscanf(pf, "%ld", &other) != 1) other = 0; fclose(pf); }
+      if (other > 0 && kill((pid_t) other, 0) != 0 && errno == ESRCH) { unlock(lock); continue; }
+    }
+    struct timespec ts = {0, 200 * 1000 * 1000};
+    nanosleep(&ts, 0);
+  }
   snprintf(tmp, sizeof tmp, "%s.tmp.%ld", keydir, (long) getpid());
   snprintf(cdir, sizeof cdir, "%s/c", tmp);
   rm_rf(tmp);
@@ -345,7 +376,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
       if (rename(cdir, final) != 0 && !exists(final)) ok = 0; /* the publish: one rename */
     }
     rm_rf(tmp);
-    rmdir(lock);
+    unlock(lock);
     if (ok) { fprintf(stderr, "vs-aot: emitted the universal C in %.0f ms\n", now_ms() - t0); return; }
     die(72, "build: publish", keydir);
   }
@@ -354,7 +385,7 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   snprintf(failedlog, sizeof failedlog, "%s/build.log", failed);
   copy_file(log, failedlog);
   rm_rf(tmp);
-  rmdir(lock);
+  unlock(lock);
   fprintf(stderr, "vs-aot: build failed after %.0f ms; log %s\n", now_ms() - t0, failedlog);
   exit(72);
 }
