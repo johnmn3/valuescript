@@ -6614,7 +6614,96 @@
 ;; field i's word of a probed slot: the slot's address + 24 + 8i (program_runtime.vs pscr_ld64 / pscr_st64's own address)
 (defn- -wc-fa [sa i] (-list3 (-sym "+") sa (+ 24 (* 8 i))))
 
+;; ── THE INLINE PROBE (2026-11-24) ───────────────────────────────────────────────────────────────────────────────────────
+;; The byte loop's HIT, with no call in it: the key window's hash, the ctrl walk and the byte compare written as rung code
+;; over the table's own memory (program_runtime.vs's PSCR layout: header +8 mask · +20 stride · +32 ctrl · +36 slots; a
+;; ctrl byte 0x80 = empty, else the key's tag h32 >> 25; a slot +0 h32 · +4 the canonical key's address · +8 its length ·
+;; +24+8i field i). It answers the slot's address, or -1: no entry, or a key this text does not read (empty, past 4,096
+;; bytes, led by a byte str_key escapes — 58, 3..7 — whose canonical bytes are not its raw bytes). -1 hands the row to
+;; the row that calls vs.ThreadUnsafePscr/probe, so every refusal, miss and deopt is still the kernel's.
+;; SAFE BY CONSTRUCTION: a slot is answered only when its stored bytes equal the window's (length and every byte), so a
+;; wrong hash here could only miss, never name another key's slot. The hash is pscr_hash's (FNV-1a 32 over the two i32
+;; halves of each full word, then the tail bytes, xor-folded >> 16) so that it finds what the kernel stored.
+;; WHY (MEASURED, probe pair R1b builder d3a2aa40, vanilla_main one thread, tools/psamp.c: 1,329 samples under
+;; vanilla-1brc/parse-line__bloop1): the loop's own code 12.2 %; the rest the scope it opened and closed A ROW —
+;; tl_desc 11.4 %, ks_load32 8.6 %, tally_scope_close / _toss 8.7 %, the page and bitmap reads under them — because the
+;; row held three calls the emitter cannot prove allocation-free (probe, and on a miss bw-view and the helper), and a
+;; loop with one such call opens a scope every iteration (jit_wasm.vs w5-sc-open-loop?). probe's operands and answer
+;; were boxed Longs besides. With the probe inline the loop of hits calls nothing.
+(defn- -wb [op a b] (-list3 (-core-sym op) a b))
+(defn- -wb-if [t a b] (-list4 (-sym "if") t a b))
+(defn- -wb-ld [nm a] (-list2 (vs.reader-host/sym nm "mmap") a))
+;; ((h xor w) * 16777619) and 0xFFFFFFFF
+(defn- -wb-step [h w m32] (-wb "bit-and" (-wb "*" (-wb "bit-xor" h w) 16777619) m32))
+;; the names the byte loop binds for the row: [m32 seed mask ctrl slots stride]
+(defn- -wb-tab-syms [k]
+  (-make-vector (-acc6 (-agg-t "bm32" k) (-agg-t "bseed" k) (-agg-t "bmask" k) (-agg-t "bctrl" k) (-agg-t "bslots" k)
+                       (-agg-t "bstride" k))))
+(defn- -wc-probe-hash [k kp kn]
+  (let [ts (-wb-tab-syms k) m32 (-fnth ts 0) seed (-fnth ts 1)
+        i (-agg-t "bhi" k) h (-agg-t "bhh" k) j (-agg-t "bhj" k) g (-agg-t "bhg" k)]
+    (-list3 (-sym "loop") (-vec4 i 0 h seed)
+            (-wb-if (-wb "<=" (-wb "+" i 8) kn)
+                    (-list3 (-sym "recur") (-wb "+" i 8)
+                            (-wb-step (-wb-step h (-wb "bit-and" (-wb-ld "i32" (-wb "+" kp i)) m32) m32)
+                                      (-wb "bit-and" (-wb-ld "i32" (-wb "+" (-wb "+" kp i) 4)) m32)
+                                      m32))
+                    (-list3 (-sym "loop") (-vec4 j i g h)
+                            (-wb-if (-wb "<" j kn)
+                                    (-list3 (-sym "recur") (-wb "+" j 1) (-wb-step g (-wb-ld "u8" (-wb "+" kp j)) m32))
+                                    g))))))
+;; 1 when the n bytes at a and at kp are equal, else 0
+(defn- -wc-probe-memeq [k a kp kn]
+  (let [e (-agg-t "bei" k) f (-agg-t "bej" k)]
+    (-list3 (-sym "loop") (-vec2 e 0)
+            (-wb-if (-wb "<=" (-wb "+" e 8) kn)
+                    (-wb-if (-wb "=" (-wb-ld "i64" (-wb "+" a e)) (-wb-ld "i64" (-wb "+" kp e)))
+                            (-list2 (-sym "recur") (-wb "+" e 8))
+                            0)
+                    (-list3 (-sym "loop") (-vec2 f e)
+                            (-wb-if (-wb "<" f kn)
+                                    (-wb-if (-wb "=" (-wb-ld "u8" (-wb "+" a f)) (-wb-ld "u8" (-wb "+" kp f)))
+                                            (-list2 (-sym "recur") (-wb "+" f 1))
+                                            0)
+                                    1))))))
+(defn- -wc-probe-inline [k kp kn]
+  (let [ts (-wb-tab-syms k) m32 (-fnth ts 0) mask (-fnth ts 2) ctrl (-fnth ts 3) slots (-fnth ts 4) stride (-fnth ts 5)
+        c0 (-agg-t "bc0" k) hh (-agg-t "bh" k) h32 (-agg-t "bh32" k) tag (-agg-t "btag" k) idx (-agg-t "bidx" k)
+        n (-agg-t "bn" k) c (-agg-t "bc" k) s (-agg-t "bs" k) a (-agg-t "bka" k) hit (-agg-t "bhit" k)
+        walk (-list3 (-sym "loop") (-vec4 idx (-wb "bit-and" h32 mask) n 0)
+                     (-list3 (-sym "let") (-vec2 c (-wb-ld "u8" (-wb "+" ctrl idx)))
+                             (-wb-if (-wb "=" c 128)
+                                     -1
+                                     (-list3 (-sym "let")
+                                             (-vec4 s (-wb "+" slots (-wb "*" idx stride))
+                                                    hit (-wb-if (-wb "=" c tag)
+                                                                (-wb-if (-wb "=" (-wb "bit-and" (-wb-ld "i32" s) m32) h32)
+                                                                        (-wb-if (-wb "=" (-wb-ld "i32" (-wb "+" s 8)) kn)
+                                                                                (-list3 (-sym "let")
+                                                                                        (-vec2 a (-wb-ld "i32" (-wb "+" s 4)))
+                                                                                        (-wc-probe-memeq k a kp kn))
+                                                                                0)
+                                                                        0)
+                                                                0))
+                                             (-wb-if (-wb "=" hit 1)
+                                                     s
+                                                     (-wb-if (-wb "<" n 4096)
+                                                             (-list3 (-sym "recur") (-wb "bit-and" (-wb "+" idx 1) mask) (-wb "+" n 1))
+                                                             -1))))))]
+    (-wb-if (-wb-if (-wb "<" 0 kn) (-wb "<" kn 4097) false)
+            (-list3 (-sym "let") (-vec2 c0 (-wb-ld "u8" kp))
+                    (-wb-if (-wb-if (-wb "=" c0 58) true (-wb-if (-wb "<" 2 c0) (-wb "<" c0 8) false))
+                            -1
+                            (-list3 (-sym "let")
+                                    (-vec6 hh (-wc-probe-hash k kp kn)
+                                           h32 (-wb "bit-xor" hh (-wb "unsigned-bit-shift-right" hh 16))
+                                           tag (-wb "unsigned-bit-shift-right" h32 25))
+                                    walk)))
+            -1)))
+
 ;; T compiled under env: a form answering true (deopt this row) or false (the row is in the table); nil when refused.
+;; cx2's seventh item, when there, is the MODE: 1 the hit-only row over THE INLINE PROBE (true = this row is not a hit
+;; the inline text takes: hand it to the mode-0 row), else the row below.
 ;; cx2 = [k base leaf ops tab helper]. The tail [key value] is tier 2's machine over the key's bytes (-agg-machine-inline's
 ;; shape): probe the window's bytes in place (vs.ThreadUnsafePscr/probe: the key's address and length — the hash and the
 ;; compare are the table's own, so a window key and its string key are one entry); a hit combines every field inline
@@ -6654,18 +6743,27 @@
                          (recur (- i 1)
                                 (-list3 (-sym "do") (-list3 (vs.reader-host/sym "i64!" "mmap") (-wc-fa sa i) (-sym (str "bw__agg" k "_" i)))
                                         acc))))]
-          (-list3 (-sym "let")
-                  (-vec2 slot (-list2 (-sym "long")
-                                      (-list4 (-agg-pscr "probe") tab (-list3 (-sym "+") base ks) (-list3 (-sym "-") ke ks))))
-                  (-list4 (-sym "if") (-list3 (-core-sym "=") slot 2)
-                          true
-                          (-list4 (-sym "if") (-list3 (-core-sym "<") slot 0)
-                                  (-list3 (-core-sym "=") 2
-                                          (-list2 (-sym "long")
-                                                  (-list4 (-fnth cx2 5) tab
-                                                          (-list4 (vs.reader-host/sym "bw-view" "vs.core") (-fnth cx2 2) ks ke)
-                                                          v)))
-                                  (-list3 (-sym "let") (-make-vector ws) stores)))))
+          (if (if (> (vs.form-runtime/formCount cx2) 6) (= (-fnth cx2 6) 1) false)
+            (let [kp (-agg-t "bkp" k)
+                  kn (-agg-t "bkn" k)]
+              (-list3 (-sym "let")
+                      (-make-vector (-acc6 kp (-list3 (-sym "+") base ks) kn (-list3 (-sym "-") ke ks)
+                                           slot (-wc-probe-inline k kp kn)))
+                      (-list4 (-sym "if") (-list3 (-core-sym "<") slot 0)
+                              true
+                              (-list3 (-sym "let") (-make-vector ws) stores))))
+            (-list3 (-sym "let")
+                    (-vec2 slot (-list2 (-sym "long")
+                                        (-list4 (-agg-pscr "probe") tab (-list3 (-sym "+") base ks) (-list3 (-sym "-") ke ks))))
+                    (-list4 (-sym "if") (-list3 (-core-sym "=") slot 2)
+                            true
+                            (-list4 (-sym "if") (-list3 (-core-sym "<") slot 0)
+                                    (-list3 (-core-sym "=") 2
+                                            (-list2 (-sym "long")
+                                                    (-list4 (-fnth cx2 5) tab
+                                                            (-list4 (vs.reader-host/sym "bw-view" "vs.core") (-fnth cx2 2) ks ke)
+                                                            v)))
+                                    (-list3 (-sym "let") (-make-vector ws) stores))))))
         nil))
     (-val-eq (-agg-head T) "let")
     (let [bs (-fnth T 1)
@@ -6692,7 +6790,8 @@
         :else (-wc-comp (-fnth T 2) env cx2)))
     :else nil))
 
-;; THE BYTE ROW of a site, or nil: rg = -agg-loop's [detail kinds fns tab k tier splice]; lb = [leaf base ws we helper] —
+;; THE BYTE ROW of a site, or nil: rg = -agg-loop's [detail kinds fns tab k tier splice]; lb = [leaf base ws we helper]
+;; and, when there, a sixth item, -wc-comp's MODE —
 ;; the leaf, its byte base (a Long), the line's window, tier 1's helper (the miss path). Taken when the site splices its ONE stage (a map); the row is the
 ;; stage body compiled with its parameter bound to the window.
 ;; THE BYTE ROW IS THE ROW WHEREVER ITS TESTS HOLD — no switch (2026-11-24; VS_BYTEROW=1 is deleted). It was off by
@@ -6721,7 +6820,8 @@
           nil
           (-wc-comp (-fnth r 0)
                     (-vec1 (-vec2 (reader-symbol-name p) (-vec3 (-kw "w") (-fnth lb 2) (-fnth lb 3))))
-                    (-make-vector (-acc6 k (-fnth lb 1) (-fnth lb 0) (-fnth (-fnth rg 0) 8) (-fnth rg 3) (-fnth lb 4))))))
+                    (-make-vector (-acc-push (-acc6 k (-fnth lb 1) (-fnth lb 0) (-fnth (-fnth rg 0) 8) (-fnth rg 3) (-fnth lb 4))
+                                             (if (> (vs.form-runtime/formCount lb) 5) (-fnth lb 5) 0))))))
       nil)))
 
 ;; THE BYTE LOOP (C11 lane A2 unit 2, 2026-11-23): the byte row runs in a frame of its OWN. Inside the fused fold's frame
@@ -6758,35 +6858,76 @@
                             (-list2 (-sym "recur") (-list2 (-sym "inc") q)))
                     hi))))
 
+;; TWO LOOPS (2026-11-24). The INNER walks the rows that HIT — the mode-1 row over THE INLINE PROBE: no call, so no scope
+;; an iteration and no box — and stops at the first row that is not such a hit, answering its start (-1: every row
+;; done). The OUTER runs once a stopped row: the mode-0 row (vs.ThreadUnsafePscr/probe; a miss inserts through tier 1's
+;; helper; a deopt hands the row back to the caller, as before) and then the inner again from the next row. The
+;; table's mask / ctrl / slots / stride are read again at every outer step: the helper's insert may have grown the
+;; table (pscr_grow moves the slots), and the inner inserts nothing. A chunk of N rows over K distinct keys runs the
+;; outer K times and the inner's row N - K times. The \r rule is one `ce` binding now (it was two arms, each a copy of
+;; the row), so the defn holds two rows as before.
 (defn- -agg-byte-loop-defn [rg helper]
   (let [nm (-agg-byte-loop-name rg)]
     (if (nil? nm)
       nil
       (let [tab (-sym "tab") leaf (-sym "leaf") base (-sym "base") p (-sym "p") le (-sym "le") ce (-sym "ce")
-            hi (-sym "hi") lim (-sym "lim")
-            rg2 (-make-vector (-acc-push (-acc6 (-fnth rg 0) (-fnth rg 1) (-fnth rg 2) tab (-fnth rg 4) (-fnth rg 5))
+            hi (-sym "hi") lim (-sym "lim") q0 (-sym "q0") tb (-sym "tb")
+            k (-fnth rg 4)
+            ts (-wb-tab-syms k)
+            rg2 (-make-vector (-acc-push (-acc6 (-fnth rg 0) (-fnth rg 1) (-fnth rg 2) tab k (-fnth rg 5))
                                          (-fnth rg 6)))
-            row (-agg-byte-row rg2 (-make-vector (-acc5 leaf base p ce helper)))
-            body (-list4 (-sym "if") row p (-list2 (-sym "recur") (-list3 (-sym "+") le 1)))]
+            row1 (-agg-byte-row rg2 (-make-vector (-acc6 leaf base p ce helper 1)))
+            row0 (-agg-byte-row rg2 (-make-vector (-acc6 leaf base p ce helper 0)))
+            cef (-list4 (-sym "if")
+                        (-list4 (-sym "if") (-list3 (-sym "<") le hi)
+                                (-list4 (-sym "if") (-list3 (-sym "<") p le)
+                                        (-list3 (-sym "=") (-wc-u8 base (-list3 (-sym "-") le 1)) 13)
+                                        false)
+                                false)
+                        (-list3 (-sym "-") le 1)
+                        le)
+            lece (-vec4 le (-agg-byte-loop-eol base p hi) ce cef)
+            inner (-list3 (-sym "loop") (-vec2 p q0)
+                          (-list4 (-sym "if") (-list3 (-sym "<") p lim)
+                                  (-list3 (-sym "let") lece
+                                          (-list4 (-sym "if") row1 p (-list2 (-sym "recur") (-list3 (-sym "+") le 1))))
+                                  -1))
+            outer (-list3 (-sym "loop") (-vec2 q0 (-list2 (-sym "long") (-sym "lo0")))
+                          (-list3 (-sym "let")
+                                  (-make-vector
+                                    (-acc-push
+                                      (-acc-push
+                                        (-acc-push (-acc-push (-acc6 (-fnth ts 2) (-wb-ld "i32" (-wb "+" tb 8))
+                                                                     (-fnth ts 3) (-wb-ld "i32" (-wb "+" tb 32))
+                                                                     (-fnth ts 4) (-wb-ld "i32" (-wb "+" tb 36)))
+                                                              (-fnth ts 5))
+                                                   (-wb-ld "i32" (-wb "+" tb 20)))
+                                        p)
+                                      inner))
+                                  (-list4 (-sym "if") (-list3 (-sym "<") p 0)
+                                          -1
+                                          (-list3 (-sym "let") lece
+                                                  (-list4 (-sym "if") row0 p
+                                                          (-list2 (-sym "recur") (-list3 (-sym "+") le 1)))))))]
         (-list4 (-sym "defn") (-sym nm)
                 (-make-vector (-acc6 tab leaf (-sym "base0") (-sym "lo0") (-sym "hi0") (-sym "lim0")))
                 (-list3 (-sym "let")
-                        (-make-vector (-acc6 base (-list2 (-sym "long") (-sym "base0"))
-                                             hi (-list2 (-sym "long") (-sym "hi0"))
-                                             lim (-list2 (-sym "long") (-sym "lim0"))))
-                        (-list3 (-sym "loop") (-vec2 p (-list2 (-sym "long") (-sym "lo0")))
-                                (-list4 (-sym "if") (-list3 (-sym "<") p lim)
-                                        (-list3 (-sym "let")
-                                                (-vec2 le (-agg-byte-loop-eol base p hi))
-                                                (-list4 (-sym "if")
-                                                        (-list4 (-sym "if") (-list3 (-sym "<") le hi)
-                                                                (-list4 (-sym "if") (-list3 (-sym "<") p le)
-                                                                        (-list3 (-sym "=") (-wc-u8 base (-list3 (-sym "-") le 1)) 13)
-                                                                        false)
-                                                                false)
-                                                        (-list3 (-sym "let") (-vec2 ce (-list3 (-sym "-") le 1)) body)
-                                                        (-list3 (-sym "let") (-vec2 ce le) body)))
-                                        -1))))))))
+                        (-make-vector
+                          (-acc-push
+                            (-acc-push
+                              (-acc-push
+                                (-acc-push
+                                  (-acc-push
+                                    (-acc-push (-acc6 base (-list2 (-sym "long") (-sym "base0"))
+                                                      hi (-list2 (-sym "long") (-sym "hi0"))
+                                                      lim (-list2 (-sym "long") (-sym "lim0")))
+                                               tb)
+                                    (-list2 (-sym "long") tab))
+                                  (-fnth ts 0))
+                                (-wb "-" (-wb "bit-shift-left" 1 32) 1))
+                              (-fnth ts 1))
+                            (-wb "+" 2147483647 18652614)))
+                        outer))))))
 
 ;; VS_BYTEROW=trace: the arm's answer wrapped in one BYTEROW line a chunk — the loop's name and where it stopped
 (defn- -agg-byte-trace [bname p form]
