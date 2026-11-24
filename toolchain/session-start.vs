@@ -1,7 +1,7 @@
 (ns vs.tool.session-start
   "session-start — THE SESSION started from records (vs.toolchain.session; the port of toolchain/session-start.py —
    build-as-library item 8, BUILD-CUTOVER C9). Run under a host that serves vs.host's :proc family, the environment
-   passed through, `/` preopened as `/` (absolute paths, no `..`):
+   passed through, `/` preopened as `/` (absolute paths):
      vs-aot --host --inherit-env --dir /::/ session-start.wasm --root <dir> [opts] <mode> …
 
      prepare
@@ -21,11 +21,16 @@
          requires 0, the first ten printed); else records write · stamps · check in-process (vs.toolchain.records)
          and the HARVEST line.
      exec <cmd>…
-         THE SESSION driven in batch: inst, every stale file's forms re-presented (drop-hc names left out), then the
-         commands — eval <form> · evalfile <path> · forms <path> [n] · load <name> · stat · dump · quit — as one request
-         stream; each command's rows printed (--quiet: E, D and S rows only), START on stderr, the SES line. A
-         re-presented form answered with an E row is refused (session-start.py then loads its file whole, on that
-         answer: an interleaved pipe).
+         THE SESSION started through a pipe (vs.host/proc-open) as start_session starts it — inst, every stale file's
+         forms re-presented one at a time, a file whose form answers an E row loaded whole — START on stderr, then the
+         commands — eval <form> · evalfile <path> · forms <path> [n] · load <name> · stat · dump · quit — one request at
+         a time, each one's rows printed as session-start.py prints them (--quiet: E, D and S rows only), the SES line.
+     serve
+         THE SESSION started as for exec, START on stderr, then the caller's stream through untouched until either side
+         ends. One guest reads both the caller's stdin and the bridge's answers on fd 0, and a read outstanding on the
+         session's stdout makes fd 0 the bridge's, so the pump alternates by the protocol the caller speaks: one whole
+         request in, its answer out through the row that ends it (a header that does not parse: the rest of the input
+         passed, then the output to its end).
 
    Options: --builder <wasm> (default <root>/vs/src/vs/kernel/wasm/valuescript.wasm) · --records <dir> (default
    <root>/vs/records) · --ns <ns> (repeatable) · --cache <dir> (else VS_SESSION_CACHE, XDG_CACHE_HOME/vs-session,
@@ -34,11 +39,8 @@
    --quiet. <root> is the layout root holding vs/ (session-start.py's REPO). The work dir is removed unless --work or
    --keep-work keeps it.
 
-   NOT HERE: `serve` — session-start.py's proxy writes `inst` (and the stale forms) into the session's stdin and reads
-   their rows off its stdout before it pumps the caller's streams through: a live stdin prefix and stdout filter, which
-   vs.host's proc family (a stream in as text or a file, out to a file or inherited) does not express. Exit 0 · 1
-   refused (the reason on stderr), the records check stale or the session's exit not 0 · 2 usage or an unknown exec
-   command." {:vs/lang true}
+   Exit 0 · 1 refused (the reason on stderr), the records check stale or the session's exit not 0 (serve: the session's
+   own exit code) · 2 usage or an unknown exec command." {:vs/lang true}
   (:require [vs.toolchain.bytes :as b]
             [vs.toolchain.session :as s]
             [vs.toolchain.records :as records]
@@ -52,7 +54,7 @@
   [code & xs]
   (throw (ex-info (apply str xs) {:exit code})))
 
-(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>…"))
+(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] [--no-cwasm] [--quiet] prepare | harvest <path>=<logical>… | exec <cmd>… | serve"))
 
 (def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt"})
 
@@ -328,13 +330,96 @@
     (when (and p (< p n))
       (let [x (subs r p)] (when (s/starts? x "#'") (subs x 2))))))
 
-(defn- exec-mode
-  "session-start.py exec, batch: THE SESSION started (inst, every stale file's forms re-presented) and the user's
-   commands, one request stream; each command's rows printed (--quiet: E, D, S rows only), START on stderr, the SES
-   line. A re-presented form answered with an E row is refused: session-start.py then loads that file whole before the
-   next request — a choice made on the session's answer, which a request stream written before the first answer
-   cannot make"
-  [c cmds]
+(defn- latin1-utf8
+  "row as session-start.py prints it: read as latin-1, written to a UTF-8 stdout — each byte from 0x80 its two-byte
+   UTF-8 form"
+  [row]
+  (if (not (some (fn [i] (>= (vs.core/rt-str-byte-at row i) 128)) (range (count row))))
+    row
+    (b/join-bytes (vec (map (fn [i] (let [c (vs.core/rt-str-byte-at row i)]
+                                      (if (< c 128) (subs row i (inc i))
+                                          (b/join-bytes [(s/byte-string (+ 192 (quot c 64))) (s/byte-string (+ 128 (rem c 64)))]))))
+                            (range (count row)))))))
+
+(defn- out-bytes!
+  "writes bytes to this program's stdout as they are"
+  [x]
+  (when (pos? (count x)) (print x)))
+
+(defn- ses-chunk!
+  "the next bytes of the session's stdout (handle h), nil at its end"
+  [h]
+  (let [x (host/net-read h 65536 :b64)] (when (some? x) (s/b64-decode x))))
+
+(defn- ses-write! [h x] (host/net-write h (s/b64-encode x) :b64))
+
+(defn- ends? [row tags rid]
+  (and (> (count row) 0) (s/has-byte? tags (vs.core/rt-str-byte-at row 0) 0)
+       (let [f (s/split-on row 32)] (and (> (count f) 1) (= (second f) (str rid))))))
+
+(defn- stat-tags [c op] (if (and (= op "stat") (some #{"units"} (:word c))) "U" (s/term-tags-of op)))
+
+(defn- ses-request!
+  "one request through the pipe, its rows read back as session-start.py's Session.request reads them (a line each, its
+   newline dropped, through the first row that ends it): the rows, or {:eof rows} when the output ended first. buf: an
+   atom of the bytes read past the last row taken"
+  [c ph buf op rid payload]
+  (ses-write! (:in ph) (s/request op rid payload))
+  (let [tags (stat-tags c op)]
+    (loop [rows []]
+      (let [b @buf i (s/index-of-byte b 10 0)]
+        (if (>= i 0)
+          (let [row (subs b 0 i)]
+            (reset! buf (subs b (inc i)))
+            (if (ends? row tags rid) (conj rows row) (recur (conj rows row))))
+          (let [x (ses-chunk! (:out ph))]
+            (if (nil? x)
+              (if (and (pos? (count b)) (ends? b tags rid)) (do (reset! buf "") (conj rows b)) {:eof (if (pos? (count b)) (conj rows b) rows)})
+              (do (swap! buf (fn [a] (b/join-bytes [a x]))) (recur rows)))))))))
+
+(defn- stdin-chunk! [] (wasi/fd-read 0 65536))
+
+(defn- next-request!
+  "the caller's next whole request from its stdin (inb: an atom of the bytes read and not yet sent): [op rid bytes] —
+   `<op> <id> <n>\\n` and its n bytes — or [nil nil bytes] for what is left at the end of input (none: \"\"), or [:raw
+   nil bytes] for a header that does not parse (the bytes from it to the end of input, sent as they are)"
+  [inb]
+  (loop []
+    (let [b @inb i (s/index-of-byte b 10 0)]
+      (if (< i 0)
+        (let [x (stdin-chunk!)] (if (nil? x) (do (reset! inb "") [nil nil b]) (do (swap! inb (fn [a] (b/join-bytes [a x]))) (recur))))
+        (let [f (s/split-on (subs b 0 i) 32)
+              n (when (= (count f) 3) (s/parse-uint (nth f 2)))]
+          (if (or (nil? n) (nil? (s/parse-uint (nth f 1))))
+            (loop [acc b] (let [x (stdin-chunk!)] (if (nil? x) (do (reset! inb "") [:raw nil acc]) (recur (b/join-bytes [acc x])))))
+            (if (>= (count b) (+ i 1 n))
+              (do (reset! inb (subs b (+ i 1 n))) [(first f) (s/parse-uint (second f)) (subs b 0 (+ i 1 n))])
+              (let [x (stdin-chunk!)] (if (nil? x) (do (reset! inb "") [nil nil b]) (do (swap! inb (fn [a] (b/join-bytes [a x]))) (recur)))))))))))
+
+(defn- pass-until!
+  "passes the session's stdout through to this program's stdout as it comes — the bytes already read first — until the
+   row that ends [op rid] has passed (tags nil: until the output ends); true while the output has not ended"
+  [ph pend tags rid]
+  (loop [pend pend]
+    (let [ls (s/split-on pend 10)
+          done? (when tags (some (fn [l] (ends? l tags rid)) (pop ls)))]   ; complete lines only
+      (if done?
+        true
+        (let [x (ses-chunk! (:out ph))]
+          (if (nil? x)
+            false
+            (do (out-bytes! x)
+                ;; only the last, incomplete line is carried to the next test
+                (let [all (b/join-bytes [(let [j (s/last-index-of-byte pend 10)] (if (>= j 0) (subs pend (inc j)) pend)) x])]
+                  (recur all)))))))))
+
+(defn- start-session!
+  "session-start.py start_session through a pipe: partition, bundle, image, work dir; THE SESSION opened (proc-open, its
+   stdin and stdout piped, its stderr into <work>/session.err); inst; every stale file's forms re-presented one at a
+   time, a file whose form answers an E row loaded whole (its source copied into the work dir); START on stderr ->
+   {:ph the child's handles :buf an atom of its output read past the last row taken :rid an atom of the last request id
+   :req! one request, its rows (the session's end refuses) :work}"
+  [c]
   (let [t0 (now)
         p (partition! c false)
         partition-ms (- (now) t0)
@@ -348,29 +433,41 @@
         work (or (:work c) (s/join (s/join (:cache c) "work") (str "work-" (now))))
         _ (s/mkdirs! work)
         _ (spit (s/join work "bundle.vsrb") (slurp bundle))
-        [user unknown] (exec-requests cmds)
-        plan-reqs (vec (mapcat (fn [[_ forms]] (map (fn [f] ["eval" f]) forms)) plan))
-        all (vec (concat [["inst" "bundle.vsrb"]] plan-reqs user))
-        reqs (vec (map-indexed (fn [i [op _]] [op (inc i)]) all))
-        stream (b/join-bytes (vec (map-indexed (fn [i [op x]] (s/request op (inc i) x)) all)))
-        _ (spit (s/join work "requests") stream)
         argv (session-argv c work bpath)
+        ph (host/proc-open argv {:in :pipe :out :pipe :err :file :err-file (s/join work "session.err")})
+        buf (atom "")
+        rid (atom 0)
+        req! (fn [op payload]
+               (let [r (swap! rid inc) rows (ses-request! c ph buf op r payload)]
+                 (if (map? rows)
+                   (let [w (host/proc-wait (:id ph))]
+                     (die 1 "session ended during " op " " r " (rc=" (:exit w) ")"))
+                   rows)))
         t3 (now)
-        [r sout] (run-session! argv work stream)
-        wall (- (now) t3)
-        {:keys [rows missing rest]} (s/answer-rows sout reqs)
-        np (count plan-reqs)
-        inst (first rows)
-        dead (fn [[op rid]] (die 1 "session ended during " op " " rid " (rc=" (:exit r) ")"))
-        _ (when (and missing (empty? rows)) (dead missing))
+        inst (req! "inst" "bundle.vsrb")
         _ (when (inst-refused? inst) (refuse-inst inst work))
-        plan-rows (subvec (vec (rest rows)) 0 (min np (count (rest rows))))
-        _ (when (and missing (< (count rows) (+ 1 np))) (dead missing))
-        _ (when (some (fn [g] (some (fn [x] (s/starts? x "E")) g)) plan-rows)
-            (die 1 "exec: a re-presented stale form answered an E row; session-start.py then loads its file whole before the"
-                 " next request, on the session's answer — an interleaved request/answer pipe, which this batch mode does"
-                 " not build"))
-        prow (vec (apply concat plan-rows))
+        inst-ms (- (now) t3)
+        t4 (now)
+        ;; the stale forms, as start_session presents them
+        st (reduce (fn [st [src forms]]
+                     (let [r (reduce (fn [st f]
+                                       (let [rows (req! "eval" f)
+                                             st (-> st (update :n inc) (update :rows into rows))]
+                                         (if (some (fn [x] (s/starts? x "E")) rows) (reduced (assoc st :failed true)) st)))
+                                     (assoc st :failed false) forms)]
+                       (if (:failed r)
+                         (let [dst (s/join work src)
+                               _ (s/mkdirs! (subs dst 0 (s/last-index-of-byte dst 47)))
+                               _ (spit dst (slurp (s/join (:vsdir c) src)))
+                               rows (req! "load" src)
+                               es (filter (fn [x] (s/starts? x "E")) rows)]
+                           (when (seq es)
+                             (die 1 "load of " src " answered errors at startup: [" (apply str (interpose ", " (map (fn [x] (str "'" x "'")) es))) "]"))
+                           (-> r (update :rows into rows) (update :fallback conj src)))
+                         r)))
+                   {:n 0 :rows [] :fallback []} plan)
+        load-ms (- (now) t4)
+        prow (:rows st)
         counts (reduce (fn [[ks m] x] (if (= x "") [ks m] (let [k (subs x 0 1)] [(if (contains? m k) ks (conj ks k)) (update m k (fnil inc 0))])))
                        [[] {}] prow)
         report (vec (concat [:object "fresh" (count (:fresh p)) "stale" (count (:stale p)) "builtin" (count (:builtin p))
@@ -379,30 +476,80 @@
                              "builder" bpath "builder_built" built?]
                             (if refused ["image_refused" refused] [])
                             ["builder_s" [:seconds builder-ms] "cmd" (apply str (interpose " " argv))
-                             "inst_row" (first (filter (fn [x] (s/starts? x "I")) inst)) "inst_s" [:seconds wall]
+                             "inst_row" (first (filter (fn [x] (s/starts? x "I")) inst)) "inst_s" [:seconds inst-ms]
                              "compile_counts" (vec (cons :object (mapcat (fn [k] [k (get (second counts) k)]) (first counts))))
                              "compiled" (vec (keep v-name (filter (fn [x] (s/starts? x "V")) prow)))
-                             "presented" np "load_fallback_files" [] "load_s" [:seconds 0]
+                             "presented" (:n st) "load_fallback_files" (:fallback st) "load_s" [:seconds load-ms]
                              "startup_total_s" [:seconds (- (now) t0)] "work" work]))
-        _ (err "START " (s/json report nil 0))
-        ;; the user's requests: each one's rows, through the first that ends it; a quit the output ends before is answered
-        ;; by what was left (session-start.py: `quit` reads to the end of the output)
-        ugroups (vec (drop (+ 1 np) rows))
-        ugroups (if (and missing (= (first missing) "quit")) (conj ugroups rest) ugroups)
-        shown (reduce (fn [st x]
-                        (let [tag (if (= x "") "" (subs x 0 1))]
-                          (when (or (not (:quiet c)) (contains? #{"" "E" "D" "S"} tag)) (println x))
-                          (if (contains? #{"V" "N" "E" "C"} tag) (update st tag inc) st)))
-                      {"V" 0 "N" 0 "E" 0 "C" 0} (apply concat ugroups))
-        _ (when (and missing (< (count ugroups) (count user)))
-            (dead (nth reqs (+ 1 np (count ugroups)))))]
+        _ (err "START " (s/json report nil 0))]
+    {:ph ph :buf buf :rid rid :req! req! :work work}))
+
+(defn- exec-mode
+  "session-start.py exec: THE SESSION started (start-session!), then the commands — eval <form> · evalfile <path> ·
+   forms <path> [n] · load <name> · stat · dump · quit — one request at a time through the pipe, each one's rows
+   printed as they are read (--quiet: E, D and S rows only); the session's stdin closed, the child reaped, the SES line"
+  [c cmds]
+  (let [{:keys [ph buf rid work]} (start-session! c)
+        t0 (now)
+        [user unknown] (exec-requests cmds)
+        ;; Session.request's own table: stat ends on its S row (the U row of `units`, unread, is printed with the next)
+        cx (dissoc c :word)
+        shown (reduce (fn [st [op payload]]
+                        (let [r (swap! rid inc)
+                              rows (ses-request! cx ph buf op r payload)
+                              eof? (map? rows)
+                              rs (if eof? (:eof rows) rows)
+                              st (reduce (fn [st x]
+                                           (let [tag (if (= x "") "" (subs x 0 1))]
+                                             (when (or (not (:quiet c)) (contains? #{"" "E" "D" "S"} tag)) (println (latin1-utf8 x)))
+                                             (if (contains? #{"V" "N" "E" "C"} tag) (update st tag inc) st)))
+                                         st rs)]
+                          (when (and eof? (not= op "quit"))
+                            (die 1 "session ended during " op " " r " (rc=" (:exit (host/proc-wait (:id ph))) ")"))
+                          (update st :requests inc)))
+                      {"V" 0 "N" 0 "E" 0 "C" 0 :requests 0} user)]
     (when unknown
       (err "unknown command " unknown)
       (die 2))
-    (println (str "SES: requests=" (count user) " V=" (get shown "V") " N=" (get shown "N") " E=" (get shown "E")
-                  " C=" (get shown "C") " wall=" (let [d (quot (+ wall 50) 100)] (str (quot d 10) "." (rem d 10))) "s rc=" (:exit r)))
-    (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
-    (when (not= (:exit r) 0) (die 1))))
+    ;; stdin closed, the child reaped, then its stdout closed (session-start.py leaves the pipe open across the wait)
+    (host/net-close (:in ph))
+    (let [w (host/proc-wait (:id ph)) wall (- (now) t0)]
+      (host/net-close (:out ph))
+      (println (str "SES: requests=" (:requests shown) " V=" (get shown "V") " N=" (get shown "N") " E=" (get shown "E")
+                    " C=" (get shown "C") " wall=" (let [d (quot (+ wall 50) 100)] (str (quot d 10) "." (rem d 10))) "s rc=" (:exit w)))
+      (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
+      (when (not= (:exit w) 0) (die 1)))))
+
+(defn- serve-mode
+  "session-start.py serve: THE SESSION started (start-session!), then the caller's stream through untouched until either
+   side ends; the session's stdin closed, the rest of its output passed, the child reaped: its exit code. One guest reads
+   both the caller's stdin and the bridge's answers on fd 0, and a read outstanding on the session's stdout makes fd 0
+   the bridge's, so the pump alternates by the protocol the caller speaks: one whole request in (`<op> <id> <n>`, n
+   bytes), its answer out through the row that ends it (session-start.py's table: inst I/E · stat S (U under `units`) ·
+   eval load dump quit emit D · any other op its E row); after quit or dump the session's end ends the serve; a header
+   that does not parse is passed with the rest of the input, then the output to its end"
+  [c]
+  (let [{:keys [ph buf work]} (start-session! c)
+        ;; what the session wrote past the startup's last row is the caller's, first
+        pend @buf
+        _ (out-bytes! pend)
+        inb (atom "")
+        alive (loop [pend pend]
+                (let [[op r x] (next-request! inb)]
+                  (cond
+                    (nil? op) (do (when (pos? (count x)) (ses-write! (:in ph) x)) true)
+                    (= op :raw) (do (ses-write! (:in ph) x) (pass-until! ph pend nil nil))
+                    :else (do (ses-write! (:in ph) x)
+                              (cond (not (pass-until! ph "" (stat-tags c op) r)) false
+                                    ;; the session ends after these: its exit, not the caller's input, ends the serve
+                                    (contains? #{"quit" "dump"} op) true
+                                    :else (recur ""))))))]
+    (host/net-close (:in ph))
+    (when alive (pass-until! ph "" nil nil))
+    (host/net-close (:out ph))
+    (let [w (host/proc-wait (:id ph))]
+      (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
+      (when (not= (:exit w) 0) (die (:exit w))))))
 
 (defn- main [args]
   (let [parsed (parse-args args)
@@ -413,6 +560,7 @@
       (= mode "prepare") (if (= (count pos) 1) (prepare (config opts)) (usage))
       (= mode "harvest") (harvest (config opts) (vec (rest pos)))
       (= mode "exec") (exec-mode (config opts) (vec (rest pos)))
+      (and (= mode "serve") (= (count pos) 1)) (serve-mode (config opts))
       :else (usage))))
 
 (let [code (try (main (vec *command-line-args*)) 0

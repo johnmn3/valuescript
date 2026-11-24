@@ -52,6 +52,16 @@
 
 (defn has-byte? [t c from] (>= (index-of t c from) 0))
 
+(defn index-of-byte "the first position >= p of byte c in t, or -1" [t c p] (index-of t c p))
+
+(defn byte-string "the one-byte string of byte c" [c] (byte1 c))
+
+(defn last-index-of-byte "the last position of byte c in t, or -1" [t c] (last-index-of t c))
+
+(defn parse-uint "the value of a run of ASCII digits, nil for anything else (an empty run included)" [x]
+  (when (and (string? x) (pos? (count x)) (every? (fn [i] (<= 48 (vs.core/rt-str-byte-at x i) 57)) (range (count x))))
+    (reduce (fn [v i] (+ (* 10 v) (- (vs.core/rt-str-byte-at x i) 48))) 0 (range (count x)))))
+
 (defn sort-bytes "the strings of v in byte order (Python's sorted over these names and digests)" [v] (vec (sort v)))
 
 (defn split-on
@@ -685,6 +695,55 @@
                               forms))]))
         stale-files))
 
+;; ── base64, byte by byte (the net family's :b64 text: bytes cross the bridge exact) ──────────────────────────────
+
+(def ^:private b64-chars "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
+
+(defn b64-encode
+  "the padded base64 text of the bytes of s"
+  [s]
+  (let [n (count s)]
+    (if (= n 0)
+      ""
+      (let [out (b/leaf (* 4 (quot (+ n 2) 3)))
+            g (fn [i] (vs.core/rt-str-byte-at s i))
+            d (fn [v] (vs.core/rt-str-byte-at b64-chars (bit-and v 63)))]
+        (when (nil? @b/byte-state) (b/init-bytes!))
+        (loop [i 0 p 0]
+          (if (>= i n)
+            out
+            (let [k (- n i)
+                  v (+ (* (g i) 65536) (* (if (> k 1) (g (+ i 1)) 0) 256) (if (> k 2) (g (+ i 2)) 0))
+                  p (b/put8 out p (d (bit-shift-right v 18)))
+                  p (b/put8 out p (d (bit-shift-right v 12)))
+                  p (b/put8 out p (if (> k 1) (d (bit-shift-right v 6)) 61))
+                  p (b/put8 out p (if (> k 2) (d v) 61))]
+              (recur (+ i 3) p))))))))
+
+(defn- b64-val [c]
+  (cond (<= 65 c 90) (- c 65) (<= 97 c 122) (- c 71) (<= 48 c 57) (+ c 4) (= c 43) 62 (= c 47) 63 :else -1))
+
+(defn b64-decode
+  "the bytes the base64 text s spells (padding and characters outside the alphabet skipped)"
+  [s]
+  (let [e (count s)
+        k (loop [i 0 k 0] (if (< i e) (recur (inc i) (if (>= (b64-val (vs.core/rt-str-byte-at s i)) 0) (inc k) k)) k))
+        n (quot (* k 6) 8)]
+    (if (= n 0)
+      ""
+      (let [out (b/leaf n)]
+        (when (nil? @b/byte-state) (b/init-bytes!))
+        (loop [i 0 acc 0 bits 0 p 0]
+          (if (>= i e)
+            out
+            (let [v (b64-val (vs.core/rt-str-byte-at s i))]
+              (if (< v 0)
+                (recur (inc i) acc bits p)
+                (let [acc (+ (* (bit-and acc 65535) 64) v) bits (+ bits 6)]
+                  (if (>= bits 8)
+                    (recur (inc i) acc (- bits 8) (b/put8 out p (bit-and (bit-shift-right acc (- bits 8)) 255)))
+                    (recur (inc i) acc bits p)))))))))))
+
 (def ^:private term-tags {"stat" "S" "inst" "IE" "eval" "D" "load" "D" "quit" "D" "dump" "D"})
 
 (defn- terminal?
@@ -693,6 +752,19 @@
   [row op rid]
   (and (> (count row) 0)
        (has-byte? (get term-tags op) (vs.core/rt-str-byte-at row 0) 0)
+       (let [f (split-on row 32)] (and (> (count f) 1) (= (second f) (str rid))))))
+
+(defn term-tags-of
+  "the tags that end a request of op: session-start.py's table; an op it does not name ends on its E row (boot.vs: an
+   unknown op answers `E <id> 0 …`) unless it is one of THE SESSION's other D-ending ops (emit)"
+  [op]
+  (or (get term-tags op) (if (= op "emit") "D" "E")))
+
+(defn terminal-row?
+  "does row end request [op rid] (by term-tags-of)?"
+  [row op rid]
+  (and (> (count row) 0)
+       (has-byte? (term-tags-of op) (vs.core/rt-str-byte-at row 0) 0)
        (let [f (split-on row 32)] (and (> (count f) 1) (= (second f) (str rid))))))
 
 (defn answer-rows
