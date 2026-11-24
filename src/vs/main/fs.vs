@@ -174,9 +174,11 @@
 (defn append-file
   "Appends the string `bytes` to `p` (creating it); true when it was written. Binary data is joined this way, never
    through `str`: MEASURED (2026-11-23, the shipped pair, wasmtime 45.0.1 and the native engine alike) `str` and
-   str/join of a byte string read by wasi/path-read are not the identity when it holds NUL bytes — a 381-byte record
-   stream `01 00 00 00 00 2f …` came back 380 bytes, `2f 2f 2f 2f 2f 01 …` — and the link of such a stream stopped at
-   boot.vs pairlink's `die 92` (a record tag that is not 1), exit 92."
+   str/join of a record stream read by wasi/path-read are not the identity — a 381-byte stream `01 00 00 00 00 2f …`
+   came back 380 bytes, `2f 2f 2f 2f 2f 01 …` — and the link of such a stream stopped at boot.vs pairlink's `die 92`
+   (a record tag that is not 1), exit 92. CORRECTED 2026-11-24 12:12 AM EST: the discriminator is the stream's FIRST
+   byte, 0x01 (record tag 1), not its NUL bytes — a byte string led by 0x01 is read as a symbol (`string?` false) and
+   `str` drops that byte: `(str \"x\" (str (char 1) \"ab\"))` is `\"xab\"`, while a NUL inside a string survives `str`."
   [p bytes]
   (= 0 (wasi/path-write p bytes 1)))
 

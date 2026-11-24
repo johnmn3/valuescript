@@ -90,9 +90,14 @@
 ;; ── bytes, digests ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn sha256-hex
-  "The SHA-256 of a byte string, 64 hex characters."
+  "The SHA-256 of a byte string, 64 hex characters — the digest hexed here by byte, not by vs.crypto/sha256-hex.
+   MEASURED (2026-11-24 12:10 AM EST, the shipped pair, wasmtime 45.0.1 and the native engine alike): a byte string
+   whose first byte is 0x01 is not `string?` (the runtime reads it as a symbol; `(str s)` drops the byte), so
+   vs.crypto/sha256-hex refuses every input whose digest begins with 0x01 — one in 256: `(vs.crypto/sha256-hex
+   \"178\")` throws `vs.crypto: expected bytes …`, and the front's `vs src` stopped there on src/vs/main/compose.vs
+   (sha256 014b9884…). .charCodeAt and .-length read such a string's bytes."
   [bytes]
-  (crypto/sha256-hex bytes))
+  (fs/hex (crypto/sha256 bytes) 0 32))
 
 (defn file-sha
   "The SHA-256 of the file at `p` (\"absent\" when it cannot be read), kept per context with the file's size and
