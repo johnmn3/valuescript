@@ -372,7 +372,7 @@
 
 (defn top-level-defs
   "The top-level `(def …)` forms of `src` — never defn / defmacro — each as its lines' text up to a `;` outside a
-   string, every line with its newline (carried_data's awk: a form is the lines from one where the bracket depth is
+   string (the awk appends every byte before that one, an escape's two included), every line with its newline (carried_data's awk: a form is the lines from one where the bracket depth is
    0 to the next line ending at depth 0 outside a string, kept when it starts `(def` then a blank, a newline or `^`)."
   [src]
   (loop [ls (rd/source-lines src) d 0 ins false buf [] out []]
@@ -380,22 +380,21 @@
       (str/join out)
       (let [line (first ls)
             n (.-length line)
-            [o d ins] (loop [i 0 d d ins ins o []]
+            [k d ins] (loop [i 0 d d ins ins]
                         (if (>= i n)
-                          [(str/join o) d ins]
+                          [n d ins]
                           (let [c (.charCodeAt line i)]
                             (cond
-                              ins (cond (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
-                                        (= c 34) (recur (inc i) d false (conj o "\""))
-                                        :else (recur (inc i) d ins (conj o (.slice line i (inc i)))))
-                              (= c 59) [(str/join o) d ins]
-                              (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
-                              (= c 34) (recur (inc i) d true (conj o "\""))
-                              :else (recur (inc i)
-                                           (cond (or (= c 40) (= c 91) (= c 123)) (inc d)
-                                                 (or (= c 41) (= c 93) (= c 125)) (dec d)
-                                                 :else d)
-                                           ins (conj o (.slice line i (inc i))))))))
+                              ins (cond (= c 92) (recur (+ i 2) d ins)
+                                        (= c 34) (recur (inc i) d false)
+                                        :else (recur (inc i) d ins))
+                              (= c 59) [i d ins]
+                              (= c 92) (recur (+ i 2) d ins)
+                              (= c 34) (recur (inc i) d true)
+                              (or (= c 40) (= c 91) (= c 123)) (recur (inc i) (inc d) ins)
+                              (or (= c 41) (= c 93) (= c 125)) (recur (inc i) (dec d) ins)
+                              :else (recur (inc i) d ins)))))
+            o (.slice line 0 (min k n))
             buf (conj buf o "\n")]
         (if (and (= d 0) (not ins))
           (let [b (str/join buf)]
@@ -411,7 +410,7 @@
    (keep (fn [ns]
            (let [p (str (:vsroot ctx) "/src/" (ns-rel ns) ".vs")]
              (when (and (file? ctx p) (art-has-ns? ctx ns))
-               (str "(ns " ns ")\n" (top-level-defs (or (read-source ctx p) ""))))))
+               (str "(ns " ns ")\n" (memo ctx [:top-level-defs p] (fn [] (top-level-defs (or (read-source ctx p) ""))))))))
          (requires-of ctx file))))
 
 (defn- clj-files
