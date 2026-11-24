@@ -164,3 +164,17 @@ So on the shipped pair a VS_PAR-independent path (not A' — these are not parti
 parallelises plain reduce sites, and the line-sum shape stays sequential. The VS_F6=0 matrix
 arms are queued to name that path.
 
+## The +4 path named (2026-11-24, this box)
+
+The queued arms ran (matrix, VS_F6=0, both VS_PAR arms, 4 workers): every site spawns +0 —
+A, C and D lose their +4 the moment F6 is off, and B stays +0. Answers are identical in every
+arm. So the VS_PAR-independent path that parallelises plain reduce sites on the shipped pair
+is F6 itself (its fold-engine routes over prog-h-fold-site claim the sites before any other
+walk; B's defn step, whose body is a reduce, fails F6's purity gate as it would PAR's).
+matrix-par-nof6 and matrix-off compile byte-identical — the shipped pair's analyzer has no
+par-emit for VS_PAR to switch — while VS_F6=0 changes the wasm against the F6-on build, so
+the switch forwarding itself is proven live. Item 2 is closed on both shapes: vanilla's site
+is F6 arm A' (AB seat, above); plain reduce sites are F6's engine routes (this section).
+What remains open is only whether the ported par-emit fires under the tip's F1/F2 walks on a
+builder that carries it — the scoped-mint measurement.
+
