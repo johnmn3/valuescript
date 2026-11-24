@@ -382,7 +382,7 @@ written back is the same file).
 
 | unit                                  | what reads it                                                                                                      | `"héllo"`                                                                                                       |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| **chars** (code points, UP1 A1)       | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of` in a user namespace; `.charAt`    | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él"                                         |
+| **chars** (UTF-16 units, B1)          | `count`, `nth`, `get`, `seq`, `subs`, `clojure.string/index-of`, `last-index-of` in a user namespace; `.charAt`    | `(count s)` 5, `(clojure.string/index-of s "l")` 2, `(subs s 1 3)` "él"                                         |
 | **UTF-8 bytes**                       | the host methods `.-length`, `.charCodeAt`, `.indexOf`, `.lastIndexOf`, `.substring`, `.slice`, in every namespace | `(.-length s)` 6, `(.indexOf s "l")` 3, `(.substring s 1 3)` "é", `(.charCodeAt s 1)` 195 (the first byte of é) |
 | the language's own `count` and `subs` | a namespace marked `{:vs/lang true}` reads them in bytes, as the host methods do                                   | `(count s)` 6                                                                                                   |
 
@@ -390,8 +390,10 @@ written back is the same file).
 `.substring` / `.slice` with `.indexOf`. Both pairings answer Clojure's value, `"llo"`, for `s` = "héllo" and "l". The
 mixed form does not: `(let [s "héllo"] (subs s (.indexOf s "l")))` answers `"lo"` — a byte index (3) into a char slice —
 where Clojure answers `"llo"`. On ASCII text the units coincide and the mix is harmless; on any other text it slices
-wrong, silently. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the code point 119070 (`(int (nth s 0))`)
-nor the UTF-16 lead surrogate 55348. The bytes of a string as a seq are `.getBytes`. The host methods keep the byte view
+wrong, silently. `.charCodeAt` reads a byte: `(.charCodeAt "𝄞" 0)` is 240, not the UTF-16 lead surrogate 55348
+(`(int (nth s 0))`, as Clojure's `.charAt`). A char is a UTF-16 unit (docs/binary-native.md §3.1, B1, superseding UP1
+A1's code points): a character past the BMP is two chars, its surrogates, and a cut between them a lone surrogate, held
+as its 3-byte generalized UTF-8 form; text joins the two halves back into the character. The bytes of a string as a seq are `.getBytes`. The host methods keep the byte view
 in a user namespace on purpose: the binary ABI (`abi.md` §Bytes) and the programs written against it read bytes by
 them. `vs/test/vs/numerics_strings_test.vs` (`ns3-*`, `nf2-charcodeat-byte-domain`) pins the three domains on U+1D11E;
 `string_units_pairing_test.vs` pins the two pairings.

@@ -77,33 +77,34 @@
     (is (thrown? ArithmeticException (quot 1.0 0.0)))
     (is (thrown-with-msg? ArithmeticException #"Divide by zero" (quot 1.0 0.0)))))
 
-;; ── NS-3: string indexing is code-point indexed ───────────────────────────
-;; UP1 A1: count, subs, index-of answer in chars; a char is a code point.
-;; Diverges from VSv1 (UTF-16 units) AND from Clojure JVM (also UTF-16 units:
-;; Clojure (count "𝄞") is 2, (subs "𝄞ab" 0 1) is the lone lead surrogate).
-;; The code-point model is the settled VSv2 contract; pinned here.
+;; ── NS-3: string indexing is UTF-16-unit indexed, as Clojure's ────────────
+;; B1 (docs/binary-native.md §3.1, the operator's 2026-11-24 ruling "default to clojure", superseding UP1 A1's code
+;; points): count, subs, nth, index-of answer in UTF-16 units; a char is a UTF-16 unit, so a non-BMP character is two
+;; chars, its surrogates. Clojure 1.12.0: (count "𝄞") 2, (subs "𝄞ab" 0 1) the lone lead surrogate.
 
 (deftest ns3-count-non-bmp
-  (testing "(count \"𝄞\") is 1 (VSv1: 2; Clojure JVM: 2)"
-    (is (= 1 (count gclef)))))
+  (testing "(count \"𝄞\") is 2 (Clojure JVM: 2)"
+    (is (= 2 (count gclef)))))
 
 (deftest ns3-nth-non-bmp
-  (testing "(nth \"𝄞ab\" 0) is the char U+1D11E (VSv1: lone surrogate string; Clojure: lead surrogate char)"
+  (testing "(nth \"𝄞ab\" 0) is the lead surrogate char, as Clojure's"
     (is (char? (nth non-bmp-s 0)))
-    (is (= 119070 (int (nth non-bmp-s 0))))))
+    (is (= 55348 (int (nth non-bmp-s 0))))
+    (is (= 56606 (int (nth non-bmp-s 1))))))
 
 (deftest ns3-subs-non-bmp
-  (testing "subs slices code points (VSv1: split surrogate pair)"
-    (is (= gclef (subs non-bmp-s 0 1)))
-    (is (= "ab" (subs non-bmp-s 1 3)))
+  (testing "subs slices UTF-16 units, as Clojure's"
+    (is (= gclef (subs non-bmp-s 0 2)))
+    (is (= 55348 (int (first (subs non-bmp-s 0 1)))))
+    (is (= "ab" (subs non-bmp-s 2 4)))
     ;; Bad ranges throw StringIndexOutOfBoundsException with the JDK message.
     (is (thrown? StringIndexOutOfBoundsException (subs non-bmp-s 2 1)))
-    (is (thrown-with-msg? StringIndexOutOfBoundsException #"begin 2, end 1, length 3"
+    (is (thrown-with-msg? StringIndexOutOfBoundsException #"begin 2, end 1, length 4"
                            (subs non-bmp-s 2 1)))))
 
 (deftest ns3-index-of-non-bmp
-  (testing "index-of answers in chars (VSv1: 3 for the UTF-16 index of \"b\"; Clojure JVM: 3)"
-    (is (= 2 (str/index-of non-bmp-mid "b")))
+  (testing "index-of answers in UTF-16 units, as Clojure JVM: 3 for \"b\" (B1)"
+    (is (= 3 (str/index-of non-bmp-mid "b")))
     (is (= 1 (str/index-of non-bmp-mid gclef)))))
 
 ;; ── NS-4: regex dialect ───────────────────────────────────────────────────
@@ -193,8 +194,7 @@
     (is (= 132 (.charCodeAt gclef 2)))   ; 0x84
     (is (= 158 (.charCodeAt gclef 3)))   ; 0x9E
     ;; The other two domains, for the record (deliberately NOT .charCodeAt's answers):
-    (is (= 119070 (int (nth gclef 0))))  ; the code point
-    ;; UTF-16 lead surrogate would be 55348 (Clojure JVM (.charAt "𝄞" 0)).
+    (is (= 55348 (int (nth gclef 0))))  ; the UTF-16 lead surrogate, as Clojure JVM (.charAt "𝄞" 0)
     ))
 
 ;; ── NS-9 .. NS-13: chars are their own value class ────────────────────────

@@ -10,6 +10,8 @@ vs.core/prog-h-ea?
 vs.core/prog-h-iface-method
 vs.core/prog-h-jview
 vs.core/prog-h-struct-call
+vs.core/rt-bin-len
+vs.core/rt-bin?
 vs.core/rt-call1
 vs.core/rt-nil?
 vs.macros/defn-core

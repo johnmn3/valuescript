@@ -1,0 +1,9 @@
+== fn
+vs-pos 1 relative
+b0+9 2 2 34 2 54 vs.core/prog-h-bin-piece
+b0+313 2 2 55 2 75 vs.core/prog-h-bin-piece
+b0+617 2 2 24 2 76
+b0+621 2 2 77 2 97 vs.core/prog-h-bin-piece
+b0+925 2 2 14 2 98
+b0+929 2 2 3 2 99
+b0+933 0 0 0 0 0

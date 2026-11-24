@@ -32,8 +32,10 @@
   (is (= 2 (nbytes (first "é"))))
   (is (= [\日 \本] (vec (seq "日本"))))
   (is (= 3 (nbytes (first "日本"))))
-  (is (= 1 (count (seq "😀"))))
-  (is (= 4 (nbytes (first "😀"))))
+  ;; B1: a char is a UTF-16 unit, as Clojure's — U+1F600 is two, its surrogates, each held in its 3-byte form
+  (is (= 2 (count (seq "😀"))))
+  (is (= 3 (nbytes (first "😀"))))
+  (is (= 55357 (int (first "😀"))))
   (is (= [\x \é \y] (vec (seq "xéy")))))
 
 (deftest malformed-bytes-are-characters-of-their-own
@@ -42,10 +44,10 @@
   (is (= [(bs 193) (bs 128)] (mapv str (seq (bs 193 128)))))
   (is (= 2 (count (seq (bs 230 151)))))                    ;; a cut-off 3-byte sequence: its lead, then a lone continuation
   (is (= 3 (count (seq (bs 224 128 128)))))               ;; overlong
-  (is (= 3 (count (seq (bs 237 160 128)))))               ;; a surrogate
+  (is (= 1 (count (seq (bs 237 160 128)))))               ;; a lone surrogate: one char, as Clojure holds one (B1)
   (is (= 4 (count (seq (bs 244 144 128 128)))))          ;; past U+10FFFF
   (is (= 2 (count (seq (bs 245 255)))))
-  (is (= 1 (count (seq (bs 240 159 152 128)))))          ;; well-formed: one character
+  (is (= 2 (count (seq (bs 240 159 152 128)))))          ;; well-formed U+1F600: two chars, its surrogates (B1)
   (is (= (bs 128) (str (first (bs 128 65))))))
 
 (deftest the-characters-partition-the-bytes

@@ -1,0 +1,27 @@
+vs-record 1
+name vs.core/prog--slurp-bytes--1
+source src/vs/core.vs
+span sha256:0bf4f0f9927eb1002b9a7d33eea5e159ab3285fc3c95d6d724dad46458f4c041 374
+module fn fn.wasm sha256:0cb8780af9b724c7c2fc42d4fb6aa5ac28484ef3b55c30f2279d5021e6aa6cd4 1663 kind=1
+leaf fn 0 "vs.core/rt-text?"
+leaf fn 1 "vs.core/rt-num?"
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/deferred-text?"
+leaf fn 4 "vs.core/materialise-text!"
+leaf fn 5 "vs.core/prog-h-str1"
+leaf fn 6 "wasi/path-read"
+leaf fn 7 "values-equal"
+leaf fn 8 "java.io.FileNotFoundException"
+leaf fn 9 " (No such file or directory)"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "java.io.IOException"
+leaf fn 13 "slurp-bytes: "
+leaf fn 14 ": errno "
+leaf fn 15 "vs.core/prog--str--4"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.core/rt-bin-of"
+inline vs.core/prog--str--1
+inline vs.core/prog--str--2
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

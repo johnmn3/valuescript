@@ -3,10 +3,4 @@ vs-pos 1 relative
 b0+11 2 1 63 1 81
 b0+21 2 1 46 1 84
 b0+27 2 1 26 1 85 vs.core/prog--assoc--3
-b0+41 2 -219 25 -219 39
-b0+50 2 1 26 1 85 vs.core/prog--assoc--3
-b0+55 2 -236 47 -236 68
-b0+68 2 1 26 1 85 vs.core/prog--assoc--3
-b0+129 2 -234 37 -234 45
-b0+138 2 1 26 1 85 vs.core/prog--assoc--3
 b0+487 0 0 0 0 0

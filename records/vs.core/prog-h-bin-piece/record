@@ -1,0 +1,16 @@
+vs-record 1
+name vs.core/prog-h-bin-piece
+source src/vs/core.vs
+span sha256:b0740002369429d9f1f6710161e8c17ac1d24cdf7ca5984912b58b99b119577c 178
+module fn fn.wasm sha256:a497576b324f013a8e00705659c44b8d62204e926df01582dd0c1e8ef81f9b30 817 kind=1
+leaf fn 0 "vs.core/rt-bin?"
+leaf fn 1 "vs.core/rt-bin-str"
+leaf fn 2 "vs.core/rt-num?"
+leaf fn 3 "vs.core/rt-byte"
+leaf fn 4 "vs.core/rt-arr-kind"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/prog-h-arr-bytes-str"
+leaf fn 7 ""
+leaf fn 8 "vs.core/rt-bytes"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,16 +1,17 @@
 vs-record 1
 name vs.core/char-count
 source src/vs/core.vs
-span sha256:d010cf907253c58eebe454d7d02977c3b2941cf324d900e71f42cde02f2467c3 249
-order 1000000
-module fn fn.wasm sha256:57a2172325bf3a1f340f71698b27eb5e225fc1c344799313ee82cbd12d8a6c38 815 kind=1
+span sha256:3e8917fd0cf92dac9aea7be79c329dec5f0d12859b7e89306c93ef089768b0a5 317
+module fn fn.wasm sha256:c15a87c48065ccc1910bf78ab1fbc7e13e6edfc92eef04f4c04eab50f12c3602 956 kind=1
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-text-count"
-leaf fn 2 "vs.core/prog-h-ea?"
-leaf fn 3 "vs.core/prog-h-ea-alength"
-leaf fn 4 "vs.core/line-range?"
-leaf fn 5 " vs-line-range-count"
-leaf fn 6 "vs.core/prog-h-struct-call"
-leaf fn 7 "count"
+leaf fn 2 "vs.core/rt-bin?"
+leaf fn 3 "vs.core/rt-bin-len"
+leaf fn 4 "vs.core/prog-h-ea?"
+leaf fn 5 "vs.core/prog-h-ea-alength"
+leaf fn 6 "vs.core/line-range?"
+leaf fn 7 " vs-line-range-count"
+leaf fn 8 "vs.core/prog-h-struct-call"
+leaf fn 9 "count"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
