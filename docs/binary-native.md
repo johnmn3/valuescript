@@ -844,3 +844,24 @@ Not started by this lane. Branch `binary-finish`; the scratch receipts it names 
 4. On VS: the B1 binary has no view arm yet (a binary decoded from a VS byte-array or a slab block is copied once into a
    binary, §7.2.1). A view arm (`[CID][count @16][VIEW mark @20][addr @24]`, read through one `bin_data`) is a
    program_runtime change that touches THE TALLY (a view must hold its parent): read `docs/memory-model.md` first.
+
+**Round A's close (4:05 PM ET, the coordinator's wind-down): (a) is not measured on this pin.** The second build: the
+tree without generation 1 (`fac46ad81e`'s archive with the four sources and their records from `7de190a6ca`, stale 0
+over 15,312), `:redef` link over the kernel leg — **byform VALID: 18,433,587 B sha `14f69bc8e6aff6bc`**, then THE
+TWO-TIMES STOP at 1,048 s (2x `link-redef`'s 524 s, box load ~20) killed it after the VALID line and before its arm
+check, so its arm check is unread. `eve-mint` of the 133-file closure (with `ConcurrentHashMap.vs`) on that image:
+3,713 requests, every one answered, **2 E rows**, so the mint writes no records (a mint requires 0):
+
+| request | file · form                        | E row                                                                                                                                                 |
+| ------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1,066   | `src/eve/fast_proto.cljc` · form 1 | `No matching ctor found for class java.util.concurrent.ConcurrentHashMap taking 0 args` (THE SESSION only; `vs run` on the same image constructs one) |
+| 3,638   | `src/eve/atom.cljc` · form 129     | `java.lang.System/getProperty` thrown by name: no class or row serves it in THE SESSION                                                               |
+
+Both are the re-vendor's (eve 8e46085 code meeting VS), not eve.bin's and not generation 1's; they are the next
+unit's first step, before `binary_disk.vs` / `binary_disk_jvm.clj` (`.work/bn/roundA-a.sh`: compile, vswrite,
+jvmread, jvmwrite, vsread, cmp) and `eve_disk_test` can run: (1) why a record-loaded `register-class!` `:ctor`
+multi-arity fn answers no 0-arg arity in THE SESSION (re-derive with one request after loading
+`java/util/concurrent/ConcurrentHashMap.vs`); (2) `System/getProperty` for `atom.cljc` (a `java.lang.System` prelude
+row, or the closure's file that registers it). The JVM half of (a) is ready (`binary_disk_jvm.clj chunk` ran on eve
+with eve.bin: codec `eedb28060100ffc32880`, key hash 67316247; its chunk's bytes 32-63 differ from the pin in
+`binary_disk.vs`, which compares that pin with itself, so no row there reads the difference).
