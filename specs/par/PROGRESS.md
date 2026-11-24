@@ -133,3 +133,34 @@ program's MAIN line.
 - Under VS_F6=0 the caller's split-lines (7 s at m5) is sequential, so whole-run ns/row at m5 4w is about
   (469 + 7393 + 10300) ms / 5M ≈ 3,630 ns/row (phases), against seq's ≈ 6,820. The next lever for this shape is
   the caller split, which F6's A' already avoids. PAR composes with A' only where A' does not take the site.
+## On the integration tip's shipped pair — this box (2026-11-24)
+
+Provenance: worktree of grok/par-fused-reduce-z on claude/zealous-lamport-t99phl @ 6d7de39c9f;
+compiles by the tree's `bin/vs`; runs by the tree's vs-embed mesh, store off (VS_MESH_FOLD=0);
+load1 1.3-10.4 during the runs (correctness and firing evidence, no timing). Inputs: the NK1 set
+(v500k sha e1c7fc016af44afe); the pinned set behind 3499125e/0dbaefdd is not on this box.
+
+Why nothing PAR-attributable can fire through these compiles: the -z port is source-only and the
+tip's shipped pair was linked from records that predate it — the pre-port analyzer contains no
+par-emit and no VS_PAR reader (grep counts 0 / 0 against the tip's src/vs/analyzer.vs). A program
+compile runs the pair's builder, so both switch arms below execute the tip's own analyzer; three
+of the four probe pairs (lines, diag, matrix) compile byte-identical with VS_PAR on and off.
+PAR's firing on a builder that carries the port is the AB seat's A/B above (old-base builder
+2584197d, VS_F6=0: PAR-off sequential at 4w, PAR m5 4w 2.55x). Whether par-emit still fires
+under the TIP's F1/F2 walks needs a scoped mint of this branch's analyzer — that is the open
+item 1 measurement, not a shipped-pair question.
+
+Correctness on the tip's pair (both switch arms, 1 and 4 workers):
+- par_collatz (n=200,000) answers the babashka reference exactly (best [156159 382],
+  odd-total 12084762, capped 1000162, long-ones 324 (26623 34239 35497 35655 37503) 199449).
+- par_lines (NK1 v500k) is arm-identical (checksum 401982383, longest-name 26, neg-count 43487);
+  the banked ref-lines figures are for the pinned v500k — the equality is the property.
+
+The tip's own parallel paths, measured with the diag stats atom (specs/par/probes/matrix.vs,
+50k elements, 4 workers; answers equal in all arms): +4 spawned per site in both switch arms
+for defn-step/vector, core-step/vector and core-step/line-view seeds; +0 in both for the
+defn-step/line-view site (line-sum, whose body is a reduce; diag sum-ms ~138,651 in both arms).
+So on the shipped pair a VS_PAR-independent path (not A' — these are not partition-all shapes)
+parallelises plain reduce sites, and the line-sum shape stays sequential. The VS_F6=0 matrix
+arms are queued to name that path.
+
