@@ -55,9 +55,12 @@
   (vec (concat [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" (front-module ctx)] words)))
 
 (defn- child-env
-  "The context's environment as a child's overrides (a name the context unsets is unset there too)."
+  "The context's environment as a child's overrides (a name the context unsets is unset there too), with the tree,
+   the working directory and the front's module from the context — a child never depends on its parent's process
+   environment for them."
   [ctx]
-  (into {} (map (fn [[k v]] [k (if (or (nil? v) (= v "")) nil v)]) (:env ctx))))
+  (-> (into {} (map (fn [[k v]] [k (if (or (nil? v) (= v "")) nil v)]) (:env ctx)))
+      (assoc "VSROOT" (:vsroot ctx) "PWD" (:pwd ctx) "VS_FRONT" (front-module ctx))))
 
 ;; ── symbolize ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -229,9 +232,20 @@
               (let [why (or (if (= rc 124) (str "timeout " ftmo "s") (first-line #"^(L 0 |X |V [0-9]+ 0 )" out))
                             (when-let [l (first-line #"^ +[0-9]+: 0x[0-9a-f]+ - " out)] (str "trap in " (str/replace l #".* - " ""))))]
                 {:kind "WALLED" :nrow nrow :line (line (str "WALLED(compile rc " rc (if why (str ": " why) "") ")") nil)})
-              (let [r (bounded ctx ftmo (concat [(b/aot ctx)] (b/repl-source-args ctx f) ["--dir" (str (:pwd ctx) "::/") module]) {})
+              (let [names (str t "/" stem ".names")
+                    opts (vec (concat (b/repl-source-args ctx f) ["--dir" (str (:pwd ctx) "::/")]))
+                    argv (b/program-argv ctx opts module [])
+                    native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
+                    r (bounded ctx ftmo (if (= (first argv) (b/aot ctx)) (native) argv) {})
+                    ;; a trap on the interpreter tier is run again natively for THE TRAP REPORT's frames
+                    r (if (and (= 134 (:exit r)) (not= (first argv) (b/aot ctx)) (fs/file? names))
+                        (bounded ctx ftmo (native) {})
+                        r)
                     rc (:exit r)
-                    out (symbolize (strip-nl (str (:out r) (:err r))) (str t "/" stem ".names"))
+                    out (symbolize (strip-nl (str (:out r) (:err r))) names)
+                    report (some (fn [l] (when-let [m (re-matches #" +[0-9]+ +0x[0-9a-f]+  (.*)" l)]
+                                           (str/replace (second m) #"  \(function [0-9]+\)$" "")))
+                                 (lines out))
                     summary (last (filter (fn [l] (re-find #"[0-9]+ passed, [0-9]+ failed" l)) (lines out)))
                     verdict
                     (cond
@@ -246,7 +260,9 @@
                       (first-line #"^RUN-TRIP " out) (str "WALLED(run: " (subs (first-line #"^RUN-TRIP " out) 9) ")")
                       (or (= rc 134) (str/includes? out "wasm trap"))
                       (let [l (first-line #"^ +[0-9]+: 0x[0-9a-f]+ - " out)]
-                        (str "WALLED(run trap" (if l (str ": " (str/replace l #".* - " "")) "") ")"))
+                        ;; wasmtime's frame `N: 0x… - <unknown>!<name>`, or THE TRAP REPORT's innermost frame (vs-load
+                        ;; --names) written as wasmtime writes a frame of a module with no name section
+                        (str "WALLED(run trap" (cond l (str ": " (str/replace l #".* - " "")) report (str ": <unknown>!" report) :else "") ")"))
                       :else (str "FAIL(rc " rc ")"))]
                 {:kind (first (str/split verdict #"\(")) :nrow nrow :line (line verdict summary)})))))
       (finally (fs/rm-rf t)))))

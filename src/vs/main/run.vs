@@ -191,9 +191,10 @@
           (let [n (count (filter (fn [l] (str/starts-with? l "unresolved callee ")) (rd/source-lines @cerr)))]
             (when (pos? n)
               (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)")))
-            (let [r (b/run-module ctx (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")])
-                                  (str tmp "/" stem ".wasm") args
-                                  {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
+            (let [module (str tmp "/" stem ".wasm")
+                  argv (b/program-argv ctx (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")]) module args)
+                  _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
+                  r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
               {:exit (:exit r) :out (or (:out r) "")}))))
       (finally (fs/rm-rf tmp)))))
 
