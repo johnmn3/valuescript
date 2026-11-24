@@ -364,3 +364,60 @@ _The chain:_ program_runtime K1 re-encode · the generation-1 mint of jit_wasm.v
 records they invalidate) by the shipped pair · probe link 1 (kernel leg `cc4bbbed`) · the universe and the eve
 closure minted by generation 1 into a scratch copy (eve-mint under `library`) · link 2 · the named tests on generation
 2 · one core.vs file mint by generation 2 against generation 1's (the fixed-point line).
+
+**Round 3: the build (2026-11-24, from 1:16 AM ET).** Merged `claude/zealous-lamport-t99phl` at `ef55c727bd`.
+
+_The list, corrected where the build's reading of the sites refuted it_ (rule 22: these corrections were made before the
+re-encode that carries them, and the one census started before the last of them was stopped and restarted):
+
+- **Item 1.2 — "`$leaf_of_buf` and every builder that ends in `$leaf_seal` mark a 0x01-led result" is wrong for the
+  module's own symbols.** `$mklit` (a literal of up to 16 bytes, through `$leaf_of_buf`) builds 40 0x01-led values (call sites) that
+  are symbols or registry keys — `(var x)`'s head (`$vq`), `#uuid` / tagged-literal heads (`$vat`), and every
+  `"\x01va:"` / `"\x01mf:"` / `"\x01ru:"` key — and `$scat` / `$scatn` / `$pconcat_tab` concatenate them with names
+  (`$va_leaf`, `$mf_key`, `$mksym2`, …). Marking every 0x01-led result made `(var x)` a list headed by text. So: `$mklit`
+  and `$bw_lit4` clear the mark (a module literal is never text); `$leaf_of_buf` marks as listed (every raw byte source:
+  a char's text, a file, a binary, a decode, a slice); **the concatenations follow THE LEAD RULE** — text when the first
+  non-empty piece is TXT1 (`$scat`, `$scatn`, `$pconcat_tab`, `$pconcat_txt`, and `$st`, the `u.f2 str` row, which the list
+  did not name); **the slices follow THE SLICE RULE** — from byte 0, text when the source is; from a later byte, text when
+  0x01-led (`$ssub`, `$slice_str` under `$slc`); `$bcat` and rt-strleaf-done mark any 0x01-led result (a byte join is
+  never a symbol). `$leaf_seal` itself is unchanged: each caller marks before it seals (the mark and a classification
+  share the word, and a mark written over a 'cpix' table would leak the table).
+- **`rt-strput` (not in the list):** `vs.toolchain.bytes/join-bytes` — the coordinator's repro — builds its leaf with
+  `rt-strleaf` + `rt-strput` and never calls rt-strleaf-done, so nothing marked it. A piece put at byte 0 now leads the
+  leaf (THE LEAD RULE, applied after the bytes are written).
+- **`$wa_leaf` (not in the list)** builds the wide arm's private `\x01wa…` leaf through `$leaf_of_stg`: cleared, as `$sym2`.
+- **Item 2 — "the inlined `reader-symbol?` arm" is one of three.** jit_wasm.vs inlines the same isSym byte test in
+  `w5-emit-kwsym-pred` (`quote-keyword-or-symbol?`, ir.vs) and `w5-emit-stringlit-pred` (`string-literal?`,
+  analyzer_scope.vs); all three now add `i32.load offset=20 != TXT1`. `-w1-lit-mark`'s new 0x01 arm joins with
+  `vs.core/rt-scat`, not `str`: `str` would render a 0x01-led leaf the string table hands back unmarked as the symbol it
+  reads as, its 0x01 dropped.
+- **Item 3 — merkle.vs needs no code change.** `decode-key` already reads `[1][0x03 …]` as an escaped string
+  (UNDECODED, the fall-back) and `plain-string?` already refuses a 0x01 lead; the key comment names the escape (outside
+  every form: no record moves).
+- **Item 1.6:** a TXT1 text of 1,950 bytes or more keys content-addressed (`$pg_tkr`), the same key as the symbol of its
+  bytes — a named gap, with the collection keys' interning (`$kcanon_elt` interns a string element by its bytes, so a
+  TXT1 text inside a vector key keys as its symbol) and eve's images (the word is outside every image, so a TXT1 text
+  stored in an atom reads back as the symbol of its bytes: B4's codec).
+
+**Round 3 STOPPED (operator's pivot, 2026-11-24 1:57 AM ET): the symbol class stays an open, named defect with the
+frozen change list above and its corrections.** The exact step reached:
+
+1. The kernel leg rebuilt (`KERNEL_KEYSTREAM=1 scripts/kernel-rebuild`, fresh dir, window 160; 1:17:51-1:21:15 AM ET,
+   204 s): `kernel.wasm` **`cc4bbbed80e69ea2`** 402,859 B, census `ks_lowered` and `hm_cur_init` present — byte-equal to
+   round 1's leg. `runtime.wasm` was not rebuilt: round 1's runtime leg over this kernel is `cba89232d69736b6`, the shipped
+   file's own bytes. The shipped `kernel.wasm` `ad3b0e7f423d5238` / `runtime.wasm` `cba89232d69736b6` were never swapped
+   out (no link ran).
+2. The sources of the corrected list are written: program_runtime.vs (the TXT1 defns appended after `dfs_va`; the
+   in-place edits above), jit_wasm.vs (three arms, `-w1-lit-mark`), analyzer.vs (`f6-apar-merge-once`'s `quot`), merkle.vs
+   (the comment). They are banked in the commit that adds this paragraph and **reverted in the next commit**, so the
+   branch's records read clean for the next unit: re-apply that commit to resume.
+3. The program_runtime K1 re-encode was started twice and stopped both times in its census (the first to add
+   `rt-strput`'s lead rule before any record was written — rule 22; the second by the pivot, at ~430 of 3,065 defns). No
+   record was written: `records/` is unchanged; `kernel-encode-parity` never ran.
+4. Not reached: the generation-1 mint of jit_wasm.vs / analyzer.vs, probe link 1, the universe + eve mint, link 2, the
+   tests, the fixed-point line. No generation image exists.
+
+Resume at the chain's first step: the K1 re-encode of program_runtime (census · dsl-emit · wat2wasm · parity ·
+kernel-records), then the rest as listed. One expectation to re-derive there: the coordinator's repro line
+(`8 1 0 122 255 true`) does not match the units this tree's `$utf8_width` gives `y1` (`[1 118 97 200 0 122 81 255]`,
+the u0001 test's own row), which answer `.charCodeAt` 3 / 4 / 7 as 200 / 0 / 255.

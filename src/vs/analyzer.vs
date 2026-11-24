@@ -6846,7 +6846,7 @@
                             (make-vector (accumulator-2 (make-vector a) done))))]
                 (if (form-nth sub 1)
                   (let [all (form-nth sub 0)
-                        pj (quot j 2)
+                        pj (vs.core/prog--quot--2 j 2)
                         n-later (- (form-count all) (form-count body))
                         bv2 (make-vector
                               (loop [p 0 a (reader-accum-new)]
