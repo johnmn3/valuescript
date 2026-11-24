@@ -178,3 +178,30 @@ is F6 arm A' (AB seat, above); plain reduce sites are F6's engine routes (this s
 What remains open is only whether the ported par-emit fires under the tip's F1/F2 walks on a
 builder that carries it — the scoped-mint measurement.
 
+## The scoped mint is blocked by a kernel-export inconsistency in the tip tree (2026-11-24, J)
+
+Provenance: J clone of this branch @ be1e56c84d (tree at ~/vs on j.slaa.us), wasmtime 45.0.1,
+wabt 1.0.39 (the atom.broker node_modules copy), python 3.13.3. The scoped analyzer mint ran
+clean (mint-records rc=0; records check stale 0, doubled 0 over the minted copy) and linkstream
+over the minted records ran rc=0. byform-link then failed in its template bake:
+bake-cut assembled the kernel modules from the kernel-port records, and bake/assemble threw
+RUN-TRIP form 351, "bake: kernel.hm_cur_init not a kernel export".
+
+Discriminators, all firsthand: the kernel-port records (3,617) are the tip's committed ones —
+the mint touched only vs.analyzer records. The shipped kernel.wasm (sha ad3b0e7f423d5238, the
+same file on this box and J) does not export hm_cur_init either. The export's source exists:
+src/vs/kernel/wasm/hamt.vs:3051 defines (wasm/defn hm_cur_init [root cur] ...) (lane D3,
+2026-11-23), and a record records/vs.kernel.wasm.program-runtime/pg_hm_cur_init exists. So
+the tip's committed kernel state does not assemble to the kernel its own bake requires. This
+is kernel-port territory (out of this lane's scope, and kernel ports are not fast-loop work);
+it blocks any scoped pair build on this tree, for any lane minting here, until the kernel
+records/assembly are reconciled. The control reading: over unminted records, linkstream
+refuses earlier and for the expected reason — 2 stale records, vs.analyzer/f1-call-purity and
+vs.analyzer/f1-walk, exactly the two forms the port rewrote (plus doubled f1-walk-top) — which
+confirms the mint was the right and sufficient analyzer step.
+
+Item 1's remaining questions (does par-site? accept vanilla's site under the tip's walks;
+fold-chunk's verdict with and without the widening) are therefore being taken at the site
+analysis itself, in a fast-loop session with the port's delta forms loaded over the tip's
+image — verdict-level evidence, no pair required.
+
