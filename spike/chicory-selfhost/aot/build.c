@@ -8,6 +8,8 @@
  *   vs-load          the native loader (vs-load.c, -rdynamic: modules link against its vs_* at dlopen)
  *   vs               the `vs` command (vs.c): execs vs-aot on the front (src/vs/main/front.wasm) with the bridge on
  *   vs-aot           the universal launcher and the native build (vs-aot.c; the sources' path compiled in)
+ *   vs-term          the terminal host's command line (vs-term.c): vs-aot --term / --host with the Python host's
+ *                    options and defaults (the host itself is vs-load's: vs-term.h, vs-bridge.h, vs-bridge-net.h)
  *   vs-interp        the interpreter tier (vs-interp.c + one adapter pair per signature of vs-interp.sigs, generated
  *                    by the module compiler: java spike.modc.Adapters emit)
  *   vs-embed-native  the dynamic-link ABI's dev protocol over native modules (vs-embed-native.c; JNI: a JDK's headers)
@@ -138,6 +140,7 @@ int main(int argc, char **argv) {
   { char *x[] = {"-rdynamic"}; cc("vs-load", x, 1); }
   snprintf(aotdef, sizeof aotdef, "-DVS_AOT_DIR=\"%s\"", AOT);
   { char *x[] = {aotdef, "-Wno-format-truncation"}; cc("vs-aot", x, 2); }
+  { char *x[] = {"-Wno-format-truncation"}; cc("vs-term", x, 1); }   /* the terminal host's command line (vs-term.h) */
   /* the `vs` command (vs.c): the tree it was built from compiled in — <tree>/spike/chicory-selfhost/aot */
   {
     char up[PATH_MAX + 16], root[PATH_MAX], rootdef[PATH_MAX + 32];

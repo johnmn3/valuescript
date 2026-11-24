@@ -8,16 +8,21 @@
  * fd_write to fd 1 is the host's own code, so a frame is served inside that call and its answer queued; the guest's
  * next fd_read of fd 0 takes queued answers before any byte of the real stdin.
  *
- * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc (vs.host's `served`).
+ * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer (vs.host's `served`; with --term on a terminal,
+ * tty too: vs-term.h). net, fetch and timer are vs-bridge-net.h's: their answers come later, from the loop the guest's
+ * next wait on fd 0 runs.
  *
  * THE proc FAMILY — a genuine host capability (running another program), so an op of the bridge, never computation:
  *   [rid "proc" "run"   argv opts]  runs argv (a vector of strings; argv[0] searched on PATH), waits for it:
  *                                   {"exit" n, "out" s|null, "err" s|null[, "signal" n]}
- *   [rid "proc" "spawn" argv opts]  starts it: {"id" n}
+ *   [rid "proc" "spawn" argv opts]  starts it: {"id" n} — with "in"/"out"/"err" handles for the streams opts pipes
  *   [rid "proc" "wait"  id|null]    waits for that child (null: any spawned child): {"id" n, "exit" …, "out" …, "err" …}
+ *   [rid "proc" "kill"  id sig]     sends the signal (a number; null: SIGKILL) to that child: true
  *   opts (an object, every key optional): "cwd" a directory; "env" an object of overrides over this process's
- *   environment (a null value unsets); "in" "inherit" (default) | "null" | "text" with "in-text" the bytes;
- *   "out" / "err" "inherit" (default) | "capture" | "null" | "file" with "out-file" / "err-file" a path (truncated).
+ *   environment (a null value unsets); "in" "inherit" (default) | "null" | "text" with "in-text" the bytes | "pipe";
+ *   "out" / "err" "inherit" (default) | "capture" | "null" | "file" with "out-file" / "err-file" a path (truncated) |
+ *   "pipe". A pipe (spawn only) is the stream as a handle of the net family's table: the child's stdin written with
+ *   [net write h …], its stdout or stderr read with [net read h …] as it comes, each closed with [net close h].
  *   An exit by signal reads 128 + the signal, as a shell reports it.
  * A wrapper decides nothing: the op is one platform call, its answer the call's result.
  */
@@ -223,8 +228,10 @@ static void answer_error(jv *rid, const char *why) {
   sb_s(&ANS, "}\n");
 }
 
+#include "vs-bridge-net.h"   /* net, fetch, timer — and the handle table proc's pipes join */
+
 /* ---- proc ---- */
-typedef struct { int id; pid_t pid; int out_fd, err_fd; } kid;
+typedef struct { int id; pid_t pid; int out_fd, err_fd; long ph[3]; } kid;   /* ph: the pipes' handles, -1 none */
 #define NKIDS 256
 static kid KIDS[NKIDS];
 static int KID_NEXT = 1;
@@ -246,12 +253,23 @@ static void read_all(int fd, sbuf *b) {
 }
 /* the stream `which` (0 in, 1 out, 2 err) as opts asks: -1 inherit, else the fd to give the child (*cap set for a
  * capture); 0 and a reason on a refusal */
-static int stream_fd(jv *opts, int which, int *fd, int *cap, char *why, size_t whyn) {
+static int stream_fd(jv *opts, int which, int *fd, int *cap, int *keep, int piped, char *why, size_t whyn) {
   static const char *key[] = {"in", "out", "err"}, *fkey[] = {"in-text", "out-file", "err-file"};
   const char *how = jstrv(opts, key[which]);
   *fd = -1;
   *cap = 0;
+  *keep = -1;
   if (!how || !strcmp(how, "inherit")) return 1;
+  if (!strcmp(how, "pipe")) {   /* the child's end as its stream, this end kept for the handle table */
+    int p[2];
+    if (!piped) { snprintf(why, whyn, "proc: \"%s\" \"pipe\" is spawn's (run waits for the child)", key[which]); return 0; }
+    if (pipe(p) != 0) { snprintf(why, whyn, "proc: a pipe: %s", strerror(errno)); return 0; }
+    fcntl(p[0], F_SETFD, FD_CLOEXEC);
+    fcntl(p[1], F_SETFD, FD_CLOEXEC);
+    *fd = which ? p[1] : p[0];
+    *keep = which ? p[0] : p[1];
+    return 1;
+  }
   if (!strcmp(how, "null")) { *fd = open("/dev/null", (which ? O_WRONLY : O_RDONLY) | O_CLOEXEC); return *fd >= 0; }
   if (which == 0 && !strcmp(how, "text")) {
     jv *t = jget(opts, "in-text");
@@ -280,11 +298,11 @@ static int stream_fd(jv *opts, int which, int *fd, int *cap, char *why, size_t w
     return 1;
   }
   snprintf(why, whyn, "proc: \"%s\" is \"%s\" (inherit, null, %s)", key[which], how,
-           which ? "capture or file" : "or text");
+           which ? "capture, file or pipe" : "text or pipe");
   return 0;
 }
 
-static int proc_start(jv *argv, jv *opts, kid *k, char *why, size_t whyn) {
+static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t whyn) {
   if (!argv || argv->t != J_ARR || argv->n == 0) { snprintf(why, whyn, "proc: argv is a non-empty vector of strings"); return 0; }
   char **av = calloc(argv->n + 1, sizeof *av);
   for (size_t i = 0; i < argv->n; i++) {
@@ -326,9 +344,9 @@ static int proc_start(jv *argv, jv *opts, kid *k, char *why, size_t whyn) {
     for (size_t i = 0; i < env->n; i++) if (offs[i] != (size_t) -1) ev[m++] = envtext.p + offs[i];
   }
   ev[m] = 0;
-  int fds[3], caps[3], ok = 1;
-  for (int s = 0; s < 3; s++) fds[s] = -1;
-  for (int s = 0; s < 3 && ok; s++) ok = stream_fd(opts, s, &fds[s], &caps[s], why, whyn);
+  int fds[3], caps[3], keeps[3], ok = 1;
+  for (int s = 0; s < 3; s++) fds[s] = keeps[s] = -1;
+  for (int s = 0; s < 3 && ok; s++) ok = stream_fd(opts, s, &fds[s], &caps[s], &keeps[s], piped, why, whyn);
   pid_t pid = -1;
   if (ok) {
     posix_spawn_file_actions_t fa;
@@ -342,16 +360,31 @@ static int proc_start(jv *argv, jv *opts, kid *k, char *why, size_t whyn) {
 #endif
     fflush(stdout);
     fflush(stderr);
+    /* the child starts with no signal blocked and the loader's signals at their defaults (the loader's own mask and
+     * dispositions — vs-term.h blocks the terminal's signals in every thread and ignores SIGPIPE — are not a program's) */
+    posix_spawnattr_t sa;
+    sigset_t none, all;
+    posix_spawnattr_init(&sa);
+    sigemptyset(&none);
+    sigemptyset(&all);
+    for (int k = 0; k < 8; k++)
+      sigaddset(&all, (int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH}[k]);
+    posix_spawnattr_setsigmask(&sa, &none);
+    posix_spawnattr_setsigdefault(&sa, &all);
+    posix_spawnattr_setflags(&sa, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF);
     if (ok) {
-      int r = posix_spawnp(&pid, av[0], &fa, 0, av, ev);
+      int r = posix_spawnp(&pid, av[0], &fa, &sa, av, ev);
       if (r != 0) { snprintf(why, whyn, "proc: %s: %s", av[0], strerror(r)); ok = 0; }
     }
+    posix_spawnattr_destroy(&sa);
     posix_spawn_file_actions_destroy(&fa);
   }
   if (fds[0] >= 0) close(fds[0]);
   for (int s = 1; s < 3; s++) if (fds[s] >= 0 && (!ok || !caps[s])) { close(fds[s]); fds[s] = -1; }
   free(av); free(ev); free(offs); free(envtext.p);
-  if (!ok) return 0;
+  for (int s = 0; s < 3; s++) k->ph[s] = -1;
+  if (!ok) { for (int s = 0; s < 3; s++) if (keeps[s] >= 0) close(keeps[s]); return 0; }
+  for (int s = 0; s < 3; s++) if (keeps[s] >= 0) k->ph[s] = sk_new_kind(keeps[s], 0, 0);
   k->pid = pid;
   k->out_fd = fds[1];
   k->err_fd = fds[2];
@@ -387,12 +420,14 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
     for (int i = 0; i < NKIDS; i++) if (!KIDS[i].pid) { slot = i; break; }
     if (slot < 0) { answer_error(rid, "proc: too many children"); return; }
     kid *k = &KIDS[slot];
-    if (!proc_start(nargs > 0 ? &args[0] : 0, nargs > 1 ? &args[1] : 0, k, why, sizeof why)) { answer_error(rid, why); return; }
+    if (!proc_start(nargs > 0 ? &args[0] : 0, nargs > 1 ? &args[1] : 0, k, !strcmp(verb, "spawn"), why, sizeof why)) { answer_error(rid, why); return; }
     k->id = KID_NEXT++;
     sbuf v = {0};
     if (!strcmp(verb, "spawn")) {
       sb_s(&v, "{\"id\":");
       sb_num(&v, k->id);
+      for (int s = 0; s < 3; s++)
+        if (k->ph[s] >= 0) { sb_s(&v, s == 0 ? ",\"in\":" : s == 1 ? ",\"out\":" : ",\"err\":"); sb_num(&v, k->ph[s]); }
       sb_c(&v, '}');
     } else {
       int st;
@@ -401,6 +436,18 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
     }
     answer_value(rid, v.p);
     free(v.p);
+    return;
+  }
+  if (!strcmp(verb, "kill")) {
+    int want = nargs > 0 && args[0].t == J_NUM ? (int) args[0].num : -1;
+    int sig = nargs > 1 && args[1].t == J_NUM ? (int) args[1].num : SIGKILL;
+    for (int i = 0; i < NKIDS; i++)
+      if (KIDS[i].pid && KIDS[i].id == want) {
+        if (kill(KIDS[i].pid, sig) != 0) { snprintf(why, sizeof why, "proc: kill: %s", strerror(errno)); answer_error(rid, why); return; }
+        answer_value(rid, "true");
+        return;
+      }
+    answer_error(rid, "proc: no such child");
     return;
   }
   if (!strcmp(verb, "wait")) {
@@ -427,7 +474,7 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
       /* a child this table did not start (a grandchild reparented here): keep waiting */
     }
   }
-  snprintf(why, sizeof why, "proc: no verb %s (run, spawn, wait)", verb);
+  snprintf(why, sizeof why, "proc: no verb %s (run, spawn, wait, kill)", verb);
   answer_error(rid, why);
 }
 
@@ -440,6 +487,9 @@ static void bridge_frame(const char *s, size_t n) {
     return;
   }
   if (!strcmp(v.a[1].s, "proc")) serve_proc(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "net")) serve_net(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "timer")) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else {
     char why[300];
     snprintf(why, sizeof why, "no host serves op family :%s", v.a[1].s);

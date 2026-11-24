@@ -465,6 +465,57 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (not (digits? port)) (die (str "inspect: --port takes a number, not '" port "'"))
       :else (wait "inspect" :host {:options (:options r)}))))
 
+;; ── THE UI HOSTS (BUILD-CUTOVER §5a group 6): what edit, the REPL and mesh launch, natively ──────────────────────────
+;; Each function answers the argv of the host process a verb execs once its programs are compiled (§5a group 3) — the
+;; native hosts, no python3: the terminal host spike/chicory-selfhost/aot/out/vs-term (vs-load --term), the browser
+;; host's server term/hosts/browser/serve.vs and the REPL's host repl/host.vs, each run by the native launcher vs-aot
+;; with the vs.host bridge on, and the mesh's C embedder. The verbs above still answer THE WAIT; their run (group 4)
+;; calls these. Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
+
+(defn native-tool
+  "<vsroot>/spike/chicory-selfhost/aot/out/<name>: the native tools aot/build.c builds (vs-aot, vs-load, vs-term)."
+  [ctx name]
+  (str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/" name))
+
+(defn edit-host-argv
+  "cli_edit's exec: `vs edit`'s host. `edit` is the compiled program (the editor's .wasm — its debug copy
+   <stem>.debug.wasm under --debug, whose names are <stem>.names — or, under --dom, Veil's page), `serve` the browser
+   host's server (serve.vs compiled; --browser and --dom), `file` the edited file's absolute path, `options` the
+   parsed options. The terminal: vs-term on <file>'s directory as `/` with the names for THE TRAP REPORT; --browser /
+   --dom: serve.wasm on vs-aot --host with `/` preopened, <file> its --file or --project edge."
+  [ctx {:keys [edit serve file options]}]
+  (let [port (or (:port options) "0")
+        open (if (:no-open options) [] ["--open"])
+        served [(native-tool ctx "vs-aot") "--host" "--inherit-env" "--dir" "/::/" serve
+                (str (:vsroot ctx) "/term/hosts/browser") edit port]
+        names (str (if (str/ends-with? edit ".debug.wasm")
+                     (.slice edit 0 (- (.-length edit) (.-length ".debug.wasm")))
+                     (.slice edit 0 (- (.-length edit) (.-length ".wasm"))))
+                   ".names")]
+    (cond
+      (:dom options) (into served (concat ["--project" file "--css" (str (:vsroot ctx) "/veil/src/veil/app/veil.css")] open))
+      (:browser options) (into served (concat ["--file" file] open))
+      :else [(native-tool ctx "vs-term") "--names" names "--dir" (str (fs/dirname file) "::/") edit (fs/basename file)])))
+
+(defn repl-host-argv
+  "launch_repl's exec: the REPL's host (repl/host.vs compiled: `host`) on vs-aot with the bridge and the terminal on,
+   over the engine (repl/repl.vs compiled, or VS_REPL_ENGINE: `engine`), VS's library sources its classpath's tail."
+  [ctx host engine]
+  [(native-tool ctx "vs-aot") "--host" "--term" "--inherit-env" "--dir" "/::/" host (native-tool ctx "vs-aot")
+   (str (:vsroot ctx) "/src") "--engine" engine])
+
+(defn mesh-host-argv
+  "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
+   `--`. embed (the default) and wasmtime are the C embedder, term/hosts/c/vs-embed mesh — the wasmtime engine through
+   its C library; wasmtime was the Python host vs-mesh, retired (its answers equal the embedder's: wip/ui-hosts'
+   mesh receipts); node is wasm-threads/mesh.mjs."
+  [ctx host threads workers args]
+  (let [tail (if (seq args) (into ["--"] args) [])
+        w (str workers)]
+    (if (= host "node")
+      (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
+      (into [(str (:vsroot ctx) "/term/hosts/c/vs-embed") "mesh" threads "--workers" w] tail))))
+
 ;; ── src, src! ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- src-verb
