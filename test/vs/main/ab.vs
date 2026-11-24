@@ -25,12 +25,15 @@
 ;;   git_deps                    `<ns>\t<repo>\t<pin>` a line
 ;;   carried_data                the text
 ;;   alias_libs default_libs     the lines
+;;   java_scan java_libs         the lines
+;;   cljs_libs                   the lines (the file alone)
 
 (ns main-ab
   (:require [clojure.string :as str]
             [vs.main.fs :as fs]
             [vs.main.read :as rd]
-            [vs.main.compose :as c]))
+            [vs.main.compose :as c]
+            [vs.main.java :as j]))
 
 (defn- index-from
   "The index of the first `\\n` at or after `i` in `s`, or the length of `s`."
@@ -80,6 +83,9 @@
       "carried_data" [(c/carried-data ctx file) 0]
       "alias_libs" [(lines (c/alias-libs ctx file)) 0]
       "default_libs" [(lines (c/default-libs ctx file)) 0]
+      "java_scan" [(lines (j/java-scan (src))) 0]
+      "java_libs" [(lines (j/java-libs ctx file)) 0]
+      "cljs_libs" [(lines (j/cljs-libs ctx [file])) 0]
       ["?" -1])))
 
 (defn- run-ab [base oracle-dir files fname]

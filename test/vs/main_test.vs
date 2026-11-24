@@ -12,6 +12,7 @@
             [vs.main :as main]
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
+            [vs.main.java :as j]
             [vs.main.read :as rd]))
 
 (def ctx (main/context "" "/" {}))
@@ -154,7 +155,37 @@
     (is (nil? (c/lib-path cctx "eve.map" "clj" "/tmp/user.vs")))
     (is (= "/vendor/eve/src/eve/map.cljc" (c/lib-path cctx "eve.map" "clj" fx))))
   (is (= ["--dir" "/test/vs/main/fixtures::/vs1-src" "--dir" "/::/vs1-cwd"] (c/foreign-dirs cctx)))
+  (testing "prelude_of: the word after `test`, in a preopen after the first"
+    (is (= "/test/vs/main/fixtures/app/core.vs"
+           (c/prelude-of cctx ["wasmtime" "run" "--dir" "/x::/" "--dir" "/test/vs/main/fixtures/app::/vs1" "v.wasm"
+                               "compile" "test" "core.vs" "f.vs"])))
+    (is (nil? (c/prelude-of cctx ["a" "--dir" "/test/vs/main/fixtures/app::/" "--dir" "/nope::/b" "test" "core.vs"])))
+    (is (nil? (c/prelude-of cctx ["a" "--dir" "x::/" "test"]))))
   (is (contains? (set (c/symtab-namespaces (:table cctx))) "clojure.string")))
+
+(deftest git-aliases-defaults-and-java
+  (testing "the 721 corpus files name no git dependency, js/ alias or default module; the fixture names each"
+    (let [deps (str fixtures "/app/deps.clj")]
+      (is (= [["lib.one" "https://example.com/r.git" "abc123"]
+              ["lib.two" "../two" "v1"]
+              ["io.github.someone.thing" "https://github.com/someone/thing" ""]]
+             (c/git-deps cctx deps)))
+      (is (= ["/src/vs/cljs/json.vs" "/src/vs/host.vs" "/src/vs/fetch.vs"] (c/alias-libs cctx deps)))
+      (is (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"]
+             (take 3 (c/default-libs cctx deps))))
+      (is (= "/src/vs/eve_disk.vs" (last (c/default-libs cctx deps))))
+      (is (= 19 (count (c/default-libs cctx deps))))
+      (is (= ["N" "R vs.eve-disk" "M getName" (str "F java" ".io.File") "S Long parseLong"]
+             (j/java-scan (fs/read-text deps))))
+      (is (= ["/src/vs/interop.vs" "/src/java/io/IOException.vs" "/src/java/io/File.vs" "/src/java/lang/Character.vs"
+              "/src/java/lang/Number.vs" "/src/java/lang/Double.vs" "/src/java/lang/Long.vs" "/src/clojure/lang/Symbol.vs"
+              "/src/clojure/lang/Keyword.vs" "/src/java/lang/Object.vs" "/src/java/lang/Class.vs"
+              "/src/java/net/URISyntaxException.vs" "/src/java/nio/file/InvalidPathException.vs"
+              "/src/java/nio/file/Path.vs" "NS"]
+             (j/java-libs cctx deps)))))
+  (is (= ["/src/vs/cljs.vs" "/src/vs/cljs/string.vs" "/src/vs/cljs/seq.vs"]
+         (j/cljs-libs cctx [(str fixtures "/app/web.cljs")])))
+  (is (= [] (j/cljs-libs cctx [fx]))))
 
 (deftest dialects
   (is (= ["clj" "cljs" "clj"] (mapv (fn [f] (c/file-dialect cctx f)) (app "core.vs" "web.cljs" "jvm.cljc"))))

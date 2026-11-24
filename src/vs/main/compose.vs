@@ -15,7 +15,10 @@
 ;;   :table    the artifact's symbol table's bytes (art_table's file: the sealed sidecar `<artifact>.symtab`), or nil
 ;;   :carried  the namespaces the table carries (vs.main.read/symtab-namespaces), computed by `with-table`
 ;;   :roots    lib_roots, computed once by `with-roots` (lib_path reads it when it is there)
-;;   :memo     an atom of answers already read (ns_requires per file), as the bash's TMPDIR cache keeps them
+;;   :memo     an atom of answers already read — ns_requires and file_dialect per file, lib_path per namespace and
+;;             roots, the table's answer per namespace — as the bash's TMPDIR cache keeps ns_requires; every answer
+;;             it keeps is a function of the files and of the environment the context was made with (with-env starts
+;;             it afresh)
 ;; A user namespace (Clojure's model); paths and text are read by byte through the host methods.
 
 (ns vs.main.compose
@@ -45,6 +48,16 @@
       (assoc :env (if (nil? v) (dissoc (:env ctx) k) (assoc (:env ctx) k v)))
       (assoc :memo (atom {}))
       (dissoc :roots)))
+
+(defn memo
+  "The answer kept in the context's memo under `k`, computed by (f) the first time."
+  [ctx k f]
+  (if-let [m (:memo ctx)]
+    (let [hit (get @m k :vs.main.compose/none)]
+      (if (= hit :vs.main.compose/none)
+        (let [v (f)] (swap! m assoc k v) v)
+        hit))
+    (f)))
 
 (defn- path
   "The path `p` as the WASI arms read it: absolute against the context's working directory."
@@ -106,8 +119,9 @@
   "Does the artifact's table hold `prog--<ns with . as ->--`: the core's members of a Clojure library (clojure.set's
    vs.core/prog--clojure-set--union …), which link by name for a Clojure-dialect requirer (lib_chain's grep)."
   [ctx ns]
-  (let [t (:table ctx)]
-    (boolean (and t (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))))
+  (memo ctx [:core-serves ns]
+        (fn [] (let [t (:table ctx)]
+                 (boolean (and t (not (neg? (.indexOf t (str "prog--" (str/replace ns "." "-") "--"))))))))))
 
 (defn eve-stream-has-ns?
   "eve_stream_has_ns: is the compile in hand served by THE SERVED STREAM (VS_EVE_STREAM_USE names its directory) and
@@ -116,6 +130,31 @@
   (if-let [d (env ctx "VS_EVE_STREAM_USE")]
     (boolean (some (fn [l] (= l ns)) (rd/source-lines (or (read-source ctx (str d "/namespaces")) ""))))
     false))
+
+(defn eve-stream-has-file?
+  "eve_stream_has_file: is the compile in hand served by THE SERVED STREAM and was the stream compiled from the
+   absolute file `f` under the vs tree — its `files.sha256` holds the line of `f`'s path under the tree."
+  [ctx f]
+  (let [d (env ctx "VS_EVE_STREAM_USE") v (str (:vsroot ctx) "/")]
+    (boolean (and d (str/starts-with? f v)
+                  (str/includes? (or (read-source ctx (str d "/files.sha256")) "")
+                                 (str "  " (.slice f (.-length v) (.-length f))))))))
+
+(defn prelude-of
+  "prelude_of: the prelude file a composed compile argv names — the word after its last `test`, found in the first of
+   its preopened directories after the first (each `--dir <d>::/<guest>` read as <d>) that holds it; nil when none."
+  [ctx argv]
+  (let [[name dirs] (reduce (fn [[name dirs prev] a]
+                              [(if (= prev "test") a name)
+                               (if (= prev "--dir")
+                                 (conj dirs (let [i (loop [i (- (.-length a) 3)]
+                                                      (cond (neg? i) -1 (= "::/" (.slice a i (+ i 3))) i :else (recur (dec i))))]
+                                              (if (neg? i) a (.slice a 0 i))))
+                                 dirs)
+                               a])
+                            [nil [] nil] argv)]
+    (when (and name (not= name ""))
+      (some (fn [d] (let [p (str d "/" name)] (when (file? ctx p) p))) (rest dirs)))))
 
 ;; ── dialects ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -141,10 +180,11 @@
   (cond
     (str/ends-with? file ".cljs") "cljs"
     (str/ends-with? file ".cljc") "clj"
-    :else (let [f (program-source ctx (fs/abs-file (:pwd ctx) file))]
-            (cond (under-root? ctx f "VS_CLJ_ROOTS") "clj"
-                  (under-root? ctx f "VS_CLJS_ROOTS") "cljs"
-                  :else "clj"))))
+    :else (memo ctx [:file-dialect file]
+                (fn [] (let [f (program-source ctx (fs/abs-file (:pwd ctx) file))]
+                         (cond (under-root? ctx f "VS_CLJ_ROOTS") "clj"
+                               (under-root? ctx f "VS_CLJS_ROOTS") "cljs"
+                               :else "clj"))))))
 
 (defn read-dialect
   "read_dialect: THE READ's dialect — \"vs\" for a file under a VS_HOST_ROOTS directory (a portable source written for
@@ -158,16 +198,6 @@
     (file-dialect ctx file)))
 
 ;; ── requires ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-
-(defn- memo
-  "The answer kept in the context's memo under `k`, computed by (f) the first time."
-  [ctx k f]
-  (if-let [m (:memo ctx)]
-    (let [hit (get @m k :vs.main.compose/none)]
-      (if (= hit :vs.main.compose/none)
-        (let [v (f)] (swap! m assoc k v) v)
-        hit))
-    (f)))
 
 (defn ns-requires
   "ns_requires: the namespaces the file requires, each once, in order — its ns form's :require and :use specs (read in
@@ -286,11 +316,15 @@
   ([ctx ns] (lib-path ctx ns nil nil))
   ([ctx ns dialect requirer]
    (when (or (not (eve-ns? ns)) (eve-internal-requirer? ctx requirer))
-     (let [rel (ns-rel ns)
-           exts (if (= dialect "cljs") ["vs" "cljs" "clj" "cljc"] ["vs" "clj" "cljc" "cljs"])]
-       (some (fn [root]
-               (some (fn [ext] (let [p (str root "/" rel "." ext)] (when (file? ctx p) p))) exts))
-             (or (:roots ctx) (lib-roots ctx)))))))
+     (let [roots (or (:roots ctx) (lib-roots ctx))
+           cljs (= dialect "cljs")]
+       (memo ctx [:lib-path ns cljs roots]
+             (fn []
+               (let [rel (ns-rel ns)
+                     exts (if cljs ["vs" "cljs" "clj" "cljc"] ["vs" "clj" "cljc" "cljs"])]
+                 (some (fn [root]
+                         (some (fn [ext] (let [p (str root "/" rel "." ext)] (when (file? ctx p) p))) exts))
+                       roots))))))))
 
 ;; ── the chain ────────────────────────────────────────────────────────────────────────────────────────────────────────
 

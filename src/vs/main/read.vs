@@ -538,3 +538,94 @@
                         [] (rest (select (nth f 2) feature)))]
       (distinct-strings (keep spec-git-dep specs)))
     []))
+
+;; ── cljs-ns scan ─────────────────────────────────────────────────────────────────────────────────────────────────────
+;; Python's \w is read as [A-Za-z0-9_] here, and every byte of a non-ASCII character as a word byte.
+
+(defn- w-byte? [c] (or (alpha? c) (and (>= c 48) (<= c 57)) (= c 95) (>= c 128)))
+
+(defn- name-start? [c] (or (alpha? c) (= c 95) (= c 36)))
+
+(defn- name-end
+  "The end of [\\w$]* from `i`."
+  [s i n]
+  (loop [j i] (if (and (< j n) (let [c (.charCodeAt s j)] (or (w-byte? c) (= c 36)))) (recur (inc j)) j)))
+
+(defn- free-before?
+  "(?<![\\w.$/-]) at `i`: the byte before is none of a word byte, `.`, `$`, `/`, `-`."
+  [s i]
+  (or (zero? i) (let [c (.charCodeAt s (dec i))] (not (or (w-byte? c) (= c 46) (= c 36) (= c 47) (= c 45))))))
+
+(defn- prefixed-names
+  "finditer of (?<![\\w.$/-])<lit>([A-Za-z_$][\\w$]*) over `s`: each name."
+  [s lit]
+  (let [n (.-length s) k (.-length lit)]
+    (loop [i 0 out []]
+      (if (> (+ i k) n)
+        out
+        (if (and (starts-at? s i lit) (free-before? s i) (< (+ i k) n) (name-start? (.charCodeAt s (+ i k))))
+          (let [e (name-end s (+ i k 1) n)] (recur e (conj out (.slice s (+ i k) e))))
+          (recur (inc i) out))))))
+
+(def ^:private implicit-js
+  ["Math" "JSON" "Date" "Number" "Object" "String" "Array" "Promise" "Symbol" "Error" "RegExp" "Boolean" "console"])
+
+(defn- implicit-globals
+  "finditer of (?<![\\w.$/-])(Math|JSON|…|console)/[A-Za-z_$] over `s`: each global's name."
+  [s]
+  (let [n (.-length s)]
+    (loop [i 0 out []]
+      (if (>= i n)
+        out
+        (let [g (when (free-before? s i)
+                  (some (fn [g] (let [k (.-length g)]
+                                  (when (and (starts-at? s i (str g "/")) (< (+ i k 1) n) (name-start? (.charCodeAt s (+ i k 1))))
+                                    g)))
+                        implicit-js))]
+          (if g (recur (+ i (.-length g) 2) (conj out g)) (recur (inc i) out)))))))
+
+(defn- goog-names
+  "finditer of (?<![\\w.$/-])(goog(?:\\.[A-Za-z_$][\\w$]*)+) over `s`."
+  [s]
+  (let [n (.-length s)]
+    (loop [i 0 out []]
+      (if (> (+ i 4) n)
+        out
+        (if (and (starts-at? s i "goog") (free-before? s i))
+          (let [e (loop [e (+ i 4)]
+                    (if (and (< (inc e) n) (= 46 (.charCodeAt s e)) (name-start? (.charCodeAt s (inc e))))
+                      (recur (name-end s (+ e 2) n))
+                      e))]
+            (if (> e (+ i 4)) (recur e (conj out (.slice s i e))) (recur (inc i) out)))
+          (recur (inc i) out))))))
+
+(defn- member-names
+  "finditer of \\(\\.-?([A-Za-z_$][\\w$]*) over `s`."
+  [s]
+  (let [n (.-length s)]
+    (loop [i 0 out []]
+      (if (>= (inc i) n)
+        out
+        (if (and (= 40 (.charCodeAt s i)) (= 46 (.charCodeAt s (inc i))))
+          (let [j (if (and (< (+ i 2) n) (= 45 (.charCodeAt s (+ i 2)))) (+ i 3) (+ i 2))]
+            (if (and (< j n) (name-start? (.charCodeAt s j)))
+              (let [e (name-end s (inc j) n)] (recur e (conj out (.slice s j e))))
+              (recur (inc i) out)))
+          (recur (inc i) out))))))
+
+(defn scan
+  "What the CLJS spellings of the sources `srcs` need from the runtime, one finding each, each once, in order —
+   cljs-ns scan: per source, `G <Name>` for each global js/Name, then each goog/global.Name, then each implicit js/
+   namespace (Math/floor …: `G Math`); `N goog.a.B` for each goog name; `M <name>` for each (.name / (.-name; `#` when
+   it holds #js."
+  [srcs]
+  (distinct-strings
+   (mapcat (fn [src]
+             (let [t (strip-noise src)]
+               (concat (map (fn [x] (str "G " x)) (prefixed-names t "js/"))
+                       (map (fn [x] (str "G " x)) (prefixed-names t "goog/global."))
+                       (map (fn [x] (str "G " x)) (implicit-globals t))
+                       (map (fn [x] (str "N " x)) (goog-names t))
+                       (map (fn [x] (str "M " x)) (member-names t))
+                       (when (str/includes? t "#js") ["#"]))))
+           srcs)))
