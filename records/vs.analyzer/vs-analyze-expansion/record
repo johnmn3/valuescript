@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-expansion
 source src/vs/analyzer.vs
 span sha256:de7d992c524b19043737111a31ed8297f002528b7dca3a6a685debcb84c7ac2b 855
-module fn fn.wasm sha256:1dc3048d28300c38ae292ed5a6898f4199185daf7dac8ed92070e369a51ed189 2884 kind=1
+module fn fn.wasm sha256:8e71e97369b60f84f72eba9fd9a417e27957a8531a24f37d2f99d7138572e07e 2860 kind=1
 leaf fn 0 "declare"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer-scope/nsc-lang?"
@@ -26,12 +26,10 @@ leaf fn 19 "defmulti"
 leaf fn 20 "vs.analyzer/defmulti-meta-form"
 leaf fn 21 "defn-"
 leaf fn 22 "vs.analyzer/defn-meta-form"
-leaf fn 23 "--vs-private/"
-leaf fn 24 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 25 "vs.analyzer/apply-macro"
-leaf fn 26 "vs.analyzer/rt-loc-macro"
-leaf fn 27 "vs.analyzer/vs-analyze"
-inline vs.analyzer-scope/nsc-mark-private!
+leaf fn 23 "vs.analyzer-scope/nsc-mark-private!"
+leaf fn 24 "vs.analyzer/apply-macro"
+leaf fn 25 "vs.analyzer/rt-loc-macro"
+leaf fn 26 "vs.analyzer/vs-analyze"
 inline vs.analyzer/user-def-meta?
 inline vs.analyzer/vs-declare-lang
 layout value

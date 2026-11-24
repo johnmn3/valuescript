@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/java-invoke-node
 source src/vs/analyzer.vs
 span sha256:b8ab8ba156f92b51c21c4f3d891f7d82463047ae7801f3b167544c83597c69ad 508
-module fn fn.wasm sha256:2fbaeb43e090ac1a3f4845777fbb7d76a63389b58cfd7ab21a665d80bb6a1b14 1793 kind=1
+module fn fn.wasm sha256:bd4f349015a177a8b93abc404a18f9e095da339f3062c829544256d380168f3b 1182 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
@@ -11,8 +11,7 @@ leaf fn 4 "vs.analyzer/vs-analyze"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.interop/invoke"
 leaf fn 7 "vs.analyzer/__vs-internId"
-leaf fn 8 "scope-form-count"
-leaf fn 9 "vs.analyzer-scope/frame-create-form"
+leaf fn 8 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
 inline vs.analyzer/vs-analyze-child
 layout value

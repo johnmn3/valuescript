@@ -2,31 +2,26 @@ vs-record 1
 name vs.analyzer/java-io-call?
 source src/vs/analyzer.vs
 span sha256:5a5402356418d1088b24ae68dccb53512ddf90966dedbe6f5020a1e0bb64b8a0 983
-module fn fn.wasm sha256:22fccf64d114f01c4adba8dd16e937190006bb8f2c6e2a61f7c21225babc63f8 4228 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs."
-leaf fn 5 "vs.analyzer/cljs-lowering?"
-leaf fn 6 "form-count"
-leaf fn 7 "slurp"
-leaf fn 8 "values-equal"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "spit"
-leaf fn 11 "vs.analyzer-scope/sc-lookup"
-leaf fn 12 "local"
-leaf fn 13 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 14 "/"
-leaf fn 15 "str"
-leaf fn 16 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 17 "js-nth"
-leaf fn 18 "java-io-f__"
-leaf fn 19 "vs.analyzer/rd-slurp-arm"
-leaf fn 20 "lookup-value"
-leaf fn 21 "deref"
-leaf fn 22 "vs.analyzer/string-form?"
-inline vs.analyzer-scope/nsc-resolve
+module fn fn.wasm sha256:f57749c3ff33c35d57d84f1a5a14a4726c362956657299e5d21f53e3efe33606 3742 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs."
+leaf fn 2 "vs.analyzer/cljs-lowering?"
+leaf fn 3 "form-count"
+leaf fn 4 "slurp"
+leaf fn 5 "values-equal"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "spit"
+leaf fn 8 "vs.analyzer-scope/sc-lookup"
+leaf fn 9 "vs.analyzer-scope/bind-scope"
+leaf fn 10 "local"
+leaf fn 11 "vs.analyzer-scope/nsc-resolve"
+leaf fn 12 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 13 "js-nth"
+leaf fn 14 "java-io-f__"
+leaf fn 15 "vs.analyzer/rd-slurp-arm"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "vs.analyzer/string-form?"
 inline vs.analyzer/java-lowering?
 inline vs.analyzer/scope-local
 layout value

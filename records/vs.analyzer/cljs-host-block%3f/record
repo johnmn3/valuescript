@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/cljs-host-block?
 source src/vs/analyzer.vs
 span sha256:5de785765c3ce1f8bb73785ddb2420a71eb1c36e77aed812b4610b90ffbbea9a 468
-module fn fn.wasm sha256:495843da8832099936f8b83379018babf08b2a2787a6eb98bc1ff02a888a8eb4 2149 kind=1
+module fn fn.wasm sha256:055d24e85f187f1613f59ed06d91ae7b28a0b1fb89bd58635428bbb19cd6bcaf 1789 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"
 leaf fn 2 "values-equal"
@@ -10,15 +10,8 @@ leaf fn 3 "clojure.core"
 leaf fn 4 "Object"
 leaf fn 5 "cljs.core."
 leaf fn 6 "vs.analyzer/cljs-core-protocol?"
-leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 8 "vs.analyzer-scope/ns-context-abs"
-leaf fn 9 "nsc: not an NsContext (no NSCTX)"
-leaf fn 10 "ex-info"
-leaf fn 11 "throw-error"
-leaf fn 12 "/"
-leaf fn 13 "str"
-leaf fn 14 "vs.analyzer-scope/nsc-resolve-refer"
-inline vs.analyzer-scope/nsc-resolve
+leaf fn 7 "vs.analyzer-scope/nsc-resolve"
+leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/cljs-core-alias?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

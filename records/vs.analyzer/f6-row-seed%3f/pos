@@ -7,16 +7,10 @@ b0+209 2 2 26 2 46
 b0+219 2 2 7 2 53
 b0+305 2 2 3 19 11
 b0+307 2 3 9 3 37 vs.analyzer/f6-row-call?
-b0+637 2 -90 38 -90 56
-b0+641 2 3 9 3 37 vs.analyzer/f6-row-call?
-b0+749 2 -89 102 -89 109
-b0+761 2 3 9 3 37 vs.analyzer/f6-row-call?
 b0+791 2 3 5 18 13
 b0+793 2 4 30 4 44
 b0+825 2 -14 17 -14 36 vs.analyzer/f6-direct-is-sym?
-b0+827 2 -89 68 -89 134 vs.analyzer/f6-direct-is-sym?
-b0+829 2 -89 36 -89 141
-b0+831 2 -89 68 -89 134 vs.analyzer/f6-direct-is-sym?
+b0+827 2 4 45 4 69
 b0+850 2 -14 17 -14 36 vs.analyzer/f6-direct-is-sym?
 b0+1266 2 -19 29 -19 43
 b0+1268 2 5 32 5 46
@@ -39,18 +33,11 @@ b0+3654 2 9 62 9 84
 b0+3677 2 -18 5 -3 13 vs.analyzer/f6-direct-is-sym?
 b0+4093 2 9 17 13 25
 b0+4095 2 10 42 10 63 vs.analyzer/rd-row-slot
+b0+4201 2 -95 42 -95 57
+b0+4213 2 10 42 10 63 vs.analyzer/rd-row-slot
 b0+4419 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?
 b0+4421 2 10 64 10 86
 b0+4444 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?
-b0+4464 2 -195 69 -195 83
-b0+4494 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?
-b0+4523 2 -90 38 -90 56
-b0+4528 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?
-b0+4628 2 -89 46 -89 66
-b0+4640 2 -89 40 -89 67
-b0+4652 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?
-b0+4831 2 -89 87 -89 110
-b0+4843 2 10 23 10 87 vs.analyzer/f6-direct-is-sym?
 b0+4860 2 10 19 12 27
 b0+4862 2 11 34 11 55 vs.analyzer/rd-row-slot
 b0+5186 2 11 21 11 58 vs.analyzer/f6-row-num?

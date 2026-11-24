@@ -2,18 +2,11 @@ vs-record 1
 name vs.analyzer/java-class-symbol
 source src/vs/analyzer.vs
 span sha256:3a00a28ff3286faf4a9a4cdd756c2accd9523316f79e24815afcbd61d60410a2 104
-module fn fn.wasm sha256:b86afa4008da72b14c8674e87c9f9288fc2d6281ddede8de798e65a66cc00abc 1471 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs."
-leaf fn 5 "vs.analyzer/cljs-lowering?"
-leaf fn 6 "vs.analyzer-scope/nsc-import-get"
-leaf fn 7 "vs.analyzer-scope/dotted-class-name?"
-leaf fn 8 "vs.analyzer-scope/java-implicit-import"
-leaf fn 9 "vs.analyzer-scope/bare-class-name"
-inline vs.analyzer-scope/class-name-for
+module fn fn.wasm sha256:7b96a8e4984e439ebdded3f5ca55facafbbb29bd825afcbef57f71a55856ca9d 862 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs."
+leaf fn 2 "vs.analyzer/cljs-lowering?"
+leaf fn 3 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-lowering?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

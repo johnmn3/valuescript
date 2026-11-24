@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-row-type
 source src/vs/analyzer.vs
 span sha256:0e48ff81d1b9c4f8a53590eee0c63f7960f8a9b367fd97688e84d5af10567f74 1501
-module fn fn.wasm sha256:196cd1326b4ebcae69cf901d8645c22073ca39f77c2324c153200bfe5daa66c6 4075 kind=1
+module fn fn.wasm sha256:d55360af0f337d7023c9b6bcc3049e8454d138f14ba903db5e2db16696e3a656 3875 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/f6-row-hn"
@@ -16,14 +16,10 @@ leaf fn 9 "vs.analyzer/f6-row-defn-parts"
 leaf fn 10 "--vs-new"
 leaf fn 11 "vs.analyzer/reader-accum-new"
 leaf fn 12 "vs.analyzer/reader-accum-push"
-leaf fn 13 "vs.analyzer-scope/ns-context-abs"
-leaf fn 14 "nsc: not an NsContext (no NSCTX)"
-leaf fn 15 "ex-info"
-leaf fn 16 "throw-error"
-leaf fn 17 "/"
-leaf fn 18 "vs.analyzer/make-vector"
-leaf fn 19 "vs.analyzer/accumulator-3"
-inline vs.analyzer-scope/nsc-name
+leaf fn 13 "vs.analyzer-scope/nsc-name"
+leaf fn 14 "/"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "vs.analyzer/accumulator-3"
 inline vs.analyzer/f6-direct-is-sym?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

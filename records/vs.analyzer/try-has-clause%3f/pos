@@ -1,18 +1,22 @@
 == fn
 vs-pos 1 relative
-b0+13 2 -4 26 -4 36
+b0+13 2 -22 18 -22 28 vs.analyzer/try-op
 b0+24 2 3 9 3 32
 b0+26 2 3 14 3 31
 b0+109 2 3 9 3 32
 b0+111 2 3 5 5 13
 b0+113 2 4 25 4 42
-b0+191 2 -23 17 -23 34 vs.analyzer/try-op
-b0+1039 2 4 11 4 44
+b0+191 2 -5 19 -5 134 vs.analyzer/try-op
+b0+256 2 -83 28 -83 89 and
+b0+281 2 -5 19 -5 134 vs.analyzer/try-op
+b0+362 2 -178 74 -178 93 vs.analyzer/form-slice
+b0+367 2 -5 19 -5 134 vs.analyzer/try-op
+b0+875 2 -179 59 -178 94 vs.analyzer/__vs-jsConcat
+b0+880 2 -5 19 -5 134 vs.analyzer/try-op
+b0+1039 2 -27 3 -4 74
 b0+1174 2 4 7 4 66
-b0+1176 2 4 52 4 59
+b0+1176 2 -23 9 -11 82
 b0+1182 2 4 7 4 66
 b0+1203 2 3 5 5 13
-b0+1204 2 -25 21 -25 54 vs.analyzer/accumulator-1
-b0+1212 2 3 5 5 13
-b0+1213 2 -4 26 -4 36
+b0+1213 2 -22 18 -22 28 vs.analyzer/try-op
 b0+1214 0 0 0 0 0

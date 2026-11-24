@@ -2,15 +2,11 @@ vs-record 1
 name vs.analyzer/cljs-lowering?
 source src/vs/analyzer.vs
 span sha256:7bd39d133f38e263ce0f12a2f168af180b8a1652d77c47ef496d89af64802171 121
-module fn fn.wasm sha256:2f400755de0635b7528b7cc8c9bb774dd4cebeab59790a92e83ad0dc490d4b8d 878 kind=1
+module fn fn.wasm sha256:cd8db451972ca8021e39ebb7d42aa8d0ea6441cce261624705f8b0e1a228c9dd 678 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "vs."
-inline vs.analyzer-scope/nsc-name
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs."
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

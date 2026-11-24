@@ -2,5 +2,4 @@
 str
 vs.analyzer-scope/nsc-add-def!
 vs.analyzer-scope/nsc-defs-has?
-vs.core/rt-drop-own
 vs.macros/defn-core

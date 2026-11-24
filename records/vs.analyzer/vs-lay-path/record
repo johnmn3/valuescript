@@ -2,12 +2,12 @@ vs-record 1
 name vs.analyzer/vs-lay-path
 source src/vs/analyzer.vs
 span sha256:92a1cf88865425fa65701de1610be49fb4b5bb1242217d4be62c207839d00ffd 531
-module fn fn.wasm sha256:d5f506027896721556329d05a1919cff85ebab3c15305cabbfb353b99292e39f 2105 kind=1
+module fn fn.wasm sha256:45aed990d2d8163a66bc1058563d67a3eb7c57e52a076b80cb569dc9eed228da 1850 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.analyzer/vs-kw-text"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 3 "vs.analyzer/vs-foreign-mod"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.analyzer-scope/nsmod-bound"
 leaf fn 5 "|"
 leaf fn 6 "@mem"
 leaf fn 7 "str"
@@ -16,8 +16,7 @@ leaf fn 9 " \xe2\x80\x94 :memory "
 leaf fn 10 " names no :require-wasm / :require-wit module"
 leaf fn 11 " of this namespace that exports its memory"
 leaf fn 12 "vs.reader/reader-error!"
-inline vs.analyzer-scope/nsmod-bound
-inline vs.analyzer-scope/nsmod-from
+leaf fn 13 "vs.analyzer-scope/nsmod-from"
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-compile-error!
 layout value
