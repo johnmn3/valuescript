@@ -149,6 +149,12 @@ and two bundles. CP13's 189: the main file, both giants (`pl:init`, `invoke/d1`:
 bundles — 88 in vs.core (of its 128 buckets), 34 in no namespace, 26 in vs.analyzer, 16 in vs.wasm.backend, 22 elsewhere.
 The scratch measurement on the wasm alone had predicted 784 unchanged files; the build reused 785.
 
+**Four landings at once** (2026-11-23, 9:06–9:09 PM ET, load 3.3 with two agents compiling): CP18 (`a1e26109`, the
+builder the collation of stream 5's branch brought, `3ad13fb268`) built named into the default cache seeded with
+CP12–CP14's objects: 979 files, 273 from the object cache, 706 compiled; emit 7.0 s, compile 174.9 s, link 0.53 s,
+**182.5 s** wall (against 253.6 s cold). `count p.vs` on it: `5`, identical to wasmtime 45.0.1's. Reuse falls with
+the distance between builders: 785 of 974 after one records-only landing, 273 of 979 across four.
+
 **The named builder runs as the indexed one does.** CP14 named, CP14 indexed (vs-aot's existing object for the same
 module) and wasmtime 45.0.1, `count p.vs`: output identical (md5 `1dcca233…`), exit 0; `compile pair w0:1000000 p.vs`:
 the same 12 files, every sha256 identical, stdout identical. Seven alternating rounds (load 2.5):
