@@ -323,3 +323,44 @@ kernel leg `cc4bbbed` / `cba89232`, restored after; ARM-CHECK CLEAN, `quot/2` un
 169/169; `b1_text_u0001` 8/31 — the symbol class, above, not built. `records.py stamps` added the one stamp B1's
 order-line restore had dropped (`prog--slurp-bytes--1` → `prog-h-throwable@4de0e1a22b52`, the restored record's
 digest): genuine, committed.
+
+**Round 3: the symbol class — the design and the frozen change list** (the coordinator, 2026-11-24 ~1:15 AM ET: build
+it as procedure.md §1's two-generation landing). Read at `7755c7e66b`.
+
+_Why the class marks TEXT, not symbols._ Symbols reach a builder through paths no runtime row sees: the bake's leaf
+images and THE LINK's `leg!sintern` (which "never reads the mark") materialize the compiler's own symbol literals, and the
+kernel's `string_intern` / `string_create` build every interned one. A symbol mark would leave those unmarked, and the
+new inlined `reader-symbol?` would then refuse the compiler's own symbols — a broken generation 2. The rare value is
+the other one: text whose first byte is 0x01. So a symbol stays exactly today's leaf (`\x01[ns\0]name`, STRING_LEAF CID,
+index word 0), and TEXT that begins with 0x01 carries the mark `TXT1` in its index word @+20 (`0x54585405`: ≡ 1 mod 4
+and > 1, a value none of THE INDEX WORD's states takes; outside every seal and CID, so content images are unchanged).
+Generation 1 stays compatible by construction: its inlined test (typekey + byte0) still answers true for every symbol.
+
+_The change list_ (rule 22; frozen before generation 1):
+
+1. program_runtime.vs (appended defns after `dfs_va` and the arity agent's; in-place edits where named):
+   1. `txt1_mark` / `txt1p`: set / read the mark; `$is_sym_marker` adds `(not (txt1p x))` — its 38 callers (`=`'s
+      class, `compare`'s class 4, `hash`'s `wide_sym`, `str` / the printers' `$sym_named`, `$textp`, `rt-sym?`) follow.
+   2. Text builders mark a 0x01-led result: `$leaf_of_buf`, `$leaf_seal` (every builder that ends in it: `$scat`,
+      `$scatn`, `$pconcat_tab`, `$pconcat_txt`, `$bcat`, `$slurp0_in`, `rt-strleaf-done`), and the bare `string_create`
+      sites in `$str_csub` / `$u16_slice`, `$ssub` (`rt-ssub`, `rt-ssub-r`), `$slc` (`.substring`), `rt-bin-str`.
+   3. Symbol builders that go through those builders clear it: `$sym2` (`sym1`, `reader-symbol`, `vs.reader-host/sym`),
+      `$mksym2` (`symbol`, `gensym`, the eve codec's symbols), `rt-sym-copy`.
+   4. `leg!intern`: a 0x03-escaped string literal whose text begins with 0x01 is a fresh marked leaf, never interned
+      (the intern table holds that text's symbol); `lit_mark` escapes a string literal led by 0x01 (as 0x02-0x04 are).
+   5. `$eq_raw`'s string arm: a symbol and a text of the same bytes are unequal (`txt1p` differs).
+   6. Map keys: `$k7tokey` escapes a marked text with 0x03 (`[1][0x03][text]`, `$str_key`'s own escape); `$k7_fromkey`
+      reads it back as marked text and an unescaped 0x01 key as a symbol.
+2. jit_wasm.vs: the inlined `reader-symbol?` arm (`w5-emit-call-pred`, :8521) adds `i32.load offset=20 != TXT1`;
+   `-w1-lit-mark` escapes a kind-4 literal led by 0x01. (`runtime.vs`'s `runtime_sym_name` / `_ns` read a symbol's
+   bytes only; unchanged.)
+3. merkle.vs: a marked text images as `[1][0x03 text]`, never as the symbol's `[1][0x01 text]`.
+4. analyzer.vs: `f6-apar-merge-once`'s `(quot j 2)` → `prog--quot--2`.
+5. Unchanged, by the census: reader.vs (its symbols are `reader-symbol`, row `sym2`), core.vs (`rt-sym?` callers),
+   macros.vs (`vs.reader-host/sym`), intern.vs (comments), boot.vs (its 0x01 stores are wasm bytecode, not leaves),
+   backend.vs, toolchain/records.vs and vs-build.vs (their `"\u0001…"` are text, now read as text).
+
+_The chain:_ program_runtime K1 re-encode · the generation-1 mint of jit_wasm.vs, merkle.vs, analyzer.vs (and the
+records they invalidate) by the shipped pair · probe link 1 (kernel leg `cc4bbbed`) · the universe and the eve
+closure minted by generation 1 into a scratch copy (eve-mint under `library`) · link 2 · the named tests on generation
+2 · one core.vs file mint by generation 2 against generation 1's (the fixed-point line).
