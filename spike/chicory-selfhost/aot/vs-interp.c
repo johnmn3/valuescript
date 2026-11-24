@@ -286,15 +286,26 @@ static const vsmod_desc *so_open(imod *M, const char *path) {
 }
 
 /* the background build: vs-aot --build <module.wasm> (Endive + the C emitter + cc, cached by content; it prints the
- * native object's path), then dlopen, then every function waiting for it is swapped in */
+ * native object's path), then dlopen, then every function waiting for it is swapped in. Its stderr (vs-aot's progress
+ * lines) goes to a log of its own, $TMPDIR/vs-interp-build.<module's file name>.log — one per module name, overwritten by
+ * the next build of it (a build outlives a short program, so its log cannot always be removed) and named by a failed
+ * one: the program's own stderr carries only the program (2026-11-24: the build's lines on it broke `vs run`'s stderr
+ * parity with the bash, so the front kept `vs run` on the native engine). */
 static void *builder(void *arg) {
   imod *M = arg;
   int pfd[2];
+  char blog[4200];
+  const char *td = getenv("TMPDIR");
+  {
+    const char *b = strrchr(M->wasm, '/');
+    snprintf(blog, sizeof blog, "%s/vs-interp-build.%s.log", td && *td ? td : "/tmp", b ? b + 1 : M->wasm);
+  }
   if (pipe(pfd) != 0) { M->build_failed = 1; return 0; }
   posix_spawn_file_actions_t fa;
   posix_spawn_file_actions_init(&fa);
   posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
   posix_spawn_file_actions_addclose(&fa, pfd[0]);
+  posix_spawn_file_actions_addopen(&fa, 2, blog, O_WRONLY | O_CREAT | O_TRUNC, 0644);
   char *argv[] = { (char *) M->engine, "--build", (char *) M->wasm, 0 };
   pid_t pid;
   double t0 = now_ms();
@@ -315,10 +326,12 @@ static void *builder(void *arg) {
   waitpid(pid, &st, 0);
   M->t_build = now_ms() - t0;
   if (!WIFEXITED(st) || WEXITSTATUS(st) != 0 || !n) {
-    fprintf(stderr, "vs-interp: background build of %s failed (status %d); the module stays interpreted\n", M->wasm, st);
+    fprintf(stderr, "vs-interp: background build of %s failed (status %d; log %s); the module stays interpreted\n",
+            M->wasm, st, blog);
     M->build_failed = 1;
     return 0;
   }
+  remove(blog);
   const vsmod_desc *d = so_open(M, so);
   if (!d) { M->build_failed = 1; return 0; }
   pthread_mutex_lock(&M->mu);

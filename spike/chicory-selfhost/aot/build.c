@@ -6,10 +6,14 @@
  *
  * The executable finds the sources as its own directory's parent (<aot>/out/build → <aot>), and writes beside itself:
  *   vs-load          the native loader (vs-load.c, -rdynamic: modules link against its vs_* at dlopen)
+ *   vs               the `vs` command (vs.c): execs vs-aot on the front (src/vs/main/front.wasm) with the bridge on
  *   vs-aot           the universal launcher and the native build (vs-aot.c; the sources' path compiled in)
+ *   vs-term          the terminal host's command line (vs-term.c): vs-aot --term / --host with the Python host's
+ *                    options and defaults (the host itself is vs-load's: vs-term.h, vs-bridge.h, vs-bridge-net.h)
  *   vs-interp        the interpreter tier (vs-interp.c + one adapter pair per signature of vs-interp.sigs, generated
  *                    by the module compiler: java spike.modc.Adapters emit)
  *   vs-embed-native  the dynamic-link ABI's dev protocol over native modules (vs-embed-native.c; JNI: a JDK's headers)
+ *   vs-boot          C2: a native session from a manifest of record modules (vs-boot.c, over vs-embed-native.c)
  *   test-run         the native tiers' conformance cases (test/run.c), against wasmtime
  *   embed-ab         the dev protocol's A/B, vs-embed-native against vs-embed (test/embed/ab.c)
  *   builder-ab       the builder's own session, both embedders, rows compared; --measure (test/embed/builder-ab.c)
@@ -136,6 +140,16 @@ int main(int argc, char **argv) {
   { char *x[] = {"-rdynamic"}; cc("vs-load", x, 1); }
   snprintf(aotdef, sizeof aotdef, "-DVS_AOT_DIR=\"%s\"", AOT);
   { char *x[] = {aotdef, "-Wno-format-truncation"}; cc("vs-aot", x, 2); }
+  { char *x[] = {"-Wno-format-truncation"}; cc("vs-term", x, 1); }   /* the terminal host's command line (vs-term.h) */
+  /* the `vs` command (vs.c): the tree it was built from compiled in — <tree>/spike/chicory-selfhost/aot */
+  {
+    char up[PATH_MAX + 16], root[PATH_MAX], rootdef[PATH_MAX + 32];
+    snprintf(up, sizeof up, "%s/../../..", AOT);
+    if (!realpath(up, root)) { perror("build: the tree"); return 1; }
+    snprintf(rootdef, sizeof rootdef, "-DVS_ROOT=\"%s\"", root);
+    char *x[] = {aotdef, rootdef};
+    cc("vs", x, 2);
+  }
 
   /* the pinned Endive jar, through the launcher (one fetch and pin check for every tool) */
   {
@@ -179,6 +193,13 @@ int main(int argc, char **argv) {
       }
     }
     closedir(d);
+    /* the module compiler's Endive patch: its name decoding (strict UTF-8, the spec's rule), shadowing the jar's
+     * class because modc/ precedes the jar on every classpath */
+    {
+      char *ep = malloc(PATH_MAX);
+      snprintf(ep, PATH_MAX, "%s/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java", AOT);
+      x[a++] = ep;
+    }
     x[a] = 0;
     snprintf(log, sizeof log, "%s/javac.log", OUT);
     if (!run(x, log, 0, 1)) fail("javac of the module compiler", log);
@@ -218,6 +239,7 @@ int main(int argc, char **argv) {
     snprintf(vsendef, sizeof vsendef, "-DVSEN_AOT_DIR=\"%s\"", AOT);
     char *x[] = {"-rdynamic", "-Wno-unused-function", "-Wno-unused-variable", "-Wno-format-truncation", jinc, jinco, vsendef};
     cc("vs-embed-native", x, 7);
+    cc("vs-boot", x, 7);   /* C2: a native session from a manifest of record modules (it includes vs-embed-native.c) */
   }
 
   /* the tests' drivers: the tiers' conformance cases and the dev protocol's A/B against vs-embed (wasmtime) */

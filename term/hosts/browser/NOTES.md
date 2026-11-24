@@ -8,6 +8,13 @@ exception to rule 16 ([`../../SCOPE-DECISIONS.md`](../../SCOPE-DECISIONS.md), de
 python3 vs/term/hosts/browser/serve.py repl.wasm 8765      # then open http://127.0.0.1:8765/
 ```
 
+**The server `vs edit --browser` / `--dom` run is `serve.vs`** (2026-11-23, BUILD-CUTOVER §5a group 6): serve.py's
+routes, checks and file edges written in VS over `vs.http.net` (an HTTP/1.x server over the bridge's `net` family),
+run on the native host — `vs-aot --host --inherit-env --dir /::/ serve.wasm <this directory> <program.wasm> [port]
+[--file PATH | --project FILE [--css CSS] | --page FILE] [--open]`; the sockets are the host's
+(`spike/chicory-selfhost/aot/vs-bridge-net.h`). Its differences from serve.py are named in its header. serve.py stays
+for the drivers that start it by name.
+
 ## Design (wasi-sh's Session / ring / worker pattern)
 
 - **The terminal is xterm.js 5.5.0** (`index.html`, from jsdelivr, SRI-pinned) — raw is its natural state: `onData`

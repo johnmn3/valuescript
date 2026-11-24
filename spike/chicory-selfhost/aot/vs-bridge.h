@@ -1,0 +1,539 @@
+/*
+ * vs-bridge.h — the native host's side of the vs.host bridge (src/vs/host.vs, vs/docs/architecture.md §Host
+ * capabilities), included by vs-load.c. Off unless the loader is started with --host.
+ *
+ * THE WIRE, as every host serves it: a program's op leaves on fd 1 as one frame `ESC _ vshost SP <json> ESC \`, the
+ * json [rid-or-null, family, verb, arg …]; the host cuts frames out of fd 1 and passes every other byte through; an
+ * answer returns on fd 0 as one JSON line {"t":"ans","r":<rid>,"v":<value>} (or "error":"<why>"). Here the guest's
+ * fd_write to fd 1 is the host's own code, so a frame is served inside that call and its answer queued; the guest's
+ * next fd_read of fd 0 takes queued answers before any byte of the real stdin.
+ *
+ * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer (vs.host's `served`; with --term on a terminal,
+ * tty too: vs-term.h). net, fetch and timer are vs-bridge-net.h's: their answers come later, from the loop the guest's
+ * next wait on fd 0 runs.
+ *
+ * THE proc FAMILY — a genuine host capability (running another program), so an op of the bridge, never computation:
+ *   [rid "proc" "run"   argv opts]  runs argv (a vector of strings; argv[0] searched on PATH), waits for it:
+ *                                   {"exit" n, "out" s|null, "err" s|null[, "signal" n]}
+ *   [rid "proc" "spawn" argv opts]  starts it: {"id" n} — with "in"/"out"/"err" handles for the streams opts pipes
+ *   [rid "proc" "wait"  id|null]    waits for that child (null: any spawned child): {"id" n, "exit" …, "out" …, "err" …}
+ *   [rid "proc" "kill"  id sig]     sends the signal (a number; null: SIGKILL) to that child: true
+ *   opts (an object, every key optional): "cwd" a directory; "env" an object of overrides over this process's
+ *   environment (a null value unsets); "in" "inherit" (default) | "null" | "text" with "in-text" the bytes | "pipe";
+ *   "out" / "err" "inherit" (default) | "capture" | "null" | "file" with "out-file" / "err-file" a path (truncated) |
+ *   "pipe". A pipe (spawn only) is the stream as a handle of the net family's table: the child's stdin written with
+ *   [net write h …], its stdout or stderr read with [net read h …] as it comes, each closed with [net close h].
+ *   An exit by signal reads 128 + the signal, as a shell reports it.
+ * A wrapper decides nothing: the op is one platform call, its answer the call's result.
+ */
+#include <spawn.h>
+#include <sys/wait.h>
+
+extern char **environ;
+
+/* ---- the environment the guest sees (environ_get): --env K=V, --inherit-env, and the bridge's announcement ---- */
+static char **GENV;
+static int GENVC, GENVCAP;
+static void genv_set(const char *kv) {
+  const char *eq = strchr(kv, '=');
+  size_t kl = eq ? (size_t) (eq - kv) : strlen(kv);
+  for (int i = 0; i < GENVC; i++)
+    if (!strncmp(GENV[i], kv, kl) && GENV[i][kl] == '=') { GENV[i] = (char *) kv; return; }
+  if (GENVC == GENVCAP) {
+    GENVCAP = GENVCAP ? 2 * GENVCAP : 32;
+    GENV = realloc(GENV, (size_t) GENVCAP * sizeof *GENV);
+    if (!GENV) { fprintf(stderr, "vs-load: out of memory\n"); exit(70); }
+  }
+  GENV[GENVC++] = (char *) kv;
+}
+
+/* ---- a growable byte buffer ---- */
+typedef struct { char *p; size_t n, cap; } sbuf;
+static void sb_put(sbuf *b, const void *s, size_t n) {
+  if (b->n + n + 1 > b->cap) {
+    size_t c = b->cap ? b->cap : 256;
+    while (c < b->n + n + 1) c *= 2;
+    b->p = realloc(b->p, c);
+    if (!b->p) { fprintf(stderr, "vs-load: out of memory\n"); exit(70); }
+    b->cap = c;
+  }
+  memcpy(b->p + b->n, s, n);
+  b->n += n;
+  b->p[b->n] = 0;
+}
+static void sb_s(sbuf *b, const char *s) { sb_put(b, s, strlen(s)); }
+static void sb_c(sbuf *b, char c) { sb_put(b, &c, 1); }
+static void sb_num(sbuf *b, long long v) { char t[32]; snprintf(t, sizeof t, "%lld", v); sb_s(b, t); }
+/* a JSON string: the bytes as they are, with ", \ and the control bytes escaped (the bytes are UTF-8 or the guest's
+ * own; nothing is re-encoded) */
+static void sb_jstr(sbuf *b, const char *s, size_t n) {
+  sb_c(b, '"');
+  for (size_t i = 0; i < n; i++) {
+    unsigned char c = (unsigned char) s[i];
+    if (c == '"' || c == '\\') { sb_c(b, '\\'); sb_c(b, (char) c); }
+    else if (c == '\n') sb_s(b, "\\n");
+    else if (c == '\r') sb_s(b, "\\r");
+    else if (c == '\t') sb_s(b, "\\t");
+    else if (c < 0x20) { char t[8]; snprintf(t, sizeof t, "\\u%04x", c); sb_s(b, t); }
+    else sb_c(b, (char) c);
+  }
+  sb_c(b, '"');
+}
+
+/* ---- a JSON value, as much of JSON as a frame carries ---- */
+enum { J_NULL, J_BOOL, J_NUM, J_STR, J_ARR, J_OBJ };
+typedef struct jv { int t; double num; char *s; size_t len; struct jv *a; char **k; size_t n; } jv;
+static void jskip(const char **p, const char *e) { while (*p < e && (**p == ' ' || **p == '\t' || **p == '\n' || **p == '\r')) (*p)++; }
+static void utf8_put(sbuf *b, unsigned cp) {
+  if (cp < 0x80) sb_c(b, (char) cp);
+  else if (cp < 0x800) { sb_c(b, (char) (0xc0 | (cp >> 6))); sb_c(b, (char) (0x80 | (cp & 0x3f))); }
+  else if (cp < 0x10000) { sb_c(b, (char) (0xe0 | (cp >> 12))); sb_c(b, (char) (0x80 | ((cp >> 6) & 0x3f))); sb_c(b, (char) (0x80 | (cp & 0x3f))); }
+  else { sb_c(b, (char) (0xf0 | (cp >> 18))); sb_c(b, (char) (0x80 | ((cp >> 12) & 0x3f))); sb_c(b, (char) (0x80 | ((cp >> 6) & 0x3f))); sb_c(b, (char) (0x80 | (cp & 0x3f))); }
+}
+static int hex4(const char *p, const char *e, unsigned *out) {
+  if (e - p < 4) return 0;
+  unsigned v = 0;
+  for (int i = 0; i < 4; i++) {
+    char c = p[i];
+    v = (v << 4) | (unsigned) (c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : 99);
+    if (v & ~0xffffu) return 0;
+  }
+  *out = v;
+  return 1;
+}
+static int jstr(const char **p, const char *e, char **out, size_t *len) {
+  sbuf b = {0};
+  (*p)++;
+  while (*p < e && **p != '"') {
+    char c = *(*p)++;
+    if (c != '\\') { sb_c(&b, c); continue; }
+    if (*p >= e) { free(b.p); return 0; }
+    c = *(*p)++;
+    switch (c) {
+      case '"': case '\\': case '/': sb_c(&b, c); break;
+      case 'b': sb_c(&b, '\b'); break;
+      case 'f': sb_c(&b, '\f'); break;
+      case 'n': sb_c(&b, '\n'); break;
+      case 'r': sb_c(&b, '\r'); break;
+      case 't': sb_c(&b, '\t'); break;
+      case 'u': {
+        unsigned cp, lo;
+        if (!hex4(*p, e, &cp)) { free(b.p); return 0; }
+        *p += 4;
+        if (cp >= 0xd800 && cp < 0xdc00 && e - *p >= 6 && (*p)[0] == '\\' && (*p)[1] == 'u' && hex4(*p + 2, e, &lo)
+            && lo >= 0xdc00 && lo < 0xe000) {
+          cp = 0x10000 + ((cp - 0xd800) << 10) + (lo - 0xdc00);
+          *p += 6;
+        }
+        utf8_put(&b, cp);
+        break;
+      }
+      default: free(b.p); return 0;
+    }
+  }
+  if (*p >= e) { free(b.p); return 0; }
+  (*p)++;
+  if (!b.p) sb_put(&b, "", 0);
+  *out = b.p;
+  *len = b.n;
+  return 1;
+}
+static int jparse(const char **p, const char *e, jv *v) {
+  memset(v, 0, sizeof *v);
+  jskip(p, e);
+  if (*p >= e) return 0;
+  char c = **p;
+  if (c == '"') { v->t = J_STR; return jstr(p, e, &v->s, &v->len); }
+  if (c == '[' || c == '{') {
+    int obj = c == '{';
+    v->t = obj ? J_OBJ : J_ARR;
+    (*p)++;
+    size_t cap = 0;
+    jskip(p, e);
+    if (*p < e && **p == (obj ? '}' : ']')) { (*p)++; return 1; }
+    for (;;) {
+      if (v->n == cap) {
+        cap = cap ? 2 * cap : 8;
+        v->a = realloc(v->a, cap * sizeof *v->a);
+        if (obj) v->k = realloc(v->k, cap * sizeof *v->k);
+        if (!v->a || (obj && !v->k)) return 0;
+      }
+      if (obj) {
+        size_t kl;
+        jskip(p, e);
+        if (*p >= e || **p != '"' || !jstr(p, e, &v->k[v->n], &kl)) return 0;
+        jskip(p, e);
+        if (*p >= e || **p != ':') return 0;
+        (*p)++;
+      }
+      if (!jparse(p, e, &v->a[v->n])) return 0;
+      v->n++;
+      jskip(p, e);
+      if (*p < e && **p == ',') { (*p)++; continue; }
+      if (*p < e && **p == (obj ? '}' : ']')) { (*p)++; return 1; }
+      return 0;
+    }
+  }
+  if (e - *p >= 4 && !strncmp(*p, "null", 4)) { v->t = J_NULL; *p += 4; return 1; }
+  if (e - *p >= 4 && !strncmp(*p, "true", 4)) { v->t = J_BOOL; v->num = 1; *p += 4; return 1; }
+  if (e - *p >= 5 && !strncmp(*p, "false", 5)) { v->t = J_BOOL; *p += 5; return 1; }
+  {
+    char t[64];
+    size_t k = 0;
+    while (*p < e && k < sizeof t - 1 && strchr("+-0123456789.eE", **p)) t[k++] = *(*p)++;
+    t[k] = 0;
+    if (!k) return 0;
+    char *end;
+    v->t = J_NUM;
+    v->num = strtod(t, &end);
+    return *end == 0;
+  }
+}
+static void jfree(jv *v) {
+  for (size_t i = 0; i < v->n; i++) { jfree(&v->a[i]); if (v->k) free(v->k[i]); }
+  free(v->a); free(v->k); free(v->s);
+}
+static jv *jget(jv *o, const char *key) {
+  if (!o || o->t != J_OBJ) return 0;
+  for (size_t i = 0; i < o->n; i++) if (!strcmp(o->k[i], key)) return &o->a[i];
+  return 0;
+}
+static const char *jstrv(jv *o, const char *key) { jv *x = jget(o, key); return x && x->t == J_STR ? x->s : 0; }
+
+/* ---- the answers queued for fd 0 ---- */
+static int BRIDGE;
+static sbuf ANS;
+static size_t ANS_AT;
+static size_t ans_take(uint8_t *dst, size_t n) {
+  size_t k = ANS.n - ANS_AT < n ? ANS.n - ANS_AT : n;
+  memcpy(dst, ANS.p + ANS_AT, k);
+  ANS_AT += k;
+  if (ANS_AT == ANS.n) ANS.n = ANS_AT = 0;
+  return k;
+}
+static void answer_value(jv *rid, const char *value_json) {
+  if (!rid || rid->t != J_NUM) return; /* fire and forget */
+  sb_s(&ANS, "{\"t\":\"ans\",\"r\":");
+  sb_num(&ANS, (long long) rid->num);
+  sb_s(&ANS, ",\"v\":");
+  sb_s(&ANS, value_json);
+  sb_s(&ANS, "}\n");
+}
+static void answer_error(jv *rid, const char *why) {
+  if (!rid || rid->t != J_NUM) { fprintf(stderr, "vs-load: host op failed: %s\n", why); return; }
+  sb_s(&ANS, "{\"t\":\"ans\",\"r\":");
+  sb_num(&ANS, (long long) rid->num);
+  sb_s(&ANS, ",\"error\":");
+  sb_jstr(&ANS, why, strlen(why));
+  sb_s(&ANS, "}\n");
+}
+
+#include "vs-bridge-net.h"   /* net, fetch, timer — and the handle table proc's pipes join */
+
+/* ---- proc ---- */
+typedef struct { int id; pid_t pid; int out_fd, err_fd; long ph[3]; } kid;   /* ph: the pipes' handles, -1 none */
+#define NKIDS 256
+static kid KIDS[NKIDS];
+static int KID_NEXT = 1;
+
+static int tmpfd(void) {
+  const char *d = getenv("TMPDIR");
+  char p[4200];
+  snprintf(p, sizeof p, "%s/vs-load.XXXXXX", d && *d ? d : "/tmp");
+  int fd = mkostemp(p, O_CLOEXEC);
+  if (fd >= 0) unlink(p);
+  return fd;
+}
+static void read_all(int fd, sbuf *b) {
+  char buf[65536];
+  ssize_t r;
+  lseek(fd, 0, SEEK_SET);
+  while ((r = read(fd, buf, sizeof buf)) > 0) sb_put(b, buf, (size_t) r);
+  if (!b->p) sb_put(b, "", 0);
+}
+/* the stream `which` (0 in, 1 out, 2 err) as opts asks: -1 inherit, else the fd to give the child (*cap set for a
+ * capture); 0 and a reason on a refusal */
+static int stream_fd(jv *opts, int which, int *fd, int *cap, int *keep, int piped, char *why, size_t whyn) {
+  static const char *key[] = {"in", "out", "err"}, *fkey[] = {"in-text", "out-file", "err-file"};
+  const char *how = jstrv(opts, key[which]);
+  *fd = -1;
+  *cap = 0;
+  *keep = -1;
+  if (!how || !strcmp(how, "inherit")) return 1;
+  if (!strcmp(how, "pipe")) {   /* the child's end as its stream, this end kept for the handle table */
+    int p[2];
+    if (!piped) { snprintf(why, whyn, "proc: \"%s\" \"pipe\" is spawn's (run waits for the child)", key[which]); return 0; }
+    if (pipe(p) != 0) { snprintf(why, whyn, "proc: a pipe: %s", strerror(errno)); return 0; }
+    fcntl(p[0], F_SETFD, FD_CLOEXEC);
+    fcntl(p[1], F_SETFD, FD_CLOEXEC);
+    *fd = which ? p[1] : p[0];
+    *keep = which ? p[0] : p[1];
+    return 1;
+  }
+  if (!strcmp(how, "null")) { *fd = open("/dev/null", (which ? O_WRONLY : O_RDONLY) | O_CLOEXEC); return *fd >= 0; }
+  if (which == 0 && !strcmp(how, "text")) {
+    jv *t = jget(opts, "in-text");
+    if (!t || t->t != J_STR) { snprintf(why, whyn, "proc: \"in\" \"text\" needs \"in-text\""); return 0; }
+    *fd = tmpfd();
+    if (*fd < 0) { snprintf(why, whyn, "proc: a temporary file: %s", strerror(errno)); return 0; }
+    for (size_t at = 0; at < t->len;) {
+      ssize_t w = write(*fd, t->s + at, t->len - at);
+      if (w <= 0) { snprintf(why, whyn, "proc: write the input: %s", strerror(errno)); return 0; }
+      at += (size_t) w;
+    }
+    lseek(*fd, 0, SEEK_SET);
+    return 1;
+  }
+  if (which && !strcmp(how, "capture")) {
+    *fd = tmpfd();
+    *cap = 1;
+    if (*fd < 0) { snprintf(why, whyn, "proc: a temporary file: %s", strerror(errno)); return 0; }
+    return 1;
+  }
+  if (which && !strcmp(how, "file")) {
+    const char *f = jstrv(opts, fkey[which]);
+    if (!f) { snprintf(why, whyn, "proc: \"%s\" \"file\" needs \"%s\"", key[which], fkey[which]); return 0; }
+    *fd = open(f, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, 0644);
+    if (*fd < 0) { snprintf(why, whyn, "proc: %s: %s", f, strerror(errno)); return 0; }
+    return 1;
+  }
+  snprintf(why, whyn, "proc: \"%s\" is \"%s\" (inherit, null, %s)", key[which], how,
+           which ? "capture, file or pipe" : "text or pipe");
+  return 0;
+}
+
+static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t whyn) {
+  if (!argv || argv->t != J_ARR || argv->n == 0) { snprintf(why, whyn, "proc: argv is a non-empty vector of strings"); return 0; }
+  char **av = calloc(argv->n + 1, sizeof *av);
+  for (size_t i = 0; i < argv->n; i++) {
+    if (argv->a[i].t != J_STR || memchr(argv->a[i].s, 0, argv->a[i].len)) {
+      free(av);
+      snprintf(why, whyn, "proc: argv[%zu] is not a string", i);
+      return 0;
+    }
+    av[i] = argv->a[i].s;
+  }
+  /* the child's environment: this process's, with opts' "env" over it */
+  int ne = 0;
+  for (char **e = environ; *e; e++) ne++;
+  jv *env = jget(opts, "env");
+  char **ev = calloc((size_t) ne + (env && env->t == J_OBJ ? env->n : 0) + 1, sizeof *ev);
+  int m = 0;
+  for (char **e = environ; *e; e++) {
+    int over = 0;
+    if (env && env->t == J_OBJ)
+      for (size_t i = 0; i < env->n; i++) {
+        size_t kl = strlen(env->k[i]);
+        if (!strncmp(*e, env->k[i], kl) && (*e)[kl] == '=') over = 1;
+      }
+    if (!over) ev[m++] = *e;
+  }
+  sbuf envtext = {0};
+  size_t *offs = 0;
+  if (env && env->t == J_OBJ) {
+    offs = calloc(env->n, sizeof *offs);
+    for (size_t i = 0; i < env->n; i++) {
+      offs[i] = (size_t) -1;
+      if (env->a[i].t != J_STR) continue; /* null: unset */
+      offs[i] = envtext.n;
+      sb_s(&envtext, env->k[i]);
+      sb_c(&envtext, '=');
+      sb_put(&envtext, env->a[i].s, env->a[i].len);
+      sb_c(&envtext, 0);
+    }
+    for (size_t i = 0; i < env->n; i++) if (offs[i] != (size_t) -1) ev[m++] = envtext.p + offs[i];
+  }
+  ev[m] = 0;
+  int fds[3], caps[3], keeps[3], ok = 1;
+  for (int s = 0; s < 3; s++) fds[s] = keeps[s] = -1;
+  for (int s = 0; s < 3 && ok; s++) ok = stream_fd(opts, s, &fds[s], &caps[s], &keeps[s], piped, why, whyn);
+  pid_t pid = -1;
+  if (ok) {
+    posix_spawn_file_actions_t fa;
+    posix_spawn_file_actions_init(&fa);
+    for (int s = 0; s < 3; s++) if (fds[s] >= 0) posix_spawn_file_actions_adddup2(&fa, fds[s], s);
+    const char *cwd = jstrv(opts, "cwd");
+#if defined(__GLIBC__) && (__GLIBC__ > 2 || __GLIBC_MINOR__ >= 29)
+    if (cwd) posix_spawn_file_actions_addchdir_np(&fa, cwd);
+#else
+    if (cwd) { snprintf(why, whyn, "proc: \"cwd\" is not supported on this host"); ok = 0; }
+#endif
+    fflush(stdout);
+    fflush(stderr);
+    /* the child starts with no signal blocked and the loader's signals at their defaults (the loader's own mask and
+     * dispositions — vs-term.h blocks the terminal's signals in every thread and ignores SIGPIPE — are not a program's) */
+    posix_spawnattr_t sa;
+    sigset_t none, all;
+    posix_spawnattr_init(&sa);
+    sigemptyset(&none);
+    sigemptyset(&all);
+    for (int k = 0; k < 8; k++)
+      sigaddset(&all, (int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH}[k]);
+    posix_spawnattr_setsigmask(&sa, &none);
+    posix_spawnattr_setsigdefault(&sa, &all);
+    posix_spawnattr_setflags(&sa, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF);
+    if (ok) {
+      int r = posix_spawnp(&pid, av[0], &fa, &sa, av, ev);
+      if (r != 0) { snprintf(why, whyn, "proc: %s: %s", av[0], strerror(r)); ok = 0; }
+    }
+    posix_spawnattr_destroy(&sa);
+    posix_spawn_file_actions_destroy(&fa);
+  }
+  if (fds[0] >= 0) close(fds[0]);
+  for (int s = 1; s < 3; s++) if (fds[s] >= 0 && (!ok || !caps[s])) { close(fds[s]); fds[s] = -1; }
+  free(av); free(ev); free(offs); free(envtext.p);
+  for (int s = 0; s < 3; s++) k->ph[s] = -1;
+  if (!ok) { for (int s = 0; s < 3; s++) if (keeps[s] >= 0) close(keeps[s]); return 0; }
+  for (int s = 0; s < 3; s++) if (keeps[s] >= 0) k->ph[s] = sk_new_kind(keeps[s], 0, 0);
+  k->pid = pid;
+  k->out_fd = fds[1];
+  k->err_fd = fds[2];
+  return 1;
+}
+
+/* the child's end as an answer value: {"id" …, "exit" …, "out" …, "err" …[, "signal" …]} */
+static void proc_end(kid *k, int st, sbuf *v) {
+  sb_s(v, "{\"id\":");
+  sb_num(v, k->id);
+  sb_s(v, ",\"exit\":");
+  if (WIFEXITED(st)) sb_num(v, WEXITSTATUS(st));
+  else sb_num(v, 128 + WTERMSIG(st));
+  if (WIFSIGNALED(st)) { sb_s(v, ",\"signal\":"); sb_num(v, WTERMSIG(st)); }
+  for (int s = 1; s < 3; s++) {
+    int fd = s == 1 ? k->out_fd : k->err_fd;
+    sb_s(v, s == 1 ? ",\"out\":" : ",\"err\":");
+    if (fd < 0) { sb_s(v, "null"); continue; }
+    sbuf b = {0};
+    read_all(fd, &b);
+    close(fd);
+    sb_jstr(v, b.p, b.n);
+    free(b.p);
+  }
+  sb_c(v, '}');
+  k->pid = 0;
+}
+
+static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
+  char why[512] = "";
+  if (!strcmp(verb, "run") || !strcmp(verb, "spawn")) {
+    int slot = -1;
+    for (int i = 0; i < NKIDS; i++) if (!KIDS[i].pid) { slot = i; break; }
+    if (slot < 0) { answer_error(rid, "proc: too many children"); return; }
+    kid *k = &KIDS[slot];
+    if (!proc_start(nargs > 0 ? &args[0] : 0, nargs > 1 ? &args[1] : 0, k, !strcmp(verb, "spawn"), why, sizeof why)) { answer_error(rid, why); return; }
+    k->id = KID_NEXT++;
+    sbuf v = {0};
+    if (!strcmp(verb, "spawn")) {
+      sb_s(&v, "{\"id\":");
+      sb_num(&v, k->id);
+      for (int s = 0; s < 3; s++)
+        if (k->ph[s] >= 0) { sb_s(&v, s == 0 ? ",\"in\":" : s == 1 ? ",\"out\":" : ",\"err\":"); sb_num(&v, k->ph[s]); }
+      sb_c(&v, '}');
+    } else {
+      int st;
+      while (waitpid(k->pid, &st, 0) < 0 && errno == EINTR) {}
+      proc_end(k, st, &v);
+    }
+    answer_value(rid, v.p);
+    free(v.p);
+    return;
+  }
+  if (!strcmp(verb, "kill")) {
+    int want = nargs > 0 && args[0].t == J_NUM ? (int) args[0].num : -1;
+    int sig = nargs > 1 && args[1].t == J_NUM ? (int) args[1].num : SIGKILL;
+    for (int i = 0; i < NKIDS; i++)
+      if (KIDS[i].pid && KIDS[i].id == want) {
+        if (kill(KIDS[i].pid, sig) != 0) { snprintf(why, sizeof why, "proc: kill: %s", strerror(errno)); answer_error(rid, why); return; }
+        answer_value(rid, "true");
+        return;
+      }
+    answer_error(rid, "proc: no such child");
+    return;
+  }
+  if (!strcmp(verb, "wait")) {
+    jv *w = nargs > 0 ? &args[0] : 0;
+    int want = w && w->t == J_NUM ? (int) w->num : 0, live = 0;
+    for (int i = 0; i < NKIDS; i++) if (KIDS[i].pid && (!want || KIDS[i].id == want)) live++;
+    if (!live) { answer_error(rid, want ? "proc: no such child" : "proc: no child to wait for"); return; }
+    for (;;) {
+      int st;
+      pid_t p = -1;
+      if (want) {
+        for (int i = 0; i < NKIDS; i++) if (KIDS[i].pid && KIDS[i].id == want) p = KIDS[i].pid;
+        p = waitpid(p, &st, 0);
+      } else p = waitpid(-1, &st, 0);
+      if (p < 0) { if (errno == EINTR) continue; answer_error(rid, "proc: wait failed"); return; }
+      for (int i = 0; i < NKIDS; i++)
+        if (KIDS[i].pid == p) {
+          sbuf v = {0};
+          proc_end(&KIDS[i], st, &v);
+          answer_value(rid, v.p);
+          free(v.p);
+          return;
+        }
+      /* a child this table did not start (a grandchild reparented here): keep waiting */
+    }
+  }
+  snprintf(why, sizeof why, "proc: no verb %s (run, spawn, wait, kill)", verb);
+  answer_error(rid, why);
+}
+
+static void bridge_frame(const char *s, size_t n) {
+  const char *p = s, *e = s + n;
+  jv v;
+  if (!jparse(&p, e, &v) || v.t != J_ARR || v.n < 3 || v.a[1].t != J_STR || v.a[2].t != J_STR) {
+    fprintf(stderr, "vs-load: a bridge frame that is not [rid family verb arg …]: %.*s\n", (int) (n > 200 ? 200 : n), s);
+    if (v.t == J_ARR) jfree(&v);
+    return;
+  }
+  if (!strcmp(v.a[1].s, "proc")) serve_proc(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "net")) serve_net(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "timer")) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else {
+    char why[300];
+    snprintf(why, sizeof why, "no host serves op family :%s", v.a[1].s);
+    answer_error(&v.a[0], why);
+  }
+  jfree(&v);
+}
+
+/* ---- the frame cutter over fd 1 ---- */
+static const char FPFX[] = "\x1b_vshost ";
+static int FST, FPM;  /* 0 bytes pass; 1 FPM bytes of the prefix seen; 2 in a frame; 3 in a frame, ESC seen */
+static sbuf FBUF;
+static void bridge_write(const uint8_t *p, size_t n) {
+  sbuf out = {0};
+  for (size_t i = 0; i < n; i++) {
+    char c = (char) p[i];
+    switch (FST) {
+      case 0:
+        if (c == 0x1b) { FST = 1; FPM = 1; } else sb_c(&out, c);
+        break;
+      case 1:
+        if (c == FPFX[FPM]) {
+          if (++FPM == (int) sizeof FPFX - 1) { FST = 2; FBUF.n = 0; }
+        } else {
+          sb_put(&out, FPFX, (size_t) FPM);
+          FST = 0;
+          i--; /* this byte again, outside the prefix */
+        }
+        break;
+      case 2:
+        if (c == 0x1b) FST = 3; else sb_c(&FBUF, c);
+        break;
+      default:
+        if (c == '\\') {
+          if (out.n) { for (size_t at = 0; at < out.n;) { ssize_t w = write(1, out.p + at, out.n - at); if (w <= 0) break; at += (size_t) w; } out.n = 0; }
+          bridge_frame(FBUF.p ? FBUF.p : "", FBUF.n);
+          FBUF.n = 0;
+          FST = 0;
+        } else {
+          sb_c(&FBUF, 0x1b);
+          if (c != 0x1b) { sb_c(&FBUF, c); FST = 2; }
+        }
+    }
+  }
+  for (size_t at = 0; at < out.n;) { ssize_t w = write(1, out.p + at, out.n - at); if (w <= 0) break; at += (size_t) w; }
+  free(out.p);
+}

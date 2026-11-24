@@ -1,0 +1,10 @@
+(ns a8)
+(declare f8 f9 f7)
+(defn call-them []
+  [(f7 1 2 3 4 5 6 7) (f8 1 2 3 4 5 6 7 8) (f9 1 2 3 4 5 6 7 8 9)])
+(defn f7 [a b c d e f g] (+ a b c d e f g))
+(defn f8 [a b c d e f g h] (+ a b c d e f g h))
+(defn f9 [a b c d e f g h i] (+ a b c d e f g h i))
+(println (call-them))
+(println (apply f8 (range 8)))
+(let [g (fn [a b c d e f g h] (* a h))] (println (g 1 2 3 4 5 6 7 8)))

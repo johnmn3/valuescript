@@ -19,6 +19,16 @@ of every source the engine is compiled from — the libraries it requires, trans
 that compile it, so an edit or a new landing compiles again; ~8 s); later runs start in ~0.2 s. `--engine <file.wasm|file.vs>` runs another build. Requirements:
 `wasmtime` (45+) and Python 3 on PATH; POSIX.
 
+**The native host** (2026-11-23, BUILD-CUTOVER §5a group 6) — what `vs` with no arguments launches once vs.main's run
+replaces the bash front (vs.main's `repl-host-argv`; until then bare `vs` still execs `vs-repl`):
+`host.vs` — vs-repl's duties written in VS (the marks, the busy/idle state, C-c and trap rebuilds over the journal) —
+run by the native loader with the bridge and the terminal both on (`vs-aot --host --term`: raw mode, the byte pump and
+the in-band events are the loader's, arriving as `tty` events; the engine is a child of the bridge's proc family, its
+stdio pipes), over the engine's native build:
+`vs-aot --host --term --inherit-env --dir /::/ host.wasm <vs-aot> <vs/src> --engine <repl.wasm>`, `host.wasm` and
+`repl.wasm` compiled by `vs compile`. Its differences from vs-repl are named in its header.
+`vs-repl` and `vs-nrepl` stay for their drivers and for nREPL.
+
 Recorded on a pty ([`TRANSCRIPT.md`](TRANSCRIPT.md), every step's screen; C-c was pressed during the `loop`):
 
 ```

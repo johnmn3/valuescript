@@ -4,8 +4,13 @@
  * speed." and "I don't want any bash or python in our pipeline"). No shell runs anywhere: every child (curl, javac,
  * java, cc) is spawned with its own argv.
  *
- *   vs-aot <module.wasm> [args...]     run the module as native code, building it first when its object is absent
+ *   vs-aot [loader opts] <module.wasm> [args...]
+ *                                       run the module as native code, building it first when its object is absent;
+ *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host, --term, --plain,
+ *                                       --names <file>) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
+ *   vs-aot --ir <module.wasm>           translate (or find) the module for the interpreter (ModI's IR, cached by
+ *                                       content: BUILD-CUTOVER §5b P1); print its path — for vs-interp
  *   vs-aot --jar                        the pinned Endive jar (fetched and checked once): print its path
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
  *                                       directory's name, one a line (a host building into the same cache reads it)
@@ -14,7 +19,12 @@
  * The cache law (PROVIDER-SPEC P2): a module's artifacts live under <cache>/<key>,
  * key = sha256("toolchain:<id>\nmodule:<sha256 of the module>\n"); the toolchain id hashes every input of the C a
  * module becomes except the module — the emitter's source (emit-c/spike/modc/ModC.java), the ABI header (vsmod.h),
- * the Endive jar's pin and the split — so a changed input is a new key, never a stale hit. Tiers, cheapest first:
+ * the Endive jar's pin and the split — so a changed input is a new key, never a stale hit. A module with the link's
+ * names file beside it (<stem>.names for <stem>.wasm) is built named (ModC --names; C2, STATUS.md "C2: the incremental
+ * native build"): the names file's hash joins the key ("names:<sha256>\n"), and every emitted file is self-contained,
+ * so each object is cached by its file's text — <cache>/.objects/<host>.<recipe8>/<sha256 of vsmod.h, the recipe and
+ * the text>.o — and a module that shares files with one built before compiles only the files that changed.
+ * Tiers, cheapest first:
  *   1. <key>/<host>.<recipe8>/module.so   the native object: exec the loader (vs-load beside this executable) on it
  *   2. <key>/c/BUILD                       the universal C: each .c compiled by this host's cc, VS_AOT_JOBS at once
  *                                          (default the online CPUs), one link, published by rename; the directory is
@@ -70,76 +80,7 @@
 extern char **environ;
 
 /* ---- sha256 (FIPS 180-4) ---- */
-typedef struct { uint32_t h[8]; uint64_t len; unsigned char buf[64]; size_t n; } sha256;
-static const uint32_t K[64] = {
-  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98,
-  0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
-  0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8,
-  0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
-  0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819,
-  0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
-  0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
-  0xc67178f2};
-#define ROR(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
-static void sha_block(sha256 *s, const unsigned char *p) {
-  uint32_t w[64], a, b, c, d, e, f, g, h, t1, t2;
-  int i;
-  for (i = 0; i < 16; i++) w[i] = (uint32_t) p[4 * i] << 24 | (uint32_t) p[4 * i + 1] << 16 | (uint32_t) p[4 * i + 2] << 8 | p[4 * i + 3];
-  for (i = 16; i < 64; i++)
-    w[i] = (ROR(w[i - 2], 17) ^ ROR(w[i - 2], 19) ^ (w[i - 2] >> 10)) + w[i - 7] +
-           (ROR(w[i - 15], 7) ^ ROR(w[i - 15], 18) ^ (w[i - 15] >> 3)) + w[i - 16];
-  a = s->h[0]; b = s->h[1]; c = s->h[2]; d = s->h[3]; e = s->h[4]; f = s->h[5]; g = s->h[6]; h = s->h[7];
-  for (i = 0; i < 64; i++) {
-    t1 = h + (ROR(e, 6) ^ ROR(e, 11) ^ ROR(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i];
-    t2 = (ROR(a, 2) ^ ROR(a, 13) ^ ROR(a, 22)) + ((a & b) ^ (a & c) ^ (b & c));
-    h = g; g = f; f = e; e = d + t1; d = c; c = b; b = a; a = t1 + t2;
-  }
-  s->h[0] += a; s->h[1] += b; s->h[2] += c; s->h[3] += d; s->h[4] += e; s->h[5] += f; s->h[6] += g; s->h[7] += h;
-}
-static void sha_init(sha256 *s) {
-  static const uint32_t h0[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
-  memcpy(s->h, h0, sizeof h0);
-  s->len = 0;
-  s->n = 0;
-}
-static void sha_update(sha256 *s, const void *data, size_t len) {
-  const unsigned char *p = data;
-  s->len += len;
-  while (len) {
-    size_t k = 64 - s->n < len ? 64 - s->n : len;
-    memcpy(s->buf + s->n, p, k);
-    s->n += k; p += k; len -= k;
-    if (s->n == 64) { sha_block(s, s->buf); s->n = 0; }
-  }
-}
-static void sha_hex(sha256 *s, char out[65]) {
-  uint64_t bits = s->len * 8;
-  unsigned char pad = 0x80, z = 0, L[8];
-  int i;
-  sha_update(s, &pad, 1);
-  while (s->n != 56) sha_update(s, &z, 1);
-  for (i = 0; i < 8; i++) L[i] = (unsigned char) (bits >> (56 - 8 * i));
-  sha_update(s, L, 8);
-  for (i = 0; i < 8; i++) sprintf(out + 8 * i, "%08x", s->h[i]);
-}
-static int sha_file(const char *path, char out[65]) {
-  unsigned char buf[65536];
-  size_t n;
-  sha256 s;
-  FILE *f = fopen(path, "rb");
-  if (!f) return 0;
-  sha_init(&s);
-  while ((n = fread(buf, 1, sizeof buf, f)) > 0) sha_update(&s, buf, n);
-  fclose(f);
-  sha_hex(&s, out);
-  return 1;
-}
-static void sha_str(const char *str, char out[65]) {
-  sha256 s;
-  sha_init(&s);
-  sha_update(&s, str, strlen(str));
-  sha_hex(&s, out);
-}
+#include "sha256.h"
 
 /* ---- small helpers ---- */
 static void die(int code, const char *step, const char *what) {
@@ -282,14 +223,19 @@ static void pin_of(char out[65]) { /* the jar's pin, from the spike's pins.sha25
   fclose(f);
   if (!out[0]) die(64, "toolchain: no pin for " JAR_NAME " in", path);
 }
+static void encoding_patch(char *out, size_t n) { /* the module compiler's Endive patch (strict UTF-8 names) */
+  snprintf(out, n, "%s/../endive-patches/wasm/src/main/java/run/endive/wasm/Encoding.java", aot_dir());
+}
 static void toolchain_id(char out[65]) {
-  char modc[4300], hdr[4300], a[65], b[65], pin[65], line[512];
+  char modc[4300], hdr[4300], enc[4400], a[65], b[65], e[65], pin[65], line[640];
   snprintf(modc, sizeof modc, "%s/../emit-c/spike/modc/ModC.java", aot_dir());
   snprintf(hdr, sizeof hdr, "%s/vsmod.h", aot_dir());
+  encoding_patch(enc, sizeof enc);
   if (!sha_file(modc, a)) die(64, "toolchain: the emitter's source", modc);
   if (!sha_file(hdr, b)) die(64, "toolchain: the ABI header", hdr);
+  if (!sha_file(enc, e)) die(64, "toolchain: the Endive patch", enc);
   pin_of(pin);
-  snprintf(line, sizeof line, "emit-c %s\nvsmod.h %s\njar %s\nsplit %s\n", a, b, pin, SPLIT);
+  snprintf(line, sizeof line, "emit-c %s\nvsmod.h %s\nendive-encoding %s\njar %s\nsplit %s\n", a, b, e, pin, SPLIT);
   sha_str(line, out);
 }
 
@@ -320,8 +266,43 @@ static int ensure_jar(const char *cache, char *jar, size_t jarn, const char *log
   return 1;
 }
 
+/* the emit lock: its pid file, then the directory */
+static void unlock(const char *lock) {
+  char pidf[4400];
+  snprintf(pidf, sizeof pidf, "%s/pid", lock);
+  remove(pidf);
+  rmdir(lock);
+}
+
+/* One build per key: 1 when this launch holds `lock` and `done` (the build's published result) is absent; 0 when `done`
+ * exists — another build published it while this one waited. A launch that finds the lock waits for it (200 ms polls)
+ * and takes over a lock whose builder is gone (the pid recorded in it no longer runs). Before 2026-11-24 a second launch
+ * exited 75 here (reported by vs.main's A/B, which raced two runs of one module). */
+static int take_lock(const char *lock, const char *done) {
+  for (;;) {
+    char pidf[4400];
+    snprintf(pidf, sizeof pidf, "%s/pid", lock);
+    if (mkdir(lock, 0755) == 0) {
+      FILE *pf = fopen(pidf, "w");
+      if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); }
+      if (exists(done)) { unlock(lock); return 0; }
+      return 1;
+    }
+    if (errno != EEXIST) die(75, "build: lock", lock);
+    if (exists(done)) return 0;
+    {
+      FILE *pf = fopen(pidf, "r");
+      long other = 0;
+      if (pf) { if (fscanf(pf, "%ld", &other) != 1) other = 0; fclose(pf); }
+      if (other > 0 && kill((pid_t) other, 0) != 0 && errno == ESRCH) { unlock(lock); continue; }
+    }
+    struct timespec ts = {0, 200 * 1000 * 1000};
+    nanosleep(&ts, 0);
+  }
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
-static void emit_c(const char *wasm, const char *cache, const char *keydir, const char *tid) {
+static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
        clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
@@ -330,7 +311,11 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
   snprintf(lib, sizeof lib, "%s/lib", tc);
   mkdirs(lib);
   snprintf(lock, sizeof lock, "%s.lock", keydir);
-  if (mkdir(lock, 0755) != 0) die(75, "build: being built (lock)", lock);
+  {
+    char b[4400];
+    snprintf(b, sizeof b, "%s/c/BUILD", keydir);
+    if (!take_lock(lock, b)) return;   /* another build published this key's C while this one waited */
+  }
   snprintf(tmp, sizeof tmp, "%s.tmp.%ld", keydir, (long) getpid());
   snprintf(cdir, sizeof cdir, "%s/c", tmp);
   rm_rf(tmp);
@@ -341,7 +326,13 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
   /* the emitter's classes, compiled once per source into the toolchain, published by rename */
   snprintf(src, sizeof src, "%s/../emit-c/spike/modc", aot_dir());
   snprintf(modc, sizeof modc, "%s/ModC.java", src);
-  if (ok && !sha_file(modc, srchex)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
+  char enc[4400];
+  encoding_patch(enc, sizeof enc);
+  if (ok) { /* the classes' directory is named by both sources: the emitter and its Endive patch */
+    char a[65], e[65], both[200];
+    if (!sha_file(modc, a) || !sha_file(enc, e)) { ok = 0; logf_(log, "vs-aot: no emitter source %s%.0f\n", modc, 0); }
+    else { snprintf(both, sizeof both, "%s\n%s\n", a, e); sha_str(both, srchex); }
+  }
   if (ok) {
     snprintf(cls, sizeof cls, "%s/emit-c-%.16s", tc, srchex);
     snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModC.class", cls);
@@ -352,7 +343,7 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
       rm_rf(clstmp);
       mkdirs(clstmp);
       char *argv[] = {(char *) (javac && *javac ? javac : "javac"), "-nowarn", "-encoding", "UTF-8", "-cp", jar,
-                      "-d", clstmp, modc, 0};
+                      "-d", clstmp, modc, enc, 0};
       if (!run(argv, log, 1)) { ok = 0; logf_(log, "vs-aot: javac of %s failed%.0f\n", modc, 0); }
       else {
         if (!exists(cls)) rename(clstmp, cls);
@@ -369,7 +360,7 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
     snprintf(out, sizeof out, "%s/module.c", cdir);
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
-                    out, "--split", SPLIT, 0};
+                    out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
     if (!run(argv, log, 1) || !exists(out)) { ok = 0; logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0); }
     else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
   }
@@ -382,7 +373,12 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
     snprintf(build, sizeof build, "%s/BUILD", cdir);
     f = fopen(build, "w");
     sha_file(wasm, wasmhex);
-    if (f) { fprintf(f, "toolchain %s\nmodule %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, SPLIT, now_ms() - t0); fclose(f); }
+    if (f) {
+      char nhex[65] = "-";
+      if (names) sha_file(names, nhex);
+      fprintf(f, "toolchain %s\nmodule %s\nnames %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, nhex, SPLIT, now_ms() - t0);
+      fclose(f);
+    }
     mkdirs(keydir);
     {
       char final[4400];
@@ -390,7 +386,7 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
       if (rename(cdir, final) != 0 && !exists(final)) ok = 0; /* the publish: one rename */
     }
     rm_rf(tmp);
-    rmdir(lock);
+    unlock(lock);
     if (ok) { fprintf(stderr, "vs-aot: emitted the universal C in %.0f ms\n", now_ms() - t0); return; }
     die(72, "build: publish", keydir);
   }
@@ -399,9 +395,121 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
   snprintf(failedlog, sizeof failedlog, "%s/build.log", failed);
   copy_file(log, failedlog);
   rm_rf(tmp);
-  rmdir(lock);
+  unlock(lock);
   fprintf(stderr, "vs-aot: build failed after %.0f ms; log %s\n", now_ms() - t0, failedlog);
   exit(72);
+}
+
+/* ---- the interpreter's translation (BUILD-CUTOVER §5b P1, R6): ModI's IR of a module, cached by content ----
+ * key = sha256("translator:<id>\nmodule:<sha256 of the module>\n"); the translator id hashes every source of the module
+ * compiler's directory (every .java under emit-c/spike/modc, sorted), the Endive patch and the jar's pin — ModI is compiled beside
+ * the classes it shares. <cache>/ir/<key>.vsi, built under <key>.vsi.lock (take_lock) and published by rename; ModI is
+ * Java today (R7 moves it off Java). */
+static int cmpstr(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
+static void modc_sources(char ***out, int *count) {
+  char dir[4300];
+  snprintf(dir, sizeof dir, "%s/../emit-c/spike/modc", aot_dir());
+  DIR *d = opendir(dir);
+  struct dirent *e;
+  char **v = 0;
+  int n = 0, cap = 0;
+  if (!d) die(64, "translator: the module compiler's sources", dir);
+  while ((e = readdir(d)) != 0) {
+    size_t len = strlen(e->d_name);
+    if (len < 6 || strcmp(e->d_name + len - 5, ".java")) continue;
+    if (n == cap) { cap = cap ? 2 * cap : 8; v = realloc(v, cap * sizeof *v); if (!v) die(71, "memory", dir); }
+    v[n] = malloc(strlen(dir) + len + 2);
+    if (!v[n]) die(71, "memory", dir);
+    sprintf(v[n], "%s/%s", dir, e->d_name);
+    n++;
+  }
+  closedir(d);
+  if (n) qsort(v, n, sizeof *v, cmpstr);
+  *out = v;
+  *count = n;
+}
+static void translator_id(char out[65], char ***srcs, int *nsrc) {
+  char enc[4400], pin[65], h[65], line[300];
+  sha256 s;
+  modc_sources(srcs, nsrc);
+  encoding_patch(enc, sizeof enc);
+  sha_init(&s);
+  for (int i = 0; i < *nsrc; i++) {
+    const char *b = strrchr((*srcs)[i], '/');
+    if (!sha_file((*srcs)[i], h)) die(64, "translator: a source", (*srcs)[i]);
+    snprintf(line, sizeof line, "%s %s\n", b ? b + 1 : (*srcs)[i], h);
+    sha_update(&s, line, strlen(line));
+  }
+  if (!sha_file(enc, h)) die(64, "translator: the Endive patch", enc);
+  pin_of(pin);
+  snprintf(line, sizeof line, "endive-encoding %s\njar %s\n", h, pin);
+  sha_update(&s, line, strlen(line));
+  sha_hex(&s, out);
+}
+static void ir_object(const char *wasm, char *out, size_t outn) {
+  char cache[4096], dir[4200], tid[65], mhex[65], key[65], line[256], lock[4400], log[4400], tmp[4400], jar[4400],
+       cls[4400], clsclass[4500], clstmp[4500];
+  char **srcs = 0;
+  int nsrc = 0;
+  double t0 = now_ms();
+  if (!sha_file(wasm, mhex)) die(66, "module", wasm);
+  translator_id(tid, &srcs, &nsrc);
+  snprintf(line, sizeof line, "translator:%s\nmodule:%s\n", tid, mhex);
+  sha_str(line, key);
+  cache_dir(cache, sizeof cache);
+  snprintf(dir, sizeof dir, "%s/ir", cache);
+  snprintf(out, outn, "%s/%s.vsi", dir, key);
+  if (exists(out)) return;
+  mkdirs(dir);
+  snprintf(lock, sizeof lock, "%s.lock", out);
+  if (!take_lock(lock, out)) return;
+  snprintf(log, sizeof log, "%s.log", out);
+  remove(log);
+  if (!ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
+  /* every source of the module compiler's directory, with the Endive patch, compiled once per translator id */
+  snprintf(cls, sizeof cls, "%s/.toolchain/modi-%.16s", cache, tid);
+  snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModI.class", cls);
+  if (!exists(clsclass)) {
+    const char *javac = getenv("JAVAC");
+    char enc[4400];
+    encoding_patch(enc, sizeof enc);
+    snprintf(clstmp, sizeof clstmp, "%s.tmp.%ld", cls, (long) getpid());
+    rm_rf(clstmp);
+    mkdirs(clstmp);
+    char **argv = calloc((size_t) nsrc + 12, sizeof *argv);
+    int a = 0;
+    if (!argv) die(71, "memory", "out of memory");
+    argv[a++] = (char *) (javac && *javac ? javac : "javac");
+    argv[a++] = "-nowarn";
+    argv[a++] = "-encoding";
+    argv[a++] = "UTF-8";
+    argv[a++] = "-cp";
+    argv[a++] = jar;
+    argv[a++] = "-d";
+    argv[a++] = clstmp;
+    for (int i = 0; i < nsrc; i++) argv[a++] = srcs[i];
+    argv[a++] = enc;
+    argv[a] = 0;
+    if (!run(argv, log, 1)) { rm_rf(clstmp); unlock(lock); die(72, "translator: javac (log)", log); }
+    free(argv);
+    if (!exists(cls)) rename(clstmp, cls);
+    rm_rf(clstmp);
+  }
+  snprintf(tmp, sizeof tmp, "%s.tmp.%ld", out, (long) getpid());
+  {
+    const char *java = getenv("JAVA");
+    char cp[9000];
+    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModI", (char *) wasm,
+                    tmp, 0};
+    if (!run(argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
+  }
+  if (rename(tmp, out) != 0) { remove(tmp); unlock(lock); die(72, "translator: publish", out); }
+  remove(log);
+  unlock(lock);
+  for (int i = 0; i < nsrc; i++) free(srcs[i]);
+  free(srcs);
+  fprintf(stderr, "vs-aot: translated %.12s for the interpreter in %.0f ms\n", mhex, now_ms() - t0);
 }
 
 /* ---- tier 2: the universal C -> this host's native object ---- */
@@ -435,7 +543,6 @@ static int jobs_default(void) {
   n = sysconf(_SC_NPROCESSORS_ONLN);
   return n > 0 ? (int) n : 1;
 }
-static int cmpstr(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 static char **list_c(const char *dir, int *count) {
   char **v = 0;
   int n = 0, cap = 0;
@@ -453,10 +560,28 @@ static char **list_c(const char *dir, int *count) {
   *count = n;
   return v;
 }
-static void compile_native(const char *cdir, const char *hostdir, const char *obj) {
-  char tmpdir[4600], tmpobj[4600], log[4700];
-  char **srcs, **objs;
-  int n, jobs, bad = -1, next = 0, running = 0;
+/* the object cache's key of one self-contained file: sha256 of the ABI header it includes, the recipe and its text */
+static int obj_key(const char *src, const char *hhex, const char *rhex, char out[65]) {
+  FILE *f = fopen(src, "rb");
+  unsigned char buf[65536];
+  size_t k;
+  char head[300];
+  sha256 s;
+  if (!f) return 0;
+  sha_init(&s);
+  snprintf(head, sizeof head, "vsmod.h:%s\nrecipe:%s\n", hhex, rhex);
+  sha_update(&s, head, strlen(head));
+  while ((k = fread(buf, 1, sizeof buf, f)) > 0) sha_update(&s, buf, k);
+  fclose(f);
+  sha_hex(&s, out);
+  return 1;
+}
+
+/* objcache (a named build): each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8> */
+static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache) {
+  char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
+  char **srcs, **objs, **fin;
+  int n, jobs, bad = -1, next = 0, running = 0, hits = 0;
   double t0 = now_ms(), t1;
   pid_t *pid;
   srcs = list_c(cdir, &n);
@@ -467,22 +592,45 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   mkdirs(tmpdir);
   snprintf(log, sizeof log, "%s/cc.log", tmpdir);
   objs = calloc(n, sizeof *objs);
+  fin = calloc(n, sizeof *fin);
   pid = calloc(n, sizeof *pid);
-  if (!objs || !pid) die(71, "memory", "out of memory");
+  if (!objs || !fin || !pid) die(71, "memory", "out of memory");
+  if (objcache) {
+    char h[4500];
+    snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+    if (!sha_file(h, hhex)) die(73, "compile: the ABI header", h);
+    recipe_hash(rhex);
+    mkdirs(objcache);
+  }
   snprintf(tmpobj, sizeof tmpobj, "%s/module.tmp%ld.so", hostdir, (long) getpid());
   jobs = jobs_default();
   if (jobs > n) jobs = n;
-  fprintf(stderr, "vs-aot: compiling %d C files for " HOST ", %d at a time (once per module and host)\n", n, jobs);
+  if (objcache) { /* the cached objects: a hit is linked from the cache; a miss compiles to <key>.o.tmp.<pid> */
+    for (int i = 0; i < n; i++) {
+      char src[4600], key[65];
+      size_t m = strlen(objcache) + 90;
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+      if (!obj_key(src, hhex, rhex, key)) die(73, "compile: read", src);
+      fin[i] = malloc(m);
+      if (!fin[i]) die(71, "memory", "out of memory");
+      snprintf(fin[i], m, "%s/%s.o", objcache, key);
+      if (exists(fin[i])) { objs[i] = xstrdup(fin[i]); hits++; }
+    }
+  }
+  fprintf(stderr, "vs-aot: %d C files for " HOST ": %d from the object cache, %d to compile, %d at a time\n", n, hits,
+          n - hits, jobs);
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
   for (;;) {
     while (bad < 0 && next < n && running < jobs) {
       char src[4600], inc[4500];
       size_t len = strlen(srcs[next]) - 2;
-      size_t m = strlen(tmpdir) + len + 8;
+      size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
+      if (objs[next]) { next++; continue; } /* from the object cache */
       objs[next] = malloc(m);
       if (!objs[next]) die(71, "memory", "out of memory");
-      snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
+      if (fin[next]) snprintf(objs[next], m, "%s.tmp.%ld", fin[next], (long) getpid());
+      else snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
       char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], 0};
@@ -499,7 +647,12 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (pid[k] == p) {
         pid[k] = 0;
         running--;
-        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0) && bad < 0) bad = k;
+        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
+        else if (fin[k]) { /* publish into the object cache, then link from it */
+          if (rename(objs[k], fin[k]) != 0 && !exists(fin[k]) && bad < 0) bad = k;
+          free(objs[k]);
+          objs[k] = xstrdup(fin[k]);
+        }
         break;
       }
   }
@@ -520,23 +673,32 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   }
   if (bad >= 0) {
     fprintf(stderr, "vs-aot: %s failed (%s); log %s\n", bad < n ? "compile" : "link", bad < n ? srcs[bad] : tmpobj, log);
+    for (int i = 0; i < n; i++) if (fin[i] && objs[i] && strcmp(objs[i], fin[i])) remove(objs[i]); /* a .tmp left */
     remove(tmpobj);
     exit(73);
   }
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
-  for (int i = 0; i < n; i++) { if (objs[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); }
+  for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
   rmdir(tmpdir);
-  free(srcs); free(objs); free(pid);
+  free(srcs); free(objs); free(fin); free(pid);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
 }
 
 /* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj` ---- */
 static void native_object(const char *wasm, char *obj, size_t objn) {
-  char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512];
+  char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
+       names[4200], nhex[65], objcache[4300];
+  size_t wl = strlen(wasm);
+  int named = 0;
   if (!sha_file(wasm, mhex)) die(66, "module", wasm);
+  if (wl > 5 && wl < sizeof names && !strcmp(wasm + wl - 5, ".wasm")) { /* the link's names file beside the module */
+    snprintf(names, sizeof names, "%.*s.names", (int) (wl - 5), wasm);
+    named = exists(names) && sha_file(names, nhex);
+  }
   toolchain_id(tid);
-  snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
+  if (named) snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\nnames:%s\n", tid, mhex, nhex);
+  else snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
   sha_str(line, key);
   cache_dir(cache, sizeof cache);
   snprintf(keydir, sizeof keydir, "%s/%s", cache, key);
@@ -555,12 +717,13 @@ static void native_object(const char *wasm, char *obj, size_t objn) {
       exit(72);
     }
     fprintf(stderr, "vs-aot: building module %.12s (key %.12s) ahead of time\n", mhex, key);
-    emit_c(wasm, cache, keydir, tid);
+    emit_c(wasm, named ? names : 0, cache, keydir, tid);
   }
   {
     char cdir[4300];
     snprintf(cdir, sizeof cdir, "%s/c", keydir);
-    compile_native(cdir, hostdir, obj);
+    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    compile_native(cdir, hostdir, obj, named ? objcache : 0);
   }
 }
 
@@ -596,23 +759,41 @@ int main(int argc, char **argv) {
     printf("%s\n", jar);
     return 0;
   }
+  if (!strcmp(argv[1], "--ir")) { /* the interpreter's translation of the module, cached by content: print its path */
+    char ir[4600];
+    if (argc != 3) die(64, "usage", "vs-aot --ir <module.wasm>");
+    ir_object(argv[2], ir, sizeof ir);
+    printf("%s\n", ir);
+    return 0;
+  }
   if (!strcmp(argv[1], "--build")) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");
     native_object(argv[2], obj, sizeof obj);
     printf("%s\n", obj);
     return 0;
   }
+  /* the loader's own options, in front of the module: passed to vs-load as given */
+  int lo = 1;
+  while (lo < argc) {
+    if ((!strcmp(argv[lo], "--dir") || !strcmp(argv[lo], "--env") || !strcmp(argv[lo], "--names")) && lo + 1 < argc) lo += 2;
+    else if (!strcmp(argv[lo], "--inherit-env") || !strcmp(argv[lo], "--host") || !strcmp(argv[lo], "--term")
+             || !strcmp(argv[lo], "--plain")) lo++;
+    else break;
+  }
+  if (lo >= argc) die(64, "usage", "vs-aot [loader opts] <module.wasm> [args...]");
   if (!exists(loader)) die(74, "loader (vs-load, built beside vs-aot)", loader);
-  native_object(argv[1], obj, sizeof obj);
+  native_object(argv[lo], obj, sizeof obj);
   /* tier 1: vs-load <object> <module path as given> [args...]; the loader makes the module path the guest's argv[0],
    * as wasmtime does, and exits with the guest's code */
   {
     char **largv = malloc((size_t) (argc + 2) * sizeof *largv);
+    int n = 0;
     if (!largv) die(71, "memory", "out of memory");
-    largv[0] = loader;
-    largv[1] = obj;
-    for (int i = 1; i < argc; i++) largv[i + 1] = argv[i];
-    largv[argc + 1] = 0;
+    largv[n++] = loader;
+    for (int i = 1; i < lo; i++) largv[n++] = argv[i];
+    largv[n++] = obj;
+    for (int i = lo; i < argc; i++) largv[n++] = argv[i];
+    largv[n] = 0;
     fflush(stdout);
     fflush(stderr);
     execv(loader, largv);

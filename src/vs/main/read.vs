@@ -1,0 +1,631 @@
+;; read.vs — the text readers of the `vs` command's composition (ns vs.main.read), BUILD-CUTOVER §5a group 2.
+;;
+;; What scripts/vs-wasm-leg reads a source's text with, ported: scripts/cljs-ns's form reader (`requires`,
+;; `gitdeps`, `guarded`, `scan`, `symtab-ns` — a reader of noise-stripped text that knows lists, vectors, maps, sets,
+;; reader conditionals, prefixes and metadata, and nothing of evaluation) and the leg's awk scanners (code_text,
+;; ns_form_src, first_form_is_ns) and greps (ns_requires_raw's top-level require scan). Each answers what the tool it
+;; replaces answers on the same bytes; test/vs/main/ab.vs compares them against the bash, file by file.
+;;
+;; Text is read by BYTE, through the three host methods that index bytes in every namespace — .charCodeAt, .-length
+;; and .slice (MEASURED 2026-11-23 on the shipped pair: `.substring`, `.indexOf` and `.lastIndexOf` index characters,
+;; in a user namespace and a {:vs/lang true} one alike, although docs/semantics.md §Strings says bytes; so none of
+;; them is used here): the bash front runs in the POSIX locale, where mawk, grep and sed read bytes, and cljs-ns's
+;; structural characters are all ASCII, so a byte reading and its code-point reading agree.
+;; A user namespace (Clojure's model); requires clojure.string only.
+
+(ns vs.main.read
+  "The text readers the `vs` front composes a program with: scripts/cljs-ns's reader and vs-wasm-leg's awk scanners,
+   in ValueScript (BUILD-CUTOVER §5a group 2)."
+  (:require [clojure.string :as str]))
+
+;; ── bytes ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+(def ^:private token-end-bytes
+  "cljs-ns TOKEN_END: ' \\t\\r\\n,()[]{}\";'"
+  #{32 9 13 10 44 40 41 91 93 123 125 34 59})
+
+(def ^:private ws-bytes
+  "cljs-ns Reader.ws: ' \\t\\r\\n,'"
+  #{32 9 13 10 44})
+
+(defn- token-end? [c] (contains? token-end-bytes c))
+
+(defn- string-end
+  "The index of the `\"` that closes a string whose text starts at `i` (a `\\` skips the byte after it), or past the
+   end of the text (n or n+1) when none does — cljs-ns's `while j < n and s[j] != '\"': j += 2 if s[j] == '\\\\' else 1`."
+  [s i n]
+  (loop [j i]
+    (if (and (< j n) (not= 34 (.charCodeAt s j)))
+      (recur (if (= 92 (.charCodeAt s j)) (+ j 2) (inc j)))
+      j)))
+
+(defn- token-end
+  "The first index at or after `i` whose byte ends a token (TOKEN_END), or n."
+  [s i n]
+  (loop [j i]
+    (if (and (< j n) (not (token-end? (.charCodeAt s j)))) (recur (inc j)) j)))
+
+(defn- line-end
+  "The index of the first newline at or after `i`, or n."
+  [s i n]
+  (loop [j i]
+    (if (and (< j n) (not= 10 (.charCodeAt s j))) (recur (inc j)) j)))
+
+;; ── cljs-ns strip_noise ──────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn strip-noise
+  "`src` with every string blanked to \"\" (kept verbatim with `keep-strings`), every `;` comment and every character
+   literal (`\\x`, `\\newline`: the backslash and the token after it, as one space) removed — cljs-ns strip_noise."
+  ([src] (strip-noise src false))
+  ([src keep-strings]
+   (let [n (.-length src)]
+     (loop [i 0 start 0 out []]
+       (if (>= i n)
+         (str/join (conj out (.slice src start n)))
+         (let [c (.charCodeAt src i)]
+           (cond
+             (= c 59) (let [j (line-end src i n)]
+                        (recur j j (conj out (.slice src start i))))
+             (= c 34) (let [j (string-end src (inc i) n)
+                            k (min (inc j) n)]
+                        (recur k k (conj out (.slice src start i)
+                                         (if keep-strings (.slice src i k) "\"\""))))
+             (and (= c 92) (< (inc i) n)) (let [j (token-end src (+ i 2) n)]
+                                            (recur j j (conj out (.slice src start i) " ")))
+             :else (recur (inc i) start out))))))))
+
+;; ── cljs-ns Reader ───────────────────────────────────────────────────────────────────────────────────────────────────
+;; A form is a token (a string: a symbol, a keyword, a number, `"` for a blanked string), or a vector:
+;;   [:coll "(" items] · [:coll "[" items] · [:coll "{" items] · [:coll "#{" items]   a collection and its forms
+;;   [:rc splice? items]   a reader conditional (#? / #?@) and its forms, unselected
+;;   [:end c]              a closing bracket (the byte), where cljs-ns returns ('end', c)
+;;   [:meta m f]           ^m f, read with `keep` (else the metadata is dropped)
+;;   [:str text]           a string's text, read with `keep` (else the token `"`)
+
+(defn coll-form?
+  "Is `f` a collection form, of the open bracket `open` when one is given (\"(\" \"[\" \"{\" \"#{\")."
+  ([f] (and (vector? f) (= :coll (nth f 0))))
+  ([f open] (and (coll-form? f) (= open (nth f 1)))))
+
+(defn- rc-form? [f] (and (vector? f) (= :rc (nth f 0))))
+
+(defn- end-form? [f] (and (vector? f) (= :end (nth f 0))))
+
+(defn- ws-end [s i n]
+  (loop [i i] (if (and (< i n) (contains? ws-bytes (.charCodeAt s i))) (recur (inc i)) i)))
+
+(declare read-form)
+
+(defn- read-until
+  "[items i]: the forms read from `i` up to a closing bracket (any one, as cljs-ns's until) or the end of the text."
+  [s i n keep]
+  (loop [i i items []]
+    (let [[f j] (read-form s i n keep)]
+      (if (or (nil? f) (end-form? f))
+        [items j]
+        (recur j (conj items f))))))
+
+(defn read-form
+  "[form i]: the form of `s` (n bytes) at `i` and the index after it; [nil i] at the end of the text — cljs-ns
+   Reader.form, case for case. `keep` keeps metadata ([:meta m f]) and strings ([:str text]), as Reader(text, keep=True)."
+  [s i n keep]
+  (let [i (ws-end s i n)]
+    (if (>= i n)
+      [nil i]
+      (let [c (.charCodeAt s i)]
+        (cond
+          (or (= c 40) (= c 91) (= c 123))
+          (let [[items j] (read-until s (inc i) n keep)]
+            [[:coll (cond (= c 40) "(" (= c 91) "[" :else "{") items] j])
+
+          (or (= c 41) (= c 93) (= c 125)) [[:end c] (inc i)]
+
+          (= c 35)                                                  ; #
+          (let [nx (if (< (inc i) n) (.charCodeAt s (inc i)) -1)]
+            (cond
+              (= nx 63) (let [i (+ i 2)                             ; #? / #?@, then one byte for its (
+                              splice (and (< i n) (= 64 (.charCodeAt s i)))
+                              i (inc (ws-end s (if splice (inc i) i) n))
+                              [items j] (read-until s i n keep)]
+                          [[:rc splice items] j])
+              (= nx 95) (let [[_ j] (read-form s (+ i 2) n keep)]  ; #_ discards the next form
+                          (read-form s j n keep))
+              (= nx 123) (let [[items j] (read-until s (+ i 2) n keep)] [[:coll "#{" items] j])
+              (= nx 40) (let [[items j] (read-until s (+ i 2) n keep)] [[:coll "(" items] j])
+              :else (let [[tag j] (read-form s (inc i) n keep)]    ; a tag, then the form it tags
+                      (if (nil? tag) [nil j] (read-form s j n keep)))))
+
+          (or (= c 39) (= c 96) (= c 126) (= c 64) (= c 94))       ; ' ` ~ @ ^
+          (let [i (inc i)
+                i (if (and (= c 126) (< i n) (= 64 (.charCodeAt s i))) (inc i) i)]
+            (if (= c 94)
+              (let [[m j] (read-form s i n keep)]
+                (if keep
+                  (let [[f k] (read-form s j n keep)] [[:meta m f] k])
+                  (read-form s j n keep)))
+              (read-form s i n keep)))
+
+          (= c 34)
+          (if keep
+            (let [j (string-end s (inc i) n)]
+              [[:str (.slice s (inc i) (min j n))] (min (inc j) n)])
+            (let [j (loop [j (inc i)] (cond (>= j n) -1 (= 34 (.charCodeAt s j)) j :else (recur (inc j))))]
+              ["\"" (if (neg? j) n (inc j))]))
+
+          :else
+          (let [j (token-end s i n)
+                j (if (= j i) (inc j) j)]
+            [(.slice s i j) j]))))))
+
+(defn read-forms
+  "Every top-level form of the (noise-stripped) text `s`, in order."
+  ([s] (read-forms s false))
+  ([s keep]
+   (let [n (.-length s)]
+     (loop [i 0 out []]
+       (let [[f j] (read-form s i n keep)]
+         (if (nil? f) out (recur j (conj out f))))))))
+
+(defn select
+  "`items` with every reader conditional replaced by its selection for `feature` (\"clj\" \"cljs\" \"vs\"), then
+   :default — a splicing one splices its list or vector, one with no match is dropped — inside every collection
+   too: cljs-ns select."
+  [items feature]
+  (let [want (str ":" feature)]
+    (reduce
+     (fn [out it]
+       (cond
+         (rc-form? it)
+         (let [pairs (nth it 2)
+               np (count pairs)
+               chosen (loop [k 0]
+                        (when (< k (dec np))
+                          (let [p (nth pairs k)]
+                            (if (or (= p want) (= p ":default")) [(nth pairs (inc k))] (recur (+ k 2))))))]
+           (if (nil? chosen)
+             out
+             (let [ch (first chosen)]
+               (if (and (nth it 1) (or (coll-form? ch "(") (coll-form? ch "[")))
+                 (into out (select (nth ch 2) feature))
+                 (into out (select [ch] feature))))))
+         (coll-form? it) (conj out [:coll (nth it 1) (select (nth it 2) feature)])
+         :else (conj out it)))
+     [] items)))
+
+(defn- token? [x] (string? x))
+
+(defn- name-token?
+  "A token that names something: neither a keyword nor a blanked string."
+  [x]
+  (and (token? x) (not (str/starts-with? x ":")) (not (str/starts-with? x "\""))))
+
+(defn spec-names
+  "The namespaces one :require / :use spec names: a symbol, [ns …], or a prefix list (prefix [a …] b) — cljs-ns
+   spec_names."
+  ([spec] (spec-names spec nil))
+  ([spec prefix]
+   (let [qual (fn [nm] (if prefix (str prefix "." nm) nm))]
+     (cond
+       (token? spec) (if (name-token? spec) [(qual spec)] [])
+       (coll-form? spec)
+       (let [kind (nth spec 1) items (nth spec 2)]
+         (cond
+           (empty? items) []
+           (= kind "[") (if (name-token? (first items)) [(qual (first items))] [])
+           (and (= kind "(") (token? (first items)))
+           (let [p (qual (first items))]
+             (reduce (fn [acc sub] (into acc (spec-names sub p))) [] (rest items)))
+           :else []))
+       :else []))))
+
+(defn distinct-strings
+  "`xs` with every repeat dropped, first occurrences in order (awk '!seen[$0]++')."
+  [xs]
+  (first (reduce (fn [[out seen] x] (if (contains? seen x) [out seen] [(conj out x) (conj seen x)]))
+                 [[] #{}] xs)))
+
+(defn- ns-form-of
+  "The first top-level `(ns …)` form of noise-stripped text `s`, or nil."
+  [s keep]
+  (let [n (.-length s)]
+    (loop [i 0]
+      (let [[f j] (read-form s i n keep)]
+        (cond
+          (nil? f) nil
+          (and (coll-form? f "(") (seq (nth f 2)) (= "ns" (first (nth f 2)))) f
+          :else (recur j))))))
+
+(defn- require-clause?
+  "Is `clause` a (:require …) or (:use …) clause."
+  [clause]
+  (and (coll-form? clause "(") (seq (nth clause 2))
+       (let [h (first (nth clause 2))] (or (= h ":require") (= h ":use")))))
+
+(defn requires
+  "The namespaces the first ns form of the source text `src` requires, in order, each once: its :require and :use
+   specs in every shape, its reader conditionals selected for `feature` then :default — cljs-ns requires."
+  [src feature]
+  (if-let [f (ns-form-of (strip-noise src) false)]
+    (distinct-strings
+     (reduce (fn [acc clause]
+               (if (require-clause? clause)
+                 (reduce (fn [acc spec] (into acc (spec-names spec))) acc (rest (nth clause 2)))
+                 acc))
+             [] (rest (select (nth f 2) feature))))
+    []))
+
+;; ── cljs-ns guarded ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+(def ^:private require-heads #{"require" "clojure.core/require" "use" "clojure.core/use"})
+
+(defn- guarded-walk
+  "[inside outside] after the form `f`: a require / use form's names go to `inside` when it sits in a try, else to
+   `outside`; an ns form's :require / :use names go to `outside`; every other collection is walked."
+  [acc f in-try]
+  (if-not (coll-form? f)
+    acc
+    (let [items (nth f 2)
+          head (first items)
+          lst (coll-form? f "(")]
+      (cond
+        (and lst (seq items) (contains? require-heads head))
+        (reduce (fn [acc spec] (update acc (if in-try 0 1) into (spec-names spec))) acc (rest items))
+        (and lst (seq items) (= head "ns"))
+        (reduce (fn [acc clause]
+                  (if (require-clause? clause)
+                    (reduce (fn [acc spec] (update acc 1 into (spec-names spec))) acc (rest (nth clause 2)))
+                    acc))
+                acc (rest items))
+        :else
+        (let [t (or in-try (and lst (seq items) (or (= head "try") (= head "clojure.core/try"))))]
+          (reduce (fn [acc it] (guarded-walk acc it t)) acc items))))))
+
+(defn guarded
+  "The namespaces `src` loads only by a (require 'x) inside a try form — a guarded probe for an optional library —
+   and never outside one (its ns form, a top-level require): cljs-ns guarded."
+  [src feature]
+  (let [[inside outside] (reduce (fn [acc f] (reduce (fn [acc g] (guarded-walk acc g false)) acc (select [f] feature)))
+                                 [[] #{}] (read-forms (strip-noise src)))]
+    (distinct-strings (remove (fn [nm] (contains? outside nm)) inside))))
+
+;; ── vs-wasm-leg code_text ────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn code-lines
+  "The text of `src` outside strings and comments, line by line (a string's text and a `;` comment dropped, a `\\x`
+   escape skipped with the byte after it) — vs-wasm-leg code_text: one line per line of the source (a last line with
+   no newline is a line), a string's state carried across lines, an escape never across one."
+  [src]
+  (let [n (.-length src)]
+    (loop [i 0 ins false line [] out []]
+      (if (>= i n)
+        (if (and (= i n) (pos? n) (not= 10 (.charCodeAt src (dec n))))
+          (conj out (str/join line))
+          out)
+        (let [c (.charCodeAt src i)]
+          (cond
+            (= c 10) (recur (inc i) ins [] (conj out (str/join line)))
+            ins (cond (= c 92) (recur (if (and (< (inc i) n) (not= 10 (.charCodeAt src (inc i)))) (+ i 2) (inc i))
+                                      ins line out)
+                      (= c 34) (recur (inc i) false line out)
+                      :else (recur (inc i) true line out))
+            (= c 34) (recur (inc i) true line out)
+            (= c 59) (let [j (line-end src i n)] (recur j false line out))
+            (= c 92) (recur (if (and (< (inc i) n) (not= 10 (.charCodeAt src (inc i)))) (+ i 2) (inc i))
+                            false line out)
+            :else (let [j (loop [j (inc i)]
+                            (if (and (< j n) (let [d (.charCodeAt src j)] (not (or (= d 10) (= d 34) (= d 59) (= d 92)))))
+                              (recur (inc j)) j))]
+                    (recur j false (conj line (.slice src i j)) out))))))))
+
+;; ── vs-wasm-leg ns_requires_raw's top-level require scan ─────────────────────────────────────────────────────────────
+
+(def ^:private space-bytes
+  "POSIX [[:space:]] in the C locale: space \\t \\n \\v \\f \\r"
+  #{32 9 10 11 12 13})
+
+(defn- alpha? [c] (or (and (>= c 65) (<= c 90)) (and (>= c 97) (<= c 122))))
+
+(defn- lib-byte?
+  "[a-zA-Z0-9.*+!?_$-]"
+  [c]
+  (or (alpha? c) (and (>= c 48) (<= c 57)) (contains? #{46 42 43 33 63 95 36 45} c)))
+
+(defn- starts-at? [s i lit] (= lit (.slice s i (min (.-length s) (+ i (.-length lit))))))
+
+(defn- require-form-end
+  "The end (exclusive) of grep's `\\((clojure\\.core/)?(require|use)[[:space:]]([^()]|\\([^()]*\\))*\\)` matched at `i`
+   (where `s` holds a `(`), or nil when no match starts there."
+  [s i n]
+  (let [h (inc i)
+        h (if (starts-at? s h "clojure.core/") (+ h 13) h)
+        h (cond (starts-at? s h "require") (+ h 7) (starts-at? s h "use") (+ h 3) :else nil)]
+    (when (and h (< h n) (contains? space-bytes (.charCodeAt s h)))
+      (loop [j (inc h)]
+        (when (< j n)
+          (let [c (.charCodeAt s j)]
+            (cond
+              (= c 41) (inc j)
+              (= c 40) (let [k (loop [k (inc j)]
+                                 (cond (>= k n) nil
+                                       (= 41 (.charCodeAt s k)) (inc k)
+                                       (= 40 (.charCodeAt s k)) nil
+                                       :else (recur (inc k))))]
+                         (when k (recur k)))
+              :else (recur (inc j)))))))))
+
+(defn- quoted-libs
+  "grep -oE \"('|\\(quote[[:space:]]+)\\[?[a-zA-Z][a-zA-Z0-9.*+!?_$-]*\" over `m`, each match with its prefix removed
+   (the sed after it)."
+  [m]
+  (let [n (.-length m)]
+    (loop [q 0 out []]
+      (if (>= q n)
+        out
+        (let [r (cond (= 39 (.charCodeAt m q)) (inc q)
+                      (and (starts-at? m q "(quote") (< (+ q 6) n) (contains? space-bytes (.charCodeAt m (+ q 6))))
+                      (loop [r (+ q 7)] (if (and (< r n) (contains? space-bytes (.charCodeAt m r))) (recur (inc r)) r))
+                      :else nil)
+              r (when r (if (and (< r n) (= 91 (.charCodeAt m r)) (< (inc r) n) (alpha? (.charCodeAt m (inc r))))
+                          (inc r) r))]
+          (if (and r (< r n) (alpha? (.charCodeAt m r)))
+            (let [e (loop [e (inc r)] (if (and (< e n) (lib-byte? (.charCodeAt m e))) (recur (inc e)) e))]
+              (recur e (conj out (.slice m r e))))
+            (recur (inc q) out)))))))
+
+(defn top-level-requires
+  "The libraries the require and use forms of `src` quote, outside strings and comments — vs-wasm-leg
+   ns_requires_raw's scan: code_text's lines joined by spaces, every `(require …)` / `(use …)` (clojure.core/
+   qualified or not) with at most one level of parentheses inside, then every lib quoted in it, `'a.b`, `'[a.b …]`,
+   `(quote a.b)`, `(quote [a.b …])`."
+  [src]
+  (let [s (str/join (map (fn [l] (str l " ")) (code-lines src)))
+        n (.-length s)]
+    (loop [i 0 out []]
+      (if (>= i n)
+        out
+        (if (= 40 (.charCodeAt s i))
+          (if-let [e (require-form-end s i n)]
+            (recur e (into out (quoted-libs (.slice s i e))))
+            (recur (inc i) out))
+          (recur (inc i) out))))))
+
+;; ── vs-wasm-leg ns_form_src, first_form_is_ns ────────────────────────────────────────────────────────────────────────
+
+(defn source-lines
+  "The lines of `src` as awk reads its records: split at each newline, a last line with no newline kept, none after
+   a final newline."
+  [src]
+  (let [n (.-length src)]
+    (loop [i 0 out []]
+      (if (>= i n)
+        out
+        (let [j (line-end src i n)]
+          (recur (inc j) (conj out (.slice src i j))))))))
+
+(defn- blanks-end
+  "The index of the first byte of `line` at or after `i` that is neither a space nor a tab."
+  [line i]
+  (let [n (.-length line)]
+    (loop [i i] (if (and (< i n) (let [c (.charCodeAt line i)] (or (= c 32) (= c 9)))) (recur (inc i)) i))))
+
+(defn- ns-line?
+  "awk /^[ \\t]*\\(ns([ \\t]|$)/"
+  [line]
+  (let [n (.-length line)
+        i (blanks-end line 0)]
+    (and (starts-at? line i "(ns")
+         (or (= n (+ i 3)) (let [c (.charCodeAt line (+ i 3))] (or (= c 32) (= c 9)))))))
+
+(defn- ns-form-line
+  "One line of ns_form_src's walk: [text depth ins done?] — the line's text up to a `;` outside a string (a `\\x`
+   kept with the byte after it), each bracket outside a string counted, stopping after the bracket that closes the
+   form (done?)."
+  [line d ins]
+  (let [n (.-length line)]
+    (loop [i 0 d d ins ins o []]
+      (if (>= i n)
+        [(str/join o) d ins false]
+        (let [c (.charCodeAt line i)]
+          (cond
+            ins (cond (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
+                      (= c 34) (recur (inc i) d false (conj o "\""))
+                      :else (recur (inc i) d ins (conj o (.slice line i (inc i)))))
+            (= c 34) (recur (inc i) d true (conj o "\""))
+            (= c 59) [(str/join o) d ins false]
+            (= c 92) (recur (+ i 2) d ins (conj o (.slice line i (min n (+ i 2)))))
+            :else (let [d (cond (or (= c 40) (= c 91) (= c 123)) (inc d)
+                                (or (= c 41) (= c 93) (= c 125)) (dec d)
+                                :else d)
+                        o (conj o (.slice line i (inc i)))]
+                    (if (= d 0) [(str/join o) d ins true] (recur (inc i) d ins o)))))))))
+
+(defn ns-form-src
+  "The source of the first line-leading `(ns …)` form of `src`, strings kept and comments dropped, one string per
+   line (the first line's leading blanks removed) — vs-wasm-leg ns_form_src; [] when no line starts one."
+  [src]
+  (let [ls (source-lines src)
+        start (loop [k 0] (cond (>= k (count ls)) nil (ns-line? (nth ls k)) k :else (recur (inc k))))]
+    (if (nil? start)
+      []
+      (loop [k start d 0 ins false out []]
+        (if (>= k (count ls))
+          out
+          (let [line (nth ls k)
+                line (if (= k start) (.slice line (blanks-end line 0) (.-length line)) line)
+                [text d ins done] (ns-form-line line d ins)]
+            (if done (conj out text) (recur (inc k) d ins (conj out text)))))))))
+
+(defn first-form-is-ns?
+  "Is the first line of `src` that is neither blank nor a `;` line (blank meaning spaces and tabs) a line-leading
+   `(ns …)` — vs-wasm-leg first_form_is_ns; false for a source with no such line."
+  [src]
+  (let [blank? (fn [line]
+                 (let [i (blanks-end line 0)]
+                   (or (= i (.-length line)) (= 59 (.charCodeAt line i)))))]
+    (if-let [line (first (remove blank? (source-lines src)))]
+      (ns-line? line)
+      false)))
+
+;; ── cljs-ns gitdeps ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+(defn- atom-text
+  "cljs-ns _atom_text: the text of a token or a kept string, else nil."
+  [x]
+  (cond (string? x) x
+        (and (vector? x) (= :str (nth x 0))) (nth x 1)
+        :else nil))
+
+(defn unescape
+  "cljs-ns _unescape: every backslash that escapes a byte other than a newline removed (re.sub(r'\\\\(.)', r'\\1', t))."
+  [t]
+  (let [n (.-length t)]
+    (loop [i 0 start 0 out []]
+      (cond
+        (>= i n) (str/join (conj out (.slice t start n)))
+        (and (= 92 (.charCodeAt t i)) (< (inc i) n) (not= 10 (.charCodeAt t (inc i))))
+        (recur (+ i 2) (inc i) (conj out (.slice t start i)))
+        :else (recur (inc i) start out)))))
+
+(defn- meta-map
+  "cljs-ns _meta_map: a ^meta form as {key text} — a map {:k v …} (a kept string's text unescaped), or a bare keyword
+   ^:k → {\":k\" \"true\"}."
+  [m]
+  (cond
+    (and (string? m) (str/starts-with? m ":")) {m "true"}
+    (coll-form? m "{")
+    (let [items (nth m 2) n (count items)]
+      (loop [k 0 out {}]
+        (if (>= k (dec n))
+          out
+          (let [key (atom-text (nth items k)) v (nth items (inc k)) val (atom-text v)]
+            (recur (+ k 2) (if (and (string? key) (some? val)) (assoc out key (if (vector? v) (unescape val) val)) out))))))
+    :else {}))
+
+(defn- spec-git-dep
+  "The [ns repo pin] one :require spec names, or nil (cljs-ns git_deps' body for one spec)."
+  [spec]
+  (when (and (coll-form? spec "[") (seq (nth spec 2)))
+    (let [items (nth spec 2)
+          h (first items)
+          [meta head] (if (and (vector? h) (= :meta (nth h 0))) [(meta-map (nth h 1)) (nth h 2)] [{} h])]
+      (when-not (or (not (string? head)) (str/starts-with? head ":") (contains? meta ":js"))
+        (let [opts (loop [k 1 o {}]
+                     (if (>= k (dec (count items)))
+                       o
+                       (let [key (atom-text (nth items k)) v (nth items (inc k)) val (atom-text v)]
+                         (recur (+ k 2) (if (and (string? key) (str/starts-with? key ":") (some? val))
+                                          (assoc o key (if (vector? v) (unescape val) val))
+                                          o)))))
+              pick (fn [ks] (some (fn [[from k]] (let [v (get (if (= from :meta) meta opts) k)] (when (and v (not= v "")) v))) ks))
+              repo (or (pick [[:meta ":git/repo"] [:opts ":git/repo"]]) "")
+              pin (or (pick [[:meta ":git/sha"] [:opts ":sha"] [:meta ":git/tag"] [:opts ":tag"] [:meta ":git/branch"] [:opts ":branch"]]) "")
+              repo (if (= repo "")
+                     (if-let [m (re-matches #"io\.(github|gitlab)\.([^.]+)\.(.+)" head)]
+                       (str "https://" (nth m 1) ".com/" (nth m 2) "/" (nth m 3))
+                       "")
+                     repo)]
+          (when-not (= repo "") [head repo pin]))))))
+
+(defn git-deps
+  "The git dependencies the first ns form of `src` names, its reader conditionals selected for `feature`: [ns repo
+   pin] each, each once — a :require spec whose lib symbol carries ^{:git/repo R :git/sha S} (or :git/tag,
+   :git/branch), whose options carry :git/repo / :sha / :tag / :branch, or whose lib is io.github.<user>.<repo> /
+   io.gitlab.<user>.<repo> (https://github.com/<user>/<repo>); none for a spec naming a JavaScript module (a string
+   head, ^:js) or naming no repo — cljs-ns git_deps."
+  [src feature]
+  (if-let [f (ns-form-of (strip-noise src true) true)]
+    (let [specs (reduce (fn [acc clause] (if (require-clause? clause) (into acc (rest (nth clause 2))) acc))
+                        [] (rest (select (nth f 2) feature)))]
+      (distinct-strings (keep spec-git-dep specs)))
+    []))
+
+;; ── cljs-ns scan ─────────────────────────────────────────────────────────────────────────────────────────────────────
+;; Python's \w is read as [A-Za-z0-9_] here, and every byte of a non-ASCII character as a word byte.
+
+(defn- w-byte? [c] (or (alpha? c) (and (>= c 48) (<= c 57)) (= c 95) (>= c 128)))
+
+(defn- name-start? [c] (or (alpha? c) (= c 95) (= c 36)))
+
+(defn- name-end
+  "The end of [\\w$]* from `i`."
+  [s i n]
+  (loop [j i] (if (and (< j n) (let [c (.charCodeAt s j)] (or (w-byte? c) (= c 36)))) (recur (inc j)) j)))
+
+(defn- free-before?
+  "(?<![\\w.$/-]) at `i`: the byte before is none of a word byte, `.`, `$`, `/`, `-`."
+  [s i]
+  (or (zero? i) (let [c (.charCodeAt s (dec i))] (not (or (w-byte? c) (= c 46) (= c 36) (= c 47) (= c 45))))))
+
+(defn- prefixed-names
+  "finditer of (?<![\\w.$/-])<lit>([A-Za-z_$][\\w$]*) over `s`: each name."
+  [s lit]
+  (let [n (.-length s) k (.-length lit)]
+    (loop [i 0 out []]
+      (if (> (+ i k) n)
+        out
+        (if (and (starts-at? s i lit) (free-before? s i) (< (+ i k) n) (name-start? (.charCodeAt s (+ i k))))
+          (let [e (name-end s (+ i k 1) n)] (recur e (conj out (.slice s (+ i k) e))))
+          (recur (inc i) out))))))
+
+(def ^:private implicit-js
+  ["Math" "JSON" "Date" "Number" "Object" "String" "Array" "Promise" "Symbol" "Error" "RegExp" "Boolean" "console"])
+
+(defn- implicit-globals
+  "finditer of (?<![\\w.$/-])(Math|JSON|…|console)/[A-Za-z_$] over `s`: each global's name."
+  [s]
+  (let [n (.-length s)]
+    (loop [i 0 out []]
+      (if (>= i n)
+        out
+        (let [g (when (free-before? s i)
+                  (some (fn [g] (let [k (.-length g)]
+                                  (when (and (starts-at? s i (str g "/")) (< (+ i k 1) n) (name-start? (.charCodeAt s (+ i k 1))))
+                                    g)))
+                        implicit-js))]
+          (if g (recur (+ i (.-length g) 2) (conj out g)) (recur (inc i) out)))))))
+
+(defn- goog-names
+  "finditer of (?<![\\w.$/-])(goog(?:\\.[A-Za-z_$][\\w$]*)+) over `s`."
+  [s]
+  (let [n (.-length s)]
+    (loop [i 0 out []]
+      (if (> (+ i 4) n)
+        out
+        (if (and (starts-at? s i "goog") (free-before? s i))
+          (let [e (loop [e (+ i 4)]
+                    (if (and (< (inc e) n) (= 46 (.charCodeAt s e)) (name-start? (.charCodeAt s (inc e))))
+                      (recur (name-end s (+ e 2) n))
+                      e))]
+            (if (> e (+ i 4)) (recur e (conj out (.slice s i e))) (recur (inc i) out)))
+          (recur (inc i) out))))))
+
+(defn- member-names
+  "finditer of \\(\\.-?([A-Za-z_$][\\w$]*) over `s`."
+  [s]
+  (let [n (.-length s)]
+    (loop [i 0 out []]
+      (if (>= (inc i) n)
+        out
+        (if (and (= 40 (.charCodeAt s i)) (= 46 (.charCodeAt s (inc i))))
+          (let [j (if (and (< (+ i 2) n) (= 45 (.charCodeAt s (+ i 2)))) (+ i 3) (+ i 2))]
+            (if (and (< j n) (name-start? (.charCodeAt s j)))
+              (let [e (name-end s (inc j) n)] (recur e (conj out (.slice s j e))))
+              (recur (inc i) out)))
+          (recur (inc i) out))))))
+
+(defn scan
+  "What the CLJS spellings of the sources `srcs` need from the runtime, one finding each, each once, in order —
+   cljs-ns scan: per source, `G <Name>` for each global js/Name, then each goog/global.Name, then each implicit js/
+   namespace (Math/floor …: `G Math`); `N goog.a.B` for each goog name; `M <name>` for each (.name / (.-name; `#` when
+   it holds #js."
+  [srcs]
+  (distinct-strings
+   (mapcat (fn [src]
+             (let [t (strip-noise src)]
+               (concat (map (fn [x] (str "G " x)) (prefixed-names t "js/"))
+                       (map (fn [x] (str "G " x)) (prefixed-names t "goog/global."))
+                       (map (fn [x] (str "G " x)) (implicit-globals t))
+                       (map (fn [x] (str "N " x)) (goog-names t))
+                       (map (fn [x] (str "M " x)) (member-names t))
+                       (when (str/includes? t "#js") ["#"]))))
+           srcs)))

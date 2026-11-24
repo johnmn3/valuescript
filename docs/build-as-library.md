@@ -368,7 +368,11 @@ then eve's bundle refused as records.py refuses it, exit 1), `java-closure` (two
 `join` (two runs; `--drop-forms=3` renumbering a run's modules in place), `calls-macro` (eve's 67 macros over six test
 files, none calling; over five crafted files: alias, refer, refer :all, a comment and a string, a look-alike
 namespace), `lib-mint` (a prelude; a crafted library with reader conditionals, splices, discards, metadata, `#vs/dialect`
-and a cut at 300 bytes): stdout, exit codes, stream directories and join outputs identical.
+and a cut at 300 bytes): stdout, exit codes, stream directories and join outputs identical. Its first in-process
+caller is the native front (2026-11-24, the native lane): `vs.main.build`'s windowed compile serves and mints THE
+LIBRARY STREAM through `served/lib-mint` and `served/join` — no process, no Python — under the bash's key and
+directory, so either front serves a stream the other minted (docs/chicory-selfhost/STATUS.md, "THE LIBRARY STREAM in
+vs.main").
 
 **SPEED (measured, wasmtime, records.py beside it).** Attributed by phase (`VS_RECORDS_TRACE=1` prints
 `RECORDS-PROF` totals; wasmtime's guest profiler writes nothing for a program that ends in `proc_exit`) and fixed at
