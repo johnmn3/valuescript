@@ -93,6 +93,34 @@ loop serves); Clojure 1.12.0 is the oracle for every semantic row, as for the Cl
 | B5    | SIMD: VS's link reads the `0xfd` prefix (`lk_inext`), the native lane's `ModC.java` translates it; byte scanning moves to it                                                                                                                                                                  | a module with SIMD links and runs under wasmtime and natively; 1BRC fold ms against B2's word-at-a-time                                                                                     |
 | B6    | Retire the byte view: the 479 files carrying `{:vs/lang true}`'s byte addressing, the 921 `.charCodeAt` sites and the toolchain's 204 byte-access sites move to binary values and cursors; `#bytes "<hex>"` reader; `#eve/i64` with 64-bit arithmetic over 32-bit halves for JS hosts         | the census at 0 byte-view sites; records.vs and the build tools re-measured against records.py (today 6-50x)                                                                                |
 
+### 5.1 The build tools are a named use case of B2 and B6
+
+The `.vs` build tools (records.vs, session-start.vs, vs-build.vs; `docs/build-as-library.md` §8) are byte-identical to
+the Python they replace and still 3-14x slower, and B2 and B6 must close that, not only 1BRC. MEASURED (the records
+port, 2026-11-24, wasmtime; native `vs-aot --host` about 1.4x faster):
+
+| verb                                   | records.vs | records.py |
+| -------------------------------------- | ---------- | ---------- |
+| check (whole tree)                     | 72.9 s     | 9.5 s      |
+| stamps                                 | 37.5 s     | 3.8 s      |
+| write --forms (eve group, 1,362 units) | 45.3 s     | 3.2 s      |
+| write whole-file (7 corpus files)      | 243 s      | 19.8 s     |
+| linkstream                             | 71 s       | ~4 s       |
+| evestream (full closure)               | 116 s      | ~5 s       |
+
+The port names the floor as the runtime's per-operation cost, not records.vs: a persistent map assoc ~45 µs, a vector
+conj ~9 µs, a lazy-seq step ~28 µs, a byte-string join piece ~7.5 µs, a byte in a loop ~0.5 µs; and `str` / `str/join`
+cannot be used on byte data (they read a string led by 0x01 as the symbol carrier's `\x01ns\x00name`, dropping the
+0x01 and reading a later 0x00 as `/`; bytes >= 0x80 pass unchanged — the coordinator's correction, re-derived in §7). So:
+
+- **B2** reads records, sources and module bytes through cursors and views (a record parsed as offsets into its file's
+  bytes, never a vector of line strings and a map per leaf), and its done bar adds: `records.vs check` within 2x of
+  records.py on the same tree.
+- **B6** moves the build tools off the byte-string view onto binary values and cursors, and its done bar adds: every
+  records.vs verb, session-start.vs's harvest and vs-build.vs's build within 2x of the Python on the same inputs, with
+  their outputs still byte-identical. Where the floor is a runtime cost (assoc, conj, lazy step), the fix is the
+  runtime's, named and measured.
+
 ## 6. B0 verdict: `spike/binary-native` read against §2-§3 (2026-11-23)
 
 The spike is six commits over main `6b3cda03e7` (2026-11-23 11:21-11:47 AM ET), written and never built or run: its J job

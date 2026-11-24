@@ -611,6 +611,21 @@
   [id]
   (-proc-end (value! [:proc :wait id])))
 
+(defn proc-open
+  "starts `argv` as proc-spawn does, with the streams `opts` names :pipe (any of :in :out :err — spawn only) open to this
+   program while the child runs: {:id n :in h :out h :err h}, a piped stream's handle (else nil) in the net family's
+   table — write the child's stdin with (net-write h data :text|:b64), read its stdout / stderr as it comes with
+   (net-read h max :text|:b64) (nil at its end), close each with (net-close h); proc-wait reaps the child"
+  [argv opts]
+  (let [v (value! [:proc :spawn (vec argv) (-proc-opts opts)])
+        h (fn [k] (when (get v k) (long (get v k))))]
+    {:id (long (get v "id")) :in (h "in") :out (h "out") :err (h "err")}))
+
+(defn proc-kill
+  "sends signal `sig` (a number; nil: SIGKILL) to the spawned child `id`"
+  ([id] (proc-kill id nil))
+  ([id sig] (value! [:proc :kill id sig])))
+
 ;; the core's task loop (core.vs THE TASK LOOP, L15 C24) waits through the host's `timer` op when the host serves one —
 ;; under a Worker the wrapper's setTimeout, under Node its event loop, under the wasmtime host its bridge's selector —
 ;; so the host keeps filing the program's other events (an http request, a socket) during the wait; never a busy wait.
