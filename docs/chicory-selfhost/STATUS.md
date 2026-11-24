@@ -7,7 +7,7 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 
 ## C2's direction, measured: keep THE LINK and make the native compile incremental; load records dynamically only for edits
 
-Three measurements after the C2 agent's report (this box, 2026-11-23/24 around midnight ET):
+Three measurements after the C2 agent's report (this box, 2026-11-23, before 7:05 PM ET — the clock's midnight was UTC's):
 - **Static linking lets the C compiler inline across records.** One program (`f1` = `inc`, a loop of `n` calls to
   `f1`) linked by `vs compile` and run natively: n = 1,000,000 → 24–25 ms; n = 20,000,000 → 24–36 ms. The 19 M extra
   calls cost 0–12 ms in all: GCC inlined `f1` and erased the loop. Records loaded one by one cannot be inlined into
