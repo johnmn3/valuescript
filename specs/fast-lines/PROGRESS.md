@@ -134,3 +134,47 @@ Correctness:
 
 No timing in this section passed the calm gate: load1 stayed 4–11 from 1:30 to 2:28 PM ET. Non-ASCII decoding is
 open: it needs a runtime row, see LANDING-utf8.md.
+
+## -z verification on J (2026-11-24, successor seat) — branch @ 65a4d131eefa
+
+J (j.slaa.us, 4 cores) cloned the branch fresh; the local box was under its exec write fault and its big-job
+lock, and the 17:05 ET rulings sent big jobs to J and made timing rows best-effort with load1 recorded
+(J load1 3.3–4.4 during the rows — informational, not calm). Logs: lines/seq1-j.log, seq2-j.log, discrim-j.log
+in the lane home (~/workspace/1brc-z/lines). Toolchain note: every build needs WABT 1.0.39 first on PATH
+(transform.py's wasm2wat rejects opcode 0x1f under 1.0.36); with it, all builds below are rc=0.
+
+Correctness, lane vs integration-tip base (the 5 lane files swapped to 6d7de39c9f sources, same probes,
+same data, byte-compare): lsprobe on u8 / bad8 / cronly / crlf — SAME; lsedge on edge.txt, modes ls and
+rl — SAME. All 7 lane builds and both base builds rc=0.
+
+Timing rows, 1 worker, in-program ms (sums exact wherever the run completed):
+
+| probe | data | result | µs/line |
+|---|---|---|---|
+| lc_lseq2 | g500k | count-ms 33,626 · sum-ms 46,187 | 67.3 / 92.4 |
+| lc_rl | g500k | ms 23,849 | 47.7 |
+| lc_split2 | g500k | count-ms 1,035 · sum-ms 1,788 | 2.1 / 3.6 |
+| lc_lseq2 | g5m | TRAP rc=134 at wall 234 s (wasm `unreachable`) | — |
+| lc_rl | g5m | ms 296,160 | 59.2 |
+| lc_split2 | g5m | count-ms 17,270 · sum-ms 28,881 | 3.5 / 5.8 |
+
+The reader rows sit at general-path cost on this tip, not the engaged cost the old lineage measured —
+consistent with the perf-eval finding that readLine's text-buffer path does not engage here (allocations
+at the base builder's level); the why is the main-perf lane's, not this lane's. The slurp+split-lines
+control (lc_split2) is unchanged, as expected.
+
+Two failures, both attributed by discriminator runs on J (discrim-j.log):
+
+- lc_rl and lc_lseq2 over edge.txt throw a NullPointerException (lane: forms 464/466) — and the tip-base
+  builds of the same probes throw the SAME NPE on the same file (base: forms 443/445). Pre-existing tip
+  behaviour on this CR-mixed, 150,000-byte-line corpus, NOT a lane regression; lsedge over the same file
+  is byte-identical lane vs base (above). The edge NPE rows must not be cited against the lane.
+- vanilla_stream on NK1 m5, J-built: RUN-TRIP form 3, IllegalArgumentException "Expected string, got
+  nil", in 2.3 s; a rerun with TMPDIR=/tmp set throws identically, so TMPDIR is not the discriminator.
+  The same branch's vanilla is proven = cfast at 1w/4w in the -z status above (other box); the J failure
+  is a vehicle/build artifact unattributed beyond that, and it is not a reader path. Evidence preserved
+  in runs/vanilla-tmpdir.{out,err} on J.
+
+lc4g on J: rc=0 — available 2147483647, skipped 4,699,999,900, tail-lines 4 ("tail-one" "tail-two"
+"tail-three" + the unterminated "tail-four-no-newline"), over the sparse 4,699,999,950-byte file.
+Corroborates the >4 GiB proof in the -z status above.
