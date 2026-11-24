@@ -2,16 +2,10 @@ vs-record 1
 name vs.analyzer/java-reify-site!
 source src/vs/analyzer.vs
 span sha256:85974e749757b3ff2ed9b35f871e27d85687388520e87efcb481598260772e35 204
-module fn fn.wasm sha256:6dbd94b81e02c44e6b1c902b12ea219c56a864eedd71cffc7d07a38fb15204de 1112 kind=1
+module fn fn.wasm sha256:0d3f7b41e78e7ef38baa0081cbda62db894d49f62694ccba143da26c027474d4 716 kind=1
 leaf fn 0 "--vs-reify/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "vs.analyzer-scope/-nameset-add"
-leaf fn 8 "vs.core/rt-drop-own"
-inline vs.analyzer-scope/nsc-add-def!
+leaf fn 3 "vs.analyzer-scope/nsc-add-def!"
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/agg-prim-hint?
 source src/vs/analyzer.vs
 span sha256:c89d0205daf764dff260d9db4594408533c12ba12200fa24c174f4f5c77177e8 1466
-module fn fn.wasm sha256:e6d439f580842b661f813e166c6ffa9ce73f7c1951641f32bc4182457f1e1128 3499 kind=1
+module fn fn.wasm sha256:022ed919266b69a083d72a2ed4e4c945d8c1dade5a61c0912ea636f9b7ccf5a4 4260 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "def"
 leaf fn 2 "values-equal"
@@ -12,6 +12,12 @@ leaf fn 5 "fn"
 leaf fn 6 "fn*"
 leaf fn 7 "vs.analyzer/num-ret-conv"
 leaf fn 8 "&"
-leaf fn 9 "vs.analyzer/num-param-conv"
+leaf fn 9 "vs.analyzer/num-ns?"
+leaf fn 10 "vs.analyzer/reader-symbol-meta"
+leaf fn 11 "tag"
+leaf fn 12 "vs.analyzer-scope/meta-get"
+leaf fn 13 "long"
+leaf fn 14 "double"
+inline vs.analyzer/num-param-conv
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

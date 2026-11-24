@@ -708,6 +708,21 @@ static void load_on(thr_t *th, wasmtime_context_t *cx, wasmtime_caller_t *caller
       last_exn_word = 0;
       tw = with_exn(cx, msg_of(err, trap));
       st = "ran-trapped";
+      /* VS_EMBED_TRAP_TRACE=1: a loaded record's trap's frames too, as the image's (below): `T <depth> <func index>
+         <module offset> <module name> <func name>` on stderr — a diagnostic, nothing is decided from them. MEASURED
+         before: a session record's `unreachable` (rest_flavor.vs `linked` row 7) reported no frame at all */
+      if (trap && getenv("VS_EMBED_TRAP_TRACE") && getenv("VS_EMBED_TRAP_TRACE")[0] == '1') {
+        wasm_frame_vec_t fr;
+        wasm_trap_trace(trap, &fr);
+        for (size_t i = 0; i < fr.size && i < 64; i++) {
+          const wasm_name_t *mn = wasmtime_frame_module_name(fr.data[i]), *fn = wasmtime_frame_func_name(fr.data[i]);
+          fprintf(stderr, "vs-embed: T %zu %u %zu %.*s %.*s\n", i, wasm_frame_func_index(fr.data[i]),
+                  wasm_frame_module_offset(fr.data[i]),
+                  mn && mn->size ? (int)mn->size : 1, mn && mn->size ? mn->data : "-",
+                  fn && fn->size ? (int)fn->size : 1, fn && fn->size ? fn->data : "-");
+        }
+        wasm_frame_vec_delete(&fr);
+      }
       /* a VS throw (model-migration U2.4 K2, R8): the answer is its word with the high bit set — the delta's `run` answers
        * a caught throw so (serve_frame's link flavor), and THE SESSION writes it as an E row of stage 5 with the image's
        * own report of it (boot.vs ses_exec, program/tripstr). A trap that carries no word (unreachable, a stack

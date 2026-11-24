@@ -726,6 +726,11 @@
    "boolean-array"
    "object-array"
    "bytes?"
+   ;; B1 (docs/binary-native.md §5): the binary value
+   "binary"
+   "binary?"
+   "binary-ubyte"
+   "slurp-bytes"
    "aset-byte"
    "aset-short"
    "aset-int"

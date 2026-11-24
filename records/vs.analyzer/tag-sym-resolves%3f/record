@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/tag-sym-resolves?
+source src/vs/analyzer.vs
+span sha256:ca083e4d6ffe9db0e4b188491fc79b8808fddf77572d7b359c62588ae2edb7f2 860
+module fn fn.wasm sha256:8071e49d4732e4e94cb62b2a9a88ab25c03aa81ff500916116ddc3c9f415a953 2978 kind=1
+leaf fn 0 "vs.analyzer/cljs-spelled"
+leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 3 "vs.analyzer/java-core-name"
+leaf fn 4 "vs.analyzer/text-core-name"
+leaf fn 5 "vs.analyzer/num-core-name"
+leaf fn 6 "vs.analyzer/core-var?"
+leaf fn 7 "vs.analyzer-scope/nsc-core-private?"
+leaf fn 8 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 9 "vs.analyzer/java-class-symbol"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 11 "vs.analyzer-scope/nsc-registered"
+leaf fn 12 "clojure.core"
+leaf fn 13 "values-equal"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

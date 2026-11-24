@@ -2,34 +2,23 @@ vs-record 1
 name vs.analyzer/sq-qualify
 source src/vs/analyzer.vs
 span sha256:b6b2424f6f6acddc1646b713aef723852458bd67bcd4f40afaf6ffe118958430 607
-module fn fn.wasm sha256:41df5e4deeb7db328d9d88c8d326be598b4cc17ec0bd4a5528ca3f546b1f49de 5376 kind=1
+module fn fn.wasm sha256:1f372bbca83ab9dcc4e98dcf5d2eba2139d57bedda0047249d027c86bbec14f1 3889 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 1 "vs.analyzer-scope/ns-context-abs"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 7 "/"
-leaf fn 8 "subs"
-leaf fn 9 "vs.analyzer/core-var?"
-leaf fn 10 "vs.macros/builtin-macro-name?"
-leaf fn 11 "syntax-quote"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.analyzer/sq-core-macro?"
-leaf fn 14 "--vs-exclude/"
-leaf fn 15 "str"
-leaf fn 16 "--vs-only-restricted"
-leaf fn 17 "--vs-only/"
-leaf fn 18 "clojure.core"
-leaf fn 19 "vs."
-leaf fn 20 "vs.analyzer/cljs-lowering?"
-leaf fn 21 "vs.analyzer-scope/nsc-import-get"
-leaf fn 22 "vs.analyzer-scope/dotted-class-name?"
-leaf fn 23 "vs.analyzer-scope/java-implicit-import"
-leaf fn 24 "vs.analyzer-scope/bare-class-name"
-inline vs.analyzer-scope/nsc-core-referred?
-inline vs.analyzer-scope/nsc-name
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 4 "/"
+leaf fn 5 "subs"
+leaf fn 6 "vs.analyzer/core-var?"
+leaf fn 7 "vs.macros/builtin-macro-name?"
+leaf fn 8 "syntax-quote"
+leaf fn 9 "values-equal"
+leaf fn 10 "vs.analyzer/sq-core-macro?"
+leaf fn 11 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 12 "clojure.core"
+leaf fn 13 "vs."
+leaf fn 14 "vs.analyzer/cljs-lowering?"
+leaf fn 15 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/sq-core?
 inline vs.analyzer/sq-split-qualified

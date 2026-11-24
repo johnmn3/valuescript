@@ -2,22 +2,19 @@ vs-record 1
 name vs.analyzer/cljs-string-route
 source src/vs/analyzer.vs
 span sha256:dce56a36d8e7f04826d975e9c35268bd74124e54f6f9120c6a37df6399f2c9ec 637
-module fn fn.wasm sha256:2d5b5edde681ccb182b55916a738367815ebaec7c9e4efb60855fee2cc95ffb2 1631 kind=1
+module fn fn.wasm sha256:6ce7579d95daa55e23927bbcf729e47290d4e1620f31ee9f367a3c6d2269bd66 1431 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "vs."
-leaf fn 8 "clojure.string/"
-leaf fn 9 "reverse"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.cljs.string/reverse-string"
-leaf fn 12 "replace"
-leaf fn 13 "vs.cljs.string/"
-leaf fn 14 "str"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs."
+leaf fn 5 "clojure.string/"
+leaf fn 6 "reverse"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.cljs.string/reverse-string"
+leaf fn 9 "replace"
+leaf fn 10 "vs.cljs.string/"
+leaf fn 11 "str"
 inline vs.analyzer/cljs-lowering?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

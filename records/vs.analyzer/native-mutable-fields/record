@@ -2,18 +2,16 @@ vs-record 1
 name vs.analyzer/native-mutable-fields
 source src/vs/analyzer.vs
 span sha256:372444e4563d0b09e6d11cc0313155152879fa5c895e2717c763e36c3a846dfd 956
-module fn fn.wasm sha256:6ff023883896cbd66d2fa3fcdfc406c446d121bfce0effbc21b3286e572c027d 3132 kind=1
+module fn fn.wasm sha256:6f8658c95dd2ca8b2c0dfdef8f577f66ac826150622dd590b8ed69a99eb4fe3c 1439 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/reader-symbol-meta"
-leaf fn 4 "scope-form-count"
-leaf fn 5 "mutable"
-leaf fn 6 "values-equal"
-leaf fn 7 "volatile-mutable"
-leaf fn 8 "unsynchronized-mutable"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/make-vector"
-inline vs.analyzer-scope/meta-get
+leaf fn 4 "mutable"
+leaf fn 5 "vs.analyzer-scope/meta-get"
+leaf fn 6 "volatile-mutable"
+leaf fn 7 "unsynchronized-mutable"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-vector"
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -18,15 +18,15 @@ b0+1155 2 6 13 7 90 and
 b0+1241 2 7 26 7 55
 b0+1247 2 7 36 7 54 vs.analyzer/str-last-slash
 b0+1499 2 7 26 7 55
-b0+1550 2 7 56 7 87 vs.analyzer-scope/nsc-name
-b0+1682 2 7 23 7 88
-b0+1686 2 7 18 7 89
-b0+1767 2 6 13 7 90 and
-b0+1853 2 8 30 8 64
-b0+1863 2 8 11 8 65 vs.analyzer/vs-compile-error!
-b0+1875 2 6 13 7 90 and
-b0+1876 2 9 22 9 41 vs.analyzer/accumulator-2
-b0+1892 2 9 11 9 42
-b0+1896 2 6 13 7 90 and
-b0+1897 2 3 5 10 17 cond
-b0+1904 0 0 0 0 0
+b0+1550 2 7 56 7 87
+b0+1556 2 7 23 7 88
+b0+1560 2 7 18 7 89
+b0+1641 2 6 13 7 90 and
+b0+1727 2 8 30 8 64
+b0+1737 2 8 11 8 65 vs.analyzer/vs-compile-error!
+b0+1749 2 6 13 7 90 and
+b0+1750 2 9 22 9 41 vs.analyzer/accumulator-2
+b0+1766 2 9 11 9 42
+b0+1770 2 6 13 7 90 and
+b0+1771 2 3 5 10 17 cond
+b0+1778 0 0 0 0 0

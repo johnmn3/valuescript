@@ -1,0 +1,9 @@
+=
+vs.core/prog-h-arr-bytes-str
+vs.core/rt-arr-kind
+vs.core/rt-bin-str
+vs.core/rt-bin?
+vs.core/rt-byte
+vs.core/rt-bytes
+vs.core/rt-num?
+vs.macros/defn-core

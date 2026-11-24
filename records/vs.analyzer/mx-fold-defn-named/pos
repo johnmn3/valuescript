@@ -4,7 +4,7 @@ b0+19 2 2 12 2 39
 b0+27 2 2 3 12 113
 b0+29 2 3 12 6 19
 b0+34 2 3 40 3 83
-b0+42 2 3 25 3 84 vs.analyzer/accumulator-1
+b0+42 2 -26 24 -26 44
 b0+54 2 3 12 6 19
 b0+75 2 4 18 4 39
 b0+77 2 4 23 4 38
@@ -16,10 +16,10 @@ b0+172 2 5 78 5 110
 b0+182 2 5 63 5 127 vs.analyzer/accumulator-2
 b0+184 2 5 111 5 126
 b0+262 2 5 63 5 127 vs.analyzer/accumulator-2
-b0+280 2 -4 16 -4 49 or
+b0+280 2 -26 18 -26 45
 b0+284 2 5 31 5 129
 b0+288 2 4 14 6 18
-b0+311 2 -17 15 -17 77
+b0+311 2 -24 13 -24 93 and
 b0+321 2 4 14 6 18
 b0+322 2 3 12 6 19
 b0+323 2 2 3 12 113
@@ -33,7 +33,7 @@ b0+397 2 8 31 8 106
 b0+401 2 7 16 12 111 vs.analyzer/accumulator-4
 b0+403 2 9 57 9 104
 b0+411 2 9 42 11 72 vs.analyzer/accumulator-3
-b0+413 2 10 83 10 115
+b0+413 2 -43 25 -43 42 vs.analyzer/lookup-macro
 b0+423 2 10 68 10 131 vs.analyzer/accumulator-2
 b0+425 2 10 116 10 130
 b0+457 2 10 68 10 131 vs.analyzer/accumulator-2
@@ -45,7 +45,8 @@ b0+511 2 9 31 11 73
 b0+515 2 7 16 12 111 vs.analyzer/accumulator-4
 b0+517 2 12 57 12 89
 b0+527 2 12 42 12 109 vs.analyzer/accumulator-2
-b0+529 2 12 90 12 108 vs.analyzer/mx-list-from
+b0+529 2 -20 74 -20 110 vs.analyzer/mx-sym-named?
+b0+612 2 12 90 12 108 vs.analyzer/mx-list-from
 b0+781 2 12 42 12 109 vs.analyzer/accumulator-2
 b0+799 2 12 31 12 110
 b0+803 2 7 16 12 111 vs.analyzer/accumulator-4

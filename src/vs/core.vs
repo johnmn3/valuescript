@@ -271,6 +271,7 @@
 (declare rt-hm-get3)
 (declare rt-bigint? rt-bind-fid rt-bind-pop rt-bind-push rt-bind-stack rt-blob-off rt-bool?)
 (declare rt-byte rt-bytes rt-bytes-all rt-call0 rt-call1 rt-call2)
+(declare rt-bin? rt-bin-of rt-bin-str rt-bin-len rt-bin-ubyte prog-h-bin-nth prog-h-bin-in?)   ;; B1: the binary value
 (declare rt-call3 rt-calln rt-cell-first rt-cell-rest rt-cell? rt-ch-code)
 (declare rt-ch-pr rt-char-code rt-char-of-code rt-char? rt-child-image rt-class-block-size)
 (declare rt-clo-mk0 rt-clo-mk1 rt-clo-mk2 rt-clo-mk3 rt-clo-mk4 rt-clo-name)
@@ -5254,6 +5255,8 @@
    (tuple-nth c i)
   (if (if (rt-num? i) (rt-bigint? i) true)
     (coll-nth-index-error i)
+    (if (rt-bin? c)
+      (prog-h-bin-nth c i)   ;; a binary's byte, signed (B1)
     (if (rt-text? c)
       ;; NaN or infinite: out of bounds, as the vector path; rt-str-char-at traps on those (uzp)
       (if (if (rt-bigint? i) false (if (rt-nan? i) true (not (rt-finite? i))))
@@ -5279,7 +5282,7 @@
           (if (prog-h-ea? c)
             (prog-h-ea-nth c i (rt-nil) false)   ;; an eventually-linear array (L09 C11)
             (let [f (prog-h-nth-method c)]
-              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i)))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
+              (if (rt-nil? f) (coll-nth-checked c i nil) (rt-call2 f c i))))))))))))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
 (defn prog--nth--3 [c i d]
   (if (if (= (type-byte c) 18) (rt-int32? i) false)   ;; a kernel VEC at an INT32 index first (as prog--nth--2)
    (if (if (< i 0) true (if (< i (rt-vcount c)) false true)) d (vector-nth2 c i))
@@ -5287,6 +5290,8 @@
     d
     (if (if (rt-num? i) (rt-bigint? i) true)
       (coll-nth-index-error i)
+      (if (rt-bin? c)
+        (if (prog-h-bin-in? c i) (prog-h-bin-nth c i) d)   ;; a binary's byte, signed (B1), else d
       (if (rt-text? c)
         ;; NaN or infinite: the not-found, as the vector path; rt-str-char-at traps on those (uzp)
         (if (if (rt-bigint? i) false (if (rt-nan? i) true (not (rt-finite? i))))
@@ -5311,7 +5316,7 @@
                       (coll-nth-checked c i d))
                     (rt-call3 f c i d))))   ;; an Indexed deftype: its own nth (prog-h-nth-method)
               (let [n (rt-seqn c k)]
-                (if (if (< i 0) true (if (< i n) false true)) d (rt-seqat c k (rt-idx (rt-trunc i))))))))))))))
+                (if (if (< i 0) true (if (< i n) false true)) d (rt-seqat c k (rt-idx (rt-trunc i)))))))))))))))
 ;; nth / get of a STRING (UP1 A1): its char at that code-point index — nth past either end throws as the total
 ;; path does, get answers nil (or not-found); anything else is the members' (`-c2-nth2` / `-c2-get3`)
 ;; get at 0 / 1 arguments (D70): Clojure throws ArityException. No row served the counts, so a call fell
@@ -7740,20 +7745,20 @@
 ;; before a pull of a view run: each pause cell's quota set to want, then the parked remainders drained, the latest
 ;; stage first (its outputs come before any later input of an earlier stage) — answers true when the run ended (a stage
 ;; or the reducing fn answered reduced: the completion is flushed into items), else false (the chunk may be full)
-;; The stages are COUNTED by the quota loop, not divided out of the record's length: `(quot (- (rt-hof-len r) 1) 5)`
-;; over the runtime's raw length trapped in `quot` on the first pull of every view (MEASURED, the probe pair over
-;; d5862b0a49: `(def s (sequence (comp (map g) (take 3)) [1 2 3 4 5 6]))` RUN-TRIP form 3 quot; fold_par_test and
-;; tatwd_u3_view_test walled the same way; CP17, which predates this fn, answers [10 20 30] with g called on 1 2 3)
+;; The stage count is prog--quot--2's (stream 5, the form the records hold): a bare `quot` over the record's raw length
+;; trapped on the first pull of every view (MEASURED, the probe pair over d5862b0a49: `(def s (sequence (comp (map g)
+;; (take 3)) [1 2 3 4 5 6]))` RUN-TRIP form 3 quot; 398a8bea37 on this lane counted the stages in the quota loop
+;; instead — the same defect fixed twice, one form kept at the merge of 2026-11-24)
 (defn prog-h-xv-resume [r items want]
-  (let [m (- (rt-hof-len r) 1)
-        k (loop [b 0 k 0]
-            (if (< b m)
-              (do (if (= 7 (rt-seqat r 3 b))
-                    (let [pc (rt-seqat r 3 (+ b 2))] (if (rt-nil? pc) nil (rt-acc-set pc 0 want)))
-                    nil)
-                  (recur (+ b 5) (+ k 1)))
-              k))]
-  (loop [st (- k 1)]
+  (let [m (- (rt-hof-len r) 1)]
+    (loop [b 0]
+      (if (< b m)
+        (do (if (= 7 (rt-seqat r 3 b))
+              (let [pc (rt-seqat r 3 (+ b 2))] (if (rt-nil? pc) nil (rt-acc-set pc 0 want)))
+              nil)
+            (recur (+ b 5)))
+        nil)))
+  (loop [st (- (prog--quot--2 (- (rt-hof-len r) 1) 5) 1)]
     (if (< st 0)
       false
       (let [b (* 5 st)
@@ -7769,7 +7774,7 @@
                     (prog-h-xv-cat-ix r (+ st 1) items payload j pc))]
             (if (prog-h-reduced? a)
               (do (prog-h-hof-xfdone r items) true)
-              (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false)))))))))
+              (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false))))))))
 ;; completion: each partition-all stage's open chunk (a partition-by's open run), in stage order, through the stages
 ;; after it into the run's reducing fn — the result unreduced after each, as Clojure's partition-all completion is
 ;; (unreduced (rf result v)) — answers the result (the caller then calls the reducing fn's own completion)
@@ -13068,6 +13073,50 @@
 (defn prog--bytes--6 [a b c d e f] (rt-bytes (prog--bytes--5 a b c d e) f))
 (defn prog--bytes--7 [a b c d e f g] (rt-bytes (prog--bytes--6 a b c d e f) g))
 (defn prog--bytes--8 [a b c d e f g h] (rt-bytes (prog--bytes--7 a b c d e f g) h))
+;; THE BINARY VALUE (B1, docs/binary-native.md §2 "Binary"; the kernel rows rt-bin-*, program_runtime.vs B1): a flat
+;; run of bytes, immutable, = another binary of the same bytes and never = a string, hashed by its bytes. `binary` joins
+;; its pieces' bytes into one — a piece a binary (its bytes), a number (one byte, `byte`'s low 8 bits), a byte array (its
+;; bytes) or a string (its UTF-8 bytes, nothing rendered); `binary?` the class test (`bytes?` stays Clojure's byte-array
+;; test); `count` its byte count; `nth` a byte SIGNED, -128..127, as Clojure reads a byte[]; `binary-ubyte` the same
+;; byte unsigned; `slurp-bytes` a file's bytes, byte-identical, which `spit` writes back verbatim. `bytes` and `byte` keep
+;; the byte view (a string) until B6 moves their callers.
+;;@arity binary 0+ binary? 1 binary-ubyte 2 slurp-bytes 1
+(defn prog-h-arr-bytes-str [a]
+  (let [n (prog--alength--1 a)]
+    (loop [i 0 acc ""]
+      (if (< i n) (recur (+ i 1) (rt-bytes acc (rt-byte (prog--aget--2 a i)))) acc))))
+(defn prog-h-bin-piece [x]
+  (if (rt-bin? x)
+    (rt-bin-str x)
+    (if (rt-num? x)
+      (rt-byte x)
+      (if (= (rt-arr-kind x) 1) (prog-h-arr-bytes-str x) (rt-bytes "" x)))))
+(defn prog--binary--0 [] (rt-bin-of ""))
+(defn prog--binary--1 [a] (rt-bin-of (prog-h-bin-piece a)))
+(defn prog--binary--2 [a b] (rt-bin-of (rt-bytes (prog-h-bin-piece a) (prog-h-bin-piece b))))
+(defn prog--binary--3 [a b c]
+  (rt-bin-of (rt-bytes (rt-bytes (prog-h-bin-piece a) (prog-h-bin-piece b)) (prog-h-bin-piece c))))
+(defn prog--binary--& [v]
+  (let [n (rt-vcount v)]
+    (loop [i 0 acc ""]
+      (if (< i n) (recur (+ i 1) (rt-bytes acc (prog-h-bin-piece (rt-seqat v 1 i)))) (rt-bin-of acc)))))
+(defn prog--binary?--1 [x] (rt-bin? x))
+(defn prog-h-bin-in? [b i]
+  (if (rt-num? i) (if (< i 0) false (< i (rt-bin-len b))) false))
+(defn prog-h-bin-nth [b i]
+  (if (prog-h-bin-in? b i)
+    (let [u (rt-bin-ubyte b i)] (if (< u 128) u (- u 256)))
+    (coll-nth-oob i)))
+(defn prog--binary-ubyte--2 [b i]
+  (if (prog-h-bin-in? b i) (rt-bin-ubyte b i) (coll-nth-oob i)))
+(defn prog--slurp-bytes--1 [f]
+  (let [p (prog--str--1 f)
+        r (wasi/path-read p)]
+    (if (rt-num? r)
+      (throw (if (= r 44)
+               (prog-h-throwable "java.io.FileNotFoundException" (prog--str--2 p " (No such file or directory)"))
+               (prog-h-throwable "java.io.IOException" (prog--str--4 "slurp-bytes: " p ": errno " r))))
+      (rt-bin-of r))))
 
 ;; keywords — the rows `keyword/1` `keyword/2` (UP1 A1): a program keyword is a value class of its own
 ;; (program-runtime.wat 'kwlf', its text ":name" / ":ns/name"), never a string — `rt-kw-of` answers the canonical keyword
@@ -13222,9 +13271,10 @@
 (defn char-count [x]
   (if (rt-text? x)
     (rt-text-count x)
+    (if (rt-bin? x) (rt-bin-len x)   ;; a binary's byte count (B1)
     (if (prog-h-ea? x)
       (prog-h-ea-alength x)   ;; an eventually-linear array's length (L09 C11)
-      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (count x)))))   ;; a LineRange's line count (c-speed Unit 1)
+      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (count x))))))   ;; a LineRange's line count (c-speed Unit 1)
 ;; subs is one body per arity, the names a program link reads for the analyzer's `vs.core/char-subs` (boot.wat
 ;; $st_pfind, step (0b)): the core keeps a single-arity member, so a two-arity defn served (subs s b) and tripped
 ;; (subs s b e) — MEASURED on the first slice-3 builder (ed9b2078): `(subs "abc" 1 2)` RUN-TRIP vs.core/char-subs
@@ -21716,7 +21766,7 @@
 (defn prog--count--1 [x]
   (let [f (prog-h-iface-method x "clojure.lang.Counted" "count")]
     (if (rt-nil? f)
-      (let [x (prog-h-jview x)] (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x)))))))
+      (let [x (prog-h-jview x)] (if (rt-bin? x) (rt-bin-len x) (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (count x))))))))
       (rt-call1 f x))))   ;; a Counted deftype: its own count, as RT.count calls .count()
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 
@@ -21855,7 +21905,7 @@
         (if (if (prog-h-nonzero32? own) (= (-c2-get3 (js/kr.runtime_deref cache) c (rt-nil)) own) false)
           own
           (let [b (rt-child-image c)
-                img (prog-h-kstat-bytes b (quot (rt-extcid-sha-off) 4) 8)]
+                img (prog-h-kstat-bytes b (prog--quot--2 (rt-extcid-sha-off) 4) 8)]
             (rt-kstat-free b)
             (prog-h-place-swap! cache (fn [m] (rt-passoc (rt-map0) c img)))
             img))))))

@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer/native-cell-local
 source src/vs/analyzer.vs
 span sha256:e11aa3403045614dbcab5d5badfdb25f00ae126b7c51d0751d3c1cd0a50e3d49 261
-module fn fn.wasm sha256:e6bce4c750f5f25793c353e191d6d31b0bfa6549a2fd7d53bf80c80428d79de5 1807 kind=1
+module fn fn.wasm sha256:15ac18c3e4cc2265281f188740342154758306e19a0304ab1fd060dfde058f19 1643 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
-leaf fn 1 "local"
-leaf fn 2 "values-equal"
-leaf fn 3 "--vs-cell"
-leaf fn 4 "str"
-leaf fn 5 "--vs-nativemut/"
-leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 1 "vs.analyzer-scope/bind-scope"
+leaf fn 2 "local"
+leaf fn 3 "values-equal"
+leaf fn 4 "--vs-cell"
+leaf fn 5 "str"
+leaf fn 6 "--vs-nativemut/"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/scope-local
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

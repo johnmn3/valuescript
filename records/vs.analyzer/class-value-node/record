@@ -2,20 +2,16 @@ vs-record 1
 name vs.analyzer/class-value-node
 source src/vs/analyzer.vs
 span sha256:1aa58c7a37b3e9a569d7ab37ac18e6df5a0aa7694f08377fc5a80fb870f1a400 387
-module fn fn.wasm sha256:46add1d0ac3d3d3632331fad659768cf9978ffb8d54335858680588ba2eb0e2f 1926 kind=1
-leaf fn 0 "subs"
-leaf fn 1 "."
-leaf fn 2 "values-equal"
-leaf fn 3 "/"
-leaf fn 4 "vs.core/prog-h-type-object"
-leaf fn 5 "vs.analyzer/__vs-internId"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/vs-analyze"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "scope-form-count"
-leaf fn 10 "vs.analyzer-scope/frame-create-form"
-leaf fn 11 "js-nth"
-inline vs.analyzer-scope/-last-dot
+module fn fn.wasm sha256:da9039092aec3c8acaf35df837173286629b5f0db688e1d9266c920cd3e381f0 1011 kind=1
+leaf fn 0 "vs.analyzer-scope/-last-dot"
+leaf fn 1 "subs"
+leaf fn 2 "/"
+leaf fn 3 "vs.core/prog-h-type-object"
+leaf fn 4 "vs.analyzer/__vs-internId"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/vs-analyze"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer-scope/form-vec-from-acc"
 inline vs.analyzer/form-vec
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

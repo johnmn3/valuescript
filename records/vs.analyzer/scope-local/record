@@ -2,10 +2,10 @@ vs-record 1
 name vs.analyzer/scope-local
 source src/vs/analyzer.vs
 span sha256:6916d6110fcd5ee621dcc1960d9f2248f339360d1e3cb719c39ffe46665806ec 174
-module fn fn.wasm sha256:09e68aafd069f98d673a7ff0f49fb147abc0f21b1ca623d6369a783d22cab6e1 722 kind=1
+module fn fn.wasm sha256:40036b755a78b1d7c9840b622273fc700f1fe588f24fbee1419f37def0376ece 690 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
-leaf fn 1 "local"
-leaf fn 2 "values-equal"
-inline vs.analyzer-scope/bind-scope
+leaf fn 1 "vs.analyzer-scope/bind-scope"
+leaf fn 2 "local"
+leaf fn 3 "values-equal"
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

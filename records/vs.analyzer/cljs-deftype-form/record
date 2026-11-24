@@ -2,23 +2,19 @@ vs-record 1
 name vs.analyzer/cljs-deftype-form
 source src/vs/analyzer.vs
 span sha256:26a190d14397d2aa22f9f50d135150d45a216501ddb6f486555c2619dfef5950 487
-module fn fn.wasm sha256:848f23b10408667831a8d490a3810061a73d363faaddfdc1de7d65e57d70b60f 1928 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "js-nth"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/cljs-type-part"
-leaf fn 8 "form-count"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "/"
-leaf fn 11 "str"
-leaf fn 12 "."
-leaf fn 13 "vs.analyzer/cljs-mutable-fields"
-leaf fn 14 "vs.macros/expand-cljs-deftype-leg"
-inline vs.analyzer-scope/nsc-name
+module fn fn.wasm sha256:e41f88e1967d671bcc9809a077dd57db3c043e127a094bafd2481ed1d1735a26 1728 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/cljs-type-part"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "."
+leaf fn 10 "vs.analyzer/cljs-mutable-fields"
+leaf fn 11 "vs.macros/expand-cljs-deftype-leg"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/form-slice

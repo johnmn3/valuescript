@@ -1,0 +1,10 @@
+vs-record 1
+name vs.core/prog-h-bin-in?
+source src/vs/core.vs
+span sha256:088b0e52140eedc77f7826d63a23e45d49b8f24e872af5901d53eb79d95e4ca3 92
+module fn fn.wasm sha256:c1a7cc23cca69554f7f1c18cbfec51d42cbbfaedbabf769f97aae3c93669eed5 543 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-bin-len"
+leaf fn 2 "less-than"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

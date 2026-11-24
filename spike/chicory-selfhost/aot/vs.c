@@ -1,27 +1,43 @@
 /*
  * vs — the `vs` command, natively (BUILD-CUTOVER §5 C7, §5a). In C, the one compiled piece outside the module
- * compiler: it finds the tree and the front, and execs the native launcher on the front with the vs.host bridge on.
- * Every decision about a command line — the verbs, their options, the composition, the compile, the run — is the
- * front's: vs.main (src/vs/main.vs), a ValueScript program. This file decides nothing a command means.
+ * compiler: it finds the tree and the front, keeps the front current, and execs the native launcher on it with the
+ * vs.host bridge on. Every decision about a command line — the verbs, their options, the composition, the compile,
+ * the run — is the front's: vs.main (src/vs/main.vs, its entry src/vs/main/front.vs), a ValueScript program. This
+ * file decides nothing a command means; it hashes files and starts processes.
  *
  *   vs [args...]
  *
- * exec: <aot>/out/vs-aot --host --inherit-env --env VSROOT=<tree> --env PWD=<cwd> --dir /::/ <front.wasm> args...
- * so the front runs native (its object built once by vs-aot's cache law and reused), reads its environment
- * (VSROOT, PWD and the variables vs.main reads), reaches the file system at `/`, runs other programs through the
- * bridge's proc family (aot/vs-bridge.h), and its exit code is this command's.
+ * exec: <aot>/out/vs-aot --host --inherit-env --env VSROOT=<tree> --env PWD=<cwd> --env VS_FRONT=<front.wasm>
+ *       --dir /::/ <front.wasm> args...
+ * so the front runs native (its object built once by vs-aot's cache law and reused), reads its environment, reaches
+ * the file system at `/`, runs other programs through the bridge's proc family (aot/vs-bridge.h), and its exit code
+ * is this command's.
  *
- * The tree: $VSROOT, else the one this executable was built from (-DVS_ROOT, aot/build.c). The front: $VS_FRONT,
- * else <tree>/src/vs/main/front.wasm.
+ * THE FRONT KEEPS ITSELF CURRENT, as the builder does: the front is compiled by a front. <cache>/front/ holds the
+ * current one (front.wasm, its front.names) and its manifest (front.sources: `<sha256> <path>` for every source its
+ * compile composed — `vs compile <entry> --print-sources`, the front's own answer). A launch hashes those files; all
+ * equal, the cached front runs. Any differing (or no cached front), the front is rebuilt by the cached front — or, the
+ * first time, by the committed seed <tree>/src/vs/main/front.wasm — with `vs compile <entry> -o …`, under a lock
+ * (<cache>/front/lock), published by rename, its manifest last. The seed need only be able to compile the entry; it
+ * is never run once a cached front exists.
+ *
+ * The tree: $VSROOT, else the one this executable was built from (-DVS_ROOT, aot/build.c). $VS_FRONT names a front
+ * to run as is (no manifest, no rebuild). The cache: vs-aot's ($VS_AOT_CACHE, else $XDG_CACHE_HOME/vs/aot, else
+ * $HOME/.cache/vs/aot).
  */
 #define _GNU_SOURCE
 #include <errno.h>
+#include <fcntl.h>
 #include <limits.h>
+#include <spawn.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
+#include "sha256.h"
 
 #ifndef VS_ROOT
 #define VS_ROOT ""
@@ -30,39 +46,197 @@
 #define VS_AOT_DIR ""
 #endif
 
-static int exists(const char *p) { struct stat st; return stat(p, &st) == 0; }
+extern char **environ;
+static char ROOT[PATH_MAX], AOT[PATH_MAX], CWD[PATH_MAX], ENVROOT[PATH_MAX + 16], ENVPWD[PATH_MAX + 16],
+            ENVFRONT[PATH_MAX + 64];
 
-int main(int argc, char **argv) {
-  const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
-  char frontp[PATH_MAX], aot[PATH_MAX], cwd[PATH_MAX], envroot[PATH_MAX + 16], envpwd[PATH_MAX + 16];
-  if (!root || !*root) root = VS_ROOT;
-  if (!aotdir || !*aotdir) aotdir = VS_AOT_DIR;
-  if (!*root) { fprintf(stderr, "vs: no tree (set VSROOT)\n"); return 64; }
-  if (!front || !*front) {
-    snprintf(frontp, sizeof frontp, "%s/src/vs/main/front.wasm", root);
-    front = frontp;
-  }
-  if (!exists(front)) { fprintf(stderr, "vs: no front at %s\n", front); return 74; }
-  snprintf(aot, sizeof aot, "%s/out/vs-aot", aotdir);
-  if (!getcwd(cwd, sizeof cwd)) { fprintf(stderr, "vs: the working directory: %s\n", strerror(errno)); return 71; }
-  snprintf(envroot, sizeof envroot, "VSROOT=%s", root);
-  snprintf(envpwd, sizeof envpwd, "PWD=%s", cwd);
-  char **av = calloc((size_t) argc + 12, sizeof *av);
+static int exists(const char *p) { struct stat st; return stat(p, &st) == 0; }
+static void die(int code, const char *what, const char *detail) {
+  fprintf(stderr, "vs: %s%s%s\n", what, detail ? ": " : "", detail ? detail : "");
+  exit(code);
+}
+static void cache_root(char *out, size_t n) {
+  const char *v = getenv("VS_AOT_CACHE");
+  if (v && *v) { snprintf(out, n, "%s", v); return; }
+  v = getenv("XDG_CACHE_HOME");
+  if (v && *v) { snprintf(out, n, "%s/vs/aot", v); return; }
+  v = getenv("HOME");
+  if (v && *v) { snprintf(out, n, "%s/.cache/vs/aot", v); return; }
+  die(71, "the cache", "no VS_AOT_CACHE, XDG_CACHE_HOME or HOME");
+}
+static void mkdirs(const char *path) {
+  char p[PATH_MAX];
+  snprintf(p, sizeof p, "%s", path);
+  for (char *c = p + 1; *c; c++)
+    if (*c == '/') { *c = 0; mkdir(p, 0755); *c = '/'; }
+  mkdir(p, 0755);
+}
+
+/* the front's argv in front of its own arguments: vs-aot, the loader options, the module. VS_FRONT names the module to
+ * the front itself: a front that runs a second process of itself (the test runner's bounded compiles, vs.main.test)
+ * starts that module, not the seed (2026-11-24: without it `vs test` compiled main_test in the seed — a front older than
+ * its --compile-core — and walled, rc 2). VSROOT, PWD and VS_FRONT are also set in this process's own environment,
+ * not only given to the loader: the front's children (proc-run, --inherit-env) inherit the process environment, and
+ * a child front with no VSROOT built /src/vs/kernel/wasm/valuescript.wasm (exit 66; the test walled, rc 1). */
+static int front_argv(char **av, const char *front) {
   int n = 0;
-  if (!av) return 71;
-  av[n++] = aot;
+  snprintf(ENVFRONT, sizeof ENVFRONT, "VS_FRONT=%s", front);
+  setenv("VSROOT", ROOT, 1);
+  setenv("PWD", CWD, 1);
+  setenv("VS_FRONT", front, 1);
+  av[n++] = AOT;
   av[n++] = "--host";
   av[n++] = "--inherit-env";
   av[n++] = "--env";
-  av[n++] = envroot;
+  av[n++] = ENVROOT;
   av[n++] = "--env";
-  av[n++] = envpwd;
+  av[n++] = ENVPWD;
+  av[n++] = "--env";
+  av[n++] = ENVFRONT;
   av[n++] = "--dir";
   av[n++] = "/::/";
   av[n++] = (char *) front;
+  return n;
+}
+
+/* run the front with `args` (a 0-terminated list), stdout to `out` (0: inherited) and stderr to `err`; its exit code */
+static int run_front(const char *front, char *const args[], const char *out, const char *err) {
+  char *av[34];
+  int n = front_argv(av, front);
+  for (int i = 0; args[i] && n < 33; i++) av[n++] = args[i];
+  av[n] = 0;
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  if (out) posix_spawn_file_actions_addopen(&fa, 1, out, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (err) posix_spawn_file_actions_addopen(&fa, 2, err, O_WRONLY | O_CREAT | O_APPEND, 0644);
+  pid_t pid;
+  int r = posix_spawn(&pid, AOT, &fa, 0, av, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  if (r != 0) die(74, AOT, strerror(r));
+  int st;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+}
+
+/* is the manifest's every file present with its recorded sha256? (no manifest: no) */
+static int manifest_current(const char *manifest) {
+  FILE *f = fopen(manifest, "r");
+  char line[PATH_MAX + 80], hex[65];
+  int n = 0, ok = 1;
+  if (!f) return 0;
+  while (ok && fgets(line, sizeof line, f)) {
+    line[strcspn(line, "\n")] = 0;
+    if (strlen(line) < 66 || line[64] != ' ') { ok = 0; break; }
+    if (!sha_file(line + 65, hex) || strncmp(hex, line, 64)) ok = 0;
+    n++;
+  }
+  fclose(f);
+  return ok && n > 0;
+}
+
+/* the manifest of the sources listed one per line in `list` (the front's --print-sources answer) */
+static int manifest_write(const char *list, const char *manifest) {
+  FILE *in = fopen(list, "r"), *out = fopen(manifest, "w");
+  char line[PATH_MAX + 8], hex[65];
+  int n = 0, ok = in && out;
+  while (ok && fgets(line, sizeof line, in)) {
+    line[strcspn(line, "\n")] = 0;
+    if (!*line) continue;
+    if (line[0] != '/' || !sha_file(line, hex)) { fprintf(stderr, "vs: the front's source %s cannot be read\n", line); ok = 0; break; }
+    fprintf(out, "%s %s\n", hex, line);
+    n++;
+  }
+  if (in) fclose(in);
+  if (out && fclose(out) != 0) ok = 0;
+  return ok && n > 0;
+}
+
+/* rebuild the front in <dir> with `builder`; 1 on success */
+static int rebuild(const char *dir, const char *builder, const char *entry) {
+  char tmp[PATH_MAX], list[PATH_MAX + 32], log[PATH_MAX + 32], wasm[PATH_MAX + 32], names[PATH_MAX + 32],
+       man[PATH_MAX + 32], dst[PATH_MAX + 32];
+  snprintf(tmp, sizeof tmp, "%s/build.%ld", dir, (long) getpid());
+  mkdirs(tmp);
+  snprintf(list, sizeof list, "%s/sources.txt", tmp);
+  snprintf(log, sizeof log, "%s/build.log", tmp);
+  snprintf(wasm, sizeof wasm, "%s/front.wasm", tmp);
+  snprintf(names, sizeof names, "%s/front.names", tmp);
+  snprintf(man, sizeof man, "%s/front.sources", tmp);
+  {
+    char *a[] = {"compile", (char *) entry, "--print-sources", 0};
+    int rc = run_front(builder, a, list, log);
+    if (rc != 0) { fprintf(stderr, "vs: the front's sources: exit %d (log %s)\n", rc, log); return 0; }
+  }
+  {
+    char *a[] = {"compile", (char *) entry, "-o", wasm, 0};
+    int rc = run_front(builder, a, log, log);
+    if (rc != 0 || !exists(wasm)) { fprintf(stderr, "vs: the front's compile: exit %d (log %s)\n", rc, log); return 0; }
+  }
+  if (!manifest_write(list, man)) { fprintf(stderr, "vs: the front's manifest (log %s)\n", log); return 0; }
+  snprintf(dst, sizeof dst, "%s/front.wasm", dir);
+  if (rename(wasm, dst) != 0) return 0;
+  snprintf(dst, sizeof dst, "%s/front.names", dir);
+  if (exists(names)) rename(names, dst);
+  else remove(dst);
+  snprintf(dst, sizeof dst, "%s/front.sources", dir);
+  if (rename(man, dst) != 0) return 0;
+  remove(list);
+  remove(log);
+  rmdir(tmp);
+  return 1;
+}
+
+int main(int argc, char **argv) {
+  const char *root = getenv("VSROOT"), *front = getenv("VS_FRONT"), *aotdir = getenv("VS_AOT_DIR");
+  char cache[PATH_MAX], dir[PATH_MAX + 16], cur[PATH_MAX + 32], man[PATH_MAX + 32], lock[PATH_MAX + 32],
+       entry[PATH_MAX + 32], seed[PATH_MAX + 32];
+  if (!root || !*root) root = VS_ROOT;
+  if (!aotdir || !*aotdir) aotdir = VS_AOT_DIR;
+  if (!*root) die(64, "no tree (set VSROOT)", 0);
+  snprintf(ROOT, sizeof ROOT, "%s", root);
+  snprintf(AOT, sizeof AOT, "%s/out/vs-aot", aotdir);
+  if (!getcwd(CWD, sizeof CWD)) die(71, "the working directory", strerror(errno));
+  snprintf(ENVROOT, sizeof ENVROOT, "VSROOT=%s", ROOT);
+  snprintf(ENVPWD, sizeof ENVPWD, "PWD=%s", CWD);
+  if (!front || !*front) {
+    cache_root(cache, sizeof cache);
+    snprintf(dir, sizeof dir, "%s/front", cache);
+    snprintf(cur, sizeof cur, "%s/front.wasm", dir);
+    snprintf(man, sizeof man, "%s/front.sources", dir);
+    snprintf(lock, sizeof lock, "%s/lock", dir);
+    snprintf(entry, sizeof entry, "%s/src/vs/main/front.vs", ROOT);
+    snprintf(seed, sizeof seed, "%s/src/vs/main/front.wasm", ROOT);
+    mkdirs(dir);
+    if (!(exists(cur) && manifest_current(man))) {
+      /* one rebuild at a time: a launch that finds the lock waits for it, then reads the manifest again */
+      for (;;) {
+        if (mkdir(lock, 0755) == 0) break;
+        if (errno != EEXIST) die(71, lock, strerror(errno));
+        struct timespec ts = {0, 100 * 1000 * 1000};
+        nanosleep(&ts, 0);
+      }
+      if (!(exists(cur) && manifest_current(man))) {
+        const char *builder = exists(cur) ? cur : seed;
+        if (!exists(builder)) { rmdir(lock); die(74, "no front to build the front with (the seed)", seed); }
+        fprintf(stderr, "vs: the front's sources changed; rebuilding it with %s\n", builder);
+        int ok = rebuild(dir, builder, entry);
+        if (!ok && builder == cur && exists(seed)) {
+          fprintf(stderr, "vs: rebuilding the front with the seed %s\n", seed);
+          ok = rebuild(dir, seed, entry);
+        }
+        if (!ok) { rmdir(lock); die(75, "the front was not rebuilt", 0); }
+      }
+      rmdir(lock);
+    }
+    front = cur;
+  }
+  if (!exists(front)) die(74, "no front", front);
+  char **av = calloc((size_t) argc + 14, sizeof *av);
+  if (!av) return 71;
+  int n = front_argv(av, front);
   for (int i = 1; i < argc; i++) av[n++] = argv[i];
   av[n] = 0;
-  execv(aot, av);
-  fprintf(stderr, "vs: %s: %s\n", aot, strerror(errno));
+  execv(AOT, av);
+  die(74, AOT, strerror(errno));
   return 74;
 }

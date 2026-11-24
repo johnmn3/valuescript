@@ -27,6 +27,6 @@ b0+1261 2 3 5 6 15 cond
 b0+1263 2 5 60 5 107
 b0+1265 2 5 94 5 106 vs.analyzer/try-show
 b0+1915 2 5 60 5 107
-b0+1919 2 -54 18 -54 28 vs.analyzer/vs-compile-error!
+b0+1919 2 -3 48 -3 68 vs.analyzer/vs-compile-error!
 b0+1931 2 3 5 6 15 cond
 b0+1936 0 0 0 0 0

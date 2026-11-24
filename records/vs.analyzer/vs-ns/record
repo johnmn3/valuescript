@@ -2,33 +2,34 @@ vs-record 1
 name vs.analyzer/vs-ns
 source src/vs/analyzer.vs
 span sha256:f25738eed5cba5c4d5bcba402191a62726551b8688f68da54cefb0a186a71337 1263
-module fn fn.wasm sha256:ab216fd93338d5e6d3a3a8696596d340c9b4fc34d63d832a03a828ef58d8116d 3644 kind=1
+module fn fn.wasm sha256:617ffa10f9f76262a6d98c8df929674a44b614b636887509e7a6d37e0e935796 2741 kind=1
 leaf fn 0 "vs.analyzer-scope/parse-ns-form"
 leaf fn 1 "Expected (ns ...) form"
 leaf fn 2 "vs.analyzer/host-throw-error"
 leaf fn 3 "make-ns-node"
-leaf fn 4 "vs.analyzer-scope/ns-context-abs"
-leaf fn 5 "nsc: not an NsContext (no NSCTX)"
-leaf fn 6 "ex-info"
-leaf fn 7 "throw-error"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.analyzer/opt-allow-unresolved"
-leaf fn 10 "vs.analyzer-scope/ns-registry"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.analyzer-scope/-list-append-off"
-leaf fn 14 "reset!"
-leaf fn 15 "vs.analyzer/ns-load-form"
-leaf fn 16 "vs.analyzer/vs-analyze"
-leaf fn 17 "vs.analyzer/accumulator-2"
-leaf fn 18 "vs.analyzer/form-vec"
-leaf fn 19 "vs.analyzer/js-module-refusal"
-leaf fn 20 "vs.analyzer/vs-foreign-nodes"
-inline vs.analyzer-scope/nsc-name
-inline vs.analyzer-scope/nsc-register!
-inline vs.analyzer-scope/nsc-wasm-modules
-inline vs.analyzer-scope/nsc-wit-modules
-inline vs.analyzer-scope/nsmod-count
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/opt-allow-unresolved"
+leaf fn 7 "vs.analyzer-scope/nsc-register!"
+leaf fn 8 "vs.analyzer/ns-load-form"
+leaf fn 9 "vs.analyzer/vs-analyze"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/form-vec"
+leaf fn 12 "vs.analyzer-scope/nsc-js-modules"
+leaf fn 13 "vs."
+leaf fn 14 "vs.analyzer-scope/nsmod-count"
+leaf fn 15 "greater-than"
+leaf fn 16 "java.lang.UnsupportedOperationException"
+leaf fn 17 "No JavaScript host on this runtime: "
+leaf fn 18 "vs.analyzer-scope/nsmod-at"
+leaf fn 19 "vs.analyzer-scope/nsmod-ns"
+leaf fn 20 " (vs/docs/architecture.md)"
+leaf fn 21 "str"
+leaf fn 22 "vs.analyzer/ns-op-throw"
+leaf fn 23 "vs.analyzer-scope/nsc-wasm-modules"
+leaf fn 24 "vs.analyzer-scope/nsc-wit-modules"
+leaf fn 25 "vs.analyzer/vs-foreign-nodes"
+inline vs.analyzer/js-module-refusal
 inline vs.analyzer/parse-ns-form
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

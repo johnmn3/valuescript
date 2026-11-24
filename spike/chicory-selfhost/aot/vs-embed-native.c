@@ -5,6 +5,10 @@
  *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] --dir <host>::<guest> [--dir …]
  *                   <image.wasm> <argv…>
  *
+ * vs-embed's argv is taken as it stands: its `-W <flag>` and `--cwasm <file>` are read and unused (natively every
+ * proposal is on, and the image's native object is vs-aot's, found by its cache law), so a caller written for vs-embed
+ * (scripts/vs-wasm-leg compile_session, toolchain/fast-loop, test-hosts/session/rest_flavor.vs) runs this unchanged.
+ *
  * The image is the native shared object of <image.wasm> — `vs-aot --build <image.wasm>`'s, found (or built) by the
  * launcher's cache law (--so names one instead). It runs on its own OS thread (the session thread) under vs-load's
  * WASI, its fd 0 this embedder's: the READ POINT (ABI §1). A request on our stdin is `<op> <id> <n>\n` + n bytes;
@@ -1685,6 +1689,8 @@ int main(int argc, char **argv) {
     else if (!strcmp(argv[i], "--exec-load") && i + 1 < argc) exec_load_abi = !strcmp(argv[++i], "abi");
     else if (!strcmp(argv[i], "--dir") && i + 1 < argc) { if (ndirs < 64) dirs[ndirs++] = argv[++i]; else ++i; }
     else if (!strcmp(argv[i], "-W") && i + 1 < argc) ++i;   /* wasmtime's engine flags: natively always on */
+    else if (!strcmp(argv[i], "--cwasm") && i + 1 < argc) ++i; /* vs-embed's precompiled image: the native object is
+                                                                 * the image (vs-aot's cache law), so the name is unused */
     else break;
   }
   if (i >= argc || !ndirs) {

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-macro-call
 source src/vs/analyzer.vs
 span sha256:636579c9708d3197b6026b32120213e226dca080a0dd06f819cd2f4b2e0f5afd 5583
-module fn fn.wasm sha256:f6bebc5e5e4a8988e5b1554517b2c9d9dd5e50175bd5e6585885d06670f3be1d 7241 kind=1
+module fn fn.wasm sha256:59e024264974428698fc22294769b0667b74ec0963a46e55ccfdd9fdd3363a3d 6892 kind=1
 leaf fn 0 "vs.analyzer/macro-head-name"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx-macro-for-head"
@@ -33,19 +33,14 @@ leaf fn 26 "form-count"
 leaf fn 27 "greater-than"
 leaf fn 28 "--vs-record/"
 leaf fn 29 "str"
-leaf fn 30 "vs.analyzer-scope/ns-context-abs"
-leaf fn 31 "nsc: not an NsContext (no NSCTX)"
-leaf fn 32 "ex-info"
-leaf fn 33 "throw-error"
-leaf fn 34 "vs.analyzer-scope/-nameset-add"
-leaf fn 35 "with-redefs"
-leaf fn 36 "var"
-leaf fn 37 "vs.analyzer/reader-symbol"
-leaf fn 38 "vs.analyzer/accumulator-2"
-leaf fn 39 "vs.analyzer/make-list"
-leaf fn 40 "vs.analyzer/mark-redef-vars!"
-leaf fn 41 "case"
-inline vs.analyzer-scope/nsc-add-def!
+leaf fn 30 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 31 "with-redefs"
+leaf fn 32 "var"
+leaf fn 33 "vs.analyzer/reader-symbol"
+leaf fn 34 "vs.analyzer/accumulator-2"
+leaf fn 35 "vs.analyzer/make-list"
+leaf fn 36 "vs.analyzer/mark-redef-vars!"
+leaf fn 37 "case"
 inline vs.analyzer/apply-macro
 inline vs.analyzer/def-meta-macro?
 inline vs.analyzer/local-head?

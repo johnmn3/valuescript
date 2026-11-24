@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 7 2 31 vs.core/prog-h-hier-class?
-b0+143 2 -60 65 -60 77
-b0+155 2 2 7 2 31 vs.core/prog-h-hier-class?
 b0+297 2 2 3 4 61
 b0+299 2 3 12 3 107
 b0+307 2 2 3 4 61

@@ -19,12 +19,12 @@
     (is (not= 233 (.charCodeAt "héllo" 1)))))
 
 (deftest hi-g13-02-subs-codepoint-offsets
-  (testing "subs slices by Unicode code points (measured), not bytes"
-    ;; (count "héllo") is 5 (code points), not 6 (bytes)
+  (testing "subs slices by UTF-16 units (B1, as Clojure), not bytes"
+    ;; (count "héllo") is 5 (UTF-16 units), not 6 (bytes)
     (is (= 5 (count "héllo")))
     (is (= "él" (subs "héllo" 1 3)))
     (is (= "é" (subs "héllo" 1 2)))
-    (is (= "😀" (subs "a😀b" 1 2)))))
+    (is (= "😀" (subs "a😀b" 1 3)))))   ;; UTF-16 units, as Clojure (B1): U+1F600 is two
 
 (deftest hi-g13-03-ascii-parity
   (testing "on pure-ASCII receivers the methods agree with JS UTF-16 results"

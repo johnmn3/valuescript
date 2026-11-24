@@ -2027,6 +2027,10 @@
          ;; lead byte participates, which is exactly the JS marker-string comparison).
          (wasm/when (wasm/bit-and (kernel/string_is_string a) (kernel/string_is_string b))
            (wasm/return (str_content_eq a b)))
+         ;; BINARY (B1, docs/binary-native.md §2): two binaries by their bytes; a binary is never = a string ($binp is false
+         ;; of every string, string_is_string of every binary)
+         (wasm/when (wasm/bit-and (binp a) (binp b))
+           (wasm/return (bin_eq a b)))
          ;; KEYWORDS (UP1 A1): by their text — a list node's inline copy is not the interned block; a keyword is no string
          (wasm/when (wasm/bit-and (pkwp a) (pkwp b))
            (wasm/return (str_content_eq a b)))
@@ -9056,6 +9060,9 @@
          (wasm/set! sb (coerce_str b))
          (wasm/set! n (kernel/string_length sa))
          (wasm/set! m (kernel/string_length sb))
+         ;; B1: text is held in one form — a lone high surrogate meeting a lone low one is the pair ($wtf8_join), so `=`
+         ;; and hash, which read bytes, read the content
+         (wasm/when (wtf8_pair sa n sb m) (wasm/return (wtf8_join sa n sb m)))
          ;; a result past the largest bitmap class is ONE leaf with both pieces copied
          ;; straight in; a smaller one is string_create's copy of a staging buffer, which is then released —
          ;; every `str` kept its staging buffer (and a long result a second, empty, leaf)
@@ -12692,6 +12699,15 @@
                    (wasm/i32-store a af)
                    (wasm/return)))))
            (sv_ccname v)
+           ;; THE SESSION's WRAPPER flavor ($vp_on): the name's Var holds the complete 'vfn ' — its read is the Var's value,
+           ;; never a second wrap over the by-name fn
+           (wasm/when (wasm/bit-and (wasm/> va 0) (vp_on nm))
+             (wasm/set! c 0)
+             (wasm/set! va 0))
+           ;; … and a linked rest name the session redefined (vl:): its read is a 'vfn ' over the Var's raw row — the
+           ;; by-name fn of the name would reach THE MEMBER, which wraps that row itself ($redef_var_ld)
+           (wasm/when (wasm/bit-and (wasm/> va 0) (vl_on nm))
+             (wasm/set! c 0))
            (wasm/set! f (ppblk 1314085197 1))
            ;; "make-fn-value"
            (wasm/i32-store (wasm/+ f 24)
@@ -13786,6 +13802,7 @@
              (kernel/xxh3_128 buf (wasm/+ n 7) out))
            (free_sized buf (wasm/+ n 8))
            (wasm/return out))
+         (wasm/when (binp x) (wasm/return (wide_bin x out)))   ;; a binary: its bytes (B1), apart from a string's
          (wasm/when (arr_kind x) (wasm/return (wide_ident x out)))   ;; a Java array: its identity
          (wasm/when (lzfam_p x) (wasm/set! x (lzall x)))
          (wasm/when (lvp x) (wasm/return (wide_lr x out)))   ;; a line view: the fold over its lines, walked in place (c-speed U2.2 LVp)
@@ -14103,9 +14120,14 @@
      ;; name (U2.3 producer 8's value half). A linked program's def roots are by-name values (cid a leaf), so its
      ;; answer is $fnval's, as before.
      ;; (3) $fnval.
+     ;; Arm (1) reads through `redef-vax` ($redef_var_ld): under THE SESSION, a linked rest name the session redefined (vl:)
+     ;; whose Var holds the raw row its wl: 'vfn ' wraps answers that 'vfn ', so a raw call of the value packs once.
+     ;; MEASURED (2026-11-24, probe3, rest_flavor.vs `linked` row 7): `(defn h0 [] (let [h vs.core/vs-disj] (h #{1 2} 7 8)))`,
+     ;; then a session request's `(defn vs-disj [coll & ks] …)`, then `(h0)` trapped `unreachable` in the redefined
+     ;; record's invoke.d3 — this export answered the raw row (two params, its rest packed) to a 3-arg call.
      (wasm/defn f614 {:export "prog:make-fn-value/1"} [name]
        (wasm/let [v 0 p 0]
-         (wasm/set! v (redef_var name))
+         (wasm/set! v (redef_var_ld name))
          (wasm/when v (wasm/return v))
          (wasm/set! p (vars/vr-find-str name))
          (wasm/when (wasm/bit-and (wasm/not= p 0) (closures/clo-is p))
@@ -14428,6 +14450,7 @@
          (wasm/set! ps (wasm/i32-load (wasm/+ f 24)))
          (wasm/when (wasm/zero? (irlist_p ps)) (wasm/return))   ;; multi-arity: not here
          (wasm/when (wasm/zero? (wasm/i32-load (wasm/+ ps 16))) (wasm/return))
+         (vp_first nm)   ;; THE SESSION: a name marked here for the first time is WRAPPER-flavored
          (wasm/drop
            (vars/vr-set (intern_leaf (va_key nm)) (cbox_i32 (wasm/i32-load (wasm/+ ps 16)))))
          ;; a WIDE single-arity rest defn — `(defn f [p0 … p(n-2) & r] …)`, nine or more params — is $masplit's wide rest
@@ -14508,6 +14531,7 @@
          ;; it passes its args as written; a pack here packed them twice (MEASURED with the var holding the name's read:
          ;; (#'f 1 2) → [:f ((1 2))], (#'g 1) → [:g 1 (nil)], (#'f 1 2 3 4) → [:f ((1 2 3 4))])
          (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
+         (wasm/when (vp_on nm) (wasm/return 0))   ;; WRAPPER flavor: the Var's 'vfn ' packs its own rest
          (uzp1 (vars/vr-find-str (va_key nm)))))
      ;; pack the args of a var call of a single-arity rest defn as va_call packs a by-name call (the rest as the
      ;; `(seq-rest …)` list, nil when none); the callee stays the var. Called from sv_callv (before its four-arg
@@ -14563,6 +14587,7 @@
                      (wasm/return)))))))
          (wasm/set! c (va_n callee))
          (wasm/when (wasm/<= c 0) (wasm/return))
+         (wasm/when (vl_on nm) (wasm/return))   ;; THE SESSION, a linked rest name it redefined: every session call stays raw
          (wasm/when (wasm/< n (wasm/- c 1)) (wasm/return))   ;; too few: as written
          ;; already packed (a lifted closure's body is walked again — MEASURED: paren's parts arrived wrapped
          ;; twice, `(func $id (((\"param\" …))))`): its last arg is the `(seq-rest …)` this rewrite writes
@@ -14578,6 +14603,10 @@
          ;; to the arm's true count c — the too-few check above already read c, so an
          ;; under-count call was left as written before this point.
          (wasm/set! pk (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 7 c))
+         ;; THE SESSION's WRAPPER flavor ($vp_on): the public Var holds the 'vfn ', the raw row its private leaf — the packed
+         ;; call takes the leaf, so it reaches the row the pack is shaped for
+         (wasm/when (wasm/zero? vn)
+           (wasm/when (vp_on nm) (wasm/i32-store (wasm/+ callee 24) (intern_leaf (va_leaf nm)))))
          (wasm/i32-store (wasm/+ x 28) (rest_args as pk))))
      ;; an args list [a0 … a(n-1)] as the c args of a rest-param fn: the first c-1 as they are, the rest as the list
      ;; `(seq-rest (cons a(c-1) (cons … nil)))` — nil when none
@@ -15005,7 +15034,11 @@
                (wasm/set! lift (dfs_liftable form))
                (wasm/if (wasm/= pass 1)
                  (wasm/when lift (wasm/drop (dfcount q)))
-                 (wasm/drop (dfmark (wasm/if lift 9 1) q)))))
+                 (wasm/do
+                   (wasm/drop (dfmark (wasm/if lift 9 1) q))
+                   ;; a defn's rest marks (not a defmacro's: its calls expand, never link)
+                   (wasm/when (wasm/zero? (dfs_eq hn (wasm/i64-const "0x6f7263616d666564") (wasm/i64-const "0x0") 8))
+                     (dfs_va form q lift))))))
            (wasm/return nsname))
          (wasm/when (dfs_eq hn (wasm/i64-const "0x65636e6f666564") (wasm/i64-const "0x0") 7)   ;; "defonce"
            (wasm/when (wasm/bit-and (wasm/= pass 2) (wasm/>= n 2))
@@ -20379,19 +20412,8 @@
      ;;     code — so no reentrant write rewrites them.
      ;; (d) NEVER ADOPTED: made once by its thread with the tally quiet (key_scratch's maker), freed by nothing, walked by
      ;;     nothing.
-     (wasm/defn- cas_scratch []
-       (wasm/let [b 0]
-         (wasm/set! b (kernel/thw_memo 5))
-         (wasm/when (wasm/zero? b)
-           (wasm/drop (kernel/tally_quiet_begin))
-           (wasm/set! b (alloc_sized 512))   ;; @0..191 a write's three images, @256..511 vr_find_user's probe leaf
-           (wasm/drop (kernel/tally_quiet_end))
-           (wasm/when (wasm/< b 0) (oom_atom))
-           (kernel/thw_memo_set 5 b))
-         b))
-     ;; one 64-B slot naming $v written at $s (k_extcid's slot writer, into the caller's scratch slot)
-     (wasm/defn- k_extcid_at {:return :none} [s v]
-       (kernel/slot_store_root s v))
+     ;; (cas_scratch: its defn stands at the module's end — the merge of 2026-11-24 moved this lane's added defns behind stream 5's appended block, so no landed index moves)
+     ;; (k_extcid_at: its defn stands at the module's end — the merge of 2026-11-24 moved this lane's added defns behind stream 5's appended block, so no landed index moves)
      (wasm/defn- kwrite [a v]
        (wasm/let [e 0 n 0 d 0 old 0]
          (wasm/set! e (cas_scratch))   ;; @0: atom_deref's copy of the atom's slot
@@ -21751,7 +21773,8 @@
          (wasm/set! hi 191)
          (wasm/set! w (wasm/select 2 (wasm/select 3 4 (wasm/<u b 240)) (wasm/<u b 224)))
          (wasm/when (wasm/= b 224) (wasm/set! lo 160))   ;; no overlong 3-byte form
-         (wasm/when (wasm/= b 237) (wasm/set! hi 159))   ;; no surrogate
+         ;; B1 (docs/binary-native.md §3.3): a lone surrogate (ED A0-BF xx, generalized UTF-8) is a character of its own,
+         ;; one UTF-16 unit, as Clojure's String holds one; a pair never stands as two halves ($wtf8_pair joins them)
          (wasm/when (wasm/= b 240) (wasm/set! lo 144))   ;; no overlong 4-byte form
          (wasm/when (wasm/= b 244) (wasm/set! hi 143))   ;; nothing past U+10FFFF
          (wasm/when (wasm/>u (wasm/+ i w) n) (wasm/return 1))
@@ -21783,7 +21806,8 @@
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i n))
              (wasm/set! w (utf8_width p n i))
-             (wasm/drop (accpush o (ch_intern (wasm/+ p i) w)))   ;; a CHAR (UP1 A1)
+             (wasm/drop (accpush o (u16_char p n (wasm/shl i 1))))   ;; a CHAR (UP1 A1): a UTF-16 unit (B1)
+             (wasm/when (wasm/= w 4) (wasm/drop (accpush o (u16_char p n (wasm/bit-or (wasm/shl i 1) 1)))))
              (wasm/set! i (wasm/+ i w))
              (wasm/br l)))
          o))
@@ -21829,14 +21853,9 @@
                    (wasm/br-if ds (wasm/not= (wasm/bit-and (wasm/i32-load8-u (wasm/+ pa s)) 192) 128))
                    (wasm/set! s (wasm/- s 1))
                    (wasm/br ls)))
-               (wasm/set! ca (utf8_cp pa na s))
-               (wasm/set! cb (utf8_cp pb nb s))
-               (wasm/set! d (wasm/- (utf16_unit ca 0) (utf16_unit cb 0)))
-               (wasm/when (wasm/zero? d)
-                 (wasm/set! d (wasm/- (utf16_unit ca 1) (utf16_unit cb 1))))
-               ;; malformed UTF-8 can decode two different byte runs alike: the bytes still order them, never 0
-               (wasm/when (wasm/zero? d) (wasm/set! d (wasm/select -1 1 (wasm/<u a b))))
-               (wasm/return d))
+               ;; B1: from there the two UTF-16 unit streams, unit by unit ($u16_cmp_from) — a lone high surrogate
+               ;; against a pair's equal high half reads on to the next unit, as String.compareTo does
+               (wasm/return (u16_cmp_from pa na pb nb s (wasm/select -1 1 (wasm/<u a b)))))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/- (utf16_len pa na n) (utf16_len pb nb n))))
@@ -22580,7 +22599,7 @@
          (wasm/set! n (kernel/string_length s))
          (wasm/when (wasm/zero? n) (wasm/return 0))
          (wasm/set! p (str_flat s))
-         (ch_intern p (utf8_width p n 0))))   ;; a CHAR (UP1 A1)
+         (u16_char p n 0)))   ;; a CHAR (UP1 A1): the first UTF-16 unit (B1)
      (wasm/defn f847 {:export "prog:vs.core/rt-compare"} [a b]
        (cbox_i32 (pcompare a b)))
      (wasm/defn f848 {:export "prog:vs.core/rt-sorted-map0"} []
@@ -22781,7 +22800,7 @@
              (wasm/i32-store (wasm/+ tab (wasm/shl i 2)) (pstr1 (seqat it k i)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         (wasm/set! r (pconcat_tab tab n))
+         (wasm/set! r (pconcat_txt tab n))   ;; B1: text, surrogate halves joined
          (free_sized tab (wasm/shl n 2))
          r))
      ;; a NAME closure (clo0(name): capc 0, its cid the name leaf) of a core fn whose n-ary call IS its
@@ -24780,7 +24799,7 @@
      ;; point as $str_chars walks them (a stray byte one char). The builder's own count and subs (cnt / sub1 / sub2, the
      ;; ground rows) stay byte-indexed: the compiler measures bytes. A run of ASCII moves 8 bytes a step.
      (wasm/defn- str_ccount [s]
-       (wasm/let [p 0 n 0 i 0 c 0 w 0]
+       (wasm/let [p 0 n 0 i 0 c 0 w 0 cw 0]
          (wasm/set! n (kernel/string_length s))
          ;; a STRING_LEAF past the largest bitmap class answers from its index word (THE INDEX WORD, below)
          (wasm/when (wasm/bit-and (six_leafp s) (wasm/>u n 10216))
@@ -24797,8 +24816,10 @@
                  (wasm/set! i (wasm/+ i 8))
                  (wasm/set! c (wasm/+ c 8))
                  (wasm/br l)))
-             (wasm/set! i (wasm/+ i (utf8_width p n i)))
-             (wasm/set! c (wasm/+ c 1))
+             ;; B1: UTF-16 units, as Clojure's count — a 4-byte sequence is two (its surrogates), any other character one
+             (wasm/set! cw (utf8_width p n i))
+             (wasm/set! i (wasm/+ i cw))
+             (wasm/set! c (wasm/+ c (wasm/select 2 1 (wasm/= cw 4))))
              (wasm/br l)))
          c))
      ;; the byte offset of char k of [p, p+n) — n for k the char count — or -1 past the end
@@ -24851,9 +24872,10 @@
            (wasm/unreachable))
          (wasm/set! n (kernel/string_length s))
          (wasm/set! p (str_flat s))
-         (wasm/set! bi (str_cpos s p n x))
-         (wasm/set! ei (str_cpos s p n y))
-         (leaf_of_buf (wasm/+ p bi) (wasm/- ei bi))))
+         ;; B1: b and e count UTF-16 units; a bound inside a 4-byte sequence cuts it into its surrogates ($u16_slice)
+         (wasm/set! bi (str_upos s p n x))
+         (wasm/set! ei (str_upos s p n y))
+         (u16_slice p bi ei)))
      ;; the char rows a user namespace's `count`, `subs` and clojure.string/index-of read through (core.vs char-count,
      ;; prog--vs-core--char-subs--2 / --3 — one body per arity, as a program link finds them — char-index-of; the
      ;; analyzer routes them there, UP1 A1): a string's chars; the builder's count / subs and the language's own
@@ -24960,7 +24982,7 @@
         (wasm/br l)))
     (box_bool 1)))
      (wasm/defn f1103m {:export "prog:vs.core/rt-str-cidx"} [s bi]
-       (wasm/let [p 0 n 0 k 0 i 0 c 0]
+       (wasm/let [p 0 n 0 k 0 i 0 c 0 w 0]
          (wasm/set! k (uzp bi))
          (wasm/set! n (kernel/string_length s))
          (wasm/set! p (str_flat s))
@@ -24968,8 +24990,10 @@
            (wasm/loop l
              (wasm/br-if d (wasm/>=u i k))
              (wasm/br-if d (wasm/>=u i n))
-             (wasm/set! i (wasm/+ i (utf8_width p n i)))
-             (wasm/set! c (wasm/+ c 1))
+             ;; B1: counted in UTF-16 units
+             (wasm/set! w (utf8_width p n i))
+             (wasm/set! i (wasm/+ i w))
+             (wasm/set! c (wasm/+ c (wasm/select 2 1 (wasm/= w 4))))
              (wasm/br l)))
          (cbox_i32 c)))
      ;; DYNAMIC BINDINGS for a linked PROGRAM (none in core.vs — MEASURED `RUN-TRIP push-thread-bindings`):
@@ -25099,7 +25123,14 @@
          (wasm/i32-store b f :offset 24)
          (wasm/i32-store b (wasm/i32-wrap-i64 (pint64 nf)) :offset 28)
          b))
-     (wasm/defn f936 {:export "prog:make-variadic-fn/2"} [f nf] (vfn_new f nf))
+     ;; a 'vfn ' f of the same fixed count is already that variadic fn: f itself. The image's own read of a linked rest name
+     ;; is `(make-variadic-fn (make-fn-value name) k)`, and make-fn-value answers the session's wl: 'vfn ' of count k for a
+     ;; redefined vl: name ($f614) — a second wrap would pack the rest twice
+     (wasm/defn f936 {:export "prog:make-variadic-fn/2"} [f nf]
+       (wasm/when (vfnp f)
+         (wasm/when (wasm/= (wasm/i32-load f :offset 28) (wasm/i32-wrap-i64 (pint64 nf)))
+           (wasm/return f)))
+       (vfn_new f nf))
      ;; the same fn object for core.vs's rows, which the corpus compiles without the link's pre-pass: a row's `(fn [& xs]
      ;; …)` would reach no invoke arm, so a row writes `(__vs-rt-vfn (fn [xs] …) 0)` — the fixed-arity lambda the corpus
      ;; lifts, packed as $sv_vlam packs a program's
@@ -25446,6 +25477,10 @@
          (wasm/when (wasm/= t 544502627) (wasm/return (wasm/i32-load b :offset 24)))   ;; constantly
          (wasm/when (wasm/= t 544106102)   ;; rest-param fn
            (wasm/set! v (accnew))
+           ;; a call of four to eight args reaches here as ONE argument, its CALL PACK ('pak ' — the u.d4-u.d8 members'
+           ;; Var route, apply-value-1 of redef-pack): its args are the call's, as the 'afn ' arm below reads them
+           (wasm/when (wasm/bit-and (wasm/= n 1) (pakp x))
+             (wasm/return (vfn_acc b (pak_acc x))))
            (wasm/when (wasm/> n 0) (wasm/drop (accpush v x)))
            (wasm/when (wasm/> n 1) (wasm/drop (accpush v y)))
            (wasm/when (wasm/> n 2) (wasm/drop (accpush v z)))
@@ -27136,7 +27171,7 @@
        (wasm/drop (byte_string b))
        (wasm/when (wasm/zero? (kernel/string_length a)) (wasm/return b))
        (wasm/when (wasm/zero? (kernel/string_length b)) (wasm/return a))
-       (scat a b))
+       (bcat a b))   ;; B1: bytes verbatim — $scat joins surrogate halves, a byte join never does
      ;; `(apply bytes pieces)` at any count (core.vs `prog-h-hof-apply`, the `__vs-rt-str-all` shape): every piece
      ;; checked, their bytes in ONE leaf ($pconcat_tab), the piece table released
      (wasm/defn- pbytes_all [it k n]
@@ -28025,6 +28060,7 @@
            (wasm/drop (vars/vr-set ik it))
            (wasm/drop (vars/vr-set uk (cbox_i32 (us_now))))
            (wasm/when (wasm/> (kernel/vec_count it) 2) (wasm/set! v (f940 it))))
+         (wasm/set! v (vp_publish nm v))   ;; THE SESSION's WRAPPER flavor: the row under its private leaf, a 'vfn ' here
          (wasm/drop (vars/vr-set k v))
          (redef_arm k v)))
      ;; THE SESSION: fn record $k's arity, from its def node $nd (an IRDef whose init is a single-arity IRFn: its params'
@@ -28599,10 +28635,11 @@
          (wasm/when (wasm/< k 0) (wasm/return nf))
          (wasm/set! n (kernel/string_length s))
          (wasm/set! p (str_flat s))
-         (wasm/set! b (str_cpos s p n k))
+         ;; B1: k counts UTF-16 units ($str_upos); unit k of a 4-byte sequence is one of its surrogates ($u16_char)
+         (wasm/set! b (str_upos s p n k))
          (wasm/when (wasm/< b 0) (wasm/return nf))
-         (wasm/when (wasm/>=u b n) (wasm/return nf))   ;; k is the char count: past the end
-         (ch_intern (wasm/+ p b) (utf8_width p n b))))
+         (wasm/when (wasm/>=u (wasm/shr-u b 1) n) (wasm/return nf))   ;; k is the unit count: past the end
+         (u16_char p n b)))
      (wasm/defn f1104 {:export "prog:vs.core/rt-sym?"} [x] (box_bool (is_sym_marker x)))
      (wasm/defn f1105 {:export "prog:vs.core/rt-klist?"} [x] (box_bool (klistp x)))
      (wasm/defn f1106 {:export "prog:vs.core/rt-kvec?"} [x] (box_bool (kvecp x)))
@@ -29602,16 +29639,7 @@
      ;; box: the callers' (>= e 0) skips the release, as for the cell holding -1. Rule 12's four for the table (16 KB,
      ;; thw_memo k 6): (a) ThreadUnsafe_THW_PIN_TAB, one instance a thread; (b) it holds epoch tokens, no value; (c) the
      ;; pin writes the word at d before any unpin reads it, never zeroed; (d) made once with the tally quiet, never freed.
-     (wasm/defn- pin_tab []
-       (wasm/let [b 0]
-         (wasm/set! b (kernel/thw_memo 6))
-         (wasm/when (wasm/zero? b)
-           (wasm/drop (kernel/tally_quiet_begin))
-           (wasm/set! b (alloc_sized 16384))   ;; 4,096 tokens of 4 B
-           (wasm/drop (kernel/tally_quiet_end))
-           (wasm/when (wasm/< b 0) (wasm/return 0))
-           (kernel/thw_memo_set 6 b))
-         b))
+     ;; (pin_tab: its defn stands at the module's end — the merge of 2026-11-24 moved this lane's added defns behind stream 5's appended block, so no landed index moves)
      (wasm/defn rk_ep_pin {:export "prog:vs.core/rt-epoch-pin"} []
        (wasm/let [t 0 d 0 b 0]
          (wasm/drop (kernel/tally_pin_enter))   ;; THE TALLY: the writer's pin, counted per thread (tally_handout reads it)
@@ -31461,6 +31489,10 @@
          (wasm/set! sh (coerce_str h))
          (wasm/set! lh (kernel/string_length sh))
          (wasm/set! n (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ (wasm/+ la lb) lc) ld) le) lf) lg) lh))
+         ;; B1: a part that may begin with a lone low surrogate joins as text ($scatn_txt: $pconcat_txt over the eight)
+         (wasm/when (wasm/bit-or (wasm/bit-or (wasm/bit-or (ed_lead sb lb) (ed_lead sc lc)) (wasm/bit-or (ed_lead sd ld) (ed_lead se le)))
+                                 (wasm/bit-or (wasm/bit-or (ed_lead sf lf) (ed_lead sg lg)) (ed_lead sh lh)))
+           (wasm/return (scatn_txt sa sb sc sd se sf sg sh)))
          ;; STRLEAF F1 (race-nk R6): one leaf of the exact size at every size, the pieces put straight in
          (wasm/set! stg (leaf_new n))
            (wasm/set! w (put_str (wasm/+ stg 24) w sa la))
@@ -90055,8 +90087,10 @@
                      (wasm/set! i (wasm/+ i 8))
                      (wasm/set! c (wasm/+ c 8))
                      (wasm/br l)))
-                 (wasm/set! i (wasm/+ i (utf8_width p n i)))
-                 (wasm/set! c (wasm/+ c 1))
+                 ;; B1: the count in UTF-16 units ($str_ccount's)
+                 (wasm/set! r (utf8_width p n i))
+                 (wasm/set! i (wasm/+ i r))
+                 (wasm/set! c (wasm/+ c (wasm/select 2 1 (wasm/= r 4))))
                  (wasm/br l)))
              (wasm/when (wasm/<u c 1073741824)
                (wasm/set! w (wasm/bit-or (wasm/shl c 2) 2)))))
@@ -90078,11 +90112,13 @@
          (wasm/i32-store t s :offset 4)
          (wasm/i32-store t c :offset 8)
          (wasm/i32-store t n :offset 12)
+         ;; B1: entry j is the position of UTF-16 unit 64j as $str_uwalk answers it — its character's byte offset << 1,
+         ;; | 1 when the unit is the low half of a 4-byte sequence
          (wasm/block d
            (wasm/loop l
              (wasm/i32-store (wasm/+ t (wasm/shl j 2)) i :offset 16)
              (wasm/br-if d (wasm/>=u j (wasm/shr-u c 6)))
-             (wasm/set! i (wasm/+ i (str_cbyte (wasm/+ p i) (wasm/- n i) 64)))
+             (wasm/set! i (str_uwalk p n i 64))
              (wasm/set! j (wasm/+ j 1))
              (wasm/br l)))
          t))
@@ -90241,9 +90277,11 @@
          ;; a string is written VERBATIM (vs/docs/abi.md): its bytes, whatever they are — $pstr1 would render a
          ;; 0x01-led one as a symbol (MEASURED on the base: `(spit f (char 1))` wrote 0 bytes); anything else as $pstr1
          ;; renders it. A STRING_LEAF's payload is written in place; any other string is copied out first.
-         (wasm/set! s (wasm/if (wasm/bit-and (wasm/>u x 65535) (kernel/string_is_string x)) x (pstr1 x)))
+         ;; A BINARY (B1) is written verbatim the same way: its payload in place — the write slurp-bytes pairs with.
+         (wasm/set! s (wasm/if (wasm/bit-and (wasm/>u x 65535) (wasm/bit-or (kernel/string_is_string x) (binp x))) x (pstr1 x)))
          (wasm/set! n (kernel/string_length s))
-         (wasm/if (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+         (wasm/if (wasm/bit-or (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+                               (binp s))
            (wasm/set! buf (wasm/+ s 24))
            (wasm/do
              (wasm/set! buf (alloc_sized (wasm/+ n 24)))
@@ -91891,7 +91929,7 @@
                (wasm/br qd))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br ql)))
-         (wasm/when v (wasm/return v))
+         (wasm/when v (wasm/return (vl_val name v)))   ;; THE SESSION, a redefined linked rest name: its raw callers' 'vfn '
          (wasm/when (wasm/zero? (img_fnp name)) (wasm/return (f1024 name)))
          (wasm/set! e (wasm/+ (tmemo 3 8192) (wasm/shl (wasm/bit-xor (wasm/shr-u (wasm/* name -1640531535) 22) 512) 3)))
          (wasm/set! c (wasm/i32-load e :offset 4))
@@ -91989,26 +92027,25 @@
      ;; Reduced from f ends the walk and is answered UNWRAPPED (Clojure's reduce). A rope is flattened once (str_flat's
      ;; copy, freed before the answer); a leaf or a keyword's text is read where it lies
      (wasm/defn rt_reduce_str {:export "prog:vs.core/rt-reduce-str"} [f init s seeded]
-       (wasm/let [p 0 n 0 i 0 w 0 acc 0 sd 0]
+       (wasm/let [p 0 n 0 i 0 w 0 acc 0 sd 0 e 0]
          (wasm/set! sd (ctruthy seeded))
          (wasm/set! n (kernel/string_length s))
          (wasm/when (wasm/zero? n)
            (wasm/return (wasm/if sd init (pcall0 f))))
          (wasm/set! p (str_flat s))
          (wasm/set! acc init)
+         ;; B1: the chars are UTF-16 units — e a unit position ($u16_next), a 4-byte sequence its two surrogates
          (wasm/when (wasm/zero? sd)
-           (wasm/set! w (utf8_width p n 0))
-           (wasm/set! acc (ch_intern p w))
-           (wasm/set! i w))
+           (wasm/set! acc (u16_char p n 0))
+           (wasm/set! e (u16_next p n 0)))
          (wasm/block d
            (wasm/loop l
-             (wasm/br-if d (wasm/>=u i n))
-             (wasm/set! w (utf8_width p n i))
-             (wasm/set! acc (pcall2 f acc (ch_intern (wasm/+ p i) w)))
+             (wasm/br-if d (wasm/>=u (wasm/shr-u e 1) n))
+             (wasm/set! acc (pcall2 f acc (u16_char p n e)))
              (wasm/when (rdcd_p acc)
                (wasm/set! acc (wasm/i32-load acc :offset 24))
                (wasm/br d))
-             (wasm/set! i (wasm/+ i w))
+             (wasm/set! e (u16_next p n e))
              (wasm/br l)))
          (wasm/when (wasm/not= p (wasm/+ s 24)) (free_sized p (wasm/+ n 1)))
          acc))
@@ -92136,7 +92173,535 @@
              (wasm/br l)))
          (re_release ps x)
          h))
-     ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
+     ;; ── B1 (docs/binary-native.md §5): TEXT IN UTF-16 UNITS, LONE SURROGATES HELD, THE BINARY VALUE ── begin — appended
+     ;; after every function the module had, so no function index moves.
+     ;; Text stays the UTF-8 bytes it is (a lone surrogate as its 3-byte generalized form, ED A0-BF xx; a pair never as
+     ;; two halves: $wtf8_pair / $wtf8_join / $pconcat_txt join them where text is joined), and Clojure's count, subs,
+     ;; nth, .charAt, seq and compare read it in UTF-16 units: a 4-byte sequence is two units, its surrogates; every
+     ;; other character ($utf8_width's partition: a well-formed sequence, a lone surrogate, a stray byte) one. A UNIT
+     ;; POSITION is e = (the character's byte offset << 1) | 1 when the unit is the low half of a 4-byte sequence.
+     ;; the position of the unit after the one at e
+     (wasm/defn- u16_next [p n e]
+       (wasm/let [o 0]
+         (wasm/set! o (wasm/shr-u e 1))
+         (wasm/when (wasm/bit-and e 1) (wasm/return (wasm/shl (wasm/+ o 4) 1)))
+         (wasm/when (wasm/>=u o n) (wasm/return (wasm/shl n 1)))
+         (wasm/when (wasm/= (utf8_width p n o) 4) (wasm/return (wasm/bit-or e 1)))
+         (wasm/shl (wasm/+ o (utf8_width p n o)) 1)))
+     ;; the UTF-16 unit at position e (a character's code point, or one surrogate of a 4-byte sequence's)
+     (wasm/defn- u16_unit_at [p n e]
+       (wasm/let [o 0 w 0 c 0]
+         (wasm/set! o (wasm/shr-u e 1))
+         (wasm/set! w (utf8_width p n o))
+         (wasm/set! c (cp_of (wasm/+ p o) w))
+         (wasm/when (wasm/= w 4) (wasm/return (utf16_unit c (wasm/bit-and e 1))))
+         c))
+     ;; the CHAR at position e: a character's canonical char, or the surrogate char of a 4-byte sequence's half
+     (wasm/defn- u16_char [p n e]
+       (wasm/let [o 0 w 0]
+         (wasm/set! o (wasm/shr-u e 1))
+         (wasm/set! w (utf8_width p n o))
+         (wasm/when (wasm/not= w 4) (wasm/return (ch_intern (wasm/+ p o) w)))
+         (ch_of_cp (utf16_unit (cp_of (wasm/+ p o) 4) (wasm/bit-and e 1)))))
+     ;; the position k units past position e of [p, p+n) — (n << 1) for the end — or -1 past it
+     (wasm/defn- str_uwalk [p n e k]
+       (wasm/let [i 0 w 0]
+         (wasm/set! i (wasm/shr-u e 1))
+         (wasm/when (wasm/bit-and e 1)
+           (wasm/when (wasm/zero? k) (wasm/return e))
+           (wasm/set! k (wasm/- k 1))
+           (wasm/set! i (wasm/+ i 4)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? k))
+             (wasm/when (wasm/>=u i n) (wasm/return -1))
+             (wasm/when (wasm/>=u k 8)
+               (wasm/when (wasm/<=u (wasm/+ i 8) n)
+                 (wasm/when (wasm/zero? (wasm/bit-and (wasm/i64-load (wasm/+ p i)) (wasm/i64-const "-9187201950435737472")))
+                   (wasm/set! i (wasm/+ i 8))
+                   (wasm/set! k (wasm/- k 8))
+                   (wasm/br l))))
+             (wasm/set! w (utf8_width p n i))
+             (wasm/when (wasm/= w 4)
+               (wasm/when (wasm/= k 1) (wasm/return (wasm/bit-or (wasm/shl i 1) 1)))
+               (wasm/set! k (wasm/- k 1)))
+             (wasm/set! k (wasm/- k 1))
+             (wasm/set! i (wasm/+ i w))
+             (wasm/br l)))
+         (wasm/shl i 1)))
+     ;; the position of unit k (k >= 0) of string s ([p, p+n) its bytes), -1 past the end: $str_cpos's routes in units —
+     ;; the walk, or a leaf past 10,216 bytes by its word (ASCII: unit k is byte k; a table: entry k >> 6, a walk of k & 63)
+     (wasm/defn- str_upos [s p n k]
+       (wasm/let [w 0]
+         (wasm/when (wasm/<u k 64) (wasm/return (str_uwalk p n 0 k)))
+         (wasm/when (wasm/<=u n 10216) (wasm/return (str_uwalk p n 0 k)))
+         (wasm/when (wasm/zero? (six_leafp s)) (wasm/return (str_uwalk p n 0 k)))
+         (wasm/set! w (six_class s p n))
+         (wasm/when (wasm/= w 1) (wasm/return (wasm/select (wasm/shl k 1) -1 (wasm/<=u k n))))
+         (wasm/when (wasm/= (wasm/bit-and w 3) 2)
+           (wasm/when (wasm/>u k (wasm/shr-u w 2)) (wasm/return -1))
+           (wasm/return (str_uwalk p n 0 k)))
+         (wasm/when (six_tblp s w)
+           (wasm/when (wasm/>u k (wasm/i32-load w :offset 8)) (wasm/return -1))
+           (wasm/return (str_uwalk p n (wasm/i32-load (wasm/+ w (wasm/shl (wasm/shr-u k 6) 2)) :offset 16) (wasm/bit-and k 63))))
+         (str_uwalk p n 0 k)))
+     ;; the text between unit positions bi <= ei of [p, ...) as a fresh leaf: a bound inside a 4-byte sequence keeps the
+     ;; half on its side as that surrogate's 3-byte form, as Clojure's subs answers a lone surrogate
+     (wasm/defn- u16_slice [p bi ei]
+       (wasm/let [bo 0 eo 0 st 0 pre 0 suf 0 len 0 stg 0 w 0]
+         (wasm/when (wasm/= bi ei) (wasm/return (leaf_of_buf p 0)))
+         (wasm/set! bo (wasm/shr-u bi 1))
+         (wasm/set! eo (wasm/shr-u ei 1))
+         (wasm/when (wasm/zero? (wasm/bit-or (wasm/bit-and bi 1) (wasm/bit-and ei 1)))
+           (wasm/return (leaf_of_buf (wasm/+ p bo) (wasm/- eo bo))))
+         (wasm/set! st bo)
+         (wasm/when (wasm/bit-and bi 1)
+           (wasm/set! pre 3)
+           (wasm/set! st (wasm/+ bo 4)))
+         (wasm/when (wasm/bit-and ei 1) (wasm/set! suf 3))
+         (wasm/set! len (wasm/+ (wasm/+ pre suf) (wasm/- eo st)))
+         (wasm/set! stg (alloc_sized (wasm/+ len 8)))
+         (wasm/when pre
+           (wasm/set! w (utf8_put (utf16_unit (cp_of (wasm/+ p bo) 4) 1) stg)))
+         (wasm/memory-copy (wasm/+ stg w) (wasm/+ p st) (wasm/- eo st))
+         (wasm/set! w (wasm/+ w (wasm/- eo st)))
+         (wasm/when suf
+           (wasm/set! w (wasm/+ w (utf8_put (utf16_unit (cp_of (wasm/+ p eo) 4) 0) (wasm/+ stg w)))))
+         (leaf_of_stg stg w (wasm/+ len 8))))
+     ;; the UTF-16 length of [p+s, p+n) by $utf8_width's partition
+     (wasm/defn- u16_len [p n s]
+       (wasm/let [u 0 w 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u s n))
+             (wasm/set! w (utf8_width p n s))
+             (wasm/set! u (wasm/+ u (wasm/select 2 1 (wasm/= w 4))))
+             (wasm/set! s (wasm/+ s w))
+             (wasm/br l)))
+         u))
+     ;; String.compareTo from byte s, a character start both texts share: at the first differing UTF-16 unit, the two
+     ;; units' difference; when one is a prefix of the other, the lengths' difference in units; tie — two byte runs
+     ;; that read as the same units (malformed UTF-8) — the bytes' order
+     (wasm/defn- u16_cmp_from [pa na pb nb s tie]
+       (wasm/let [ea 0 eb 0 ua 0 ub 0 d 0]
+         (wasm/set! ea (wasm/shl s 1))
+         (wasm/set! eb (wasm/shl s 1))
+         (wasm/block dn
+           (wasm/loop l
+             (wasm/br-if dn (wasm/>=u (wasm/shr-u ea 1) na))
+             (wasm/br-if dn (wasm/>=u (wasm/shr-u eb 1) nb))
+             (wasm/set! ua (u16_unit_at pa na ea))
+             (wasm/set! ub (u16_unit_at pb nb eb))
+             (wasm/when (wasm/not= ua ub) (wasm/return (wasm/- ua ub)))
+             (wasm/set! ea (u16_next pa na ea))
+             (wasm/set! eb (u16_next pb nb eb))
+             (wasm/br l)))
+         ;; the units left from each position: from its character, less the high half already read at a low half's
+         (wasm/set! d (wasm/- (wasm/- (u16_len pa na (wasm/shr-u ea 1)) (wasm/bit-and ea 1))
+                              (wasm/- (u16_len pb nb (wasm/shr-u eb 1)) (wasm/bit-and eb 1))))
+         (wasm/when (wasm/zero? d) (wasm/set! d tie))
+         d))
+     ;; byte i of string s: a STRING_LEAF's in place, any other string's through the kernel
+     (wasm/defn- sbyte [s i]
+       (wasm/when (wasm/= (wasm/i64-load s) (wasm/i64-const "-7523094288207667918"))   ;; STRING_LEAF_CID_LO
+         (wasm/return (wasm/i32-load8-u (wasm/+ (wasm/+ s 24) i))))
+       (pg_string_byte_at s i))
+     ;; 1 when string a ([0, na)) ends in a lone high surrogate (ED A0-AF xx) and string b ([0, nb)) begins with a lone
+     ;; low one (ED B0-BF xx): joined, the two halves are one 4-byte sequence
+     (wasm/defn- wtf8_pair [a na b nb]
+       (wasm/when (wasm/<u nb 3) (wasm/return 0))
+       (wasm/when (wasm/not= (sbyte b 0) 237) (wasm/return 0))
+       (wasm/when (wasm/<u na 3) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/bit-and (sbyte b 1) 240) 176) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/bit-and (sbyte b 2) 192) 128) (wasm/return 0))
+       (wasm/when (wasm/not= (sbyte a (wasm/- na 3)) 237) (wasm/return 0))
+       (wasm/when (wasm/not= (wasm/bit-and (sbyte a (wasm/- na 2)) 240) 160) (wasm/return 0))
+       (wasm/= (wasm/bit-and (sbyte a (wasm/- na 1)) 192) 128))
+     ;; the code point of the pair whose high half's last two bytes are h1 h2 and low half's l1 l2
+     (wasm/defn- wtf8_cp [h1 h2 l1 l2]
+       (wasm/+ 65536
+               (wasm/bit-or (wasm/shl (wasm/bit-or (wasm/shl (wasm/bit-and h1 15) 6) (wasm/bit-and h2 63)) 10)
+                            (wasm/bit-or (wasm/shl (wasm/bit-and l1 15) 6) (wasm/bit-and l2 63)))))
+     ;; a ([0, n)) and b ([0, m)) joined as one leaf, a's last three bytes and b's first three (a $wtf8_pair) as the
+     ;; pair's 4-byte sequence
+     (wasm/defn- wtf8_join [a n b m]
+       (wasm/let [pa 0 pb 0 r 0]
+         (wasm/set! pa (str_flat a))
+         (wasm/set! pb (str_flat b))
+         (wasm/set! r (leaf_new (wasm/- (wasm/+ n m) 2)))
+         (wasm/memory-copy (wasm/+ r 24) pa (wasm/- n 3))
+         (wasm/drop (utf8_put (wtf8_cp (wasm/i32-load8-u (wasm/+ pa (wasm/- n 2))) (wasm/i32-load8-u (wasm/+ pa (wasm/- n 1)))
+                                       (wasm/i32-load8-u (wasm/+ pb 1)) (wasm/i32-load8-u (wasm/+ pb 2)))
+                              (wasm/+ r (wasm/+ 24 (wasm/- n 3)))))
+         (wasm/memory-copy (wasm/+ r (wasm/+ 25 n)) (wasm/+ pb 3) (wasm/- m 3))
+         (leaf_seal r)))
+     ;; the n strings of table `tab` joined as TEXT: $pconcat_tab's copy when no two neighbours (empty pieces skipped) are
+     ;; a $wtf8_pair, else one staging pass that writes each such pair as its 4-byte sequence
+     (wasm/defn- pconcat_txt [tab n]
+       (wasm/let [i 0 p 0 q 0 pl 0 tot 0 m 0 stg 0 w 0 pf 0]
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! p (wasm/i32-load (wasm/+ tab (wasm/shl i 2))))
+             (wasm/set! pl (kernel/string_length p))
+             (wasm/set! tot (wasm/+ tot pl))
+             (wasm/when pl
+               (wasm/when q
+                 (wasm/when (wtf8_pair q (kernel/string_length q) p pl)
+                   (wasm/set! tot (wasm/- tot 2))
+                   (wasm/set! m 1)))
+               (wasm/set! q p))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/when (wasm/zero? m) (wasm/return (pconcat_tab tab n)))
+         (wasm/set! stg (alloc_sized (wasm/+ tot 8)))
+         (wasm/set! i 0)
+         (wasm/set! q 0)
+         (wasm/block d2
+           (wasm/loop l2
+             (wasm/br-if d2 (wasm/>= i n))
+             (wasm/set! p (wasm/i32-load (wasm/+ tab (wasm/shl i 2))))
+             (wasm/set! pl (kernel/string_length p))
+             (wasm/set! m 0)
+             (wasm/when pl
+               (wasm/when q (wasm/set! m (wtf8_pair q (kernel/string_length q) p pl)))
+               (wasm/if m
+                 (wasm/do
+                   (wasm/set! pf (str_flat p))
+                   (wasm/drop (utf8_put (wtf8_cp (wasm/i32-load8-u (wasm/+ stg (wasm/- w 2))) (wasm/i32-load8-u (wasm/+ stg (wasm/- w 1)))
+                                                 (wasm/i32-load8-u (wasm/+ pf 1)) (wasm/i32-load8-u (wasm/+ pf 2)))
+                                        (wasm/+ stg (wasm/- w 3))))
+                   (wasm/memory-copy (wasm/+ stg (wasm/+ w 1)) (wasm/+ pf 3) (wasm/- pl 3))
+                   (wasm/set! w (wasm/+ w (wasm/- pl 2))))
+                 (wasm/set! w (put_str stg w p pl)))
+               (wasm/set! q p))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l2)))
+         (leaf_of_stg stg w (wasm/+ tot 8))))
+     ;; `(bytes a b)`'s join: $scat's copy without its surrogate join — bytes verbatim
+     (wasm/defn- bcat [a b]
+       (wasm/let [n 0 m 0 stg 0 w 0]
+         (wasm/set! n (kernel/string_length a))
+         (wasm/set! m (kernel/string_length b))
+         (wasm/set! stg (leaf_new (wasm/+ n m)))
+         (wasm/set! w (put_str (wasm/+ stg 24) 0 a n))
+         (wasm/drop (put_str (wasm/+ stg 24) w b m))
+         (leaf_seal stg)))
+     ;; ── THE BINARY VALUE (docs/binary-native.md §2 "Binary"; B0's verdict on spike/binary-native's D1): a flat run of
+     ;; bytes, immutable, value-equal, never = text. STRING_LEAF's layout under its own type-CID — @0 the CID (LO
+     ;; 0xC1C2C3C462797465, its low i32 the typekey 'byte' 0x62797465; HI 0xC8C8C8C8C8C8C8C8), @16 the byte count, @20 0,
+     ;; @24 the bytes — so string_is_string (a CID compare) refuses it and every string arm passes it by. Built here, in the
+     ;; port (alloc_sized, as $leaf_new builds a string), so no kernel source moves. A byte reads signed in a program
+     ;; (core.vs nth), unsigned through rt-bin-ubyte.
+     (wasm/defn- binp [x]
+       (wasm/when (wasm/<=u x 65535) (wasm/return 0))
+       (wasm/when (wasm/>u (wasm/+ x 24) (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+       (wasm/= (wasm/i64-load x) (wasm/i64-const "-4484807030674459547")))
+     ;; a binary of len bytes, every header field written (rule 12); the caller writes the bytes @+24
+     (wasm/defn- bin_new [len]
+       (wasm/let [r 0]
+         (wasm/set! r (alloc_sized (wasm/+ len 24)))
+         (wasm/i64-store r (wasm/i64-const "-4484807030674459547"))
+         (wasm/i64-store r (wasm/i64-const "-3978709506094217016") :offset 8)
+         (wasm/i32-store r len :offset 16)
+         (wasm/i32-store r 0 :offset 20)
+         r))
+     (wasm/defn- bin_eq [a b]
+       (wasm/let [n 0 i 0]
+         (wasm/set! n (wasm/i32-load a :offset 16))
+         (wasm/when (wasm/not= n (wasm/i32-load b :offset 16)) (wasm/return 0))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>=u i n))
+             (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ a (wasm/+ 24 i))) (wasm/i32-load8-u (wasm/+ b (wasm/+ 24 i))))
+               (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         1))
+     ;; a binary's wide hash: the hash of eve's one bytes scalar, [EE DB 28][len varint][bytes] (docs/binary-native.md
+     ;; §7.1.2; eve serialize.cljc FAST_TAG_BYTES, FORMAT-V1 §3's bytes node with the magic in front) — the same image a
+     ;; slab block, an atom's value, a map key and a flat chunk (less the magic) carry, so a binary and the string of the
+     ;; same bytes (tag 5 / 6) hash apart, and two binaries of the same bytes alike. The varint is unsigned LEB128: 1-5
+     ;; bytes for a 32-bit count, inside the buffer's 8 bytes of header room
+     (wasm/defn- wide_bin [x out]
+       (wasm/let [n 0 buf 0 p 0 v 0]
+         (wasm/set! n (wasm/i32-load x :offset 16))
+         (wasm/set! buf (alloc_sized (wasm/+ n 8)))
+         (wasm/i32-store8 buf 238)
+         (wasm/i32-store8 (wasm/+ buf 1) 219)
+         (wasm/i32-store8 (wasm/+ buf 2) 40)
+         (wasm/set! p (wasm/+ buf 3))
+         (wasm/set! v n)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/<u v 128))
+             (wasm/i32-store8 p (wasm/bit-or (wasm/bit-and v 127) 128))
+             (wasm/set! p (wasm/+ p 1))
+             (wasm/set! v (wasm/shr-u v 7))
+             (wasm/br l)))
+         (wasm/i32-store8 p v)
+         (wasm/set! p (wasm/+ p 1))
+         (wasm/memory-copy p (wasm/+ x 24) n)
+         (kernel/xxh3_128 buf (wasm/+ (wasm/- p buf) n) out)
+         (free_sized buf (wasm/+ n 8))
+         out))
+     (wasm/defn f1401a {:export "prog:vs.core/rt-bin?"} [x] (box_bool (binp x)))
+     ;; a binary of x's bytes: a binary itself, a string its bytes (copied, nothing rendered); anything else the cast's
+     ;; exception
+     (wasm/defn f1401b {:export "prog:vs.core/rt-bin-of"} [x]
+       (wasm/let [n 0 p 0 r 0]
+         (wasm/when (binp x) (wasm/return x))
+         (wasm/when (wasm/zero? (wasm/bit-and (wasm/>u x 65535) (kernel/string_is_string x)))
+           (pthrow_cast x)
+           (wasm/unreachable))
+         (wasm/set! n (kernel/string_length x))
+         (wasm/set! p (str_flat x))
+         (wasm/set! r (bin_new n))
+         (wasm/memory-copy (wasm/+ r 24) p n)
+         r))
+     ;; the string of a binary's bytes (the byte join's piece, the byte view's bridge)
+     (wasm/defn f1401c {:export "prog:vs.core/rt-bin-str"} [x]
+       (wasm/when (wasm/zero? (binp x)) (pthrow_cast x) (wasm/unreachable))
+       (leaf_of_buf (wasm/+ x 24) (wasm/i32-load x :offset 16)))
+     (wasm/defn f1401d {:export "prog:vs.core/rt-bin-len"} [x]
+       (wasm/when (wasm/zero? (binp x)) (pthrow_cast x) (wasm/unreachable))
+       (cbox_i32 (wasm/i32-load x :offset 16)))
+     ;; byte i of a binary, unsigned 0..255 — the caller checked 0 <= i < its count
+     (wasm/defn f1401e {:export "prog:vs.core/rt-bin-ubyte"} [x i]
+       (wasm/let [k 0]
+         (wasm/when (wasm/zero? (binp x)) (pthrow_cast x) (wasm/unreachable))
+         (wasm/set! k (uzp i))
+         (wasm/when (wasm/bit-or (wasm/< k 0) (wasm/>= k (wasm/i32-load x :offset 16))) (wasm/unreachable))
+         (cbox_i32 (wasm/i32-load8-u (wasm/+ x (wasm/+ 24 k))))))
+     ;; 1 when string s (l bytes) may begin with a lone low surrogate: at least 3 bytes, the first 0xED
+     (wasm/defn- ed_lead [s l]
+       (wasm/when (wasm/<u l 3) (wasm/return 0))
+       (wasm/= (sbyte s 0) 237))
+     ;; $scatn's eight parts joined as text ($pconcat_txt), the table released
+     (wasm/defn- scatn_txt [a b c d e f g h]
+       (wasm/let [tab 0 r 0]
+         (wasm/set! tab (alloc_sized 32))
+         (wasm/i32-store tab a)
+         (wasm/i32-store tab b :offset 4)
+         (wasm/i32-store tab c :offset 8)
+         (wasm/i32-store tab d :offset 12)
+         (wasm/i32-store tab e :offset 16)
+         (wasm/i32-store tab f :offset 20)
+         (wasm/i32-store tab g :offset 24)
+         (wasm/i32-store tab h :offset 28)
+         (wasm/set! r (pconcat_txt tab 8))
+         (free_sized tab 32)
+         r))
+     ;; ── B1 ── end
+     ;; ── THE STRUCT AS A VALUE ── end
+     ;; ── THE DEF-INDEX REST MARKS ($defindex's defn arm) ── appended after every function the module had, so no function
+     ;; index moves. THE REST MARKS from the reader shape: a single-arity defn / defn- (one params vector, no arity list) whose
+     ;; $premark1 pass will reframe it — `[p0 … p(c-2) & r]` ($va_mark: va:+name = c; c of nine or more also vw:+name = c,
+     ;; $wide_rest_def) or nine or more fixed params ($wide_def re-frames six-plus-rest, then $va_mark: va:+name = 7) —
+     ;; marked here, before the unit's first form emits, so $va_call packs a call compiled BEFORE the def (a `declare`d
+     ;; name) as it packs one compiled after it. A liftable name the unit defines twice takes no mark ($premark1 returns
+     ;; before $va_mark for $rp_dup), and an arm of exactly eight is left to the def ($wide_def keeps it framed unless its
+     ;; body mints a closure, which a reader form cannot tell). MEASURED before (2026-11-24, `vs run` and the native host
+     ;; alike): `(declare f9) (defn c [] (f9 1 … 9)) (defn f9 [a … i] …)` threw "Wrong number of args (9) passed to a fn"
+     ;; (the call reached THE LINK as a 9-arg spread, f9 linked at 7); `(declare v) (defn c [] (v 1 2 3)) (defn v [a b &
+     ;; xs] …)` answered [1 2 3] for Clojure's [1 2 (3)] (linked as a fixed fn of 3, the call unpacked)
+     (wasm/defn- dfs_va {:return :none} [form q lift]
+       (wasm/let [n 0 i 2 e 0 ps 0 c 0 j 0 fixed -1]
+         (wasm/when (wasm/zero? (kernel/string_is_string q)) (wasm/return))
+         (wasm/when (wasm/bit-and lift (us_is (vars/vr-find-str (rp_key q)))) (wasm/return))
+         (wasm/set! n (wasm/i32-load (wasm/+ form 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! e (fnthr form i))
+             (wasm/when (wasm/bit-and (is_form_blk e) (wasm/= (wasm/i32-load e) 1986356000))   ;; 'vec '
+               (wasm/set! ps e)
+               (wasm/br d))
+             (wasm/when (wasm/zero? (wasm/bit-or (dfs_str e) (is_map_blk e))) (wasm/return))   ;; an arity list, or else
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/when (wasm/zero? ps) (wasm/return))
+         (wasm/set! c (wasm/i32-load (wasm/+ ps 16)))
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>= j c))
+             (wasm/set! e (fnthr ps j))
+             (wasm/when (wasm/bit-and (is_sym_marker e)
+                          (dfs_eq (runtime/runtime_sym_name e) (wasm/i64-const "0x26") (wasm/i64-const "0x0") 1))   ;; "&"
+               (wasm/set! fixed j)
+               (wasm/br fd))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br fl)))
+         (wasm/when (wasm/bit-or (wasm/>= fixed 0) (wasm/>= c 9)) (vp_first q))   ;; THE SESSION's flavor, at the first mark
+         (wasm/if (wasm/>= fixed 0)
+           (wasm/do
+             (wasm/set! c (wasm/+ fixed 1))   ;; the fixed params and the rest one
+             (wasm/drop (vars/vr-set (intern_leaf (va_key q)) (cbox_i32 c)))
+             (wasm/when (wasm/>= c 9)
+               (wasm/drop (vars/vr-set (intern_leaf (vw_key q)) (cbox_i32 c)))))
+           (wasm/when (wasm/>= c 9)
+             (wasm/drop (vars/vr-set (intern_leaf (va_key q)) (cbox_i32 7)))))))
+     ;; ── THE DEF-INDEX REST MARKS ── end
+     ;; ── THE SESSION'S CALLING FLAVOR (a single-arity rest / wide defn's, fixed once a name) ── appended after every
+     ;; function the module had, so no function index moves.
+     ;; Under THE SESSION (`exec`, $ses_flavor) a caller compiled in an earlier request than its callee's defn knew no rest
+     ;; mark ($va_call packs by va:+name) and passes its args raw, while the loader published the defn's RAW row — its last
+     ;; param a packed rest — in the name's Var: `(defn c [] (v2 1 2 3))` then `(defn v2 [a b & xs] …)` answered [1 2 3]
+     ;; for Clojure's [1 2 (3)], and a nine-arg caller of a nine-param defn threw "Wrong number of args (9)" (MEASURED
+     ;; 2026-11-24 on the :redef dev image of /home/user/R/probe3, one request a form). Each name's flavor is fixed ONCE,
+     ;; at its first rest mark, and never changes:
+     ;;   RAW — the name already carried va: (a bundle install's REST bit, an earlier request's def) or the running image
+     ;;     binds it (a linked form): the raw row in the public Var and every caller packs, as before; installed and
+     ;;     linked callers were compiled packed, so they keep working.
+     ;;   WRAPPER — no mark before this one (vp:+name set, $vp_first): earlier requests may hold raw callers, so the raw row
+     ;;     is published under the private leaf 0x01"va"+name ($vp_publish) and a 'vfn ' over it (six fixed for a wide
+     ;;     defn, c-1 else) in the public Var; a packed call takes the leaf ($va_call), a read of the name is the Var's
+     ;;     value ($sv_fix), a var call is not packed ($va_varc), and the 'vfn ' takes a 4-8-arg call pack ($fobj_call).
+     ;; Outside THE SESSION no name is marked vp:, so a file mint, a harvest and a link emit what they did. 01 "vp:"
+     (wasm/defn- vp_key [nm]
+       (scat (mklit 980448769 0 4) nm))
+     ;; is string $nm a WRAPPER-flavored name under THE SESSION? 1 / 0
+     (wasm/defn- vp_on [nm]
+       (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+       (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
+       (wasm/not= (vars/vr-find-str (vp_key nm)) 0))
+     ;; the name's first rest mark under THE SESSION: called just before va:+name is set — no va: yet makes it WRAPPER
+     ;; A LINKED form (a name the running image binds, $fn_fi at some arity 0 … 8) is RAW: its LINKED callers — the image's
+     ;; own bodies, compiled by a file mint with the def-index's va: marks — call it PACKED through THE LINK's :redef route
+     ;; (apply-value-n of the Var's value). MEASURED (2026-11-24, probe dev image 140bbf65cb014710, WRAPPER for linked names):
+     ;; after `(defn- -obj [& kvs] [:seen kvs])` in vs.macros, the linked `(vs.macros/readFusionFlags nil)` — whose record
+     ;; reads `i32.const 0 · call r.bn · global.get "seq-rest" · call u.d1 · global.get "vs.macros/-obj" · call u.d1` —
+     ;; answered [:seen (nil)] (packed twice); probe3 and Clojure [:seen nil]. A SESSION caller of a linked rest name is
+     ;; compiled raw (the name carries no va: here) and the member's by-name route packs it for the image's body; once a
+     ;; session request redefines the name RAW, that caller passes raw args to the raw row — the open gap, as before this
+     ;; flavor (`(defn t1 [] (vs.core/vs-disj #{1 2 3} 1 2))` traps after vs-disj [coll & ks] is redefined)
+     (wasm/defn- vp_first {:return :none} [nm]
+       (wasm/let [i 0]
+         (wasm/when (wasm/<=u nm 65535) (wasm/return))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return))
+         (wasm/when (wasm/zero? (ses_flavor)) (wasm/return))
+         (wasm/when (vars/vr-find-str (va_key nm)) (wasm/return))   ;; marked before: RAW, for good
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> i 8))
+             (wasm/when (wasm/>= (fn_fi nm i) 0)   ;; linked: RAW, for its linked callers — and vl:, for its session's raw ones
+               (wasm/drop (vars/vr-set (intern_leaf (vl_key nm)) (cbox_i32 1)))
+               (wasm/return))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/drop (vars/vr-set (intern_leaf (vp_key nm)) (cbox_i32 1)))))
+     ;; $lr_publish's value $v for name $nm: a WRAPPER-flavored single-arity rest defn's row closure is published under its
+     ;; private leaf (and its arm, $redef_arm) and answered as the 'vfn ' the public Var holds; anything else as it is
+     (wasm/defn- vp_publish [nm v]
+       (wasm/let [c 0 lf 0]
+         (vl_publish nm v)   ;; a linked rest name the session redefined: its raw callers' 'vfn ' (wl:), kept beside
+         (wasm/when (wasm/zero? (vp_on nm)) (wasm/return v))
+         (wasm/when (wasm/= (pg_string_byte_at nm 0) 1) (wasm/return v))   ;; a private leaf itself
+         (wasm/when (vars/vr-find-str (vn_key nm)) (wasm/return v))   ;; a split defn: $masplit's own arms
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
+         (wasm/set! c (uzp1 (vars/vr-find-str (va_key nm))))
+         (wasm/when (wasm/<= c 0) (wasm/return v))
+         (wasm/set! lf (intern_leaf (va_leaf nm)))
+         (wasm/drop (vars/vr-set lf v))
+         (redef_arm lf v)
+         (vfn_new v (cbox_i32 (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 6 (wasm/- c 1))))))
+     ;; a call pack's args ('pak ': count @+16, the args raw @+24) as an ACC builder, $vfn_acc's input
+     (wasm/defn- pak_acc [x]
+       (wasm/let [o 0 n 0 i 0]
+         (wasm/set! n (wasm/i32-load x :offset 16))
+         (wasm/set! o (accnew))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/drop (accpush o (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2)))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         o))
+     ;; ── THE SESSION'S CALLING FLAVOR ── end
+     ;; ── THE SESSION'S RAW CALLERS OF A LINKED REST NAME ── appended after every function the module had, so no function
+     ;; index moves. A linked rest name is RAW ($vp_first): its LINKED callers pack through THE LINK's :redef route. Its
+     ;; SESSION callers are compiled raw (the name carries no va: here), and the u.d<n> MEMBER's by-name route packs them
+     ;; for the image's body; once a session request redefined the name, the member's Var route applied the published raw
+     ;; row to those raw args. MEASURED (2026-11-24, probe3 and the probe dev image ebe816147ceb0436): `(defn t1 []
+     ;; (vs.core/vs-disj #{1 2 3} 1 2))`, then `(defn vs-disj [coll & ks] …)` in vs.core, then `(t1)` trapped `unreachable`.
+     ;; The member — a loaded record's call, THE SESSION's own path (boot.vs $lk_dredef, i < 0) — reads the Var through
+     ;; `redef-vax`: for such a name (vl:+name, set at its first rest mark) the 'vfn ' over the raw row its publication made
+     ;; (wl:+name, $vl_publish), so the raw args are packed once; the image's stream sites keep `redef-var`. Every session
+     ;; call of a vl: name stays raw ($va_call), and its read is that 'vfn ' ($sv_fix: lookup-value under the
+     ;; make-variadic-fn wrap). 01 "vl:" · 01 "wl:"
+     (wasm/defn- vl_key [nm]
+       (scat (mklit 980186625 0 4) nm))
+     (wasm/defn- vlw_key [nm]
+       (scat (mklit 980186881 0 4) nm))
+     ;; is string $nm a linked rest name THE SESSION marked vl:? 1 / 0
+     (wasm/defn- vl_on [nm]
+       (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+       (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
+       (wasm/not= (vars/vr-find-str (vl_key nm)) 0))
+     ;; $lr_publish's raw row closure $v of a vl: name: the 'vfn ' its session's raw callers take, under wl:+name
+     (wasm/defn- vl_publish {:return :none} [nm v]
+       (wasm/let [c 0]
+         (wasm/when (wasm/zero? (vl_on nm)) (wasm/return))
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return))
+         (wasm/set! c (uzp1 (vars/vr-find-str (va_key nm))))
+         (wasm/when (wasm/<= c 0) (wasm/return))
+         (wasm/drop (vars/vr-set (intern_leaf (vlw_key nm))
+                      (vfn_new v (cbox_i32 (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 6 (wasm/- c 1))))))))
+     ;; THE MEMBER's Var read (leg row `redef-vax`, boot.vs $lk_dredef i < 0): $redef_var's answer, but for a vl: name whose
+     ;; Var holds the session's published raw row, the 'vfn ' over it
+     (wasm/defn redef_var_ld {:export "leg:redef-vax"} [name]
+       (wasm/let [v 0 w 0]
+         (wasm/set! v (redef_var name))
+         (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
+         (wasm/when (wasm/zero? (vl_on name)) (wasm/return v))
+         (wasm/set! w (vars/vr-find-str (vlw_key name)))
+         (wasm/when (wasm/zero? (vfnp w)) (wasm/return v))
+         (wasm/when (wasm/not= (wasm/i32-load w :offset 24) v) (wasm/return v))   ;; the wrapper of THIS root only
+         w))
+     ;; A LOADED record's VALUE read of such a name (`prog:lookup-value/L`, $ld_value's qualified arm): the registry value $v
+     ;; of name $name, but for a vl: name whose Var holds the raw row its wl: 'vfn ' wraps, that 'vfn ' — `redef-vax`'s gate.
+     ;; MEASURED (2026-11-24, probe 6ff03c90b49e6d11, rest_flavor.vs `linked` row 7): `(defn h0 [] (let [h vs.core/vs-disj]
+     ;; (h #{1 2} 7 8)))`, compiled before a session request redefined `vs-disj [coll & ks]`, reads the name as `i32.const
+     ;; <vs.core/vs-disj> · i32.const <lookup-value> · call u.d1` (its record, d2.rec) — not make-fn-value — and its 3-arg
+     ;; call of the raw row trapped `unreachable` in the redefined record's invoke.d3. A read compiled after the
+     ;; redefinition is `(make-variadic-fn (lookup-value name) k)` ($sv_fix), which answers this 'vfn ' itself ($f936).
+     (wasm/defn- vl_val [name v]
+       (wasm/let [w 0]
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
+         (wasm/when (wasm/zero? (vl_on name)) (wasm/return v))
+         (wasm/set! w (vars/vr-find-str (vlw_key name)))
+         (wasm/when (wasm/zero? (vfnp w)) (wasm/return v))
+         (wasm/when (wasm/not= (wasm/i32-load w :offset 24) v) (wasm/return v))   ;; the wrapper of THIS root only
+         w))
+     ;; ── THE SESSION'S RAW CALLERS OF A LINKED REST NAME ── end (the module's close follows)
+     ;; ── THIS LANE'S ADDED DEFNS (stream 7's THE CAS SCRATCH and THE PIN STACK; their notes stand where they are used) ──
+     ;; appended behind stream 5's block at the merge of 2026-11-24: a defn's place in the module is its function index
+     (wasm/defn- cas_scratch []
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/thw_memo 5))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (kernel/tally_quiet_begin))
+           (wasm/set! b (alloc_sized 512))   ;; @0..191 a write's three images, @256..511 vr_find_user's probe leaf
+           (wasm/drop (kernel/tally_quiet_end))
+           (wasm/when (wasm/< b 0) (oom_atom))
+           (kernel/thw_memo_set 5 b))
+         b))
+     ;; one 64-B slot naming $v written at $s (k_extcid's slot writer, into the caller's scratch slot)
+     (wasm/defn- k_extcid_at {:return :none} [s v]
+       (kernel/slot_store_root s v))
+     (wasm/defn- pin_tab []
+       (wasm/let [b 0]
+         (wasm/set! b (kernel/thw_memo 6))
+         (wasm/when (wasm/zero? b)
+           (wasm/drop (kernel/tally_quiet_begin))
+           (wasm/set! b (alloc_sized 16384))   ;; 4,096 tokens of 4 B
+           (wasm/drop (kernel/tally_quiet_end))
+           (wasm/when (wasm/< b 0) (wasm/return 0))
+           (kernel/thw_memo_set 6 b))
+         b))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

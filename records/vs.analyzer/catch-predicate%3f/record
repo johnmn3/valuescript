@@ -2,21 +2,14 @@ vs-record 1
 name vs.analyzer/catch-predicate?
 source src/vs/analyzer.vs
 span sha256:9f0b87451eb8600bb9dced9480acc8d538038ddec55e3d44f5fb7f284cff2501 373
-module fn fn.wasm sha256:f8e24ce57d7915598f5e059acf647d51bd221098c69dc315eea8d38578aa1c50 2402 kind=1
+module fn fn.wasm sha256:48b214f11bac07567ed62cadda261a88dad94b9d06adafce3c57ee7e60f51765 1973 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer-scope/sc-lookup"
-leaf fn 3 "local"
-leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 5 "vs.analyzer-scope/ns-context-abs"
-leaf fn 6 "nsc: not an NsContext (no NSCTX)"
-leaf fn 7 "ex-info"
-leaf fn 8 "throw-error"
-leaf fn 9 "/"
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 12 "vs.analyzer/core-var?"
-inline vs.analyzer-scope/nsc-resolve
+leaf fn 3 "vs.analyzer-scope/bind-scope"
+leaf fn 4 "local"
+leaf fn 5 "vs.analyzer-scope/nsc-resolve"
+leaf fn 6 "vs.analyzer/core-var?"
 inline vs.analyzer/scope-local
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

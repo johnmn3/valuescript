@@ -1,0 +1,5 @@
+read1 "line one\n"
+read2 "héllo two\n"
+eof nil
+exit 0
+killed 137

@@ -2,21 +2,14 @@ vs-record 1
 name vs.analyzer/java-ctor-class
 source src/vs/analyzer.vs
 span sha256:5059d6a0243358c968227eac5b444a3588fea17f14f3f214f0c37b3624faff3d 324
-module fn fn.wasm sha256:93881d60a8496e0a645866d558fcb54cc8e44f7b12dfd5373198a935b8f5fc82 2202 kind=1
+module fn fn.wasm sha256:c0f4ad311abb41af7fd465cb6a09351562c9d5df52d27684b764ecd113699481 1589 kind=1
 leaf fn 0 "greater-than"
 leaf fn 1 "."
-leaf fn 2 "vs.analyzer-scope/ns-context-abs"
-leaf fn 3 "nsc: not an NsContext (no NSCTX)"
-leaf fn 4 "ex-info"
-leaf fn 5 "throw-error"
-leaf fn 6 "vs."
-leaf fn 7 "vs.analyzer/cljs-lowering?"
-leaf fn 8 "subs"
-leaf fn 9 "vs.analyzer-scope/nsc-import-get"
-leaf fn 10 "vs.analyzer-scope/dotted-class-name?"
-leaf fn 11 "vs.analyzer-scope/java-implicit-import"
-leaf fn 12 "vs.analyzer-scope/bare-class-name"
-inline vs.analyzer-scope/class-name-for
+leaf fn 2 "vs.analyzer-scope/nsc-name"
+leaf fn 3 "vs."
+leaf fn 4 "vs.analyzer/cljs-lowering?"
+leaf fn 5 "subs"
+leaf fn 6 "vs.analyzer-scope/class-name-for"
 inline vs.analyzer/java-lowering?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

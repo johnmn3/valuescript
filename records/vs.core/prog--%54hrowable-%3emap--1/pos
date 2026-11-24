@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+11 2 2 3 9 54
 b0+15 2 2 19 2 21
 b0+17 2 2 3 9 54
-b0+60 2 -4 23 -4 32 vs.core/prog-h-throwable?
+b0+60 2 3 9 3 30 vs.core/prog-h-throwable?
 b0+348 2 3 5 9 53
 b0+350 2 4 14 4 42
 b0+354 2 4 33 4 41

@@ -7,27 +7,32 @@
 ;; `vs test --help`).
 ;;
 ;; (plan ctx argv) → what the command does, as data: {:exit n} with :out (stdout text) and :err (one stderr line,
-;; "vs: …") for help, version, describe and every usage error; for a verb whose work is a compile, a run or a host
-;; process, {:exit 69 :verb v :file … :args … :options … :err "vs: <verb>: waits on …"} — THE WAIT below. (main ctx
-;; argv) prints a plan and answers its exit code; -main is the launcher's entry.
+;; "vs: …") for help, version, describe and every usage error; {:do <work> :verb v :file … :args … :options …} for a
+;; verb whose work is a compile or a run (§5a groups 3 and 4: vs.main.run/execute does it); THE WAIT below for the
+;; rest. (main ctx argv) prints a plan, or executes it, and answers the exit code.
 ;;
-;; PROGRAM ARGUMENTS. The tokens after a program's file are the program's, verbatim — `--` and `-q` included (the
-;; JVM's `clojure f.clj a -- -- b` gives ("a" "--" "--" "b")). The bash front drops every `--` and `-q` after the
-;; file (STATUS, vs.cli's gap 5: `vs run g5.vs a -- -- b` gives ("a" "b")); vs.main does not. Before the file, `--`
-;; still ends the options (the next token is the file) and `-q` is accepted and changes nothing.
+;; PROGRAM ARGUMENTS. The tokens after a program's file are the program's but `-q`, `--quiet` and `--`, which the
+;; bash's split_file_args drops there too (its header's PROGRAM ARGUMENTS says verbatim; the code is what runs:
+;; `vs run f.vs a -- -- b` gives ("a" "b") from both, measured 2026-11-23). Before the file, `--` still ends the options
+;; (the next token is the file) and `-q` is accepted and changes nothing.
 ;;
-;; THE WAIT (exit 69, sysexits' EX_UNAVAILABLE; no exit code of the bash's table is 69). A verb whose work needs the
-;; compiler in the running image — compile, run, eval, -e, count, test, detranspile, dwarf, src, the clj grammar's
-;; runs — or a host the front launches — mesh, edit, inspect, the REPL — is parsed and checked as the bash checks it
-;; (its usage errors keep the bash's codes), then answered by a stub that names what it waits on: the group of
-;; BUILD-CUTOVER §5a that ports the work (docs/chicory-selfhost/BUILD-CUTOVER.md §5a). (The stub's first text named C2's
-;; boot from records; C2 was decided otherwise — incremental static, BUILD-CUTOVER §5 — and the work never waited on
-;; it.) vs.main spawns no process and never runs the bash front.
+;; THE WORK (§5a groups 3, 4 and 5): compile (and `--print-sources`), run, `<file>.vs`, eval, -e, count, detranspile,
+;; dwarf, src, src!, the clj grammar's script / stdin / -e runs and test are done by vs.main.run (vs.main.test for test)
+;; on the native engine (vs.main.build: every program the bash ran under wasmtime runs as `<aot> … <module>` through
+;; the vs.host bridge). Three argvs are the front's own children, never typed: `--test-one <file> <result> <dir>
+;; <timeout> <core>` (a --jobs file) and `--compile-windowed` / `--compile-core <file>` (a bounded compile) — the
+;; bash's test_one subshell and `vs-wasm-leg --compile-windowed`; through bin/vs the bash calls them unknown options.
 ;;
-;; Differences from the bash, each deliberate: (1) program arguments verbatim (above); (2) tools.cli's spellings are
+;; THE WAIT (exit 69, sysexits' EX_UNAVAILABLE; no exit code of the bash's table is 69). A verb whose work is a host
+;; the front launches — mesh, edit, inspect and the REPL (group 6: the REPL's engine is repl/vs-repl, Python) — is
+;; parsed and checked as the bash checks it (its usage errors keep the bash's codes), then answered by a stub that
+;; names the group of BUILD-CUTOVER §5a that ports the work.
+;;
+;; Differences from the bash, each deliberate: (1) the front's own children (above); (2) tools.cli's spellings are
 ;; accepted where the bash's loops took only the spaced one — `-o out.wasm` and `-oout.wasm`, `--port 8000` and
 ;; `--port=8000`, `-vj2` a cluster — and an unknown option inside a cluster is named alone (`-x` of `-vx`, where the
-;; bash names `-vx`); (3) `vs compile` refuses a second file (the bash compiled the first and ignored the rest).
+;; bash names `-vx`); (3) `vs compile` refuses a second file and an unknown option after the file (the bash compiled
+;; the first file and dropped the rest).
 ;; A user namespace (Clojure's model).
 
 (ns vs.main
@@ -35,22 +40,40 @@
   (:require [clojure.string :as str]
             [vs.cli :as cli]
             [vs.main.compose :as compose]
-            [vs.main.fs :as fs]))
+            [vs.main.fs :as fs]
+            [vs.main.run :as run]))
 
 ;; ── the context ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn context
   "The front's context: the vs tree at `vsroot`, the working directory `pwd`, the environment `env` ({name value};
-   an empty value is unset, as bash's ${X:-} reads it)."
+   an empty value is unset, as bash's ${X:-} reads it), and the memo of answers already read (vs.main.compose/memo:
+   a file's SHA-256, the native object of a module, a namespace's path). MEASURED before (2026-11-23 9:40 PM EST):
+   without it the compile's validation dereferenced no memo — a NullPointerException after every link."
   [vsroot pwd env]
-  {:vsroot vsroot :pwd pwd :env (or env {})})
+  {:vsroot vsroot :pwd pwd :env (or env {}) :memo (atom {})})
 
 (def env-names
   "The environment variables the front and its composition read."
   ["HOME" "PATH" "XDG_CONFIG_HOME" "XDG_CACHE_HOME" "WASMTIME_BIN" "VALUESCRIPT_PATH" "VALUESCRIPT_CORE_PATH"
    "VS_TEST_DIR" "VS_TEST_JOBS" "VS_TEST_LEGS" "VS_TEST_RECEIPT" "VS_SRC_EVAL_ON_SAVE"
    "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT"
-   "VS_PROGRAM_COPY" "VS_PROGRAM_SOURCE" "VS_RUN_COPY" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP"])
+   "VS_PROGRAM_COPY" "VS_PROGRAM_SOURCE" "VS_RUN_COPY" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP"
+   ;; groups 3 and 4: the compile and the run
+   "TMPDIR" "VS_AOT" "VS_HOME" "VS_COMPILE_CACHE" "VS_COMPILE_VALIDATE" "VS_COMPILE_WINDOW_BYTES"
+   "VS_COMPILE_WINDOW_SLICE" "VS_COMPILE_JOBS" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_SOURCEMAP_FILE" "VS_SOURCEMAP_SOURCE"
+   "VS_UNRESOLVED" "VS_REPL" "VS_EVE_STREAM" "VS_CORE_MODULES_CACHE" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_SRC_CACHE"
+   "VS_SRC_INDEX_BUDGET" "VS_SRC_INDEX_JOBS" "VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d"
+   "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE"
+   "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
+   ;; THE DEFAULT MESH's count and its one-thread conditions (run_default_mesh); THE MESH LINK's switch (the cache key)
+   "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM" "VS_LIB_STREAM_MIN"
+   ;; THE MACRO ROUTE (compile-session, BUILD-CUTOVER §5 C4): the session's image, its route switches, its embedder, its
+   ;; scratch kept or its dump moved
+   "VS_CLI_SESSION_IMAGE" "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_EVE_STREAM_SESSION" "VS_EMBED" "VS_SESSION_KEEP"
+   "VS_SESSION_DUMP_TO" "VS_SESSION_DUMP_MAP"
+   ;; group 5: the test runner
+   "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
@@ -71,9 +94,12 @@
 (def usage-text
   "`vs --help`: vs-wasm-leg usage, byte for byte."
   "usage:
-  vs run <file.vs> [args…]              compile and link the program through valuescript.wasm, then run it
-                                        (as `vs test` runs a file; the working directory preopened at /);
-                                        the args are the program's own, bound to *command-line-args*
+  vs run [--workers N] <file.vs> [args…]
+                                        compile and link the program through valuescript.wasm, then run it on
+                                        N workers (default: one a core; --workers 1 or VS_WORKERS=1 runs it on one
+                                        thread; a program the mesh cannot take runs on one thread, said on stderr);
+                                        the working directory preopened at /; the args are the program's own,
+                                        bound to *command-line-args*
   vs <file.vs>                          the same
   vs eval <file.vs>                     run the program (as vs run), then print its last value
   vs -e | --eval '<form>' [-q]          eval an inline form
@@ -213,7 +239,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
    :count "the reader in the running image (§5a group 3)"
    :test "the test runner over the compile and the run (§5a group 5)"
    :tool "a toolchain program compiled and run in the image (§5a groups 3 and 4)"
-   :repl "the REPL in the running image (§5a group 4)"
+   :repl "the REPL's engine, repl/vs-repl (Python), a host §5a group 6 ports"
    :host "the front's host processes, ported to C (§5a group 6), and the compile (group 3)"})
 
 (defn- wait
@@ -263,21 +289,33 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
 ;; ── the file verbs: run, eval, count (split_file_args, cli_file_verb) ────────────────────────────────────────────────
 
 (defn- split-file-args
-  "split_file_args: [answer nil] or [nil {:file f :args program-args}] — options (-q) up to the file, `--` making the
-   next token the file, then every token after the file the program's, verbatim."
+  "split_file_args: [answer nil] or [nil {:file f :args program-args :workers w}] — options (-q, and for `run`
+   `--workers N`, THE DEFAULT MESH's count) up to the file, `--` making the next token the file, then every token after
+   the file the program's but -q / --quiet and `--` (the bash drops them there too). An empty token is no file."
   [mode args]
-  (let [[a r] (parse args [quiet-spec] {} true)]
-    (cond
-      a [a nil]
-      :else (let [[file & pargs] (:arguments r)]
-              (cond
-                (and (= mode "count") (seq pargs)) [(die "`vs count` takes one program file and no program arguments") nil]
-                :else [nil {:file file :args (vec pargs)}])))))
+  (loop [as (seq args) file nil pargs [] dd false wnext false workers nil]
+    (if (empty? as)
+      (cond
+        wnext [(die "run: --workers needs a count") nil]
+        (and (= mode "count") (seq pargs)) [(die "`vs count` takes one program file and no program arguments") nil]
+        :else [nil {:file file :args pargs :workers workers}])
+      (let [a (first as) r (rest as) set (fn [x] (when-not (= x "") x))]
+        (cond
+          wnext (recur r file pargs dd false a)
+          file (recur r file (if (contains? #{"-q" "--quiet" "--"} a) pargs (conj pargs a)) dd false workers)
+          dd (recur r (set a) pargs dd false workers)
+          (= a "--") (recur r file pargs true false workers)
+          (contains? #{"-q" "--quiet"} a) (recur r file pargs dd false workers)
+          (= a "--workers") (if (= mode "run") (recur r file pargs dd true workers) [(unknown-option a) nil])
+          (str/starts-with? a "-") [(unknown-option a) nil]
+          :else (recur r (set a) pargs dd false workers))))))
 
 (defn- file-verb
-  "cli_file_verb: `vs run|eval|count <file.vs> [args…]` (and `vs <file.vs> …`)."
+  "cli_file_verb: `vs run|eval|count <file.vs> [args…]` (and `vs <file.vs> …`); for `run`, run_default_mesh's count
+   checked (--workers, else VS_WORKERS: digits, at least 1) — the count itself is the run's (vs.main.run)."
   [ctx mode args]
-  (let [[a r] (split-file-args mode args)]
+  (let [[a r] (split-file-args mode args)
+        w (when (= mode "run") (or (when-not (= "" (:workers r)) (:workers r)) (env ctx "VS_WORKERS")))]
     (cond
       a a
       (nil? (:file r)) (die (str mode ": no program file (`vs " mode " <file.vs>`)"))
@@ -285,7 +323,8 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (die (if (str/ends-with? (:file r) ".vs")
              (str "no such program file: " (:file r))
              (str "no such program file: " (:file r) " — `vs " mode "` takes a .vs file")))
-      :else (wait mode (if (= mode "count") :count :run) r))))
+      (and w (or (not (digits? w)) (= w "0"))) (die (str "run: --workers is a count >= 1, not '" w "'"))
+      :else (merge {:do (keyword mode) :verb mode} (dissoc r :workers) (when (= mode "run") {:workers w})))))
 
 ;; ── -e (cli_eval_form) ───────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -300,7 +339,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (cond
         a a
         (seq (:arguments r)) (die "-e takes one form and no program arguments (program arguments follow `--`)")
-        :else (wait "-e" :run {:form form :args (vec (rest tail))})))))
+        :else {:do :eval-form :verb "-e" :form form :args (vec (rest tail))}))))
 
 ;; ── compile ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -313,6 +352,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
    [nil "--validate" "have wasmtime validate the linked module (the default)"]
    [nil "--repl" "carry the REPL (THE REPL MODE)"]
    [nil "--no-repl" "compile the source static"]
+   [nil "--print-sources" "print every source the compile composes, the file last, and compile nothing"]
    quiet-spec])
 
 (defn- compile-verb
@@ -334,7 +374,9 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
             same (some (fn [w] (when (= (path ctx w) (path ctx file)) w)) [dest names])]
         (if same
           (die (str "compile: the output " same " is the source " file))
-          (wait "compile" :compile {:file file :out dest :options (:options r)}))))))
+          (if (:print-sources (:options r))
+            {:do :print-sources :verb "compile" :file file}
+            {:do :compile :verb "compile" :file file :out dest :options (:options r)}))))))
 
 ;; ── detranspile, dwarf ───────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -361,7 +403,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
         a a
         (not= 1 (count (:arguments r))) (die (str verb ": one module (`" one "`)"))
         (not (fs/file? (path ctx (first (:arguments r))))) (die (str "no such module: " (first (:arguments r))))
-        :else (wait verb :tool {:file (first (:arguments r)) :options (:options r)})))))
+        :else {:do (keyword verb) :verb verb :file (first (:arguments r)) :options (:options r)}))))
 
 ;; ── test ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -396,7 +438,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (die "test: --rebank banks the whole suite with both legs (VS_TEST_LEGS=0 skips them; over a VS_TEST_DIR the legs need VS_TEST_LEGS=1)")
       (and (:rebank o) (env ctx "VS_TEST_DIR") (not (env ctx "VS_TEST_RECEIPT")))
       (die "test: --rebank with VS_TEST_DIR set needs VS_TEST_RECEIPT (a receipt of another tree is never banked as this one's)")
-      :else (wait "test" :test {:options o :patterns (vec pats) :dir dir}))))
+      :else {:do :test :verb "test" :options o :patterns (vec pats) :dir dir :jobs jobs})))
 
 ;; ── mesh, edit, inspect ──────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -465,6 +507,57 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (not (digits? port)) (die (str "inspect: --port takes a number, not '" port "'"))
       :else (wait "inspect" :host {:options (:options r)}))))
 
+;; ── THE UI HOSTS (BUILD-CUTOVER §5a group 6): what edit, the REPL and mesh launch, natively ──────────────────────────
+;; Each function answers the argv of the host process a verb execs once its programs are compiled (§5a group 3) — the
+;; native hosts, no python3: the terminal host spike/chicory-selfhost/aot/out/vs-term (vs-load --term), the browser
+;; host's server term/hosts/browser/serve.vs and the REPL's host repl/host.vs, each run by the native launcher vs-aot
+;; with the vs.host bridge on, and the mesh's C embedder. The verbs above still answer THE WAIT; their run (group 4)
+;; calls these. Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
+
+(defn native-tool
+  "<vsroot>/spike/chicory-selfhost/aot/out/<name>: the native tools aot/build.c builds (vs-aot, vs-load, vs-term)."
+  [ctx name]
+  (str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/" name))
+
+(defn edit-host-argv
+  "cli_edit's exec: `vs edit`'s host. `edit` is the compiled program (the editor's .wasm — its debug copy
+   <stem>.debug.wasm under --debug, whose names are <stem>.names — or, under --dom, Veil's page), `serve` the browser
+   host's server (serve.vs compiled; --browser and --dom), `file` the edited file's absolute path, `options` the
+   parsed options. The terminal: vs-term on <file>'s directory as `/` with the names for THE TRAP REPORT; --browser /
+   --dom: serve.wasm on vs-aot --host with `/` preopened, <file> its --file or --project edge."
+  [ctx {:keys [edit serve file options]}]
+  (let [port (or (:port options) "0")
+        open (if (:no-open options) [] ["--open"])
+        served [(native-tool ctx "vs-aot") "--host" "--inherit-env" "--dir" "/::/" serve
+                (str (:vsroot ctx) "/term/hosts/browser") edit port]
+        names (str (if (str/ends-with? edit ".debug.wasm")
+                     (.slice edit 0 (- (.-length edit) (.-length ".debug.wasm")))
+                     (.slice edit 0 (- (.-length edit) (.-length ".wasm"))))
+                   ".names")]
+    (cond
+      (:dom options) (into served (concat ["--project" file "--css" (str (:vsroot ctx) "/veil/src/veil/app/veil.css")] open))
+      (:browser options) (into served (concat ["--file" file] open))
+      :else [(native-tool ctx "vs-term") "--names" names "--dir" (str (fs/dirname file) "::/") edit (fs/basename file)])))
+
+(defn repl-host-argv
+  "launch_repl's exec: the REPL's host (repl/host.vs compiled: `host`) on vs-aot with the bridge and the terminal on,
+   over the engine (repl/repl.vs compiled, or VS_REPL_ENGINE: `engine`), VS's library sources its classpath's tail."
+  [ctx host engine]
+  [(native-tool ctx "vs-aot") "--host" "--term" "--inherit-env" "--dir" "/::/" host (native-tool ctx "vs-aot")
+   (str (:vsroot ctx) "/src") "--engine" engine])
+
+(defn mesh-host-argv
+  "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
+   `--`. embed (the default) and wasmtime are the C embedder, term/hosts/c/vs-embed mesh — the wasmtime engine through
+   its C library; wasmtime was the Python host vs-mesh, retired (its answers equal the embedder's: wip/ui-hosts'
+   mesh receipts); node is wasm-threads/mesh.mjs."
+  [ctx host threads workers args]
+  (let [tail (if (seq args) (into ["--"] args) [])
+        w (str workers)]
+    (if (= host "node")
+      (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
+      (into [(str (:vsroot ctx) "/term/hosts/c/vs-embed") "mesh" threads "--workers" w] tail))))
+
 ;; ── src, src! ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 (defn- src-verb
@@ -476,7 +569,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
                    (some (fn [a] (or (contains? #{"--eval" "update-in" "eval"} a)
                                      (and on-save (contains? #{"save" "--save"} a))))
                          (take-while (fn [a] (not= a "--")) args)))]
-    (wait mode :tool {:program (if eval? "src-eval" "src") :args (vec args)})))
+    {:do :src :verb mode :program (if eval? "src-eval" "src") :args (vec args)}))
 
 ;; ── the clj grammar (cli_clj, clj_main) ──────────────────────────────────────────────────────────────────────────────
 
@@ -524,7 +617,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
     (some (fn [[k _]] (= k :file)) inits)
     (let [f (some (fn [[k v]] (when (= k :file) v)) inits)]
       (die (str "-i " f " with no main-opt would continue into a REPL in stock clj; a vs REPL session cannot inherit init state in this build — refused rather than silently dropped (give the inits a script to run with)")))
-    :else (wait "-M -e" :run {:inits inits})))
+    :else {:do :clj :verb "-M -e" :inits inits}))
 
 (defn- clj-main
   "clj_main: clojure.main's opts — init opts (-e, -i) in order, then ONE main opt (a script, `-` for stdin, -r, -m),
@@ -549,7 +642,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
           :else (repl ctx))
         (contains? #{"-h" "--help" "-?"} a) {:exit 0 :out usage-text}
         (= a "--") (if (seq more) (clj-script ctx (first more) (vec (rest more)) inits) (clj-no-main ctx inits))
-        (= a "-") (or (clj-init-files ctx inits) (wait "-M -" :run {:inits inits :args (vec more)}))
+        (= a "-") (or (clj-init-files ctx inits) {:do :clj :verb "-M -" :inits inits :args (vec more)})
         (str/starts-with? a "-") (unknown-option a)
         :else (clj-script ctx a (vec more) inits)))))
 
@@ -562,7 +655,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
     (clj-refuse main "P27" "a .clj script is the sister's code — .clj execution from vs is the execution family's row (Phase 3); a .vs script runs today")
     (not (str/ends-with? main ".vs")) (die (str "no such program file: " main " — a clj-shaped invocation takes a .vs file"))
     (not (fs/file? (path ctx main))) (die (str "no such program file: " main))
-    :else (or (clj-init-files ctx inits) (wait "-M" :run {:file main :args pargs :inits inits}))))
+    :else (or (clj-init-files ctx inits) {:do :clj :verb "-M" :file main :args pargs :inits inits})))
 
 (defn- clj
   "cli_clj: clj-opts (-S*, -P, -A, -J), then one exec-opt (-M / -X / -T / absent), then clj_main."
@@ -628,6 +721,11 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (= verb "inspect") (inspect-verb ctx args)
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
       (clj-word? verb) (clj ctx argv)
+      ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
+      ;; `vs-wasm-leg --compile-windowed` and its test_one subshell
+      (and (= verb "--test-one") (= 5 (count args))) {:do :test-one :args args}
+      (and (contains? #{"--compile-windowed" "--compile-core"} verb) (= 1 (count args)))
+      {:do :compile-windowed :file (first args) :single (= verb "--compile-core")}
       (str/starts-with? verb "-") (unknown-option verb)
       (str/ends-with? verb ".vs") (file-verb ctx "run" argv)
       :else (die (str "unknown verb '" verb "' (see `vs --help`)")))))
@@ -638,6 +736,8 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
   [ctx argv]
   (let [p (plan ctx (vec argv))]
     (when-let [v (:verbose p)] (binding [*out* *err*] (print v) (flush)))
-    (when-let [o (:out p)] (print o) (flush))
-    (when-let [e (:err p)] (binding [*out* *err*] (println e) (flush)))
-    (:exit p)))
+    (if (:do p)
+      (run/execute ctx p)
+      (do (when-let [o (:out p)] (print o) (flush))
+          (when-let [e (:err p)] (binding [*out* *err*] (println e) (flush)))
+          (:exit p)))))

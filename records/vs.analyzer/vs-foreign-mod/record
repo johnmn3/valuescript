@@ -2,14 +2,13 @@ vs-record 1
 name vs.analyzer/vs-foreign-mod
 source src/vs/analyzer.vs
 span sha256:016c8299995a7103b41edc4be5c969b23749373bb2c14bb52514378507c2e026 185
-module fn fn.wasm sha256:b3093f9c9436966af163d866db088bddc4012bff8c69460a1dd10789ba9d925f 1970 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
+module fn fn.wasm sha256:8260727db5550f6f938c1eb5c7dbab24ee63e91e7d97fa85271d3f88c81c9704 1184 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-wasm-modules"
+leaf fn 1 "vs.analyzer-scope/nsmod-count"
+leaf fn 2 "vs.analyzer-scope/nsmod-at"
+leaf fn 3 "vs.analyzer-scope/nsmod-ns"
 leaf fn 4 "values-equal"
-inline vs.analyzer-scope/nsc-wasm-modules
-inline vs.analyzer-scope/nsc-wit-modules
+leaf fn 5 "vs.analyzer-scope/nsc-wit-modules"
 inline vs.analyzer/vs-foreign-find
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

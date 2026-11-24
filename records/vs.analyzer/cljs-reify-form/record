@@ -2,21 +2,16 @@ vs-record 1
 name vs.analyzer/cljs-reify-form
 source src/vs/analyzer.vs
 span sha256:2e5663b72eb13ddbceaaeb85b48f68040a7e81d34e0e5d24040ced2bdc19ab1d 320
-module fn fn.wasm sha256:864e6205767c1fa83ba2e485e826f96448bd9cfcfc36c8431cfa39a06194a25c 1468 kind=1
+module fn fn.wasm sha256:97655037ba5a93e6766fdcee702c3f490a19c906de8863b19efd3161b3dae743 978 kind=1
 leaf fn 0 "--vs-reify/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 3 "vs.analyzer-scope/ns-context-abs"
-leaf fn 4 "nsc: not an NsContext (no NSCTX)"
-leaf fn 5 "ex-info"
-leaf fn 6 "throw-error"
-leaf fn 7 "vs.analyzer-scope/-nameset-add"
-leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "/reify__"
-leaf fn 10 ".reify__"
-leaf fn 11 "vs.analyzer/cljs-type-part"
-leaf fn 12 "vs.macros/expand-cljs-reify-leg"
-inline vs.analyzer-scope/nsc-name
+leaf fn 3 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "/reify__"
+leaf fn 6 ".reify__"
+leaf fn 7 "vs.analyzer/cljs-type-part"
+leaf fn 8 "vs.macros/expand-cljs-reify-leg"
 inline vs.analyzer/java-reify-site!
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

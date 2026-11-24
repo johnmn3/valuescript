@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 12 2 31 vs.core/prog-h-ref-cast
+b0+11 2 -11 7 -11 18 vs.core/prog-h-ref-cast
 b0+309 2 2 3 4 8
-b0+311 2 3 5 3 37
+b0+311 2 -7 11 -5 50
 b0+321 2 2 3 4 8
 b0+324 0 0 0 0 0

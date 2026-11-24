@@ -195,14 +195,22 @@ instance catches it, and the instance ends.
 
 ## Bytes
 
-A binary value is an ordinary string, addressed by byte through the host methods: `(.-length s)` is its byte count,
+**The binary value** (B1, `docs/binary-native.md` §2 and §7): `(binary & pieces)` is a flat run of bytes — a piece a
+binary, a number (one byte, its low 8 bits), a byte array or a string (its bytes) — immutable, `=` to another binary of
+the same bytes and never `=` to a string, hashed by its bytes; `binary?` tests it, `count` is its byte count, `nth`
+reads a byte signed (-128..127, as Clojure reads a `byte[]`), `binary-ubyte` the same byte unsigned;
+`(slurp-bytes path)` reads a file's bytes as a binary and `spit` writes a binary verbatim, so the pair round-trips any
+bytes. Until B6 moves the callers below to it, the byte view stays: a byte string is an ordinary string,
+addressed by byte through the host methods: `(.-length s)` is its byte count,
 `(.charCodeAt s i)` byte `i`, `(.substring s a b)` / `(.slice s a b)` the bytes from `a` to `b`, and `=` compares bytes.
 A program's own string fns read CHARS (UP1 A1, the operator's 2026-10-04 ruling: keywords, chars and strings are
 distinct types with Clojure's semantics): `seq` / `first` / `nth` / `get` of a string are chars (a char is its own value
 class, `\a`, never a one-character string; so is `.charAt` outside the `vs.` namespaces), and in a user namespace
-`count`, `subs`, `clojure.string/index-of` and `last-index-of` count, slice and index in chars — a char is a code point
-read off the UTF-8, and a byte that begins no well-formed sequence is a char of its own, so the chars partition the
-bytes and `(apply str (seq s))` is `s`. The language's own namespaces — the ones marked `{:vs/lang true}` on their `ns`
+`count`, `subs`, `clojure.string/index-of` and `last-index-of` count, slice and index in chars — a char is a UTF-16
+unit, as Clojure's (B1: a character past the BMP is two chars, its surrogates; a lone surrogate is held as its 3-byte
+generalized UTF-8 form and `str` joins a high half with a following low half back into the character), and a byte that
+begins no well-formed sequence is a char of its own, so the chars partition the bytes and `(apply str (seq s))` is
+`s`. The language's own namespaces — the ones marked `{:vs/lang true}` on their `ns`
 form (the compiler, the toolchain under `vs.tool.`, the editor, the Java and Clojure shims, the CLJS runtime's
 JavaScript and Closure shims); the marker, never the name, selects them — keep `count` and `subs` in bytes: they are written against the byte view, and the bake's
 tools read wasm modules through them. A ClojureScript namespace (the CLJS dialect) reads them in bytes too, and its

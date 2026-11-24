@@ -2,13 +2,8 @@ vs-record 1
 name vs.analyzer/wasm-mod-count
 source src/vs/analyzer.vs
 span sha256:4e6adc6c3dccedd92309628f51c332951f407703f330f2d92aeeba339ef825c1 100
-module fn fn.wasm sha256:896b084453e2dc10706450d2b301d8dfa29b918c7d47371a00dbc71a47b3427a 762 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "values-equal"
-inline vs.analyzer-scope/nsc-wasm-modules
-inline vs.analyzer-scope/nsmod-count
-layout value
+module fn fn.wasm sha256:a1a1444a75d11048b2c7d06983ae0ae204c5dcd15d7dfccf875465f88aaf8078 404 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-wasm-modules"
+leaf fn 1 "vs.analyzer-scope/nsmod-count"
+layout none
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

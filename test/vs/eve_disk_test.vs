@@ -68,6 +68,27 @@
                  [#inst "2026-10-15T12:00:00.000-00:00" -529079107]]]
     (is (= h (ed/key-hash k)) (pr-str k))))
 
+;; THE ONE BINARY ENCODING (docs/binary-native.md §7.1): a binary (B1) is eve's bytes scalar [EE DB 28][len varint][bytes]
+;; both ways — eve's JVM codec (af8fd4e) writes a byte[] so, MEASURED 2026-11-24 2:24 AM ET
+;; (test-hosts/eve-mmap/progs/binary_disk_jvm.clj chunk): value->eve-bytes of 01 00 ff c3 28 80 is eedb28060100ffc32880,
+;; of 200 bytes eedb28c801…, and eve.hamt-util/portable-hash-bytes of the first 67316247
+(deftest binary-is-eves-bytes-scalar
+  (let [b (binary 1 0 255 195 40 128)]
+    (is (= [238 219 40 6 1 0 255 195 40 128] (ed/eve-bytes b)))
+    (is (= [238 219 40 0] (ed/eve-bytes (binary))))
+    (let [big (binary (byte-array (map #(unchecked-byte (mod (* 7 %) 256)) (range 200))))
+          e (ed/eve-bytes big)]
+      (is (= 205 (count e)))
+      (is (= [238 219 40 200 1 0 7 14] (subvec e 0 8)) "a run past 127 bytes takes a two-byte varint")
+      (is (= big (ed/eve-value e))))
+    (testing "read back: a fresh binary, = the one written, never a string"
+      (let [v (ed/eve-value [238 219 40 6 1 0 255 195 40 128])]
+        (is (binary? v))
+        (is (= b v))
+        (is (not (string? v)))))
+    (is (= (binary) (ed/eve-value [238 219 40 0])))
+    (is (= 67316247 (ed/key-hash b)) "a binary key hashes as eve's JVM hashes a byte[] key")))
+
 ;; [hash shift index] — eve's test/eve/hamt_util_test.cljc's mask-rows: bits [shift, shift+5) of the hash's 32-bit
 ;; pattern, computed in Python ((h & 0xFFFFFFFF) >> shift & 0x1f). 642791526 and -430950298 are the hashes of the int
 ;; keys 371 and 53312, equal in their low 30 bits, so the two meet in a node at shift 30 — where the JVM, before eve's
