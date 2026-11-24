@@ -12702,6 +12702,10 @@
            (wasm/when (wasm/bit-and (wasm/> va 0) (vp_on nm))
              (wasm/set! c 0)
              (wasm/set! va 0))
+           ;; … and a linked rest name the session redefined (vl:): its read is a 'vfn ' over the Var's raw row — the
+           ;; by-name fn of the name would reach THE MEMBER, which wraps that row itself ($redef_var_ld)
+           (wasm/when (wasm/bit-and (wasm/> va 0) (vl_on nm))
+             (wasm/set! c 0))
            (wasm/set! f (ppblk 1314085197 1))
            ;; "make-fn-value"
            (wasm/i32-store (wasm/+ f 24)
@@ -14576,6 +14580,7 @@
                      (wasm/return)))))))
          (wasm/set! c (va_n callee))
          (wasm/when (wasm/<= c 0) (wasm/return))
+         (wasm/when (vl_on nm) (wasm/return))   ;; THE SESSION, a linked rest name it redefined: every session call stays raw
          (wasm/when (wasm/< n (wasm/- c 1)) (wasm/return))   ;; too few: as written
          ;; already packed (a lifted closure's body is walked again — MEASURED: paren's parts arrived wrapped
          ;; twice, `(func $id (((\"param\" …))))`): its last arg is the `(seq-rest …)` this rewrite writes
@@ -92508,7 +92513,9 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/> i 8))
-             (wasm/when (wasm/>= (fn_fi nm i) 0) (wasm/return))   ;; linked: RAW, for its linked callers
+             (wasm/when (wasm/>= (fn_fi nm i) 0)   ;; linked: RAW, for its linked callers — and vl:, for its session's raw ones
+               (wasm/drop (vars/vr-set (intern_leaf (vl_key nm)) (cbox_i32 1)))
+               (wasm/return))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          (wasm/drop (vars/vr-set (intern_leaf (vp_key nm)) (cbox_i32 1)))))
@@ -92516,6 +92523,7 @@
      ;; private leaf (and its arm, $redef_arm) and answered as the 'vfn ' the public Var holds; anything else as it is
      (wasm/defn- vp_publish [nm v]
        (wasm/let [c 0 lf 0]
+         (vl_publish nm v)   ;; a linked rest name the session redefined: its raw callers' 'vfn ' (wl:), kept beside
          (wasm/when (wasm/zero? (vp_on nm)) (wasm/return v))
          (wasm/when (wasm/= (pg_string_byte_at nm 0) 1) (wasm/return v))   ;; a private leaf itself
          (wasm/when (vars/vr-find-str (vn_key nm)) (wasm/return v))   ;; a split defn: $masplit's own arms
@@ -92538,7 +92546,50 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          o))
-     ;; ── THE SESSION'S CALLING FLAVOR ── end (the module's close follows)
+     ;; ── THE SESSION'S CALLING FLAVOR ── end
+     ;; ── THE SESSION'S RAW CALLERS OF A LINKED REST NAME ── appended after every function the module had, so no function
+     ;; index moves. A linked rest name is RAW ($vp_first): its LINKED callers pack through THE LINK's :redef route. Its
+     ;; SESSION callers are compiled raw (the name carries no va: here), and the u.d<n> MEMBER's by-name route packs them
+     ;; for the image's body; once a session request redefined the name, the member's Var route applied the published raw
+     ;; row to those raw args. MEASURED (2026-11-24, probe3 and the probe dev image ebe816147ceb0436): `(defn t1 []
+     ;; (vs.core/vs-disj #{1 2 3} 1 2))`, then `(defn vs-disj [coll & ks] …)` in vs.core, then `(t1)` trapped `unreachable`.
+     ;; The member — a loaded record's call, THE SESSION's own path (boot.vs $lk_dredef, i < 0) — reads the Var through
+     ;; `redef-vax`: for such a name (vl:+name, set at its first rest mark) the 'vfn ' over the raw row its publication made
+     ;; (wl:+name, $vl_publish), so the raw args are packed once; the image's stream sites keep `redef-var`. Every session
+     ;; call of a vl: name stays raw ($va_call), and its read is that 'vfn ' ($sv_fix: lookup-value under the
+     ;; make-variadic-fn wrap). 01 "vl:" · 01 "wl:"
+     (wasm/defn- vl_key [nm]
+       (scat (mklit 980186625 0 4) nm))
+     (wasm/defn- vlw_key [nm]
+       (scat (mklit 980186881 0 4) nm))
+     ;; is string $nm a linked rest name THE SESSION marked vl:? 1 / 0
+     (wasm/defn- vl_on [nm]
+       (wasm/when (wasm/<=u nm 65535) (wasm/return 0))
+       (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return 0))
+       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
+       (wasm/not= (vars/vr-find-str (vl_key nm)) 0))
+     ;; $lr_publish's raw row closure $v of a vl: name: the 'vfn ' its session's raw callers take, under wl:+name
+     (wasm/defn- vl_publish {:return :none} [nm v]
+       (wasm/let [c 0]
+         (wasm/when (wasm/zero? (vl_on nm)) (wasm/return))
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return))
+         (wasm/set! c (uzp1 (vars/vr-find-str (va_key nm))))
+         (wasm/when (wasm/<= c 0) (wasm/return))
+         (wasm/drop (vars/vr-set (intern_leaf (vlw_key nm))
+                      (vfn_new v (cbox_i32 (wasm/if (wasm/> (uzp1 (vars/vr-find-str (vw_key nm))) 0) 6 (wasm/- c 1))))))))
+     ;; THE MEMBER's Var read (leg row `redef-vax`, boot.vs $lk_dredef i < 0): $redef_var's answer, but for a vl: name whose
+     ;; Var holds the session's published raw row, the 'vfn ' over it
+     (wasm/defn redef_var_ld {:export "leg:redef-vax"} [name]
+       (wasm/let [v 0 w 0]
+         (wasm/set! v (redef_var name))
+         (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/when (wasm/zero? (closures/clo-is v)) (wasm/return v))
+         (wasm/when (wasm/zero? (vl_on name)) (wasm/return v))
+         (wasm/set! w (vars/vr-find-str (vlw_key name)))
+         (wasm/when (wasm/zero? (vfnp w)) (wasm/return v))
+         (wasm/when (wasm/not= (wasm/i32-load w :offset 24) v) (wasm/return v))   ;; the wrapper of THIS root only
+         w))
+     ;; ── THE SESSION'S RAW CALLERS OF A LINKED REST NAME ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

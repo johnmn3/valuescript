@@ -12044,7 +12044,7 @@
        (wasm/when (wasm/not= (wasm/i32-load8-u d :offset 26) 97) (wasm/return 0))   ;; 'a'
        (wasm/bit-or (wasm/= (wasm/i32-load8-u d :offset 25) 118) (wasm/= (wasm/i32-load8-u d :offset 25) 119)))   ;; 'v' 'w'
      (wasm/defn- lk_dredef {:raw-memory true} [L i n]
-       (wasm/let [c 0 a 0 k 0 rv 0 w 0 f 0 ty 0 j 0 b 0 d 0 lab 0 fi 0 na 0 r 0 cl 0 lq 0 ff -1 p 0 vr 0 pk -1 rs 0 ra -1 pp 0]
+       (wasm/let [c 0 a 0 k 0 rv 0 w 0 f 0 ty 0 j 0 b 0 d 0 lab 0 fi 0 na 0 r 0 cl 0 lq 0 ff -1 p 0 vr 0 pk -1 rs 0 ra -1 pp 0 vx -1]
          (wasm/when (wasm/>u n 8) (wasm/return -1))
          ;; D9-16: an OPTED def's stream site (^:dynamic / ^:redef, $lk_defvar) takes the PACKED route past 3 too (4 … 8, below);
          ;; any other stream site past 3 keeps `:direct`'s binding, `:redef` links included, as before D9-16 (D10-19 F2)
@@ -12058,6 +12058,14 @@
          (wasm/i64-store k (wasm/i64-const "0x61762d6665646572"))   ;; "redef-va"
          (wasm/i32-store8 k 114 :offset 8)   ;; "r"
          (wasm/set! rv (lk_legfi L k 9))
+         ;; the MEMBER (i < 0: a loaded record's call — THE SESSION's own path) reads the Var through `redef-vax` where the
+         ;; template has it (program_runtime.vs THE SESSION'S RAW CALLERS OF A LINKED REST NAME): a linked rest name a session
+         ;; request redefined answers its raw callers' args through a 'vfn ' over the published raw row; the image's own
+         ;; stream sites (i >= 0) keep `redef-var`, so linked and file-mint code reads the Var as before
+         (wasm/when (wasm/< i 0)
+           (wasm/i32-store8 k 120 :offset 8)   ;; "x"
+           (wasm/set! vx (lk_legfi L k 9))
+           (wasm/when (wasm/>= vx 0) (wasm/set! rv vx)))
          (wasm/i32-store k (wasm/bit-or 5713525 (wasm/shl (wasm/+ (wasm/select n 1 (wasm/<=u n 3)) 48) 24)))   ;; "u.W<n>"
          (wasm/set! w (lk_legfi L k 4))
          ;; D10-59: a REST-SHAPED stream def (its last param the site's packed rest, $lk_restshaped) at ANY n: the args
