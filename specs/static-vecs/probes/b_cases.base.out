@@ -1,0 +1,36 @@
+:let-basic 3
+:let-nested [1 2 3]
+:let-short [1 2 nil]
+:let-long [1 [1 2 3]]
+:let-order [[:x :y :z] [:x :y :z]]
+:let-outer [2 1]
+:let-as [1 2 [1 2] true]
+:let-rest [1 (2 3)]
+:let-map-in [5 6]
+:let-nested-as [1 2 [2 3]]
+:let-under 2
+:let-sym-init [1 2 [1 2]]
+:let-escape-ret [2 1]
+:let-eq true
+:let-hint 12
+:loop-basic [45 9 0 10]
+:loop-later-init [4 11 3]
+:loop-nonlit [4 5]
+:loop-mixed [3 3]
+:loop-short-recur [9 nil]
+:loop-cond [3 8]
+:loop-case [3 3 9]
+:loop-when-let [6 3]
+:loop-let-tail [10 0]
+:loop-inner-fn [21 0]
+:loop-inner-loop [6 3]
+:loop-as [3 2 [3 2]]
+:loop-nested-pat [2 3 2]
+:loop-under 27
+:loop-order [[3 4 5] [1 2 3 4 5]]
+:loop-extra [[3 1] [1 2 3]]
+:loop-wide [3 4 5 6 7 8 9 10 1 2]
+:loop-do-tail [2 0]
+:loop-try [2 0]
+:fn-reduce [-2 9]
+:defn-body (4 7 10)
