@@ -9,6 +9,8 @@
  *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host, --term, --plain,
  *                                       --names <file>) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
+ *   vs-aot --ir <module.wasm>           translate (or find) the module for the interpreter (ModI's IR, cached by
+ *                                       content: BUILD-CUTOVER §5b P1); print its path — for vs-interp
  *   vs-aot --jar                        the pinned Endive jar (fetched and checked once): print its path
  *   vs-aot --law                        the cache law: the toolchain id, the cache directory and the host-recipe
  *                                       directory's name, one a line (a host building into the same cache reads it)
@@ -272,6 +274,33 @@ static void unlock(const char *lock) {
   rmdir(lock);
 }
 
+/* One build per key: 1 when this launch holds `lock` and `done` (the build's published result) is absent; 0 when `done`
+ * exists — another build published it while this one waited. A launch that finds the lock waits for it (200 ms polls)
+ * and takes over a lock whose builder is gone (the pid recorded in it no longer runs). Before 2026-11-24 a second launch
+ * exited 75 here (reported by vs.main's A/B, which raced two runs of one module). */
+static int take_lock(const char *lock, const char *done) {
+  for (;;) {
+    char pidf[4400];
+    snprintf(pidf, sizeof pidf, "%s/pid", lock);
+    if (mkdir(lock, 0755) == 0) {
+      FILE *pf = fopen(pidf, "w");
+      if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); }
+      if (exists(done)) { unlock(lock); return 0; }
+      return 1;
+    }
+    if (errno != EEXIST) die(75, "build: lock", lock);
+    if (exists(done)) return 0;
+    {
+      FILE *pf = fopen(pidf, "r");
+      long other = 0;
+      if (pf) { if (fscanf(pf, "%ld", &other) != 1) other = 0; fclose(pf); }
+      if (other > 0 && kill((pid_t) other, 0) != 0 && errno == ESRCH) { unlock(lock); continue; }
+    }
+    struct timespec ts = {0, 200 * 1000 * 1000};
+    nanosleep(&ts, 0);
+  }
+}
+
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
 static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
@@ -282,29 +311,10 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   snprintf(lib, sizeof lib, "%s/lib", tc);
   mkdirs(lib);
   snprintf(lock, sizeof lock, "%s.lock", keydir);
-  /* one emit per key: a launch that finds the lock waits for it — the other build's publish is this one's result —
-   * and takes over a lock whose builder is gone (its pid, recorded in the lock, no longer runs). Before 2026-11-24 a
-   * second launch exited 75 here (reported by vs.main's A/B, which raced two runs of one module). */
-  for (;;) {
-    char pidf[4400], b[4400];
-    snprintf(pidf, sizeof pidf, "%s/pid", lock);
+  {
+    char b[4400];
     snprintf(b, sizeof b, "%s/c/BUILD", keydir);
-    if (mkdir(lock, 0755) == 0) {
-      FILE *pf = fopen(pidf, "w");
-      if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); }
-      if (exists(b)) { unlock(lock); return; }   /* published while this one waited for the lock */
-      break;
-    }
-    if (errno != EEXIST) die(75, "build: lock", lock);
-    if (exists(b)) return;
-    {
-      FILE *pf = fopen(pidf, "r");
-      long other = 0;
-      if (pf) { if (fscanf(pf, "%ld", &other) != 1) other = 0; fclose(pf); }
-      if (other > 0 && kill((pid_t) other, 0) != 0 && errno == ESRCH) { unlock(lock); continue; }
-    }
-    struct timespec ts = {0, 200 * 1000 * 1000};
-    nanosleep(&ts, 0);
+    if (!take_lock(lock, b)) return;   /* another build published this key's C while this one waited */
   }
   snprintf(tmp, sizeof tmp, "%s.tmp.%ld", keydir, (long) getpid());
   snprintf(cdir, sizeof cdir, "%s/c", tmp);
@@ -390,6 +400,118 @@ static void emit_c(const char *wasm, const char *names, const char *cache, const
   exit(72);
 }
 
+/* ---- the interpreter's translation (BUILD-CUTOVER §5b P1, R6): ModI's IR of a module, cached by content ----
+ * key = sha256("translator:<id>\nmodule:<sha256 of the module>\n"); the translator id hashes every source of the module
+ * compiler's directory (every .java under emit-c/spike/modc, sorted), the Endive patch and the jar's pin — ModI is compiled beside
+ * the classes it shares. <cache>/ir/<key>.vsi, built under <key>.vsi.lock (take_lock) and published by rename; ModI is
+ * Java today (R7 moves it off Java). */
+static int cmpstr(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
+static void modc_sources(char ***out, int *count) {
+  char dir[4300];
+  snprintf(dir, sizeof dir, "%s/../emit-c/spike/modc", aot_dir());
+  DIR *d = opendir(dir);
+  struct dirent *e;
+  char **v = 0;
+  int n = 0, cap = 0;
+  if (!d) die(64, "translator: the module compiler's sources", dir);
+  while ((e = readdir(d)) != 0) {
+    size_t len = strlen(e->d_name);
+    if (len < 6 || strcmp(e->d_name + len - 5, ".java")) continue;
+    if (n == cap) { cap = cap ? 2 * cap : 8; v = realloc(v, cap * sizeof *v); if (!v) die(71, "memory", dir); }
+    v[n] = malloc(strlen(dir) + len + 2);
+    if (!v[n]) die(71, "memory", dir);
+    sprintf(v[n], "%s/%s", dir, e->d_name);
+    n++;
+  }
+  closedir(d);
+  if (n) qsort(v, n, sizeof *v, cmpstr);
+  *out = v;
+  *count = n;
+}
+static void translator_id(char out[65], char ***srcs, int *nsrc) {
+  char enc[4400], pin[65], h[65], line[300];
+  sha256 s;
+  modc_sources(srcs, nsrc);
+  encoding_patch(enc, sizeof enc);
+  sha_init(&s);
+  for (int i = 0; i < *nsrc; i++) {
+    const char *b = strrchr((*srcs)[i], '/');
+    if (!sha_file((*srcs)[i], h)) die(64, "translator: a source", (*srcs)[i]);
+    snprintf(line, sizeof line, "%s %s\n", b ? b + 1 : (*srcs)[i], h);
+    sha_update(&s, line, strlen(line));
+  }
+  if (!sha_file(enc, h)) die(64, "translator: the Endive patch", enc);
+  pin_of(pin);
+  snprintf(line, sizeof line, "endive-encoding %s\njar %s\n", h, pin);
+  sha_update(&s, line, strlen(line));
+  sha_hex(&s, out);
+}
+static void ir_object(const char *wasm, char *out, size_t outn) {
+  char cache[4096], dir[4200], tid[65], mhex[65], key[65], line[256], lock[4400], log[4400], tmp[4400], jar[4400],
+       cls[4400], clsclass[4500], clstmp[4500];
+  char **srcs = 0;
+  int nsrc = 0;
+  double t0 = now_ms();
+  if (!sha_file(wasm, mhex)) die(66, "module", wasm);
+  translator_id(tid, &srcs, &nsrc);
+  snprintf(line, sizeof line, "translator:%s\nmodule:%s\n", tid, mhex);
+  sha_str(line, key);
+  cache_dir(cache, sizeof cache);
+  snprintf(dir, sizeof dir, "%s/ir", cache);
+  snprintf(out, outn, "%s/%s.vsi", dir, key);
+  if (exists(out)) return;
+  mkdirs(dir);
+  snprintf(lock, sizeof lock, "%s.lock", out);
+  if (!take_lock(lock, out)) return;
+  snprintf(log, sizeof log, "%s.log", out);
+  remove(log);
+  if (!ensure_jar(cache, jar, sizeof jar, log)) { unlock(lock); die(72, "translator: the Endive jar (log)", log); }
+  /* every source of the module compiler's directory, with the Endive patch, compiled once per translator id */
+  snprintf(cls, sizeof cls, "%s/.toolchain/modi-%.16s", cache, tid);
+  snprintf(clsclass, sizeof clsclass, "%s/spike/modc/ModI.class", cls);
+  if (!exists(clsclass)) {
+    const char *javac = getenv("JAVAC");
+    char enc[4400];
+    encoding_patch(enc, sizeof enc);
+    snprintf(clstmp, sizeof clstmp, "%s.tmp.%ld", cls, (long) getpid());
+    rm_rf(clstmp);
+    mkdirs(clstmp);
+    char **argv = calloc((size_t) nsrc + 12, sizeof *argv);
+    int a = 0;
+    if (!argv) die(71, "memory", "out of memory");
+    argv[a++] = (char *) (javac && *javac ? javac : "javac");
+    argv[a++] = "-nowarn";
+    argv[a++] = "-encoding";
+    argv[a++] = "UTF-8";
+    argv[a++] = "-cp";
+    argv[a++] = jar;
+    argv[a++] = "-d";
+    argv[a++] = clstmp;
+    for (int i = 0; i < nsrc; i++) argv[a++] = srcs[i];
+    argv[a++] = enc;
+    argv[a] = 0;
+    if (!run(argv, log, 1)) { rm_rf(clstmp); unlock(lock); die(72, "translator: javac (log)", log); }
+    free(argv);
+    if (!exists(cls)) rename(clstmp, cls);
+    rm_rf(clstmp);
+  }
+  snprintf(tmp, sizeof tmp, "%s.tmp.%ld", out, (long) getpid());
+  {
+    const char *java = getenv("JAVA");
+    char cp[9000];
+    snprintf(cp, sizeof cp, "%s:%s", cls, jar);
+    char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModI", (char *) wasm,
+                    tmp, 0};
+    if (!run(argv, log, 1) || !exists(tmp)) { remove(tmp); unlock(lock); die(72, "translator: ModI (log)", log); }
+  }
+  if (rename(tmp, out) != 0) { remove(tmp); unlock(lock); die(72, "translator: publish", out); }
+  remove(log);
+  unlock(lock);
+  for (int i = 0; i < nsrc; i++) free(srcs[i]);
+  free(srcs);
+  fprintf(stderr, "vs-aot: translated %.12s for the interpreter in %.0f ms\n", mhex, now_ms() - t0);
+}
+
 /* ---- tier 2: the universal C -> this host's native object ---- */
 #if UINTPTR_MAX > 0xffffffffu
   #define GUARD "-DVS_GUARD" /* vsmod.h: the loader reserves each memory's window, so the guard pages trap */
@@ -421,7 +543,6 @@ static int jobs_default(void) {
   n = sysconf(_SC_NPROCESSORS_ONLN);
   return n > 0 ? (int) n : 1;
 }
-static int cmpstr(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
 static char **list_c(const char *dir, int *count) {
   char **v = 0;
   int n = 0, cap = 0;
@@ -636,6 +757,13 @@ int main(int argc, char **argv) {
     mkdirs(cache);
     if (!ensure_jar(cache, jar, sizeof jar, log)) die(72, "jar (log)", log);
     printf("%s\n", jar);
+    return 0;
+  }
+  if (!strcmp(argv[1], "--ir")) { /* the interpreter's translation of the module, cached by content: print its path */
+    char ir[4600];
+    if (argc != 3) die(64, "usage", "vs-aot --ir <module.wasm>");
+    ir_object(argv[2], ir, sizeof ir);
+    printf("%s\n", ir);
     return 0;
   }
   if (!strcmp(argv[1], "--build")) {
