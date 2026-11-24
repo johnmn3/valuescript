@@ -2637,3 +2637,64 @@ a refused first attempt, so its merge is the operator's; the patch is reviewed a
 Adds to the 2:30-6:30 PM entry's list: the `library` posture (boot K1 records in the tree); the eve family re-minted with
 `toolchain/eve-mint` (family replaced, `library`) on CP19's dev image, Math/StrictMath back in the closure; validation adds
 eve's install: 0 traps. Open as before: F2 (its owner's).
+
+## Nov 23, 7:57 PM ET — item 3, THE EVE COMPILE WALL: ROOT-CAUSED — a trip leaks the swap!'s epoch pin; the session never releases it
+
+Tree: worktree-agent-a965b275a48eee9d5 at ba46850c63 (claude/zealous-lamport-t99phl merged). Image: probe 2
+`/home/user/R/probe2/link/byform.wasm` (68fdc7689570d17e). Embedder: `term/hosts/c/vs-embed` (wasmtime 45.0.1 C API,
+rebuilt 7:32 PM ET by --if-stale). Bundle: the loader-flavor eve family, `/home/user/w/evefull/fresh/s/eve.vsrb` (I row:
+10,997 records). Session: `--exec-load abi … session lazy macros`, `inst` then one `load`; a fresh session directory
+every run. Receipts: `/home/user/w/item3/{A,B,T,U}/rows` (rows timestamped, seconds from start), the probe files beside.
+
+**Seconds per phase (T rows: analyze · ir · emit, s).**
+
+| form                                   | no install (A)        | after eve's install (B)   | after the install, pins released (U) |
+| -------------------------------------- | --------------------- | ------------------------- | ------------------------------------ |
+| `inst` (8,452 modules, 395 tripped)    | —                     | 77.9 (first trip at 36.4) | 86.2                                 |
+| `(ns …)`                               | 0.008 · 0.000 · 0.021 | 5.03 · 0.14 · 11.92       | 4.51 · 0.13 · 12.13                  |
+| a one-line `def` (println of 3 probes) | 0.051 · 0.001 · 0.058 | 32.28 · 0.36 · 38.41      | —                                    |
+| a 2-line `defn`                        | —                     | —                         | 82.99 · 0.78 · 45.33                 |
+| a 6-line `def` (the release itself)    | —                     | —                         | 70.91 · 1.02 · 261.00                |
+| `defmacro m1`                          | 0.123 · 0.001 · 0.101 | 95.30 · 0.76 · 84.91      | **0.152 · 0.001 · 0.107**            |
+| `defmacro m2`                          | 0.123 · 0.001 · 0.099 | (stopped)                 | **0.138 · 0.001 · 0.122**            |
+| `(def y (m2 (m1 3)))`                  | 0.047 · 0.000 · 0.044 | —                         | **0.060 · 0.000 · 0.048**            |
+
+Probe rows (epoch current · min-safe · readers at min-safe · zero-queue length, `rt-kstat-at 13`): A `10407 10407 – 9`;
+B `101825 85073 – 87518`; U before the release `102294 85073 1 122561`, `UNPINNED 385`, after `103440 103440 0 2`, at
+the end `104573 104573 0 824`. The queue past TALLY_ZQ_CAP / 2 (65,535) makes tl_toss_flush_due flush at EVERY
+materialized toss (its pressure arm), and every flush's partition walks the whole queue (tally.vs tl_flush_round, the
+`step` loop: tl_desc / tl_page_of_desc / tl_word_pg per entry) and frees nothing, because retire_min_safe_epoch answers
+the leaked epoch. A prior gdb sampler run (`/home/user/w/item3/gdb-samples-e3B.txt`, e3/B, an earlier bundle; kernel
+indices mapped by opcode sequence): 15 of 15 samples under tally_scope_close → tally_scope_toss → the flush →
+tl_flush_run → tl_flush_round (tl_desc 11, tl_page_of_desc 2, tl_col_pg 2). Each form is slower than the last because
+the queue only grows (87,518 at B's first probe, 122,561 two forms later).
+
+**Producer.** A TRIP crossing a pinned region. core.vs prog-h-state-swap-loop! / commit-loop! / commit-loop-w! take
+`rt-epoch-pin` (retire_begin_read: a ring slot counted) and run the swap fn under rt-try1..3, which re-throw a trip "as
+it came" (program_runtime.vs try_post; core.vs:11103 "rt-try0 lets a trip go on"), so rt-epoch-unpin never runs. A
+program ends at its trip; THE SESSION goes on, and nothing releases the slot. Reproduced with no eve at all (T, 1 s):
+`(declare g) (def a (atom 0)) (def z (swap! a (fn [x] (g x))))` → `E … pt.a/g`, then min-safe stays at the trip's epoch
+(readers 1) and the queue goes 9 → 8,566 → 35,351 over the next two small requests. A program exception (`(throw
+(ex-info …))` in the swap fn) releases its pin (prog-h-state-pinned-apply) — only trips leak. eve's install trips 395
+statements (`clo-<cid>`: lifted closures loaded without a row — item (c), another agent's); 385 pins were left counted.
+Releasing them from a program form (U) brought every later compile back to the plain session's time.
+
+**Why CP17/CP18 walled instead of failing.** The stale embedder answered the install with its LAST form, so the
+install's E was invisible and the session ran on with the pins leaked: the bundle install (~2 min), then the prelude's
+forms at a few rows per minute — the wall. With c0612ab479 the install answers its first trip (`E 6 0 5 …`) and
+compile_session's E watch ends the session: an eve test now fails fast at the install. Once item (c)'s trips are gone the
+install leaks nothing, but any trip in a session (a REPL eval, a macro body calling an unbound fn) still freezes
+reclamation for the rest of the session.
+
+**The fix needs a pair (kernel leg K1 + boot records), so it is written, not landed:**
+`specs/fold-fix/cohost-parfuse/session-trip-unpin.patch` (applies to ba46850c63 with `git apply`). retire.vs: each
+thread notes the epochs it pins (a growable manual-lifetime block named by ThreadUnsafe_RT_PINS_BLK, 288 B → 10,240 B:
+rule 12's per-thread scratch, epochs only; retire_begin_read notes, retire_end_read forgets) and a new export
+retire_thread_unpin_all releases what is still noted. tally.vs: tally_pins_reset (the writer-pin count a trip left —
+while it is up tally_handout keeps nothing) and tally_thread_release calls both. boot.vs: ses_unpin beside ses_unbind at
+the end of `eval`, `load` and now `inst` (which did not unbind either). The VSv1 ring semantics are unchanged
+(retire_parity_test's two readers at one epoch and its out-of-order ends read the same: the note sits beside the ring).
+Validation for its probe pair: the plain-session trip repro (T) reads min-safe = current after the trip's request;
+p1.vs (U) without its release form reads the plain times; retire_parity_test, retire_sweep_cells_test,
+retire_write_leak_test, retire_oracle_rows_test; the land's SPEED-GATE (two more stores per pin on the swap path). Not
+done here (no link, mint, kernel rebuild or suite in this lane); the patch is bracket-balanced, not compiled.
