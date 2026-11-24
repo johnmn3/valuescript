@@ -1351,11 +1351,16 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
         for m, _, _, _ in mods:
             if m.get('cid'):
                 c = m['cid'].encode('latin1'); b += enc_u(2) + enc_u(len(c)) + c + enc_u(m['capc']) + enc_u(m['argc'])
+        # EVERY RECORD WITH A SPAN IS A CACHE ENTRY, its deps its `deps` file's lines — none when it has none: a late body
+        # (THE DEFERRED EMIT framed it, `order 1000000`; the session wrote it no Y rows, so no `deps` and no stamps) is an
+        # entry with no dependencies. MEASURED 2026-11-24 (2f30959e44, a harvest of core.vs with no edit): its modules were
+        # installed with no entry, THE SESSION recompiled all 16 such forms, write filed the installed copy beside the new
+        # one (`fn` + `fn.1`, the order line gone, `diverged=`) and check read 431 STALE
         dp = os.path.join(d, 'deps')
-        if r['span'] is not None and os.path.exists(dp):
+        if r['span'] is not None:
             span = source_span(r)
             if span is not None:
-                deps = [l.rstrip('\n') for l in open(dp)]
+                deps = [l.rstrip('\n') for l in open(dp)] if os.path.exists(dp) else []
                 nm = r['name'].encode('latin1')
                 b += enc_u(8) + enc_u(len(nm)) + nm + enc_u(len(span)) + span + enc_u(len(mods)) + enc_u(len(deps))
                 for dep in deps: x = dep.encode('latin1'); b += enc_u(len(x)) + x
