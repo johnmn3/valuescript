@@ -15003,7 +15003,11 @@
                (wasm/set! lift (dfs_liftable form))
                (wasm/if (wasm/= pass 1)
                  (wasm/when lift (wasm/drop (dfcount q)))
-                 (wasm/drop (dfmark (wasm/if lift 9 1) q)))))
+                 (wasm/do
+                   (wasm/drop (dfmark (wasm/if lift 9 1) q))
+                   ;; a defn's rest marks (not a defmacro's: its calls expand, never link)
+                   (wasm/when (wasm/zero? (dfs_eq hn (wasm/i64-const "0x6f7263616d666564") (wasm/i64-const "0x0") 8))
+                     (dfs_va form q lift))))))
            (wasm/return nsname))
          (wasm/when (dfs_eq hn (wasm/i64-const "0x65636e6f666564") (wasm/i64-const "0x0") 7)   ;; "defonce"
            (wasm/when (wasm/bit-and (wasm/= pass 2) (wasm/>= n 2))
@@ -92062,7 +92066,54 @@
              (wasm/br l)))
          (re_release ps x)
          h))
-     ;; ── THE STRUCT AS A VALUE ── end (the module's close follows)
+     ;; ── THE STRUCT AS A VALUE ── end
+     ;; ── THE DEF-INDEX REST MARKS ($defindex's defn arm) ── appended after every function the module had, so no function
+     ;; index moves. THE REST MARKS from the reader shape: a single-arity defn / defn- (one params vector, no arity list) whose
+     ;; $premark1 pass will reframe it — `[p0 … p(c-2) & r]` ($va_mark: va:+name = c; c of nine or more also vw:+name = c,
+     ;; $wide_rest_def) or nine or more fixed params ($wide_def re-frames six-plus-rest, then $va_mark: va:+name = 7) —
+     ;; marked here, before the unit's first form emits, so $va_call packs a call compiled BEFORE the def (a `declare`d
+     ;; name) as it packs one compiled after it. A liftable name the unit defines twice takes no mark ($premark1 returns
+     ;; before $va_mark for $rp_dup), and an arm of exactly eight is left to the def ($wide_def keeps it framed unless its
+     ;; body mints a closure, which a reader form cannot tell). MEASURED before (2026-11-24, `vs run` and the native host
+     ;; alike): `(declare f9) (defn c [] (f9 1 … 9)) (defn f9 [a … i] …)` threw "Wrong number of args (9) passed to a fn"
+     ;; (the call reached THE LINK as a 9-arg spread, f9 linked at 7); `(declare v) (defn c [] (v 1 2 3)) (defn v [a b &
+     ;; xs] …)` answered [1 2 3] for Clojure's [1 2 (3)] (linked as a fixed fn of 3, the call unpacked)
+     (wasm/defn- dfs_va {:return :none} [form q lift]
+       (wasm/let [n 0 i 2 e 0 ps 0 c 0 j 0 fixed -1]
+         (wasm/when (wasm/zero? (kernel/string_is_string q)) (wasm/return))
+         (wasm/when (wasm/bit-and lift (us_is (vars/vr-find-str (rp_key q)))) (wasm/return))
+         (wasm/set! n (wasm/i32-load (wasm/+ form 16)))
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/>= i n))
+             (wasm/set! e (fnthr form i))
+             (wasm/when (wasm/bit-and (is_form_blk e) (wasm/= (wasm/i32-load e) 1986356000))   ;; 'vec '
+               (wasm/set! ps e)
+               (wasm/br d))
+             (wasm/when (wasm/zero? (wasm/bit-or (dfs_str e) (is_map_blk e))) (wasm/return))   ;; an arity list, or else
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/when (wasm/zero? ps) (wasm/return))
+         (wasm/set! c (wasm/i32-load (wasm/+ ps 16)))
+         (wasm/block fd
+           (wasm/loop fl
+             (wasm/br-if fd (wasm/>= j c))
+             (wasm/set! e (fnthr ps j))
+             (wasm/when (wasm/bit-and (is_sym_marker e)
+                          (dfs_eq (runtime/runtime_sym_name e) (wasm/i64-const "0x26") (wasm/i64-const "0x0") 1))   ;; "&"
+               (wasm/set! fixed j)
+               (wasm/br fd))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br fl)))
+         (wasm/if (wasm/>= fixed 0)
+           (wasm/do
+             (wasm/set! c (wasm/+ fixed 1))   ;; the fixed params and the rest one
+             (wasm/drop (vars/vr-set (intern_leaf (va_key q)) (cbox_i32 c)))
+             (wasm/when (wasm/>= c 9)
+               (wasm/drop (vars/vr-set (intern_leaf (vw_key q)) (cbox_i32 c)))))
+           (wasm/when (wasm/>= c 9)
+             (wasm/drop (vars/vr-set (intern_leaf (va_key q)) (cbox_i32 7)))))))
+     ;; ── THE DEF-INDEX REST MARKS ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
