@@ -7,6 +7,54 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## The session image when none is given: the link half is not finished in .vs — what is missing, measured (10:20–10:30 AM ET, 2026-11-24)
+
+Branch `native-front` (from `6843e538c5`). With no `VS_CLI_SESSION_IMAGE` and no image in the box cache, vs.main's
+compile-session still exits 3 where the bash links one (`macro_image_link`: `records.py linkstream` +
+`BYFORM_LINK_POLICY=redef BYFORM_LINK_PURPOSE=macro-image toolchain/byform-link`). Nothing was changed for this unit;
+it stops at a measured gap, as the brief says.
+
+**What the bash's link runs** (toolchain/byform-link, toolchain/bake-cut, read at this pin), and where each piece stands:
+
+| step                                                                                                    | today                                                                                 | in .vs                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| the stream from the records tree                                                                        | `records.py linkstream` (Python)                                                      | **there**: `vs.toolchain.records/linkstream`, the tool `toolchain/records.vs linkstream` (stream 5, byte-identical)             |
+| the template's five kernel ports with records (boot, slab-io, vars, program-runtime, closures)          | `kernel-assemble k1 records:…` (a .vs tool)                                           | **there**                                                                                                                       |
+| `wat-port generated` check, `bake assemble`                                                             | .vs tools                                                                             | **there**                                                                                                                       |
+| **the mesh port** (`src/vs/kernel/wasm/mesh.vs`, 81 defns, no `records/vs.kernel.wasm.mesh`)            | `toolchain/dsl-emit` (bash + an inline Python cache) → `wat2wasm` (Node, wabt 1.0.39) | **missing** — see below                                                                                                         |
+| the serving table                                                                                       | `toolchain/serving-table.py` (Python, 216 lines)                                      | **missing**: pure computation over the records tree (each kind-1 def's fn.wasm type, its head's arglists); a port is a function |
+| the seals, dropdel's rounds, pairlink, `dropdel --verify`, the unresolved callees, the arm check        | .vs tools and the template itself                                                     | **there**; VALID is vs-aot's `--build` of the image (the native object the session loads anyway)                                |
+| the link layout `<root>/vs -> ../..` (dropdel reads `<repo>/vs/.dropdel-declared` and the corpus there) | `ln -sfn`                                                                             | the runtime has no symlink arm (`wasi/` arms in src/vs: no path-symlink); `ln` as a host program, as the bash runs it           |
+| `check-procedure-current`, `price-guard`                                                                | bash                                                                                  | not ported; neither changes a byte                                                                                              |
+
+**The mesh port, measured** (10:25:24–10:25:32 AM ET): the .vs path that would replace dsl-emit + wat2wasm is the one the
+other five ports' records came from — `wat-port.vs plan` (context + defn spans), `kernel-encode.vs` over the defns,
+`kernel-assemble.vs k1 <bodies> <out> <context>`. Run under wasmtime 45.0.1 with this pin's tools: `plan` N 81 in 1 s;
+`kernel-encode … k1` writes **76 K lines and refuses 5**:
+
+    R 0 vs_mesh_set_worker_id vs.wasm.encode: head wasm global-set
+    R 8 vs_globals_adopt vs.wasm.encode: head wasm global-set
+    R 26 vs_invoke_guarded vs.wasm.encode: head wasm global-set
+    R 27 vs_run_task vs.wasm.encode: head wasm global-set
+    R 29 vs_worker_loop vs.wasm.encode: head wasm atomic-rmw-sub
+
+So **`vs.wasm.encode` (src/vs/wasm/encode.vs, a corpus file) has no `wasm/global-set` arm (global.set, 0x24 <globalidx>)
+and no `wasm/atomic-rmw-sub` arm (i32.atomic.rmw.sub 0xfe 0x25, i64 0xfe 0x26)** — it has global-get and
+atomic-rmw-add/-cas beside them (encode.vs:375, 653–664, 867). That is why the mesh port has no records and is the
+one port the template still takes from WAT text. kernel-encode links the builder's carried `vs.wasm.encode` (a carried
+namespace is not a library a tool's compile composes: compose's lib-chain), so the two arms reach the tool only at a
+landing. What the link needs, in order: (1) the two arms in encode.vs (a corpus change: its records harvested, landed);
+(2) `records/vs.kernel.wasm.mesh` minted over that builder (kernel-census → kernel-records, as U4.4-S2 did the other
+five), after which bake-cut's own loop takes kernel-assemble for mesh and no WAT is assembled; (3) the serving table as
+.vs; (4) the link's orchestration in vs.main (linkstream tool → template → seal → rounds → the native build → the two
+reads → the box cache's `dev-image/<sha16>-<rid16>/`). (3) and (4) are this lane's to write; neither is verifiable end
+to end before (1)–(2) land, since the template cannot be made without the mesh module. Not estimated (no measured basis).
+
+References for that work, kept: C4's link (`agent-a8623dacc8fed50e5/.work/c4/img/link`, records tree identical to this
+pin's: `diff -rq` 0 entries) built `.work/bake-cut/serving.tsv` (229 rows) and `wat/mesh.wasm` (4,826 B) — the bytes a
+serving-table port and a records-built mesh module must equal. Its template step took 229 s, pairlink 127 s, the whole
+link 526 s on wasmtime.
+
 ## `vs mesh` and THE DEFAULT MESH in vs.main: the mesh link's default reaches its run (10:30–11:10 AM ET, 2026-11-24)
 
 Branch `native-front`. `vs mesh` was THE WAIT (exit 69) and `vs run` said `no mesh host in the native front` and ran
