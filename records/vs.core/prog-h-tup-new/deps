@@ -1,0 +1,7 @@
++
+vs.core/prog-h-tup-key
+vs.core/prog-h-tuple-shape
+vs.core/rt-nil?
+vs.core/rt-struct-alloc-t
+vs.core/rt-var-find
+vs.macros/defn-core

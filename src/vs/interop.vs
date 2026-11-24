@@ -40,6 +40,14 @@
 ;; only place a class's supers or methods change
 (def -chains (atom {}))
 (def -methods (atom {}))
+;; THE CALL CACHE (lane D2, 2026-11-23): {class {method {argument-count fn}}}, a registered method's fn once a call of
+;; that count has run through -call-method (its arity proven) — read by `invoke`'s fixed arities with three map reads
+;; and called with the arguments as they came: no "<class>#<method>" key string, no argument vector, no apply. Before
+;; (read from invoke* below): every (.write w l) built the key string and the argument vector and applied the method
+;; through them, and a line written through a BufferedWriter is two such calls (.write, then -writeStr inside it).
+;; Only a fn the registry answers is kept (a protocol method or java.lang.Object's is asked again each call, as before).
+;; Emptied by register-class! with the other two.
+(def -calls (atom {}))
 (def -object-ids (atom 0))
 
 (def builtin-text
@@ -229,6 +237,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
                              :interfaces (vec (distinct (concat (get old :interfaces) (get info :interfaces))))))))))
   (reset! -chains {})
   (reset! -methods {})
+  (reset! -calls {})
   {:vs-type "java.lang.Class" :name fqcn})
 
 ;; ── Class values ─────────────────────────────────────────────────────────────────────────────────────
@@ -263,6 +272,9 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     "[Ljava.lang.Object;"  ; an eventually-linear array (L09 C11): an atom of kind "array" (core.vs prog-h-ea?; spelled over rows every builder has) -- first: the arms below read an atom's value
     (vs.core/rt-var? x) "clojure.lang.Var"  ; a var, a namespace (UP1 A5 values; UP1 D1)
     (vs.core/rt-ns? x) "clojure.lang.Namespace"
+    ;; a tuple (core.vs prog-h-tuple-lit<n>: a small vector as one struct block) is a vector — asked before the struct
+    ;; arm below, whose deftype readers recursed for it (MEASURED CP17, 2026-11-23: (type t) "call stack exhausted")
+    (vs.core/rt-tuple? x) "clojure.lang.PersistentVector"
     (vs.core/prog-h-reduced? x) "clojure.lang.Reduced"  ; the RDCD one-slot frame (U2.1 K3c, reduced-census interop.vs:256): one typekey load; no :vs-type map stand-in any more; class-info's Reduced row gives it IDeref for instance? / supers
     ;; :vs-type read raw (-c2-get3's map arms): `get` of a deftype implementing ILookup asks its valAt through a hook
     ;; that asks this fn — the re-entrancy of 2026-11-18 by another door
@@ -659,7 +671,8 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
             (str "Cannot invoke \"" mname "()\" because the receiver is null"))
     (let [cn (class-name-of obj)
           k  (str cn "#" mname)
-          f  (or (-find-method-k k cn mname) (object-method obj mname args))]
+          f0 (-find-method-k k cn mname)
+          f  (or f0 (object-method obj mname args))]
       (if (nil? f)
         ;; a protocol method of obj's type (UP1 host-surface, c6252): on the JVM a deftype's protocol methods
         ;; are its class's methods, so the reflective call finds the impl the protocol call dispatches to.
@@ -672,7 +685,13 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
             (let [fv (if (= 0 (count args)) (-instance-field obj mname) :vs-no-field)]
               (if (= fv :vs-no-field) (-no-method! mname cn args) fv))
             (-call-method pf obj mname cn args k)))
-        (-call-method f obj mname cn args k)))))
+        (let [r (-call-method f obj mname cn args k)]
+          (if (nil? f0) nil (swap! -calls assoc-in [cn mname (count args)] f0))
+          r)))))
+
+;; the fn of a registered method of obj's class proven at n arguments (the call cache above), or nil
+(defn -call-f [obj mname n]
+  (if (nil? obj) nil (get (get (get (deref -calls) (class-name-of obj)) mname) n)))
 
 ;; the method dispatch, for vs.core's own reads of a shim instance (UP1 C1): core.vs `format`'s %t reads a
 ;; java.util.Calendar through its methods (getTimeInMillis, get, getTimeZone) — under a var-registry key no program
@@ -681,10 +700,10 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 
 (defn invoke
   "`(.mname obj arg…)` — the compiler's lowering of a method call (the arities: `construct`'s note above)"
-  ([obj mname] (invoke* obj mname []))
-  ([obj mname a] (invoke* obj mname [a]))
-  ([obj mname a b] (invoke* obj mname [a b]))
-  ([obj mname a b c] (invoke* obj mname [a b c]))
+  ([obj mname] (let [f (-call-f obj mname 0)] (if (nil? f) (invoke* obj mname []) (f obj))))
+  ([obj mname a] (let [f (-call-f obj mname 1)] (if (nil? f) (invoke* obj mname [a]) (f obj a))))
+  ([obj mname a b] (let [f (-call-f obj mname 2)] (if (nil? f) (invoke* obj mname [a b]) (f obj a b))))
+  ([obj mname a b c] (let [f (-call-f obj mname 3)] (if (nil? f) (invoke* obj mname [a b c]) (f obj a b c))))
   ([obj mname a b c d] (invoke* obj mname [a b c d]))
   ([obj mname a b c d e & more] (invoke* obj mname (into [a b c d e] more))))
 
@@ -728,23 +747,30 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 ;; the kernel's = / not= (num-equals/2), hash and fn call of a deftype instance (program-runtime $jdt_p decides who asks),
 ;; as Clojure's Util.equiv / Util.hasheq / IFn read one — MEASURED before (2026-11-18, the landed pair 80bd638cb, a map
 ;; deftype H over {:a 1 :b 2}): (= h m) false, (hash h) another number than (hash m), (h :b) nil
+;; A TUPLE (program-runtime tupp: a small vector as one struct block, core.vs prog-h-tuple-lit<n>) is a vector, never a
+;; deftype instance: each hook below answers nil for it (an invoke, its nth), so the kernel takes its vector paths.
+;; MEASURED before (CP17, 2026-11-23, specs/fold-fix/probes/c11): (= t [-3 7 9 1]) and (t 2) of a uniform tuple —
+;; "call stack exhausted" (class-name-of a tuple is clojure.lang.PersistentVector, whose registered equiv / invoke
+;; re-entered = and the call)
 (defn -jequals [x o]
   (let [cn (class-name-of x)
         e  (or (-iface-method x "clojure.lang.IPersistentCollection" "equiv") (-own-method cn "equals"))]
     (if (nil? e) nil (boolean (e x o)))))
 (vs.core/rt-var-set! " vs-jequiv"
-  (fn [a b] (let [r (-jequals a b)] (if (nil? r) (-jequals b a) r))))
+  (fn [a b] (if (or (vs.core/rt-tuple? a) (vs.core/rt-tuple? b))
+              nil
+              (let [r (-jequals a b)] (if (nil? r) (-jequals b a) r)))))
 (vs.core/rt-var-set! " vs-jhash"
-  (fn [x] (let [cn (class-name-of x)
+  (fn [x] (if (vs.core/rt-tuple? x) nil (let [cn (class-name-of x)
                 f  (or (-iface-method x "clojure.lang.IHashEq" "hasheq") (-own-method cn "hashCode"))]
-            (if (nil? f) nil (f x)))))
+            (if (nil? f) nil (f x))))))
 (defn -jinvoke [f args]
   (let [m (-iface-method f "clojure.lang.IFn" "invoke")]
     (if (nil? m)
       (throw! "java.lang.ClassCastException" (str "class " (class-name-of f) " cannot be cast to class clojure.lang.IFn"))
       (apply m f args))))
-(vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (-jinvoke f [a])))
-(vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (-jinvoke f [a b])))
+(vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (if (vs.core/rt-tuple? f) (nth f a) (-jinvoke f [a]))))
+(vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (if (vs.core/rt-tuple? f) (nth f a b) (-jinvoke f [a b]))))
 ;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))
@@ -805,6 +831,19 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
     (vs.core/prog-h-stream-lines rdr)
     (let [line (invoke rdr "readLine")]
       (if (nil? line) nil (cons line (lazy-seq (line-seq rdr)))))))
+
+;; THE LINE SOURCE (lane D2, 2026-11-23): `(line-seq rdr)` where the compiler proved the seq is only reduced — the
+;; collection of a reduce, transduce, into, run! or doseq (analyzer.vs THE LINE SOURCE). A stream (*in*, a with-in-str
+;; reader) and a java.io.BufferedReader in its text mode (its state atom holding its StringReader stream) reduce their
+;; lines straight off the stream (vs.core/prog-h-lines-source, kind 8: no Cons, no LazySeq a line); any other reader is
+;; line-seq as written
+(defn line-source [rdr]
+  (cond (vs.core/rt-stream? rdr) (vs.core/prog-h-lines-source rdr nil)
+        (and (map? rdr) (= "java.io.BufferedReader" (get rdr :vs-type)) (vs.core/-atom? (get rdr :st))
+             (vs.core/rt-stream? (deref (get rdr :st))))
+        (vs.core/prog-h-lines-source (deref (get rdr :st)) rdr)
+        :else (line-seq rdr)))
+(vs.core/rt-var-set! " vs-line-seq" line-seq)
 
 ;; slurp / spit of a source that is not a path string, or with options (analyzer.vs java-io-form): clojure.java.io's
 ;; -slurp / -spit, which clojure/java/io.vs installs here when it loads (register-io!). vs.interop names no namespace it

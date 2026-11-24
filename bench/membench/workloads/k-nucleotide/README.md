@@ -28,6 +28,6 @@ vehicle note as reverse-complement); all others read stdin.
 
 ## Verification (sha256 of stdout)
 
-| input | result |
-|---|---|
+| input                             | result                                                                                        |
+| --------------------------------- | --------------------------------------------------------------------------------------------- |
 | fasta n=1000 output (`62d1e8d0…`) | **all 8 cells identical:** `8dbe463363a9fb737ae3ed05bd3c29e9a4bfd0da45d6053ca5edc8a079a08b3e` |

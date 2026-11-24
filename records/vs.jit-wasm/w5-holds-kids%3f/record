@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit-wasm/w5-holds-kids?
+source src/vs/jit_wasm.vs
+span sha256:da217de66f6cc356436d153b07ccbd957f6f7b5e748ec33aef72bafbb1a99382 378
+module fn fn.wasm sha256:22e1dfb7e25af2d740243e7d3e52dda9745c0cc11bf18c276003844dab05b8f6 1179 kind=1
+module clo-994c6f9e8d3d337c clo-994c6f9e8d3d337c.wasm sha256:f01283f1f058d26d66ac96662b9dce44518cb8f18727aa91152b1c06ef839fc7 387 kind=1 cid=clo-994c6f9e8d3d337c capc=2 argc=1
+module clo-37a6478c21078d01 clo-37a6478c21078d01.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-37a6478c21078d01 capc=1 argc=1
+module clo-96afb687955df3e0 clo-96afb687955df3e0.wasm sha256:b26b5fab3e8e0cda313c49ea018c725a32cfe9bd86f16d6c7edd349112ae09b9 386 kind=1 cid=clo-96afb687955df3e0 capc=2 argc=1
+module clo-959425ba796cc681 clo-959425ba796cc681.wasm sha256:65117d716b6fea1ec0e6024096b50c3231e1e8b2c19aad628e25eb2da159c8fe 959 kind=1 cid=clo-959425ba796cc681 capc=1 argc=1
+module clo-03068f2541c20b28 clo-03068f2541c20b28.wasm sha256:9166acece766ff68c980551ebf2c0bdc9c4716240ed5370bcfa8031d56a06657 416 kind=1 cid=clo-03068f2541c20b28 capc=1 argc=1
+module clo-a7f6d31e69a7e371 clo-a7f6d31e69a7e371.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-a7f6d31e69a7e371 capc=1 argc=1
+leaf fn 0 "clo-994c6f9e8d3d337c"
+leaf fn 1 "clo-37a6478c21078d01"
+leaf fn 2 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 3 "clo-96afb687955df3e0"
+leaf fn 4 "clo-959425ba796cc681"
+leaf fn 5 "vs.jit-wasm/w7i-seq-ref-count"
+leaf clo-994c6f9e8d3d337c 0 "vs.jit-wasm/w7i-node-ref"
+leaf clo-994c6f9e8d3d337c 1 "vs.jit-wasm/ir-get"
+leaf clo-37a6478c21078d01 0 "vs.jit-wasm/w5-holds?"
+leaf clo-96afb687955df3e0 0 "vs.jit-wasm/w7i-seq-ref"
+leaf clo-96afb687955df3e0 1 "vs.jit-wasm/ir-get"
+leaf clo-959425ba796cc681 0 "clo-03068f2541c20b28"
+leaf clo-959425ba796cc681 1 "clo-a7f6d31e69a7e371"
+leaf clo-959425ba796cc681 2 "vs.jit-wasm/ir-count"
+leaf clo-a7f6d31e69a7e371 0 "vs.jit-wasm/w5-holds?"
+inline vs.jit-wasm/w5-any-n?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

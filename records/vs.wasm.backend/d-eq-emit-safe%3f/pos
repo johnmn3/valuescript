@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-341 2 2 3 4 49
-346 2 3 9 3 118
-351 2 3 36 3 76 vs.wasm.backend/d-eq-emit-word-eq
-808 2 3 77 3 117 vs.wasm.backend/d-eq-emit-word-eq
-1265 2 3 9 3 118
-1272 2 4 9 4 48 vs.wasm.backend/d-eq-emit-word-eq
-1729 2 2 3 4 49
-1736 0 0 0 0 0
+b0+11 2 -1 3 -1 94
+b0+13 2 -1 81 -1 93 vs.wasm.backend/int-form
+b0+15 2 3 36 3 76 vs.wasm.backend/d-eq-emit-word-eq
+b0+442 2 3 77 3 117 vs.wasm.backend/d-eq-emit-word-eq
+b0+869 2 -1 81 -1 93 vs.wasm.backend/int-form
+b0+873 2 4 9 4 48 vs.wasm.backend/d-eq-emit-word-eq
+b0+1300 2 -1 3 -1 94
+b0+1304 0 0 0 0 0

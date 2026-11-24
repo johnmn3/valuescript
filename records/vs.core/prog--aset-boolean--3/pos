@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-341 2 1 56 1 76 vs.core/prog--boolean--1
-350 2 1 37 1 77 vs.core/prog--aset--3
-780 0 0 0 0 0
+b0+11 2 1 56 1 76 vs.core/prog--boolean--1
+b0+17 2 1 37 1 77 vs.core/prog--aset--3
+b0+402 0 0 0 0 0

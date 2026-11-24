@@ -470,7 +470,62 @@
        (< 0 (form-count form))
        (<= (form-count form) 127)))
 
+;; ── THE SMALL VECTOR (C11, wave 3 lane A, 2026-11-23): a vector literal of 1 to 6 elements in a user namespace whose
+;; elements read as numbers — each a number literal, a call of a numeric clojure.core fn (tuple-num-head?) or a bare
+;; symbol, and at least one of the first two — is built by vs.core/prog-h-tuple-lit<n> over its elements: ONE block (a
+;; uniform tuple, a vector to every reader) when every element is a number of one class at run time, else `vector`'s.
+;; The door decides at run time; this test only picks the literals worth the call, and leaves the rest — [name t], a
+;; pair of bare locals the scalar replacement (program-runtime sr_root) takes apart — as IRVector. OPT-IN, VS_TUPLE=lit:
+;; MEASURED 2026-11-23 on CP17 (user-level copies, specs/fold-fix/probes/c11/door*.vs, 20,000 rows) the door saves the
+;; 1,152-B VEC but costs more than it saves — the stats tuple in the fold 3,138 B a row against 1,343 B today: a call in
+;; the literal's place takes the fold out of the fused walk's 1BRC shape ([name t] built again, +1,152 B; the same with
+;; `vector`: 3,396 B), and the tuple's field reads box (~19 more 32-B boxes a row). The default waits on the emitter
+;; building the tuple in place of IRVector after that recognition, and on unboxed tuple reads.
+;; MEASURED before (CP17, specs/fold-fix/probes/c11): the vanilla 1BRC row's [min sum max count] is a VEC root and leaf,
+;; 1,181 B of the row's 1,348 B.
+(defn tuple-num-head? [nm]
+  (or (= nm "+") (= nm "-") (= nm "*") (= nm "inc") (= nm "dec") (= nm "min") (= nm "max") (= nm "quot")
+      (= nm "rem") (= nm "mod") (= nm "abs") (= nm "long") (= nm "int") (= nm "double") (= nm "count")
+      (= nm "unchecked-add") (= nm "unchecked-subtract") (= nm "unchecked-multiply") (= nm "unchecked-inc")
+      (= nm "unchecked-dec") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor") (= nm "bit-shift-left")
+      (= nm "bit-shift-right") (= nm "unsigned-bit-shift-right")))
+;; an element's reading: 2 a number (a literal, a numeric call), 1 a bare symbol, 0 anything else
+(defn tuple-elt-kind [f]
+  (cond
+    (__vs-isNumberForm f) 2
+    (symbol-form? f) (if (nil? (reader-symbol-ns f)) 1 0)
+    (form-list? f) (if (< 0 (form-count f))
+                     (let [h (form-nth f 0)]
+                       (if (symbol-form? h)
+                         (let [hn (reader-symbol-ns h)]
+                           (if (if (nil? hn) true (= hn "clojure.core")) (if (tuple-num-head? (reader-symbol-name h)) 2 0) 0))
+                         0))
+                     0)
+    :else 0))
+(defn tuple-lit? [form ns]
+  (and (= (System/getenv "VS_TUPLE") "lit")
+       (not @tuple-force-skip)
+       (user-def-meta? ns)
+       (nil? (reader-form-meta-form form))
+       (< 0 (form-count form))
+       (<= (form-count form) 6)
+       (let [n (form-count form)]
+         (loop [i 0 num false]
+           (if (< i n)
+             (let [k (tuple-elt-kind (form-nth form i))]
+               (if (= k 0) false (recur (+ i 1) (if num true (= k 2)))))
+             num)))))
+(defn tuple-lit-form [form]
+  (let [n (form-count form)
+        acc (accumulator-1 (vs.reader-host/sym (str "prog-h-tuple-lit" n) "vs.core"))]
+    (loop [i 0]
+      (if (< i n)
+        (do (reader-accum-push acc (form-nth form i)) (recur (+ i 1)))
+        (make-list acc)))))
+
 (defn vs-analyze-vector [form scope ns opts]
+  (if (if (tuple-force? form ns) false (tuple-lit? form ns))
+    (vs-analyze (tuple-lit-form form) scope ns opts)
   (if (tuple-force? form ns)
     (do (reset! tuple-force-skip true)
         (let [node (vs-analyze (make-list (accumulator-2 (vs.reader-host/sym "prog-h-force-tuple" "vs.core") form)) scope ns opts)]
@@ -490,7 +545,7 @@
         ;; vs-analyze-children does) so the `items` operand reaches
         ;; make-vector-node as a slab FORM_VEC offset (not a handle) — the
         ;; native ANODE_VECTOR ctor arm.
-        (make-vector-node (form-vec items))))))))
+        (make-vector-node (form-vec items)))))))))
 
 ;; a map or set literal holding two equal keys is refused, as Clojure's reader refuses it (PersistentHashMap /
 ;; PersistentHashSet createWithCheck: "Duplicate key: <k>") — keys equal as forms (mx=), as the reader's read objects are
@@ -1709,6 +1764,49 @@
                                       v))))
         (reader-map acc)))))
 
+;; a :tag symbol a collection literal's metadata names resolves here — by vs-analyze-symbol's own tests, in its order
+;; (the ns's defs — a deftype or record is a def —, its refers, the core's java/text/num names, a referred public core
+;; var, a Java class; a qualified one through its alias to a registered ns's def or clojure.core). Clojure evaluates the
+;; tag like any other value: (meta ^Stats [1 2]) is {:tag <the Stats type>}, (meta ^long [1]) {:tag <the long fn>}
+;; (JVM 1.12.0). A tag that resolves to nothing (^js, a class this analyzer does not know) keeps its symbol, as
+;; meta-tag-quoted keeps it, where the JVM refuses the form: a program that compiled before still compiles. Operator,
+;; 2026-11-23: "VS should match clojure. Seems silly to only keep the name". A local tag ((fn [t] ^t [1])) stays quoted:
+;; lit-meta-wrap holds no scope.
+(defn tag-sym-resolves? [ns sym]
+  (let [nm (reader-symbol-name sym)
+        sns (reader-symbol-ns sym)]
+    (if (nil? sns)
+      (or (vs.analyzer-scope/nsc-defs-has? ns (cljs-spelled ns nm))
+          (not (nil? (vs.analyzer-scope/nsc-resolve-refer ns nm)))
+          (not (nil? (java-core-name ns nm)))
+          (not (nil? (text-core-name ns nm)))
+          (not (nil? (num-core-name ns nm)))
+          (and (core-var? nm)
+               (not (vs.analyzer-scope/nsc-core-private? nm))
+               (vs.analyzer-scope/nsc-core-referred? ns nm))
+          (not (nil? (java-class-symbol ns nm))))
+      (let [t (vs.analyzer-scope/nsc-resolve-alias ns sns)
+            tns (if t t sns)
+            c (vs.analyzer-scope/nsc-registered tns)]
+        (or (and (= tns "clojure.core") (core-var? nm))
+            (and c (vs.analyzer-scope/nsc-defs-has? c nm)))))))
+
+;; a collection literal's metadata form: every value evaluated, as Clojure's compiler evaluates it — a :tag symbol too,
+;; when it resolves (tag-sym-resolves?); one that resolves to nothing is quoted, as meta-tag-quoted quotes a def's
+(defn literal-meta-form [m ns]
+  (let [n (form-count m)]
+    (loop [i 0 acc (reader-accum-new)]
+      (if (< (+ i 1) n)
+        (let [k (form-nth m i)
+              v (form-nth m (+ i 1))]
+          (recur (+ i 2)
+                 (reader-accum-push (reader-accum-push acc k)
+                                    (if (and (reader-keyword? k) (= (.-name k) "tag") (reader-symbol? v)
+                                             (not (tag-sym-resolves? ns v)))
+                                      (make-list (accumulator-2 (reader-symbol "quote") v))
+                                      v))))
+        (reader-map acc)))))
+
 ;; EXPRESSION METADATA (UP1 A5 slice 5 — the operator's 2026-10-04 ruling: expression metadata as in Clojure). A
 ;; collection literal read with metadata carries it, evaluated as Clojure's compiler evaluates it: `^{:a (+ 1 2)} [1]`
 ;; is [1] carrying {:a 3}, `^:foo {}` {} carrying {:foo true} — the literal is analyzed as (clojure.core/with-meta
@@ -1792,6 +1890,12 @@
     (or (= c 4) (= c 0)) true
     :else false))
 
+;; the fields of struct type qname (namespace tns) as [names codes], from leg-fields, else nil. An entry's ak is
+;; (offset * 8 + code): its code the low three bits. The layout id is a keyword FORM, compared by its text. MEASURED
+;; before (lane D4, THE SESSION on CP17's dev image): `(- ak (* 8 (bit-or (/ ak 8) 0)))` — `/` of two longs is a Ratio,
+;; and bit-or refuses one — and `=` of the stored lid and the recomputed one (two keyword forms of one text) false, so
+;; no ^T vector literal ever took the typed-tuple arm: `(meta ^Stats [1.5 2 3 4])` read {:tag Stats}
+;; (door_tuple_test, TUP-2)
 (defn lit-typed-fields [qname tns]
   (let [cur (deref leg-fields)]
     (if (nil? cur)
@@ -1813,19 +1917,13 @@
                                     (recur (+ j 1)
                                            (reader-accum-push names
                                                               (form-nth e2 0))
-                                           (reader-accum-push codes
-                                                              (- ak
-                                                                 (* 8
-                                                                    (bit-or (/ ak
-                                                                               8)
-                                                                            0))))))
+                                           (reader-accum-push codes (bit-and ak 7))))
                                   [(make-vector names) (make-vector codes) j]))
                               [(make-vector names) (make-vector codes) j]))
                       names (js-nth run 0)
                       codes (js-nth run 1)]
-                  (if (= (form-nth (vs.macros/-leg-layout qname names
-                                                          (lit-hints-of codes))
-                                   0) lid)
+                  (if (= (vs-kw-text (form-nth (vs.macros/-leg-layout qname names (lit-hints-of codes)) 0))
+                         (vs-kw-text lid))
                     [names codes]
                     (recur (js-nth run 2))))
                 (recur (+ i 1))))
@@ -1867,13 +1965,17 @@
             (reset! lit-meta-skip false)
             nil)
           (let [tf (if (form-vector? form) (lit-typed-form form ns) nil)]
+            ;; the typed tuple too carries the literal's evaluated meta: Clojure keeps it (TUP-2's meta nil is retired, a
+            ;; with-meta of the tuple is its plain vector, prog--with-meta--2); tf holds no meta literal, so no skip flag
             (if (nil? tf)
               (do
                 (reset! lit-meta-skip true)
                 (make-list (accumulator-3 (vs.reader-host/sym "with-meta"
                                                               "clojure.core")
-                                          form (meta-tag-quoted m))))
-              tf)))))
+                                          form (literal-meta-form m ns))))
+              (make-list (accumulator-3 (vs.reader-host/sym "with-meta"
+                                                            "clojure.core")
+                                        tf (literal-meta-form m ns))))))))
     nil))
 
 ;; a QUOTED collection read with metadata keeps it, unevaluated, as Clojure's quote keeps the reader's: '^{:a 1} [7]
@@ -4118,6 +4220,64 @@
       (and (core-sync-name? nm) (> (form-count form) 1))
       (vs-analyze (java-sync-form (form-nth bf 0) bf) scope ns opts)
       :else (vs-analyze bf scope ns opts))))
+;; ── THE LINE SOURCE (lane D2, 2026-11-23; docs/transducers-from-the-ground-up.md §5.2) ─────────────────────────────
+;; A `(line-seq x)` written as the collection of a reduce (2 or 3 args), transduce (3 or 4), into (2 or 3), run! or a
+;; one-binding doseq is a seq no program can name: the call consumes it and nothing else holds it. There it is
+;; `(vs.interop/line-source x)` — the reader's lines reduced straight off its stream (core.vs THE LINE SOURCE: no Cons, no
+;; LazySeq a line) — and a doseq is `(run! (fn [b] body…) (vs.interop/line-source x))`, the same values in the same
+;; order, nil answered. Clojure's answers are unchanged because nothing observes the seq; into/2 becomes
+;; (reduce conj to …), which Clojure's into/2 is for every target (its transient only a speed). In a user namespace only
+;; (java-lowering?), and only where each head is the core's: no local, refer or def of this namespace spells reduce,
+;; transduce, into, run!, doseq or line-seq. MEASURED before (pair 9556c54e, a compiled program, per line):
+;; (reduce f 0 (line-seq *in*)) 2,240 B and (doseq [l (line-seq *in*)] l) 2,197 B, of which the line is 159 B.
+(defn ls-core-name? [nm scope ns]
+  (and (nil? (scope-local scope nm)) (nil? (vs.analyzer-scope/nsc-resolve ns nm))
+       (not (vs.analyzer-scope/nsc-defs-has? ns nm))))
+(defn ls-lines-arg? [x scope ns]
+  (if (form-list? x)
+    (if (= (form-count x) 2)
+      (let [h (form-nth x 0)]
+        (and (reader-symbol? h) (nil? (reader-symbol-ns h)) (= (reader-symbol-name h) "line-seq")
+             (ls-core-name? "line-seq" scope ns)))
+      false)
+    false))
+(defn ls-source [x] (make-list (accumulator-2 (vs.reader-host/sym "line-source" "vs.interop") (form-nth x 1))))
+(defn line-src-form [form uname scope ns]
+  (if (if uname (java-lowering? ns) false)
+    (let [n (form-count form)
+          lst (form-nth form (- n 1))]
+      (cond
+        (and (or (and (= uname "reduce") (or (= n 3) (= n 4))) (and (= uname "transduce") (or (= n 4) (= n 5)))
+                 (and (= uname "into") (= n 4)) (and (= uname "run!") (= n 3)))
+             (ls-lines-arg? lst scope ns) (ls-core-name? uname scope ns))
+        (make-list (accumulator-push (mx-acc-onto (reader-accum-new) form 0 (- n 1)) (ls-source lst)))
+        (and (= uname "into") (= n 3) (ls-lines-arg? lst scope ns) (ls-core-name? "into" scope ns))
+        (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") (vs.reader-host/sym "conj" "clojure.core")
+                                  (form-nth form 1) (ls-source lst)))
+        (and (= uname "doseq") (>= n 3) (form-vector? (form-nth form 1)) (= (form-count (form-nth form 1)) 2)
+             (ls-lines-arg? (form-nth (form-nth form 1) 1) scope ns) (ls-core-name? "doseq" scope ns))
+        (make-list (accumulator-3 (vs.reader-host/sym "run!" "clojure.core")
+                                  (make-list (mx-acc-onto (accumulator-2 (vs.reader-host/sym "fn" nil)
+                                                                         (make-vector (accumulator-1 (form-nth (form-nth form 1) 0))))
+                                                          form 2 n))
+                                  (ls-source (form-nth (form-nth form 1) 1))))
+        :else nil))
+    nil))
+;; (clojure.test/deftest …), (t/is …), (clojure.test/testing …), (clojure.test/are …): a macro of clojure.test (or
+;; cljs.test) named through its namespace, spelled out or through an alias, is that macro — its built-in expander
+;; applied to the bare form (macros.vs deftest-core, m08-report …), as Clojure resolves a qualified macro name to the
+;; macro whatever the namespace binds bare. MEASURED before (lane D4, pair 9556c54e): `(clojure.test/deftest q (clojure.test/is
+;; (= 1 1)))` and `(t/deftest q (t/is …))` analyzed as calls, `X 2 0 … Unable to resolve symbol: q in this context`;
+;; jolt/compile-forms, whose load-string text spells clojure.test/deftest, could not run
+(defn clj-test-head? [head ns]
+  (if (and (reader-symbol? head) (not (nil? (reader-symbol-ns head))))
+    (let [sn (reader-symbol-ns head)
+          r (if (nil? ns) nil (vs.analyzer-scope/nsc-resolve-alias ns sn))
+          t (if (nil? r) sn r)
+          nm (reader-symbol-name head)]
+      (and (or (= t "clojure.test") (= t "cljs.test"))
+           (or (= nm "deftest") (= nm "is") (= nm "testing") (= nm "are"))))
+    false))
 (defn vs-analyze-list [form scope ns opts]
   (do
     (if (= (form-count form) 0)
@@ -4141,8 +4301,10 @@
             cq (if (and (nil? qm) (reader-symbol? head) (reader-symbol-ns head))
                  (carried-macro-qname head ns scope)
                  nil)
-            iife (if (form-list? head) (iife-let-form form scope) nil)]  ;; L12 C7: ((fn [p …] body) a …) as a let, when exact
+            iife (if (form-list? head) (iife-let-form form scope) nil)  ;; L12 C7: ((fn [p …] body) a …) as a let, when exact
+            ls (line-src-form form uname scope ns)]   ;; THE LINE SOURCE: a reduced (line-seq x), its reader's own walk
         (cond
+          ls (vs-analyze ls scope ns opts)
           (nil? head) (vs-compile-error! "Can't call nil")  ;; Clojure's compiler refuses a nil head: `(nil 1)` (L12 C3, JIT-04)
           iife (vs-analyze iife scope ns opts)
           (dialect-directive? head) (dialect-directive! form)  ;; (--vs-dialect "cljs"): CLJS INTEROP's dialect (end of file)
@@ -4156,6 +4318,9 @@
           (vs-analyze (rt-loc-macro (apply-macro cq form) form cq) scope ns opts)
           (clj-core-head? head ns)
           (core-head-form form scope ns opts)  ;; (clojure.core/let …), (clojure.core/when …) (UP1 D3)
+          (clj-test-head? head ns)             ;; (clojure.test/is …), (t/deftest …): clojure.test's macro
+          (let [nm (reader-symbol-name head)]
+            (vs-analyze (rt-loc-macro (apply-macro nm (cljs-bare-head form)) form nm) scope ns opts))
           (threading-dots? form)
           (vs-analyze (dots-form form scope ns) scope ns opts)
           (and uname (special-form-name? uname) (special-head-replaced? uname head ns))
@@ -4215,7 +4380,11 @@
 (def auto-walk-busy (atom false))
 (defn auto-walk-skip-head? [nm]
   (or (= nm "ns") (= nm "in-ns") (= nm "require") (= nm "use") (= nm "refer") (= nm "alias") (= nm "refer-clojure")
-      (= nm "import") (= nm "defmacro") (= nm "quote") (= nm "syntax-quote") (= nm "no-fuse")))
+      (= nm "import") (= nm "defmacro") (= nm "quote") (= nm "syntax-quote") (= nm "no-fuse")
+      ;; auto-explain QUOTES its argument (vs.macros/expand-auto-explain prints the canonical form of the form AS WRITTEN):
+      ;; no walk may rewrite it first. MEASURED (lane D3, CP17 and probe pair 3a8527fe alike): F6 C9 entered it and
+      ;; (auto-explain (reduce + 0 (map inc [1 2 3]))) answered C9's (let [i--vs-c9 0 …] (vs.core/prog-h-c9-site …))
+      (= nm "auto-explain")))
 ;; does the form hold a `->>` or `->` call outside a quoted / no-fuse form
 (defn auto-walk-has? [form]
   (if (form-list? form)
@@ -4747,7 +4916,7 @@
           hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
       (if (if (= hn "->>") (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
-        (if (if (nil? hn) false (if (> n 3) (or (= hn "reduce") (= hn "transduce")) false))
+        (if (if (nil? hn) false (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false))
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
             false
@@ -4834,6 +5003,118 @@
 (defn f1-rev [v]
   (let [n (form-count v)]
     (make-vector (loop [i (- n 1) a (reader-accum-new)] (if (< i 0) a (recur (- i 1) (reader-accum-push a (form-nth v i))))))))
+;; TATWD U3 (lane D3): a transducer form's steps [kinds fns] in the order an element meets them — one step (… f) of
+;; map / filter / remove / keep, or (comp step…) of them, every head clojure.core's — else nil (the transduce arm's own
+;; reading of its XF)
+(defn f1-xf-steps [xf locals ns]
+  (let [one (f1-step-kind xf 2 locals ns)]
+    (if (nil? one)
+      (if (if (form-list? xf) (if (> (form-count xf) 1) (f1-core-head? (form-nth xf 0) "comp" locals ns) false) false)
+        (let [nx (form-count xf)]
+          (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
+            (if (< i nx)
+              (let [kd (f1-step-kind (form-nth xf i) 2 locals ns)]
+                (if (nil? kd)
+                  nil
+                  (recur (+ i 1) (reader-accum-push ks kd) (reader-accum-push gs (form-nth (form-nth xf i) 1)))))
+              (make-vector (accumulator-2 (make-vector ks) (make-vector gs))))))
+        nil)
+      (make-vector (accumulator-2 (make-vector (accumulator-1 one)) (make-vector (accumulator-1 (form-nth xf 1))))))))
+;; accumulator a with every element of the form v pushed onto it, in order
+(defn f1-acc-into [a v]
+  (let [n (form-count v)]
+    (loop [i 0 a a] (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth v i))) a))))
+;; is c (eduction XF… X) or (sequence XF X), spelled through clojure.core's names
+(defn f1-view-call? [c locals ns]
+  (if (form-list? c)
+    (let [nc (form-count c)
+          h (if (> nc 0) (form-nth c 0) nil)
+          hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) "")]
+      (if (if (= hn "eduction") (> nc 2) false)
+        (f1-core-head? h "eduction" locals ns)
+        (if (if (= hn "sequence") (= nc 3) false) (f1-core-head? h "sequence" locals ns) false)))
+    false))
+;; (reduce F INIT (eduction XF… X)) and (reduce F INIT (sequence XF X)): the reduce mode's site over the view's own
+;; steps and source — [\"reduce\" F INIT kinds fns X], else nil. The reduce of an eduction IS Clojure's
+;; (transduce (comp XF…) (completing F) INIT X) (Eduction.reduce): one element at a time, F's completion never called —
+;; exactly the fused loop, so no gate. A sequence reduced as a temporary is the same fold, but the view realizes a chunk of
+;; 32 outputs ahead of F, so fusing reorders the steps against F: the reduce arm's purity gate (f1-step-pure?) applies.
+;; Before: both ran the stage runner a call per stage and element under a 2-3x slower reduce than the transduce row the
+;; U3 bar compares it with (MEASURED on CP17 9556c54e, lane D3: sequence 14,026 ms, eduction 15,366 ms against transduce's
+;; 5,667 at 10^6)
+(defn f1-view-site [f locals ns]
+  (let [c (form-nth f 3)
+        nc (form-count c)
+        sq (= (reader-symbol-name (form-nth c 0)) "sequence")
+        parts (loop [i 1 ks (reader-accum-new) gs (reader-accum-new)]
+                (if (< i (- nc 1))
+                  (let [p (f1-xf-steps (form-nth c i) locals ns)]
+                    (if (nil? p)
+                      nil
+                      (recur (+ i 1)
+                             (f1-acc-into ks (form-nth p 0))
+                             (f1-acc-into gs (form-nth p 1)))))
+                  (make-vector (accumulator-2 (make-vector ks) (make-vector gs)))))]
+    (if (nil? parts)
+      (do (f1-why-xs-off! (form-nth c 1) locals ns) nil)
+      (let [gs (form-nth parts 1)
+            m (form-count gs)
+            bad (if sq
+                  (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) i) nil))
+                  nil)]
+        (if (= m 0)
+          nil
+          (if (nil? bad)
+            (make-vector (accumulator-6 "reduce" (form-nth f 1) (form-nth f 2) (form-nth parts 0) gs (form-nth c (- nc 1))))
+            (do (f1-why-off! "purity" (f1-fn-name (form-nth gs bad))) nil)))))))
+;; (into [] XF X) as Clojure 1.12's into/3 defines it for an IEditableCollection target — (persistent! (transduce XF
+;; conj! (transient []) X)), the empty literal carrying no metadata (into keeps a target's, the rewrite would not) — when XF is a step or a comp of steps (f1-xf-steps), else
+;; nil; f1-walk walks the rewritten form, so its transduce is an ordinary F1 site (no gate); a refusal there walks the
+;; into as written. TATWD U3's into-xf row: before, the stage runner a call per stage and element and a conj! call an
+;; output, 15,155 ms at 10^6 against filterv-mapv's 4,268 (MEASURED on CP17 9556c54e, lane D3; the bar <= 1.3x)
+(defn f1-into-form [f locals ns]
+  (if (= (form-count f) 4)
+    (let [h (form-nth f 0)
+          t (form-nth f 1)]
+      (if (if (reader-symbol? h) (= (reader-symbol-name h) "into") false)
+        (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
+          (if (f1-core-head? h "into" locals ns)
+            (if (nil? (f1-xf-steps (form-nth f 2) locals ns))
+              nil
+              (make-list (accumulator-2
+                           (vs.reader-host/sym "persistent!" "clojure.core")
+                           (make-list (accumulator-5 (vs.reader-host/sym "transduce" "clojure.core")
+                                                     (form-nth f 2)
+                                                     (vs.reader-host/sym "conj!" "clojure.core")
+                                                     (make-list (accumulator-2 (vs.reader-host/sym "transient" "clojure.core") t))
+                                                     (form-nth f 3))))))
+            nil)
+          nil)
+        nil))
+    nil))
+;; a view call (f1-view-call?) of plain steps spelled as the lazy chain it reduces like — (eduction (filter p) (map g) X)
+;; as (map g (filter p X)), the stages clojure.core's — else nil. F6 C9 (f6-c9-chain) reads a reduce's source as such a
+;; chain: it runs ahead of F1 and rebinds the source the chain sits on, so a view it read as an opaque base reached F1
+;; as (reduce F INIT b) and was never fused (MEASURED on the lane's probe pair 3a8527fe: with f1-view-site in place,
+;; (reduce + 0 (eduction …)) compiled with no fused loop unless VS_F5=0 or VS_F6=0). C9 proves the stages pure before
+;; it takes them; for pure stages the chain, the eduction and the sequence reduce to the same value in the same order
+(defn f1-view-chain [c locals ns]
+  (if (f1-view-call? c locals ns)
+    (let [nc (form-count c)]
+      (loop [i 1 acc (form-nth c (- nc 1))]
+        (if (< i (- nc 1))
+          (let [p (f1-xf-steps (form-nth c i) locals ns)]
+            (if (nil? p)
+              nil
+              (recur (+ i 1)
+                     (let [ks (form-nth p 0) gs (form-nth p 1) m (form-count ks)]
+                       (loop [j 0 a acc]
+                         (if (< j m)
+                           (recur (+ j 1) (make-list (accumulator-3 (vs.reader-host/sym (form-nth ks j) "clojure.core")
+                                                                    (form-nth gs j) a)))
+                           a))))))
+          acc)))
+    nil))
 ;; a site: [mode F INIT kinds fns X] (kinds / fns in the order an element meets them), else nil
 (defn f1-site [f locals ns]
   (let [n (form-count f)
@@ -4855,6 +5136,8 @@
         nil)
       nil)
     (cond
+      (if (= n 4) (if (f1-core-head? h "reduce" locals ns) (f1-view-call? (form-nth f 3) locals ns) false) false)
+      (f1-view-site f locals ns)
       (if (= n 4) (f1-core-head? h "reduce" locals ns) false)
       (let [ch (loop [c (form-nth f 3)
                       ks (reader-accum-new)
@@ -5339,7 +5622,8 @@
                 (not (nil? (mx-macro-for-head h ns)))
                 false))
         nil
-        (let [site0 (f1-site f locals ns)
+        (let [fi (f1-into-form f locals ns)
+              site0 (if (nil? fi) (f1-site f locals ns) nil)
               site (if (nil? site0)
                      nil
                      (if (f1-emit-names-ok? locals ns)
@@ -5349,11 +5633,19 @@
                                       (f1-emit-names-culprit locals ns))
                          nil)))]
           (if (nil? site)
+            (if (not (nil? fi))
+              ;; (into [] XF X) read as Clojure's own into/3 (lane D3, f1-into-form): its transduce is the site; when
+              ;; that site refuses, the into is walked as any call is (its arguments may hold sites)
+              (let [w (f1-walk fi locals ns top)]
+                (if (nil? w)
+                  (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
+                    (if (nil? acc) nil (make-list acc)))
+                  w))
             (if (f1-thread-form? f locals ns)
               ;; the threaded shape: walk the expansion; nil (no site in it) leaves the form as written
               (f1-walk (f1-thread-last-expand f) locals ns top)
               (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
-                (if (nil? acc) nil (make-list acc))))
+                (if (nil? acc) nil (make-list acc)))))
             (f1-emit site locals ns top f)))))
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]
@@ -5746,9 +6038,31 @@
                a acc]
           (if (< i n) (recur (+ i 1) (agg-census-walk (form-nth x i) ns ridx (+ depth 1) a)) a)))
     :else acc))
+;; THE DEFN'S OWN EXPANSION is no second definition (agg-note-def!'s rule, carried to the census): the
+;; (def name (fn name …)) a root defn expands to is analyzed again as a root-scope form; walked, it entered the census as a
+;; second :def of the name with another text, and the splice barrier (macros.vs -agg-splice-barrier?) read it as a
+;; redefinition between the stage's def and the site — so NO stage spliced at a real site. MEASURED (C11 unit 7,
+;; 2026-11-23, THE SESSION on the :redef dev image of CP17's records, the walk over hand-built inputs): the census with
+;; one :def of rowr — SPLICED; the same plus the expansion's :def event — KEPT; and at real sites every stage, the
+;; agg_stage_splice_test controls included, built its [k v] vector (specs/fold-fix/probes/c11/spl2.vs: 1,201 B a row
+;; against 49 for pre-built pairs). The expansion is recognised exactly as agg-note-def! recognises it, against the
+;; source form the entry keeps; its root still counts.
+(defn agg-census-expansion? [form ns]
+  (if (form-list? form)
+    (if (> (form-count form) 2)
+      (let [nmf (form-nth form 1)]
+        (if (reader-symbol? nmf)
+          (let [e (f6-direct-def-ent (if (nil? (deref agg-defs)) (make-vector (reader-accum-new)) (deref agg-defs))
+                                     (str (vs.analyzer-scope/nsc-name ns) "/" (reader-symbol-name nmf)))]
+            (if (nil? e) false (if (nil? (form-nth e 1)) false (agg-defn-expansion? (form-nth e 1) form))))
+          false))
+      false)
+    false))
 (defn agg-census-root! [form ns]
   (let [ridx (deref agg-root-count)
-        walked (agg-census-walk form ns ridx 0 (make-vector (reader-accum-new)))
+        walked (if (agg-census-expansion? form ns)
+                 (make-vector (reader-accum-new))
+                 (agg-census-walk form ns ridx 0 (make-vector (reader-accum-new))))
         cur (deref agg-census)
         n (form-count walked)]
     (reset! agg-census
@@ -8131,9 +8445,21 @@
         (if (nil? r) nil (rd-site-plan-row cx init (form-nth r 0) (form-nth r 1) src (form-nth r 2))))
       :else (do (rd-trace! "ROW-OFF site: F1's source is neither the lines var nor (partition-all N lines)") nil))))
 
+;; VS_ROW: "0" leaves every row site to the generic path (the direct fold walk, F5's aggregation and its byte row) —
+;; the hand-written row fold's A/B switch (C11 lane A2, 2026-11-23: the generic fold measured against it on one pair).
+;; Read once a process, as f6-lines-on? reads VS_F6_LINES.
+(def rd-row-mode (atom 0))
+(defn rd-row-on? []
+  (let [m (deref rd-row-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_ROW") "0"))]
+        (reset! rd-row-mode (if b 2 1))
+        b)
+      (= m 2))))
+
 (defn rd-site-plan [form ns lnm]
   (if (rd-def-head? form)
-    (if (vs.macros/f6-on?)
+    (if (if (vs.macros/f6-on?) (rd-row-on?) false)
       (let [cx (rd-cx ns)
             init (f6-direct-def-init form)
             wrapped (if (if (form-list? init) (= (form-count init) 2) false) (f6-direct-head? init "persistent!" cx) false)
@@ -8144,7 +8470,7 @@
           (= (reader-symbol-name (form-nth form 1)) lnm) nil
           (not (= (rd-count form lnm) 1)) (do (rd-trace! "ROW-OFF site: the lines var is named more than once") nil)
           :else (rd-site-plan-f1 cx init wrapped x st lnm)))
-      (do (rd-trace! "site: VS_F6=0, the site stays as written") nil))
+      (do (rd-trace! "site: VS_F6=0 or VS_ROW=0, the site stays as written") nil))
     nil))
 
 (defn rd-idents [vars]
@@ -8876,7 +9202,181 @@
             (do (rd-trace! "F6-A off: RF / CFN not unit defns, INIT not simple, or a fn may make `reduced`") nil)))))
     nil))
 
-(declare f6-direct-walk)
+(declare f6-direct-walk f6-direct-kids)
+
+;; ── F6 C9 (U4) — THE AUTOMATIC REDUCE SITE: the walk reads a reduction and proves it splittable ──
+;; Operator, 2026-11-22, verbatim: "programs never ask to be parallelized. That's why it's "auto-par-fuse". It's auto.
+;; When you read a program, are you able to tell whether or not it is parallelizable? Of course you are." So no spelling
+;; is asked of the program: every (reduce RF INIT SRC) / (reduce RF SRC), (frequencies SRC), (group-by F SRC) and
+;; (count SRC) the walk reaches is read, and taken when
+;;   - RF is a known combiner of clojure.core's by THE SYMBOL CHECK (f1-core-head?: no local, no def of this namespace,
+;;     no with-redefs mark): + *, min max, bit-and bit-or bit-xor, concat merge, conj into (order kept), or
+;;     merge-with over one of the associative ones, spelled (partial merge-with OP) or (fn [a b] (merge-with OP a b));
+;;   - SRC's clojure.core map / filter / remove / keep stages are pure by F1's inference (f1-step-pure?:
+;;     namespace-aware, the unit's own defns by their bodies), and so is group-by's F;
+;;   - nothing in RF or a stage names `reduced` (f6-reduced-scan); take / take-while / halt-when are no stage of the
+;;     chain, so a site holding one stays as written (its order-dependent stop is sequential).
+;; Any SRC is taken: the split is the RUN TIME's (vs.core/prog-h-c9-site: the source's count and the core count), and
+;; an unsplittable source — a lazy seq, a map, a set — or one core runs the site as written, the rerun thunk. A hinted
+;; reduce stays the hint's (S2, f6-pb-hinted). + and * regroup only over Longs inside a bound; anything else — a
+;; Double, a bigint, an overflow — deopts and reruns the written form (core's C9 block says how), so the answer is
+;; always the serial one, its exception included.
+(defn f6-c9-core? [s nm cx]
+  (if (reader-symbol? s)
+    (if (f1-core-head? s nm (form-nth cx 0) (form-nth cx 5))
+      (not (vs.analyzer-scope/nsc-defs-has? (form-nth cx 5) (str "--vs-redef/" nm)))
+      false)
+    false))
+;; the combiner family (vs.core/prog-h-c9-site's CODE) of a reducer symbol, nil for none
+(defn f6-c9-sym-code [s cx]
+  (cond
+    (f6-c9-core? s "+" cx) 1
+    (f6-c9-core? s "*" cx) 2
+    (or (f6-c9-core? s "min" cx) (f6-c9-core? s "max" cx) (f6-c9-core? s "bit-and" cx) (f6-c9-core? s "bit-or" cx)
+        (f6-c9-core? s "bit-xor" cx) (f6-c9-core? s "concat" cx) (f6-c9-core? s "merge" cx))
+    0
+    (or (f6-c9-core? s "conj" cx) (f6-c9-core? s "into" cx)) 5
+    :else nil))
+;; merge-with over OP: + / * checked (3 / 4), another associative op 0; conj / into are not associative as a value op
+(defn f6-c9-mw-code [op cx]
+  (let [c (f6-c9-sym-code op cx)]
+    (cond (nil? c) nil (= c 1) 3 (= c 2) 4 (= c 0) 0 :else nil)))
+(defn f6-c9-rf-code [rf cx]
+  (if (reader-symbol? rf)
+    (f6-c9-sym-code rf cx)
+    (if (if (form-list? rf)
+          (if (= (form-count rf) 3)
+            (if (f6-c9-core? (form-nth rf 0) "partial" cx) (f6-c9-core? (form-nth rf 1) "merge-with" cx) false)
+            false)
+          false)
+      (f6-c9-mw-code (form-nth rf 2) cx)
+      (let [p (f6-row-fn-parts rf)]
+        (if (nil? p)
+          nil
+          (let [ps (form-nth p 0)
+                b (form-nth p 1)]
+            (if (and (= (form-count ps) 2) (reader-symbol? (form-nth ps 0)) (reader-symbol? (form-nth ps 1))
+                     (form-list? b) (= (form-count b) 4)
+                     (reader-symbol? (form-nth b 1)) (reader-symbol? (form-nth b 2)) (reader-symbol? (form-nth b 3)))
+              (let [a1 (reader-symbol-name (form-nth ps 0))
+                    a2 (reader-symbol-name (form-nth ps 1))
+                    on (reader-symbol-name (form-nth b 1))]
+                (if (and (not (= a1 a2)) (not (= on a1)) (not (= on a2))
+                         (= (reader-symbol-name (form-nth b 2)) a1) (= (reader-symbol-name (form-nth b 3)) a2)
+                         (f6-c9-core? (form-nth b 0) "merge-with" cx))
+                  (f6-c9-mw-code (form-nth b 1) cx)
+                  nil))
+              nil)))))))
+;; SRC read as [base stages xf]: its map / filter / remove / keep stages peeled down to the base (stages outermost
+;; first, each the written list), xf their transducer in meet order (nil for none); nil when a stage's fn is not proven
+;; pure or names `reduced`
+(defn f6-c9-chain [src cx]
+  (loop [s0 src
+         acc (reader-accum-new)]
+    (let [v (f1-view-chain s0 (form-nth cx 0) (form-nth cx 5))   ;; an eduction / sequence of steps read as its chain
+          s (if (nil? v) s0 v)
+          kd (f1-step-kind s 3 (form-nth cx 0) (form-nth cx 5))]
+      (if (nil? kd)
+        (let [stages (make-vector acc)
+              n (form-count stages)
+              xs (loop [i (- n 1) a (reader-accum-new)]
+                   (if (< i 0)
+                     a
+                     (recur (- i 1) (reader-accum-push a (make-list (accumulator-2 (vs.reader-host/sym (reader-symbol-name (form-nth (form-nth stages i) 0)) "clojure.core")
+                                                                                   (form-nth (form-nth stages i) 1)))))))
+              xv (make-vector xs)]
+          (make-vector (accumulator-3 s stages
+                                      (cond (= n 0) nil
+                                            (= n 1) (form-nth xv 0)
+                                            :else (make-list (loop [j 0 a (reader-accum-push (reader-accum-new) (vs.reader-host/sym "comp" "clojure.core"))]
+                                                               (if (< j n) (recur (+ j 1) (reader-accum-push a (form-nth xv j))) a)))))))
+        (if (if (f1-step-pure? (form-nth s 1) (form-nth cx 0) (form-nth cx 5))
+              (not (vs.macros/f6-reduced-scan (form-nth s 1) 0))
+              false)
+          (recur (form-nth s 2) (reader-accum-push acc s))
+          nil)))))
+;; the chain rebuilt over the symbol b in place of its base, the stages as written
+(defn f6-c9-rebuild [stages b]
+  (loop [i (- (form-count stages) 1)
+         acc b]
+    (if (< i 0)
+      acc
+      (let [st (form-nth stages i)]
+        (recur (- i 1) (make-list (accumulator-3 (form-nth st 0) (form-nth st 1) acc)))))))
+(defn f6-c9-walked [x cx]
+  (let [w (f6-direct-walk x cx)] (if (nil? w) x w)))
+;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
+;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
+;; RF in REDO is a plain symbol again (no reader meta: a hint there would offer the rerun to S2)
+(defn f6-c9-emit [code site rf init ch cx]
+  (let [i (vs.reader-host/sym "i--vs-c9" nil)
+        b (vs.reader-host/sym "b--vs-c9" nil)
+        n (form-count site)
+        head (form-nth site 0)
+        rf0 (if (reader-symbol? rf) (vs.reader-host/sym (reader-symbol-name rf) (reader-symbol-ns rf)) rf)
+        src (f6-c9-rebuild (form-nth ch 1) b)
+        redo (cond
+               (= code 6) (make-list (accumulator-2 head src))
+               (= code 7) (make-list (accumulator-3 head rf0 src))
+               (= code 8) (make-list (accumulator-2 head src))
+               (nil? init) (make-list (accumulator-3 head rf0 src))
+               :else (make-list (accumulator-4 head rf0 i src)))
+        call (make-list (reader-accum-push
+                          (accumulator-6 (vs.reader-host/sym "prog-h-c9-site" "vs.core") code
+                                         (if (nil? rf) nil (f6-c9-walked rf cx)) (form-nth ch 2)
+                                         (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
+                          (make-list (accumulator-3 (vs.reader-host/sym "fn" nil) (make-vector (reader-accum-new)) redo))))]
+    (make-list (accumulator-3 (vs.reader-host/sym "let" nil)
+                              (make-vector (if (nil? init)
+                                             (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
+                                             (accumulator-4 i (f6-c9-walked init cx) b (f6-c9-walked (form-nth ch 0) cx))))
+                              call))))
+;; the site's emission, or nil (the form stays as written and the walk goes on into it)
+(defn f6-c9-site [x cx]
+  (if (if (form-list? x) (if (> (form-count x) 1) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
+    (let [h (form-nth x 0)
+          n (form-count x)]
+      (cond
+        (if (f6-c9-core? h "reduce" cx) (or (= n 3) (= n 4)) false)
+        (let [rf (form-nth x 1)
+              code (if (nil? (vs.macros/f6-hint rf)) (f6-c9-rf-code rf cx) nil)
+              ch (if (nil? code) nil (if (vs.macros/f6-reduced-scan rf 0) nil (f6-c9-chain (form-nth x (- n 1)) cx)))]
+          (cond
+            (nil? ch) nil
+            (if (= n 3) (= code 5) false) nil
+            :else (f6-c9-emit code x rf (if (= n 4) (form-nth x 2) nil) ch cx)))
+        (if (f6-c9-core? h "frequencies" cx) (= n 2) false)
+        (let [ch (f6-c9-chain (form-nth x 1) cx)]
+          (if (nil? ch) nil (f6-c9-emit 6 x nil nil ch cx)))
+        (if (f6-c9-core? h "group-by" cx) (= n 3) false)
+        (let [f (form-nth x 1)
+              ch (if (if (f1-step-pure? f (form-nth cx 0) (form-nth cx 5)) (not (vs.macros/f6-reduced-scan f 0)) false)
+                   (f6-c9-chain (form-nth x 2) cx)
+                   nil)]
+          (if (nil? ch) nil (f6-c9-emit 7 x f nil ch cx)))
+        (if (f6-c9-core? h "count" cx) (= n 2) false)
+        (let [ch (f6-c9-chain (form-nth x 1) cx)]
+          (if (if (nil? ch) true (= (form-count (form-nth ch 1)) 0)) nil (f6-c9-emit 8 x nil nil ch cx)))
+        :else nil))
+    nil))
+
+;; heads whose list elements are not calls the walk may read as written: the threading macros' steps (a step lacks
+;; the threaded argument — (->> v (reduce + 0)) holds (reduce + 0)), case's constants, and the method signatures of
+;; the type / protocol forms ((frequencies [this]) is a signature there). Below one, C9 is off (" c9-off" in the bound
+;; names, a name no local can have); a ->> is read as its thread-last expansion first, so its reduce is still a site
+(defn f6-c9-opaque-head? [hn]
+  (or (= hn "->") (= hn "->>") (= hn "some->") (= hn "some->>") (= hn "cond->") (= hn "cond->>") (= hn "as->")
+      (= hn "doto") (= hn "..") (= hn "case") (= hn "defprotocol") (= hn "definterface") (= hn "deftype")
+      (= hn "defrecord") (= hn "reify") (= hn "extend-type") (= hn "extend-protocol") (= hn "proxy") (= hn "letfn")))
+(defn f6-c9-opaque [x cx]
+  (let [t (if (f1-thread-form? x (form-nth cx 0) (form-nth cx 5))
+            (f6-direct-walk (f1-thread-last-expand x) cx)
+            nil)]
+    (if (nil? t)
+      (let [bd (form-nth cx 0)
+            a (f6-direct-kids x (f6-direct-cx (make-vector (reader-accum-push (f1-acc-from bd 0 (form-count bd)) " c9-off")) cx))]
+        (if (nil? a) nil (make-list a)))
+      t)))
 
 ;; x's elements walked: an accumulator of all of x, or nil when none changed (an unchanged form keeps its own
 ;; object — its locations and its metadata). The children of a binding form see its names (f1-form-locals,
@@ -8902,15 +9402,19 @@
         (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment"))) nil
         (if (reader-symbol? h) (not (nil? (mx-macro-for-head h (form-nth cx 5)))) false) nil
         :else
-        (let [em (f6-direct-arm-a x cx)]
-          (if (nil? em)
+        (let [em0 (f6-direct-arm-a x cx)
+              opq (if (nil? em0) (if (nil? hn) false (f6-c9-opaque-head? hn)) false)
+              em (if (nil? em0) (if opq nil (f6-c9-site x cx)) em0)]
+          (cond
+            opq (f6-c9-opaque x cx)
+            (nil? em)
             (let [m (f6-direct-let x cx)]
               (if (nil? m)
                 (let [a (f6-direct-kids x cx)]
                   (if (nil? a) nil (make-list a)))
                 (let [w (f6-direct-walk m cx)]
                   (if (nil? w) m w))))
-            em))))
+            :else em))))
     (form-vector? x)
     (let [a (f6-direct-kids x cx)]
       (if (nil? a) nil (make-vector a)))
@@ -9292,6 +9796,38 @@
                       nil))))))
           nil)))
     nil))
+;; a list headed by a stage name (map / filter / remove / keep), by name only (the walk checks the symbol)
+(defn f6-c9-stage-head? [x]
+  (if (if (form-list? x) (> (form-count x) 2) false)
+    (let [h (form-nth x 0)]
+      (if (reader-symbol? h)
+        (let [nm (reader-symbol-name h)] (or (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep")))
+        false))
+    false))
+;; C9's cheap test (agg-has?'s for the forms F5 does not take): does the form hold a C9 head — a (reduce RF SRC), a
+;; (frequencies SRC), a (group-by F SRC), a (count SRC) or a ->> — outside a quoted / no-fuse form. The walk decides.
+(defn f6-c9-has? [form]
+  (if (form-list? form)
+    (let [n (form-count form)
+          h (if (> n 0) (form-nth form 0) nil)
+          hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
+      (cond
+        (nil? hn) (loop [i 0] (if (< i n) (if (f6-c9-has? (form-nth form i)) true (recur (+ i 1))) false))
+        (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false) false
+        (or (if (= hn "reduce") (> n 2) false) (if (= hn "frequencies") (= n 2) false) (if (= hn "group-by") (= n 3) false)
+            (if (if (= hn "count") (= n 2) false) (f6-c9-stage-head? (form-nth form 1)) false) (if (= hn "->>") (> n 1) false))
+        true
+        :else (loop [i 0] (if (< i n) (if (f6-c9-has? (form-nth form i)) true (recur (+ i 1))) false))))
+    (if (form-vector? form)
+      (let [n (form-count form)]
+        (loop [i 0] (if (< i n) (if (f6-c9-has? (form-nth form i)) true (recur (+ i 1))) false)))
+      false)))
+;; a root form F5 does not take (no 4-element reduce, agg-has?) whose C9 heads the direct walk reads: the walk alone,
+;; under agg-walk-top's own guard (let / loop / if / fn … are core's here, the emission's spelling)
+(defn f6-c9-top [form ns]
+  (if (agg-emit-names-ok? (f1-locals0) ns)
+    (form-nth (f6-direct-top form form ns) 0)
+    form))
 (defn auto-walk-eligible? [form scope ns opts]
   (if (if (form-list? form) true (form-vector? form))
     (if (nil? (vs.analyzer-scope/sc-parent scope))
@@ -9313,7 +9849,7 @@
             (if @auto-walk-busy
               false
               (if (or (auto-walk-has? form) (if (f1-on?) (f1-has? form) false)
-                      (if (f5-on?) (agg-has? form) false))
+                      (if (f5-on?) (or (agg-has? form) (f6-c9-has? form)) false))
                 (not (auto-walk-off? ns))
                 false))))
         false)
@@ -9381,7 +9917,9 @@
                   (if (nil? tn)
                     nil
                     (str (vs.analyzer-scope/nsc-name ns) "/" tn)))
-        f5 (if f5w (agg-walk-top form ns) form)
+        f5 (if f5w
+             (agg-walk-top form ns)
+             (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top form ns) form) form))
         f1 (if (if (f1-on?) (f1-has? f5) false) (f1-walk-top f5 ns) f5)
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
@@ -14893,10 +15431,23 @@
 (def mx-table (atom nil))      ;; the user macros: a list form of (qname arities) entries, the newest last
 (def mx-gensym-n (atom 0))     ;; the counter `gensym` and the auto-gensyms number from
 
+(def mx-gensym-tag (atom ""))  ;; the top-level form's tag, mx-gensym-form!'s
 (defn mx-next-n []
   (let [n (deref mx-gensym-n)]
     (reset! mx-gensym-n (+ n 1))
-    n))
+    (str (deref mx-gensym-tag) n)))
+;; THE FORM'S GENSYMS (plan item G, 2026-11-23): a top-level form's auto-gensyms (foo# -> foo__<tag><k>__auto__), its
+;; loop and let-unwind temps, and the runtime `gensym` its macros call while it expands (vs.core/prog-h-gensym-form!)
+;; are numbered from 0 IN THE FORM, after a tag of the form's own text — not by a counter over everything the session
+;; compiled before it. So a form's records are the same in any session that compiles it: a split mint, a partition, the
+;; serial mint. MEASURED before: eve.flat.chunk's defmaphandle carried this__134__auto__ in the serial eve mint and
+;; this__100__auto__ in a split one (docs/build-as-library.md §4). THE SESSION calls this before each top-level form
+;; (ses-top-forms, which ses-top-unroll asks first), a spliced `do` form and a macro's expansion included.
+(defn mx-gensym-form! [form]
+  (let [t (str "f" (bit-and (vs.core/rt-str-hash32 (vs-form-to-string form)) 2147483647) "_")]
+    (reset! mx-gensym-n 0)
+    (reset! mx-gensym-tag t)
+    (vs.core/prog-h-gensym-form! (str t "r"))))   ;; the runtime's own range: G__f<h>_r<k>, never a compiler name
 
 (defn mx-err [msg] (vs-compile-error! (str "macroexpand: " msg)))
 
@@ -15159,6 +15710,38 @@
       false
       (loop [i (- (form-count cur) 1)]
         (if (< i 0) false (if (string-starts-with? (form-nth (form-nth cur i) 0) pre) true (recur (- i 1))))))))
+;; THE PROGRAM'S FILE WORK (ses-load-now?'s one opt-out from Clojure's load rule): the names of the value defs left
+;; unloaded because their init reads a file — the 1BRC shape (def text (slurp f)) · (def lines (split-lines text)) ·
+;; (def stats (reduce … lines)), whose load ran the whole fold inside the compile (19+ minutes, the cohost program)
+(def ses-file-defs (atom []))
+;; does reader form x call a file read: slurp, line-seq, file-seq, read-line, or a clojure.java.io / wasi / mmap fn
+(defn ses-io-form? [x]
+  (if (if (form-list? x) true (if (form-vector? x) true (if (form-map? x) true (form-set? x))))
+    (let [n (form-count x)
+          h (if (if (form-list? x) (> n 0) false) (form-nth x 0) nil)
+          io (if (reader-symbol? h)
+               (let [hn (reader-symbol-name h) hs (reader-symbol-ns h)]
+                 (or (= hn "slurp") (= hn "line-seq") (= hn "file-seq") (= hn "read-line")
+                     (= hs "clojure.java.io") (= hs "io") (= hs "wasi") (= hs "mmap")))
+               false)]
+      (if io
+        true
+        (loop [i 0] (if (< i n) (if (ses-io-form? (form-nth x i)) true (recur (+ i 1))) false))))
+    false))
+;; is (def name init) the program's file work — init reads a file or a def that does (rd-reads?) — and, when it is,
+;; its name recorded so a def reading it is too
+(defn ses-file-work? [form init]
+  (let [v (deref ses-file-defs)
+        n (count v)
+        w (if (ses-io-form? init)
+            true
+            (loop [i 0] (if (< i n) (if (rd-reads? init (nth v i) false) true (recur (+ i 1))) false)))]
+    (if w
+      (do (if (reader-symbol? (form-nth form 1))
+            (reset! ses-file-defs (conj v (reader-symbol-name (form-nth form 1))))
+            nil)
+          true)
+      false)))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -15195,7 +15778,15 @@
                       ;; no defmacro, ran the whole fold inside the session compile — 19+ minutes at 99% CPU and 2 GB
                       ;; before it was stopped; plain vanilla's the same def cost its compile 67 s.
                       (ses-def-cell-head? ih) true
-                      :else (ses-ns-has-macro? (vs.core/prog-h-load-ns))))
+                      ;; … and a computed init a macro may reach through a library's fns loads too (Clojure's rule):
+                      ;; only the program's FILE WORK stays out — an init that reads a file, or reads a def that does
+                      ;; (ses-file-work?). MEASURED before (the eve mint at 1e765d6b8a, CP15 and CP16 dev images alike):
+                      ;; eve.hamt-util — no defmacro — left (def pow2-table (loop …)) and (def xxh3-secret (const-bytes
+                      ;; …)) unloaded, so eve/deftype's expansion (type-id / name-hash → its xxh3) read their stand-in fns:
+                      ;; `class clojure.lang.AFunction cannot be cast to class java.lang.Number` at eve.vec's EveVector
+                      ;; and every eve/deftype after it, 17 E rows; a macro reading `(def a3 (loop …))` of a namespace
+                      ;; with no macro before it read a fn
+                      :else (if (ses-ns-has-macro? (vs.core/prog-h-load-ns)) true (not (ses-file-work? form init)))))
                   true)))
           ;; a defonce is a VALUE def whatever its init: it expands to (def name (vs.core/prog-h-defonce (var name)
           ;; (fn [] init))) (macros.vs expand-defonce), so no fn form is ever its def's init and the lazy install has
@@ -15225,6 +15816,7 @@
 ;; (println (t1)))` stopped `macroexpand: the macro sem.top1/t1 is not loaded`; boot.vs loaded a block of defmacros only
 ;; after the whole form compiled, by its IR's shape (ses_fnblock_p, removed with this).
 (defn ses-top-forms [form scope ns]
+  (mx-gensym-form! form)   ;; THE FORM'S GENSYMS: numbered in this form, whatever the session compiled before it
   (if (and (form-list? form) (> (form-count form) 0) (reader-symbol? (form-nth form 0)))
     (let [h (form-nth form 0)
           hn (reader-symbol-name h)

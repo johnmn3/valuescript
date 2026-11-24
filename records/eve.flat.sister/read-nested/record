@@ -3,7 +3,7 @@ name eve.flat.sister/read-nested
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:7d391d767e6c4a2bb0a2e2c245f232ee8810e53058f3d21e723814306244d16e 931
 module meta meta.wasm sha256:48b7784d92505fc72bbd0bc024bd26502d9f540ed9113fcb9f7c3fa1c949de41 996 kind=0
-module fn fn.wasm sha256:03369ce78c0208b77edec045a88b88234e2f55716ad86d4f71f28ddc4bfd3504 7234 kind=1 arity=67
+module fn fn.wasm sha256:dc4edc812f6147f5cbdf7af515c0458cca8377c99160d6ef4e15cbfc14816a88 15387 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-nested"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,28 +30,25 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/num-band"
-leaf fn 8 "vs.core/num-zero?"
-leaf fn 9 "mmap/load-i32"
-leaf fn 10 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 11 "vs.core/num-not-equals"
-leaf fn 12 "vs.core/num-ushr"
-leaf fn 13 "mmap/u8"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-u8"
-leaf fn 15 "vs.core/num-shl"
-leaf fn 16 "vs.core/num-bor"
-leaf fn 17 "eve.deftype-proto.serialize/deftype-constructors"
-leaf fn 18 "lookup-value"
-leaf fn 19 "deref"
-leaf fn 20 "vs.core/num-int"
-leaf fn 21 "get-in"
-leaf fn 22 "eve.flat.sister: no constructor registered for a referenced type"
-leaf fn 23 "\x02:type-id"
-leaf fn 24 "\x02:name-hash"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "ex-info"
-leaf fn 27 "throw-error"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "mmap/load-i32"
+leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 10 "vs.core/num-not-equals"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf fn 13 "vs.core/num-bor"
+leaf fn 14 "eve.deftype-proto.serialize/deftype-constructors"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "vs.core/num-int"
+leaf fn 18 "get-in"
+leaf fn 19 "eve.flat.sister: no constructor registered for a referenced type"
+leaf fn 20 "\x02:type-id"
+leaf fn 21 "\x02:name-hash"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "ex-info"
+leaf fn 24 "throw-error"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

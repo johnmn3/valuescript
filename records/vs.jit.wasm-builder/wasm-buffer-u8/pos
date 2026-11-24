@@ -1,6 +1,4 @@
 == fn
 vs-pos 1 relative
-321 2 -13 12 -13 21
-325 2 -14 11 -14 35
-334 2 -44 16 -44 41 vs.jit.wasm-builder/wasm-buffer-set-has
-338 0 0 0 0 0
+325 2 1 27 1 52
+334 0 0 0 0 0

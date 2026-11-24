@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/wclo-apply-maxar
 source src/vs/jit_wasm.vs
 span sha256:f8c69bd6d81ab8ee75699d544974bb46b8a51aadd0c870e097ae57e5a415220a 319
-order 174
 module fn fn.wasm sha256:b24929361a25ea0755477010aa79b6c8817c6dc55f2ce1b8b4e9fea0fb0b905c 972 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
@@ -12,4 +11,4 @@ leaf fn 4 "vs.jit-wasm/ir-count"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/param-count
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

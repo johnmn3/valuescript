@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Character/whitespace-cp?
 source src/java/lang/Character.vs
 span sha256:2d204d01e1d2b594aa37949734cc84b32a0f9c6bf6353cecaaedadc6f3011f22 58
-order 1006956
+order 1006965
 module fn fn.wasm sha256:c1234c96fd9c67a6cdd1fdd6539426076619851361b6f03f5f665e518bd2b74c 859 kind=1 arity=65
 leaf fn 0 "java.lang.Character/whitespace-ranges"
 leaf fn 1 "lookup-value"
@@ -11,4 +11,4 @@ leaf fn 3 "nth"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

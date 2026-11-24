@@ -1,0 +1,28 @@
+start 21:22:51 ET load 13.01
+COMPILED
+SIZE 100000
+ROW td-fused n=100000 result=2500000000 ms=430 allocB/el=70 liveB/el-after=19.9 liveB/el-settled=20.8 allocs-by-class=[0 0 0 216557 9 11 0 6 0 0 0 0 0 0 0]
+ROW td-fused-small n=100000 result=50000 ms=196 allocB/el=27 liveB/el-after=-1.5 liveB/el-settled=-0.6 allocs-by-class=[0 0 0 84485 9 11 0 6 0 0 0 0 0 0 0]
+ROW reduce-plus n=100000 result=4999950000 ms=662 allocB/el=116 liveB/el-after=-1.7 liveB/el-settled=-0.8 allocs-by-class=[0 0 0 364509 20 22 0 7 0 0 0 0 0 0 0]
+ROW reduce-fn n=100000 result=4999950000 ms=856 allocB/el=116 liveB/el-after=-2.3 liveB/el-settled=-1.4 allocs-by-class=[0 0 0 364489 10 11 0 4 0 0 0 0 0 0 0]
+ROW td-map n=100000 result=5000050000 ms=1468 allocB/el=255 liveB/el-after=-1.5 liveB/el-settled=-0.6 allocs-by-class=[0 0 0 398958 22 100018 0 6 0 0 0 0 0 0 0]
+ROW td-filter n=100000 result=2499950000 ms=1077 allocB/el=220 liveB/el-after=-1.8 liveB/el-settled=-0.9 allocs-by-class=[0 0 0 287451 22 100017 0 6 0 0 0 0 0 0 0]
+ROW td-comp n=100000 result=2500000000 ms=1296 allocB/el=225 liveB/el-after=-1.9 liveB/el-settled=-1.0 allocs-by-class=[0 0 0 304688 31 100020 0 6 0 0 0 0 0 0 0]
+ROW sequence n=100000 result=2500000000 ms=1391 allocB/el=299 liveB/el-after=20.9 liveB/el-settled=21.8 allocs-by-class=[0 0 0 377720 40672 115582 1562 8 0 0 0 0 0 0 0]
+ROW eduction n=100000 result=2500000000 ms=1307 allocB/el=225 liveB/el-after=-24.8 liveB/el-settled=-23.9 allocs-by-class=[0 0 0 304696 46 100036 0 17 1 0 0 0 0 0 0]
+ROW into-xf n=100000 result=50000 ms=2206 allocB/el=436 liveB/el-after=57.0 liveB/el-settled=57.9 allocs-by-class=[0 0 0 247624 1595 100021 1 3136 1564 0 1564 0 5192 0 20]
+ROW filterv-mapv n=100000 result=50000 ms=534 allocB/el=510 liveB/el-after=121.0 liveB/el-settled=121.9 allocs-by-class=[0 0 0 51724 3154 17 4 6260 3130 0 3130 0 10386 0 4]
+SIZE 1000000
+ROW td-fused n=1000000 result=250000000000 ms=5368 allocB/el=91 liveB/el-after=-17.0 liveB/el-settled=-17.1 allocs-by-class=[0 0 0 2855122 9 11 0 6 0 0 0 0 0 0 0]
+ROW td-fused-small n=1000000 result=500000 ms=5180 allocB/el=59 liveB/el-after=0.0 liveB/el-settled=0.0 allocs-by-class=[0 0 0 1868951 9 11 0 6 0 0 0 0 0 0 0]
+ROW reduce-plus n=1000000 result=499999500000 ms=9496 allocB/el=155 liveB/el-after=0.1 liveB/el-settled=0.2 allocs-by-class=[0 0 0 4864509 20 20 0 7 0 0 0 0 0 0 0]
+ROW reduce-fn n=1000000 result=499999500000 ms=9665 allocB/el=155 liveB/el-after=0.0 liveB/el-settled=0.0 allocs-by-class=[0 0 0 4864489 10 11 0 4 0 0 0 0 0 0 0]
+ROW td-map n=1000000 result=500000500000 ms=16151 allocB/el=313 liveB/el-after=-0.1 liveB/el-settled=0.0 allocs-by-class=[0 0 0 5798958 21 1000017 0 6 0 0 0 0 0 0 0]
+ROW td-filter n=1000000 result=249999500000 ms=14545 allocB/el=266 liveB/el-after=-0.1 liveB/el-settled=0.0 allocs-by-class=[0 0 0 4337451 21 1000017 0 6 0 0 0 0 0 0 0]
+ROW td-comp n=1000000 result=250000000000 ms=14073 allocB/el=281 liveB/el-after=-0.1 liveB/el-settled=0.0 allocs-by-class=[0 0 0 4804688 31 1000020 0 6 0 0 0 0 0 0 0]
+ROW sequence n=1000000 result=250000000000 ms=17404 allocB/el=342 liveB/el-after=32.5 liveB/el-settled=32.6 allocs-by-class=[0 0 0 5130852 406310 1156208 15625 8 0 0 0 0 0 0 0]
+ROW eduction n=1000000 result=250000000000 ms=16037 allocB/el=281 liveB/el-after=-31.9 liveB/el-settled=-31.8 allocs-by-class=[0 0 0 4804696 46 1000033 0 17 1 0 0 0 0 0 0]
+ROW into-xf n=1000000 result=500000 ms=12020 allocB/el=490 liveB/el-after=66.5 liveB/el-settled=66.5 allocs-by-class=[0 0 0 3397625 15657 1000021 1 31260 15626 0 15626 0 61441 0 37]
+ROW filterv-mapv n=1000000 result=500000 ms=4091 allocB/el=558 liveB/el-after=96.4 liveB/el-settled=96.5 allocs-by-class=[0 0 0 1401726 31278 17 4 62508 31254 0 31254 0 122884 0 55]
+DONE
+end 21:25:48 ET rc=0

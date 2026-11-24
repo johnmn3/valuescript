@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog-h-xv-realized?
+source src/vs/core.vs
+span sha256:f259694a0b75f00bd318c1b57b627da12c9f0be837d41b6d469a5e54f7b60c08 102
+module fn fn.wasm sha256:f48e4f8b8312197628722485b03d4ce796845aa6630d80c34cd66094f5127163 1385 kind=1
+leaf fn 0 "vs.core/rt-epoch-pin"
+leaf fn 1 "vs.core/rt-atom-peek"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/rt-epoch-unpin"
+inline vs.core/lazy-realized?
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

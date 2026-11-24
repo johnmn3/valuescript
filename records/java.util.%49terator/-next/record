@@ -2,7 +2,7 @@ vs-record 1
 name java.util.Iterator/-next
 source src/java/util/Iterator.vs
 span sha256:138fc93e79565baddd8880566dc68a264399ecee33c0bbfe46bb139acb9a8081 270
-order 1006883
+order 1006892
 module fn fn.wasm sha256:35288a02088c9a4ee07c89e4c54b57f1592cf87283f2265019ae5fdbca461063 801 kind=1 arity=65
 module clo-2aa7194f1a4f903a clo-2aa7194f1a4f903a.wasm sha256:42413501ba64164f2d1ede9d4d87a14d31c181a66d5cc055b9cb961ec732d638 417 kind=1 cid=clo-2aa7194f1a4f903a capc=0 argc=1 arity=65
 module clo-b98df5824fd2119e clo-b98df5824fd2119e.wasm sha256:44789e59feb4dc7673ef3e7a1565618cca01691ae15f63a5940ca9e1e90b9397 801 kind=1 cid=clo-b98df5824fd2119e capc=0 argc=1 arity=65
@@ -75,4 +75,4 @@ leaf clo-c75c2bb2f8d53d9b 14 "fn?"
 leaf clo-c75c2bb2f8d53d9b 15 "accept"
 leaf clo-c75c2bb2f8d53d9b 16 "vs.interop/invoke"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

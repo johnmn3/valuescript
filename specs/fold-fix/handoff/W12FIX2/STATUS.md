@@ -3,6 +3,7 @@
 Seat: hatch (light local runs only; no pair builds). Times America/New_York.
 Successor to W12FIX (died 2026-11-14 ~16:20 ET, platform transport error).
 Inherited state (from W12FIX/STATUS.md, read in full 2026-11-14 ~16:23 ET):
+
 - Reconciliation DONE: cache code shipped in pair 6 exactly as written (two
   consult sites; cache region byte-identical impl↔pair-6).
 - Pair 6 is NOT a usable session vehicle: its production core image dropped
@@ -50,12 +51,12 @@ Inherited state (from W12FIX/STATUS.md, read in full 2026-11-14 ~16:23 ET):
 ## 2026-11-14 ~16:31 ET — probe6 ANSWERED: its install route is walled on pair 6 too; discriminator NOT run there
 
 probe6.log (all 8 probes answered, process exited):
-  load-install: ERROR load-file
-  arm-state: ERROR Unable to resolve symbol: rt-nil? in this context
-  direct-engine-1/-2: ERROR Unable to resolve symbol: rt-nil in this context
-  cache-size-after-*: ERROR lookup-value
-  fold-vector-armed: ERROR try-runtime
-  disarm: ERROR Unable to resolve symbol: rt-nil? in this context
+load-install: ERROR load-file
+arm-state: ERROR Unable to resolve symbol: rt-nil? in this context
+direct-engine-1/-2: ERROR Unable to resolve symbol: rt-nil in this context
+cache-size-after-*: ERROR lookup-value
+fold-vector-armed: ERROR try-runtime
+disarm: ERROR Unable to resolve symbol: rt-nil? in this context
 The FIRST probe failed: from the session's cold starting ns, `load-file`
 itself is unresolvable (bare-symbol error, same shape as probe1's
 vs.core/prog-h-in-ns). The install file never loaded; every later probe

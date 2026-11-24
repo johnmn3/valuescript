@@ -3605,6 +3605,9 @@
              (eh1_stamp (wasm/global-get ThreadUnsafe_ALLOC_EH1) tid))
            (wasm/when (wasm/not= tid 0)
              (rebuild_owner_state tid)))
+         ;; THE READ FLOOR's gate (tally.vs tl_floor_rel, header-map row 928): a worker exists — main's releases take the
+         ;; cross-thread test (set at the worker's instantiation, before it runs a task; never written by boot)
+         (wasm/when (wasm/>=u tid 2) (wasm/atomic-store :i32 928 1))
          tid))
 
      ;; alloc_current_thread_id() -> i32: this instance's allocator id

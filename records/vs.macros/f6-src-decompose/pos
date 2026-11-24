@@ -1,32 +1,43 @@
 == fn
 vs-pos 1 relative
-373 2 2 7 2 35
-462 2 2 3 8 9
-464 2 3 13 3 26
-477 2 3 5 7 14
-479 2 4 20 4 48 vs.macros/f6-sym-named?
-1362 2 4 16 4 78 or
-1451 2 4 49 4 77 vs.macros/f6-sym-named?
-1884 2 -6 13 -6 39 vs.macros/f6-sym-named?
-1909 2 4 49 4 77 vs.macros/f6-sym-named?
-2334 2 4 16 4 78 or
-2335 2 4 11 5 54 and
-2421 2 5 19 5 50
-2430 2 5 16 5 53
-2441 2 4 11 5 54 and
-2525 2 4 7 7 13
-2527 2 6 16 6 29
-2540 2 6 9 6 44 vs.macros/-vec2
-2542 2 -10 13 -10 38 vs.macros/f6-sym-named?
-2555 2 6 9 6 44 vs.macros/-vec2
-2557 2 -14 13 -14 26
-2564 2 6 9 6 44 vs.macros/-vec2
-2595 2 -12 7 -2 31 cond
-2677 2 6 9 6 44 vs.macros/-vec2
-2774 2 -8 9 -4 38 or
-2781 2 6 9 6 44 vs.macros/-vec2
-2976 2 4 7 7 13
-2977 2 4 11 5 54 and
-2981 2 4 7 7 13
-2982 2 2 3 8 9
-2988 0 0 0 0 0
+b0+15 2 2 7 2 35
+b0+101 2 2 3 8 9
+b0+103 2 3 13 3 26
+b0+113 2 3 5 7 14
+b0+115 2 4 20 4 48 vs.macros/f6-sym-named?
+b0+252 2 -11 9 -10 65 or
+b0+575 2 4 20 4 48 vs.macros/f6-sym-named?
+b0+678 2 -15 5 -15 33
+b0+766 2 4 20 4 48 vs.macros/f6-sym-named?
+b0+768 2 -8 9 -4 38 or
+b0+772 2 4 20 4 48 vs.macros/f6-sym-named?
+b0+970 2 -14 13 -14 26
+b0+974 2 4 20 4 48 vs.macros/f6-sym-named?
+b0+977 2 4 16 4 78 or
+b0+979 2 -11 37 -11 64 vs.macros/f6-sym-named?
+b0+1061 2 4 16 4 78 or
+b0+1066 2 4 49 4 77 vs.macros/f6-sym-named?
+b0+1119 2 -12 7 -2 31 cond
+b0+1228 2 -15 5 -15 33
+b0+1316 2 -8 9 -4 38 or
+b0+1462 2 -17 5 -17 35
+b0+1519 2 -8 9 -4 38 or
+b0+1526 2 -12 7 -2 31 cond
+b0+1530 2 4 49 4 77 vs.macros/f6-sym-named?
+b0+1928 2 4 16 4 78 or
+b0+1929 2 4 11 5 54 and
+b0+1931 2 -8 13 -8 36 vs.macros/f6-sym-named?
+b0+2015 2 5 19 5 50
+b0+2021 2 5 16 5 53
+b0+2029 2 -8 13 -8 36 vs.macros/f6-sym-named?
+b0+2033 2 4 11 5 54 and
+b0+2113 2 -11 13 -11 36 vs.macros/f6-sym-named?
+b0+2115 2 6 16 6 29
+b0+2125 2 6 9 6 44 vs.macros/-vec2
+b0+2127 2 6 30 6 43
+b0+2137 2 6 9 6 44 vs.macros/-vec2
+b0+2528 2 -11 13 -11 36 vs.macros/f6-sym-named?
+b0+2529 2 4 11 5 54 and
+b0+2533 2 -11 13 -11 36 vs.macros/f6-sym-named?
+b0+2534 2 2 3 8 9
+b0+2540 0 0 0 0 0

@@ -2,7 +2,6 @@ vs-record 1
 name vs.macros/-leg-field-impls
 source src/vs/macros.vs
 span sha256:6eda3ffbb3c9b6c607d6d602b70d4c4bfcfe765b703282a1f82903c15e9b3ee0 78
-order 206
 module fn fn.wasm sha256:4fc44d2736532a620ef1c8c75724545f7a807050b1ca3ec7ee62810e576e732c 999 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
@@ -15,4 +14,4 @@ leaf fn 7 "vs.macros/-leg-field-impls-l"
 inline vs.macros/-leg-field-impls*
 inline vs.macros/-vec0
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

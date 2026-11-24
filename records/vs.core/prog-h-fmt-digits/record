@@ -2,9 +2,8 @@ vs-record 1
 name vs.core/prog-h-fmt-digits
 source src/vs/core.vs
 span sha256:01ee38f48ab5bbef387b81badbd9c7e8729da83dc43dea3632fab8b71fa10c0e 216
-order 2236
 module fn fn.wasm sha256:61cbaf2ef41debcb198c30ce77ebcbc44c7ca706755e8a58910d834916889480 525 kind=1
 leaf fn 0 "vs.core/prog-h-fmt-tiny-digits"
 leaf fn 1 "vs.core/prog-h-fmt-short-digits"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

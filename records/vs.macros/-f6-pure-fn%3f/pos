@@ -1,133 +1,203 @@
 == fn
 vs-pos 1 relative
-370 2 2 7 2 30 vs.macros/f6-sym-named?
-1391 2 2 3 15 66
-1398 2 3 9 3 32 vs.macros/f6-sym-named?
-2419 2 3 5 15 65
-2426 2 4 11 4 32 vs.macros/f6-sym-named?
-2479 2 -75 56 -75 91
-2493 2 -71 30 -71 47 vs.macros/-f1-tj
-2495 2 -75 56 -75 91
-2567 2 4 11 4 32 vs.macros/f6-sym-named?
-2569 2 -75 45 -75 93
-2594 2 4 11 4 32 vs.macros/f6-sym-named?
-2663 2 -54 36 -54 93 vs.macros/-list2
-2669 2 4 11 4 32 vs.macros/f6-sym-named?
-2701 2 -72 30 -72 47
-2765 2 4 11 4 32 vs.macros/f6-sym-named?
-2790 2 -85 39 -85 48 vs.macros/-acc1
-2846 2 4 11 4 32 vs.macros/f6-sym-named?
-2850 2 -70 56 -70 75 vs.macros/-acc-push
-2858 2 4 11 4 32 vs.macros/f6-sym-named?
-2927 2 -78 19 -66 59
-2941 2 -75 30 -75 94
-2943 2 -78 19 -66 59
-2997 2 -77 31 -77 47
-3003 2 -78 19 -66 59
-3015 2 4 11 4 32 vs.macros/f6-sym-named?
-3143 2 -69 28 -69 74 vs.macros/-acc-push
-3159 2 -65 44 -65 61 vs.macros/-make-vector
-3166 2 -69 28 -69 74 vs.macros/-acc-push
-3208 2 -77 27 -77 59
-3232 2 -92 60 -92 71
-3238 2 -77 27 -77 59
-3359 2 4 11 4 32 vs.macros/f6-sym-named?
-3447 2 4 7 15 64
-3454 2 5 13 5 34 vs.macros/f6-sym-named?
-4398 2 -75 72 -75 85 vs.macros/-val-eq
-4412 2 5 13 5 34 vs.macros/f6-sym-named?
-4430 2 -127 70 -127 110 vs.macros/-f1-tj
-4443 2 5 13 5 34 vs.macros/f6-sym-named?
-4475 2 5 9 15 63
-4482 2 6 15 6 36 vs.macros/f6-sym-named?
-4757 2 -117 75 -117 129
-4827 2 -65 26 -65 43 vs.macros/-make-vector
-4903 2 -117 75 -117 129
-4906 2 -60 63 -60 110
-4914 2 -117 75 -117 129
-4976 2 6 15 6 36 vs.macros/f6-sym-named?
-5095 2 -44 49 -43 149 vs.macros/-acc-push
-5192 2 6 15 6 36 vs.macros/f6-sym-named?
-5431 2 -48 65 -48 90
-5438 2 6 15 6 36 vs.macros/f6-sym-named?
-5503 2 6 11 15 62
-5510 2 7 17 7 40 vs.macros/f6-sym-named?
-5577 2 -60 55 -60 115 vs.macros/-list2
-5587 2 7 17 7 40 vs.macros/f6-sym-named?
-5653 2 -57 38 -57 67
-5967 2 -42 89 -42 96
-5980 2 -57 38 -57 67
-6005 2 7 17 7 40 vs.macros/f6-sym-named?
-6406 2 -64 26 -64 43 vs.macros/-make-vector
-6412 2 7 17 7 40 vs.macros/f6-sym-named?
-6531 2 7 13 15 61
-6538 2 -68 28 -68 56 vs.macros/-acc-push
-7473 2 -67 37 -67 56 vs.macros/-acc-push
-7559 2 8 15 15 60
-7566 2 -66 28 -66 57
-7579 2 -65 62 -65 79 vs.macros/-make-vector
-7584 2 -66 37 -66 56 vs.macros/-acc-push
-7614 2 -65 62 -65 79 vs.macros/-make-vector
-7619 2 9 21 9 49 vs.macros/f6-sym-named?
-7990 2 -133 93 -133 105 vs.macros/-sym
-8052 2 9 21 9 49 vs.macros/f6-sym-named?
-8326 2 -48 24 -48 36 vs.macros/-sym
-8332 2 -58 38 -58 68
-8339 2 9 21 9 49 vs.macros/f6-sym-named?
-8372 2 -60 43 -60 116 vs.macros/-vec2
-8378 2 9 21 9 49 vs.macros/f6-sym-named?
-8587 2 9 17 15 59
-8594 2 10 23 10 47 vs.macros/f6-sym-named?
-8785 2 -42 112 -42 133 vs.macros/-acc-push
-8804 2 -64 44 -64 61 vs.macros/-make-vector
-8817 2 -60 30 -60 42 vs.macros/-sym
-8830 2 -42 112 -42 133 vs.macros/-acc-push
-8861 2 10 23 10 47 vs.macros/f6-sym-named?
-8869 2 -53 24 -53 90 vs.macros/-make-list
-8883 2 -65 19 -64 80
-8893 2 -53 24 -53 90 vs.macros/-make-list
-8912 2 -65 19 -64 80
-8918 2 -53 24 -53 90 vs.macros/-make-list
-8928 2 10 23 10 47 vs.macros/f6-sym-named?
-8958 2 -54 44 -54 88
-8964 2 10 23 10 47 vs.macros/f6-sym-named?
-9615 2 10 19 15 58
-9622 2 -54 24 -54 35 vs.macros/-sym
-9673 2 11 25 11 50 vs.macros/f6-sym-named?
-10079 2 -59 30 -57 68 vs.macros/-list4
-10085 2 11 25 11 50 vs.macros/f6-sym-named?
-10193 2 -42 85 -42 139
-10206 2 11 25 11 50 vs.macros/f6-sym-named?
-10643 2 11 21 15 57
-10650 2 12 27 12 51 vs.macros/f6-sym-named?
-10689 2 -67 28 -67 57
-10697 2 12 27 12 51 vs.macros/f6-sym-named?
-11594 2 -48 97 -48 108 vs.macros/-vec1
-11670 2 12 27 12 51 vs.macros/f6-sym-named?
-11671 2 12 23 15 56
-11678 2 13 29 13 53 vs.macros/f6-sym-named?
-11682 2 -53 36 -53 89 vs.macros/-acc-into
-11689 2 13 29 13 53 vs.macros/f6-sym-named?
-12699 2 13 25 15 55
-12706 2 14 31 14 56 vs.macros/f6-sym-named?
-13070 2 -74 31 -74 57
-13125 2 14 31 14 56 vs.macros/f6-sym-named?
-13727 2 14 27 15 54
-13734 2 -137 119 -137 142 vs.macros/-list2
-14204 2 -48 37 -48 53 vs.macros/-vec2
-14210 2 -137 119 -137 142 vs.macros/-list2
-14235 2 15 29 15 53 vs.macros/f6-sym-named?
-14669 2 14 27 15 54
-14670 2 13 25 15 55
-14671 2 12 23 15 56
-14672 2 11 21 15 57
-14673 2 10 19 15 58
-14674 2 9 17 15 59
-14675 2 8 15 15 60
-14676 2 7 13 15 61
-14677 2 6 11 15 62
-14678 2 5 9 15 63
-14679 2 4 7 15 64
-14680 2 3 5 15 65
-14681 2 2 3 15 66
-14682 0 0 0 0 0
+b0+12 2 2 7 2 30 vs.macros/f6-sym-named?
+b0+460 2 -141 86 -141 100 vs.macros/-f1-t
+b0+487 2 2 7 2 30 vs.macros/f6-sym-named?
+b0+504 2 -69 52 -69 66 vs.macros/-vec2
+b0+534 2 -88 50 -88 64
+b0+590 2 -69 52 -69 66 vs.macros/-vec2
+b0+592 2 2 7 2 30 vs.macros/f6-sym-named?
+b0+683 2 -60 30 -60 42 vs.macros/-sym
+b0+696 2 2 7 2 30 vs.macros/f6-sym-named?
+b0+751 2 -71 30 -71 47 vs.macros/-f1-tj
+b0+757 2 2 7 2 30 vs.macros/f6-sym-named?
+b0+935 2 -89 14 -89 28
+b0+1011 2 2 7 2 30 vs.macros/f6-sym-named?
+b0+1012 2 2 3 15 66
+b0+1019 2 -70 36 -70 55 vs.macros/-acc-push
+b0+1283 2 -85 39 -85 48 vs.macros/-acc1
+b0+1287 2 -70 36 -70 55 vs.macros/-acc-push
+b0+1288 2 -80 62 -80 69 vs.macros/-acc0
+b0+1349 2 -70 36 -70 55 vs.macros/-acc-push
+b0+1363 2 -88 33 -88 47
+b0+1370 2 -70 36 -70 55 vs.macros/-acc-push
+b0+1377 2 -123 21 -123 33 vs.macros/-acc0
+b0+1390 2 -70 36 -70 55 vs.macros/-acc-push
+b0+1509 2 -23 7 -23 24 vs.macros/f6-sym-named?
+b0+1568 2 -80 51 -80 58 vs.macros/-acc0
+b0+1574 2 -23 7 -23 24 vs.macros/f6-sym-named?
+b0+1614 2 -65 19 -64 80
+b0+1626 2 -104 29 -104 70 vs.macros/-acc-push
+b0+1708 2 -23 7 -23 24 vs.macros/f6-sym-named?
+b0+1715 2 -69 42 -69 73
+b0+1720 2 -23 7 -23 24 vs.macros/f6-sym-named?
+b0+1785 2 -68 28 -68 56 vs.macros/-acc-push
+b0+1804 2 -68 42 -68 55
+b0+1817 2 -68 28 -68 56 vs.macros/-acc-push
+b0+1861 2 -23 7 -23 24 vs.macros/f6-sym-named?
+b0+1878 2 -67 28 -67 57
+b0+1888 2 -23 7 -23 24 vs.macros/f6-sym-named?
+b0+1942 2 -48 37 -48 53 vs.macros/-vec2
+b0+1947 2 -140 29 -140 42 vs.macros/-f1-t
+b0+1954 2 -48 37 -48 53 vs.macros/-vec2
+b0+1961 2 -53 24 -53 90 vs.macros/-make-list
+b0+1988 2 -44 60 -44 113 vs.macros/-acc-push
+b0+2017 2 -48 37 -48 53 vs.macros/-vec2
+b0+2018 2 -23 7 -23 24 vs.macros/f6-sym-named?
+b0+2019 2 3 5 15 65
+b0+2021 2 -62 34 -62 91 vs.macros/-list2
+b0+2025 2 3 5 15 65
+b0+2026 2 4 11 4 32 vs.macros/f6-sym-named?
+b0+2194 2 -65 44 -65 61 vs.macros/-make-vector
+b0+2206 2 4 11 4 32 vs.macros/f6-sym-named?
+b0+2384 2 -65 19 -64 80
+b0+2439 2 4 11 4 32 vs.macros/f6-sym-named?
+b0+2532 2 -117 83 -117 123
+b0+2542 2 4 11 4 32 vs.macros/f6-sym-named?
+b0+2621 2 -110 11 -110 41
+b0+2722 2 -64 44 -64 61 vs.macros/-make-vector
+b0+2752 2 -107 33 -107 40 vs.macros/-acc0
+b0+2765 2 -60 22 -57 69 vs.macros/-list3
+b0+2779 2 -64 44 -64 61 vs.macros/-make-vector
+b0+2787 2 -110 11 -110 41
+b0+2939 2 4 11 4 32 vs.macros/f6-sym-named?
+b0+3008 2 -104 52 -104 59 vs.macros/-acc0
+b0+3014 2 4 11 4 32 vs.macros/f6-sym-named?
+b0+3026 2 4 7 15 64
+b0+3033 2 5 13 5 34 vs.macros/f6-sym-named?
+b0+3729 2 -104 18 -104 76 vs.macros/-acc-push
+b0+3788 2 5 13 5 34 vs.macros/f6-sym-named?
+b0+4033 2 5 9 15 63
+b0+4040 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+4093 2 -42 61 -42 140
+b0+4098 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+4244 2 -57 38 -57 67
+b0+4257 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+4657 2 -53 47 -53 72 vs.macros/-acc3
+b0+4664 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+4711 2 -59 38 -59 49 vs.macros/-sym
+b0+4724 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+4806 2 -54 24 -54 35 vs.macros/-sym
+b0+4820 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+4966 2 -63 46 -63 61
+b0+4968 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+5009 2 -48 65 -48 90
+b0+5015 2 6 15 6 36 vs.macros/f6-sym-named?
+b0+5040 2 6 11 15 62
+b0+5047 2 7 17 7 40 vs.macros/f6-sym-named?
+b0+5215 2 -70 28 -70 35
+b0+5227 2 7 17 7 40 vs.macros/f6-sym-named?
+b0+5316 2 -53 73 -53 88
+b0+5380 2 7 17 7 40 vs.macros/f6-sym-named?
+b0+5405 2 -66 37 -66 56 vs.macros/-acc-push
+b0+5445 2 -66 28 -66 57
+b0+5458 2 -66 37 -66 56 vs.macros/-acc-push
+b0+5460 2 7 17 7 40 vs.macros/f6-sym-named?
+b0+5476 2 -72 30 -72 47
+b0+5523 2 7 17 7 40 vs.macros/f6-sym-named?
+b0+5582 2 -48 72 -48 87
+b0+5588 2 7 17 7 40 vs.macros/f6-sym-named?
+b0+5970 2 -54 16 -52 29 vs.macros/-list4
+b0+5984 2 7 17 7 40 vs.macros/f6-sym-named?
+b0+6047 2 7 13 15 61
+b0+6054 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6072 2 -62 22 -62 33 vs.macros/-sym
+b0+6084 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6137 2 -62 42 -62 86
+b0+6164 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6258 2 -44 71 -44 96 vs.macros/-acc-push
+b0+6264 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6560 2 -53 36 -53 89 vs.macros/-acc-into
+b0+6570 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6603 2 -58 38 -58 68
+b0+6630 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6766 2 -48 54 -48 109
+b0+6773 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6820 2 -56 20 -56 43
+b0+6834 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+6942 2 -46 14 -46 107 vs.macros/-list3
+b0+6955 2 8 19 8 42 vs.macros/f6-sym-named?
+b0+7054 2 8 15 15 60
+b0+7061 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+7344 2 -48 16 -48 110 vs.macros/-list3
+b0+7346 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+7373 2 -48 97 -48 108 vs.macros/-vec1
+b0+7386 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+7419 2 -46 22 -46 34 vs.macros/-sym
+b0+7432 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+7757 2 -133 56 -133 66 vs.macros/-val-eq
+b0+7818 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+7936 2 -133 56 -133 66 vs.macros/-val-eq
+b0+7963 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+7975 2 -45 14 -45 87
+b0+7979 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+7987 2 -45 48 -45 81
+b0+7989 2 9 21 9 49 vs.macros/f6-sym-named?
+b0+8061 2 9 17 15 59
+b0+8068 2 10 23 10 47 vs.macros/f6-sym-named?
+b0+9068 2 10 19 15 58
+b0+9075 2 11 25 11 50 vs.macros/f6-sym-named?
+b0+9218 2 -49 14 -47 21
+b0+9358 2 -137 58 -137 68 vs.macros/-sym
+b0+9360 2 -49 14 -47 21
+b0+9561 2 11 25 11 50 vs.macros/f6-sym-named?
+b0+9597 2 -80 84 -80 91 vs.macros/-acc0
+b0+9610 2 -86 11 -86 50
+b0+9616 2 -80 84 -80 91 vs.macros/-acc0
+b0+9624 2 11 25 11 50 vs.macros/f6-sym-named?
+b0+9782 2 -61 22 -61 51
+b0+9796 2 11 25 11 50 vs.macros/f6-sym-named?
+b0+9860 2 -60 43 -60 116 vs.macros/-vec2
+b0+9873 2 11 25 11 50 vs.macros/f6-sym-named?
+b0+9887 2 -60 63 -60 110
+b0+9893 2 11 25 11 50 vs.macros/f6-sym-named?
+b0+10075 2 11 21 15 57
+b0+10082 2 12 27 12 51 vs.macros/f6-sym-named?
+b0+10225 2 -54 36 -54 93 vs.macros/-list2
+b0+10238 2 12 27 12 51 vs.macros/f6-sym-named?
+b0+10326 2 -46 54 -46 69
+b0+10332 2 12 27 12 51 vs.macros/f6-sym-named?
+b0+10588 2 -50 13 -50 26 vs.macros/-f1-t
+b0+10598 2 12 27 12 51 vs.macros/f6-sym-named?
+b0+10617 2 -45 25 -45 82
+b0+10623 2 12 27 12 51 vs.macros/f6-sym-named?
+b0+11082 2 12 23 15 56
+b0+11089 2 13 29 13 53 vs.macros/f6-sym-named?
+b0+11747 2 -65 62 -65 79 vs.macros/-make-vector
+b0+11774 2 13 29 13 53 vs.macros/f6-sym-named?
+b0+11945 2 -87 20 -87 58
+b0+11948 2 -86 14 -86 47
+b0+11958 2 -87 20 -87 58
+b0+11959 2 13 29 13 53 vs.macros/f6-sym-named?
+b0+11977 2 -75 68 -75 90
+b0+11990 2 13 29 13 53 vs.macros/f6-sym-named?
+b0+12089 2 13 25 15 55
+b0+12096 2 14 31 14 56 vs.macros/f6-sym-named?
+b0+12100 2 -93 38 -93 49
+b0+12107 2 14 31 14 56 vs.macros/f6-sym-named?
+b0+12264 2 -74 46 -74 56
+b0+12358 2 14 31 14 56 vs.macros/f6-sym-named?
+b0+12645 2 -88 11 -88 25
+b0+12672 2 14 31 14 56 vs.macros/f6-sym-named?
+b0+12767 2 -62 14 -57 70 vs.macros/-list4
+b0+12780 2 14 31 14 56 vs.macros/f6-sym-named?
+b0+13096 2 14 27 15 54
+b0+13103 2 15 29 15 53 vs.macros/f6-sym-named?
+b0+13121 2 -79 17 -64 81
+b0+13151 2 15 29 15 53 vs.macros/f6-sym-named?
+b0+13186 2 -89 31 -89 45
+b0+13241 2 15 29 15 53 vs.macros/f6-sym-named?
+b0+14017 2 14 27 15 54
+b0+14018 2 13 25 15 55
+b0+14019 2 12 23 15 56
+b0+14020 2 11 21 15 57
+b0+14021 2 10 19 15 58
+b0+14022 2 9 17 15 59
+b0+14023 2 8 15 15 60
+b0+14024 2 7 13 15 61
+b0+14025 2 6 11 15 62
+b0+14026 2 5 9 15 63
+b0+14027 2 4 7 15 64
+b0+14028 2 3 5 15 65
+b0+14029 2 2 3 15 66
+b0+14030 0 0 0 0 0

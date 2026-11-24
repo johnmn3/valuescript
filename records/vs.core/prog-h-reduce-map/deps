@@ -1,13 +1,5 @@
-*
-+
 <
-vs.core/frame-slot-offset
-vs.core/prog-h-reduced?
 vs.core/rt-call0
-vs.core/rt-call2
 vs.core/rt-count
-vs.core/rt-hof-at
-vs.core/rt-map-entry
-vs.core/rt-map-keys
-vs.core/rt-map-vals
+vs.core/rt-map-reduce-kv
 vs.macros/defn-core

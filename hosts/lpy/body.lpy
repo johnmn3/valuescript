@@ -1,0 +1,54 @@
+(ns cohost.lpy-body
+  "The basilisp body (key :lpy) of the cohost.bodies mailbox: basilisp 0.5.1 on CPython 3.13 for WASI
+   (specs/sister/lpy/SOURCES), running eve's own code — its :lpy-wasi host row (eve hosts.edn: the :lpy adapters with
+   region, journal-file and crypto from adapters/*/vshost, whose region and journal lock are this module's host's,
+   hosts/lpy/lpy_host.py, over the vs.host frame bridge). So the body reads and writes the mailbox as Eve values in the
+   domain's own memory, as the TeaVM sister does with the Eve fill on.
+
+   The data plane is cohost.bodies' (vs/src/cohost/bodies.vs, the VS seat's; multi-bodied/src/cohost/bodies.cljc, the
+   portable original): the domain <root>/<dir>/prog-0001, the atoms \"cohost.bodies/inbox-lpy@<dir>/bodies\" (a vector
+   of requests) and \"cohost.bodies/replies@<dir>/bodies\" (a map id -> {:value v} or {:error {:message :class}}),
+   looked up or created holding nil. The body waits in eve.process/sleep-ms!, where a one-thread seat runs its due
+   timers (the domain's heartbeat: adapters/process/vshost). A :form request is read and evaluated here, in its :ns
+   when that namespace exists, else in this one; a :var request applies the resolved var to :args. The reply is
+   assoc'd once per id.
+
+     body.lpy <root> <dir> <expect> <turns> <pause-ms>     serve until <expect> requests are answered or <turns> polls"
+  (:require [eve.atom :as ea]
+            [eve.process :as process])
+  (:import sys))
+
+(defn- eval-request
+  [r]
+  (try
+    (let [form (get r :form) ns-name (get r :ns) v (or (get r :var) (get r :cid))]
+      {:value (cond
+                v (apply (or (resolve (symbol (str v))) (throw (ex-info (str "no such var in this body: " v) {})))
+                         (vec (or (get r :args) [])))
+                :else (binding [*ns* (or (when ns-name (find-ns (symbol (str ns-name)))) (the-ns 'cohost.lpy-body))]
+                        (eval (read-string form))))})
+    (catch python/Exception e
+      {:error {:message (python/str e) :class (.-__name__ (python/type e))}})))
+
+(defn serve!
+  [root dir expect turns pause-ms]
+  (let [d (ea/persistent-atom-domain (str root "/" dir "/prog-0001"))
+        inbox (ea/lookup-or-create-mmap-atom! d (str "cohost.bodies/inbox-lpy@" dir "/bodies") nil)
+        replies (ea/lookup-or-create-mmap-atom! d (str "cohost.bodies/replies@" dir "/bodies") nil)]
+    (println "LPY-READY")
+    (.flush sys/stdout)
+    (loop [n 0 served 0]
+      (let [answered (or @replies {})
+            pending (filterv (fn [r] (not (contains? answered (get r :id)))) (or @inbox []))]
+        (doseq [r pending]
+          (swap! replies (fnil assoc {}) (get r :id) (eval-request r))
+          (println "LPY-SERVED" (get r :id))
+          (.flush sys/stdout))
+        (let [served (+ served (count pending))]
+          (cond
+            (>= served expect) (println "LPY-DONE served=" served)
+            (>= n turns) (println "LPY-TIMEOUT served=" served)
+            :else (do (process/sleep-ms! pause-ms) (recur (inc n) served))))))))
+
+(let [[root dir expect turns pause-ms] *command-line-args*]
+  (serve! root dir (python/int expect) (python/int turns) (python/int pause-ms)))

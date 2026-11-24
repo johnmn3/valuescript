@@ -5,9 +5,9 @@
 (let [[base & offs] *command-line-args*
       sio (alloc/mmap-domain-sio! base {:create? false})
       rows (map (fn [o nm]
-                  (let [w (slab/read-i32 sio (parse-long o) 0)
-                        e (unchecked-int (bit-or (reg/type-id-of nm) (bit-shift-left (reg/name-hash-of nm) 8)))]
-                    [nm w e (= w e)]))
+                    (let [w (slab/read-i32 sio (parse-long o) 0)
+                          e (unchecked-int (bit-or (reg/type-id-of nm) (bit-shift-left (reg/name-hash-of nm) 8)))]
+                         [nm w e (= w e)]))
                 offs ["vs-hot-path.c3/T1" "vs-hot-path.c3/T2" "vs-hot-path.c3/T3"])]
-  (doseq [[nm w e ok] rows] (println "C3 JVM" nm "block word" w "eve's" e (if ok "MATCH" "MISMATCH")))
-  (println (if (every? #(nth % 3) rows) "C3 JVM PASS" "C3 JVM FAIL")))
+     (doseq [[nm w e ok] rows] (println "C3 JVM" nm "block word" w "eve's" e (if ok "MATCH" "MISMATCH")))
+     (println (if (every? #(nth % 3) rows) "C3 JVM PASS" "C3 JVM FAIL")))

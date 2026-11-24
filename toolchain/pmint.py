@@ -324,7 +324,7 @@ def parse_pos(p):
         if line.startswith('vs-pos'):
             continue
         f = line.split(' ')
-        marks.append((role, tuple(f[1:6]), f[6] if len(f) > 6 else '', int(f[0])))
+        marks.append((role, tuple(f[1:6]), f[6] if len(f) > 6 else '', int(f[0]) if f[0].isdigit() else f[0]))
     return marks
 
 

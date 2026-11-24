@@ -18,7 +18,7 @@ vs.jit-wasm/w5-cx-positions
 vs.jit-wasm/w5-emit-as
 vs.jit-wasm/w5-emit-cx-keep-ps
 vs.jit-wasm/w5-emit-hold
-vs.jit-wasm/w5-emit-sc-open
+vs.jit-wasm/w5-emit-sc-open-for
 vs.jit-wasm/w5-emit-tail
 vs.jit-wasm/w5-env-put
 vs.jit-wasm/w5-hold-fi

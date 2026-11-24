@@ -2,12 +2,15 @@ vs-record 1
 name vs.analyzer/sq-intern!
 source src/vs/analyzer.vs
 span sha256:ce83216fdc5a5f67ce3f3c2a09ff106f15b8afe6e4fc03ef455558aafbeca1c6 167
-order 1142
-module fn fn.wasm sha256:ce25169659cdf4dd31536208849b31437e2a176356cdba195c5dbfc503cfff48 760 kind=1
+module fn fn.wasm sha256:34dac94c1cb347b3c4f8c7b90083ff8782cc4cc884fff4db3e5b0e5f6a014b90 960 kind=1
 leaf fn 0 "vs.analyzer/sq-def-name"
-leaf fn 1 "vs.analyzer-scope/nsc-name"
-leaf fn 2 "/"
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer/mx-intern!"
+leaf fn 1 "vs.analyzer-scope/ns-context-abs"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/mx-intern!"
+inline vs.analyzer-scope/nsc-name
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

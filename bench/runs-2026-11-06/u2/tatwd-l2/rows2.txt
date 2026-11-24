@@ -1,0 +1,16 @@
+(defn sr [th] (vs.core/ses-run th))
+(defn o3 [f i c] (vs.core/old-reduce3 f i c))
+(defn n3 [f i c] (vs.core/new-reduce3 f i c))
+(defn o2 [f c] (vs.core/old-reduce2 f c))
+(defn n2 [f c] (vs.core/new-reduce2 f c))
+(defn ors [re s] (vs.core/old-re-seq re s))
+(defn nrs [re s] (vs.core/new-re-seq re s))
+(defn cnta [a c] (if (= c \a) (inc a) a))
+(defn cps [a c] (+ a (int c)))
+(str :ok)
+----
+(pr-str [(nrs #"\d" "a1b2c3") (nrs #"x" "abc") (nrs #"a*" "baa") (nrs #"(\w)(\d)" "a1 b2") (nrs #"." "éé") (nrs #"\Ga" "aab") (mapv count (nrs #"\X" "éab")) (nrs #"(?m)^" "a\r\nb") (nrs #"[^a]" "a😀b") (nrs #"(a)|b" "ab") (nrs #"(?:a(bb))*a" "aaaaabaabbbbbaba") (seq? (nrs #"\d" "a1b2"))])
+----
+(pr-str [(ors #"\d" "a1b2c3") (ors #"x" "abc") (ors #"a*" "baa") (ors #"(\w)(\d)" "a1 b2") (ors #"." "éé") (ors #"\Ga" "aab") (mapv count (ors #"\X" "éab")) (ors #"(?m)^" "a\r\nb") (ors #"[^a]" "a😀b") (ors #"(a)|b" "ab") (ors #"(?:a(bb))*a" "aaaaabaabbbbbaba") (seq? (ors #"\d" "a1b2"))])
+----
+(pr-str [(first (nrs #"\d" "ab12")) (take 2 (nrs #"\d+" "1 22 333")) (try (nrs (str "x") "x") (catch Exception e :threw)) (try (nrs #"x" nil) (catch Exception e :threw)) (= (vec (nrs #"\d+" (apply str (repeat 300 "ab12 ")))) (vec (ors #"\d+" (apply str (repeat 300 "ab12 ")))))])

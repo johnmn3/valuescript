@@ -2,27 +2,31 @@ vs-record 1
 name vs.analyzer/java-dot-form
 source src/vs/analyzer.vs
 span sha256:d74c83714526f1a7cc66b7d6cde645fb8691343e1f1621ce6cf9854dddaa2933 750
-order 985
-module fn fn.wasm sha256:3c5ae37a8214e0c75aeacba2bee92f45f70294e3c77e9a27c9b08aa7b63282d6 4498 kind=1
+module fn fn.wasm sha256:0661ec836b8154160420e19243b18034f7fdc5af9540333e7a86fdc38352a117 5139 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
 leaf fn 3 "vs.analyzer/reader-accum-push"
 leaf fn 4 "identity"
 leaf fn 5 "vs.analyzer-scope/sc-lookup"
-leaf fn 6 "vs.analyzer-scope/bind-scope"
-leaf fn 7 "local"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.analyzer-scope/nsc-name"
-leaf fn 10 "vs."
-leaf fn 11 "vs.analyzer/cljs-lowering?"
-leaf fn 12 "vs.analyzer-scope/class-name-for"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "-"
-leaf fn 16 "."
-leaf fn 17 "str"
-leaf fn 18 "vs.analyzer/reader-symbol"
+leaf fn 6 "local"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.analyzer-scope/ns-context-abs"
+leaf fn 9 "nsc: not an NsContext (no NSCTX)"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs."
+leaf fn 13 "vs.analyzer/cljs-lowering?"
+leaf fn 14 "vs.analyzer-scope/nsc-import-get"
+leaf fn 15 "vs.analyzer-scope/dotted-class-name?"
+leaf fn 16 "vs.analyzer-scope/java-implicit-import"
+leaf fn 17 "vs.analyzer-scope/bare-class-name"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/make-list"
+leaf fn 20 "-"
+leaf fn 21 "."
+leaf fn 22 "str"
+leaf fn 23 "vs.analyzer/reader-symbol"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
@@ -30,4 +34,4 @@ inline vs.analyzer/form-slice
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

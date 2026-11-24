@@ -1,9 +1,8 @@
 vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
-span sha256:7612c8b4e118dde008ab66c3d86cbc4198f816a7ac7a29d4316f3f23a5006979 2554
-order 189
-module fn fn.wasm sha256:6729cdff1b00535c8a2ced956c54629ebd8edc7ac68a0d112823f6f922fca383 4598 kind=1
+span sha256:bdf57b526b1f7bb8c9734db9103fb5346fa4484c528dd2213a1b35f49281cc77 3011
+module fn fn.wasm sha256:036841cfc193e5aa7419e8a45721a115ba282cc6a7d748d4927a345ca3afa491 3506 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-get"
 leaf fn 2 "vs.core/prog-h-tuple?"
@@ -14,24 +13,22 @@ leaf fn 6 "vs.core/rt-seqn"
 leaf fn 7 "less-than"
 leaf fn 8 "vs.core/rt-seqat"
 leaf fn 9 "values-equal"
-leaf fn 10 "vs.core/rt-text?"
-leaf fn 11 "vs.core/rt-hm-get3"
-leaf fn 12 "vs.core/prog-h-ident-key?"
-leaf fn 13 "vs.core/__vs-amContains"
-leaf fn 14 "vs.core/__vs-amGetArm"
-leaf fn 15 "vs.core/hash-map-get-arm"
-leaf fn 16 "vs.core/rt-float?"
-leaf fn 17 "vs.core/vector-get-arm"
-leaf fn 18 "vs.core/__vs-setGetArm"
-leaf fn 19 "vs.core/flat-map?"
-leaf fn 20 "vs.core/flat-map-get"
-leaf fn 21 "clojure.lang.ILookup"
-leaf fn 22 "valAt"
-leaf fn 23 "vs.core/prog-h-iface-method"
-leaf fn 24 "vs.core/rt-nil?"
-leaf fn 25 "vs.core/struct-get-arm"
-leaf fn 26 "vs.core/rt-call3"
-leaf fn 27 "vs.core/coll-get-rest"
+leaf fn 10 "vs.core/prog-h-ident-key?"
+leaf fn 11 "vs.core/__vs-amContains"
+leaf fn 12 "vs.core/__vs-amGetArm"
+leaf fn 13 "vs.core/rt-hm-get3"
+leaf fn 14 "vs.core/rt-float?"
+leaf fn 15 "vs.core/vector-get-arm"
+leaf fn 16 "vs.core/__vs-setGetArm"
+leaf fn 17 "vs.core/flat-map?"
+leaf fn 18 "vs.core/flat-map-get"
+leaf fn 19 "clojure.lang.ILookup"
+leaf fn 20 "valAt"
+leaf fn 21 "vs.core/prog-h-iface-method"
+leaf fn 22 "vs.core/rt-nil?"
+leaf fn 23 "vs.core/struct-get-arm"
+leaf fn 24 "vs.core/rt-call3"
+leaf fn 25 "vs.core/coll-get-rest"
 inline vs.core/tuple-get
 layout value collection
-minter 9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

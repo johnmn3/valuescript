@@ -1,22 +1,15 @@
 == fn
 vs-pos 1 relative
-369 2 -21 111 -21 118
-842 2 3 5 3 26 vs.macros/f6-sym-named?
-1332 2 2 3 8 15 cond
-1340 2 4 5 4 26 vs.macros/f6-sym-named?
-2303 2 -1 7 -1 24 vs.macros/sym-named?
-2311 2 5 5 5 28 vs.macros/f6-sym-named?
-3274 2 -1 7 -1 24 vs.macros/sym-named?
-3282 2 -20 76 -20 83 vs.macros/-acc0
-3684 2 -20 104 -20 111
-3744 2 -20 76 -20 83 vs.macros/-acc0
-3755 2 6 5 6 28 vs.macros/f6-sym-named?
-4245 2 -1 7 -1 24 vs.macros/sym-named?
-4253 2 7 5 7 29 vs.macros/f6-sym-named?
-4932 2 -31 47 -31 72 vs.macros/-acc3
-5069 2 7 5 7 29 vs.macros/f6-sym-named?
-5216 2 -1 7 -1 24 vs.macros/sym-named?
-5224 2 -21 54 -21 148 vs.macros/-make-vector
-5228 2 -1 7 -1 24 vs.macros/sym-named?
-5232 2 2 3 8 15 cond
-5233 0 0 0 0 0
+b0+11 2 3 5 3 26 vs.macros/f6-sym-named?
+b0+953 2 -1 7 -1 24 vs.macros/sym-named?
+b0+958 2 4 5 4 26 vs.macros/f6-sym-named?
+b0+1900 2 -1 7 -1 24 vs.macros/sym-named?
+b0+1905 2 5 5 5 28 vs.macros/f6-sym-named?
+b0+2468 2 -20 76 -20 83 vs.macros/-acc0
+b0+2766 2 5 5 5 28 vs.macros/f6-sym-named?
+b0+2847 2 -1 7 -1 24 vs.macros/sym-named?
+b0+2852 2 6 5 6 28 vs.macros/f6-sym-named?
+b0+3794 2 -1 7 -1 24 vs.macros/sym-named?
+b0+3799 2 7 5 7 29 vs.macros/f6-sym-named?
+b0+4741 2 -1 7 -1 24 vs.macros/sym-named?
+b0+4755 0 0 0 0 0

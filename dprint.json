@@ -1,0 +1,13 @@
+{
+  "markdown": {
+  },
+  "includes": [
+    "**/*.md"
+  ],
+  "excludes": [
+    "vendor/**"
+  ],
+  "plugins": [
+    "npm:@dprint/markdown@0.29.0"
+  ]
+}

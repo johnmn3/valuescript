@@ -1,6 +1,7 @@
 +
 <=
 inc
+vs.core/rt-drop-own
 vs.jit-wasm/mb-fn-begin
 vs.jit-wasm/mb-set-remap
 vs.macros/defn-core

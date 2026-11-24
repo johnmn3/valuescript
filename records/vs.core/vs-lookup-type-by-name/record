@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/vs-lookup-type-by-name
 source src/vs/core.vs
 span sha256:71bd1567bbae354d13c17988a64399f0bbd32e3341f2ebb50d10cd2576df6854 107
-order 154
 module fn fn.wasm sha256:b9e6b3afae1146b685df1ad4d26de051b657b55dbca51ae79da5a030ce90a50d 358 kind=1
 leaf fn 0 "vs.core/lookup-type-by-name"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,8 +2,14 @@ vs-record 1
 name vs.analyzer/scope-child
 source src/vs/analyzer.vs
 span sha256:f1699987923cff48727522fd2d122e5541ea66f0fd7e355a0e522a84a4da1bf3 53
-order 703
-module fn fn.wasm sha256:bf41ecdfed5627f9ad8a6c0387a39624c9a53b66acf34ba5dc855e03b9894936 357 kind=1
-leaf fn 0 "vs.analyzer-scope/sc-child"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+module fn fn.wasm sha256:4d62f111cb17c6cf035bf72357c764103e641b80120dadeed94b1763e3c76419 1242 kind=1
+leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
+leaf fn 1 "sc: not a Scope (no SFRAME)"
+leaf fn 2 "ex-info"
+leaf fn 3 "throw-error"
+leaf fn 4 "vs.analyzer-scope/-SFRAME-TK"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.analyzer-scope/frame-create"
+inline vs.analyzer-scope/sc-child
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

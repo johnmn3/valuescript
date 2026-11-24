@@ -1,36 +1,38 @@
 vs-record 1
 name vs.interop/invoke
 source src/vs/interop.vs
-span sha256:2cc99bd2e484b39618ae1e91476fdad0e41b4d56082b893dbe5d48aa6b0040f7 432
-order 1000180
-module fn fn.wasm sha256:85b69896ac8f12366a804805ab109fdb9b54d5f7aee1b5c19ef9011908341a5b 478 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:94e3c9c0856edbe09ad090657f6b0e86dfbb9bc00faf0fdc3d6b2418701e2339 517 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:1a35106f06035c1d16782c87c864128097d9ffb97d4daa85d0e02b4420d0238d 595 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:f246cd382463f4eb81d292bc56fb28ce1ec8846c330ec00a428347e20662095d 624 kind=1 arity=69
-module fn.4 fn.4.wasm sha256:a508ce8b4aa81f195677f7edcd602ab11529b1fd98e32b39ef3743dc21faaf7e 653 kind=1 arity=70
-module clo-221d252f8c4fb67b clo-221d252f8c4fb67b.wasm sha256:e624168f4e8cef10986b8c65eb53b80a1be811568402cd1bc6ed119b1e5b6692 1545 kind=1 cid=clo-221d252f8c4fb67b capc=1 argc=1 arity=66
-leaf fn 0 "vs.interop/invoke*"
-leaf fn.1 0 "vs.interop/invoke*"
-leaf fn.2 0 "vs.interop/invoke*"
-leaf fn.3 0 "vs.interop/invoke*"
+span sha256:61a8eeaed6810ade8953e77de21ddaaddef82a5dd8463d5f06f339291ab1d49b 660
+order 1000001
+module fn fn.wasm sha256:7b6bbec3b629609848125f69b3e28c2edd8997a8e8c90c99c5eb93912472e0fc 818 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:1e55d16a8ed2ee4819bbce997188183b7ef14a3775ce81f6fe1151d0d87d367b 824 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:fc65e6a8036332c3ff75819c761fd106d039db23f1440e0edc59099dc6ab3b20 830 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:3757b5e6e2fd015bf71f3343af7431a38a1e3063241563aeda66b9a2b3d56767 831 kind=1 arity=69
+module fn.4 fn.4.wasm sha256:cafba0caea309757cdef4a433dd93794bcee5045dd636147eefddec58c2a8300 369 kind=1 arity=70
+leaf fn 0 "vs.interop/-calls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.interop/class-name-of"
+leaf fn 4 "get"
+leaf fn 5 "vs.interop/invoke*"
+leaf fn.1 0 "vs.interop/-calls"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "deref"
+leaf fn.1 3 "vs.interop/class-name-of"
+leaf fn.1 4 "get"
+leaf fn.1 5 "vs.interop/invoke*"
+leaf fn.2 0 "vs.interop/-calls"
+leaf fn.2 1 "lookup-value"
+leaf fn.2 2 "deref"
+leaf fn.2 3 "vs.interop/class-name-of"
+leaf fn.2 4 "get"
+leaf fn.2 5 "vs.interop/invoke*"
+leaf fn.3 0 "vs.interop/-calls"
+leaf fn.3 1 "lookup-value"
+leaf fn.3 2 "deref"
+leaf fn.3 3 "vs.interop/class-name-of"
+leaf fn.3 4 "get"
+leaf fn.3 5 "vs.interop/invoke*"
+leaf fn.3 6 "apply"
 leaf fn.4 0 "vs.interop/invoke*"
-leaf clo-221d252f8c4fb67b 0 "second"
-leaf clo-221d252f8c4fb67b 1 "vs.interop/class-name-of"
-leaf clo-221d252f8c4fb67b 2 "#"
-leaf clo-221d252f8c4fb67b 3 "equals"
-leaf clo-221d252f8c4fb67b 4 "str"
-leaf clo-221d252f8c4fb67b 5 "vs.interop/-methods"
-leaf clo-221d252f8c4fb67b 6 "lookup-value"
-leaf clo-221d252f8c4fb67b 7 "deref"
-leaf clo-221d252f8c4fb67b 8 "contains?"
-leaf clo-221d252f8c4fb67b 9 "get"
-leaf clo-221d252f8c4fb67b 10 "vs.interop/find-method*"
-leaf clo-221d252f8c4fb67b 11 "vs.core/rt-win-open"
-leaf clo-221d252f8c4fb67b 12 "vs.core/rt-win-q1"
-leaf clo-221d252f8c4fb67b 13 "vs.core/rt-win-q2"
-leaf clo-221d252f8c4fb67b 14 "assoc"
-leaf clo-221d252f8c4fb67b 15 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-221d252f8c4fb67b 16 "values-equal"
-leaf clo-221d252f8c4fb67b 17 "true?"
-layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

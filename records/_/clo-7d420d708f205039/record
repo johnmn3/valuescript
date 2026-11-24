@@ -2,7 +2,7 @@ vs-record 1
 name clo-7d420d708f205039
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
-order 1011306
+order 1011322
 module clo-7d420d708f205039 clo-7d420d708f205039.wasm sha256:9afa7770fe0051bdf05a39f4eb36f2b849aa4e5444c1f0ebf812cb2376710210 547 kind=1 cid=clo-7d420d708f205039 capc=2 argc=2 arity=68
 leaf clo-7d420d708f205039 0 "clo-6269e078dac10ae2"
 leaf clo-7d420d708f205039 1 "clo-2b537a531413db16"
@@ -11,4 +11,4 @@ leaf clo-7d420d708f205039 3 "identity"
 leaf clo-7d420d708f205039 4 "eve.flat.chunk/child-offsets-of"
 leaf clo-7d420d708f205039 5 "nth"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

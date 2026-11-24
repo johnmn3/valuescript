@@ -3,4 +3,4 @@ vs.compiler-utils/dsl-list3
 vs.jit-wasm/call-arg
 vs.macros/cond-core
 vs.macros/defn-core
-vs.wasm.backend/d-emit-rung
+vs.wasm.backend/d-bit-operand

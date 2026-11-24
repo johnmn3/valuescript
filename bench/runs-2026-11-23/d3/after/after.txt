@@ -1,0 +1,9 @@
+23:17:55 ET BEGIN after · pair 3a8527fee44f6338 · load 2.25
+23:25:41 ET tests rc=1 VS-TEST: files=15 pass=13 fail=2 walled=0
+  FAIL    vs/canonical_form_test.vs  (66 passed, 17 failed)
+  FAIL    vs/tatwd_d3_bars_test.vs  (35 passed, 2 failed)
+VS-TEST: files=15 pass=13 fail=2 walled=0
+23:26:55 ET iso done
+23:27:58 ET d3_after rc=0
+23:27:58 ET END
+23:27:59 ET restored CP17's nine files: 9556c54e4560cc06

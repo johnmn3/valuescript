@@ -1,0 +1,11 @@
+load before 5.82 5.41 5.09 02:47:59 AM ET
+compile by new (55c3cb9cdfb3aa87): 0.12 s (speed-probe-50c7f344e4d86790.wasm)
+compile by previous (9556c54e4560cc06): 0.11 s (speed-probe-3e1fd87e7278791e.wasm)
+run 1 new: 8.65 s
+run 1 previous: 7.68 s
+run 2 new: 8.35 s
+run 2 previous: 6.82 s
+run 3 new: 7.70 s
+run 3 previous: 6.80 s
+SPEED-GATE: new 55c3cb9cdfb3aa87 7.70 s · previous 9556c54e4560cc06 6.80 s · ratio 1.13 (tolerance 1.034) -> STOP
+rc=1 load after 4.86 5.21 5.04

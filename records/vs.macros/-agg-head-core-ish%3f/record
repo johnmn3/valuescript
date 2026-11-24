@@ -1,0 +1,12 @@
+vs-record 1
+name vs.macros/-agg-head-core-ish?
+source src/vs/macros.vs
+span sha256:2d7d8301c49330122650c9e6c81b22e09edad3b2a67c332854eb6e2a9859be61 181
+module fn fn.wasm sha256:6f3955fa2c0d643e90595342dff5e7fe2db581026dc520c9daef03c3375c9c65 1678 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "str"
+leaf fn 3 "clojure.string"
+inline vs.macros/-val-eq
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

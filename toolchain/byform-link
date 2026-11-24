@@ -157,14 +157,22 @@ timeout 600 wasmtime compile -W threads=y -W shared-memory=y -W exceptions=y -o 
 say "byform VALID: $(stat -c %s $WORK/byform.wasm) B sha $(sha256sum < $WORK/byform.wasm | cut -c1-16)"
 
 # ── the unresolved-callees read (the chain reports it; strict only under CHAIN_UNRESOLVED=strict) ──
-run unresolved $WORK/byform.wasm $WORK/byform.names $VS/.unresolved-callees > $WORK/logs/byform-unresolved.log 2>&1; urc=$?
-say "unresolved callees rc=$urc: $(tail -1 $WORK/logs/byform-unresolved.log)"
+# … run BESIDE the arm check below (plan item G step 4, docs/build-as-library.md): both read only byform.wasm and its names,
+# each one process; MEASURED in the CP17 link: 19 s and 47 s back to back
+# the tool compiled ONCE before the two branches: both run `unresolved`, and on a cold $TOOLS both compiled it and `cp`'d it
+# onto the same file — the second copy truncated the module the first wasmtime had mapped. MEASURED 2026-11-23 (the
+# first link on a fresh box after this step): `Bus error … $wasm`, THE ARM CHECK FATAL on a VALID pair
+tool unresolved > /dev/null
+run unresolved $WORK/byform.wasm $WORK/byform.names $VS/.unresolved-callees > $WORK/logs/byform-unresolved.log 2>&1 &
+upid=$!
 # ── THE ARM CHECK (D9-32 / D6-112, the link's rot check): every name a site sends BY NAME to a u.f<n> dispatcher (a
 # DIRECT/dispatch-<n> site) that a member of the template could serve must have exactly one kind-6 arm at that n in the
 # builder's own sealed table, or the link FAILS naming each name/arity — the template's bare-alias pass dropping an arm
 # (2ff082634c6f8410: nth/2, get/2, …) is refused here instead of tripping a compile as `X 2 0 1361 nth`
 # (toolchain/unresolved.vs `arms`; ARM-UNSERVED rows, names no member serves, are reported and do not fail) ──
 run unresolved arms $WORK/byform.wasm $WORK/byform.names > $WORK/logs/byform-arms.log 2>&1; arc=$?
+wait $upid; urc=$?
+say "unresolved callees rc=$urc: $(tail -1 $WORK/logs/byform-unresolved.log)"
 say "arm check rc=$arc: $(tail -1 $WORK/logs/byform-arms.log)"
 [ $arc = 0 ] || { grep -E '^ARM-(MISSING|DOUBLE) ' $WORK/logs/byform-arms.log >&2; fatal "THE ARM CHECK: a name a member serves has no arm (logs/byform-arms.log)"; }
 echo "$STREAM" > $WORK/byform.stream   # byform-land reads the stream this link used (the manifest records it)

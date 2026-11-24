@@ -1,15 +1,15 @@
 == fn
 vs-pos 1 relative
-345 2 2 11 2 23 vs.jit-wasm/-vcount
-851 2 2 3 2 126
-853 2 2 25 2 125
-864 2 2 43 2 50
-897 2 2 37 2 124 when
-899 2 2 93 2 105 vs.jit-wasm/-vnth
-1847 2 2 80 2 106 vs.jit-wasm/-vnth
-2759 2 2 51 2 107 vs.jit-wasm/w5-emit-cx-keep
-3014 2 2 37 2 124 when
-3015 2 2 115 2 122
-3027 2 2 37 2 124 when
-3048 2 2 25 2 125
-3049 0 0 0 0 0
+b0+15 2 2 11 2 23 vs.jit-wasm/-vcount
+b0+506 2 2 3 2 126
+b0+508 2 2 25 2 125
+b0+519 2 2 43 2 50
+b0+552 2 2 37 2 124 when
+b0+554 2 2 93 2 105 vs.jit-wasm/-vnth
+b0+1481 2 2 80 2 106 vs.jit-wasm/-vnth
+b0+2372 2 2 51 2 107 vs.jit-wasm/w5-emit-cx-keep
+b0+2606 2 2 37 2 124 when
+b0+2607 2 2 115 2 122
+b0+2619 2 2 37 2 124 when
+b0+2640 2 2 25 2 125
+b0+2641 0 0 0 0 0

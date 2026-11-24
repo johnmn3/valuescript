@@ -2,7 +2,6 @@ vs-record 1
 name vs.reader/vs-read-string-unicode
 source src/vs/reader.vs
 span sha256:f326c7c1caa4445a9a5298a251f73f086a7ac1b51008f024bdbce09be939ae8a 1306
-order 63
 module fn fn.wasm sha256:6ea8dbfb547bdc1affdd070a6e299c67334feb3b3c523d8cc45e5787132ef07d 2917 kind=1
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -26,4 +25,4 @@ leaf fn 18 "Invalid unicode escape: a lone high surrogate"
 leaf fn 19 "Invalid unicode escape: a lone low surrogate"
 inline vs.reader/vs-read-unicode-code
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w5-emit-fold-step
 source src/vs/jit_wasm.vs
 span sha256:66f356b7e246ec2b1335a824209c33a66e534c184185b162c49ff95fac33a6c2 826
-order 460
 module fn fn.wasm sha256:7f8a7f1453442c4558d1f63db07ed9388dcfc220cba8b854cf7f0d6a7bffaaea 2314 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-mul-k-side"
@@ -17,4 +16,4 @@ inline vs.jit-wasm/w5-emit-dbl-op
 inline vs.jit-wasm/w5-mul-k
 inline vs.jit-wasm/w5-op
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -9,12 +9,14 @@ The race is a collaboration (operator's word, 19:36 ET; race lane's split memo, 
 ## Division of labor (by form and file; the lanes never mint the same forms)
 
 **This lane (1brc) — inside the fold. Pair 17 carries all three:**
+
 1. Fold internals, Bar 3 — m5 fold 115 ms @1w (heron) / 140 ms (race box) vs cfast's whole run; pair 17 aims at whichever stage the parse / hash / assoc pricing convicts (pricing in progress).
 2. Bar 2's last cell, v500k @4w — 17 vs 13 ms best (1.31×); diagnosis: rt-row-map seals vectors one worker at a time at the end, chunks uneven; untried fixes: parallel finalize, hot defs as locals. Same `__row-*` helpers as item 1.
 3. The fold's 4-worker scaling at m5 — 2.5× here vs cfast's 2.9×; merge / finalize / chunk balance, the same parallel machinery as item 2.
    Owned forms: the analyzer `__row-*` helpers, rt-row-map, and the parse / hash / assoc functions the fold calls.
 
 **Race lane (1brc-race-nice-keller) — outside the fold:**
+
 1. Fixed cost — the ~12 ms from bin/vs to host start, the ~8 ms inside main no phase timer covers, host start-up. Files: bin/vs, scripts/vs-wasm-leg, term/hosts/c/*, wasm-threads/transform.py.
 2. Format — 12 ms per station set at both inputs (R4 took the last cut; exact forms posted before minting).
 3. Bar 4 — cold runs vs C and content-addressed repeats: a persistent fold cache keyed by the input's file stamp + the fold site's identity; edits stay out of the fold's inner loop; forms posted before minting.

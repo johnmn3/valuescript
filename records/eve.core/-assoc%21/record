@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/-assoc!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4bf42da0fe915bbe40b382b1377c690a7f4508fc79a4a0db25aea090aa051fc2 61
-order 1008138
+order 1008147
 module fn fn.wasm sha256:23f5560e0ebf8db955a1be578f4107a3b82d275c0fb85dd8bef9b9094bc40b8e 430 kind=1 arity=67
 leaf fn 0 "eve.core/ITransientAssociative--vs-t--assoc!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

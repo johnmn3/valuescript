@@ -1,0 +1,99 @@
+vs-record 1
+name vs.macros/-wc-simple
+source src/vs/macros.vs
+span sha256:80faf6dafa5de9b220f2c1a77d2fcb700f27561c773d023db2656e9a65202533 7023
+module fn fn.wasm sha256:6cdf3aaa584712d9a83d5e125ec8654198ecc528921aceafa298f807cc5a6f30 23228 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/isVector"
+leaf fn 2 "vs.reader-host/isSet"
+leaf fn 3 "vs.macros/-wc-adesc"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.macros/-wc-r"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "str"
+leaf fn 8 "vs.macros/-strict-eq"
+leaf fn 9 "clojure.string"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/makeVector"
+leaf fn 14 "index-of"
+leaf fn 15 "values-equal"
+leaf fn 16 "ch"
+leaf fn 17 "vs.macros/-kw-is?"
+leaf fn 18 "s"
+leaf fn 19 "vs.core/rt-strlen"
+leaf fn 20 "vs.core/rt-str-byte-at"
+leaf fn 21 "w"
+leaf fn 22 "greater-or-equal"
+leaf fn 23 "scan"
+leaf fn 24 "vs.reader-host/keyword"
+leaf fn 25 "i"
+leaf fn 26 "subs"
+leaf fn 27 "vs.macros/-wc-pos"
+leaf fn 28 "a"
+leaf fn 29 "vs.reader-host/sym"
+leaf fn 30 "b"
+leaf fn 31 "chk"
+leaf fn 32 "vs.macros/-wc-bl"
+leaf fn 33 "<="
+leaf fn 34 "vs.form-runtime/makeList"
+leaf fn 35 "parse-long"
+leaf fn 36 "c"
+leaf fn 37 "m"
+leaf fn 38 "<"
+leaf fn 39 "vs.macros/-wc-u8"
+leaf fn 40 "bail"
+leaf fn 41 "="
+leaf fn 42 "case"
+leaf fn 43 "+"
+leaf fn 44 "-"
+leaf fn 45 "vs.macros/-sym"
+leaf fn 46 "vs.macros/-list3"
+leaf fn 47 "vs.macros/-wc-bc"
+leaf fn 48 "parse"
+leaf fn 49 "vs.macros/-kw"
+leaf fn 50 "vs.macros/-acc5"
+leaf fn 51 "vs.macros/-make-vector"
+leaf fn 52 "vs.macros/-core-sym"
+leaf fn 53 "vs.macros/-acc3"
+leaf fn 54 "vs.macros/-vec4"
+leaf fn 55 "vs.macros/-acc4"
+leaf fn 56 "l"
+leaf fn 57 "vs.macros/-vec2"
+leaf fn 58 "first"
+leaf fn 59 "vs.macros/-val-eq"
+leaf fn 60 "vs.macros/-wc-kw"
+leaf fn 61 "vs.macros/-acc1"
+leaf fn 62 "vs.macros/-wc-long"
+leaf fn 63 "not"
+leaf fn 64 "vs.macros/-list2"
+leaf fn 65 "inc"
+leaf fn 66 "j"
+leaf fn 67 "vs.macros/-vec3"
+leaf fn 68 "vs.macros/-wc-arith-name?"
+leaf fn 69 "vs.macros/-wc-longs"
+leaf fn 70 "vs.macros/-acc-into"
+leaf fn 71 "vs.macros/-make-list"
+leaf fn 72 "vs.macros/-wc-cmp-name?"
+inline vs.macros/-acc-into
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-acc6
+inline vs.macros/-kw
+inline vs.macros/-list3
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec0
+inline vs.macros/-vec2
+inline vs.macros/-vec3
+inline vs.macros/-wc-atom?
+inline vs.macros/-wc-bc
+inline vs.macros/-wc-kw
+inline vs.macros/-wc-lit-byte
+inline vs.macros/-wc-lookup
+inline vs.macros/-wc-sub
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

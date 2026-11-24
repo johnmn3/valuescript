@@ -2,12 +2,14 @@ vs-record 1
 name vs.analyzer/special-name-excluded?
 source src/vs/analyzer.vs
 span sha256:68e5461a92a7b98673cb06597740d719cc2b1b15e3ae8e9cb0a535fdad0e420c 164
-order 144
-module fn fn.wasm sha256:19a40bf3ec29f4f245ee83984b61e30d3ced3684fedbf03ec7e341519d8b845a 2049 kind=1
+module fn fn.wasm sha256:cb3e1de03d868fdd9a09cbd4e2c281a5721a72c3c5fd432f71e855f59fb36979 2083 kind=1
 leaf fn 0 "syntax-quote"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/head-never-shadowed?"
-leaf fn 3 "vs.analyzer-scope/nsc-excluded?"
+leaf fn 3 "--vs-exclude/"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+inline vs.analyzer-scope/nsc-excluded?
 inline vs.analyzer/special-form-name?
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

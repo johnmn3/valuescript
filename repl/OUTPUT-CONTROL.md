@@ -8,26 +8,26 @@ printers are capped (§2), and `binding` works per evaluation (§7). Every numbe
 
 ## 1. The two problems, and why each needs its own bound
 
-* **An infinite value.** `(range)` at the prompt: the REPL printed its result with `pr-str`, and `pr-str` of an
+- **An infinite value.** `(range)` at the prompt: the REPL printed its result with `pr-str`, and `pr-str` of an
   infinite lazy seq never returns — it realizes the seq forever. Cutting the printed TEXT cannot help: the text is
   never produced. The bound has to live in the printer's walk, so the walk stops realizing the seq.
-* **Too much output.** `(dotimes [i 1000000] (println i))`: every line is finite, but together they flood the terminal
+- **Too much output.** `(dotimes [i 1000000] (println i))`: every line is finite, but together they flood the terminal
   and the nREPL client (`out` messages). The bound here is on the bytes an evaluation writes.
 
 So there are two lines of defense, and both are always on:
 
-| | bound | where it is enforced |
-|---|---|---|
-| 1 | `*print-length*`, `*print-level*` (Clojure's) **and the byte budget** | inside the walk — `vs.repl.print/render*` |
+|   | bound                                                                     | where it is enforced                          |
+| - | ------------------------------------------------------------------------- | --------------------------------------------- |
+| 1 | `*print-length*`, `*print-level*` (Clojure's) **and the byte budget**     | inside the walk — `vs.repl.print/render*`     |
 | 2 | `*output-limit*` bytes per evaluation — past it the evaluation is stopped | the output sink — `out!` in `vs.repl.session` |
 
 ## 2. The settings
 
-| var | default | meaning |
-|---|---|---|
-| `*print-length*` | `nil` (unbounded, Clojure's default) | at most n items of each collection, then `...` |
-| `*print-level*` | `nil` (unbounded, Clojure's default) | collections nested deeper than n print as `#` |
-| `*output-limit*` | `65536` | bytes one evaluation may print before it is stopped — and the most one printed value, or one string printer's answer, may take |
+| var              | default                              | meaning                                                                                                                        |
+| ---------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `*print-length*` | `nil` (unbounded, Clojure's default) | at most n items of each collection, then `...`                                                                                 |
+| `*print-level*`  | `nil` (unbounded, Clojure's default) | collections nested deeper than n print as `#`                                                                                  |
+| `*output-limit*` | `65536`                              | bytes one evaluation may print before it is stopped — and the most one printed value, or one string printer's answer, may take |
 
 `nil` is unbounded for all three. Set them like Clojure's, mid-session:
 
@@ -57,16 +57,16 @@ are (`{:a #}` at level 1). With both `nil` the REPL's text equals `pr-str`'s (`v
 
 They govern every printer the session has:
 
-* the value of each form at the prompt / the nREPL `value`;
-* `println` `print` `prn` `pr` (and, in nREPL, the `out` they produce);
-* `pr-str` `prn-str` `print-str` `println-str` — `*print-length*` / `*print-level*` as Clojure's do, and, **a VS
+- the value of each form at the prompt / the nREPL `value`;
+- `println` `print` `prn` `pr` (and, in nREPL, the `out` they produce);
+- `pr-str` `prn-str` `print-str` `println-str` — `*print-length*` / `*print-level*` as Clojure's do, and, **a VS
   extension Clojure does not have**, at most `*output-limit*` bytes, then the marker: `(pr-str (range))` answers
   instead of running forever (MEASURED: `(count (pr-str (range)))` → 65,573, the 64 KB and the 37-byte marker, in a
   pty and over nREPL). Several values share the one budget; cuts land on UTF-8 boundaries. The price is that a string
   past the limit is not the whole printed form — a program that needs it whole sets `*output-limit*` to `nil` (or
   binds it, §7) and gets Clojure's uncapped string back, `(pr-str (range))` included (MEASURED with `nil`: still
   running when an 8 s timeout stopped it). Before this, the string printers had no byte cap at all;
-* the data of an error: `(throw (ex-info "big" {:s (range)}))` prints `Execution error: big` and the data cut at the
+- the data of an error: `(throw (ex-info "big" {:s (range)}))` prints `Execution error: big` and the data cut at the
   budget with the marker — the error path cannot hang either.
 
 ## 3. The default cap: 65,536 bytes
@@ -74,13 +74,13 @@ They govern every printer the session has:
 **Why 64 KB.** It is far more than a person reads at a prompt — ~800 full lines of 80 columns, many screens of
 scrollback — and small enough that the worst case stays quick for the engine and harmless for the client:
 
-| input (terminal engine, `printf … \| wasmtime run … repl.wasm`, one process per row) | wall | bytes written |
-|---|---:|---:|
-| `(+ 1 1)` — the boot floor | 247 ms | 2 |
-| `(range)` then `(+ 1 1)` | 928 ms | 65,576 |
-| `(dotimes [i 100000] (println i))` then `:done` — stopped at 64 KB (the first version, running on: 2,021 ms) | 932 ms | 65,731 |
-| `(dotimes [i 1000000000] (println i))` then `:done` — stopped at 64 KB | 971 ms | 65,731 |
-| `(dotimes [i 100000] (println i))` with `(set! *output-limit* nil)` — all of it | 5,481 ms | 588,904 |
+| input (terminal engine, `printf … \| wasmtime run … repl.wasm`, one process per row)                         |     wall | bytes written |
+| ------------------------------------------------------------------------------------------------------------ | -------: | ------------: |
+| `(+ 1 1)` — the boot floor                                                                                   |   247 ms |             2 |
+| `(range)` then `(+ 1 1)`                                                                                     |   928 ms |        65,576 |
+| `(dotimes [i 100000] (println i))` then `:done` — stopped at 64 KB (the first version, running on: 2,021 ms) |   932 ms |        65,731 |
+| `(dotimes [i 1000000000] (println i))` then `:done` — stopped at 64 KB                                       |   971 ms |        65,731 |
+| `(dotimes [i 100000] (println i))` with `(set! *output-limit* nil)` — all of it                              | 5,481 ms |       588,904 |
 
 (Re-measured on the loose-ends work's engine, `40fa2a32`, 2026-10-04 ~04:43 AM ET; the bytes include the marker, the
 abort's error line and `:done`.)
@@ -99,10 +99,10 @@ earlier forms and a chatty one's value still show.
 
 The limits count **bytes** of UTF-8:
 
-* VS strings are byte strings — `count` is bytes; counting characters would mean decoding every piece.
-* What is being protected is a transport: the terminal pipe and nREPL's bencode both measure in bytes (a bencode
+- VS strings are byte strings — `count` is bytes; counting characters would mean decoding every piece.
+- What is being protected is a transport: the terminal pipe and nREPL's bencode both measure in bytes (a bencode
   string's length prefix is its byte count).
-* A cut never splits a character: it lands on the last UTF-8 boundary at or below the budget
+- A cut never splits a character: it lands on the last UTF-8 boundary at or below the budget
   (`vs.repl.print/utf8-floor`), so the text before the marker is always valid UTF-8 and may be up to 3 bytes short
   of N. `print_test` pins it: `"λλλ"` (6 bytes) under a 4- or 5-byte budget is `"λλ"`.
 
@@ -136,8 +136,8 @@ sender are both behind it. `out!` keeps the evaluation's count in atoms of its o
 start), reset at the start of every input — not in the session map: an `assoc` into that map per write cost ~57 µs
 against ~4.6 µs for the atoms (MEASURED, compiled probes, 100,000 writes: 5,741 ms and 460 ms):
 
-* while the write fits, it goes through whole;
-* the write that crosses the limit is cut (UTF-8-safe), the marker is written **once**, and **the evaluation is
+- while the write fits, it goes through whole;
+- the write that crosses the limit is cut (UTF-8-safe), the marker is written **once**, and **the evaluation is
   stopped** — below.
 
 **Stopped, not left running — the call (2026-10-04).** The first version dropped the rest of the output and let the
@@ -154,20 +154,20 @@ Execution error: output limit reached: the evaluation was stopped after 65536 by
 user=>
 ```
 
-* nREPL answers the stopped form with `err` (that message), `ex` / `root-ex` `vs.repl/OutputLimit` and status
+- nREPL answers the stopped form with `err` (that message), `ex` / `root-ex` `vs.repl/OutputLimit` and status
   `eval-error`, then the input's later forms, then `done`. `*e` is the abort; `(ex-data *e)` is
   `{:vs.repl/output-limit N}`.
-* **A program cannot swallow it.** The evaluator's `try` rethrows the abort from every `catch` (`:default`,
+- **A program cannot swallow it.** The evaluator's `try` rethrows the abort from every `catch` (`:default`,
   `Exception`, nested), so a catch-all loop cannot carry on silently; any other exception is caught as before.
-* **`finally` blocks run whole.** What they write after the cut is dropped (not aborted again), so cleanup finishes.
-* **The budget is the input's.** A later form of the same input that prints is stopped the same way (the marker is
+- **`finally` blocks run whole.** What they write after the cut is dropped (not aborted again), so cleanup finishes.
+- **The budget is the input's.** A later form of the same input that prints is stopped the same way (the marker is
   not repeated); a later form that does not print runs as before. A `require`d file that prints past the limit stops
   the requiring evaluation with the same abort, and the namespace is not marked loaded.
-* **A value printed after the form ran** is cut with the marker, not stopped — the evaluation is over. But printing
+- **A value printed after the form ran** is cut with the marker, not stopped — the evaluation is over. But printing
   a lazy value runs its code: `(iterate (fn [x] (println "realizing" x) (inc x)) 0)` prints while it is realized and
   is stopped there. The value print now runs under the REPL's catch-all; before, a value whose printing threw escaped
   the REPL (`(iterate (fn [x] (throw (ex-info "in a step" {}))) 0)` → `RUN-TRIP form 290`, engine exit 1).
-* **Side effects that must complete** — a loop that writes files and logs each one — are cut short at the limit;
+- **Side effects that must complete** — a loop that writes files and logs each one — are cut short at the limit;
   raise `*output-limit*`, set it to `nil`, or bind it for that form (§7). C-c / nREPL `interrupt` still stop an
   evaluation that does not print.
 
@@ -190,7 +190,7 @@ starts at 0. A `require` evaluated during an input shares that input's budget.
 
 `…` is U+2026 (bytes E2 80 A6); N is the limit in effect. It appears exactly once per cut:
 
-* **On the output stream** it sits on a line of its own: a newline is written before it unless the cut text ended
+- **On the output stream** it sits on a line of its own: a newline is written before it unless the cut text ended
   one, and a newline after it. In nREPL it arrives inside an `out` message.
 
   ```
@@ -207,7 +207,7 @@ starts at 0. A `require` evaluated during an input shares that input's budget.
   (MEASURED: the run's last bytes are `12\n… [output truncated at 65536 bytes]\nExecution error: output limit
   reached: …\n`; 65,731 bytes with a following `:done`, 932 ms.)
 
-* **In a value** it follows the cut text directly (a value is one line in the terminal and one `value` string in
+- **In a value** it follows the cut text directly (a value is one line in the terminal and one `value` string in
   nREPL): `(range)` ends `… 12771 12772 12773 1… [output truncated at 65536 bytes]` — the text cut at byte 65,536,
   inside the number 12774, then the marker.
 
@@ -218,10 +218,10 @@ The marker's own bytes are not counted against the budget.
 The three settings are **session state**, kept in the session map next to `*1 *2 *3 *e` (`new-session`:
 `:print-length nil :print-level nil :output-limit 65536`):
 
-* reading `*print-length*` reads its innermost `binding`, else the session's value (`vs.repl.eval/knob`);
-* `(set! *print-length* 50)` is compiled by the evaluator's `set!` arm (`c-set!` → `set-knob!`): validated, then
+- reading `*print-length*` reads its innermost `binding`, else the session's value (`vs.repl.eval/knob`);
+- `(set! *print-length* 50)` is compiled by the evaluator's `set!` arm (`c-set!` → `set-knob!`): validated, then
   written into the innermost binding of it if one stands (Clojure's `set!` of a bound var), else into the session;
-* the human REPL has one session; nREPL keeps one per session id, so two editor sessions have their own settings,
+- the human REPL has one session; nREPL keeps one per session id, so two editor sessions have their own settings,
   and `clone` copies the parent's three settings into the new session (as nREPL's clone copies the parent's
   bindings). The journal records a clone's parent (`kind` `from:<id>`), so a rebuilt engine (C-c, a trap) restores
   every session's settings by replaying the `set!`s and the clones.
@@ -236,16 +236,16 @@ bindings, now filled.
 (pop-thread-bindings)))`; the REPL supplies both functions (`vs.repl.eval/push-bindings!` / `pop-bindings!`) over a
 stack of frames that belongs to the evaluation running now:
 
-* **a print setting** is bound in its frame only — the session map is never written, so after the form the session's
+- **a print setting** is bound in its frame only — the session map is never written, so after the form the session's
   settings are exactly as they were. Inside the form everything printed follows the binding:
   `(binding [*print-length* 2] (println (range)))` prints `(0 1 ...)`; `(binding [*output-limit* 10] …)` stops that
   form at 10 bytes. Nested bindings: the innermost wins. An invalid value is refused like `set!`'s.
-* **a var the session defines** (`def`, `defn`) is set while its frame stands and restored when it is popped; a
+- **a var the session defines** (`def`, `defn`) is set while its frame stands and restored when it is popped; a
   `defn`'d var's cell is set aside meanwhile, so its calls see the bound fn (`with-redefs`-like).
-* **per evaluation.** Every input unwinds any frame left open, at its start and its end (a hand-written
+- **per evaluation.** Every input unwinds any frame left open, at its start and its end (a hand-written
   `push-thread-bindings` without its pop), so a binding cannot outlive its evaluation — not into its session, not into
   another nREPL session. A body that throws still pops (the evaluator runs `finally` itself, §10).
-* **The returned value — the call (2026-10-04), Clojure's semantics.** The form's value is printed after the
+- **The returned value — the call (2026-10-04), Clojure's semantics.** The form's value is printed after the
   binding has ended, under the session's settings: `(binding [*print-length* 2] (range 5))` shows `(0 1 2 3 4)`, and
   `(binding [*print-length* 2] (range))` shows the 64 KB-capped seq with the marker (Clojure itself never returns
   there; CIDER / nREPL behave alike). The idioms: print inside the form (`(binding […] (prn …))`), or `set!` the
@@ -258,14 +258,14 @@ not resolve (`Unable to resolve symbol`); `bound-fn` does not convey the REPL's 
 
 ## 8. Tests
 
-| suite | what it pins |
-|---|---|
-| `vs/repl/test/print_test.vs` | the walk alone: unbounded = `pr-str` (31 values); length on nested collections; level on depth; `nil` = unbounded; infinite `range`/`repeat`/`cycle`/`iterate` end under every bound; the byte budget and UTF-8 cuts; print mode |
-| `vs/repl/test/output_test.vs` | through the session and the nREPL ops: the settings, their defaults and validation; length/level at the prompt; settings are per session; `(range)` returns with the marker and the session goes on; the budget (marker once, next evaluation prints again, cut at a line end); **the limit stops the evaluation** (a counter shows where; a float bound; catches that cannot swallow it; finally runs whole; later forms; `*e`; a lazy value that prints; a value whose printing throws; `doc`; `nil`); **the string printers' cap** (exact marker, several values, UTF-8 cuts, `*print-length*` first, `nil` uncapped); **`binding`** (rendering inside the form, the returned value, settings unchanged after, nesting, `set!` inside, `*output-limit*` bound, a throwing body, refusals, session vars and defn'd fns, an unpopped push); error data; nREPL `out` cut once and the eval stopped; nREPL settings per session and copied by clone; nREPL bindings that do not leak |
-| `vs/repl/test/session_test.vs` | (among the evaluator's cases) `finally-runs-on-every-way-out`: a throw with no handler, a caught throw, a handler's own throw, a normal return, nested — each finally once, in order |
-| `vs/repl/test/nrepl_client_test.py` | over a real TCP client: `(range)` answers promptly with the marker, the session stays usable; a billion-iteration printing loop is stopped at the limit (`err`, `ex vs.repl/OutputLimit`, `eval-error`, `done`, 0.4 s); `(count (pr-str (range)))` → 65571 (chars since UP1 A1; 65573 bytes); a binding holds for its eval and leaks into neither its session nor another; after a trap's rebuild a session and its clone keep their settings |
-| `vs/repl/test/pty_repl_test.py` | in a pty: `(range)` prints the marker and the prompt returns live; `*print-length*` set mid-session; a billion-iteration loop: the marker once, the error, a live prompt (0.7 s); a `require` that prints past the limit is stopped; `(count (pr-str (range)))` → 65571 (chars since UP1 A1; 65573 bytes); `binding` holds for its form; C-c's rebuild keeps the setting |
-| `vs/test/vs/try_finally_test.vs` | compiled programs (the repo suite): a try's finally on every way out, and a `binding` whose body throws pops — pins the core.vs fix (§10), red on the committed artifact until a bake carries it |
+| suite                               | what it pins                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vs/repl/test/print_test.vs`        | the walk alone: unbounded = `pr-str` (31 values); length on nested collections; level on depth; `nil` = unbounded; infinite `range`/`repeat`/`cycle`/`iterate` end under every bound; the byte budget and UTF-8 cuts; print mode                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `vs/repl/test/output_test.vs`       | through the session and the nREPL ops: the settings, their defaults and validation; length/level at the prompt; settings are per session; `(range)` returns with the marker and the session goes on; the budget (marker once, next evaluation prints again, cut at a line end); **the limit stops the evaluation** (a counter shows where; a float bound; catches that cannot swallow it; finally runs whole; later forms; `*e`; a lazy value that prints; a value whose printing throws; `doc`; `nil`); **the string printers' cap** (exact marker, several values, UTF-8 cuts, `*print-length*` first, `nil` uncapped); **`binding`** (rendering inside the form, the returned value, settings unchanged after, nesting, `set!` inside, `*output-limit*` bound, a throwing body, refusals, session vars and defn'd fns, an unpopped push); error data; nREPL `out` cut once and the eval stopped; nREPL settings per session and copied by clone; nREPL bindings that do not leak |
+| `vs/repl/test/session_test.vs`      | (among the evaluator's cases) `finally-runs-on-every-way-out`: a throw with no handler, a caught throw, a handler's own throw, a normal return, nested — each finally once, in order                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `vs/repl/test/nrepl_client_test.py` | over a real TCP client: `(range)` answers promptly with the marker, the session stays usable; a billion-iteration printing loop is stopped at the limit (`err`, `ex vs.repl/OutputLimit`, `eval-error`, `done`, 0.4 s); `(count (pr-str (range)))` → 65571 (chars since UP1 A1; 65573 bytes); a binding holds for its eval and leaks into neither its session nor another; after a trap's rebuild a session and its clone keep their settings                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `vs/repl/test/pty_repl_test.py`     | in a pty: `(range)` prints the marker and the prompt returns live; `*print-length*` set mid-session; a billion-iteration loop: the marker once, the error, a live prompt (0.7 s); a `require` that prints past the limit is stopped; `(count (pr-str (range)))` → 65571 (chars since UP1 A1; 65573 bytes); `binding` holds for its form; C-c's rebuild keeps the setting                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `vs/test/vs/try_finally_test.vs`    | compiled programs (the repo suite): a try's finally on every way out, and a `binding` whose body throws pops — pins the core.vs fix (§10), red on the committed artifact until a bake carries it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 ## 9. What this work changed outside `vs/repl`
 
@@ -282,24 +282,24 @@ those fixes, each fixed at its producer below and carried by one more bake.
 
 ## 10. Defects found and fixed here
 
-* **The D1 inliner bound a rest param to a bare arg** (`9e0c5ecb`). `(defn- f [a & xs] xs)` called as `(f a "x")`
+- **The D1 inliner bound a rest param to a bare arg** (`9e0c5ecb`). `(defn- f [a & xs] xs)` called as `(f a "x")`
   inside a defn answered `"x"`, not `("x")`; two rest args were right. premark's `$va_mark` relinks a single-arity
   variadic defn as a fixed fn of `[a xs]` and clears its variadic flag; its calls are packed by `$va_call` later, in
   `$sv_walk` — but `$clobox` runs the inliner first, which saw a fixed 2-param template and a 2-arg call. The nREPL
   server's `(done send conn msg "no-info")` statuses went out as characters. Fix: the inliner refuses a name
   `$va_mark` relinked (program-runtime.wat + its DSL port, gate 8 IDENTICAL); pinned in `vs/test/vs/inline_test.vs`
   `rest-params-are-packed`.
-* **A 7/8-operand `str` with a 0x01-led piece lost bytes** (`8d158a2e`). D2b sends a 3..8-operand `str` as one call
+- **A 7/8-operand `str` with a 0x01-led piece lost bytes** (`8d158a2e`). D2b sends a 3..8-operand `str` as one call
   when the uni frame carries u.d7/u.d8 and folds otherwise; the frame's u.d7/u.d8 are granted by `body-has-call78`,
   which still excluded `str`, so 7/8 operands always folded and the fold re-rendered `"\x01…"` pieces as symbols
   (`(str 1 (byte 1) 2 (byte 1) 3 (byte 1) 4)` → `[49 50 51 52]`). Fix: the scan counts `str`; pinned by
   `str_bytes_test` `every-operand-count`.
-* **The REPL printer exhausted the run's memory** — this work's own, found before it shipped (§5.1).
-* **`println` wrote two `out` messages** (value, then newline) — this work's own; now one write per call (§5.2).
+- **The REPL printer exhausted the run's memory** — this work's own, found before it shipped (§5.1).
+- **`println` wrote two `out` messages** (value, then newline) — this work's own; now one write per call (§5.2).
 
 Found by the loose-ends work:
 
-* **A `try` left by an exception skipped its `finally`** — compiled programs, and the REPL through them. MEASURED on
+- **A `try` left by an exception skipped its `finally`** — compiled programs, and the REPL through them. MEASURED on
   `a3bf1a9e`: `(try (throw (ex-info "x" {})) (finally (reset! g 1)))` left `g` 0; a handler that throws, a try inside
   a defn, the same; and a compiled `binding` whose body threw kept its value (`*depth*` read 5 after the throw, root
   0), since `binding`'s pop is a `finally`. core.vs `prog--try-runtime` said so itself ("leaving by an exception …
@@ -309,22 +309,22 @@ Found by the loose-ends work:
   passes on a verification bake of `758adf61` (fixed point `91ed682f`, not committed — the combined bake owns
   artifacts; §11). The REPL does not wait for it: its evaluator runs a try's `finally` itself on every way out
   (`64eda892`), pinned by `session_test` `finally-runs-on-every-way-out`.
-* **A value whose printing threw ended the engine.** The value print ran outside the REPL's catch-all:
+- **A value whose printing threw ended the engine.** The value print ran outside the REPL's catch-all:
   `(iterate (fn [x] (throw (ex-info "in a step" {}))) 0)` → `RUN-TRIP form 290`, exit 1. It runs under `rt-try-any`
   now (`64eda892`); so does `doc`'s output.
 
 Found, not fixed here (new loose ends — runtime work outside the REPL):
 
-* **CLOSED** by the defect sweep (below, *Defect sweep (2026-10-04) — repl*): **`map` / `filter` over an infinite seq
+- **CLOSED** by the defect sweep (below, _Defect sweep (2026-10-04) — repl_): **`map` / `filter` over an infinite seq
   are eager** and trap: `(map inc (range))`, `(first (map inc (range)))`,
   `(first (filter odd? (range)))`, `(first (map inc (iterate inc 0)))` each run ~7 s and end in a wasm `unreachable`
   (MEASURED on the REPL work's final engine and on this one; `(take 3 (iterate inc 0))` is lazy and fine). The
   program runtime's own note says `range` / `map` / `filter` … answer a SEQ builder handle (program-runtime.wat, the
   "SEQUENCES stay in f1's builder" block); which step realizes the infinite source was not traced here. In the REPL
   the trap rebuilds the session; the output limit cannot help, since nothing is printed.
-* **CLOSED** by the defect sweep (below): **`lazy-seq` does not resolve in the REPL** (`Unable to resolve symbol: lazy-seq*`): the macro's expansion names a
+- **CLOSED** by the defect sweep (below): **`lazy-seq` does not resolve in the REPL** (`Unable to resolve symbol: lazy-seq*`): the macro's expansion names a
   function the REPL's vocabulary does not carry.
-* **`get-thread-bindings`, `with-bindings`, `bound-fn`** in the REPL (§7).
+- **`get-thread-bindings`, `with-bindings`, `bound-fn`** in the REPL (§7).
 
 ## 11. Measured at the done bar
 
@@ -332,17 +332,17 @@ Found, not fixed here (new loose ends — runtime work outside the REPL):
 
 On the branch's committed artifact (`a3bf1a9e`'s, unchanged — this work commits no artifact):
 
-| check | result |
-|---|---|
-| editor unit `lineedit_test` | 98/98 |
-| `bencode_test` / `nrepl_ops_test` / `session_test` | 397 / 52 / 127 (+6: finally), 0 failed |
-| `print_test` / `output_test` | 133 / 115 (+65: the abort, the string cap, `binding`), 0 failed |
-| `pty_repl_test.py` | 28/28 (25 + 3: a require stopped, `pr-str` capped, `binding`; the cap test rewritten to a billion-iteration loop that is stopped) |
-| `nrepl_client_test.py` | 17/17 (15 + 2: `pr-str` capped, `binding` does not leak; the cap test rewritten to the abort) |
-| `vs/term/test/pty_test.py` | 25/25 |
-| repo suite `VS_TEST_TIMEOUT=20 vs/bin/vs test -v` | `files=109 pass=108 fail=1 walled=0`, 284 s — the one red is the new `try_finally_test` (6/8), which pins the core.vs fix below and turns green when a bake carries it |
-| `vs/scripts/gate-battery` | 10/10 PASS (`js-census --check` among them), `RESULT: GREEN`; `ARTIFACT-FRESHNESS … corpus-drift files=1 -> STALE` — core.vs's fix is source until the combined bake |
-| ratchet | 0 JavaScript files, 0 `__vs_*` bridges under `src/vs` — unchanged |
+| check                                              | result                                                                                                                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| editor unit `lineedit_test`                        | 98/98                                                                                                                                                                  |
+| `bencode_test` / `nrepl_ops_test` / `session_test` | 397 / 52 / 127 (+6: finally), 0 failed                                                                                                                                 |
+| `print_test` / `output_test`                       | 133 / 115 (+65: the abort, the string cap, `binding`), 0 failed                                                                                                        |
+| `pty_repl_test.py`                                 | 28/28 (25 + 3: a require stopped, `pr-str` capped, `binding`; the cap test rewritten to a billion-iteration loop that is stopped)                                      |
+| `nrepl_client_test.py`                             | 17/17 (15 + 2: `pr-str` capped, `binding` does not leak; the cap test rewritten to the abort)                                                                          |
+| `vs/term/test/pty_test.py`                         | 25/25                                                                                                                                                                  |
+| repo suite `VS_TEST_TIMEOUT=20 vs/bin/vs test -v`  | `files=109 pass=108 fail=1 walled=0`, 284 s — the one red is the new `try_finally_test` (6/8), which pins the core.vs fix below and turns green when a bake carries it |
+| `vs/scripts/gate-battery`                          | 10/10 PASS (`js-census --check` among them), `RESULT: GREEN`; `ARTIFACT-FRESHNESS … corpus-drift files=1 -> STALE` — core.vs's fix is source until the combined bake   |
+| ratchet                                            | 0 JavaScript files, 0 `__vs_*` bridges under `src/vs` — unchanged                                                                                                      |
 
 On a verification bake of `758adf61` (the core.vs fix; `CHAIN_SOURCE_COMMIT=758adf61` chain `all`, 8m54s, FIXED POINT
 builder 2,356,863 B sha `91ed682f`, core 805,568 B sha `cbc41c03` — +288 B / +303 B; NOT committed), its eight files
@@ -351,19 +351,19 @@ copied into a scratch worktree at `40fa2a32`: repo suite `files=109 pass=109 fai
 
 ### 11.2 The first version (artifact `a3bf1a9e`: builder `d0b37d60`, core `b357f2c9`)
 
-| check | result |
-|---|---|
-| editor unit `lineedit_test` | 98/98 |
-| `bencode_test` / `nrepl_ops_test` / `session_test` | 397 / 52 / 121, 0 failed |
-| `print_test` / `output_test` (new) | 133 / 50, 0 failed |
-| `pty_repl_test.py` | 25/25 (21 + 4 new) |
-| `nrepl_client_test.py` | 15/15 (12 + 3 new) |
-| `vs/term/test/pty_test.py` | 25/25 |
-| repo suite `VS_TEST_TIMEOUT=20 vs/bin/vs test -v` | `files=108 pass=108 fail=0 walled=0`, 284 s (main's own artifact: 92 / 5 / 11) |
-| `vs/scripts/gate-battery` | 10/10 PASS, `ARTIFACT-FRESHNESS … -> FRESH`, `RESULT: GREEN` |
-| re-prove (`vs/toolchain/chain` from `8d158a2e`, fresh directory) | `REPRODUCED`: all eight files byte-identical |
-| ratchet | 0 JavaScript files, 0 `__vs_*` bridges under `src/vs` — unchanged |
-| sizes | builder 2,356,575 B, core 805,265 B — vs/docs/build.md §Sizes |
+| check                                                            | result                                                                         |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| editor unit `lineedit_test`                                      | 98/98                                                                          |
+| `bencode_test` / `nrepl_ops_test` / `session_test`               | 397 / 52 / 121, 0 failed                                                       |
+| `print_test` / `output_test` (new)                               | 133 / 50, 0 failed                                                             |
+| `pty_repl_test.py`                                               | 25/25 (21 + 4 new)                                                             |
+| `nrepl_client_test.py`                                           | 15/15 (12 + 3 new)                                                             |
+| `vs/term/test/pty_test.py`                                       | 25/25                                                                          |
+| repo suite `VS_TEST_TIMEOUT=20 vs/bin/vs test -v`                | `files=108 pass=108 fail=0 walled=0`, 284 s (main's own artifact: 92 / 5 / 11) |
+| `vs/scripts/gate-battery`                                        | 10/10 PASS, `ARTIFACT-FRESHNESS … -> FRESH`, `RESULT: GREEN`                   |
+| re-prove (`vs/toolchain/chain` from `8d158a2e`, fresh directory) | `REPRODUCED`: all eight files byte-identical                                   |
+| ratchet                                                          | 0 JavaScript files, 0 `__vs_*` bridges under `src/vs` — unchanged              |
+| sizes                                                            | builder 2,356,575 B, core 805,265 B — vs/docs/build.md §Sizes                  |
 
 ## Defect sweep (2026-10-04) — repl
 
@@ -373,14 +373,14 @@ says otherwise.
 
 ### Repro, before
 
-| form | where | result on the committed artifact |
-|---|---|---|
-| `(first (map inc (range)))` | compiled program (`vs compile` + wasmtime) | rc 134, wasm `unreachable` after 11.6 s (between 11:00 and 11:14 AM ET) |
-| `(first (map inc (iterate inc 0)))` | compiled program | rc 134 after 12.3 s |
-| `(first (map inc (range)))` | REPL on a pipe (`vs-repl`) | the engine died (wasm trap) after 6.3 s |
-| `(lazy-seq (cons 1 nil))`, any `lazy-seq` | REPL | `Execution error: Unable to resolve symbol: lazy-seq* in this context` |
-| `(first (range))`, `(take 3 (range))`, `(take 3 (iterate inc 0))` | compiled program | `0`, `(0 1 2)`, `(0 1 2)` — the generators are lazy |
-| `(take 5 (nats 0))` with `nats` a `lazy-seq` recursion | compiled program | `(0 1 2 3 4)` — `lazy-seq` works compiled |
+| form                                                              | where                                      | result on the committed artifact                                        |
+| ----------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------- |
+| `(first (map inc (range)))`                                       | compiled program (`vs compile` + wasmtime) | rc 134, wasm `unreachable` after 11.6 s (between 11:00 and 11:14 AM ET) |
+| `(first (map inc (iterate inc 0)))`                               | compiled program                           | rc 134 after 12.3 s                                                     |
+| `(first (map inc (range)))`                                       | REPL on a pipe (`vs-repl`)                 | the engine died (wasm trap) after 6.3 s                                 |
+| `(lazy-seq (cons 1 nil))`, any `lazy-seq`                         | REPL                                       | `Execution error: Unable to resolve symbol: lazy-seq* in this context`  |
+| `(first (range))`, `(take 3 (range))`, `(take 3 (iterate inc 0))` | compiled program                           | `0`, `(0 1 2)`, `(0 1 2)` — the generators are lazy                     |
+| `(take 5 (nats 0))` with `nats` a `lazy-seq` recursion            | compiled program                           | `(0 1 2 3 4)` — `lazy-seq` works compiled                               |
 
 ### Root cause
 
@@ -399,7 +399,7 @@ The REPL reaches the same row: its vocabulary's `map` wrapper makes a direct `(m
 
 ### The change
 
-* **core.vs (language corpus), `c287cebd`.** When the source is a delayed seq (`rt-lazy?`: a `lazy-seq` carrier or a
+- **core.vs (language corpus), `c287cebd`.** When the source is a delayed seq (`rt-lazy?`: a `lazy-seq` carrier or a
   cell — `(range)` `iterate` `repeat` `cycle` `interleave` `lazy-seq`), `map` / `filter` / `remove` answer a delayed
   seq: `prog-h-hof-lzmap` / `prog-h-hof-lzfilter` build one carrier per step, each forcing ONE step of the source;
   `(f x)` runs when its element is realized, once; filter's skipped run is a loop inside one step. map/3 with a delayed
@@ -408,22 +408,22 @@ The REPL reaches the same row: its vocabulary's `map` wrapper makes a direct `(m
   the eager row's SEQ over it. **A finite collection takes the eager builder exactly as before** (Clojure's chunked
   map realizes 32 at a time; this one realizes a finite coll whole — unchanged); the old map/3 body is
   `prog-h-hof-map2`, and `mapv/3` reads map/3 through `rt-items` (a SEQ view passes through unchanged).
-* **`vs/src/vs/repl/session.vs` (REPL), `458fcdc7`.** `-overrides` supplies `"lazy-seq*"` — the runtime's carrier over
+- **`vs/src/vs/repl/session.vs` (REPL), `458fcdc7`.** `-overrides` supplies `"lazy-seq*"` — the runtime's carrier over
   the interpreted thunk — next to `binding`'s expansion targets. No corpus change; it works on the committed artifact.
 
 ### After — verified here
 
-| check | result |
-|---|---|
-| fast path before the bake: `vs/scripts/corpus-emit core.vs` (11:16 AM ET) | `WHOLE forms=901/901`, 8 s |
-| fast path: the new bodies as a user program over `vs.core/rt-*` (scratch, not committed) | the compiled test's 45 assertions 45/45; the REPL test's 30 assertions 30/30 with the bodies laid over the REPL's vocabulary |
-| the new tests on the committed artifact (11:18 AM ET) | `lazy_map_filter_test` and `lazy_test` WALLED (run trap) — red by construction until a bake |
-| ONE local chain from `c287cebd` (`cut gen1 gen2 gen3 land`, 11:42:39–11:51:49 AM ET, 9:10) | cut 2:17 · gen1 2:17 · gen2 2:10 · gen3 1:47 · land 0:39; **FIXED POINT gen3 == gen2** (2,372,255 B, sha `187b7579`); core 813,227 B (sha `5d46b712`) — builder +4,348 B, core +4,223 B over the committed `4737f9f7` / `771896a4`. Not committed (the coordinator's bake owns artifacts) |
-| `vs/test/vs` against the landed builder (11:51 AM ET) | `lazy_map_filter_test` 45/45 (new), `lazy_seq_test` 22, `collseq_test` 66 |
-| REPL `.vs` suite against the landed builder (`VS_TEST_DIR=vs/repl/test`, 11:52–11:53 AM ET) | `files=6 pass=6 fail=0 walled=0`: bencode 397 · **lazy 30 (new)** · nrepl_ops 52 · output **121** (+6) · print 133 · session **141** (+14) |
-| core seq tests against the landed builder (11:53 AM ET) | 15/15 files pass: seq_rows 17 · hof_values 39 · last_core 7 · nnext_core 12 · string_seq 44 · minimal_core 7 · try_finally 8 · injest 37 / injest_path 55 / injest_edge_cases 35 · set_map_distinct 47 · bug_repro 3 / bug_repro2 2 · runtime_features 46 · thread_smoke 14 |
-| compiled, landed builder | `(first (map inc (range)))` → `1` in 0.23 s; `(take 3 (filter even? (range)))` → `(0 2 4)`; `(take 5 (map inc (range)))` → `(1 2 3 4 5)`; `(map vector (range) [:a :b])` → `([0 :a] [1 :b])` |
-| REPL on a pipe, engine compiled with the landed builder (11:54 AM ET) | `(first (map inc (range)))` → `1` in ~0.30 s (boot floor `(+ 1 1)` 0.28 s); with `*print-length*` 5: `(map inc (range))` → `(1 2 3 4 5 ...)`, `(filter odd? (iterate inc 0))` → `(1 3 5 7 9 ...)`; `(lazy-seq (cons 1 nil))` → `(1)` |
+| check                                                                                       | result                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| fast path before the bake: `vs/scripts/corpus-emit core.vs` (11:16 AM ET)                   | `WHOLE forms=901/901`, 8 s                                                                                                                                                                                                                                                                |
+| fast path: the new bodies as a user program over `vs.core/rt-*` (scratch, not committed)    | the compiled test's 45 assertions 45/45; the REPL test's 30 assertions 30/30 with the bodies laid over the REPL's vocabulary                                                                                                                                                              |
+| the new tests on the committed artifact (11:18 AM ET)                                       | `lazy_map_filter_test` and `lazy_test` WALLED (run trap) — red by construction until a bake                                                                                                                                                                                               |
+| ONE local chain from `c287cebd` (`cut gen1 gen2 gen3 land`, 11:42:39–11:51:49 AM ET, 9:10)  | cut 2:17 · gen1 2:17 · gen2 2:10 · gen3 1:47 · land 0:39; **FIXED POINT gen3 == gen2** (2,372,255 B, sha `187b7579`); core 813,227 B (sha `5d46b712`) — builder +4,348 B, core +4,223 B over the committed `4737f9f7` / `771896a4`. Not committed (the coordinator's bake owns artifacts) |
+| `vs/test/vs` against the landed builder (11:51 AM ET)                                       | `lazy_map_filter_test` 45/45 (new), `lazy_seq_test` 22, `collseq_test` 66                                                                                                                                                                                                                 |
+| REPL `.vs` suite against the landed builder (`VS_TEST_DIR=vs/repl/test`, 11:52–11:53 AM ET) | `files=6 pass=6 fail=0 walled=0`: bencode 397 · **lazy 30 (new)** · nrepl_ops 52 · output **121** (+6) · print 133 · session **141** (+14)                                                                                                                                                |
+| core seq tests against the landed builder (11:53 AM ET)                                     | 15/15 files pass: seq_rows 17 · hof_values 39 · last_core 7 · nnext_core 12 · string_seq 44 · minimal_core 7 · try_finally 8 · injest 37 / injest_path 55 / injest_edge_cases 35 · set_map_distinct 47 · bug_repro 3 / bug_repro2 2 · runtime_features 46 · thread_smoke 14               |
+| compiled, landed builder                                                                    | `(first (map inc (range)))` → `1` in 0.23 s; `(take 3 (filter even? (range)))` → `(0 2 4)`; `(take 5 (map inc (range)))` → `(1 2 3 4 5)`; `(map vector (range) [:a :b])` → `([0 :a] [1 :b])`                                                                                              |
+| REPL on a pipe, engine compiled with the landed builder (11:54 AM ET)                       | `(first (map inc (range)))` → `1` in ~0.30 s (boot floor `(+ 1 1)` 0.28 s); with `*print-length*` 5: `(map inc (range))` → `(1 2 3 4 5 ...)`, `(filter odd? (iterate inc 0))` → `(1 3 5 7 9 ...)`; `(lazy-seq (cons 1 nil))` → `(1)`                                                      |
 
 Tests added: `vs/test/vs/lazy_map_filter_test.vs` (compiled: the defect's forms, every generator, `remove`, map/3,
 laziness by call counts, finite results unchanged), `vs/repl/test/lazy_test.vs` (at the prompt, with interpreted fns,
@@ -432,14 +432,14 @@ the committed artifact).
 
 ### Left open, with the reason
 
-* **`zipmap` over a delayed seq answers `{}`** (verified here, committed artifact): `(zipmap [:a :b] (range))`,
+- **`zipmap` over a delayed seq answers `{}`** (verified here, committed artifact): `(zipmap [:a :b] (range))`,
   `(zipmap [:a :b] (lazy-seq [1 2]))`. Its body is program-runtime.wat `$zipmap` (:12272), which reads both sides by
   count and index (`$fc` / `$fnthr`) — kernel WAT + its DSL port, outside this unit. Because `map` over a delayed seq
   now answers a delayed seq, `(zipmap (map f (lazy-seq [...])) vs)` answers `{}` where the eager SEQ view zipped;
   `(into {} (map vector ks vs))` is right either way.
-* **Not made lazy**: `keep`, `map-indexed`, `mapcat`, `take-nth`, map over 3+ colls — the same `rt-items` realization;
+- **Not made lazy**: `keep`, `map-indexed`, `mapcat`, `take-nth`, map over 3+ colls — the same `rt-items` realization;
   not the defect named here.
-* **The REPL's cached engine is keyed by `repl.vs` alone** (`vs/term/hosts/wasmtime/vs-term` `compile_vs`): an edit
+- **The REPL's cached engine is keyed by `repl.vs` alone** (`vs/term/hosts/wasmtime/vs-term` `compile_vs`): an edit
   to a library it requires (`vs/src/vs/repl/*.vs`) or a new landing does not rebuild `~/.cache/vs-term/repl-*.wasm`,
   so a running install keeps the eager `map` until `repl.vs` changes or the cache is cleared. The receipts above
   compiled the engine explicitly (`vs compile vs/repl/repl.vs`, `vs-repl --engine`).
@@ -450,12 +450,12 @@ The replacement coordinator's run, on a fresh box, of the work's follow-up commi
 `731fe8067` (1:29 PM ET, clean): `5fc4a10e` (was `458fcdc7`), `a2408d48` (`c287cebd`), `3d9bafca` (`9380b947`),
 `bbc4ddfe` (`4670b4ad`), `fe97d277` (`03962781`), `f7ff41ad` (`b0c86727`). **[verified here]** = run by the coordinator.
 
-| left open above | the follow-up |
-|---|---|
-| `zipmap` over a delayed seq answers `{}` | **fixed** (`fe97d277`, program-runtime.wat `$zipmap` → `$zipmap_lz` / `$zip_side` + its DSL port): a delayed seq on either side is walked in lock-step, one step a pair; a kernel list, a string, a set or a map side is read as its items |
+| left open above                                   | the follow-up                                                                                                                                                                                                                                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `zipmap` over a delayed seq answers `{}`          | **fixed** (`fe97d277`, program-runtime.wat `$zipmap` → `$zipmap_lz` / `$zip_side` + its DSL port): a delayed seq on either side is walked in lock-step, one step a pair; a kernel list, a string, a set or a map side is read as its items                                                                   |
 | `keep` `map-indexed` `mapcat` `take-nth` not lazy | **fixed** (`f7ff41ad`, core.vs `prog-h-hof-lzkeep` / `-lzcat` / `-lztakenth` / `-lzmapi`); and the key-path readers (`get-in` `assoc-in` `update-in` `select-keys`) read a delayed path as its items — they broke once `map` over a delayed seq answered a delayed seq (`a2408d48`) and never shipped broken |
-| map over 3+ colls | no row at all (`(map + [1 2] [3 4] [5 6])` trips `vs.core/host-lazy-seq`): a missing arity, not eagerness — the F24 follow-up's unit (direct calls) |
-| the REPL's engine cache keyed by `repl.vs` alone | **fixed** (`bbc4ddfe`, vs-term `compile_vs`): the key hashes every source the engine is compiled from and the builder and core |
+| map over 3+ colls                                 | no row at all (`(map + [1 2] [3 4] [5 6])` trips `vs.core/host-lazy-seq`): a missing arity, not eagerness — the F24 follow-up's unit (direct calls)                                                                                                                                                          |
+| the REPL's engine cache keyed by `repl.vs` alone  | **fixed** (`bbc4ddfe`, vs-term `compile_vs`): the key hashes every source the engine is compiled from and the builder and core                                                                                                                                                                               |
 
 **Before [verified here, committed builder `4737f9f7`, 2:10 PM ET]**, one program per form: `(zipmap [:a :b] (lazy-seq
 [1 2]))` → `{}`; `(zipmap (list :a :b) [1 2])` → trap, rc 134; `(zipmap [:a :b] "xy")` → `{}`. (The lazy key-path forms
@@ -470,13 +470,13 @@ lazy HOF helpers and `$zipmap_lz`). Not committed.
 
 **Against the landed builder** (`VALUESCRIPT_PATH=<land>/valuescript.wasm`) [verified here]:
 
-| check | result | ET |
-|---|---|---|
-| `vs test -v` over 21 seq / HOF / collection files | `VS-TEST: files=21 pass=21 fail=0 walled=0` — `lazy_map_filter_test` **81/0** (the follow-up's `the-other-hofs-over-infinite-seqs`, `zipmap-and-key-paths-take-lazy-seqs` included), `collseq` 66, `set_map_distinct` 47, `apply_core_variadic` 110, `core_fn_arity` 58 … | 2:16:59 PM |
-| the REPL suite (`VS_TEST_DIR=vs/repl/test`) | `files=6 pass=6 fail=0 walled=0`: bencode 397 · **lazy 37** · nrepl_ops 52 · output 121 · print 133 · session 141 | 2:17:31 PM |
-| `python3 vs/term/test/compile_cache_test.py` | `COMPILE-CACHE-TEST: tests=7 pass=7 fail=0` | 2:18:38 PM |
-| the compiled probe (one program) | `(first (map inc (range)))` → `1` · `(take 3 (filter even? (range)))` → `(0 2 4)` · `(zipmap [:a :b] (range))` → `{:a 0, :b 1}` · `(zipmap [:a :b] (lazy-seq [1 2]))` → `{:a 1, :b 2}` · `(zipmap (list :a :b) [1 2])` → `{:a 1, :b 2}` · keep `(10 30 50)` · mapcat `(0 0 1 1 2)` · take-nth `(0 2 4)` · map-indexed `([0 10] [1 11] [2 12])` · the four lazy key paths `:v` / `{1 {2 {3 :deep}}}` / `{1 {2 {3 6}}}` / `{2 :b, 1 :a}` · finite colls unchanged; rc 0, 0.23 s for the whole program | 2:18:43 PM |
-| the REPL on a pipe, engine compiled by the landed builder | `(first (map inc (range)))` → `1` · `(lazy-seq (cons 1 nil))` → `(1)` · `(zipmap [:a :b] (range))` → `{:a 0, :b 1}` · keep / mapcat / take-nth / map-indexed over infinite seqs and a lazy `get-in` path, each Clojure's answer | 2:18:44 PM |
+| check                                                     | result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | ET         |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `vs test -v` over 21 seq / HOF / collection files         | `VS-TEST: files=21 pass=21 fail=0 walled=0` — `lazy_map_filter_test` **81/0** (the follow-up's `the-other-hofs-over-infinite-seqs`, `zipmap-and-key-paths-take-lazy-seqs` included), `collseq` 66, `set_map_distinct` 47, `apply_core_variadic` 110, `core_fn_arity` 58 …                                                                                                                                                                                                                           | 2:16:59 PM |
+| the REPL suite (`VS_TEST_DIR=vs/repl/test`)               | `files=6 pass=6 fail=0 walled=0`: bencode 397 · **lazy 37** · nrepl_ops 52 · output 121 · print 133 · session 141                                                                                                                                                                                                                                                                                                                                                                                   | 2:17:31 PM |
+| `python3 vs/term/test/compile_cache_test.py`              | `COMPILE-CACHE-TEST: tests=7 pass=7 fail=0`                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 2:18:38 PM |
+| the compiled probe (one program)                          | `(first (map inc (range)))` → `1` · `(take 3 (filter even? (range)))` → `(0 2 4)` · `(zipmap [:a :b] (range))` → `{:a 0, :b 1}` · `(zipmap [:a :b] (lazy-seq [1 2]))` → `{:a 1, :b 2}` · `(zipmap (list :a :b) [1 2])` → `{:a 1, :b 2}` · keep `(10 30 50)` · mapcat `(0 0 1 1 2)` · take-nth `(0 2 4)` · map-indexed `([0 10] [1 11] [2 12])` · the four lazy key paths `:v` / `{1 {2 {3 :deep}}}` / `{1 {2 {3 6}}}` / `{2 :b, 1 :a}` · finite colls unchanged; rc 0, 0.23 s for the whole program | 2:18:43 PM |
+| the REPL on a pipe, engine compiled by the landed builder | `(first (map inc (range)))` → `1` · `(lazy-seq (cons 1 nil))` → `(1)` · `(zipmap [:a :b] (range))` → `{:a 0, :b 1}` · keep / mapcat / take-nth / map-indexed over infinite seqs and a lazy `get-in` path, each Clojure's answer                                                                                                                                                                                                                                                                     | 2:18:44 PM |
 
 **Left open.** `(map f c1 c2 c3 …)` over three or more colls has no row (a missing arity, not eagerness) — carried
 by the F24 follow-up (direct calls). `(zipmap [:a :b] "xy")` now reads the string as its items (`{:a "x", :b "y"}`

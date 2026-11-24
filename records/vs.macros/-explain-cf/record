@@ -1,0 +1,32 @@
+vs-record 1
+name vs.macros/-explain-cf
+source src/vs/macros.vs
+span sha256:bb531e80b791e63053b9d4058b919782d0e3d15eeb2c3cb49944887afc14d0e4 778
+module fn fn.wasm sha256:ed48edb93b30abced6dc154928fef6ffce22ff754e843ed842ce5099033a281a 3558 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "reduce"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.macros/-explain-step?"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "comp"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "rt-reduce"
+leaf fn 14 "vs.reader-host/keyword"
+leaf fn 15 "vs.macros/-list6"
+leaf fn 16 "transduce"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-acc1
+inline vs.macros/-kw
+inline vs.macros/-list2
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

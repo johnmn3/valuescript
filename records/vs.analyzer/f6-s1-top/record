@@ -2,30 +2,35 @@ vs-record 1
 name vs.analyzer/f6-s1-top
 source src/vs/analyzer.vs
 span sha256:687a86e750d5950b79d2ccca204c8b1ef440d7e3f358d6a6b98d502ad7a441d0 1891
-order 343
-module fn fn.wasm sha256:a9290756f367b26d51e2dc98cdff342a7e1538da36d6c01792fd5b1e8f9d851c 3989 kind=1
-leaf fn 0 "vs.macros/f6-on?"
-leaf fn 1 "vs.macros/f6-site-rf"
-leaf fn 2 "vs.macros/f6-root-lowered?"
-leaf fn 3 "__f6cap"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/f6-pa-emitted"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "vs.analyzer/f6-emitted"
-leaf fn 11 "form-count"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.macros/f6-descriptor"
-leaf fn 16 "vs.macros/f6-identity-wrap"
-leaf fn 17 "reset!"
-leaf fn 18 "do"
-leaf fn 19 "vs.reader-host/sym"
-leaf fn 20 "vs.macros/f6-cap-defn"
-leaf fn 21 "vs.analyzer/make-list"
+module fn fn.wasm sha256:6ae48cc1794c9b00fbfa598dbdadc2a5bc86ea9ab768c13637c5ccb0b7f3a74c 4356 kind=1
+leaf fn 0 "vs.macros/f6-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F6"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.macros/f6-site-rf"
+leaf fn 9 "vs.macros/f6-root-lowered?"
+leaf fn 10 "__f6cap"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/f6-pa-emitted"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/f6-emitted"
+leaf fn 16 "form-count"
+leaf fn 17 "js-nth"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "\x02:step"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "vs.macros/f6-identity-wrap"
+leaf fn 22 "do"
+leaf fn 23 "vs.reader-host/sym"
+leaf fn 24 "vs.macros/f6-cap-defn"
+leaf fn 25 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
+inline vs.macros/f6-descriptor
+inline vs.macros/f6-on?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

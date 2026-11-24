@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/IComparable--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c42c37c07c10fa2fa3b86da274ea0c5bfec44546300bbc2eb6c53fc527b64f9 42
-order 1008123
+order 1008132
 module fn fn.wasm sha256:b34be82f48d2eb4b3ae1c7ae4c75175701a46b3bcd92a1a3c2a93965039d6604 2751 kind=1 arity=65
 module clo-f64f0d217584d7fc clo-f64f0d217584d7fc.wasm sha256:672e3dc7f0fbba69d607387e9ec42491eb6a3495b596925a6bcbb2bf3047ffa9 5427 kind=1 cid=clo-f64f0d217584d7fc capc=0 argc=2 arity=66
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-f64f0d217584d7fc 66 "vs.core/prog-h-throwable"
 leaf clo-f64f0d217584d7fc 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

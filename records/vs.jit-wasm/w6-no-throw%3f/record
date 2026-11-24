@@ -2,7 +2,6 @@ vs-record 1
 name vs.jit-wasm/w6-no-throw?
 source src/vs/jit_wasm.vs
 span sha256:0442dbad2bed125a90897d7c691bac5aa170f32a44a8e9eebb36289a268b5b1b 1469
-order 874
 module fn fn.wasm sha256:63474b940d8483ba974a2fb1b50ffc2a4216dc743d2bcbb057b564c378aae278 2986 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "catches"
@@ -32,4 +31,4 @@ inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/try-catches
 inline vs.jit-wasm/try-finally
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

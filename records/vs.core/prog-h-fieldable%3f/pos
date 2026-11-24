@@ -2,6 +2,6 @@
 vs-pos 1 relative
 341 2 1 33 1 44
 430 2 1 29 1 69
-437 2 1 50 1 68 vs.core/prog-h-struct?
+437 2 -6 83 -6 103 vs.core/prog-h-tup-class
 804 2 1 29 1 69
 805 0 0 0 0 0

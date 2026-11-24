@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# vs-build [--plan] [--jobs N] [--link <work>] [--land <work> <source-commit>] — ONE BUILD over the records tree's stale
+# set (docs/build-as-library.md change list step 6): `records.py check` names what is stale; each stale record's `source`
+# names the file that re-mints it; the files are re-minted by the procedure's own tools, the independent ones side by side:
+#   - a kernel port (boot, slab_io, vars, program_runtime, closures): toolchain/kernel-census K1 (its chunks on N jobs) →
+#     toolchain/kernel-encode-parity against wabt's module of the same port → toolchain/kernel-records;
+#   - a corpus file: ONE session-start.py harvest of every stale corpus file, in corpus order (procedure.md §1 step 5);
+#   - an eve-family file (toolchain/eve-closure.txt): toolchain/eve-mint over the whole closure — named, not run here: it
+#     needs the dev image of the pair the rest of this build links (VS_CLI_SESSION_IMAGE).
+# Kernel ports and the harvest run beside each other (each reads the shipped builder only). Then `records.py check` must
+# read `stale 0 · doubled 0`; --link runs linkstream + byform-link (KERNEL_KEYSTREAM=1, the :direct pair) into <work>;
+# --land runs byform-land over it. --kernel (with --link/--land, when a kernel source changed: procedure.md §3's first two
+# rows) first rebuilds kernel.wasm K1 in a fresh dir, censuses `ks_lowered`, installs it in src/vs/kernel/wasm (the
+# template's committed input) and runs the runtime leg — the landing commits both. The minter is the shipped builder (src/vs/kernel/wasm/valuescript.wasm). --plan prints
+# the stale set by file and the steps, and stops. Logs: <tree>/.work/vs-build/. Exit: the first failing step's rc.
+set -uo pipefail
+VS="$(cd "$(dirname "$0")/.." && pwd)"
+PLAN=0 JOBS=$(nproc) LINK="" LAND="" SRC="" KERNEL=0 TESTS=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --plan) PLAN=1; shift;;
+    --jobs) JOBS="$2"; shift 2;;
+    --link) LINK="$2"; shift 2;;
+    --land) LINK="$2"; LAND=1; SRC="$3"; shift 3;;
+    --kernel) KERNEL=1; shift;;
+    --tests) TESTS="$2"; shift 2;;
+    *) echo "vs-build: unknown argument $1" >&2; exit 2;;
+  esac
+done
+W="$VS/.work/vs-build"; mkdir -p "$W"
+ts() { TZ=America/New_York date '+%I:%M:%S %p ET'; }
+say() { echo "VS-BUILD $* ($(ts))"; }
+# the nested layout the harvest and the link name their files in: <root>/vs is this tree (a RELATIVE link: WASI's `/`
+# preopen does not follow an absolute one)
+ROOT="$VS/.work/layout"; mkdir -p "$ROOT"; ln -sfn ../.. "$ROOT/vs"
+# ── the stale set, by file ──
+python3 -I - "$VS" > "$W/plan" <<'PY' || { echo "vs-build: the plan failed" >&2; exit 1; }
+import importlib.util, os, sys
+vs = sys.argv[1]
+s = importlib.util.spec_from_file_location('records', os.path.join(vs, 'toolchain', 'records.py'))
+R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
+root = os.path.join(vs, 'records')
+stale, doubled = R.cmd_check(root, quiet=True)
+where = {}
+for _ns, _n, d in R.all_defs(root):
+    r = R.read_record(d); where[r['name']] = r.get('source')
+KERNEL = {'src/vs/kernel/wasm/%s.vs' % p for p in ('boot', 'slab_io', 'vars', 'program_runtime', 'closures')}
+CORPUS = ['src/vs/' + f for f in ('reader.vs ir.vs analyzer_scope.vs macros.vs analyzer.vs core.vs jit/wasm_numtype.vs '
+          'jit/wasm_builder.vs jit_wasm.vs jit/runtime_abi.vs compiler_utils.vs wasm/backend.vs wasm/encode.vs').split()]
+EVE = {l.strip() for l in open(os.path.join(vs, 'toolchain', 'eve-closure.txt')) if l.strip()}
+files = {}
+for n, _why in stale + doubled:
+    src = where.get(n)
+    files.setdefault(src, set()).add(n)
+for src, ns in sorted(files.items(), key=lambda x: str(x[0])):
+    kind = 'kernel' if src in KERNEL else 'corpus' if src in CORPUS else 'eve' if src in EVE else 'other'
+    print(kind, src, len(ns))
+PY
+say "stale set: $(awk '{n+=$3} END{print n+0}' "$W/plan") records in $(wc -l < "$W/plan") files"
+sed 's/^/  /' "$W/plan"
+grep -q '^other ' "$W/plan" && { echo "vs-build: a stale record of no known family (above): re-mint it by hand" >&2; exit 1; }
+[ "$PLAN" = 1 ] && exit 0
+M=$(sha256sum < "$VS/src/vs/kernel/wasm/valuescript.wasm" | cut -d" " -f1)
+cd "$VS"
+# ── kernel ports: census (N jobs) → parity → records, one port at a time (each census already uses every core) ──
+kernel_leg() {
+  local p port ns d
+  [ -s "$W/ke.wasm" ] || bin/vs compile toolchain/kernel-encode.vs -o "$W/ke.wasm" > "$W/ke.log" 2>&1 \
+    || { echo "vs-build: kernel-encode did not compile ($W/ke.log)"; return 1; }
+  mkdir -p .work/vs-build-k; cp "$W/ke.wasm" .work/vs-build-k/ke.wasm
+  for port in $(awk '$1 == "kernel" {print $2}' "$W/plan"); do
+    p=$(basename "$port" .vs); d=.work/vs-build-k/$p; ns=vs.kernel.wasm.${p//_/-}
+    rm -f "$d/encode.out"
+    KERNEL_KEYSTREAM=1 KERNEL_CENSUS_JOBS=$JOBS bash toolchain/kernel-census "$port" k1 .work/vs-build-k/ke.wasm "$d" \
+      > "$W/census-$p.log" 2>&1 || { echo "vs-build: census $p ($W/census-$p.log)"; return 1; }
+    grep -q 'refused 0 · failed 0' "$W/census-$p.log" || { echo "vs-build: census $p: $(tail -1 "$W/census-$p.log")"; return 1; }
+    KERNEL_KEYSTREAM=1 bash toolchain/dsl-emit "$d/wat-port.wasm" "$port" "$d/port.wat" "$d/emit" > "$W/emit-$p.log" 2>&1 \
+      && wat2wasm --enable-threads --enable-exceptions "$d/port.wat" -o "$d/port.wasm" \
+      && python3 toolchain/kernel-encode-parity "$d/port.wasm" "$d/encode.out" > "$W/parity-$p.log" 2>&1 \
+      || { echo "vs-build: parity $p: $(tail -1 "$W/parity-$p.log" 2>/dev/null)"; return 1; }
+    python3 toolchain/kernel-records "$port" "$ns" "$d" "$d/encode.out" "$M" records > "$W/records-$p.log" 2>&1 \
+      || { echo "vs-build: kernel-records $p ($W/records-$p.log)"; return 1; }
+    echo "kernel $p: $(tail -1 "$W/census-$p.log" | sed 's/.*· defns/defns/') · $(tail -1 "$W/parity-$p.log")"
+  done; }
+corpus_leg() {
+  local specs=() f
+  for f in $(awk '$1 == "corpus" {print $2}' "$W/plan"); do specs+=("vs/$f=$f"); done
+  [ ${#specs[@]} = 0 ] && return 0
+  # corpus order: the plan lists files sorted by path; the harvest wants the corpus's own order
+  mapfile -t specs < <(for c in reader ir analyzer_scope macros analyzer core jit/wasm_numtype jit/wasm_builder jit_wasm \
+                         jit/runtime_abi compiler_utils wasm/backend wasm/encode; do
+                         printf '%s\n' "${specs[@]}" | grep -x "vs/src/vs/$c.vs=src/vs/$c.vs"; done)
+  ( cd "$ROOT" && python3 vs/toolchain/session-start.py --work "$W/harvest" harvest "${specs[@]}" ) > "$W/harvest.log" 2>&1
+  grep -E '^HARVEST:' "$W/harvest.log" | tail -1
+  grep -qE '^HARVEST: .*(stale 0|stale [0-9]+ doubled 0)' "$W/harvest.log" || { echo "vs-build: harvest ($W/harvest.log)"; return 1; }; }
+say "kernel ports and corpus harvest side by side (jobs $JOBS)"
+kernel_leg > "$W/kernel.out" 2>&1 & pk=$!
+corpus_leg > "$W/corpus.out" 2>&1 & pc=$!
+wait $pk; rk=$?; wait $pc; rc=$?
+cat "$W/kernel.out" "$W/corpus.out"
+[ $rk = 0 ] && [ $rc = 0 ] || { say "FAILED (kernel rc $rk · corpus rc $rc)"; exit 1; }
+eve=$(awk '$1 == "eve" {print $2}' "$W/plan" | wc -l)
+python3 toolchain/records.py check records > "$W/check.log" 2>&1
+say "$(grep '^RECORDS-CHECK:' "$W/check.log" | cut -c1-80)"
+if ! grep -q 'stale 0 · doubled 0' "$W/check.log"; then
+  [ "$eve" -gt 0 ] && say "the eve family is stale ($eve files): toolchain/eve-mint toolchain/eve-closure.txt records, on the dev image"
+  exit 1
+fi
+[ -n "$LINK" ] || exit 0
+if [ "$KERNEL" = 1 ]; then
+  K="$VS/src/vs/kernel/wasm"; rm -rf "$W/krb"; mkdir -p "$W/krb"
+  KERNEL_KEYSTREAM=1 KERNEL_REBUILD_DIR="$W/krb" bash scripts/kernel-rebuild "$W/kernel.wat" 160 > "$W/kernel-rebuild.log" 2>&1 \
+    && wat2wasm --enable-threads --enable-exceptions --enable-multi-memory "$W/kernel.wat" -o "$W/kernel.wasm" \
+    || { say "kernel-rebuild FAILED ($W/kernel-rebuild.log)"; exit 1; }
+  wasm-objdump -x -j Export "$W/kernel.wasm" > "$W/kernel.exports" 2>/dev/null   # to a file: grep -q on a pipe SIGPIPEs objdump
+  grep -q '"ks_lowered"' "$W/kernel.exports" || { say "census: the rebuilt kernel.wasm is not K1 — refused"; exit 1; }
+  cp "$W/kernel.wasm" "$K/kernel.wasm"
+  KERNEL_KEYSTREAM=1 bash scripts/kernel-module-build runtime > "$W/runtime-leg.log" 2>&1 || { say "runtime leg FAILED ($W/runtime-leg.log)"; exit 1; }
+  wasm-objdump -x -j Export "$K/runtime.wasm" > "$W/runtime.exports" 2>/dev/null
+  grep -q '"ks_lowered"' "$W/runtime.exports" || { say "census: runtime.wasm is not K1 — refused"; exit 1; }
+  say "kernel K1 $(sha256sum < "$K/kernel.wasm" | cut -c1-16) $(stat -c %s "$K/kernel.wasm") B · runtime K1 $(sha256sum < "$K/runtime.wasm" | cut -c1-16) (census ks_lowered: both)"
+fi
+mkdir -p "$LINK"; LINK="$(cd "$LINK" && pwd)"
+( cd "$ROOT" && python3 vs/toolchain/records.py linkstream vs/records "$LINK/stream" ) > "$W/linkstream.log" 2>&1 \
+  || { say "linkstream FAILED ($W/linkstream.log)"; exit 1; }
+( cd "$ROOT" && KERNEL_KEYSTREAM=1 vs/toolchain/byform-link "$LINK/link" "$LINK/stream" ) > "$W/link.log" 2>&1 \
+  || { say "byform-link FAILED ($W/link.log)"; exit 1; }
+say "linked $LINK/link/byform.wasm $(sha256sum < "$LINK/link/byform.wasm" | cut -c1-16)"
+[ -n "$LAND" ] || exit 0
+( cd "$ROOT" && vs/toolchain/byform-land "$LINK/link" "$SRC" ) > "$W/land.log" 2>&1 || { say "byform-land FAILED ($W/land.log)"; exit 1; }
+say "$(grep -E 'SPEED-GATE|BYFORM-LAND DONE' "$W/land.log" | tr '\n' ' ')"
+K="$VS/src/vs/kernel/wasm"
+for f in valuescript.wasm valuescript.symtab valuescript.names valuescript.manifest.json valuescript-core.wasm \
+         valuescript-core.symtab valuescript-core.names valuescript-core.manifest.json valuescript-core.modules; do
+  [ -s "$LINK/link/land/$f" ] || { say "landed $f missing"; exit 1; }
+  cp -a "$LINK/link/land/$f" "$K/$f"
+done
+say "INSTALLED builder $(sha256sum < "$K/valuescript.wasm" | cut -c1-16) core $(sha256sum < "$K/valuescript-core.wasm" | cut -c1-16) kernel $(sha256sum < "$K/kernel.wasm" | cut -c1-16) runtime $(sha256sum < "$K/runtime.wasm" | cut -c1-16)"
+bash scripts/check-unresolved-callees > "$W/callees.log" 2>&1; say "callees: $(tail -1 "$W/callees.log")"
+[ -n "$TESTS" ] || exit 0
+VS_TEST_JOBS=$JOBS bin/vs test --jobs "$JOBS" $TESTS > "$W/tests.log" 2>&1
+say "named tests (--jobs $JOBS): $(grep -E '^VS-TEST:' "$W/tests.log" | tail -1)"

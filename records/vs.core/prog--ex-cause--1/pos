@@ -1,18 +1,11 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 28 vs.core/prog-h-throwable?
-568 2 -55 25 -55 60
-570 2 2 7 2 28 vs.core/prog-h-throwable?
-594 2 -47 40 -47 75
-606 2 -55 7 -55 15
-618 2 2 7 2 28 vs.core/prog-h-throwable?
-619 2 -48 25 -48 61
-631 2 2 7 2 28 vs.core/prog-h-throwable?
-648 2 2 3 2 67
-650 2 2 29 2 57
-658 2 2 48 2 56
-665 2 2 29 2 57
-672 2 2 3 2 67
-673 2 2 58 2 66
-680 2 2 3 2 67
-681 0 0 0 0 0
+b0+11 2 2 7 2 28 vs.core/prog-h-throwable?
+b0+299 2 2 3 2 67
+b0+301 2 -5 15 -5 56 vs.core/prog--ex-info--3
+b0+305 2 2 48 2 56
+b0+309 2 -5 15 -5 56 vs.core/prog--ex-info--3
+b0+313 2 2 3 2 67
+b0+314 2 2 58 2 66
+b0+318 2 2 3 2 67
+b0+319 0 0 0 0 0

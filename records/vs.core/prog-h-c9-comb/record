@@ -1,0 +1,36 @@
+vs-record 1
+name vs.core/prog-h-c9-comb
+source src/vs/core.vs
+span sha256:0b44f9f360e1f852e8a963789842f15835da146eef7931c142b618e4e31d221f 1051
+module fn fn.wasm sha256:1c593e36e74613b96f52c97e2151926eb5281311da2e4b14cc985cf98e2d8546 2119 kind=1
+module clo-e3a9296c7426d74a clo-e3a9296c7426d74a.wasm sha256:a70b95696aa69c625a18d9f27554ee95591e102969a13c7bdaa084f3aa4d476f 351 kind=1 cid=clo-e3a9296c7426d74a capc=0 argc=2
+module clo-87a12315f687f13f clo-87a12315f687f13f.wasm sha256:e0058b2aa7b81238da0c37fb2baf979f0a07300ed2d841a653b214368598dce9 568 kind=1 cid=clo-87a12315f687f13f capc=0 argc=3
+module clo-b60488b6e7da3205 clo-b60488b6e7da3205.wasm sha256:c65fa88f6d3fc3624e21c0c6a6a0ce04c61064a3d10138d8b167c25dd8b674ff 524 kind=1 cid=clo-b60488b6e7da3205 capc=0 argc=3
+leaf fn 0 "vs.core/rt-vcount"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/prog--nth--2"
+leaf fn 3 "\x02:vs.fold/none"
+leaf fn 4 "vs.core/rt-ident?"
+leaf fn 5 "vs.core/rt-call2"
+leaf fn 6 "vs.core/prog-h-c9-arith-c"
+leaf fn 7 "\x02:vs.fold/c9-deopt"
+leaf fn 8 "vs.core/frame-create"
+leaf fn 9 "vs.core/prog-h-c9-merge-c"
+leaf fn 10 "clo-e3a9296c7426d74a"
+leaf fn 11 "vs.core/prog--reduce--3"
+leaf fn 12 "clo-87a12315f687f13f"
+leaf fn 13 "vs.core/prog--reduce-kv"
+leaf fn 14 "clo-b60488b6e7da3205"
+leaf fn 15 "vs.core/rt-num"
+leaf clo-e3a9296c7426d74a 0 "vs.core/prog--conj"
+leaf clo-87a12315f687f13f 0 "vs.core/rt-coll-map-has?"
+leaf clo-87a12315f687f13f 1 "vs.core/rt-nil"
+leaf clo-87a12315f687f13f 2 "vs.core/-c2-get3"
+leaf clo-87a12315f687f13f 3 "vs.core/prog--into"
+leaf clo-87a12315f687f13f 4 "vs.core/rt-passoc"
+leaf clo-b60488b6e7da3205 0 "vs.core/-c2-get3"
+leaf clo-b60488b6e7da3205 1 "vs.core/rt-num"
+leaf clo-b60488b6e7da3205 2 "vs.core/rt-passoc"
+inline vs.core/prog--reduced--1
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

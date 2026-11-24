@@ -2,10 +2,9 @@ vs-record 1
 name vs.wasm.backend/f64-toint32-form
 source src/vs/wasm/backend.vs
 span sha256:5528e31c3dbd4a9446d5179a05f1ab71e0729ad341d571dbca7bfbec2c96b608 197
-order 30
 module fn fn.wasm sha256:bec11348773fa5dcb52fc3f3274b304d6a4f8e3e9d4a8ca8c6d460ee375ab01f 421 kind=1
 leaf fn 0 "\x01wasm\x00i32-wrap-i64"
 leaf fn 1 "\x01wasm\x00i64-trunc-sat-f64-s"
 leaf fn 2 "vs.compiler-utils/dsl-list2"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 18
-478 2 2 3 2 43
-483 2 2 21 2 42 vs.jit-wasm/-ir-slab-count
-984 2 2 3 2 43
-985 0 0 0 0 0
+b0+11 2 2 7 2 18
+b0+148 2 2 3 2 43
+b0+153 2 2 21 2 42 vs.jit-wasm/-ir-slab-count
+b0+645 2 2 3 2 43
+b0+646 0 0 0 0 0

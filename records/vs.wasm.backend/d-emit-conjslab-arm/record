@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-conjslab-arm
 source src/vs/wasm/backend.vs
 span sha256:edd2649d49b9de0f0c3da094f12399106ca59a2e6ed974ab5c039ecb3122e7ed 2548
-order 289
-module fn fn.wasm sha256:2295ef48003ef85bf07392b582b9c13193da5f20c688efb44b3a141bbfc3121d 3819 kind=1
+module fn fn.wasm sha256:e40492c553b7f2b9bce00d3f5de2ad12c48f5b8dddaec8064b147475ec9dc305 3871 kind=1
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -15,36 +14,39 @@ leaf fn 7 "vs.wasm.backend/callee"
 leaf fn 8 "vs.compiler-utils/dsl-list*"
 leaf fn 9 "\x01wasm\x00do"
 leaf fn 10 "\x01wasm\x00set!"
-leaf fn 11 "vs.wasm.backend/d-host-operand-c"
-leaf fn 12 "vs.compiler-utils/dsl-list3"
-leaf fn 13 "vs.compiler-utils/form-nth"
-leaf fn 14 "vs.jit-wasm/w6k-scratch"
-leaf fn 15 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
-leaf fn 16 "\x01wasm\x00if"
-leaf fn 17 "\x02:-"
-leaf fn 18 "\x02:i32"
-leaf fn 19 "\x01wasm\x00bit-and"
-leaf fn 20 "\x01wasm\x00>="
-leaf fn 21 "\x01wasm\x00="
-leaf fn 22 "\x01wasm\x00i32-load8-u"
-leaf fn 23 "vs.compiler-utils/dsl-list1"
-leaf fn 24 "vs.wasm.backend/unbox-int-form"
-leaf fn 25 "\x01wasm\x00block"
-leaf fn 26 "\x01conj-exit"
-leaf fn 27 "\x01wasm\x00loop"
-leaf fn 28 "\x01conj-next"
-leaf fn 29 "\x01wasm\x00br-if"
-leaf fn 30 "vs.jit-wasm/wu-fi-vj"
-leaf fn 31 "\x01wasm\x00+"
-leaf fn 32 "\x01wasm\x00br"
-leaf fn 33 "vs.compiler-utils/dsl-list6"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "lookup-value"
-leaf fn 36 "vs.compiler-utils/pair"
+leaf fn 11 "args"
+leaf fn 12 "vs.jit-wasm/ir-get"
+leaf fn 13 "vs.wasm.backend/d-host-operand-c"
+leaf fn 14 "vs.compiler-utils/dsl-list3"
+leaf fn 15 "vs.compiler-utils/form-nth"
+leaf fn 16 "vs.jit-wasm/w6k-scratch"
+leaf fn 17 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
+leaf fn 18 "\x01wasm\x00if"
+leaf fn 19 "\x02:-"
+leaf fn 20 "\x02:i32"
+leaf fn 21 "\x01wasm\x00bit-and"
+leaf fn 22 "\x01wasm\x00>="
+leaf fn 23 "\x01wasm\x00="
+leaf fn 24 "\x01wasm\x00i32-load8-u"
+leaf fn 25 "vs.compiler-utils/dsl-list1"
+leaf fn 26 "vs.wasm.backend/unbox-int-form"
+leaf fn 27 "\x01wasm\x00block"
+leaf fn 28 "\x01conj-exit"
+leaf fn 29 "\x01wasm\x00loop"
+leaf fn 30 "\x01conj-next"
+leaf fn 31 "\x01wasm\x00br-if"
+leaf fn 32 "vs.jit-wasm/wu-fi-vj"
+leaf fn 33 "\x01wasm\x00+"
+leaf fn 34 "\x01wasm\x00br"
+leaf fn 35 "vs.compiler-utils/dsl-list6"
+leaf fn 36 "vs.wasm.backend/host-type"
+leaf fn 37 "lookup-value"
+leaf fn 38 "vs.compiler-utils/pair"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-emit-conjslab-hostleg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/d-w6k-emit-coll-abs-of-local
 inline vs.wasm.backend/lsym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

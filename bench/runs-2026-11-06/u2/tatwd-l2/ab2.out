@@ -1,0 +1,19 @@
+ANSWER 1 652ms R -
+ANSWER 2 595ms -
+ANSWER 3 1082ms R 0 lap
+ANSWER 4 554ms R ok old-reduce3
+ANSWER 5 357ms R ok old-reduce2
+ANSWER 6 175ms R ok old-re-seq
+ANSWER 7 294ms R ok prog-h-str-cw
+ANSWER 8 466ms R ok prog-h-str-char
+ANSWER 9 329ms R ok prog-h-reduce-str
+ANSWER 10 309ms R ok prog-h-reduce-list
+ANSWER 11 235ms R ok prog-h-re-seq-step
+ANSWER 12 541ms R ok new-reduce3
+ANSWER 13 429ms R ok new-reduce2
+ANSWER 14 190ms R ok new-re-seq
+ANSWER 15 114ms R -
+ANSWER 16 3061ms R :ok
+ANSWER 17 782ms R [("1" "2" "3") nil ("" "aa" "") (["a1" "a" "1"] ["b2" "b" "2"]) ("é" "é") ("a" "a") [2 1 1] ("" "") ("😀" "b") (["a" "a"] ["b" nil]) (["a" nil] ["a" nil] ["a" nil] ["a" nil] ["a" nil] ["a" nil] ["a" "bb"] ["a" nil] ["a" nil]) true]
+ANSWER 18 592ms R [("1" "2" "3") nil ("" "aa" "") (["a1" "a" "1"] ["b2" "b" "2"]) ("é" "é") ("a" "a") [2 1 1] ("" "") ("😀" "b") (["a" "a"] ["b" nil]) (["a" nil] ["a" nil] ["a" nil] ["a" nil] ["a" nil] ["a" nil] ["a" "bb"] ["a" nil] ["a" nil]) true]
+ANSWER 19 959ms R ["1" ("1" "22") :threw :threw true]

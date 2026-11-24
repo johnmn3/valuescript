@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/hash-set
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
-order 1010071
-module fn fn.wasm sha256:5732de35fae6f88cbdeae3c8ce5da38abbb7f85533933841bf6a82087618babf 1596 kind=1 arity=65 rest=1
+order 1010080
+module fn fn.wasm sha256:f14c675e1071c4ec5a38af0f2a2fc0dcf24a82db5a3148d67f256db65a9dbfef 1548 kind=1 arity=65 rest=1
 leaf fn 0 "seq"
 leaf fn 1 "eve.deftype-proto.alloc/ISlabIO"
 leaf fn 2 "lookup-value"
@@ -30,8 +30,7 @@ leaf fn 22 "eve.set/write-set-header!"
 leaf fn 23 "eve.set/EveHashSet--vs-shape"
 leaf fn 24 "\x02:vs-lay-1936406032"
 leaf fn 25 "vs.core/rt-struct-alloc-t"
-leaf fn 26 "vs.core/rt-dbl-bits"
-leaf fn 27 "vs.core/rt-struct-set-mut"
-leaf fn 28 "reduce"
+leaf fn 26 "vs.core/rt-struct-set-mut"
+leaf fn 27 "reduce"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

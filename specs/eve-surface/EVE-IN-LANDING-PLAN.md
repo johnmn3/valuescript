@@ -27,6 +27,7 @@ records the pair is linked from — so a program requiring eve takes the plain r
 operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike unit.
 
 **The scoreboard** (each unit names its delta against these, measured in E0):
+
 1. compile time of a program requiring eve (`flat1`, `probes/mxf.vs`): ~24 min / ~25 min → target: the plain-program
    class (~45 s), with the number reported whatever it is;
 2. compile time of a program NOT requiring eve (`probes/ct.vs`, the speed probe): must not regress past the speed
@@ -69,6 +70,7 @@ operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike u
 ## 2. Units (in order; each with its done bar and expected delta)
 
 ### E0 — Baseline, measured (no code change)
+
 - On the current pair: `vs run` of `probes/ct.vs` (compile + run wall), the speed probe (byform-land's SPEED-GATE
   figure), and `flat1` under `VS_SESSION_PRELUDE=whole VS_CLI_HOST=embed` with the macro image already linked — record
   the compile part separately from the run part (the session's last `V` row's time vs the program's first output).
@@ -78,6 +80,7 @@ operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike u
 - **Done bar:** a table in §4 below. Delta: none (it is the baseline).
 
 ### E1 — D1 fixed at its producer
+
 - Re-derive on the current pair: run `probes/mxp.vs` under `VS_EMBED_NO_SIGNALS=1 VS_EMBED_TRAP_TRACE=1
   VS_SESSION_PRELUDE=whole VS_CLI_HOST=embed`; confirm the fault at the `TransientEveVector` form.
 - Reduce it: a probe in `specs/eve-surface/probes/` that reproduces the fault without eve's whole tree — start from a
@@ -93,6 +96,7 @@ operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike u
 - Delta: scoreboard 3 — 0 rows → rows.
 
 ### E2 — Choose the carrier (measure, then decide; write the decision here)
+
 - (A) **eve in the corpus**: eve's vendored namespaces and their `vs.*` library closure join `CORPUS_ORDER` and
   byform-land's `CORPUS`; their records live in `records/`; the builder carries them; `core-modules` leaves what the
   core set does not keep in the lib module. All machinery exists; the builder grows by eve's code.
@@ -104,6 +108,7 @@ operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike u
 - **Done bar:** the choice and its reason recorded in §4.
 
 ### E3 — eve's namespaces minted into records
+
 - Extend the corpus lists (`records.py` `CORPUS_ORDER`, `byform-land` `CORPUS`, `docs/build.md`, and every other
   reader of the corpus list — `grep -rn "jit_wasm.vs" toolchain scripts docs` finds them) with E0's closure, in
   dependency order after `vs.core`.
@@ -117,6 +122,7 @@ operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike u
 - **Done bar:** records for every added file, `check` clean, `linkstream` accepts them.
 
 ### E4 — The landing, and the scoreboard
+
 - Change list first (rule 22). Then procedure §3: `linkstream` → `KERNEL_KEYSTREAM=1 byform-link` → `byform-land
   <commit>` → copy the nine files → `check-unresolved-callees`. Install the nine into a scratch worktree and run the
   tests there before the copy (the spike's way: `git worktree add`, copy, `bin/vs run`).
@@ -128,12 +134,14 @@ operator's "compiled with VS" (IMPL-PLAN §0), and S7's named first post-spike u
 - **Done bar:** landed; scoreboard 1 and 2 measured and recorded; 3 re-measured.
 
 ### E5 — S0's gate kept closed
+
 - `missing_ns` and `lib_chain`: an `eve.*` namespace the artifact carries is served only for an internal requirer
   (`eve_internal_requirer`), the same rule as `lib_path`'s.
 - **Done bar:** `vs run` of a user file outside the tree with `(:require [eve.map])` → rc 75 with the `Could not
   locate` row; the same from `specs/` compiles. Delta: scoreboard 4 holds.
 
 ### E6 — The eve version bump, written down
+
 - (2026-11-19: `scripts/check-vendor-eve` is retired; the bump is `deps.edn` `:cohost/vendor` + `python3 scripts/vendor.py sync`, docs/build.md.) `scripts/check-vendor-eve --from <eve checkout>` re-vendors at a new pin; with eve in the records, a bump must also
   re-mint eve's files and land. Write that as a short section of `docs/procedure.md` (or `docs/build.md`) and test it
   once by re-vendoring S2's eve commit (`aac940b`) — which is also S2's measurement (`mxp2.vs` against the new pair).
@@ -155,11 +163,11 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
   128 pieces, 1,721,725 B — counted from its `pre.map` (top-level forms by a reader-shaped count; the session's `V`
   rows count definitions, ~2,930 for the same prelude):
 
-  | part | files | top-level forms | bytes | defmacro forms |
-  |---|---|---|---|---|
-  | eve (`vendor/eve/src`, the `:vs` row's adapters) | 66 | 2,475 | 1,344,981 | 12, in 5 files (`eve.host` 4, `eve.deftype-proto.macros` 3, `eve.deftype` 3, `eve.core` 1, `eve.guard` 1) |
-  | `vs.*` libraries (`vs.interop`, `vs.thread`, `vs.net.bytes`, `vs.mmap`) | 4 | 207 | 102,223 | 0 |
-  | THE JAVA PRELUDE's class files (`src/java/**`, `src/clojure/lang/**`), composed by eve's spelling | 58 | 856 | 274,394 | 0 |
+  | part                                                                                              | files | top-level forms | bytes     | defmacro forms                                                                                            |
+  | ------------------------------------------------------------------------------------------------- | ----- | --------------- | --------- | --------------------------------------------------------------------------------------------------------- |
+  | eve (`vendor/eve/src`, the `:vs` row's adapters)                                                  | 66    | 2,475           | 1,344,981 | 12, in 5 files (`eve.host` 4, `eve.deftype-proto.macros` 3, `eve.deftype` 3, `eve.core` 1, `eve.guard` 1) |
+  | `vs.*` libraries (`vs.interop`, `vs.thread`, `vs.net.bytes`, `vs.mmap`)                           | 4     | 207             | 102,223   | 0                                                                                                         |
+  | THE JAVA PRELUDE's class files (`src/java/**`, `src/clojure/lang/**`), composed by eve's spelling | 58    | 856             | 274,394   | 0                                                                                                         |
 
   So "eve's closure" is 128 files, not 70: the 58 class files ride along because eve's code spells their classes —
   the corpus would have to carry them too (or the analyzer serve those classes from the artifact).
@@ -205,16 +213,16 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
      shipped `:direct` compile of the same call answers through `prog--disj--&`. Fix: each folds the live per-key op.
      Reduction `r5c` (a macro's `(disj s :a … :k)`): `E … vs.core/set-disj-arm` → `R5C 1 1 1 1` (= JVM; measured on
      the landed pair).
-  Records by `session-start.py harvest` (analyzer.vs 178 s, core.vs 24 s): 5 definitions changed, the rest `cutoff=`
-  lines; `records.py check` stale 0 · doubled 0. Measured on macro images linked from those records (`/home/user/w/img1`
-  with fix 1, `img2` with both): `specs/eve-surface/probes/d1.vs` `E … set-disj-arm` → `D1 [1 2 3 4] 4 9 1` (= JVM).
-  **D1 is gone in the full eve compile**: `mxp.vs`'s session passes the TransientEveVector form (3,079 `V` rows, was
-  2,933 then the fault). **D2 shares the cause** — eve `flat1` on img1 runs to its end (rc 0): `flat? true count 407`,
-  `get`, both seq walks, `get x407`, `equal? true` (it stopped at `deref: not an atom or volatile` in `count`). Gap in
-  its output, named: `get` of a flat value prints the `FlatColVec` instance's map, not the vector.
-  **Gap, named — the reduction does not reproduce the fault itself:** `d1.vs` / `d1b.vs` reproduce the lost mark
-  (wrong values, D2's message), not the out-of-bounds; the fault needs eve's own body, and its cause is evidenced by the
-  trace and by the full compile passing the form once the mark survives.
+     Records by `session-start.py harvest` (analyzer.vs 178 s, core.vs 24 s): 5 definitions changed, the rest `cutoff=`
+     lines; `records.py check` stale 0 · doubled 0. Measured on macro images linked from those records (`/home/user/w/img1`
+     with fix 1, `img2` with both): `specs/eve-surface/probes/d1.vs` `E … set-disj-arm` → `D1 [1 2 3 4] 4 9 1` (= JVM).
+     **D1 is gone in the full eve compile**: `mxp.vs`'s session passes the TransientEveVector form (3,079 `V` rows, was
+     2,933 then the fault). **D2 shares the cause** — eve `flat1` on img1 runs to its end (rc 0): `flat? true count 407`,
+     `get`, both seq walks, `get x407`, `equal? true` (it stopped at `deref: not an atom or volatile` in `count`). Gap in
+     its output, named: `get` of a flat value prints the `FlatColVec` instance's map, not the vector.
+     **Gap, named — the reduction does not reproduce the fault itself:** `d1.vs` / `d1b.vs` reproduce the lost mark
+     (wrong values, D2's message), not the out-of-bounds; the fault needs eve's own body, and its cause is evidenced by the
+     trace and by the full compile passing the form once the mark survives.
 - **E1 — the next boundary (not fixed; D5, pre-existing on the shipped image):** with both fixes, `mxp.vs` / `at.vs`
   still print **0 rows**: THE SESSION's `E` rows at eve's type macros (`E 5 2931 … deref: not an atom or volatile`, then
   `Unable to resolve symbol: EveVector` / `EveHashMap-type-key` / `EveList` / `EveArray` / `EveHashSet`, 5 and 17 rows).
@@ -277,12 +285,12 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
   and PIN; gap, named: an untagged commit pins `version ?`. S2's rows: none (above).
 - **THE SCOREBOARD at hand-off** (pair `0bf7afd15f8981c7`):
 
-  | item | baseline (E0) | now | target | status |
-  |---|---|---|---|---|
-  | 1. compile of an eve program (`flat1`) | ~24 min (spike); 22 min 42 s measured at `3897dba24` | unchanged — eve still compiles per program | the plain class (~45 s) | **GAP**: E3 blocked (the mint cannot expand eve's macros; D5), E4 not reached |
-  | 2. a plain program (`ct.vs`; SPEED-GATE) | 10.5–11.3 s; speed probe 8.85 s | speed probe 9.03 s, ratio 1.02 → PASS | ≤ 1.034 | held |
-  | 3. rows from `mxp.vs` / `at.vs` / `mxp2.vs` | 0 / 0 / 0 (D1 fault; S2's trap) | 0 / 0 / 0 — D1 gone, stopped by D5's `E` rows; S2's trap unchanged | rows printed | **GAP** (flat1, not a scoreboard probe, now runs to its end) |
-  | 4. a user `(:require [eve.map])` | rc 75 | rc 75, and held on the artifact's path (E5, self-test item 16) | rc 75 | held |
+  | item                                        | baseline (E0)                                        | now                                                                | target                  | status                                                                        |
+  | ------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------ | ----------------------- | ----------------------------------------------------------------------------- |
+  | 1. compile of an eve program (`flat1`)      | ~24 min (spike); 22 min 42 s measured at `3897dba24` | unchanged — eve still compiles per program                         | the plain class (~45 s) | **GAP**: E3 blocked (the mint cannot expand eve's macros; D5), E4 not reached |
+  | 2. a plain program (`ct.vs`; SPEED-GATE)    | 10.5–11.3 s; speed probe 8.85 s                      | speed probe 9.03 s, ratio 1.02 → PASS                              | ≤ 1.034                 | held                                                                          |
+  | 3. rows from `mxp.vs` / `at.vs` / `mxp2.vs` | 0 / 0 / 0 (D1 fault; S2's trap)                      | 0 / 0 / 0 — D1 gone, stopped by D5's `E` rows; S2's trap unchanged | rows printed            | **GAP** (flat1, not a scoreboard probe, now runs to its end)                  |
+  | 4. a user `(:require [eve.map])`            | rc 75                                                | rc 75, and held on the artifact's path (E5, self-test item 16)     | rc 75                   | held                                                                          |
 
   **Next, in order:** D5 (a `defonce` var at macro time holds a fn — reduced in `specs/eve-surface/probes/d5.vs`: `E 1 5 2 … #object[fn]` on the landed pair), then
   `mxp` / `at` re-run for rows; then E3's mint posture (a)–(c) as its own design with a measured mint of `eve.host` +
@@ -341,9 +349,9 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
     17 `E` rows): a closure is called by its content cid — its lifted def was not published when the closure was made
     (backend.vs `d-emit-mkclo`: "a cid no load published reads h.V's miss"). The delta's install list holds it at arity
     1. Ruled out by probes on the new image: nine closure shapes in `session exec lazy` (self-named, multi-arity,
-    variadic, 5 captures, nested), and an inlined fn that returns a map of closures under the macros posture (`d8`: =
-    JVM). Next: read the kept session's `p.rec` for the record that names that cid, and its flavor.
-    **Scoreboard 3 is still 0 rows** for `mxp` / `at` / `mxp2`.
+       variadic, 5 captures, nested), and an inlined fn that returns a map of closures under the macros posture (`d8`: =
+       JVM). Next: read the kept session's `p.rec` for the record that names that cid, and its flavor.
+       **Scoreboard 3 is still 0 rows** for `mxp` / `at` / `mxp2`.
   - **The carrier, written and UNVERIFIED — off by default (`VS_EVE_STREAM=1` turns it on).** The measured reason
     against (A): the corpus's thirteen files hold 0 `defmacro` and no top-level form but `ns` / `def` / `defn` /
     `declare` / `defonce`; eve's closure holds 76 `defprotocol`, 42 `extend-*`, 21 type forms, ~40 statements, and
@@ -451,6 +459,7 @@ vendored (`VENDOR-EVE: OK · 141 files`); S2's eve at `SeniorCareMarket/eve` `aa
   facade question at.vs exists to measure (specs/eve-surface/IMPL-PLAN.md S3), not a compile or link boundary.
 
 **Scoreboard before D14** (the landed pair `625e97625ced596e`; superseded by the scoreboard after D14, below):
+
 1. eve-program compile time — **not measured as a served compile** (D14 blocks the stream's link). The whole closure's
    session compile through the plain CLI: at.vs 3,172 s end to end alone (compile + dump; the link refused).
 2. plain-program compile vs the speed gate — **PASS, 10.96 s against 11.16 s, ratio 0.98** (tolerance 1.034).
@@ -531,6 +540,7 @@ own core (vs.compiler-utils ns doc), so eve's code cannot be builder members —
 eve's register-class! statement. eve's vendored records are PROGRAM code, and their place is a program's link
 (`b283ff2b7`: linkstream skips toolchain/eve-closure.txt's sources; the builder is the compiler's thirteen). The
 remaining E4 work, in order:
+
 1. **The program's run 0 from records.** `records.py stream <root> <out> --session=<program dump> @names`
    already writes run 0 (named records) + run 1 (the program's session dump) + all.rec for THE LINK's `program`; add
    an order for eve's names — closure order, then form position (linkstream's), not deps-then-name — so eve's
@@ -561,6 +571,7 @@ records.py `unit_name` strips the marker, the directories moved.
 without the install, `(eve.host/locking o 1)` compiled to a call of `eve.host/locking` (dump of `t1/f`: one leaf,
 `eve.host/locking`). `inst` fills the compile cache and runs nothing; and its leaves are interned as strings, so a
 record run as installed would key a Var's meta by `"\x02:macro"`. The change list, all in ONE landing with the above:
+
 1. boot.vs `ses_install`: under THE MACROS POSTURE a `0x02` / `0x04` leaf is interned by `program/leg!intern` (the
    canonical keyword / char block a linked `_start` makes); `dump` writes it back as the same marked leaf (`$lk_note`).
    A new import shifts boot's function indices: every boot defn re-encoded (ndefn --all).
@@ -570,30 +581,31 @@ record run as installed would key a Var's meta by `"\x02:macro"`. The change lis
    16,384).
 4. served-stream `records` also writes `eve.vsrb` (records.py bundle --keep-order); scripts/vs-wasm-leg: a program that
    defines a macro or calls an eve macro goes through THE SESSION with `inst eve.vsrb` first and none of eve's sources.
-Proof before the landing: a probe image with 1–2, the two-arm test above (expected: `t1/f` no longer calls
-`eve.host/locking`), then mxp / mxp2 / at through the CLI.
-**E4 step 2, measured on probe image bd801b03 (img7):** `inst` of eve's bundle RAN eve (`Q 1 … abi modules 5811`, 87 s,
-nothing compiled); a fixed-arity eve macro (`eve.host/field`) expanded; a variadic one (`eve.host/locking`) threw
-`Wrong number of args (4) passed to a fn`. Reduced: a five-line `(defmacro twice [x & body] …)` expands from source and
-throws from its installed records (5 args) — same modules (byte-equal but for leaf addresses), same delta stream, same
-loader rows. The difference is compile-time state: program-runtime `$lr_publish` joins a defn's arms and wraps its rest
-arm by the count THE SESSION named when it compiled the record (`$rowarity`, "\x01ra:"<k>); an installed record had
-none, so its rest arm was published bare. A single-arity variadic defn's record is named plainly, so the count cannot
-be derived from a record: it travels — boot `dump` writes `A <id> <k> <count+64>` (program-runtime `rowarity_get`),
-records.py writes `arity=` on the fn module line, the bundle carries tag 10, `inst` names it again (`rowarity_put`).
-CORRECTION (my own, same morning): the 62 `records/%01va<ns>/` records were not misnamed — `\x01va<ns>/<name>` is a
-rest arm's own name, the one `make-variadic-fn` finds it by; the rename (5e2dbbc24) was reverted in 4f38ffd97.
-**Probe image 95606a58 (img8, the arms fix):** the five-line macro minted by eve-mint (`A 3 6 68`, `arity=68` on its
-rest arm), installed into a fresh session, expands — `use/f` compiles, 0 E rows. Link prices: img7's `:redef`
-macro-image link was stopped by byform-link at 694 s (2× the `link` row's 347 s — that row is the `:direct` pair link;
-the CLI's own comment measures a `:redef` macro-image link at 618 s) after it had written the VALID image; img8's took
-419 s. A `:redef` link has no price row of its own — a gap in toolchain/prices.tsv, not raised here.
+   Proof before the landing: a probe image with 1–2, the two-arm test above (expected: `t1/f` no longer calls
+   `eve.host/locking`), then mxp / mxp2 / at through the CLI.
+   **E4 step 2, measured on probe image bd801b03 (img7):** `inst` of eve's bundle RAN eve (`Q 1 … abi modules 5811`, 87 s,
+   nothing compiled); a fixed-arity eve macro (`eve.host/field`) expanded; a variadic one (`eve.host/locking`) threw
+   `Wrong number of args (4) passed to a fn`. Reduced: a five-line `(defmacro twice [x & body] …)` expands from source and
+   throws from its installed records (5 args) — same modules (byte-equal but for leaf addresses), same delta stream, same
+   loader rows. The difference is compile-time state: program-runtime `$lr_publish` joins a defn's arms and wraps its rest
+   arm by the count THE SESSION named when it compiled the record (`$rowarity`, "\x01ra:"<k>); an installed record had
+   none, so its rest arm was published bare. A single-arity variadic defn's record is named plainly, so the count cannot
+   be derived from a record: it travels — boot `dump` writes `A <id> <k> <count+64>` (program-runtime `rowarity_get`),
+   records.py writes `arity=` on the fn module line, the bundle carries tag 10, `inst` names it again (`rowarity_put`).
+   CORRECTION (my own, same morning): the 62 `records/%01va<ns>/` records were not misnamed — `\x01va<ns>/<name>` is a
+   rest arm's own name, the one `make-variadic-fn` finds it by; the rename (5e2dbbc24) was reverted in 4f38ffd97.
+   **Probe image 95606a58 (img8, the arms fix):** the five-line macro minted by eve-mint (`A 3 6 68`, `arity=68` on its
+   rest arm), installed into a fresh session, expands — `use/f` compiles, 0 E rows. Link prices: img7's `:redef`
+   macro-image link was stopped by byform-link at 694 s (2× the `link` row's 347 s — that row is the `:direct` pair link;
+   the CLI's own comment measures a `:redef` macro-image link at 618 s) after it had written the VALID image; img8's took
+   419 s. A `:redef` link has no price row of its own — a gap in toolchain/prices.tsv, not raised here.
 
 ### E4 — the scoreboard on the landed pair e85fc396a, eve served from its records (2026-11-19, 4:5x–6:2x PM ET)
 
 Nothing of eve is compiled per program: a program that requires eve links eve's vendored records (toolchain/eve-closure.txt,
 128 sources, 4,737 definitions) as its run 0, its own compile informed of eve's rest defs by THE SHAPES' stubs (41
 forms, composed first and dropped by the join). Measured on this box, each run alone:
+
 1. **eve-program compile time:** `vs compile specs/eve-surface/probes/at.vs` **204 s**, rc 0, 0 unresolved callees
    (2026-11-18: 3,172 s, eve's whole closure compiled through THE SESSION in front of the program). `vs run` at.vs 246 s.
 2. **speed gate:** PASS at the landing, 12.07 s against 11.85 s, ratio 1.02 (tolerance 1.034).
@@ -601,14 +613,15 @@ forms, composed first and dropped by the join). Measured on this box, each run a
    answers, vs.core's deref / swap! do not route to an eve atom (IMPL-PLAN S3's facade question, as on 11-18). mxp.vs and
    mxp2.vs compile, link and run to eve's own rule at their first top-level eve value (`Eve data must be constructed
    inside a swap!`) — the operator's ruling: not this unit's.
-4. **a user eve.* require refused rc 75:** held — a copy of at.vs outside VS's trees: `X 2 0 0 Could not locate
+4. *_a user eve._ require refused rc 75:** held — a copy of at.vs outside VS's trees: `X 2 0 0 Could not locate
    eve/atom.vs … (required by atc.vs)`, rc 75.
-**What it took, each measured before its fix** (commits on claude/optimistic-cray-i901zo): records keep a module's
-own name (fname=), its arm count (arity=), its form order (order), every body the lazy session framed (emit, joined by
-name), every closure with its minter; a statement joins only its own form; THE LINK calls a value def through its Var;
-the source map's form base; the serving table and linkstream leave eve's records to programs; a :redef link has its
-own price row; eve's callers are informed of rest shapes (THE SHAPES; `inst` registers va: in THE SESSION).
-**Open, named:**
+   **What it took, each measured before its fix** (commits on claude/optimistic-cray-i901zo): records keep a module's
+   own name (fname=), its arm count (arity=), its form order (order), every body the lazy session framed (emit, joined by
+   name), every closure with its minter; a statement joins only its own form; THE LINK calls a value def through its Var;
+   the source map's form base; the serving table and linkstream leave eve's records to programs; a :redef link has its
+   own price row; eve's callers are informed of rest shapes (THE SHAPES; `inst` registers va: in THE SESSION).
+   **Open, named:**
+
 - An eve-MACRO program goes through THE SESSION with eve installed: measured 2,667 s for at.vs that way (172
   unresolved, before the bundle kept eve's drop-hc records — not re-measured since). Its compile time is the next unit.
 - The kernel records hold lk_dres without the kind-5 shaping (withdrawn) and rowarity_put's va: registration; the

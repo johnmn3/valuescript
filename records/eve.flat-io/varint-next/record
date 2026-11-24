@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/varint-next
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
-order 1008780
-module fn fn.wasm sha256:32b772be62311b3f3511e39bc81bea8cae000885d527cc78f85c3439955536b8 2229 kind=1 arity=66
+order 1008789
+module fn fn.wasm sha256:b9224f05135ac8fccb0e15f9460114cfc6a60e0128b96dd69fcf9fb1c5d98b74 2412 kind=1 arity=66
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-int"
 leaf fn 2 "aget"
@@ -12,4 +12,4 @@ leaf fn 4 "vs.core/num-ulong"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-inc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

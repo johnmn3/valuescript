@@ -2,7 +2,7 @@ vs-record 1
 name clo-ea0654cc27e60ceb
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9948cc33ea5c17c7c00d615fba67d28c05885c88a1ca74f87f87d0eaa8f1eb00 509
-order 1010987
+order 1011002
 module clo-ea0654cc27e60ceb clo-ea0654cc27e60ceb.wasm sha256:99ba06578e4569d84c2778fa388691d250c62674798e7433f929926947a258a4 399 kind=1 cid=clo-ea0654cc27e60ceb capc=2 argc=0 arity=66
 module clo-ea0654cc27e60ceb.1 clo-ea0654cc27e60ceb.1.wasm sha256:99ba06578e4569d84c2778fa388691d250c62674798e7433f929926947a258a4 399 kind=1 cid=clo-ea0654cc27e60ceb capc=2 argc=0 arity=66
 leaf clo-ea0654cc27e60ceb 0 "vs.core/char-count"
@@ -12,4 +12,4 @@ leaf clo-ea0654cc27e60ceb.1 0 "vs.core/char-count"
 leaf clo-ea0654cc27e60ceb.1 1 "wVarint"
 leaf clo-ea0654cc27e60ceb.1 2 "vs.interop/invoke"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

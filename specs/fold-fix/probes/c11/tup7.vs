@@ -1,0 +1,30 @@
+(ns tup7)
+
+
+;; the interop hooks as the change will carry them: a tuple is no deftype instance (nil: the kernel's vector paths answer)
+(vs.core/rt-var-set! " vs-jequiv"
+  (fn [a b] (if (or (vs.core/rt-tuple? a) (vs.core/rt-tuple? b)) nil
+              (let [r (vs.interop/-jequals a b)] (if (nil? r) (vs.interop/-jequals b a) r)))))
+(def -old-jhash (vs.core/rt-var-find " vs-jhash"))
+(vs.core/rt-var-set! " vs-jhash" (fn [x] (if (vs.core/rt-tuple? x) nil (-old-jhash x))))
+(vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (if (vs.core/rt-tuple? f) (nth f a) (vs.interop/-jinvoke f [a]))))
+(vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (if (vs.core/rt-tuple? f) (nth f a b) (vs.interop/-jinvoke f [a b]))))
+
+(def t (vs.core/prog-h-force-tuple (vector -3 7 9 1)))
+(println "tuple?" (vs.core/rt-tuple? t))
+(defmacro p [label form] `(println ~label (try (pr-str ~form) (catch Throwable e# (str "THROW " (.getMessage e#))))))
+(p "apply" (apply + t))
+(p "nth-nf" (nth t 9 :nf))
+(p "get-nf" (get t 9 :nf))
+(p "rseq" (rseq t))
+(p "last" (last t))
+(p "class-elt" (class (nth t 1)))
+(p "assoc-in" (assoc-in {:a t} [:a 0] 0))
+(p "update" (update t 3 inc))
+(p "with-meta" (meta (with-meta t {:m 1})))
+(p "transient" (persistent! (conj! (transient t) 5)))
+(p "merge-entry" (conj {} (vs.core/prog-h-force-tuple (vector 1 2))))
+(p "big" (vs.core/prog-h-force-tuple (vector 4294967296 -9223372036854775808)))
+(p "dbl" (let [d (vs.core/prog-h-force-tuple (vector 1.5 2.0))] [(= d [1.5 2.0]) (= d [1.5 2]) (nth d 1)]))
+(def m {[-3 7 9 1] :hit})
+(p "contains-key" (contains? m t))

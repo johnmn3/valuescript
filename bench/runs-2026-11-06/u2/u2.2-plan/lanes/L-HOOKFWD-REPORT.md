@@ -59,6 +59,7 @@ serving the fold, so they land with pair 3 + the door. Unblocker: pair 3.
 ## What was built
 
 **HOOK (CF-D3: the normaliser learns the threaded shape; CF-D5 (iii)).**
+
 - macros.vs (`eda16ea962da`): the cost gate and the `auto-par>>` shape deleted as
   itemised under row 2; the walk's `parallel?` parameter is retained (signature
   stability) but selects no parallel target; never deleted, per plan:
@@ -77,6 +78,7 @@ serving the fold, so they land with pair 3 + the door. Unblocker: pair 3.
   sites → arrow walk → agg arm) is stated at `auto-walk-analyze`.
 
 **FWD (CF-D3: analyzer-side post-pass over recorded edges; C-12 vocab).**
+
 - `f6-fwd-note-form!` runs beside `f1-note-def!` in `auto-walk-eligible?` for
   every root form of a program namespace, walked or not, busy or not. Per-unit
   edge table held in atoms (`f6-fwd-unit`, `f6-fwd-table`, `f6-fwd-verdicts` —

@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-f3i?
+source src/vs/jit_wasm.vs
+span sha256:135260c549afa7eae03c799d82b981d9e1ddcc22ec39a1df91247137287d1738 34
+module fn fn.wasm sha256:0d3c53ed3d86b18329b8a3d1b9cbad9295976b3071d2be9887853a0d76eb1a98 696 kind=1
+leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 4 "reset!"
+leaf fn 5 "values-equal"
+inline vs.jit-wasm/w5-f3-bit?
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

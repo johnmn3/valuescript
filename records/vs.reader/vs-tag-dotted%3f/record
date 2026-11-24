@@ -2,11 +2,10 @@ vs-record 1
 name vs.reader/vs-tag-dotted?
 source src/vs/reader.vs
 span sha256:cf9fb2aac5bf8a8d670cf9b91866a162c3cc1ed7f3dbcf0edc8ac7c32f2056c0 192
-order 23
 module fn fn.wasm sha256:5d10a8f1dba739f06f328bbcf707a41a23e6e1842ddd9fcda0ce82cb073bee51 671 kind=1
 leaf fn 0 "count"
 leaf fn 1 "subs"
 leaf fn 2 "."
 leaf fn 3 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

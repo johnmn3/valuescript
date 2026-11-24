@@ -4,7 +4,7 @@ source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
 module value value.wasm sha256:a31cedfd94f313ae5862e8224d23cf21faa30020b39f3fca19ae26eb8b71915c 408 kind=2
 module meta meta.wasm sha256:397192f2119f3d760ac3c0e2ef06eaeaab09088d4cb3caa759e869182f9cbaaa 642 kind=0
-module fn fn.wasm sha256:1a6b403760f22fe695cf9cc271d38066de87dacc8873fb7627ac5be1013a482f 8073 kind=1 arity=66
+module fn fn.wasm sha256:5c2cb403a74c4cb8398e21ec4c9be5841f8238bc4bf0f81779021b891a2dd9fd 8439 kind=1 arity=66
 leaf value 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc!"
@@ -65,4 +65,4 @@ leaf fn 42 "vs.core/rt-kvmap-own"
 leaf fn 43 "ex-info"
 leaf fn 44 "throw-error"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

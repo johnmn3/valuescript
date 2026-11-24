@@ -3,7 +3,7 @@ name eve.array/fill-elements!
 source vendor/eve/src/eve/array.cljc
 span sha256:640ec59a1d2136ffca12f378babe601d9fb8bb072384ccaf0adf9748a3d07fba 516
 module meta meta.wasm sha256:6c67f5f1b13639faaf9309122774e1fad568d96d5e3f07533dc3f6e1b47b5d27 922 kind=0
-module fn fn.wasm sha256:5ac2d7ed771835af1fd8e1189f3376f76de7064773213502cec4bc888a3f064a 7500 kind=1 arity=69
+module fn fn.wasm sha256:6b33e9b2f3a27cab1f837e93b06bb8a640bc51cd29458fbf323566409523f26a 9803 kind=1 arity=69
 leaf meta 0 "eve.array/fill-elements!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,23 +33,21 @@ leaf fn 4 "No matching clause: "
 leaf fn 5 "str"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/num-shl"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "vs.core/num-min"
-leaf fn 13 "eve.array/HEADER_SIZE"
-leaf fn 14 "lookup-value"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "number?"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "mmap/i32"
-leaf fn 19 "mmap/copy!"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 21 "vs.core/num-pos?"
-leaf fn 22 "vs.core/num-band"
-leaf fn 23 "vs.core/num-ushr"
+leaf fn 12 "eve.array/HEADER_SIZE"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "number?"
+leaf fn 16 "mmap/i32"
+leaf fn 17 "mmap/copy!"
+leaf fn 18 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 19 "vs.core/num-pos?"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "vs.core/num-min"
 inline eve.array/subtype->elem-size
 inline eve.slab-io/copy-block!
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

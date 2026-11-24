@@ -3,7 +3,7 @@ name eve.codec/put-f64-le!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:ba2cec9470c0b33f94d2eb5e79f814bcd7a3b81585b80b0f0cfbf24da159e037 98
 module meta meta.wasm sha256:6d1030271bc7a83299ff3e05ba75262bbccac47b776c363b2824f060e203ecaa 915 kind=0
-module fn fn.wasm sha256:5061976e6d16036150dcd0744a27ac246c7100972eccd07ec0c39ac1187f88c3 4846 kind=1 arity=67
+module fn fn.wasm sha256:2842d4178d42d758a3a34ba36f3c531ed13de5fcfe61931b68fef24d04c73139 5013 kind=1 arity=67
 leaf meta 0 "eve.codec/put-f64-le!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,7 +40,9 @@ leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-ubyte"
 leaf fn 12 "aset"
 leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/rt-store!"
+leaf fn 15 "vs.core/rt-acc-set"
 inline eve.codec/put-i64-le!
 inline eve.encoding/double->long-bits
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -3,7 +3,7 @@ name eve.tally/flags
 source vendor/eve/src/eve/tally.cljc
 span sha256:58500d43a939e61f51cf29427958da5fea2b606d0673b715f60eef0ae3c751e5 82
 module meta meta.wasm sha256:e8256eb0aa1a5c4596bc4f56c62f1d3cf98222918120d91117ab98afba7346fe 687 kind=0
-module fn fn.wasm sha256:bf3bf3e6e09438c294ebf026426fc52b9ce36c7b6539b773f77cb8de97c5c68f 912 kind=1 arity=65
+module fn fn.wasm sha256:3ac90f039d7cb19c5f9a267c3de1f55d0be49ae5f12e803f82801800b06be062 978 kind=1 arity=65
 leaf meta 0 "eve.tally/flags"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,11 +22,10 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "number?"
 leaf fn 2 "vs.core/num-add"
-leaf fn 3 "vs.core/num-band"
-leaf fn 4 "vs.core/num-zero?"
-leaf fn 5 "mmap/load-i32"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "eve.mem/-load-i32"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "mmap/load-i32"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

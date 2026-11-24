@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-341 2 2 11 2 35 vs.core/prog--agent-error--1
-672 2 2 3 2 74
-674 2 2 41 2 52
-763 2 2 37 2 73
-768 2 2 55 2 72 vs.core/prog--list--1
-791 2 2 37 2 73
-792 0 0 0 0 0
+b0+11 2 2 11 2 35 vs.core/prog--agent-error--1
+b0+315 2 2 3 2 74
+b0+317 2 2 41 2 52
+b0+403 2 2 37 2 73
+b0+408 2 2 55 2 72 vs.core/prog--list--1
+b0+422 2 2 37 2 73
+b0+423 0 0 0 0 0

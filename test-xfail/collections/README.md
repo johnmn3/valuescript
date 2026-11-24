@@ -30,19 +30,19 @@ VALUESCRIPT_PATH=<that builder> VS_TEST_DIR=test-xfail/collections bin/vs test
 
 ## Status key
 
-| file | constraint | what it pins |
-|---|---|---|
-| ~~`gap_coll_c1_comparator_rows_test.vs`~~ (in `vs/test/vs/`: green on the committed builder) | C1 | get / contains? / assoc / dissoc / set conj / set invoke / disj by the comparator; the stored key kept |
-| `gap_coll_c1b_reduce_comparator_test.vs` | C1 | reduce over a comparator-sorted accumulator (the fixture path of every comparator test) |
-| `gap_coll_c1c_empty_keeps_comparator_test.vs` | C1 | `(empty m)` of a sorted-by collection that carries metadata keeps its comparator (`rt-meta-carry` wrote the metadata over the comparator box) |
-| `gap_coll_c2_find_stored_key_test.vs` | C2 | `find` answers the entry under the STORED key |
-| `gap_coll_c3_comparator_miss_cost_test.vs` | C3 | a comparator-equal miss: O(log n) comparator calls, allocation-free, per-miss time flat in n |
-| `gap_coll_c3b_skey_string_decode_test.vs` | C3 (the `skey` arm) | an inline `get` / `contains?` of a plain-string key on a custom-comparator sorted root frees the `k7_fromkey` decode: the number arm's fresh box was freed, the string arm's fresh `leaf_of_buf` decode leaked one block per call (post-work audit find; fixed in `skey` by `skey_freshp`) |
-| `gap_coll_c4_sorted_enumeration_test.vs` | C4 | seq / keys / vals / rseq: 0 comparator calls; subseq / rsubseq O(log n); the walk tracks the hash walk |
-| `gap_coll_c5_mixed_number_test.vs` | C5 | the mixed-number root's absent read and insert: O(log n), no retained blocks |
-| `gap_coll_c6_sorted_transients_test.vs` | C6 | a sorted transient round-trips comparator, order and key class; the `Cannot compare` refusal |
-| `gap_coll_c7_row_mints_freed_test.vs` | C7 | the four key-minting rows free the mint (class 4 grows by 0 per 1,000 calls) |
-| `gap_coll_k2_retire_sorted_index_test.vs` | K2 (follow-up unit) | the kernel retire walker reads a sorted root's `scmp` box and `sidx` index: the plan's §6 probe reads inconclusive 0 and counts the index nodes the write retired |
+| file                                                                                         | constraint          | what it pins                                                                                                                                                                                                                                                                               |
+| -------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ~~`gap_coll_c1_comparator_rows_test.vs`~~ (in `vs/test/vs/`: green on the committed builder) | C1                  | get / contains? / assoc / dissoc / set conj / set invoke / disj by the comparator; the stored key kept                                                                                                                                                                                     |
+| `gap_coll_c1b_reduce_comparator_test.vs`                                                     | C1                  | reduce over a comparator-sorted accumulator (the fixture path of every comparator test)                                                                                                                                                                                                    |
+| `gap_coll_c1c_empty_keeps_comparator_test.vs`                                                | C1                  | `(empty m)` of a sorted-by collection that carries metadata keeps its comparator (`rt-meta-carry` wrote the metadata over the comparator box)                                                                                                                                              |
+| `gap_coll_c2_find_stored_key_test.vs`                                                        | C2                  | `find` answers the entry under the STORED key                                                                                                                                                                                                                                              |
+| `gap_coll_c3_comparator_miss_cost_test.vs`                                                   | C3                  | a comparator-equal miss: O(log n) comparator calls, allocation-free, per-miss time flat in n                                                                                                                                                                                               |
+| `gap_coll_c3b_skey_string_decode_test.vs`                                                    | C3 (the `skey` arm) | an inline `get` / `contains?` of a plain-string key on a custom-comparator sorted root frees the `k7_fromkey` decode: the number arm's fresh box was freed, the string arm's fresh `leaf_of_buf` decode leaked one block per call (post-work audit find; fixed in `skey` by `skey_freshp`) |
+| `gap_coll_c4_sorted_enumeration_test.vs`                                                     | C4                  | seq / keys / vals / rseq: 0 comparator calls; subseq / rsubseq O(log n); the walk tracks the hash walk                                                                                                                                                                                     |
+| `gap_coll_c5_mixed_number_test.vs`                                                           | C5                  | the mixed-number root's absent read and insert: O(log n), no retained blocks                                                                                                                                                                                                               |
+| `gap_coll_c6_sorted_transients_test.vs`                                                      | C6                  | a sorted transient round-trips comparator, order and key class; the `Cannot compare` refusal                                                                                                                                                                                               |
+| `gap_coll_c7_row_mints_freed_test.vs`                                                        | C7                  | the four key-minting rows free the mint (class 4 grows by 0 per 1,000 calls)                                                                                                                                                                                                               |
+| `gap_coll_k2_retire_sorted_index_test.vs`                                                    | K2 (follow-up unit) | the kernel retire walker reads a sorted root's `scmp` box and `sidx` index: the plan's §6 probe reads inconclusive 0 and counts the index nodes the write retired                                                                                                                          |
 
 ## C1's main file is not here
 
@@ -55,16 +55,16 @@ walled file on the integrated builder).
 
 ## What the committed builder shows (2026-10-13, integrated chain-10 builder)
 
-| file | verdict | why |
-|---|---|---|
-| c1c | FAIL (see run below) | the comparator is lost by `empty` of a with-meta'd sorted-by collection |
-| c1b | WALLED(run: form 8 throw `Cannot compare`) | `prog-h-reduced?` asks every reduce accumulator `(get acc :vs-type)`; the comparator receives a keyword |
-| c2 | FAIL (2 passed, 4 failed) | `find` builds its entry from the probe: `(find m1 "b")` is `["b" 1]`, `(find (sorted-map 1 :a) 1.0)` is `[1.0 :a]` |
-| c3 | WALLED(run trap) | the O(n) hm_keys scan leaks n decodes per op; 1,000 transient inserts under a comparator trap the slab |
-| c4 | WALLED(run trap) | the same fixture build (a sorted-map-by over 1,000 keys) |
-| c5 | FAIL (4 passed, 5 failed) | the absent read and the insert are O(n) and leak (4.7x time, ~4n blocks per op) |
-| c6 | FAIL (8 passed, 3 failed) | the round trip's comparator-equal lookups fail with the comparator; the refusal half is the C6 file's static-at-HEAD red |
-| c7 | FAIL (2 passed, 12 failed) | class 4 counts key MINTS, not unfreed mints: kmap.vs `tks` never frees its staging block (see the file header) — green needs the four rows' frees (this work) AND that kernel fix |
+| file | verdict                                    | why                                                                                                                                                                               |
+| ---- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| c1c  | FAIL (see run below)                       | the comparator is lost by `empty` of a with-meta'd sorted-by collection                                                                                                           |
+| c1b  | WALLED(run: form 8 throw `Cannot compare`) | `prog-h-reduced?` asks every reduce accumulator `(get acc :vs-type)`; the comparator receives a keyword                                                                           |
+| c2   | FAIL (2 passed, 4 failed)                  | `find` builds its entry from the probe: `(find m1 "b")` is `["b" 1]`, `(find (sorted-map 1 :a) 1.0)` is `[1.0 :a]`                                                                |
+| c3   | WALLED(run trap)                           | the O(n) hm_keys scan leaks n decodes per op; 1,000 transient inserts under a comparator trap the slab                                                                            |
+| c4   | WALLED(run trap)                           | the same fixture build (a sorted-map-by over 1,000 keys)                                                                                                                          |
+| c5   | FAIL (4 passed, 5 failed)                  | the absent read and the insert are O(n) and leak (4.7x time, ~4n blocks per op)                                                                                                   |
+| c6   | FAIL (8 passed, 3 failed)                  | the round trip's comparator-equal lookups fail with the comparator; the refusal half is the C6 file's static-at-HEAD red                                                          |
+| c7   | FAIL (2 passed, 12 failed)                 | class 4 counts key MINTS, not unfreed mints: kmap.vs `tks` never frees its staging block (see the file header) — green needs the four rows' frees (this work) AND that kernel fix |
 
 ## The two kernel fixes (follow-up unit)
 

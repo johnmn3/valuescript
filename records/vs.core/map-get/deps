@@ -1,4 +1,6 @@
 =
 vs.core/__vs-amGetArm
 vs.core/hash-map-get-arm
+vs.core/prog-h-tuple?
+vs.core/rt-hm-get3
 vs.macros/defn-core

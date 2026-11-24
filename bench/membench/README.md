@@ -17,10 +17,10 @@ number.
 
 ## Boxes (measured Phase 0, 2026-10-25 — see `data/`)
 
-| box | role | cgroup state | BenchExec invocation |
-|---|---|---|---|
-| hatch | pilot | v2 hierarchy, **zero delegated controllers** (`cgroup.controllers` is empty; no `memory.peak` exists) → **cannot measure** | — |
-| j-slaa-us | full-matrix target (4 cores, 16 GB; disk 99% full — stage small) | v2, full controller set incl. `memory` | `systemd-run --user --scope --slice=benchexec -p Delegate=yes -- runexec --no-container …` |
+| box       | role                                                             | cgroup state                                                                                                               | BenchExec invocation                                                                       |
+| --------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| hatch     | pilot                                                            | v2 hierarchy, **zero delegated controllers** (`cgroup.controllers` is empty; no `memory.peak` exists) → **cannot measure** | —                                                                                          |
+| j-slaa-us | full-matrix target (4 cores, 16 GB; disk 99% full — stage small) | v2, full controller set incl. `memory`                                                                                     | `systemd-run --user --scope --slice=benchexec -p Delegate=yes -- runexec --no-container …` |
 
 On j-slaa-us both parts of the prefix are load-bearing: the delegated
 systemd scope is what lets BenchExec create sub-cgroups, and

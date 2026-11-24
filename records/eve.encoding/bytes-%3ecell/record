@@ -3,7 +3,7 @@ name eve.encoding/bytes->cell
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:e2eb700448cd031fe6885d607402bb8e73d49d6a6c4bdf6bb3986603c555a852 155
 module meta meta.wasm sha256:8ab5c06a3cfd4198d4f2a57fb1e89515080ff33ce8de83a278a00606ee156bee 739 kind=0
-module fn fn.wasm sha256:ca195a6565e434350e586f543f8545e2ab0d80c46b5ea4019bd2b8f3bd8ea4e9 1468 kind=1 arity=67
+module fn fn.wasm sha256:b6e4fe5668d2681ce0d76fa94646e5423fc25556a1e3f4c295be8695c27a8c51 3238 kind=1 arity=67
 leaf meta 0 "eve.encoding/bytes->cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,10 +30,10 @@ leaf fn 5 "reset!"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-band"
+leaf fn 9 "vs.core/num-bnot"
 leaf fn 10 "mmap/u8!"
 leaf fn 11 "vs.core/num-inc"
 leaf fn 12 "vs.core/num-lt"
 inline eve.encoding/cell
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

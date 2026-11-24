@@ -13,6 +13,7 @@ below). Anything else is marked unknown.
 ## Verdict: UNSOUND as written. SOUND-WITH-AMENDMENTS once the 7 blocking amendments below are taken.
 
 The core of the design holds:
+
 - a per-thread fd instead of a shared fd;
 - a PSCR-backed window;
 - copy-out before anything crosses a thread;
@@ -27,16 +28,17 @@ U2.4 change-list amendment. No kernel source has to change before the freeze.
 `fd_filestat_get`, and writes the raw 64-byte struct to stdout. It ran under wasmtime 45.0.1 (CLI, `--dir d::/`) and
 under the Python `wasmtime` package 50.0.1 (vs-mesh's embedding). Both gave the same struct [M]:
 
-| case | dev | ino | size | mtim | ctim |
-|---|---|---|---|---|---|
-| base | 1 | 11908195785918464179 | 12 | …628102186576 | …628097271629 |
-| same-size rewrite in place, mtime restored with `touch -d` (host ctime moved to …649.378) | 1 | same | 12 | same | **same** |
-| `chmod 600` | 1 | same | 12 | same | same |
-| a new file renamed over it | 1 | 11570760020717070097 | 12 | same (restored) | changed |
+| case                                                                                      | dev | ino                  | size | mtim            | ctim          |
+| ----------------------------------------------------------------------------------------- | --- | -------------------- | ---- | --------------- | ------------- |
+| base                                                                                      | 1   | 11908195785918464179 | 12   | …628102186576   | …628097271629 |
+| same-size rewrite in place, mtime restored with `touch -d` (host ctime moved to …649.378) | 1   | same                 | 12   | same            | **same**      |
+| `chmod 600`                                                                               | 1   | same                 | 12   | same            | same          |
+| a new file renamed over it                                                                | 1   | 11570760020717070097 | 12   | same (restored) | changed       |
 
 The host values were `dev=65024 ino=1206562`.
 
 What follows from it:
+
 - WASI's `dev` is a constant 1, so it adds nothing to the stamp.
 - `ino` is a 64-bit host-derived hash, the same in both embeddings. That means a stamp taken on main compares equal
   on a vs-mesh worker, and replacing the file is caught.
@@ -55,6 +57,7 @@ also a PSCR frame).
 
 **The failure.** A fused arm over a file range with F5 inside it has two frames live at once: the window and the
 table.
+
 - Whichever opened second is the current FRAME.
 - Every row on the other one traps.
 - If the window opens second, the per-row table update traps on row 1.
@@ -64,6 +67,7 @@ Growth breaks too. Growth bumps TOP of the current run (PLAN.md:131-135), so the
 overrunning the one above it.
 
 **Amendment.** One PSCR frame per fused arm, opened once and closed in `finally`.
+
 - The window is a fixed-capacity sub-allocation at the frame's base. The F5 table bump-allocates above it.
 - The FRAME check takes that one frame's handle.
 - A line longer than the window is a deopt. It is never growth under a live table. The deopt is B4's stamped rerun.
@@ -82,6 +86,7 @@ the same to the caller.
 
 **The failure.** A file is shortened between the stamp and the read. This is the mesh case: worker k opens after
 main stamped it.
+
 - Under §2.2's text, worker k masks and goes on.
 - Its last line comes out truncated and is indistinguishable from "a final line with no newline".
 - The result is wrong and nothing throws.
@@ -109,18 +114,21 @@ Restate the sentence as "every byte a load touches was written by this fill".
 ### B4 (BLOCKING): a deopt rerun re-reads the file with no stamp check
 
 **Lines.**
+
 - §2.7 (brief:565-570): "Any deopt reruns the **original form as written**."
 - §2.2 (brief:353): a file range "is not replayable".
 - §2.8 (brief:611-613): the elided `(def text (slurp file))` is materialised in a later world by re-reading.
 
 **The failure.** Under U2.4's elision, the original form's `lines` stands on `text`, so a deopt (an integral Double,
 a key past 8,191 B, a cap overflow, or a line longer than the window per B1) materialises `text`.
+
 - If that is a plain `slurp`, it reads whatever the file is now.
 - The rerun's answer then belongs to a different file than the `text` the program defined.
 - The two texts contradict each other. One says a file range is never rerun; the other says every deopt reruns the
   original form.
 
 **Amendment.** Under elision, materialising `text`, whether for a deopt rerun or a later world, is a stamped read:
+
 1. open the file and compare the stamp;
 2. read the whole range, failing on a shortfall (B2);
 3. run `fd_filestat_get` on the same fd again after the last byte and compare.
@@ -134,11 +142,13 @@ mtime restored, or inside mtime granularity, passes. Under the ruling that is th
 ### B5 (BLOCKING): line-aligned splits are unspecified at the edges
 
 **Lines.**
+
 - §2.7 (brief:537-541): "a file range by byte offsets aligned forward to a line start".
 - core.vs:17277-17278 and :17348 [V]: `split-lines` drops the trailing run of empty lines (Java's split), and `""` is
   one empty line.
 
 **The failures:**
+
 1. **Off by one at the boundary.** A line start is offset 0 or the byte after a `\n`. Deciding whether nominal offset
    `o_i` is a start needs byte `o_i − 1`, not byte `o_i`. Getting this wrong drops or duplicates one line whenever
    `o_i` lands exactly on a line start.
@@ -151,6 +161,7 @@ mtime restored, or inside mtime granularity, passes. Under the ruling that is th
    must use the same rule. It is under B1's capacity bound.
 
 **Amendment.**
+
 - Before splitting, main computes the effective end E once, with a stamped read of the file's tail stepping back over
   `\r?\n` (core.vs:17348's rule).
 - Every slice clamps to E. Slice i owns the lines whose start lies in `[o_i, o_{i+1})`. A slice reads past `o_{i+1}`
@@ -158,6 +169,7 @@ mtime restored, or inside mtime granularity, passes. Under the ruling that is th
 - `len = 0` gives one empty line. A file of only newlines gives none.
 
 U2.4's tests gain:
+
 - an offset exactly at a line start;
 - an offset on the `\n` of a `\r\n`;
 - a line longer than len/W;
@@ -167,11 +179,13 @@ U2.4's tests gain:
 ### B6 (BLOCKING): a window address can leave as a scalar that no backstop sees
 
 **Lines.**
+
 - §2.2 (brief:347-349): no cursor, value word or slot names the window.
 - §2.6:524-528: only a boxed-Long handle leaves, and "a Long is a scalar to the tally".
 - PLAN.md:149-152: the backstops are `tally_hold` d=0, `tally_permanent` and `eve_region_bind`.
 
 **The failure.** This is the "frame read by another thread through a slice's partial" case.
+
 - The line window `[base lo hi]` is three i64 locals (brief:356), and `base` is a raw address.
 - A closure or lazy cell that captures them is a value holding Longs. It passes every backstop: `pm_unit_end_hold` is
   `tally_hold v` then `pm_unit_end` (`program_runtime.vs:27422-27424` [V]), and `tally_hold` sees only value words
@@ -182,6 +196,7 @@ U2.4's tests gain:
 - The same applies to `wasi/pread!` taking any address (`mm_a`, `program_runtime.vs:21435-21436` [V]).
 
 **Amendment.**
+
 - **A compile-time obligation.** In a fused arm, the window locals have no use except the masked loads, the F5 step
   and `bw-view`. Any other use makes the site arm (d): a capture, a store, a call that is not inlined, or a `lazy-seq`
   or `fn*` body. `VS_RUNG=why` names it.
@@ -205,6 +220,7 @@ are separate functions. It is not proven for the inlined step. Whether top-level
 called from it: **unknown** (not read).
 
 **Amendment.**
+
 - `ThreadUnsafe_THW_PSCR_*` (and every `ThreadUnsafe_` global) is set only inside kernel row functions. Tier 2 inlines
   loads of TOP, never sets, or calls a bump row.
 - transform.py's report asserts that no `ThreadUnsafe_` global's index is in `img`. Find the index from the kernel's
@@ -213,6 +229,7 @@ called from it: **unknown** (not read).
 ### N1 (NON-BLOCKING): FRAME/LIFO across a future's unit holds, given B1
 
 **Lines.**
+
 - `$vs_help` (transform.py:680-691 [V]): main never helps. A worker helps only a pending task not pinned to a named
   worker.
 - §2.7 (brief:556): W = 1 on a worker, so a worker's slice never spawns.
@@ -221,7 +238,7 @@ called from it: **unknown** (not read).
 `purity-infer` admits that is **unknown**. If it does, the helped task opens and closes its own frame above the
 arm's, LIFO holds, and wasm has no suspension point that could interleave the two.
 
-**Amendment.** A `try`/`finally` close must restore FRAME on a throw *inside the helped task*. Extend PLAN's
+**Amendment.** A `try`/`finally` close must restore FRAME on a throw _inside the helped task_. Extend PLAN's
 nested-future test to a stage over a file range that derefs a future.
 
 ### N2 (NON-BLOCKING): a file that grows or is replaced throws where `slurp` succeeded
@@ -247,6 +264,7 @@ reads. Change the test to "a pipe is not elided and reads as `slurp`".
 
 Within one run, every thread resolves the same path to the same file, and the stamp's ino catches a race that does
 not. Two points remain:
+
 - Each worker's fd must close in the slice's `finally`.
 - The stored `path` is the string `slurp` was given, not re-resolved against another host's preopens. The CLI's
   `--dir .::/` and vs-mesh's `/::/` map a relative path differently, but that is across hosts, never within a run.

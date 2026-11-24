@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_core_write
 source src/vs/kernel/wasm/boot.vs
 span sha256:99f307336f45124cfc6c555f9c51772344399e752e92892c9b07530e8c07118f 9357
-module kbody k1.body sha256:5a4b3bc8c26f24f0b96b29782fae36cce1222e71846492ea961238dfa0763971 1371 mode=k1
+module kbody k1.body sha256:6c9ed714b30e2c2e2770f4e7fc210ee19d24cf13aa879264b4c3640db11cee4a 1371 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

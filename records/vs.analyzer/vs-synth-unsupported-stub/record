@@ -2,24 +2,23 @@ vs-record 1
 name vs.analyzer/vs-synth-unsupported-stub
 source src/vs/analyzer.vs
 span sha256:a627f51dbc404ea36b16321aa2db65be741d7fd80fe6cb026cb31835ddfbe29d 651
-order 728
-module fn fn.wasm sha256:a6ce35cb4a1eb8c8b0912e388b0412dec749f050fa28fa768267fec99fb80fef 1085 kind=1
+module fn fn.wasm sha256:2b78c7af5b6df5d5652c549b2cf37c7f7bcfb148222d80a4e5efc3fcd77bde99 1119 kind=1
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
 leaf fn 3 "a"
 leaf fn 4 "str"
 leaf fn 5 "vs.analyzer/accumulator-push"
-leaf fn 6 "vs.analyzer-scope/nsmod-ns"
-leaf fn 7 "/"
-leaf fn 8 "vs.analyzer/wit-name"
-leaf fn 9 ": unsupported WIT signature shape ("
-leaf fn 10 "vs.analyzer/wit-why"
-leaf fn 11 "). Pending W7 Canonical ABI follow-up."
-leaf fn 12 "defn"
-leaf fn 13 "throw"
-leaf fn 14 "js/Error."
-leaf fn 15 "vs.analyzer/accumulator-2"
-leaf fn 16 "vs.analyzer/accumulator-4"
+leaf fn 6 "/"
+leaf fn 7 "vs.analyzer/wit-name"
+leaf fn 8 ": unsupported WIT signature shape ("
+leaf fn 9 "vs.analyzer/wit-why"
+leaf fn 10 "). Pending W7 Canonical ABI follow-up."
+leaf fn 11 "defn"
+leaf fn 12 "throw"
+leaf fn 13 "js/Error."
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/accumulator-4"
+inline vs.analyzer-scope/nsmod-ns
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

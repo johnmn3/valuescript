@@ -1,6 +1,10 @@
 form-map?
+nil?
+not
 vs.form-runtime/isList
 vs.form-runtime/isVector
+vs.macros/-explain-cf
+vs.macros/-explain-ctx
 vs.macros/-explain-meta
 vs.macros/-fnth
 vs.macros/-form-head-name
@@ -10,6 +14,8 @@ vs.macros/-list3
 vs.macros/-make-map
 vs.macros/-sym
 vs.macros/-truthy?
+vs.macros/-val-eq
+vs.macros/-vec2
 vs.macros/-vec4
 vs.macros/and-core
 vs.macros/builtin-macro-form?

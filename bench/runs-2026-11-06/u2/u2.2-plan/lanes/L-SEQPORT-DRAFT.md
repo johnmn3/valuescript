@@ -98,49 +98,68 @@ lines fit i32 by the view's own i32 bounds.
 ## Arms in existing forms
 
 seqkind (:23599) — before the final `0)`:
+
 ```clojure
 (wasm/when (lvp x) (wasm/return 5))
 ```
+
 seqn (:23606) — first arm:
+
 ```clojure
 (wasm/when (wasm/= k 5) (wasm/return (lv_count x)))
 ```
+
 seqat (:23609) — first arm:
+
 ```clojure
 (wasm/when (wasm/= k 5) (wasm/return (lv_at x i)))
 ```
+
 eqv_m (:23638) — inside the `(wasm/when (wasm/bit-or ka kb) ...)` block, after the
 zero-kind LineRange arm and before the two-vector seal arm:
+
 ```clojure
 ;; a line view (kind 5): its lines against the other side's items, walked NATIVELY over the
 ;; leaf ($lr_eqs/$lr_eq2) — never through $seqat, which would cache every line for one =
 (wasm/when (wasm/= ka 5) (wasm/return (wasm/if (wasm/= kb 5) (lr_eq2 a b) (lr_eqs a b kb))))
 (wasm/when (wasm/= kb 5) (wasm/return (lr_eqs b a ka)))
 ```
+
 wide_of (:13542) — immediately before `(wasm/set! k (seqkind x))`:
+
 ```clojure
 (wasm/when (lvp x) (wasm/return (wide_lr x out)))   ;; a line view: the fold over its lines, walked in place
 ```
+
 coll_hash (:13604) — the wide call becomes:
+
 ```clojure
 (wasm/drop (wasm/if (wasm/bit-or (lrp it) (lvp it)) (wide_lr it s) (wide_seq it k s)))
 ```
+
 cnt (:8845) — immediately before the `(wasm/when (wasm/= (k7tb0 x) 26) (pthrow_nocount_t x))` arm:
+
 ```clojure
 ;; a line view (a struct block, type byte 26) IS counted: its line count (the offsets scan)
 (wasm/when (lvp x) (wasm/return (cbox_i32 (seqn x 5))))
 ```
+
 kcanon (:9981) — right after `(wasm/set! k (seqkind x))`:
+
 ```clojure
 ;; a view as a key promotes to the vector of its lines (census :9983: a map key is stored by
 ;; its canonical seal image; the view's image is its lines' vector)
 (wasm/when (wasm/= k 5) (wasm/return (lv_items x)))
 ```
+
 cmp_class (:19189) — before the `(wasm/when (kvecp x) (wasm/return 6))` arm:
+
 ```clojure
 (wasm/when (lvp x) (wasm/return 6))   ;; a line view orders as a vector
 ```
+
 pcompare (:19319) — before `(wasm/set! n (kernel/vec_count a))` (the class-6 tail):
+
 ```clojure
 ;; a line view on either side (class 6, kind 5): counts and elements through $seqn/$seqat —
 ;; the view has no kernel vec_count; the other side is a vector (kind 1) or a view (kind 5)
@@ -157,18 +176,23 @@ pcompare (:19319) — before `(wasm/set! n (kernel/vec_count a))` (the class-6 t
       (wasm/br l)))
   (wasm/return 0))
 ```
+
 nclass (:3565) — beside the `(wasm/when (kvecp x) ...)` arm, same answer:
+
 ```clojure
 (wasm/when (lvp x)
   (wasm/return (scat (mklit (wasm/i64-const "0x2e6572756a6f6c63") (wasm/i64-const "0x7265502e676e616c") 16)
                      (mklit (wasm/i64-const "0x56746e6574736973") (wasm/i64-const "0x726f746365") 13))))   ;; clojure.lang.PersistentVector
 ```
+
 leg_ifnp (:24338) — first arm:
+
 ```clojure
 (wasm/when (lvp f) (wasm/return 1))   ;; a line view is a fn of one arg: (lines i) — the call rides $vs1_get3 into core's -c2-get3 kind-5 arm
 ```
 
 ## Verify-on-J list
+
 - litkind/leg_collp: answered by construction locally (bake/other) — re-confirm
   in the src session by reading the def, no edit expected.
 - `pcall2`'s exact defn shape (:19118) — confirm it is `(leg_W2 f a b)`-style

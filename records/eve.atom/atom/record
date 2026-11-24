@@ -3,7 +3,7 @@ name eve.atom/atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:039ec9daf4c0e5a3a7ec6756da75a9836d2e2cda55a3057ec14b0f71a7e970f4 550
 module meta meta.wasm sha256:ce5ef4c247a7593d588993a20856e46ff93bae0857ddb8310e4eaafdf92f18d2 1048 kind=0
-module fn fn.wasm sha256:8f302c1b2703df0d6b65767f9c2687f54f90aec4f1e79cbc264869f24cf89fdb 3313 kind=1 arity=65 rest=1
+module fn fn.wasm sha256:083fda468b4a8ec60a9aa52121d523f7a761ad26c7b5fccfe0d152aa56ba3b38 3219 kind=1 arity=65 rest=1
 leaf meta 0 "eve.atom/atom"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -50,32 +50,31 @@ leaf fn 23 "atom"
 leaf fn 24 "eve.atom/MmapAtomDomain--vs-shape"
 leaf fn 25 "\x02:vs-lay--965737891"
 leaf fn 26 "vs.core/rt-struct-alloc-t"
-leaf fn 27 "vs.core/rt-dbl-bits"
-leaf fn 28 "vs.core/rt-struct-set-mut"
-leaf fn 29 "vs.core/rt-win-open"
-leaf fn 30 "vs.core/rt-win-q1"
-leaf fn 31 "vs.core/rt-win-q2"
-leaf fn 32 "assoc"
-leaf fn 33 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 34 "/"
-leaf fn 35 "name"
-leaf fn 36 "cons"
-leaf fn 37 "seq-rest"
-leaf fn 38 "vs.interop/java-str"
-leaf fn 39 "__anon__/"
-leaf fn 40 "eve.atom/anon-counter"
-leaf fn 41 "vs.core/num-inc"
-leaf fn 42 "swap!"
-leaf fn 43 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf fn 44 "vs.core/rt-ptab-call1"
-leaf fn 45 "eve.atom/IEveAtom--vs-t--domain-state"
-leaf fn 46 "eve.atom/MmapAtom--vs-shape"
-leaf fn 47 "\x02:vs-lay--1739884453"
-leaf fn 48 "eve.atom/plain-deref"
-leaf fn 49 "eve.atom/create-mmap-atom!"
+leaf fn 27 "vs.core/rt-struct-set-mut"
+leaf fn 28 "vs.core/rt-win-open"
+leaf fn 29 "vs.core/rt-win-q1"
+leaf fn 30 "vs.core/rt-win-q2"
+leaf fn 31 "assoc"
+leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 33 "/"
+leaf fn 34 "name"
+leaf fn 35 "cons"
+leaf fn 36 "seq-rest"
+leaf fn 37 "vs.interop/java-str"
+leaf fn 38 "__anon__/"
+leaf fn 39 "eve.atom/anon-counter"
+leaf fn 40 "vs.core/num-inc"
+leaf fn 41 "swap!"
+leaf fn 42 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
+leaf fn 43 "vs.core/rt-ptab-call1"
+leaf fn 44 "eve.atom/IEveAtom--vs-t--domain-state"
+leaf fn 45 "eve.atom/MmapAtom--vs-shape"
+leaf fn 46 "\x02:vs-lay--1739884453"
+leaf fn 47 "eve.atom/plain-deref"
+leaf fn 48 "eve.atom/create-mmap-atom!"
 inline eve.atom/atom-name
 inline eve.atom/lookup-or-create-mmap-atom!
 inline eve.atom/parse-persistent-atom-args
 inline eve.atom/resolve-heap-domain
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

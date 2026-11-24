@@ -2,11 +2,11 @@ vs-record 1
 name clo-c995935d3d8cb42a
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:aba16938dda4f54d3fa6496697aa668e6841319043cf7274426b1ddd3c236533 289
-order 1011061
+order 1011076
 module clo-c995935d3d8cb42a clo-c995935d3d8cb42a.wasm sha256:2b839c52789e38c85b6f1e282e9cbc56c036c4ae43e17afcee4e66a5c181b4e6 405 kind=1 cid=clo-c995935d3d8cb42a capc=1 argc=1 arity=66
 leaf clo-c995935d3d8cb42a 0 "eve.flat.chunk/writer-cx-of"
 leaf clo-c995935d3d8cb42a 1 "\x02:sym"
 leaf clo-c995935d3d8cb42a 2 "get"
 leaf clo-c995935d3d8cb42a 3 "contains?"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

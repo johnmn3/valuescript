@@ -3,7 +3,7 @@ name eve.codec/ref->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:368acb6c7327856fc5fbeea04a94c38ba25068a934ea5fa2ace34f7a4b052862 375
 module meta meta.wasm sha256:9bed948b3ec690b5f50c4762d5f22721aafbfd1e2b1779e01ecd6dbd32208ed6 886 kind=0
-module fn fn.wasm sha256:5015b972a2fe770aa5ac8ea01669b8590f0f17baa3d9ff30409ade2449a0058d 3178 kind=1 arity=65
+module fn fn.wasm sha256:a6aaf0958b0b92f8ee5264eedf6b188cba78e98d820b2b58100956bca5ac08ff 3834 kind=1 arity=65
 leaf meta 0 "eve.codec/ref->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,18 +40,20 @@ leaf fn 15 "eve.codec/TAG-REF"
 leaf fn 16 "byte-array"
 leaf fn 17 "eve.codec/MAGIC-0"
 leaf fn 18 "vs.core/num-ubyte"
-leaf fn 19 "aset"
-leaf fn 20 "eve.codec/MAGIC-1"
-leaf fn 21 "eve.deftype-proto.serialize/ref-table"
-leaf fn 22 "\x02:realm"
-leaf fn 23 "get"
-leaf fn 24 "vs.core/num-long"
-leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "vs.core/num-add"
+leaf fn 19 "vs.core/rt-store!"
+leaf fn 20 "vs.core/rt-acc-set"
+leaf fn 21 "aset"
+leaf fn 22 "eve.codec/MAGIC-1"
+leaf fn 23 "eve.deftype-proto.serialize/ref-table"
+leaf fn 24 "\x02:realm"
+leaf fn 25 "get"
+leaf fn 26 "vs.core/num-long"
+leaf fn 27 "vs.core/rt-lng-bits"
+leaf fn 28 "vs.core/num-add"
 inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.deftype-proto.serialize/ref-realm
 inline eve.deftype-proto.serialize/refuse-reference!
 inline eve.deftype-proto.serialize/shared-domain?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

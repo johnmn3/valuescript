@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 357 2 2 18 2 31 vs.ir/-ir-hex32
+388 2 -39 42 -39 69
+535 2 2 18 2 31 vs.ir/-ir-hex32
 536 2 2 32 2 45 vs.ir/-ir-hex32
 715 2 2 13 2 46
 722 2 2 47 2 60 vs.ir/-ir-hex32

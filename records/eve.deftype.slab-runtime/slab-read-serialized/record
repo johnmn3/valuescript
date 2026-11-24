@@ -3,7 +3,7 @@ name eve.deftype.slab-runtime/slab-read-serialized
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:61c934714b90fc1d632250e28384cf43acc8e34dd18255f435748e0c52f2956c 475
 module meta meta.wasm sha256:8826540db63b64ccf2e2cd426c2749caf3b90f1196ffc1d0c139b24cb6a566a6 972 kind=0
-module fn fn.wasm sha256:3d18c6f3ca14ec508b9b8352754e4d3b1b820d11750c8b4db7752da53a23aa72 5745 kind=1 arity=67
+module fn fn.wasm sha256:7bbf0c29d516b67e877c13c8f793a72a383ae2ce3efda4346b51dd8929d851fa 10260 kind=1 arity=67
 leaf meta 0 "eve.deftype.slab-runtime/slab-read-serialized"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,17 +26,17 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-band"
-leaf fn 5 "vs.core/num-zero?"
-leaf fn 6 "mmap/load-i32"
-leaf fn 7 "mmap/i32"
-leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 9 "vs.core/num-not-equals"
-leaf fn 10 "vs.core/num-ushr"
-leaf fn 11 "byte-array"
-leaf fn 12 "vs.core/num-lt"
-leaf fn 13 "mmap/u8"
-leaf fn 14 "vs.core/num-ubyte"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 8 "vs.core/num-not-equals"
+leaf fn 9 "byte-array"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "mmap/u8"
+leaf fn 12 "vs.core/num-ubyte"
+leaf fn 13 "vs.core/rt-store!"
+leaf fn 14 "vs.core/rt-acc-set"
 leaf fn 15 "aset"
 leaf fn 16 "vs.core/num-inc"
 leaf fn 17 "eve.deftype-proto.alloc/-sio-read-bytes"
@@ -45,4 +45,4 @@ inline eve.codec/decode
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

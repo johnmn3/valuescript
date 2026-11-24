@@ -2,8 +2,7 @@ vs-record 1
 name vs.macros/flag-from-map
 source src/vs/macros.vs
 span sha256:cd87f0e4be7c34e694b72ccb05940303dd7161073aa4b9e8ca6a369a5c42226e 1051
-order 410
-module fn fn.wasm sha256:5a62a5cc490e946a715a7d5ffc154f5ad375c3b7b7911808de0b4fc6e97d182f 4260 kind=1
+module fn fn.wasm sha256:867f062e349f853a680ba29f5be9141a1669b038ea4b652732bb66c584bb6e08 5037 kind=1
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
 leaf fn 2 "vs.form-runtime/formCount"
@@ -16,11 +15,13 @@ leaf fn 8 "sequential"
 leaf fn 9 "no-fuse"
 leaf fn 10 "associative"
 leaf fn 11 "vs.macros/-vec6"
-leaf fn 12 "aset"
-leaf fn 13 "vs.macros/-defined?"
-leaf fn 14 "fn?"
-leaf fn 15 "vs.form-runtime/isNumberForm"
-leaf fn 16 "aget"
+leaf fn 12 "vs.core/rt-store!"
+leaf fn 13 "vs.core/rt-acc-set"
+leaf fn 14 "aset"
+leaf fn 15 "vs.macros/-defined?"
+leaf fn 16 "fn?"
+leaf fn 17 "vs.form-runtime/isNumberForm"
+leaf fn 18 "aget"
 inline vs.macros/-fusion-flag-names
 inline vs.macros/-in-arr?
 inline vs.macros/-js-get
@@ -28,4 +29,4 @@ inline vs.macros/-js-obj?
 inline vs.macros/-obj-set
 inline vs.macros/-truthy?
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

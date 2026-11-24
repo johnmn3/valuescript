@@ -22,9 +22,9 @@ persistent vectors with the identical operation order.
 
 ## Verification
 
-| parameters | result |
-|---|---|
-| N=1000 steps | **all 8 cells print `-0.169075164` / `-0.169087605`** (identical bytes) |
+| parameters                 | result                                                                                                                         |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| N=1000 steps               | **all 8 cells print `-0.169075164` / `-0.169087605`** (identical bytes)                                                        |
 | N=50,000,000 (C reference) | `-0.169075164` / `-0.169059907` — **both match the Benchmarks Game's published energies**, validating the reference externally |
 
 Porting note: the first reference run printed −0.169086130 —

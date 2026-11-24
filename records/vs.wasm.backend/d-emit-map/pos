@@ -1,18 +1,22 @@
 == fn
 vs-pos 1 relative
-412 2 4 11 4 30
-421 2 4 3 7 95
-423 2 5 31 5 59
-432 2 -7 52 -7 81 vs.wasm.backend/conj-all
-692 2 4 3 7 95
-694 2 6 33 6 61
-703 2 6 14 6 62 vs.wasm.backend/conj-all
-963 2 4 3 7 95
-965 2 7 26 7 39
-972 2 7 14 7 83 vs.wasm.backend/call-fi
-974 2 7 40 7 82
-978 2 7 62 7 81
-985 2 7 40 7 82
-992 2 7 14 7 83 vs.wasm.backend/call-fi
-1014 2 7 5 7 94
-1033 0 0 0 0 0
+b0+19 2 4 11 4 30 vs.jit-wasm/map-count
+b0+31 2 4 3 7 95
+b0+33 2 5 31 5 59
+b0+39 2 5 12 5 60 vs.wasm.backend/conj-all
+b0+272 2 4 3 7 95
+b0+274 2 6 33 6 61
+b0+280 2 6 14 6 62 vs.wasm.backend/conj-all
+b0+513 2 4 3 7 95
+b0+515 2 7 26 7 39
+b0+519 2 7 14 7 83 vs.wasm.backend/call-fi
+b0+521 2 7 40 7 82
+b0+525 2 7 62 7 81 vs.jit-wasm/uni-zipmap-off
+b0+531 2 7 40 7 82
+b0+535 2 7 14 7 83 vs.wasm.backend/call-fi
+b0+551 2 7 5 7 94
+b0+561 0 0 0 0 0
+== clo-7e834685c97de395
+vs-pos 1 relative
+b0+50 2 4 3 7 95
+b0+57 0 0 0 0 0

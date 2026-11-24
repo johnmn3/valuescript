@@ -3,7 +3,7 @@ name eve.hamt-util/read-u32le
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:28466e752196d39266f3dce914b37aec22a04c3a76759b8055531a4cc51aab6d 152
 module meta meta.wasm sha256:dbfceb938e99514defe49afb8b9d43ec896283fa1acc0b19fe3fed87d68da6a2 725 kind=0
-module fn fn.wasm sha256:1d4b6757c5a24dcffcce3a54ef1a8eccf16f6f3c4a1f6fefedffc3e60ee6e02c 2511 kind=1 arity=66
+module fn fn.wasm sha256:a809b8fb247fbf717465377acb051838f48fff09892edc85d19358c3c059239a 4507 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/read-u32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,10 +22,10 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
-leaf fn 2 "vs.core/num-band"
+leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-long"
 inline eve.hamt-util/ubyte
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

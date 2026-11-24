@@ -1183,8 +1183,19 @@
                                                           (-list2 (-sym "quote") (-make-vector sigs)))))
                      ps4 (if (nil? trail) ps3 (-acc-push ps3 trail))]
                  (-make-vector ps4))]
-    (vs.reader/__vs-attachMeta name (-make-map (defn-meta-entries pieces)))
-    name))
+    ;; THE SOURCE'S NAME IS NOT WRITTEN (C11 unit 7, 2026-11-23): the meta goes on a FRESH symbol of the same name, the
+    ;; source name's own reader meta copied under it first, and the expansion is written with that one. Attaching onto
+    ;; the source's symbol put {:arglists …} on the defn FORM the analyzer had already noted (agg-note-def!), so every
+    ;; defn read afterwards as one written with name metadata — macros.vs -agg-splice-spine-ok? refused it as a stage, and
+    ;; no stage spliced at a real site. MEASURED in THE SESSION on the :redef dev image of CP17's records: (defn q2 [x] x)
+    ;; read nil name meta before expand-defn and ({:arglists ([x])}) after; the agg-defs entry of (defn rowr [r] …)
+    ;; carried it and KEPT its site, the same entry with the read form SPLICED (specs/fold-fix/probes/c11/spl2.vs:
+    ;; 1,201 B a row against 49 for pre-built pairs).
+    (let [own (vs.core/rt-reader-meta-form name)
+          nm (vs.reader-host/sym (reader-symbol-name name) (reader-symbol-ns name))]
+      (if (if (-truthy? own) (form-map? own) false) (vs.reader/__vs-attachMeta nm own) nil)
+      (vs.reader/__vs-attachMeta nm (-make-map (defn-meta-entries pieces)))
+      nm)))
 
 ;; shared by defn and defn- (the var's metadata — :private, :arglists, the
 ;; docstring, the attr-maps — is the analyzer's: analyzer.vs defn-meta-form, UP1 A5;
@@ -1193,15 +1204,15 @@
   (let [b    (defn-strip-doc-meta bodies)
         head (-fnth b 0)]
     (if (vs.form-runtime/isVector head)
-      (let [body (defn-cond-body (-tail-of b 1))]
-        (defn-name-meta name bodies)
-        (-list3 (-sym "def") name
-          (-list4 (-sym "fn") name head
+      (let [body (defn-cond-body (-tail-of b 1))
+            nm (defn-name-meta name bodies)]
+        (-list3 (-sym "def") nm
+          (-list4 (-sym "fn") nm head
                                      (one-or-do body))))
       (if (vs.form-runtime/isList head)
-        (do (defn-name-meta name bodies)
-            (-list3 (-sym "def") name
-              (-make-list (-acc-into (-acc2 (-sym "fn") name) (defn-strip-trail-meta b)))))
+        (let [nm (defn-name-meta name bodies)]
+            (-list3 (-sym "def") nm
+              (-make-list (-acc-into (-acc2 (-sym "fn") nm) (defn-strip-trail-meta b)))))
         (-throw-err "defn expects parameter vector or arity list")))))
 
 ;; a multi-arity defn's trailing attr-map — after its arity lists — is the var's metadata (Clojure's defn), not an
@@ -1435,15 +1446,59 @@
         ;; so the head falls through to unknown like any unexpanded call.
         (-vec2 "unknown" nil)))))
 
+;; THE CANONICAL FORM's context (U2.2 CF; canonical_form_test.vs ctx-in-auto-explain): every reduce-shaped spelling names
+;; its CTX — reduce :reduce, transduce :transduce, into / mapv / filterv :into, run! / doseq :run — else nil
+(defn- -explain-ctx [e]
+  (let [head (-form-head-name e)
+        n (if (vs.form-runtime/isList e) (vs.form-runtime/formCount e) 0)]
+    (cond
+      (and (-val-eq head "reduce") (or (= n 3) (= n 4))) "reduce"
+      (and (-val-eq head "transduce") (or (= n 4) (= n 5))) "transduce"
+      (and (-val-eq head "into") (or (= n 3) (= n 4))) "into"
+      (and (or (-val-eq head "mapv") (-val-eq head "filterv")) (>= n 3)) "into"
+      (and (-val-eq head "run!") (= n 3)) "run"
+      (-val-eq head "doseq") "run"
+      :else nil)))
+;; a step (map|filter|remove|keep f C) of a reduce's source chain, else false
+(defn- -explain-step? [c]
+  (let [h (-form-head-name c)]
+    (if (and (vs.form-runtime/isList c) (= (vs.form-runtime/formCount c) 3))
+      (or (-val-eq h "map") (-val-eq h "filter") (-val-eq h "remove") (-val-eq h "keep"))
+      false)))
+;; the canonical form itself, (rt-reduce CTX SRC XF RF INIT), for the two spellings that carry all five parts: a
+;; seeded reduce over a chain of at least one step (XF their (comp …) in the order an element meets them, SRC the
+;; chain's base) and a seeded transduce (XF as written); else nil (the form prints as before, its CTX in the meta)
+(defn- -explain-cf [e ctx]
+  (let [n (vs.form-runtime/formCount e)]
+    (cond
+      (and (-val-eq ctx "reduce") (= n 4))
+      (loop [c (-fnth e 3) steps (-acc0) k 0]
+        (if (-explain-step? c)
+          (recur (-fnth c 2) (-acc-push steps (-list2 (-fnth c 0) (-fnth c 1))) (+ k 1))
+          (if (= k 0)
+            nil
+            (let [sl (-make-list steps)
+                  xf (loop [i (- k 1) a (-acc1 (-sym "comp"))]
+                       (if (< i 0) a (recur (- i 1) (-acc-push a (-fnth sl i)))))]
+              (-list6 (-sym "rt-reduce") (-kw "reduce") c (-make-list xf) (-fnth e 1) (-fnth e 2))))))
+      (and (-val-eq ctx "transduce") (= n 5))
+      (-list6 (-sym "rt-reduce") (-kw "transduce") (-fnth e 4) (-fnth e 1) (-fnth e 2) (-fnth e 3))
+      :else nil)))
+
 (defn expand-auto-explain [e]
   (let [head (-form-head-name e)
-        rewritten (if (and (-truthy? head) (builtin-macro-name? head) (builtin-macro-form? head e))
-                    (expand-by-name head e)
-                    e)
+        ctx (-explain-ctx e)
+        cf (if (nil? ctx) nil (-explain-cf e ctx))
+        rewritten (if (not (nil? cf))
+                    cf
+                    (if (and (-truthy? head) (builtin-macro-name? head) (builtin-macro-form? head e))
+                      (expand-by-name head e)
+                      e))
         q (-list2 (-sym "quote") rewritten)]
     (if (or (vs.form-runtime/isList rewritten) (vs.form-runtime/isVector rewritten)
             (form-map? rewritten) (vs.reader-host/isSet rewritten))
-      (let [dm (-explain-meta e)]
+      (let [dm0 (-explain-meta e)
+            dm (if (and (-val-eq (-fnth dm0 0) "unknown") (not (nil? ctx))) (-vec2 ctx nil) dm0)]
         (-list3 (vs.reader-host/sym "with-meta" "clojure.core") q
                 (-make-map (-vec4 (vs.reader-host/keyword "dispatch" "vs") (-kw (-fnth dm 0))
                                   (vs.reader-host/keyword "warning" "vs") (-fnth dm 1)))))
@@ -6026,20 +6081,19 @@
 ;; out of the block loop, a subvec continuation; the emitted shape is measured only by the post-landing bench.
 ;; rg = -agg-loop's [detail kinds fns tab k tier splice] (its splice reaches this arm's row as the other two arms');
 ;; sv = [wp x] (AT MOST 7 FIXED PARAMS, see -agg-extract-3)
+(declare -agg-byte-row)
 (defn- -agg-window-arm [rg site wrapped helper sv]
   (let [kinds (-fnth rg 1) fns (-fnth rg 2) tab (-fnth rg 3) k (-fnth rg 4)
         wp (-fnth sv 0) x (-fnth sv 1)
         v (-agg-t "wv" k) lo (-agg-t "wlo" k) hi (-agg-t "whi" k) h0 (-agg-t "wh0" k) h1 (-agg-t "wh1" k)
         h (-agg-t "wh" k) l (-agg-t "wl" k) l1 (-agg-t "wl1" k) r (-agg-t "wr" k)
         finish (if wrapped (-agg-promote-form tab) (-list2 (-agg-pscr "to-transient!") tab))
-        row (-agg-row rg
-                      (-vec3 (-agg-deopt-form site kinds fns tab wrapped
-                                              (-list4 (vs.reader-host/sym "prog-h-lzpvcells" "vs.core") v
-                                                      (-list3 (-core-sym "+") (-list3 (-core-sym "*") 4096 h) l)
-                                                      hi))
-                             (-list2 (-sym "recur") (-list2 (-core-sym "inc") l))
-                             helper)
-                      0 x)
+        wdeopt (-agg-deopt-form site kinds fns tab wrapped
+                                (-list4 (vs.reader-host/sym "prog-h-lzpvcells" "vs.core") v
+                                        (-list3 (-core-sym "+") (-list3 (-core-sym "*") 4096 h) l)
+                                        hi))
+        wnext (-list2 (-sym "recur") (-list2 (-core-sym "inc") l))
+        row (-agg-row rg (-vec3 wdeopt wnext helper) 0 x)
         inner (-list3 (-sym "loop") (-vec2 l (-list4 (-sym "if") (-list3 (-core-sym "=") h h0)
                                                     (-list3 (-core-sym "bit-and") lo 4095) 0))
                       (-list4 (-sym "if") (-list3 (-core-sym "<") l l1)
@@ -6071,6 +6125,557 @@
                     (-list3 (-sym "loop") (-vec2 h h0)
                             (-list4 (-sym "if") (-list3 (-core-sym "<=") h h1) block finish))
                     finish))))
+
+;; ══ THE BYTE ROW (C11 lane A2, 2026-11-23) ═══════════════════════════════════════════════════════════════════════════
+;; A spliced site's row compiled to byte reads of the line's own bytes: no line string, no key string, no stage call.
+;; Operator, 2026-11-22: "programs never ask to be parallelized... It's auto." — so nothing here is spelled by the
+;; program: the row is derived from the spliced stage (-agg-splice-of's descriptor) whenever the stage reads its line
+;; ONLY through the ops this compiler serves, and every other stage keeps today's row, by construction (the compiler
+;; answers nil and the arm emits what it emitted before).
+;; Two passes over the stage body, both at macro time:
+;;   1. -wc-norm: A-normal form. Every let binder renamed fresh (no capture), a call of one of the stage's closure
+;;      defns (sd item 4 — every one guarded by its C-9 capture check at the site) inlined with its params renamed,
+;;      every non-atomic argument bound to a fresh local in evaluation order, an `if` in value position pushed into
+;;      tail position (its context written into both branches). The result is T ::= (let [x S] T) | (if a T T) | [a a],
+;;      S ::= a | (op a …), a an atom.
+;;   2. -wc-comp: each local a descriptor — [:w ws we] a byte window of the leaf; [:i f ws] / [:j f ws] the absolute
+;;      byte offset of an ASCII char found in window ws (index-of's answer), or just past it (its inc); [:l x] a Long;
+;;      [:n k] an integer literal; [:c x] a char's byte (-1: none); [:ch k] an ASCII char literal; [:s "lit"]; [:b x];
+;;      [:nil]. The served ops: str/index-of (one ASCII char), subs (a literal start over an ASCII prefix, or an index
+;;      of the same window), parse-long, first, =, not, and Long arithmetic and comparison. Anything else — an op, an
+;;      escape of a window to a call, a non-window key, a non-Long value — answers nil: the site keeps today's row.
+;; SEMANTICS. The compiled row answers true to DEOPT: a byte it does not model (a non-ASCII char where a char index
+;; would differ from a byte index, a parse-long the 18-digit loop does not take, an index-of that finds nothing, a subs
+;; out of order, a key the table's probe refuses) sends the arm's deopt continuation from THIS row — the rows before it are in
+;; the table, the generic step runs this row and the rest, so every answer and every exception is the generic path's.
+;; Indices are byte offsets; an index only ever reaches a subs of the window it was found in, at an ASCII char's own
+;; offset or one past it, so a byte offset and the char offset Clojure's subs reads cut the same substring.
+;; The key reaches the table by its bytes (vs.ThreadUnsafePscr/probe, tier 2's own door — -wc-comp's tail), made a string
+;; once per distinct key; a window key and its string key are one entry (W3 C8's mixed-table invariant).
+(defn- -wc-sym [k c] (-sym (str "wc" c "__agg" k)))
+(defn- -wc-sub [x suffix] (-sym (str (reader-symbol-name x) suffix)))
+(defn- -wc-kw [d] (-fnth d 0))
+
+(defn- -wc-atom? [x]
+  (cond
+    (vs.form-runtime/isList x) false
+    (vs.form-runtime/isVector x) false
+    (form-map? x) false
+    (vs.reader-host/isSet x) false
+    :else true))
+
+;; contexts: [:let x R] — plugged e is (let [x e] R); [:if T E] — (if e T E); [:tail] — e itself, a vector of 2 atoms
+(defn- -wc-plug [e C c]
+  (cond
+    (-kw-is? (-fnth C 0) "tail")
+    (if (vs.form-runtime/isVector e) (if (= (vs.form-runtime/formCount e) 2) (-vec2 e c) nil) nil)
+    (vs.form-runtime/isVector e) nil
+    (-kw-is? (-fnth C 0) "let")
+    (-vec2 (-list3 (-sym "let") (-vec2 (-fnth C 1) e) (-fnth C 2)) c)
+    (-wc-atom? e)
+    (-vec2 (-list4 (-sym "if") e (-fnth C 1) (-fnth C 2)) c)
+    :else
+    (let [k (-fnth C 3)
+          t (-wc-sym k c)]
+      (-vec2 (-list3 (-sym "let") (-vec2 t e) (-list4 (-sym "if") t (-fnth C 1) (-fnth C 2))) (+ c 1)))))
+
+;; a head this compiler may name: bare, clojure.core's, or clojure.string's through its str / clojure.string spelling
+;; (macros.vs -f1-window-head?'s table); a special form or a local is refused by the op table below (no entry)
+(defn- -agg-head-core-ish? [h]
+  (let [q (reader-symbol-ns h)]
+    (if (nil? q) true (if (-val-eq q "clojure.core") true (if (-val-eq q "str") true (-val-eq q "clojure.string"))))))
+
+(declare -wc-norm)
+
+;; the arguments of f from i, each non-atom bound to a fresh local before the call (left to right: the local of
+;; argument i is bound outside the computation of argument i+1); acc the atoms so far, as a vector form
+(defn- -wc-args [f i acc C cx c]
+  (let [n (vs.form-runtime/formCount f)]
+    (if (< i n)
+      (let [a (-fnth f i)]
+        (if (-wc-atom? a)
+          (-wc-args f (+ i 1) (-form-conj acc a) C cx c)
+          (let [t (-wc-sym (-fnth cx 0) c)
+                r (-wc-args f (+ i 1) (-form-conj acc t) C cx (+ c 1))]
+            (if (nil? r) nil (-wc-norm a (-vec3 (-kw "let") t (-fnth r 0)) cx (-fnth r 1))))))
+      (-wc-plug (if (vs.form-runtime/isVector f) acc (-make-list (-acc-from acc 0))) C c))))
+
+;; (let [b0 i0 b1 i1 …] body) from binding i: each binder renamed fresh in what follows it
+(defn- -wc-let [bs i body C cx c]
+  (if (< i (vs.form-runtime/formCount bs))
+    (let [nm (-fnth bs i)
+          init (-fnth bs (+ i 1))]
+      (if (if (-agg-sym? nm) (< (+ i 1) (vs.form-runtime/formCount bs)) false)
+        (let [y (-wc-sym (-fnth cx 0) c)
+              more (-make-vector (-acc-from bs (+ i 2)))
+              rest (-agg-subst (-list3 (-sym "let") more body) nm y)
+              r (-wc-let (-fnth rest 1) 0 (-fnth rest 2) C cx (+ c 1))]
+          (if (nil? r) nil (-wc-norm init (-vec3 (-kw "let") y (-fnth r 0)) cx (-fnth r 1))))
+        nil))
+    (-wc-norm body C cx c)))
+
+;; the closure defn of a bare head, or nil: cx = [k cnames cforms depth]
+(defn- -wc-closure [h cx]
+  (if (-agg-sym? h)
+    (let [names (-fnth cx 1)
+          n (vs.form-runtime/formCount names)
+          nm (reader-symbol-name h)]
+      (loop [i 0]
+        (if (< i n)
+          (if (-val-eq (-fnth names i) nm) (-agg-defn-parts (-fnth (-fnth cx 2) i)) (recur (+ i 1)))
+          nil)))
+    nil))
+
+;; a call of a closure defn: (let [p0' a0 …] body') with every param renamed fresh, normalised one level deeper
+(defn- -wc-inline [f parts C cx c]
+  (let [ps (-fnth parts 1)
+        np (vs.form-runtime/formCount ps)]
+    (if (if (= np (- (vs.form-runtime/formCount f) 1)) (< (-fnth cx 3) 4) false)
+      (loop [i 0
+             bs (-acc0)
+             body (-fnth parts 2)
+             c1 c]
+        (if (< i np)
+          (let [p (-fnth ps i)]
+            (if (if (-agg-sym? p) (not (-val-eq (reader-symbol-name p) "&")) false)
+              (let [y (-wc-sym (-fnth cx 0) c1)]
+                (recur (+ i 1) (-acc-push (-acc-push bs y) (-fnth f (+ i 1))) (-agg-subst body p y) (+ c1 1)))
+              nil))
+          (-wc-norm (-list3 (-sym "let") (-make-vector bs) body) C
+                    (-vec4 (-fnth cx 0) (-fnth cx 1) (-fnth cx 2) (+ (-fnth cx 3) 1)) c1)))
+      nil)))
+
+;; e normalised under context C; answers [form c'] or nil (a shape this pass does not take)
+(defn- -wc-norm [e C cx c]
+  (cond
+    (-wc-atom? e) (-wc-plug e C c)
+    (vs.form-runtime/isVector e)
+    (if (= (vs.form-runtime/formCount e) 2) (-wc-args e 0 (-vec0) C cx c) nil)
+    (vs.form-runtime/isList e)
+    (let [n (vs.form-runtime/formCount e)
+          h (-agg-head e)]
+      (cond
+        (= n 0) nil
+        (if (-val-eq h "let") true (-val-eq h "let*"))
+        (if (if (= n 3) (vs.form-runtime/isVector (-fnth e 1)) false)
+          (if (-f1-even? (vs.form-runtime/formCount (-fnth e 1))) (-wc-let (-fnth e 1) 0 (-fnth e 2) C cx c) nil)
+          nil)
+        (-val-eq h "if")
+        (if (if (= n 3) true (= n 4))
+          (let [rt (-wc-norm (-fnth e 2) C cx c)]
+            (if (nil? rt)
+              nil
+              (let [re (-wc-norm (if (= n 4) (-fnth e 3) nil) C cx (-fnth rt 1))]
+                (if (nil? re)
+                  nil
+                  (-wc-norm (-fnth e 1) (-vec4 (-kw "if") (-fnth rt 0) (-fnth re 0) (-fnth cx 0)) cx (-fnth re 1))))))
+          nil)
+        (-val-eq h "do") (if (= n 2) (-wc-norm (-fnth e 1) C cx c) nil)
+        (reader-symbol? (-fnth e 0))
+        (let [parts (-wc-closure (-fnth e 0) cx)]
+          (if (nil? parts)
+            (if (-agg-head-core-ish? (-fnth e 0)) (-wc-args e 1 (-vec1 (-fnth e 0)) C cx c) nil)
+            (-wc-inline e parts C cx c)))
+        :else nil))
+    :else nil))
+
+;; ── pass 2 ──
+(defn- -wc-lookup [env nm]
+  (loop [i (- (vs.form-runtime/formCount env) 1)]
+    (if (< i 0)
+      nil
+      (let [e (-fnth env i)]
+        (if (-val-eq (-fnth e 0) nm) (-fnth e 1) (recur (- i 1)))))))
+
+(defn- -wc-adesc [a env]
+  (cond
+    (nil? a) (-vec1 (-kw "nil"))
+    (-strict-eq a true) (-vec2 (-kw "b") true)
+    (-strict-eq a false) (-vec2 (-kw "b") false)
+    (reader-symbol? a) (if (nil? (reader-symbol-ns a)) (-wc-lookup env (reader-symbol-name a)) nil)
+    (reader-keyword? a) nil
+    (vs.core/rt-char? a) (let [cp (vs.core/rt-ch-code a)] (if (< cp 128) (-vec2 (-kw "ch") cp) nil))
+    (analyzer-string? a) (-vec2 (-kw "s") a)
+    (-finite-num? a) (if (vs.core/rt-int32? a) (-vec2 (-kw "n") a) nil)
+    :else nil))
+
+;; a Long operand's form: [:l x] → x, [:n k] → k, else nil
+(defn- -wc-long [d] (if (-kw-is? (-wc-kw d) "l") (-fnth d 1) (if (-kw-is? (-wc-kw d) "n") (-fnth d 1) nil)))
+
+;; the ASCII byte an index-of literal names, or -1
+(defn- -wc-lit-byte [d]
+  (cond
+    (-kw-is? (-wc-kw d) "ch") (-fnth d 1)
+    (-kw-is? (-wc-kw d) "s")
+    (let [s (-fnth d 1)]
+      (if (= (vs.core/rt-strlen s) 1)
+        (let [b (vs.core/rt-str-byte-at s 0)] (if (< b 128) b -1))
+        -1))
+    :else -1))
+
+(defn- -wc-u8 [base off] (-list2 (vs.reader-host/sym "u8" "mmap") (-list3 (-sym "+") base off)))
+
+;; a subs position over window w = [:w ws we]: [abs-form checks] or nil. A literal k: k ≤ 8, the first k bytes ASCII
+;; (a char offset then equals a byte offset) and within the window; an index of the same window: its offset.
+(defn- -wc-pos [d w base]
+  (let [ws (-fnth w 1)
+        we (-fnth w 2)]
+    (cond
+      (-kw-is? (-wc-kw d) "n")
+      (let [k (-fnth d 1)]
+        (cond
+          (= k 0) (-vec2 ws (-vec0))
+          (if (> k 0) (<= k 8) false)
+          (let [abs (-list3 (-sym "+") ws k)]
+            (-vec2 abs (-make-vector (loop [j 0
+                                            a (-acc1 (-list3 (-sym "<=") abs we))]
+                                       (if (< j k)
+                                         (recur (+ j 1) (-acc-push a (-list3 (-sym "<") (-wc-u8 base (-list3 (-sym "+") ws j)) 128)))
+                                         a)))))
+          :else nil))
+      (if (-kw-is? (-wc-kw d) "i") true (-kw-is? (-wc-kw d) "j"))
+      (if (-agg-feq? (-fnth d 2) ws) (-vec2 (-fnth d 1) (-vec0)) nil)
+      :else nil)))
+
+(defn- -wc-bl [x f] (-vec3 (-kw "let") x f))
+(defn- -wc-bc [f] (-vec2 (-kw "chk") f))
+(defn- -wc-r [binds d] (-vec2 (-make-vector binds) d))
+
+(defn- -wc-arith-name? [nm]
+  (if (-val-eq nm "+") true (if (-val-eq nm "-") true (if (-val-eq nm "*") true (if (-val-eq nm "inc") true
+  (if (-val-eq nm "dec") true (if (-val-eq nm "quot") true (if (-val-eq nm "rem") true (if (-val-eq nm "mod") true
+  (if (-val-eq nm "min") true (-val-eq nm "max")))))))))))
+(defn- -wc-cmp-name? [nm]
+  (if (-val-eq nm "<") true (if (-val-eq nm ">") true (if (-val-eq nm "<=") true (if (-val-eq nm ">=") true
+  (if (-val-eq nm "zero?") true (if (-val-eq nm "pos?") true (if (-val-eq nm "neg?") true
+  (if (-val-eq nm "even?") true (-val-eq nm "odd?"))))))))))
+
+;; every argument a Long operand: their forms as an accumulator, or nil
+(defn- -wc-longs [ds]
+  (loop [i 0
+         a (-acc0)]
+    (if (< i (vs.form-runtime/formCount ds))
+      (let [f (-wc-long (-fnth ds i))]
+        (if (nil? f) nil (recur (+ i 1) (-acc-push a f))))
+      a)))
+
+;; S bound to x: [binds desc] or nil. cx2 = [k base leaf ops tab]
+(defn- -wc-simple [S x env cx2]
+  (if (-wc-atom? S)
+    (let [d (-wc-adesc S env)] (if (nil? d) nil (-wc-r (-acc0) d)))
+    (let [h (-fnth S 0)
+          nm (reader-symbol-name h)
+          q (reader-symbol-ns h)
+          strq (if (nil? q) false (if (-val-eq q "str") true (-val-eq q "clojure.string")))
+          coreq (if (nil? q) true (-val-eq q "clojure.core"))
+          n (- (vs.form-runtime/formCount S) 1)
+          ds (loop [i 1
+                    a (-acc0)]
+               (if (<= i n)
+                 (let [d (-wc-adesc (-fnth S i) env)] (if (nil? d) nil (recur (+ i 1) (-acc-push a d))))
+                 (-make-vector a)))
+          base (-fnth cx2 1)
+          d0 (if (nil? ds) nil (-fnth ds 0))
+          d1 (if (nil? ds) nil (-fnth ds 1))]
+      (cond
+        (nil? ds) nil
+        ;; a local in call position is never an op
+        (if (nil? q) (not (nil? (-wc-lookup env nm))) false) nil
+        (if (if strq (-val-eq nm "index-of") false) (= n 2) false)
+        (let [b (-wc-lit-byte d1)]
+          (if (if (-kw-is? (-wc-kw d0) "w") (>= b 0) false)
+            (let [ws (-fnth d0 1) we (-fnth d0 2)]
+              ;; a [:scan]: the byte loop with the rest of the row at the hit (not found DEOPTs) — no call in the loop
+              ;; (THE SESSION, VS_RUNG=why over the byte loop: rt-scan16 here read `SCOPE-OPEN … first-impure=call:
+              ;; vs.core/rt-scan16`, a scope opened each iteration)
+              (-wc-r (-acc1 (-make-vector (-acc6 (-kw "scan") x ws we b base)))
+                     (-vec3 (-kw "i") x ws)))
+            nil))
+        (not coreq) nil
+        (if (-val-eq nm "subs") (if (= n 2) true (= n 3)) false)
+        (if (-kw-is? (-wc-kw d0) "w")
+          (let [p1 (-wc-pos d1 d0 base)
+                p2 (if (= n 3) (-wc-pos (-fnth ds 2) d0 base) (-vec2 (-fnth d0 2) (-vec0)))]
+            (if (if (nil? p1) true (nil? p2))
+              nil
+              (let [xa (-wc-sub x "a") xb (-wc-sub x "b")
+                    a (-acc-into (-acc-into (-acc0) (-make-vector (loop [j 0 a (-acc0)]
+                                                                     (if (< j (vs.form-runtime/formCount (-fnth p1 1)))
+                                                                       (recur (+ j 1) (-acc-push a (-wc-bc (-fnth (-fnth p1 1) j))))
+                                                                       a))))
+                                 (-make-vector (loop [j 0 a (-acc0)]
+                                                 (if (< j (vs.form-runtime/formCount (-fnth p2 1)))
+                                                   (recur (+ j 1) (-acc-push a (-wc-bc (-fnth (-fnth p2 1) j))))
+                                                   a))))]
+                (-wc-r (-acc-push (-acc-push (-acc-push a (-wc-bl xa (-fnth p1 0))) (-wc-bl xb (-fnth p2 0)))
+                                  (-wc-bc (-list3 (-sym "<=") xa xb)))
+                       (-vec3 (-kw "w") xa xb)))))
+          nil)
+        ;; parse-long: an optional `-`, then 1 to 18 ASCII digits (no overflow), else DEOPT (`+`, an empty window, more
+        ;; digits, a non-digit: the generic step answers those rows). No `if` yields a number: a numeric `if` merges boxed
+        ;; values, and every arithmetic past it leaves the rung (MEASURED on probe pair ead13b7e, specs/fold-fix/probes/a2/
+        ;; lr2.vs: 34.6 class-3 boxes a row, 1,671 B a row, while the same row's control flow branched on booleans only
+        ;; would box none) — the sign is a [:case], the digits a [:parse] loop whose exit is the rest of the row
+        (if (-val-eq nm "parse-long") (= n 1) false)
+        (if (-kw-is? (-wc-kw d0) "w")
+          (let [ws (-fnth d0 1) we (-fnth d0 2)
+                xc (-wc-sub x "c") xs (-wc-sub x "s") xm (-wc-sub x "m")]
+            (-wc-r (-acc4 (-wc-bc (-list3 (-sym "<") ws we))
+                          (-wc-bl xc (-wc-u8 base ws))
+                          (-vec2 (-kw "bail") (-list3 (-sym "=") xc 43))
+                          (-vec4 (-kw "case") (-list3 (-sym "=") xc 45)
+                                 (-make-vector (-acc5 (-wc-bl xs (-list3 (-sym "+") ws 1))
+                                                      (-wc-bc (-list3 (-sym "<") xs we))
+                                                      (-wc-bc (-list3 (-sym "<=") (-list3 (-sym "-") we xs) 18))
+                                                      (-make-vector (-acc5 (-kw "parse") xm xs we base))
+                                                      (-wc-bl x (-list3 (-core-sym "-") 0 xm))))
+                                 (-make-vector (-acc3 (-wc-bc (-list3 (-sym "<=") (-list3 (-sym "-") we ws) 18))
+                                                      (-make-vector (-acc5 (-kw "parse") xm ws we base))
+                                                      (-wc-bl x xm)))))
+                   (-vec2 (-kw "l") x)))
+          nil)
+        ;; first: the first byte, an ASCII char; an empty window or a non-ASCII byte DEOPTs
+        (if (-val-eq nm "first") (= n 1) false)
+        (if (-kw-is? (-wc-kw d0) "w")
+          (let [ws (-fnth d0 1) we (-fnth d0 2)]
+            (-wc-r (-acc3 (-wc-bc (-list3 (-sym "<") ws we))
+                          (-wc-bl x (-wc-u8 base ws))
+                          (-wc-bc (-list3 (-sym "<") x 128)))
+                   (-vec2 (-kw "c") x)))
+          nil)
+        (if (-val-eq nm "=") (= n 2) false)
+        (cond
+          (if (-kw-is? (-wc-kw d0) "c") (-kw-is? (-wc-kw d1) "ch") false)
+          (-wc-r (-acc1 (-wc-bl x (-list3 (-sym "=") (-fnth d0 1) (-fnth d1 1)))) (-vec2 (-kw "b") x))
+          (if (-kw-is? (-wc-kw d0) "ch") (-kw-is? (-wc-kw d1) "c") false)
+          (-wc-r (-acc1 (-wc-bl x (-list3 (-sym "=") (-fnth d1 1) (-fnth d0 1)))) (-vec2 (-kw "b") x))
+          (if (-kw-is? (-wc-kw d0) "b") (-kw-is? (-wc-kw d1) "b") false)
+          (-wc-r (-acc1 (-wc-bl x (-list3 (-core-sym "=") (-fnth d0 1) (-fnth d1 1)))) (-vec2 (-kw "b") x))
+          (if (nil? (-wc-long d0)) false (not (nil? (-wc-long d1))))
+          (-wc-r (-acc1 (-wc-bl x (-list3 (-core-sym "=") (-wc-long d0) (-wc-long d1)))) (-vec2 (-kw "b") x))
+          :else nil)
+        (if (-val-eq nm "not") (if (= n 1) (-kw-is? (-wc-kw d0) "b") false) false)
+        (-wc-r (-acc1 (-wc-bl x (-list2 (-core-sym "not") (-fnth d0 1)))) (-vec2 (-kw "b") x))
+        (if (-val-eq nm "inc") (if (= n 1) (-kw-is? (-wc-kw d0) "i") false) false)
+        (-wc-r (-acc1 (-wc-bl x (-list3 (-sym "+") (-fnth d0 1) 1))) (-vec3 (-kw "j") x (-fnth d0 2)))
+        (if (> n 0) (-wc-arith-name? nm) false)
+        (let [a (-wc-longs ds)]
+          (if (nil? a) nil (-wc-r (-acc1 (-wc-bl x (-make-list (-acc-into (-acc1 (-core-sym nm)) (-make-vector a)))))
+                                  (-vec2 (-kw "l") x))))
+        (if (> n 0) (-wc-cmp-name? nm) false)
+        (let [a (-wc-longs ds)]
+          (if (nil? a) nil (-wc-r (-acc1 (-wc-bl x (-make-list (-acc-into (-acc1 (-core-sym nm)) (-make-vector a)))))
+                                  (-vec2 (-kw "b") x))))
+        :else nil))))
+
+;; the binds around body: [:let x f] → (let [x f] …); [:chk f] → (if f … true) — true is the row's DEOPT answer;
+;; [:bail f] → (if f true …); [:scan x from to byte base] → the byte loop, the rest at the first hit with x bound, DEOPT
+;; when there is none;
+;; [:case c A B] → (if c <A, then the rest> <B, then the rest>) — the rest written into both arms; [:parse x from to base]
+;; → the digit loop over [from, to), the rest of the row at its exit with x bound to the magnitude (a non-digit DEOPTs)
+(defn- -wc-emit [binds body]
+  (loop [i (- (vs.form-runtime/formCount binds) 1)
+         acc body]
+    (if (< i 0)
+      acc
+      (let [b (-fnth binds i)
+            kb (-fnth b 0)]
+        (recur (- i 1)
+               (cond
+                 (-kw-is? kb "let") (-list3 (-sym "let") (-vec2 (-fnth b 1) (-fnth b 2)) acc)
+                 (-kw-is? kb "chk") (-list4 (-sym "if") (-fnth b 1) acc true)
+                 (-kw-is? kb "case") (-list4 (-sym "if") (-fnth b 1) (-wc-emit (-fnth b 2) acc) (-wc-emit (-fnth b 3) acc))
+                 (-kw-is? kb "bail") (-list4 (-sym "if") (-fnth b 1) true acc)
+                 (-kw-is? kb "scan")
+                 (let [x (-fnth b 1) q (-wc-sub x "q")]
+                   (-list3 (-sym "loop") (-vec2 q (-fnth b 2))
+                           (-list4 (-sym "if") (-list3 (-sym "<") q (-fnth b 3))
+                                   (-list4 (-sym "if") (-list3 (-sym "=") (-wc-u8 (-fnth b 5) q) (-fnth b 4))
+                                           (-list3 (-sym "let") (-vec2 x q) acc)
+                                           (-list2 (-sym "recur") (-list3 (-sym "+") q 1)))
+                                   true)))
+                 :else
+                 (let [x (-fnth b 1) q (-wc-sub x "q") v (-wc-sub x "v") d (-wc-sub x "d") to (-fnth b 3)]
+                   (-list3 (-sym "loop") (-vec4 q (-fnth b 2) v 0)
+                           (-list4 (-sym "if") (-list3 (-sym "<") q to)
+                                   (-list3 (-sym "let") (-vec2 d (-list3 (-sym "-") (-wc-u8 (-fnth b 4) q) 48))
+                                           (-list4 (-sym "if")
+                                                   (-list4 (-sym "if") (-list3 (-sym ">=") d 0) (-list3 (-sym "<=") d 9) false)
+                                                   (-list3 (-sym "recur") (-list3 (-sym "+") q 1)
+                                                           (-list3 (-core-sym "unchecked-add")
+                                                                   (-list3 (-core-sym "unchecked-multiply") v 10) d))
+                                                   true))
+                                   (-list3 (-sym "let") (-vec2 x v) acc))))))))))
+
+;; field i's word of a probed slot: the slot's address + 24 + 8i (program_runtime.vs pscr_ld64 / pscr_st64's own address)
+(defn- -wc-fa [sa i] (-list3 (-sym "+") sa (+ 24 (* 8 i))))
+
+;; T compiled under env: a form answering true (deopt this row) or false (the row is in the table); nil when refused.
+;; cx2 = [k base leaf ops tab helper]. The tail [key value] is tier 2's machine over the key's bytes (-agg-machine-inline's
+;; shape): probe the window's bytes in place (vs.ThreadUnsafePscr/probe: the key's address and length — the hash and the
+;; compare are the table's own, so a window key and its string key are one entry); a hit combines every field inline
+;; (ld64 / the site's combiner / st64!, all new values bound before the first store — a checked + throws with nothing
+;; stored); a miss materialises the key ONCE for its entry (bw-view: a station's string is made once a chunk, not once a
+;; row) and runs tier 1's helper, which inserts it (or answers 2: deopt). MEASURED in THE SESSION on the dev image of
+;; CP17's records, 2026-11-23: the window-keyed row add-row-w! is not callable from a compiled program (its call
+;; answers `E … add-row-w!`, as add-row!'s 9-argument call does; on pair 38eb2ee8 `RUN-TRIP … add-row-w!`), while
+;; probe, ld64 and st64! answer.
+(defn- -wc-comp [T env cx2]
+  (cond
+    (vs.form-runtime/isVector T)
+    (let [dk (-wc-adesc (-fnth T 0) env)
+          dv (-wc-adesc (-fnth T 1) env)
+          v (if (nil? dv) nil (-wc-long dv))]
+      (if (if (nil? dk) false (if (-kw-is? (-wc-kw dk) "w") (not (nil? v)) false))
+        (let [ops (-fnth cx2 3)
+              nf (vs.form-runtime/formCount ops)
+              k (-fnth cx2 0)
+              base (-fnth cx2 1)
+              tab (-fnth cx2 4)
+              ks (-fnth dk 1)
+              ke (-fnth dk 2)
+              slot (-agg-t "bslot" k)
+              sa (-agg-t "bsa" k)
+              ws (loop [i 0
+                        a (-acc2 sa slot)]
+                   (if (< i nf)
+                     (recur (+ i 1)
+                            (-acc-push (-acc-push a (-sym (str "bw__agg" k "_" i)))
+                                       (-agg-combine (-fnth ops i) (-list2 (vs.reader-host/sym "i64" "mmap") (-wc-fa sa i)) v)))
+                     a))
+              stores (loop [i (- nf 1)
+                            acc false]
+                       (if (< i 0)
+                         acc
+                         (recur (- i 1)
+                                (-list3 (-sym "do") (-list3 (vs.reader-host/sym "i64!" "mmap") (-wc-fa sa i) (-sym (str "bw__agg" k "_" i)))
+                                        acc))))]
+          (-list3 (-sym "let")
+                  (-vec2 slot (-list2 (-sym "long")
+                                      (-list4 (-agg-pscr "probe") tab (-list3 (-sym "+") base ks) (-list3 (-sym "-") ke ks))))
+                  (-list4 (-sym "if") (-list3 (-core-sym "=") slot 2)
+                          true
+                          (-list4 (-sym "if") (-list3 (-core-sym "<") slot 0)
+                                  (-list3 (-core-sym "=") 2
+                                          (-list2 (-sym "long")
+                                                  (-list4 (-fnth cx2 5) tab
+                                                          (-list4 (vs.reader-host/sym "bw-view" "vs.core") (-fnth cx2 2) ks ke)
+                                                          v)))
+                                  (-list3 (-sym "let") (-make-vector ws) stores)))))
+        nil))
+    (-val-eq (-agg-head T) "let")
+    (let [bs (-fnth T 1)
+          x (-fnth bs 0)
+          r (-wc-simple (-fnth bs 1) x env cx2)]
+      (if (nil? r)
+        nil
+        (let [body (-wc-comp (-fnth T 2) (-form-conj env (-vec2 (reader-symbol-name x) (-fnth r 1))) cx2)]
+          (if (nil? body) nil (-wc-emit (-fnth r 0) body)))))
+    (-val-eq (-agg-head T) "if")
+    (let [d (-wc-adesc (-fnth T 1) env)
+          kd (if (nil? d) nil (-wc-kw d))]
+      (cond
+        (nil? d) nil
+        (-kw-is? kd "b")
+        (let [t1 (-wc-comp (-fnth T 2) env cx2)
+              t2 (-wc-comp (-fnth T 3) env cx2)]
+          (if (if (nil? t1) true (nil? t2)) nil (-list4 (-sym "if") (-fnth d 1) t1 t2)))
+        (-kw-is? kd "nil") (-wc-comp (-fnth T 3) env cx2)
+        (-kw-is? kd "c")
+        (let [t1 (-wc-comp (-fnth T 2) env cx2)
+              t2 (-wc-comp (-fnth T 3) env cx2)]
+          (if (if (nil? t1) true (nil? t2)) nil (-list4 (-sym "if") (-list3 (-sym ">=") (-fnth d 1) 0) t1 t2)))
+        :else (-wc-comp (-fnth T 2) env cx2)))
+    :else nil))
+
+;; THE BYTE ROW of a site, or nil: rg = -agg-loop's [detail kinds fns tab k tier splice]; lb = [leaf base ws we helper] —
+;; the leaf, its byte base (a Long), the line's window, tier 1's helper (the miss path). Taken when the site splices its ONE stage (a map); the row is the
+;; stage body compiled with its parameter bound to the window.
+;; VS_BYTEROW: "1" turns THE BYTE ROW on; anything else, unset included, leaves every site its row of before. OFF by
+;; measurement — probe pair 28e7c53d (2026-11-23, lane A2; specs/fold-fix/probes/a2/lr2.vs, one worker, chunk 20,000 of
+;; v500k): the byte row allocates 2,204 B a row (51 class-3 INT32 boxes a row) against the spliced row's 190, 31 us a row
+;; against 5.9: inside the fused fold's frame no numeric temporary is unboxed (jit_wasm.vs's rung refuses a frame holding
+;; a numeric call it cannot class — w5-why-veto, `RUNG-OFF … not-numeric-frame`), so every byte read, offset and digit
+;; is a box. It comes back on when the row is a rung frame of its own (a defn whose operands are proven longs, as the row
+;; fold's __row-scan is). Read once a process, as f5-splice-on? reads VS_F5_SPLICE.
+(def byterow-mode (atom 0))
+(defn byterow-on? []
+  (let [m (deref byterow-mode)]
+    (if (= m 0)
+      (let [e (System/getenv "VS_BYTEROW")
+            b (if (= e "1") true (= e "trace"))]
+        (reset! byterow-mode (if b (if (= e "trace") 3 2) 1))
+        b)
+      (>= m 2))))
+(defn byterow-trace? [] (if (byterow-on?) (= (deref byterow-mode) 3) false))
+
+(defn- -agg-byte-row [rg lb]
+  (let [sd (if (byterow-on?) (-fnth rg 6) nil)
+        kinds (-fnth rg 1)
+        k (-fnth rg 4)]
+    (if (if (nil? sd) false (if (= (vs.form-runtime/formCount kinds) 1) (> (vs.form-runtime/formCount sd) 5) false))
+      (let [p (-fnth sd 0)
+            r (-wc-norm (-fnth sd 1) (-vec1 (-kw "tail")) (-vec4 k (-fnth sd 4) (-fnth sd 5) 0) 0)]
+        (if (nil? r)
+          nil
+          (-wc-comp (-fnth r 0)
+                    (-vec1 (-vec2 (reader-symbol-name p) (-vec3 (-kw "w") (-fnth lb 2) (-fnth lb 3))))
+                    (-make-vector (-acc6 k (-fnth lb 1) (-fnth lb 0) (-fnth (-fnth rg 0) 8) (-fnth rg 3) (-fnth lb 4))))))
+      nil)))
+
+;; THE BYTE LOOP (C11 lane A2 unit 2, 2026-11-23): the byte row runs in a frame of its OWN. Inside the fused fold's frame
+;; every numeric temporary of the row was a box (probe pair 28e7c53d: 51 class-3 blocks a row, 2,204 B, 31 us — the fold's
+;; frame holds numeric calls the rung cannot class, jit_wasm.vs w5-why-veto, so the rung refuses the whole frame). The
+;; row fold's __row-scan is the shape that is unboxed: a defn of long-cast operands whose loop walks the bytes. So a
+;; LineRange chunk's rows are walked by one generated defn a site, <stage>__bloop<k> [tab leaf base lo hi lim]: lines as
+;; the line arm cuts them (rt-scan16 for the \n, the \r rule as two arms), each the byte row; it answers -1 when every
+;; row is in the table, else the start of the row the byte row handed back. Every value that crosses a call is cast to
+;; long at once (probe's slot, the helper's answer), so no numeric call reaches the rung unclassed. Emitted by
+;; -agg-try-site beside the step's helper, called by -agg-line-arm; both decide by -agg-byte-loop-name, so the defn exists
+;; exactly when the arm names it. VS_BYTEROW=trace also prints one BYTEROW line a chunk (the arm's witness under a mesh).
+(defn- -agg-byte-loop-name [rg]
+  (let [sd (-fnth rg 6)]
+    (if (nil? sd)
+      nil
+      (if (nil? (-agg-byte-row rg (-make-vector (-acc5 (-sym "leaf") (-sym "base") (-sym "p") (-sym "ce") (-sym "h")))))
+        nil
+        (str (-fnth sd 3) "__bloop" (-fnth rg 4))))))
+
+(defn- -agg-byte-loop-defn [rg helper]
+  (let [nm (-agg-byte-loop-name rg)]
+    (if (nil? nm)
+      nil
+      (let [tab (-sym "tab") leaf (-sym "leaf") base (-sym "base") p (-sym "p") le (-sym "le") ce (-sym "ce")
+            hi (-sym "hi") lim (-sym "lim")
+            rg2 (-make-vector (-acc-push (-acc6 (-fnth rg 0) (-fnth rg 1) (-fnth rg 2) tab (-fnth rg 4) (-fnth rg 5))
+                                         (-fnth rg 6)))
+            row (-agg-byte-row rg2 (-make-vector (-acc5 leaf base p ce helper)))
+            body (-list4 (-sym "if") row p (-list2 (-sym "recur") (-list3 (-sym "+") le 1)))]
+        (-list4 (-sym "defn") (-sym nm)
+                (-make-vector (-acc6 tab leaf (-sym "base0") (-sym "lo0") (-sym "hi0") (-sym "lim0")))
+                (-list3 (-sym "let")
+                        (-make-vector (-acc6 base (-list2 (-sym "long") (-sym "base0"))
+                                             hi (-list2 (-sym "long") (-sym "hi0"))
+                                             lim (-list2 (-sym "long") (-sym "lim0"))))
+                        (-list3 (-sym "loop") (-vec2 p (-list2 (-sym "long") (-sym "lo0")))
+                                (-list4 (-sym "if") (-list3 (-sym "<") p lim)
+                                        (-list3 (-sym "let")
+                                                (-vec2 le (-list5 (vs.reader-host/sym "rt-scan16" "vs.core") base p hi 10))
+                                                (-list4 (-sym "if")
+                                                        (-list4 (-sym "if") (-list3 (-sym "<") le hi)
+                                                                (-list4 (-sym "if") (-list3 (-sym "<") p le)
+                                                                        (-list3 (-sym "=") (-wc-u8 base (-list3 (-sym "-") le 1)) 13)
+                                                                        false)
+                                                                false)
+                                                        (-list3 (-sym "let") (-vec2 ce (-list3 (-sym "-") le 1)) body)
+                                                        (-list3 (-sym "let") (-vec2 ce le) body)))
+                                        -1))))))))
+
+;; VS_BYTEROW=trace: the arm's answer wrapped in one BYTEROW line a chunk — the loop's name and where it stopped
+(defn- -agg-byte-trace [bname p form]
+  (if (byterow-trace?)
+    (-list3 (-sym "do") (-list4 (-core-sym "println") "BYTEROW" bname p) form)
+    form))
 
 ;; THE LINE ARM (the direct fold walk's arm A', 2026-11-14): a source that is a LineRange — a chunk the fold engine cut
 ;; from a text's ONE leaf (core.vs prog-h-line-chunks), reached through vs.core/prog-h-line-parts' door — is walked by
@@ -6110,12 +6715,10 @@
                                    le)
                            le)
                    le)
-        row (-agg-row rg
-                      (-vec3 (-agg-deopt-form site kinds fns tab wrapped
-                                              (-list5 (vs.reader-host/sym "line-range" "vs.core") lf p lhi llim))
-                             (-list2 (-sym "recur") (-list2 (-sym "inc") le))
-                             helper)
-                      0 x)]
+        ldeopt (-agg-deopt-form site kinds fns tab wrapped
+                                (-list5 (vs.reader-host/sym "line-range" "vs.core") lf p lhi llim))
+        row (-agg-row rg (-vec3 ldeopt (-list2 (-sym "recur") (-list2 (-sym "inc") le)) helper) 0 x)
+        bname (-agg-byte-loop-name rg)]
     (-list3 (-sym "let")
             (-make-vector
               (-acc-push (-acc-push (-acc6 lf (-list3 (-core-sym "nth") lp 0)
@@ -6126,12 +6729,24 @@
                                            lhi (-list2 (-sym "long") (-list3 (-core-sym "nth") lp 2)))
                                     llim)
                          (-list2 (-sym "long") (-list3 (-core-sym "nth") lp 3))))
-            (-list3 (-sym "loop") (-vec2 p (-list2 (-core-sym "long") (-list3 (-core-sym "nth") lp 1)))
-                    (-list4 (-sym "if") (-list3 (-core-sym "<") p llim)
-                            (-list3 (-sym "let")
-                                    (-vec6 le scan ce cr x (-list4 (vs.reader-host/sym "bw-view" "vs.core") lf p ce))
-                                    row)
-                            finish)))))
+            (if (nil? bname)
+              (-list3 (-sym "loop") (-vec2 p (-list2 (-core-sym "long") (-list3 (-core-sym "nth") lp 1)))
+                      (-list4 (-sym "if") (-list3 (-core-sym "<") p llim)
+                              (-list3 (-sym "let")
+                                      (-vec6 le scan ce cr x (-list4 (vs.reader-host/sym "bw-view" "vs.core") lf p ce))
+                                      row)
+                              finish))
+              ;; THE BYTE LOOP (-agg-byte-loop-defn): the chunk's rows walked by one call of the site's own defn, a rung
+              ;; frame; it answers -1 (every row in the table) or the start of the row it hands back — the deopt
+              ;; continues from there, as the per-row arm's does
+              (-list3 (-sym "let")
+                      (-vec2 p (-list2 (-sym "long")
+                                       (-make-list (-acc-push (-acc6 (-sym bname) tab lf base
+                                                                     (-list2 (-core-sym "long") (-list3 (-core-sym "nth") lp 1))
+                                                                     lhi)
+                                                              llim))))
+                      (-agg-byte-trace bname p
+                                       (-list4 (-sym "if") (-list3 (-sym "<") p 0) finish ldeopt)))))))
 
 ;; the P1 loop over the site's source: the LINE arm (a LineRange chunk, -agg-line-arm above), the WINDOW arm (O2.2,
 ;; -agg-window-arm above: a partition-all chunk over a vector or a kernel VEC, through vs.core/rt-window-parts),
@@ -6938,6 +7553,20 @@
             acc)))))
 
 ;; the unit names of closure(g) besides g itself -- the vars agg-emit-site's guard is extended over (F3)
+(defn- -agg-splice-closure-forms [names defs qprefix]
+  (-make-vector (loop [i 0
+                       a (-acc0)]
+                  (if (< i (vs.form-runtime/formCount names))
+                    (let [ent (-fnth defs (-agg-defs-index defs (str qprefix (-fnth names i))))
+                          fl (-fnth ent 2)]
+                      (recur (+ i 1)
+                             (-acc-push a (if (if (-agg-flags-has? fl (-kw "dynamic")) true
+                                                (if (-agg-flags-has? fl (-kw "twice-defined")) true
+                                                  (-agg-flags-has? fl (-kw "macro"))))
+                                            nil
+                                            (-fnth ent 1)))))
+                    a))))
+
 (defn- -agg-splice-closure-names [free defs qprefix gname]
   (let [n (vs.form-runtime/formCount free)]
     (loop [i 0
@@ -7018,10 +7647,23 @@
                 false))))
         true))))
 
-;; clause D at census (root) granularity: no def-like / shift / macro event in a root strictly between
-;; g's root and the site's root. Inside the site's own root, ordering is clause E's -- the walk's
-;; prefix-poison, which -agg-splice-of receives as `poison`
-(defn- -agg-barrier-interval-ok? [entries g-root root-idx]
+;; clause D at census (root) granularity: no shift / macro event in a root strictly between g's root and the
+;; site's root, and no def event there of a name the spliced body can mean — a closure name (the stage's free names and
+;; g): the unit's def of it (qprefix + name) or a def of the qualified name it spells. A def of any other name
+;; changes nothing the inlined body resolves: its calls stay var calls, read at the site exactly as the stage's call
+;; reads them. Before (C11 unit 7, 2026-11-23), EVERY def between refused — so a stage defined above its step (vanilla
+;; 1BRC's parse-line, then add-row, then the site: the usual order) never spliced. MEASURED in THE SESSION on the :redef
+;; dev image of CP17's records: (defn pc …) after add-row spliced at its site, the same body as parse-line above add-row
+;; did not. Inside the site's own root, ordering is clause E's -- the walk's prefix-poison, which -agg-splice-of
+;; receives as `poison`
+(defn- -agg-closure-names? [closure qprefix q]
+  (let [n (vs.form-runtime/formCount closure)]
+    (loop [i 0]
+      (if (< i n)
+        (let [nm (str (-fnth closure i))]
+          (if (or (-val-eq q (str qprefix nm)) (-val-eq q nm)) true (recur (+ i 1))))
+        false))))
+(defn- -agg-barrier-interval-ok? [entries g-root root-idx closure qprefix]
   (let [n (vs.form-runtime/formCount entries)]
     (loop [i 0]
       (if (< i n)
@@ -7029,7 +7671,8 @@
               r (-fnth e 1)
               k (-fnth e 4)]
           (if (and (> r g-root) (< r root-idx)
-                   (or (-agg-kind-is? k "def") (-agg-kind-is? k "shift") (-agg-kind-is? k "macro")))
+                   (or (-agg-kind-is? k "shift") (-agg-kind-is? k "macro")
+                       (if (-agg-kind-is? k "def") (-agg-closure-names? closure qprefix (str (-fnth e 0))) false)))
             false
             (recur (+ i 1))))
         true))))
@@ -7083,7 +7726,7 @@
             false
             (if (not (-agg-barrier-census-ok? entries defs qprefix closure gname g-epoch mark-epochs))
               false
-              (if (not (-agg-barrier-interval-ok? entries (-fnth gev 1) root-idx))
+              (if (not (-agg-barrier-interval-ok? entries (-fnth gev 1) root-idx closure qprefix))
                 false
                 (if (not (-agg-barrier-unit-ok? entries root-idx))
                   false
@@ -7141,9 +7784,11 @@
                         (-agg-splice-barrier? ent body wctx poison gname (-fnth fr 0) (-fnth fr 1))
                         false)))))
               false)
-          (let [fr2 (-agg-splice-free body (-vec1 pname) false)]
-            (-form-conj (-vec4 p body g gname)
-                        (-agg-splice-closure-names (-fnth fr2 0) defs qprefix gname)))
+          (let [fr2 (-agg-splice-free body (-vec1 pname) false)
+                cn (-agg-splice-closure-names (-fnth fr2 0) defs qprefix gname)]
+            ;; item 5 (C11 lane A2): each closure name's defn form, nil for one defined twice / dynamic / a macro —
+            ;; THE BYTE ROW (-agg-byte-row) inlines a closure only through this, under the guard's own C-9 checks
+            (-form-conj2 (-vec4 p body g gname) cn (-agg-splice-closure-forms cn defs qprefix)))
           nil))
       nil)))
 
@@ -7413,13 +8058,19 @@
                               hname (str step-name
                                          (if is-p1 "__agg" "__aggmerge"))
                               cname (str step-name "__aggcap")
-                              helpers2 (if (-agg-in-strs? hnames hname)
+                              helpers1 (if (-agg-in-strs? hnames hname)
                                          helpers
                                          (-agg-vec-push helpers
                                                         (if is-p1
                                                           (-agg-helper-defn step-name detail)
                                                           (-agg-merge-defn step-name
                                                                            detail))))
+                              ;; THE BYTE LOOP (-agg-byte-loop-defn): the site's own rung defn, after the helper it calls
+                              bloop (if (if is-p1 (if (byterow-on?) (not (nil? sd)) false) false)
+                                      (-agg-byte-loop-defn (-make-vector (-acc-push (-acc6 detail kinds fns (-sym "tab") k tier) sd))
+                                                           (-sym hname))
+                                      nil)
+                              helpers2 (if (nil? bloop) helpers1 (-agg-vec-push helpers1 bloop))
                               caps2 (if (-agg-in-strs? cnames cname)
                                       caps
                                       (-agg-vec-push caps

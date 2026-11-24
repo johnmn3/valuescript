@@ -2,8 +2,8 @@ vs-record 1
 name java.math.BigDecimal/signum
 source src/java/math/BigDecimal.vs
 span sha256:bfd3a0fe9b1d224baf72a3071839db829dcb8c9cb1ba935b6e2b549b7ce4c7f9 37
-order 1007276
+order 1007285
 module fn fn.wasm sha256:14696fb54d1f77b1f0b4ccd95cb35de46bf366fd1c00c5b38107ed0ebe35a235 342 kind=1 arity=65
 leaf fn 0 "compare"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

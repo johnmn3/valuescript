@@ -1,9 +1,5 @@
 == fn
 vs-pos 1 relative
-362 2 3 4 10 37
-374 2 2 3 10 38 vs.core/prog-h-aiter
-414 0 0 0 0 0
-== clo-0b92d174d5144b9a
-vs-pos 1 relative
-327 2 2 3 10 38 vs.core/prog-h-async-step
-362 0 0 0 0 0
+b0+11 2 3 4 10 37
+b0+19 2 2 3 10 38 vs.core/prog-h-aiter
+b0+41 0 0 0 0 0

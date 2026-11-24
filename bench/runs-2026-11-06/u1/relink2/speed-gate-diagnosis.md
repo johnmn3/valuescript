@@ -14,10 +14,10 @@ neither.)
 **The re-measurement** (`speed-remeasure.log`: 7 alternating rounds of each probe on the quiet box, load 0.2–0.9, the
 gate's own command line):
 
-| probe | n | min | median | max |
-|---|---|---|---|---|
-| new 3261508d85821993 | 7 | 6,861 ms | 7,025 | 7,217 |
-| previous b0bb278c7f0c6ec0 | 7 | 6,908 ms | 6,992 | 7,359 |
+| probe                     | n | min      | median | max   |
+| ------------------------- | - | -------- | ------ | ----- |
+| new 3261508d85821993      | 7 | 6,861 ms | 7,025  | 7,217 |
+| previous b0bb278c7f0c6ec0 | 7 | 6,908 ms | 6,992  | 7,359 |
 
 ratio of the fastest new/previous **0.993**; of the medians **1.005**. The same previous pair read 6.95 s at relink 1's
 land (12:32 PM) and 6.67 s at this one (1:17 PM): a same-pair spread of 1.042 on this box, over the gate's 1.034, which

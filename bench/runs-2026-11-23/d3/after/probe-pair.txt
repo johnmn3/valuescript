@@ -1,0 +1,16 @@
+22:07:01 ET BEGIN probe pair · source ee2ee2c4792407b7871d39c875a6f1075cacd80c · load 17.59 19.29 18.82
+22:07:21 ET linkstream rc=0 20 s · RECORDS-LINKSTREAM: /tmp/claude-0/-home-user/3fe9c832-a4f7-5a9e-bc2c-14cfd3d03c19/scratchpad/d3/pp/stream · runs 13 · 6899 definitions · 7420 modules · all.rec 2118187 B
+22:30:32 ET byform-link rc=0 1391 s · byform VALID: 17501111 B sha 3a8527fee44f6338 arm check rc=0: ARM-CHECK: sites=20848 names=60 arms=562 unserved=10 -> CLEAN BYFORM-LINK DONE 
+22:32:06 ET byform-land rc=1 94 s · 
+total 18320
+drwxr-xr-x 3 root root     4096 Nov 23 03:31 .
+drwxr-xr-x 5 root root     4096 Nov 23 03:30 ..
+-rw-r--r-- 1 root root     6054 Nov 23 03:31 digests
+-rw-r--r-- 1 root root   230918 Nov 23 03:30 replaced.manifest.json
+drwxr-xr-x 3 root root     4096 Nov 23 03:30 source-tree
+-rw-r--r-- 1 root root   488009 Nov 23 03:30 valuescript.names
+-rw-r--r-- 1 root root   509332 Nov 23 03:30 valuescript.symtab
+-rw-r--r-- 1 root root 17501111 Nov 23 03:30 valuescript.wasm
+22:32:06 ET END
+22:34:10 ET re-land (relative vs link: cap-std refuses an absolute symlink)
+22:45:01 ET byform-land(2) rc=0 647 s · land: SPEED-GATE: new 3a8527fee44f6338 14.59 s · previous 9556c54e4560cc06 16.03 s · ratio 0.91 (tolerance 1.034) -> PASS 

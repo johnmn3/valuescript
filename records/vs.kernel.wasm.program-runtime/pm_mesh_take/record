@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_mesh_take
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8fed66589decbbe2d0b48bc34e674280826ea004a1f13a816437ccb4d45a86c1 163
-module kbody k1.body sha256:2391647290ae41054e1335e0bdf51c6b59de0231c10146b0ad1670e0731c2c62 16 mode=k1
+module kbody k1.body sha256:85422a6befd3e2a003bc9e91faf8e41f760c74de84293651399529c76f19fb78 16 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-mesh-take"
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

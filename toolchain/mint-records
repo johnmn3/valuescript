@@ -17,15 +17,33 @@ from source into a root, PARALLEL BY DEFAULT.
                      without it a non-empty out-root is refused — a mint's tree
                      is the whole product, and a def that left the corpus must
                      not linger as a zombie)
+  --partition        on a warm work dir, also run the round-2 partitioned path
+                     below (plan2 → run2 → verify against the reference).
+                     MEASURED 2026-11-22: a file split k>1 cannot merge — a
+                     record's `order` line (36921198bf, 2026-11-19) is its place
+                     in the session's run, so a shard not starting at the file's
+                     head writes another order; merge2 refused wasm_builder.vs's
+                     21 shared defs (order 4 vs 12). Whole files (k=1) merge.
 
-The parallel path (pmint2.py, lane C round 2) needs a serial REFERENCE DUMP (a
+THE DEFAULT, 2026-11-22 (build-as-library.md, plan item G's first unit): the
+whole-file session — the serial reference's own unit — run FILE-PARALLEL,
+`--jobs` at a time, longest file first, on the precompiled builder
+(pmint2.do_files). A session reads only the builder and its one file, so the
+tree is the serial tree by construction. INCREMENTAL BY CONTENT: a file whose
+builder sha and source bytes match its banked dump is not re-run; the changed
+files alone are, and the reference tree (now current for every file) ships as
+the product. The partitioned path re-derived that same tree and verified it
+equal to itself; its plan2 chose k=1 (whole files) for 12 of 13 files
+(measured 2026-11-22), so it is opt-in (--partition).
+
+The partitioned path (pmint2.py, lane C round 2) needs a serial REFERENCE DUMP (a
 serial session per file: the def/form/dependency schedule is derived from it).
 In production the previous mint's dump serves: <work-dir> keeps it (serial/,
 serial-rows.json, root-serial/) and this driver reuses it per file — a file's
 dump is reused iff the builder's sha256 is unchanged AND the copied source in
 the dump is byte-identical to the live source (workers compile those copies —
 the guard is what makes reuse sound) AND the file set is the recorded one.
-Changed files alone are re-minted serially into the reference (their slices
+Changed files alone are re-minted (file-parallel) into the reference (their slices
 of root-serial reconciled by records.py write, the tree re-stamped and
 re-checked); a changed builder or file set re-mints the whole reference.
 root-serial is also the verify reference. plan2 (the DP partition over the
@@ -170,12 +188,19 @@ def stale_files(work, files):
     return stale
 
 
-def refresh_reference(work, builder, changed):
-    """re-mint ONLY the changed files' serial sessions into the reference tree
-    (jobs 1, the reference posture), then merge their rows into serial-rows.json.
-    records.py write reconciles each changed file's slice of root-serial;
-    do_serial's tail re-stamps and re-checks the whole reference tree."""
-    rows = P.do_serial(work, os.path.join(work, 'root-serial'), builder, 1, changed)
+def prev_walls(work):
+    try:
+        return {r['file']: r['wall'] for r in json.load(open(os.path.join(work, 'serial-rows.json')))}
+    except Exception:
+        return {}
+
+
+def refresh_reference(work, builder, changed, jobs):
+    """re-mint ONLY the changed files' whole-file sessions into the reference tree — file-parallel,
+    `jobs` at a time, longest first (pmint2.do_files) — then merge their rows into serial-rows.json.
+    records.py write reconciles each changed file's slice of root-serial; the tail re-stamps and
+    re-checks the whole reference tree."""
+    rows = P2.do_files(work, os.path.join(work, 'root-serial'), builder, jobs, changed, prev_walls(work))
     by_file = {r['file']: r for r in json.load(open(os.path.join(work, 'serial-rows.json')))}
     for r in rows:
         by_file[r['file']] = r
@@ -183,15 +208,18 @@ def refresh_reference(work, builder, changed):
     return rows
 
 
-def run_serial_reference(work, builder, files):
-    """serial2 into <work>/root-serial (jobs 1, the reference posture); records the state"""
+def run_serial_reference(work, builder, files, jobs):
+    """the whole-file sessions into <work>/root-serial — file-parallel, `jobs` at a time, longest
+    first (pmint2.do_files: the serial reference's own unit, run beside each other); records the state"""
     rs = os.path.join(work, 'root-serial')
+    walls = prev_walls(work)
     if os.path.isdir(rs):
         shutil.rmtree(rs)
     # pmint2's plan2 reads the builder path from <work>/builder.txt (its CLI
     # writes it; this driver calls the functions, so it writes it here)
     open(os.path.join(work, 'builder.txt'), 'w').write(builder)
-    rows = P2.do_serial2(work, rs, builder, 1, files)
+    rows = P2.do_files(work, rs, builder, jobs, files, walls)
+    json.dump(rows, open(os.path.join(work, 'serial-rows.json'), 'w'), indent=1)
     json.dump({'builder_sha': sha_file(builder), 'files': [list(f) for f in files]},
               open(os.path.join(work, 'files.json'), 'w'), indent=1)
     return rows
@@ -228,6 +256,7 @@ def main():
     rest = a[2:]
     builder = os.path.join(REPO, 'vs', 'src', 'vs', 'kernel', 'wasm', 'valuescript.wasm')
     jobs, serial, fresh, into_existing = 4, os.environ.get('VS_MINT') == 'serial', False, False
+    partition = False
     specs = []
     i = 0
     while i < len(rest):
@@ -242,6 +271,8 @@ def main():
             fresh = True; i += 1
         elif x == '--into-existing':
             into_existing = True; i += 1
+        elif x == '--partition':
+            partition = True; i += 1
         else:
             specs.append(x); i += 1
     if not specs:
@@ -309,18 +340,28 @@ def main():
                   'source byte-identical to the live tree)', flush=True)
             serial_s = 0.0
         else:
-            refresh_reference(work, builder, changed)
+            refresh_reference(work, builder, changed, jobs)
             serial_s = time.time() - t
             print(f'MINT-RECORDS: reference refreshed for {len(changed)} changed '
                   f'file(s) ({", ".join(l for _, l, _ in changed)}) in {serial_s:.1f}s — '
                   f'the other {len(files) - len(changed)} file(s) reused their dumps',
                   flush=True)
     else:
-        run_serial_reference(work, builder, files)
+        run_serial_reference(work, builder, files, jobs)
         serial_s = time.time() - t
         cold = True
-        print(f'MINT-RECORDS: serial reference minted in {serial_s:.1f}s '
+        print(f'MINT-RECORDS: reference minted (file-parallel, jobs {jobs}) in {serial_s:.1f}s '
               f'(tree at {os.path.join(work, "root-serial")})', flush=True)
+    if not cold and not partition:
+        # THE INCREMENTAL PRODUCT (2026-11-22): every file's reference is now current — reused
+        # (builder sha + source bytes unchanged) or just re-minted — so root-serial IS the tree.
+        # The partitioned path below would re-derive all of it and verify it equal to itself.
+        rs = os.path.join(work, 'root-serial')
+        shutil.copytree(rs, out_root, dirs_exist_ok=True)
+        print(f'MINT-RECORDS: wall {time.time() - t_all:.1f}s (file sessions {serial_s:.1f}s · '
+              f'incremental: the current reference shipped as the product) · tree at {out_root}',
+              flush=True)
+        return 0
     if cold:
         # COLD PATH (the accel-wiring report's recommendation, adopted
         # 2026-10-23): no reusable reference existed, so this run just
@@ -333,12 +374,12 @@ def main():
         # No unverified tree ever ships: the cold product IS serial.
         rs = os.path.join(work, 'root-serial')
         shutil.copytree(rs, out_root, dirs_exist_ok=True)
-        print(f'MINT-RECORDS-COLD: no reusable reference — shipped the serial '
-              f'tree as the product (the reference itself, by construction) '
-              f'and banked the reference dump at {rs}; the verified parallel '
-              f'path takes over from the next mint in this work dir', flush=True)
-        print(f'MINT-RECORDS: wall {time.time() - t_all:.1f}s (serial reference '
-              f'{serial_s:.1f}s · cold: serial tree shipped as product, '
+        print(f'MINT-RECORDS-COLD: no reusable reference — shipped the whole-file '
+              f'sessions\' tree (file-parallel, the serial reference\'s own unit) as the '
+              f'product and banked the reference dump at {rs}; the next mint in this '
+              f'work dir re-runs only the files whose bytes changed', flush=True)
+        print(f'MINT-RECORDS: wall {time.time() - t_all:.1f}s (file sessions '
+              f'{serial_s:.1f}s · cold: reference tree shipped as product, '
               f'reference banked) · tree at {out_root}', flush=True)
         return 0
     if 'PMINT2_RATE_FACTOR' not in os.environ:

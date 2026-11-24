@@ -2,8 +2,7 @@ vs-record 1
 name vs.compiler-utils/acc
 source src/vs/compiler_utils.vs
 span sha256:c25b3e446f53abcb6f0ae982199c048f3ee80b5c6be3059bb230c70f40e074f5 141
-order 1
 module fn fn.wasm sha256:becff64f8267250fd3354d63283c14d04dca66929a3e1a99ee9eb3cd470c685f 367 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

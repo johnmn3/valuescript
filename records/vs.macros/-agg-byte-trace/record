@@ -1,0 +1,34 @@
+vs-record 1
+name vs.macros/-agg-byte-trace
+source src/vs/macros.vs
+span sha256:33a0dabf372e300fe7a201c9aa43f5d5b78be36b9b18ad27ea90c043d9cc522c 150
+module fn fn.wasm sha256:c2d5c692388dfce51c035e12a5d4dae528bf7c5f607bfa9aff7bc771dd6328eb 2253 kind=1
+leaf fn 0 "vs.macros/byterow-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_BYTEROW"
+leaf fn 5 "System/getenv"
+leaf fn 6 "1"
+leaf fn 7 "trace"
+leaf fn 8 "reset!"
+leaf fn 9 "greater-or-equal"
+leaf fn 10 "do"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "println"
+leaf fn 13 "clojure.core"
+leaf fn 14 "vs.kernel-collections/reader_accum_new"
+leaf fn 15 "vs.kernel-collections/reader_accum_push"
+leaf fn 16 "BYTEROW"
+leaf fn 17 "vs.form-runtime/isVector"
+leaf fn 18 "vs.form-runtime/isList"
+leaf fn 19 "vs.form-runtime/formCount"
+leaf fn 20 "vs.macros/-fnth"
+leaf fn 21 "vs.form-runtime/makeList"
+inline vs.macros/-core-sym
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/byterow-trace?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

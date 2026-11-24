@@ -5,7 +5,7 @@ span sha256:75f6a9cd4e045febe746357281e1aa4007d6739e05dfc9fd5ef2591c1870a7cf 690
 module meta meta.wasm sha256:358fae9e14385c88a54f9227d0d55d50a1040816faf4bd5ef22dfeb1882aa375 680 kind=0
 module value value.wasm sha256:11d9a9f8d5d02e7bf08b2bb4f7676f116ccdff1ebeb3e4ab2e8ae39883397b61 400 kind=2
 module meta.1 meta.1.wasm sha256:8ce4da00580dc7f47e62725208c76c21537c1c49be2762320ae454702b300d40 626 kind=0
-module fn fn.wasm sha256:fa604faad8031a936772152e855de084cf6371139b37592d6c9da77343caece1 5837 kind=1 arity=67
+module fn fn.wasm sha256:ca2dc9aa37603bcd0717380ef1defad3df59b8e7a6b1ecabff46a0bc79ef53db 6203 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/assocN-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -96,4 +96,4 @@ inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack
 inline eve.flat.chunk/tag-at
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

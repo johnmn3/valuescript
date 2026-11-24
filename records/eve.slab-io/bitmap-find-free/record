@@ -3,7 +3,7 @@ name eve.slab-io/bitmap-find-free
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:85cb9f2b906417bed8b624ff39f7ca1bb9992b7dbfc80c76868de810ff9351e3 797
 module meta meta.wasm sha256:ed479b14b1239bf6d5bfcb0b0385e1bcbaae422480ef24490c0edcd59a7b39a3 891 kind=0
-module fn fn.wasm sha256:441a5cb6dedf9ba1bf12be81cb384849369daa070aca022b67d2ce97d9155342 4871 kind=1 arity=68
+module fn fn.wasm sha256:627e6719d83765cefb9a28aa8dd8794d24cd9413ff962b936168a5c86b66452f 4835 kind=1 arity=68
 leaf meta 0 "eve.slab-io/bitmap-find-free"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,14 +29,9 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-inc"
 leaf fn 5 "eve.mem/imr-bitmap-find-free"
-leaf fn 6 "vs.core/num-ushr"
-leaf fn 7 "vs.core/num-band"
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 "mmap/load-i32"
-leaf fn 10 "vs.core/num-pos?"
-leaf fn 11 "vs.core/num-shl"
-leaf fn 12 "vs.core/num-zero?"
-leaf fn 13 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "mmap/load-i32"
+leaf fn 8 "vs.core/num-lt"
 inline eve.slab-io/low-bit
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -1,13 +1,13 @@
 # VS REPL — architecture
 
 ```
- terminal ── raw mode, bytes ──▶ vs-repl (Python) ── stdin ──▶ ┌──────────────── engine: repl.wasm ────────────────┐
-          ◀── screen bytes ───── strips marks ◀── stdout ───── │ vs.term.lineedit → vs.repl.session/eval-input     │
-                                 C-c while busy: kill, rebuild │   read check → vs.reader → vs.analyzer → eval.vs  │
-                                                               │ journal → VS_REPL_JOURNAL after every input        │
- editor ── TCP, bencode ──▶ vs-nrepl (Python) ── i<c>e+msg ──▶ ├──────────────── engine: nrepl.wasm ───────────────┤
-        ◀── replies ─────── routes by conn ◀── i<c>e+reply ── │ vs.nrepl.server/handle → the same session layer     │
-                            interrupt: kill, rebuild, tell     └────────────────────────────────────────────────────┘
+terminal ── raw mode, bytes ──▶ vs-repl (Python) ── stdin ──▶ ┌──────────────── engine: repl.wasm ────────────────┐
+         ◀── screen bytes ───── strips marks ◀── stdout ───── │ vs.term.lineedit → vs.repl.session/eval-input     │
+                                C-c while busy: kill, rebuild │   read check → vs.reader → vs.analyzer → eval.vs  │
+                                                              │ journal → VS_REPL_JOURNAL after every input        │
+editor ── TCP, bencode ──▶ vs-nrepl (Python) ── i<c>e+msg ──▶ ├──────────────── engine: nrepl.wasm ───────────────┤
+       ◀── replies ─────── routes by conn ◀── i<c>e+reply ── │ vs.nrepl.server/handle → the same session layer     │
+                           interrupt: kill, rebuild, tell     └────────────────────────────────────────────────────┘
 ```
 
 One wasmtime process — the **engine** — is the session: its memory holds the vars, atoms, namespaces and the
@@ -35,23 +35,23 @@ caught inside wasm; the host rebuilds the engine (below).
 
 ### The evaluator (`eval.vs`)
 
-* **Closure compilation.** `cnode` turns each analyzer node into `(fn [env] value)` once: literals read, names
+- **Closure compilation.** `cnode` turns each analyzer node into `(fn [env] value)` once: literals read, names
   resolved, children listed, arities indexed at compile time. A loop body or a called fn runs closures, never the
   node tree.
-* **Environments** are chains of closures (`(env slot)` → value): binding is one closure over the previous chain —
+- **Environments** are chains of closures (`(env slot)` → value): binding is one closure over the previous chain —
   ~100× cheaper than a persistent-map `assoc` in this runtime (REPL-DECISIONS.md §6). Closures capture the chain by
   value. A loop or fn arity stores its base env under a reserved key, so `recur` rebuilds from the base instead of
   growing the chain; `recur` hands the next env through a cell and answers a sentinel string.
-* **Vars** live in `globals` (`"ns/name"` → value, the instance's — shared by every session). A var reference reads the
+- **Vars** live in `globals` (`"ns/name"` → value, the instance's — shared by every session). A var reference reads the
   var's current value, so a redefinition is seen by every caller. `def` interns its var when it is compiled
   (Clojure's rule), so a recursive fn's self-call compiles to the var. A var as a value is the symbol `#'ns/name`.
-* **Calls.** A call whose callee is a `def`'d interpreted fn enters that fn's cell directly (`fn-cells`); a call to a
+- **Calls.** A call whose callee is a `def`'d interpreted fn enters that fn's cell directly (`fn-cells`); a call to a
   runtime function with 0–3 arguments calls a single-arity wrapper (`vocab/by-arity`); anything else calls the
   value. Interpreted fns are real closures (compiled `map`/`reduce` call them) with arms for 0–3 arguments and a
   variadic arm; arity errors are ours (`Wrong number of args (1) passed to: user/two`).
-* **Method calls** are the ones VS values carry natively (`.charCodeAt` and six more, `.-length` of a string — E17),
+- **Method calls** are the ones VS values carry natively (`.charCodeAt` and six more, `.-length` of a string — E17),
   compiled to compiled calls; other interop forms are a printed error.
-* **Stack traces**: each interpreted call pushes a frame link and pops it on return; an exception leaves the chain as
+- **Stack traces**: each interpreted call pushes a frame link and pops it on return; an exception leaves the chain as
   it was at the throw (`ev/frames`), which `err-text` prints as `at user/inner` lines. A `try` restores it when it
   catches.
 
@@ -114,21 +114,21 @@ ns empty). A rebuilt engine gets `VS_REPL_REPLAY` naming it and replays it with 
 
 ## Rebuilds (ruling 2)
 
-| trigger | host | engine after the rebuild |
-|---|---|---|
-| C-c / SIGINT while busy (terminal) | kills, restarts with the journal, prints `;; session rebuilt (n inputs replayed, t ms)` | the prompt, the session as of the last completed input |
-| nREPL `interrupt` naming the running eval | kills, restarts, sends `abandoned … why interrupt`, then the interrupt request | answers the eval `interrupted`, `done`; the interrupt `done` |
-| the engine dies (a wasm trap: unbounded recursion → `call stack exhausted`) | the same; shows wasmtime's one trap line, not its backtrace | terminal: the prompt; nREPL: the running eval answered `err` (the trap) + `eval-error` + `done` |
+| trigger                                                                     | host                                                                                    | engine after the rebuild                                                                        |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| C-c / SIGINT while busy (terminal)                                          | kills, restarts with the journal, prints `;; session rebuilt (n inputs replayed, t ms)` | the prompt, the session as of the last completed input                                          |
+| nREPL `interrupt` naming the running eval                                   | kills, restarts, sends `abandoned … why interrupt`, then the interrupt request          | answers the eval `interrupted`, `done`; the interrupt `done`                                    |
+| the engine dies (a wasm trap: unbounded recursion → `call stack exhausted`) | the same; shows wasmtime's one trap line, not its backtrace                             | terminal: the prompt; nREPL: the running eval answered `err` (the trap) + `eval-error` + `done` |
 
 The interrupted input is not journaled (its partial effects are lost); a replay re-runs the journaled inputs' side
 effects. Cost: ~195 ms + ~1.5 ms per journaled input (REPL-DECISIONS.md §6.2).
 
 ## Hosts
 
-* **`vs-repl`** loads the terminal layer's wasmtime host (`vs/term/hosts/wasmtime/vs-term`) as a module for raw mode,
+- **`vs-repl`** loads the terminal layer's wasmtime host (`vs/term/hosts/wasmtime/vs-term`) as a module for raw mode,
   the input pump and in-band resize/C-c, and adds the stdout relay, the marks and rebuilds. On a pipe it execs plain
   wasmtime: one result per line, no marks, no rebuilds.
-* **`vs-nrepl`** listens (port 0 = free), writes `.nrepl-port`, prints `nREPL server started on port N on host H -
+- **`vs-nrepl`** listens (port 0 = free), writes `.nrepl-port`, prints `nREPL server started on port N on host H -
   nrepl://H:N` (the line Calva's jack-in watches for), frames requests by decoding bencode, intercepts `interrupt`,
   and — while the engine is busy — answers an exact `(System/getProperty "…")` probe with `nil` (the engine's own
   answer), because Calva's interrupt command awaits that probe before it sends `interrupt` (CALVA.md).

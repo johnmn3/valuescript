@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-327 2 2 31 2 45 vs.jit-wasm/w5-env-empty
-814 2 2 3 2 46 vs.jit-wasm/w5-emit-loop-value
-833 0 0 0 0 0
+b0+11 2 2 31 2 45 vs.jit-wasm/w5-env-empty
+b0+474 2 2 3 2 46 vs.jit-wasm/w5-emit-loop-value
+b0+490 0 0 0 0 0

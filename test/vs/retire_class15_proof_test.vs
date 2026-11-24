@@ -32,6 +32,19 @@
        (= (str i) (subs s blob-size))))
 (defn in-unit [f] (let [m (vs.core/rt-unit-begin)] (f) (vs.core/rt-unit-end m) nil))
 (defn audit [] (js/kr.retire_sweep) (js/kr.alloc_c15_audit))
+;; THE ADVANCING FLUSH, from the program: tally.vs tally_flush's own loop — with no reader pinned the epoch moves two and a
+;; round runs, so the children a round queued at the current epoch are freed by the next — eight rounds, then the census.
+;; kr.retire_sweep is the GATED flush (tally_flush_gated: one round of what is already two epochs behind, the epoch never
+;; moved — tally.vs:2041-2046, memory-model.md 229-231), so one sweep frees one level of a dropped tree; and a unit whose
+;; scope never materialized (it kept nothing: `(reset! a {})`) tosses with no flush (tally_scope_toss, THE LAZY SCOPE).
+;; MEASURED 2026-11-22 on builder 3535c2e5: inside a deftest the 8 blobs a `(reset! a {})` unit drops stay ALLOCATED
+;; after one sweep and are all freed by the 3rd-4th round; the same unit at the top level frees them at once (a depth-1
+;; toss always flushes, tl_toss_flush_due).
+(defn settled [] (dotimes [_ 8]
+                   (when (= (js/kr.retire_min_safe_epoch) (js/kr.retire_epoch_current))
+                     (js/kr.retire_epoch_inc) (js/kr.retire_epoch_inc))
+                   (js/kr.retire_sweep))
+  (js/kr.alloc_c15_audit))
 (defn c15-pages [a] (nth a 0))
 (defn c15-alloc-bytes [a] (nth a 2))
 (defn consistent? [a]
@@ -62,11 +75,11 @@
   (let [a (atom {})
         k 8]
     (in-unit (fn [] (dotimes [i k] (swap! a assoc i (blob (+ 9000 i))))))
-    (let [a1 (audit)]
+    (let [a1 (settled)]
       (in-unit (fn [] (reset! a {})))
-      (let [a2 (audit)]
+      (let [a2 (settled)]
         (println "  class-15 audit holding 8 blobs / after releasing them:" a1 a2)
-        (testing "(c) the flush releases every blob the new value drops"
+        (testing "(c) the advancing flush releases every blob the new value drops (both censuses settled)"
           (is (>= (- (c15-alloc-bytes a1) (c15-alloc-bytes a2)) (* k blob-size)))
           (is (consistent? a2)))
         (testing "(c) a later block larger than any one released blob takes freed space, no new page"

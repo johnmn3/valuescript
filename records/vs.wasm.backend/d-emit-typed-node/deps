@@ -14,6 +14,8 @@ vs.jit-wasm/local-fnidx
 vs.jit-wasm/local-windex
 vs.jit-wasm/mkclo-fi
 vs.jit-wasm/uni-flag
+vs.jit-wasm/w5-aget?
+vs.jit-wasm/w5-aset?
 vs.jit-wasm/w5-env-get
 vs.jit-wasm/w5-field?
 vs.jit-wasm/w5-host-frame?
@@ -31,6 +33,8 @@ vs.macros/defn-core
 vs.wasm.backend/canon-box-form
 vs.wasm.backend/cx-mb
 vs.wasm.backend/d-box-local
+vs.wasm.backend/d-emit-aget
+vs.wasm.backend/d-emit-aset
 vs.wasm.backend/d-emit-call-ah
 vs.wasm.backend/d-emit-do-value
 vs.wasm.backend/d-emit-field

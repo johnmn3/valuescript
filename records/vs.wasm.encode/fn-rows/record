@@ -2,7 +2,6 @@ vs-record 1
 name vs.wasm.encode/fn-rows
 source src/vs/wasm/encode.vs
 span sha256:f15468995d8aac948167a8383791bbae253501c45c5daab735d7c13b1dc58687 243
-order 162
 module fn fn.wasm sha256:fff1829bf9a8e87d5877c33fef3c78602bf10df492edfb348b2c7558613ce742 1231 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
@@ -16,4 +15,4 @@ leaf fn 8 "vs.compiler-utils/acc-list"
 inline vs.wasm.encode/lst
 inline vs.wasm.encode/vform
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

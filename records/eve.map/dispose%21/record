@@ -3,7 +3,7 @@ name eve.map/dispose!
 source vendor/eve/src/eve/map.cljc
 span sha256:2a5555c0e1b4c95f569b34e801a6d6ef302e551f5f6b268baefca67cfd289dfc 408
 module meta meta.wasm sha256:92fa6f039195fa9dd8142ed1025789352f784885b625ff6adc003a4aa0840801 757 kind=0
-module fn fn.wasm sha256:b3819782ec29234d217cf3f334647a5e767309b458385a2c27df565af96d8697 2067 kind=1 arity=65
+module fn fn.wasm sha256:5a48e2e886f50aec988871b76e2e3ba34065ec85c6da1ec83adb8d213570c16b 2734 kind=1 arity=65
 leaf meta 0 "eve.map/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,26 +26,24 @@ leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf fn 4 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
 leaf fn 5 "number?"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-band"
-leaf fn 8 "vs.core/num-ushr"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "mmap/i32"
-leaf fn 12 "vs.core/num-zero?"
-leaf fn 13 "mmap/load-i32"
-leaf fn 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 15 "eve.map/NIL_OFFSET"
-leaf fn 16 "vs.core/num-not-equals"
-leaf fn 17 "eve.map/free-hamt-node!"
-leaf fn 18 "eve.slab-io/domains"
-leaf fn 19 "deref"
-leaf fn 20 "nth"
-leaf fn 21 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 22 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "mmap/load-i32"
+leaf fn 12 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 13 "eve.map/NIL_OFFSET"
+leaf fn 14 "vs.core/num-not-equals"
+leaf fn 15 "eve.map/free-hamt-node!"
+leaf fn 16 "eve.slab-io/domains"
+leaf fn 17 "deref"
+leaf fn 18 "nth"
+leaf fn 19 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 20 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

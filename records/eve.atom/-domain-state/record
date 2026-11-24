@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/-domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:42309dc9797afe7896337bb7557cf73ee57af40be242e78131f7da2fcb4e084b 144
-order 1010575
+order 1010584
 module fn fn.wasm sha256:ec5e0fa6aafe3a8b9ff8438da73697b06393468debf75b24df59e42cd44d6361 419 kind=1 arity=65
 module clo-8404abb73e43ca4b clo-8404abb73e43ca4b.wasm sha256:392ac1bc0045c97b6e1a5659309c1d51786c2d5fe358743f40784b9e511b7f51 5422 kind=1 cid=clo-8404abb73e43ca4b capc=0 argc=1 arity=65
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
@@ -78,4 +78,4 @@ leaf clo-8404abb73e43ca4b 66 "vs.core/prog-h-throwable"
 leaf clo-8404abb73e43ca4b 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

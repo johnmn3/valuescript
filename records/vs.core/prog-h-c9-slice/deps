@@ -1,0 +1,13 @@
+vs.core/file-slice-desc?
+vs.core/frame-slot-offset
+vs.core/prog--vector--1
+vs.core/prog-h-c9-seed
+vs.core/prog-h-c9-step
+vs.core/prog-h-file-slice-fold
+vs.core/prog-h-fold-reduce
+vs.core/prog-h-reduced?
+vs.core/rt-call1
+vs.core/rt-ident?
+vs.core/rt-nil?
+vs.core/rt-vec0
+vs.macros/defn-core

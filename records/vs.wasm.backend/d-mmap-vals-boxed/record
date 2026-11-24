@@ -2,23 +2,27 @@ vs-record 1
 name vs.wasm.backend/d-mmap-vals-boxed
 source src/vs/wasm/backend.vs
 span sha256:898794a0df2c8e2387405955b15fa5ca492751413a3bbdd291dbac0a88ef95ab 607
-order 90
-module fn fn.wasm sha256:035e164bebb329818cfe4e240cfb0fcfcea4e37f9b47f04135ff567bca1b20c5 1172 kind=1
+module fn fn.wasm sha256:7ea84f40700a335316d2b0ae59946721ce9431a8f43325e09d86363b2b71610f 1402 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.compiler-utils/acc"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/w5-rung-local-index"
-leaf fn 4 "l"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.wasm.backend/d-box-local"
-leaf fn 8 "vs.wasm.backend/host-type"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 11 "vs.compiler-utils/pair-form"
-leaf fn 12 "vs.compiler-utils/acc+"
-leaf fn 13 "vs.compiler-utils/acc-list"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.compiler-utils/acc"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/w5-rung-local-index"
+leaf fn 7 "l"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.wasm.backend/d-box-local"
+leaf fn 11 "vs.wasm.backend/host-type"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 14 "vs.compiler-utils/pair-form"
+leaf fn 15 "vs.compiler-utils/acc+"
+leaf fn 16 "vs.compiler-utils/acc-list"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

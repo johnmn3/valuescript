@@ -1,9 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-let-value
 source src/vs/jit_wasm.vs
-span sha256:853122503246cd35bcd19594b4c93748f7a659bd2bb3386191b8a055dc182c05 2593
-order 700
-module fn fn.wasm sha256:97b3278d8bd370e6f97350449d4c54683bf229935769dd74e599a5810ab4346b 6604 kind=1
+span sha256:5af05193c400aa55f05917ad721ef2847174d04b1173e9dcb58000af7f7c4a2f 2602
+module fn fn.wasm sha256:e51966d51bc16804158b818a7e3584ea0c89510e7a29a0af544f327a970b4cd5 6491 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -13,37 +12,38 @@ leaf fn 5 "values-equal"
 leaf fn 6 "vs.jit-wasm/w5-scb"
 leaf fn 7 "vs.jit-wasm/w5-ah-base"
 leaf fn 8 "vs.jit-wasm/w5-ah-k"
-leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 10 "vs.jit.wasm-builder/local-set"
-leaf fn 11 "vs.jit-wasm/w5-env-put"
-leaf fn 12 "vs.jit-wasm/-ACC-CAP0"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.jit-wasm/-ACC-VEC-TK"
-leaf fn 15 "vs.jit-wasm/frame-create"
-leaf fn 16 "vs.jit-wasm/-ACCB-TK"
-leaf fn 17 "slot"
-leaf fn 18 "vs.jit-wasm/w5-init-mt"
-leaf fn 19 "vs.jit-wasm/w5-demote-type"
-leaf fn 20 "vs.jit-wasm/w5-sc-k"
-leaf fn 21 "vs.jit-wasm/w5-hold-scalar-node?"
-leaf fn 22 "vs.jit-wasm/w5-emit-rung"
-leaf fn 23 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 9 "vs.jit-wasm/w5-emit-sc-open-for"
+leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf fn 11 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 14 "vs.jit-wasm/frame-create"
+leaf fn 15 "vs.jit-wasm/-ACCB-TK"
+leaf fn 16 "slot"
+leaf fn 17 "vs.jit-wasm/w5-init-mt"
+leaf fn 18 "vs.jit-wasm/w5-demote-type"
+leaf fn 19 "vs.jit-wasm/w5-sc-k"
+leaf fn 20 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 21 "vs.jit-wasm/w5-emit-rung"
+leaf fn 22 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 24 "vs.jit-wasm/windex"
-leaf fn 25 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 26 "greater-than"
-leaf fn 27 "vs.jit-wasm/w5-num-node?"
-leaf fn 28 "vs.jit-wasm/-wcnm"
-leaf fn 29 "ir-type-key"
-leaf fn 30 "get-type-name"
-leaf fn 31 "vs.jit-wasm/-acc-append"
-leaf fn 32 "conj"
-leaf fn 33 "body"
-leaf fn 34 "vs.jit-wasm/rt-pos-enter"
-leaf fn 35 "vs.jit-wasm/w5-emit-typed-node"
-leaf fn 36 "vs.jit-wasm/w5-ah-hook"
-leaf fn 37 "vs.jit-wasm/rt-pos-leave"
-leaf fn 38 "vs.jit-wasm/w5-emit-rel-all"
-leaf fn 39 "vs.jit-wasm/w5-emit-sc-close-all"
+leaf fn 25 "vs.jit.wasm-builder/local-set"
+leaf fn 26 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 27 "greater-than"
+leaf fn 28 "vs.jit-wasm/w5-num-node?"
+leaf fn 29 "vs.jit-wasm/-wcnm"
+leaf fn 30 "ir-type-key"
+leaf fn 31 "get-type-name"
+leaf fn 32 "vs.jit-wasm/-acc-append"
+leaf fn 33 "conj"
+leaf fn 34 "body"
+leaf fn 35 "vs.jit-wasm/rt-pos-enter"
+leaf fn 36 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 37 "vs.jit-wasm/w5-ah-hook"
+leaf fn 38 "vs.jit-wasm/rt-pos-leave"
+leaf fn 39 "vs.jit-wasm/w5-emit-rel-all"
+leaf fn 40 "vs.jit-wasm/w5-emit-sc-close-all"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/bind-init
@@ -54,7 +54,6 @@ inline vs.jit-wasm/w5-binding-mt
 inline vs.jit-wasm/w5-boolmark
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-hold
-inline vs.jit-wasm/w5-emit-sc-open
 inline vs.jit-wasm/w5-emit-typed
 inline vs.jit-wasm/w5-hold-slot?
 inline vs.jit-wasm/w5-nummark-env
@@ -64,4 +63,4 @@ inline vs.jit-wasm/w5-sc-open-env
 inline vs.jit-wasm/w5-typekey-call?
 inline vs.jit-wasm/w5-typekey-marker
 layout value
-minter 0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

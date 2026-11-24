@@ -45,8 +45,10 @@
 (defn cf-doseq-plain [v] (let [a (atom [])] (doseq [x v] (swap! a conj x)) @a))
 
 (deftest cf-spellings
-  (is (= 12 (cf-nested [1 2 3 4]))) "even 2 4, inc 3 5"
-  (is (= 12 (cf-transduce [1 2 3 4])))
+;; Clojure 1.12: (reduce + 0 (map inc (filter even? [1 2 3 4]))) is 8 (even 2 4, inc 3 5) and the transduce, inc first, 6
+;; (inc 2 3 4 5, even 2 4); this file first read 12 for both (lane D3, 2026-11-23: the same answers on CP17 and the probe pair)
+  (is (= 8 (cf-nested [1 2 3 4])) "even 2 4, inc 3 5")
+  (is (= 6 (cf-transduce [1 2 3 4])) "inc 2 3 4 5, even 2 4")
   (is (= [2 3 4] (cf-into [1 2 3])))
   (is (= [2 3 4] (cf-mapv [1 2 3])))
   (is (= [1 3] (cf-filterv [1 2 3 4])))
@@ -93,7 +95,8 @@
 (deftest no-init-terminal
   (is (= 0 (reduce + [])) "no item reaches the terminal: (f)")
   (is (= 9 (reduce + (map inc [1 2 3]))))
-  (is (= [[1 2] [3]] (reduce conj (partition-all 2 [1 2 3])))
+  ;; Clojure 1.12: partition-all yields seqs, so (conj '(1 2) '(3)) is ((3) 1 2) — this file first read [[1 2] [3]]
+  (is (= '((3) 1 2) (reduce conj (partition-all 2 [1 2 3])))
       "the flush feeds the same terminal: first chunk is the accumulator, the flushed chunk is (f acc x) — conj here")
   (is (= 5 (reduce + (filter odd? [2 4 5])))))
 
@@ -222,7 +225,7 @@
 
 (deftest stateful-completion
   (is (= [[1 2]] (stc-flush-after-reduced [1 2 3 4])) "take stops the run; the open chunk was already emitted")
-  (is (= [[1 2] [3]] (transduce (comp (map inc) (partition-all 2)) conj [] [1 2 3]))))
+  (is (= [[2 3] [4]] (transduce (comp (map inc) (partition-all 2)) conj [] [1 2 3]))))   ;; inc first: 2 3 4
 
 ;; ── the purity gate extends to :into and :run (PLAN §8.2 CF-D4) ───────────────────────────────────────
 ;; An impure step fn over a chunked source keeps Clojure's chunked order in
@@ -235,10 +238,11 @@
   (with-out-str (doseq [x (map (fn [y] (print "g" y " ") y) s)] (print "p" x " "))))
 
 (deftest purity-gate-covers-into-and-run
-  (is (= "g 1 g 2 g 3 p 1 p 2 p 3 " (gate-printing-run [1 2 3]))
+  ;; (print "g" x " ") writes "g 1  " — print puts a space between its three args (Clojure 1.12)
+  (is (= "g 1  g 2  g 3  p 1  p 2  p 3  " (gate-printing-run [1 2 3]))
       "a small vector is one chunk: the step fns run ahead of the proc — the unfused order")
-  (is (= "g 1 g 2 g 3 " (gate-printing-into [1 2 3])) "the same refusal under :into")
-  (is (= "g 1 g 2 g 3 p 1 p 2 p 3 " (gate-printing-doseq [1 2 3])) "and under doseq (:run)"))
+  (is (= "g 1  g 2  g 3  " (gate-printing-into [1 2 3])) "the same refusal under :into")
+  (is (= "g 1  g 2  g 3  p 1  p 2  p 3  " (gate-printing-doseq [1 2 3])) "and under doseq (:run)"))
 
 ;; a local named like a core step is the local: the site is left as written
 (defn local-map-shadow [] (let [map (fn [f xs] [:mine])] (reduce conj [] (map inc [1 2]))))

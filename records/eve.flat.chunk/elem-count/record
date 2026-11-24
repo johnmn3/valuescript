@@ -3,7 +3,7 @@ name eve.flat.chunk/elem-count
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1d60f08caa5b0bb85e558688e1e0fbe28ed2e652e7549b0bdc46d1647dd8ff44 344
 module meta meta.wasm sha256:07a9000997ac74d933a2d86f0b5e908a7da4c47045af706b1cede7500382d130 894 kind=0
-module fn fn.wasm sha256:6cdde514abb926493c633acc457dd09ff91042aeee0919b8e6bfb27f26854bcc 6379 kind=1 arity=66
+module fn fn.wasm sha256:37cfd679cf73cbfa2a1aed09ed2e5e4e2303922a372475f6796b9711bac86763 6745 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/elem-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,4 +62,4 @@ inline eve.flat.chunk/col-parts
 inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Class/cast!
 source src/java/lang/Class.vs
 span sha256:1f24fda9cfae2128e5327218aff0c7bbc6a13239b24af1618beb342ed77967e6 262
-order 1007188
+order 1007197
 module fn fn.wasm sha256:15dcf72f943c88eb28c7945e8bfd76350d00ff86c59b12ec4bb6d6dfdd97c2e6 1665 kind=1 arity=66
 module clo-5dff787d370fe482 clo-5dff787d370fe482.wasm sha256:f0c3cde9d453aa83690d01c983234038fd31f53645449cbed2a9a5ccb2135a1b 348 kind=1 cid=clo-5dff787d370fe482 capc=0 argc=1 arity=65
 module clo-bf16dcac02d05770 clo-bf16dcac02d05770.wasm sha256:a996a443419bf930f2e5a71f3e20b915b9039ba10b3c1aba57a5afe9f2458862 398 kind=1 cid=clo-bf16dcac02d05770 capc=0 argc=1 arity=65
@@ -169,4 +169,4 @@ leaf clo-ccc597d227ae3e8e 0 "\x02:name"
 leaf clo-ccc597d227ae3e8e 1 "get"
 leaf clo-ccc597d227ae3e8e 2 "java.lang.Object/string-hash"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

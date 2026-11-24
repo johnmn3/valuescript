@@ -10,8 +10,8 @@ VSv2 is slower — why: compile time, startup, run time, or memory?
    measured is BASE's own bake (`570ba338`, made and verified FRESH here). It runs `hello` and nqueen N ≤ 14; none of
    the 8 blocked benchmarks completes. Their blockers moved: variadic `/`, the chunked-seq API and `transduce`/4 fell;
    matmul now runs 15 s and exhausts the 2 GiB slab; four programs are now refused at compile time (`auto>>`,
-   `file-mmap`, `file-bytes`); JS host methods (`.sort`, `.join`, `.padEnd`, …) now fail as JVM-style *No matching
-   method*.
+   `file-mmap`, `file-bytes`); JS host methods (`.sort`, `.join`, `.padEnd`, …) now fail as JVM-style _No matching
+   method_.
 2. **Where VSv2 is slower than VSv1: run time and memory — nqueen from N = 12.** Total wall **3.0× / 13.4× / 34.7×**
    slower at N = 12 / 13 / 14 (the survey: 1.9× / 8.2× / 18.9× on its box); peak RSS 1.27 GB at N = 14 against VSv1's
    flat 140 MB; N = 15 still ends at the 2 GiB slab. **Where VSv2 wins: startup** — 33 ms against 611 ms — so it is
@@ -35,17 +35,17 @@ VSv2 is slower — why: compile time, startup, run time, or memory?
 
 ## Setup
 
-| | |
-|---|---|
-| Box | Intel(R) Xeon(R) Processor @ 2.80 GHz, 4 cores (1 thread each), 15 GiB, L3 33 MiB, Linux 6.18; CPU steal 0 during runs (`vmstat`). A different box from the survey's (Xeon @ 2.10 GHz) and from the 10-07 collation's: see "This box" below |
-| BASE | `19371a631` = origin/main at 11:21 PM ET 10-07, pinned for every measurement (origin did not move during the pass) |
-| **VSv2** | **BASE's own bake**: builder `570ba338` (3,995,139 B), core `ee8e31ed` (1,473,540 B) — made here from BASE with no source change (kernel-rebuild + `vs/toolchain/chain cut gen1 gen2 gen3 land`, 11:29–11:52 PM ET), fixed point gen3 = gen2, `check-artifact-freshness` FRESH, byte-identical to the UP1 final collation's bake of record. BASE's *committed* builder `f87257fc` reads STALE (compiled at `c1b40f2e3`, 9 of 13 corpus files drifted) and does not carry the UP1 finish work, so it is not the artifact measured. Receipts: `perf-history/2026-10/receipts/step0-artifact.txt`. Run as `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir <data>::/ <stem>.wasm [args]`, wasmtime 45.0.1 |
-| **VSv1** | the April trunk `1b37d45e` (2026-04-27, the survey's reference), scratch worktree, `npm ci --omit=dev --ignore-scripts`, run as `node bin/valuescript.js <file>.vs [args]` on Node v24.21.0 (the survey's invocation) |
-| Older April runtimes (for the April regressions) | `f5c4e4282` (04-15) and `9579d90bd` (04-14), `valscript/`, `npm ci --ignore-scripts`, `node bin/valjean.js <file>.vlj [args]` — the survey's invocations |
-| Same program? | Every runtime runs the same bytes for nqueen, matmul, bedcov, router_bench, auto_bench (04-27), the 1brc programs (blob hashes compared). **sudoku differs:** BASE's `sudoku.vs` was changed on 10-05 (`865e944dc`, UP1 A1 slice 2: it compares a char code where the April file compared a one-character string). Both are measured: BASE's file on VSv1 and VSv2, the April file on VSv1 and the 04-15 runtime |
-| Inputs | 1brc files from `vs/bench/1brc/generate.js` via `perf/prepare-data`, frozen by sha256: `xd_50k.txt` `d97c628a…`, `1brc_1m.txt` `3beb8605…`, `1brc_test.txt` `17a76ce7…`; the same bytes preopened as the wasm guest's `/tmp` and placed at the real `/tmp` for Node |
-| Methodology | run-perf's, applied to every runtime (`perf-history/2026-10/compare.py`): one job at a time on an idle box; per benchmark one discarded warm-up per runtime, then `reps` timed runs per runtime **alternating** (ABBA: odd reps VSv2 → VSv1 → older runtimes, even reps reversed); each run measured by `perf/measure1.py` (`os.wait4` of that process alone: wall, user, sys, peak RSS); medians (lower median); every run's output checked (a fast wrong answer is a failure); VSv2 compile = median of 3 `vs compile`; the 1-minute load recorded before every run. Reps: run-perf's for its rows (hello 10, nqueen 5, N = 14 3), 3 for the rest (the survey's), xduce_st 5 |
-| Raw data | `perf-history/2026-10/`: `run-perf/{gate1,heavy1,heavy2}/` (the UP1 runs that were banked), `compare/` (the VSv1-vs-VSv2 runs), `diag/` (the attribution runs), `receipts/` |
+|                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Box                                              | Intel(R) Xeon(R) Processor @ 2.80 GHz, 4 cores (1 thread each), 15 GiB, L3 33 MiB, Linux 6.18; CPU steal 0 during runs (`vmstat`). A different box from the survey's (Xeon @ 2.10 GHz) and from the 10-07 collation's: see "This box" below                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| BASE                                             | `19371a631` = origin/main at 11:21 PM ET 10-07, pinned for every measurement (origin did not move during the pass)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **VSv2**                                         | **BASE's own bake**: builder `570ba338` (3,995,139 B), core `ee8e31ed` (1,473,540 B) — made here from BASE with no source change (kernel-rebuild + `vs/toolchain/chain cut gen1 gen2 gen3 land`, 11:29–11:52 PM ET), fixed point gen3 = gen2, `check-artifact-freshness` FRESH, byte-identical to the UP1 final collation's bake of record. BASE's _committed_ builder `f87257fc` reads STALE (compiled at `c1b40f2e3`, 9 of 13 corpus files drifted) and does not carry the UP1 finish work, so it is not the artifact measured. Receipts: `perf-history/2026-10/receipts/step0-artifact.txt`. Run as `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir <data>::/ <stem>.wasm [args]`, wasmtime 45.0.1 |
+| **VSv1**                                         | the April trunk `1b37d45e` (2026-04-27, the survey's reference), scratch worktree, `npm ci --omit=dev --ignore-scripts`, run as `node bin/valuescript.js <file>.vs [args]` on Node v24.21.0 (the survey's invocation)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Older April runtimes (for the April regressions) | `f5c4e4282` (04-15) and `9579d90bd` (04-14), `valscript/`, `npm ci --ignore-scripts`, `node bin/valjean.js <file>.vlj [args]` — the survey's invocations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Same program?                                    | Every runtime runs the same bytes for nqueen, matmul, bedcov, router_bench, auto_bench (04-27), the 1brc programs (blob hashes compared). **sudoku differs:** BASE's `sudoku.vs` was changed on 10-05 (`865e944dc`, UP1 A1 slice 2: it compares a char code where the April file compared a one-character string). Both are measured: BASE's file on VSv1 and VSv2, the April file on VSv1 and the 04-15 runtime                                                                                                                                                                                                                                                                                                                                     |
+| Inputs                                           | 1brc files from `vs/bench/1brc/generate.js` via `perf/prepare-data`, frozen by sha256: `xd_50k.txt` `d97c628a…`, `1brc_1m.txt` `3beb8605…`, `1brc_test.txt` `17a76ce7…`; the same bytes preopened as the wasm guest's `/tmp` and placed at the real `/tmp` for Node                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Methodology                                      | run-perf's, applied to every runtime (`perf-history/2026-10/compare.py`): one job at a time on an idle box; per benchmark one discarded warm-up per runtime, then `reps` timed runs per runtime **alternating** (ABBA: odd reps VSv2 → VSv1 → older runtimes, even reps reversed); each run measured by `perf/measure1.py` (`os.wait4` of that process alone: wall, user, sys, peak RSS); medians (lower median); every run's output checked (a fast wrong answer is a failure); VSv2 compile = median of 3 `vs compile`; the 1-minute load recorded before every run. Reps: run-perf's for its rows (hello 10, nqueen 5, N = 14 3), 3 for the rest (the survey's), xduce_st 5                                                                       |
+| Raw data                                         | `perf-history/2026-10/`: `run-perf/{gate1,heavy1,heavy2}/` (the UP1 runs that were banked), `compare/` (the VSv1-vs-VSv2 runs), `diag/` (the attribution runs), `receipts/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ## Does it run today? (Unit 1)
 
@@ -53,24 +53,24 @@ VSv2 is slower — why: compile time, startup, run time, or memory?
 benchmark's path (the nil probes cannot tell a served method from a missing one). Full tables:
 `test/up1-conformance/perf/INVENTORY.md`.
 
-| benchmark | VSv2 on BASE's bake | October (survey, artifact `2188b86b`) |
-|---|---|---|
-| startup (`hello`) | runs | runs |
-| nqueen N ≤ 14 | runs, correct counts | runs |
-| nqueen N = 15 (default) | **rc 134** after 123.7–131.8 s at 1,970 MB: `out of bounds memory access` in `program/scat` — the 2 GiB slab ceiling | rc 134 after ~62 s at 1,970 MB: `unreachable` in `rt-num` |
-| matmul | **runs 15–17 s, then rc 134** at the slab ceiling (2,017–2,065 MB) in `user/matgen` < `program/rest:new` — before any multiplication | `RUN-TRIP /` (variadic `/`), 0.03 s |
-| sudoku | `RUN-TRIP js/Math.floor`; then `.join` (*No matching method*) | `RUN-TRIP js/Math.floor` |
-| bedcov | `RUN-TRIP js/Math.imul`; then `.sort` (*No matching method*) | `RUN-TRIP js/Math.imul` |
-| auto_bench | compile refuses `auto>>` (injest's macro, not in VS); then `js/Date.now` | `RUN-TRIP js/Date.now` |
-| router_bench | `RUN-TRIP vs.http.router/router` (the parent stdlib is never compiled in); then `js/Date.now`, `js/Math.round`, `.padEnd`, `.toLocaleString` | the same first blocker |
-| xduce_st | compile refuses `file-mmap`; then `js/Int32Array.`, `js/Date.now`, and transduce's completion call `(f result)` meets the program's 2-arity `accumulate` (`ArityException`, as JVM Clojure) | `RUN-TRIP user/file-mmap` |
-| bench_xduce | compile refuses `file-bytes`; then `js/Array.`, `js/Math.ceil`, `js/Math.round`, `.toFixed`, `js/Int32Array.` | `RUN-TRIP user/file-bytes` |
-| test_parallel_simple | compile refuses `file-bytes` | `RUN-TRIP user/file-bytes` |
+| benchmark               | VSv2 on BASE's bake                                                                                                                                                                         | October (survey, artifact `2188b86b`)                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| startup (`hello`)       | runs                                                                                                                                                                                        | runs                                                      |
+| nqueen N ≤ 14           | runs, correct counts                                                                                                                                                                        | runs                                                      |
+| nqueen N = 15 (default) | **rc 134** after 123.7–131.8 s at 1,970 MB: `out of bounds memory access` in `program/scat` — the 2 GiB slab ceiling                                                                        | rc 134 after ~62 s at 1,970 MB: `unreachable` in `rt-num` |
+| matmul                  | **runs 15–17 s, then rc 134** at the slab ceiling (2,017–2,065 MB) in `user/matgen` < `program/rest:new` — before any multiplication                                                        | `RUN-TRIP /` (variadic `/`), 0.03 s                       |
+| sudoku                  | `RUN-TRIP js/Math.floor`; then `.join` (_No matching method_)                                                                                                                               | `RUN-TRIP js/Math.floor`                                  |
+| bedcov                  | `RUN-TRIP js/Math.imul`; then `.sort` (_No matching method_)                                                                                                                                | `RUN-TRIP js/Math.imul`                                   |
+| auto_bench              | compile refuses `auto>>` (injest's macro, not in VS); then `js/Date.now`                                                                                                                    | `RUN-TRIP js/Date.now`                                    |
+| router_bench            | `RUN-TRIP vs.http.router/router` (the parent stdlib is never compiled in); then `js/Date.now`, `js/Math.round`, `.padEnd`, `.toLocaleString`                                                | the same first blocker                                    |
+| xduce_st                | compile refuses `file-mmap`; then `js/Int32Array.`, `js/Date.now`, and transduce's completion call `(f result)` meets the program's 2-arity `accumulate` (`ArityException`, as JVM Clojure) | `RUN-TRIP user/file-mmap`                                 |
+| bench_xduce             | compile refuses `file-bytes`; then `js/Array.`, `js/Math.ceil`, `js/Math.round`, `.toFixed`, `js/Int32Array.`                                                                               | `RUN-TRIP user/file-bytes`                                |
+| test_parallel_simple    | compile refuses `file-bytes`                                                                                                                                                                | `RUN-TRIP user/file-bytes`                                |
 
 **What fell since October:** variadic `/` (`(/ 1.0 4 2)` → 0.125), the chunked-seq API (`chunk-buffer`,
 `chunk-append`, `chunk`, `chunk-cons`), `transduce`/4, and on sudoku's path `.charCodeAt`, `.push`, `.pop`. **What
 changed form but did not fall:** `.sort`, `.join`, `.padEnd`, `.toLocaleString`, `.toFixed` — a host-leg trip in
-October, a JVM-style `IllegalArgumentException` (*No matching method … for class …*) now. **Still missing:**
+October, a JVM-style `IllegalArgumentException` (_No matching method … for class …_) now. **Still missing:**
 `js/Math.floor/ceil/round/imul`, `js/Date.now`, `js/Array.` / `js/Int32Array.` (constructors), `file-bytes`,
 `file-mmap`, `vs.http.router` (the parent stdlib), `auto>>`. No blocked benchmark runs to completion, so no status in
 `benches.tsv` changed; matmul's new first blocker is a memory ceiling, not a missing name (`perf/KNOWN-ISSUES.md` #6).
@@ -81,26 +81,26 @@ October, a JVM-style `IllegalArgumentException` (*No matching method … for cla
 it to ~2 on auto_bench and router_bench). "Survey" = the October survey's pass 2 on its own box (they report) — a
 different, faster box: see "This box" below; compare ratios, not seconds, across the two.
 
-| benchmark · params | **VSv2** (BASE's bake) | **VSv1** (04-27 `1b37d45e`) | VSv2 / VSv1 | older April runtime, this box | survey (they report): VSv1 · Oct wasm |
-|---|---:|---:|---:|---:|---|
-| startup (`hello`) | **33 ms**, 26.3 MB | 611 ms, 136.2 MB | **0.05×** | | 0.476 s · 0.025 s |
-| nqueen N=1 (fixed cost) | 53 ms, 27.5 MB | 786 ms, 139.9 MB | 0.07× | | |
-| nqueen N=9 | 66 ms, 27.8 MB | 815 ms, 140.3 MB | 0.08× | | 0.488 s · 0.034 s (pass 1) |
-| nqueen N=10 | 126 ms, 28.2 MB | 756 ms, 139.8 MB | 0.17× | | 0.490 s · 0.064 s (pass 1) |
-| nqueen N=11 | 482 ms, 30.9 MB | 771 ms, 139.1 MB | 0.63× | | 0.508 s · 0.230 s (pass 1) |
-| nqueen N=12 | 2.346 s, 50.8 MB | 790 ms, 140.1 MB | **2.97×** | | 0.546 s · 1.064 s (1.9×) |
-| nqueen N=13 | 13.335 s, 200.7 MB | 997 ms, 139.8 MB | **13.4×** | | 0.740 s · 6.073 s (8.2×) |
-| nqueen N=14 | 80.120 s, 1,272.9 MB | 2.307 s, 139.6 MB | **34.7×** | | 1.942 s · 36.647 s (18.9×) |
-| nqueen N=15 (default) | **rc 134** at 131.4 s, 1,970 MB | 10.699 s, 139.7 MB | — | | 8.861 s · trap at 61.9 s |
-| matmul N=1500 | **rc 134** at 16.9 s, 2,017 MB | 7.822 s, 184.2 MB | — | | 4.077 s · trips (`/`) |
-| sudoku N=200, BASE's file | trips `js/Math.floor` | 21.197 s, 193.9 MB | — | | |
-| sudoku N=200, the April file | (not run: BASE's file is the benchmark) | 21.042 s, 192.4 MB | — | 04-15: 18.110 s, 166.3 MB | 13.650 s · trips |
-| bedcov N=1,000,000 | trips `js/Math.imul` | 66.378 s, 510.1 MB | — | 04-15: 30.688 s, 488.9 MB | 35.769 s · trips |
-| auto_bench | refused at compile (`auto>>`) | 80.779 s, 2,182 MB | — | | 35.488 s · trips |
-| router_bench (18 × (2 s + 5 s)) | trips `vs.http.router/router` | 128.039 s, 3,197 MB | — | | 127.340 s · trips |
-| xduce_st 50k rows, program `ms=` | refused at compile (`file-mmap`) | `ms=` 18,875 (wall 19.842 s, 1,887 MB) | — | 04-14: `ms=` 4,118 (wall 5.521 s, 617.5 MB) | `ms=` 12,628 · trips |
-| bench_xduce 1M rows | refused at compile (`file-bytes`) | **did not finish**: 7,797 MB at 106.8 s, still growing ~60 MB/s, stopped by hand before the 15 GiB box ran out | — | | fails (`[object Promise]`) · trips |
-| test_parallel_simple 10k rows | refused at compile (`file-bytes`) | wrong output: `lines: {}` | — | | `lines: {}` · trips |
+| benchmark · params               |                  **VSv2** (BASE's bake) |                                                                                    **VSv1** (04-27 `1b37d45e`) | VSv2 / VSv1 |               older April runtime, this box | survey (they report): VSv1 · Oct wasm |
+| -------------------------------- | --------------------------------------: | -------------------------------------------------------------------------------------------------------------: | ----------: | ------------------------------------------: | ------------------------------------- |
+| startup (`hello`)                |                      **33 ms**, 26.3 MB |                                                                                               611 ms, 136.2 MB |   **0.05×** |                                             | 0.476 s · 0.025 s                     |
+| nqueen N=1 (fixed cost)          |                          53 ms, 27.5 MB |                                                                                               786 ms, 139.9 MB |       0.07× |                                             |                                       |
+| nqueen N=9                       |                          66 ms, 27.8 MB |                                                                                               815 ms, 140.3 MB |       0.08× |                                             | 0.488 s · 0.034 s (pass 1)            |
+| nqueen N=10                      |                         126 ms, 28.2 MB |                                                                                               756 ms, 139.8 MB |       0.17× |                                             | 0.490 s · 0.064 s (pass 1)            |
+| nqueen N=11                      |                         482 ms, 30.9 MB |                                                                                               771 ms, 139.1 MB |       0.63× |                                             | 0.508 s · 0.230 s (pass 1)            |
+| nqueen N=12                      |                        2.346 s, 50.8 MB |                                                                                               790 ms, 140.1 MB |   **2.97×** |                                             | 0.546 s · 1.064 s (1.9×)              |
+| nqueen N=13                      |                      13.335 s, 200.7 MB |                                                                                               997 ms, 139.8 MB |   **13.4×** |                                             | 0.740 s · 6.073 s (8.2×)              |
+| nqueen N=14                      |                    80.120 s, 1,272.9 MB |                                                                                              2.307 s, 139.6 MB |   **34.7×** |                                             | 1.942 s · 36.647 s (18.9×)            |
+| nqueen N=15 (default)            |         **rc 134** at 131.4 s, 1,970 MB |                                                                                             10.699 s, 139.7 MB |           — |                                             | 8.861 s · trap at 61.9 s              |
+| matmul N=1500                    |          **rc 134** at 16.9 s, 2,017 MB |                                                                                              7.822 s, 184.2 MB |           — |                                             | 4.077 s · trips (`/`)                 |
+| sudoku N=200, BASE's file        |                   trips `js/Math.floor` |                                                                                             21.197 s, 193.9 MB |           — |                                             |                                       |
+| sudoku N=200, the April file     | (not run: BASE's file is the benchmark) |                                                                                             21.042 s, 192.4 MB |           — |                   04-15: 18.110 s, 166.3 MB | 13.650 s · trips                      |
+| bedcov N=1,000,000               |                    trips `js/Math.imul` |                                                                                             66.378 s, 510.1 MB |           — |                   04-15: 30.688 s, 488.9 MB | 35.769 s · trips                      |
+| auto_bench                       |           refused at compile (`auto>>`) |                                                                                             80.779 s, 2,182 MB |           — |                                             | 35.488 s · trips                      |
+| router_bench (18 × (2 s + 5 s))  |           trips `vs.http.router/router` |                                                                                            128.039 s, 3,197 MB |           — |                                             | 127.340 s · trips                     |
+| xduce_st 50k rows, program `ms=` |        refused at compile (`file-mmap`) |                                                                         `ms=` 18,875 (wall 19.842 s, 1,887 MB) |           — | 04-14: `ms=` 4,118 (wall 5.521 s, 617.5 MB) | `ms=` 12,628 · trips                  |
+| bench_xduce 1M rows              |       refused at compile (`file-bytes`) | **did not finish**: 7,797 MB at 106.8 s, still growing ~60 MB/s, stopped by hand before the 15 GiB box ran out |           — |                                             | fails (`[object Promise]`) · trips    |
+| test_parallel_simple 10k rows    |       refused at compile (`file-bytes`) |                                                                                      wrong output: `lines: {}` |           — |                                             | `lines: {}` · trips                   |
 
 Reps: hello 10, nqueen 5 (N=14, 15: 3), xduce_st 5, the rest 3; every timed run's output checked (all VSv1 rows that
 completed printed the expected answer; bedcov `8195494005`, matmul `-143.5001666666568`, sudoku's first board, xduce_st
@@ -116,12 +116,12 @@ other seven are VSv1-only today.
 
 ### The four costs, on the programs that run on both
 
-| cost | VSv2 (BASE's bake) | VSv1 (04-27) | which is slower | how measured |
-|---|---|---|---|---|
-| **compile** | 1.70 s for `hello`, 1.72–1.79 s for nqueen, 3.6–3.8 s for the larger programs — a separate step (`vs compile`: the 4 MB builder under wasmtime reads, analyzes, emits, links over the 1.47 MB core). 1.04 s of hello's 1.70 s is the builder's own fixed start (`vs-wasm-leg --cli count hello.vs`: start the builder, read one form; median of 5, 162 MB); the rest is analysis, emit and the link. | 17–50 ms of CPU inside each run (the reader / analyzer / macros / IR / JIT-emit modules' self time) | **VSv2, ~35–100×** — but outside the run: it is paid once per program, not per execution | `compare.py` (median of 3 `vs compile`); `node --cpu-prof`, `diag/cpuprof/*.top.txt` |
-| **startup** | 33 ms (`hello`: wasmtime start, instantiate, boot-init, one `println`); 53 ms for nqueen.wasm at N = 1 | 611 ms (`hello`), 786 ms (nqueen N = 1): the VS runtime's boot (`eve/sio.js` .vscache page reads, `hamt`, `sha256`, `xxh3` — ~270 ms) and Node's module loading (~260 ms) | **VSv1, 15–18×** | medians of 10 / 5 runs; the VSv1 split from one CPU profile |
-| **run time** | nqueen `wall(N) − wall(1)`: 2.29 s / 13.28 s / 80.07 s at N = 12 / 13 / 14 | 4 ms / 211 ms / 1,521 ms by the same subtraction (N ≤ 12 is inside VSv1's ±30 ms startup noise); its JIT-emitted code's CPU self time in one profiled run: 94 / 345 / 1,704 ms | **VSv2, roughly 40–60× on run time alone at N = 13–14** (38–63× by the two methods: N = 13 63× / 38×, N = 14 53× / 47×) | medians; `diag/cpuprof/nqueen.n1{2,3,4}.top.txt` |
-| **memory** | peak RSS above the N = 1 baseline (27.5 MB): 23 / 173 / 1,245 MB at N = 12 / 13 / 14; the 2 GiB slab ceiling (1,970 MB) at N = 15 | flat: 139–140 MB at every N (its boot heap; V8's GC keeps the run's garbage out of RSS) | **VSv2** at N ≥ 13; below that VSv2 is ~110 MB *smaller* | `os.wait4` peak RSS of each run |
+| cost         | VSv2 (BASE's bake)                                                                                                                                                                                                                                                                                                                                                                                   | VSv1 (04-27)                                                                                                                                                                   | which is slower                                                                                                         | how measured                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **compile**  | 1.70 s for `hello`, 1.72–1.79 s for nqueen, 3.6–3.8 s for the larger programs — a separate step (`vs compile`: the 4 MB builder under wasmtime reads, analyzes, emits, links over the 1.47 MB core). 1.04 s of hello's 1.70 s is the builder's own fixed start (`vs-wasm-leg --cli count hello.vs`: start the builder, read one form; median of 5, 162 MB); the rest is analysis, emit and the link. | 17–50 ms of CPU inside each run (the reader / analyzer / macros / IR / JIT-emit modules' self time)                                                                            | **VSv2, ~35–100×** — but outside the run: it is paid once per program, not per execution                                | `compare.py` (median of 3 `vs compile`); `node --cpu-prof`, `diag/cpuprof/*.top.txt` |
+| **startup**  | 33 ms (`hello`: wasmtime start, instantiate, boot-init, one `println`); 53 ms for nqueen.wasm at N = 1                                                                                                                                                                                                                                                                                               | 611 ms (`hello`), 786 ms (nqueen N = 1): the VS runtime's boot (`eve/sio.js` .vscache page reads, `hamt`, `sha256`, `xxh3` — ~270 ms) and Node's module loading (~260 ms)      | **VSv1, 15–18×**                                                                                                        | medians of 10 / 5 runs; the VSv1 split from one CPU profile                          |
+| **run time** | nqueen `wall(N) − wall(1)`: 2.29 s / 13.28 s / 80.07 s at N = 12 / 13 / 14                                                                                                                                                                                                                                                                                                                           | 4 ms / 211 ms / 1,521 ms by the same subtraction (N ≤ 12 is inside VSv1's ±30 ms startup noise); its JIT-emitted code's CPU self time in one profiled run: 94 / 345 / 1,704 ms | **VSv2, roughly 40–60× on run time alone at N = 13–14** (38–63× by the two methods: N = 13 63× / 38×, N = 14 53× / 47×) | medians; `diag/cpuprof/nqueen.n1{2,3,4}.top.txt`                                     |
+| **memory**   | peak RSS above the N = 1 baseline (27.5 MB): 23 / 173 / 1,245 MB at N = 12 / 13 / 14; the 2 GiB slab ceiling (1,970 MB) at N = 15                                                                                                                                                                                                                                                                    | flat: 139–140 MB at every N (its boot heap; V8's GC keeps the run's garbage out of RSS)                                                                                        | **VSv2** at N ≥ 13; below that VSv2 is ~110 MB _smaller_                                                                | `os.wait4` peak RSS of each run                                                      |
 
 So the total-wall picture — VSv2 faster up to N = 11, then 3× / 13× / 35× slower — is two costs pulling opposite ways:
 VSv2's ~0.7 s startup advantage, and a **run-time gap of roughly 40–60× that does not grow with N**. Per unit of work
@@ -142,11 +142,11 @@ faults (VSv2 sys time 48 ms at N = 12, 1,154 ms at N = 14: 1.4 % of that run), n
    below the runtime's 4,096-entry small-int box table (`cbox_i32` in `kernel/wasm/program_runtime.vs`: a value
    < 4,096 comes from a static table, a larger one from a 64K-entry hash cache, else a fresh slab box):
 
-   | probe (VSv2, BASE's bake) | 1M iterations | 2M | 4M | slope |
-   |---|---:|---:|---:|---|
-   | `box_big` (counter runs past 4,095) | 218 ms, 53.9 MB | 422 ms, 84.8 MB | 700 ms, 146.3 MB | **161 ns** (131 user + 32 sys) and **32.3 B retained** per iteration |
-   | `box_small` (counter stays < 4,096) | 94 ms, 23.4 MB | 168 ms, 23.4 MB | 239 ms, 23.6 MB | 48 ns, 0.1 B per iteration |
-   | VSv1, both probes | 690–744 ms, 136–138 MB at every n | | | its startup; the loop itself is not measurable above it |
+   | probe (VSv2, BASE's bake)           |                     1M iterations |              2M |               4M | slope                                                                |
+   | ----------------------------------- | --------------------------------: | --------------: | ---------------: | -------------------------------------------------------------------- |
+   | `box_big` (counter runs past 4,095) |                   218 ms, 53.9 MB | 422 ms, 84.8 MB | 700 ms, 146.3 MB | **161 ns** (131 user + 32 sys) and **32.3 B retained** per iteration |
+   | `box_small` (counter stays < 4,096) |                    94 ms, 23.4 MB | 168 ms, 23.4 MB |  239 ms, 23.6 MB | 48 ns, 0.1 B per iteration                                           |
+   | VSv1, both probes                   | 690–744 ms, 136–138 MB at every n |                 |                  | its startup; the loop itself is not measurable above it              |
 
 3. **Why a number is boxed at all: since 2026-10-06, every arithmetic and bit operation in user code is a call into the
    numeric tower.** `b1973a4` (UP1 A2 slice 3, "arithmetic over the numeric tower", 10-06 05:15 UTC) routes
@@ -156,21 +156,21 @@ faults (VSv2 sys time 48 ms at N = 12, 1,154 ms at N = 14: 1.4 % of that run), n
    included. The code each builder emits for nqueen's `user/nq-solve` (`diag/codegen/nq-solve-calls.txt`, wasm2wat of
    the same source):
 
-   | builder | `nq-solve` | calls |
-   |---|---|---|
-   | `f87257fc` — BASE's committed builder (compiled at `c1b40f2e3`, 10-06 12:34 AM ET; `b1973a4` is not its ancestor — checked) | 844 lines | 19 `box-i32`, 13 `box-f64`, 17 `aget`/`aset`, 4 `make-array`, 2 `number-zero?` — the arithmetic inline |
-   | `570ba338` — BASE's bake | 472 lines | **30 numeric-tower calls** (`num-inc` 6, `num-bor` 5, `num-shl` 4, `num-dec` 4, `num-lt` 3, `num-band` 2, `num-ushr` 2, `num-zero?` 2, `num-bxor` 1, `num-ge` 1), 14 `box-i32`, 17 `aget`/`aset`, 4 `make-array` |
+   | builder                                                                                                                     | `nq-solve` | calls                                                                                                                                                                                                            |
+   | --------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `f87257fc` — BASE's committed builder (compiled at `c1b40f2e3`, 10-06 12:34 AM ET; `b1973a4` is not its ancestor — checked) | 844 lines  | 19 `box-i32`, 13 `box-f64`, 17 `aget`/`aset`, 4 `make-array`, 2 `number-zero?` — the arithmetic inline                                                                                                           |
+   | `570ba338` — BASE's bake                                                                                                    | 472 lines  | **30 numeric-tower calls** (`num-inc` 6, `num-bor` 5, `num-shl` 4, `num-dec` 4, `num-lt` 3, `num-band` 2, `num-ushr` 2, `num-zero?` 2, `num-bxor` 1, `num-ge` 1), 14 `box-i32`, 17 `aget`/`aset`, 4 `make-array` |
 
 4. **The same-box isolation.** The same probe and the same program, compiled by the two builders, run here:
 
-   | | `f87257fc` (before the routing) | `570ba338` (BASE's bake) |
-   |---|---:|---:|
-   | `box_big`, 4M iterations | **50 ms, 23.5 MB** — no allocation at all | 700 ms, 146.3 MB |
-   | `box_small`, 4M iterations | 40 ms, 23.5 MB | 239 ms, 23.6 MB |
-   | `arr_small`, 4M iterations (+ one `aget` / `aset` each) | 417 ms, 23.8 MB | 715 ms, 24.9 MB |
-   | nqueen N = 12 (median of 3) | 1.685 s, 29.0 MB | 2.339 s, 47.7 MB |
-   | nqueen N = 13 | 9.725 s, 69.3 MB | 13.769 s, 197.7 MB |
-   | nqueen N = 14 | 56.379 s, 376.3 MB | 82.782 s, 1,270.2 MB |
+   |                                                         |           `f87257fc` (before the routing) | `570ba338` (BASE's bake) |
+   | ------------------------------------------------------- | ----------------------------------------: | -----------------------: |
+   | `box_big`, 4M iterations                                | **50 ms, 23.5 MB** — no allocation at all |         700 ms, 146.3 MB |
+   | `box_small`, 4M iterations                              |                            40 ms, 23.5 MB |          239 ms, 23.6 MB |
+   | `arr_small`, 4M iterations (+ one `aget` / `aset` each) |                           417 ms, 23.8 MB |          715 ms, 24.9 MB |
+   | nqueen N = 12 (median of 3)                             |                          1.685 s, 29.0 MB |         2.339 s, 47.7 MB |
+   | nqueen N = 13                                           |                          9.725 s, 69.3 MB |       13.769 s, 197.7 MB |
+   | nqueen N = 14                                           |                        56.379 s, 376.3 MB |     82.782 s, 1,270.2 MB |
 
    At N = 14 the routing costs **1.47× run time and 3.4× peak memory**. It is not the whole gap to VSv1: before it,
    `f87257fc` was already ~37× slower than VSv1 on nqueen's run time at N = 14 (56.4 s against VSv1's ~1.5 s) and its
@@ -188,13 +188,13 @@ BASE's launcher asks for a source map that builder cannot attach), on this box (
 N = 13 and 14 one run each after a warm-up; peak RSS repeats within ~6 % at N = 12 and ~1 % at N ≥ 13 across this
 session's runs):
 
-| builder | landed | N = 12 | N = 13 | N = 14 |
-|---|---|---:|---:|---:|
-| `fcfdc156` (`be999b84`, the UP1 perf work's 10-03 artifact — HIGH_WATER's first `up1.*` figures) | 10-03 | 1.816 s, 46.2 MB | 9.817 s, 198.2 MB | 60.019 s, 1,186.6 MB |
-| `16a239cd` (`e250cea`) | 10-05 | 1.620 s, 28.7 MB | 9.371 s, 68.6 MB | |
-| `facc8fe9` `92f093bc` `38becb45` `9df94000` `c4bd5282` `0efe547a` (6 landings) | 10-05 / 06 | 1.588–1.708 s, 28.7–29.0 MB | 9.097–9.626 s, 68.8–69.3 MB | |
-| `f87257fc` (`ae40f68`, BASE's committed) | 10-06 | 1.685 s, 29.0 MB | 9.725 s, 69.3 MB | 56.379 s, 376.3 MB |
-| **`570ba338` (BASE's bake)** | not committed | 2.339 s, 47.7 MB | 13.769 s, 197.7 MB | 82.782 s, 1,270.2 MB |
+| builder                                                                                          | landed        |                      N = 12 |                      N = 13 |               N = 14 |
+| ------------------------------------------------------------------------------------------------ | ------------- | --------------------------: | --------------------------: | -------------------: |
+| `fcfdc156` (`be999b84`, the UP1 perf work's 10-03 artifact — HIGH_WATER's first `up1.*` figures) | 10-03         |            1.816 s, 46.2 MB |           9.817 s, 198.2 MB | 60.019 s, 1,186.6 MB |
+| `16a239cd` (`e250cea`)                                                                           | 10-05         |            1.620 s, 28.7 MB |            9.371 s, 68.6 MB |                      |
+| `facc8fe9` `92f093bc` `38becb45` `9df94000` `c4bd5282` `0efe547a` (6 landings)                   | 10-05 / 06    | 1.588–1.708 s, 28.7–29.0 MB | 9.097–9.626 s, 68.8–69.3 MB |                      |
+| `f87257fc` (`ae40f68`, BASE's committed)                                                         | 10-06         |            1.685 s, 29.0 MB |            9.725 s, 69.3 MB |   56.379 s, 376.3 MB |
+| **`570ba338` (BASE's bake)**                                                                     | not committed |            2.339 s, 47.7 MB |          13.769 s, 197.7 MB | 82.782 s, 1,270.2 MB |
 
 - Between 10-03 and 10-05 nqueen's memory fell ~3× (N = 13: 198 → 69 MB) at about the same speed; which landing did it
   is not measured here (the shallow history starts 10-01; `be999b84` → `e250cea` was not walked).
@@ -217,11 +217,11 @@ building a rest list), before its multiply starts. VSv1 runs both in 139.7 MB / 
 **On VSv1, yes — both, at the survey's size, on this box** (the April runtimes re-run alternating with the 04-27 trunk,
 same source bytes, same frozen inputs):
 
-| benchmark | earlier April runtime | 04-27 `1b37d45e` (VSv1) | change, this box | change, survey (they report) |
-|---|---:|---:|---:|---:|
-| bedcov N = 1,000,000 | 04-15 `f5c4e4282`: 30.688 s, 488.9 MB | 66.378 s, 510.1 MB | **2.16× slower** | 2.05× |
-| xduce_st 50k rows, program `ms=` | 04-14 `9579d90bd`: 4,118 (wall 5.521 s, 617.5 MB) | 18,875 (wall 19.842 s, 1,887 MB) | **4.58× slower** (`ms=`; 3.59× wall) | 5.0× |
-| sudoku N = 200 (the April file) | 04-15: 18.110 s, 166.3 MB | 21.042 s, 192.4 MB | 1.16× slower | 1.17× |
+| benchmark                        |                             earlier April runtime |          04-27 `1b37d45e` (VSv1) |                     change, this box | change, survey (they report) |
+| -------------------------------- | ------------------------------------------------: | -------------------------------: | -----------------------------------: | ---------------------------: |
+| bedcov N = 1,000,000             |             04-15 `f5c4e4282`: 30.688 s, 488.9 MB |               66.378 s, 510.1 MB |                     **2.16× slower** |                        2.05× |
+| xduce_st 50k rows, program `ms=` | 04-14 `9579d90bd`: 4,118 (wall 5.521 s, 617.5 MB) | 18,875 (wall 19.842 s, 1,887 MB) | **4.58× slower** (`ms=`; 3.59× wall) |                         5.0× |
+| sudoku N = 200 (the April file)  |                         04-15: 18.110 s, 166.3 MB |               21.042 s, 192.4 MB |                         1.16× slower |                        1.17× |
 
 VSv1 is fixed code, so this re-measure says the box reproduces the survey's ratios; the regressions are properties of
 the 04-27 trunk. xduce_st's regression comes with 3.1× the peak memory (617.5 → 1,887 MB).

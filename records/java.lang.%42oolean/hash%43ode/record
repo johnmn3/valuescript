@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Boolean/hashCode
 source src/java/lang/Boolean.vs
 span sha256:06ff840cbb0f2b2f783c2677729b9e465dfb721371c6a0951d077d732e1f4593 36
-order 1007263
+order 1007272
 module fn fn.wasm sha256:0fd9d9ff7401f09ddffc75a5e4711c69b2df65cb080ec4e84cb6a1b92c133c2b 405 kind=1 arity=65
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

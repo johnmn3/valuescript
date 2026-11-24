@@ -17,6 +17,7 @@ vs.analyzer/f1-has?
 vs.analyzer/f1-note-def!
 vs.analyzer/f1-on?
 vs.analyzer/f5-on?
+vs.analyzer/f6-c9-has?
 vs.analyzer/f6-fwd-note-form!
 vs.analyzer/opt-allow-unresolved
 vs.core/rt-drop-own

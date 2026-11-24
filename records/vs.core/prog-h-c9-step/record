@@ -1,0 +1,42 @@
+vs-record 1
+name vs.core/prog-h-c9-step
+source src/vs/core.vs
+span sha256:820139d14c5d774e6b1ebb47b2e2d48f89f50ff6f3766c2df52d645b36d29411 752
+module fn fn.wasm sha256:75a8bc34f1e03870791194c662800af607cba804edce89af579f4ef9d81b1a97 1030 kind=1
+module clo-dd20423eac12873e clo-dd20423eac12873e.wasm sha256:78f785f8d7c075e013fddddd8b5965123a04f40cee06d2ae9124cf01e96b09f6 488 kind=1 cid=clo-dd20423eac12873e capc=1 argc=2
+module clo-9205906671894f36 clo-9205906671894f36.wasm sha256:76b8b1250a912285fc74545f782685da604c8bc4e76499f6f46a2315ed44033e 358 kind=1 cid=clo-9205906671894f36 capc=1 argc=2
+module clo-cf9b6adf71856b00 clo-cf9b6adf71856b00.wasm sha256:1c29a88d9cd0103d35aa3633e0a175fb3496216e69bb141434482276d13b7423 436 kind=1 cid=clo-cf9b6adf71856b00 capc=1 argc=2
+module clo-c288a95c80738590 clo-c288a95c80738590.wasm sha256:c96ad266504a12746268728551b3693e4ce4845d4fdcdee54ff4cc140d6995bb 437 kind=1 cid=clo-c288a95c80738590 capc=1 argc=2
+module clo-55ae23fb1a1b894a clo-55ae23fb1a1b894a.wasm sha256:9de6696ce99ae8f4926dd9c523bcc8006f9584528f74d44e5df982f7b6089b0c 489 kind=1 cid=clo-55ae23fb1a1b894a capc=0 argc=2
+module clo-8a7475e5f9ac9f88 clo-8a7475e5f9ac9f88.wasm sha256:6d10156543b3ec1c9cb6682bcbfcc33a3e06c23dbce28aac6ac496930535d859 647 kind=1 cid=clo-8a7475e5f9ac9f88 capc=1 argc=2
+module clo-33c4bc62fe67094f clo-33c4bc62fe67094f.wasm sha256:26a37f5347041fc02165ff5ce4271b509f450b9a72e42edafb3e667bd2959546 426 kind=1 cid=clo-33c4bc62fe67094f capc=0 argc=2
+leaf fn 0 "values-equal"
+leaf fn 1 "clo-dd20423eac12873e"
+leaf fn 2 "clo-9205906671894f36"
+leaf fn 3 "clo-cf9b6adf71856b00"
+leaf fn 4 "clo-55ae23fb1a1b894a"
+leaf fn 5 "clo-8a7475e5f9ac9f88"
+leaf fn 6 "clo-33c4bc62fe67094f"
+leaf clo-dd20423eac12873e 0 "\x02:vs.fold/none"
+leaf clo-dd20423eac12873e 1 "vs.core/rt-ident?"
+leaf clo-dd20423eac12873e 2 "vs.core/rt-call2"
+leaf clo-9205906671894f36 0 "vs.core/prog-h-c9-arith"
+leaf clo-cf9b6adf71856b00 0 "clo-c288a95c80738590"
+leaf clo-cf9b6adf71856b00 1 "vs.core/prog-h-coll-merge-with"
+leaf clo-c288a95c80738590 0 "vs.core/prog-h-c9-arith"
+leaf clo-55ae23fb1a1b894a 0 "vs.core/-c2-get3"
+leaf clo-55ae23fb1a1b894a 1 "vs.core/rt-num"
+leaf clo-55ae23fb1a1b894a 2 "vs.core/rt-passoc"
+leaf clo-8a7475e5f9ac9f88 0 "vs.core/rt-call1"
+leaf clo-8a7475e5f9ac9f88 1 "vs.core/rt-coll-map-has?"
+leaf clo-8a7475e5f9ac9f88 2 "vs.core/rt-nil"
+leaf clo-8a7475e5f9ac9f88 3 "vs.core/-c2-get3"
+leaf clo-8a7475e5f9ac9f88 4 "vs.core/rt-vconj"
+leaf clo-8a7475e5f9ac9f88 5 "vs.core/rt-vec0"
+leaf clo-8a7475e5f9ac9f88 6 "vs.core/rt-vconj-lin"
+leaf clo-8a7475e5f9ac9f88 7 "vs.core/rt-passoc"
+leaf clo-33c4bc62fe67094f 0 "vs.core/rt-num"
+inline vs.core/prog--merge-with--3
+inline vs.core/prog--vector--1
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/locr_new_st
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:24da6a1fffcd02234df86f8f823832cfdba4e51e3a213c76cf9425e601a85b54 1112
-module kbody k1.body sha256:fcc7600ff5e1e2e8dbcb1b1ba9eebbc10bba73ca63af11bc807c1eb36fdd730a 140 mode=k1
+module kbody k1.body sha256:cbaf603cff220fb49234edc0eabdebe3ec836d5904de3e295e0d53944295257a 140 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

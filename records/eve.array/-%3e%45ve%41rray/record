@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/->EveArray
 source vendor/eve/src/eve/array.cljc
 span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
-order 1010252
+order 1010262
 module fn fn.wasm sha256:c682eca2271e7c149d7e85f2c5f5c34901dffaf6dc8447627916781b2dec30e3 624 kind=1 arity=70
 module clo-dfdf8f6e4b0e86bd clo-dfdf8f6e4b0e86bd.wasm sha256:193b484f017e35728227c389deed1b7b2bcb601ef71955e497e433030da77d52 337 kind=1 cid=clo-dfdf8f6e4b0e86bd capc=0 argc=1 arity=65
 module clo-5901d3c7c71898a1 clo-5901d3c7c71898a1.wasm sha256:753547998895a05cc2d0ac7f2360e21a0edaa41a337a0649fbabd51e44dfc0df 383 kind=1 cid=clo-5901d3c7c71898a1 capc=2 argc=1 arity=67
@@ -15,7 +15,7 @@ module clo-617097e12cdfc1e5 clo-617097e12cdfc1e5.wasm sha256:80ff8f485bd69dce808
 module clo-084c2a116e93d22d clo-084c2a116e93d22d.wasm sha256:652e4a079387a8b55c59c2467e365c4d7cdc13f02d42a30c4b59382824e54fc0 373 kind=1 cid=clo-084c2a116e93d22d capc=2 argc=1 arity=67
 module clo-1c9aade530485b68 clo-1c9aade530485b68.wasm sha256:50c1ef613a76943bcbde0943006e341b76edea27ab1d0853138ad00e0b533882 469 kind=1 cid=clo-1c9aade530485b68 capc=0 argc=1 arity=65
 module clo-ee5496066b137171 clo-ee5496066b137171.wasm sha256:7b17cd6c6bca8e5a802740ace858385e223792fe70e9ab66b7412b50a3a4f348 377 kind=1 cid=clo-ee5496066b137171 capc=2 argc=1 arity=67
-module clo-9d78c9b0d3abadff clo-9d78c9b0d3abadff.wasm sha256:b6f45d5f8326f834739cd16d3de9f5698f6d5ebae539d14deffca21d1c2f61fd 1118 kind=1 cid=clo-9d78c9b0d3abadff capc=0 argc=2 arity=66
+module clo-9d78c9b0d3abadff clo-9d78c9b0d3abadff.wasm sha256:2ef9192bc76a06533f04cde59022eafcb55eb3a1602fd8d6e8ac91193ced87c3 2026 kind=1 cid=clo-9d78c9b0d3abadff capc=0 argc=2 arity=66
 module clo-730c50fc5e96c9af clo-730c50fc5e96c9af.wasm sha256:26e4a0599d64f63ce87153de858b946611184e8143afd5606fa6a93f0d934c1d 380 kind=1 cid=clo-730c50fc5e96c9af capc=2 argc=1 arity=67
 module clo-47223a04d65a23c5 clo-47223a04d65a23c5.wasm sha256:a5e48ddf12e84032aba199acdb934f4f5d1f06896a5412cc65d054d12fa3c783 1159 kind=1 cid=clo-47223a04d65a23c5 capc=0 argc=2 arity=66
 module clo-275ff420bcf4ab99 clo-275ff420bcf4ab99.wasm sha256:55852b4bde32304e5892b874da282b012c529964452d3afc5a3d3154efdbf178 381 kind=1 cid=clo-275ff420bcf4ab99 capc=2 argc=1 arity=67
@@ -58,9 +58,9 @@ module clo-ef1767d71faf9307 clo-ef1767d71faf9307.wasm sha256:3ab67ba5e4979469c35
 module clo-115757300326e1c0 clo-115757300326e1c0.wasm sha256:1bf41929705aa9690315ddd43ca2c350289c8b54ab5d34978ecc458728e15ba0 774 kind=1 cid=clo-115757300326e1c0 capc=0 argc=1 arity=65
 module clo-3cd53b8d71488ec1 clo-3cd53b8d71488ec1.wasm sha256:04d0c5cb054f4c2e17eade72cbb1c107a721a0278a5fc0b33f3f53c506138142 373 kind=1 cid=clo-3cd53b8d71488ec1 capc=2 argc=1 arity=67
 module clo-b930f21dde3238b9 clo-b930f21dde3238b9.wasm sha256:a8a8fdf65c29b19dfff3cba3eebb08cb3ef86ef223c4a82f5834f84f0865f065 375 kind=1 cid=clo-b930f21dde3238b9 capc=2 argc=1 arity=67
-module clo-808ac00c8fd83c22 clo-808ac00c8fd83c22.wasm sha256:d4b7f6eac8e4236c883433c71fad901451140844a41e9c6602181268ac26edda 2873 kind=1 cid=clo-808ac00c8fd83c22 capc=0 argc=1 arity=65
+module clo-808ac00c8fd83c22 clo-808ac00c8fd83c22.wasm sha256:83b9a2e67427993d0d8a22e0b8c77cbef0dc05d5b991f97f8a2f94ec5dd9b5cb 4545 kind=1 cid=clo-808ac00c8fd83c22 capc=0 argc=1 arity=65
 module clo-fc3f0b235dc80325 clo-fc3f0b235dc80325.wasm sha256:79ad256b67629e6b2b824219a97f66fb595e8329486abd62b36ce7a51668c3a6 385 kind=1 cid=clo-fc3f0b235dc80325 capc=2 argc=1 arity=67
-module clo-94a6c163cde6116b clo-94a6c163cde6116b.wasm sha256:5de202693c5a887d609dde9908089ff885459ef0ae4a42ff9bf53747bbb85179 3055 kind=1 cid=clo-94a6c163cde6116b capc=0 argc=1 arity=65
+module clo-94a6c163cde6116b clo-94a6c163cde6116b.wasm sha256:b4fbd211ae6f0395994de0db83bbf952a1ceba975bc41e8ef4ab85745556b2ad 5066 kind=1 cid=clo-94a6c163cde6116b capc=0 argc=1 arity=65
 module clo-8bc519055eeb8019 clo-8bc519055eeb8019.wasm sha256:345604ddc1a53bae887096264b0141314d5b5052ffb550d6d0f66d99347d9654 382 kind=1 cid=clo-8bc519055eeb8019 capc=2 argc=1 arity=67
 module clo-03c6b76026f75031 clo-03c6b76026f75031.wasm sha256:fa748521893225f9e23c5dfb0a50050a28e5c06699481f7278d76c91f3162655 386 kind=1 cid=clo-03c6b76026f75031 capc=2 argc=1 arity=67
 module clo-abd1c44eb8e8407c clo-abd1c44eb8e8407c.wasm sha256:193b484f017e35728227c389deed1b7b2bcb601ef71955e497e433030da77d52 337 kind=1 cid=clo-abd1c44eb8e8407c capc=0 argc=1 arity=65
@@ -69,7 +69,7 @@ module clo-4eb5640b48f8c28c clo-4eb5640b48f8c28c.wasm sha256:6601076483309dd39ec
 module clo-c58edb4e2d830787 clo-c58edb4e2d830787.wasm sha256:ae2f79d80ee9830a32b592a8613c07ba3a183e5b044995de38491d6918120021 1002 kind=1 cid=clo-c58edb4e2d830787 capc=0 argc=2 arity=66
 module clo-c0b54c8a7f73335a clo-c0b54c8a7f73335a.wasm sha256:b15ba369ee6ee25d69152548ab24db451090bed46bc23c74162c5085e3ddba5d 771 kind=1 cid=clo-c0b54c8a7f73335a capc=0 argc=3 arity=67
 module clo-7d1da0a2b77ef450 clo-7d1da0a2b77ef450.wasm sha256:7712ee4c1ccabaff110e4adae06c9dd85e3c143db37f2e92a3c23675d73ef38c 469 kind=1 cid=clo-7d1da0a2b77ef450 capc=0 argc=1 arity=65
-module clo-a52baa1f35bd532f clo-a52baa1f35bd532f.wasm sha256:08dcbec41748615c1d618eec8ae2468651b20b29da2ba54f400f7ae431c865c7 1118 kind=1 cid=clo-a52baa1f35bd532f capc=0 argc=2 arity=66
+module clo-a52baa1f35bd532f clo-a52baa1f35bd532f.wasm sha256:0fca8da20b03fe36a3b65c70c648a16237355bdae4c25eeb9fa1eafa15a10207 2026 kind=1 cid=clo-a52baa1f35bd532f capc=0 argc=2 arity=66
 module clo-51bfb76c6c0b74c7 clo-51bfb76c6c0b74c7.wasm sha256:7a2532bd5c4af0f3773239c8c79349ff3389364f5e57f006be7f994e9019e685 1159 kind=1 cid=clo-51bfb76c6c0b74c7 capc=0 argc=2 arity=66
 module clo-32b410a4d4cb0939 clo-32b410a4d4cb0939.wasm sha256:46c42cf6ba3df92a4aac43d9d25366b21f609cb8637bc6082021c48373727802 479 kind=1 cid=clo-32b410a4d4cb0939 capc=0 argc=1 arity=65
 module clo-97556981de17c7e0 clo-97556981de17c7e0.wasm sha256:a5f8c74fd747f2a40b1ad7789fac57a66c2986e8a844ad6e40415bef0542c51a 517 kind=1 cid=clo-97556981de17c7e0 capc=0 argc=2 arity=66
@@ -93,8 +93,8 @@ module clo-0bc3bbff6735c86c clo-0bc3bbff6735c86c.wasm sha256:94960375763ed46f52b
 module clo-66b3a793f4949c13 clo-66b3a793f4949c13.wasm sha256:52eef1b6448cfc4e9efb72c900a2dcabeb2545eb63e073fe29e38868cd9d7169 584 kind=1 cid=clo-66b3a793f4949c13 capc=0 argc=2 arity=66
 module clo-411e598f466ce905 clo-411e598f466ce905.wasm sha256:921e95d75b3b6b4e4f158c1539b1d8046f302f8ec3ca1575f59a983184108384 1656 kind=1 cid=clo-411e598f466ce905 capc=0 argc=4 arity=68
 module clo-990a33eea007efaf clo-990a33eea007efaf.wasm sha256:eb95b1f9e2b303c9151f7cbe5e85cb4d520565d3fd3bd39526ff4a595c9a76c2 774 kind=1 cid=clo-990a33eea007efaf capc=0 argc=1 arity=65
-module clo-222a4f50d4c1a253 clo-222a4f50d4c1a253.wasm sha256:fafcbb72ee8f5053ff74422b33c342b2d3b18a58331f56570d9c54d9dd59b446 2873 kind=1 cid=clo-222a4f50d4c1a253 capc=0 argc=1 arity=65
-module clo-1101b971b1f05baa clo-1101b971b1f05baa.wasm sha256:6d4c7fb62dc003d81791863c31de72a2578d5f305e5adda1267fc9425554ea2e 3055 kind=1 cid=clo-1101b971b1f05baa capc=0 argc=1 arity=65
+module clo-222a4f50d4c1a253 clo-222a4f50d4c1a253.wasm sha256:d815749471c17cc266e5dd5b15945a90cfec35d8fa36ebc0da6d2a7fe9fe241f 4545 kind=1 cid=clo-222a4f50d4c1a253 capc=0 argc=1 arity=65
+module clo-1101b971b1f05baa clo-1101b971b1f05baa.wasm sha256:84da5335b5023af5e5fe48d9d73d1d9de638477109a499d5055d3be870164c09 5066 kind=1 cid=clo-1101b971b1f05baa capc=0 argc=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.array/EveArray"
 leaf fn 2 "\x02:sio__"
@@ -192,8 +192,10 @@ leaf clo-9d78c9b0d3abadff 5 "lookup-value"
 leaf clo-9d78c9b0d3abadff 6 "byte-array"
 leaf clo-9d78c9b0d3abadff 7 "vs.core/num-long"
 leaf clo-9d78c9b0d3abadff 8 "vs.core/num-ubyte"
-leaf clo-9d78c9b0d3abadff 9 "aset"
-leaf clo-9d78c9b0d3abadff 10 "vs.core/rt-lng-bits"
+leaf clo-9d78c9b0d3abadff 9 "vs.core/rt-store!"
+leaf clo-9d78c9b0d3abadff 10 "vs.core/rt-acc-set"
+leaf clo-9d78c9b0d3abadff 11 "aset"
+leaf clo-9d78c9b0d3abadff 12 "vs.core/rt-lng-bits"
 leaf clo-730c50fc5e96c9af 0 "-sab-encode"
 leaf clo-730c50fc5e96c9af 1 "get"
 leaf clo-730c50fc5e96c9af 2 "assoc"
@@ -511,27 +513,28 @@ leaf clo-808ac00c8fd83c22 6 "eve.array/HEADER_SIZE"
 leaf clo-808ac00c8fd83c22 7 "lookup-value"
 leaf clo-808ac00c8fd83c22 8 "vs.core/num-mul"
 leaf clo-808ac00c8fd83c22 9 "number?"
-leaf clo-808ac00c8fd83c22 10 "vs.core/rt-lng-bits"
-leaf clo-808ac00c8fd83c22 11 "vs.core/num-band"
-leaf clo-808ac00c8fd83c22 12 "vs.core/num-ushr"
-leaf clo-808ac00c8fd83c22 13 "vs.core/num-add"
-leaf clo-808ac00c8fd83c22 14 "mmap/i32"
-leaf clo-808ac00c8fd83c22 15 "byte-array"
-leaf clo-808ac00c8fd83c22 16 "vs.core/num-lt"
-leaf clo-808ac00c8fd83c22 17 "mmap/u8"
-leaf clo-808ac00c8fd83c22 18 "vs.core/num-ubyte"
-leaf clo-808ac00c8fd83c22 19 "aset"
-leaf clo-808ac00c8fd83c22 20 "vs.core/num-inc"
-leaf clo-808ac00c8fd83c22 21 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-808ac00c8fd83c22 22 "double-array"
-leaf clo-808ac00c8fd83c22 23 "eve.encoding/-cell"
-leaf clo-808ac00c8fd83c22 24 "deref"
-leaf clo-808ac00c8fd83c22 25 "eve.encoding/CELL_BYTES"
-leaf clo-808ac00c8fd83c22 26 "mmap/reserve!"
-leaf clo-808ac00c8fd83c22 27 "reset!"
-leaf clo-808ac00c8fd83c22 28 "aget"
-leaf clo-808ac00c8fd83c22 29 "mmap/u8!"
-leaf clo-808ac00c8fd83c22 30 "mmap/f64"
+leaf clo-808ac00c8fd83c22 10 "vs.core/num-bnot"
+leaf clo-808ac00c8fd83c22 11 "vs.core/rt-lng-bits"
+leaf clo-808ac00c8fd83c22 12 "vs.core/num-add"
+leaf clo-808ac00c8fd83c22 13 "mmap/i32"
+leaf clo-808ac00c8fd83c22 14 "byte-array"
+leaf clo-808ac00c8fd83c22 15 "vs.core/num-lt"
+leaf clo-808ac00c8fd83c22 16 "mmap/u8"
+leaf clo-808ac00c8fd83c22 17 "vs.core/num-ubyte"
+leaf clo-808ac00c8fd83c22 18 "vs.core/rt-store!"
+leaf clo-808ac00c8fd83c22 19 "vs.core/rt-acc-set"
+leaf clo-808ac00c8fd83c22 20 "aset"
+leaf clo-808ac00c8fd83c22 21 "vs.core/num-inc"
+leaf clo-808ac00c8fd83c22 22 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-808ac00c8fd83c22 23 "double-array"
+leaf clo-808ac00c8fd83c22 24 "eve.encoding/-cell"
+leaf clo-808ac00c8fd83c22 25 "deref"
+leaf clo-808ac00c8fd83c22 26 "eve.encoding/CELL_BYTES"
+leaf clo-808ac00c8fd83c22 27 "mmap/reserve!"
+leaf clo-808ac00c8fd83c22 28 "reset!"
+leaf clo-808ac00c8fd83c22 29 "aget"
+leaf clo-808ac00c8fd83c22 30 "mmap/u8!"
+leaf clo-808ac00c8fd83c22 31 "mmap/f64"
 leaf clo-fc3f0b235dc80325 0 "-as-double-array"
 leaf clo-fc3f0b235dc80325 1 "get"
 leaf clo-fc3f0b235dc80325 2 "assoc"
@@ -545,21 +548,21 @@ leaf clo-94a6c163cde6116b 6 "eve.array/HEADER_SIZE"
 leaf clo-94a6c163cde6116b 7 "lookup-value"
 leaf clo-94a6c163cde6116b 8 "vs.core/num-mul"
 leaf clo-94a6c163cde6116b 9 "number?"
-leaf clo-94a6c163cde6116b 10 "vs.core/rt-lng-bits"
-leaf clo-94a6c163cde6116b 11 "vs.core/num-band"
-leaf clo-94a6c163cde6116b 12 "vs.core/num-ushr"
-leaf clo-94a6c163cde6116b 13 "vs.core/num-add"
-leaf clo-94a6c163cde6116b 14 "mmap/i32"
-leaf clo-94a6c163cde6116b 15 "byte-array"
-leaf clo-94a6c163cde6116b 16 "vs.core/num-lt"
-leaf clo-94a6c163cde6116b 17 "mmap/u8"
-leaf clo-94a6c163cde6116b 18 "vs.core/num-ubyte"
-leaf clo-94a6c163cde6116b 19 "aset"
-leaf clo-94a6c163cde6116b 20 "vs.core/num-inc"
-leaf clo-94a6c163cde6116b 21 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-94a6c163cde6116b 22 "int-array"
-leaf clo-94a6c163cde6116b 23 "aget"
-leaf clo-94a6c163cde6116b 24 "vs.core/num-shl"
+leaf clo-94a6c163cde6116b 10 "vs.core/num-bnot"
+leaf clo-94a6c163cde6116b 11 "vs.core/rt-lng-bits"
+leaf clo-94a6c163cde6116b 12 "vs.core/num-add"
+leaf clo-94a6c163cde6116b 13 "mmap/i32"
+leaf clo-94a6c163cde6116b 14 "byte-array"
+leaf clo-94a6c163cde6116b 15 "vs.core/num-lt"
+leaf clo-94a6c163cde6116b 16 "mmap/u8"
+leaf clo-94a6c163cde6116b 17 "vs.core/num-ubyte"
+leaf clo-94a6c163cde6116b 18 "vs.core/rt-store!"
+leaf clo-94a6c163cde6116b 19 "vs.core/rt-acc-set"
+leaf clo-94a6c163cde6116b 20 "aset"
+leaf clo-94a6c163cde6116b 21 "vs.core/num-inc"
+leaf clo-94a6c163cde6116b 22 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-94a6c163cde6116b 23 "int-array"
+leaf clo-94a6c163cde6116b 24 "aget"
 leaf clo-94a6c163cde6116b 25 "vs.core/num-bor"
 leaf clo-94a6c163cde6116b 26 "vs.core/num-ge"
 leaf clo-94a6c163cde6116b 27 "vs.core/num-sub"
@@ -640,8 +643,10 @@ leaf clo-a52baa1f35bd532f 5 "lookup-value"
 leaf clo-a52baa1f35bd532f 6 "byte-array"
 leaf clo-a52baa1f35bd532f 7 "vs.core/num-long"
 leaf clo-a52baa1f35bd532f 8 "vs.core/num-ubyte"
-leaf clo-a52baa1f35bd532f 9 "aset"
-leaf clo-a52baa1f35bd532f 10 "vs.core/rt-lng-bits"
+leaf clo-a52baa1f35bd532f 9 "vs.core/rt-store!"
+leaf clo-a52baa1f35bd532f 10 "vs.core/rt-acc-set"
+leaf clo-a52baa1f35bd532f 11 "aset"
+leaf clo-a52baa1f35bd532f 12 "vs.core/rt-lng-bits"
 leaf clo-51bfb76c6c0b74c7 0 "\x02:sio__"
 leaf clo-51bfb76c6c0b74c7 1 "vs.core/prog-h-raw-get"
 leaf clo-51bfb76c6c0b74c7 2 "\x02:offset__"
@@ -935,27 +940,28 @@ leaf clo-222a4f50d4c1a253 6 "eve.array/HEADER_SIZE"
 leaf clo-222a4f50d4c1a253 7 "lookup-value"
 leaf clo-222a4f50d4c1a253 8 "vs.core/num-mul"
 leaf clo-222a4f50d4c1a253 9 "number?"
-leaf clo-222a4f50d4c1a253 10 "vs.core/rt-lng-bits"
-leaf clo-222a4f50d4c1a253 11 "vs.core/num-band"
-leaf clo-222a4f50d4c1a253 12 "vs.core/num-ushr"
-leaf clo-222a4f50d4c1a253 13 "vs.core/num-add"
-leaf clo-222a4f50d4c1a253 14 "mmap/i32"
-leaf clo-222a4f50d4c1a253 15 "byte-array"
-leaf clo-222a4f50d4c1a253 16 "vs.core/num-lt"
-leaf clo-222a4f50d4c1a253 17 "mmap/u8"
-leaf clo-222a4f50d4c1a253 18 "vs.core/num-ubyte"
-leaf clo-222a4f50d4c1a253 19 "aset"
-leaf clo-222a4f50d4c1a253 20 "vs.core/num-inc"
-leaf clo-222a4f50d4c1a253 21 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-222a4f50d4c1a253 22 "double-array"
-leaf clo-222a4f50d4c1a253 23 "eve.encoding/-cell"
-leaf clo-222a4f50d4c1a253 24 "deref"
-leaf clo-222a4f50d4c1a253 25 "eve.encoding/CELL_BYTES"
-leaf clo-222a4f50d4c1a253 26 "mmap/reserve!"
-leaf clo-222a4f50d4c1a253 27 "reset!"
-leaf clo-222a4f50d4c1a253 28 "aget"
-leaf clo-222a4f50d4c1a253 29 "mmap/u8!"
-leaf clo-222a4f50d4c1a253 30 "mmap/f64"
+leaf clo-222a4f50d4c1a253 10 "vs.core/num-bnot"
+leaf clo-222a4f50d4c1a253 11 "vs.core/rt-lng-bits"
+leaf clo-222a4f50d4c1a253 12 "vs.core/num-add"
+leaf clo-222a4f50d4c1a253 13 "mmap/i32"
+leaf clo-222a4f50d4c1a253 14 "byte-array"
+leaf clo-222a4f50d4c1a253 15 "vs.core/num-lt"
+leaf clo-222a4f50d4c1a253 16 "mmap/u8"
+leaf clo-222a4f50d4c1a253 17 "vs.core/num-ubyte"
+leaf clo-222a4f50d4c1a253 18 "vs.core/rt-store!"
+leaf clo-222a4f50d4c1a253 19 "vs.core/rt-acc-set"
+leaf clo-222a4f50d4c1a253 20 "aset"
+leaf clo-222a4f50d4c1a253 21 "vs.core/num-inc"
+leaf clo-222a4f50d4c1a253 22 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-222a4f50d4c1a253 23 "double-array"
+leaf clo-222a4f50d4c1a253 24 "eve.encoding/-cell"
+leaf clo-222a4f50d4c1a253 25 "deref"
+leaf clo-222a4f50d4c1a253 26 "eve.encoding/CELL_BYTES"
+leaf clo-222a4f50d4c1a253 27 "mmap/reserve!"
+leaf clo-222a4f50d4c1a253 28 "reset!"
+leaf clo-222a4f50d4c1a253 29 "aget"
+leaf clo-222a4f50d4c1a253 30 "mmap/u8!"
+leaf clo-222a4f50d4c1a253 31 "mmap/f64"
 leaf clo-1101b971b1f05baa 0 "\x02:sio__"
 leaf clo-1101b971b1f05baa 1 "vs.core/prog-h-raw-get"
 leaf clo-1101b971b1f05baa 2 "\x02:offset__"
@@ -966,23 +972,23 @@ leaf clo-1101b971b1f05baa 6 "eve.array/HEADER_SIZE"
 leaf clo-1101b971b1f05baa 7 "lookup-value"
 leaf clo-1101b971b1f05baa 8 "vs.core/num-mul"
 leaf clo-1101b971b1f05baa 9 "number?"
-leaf clo-1101b971b1f05baa 10 "vs.core/rt-lng-bits"
-leaf clo-1101b971b1f05baa 11 "vs.core/num-band"
-leaf clo-1101b971b1f05baa 12 "vs.core/num-ushr"
-leaf clo-1101b971b1f05baa 13 "vs.core/num-add"
-leaf clo-1101b971b1f05baa 14 "mmap/i32"
-leaf clo-1101b971b1f05baa 15 "byte-array"
-leaf clo-1101b971b1f05baa 16 "vs.core/num-lt"
-leaf clo-1101b971b1f05baa 17 "mmap/u8"
-leaf clo-1101b971b1f05baa 18 "vs.core/num-ubyte"
-leaf clo-1101b971b1f05baa 19 "aset"
-leaf clo-1101b971b1f05baa 20 "vs.core/num-inc"
-leaf clo-1101b971b1f05baa 21 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-1101b971b1f05baa 22 "int-array"
-leaf clo-1101b971b1f05baa 23 "aget"
-leaf clo-1101b971b1f05baa 24 "vs.core/num-shl"
+leaf clo-1101b971b1f05baa 10 "vs.core/num-bnot"
+leaf clo-1101b971b1f05baa 11 "vs.core/rt-lng-bits"
+leaf clo-1101b971b1f05baa 12 "vs.core/num-add"
+leaf clo-1101b971b1f05baa 13 "mmap/i32"
+leaf clo-1101b971b1f05baa 14 "byte-array"
+leaf clo-1101b971b1f05baa 15 "vs.core/num-lt"
+leaf clo-1101b971b1f05baa 16 "mmap/u8"
+leaf clo-1101b971b1f05baa 17 "vs.core/num-ubyte"
+leaf clo-1101b971b1f05baa 18 "vs.core/rt-store!"
+leaf clo-1101b971b1f05baa 19 "vs.core/rt-acc-set"
+leaf clo-1101b971b1f05baa 20 "aset"
+leaf clo-1101b971b1f05baa 21 "vs.core/num-inc"
+leaf clo-1101b971b1f05baa 22 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-1101b971b1f05baa 23 "int-array"
+leaf clo-1101b971b1f05baa 24 "aget"
 leaf clo-1101b971b1f05baa 25 "vs.core/num-bor"
 leaf clo-1101b971b1f05baa 26 "vs.core/num-ge"
 leaf clo-1101b971b1f05baa 27 "vs.core/num-sub"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

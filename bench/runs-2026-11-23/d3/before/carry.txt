@@ -1,0 +1,10 @@
+ROW loop-carry-offset r=c ns/call=6771 allocs-by-class=[0 0 0 6 6 1008 0 4 0 0 0 0 0 0 0]
+ROW loop-carry-int-only r=z ns/call=402 allocs-by-class=[0 0 0 6 4 7 0 4 0 0 0 0 0 0 0]
+ROW self-call r=c ns/call=1063 allocs-by-class=[0 0 0 6 4 7 0 4 0 0 0 0 0 0 0]
+ROW fn-recur r=c ns/call=5116 allocs-by-class=[0 0 0 6 4 1007 0 4 0 0 0 0 0 0 0]
+ROW loop-carry-offset r=c ns/call=6186 allocs-by-class=[0 0 0 6 4 100007 0 4 0 0 0 0 0 0 0]
+ROW loop-carry-int-only r=z ns/call=949 allocs-by-class=[0 0 0 6 4 7 0 4 0 0 0 0 0 0 0]
+ROW self-call r=c ns/call=3541 allocs-by-class=[0 0 0 6 4 7 0 4 0 0 0 0 0 0 0]
+ROW fn-recur r=c ns/call=6696 allocs-by-class=[0 0 0 6 4 100007 0 4 0 0 0 0 0 0 0]
+DONE
+rc=0

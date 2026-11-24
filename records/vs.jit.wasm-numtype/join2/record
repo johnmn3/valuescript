@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit.wasm-numtype/join2
 source src/vs/jit/wasm_numtype.vs
 span sha256:f8d5782b496a4ed1527c29dfc192a893621a52e1301a520e03dd146da6ae35d7 242
-order 21
 module fn fn.wasm sha256:27f9d2993d8754141a9090025e805b6a31faafbcde39dca63e6d5b8f7c124fc8 657 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x02:unknown"
 leaf fn 2 "\x02:mixed"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

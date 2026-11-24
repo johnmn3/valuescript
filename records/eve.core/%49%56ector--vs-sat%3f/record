@@ -2,7 +2,7 @@ vs-record 1
 name eve.core/IVector--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:966be2f3fb60d13a47b036d3342e65b223fd0f216f47c4445f29e74976d41a9a 45
-order 1008101
+order 1008110
 module fn fn.wasm sha256:302c835004b312f8a6bb34fb7540da2a827263ff9f3a0fba280f0202cd6cb20d 2747 kind=1 arity=65
 module clo-5a32b086c4b00f3e clo-5a32b086c4b00f3e.wasm sha256:b3c0670c35e6e7fdf3b332dc82f9ca8ced1d610ad354da6d360c230c2a827e76 5417 kind=1 cid=clo-5a32b086c4b00f3e capc=0 argc=3 arity=67
 leaf fn 0 "vs.core/prog-h-vs-type"
@@ -112,4 +112,4 @@ leaf clo-5a32b086c4b00f3e 66 "vs.core/prog-h-throwable"
 leaf clo-5a32b086c4b00f3e 67 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

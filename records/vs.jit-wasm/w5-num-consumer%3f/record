@@ -1,0 +1,18 @@
+vs-record 1
+name vs.jit-wasm/w5-num-consumer?
+source src/vs/jit_wasm.vs
+span sha256:8ab3085cdba046388fdde9018f222ff530cc7a46e21f342098dae9d63e6c72ee 178
+module fn fn.wasm sha256:e24754a30e9d40e3b9c7f93cb896575af45aea745c9f1193a764582af58217e4 1071 kind=1
+leaf fn 0 "vs.jit-wasm/-u5-core-name"
+leaf fn 1 "vs.jit-wasm/w5-ah-numeric-callee?"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 5 "greater-or-equal"
+leaf fn 6 "+"
+leaf fn 7 "values-equal"
+leaf fn 8 "*"
+inline vs.jit-wasm/call-core-name
+inline vs.jit-wasm/ir-call-argc
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/sq-gensym
 source src/vs/analyzer.vs
 span sha256:01411158badf4dd4558e403ac52106466e6cedf8adf3b71bf85dec525ad1d70f 455
-order 1133
-module fn fn.wasm sha256:5bda33503b670cd27fe3c0b10cbfdd70ba08da2416179f52432a75e18701c6cc 1338 kind=1
+module fn fn.wasm sha256:6ad3e20118ab75397cff39c0f56d39901ab5b374a4cc8e04f2d09d121018cfbc 1383 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -13,10 +12,11 @@ leaf fn 5 "vs.analyzer/mx-gensym-n"
 leaf fn 6 "lookup-value"
 leaf fn 7 "deref"
 leaf fn 8 "reset!"
-leaf fn 9 "__auto__"
+leaf fn 9 "vs.analyzer/mx-gensym-tag"
 leaf fn 10 "str"
-leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 11 "__auto__"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/mx-next-n
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

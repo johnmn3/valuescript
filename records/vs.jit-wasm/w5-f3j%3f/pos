@@ -1,0 +1,6 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 18 1 35 vs.jit-wasm/w5-f3-bit?
+b0+227 2 -60 3 -19 18
+b0+232 2 1 18 1 35 vs.jit-wasm/w5-f3-bit?
+b0+245 0 0 0 0 0

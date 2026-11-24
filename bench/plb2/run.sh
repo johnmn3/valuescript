@@ -17,7 +17,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJ_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$PROJ_DIR"
 
-VALUESCRIPT="node bin/valuescript.js"
+# PORT (bench/language-suites-port, 2026-11-20): spring invoked the retired
+# JS-host launcher `node bin/valuescript.js`; present-day VS runs through
+# bin/vs (wasm leg) with the explicit `run` verb.
+VALUESCRIPT="bin/vs run"
 QUICK=false
 
 if [[ "${1:-}" == "--quick" ]]; then
@@ -56,7 +59,7 @@ bench() {
   start=$(date +%s%N)
   "$@" > /dev/null 2>&1
   end=$(date +%s%N)
-  elapsed=$(echo "scale=3; ($end - $start) / 1000000000" | bc)
+  elapsed=$(awk "BEGIN{printf \"%.3f\", ($end - $start) / 1000000000}")
   printf "  %-12s %8ss\n" "$label" "$elapsed"
 }
 

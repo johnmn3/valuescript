@@ -3,7 +3,7 @@ name eve.map/copy-node-remove-kv-add-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:36cf530203d642368c73e87dcce0b5f88ce49ad83597fdd25c218ce0bf615413 2502
 module meta meta.wasm sha256:80fe624f89274fd31c43a338cd396b488c48863f9438f33b8396945aab675f91 1109 kind=0
-module fn fn.wasm sha256:112e901713f78040f0f0639750fd7e6e2240c9bc4c4a80bf8d9627eecfd30547 45598 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:e2292d98d3aafb95d1eaaf3085412e61998d129dd759f48040caa687122e44b4 66575 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-remove-kv-add-child!"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -51,22 +51,20 @@ leaf fn 16 "mmap/i32"
 leaf fn 17 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf fn 18 "eve.deftype-proto.alloc/-sio-alloc!"
 leaf fn 19 "eve.map/NODE_TYPE_BITMAP"
-leaf fn 20 "vs.core/num-band"
-leaf fn 21 "vs.core/num-ushr"
-leaf fn 22 "mmap/u8!"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 24 "vs.core/num-lt"
-leaf fn 25 "mmap/u16!"
-leaf fn 26 "eve.deftype-proto.alloc/-sio-write-u16!"
-leaf fn 27 "vs.core/num-zero?"
-leaf fn 28 "mmap/store-i32!"
-leaf fn 29 "mmap/i32!"
-leaf fn 30 "eve.deftype-proto.alloc/-sio-write-i32!"
-leaf fn 31 "vs.core/num-uint"
-leaf fn 32 "mmap/load-i32"
-leaf fn 33 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 34 "mmap/copy!"
-leaf fn 35 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 20 "vs.core/num-bnot"
+leaf fn 21 "mmap/u8!"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-u8!"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "mmap/u16!"
+leaf fn 25 "eve.deftype-proto.alloc/-sio-write-u16!"
+leaf fn 26 "mmap/store-i32!"
+leaf fn 27 "mmap/i32!"
+leaf fn 28 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf fn 29 "vs.core/num-uint"
+leaf fn 30 "mmap/load-i32"
+leaf fn 31 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 32 "mmap/copy!"
+leaf fn 33 "eve.deftype-proto.alloc/-sio-copy-block!"
 inline eve.hamt-util/popcount32
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
@@ -80,4 +78,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

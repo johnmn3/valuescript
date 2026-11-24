@@ -2,8 +2,8 @@ vs-record 1
 name clo-c3797fb257abc0e0
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:ec3094a6d2de919c0dc54bcea42d3e1fe6b793975b2f2cfec467cf53a69d367c 191
-order 1010935
-module clo-c3797fb257abc0e0 clo-c3797fb257abc0e0.wasm sha256:079ac51637dee07d100adc42f367ca4f1350090affee2e3021296b5c5ca6c953 2551 kind=1 cid=clo-c3797fb257abc0e0 capc=0 argc=2 arity=66
+order 1010948
+module clo-c3797fb257abc0e0 clo-c3797fb257abc0e0.wasm sha256:915646e626e152937d9e9370dcf08a6a6c545299735fe62927c9948b94995eda 5603 kind=1 cid=clo-c3797fb257abc0e0 capc=0 argc=2 arity=66
 leaf clo-c3797fb257abc0e0 0 "nth"
 leaf clo-c3797fb257abc0e0 1 "eve.net.u64/POW2"
 leaf clo-c3797fb257abc0e0 2 "lookup-value"
@@ -15,10 +15,10 @@ leaf clo-c3797fb257abc0e0 7 "vs.core/num-mod"
 leaf clo-c3797fb257abc0e0 8 "vs.core/num-mul"
 leaf clo-c3797fb257abc0e0 9 "vs.core/num-add"
 leaf clo-c3797fb257abc0e0 10 "eve.net.u64/TWO32"
-leaf clo-c3797fb257abc0e0 11 "vs.core/num-bxor"
+leaf clo-c3797fb257abc0e0 11 "vs.core/num-bnot"
 leaf clo-c3797fb257abc0e0 12 "eve.net.xxh3/SECRET"
 leaf clo-c3797fb257abc0e0 13 "eve.net.u64/from-le"
 leaf clo-c3797fb257abc0e0 14 "eve.net.xxh3/P32-1"
 leaf clo-c3797fb257abc0e0 15 "eve.net.u64/mul"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

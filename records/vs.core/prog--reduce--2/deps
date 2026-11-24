@@ -1,6 +1,7 @@
 *
 +
 <
+=
 vs.core/flat-map-reduce
 vs.core/flat-map?
 vs.core/frame-slot-offset
@@ -25,4 +26,8 @@ vs.core/rt-lazy?
 vs.core/rt-lix
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-reduce-list
+vs.core/rt-reduce-str
+vs.core/rt-seqkind
+vs.core/rt-text?
 vs.macros/defn-core

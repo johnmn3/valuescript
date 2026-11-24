@@ -2,10 +2,10 @@ vs-record 1
 name eve.vec/->transient-vec
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-order 1005036
+order 1005043
 module value value.wasm sha256:bf3239178cd88edc42718a4c1f0a845af02496206cbae192a0332c859d6ec9d3 397 kind=2
 module meta meta.wasm sha256:bb33c65684a6ff5da66064c8a7cd047c73ccb759bc51a39ac94d35d3a6a987dc 620 kind=0
-module fn fn.wasm sha256:fffc50eb12575ed78fd991a8f3d9e419c445306e9662cb61f4eac9461952af1c 1641 kind=1 arity=65
+module fn fn.wasm sha256:6010341e6096c10d35ee103881112bd109143bf83f1190ae5f964ba989258d51 1578 kind=1 arity=65
 leaf value 0 "eve.vec/->transient-vec"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.vec/->transient-vec"
@@ -36,16 +36,15 @@ leaf fn 12 "atom"
 leaf fn 13 "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape"
 leaf fn 14 "\x02:vs-lay--1679067756"
 leaf fn 15 "vs.core/rt-struct-alloc-t"
-leaf fn 16 "vs.core/rt-dbl-bits"
-leaf fn 17 "vs.core/rt-struct-set-mut"
-leaf fn 18 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf fn 19 "eve.vec/vec-from-header"
-leaf fn 20 "\x02:vs-type"
-leaf fn 21 "eve.vec/TransientEveVector"
-leaf fn 22 "\x02:v"
-leaf fn 23 "vs.core/prog-h-field-cell"
-leaf fn 24 "\x02:sio"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "vs.core/rt-typed-t"
+leaf fn 16 "vs.core/rt-struct-set-mut"
+leaf fn 17 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 18 "eve.vec/vec-from-header"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "eve.vec/TransientEveVector"
+leaf fn 21 "\x02:v"
+leaf fn 22 "vs.core/prog-h-field-cell"
+leaf fn 23 "\x02:sio"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "vs.core/rt-typed-t"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

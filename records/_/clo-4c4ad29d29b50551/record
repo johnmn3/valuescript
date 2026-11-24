@@ -2,21 +2,19 @@ vs-record 1
 name clo-4c4ad29d29b50551
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
-order 1011119
-module clo-4c4ad29d29b50551 clo-4c4ad29d29b50551.wasm sha256:9dd236d99d2695e1ce85ace5bec27d24bffbd81df02ac30ab6a25785f7475cff 2029 kind=1 cid=clo-4c4ad29d29b50551 capc=1 argc=2 arity=67
+order 1011134
+module clo-4c4ad29d29b50551 clo-4c4ad29d29b50551.wasm sha256:3439bab5f99e5e6a54ea5359875a2120e73c642580190c8becf4da7277f47669 2513 kind=1 cid=clo-4c4ad29d29b50551 capc=1 argc=2 arity=67
 leaf clo-4c4ad29d29b50551 0 "nth"
 leaf clo-4c4ad29d29b50551 1 "vs.core/num-zero?"
-leaf clo-4c4ad29d29b50551 2 "vs.core/num-ushr"
+leaf clo-4c4ad29d29b50551 2 "vs.core/num-bnot"
 leaf clo-4c4ad29d29b50551 3 "eve.vec/MASK"
 leaf clo-4c4ad29d29b50551 4 "lookup-value"
-leaf clo-4c4ad29d29b50551 5 "vs.core/num-band"
-leaf clo-4c4ad29d29b50551 6 "vs.core/num-long"
-leaf clo-4c4ad29d29b50551 7 "vs.core/rt-lng-bits"
-leaf clo-4c4ad29d29b50551 8 "vs.core/num-mul"
-leaf clo-4c4ad29d29b50551 9 "eve.deftype-proto.alloc/node-i32"
-leaf clo-4c4ad29d29b50551 10 "eve.vec/SHIFT_STEP"
-leaf clo-4c4ad29d29b50551 11 "vs.core/num-sub"
-leaf clo-4c4ad29d29b50551 12 "eve.vec/NODE_SIZE"
-leaf clo-4c4ad29d29b50551 13 "vs.core/num-min"
+leaf clo-4c4ad29d29b50551 5 "vs.core/rt-lng-bits"
+leaf clo-4c4ad29d29b50551 6 "vs.core/num-mul"
+leaf clo-4c4ad29d29b50551 7 "eve.deftype-proto.alloc/node-i32"
+leaf clo-4c4ad29d29b50551 8 "eve.vec/SHIFT_STEP"
+leaf clo-4c4ad29d29b50551 9 "vs.core/num-sub"
+leaf clo-4c4ad29d29b50551 10 "eve.vec/NODE_SIZE"
+leaf clo-4c4ad29d29b50551 11 "vs.core/num-min"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

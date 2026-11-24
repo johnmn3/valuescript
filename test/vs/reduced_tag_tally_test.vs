@@ -22,6 +22,11 @@
 
 (defn- big [] (vec (map (fn [i] [i i]) (range 2000))))
 
+;; THE WIDE TABLE (program_runtime bc_wide, CP15): every int in -1024..-1 and 4096..65535 boxes to one permanent block,
+;; made once for the run. The churn below sums to 15,000, so its first pass makes ~3,600 of them — live blocks that are
+;; no frame's. One warm-up pass makes them before the baseline, so every delta below counts frames and their values
+;; only (MEASURED 2026-11-22 on CP15: churn delta 3,654 cold, 32 warmed; the bounds are unchanged)
+(def r-warm (reduce (fn [a i] (+ a (count [i i i]))) 0 (range 5000)))
 (def b-start (live-blocks))
 ;; control: the same 2,000 vectors held by nothing but the form's own local
 (def r-ctrl (count (big)))

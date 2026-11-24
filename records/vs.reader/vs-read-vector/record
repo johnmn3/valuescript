@@ -2,11 +2,10 @@ vs-record 1
 name vs.reader/vs-read-vector
 source src/vs/reader.vs
 span sha256:0b5af50057608d26aeff75bb51a59ab383df2de38b0d1472fdc5c87f1b37f0a4 104
-order 8
 module fn fn.wasm sha256:0d7b557ee81ec2adc19630fc412aed22bcc197c22df86c0e3d1e5905d13008ae 535 kind=1
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "]"
 leaf fn 2 "vs.reader/vs-read-until"
 leaf fn 3 "vs.reader/make-vector"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

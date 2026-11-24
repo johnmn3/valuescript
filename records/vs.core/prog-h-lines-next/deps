@@ -1,0 +1,8 @@
+=
+vs.core/prog-h-read-line
+vs.core/rt-call3
+vs.core/rt-nil?
+vs.core/rt-stream-ref
+vs.core/rt-var-find
+vs.core/rt-vec0
+vs.macros/defn-core

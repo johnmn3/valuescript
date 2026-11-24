@@ -2,10 +2,9 @@ vs-record 1
 name vs.reader/instant-error
 source src/vs/reader.vs
 span sha256:6f7fb87d7d8424586e6d26d96448d746bb050660a33fb0eadf30cd2e0c1d12ae 87
-order 96
 module fn fn.wasm sha256:6355c7b808dcb9efc778aa845bd315fca93019b9f66c9e5f1efd3d422798e30f 392 kind=1
 leaf fn 0 "Invalid #inst: "
 leaf fn 1 "str"
 leaf fn 2 "vs.reader/reader-error!"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

@@ -2,13 +2,13 @@ vs-record 1
 name eve.flat.chunk/->FlatRow
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
-order 1009364
+order 1009373
 module fn fn.wasm sha256:5993c110b4e69322859639f152ff8b95d4ef41e8658bf8e170c81c1e0ebbbd2b 592 kind=1 arity=70
 module clo-700357fba448baf0 clo-700357fba448baf0.wasm sha256:dcf706420d2358d3cd27e85526291056cb2af793efddeaa54580bc47ec921175 462 kind=1 cid=clo-700357fba448baf0 capc=0 argc=2 arity=66
 module clo-e1d5437fad2e2f99 clo-e1d5437fad2e2f99.wasm sha256:cecf3b2824b69d9a5df42cc359aeef5d6caad0101578c88ba768b141aec3cb93 581 kind=1 cid=clo-e1d5437fad2e2f99 capc=0 argc=1 arity=65
 module clo-e083104e1317d733 clo-e083104e1317d733.wasm sha256:8fd3d51fd6dafdddd468e23c7d24cbdd31c86408e243bccf3bd778288c9b74b9 1093 kind=1 cid=clo-e083104e1317d733 capc=0 argc=1 arity=65
 module clo-2b48ac617e6fc7c5 clo-2b48ac617e6fc7c5.wasm sha256:180fdada80b941db172d55e4afb2a1329b28892f843f5acfbfa00bef821e152c 719 kind=1 cid=clo-2b48ac617e6fc7c5 capc=0 argc=2 arity=66
-module clo-849eafab3b72eba8 clo-849eafab3b72eba8.wasm sha256:711404dd07bff778b9161cbcc3af6db8432924f61abf76f738e2c5a22fa66ad1 880 kind=1 cid=clo-849eafab3b72eba8 capc=0 argc=1 arity=65
+module clo-849eafab3b72eba8 clo-849eafab3b72eba8.wasm sha256:f67304470545cd8600f9170ca6f20f337265ed81d5e63a11e4367ee9ada2510b 832 kind=1 cid=clo-849eafab3b72eba8 capc=0 argc=1 arity=65
 module clo-eaab149efa5be0c8 clo-eaab149efa5be0c8.wasm sha256:1de0ba34f86e4d845c6a801369dbeeba4d8f84167f268d08cc0daa27138b575a 920 kind=1 cid=clo-eaab149efa5be0c8 capc=0 argc=1 arity=65
 module clo-997b77c4f9f2216c clo-997b77c4f9f2216c.wasm sha256:0f26c694c165269537aa8c45786dca8e0e5cc068085797a1b24f6cf67989c77b 454 kind=1 cid=clo-997b77c4f9f2216c capc=0 argc=1 arity=65
 module clo-4fe54bf20b1c6f29 clo-4fe54bf20b1c6f29.wasm sha256:933df84f7900a1b3e6513348eecafabe629f46c3f53f832d929f80b19da235af 8392 kind=1 cid=clo-4fe54bf20b1c6f29 capc=0 argc=3 arity=67
@@ -95,8 +95,7 @@ leaf clo-849eafab3b72eba8 7 "eve.flat.chunk/to-rep"
 leaf clo-849eafab3b72eba8 8 "eve.flat.chunk/MetaVal--vs-shape"
 leaf clo-849eafab3b72eba8 9 "\x02:vs-lay--249236041"
 leaf clo-849eafab3b72eba8 10 "vs.core/rt-struct-alloc-t"
-leaf clo-849eafab3b72eba8 11 "vs.core/rt-dbl-bits"
-leaf clo-849eafab3b72eba8 12 "vs.core/rt-struct-set-mut"
+leaf clo-849eafab3b72eba8 11 "vs.core/rt-struct-set-mut"
 leaf clo-eaab149efa5be0c8 0 "\x02:_d"
 leaf clo-eaab149efa5be0c8 1 "vs.core/prog-h-raw-get"
 leaf clo-eaab149efa5be0c8 2 "vs.core/prog-h-cell-get"
@@ -274,4 +273,4 @@ leaf clo-f410dba8e3e22413 4 "vs.core/rt-ptab-call1"
 leaf clo-f410dba8e3e22413 5 "map"
 leaf clo-f410dba8e3e22413 6 "into"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26

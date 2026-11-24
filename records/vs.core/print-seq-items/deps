@@ -14,6 +14,8 @@ vs.core/hash-map-get-arm
 vs.core/line-view-print-items
 vs.core/line-view?
 vs.core/print-array-items
+vs.core/prog-h-tuple?
+vs.core/rt-hm-get3
 vs.core/vector-count
 vs.core/vector-nth-arm
 vs.core/vs-pr-str

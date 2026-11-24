@@ -1,0 +1,281 @@
+# The build as a library of itself (plan item G)
+
+Operator, 2026-11-22: "VS is a library of itself, and is selfhosted, so should compile like a library of itself."
+This file is G's first unit: the build graph as measured, its critical path, and the design of one `vs build`.
+Every figure is a receipt (log path) or labelled COMPUTED. Box: 4 cores, 16 GB; the 2026-11-22 runs shared it with
+other lanes (load average 8-9), so walls measured that evening are contended and say so.
+
+## 1. The graph as it runs today (the CP17 landing chain, 2026-11-22)
+
+| stage                          | inputs                                      | outputs                        | wall                                                                                                            | cores used                                         | receipt                                          |
+| ------------------------------ | ------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| universe mint, serial          | builder `valuescript.wasm`, 13 corpus files | universe records (6,880 defs)  | 1,426 s; sessions sum 1,349 s                                                                                   | 1 (jobs 1: one session at a time)                  | LOG.md PLAN ITEM G; `w/um/work/serial-rows.json` |
+| one-file re-mint (analyzer.vs) | builder, 1 file, banked dumps               | its records + re-stamp + check | 262.5 s (session 248.4 s)                                                                                       | 1                                                  | `w/um/mint3.log`                                 |
+| dev image (`:redef` link)      | records tree                                | `byform.wasm` macro image      | 396-628 s (log: 450-747 s)                                                                                      | 1 (a sequential script; `pairlink` is one process) | `w/um/chain.log`, `eve.log`                      |
+| eve mint                       | dev image, 128 eve files in order           | eve records (4,835 units)      | 5,081 s session + write/stamps/check                                                                            | 1 (one resident session)                           | `w/um/eve3.log`                                  |
+| linkstream                     | records tree                                | stream (7,392 modules)         | 6 s                                                                                                             | 1                                                  | `resume.log`                                     |
+| byform-link                    | stream, kernel.wasm                         | builder pair `byform.wasm`     | 391 s = template 43 · pairlink 263 · VALID 18 · unresolved callees 19 · arm check 47                            | 1                                                  | `w/cp17/link/byform-link.log`                    |
+| byform-land                    | byform.wasm, source commit                  | nine landed files              | 322 s = tool cache 85 · manifest 18 · core-modules 89 · core 5 · symtab verifies 22 · speed gate 30 · primes 72 | 1                                                  | `w/cp17/link/byform-land.log`                    |
+| named tests                    | landed pair                                 | VS-TEST lines                  | ~380 s (11 tests, serial)                                                                                       | 1                                                  | `resume.log`                                     |
+
+The chain (`w/um/chain.sh`) runs these strictly in turn. Its critical path for this landing, from `chain.log` +
+`resume.log`: re-mint 294 s → dev image 396 s → eve mint 5,127 s → linkstream 6 s → link 391 s → land 322 s → tests
+~380 s = **~6,900 s, of which the eve mint is 74%**. No stage uses more than one of the four cores.
+
+Shared inputs: every stage after the mint reads the same records tree; the dev image and the link both build a pair
+from it (two links per landing, ~400 s each); the eve mint needs the dev image only because eve's macros must load
+from an image that holds the universe as just minted.
+
+## 2. Measured this unit
+
+Runs in `/home/user/w/gD` (logs `j1.log`, `j2.log`, `j3.log`, `verify-j2.log`, `verify-j3.log`), builder 3535c2e5
+(the CP16 builder the banked reference `w/um/work` was minted by), sources byte-equal to that reference. Every run
+shared the box with other lanes: the 10 s samples read 4.0 of 4 cores busy throughout, so the walls below are
+contended; the CPU seconds (`meter.py`: the run's own process tree) are not.
+
+**The planner defect.** `pmint2.reaches` assumed every kind-1/2 edge points backward in source order; under the CP16
+builder `vs.macros/defn-core` (def 136 of 569) lists itself, and `reach[idx[d]]` indexed past the list: IndexError in
+plan2, twice (`w/um/mint2.log`, `mint3.log`). Fixed: self edges dropped, forward edges settled by a fixpoint; reach
+equals `closure_of` for all 6,880 defs of the 13 files (0 mismatches, 4 ms for core.vs). The same incremental
+invocation (`j1.log`) then planned all 13 files and ran all 14 tasks rc 0, E 0 (1,174.7 s wall, 1,385.9 s CPU).
+**A second defect behind it:** merge2 refused wasm_builder.vs, the one file the plan split (k=2): its 21 shared
+definitions carry `order 4` in the second shard and `order 12` in the first and the serial tree. The `order` line
+(36921198bf, 2026-11-19) is a record's place in its session's run, so any split file writes another order; the
+partitioned path has been unable to merge a split since then, and plan2 chose whole files (k=1) for the other 12
+files anyway. merge2 refused correctly: no wrong tree shipped.
+
+**The mint is one core of four.** The serial mint's session walls sum to 1,349 s and a universe's sessions take
+1,365-1,386 s of CPU: a session is one core, and `--jobs 1` runs one session at a time.
+
+| run (builder 3535c2e5)                                 | wall (contended)       | CPU     | identical to the serial tree                      |
+| ------------------------------------------------------ | ---------------------- | ------- | ------------------------------------------------- |
+| J2 cold universe, file-parallel jobs 4 (new default)   | 1,895 s                | 1,365 s | 59,465 files, 0 differ; check stale 0 · doubled 0 |
+| J3 two changed files (core.vs, analyzer.vs), 11 reused | 404 s (sessions 379 s) | 548 s   | 59,465 files, 0 differ                            |
+
+J3's serial cost is 248 + 299 = 547 s of sessions; the 11 unchanged files cost nothing (builder sha + source bytes).
+J2's wall is the box's, not the design's: its process tree held 0.72 cores of a saturated box.
+
+## 3. The design: one `vs build`
+
+One graph whose nodes are content-addressed units and whose edges are the records' own dependency stamps:
+
+- **Unit = one form** (a records definition). Its key is (source span bytes, the keys of its kind-1/2 dependencies,
+  the minter). `records.py check` already computes exactly this staleness; `vs build` starts from its stale set,
+  never from "the universe".
+- **Scheduling = the DAG, not the file list.** Ready units go to a pool of `nproc` sessions on the precompiled
+  builder (`pmint2.ensure_cwasm`: once per builder sha). Today's unit of scheduling is the file (below, §4) because a
+  whole-file session is the verified-identical unit; the per-form unit needs the session's harvest
+  (`session-start.py harvest`, 22.3 s against a file mint's 228.1 s for one core.vs form, procedure.md §1) run in
+  several images at once.
+- **Early cutoff.** A unit recompiled to the same bytes keeps its stamps (`records.carry_provenance`); its dependents
+  are not re-run. Today a new builder changes every record's minter, so every landing is a cold re-mint: the design
+  keeps the minter in the key but lets byte-equal output carry (already true per def at the merge).
+- **The eve family is the same graph — after the compiler numbers per form (§4).** Today a split eve session
+  writes other records than the serial one, and eve's require graph is one chain into eve.atom, so a file split
+  cannot cut it. The eve mint's lever is its deferred `emit` (56% of its wall), run across cores.
+- **The dev image, the link and the land are nodes, not tools.** The dev image is the link's output under
+  `:redef`; it is needed only by the eve stage and rebuilt only when a universe record it serves changed. Inside the
+  link, `unresolved callees` and `arm check` read only `byform.wasm` and run beside each other; inside the land, the
+  speed gate, both symtab verifies, core-modules and the primes read only the pair and run beside each other.
+- **Checks are nodes too:** records check, speed gate, unresolved callees, named tests — each a leaf of the graph,
+  so a red one names its unit.
+
+### Change list (rule 22: every edit before any long build)
+
+1. `pmint2.reaches` fixpoint (done, §2).
+2. `mint-records` file-parallel + incremental default; `--partition`
+   opt-in until a split file can carry its serial `order` (done, §2).
+3. The compiler (a corpus change, so a landing): auto-gensym numbers and closure cids per form, not per session
+   (done, §5: split = serial, 0 files on eve 1-75); then the eve `emit` split across sessions by name (§5, open).
+4. `byform-link`: run unresolved-callees and arm-check concurrently (done, abcee0a11d; its cold-`$TOOLS` race —
+   both branches compiled `unresolved` onto one file, `Bus error` — fixed 09622c68da; not yet timed alone).
+5. `byform-land`: run speed gate, symtab verifies, core-modules and primes concurrently after the manifest (written
+   cae6a6460: tools compiled side by side, the core chain beside the builder's sidecar verify, the speed gate alone
+   after them, `land-prime`'s three primes side by side; first run at CP19). `kernel-census` chunks on N jobs
+   (0b131180f: boot 332 → 70 s, encode.out byte-identical).
+6. `vs build`: one driver over 1-5 reading `records.py check`'s stale set; the chain scripts retire into it
+   (`toolchain/vs-build`, 08de13021c: kernel ports beside the corpus harvest, then check, `--link`, `--land`,
+   `--kernel`; CP19 lands through it — BUILD-CUTOVER.md C1's receipt).
+7. Named tests run `--jobs 4`.
+8. **The build is VS, not Python** (operator, 2026-11-22: "fold the minting and everything else in"). `vs build` is a
+   `.vs` program run by the shipped CLI: the records staleness check, the per-form scheduler, the harvest and the
+   merge move out of `records.py` (1,722 lines), `session-start.py` (728), `pmint2.py` (694) and `mint-records` (417)
+   into `src/vs/toolchain/`, beside the 7,412 lines of toolchain already in `.vs`. Compiles run inside the resident
+   image on its workers, so a landing stops starting the compiler afresh per stage and per file. Each Python file is
+   deleted when its `.vs` twin produces byte-identical records.
+
+### Expected wall (COMPUTED from §1-§2)
+
+COMPUTED, uncontended 4-core box, from the rows above; "today" is §1's chain.
+
+| stage                             | today          | after G                               | basis                                                                                    |
+| --------------------------------- | -------------- | ------------------------------------- | ---------------------------------------------------------------------------------------- |
+| universe mint, cold (new builder) | 1,426 s        | ~575 s                                | LPT of the 13 session walls on 4 = 342 s × 1.68 (probe2's 4-job slowdown, mint-records)  |
+| re-mint of changed files          | 262 s (1 file) | ~max file × 1.03                      | J3: two files in one file's wall                                                         |
+| dev image                         | 396 s          | 396 s                                 | unchanged; rebuilt only when a record it serves changed                                  |
+| eve mint                          | 5,081 s        | 5,081 s (unknown after item 3)        | §4: a require-graph split is not identical, and its best is 0.92 of the serial           |
+| link                              | 391 s          | ~372 s                                | unresolved callees (19 s) beside arm check (47 s)                                        |
+| land                              | 322 s          | ~197 s                                | tool cache 85 + manifest 18 + max(core-modules 94, primes 72, speed gate 30, symtabs 22) |
+| named tests                       | ~380 s         | ~170 s                                | LPT of the 11 test walls on 4 × 1.68                                                     |
+| **chain**                         | **~6,900 s**   | **~6,500 s** (cold builder: ~6,800 s) | the sum along the critical path                                                          |
+
+CORRECTION (2026-11-23): this table first put the eve mint at ~1,880 s after G, from a "37%" critical path read by a
+regex over each file's first bytes. Measured: eve.atom's closure is 84% of eve's source bytes and 92% of the serial
+session's T rows. That estimate overstated the gain. The eve mint remains 78% of the chain until item 3.
+
+## 4. The eve mint split by its require graph (measured 2026-11-23)
+
+`toolchain/eve-mint-par` over the serial mint's inputs (sources 8dfb10c8b3, image w19, minter 3535c2e5), into the
+pre-mint tree — checked: the serial rows replayed into it give `/home/user/w/um/root3` less 7 orphans. `/home/user/w/gE`.
+
+- eve.atom's ns-form closure holds 70 of 128 files (92% of the serial T rows): two groups, g0 2,516 requests 5,227 s,
+  g1 944 requests 635 s; E 0 · 0; 5,576 s wall, 4,986 s CPU (0.89 cores), load average 5.5-7 beside it.
+- **The deferred `emit` is 56% of a session:** g0 answered its last load at 2,280 s and the `emit` at 5,227 s
+  (2,944 s); g1 364 of 635 s (`par/g*/rows.t`, each row's arrival).
+- **Not identical:** 794 files differed from the serial tree — gensym numbers (`this__134__auto__`), closure cids and
+  `order` lines counting the session's whole prefix (§5 fixes them).
+
+## 5. The determinism fix (2026-11-23)
+
+Probe image `/home/user/w/gS/L2/link/byform.wasm` (VALID 8f222b30): 4eb1eceea1's per-form gensyms + boot.vs (every
+pending root framed in the loader's flavor; `emit <k> <m>` frames slice k of m). records.py under `write --forms`:
+`order` a rank in the form; one closure copy by canonical bytes; every closure its own record, homed at the earliest
+request whose definition names it; a definition framed by reach homed in its namespace's file (its root's request);
+pos marks by canonical offset and none written (their presence followed the framing request); the merge keeps the
+earliest home. Bases without the lists' records (`/home/user/w/gS/proof5/p*.verify7`):
+
+| eve files 1-60 / 1-75, serial against split | files differing | cross-copies | E rows | wall serial / split         |
+| ------------------------------------------- | --------------- | ------------ | ------ | --------------------------- |
+| before (w19, old records.py)                | 523 / —         | 459 / —      | 0      | 497 / 359 s                 |
+| after                                       | **0 / 0**       | **0 / 0**    | 0      | 556 / 294 s · 1,410 / 613 s |
+
+The 75 hold a gensym leaf: eve.core/caching-hash's `h__f1272908738_0__auto__`, byte-identical in both trees
+(4eb1eceea1 holds). The sliced emit (60 files, 4 slices: 0 E, longest session 404 s against 528 s) is NOT identical
+yet — 370 files: slicing by table index sends one defn's arity roots to different sessions (fn / fn.1 apart) and a
+root a session's framing adds is framed by none (309 closures). abcee0a11d slices by name and frames the roots a
+session's own framing adds; its probe is the tip's (`/home/user/w/gT/L/link/byform.wasm`, VALID 4f383a04), its proof
+the handover's (LOG.md, 2026-11-23 stream 5). Full-eve
+serial-vs-sliced wall not measured (the exclusive slot was a landing's); COMPUTED from §4's 56% emit share at 4 slices:
+~0.44 + 0.56/4 = 0.58 of the serial, ~2,950 s against 5,081 s.
+
+**PROVEN (2026-11-23, 5:15-6:20 PM ET).** Probe 2 (`/home/user/R/probe2/link/byform.wasm`, VALID 68fdc7689570d17e: the
+tree at 818449a892 — the corpus harvested on CP18's builder, boot and program_runtime K1 re-encoded, the kernel rebuilt K1
+for program_runtime's new exports), eve files 1-75, position files off (`write --forms` writes none), records written by
+records.py at 5cb7bcc3aa (`/home/user/w/proof2`, logs `probe2.log`, `rw/sliced.verify`):
+
+| eve files 1-75, against serial | files differing | XCHECK | E rows | wall (load)                                |
+| ------------------------------ | --------------- | ------ | ------ | ------------------------------------------ |
+| serial (1 session)             | —               | —      | 0      | 1,186 s, session 1,157 s (~1.0)            |
+| sliced emit, 4 slices          | **0**           | 0      | 0      | 788 s, sessions 642-733 s (1.5-3.2) — 0.66 |
+| split by require graph, 4      | **0**           | 0      | 0      | 546 s, groups 328-498 s (1.4-3.4) — 0.46   |
+
+The three producers it took, each measured on the first proof (probe 1, 4015a349, `/home/user/w/proof`) and fixed where made:
+a late body's `order` was its rank among the late units its session framed (records.py: one value, 1000000 — sliced 157
+→ 58); a split defn's fixed arms are in every slice but its rest arm in one, and records.py judged `rest` per session
+(eve-mint-par hands every write the rest arms all sessions dumped, RECORDS_VANAMES — sliced 54 → 0); a file's closure
+missed a namespace its body calls by full name (eve.slab-io → eve.encoding/bytes=, inlined serially, called by name in the
+group that never loaded it: eve-mint-par adds body-qualified references to earlier files — split 8 → 0). Position files
+ON keep 4 (sliced) and 75 (split) files apart, so they stay off. CORRECTION (direction: a wrong mechanism, not a wrong
+number): a first fix keyed the slice of a rest arm `\x01va<name>` by its defn's name (46f9f221dc); the measurement showed
+the fixed arms are in every slice, so it fixed nothing and was reverted. The sliced sessions above ran on probe 2's image
+with that edit; with the union in place, which slice frames a rest arm no longer reaches a record — the full-eve run at CP19
+(serial and split, the family's loader-flavor re-mint) is the full-scale proof and the measured wall.
+
+## 6. Joint order with the native-module lane (2026-11-23)
+
+`docs/chicory-selfhost/BUILD-CUTOVER.md` §5 is the joint cutover order; this file's change list maps onto it:
+items 4-7 are its **C1** (done bar: `toolchain/vs-build --land` makes the same nine files as linkstream + link + land
+on one tree, byte-equal), **C2** (the image as a module set on `vs-embed`'s loader — no dev-image link, no landing
+link) is owned jointly, and item 8 is its **C9**. main's `spike/chicory-selfhost/` is merged into this branch
+(e486259671).
+
+**The ruling that widens item 8 (operator, 2026-11-23 ~6:00 PM ET, verbatim, recorded in BUILD-CUTOVER.md §1):** "I don't
+want any bash or python in our pipeline". Item 8 is therefore every build tool, not only the four Python ones: the
+`.vs` driver replaces `toolchain/vs-build` (bash, written for C1) as well, and where a tool must spawn a process (a
+session, the compiler) the capability is the native launcher's (`spike/chicory-selfhost/aot/`, C), never a bash or
+Python spawner. The split with the native lane (BUILD-CUTOVER.md §3): stream 5 ports the mint, its key (`records.py`),
+the scheduler and the driver (`pmint2.py`, `mint-records`, `vs-build`) and the harvest side of `session-start.py`; the
+native lane owns the session's boot from records (C2), `vs.cli` and `vs.main` (which retire `scripts/vs-wasm-leg`). The
+native lane's branch is merged here at aed77612c0.
+
+## 8. Item 8 in `.vs`: the ports and their identities (2026-11-24)
+
+Each port is held byte-identical to the Python or bash it replaces before that file is deleted; a subsection per tool.
+
+### session-start
+
+`toolchain/session-start.vs` (the tool, 245 lines) over `src/vs/toolchain/session.vs` (the library, 723 lines): the
+BUILD side of `toolchain/session-start.py`, its scope fixed by the coordinator. Ported: the partition of the startup set
+by the records rules (installable · drop-hc · stale with its reason; the stamp digest with THE MACRO EDGE), the
+forms-digest cache, the install bundle's key and its selection — built in-process by `vs.toolchain.records/bundle` when
+absent — and the harvest: the eve-closure refusal, HARVEST-CLOSURE, the duplicate-name and ns-form refusals, the work
+dir, THE SESSION's request stream (`inst`, per file `eval` of its ns form and `load` of its base name, `dump`), and
+after the session `harvest-check <work> [written]`: an E row refuses; the records write is named; once it ran,
+`records/stamps` and `records/check` run in-process and print the HARVEST line. Commits 2f61e9168f, 05b12d91e3.
+
+Not here, named by the tool (exit 3), never spawned: the session's boot from records (BUILD-CUTOVER.md C2, the native
+lane: `<builder> session session.vs` on the request stream, the precompiled image, exec / serve) and `records.py write`
+(`vs.toolchain.records` does not carry `write` yet). The bundle's key still hashes `records.py`'s bytes, as Python's
+does; it moves to `records.vs` with the deletion of `records.py`.
+
+Identity, Python against `.vs`, 2026-11-24 (a nested root `R/vs` → this tree; fixture `rec2`: a records copy with six
+constructed stale cases — a span moved, a source gone, a deleted and a changed dependency, the macro edge through
+cond-core, a drop-hc record):
+
+| piece                                                      | compared                                                                                             | result                                                                    | wall, Python / `.vs`            |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------- |
+| prepare, this tree                                         | `session-start.py --no-cwasm prepare` stdout                                                         | identical but `total_s` (fresh 2,761 · stale 0)                           | 0.16 / 3.8 s                    |
+| prepare, fixture, cold forms cache                         | the same; the forms cache written                                                                    | identical (stale 93); forms cache identical                               | 0.16 / 6.3 s                    |
+| prepare, fixture, cold bundle cache                        | the same; the bundle built                                                                           | identical but the bundle's tmp suffix; bundle 4,404,897 B identical       | 1.9 / 58.8 s (`records/bundle`) |
+| split-forms, split-forms-text, def names, ns form, doubles | records.py `split_forms`, session-start.py `split_forms_text`, `DEF_HEAD`, `duplicate_defs`          | identical over all 494 `.vs` files (30.3 MB)                              | 5.9 / 127 s                     |
+| harvest (text.vs, session.vs; the closure adds core.vs)    | the request stream (the session stubbed), the records steps, HARVEST-CLOSURE, START counts           | identical (2,680 B)                                                       | partition 0.47 / 6.5 s          |
+| harvest of an eve-closure source                           | stderr, exit code                                                                                    | identical (rc 1)                                                          | —                               |
+| harvest-check written                                      | records.py `cmd_stamps` + `cmd_check` + mode_harvest's HARVEST line, on hard-linked copies of `rec2` | stdout identical (stale 2, rc 1); stamped trees identical (42,274 stamps) | 12.4 / 236 s                    |
+
+**A defect found and fixed:** the string scans searched for the next backslash without a bound, so a file of many
+strings and few backslashes was quadratic (program_runtime.vs: 112,640 quotes, 160 backslash lines — the split did not
+finish in 140 s); bounded to the string's own span, all 494 files split in 127 s. **Open, not this lane's:** the
+in-process records verbs run far behind Python (the cold-bundle prepare 58.8 s against 1.9 s, 31x; stamps + check
+236 s against 12.4 s, 19x) — measured here, owned by the records port. The harvest partitions once where session-start.py partitioned twice with
+nothing written between.
+
+### records.vs (`toolchain/records.py` → `src/vs/toolchain/records.vs`)
+
+The library `vs.toolchain.records` (each verb a function a `.vs` build program calls in-process) and the tool
+`toolchain/records.vs` (records.py's arguments and stdout), built with `bin/vs compile toolchain/records.vs -o
+records.wasm` and run as `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864
+--env PWD=$PWD --dir /::/ records.wasm <verb> …`. Every receipt is records.py and records.wasm on the same input, run
+from this tree's root at the same commit; "identical" is `diff -r` of the trees or directories they wrote (empty) and
+`cmp` of their stdout (2026-11-24, ~12:35-1:55 AM ET).
+
+| verb         | input                                                                                                                                                         | result                                                                                                                       | records.wasm wall |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `check`      | this tree; a staled scratch copy (ba4bfe2fbf)                                                                                                                 | stdout identical, both exit 1 on the copy                                                                                    | —                 |
+| `linkstream` | `records`                                                                                                                                                     | all.rec + 7,511 m<k>.wasm identical, stdout identical (6,973 definitions)                                                    | 130 s             |
+| `stamps`     | a hard-linked copy perturbed six ways (a stamp removed, re-dated, a tombstone, a non-dependency, a `built/` dir removed, a vs.macros record edited)           | the two copies identical after each tool, stdout identical (42,275 stamps)                                                   | 97 s              |
+| `family`     | `value`, `collection`                                                                                                                                         | stdout identical (8,426 / 478 records)                                                                                       | ~30 s             |
+| `evestream`  | the whole closure; a 20-source subset                                                                                                                         | p.rec, m<k>.wasm, names, macros, forms identical (4,715 definitions, 11,235 modules; 421, 647)                               | 202 s / 58 s      |
+| `bundle`     | 40 names `--keep-order`; the corpus `--templates`; eve's names `--keep-drophc`                                                                                | the bundles cmp-equal (78,997 B; 16,663,990 B at ba4bfe2fbf's build); the same refusal, exit 1 (4,762 link-flavored modules) | 2 s / 202 s       |
+| `verify`     | a seal records.py `seal` wrote; the same seal edited (artifact sha, a record digest, a module sha, a deleted name, a stale record) against the perturbed copy | stdout and exit identical: VALID 55 · INVALID 58 sealed, 5 problems                                                          | 145 s             |
+| `write`      | two plain copies of `records`, three session dumps (below)                                                                                                    | the two trees identical and stdout identical in each                                                                         | below             |
+
+`write`'s inputs: (a) a harvest of seven corpus files, whole-file (`3=src/vs/analyzer_scope.vs:…` … `15=…backend.vs`,
+5,118 units, 17 re-homed callers, 7 unnamed units skipped); (b) an eve-mint-par group's session `--forms` with
+`RECORDS_VANAMES` (973 requests: 1,362 units, 1,014 changed, 430 diverged, 8 refused); (c) the same session
+whole-file (50 written, 845 deleted, 6 refused, 2 statement-offset reports). records.wasm walls: (a) 554 s against records.py's 18.5 s, (b) 117 s against 3.4 s,
+(c) 394 s against 38.1 s (it was 18 min before the deletion pass kept each record's source instead of re-reading the
+whole tree once a source).
+
+Defects found on the way, fixed in the port: `evestream` compared a record without an `order` line as nil (a
+NullPointerException; records.py reads 0) and read an empty subset file as a subset (records.py: the whole closure);
+`print` drops a string's first byte when it is 0x01, so `family` lost the 0x01 of every rest arm's name (66 lines) —
+`say` writes that byte as the char. records.py's own, kept byte for byte so the outputs stay identical: it reads names
+Latin-1 and writes `deps`, `pos`, `names` and stdout as UTF-8 text, so a name with a byte >= 0x80 is written
+double-encoded (no such name in this tree; `py-text` reproduces it); `verify` reads a sealed record with no modules
+(`record <n> <digest> `, a trailing space) as "modules changed".
+
+Remainder: records.py's `stream`, `closure`/`keepset`, `restream`, `seal`, `stats`, `census`, `layout` and `minter`
+verbs; and its callers, which import it as a Python library — `session-start.py`, `pmint.py`, `pmint2.py`,
+`mint-records`, `eve-mint`, `eve-mint-par`, `served-stream`, `kernel-records`, `fixed-point` — so records.py stays
+until they are `.vs` and call `vs.toolchain.records`. Where a verb's caller spawns a process (a session, the compiler)
+the gap is the native launcher's (`spike/chicory-selfhost/aot/`), not this file's.

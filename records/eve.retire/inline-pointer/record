@@ -3,7 +3,7 @@ name eve.retire/inline-pointer
 source vendor/eve/src/eve/retire.cljc
 span sha256:f13cc502f0a79fba599087bb28534665d9da432722bf335208431e8ca4e25d9d 407
 module meta meta.wasm sha256:2b8bfc3a9852d1ff0c5fbb561f499e1bc92cbbf2cdd383ab882ac2c59877e261 959 kind=0
-module fn fn.wasm sha256:69b4c856bd49055c8e0ef6ae2b5c9735a17bb94768eebd4d703e48e6a7b0736b 5813 kind=1 arity=67
+module fn fn.wasm sha256:a47c2d474ec098c4d0bb4fdf9fdb58d21268ce06e4a81efe70e599b597dff615 7239 kind=1 arity=67
 leaf meta 0 "eve.retire/inline-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,16 +27,12 @@ leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-band"
-leaf fn 5 "vs.core/num-zero?"
-leaf fn 6 "mmap/load-i32"
-leaf fn 7 "mmap/i32"
-leaf fn 8 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf fn 9 "=="
-leaf fn 10 "vs.core/num-shr"
-leaf fn 11 "vs.core/num-le"
-leaf fn 12 "vs.core/num-ushr"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "mmap/load-i32"
+leaf fn 6 "mmap/i32"
+leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 8 "=="
 inline eve.retire/pointer-tag?
 inline eve.slab-io/read-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

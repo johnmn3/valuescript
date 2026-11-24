@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/sc_unwind
 source src/vs/kernel/wasm/boot.vs
 span sha256:13462bbe8f344b5637a196043b5f55d58273e9b8c6fa7778cc555b086125dbcf 164
-module kbody k1.body sha256:1a12369cb0e1b35bfb8dd1cd6f98864b9ef6da10d4a175a62852d61d7750ee23 18 mode=k1
+module kbody k1.body sha256:bce277942b3185c72475bd0f9cf1405600c46669671178029930289d903a4693 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

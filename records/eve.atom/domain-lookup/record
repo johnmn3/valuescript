@@ -4,7 +4,7 @@ source vendor/eve/src/eve/atom.cljc
 span sha256:e695f15a71cf26452d31a139a237d05e40aaeccc3a1403b2bbeeb3177f031547 336
 module meta meta.wasm sha256:a8b25b370bb1cafdeac47a74a51e7a1c01941fe208c44aa3f3ed5c16e2abdc14 801 kind=0
 module fn fn.wasm sha256:026c832e7e28fd06dfa7dd6a633dcc83fb9ce48974fef4197ae3ac5336aaccd1 373 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:64b15a6981e68ac21a08b3ec8dbbb27baa1887bc4eb59183b66b3a219925e782 970 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:97b15457a9fae5bbe466e4511bd10f83820e1409742556239fa7230c0d097f24 922 kind=1 arity=67
 leaf meta 0 "eve.atom/domain-lookup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,10 +39,9 @@ leaf fn.1 11 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn.1 12 "eve.atom/MmapAtom--vs-shape"
 leaf fn.1 13 "\x02:vs-lay--1739884453"
 leaf fn.1 14 "vs.core/rt-struct-alloc-t"
-leaf fn.1 15 "vs.core/rt-dbl-bits"
-leaf fn.1 16 "vs.core/rt-struct-set-mut"
+leaf fn.1 15 "vs.core/rt-struct-set-mut"
 inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

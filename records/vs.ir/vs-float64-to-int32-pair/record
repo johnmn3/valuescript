@@ -2,8 +2,7 @@ vs-record 1
 name vs.ir/vs-float64-to-int32-pair
 source src/vs/ir.vs
 span sha256:ad1db4293d8380d40de33ef89f9f2f4b6426cd02b6c77df1cb905e2e17461f90 58
-order 65
 module fn fn.wasm sha256:eabd11151494d6d8b3dbfe894954fe978ca3f6a77d70ec63f81e82c766f8d211 354 kind=1
 leaf fn 0 "vs.ir/__vs-f64ToI32Pair"
 layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

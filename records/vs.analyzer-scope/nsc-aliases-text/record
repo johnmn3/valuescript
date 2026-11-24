@@ -2,7 +2,6 @@ vs-record 1
 name vs.analyzer-scope/nsc-aliases-text
 source src/vs/analyzer_scope.vs
 span sha256:9dd58a48ea85ad746363465d32bb14a5566d93ddb57cb5a4d15c68e5a9f1234b 255
-order 106
 module fn fn.wasm sha256:d27b18d13fe807a89ec95f2320e4ba32b8b2e4cbf8724e09df791aa96cdc8834 1205 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
@@ -14,4 +13,4 @@ leaf fn 6 " "
 leaf fn 7 "str"
 inline vs.analyzer-scope/-nx
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

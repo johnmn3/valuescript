@@ -3,7 +3,7 @@ name eve.flat.chunk/list-rep-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b9963c1a2f2cb92f8ee2eb0b87564145680a32e47c5ac7869be2808787d0e2ea 117
 module meta meta.wasm sha256:dbcc0c442d1eaa9ea4cc1b6050e9242d99f85180130b1e4c470d614c784df4e3 729 kind=0
-module fn fn.wasm sha256:65c99f5b8e41d0c7cf1142ef61902e6a23a9b8faa60111b8c82b6745fe4f8353 6533 kind=1 arity=66
+module fn fn.wasm sha256:e7e62d52d2662346d68ab334163c9660ebc3f6345a8a957b391e6b03f481c413 6899 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/list-rep-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ leaf fn 36 "map"
 leaf fn 37 "apply"
 inline eve.flat.chunk/elem-count
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

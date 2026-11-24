@@ -2,7 +2,6 @@ vs-record 1
 name vs.core/prog-h-struct-install!
 source src/vs/core.vs
 span sha256:655d357821fe6b1f834e07d65ddb28ff84162c0deb43faf0efa3efeabdec8d46 320
-order 961
 module fn fn.wasm sha256:2043dfa8619a2fddb65242648874774169b39cfc35d1957c177e359bdc50ad90 718 kind=1
 module clo-9e0f3103de4ff1ad clo-9e0f3103de4ff1ad.wasm sha256:099932521990f2d368c3910fc54f877d2f6883c54417ee7de481c45a347c10f8 1138 kind=1 cid=clo-9e0f3103de4ff1ad capc=0 argc=3
 module clo-1d446712ed2cd006 clo-1d446712ed2cd006.wasm sha256:5ed5d194c1f7e4be3be95aa9241f332db61df4151a85040bf11f7d2c8c9379e5 531 kind=1 cid=clo-1d446712ed2cd006 capc=0 argc=1
@@ -43,4 +42,4 @@ inline vs.core/prog-h-struct-get
 inline vs.core/prog-h-struct-print
 inline vs.core/prog-h-struct-type
 layout value
-minter 426737fea3b05d29f9780209a78c90e1e7357465fded3913d0c078c9e0aee2c3 cutoff=0dd582b0254116e8c113a6a66895469fc1232787e68a79b5ca20b4adf48c1e02,9b1200c669e6894684c7c1dc7c598a7b3d714a4ccbbc59c670ea32de0ef21223,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

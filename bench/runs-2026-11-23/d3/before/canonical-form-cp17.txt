@@ -1,0 +1,31 @@
+FAIL: (= :reduce :unknown)
+the no-init arity is :reduce (acc-unset)
+  expected: :reduce
+  actual:   :unknown
+FAIL: (= :transduce :unknown)
+FAIL: (= :into :unknown)
+FAIL: (= :into :unknown)
+FAIL: (= :into :unknown)
+FAIL: (= :run :unknown)
+FAIL: (= :run :unknown)
+the canonical form itself, XF the composed descriptor list
+  expected: (rt-reduce :reduce [1 2 3] (comp (map inc)) + 0)
+  actual:   (let [i--vs-c9 0 b--vs-c9 [1 2 3]] (vs.core/prog-h-c9-site 1 + (clojure.core/map inc) i--vs-c9 b--vs-c9 (fn [] (reduce + i--vs-c9 (map inc b--vs-c9)))))
+FAIL: (= (rt-reduce :transduce [1 2 3] (map inc) + 0) (transduce (map inc) + 0 [1 2 3]))
+FAIL: (= 12 8)
+FAIL: (= 12 6)
+the flush feeds the same terminal: first chunk is the accumulator, the flushed chunk is (f acc x) — conj here
+  expected: [[1 2] [3]]
+  actual:   ((3) 1 2)
+FAIL: (= [[1 2] [3]] [[2 3] [4]])
+a small vector is one chunk: the step fns run ahead of the proc — the unfused order
+  expected: "g 1 g 2 g 3 p 1 p 2 p 3 "
+  actual:   "g 1  g 2  g 3  p 1  p 2  p 3  "
+the same refusal under :into
+  expected: "g 1 g 2 g 3 "
+  actual:   "g 1  g 2  g 3  "
+and under doseq (:run)
+  expected: "g 1 g 2 g 3 p 1 p 2 p 3 "
+  actual:   "g 1  g 2  g 3  p 1  p 2  p 3  "
+66 passed, 17 failed
+rc=0

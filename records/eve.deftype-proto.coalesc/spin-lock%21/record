@@ -3,7 +3,7 @@ name eve.deftype-proto.coalesc/spin-lock!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:15c24b88247ab7d67613c0660758c0dea31ec63a7b0d55966fc6b2d4fd451f4a 270
 module meta meta.wasm sha256:02a9de415d70cc0be39134400e98c170607c02efe96c1f1bce913a367e887cf6 932 kind=0
-module fn fn.wasm sha256:8a635b9e2d562e25b799209c6ff2409cfa402a74dd086ee490b8ca4ddf943c1e 8064 kind=1 arity=69
+module fn fn.wasm sha256:a612a7a1380c776eb1c5e4a5bd12ffa4aeecd6936d321bbde4a500fa4ebad5b5 9479 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.coalesc/spin-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,15 +41,13 @@ leaf fn 12 "number?"
 leaf fn 13 "mmap/load-i32"
 leaf fn 14 "mmap/i32"
 leaf fn 15 "eve.mem/-load-i32"
-leaf fn 16 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
-leaf fn 17 "vs.core/num-band"
-leaf fn 18 "vs.core/num-zero?"
-leaf fn 19 "vs.core/num-bor"
-leaf fn 20 "vs.core/num-uint"
-leaf fn 21 "mmap/cas-i32!"
-leaf fn 22 "eve.mem/-cas-i32!"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "vs.core/num-ge"
+leaf fn 16 "vs.core/num-bnot"
+leaf fn 17 "eve.deftype-proto.coalesc/LOCK_SENTINEL"
+leaf fn 18 "vs.core/num-uint"
+leaf fn 19 "mmap/cas-i32!"
+leaf fn 20 "eve.mem/-cas-i32!"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/try-lock!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

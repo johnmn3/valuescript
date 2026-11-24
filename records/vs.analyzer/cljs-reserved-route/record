@@ -2,23 +2,25 @@ vs-record 1
 name vs.analyzer/cljs-reserved-route
 source src/vs/analyzer.vs
 span sha256:b3ecf400a2f271441c965d17d3e897cb463b2e05caddf597cf83e2e2ec809fdb 263
-order 1029
-module fn fn.wasm sha256:542e0c5c9ee2659e5c6abefa46cf03eb76663a5674f7c5eaa327a8172d239d86 3615 kind=1
+module fn fn.wasm sha256:348c9da3a6377d28fa78287da16db5129cc47f28f8d68990ea79cbafa688b81c 3815 kind=1
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer-scope/nsc-name"
-leaf fn 4 "vs."
-leaf fn 5 "subs"
-leaf fn 6 "/"
-leaf fn 7 "values-equal"
-leaf fn 8 "greater-than"
-leaf fn 9 "syntax-quote"
-leaf fn 10 "vs.analyzer/reserved-name-message"
-leaf fn 11 "--cljs"
-leaf fn 12 "str"
+leaf fn 3 "vs.analyzer-scope/ns-context-abs"
+leaf fn 4 "nsc: not an NsContext (no NSCTX)"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs."
+leaf fn 8 "subs"
+leaf fn 9 "/"
+leaf fn 10 "values-equal"
+leaf fn 11 "greater-than"
+leaf fn 12 "syntax-quote"
+leaf fn 13 "vs.analyzer/reserved-name-message"
+leaf fn 14 "--cljs"
+leaf fn 15 "str"
 inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/cljs-reserved-in?
 inline vs.analyzer/cljs-slash-at
 layout value collection
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

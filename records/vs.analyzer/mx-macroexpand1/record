@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/mx-macroexpand1
 source src/vs/analyzer.vs
 span sha256:329b985d37713c73212973e120b58c4927566b02197479742fc09349fe78b6d0 693
-order 1122
-module fn fn.wasm sha256:094b2622374d37f67e527bec0486a30ea1cc1bf2beaa1782a6ae6335fe801d6b 3332 kind=1
+module fn fn.wasm sha256:9d5ce366b5533f320bde9b01c88d2cdeb00752b02d76a61eb520933a05c703a6 4484 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -16,13 +15,16 @@ leaf fn 8 "clojure.core"
 leaf fn 9 "cljs.core"
 leaf fn 10 "vs.analyzer/mx-defmacro-expansion"
 leaf fn 11 "vs.macros/builtin-macro-name?"
-leaf fn 12 "vs.macros/builtin-macro-form?"
-leaf fn 13 "vs.macros/builtin-expander"
-leaf fn 14 "vs.analyzer/rt-macro-edge"
-leaf fn 15 "vs.macros/expand-by-name"
+leaf fn 12 "vs.macros/-cmp-name?"
+leaf fn 13 "vs.form-runtime/formCount"
+leaf fn 14 "vs.macros/-strict-eq"
+leaf fn 15 "vs.macros/builtin-expander"
+leaf fn 16 "vs.analyzer/rt-macro-edge"
+leaf fn 17 "vs.macros/expand-by-name"
 inline vs.analyzer/apply-macro
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/mx-core-ns?
 inline vs.analyzer/mx-macro-for-head
+inline vs.macros/builtin-macro-form?
 layout value
-minter ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538 cutoff=bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

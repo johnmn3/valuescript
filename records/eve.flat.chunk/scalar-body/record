@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-body
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a211a8f33e416604e7b52c6fb513dcb707401a5c3ed3ce95ba90d5e10df5c74b 1160
 module meta meta.wasm sha256:6f43433e13bd798561cddaec8721c589afad237877372f8b9b09c74be8152ed2 1175 kind=0
-module fn fn.wasm sha256:4b00d4b75938a930e3a4dc001e8982d8ebb5e1a309bc49d6cb27712dd31fa628 8303 kind=1 arity=65
+module fn fn.wasm sha256:dc6e4716971fcab65bd04e3f2cd9a2f0188645751771f04c25377c53c953b49f 9639 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/scalar-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -82,4 +82,4 @@ inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/host-bytes?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

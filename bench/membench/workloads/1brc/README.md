@@ -21,7 +21,7 @@ tenths (`draw % 1999 − 999`). Verification input:
 ## Output contract
 
 The bench's format, byte-compared on **stdout** (every
-implementation prints its timing stats to stderr): 
+implementation prints its timing stats to stderr):
 `{name=min/mean/max, ...}` with entries sorted by the whole
 entry string, then `stations=N`. Temperatures are integer
 tenths end to end; the mean is **round-half-away-from-zero**
@@ -33,14 +33,14 @@ Reference output sha256:
 `804206935af58b0302af3a48cbcae9fb581558db9f0367018208f2632b358a8f`
 (`stations=407`).
 
-| Column | File | Origin | State |
-|---|---|---|---|
-| C | `c/cref.c` | promoted from `vs/bench/1brc/` | reference |
-| Rust | `rust/rsfast.rs` | promoted from `vs/bench/1brc/` | MATCH |
-| Node | `node/jsref.mjs` | promoted from `vs/bench/1brc/` | MATCH |
-| Go | `go/brc.go` | **written for this row** | MATCH |
-| Java | `java/Brc.java` | **written for this row** | MATCH |
-| VS | `vs/bench_stream.vs` (+ `vs/solution.vs`) | the bench's own implementations | see disposition |
+| Column | File                                      | Origin                          | State           |
+| ------ | ----------------------------------------- | ------------------------------- | --------------- |
+| C      | `c/cref.c`                                | promoted from `vs/bench/1brc/`  | reference       |
+| Rust   | `rust/rsfast.rs`                          | promoted from `vs/bench/1brc/`  | MATCH           |
+| Node   | `node/jsref.mjs`                          | promoted from `vs/bench/1brc/`  | MATCH           |
+| Go     | `go/brc.go`                               | **written for this row**        | MATCH           |
+| Java   | `java/Brc.java`                           | **written for this row**        | MATCH           |
+| VS     | `vs/bench_stream.vs` (+ `vs/solution.vs`) | the bench's own implementations | see disposition |
 
 ## VS cell disposition (written, not silent)
 

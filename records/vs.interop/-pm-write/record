@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/-pm-write
 source src/vs/interop.vs
 span sha256:c4d91e7fb762724609c2d087f61c7d63dc4db2a090988204dd409e33ca1659f0 374
-order 1000027
+order 1000000
 module fn fn.wasm sha256:3413394a069947163ce679d107e18b0b10c2a4959e30885b11f8a9634e3d5b6b 1141 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:65e27b488abae739777c74a1d05e541282a190255cd9d6500eede1f7e52d52d2 774 kind=1 arity=68
 module clo-506aef7a72433f7a clo-506aef7a72433f7a.wasm sha256:29c811496c74bc7213eeefcac62c0a24484b002221033a1a7c4158187db47734 620 kind=1 cid=clo-506aef7a72433f7a capc=0 argc=2 arity=66
@@ -45,4 +45,4 @@ leaf clo-34454dc0b20439e7 1 "get"
 leaf clo-34454dc0b20439e7 2 "conj"
 leaf clo-34454dc0b20439e7 3 "vs.core/rt-kvmap-own"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

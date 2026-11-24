@@ -3,6 +3,7 @@
 Lane: L-SEQPORT · Branch: `claude/vs-1brc-o4c-lseqport` · Worktree: `~/workspace/wt/vs-1brc-lseqport`
 
 ## Base
+
 - Based on the FETCHED origin tip of `claude/vs-1brc-o4c`: **9bae89c2ef79**
   (STATUS bank on top of the PLAN bank 5869fd311e49). PLAN.md §8 verified present
   in the base (§8 at line 865; L-SEQPORT block §1 line 161; LV-6 §4(a) settled:
@@ -11,6 +12,7 @@ Lane: L-SEQPORT · Branch: `claude/vs-1brc-o4c-lseqport` · Worktree: `~/workspa
 - No foreign commits on this branch; worktree created fresh by this instance.
 
 ## Reads done (all at HEAD in this worktree; port line numbers match PLAN exactly)
+
 - PLAN §1 L-SEQPORT, §2 pair table, §3 C-3/C-4/C-5/C-6, §8 (LV-6, LV-1, LV-10a).
 - LV0-DECISION.md: view = slab struct, type-byte 26 genus, own shape.
 - L-CORE's LATEST STATUS (worktree vs-1brc-lcore): **registry-cache contract
@@ -34,6 +36,7 @@ Lane: L-SEQPORT · Branch: `claude/vs-1brc-o4c-lseqport` · Worktree: `~/workspa
   via `prog:vs.core/rt-type-word`, the tw_row export — never guessed).
 
 ## LV-10a port-side answers (banked)
+
 - `leg_collp` on a view: `litkind` (port :5915ff) answers `(bake/other)` for any
   block whose word matches no literal arm and is no string — a struct block
   (CID word 0) qualifies → `leg_collp` = 1 for a view BY CONSTRUCTION, no edit.
@@ -45,6 +48,7 @@ Lane: L-SEQPORT · Branch: `claude/vs-1brc-o4c-lseqport` · Worktree: `~/workspa
   through its generic vjl-over-seqat loop (census :18603 promote row). No edit.
 
 ## Edit set (drafted in full: L-SEQPORT-DRAFT.md beside this file)
+
 All in program_runtime.vs, via `vs src!` (file-scoped), on the J residency:
 new `lvp`, `lv_line_key`/`lv_count_key` (mklit/scat registry keys, constants
 computed + banked in the draft), `lv_count` (count hook, native eol-walk
@@ -59,6 +63,7 @@ vs1_get3, L-CORE's arm). NOT touched: sst_alloc_t arity / tupp / DOOR (pair 2),
 core.vs (L-CORE).
 
 ## Heavy-leg position
+
 - Operator order (banked by L-PORTPASS 13:41 UTC): no local compiles; local
   load 37-47 at read time. All compile legs (vs src! sessions, the tw measure,
   preflight + mint, dsl-port-gate) run on j.slaa.us under the heavy queue.
@@ -112,6 +117,7 @@ drafted edits via vs src!, run check-import-dag + dsl-port-gate (EMITTED),
 preflight-mint + mint program_runtime.vs records only, bank baselines.
 
 ## Update — Sat 2026-11-07 ~09:22 ET (venue + measurements)
+
 - **LineView type word MEASURED: -254797750** (rt-type-word on the installed
   pair; method validated against LineRange = 478718277 in the same session).
   Draft updated; `lvp` is fully specified now.
@@ -125,15 +131,16 @@ preflight-mint + mint program_runtime.vs records only, bank baselines.
 - **Venue is therefore local**, small legs with price guards (my dispatch's
   terms). Local load falling: 47 → 15 across the hour.
 - `vs src` attempt 1 (read of seqkind in program_runtime.vs): TIMED OUT at
-  600 s with ~0.1 s user CPU — not compute-bound. Diagnosis: the shared src
-  registry (~/.cache/vs-src/registry, per-file locks) + two sibling heavy legs
+  600 s with ~~0.1 s user CPU — not compute-bound. Diagnosis: the shared src
+  registry (~~/.cache/vs-src/registry, per-file locks) + two sibling heavy legs
   live at the time (L-WALK's vs src! on analyzer.vs, pid 286907; L-CORE's mint
   session, pid 299245). Attempt 2 changes: private VS_SRC_WORK scratch (the
   L-WALK pattern, under ~/workspace), started when those legs drain.
-NEXT: wait for the sibling src/mint legs to drain, then attempt 2 of the src
-session (private VS_SRC_WORK); apply the drafted edits; save; gates; mint.
+  NEXT: wait for the sibling src/mint legs to drain, then attempt 2 of the src
+  session (private VS_SRC_WORK); apply the drafted edits; save; gates; mint.
 
 ## Update — Sat 2026-11-07 ~09:50 ET (src attempts 1-2 diagnosis; batch feed launched)
+
 - Attempt 1: `vs src` read of seqkind — timeout 600 s. Attempt 2 (private
   VS_SRC_WORK, sibling legs drained, load ~8 falling): timeout 900 s. The
   wasmtime child in attempt 2 accumulated ~1:44 CPU in ~11 min (~16% share
@@ -154,10 +161,11 @@ session (private VS_SRC_WORK); apply the drafted edits; save; gates; mint.
   checked = 0; one defect caught in review (an extra paren in seqkind's arm,
   fixed). Texts live in vs/.work/defs/ (gitignored working state; the DRAFT +
   this STATUS carry the design they implement).
-NEXT: poll vs/.work/lseqport-feed.log; on FEED DONE, read back the edited
-defs from git diff, then check-import-dag + dsl-port-gate + preflight/mint.
+  NEXT: poll vs/.work/lseqport-feed.log; on FEED DONE, read back the edited
+  defs from git diff, then check-import-dag + dsl-port-gate + preflight/mint.
 
 ## Update — Sat 2026-11-07 ~10:15 ET (def-file defect caught + fixed; fallback ready)
+
 - DEFECT (mine, caught in review before any edit ran): the comment-prepend
   step for the six new-def files truncated them — `open(f,'w')` evaluated
   before the inner read, so each lv_*.txt held ONLY its comment. The feed
@@ -179,10 +187,11 @@ defs from git diff, then check-import-dag + dsl-port-gate + preflight/mint.
 - Feed state: warm read still running (~4:52 CPU at 28 min elapsed, ~17%
   share under load 13-19). Switch deadline ~15:45 ET: if the warm read has
   not completed, I kill the feed and install the fallback, then gates.
-NEXT: poll the feed; at FEED DONE verify git diff = the drafted edit set;
-else at ~15:45 ET install the fallback and proceed to gates + mint.
+  NEXT: poll the feed; at FEED DONE verify git diff = the drafted edit set;
+  else at ~15:45 ET install the fallback and proceed to gates + mint.
 
 ## Update — Sat 2026-11-07 ~10:30 ET (fallback INSTALLED; preflight clean; port gate running)
+
 - Warm read at 6:21 CPU / 35:37 elapsed and slowing (load back to ~25):
   switched at the banked deadline. The feed stays detached — its buffer was
   read pre-install, so any later --save refuses on changed-on-disk
@@ -200,10 +209,11 @@ else at ~15:45 ET install the fallback and proceed to gates + mint.
   0 finding(s)".
 - RUNNING: scripts/dsl-port-gate program-runtime (detached, log
   vs/.work/port-gate.log) — done-when wants EMITTED.
-NEXT: port gate verdict; then check-import-dag; then mint the port records
-(detached, price-guarded); commit + push the source + records; REPORT.
+  NEXT: port gate verdict; then check-import-dag; then mint the port records
+  (detached, price-guarded); commit + push the source + records; REPORT.
 
 ## Update — Sat 2026-11-07 ~10:55 ET (source banked; port gate in flight)
+
 - Source commit **7b90f7fb41b2** verified on origin (ls-remote = local tip):
   the kind-5 port edit set + this STATUS stream.
 - Feed closed out: its warm read hit the 2400 s cap (rc=124) at 15:26 UTC —
@@ -213,15 +223,16 @@ NEXT: port gate verdict; then check-import-dag; then mint the port records
 - Port gate in flight since 15:23 UTC: driver compiled in 585 s; plan
   209 s; all emit windows produced (f0..f1042+); now in the emit/stitch
   phase (children spawning). Verdict pending — no result yet.
-NEXT: gate verdict (EMITTED expected); check-import-dag; mint; REPORT.
+  NEXT: gate verdict (EMITTED expected); check-import-dag; mint; REPORT.
 
 ## Update — Sat 2026-11-07 ~12:05 ET (gate EMITTED; dag clean for my module; mint blocked at BASE)
+
 - **Port gate: DSL-PORT program-runtime EMITTED** — 1,265,298 B,
   sha256=8bcde0f84d43912a1b50e0ab4c25f7b5d03d97f10a189b0bc13a1c5c1186660a,
   exports=1256, declared=802, generated=CURRENT (`.work/port-gate2.log`).
   First run printed DSL-WAT-REJECTED on a `try_table` token: the gate had
-  picked up wabt 1.0.36 from ~/.local/bin; with the repo's wabt 1.0.39
-  (~/src/atom.broker/node_modules/.bin) first on PATH the same emit
+  picked up wabt 1.0.36 from ~~/.local/bin; with the repo's wabt 1.0.39
+  (~~/src/atom.broker/node_modules/.bin) first on PATH the same emit
   assembles. All 2,826 defns emitted incl. the six new lv_* defs
   (func $lvp/$lv_at/$lv_count/$lv_items present in the stitched WAT).
 - **check-import-dag**: with all five modules emitted, the layering
@@ -244,11 +255,12 @@ NEXT: gate verdict (EMITTED expected); check-import-dag; mint; REPORT.
   (same family as L-CORE's banked mint write-phase crashes). My records
   cannot mint until it clears or the coordinator sanctions the parallel
   mint for this file.
-NEXT: bisect result → name form 2690 in STATUS; then REPORT with the
-mint leg labelled blocked-at-base (L-TOOL/coordinator), everything else
-landed.
+  NEXT: bisect result → name form 2690 in STATUS; then REPORT with the
+  mint leg labelled blocked-at-base (L-TOOL/coordinator), everything else
+  landed.
 
 ## Update — Sat 2026-11-07 ~13:20 ET (mint blocker diagnosed to the form)
+
 - Bisect (session loads of prefixes of the BASE file, form counts as
   printed): 60,000 lines → 2,257 · 70,000 → 2,417 · 78,000 → 2,545 ·
   82,000 → 2,625 · 85,000 → 2,657 · 87,489 (the line before leg-names)
@@ -267,11 +279,12 @@ landed.
   (mechanism — interning or buffer limit — is L-TOOL's to pin).
   Evidence: `.work/probe-results.txt`, `.work/probe-fine-results.txt`,
   `.work/probe-{solo,nogr,tail}/ses.out` in this worktree.
-NEXT: L-SEQPORT-REPORT.md (deliverable declaration); mint stays
-blocked-at-base pending L-TOOL/coordinator (parallel-mint sanction is
-the coordinator's call — the dispatch prescribed serial).
+  NEXT: L-SEQPORT-REPORT.md (deliverable declaration); mint stays
+  blocked-at-base pending L-TOOL/coordinator (parallel-mint sanction is
+  the coordinator's call — the dispatch prescribed serial).
 
 ## Addendum — Sat 2026-11-07 ~13:00 ET (PORT-MINT follow-up lane: parallel mint TRIED, died at the same form)
+
 - The coordinator sanctioned the parallel route; the PORT-MINT follow-up
   lane ran it in this worktree (tip verified 14a42c64f414, tree clean):
   `mint-records .work/mint .work/records-copy --into-existing
@@ -292,9 +305,9 @@ the coordinator's call — the dispatch prescribed serial).
   beside this file.
 - TWO-ATTEMPT RULE satisfied (serial + parallel, same form/place); no
   third blind route.
-NEXT: the build-box (J) slot run as the untried fallback — claim a slot
-for u22-lseqport on j.slaa.us (disk headroom is the precondition: J root
-read 100% full earlier today) and run the same parallel mint-records
-command in the J residency; if it also dies at form 2,689, the defect is
-box-independent and the fix is L-TOOL's (session reader cumulative-state
-failure inside leg-names after ~2,689 forms / ~6.3 MB).
+  NEXT: the build-box (J) slot run as the untried fallback — claim a slot
+  for u22-lseqport on j.slaa.us (disk headroom is the precondition: J root
+  read 100% full earlier today) and run the same parallel mint-records
+  command in the J residency; if it also dies at form 2,689, the defect is
+  box-independent and the fix is L-TOOL's (session reader cumulative-state
+  failure inside leg-names after ~2,689 forms / ~6.3 MB).

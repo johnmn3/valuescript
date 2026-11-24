@@ -1,5 +1,5 @@
 (ns java-static-load-lib
-  "A Clojure library that READS Java statics as it loads: top-level defs of Byte/MIN_VALUE, Long/MAX_VALUE, Double/POSITIVE_INFINITY and a
+    "A Clojure library that READS Java statics as it loads: top-level defs of Byte/MIN_VALUE, Long/MAX_VALUE, Double/POSITIVE_INFINITY and a
    (long Byte/MIN_VALUE) — test.check's generators.cljc does exactly this (`(def byte (fmap core/byte (choose Byte/MIN_VALUE Byte/MAX_VALUE)))`,
    `(def ^:private POS_INFINITY Double/POSITIVE_INFINITY)`). Beside java_static_load_test.vs, which requires it.")
 

@@ -1,0 +1,759 @@
+From f50a47273e71cc6535407566c62ea234752b7bf2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 24 Nov 2026 00:05:14 +0000
+Subject: [PATCH] TeaVM sister in the Eve memory model: fill ON on the seat,
+ battery 221/221 (cohost flag + reflection for deftypes)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Operator, 2026-11-23: "We want sisters to always be working with the eve memory model in which they sit." With the
+seat's own adapter kept (0006), boot! left the Eve fill off on :teavm; turned on, the in-image boot failed 139 forms.
+Five producers, each measured in the cohost mini (wip25 step 3, fork jars from this tree):
+
+1. cohost boot.cljc: the :teavm seat wants the fill as the :clj seat does.
+2. cohost memory.cljc / memory_eve.clj / boot.cljc: memory-eve's analyzer-active? (the constructors answer HOST values
+   while a macro expands — forms are the host analyzer's) read only Thread.getStackTrace for a Compiler macroexpand
+   frame, which WasmGC does not report, so in-image expansions were Eve collections: `Can't embed object in code ...
+   [Leve.region.TeavmHeap;` (hash-map, defmulti, index ...) and a list stored in one read back as a vector
+   (destructure: `[quote quote]`, `Unable to resolve symbol: quote`). wrap-macro now binds memory/*expanding* while a
+   cohost macro body runs (:clj dialects), checked first.
+3. plugin OpenReflectionSupplier: a clojure.lang.IType class's methods and instance fields are reflectable (Compiler's
+   IType constant path needs getBasis + the basis fields; Reflector's member calls need the methods).
+4. plugin OpenReflectionSupplier: the closure judgement (linkable) reads class BYTES from the runner's java.class.path,
+   which never holds the image's AOT'd app, so 61 of eve.vec.EveVector's methods judged unlinkable: IType methods skip
+   it (the analyser links them; build severe 0); bytesExist2 also takes the class source as evidence for non-JDK
+   classes.
+5. fork ReflectionDependencyListener: a deftype's instances meet Method.invoke only from run-time (late) code, so no
+   type reached invoke's receiver, link() never ran, and the generator wrote NULL callers (Method.invoke trapped
+   `dereferencing a null pointer` on EveVector "meta"): reached IType classes' Class values flow into
+   getDeclaredMethods, and the class is seeded as its own instance calls' receiver.
+
+MEASURED (cohost mini on this tree, 2026-11-23 7:01 PM ET): ADAPTER= :teavm, COHOST-BOOT-REPORT {:ok 457 ... :error 0},
+COHOST-EVAL 4/4, battery 221/221, BUILD-MS severe 0. Fill on, shown in a kept image: fill-on? true, hosting
+registered; (hash-map :a 1) -> eve.map.EveHashMap, (list 1 2) -> eve.list.EveList. JVM seat, same tree: boot
+{:ok 457 :error 0}, battery 221/221. Steps on the way: battery 166 -> 170 (2-5) -> 176 (an expansion converter, since
+replaced by 2) -> 221.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01SZEb4DiNdm2yNQoZYGhMoR
+---
+ .../route2-teavm/vendor/cohost/boot.cljc      | 395 +++++++++---------
+ .../route2-teavm/vendor/cohost/memory.cljc    |   8 +
+ .../route2-teavm/vendor/cohost/memory_eve.clj |  15 +-
+ .../ReflectionDependencyListener.java         |  30 ++
+ .../plugin/spike/OpenReflectionSupplier.java  |  52 ++-
+ 5 files changed, 294 insertions(+), 206 deletions(-)
+
+diff --git a/multi-bodied/route2-teavm/vendor/cohost/boot.cljc b/multi-bodied/route2-teavm/vendor/cohost/boot.cljc
+index 04cb8b770..78026b7fa 100644
+--- a/multi-bodied/route2-teavm/vendor/cohost/boot.cljc
++++ b/multi-bodied/route2-teavm/vendor/cohost/boot.cljc
+@@ -117,11 +117,11 @@
+     ;; adapter's cap is the nil-safe construction every host routes
+     ;; through (jank's stores "" and marks it :cohost/nil-message).
+     (host/ex-info* nil
+-             (cond-> {:clojure.error/phase :macroexpansion
+-                      :clojure.error/symbol macro-sym}
+-               (:file (meta form)) (assoc :clojure.error/source (:file (meta form)))
+-               (:line (meta form)) (assoc :clojure.error/line (:line (meta form))))
+-             e)))
++                   (cond-> {:clojure.error/phase :macroexpansion
++                            :clojure.error/symbol macro-sym}
++                     (:file (meta form)) (assoc :clojure.error/source (:file (meta form)))
++                     (:line (meta form)) (assoc :clojure.error/line (:line (meta form))))
++                   e)))
+ 
+ (defn wrap-macro [ctx f macro-sym]
+   ;; args: &form and &env, then the macro's own. basilisp passes &env first:
+@@ -133,7 +133,8 @@
+   ;; error (expand-error), attributed to this call.
+   (fn [& args] (let [[a b & more] args
+                      [form env] (if (and (map? a) (not (map? b))) [b a] [a b])
+-                     out (host/try-all (fn [] (apply f form env more))
++                     out (host/try-all (fn [] #?(:clj (binding [memory/*expanding* true] (apply f form env more))
++                                                 :default (apply f form env more)))
+                                        (fn [e] (throw (expand-error macro-sym form e))))]
+                  (if host/*raw-macro-output* out (host/code-form (rw/rewrite ctx out {:locals (host/env-locals env)}))))))
+ 
+@@ -276,20 +277,20 @@
+   ([ctx] (scan-macros! ctx core-ns))
+   ([ctx ns-sym]
+    (prof :scan
+-     (fn []
+-       (doseq [[sym v] (host/ns-interns-map ns-sym)]
+-         (let [m (host/var-meta v)
+-               mark? (and (:macro m) (not (host/macro-var? v)))
+-               _ (when mark? (host/mark-macro! v))
++         (fn []
++           (doseq [[sym v] (host/ns-interns-map ns-sym)]
++             (let [m (host/var-meta v)
++                   mark? (and (:macro m) (not (host/macro-var? v)))
++                   _ (when mark? (host/mark-macro! v))
+                ;; after the marking: a macro marked here is wrapped in the
+                ;; same pass (the next form may call it)
+-               wrap? (and (host/macro-var? v) (not (:cohost/wrapped m)))]
+-           (when wrap?
+-             (when (= :root (host/macro-wrap-style))
+-               (host/set-var-root! v (fn [f] (wrap-macro ctx f (symbol (str ns-sym) (str sym))))))
+-             (host/alter-var-meta! v assoc :cohost/wrapped true))
+-           (when (and @snapshot-log (or mark? wrap?))
+-             (snap! {:op :scan :ns ns-sym :sym sym}))))))))
++                   wrap? (and (host/macro-var? v) (not (:cohost/wrapped m)))]
++               (when wrap?
++                 (when (= :root (host/macro-wrap-style))
++                   (host/set-var-root! v (fn [f] (wrap-macro ctx f (symbol (str ns-sym) (str sym))))))
++                 (host/alter-var-meta! v assoc :cohost/wrapped true))
++               (when (and @snapshot-log (or mark? wrap?))
++                 (snap! {:op :scan :ns ns-sym :sym sym}))))))))
+ 
+ ;; ---------------------------------------------------------------------------
+ ;; eval
+@@ -394,62 +395,62 @@
+                                 (filter #(let [s (str %)] (and (= "-" (subs s 0 1)) (> (count s) 1))) names)))
+                          (into (shim/install-casts!
+                                 (map (fn [c] [(rw/cast-name c) c]) (distinct (vals rw/checked-hints)))))))]
+-  (rw/make-ctx {:def-tag? (contains? #{:clj :jolt :cljs} (host/host-name))
+-                :shim-names shim-names
+-                :host-aliases (when (host/host-aliases?) (host-aliases shim-names))
+-                :instance-fn (if-not @snapshot-log
+-                               shim/install-is!
+-                               (fn [c]
+-                                 (let [d (shim/install-is! c)]
+-                                   (snap! {:op :is :class c})
+-                                   d)))
+-                :missing-dot (if-not @snapshot-log
+-                               shim/install-missing-dot!
+-                               (fn [m]
+-                                 (let [d (shim/install-missing-dot! m)]
+-                                   (snap! {:op :dot :method m})
+-                                   d)))
+-                :resolve-head (head-resolver)
+-                :stock-name (stock-name)
+-                :rewritten-macro? rewritten-macro?
+-                :inline-fn (inline-fn)
+-                :catch-all (host/catch-all-sym)
+-                :try-all host/try-all
+-                :core-ns (name core-ns)
+-                :shim-ref (host/shim-ref)
+-                :loop-variadic-recur? (host/loop-variadic-recur?)
+-                :loop-int-init (host/loop-int-init)
++    (rw/make-ctx {:def-tag? (contains? #{:clj :jolt :cljs} (host/host-name))
++                  :shim-names shim-names
++                  :host-aliases (when (host/host-aliases?) (host-aliases shim-names))
++                  :instance-fn (if-not @snapshot-log
++                                 shim/install-is!
++                                 (fn [c]
++                                   (let [d (shim/install-is! c)]
++                                     (snap! {:op :is :class c})
++                                     d)))
++                  :missing-dot (if-not @snapshot-log
++                                 shim/install-missing-dot!
++                                 (fn [m]
++                                   (let [d (shim/install-missing-dot! m)]
++                                     (snap! {:op :dot :method m})
++                                     d)))
++                  :resolve-head (head-resolver)
++                  :stock-name (stock-name)
++                  :rewritten-macro? rewritten-macro?
++                  :inline-fn (inline-fn)
++                  :catch-all (host/catch-all-sym)
++                  :try-all host/try-all
++                  :core-ns (name core-ns)
++                  :shim-ref (host/shim-ref)
++                  :loop-variadic-recur? (host/loop-variadic-recur?)
++                  :loop-int-init (host/loop-int-init)
+                 ;; A5: with :loop-int-init, + - * of native longs are the host's own
+-                :native-int-aliases (when (host/loop-int-init)
+-                                      (let [core (host/core-ns-sym)]
+-                                        (into {} (map (fn [[nm op]] [nm (with-meta (symbol (str core) op) {:cohost/host true})]))
+-                                              [["Numbers-add" "+"] ["Numbers-minus" "-"] ["Numbers-multiply" "*"]])))
+-                :named-fn*? (host/named-fn*?)
+-                :plain-symbol host/plain-symbol
+-                :special-forms (host/special-forms)
+-                :binding-style (host/binding-style)
+-                :vector-rest-args? (host/vector-rest-args?)
+-                :def-meta (host/def-meta)
+-                :strip-inline? (host/strip-inline?)
+-                :current-ns host/current-ns
+-                :host-type (host/host-type-fn)
+-                :expand-macro (host/expand-macro-fn)
+-                :per-arity-impls? (= :per-arity (host/protocol-impl-style))
+-                :python-methods? (= :python (host/type-method-style))
+-                :move-methods? (= :protocols (host/type-method-style))
+-                :cohost-types? (= :cohost-types (host/type-method-style))
+-                :syntax-quote-source? (host/syntax-quote-source?)
+-                :loop-rebind-shadow? (host/loop-rebind-shadow?)
+-                :host-method host/host-method
+-                :var-form (fn [x] (when (host/var?* x)
+-                                    (let [n (host/var-ns x) n (if (host/namespace? n) (host/ns-name* n) n)]
+-                                      (list 'var (symbol (str n) (str (host/var-sym x)))))))
+-                :passthrough? (host/interop-passthrough?)
+-                :record? shim/record?*
+-                :protocol-var? host/protocol-var?
+-                :interned? (fn [s] (let [n (host/current-ns)]
+-                                     (boolean (and n (host/try-all (fn [] (some? (host/interned-var n s)))
+-                                                                   (fn [_] false))))))})))
++                  :native-int-aliases (when (host/loop-int-init)
++                                        (let [core (host/core-ns-sym)]
++                                          (into {} (map (fn [[nm op]] [nm (with-meta (symbol (str core) op) {:cohost/host true})]))
++                                                [["Numbers-add" "+"] ["Numbers-minus" "-"] ["Numbers-multiply" "*"]])))
++                  :named-fn*? (host/named-fn*?)
++                  :plain-symbol host/plain-symbol
++                  :special-forms (host/special-forms)
++                  :binding-style (host/binding-style)
++                  :vector-rest-args? (host/vector-rest-args?)
++                  :def-meta (host/def-meta)
++                  :strip-inline? (host/strip-inline?)
++                  :current-ns host/current-ns
++                  :host-type (host/host-type-fn)
++                  :expand-macro (host/expand-macro-fn)
++                  :per-arity-impls? (= :per-arity (host/protocol-impl-style))
++                  :python-methods? (= :python (host/type-method-style))
++                  :move-methods? (= :protocols (host/type-method-style))
++                  :cohost-types? (= :cohost-types (host/type-method-style))
++                  :syntax-quote-source? (host/syntax-quote-source?)
++                  :loop-rebind-shadow? (host/loop-rebind-shadow?)
++                  :host-method host/host-method
++                  :var-form (fn [x] (when (host/var?* x)
++                                      (let [n (host/var-ns x) n (if (host/namespace? n) (host/ns-name* n) n)]
++                                        (list 'var (symbol (str n) (str (host/var-sym x)))))))
++                  :passthrough? (host/interop-passthrough?)
++                  :record? shim/record?*
++                  :protocol-var? host/protocol-var?
++                  :interned? (fn [s] (let [n (host/current-ns)]
++                                       (boolean (and n (host/try-all (fn [] (some? (host/interned-var n s)))
++                                                                     (fn [_] false))))))})))
+ 
+ (defonce ^:private pending-host-forms
+   ;; Forms a directive owes the eval loop: evaluated as top-level forms,
+@@ -965,15 +966,15 @@
+ 
+ (def ^:private io-reader-forms
+   [['read '(def read (fn ([] (cohost.shim/core-read *in*))
+-                         ([a] (cohost.shim/core-read a))
+-                         ([a b] (cohost.shim/core-read a b))
+-                         ([a b c] (cohost.shim/core-read a b c))
+-                         ([a b c d] (cohost.shim/core-read a b c d))))]
++                       ([a] (cohost.shim/core-read a))
++                       ([a b] (cohost.shim/core-read a b))
++                       ([a b c] (cohost.shim/core-read a b c))
++                       ([a b c d] (cohost.shim/core-read a b c d))))]
+    ['read+string '(def read+string (fn ([] (cohost.shim/core-read+string *in*))
+-                                       ([a] (cohost.shim/core-read+string a))
+-                                       ([a b] (cohost.shim/core-read+string a b))
+-                                       ([a b c] (cohost.shim/core-read+string a b c))
+-                                       ([a b c d] (cohost.shim/core-read+string a b c d))))]
++                                     ([a] (cohost.shim/core-read+string a))
++                                     ([a b] (cohost.shim/core-read+string a b))
++                                     ([a b c] (cohost.shim/core-read+string a b c))
++                                     ([a b c d] (cohost.shim/core-read+string a b c d))))]
+    ['read-line '(def read-line (fn [] (cohost.io/read-line! *in*)))]])
+ 
+ (defn install-io-layer!
+@@ -1000,16 +1001,14 @@
+           (eval-form! ctx report form nm :replaced)))))
+   report)
+ 
+-
+-
+ (defn- companion-forms
+   "{name form}: the first top-level form defining each of names in the file
+    at path, read once (the file's other forms are not evaluated)."
+   [path names]
+   (let [found (atom {})]
+     (host/try-all (fn [] (let [src (if (profiling)
+-                                      (prof :read #(bridge-source (host/slurp-file path)))
+-                                      (bridge-source (host/slurp-file path)))]
++                                     (prof :read #(bridge-source (host/slurp-file path)))
++                                     (bridge-source (host/slurp-file path)))]
+                            (read-prof src (fn [form] (let [nm (policy/form-name form)]
+                                                        (when (and (contains? names nm) (not (contains? @found nm)))
+                                                          (swap! found assoc nm form))))))))
+@@ -1066,7 +1065,7 @@
+                   ;; (A5: not where the shim's Numbers-add / multiply are the adapter's
+                   ;; checked fns, i.e. the host's own + * are wrong past 2^31)
+                   (filter (fn [nm] (if (= '+ nm) (= shim/Numbers-add (some-> (host/resolve-core '+) host/var-root))
+-                                     (= shim/Numbers-multiply (some-> (host/resolve-core '*) host/var-root))))
++                                       (= shim/Numbers-multiply (some-> (host/resolve-core '*) host/var-root))))
+                           '[+ *])))))
+ 
+ (defn- snap-state
+@@ -1247,7 +1246,9 @@
+   [eve-collections]
+   (memory/set-fill! false)
+   (let [forced (some? eve-collections)
+-        want (if forced (boolean eve-collections) (= :clj (host/host-name)))]
++        ;; the sister seats sit in the Eve memory model as the JVM seat does (operator, 2026-11-23: "We want sisters
++        ;; to always be working with the eve memory model in which they sit"): the TeaVM seat wants the fill too
++        want (if forced (boolean eve-collections) (contains? #{:clj :teavm} (host/host-name)))]
+     (when want
+       (when-not (memory/hosting-registered?)
+         (host/try-all (fn [] (host/eval-form '(require (quote cohost.memory-eve))))))
+@@ -1276,10 +1277,10 @@
+    (reset! verbose? (boolean verbose))
+    (reset! snapshot-log (when record? []))
+    (swap! state assoc :eve-atoms (boolean eve-atoms)
+-                      :host-lacks (into (set host-lacks)
+-                                        (concat (host/core-lacks)
+-                                                (when (host/io-handles) policy/io-owned-lacks)
+-                                                (when eve-atoms atom-surface-names))))
++          :host-lacks (into (set host-lacks)
++                            (concat (host/core-lacks)
++                                    (when (host/io-handles) policy/io-owned-lacks)
++                                    (when eve-atoms atom-surface-names))))
+    (install-collection-fill! eve-collections)
+    (snap! {:op :begin :opts {:root root :files files}})
+    (if profile?
+@@ -1293,75 +1294,75 @@
+          (vreset! rw/profile-macro-ns nil)
+          (vreset! rw/profile-macro-n nil)))
+    (let [t-boot (when (profiling) (host/nano-time))]
+-   (let [[ctx report] (boot-setup! root)]
++     (let [[ctx report] (boot-setup! root)]
+      ;; the prelude: what the JVM runtime defines before core.clj loads
+-     (host/with-ns core-ns
+-       (fn []
+-         (doseq [[sym dflt] policy/runtime-vars]
+-           (when-not (take-from-host! report sym)
+-             (eval-form! ctx report (list 'def #?(:squint sym :default (with-meta sym {:dynamic true})) dflt) sym :replaced)))))
+-     (doseq [f files]
+-       (boot-file! ctx report (str root "/" f)))
++       (host/with-ns core-ns
++         (fn []
++           (doseq [[sym dflt] policy/runtime-vars]
++             (when-not (take-from-host! report sym)
++               (eval-form! ctx report (list 'def #?(:squint sym :default (with-meta sym {:dynamic true})) dflt) sym :replaced)))))
++       (doseq [f files]
++         (boot-file! ctx report (str root "/" f)))
+      ;; the companion files' names: the stock definition where it is plain
+      ;; Clojure, else the host's, when it has them. The wall is one region:
+      ;; its read, rewrite and eval stay in the :companion bucket.
+-     (host/with-ns core-ns
+-       (fn []
+-         (let [run-companions
+-               (fn []
+-                 (let [stock (into {} (mapcat (fn [[file nms]] (seq (companion-forms (str root "/" file) (set nms))))
+-                                              (group-by #(get policy/companion-stock %)
+-                                                        (filter #(contains? policy/companion-stock %) policy/companion-names))))]
+-                   (doseq [nm (sort policy/companion-names)]
+-                     (if (contains? policy/companion-stock nm)
+-                       (if-let [form (get stock nm)]
+-                         (process-form! ctx report form)
+-                         (record! report :skipped {:name nm :reason :no-host-equivalent}))
+-                       (when-not (or (and (host/io-handles) (host/interned-var core-ns nm))
+-                                     (take-from-host! report nm))
+-                         (if-let [v (get (host/core-extras) nm)]
+-                           (do (host/intern! core-ns nm v) (record! report :host {:name nm}) (note-host-dynamic! nm nil)
+-                               (snap! {:op :extra :sym nm}))
+-                           (record! report :skipped {:name nm :reason :no-host-equivalent}))))))
+-                 (scan-macros! ctx))]
+-           (if-not (profiling)
+-             (run-companions)
+-             (let [prev (:profile-bucket @state)
+-                   t0 (host/nano-time)]
+-               (swap! state assoc :profile-bucket :companion)
++       (host/with-ns core-ns
++         (fn []
++           (let [run-companions
++                 (fn []
++                   (let [stock (into {} (mapcat (fn [[file nms]] (seq (companion-forms (str root "/" file) (set nms))))
++                                                (group-by #(get policy/companion-stock %)
++                                                          (filter #(contains? policy/companion-stock %) policy/companion-names))))]
++                     (doseq [nm (sort policy/companion-names)]
++                       (if (contains? policy/companion-stock nm)
++                         (if-let [form (get stock nm)]
++                           (process-form! ctx report form)
++                           (record! report :skipped {:name nm :reason :no-host-equivalent}))
++                         (when-not (or (and (host/io-handles) (host/interned-var core-ns nm))
++                                       (take-from-host! report nm))
++                           (if-let [v (get (host/core-extras) nm)]
++                             (do (host/intern! core-ns nm v) (record! report :host {:name nm}) (note-host-dynamic! nm nil)
++                                 (snap! {:op :extra :sym nm}))
++                             (record! report :skipped {:name nm :reason :no-host-equivalent}))))))
++                   (scan-macros! ctx))]
++             (if-not (profiling)
+                (run-companions)
+-               (swap! (:profile @state) assoc-in [:walls :companion] (- (host/nano-time) t0))
+-               (swap! state assoc :profile-bucket prev))))))
++               (let [prev (:profile-bucket @state)
++                     t0 (host/nano-time)]
++                 (swap! state assoc :profile-bucket :companion)
++                 (run-companions)
++                 (swap! (:profile @state) assoc-in [:walls :companion] (- (host/nano-time) t0))
++                 (swap! state assoc :profile-bucket prev))))))
+      ;; Eve's thread layer fills the concurrency names this host's core
+      ;; lacked (policy/thread-names) before libraries or user code can
+      ;; call them; the scan then wraps the fill's macros (future,
+      ;; pvalues) like any other booted macro
+-     (install-thread-layer! report)
++       (install-thread-layer! report)
+      ;; Eve's atom layer (unit 5), when the boot opts ask for it:
+      ;; the registry is minted and the booted namespaces published
+      ;; before libraries or user code can intern or create atoms
+-     (install-atom-layer! ctx report eve-atoms)
+-     (install-http-layer! report)
+-     (install-shim-layer! report)
++       (install-atom-layer! ctx report eve-atoms)
++       (install-http-layer! report)
++       (install-shim-layer! report)
+      ;; a host whose print/read machinery takes only its own handles: the
+      ;; print-method / print-dup methods of core.clj's companion core_print
+      ;; (after the shim layer: print-throwable calls its Throwable->map)
+-     (when (host/io-handles)
+-       (boot-print-file! ctx report (str root "/clojure/core_print.clj")))
+-     (install-io-layer! ctx report)
+-     (scan-macros! ctx)
+-     (install-host-reducers!)
+-     (install-eduction-reduce!)
+-     (reset! (:booted? ctx) true)
+-     (let [r (assoc @report
+-                    :rewrite-misses (rw/misses ctx)
+-                    :host-name (host/host-name)
+-                    :eve-collections (:eve-collections @state))]
+-       (when t-boot
+-         (swap! (:profile @state) assoc :boot-wall (- (host/nano-time) t-boot)))
+-       (swap! state assoc :report r)
+-       (snap! {:op :end :data (snap-state r)})
+-       r)))))
++       (when (host/io-handles)
++         (boot-print-file! ctx report (str root "/clojure/core_print.clj")))
++       (install-io-layer! ctx report)
++       (scan-macros! ctx)
++       (install-host-reducers!)
++       (install-eduction-reduce!)
++       (reset! (:booted? ctx) true)
++       (let [r (assoc @report
++                      :rewrite-misses (rw/misses ctx)
++                      :host-name (host/host-name)
++                      :eve-collections (:eve-collections @state))]
++         (when t-boot
++           (swap! (:profile @state) assoc :boot-wall (- (host/nano-time) t-boot)))
++         (swap! state assoc :report r)
++         (snap! {:op :end :data (snap-state r)})
++         r)))))
+ 
+ (defn profile-section!
+   "Run thunk in profile bucket k and record its wall time. A no-op addition
+@@ -1430,11 +1431,11 @@
+           (doseq [[k n] rows]
+             (println (str "PROFILE-BRANCH " (name k) " " n " "
+                           (if (pos? tot) (/ (* 100.0 n) tot) 0.0)))))
+-      (when-let [mm @rw/profile-macro-ns]
+-        (let [counts (or @rw/profile-macro-n {})
+-              rows (take 20 (sort-by val (fn [a b] (compare b a)) mm))]
+-          (doseq [[i [nm n]] (map-indexed vector rows)]
+-            (println (str "PROFILE-MACRO " (inc i) " " nm " " n " " (get counts nm 0))))))))))
++        (when-let [mm @rw/profile-macro-ns]
++          (let [counts (or @rw/profile-macro-n {})
++                rows (take 20 (sort-by val (fn [a b] (compare b a)) mm))]
++            (doseq [[i [nm n]] (map-indexed vector rows)]
++              (println (str "PROFILE-MACRO " (inc i) " " nm " " n " " (get counts nm 0))))))))))
+ 
+ ;; ---------------------------------------------------------------------------
+ ;; using it
+@@ -1737,14 +1738,14 @@
+         lib (symbol (apply str (map (fn [c] (if (= c \/) \. c)) res)))
+         exts (scan/source-exts (scan/ranking (:name (host/current))))]
+     (boolean
+-      (some (fn [root]
+-              (some (fn [ext]
+-                      (let [path (str root "/" res ext)]
+-                        (when-let [src (try-slurp path)]
+-                          (load-source! lib src (host/current-ns) path)
+-                          true)))
+-                    exts))
+-            (into [(:root @state)] (source-roots))))))
++     (some (fn [root]
++             (some (fn [ext]
++                     (let [path (str root "/" res ext)]
++                       (when-let [src (try-slurp path)]
++                         (load-source! lib src (host/current-ns) path)
++                         true)))
++                   exts))
++           (into [(:root @state)] (source-roots))))))
+ 
+ (defn- load-source!
+   "Every top-level form of a library, read and evaluated one at a time in the
+@@ -1832,41 +1833,41 @@
+          (do (host/require-host! m)
+              (or (get-in @state [:libs lib :ns])
+                  (throw (host/ex* 'java.lang.Exception (str "snapshot module " m " did not load " lib)))))
+-       (if-let [[path src] (find-source lib)]
+-         (let [target (stock-ns-name lib)
+-               outer (:loading @state)
+-               forget! (fn [] (swap! state update :libs dissoc lib) (swap! (:renames (ctx)) dissoc (str lib)))]
+-           (snap! {:op :lib-begin :lib lib :target target :path path :parent outer})
+-           (swap! state assoc-in [:libs lib] {:ns target :status :loading :path path :ok 0 :error 0 :skipped 0})
+-           (swap! (:renames (ctx)) assoc (str lib) (str target))
+-           (swap! state assoc :loading lib)
+-           (let [first-err (try (host/try-all (fn [] (load-source! lib src from-ns path))
+-                                              (fn [e] (forget!) (snap! {:op :lib-fail :lib lib}) (throw e)))
+-                                (finally (swap! state assoc :loading outer)))]
++         (if-let [[path src] (find-source lib)]
++           (let [target (stock-ns-name lib)
++                 outer (:loading @state)
++                 forget! (fn [] (swap! state update :libs dissoc lib) (swap! (:renames (ctx)) dissoc (str lib)))]
++             (snap! {:op :lib-begin :lib lib :target target :path path :parent outer})
++             (swap! state assoc-in [:libs lib] {:ns target :status :loading :path path :ok 0 :error 0 :skipped 0})
++             (swap! (:renames (ctx)) assoc (str lib) (str target))
++             (swap! state assoc :loading lib)
++             (let [first-err (try (host/try-all (fn [] (load-source! lib src from-ns path))
++                                                (fn [e] (forget!) (snap! {:op :lib-fail :lib lib}) (throw e)))
++                                  (finally (swap! state assoc :loading outer)))]
+              ;; a non-stock library whose load recorded a failure (see
+              ;; load-source!) fails the load with that failure, as the
+              ;; JVM's loader would; the lib is forgotten, as on a throw
+-             (when first-err
++               (when first-err
++                 (forget!)
++                 (snap! {:op :lib-fail :lib lib})
++                 (throw first-err)))
++             (when-not (contains? @(:loader-nses (ctx)) (str target))
+                (forget!)
+                (snap! {:op :lib-fail :lib lib})
+-               (throw first-err)))
+-           (when-not (contains? @(:loader-nses (ctx)) (str target))
+-             (forget!)
+-             (snap! {:op :lib-fail :lib lib})
+-             (throw (host/ex* 'java.lang.Exception (str "namespace '" lib "' not found after loading '/" (lib-path lib) "'"))))
+-           (swap! state assoc-in [:libs lib :status] :loaded)
+-           (swap! state assoc :loading lib)
+-           (snap! {:op :lib-end :lib lib :entry (get-in @state [:libs lib]) :data (snap-state nil)})
+-           (swap! state assoc :loading outer)
++               (throw (host/ex* 'java.lang.Exception (str "namespace '" lib "' not found after loading '/" (lib-path lib) "'"))))
++             (swap! state assoc-in [:libs lib :status] :loaded)
++             (swap! state assoc :loading lib)
++             (snap! {:op :lib-end :lib lib :entry (get-in @state [:libs lib]) :data (snap-state nil)})
++             (swap! state assoc :loading outer)
+            ;; unit 5: the loaded namespace's interns join the
+            ;; registry (a no-op unless the atom fill is in force)
+-           (atom-layer/publish-namespace! target)
+-           target)
+-         (if-let [fill (lib-fill lib)]
+-           (install-lib-fill! lib fill)
+-           (do (host/require-host! lib)
+-               (swap! state assoc-in [:libs lib] {:ns lib :status :host})
+-               lib))))))))
++             (atom-layer/publish-namespace! target)
++             target)
++           (if-let [fill (lib-fill lib)]
++             (install-lib-fill! lib fill)
++             (do (host/require-host! lib)
++                 (swap! state assoc-in [:libs lib] {:ns lib :status :host})
++                 lib))))))))
+ 
+ (defn lib-report
+   "{lib {:ns :status :ok :error :skipped :entries}} of every library loaded."
+@@ -1916,17 +1917,17 @@
+                                                                  (host/macro-var? v)))))))))
+                  (fn [_] nil)))]
+      (binding [rw/*unit-params* unit]
+-     (try
+-       (host/with-ns ns0
+-         (fn []
+-           (host/read-forms src (fn [form]
+-                                  (let [[_ ns] @at
+-                                        [v ns'] (eval-top c ns form)]
+-                                    (when (not= ns' ns) (host/set-current-ns! ns'))
+-                                    (reset! at [v ns'])
+-                                    (when-let [f (:on-value opts)] (f v ns')))))))
+-       (first @at)
+-       (finally (when session? (reset! session-ns (second @at)))))))))
++       (try
++         (host/with-ns ns0
++           (fn []
++             (host/read-forms src (fn [form]
++                                    (let [[_ ns] @at
++                                          [v ns'] (eval-top c ns form)]
++                                      (when (not= ns' ns) (host/set-current-ns! ns'))
++                                      (reset! at [v ns'])
++                                      (when-let [f (:on-value opts)] (f v ns')))))))
++         (first @at)
++         (finally (when session? (reset! session-ns (second @at)))))))))
+ 
+ ;; ---------------------------------------------------------------------------
+ ;; report
+diff --git a/multi-bodied/route2-teavm/vendor/cohost/memory.cljc b/multi-bodied/route2-teavm/vendor/cohost/memory.cljc
+index 5efe0110b..a3acfb02a 100644
+--- a/multi-bodied/route2-teavm/vendor/cohost/memory.cljc
++++ b/multi-bodied/route2-teavm/vendor/cohost/memory.cljc
+@@ -187,6 +187,14 @@
+                       {:type :cohost.memory/no-hosting :op k})))
+     (get h k)))
+ 
++;; True while a cohost-wrapped macro body runs on this thread (cohost.boot/wrap-macro binds it): the forms a macro
++;; builds are the host analyzer's, so the Eve constructors answer host values then (cohost.memory-eve analyzer-active?).
++;; MEASURED (stream 6, 2026-11-23): that check's only signal was a clojure.lang.Compiler macroexpand frame in
++;; Thread.getStackTrace, which the TeaVM seat (WasmGC) does not report, so in-image expansions were built of Eve
++;; collections — `Can't embed object in code ... [Leve.region.TeavmHeap;` (hash-map, defmulti, index ...) and a list stored
++;; in one read back as a vector (`[quote quote]`: destructure's `Unable to resolve symbol: quote`), 49 boot errors.
++#?(:clj (def ^:dynamic *expanding* false))
++
+ (defn eve-backed?
+   "True when x is an Eve-backed collection value of this layer
+    (unit 4): a bare Eve collection or its meta wrapper. Distinct
+diff --git a/multi-bodied/route2-teavm/vendor/cohost/memory_eve.clj b/multi-bodied/route2-teavm/vendor/cohost/memory_eve.clj
+index b8171475e..e75320867 100644
+--- a/multi-bodied/route2-teavm/vendor/cohost/memory_eve.clj
++++ b/multi-bodied/route2-teavm/vendor/cohost/memory_eve.clj
+@@ -297,13 +297,14 @@
+    frames: a macro's expansion assembly sits within a few
+    frames of the macroexpand frame that invoked the macro."
+   []
+-  (let [frames (.getStackTrace (Thread/currentThread))
+-        n (min 64 (alength frames))]
+-    (loop [i 0]
+-      (cond (>= i n) false
+-            (and (= "clojure.lang.Compiler" (.getClassName (aget frames i)))
+-                 (.startsWith (.getMethodName (aget frames i)) "macroexpand")) true
+-            :else (recur (inc i))))))
++  (or memory/*expanding*
++      (let [frames (.getStackTrace (Thread/currentThread))
++            n (min 64 (alength frames))]
++        (loop [i 0]
++          (cond (>= i n) false
++                (and (= "clojure.lang.Compiler" (.getClassName (aget frames i)))
++                     (.startsWith (.getMethodName (aget frames i)) "macroexpand")) true
++                :else (recur (inc i)))))))
+ 
+ (defn- write-list-raw
+   "The Eve list of already-converted items."
+diff --git a/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java b/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java
+index c36fc367b..92e98d75b 100644
+--- a/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java
++++ b/multi-bodied/teavm/fork/core/src/main/java/org/teavm/reflection/ReflectionDependencyListener.java
+@@ -557,6 +557,20 @@ public class ReflectionDependencyListener extends AbstractDependencyListener {
+                 .addLocation(location)
+                 .getVariable(0).getClassValueNode();
+         callReached = true;
++        // spike fix (stream 6, 2026-11-23): every reached Clojure deftype's Class value counts as reflected. Its
++        // instances
++        // meet the Reflector only in RUN-TIME code (late-compiled fns), so its Class never flowed into
++        // getDeclaredMethods
++        // here and the consumer below never ran for it (MEASURED: seeding the receiver inside that consumer alone left
++        // the image unchanged and Method.invoke on an eve.vec.EveVector still trapped on a null caller).
++        allClasses.addConsumer(reached -> {
++            if (reached.getValueType() instanceof ValueType.Object) {
++                var reachedCls = agent.getClassSource().get(((ValueType.Object) reached.getValueType()).getClassName());
++                if (reachedCls != null && reachedCls.getInterfaces().contains("clojure.lang.IType")) {
++                    classValueNode.propagate(reached);
++                }
++            }
++        });
+         classValueNode.addConsumer(reflectedType -> {
+             if (!(reflectedType.getValueType() instanceof ValueType.Object)) {
+                 return;
+@@ -589,6 +603,22 @@ public class ReflectionDependencyListener extends AbstractDependencyListener {
+                     instanceCalls(agent, method, location).add(calledMethod.getReference(), virtual);
+                 }
+             }
++            // spike fix (stream 6, 2026-11-23): a Clojure deftype's instances reach Method.invoke from RUN-TIME code
++            // (the
++            // image's late-compiled fns, cohost's member calls), which this analysis never sees, so no type of the
++            // class
++            // reached invoke's receiver node, link() never ran, and the generator wrote a NULL caller for every
++            // instance
++            // method (ReflectionMetadataGenerator: `!reflection.isCalled` -> ref.null). MEASURED: Reflector's
++            // invokeNoArgInstanceMember of an eve.vec.EveVector "meta" / "count" trapped `dereferencing a null
++            // pointer` in
++            // Method.invoke (MethodInfo.call's call_ref). The reflected class is seeded as a receiver of its own queued
++            // instance calls — not added to invoke's shared node — and only for clojure.lang.IType classes, so the
++            // java.* surface is not pulled in whole.
++            if (cls != null && !accessibleMethods.isEmpty() && cls.getInterfaces().contains("clojure.lang.IType")
++                    && !cls.hasModifier(ElementModifier.ABSTRACT) && !cls.hasModifier(ElementModifier.INTERFACE)) {
++                instanceCalls(agent, method, location).consume(agent.getType(ValueType.object(className)));
++            }
+         });
+     }
+ 
+diff --git a/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java b/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
+index f40143db2..12065cbd4 100644
+--- a/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
++++ b/multi-bodied/teavm/plugin/spike/OpenReflectionSupplier.java
+@@ -174,7 +174,7 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
+ 
+     @Override
+     public Collection<MethodDescriptor> getAccessibleMethods(ReflectionContext context, String className) {
+-        if (!reflectable(className) && !openWorldInterface(context, className)) {
++        if (!reflectable(className) && !openWorldInterface(context, className) && !itype(context, className)) {
+             return List.of();
+         }
+         ClassReader cls = context.getClassSource().get(className);
+@@ -241,8 +241,12 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
+             // closed world or are unsupported on this target).
+             // Judged transitively from the closure's own bytecode —
+             // see linkable().
++            // A Clojure deftype's own methods skip the closure judgement: it reads class BYTES from this runner's
++            // java.class.path (cpEntries, resolveMethod, classOf), which never holds the image's AOT'd app, so every
++            // method touching an app class judged unlinkable (MEASURED: 61 of eve.vec.EveVector's) — the analyser links
++            // them anyway; the build's severe count is the check.
+             if (hasUnsupportedOn(method) || hasJSByRef(method)
+-                    || !linkable(context, className, method)) {
++                    || (!itype(context, className) && !linkable(context, className, method))) {
+                 continue;
+             }
+             result.add(method.getDescriptor());
+@@ -330,8 +334,38 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
+         return found[0];
+     }
+ 
++    // A deftype / defrecord class (it implements clojure.lang.IType): Clojure's compiler embeds a constant of the type
++    // by Reflector.invokeStaticMethod(cls, "getBasis") and Reflector.getInstanceField(value, field) for each basis
++    // field, then its constructor (Compiler.emitValue's IType arm). MEASURED (stream 6, 2026-11-23, the cohost seat's
++    // Eve fill on in-image): every core fn holding a {} constant (an eve.map.EveHashMap) failed "No matching method
++    // getBasis found taking 0 args" — 11 of the boot's 139 errors directly, destructure's and its dependents' after it.
++    // A deftype's methods are opened whole, under the same filters as a named package's: opening getBasis alone gave
++    // the
++    // class partial metadata, and the image's Reflector then listed every method of it with no caller behind the rest
++    // (MEASURED: Reflector/invokeNoArgInstanceMember of an eve.vec.EveVector "meta" or "count" trapped `dereferencing
++    // a null pointer` in Method.invoke; an EmptyList, with no metadata at all, answered). Its instance fields are
++    // opened too (the basis is those fields): a deftype's fields hold Clojure values, not the platform / JS-backed
++    // types the field-getter exclusion names.
++    private static boolean itype(ReflectionContext context, String className) {
++        ClassReader cls = context.getClassSource().get(className);
++        return cls != null && cls.getInterfaces().contains("clojure.lang.IType");
++    }
++
++    private static Collection<String> itypeFields(ReflectionContext context, String className) {
++        List<String> result = new ArrayList<>();
++        for (FieldReader field : context.getClassSource().get(className).getFields()) {
++            if (!field.hasModifier(org.teavm.model.ElementModifier.STATIC)) {
++                result.add(field.getName());
++            }
++        }
++        return result;
++    }
++
+     @Override
+     public Collection<String> getAccessibleFields(ReflectionContext context, String className) {
++        if (itype(context, className)) {
++            return itypeFields(context, className);
++        }
+         if (!reflectable(className)) {
+             return List.of();
+         }
+@@ -886,6 +920,20 @@ public class OpenReflectionSupplier implements ReflectionSupplier {
+         if (in.startsWith("org/teavm/")) {
+             return true;
+         }
++        // The image's own classes (the AOT'd app: eve.*, cohost.*, clojure.core$… ) reach the analyser on TeaVM's
++        // TARGET classpath, which cpEntries (this runner's java.class.path) does not hold, so every reference to one
++        // read as a phantom. MEASURED (stream 6, 2026-11-23): 61 of eve.vec.EveVector's methods — getBasis, nth, seq,
++        // meta, count, size … — judged unlinkable here, no reflective caller emitted for them, and Reflector's
++        // invokeNoArgInstanceMember of an EveVector "meta" trapped on the null caller. For a class outside the JDK the
++        // analyser's class source is the evidence of existence; the JDK keeps the bytes test (its fallback invents
++        // classes: java.security.MessageDigest).
++        {
++            String modelApp = modelName(in);
++            if (!modelApp.startsWith("java.") && !modelApp.startsWith("javax.") && !modelApp.startsWith("jdk.")
++                    && !modelApp.startsWith("sun.") && context.getClassSource().get(modelApp) != null) {
++                return true;
++            }
++        }
+         if (!classBytesAll(context, modelName(in)).isEmpty()) {
+             return true;
+         }
+-- 
+2.43.0
+

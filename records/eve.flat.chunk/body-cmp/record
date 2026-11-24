@@ -3,7 +3,7 @@ name eve.flat.chunk/body-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9405c10e0c5dd2e23e471812531d2faf00320317fc05c9d17dba48affc54f53b 779
 module meta meta.wasm sha256:937d47a2b8ab933a56a817e58b8035808090e551f444f334058d421d25da6139 1246 kind=0
-module fn fn.wasm sha256:3f1cbc50cc39880f499a52f73f060ebd04479e35db4c8470c8b8176ca7d22fe1 6923 kind=1 arity=69
+module fn fn.wasm sha256:e6e2bbeff8680a6e433baa878372bea72a478f0b671b2c3b8bdc78b025549792 7472 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/body-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ inline eve.flat-io/bytes-cmp
 inline eve.flat-io/u8
 inline eve.flat.chunk/byte-len
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

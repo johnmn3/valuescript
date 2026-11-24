@@ -1,0 +1,9 @@
+vs-record 1
+name vs.jit-wasm/w5-floor-row
+source src/vs/jit_wasm.vs
+span sha256:9aa646b7389dfcd13f309dadc0b77ef987cacb1d0c92054c256d80df8e5ac083 69
+module fn fn.wasm sha256:4d91304e6add7ba0d666313460ab14043700d72d0177653c0b3b6b7b879ace76 390 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.jit-wasm/wasm-intern-str"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

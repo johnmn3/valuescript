@@ -88,10 +88,10 @@ in-module.
 
 Two populations look alike and go opposite ways:
 
-| | what | destination |
-|---|---|---|
-| computation wearing a host API | objects, arrays, errors, numbers, strings, JSON, math, regexes, dates, byte arrays, maps, text encoding | native `.vs` (or WAT) inside the module — never an import |
-| a genuine host capability | file and process I/O beyond WASI, sockets, async host events, a cross-process memory map | a named import group, with a `.vs` fallback that fails loudly where the group is absent |
+|                                | what                                                                                                    | destination                                                                             |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| computation wearing a host API | objects, arrays, errors, numbers, strings, JSON, math, regexes, dates, byte arrays, maps, text encoding | native `.vs` (or WAT) inside the module — never an import                               |
+| a genuine host capability      | file and process I/O beyond WASI, sockets, async host events, a cross-process memory map                | a named import group, with a `.vs` fallback that fails loudly where the group is absent |
 
 **No Rust host** (operator, 2026-10-12, verbatim: "We have a wasmtime host. And we have a node host. For node, we can
 use JS. For wastime, we don't want to pay the rust build/confusion cost."). On wasmtime the embedder is Python — the

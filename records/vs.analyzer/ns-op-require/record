@@ -2,24 +2,31 @@ vs-record 1
 name vs.analyzer/ns-op-require
 source src/vs/analyzer.vs
 span sha256:68cfb55029b38427be5981d7e3b5260b0f477d1b0edde12baf24c6bcd8ca0eab 644
-order 1166
-module fn fn.wasm sha256:c36fce7ed853c208e92e655e6e1c8dfe92d4650d3c4ab1f1a6f27a05fa54c965 1622 kind=1
+module fn fn.wasm sha256:161f3be0750b34313a073dddde4ee9c75a1bcfa5e345d644fb7b8287865ac1a8 3012 kind=1
 leaf fn 0 "form-count"
-leaf fn 1 "vs.analyzer-scope/nsc-register!"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer-scope/quoted-form"
-leaf fn 4 ": a spec computed at run time needs the REPL (vs compile --repl)"
-leaf fn 5 "str"
-leaf fn 6 "throw"
-leaf fn 7 "vs.analyzer/reader-symbol"
-leaf fn 8 "prog-h-throwable"
-leaf fn 9 "vs.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/reader-accum-push"
-leaf fn 13 "java.lang.UnsupportedOperationException"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "vs.analyzer/ns-op-spec"
+leaf fn 1 "vs.analyzer-scope/ns-registry"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer-scope/-list-append-off"
+leaf fn 6 "reset!"
+leaf fn 7 "js-nth"
+leaf fn 8 "scope-form-count"
+leaf fn 9 "quote"
+leaf fn 10 ": a spec computed at run time needs the REPL (vs compile --repl)"
+leaf fn 11 "str"
+leaf fn 12 "throw"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "prog-h-throwable"
+leaf fn 15 "vs.core"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "java.lang.UnsupportedOperationException"
+leaf fn 20 "vs.analyzer/make-list"
+leaf fn 21 "vs.analyzer/ns-op-spec"
+inline vs.analyzer-scope/nsc-register!
+inline vs.analyzer-scope/quoted-form
 inline vs.analyzer/ns-op-throw
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=ee83717d8f1a8c6ac99379312cb4b85cc3490bbd961f68ad18b82f39fc947538,bf5e6400ac3bff902190e5fd8beaa38c1453bbc50acce767494d61d0653dd220,33b6de766d9996247b88f31e9da5f5096f17a027dbf8b1e0cd4c0c16c2f56074,a5cd3800a7de749e1e0aaa895942dba5e47d20fe632ff8ffd638dea68c2127d4
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

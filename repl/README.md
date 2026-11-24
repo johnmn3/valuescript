@@ -63,13 +63,13 @@ reached …`). `pr-str` and the other string printers are capped at the same lim
 
 ## Environment
 
-| variable | meaning |
-|---|---|
-| `VS_REPL_ROOT` | the project root whose `deps.edn` is read (default: the working directory) |
-| `VS_REPL_PATH` | extra source roots, `:`-separated, searched first (the hosts then add VS's own `vs/src`) |
-| `VS_REPL_HISTORY` | the history file (default `~/.vs_repl_history`) |
-| `VS_REPL_ENGINE` / `VS_NREPL_ENGINE` | the engine to run (as `--engine`) |
-| `WASMTIME` | the wasmtime binary |
+| variable                             | meaning                                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `VS_REPL_ROOT`                       | the project root whose `deps.edn` is read (default: the working directory)               |
+| `VS_REPL_PATH`                       | extra source roots, `:`-separated, searched first (the hosts then add VS's own `vs/src`) |
+| `VS_REPL_HISTORY`                    | the history file (default `~/.vs_repl_history`)                                          |
+| `VS_REPL_ENGINE` / `VS_NREPL_ENGINE` | the engine to run (as `--engine`)                                                        |
+| `WASMTIME`                           | the wasmtime binary                                                                      |
 
 The classpath is `VS_REPL_PATH`, VS's own library sources (`vs/src`: `(require '[vs.term.lineedit :as le])` loads the
 line editor from source), then `deps.edn`'s `:paths` (default `src`), its `:local/root` deps' `src`, and its git deps
@@ -79,19 +79,19 @@ compiles one — its top-level defs exist before its first form runs, so a form 
 
 ## Files
 
-| file | what |
-|---|---|
-| `repl.vs` | the terminal engine: line editor / plain lines, history, completion, the host marks |
-| `nrepl.vs` | the nREPL engine: `vs.nrepl.server` framed on stdin/stdout |
-| `vs-repl` | the terminal host (Python): raw mode via `vs/term/hosts/wasmtime/vs-term`, C-c and trap rebuilds |
-| `vs-nrepl` | the nREPL host (Python): TCP, `.nrepl-port`, one request in flight, interrupt = rebuild |
-| `engine.py` | what the hosts share: finding/compiling the engine, its command line, its marks, bencode framing |
-| `gen-vocab.py`, `arglists.tsv` | generate `vs/src/vs/repl/vocab.vs`, the runtime functions the REPL calls |
-| `bench/` | `boot.py`, `grow.py`, `rebuild.py` — the measurements in REPL-DECISIONS.md |
-| `OUTPUT-CONTROL.md` | output control: the print settings, the per-evaluation cap, the marker — decisions and measurements |
-| `test/` | the suites below |
-| `../src/vs/repl/` | the engine libraries: `eval.vs` (evaluator), `session.vs`, `print.vs` (the bounded printer), `read.vs` (read check), `vocab.vs` |
-| `../src/vs/nrepl/` | `bencode.vs`, `server.vs` (the nREPL ops) |
+| file                           | what                                                                                                                            |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `repl.vs`                      | the terminal engine: line editor / plain lines, history, completion, the host marks                                             |
+| `nrepl.vs`                     | the nREPL engine: `vs.nrepl.server` framed on stdin/stdout                                                                      |
+| `vs-repl`                      | the terminal host (Python): raw mode via `vs/term/hosts/wasmtime/vs-term`, C-c and trap rebuilds                                |
+| `vs-nrepl`                     | the nREPL host (Python): TCP, `.nrepl-port`, one request in flight, interrupt = rebuild                                         |
+| `engine.py`                    | what the hosts share: finding/compiling the engine, its command line, its marks, bencode framing                                |
+| `gen-vocab.py`, `arglists.tsv` | generate `vs/src/vs/repl/vocab.vs`, the runtime functions the REPL calls                                                        |
+| `bench/`                       | `boot.py`, `grow.py`, `rebuild.py` — the measurements in REPL-DECISIONS.md                                                      |
+| `OUTPUT-CONTROL.md`            | output control: the print settings, the per-evaluation cap, the marker — decisions and measurements                             |
+| `test/`                        | the suites below                                                                                                                |
+| `../src/vs/repl/`              | the engine libraries: `eval.vs` (evaluator), `session.vs`, `print.vs` (the bounded printer), `read.vs` (read check), `vocab.vs` |
+| `../src/vs/nrepl/`             | `bencode.vs`, `server.vs` (the nREPL ops)                                                                                       |
 
 ## Tests
 
@@ -105,11 +105,11 @@ python3 vs/repl/test/nrepl_client_test.py -v        # the nREPL server over TCP 
 
 ## Limits (v1)
 
-* No user `defmacro` (the compiler does not support it yet — REPL-DECISIONS.md E8).
-* JavaScript interop forms (`js/…`, `new`) are not evaluated. Method calls are the ones VS values carry natively
+- No user `defmacro` (the compiler does not support it yet — REPL-DECISIONS.md E8).
+- JavaScript interop forms (`js/…`, `new`) are not evaluated. Method calls are the ones VS values carry natively
   (`.charCodeAt .charAt .indexOf .startsWith .includes .substring .slice`, `.-length` of a string); property reads
   work on maps.
-* C-c is not resumable: the running input is abandoned and the session rebuilt from its journal, which re-runs the
+- C-c is not resumable: the running input is abandoned and the session rebuilt from its journal, which re-runs the
   journaled inputs' side effects (ruling 2).
-* The interpreter is ~10–40 µs per call (REPL-DECISIONS.md §6); compiled programs are far faster.
-* Measured runtime defects the REPL works around or records: REPL-DECISIONS.md §5.
+- The interpreter is ~10–40 µs per call (REPL-DECISIONS.md §6); compiled programs are far faster.
+- Measured runtime defects the REPL works around or records: REPL-DECISIONS.md §5.

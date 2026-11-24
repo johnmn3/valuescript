@@ -1,0 +1,13 @@
+vs-record 1
+name vs.interop/-call-f
+source src/vs/interop.vs
+span sha256:2c86059e4f0e751eeae8703c1073707245c9f12c02dbfebd8b536949402ad9e8 111
+order 1000000
+module fn fn.wasm sha256:23166cfc6b154813fdee40790409c1f2e2078912833c0d6178bd3f0583c1981e 603 kind=1 arity=67
+leaf fn 0 "vs.interop/-calls"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.interop/class-name-of"
+leaf fn 4 "get"
+layout value
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

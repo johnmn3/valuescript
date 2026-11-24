@@ -1,0 +1,9 @@
+vs-record 1
+name clo-7863716997b52407
+source src/vs/interop.vs
+order 130
+module clo-7863716997b52407 clo-7863716997b52407.wasm sha256:aafc57e7061acd5d0cec49fbfe490d522b1d0cac1046b9637b34bc24a04948b4 363 kind=1 cid=clo-7863716997b52407 capc=0 argc=2
+leaf clo-7863716997b52407 0 "write"
+leaf clo-7863716997b52407 1 "vs.interop/invoke"
+layout none
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907

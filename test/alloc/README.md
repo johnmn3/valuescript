@@ -76,6 +76,7 @@ half (passes — documents the working primitives). Benchmarks report "before"
 numbers; see the implementation report for the table.
 
 Known caveats:
+
 - `kernel.wasm` in the tree was built at `95a97613f`; one later commit
   (`35c4d5b7e`) touched `compile.vs`'s retire path only — no allocator code
   changed, so allocator behavior is unaffected.

@@ -1,0 +1,14 @@
+=
+form-count
+form-list?
+form-nth
+nil?
+not
+reader-symbol-name
+reader-symbol?
+vs.analyzer/f6-c9-core?
+vs.analyzer/f6-c9-mw-code
+vs.analyzer/f6-c9-sym-code
+vs.analyzer/f6-row-fn-parts
+vs.macros/and-core
+vs.macros/defn-core

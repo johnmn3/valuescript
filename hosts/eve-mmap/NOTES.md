@@ -22,15 +22,15 @@ against the shipped core. The capability therefore lives in the program-runtime 
 `prog:mmap/*` arms (`program-runtime.wat`, MMAP ARMS) — and the host's only edge is one page of shared memory it
 serves:
 
-* before `_start` the host grows the program's shared memory to its 32,768-page maximum (2 GiB) and announces the
+- before `_start` the host grows the program's shared memory to its 32,768-page maximum (2 GiB) and announces the
   **doorbell**, the last wasm page `0x7FFF0000`, as `VS_EVE_DOORBELL` in the environment (version word = 1). No slab
   region reaches it: the slab's last region, slot 2046, ends at `0x7FF10000` (alloc.vs `LAST_SOUND_REGION_SLOT`);
-* the program reserves a window, `(mmap/reserve! n)`: a **foreign run** of `ceil((n + 64 KiB) / 1 MiB)` consecutive
+- the program reserves a window, `(mmap/reserve! n)`: a **foreign run** of `ceil((n + 64 KiB) / 1 MiB)` consecutive
   slab regions, the window 64 KiB into it. No allocator hands a block out of the run, and the first region's first
   8 bytes mark it — `FOREIGN_MAGIC` 'FRGN' (`1313296966`), then the run's region count — so the kernel's region walks
   (`scan_pages_for_free`, `alloc_census`, `alloc_c15_audit`) step over the whole run without reading it;
-* it posts a MAP request on the doorbell; a host thread maps the file `MAP_SHARED | MAP_FIXED` over the window;
-* from then on `(mmap/load-i32 a)`, `(mmap/cas-i32! a e d)`, `(mmap/i64 a)`, `(mmap/bytes a n)` … are single wasm
+- it posts a MAP request on the doorbell; a host thread maps the file `MAP_SHARED | MAP_FIXED` over the window;
+- from then on `(mmap/load-i32 a)`, `(mmap/cas-i32! a e d)`, `(mmap/i64 a)`, `(mmap/bytes a n)` … are single wasm
   memory instructions on the very pages the other processes see: an `i32.atomic.rmw.cmpxchg` there is the same
   `lock cmpxchg` the JVM's VarHandle and Node's native addon issue.
 
@@ -43,19 +43,19 @@ the header comment of `vs-eve-host.c` is the op reference). `vs.eve-disk` (`vs/s
 
 ## The doorbell page (little-endian)
 
-| offset | field | |
-|---|---|---|
-| +0 | i32 state | 0 idle · 3 claimed by a guest thread (CAS 0→3) · 1 request posted · 2 answered |
-| +4 | i32 op | 1 MAP · 2 EXTEND · 3 SIZE · 4 UNMAP · 5 PING · under `--cache-path` (L14): 6 EVICT · 7 RESIDENT · 8 PAGE · 9 TIER |
-| +8 | i32 addr | MAP: the window's start (64 KiB aligned); every other op: the window's start, its key |
-| +12 | i32 flags | MAP: bit 0 — create the file when it does not exist |
-| +16 | i64 len | MAP: the window's length (64 KiB multiple) · EXTEND: the size the file must reach |
-| +24 | i64 min | MAP: the file's minimum size (extended when smaller, never shrunk) |
-| +32 | i32 result | 0, or the host's errno |
-| +40 | i64 size | the file's size after the op |
-| +48 | i32 pathlen | MAP: the path's byte count (≤ 4032) |
-| +52 | i32 version | written 1 by the host before `_start` |
-| +64 | bytes | MAP: the host path, under an `--eve-root` · RESIDENT: the region bitmap (a page in memory), at +320 an i64: the 4 KiB pages of the slab in memory, and at +384 a second bitmap: the regions with more than 32 pages in memory — a page of data past the allocator's header area (round 3) · TIER: i64 remaps, i64 page files, i64 RssFile |
+| offset | field       |                                                                                                                                                                                                                                                                                                                                           |
+| ------ | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| +0     | i32 state   | 0 idle · 3 claimed by a guest thread (CAS 0→3) · 1 request posted · 2 answered                                                                                                                                                                                                                                                            |
+| +4     | i32 op      | 1 MAP · 2 EXTEND · 3 SIZE · 4 UNMAP · 5 PING · under `--cache-path` (L14): 6 EVICT · 7 RESIDENT · 8 PAGE · 9 TIER                                                                                                                                                                                                                         |
+| +8     | i32 addr    | MAP: the window's start (64 KiB aligned); every other op: the window's start, its key                                                                                                                                                                                                                                                     |
+| +12    | i32 flags   | MAP: bit 0 — create the file when it does not exist                                                                                                                                                                                                                                                                                       |
+| +16    | i64 len     | MAP: the window's length (64 KiB multiple) · EXTEND: the size the file must reach                                                                                                                                                                                                                                                         |
+| +24    | i64 min     | MAP: the file's minimum size (extended when smaller, never shrunk)                                                                                                                                                                                                                                                                        |
+| +32    | i32 result  | 0, or the host's errno                                                                                                                                                                                                                                                                                                                    |
+| +40    | i64 size    | the file's size after the op                                                                                                                                                                                                                                                                                                              |
+| +48    | i32 pathlen | MAP: the path's byte count (≤ 4032)                                                                                                                                                                                                                                                                                                       |
+| +52    | i32 version | written 1 by the host before `_start`                                                                                                                                                                                                                                                                                                     |
+| +64    | bytes       | MAP: the host path, under an `--eve-root` · RESIDENT: the region bitmap (a page in memory), at +320 an i64: the 4 KiB pages of the slab in memory, and at +384 a second bitmap: the regions with more than 32 pages in memory — a page of data past the allocator's header area (round 3) · TIER: i64 remaps, i64 page files, i64 RssFile |
 
 The guest waits with `memory.atomic.wait32` on the state word; the host thread polls it (20 µs, doubling to 1 ms while
 idle). A file only ever grows: EXTEND is `fallocate(fd, 0, 0, size)` — atomic against another process's growth, never a

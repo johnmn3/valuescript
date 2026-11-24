@@ -1,20 +1,22 @@
 == fn
 vs-pos 1 relative
-345 2 2 11 2 19 vs.analyzer-scope/-nx
-419 2 2 3 8 9
-421 2 3 15 3 35 vs.analyzer-scope/-truthy-str?
-741 2 3 11 3 46
-751 2 2 3 8 9
-753 2 4 5 5 116
-830 2 4 50 4 73
-902 2 4 32 5 115 vs.analyzer-scope/-list-append-off
-904 2 5 63 5 94 vs.analyzer-scope/-nsmod-head!
-1299 2 5 50 5 114 vs.analyzer-scope/-nsmod-tail
-2166 2 4 32 5 115 vs.analyzer-scope/-list-append-off
-3045 2 4 5 5 116
-3068 2 2 3 8 9
-3153 2 6 13 6 41 vs.analyzer-scope/nsc-add-alias!
-3421 2 2 3 8 9
-3424 2 7 5 7 39
-3437 2 2 3 8 9
-3449 0 0 0 0 0
+b0+15 2 2 11 2 19 vs.analyzer-scope/-nx
+b0+77 2 2 3 8 9
+b0+79 2 -7 50 -7 73 vs.analyzer-scope/-truthy-str?
+b0+393 2 3 11 3 46
+b0+403 2 2 3 8 9
+b0+405 2 4 5 5 116
+b0+482 2 4 50 4 73
+b0+554 2 4 32 5 115 vs.analyzer-scope/-list-append-off
+b0+556 2 5 63 5 94 vs.analyzer-scope/-nsmod-head!
+b0+951 2 5 50 5 114 vs.analyzer-scope/-nsmod-tail
+b0+1818 2 4 32 5 115 vs.analyzer-scope/-list-append-off
+b0+2685 2 4 5 5 116
+b0+2708 2 2 3 8 9
+b0+2793 2 6 13 6 41 vs.analyzer-scope/nsc-add-alias!
+b0+3046 2 2 3 8 9
+b0+3049 2 7 5 7 39
+b0+3059 2 6 5 6 42 when
+b0+3063 2 2 3 8 9
+b0+3064 2 -9 3 -3 9
+b0+3068 0 0 0 0 0

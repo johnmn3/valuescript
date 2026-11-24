@@ -3,7 +3,7 @@ name eve.deftype.registry/claim-type-id!
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:3fa83ec6db47a308312ac861c90d49c3b34eb2bce4f56921bdbf6d9360cc1c41 539
 module meta meta.wasm sha256:6f408601ca2d97a9380765e098ad1be307dbec7e6342e186bfe286a2a8da6f4e 846 kind=0
-module fn fn.wasm sha256:7bec04986ef422cd3e628c4a051980b4dac95a8d035ea2217a8c0a6c7c987e34 2191 kind=1 arity=65
+module fn fn.wasm sha256:59c7fa380e018c156561b422ea3e13d213d00f35285cd998ef2214b6818c24e1 2630 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/claim-type-id!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,24 +30,25 @@ leaf fn 6 "eve.hamt-util/fold-hash-int"
 leaf fn 7 "eve.deftype.registry/type-id-count"
 leaf fn 8 "vs.core/num-mod"
 leaf fn 9 "vs.core/num-add"
-leaf fn 10 "vs.core/num-band"
-leaf fn 11 "eve.deftype.registry/claimed"
-leaf fn 12 "update"
-leaf fn 13 "clo-44a2b789e4e02359"
-leaf fn 14 "swap!"
-leaf fn 15 "get"
-leaf fn 16 "vs.core/num-not-equals"
-leaf fn 17 "eve-deftype "
-leaf fn 18 " and "
-leaf fn 19 " have the same type-id and name hash; rename one"
-leaf fn 20 "str"
-leaf fn 21 "\x02:type-key"
-leaf fn 22 "\x02:holder"
-leaf fn 23 "\x02:id"
-leaf fn 24 "vs.core/rt-kvmap-own"
-leaf fn 25 "ex-info"
-leaf fn 26 "throw-error"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "eve.deftype.registry/claimed"
+leaf fn 13 "update"
+leaf fn 14 "clo-44a2b789e4e02359"
+leaf fn 15 "swap!"
+leaf fn 16 "get"
+leaf fn 17 "vs.core/num-not-equals"
+leaf fn 18 "eve-deftype "
+leaf fn 19 " and "
+leaf fn 20 " have the same type-id and name hash; rename one"
+leaf fn 21 "str"
+leaf fn 22 "\x02:type-key"
+leaf fn 23 "\x02:holder"
+leaf fn 24 "\x02:id"
+leaf fn 25 "vs.core/rt-kvmap-own"
+leaf fn 26 "ex-info"
+leaf fn 27 "throw-error"
 inline eve.deftype.registry/name-hash-of
 inline eve.deftype.registry/type-id-of
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

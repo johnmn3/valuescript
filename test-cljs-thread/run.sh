@@ -47,7 +47,7 @@ run_prog() {
   done
 }
 
-PROGS="${@:-p3-smoke.vs p3-identity.vs p3-core-watch.vs p3-demo-shapes.vs p3-cljs-shapes.cljs}"
+PROGS="${@:-p3-smoke.vs p3-identity.vs p3-core-watch.vs p3-demo-shapes.vs p3_cljs_shapes.cljs}"
 for p in $PROGS; do run_prog "$p"; done
 
 # negative: the conveyer rule must refuse compilation, naming itself

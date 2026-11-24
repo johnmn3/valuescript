@@ -1,25 +1,25 @@
 == fn
 vs-pos 1 relative
-341 2 2 8 2 37 vs.analyzer/f1-bare-ok?
-373 2 2 3 6 37 and
-375 2 -12 7 -8 14
-457 2 2 3 6 37 and
-459 2 2 38 2 68 vs.analyzer/f1-bare-ok?
-491 2 2 3 6 37 and
-577 2 3 8 3 36 vs.analyzer/f1-bare-ok?
-609 2 2 3 6 37 and
-695 2 3 37 3 66 vs.analyzer/f1-bare-ok?
-727 2 2 3 6 37 and
-813 2 4 8 4 41 vs.analyzer/f1-bare-ok?
-845 2 2 3 6 37 and
-931 2 -30 3 -7 15 vs.analyzer/f1-bare-ok?
-963 2 2 3 6 37 and
-965 2 -26 16 -20 22
-1047 2 2 3 6 37 and
-1049 2 5 8 5 38 vs.analyzer/f1-bare-ok?
-1081 2 2 3 6 37 and
-1167 2 5 39 5 68 vs.analyzer/f1-bare-ok?
-1199 2 2 3 6 37 and
-1285 2 6 8 6 36 vs.analyzer/f1-bare-ok?
-1317 2 2 3 6 37 and
-1349 0 0 0 0 0
+b0+11 2 2 8 2 37 vs.analyzer/f1-bare-ok?
+b0+31 2 2 3 6 37 and
+b0+117 2 2 38 2 68 vs.analyzer/f1-bare-ok?
+b0+137 2 2 3 6 37 and
+b0+139 2 -21 18 -21 64
+b0+144 2 2 3 6 37 and
+b0+223 2 3 8 3 36 vs.analyzer/f1-bare-ok?
+b0+243 2 2 3 6 37 and
+b0+329 2 3 37 3 66 vs.analyzer/f1-bare-ok?
+b0+349 2 2 3 6 37 and
+b0+435 2 4 8 4 41 vs.analyzer/f1-bare-ok?
+b0+455 2 2 3 6 37 and
+b0+541 2 4 42 4 73 vs.analyzer/f1-bare-ok?
+b0+561 2 2 3 6 37 and
+b0+647 2 5 8 5 38 vs.analyzer/f1-bare-ok?
+b0+667 2 2 3 6 37 and
+b0+753 2 5 39 5 68 vs.analyzer/f1-bare-ok?
+b0+773 2 2 3 6 37 and
+b0+803 2 -123 72 -123 113
+b0+815 2 2 3 6 37 and
+b0+859 2 6 8 6 36 vs.analyzer/f1-bare-ok?
+b0+879 2 2 3 6 37 and
+b0+911 0 0 0 0 0

@@ -3,7 +3,7 @@ name eve.codec/read-u8
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:f7f411e4b6ad7e9c4991a185f4a78de5354952cbb6c339633af34fba607c5cb8 63
 module meta meta.wasm sha256:78c10669191cab7aab9814443c80926c5dc11cf3700ddba07b37d9bd0bc6b212 836 kind=0
-module fn fn.wasm sha256:d6a3d4032778755a73220dc2dc914f43509c36d1184e7cc06de2dadb569f975e 930 kind=1 arity=66
+module fn fn.wasm sha256:7f004daf00d00c2f53cbc955e4798a1e780aa2dd28636668bb697717d1a50aa9 1429 kind=1 arity=66
 leaf meta 0 "eve.codec/read-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "aget"
-leaf fn 2 "vs.core/num-band"
+leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/num-long"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404

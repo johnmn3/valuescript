@@ -25,12 +25,12 @@ Remove from vs/test/vs/pscr_agg_test.vs:
    inert for this property):
 
    (deftest out-of-order-close-traps
-     (let [t1 (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 0 0)
-           t2 (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 0 0)]
-       (is (thrown? Exception (vs.ThreadUnsafePscr/close! t1))
-           "closing the outer frame while the inner is open traps")
-       (vs.ThreadUnsafePscr/close! t2)
-       (vs.ThreadUnsafePscr/close! t1)))
+   (let [t1 (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 0 0)
+   t2 (vs.ThreadUnsafePscr/open! 4 (vs.core/prog-h-tuple-shape 4 5) 2 0 0)]
+   (is (thrown? Exception (vs.ThreadUnsafePscr/close! t1))
+   "closing the outer frame while the inner is open traps")
+   (vs.ThreadUnsafePscr/close! t2)
+   (vs.ThreadUnsafePscr/close! t1)))
 
    open!'s argument shape is the aggregation helper's own (-agg-open-call in
    macros.vs: [nf (prog-h-tuple-shape nf 5) 2 slo shi], flags 2). If the pair

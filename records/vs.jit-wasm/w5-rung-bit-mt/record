@@ -1,0 +1,20 @@
+vs-record 1
+name vs.jit-wasm/w5-rung-bit-mt
+source src/vs/jit_wasm.vs
+span sha256:0312e5b41fb1b94835dbce9cc063d2ba5b1a70ac2f28a3cc86cb5eaa6eac8121 149
+module fn fn.wasm sha256:c1d30c3f70ed6a91ccfd739f4ba81ae9db7feef07bc3a2c43fe8fe70c7a1fd67 1539 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "values-equal"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 9 "reset!"
+inline vs.jit-wasm/w5-f3i?
+inline vs.jit-wasm/w5-rung-bit-door-ok-n
+inline vs.jit-wasm/w5-rung-long-n
+layout value
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

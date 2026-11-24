@@ -1,9 +1,9 @@
 # Transducers from the ground up: research and scoping
 
 Written 2026-11-05, 2:30 PM ET, on the committed pair at `e000a1ff8` (builder `d96a5aa51e72963b`, core
-`d05c7d289148e479`), answering the operator's question of that day: *"maybe we'd have better memory management and
+`d05c7d289148e479`), answering the operator's question of that day: _"maybe we'd have better memory management and
 perf if we built VS into a CLJ using transducers from the ground up, and achieving laziness via some lipstick on
-top? Research this vision and scope it out."* This is a research and scoping record. It is not a lane, it mints no
+top? Research this vision and scope it out."_ This is a research and scoping record. It is not a lane, it mints no
 prompt number and it opens no unit (root `CLAUDE.md` rules 14 and 17); §7 names the units it would take, each with
 its done bar and its measurement, for the operator to open or not.
 
@@ -22,12 +22,12 @@ rulings.
 
 ## 0. The answer
 
-1. **What Rich Hickey said, verbatim** (A History of Clojure, HOPL IV 2020, §4.10, p. 71:34): *"I think transducers
+1. **What Rich Hickey said, verbatim** (A History of Clojure, HOPL IV 2020, §4.10, p. 71:34): _"I think transducers
    are a fundamental primitive that decouples critical logic from list/sequence processing and construction, and if I
-   had Clojure to do all over I would put them at the bottom."* And in his retrospective (§5, p. 71:36): *"I do wish I
-   had thought of some things in a different order, especially transducers."* The reason he gives for why they can be
-   the bottom (§4.10): *"they are efficient, incremental, inline-able, allocation minimal etc, obviating the need for a
-   sufficiently smart compiler, laziness and stream fusion."*
+   had Clojure to do all over I would put them at the bottom."_ And in his retrospective (§5, p. 71:36): _"I do wish I
+   had thought of some things in a different order, especially transducers."_ The reason he gives for why they can be
+   the bottom (§4.10): _"they are efficient, incremental, inline-able, allocation minimal etc, obviating the need for a
+   sufficiently smart compiler, laziness and stream fusion."_
 
 2. **VS today has both stacks, and the wrong one is on the bottom.** The sequence library is Clojure's lazy model
    (one slab frame, one atom and a CAS-realized state per lazy step; 32-wide chunk cells over finite sources), and the
@@ -93,21 +93,21 @@ the bottom-up version is not worth losing default laziness. §6 answers it on th
 
 ### 1.2 Rich Hickey, primary sources
 
-- HOPL §3.3.2 "Seqs and Laziness" (p. 71:9-11): seqs replaced both the cons cell and iteration; *"Clojure is strict,
+- HOPL §3.3.2 "Seqs and Laziness" (p. 71:9-11): seqs replaced both the cons cell and iteration; _"Clojure is strict,
   so I decided to provide a lazy implementation of the seq interface to support these use cases, and to encourage its
   use pervasively so that all of the standard sequence library, and everything built upon it, would be capable of
-  manipulating collections larger than memory, infinite sequences etc."* On the cost: *"In 2009 I enhanced the compiler
+  manipulating collections larger than memory, infinite sequences etc."_ On the cost: _"In 2009 I enhanced the compiler
   to aggressively null-out stack references to no-longer-used variables, thus ensuring the JVM understood they were
   available for incremental garbage collection, avoiding any memory explosion related to laziness. Fortunately it was
   never a promise or objective of this system that it be 'strictly' lazy, i.e. that it would calculate exactly one
   'next' item and only upon need. That weak promise enabled a later optimization that allowed for 'chunked' sequences
-  that calculated up to 32 items at a time, substantially amortizing the overhead of thunking."* The memory story of
+  that calculated up to 32 items at a time, substantially amortizing the overhead of thunking."_ The memory story of
   laziness on the JVM is the collector plus the compiler's locals clearing. VS has neither.
 - HOPL §4.10 "2015, Clojure 1.7" (p. 71:33-34): the derivation of a transducer as "a fn of reducing fn -> reducing fn"
   by taking `conj` out of `map-left`; the "100 functions on NO data structure" Perlis tweak; the quote in §0.
-- HOPL §5 (p. 71:36-37): *"I do wish I had thought of some things in a different order, especially transducers. I also
+- HOPL §5 (p. 71:36-37): _"I do wish I had thought of some things in a different order, especially transducers. I also
   wish I had thought of protocols sooner, so that more of Clojure's abstractions could have been built atop them rather
-  than Java interfaces."*
+  than Java interfaces."_
 - The Clojure reference page on transducers (clojure.org, read 2026-11-05) lists the twenty core functions with a
   transducer arity: map, cat, mapcat, filter, remove, take, take-while, take-nth, drop, drop-while, replace,
   partition-by, partition-all, keep, keep-indexed, map-indexed, distinct, interpose, dedupe, random-sample; and the
@@ -153,8 +153,8 @@ and on a reduced value or an exhausted source calls the completion arity once (`
 are a `MultiIterator` that stops with the shortest and spreads each tuple over the step. `sequence` wraps that iterator
 in a chunked iterator seq. The first implementation, `LazyTransformer`, was replaced by this one in the 1.7 alphas
 under [CLJ-1669](https://clojure.atlassian.net/browse/CLJ-1669) (created 2015-03-04, resolution Completed) for the
-reason its description gives: *"LazyTransformer does a lot of work to be a seq. Instead, switch to creating a
-transforming iterator."*
+reason its description gives: _"LazyTransformer does a lot of work to be a seq. Instead, switch to creating a
+transforming iterator."_
 
 "At the bottom" inverts the layering: `reduce` is the primitive every source implements natively (a vector walks its
 leaves, a map its nodes, a range its arithmetic, a generator its unfold); the sequence functions are transducers plus
@@ -165,11 +165,11 @@ in the library is written with `first`/`rest` except the view itself.
 
 Three things a push (internal) iteration cannot express, and so the view still needs a cursor protocol on sources:
 
-- **Zip.** Strymonas ("Stream Fusion, to Completeness", Kiselyov et al., POPL 2017, read via arXiv 1612.06668): *"Where
-  push streams stumble is the zipping of two streams"*; *"pull streams have the ability to process streams in parallel,
-  enabling zip_with"*; the price: *"skipping elements (filtering) and nested streaming is more complex with pull
-  streams"*. OCaml's `Iter` README: *"Control is not handed back to the caller before the whole iteration is over. This
-  makes `zip` impossible to implement."* cl-transducers has not solved it. Clojure's multi-collection `map` is the
+- **Zip.** Strymonas ("Stream Fusion, to Completeness", Kiselyov et al., POPL 2017, read via arXiv 1612.06668): _"Where
+  push streams stumble is the zipping of two streams"_; _"pull streams have the ability to process streams in parallel,
+  enabling zip_with"_; the price: _"skipping elements (filtering) and nested streaming is more complex with pull
+  streams"_. OCaml's `Iter` README: _"Control is not handed back to the caller before the whole iteration is over. This
+  makes `zip` impossible to implement."_ cl-transducers has not solved it. Clojure's multi-collection `map` is the
   `MultiIterator`, a pull. VS's today is `prog-h-hof-lzmap2` / `prog-h-hof-lzmapn`, a cell walk (`core.vs:8022-8033`).
 - **Take on a push stream** needs "some sort of a 'feedback' mechanism" (strymonas §3): that is `reduced`.
 - **External iteration** (a consumer that interleaves several sources at its own pace): the view's `first`/`rest`.
@@ -179,18 +179,18 @@ for multi-source steps; the inversion is in which one the library is written aga
 
 ### 2.3 Prior art, one line each
 
-| system | where the loop lives | laziness | what it shows |
-|---|---|---|---|
-| GHC foldr/build (Gill, Launchbury, Peyton Jones, FPCA 1993) and stream fusion (Coutts, Leshchinskiy, Stewart, ICFP 2007) | the compiler fuses producer/consumer pairs; lists stay lazy | the language's | "laziness as lipstick" over fused loops, done by the optimizer; stream fusion fuses zips and left folds the short-cut rule could not |
-| strymonas (POPL 2017) | staged; "no extra heap allocations in the main loop"; pull basis | explicit | complete fusion needs staging; pull for zip, feedback for take |
-| Rust iterators | pull, with `try_fold` as the internal fast path | none (no caching) | the pull model can host a push fast path |
-| OCaml `Iter` vs `Seq` | push vs pull | none | push is faster and "will, if flambda permits, be totally removed at compile time"; pull "is more expressive" |
-| Java 8 streams | push | none | strymonas: "still much slower than hand-optimized loops for non-trivial pipelines"; no zip |
-| Clojure 1.7 | seq at the bottom; `IReduceInit` fast paths; `TransformerIterator` | default, chunked 32 | the layering this document inverts |
-| cgrand/xforms | reductions as transducers (`x/reduce`, `x/into`, `x/count`, `x/by-key`, `kvrf`) | eductions | "pairs can be transformed without being allocated": the key-value step shape |
-| Pixie | protocol `-reduce`, `IReduce` ranges, transducer arities | `lazy-seq` default | the same shape as Clojure's |
-| cl-transducers, SRFI-171 | push | none; infinite sources pulled on demand | transducers as a library with no laziness at all; zip open |
-| core.async | channels as transducible processes | buffers | Rich's own proof that the contexts are many and the transducers one |
+| system                                                                                                                   | where the loop lives                                                            | laziness                                | what it shows                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| GHC foldr/build (Gill, Launchbury, Peyton Jones, FPCA 1993) and stream fusion (Coutts, Leshchinskiy, Stewart, ICFP 2007) | the compiler fuses producer/consumer pairs; lists stay lazy                     | the language's                          | "laziness as lipstick" over fused loops, done by the optimizer; stream fusion fuses zips and left folds the short-cut rule could not |
+| strymonas (POPL 2017)                                                                                                    | staged; "no extra heap allocations in the main loop"; pull basis                | explicit                                | complete fusion needs staging; pull for zip, feedback for take                                                                       |
+| Rust iterators                                                                                                           | pull, with `try_fold` as the internal fast path                                 | none (no caching)                       | the pull model can host a push fast path                                                                                             |
+| OCaml `Iter` vs `Seq`                                                                                                    | push vs pull                                                                    | none                                    | push is faster and "will, if flambda permits, be totally removed at compile time"; pull "is more expressive"                         |
+| Java 8 streams                                                                                                           | push                                                                            | none                                    | strymonas: "still much slower than hand-optimized loops for non-trivial pipelines"; no zip                                           |
+| Clojure 1.7                                                                                                              | seq at the bottom; `IReduceInit` fast paths; `TransformerIterator`              | default, chunked 32                     | the layering this document inverts                                                                                                   |
+| cgrand/xforms                                                                                                            | reductions as transducers (`x/reduce`, `x/into`, `x/count`, `x/by-key`, `kvrf`) | eductions                               | "pairs can be transformed without being allocated": the key-value step shape                                                         |
+| Pixie                                                                                                                    | protocol `-reduce`, `IReduce` ranges, transducer arities                        | `lazy-seq` default                      | the same shape as Clojure's                                                                                                          |
+| cl-transducers, SRFI-171                                                                                                 | push                                                                            | none; infinite sources pulled on demand | transducers as a library with no laziness at all; zip open                                                                           |
+| core.async                                                                                                               | channels as transducible processes                                              | buffers                                 | Rich's own proof that the contexts are many and the transducers one                                                                  |
 
 ## 3. VS today, read from source
 
@@ -204,9 +204,9 @@ for multi-source steps; the inversion is in which one the library is written aga
   (`lazy-cas!`, `1534-1538`); a loser spins, and a thread that meets its own claim throws `IllegalStateException`
   (`1517-1520`). The tally reads a carrier's slots 0 and 2 and a cell's slots 0 and 1 (`tally.vs:804-808`, the ranges
   of `tl_slots` half-open, `721-730`): a chunk cell's count slot and a named carrier's class slot are not edges. The
-  file's own comment: *"every lazy-seq cell is an ephemeral atom of the runtime atom domain, its only write a swap of
-  that atom"* (`core.vs:1393-1400`; `docs/semantics.md:296`), and *"U4: a value realized inside a unit is held by the
-  state the carrier's atom holds, not freed by the unit's toss"* (`core.vs:1493`). `core.vs` carries a second carrier
+  file's own comment: _"every lazy-seq cell is an ephemeral atom of the runtime atom domain, its only write a swap of
+  that atom"_ (`core.vs:1393-1400`; `docs/semantics.md:296`), and _"U4: a value realized inside a unit is held by the
+  state the carrier's atom holds, not freed by the unit's toss"_ (`core.vs:1493`). `core.vs` carries a second carrier
   beside this one: VSv1's `vs-lazy-seq` / `cons-cell` nodes and the `vs-*` seq, combinator and generator family
   (`1857-3291`, 77 defns, five with a caller outside the block: `node-seq`, `vs-seq`, `vs-cons`, `vs-first`,
   `vs-next`) and its printer walk (`3458-3619`); no program row reaches the rest (§3.2, U6).
@@ -222,8 +222,8 @@ for multi-source steps; the inversion is in which one the library is written aga
   sources realize 32 a step, unchunked ones (a list, a map, a set, a string, a `lazy-seq`, `(range)`, `iterate`,
   `repeat`, `cycle`, and `take`, `take-while`, `concat` over plain cells) one a step; a realized element is kept.
 - **Generators.** `(range)`, `iterate`, `repeat`, `cycle` are carriers and cells (`9278-9305`); the comment at
-  `9273-9277`: *"`(range)` and `iterate` realize one cell per element read, and nothing realized is reclaimed within a
-  process (32,768 pages), so reading n elements holds n cells"* (the file's claim; §4 measures 1.5 to 3.0 KB kept per
+  `9273-9277`: _"`(range)` and `iterate` realize one cell per element read, and nothing realized is reclaimed within a
+  process (32,768 pages), so reading n elements holds n cells"_ (the file's claim; §4 measures 1.5 to 3.0 KB kept per
   element on this pair).
 - **A finite `range` is a builder under a lazy carrier.** `(range a b s)` with Long bounds and step and up to
   1,048,576 elements is an eager builder of every element, wrapped in a `LongRange`-named carrier
@@ -359,8 +359,8 @@ serial side ran: `scaling_fold.vs` at 100,000 rows folds in 5.3 to 5.5 s here (t
 ### 3.5 How the memory model sees the two
 
 `docs/memory-model.md` (THE TALLY, L24): every fn body and loop iteration opens a scope and closes it with its value;
-*"a form's intermediates live exactly as long as the form"*; a block whose count reaches zero is queued and freed by
-the epoch-gated flush; *"a let binding and a call's argument take no hold (the scope keeps them)"* (the L24 row at
+_"a form's intermediates live exactly as long as the form"_; a block whose count reaches zero is queued and freed by
+the epoch-gated flush; _"a let binding and a call's argument take no hold (the scope keeps them)"_ (the L24 row at
 `281`), and the scope's keep is a hold (`tally.vs:2053-2058`; `tally_scope_close`, `2296-2306`).
 
 What the laps measure, read after each call's scope has closed (the lap follows the return, `xf_bench.vs:75-77`):
@@ -369,8 +369,8 @@ which build no cells at all; the lazy rows keep 151 B per element more in both t
 16); `sequence` keeps 101, the `out` builder it never trims (§3.2); the unchunked generators and a user `lazy-seq`
 keep 1.5 to 3.0 KB per element; and `hold-head` keeps exactly what `lazy-nested` keeps, so holding the head across
 two walks adds nothing after the call. What the code shows: the cells and carriers are FORM frames whose slot
-stores take no hold (`frame-set-slot-offset`, `core.vs:1428-1441`, `6992-7023`; *"in-place frame stores are
-invisible"*, `docs/memory-model.md:219-222`); the tally reads a carrier's slots 0 and 2 and a cell's slots 0 and 1
+stores take no hold (`frame-set-slot-offset`, `core.vs:1428-1441`, `6992-7023`; _"in-place frame stores are
+invisible"_, `docs/memory-model.md:219-222`); the tally reads a carrier's slots 0 and 2 and a cell's slots 0 and 1
 when it walks a held block (`tally.vs:804-808`, the ranges of `tl_slots` half-open, `721-730`); a realization's
 compare-and-swap holds the state that holds the chunk's cells (`core.vs:1491-1493`; `tally.vs:35`); and `transduce`
 walks the very same frames, built by the same constructors through the same pull (`prog-h-lzstep` →
@@ -388,8 +388,8 @@ chunk or, unchunked, per element, and publishes every realized value into an ato
 tiebreak's chain: the held head's carrier holds its atom block, the atom's slot holds `[2 cells]`, each cell's publish
 holds the next carrier), so the chain lives as long as its head is held; and the head of a seq handed to a reducing
 call is held by the caller's scope until that scope closes. VS has a last-use free (L21 / EM7,
-`analyzer.vs:10217-10244`: *"Clojure's locals clearing, made a free"*), but it reaches a fresh `let` binding whose later
-uses are reads, not *"an argument to any other fn"* (`10243-10244`), so `(reduce + 0 (take n (lz-nats 0)))` keeps its
+`analyzer.vs:10217-10244`: _"Clojure's locals clearing, made a free"_), but it reaches a fresh `let` binding whose later
+uses are reads, not _"an argument to any other fn"_ (`10243-10244`), so `(reduce + 0 (take n (lz-nats 0)))` keeps its
 chain for the call whatever the library does: decision (e). Table C's 3.0 KB kept per element is not that hold (it
 is read after the scope closed and equals `iterate-take-lazy`'s to 32 B): it is the carrier's own cost, the one
 U1b and U2 price down. On the JVM both chains are garbage the moment the walk passes them, and the 2009 locals
@@ -422,13 +422,13 @@ walk under the byte budget (`src/vs/repl/print.vs:68-73`; `repl/OUTPUT-CONTROL.m
 with `repl/test/{lazy,print,output}_test.vs` as the pins.
 
 Two more consumers matter. The `vs.host` bridge refuses lazy seqs in its read and await loops by a measured rule:
-*"No lazy seq inside the read and await loops: a seq over a vector made inside a loop's iteration (`seq`, `keep`)
-outlives the request's unit — two 576-byte blocks an await, MEASURED on the Durable Object host 2026-10-26"*
+_"No lazy seq inside the read and await loops: a seq over a vector made inside a loop's iteration (`seq`, `keep`)
+outlives the request's unit — two 576-byte blocks an await, MEASURED on the Durable Object host 2026-10-26"_
 (`src/vs/host.vs:97-99`), pinned by `test-xfail/vs-temporaries/lazy_seq_in_loop_unit_test.vs`; that pin is the view's
 memory bar in §7. And a second lazy HOF library, `src/vs/cljs/seq.vs` (`map`, `filter`, `remove`, `keep`, `concat`,
 `mapcat`, `map-indexed`, `take-while`, `drop-while` as one-carrier-per-element `lazy-seq` bodies), is what the
-analyzer gives ClojureScript namespaces; its named consumer is test.check's rose trees: *"eager, building one ran the
-slab out of memory; lazy, its suite passes"* (`cljs/seq.vs:1-6`). It is the shape Table A prices at 8.5 to 14.7 KB
+analyzer gives ClojureScript namespaces; its named consumer is test.check's rose trees: _"eager, building one ran the
+slab out of memory; lazy, its suite passes"_ (`cljs/seq.vs:1-6`). It is the shape Table A prices at 8.5 to 14.7 KB
 allocated per element, and U3 rewrites it as views. The tests: 620 `_test.vs` files, the sixteen that name
 `lazy-seq` listed in §7.1.
 
@@ -452,22 +452,22 @@ did); the count variants answer n/2.
 
 ### 4.1 Table A: `xf_bench.vs`, per element at n = 1,000,000 (the generators at 100,000)
 
-| variant | the form | ns/elem | alloc B/elem | kept B/elem |
-|---|---|---:|---:|---:|
-| loop | `(loop [i 0 acc 0] …)` | 1 | 0 | 0 |
-| transduce | `(transduce (comp (filter even?) (map inc)) + 0 (range n))` | 12,534 | 1,680 | 48 |
-| into-xf | `(count (into [] (comp …) (range n)))` | 9,238 | 2,108 | 48 |
-| filterv-mapv | `(count (mapv inc (filterv even? (range n))))` | 3,186 | 747 | 48 |
-| eduction | `(reduce + 0 (eduction (filter even?) (map inc) (range n)))` | 13,649 | 1,707 | 101 |
-| sequence | `(reduce + 0 (sequence (comp …) (range n)))` | 13,349 | 1,707 | 101 |
-| thread-last | `(->> (range n) (filter even?) (map inc) (reduce + 0))`, as the hook rewrites it | 23,942 | 3,196 | 111 |
-| thread-last-nofuse | the same under `(no-fuse …)` | 10,880 | 1,335 | 199 |
-| lazy-nested | `(reduce + 0 (map inc (filter even? (range n))))` | 10,797 | 1,335 | 199 |
-| seq-walk | `(loop [s (seq (map inc (range n))) …] (next s))` | 9,646 | 1,257 | 171 |
-| vec-lazy | `(count (vec (map inc (filter even? (range n)))))` | 10,057 | 1,505 | 199 |
-| hold-head | `(let [s (map inc (filter even? (range n)))] (+ (reduce + 0 s) (reduce + 0 s)))` | 11,841 | 1,434 | 199 |
-| iterate-take-xf (n = 100k) | `(transduce (take n) + 0 (iterate inc 0))` | 53,410 | 8,500 | 1,493 |
-| iterate-take-lazy (n = 100k) | `(reduce + 0 (take n (iterate inc 0)))` | 87,670 | 14,680 | 2,955 |
+| variant                      | the form                                                                         | ns/elem | alloc B/elem | kept B/elem |
+| ---------------------------- | -------------------------------------------------------------------------------- | ------: | -----------: | ----------: |
+| loop                         | `(loop [i 0 acc 0] …)`                                                           |       1 |            0 |           0 |
+| transduce                    | `(transduce (comp (filter even?) (map inc)) + 0 (range n))`                      |  12,534 |        1,680 |          48 |
+| into-xf                      | `(count (into [] (comp …) (range n)))`                                           |   9,238 |        2,108 |          48 |
+| filterv-mapv                 | `(count (mapv inc (filterv even? (range n))))`                                   |   3,186 |          747 |          48 |
+| eduction                     | `(reduce + 0 (eduction (filter even?) (map inc) (range n)))`                     |  13,649 |        1,707 |         101 |
+| sequence                     | `(reduce + 0 (sequence (comp …) (range n)))`                                     |  13,349 |        1,707 |         101 |
+| thread-last                  | `(->> (range n) (filter even?) (map inc) (reduce + 0))`, as the hook rewrites it |  23,942 |        3,196 |         111 |
+| thread-last-nofuse           | the same under `(no-fuse …)`                                                     |  10,880 |        1,335 |         199 |
+| lazy-nested                  | `(reduce + 0 (map inc (filter even? (range n))))`                                |  10,797 |        1,335 |         199 |
+| seq-walk                     | `(loop [s (seq (map inc (range n))) …] (next s))`                                |   9,646 |        1,257 |         171 |
+| vec-lazy                     | `(count (vec (map inc (filter even? (range n)))))`                               |  10,057 |        1,505 |         199 |
+| hold-head                    | `(let [s (map inc (filter even? (range n)))] (+ (reduce + 0 s) (reduce + 0 s)))` |  11,841 |        1,434 |         199 |
+| iterate-take-xf (n = 100k)   | `(transduce (take n) + 0 (iterate inc 0))`                                       |  53,410 |        8,500 |       1,493 |
+| iterate-take-lazy (n = 100k) | `(reduce + 0 (take n (iterate inc 0)))`                                          |  87,670 |       14,680 |       2,955 |
 
 The 10k and 100k rows scale linearly with these (the raw `ROW` lines are in the program's header). At n = 1,000,000
 the run died in the `iterate-take-xf` row: `out of memory: no memory left in the slab, building an atom`, with 24,049
@@ -475,44 +475,44 @@ pages (1.5 GB) already claimed by the earlier rows' kept blocks.
 
 ### 4.2 Table B: `xf_bench2.vs`, isolating the costs, per element at n = 1,000,000
 
-| variant | the form | ns/elem | alloc B/elem | kept B/elem |
-|---|---|---:|---:|---:|
-| loop-fnval | the loop, `+` called through a local fn value (500k calls) | 934 | 112 | 0 |
-| reduce-range | `(reduce + 0 (range n))` | 6,947 | 805 | 139 |
-| reduce-eager-vec | `(reduce + 0 (mapv inc (filterv even? (range n))))` | 5,085 | 827 | 48 |
-| count-sequence | `(count (sequence (comp …) (range n)))` | 13,613 | 1,625 | 101 |
-| count-lazy | `(count (map inc (filter even? (range n))))` | 10,444 | 1,251 | 199 |
-| transduce-fn | `transduce` with `(fn ([a] a) ([a x] (+ a x)))` as the reducing fn | 16,708 | 3,664 | 48 |
-| into-transient | `(persistent! (transduce (comp …) conj! (transient []) (range n)))` | 12,813 | 1,998 | 48 |
-| transduce-user-xf | `(filter even?)` composed with a user `(fn [rf] (fn ([] (rf)) ([a] (rf a)) ([a x] (rf a (inc x)))))` | 110,653 | 19,620 | 147 |
+| variant           | the form                                                                                             | ns/elem | alloc B/elem | kept B/elem |
+| ----------------- | ---------------------------------------------------------------------------------------------------- | ------: | -----------: | ----------: |
+| loop-fnval        | the loop, `+` called through a local fn value (500k calls)                                           |     934 |          112 |           0 |
+| reduce-range      | `(reduce + 0 (range n))`                                                                             |   6,947 |          805 |         139 |
+| reduce-eager-vec  | `(reduce + 0 (mapv inc (filterv even? (range n))))`                                                  |   5,085 |          827 |          48 |
+| count-sequence    | `(count (sequence (comp …) (range n)))`                                                              |  13,613 |        1,625 |         101 |
+| count-lazy        | `(count (map inc (filter even? (range n))))`                                                         |  10,444 |        1,251 |         199 |
+| transduce-fn      | `transduce` with `(fn ([a] a) ([a x] (+ a x)))` as the reducing fn                                   |  16,708 |        3,664 |          48 |
+| into-transient    | `(persistent! (transduce (comp …) conj! (transient []) (range n)))`                                  |  12,813 |        1,998 |          48 |
+| transduce-user-xf | `(filter even?)` composed with a user `(fn [rf] (fn ([] (rf)) ([a] (rf a)) ([a x] (rf a (inc x)))))` | 110,653 |       19,620 |         147 |
 
 ### 4.3 Table C: `xf_bench3.vs`, the other sources and shapes, per element
 
 `v` is `(vec (range n))`, `m` a 100,000-entry map `(into {} (map (fn [i] [i i])) (range n))`, `s` a 100,000-char string;
 `xf` is `(comp (filter even?) (map inc))`; `lz-nats` is `(defn lz-nats [i] (lazy-seq (cons i (lz-nats (inc i)))))`.
 
-| variant | the form | n | ns/elem | alloc B/elem | kept B/elem |
-|---|---|---:|---:|---:|---:|
-| vec-reduce-plain | `(reduce + 0 v)` | 1M | 1,799 | 160 | 0 |
-| vec-lazy | `(reduce + 0 (map inc (filter even? v)))` | 1M | 9,873 | 1,175 | 167 |
-| vec-transduce | `(transduce xf + 0 v)` | 1M | 12,003 | 1,521 | 16 |
-| vec-into-xf | `(count (into [] xf v))` | 1M | 7,764 | 1,948 | 16 |
-| vec-sequence-twice | `(let [s (sequence xf v)] (+ (reduce + 0 s) (reduce + 0 s)))` | 1M | 13,392 | 1,637 | 70 |
-| mapcat-xf | `(transduce (mapcat (fn [i] [i i])) + 0 (range n))` | 1M | 22,032 | 4,097 | 32 |
-| mapcat-lazy | `(reduce + 0 (mapcat (fn [i] [i i]) (range n)))` | 100k | 137,100 | 25,698 | 3,073 |
-| cat-xf | `(transduce (comp (map (fn [i] [i i])) cat) + 0 (range n))` | 100k | 242,980 | 38,132 | 1,215 |
-| partition-all-lazy | `(reduce + 0 (map count (partition-all 32 (range n))))` | 1M | 11,457 | 1,661 | 132 |
-| partition-all-xf | `(transduce (comp (partition-all 32) (map count)) + 0 (range n))` | 1M | 10,298 | 1,481 | 42 |
-| map-reduce-kv | `(reduce-kv (fn [a k x] (+ a x)) 0 m)` | 100k | 73,780 | 13,722 | 1,616 |
-| map-reduce-entries | `(reduce (fn [a e] (+ a (nth e 1))) 0 m)` | 100k | 23,220 | 11,032 | 0 |
-| map-transduce-vals | `(transduce (map (fn [e] (nth e 1))) + 0 m)` | 100k | 63,550 | 18,193 | 1 |
-| map-lazy-vals | `(reduce + 0 (map (fn [e] (nth e 1)) m))` | 100k | 73,030 | 18,889 | 1,462 |
-| str-lazy-count | `(count (filter (fn [c] (= c \a)) s))` | 100k | 41,310 | 7,362 | 1,462 |
-| str-transduce-count | `(transduce (filter …) (completing (fn [a _] (inc a))) 0 s)` | 100k | 140,900 | 21,444 | 31 |
-| lz-nats-take-reduce | `(reduce + 0 (take n (lz-nats 0)))` | 100k | 77,440 | 15,000 | 2,955 |
-| take10-lazy, take10-xf, first-filter-lazy, first-filter-xf | `(take 10 …)` / `(transduce (take 10) …)` / `(first (filter …))` / `(transduce (comp (filter …) (take 1)) …)` over `(range 100000000)` | 100M | 0 ms each, 34 to 108 KB allocated in total | | |
-| juxt-first-sequence-mapcat | `(first (sequence (mapcat (fn [_] (range 100000))) [1 2 3]))` | one output | 304 ms; 41.0 MB allocated; 3.1 MB kept | | |
-| juxt-first-lazy-mapcat | `(first (mapcat (fn [_] (range 100000)) [1 2 3]))` | one output | 100 ms; 16.2 MB allocated; 3.9 MB kept | | |
+| variant                                                    | the form                                                                                                                               |          n |                                    ns/elem | alloc B/elem | kept B/elem |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------: | -----------------------------------------: | -----------: | ----------: |
+| vec-reduce-plain                                           | `(reduce + 0 v)`                                                                                                                       |         1M |                                      1,799 |          160 |           0 |
+| vec-lazy                                                   | `(reduce + 0 (map inc (filter even? v)))`                                                                                              |         1M |                                      9,873 |        1,175 |         167 |
+| vec-transduce                                              | `(transduce xf + 0 v)`                                                                                                                 |         1M |                                     12,003 |        1,521 |          16 |
+| vec-into-xf                                                | `(count (into [] xf v))`                                                                                                               |         1M |                                      7,764 |        1,948 |          16 |
+| vec-sequence-twice                                         | `(let [s (sequence xf v)] (+ (reduce + 0 s) (reduce + 0 s)))`                                                                          |         1M |                                     13,392 |        1,637 |          70 |
+| mapcat-xf                                                  | `(transduce (mapcat (fn [i] [i i])) + 0 (range n))`                                                                                    |         1M |                                     22,032 |        4,097 |          32 |
+| mapcat-lazy                                                | `(reduce + 0 (mapcat (fn [i] [i i]) (range n)))`                                                                                       |       100k |                                    137,100 |       25,698 |       3,073 |
+| cat-xf                                                     | `(transduce (comp (map (fn [i] [i i])) cat) + 0 (range n))`                                                                            |       100k |                                    242,980 |       38,132 |       1,215 |
+| partition-all-lazy                                         | `(reduce + 0 (map count (partition-all 32 (range n))))`                                                                                |         1M |                                     11,457 |        1,661 |         132 |
+| partition-all-xf                                           | `(transduce (comp (partition-all 32) (map count)) + 0 (range n))`                                                                      |         1M |                                     10,298 |        1,481 |          42 |
+| map-reduce-kv                                              | `(reduce-kv (fn [a k x] (+ a x)) 0 m)`                                                                                                 |       100k |                                     73,780 |       13,722 |       1,616 |
+| map-reduce-entries                                         | `(reduce (fn [a e] (+ a (nth e 1))) 0 m)`                                                                                              |       100k |                                     23,220 |       11,032 |           0 |
+| map-transduce-vals                                         | `(transduce (map (fn [e] (nth e 1))) + 0 m)`                                                                                           |       100k |                                     63,550 |       18,193 |           1 |
+| map-lazy-vals                                              | `(reduce + 0 (map (fn [e] (nth e 1)) m))`                                                                                              |       100k |                                     73,030 |       18,889 |       1,462 |
+| str-lazy-count                                             | `(count (filter (fn [c] (= c \a)) s))`                                                                                                 |       100k |                                     41,310 |        7,362 |       1,462 |
+| str-transduce-count                                        | `(transduce (filter …) (completing (fn [a _] (inc a))) 0 s)`                                                                           |       100k |                                    140,900 |       21,444 |          31 |
+| lz-nats-take-reduce                                        | `(reduce + 0 (take n (lz-nats 0)))`                                                                                                    |       100k |                                     77,440 |       15,000 |       2,955 |
+| take10-lazy, take10-xf, first-filter-lazy, first-filter-xf | `(take 10 …)` / `(transduce (take 10) …)` / `(first (filter …))` / `(transduce (comp (filter …) (take 1)) …)` over `(range 100000000)` |       100M | 0 ms each, 34 to 108 KB allocated in total |              |             |
+| juxt-first-sequence-mapcat                                 | `(first (sequence (mapcat (fn [_] (range 100000))) [1 2 3]))`                                                                          | one output |     304 ms; 41.0 MB allocated; 3.1 MB kept |              |             |
+| juxt-first-lazy-mapcat                                     | `(first (mapcat (fn [_] (range 100000)) [1 2 3]))`                                                                                     | one output |     100 ms; 16.2 MB allocated; 3.9 MB kept |              |             |
 
 ### 4.4 What the numbers say
 
@@ -697,16 +697,16 @@ the cursor.
 
 `eduction` becomes Clojure's: a reducible value `[xf coll]` whose reduce runs the transformation afresh and whose seq
 is the view. Today's row is a cached view for a descriptor and an eager `(seq (transduce …))` for a fn transducer
-(`14213-14215`), so `(eduction cat (repeat [1]))` never returns. The hazards and their answers: *mapcat buffering* (the
+(`14213-14215`), so `(eduction cat (repeat [1]))` never returns. The hazards and their answers: _mapcat buffering_ (the
 JUXT case, reproduced at 41 MB for one output, reading 13): the kind-7 step reduces the inner source with the
 downstream step and `reduced` at the pull's quota stops it, so the buffer is the chunk plus one inner step; that needs
-the inner source to reduce natively with the tag (§5.2 first). *Realizing ahead*: the pinned widths (§5.3). *Zip and
-multi-source map*: cursors. *Stateful state inside a view*: the run's record is written only by the thread that wins
+the inner source to reduce natively with the tag (§5.2 first). _Realizing ahead_: the pinned widths (§5.3). _Zip and
+multi-source map_: cursors. _Stateful state inside a view_: the run's record is written only by the thread that wins
 the claim, thread-confined by the CAS (root `CLAUDE.md` rule 11); the chunk buffer is a slab-resident builder held by
 the pending atom's payload, reachable from whichever thread wins, never a per-thread scratch (rule 12; eve's `xf-seq`
-keeps its buffer in an atom for the same reason, `eve/src/eve/thread/fold.cljc:122-128`). *`pmap`*: a view whose pull
+keeps its buffer in an atom for the same reason, `eve/src/eve/thread/fold.cljc:122-128`). _`pmap`_: a view whose pull
 keeps `(+ 2 W)` chunk futures in flight, its current contract (`docs/semantics.md:560-566`), its joined partials taken
-into the realizing scope with `rt-take` (`program_runtime.vs:27373`). *The bridge's rule* (§3.6): a view made inside a
+into the realizing scope with `rt-take` (`program_runtime.vs:27373`). _The bridge's rule_ (§3.6): a view made inside a
 request's loop must cost the unit nothing after its toss; `lazy_seq_in_loop_unit_test.vs` is the bar.
 
 ### 5.5 The fold engine owns parallel dispatch, and only the explicit spellings reach it
@@ -726,7 +726,7 @@ plain loop; the slices run as units through `prog-h-par-dispatch` and `prog-h-fu
 `docs/scaling-solutions-design.md:164-176`) or eve's measured sizing, a slice's work at least ten times its swaps'
 cost (`eve/src/eve/thread/fold.cljc:179-190`). Hostless, K is one and every context is the sequential loop: Table A's
 `thread-last` collapses onto `transduce`. This changes one shipped contract: today `pmap-sync`'s three-argument
-combiner *"is accepted and ignored (it rides the outer reduce the caller writes)"* (`docs/semantics.md:546-549`);
+combiner _"is accepted and ignored (it rides the outer reduce the caller writes)"_ (`docs/semantics.md:546-549`);
 under U4 a combiner is what makes a fold split, and the test that pins the old reading is re-pinned.
 
 The rule the fold-first design adds, and this document adopts: a plain `reduce` or `->>` never splits. Parallel
@@ -743,9 +743,9 @@ yet run on VS (`eve/test/eve/runner/vs_main.vs:12-22` runs the thread-host suite
 and VS (`macros.vs`) define `=>>`: decision (g) carries the collision.
 
 The hook: the operator's ruling of 2026-08-06 retired the auto-par-fuse fusor as a descope and named the window this
-arc sits in, verbatim (`docs/port-gap-analysis/evidence-ten-readers.md:948`): *"We can also ease up on the par/fuse
+arc sits in, verbatim (`docs/port-gap-analysis/evidence-ten-readers.md:948`): _"We can also ease up on the par/fuse
 requirements. Those are big. We can ship a traditional, non-auto-parallel-fusing-runtime for now. Once we get the core
-lang ported, we can experiment with building par/fuse back into the working runtime."* L11 C3 restored the rewrite as
+lang ported, we can experiment with building par/fuse back into the working runtime."_ L11 C3 restored the rewrite as
 the retired macro shape; the engine above is the other way to build it back. What remains of the hook is a choice
 (decision c): keep the sequential fusion (`auto>>`, one `(sequence (comp …))` per chain, value-preserving) with
 `auto-explain` as its diagnostic, or retire the whole-program walk and leave fusion to the explicit `x>>`; either way
@@ -808,21 +808,21 @@ stable for that future are exactly decision (b)'s readers and §5.2's reducible 
 
 Surfaces, measured 2026-11-05 on `e000a1ff8`:
 
-| surface | count |
-|---|---|
-| `core.vs` | 19,812 lines; 2,578 `defn` (`grep -cE '^\s*\(defn[ -]'`); 1,168 `prog--` rows |
-| `prog--` rows that mention `lazy-seq` | 27 whose own form does (20 in code: seq, drop/2, nth/2, drop-while/2, repeatedly/1, chunked-seq?/1, partition-by/2, rseq/1, concat/0, concat/1, iterate/2, cycle/1, with-meta/2, sort/1, sort/2, sort-by/2, sort-by/3, reductions/2, seque/1, file-seq/1; 7 in comments only); 50 counting each row's span up to the next `prog--` row, helpers included (the list in the first draft) |
-| `lazy-seq` mentions / `chunk` mentions in `core.vs` | 133 lines / 271 lines case-sensitive (286 case-insensitive) |
-| the lazy block | `core.vs:1380-1700` (the LZSQ carrier, cells, walkers: the live carrier); `1857-3291` (VSv1's `vs-*` seq, combinator and generator family over `host-lazy-seq` / `cons-cell`: 77 defns, five with a caller outside the block, the rest unreachable); `3458-3619` (`print-lazy`, `print-seq-items`); `4385-4453` (the live async arms); `4480-4830` (the unreachable async family and its four `*-transducer` rows); `6956-8300` (HOFs, chunk cells, descriptors, engine, sequence, into) |
-| `reduce`, `reduced`, `transduce`, `completing`, `cat`, `halt-when`, `eduction` | `7484-7541`, `14109-14216` |
-| descriptor kinds | 17 (1 to 9, 11 to 18) + `comp` as kind 10: eighteen kind numbers (`7651-7675`, `8179-8188`) against Clojure's 20 transducer arities |
-| the call protocol | `program_runtime.vs:22272-22292` (`rt-vfn`), `22308-22333` (`vfn_acc`), `22358-22379` (`'afn '`), `22560-22575` (`fobj_call`); the tally's kinds `tally.vs:580-590`, `639-688`, `783-808` |
-| the compiler | `analyzer.vs:3804-3869` (the hook; its arm at `3881-3882`); `macros.vs:2552-2935`, `4072-4089`; `purity-infer` `3951-4025` (not consulted on the parallel path) |
-| kernel rows | `program_runtime.vs` `rt-xf-new` / `rt-xf-new-n` (`25198-25206`), `pitems` / `lix` (`19950-19998`), the unit hand-off `rt-unit-begin` / `rt-unit-end-hold` / `rt-take` (`27329-27373`), `rt_re_seq` (`84595-84620`); `kernel/wasm/lazy.vs` (11,942 B) and its two importers (`runtime.vs:4000-4007`, `serial.vs:94-117`) |
-| the second lazy HOF library | `src/vs/cljs/seq.vs` (9 `lazy-seq` bodies), routed by `analyzer.vs` for ClojureScript namespaces |
-| the corpus's own use of the sequence library | 0 code-level call sites in the twelve non-core corpus files (9 docstring lines, §3.6); the toolchain programs: `map` 179, `filter` 109, `reduce` 98, `into` 69, `doseq` 53, `lazy-seq` 2; Veil: `for` 14, `into` 17, `reduce` 11, `map` 9, `filter` 7 |
-| tests | 620 `_test.vs` files under `vs/test` (681 `.vs`); the pins by contract in §7.1; 126 files under `test-xfail`, 30 of them on this surface |
-| the designs | three, in the appendix (`transducers-from-the-ground-up-designs.md`, 335 lines) |
+| surface                                                                        | count                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `core.vs`                                                                      | 19,812 lines; 2,578 `defn` (`grep -cE '^\s*\(defn[ -]'`); 1,168 `prog--` rows                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `prog--` rows that mention `lazy-seq`                                          | 27 whose own form does (20 in code: seq, drop/2, nth/2, drop-while/2, repeatedly/1, chunked-seq?/1, partition-by/2, rseq/1, concat/0, concat/1, iterate/2, cycle/1, with-meta/2, sort/1, sort/2, sort-by/2, sort-by/3, reductions/2, seque/1, file-seq/1; 7 in comments only); 50 counting each row's span up to the next `prog--` row, helpers included (the list in the first draft)                                                                                                   |
+| `lazy-seq` mentions / `chunk` mentions in `core.vs`                            | 133 lines / 271 lines case-sensitive (286 case-insensitive)                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| the lazy block                                                                 | `core.vs:1380-1700` (the LZSQ carrier, cells, walkers: the live carrier); `1857-3291` (VSv1's `vs-*` seq, combinator and generator family over `host-lazy-seq` / `cons-cell`: 77 defns, five with a caller outside the block, the rest unreachable); `3458-3619` (`print-lazy`, `print-seq-items`); `4385-4453` (the live async arms); `4480-4830` (the unreachable async family and its four `*-transducer` rows); `6956-8300` (HOFs, chunk cells, descriptors, engine, sequence, into) |
+| `reduce`, `reduced`, `transduce`, `completing`, `cat`, `halt-when`, `eduction` | `7484-7541`, `14109-14216`                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| descriptor kinds                                                               | 17 (1 to 9, 11 to 18) + `comp` as kind 10: eighteen kind numbers (`7651-7675`, `8179-8188`) against Clojure's 20 transducer arities                                                                                                                                                                                                                                                                                                                                                      |
+| the call protocol                                                              | `program_runtime.vs:22272-22292` (`rt-vfn`), `22308-22333` (`vfn_acc`), `22358-22379` (`'afn '`), `22560-22575` (`fobj_call`); the tally's kinds `tally.vs:580-590`, `639-688`, `783-808`                                                                                                                                                                                                                                                                                                |
+| the compiler                                                                   | `analyzer.vs:3804-3869` (the hook; its arm at `3881-3882`); `macros.vs:2552-2935`, `4072-4089`; `purity-infer` `3951-4025` (not consulted on the parallel path)                                                                                                                                                                                                                                                                                                                          |
+| kernel rows                                                                    | `program_runtime.vs` `rt-xf-new` / `rt-xf-new-n` (`25198-25206`), `pitems` / `lix` (`19950-19998`), the unit hand-off `rt-unit-begin` / `rt-unit-end-hold` / `rt-take` (`27329-27373`), `rt_re_seq` (`84595-84620`); `kernel/wasm/lazy.vs` (11,942 B) and its two importers (`runtime.vs:4000-4007`, `serial.vs:94-117`)                                                                                                                                                                 |
+| the second lazy HOF library                                                    | `src/vs/cljs/seq.vs` (9 `lazy-seq` bodies), routed by `analyzer.vs` for ClojureScript namespaces                                                                                                                                                                                                                                                                                                                                                                                         |
+| the corpus's own use of the sequence library                                   | 0 code-level call sites in the twelve non-core corpus files (9 docstring lines, §3.6); the toolchain programs: `map` 179, `filter` 109, `reduce` 98, `into` 69, `doseq` 53, `lazy-seq` 2; Veil: `for` 14, `into` 17, `reduce` 11, `map` 9, `filter` 7                                                                                                                                                                                                                                    |
+| tests                                                                          | 620 `_test.vs` files under `vs/test` (681 `.vs`); the pins by contract in §7.1; 126 files under `test-xfail`, 30 of them on this surface                                                                                                                                                                                                                                                                                                                                                 |
+| the designs                                                                    | three, in the appendix (`transducers-from-the-ground-up-designs.md`, 335 lines)                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 **The kernel change list, one landing** (root `CLAUDE.md` rule 22; every item unit-gated on the probe pair before the
 one rebuild): (1) `fobj_call` / `afn_pick` fixed-arity calls for core rows (`program_runtime.vs:22358-22379`,
@@ -838,44 +838,78 @@ The units, in dependency order. Each is lane work per `docs/procedure.md` (edit 
 land per §3); each names its done bar as a gate line and its expected scoreboard delta as a bench row (rule 18), and
 deletes what it supersedes in its own change (rule 13).
 
-| unit | what | where | done bar (gate line) | measured by |
-|---|---|---|---|---|
-| U0 | the measurement | `vs/bench/xf/xf_bench.vs`, `xf_bench2.vs`, `xf_bench3.vs` | this document | done 2026-11-05 |
-| U0b | the consumers' shapes, so that every later bar on them is a measured ratio: `(for [x (range n)] …)` reduced and counted; `(doseq …)` over a vector and a map; `(line-seq rdr)` over 100,000 lines; `(re-seq re s)`; `(count (concat a b))`, `(interleave a b)`, `(partition 32 (range n))`; `(sort v)`, `(group-by even? (range n))`, `(frequencies …)`; `(reduce + (keys m))`; `(pmap f (partition-all 1024 (range n)))` on one thread; `vs.cljs.seq`'s `map` over a 100,000-vector; one `>!!` / `<!!` hand-off per element | `vs/bench/xf/xf_bench4.vs` | the rows exist, run once on `e000a1ff8` | the ROW lines |
-| F0 | the probes, before any edit: the attribution of the lazy rows' 151 B per element (a `vs.memstat` lap by size class, `lazy-nested` against `transduce`, and `iterate-take-lazy`); can a core row mint an `'afn '` callable at 0/1/2 args; does a 2-slot frame round-trip as an atom's value through `rt-atom-new` / `js/kr.runtime_cas_BANG` / `rt-atom-peek`; the mesh baseline on this pair (needs wabt) | a scratch member in a session (`docs/procedure.md` §1); `tally.vs:580-590`, `639-688`, `783-808`; `wasm-threads/tests/run.py --host node` | the ledger carries the four answers and one PASS / FAIL / INVALID line per mesh row | `vs -e` of the probe forms; `python3 vs/wasm-threads/tests/run.py --host node --only l06-c1-par-equals-serial-mesh l06-c10-engine-speedup` |
-| U1 | the step protocol: fixed-arity reducing fns (`'afn '` or the record, per F0), `reduced` as a typekey with its tally row, one composed step chain for descriptor and fn stages, `comp` of a descriptor with a fn no longer a composed fn; `prog-h-rf-*`, the per-step `out` and `stopped` builders, `prog-h-xf-transduce`, `prog-h-rf-reduce`, `prog-h-hof-xfrun` / `xfitems` / `xflazy`, the map `reduced` and `vs-reduced` deleted | `core.vs:7531-7541`, `7682-7690`, `7734-7990`, `14109-14215`, `2482-2487`; `program_runtime.vs:22560-22575`, `22358-22379`; `tally.vs:580-590` (one row) | `transduce-user-xf` ≤ 2× `transduce`; `transduce-fn` ≤ 1.2× `transduce`; `cat-xf` ≤ 1.5× `mapcat-xf`; `grep -c 'prog-h-rf-n' vs/src/vs/core.vs` = 0; `vs test up1_value_model comp_transducers fin_u1_core_names injest pkt_b3_bodies collate_a4a3dsl` green | Table B; Table C `cat-xf`; the grep; the tests |
-| U1b | the carrier's states as 2- and 3-slot frames (probe-gated by F0; independent of U1) | `core.vs:1428-1455`, `1504-1538` | `iterate-take-lazy` kept < 600 B and alloc < 6,000 B per element at 100,000; `vs test lazy_atom lazy_seq pkt_a4_lazy` green; the mesh pin `g1_y5_lazy_contention_direct` still agrees | Table A `iterate-take-*`; the tests |
-| U2 | native reduce per representation, cursors, the generators, the finite range and the host seqs as unfolds, `pitems` off the reduce path; `re-seq` per decision (n) | `core.vs:7484-7524`, `9003-9017`, `9194-9247`, `9278-9315`, `7428-7429`, `7060-7083`, `11446-11449`, `13803-13817`, `17185-17192`, `19339-19345`; `interop.vs:712-719`; `program_runtime.vs:19950-19998`, `84595-84620` | `reduce-range` ≤ 1.5× `vec-reduce-plain`; `map-reduce-kv` and `map-reduce-entries` < 1 KB allocated per entry; `iterate-take-xf` < 1 KB allocated and < 100 B kept per element; the 1,000,000 pass of `xf_bench.vs` prints `DONE`; every count of `pkt_a4_lazy_test.vs:52-81` unchanged; `pkt_b3_bodies_test.vs:59-71`, `fin_u1_core_names_test.vs:86-90`, `:117-120`, `pkt_c5_misc_test.vs:129` and the regex suite green; `scripts/dsl-port-gate` IDENTICAL | Tables A, B, C; the tests; the gate |
-| U3 | the view: one producer over cursor and run, counted stores, an atom per chunk, the pull's buffer dying with the pull; the lazy collection arities and `vs.cljs.seq` as views; `into` / `mapv` / `filterv` through a transient; `eduction` per decision (a); `mapcat` bounded by the quota; multi-source `map` by cursors; the live async arms as one context; `prog-h-lz*`, `prog-h-lzxf*`, `prog-h-fx*`, `prog-h-lzpmap`, `prog-h-coll-count-from`, `prog-h-coll-iterate-next`, `prog-h-lzcycle`, `prog-h-lzrange` deleted in the same change | `core.vs:1380-1700`, `4385-4453`, `6956-8300`, `14203-14216`; `src/vs/cljs/seq.vs` | every file of §7.1's lazy, generator, xf-context and realization rosters green; `vs test cljs`; `VS_TEST_DIR=vs/repl/test vs test lazy_test print_test output_test` green; `lazy_seq_in_loop_unit_test.vs` reads +0 and moves from `test-xfail` to `test`; `sequence` ≤ 1.1× `transduce` and its kept ≤ 1.3× `transduce`'s; `lazy-nested` kept ≤ `sequence`'s; `hold-head` kept ≤ today's 199 B per element; `into-xf` ≤ 1.3× `filterv-mapv`; `juxt-first-sequence-mapcat` ≤ 1 MB allocated; `grep -c 'frame-set-slot-offset'` over the view's builders = 0; each deleted name at 0; `(first (eduction cat (repeat [1])))` answers 1 | Tables A and C; the greps; the tests |
-| U4 | the fold engine: `split` per splittable source, the recipe per kind, run-time K from W and n, explicit combiners only (the `pmap-sync` combiner contract re-pinned); `par-xf-apply` and `=>>` on it; eve's VS adapter composing it (decision g) | `core.vs:7223-7348`, `7696-7707`, `19651-19667`, `19767-19790`; `thread.vs` callers; `docs/semantics.md:544-606` | hostless `thread-last` ≤ 1.1× `transduce`; under the Node mesh with 4 workers `scaling_fold.vs` answers the serial checksum with wall(serial) / wall(4w) ≥ 1.6 (`scripts/check-scaling`'s invariant; its own record 1.91 to 2.07 on this box's class, and `scaling-solutions-design.md:1234-1241`'s negative scaling of 2026-10-11 the floor to beat) for the `pmap` spelling and the `fold` spelling alike; `vs test fin_u6_semantics tl_04a_transducible_classification injest` green; `bb test:vs-thread` with eve's fold rows, or the statement that they do not run on VS | Table A; the mesh runs; the tests |
-| U5 | the hook per decision (c): sequential fusion only, or retired; the cost gate and the `auto-par>>` shape deleted; the `test-xfail/auto-parallel` pins re-pinned under rule 13 | `analyzer.vs:3804-3869`, `3881-3882`; `macros.vs:547-556`, `2635-2766`, `2771-2935`; `test/vs/auto_par_fuse_test.vs:43-57`; `test-xfail/auto-parallel/*` | the three probes of `xf_bench.vs`'s header answer the fused sequential form or the plain form; no `->>` expansion contains `pmap-sync` or `partition-all`; `grep -c 'estimate-seed-size' vs/src/vs/macros.vs` = 0; `vs test auto_par_fuse tl_04a_transducible_classification` green | the probes; the greps; the tests |
-| U6 | what no earlier unit supersedes: VSv1's `vs-*` family and the unreachable async family deleted by name (`vs-map`, `vs-filter`, `vs-take`, `vs-drop`, `vs-concat`, `vs-interleave`, `vs-map-lazy`, `vs-filter-lazy`, `vs-doall`, `vs-lazy-seq`, `make-async-iterator`, the `*-async` steps, `map-transducer`, `filter-transducer`, `take-transducer`, `drop-transducer`, `vs-isReduced`, `print-lazy`, `print-seq-items`; `node-seq`, `vs-seq`, `vs-cons`, `vs-first`, `vs-next` kept, they have callers); `kernel/wasm/lazy.vs` per decision (f); the block comment (`6968-6990`) and `docs/semantics.md` §Parallel dispatch rewritten | `core.vs:1857-3291`, `3458-3619`, `4480-4830`; `kernel/wasm/lazy.vs`, `runtime.vs:4000-4007`, `serial.vs:94-117`; the docs | each name at 0 by grep; `grep -c 'js/Array.of' vs/src/vs/core.vs` from 10 to at most 8; `grep -c chunk vs/src/vs/core.vs` under 60 (case-sensitive); `scripts/check-import-dag` green | the greps; the gate |
+| unit | what                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | where                                                                                                                                                                                                                   | done bar (gate line)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | measured by                                                                                                                                |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| U0   | the measurement                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `vs/bench/xf/xf_bench.vs`, `xf_bench2.vs`, `xf_bench3.vs`                                                                                                                                                               | this document                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | done 2026-11-05                                                                                                                            |
+| U0b  | the consumers' shapes, so that every later bar on them is a measured ratio: `(for [x (range n)] …)` reduced and counted; `(doseq …)` over a vector and a map; `(line-seq rdr)` over 100,000 lines; `(re-seq re s)`; `(count (concat a b))`, `(interleave a b)`, `(partition 32 (range n))`; `(sort v)`, `(group-by even? (range n))`, `(frequencies …)`; `(reduce + (keys m))`; `(pmap f (partition-all 1024 (range n)))` on one thread; `vs.cljs.seq`'s `map` over a 100,000-vector; one `>!!` / `<!!` hand-off per element                                                                                                           | `vs/bench/xf/xf_bench4.vs`                                                                                                                                                                                              | the rows exist, run once on `e000a1ff8`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | the ROW lines                                                                                                                              |
+| F0   | the probes, before any edit: the attribution of the lazy rows' 151 B per element (a `vs.memstat` lap by size class, `lazy-nested` against `transduce`, and `iterate-take-lazy`); can a core row mint an `'afn '` callable at 0/1/2 args; does a 2-slot frame round-trip as an atom's value through `rt-atom-new` / `js/kr.runtime_cas_BANG` / `rt-atom-peek`; the mesh baseline on this pair (needs wabt)                                                                                                                                                                                                                              | a scratch member in a session (`docs/procedure.md` §1); `tally.vs:580-590`, `639-688`, `783-808`; `wasm-threads/tests/run.py --host node`                                                                               | the ledger carries the four answers and one PASS / FAIL / INVALID line per mesh row                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `vs -e` of the probe forms; `python3 vs/wasm-threads/tests/run.py --host node --only l06-c1-par-equals-serial-mesh l06-c10-engine-speedup` |
+| U1   | the step protocol: fixed-arity reducing fns (`'afn '` or the record, per F0), `reduced` as a typekey with its tally row, one composed step chain for descriptor and fn stages, `comp` of a descriptor with a fn no longer a composed fn; `prog-h-rf-*`, the per-step `out` and `stopped` builders, `prog-h-xf-transduce`, `prog-h-rf-reduce`, `prog-h-hof-xfrun` / `xfitems` / `xflazy`, the map `reduced` and `vs-reduced` deleted                                                                                                                                                                                                    | `core.vs:7531-7541`, `7682-7690`, `7734-7990`, `14109-14215`, `2482-2487`; `program_runtime.vs:22560-22575`, `22358-22379`; `tally.vs:580-590` (one row)                                                                | `transduce-user-xf` ≤ 2× `transduce`; `transduce-fn` ≤ 1.2× `transduce`; `cat-xf` ≤ 1.5× `mapcat-xf`; `grep -c 'prog-h-rf-n' vs/src/vs/core.vs` = 0; `vs test up1_value_model comp_transducers fin_u1_core_names injest pkt_b3_bodies collate_a4a3dsl` green                                                                                                                                                                                                                                                                                                                                                                         | Table B; Table C `cat-xf`; the grep; the tests                                                                                             |
+| U1b  | the carrier's states as 2- and 3-slot frames (probe-gated by F0; independent of U1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | `core.vs:1428-1455`, `1504-1538`                                                                                                                                                                                        | `iterate-take-lazy` kept < 600 B and alloc < 6,000 B per element at 100,000; `vs test lazy_atom lazy_seq pkt_a4_lazy` green; the mesh pin `g1_y5_lazy_contention_direct` still agrees                                                                                                                                                                                                                                                                                                                                                                                                                                                | Table A `iterate-take-*`; the tests                                                                                                        |
+| U2   | native reduce per representation, cursors, the generators, the finite range and the host seqs as unfolds, `pitems` off the reduce path; `re-seq` per decision (n)                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `core.vs:7484-7524`, `9003-9017`, `9194-9247`, `9278-9315`, `7428-7429`, `7060-7083`, `11446-11449`, `13803-13817`, `17185-17192`, `19339-19345`; `interop.vs:712-719`; `program_runtime.vs:19950-19998`, `84595-84620` | `reduce-range` ≤ 1.5× `vec-reduce-plain`; `map-reduce-kv` and `map-reduce-entries` < 1 KB allocated per entry; `iterate-take-xf` < 1 KB allocated and < 100 B kept per element; the 1,000,000 pass of `xf_bench.vs` prints `DONE`; every count of `pkt_a4_lazy_test.vs:52-81` unchanged; `pkt_b3_bodies_test.vs:59-71`, `fin_u1_core_names_test.vs:86-90`, `:117-120`, `pkt_c5_misc_test.vs:129` and the regex suite green; `scripts/dsl-port-gate` IDENTICAL                                                                                                                                                                        | Tables A, B, C; the tests; the gate                                                                                                        |
+| U3   | the view: one producer over cursor and run, counted stores, an atom per chunk, the pull's buffer dying with the pull; the lazy collection arities and `vs.cljs.seq` as views; `into` / `mapv` / `filterv` through a transient; `eduction` per decision (a); `mapcat` bounded by the quota; multi-source `map` by cursors; the live async arms as one context; `prog-h-lz*`, `prog-h-lzxf*`, `prog-h-fx*`, `prog-h-lzpmap`, `prog-h-coll-count-from`, `prog-h-coll-iterate-next`, `prog-h-lzcycle`, `prog-h-lzrange` deleted in the same change                                                                                         | `core.vs:1380-1700`, `4385-4453`, `6956-8300`, `14203-14216`; `src/vs/cljs/seq.vs`                                                                                                                                      | every file of §7.1's lazy, generator, xf-context and realization rosters green; `vs test cljs`; `VS_TEST_DIR=vs/repl/test vs test lazy_test print_test output_test` green; `lazy_seq_in_loop_unit_test.vs` reads +0 and moves from `test-xfail` to `test`; `sequence` ≤ 1.1× `transduce` and its kept ≤ 1.3× `transduce`'s; `lazy-nested` kept ≤ `sequence`'s; `hold-head` kept ≤ today's 199 B per element; `into-xf` ≤ 1.3× `filterv-mapv`; `juxt-first-sequence-mapcat` ≤ 1 MB allocated; `grep -c 'frame-set-slot-offset'` over the view's builders = 0; each deleted name at 0; `(first (eduction cat (repeat [1])))` answers 1 | Tables A and C; the greps; the tests                                                                                                       |
+| U4   | the fold engine: `split` per splittable source, the recipe per kind, run-time K from W and n, explicit combiners only (the `pmap-sync` combiner contract re-pinned); `par-xf-apply` and `=>>` on it; eve's VS adapter composing it (decision g)                                                                                                                                                                                                                                                                                                                                                                                        | `core.vs:7223-7348`, `7696-7707`, `19651-19667`, `19767-19790`; `thread.vs` callers; `docs/semantics.md:544-606`                                                                                                        | hostless `thread-last` ≤ 1.1× `transduce`; under the Node mesh with 4 workers `scaling_fold.vs` answers the serial checksum with wall(serial) / wall(4w) ≥ 1.6 (`scripts/check-scaling`'s invariant; its own record 1.91 to 2.07 on this box's class, and `scaling-solutions-design.md:1234-1241`'s negative scaling of 2026-10-11 the floor to beat) for the `pmap` spelling and the `fold` spelling alike; `vs test fin_u6_semantics tl_04a_transducible_classification injest` green; `bb test:vs-thread` with eve's fold rows, or the statement that they do not run on VS                                                       | Table A; the mesh runs; the tests                                                                                                          |
+| U5   | the hook per decision (c): sequential fusion only, or retired; the cost gate and the `auto-par>>` shape deleted; the `test-xfail/auto-parallel` pins re-pinned under rule 13                                                                                                                                                                                                                                                                                                                                                                                                                                                           | `analyzer.vs:3804-3869`, `3881-3882`; `macros.vs:547-556`, `2635-2766`, `2771-2935`; `test/vs/auto_par_fuse_test.vs:43-57`; `test-xfail/auto-parallel/*`                                                                | the three probes of `xf_bench.vs`'s header answer the fused sequential form or the plain form; no `->>` expansion contains `pmap-sync` or `partition-all`; `grep -c 'estimate-seed-size' vs/src/vs/macros.vs` = 0; `vs test auto_par_fuse tl_04a_transducible_classification` green                                                                                                                                                                                                                                                                                                                                                  | the probes; the greps; the tests                                                                                                           |
+| U6   | what no earlier unit supersedes: VSv1's `vs-*` family and the unreachable async family deleted by name (`vs-map`, `vs-filter`, `vs-take`, `vs-drop`, `vs-concat`, `vs-interleave`, `vs-map-lazy`, `vs-filter-lazy`, `vs-doall`, `vs-lazy-seq`, `make-async-iterator`, the `*-async` steps, `map-transducer`, `filter-transducer`, `take-transducer`, `drop-transducer`, `vs-isReduced`, `print-lazy`, `print-seq-items`; `node-seq`, `vs-seq`, `vs-cons`, `vs-first`, `vs-next` kept, they have callers); `kernel/wasm/lazy.vs` per decision (f); the block comment (`6968-6990`) and `docs/semantics.md` §Parallel dispatch rewritten | `core.vs:1857-3291`, `3458-3619`, `4480-4830`; `kernel/wasm/lazy.vs`, `runtime.vs:4000-4007`, `serial.vs:94-117`; the docs                                                                                              | each name at 0 by grep; `grep -c 'js/Array.of' vs/src/vs/core.vs` from 10 to at most 8; `grep -c chunk vs/src/vs/core.vs` under 60 (case-sensitive); `scripts/check-import-dag` green                                                                                                                                                                                                                                                                                                                                                                                                                                                | the greps; the gate                                                                                                                        |
+
+**Lane D3 (2026-11-23 ET): the bars the plan dropped, re-derived on CP17 (pair 9556c54e) and fixed at their producer
+where it is corpus code.** Receipts: `vs/bench/runs-2026-11-23/d3/` (`before/`, `after/`); pins:
+`vs/test/vs/tatwd_d3_bars_test.vs` (on CP17: 33 passed, 4 failed — the four bars below it moves).
+
+| row                                 | bar                | the record             | re-derived on CP17                                                          | producer, change                                                                                                                                                                                                                                                                      |
+| ----------------------------------- | ------------------ | ---------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| K7: `transduce` kept, 10^6          | < 4 B / el         | 106 B (U2.1-RESULT)    | **2.12 B**, live blocks after the row in a fresh process                    | none: a CORRECTION — the 106 B was a lap's flow across rows (the next row's deferred frees land in it: the same lap reads −8.4 B here); `transduce` is F1-fused                                                                                                                       |
+| `sequence` ≤ 1.1× `transduce`, 10^6 | 1.1×               | 2.0–3.1× (U3's commit) | 14,026 / 5,667 ms = 2.47×; kept 34.6 against 2.12 B                         | `analyzer.vs` F1: `(reduce F INIT (sequence XF X))` is a site (the purity gate kept); F6 C9, which reads every reduce first and rebinds its source, reads the view as its chain (`f1-view-chain`) — without it the probe pair compiled the site unfused unless `VS_F5=0` or `VS_F6=0` |
+| `eduction`                          | (U3's view)        | —                      | 15,366 ms = 2.71×                                                           | F1: `(reduce F INIT (eduction XF… X))` is a site (no gate: Eduction.reduce is transduce)                                                                                                                                                                                              |
+| `into-xf` ≤ 1.3× `filterv-mapv`     | 1.3×               | —                      | 15,155 / 4,268 ms = 3.55×                                                   | F1: `(into [] XF X)` read as into/3's own `(persistent! (transduce XF conj! (transient []) X))`                                                                                                                                                                                       |
+| the stage runner, a held xf         | —                  | —                      | 1,000,017 class-5 blocks at 10^6                                            | `core.vs` `prog-h-hof-xfstep` walks stages by self-calls: a loop carrying an offset minted its carry scope's 128-B keep block every entry                                                                                                                                             |
+| `map-reduce-kv` / `-entries`        | < 1,024 B / entry  | 2,109 / 3,258          | 2,087 / 3,236: the key vector 1,523, the value vector 480, a MapEntry 1,155 | open — kernel port rows (`pg_hm_keys` / `pg_hm_vals` / `hamt_enum` build whole vectors; a MapEntry is a 2-slot kernel vector)                                                                                                                                                         |
+| the local multi-arity call          | ≤ 2× defn-as-value | 2.06×                  | 1,022 / 462 ns = 2.21×, 0 B a call                                          | open — kernel port (`afn_pick`'s list walk; `sv_alam`'s cons list)                                                                                                                                                                                                                    |
+| `juxt-first-sequence-mapcat`        | ≤ 1 MB             | —                      | 59 MB                                                                       | open — the view's pull does not stop an inner reduce at its quota                                                                                                                                                                                                                     |
 
 ### 7.1 The pins, by contract
 
 The rosters a unit's bar names, with the search that produced each (over `vs/test`, 2026-11-05):
 
-- *the carrier and laziness* (`grep -rl --include='*_test.vs' lazy-seq test`, 16 files): `collate_a5a2smap`,
+- _the carrier and laziness_ (`grep -rl --include='*_test.vs' lazy-seq test`, 16 files): `collate_a5a2smap`,
   `direct_core_variadic`, `l07_c14_realized`, `lazy_atom`, `lazy_map_filter`, `lazy_seq`, `macros_by_name`,
   `nnext_core`, `nth_errors`, `pkt_a3_exceptions`, `pkt_a4_lazy`, `pkt_a5_meta`, `pkt_b3_fixes`,
   `q6_knc_nth_guard_swallow`, `swap_escape`, `up1_callpath_apply_multi_arity` (all `test/vs/`);
-- *the unbounded generators* (`grep -rlE '\(range\)|\(iterate|\(repeat |\(cycle|\(repeatedly'` over the 681 `.vs`
+- _the unbounded generators_ (`grep -rlE '\(range\)|\(iterate|\(repeat |\(cycle|\(repeatedly'` over the 681 `.vs`
   files): 74 to 77 by pattern;
-- *the xf contexts* (`grep -rlE '\(transduce |\(eduction |\(sequence |\(into \[\] \('`): 23; with `\(into \S+ \(`
+- _the xf contexts_ (`grep -rlE '\(transduce |\(eduction |\(sequence |\(into \[\] \('`): 23; with `\(into \S+ \(`
   in place of the vector form, 59;
-- *realization* (`grep -rlE '\(realized\? |\(doall |\(dorun '`): 20 `_test.vs` files, 22 over all `.vs`;
-- *the chunk model and the class names*: `pkt_a4_lazy_test.vs:209-235`, `collate_a5a2smap_test.vs:105-106`,
+- _realization_ (`grep -rlE '\(realized\? |\(doall |\(dorun '`): 20 `_test.vs` files, 22 over all `.vs`;
+- _the chunk model and the class names_: `pkt_a4_lazy_test.vs:209-235`, `collate_a5a2smap_test.vs:105-106`,
   `intrinsic_callee_drift_test.vs:75`, `pkt_a6d_class_model_test.vs:31`, `pkt_a3_exceptions_test.vs:170`,
   `fin_u12_map_entries_test.vs:42-43`, `up1_value_model_test.vs:67-100`;
-- *the memory bars*: `carry_custody_test.vs`, `swap_escape_test.vs:208-215` (a realized value survives churn),
+- _the memory bars_: `carry_custody_test.vs`, `swap_escape_test.vs:208-215` (a realized value survives churn),
   `supersede_carry_scope_test.vs`, `test-xfail/vs-temporaries/lazy_seq_in_loop_unit_test.vs` (flips green at U3);
-- *the REPL*: `repl/test/lazy_test.vs`, `print_test.vs`, `output_test.vs`;
-- *the hook and the parallel shapes*: `test/vs/auto_par_fuse_test.vs:43-57` (its "inverts when the pipeline lands"
+- _the REPL_: `repl/test/lazy_test.vs`, `print_test.vs`, `output_test.vs`;
+- _the hook and the parallel shapes_: `test/vs/auto_par_fuse_test.vs:43-57` (its "inverts when the pipeline lands"
   clause retired at U5: the plain chain never gains a parallel shape), `tl_04a_transducible_classification_test.vs`,
   `fin_u6_semantics_test.vs:60-67` (`pmap` semi-lazy), the `test-xfail/auto-parallel` files (`l06_c2_auto_par_stateful`
   the `=>>` parity pin, unchanged unless decision (d) moves it; `l06_c3_pmap_semi_lazy` flips green; the
   `auto-*-fusion` and `l06_c11_cost_gate` pins retargeted with the retired scaffolding when decision (c) retires the
   hook).
+
+**Operator rulings, 2026-11-22 (ET), answering (a), (b), (c), (g), (g2), (h), (n)** — quoted verbatim where they were
+words; the multiple-choice answers named as picked:
+
+- (b) **the new chunk chain** `[items count next]` (picked).
+- (c) **retire the hook** (picked): no `->>` macroexpand-time rewrite.
+- (a) and (n) **Clojure's, both** (picked): `eduction` re-runs its transducer on every reduce; `re-seq` is a lazy cursor
+  over the matcher.
+- (g), (g2), (h), answered by correcting the question: _"Your directions somehow forgot that programs never ask to be
+  parallelized. That's why it's "auto-par-fuse". It's auto. When you read a program, are you able to tell whether or
+  not it is parallelizable? Of course you are. And I've explained to agents 100 times how scanning and optimizing code
+  works. Do you not understand how to find code that can be parallized automatically?"_ So: no parallel spelling at
+  all — not `fold`, not `^{:combiner}`, not `=>>` as a request. The analyzer proves a reduction splittable (a
+  splittable source; every stage and the step pure by `purity-infer` and the `^:pure`/`^:impure` marks; a combiner it
+  derives from the accumulation — `+` `*` `max` `min`, set `conj`, order-kept `into`/`concat`, `merge-with` over such an
+  op, disjoint `assoc`, count; no order-dependent early exit) and the compiled code decides at RUN TIME, from the
+  source's count and the core count, whether to split and at what chunk (the per-element cost against the swap cost).
+  (c)'s retirement is of the `->>` macro's guess, not of auto-parallelism: the decision moves to the analyzer's scan of
+  every reduction and the run-time split.
 
 **Open operator decisions** (each one answer; the ones a standing ruling answers are closed here, root `CLAUDE.md`
 rule 24):
@@ -894,7 +928,7 @@ rule 24):
 - (g2) the chunk rule: VSv1's `(max 1024 (ceil-div N P))` or eve's measured ten-times-swap sizing.
 - (h) closed by D1: the separability mark is `^:pure` / `^:impure` (`docs/auto-par-fuse/README.md:202`); what remains
   is whether the fold reads it at run time or the analyzer proves it.
-- (i) `random-sample`: eve's reason stands, *"random-sample's draws leave the order of one generator"*
+- (i) `random-sample`: eve's reason stands, _"random-sample's draws leave the order of one generator"_
   (`fold.cljc:26-29`), so sequential is the recommendation; the macro table's par-safe entry (`macros.vs:2662`) is
   the alternative.
 - (j) closed by rule 26: `reduced` is a typekey with its tally row, in the one kernel landing; no marker-slot

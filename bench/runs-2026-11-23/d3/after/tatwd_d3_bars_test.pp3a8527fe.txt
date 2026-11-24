@@ -1,0 +1,5 @@
+compile rc=0
+FAIL: (< ea (+ (* 11 (quot ta 10)) 65536))
+FAIL: (< sa (+ (* 11 (quot ta 10)) 65536))
+35 passed, 2 failed
+rc=0
