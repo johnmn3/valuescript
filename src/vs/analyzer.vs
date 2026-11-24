@@ -4752,6 +4752,25 @@
                  (f1-tl-rf (form-nth x 2) locals ns))
         (f1-purity x locals ns))
     :else (f1-purity x locals ns)))
+;; PAR-HOFDATA (grok/par-fused-reduce, box 2026-11-24): the first argument index a consumer never calls
+(defn f1-hof-data-from [nm n]
+  (cond
+    (or (= nm "map") (= nm "mapv") (= nm "filter") (= nm "filterv") (= nm "remove") (= nm "keep") (= nm "mapcat")
+        (= nm "map-indexed") (= nm "keep-indexed") (= nm "reduce") (= nm "reduce-kv") (= nm "some") (= nm "every?")
+        (= nm "not-any?") (= nm "not-every?") (= nm "sort-by") (= nm "group-by") (= nm "partition-by")
+        (= nm "take-while") (= nm "drop-while") (= nm "run!") (= nm "apply")) 2
+    (= nm "transduce") 3
+    (or (= nm "into") (= nm "sequence") (= nm "sort")) (- n 1)
+    :else n))
+(defn f1-hof-kids-purity [f nm locals ns]
+  (let [n (form-count f)
+        d (f1-hof-data-from nm n)]
+    (loop [i 1 v "pure"]
+      (if (< i n)
+        (let [x (form-nth f i)
+              v2 (f1-join v (if (< i d) (f1-arg-purity x locals ns) (f1-purity x locals ns)))]
+          (if (= v2 "impure") "impure" (recur (+ i 1) v2)))
+        v))))
 (defn f1-call-purity [f h locals ns]
   (let [nm (reader-symbol-name h)
         sn (reader-symbol-ns h)]
@@ -4773,8 +4792,9 @@
         (let [q (f1-qname h ns)
               v (f1-qverdict q)]
           (if (= v "pure")
-            (f1-kids-purity f 1 locals ns (if (nil? q) false
-                                              (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false)))
+            (if (if (nil? q) false (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false))
+              (f1-hof-kids-purity f (substring-from q 13) locals ns)
+              (f1-kids-purity f 1 locals ns false))
             v)))))
 ;; f in value position: "pure" | "impure" | "unknown". A symbol read is pure (a fn read is not a call of it).
 (defn f1-purity [f locals ns]
