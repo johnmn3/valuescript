@@ -10,11 +10,15 @@
 
 (defn ms [a b] (quot (- b a) 1000000))
 
-;; the emitted text: -wc-probe-inline's form over the byte loop's bindings (tb, m32, seed, mask, ctrl, slots, stride)
+;; the emitted text: -wc-probe-inline's form over the byte loop's bindings (tb, m1, m32, seed, mask, ctrl, slots, stride).
+;; THE SHAPE MATTERS: the walk binds nothing inside its loop (every test inline, the slot's address written out at each
+;; use) and "none" is the long local m1 — written with `c`, `s` and `hit` let-bound in the loop (this file's first
+;; version) the frame read `SCOPE-OPEN … first-impure=boxed-arm:mmap/i32` under VS_RUNG=why on probe pair R1c.
 (defn scan [tab kp0 kn0]
   (let [tb (long tab)
         kp (long kp0)
         kn (long kn0)
+        m1 (- (- tb tb) 1)
         m32 (- (bit-shift-left 1 32) 1)
         seed (+ 2147483647 18652614)
         mask (mmap/i32 (+ tb 8))
@@ -22,45 +26,40 @@
         slots (mmap/i32 (+ tb 36))
         stride (mmap/i32 (+ tb 20))]
     (if (if (< 0 kn) (< kn 4097) false)
-      (let [c0 (mmap/u8 kp)]
-        (if (if (= c0 58) true (if (< 2 c0) (< c0 8) false))
-          -1
-          (let [hh (loop [i 0 h seed]
-                     (if (<= (+ i 8) kn)
-                       (recur (+ i 8)
-                              (bit-and (* (bit-xor (bit-and (* (bit-xor h (bit-and (mmap/i32 (+ kp i)) m32)) 16777619) m32)
-                                                   (bit-and (mmap/i32 (+ (+ kp i) 4)) m32))
-                                          16777619)
-                                       m32))
-                       (loop [j i g h]
-                         (if (< j kn)
-                           (recur (+ j 1) (bit-and (* (bit-xor g (mmap/u8 (+ kp j))) 16777619) m32))
-                           g))))
-                h32 (bit-xor hh (unsigned-bit-shift-right hh 16))
-                tag (unsigned-bit-shift-right h32 25)]
-            (loop [idx (bit-and h32 mask) n 0]
-              (let [c (mmap/u8 (+ ctrl idx))]
-                (if (= c 128)
-                  -1
-                  (let [s (+ slots (* idx stride))
-                        hit (if (= c tag)
-                              (if (= (bit-and (mmap/i32 s) m32) h32)
-                                (if (= (mmap/i32 (+ s 8)) kn)
-                                  (let [a (mmap/i32 (+ s 4))]
-                                    (loop [e 0]
-                                      (if (<= (+ e 8) kn)
-                                        (if (= (mmap/i64 (+ a e)) (mmap/i64 (+ kp e))) (recur (+ e 8)) 0)
-                                        (loop [f e]
-                                          (if (< f kn)
-                                            (if (= (mmap/u8 (+ a f)) (mmap/u8 (+ kp f))) (recur (+ f 1)) 0)
-                                            1)))))
-                                  0)
-                                0)
-                              0)]
-                    (if (= hit 1)
-                      s
-                      (if (< n 4096) (recur (bit-and (+ idx 1) mask) (+ n 1)) -1)))))))))
-      -1)))
+      (if (if (= (mmap/u8 kp) 58) true (if (< 2 (mmap/u8 kp)) (< (mmap/u8 kp) 8) false))
+        m1
+        (let [hh (loop [i 0 h seed]
+                   (if (<= (+ i 8) kn)
+                     (recur (+ i 8)
+                            (bit-and (* (bit-xor (bit-and (* (bit-xor h (bit-and (mmap/i32 (+ kp i)) m32)) 16777619) m32)
+                                                 (bit-and (mmap/i32 (+ (+ kp i) 4)) m32))
+                                        16777619)
+                                     m32))
+                     (loop [j i g h]
+                       (if (< j kn)
+                         (recur (+ j 1) (bit-and (* (bit-xor g (mmap/u8 (+ kp j))) 16777619) m32))
+                         g))))
+              h32 (bit-xor hh (unsigned-bit-shift-right hh 16))
+              tag (unsigned-bit-shift-right h32 25)]
+          (loop [idx (bit-and h32 mask) n 0]
+            (if (= (mmap/u8 (+ ctrl idx)) 128)
+              m1
+              (if (if (= (mmap/u8 (+ ctrl idx)) tag)
+                    (if (= (bit-and (mmap/i32 (+ slots (* idx stride))) m32) h32)
+                      (if (= (mmap/i32 (+ (+ slots (* idx stride)) 8)) kn)
+                        (= 1 (loop [e 0]
+                               (if (<= (+ e 8) kn)
+                                 (if (= (mmap/i64 (+ (mmap/i32 (+ (+ slots (* idx stride)) 4)) e)) (mmap/i64 (+ kp e))) (recur (+ e 8)) 0)
+                                 (loop [f e]
+                                   (if (< f kn)
+                                     (if (= (mmap/u8 (+ (mmap/i32 (+ (+ slots (* idx stride)) 4)) f)) (mmap/u8 (+ kp f))) (recur (+ f 1)) 0)
+                                     1)))))
+                        false)
+                      false)
+                    false)
+                (+ slots (* idx stride))
+                (if (< n 4096) (recur (bit-and (+ idx 1) mask) (+ n 1)) m1))))))
+      m1)))
 
 ;; the kernel's answer for the same window: the slot, -1 (no entry), 2 (a key the table refuses)
 (defn kprobe [tab kp kn] (long (vs.ThreadUnsafePscr/probe tab kp kn)))
