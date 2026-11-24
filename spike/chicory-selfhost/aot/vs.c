@@ -7,7 +7,8 @@
  *
  *   vs [args...]
  *
- * exec: <aot>/out/vs-aot --host --inherit-env --env VSROOT=<tree> --env PWD=<cwd> --dir /::/ <front.wasm> args...
+ * exec: <aot>/out/vs-aot --host --inherit-env --env VSROOT=<tree> --env PWD=<cwd> --env VS_FRONT=<front.wasm>
+ *       --dir /::/ <front.wasm> args...
  * so the front runs native (its object built once by vs-aot's cache law and reused), reads its environment, reaches
  * the file system at `/`, runs other programs through the bridge's proc family (aot/vs-bridge.h), and its exit code
  * is this command's.
@@ -46,7 +47,8 @@
 #endif
 
 extern char **environ;
-static char ROOT[PATH_MAX], AOT[PATH_MAX], CWD[PATH_MAX], ENVROOT[PATH_MAX + 16], ENVPWD[PATH_MAX + 16];
+static char ROOT[PATH_MAX], AOT[PATH_MAX], CWD[PATH_MAX], ENVROOT[PATH_MAX + 16], ENVPWD[PATH_MAX + 16],
+            ENVFRONT[PATH_MAX + 64];
 
 static int exists(const char *p) { struct stat st; return stat(p, &st) == 0; }
 static void die(int code, const char *what, const char *detail) {
@@ -70,9 +72,13 @@ static void mkdirs(const char *path) {
   mkdir(p, 0755);
 }
 
-/* the front's argv in front of its own arguments: vs-aot, the loader options, the module */
+/* the front's argv in front of its own arguments: vs-aot, the loader options, the module. VS_FRONT names the module to
+ * the front itself: a front that runs a second process of itself (the test runner's bounded compiles, vs.main.test)
+ * starts that module, not the seed (2026-11-24: without it `vs test` compiled main_test in the seed — a front older than
+ * its --compile-core — and walled, rc 2). */
 static int front_argv(char **av, const char *front) {
   int n = 0;
+  snprintf(ENVFRONT, sizeof ENVFRONT, "VS_FRONT=%s", front);
   av[n++] = AOT;
   av[n++] = "--host";
   av[n++] = "--inherit-env";
@@ -80,6 +86,8 @@ static int front_argv(char **av, const char *front) {
   av[n++] = ENVROOT;
   av[n++] = "--env";
   av[n++] = ENVPWD;
+  av[n++] = "--env";
+  av[n++] = ENVFRONT;
   av[n++] = "--dir";
   av[n++] = "/::/";
   av[n++] = (char *) front;
@@ -88,9 +96,9 @@ static int front_argv(char **av, const char *front) {
 
 /* run the front with `args` (a 0-terminated list), stdout to `out` (0: inherited) and stderr to `err`; its exit code */
 static int run_front(const char *front, char *const args[], const char *out, const char *err) {
-  char *av[32];
+  char *av[34];
   int n = front_argv(av, front);
-  for (int i = 0; args[i] && n < 31; i++) av[n++] = args[i];
+  for (int i = 0; args[i] && n < 33; i++) av[n++] = args[i];
   av[n] = 0;
   posix_spawn_file_actions_t fa;
   posix_spawn_file_actions_init(&fa);
@@ -218,7 +226,7 @@ int main(int argc, char **argv) {
     front = cur;
   }
   if (!exists(front)) die(74, "no front", front);
-  char **av = calloc((size_t) argc + 12, sizeof *av);
+  char **av = calloc((size_t) argc + 14, sizeof *av);
   if (!av) return 71;
   int n = front_argv(av, front);
   for (int i = 1; i < argc; i++) av[n++] = argv[i];
