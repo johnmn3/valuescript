@@ -548,3 +548,31 @@ worktree; `git -C /home/user/eve …` and `cd /home/user/eve && git …` are ref
 agent's git operations must target its own worktree"), so items 1-7 cannot be committed on eve's branch from here, and
 items 8-11 wait on them (10 needs eve's commit; 8, 9 and 11 are written against 1's bytes). Not done here: any edit,
 build or test. What exists: the census above (E2, E3, E4 measured), the decision, this list.
+
+#### 7.1.6 Round 5 — VS items 7-11 (2026-11-24, from 2:11 AM ET)
+
+Merged `claude/zealous-lamport-t99phl` at `47750edbac`, then at `0a7e2f314b` (the session calling convention: its
+program_runtime.vs and boot.vs defns are in this round's inputs). Eve's bytes-scalar commit is `8e46085` (rebased from
+`af8fd4e` onto eve main `db0334c`, content unchanged). A correction to §7.1.5's heading: eve's commit is dated 07:10 UTC,
+2:10 AM ET, not 7:15 AM ET.
+
+**The change list** (rule 22: the one build input, program_runtime.vs, frozen at 2:18 AM ET before its census; the rest
+compile per test and move no record):
+
+1. Item 8, `program_runtime.vs` `$wide_bin` (edited in place; no new defn): the binary's hash image is
+   `[EE DB 28][len varint][bytes]` — the private tags 98 / 99 are gone. K1 re-encode of program_runtime (census k1 ·
+   dsl-emit · wat2wasm · kernel-encode-parity · kernel-records), `records.py check` stale 0.
+2. Item 9, `src/vs/eve_disk.vs` (a default module compiled with each program; no record): `enc-scalar`'s binary arm
+   (`enc-bin`: tag 40, the varint, the bytes by `mmap/bytes!`), `dec-value`'s tag 40 (`dec-bin`: a fresh binary of the
+   run), `eve-coll?` refuses a binary.
+3. Item 11, tests: `test/vs/eve_disk_test.vs` `binary-is-eves-bytes-scalar` (the codec bytes, a two-byte varint, read
+   back, and the HAMT key hash — each value eve's JVM's, measured); `test-hosts/eve-mmap/progs/binary_disk.vs` (under
+   vs-eve-host: binary → atom → value → the chunk's bytes node → spit → slurp-bytes, and the JVM's write read back) with
+   its JVM half `binary_disk_jvm.clj` (run from an eve checkout); `b1_binary_test` unchanged.
+4. Item 10, the re-vendor (`python3 scripts/vendor.py sync` with `deps.edn` at eve `8e46085`): committed after the probe
+   link, so the link's records and their sources agree; the eve family's re-mint is the landing's.
+5. Item 7, `specs/eve-patches/flat_io.vs`: eve's VS flat-io root, its chunk a B1 binary — for eve to commit.
+
+**The build:** the kernel leg rebuilt (`KERNEL_KEYSTREAM=1 scripts/kernel-rebuild`, fresh dir, window 160), swapped in for
+the link only; `records.py linkstream`; one `toolchain/byform-link` at the default `:direct` policy; the shipped
+`kernel.wasm` restored after. The named tests run with `VALUESCRIPT_PATH` at the probe image.
