@@ -13,7 +13,8 @@
  *   cc -o <aot>/out/test-run <aot>/test/run.c && <aot>/out/test-run [case...]
  *   cases: ops ctl exn atomics traps args-exit hot-loop tablecopy link (default: all)
  *   env: WASMTIME (default wasmtime), WASM_TOOLS (default wasm-tools), JAVA (default java), LIMIT (seconds per run,
- *        default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own)
+ *        default 60; a run past it fails with 124, timeout's code), VS_AOT_CACHE (vs-aot's own), VS_TEST_NAMED (1: every
+ *        module built named — a names file beside it: ModC --names and vs-aot's object cache)
  * The executable finds the tools beside itself (aot/out, made by aot/build.c) and the cases in ../test.
  */
 #define _GNU_SOURCE
@@ -33,7 +34,7 @@
 extern char **environ;
 static char OUT[PATH_MAX], CASES[PATH_MAX], WORK[PATH_MAX], JAR[PATH_MAX];
 static const char *WASMTIME, *WASM_TOOLS, *JAVA;
-static int LIMIT = 60, PASS, FAIL;
+static int LIMIT = 60, PASS, FAIL, NAMED;
 static char FAILED[8192];
 static char REFUSED[512];
 
@@ -129,6 +130,19 @@ static void prep(const char *m) {
   snprintf(so, sizeof so, "%s.so", m);
   snprintf(vsi, sizeof vsi, "%s.vsi", m);
   { char *a[] = {(char *) WASM_TOOLS, "parse", wat, "-o", wasm, 0}; if (run(a, 0, 0, 0) != 0) die(wat, " does not assemble"); }
+  /* VS_TEST_NAMED=1: a names file beside the module, so vs-aot builds it named (ModC --names, the object cache): three
+   * namespaces, each label twice (an ordinal), every fifth index unnamed */
+  {
+    char names[PATH_MAX + 8];
+    snprintf(names, sizeof names, "%s.names", m);
+    remove(names);
+    if (NAMED) {
+      FILE *f = fopen(names, "w");
+      if (!f) die("cannot write ", names);
+      for (int i = 0; i < 1024; i++) if (i % 5 != 4) fprintf(f, "%d\tns%d/g%d\n", i, (i / 2) % 3, i / 2);
+      fclose(f);
+    }
+  }
   /* native: vs-aot --build prints the object's path; a refusal is read from its log */
   REFUSED[0] = 0;
   remove(so);
@@ -243,6 +257,7 @@ int main(int argc, char **argv) {
   snprintf(CASES, sizeof CASES, "%s/../test", OUT);
   snprintf(WORK, sizeof WORK, "%s/test", OUT);
   WASMTIME = env_or("WASMTIME", "wasmtime");
+  NAMED = !strcmp(env_or("VS_TEST_NAMED", "0"), "1");
   WASM_TOOLS = env_or("WASM_TOOLS", "wasm-tools");
   JAVA = env_or("JAVA", "java");
   LIMIT = atoi(env_or("LIMIT", "60"));

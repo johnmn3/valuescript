@@ -14,7 +14,12 @@
  * The cache law (PROVIDER-SPEC P2): a module's artifacts live under <cache>/<key>,
  * key = sha256("toolchain:<id>\nmodule:<sha256 of the module>\n"); the toolchain id hashes every input of the C a
  * module becomes except the module — the emitter's source (emit-c/spike/modc/ModC.java), the ABI header (vsmod.h),
- * the Endive jar's pin and the split — so a changed input is a new key, never a stale hit. Tiers, cheapest first:
+ * the Endive jar's pin and the split — so a changed input is a new key, never a stale hit. A module with the link's
+ * names file beside it (<stem>.names for <stem>.wasm) is built named (ModC --names; C2, STATUS.md "C2: the incremental
+ * native build"): the names file's hash joins the key ("names:<sha256>\n"), and every emitted file is self-contained,
+ * so each object is cached by its file's text — <cache>/.objects/<host>.<recipe8>/<sha256 of vsmod.h, the recipe and
+ * the text>.o — and a module that shares files with one built before compiles only the files that changed.
+ * Tiers, cheapest first:
  *   1. <key>/<host>.<recipe8>/module.so   the native object: exec the loader (vs-load beside this executable) on it
  *   2. <key>/c/BUILD                       the universal C: each .c compiled by this host's cc, VS_AOT_JOBS at once
  *                                          (default the online CPUs), one link, published by rename; the directory is
@@ -326,7 +331,7 @@ static int ensure_jar(const char *cache, char *jar, size_t jarn, const char *log
 }
 
 /* ---- tier 3: the module compiler (Endive + the C emitter) -> the universal C ---- */
-static void emit_c(const char *wasm, const char *cache, const char *keydir, const char *tid) {
+static void emit_c(const char *wasm, const char *names, const char *cache, const char *keydir, const char *tid) {
   char tc[4200], lib[4300], jar[4400], src[4300], srchex[65], cls[4400], clsclass[4500],
        clstmp[4500], lock[4300], tmp[4300], cdir[4400], log[4400], modc[4500], hdr[4400], hdrcp[4500], build[4500],
        failed[4300], failedlog[4400], wasmhex[65];
@@ -380,7 +385,7 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
     snprintf(out, sizeof out, "%s/module.c", cdir);
     t = now_ms();
     char *argv[] = {(char *) (java && *java ? java : "java"), "-Xss64m", "-cp", cp, "spike.modc.ModC", (char *) wasm,
-                    out, "--split", SPLIT, 0};
+                    out, "--split", SPLIT, names ? "--names" : 0, (char *) names, 0};
     if (!run(argv, log, 1) || !exists(out)) { ok = 0; logf_(log, "vs-aot: emit-c refused or failed on %s%.0f\n", wasm, 0); }
     else logf_(log, "vs-aot: emit-c with the JVM's start (%s), %.0f ms\n", wasm, now_ms() - t);
   }
@@ -393,7 +398,12 @@ static void emit_c(const char *wasm, const char *cache, const char *keydir, cons
     snprintf(build, sizeof build, "%s/BUILD", cdir);
     f = fopen(build, "w");
     sha_file(wasm, wasmhex);
-    if (f) { fprintf(f, "toolchain %s\nmodule %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, SPLIT, now_ms() - t0); fclose(f); }
+    if (f) {
+      char nhex[65] = "-";
+      if (names) sha_file(names, nhex);
+      fprintf(f, "toolchain %s\nmodule %s\nnames %s\nsplit %s\nbuilt in %.0f ms\n", tid, wasmhex, nhex, SPLIT, now_ms() - t0);
+      fclose(f);
+    }
     mkdirs(keydir);
     {
       char final[4400];
@@ -464,10 +474,28 @@ static char **list_c(const char *dir, int *count) {
   *count = n;
   return v;
 }
-static void compile_native(const char *cdir, const char *hostdir, const char *obj) {
-  char tmpdir[4600], tmpobj[4600], log[4700];
-  char **srcs, **objs;
-  int n, jobs, bad = -1, next = 0, running = 0;
+/* the object cache's key of one self-contained file: sha256 of the ABI header it includes, the recipe and its text */
+static int obj_key(const char *src, const char *hhex, const char *rhex, char out[65]) {
+  FILE *f = fopen(src, "rb");
+  unsigned char buf[65536];
+  size_t k;
+  char head[300];
+  sha256 s;
+  if (!f) return 0;
+  sha_init(&s);
+  snprintf(head, sizeof head, "vsmod.h:%s\nrecipe:%s\n", hhex, rhex);
+  sha_update(&s, head, strlen(head));
+  while ((k = fread(buf, 1, sizeof buf, f)) > 0) sha_update(&s, buf, k);
+  fclose(f);
+  sha_hex(&s, out);
+  return 1;
+}
+
+/* objcache (a named build): each file's object is looked up in, and published to, <cache>/.objects/<host>.<recipe8> */
+static void compile_native(const char *cdir, const char *hostdir, const char *obj, const char *objcache) {
+  char tmpdir[4600], tmpobj[4600], log[4700], hhex[65], rhex[65];
+  char **srcs, **objs, **fin;
+  int n, jobs, bad = -1, next = 0, running = 0, hits = 0;
   double t0 = now_ms(), t1;
   pid_t *pid;
   srcs = list_c(cdir, &n);
@@ -478,22 +506,45 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   mkdirs(tmpdir);
   snprintf(log, sizeof log, "%s/cc.log", tmpdir);
   objs = calloc(n, sizeof *objs);
+  fin = calloc(n, sizeof *fin);
   pid = calloc(n, sizeof *pid);
-  if (!objs || !pid) die(71, "memory", "out of memory");
+  if (!objs || !fin || !pid) die(71, "memory", "out of memory");
+  if (objcache) {
+    char h[4500];
+    snprintf(h, sizeof h, "%s/vsmod.h", cdir);
+    if (!sha_file(h, hhex)) die(73, "compile: the ABI header", h);
+    recipe_hash(rhex);
+    mkdirs(objcache);
+  }
   snprintf(tmpobj, sizeof tmpobj, "%s/module.tmp%ld.so", hostdir, (long) getpid());
   jobs = jobs_default();
   if (jobs > n) jobs = n;
-  fprintf(stderr, "vs-aot: compiling %d C files for " HOST ", %d at a time (once per module and host)\n", n, jobs);
+  if (objcache) { /* the cached objects: a hit is linked from the cache; a miss compiles to <key>.o.tmp.<pid> */
+    for (int i = 0; i < n; i++) {
+      char src[4600], key[65];
+      size_t m = strlen(objcache) + 90;
+      snprintf(src, sizeof src, "%s/%s", cdir, srcs[i]);
+      if (!obj_key(src, hhex, rhex, key)) die(73, "compile: read", src);
+      fin[i] = malloc(m);
+      if (!fin[i]) die(71, "memory", "out of memory");
+      snprintf(fin[i], m, "%s/%s.o", objcache, key);
+      if (exists(fin[i])) { objs[i] = xstrdup(fin[i]); hits++; }
+    }
+  }
+  fprintf(stderr, "vs-aot: %d C files for " HOST ": %d from the object cache, %d to compile, %d at a time\n", n, hits,
+          n - hits, jobs);
   /* the largest files are listed first by the emitter's names (big*, then the main file, then the parts): start them
    * first so the longest compile is not the last to begin */
   for (;;) {
     while (bad < 0 && next < n && running < jobs) {
       char src[4600], inc[4500];
       size_t len = strlen(srcs[next]) - 2;
-      size_t m = strlen(tmpdir) + len + 8;
+      size_t m = (fin[next] ? strlen(fin[next]) : strlen(tmpdir) + len) + 32;
+      if (objs[next]) { next++; continue; } /* from the object cache */
       objs[next] = malloc(m);
       if (!objs[next]) die(71, "memory", "out of memory");
-      snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
+      if (fin[next]) snprintf(objs[next], m, "%s.tmp.%ld", fin[next], (long) getpid());
+      else snprintf(objs[next], m, "%s/%.*s.o", tmpdir, (int) len, srcs[next]);
       snprintf(src, sizeof src, "%s/%s", cdir, srcs[next]);
       snprintf(inc, sizeof inc, "-I%s", cdir);
       char *argv[] = {(char *) cc_name(), COMP_FLAGS, inc, src, "-o", objs[next], 0};
@@ -510,7 +561,12 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
       if (pid[k] == p) {
         pid[k] = 0;
         running--;
-        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0) && bad < 0) bad = k;
+        if (!(WIFEXITED(st) && WEXITSTATUS(st) == 0)) { if (bad < 0) bad = k; }
+        else if (fin[k]) { /* publish into the object cache, then link from it */
+          if (rename(objs[k], fin[k]) != 0 && !exists(fin[k]) && bad < 0) bad = k;
+          free(objs[k]);
+          objs[k] = xstrdup(fin[k]);
+        }
         break;
       }
   }
@@ -531,23 +587,32 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   }
   if (bad >= 0) {
     fprintf(stderr, "vs-aot: %s failed (%s); log %s\n", bad < n ? "compile" : "link", bad < n ? srcs[bad] : tmpobj, log);
+    for (int i = 0; i < n; i++) if (fin[i] && objs[i] && strcmp(objs[i], fin[i])) remove(objs[i]); /* a .tmp left */
     remove(tmpobj);
     exit(73);
   }
   if (rename(tmpobj, obj) != 0 && !exists(obj)) die(73, "link: publish", obj);
-  for (int i = 0; i < n; i++) { if (objs[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); }
+  for (int i = 0; i < n; i++) { if (objs[i] && !fin[i]) remove(objs[i]); free(srcs[i]); free(objs[i]); free(fin[i]); }
   remove(log);
   rmdir(tmpdir);
-  free(srcs); free(objs); free(pid);
+  free(srcs); free(objs); free(fin); free(pid);
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
 }
 
 /* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj` ---- */
 static void native_object(const char *wasm, char *obj, size_t objn) {
-  char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512];
+  char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
+       names[4200], nhex[65], objcache[4300];
+  size_t wl = strlen(wasm);
+  int named = 0;
   if (!sha_file(wasm, mhex)) die(66, "module", wasm);
+  if (wl > 5 && wl < sizeof names && !strcmp(wasm + wl - 5, ".wasm")) { /* the link's names file beside the module */
+    snprintf(names, sizeof names, "%.*s.names", (int) (wl - 5), wasm);
+    named = exists(names) && sha_file(names, nhex);
+  }
   toolchain_id(tid);
-  snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
+  if (named) snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\nnames:%s\n", tid, mhex, nhex);
+  else snprintf(line, sizeof line, "toolchain:%s\nmodule:%s\n", tid, mhex);
   sha_str(line, key);
   cache_dir(cache, sizeof cache);
   snprintf(keydir, sizeof keydir, "%s/%s", cache, key);
@@ -566,12 +631,13 @@ static void native_object(const char *wasm, char *obj, size_t objn) {
       exit(72);
     }
     fprintf(stderr, "vs-aot: building module %.12s (key %.12s) ahead of time\n", mhex, key);
-    emit_c(wasm, cache, keydir, tid);
+    emit_c(wasm, named ? names : 0, cache, keydir, tid);
   }
   {
     char cdir[4300];
     snprintf(cdir, sizeof cdir, "%s/c", keydir);
-    compile_native(cdir, hostdir, obj);
+    snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
+    compile_native(cdir, hostdir, obj, named ? objcache : 0);
   }
 }
 
