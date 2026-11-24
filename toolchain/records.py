@@ -719,7 +719,14 @@ def units_of(sdir, out, reqsrc, every=False):
                         u['idxs'] = stay; u['r0'] = stay[0]; u['nr'] = len(stay)
                     else:   # nothing of its own left but closures: they travel with the first moved name
                         moved_out.setdefault(next(iter(go)), []).extend(stay); continue
-                if u.get('req') not in vreqs.get(u['name'], ()) and isinstance(u.get('req'), int):
+                # only a FN definition is framed by reach (THE DEFERRED EMIT defers fn roots alone): a value def no V row
+                # names — a defprotocol's `<P>--vs-t--<m>` table, a deftype's `--vs-shape` — was analyzed where its form's
+                # request emitted it and stays there. MEASURED (the eve family, 2026-11-23): eve.flat.chunk's IHandlePos /
+                # IRecordInfo / IMapSource tables went to the `(declare …)` form (the earliest chunk request naming them, via
+                # ->Flat*'s lifted closures), ahead of their protocol's atom def: 9 install traps (`@`)
+                own = next((i for i in (u.get('idxs') or range(u['r0'], u['r0'] + u['nr'])) if recs[i]['name'] == u['name']), None)
+                if u.get('req') not in vreqs.get(u['name'], ()) and isinstance(u.get('req'), int) \
+                        and (own is None or recs[own]['kind'] in (1, 3, 4)):
                     # the unit's own definition, framed by reach in a request that did not analyze it
                     tgt = home_req(u['name'], u.get('idxs') or list(range(u['r0'], u['r0'] + u['nr'])))
                     if tgt is not None and tgt in reqsrc and tgt != u['req']:
@@ -1318,6 +1325,7 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
     SESSION's cache hit on its source stores its template (boot.vs ses_tmpl); only for a builder whose boot reads tag 9
     (session-start.py asks its .names sidecar for program/iltmpl — an older boot answers an unknown tag with an E row)"""
     b = bytearray(b'VSRB\x01'); nrec = nleaf = 0; nent = 0; ntpl = 0; lf = []
+    defat = {}; preg = []   # a name -> its LAST defining module (the one boot.vs ses_sup keeps) · ptab-reg statements
     tset = template_names(root) if templates else set()
     for form, n in enumerate(names if keep_order else order_defs(root, names)):
         d = def_dir(root, n); r = read_record(d)
@@ -1337,6 +1345,8 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
             for leaf, ss in zip(lv, sites):
                 b += enc_u(len(leaf)) + leaf + enc_u(len(ss)) + b''.join(enc_u(o) for o in ss)
             b += enc_u(len(mod)) + mod; nrec += 1; nleaf += len(lv)
+            if mod_kind(m) in (1, 2, 3, 4) and mod_name(m, r): defat[mod_name(m, r)] = nrec
+            elif mod_kind(m) == 0 and lv and b'vs.core/prog-h-ptab-reg!' in lv: preg.append((nrec, lv[0].decode('latin1')))
             if m.get('arity'): b += enc_u(10) + enc_u(m['arity'] | (0x10000 if m.get('rest') else 0))   # THE ARMS: the arm count (+ 64), | 65536 a rest def; boot ses_install's tag 10
         for m, _, _, _ in mods:
             if m.get('cid'):
@@ -1351,6 +1361,12 @@ def cmd_bundle(root, outp, names, templates=False, keep_order=False, keep_drophc
                 for dep in deps: x = dep.encode('latin1'); b += enc_u(len(x)) + x
                 nent += 1
                 if r['name'] in tset: b += enc_u(9) + enc_u(len(nm)) + nm; ntpl += 1
+    # A PROTOCOL TABLE REGISTERED AHEAD OF ITS PROTOCOL (eve's install bundle): the statement swaps an unbound protocol
+    # and throws at `inst` — refused here, loudly (2026-11-23: 9 of 131 in the eve family, records.py write's reach rule)
+    late = [(k, p) for k, p in preg if defat.get(p, 1 << 30) > k]
+    if keep_drophc and late:
+        raise SystemExit(f'RECORDS-BUNDLE: {len(late)} protocol-table registrations ahead of their protocol\'s def (first '
+                         f'{late[0][1]}, module {late[0][0]}) — records.py write filed them under an earlier form')
     if lf:
         raise SystemExit(f'RECORDS-BUNDLE: {len(lf)} link-flavored fn modules (first {lf[0]}) — re-mint their sources with '
                          'toolchain/eve-mint (loader flavor: invoke.d0-d3)')
