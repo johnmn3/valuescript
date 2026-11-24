@@ -645,18 +645,53 @@
   (str op " " rid " " (count payload) "\n" payload))
 
 (defn harvest-requests
-  "[stream-bytes mapping] for the harvest of files [[base forms-text-bytes logical] …]: `inst bundle.vsrb` (id 1), per
-   file `eval` of its ns form and `load` of its base name (the load's id maps its records: `<id>=<logical>:<base>`), then
-   `dump`. The re-presented stale forms session-start.py would send between inst and the first file are none: every
-   stale file is harvested (its closure is added to the specs) and a harvested file is never re-presented"
+  "[stream-bytes mapping requests] for the harvest of files [[base forms-text-bytes logical] …]: `inst bundle.vsrb` (id
+   1), per file `eval` of its ns form and `load` of its base name (the load's id maps its records:
+   `<id>=<logical>:<base>`), then `dump`; requests the [op id] of each, in order. The re-presented stale forms
+   session-start.py would send between inst and the first file are none: every stale file is harvested (its closure is
+   added to the specs) and a harvested file is never re-presented"
   [files]
-  (loop [fs files rid 2 out [(request "inst" 1 "bundle.vsrb")] mapping []]
+  (loop [fs files rid 2 out [(request "inst" 1 "bundle.vsrb")] mapping [] reqs [["inst" 1]]]
     (if (empty? fs)
-      [(b/join-bytes (conj out (request "dump" rid ""))) mapping]
+      [(b/join-bytes (conj out (request "dump" rid ""))) mapping (conj reqs ["dump" rid])]
       (let [[base ns logical] (first fs)]
         (recur (rest fs) (+ rid 2)
                (conj out (request "eval" rid ns) (request "load" (inc rid) base))
-               (conj mapping (str (inc rid) "=" logical ":" base)))))))
+               (conj mapping (str (inc rid) "=" logical ":" base))
+               (conj reqs ["eval" rid] ["load" (inc rid)]))))))
+
+(def ^:private term-tags {"stat" "S" "inst" "IE" "eval" "D" "load" "D" "quit" "D" "dump" "D"})
+
+(defn- terminal?
+  "does row end request [op rid]? (session-start.py Session.request: its first byte one of the op's terminal tags, its
+   second space-separated field the id)"
+  [row op rid]
+  (and (> (count row) 0)
+       (has-byte? (get term-tags op) (vs.core/rt-str-byte-at row 0) 0)
+       (let [f (split-on row 32)] (and (> (count f) 1) (= (second f) (str rid))))))
+
+(defn answer-rows
+  "a session's stdout cut into each request's rows, as session-start.py's Session.request reads them from the stream
+   (a line each, its newline dropped; a request's rows run through the first row that ends it): {:rows [[row …] …]}, and
+   :missing [op rid] for the first request the output ends before answering"
+  [out reqs]
+  (let [lines (text-lines out) n (count lines)]
+    (loop [i 0 rs reqs acc []]
+      (if (empty? rs)
+        {:rows acc}
+        (let [[op rid] (first rs)
+              j (loop [j i] (cond (>= j n) -1 (terminal? (nth lines j) op rid) j :else (recur (inc j))))]
+          (if (< j 0)
+            {:rows acc :missing [op rid]}
+            (recur (inc j) (rest rs) (conj acc (subvec lines i (inc j))))))))))
+
+(defn rm-tree!
+  "removes directory p and everything under it (shutil.rmtree, errors ignored)"
+  [p]
+  (doseq [x (list-dir p)]
+    (let [q (join p x)] (if (dir? q) (rm-tree! q) (wasi/path-unlink-file q))))
+  (wasi/path-remove-directory p)
+  nil)
 
 (defn e-rows "the rows of a session's output that are E rows" [rows] (vec (filter (fn [r] (starts? r "E ")) rows)))
 

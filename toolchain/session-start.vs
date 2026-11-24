@@ -10,28 +10,29 @@
          the plan as JSON (session-start.py's `--no-cwasm prepare`, byte for byte but for total_s and the bundle's
          temporary name). Starts nothing.
      session-start --root <dir> [opts] harvest <path>=<logical>…
-         THE LANE LOOP's build side: refuse an eve-closure source, a file that defines a name twice or has no ns form;
-         add every file the stamps' closure reaches (HARVEST-CLOSURE); select the bundle; lay out the work dir (the
-         bundle as bundle.vsrb, each file under its base name) and write <work>/requests — the bytes THE SESSION reads on
-         its stdin: `inst bundle.vsrb`, per file `eval` of its ns form and `load` of its base name, `dump` — and
-         <work>/harvest.plan, the records sequence its rows then go through (write · stamps · check).
-     session-start harvest-check <work> [written]
-         <work>/harvest.rows, THE SESSION's answer: REFUSED on any E row (a mint requires 0, the first ten printed);
-         else the records write is named (exit 3) — and once it ran (`written`), the stamps and the check run here,
-         in-process (vs.toolchain.records), and the HARVEST line (session-start.py's, with the check's counts).
+         THE LANE LOOP (session-start.py `--no-cwasm harvest`): refuse an eve-closure source, a file that defines a name
+         twice or has no ns form; add every file the stamps' closure reaches (HARVEST-CLOSURE); select the bundle; lay
+         out the work dir (the bundle as bundle.vsrb, each file under its base name); spawn THE SESSION as
+         session-start.py does (`wasmtime run <flags> --dir <work>::/ [--wt] <builder> session [--word…] session.vs`)
+         through vs.host's proc family, its request stream (`inst bundle.vsrb`, per file `eval` of its ns form and
+         `load` of its base name, `dump`) on stdin and its rows into <work>/session.out; keep the rows session-start.py
+         keeps (<work>/harvest.rows); refuse on any E row (a mint requires 0, the first ten printed); else records
+         write · stamps · check in-process (vs.toolchain.records) and the HARVEST line. The work dir is removed unless
+         --work or --keep-work names it kept.
 
    Options: --builder <wasm> (default <root>/vs/src/vs/kernel/wasm/valuescript.wasm) · --records <dir> (default
    <root>/vs/records) · --ns <ns> (repeatable) · --cache <dir> (else VS_SESSION_CACHE, XDG_CACHE_HOME/vs-session,
-   HOME/.cache/vs-session) · --work <dir> (else <cache>/work/work-<ms>) · --no-cwasm (accepted: the builder's image
-   is the boot's, not this tool's). <root> is the layout root holding vs/ (session-start.py's REPO).
+   HOME/.cache/vs-session) · --work <dir> (else <cache>/work/work-<ms>) · --keep-work · --word <w> (repeatable: a
+   posture word of the session) · --wt <words> (wasmtime flags) · --no-cwasm (accepted; the builder's .wasm always
+   runs: THE IMAGE, its precompiled form, is looked up by scripts/wasm-image, not ported). <root> is the layout root
+   holding vs/ (session-start.py's REPO). Run under a host that serves vs.host's :proc family:
+   `vs-aot --host --dir /::/ session-start.wasm …`.
 
-   NOT HERE — host capabilities, named for the host that provides them (BUILD-CUTOVER C2, the C launcher): starting
-   THE SESSION (`<builder> session session.vs`, <work> preopened as `/`, stdin <work>/requests, stdout rows into
-   <work>/harvest.rows), the builder's precompiled image, the exec / serve modes; and the records write (records.py
-   write — vs.toolchain.records once records.vs carries it). Exit 0 · 1 refused (the reason on stderr) · 2 usage ·
-   3 a host step is needed (named)." {:vs/lang true}
+   NOT HERE: the exec / serve modes (an interactive session) and THE IMAGE lookup. Exit 0 · 1 refused (the reason on
+   stderr) or the records check stale · 2 usage." {:vs/lang true}
   (:require [vs.toolchain.session :as s]
-            [vs.toolchain.records :as records]))
+            [vs.toolchain.records :as records]
+            [vs.host :as host]))
 
 (defn- err [& xs] (binding [*out* *err*] (println (apply str xs))))
 
@@ -40,7 +41,7 @@
   [code & xs]
   (throw (ex-info (apply str xs) {:exit code})))
 
-(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] prepare | harvest <path>=<logical>… · session-start harvest-check <work> [written]"))
+(defn- usage [] (die 2 "usage: session-start --root <dir> [--builder w] [--records d] [--ns n]… [--cache d] [--work d] [--keep-work] [--word w]… [--wt words] prepare | harvest <path>=<logical>…"))
 
 (def value-opts #{"root" "builder" "records" "ns" "cache" "work" "word" "wt"})
 
@@ -87,7 +88,23 @@
      :records (or (get o "records") (s/join root "vs/records"))
      :ns (or (get o "ns") ["vs.core"])
      :cache (cache-dir o)
-     :work (get o "work")}))
+     :work (get o "work")
+     :keep-work (get o "keep-work")
+     :wt (or (get o "wt") "")
+     :word (or (get o "word") [])}))
+
+(def wflags ["-W" "exceptions=y" "-W" "shared-memory=y" "-W" "threads=y" "-W" "max-wasm-stack=67108864"])
+
+(defn- words "str.split(): the whitespace-separated words of t" [t]
+  (vec (remove (fn [w] (= w "")) (mapcat (fn [x] (s/split-on x 9)) (s/split-on t 32)))))
+
+(defn- find-wasmtime
+  "session-start.py find_wasmtime: wasmtime on PATH, else ~/.local/bin/wasmtime when it exists, else the bare name"
+  []
+  (let [path (or (System/getenv "PATH") "") home (System/getenv "HOME")
+        hit (some (fn [d] (let [f (s/join (if (= d "") "." d) "wasmtime")] (when (s/exists? f) f))) (s/split-on path 58))
+        local (when home (s/join home ".local/bin/wasmtime"))]
+    (or hit (when (and local (s/exists? local)) local) "wasmtime")))
 
 (defn- partition! [c closure?] (s/partition-set (:records c) (:vsdir c) (:ns c) (:cache c) closure?))
 
@@ -182,48 +199,50 @@
                             _ (when (nil? ns) (die 1 "harvest: " path " has no (ns …) form"))]
                         [base ns logical]))
                     specs)
-        [stream mapping] (s/harvest-requests files)
-        minter (s/sha (slurp (:builder c)))
-        rows (s/join work "harvest.rows")
-        steps [(apply str "write " work " " rows " " (:records c) (concat (map (fn [m] (str " " m)) mapping) [(str " --minter=" minter)]))
-               (str "stamps " (:records c))
-               (str "check " (:records c))]]
-    (spit (s/join work "requests") stream)
-    (spit (s/join work "harvest.plan")
-          (apply str (str "files " (apply str (interpose " " (map (fn [sp] (second (spec-parts sp))) specs))) "\n")
-                 (str "minter " minter "\n") (str "vsdir " (:vsdir c) "\n") (str "root " (:records c) "\n")
-                 (map (fn [x] (str "records " x "\n")) steps)))
-    (println (str "SESSION: " (:builder c) " session session.vs · " work " as / · stdin " (s/join work "requests") " ("
-                  (+ 2 (* 2 (count files))) " requests, " (count stream) " B) · stdout rows -> " rows))
-    (doseq [x steps] (println (str "RECORDS: " x)))))
-
-(defn- harvest-check
-  "THE SESSION's rows judged (session-start.py mode_harvest after its session): any E row refuses; else the records
-   write (records.py's, named: exit 3) and, once it ran, records stamps and records check in-process — their lines on
-   stdout as records.py prints them — and the HARVEST line, stale counting every RECORDS-STALE line (cmd_check's
-   stale + why) and doubled every RECORDS-DOUBLED line"
-  [work written?]
-  (let [plan (s/text-lines (slurp (s/join work "harvest.plan")))
-        field (fn [k] (some (fn [l] (when (s/starts? l (str k " ")) (subs l (inc (count k))))) plan))
+        [stream mapping reqs] (s/harvest-requests files)
+        _ (spit (s/join work "requests") stream)
+        ;; THE SESSION, spawned as session-start.py start_session spawns it (the builder's .wasm: --no-cwasm), the whole
+        ;; request stream on its stdin and its rows into a file — no interleaving: every request is known before the first
+        ;; answer, as session-start.py also sends each one whatever the last answered
+        r (host/proc-run (vec (concat [(find-wasmtime) "run"] wflags ["--dir" (str work "::/")] (words (:wt c))
+                                      [(:builder c) "session"] (:word c) ["session.vs"]))
+                         {:in :text :in-text stream
+                          :out :file :out-file (s/join work "session.out")
+                          :err :file :err-file (s/join work "session.err")})
+        {:keys [rows missing]} (s/answer-rows (slurp (s/join work "session.out")) reqs)
+        inst (first rows)
+        _ (when (and missing (empty? rows))
+            (die 1 "session ended during " (first missing) " " (second missing) " (rc=" (:exit r) ")"))
+        _ (when (or (some (fn [x] (s/starts? x "E")) inst) (not (some (fn [x] (s/starts? x "I")) inst)))
+            (die 1 "inst refused: [" (apply str (interpose ", " (map (fn [x] (str "'" x "'")) inst)))
+                 "] (session stderr in " work "/session.err)"))
+        _ (err "START " (s/json [:object "fresh" (count (:fresh p)) "stale" (count (:stale p)) "builtin" (count (:builtin p))
+                                 "partition_s" [:seconds partition-ms] "bundle_s" [:seconds bundle-ms]]
+                                nil 0))
+        _ (when missing (die 1 "session ended during " (first missing) " " (second missing) " (rc=" (:exit r) ")"))
+        kept (vec (apply concat (rest rows)))
         out (s/join work "harvest.rows")
-        errs (s/e-rows (s/text-lines (slurp out)))]
-    (when (seq errs)
-      (doseq [r (take 10 errs)] (println r))
-      (println (str "HARVEST: REFUSED · " (count errs) " E rows (a mint requires 0) · rows " out))
-      (die 1))
-    (when-not written?
-      (die 3 "session-start: NEEDS records write " (field "records write") " (records.py write; vs.toolchain.records once records.vs"
-           " carries it), then: session-start harvest-check " work " written"))
-    (let [vsdir (field "vsdir") root (field "root")
-          _ (records/stamps vsdir root)
-          report (with-out-str (records/check vsdir root nil))
-          lines (s/text-lines report)
-          st (count (filter (fn [l] (s/starts? l "RECORDS-STALE ")) lines))
-          db (count (filter (fn [l] (s/starts? l "RECORDS-DOUBLED ")) lines))]
-      (print report)
-      (println (str "HARVEST: " (field "files") " · minter " (subs (field "minter") 0 16) " · "
-                    (if (and (= st 0) (= db 0)) "stale 0" (str "stale " st " doubled " db))))
-      (when (not (and (= st 0) (= db 0))) (die 1)))))
+        _ (spit out (str (apply str (interpose "\n" kept)) "\n"))
+        errs (s/e-rows kept)]
+    (if (seq errs)
+      (do (doseq [x (take 10 errs)] (println x))
+          (println (str "HARVEST: REFUSED · " (count errs) " E rows (a mint requires 0) · rows " out))
+          (die 1))
+      (let [minter (s/sha (slurp (:builder c)))
+            vanames (System/getenv "RECORDS_VANAMES")
+            _ (records/write (:vsdir c) work out (:records c) (conj mapping (str "--minter=" minter))
+                             (when (and vanames (not= vanames "")) vanames))
+            _ (records/stamps (:vsdir c) (:records c))
+            report (with-out-str (records/check (:vsdir c) (:records c) nil))
+            lines (s/text-lines report)
+            st (count (filter (fn [l] (s/starts? l "RECORDS-STALE ")) lines))
+            db (count (filter (fn [l] (s/starts? l "RECORDS-DOUBLED ")) lines))]
+        (print report)
+        (println (str "HARVEST: " (apply str (interpose " " (map (fn [sp] (second (spec-parts sp))) specs)))
+                      " · minter " (subs minter 0 16) " · "
+                      (if (and (= st 0) (= db 0)) "stale 0" (str "stale " st " doubled " db))))
+        (when (and (not (:keep-work c)) (nil? (:work c))) (s/rm-tree! work))
+        (when (not (and (= st 0) (= db 0))) (die 1))))))
 
 (defn- main [args]
   (let [parsed (parse-args args)
@@ -233,8 +252,6 @@
     (cond
       (= mode "prepare") (if (= (count pos) 1) (prepare (config opts)) (usage))
       (= mode "harvest") (harvest (config opts) (vec (rest pos)))
-      (and (= mode "harvest-check") (= (count pos) 2)) (harvest-check (second pos) false)
-      (and (= mode "harvest-check") (= (count pos) 3) (= (get pos 2) "written")) (harvest-check (second pos) true)
       :else (usage))))
 
 (let [code (try (main (vec *command-line-args*)) 0
