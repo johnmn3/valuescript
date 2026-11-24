@@ -80,3 +80,13 @@ claimed here.
    (program_runtime, needs the kernel/runtime re-encode and a land) would make them the same as ASCII.
 4. Lone-`\r` files fall back to one readLine a line (still the fast text path, but no batch).
 5. Per line, the remaining cost is the generic seq/reduce step (≈1.5–4 µs), items 1/3/4's work.
+
+## Ported to grok/fast-lines-z (2026-11-24, on claude/zealous-lamport-t99phl @ 6d7de39c9f)
+- Both lane commits cherry-picked. One conflict: BufferedReader.vs — the tip's `str` alias and its
+  `(dm ...)` method wrappers kept; the lane's `-readLines` registration added; the lane's one
+  `cstr/split-lines` call renamed to the tip's alias.
+- 1brc commit 3d618aad00 (64-bit file size/offset) was NOT carried: its core.vs half (fr-u64, built by
+  *256 + byte, never the ToInt32 shift rows) is already on the integration tip, and its analyzer half
+  lived in the ROW template text the tip deleted. The >4 GiB item below proceeds on the tip as-is.
+- c6c2362dd0 (stale vans.threads.wasm) touches only the 1brc Mac bar-runner script; no lane source
+  needs it. Flagged to stream 1 rather than carried.
