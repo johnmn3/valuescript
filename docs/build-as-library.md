@@ -399,3 +399,55 @@ form) and `--serial` — stdout and stderr identical with the walls and each sid
 vs-aot's first native build, 4 lines); the four product trees, root-serial (446 files each), files.json,
 serial-rows.json and the dumps (but the sessions' own ses.out / ses.err) identical. Still exit 3: `--partition`
 (plan2's probes, run2, merge2, verify).
+
+**`vs-build build` and `vs-build eve-mint` (2026-11-23, 10:05 PM ET).** `vs-build build <tree> [--plan] [--jobs N]
+[--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]` is toolchain/vs-build's run: the stale set by the
+in-process check, the kernel leg (kernel-encode compiled once, then per stale port kernel-census K1 on N jobs → dsl-emit
+
+- wat2wasm → kernel-encode-parity → kernel-records, spawned with their env) beside the corpus leg (session-start.vs's
+  harvest under the native host, `VS_HOST_CMD`, default `vs-aot --host --inherit-env --dir /::/`), the check, then
+  linkstream in process, byform-link, byform-land, the nine files, the callees and the named tests. Identity (`b2.sh` in
+  the scratchpad): two copies of this tree, `wasm_numtype.vs`'s `root-machine-type` given one more space inside the
+  form; `toolchain/vs-build` against `vs-build build`: the records trees identical (`diff -r`, 96,482 files), stdout
+  identical with the clock masked (`stale set: 1 records in 1 files`, `HARVEST: src/vs/jit/wasm_numtype.vs · minter
+  a1e26109de831770 · stale 0`), the check line identical (`definitions 15261 · stale 0 · doubled 0 …`). Not exercised
+  here: the kernel leg's census (no port stale), `--link` / `--land` / `--kernel` / `--tests` (a link and a land). Walls:
+  bash 39 s; `.vs` 9 min 46 s, of which compiling session-start.wasm and the native builds of both tools (first run).
+
+`vs-build eve-mint <tree> <list> <out-root> [<work>]` is toolchain/eve-mint: the request stream (records.py
+split_forms, one form a request, `e<i>_f<j>_<base>`, `emit`, `dump`), the session spawned as eve-mint spawns it
+(`vs-embed --exec-load abi [--cwasm] --dir <r0>::/ <image> session lazy macros library e000.vs`), the E-row and dump
+refusals, the family's records removed from <out-root>, then write `--forms --minter` (RECORDS_VANAMES), stamps and
+check in process. Identity (`e1.sh`, both over copies whose vs-embed is a stub that answers nothing): the first 10
+eve-closure files — request stream byte-identical (252 requests), 250 form files identical, stderr identical masked;
+the whole closure — 128 sources, 3,378 requests, 114,979 B identical, 3,376 form files identical. NOT RUN: the
+10-file mint by both into copies (`diff -r`): no dev image is on this box (`~/.cache/vs-hosts/dev-image/` holds none),
+and making one is a `:redef` link (~400-750 s). The command, once an image exists: `toolchain/eve-mint <list10>
+<copyA>/records` and `vs-aot --host --inherit-env --dir /::/ vs-build.wasm eve-mint <tree> <list10> <copyB>/records`,
+then `diff -r <copyA>/records <copyB>/records`. eve-mint-par: not ported yet.
+
+**`vs-build eve-mint-par` (2026-11-23, 10:40 PM ET).** toolchain/eve-mint-par's whole run in `.vs`: the closures (the
+ns form's namespaces and `<ns>/` calls, B's word bytes and lookarounds scanned by hand; `--weights`' template edges and
+T-row weights), the greedy plan, the EVE-PAR lines, plan.json, the groups' request streams (prefix `eval`s, `emit` / `emit
+<k> <m>` / `emit 0 1`, `dump`), the sessions through vs.host proc (`--jobs` at a time), the refusals, the family
+replaced, each group's write into its own copy of <out-root> (RECORDS_VANAMES from every session's p.rec), the homes
+(closures and owned definitions by the earliest list place and form, the sliced copy with the most modules), the
+cross-check (dircmp's entries and bytes), stamps and check in process. Identity (`e2.sh`, two copies with a stub
+vs-embed): `--plan-only` byte-identical over the whole closure at groups 4 and 2, the first 10 files at groups 4 and
+slices 3; a staged run over 10 files (3 groups, 14,346 B of requests) and the whole closure (2 groups, 130,128 B): every
+group's request stream and form files, plan.json and stdout (walls masked, lines by completion) identical. NOT RUN: the
+sessions and the write (no dev image on this box), `--weights` (it reads a serial eve-mint's reqs + rows), and rows.t
+(the per-row arrival profile: proc returns a child's stdout whole, so no row is timed — named, not written).
+
+**`vs-build mint --partition` (2026-11-23, 11:15 PM ET).** The partitioned path runs: plan2's parse probes (pmint.py
+run_session on the `.wasm` builder, 4 at a time, their walls into the plan), run2 (each task's session on the precompiled
+builder, `--jobs` at a time, its records written into its scratch root, `par2/results.json`), merge2 (every scratch copy
+checked by its files' sha256 but `pos` and by pos_relation, the known cid def excepted; the owner's copy renamed in with
+its provenance carried; mark-divergence; the plan's stamps; the check) and pmint.py's verify against root-serial, with
+mint-records' classification. records.vs gained `stamp-all` and `carry-provenance!` (records.py stamp_all /
+carry_provenance; `stamps` now calls stamp-all) and made `snapshot`, `mark-divergence!`, `record-digest`, `def-rel`,
+`esc` and `unesc` public. Identity (`m2.sh`): m1's warm work dirs, `--partition`, jobs 2 — stdout identical with every
+decimal and the side's path masked (PLAN2, RUN2, MERGE2, the check, VERIFY lines), the product trees identical (446
+files), par2's task inputs identical, results.json identical masked, the parse probes identical. Each file planned k=1
+(a split cannot merge yet, §2). Measured: a call with 8 arguments to a `declare`d defn raised ArityException under the
+native host (`partition!` takes a map since).
