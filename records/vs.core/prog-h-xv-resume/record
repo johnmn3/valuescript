@@ -1,19 +1,23 @@
 vs-record 1
 name vs.core/prog-h-xv-resume
 source src/vs/core.vs
-span sha256:7071fea9732eae1de1b97b98d1b09eee61724dae6403e104ea7fd215ab24b98a 1046
-module fn fn.wasm sha256:9d2133eba4cbc306222b916b09a1839616e72c138c109030a1c8094544f71d7a 2376 kind=1
+span sha256:84d66d9a246411667a3654dffb70243ac6cd22a3f7b57e749af41e841480352b 1055
+module fn fn.wasm sha256:2e34376553d717a58285bad86f0ea589aec558cc93ff743132fdcbccb0e760a0 2591 kind=1
 leaf fn 0 "vs.core/rt-hof-len"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "values-equal"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-acc-set"
-leaf fn 5 "quot"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/rt-hof-at"
-leaf fn 8 "vs.core/prog-h-xv-cat-seq"
-leaf fn 9 "vs.core/prog-h-xv-cat-ix"
-leaf fn 10 "vs.core/prog-h-hof-xfdone"
+leaf fn 5 "vs.core/rt-num"
+leaf fn 6 "vs.core/prog-h-div0"
+leaf fn 7 "vs.core/rt-trunc-div"
+leaf fn 8 "vs.core/prog-h-quot-finite"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/rt-hof-at"
+leaf fn 11 "vs.core/prog-h-xv-cat-seq"
+leaf fn 12 "vs.core/prog-h-xv-cat-ix"
+leaf fn 13 "vs.core/prog-h-hof-xfdone"
+inline vs.core/prog--quot--2
 inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-park
 layout value

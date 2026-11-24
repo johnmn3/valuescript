@@ -7752,7 +7752,7 @@
               nil)
             (recur (+ b 5)))
         nil)))
-  (loop [st (- (quot (- (rt-hof-len r) 1) 5) 1)]
+  (loop [st (- (prog--quot--2 (- (rt-hof-len r) 1) 5) 1)]
     (if (< st 0)
       false
       (let [b (* 5 st)
@@ -21780,7 +21780,7 @@
         (if (if (prog-h-nonzero32? own) (= (-c2-get3 (js/kr.runtime_deref cache) c (rt-nil)) own) false)
           own
           (let [b (rt-child-image c)
-                img (prog-h-kstat-bytes b (quot (rt-extcid-sha-off) 4) 8)]
+                img (prog-h-kstat-bytes b (prog--quot--2 (rt-extcid-sha-off) 4) 8)]
             (rt-kstat-free b)
             (prog-h-place-swap! cache (fn [m] (rt-passoc (rt-map0) c img)))
             img))))))

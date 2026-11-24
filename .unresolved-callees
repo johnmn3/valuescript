@@ -41,7 +41,6 @@
 ;;
 ;; c-speed U2.1 (2026-11-07): 10 STALE lines off (vs.core/host-chunk vs.core/host-chunk-cons vs.core/host-chunk-first vs.core/host-chunk-rest vs.core/host-chunked-seq? vs.core/host-doall vs.core/host-seq? vs.core/seq-from-iterable vs.core/vec-slice-arm vs.core/vector-peek-arm): their only call sites were in VSv1's families U6 deleted from core.vs; the U2.1 link read them STALE (0 UNRESOLVED).
 ;; C1 (2026-11-09): vs.core/host-lazy-seq off — its one call site, vs-lazy-seq (core.vs), is the native carrier lazy-seq* now and the declare is deleted, so a builder carrying C1 binds no site to it (the line would read STALE there). Read against the pre-C1 builder this file is one name short (LANDING COUPLING above).
-vs.analyzer-scope/char-code-at-0             # INTRINSIC
 vs.analyzer/host-map-has                     # HOST
 vs.analyzer/map-set                          # HOST
 vs.analyzer/obj-keys                         # HOST

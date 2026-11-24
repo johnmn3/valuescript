@@ -263,3 +263,104 @@ side (`fn` + `fn.1`, the same bytes for twelve) and its `order` line dropped; tw
 `3535c2e5`, and `records.py check` read 431 records STALE. Reproduced twice. None of their sources changed, so the 16
 records and the `built/` stamps naming them were restored from HEAD (the restore leaves `char-count`, whose source B1
 changed, as the harvest wrote it), and the check read stale 0. Not root-caused here.
+
+**Round 2 (the coordinator, 2026-11-24 ~12:50 AM ET): the symbol value class, and native_reduce's wall.**
+
+The census of the 0x01 lead, measured at `2f30959e44` before any change (`grep` over `src/vs` and `toolchain`):
+
+| site                                                                                                                                     | count                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `reader-symbol?` — the compiler's symbol test                                                                                            | 1,495 sites in 21 files |
+| its NATIVE arm (jit_wasm.vs:8521: typekey-string @+0, byte0 @+24 == 0x01), inlined into every compiled caller                            | 1 emitter arm           |
+| `rt-sym?` (core.vs and the vs.* libraries)                                                                                               | 78 sites in 20 files    |
+| `$is_sym_marker` (program_runtime.vs: =, compare, hash, keys, printers, `str`)                                                           | 38 sites                |
+| `(char 1)` / `"\u0001"` / `(.charCodeAt s 0) 1` spellings of the marker                                                                  | 19 + 5 + 4 sites        |
+| the reader's symbol and string-literal tokens (reader.vs), the merkle arm `[1][0x01 text]`, intern.vs's fixed ids, boot.vs's interpreter | the producers           |
+
+What it says about the build: the compiler's own forms carry symbols as 0x01-led strings, and a string literal is a plain
+string in the same tree — so `"\u0001va-x"` is the symbol `va-x` inside the compiler, before any runtime row sees it.
+A symbol class of its own must therefore change the compiler's form model, and the emitter's inlined `reader-symbol?`
+arm sits in every compiled caller (1,495 sites): records minted by the shipped emitter keep the old arm. A pair built
+from them answers false for every new-class symbol the new reader makes. So the change is a two-generation landing —
+the new emitter and reader minted by the shipped pair (gen 1), then the universe and the eve family re-minted by gen 1
+(gen 2: [price:mint-universe] 469 s per mint plus the eve closure), then the link — not a probe build. It is not
+started in this round: one probe build, two at most, cannot carry it, and a half-moved form model is a broken compiler.
+
+**This round's build list** (rule 22, frozen before the build): no source change. One link, the attribution of
+`native_reduce_test`'s `run: form 155 quot`: the tree before B1 (`e42a833864`, the B0 doc commit; B1's records absent)
+linked over the same kernel leg (`cc4bbbed80e69ea2`, runtime `cba89232d69736b6`), then `native_reduce_test` and its
+`realisation-counts` deftest alone on that image. The `vs.analyzer-scope/char-code-at-0` line leaves
+`.unresolved-callees` in the same commit (the shipped pair, which still carries that site, reads 1 UNRESOLVED against
+it until a landing replaces the pair).
+
+**The attribution** (12:51 AM ET): the tree before B1 (`e42a833864`, an archive) linked over the same kernel leg —
+`byform VALID: 17,945,581 B sha f18430d01ab2c8d5`, 313 s, ARM-CHECK CLEAN — walls `native_reduce_test` identically:
+`WALLED(run: form 155 quot)`. Not B1. The producer, read statically: the arm check lists `ARM-UNSERVED quot/2 x6:
+vs.analyzer/f6-apar-merge-once, vs.core/prog-h-xv-resume, vs.core/child-sha` on that image, against `x4` (no
+`prog-h-xv-resume`) on the shipped builder. TATWD lane D3 (`ae9d6e990c`) wrote `(quot (- (rt-hof-len r) 1) 5)` into
+core.vs's `prog-h-xv-resume`, the pull's resume of a view run (`(sequence (map g) (range 100))`); its record
+(`cadba6a27f`) sends `quot` by name, which no arm of the builder serves, so the call reaches the template's `TRIP!quot`.
+core.vs spells its integer quotient `prog--quot--2` (lines 6579, 6697, 6727): the fix is that spelling at both core.vs
+sites (`prog-h-xv-resume`, `child-sha`). `f6-apar-merge-once`'s `(quot j 2)` (analyzer.vs) is unserved on the shipped
+builder too; it is left for the analyzer's next mint.
+
+**The fix's build list** (rule 22): core.vs `prog-h-xv-resume` and `child-sha` (`quot` → `prog--quot--2`); a file mint
+of core.vs (`VS_DECOMMISSIONED_FLOW=1 mint-records --into-existing --serial`: the harvest is the session-start agent's
+to fix), `records.py check` stale 0, linkstream, one `byform-link` over the kernel leg `cc4bbbed`; then
+`native_reduce_test`, `b1_text_utf16`, `b1_binary`, `b1_text_u0001`, `declared_rest_call_test`. The arity fix
+(`dfs_va`, `claude/zealous-lamport-t99phl` at `6e84e0a8d6`) is merged first and rides this build.
+
+The file mint (215 s, builder `a1e26109`) changed 2,842 paths of a copy of the tree — the whole of `vs.core` re-minted,
+the unchanged definitions' outputs and provenance lines among them. Only what the edit changed was taken (procedure.md
+§1 step 5): the records of `prog-h-xv-resume` (its `quot` is now `prog--quot--2`'s inlined body, leaves `rt-num`,
+`prog-h-div0`, `rt-trunc-div`, …) and `child-sha`, and the one `built/` stamp naming them; `records.py check` stale 0.
+
+**Round 2's results** (1:04-1:07 AM ET), image **byform VALID: 17,962,606 B sha 1a829b5d447e95bb** (link 309 s, over the
+kernel leg `cc4bbbed` / `cba89232`, restored after; ARM-CHECK CLEAN, `quot/2` unserved now only at
+`f6-apar-merge-once`; UNRESOLVED-CALLEES 1,084 sites CLEAN without the `char-code-at-0` line): `native_reduce_test`
+104/104 (was WALLED), `b1_text_utf16` 64/64, `b1_binary` 32/32 (the round trip's sha256 equal to printf's again),
+`declared_rest_call_test` 12/12 (the arity fix), `numerics_strings` 62/62, `string_seq` 48/48, `pkt_a1_values`
+169/169; `b1_text_u0001` 8/31 — the symbol class, above, not built. `records.py stamps` added the one stamp B1's
+order-line restore had dropped (`prog--slurp-bytes--1` → `prog-h-throwable@4de0e1a22b52`, the restored record's
+digest): genuine, committed.
+
+**Round 3: the symbol class — the design and the frozen change list** (the coordinator, 2026-11-24 ~1:15 AM ET: build
+it as procedure.md §1's two-generation landing). Read at `7755c7e66b`.
+
+_Why the class marks TEXT, not symbols._ Symbols reach a builder through paths no runtime row sees: the bake's leaf
+images and THE LINK's `leg!sintern` (which "never reads the mark") materialize the compiler's own symbol literals, and the
+kernel's `string_intern` / `string_create` build every interned one. A symbol mark would leave those unmarked, and the
+new inlined `reader-symbol?` would then refuse the compiler's own symbols — a broken generation 2. The rare value is
+the other one: text whose first byte is 0x01. So a symbol stays exactly today's leaf (`\x01[ns\0]name`, STRING_LEAF CID,
+index word 0), and TEXT that begins with 0x01 carries the mark `TXT1` in its index word @+20 (`0x54585405`: ≡ 1 mod 4
+and > 1, a value none of THE INDEX WORD's states takes; outside every seal and CID, so content images are unchanged).
+Generation 1 stays compatible by construction: its inlined test (typekey + byte0) still answers true for every symbol.
+
+_The change list_ (rule 22; frozen before generation 1):
+
+1. program_runtime.vs (appended defns after `dfs_va` and the arity agent's; in-place edits where named):
+   1. `txt1_mark` / `txt1p`: set / read the mark; `$is_sym_marker` adds `(not (txt1p x))` — its 38 callers (`=`'s
+      class, `compare`'s class 4, `hash`'s `wide_sym`, `str` / the printers' `$sym_named`, `$textp`, `rt-sym?`) follow.
+   2. Text builders mark a 0x01-led result: `$leaf_of_buf`, `$leaf_seal` (every builder that ends in it: `$scat`,
+      `$scatn`, `$pconcat_tab`, `$pconcat_txt`, `$bcat`, `$slurp0_in`, `rt-strleaf-done`), and the bare `string_create`
+      sites in `$str_csub` / `$u16_slice`, `$ssub` (`rt-ssub`, `rt-ssub-r`), `$slc` (`.substring`), `rt-bin-str`.
+   3. Symbol builders that go through those builders clear it: `$sym2` (`sym1`, `reader-symbol`, `vs.reader-host/sym`),
+      `$mksym2` (`symbol`, `gensym`, the eve codec's symbols), `rt-sym-copy`.
+   4. `leg!intern`: a 0x03-escaped string literal whose text begins with 0x01 is a fresh marked leaf, never interned
+      (the intern table holds that text's symbol); `lit_mark` escapes a string literal led by 0x01 (as 0x02-0x04 are).
+   5. `$eq_raw`'s string arm: a symbol and a text of the same bytes are unequal (`txt1p` differs).
+   6. Map keys: `$k7tokey` escapes a marked text with 0x03 (`[1][0x03][text]`, `$str_key`'s own escape); `$k7_fromkey`
+      reads it back as marked text and an unescaped 0x01 key as a symbol.
+2. jit_wasm.vs: the inlined `reader-symbol?` arm (`w5-emit-call-pred`, :8521) adds `i32.load offset=20 != TXT1`;
+   `-w1-lit-mark` escapes a kind-4 literal led by 0x01. (`runtime.vs`'s `runtime_sym_name` / `_ns` read a symbol's
+   bytes only; unchanged.)
+3. merkle.vs: a marked text images as `[1][0x03 text]`, never as the symbol's `[1][0x01 text]`.
+4. analyzer.vs: `f6-apar-merge-once`'s `(quot j 2)` → `prog--quot--2`.
+5. Unchanged, by the census: reader.vs (its symbols are `reader-symbol`, row `sym2`), core.vs (`rt-sym?` callers),
+   macros.vs (`vs.reader-host/sym`), intern.vs (comments), boot.vs (its 0x01 stores are wasm bytecode, not leaves),
+   backend.vs, toolchain/records.vs and vs-build.vs (their `"\u0001…"` are text, now read as text).
+
+_The chain:_ program_runtime K1 re-encode · the generation-1 mint of jit_wasm.vs, merkle.vs, analyzer.vs (and the
+records they invalidate) by the shipped pair · probe link 1 (kernel leg `cc4bbbed`) · the universe and the eve
+closure minted by generation 1 into a scratch copy (eve-mint under `library`) · link 2 · the named tests on generation
+2 · one core.vs file mint by generation 2 against generation 1's (the fixed-point line).
