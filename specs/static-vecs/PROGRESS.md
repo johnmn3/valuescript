@@ -1,4 +1,4 @@
-# Static binding vectors (SBV): progress (box, 2026-11-24, updated 2:10 PM ET on grok/static-binding-vecs-z)
+# Static binding vectors (SBV): progress (box, 2026-11-24, updated 1:25 PM ET on grok/static-binding-vecs-z)
 
 Item 3 of John's t71u order: don't allocate vectors for literal vectors at binding sites.
 
