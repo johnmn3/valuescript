@@ -5,6 +5,31 @@ Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. 
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## C2's direction, measured: keep THE LINK and make the native compile incremental; load records dynamically only for edits
+
+Three measurements after the C2 agent's report (this box, 2026-11-23/24 around midnight ET):
+- **Static linking lets the C compiler inline across records.** One program (`f1` = `inc`, a loop of `n` calls to
+  `f1`) linked by `vs compile` and run natively: n = 1,000,000 → 24–25 ms; n = 20,000,000 → 24–36 ms. The 19 M extra
+  calls cost 0–12 ms in all: GCC inlined `f1` and erased the loop. Records loaded one by one cannot be inlined into
+  each other.
+- **Loaded records cannot call core by name on the shipped `:direct` pair.** The same `defn`s evaluated into the native
+  builder session (`vs-embed-native --exec-load abi … session exec lazy print`): `E … vs.core/rt-var-of-fn`, `E …
+  vs.core/num-inc` — the C2 agent's finding again; the Var route's per-call cost needs a `:redef` image, not on this
+  box, and was not measured.
+- **Across a landing, most function bodies are unchanged once a call names its callee instead of its index.** Bodies
+  compared by the `.names` file between consecutive landed builders (`git show <commit>:src/vs/kernel/wasm/…`):
+  CP12 → CP13 (records only): 38.4 % byte-identical, **82.2 %** with every call/ref.func written as its callee's name
+  (82.4 % with constants masked too — data addresses barely move); CP13 → CP14 (a kernel landing): **100 %** either way.
+  So most of a landing's change to the image is index renumbering, not changed code.
+
+What follows (the recommendation, before the operator): C2 as "boot from 7,276 per-record objects" pays a 4.6–4.9 s warm
+boot (the C2 agent), loses cross-record inlining, and needs five of THE LINK's jobs re-done in the kernel, the emitter's
+record format and a universe re-mint. Keeping THE LINK as the image's builder and making the *native* build incremental
+— the emitter naming functions and calls by name (the link's names file), C emitted per namespace bundle, each bundle's
+object cached by its name-normalized content — reuses ~82 % of the image after a records-only landing and ~all of it
+after a kernel landing, keeps inlining inside a bundle, and needs no VS core change. Edits to a running image keep the
+dynamic path (M3: records loaded, rows, the Var route), which is what it is for.
+
 ## C2 — the image as a module set, natively: vs-boot built; the boot is blocked at THE LINK's jobs (measured)
 
 Lane `wip/c2-manifest-boot` (from `9fd75c48cc`). This box, 2026-11-23, 6:29–6:52 PM ET: gcc 13.3.0, OpenJDK 21.0.13,
