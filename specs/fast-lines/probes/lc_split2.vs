@@ -1,0 +1,12 @@
+;; generic line microbench: slurp + split-lines; count lines, sum the 3rd comma field
+(ns lc-split2 (:require [clojure.string :as str]))
+(def file (first (filter #(not= "--" %) *command-line-args*)))
+(defn field3 [line] (parse-long (subs line (inc (str/last-index-of line ",")))))
+(def t0 (System/nanoTime))
+(def lines (str/split-lines (slurp file)))
+(def n (count lines))
+(def t1 (System/nanoTime))
+(def s (reduce (fn [acc line] (+ acc (field3 line))) 0 lines))
+(def t2 (System/nanoTime))
+(println "lines" n "sum" s)
+(println "count-ms" (quot (- t1 t0) 1000000) "sum-ms" (quot (- t2 t1) 1000000))

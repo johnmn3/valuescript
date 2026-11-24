@@ -3,7 +3,13 @@
    charset (UTF-8 by default) with malformed input replaced as the JDK's decoders do; a character split between two
    reads waits for the next bytes, and at the end of input an incomplete one is one U+FFFD. getEncoding answers the
    historical name (UTF8 for UTF-8), nil once closed. State: :in :cs :pending (undecoded bytes) :buf (decoded code
-   points) :eof :closed." {:vs/lang true}
+   points) :eof :closed.
+   TEXT READS (fast-lines): `-readText` [this n] answers the next decoded text as one string of about n bytes, nil at
+   the end of input — what BufferedReader.readLine and line-seq read, so a line is found with the string rows
+   (.indexOf, subs) instead of one code point at a time. A UTF-8 chunk whose bytes are all below 0x80 (the leaf's own
+   index word: vs.core/char-count classifies it once, natively, 8 bytes a step; vs.core/rt-text-ascii-base reads it)
+   IS its text, handed out as read; any other chunk goes through the decoder above, so malformed input is replaced
+   exactly as -readChars replaces it." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.io.InputStream :as is]
@@ -42,6 +48,39 @@
           (reset! st (assoc s :buf (subvec buf k)))
           (subvec buf 0 k))))))
 
+(defn- ascii-bytes?
+  "are all the bytes of `bs` below 0x80 — answered from the leaf's index word, which only a leaf past 10,216 bytes
+   carries (a smaller one answers false: the decoder reads it)"
+  [bs]
+  (if (> (count bs) 10216)
+    (do (vs.core/char-count bs) (not= 0 (vs.core/rt-text-ascii-base bs)))
+    false))
+
+(defn -read-text
+  "`-readText`: the next decoded text, a string (at most `n` bytes are read for it), nil at end of input"
+  [this n]
+  (let [st (r/-st this) s @st]
+    (if (get s :closed) (r/-closed!))
+    (cond
+      (> (count (get s :buf)) 0)
+        (do (reset! st (assoc s :buf [])) (cs/-from-code-points (get s :buf)))
+      (get s :eof) nil
+      :else
+        (let [bs (is/-read-bytes (get s :in) (max n 1))]
+          (cond
+            (nil? bs)
+              (if (= "" (get s :pending))
+                (do (reset! st (assoc s :eof true)) nil)
+                (do (reset! st (assoc s :eof true :pending ""))
+                    (first (cs/-decode-part (get s :cs) (get s :pending) true))))
+            (and (= "" (get s :pending)) (= "UTF-8" (get s :cs)) (ascii-bytes? bs))
+              bs
+            :else
+              (let [all (bytes (get s :pending) bs)
+                    [txt k] (cs/-decode-part (get s :cs) all false)]
+                (reset! st (assoc s :pending (subs all k)))
+                txt))))))
+
 (defn -ready [this]
   (let [s @(r/-st this)]
     (if (get s :closed) (r/-closed!))
@@ -49,6 +88,7 @@
 
 (defn -methods []
   {"-readChars"  -read-chars
+   "-readText"   -read-text
    "-ready"      -ready
    "ready"       -ready
    "getEncoding" (fn [this] (let [s @(r/-st this)] (if (get s :closed) nil (get cs/-historical (get s :cs)))))

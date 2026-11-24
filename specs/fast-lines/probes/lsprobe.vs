@@ -1,0 +1,7 @@
+;; line-seq / readLine semantics probe (pr-str of every line)
+(ns lsprobe (:require [clojure.string :as str] [clojure.java.io :as io]))
+(def file (first (filter #(not= "--" %) *command-line-args*)))
+(println "line-seq" (pr-str (with-open [r (io/reader file)] (doall (line-seq r)))))
+(println "readLine" (pr-str (with-open [r (io/reader file)] (loop [acc []] (let [l (.readLine r)] (if (nil? l) acc (recur (conj acc l))))))))
+(println "mixed" (pr-str (with-open [r (io/reader file)] (let [a (.readLine r) c (.read r) b (.readLine r)] [a c b (vec (line-seq r))]))))
+(println "slurp-rdr" (pr-str (slurp (io/reader file))))
