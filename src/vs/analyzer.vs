@@ -5799,7 +5799,7 @@
 ;; f walked: the rewritten form, nil when nothing in it changed. Not entered: a quoted / no-fuse / ns form
 ;; (auto-walk-skip-head?), a comment, a call of a user macro (it receives its arguments as data, so a rewritten site
 ;; would change what it reads) and is / are / assert (they print their form on failure).
-;; PAR (grok/par-fused-reduce, box 2026-11-24) — THE PARALLEL FUSED REDUCE (specs/par/apply_par.py's header).
+;; PAR (grok/par-fused-reduce, box 2026-11-24) — THE PARALLEL FUSED REDUCE (John t71u item 1; switches VS_PAR=0 off, VS_PAR_TRACE=1).
 ;; An F1 site whose steps are all pure is lowered to a run-time choice between F1's sequential fused loop (a worker
 ;; thread, one processor, a seed that is not a counted collection of more than MIN elements) and the ordered engine
 ;; vs.core/prog-h-fold-site over the seed's slices: each slice runs the fused steps into a vector on a worker, and F
@@ -8185,7 +8185,7 @@
 
 ;; THE HOOK (vs-analyze's arm, ahead of the whole-program walk): a root-scope form of a program unit, once — the
 ;; rewrite is analyzed under rd-busy, so its own children (analyzed at the same root scope) are not asked again
-(defn rd-hook-row? [form scope ns opts]
+(defn rd-hook? [form scope ns opts]
   (if (or (form-list? form) (reader-symbol? form) (form-vector? form) (form-map? form) (form-set? form))
     (if (nil? (vs.analyzer-scope/sc-parent scope))
       (if (opt-allow-unresolved opts)
@@ -8202,17 +8202,6 @@
       false)
     false))
 
-;; PAR (grok/par-fused-reduce, box 2026-11-24): ROW and its DEFER lane (the hand-written 1BRC raw-byte template) arm only under VS_ROW=1
-(def row-mode (atom 0))
-(defn row-on? []
-  (let [m (deref row-mode)]
-    (if (= m 0)
-      (let [b (= (System/getenv "VS_ROW") "1")]
-        (reset! row-mode (if b 2 1))
-        b)
-      (= m 2))))
-(defn rd-hook? [form scope ns opts]
-  (if (row-on?) (rd-hook-row? form scope ns opts) false))
 (defn rd-analyze [scope ns opts]
   (let [f2 (deref rd-pending)]
     (reset! rd-pending nil)
