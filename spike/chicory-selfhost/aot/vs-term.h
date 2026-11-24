@@ -16,6 +16,10 @@
  *   * restores the terminal on every exit — the guest's, a trap, a signal (SIGTERM, SIGHUP: exit 128 + n); SIGTSTP
  *     suspends with the terminal restored, and SIGCONT re-arms raw mode and reports the size again.
  *   Anywhere else (a pipe or a file on stdin or stdout, or --plain) the guest's stdio are left as they are.
+ *   With --host as well (a program that also runs others: the REPL's host, repl/host.vs), fd 0 stays the bridge's and
+ *   the terminal's bytes — the in-band events among them — arrive as events of family tty on it, one line each,
+ *   {"t":"tty","data":"<base64>"}, then {"t":"tty","eof":true} when the terminal hangs up; VS_HOST_OPS gains tty.
+ *   SIGTERM and SIGHUP also kill the programs the proc family started.
  *   The signals are blocked in every thread but the pump's, which takes them only inside its pselect: no guest call is
  *   ever interrupted, and a signal arriving while the pump works waits for its next wait.
  *
@@ -177,11 +181,23 @@ static void *t_pump(void *unused) {
       T_SIG[s] = 0;
       if (s == SIGWINCH) t_resize();
       else if (s == SIGINT || s == SIGQUIT) t_event("\x03", 1);
-      else if (s == SIGTERM || s == SIGHUP) { term_restore(); _exit(128 + s); }
+      else if (s == SIGTERM || s == SIGHUP) {   /* the programs proc started go with this one, as the Python hosts killed theirs */
+        for (int i = 0; i < NKIDS; i++) if (KIDS[i].pid) kill(KIDS[i].pid, SIGKILL);
+        term_restore();
+        _exit(128 + s);
+      }
       else if (s == SIGTSTP) { term_restore(); t_stop_self(); term_arm(); t_resize(); }
       else if (s == SIGCONT) { term_arm(); t_resize(); }
     }
     if (T_DEFERRED >= 0 && mono_ms() - T_DEFERRED > DEFER_MS) t_flush_events(1);
+    if (BRIDGE && T_OUT.n) {   /* --host: the bytes owed are one event of family tty, for the guest's next wait on fd 0 */
+      sbuf e = {0};
+      sb_s(&e, "{\"t\":\"tty\",\"data\":");
+      sb_b64(&e, (unsigned char *) T_OUT.p, T_OUT.n);
+      sb_c(&e, '}');
+      T_OUT.n = 0;
+      post_event(e.p);
+    }
     fd_set r, w;
     FD_ZERO(&r);
     FD_ZERO(&w);
@@ -199,11 +215,13 @@ static void *t_pump(void *unused) {
         T_STDIN_OPEN = 0;
         T_OUT.n = 0;
         if (TERM_PIPE_W >= 0) { close(TERM_PIPE_W); TERM_PIPE_W = -1; }
+        if (BRIDGE) { post_event(strdup("{\"t\":\"tty\",\"eof\":true}")); TTY_LIVE = 0; }
       } else {
         sb_put(&T_OUT, buf, (size_t) got);
         t_forwarded(buf, (size_t) got);
         t_flush_events(0);
       }
+      continue;   /* (under --host the bytes leave as an event at the loop's top) */
     }
     if (TERM_PIPE_W >= 0 && T_OUT.n && FD_ISSET(TERM_PIPE_W, &w)) {
       ssize_t put = write(TERM_PIPE_W, T_OUT.p, T_OUT.n);
@@ -223,11 +241,13 @@ static int genv_has(const char *k) {
 /* --term: before the guest's first instruction. Raw mode when the terminal is the guest's; else nothing. */
 static void term_start(void) {
   if (!TERM_ON || TERM_PLAIN || !isatty(0) || !isatty(1) || tcgetattr(0, &TERM_SAVED) != 0) return;
-  int p[2];
-  if (pipe(p) != 0) { fprintf(stderr, "vs-load: --term: a pipe: %s\n", strerror(errno)); exit(70); }
-  fcntl(p[0], F_SETFD, FD_CLOEXEC);
-  fcntl(p[1], F_SETFD, FD_CLOEXEC);
-  fcntl(p[1], F_SETFL, fcntl(p[1], F_GETFL) | O_NONBLOCK);
+  int p[2] = {-1, -1};
+  if (!BRIDGE && pipe(p) != 0) { fprintf(stderr, "vs-load: --term: a pipe: %s\n", strerror(errno)); exit(70); }
+  if (!BRIDGE) {
+    fcntl(p[0], F_SETFD, FD_CLOEXEC);
+    fcntl(p[1], F_SETFD, FD_CLOEXEC);
+    fcntl(p[1], F_SETFL, fcntl(p[1], F_GETFL) | O_NONBLOCK);
+  }
   int rows, cols;
   static char e_rows[32], e_cols[32];
   term_winsize(&rows, &cols);
@@ -248,8 +268,14 @@ static void term_start(void) {
   for (int k = 0; k < T_NSIG; k++) sigaction(T_SIGNALS[k], &sa, 0);
   TERM_RAW = 1;
   term_arm();
-  FD[0].host = p[0];
-  TERM_PIPE_W = p[1];
+  if (BRIDGE) {   /* --host --term: fd 0 is the bridge's; the terminal's bytes are events of family tty */
+    wake_init();
+    TTY_LIVE = 1;
+    genv_set("VS_HOST_OPS=proc,net,fetch,timer,tty");
+  } else {
+    FD[0].host = p[0];
+    TERM_PIPE_W = p[1];
+  }
   signal(SIGPIPE, SIG_IGN);
   pthread_t th;
   if (pthread_create(&th, 0, t_pump, 0) != 0) { term_restore(); fprintf(stderr, "vs-load: --term: cannot start the pump\n"); exit(70); }

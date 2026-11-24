@@ -1007,6 +1007,7 @@ int main(int argc, char **argv) {
     if (a < argc && !strcmp(argv[a], "--inherit-env")) { for (char **e = environ; *e; e++) genv_set(*e); a++; continue; }
     if (a < argc && !strcmp(argv[a], "--host")) {
       BRIDGE = 1;
+      signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under wasmtime */
       genv_set("VS_HOST=native");
       genv_set("VS_HOST_OPS=proc,net,fetch,timer");
       a++;

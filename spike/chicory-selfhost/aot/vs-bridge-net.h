@@ -115,11 +115,12 @@ static void sb_jstr_utf8(sbuf *b, const unsigned char *s, size_t n) {
 }
 
 /* ---- the worker threads' answers: posted under a lock, the loop woken through a pipe ---- */
-typedef struct posted { long rid; int fd; char *value, *error; struct posted *next; } posted;
+typedef struct posted { long rid; int fd, event; char *value, *error; struct posted *next; } posted;
 static pthread_mutex_t POST_MU = PTHREAD_MUTEX_INITIALIZER;
 static posted *POST_HEAD, *POST_TAIL;
 static int WAKE[2] = {-1, -1};
 static int INFLIGHT;                /* connects and fetches posted to worker threads, not yet answered */
+static volatile int TTY_LIVE;        /* --host --term on a terminal: the pump thread posts the terminal's bytes as events */
 
 static void wake_init(void) {
   if (WAKE[0] >= 0) return;
@@ -142,15 +143,28 @@ static void post(long rid, char *value, char *error, int fd) {
   pthread_mutex_unlock(&POST_MU);
   if (write(WAKE[1], "x", 1) < 0) {}
 }
+/* from a host thread: an event line (JSON text, taken) for fd 0, after the answers queued before it */
+static void post_event(char *line) {
+  posted *p = calloc(1, sizeof *p);
+  p->rid = -1;
+  p->event = 1;
+  p->value = line;
+  p->fd = -1;
+  pthread_mutex_lock(&POST_MU);
+  if (POST_TAIL) POST_TAIL->next = p; else POST_HEAD = p;
+  POST_TAIL = p;
+  pthread_mutex_unlock(&POST_MU);
+  if (write(WAKE[1], "x", 1) < 0) {}
+}
 
 /* ---- sockets: a handle table (handles from 3, never reused, as the Python host's) ---- */
 typedef struct waitq { long rid; size_t max; int b64; char *buf; size_t n, at; struct waitq *next; } waitq;
-typedef struct { long h; int fd, listening; waitq *accepts, *reads, *writes; } nsock;
+typedef struct { long h; int fd, listening, sock; waitq *accepts, *reads, *writes; } nsock;   /* sock 0: a pipe (proc's) */
 static nsock *SK;
 static int NSK, CSK;
 static long SK_NEXT = 3;
 static nsock *sk_get(long h) { for (int i = 0; i < NSK; i++) if (SK[i].h == h) return &SK[i]; return 0; }
-static long sk_new(int fd, int listening) {
+static long sk_new_kind(int fd, int listening, int sock) {
   if (NSK == CSK) {
     CSK = CSK ? 2 * CSK : 16;
     SK = realloc(SK, (size_t) CSK * sizeof *SK);
@@ -158,9 +172,10 @@ static long sk_new(int fd, int listening) {
   }
   fcntl(fd, F_SETFD, FD_CLOEXEC);
   fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) | O_NONBLOCK);
-  SK[NSK] = (nsock) {SK_NEXT++, fd, listening, 0, 0, 0};
+  SK[NSK] = (nsock) {SK_NEXT++, fd, listening, sock, 0, 0, 0};
   return SK[NSK++].h;
 }
+static long sk_new(int fd, int listening) { return sk_new_kind(fd, listening, 1); }
 static void q_push(waitq **q, waitq *w) { while (*q) q = &(*q)->next; *q = w; }
 static waitq *q_new(long rid) { waitq *w = calloc(1, sizeof *w); w->rid = rid; return w; }
 
@@ -191,7 +206,7 @@ static tmr tm_pop(void) {
 }
 
 static int bridge_busy(void) {
-  if (INFLIGHT || NTM) return 1;
+  if (INFLIGHT || NTM || TTY_LIVE) return 1;
   for (int i = 0; i < NSK; i++) if (SK[i].accepts || SK[i].reads || SK[i].writes) return 1;
   return 0;
 }
@@ -377,7 +392,7 @@ static void sk_ready(long h, short re) {
     } else if (s->reads) {
       waitq *w = s->reads;
       char *buf = malloc(w->max ? w->max : 1);
-      ssize_t got = recv(s->fd, buf, w->max, 0);
+      ssize_t got = s->sock ? recv(s->fd, buf, w->max, 0) : read(s->fd, buf, w->max);
       if (got < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR)) { free(buf); }
       else {
         s->reads = w->next;
@@ -403,9 +418,9 @@ static void sk_ready(long h, short re) {
       waitq *w = s->writes;
       if (w->at < w->n) {
 #ifdef MSG_NOSIGNAL
-        ssize_t put = send(s->fd, w->buf + w->at, w->n - w->at, MSG_NOSIGNAL);
+        ssize_t put = s->sock ? send(s->fd, w->buf + w->at, w->n - w->at, MSG_NOSIGNAL) : write(s->fd, w->buf + w->at, w->n - w->at);
 #else
-        ssize_t put = send(s->fd, w->buf + w->at, w->n - w->at, 0);
+        ssize_t put = s->sock ? send(s->fd, w->buf + w->at, w->n - w->at, 0) : write(s->fd, w->buf + w->at, w->n - w->at);
 #endif
         if (put < 0 && (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR)) break;
         if (put < 0) {
@@ -613,6 +628,7 @@ static void bridge_take_posted(void) {
   pthread_mutex_unlock(&POST_MU);
   while (p) {
     posted *nx = p->next;
+    if (p->event) { sb_s(&ANS, p->value); sb_c(&ANS, '\n'); free(p->value); free(p); p = nx; continue; }
     INFLIGHT--;
     if (p->error) ans_rid_error(p->rid, p->error);
     else if (p->fd >= 0) { char num[32]; snprintf(num, sizeof num, "%ld", sk_new(p->fd, 0)); ans_rid(p->rid, num); }
