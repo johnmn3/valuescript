@@ -5,10 +5,12 @@
    the provenance rule and every verb's contract are records.py's header (its docstring); this file re-encodes them
    and decides nothing new.
 
-   Ported: `check` (THE PROVENANCE RULE: span, stamps, layout, minter, the lifted closures) and `linkstream` (THE
-   BUILDER LINK's stream from the tree alone: all.rec + m<k>.wasm, one run per corpus file in CORPUS order). Each
-   prints its report lines to *out* and answers its exit code; a refusal throws ex-info {:records/exit 1} whose message
-   is records.py's SystemExit text.
+   Ported, each byte-identical to records.py on this tree (docs/build-as-library.md §8): `check` (THE PROVENANCE
+   RULE), `write` (a session's dump into the layout: units_of, the canonical form, the stmt spans, the divergence
+   mark), `stamps`, `linkstream` (THE BUILDER LINK's stream), `evestream` (eve's records as one run), `bundle` (THE
+   INSTALL's input), `family` and `verify`. Not ported: `stream`, `closure`/`keepset`, `restream`, `seal`, `stats`,
+   `census`, `layout`, `minter`. Each verb prints its report lines to *out* and answers its exit code; a refusal throws
+   ex-info {:records/exit 1} whose message is records.py's SystemExit text.
 
    Paths are absolute: the root, the out dir, and `vs-dir` — the ValueScript tree a record's `source` is read against
    (records.py's VSDIR). Names are byte strings and are only ever joined by vs.toolchain.bytes/join-bytes: a record's
@@ -1788,8 +1790,8 @@
                                                       (- (:form (nth recs (:r0 m))) (get by-start (:s m)))))) us))
               deltas (if (empty? deltas) #{(reduce min (map (fn [u] (:form (nth recs (:r0 @u)))) us))} deltas)]
           (if (not= (count deltas) 1)
-            (println (py-text (cat* "RECORDS-STATEMENTS " src ": the form offset is not one value (["
-                                    (b/join-bytes (interpose ", " (map str (b/sort-ints (vec deltas))))) "]) — statements left unnamed")))
+            (println (cat* "RECORDS-STATEMENTS " (py-text src) ": the form offset is not one value (["
+                                    (b/join-bytes (interpose ", " (map str (b/sort-ints (vec deltas))))) "]) — statements left unnamed"))
             (let [delta (first deltas)
                   nsn (or (ns-of srcbytes) (basename-noext src))]
               (doseq [u todo]
@@ -1798,7 +1800,7 @@
                     (let [[f s] (nth fts j)]
                       (if (some? (:name m))
                         (if (not (contains-bytes? f (short-name (:name m))))
-                          (println (py-text (cat* "RECORDS-STATEMENTS " src ": " (:name m) " is not named by form " (str j) " — left without a span")))
+                          (println (cat* "RECORDS-STATEMENTS " (py-text src) ": " (py-text (:name m)) " is not named by form " (str j) " — left without a span"))
                           (swap! u assoc :s s :e (+ s (count f))))
                         (swap! u assoc :name (cat* nsn "/__form" (str j)) :s s :e (+ s (count f)))))))))))))))
 
@@ -1838,6 +1840,16 @@
 
 ;; ── write ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn- def-dirs
+  "[[relpath dir] …] — every directory a definition could be in (all-defs' order), no record read"
+  [root]
+  (reduce (fn [out ns]
+            (let [nd (join-path root ns)]
+              (if (or (starts? ns ".") (not (dir? nd)))
+                out
+                (reduce (fn [out n] (conj out [(cat* ns "/" n) (join-path nd n)])) out (b/sort-strings (or (list-dir nd) []))))))
+          [] (b/sort-strings (or (list-dir root) []))))
+
 (defn write
   "records.py write <session-dir> <ses.out> <root> <req>=<source>[:<file>] … [--only=@<names>] [--forms] [--minter=<sha>]:
    the session's records into the layout -> 0. vanames-file: records.py's RECORDS_VANAMES (the rest-arm names every
@@ -1855,8 +1867,14 @@
                                 [(om-put reqsrc rid [src (if (= sf "") (basename src) sf)]) only forms minter])))
                 [(om) nil false nil] pairs)
         minter (if (and (some? minter) (not= minter "")) minter (System/getenv "VS_RECORDS_MINTER"))
+        ;; each definition directory's record source as this write knows it (the deletion pass reads no record twice)
+        src-of (atom {})
         home-of (if (dir? root)
-                  (reduce (fn [m [_ _ raw]] (let [r (read-record raw)] (if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r)]) m))) {} (all-defs root))
+                  (reduce (fn [m [rel _ raw]]
+                            (let [r (read-record raw)]
+                              (swap! src-of assoc rel (:source r))
+                              (if (some? (:name r)) (assoc m (:name r) [(:source r) (:span r) (:order r)]) m)))
+                          {} (all-defs root))
                   {})
         held (set (keys home-of))
         snap (snapshot root)
@@ -1889,11 +1907,11 @@
                                          (let [want (subs hspan 7)]
                                            (some (fn [[f p]] (when (= (sha f) want) [p (+ p (count f))])) (form-texts t))))]
                                 (if (nil? se)
-                                  (do (println (py-text (cat* "RECORDS-REFUSED " nm ": built in " src "'s request, its home " hsrc " "
-                                                              (if (nil? hreq) "is not mapped in this write" "holds no form of its recorded span") " — not written")))
+                                  (do (println (cat* "RECORDS-REFUSED " (py-text nm) ": built in " (py-text src) "'s request, its home " (py-text hsrc) " "
+                                                              (if (nil? hreq) "is not mapped in this write" "holds no form of its recorded span") " — not written"))
                                       [units stay])
                                   (let [nu (atom (let [x (assoc @u :source hsrc :req hreq :s (first se) :e (second se))] (if (some? horder) (assoc x :seq horder) x)))]
-                                    (println (py-text (cat* "RECORDS-REHOMED " nm ": built in " src "'s request, written to " hsrc " with its recorded span")))
+                                    (println (cat* "RECORDS-REHOMED " (py-text nm) ": built in " (py-text src) "'s request, written to " (py-text hsrc) " with its recorded span"))
                                     [(om-put units hsrc (conj (filterv (fn [x] (not= (:name @x) nm)) (om-get units hsrc [])) nu)) stay]))))))
                         [units []] (om-get units src))]
                    (om-put units src stay)))
@@ -1912,23 +1930,28 @@
               (:held m) (swap! produced conj (:name m))
               :else
               (let [[nm ch] (write-unit ctx root u recs clos sdir srcbytes)]
+                (swap! src-of assoc (def-rel nm) (:source @u))
                 (swap! produced conj nm)
                 (swap! acc update :written conj nm)
                 (when ch (swap! acc update :changed conj nm))))))
         (when-not forms
-          (doseq [[rel d raw] (all-defs root)]
+          (doseq [[rel d] (def-dirs root)]
             (let [sl (index-of-byte rel 47 0) ns (unesc (subs rel 0 sl)) n (unesc (subs rel (inc sl)))
-                  nm (if (not= ns "_") (cat* ns "/" n) n)]
-              (when (and (not (contains? @produced nm)) (= (:source (read-record raw)) src))
-                (rm-tree! d) (println (py-text (cat* "RECORDS-DELETED " nm)))))))))
+                  nm (if (not= ns "_") (cat* ns "/" n) n)
+                  known (contains? @src-of rel)
+                  raw (when-not known (read-bytes (join-path d "record")))
+                  rs (if known (get @src-of rel) (when raw (:source (read-record raw))))]
+              (when (and (some? raw) (not known)) (swap! src-of assoc rel rs))
+              (when (and (or known (some? raw)) (not (contains? @produced nm)) (= rs src))
+                (rm-tree! d) (swap! src-of dissoc rel) (println (py-text (cat* "RECORDS-DELETED " nm)))))))))
     (let [{:keys [written changed skipped]} @acc
           marked (mark-divergence! root snap changed minter)]
       (println (cat* "RECORDS-WRITE: units " (str (count written)) " · records changed " (str (count changed)) " · diverged " (str (count marked))))
-      (doseq [n marked] (println (py-text (cat* "RECORDS-DIVERGED " n ": span and dependencies unchanged, output changed — the emitters differ"))))
+      (doseq [n marked] (println (cat* "RECORDS-DIVERGED " (py-text n) ": span and dependencies unchanged, output changed — the emitters differ")))
       (doseq [n changed] (println (py-text (cat* "RECORDS-CHANGED " n))))
       (doseq [[src nr kinds] skipped]
-        (println (py-text (cat* "RECORDS-SKIPPED " src ": an unnamed unit of " (str nr) " records, kinds [" (b/join-bytes (interpose ", " (map str kinds)))
-                                "] — no directory (the layout's rule)"))))
+        (println (cat* "RECORDS-SKIPPED " (py-text src) ": an unnamed unit of " (str nr) " records, kinds [" (b/join-bytes (interpose ", " (map str kinds)))
+                                "] — no directory (the layout's rule)")))
       0)))
 
 ;; ── verify: a sealed artifact against the root ──────────────────────────────────────────────────────────────────
