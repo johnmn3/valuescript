@@ -1,11 +1,39 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 5:05 AM ET (C4's last gap: a new record on the interpreter tier, the section below); before
-it, 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
+Last updated 2026-11-24, 11:00 AM ET (the native front's remainder: the sections below, newest first); before it,
+5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## `3314983067` in vs.main's session compile: already carried by C4; the session compile's mesh outputs now travel (10:17–11:00 AM ET, 2026-11-24)
+
+Branch `native-front` (from `6843e538c5`). Re-derived before any fix: `3314983067`'s change to the bash
+(scripts/vs-wasm-leg compile_session) is the source map attached to a session-compiled program (attach_begin /
+attach_end around link_stream, VS_SOURCEMAP=0 kept for a served eve stream). vs.main's compile-session has carried it
+since C4's own port (`fb53d3efdc`: `attach-sourcemap … src pre nil` after link-stream, `VS_SOURCEMAP` 0 under
+VS_EVE_STREAM_USE), so the merge note's "open, now portable" no longer held at this pin. The one difference left in that
+function: the bash ends compile_session with `mesh_move` (the mesh link's `.threads.wasm`, its `.tcb.json` and
+`.threads.names` moved beside the module); vs.main's link-stream ran mesh-link! but compile-session removed its outputs
+with the scratch dir. Fixed there (`src/vs/main/build.vs`, compile-session: `mesh-move` when rc 0).
+
+**A/B through `aot/out/vs`** against `bin/vs`: VSROOT unset, a fresh VS_AOT_CACHE (only the compiler toolchain linked
+in: no program object), a fresh XDG_CACHE_HOME and TMPDIR, VS_COMPILE_CACHE=0, VS_LIB_STREAM=0, `VS_CLI_SESSION_IMAGE`
+a copy of the C4 `:redef` dev image (sha 726e80500e27dbad). The front rebuilt by the launcher from the committed seed,
+9 m 28 s (10:40:49–10:50:17 AM ET, load 6–7.4). The program defines two macros used in a defn and at top level
+(`vs compile mp.vs -o out.wasm`):
+
+| run                 | bash   | native  | compared (stdout, stderr, rc, every file)                                                                  | ended (ET), load |
+| ------------------- | ------ | ------- | ---------------------------------------------------------------------------------------------------------- | ---------------- |
+| first (cold caches) | 95.9 s | 340.1 s | **equal**: out.wasm 1,556,591 B (sha 9b9d6baffb6e3f85), out.names                                          | 10:58:06, 4.8    |
+| `VS_LINK_MESH=1`    | 5.1 s  | 5.1 s   | **equal**: out.wasm, out.names, out.threads.wasm 1,687,611 B, out.threads.names, out.threads.wasm.tcb.json | 10:58:16, 4.4    |
+| again               | 3.9 s  | 3.8 s   | **equal**                                                                                                  | 10:58:24, 4.2    |
+
+The first native run carries the cold native builds (the dev image's object, the builder's, the core's, the tools'); the
+bash's first carries the image's `.cwasm` and its tools' compiles. Both modules carry `sourceMappingURL` (the threads
+module its own); `wasmtime run out.wasm`: `hi 7`, `hi 7`, `sq 49`, rc 0. Before the fix the native `VS_LINK_MESH=1`
+compile wrote no threads outputs (the code path, read; not re-run). `bb lint`: 0 errors, 0 warnings.
 
 ## C4's last gap closed: a new record runs on the interpreter tier at once — 0.87 ms to its first execution natively, wasmtime 1.46 ms (4:39–5:05 AM ET, 2026-11-24)
 

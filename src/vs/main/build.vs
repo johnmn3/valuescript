@@ -1400,6 +1400,10 @@
           (when (and (= rc 0) (fs/file? (str lk "/" stem ".wasm")))
             (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
             (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm")))
+          ;; THE MESH LINK's outputs (VS_LINK_MESH=1: link-stream's mesh-link!) travel with the module, as the bash's
+          ;; compile_session ends (`mesh_move`); without it a session-compiled program's threads module was removed with
+          ;; the scratch dir
+          (when (= rc 0) (mesh-move (str lk "/" stem ".wasm") (str dir "/" stem ".wasm")))
           (done)
           rc)))))
 
