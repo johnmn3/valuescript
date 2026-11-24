@@ -1,0 +1,12 @@
+;; generality probe 2 (not 1BRC): word count over UTF-8 text with mixed CRLF/LF, line-seq and readLine
+(ns wcu (:require [clojure.string :as str] [clojure.java.io :as io]))
+(def file (first (filter #(not= "--" %) *command-line-args*)))
+(defn words [l] (if (str/blank? l) 0 (count (str/split (str/trim l) #" +"))))
+(defn tally [[n w c] l] [(inc n) (+ w (words l)) (+ c (count l))])
+(def t0 (System/nanoTime))
+(def a (with-open [r (io/reader file)] (reduce tally [0 0 0] (line-seq r))))
+(def t1 (System/nanoTime))
+(def b (with-open [r (io/reader file)] (loop [acc [0 0 0]] (let [l (.readLine r)] (if (nil? l) acc (recur (tally acc l)))))))
+(def t2 (System/nanoTime))
+(println "u8w lines" (a 0) "words" (a 1) "units" (a 2) "same-rl" (= a b))
+(println "ls-ms" (quot (- t1 t0) 1000000) "rl-ms" (quot (- t2 t1) 1000000))
