@@ -7660,11 +7660,6 @@
   (vs.jit.wasm-builder/i32-const mb 1)
   (vs.jit.wasm-builder/i32-eq mb)
   (vs.jit.wasm-builder/i32-and mb)
-  (w6-emit-host-operand mb operand env)                     ;; & (word@+20 != TXT1) — B1 round 3: text led by 0x01 is no symbol
-  (vs.jit.wasm-builder/i32-load mb 2 20)
-  (vs.jit.wasm-builder/i32-const mb 1415050245)           ;; TXT1 0x54585405 (program_runtime.vs $txt1p)
-  (vs.jit.wasm-builder/i32-ne mb)
-  (vs.jit.wasm-builder/i32-and mb)
   (vs.jit.wasm-builder/i32-or mb)                          ;; isKeyword | isSym
   (vs.jit.wasm-builder/wasm-buffer-end mb)                          ;; end if (result i32 0/1)
   (vs.jit.wasm-builder/wasm-buffer-call mb (boxbool-fi mb))
@@ -7867,11 +7862,6 @@
   (vs.jit.wasm-builder/i32-const mb 1)
   (vs.jit.wasm-builder/i32-eq mb)
   (vs.jit.wasm-builder/i32-and mb)                         ;; (len>1)&(byte0==0x01) = isSym-bytes
-  (w6-emit-host-operand mb operand env)                     ;; & (word@+20 != TXT1) — B1 round 3: text led by 0x01 is no symbol
-  (vs.jit.wasm-builder/i32-load mb 2 20)
-  (vs.jit.wasm-builder/i32-const mb 1415050245)           ;; TXT1 0x54585405 (program_runtime.vs $txt1p)
-  (vs.jit.wasm-builder/i32-ne mb)
-  (vs.jit.wasm-builder/i32-and mb)
   (vs.jit.wasm-builder/i32-eqz mb)                         ;; NOT isSym-bytes
   (vs.jit.wasm-builder/i32-and mb)                         ;; (tk==STRING) & !isSym-bytes
   (vs.jit.wasm-builder/wasm-buffer-end mb)                          ;; end if (result i32 0/1)
@@ -8583,11 +8573,6 @@
           (vs.jit.wasm-builder/i32-load8-u mb 0 24)              ;; byte0 u8@+24
           (vs.jit.wasm-builder/i32-const mb 1)
           (vs.jit.wasm-builder/i32-eq mb)                        ;; == 0x01 SYM_PREFIX
-          (vs.jit.wasm-builder/i32-and mb)
-          (w6-emit-host-operand mb (call-arg node 0) env)  ;; & (word@+20 != TXT1) — B1 round 3: text led by 0x01 is no symbol
-          (vs.jit.wasm-builder/i32-load mb 2 20)
-          (vs.jit.wasm-builder/i32-const mb 1415050245)           ;; TXT1 0x54585405 (program_runtime.vs $txt1p)
-          (vs.jit.wasm-builder/i32-ne mb)
           (vs.jit.wasm-builder/i32-and mb)
           (vs.jit.wasm-builder/wasm-buffer-end mb)                        ;; end if (result i32 0/1)
           ;; Box the raw i32 0/1 → a canonical BOOL_FALSE/TRUE offset so it propagates
@@ -15789,10 +15774,7 @@
           ;; body — a new member has none (MEASURED: the first slice-1 bake's gen1 tripped `vs.jit-wasm/-w1-lit-mark`)
           (if (or (vs.core/rt-str-byte? s 0 2) (vs.core/rt-str-byte? s 0 3) (vs.core/rt-str-byte? s 0 4))
             (str "\u0003" s)
-            ;; B1 round 3: and 0x01 — leg!intern reads an escaped 0x01-led text as a fresh TXT1 leaf, never the symbol.
-            ;; The join is the byte row: `str` would render a 0x01-led leaf the string table hands back unmarked as the
-            ;; symbol it reads as, its 0x01 dropped
-            (if (vs.core/rt-str-byte? s 0 1) (vs.core/rt-scat "\u0003" s) s))
+            s)
           s)
         s))))
 (defn -w1istr [node]
