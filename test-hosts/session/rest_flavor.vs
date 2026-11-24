@@ -20,8 +20,9 @@
    pack): with linked names WRAPPER (image 140bbf65cb014710) it answered [:seen (nil)]. `linked` rows 2, 6 and 7 — a session
    caller compiled raw against a linked rest name (its args 3, its args at the rest's own count, a value read), called
    after a session request redefined the name — were red on probe3 and on the RAW-for-linked flavor alike (row 2 trapped
-   `unreachable`); THE MEMBER now reads such a name's Var through `redef-vax` (program_runtime.vs THE SESSION'S RAW
-   CALLERS OF A LINKED REST NAME). Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
+   `unreachable`, 6 answered [:new 3 1], 7 trapped); THE MEMBER now reads such a name's Var through `redef-vax`
+   (program_runtime.vs THE SESSION'S RAW CALLERS OF A LINKED REST NAME), which greens 2 and 6. Row 7 is OPEN: the value
+   read is a by-name fn value invoked through the image's named row (boot.vs ROW/fnv-<k>), not THE MEMBER. Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
    at F = 0 and N > 0."
   (:require [vs.host :as host]
             [clojure.string :as str]))
