@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/child-sha
 source src/vs/core.vs
-span sha256:51b16f505f4072baaf8f0cf42ca2f15b1f23e9684b0cf42c1061f22288a331b4 669
-module fn fn.wasm sha256:d7e39a9833681fb9221d007617983275dea32e7d27547caf6637cfcd9ffd37b7 2345 kind=1
+span sha256:ddc467f71229530a6f65e6127099ebaafc1ec02551488d14898286f49310ce92 678
+module fn fn.wasm sha256:0c8181449a570e32d59cf7651eb7d90228861ba46ba977a359b51c4b6d11be37 2560 kind=1
 module clo-27cbe8a1537a6bf7 clo-27cbe8a1537a6bf7.wasm sha256:8bdbeac86f1edb8a1e9066f4b9b4c8e4e358a3fcc9d3af6c28332b725311e039 375 kind=1 cid=clo-27cbe8a1537a6bf7 capc=2 argc=1
 leaf fn 0 "vs.core/rt-extcid-core"
 leaf fn 1 "vs.core/rt-kstat-slot"
@@ -29,13 +29,17 @@ leaf fn 21 "vs.core/rt-nil"
 leaf fn 22 "vs.core/-c2-get3"
 leaf fn 23 "vs.core/rt-child-image"
 leaf fn 24 "vs.core/rt-extcid-sha-off"
-leaf fn 25 "quot"
-leaf fn 26 "clo-27cbe8a1537a6bf7"
-leaf fn 27 "vs.core/prog-h-place-swap!"
+leaf fn 25 "vs.core/rt-num"
+leaf fn 26 "vs.core/prog-h-div0"
+leaf fn 27 "vs.core/rt-trunc-div"
+leaf fn 28 "vs.core/prog-h-quot-finite"
+leaf fn 29 "clo-27cbe8a1537a6bf7"
+leaf fn 30 "vs.core/prog-h-place-swap!"
 leaf clo-27cbe8a1537a6bf7 0 "vs.core/rt-map0"
 leaf clo-27cbe8a1537a6bf7 1 "vs.core/rt-passoc"
+inline vs.core/prog--quot--2
 inline vs.core/prog-h-child-cache
 inline vs.core/prog-h-child-ref
 inline vs.core/prog-h-nonzero32?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
