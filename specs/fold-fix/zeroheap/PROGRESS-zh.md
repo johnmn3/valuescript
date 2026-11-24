@@ -1,0 +1,61 @@
+# ZH (zero-heap, item 4) — progress report, paused 2026-11-24 12:55 PM ET
+
+Paused at John's 12:44 PM ET order. Source on `grok/zero-heap`; design and sources are in `README.md` beside this file.
+
+## The goose method (sources)
+Goose, Wouter van Oortmerssen's language (https://github.com/aardappel/goose). It has no heap, no GC and no refcounts.
+- Every dynamic value is owned by one variable and lives on one of N compiler-assigned bump-pointer *data stacks*.
+- At most one growable value sits on top of each stack, so growth is in place and nothing moves.
+- Scope exit frees with one store.
+- Results are built at their destination.
+
+Sources: spec §1.2–1.3 (https://aardappel.github.io/goose/docs/goose_spec.html), the C++/Rust translation guide
+(github docs/) and the prior-art survey (https://aardappel.github.io/goose/docs/design/prior_art.html). Not MIT's
+Goose (the Go-to-Coq verifier).
+
+## Built and landed
+The ownership half: an owned, linear reduce / reduce-kv accumulator is updated in place. This is the analyzer pass
+`zh_block.vs`, which runs after F5 and before F1. It rewrites such a fold to
+`(persistent! (reduce F! (transient INIT) C))`, found by AST linearity analysis with no shape matching. `VS_ZH=0`
+turns it off.
+- Landing: a scoped analyzer mint (10150 definitions, stale 0, doubled 0) on pair 13 (kernel 533eb891, runtime
+  7173432c) gave builder **666b24d87d44c51e** and core **79b02df73a53e305**.
+- Land speed gate: 5.76 s vs 5.63 s, ratio 1.02 (tolerance 1.034), PASS.
+- Banked at `/workspace/jobs/vol/1brc/wzh/delta/pair`.
+
+## Measured (box; heap counts are vs.memstat lap! blocks; load1 shown; NOT calm unless stated)
+Allocation probes, 200k rows, 1 worker. All result hashes are equal between ZH on and off:
+
+| probe (as written) | VS_ZH=0 allocs / bytes | ZH on allocs / bytes | hand transient twin |
+|---|---|---|---|
+| freq_p `(update m k (fnil inc 0))` | 9,253,545 / 1,886,513,664 | 6,408,845 / 412,024,000 | 3,808,844 / 245,623,680 |
+| vec_p `(conj v x)` | 1,113,173 / 300,457,824 | 630,093 / 71,214,688 | 630,093 / 71,214,688 |
+| merge_p reduce-kv merge | 643,276 / 170,262,080 | 355,731 / 60,101,888 | 355,731 / 60,101,632 |
+
+- Load during these rows was 3.4–8.9. ms are not bar numbers: freq_p took 11,085 ms off and 5,388 ms on.
+- sem_q (transient semantics) printed the same output with ZH on and off.
+
+PLAIN `vanilla_stream.vs` (922d1f63a), m5. Hashes equal cfast's (3499125e058dcd12) in every row:
+- ROW armed (2 `__row-run`, 2 `__zh` names): fold allocs 24,299 with ZH on vs 23,686 off (+613, +120 KB).
+  - Calm rows at load1 2.98 (12:10 PM ET): m5 60 ns/row at 1w and 34 at 4w; v500k 294 and 286.
+  - The ZH-off calm rows were not run (calm gate not reached; load 4.5–8).
+- ROW off (VS_F6=0), the general path, at load1 5.1–5.6: fold allocs 43,400,002 with ZH on vs 43,556,283 off
+  (−0.36%); 7,168 vs 7,302 ns/row at 1w.
+  - Vanilla's per-row cost is substring and vector building (items 2 and 3). The merge ZH rewrites is a tiny share.
+
+Battery (pair7-battery-linux.sh, same pair): **17/26 with ZH on vs 18/26 with VS_ZH=0. NOT green.**
+- 8 rows fail with ZH off too: they are pre-existing on pair 13, whose battery had never been run.
+- One regression with ZH on: `file_range_test.vs` and `idiomatic_1brc_fold.vs` fail to **compile** (rc=75, log tail
+  `X 2 0 <n> rem`). The idiomatic_fold row is blank. With ZH off, file_range is 37/1 and idiomatic_fold runs.
+- Logs: `wzh/delta/battery-zh1/`, `wzh/delta/logs/driver.log`.
+
+## Left
+1. Fix the rc=75 compile regression at its producer (the ZH rewrite of a site in file_range_test / idiomatic fold),
+   then re-run the battery to the 18/26 control or better.
+2. Calm-gate rows for vanilla with ZH off. A heap-count win on vanilla needs items 2 and 3 (per-row substrings and
+   vectors).
+3. freq_p still makes 2.6M more allocations than its twin: `(fnil inc 0)` is rebuilt per row by the `update`
+   rewrite. The fix is to hoist a pure fn argument.
+4. Extend to loop/recur accumulators and to update-in / assoc-in.
+5. The data-stack / region half (non-escaping values on a bump stack, freed at scope exit) is NOT built. It conflicts
+   with memory-model.md's "No arenas" ruling (2026-10-29) and needs John's ruling on rule-12 persistent scratch.
