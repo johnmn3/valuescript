@@ -2477,3 +2477,47 @@ merges their handover in the same build.
 
 Kept for the next agent: `/home/user/w/{probe.sh,probe2.sh,kleg.sh,proof.sh,rewrite.sh,ab-install.sh}`, probe images
 `/home/user/R/probe/link` (4015a349) and `/home/user/R/probe2/link` (68fdc768), proof logs `/home/user/w/proof2`.
+
+## 2026-11-23 6:00-8:05 PM ET — streams 1 and 5: eve's install traps closed at their producers; item 3 root-caused; item 8 ports landing
+
+### Eve's install, every trap's producer (each re-derived on a probe)
+
+- **The family overlaid, not replaced** (a944ce85d0): `write --forms` deletes nothing, so a whole-family re-mint kept 46
+  orphan closure records and one stale link-flavored copy; eve-mint / eve-mint-par now remove the family's records before
+  writing. Full family, loader flavor, probe 2: bundle refusals 35 → 0, `register-class!` traps 97 → 0.
+- **Statements emitted in link flavor** (ce51ce3794, `library` posture): under `macros` only a form that loads now got
+  the loader's flavor; an installed statement minted a closure from its bare content cid and the chain threw it. The eve
+  mints now pass `library` (every form loader-flavored; a program's compile unchanged). Probe 3 (e39123abf7f2ef52), eve
+  1-75, same install: without `library` 77 traps (`E 6 0 5 … clo-adaa98e8663d0b59`), with it **0 traps, no E row**.
+- **Protocol tables filed under a `declare`** (2a1c41e8cf): `write`'s reach rule re-homed value defs too; eve.flat.chunk's
+  IHandlePos / IRecordInfo / IMapSource tables ran ahead of their protocol's atom def. Value defs now stay; eve's bundle
+  refuses a table registered ahead of its protocol. Full family re-written: the 9 `@` traps → 0, 395 → 386 (= the link
+  flavor above, those sessions predating `library`).
+- **The embedder answered a request's last form** (c0612ab479) and **was never rebuilt** (697279a14f, `build --if-stale`).
+
+### Item 3 — the eve compile wall: ROOT-CAUSED (a delegated probe; fix written, not built)
+
+A trip unwinding through `swap!`'s pinned region leaks the reader's epoch pin (core.vs `prog-h-state-swap-loop!` pins;
+a trip is re-thrown past `rt-epoch-unpin`). A session keeps going, min-safe freezes, the tally's zero-queue grows past
+TALLY_ZQ_CAP/2 and every toss flushes a walk of the whole queue that frees nothing. After eve's install (385 leaked pins)
+a one-line `def` took 71 s and a `defmacro` 181 s; with the pins released, 0.15-0.26 s. Reproduced with no eve:
+`(declare g) (def a (atom 0)) (def z (swap! a (fn [x] (g x))))`. With the install's traps closed (above) the install
+leaks nothing; a trip in any session still freezes reclamation. The probe wrote a kernel fix (per-thread pin notes in
+retire.vs + `retire_thread_unpin_all`, `tally_pins_reset`, boot.vs `ses_unpin` at each request's end) as
+`session-trip-unpin.patch` in worktree-agent-a965b275a48eee9d5 (1b6cfea142) — not merged here: its commit went in after
+a refused first attempt, so its merge is the operator's; the patch is reviewed against rule 12 before any build.
+
+### Item 8 — the build in `.vs`
+
+- records.vs `check`: byte-identical to records.py check (re-derived here: same 5 lines, both exit 1; 143 s vs ~12 s).
+- session-start.vs build side: 7 of 7 comparisons byte-identical (968 lines; 5aa72dd63a). Python file kept: its boot is
+  the native lane's C2, its write waits on records.vs `write`.
+- pmint2 / mint-records / vs-build planner: ported and plan-identical (1,260 lines) but UNCOMMITTED — the commit was
+  refused by the session's permission check; staged in worktree-agent-a678bd0fa0b9a65c7, the operator's to land.
+- The `.vs` records verbs run 19-31× the Python's wall (correct, slow): a cost on the harvest path, open.
+
+### CP19 change list, revised
+
+Adds to the 2:30-6:30 PM entry's list: the `library` posture (boot K1 records in the tree); the eve family re-minted with
+`toolchain/eve-mint` (family replaced, `library`) on CP19's dev image, Math/StrictMath back in the closure; validation adds
+eve's install: 0 traps. Open as before: F2 (its owner's).
