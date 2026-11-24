@@ -24,7 +24,7 @@
 ;; bash's test_one subshell and `vs-wasm-leg --compile-windowed`; through bin/vs the bash calls them unknown options.
 ;;
 ;; THE WAIT (exit 69, sysexits' EX_UNAVAILABLE; no exit code of the bash's table is 69). A verb whose work is a host
-;; the front launches — mesh, edit, inspect and the REPL (group 6: the REPL's engine is repl/vs-repl, Python) — is
+;; the front launches — edit, inspect and the REPL (group 6: the REPL's engine is repl/vs-repl, Python) — is
 ;; parsed and checked as the bash checks it (its usage errors keep the bash's codes), then answered by a stub that
 ;; names the group of BUILD-CUTOVER §5a that ports the work.
 ;;
@@ -464,7 +464,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (die (str "mesh: --host is embed, wasmtime or node, not '" (:host o) "'"))
       (and (:workers o) (or (not (digits? (:workers o))) (= 0 (parse-long (:workers o)))))
       (die (str "mesh: --workers is a count >= 1, not '" (:workers o) "'"))
-      :else (wait "mesh" :host {:file (first (:arguments r)) :options o :args (vec (rest tail))}))))
+      :else {:do :mesh :verb "mesh" :file (first (:arguments r)) :options o :args (vec (rest tail))})))
 
 (def edit-specs
   "`vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>`"
@@ -511,8 +511,8 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
 ;; Each function answers the argv of the host process a verb execs once its programs are compiled (§5a group 3) — the
 ;; native hosts, no python3: the terminal host spike/chicory-selfhost/aot/out/vs-term (vs-load --term), the browser
 ;; host's server term/hosts/browser/serve.vs and the REPL's host repl/host.vs, each run by the native launcher vs-aot
-;; with the vs.host bridge on, and the mesh's C embedder. The verbs above still answer THE WAIT; their run (group 4)
-;; calls these. Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
+;; with the vs.host bridge on, and the mesh's C embedder. Edit and the REPL still answer THE WAIT; their run (group 4)
+;; calls these; mesh runs (vs.main.run/mesh-run). Measured against the Python hosts they replace: the commits of wip/ui-hosts, e543c274c3 on.
 
 (defn native-tool
   "<vsroot>/spike/chicory-selfhost/aot/out/<name>: the native tools aot/build.c builds (vs-aot, vs-load, vs-term)."
@@ -548,15 +548,9 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
 
 (defn mesh-host-argv
   "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
-   `--`. embed (the default) and wasmtime are the C embedder, term/hosts/c/vs-embed mesh — the wasmtime engine through
-   its C library; wasmtime was the Python host vs-mesh, retired (its answers equal the embedder's: wip/ui-hosts'
-   mesh receipts); node is wasm-threads/mesh.mjs."
+   `--` — vs.main.run/mesh-host-argv, the mesh run's own (§5a group 6: `vs mesh` and THE DEFAULT MESH run it)."
   [ctx host threads workers args]
-  (let [tail (if (seq args) (into ["--"] args) [])
-        w (str workers)]
-    (if (= host "node")
-      (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
-      (into [(str (:vsroot ctx) "/term/hosts/c/vs-embed") "mesh" threads "--workers" w] tail))))
+  (run/mesh-host-argv ctx host threads workers args))
 
 ;; ── src, src! ────────────────────────────────────────────────────────────────────────────────────────────────────────
 

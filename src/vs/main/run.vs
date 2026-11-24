@@ -421,19 +421,143 @@
 
 ;; ── execute ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-(defn default-mesh-note
-  "run_default_mesh's choice, which the native front cannot take: the run's workers (--workers, else VS_WORKERS, else
-   the online CPUs — `getconf _NPROCESSORS_ONLN`, a host program) — more than one, no THE INLINER's run row
-   (VS_INLINING, any word but 0) and no named wasmtime (WASMTIME_BIN) — is the bash's mesh run (vs-embed mesh, the
-   threads module). The front has no mesh host (§5a group 6): the program runs on one thread, said on stderr once, as
-   the bash says a program the mesh cannot take. nil when the bash runs one thread too."
-  [ctx workers]
-  (let [w (or workers
+;; ── THE MESH (cli_mesh, run_default_mesh) ────────────────────────────────────────────────────────────────────────────
+;; `vs mesh <file.vs>` and THE DEFAULT MESH of `vs run`: the program compiled with THE MESH LINK's threads module beside
+;; it (VS_LINK_MESH=1, the default: the link writes <stem>.threads.wasm and its .tcb.json) and run by the mesh host on
+;; one shared memory, a worker a core. The host is the bash's: term/hosts/c/vs-embed mesh (the C embedder over
+;; wasmtime's prebuilt C library; vs.main's mesh-host-argv), built when absent or older than its sources as the bash's
+;; `term/hosts/c/build --if-stale` builds it (one `cc`, the same flags). Differences from the bash, each named:
+;; wasm-threads/transform.py (Python: VS_MESH_LINK=0, VS_MESH_TRANSFORM=1, or a builder whose link writes no threads
+;; module) is not run — refused, named, or under THE DEFAULT MESH the run takes one thread; `--host wasmtime` is the C
+;; embedder (vs-mesh, Python, retired; mesh-host-argv); THE MESH RUN CACHE (the bash's fast path, scripts/mesh-fast, and
+;; its entry) is neither read nor written — vs-embed's `--cache-entry` execs the bash leg on a miss; an absent wasmtime C
+;; API is named, not fetched (term/hosts/c/build fetches its release once).
+
+(defn- embed-dir [ctx] (str (:vsroot ctx) "/term/hosts/c"))
+
+(defn mesh-host-argv
+  "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
+   `--`. embed (the default) and wasmtime are the C embedder, term/hosts/c/vs-embed mesh — the wasmtime engine through
+   its C library; wasmtime was the Python host vs-mesh, retired (its answers equal the embedder's: wip/ui-hosts'
+   mesh receipts); node is wasm-threads/mesh.mjs."
+  [ctx host threads workers args]
+  (let [tail (if (seq args) (into ["--"] args) [])
+        w (str workers)]
+    (if (= host "node")
+      (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
+      (into [(str (embed-dir ctx) "/vs-embed") "mesh" threads "--workers" w] tail))))
+
+(defn embed-build!
+  "term/hosts/c/build --if-stale: true when vs-embed exists and no source beside it (a .c file, `build`) is newer, else
+   when it is built now — cc against the wasmtime C API (WASMTIME_C_API, else ~/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-
+   linux-c-api), written beside and renamed into place, `built …` on stderr as the bash's build says it. false, the
+   reason on stderr, when it cannot be."
+  [ctx]
+  (let [d (embed-dir ctx) e (str d "/vs-embed")
+        et (fs/mtime e)
+        srcs (filter (fn [n] (or (= n "build") (str/ends-with? n ".c"))) (or (fs/list-names d) []))
+        stale (or (nil? et) (not (fs/file? e)) (some (fn [n] (let [t (fs/mtime (str d "/" n))] (and t (> t et)))) srcs))]
+    (if-not stale
+      true
+      (let [api (or (env ctx "WASMTIME_C_API") (str (env ctx "HOME") "/.cache/vs-hosts/wasmtime-v45.0.1-x86_64-linux-c-api"))
+            lib (str api "/lib/libwasmtime.a")]
+        (if-not (fs/file? lib)
+          (do (b/errln! ctx (str "vs: the wasmtime C API is absent (" lib "): term/hosts/c/build fetches its release once; the native front does not"))
+              false)
+          (let [tmp (str e "." (fs/unique))
+                r (h/proc-run ["cc" "-O2" "-Wall" "-Wextra" "-Wno-unused-parameter" (str "-I" api "/include") "-o" tmp
+                               (str d "/vs-embed.c") (str d "/bench.c") (str d "/mesh.c") lib "-lpthread" "-ldl" "-lm"]
+                              {:in :null :out :capture :err :capture})]
+            (b/err! ctx (str (:out r) (:err r)))
+            (if (and (= 0 (:exit r)) (fs/rename tmp e))
+              (do (b/errln! ctx (str "built " e " against " api " (" (.slice (b/file-sha ctx lib) 0 16) " libwasmtime.a)")) true)
+              (do (fs/unlink tmp) false))))))))
+
+(defn trap-frames
+  "trap_frames: when the stderr text `err` holds a wasm backtrace and the module `m` its map, the frames read through
+   it (toolchain/detranspile.vs --trace) on stderr; otherwise nothing. Never fails."
+  [ctx m err-file names]
+  (when (and (str/includes? (or (fs/read-text err-file) "") "wasm backtrace")
+             (str/includes? (or (fs/read-text m) "") "sourceMappingURL"))
+    (when-let [tool (b/vs-tool ctx "detranspile")]
+      (let [r (b/run-module ctx ["--dir" "/::/"] tool
+                            (concat [m "--trace" err-file] (when (and names (fs/file? names)) ["--names" names]))
+                            {:in :null :out :capture :err :null})
+            out (str/trimr (or (:out r) ""))]
+        (when (and (= 0 (:exit r)) (not= out ""))
+          (b/err! ctx (str "vs: the trap's frames in the source:\n"
+                           (str/join (map (fn [l] (str "  " l "\n")) (rd/source-lines out))))))))))
+
+(defn- run-teeing
+  "Runs `argv` with stdin and stdout the front's and its stderr streamed to the front's stderr as it comes and kept in
+   `err-file` (the bash's `2> >(tee <file> >&2)`); its exit code."
+  [ctx argv env-over err-file]
+  (let [ph (h/proc-open argv {:in :inherit :out :inherit :err :pipe :env env-over})]
+    (fs/write-file err-file "")
+    (loop []
+      (when-let [chunk (h/net-read (:err ph) 65536 :text)]
+        (b/err! ctx chunk) (fs/append-file err-file chunk) (recur)))
+    (h/net-close (:err ph))
+    (:exit (h/proc-wait (:id ph)))))
+
+(defn mesh-run
+  "cli_mesh: the program `file` compiled (vs compile, its output kept and shown only on a failure) with THE MESH LINK's
+   threads module, then run by the mesh host on `workers` workers with `args` after `--`. Under `fallback` (THE DEFAULT
+   MESH: VS_MESH_FALLBACK=1 VS_MESH_PREOPEN=<pwd>) a mesh that cannot be had answers :fallback, said on stderr, and the
+   run's stderr is kept so a trap's frames are read through the threads module's map. The exit code, or :fallback."
+  [ctx file options args fallback]
+  (let [host (or (:host options) "embed")
+        one (fn [why] (b/errln! ctx (str "vs: " why ": running on one thread")) :fallback)]
+    (cond
+      (and (= host "embed") (not (embed-build! ctx)))
+      (if fallback (one "no mesh host here (term/hosts/c/build failed)") (die "mesh: vs-embed did not build (term/hosts/c/build)" 4))
+      :else
+      (do
+        (when (and (= host "wasmtime") (let [v (env ctx "VS_INLINING")] (and v (not= v "0"))))
+          (b/errln! ctx "vs mesh: VS_INLINING=1, but the wasmtime mesh host (vs-mesh: wasmtime-py 45, no inlining setter in its Config or its C library) cannot take -C inlining=y; this run is not inlined (THE INLINER)"))
+        (let [workers (or (:workers options)
+                          (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
+                            (or (when (= 0 (:exit r)) (str/trim (or (:out r) ""))) "2")))
+              _ (when-not (and (re-matches #"[0-9]+" workers) (pos? (parse-long workers)))
+                  (die (str "mesh: --workers is a count >= 1, not '" workers "'") 2))
+              base (fs/basename file)
+              stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)
+              mlink (if (or (= "0" (env ctx "VS_MESH_LINK")) (= "1" (env ctx "VS_MESH_TRANSFORM"))) "0" "1")]
+          (with-scratch ctx "vs-mesh"
+            (fn [t]
+              (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] mlink) (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
+                    c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
+                    tw (str t "/" stem ".threads.wasm")
+                    linked (and (= mlink "1") (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0)))]
+                (cond
+                  (not= 0 (:exit c)) (do (b/err! ctx (:log c)) (:exit c))
+                  (not linked)
+                  (let [why (if (= mlink "0")
+                              "VS_MESH_LINK=0 asks for the thread transform, wasm-threads/transform.py (Python), which the native front does not run"
+                              "this builder's link wrote no threads module, and the thread transform (wasm-threads/transform.py, Python) is not run natively")]
+                    (if fallback (one (str "the thread transform refused " file " (" why ")")) (die (str "mesh: " why) 1)))
+                  :else
+                  (let [argv (mesh-host-argv ctx host tw workers args)]
+                    (if (and fallback (= host "embed"))
+                      (let [ef (str t "/run.err")
+                            rc (run-teeing ctx argv {"VS_MESH_PREOPEN" (:pwd ctx) "VS_MESH_FALLBACK" "1"} ef)]
+                        (when (not= rc 0) (trap-frames ctx tw ef (str t "/" stem ".threads.names")))
+                        rc)
+                      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))))))))))
+
+(defn default-mesh
+  "run_default_mesh: the run's workers (--workers, else VS_WORKERS, else the online CPUs, `getconf _NPROCESSORS_ONLN`)
+   — more than one, no THE INLINER's run row (VS_INLINING, any word but 0) and no named wasmtime (WASMTIME_BIN) — run
+   the program on THE DEFAULT MESH (mesh-run under its fallback); its exit code, or nil when the run takes one thread."
+  [ctx file workers args]
+  (let [w (or workers (env ctx "VS_WORKERS")
               (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
                 (or (when (= 0 (:exit r)) (str/trim (or (:out r) ""))) "1")))
+        _ (when-not (and (re-matches #"[0-9]+" w) (pos? (parse-long w))) (die (str "run: --workers is a count >= 1, not '" w "'") 2))
         inl (env ctx "VS_INLINING")]
-    (when (and (re-matches #"[0-9]+" w) (> (parse-long w) 1) (or (nil? inl) (= inl "0")) (nil? (env ctx "WASMTIME_BIN")))
-      "vs: no mesh host in the native front (§5a group 6): running on one thread")))
+    (when (and (> (parse-long w) 1) (or (nil? inl) (= inl "0")) (nil? (env ctx "WASMTIME_BIN")))
+      (let [rc (mesh-run ctx file {:workers w} args true)]
+        (when-not (= rc :fallback) rc)))))
 
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
@@ -443,8 +567,9 @@
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
       :compile (:exit (b/compile-file ctx (:file p) (assoc (:options p) :out (:out (:options p)))))
-      :run (do (when-let [n (default-mesh-note ctx (:workers p))] (b/errln! ctx n))
+      :run (or (default-mesh ctx (:file p) (:workers p) (:args p))   ; THE DEFAULT MESH, else one thread
                (:exit (run-program ctx (:file p) :run (:args p) false)))
+      :mesh (mesh-run ctx (:file p) (:options p) (:args p) false)
       :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"
                    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))

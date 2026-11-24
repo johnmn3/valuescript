@@ -7,6 +7,56 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## `vs mesh` and THE DEFAULT MESH in vs.main: the mesh link's default reaches its run (10:30–11:10 AM ET, 2026-11-24)
+
+Branch `native-front`. `vs mesh` was THE WAIT (exit 69) and `vs run` said `no mesh host in the native front` and ran
+one thread; the compile half of THE MESH LINK (VS_LINK_MESH=1) was ported by stream 5's delta, its default — cli_mesh's
+`VS_MESH_LINK`, 1 unless 0 — had no consumer. Now (`src/vs/main/run.vs`, `mesh-run`, `default-mesh`, `embed-build!`,
+`trap-frames`; `src/vs/main.vs` plans `mesh` as work):
+
+- **the verb** (cli_mesh): the program compiled by vs.main's compile with VS_LINK_MESH=1 and VS_SOURCEMAP_SOURCE its
+  name (the compile's output kept, shown only on a failure, its rc the verb's), the link's `<stem>.threads.wasm` and
+  `.tcb.json` taken, then the host — `term/hosts/c/vs-embed mesh <threads> --workers N [-- args]` (the bash's default
+  host, C over wasmtime's prebuilt C library; `--host node`: wasm-threads/mesh.mjs, as the bash);
+- **THE DEFAULT MESH** (run_default_mesh): `vs run` with more than one worker (`--workers`, VS_WORKERS, the online
+  CPUs), no VS_INLINING and no WASMTIME_BIN runs there, under VS_MESH_FALLBACK=1 and VS_MESH_PREOPEN=<cwd>, its stderr
+  streamed and kept; on a nonzero exit with a wasm backtrace the frames are read through the threads module's own map
+  (trap_frames: toolchain/detranspile.vs `--trace`); a mesh that cannot be had runs one thread, said on stderr;
+- **the embedder kept current** (`term/hosts/c/build --if-stale`, 697279a14f's port): rebuilt when absent or older
+  than a `.c` or `build` beside it — one `cc` with the build script's flags, written beside and renamed, `built …` on
+  stderr.
+
+**Differences, named** (not run natively — no bash or Python on the path): wasm-threads/transform.py — VS_MESH_LINK=0,
+VS_MESH_TRANSFORM=1, or a builder whose link writes no threads module: `vs mesh` refuses naming it (exit 1), the default
+mesh runs one thread; so `mesh_trace_rebase` (Python, the transform's module only) has no case; `--host wasmtime` is the
+C embedder (vs-mesh, Python, retired: mesh-host-argv); THE MESH RUN CACHE is neither read nor written (`vs-embed mesh
+--cache-entry` execs the bash leg on a miss; the entry's `stat -c %y` signature is not computed here); an absent
+wasmtime C API is named, not fetched. **The host itself is still wasmtime's engine** (vs-embed): vs-embed-native has no
+mesh mode — mesh.c's role on the native loader is §5a group 6's separate retirement, not done here.
+
+**A/B through `aot/out/vs`** against `bin/vs` (VSROOT unset, the private caches of the section below, VS_COMPILE_CACHE=0,
+VS_LIB_STREAM=0, VS_MESH_RUN_CACHE=0 so the bash takes its slow path as the native front always does; 4 CPUs;
+`mh.vs`: `(reduce + (pmap sq (range 100)))`, its arguments, a line on stderr; `mt.vs`: one line, then unbounded
+recursion):
+
+| argv                                 | bash            | native                                                      | compared                                                                                                                                                                              | ended (ET), load |
+| ------------------------------------ | --------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `mesh mh.vs --workers 2 -- a --b`    | rc 0, 5.7 s     | rc 0, 17.0 s (first: builds)                                | stdout (`sum 328350`, `args [a --b]`), stderr, rc **equal**                                                                                                                           | 11:00:20, 2.4    |
+| `run mh.vs a --b` (the default mesh) | rc **1**, 4.6 s | rc 0, 4.4 s                                                 | stdout equal; stderr equal but for the bash's two lines below                                                                                                                         | 11:00:29, 2.2    |
+| `run mt.vs` (the default mesh)       | rc **1**, 5.7 s | rc 134, 84.7 s (first: the frames tool's compile and build) | stdout (`before`) equal; stderr: vs-embed's trap and backtrace equal (1,082 B); then the native front's `vs: the trap's frames in the source:` ending `19: mt.vs:3:27 · mt.main/deep` | 11:01:59, 2.3    |
+
+**The bash's default mesh fails after the program on this box — a defect of the frozen bash, re-derived:** its
+cli_mesh (scripts/vs-wasm-leg:4462–4466, at this pin) runs `vs-embed mesh … 2> >(tee "$t/run.err" >&2)` then
+`wait $! 2>/dev/null` under `set -u`; on GNU bash 5.2.21 (this box's) `$!` is unbound after an external command whose
+stderr goes to a process substitution, so the shell dies there: `line 4466: $!: unbound variable`, then its EXIT
+trap `rm -rf "$t"` reads the function's local `t` out of scope (`line 1: t: unbound variable`), rc 1 — before the
+frames and before `exit "$rc"`. FRESH: a two-line `bash -c 'set -u; f() { /bin/true 2> >(cat >&2); wait $!; }; f'`
+gives the same `$!: unbound variable` (rc 127); with the builtin `true` it does not. So every `vs run` the bash meshes
+on this box exits 1 whatever the program answered; the native front answers the program's code, which is what the
+bash's `exit "$rc"` was written to do. Not fixed here: scripts/vs-wasm-leg is frozen.
+
+`vs test -v main_test main_hosts_test` through `aot/out/vs`: main_test PASS 215/0 (11:02:44–11:13:55 AM ET, with main_hosts_test, which walled at its 180 s compile bound on a cold compile of the whole front at load 7–9); main_hosts_test alone PASS 9/0 (11:14:06–11:15:17 AM ET). `test/vs/main_test.vs`: `mesh` moves from THE WAIT's list to the planned work (`:mesh`); main_hosts_test's three mesh-host-argv pins unchanged (vs.main's delegates to vs.main.run's).
+
 ## `3314983067` in vs.main's session compile: already carried by C4; the session compile's mesh outputs now travel (10:17–11:00 AM ET, 2026-11-24)
 
 Branch `native-front` (from `6843e538c5`). Re-derived before any fix: `3314983067`'s change to the bash
