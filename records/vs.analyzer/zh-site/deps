@@ -1,0 +1,14 @@
+=
+form-count
+form-nth
+nil?
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-4
+vs.analyzer/f1-core-head?
+vs.analyzer/zh-empty-lit?
+vs.analyzer/zh-l
+vs.analyzer/zh-step
+vs.analyzer/zh-sym
+vs.analyzer/zh-walk
+vs.macros/defn-core
+vs.macros/or-core

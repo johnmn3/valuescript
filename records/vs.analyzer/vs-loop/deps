@@ -18,6 +18,8 @@ vs.analyzer/make-loop-node
 vs.analyzer/reader-accum-new
 vs.analyzer/recur-arity
 vs.analyzer/rtail
+vs.analyzer/sbv-loop-form
+vs.analyzer/sbv-on?
 vs.analyzer/scope-loop-child
 vs.analyzer/simple-bindings
 vs.analyzer/vs-analyze

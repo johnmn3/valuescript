@@ -1,11 +1,18 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 8 2 33 vs.analyzer/cljs-core-alias?
+b0+123 2 -98 30 -98 53
+b0+128 2 2 8 2 33 vs.analyzer/cljs-core-alias?
+b0+137 2 -89 100 -89 112
+b0+144 2 2 8 2 33 vs.analyzer/cljs-core-alias?
 b0+219 2 2 3 2 90 and
 b0+305 2 2 49 2 71
 b0+313 2 2 43 2 72
 b0+368 2 2 38 2 73
 b0+449 2 2 34 2 89 or
+b0+479 2 -87 16 -87 34
+b0+491 2 -89 56 -89 78 vs.analyzer/cljs-sym
+b0+496 2 2 34 2 89 or
 b0+538 2 2 74 2 88
 b0+544 2 2 34 2 89 or
 b0+545 2 2 3 2 90 and

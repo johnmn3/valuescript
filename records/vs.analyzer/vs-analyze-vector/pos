@@ -9,11 +9,13 @@ b0+1004 2 3 17 3 38 vs.analyzer/tuple-lit-form
 b0+1245 2 3 5 3 53
 b0+1255 2 2 3 23 50
 b0+1256 2 4 7 4 29 vs.analyzer/tuple-force?
-b0+1865 2 -9 49 -9 70
-b0+2047 2 4 7 4 29 vs.analyzer/tuple-force?
+b0+1865 2 -9 62 -9 69
+b0+1947 2 4 7 4 29 vs.analyzer/tuple-force?
+b0+1949 2 -9 49 -9 70
+b0+2043 2 4 7 4 29 vs.analyzer/tuple-force?
 b0+2143 2 4 3 23 49
 b0+2145 2 5 9 5 39
-b0+2151 2 -5 48 -5 74
+b0+2151 2 -17 8 -17 27
 b0+2155 2 5 9 5 39
 b0+2159 2 -5 28 -5 85
 b0+2160 2 6 58 6 109

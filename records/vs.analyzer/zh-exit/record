@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/zh-exit
+source src/vs/analyzer.vs
+span sha256:cd1af3c7919226a67fd9366b8eac0931ec83402cdf2429058b56d3e43e604472 459
+module fn fn.wasm sha256:db9c275077408939949ebe07160daced5e8c64ad97ce79b670628b663b15d23a 1391 kind=1
+leaf fn 0 "recur"
+leaf fn 1 "vs.analyzer/zh-mentions?"
+leaf fn 2 "values-equal"
+leaf fn 3 "persistent!"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "vs.analyzer/make-list"
+leaf fn 8 "let"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/accumulator-3"
+inline vs.analyzer/zh-is?
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

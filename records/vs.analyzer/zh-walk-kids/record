@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/zh-walk-kids
+source src/vs/analyzer.vs
+span sha256:2721393ba3ea9bbc5298c59ef32d9b5d5081e556cb6c4a4c0e98b6b62d1d42bc 370
+module fn fn.wasm sha256:8e08cea25f68f2f027016cdc4ab5b465d3f2f71c260f9d8b57db913877417495 1148 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/zh-walk"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,0 +1,7 @@
+=
+form-count
+form-map?
+form-vector?
+vs.analyzer/form-set?
+vs.macros/defn-core
+vs.macros/or-core

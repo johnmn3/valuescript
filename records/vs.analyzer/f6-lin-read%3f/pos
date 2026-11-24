@@ -55,6 +55,8 @@ b0+3347 2 14 13 14 70 vs.analyzer/f6-direct-bound?
 b0+3349 2 14 47 14 69
 b0+3372 2 14 13 14 70 vs.analyzer/f6-direct-bound?
 b0+3758 2 14 9 14 108
+b0+3760 2 -80 59 -80 74
+b0+3764 2 14 9 14 108
 b0+3765 2 14 77 14 107 vs.analyzer/f6-lin-read-from?
 b0+4071 2 14 9 14 108
 b0+4072 2 8 7 16 21 cond

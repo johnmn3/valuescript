@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/zh-lin-update
+source src/vs/analyzer.vs
+span sha256:8db65af1f34ea2b936d772a6363b77ec56997a458aecb0d889388b841245971d 596
+module fn fn.wasm sha256:57b2f024f3e62f34b6e46877aa98d8632aae8b404c29fda5546a48b9b2dc7120 1597 kind=1
+leaf fn 0 "vs.analyzer/zh-target"
+leaf fn 1 "vs.analyzer/zh-n"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "reset!"
+leaf fn 5 "zh__t"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "zh__k"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/zh-hoist"
+leaf fn 11 "get"
+leaf fn 12 "clojure.core"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/accumulator-2"
+leaf fn 16 "form-count"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "let"
+leaf fn 19 "vs.analyzer/accumulator-4"
+leaf fn 20 "vs.analyzer/make-vector"
+leaf fn 21 "assoc!"
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-onto
+inline vs.analyzer/zh-sym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

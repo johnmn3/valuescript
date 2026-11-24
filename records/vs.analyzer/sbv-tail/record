@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/sbv-tail
+source src/vs/analyzer.vs
+span sha256:905934af76f2d74d8cacbb5b1b0865992f35f8a08ed0011b9e4060d0d67eb761 1392
+module fn fn.wasm sha256:cd80b890bc3e5976a5b0cf10bce20c8a731258e5c02edb2eb3eb772163a3d636 4647 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "clojure.core"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/local-head?"
+leaf fn 5 "vs.analyzer/mx-macro-for-head"
+leaf fn 6 "vs.analyzer/carried-macro-qname"
+leaf fn 7 "recur"
+leaf fn 8 "vs.analyzer/iife-sym-in?"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "vs.analyzer/sbv-recur"
+leaf fn 11 "loop"
+leaf fn 12 "loop*"
+leaf fn 13 "fn"
+leaf fn 14 "fn*"
+leaf fn 15 "quote"
+leaf fn 16 "vs.analyzer/sbv-last-head?"
+leaf fn 17 "vs.analyzer/sbv-tail-each"
+leaf fn 18 "if"
+leaf fn 19 "if-not"
+leaf fn 20 "if-let"
+leaf fn 21 "if-some"
+leaf fn 22 "cond"
+leaf fn 23 "case"
+inline vs.analyzer/sbv-if-head?
+inline vs.analyzer/sbv-own-recur-head?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

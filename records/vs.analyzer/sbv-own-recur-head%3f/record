@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/sbv-own-recur-head?
+source src/vs/analyzer.vs
+span sha256:7cdc4b5fb9d0491b8ec8e5d74c013635943aa0c229b84449921185e7ea394f02 107
+module fn fn.wasm sha256:2a9d54d757ffc0027b79a692aca060ceca69a7d9977be99d579575d0f02b41c6 790 kind=1
+leaf fn 0 "loop"
+leaf fn 1 "values-equal"
+leaf fn 2 "loop*"
+leaf fn 3 "fn"
+leaf fn 4 "fn*"
+leaf fn 5 "quote"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

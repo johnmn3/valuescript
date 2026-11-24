@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/sbv-if-head?
+source src/vs/analyzer.vs
+span sha256:d51a20db4280f6b023b15b670f87a79255eb857155d27727d387d770da0d68f5 92
+module fn fn.wasm sha256:7021a6f554f457d6661c98dae07b5b5c7fccb5ab22ec411e43a7616525b5fca6 688 kind=1
+leaf fn 0 "if"
+leaf fn 1 "values-equal"
+leaf fn 2 "if-not"
+leaf fn 3 "if-let"
+leaf fn 4 "if-some"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

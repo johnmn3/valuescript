@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/zh-walk
+source src/vs/analyzer.vs
+span sha256:48b8e34755dac91530ece9f432d74baea77969b015e2b36824458f87628b5e7d 905
+module fn fn.wasm sha256:8d4a1e8efea78551bd817cde236a8b3910df13b8c577c221ab9461c3f508be7d 5152 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 4 "comment"
+leaf fn 5 "is"
+leaf fn 6 "are"
+leaf fn 7 "assert"
+leaf fn 8 "vs.analyzer/mx-macro-for-head"
+leaf fn 9 "loop"
+leaf fn 10 "vs.analyzer/zh-loop-site"
+leaf fn 11 "vs.analyzer/zh-site"
+leaf fn 12 "vs.analyzer/f1-form-locals"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/zh-walk"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/zh-walk-kids
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

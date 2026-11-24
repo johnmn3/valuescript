@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
-span sha256:b5deea683e9b8e6ebf800cab363ee6b54d987d01290b5558980a7c42794fc4e0 1367
-module fn fn.wasm sha256:d44c463223f0a70a07f1c348b014f015bb7de54dbafac5e752a67d9c15234f25 2703 kind=1
+span sha256:015ca95a93c30b48bda2440c9b3e84ae033a7c0eaf6e1eefc9067f6fb5a096d9 1548
+module fn fn.wasm sha256:abcde32f52f5acafcb06cb1efb5b4004b0f6fb7e970452f686f3bc67915b0784 3357 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"
 leaf fn 2 "vs.analyzer/scope-loop-child"
@@ -23,8 +23,14 @@ leaf fn 16 "vs.analyzer/vs-child-opts"
 leaf fn 17 "vs.analyzer/vs-analyze"
 leaf fn 18 "vs.analyzer/vs-analyze-stmts"
 leaf fn 19 "vs.analyzer/loop-budget"
-leaf fn 20 "vs.analyzer/loop-destructure-form"
+leaf fn 20 "vs.analyzer/sbv-mode"
+leaf fn 21 "VS_SBV"
+leaf fn 22 "System/getenv"
+leaf fn 23 "0"
+leaf fn 24 "vs.analyzer/sbv-loop-form"
+leaf fn 25 "vs.analyzer/loop-destructure-form"
+inline vs.analyzer/sbv-on?
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

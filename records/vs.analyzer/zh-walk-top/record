@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/zh-walk-top
+source src/vs/analyzer.vs
+span sha256:01d2cd575856030889a104666648477367b674fc7c353fe7133eabb00744bb6f 173
+module fn fn.wasm sha256:f488d1d2126978162ad2df02d853d81f367c16f3b1f9b117aa8eab0cfcfcc0bc 768 kind=1
+leaf fn 0 "vs.analyzer/zh-helpers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+leaf fn 3 "vs.analyzer/zh-n"
+leaf fn 4 "vs.analyzer/zh-top"
+leaf fn 5 "vs.analyzer/f1-top-name"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/zh-walk"
+inline vs.analyzer/f1-locals0
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

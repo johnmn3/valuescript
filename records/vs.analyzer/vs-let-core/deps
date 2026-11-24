@@ -9,6 +9,9 @@ vs.analyzer/lu-let-form
 vs.analyzer/make-form-vector
 vs.analyzer/make-let-node
 vs.analyzer/reader-accum-new
+vs.analyzer/sbv-let-form
+vs.analyzer/sbv-let-hit?
+vs.analyzer/sbv-on?
 vs.analyzer/scope-child
 vs.analyzer/vs-body
 vs.analyzer/vs-let-bind!

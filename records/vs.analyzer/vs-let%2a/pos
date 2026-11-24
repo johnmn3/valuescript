@@ -1,11 +1,15 @@
 == fn
 vs-pos 1 relative
 b0+15 2 -1 17 -1 113
-b0+47 2 2 13 2 56 vs.analyzer/let*-bad-binding
+b0+47 2 -41 26 -39 66 vs.analyzer/let*-bad-binding
+b0+49 2 -27 5 -27 38
+b0+85 2 -41 26 -39 66 vs.analyzer/let*-bad-binding
+b0+93 2 -19 14 -19 23
+b0+164 2 -41 26 -39 66 vs.analyzer/let*-bad-binding
 b0+526 2 2 3 7 36
 b0+528 2 -1 5 -1 114
 b0+665 2 3 5 7 35
-b0+667 2 4 7 4 35 vs.analyzer/vs-let
+b0+667 2 -46 46 -46 91 vs.analyzer/vs-let
 b0+885 2 3 5 7 35
 b0+886 2 5 19 6 105
 b0+888 2 6 32 6 104

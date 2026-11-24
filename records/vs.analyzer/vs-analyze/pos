@@ -13,7 +13,7 @@ b0+222 2 8 7 8 36
 b0+314 2 4 5 31 34 cond
 b0+316 2 8 37 8 63
 b0+326 2 4 5 31 34 cond
-b0+327 2 9 7 9 47
+b0+327 2 -24 23 -24 32
 b0+419 2 4 5 31 34 cond
 b0+421 2 9 48 9 86
 b0+433 2 4 5 31 34 cond
@@ -31,19 +31,19 @@ b0+2254 2 19 11 21 38
 b0+2255 2 4 5 31 34 cond
 b0+2256 2 22 7 22 24
 b0+2369 2 4 5 31 34 cond
-b0+2371 2 23 22 23 58
-b0+2383 2 23 9 23 87 vs.analyzer/vs-with-loc
-b0+2385 2 23 59 23 81
-b0+2391 2 23 9 23 87 vs.analyzer/vs-with-loc
+b0+2371 2 -11 11 -11 73
+b0+2383 2 -9 5 -9 34 vs.analyzer/vs-with-loc
+b0+2385 2 -11 15 -11 34
+b0+2391 2 -9 5 -9 34 vs.analyzer/vs-with-loc
 b0+2978 2 4 5 31 34 cond
-b0+2979 2 24 7 24 26
+b0+2979 2 -13 50 -13 69
 b0+3095 2 4 5 31 34 cond
 b0+3097 2 25 22 25 60
-b0+3109 2 -27 11 -27 39 vs.analyzer/vs-with-loc
+b0+3109 2 25 9 25 89 vs.analyzer/vs-with-loc
 b0+3111 2 25 61 25 83
-b0+3117 2 -27 11 -27 39 vs.analyzer/vs-with-loc
+b0+3117 2 25 9 25 89 vs.analyzer/vs-with-loc
 b0+3704 2 4 5 31 34 cond
-b0+3705 2 -26 11 -26 36
+b0+3705 2 26 7 26 23
 b0+3821 2 4 5 31 34 cond
 b0+3823 2 27 22 27 57 vs.analyzer/vs-analyze-map
 b0+4161 2 27 9 27 86 vs.analyzer/vs-with-loc

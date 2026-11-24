@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/zh-kids-mention?
+source src/vs/analyzer.vs
+span sha256:243ddb4617a9f2c525f5548024736d068394ad45327aac32c48d3a8db42f8a14 158
+module fn fn.wasm sha256:6f8688e670e9dec37a6fa2a826481ea4d1205a19c039bc122e1afeffb36b3a13 757 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/zh-mentions?"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

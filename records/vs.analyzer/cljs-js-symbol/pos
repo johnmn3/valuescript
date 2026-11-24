@@ -4,9 +4,11 @@ b0+19 2 2 7 2 25
 b0+107 2 2 3 5 70
 b0+109 2 3 5 3 28
 b0+121 2 2 3 5 70
-b0+122 2 4 16 4 30 vs.analyzer/cljs-dots
-b0+657 2 -95 12 -95 34
-b0+669 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+122 2 -96 11 -96 38 vs.analyzer/cljs-dots
+b0+343 2 -76 10 -75 88 vs.analyzer/__vs-jsConcat
+b0+346 2 -96 11 -96 38 vs.analyzer/cljs-dots
+b0+373 2 -89 12 -89 22
+b0+751 2 -96 11 -96 38 vs.analyzer/cljs-dots
 b0+753 2 4 5 5 69
 b0+755 2 5 40 5 52
 b0+761 2 5 19 5 53 vs.analyzer/cljs-path-form

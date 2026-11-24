@@ -1,0 +1,7 @@
+vs-record 1
+name vs.analyzer/zh-half
+source src/vs/analyzer.vs
+span sha256:5a438cb6e32b4f065847b677bca85b94f565fdfe30fee0cec730b13f16f82429 74
+module fn fn.wasm sha256:468d24be9f028f071f4e68748a01e326d43dc25148bf0abf65264f437e91c7df 474 kind=1
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

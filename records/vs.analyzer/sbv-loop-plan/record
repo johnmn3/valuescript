@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/sbv-loop-plan
+source src/vs/analyzer.vs
+span sha256:0e6ec3106c74ddc75fecb4c642967f90faecbd66ce86ac4112270bff38e09f25 325
+module fn fn.wasm sha256:4d46d88b75680eeb1cb7327c792f14925b9b0318fc7e2e3dca82d65aa7bd4a77 1669 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/sbv-pat?"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-vector"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

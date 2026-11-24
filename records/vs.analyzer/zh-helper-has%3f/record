@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/zh-helper-has?
+source src/vs/analyzer.vs
+span sha256:c07794abdc8ca1b01ae4385d5f5115e81f88a8ca5b0882980567a84cf0ac725c 209
+module fn fn.wasm sha256:dc996a72660c4cdb246973103519d6a4505a3e00dd8abe0b90772e505d4c7a9c 1103 kind=1
+leaf fn 0 "vs.analyzer/zh-helpers"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "str"
+leaf fn 6 "values-equal"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

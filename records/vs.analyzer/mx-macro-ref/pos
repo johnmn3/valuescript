@@ -5,6 +5,8 @@ b0+25 2 2 3 10 18
 b0+27 2 4 7 4 15
 b0+164 2 3 5 10 17 cond
 b0+166 2 4 26 4 39 vs.analyzer/mx-lookup
+b0+273 2 -108 53 -108 61
+b0+285 2 4 26 4 39 vs.analyzer/mx-lookup
 b0+693 2 -6 7 -4 87 or
 b0+828 2 4 16 4 77
 b0+835 2 4 56 4 75 vs.analyzer/accumulator-2

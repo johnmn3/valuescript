@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/zh-acc-param
+source src/vs/analyzer.vs
+span sha256:0afc56980577125e659b6a2032d299825722d64f6043f5aae038398513fa83a6 462
+module fn fn.wasm sha256:dc9dbcd5d32c540366ca31f828866eec97c4023198c15cb77d4e6e6372500a67 2453 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "&"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 6 "vs.macros/add-binding-locals"
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-is?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

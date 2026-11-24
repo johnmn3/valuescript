@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/sbv-let-hit?
+source src/vs/analyzer.vs
+span sha256:398dc5d763161f60ea5b5a9c307b5a1a903a1ed35aed903737fa973051f445ef 190
+module fn fn.wasm sha256:34100beb94c44ae7ccd397f6c492de253f7c3867a6abcbbefb2da4b83f83448c 1000 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/sbv-pat?"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -1,0 +1,13 @@
+>
+form-count
+form-nth
+not
+reader-symbol?
+vs.analyzer/zh-capture-head?
+vs.analyzer/zh-core?
+vs.analyzer/zh-is?
+vs.analyzer/zh-kids-read-ok?
+vs.analyzer/zh-mentions?
+vs.macros/cond-core
+vs.macros/defn-core
+vs.macros/or-core

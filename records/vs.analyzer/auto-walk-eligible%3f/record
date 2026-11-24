@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-eligible?
 source src/vs/analyzer.vs
-span sha256:071784aeeae658b94d42c3025b35ff8c6249e1d85375d661483771005aa1fe1f 1450
-module fn fn.wasm sha256:5d45af741f0404a81ea63fae30bb6e2d475e496af2175b7b355c287c7d4108d6 2958 kind=1
+span sha256:79846e77bfaa5446722153c6e702e67eea56f60e619eb97ef4db9cd0c283462c 1485
+module fn fn.wasm sha256:c333cba8bbbc6789c142bcb48da1c608beaad61cf6e6076481a18bfdfd986c3e 3519 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "vs.analyzer/opt-allow-unresolved"
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -24,12 +24,16 @@ leaf fn 17 "System/getenv"
 leaf fn 18 "0"
 leaf fn 19 "reset!"
 leaf fn 20 "vs.analyzer/f1-has?"
-leaf fn 21 "vs.analyzer/f5-mode"
-leaf fn 22 "VS_F5"
-leaf fn 23 "vs.analyzer/agg-has?"
-leaf fn 24 "vs.analyzer/f6-c9-has?"
-leaf fn 25 "vs.analyzer/auto-walk-off?"
+leaf fn 21 "vs.analyzer/zh-mode"
+leaf fn 22 "VS_ZH"
+leaf fn 23 "vs.analyzer/zh-has?"
+leaf fn 24 "vs.analyzer/f5-mode"
+leaf fn 25 "VS_F5"
+leaf fn 26 "vs.analyzer/agg-has?"
+leaf fn 27 "vs.analyzer/f6-c9-has?"
+leaf fn 28 "vs.analyzer/auto-walk-off?"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
+inline vs.analyzer/zh-on?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
