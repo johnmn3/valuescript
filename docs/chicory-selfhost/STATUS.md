@@ -1,8 +1,8 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 5:05 AM ET (C4's last gap: a new record on the interpreter tier, the section below); before
-it, 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
+Last updated 2026-11-24, 11:00 AM ET (the native front's remainder: the sections below, newest first); before it,
+5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
@@ -89,6 +89,186 @@ C4's last-gap section (below) left `aot/test/run` and `embed-ab` unrun for want 
   BUILD-CUTOVER: table.init/copy); the interpreted tier passes it.
 - `aot/out/embed-ab --cold` (vs-embed-native against vs-embed on wasmtime, every record built): **ROWS MATCH** —
   spawn/xcall, the kernel row (kload, kcall, kecall), traps and the cross-module exception included.
+
+## §5a's remainder: every bash function and its vs.main home (10:40 AM ET, 2026-11-24)
+
+MEASURED: scripts/vs-wasm-leg now holds **151** functions (`grep -oE '^[a-z_][a-z0-9_]*\(\)'`; §5a's 132 was an
+earlier count). 121 were named in vs.main's sources (measured before the mesh unit above) in one spelling or the other (`foo_bar` / `foo-bar`); the other 30,
+each read:
+
+| bash function                                                | vs.main home, or why none                                                                                          |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `art_sha_prime`, `content_shas`, `vs_tool_stamp`             | `vs.main.build/file-sha` and `memo`: one digest memo a run, keyed by path, size and mtime                          |
+| `compile_bytes`                                              | `compile-here`'s `bytes` (inline)                                                                                  |
+| `compile_cache_trim`                                         | `compile-cache-put` (inline: the newest 64 kept past 80)                                                           |
+| `head_c`                                                     | `.slice` (inline)                                                                                                  |
+| `link_err_policy`, `unres_count_line`                        | `unres-policy`; run-program's `unresolved callees: n` line                                                         |
+| `rpath_abs`, `rpath_rel`                                     | `vs.main.fs/absolute`, `relative`                                                                                  |
+| `ns_read`                                                    | `vs.main.read`                                                                                                     |
+| `window_argv`                                                | `builder-argv`                                                                                                     |
+| `run_leg`                                                    | `compile-here`'s in-process arm (`run-module … compile`)                                                           |
+| `session_done`                                               | `compile-session`'s `done`                                                                                         |
+| `mod_args`                                                   | none: THE IMAGE is wasmtime's `.cwasm`; natively the module's object is the image                                  |
+| `cli_embed`, `cli_embed_cwasm`                               | none: VS_CLI_HOST=embed (the builder under vs-embed) has no meaning natively; THE SESSION's embedder is `embedder` |
+| `mesh_trace_rebase`                                          | none: Python, for transform.py's module, which the native front does not make (the mesh unit below)                |
+| `stats_pretty_on`, `stats_render`                            | none: the terminal's pretty mode; the raw rows pass, the bash's default off a terminal                             |
+| `detranspile_dsl`                                            | none: wasm2wat's reading; exit 69 where wasm2wat is on PATH (run.vs header)                                        |
+| `self_test`                                                  | none: the bash's own assertions; vs.main's are test/vs/main_test.vs                                                |
+| `eve_stream_mint`, `eve_stream_ready`                        | none: THE SERVED STREAM for an eve program (toolchain/served-stream, Python); compile-here stops naming it         |
+| `macro_image_link`                                           | none yet: the session-image unit above (the mesh port's encode arms)                                               |
+| `edit_compile`, `edit_page`, `edit_program`, `serve_program` | none yet: `vs edit` is THE WAIT (group 6); its hosts' argv is `edit-host-argv`                                     |
+| `inspect_program`                                            | none yet: `vs inspect` (the unit above)                                                                            |
+
+Named but still a stub: `launch_repl` (THE WAIT: repl/vs-repl is Python), `cli_edit`, `cli_inspect`.
+
+## `vs inspect` re-derived: the named block (bb, eve's tree) is not real at this pin; the host is Python (10:31 AM ET, 2026-11-24)
+
+STATUS carried "inspect: blocked on bb and eve's tree". Re-derived on this box: `bb --version` → babashka v1.13.229 on
+PATH; eve's tree is at `/home/user/eve` with `bb.edn`'s `net:local` task (launch.py's default, `<parent of the tree>/eve`,
+for the main checkout; a worktree under `.claude/worktrees/` names it with `VS_INSPECT_EVE`). So that block is a
+**CORRECTION**: it does not hold here.
+
+What `vs inspect` runs (scripts/vs-wasm-leg cli_inspect): check_env, `command -v python3` and `bb`, the dashboard
+compiled (`inspect/dashboard.vs` with its lib_chain, `edit_compile` into the edit cache), then
+`exec python3 inspect/launch.py <dashboard.wasm> <port> [--open]`. launch.py (Python, 330 lines) is the host: it starts
+`bb net:local --no-open --no-build --port P --threads 3` in eve's tree as a process group, reads its ready line (the
+broker, the store, the domain, the API key), and serves on one origin: `/` (page.html with `window.__INSPECT__`),
+`/api/topology` (each node's pid, url, alive, uptime and its `/health`), `/api/store`, `/api/broker-log`, `POST /api/eval`
+(a fresh `vs -e`), `POST /api/job` (`bb -e` submitting eve.thread.probe/who to the pool) — and imports
+term/hosts/browser/serve.py (Python) for `/program.wasm`, dom.js and worker.js.
+
+**What a port needs, exactly:** launch.py as a .vs host on vs-aot `--host` (the bridge's proc family for `bb net:local`,
+`bb -e` and `vs -e`; its net family for the server and the `/health` fetches), with serve.vs's routes (the browser host's
+server in .vs, which `vs edit --browser` already uses: main.vs edit-host-argv) composed in, not serve.py's; the
+dashboard's compile through vs.main's compile into the edit cache (`edit_compile`'s key: the source, the builder, the
+core, the launcher, the lib_chain sources). eve's network itself stays bb (eve's own runtime, not this front's). Not
+ported here; the A/B it would take is the endpoints' answers against launch.py's over one `bb net:local`.
+
+## The session image when none is given: the link half is not finished in .vs — what is missing, measured (10:20–10:30 AM ET, 2026-11-24)
+
+Branch `native-front` (from `6843e538c5`). With no `VS_CLI_SESSION_IMAGE` and no image in the box cache, vs.main's
+compile-session still exits 3 where the bash links one (`macro_image_link`: `records.py linkstream` +
+`BYFORM_LINK_POLICY=redef BYFORM_LINK_PURPOSE=macro-image toolchain/byform-link`). Nothing was changed for this unit;
+it stops at a measured gap, as the brief says.
+
+**What the bash's link runs** (toolchain/byform-link, toolchain/bake-cut, read at this pin), and where each piece stands:
+
+| step                                                                                                    | today                                                                                 | in .vs                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| the stream from the records tree                                                                        | `records.py linkstream` (Python)                                                      | **there**: `vs.toolchain.records/linkstream`, the tool `toolchain/records.vs linkstream` (stream 5, byte-identical)             |
+| the template's five kernel ports with records (boot, slab-io, vars, program-runtime, closures)          | `kernel-assemble k1 records:…` (a .vs tool)                                           | **there**                                                                                                                       |
+| `wat-port generated` check, `bake assemble`                                                             | .vs tools                                                                             | **there**                                                                                                                       |
+| **the mesh port** (`src/vs/kernel/wasm/mesh.vs`, 81 defns, no `records/vs.kernel.wasm.mesh`)            | `toolchain/dsl-emit` (bash + an inline Python cache) → `wat2wasm` (Node, wabt 1.0.39) | **missing** — see below                                                                                                         |
+| the serving table                                                                                       | `toolchain/serving-table.py` (Python, 216 lines)                                      | **missing**: pure computation over the records tree (each kind-1 def's fn.wasm type, its head's arglists); a port is a function |
+| the seals, dropdel's rounds, pairlink, `dropdel --verify`, the unresolved callees, the arm check        | .vs tools and the template itself                                                     | **there**; VALID is vs-aot's `--build` of the image (the native object the session loads anyway)                                |
+| the link layout `<root>/vs -> ../..` (dropdel reads `<repo>/vs/.dropdel-declared` and the corpus there) | `ln -sfn`                                                                             | the runtime has no symlink arm (`wasi/` arms in src/vs: no path-symlink); `ln` as a host program, as the bash runs it           |
+| `check-procedure-current`, `price-guard`                                                                | bash                                                                                  | not ported; neither changes a byte                                                                                              |
+
+**The mesh port, measured** (10:25:24–10:25:32 AM ET): the .vs path that would replace dsl-emit + wat2wasm is the one the
+other five ports' records came from — `wat-port.vs plan` (context + defn spans), `kernel-encode.vs` over the defns,
+`kernel-assemble.vs k1 <bodies> <out> <context>`. Run under wasmtime 45.0.1 with this pin's tools: `plan` N 81 in 1 s;
+`kernel-encode … k1` writes **76 K lines and refuses 5**:
+
+    R 0 vs_mesh_set_worker_id vs.wasm.encode: head wasm global-set
+    R 8 vs_globals_adopt vs.wasm.encode: head wasm global-set
+    R 26 vs_invoke_guarded vs.wasm.encode: head wasm global-set
+    R 27 vs_run_task vs.wasm.encode: head wasm global-set
+    R 29 vs_worker_loop vs.wasm.encode: head wasm atomic-rmw-sub
+
+So **`vs.wasm.encode` (src/vs/wasm/encode.vs, a corpus file) has no `wasm/global-set` arm (global.set, 0x24 <globalidx>)
+and no `wasm/atomic-rmw-sub` arm (i32.atomic.rmw.sub 0xfe 0x25, i64 0xfe 0x26)** — it has global-get and
+atomic-rmw-add/-cas beside them (encode.vs:375, 653–664, 867). That is why the mesh port has no records and is the
+one port the template still takes from WAT text. kernel-encode links the builder's carried `vs.wasm.encode` (a carried
+namespace is not a library a tool's compile composes: compose's lib-chain), so the two arms reach the tool only at a
+landing. What the link needs, in order: (1) the two arms in encode.vs (a corpus change: its records harvested, landed);
+(2) `records/vs.kernel.wasm.mesh` minted over that builder (kernel-census → kernel-records, as U4.4-S2 did the other
+five), after which bake-cut's own loop takes kernel-assemble for mesh and no WAT is assembled; (3) the serving table as
+.vs; (4) the link's orchestration in vs.main (linkstream tool → template → seal → rounds → the native build → the two
+reads → the box cache's `dev-image/<sha16>-<rid16>/`). (3) and (4) are this lane's to write; neither is verifiable end
+to end before (1)–(2) land, since the template cannot be made without the mesh module. Not estimated (no measured basis).
+
+References for that work, kept: C4's link (`agent-a8623dacc8fed50e5/.work/c4/img/link`, records tree identical to this
+pin's: `diff -rq` 0 entries) built `.work/bake-cut/serving.tsv` (229 rows) and `wat/mesh.wasm` (4,826 B) — the bytes a
+serving-table port and a records-built mesh module must equal. Its template step took 229 s, pairlink 127 s, the whole
+link 526 s on wasmtime.
+
+## `vs mesh` and THE DEFAULT MESH in vs.main: the mesh link's default reaches its run (10:30–11:10 AM ET, 2026-11-24)
+
+Branch `native-front`. `vs mesh` was THE WAIT (exit 69) and `vs run` said `no mesh host in the native front` and ran
+one thread; the compile half of THE MESH LINK (VS_LINK_MESH=1) was ported by stream 5's delta, its default — cli_mesh's
+`VS_MESH_LINK`, 1 unless 0 — had no consumer. Now (`src/vs/main/run.vs`, `mesh-run`, `default-mesh`, `embed-build!`,
+`trap-frames`; `src/vs/main.vs` plans `mesh` as work):
+
+- **the verb** (cli_mesh): the program compiled by vs.main's compile with VS_LINK_MESH=1 and VS_SOURCEMAP_SOURCE its
+  name (the compile's output kept, shown only on a failure, its rc the verb's), the link's `<stem>.threads.wasm` and
+  `.tcb.json` taken, then the host — `term/hosts/c/vs-embed mesh <threads> --workers N [-- args]` (the bash's default
+  host, C over wasmtime's prebuilt C library; `--host node`: wasm-threads/mesh.mjs, as the bash);
+- **THE DEFAULT MESH** (run_default_mesh): `vs run` with more than one worker (`--workers`, VS_WORKERS, the online
+  CPUs), no VS_INLINING and no WASMTIME_BIN runs there, under VS_MESH_FALLBACK=1 and VS_MESH_PREOPEN=<cwd>, its stderr
+  streamed and kept; on a nonzero exit with a wasm backtrace the frames are read through the threads module's own map
+  (trap_frames: toolchain/detranspile.vs `--trace`); a mesh that cannot be had runs one thread, said on stderr;
+- **the embedder kept current** (`term/hosts/c/build --if-stale`, 697279a14f's port): rebuilt when absent or older
+  than a `.c` or `build` beside it — one `cc` with the build script's flags, written beside and renamed, `built …` on
+  stderr.
+
+**Differences, named** (not run natively — no bash or Python on the path): wasm-threads/transform.py — VS_MESH_LINK=0,
+VS_MESH_TRANSFORM=1, or a builder whose link writes no threads module: `vs mesh` refuses naming it (exit 1), the default
+mesh runs one thread; so `mesh_trace_rebase` (Python, the transform's module only) has no case; `--host wasmtime` is the
+C embedder (vs-mesh, Python, retired: mesh-host-argv); THE MESH RUN CACHE is neither read nor written (`vs-embed mesh
+--cache-entry` execs the bash leg on a miss; the entry's `stat -c %y` signature is not computed here); an absent
+wasmtime C API is named, not fetched. **The host itself is still wasmtime's engine** (vs-embed): vs-embed-native has no
+mesh mode — mesh.c's role on the native loader is §5a group 6's separate retirement, not done here.
+
+**A/B through `aot/out/vs`** against `bin/vs` (VSROOT unset, the private caches of the section below, VS_COMPILE_CACHE=0,
+VS_LIB_STREAM=0, VS_MESH_RUN_CACHE=0 so the bash takes its slow path as the native front always does; 4 CPUs;
+`mh.vs`: `(reduce + (pmap sq (range 100)))`, its arguments, a line on stderr; `mt.vs`: one line, then unbounded
+recursion):
+
+| argv                                 | bash            | native                                                      | compared                                                                                                                                                                              | ended (ET), load |
+| ------------------------------------ | --------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `mesh mh.vs --workers 2 -- a --b`    | rc 0, 5.7 s     | rc 0, 17.0 s (first: builds)                                | stdout (`sum 328350`, `args [a --b]`), stderr, rc **equal**                                                                                                                           | 11:00:20, 2.4    |
+| `run mh.vs a --b` (the default mesh) | rc **1**, 4.6 s | rc 0, 4.4 s                                                 | stdout equal; stderr equal but for the bash's two lines below                                                                                                                         | 11:00:29, 2.2    |
+| `run mt.vs` (the default mesh)       | rc **1**, 5.7 s | rc 134, 84.7 s (first: the frames tool's compile and build) | stdout (`before`) equal; stderr: vs-embed's trap and backtrace equal (1,082 B); then the native front's `vs: the trap's frames in the source:` ending `19: mt.vs:3:27 · mt.main/deep` | 11:01:59, 2.3    |
+
+**The bash's default mesh fails after the program on this box — a defect of the frozen bash, re-derived:** its
+cli_mesh (scripts/vs-wasm-leg:4462–4466, at this pin) runs `vs-embed mesh … 2> >(tee "$t/run.err" >&2)` then
+`wait $! 2>/dev/null` under `set -u`; on GNU bash 5.2.21 (this box's) `$!` is unbound after an external command whose
+stderr goes to a process substitution, so the shell dies there: `line 4466: $!: unbound variable`, then its EXIT
+trap `rm -rf "$t"` reads the function's local `t` out of scope (`line 1: t: unbound variable`), rc 1 — before the
+frames and before `exit "$rc"`. FRESH: a two-line `bash -c 'set -u; f() { /bin/true 2> >(cat >&2); wait $!; }; f'`
+gives the same `$!: unbound variable` (rc 127); with the builtin `true` it does not. So every `vs run` the bash meshes
+on this box exits 1 whatever the program answered; the native front answers the program's code, which is what the
+bash's `exit "$rc"` was written to do. Not fixed here: scripts/vs-wasm-leg is frozen.
+
+`vs test -v main_test main_hosts_test` through `aot/out/vs`: main_test PASS 215/0 (11:02:44–11:13:55 AM ET, with main_hosts_test, which walled at its 180 s compile bound on a cold compile of the whole front at load 7–9); main_hosts_test alone PASS 9/0 (11:14:06–11:15:17 AM ET). `test/vs/main_test.vs`: `mesh` moves from THE WAIT's list to the planned work (`:mesh`); main_hosts_test's three mesh-host-argv pins unchanged (vs.main's delegates to vs.main.run's).
+
+## `3314983067` in vs.main's session compile: already carried by C4; the session compile's mesh outputs now travel (10:17–11:00 AM ET, 2026-11-24)
+
+Branch `native-front` (from `6843e538c5`). Re-derived before any fix: `3314983067`'s change to the bash
+(scripts/vs-wasm-leg compile_session) is the source map attached to a session-compiled program (attach_begin /
+attach_end around link_stream, VS_SOURCEMAP=0 kept for a served eve stream). vs.main's compile-session has carried it
+since C4's own port (`fb53d3efdc`: `attach-sourcemap … src pre nil` after link-stream, `VS_SOURCEMAP` 0 under
+VS_EVE_STREAM_USE), so the merge note's "open, now portable" no longer held at this pin. The one difference left in that
+function: the bash ends compile_session with `mesh_move` (the mesh link's `.threads.wasm`, its `.tcb.json` and
+`.threads.names` moved beside the module); vs.main's link-stream ran mesh-link! but compile-session removed its outputs
+with the scratch dir. Fixed there (`src/vs/main/build.vs`, compile-session: `mesh-move` when rc 0).
+
+**A/B through `aot/out/vs`** against `bin/vs`: VSROOT unset, a fresh VS_AOT_CACHE (only the compiler toolchain linked
+in: no program object), a fresh XDG_CACHE_HOME and TMPDIR, VS_COMPILE_CACHE=0, VS_LIB_STREAM=0, `VS_CLI_SESSION_IMAGE`
+a copy of the C4 `:redef` dev image (sha 726e80500e27dbad). The front rebuilt by the launcher from the committed seed,
+9 m 28 s (10:40:49–10:50:17 AM ET, load 6–7.4). The program defines two macros used in a defn and at top level
+(`vs compile mp.vs -o out.wasm`):
+
+| run                 | bash   | native  | compared (stdout, stderr, rc, every file)                                                                  | ended (ET), load |
+| ------------------- | ------ | ------- | ---------------------------------------------------------------------------------------------------------- | ---------------- |
+| first (cold caches) | 95.9 s | 340.1 s | **equal**: out.wasm 1,556,591 B (sha 9b9d6baffb6e3f85), out.names                                          | 10:58:06, 4.8    |
+| `VS_LINK_MESH=1`    | 5.1 s  | 5.1 s   | **equal**: out.wasm, out.names, out.threads.wasm 1,687,611 B, out.threads.names, out.threads.wasm.tcb.json | 10:58:16, 4.4    |
+| again               | 3.9 s  | 3.8 s   | **equal**                                                                                                  | 10:58:24, 4.2    |
+
+The first native run carries the cold native builds (the dev image's object, the builder's, the core's, the tools'); the
+bash's first carries the image's `.cwasm` and its tools' compiles. Both modules carry `sourceMappingURL` (the threads
+module its own); `wasmtime run out.wasm`: `hi 7`, `hi 7`, `sq 49`, rc 0. Before the fix the native `VS_LINK_MESH=1`
+compile wrote no threads outputs (the code path, read; not re-run). `bb lint`: 0 errors, 0 warnings.
 
 ## C4's last gap closed: a new record runs on the interpreter tier at once — 0.87 ms to its first execution natively, wasmtime 1.46 ms (4:39–5:05 AM ET, 2026-11-24)
 
