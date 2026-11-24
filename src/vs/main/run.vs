@@ -426,6 +426,20 @@
 
 ;; ── execute ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
+(defn default-mesh-note
+  "run_default_mesh's choice, which the native front cannot take: the run's workers (--workers, else VS_WORKERS, else
+   the online CPUs — `getconf _NPROCESSORS_ONLN`, a host program) — more than one, no THE INLINER's run row
+   (VS_INLINING, any word but 0) and no named wasmtime (WASMTIME_BIN) — is the bash's mesh run (vs-embed mesh, the
+   threads module). The front has no mesh host (§5a group 6): the program runs on one thread, said on stderr once, as
+   the bash says a program the mesh cannot take. nil when the bash runs one thread too."
+  [ctx workers]
+  (let [w (or workers
+              (let [r (h/proc-run ["getconf" "_NPROCESSORS_ONLN"] {:out :capture :err :null :in :null})]
+                (or (when (= 0 (:exit r)) (str/trim (or (:out r) ""))) "1")))
+        inl (env ctx "VS_INLINING")]
+    (when (and (re-matches #"[0-9]+" w) (> (parse-long w) 1) (or (nil? inl) (= inl "0")) (nil? (env ctx "WASMTIME_BIN")))
+      "vs: no mesh host in the native front (§5a group 6): running on one thread")))
+
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
    detranspile, dwarf, src; the exit code. A die anywhere below ends it with its message on stderr."
@@ -434,7 +448,8 @@
     (case (:do p)
       :print-sources (do (b/out! ctx (b/print-sources ctx (:file p))) 0)
       :compile (:exit (b/compile-file ctx (:file p) (assoc (:options p) :out (:out (:options p)))))
-      :run (:exit (run-program ctx (:file p) :run (:args p) false))
+      :run (do (when-let [n (default-mesh-note ctx (:workers p))] (b/errln! ctx n))
+               (:exit (run-program ctx (:file p) :run (:args p) false)))
       :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"
                    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))

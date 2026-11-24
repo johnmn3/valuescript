@@ -79,12 +79,13 @@
   (is (= {:exit 2 :err "vs: edit: --port takes a number, not 'x'"} (main/plan ctx ["edit" "--port" "x" "f"])))
   (is (= {:exit 2 :err "vs: `vs inspect` takes no file (`vs inspect [--port <n>] [--no-open]`)"} (main/plan ctx ["inspect" "f"]))))
 
-(deftest program-arguments-verbatim
-  (testing "every token after the file is the program's, `--` and -q included"
-    (let [p (main/plan ctx ["run" fx "a" "--" "--" "b"])]
-      (is (= [:run "run" fx ["a" "--" "--" "b"]] [(:do p) (:verb p) (:file p) (:args p)])))
-    (let [p (main/plan ctx [fx "-q" "--" "x"])]
-      (is (= ["run" fx ["-q" "--" "x"]] [(:verb p) (:file p) (:args p)])))
+(deftest program-arguments
+  (testing "every token after the file is the program's but -q, --quiet and `--`, which split_file_args drops there
+            (the bash's code; its header's PROGRAM ARGUMENTS says verbatim — the code is what runs)"
+    (let [p (main/plan ctx ["run" fx "a" "--" "--" "b" "-x"])]
+      (is (= [:run "run" fx ["a" "b" "-x"]] [(:do p) (:verb p) (:file p) (:args p)])))
+    (let [p (main/plan ctx [fx "-q" "--" "x" "--quiet"])]
+      (is (= ["run" fx ["x"]] [(:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["-q" "eval" "-q" "--" fx "a"])]
       (is (= ["eval" fx ["a"]] [(:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["-e" "(+ 1 2)" "-q" "--" "a" "--" "b"])]
@@ -95,6 +96,21 @@
       (is (= [:clj fx ["a" "--" "b"]] [(:do p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["--" fx "a"])]
       (is (= [fx ["a"]] [(:file p) (:args p)])))))
+
+(deftest the-default-mesh-count
+  (testing "`vs run --workers N <file>`: the count before the file, run only, digits and at least 1 (run_default_mesh)"
+    (let [p (main/plan ctx ["run" "--workers" "4" fx "a"])]
+      (is (= [:run "4" ["a"]] [(:do p) (:workers p) (:args p)])))
+    (is (= ["--workers" "2"] (:args (main/plan ctx ["run" fx "--workers" "2"]))))
+    (is (nil? (:workers (main/plan ctx ["run" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers needs a count"} (err (main/plan ctx ["run" "--workers"]))))
+    (is (= {:exit 2 :err "vs: run: no program file (`vs run <file.vs>`)"} (err (main/plan ctx ["run" "--workers" "2"]))))
+    (is (= {:exit 2 :err "vs: unknown option '--workers' (see `vs --help`)"} (err (main/plan ctx ["eval" "--workers" "2" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '0'"} (err (main/plan ctx ["run" "--workers" "0" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not 'x'"} (err (main/plan ctx ["run" "--workers" "x" fx]))))
+    (is (= {:exit 2 :err "vs: run: --workers is a count >= 1, not '1a'"}
+           (err (main/plan (main/context "" "/" {"VS_WORKERS" "1a"}) [fx]))))
+    (is (= "3" (:workers (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["run" "--workers" "" fx]))))))
 
 (deftest the-wait
   (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"

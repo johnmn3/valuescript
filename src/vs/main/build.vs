@@ -9,10 +9,10 @@
 ;; (wasmtime's precompiled .cwasm: the native object is the image). A module is built first by `<aot> --build`, its
 ;; output captured, so a first run's build messages never reach the compile's receipts; a build that fails is named.
 ;;
-;; What stays a host program, each a genuine one: <aot> itself (the engine), `git` (a git coordinate's clone,
-;; git_fetch_root), `getconf _NPROCESSORS_ONLN` (the windowed compile's default job count, asked only when a compile has
-;; more than one window) and the validator (`wasm-tools validate`, VS_WASM_TOOLS or on PATH — wasmtime's `compile` is the
-;; bash's; validation is skipped, named on stderr once, where neither is found). Everything the bash spawned that is
+;; What stays a host program, each a genuine one: <aot> itself (the engine; `<aot> --build` is also the validation, the
+;; counterpart of the bash's `wasmtime compile`), `git` (a git coordinate's clone, git_fetch_root) and `getconf
+;; _NPROCESSORS_ONLN` (the windowed compile's default job count, asked only when a compile has more than one window).
+;; Everything the bash spawned that is
 ;; computation is VS here: sha256sum (vs.crypto), cksum (the prelude's key: sha256 here), mktemp / cp / mv / rm / cat /
 ;; wc (the WASI arms, vs.main.fs), the awk and grep scans, scripts/core-modules.
 ;;
@@ -151,8 +151,9 @@
                 "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES"])))
 
 (def guest-switches
-  ["VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_RUNG" "VS_F2"
-   "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES"])
+  ["VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d" "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG"
+   "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD"
+   "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"])
 
 ;; ── the artifact's table, the core ───────────────────────────────────────────────────────────────────────────────────
 
@@ -312,12 +313,80 @@
     (boolean (and (not= "0" (env ctx "VS_EVE_STREAM")) (not (env ctx "VS_EVE_ROOT"))
                   (some (fn [p] (str/starts-with? p eve)) (c/lib-chain ctx file))))))
 
+(defn macro-live?
+  "macro_live: does the text hold a `(defmacro` form its read keeps — not in a `;` comment, a string or a regex
+   literal, and in no #? / #?@ arm whose feature the file's `dialect` (read_dialect) does not select (:default and :vs
+   always, then the dialect's own). Conservative where the read is not followed exactly (a #_ discard, a `(comment …)`,
+   an arm a selected earlier arm already decided): such a defmacro counts as kept. The bash's awk reader, line by line
+   with the open strings, conditionals and depth carried across lines; here one walk over the bytes, a newline ending a
+   comment, a token and a lookahead where the awk's line ends."
+  [text dialect]
+  (let [n (.-length text)
+        at (fn [i] (if (< i n) (.charCodeAt text i) -1))
+        delim? (fn [c] (or (= c 32) (= c 9) (= c 10) (= c 44) (= c 40) (= c 41) (= c 91) (= c 93) (= c 123) (= c 125)
+                           (= c 34) (= c 59) (= c -1)))
+        sel? (fn [ft] (or (= ft "default") (= ft "vs") (= ft dialect)))
+        top (fn [fr depth] (let [k (dec (count fr))] (when (and (>= k 0) (= depth (:dep (nth fr k)))) k)))
+        done (fn [fr depth]   ; formdone: a form ended at the conditional body level of the innermost frame
+               (if-let [k (top fr depth)]
+                 (let [f (nth fr k)]
+                   (cond (:skip f) (assoc fr k (assoc f :skip false))
+                         (not (:exp f)) (assoc fr k (assoc f :exp true))
+                         :else fr))
+                 fr))
+        tok-end (fn [j] (loop [j j] (if (delim? (at j)) j (recur (inc j)))))]
+    (loop [i 0 instr false depth 0 fr []]
+      (if (>= i n)
+        false
+        (let [c (.charCodeAt text i)]
+          (cond
+            instr (cond (= c 92) (recur (+ i 2) true depth fr)
+                        (= c 34) (recur (inc i) false depth (done fr depth))
+                        :else (recur (inc i) true depth fr))
+            (= c 59) (recur (loop [j i] (if (or (>= j n) (= 10 (.charCodeAt text j))) j (recur (inc j)))) false depth fr)
+            (or (= c 32) (= c 9) (= c 44) (= c 13) (= c 10)) (recur (inc i) false depth fr)
+            (= c 34) (recur (inc i) true depth fr)
+            (= c 92) (recur (if (= 10 (at (inc i))) (+ i 2) (tok-end (+ i 2))) false depth (done fr depth))
+            (and (= c 35) (= 63 (at (inc i)))
+                 (let [j (if (= 64 (at (+ i 2))) (+ i 3) (+ i 2))] (= 40 (at j))))
+            (let [j (if (= 64 (at (+ i 2))) (+ i 3) (+ i 2))]
+              (recur (inc j) false (inc depth) (conj fr {:dep (inc depth) :exp true :arm "" :skip false})))
+            (and (= c 35) (= 34 (at (inc i)))) (recur (+ i 2) true depth fr)
+            (and (= c 35) (= 95 (at (inc i))))
+            (recur (+ i 2) false depth (if-let [k (top fr depth)] (assoc-in fr [k :skip] true) fr))
+            (= c 94) (recur (inc i) false depth (if-let [k (top fr depth)] (if (:exp (nth fr k)) fr (assoc-in fr [k :skip] true)) fr))
+            (or (= c 35) (= c 39) (= c 96) (= c 126) (= c 64)) (recur (inc i) false depth fr)
+            (or (= c 40) (= c 91) (= c 123))
+            (let [fr (if-let [k (top fr depth)] (if (:exp (nth fr k)) (assoc-in fr [k :exp] false) fr) fr)
+                  t (at (+ i 9))]
+              (if (and (= c 40) (= "defmacro" (.slice text (inc i) (min n (+ i 9))))
+                       (or (= t -1) (= t 10) (= t 32) (= t 9) (= t 41))
+                       (every? (fn [f] (sel? (:arm f))) fr))
+                true
+                (recur (inc i) false (inc depth) fr)))
+            (or (= c 41) (= c 93) (= c 125))
+            (if (top fr depth)
+              (recur (inc i) false (dec depth) (done (pop fr) (dec depth)))
+              (recur (inc i) false (dec depth) (done fr (dec depth))))
+            :else
+            (let [j (tok-end i)
+                  tok (.slice text i j)]
+              (if-let [k (top fr depth)]
+                (let [f (nth fr k)]
+                  (cond (not (:exp f)) (recur j false depth (done fr depth))
+                        (:skip f) (recur j false depth (assoc-in fr [k :skip] false))
+                        :else (recur j false depth (assoc fr k (assoc f :arm (if (= 58 (.charCodeAt tok 0)) (.slice tok 1 (.-length tok)) tok)
+                                                                    :exp false)))))
+                (recur j false depth (done fr depth))))))))))
+
 (defn macro-source?
-  "macro_source: does the file or a file of its chain spell a defmacro form (`(defmacro` at a line's head, or as a
-   reader conditional arm's first form on it, never inside a string)."
+  "macro_source: does the file or a file of its chain hold a defmacro form its read keeps — a line spelling
+   `(defmacro` (at its head, or after anything but a quote) finds the candidate, macro-live? reads it as the compile
+   reads it."
   [ctx file]
   (let [re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
-        has (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f))))]
+        has (fn [f] (let [t (c/read-source ctx f)]
+                      (boolean (and t (some (fn [l] (re-find re l)) (lines-of t)) (macro-live? t (c/read-dialect ctx f))))))]
     (boolean (or (has file) (some has (c/lib-chain ctx file))))))
 
 (defn compose
@@ -355,8 +424,12 @@
          dial (or host-dial (and (seq clibs) (cljs-supported? ctx)))
          libs (if (seq clibs) (into clibs (remove (fn [l] (some (fn [x] (= x l)) clibs)) libs)) libs)
          repl? (repl-mode? ctx file)
+         ctest (str v "/src/vs/kernel/wasm/vs1_clojure_test.vs")
+         names-test (boolean (some (fn [l] (str/includes? l "clojure.test")) (lines-of (c/read-source ctx file))))
+         ;; THE REPL MODE's map of the program reads clojure.test's runtime too when the prelude composes it: `is`
+         ;; expands to bare report-pass! / report-fail!, which the REPL reads as user/<name> (stream 8, 2026-11-23)
          [libs rstart] (if repl?
-                         (let [udefs (program-defs ctx (conj libs file))
+                         (let [udefs (program-defs ctx (vec (concat (when names-test [ctest]) libs [file])))
                                embed (str v "/src/vs/repl/embed.vs")
                                ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.fetch"))
                                libs (dedupe-into libs (conj (c/lib-chain ctx2 embed) embed))
@@ -366,8 +439,6 @@
                                    (str "(vs.repl.embed/start! nil [" udefs "])"))])
                          [libs nil])
          nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "")) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
-         ctest (str v "/src/vs/kernel/wasm/vs1_clojure_test.vs")
-         names-test (boolean (some (fn [l] (str/includes? l "clojure.test")) (lines-of (c/read-source ctx file))))
          sources (vec (concat (when names-test [ctest]) libs carried [file]))
          base {:libs libs :sources sources}]
      (cond
@@ -747,7 +818,9 @@
             outs (map (fn [[s]] (rd! s "out.txt")) wins)
             errs (map (fn [[s]] (rd! s "err.txt")) wins)
             _ (err! ctx (render-lines (mapcat (fn [o] (filter (fn [l] (re-find #"^(RUNG-OFF|SCOPE-OPEN|UNI-GAP) " l)) (lines-of o))) outs)))
-            _ (out! ctx (render-lines (take 3 (numeric-lines (first outs)))))
+            ;; read · analyze · ir from the LAST window: a window stops its walk at its own end (boot.vs, 2026-11-23),
+            ;; so only the last (open-ended) one IRs every form and counts every root
+            _ (out! ctx (render-lines (take 3 (numeric-lines (last outs)))))
             vrows (vec (mapcat (fn [e] (filter (fn [l] (str/starts-with? l "V ")) (lines-of e))) errs))
             field (fn [l k] (nth (str/split l #"[ \t]+") k nil))
             gap (some (fn [[i l]] (when (= 0 (parse-double* (field l 2))) i)) (map-indexed vector vrows))]
@@ -857,36 +930,31 @@
 
 ;; ── validation, the compile cache ────────────────────────────────────────────────────────────────────────────────────
 
-(defn validator
-  "The validator's argv prefix: VS_WASM_TOOLS, else wasm-tools on PATH (`validate --features all`); nil when neither."
-  [ctx]
-  (let [w (or (env ctx "VS_WASM_TOOLS")
-              (some (fn [d] (let [p (str d "/wasm-tools")] (when (fs/file? (path ctx p)) p))) (fs/colon-fields (env ctx "PATH"))))]
-    (when w [w "validate" "--features" "all"])))
-
 (defn validate-module
-  "validate_module: the linked module validated (wasm-tools; the bash's is `wasmtime compile`): on a refusal the
-   failing function by index and by its names entry on stderr, false."
+  "validate_module: the linked module compiled once by the native engine (`<aot> --build`: the native counterpart of
+   the bash's `wasmtime compile`, which refuses a module the engine cannot load) — the object it builds is the one a
+   run of the module loads (vs-aot's cache law: the module's bytes). On a refusal: the failing function by index and by
+   its names entry, the engine's first error line, on stderr; false."
   [ctx m names]
-  (if-let [v (validator ctx)]
-    (let [r (h/proc-run (conj v m) {:out :capture :err :capture :in :null})]
-      (if (= 0 (:exit r))
-        true
-        (let [o (str (:out r) (:err r))
-              fnum (second (re-find #"func(?:tion)?\[?([0-9]+)" o))
-              nm (when (and fnum (fs/file? names)) (some (fn [l] (let [p (str/split l #"\t")] (when (= (first p) fnum) (second p)))) (lines-of (fs/read-text names))))]
-          (errln! ctx (str "vs: compile: the linked module does not validate: function[" (or fnum "?") "]" (if nm (str " " nm) "") ": "
-                       (str/trim (first (lines-of o))) " (left at " m ")"))
-          false)))
-    (do (when-not (:validator-said @(:memo ctx))
-          (swap! (:memo ctx) assoc :validator-said true)
-          (errln! ctx "vs: compile: no validator (wasm-tools: VS_WASM_TOOLS or PATH) — the linked module is not validated"))
-        true)))
+  (let [r (h/proc-run [(aot ctx) "--build" m] {:out :capture :err :capture :in :null})]
+    (if (= 0 (:exit r))
+      (do (when-let [mm (:memo ctx)] (swap! mm assoc [:built m (fs/size m) (fs/mtime m)] true))
+          true)
+      (let [o (str (:out r) (:err r))
+            fnum (second (re-find #"function\[([0-9]+)\]" o))
+            nm (when (and fnum (fs/file? names))
+                 (some (fn [l] (let [p (str/split l #"\t")] (when (= (first p) fnum) (second p)))) (lines-of (fs/read-text names))))
+            why (or (some (fn [l] (when (re-find #"rror" l) (.slice l 0 (min 200 (.-length l))))) (lines-of o))
+                    (str "the native engine's build exited " (:exit r)))]
+        (errln! ctx (str "vs: compile: the linked module does not validate: function[" (or fnum "?") "]" (if nm (str " " nm) "") ": "
+                         why " (left at " m ")"))
+        false))))
 
 (defn compile-cache-key
   "compile_cache_key: the SHA-256 of every input of the compile — the program, its chain, the composed prelude, THE
-   REPL MODE's engine, the builder, the core and its module index, this front, the flags and THE COMPILER'S SWITCHES."
-  [ctx file flags]
+   REPL MODE's engine, the builder, the core and its module index, this front, the flags, THE COMPILER'S SWITCHES and
+   the name the source map gives the program (`smsrc`)."
+  [ctx file flags smsrc]
   (let [comp (compose ctx file false)
         repl? (repl-mode? ctx file)
         v (:vsroot ctx)]
@@ -904,7 +972,11 @@
           " sourcemap=" (or (env ctx "VS_SOURCEMAP") "1") " uniframe=" (or (env ctx "VS_UNI_FRAME") "")
           " wbytes=" (or (env ctx "VS_COMPILE_WINDOW_BYTES") "") " wslice=" (or (env ctx "VS_COMPILE_WINDOW_SLICE") "")
           " unres=" (or (env ctx "VS_UNRESOLVED") "warn") "\n"
-          "switches" (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"))))
+          ;; THE MESH LINK: a compile that asks for the link's threads output is another entry
+          (if (= "1" (env ctx "VS_LINK_MESH")) "mesh-link\n" "")
+          "switches" (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"
+          ;; the map's `sources` names the file as the output's directory reaches it, so that name is the module's too
+          (if (not= "0" (env ctx "VS_SOURCEMAP")) (str "map-source=" smsrc "\n") "")))))
 
 (defn compile-cache-root [ctx] (str (cache-home ctx) "/vs/compile"))
 
@@ -972,7 +1044,10 @@
         validate (if (:validate opts) true (not= "0" (env ctx "VS_COMPILE_VALIDATE")))
         flags {:smap (boolean (:sourcemap opts)) :debug (boolean (:debug opts)) :validate validate}
         _ (check-env* ctx)
-        key (when (not= "0" (env ctx "VS_COMPILE_CACHE")) (compile-cache-key ctx (str dir "/" base) flags))]
+        ;; the map's source: the file as the output's directory reaches it, unless the caller names it
+        ;; (VS_SOURCEMAP_SOURCE: the bash's cli_mesh names the program so)
+        smsrc (or (env ctx "VS_SOURCEMAP_SOURCE") (fs/relative (fs/dirname dest) (str dir "/" base)) base)
+        key (when (not= "0" (env ctx "VS_COMPILE_CACHE")) (compile-cache-key ctx (str dir "/" base) flags smsrc))]
     (if (and key (compile-cache-get ctx key dest names))
       (do (when (:aot opts) (native-build! ctx dest)) {:exit 0 :log ""})
       (let [tmp (or (fs/temp-dir (tmpdir ctx) "vs-compile") (die "compile: no scratch directory" 1))
@@ -981,8 +1056,7 @@
             ctx (-> ctx (assoc-in [:env "VS_PROGRAM_COPY"] src) (assoc-in [:env "VS_PROGRAM_SOURCE"] (str dir "/" base)))
             _ (when (repl-mode? ctx src)
                 (fs/write-file src (str (fs/read-text src) "\n(vs.repl.embed/repl-if-asked!)\n")))
-            smsrc (fs/relative (fs/dirname dest) (str dir "/" base))
-            cctx (-> ctx (assoc-in [:env "VS_SOURCEMAP_SOURCE"] (or smsrc base))
+            cctx (-> ctx (assoc-in [:env "VS_SOURCEMAP_SOURCE"] smsrc)
                      (assoc-in [:env "VS_SOURCEMAP_CONTENT"] (when (:sourcemap opts) src)))
             rc (compile-here cctx src)
             produced (str tmp "/" stem ".wasm")]

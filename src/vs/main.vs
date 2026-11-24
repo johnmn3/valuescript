@@ -43,9 +43,11 @@
 
 (defn context
   "The front's context: the vs tree at `vsroot`, the working directory `pwd`, the environment `env` ({name value};
-   an empty value is unset, as bash's ${X:-} reads it)."
+   an empty value is unset, as bash's ${X:-} reads it), and the memo of answers already read (vs.main.compose/memo:
+   a file's SHA-256, the native object of a module, a namespace's path). MEASURED before (2026-11-23 9:40 PM EST):
+   without it the compile's validation dereferenced no memo — a NullPointerException after every link."
   [vsroot pwd env]
-  {:vsroot vsroot :pwd pwd :env (or env {})})
+  {:vsroot vsroot :pwd pwd :env (or env {}) :memo (atom {})})
 
 (def env-names
   "The environment variables the front and its composition read."
@@ -54,12 +56,14 @@
    "VS_SOURCE_DIR" "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_LIB_ROOTS" "VS_GIT_ROOTS" "VS_HOST_ROOTS" "VS_EVE_ROOT"
    "VS_PROGRAM_COPY" "VS_PROGRAM_SOURCE" "VS_RUN_COPY" "VS_EVE_STREAM_USE" "LIB_CHAIN_SKIP"
    ;; groups 3 and 4: the compile and the run
-   "TMPDIR" "VS_AOT" "VS_WASM_TOOLS" "VS_HOME" "VS_COMPILE_CACHE" "VS_COMPILE_VALIDATE" "VS_COMPILE_WINDOW_BYTES"
+   "TMPDIR" "VS_AOT" "VS_HOME" "VS_COMPILE_CACHE" "VS_COMPILE_VALIDATE" "VS_COMPILE_WINDOW_BYTES"
    "VS_COMPILE_WINDOW_SLICE" "VS_COMPILE_JOBS" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_SOURCEMAP_FILE" "VS_SOURCEMAP_SOURCE"
    "VS_UNRESOLVED" "VS_REPL" "VS_EVE_STREAM" "VS_CORE_MODULES_CACHE" "VS_JAVA_SRC" "VS_JAVA_QUOTED" "VS_SRC_CACHE"
    "VS_SRC_INDEX_BUDGET" "VS_SRC_INDEX_JOBS" "VS_UNI_FRAME" "VS_ROW_TRACE" "VS_F1" "VS_F3a" "VS_F3b" "VS_F3c" "VS_F3d"
-   "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE" "VS_TUPLE"
-   "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES"])
+   "VS_F3e" "VS_F3f" "VS_F3h" "VS_F3r" "VS_F3j" "VS_RUNG" "VS_F2" "VS_F4" "VS_F5" "VS_F5_TRACE" "VS_F5_SPLICE"
+   "VS_TUPLE" "VS_STAB_VEC" "VS_LINEVIEW" "VS_F6" "VS_F6_FWD" "VS_F6_LINES" "VS_ROW" "VS_BYTEROW"
+   ;; THE DEFAULT MESH's count and its one-thread conditions (run_default_mesh); THE MESH LINK's switch (the cache key)
+   "VS_WORKERS" "VS_INLINING" "VS_LINK_MESH" "VS_LIB_STREAM"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
@@ -80,9 +84,12 @@
 (def usage-text
   "`vs --help`: vs-wasm-leg usage, byte for byte."
   "usage:
-  vs run <file.vs> [args…]              compile and link the program through valuescript.wasm, then run it
-                                        (as `vs test` runs a file; the working directory preopened at /);
-                                        the args are the program's own, bound to *command-line-args*
+  vs run [--workers N] <file.vs> [args…]
+                                        compile and link the program through valuescript.wasm, then run it on
+                                        N workers (default: one a core; --workers 1 or VS_WORKERS=1 runs it on one
+                                        thread; a program the mesh cannot take runs on one thread, said on stderr);
+                                        the working directory preopened at /; the args are the program's own,
+                                        bound to *command-line-args*
   vs <file.vs>                          the same
   vs eval <file.vs>                     run the program (as vs run), then print its last value
   vs -e | --eval '<form>' [-q]          eval an inline form
@@ -272,21 +279,33 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
 ;; ── the file verbs: run, eval, count (split_file_args, cli_file_verb) ────────────────────────────────────────────────
 
 (defn- split-file-args
-  "split_file_args: [answer nil] or [nil {:file f :args program-args}] — options (-q) up to the file, `--` making the
-   next token the file, then every token after the file the program's, verbatim."
+  "split_file_args: [answer nil] or [nil {:file f :args program-args :workers w}] — options (-q, and for `run`
+   `--workers N`, THE DEFAULT MESH's count) up to the file, `--` making the next token the file, then every token after
+   the file the program's but -q / --quiet and `--` (the bash drops them there too). An empty token is no file."
   [mode args]
-  (let [[a r] (parse args [quiet-spec] {} true)]
-    (cond
-      a [a nil]
-      :else (let [[file & pargs] (:arguments r)]
-              (cond
-                (and (= mode "count") (seq pargs)) [(die "`vs count` takes one program file and no program arguments") nil]
-                :else [nil {:file file :args (vec pargs)}])))))
+  (loop [as (seq args) file nil pargs [] dd false wnext false workers nil]
+    (if (empty? as)
+      (cond
+        wnext [(die "run: --workers needs a count") nil]
+        (and (= mode "count") (seq pargs)) [(die "`vs count` takes one program file and no program arguments") nil]
+        :else [nil {:file file :args pargs :workers workers}])
+      (let [a (first as) r (rest as) set (fn [x] (when-not (= x "") x))]
+        (cond
+          wnext (recur r file pargs dd false a)
+          file (recur r file (if (contains? #{"-q" "--quiet" "--"} a) pargs (conj pargs a)) dd false workers)
+          dd (recur r (set a) pargs dd false workers)
+          (= a "--") (recur r file pargs true false workers)
+          (contains? #{"-q" "--quiet"} a) (recur r file pargs dd false workers)
+          (= a "--workers") (if (= mode "run") (recur r file pargs dd true workers) [(unknown-option a) nil])
+          (str/starts-with? a "-") [(unknown-option a) nil]
+          :else (recur r (set a) pargs dd false workers))))))
 
 (defn- file-verb
-  "cli_file_verb: `vs run|eval|count <file.vs> [args…]` (and `vs <file.vs> …`)."
+  "cli_file_verb: `vs run|eval|count <file.vs> [args…]` (and `vs <file.vs> …`); for `run`, run_default_mesh's count
+   checked (--workers, else VS_WORKERS: digits, at least 1) — the count itself is the run's (vs.main.run)."
   [ctx mode args]
-  (let [[a r] (split-file-args mode args)]
+  (let [[a r] (split-file-args mode args)
+        w (when (= mode "run") (or (when-not (= "" (:workers r)) (:workers r)) (env ctx "VS_WORKERS")))]
     (cond
       a a
       (nil? (:file r)) (die (str mode ": no program file (`vs " mode " <file.vs>`)"))
@@ -294,7 +313,8 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (die (if (str/ends-with? (:file r) ".vs")
              (str "no such program file: " (:file r))
              (str "no such program file: " (:file r) " — `vs " mode "` takes a .vs file")))
-      :else (merge {:do (keyword mode) :verb mode} r))))
+      (and w (or (not (digits? w)) (= w "0"))) (die (str "run: --workers is a count >= 1, not '" w "'"))
+      :else (merge {:do (keyword mode) :verb mode} (dissoc r :workers) (when (= mode "run") {:workers w})))))
 
 ;; ── -e (cli_eval_form) ───────────────────────────────────────────────────────────────────────────────────────────────
 
