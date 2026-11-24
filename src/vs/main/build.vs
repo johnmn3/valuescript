@@ -38,7 +38,7 @@
 
 ;; ── the context and the answers ──────────────────────────────────────────────────────────────────────────────────────
 
-(declare program-def-emit link-core-first? link-builder parse-double* git-fetch-root attach-names)
+(declare program-def-emit link-core-first? link-builder parse-double* git-fetch-root attach-names vs-tool mesh-link!)
 
 (defn env [ctx k] (c/env ctx k))
 
@@ -175,9 +175,12 @@
   "VS_RUN_ENGINE: `interp` (the interpreter tier with promotion) or `native` (the native build, then its run); else
    `dflt`. MEASURED (2026-11-24 1:38–1:53 AM ET, load 1.0–3.3, 12 suite files no engine had built, `vs test` --jobs 1,
    each engine over its own hard-linked copy of the object cache): bash 241.6 s, native 295.7 s, interp with promotion
-   294.5 s — a tie, so `vs test` takes the interpreter (BUILD-CUTOVER §5b R3) and `vs run` the native build: vs-interp's
-   background build writes vs-aot's progress lines on the program's stderr (`vs-aot: building module … ahead of time`),
-   which `vs run`'s stderr parity with the bash cannot carry."
+   294.5 s — a tie, so `vs test` takes the interpreter (BUILD-CUTOVER §5b R3). `vs run` takes it too since vs-interp's
+   background build writes its stderr to a log (054892e6e3): MEASURED (2026-11-24 4:18–4:25 AM ET, load 7–13, one
+   module a program, each engine its own hard-linked copy of the object cache; seconds, the interpreter's `--ir` and run
+   together) — a module's first run, hello 12.58 native / 2.65 interp, nqueen 11 21.22 / 17.74, matmul 200 23.94 /
+   30.78 (sum 57.7 / 51.2); a later run, 0.04 / 0.08, 0.28 / 0.46, 13.85 / 15.69 (sum 14.2 / 16.2). The first run of an
+   edited program decided it: the native build is paid before the first output, the interpreter starts at once."
   [ctx dflt]
   (let [e (env ctx "VS_RUN_ENGINE")] (if (contains? #{"interp" "native"} e) e dflt)))
 
@@ -503,12 +506,18 @@
                                    (str "(vs.repl.embed/start! '" (str/join "\n" nsf) " [" udefs "])")
                                    (str "(vs.repl.embed/start! nil [" udefs "])"))])
                          [libs nil])
-         nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "")) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
+         ;; THE SHAPES (THE SERVED STREAM, a windowed compile): the stream's rest-def stubs first, so this compile knows
+         ;; the served variadic fns' shapes; the join drops their forms
+         shp (let [u (env ctx "VS_EVE_STREAM_USE")]
+               (when (and u (not (env ctx "VS_EVE_STREAM_SESSION")) (pos? (or (fs/size (str u "/shapes.vs")) 0)))
+                 (str u "/shapes.vs")))
+         nsuser (and (c/file? ctx file) clj? (or (seq libs) (not= data "") shp) (not (rd/first-form-is-ns? (or (c/read-source ctx file) ""))))
          sources (vec (concat (when names-test [ctest]) libs carried [file]))
          base {:libs libs :sources sources}]
      (cond
-       (or (seq libs) (not= data ""))
-       (let [lpieces (concat (when names-test [(or (c/read-source ctx ctest) "")])
+       (or (seq libs) (not= data "") shp)
+       (let [lpieces (concat (when shp [(or (fs/read-text shp) "")])
+                             (when names-test [(or (c/read-source ctx ctest) "")])
                              (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
                                               (or (c/read-source ctx l) "") "\n"])
                                      libs))
@@ -520,7 +529,8 @@
              pre (let [s (str/join pieces)]
                    (str (loop [s s] (if (str/ends-with? s "\n") (recur (.slice s 0 (dec (.-length s)))) s)) "\n"))
              d (str (tmpdir ctx) "/vs1-prelude-" (.slice (sha256-hex pre) 0 16))
-             pmap (loop [n 1 out [] ps (concat (when names-test [["src/vs/kernel/wasm/vs1_clojure_test.vs" (fs/newlines (or (c/read-source ctx ctest) ""))]])
+             pmap (loop [n 1 out [] ps (concat (when shp [["<eve shapes>" (fs/newlines (or (fs/read-text shp) ""))]])
+                                               (when names-test [["src/vs/kernel/wasm/vs1_clojure_test.vs" (fs/newlines (or (c/read-source ctx ctest) ""))]])
                                                (map (fn [l] [(if (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l)) l)
                                                              (inc (fs/newlines (or (c/read-source ctx l) "")))])
                                                     libs))]
@@ -727,6 +737,7 @@
         (if (or (not= rc 0) (nil? u))
           (let [rc (unres-policy ctx e rc (str lk "/" stem ".wasm") (str lk "/" stem ".names"))]
             (when (= rc 0) (errln! ctx (str "LINK-TEMPLATE " (fs/basename tmpl) (if (= mods "") "" (str " (the " mods " module the core leaves out: " need ")")))))
+            (when (= rc 0) (mesh-link! ctx lk stem))
             rc)
           (do (err! ctx (render-lines (filter (fn [l] (str/starts-with? l "U ")) (lines-of e))))
               (fs/unlink (str lk "/" stem ".wasm")) (fs/unlink (str lk "/" stem ".names"))
@@ -737,7 +748,113 @@
   (let [[rc e] (link (artifact ctx))
         rc (unres-policy ctx e rc (str lk "/" stem ".wasm") (str lk "/" stem ".names"))]
     (when (= rc 0) (errln! ctx (str "LINK-TEMPLATE " (fs/basename (artifact ctx)) why)))
+    (when (= rc 0) (mesh-link! ctx lk stem))
     rc))
+
+;; ── THE MESH LINK (mesh_link, mesh_link_outputs, mesh_link_map, mesh_move; docs/mesh-in-the-link.md item 11) ────────
+;; Under VS_LINK_MESH=1 — the mesh's compile, which takes it by default (cli_mesh: VS_MESH_LINK=0 or
+;; VS_MESH_TRANSFORM=1 takes the transform instead) — a successful link is followed by a second link of the same stream,
+;; as the worker mesh's module: `pairlink <builder> program mesh <stem>.rec` over the builder, into
+;; <lk>/<stem>.threads.wasm (+ .threads.names), its own source map attached, and its sidecar <stem>.threads.wasm.tcb.json
+;; written from the link's `MESH` receipt. A builder that writes no receipt leaves no threads module. Never changes rc.
+
+(defn- tail-line [s] (let [ls (lines-of (or s ""))] (if (seq ls) (last ls) "")))
+(defn- cut160 [s] (.slice s 0 (min 160 (.-length s))))
+
+(defn mesh-link-outputs
+  "mesh_link_outputs: <lk>/<stem>.threads.wasm.tcb.json from the link's `MESH` receipt (transform.py's json.dump keys, in
+   its order), when the threads module stands; a module without a receipt, or a receipt lacking a field, is removed
+   with its sidecar, said on stderr."
+  [ctx lk stem]
+  (let [tw (str lk "/" stem ".threads.wasm") tj (str tw ".tcb.json")]
+    (if-not (fs/file? tw)
+      (fs/unlink tj)
+      (let [line (or (some (fn [l] (when (str/starts-with? l "MESH ") l)) (lines-of (fs/read-text (str lk "/link-mesh.err")))) "")
+            m (reduce (fn [m w] (let [i (.indexOf w "=")] (if (pos? i) (assoc m (.slice w 0 i) (.slice w (inc i) (.-length w))) m)))
+                      {} (remove (fn [w] (= w "")) (str/split (if (str/starts-with? line "MESH ") (.slice line 5 (.-length line)) "") #" ")))
+            need ["tcb_base" "tcb_size" "max_data_end" "region_ctr_target" "mem_initial" "mem_maximum" "image_globals" "setters"
+                  "queue_capacity" "max_workers" "ks_sync" "snap_globals" "snap_area" "header_size" "region_size"]
+            miss (some (fn [k] (when (= "" (get m k "")) k)) need)]
+        (if miss
+          (do (errln! ctx (str "vs: the mesh link wrote " stem ".threads.wasm without its receipt's " miss ": the thread transform runs instead"))
+              (fs/unlink tw) (fs/unlink tj))
+          (let [setters (str/join ", " (map (fn [x] (str "\"" x "\"")) (remove (fn [x] (= x "")) (str/split (get m "setters") #","))))]
+            (fs/write-file tj (str "{\"tcb_base\": " (get m "tcb_base") ", \"tcb_size\": " (get m "tcb_size")
+                                   ", \"max_data_end\": " (get m "max_data_end") ", \"region_ctr_target\": " (get m "region_ctr_target")
+                                   ", \"mem_initial\": " (get m "mem_initial") ", \"mem_maximum\": " (get m "mem_maximum")
+                                   ", \"image_globals\": " (get m "image_globals") ", \"setters\": [" setters "]"
+                                   ", \"queue_capacity\": " (get m "queue_capacity") ", \"max_workers\": " (get m "max_workers")
+                                   ", \"ks_sync\": " (if (= "1" (get m "ks_sync")) "true" "false")
+                                   (if (= "-" (get m "snap_globals"))
+                                     ", \"snap\": null"
+                                     (str ", \"snap\": {\"globals\": " (get m "snap_globals") ", \"area\": " (get m "snap_area")
+                                          ", \"exports\": [\"vs_boot\", \"vs_run\", \"vs_restore\"]}"))
+                                   ", \"header_size\": " (get m "header_size") ", \"region_size\": " (get m "region_size") "}"))))))))
+
+(defn mesh-link-map
+  "mesh_link_map: the threads module's own source map — the attach tool over <stem>.threads.wasm, its names and the
+   same windows (run once, no --wait), so a meshed trap's frames are read through the module that ran. A map the tool
+   cannot attach leaves the module as linked, said on stderr."
+  [ctx lk stem]
+  (when (and (not= "0" (env ctx "VS_SOURCEMAP")) (fs/directory? (str lk "/r0")) (fs/file? (str lk "/" stem ".threads.names")))
+    (let [sm (str lk "/" stem ".threads.sm.wasm")
+          base (:form-base ctx)
+          args (vec (concat [(str lk "/" stem ".threads.wasm") (str lk "/" stem ".threads.names")
+                             (or (env ctx "VS_SOURCEMAP_SOURCE") (str stem ".vs")) "-o" sm]
+                            (when base ["--form-base" (:forms base)])
+                            (loop [i (if base (:runs base) 0) out []] (if (fs/directory? (str lk "/r" i)) (recur (inc i) (conj out (str lk "/r" i))) out))))
+          tool (vs-tool ctx "attach-sourcemap")]
+      (when tool
+        (let [r (run-module ctx ["--dir" "/::/"] tool args {:in :null :out :capture :err :capture})]
+          (if (and (= 0 (:exit r)) (fs/size sm) (pos? (fs/size sm)))
+            (fs/rename sm (str lk "/" stem ".threads.wasm"))
+            (do (fs/unlink sm)
+                (errln! ctx (str "vs: the mesh link's source map was not attached: " (cut160 (tail-line (str (:out r) (:err r)))))))))))))
+
+(defn mesh-link!
+  "mesh_link: under VS_LINK_MESH=1 the stream <lk>/<stem>.rec linked again as the worker mesh's module over the builder
+   (`pairlink <builder> program mesh`), the plain module and its names kept aside and put back; the link's `MESH` lines
+   on stderr, then the sidecar (mesh-link-outputs)."
+  [ctx lk stem]
+  (when (= "1" (env ctx "VS_LINK_MESH"))
+    (let [p (fn [s] (str lk "/" stem s))
+          plain (str lk "/.plain/" stem)]
+      (doseq [s [".threads.wasm" ".threads.names" ".threads.wasm.tcb.json"]] (fs/unlink (p s)))
+      (fs/mkdirs (str lk "/.plain"))
+      (when (fs/rename (p ".wasm") (str plain ".wasm"))
+        (when (fs/file? (p ".names")) (fs/rename (p ".names") (str plain ".names")))
+        (let [art (artifact ctx)
+              fdirs (mapcat (fn [[hd g]] ["--dir" (str hd "::" g)]) (c/foreign-dir-pairs ctx))
+              r (run-module ctx (concat ["--dir" (str lk "::/") "--dir" (str (fs/cd-pwd (:pwd ctx) (fs/dirname art)) "::/vs1")] fdirs)
+                            art ["pairlink" (fs/basename art) "program" "mesh" (str stem ".rec")]
+                            {:out :file :out-file (str lk "/link-mesh.out") :err :file :err-file (str lk "/link-mesh.err") :in :null})
+              e (or (fs/read-text (str lk "/link-mesh.err")) "")
+              rc (:exit r)]
+          (if (and (= rc 0) (fs/size (p ".wasm")) (pos? (fs/size (p ".wasm"))) (some (fn [l] (str/starts-with? l "MESH ")) (lines-of e)))
+            (do (fs/rename (p ".wasm") (p ".threads.wasm"))
+                (when (fs/file? (p ".names")) (fs/rename (p ".names") (p ".threads.names")))
+                (mesh-link-map ctx lk stem))
+            (do (fs/unlink (p ".wasm")) (fs/unlink (p ".names"))
+                (when-not (= rc 0)
+                  (errln! ctx (str "vs: the mesh link stopped (rc " rc ": " (cut160 (tail-line e)) "): the thread transform runs instead")))))
+          (fs/rename (str plain ".wasm") (p ".wasm"))
+          (when (fs/file? (str plain ".names")) (fs/rename (str plain ".names") (p ".names")))
+          (fs/rm-rf (str lk "/.plain"))
+          (err! ctx (render-lines (filter (fn [l] (str/starts-with? l "MESH")) (lines-of e))))
+          (mesh-link-outputs ctx lk stem))))))
+
+(defn mesh-move
+  "mesh_move: the mesh link's outputs travel with the module they were linked beside — <from>'s <stem>.threads.wasm and
+   its .tcb.json (and .threads.names) to <to>'s, both or neither; a stale pair beside <to> is removed."
+  [from to]
+  (let [tw (fn [m] (str (.slice m 0 (- (.-length m) 5)) ".threads.wasm"))
+        f (tw from) t (tw to)
+        fnm (str (.slice f 0 (- (.-length f) 5)) ".names") tnm (str (.slice t 0 (- (.-length t) 5)) ".names")]
+    (if (and (fs/file? f) (fs/file? (str f ".tcb.json")))
+      (when-not (= f t)
+        (when (fs/rename f t) (fs/rename (str f ".tcb.json") (str t ".tcb.json")))
+        (if (fs/file? fnm) (fs/rename fnm tnm) (fs/unlink tnm)))
+      (do (fs/unlink t) (fs/unlink (str t ".tcb.json")) (fs/unlink tnm)))))
 
 ;; ── the toolchain's programs (vs_tool) and the source map (attach_begin / attach_end) ────────────────────────────────
 
@@ -913,6 +1030,140 @@
                                  :dirs (mapv (fn [[hd g]] (if (and (= g "/vs1-lib") (= hd pdir)) [spd g] [hd g])) (:dirs comp)))}]
             (errln! ctx (str "vs: compile: libraries served: " d " (" (:runs ls) " runs, " (:forms ls) " forms)"))
             ls))))))
+
+;; ── THE JAVA PRELUDE SERVED (java_stream_decide, java_stream_dir, java_stream_ready, java_stream_mint; E15b) ─────────
+;; A Clojure-dialect program that reaches no eve namespace but spells Java (Math/…, Long/…) had its Java prelude
+;; (vs.interop and the class files: java_libs) compiled in front of it on every compile. Those sources are closure
+;; sources (toolchain/eve-closure.txt), their records vendored and minted with eve's, so the prelude is served from its
+;; records as run 0 of the link: a stream of exactly the closure sources it links against (vs.toolchain.served's
+;; java-closure, then its records), kept at <cache>/vs-hosts/eve-stream/jp-<key> — the bash's key and directory, so
+;; either front serves a stream the other minted. Not served when a prelude source is outside the closure, when the
+;; program or a library in front of it defines a macro or calls a served one, or with the stream off (VS_EVE_STREAM=0,
+;; VS_EVE_ROOT). The decision is VS_EVE_STREAM_USE in the context's environment; every later step reads it alone (the
+;; java prelude's carried test, compose, the windowed compile's run 0, the source map's form base, the cache key).
+
+(defn- records-rid
+  "`git -C <tree> rev-parse HEAD:records`: the records tree's git id, or nil."
+  [ctx]
+  (memo ctx [:records-rid]
+        (fn [] (let [r (h/proc-run ["git" "-C" (:vsroot ctx) "rev-parse" "HEAD:records"] {:in :null :out :capture :err :null})
+                     o (str/trim (or (:out r) ""))]
+                 (when (and (= 0 (:exit r)) (not= o "")) o)))))
+
+(defn- eve-stream-list [ctx] (str (:vsroot ctx) "/toolchain/eve-closure.txt"))
+
+(defn eve-stream-posture?
+  "eve_stream_dir's preconditions: the stream on (VS_EVE_STREAM not 0, no VS_EVE_ROOT), its closure list, the records
+   tree, eve's pin and the artifact present."
+  [ctx]
+  (let [v (:vsroot ctx)]
+    (boolean (and (not= "0" (env ctx "VS_EVE_STREAM")) (not (env ctx "VS_EVE_ROOT"))
+                  (fs/file? (path ctx (eve-stream-list ctx))) (fs/directory? (path ctx (str v "/records")))
+                  (fs/file? (path ctx (str v "/vendor/eve/PIN"))) (fs/file? (path ctx (artifact ctx)))))))
+
+(defn java-stream-dir
+  "java_stream_dir: the stream's directory (present or not) for the prelude sources `libs` (absolute, under the tree)."
+  [ctx libs]
+  (let [v (:vsroot ctx)
+        rid (records-rid ctx)
+        tools (sha256-hex (str (or (fs/read-text (path ctx (str v "/toolchain/records.py"))) "")
+                               (or (fs/read-text (path ctx (str v "/toolchain/served-stream"))) "")))]
+    (str (cache-home ctx) "/vs-hosts/eve-stream/jp-"
+         (.slice (sha256-hex (str "java-v1\n" (if rid (str rid "\n") (sha-line ctx (artifact ctx)))
+                                  (sha-line ctx (eve-stream-list ctx)) (sha-line ctx (str v "/vendor/eve/PIN"))
+                                  tools "  -\n"
+                                  (str/join (map (fn [l] (str (.slice l (inc (.-length v)) (.-length l)) "\n")) libs))))
+                 0 24))))
+
+(defn java-stream-ready?
+  "java_stream_ready: the stream at `d` stands and every source it was made from is unchanged (`sha256sum -c` of its
+   files.sha256 from the tree)."
+  [ctx d]
+  (and (nonempty? (str d "/p.rec")) (nonempty? (str d "/files.sha256")) (nonempty? (str d "/namespaces"))
+       (fs/file? (str d "/macros")) (nonempty? (str d "/forms"))
+       (every? (fn [l] (let [i (.indexOf l "  ")]
+                         (and (pos? i) (= (.slice l 0 i) (file-sha ctx (str (:vsroot ctx) "/" (.slice l (+ i 2) (.-length l))))))))
+               (remove (fn [l] (= l "")) (lines-of (fs/read-text (str d "/files.sha256")))))))
+
+(defn java-stream-mint!
+  "java_stream_mint: the stream of the prelude sources `libs` built in a directory beside `d` (vs.toolchain.served's
+   java-closure, then its records, in-process) and moved in whole; true when the stream at `d` then stands. A mint that
+   fails leaves <d>.log and says so on stderr."
+  [ctx d libs]
+  (let [v (:vsroot ctx)]
+    (fs/mkdirs (fs/dirname d))
+    (when-let [w (mint-dir d)]
+      (let [sd (str w "/stream")
+            ;; the mint's log as the bash's mint.log reads: the tools' output, then a refusal's message (the stream's
+            ;; records refused — e.g. a link-flavored eve family, `RECORDS-BUNDLE: … re-mint their sources`)
+            srcs (atom nil)
+            fail (atom nil)
+            log (with-out-str
+                  (try (let [o (with-out-str (served/java-closure v (str v "/records") v libs))]
+                         (reset! srcs o)
+                         (fs/mkdirs sd)
+                         (served/records v (str v "/records") sd sd v (vec (remove (fn [l] (= l "")) (lines-of o)))))
+                       (catch :default e (reset! fail e))))
+            ok (nil? @fail)
+            log (if ok log (str log (ex-message @fail) "\n"))
+            srcs @srcs]
+        (if-not ok
+          (do (fs/write-file (str d ".log") log)
+              (errln! ctx (str "vs: the Java prelude's records make no stream (rc 1): " d ".log"))
+              (err! ctx (render-lines (take-last 3 (lines-of log))))
+              (fs/rm-rf w)
+              false)
+          (do (fs/write-file (str sd "/mint.log") log)
+              (fs/write-file (str sd "/srcs") srcs)
+              (when (and (fs/directory? d) (not (java-stream-ready? ctx d))) (fs/rename d (str w "/stale")))
+              (fs/rename sd d)
+              (fs/rm-rf w)
+              (java-stream-ready? ctx d)))))))
+
+(defn java-stream-decide
+  "java_stream_decide: the stream directory that serves `file`'s Java prelude, or nil — a Clojure-dialect file whose
+   prelude sources all lie in the closure, the stream standing (minted here when absent), and neither the file nor a
+   library left in front of it defining a macro or calling a served one."
+  [ctx file]
+  (when (and (= "clj" (c/file-dialect ctx file)) (eve-stream-posture? ctx))
+    (let [v (:vsroot ctx)
+          ctx0 (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil)
+          libs (vec (remove (fn [l] (= l "NS")) (j/java-libs ctx0 file)))
+          closure (set (lines-of (fs/read-text (path ctx (eve-stream-list ctx)))))]
+      (when (and (seq libs)
+                 (every? (fn [l] (and (str/starts-with? l (str v "/")) (contains? closure (.slice l (inc (.-length v)) (.-length l))))) libs))
+        (let [d (java-stream-dir ctx libs)]
+          (when (or (java-stream-ready? ctx d) (java-stream-mint! ctx d libs))
+            (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
+                  re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
+                  defm? (some (fn [f] (some (fn [l] (re-find re l)) (lines-of (c/read-source ctx f)))) (cons file rest))]
+              (when-not (or defm?
+                            (= 0 (let [r (atom 1)] (with-out-str (reset! r (served/calls-macro d (mapv (fn [f] [f f]) (cons file rest))))) @r)))
+                d))))))))
+
+(defn served-ctx
+  "eve_stream_decide's part the native front serves: `ctx` with VS_EVE_STREAM_USE the stream that serves `file`'s
+   compile (THE JAVA PRELUDE SERVED) or unset, decided once per file (VS_EVE_STREAM_FOR's rule). A program that reaches
+   the vendored eve is not decided here (compile-here names it)."
+  [ctx file]
+  (if (= file (:served-for ctx))
+    ctx
+    (let [ctx (assoc ctx :served-for file)]
+      (assoc-in ctx [:env "VS_EVE_STREAM_USE"]
+                (when-not (served-stream-reached? ctx file) (java-stream-decide ctx file))))))
+
+(defn eve-stream-stage!
+  "THE SERVED STREAM as run 0 of the link: its directory copied to <lk>/r0, the program's windows renamed r1 … and
+   joined after it (vs.toolchain.served/join, the shapes' forms dropped from the first program run, the program's forms
+   numbered after the stream's) into <lk>/<stem>.rec."
+  [lk stem d wins]
+  (when-not (copy-tree d (str lk "/r0")) (die (str "compile: cannot stage the served stream " d) 1))
+  (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" (inc i))))
+  (let [n (if (nonempty? (str d "/shapes.forms")) (or (parse-long (read-trim (str d "/shapes.forms"))) 0) 0)]
+    (when-not (try (served/join (str lk "/" stem ".rec") d (mapv (fn [i] (str lk "/r" (inc i) "/p.rec")) (range (count wins))) n)
+                   true
+                   (catch :default _ false))
+      (die "compile: cannot join the served stream with the program's runs" 1))))
 
 (defn lib-stream-stage!
   "The served stream's runs r0 … r<R-1> staged into `lk` (copied: the link only reads them), then the program's
@@ -1192,7 +1443,9 @@
    the whole file, linked over the core (THE MINIMAL CORE) — writing <stem>.wasm and <stem>.names beside it; the
    receipts on stdout and stderr as the in-process compile prints them; the rc."
   [ctx file single]
-  (let [dir (fs/dirname file) base (fs/basename file)
+  (let [ctx (served-ctx ctx file)   ; THE SERVED STREAM: is this compile served? (read by every step below)
+        use (env ctx "VS_EVE_STREAM_USE")
+        dir (fs/dirname file) base (fs/basename file)
         stem (fs/stem base)
         comp0 (compose ctx file)
         ;; THE LIBRARY STREAM: served — the prelude is the stream's shapes and the program's own tail, the libraries
@@ -1269,12 +1522,19 @@
               (when-not single
                 (errln! ctx (str "WINDOWED " (count wins) " forms=" (first (numeric-lines (first outs))) " bytes=" total
                              " peak=" (long (reduce max 0 (map (fn [l] (parse-double* (field l 3))) vrows))))))
-              (if serve
-                (lib-stream-stage! lk stem serve wins)
+              (cond
+                use (eve-stream-stage! lk stem use wins)
+                serve (lib-stream-stage! lk stem serve wins)
+                :else
                 (do (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" i)))
                     (fs/write-file (str lk "/" stem ".rec") "")
                     (doseq [i (range (count wins))] (fs/append-file (str lk "/" stem ".rec") (or (fs/read-text (str lk "/r" i "/p.rec")) "")))))
-              (let [rc (link-stream ctx lk stem)
+              (let [;; the source map's walk: a served LIBRARY STREAM's runs are mapped by the compile that minted them; THE
+                    ;; SERVED STREAM's run 0 (records: no position marks) is not walked — the program's runs, numbered after
+                    ;; the stream's forms (attach_begin's rule)
+                    fb (cond (and use (fs/file? (str lk "/r0/names")) (nonempty? (str lk "/r0/forms"))) {:runs 1 :forms (read-trim (str lk "/r0/forms"))}
+                             serve {:runs (parse-long (:runs serve)) :forms (:forms serve)})
+                    rc (link-stream (if fb (assoc ctx :form-base fb) ctx) lk stem)
                     ;; the runs the stream keeps: every window that ends at or before the libraries' end
                     lsk (when mint (count (take-while (fn [[_ e]] (<= e lsP)) wins)))]
                 (when (and (= rc 0) mint (pos? lsk))
@@ -1284,11 +1544,12 @@
                   (or (some (fn [l] (str/starts-with? l "R ")) (lines-of (fs/read-text (str lk "/link.err"))))
                       (not (fs/file? (str lk "/" stem ".wasm"))))
                   (do (cleanup) (die (str "compile: the stream's link wrote no program " stem ".wasm — this artifact's pairlink has no `program` flavor") 65))
-                  (not (attach-sourcemap ctx lk stem file pre (when serve {:runs (parse-long (:runs serve)) :forms (:forms serve)}))) (do (cleanup) 1)
+                  (not (attach-sourcemap ctx lk stem file pre fb)) (do (cleanup) 1)
                   :else
                   (do (when-not (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                         (die (str "compile: cannot write " dir "/" stem ".wasm") 1))
                       (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
+                      (mesh-move (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                       (cleanup)
                       0)))))))))
 
@@ -1358,7 +1619,8 @@
       (served-stream-reached? ctx src)
       (die "compile: this program composes the vendored eve, which THE SERVED STREAM serves (toolchain/served-stream, Python): not served by the native front — waits on the stream's port (BUILD-CUTOVER §5a group 3)" 69)
       :else
-      (or (missing-ns-row ctx src)
+      (let [ctx (served-ctx ctx src)]   ; THE SERVED STREAM: is this compile served? (before the chain is walked)
+       (or (missing-ns-row ctx src)
           (let [comp (compose ctx src)
                 bytes (+ (or (fs/size src) 0) (if (:pre comp) (inc (or (fs/size (:pre comp)) 0)) 0))
                 wb (let [v (env ctx "VS_COMPILE_WINDOW_BYTES")] (if v (parse-long v) 327680))]
@@ -1371,7 +1633,7 @@
                                   {:out (if (:sink-out ctx) :capture :inherit) :err :capture :in :null})
                     _ (when (:sink-out ctx) (out! ctx (:out r)))
                     stem (str (fs/dirname src) "/" (fs/stem (fs/basename src)))]
-                (unres-policy ctx (or (:err r) "") (:exit r) (str stem ".wasm") (str stem ".names")))))))))
+                (unres-policy ctx (or (:err r) "") (:exit r) (str stem ".wasm") (str stem ".names"))))))))))
 
 ;; ── validation, the compile cache ────────────────────────────────────────────────────────────────────────────────────
 
@@ -1411,7 +1673,7 @@
           "builder\n" (sha-line ctx (artifact ctx))
           ;; a program THE SESSION compiles is compiled by the session image's analyzer: its identity is in the key
           (if (session-route? ctx file) (str "session-image " (session-image-id ctx) "\n") "")
-          "eve-stream=none\n"
+          "eve-stream=" (if-let [u (env ctx "VS_EVE_STREAM_USE")] (fs/basename u) "none") "\n"
           (if (c/file? ctx (core ctx)) (str "core\n" (sha-line ctx (core ctx))) "no-core\n")
           (if (c/file? ctx (core-modules-file ctx)) (str "modules\n" (sha-line ctx (core-modules-file ctx))) "")
           "launcher\n" (launcher-id ctx) "\n"
@@ -1434,7 +1696,14 @@
     (and (not= "0" (env ctx "VS_COMPILE_CACHE"))
          (fs/file? (str d "/out.wasm"))
          (fs/copy-file (str d "/out.wasm") dest)
-         (or (not (fs/file? (str d "/out.names"))) (fs/copy-file (str d "/out.names") names)))))
+         (or (not (fs/file? (str d "/out.names"))) (fs/copy-file (str d "/out.names") names))
+         ;; THE MESH LINK's outputs, both or neither (the key carries VS_LINK_MESH)
+         (let [t (str (.slice dest 0 (- (.-length dest) 5)) ".threads")]
+           (if (and (fs/file? (str d "/out.threads.wasm")) (fs/file? (str d "/out.threads.wasm.tcb.json")))
+             (and (fs/copy-file (str d "/out.threads.wasm") (str t ".wasm"))
+                  (fs/copy-file (str d "/out.threads.wasm.tcb.json") (str t ".wasm.tcb.json"))
+                  (if (fs/file? (str d "/out.threads.names")) (fs/copy-file (str d "/out.threads.names") (str t ".names")) (do (fs/unlink (str t ".names")) true)))
+             (do (fs/unlink (str t ".wasm")) (fs/unlink (str t ".wasm.tcb.json")) (fs/unlink (str t ".names")) true))))))
 
 (defn compile-cache-put
   "compile_cache_put: the module and its names kept under the key (built beside, moved in whole), then the cache
@@ -1446,7 +1715,13 @@
       (fs/rm-rf tmp)
       (when (and (fs/mkdirs tmp) (fs/copy-file dest (str tmp "/out.wasm")))
         (when (fs/file? names) (fs/copy-file names (str tmp "/out.names")))
-        (when-not (fs/rename tmp (str root "/" key)) (fs/rm-rf tmp))
+        (let [t (str (.slice dest 0 (- (.-length dest) 5)) ".threads")]
+          (when (and (fs/file? (str t ".wasm")) (fs/file? (str t ".wasm.tcb.json")))
+            (if (and (fs/copy-file (str t ".wasm") (str tmp "/out.threads.wasm"))
+                     (fs/copy-file (str t ".wasm.tcb.json") (str tmp "/out.threads.wasm.tcb.json")))
+              (when (fs/file? (str t ".names")) (fs/copy-file (str t ".names") (str tmp "/out.threads.names")))
+              (fs/rm-rf tmp))))
+        (when-not (and (fs/directory? tmp) (fs/rename tmp (str root "/" key))) (fs/rm-rf tmp))
         (let [es (remove (fn [nm] (str/starts-with? nm ".")) (or (fs/list-names root) []))]
           (when (> (count es) 80)
             (doseq [e (drop 64 (sort-by (fn [e] (- (or (fs/mtime (str root "/" e)) 0))) es))]
@@ -1501,6 +1776,7 @@
         validate (if (:validate opts) true (not= "0" (env ctx "VS_COMPILE_VALIDATE")))
         flags {:smap (boolean (:sourcemap opts)) :debug (boolean (:debug opts)) :validate validate}
         _ (check-env* ctx)
+        ctx (served-ctx ctx (str dir "/" base))   ; THE SERVED STREAM, before the key: the key's chain and prelude are the served compile's
         ;; the map's source: the file as the output's directory reaches it, unless the caller names it
         ;; (VS_SOURCEMAP_SOURCE: the bash's cli_mesh names the program so)
         smsrc (or (env ctx "VS_SOURCEMAP_SOURCE") (fs/relative (fs/dirname dest) (str dir "/" base)) base)
@@ -1525,6 +1801,7 @@
           (do (when-not (fs/rename produced dest) (fs/rm-rf tmp) (die (str "compile: cannot write " dest) 1))
               (when (fs/file? (str tmp "/" stem ".names"))
                 (when-not (fs/rename (str tmp "/" stem ".names") names) (fs/rm-rf tmp) (die (str "compile: cannot write " names) 1)))
+              (mesh-move produced dest)   ; THE MESH LINK's outputs (VS_LINK_MESH=1), when the link wrote them
               (fs/rm-rf tmp)
               (cond
                 (and validate (not (validate-module ctx dest names))) {:exit 66}

@@ -202,7 +202,7 @@
         (if-let [why (:why pre)]
           (let [w (str/replace (let [s (str why "\n")] (.slice s 0 (min 300 (.-length s)))) "\n" " ")]
             {:kind "WALLED" :nrow 0 :line (line (str "WALLED(compile rc 3: " (if (= w "") "git fetch failed" w) ")") nil)})
-          (let [ctx (b/table-ctx (:ctx pre))
+          (let [ctx (b/served-ctx (b/table-ctx (:ctx pre)) src)   ; THE SERVED STREAM, decided before the chain is walked
                 comp (b/compose ctx src)
                 sink (atom "")
                 missing (b/missing-ns-row (assoc ctx :sink-out sink :sink-err sink) src)

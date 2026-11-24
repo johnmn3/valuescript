@@ -83,6 +83,138 @@ sq 49`, exit 0; the native session's kept scratch (`VS_SESSION_KEEP=1`) names vs
 **Not done, named:** the native per-record compile (above: C8's); the box's dev image is found, not made, by the native
 front; the session image of a landed pair (`valuescript-dev.wasm`) does not exist yet, so a user names one
 (`VS_CLI_SESSION_IMAGE`) or the bash links one into the box cache the native front then finds.
+Last updated 2026-11-24, 4:45 AM ET (stream 5's front delta in vs.main, the section below); before it, 4:37 AM ET
+(`vs run` on the interpreter tier), 4:10 AM ET (tatwd_d3_bars re-derived), 3:58 AM ET (THE LIBRARY STREAM in vs.main),
+1:26 AM ET (group 5 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
+12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Stream 5's front delta in vs.main: the served Java prelude, its source map, the mesh link (4:11–4:45 AM ET, 2026-11-24)
+
+**Merge note (coordinator, 2026-11-24):** this unit and C4 (above) ran in parallel. Its "not ported" reasons for `3314983067` ("vs.main has no session compile; a program defining a macro exits 69") no longer hold: C4 ported the session compile. `3314983067` is open, now portable. The cache-key conflict was resolved in the bash's order: `session-image` then `eve-stream=` (scripts/vs-wasm-leg:3538-3540).
+
+Branch `native-next`. Five changes stream 5 made to the bash front (scripts/vs-wasm-leg, frozen, read only) that
+vs.main did not carry: the served Java prelude and its source map are ported, the mesh link's default path in its
+compile half; `697279a14f`, `3314983067` and the mesh verb's half have no consumer in the native front, named below.
+
+**Ported:**
+
+1. **THE JAVA PRELUDE SERVED** (java_stream_decide / _dir / _ready / _mint, E15b). `vs.main.build/java-stream-decide`
+   and `served-ctx`: a Clojure-dialect program reaching no eve namespace whose Java prelude (java_libs) lies wholly in
+   toolchain/eve-closure.txt is served from that prelude's records as run 0 — the stream minted in-process by
+   `vs.toolchain.served`'s java-closure and records (no Python), at the bash's key and directory
+   (`<cache>/vs-hosts/eve-stream/jp-<key>`: the records tree's git id, the closure list, eve's pin, the tools, the
+   prelude's paths), decided once per file as eve_stream_decide is (cli_compile before the cache key, compile_here,
+   the windowed compile, test_one). Every later step reads VS_EVE_STREAM_USE: the Java prelude's carried test
+   (java-libs: a namespace the stream carries), compose's THE SHAPES (the stream's rest stubs first), the windowed
+   compile's run 0 (the stream staged as r0, the program's windows r1…, joined by `served/join` with the shapes' forms
+   dropped), the compile cache's `eve-stream=<dir>` line.
+2. **The served compile's source map** (`1a2fb53780`'s rule): run 0 is not walked (records keep no position marks); the
+   tool reads the program's runs numbered after the stream's forms, `--form-base <r0/forms>` — in the attach and in the
+   threads module's map.
+3. **THE MESH LINK** (mesh_link, mesh_link_outputs, mesh_link_map, mesh_move): under VS_LINK_MESH=1 a successful link
+   is followed by `pairlink <builder> program mesh`, its threads module given its own source map and its
+   `.threads.wasm.tcb.json` written from the `MESH` receipt; the outputs travel with the module (the windowed compile,
+   `compile -o`) and with the compile cache's entry.
+
+**A/B through `aot/out/vs`** against `bin/vs` (VSROOT unset, a private VS_AOT_CACHE, VS_COMPILE_CACHE=0,
+VS_LIB_STREAM=0, a scratch TMPDIR a side; the front rebuilt by the launcher 4:27:00–4:30:48 AM ET; the mint's
+six-character directory suffix normalized):
+
+| argv                                            | stdout, stderr, rc | files                                                                                       | bash   | native | when (ET), load |
+| ----------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------- | ------ | ------ | --------------- |
+| `compile jp.vs -o out.wasm` (Long/, Character/) | equal              | out.wasm (3,059,045 B), out.names equal                                                     | 42.2 s | 92.2 s | 4:32–4:34, 1.9  |
+| VS_LINK_MESH=1 `compile mesh.vs -o out.wasm`    | equal              | out.wasm, .names, .threads.wasm (1,670,355 B), .threads.names, .threads.wasm.tcb.json equal | 2.8 s  | 3.0 s  | 4:34, 2.8       |
+
+The Java program's stream key is the same on both fronts (`jp-ba2e465e26619f6aaf9126fd`), and **both refuse to mint it
+at this pin**, the same words: `RECORDS-BUNDLE: 269 link-flavored fn modules (first clo-2038f3ac7f43acb6) — re-mint
+their sources with toolchain/eve-mint` — the eve family's loader-flavored re-mint is CP19's (`af89d170b8`); every
+`jp-*.log` on this box (17, the first written 00:04 UTC) is the same refusal, each with its own module count. So the program is compiled with its prelude in front on both,
+and the served arm itself — run 0 staged, the join, the form base — is not exercised by any A/B here: it waits on a
+records tree whose eve family mints (not measured; no estimate). `vs test -v main_test`: PASS 212/0 on `bin/vs`
+(4:27:21–4:31:21 AM ET) and through `aot/out/vs` (111.6 s, ending 4:34:04 AM ET).
+
+**Not ported, with the reason:**
+
+- **`697279a14f`** (vs-embed rebuilt when stale, `term/hosts/c/build --if-stale`): its callers are the bash's
+  cli_embed (VS_CLI_HOST=embed, the builder under the C embedder instead of `wasmtime run`) and cli_mesh. vs.main
+  runs every module on vs-aot, so VS_CLI_HOST has no meaning there, and `vs mesh` is THE WAIT (§5a group 6);
+  `mesh-host-argv` only forms the host's argv. The port lands with the mesh verb's run. (`term/hosts/c/build` is bash
+  as well; on this box there is no vs-embed built: `ls term/hosts/c`, this session.)
+- **`3314983067`** (the session compile attaches its source map): the change is inside compile_session, and vs.main
+  has no session compile — a program that defines a macro exits 69 ("waits on C4, records loaded natively"). Its dev
+  image is linked by `records.py linkstream` + `byform-link` (Python) and run under vs-embed; this box has neither
+  (`~/.cache/vs-hosts/dev-image` absent).
+- **The mesh link's default** (cli_mesh's VS_MESH_LINK, default 1: the compile asks for the threads module): its
+  consumer is the mesh verb — THE WAIT. The compile half is item 3 above; the default is one line of the mesh run's port.
+
+## `vs run` on the interpreter tier by default, measured (BUILD-CUTOVER §5b R3; 4:18–4:37 AM ET, 2026-11-24)
+
+Branch `native-next`. `vs run` and `vs eval` (vs.main.run's run-program) now take the interpreter tier with promotion
+when VS_RUN_ENGINE is unset; VS_RUN_ENGINE=native keeps the native build. It became possible when vs-interp's
+background build stopped writing on the program's stderr (`054892e6e3`); the change waited on a measurement.
+
+**Measured** (4:18–4:25 AM ET, load 7–13, the toolchain built at 4:07 AM ET; one module a program, compiled once by
+`bin/vs`, each engine over its own hard-linked copy of the object cache, so neither sees the other's module objects;
+seconds; the interpreter's figure is `vs-aot --ir` plus the `vs-interp --promote 1000` run; every run's stdout equal):
+
+| program (args)    | wasmtime run  | native, first run (build + run) | interpreter, first run | native, later run | interpreter, later run |
+| ----------------- | ------------- | ------------------------------- | ---------------------- | ----------------- | ---------------------- |
+| hello             | 2.14 / 0.08   | 12.58                           | 2.31 + 0.34 = 2.65     | 0.04              | 0.01 + 0.07 = 0.08     |
+| plb2 nqueen (11)  | 3.36 / 0.43   | 21.22                           | 2.27 + 15.47 = 17.74   | 0.28              | 0.01 + 0.45 = 0.46     |
+| plb2 matmul (200) | 18.78 / 18.37 | 23.94                           | 1.94 + 28.84 = 30.78   | 13.85             | 0.01 + 15.68 = 15.69   |
+| sum               |               | 57.7                            | 51.2                   | 14.2              | 16.2                   |
+
+(The later runs are the second of two warm passes, 4:24:06–4:24:55 AM ET; the first pass read the same within 1 s.
+plb2 sudoku was started and stopped: 148 s on wasmtime alone at load 8, no row.)
+
+**What decided it:** a module's first run — what `vs run` of an edited program is — on hello (12.58 s native against
+2.65 s interpreted: the native build is paid before the first output) and nqueen (21.22 against 17.74). Against it:
+matmul's first run (23.94 against 30.78, the hot loop interpreted until its promotion lands) and every later run (the
+sum 14.2 against 16.2 s; at most 1.8 s a program). The first-run sum favors the interpreter by 11 %, the later-run sum
+the native build by 14 %.
+
+**A/B through `aot/out/vs`** against `bin/vs` (VSROOT unset; WASMTIME_BIN set so the bash runs one thread, as the native
+front does; VS_COMPILE_CACHE=0, VS_LIB_STREAM=0, a scratch TMPDIR a side, the front rebuilt by the launcher at
+4:27:00–4:30:48 AM ET): `run jp.vs` (a Java-spelling program), `run args.vs a --b` (its arguments, a line on stderr,
+`(System/exit 3)`) and `eval mesh.vs` — stdout, stderr and exit code **byte-equal**, 4:34:33–4:37:12 AM ET, load 1.6–2.7.
+`run trap.vs` (a stack overflow after one printed line): stdout and exit code 134 equal; stderr not — wasmtime writes
+its 72-line backtrace, the native front `vs-load: trap: unreachable`, and it writes the same line with
+VS_RUN_ENGINE=native: the run's trap report is the native engine's own gap, not this default's (not fixed here).
+
+## tatwd_d3_bars 73/3 re-derived: not a regression — CORRECTION (4:00–4:10 AM ET, 2026-11-24)
+
+The section below and the native lane's brief carried "`vs test -v tatwd_d3_bars` gives 73 passed / 3 failed; group 5
+recorded it PASS at `6cd7833751`; collation 2 (`fae5d858b7`) since". Re-derived at this pin before any fix (branch
+`native-next` from `e2327a65b3`):
+
+- **TREE.** `bin/vs test -v tatwd_d3_bars` at the tip: `FAIL vs/tatwd_d3_bars_test.vs (73 passed, 3 failed)`, 49.7 s
+  (4:00:42–4:01:37 AM ET, load 8.4). In a worktree of `6cd7833751` itself, the same command: **the same verdict**, 56.9 s
+  (4:08:36–4:09:33 AM ET, load 6–8). Both ends of the range fail, so there is nothing to bisect between them. Every
+  non-source file of `src/vs/kernel/wasm/` (the pair, its core, names, symtab, `kernel.wasm`, `runtime.wasm`, the
+  manifests) is byte-identical at the two commits, and the test file is unchanged since `d324a671a2` (Nov 23, 05:48 UTC).
+- **The rows**, compiled by `bin/vs compile` and run by `wasmtime run`: the three failing rows are lane D3 unit 2's
+  allocation bars — `(< a (* 1024 1024))` (a view's mapcat stopping at its quota), `(< a (* 1024 n))` (reduce-kv a step
+  at a time) and `(< a2 (* 1400 n))` (reduce over a map's entries). A probe printing the numbers, run twice: 48,918,960
+  B for the first output (bar 1 MiB; "before" 59,165,408), 1,761 B an entry for reduce-kv (bar 1,024; "before" 2,087),
+  2,913 B an entry for reduce (bar 1,400; "before" 3,236) — identical on both runs. The two trees' modules are
+  byte-identical through the link's 2,156,613 code bytes (they differ in the source map's paths only).
+- **FRESHNESS.** With VS_COMPILE_CACHE=0, VS_LIB_STREAM=0, VS_EVE_STREAM=0 the probe's module is byte-identical; with a
+  fresh core-variant cache (VS_CORE_MODULES_CACHE a scratch dir, 33.2 s) the derived `valuescript-core+lib.wasm` and the
+  module are byte-identical to the shared cache's.
+- **The producer.** Unit 2's producers are not in the shipped pair: `prog-h-xv-resume` (core.vs, the pull's quota) is
+  absent from `valuescript.names` and `valuescript-core.names`; `hm_cur_init` (hamt.vs, the map's step) is absent from
+  `kernel.wasm` and the pair; `rt_map_reduce_kv` (program_runtime.vs) from `runtime.wasm` and the pair. CP18 shipped
+  with "kernel ad3b0e7f unchanged" (10f679cadb), and unit 2's own commit says it waits on a landing: d324a671a2 "STALE
+  (kernel.wasm and records at the post-CP18 heavy sequence)". The records already carry it: `records.py check records`
+  at the tip reads `definitions 15311 · stale 0 · doubled 0` (12.6 s), and `records/vs.core/prog-h-xv-resume/` is there.
+
+So the three rows fail on CP18 by construction and pass only on a pair that carries unit 2's kernel and corpus — the
+next landing (CP19). Collation 2 changed none of it. The fix is already at its producer (`ae9d6e990c`, `d324a671a2`);
+what remains is a kernel landing, which a lane does not build, and proving the rows green needs a probe pair (a kernel
+port is not on the fast loop). Not done here: no source changed by this unit. Group 5's PASS reading at `6cd7833751`
+does not reproduce at this pin and its cause is not known (CP18's own landing read it PASS on the landing lane's tree,
+`af4b6d1feb`, which is not in this repository's history); the claim is withdrawn, not explained.
 
 ## THE LIBRARY STREAM in vs.main — served and minted natively, byte-equal to the bash (2:48–3:58 AM ET, 2026-11-24)
 
