@@ -295,6 +295,17 @@ def main():
     t_ses = time.time() - t_all
     if any(r['e'] or r['rc'] or not r['dumped'] for r in res):
         print('EVE-PAR: REFUSED (E rows, a failed session or an unanswered dump)', flush=True); return 1
+    # THE FAMILY IS REPLACED, NOT OVERLAID: this mint is the only producer of its sources' records, so every record of a
+    # list source leaves <out-root> before the write. `write --forms` deletes nothing — MEASURED (2026-11-23, the whole
+    # family minted loader-flavored on probe 2 over the tree's records): 46 orphan closure records the new mint no longer
+    # emits stayed (30 of them link-flavored), and one live closure (clo-e05a8dec63968c1f) kept its old link-flavored
+    # record over the session's loader-flavored module; eve's bundle refused 35 modules. With the family removed first:
+    # 0 refused, register-class! traps 97 -> 0
+    srcs = set(L); gone = 0
+    for _ns, _n, d in list(R.all_defs(out)):
+        if R.read_record(d).get('source') in srcs:
+            shutil.rmtree(d); gone += 1
+    print(f'EVE-PAR: {gone} records of the list\'s sources removed from {out} before the write', flush=True)
     # the write: each group into its own copy of the tree, then its owned sources' records into <out-root>
     t0 = time.time()
     taken = {}; taken_key = {}; clo_best = {}; framed = {}; formix = {}
