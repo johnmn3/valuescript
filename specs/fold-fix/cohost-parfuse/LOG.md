@@ -3719,3 +3719,45 @@ same file is 18 ms (phase_cost); core's own `merge-with` — already the lazy tr
 merge (24 µs an entry); 25 units through pmap take 281 ms at 4 workers against 658–693 serial (2.4x of 4); twin_parse
 (rows and stats as maps, a char loop for the number) has no F5 tier line in its trace — its units run as written,
 16.3 s. Next: a function-level profile of one unit and one merge (wasmtime's guest profiler on a one-thread run).
+
+### 10:11–10:30 AM ET — the box restarted; a real profile of the fold; the byte loop's scope a row
+
+The session's worker restarted at 10:11 AM ET (cause: don't know). Nothing was lost: the two analyzer fixes were on
+disk and are committed (991636ec9e), the probe pair and its worktree stood.
+
+**A profiler that works here** (`tools/psamp.c`, `ptop.py`, `psamp-run.sh`, e9f6d4aa7c). wasmtime 45's guest profiler
+(`--profile=guest`) writes its file only when `_start` returns: a module ending through `proc_exit`, or cut by
+`-W timeout`, leaves none (two 12-line WAT modules, measured), and every VS program ends through `proc_exit`. psamp
+stops the main thread by ptrace every 300 µs, walks the rbp chain (compiled wasm keeps frames) and resolves through
+`--profile=perfmap`'s map; the kernel's functions carry no name in a linked program, so they are named by matching
+bodies against `kernel.wasm` in the order of `kernel.wat` (895 of the 1,458 functions below the first named one).
+
+**vanilla_main, one thread, pair R1b** (builder d3a2aa40, v500k, fold-ms 2,852 under the sampler against 1,850
+plain; 4,910 samples in compiled wasm):
+
+| where                                                        | samples | share |
+| ------------------------------------------------------------ | ------- | ----- |
+| the units — under `vanilla-1brc/parse-line__bloop1`          | 1,329   | 27 %  |
+| the merges — under `vanilla-1brc/merge-stats`                | 1,022   | 21 %  |
+| SHA-256 anywhere (`sha_compress` self 1,015 + `read_be32`)   | 1,255   | 26 %  |
+| the rest: the forced lines, the text's stores, format, start | ~2,500  | ~50 % |
+
+- **A unit's time is the scope, not the parse.** Under the byte loop its own code is 12.2 % of the samples; the rest
+  is what a scope opened and closed EVERY ROW costs — `tl_desc` 11.4 %, `ks_load32` 8.6 %, `tally_scope_close` and
+  `_toss` 8.7 %, `tl_page_of_desc`, `region_in_foreign_run`, `page_of`, `bitmap_free_in_page_plain`, `r.so`. The row
+  calls `vs.ThreadUnsafePscr/probe` (and, on a miss, `bw-view` and tier 1's helper); the emitter opens a scope an
+  iteration for a loop holding any call it cannot prove allocation-free, and probe's operands and answer are boxed
+  Longs. So the "1.4 µs a row" was ~0.17 µs of work and ~1.2 µs of bookkeeping.
+- **SHA-256 is a quarter of the run.** Its callers: the merges' persistent assocs (22 % of the SHA samples), the two
+  `alter-var-root` forces (15 %: the 6.85 MB text and the 500,000-line vector stored as var roots), the rest the
+  values sealed on their way into maps and vars.
+
+**Fix written for the unit, not built (8af6d38696, macros.vs):** THE INLINE PROBE — the key's hash, the table walk
+and the byte compare as raw code over the table's memory, so a row whose key is already in its chunk's table calls
+nothing; the byte loop is two loops, the inner over the rows that hit, the outer once a row the inner stops at (the
+kernel-probe row as before). A slot is answered only on equal bytes, so a wrong hash can only miss.
+`test/vs/byte_loop_keys_test.vs` (plain Clojure, JVM 1.12.0: 36 assertions, 0 failures) holds the keys that lookup
+could get wrong. Expected, from the profile: a unit's 28 ms toward 4–6 ms.
+
+**Charged:** one relink start lost 15 s to my own wrong argument (`P8_HARVEST` takes names under `src/vs`; I passed
+`src/vs/analyzer.vs`); two profile runs lost to the guest profiler's silence before I tested it on a tiny module.
