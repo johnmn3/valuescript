@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/catch-class-name
 source src/vs/analyzer.vs
 span sha256:196236fead67d8dd35410169e7bfa5b2e0a36588d57829abd126562a19872bb1 525
-module fn fn.wasm sha256:62f52d076b20d5ea4321d55d6b1bf8cdf6e2353192346f05dd692fd74229812a 2080 kind=1
+module fn fn.wasm sha256:2107de238f464e133615234194076748632e65fc7d002d82a8dedec325fcad34 1671 kind=1
 leaf fn 0 "js"
 leaf fn 1 "values-equal"
 leaf fn 2 "Object"
@@ -15,10 +15,6 @@ leaf fn 8 "ReferenceError"
 leaf fn 9 "EvalError"
 leaf fn 10 "URIError"
 leaf fn 11 "java.lang.Throwable"
-leaf fn 12 "vs.analyzer-scope/nsc-import-get"
-leaf fn 13 "vs.analyzer-scope/dotted-class-name?"
-leaf fn 14 "vs.analyzer-scope/java-implicit-import"
-leaf fn 15 "vs.analyzer-scope/bare-class-name"
-inline vs.analyzer-scope/class-name-for
+leaf fn 12 "vs.analyzer-scope/class-name-for"
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

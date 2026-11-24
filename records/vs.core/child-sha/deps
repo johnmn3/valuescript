@@ -1,7 +1,7 @@
 =
 js/kr.runtime_deref
-quot
 vs.core/-c2-get3
+vs.core/prog--quot--2
 vs.core/prog-h-child-cache
 vs.core/prog-h-child-ref
 vs.core/prog-h-kstat-bytes

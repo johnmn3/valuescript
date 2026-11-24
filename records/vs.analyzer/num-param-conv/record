@@ -2,16 +2,14 @@ vs-record 1
 name vs.analyzer/num-param-conv
 source src/vs/analyzer.vs
 span sha256:8aa6f8006104966aa88f3baa3ab35a1fb0bce085b136812652f9de53b7387501 169
-module fn fn.wasm sha256:1f46a8fd733f8c73487d9db6d1472a18bd214568904635d768eb4cafedc0741f 1756 kind=1
+module fn fn.wasm sha256:163f7a212dfece5c82b3eb51c021a6326c1a0c881b2cc156710c9826f2289b90 1184 kind=1
 leaf fn 0 "vs.analyzer/num-ns?"
 leaf fn 1 "vs.analyzer/reader-symbol-meta"
-leaf fn 2 "scope-form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "tag"
+leaf fn 2 "tag"
+leaf fn 3 "vs.analyzer-scope/meta-get"
+leaf fn 4 "long"
 leaf fn 5 "values-equal"
-leaf fn 6 "long"
-leaf fn 7 "double"
-inline vs.analyzer-scope/meta-get
+leaf fn 6 "double"
 inline vs.analyzer/num-param-hint-conv
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

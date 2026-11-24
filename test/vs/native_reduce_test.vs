@@ -27,7 +27,7 @@
     (is (= [1 2 3] (reduce conj [] '(1 2 3))))
     (is (same-as-seq? conj [] '(1 2 3))))
   (testing "a string, by characters as (seq s) yields them"
-    (is (= [\a \é \€ \😀] (reduce conj [] "aé€😀")))
+    (is (= [97 233 8364 55357 56832] (mapv int (reduce conj [] "aé€😀"))))   ;; UTF-16 units, as Clojure (B1)
     (is (= (vec (seq "aé€😀")) (reduce conj [] "aé€😀")))
     (is (= "ab" (reduce str "ab"))))
   (testing "a range"

@@ -147,13 +147,14 @@
 
 (deftest a-string-counts-and-slices-in-chars
   (is (= 1 (count "é")))
-  (is (= 1 (count "😀")))
+  (is (= 2 (count "😀")))   ;; UTF-16 units, as Clojure (docs/binary-native.md §3.1, B1)
   (is (= 5 (count "héllo")))
   (is (= 3 (count "abc")))
   (is (= [1 1 3] (map count ["a" "é" "日本x"])))           ;; count as a value too
   (is (= "él" (subs "héllo" 1 3)))
   (is (= "llo" (subs "héllo" 2)))
   (is (= "😀b" (subs "a😀b" 1)))
+  (is (= "😀" (subs "a😀b" 1 3)))
   (is (= "" (subs "abc" 3)))
   (is (thrown? Exception (subs "abc" 2 1)))
   (is (thrown? Exception (subs "abc" -1)))

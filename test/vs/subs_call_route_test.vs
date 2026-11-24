@@ -23,7 +23,7 @@
   (testing "3 operands"
     (is (= "él" (subs "héllo" 1 3)))
     (is (= "b" (subs "abc" 1 2)))
-    (is (= "😀" (subs "a😀b" 1 2))))
+    (is (= "😀" (subs "a😀b" 1 3))))   ;; UTF-16 units, as Clojure (B1)
   (testing "2 operands"
     (is (= "llo" (subs "héllo" 2)))
     (is (= "bc" (subs "abc" 1)))

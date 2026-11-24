@@ -2,17 +2,15 @@ vs-record 1
 name vs.analyzer/iife-ret-hint?
 source src/vs/analyzer.vs
 span sha256:0dc683c87e89a2b5b88520b639af32aa19affb2902db569186d7546f2a109504 137
-module fn fn.wasm sha256:f93c0997005525e9eb9693b8882ba35e5d1bb8a3ad48ec11386fe953f6d935be 1746 kind=1
+module fn fn.wasm sha256:a74eb4242f504f48a83aa3a77de456d647c79e21b825346efe814eb072f6bba5 1174 kind=1
 leaf fn 0 "_meta"
-leaf fn 1 "scope-form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "tag"
+leaf fn 1 "tag"
+leaf fn 2 "vs.analyzer-scope/meta-get"
+leaf fn 3 "long"
 leaf fn 4 "values-equal"
-leaf fn 5 "long"
-leaf fn 6 "unchecked-long"
-leaf fn 7 "double"
-leaf fn 8 "unchecked-double"
-inline vs.analyzer-scope/meta-get
+leaf fn 5 "unchecked-long"
+leaf fn 6 "double"
+leaf fn 7 "unchecked-double"
 inline vs.analyzer/num-hint-conv
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

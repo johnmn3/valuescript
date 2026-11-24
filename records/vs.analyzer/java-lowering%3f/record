@@ -2,13 +2,9 @@ vs-record 1
 name vs.analyzer/java-lowering?
 source src/vs/analyzer.vs
 span sha256:fecc33c2a9b2cb33a5d7b9e5a16a552b0e6c3b97027f32b96de2cd25f2357435 351
-module fn fn.wasm sha256:85c4758efe3d85a8ee226097d2ca899fabd1ef3807fcdcee82cac003d6e1ce63 928 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs."
-leaf fn 5 "vs.analyzer/cljs-lowering?"
-inline vs.analyzer-scope/nsc-name
+module fn fn.wasm sha256:9ba2c5b8944d3deeb91b9bf5976ee7b726be29f4b31189cefc35652417ed4962 728 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs."
+leaf fn 2 "vs.analyzer/cljs-lowering?"
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

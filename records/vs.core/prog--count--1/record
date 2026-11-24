@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--count--1
 source src/vs/core.vs
-span sha256:a0e5bdd51a4f02a8e92871b1b5e928913064c49afa8ae34c1eea0f19dc3290c8 456
-module fn fn.wasm sha256:865f7d2a7db2c9b2133b9317dac6c2ff7166ad4c96cec9a4973b3680652e2c64 5042 kind=1
+span sha256:551d85a27322a461f6ed1bb073ac83020eac69d191fe624acdc59455b044e707 488
+module fn fn.wasm sha256:0f4b794e2d8e55ab3d3f84df766c6e3028545b73895d0fb6cbf1b25b3434b375 5183 kind=1
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-typed-kind"
 leaf fn 2 "less-than"
@@ -21,23 +21,25 @@ leaf fn 14 "\x02:vs-type"
 leaf fn 15 "vs.core/-c2-get3"
 leaf fn 16 " vs-jview"
 leaf fn 17 "vs.core/rt-call1"
-leaf fn 18 "vs.core/-atom?"
-leaf fn 19 "kind"
-leaf fn 20 "vs.core/rt-atom-meta-get"
-leaf fn 21 "array"
-leaf fn 22 "values-equal"
-leaf fn 23 "n"
-leaf fn 24 "vs.core/prog-h-tuple?"
-leaf fn 25 " vs-deferred-text?"
-leaf fn 26 "vs.core/rt-truthy?"
-leaf fn 27 "vs.core/materialise-text!"
-leaf fn 28 "vs.core/prog--count--1"
-leaf fn 29 " vs-file-range?"
-leaf fn 30 " vs-file-range-count"
-leaf fn 31 " vs-line-range?"
-leaf fn 32 " vs-line-range-count"
-leaf fn 33 " vs-line-view?"
-leaf fn 34 "vs.core/line-view-count"
+leaf fn 18 "vs.core/rt-bin?"
+leaf fn 19 "vs.core/rt-bin-len"
+leaf fn 20 "vs.core/-atom?"
+leaf fn 21 "kind"
+leaf fn 22 "vs.core/rt-atom-meta-get"
+leaf fn 23 "array"
+leaf fn 24 "values-equal"
+leaf fn 25 "n"
+leaf fn 26 "vs.core/prog-h-tuple?"
+leaf fn 27 " vs-deferred-text?"
+leaf fn 28 "vs.core/rt-truthy?"
+leaf fn 29 "vs.core/materialise-text!"
+leaf fn 30 "vs.core/prog--count--1"
+leaf fn 31 " vs-file-range?"
+leaf fn 32 " vs-file-range-count"
+leaf fn 33 " vs-line-range?"
+leaf fn 34 " vs-line-range-count"
+leaf fn 35 " vs-line-view?"
+leaf fn 36 "vs.core/line-view-count"
 inline vs.core/deferred-text?
 inline vs.core/file-range?
 inline vs.core/line-range?
@@ -48,4 +50,4 @@ inline vs.core/prog-h-iface-method
 inline vs.core/prog-h-jview
 inline vs.core/prog-h-struct-call
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

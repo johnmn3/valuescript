@@ -2,14 +2,11 @@ vs-record 1
 name vs.analyzer/java-dotted-class?
 source src/vs/analyzer.vs
 span sha256:800e7809cff5b2bf1eeee4b017b279bb8932b782900382f7074781862fa1daec 103
-module fn fn.wasm sha256:ee4a1d2da555466a9eae90fc0e63a9a8e4e6baefc92f41d85bcc9a8265e5d577 1066 kind=1
-leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs."
-leaf fn 5 "vs.analyzer/cljs-lowering?"
-leaf fn 6 "vs.analyzer-scope/dotted-class-name?"
+module fn fn.wasm sha256:41a99f97520c742a0ce6eb8faa308517acbb80f060ee7e2e384f22bf8a0abe63 866 kind=1
+leaf fn 0 "vs.analyzer-scope/nsc-name"
+leaf fn 1 "vs."
+leaf fn 2 "vs.analyzer/cljs-lowering?"
+leaf fn 3 "vs.analyzer-scope/dotted-class-name?"
 inline vs.analyzer/java-lowering?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

@@ -2,28 +2,24 @@ vs-record 1
 name vs.analyzer/mx-defmacro!
 source src/vs/analyzer.vs
 span sha256:5268f886bd21e78b002a0f708f795e90ccf8aa161481991b357a344b9f5398d8 986
-module fn fn.wasm sha256:53bdcf0e63f72cde73962b5051cedf5352a39c5ddc54fdd123e063d1096c8a2a 2057 kind=1
+module fn fn.wasm sha256:5aefe6b21e46f493a8fd96499271f600c27fb3ade8eae6b02e495c101f17bffa 1857 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-defmacro-arities"
-leaf fn 2 "vs.analyzer-scope/ns-context-abs"
-leaf fn 3 "nsc: not an NsContext (no NSCTX)"
-leaf fn 4 "ex-info"
-leaf fn 5 "throw-error"
-leaf fn 6 "/"
-leaf fn 7 "str"
-leaf fn 8 "vs.analyzer/mx-register!"
-leaf fn 9 "vs.core/rt-drop-own"
-leaf fn 10 "def"
-leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "fn"
-leaf fn 13 "vs.analyzer/reader-accum-new"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "form-count"
-leaf fn 16 "&form"
-leaf fn 17 "&env"
-leaf fn 18 "vs.analyzer/make-vector"
-leaf fn 19 "vs.analyzer/make-list"
-inline vs.analyzer-scope/nsc-name
+leaf fn 2 "vs.analyzer-scope/nsc-name"
+leaf fn 3 "/"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/mx-register!"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "def"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "fn"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "form-count"
+leaf fn 13 "&form"
+leaf fn 14 "&env"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3

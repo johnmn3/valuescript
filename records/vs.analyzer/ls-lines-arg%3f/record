@@ -2,20 +2,14 @@ vs-record 1
 name vs.analyzer/ls-lines-arg?
 source src/vs/analyzer.vs
 span sha256:4cae99693515251d88c59ee9a5ae528d37f38de6c402d000c2def895164654ec 286
-module fn fn.wasm sha256:49d96674a8e680729b5431281c9550aaf8396106bf85f35212511c8fd3c460d4 2052 kind=1
+module fn fn.wasm sha256:09dfc26e4eb6145a59181ce222b2b0395aac164b61dc326dffe4c5f758e5fdbe 1692 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
 leaf fn 3 "line-seq"
 leaf fn 4 "vs.analyzer/scope-local"
-leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 6 "vs.analyzer-scope/ns-context-abs"
-leaf fn 7 "nsc: not an NsContext (no NSCTX)"
-leaf fn 8 "ex-info"
-leaf fn 9 "throw-error"
-leaf fn 10 "/"
-leaf fn 11 "str"
-leaf fn 12 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 5 "vs.analyzer-scope/nsc-resolve"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/ls-core-name?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

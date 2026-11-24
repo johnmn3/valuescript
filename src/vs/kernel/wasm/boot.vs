@@ -15345,10 +15345,14 @@
          (wasm/set! n (wasm/- (wasm/i32-load a :offset 16) ao))
          (wasm/when (wasm/not= n (wasm/- (wasm/i32-load b :offset 16) bo)) (wasm/return 0))
          (memeq (wasm/+ (wasm/+ a 24) ao) (wasm/+ (wasm/+ b 24) bo) n)))
-     ;; does leaf $v name definition $d? the same text, or one is the other's name after its namespace's `/`
+     ;; does leaf $v name definition $d? the same text, or one is the other's name after its namespace's `/` — or $v is a
+     ;; rest defn's PRIVATE leaf 0x01"va"+N naming $d = N (program_runtime.vs THE SESSION'S CALLING FLAVOR: a WRAPPER-flavored
+     ;; name's packed caller calls the raw row by that leaf, while the defn's record is named N). MEASURED before (2026-11-24,
+     ;; the probe dev image aad0f92de62849c2, `session exec lazy`): `(defn v2 [a b & xs] …)` then, a later request,
+     ;; `(v2 1 2 3 4)` threw `\x01vauser/v2` — the call's only leaf named no pending definition, so v2 was never framed
      (wasm/defn- ses_nmatch [d v]
        (wasm/bit-or (wasm/bit-or (ses_teq d 0 v 0) (wasm/bit-or (ses_teq d (ses_tail d) v 0) (ses_teq d 0 v (ses_tail v))))
-         (ses_pmatch d v)))
+         (wasm/bit-or (ses_pmatch d v) (wasm/if (ses_valeaf v) (ses_teq d 0 v 3) 0))))
      ;; is definition $d the core.vs `prog--` body THE LINK serves leaf $v's name with in a program or delta link ($st_pfind,
      ;; step (0b) of $st_resolve)? "vs.core/prog--" + S' (S' the name with '/' spelled "--" and '.' spelled '-'), alone or +
      ;; "--" + an arity or "&" — S the whole name, or its tail after the last '/' (an override name). The census names it, so
@@ -18122,4 +18126,10 @@
          (wasm/set! b (wasm/i32-load pp))
          ;; the identity stub: no locals · local.get 0 · end
          (wasm/if (wasm/bit-and (wasm/= (wasm/i32-load pp :offset 4) 4) (wasm/= (wasm/i32-load b) 0x0b002000)) 0 1)))
+     ;; is leaf $v a private rest leaf, 0x01 "va" + a name? ($ses_nmatch) — appended after every function the module had, so
+     ;; no function index moves
+     (wasm/defn- ses_valeaf [v]
+       (wasm/when (wasm/<u (wasm/i32-load v :offset 16) 4) (wasm/return 0))
+       (wasm/bit-and (wasm/= (wasm/i32-load8-u v :offset 24) 1)
+         (wasm/bit-and (wasm/= (wasm/i32-load8-u v :offset 25) 118) (wasm/= (wasm/i32-load8-u v :offset 26) 97))))
      ))

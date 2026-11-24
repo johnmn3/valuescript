@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 11 2 29 vs.core/prog-h-lzcount
 b0+295 2 -56 23 -56 30
-b0+380 2 -107 11 -107 18
+b0+380 2 -46 39 -46 62
 b0+554 2 -56 23 -56 30
 b0+561 2 -42 32 -42 43
 b0+563 2 2 32 2 53 vs.core/prog-h-lzcount

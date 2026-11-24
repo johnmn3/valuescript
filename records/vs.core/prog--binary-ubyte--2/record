@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog--binary-ubyte--2
+source src/vs/core.vs
+span sha256:a73bdd7ef335580babff1d3f5fed911ed265e32e88aacc2818a22d522afed3fd 98
+module fn fn.wasm sha256:10a6718ba70a1c41f5f5f03338e87370682e2bfd11ef87fe6860c4f7d0f8069e 827 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-bin-len"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.core/rt-bin-ubyte"
+leaf fn 4 "java.lang.IndexOutOfBoundsException"
+leaf fn 5 "nth: index out of bounds: "
+leaf fn 6 "vs.core/__vs-strConcat"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+inline vs.core/coll-nth-oob
+inline vs.core/prog-h-bin-in?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

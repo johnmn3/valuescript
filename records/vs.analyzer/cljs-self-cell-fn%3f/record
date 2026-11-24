@@ -2,16 +2,13 @@ vs-record 1
 name vs.analyzer/cljs-self-cell-fn?
 source src/vs/analyzer.vs
 span sha256:d9338650378b121cedfc0a858c478d785f4a15c3850c24ec76ea586df828b428 177
-module fn fn.wasm sha256:0853bd060ee22a30c43c5d9b1b0c9397467455d3704e16153d8b5adea80f2078 1835 kind=1
+module fn fn.wasm sha256:57d7c874368e6706b98c49dc39a60e53af90ea031b8cadd5747d4281b3620dba 1333 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/cljs-fn-variadic?"
-leaf fn 4 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 5 "sc: not a Scope (no SFRAME)"
-leaf fn 6 "ex-info"
-leaf fn 7 "throw-error"
-leaf fn 8 "values-equal"
+leaf fn 4 "vs.analyzer-scope/sc-fn?"
+leaf fn 5 "vs.analyzer-scope/sc-parent"
 inline vs.analyzer/cljs-scope-in-fn?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

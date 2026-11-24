@@ -7,8 +7,8 @@ vs.analyzer/accumulator-3
 vs.analyzer/form-set?
 vs.analyzer/lit-meta-skip
 vs.analyzer/lit-typed-form
+vs.analyzer/literal-meta-form
 vs.analyzer/make-list
-vs.analyzer/meta-tag-quoted
 vs.analyzer/reader-form-meta-form
 vs.analyzer/user-def-meta?
 vs.macros/and-core

@@ -2,10 +2,7 @@ vs-record 1
 name vs.analyzer/form-vec
 source src/vs/analyzer.vs
 span sha256:e09df8eedbe7bf65cf3fe391801f6fbb936bbb71fd23e61fc2e747ce8814ab74 65
-module fn fn.wasm sha256:c00320137075e455a6ea718b474261d3fa0f55204fafd5d45fb79dc23dada4e8 1014 kind=1
-leaf fn 0 "scope-form-count"
-leaf fn 1 "vs.analyzer-scope/frame-create-form"
-leaf fn 2 "js-nth"
-inline vs.analyzer-scope/form-vec-from-acc
-layout value
+module fn fn.wasm sha256:b1575000f4ace71266113f3b9000b75d9d625ef6326d3f7109d87dc4dc4cec94 366 kind=1
+leaf fn 0 "vs.analyzer-scope/form-vec-from-acc"
+layout none
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

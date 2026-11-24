@@ -2,20 +2,13 @@ vs-record 1
 name vs.analyzer/java-reify-form?
 source src/vs/analyzer.vs
 span sha256:27f5b084b7eb766b5760b7b9c6ed38cc332e834bb12b347cd3bf779ee3c24090 230
-module fn fn.wasm sha256:5ba65ab97c044ffe272bdb2f607fe6e101bb9b99f095a8bedbcf30b6a97bc8dd 1829 kind=1
+module fn fn.wasm sha256:d44a300b700737cda783fbef4255b3b6bf2b3d8b10da40525e48c4abe5329e94 1400 kind=1
 leaf fn 0 "reify"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer-scope/sc-lookup"
-leaf fn 3 "local"
-leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 5 "vs.analyzer-scope/ns-context-abs"
-leaf fn 6 "nsc: not an NsContext (no NSCTX)"
-leaf fn 7 "ex-info"
-leaf fn 8 "throw-error"
-leaf fn 9 "/"
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer-scope/nsc-resolve-refer"
-inline vs.analyzer-scope/nsc-resolve
+leaf fn 3 "vs.analyzer-scope/bind-scope"
+leaf fn 4 "local"
+leaf fn 5 "vs.analyzer-scope/nsc-resolve"
 inline vs.analyzer/scope-local
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

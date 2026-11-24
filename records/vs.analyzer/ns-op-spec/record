@@ -2,25 +2,25 @@ vs-record 1
 name vs.analyzer/ns-op-spec
 source src/vs/analyzer.vs
 span sha256:224081531a90681b8a4f008c9c53d4a5fc01076523dad5d13d3d6f7cdf4c55ae 1025
-module fn fn.wasm sha256:0e48248ed4871dbec0874e2a0177217f6b628e16b049e77702df7f73c43227ec 3857 kind=1
-leaf fn 0 "."
-leaf fn 1 "str"
-leaf fn 2 "vs.analyzer/ns-op-lib"
-leaf fn 3 "form-count"
-leaf fn 4 "greater-than"
-leaf fn 5 "js-nth"
-leaf fn 6 "Unsupported "
-leaf fn 7 " spec"
-leaf fn 8 "throw"
-leaf fn 9 "vs.analyzer/reader-symbol"
-leaf fn 10 "prog-h-throwable"
-leaf fn 11 "vs.core"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.analyzer/reader-accum-new"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "java.lang.Exception"
-leaf fn 16 "vs.analyzer/make-list"
-inline vs.analyzer-scope/ns-qual-name
+module fn fn.wasm sha256:96434934788218bb64e328cbcd983b9c575f52004fd07989512044e5492e167f 3408 kind=1
+leaf fn 0 "vs.analyzer-scope/ns-qual-name"
+leaf fn 1 "vs.analyzer/ns-op-lib"
+leaf fn 2 "form-count"
+leaf fn 3 "greater-than"
+leaf fn 4 "js-nth"
+leaf fn 5 "."
+leaf fn 6 "str"
+leaf fn 7 "Unsupported "
+leaf fn 8 " spec"
+leaf fn 9 "throw"
+leaf fn 10 "vs.analyzer/reader-symbol"
+leaf fn 11 "prog-h-throwable"
+leaf fn 12 "vs.core"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "java.lang.Exception"
+leaf fn 17 "vs.analyzer/make-list"
 inline vs.analyzer/ns-op-throw
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

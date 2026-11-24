@@ -2,26 +2,18 @@ vs-record 1
 name vs.analyzer/java-static-name
 source src/vs/analyzer.vs
 span sha256:b0ab91396d6854119b9df1bd28cedbad0dfa8c76cf816bde1bdae9604212368a 483
-module fn fn.wasm sha256:d8e587da8c7fab199212a4968b22c8049a5436d0e2e032ffb258ce6c9c8e46bc 2411 kind=1
+module fn fn.wasm sha256:2b8c2e62630eb88c683bc4ef054ebb4c537668861bc28875a4ce7a0df4f143ba 1745 kind=1
 leaf fn 0 "/"
-leaf fn 1 "vs.analyzer-scope/ns-context-abs"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs."
-leaf fn 6 "vs.analyzer/cljs-lowering?"
-leaf fn 7 "System/currentTimeMillis"
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "vs."
+leaf fn 3 "vs.analyzer/cljs-lowering?"
+leaf fn 4 "vs.analyzer-scope/java-arm?"
+leaf fn 5 "vs.analyzer-scope/nsc-import-get"
+leaf fn 6 "vs.analyzer-scope/java-implicit-import"
+leaf fn 7 "java.lang.Class"
 leaf fn 8 "values-equal"
-leaf fn 9 "System/exit"
-leaf fn 10 "System/getenv"
-leaf fn 11 "System/nanoTime"
-leaf fn 12 "Thread/sleep"
-leaf fn 13 "vs.analyzer-scope/nsc-import-get"
-leaf fn 14 "vs.analyzer-scope/java-implicit-import"
-leaf fn 15 "java.lang.Class"
-leaf fn 16 "forName"
-leaf fn 17 "vs.interop/for-name"
-inline vs.analyzer-scope/java-arm?
+leaf fn 9 "forName"
+leaf fn 10 "vs.interop/for-name"
 inline vs.analyzer/java-lowering?
 layout value
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
