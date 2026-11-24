@@ -8073,6 +8073,161 @@
         (if (nil? a) nil (make-list a)))
       t)))
 
+;; ── F6 LIN — THE LINEAR ACCUMULATOR (2026-11-24; core.vs THE LINEAR ACCUMULATOR is its run-time half) ──────────────
+;; A site (reduce-kv F INIT M) or (reduce F INIT C) of clojure.core's whose F is a fn literal of one arity and one body
+;; that threads its accumulator LINEARLY: the accumulator ACC — F's first parameter, a bare symbol — is named only
+;;   · as the map of a (get ACC K) / (get ACC K NF) of clojure.core's, in a position evaluated where it is written
+;;     (f6-lin-read?: under the eager control forms and under calls of FUNCTIONS — never under a fn, a lazy form, a
+;;     macro this walk does not know, a quote, or as a bare operand of anything else), and
+;;   · in the body's TAILS (f6-lin-tail: through if, if-let / if-some, let, do), each tail ACC itself or
+;;     (assoc ACC K V) with K and V such reads.
+;; So every version of the accumulator has ONE holder, the reduce's own loop, and no code can tell a version written in
+;; place from one copied: the tails' (assoc ACC K V) become (vs.core/prog-h-lin-assoc ACC K V) — the lazy transient —
+;; and the reduce's answer goes through vs.core/prog-h-lin-seal. Nothing is assumed of F beyond that reading: not
+;; purity, not its keys, not what K and V compute; every call and its order are the written form's. Refused (the form
+;; stays as written): a fn that may answer `reduced`, a named or multi-arity fn, an init that is a transient the
+;; program made (checked at run time, prog-h-lin-asis?), any other use of ACC.
+;; WHY: a persistent assoc re-seals its path under SHA-256 (33-73 us on a 407-entry map, C11 2026-11-23); the written
+;; merge of 25 chunk maps of the 1BRC programs makes 10,175 of them on the caller. This is the reading VSv1 gave its
+;; own aggregations by hand ("transient-internal aggregations", docs/auto-par-fuse/perf-tracking.md at atom.broker
+;; 19371a631), made of the program's own reduce by its meaning.
+(defn f6-lin-acc? [x nm]
+  (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) nm) false) false))
+;; the control forms whose operands are evaluated where they are written, at most once an evaluation of the form
+(defn f6-lin-eager-form? [hn]
+  (or (= hn "if") (= hn "do") (= hn "let") (= hn "let*") (= hn "and") (= hn "or") (= hn "not") (= hn "when")
+      (= hn "when-not") (= hn "if-not") (= hn "if-let") (= hn "when-let") (= hn "if-some") (= hn "when-some")
+      (= hn "cond")))
+;; is the list x a call of a FUNCTION here — its operands evaluated before it runs: its head a local, a bare symbol or a
+;; clojure.core-qualified one that names no macro (the compiler's, clojure.core's, this namespace's or one it refers),
+;; or no symbol at all (a keyword, a call). A head qualified by any other namespace is refused: it may be a macro there.
+(defn f6-lin-fn-call? [x cx]
+  (let [h (form-nth x 0)]
+    (if (reader-symbol? h)
+      (let [hn (reader-symbol-name h)
+            q (reader-symbol-ns h)
+            ns (form-nth cx 5)]
+        (if (if (nil? q) (f6-direct-bound? (form-nth cx 0) hn) false)
+          true
+          (if (if (nil? q) false (not (f1-core-ns-name? q)))
+            false
+            (if (or (vs.macros/builtin-macro-name? hn) (core-macro-var-name? hn) (auto-walk-skip-head? hn))
+              false
+              (if (not (nil? (mx-macro-for-head h ns)))
+                false
+                (if (nil? q)
+                  (if (ns-macro-get ns hn) false (if (ns-refer-macro ns hn) false true))
+                  true))))))
+      true)))
+(declare f6-lin-read?)
+(defn f6-lin-read-from? [x from acc cx]
+  (loop [i from]
+    (if (< i (form-count x))
+      (if (f6-lin-read? (form-nth x i) acc cx) (recur (+ i 1)) false)
+      true)))
+;; may x be evaluated ahead of the step's write: it names ACC only as the map of a clojure.core get, where it is written
+(defn f6-lin-read? [x acc cx]
+  (cond
+    (reader-symbol? x) (not (f6-lin-acc? x acc))
+    (form-vector? x) (f6-lin-read-from? x 0 acc cx)
+    (form-list? x)
+    (let [n (form-count x)
+          h (if (> n 0) (form-nth x 0) nil)]
+      (cond
+        (= n 0) true
+        (= 0 (rd-count x acc)) true
+        (if (f6-direct-head? x "get" cx) (if (or (= n 3) (= n 4)) (f6-lin-acc? (form-nth x 1) acc) false) false)
+        (f6-lin-read-from? x 2 acc cx)
+        (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (f6-lin-eager-form? (reader-symbol-name h)) false) false)
+        (if (f6-direct-bound? (form-nth cx 0) (reader-symbol-name h)) false (f6-lin-read-from? x 1 acc cx))
+        (f6-lin-fn-call? x cx) (f6-lin-read-from? x (if (reader-symbol? h) 1 0) acc cx)
+        :else false))
+    :else (= 0 (rd-count x acc))))
+;; x as a TAIL of the step's body: the tail rewritten (its writes the lazy transient's), or nil when x is no tail this
+;; arm reads
+(defn f6-lin-tail [x acc cx]
+  (cond
+    (f6-lin-acc? x acc) x
+    (form-list? x)
+    (let [n (form-count x)
+          h (if (> n 0) (form-nth x 0) nil)
+          hn (if (if (nil? h) false (reader-symbol? h)) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) nil) nil)]
+      (cond
+        (if (= n 4) (if (f6-direct-head? x "assoc" cx) (f6-lin-acc? (form-nth x 1) acc) false) false)
+        (if (if (f6-lin-read? (form-nth x 2) acc cx) (f6-lin-read? (form-nth x 3) acc cx) false)
+          (f6-direct-l4 (f6-direct-core "prog-h-lin-assoc") (form-nth x 1) (form-nth x 2) (form-nth x 3))
+          nil)
+        (nil? hn) nil
+        (f6-direct-bound? (form-nth cx 0) hn) nil
+        (if (= hn "if") (= n 4) false)
+        (if (f6-lin-read? (form-nth x 1) acc cx)
+          (let [a (f6-lin-tail (form-nth x 2) acc cx)
+                b (if (nil? a) nil (f6-lin-tail (form-nth x 3) acc cx))]
+            (if (nil? b) nil (f6-direct-l4 h (form-nth x 1) a b)))
+          nil)
+        (if (or (= hn "if-let") (= hn "if-some")) (if (= n 4) (f6-direct-head? x hn cx) false) false)
+        (let [bv (form-nth x 1)]
+          (if (if (form-vector? bv) (if (= (form-count bv) 2) (f6-lin-read? bv acc cx) false) false)
+            (let [a (f6-lin-tail (form-nth x 2) acc cx)
+                  b (if (nil? a) nil (f6-lin-tail (form-nth x 3) acc cx))]
+              (if (nil? b) nil (f6-direct-l4 h bv a b)))
+            nil))
+        (if (or (= hn "let") (= hn "let*")) (= n 3) false)
+        (let [bv (form-nth x 1)]
+          (if (if (form-vector? bv) (f6-lin-read? bv acc cx) false)
+            (let [a (f6-lin-tail (form-nth x 2) acc cx)]
+              (if (nil? a) nil (f6-direct-l3 h bv a)))
+            nil))
+        (if (= hn "do") (> n 1) false)
+        (if (loop [i 1] (if (< i (- n 1)) (if (f6-lin-read? (form-nth x i) acc cx) (recur (+ i 1)) false) true))
+          (let [a (f6-lin-tail (form-nth x (- n 1)) acc cx)]
+            (if (nil? a)
+              nil
+              (make-list (reader-accum-push (loop [i 0 ac (reader-accum-new)]
+                                              (if (< i (- n 1)) (recur (+ i 1) (reader-accum-push ac (form-nth x i))) ac))
+                                            a))))
+          nil)
+        :else nil))
+    :else nil))
+;; (let [i INIT c COLL] (if (prog-h-lin-asis? i) (HEAD F i c) (prog-h-lin-seal (HEAD F' i c) i))) — INIT and COLL
+;; evaluated once each, in the written order (F, a fn literal, evaluates to nothing observable); INIT and COLL walked
+;; for sites of their own
+(defn f6-lin-emit [x f2 cx]
+  (let [i (f6-direct-sym "i--vs-lin")
+        c (f6-direct-sym "c--vs-lin")
+        head (form-nth x 0)
+        f (form-nth x 1)
+        wi (f6-direct-walk (form-nth x 2) cx)
+        wc (f6-direct-walk (form-nth x 3) cx)]
+    (f6-direct-l3 (f6-direct-sym "let")
+                  (make-vector (accumulator-4 i (if (nil? wi) (form-nth x 2) wi) c (if (nil? wc) (form-nth x 3) wc)))
+                  (f6-direct-l4 (f6-direct-sym "if")
+                                (f6-direct-l2 (f6-direct-core "prog-h-lin-asis?") i)
+                                (f6-direct-l4 head f i c)
+                                (f6-direct-l3 (f6-direct-core "prog-h-lin-seal") (f6-direct-l4 head f2 i c) i)))))
+;; the site's emission, or nil (the form stays as written and the walk goes on into it)
+(defn f6-lin-site [x cx]
+  (if (if (form-list? x) (if (= (form-count x) 4) (not (f1-local? (form-nth cx 0) " c9-off")) false) false)
+    (let [kv (f6-c9-core? (form-nth x 0) "reduce-kv" cx)]
+      (if (if kv true (f6-c9-core? (form-nth x 0) "reduce" cx))
+        (let [f (form-nth x 1)
+              p (f6-row-fn-parts f)
+              ps (if (nil? p) nil (form-nth p 0))]
+          (if (if (nil? ps) false (if (= (form-count ps) (if kv 3 2)) (reader-symbol? (form-nth ps 0)) false))
+            (let [acc (reader-symbol-name (form-nth ps 0))]
+              (if (if (nil? (reader-symbol-ns (form-nth ps 0)))
+                    (if (= 1 (rd-count ps acc)) (not (vs.macros/f6-reduced-scan f 0)) false)
+                    false)
+                (let [cx2 (f6-direct-cx (f6-direct-extend-fn f (form-nth cx 0)) cx)
+                      t (f6-lin-tail (form-nth p 1) acc cx2)]
+                  (if (if (nil? t) true (f6-lin-acc? t acc))
+                    nil
+                    (f6-lin-emit x (f6-direct-l3 (form-nth f 0) ps t) cx)))
+                nil))
+            nil))
+        nil))
+    nil))
+
 ;; x's elements walked: an accumulator of all of x, or nil when none changed (an unchanged form keeps its own
 ;; object — its locations and its metadata). The children of a binding form see its names (f1-form-locals,
 ;; over-approximated: a name bound anywhere in the form shadows, and a site under it is left as written).
@@ -8099,7 +8254,8 @@
         :else
         (let [em0 (f6-direct-arm-a x cx)
               opq (if (nil? em0) (if (nil? hn) false (f6-c9-opaque-head? hn)) false)
-              em (if (nil? em0) (if opq nil (f6-c9-site x cx)) em0)]
+              em1 (if (nil? em0) (if opq nil (f6-c9-site x cx)) em0)
+              em (if (nil? em1) (if opq nil (f6-lin-site x cx)) em1)]
           (cond
             opq (f6-c9-opaque x cx)
             (nil? em)

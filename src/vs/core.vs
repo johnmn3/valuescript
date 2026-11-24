@@ -9514,6 +9514,43 @@
      (rt-call2 jm-- m k))))
 ;; merge-with: each later map's entries into the first non-nil map, a key present in both taking (f old new), left to
 ;; right; nil maps add nothing, and all-nil maps answer nil (Clojure's `(when (some identity maps) …)`)
+;; ══ THE LINEAR ACCUMULATOR (2026-11-24; analyzer.vs F6 LIN is its compile half) ══════════════════════════════════════
+;; A map threaded through a loop as its ONLY holder — each step reads it, makes the next version with assoc, and hands
+;; that on; nothing else ever sees a version — may be written in place: the answer is the map the persistent assocs
+;; would have made. That matters here more than on the JVM: a persistent assoc re-seals every node on its path under
+;; the SHA-256 of its bytes (MEASURED C11, 2026-11-23: an assoc on a 407-entry map 7,142-7,177 B and 33-73 us; an
+;; assoc! 1,016 B), and a transient seals once, at persistent!.
+;; THE LAZY TRANSIENT. The accumulator stays the persistent map it was handed until its first write: prog-h-lin-assoc
+;; takes the transient of a PLAIN persistent map there (prog-h-lin-map?: a kernel map — no set, no transient, no record
+;; / deftype map, no host object) and writes every later version in place; any other accumulator (nil, a vector, a
+;; record, a sorted map's typed kin) is written by the persistent row it was always written by. prog-h-lin-seal ends
+;; the loop: a transient the steps made is persisted and given back the metadata of the map it was taken of (assoc
+;; keeps a map's metadata; persistent! answers none); anything else — an accumulator no step wrote — is answered as it
+;; is, the very object. So a loop that writes nothing answers its init, identical, as the written form does.
+;; Rule 11: the transient is made, written and sealed inside one call on one thread and is never a value another
+;; frame, thread or collection holds.
+(declare prog-h-assoc!)
+(def prog-h-lin-none (prog--atom--1 (rt-nil)))   ;; an object no program holds: a get's "no entry" answer
+(defn prog-h-lin-map? [a]
+  (if (rt-map? a)
+    (if (rt-set? a) false (if (rt-transient? a) false (if (= 0 (rt-typed-kind a)) (if (prog-h-host-obj? a) false true) false)))
+    false))
+;; (assoc a k v), a an accumulator the compiler proved linear (analyzer.vs f6-lin-tail)
+(defn prog-h-lin-assoc [a k v]
+  (if (rt-transient? a)
+    (prog-h-assoc! a k v)
+    (if (prog-h-lin-map? a)
+      (prog-h-assoc! (rt-transient a) k v)
+      (prog--assoc--3 a k v))))
+;; is the init an accumulator the site leaves as written: a transient map the PROGRAM made (a persistent assoc of one
+;; throws, as written; in place it would not)
+(defn prog-h-lin-asis? [i] (rt-transient? i))
+(defn prog-h-lin-seal [r init]
+  (if (rt-transient? r)
+    (let [p (prog--persistent!--1 r)
+          m (prog--meta--1 init)]
+      (if (rt-nil? m) p (prog--with-meta--2 p m)))
+    r))
 (defn prog-h-coll-merge-with [f a0 b0]
   (let [a (if (rt-map? a0) a0 (flat-promote a0)) b (if (rt-map? b0) b0 (flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (rt-nil? b)
@@ -9521,14 +9558,22 @@
     (if (rt-map? b)
       (let [it (rt-items b)
             n (rt-seqn it 1)]
+        ;; THE LINEAR ACCUMULATOR: m's versions are this loop's alone, so a plain map is written in place from its first
+        ;; entry (the lazy transient; f's calls, their order and their operands are the written loop's) and sealed once.
+        ;; One lookup an entry: the entry's value, or prog-h-lin-none for no entry (a nil value is an entry). Before
+        ;; (2026-11-24): rt-coll-map-has? then -c2-get3 then a persistent rt-passoc an entry.
         (loop [i 0 m (if (rt-nil? a) (rt-zipmap (rt-nil) (rt-nil)) a)]
           (if (< i n)
             (let [e (rt-seqat it 1 i)
                   k (rt-seqat e 1 0)
-                  v (rt-seqat e 1 1)]
+                  v (rt-seqat e 1 1)
+                  o (-c2-get3 m k prog-h-lin-none)
+                  w (if (rt-ident? o prog-h-lin-none) v (rt-call2 f o v))]
               (recur (+ i 1)
-                     (rt-passoc m k (if (rt-coll-map-has? m k) (rt-call2 f (-c2-get3 m k (rt-nil)) v) v))))
-            m)))
+                     (if (rt-transient? m)
+                       (prog-h-assoc! m k w)
+                       (if (prog-h-lin-map? m) (prog-h-assoc! (rt-transient m) k w) (rt-passoc m k w)))))
+            (prog-h-lin-seal m a))))
       (if (if (rt-str? b) true (not (= (rt-seqkind b) 0)))
         (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "merge-with: not a map entry in: " (rt-jstype b))))
         (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b)))))))))
