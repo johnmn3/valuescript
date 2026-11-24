@@ -451,3 +451,18 @@ decimal and the side's path masked (PLAN2, RUN2, MERGE2, the check, VERIFY lines
 files), par2's task inputs identical, results.json identical masked, the parse probes identical. Each file planned k=1
 (a split cannot merge yet, §2). Measured: a call with 8 arguments to a `declare`d defn raised ArityException under the
 native host (`partition!` takes a map since).
+
+**The eve mints, run (2026-11-23, 10:22-10:39 PM ET).** Probe 3's `:redef` image (`/home/user/R/probe3/link/byform.wasm`
+and its `.symtab`, linked under a `<pair16>-probe3/` directory so eve-mint's minter rule reads the shipped pair,
+a1e26109de831770), a copy of this tree (with `term/hosts/c/vs-embed`), the first 10 eve-closure files, each mint into
+its own `cp -a` of `records/` (`e3.sh` in the scratchpad), one at a time:
+
+| mint (10 files)                                  | Python / bash         | `.vs` under `vs-aot --host --inherit-env` | records                                   | stdout                                  |
+| ------------------------------------------------ | --------------------- | ----------------------------------------- | ----------------------------------------- | --------------------------------------- |
+| eve-mint-par `--groups 3 --jobs 3` (3 groups)    | 114 s (sessions 74 s) | 430 s (sessions 75 s, writes 175 s)       | identical, `diff -r` empty (96,448 files) | identical but the walls (masked)        |
+| eve-mint (one session, 252 requests, V 249, E 0) | 103 s (session 83 s)  | 308 s                                     | identical, `diff -r` empty (96,448 files) | identical; stderr identical but timings |
+
+Both pairs exit 1 alike: the check reads `stale 410` — the 410 records written name the shipped builder
+(a1e26109de831770) as minter, which no record of their sources shows reproducing the tree's builder of record
+(3535c2e5e08b2e71); identical in all four trees. The parallel and the serial mint's trees are also equal to each other
+(`diff -r` empty). The `.vs` walls include the native builds' first run; its writes are the gap (175 s against 24 s).
