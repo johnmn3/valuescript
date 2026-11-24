@@ -13,28 +13,61 @@
    surfaces) live in reader conditionals, and the byte layout is the
    host-independent contract of FORMAT-V1 §2–5 — one value packs to the
    same bytes on the JVM and on Node (X1.2)."
+  (:refer-clojure :exclude [bytes])
   (:require [eve.codec :as codec]
             [eve.encoding :as enc]
             #?(:clj [eve.crypto :as crypto]
-               :cljs [eve.crypto :as crypto])
+               :cljs [eve.crypto :as crypto]
+               :lg [eve.crypto :as crypto]
+               :lpy [eve.crypto :as crypto])
             [eve.deftype-proto.data :as d]
+            [eve.deftype-proto.serialize :as ser]
             [eve.flat.source :as source]
             ;; every read and write of a chunk's bytes (doc/flat/FLAT-IO.md):
             ;; the byte layer that stood in this file moved there (flat lanes U2a)
             [eve.flat-io :as fio]
+            #?(:jolt [jolt.scheme :as scheme])
             [eve.platform :as platform]
+            #?(:cljs [eve.flat.pack-plain :as pack-plain])
             ;; The protocol hosts (bb, glojure) spell a handle's surface
             ;; through the seat's eve.core protocols — the same surface
-            ;; eve's other types use there. Only these two hosts read
-            ;; this require; their eve.core is the coll/protocols
-            ;; adapter, which nothing in this namespace's load path
-            ;; cycles back through.
+            ;; eve's other types use there. Their eve.core is the
+            ;; coll/protocols adapter, which nothing in this namespace's
+            ;; load path cycles back through.
             #?@(:bb [[eve.core :as ecore]]
                 :glj [[eve.core :as ecore]]
-                :jank [[eve.core :as ecore]]))
+                :jank [[eve.core :as ecore]]
+                :lg [[eve.core :as ecore]])
+            ;; squint: this file is SCI-evaluated in macro cones there,
+            ;; and SCI resolves a deftype's protocol names from the
+            ;; current ns's refers — eve.core's, whose SCI face carries
+            ;; the protocols as defprotocol stubs and whose runtime
+            ;; face aliases squint core's own protocol objects (the
+            ;; adapters/codec/squint shape). The cljs faces below keep
+            ;; the bare names the ClojureScript compiler requires (a
+            ;; protocol named through a def alias is "not a protocol"
+            ;; to its analyzer, measured); staging keeps this refer
+            ;; for squint only, so no other host's reader sees it.
+            #?@(:squint [[eve.core :refer [ICounted ILookup IAssociative
+                                           ISeqable ISequential IVector
+                                           IEquiv IHash IMeta IWithMeta
+                                           IPrintWithWriter IStack
+                                           ICollection IEmptyableCollection
+                                           IReduce IFn IMap ISet IList
+                                           -lookup]]]
+                :default []))
   #?(:clj (:import [java.util Arrays HashMap ArrayList])))
 
 #?(:clj (set! *warn-on-reflection* true))
+
+#?(;; jank and glojure read the :clj arm but have no Class/forName (jank: the
+   ;; symbol does not resolve; glojure: EvalASTMaybeHostForm), so the def lives
+   ;; on the JVM-class hosts only; host-bytes? answers through their own arms.
+   :jank nil
+   :glj nil
+   :clj (def ^:private byte-array-class
+          ;; the JVM's [B, looked up once (Class/forName per call was a name lookup per value written or read)
+          (Class/forName "[B")))
 
 (defn- host-bytes?
   "x is a host byte array (the JVM's [B): the test the flat writer and
@@ -53,7 +86,7 @@
      :glj (boolean (and (enc/host-array? x)
                         (let [sb (enc/array-subtype+bytes x)]
                           (and sb (= 2 (nth sb 0))))))
-     :clj (instance? (Class/forName "[B") x)
+     :clj (instance? byte-array-class x)
      :cljs (instance? js/Uint8Array x)
      :default false))
 
@@ -105,51 +138,49 @@
 ;; ClojureScript — the operators are JS's own on BigInt operands, and the
 ;; type tag is Object.prototype.toString's. (js/typeof is not the portable
 ;; spelling either: nbb resolves it to a broken call.)
-#?(:cljs (do
-(defn- bigint? [x] (= "[object BigInt]" (.call (.-toString (.-prototype js/Object)) x)))
-(defn- bi [x] (if (bigint? x) x (js/BigInt x)))
-(defn- bi< [a b] (< (bi a) (bi b)))
-(defn- bi<= [a b] (<= (bi a) (bi b)))
-(defn- bi= [a b] (= (bi a) (bi b)))
-(defn- bi- [a b] (- (bi a) (bi b)))
-(defn- bi+ [a b] (+ (bi a) (bi b)))
-(defn- host-num [x] (if (bigint? x) (js/Number x) x))
-(def ^:private I64-SAFE (js/BigInt "9007199254740991"))
-(def ^:private I64-SAFE-NEG (js/BigInt "-9007199254740991"))
-(defn- i64->host
-  "A BigInt cell as a host value: a JS number while exactly
+#?(:cljs (defn- bigint? [x] (= "[object BigInt]" (.call (.-toString (.-prototype js/Object)) x))))
+#?(:cljs (defn- bi [x] (if (bigint? x) x (js/BigInt x))))
+#?(:cljs (defn- bi< [a b] (< (bi a) (bi b))))
+#?(:cljs (defn- bi<= [a b] (<= (bi a) (bi b))))
+#?(:cljs (defn- bi= [a b] (= (bi a) (bi b))))
+#?(:cljs (defn- bi- [a b] (- (bi a) (bi b))))
+#?(:cljs (defn- bi+ [a b] (+ (bi a) (bi b))))
+#?(:cljs (defn- host-num [x] (if (bigint? x) (js/Number x) x))
+   :default (defn- host-num "A u32 cell's value as the writer takes it: itself." [x] x))
+#?(:cljs (def ^:private I64-SAFE (js/BigInt "9007199254740991")))
+#?(:cljs (def ^:private I64-SAFE-NEG (js/BigInt "-9007199254740991")))
+#?(:cljs (defn- i64->host
+           "A BigInt cell as a host value: a JS number while exactly
    representable, the BigInt itself past that (X1.3)."
-  [v]
-  (if (and (bi<= I64-SAFE-NEG v) (bi<= v I64-SAFE)) (js/Number v) v))
-(defn- i64-add
-  "A narrowed cell (FORMAT-V1 §5 kind 22): base + x, as a host value."
-  [base x]
-  (i64->host (bi+ base x)))
-(defn- i64-delta
-  "A narrowed cell's stored delta, v - base, as a JS number."
-  [v base]
-  (js/Number (bi- (bi v) base)))
-(defn- f32->host "An f32 cell: the JS number fio read." [x] x)
-(defn- fp-key
-  "A layout fingerprint as a registry / scan key: its decimal string. A
+           [v]
+           (if (and (bi<= I64-SAFE-NEG v) (bi<= v I64-SAFE)) (js/Number v) v))
+   :default (defn- i64->host "An i64 cell: the long fio read." [v] v))
+#?(:cljs (defn- i64-add
+           "A narrowed cell (FORMAT-V1 §5 kind 22): base + x, as a host value."
+           [base x]
+           (i64->host (bi+ base x)))
+   :default (defn- i64-add "A narrowed cell (FORMAT-V1 §5 kind 22): base + x." [base x] (+ (long base) (long x))))
+#?(:cljs (defn- i64-delta
+           "A narrowed cell's stored delta, v - base, as a JS number."
+           [v base]
+           (js/Number (bi- (bi v) base)))
+   :default (defn- i64-delta "A narrowed cell's stored delta, v - base." [v base] (- (long v) (long base))))
+#?(:cljs (defn- f32->host "An f32 cell: the JS number fio read." [x] x)
+   :default (defn- f32->host
+              "An f32 cell as this host's float: a Float on the JVM and bb (fio's f32
+   answers it widened to a double, exactly); jank's and glojure's f32 is
+   already the value the column always read back."
+              [x]
+              #?(:jank x :glj x :default (float x))))
+#?(:cljs (defn- fp-key
+           "A layout fingerprint as a registry / scan key: its decimal string. A
    fingerprint is a js/BigInt here (eve.flat.sister's :cljs
    layout-fingerprint; fio/i64 from a type table), and ClojureScript
    hashes no BigInt by value."
-  [fp] (str fp))
-(defn- fp-cell "A fingerprint as the writer's i64 cell: a BigInt." [fp] (bi fp)))
-   :default (do
-(defn- host-num "A u32 cell's value as the writer takes it: itself." [x] x)
-(defn- i64->host "An i64 cell: the long fio read." [v] v)
-(defn- i64-add "A narrowed cell (FORMAT-V1 §5 kind 22): base + x." [base x] (+ (long base) (long x)))
-(defn- i64-delta "A narrowed cell's stored delta, v - base." [v base] (- (long v) (long base)))
-(defn- fp-key "A layout fingerprint as a registry / scan key: the long itself." [fp] fp)
-(defn- fp-cell "A fingerprint as the writer's i64 cell: a long." [fp] (long fp))
-(defn- f32->host
-  "An f32 cell as this host's float: a Float on the JVM and bb (fio's f32
-   answers it widened to a double, exactly); jank's and glojure's f32 is
-   already the value the column always read back."
-  [x]
-  #?(:jank x :glj x :default (float x)))))
+           [fp] (str fp))
+   :default (defn- fp-key "A layout fingerprint as a registry / scan key: the long itself." [fp] fp))
+#?(:cljs (defn- fp-cell "A fingerprint as the writer's i64 cell: a BigInt." [fp] (bi fp))
+   :default (defn- fp-cell "A fingerprint as the writer's i64 cell: a long." [fp] (long fp)))
 
 (defn- off-at ^long [b ^long i wide?]
   (if wide? (fio/u32 b i) (fio/u16 b i)))
@@ -219,8 +250,9 @@
   (let [t (fio/u8 b i)]
     (cond
       (== t 0x00) nil
+      ;; a run of bytes: an eve binary viewing it in the chunk — no copy (eve.bin)
       (== t 0x28) (let [[n p] (fio/varint b (inc i))]
-                    (bytes-range (fio/chunk-bytes b) p (+ p n)))
+                    (ser/bin-view (fio/chunk-bytes b) p n))
       :else (let [n (scalar-len b i)
                   bs (enc/make-bytes (+ 2 n))]
               (enc/arraycopy MAGIC 0 bs 0 2)
@@ -240,16 +272,35 @@
 
 (deftype BytesVal [^bytes bs])
 (deftype TypedVal [tkey fp fields])   ;; fields: array-map field-keyword -> rep, declaration order
-(deftype MetaVal [inner meta-rep]
-  Object
-  ;; A rep carrying metadata prints as the value it wraps: reps surface
-  ;; in error messages and debug prints, and the default Object print
-  ;; (eve.flat.chunk.MetaVal@hash) hides the value entirely.
-  (toString [_] (pr-str inner)))
+#?(:lg (deftype MetaVal [inner meta-rep])
+   ;; let-go's extend-type* takes protocols only: an Object section
+   ;; does not compile there (measured on lg-eve, 2026-11-22). Its
+   ;; default deftype print names the fields, which is what this
+   ;; section exists for (reps surface in error messages and debug
+   ;; prints); every other host keeps the wrapped value's print.
+   :default (deftype MetaVal [inner meta-rep]
+              ;; A rep carrying metadata prints as the value it wraps: reps surface
+              ;; in error messages and debug prints, and the default Object print
+              ;; (eve.flat.chunk.MetaVal@hash) hides the value entirely. Basilisp's
+              ;; deftype* admits no Object clause — its spelling of the same
+              ;; override is a bare __str__ method.
+              #?@(:lpy [(__str__ [_] (pr-str inner))]
+                  :default [Object
+                            (toString [_] (pr-str inner))])))
 
 (defprotocol IFlatHandle
   (-rep [h] "this handle's value as a rep, metadata included")
   (-chunk-bytes [h] "the bytes of the chunk this handle reads"))
+
+;; jolt: "a clojure.lang collection" — the JVM arm's class-name test — without (class x), .getName and .startsWith
+;; (measured on jolt v0.8.28: ~400 ns a collection, the class name a hashed string lookup; string-hash was 7% of a ds
+;; find, jseam r6). A jolt built-in collection is a Chez value that is not a jolt record (jrec): every deftype and
+;; defrecord instance is one, and their class names are their own, never clojure.lang's — checked equal to the
+;; class-name test on 37 values (maps, vectors, sets, lists, seqs, sorted, queue, subvec, map entry, records,
+;; deftypes, vector-of, scalars; probe/jseam/src/jseam/hashprobe3.clj). ~40 ns.
+#?(:jolt
+   (do (scheme/eval-string "(define (eve-not-jrec? x) (not (jrec? x)))")
+       (def ^:private not-jrec?* (scheme/proc "eve-not-jrec?"))))
 
 ;; THE FAST HANDLE TEST (2026-11-16, the eve-in-VS unit). `satisfies?` on a value whose class does not implement the
 ;; protocol walks the class's supers on every call (clojure.core/find-protocol-impl -> supers -> a fresh hash set):
@@ -263,19 +314,26 @@
      #?(:jank false :bb false :glj false
         :clj (or (string? x) (number? x) (keyword? x) (symbol? x) (boolean? x) (char? x)
                  (and (instance? clojure.lang.IPersistentCollection x)
-                      (.startsWith (.getName (class x)) "clojure.lang."))))))
+                      #?(:jolt (not-jrec?* x)
+                         :clj (.startsWith (.getName (class x)) "clojure.lang.")))))))
 ;; the satisfies? answer of a class no interface answers, remembered per class in an atom (these marker protocols are
 ;; only ever implemented inline, so a class's answer never changes): the supers walk once a class, not once a value
 #?(:clj
    (def ^:private class-answers (atom {})))
 #?(:clj
    (defn- class-satisfies? [k p x]
-     #?(:jank (satisfies? p x) :bb (satisfies? p x) :glj (satisfies? p x)
+     ;; jolt: satisfies? itself (jolt remembers the answer per type: 20–250 ns measured), where the remembered map
+     ;; below hashes [k (class x)] — the class a name-string lookup — at 130–2,000 ns a call (jseam hashprobe4)
+     #?(:jolt (satisfies? p x)
+        :jank (satisfies? p x) :bb (satisfies? p x) :glj (satisfies? p x)
         :clj (let [c (class x) key [k c] hit (get @class-answers key ::none)]
                (if (identical? hit ::none)
                  (let [r (boolean (satisfies? p x))] (swap! class-answers assoc key r) r)
                  hit)))))
-(defn- flat-handle? [x]
+(defn flat-handle?
+  "THE FAST HANDLE TEST: x implements IFlatHandle. On the JVM one instanceof for every eve handle type, a per-class
+   remembered answer for anything else; satisfies? where protocols generate no JVM interface."
+  [x]
   #?(:jank (satisfies? IFlatHandle x) :bb (satisfies? IFlatHandle x) :glj (satisfies? IFlatHandle x)
      :clj (or (instance? eve.flat.chunk.IFlatHandle x)
               (and (not (plain-non-handle? x)) (class-satisfies? :flat-handle IFlatHandle x)))
@@ -320,6 +378,23 @@
 ))
 
 (declare to-rep)
+
+#?(:jank nil
+   :glj nil
+   :clj (def ^:private object-array-class
+          ;; the JVM's Object[], looked up once (as byte-array-class; not on jank or glojure, as there)
+          (Class/forName "[Ljava.lang.Object;")))
+
+(defn- host-object-array?
+  "x is a host object array: the JVM's Object[], a JS array. Jank and
+   glojure keep the per-call lookup they had before object-array-class
+   (they read :clj but have no top-level object-array-class)."
+  [x]
+  #?(:jank (instance? (Class/forName "[Ljava.lang.Object;") x)
+     :glj (instance? (Class/forName "[Ljava.lang.Object;") x)
+     :clj (instance? object-array-class x)
+     :cljs (array? x)
+     :default false))
 
 ;; Converters for values that are neither plain data nor flat handles:
 ;; (fn [value] -> rep or nil). The generated sister registers one for
@@ -380,6 +455,12 @@
               (flat-handle? v) (-rep v)
               (some? nom) nom
               (host-bytes? v) (BytesVal. v)
+              ;; an eve binary (eve.bin): its run, as the bytes node of §3 (copied once only if it views a slab block)
+              (ser/bin? v) (BytesVal. (let [r (ser/bin-run v) bs (nth r 0) o (nth r 1) n (count v)]
+                                        (if (and (zero? o) (== n (byte-len bs))) bs (bytes-range bs o (+ o n)))))
+              ;; a host object array (an eve array's flat form, made outside
+              ;; every atom): its elements, as a vector
+              (host-object-array? v) (mapv to-rep v)
               #?@(:jank [] :glj [] :clj [(record? v) (typed-rep v)])
               (map? v) (into {} (map (fn [[k val]] [(to-rep k) (to-rep val)])) v)
               (set? v) (into #{} (map to-rep) v)
@@ -387,7 +468,10 @@
               (sequential? v) (apply list (map to-rep v))
               :else (or (convert-rep v) v))
         m #?(:clj (when (instance? clojure.lang.IObj v) (meta v))
-             :cljs (when (satisfies? IMeta v) (meta v)))]
+             ;; bare IMeta: cljs.core's on the ClojureScript face;
+             ;; under squint the ns refer (eve.core's stub) answers it.
+             :cljs (when (satisfies? IMeta v) (meta v))
+             :lpy (when (python/isinstance v basilisp.lang.interfaces/IMeta) (meta v)))]
     (if m
       (MetaVal. rep (to-rep m))
       rep)))
@@ -408,9 +492,10 @@
    shared form follows the JVM pin on both hosts)."
   [xs]
   (mapv second (sort-by first d/compare-bytes
-                        (map (fn [x] [(try (key-bytes x)
-                                           (catch #?(:clj Throwable :cljs :default) _
-                                             (utf8-bytes (pr-str x)))) x]) xs))))
+                        (#?(:jolt mapv :default map)
+                         (fn [x] [(try (key-bytes x)
+                                       (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _
+                                         (utf8-bytes (pr-str x)))) x]) xs))))
 
 (defn- shaped-keys
   "The canonical key list of rep map m when every key may live in a shape
@@ -462,7 +547,7 @@
   "A type-table field class from the first instance's rep (§6):
    [:prim subtype] [:ref type-index] [:ser]. Subtype codes are Eve's
    typed-array codes where the value has one, else 0 (a general scalar)."
-  [rep types]
+  [rep ^java.util.Map types]
   (cond
     (instance? TypedVal rep) [:ref (.get types [(.-tkey ^TypedVal rep) (.-fp ^TypedVal rep)])]
     (instance? BytesVal rep) [:prim 1]
@@ -482,13 +567,20 @@
     (scan! rep counts shapes types false)
     (let [member? (fn [e] (let [k (key e) ^longs c (val e)]
                             (or (keyword? k) (symbol? k) (>= (aget c 0) 2) (pos? (aget c 1)))))
-          syms (->> (filter member? counts)
-                    (sort-by (fn [e] [(- (aget ^longs (val e) 0)) (str (key e))]))
-                    (mapv key))
-          shape-list (mapv (fn [[k _]] {:t (first k) :ks (second k)})
-                           (sort-by second (map (fn [e] [(key e) (val e)]) shapes)))
-          type-list (mapv (fn [[tk _]] {:key (first tk) :fp (second tk)})
-                          (sort-by second (map (fn [e] [(key e) (val e)]) types)))]
+          syms #?(:jolt (mapv key
+                              (sort-by (fn [e] [(- (aget ^longs (val e) 0)) (str (key e))])
+                                       (filterv member? counts)))
+                  :clj (->> (filter member? counts)
+                            (sort-by (fn [e] [(- (aget ^longs (val e) 0)) (str (key e))]))
+                            (mapv key)))
+          shape-list #?(:jolt (mapv (fn [e] {:t (first (key e)) :ks (second (key e))})
+                                    (sort-by val (vec shapes)))
+                        :clj (mapv (fn [[k _]] {:t (first k) :ks (second k)})
+                                   (sort-by second (map (fn [e] [(key e) (val e)]) shapes))))
+          type-list #?(:jolt (mapv (fn [e] {:key (first (key e)) :fp (second (key e))})
+                                   (sort-by val (vec types)))
+                       :clj (mapv (fn [[tk _]] {:key (first tk) :fp (second tk)})
+                                  (sort-by second (map (fn [e] [(key e) (val e)]) types))))]
       ;; field classes need one instance per type; find them in the rep
       (let [instances (HashMap.)]
         (letfn [(find! [r]
@@ -516,8 +608,15 @@
 ))
 
 #?(:jank (do
+;; The type table on jank: the JVM's walk — a TypedVal registers its
+;; type in first-met order and its shape under that type — over atoms
+;; of persistent maps, a type keyed by [tkey (fp-key fp)]. (Before
+;; 2026-11-21 this host's scan wrote no type table: a typed value
+;; packed as its field map and read back as a generic FlatMap, so a
+;; delivered eve-deftype value carried none of its type's protocol
+;; impls. ClojureScript's arm below is the same port, flat lanes U4a.)
 (defn- scan!
-  [rep counts shapes key?]
+  [rep counts shapes types key?]
   (cond
     (or (keyword? rep) (symbol? rep) (string? rep))
     (let [c (or (get @counts rep) [0 0])
@@ -525,50 +624,90 @@
       (swap! counts assoc rep c))
 
     (instance? MetaVal rep)
-    (do (scan! (.-inner rep) counts shapes key?)
-        (scan! (.-meta-rep rep) counts shapes false))
+    (do (scan! (.-inner rep) counts shapes types key?)
+        (scan! (.-meta-rep rep) counts shapes types false))
+
+    (instance? TypedVal rep)
+    (let [tk [(.-tkey rep) (fp-key (.-fp rep))]
+          fields (.-fields rep)]
+      (when-not (contains? @types tk)
+        (swap! types assoc tk {:i (count @types) :fp (.-fp rep)}))
+      (doseq [[k v] fields] (scan! k counts shapes types true) (scan! v counts shapes types false))
+      (let [ks (sort-by-key-bytes (keys fields)) sk [(:i (get @types tk)) ks]]
+        (when-not (contains? @shapes sk)
+          (swap! shapes assoc sk (count @shapes)))))
 
     (map? rep)
-    (do (doseq [[k v] rep] (scan! k counts shapes true) (scan! v counts shapes false))
+    (do (doseq [[k v] rep] (scan! k counts shapes types true) (scan! v counts shapes types false))
         (when-let [ks (shaped-keys rep)]
           (when-not (contains? @shapes [nil ks])
             (swap! shapes assoc [nil ks] (count @shapes)))))
 
     (instance? BytesVal rep) nil
-    (instance? TypedVal rep)
-    (let [fields (.-fields rep)]
-      (doseq [[k v] fields] (scan! k counts shapes true) (scan! v counts shapes false))
-      (when-let [ks (shaped-keys fields)]
-        (when-not (contains? @shapes [nil ks])
-          (swap! shapes assoc [nil ks] (count @shapes)))))
-    (coll? rep) (doseq [e rep] (scan! e counts shapes false))
+    (coll? rep) (doseq [e rep] (scan! e counts shapes types false))
     :else nil))
 
+(defn- field-class
+  "A type-table field class from the first instance's rep (§6), in
+   this host's number model: an integer is i64's code 10 (jank's one
+   integer type), a Double f64's 9; the rest as on the JVM."
+  [rep types]
+  (cond
+    (instance? TypedVal rep) [:ref (:i (get types [(.-tkey rep) (fp-key (.-fp rep))]))]
+    (instance? BytesVal rep) [:prim 1]
+    (instance? MetaVal rep) (field-class (.-inner rep) types)
+    (coll? rep) [:ser 0]
+    :else [:prim (cond (integer? rep) 10
+                       (instance? Double rep) 9
+                       :else 0)]))
+
 (defn- scan
-  "The chunk context for rep: symbol codes, shapes. No type table on
-   this host in v1 (records pack as field maps, as on ClojureScript),
-   so :types is empty and :type-list []."
+  "The chunk context for rep: symbol codes, shapes, types (FORMAT-V1
+   §4, §6). The :types map is keyed by [tkey (fp-key fp)]; write-node!
+   and the batch writer look types up through typed-index."
   [rep]
-  (let [counts (atom {}) shapes (atom {})]
-    (scan! rep counts shapes false)
+  (let [counts (atom {}) shapes (atom {}) types (atom {})]
+    (scan! rep counts shapes types false)
     (let [member? (fn [[k c]] (or (keyword? k) (symbol? k)
                                   (>= (nth c 0) 2) (pos? (nth c 1))))
           syms (->> (filter member? @counts)
                     (sort-by (fn [[k c]] [(- (nth c 0)) (str k)]))
                     (mapv key))
           shape-list (mapv (fn [[k _]] {:t (first k) :ks (second k)})
-                           (sort-by second (map (fn [e] [(key e) (val e)]) @shapes)))]
+                           (sort-by second (map (fn [e] [(key e) (val e)]) @shapes)))
+          type-list (mapv (fn [[tk t]] {:key (first tk) :fp (:fp t) :tk tk})
+                          (sort-by (fn [[_ t]] (:i t)) @types))
+          instances (atom {})]
+      ;; field classes need one instance per type; find them in the rep
+      (letfn [(find! [r]
+                (cond (instance? TypedVal r)
+                      (let [tk [(.-tkey r) (fp-key (.-fp r))]]
+                        (when-not (contains? @instances tk) (swap! instances assoc tk r))
+                        (doseq [[_ v] (.-fields r)] (find! v)))
+                      (instance? MetaVal r) (find! (.-inner r))
+                      (instance? BytesVal r) nil
+                      (map? r) (doseq [[_ v] r] (find! v))
+                      (coll? r) (doseq [e r] (find! e))
+                      :else nil))]
+        (find! rep))
       {:sym (zipmap syms (range)) :syms syms
        :shapes (zipmap (map (fn [s] [(:t s) (:ks s)]) shape-list) (range))
        :shape-list shape-list
-       :types {} :type-list []})))
+       :types (zipmap (map :tk type-list) (range))
+       :type-list (mapv (fn [t]
+                          (let [tv (get @instances (:tk t))]
+                            {:key (:key t) :fp (:fp t)
+                             :fields (mapv (fn [k] {:name k
+                                                    :class (field-class (get (.-fields tv) k) @types)})
+                                           (sort-by-key-bytes (keys (.-fields tv))))}))
+                        type-list)})))
 ))
 
 ;; glojure takes the jank text verbatim: the same walk on the same
-;; substrate (atoms of persistent maps), no type table in v1.
+;; substrate (atoms of persistent maps), the same type table.
 #?(:glj (do
 (defn- scan!
-  [rep counts shapes key?]
+  [rep counts shapes types key?]
   (cond
     (or (keyword? rep) (symbol? rep) (string? rep))
     (let [c (or (get @counts rep) [0 0])
@@ -576,52 +715,279 @@
       (swap! counts assoc rep c))
 
     (instance? MetaVal rep)
-    (do (scan! (.-inner rep) counts shapes key?)
-        (scan! (.-meta-rep rep) counts shapes false))
+    (do (scan! (.-inner rep) counts shapes types key?)
+        (scan! (.-meta-rep rep) counts shapes types false))
+
+    (instance? TypedVal rep)
+    (let [tk [(.-tkey rep) (fp-key (.-fp rep))]
+          fields (.-fields rep)]
+      (when-not (contains? @types tk)
+        (swap! types assoc tk {:i (count @types) :fp (.-fp rep)}))
+      (doseq [[k v] fields] (scan! k counts shapes types true) (scan! v counts shapes types false))
+      (let [ks (sort-by-key-bytes (keys fields)) sk [(:i (get @types tk)) ks]]
+        (when-not (contains? @shapes sk)
+          (swap! shapes assoc sk (count @shapes)))))
 
     (map? rep)
-    (do (doseq [[k v] rep] (scan! k counts shapes true) (scan! v counts shapes false))
+    (do (doseq [[k v] rep] (scan! k counts shapes types true) (scan! v counts shapes types false))
         (when-let [ks (shaped-keys rep)]
           (when-not (contains? @shapes [nil ks])
             (swap! shapes assoc [nil ks] (count @shapes)))))
 
     (instance? BytesVal rep) nil
-    (instance? TypedVal rep)
-    (let [fields (.-fields rep)]
-      (doseq [[k v] fields] (scan! k counts shapes true) (scan! v counts shapes false))
-      (when-let [ks (shaped-keys fields)]
-        (when-not (contains? @shapes [nil ks])
-          (swap! shapes assoc [nil ks] (count @shapes)))))
-    (coll? rep) (doseq [e rep] (scan! e counts shapes false))
+    (coll? rep) (doseq [e rep] (scan! e counts shapes types false))
     :else nil))
 
+(defn- field-class
+  "A type-table field class from the first instance's rep (§6), in
+   this host's number model: an integer is i64's code 10 (glojure's
+   one integer type), a Double f64's 9; the rest as on the JVM."
+  [rep types]
+  (cond
+    (instance? TypedVal rep) [:ref (:i (get types [(.-tkey rep) (fp-key (.-fp rep))]))]
+    (instance? BytesVal rep) [:prim 1]
+    (instance? MetaVal rep) (field-class (.-inner rep) types)
+    (coll? rep) [:ser 0]
+    :else [:prim (cond (integer? rep) 10
+                       (instance? Double rep) 9
+                       :else 0)]))
+
 (defn- scan
-  "The chunk context for rep: symbol codes, shapes. No type table on
-   this host in v1 (records pack as field maps, as on ClojureScript),
-   so :types is empty and :type-list []."
+  "The chunk context for rep: symbol codes, shapes, types (FORMAT-V1
+   §4, §6). The :types map is keyed by [tkey (fp-key fp)]; write-node!
+   and the batch writer look types up through typed-index."
   [rep]
-  (let [counts (atom {}) shapes (atom {})]
-    (scan! rep counts shapes false)
+  (let [counts (atom {}) shapes (atom {}) types (atom {})]
+    (scan! rep counts shapes types false)
     (let [member? (fn [[k c]] (or (keyword? k) (symbol? k)
                                   (>= (nth c 0) 2) (pos? (nth c 1))))
           syms (->> (filter member? @counts)
                     (sort-by (fn [[k c]] [(- (nth c 0)) (str k)]))
                     (mapv key))
           shape-list (mapv (fn [[k _]] {:t (first k) :ks (second k)})
-                           (sort-by second (map (fn [e] [(key e) (val e)]) @shapes)))]
+                           (sort-by second (map (fn [e] [(key e) (val e)]) @shapes)))
+          type-list (mapv (fn [[tk t]] {:key (first tk) :fp (:fp t) :tk tk})
+                          (sort-by (fn [[_ t]] (:i t)) @types))
+          instances (atom {})]
+      ;; field classes need one instance per type; find them in the rep
+      (letfn [(find! [r]
+                (cond (instance? TypedVal r)
+                      (let [tk [(.-tkey r) (fp-key (.-fp r))]]
+                        (when-not (contains? @instances tk) (swap! instances assoc tk r))
+                        (doseq [[_ v] (.-fields r)] (find! v)))
+                      (instance? MetaVal r) (find! (.-inner r))
+                      (instance? BytesVal r) nil
+                      (map? r) (doseq [[_ v] r] (find! v))
+                      (coll? r) (doseq [e r] (find! e))
+                      :else nil))]
+        (find! rep))
       {:sym (zipmap syms (range)) :syms syms
        :shapes (zipmap (map (fn [s] [(:t s) (:ks s)]) shape-list) (range))
        :shape-list shape-list
-       :types {} :type-list []})))
+       :types (zipmap (map :tk type-list) (range))
+       :type-list (mapv (fn [t]
+                          (let [tv (get @instances (:tk t))]
+                            {:key (:key t) :fp (:fp t)
+                             :fields (mapv (fn [k] {:name k
+                                                    :class (field-class (get (.-fields tv) k) @types)})
+                                           (sort-by-key-bytes (keys (.-fields tv))))}))
+                        type-list)})))
 ))
 
-#?(:cljs (do
-(declare plain-integer?)
+;; let-go takes the glojure text verbatim: the same walk on the same
+;; substrate (atoms of persistent maps), the same type table. Its
+;; field-class differs only in the number checks — an integer is
+;; i64's code 10 (let-go's fixed integer type), a float64 f64's 9;
+;; there is no Double class to instance? against.
+#?(:lg (do
+(defn- scan!
+  [rep counts shapes types key?]
+  (cond
+    (or (keyword? rep) (symbol? rep) (string? rep))
+    (let [c (or (get @counts rep) [0 0])
+          c [(inc (nth c 0)) (if key? (inc (nth c 1)) (nth c 1))]]
+      (swap! counts assoc rep c))
+
+    (instance? MetaVal rep)
+    (do (scan! (.-inner rep) counts shapes types key?)
+        (scan! (.-meta-rep rep) counts shapes types false))
+
+    (instance? TypedVal rep)
+    (let [tk [(.-tkey rep) (fp-key (.-fp rep))]
+          fields (.-fields rep)]
+      (when-not (contains? @types tk)
+        (swap! types assoc tk {:i (count @types) :fp (.-fp rep)}))
+      (doseq [[k v] fields] (scan! k counts shapes types true) (scan! v counts shapes types false))
+      (let [ks (sort-by-key-bytes (keys fields)) sk [(:i (get @types tk)) ks]]
+        (when-not (contains? @shapes sk)
+          (swap! shapes assoc sk (count @shapes)))))
+
+    (map? rep)
+    (do (doseq [[k v] rep] (scan! k counts shapes types true) (scan! v counts shapes types false))
+        (when-let [ks (shaped-keys rep)]
+          (when-not (contains? @shapes [nil ks])
+            (swap! shapes assoc [nil ks] (count @shapes)))))
+
+    (instance? BytesVal rep) nil
+    (coll? rep) (doseq [e rep] (scan! e counts shapes types false))
+    :else nil))
+
+(defn- field-class
+  "A type-table field class from the first instance's rep (§6), in
+   this host's number model: an integer is i64's code 10 (let-go's
+   one fixed integer type), a float64 f64's 9; the rest as on the JVM."
+  [rep types]
+  (cond
+    (instance? TypedVal rep) [:ref (:i (get types [(.-tkey rep) (fp-key (.-fp rep))]))]
+    (instance? BytesVal rep) [:prim 1]
+    (instance? MetaVal rep) (field-class (.-inner rep) types)
+    (coll? rep) [:ser 0]
+    :else [:prim (cond (integer? rep) 10
+                       (float? rep) 9
+                       :else 0)]))
+
+(defn- scan
+  "The chunk context for rep: symbol codes, shapes, types (FORMAT-V1
+   §4, §6). The :types map is keyed by [tkey (fp-key fp)]; write-node!
+   and the batch writer look types up through typed-index."
+  [rep]
+  (let [counts (atom {}) shapes (atom {}) types (atom {})]
+    (scan! rep counts shapes types false)
+    (let [member? (fn [[k c]] (or (keyword? k) (symbol? k)
+                                  (>= (nth c 0) 2) (pos? (nth c 1))))
+          syms (->> (filter member? @counts)
+                    (sort-by (fn [[k c]] [(- (nth c 0)) (str k)]))
+                    (mapv key))
+          shape-list (mapv (fn [[k _]] {:t (first k) :ks (second k)})
+                           (sort-by second (map (fn [e] [(key e) (val e)]) @shapes)))
+          type-list (mapv (fn [[tk t]] {:key (first tk) :fp (:fp t) :tk tk})
+                          (sort-by (fn [[_ t]] (:i t)) @types))
+          instances (atom {})]
+      ;; field classes need one instance per type; find them in the rep
+      (letfn [(find! [r]
+                (cond (instance? TypedVal r)
+                      (let [tk [(.-tkey r) (fp-key (.-fp r))]]
+                        (when-not (contains? @instances tk) (swap! instances assoc tk r))
+                        (doseq [[_ v] (.-fields r)] (find! v)))
+                      (instance? MetaVal r) (find! (.-inner r))
+                      (instance? BytesVal r) nil
+                      (map? r) (doseq [[_ v] r] (find! v))
+                      (coll? r) (doseq [e r] (find! e))
+                      :else nil))]
+        (find! rep))
+      {:sym (zipmap syms (range)) :syms syms
+       :shapes (zipmap (map (fn [s] [(:t s) (:ks s)]) shape-list) (range))
+       :shape-list shape-list
+       :types (zipmap (map :tk type-list) (range))
+       :type-list (mapv (fn [t]
+                          (let [tv (get @instances (:tk t))]
+                            {:key (:key t) :fp (:fp t)
+                             :fields (mapv (fn [k] {:name k
+                                                    :class (field-class (get (.-fields tv) k) @types)})
+                                           (sort-by-key-bytes (keys (.-fields tv))))}))
+                        type-list)})))
+))
+
+#?(:lpy (do
+;; basilisp takes the jank text: the same walk on the same substrate
+;; (atoms of persistent maps), the same type table. field-class
+;; spells this host's number model: Python's int is code 10, a float
+;; is f64's 9, a boolean is 0 and is tested first (Python's bool is
+;; an int subclass and basilisp's integer? admits it).
+(defn- scan!
+  [rep counts shapes types key?]
+  (cond
+    (or (keyword? rep) (symbol? rep) (string? rep))
+    (let [c (or (get @counts rep) [0 0])
+          c [(inc (nth c 0)) (if key? (inc (nth c 1)) (nth c 1))]]
+      (swap! counts assoc rep c))
+
+    (instance? MetaVal rep)
+    (do (scan! (.-inner rep) counts shapes types key?)
+        (scan! (.-meta-rep rep) counts shapes types false))
+
+    (instance? TypedVal rep)
+    (let [tk [(.-tkey rep) (fp-key (.-fp rep))]
+          fields (.-fields rep)]
+      (when-not (contains? @types tk)
+        (swap! types assoc tk {:i (count @types) :fp (.-fp rep)}))
+      (doseq [[k v] fields] (scan! k counts shapes types true) (scan! v counts shapes types false))
+      (let [ks (sort-by-key-bytes (keys fields)) sk [(:i (get @types tk)) ks]]
+        (when-not (contains? @shapes sk)
+          (swap! shapes assoc sk (count @shapes)))))
+
+    (map? rep)
+    (do (doseq [[k v] rep] (scan! k counts shapes types true) (scan! v counts shapes types false))
+        (when-let [ks (shaped-keys rep)]
+          (when-not (contains? @shapes [nil ks])
+            (swap! shapes assoc [nil ks] (count @shapes)))))
+
+    (instance? BytesVal rep) nil
+    (coll? rep) (doseq [e rep] (scan! e counts shapes types false))
+    :else nil))
+
+(defn- field-class
+  "A type-table field class from the first instance's rep (§6), in
+   this host's number model: an integer is i64's code 10, a float
+   f64's 9, a boolean 0; the rest as on the JVM."
+  [rep types]
+  (cond
+    (instance? TypedVal rep) [:ref (:i (get types [(.-tkey rep) (fp-key (.-fp rep))]))]
+    (instance? BytesVal rep) [:prim 1]
+    (instance? MetaVal rep) (field-class (.-inner rep) types)
+    (coll? rep) [:ser 0]
+    :else [:prim (cond (or (true? rep) (false? rep)) 0
+                       (integer? rep) 10
+                       (float? rep) 9
+                       :else 0)]))
+
+(defn- scan
+  "The chunk context for rep: symbol codes, shapes, types (FORMAT-V1
+   §4, §6). The :types map is keyed by [tkey (fp-key fp)]; write-node!
+   and the batch writer look types up through typed-index."
+  [rep]
+  (let [counts (atom {}) shapes (atom {}) types (atom {})]
+    (scan! rep counts shapes types false)
+    (let [member? (fn [[k c]] (or (keyword? k) (symbol? k)
+                                  (>= (nth c 0) 2) (pos? (nth c 1))))
+          syms (->> (filter member? @counts)
+                    (sort-by (fn [[k c]] [(- (nth c 0)) (str k)]))
+                    (mapv key))
+          shape-list (mapv (fn [[k _]] {:t (first k) :ks (second k)})
+                           (sort-by second (map (fn [e] [(key e) (val e)]) @shapes)))
+          type-list (mapv (fn [[tk t]] {:key (first tk) :fp (:fp t) :tk tk})
+                          (sort-by (fn [[_ t]] (:i t)) @types))
+          instances (atom {})]
+      ;; field classes need one instance per type; find them in the rep
+      (letfn [(find! [r]
+                (cond (instance? TypedVal r)
+                      (let [tk [(.-tkey r) (fp-key (.-fp r))]]
+                        (when-not (contains? @instances tk) (swap! instances assoc tk r))
+                        (doseq [[_ v] (.-fields r)] (find! v)))
+                      (instance? MetaVal r) (find! (.-inner r))
+                      (instance? BytesVal r) nil
+                      (map? r) (doseq [[_ v] r] (find! v))
+                      (coll? r) (doseq [e r] (find! e))
+                      :else nil))]
+        (find! rep))
+      {:sym (zipmap syms (range)) :syms syms
+       :shapes (zipmap (map (fn [s] [(:t s) (:ks s)]) shape-list) (range))
+       :shape-list shape-list
+       :types (zipmap (map :tk type-list) (range))
+       :type-list (mapv (fn [t]
+                          (let [tv (get @instances (:tk t))]
+                            {:key (:key t) :fp (:fp t)
+                             :fields (mapv (fn [k] {:name k
+                                                    :class (field-class (get (.-fields tv) k) @types)})
+                                           (sort-by-key-bytes (keys (.-fields tv))))}))
+                        type-list)})))
+))
 ;; The type table on ClojureScript (flat lanes U4a): the JVM's walk — a
 ;; TypedVal registers its type in first-met order and its shape under that
 ;; type — over volatile maps, a type keyed by [tkey (fp-key fp)] (a
 ;; fingerprint is a js/BigInt here, hashed by its decimal string).
-(defn- scan!
+#?(:cljs (declare plain-integer?))
+#?(:cljs (defn- scan!
   [rep counts shapes types key?]
   (cond
     (or (keyword? rep) (symbol? rep) (string? rep))
@@ -652,9 +1018,8 @@
     (instance? BytesVal rep) nil
 
     (coll? rep) (doseq [e rep] (scan! e counts shapes types false))
-    :else nil))
-
-(defn- field-class
+    :else nil)))
+#?(:cljs (defn- field-class
   "A type-table field class from the first instance's rep (§6), in this
    host's number model: an integer (a BigInt, or an integral number —
    what the column planner writes as an integer) is i64's code 10, any
@@ -667,9 +1032,8 @@
     (coll? rep) [:ser 0]
     :else [:prim (cond (plain-integer? rep) 10
                        (number? rep) 9
-                       :else 0)]))
-
-(defn- scan
+                       :else 0)])))
+#?(:cljs (defn- scan
   "The chunk context for rep: symbol codes, shapes, types (FORMAT-V1 §4,
    §6). The :types map is keyed by [tkey (fp-key fp)]; write-node! and
    the batch writer look types up through typed-index."
@@ -708,12 +1072,11 @@
                              :fields (mapv (fn [k] {:name k
                                                     :class (field-class (get (.-fields tv) k) @types)})
                                            (sort-by-key-bytes (keys (.-fields tv))))}))
-                        type-list)})))
-))
+                        type-list)}))))
 
 ;; A TypedVal's index in the chunk's type table, or nil on a host whose
-;; scan writes none (jank, glojure: the value then writes as its field
-;; map). The scan's :types key is [tkey (fp-key fp)] on every host.
+;; scan writes none (the value then writes as its field map). The
+;; scan's :types key is [tkey (fp-key fp)] on every host.
 (defn- typed-index [cx tv]
   (get (:types cx) [(.-tkey ^TypedVal tv) (fp-key (.-fp ^TypedVal tv))]))
 
@@ -730,34 +1093,39 @@
 ;; narrowed kind and :base-plan/:runs for run-end.
 ;; ---------------------------------------------------------------------------
 
-#?(:clj (do
-(defn- plain-integer? [x]
-  (and (integer? x) (not (instance? clojure.lang.BigInt x))
-       (not (instance? java.math.BigInteger x)) (not (instance? java.math.BigDecimal x))))
-)
-   :cljs (do
-(defn- plain-integer?
-  "An integer on this host: a js/BigInt, or an integral JS number
+#?(:clj (defn- plain-integer? [x]
+          (and (integer? x) (not (instance? clojure.lang.BigInt x))
+               (not (instance? java.math.BigInteger x)) (not (instance? java.math.BigDecimal x))))
+   ;; let-go: a plain integer is its fixed-width int64 — eve.encoding's
+   ;; own word for exactly this (its BigInt is the separate type)
+   :lg (defn- plain-integer? [x] (enc/fixed-integer? x))
+   :lpy (defn- plain-integer? [x] (and (integer? x) (not (or (true? x) (false? x)))))
+   :cljs (defn- plain-integer?
+           "An integer on this host: a js/BigInt, or an integral JS number
    (Eve's CLJS number model writes those as integers, as its scalar
    codec does). NaN and the infinities are not integers."
-  [x]
-  (or (bigint? x)
-      (and (number? x) (== x (js/Math.floor x)) (js/isFinite x))))
-
-(defn- val=
-  "Column-value equality: integers compare in BigInt space, so a
+           [x]
+           (or (bigint? x)
+               (and (number? x) (== x (js/Math.floor x)) (js/isFinite x)))))
+#?(:cljs (defn- val=
+           "Column-value equality: integers compare in BigInt space, so a
    js/BigInt and an integral number of the same value are one value."
-  [a b]
-  (if (or (bigint? a) (bigint? b))
-    (and (plain-integer? a) (plain-integer? b) (bi= a b))
-    (= a b)))
-))
+           [a b]
+           (if (or (bigint? a) (bigint? b))
+             (and (plain-integer? a) (plain-integer? b) (bi= a b))
+             (= a b))))
+
+;; basilisp: Python's int is the integer representation, arbitrary
+;; precision — every integer is a plain integer (a boolean is not:
+;; Python's bool is an int subclass, basilisp's integer? admits it),
+;; equality is =, and the planner arithmetic below is the plain ops.
+#?(:lpy (defn- val= [a b] (= a b)))
 
 (defn- runs-of
   "[[value run-length] ...] over consecutive distinct values."
   [vals]
   (reduce (fn [rs v]
-            (if (and (seq rs) (#?(:clj = :cljs val=) v (first (peek rs))))
+            (if (and (seq rs) (#?(:clj = :cljs val= :lg = :lpy val=) v (first (peek rs))))
               (conj (pop rs) [v (inc (second (peek rs)))])
               (conj rs [v 1])))
           [] vals))
@@ -768,22 +1136,37 @@
 ;; (finding F-C) — the plan the decision tree prescribes was
 ;; unreachable for exactly the columns kind 10 exists for. On
 ;; ClojureScript the math is BigInt throughout and cannot overflow.
-#?(:clj (do
-(defn- col-min [present] (reduce min (map long present)))
-(defn- col-max [present] (reduce max (map long present)))
-(defn- col-range [mn mx] (-' mx mn))
-(defn- ile [a b] (<= a b))
-(def ^:private I32-MIN #?(:jank -2147483648 :default Integer/MIN_VALUE))
-(def ^:private I32-MAX #?(:jank 2147483647 :default Integer/MAX_VALUE)))
-   :cljs (do
-(def ^:private INT32-MIN (js/BigInt "-2147483648"))
-(def ^:private INT32-MAX (js/BigInt "2147483647"))
-(defn- col-min [present] (reduce (fn [a b] (if (bi< b a) b a)) (map bi present)))
-(defn- col-max [present] (reduce (fn [a b] (if (bi< a b) b a)) (map bi present)))
-(defn- col-range [mn mx] (bi- mx mn))
-(defn- ile [a b] (bi<= a b))
-(def ^:private I32-MIN INT32-MIN)
-(def ^:private I32-MAX INT32-MAX)))
+;; let-go: the JVM spellings (its int64 arithmetic and promoting -'
+;; behave as the JVM's), with the bounds as literals, as on jank
+;; (no Integer statics on either host)
+#?(:cljs (def ^:private INT32-MIN (js/BigInt "-2147483648")))
+#?(:cljs (def ^:private INT32-MAX (js/BigInt "2147483647")))
+;; Python ints do not overflow: the range is the plain subtraction
+;; the JVM needs promotion for and ClojureScript needs BigInt for.
+#?(:clj (defn- col-min [present] (reduce min (map long present)))
+   :lg (defn- col-min [present] (reduce min (map long present)))
+   :lpy (defn- col-min [present] (reduce min present))
+   :cljs (defn- col-min [present] (reduce (fn [a b] (if (bi< b a) b a)) (map bi present))))
+#?(:clj (defn- col-max [present] (reduce max (map long present)))
+   :lg (defn- col-max [present] (reduce max (map long present)))
+   :lpy (defn- col-max [present] (reduce max present))
+   :cljs (defn- col-max [present] (reduce (fn [a b] (if (bi< a b) b a)) (map bi present))))
+#?(:clj (defn- col-range [mn mx] (-' mx mn))
+   :lg (defn- col-range [mn mx] (-' mx mn))
+   :lpy (defn- col-range [mn mx] (- mx mn))
+   :cljs (defn- col-range [mn mx] (bi- mx mn)))
+#?(:clj (defn- ile [a b] (<= a b))
+   :lg (defn- ile [a b] (<= a b))
+   :lpy (defn- ile [a b] (<= a b))
+   :cljs (defn- ile [a b] (bi<= a b)))
+#?(:clj (def ^:private I32-MIN #?(:jank -2147483648 :default Integer/MIN_VALUE))
+   :lg (def ^:private I32-MIN -2147483648)
+   :lpy (def ^:private I32-MIN -2147483648)
+   :cljs (def ^:private I32-MIN INT32-MIN))
+#?(:clj (def ^:private I32-MAX #?(:jank 2147483647 :default Integer/MAX_VALUE))
+   :lg (def ^:private I32-MAX 2147483647)
+   :lpy (def ^:private I32-MAX 2147483647)
+   :cljs (def ^:private I32-MAX INT32-MAX))
 
 (defn- column-plan
   "The §5 column plan for scalar reps vals (nils allowed), or nil.
@@ -815,7 +1198,8 @@
                         (every? #(instance? Double %) present) {:kind 9}]
                   ;; no Float on this host: the numbers that are not
                   ;; integers are doubles (kind 9), as on the JVM
-                  :cljs [(every? number? present) {:kind 9}])
+                  :cljs [(every? number? present) {:kind 9}]
+                  :lg [(every? number? present) {:kind 9}])
               (every? #(contains? (:sym cx) %) present)
               {:kind (if (< (reduce max (map #(get (:sym cx) %) present)) 256) 17 18)}
               (every? string? present) {:kind 19}
@@ -971,14 +1355,14 @@
     (let [tv ^TypedVal rep]
       (if (some? (typed-index cx tv))
         (write-map-node! w cx (typed-shape cx tv) (.-fields tv))
-        ;; a host with no type table in v1 (jank, glojure): the typed
-        ;; value writes as its field map, the posture their scan takes
+        ;; a host with no type table: the typed value writes as its
+        ;; field map, the posture their scan takes
         (write-node! w cx (.-fields tv))))
 
     (map? rep)
     (if-let [ks (shaped-keys rep)]
       (write-map-node! w cx (get (:shapes cx) [nil ks]) rep)
-      (let [es (mapv (fn [[k v]] [(try (key-bytes k) (catch #?(:clj Throwable :cljs :default) _ nil)) k v]) rep)
+      (let [es (mapv (fn [[k v]] [(try (key-bytes k) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil)) k v]) rep)
             es (sort (fn [a b] (if (and (first a) (first b))
                                  (d/compare-bytes (first a) (first b))
                                  (compare (pr-str (second a)) (pr-str (second b))))) es)
@@ -1141,10 +1525,10 @@
                           ctx (header-ctx out false)
                           hqv (int (or hq
                                        (try (node-hasheq* ctx root)
-                                            (catch #?(:clj Throwable :cljs :default) _ nil))
+                                            (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil))
                                        -2147483648))
                           dg (try (handle-digest ctx root)
-                                  (catch #?(:clj Throwable :cljs :default) _ nil))]
+                                  (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil))]
                       (fio/buf-patch-u32 w 32 hqv)
                       (when dg
                         (fio/buf-seek w 36)
@@ -1154,9 +1538,16 @@
 (defn pack-rep
   "A rep as chunk bytes. Public for eve.flat.sister's construction
    path, which reaches it by requiring-resolve on the runtime-require
-   hosts and by a static table on ClojureScript."
-  (^bytes [rep] (build-chunk (scan rep) rep nil))
-  (^bytes [rep hq] (build-chunk (scan rep) rep hq)))
+   hosts and by a static table on ClojureScript.
+   On ClojureScript (and nbb) a plain EDN rep is packed by a native
+   JS FORMAT-V1 writer (eve.flat.pack-plain): the same bytes as the
+   scan/build-chunk path, including the root recipe."
+  (^bytes [rep]
+   (or #?(:cljs (pack-plain/pack-plain rep (hash rep)))
+       (build-chunk (scan rep) rep nil)))
+  (^bytes [rep hq]
+   (or #?(:cljs (pack-plain/pack-plain rep hq))
+       (build-chunk (scan rep) rep hq))))
 
 (declare open)
 
@@ -1196,22 +1587,22 @@
             fits? (fn [from k]
                     (<= (byte-len (pack-rep (subvec reps from (+ from k))))
                         CHUNK-TARGET))]
-        (loop [from 0 out []]
+        (loop [from (long 0) out []]
           (if (== from n)
             out
             (let [remaining (- n from)
-                  k (if (fits? from remaining)
+                  k (long (if (fits? from remaining)
                       remaining
                       ;; largest k in [1, remaining) measured fitting;
                       ;; lo only ever takes a measured-fitting count,
                       ;; or the lone-row floor (the oversize rule)
-                      (loop [lo 1 hi remaining]
+                      (loop [lo (long 1) hi (long remaining)]
                         (if (>= lo hi)
                           lo
                           (let [mid (quot (+ lo hi 1) 2)]
                             (if (fits? from mid)
                               (recur mid hi)
-                              (recur lo (dec mid)))))))]
+                              (recur lo (dec mid))))))))]
               (recur (+ from k)
                      (conj out (pack-rep (subvec reps from (+ from k))))))))))))
 
@@ -1226,7 +1617,10 @@
 #?(:clj (deftype Ctx [b ^bytes bs ^long root wide?
                       syms shapes types ^clojure.lang.Atom decodes
                       rhq rdigest ^clojure.lang.Atom plans])
-   :cljs (deftype Ctx [b bs root wide? syms shapes types decodes rhq rdigest plans]))
+   :cljs (deftype Ctx [b bs root wide? syms shapes types decodes rhq rdigest plans])
+   ;; let-go: the unhinted arm, as on ClojureScript
+   :lg (deftype Ctx [b bs root wide? syms shapes types decodes rhq rdigest plans])
+   :lpy (deftype Ctx [b bs root wide? syms shapes types decodes rhq rdigest plans]))
 
 (defn- parse-symtab [b ^long at ^long nsym wide?]
   (let [w (if wide? 4 2)
@@ -1308,8 +1702,13 @@
                     (when (not (== u 2147483648))
                       (int (if (>= u 2147483648) (- u 4294967296) u)))))
             rdigest (when recipe?
-                      (let [dg (mapv (fn [i] (fio/u8 b (+ 36 i))) (range 32))]
-                        (when (some pos? dg) dg)))]
+                      #?(:jolt (loop [i 0 acc [] nz? false]
+                                 (if (== i 32)
+                                   (if nz? acc nil)
+                                   (let [x (fio/u8 b (+ 36 i))]
+                                     (recur (inc i) (conj acc x) (or nz? (pos? x))))))
+                         :default (let [dg (mapv (fn [i] (fio/u8 b (+ 36 i))) (range 32))]
+                                    (when (some pos? dg) dg))))]
         (->Ctx b bs root wide? syms shapes types (atom 0) rhq rdigest (atom {}))))))
 
 ;; --- columns, parsed -----------------------------------------------
@@ -1764,8 +2163,8 @@
     (flat-handle? b) (if (sister-value? b) (= b a) (node-equiv (handle-ctx b) (handle-off b) a))
     (and (not (coll? a)) (not (coll? b))
          (not (host-bytes? a)) (not (host-bytes? b)))
-    (let [ba (try (flat-bytes-of-plain a) (catch #?(:clj Throwable :cljs :default) _ nil))
-          bb (try (flat-bytes-of-plain b) (catch #?(:clj Throwable :cljs :default) _ nil))]
+    (let [ba (try (flat-bytes-of-plain a) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil))
+          bb (try (flat-bytes-of-plain b) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil))]
       (if (and ba bb) (enc/bytes= ba bb) (= a b)))
     (host-bytes? a)
     (and (host-bytes? b) (enc/bytes= a b))
@@ -1836,7 +2235,7 @@
 
 (defn flat-emit!
   "Write the flat (eve.codec) bytes of the node at off into out."
-  [ctx off out]
+  [^Ctx ctx off out]
   (let [b (.-b ctx) t (tag-at ctx off)]
     (cond
       (== t 0x00) nil
@@ -1878,14 +2277,16 @@
 (defn- handle-digest
   "The content digest of the node at off, or nil when any leaf has none
    (a value Eve cannot digest: the walk decides equality instead)."
-  [ctx off]
+  [^Ctx ctx off]
   (or (when (and (== off (.-root ctx)) (some? (.-rdigest ctx)))
         ;; the root recipe (R12): the digest latched at pack time
         (.-rdigest ctx))
       (try (let [out (fio/buf 4)]
              (flat-emit! ctx off out)
-             (sha-vec (buf-bytes-out out)))
-           (catch #?(:clj Throwable :cljs :default) _ nil))))
+             ;; cljs: hash the writer's prefix in place (no copy, no byte-vec)
+             (sha-vec #?(:cljs (.subarray (fio/buf-raw out) 0 (fio/buf-pos out))
+                         :default (buf-bytes-out out))))
+           (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil))))
 
 ;; --- read-value --------------------------------------------------------
 
@@ -1905,12 +2306,13 @@
         ;; vector of 0..255, read here through fio
         (crypto/sha256 #?(:jank (byte-vec bs) :glj (byte-vec bs) :lg (byte-vec bs)
                           :bb bs :clj bs
+                          :cljs (if (or (vector? bs) (instance? js/Uint8Array bs)) bs (byte-vec bs))
                           :default (byte-vec bs)))))
 
 (defn eve-digest
   "Eve's content digest of a plain value, or nil when it has none."
   [v]
-  (try (sha-vec (flat-bytes-of-plain v)) (catch #?(:clj Throwable :cljs :default) _ nil)))
+  (try (sha-vec (flat-bytes-of-plain v)) (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil)))
 
 (defn- emit-i32le [out v]
   (fio/buf-u8 out (bit-and v 0xFF)) (fio/buf-u8 out (bit-and (bit-shift-right v 8) 0xFF))
@@ -1923,15 +2325,18 @@
   (emit-flat-any! out x))
 
 (defn- emit-framed!
+  "Frame x as [i32le length][bytes] in out. Length is patched after the
+   payload is written into the same writer: a temp writer + copy per
+   entry was the digest walk's allocation cost (thread-host pack-rep)."
   [out x]
-  (let [tmp (fio/buf 4)]
-    (emit-flat-value! tmp x)
-    (let [bs (buf-bytes-out tmp)]
-      (emit-i32le out (byte-len bs)) (fio/buf-bytes out bs 0 (byte-len bs)))))
+  (let [start (fio/buf-pos out)]
+    (emit-i32le out 0)
+    (emit-flat-value! out x)
+    (fio/buf-patch-u32 out start (- (fio/buf-pos out) start 4))))
 
 (defn- sym-entry-bytes
   "The stored scalar bytes of symbol code c (no magic)."
-  [ctx c]
+  [^Ctx ctx c]
   (let [b (.-b ctx) symtab (fio/u32 b 20) nsym (fio/u16 b 16) w (width-of ctx)
         entries (+ symtab (* w (inc nsym)))
         start (+ entries (off-at b (+ symtab (* w c)) (.-wide? ctx)))
@@ -2035,7 +2440,11 @@
         #?(:clj (if (satisfies? IAttachMeta inner)
                   (-attach-meta inner (read-value ctx mo))
                   inner)
-           :cljs (if (instance? clojure.lang.IObj inner)
+           ;; IWithMeta, as at this file's other meta-attach sites:
+           ;; clojure.lang.IObj names nothing on the cljs face (an
+           ;; undeclared var the JVM compiler only warns about; SCI
+           ;; hosts reject it outright).
+           :cljs (if (satisfies? IWithMeta inner)
                    (with-meta inner (read-value ctx mo))
                    inner)))
       (== t 0x2A)
@@ -2066,6 +2475,20 @@
 (defprotocol IHandlePos (-hctx [h]) (-hoff [h]))
 (defn handle-ctx [h] (-hctx h))
 (defn handle-off [h] (-hoff h))
+(defn root-handle?
+  "h reads its chunk's root (its chunk's bytes are its value's), not a node
+   nested inside a larger value's chunk."
+  [h]
+  (cond
+    (satisfies? IHandlePos h) (== (-hoff h) (.-root ^Ctx (-hctx h)))
+    ;; a sister reads through its field source: a record node is the root
+    ;; only at its chunk's root; a batch row never is
+    (satisfies? source/ISister h)
+    (let [src (source/-sister-source h)]
+      (cond (instance? RecordSource src) (== (.-off ^RecordSource src) (.-root ^Ctx (.-ctx ^RecordSource src)))
+            (instance? RowSource src) false
+            :else true))
+    :else true))
 
 (defprotocol IFlatDigest (-digest [h]))
 (defn digest-of [h] (-digest h))
@@ -2089,6 +2512,30 @@
               (and (not (plain-non-handle? x)) (class-satisfies? :map-source IMapSource x)))
      :default (satisfies? IMapSource x)))
 ))
+
+;; let-go does not read :clj, so the protocol and its test are stated
+;; for it directly: the protocol text is the :clj block's, the test
+;; the satisfies? spelling (no JVM interface answers on this host).
+#?(:lg (do
+(defprotocol IMapSource
+  (-entries [h] "[[key value] ...] with values as scalars or handles")
+  (-lookup [h k nf])
+  (-mcount [h])
+  (-assoc-entry [h k v])
+  (-dissoc-entry [h k]))
+(defn- map-source? [x] (satisfies? IMapSource x))
+))
+
+;; basilisp reads no :clj arm, so the block above never defines
+;; IMapSource there; the :lpy section's map handles implement it.
+#?(:lpy (do
+(defprotocol IMapSource
+  (-entries [h] "[[key value] ...] with values as scalars or handles")
+  (-lookup [h k nf])
+  (-mcount [h])
+  (-assoc-entry [h k v])
+  (-dissoc-entry [h k]))
+(defn- map-source? [x] (satisfies? IMapSource x))))
 
 (defn rep-of
   "A read value (scalar or handle) as a rep."
@@ -2115,6 +2562,10 @@
               (let [es (-entries x)]
                 (emit-magic! out) (fio/buf-u8 out 0xED) (emit-i32le out (count es))
                 (doseq [[k v] es] (emit-framed! out k) (emit-framed! out v)))]
+        :lg [(map-source? x)
+             (let [es (-entries x)]
+               (emit-magic! out) (fio/buf-u8 out 0xED) (emit-i32le out (count es))
+               (doseq [[k v] es] (emit-framed! out k) (emit-framed! out v)))]
         :cljs [(satisfies? IRowHandle x)
                (let [es (row-entries (handle-ctx x) (handle-off x) (-row-index x))]
                  (emit-magic! out) (fio/buf-u8 out 0xED) (emit-i32le out (count es))
@@ -2126,7 +2577,7 @@
   (try (let [out (fio/buf 4)]
          (emit-flat-any! out h)
          (sha-vec (buf-bytes-out out)))
-       (catch #?(:clj Throwable :cljs :default) _ nil)))
+       (catch #?(:clj Throwable :cljs :default :lpy python/BaseException :default Throwable) _ nil)))
 
 (defn- vec-rep-of [ctx off]
   (mapv (fn [i] (rep-of (elem-at ctx off i))) (range (elem-count ctx off))))
@@ -2144,6 +2595,13 @@
   "The rep of a map-shaped value from its [[k v] ...] entries."
   [entries]
   (into {} (map (fn [[k v]] [(rep-of k) (rep-of v)])) entries))
+
+;; -entries is IMapSource's first method: the protocol is defined in
+;; the JVM-family arm above (the cljs handles implement the surface by
+;; name through entries-of-node, and these shared helpers are the JVM
+;; protocol's callers). Declared here so the helpers below name it
+;; before either host's definition point.
+(declare -entries)
 
 (defn- record-entries-rep
   "The rep of a typed value: a TypedVal over its entries' reps."
@@ -2230,13 +2688,18 @@
     :glj [(defmacro defseqhandle [tname & _]
             `(defn ~(symbol (str "->" tname)) [& ~'args]
                (throw (ex-info "eve.flat handles are not available on this host yet" {}))))]
+    :lg [(defmacro defseqhandle [tname & _]
+           `(defn ~(symbol (str "->" tname)) [& ~'args]
+              (throw (ex-info "eve.flat handles are not available on this host yet" {}))))]
     :clj [(defmacro defseqhandle
   "A sequential handle over the node at off. nthf/countf/seqf/repf are
    fns of (ctx off) (nthf also takes i); flags pick the interfaces."
   [tname fields nthf countf seqf repf & {:keys [vector? stack? list?]}]
   (let [remake (map (fn [f] (if (= f 'mm) 'm f)) fields)
-        mfields (mapv (fn [f] (if (#{'_h '_d} f)
-                                (with-meta f {:unsynchronized-mutable true}) f)) fields)
+        mfields (mapv (fn [f] (cond (#{'_h '_d} f)
+                                    (with-meta f {:unsynchronized-mutable true})
+                                    (= f 'ctx) (with-meta f {:tag 'Ctx})
+                                    :else f)) fields)
         base-interfaces '[clojure.lang.IHashEq clojure.lang.IObj clojure.lang.Counted
                           clojure.lang.Seqable clojure.lang.IReduce clojure.lang.IReduceInit
                           clojure.lang.Indexed java.lang.Iterable
@@ -2303,7 +2766,7 @@
              (valAt [this k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) (.count this)))
                                   (nth this (long k)) nf))
              clojure.lang.IPersistentCollection
-             (empty [_#] [])
+             (empty [_] [])
              (equiv [this other] (node-equiv ctx off other))])
        ~@(when (or vector? list?)
            '[java.util.List
@@ -2315,13 +2778,13 @@
              ;; family — (= plain flat) is the same question everywhere.
              (size [this] (.count this))
              (isEmpty [this] (zero? (.count this)))
-             (^boolean contains [this o] (boolean (some (fn [e#] (= e# o)) (seq this))))
+             (^boolean contains [this o] (boolean (some (fn [e] (= e o)) (seq this))))
              (^objects toArray [this] (object-array (seq this)))
-             (^objects toArray [this ^objects a] (let [n# (.count this)]
-                                 (if (< (alength a) n#)
+             (^objects toArray [this ^objects a] (let [n (.count this)]
+                                 (if (< (alength a) n)
                                    (object-array (seq this))
-                                   (do (dotimes [i# n#] (aset a i# (nth this i#)))
-                                       (when (> (alength a) n#) (aset a n# nil))
+                                   (do (dotimes [i n] (aset a i (nth this i)))
+                                       (when (> (alength a) n) (aset a n nil))
                                        a))))
              (^boolean add [this o] (throw (UnsupportedOperationException.)))
              (^boolean addAll [this ^java.util.Collection c] (throw (UnsupportedOperationException.)))
@@ -2329,31 +2792,31 @@
              (^boolean remove [this o] (throw (UnsupportedOperationException.)))
              (^boolean removeAll [this ^java.util.Collection c] (throw (UnsupportedOperationException.)))
              (^boolean retainAll [this ^java.util.Collection c] (throw (UnsupportedOperationException.)))
-             (^boolean containsAll [this ^java.util.Collection c] (every? (fn [o#] (.contains this o#)) c))
+             (^boolean containsAll [this ^java.util.Collection c] (every? (fn [o] (.contains this o)) c))
              (^void clear [this] (throw (UnsupportedOperationException.)))
              (get [this ^int i] (nth this i))
              (set [this ^int i o] (throw (UnsupportedOperationException.)))
              (^void add [this ^int i o] (throw (UnsupportedOperationException.)))
              (remove [this ^int i] (throw (UnsupportedOperationException.)))
-             (indexOf [this o] (int (loop [i# 0]
-                                 (cond (== i# (.count this)) -1
-                                       (= (nth this i#) o) i#
-                                       :else (recur (inc i#))))))
-             (lastIndexOf [this o] (int (loop [i# (dec (.count this))]
-                                     (cond (neg? i#) -1
-                                           (= (nth this i#) o) i#
-                                           :else (recur (dec i#))))))
-             (^java.util.ListIterator listIterator [this] (.listIterator (java.util.Collections/unmodifiableList (java.util.ArrayList. (seq this)))))
-             (^java.util.ListIterator listIterator [this ^int i] (.listIterator (java.util.Collections/unmodifiableList (java.util.ArrayList. (seq this))) i))
+             (indexOf [this o] (int (loop [i 0]
+                                 (cond (== i (.count this)) -1
+                                       (= (nth this i) o) i
+                                       :else (recur (inc i))))))
+             (lastIndexOf [this o] (int (loop [i (dec (.count this))]
+                                     (cond (neg? i) -1
+                                           (= (nth this i) o) i
+                                           :else (recur (dec i))))))
+             (^java.util.ListIterator listIterator [this] (.listIterator (java.util.Collections/unmodifiableList (java.util.ArrayList. ^java.util.Collection (seq this)))))
+             (^java.util.ListIterator listIterator [this ^int i] (.listIterator (java.util.Collections/unmodifiableList (java.util.ArrayList. ^java.util.Collection (seq this))) i))
              (^java.util.List subList [this ^int s ^int e] (java.util.Collections/unmodifiableList
-                                  (java.util.ArrayList. (map (fn [i#] (nth this i#)) (range s e)))))])
+                                  (java.util.ArrayList. ^java.util.Collection (map (fn [i] (nth this i)) (range s e)))))])
        ~@(when list?
            '[clojure.lang.IPersistentList
              (peek [this] (when (pos? (.count this)) (nth this 0)))
              (pop [this] (pop-flat this))
              clojure.lang.IPersistentCollection
              (cons [this v] (cons-flat this v))
-             (empty [_#] ())
+             (empty [_] ())
              (equiv [this other] (node-equiv ctx off other))]))))])
 
 #?@(:bb [(defmacro defmaphandle [tname & _]
@@ -2362,6 +2825,9 @@
     :glj [(defmacro defmaphandle [tname & _]
             `(defn ~(symbol (str "->" tname)) [& ~'args]
                (throw (ex-info "eve.flat handles are not available on this host yet" {}))))]
+    :lg [(defmacro defmaphandle [tname & _]
+           `(defn ~(symbol (str "->" tname)) [& ~'args]
+              (throw (ex-info "eve.flat handles are not available on this host yet" {}))))]
     :clj [(defmacro defmaphandle
   "A map handle as a deftype over the node — one construction for
    every host of this family, replacing the proxy over
@@ -2388,8 +2854,10 @@
    print a handle through its toString must terminate."
   [tname fields entries lookup countf repf digestf assocf dissocf & {:keys [record? row? generic?]}]
   (let [factory (symbol (str "->" tname))
-        mfields (mapv (fn [f] (if (#{'_h '_d} f)
-                                (with-meta f {:unsynchronized-mutable true}) f)) fields)
+        mfields (mapv (fn [f] (cond (#{'_h '_d} f)
+                                    (with-meta f {:unsynchronized-mutable true})
+                                    (= f 'ctx) (with-meta f {:tag 'Ctx})
+                                    :else f)) fields)
         wm-args (map (fn [f] (case f mm 'm f)) fields)
         ifaces (cond-> '[eve.flat.chunk.IFlatHandle eve.flat.chunk.IHandlePos
                          eve.flat.chunk.IFlatDigest eve.flat.chunk.IMapSource
@@ -2438,11 +2906,11 @@
        (-dissoc-entry [this# k#] (~dissocf this# k#))
        ~@(when record?
            '[eve.flat.chunk.IRecordInfo
-             (-tkey [_#] tkey)
-             (-fp [_#] fp)])
+             (-tkey [_] tkey)
+             (-fp [_] fp)])
        ~@(when row?
            '[eve.flat.chunk.IRowHandle
-             (-row-index [_#] row)])
+             (-row-index [_] row)])
        clojure.lang.IPersistentMap
        (assoc [this# k# v#] (-assoc-entry this# k# v#))
        (assocEx [this# k# v#] (if (.containsKey this# k#)
@@ -2499,6 +2967,8 @@
 #?@(:jank []
     :bb []
     :glj []
+    :lg []
+    :lpy []
     :default [(defseqhandle FlatVec [ctx off mm _h _d] elem-at elem-count seq-of-node vec-rep-of :vector? true)
               (defseqhandle FlatColVec [ctx off mm _h _d] elem-at elem-count seq-of-node vec-rep-of :vector? true)
               (defseqhandle FlatList [ctx off mm _h _d] elem-at elem-count seq-of-node list-rep-of :list? true)
@@ -2532,6 +3002,8 @@
 #?@(:jank []
     :bb []
     :glj []
+    :lg []
+    :lpy []
     :default [(defmaphandle FlatMap [ctx off mm _h _d]
                 (entries-of-node ctx off)
                 (lookup-node ctx off k nf)
@@ -2541,6 +3013,8 @@
 #?@(:jank []
     :bb []
     :glj []
+    :lg []
+    :lpy []
     :default [(defmaphandle FlatRecord [ctx off mm _h _d tkey fp]
                 (entries-of-node ctx off)
                 (lookup-node ctx off k nf)
@@ -2551,6 +3025,8 @@
 #?@(:jank []
     :bb []
     :glj []
+    :lg []
+    :lpy []
     :default [(defmaphandle FlatTagged [ctx off mm _h _d tkey fp]
                 (entries-of-node ctx off)
                 (lookup-node ctx off k nf)
@@ -2561,6 +3037,8 @@
 #?@(:jank []
     :bb []
     :glj []
+    :lg []
+    :lpy []
     :default [(defmaphandle FlatRow [ctx off row mm _h _d]
                 (row-entries ctx off row)
                 (row-lookup ctx off row k nf)
@@ -2576,7 +3054,7 @@
 #?@(:jank []
     :bb []
     :glj []
-    :clj [(deftype FlatSet [ctx off mm ^:unsynchronized-mutable _h ^:unsynchronized-mutable _d]
+    :clj [(deftype FlatSet [^Ctx ctx off mm ^:unsynchronized-mutable _h ^:unsynchronized-mutable _d]
   ;; a deftype, not a proxy over APersistentSet, for the same
   ;; reason as the map handles (defmaphandle): the interfaces
   ;; carry the surface on every host of this family.
@@ -3324,22 +3802,6 @@
   (hashCode [_] (unchecked-int (node-hasheq ctx off)))
   (toString [_] (pr-str (-rep _))))
 
-;; eve->clj (eve.deftype-proto.data) materializes through IPlain
-;; before its collection arms; on the JVM and ClojureScript the
-;; handles are host collections and the arms rebuild them, but here
-;; they are not host collections, so IPlain is the arm that sees
-;; them: -plain is unpack, the seat's own whole-value decode.
-(extend-protocol d/IPlain
-  FlatVec (-plain [h] (unpack h))
-  FlatColVec (-plain [h] (unpack h))
-  FlatList (-plain [h] (unpack h))
-  FlatBatch (-plain [h] (unpack h))
-  FlatMap (-plain [h] (unpack h))
-  FlatRecord (-plain [h] (unpack h))
-  FlatTagged (-plain [h] (unpack h))
-  FlatRow (-plain [h] (unpack h))
-  FlatSet (-plain [h] (unpack h)))
-
 ;; print: SCI's pr-str wraps a deftype object as #object unless a
 ;; print-method answers for its type (the map kinds print through
 ;; SCI's map machinery, but their nested values and every seq/set
@@ -3356,6 +3818,503 @@
 (defmethod print-method FlatSet [x w] (.write w (pr-str (-rep x))))
 
 )) ; end bb handles
+
+;; --- the basilisp handles -------------------------------------------------
+;; Hand-written like the bb/glojure sections: the types implement
+;; basilisp's collection interfaces directly (the basilisp coll
+;; adapter's eve.core is clojure.core itself, so there is no eve.core
+;; protocol surface to write against), plus this namespace's handle
+;; protocols. Basilisp mechanics, each proven in miniature before this
+;; section was written: deftype* refuses partial interface
+;; implementations, so every inherited member is spelled; nth arrives
+;; with Python kwargs (the runtime passes notfound= as a keyword, the
+;; NTH_SENTINEL marking the two-arity call); meta is a Python property
+;; on the interfaces, so each type's meta is installed as a property
+;; after its deftype; IReversible is not an abstract class, so it
+;; cannot be claimed in deftype* and rseq is installed the same way;
+;; fields are not assignable, so the _h/_d caches stay uncomputed
+;; fields like the bb section's (its -hash/-digest compute on each
+;; call too).
+
+#?(:lpy (do
+
+(deftype FlatVec [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (vec-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatVec ctx off m _h _d))
+  (-hmeta [_] mm)
+  basilisp.lang.interfaces/IPersistentVector
+  (assoc [_ & kvs] (loop [h _ ps (seq kvs)]
+                     (if ps (recur (assocN-flat h (first ps) (second ps)) (nnext ps)) h)))
+  (cons [_ & xs] (cons-flat _ (first xs)))
+  (seq [_] (seq-of-node ctx off))
+  (contains [_ k] (and (integer? k) (<= 0 k) (< k (elem-count ctx off))))
+  (entry [_ k] (when (and (integer? k) (<= 0 k) (< k (elem-count ctx off)))
+                 (basilisp.core/map-entry k (elem-at ctx off k))))
+  (val-at [_ & args] (let [k (first args)]
+                       (if (and (integer? k) (<= 0 k) (< k (elem-count ctx off)))
+                         (elem-at ctx off k)
+                         (second args))))
+  (empty [_] [])
+  (^{:kwargs :collect} nth [_ i & kwargs]
+    (let [nf (:notfound kwargs ::none)]
+      (if (and (integer? i) (<= 0 i) (< i (elem-count ctx off)))
+        (elem-at ctx off i)
+        (if (or (identical? nf ::none)
+                (identical? nf (.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)))
+          (throw (python/IndexError (str i)))
+          nf))))
+  (peek [_] (when (pos? (elem-count ctx off))
+              (elem-at ctx off (dec (elem-count ctx off)))))
+  (pop [_] (pop-flat _))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (seq-of-node ctx off))
+                       (pg-reduce (first args) (second args) (seq-of-node ctx off))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatVec ctx off m _h _d))
+  (__len__ [_] (elem-count ctx off))
+  (__getitem__ [_ i] (if (and (integer? i) (<= 0 i) (< i (elem-count ctx off)))
+                       (elem-at ctx off i)
+                       (throw (python/IndexError (str i)))))
+  (__iter__ [_] (python/iter (seq-of-node ctx off)))
+  (__eq__ [_ other] (node-equiv ctx off other))
+  (__hash__ [_] (node-hasheq ctx off))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatVec "meta" (python/property (fn [this] (.-mm this))))
+(python/setattr FlatVec "rseq" (fn [this] (seq (into () (seq-of-node (.-ctx this) (.-off this))))))
+
+(deftype FlatColVec [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (vec-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatColVec ctx off m _h _d))
+  (-hmeta [_] mm)
+  basilisp.lang.interfaces/IPersistentVector
+  (assoc [_ & kvs] (loop [h _ ps (seq kvs)]
+                     (if ps (recur (assocN-flat h (first ps) (second ps)) (nnext ps)) h)))
+  (cons [_ & xs] (cons-flat _ (first xs)))
+  (seq [_] (seq-of-node ctx off))
+  (contains [_ k] (and (integer? k) (<= 0 k) (< k (elem-count ctx off))))
+  (entry [_ k] (when (and (integer? k) (<= 0 k) (< k (elem-count ctx off)))
+                 (basilisp.core/map-entry k (elem-at ctx off k))))
+  (val-at [_ & args] (let [k (first args)]
+                       (if (and (integer? k) (<= 0 k) (< k (elem-count ctx off)))
+                         (elem-at ctx off k)
+                         (second args))))
+  (empty [_] [])
+  (^{:kwargs :collect} nth [_ i & kwargs]
+    (let [nf (:notfound kwargs ::none)]
+      (if (and (integer? i) (<= 0 i) (< i (elem-count ctx off)))
+        (elem-at ctx off i)
+        (if (or (identical? nf ::none)
+                (identical? nf (.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)))
+          (throw (python/IndexError (str i)))
+          nf))))
+  (peek [_] (when (pos? (elem-count ctx off))
+              (elem-at ctx off (dec (elem-count ctx off)))))
+  (pop [_] (pop-flat _))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (seq-of-node ctx off))
+                       (pg-reduce (first args) (second args) (seq-of-node ctx off))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatColVec ctx off m _h _d))
+  (__len__ [_] (elem-count ctx off))
+  (__getitem__ [_ i] (if (and (integer? i) (<= 0 i) (< i (elem-count ctx off)))
+                       (elem-at ctx off i)
+                       (throw (python/IndexError (str i)))))
+  (__iter__ [_] (python/iter (seq-of-node ctx off)))
+  (__eq__ [_ other] (node-equiv ctx off other))
+  (__hash__ [_] (node-hasheq ctx off))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatColVec "meta" (python/property (fn [this] (.-mm this))))
+(python/setattr FlatColVec "rseq" (fn [this] (seq (into () (seq-of-node (.-ctx this) (.-off this))))))
+
+(deftype FlatList [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (list-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatList ctx off m _h _d))
+  (-hmeta [_] mm)
+  basilisp.lang.interfaces/IPersistentStack
+  (peek [_] (when (pos? (elem-count ctx off)) (elem-at ctx off 0)))
+  (pop [_] (pop-flat _))
+  basilisp.lang.interfaces/IPersistentCollection
+  (cons [_ & xs] (cons-flat _ (first xs)))
+  (empty [_] ())
+  (seq [_] (seq-of-node ctx off))
+  basilisp.lang.interfaces/IIndexed
+  (^{:kwargs :collect} nth [_ i & kwargs]
+    (let [nf (:notfound kwargs ::none)]
+      (if (and (integer? i) (<= 0 i) (< i (elem-count ctx off)))
+        (elem-at ctx off i)
+        (if (or (identical? nf ::none)
+                (identical? nf (.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)))
+          (throw (python/IndexError (str i)))
+          nf))))
+  basilisp.lang.interfaces/ILookup
+  (val-at [_ & args] (let [k (first args)]
+                       (if (and (integer? k) (<= 0 k) (< k (elem-count ctx off)))
+                         (elem-at ctx off k)
+                         (second args))))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (seq-of-node ctx off))
+                       (pg-reduce (first args) (second args) (seq-of-node ctx off))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatList ctx off m _h _d))
+  (__len__ [_] (elem-count ctx off))
+  (__iter__ [_] (python/iter (seq-of-node ctx off)))
+  (__eq__ [_ other] (node-equiv ctx off other))
+  (__hash__ [_] (node-hasheq ctx off))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatList "meta" (python/property (fn [this] (.-mm this))))
+
+(deftype FlatBatch [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (batch-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatBatch ctx off m _h _d))
+  (-hmeta [_] mm)
+  basilisp.lang.interfaces/IPersistentVector
+  (assoc [_ & kvs] (loop [h _ ps (seq kvs)]
+                     (if ps (recur (assocN-flat h (first ps) (second ps)) (nnext ps)) h)))
+  (cons [_ & xs] (cons-flat _ (first xs)))
+  (seq [_] (batch-seq-of ctx off))
+  (contains [_ k] (and (integer? k) (<= 0 k) (< k (elem-count ctx off))))
+  (entry [_ k] (when (and (integer? k) (<= 0 k) (< k (elem-count ctx off)))
+                 (basilisp.core/map-entry k (row-handle ctx off k))))
+  (val-at [_ & args] (let [k (first args)]
+                       (if (and (integer? k) (<= 0 k) (< k (elem-count ctx off)))
+                         (row-handle ctx off k)
+                         (second args))))
+  (empty [_] [])
+  (^{:kwargs :collect} nth [_ i & kwargs]
+    (let [nf (:notfound kwargs ::none)]
+      (if (and (integer? i) (<= 0 i) (< i (elem-count ctx off)))
+        (row-handle ctx off i)
+        (if (or (identical? nf ::none)
+                (identical? nf (.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)))
+          (throw (python/IndexError (str i)))
+          nf))))
+  (peek [_] (when (pos? (elem-count ctx off))
+              (row-handle ctx off (dec (elem-count ctx off)))))
+  (pop [_] (pop-flat _))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (batch-seq-of ctx off))
+                       (pg-reduce (first args) (second args) (batch-seq-of ctx off))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatBatch ctx off m _h _d))
+  (__len__ [_] (elem-count ctx off))
+  (__getitem__ [_ i] (if (and (integer? i) (<= 0 i) (< i (elem-count ctx off)))
+                       (row-handle ctx off i)
+                       (throw (python/IndexError (str i)))))
+  (__iter__ [_] (python/iter (batch-seq-of ctx off)))
+  (__eq__ [_ other] (node-equiv ctx off other))
+  (__hash__ [_] (node-hasheq ctx off))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatBatch "meta" (python/property (fn [this] (.-mm this))))
+(python/setattr FlatBatch "rseq" (fn [this] (seq (into () (batch-seq-of (.-ctx this) (.-off this))))))
+
+(deftype FlatMap [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (entries-rep-of (entries-of-node ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatMap ctx off m _h _d))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (entries-of-node ctx off))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  (-mcount [_] (count (entries-of-node ctx off)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  basilisp.lang.interfaces/IPersistentMap
+  (assoc [_ & kvs] (loop [h _ ps (seq kvs)]
+                     (if ps (recur (assoc-flat h (first ps) (second ps)) (nnext ps)) h)))
+  (dissoc [_ & ks] (loop [h _ ps (seq ks)]
+                     (if ps (recur (dissoc-flat h (first ps)) (next ps)) h)))
+  (contains [_ k] (not (identical? ::absent (lookup-node ctx off k ::absent))))
+  (entry [_ k] (let [v (lookup-node ctx off k ::absent)]
+                 (when-not (identical? ::absent v)
+                   (basilisp.core/map-entry k v))))
+  (val-at [_ & args] (lookup-node ctx off (first args) (second args)))
+  (cons [_ & xs] (pg-map-conj _ (first xs)))
+  (empty [_] {})
+  (seq [_] (pg-entries-seq (entries-of-node ctx off)))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (pg-entries-seq (entries-of-node ctx off)))
+                       (pg-reduce (first args) (second args) (pg-entries-seq (entries-of-node ctx off)))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatMap ctx off m _h _d))
+  (__len__ [_] (count (entries-of-node ctx off)))
+  (__getitem__ [_ k] (let [v (lookup-node ctx off k ::absent)]
+                       (if (identical? ::absent v)
+                         (throw (python/KeyError k))
+                         v)))
+  (__iter__ [_] (python/iter (pg-entries-seq (entries-of-node ctx off))))
+  (__eq__ [_ other] (entries-equiv (entries-of-node ctx off) other))
+  (__hash__ [_] (entries-hasheq-of (entries-of-node ctx off)))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatMap "meta" (python/property (fn [this] (.-mm this))))
+
+(deftype FlatRecord [ctx off mm _h _d tkey fp]
+  d/ISabpType
+  (-sabp-type-key [_] tkey)
+  IFlatHandle
+  (-rep [_] (let [r (record-entries-rep tkey fp (entries-of-node ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatRecord ctx off m _h _d tkey fp))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (entries-of-node ctx off))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  (-mcount [_] (count (entries-of-node ctx off)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  IRecordInfo
+  (-tkey [_] tkey)
+  (-fp [_] fp)
+  basilisp.lang.interfaces/IPersistentMap
+  (assoc [_ & kvs] (loop [h _ ps (seq kvs)]
+                     (if ps (recur (assoc-flat h (first ps) (second ps)) (nnext ps)) h)))
+  (dissoc [_ & ks] (loop [h _ ps (seq ks)]
+                     (if ps (recur (dissoc-flat h (first ps)) (next ps)) h)))
+  (contains [_ k] (not (identical? ::absent (lookup-node ctx off k ::absent))))
+  (entry [_ k] (let [v (lookup-node ctx off k ::absent)]
+                 (when-not (identical? ::absent v)
+                   (basilisp.core/map-entry k v))))
+  (val-at [_ & args] (lookup-node ctx off (first args) (second args)))
+  (cons [_ & xs] (pg-map-conj _ (first xs)))
+  (empty [_] {})
+  (seq [_] (pg-entries-seq (entries-of-node ctx off)))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (pg-entries-seq (entries-of-node ctx off)))
+                       (pg-reduce (first args) (second args) (pg-entries-seq (entries-of-node ctx off)))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatRecord ctx off m _h _d tkey fp))
+  (__len__ [_] (count (entries-of-node ctx off)))
+  (__getitem__ [_ k] (let [v (lookup-node ctx off k ::absent)]
+                       (if (identical? ::absent v)
+                         (throw (python/KeyError k))
+                         v)))
+  (__iter__ [_] (python/iter (pg-entries-seq (entries-of-node ctx off))))
+  (__eq__ [_ other] (entries-equiv (entries-of-node ctx off) other))
+  (__hash__ [_] (entries-hasheq-of (entries-of-node ctx off)))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatRecord "meta" (python/property (fn [this] (.-mm this))))
+
+(deftype FlatTagged [ctx off mm _h _d tkey fp]
+  d/ISabpType
+  (-sabp-type-key [_] tkey)
+  IFlatHandle
+  (-rep [_] (let [r (record-entries-rep tkey fp (entries-of-node ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatTagged ctx off m _h _d tkey fp))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (entries-of-node ctx off))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  (-mcount [_] (count (entries-of-node ctx off)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  IRecordInfo
+  (-tkey [_] tkey)
+  (-fp [_] fp)
+  basilisp.lang.interfaces/IPersistentMap
+  (assoc [_ & kvs] (loop [h _ ps (seq kvs)]
+                     (if ps (recur (assoc-flat h (first ps) (second ps)) (nnext ps)) h)))
+  (dissoc [_ & ks] (loop [h _ ps (seq ks)]
+                     (if ps (recur (dissoc-flat h (first ps)) (next ps)) h)))
+  (contains [_ k] (not (identical? ::absent (lookup-node ctx off k ::absent))))
+  (entry [_ k] (let [v (lookup-node ctx off k ::absent)]
+                 (when-not (identical? ::absent v)
+                   (basilisp.core/map-entry k v))))
+  (val-at [_ & args] (lookup-node ctx off (first args) (second args)))
+  (cons [_ & xs] (pg-map-conj _ (first xs)))
+  (empty [_] {})
+  (seq [_] (pg-entries-seq (entries-of-node ctx off)))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (pg-entries-seq (entries-of-node ctx off)))
+                       (pg-reduce (first args) (second args) (pg-entries-seq (entries-of-node ctx off)))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatTagged ctx off m _h _d tkey fp))
+  (__len__ [_] (count (entries-of-node ctx off)))
+  (__getitem__ [_ k] (let [v (lookup-node ctx off k ::absent)]
+                       (if (identical? ::absent v)
+                         (throw (python/KeyError k))
+                         v)))
+  (__iter__ [_] (python/iter (pg-entries-seq (entries-of-node ctx off))))
+  (__eq__ [_ other] (entries-equiv (entries-of-node ctx off) other))
+  (__hash__ [_] (entries-hasheq-of (entries-of-node ctx off)))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatTagged "meta" (python/property (fn [this] (.-mm this))))
+
+(deftype FlatRow [ctx off row mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (entries-rep-of (row-entries ctx off row))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (row-digest-of _))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatRow ctx off row m _h _d))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (row-entries ctx off row))
+  (-lookup [_ k nf] (row-lookup ctx off row k nf))
+  (-mcount [_] (count (row-entries ctx off row)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  IRowHandle
+  (-row-index [_] row)
+  basilisp.lang.interfaces/IPersistentMap
+  (assoc [_ & kvs] (loop [h _ ps (seq kvs)]
+                     (if ps (recur (assoc-flat h (first ps) (second ps)) (nnext ps)) h)))
+  (dissoc [_ & ks] (loop [h _ ps (seq ks)]
+                     (if ps (recur (dissoc-flat h (first ps)) (next ps)) h)))
+  (contains [_ k] (not (identical? ::absent (row-lookup ctx off row k ::absent))))
+  (entry [_ k] (let [v (row-lookup ctx off row k ::absent)]
+                 (when-not (identical? ::absent v)
+                   (basilisp.core/map-entry k v))))
+  (val-at [_ & args] (row-lookup ctx off row (first args) (second args)))
+  (cons [_ & xs] (pg-map-conj _ (first xs)))
+  (empty [_] {})
+  (seq [_] (pg-entries-seq (row-entries ctx off row)))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (pg-entries-seq (row-entries ctx off row)))
+                       (pg-reduce (first args) (second args) (pg-entries-seq (row-entries ctx off row)))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatRow ctx off row m _h _d))
+  (__len__ [_] (count (row-entries ctx off row)))
+  (__getitem__ [_ k] (let [v (row-lookup ctx off row k ::absent)]
+                       (if (identical? ::absent v)
+                         (throw (python/KeyError k))
+                         v)))
+  (__iter__ [_] (python/iter (pg-entries-seq (row-entries ctx off row))))
+  (__eq__ [_ other] (entries-equiv (row-entries ctx off row) other))
+  (__hash__ [_] (entries-hasheq-of (row-entries ctx off row)))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatRow "meta" (python/property (fn [this] (.-mm this))))
+
+(deftype FlatSet [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (into #{} (map rep-of) (set-elements ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatSet ctx off m _h _d))
+  (-hmeta [_] mm)
+  basilisp.lang.interfaces/IPersistentSet
+  (disj [_ & xs] (loop [h _ ps (seq xs)]
+                   (if ps (recur (disjoin-flat h (first ps)) (next ps)) h)))
+  (cons [_ & xs] (cons-flat _ (first xs)))
+  (empty [_] #{})
+  (seq [_] (when (pos? (long (first (set-parts ctx off))))
+             (seq (set-elements ctx off))))
+  basilisp.lang.interfaces/ILookup
+  (val-at [_ & args] (let [k (first args)
+                           es (set-elements ctx off)]
+                       (loop [i 0]
+                         (cond (== i (count es)) (second args)
+                               (= (nth es i) k) (nth es i)
+                               :else (recur (inc i))))))
+  basilisp.lang.interfaces/IReduce
+  (reduce [_ & args] (if (== 1 (count args))
+                       (pg-reduce (first args) (seq (set-elements ctx off)))
+                       (pg-reduce (first args) (second args) (seq (set-elements ctx off)))))
+  basilisp.lang.interfaces/IWithMeta
+  (meta [_] mm)
+  (with-meta [_ m] (->FlatSet ctx off m _h _d))
+  (__len__ [_] (long (first (set-parts ctx off))))
+  (__contains__ [_ k] (boolean (some (fn [e] (= e k)) (set-elements ctx off))))
+  (__iter__ [_] (python/iter (seq (set-elements ctx off))))
+  (__eq__ [_ other] (node-equiv ctx off other))
+  (__hash__ [_] (node-hasheq ctx off))
+  (__str__ [_] (pr-str (-rep _))))
+
+(python/setattr FlatSet "meta" (python/property (fn [this] (.-mm this))))
+
+)) ; end lpy handles
 
 #?(:glj (do
 
@@ -3852,18 +4811,512 @@
 (defmethod print-method FlatRow [x w] (ecore/-pr-writer x w nil))
 (defmethod print-method FlatSet [x w] (ecore/-pr-writer x w nil))
 
-(extend-protocol d/IPlain
-  FlatVec (-plain [h] (unpack h))
-  FlatColVec (-plain [h] (unpack h))
-  FlatList (-plain [h] (unpack h))
-  FlatBatch (-plain [h] (unpack h))
-  FlatMap (-plain [h] (unpack h))
-  FlatRecord (-plain [h] (unpack h))
-  FlatTagged (-plain [h] (unpack h))
-  FlatRow (-plain [h] (unpack h))
-  FlatSet (-plain [h] (unpack h)))
-
 )) ; end glj handles
+
+;; let-go takes the glojure text: the same protocol surface over the
+;; same walks. Two differences, both the host's own: the map handles
+;; are plain deftypes (glojure's ^:eve/map routing meta has no
+;; let-go counterpart — eve.types/letgo: its completion has no
+;; set-type-equality!/set-coll-dispatch! hooks, so a type's =, hash
+;; and collection access ride eve.core's protocols here), and the
+;; print-methods ride eve.core/-pr-writer onto let-go's print
+;; writer through eve.encoding/write!, as glojure's do.
+#?(:lg (do
+
+(deftype FlatVec [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (vec-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatVec ctx off m _h _d))
+  (-hmeta [_] mm)
+  ecore/ICounted
+  (-count [_] (elem-count ctx off))
+  ecore/IIndexed
+  (-nth [_ i] (let [n (elem-count ctx off)]
+                (if (and (<= 0 i) (< i n))
+                  (elem-at ctx off i)
+                  (throw (IndexOutOfBoundsException. (str i))))))
+  (-nth [_ i nf] (if (and (<= 0 i) (< i (elem-count ctx off)))
+                   (elem-at ctx off i) nf))
+  ecore/ILookup
+  (-lookup [_ k] (if (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off)))
+                   (elem-at ctx off (long k)) nil))
+  (-lookup [_ k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off)))
+                      (elem-at ctx off (long k)) nf))
+  ecore/IAssociative
+  (-assoc [_ n v] (assocN-flat _ n v))
+  (-contains-key? [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off))))
+  ecore/ISeqable
+  (-seq [_] (seq-of-node ctx off))
+  ecore/ISequential
+  ecore/IVector
+  (-assoc-n [_ n v] (assocN-flat _ n v))
+  ecore/ICollection
+  (-conj [_ v] (cons-flat _ v))
+  ecore/IEmptyableCollection
+  (-empty [_] [])
+  ecore/IStack
+  (-peek [_] (when (pos? (elem-count ctx off))
+               (elem-at ctx off (dec (elem-count ctx off)))))
+  (-pop [_] (pop-flat _))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (seq-of-node ctx off)))
+  (-reduce [_ f init] (pg-reduce f init (seq-of-node ctx off)))
+  ecore/IEquiv
+  (-equiv [_ other] (node-equiv ctx off other))
+  ecore/IHash
+  (-hash [_] (node-hasheq ctx off))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatVec ctx off m _h _d))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatColVec [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (vec-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatColVec ctx off m _h _d))
+  (-hmeta [_] mm)
+  ecore/ICounted
+  (-count [_] (elem-count ctx off))
+  ecore/IIndexed
+  (-nth [_ i] (let [n (elem-count ctx off)]
+                (if (and (<= 0 i) (< i n))
+                  (elem-at ctx off i)
+                  (throw (IndexOutOfBoundsException. (str i))))))
+  (-nth [_ i nf] (if (and (<= 0 i) (< i (elem-count ctx off)))
+                   (elem-at ctx off i) nf))
+  ecore/ILookup
+  (-lookup [_ k] (if (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off)))
+                   (elem-at ctx off (long k)) nil))
+  (-lookup [_ k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off)))
+                      (elem-at ctx off (long k)) nf))
+  ecore/IAssociative
+  (-assoc [_ n v] (assocN-flat _ n v))
+  (-contains-key? [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off))))
+  ecore/ISeqable
+  (-seq [_] (seq-of-node ctx off))
+  ecore/ISequential
+  ecore/IVector
+  (-assoc-n [_ n v] (assocN-flat _ n v))
+  ecore/ICollection
+  (-conj [_ v] (cons-flat _ v))
+  ecore/IEmptyableCollection
+  (-empty [_] [])
+  ecore/IStack
+  (-peek [_] (when (pos? (elem-count ctx off))
+               (elem-at ctx off (dec (elem-count ctx off)))))
+  (-pop [_] (pop-flat _))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (seq-of-node ctx off)))
+  (-reduce [_ f init] (pg-reduce f init (seq-of-node ctx off)))
+  ecore/IEquiv
+  (-equiv [_ other] (node-equiv ctx off other))
+  ecore/IHash
+  (-hash [_] (node-hasheq ctx off))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatColVec ctx off m _h _d))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatList [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (list-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatList ctx off m _h _d))
+  (-hmeta [_] mm)
+  ecore/ICounted
+  (-count [_] (elem-count ctx off))
+  ecore/IIndexed
+  (-nth [_ i] (let [n (elem-count ctx off)]
+                (if (and (<= 0 i) (< i n))
+                  (elem-at ctx off i)
+                  (throw (IndexOutOfBoundsException. (str i))))))
+  (-nth [_ i nf] (if (and (<= 0 i) (< i (elem-count ctx off)))
+                   (elem-at ctx off i) nf))
+  ecore/ISeqable
+  (-seq [_] (seq-of-node ctx off))
+  ecore/ISequential
+  ecore/ICollection
+  (-conj [_ v] (cons-flat _ v))
+  ecore/IEmptyableCollection
+  (-empty [_] ())
+  ecore/IStack
+  (-peek [_] (when (pos? (elem-count ctx off)) (elem-at ctx off 0)))
+  (-pop [_] (pop-flat _))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (seq-of-node ctx off)))
+  (-reduce [_ f init] (pg-reduce f init (seq-of-node ctx off)))
+  ecore/IEquiv
+  (-equiv [_ other] (node-equiv ctx off other))
+  ecore/IHash
+  (-hash [_] (node-hasheq ctx off))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatList ctx off m _h _d))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatBatch [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (batch-rep-of ctx off)]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatBatch ctx off m _h _d))
+  (-hmeta [_] mm)
+  ecore/ICounted
+  (-count [_] (elem-count ctx off))
+  ecore/IIndexed
+  (-nth [_ i] (let [n (elem-count ctx off)]
+                (if (and (<= 0 i) (< i n))
+                  (row-handle ctx off i)
+                  (throw (IndexOutOfBoundsException. (str i))))))
+  (-nth [_ i nf] (if (and (<= 0 i) (< i (elem-count ctx off)))
+                   (row-handle ctx off i) nf))
+  ecore/ILookup
+  (-lookup [_ k] (if (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off)))
+                   (row-handle ctx off (long k)) nil))
+  (-lookup [_ k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off)))
+                      (row-handle ctx off (long k)) nf))
+  ecore/IAssociative
+  (-assoc [_ n v] (assocN-flat _ n v))
+  (-contains-key? [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) (elem-count ctx off))))
+  ecore/ISeqable
+  (-seq [_] (batch-seq-of ctx off))
+  ecore/ISequential
+  ecore/IVector
+  (-assoc-n [_ n v] (assocN-flat _ n v))
+  ecore/ICollection
+  (-conj [_ v] (cons-flat _ v))
+  ecore/IEmptyableCollection
+  (-empty [_] [])
+  ecore/IStack
+  (-peek [_] (when (pos? (elem-count ctx off))
+               (row-handle ctx off (dec (elem-count ctx off)))))
+  (-pop [_] (pop-flat _))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (batch-seq-of ctx off)))
+  (-reduce [_ f init] (pg-reduce f init (batch-seq-of ctx off)))
+  ecore/IEquiv
+  (-equiv [_ other] (node-equiv ctx off other))
+  ecore/IHash
+  (-hash [_] (node-hasheq ctx off))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatBatch ctx off m _h _d))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatMap [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (entries-rep-of (entries-of-node ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatMap ctx off m _h _d))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (entries-of-node ctx off))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  (-mcount [_] (count (entries-of-node ctx off)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  ecore/ICounted
+  (-count [_] (count (entries-of-node ctx off)))
+  ecore/ILookup
+  (-lookup [_ k] (lookup-node ctx off k nil))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  ecore/IAssociative
+  (-assoc [_ k v] (assoc-flat _ k v))
+  (-contains-key? [_ k] (not (identical? ::absent (lookup-node ctx off k ::absent))))
+  ecore/ISeqable
+  (-seq [_] (pg-entries-seq (entries-of-node ctx off)))
+  ecore/IMap
+  (-dissoc [_ k] (dissoc-flat _ k))
+  ecore/ICollection
+  (-conj [_ o] (pg-map-conj _ o))
+  ecore/IEmptyableCollection
+  (-empty [_] {})
+  ecore/IFn
+  (-invoke [_ k] (lookup-node ctx off k nil))
+  (-invoke [_ k nf] (lookup-node ctx off k nf))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (pg-entries-seq (entries-of-node ctx off))))
+  (-reduce [_ f init] (pg-reduce f init (pg-entries-seq (entries-of-node ctx off))))
+  ecore/IEquiv
+  (-equiv [_ other] (entries-equiv (entries-of-node ctx off) other))
+  ecore/IHash
+  (-hash [_] (entries-hasheq-of (entries-of-node ctx off)))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatMap ctx off m _h _d))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatRecord [ctx off mm _h _d tkey fp]
+  IFlatHandle
+  (-rep [_] (let [r (record-entries-rep tkey fp (entries-of-node ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatRecord ctx off m _h _d tkey fp))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (entries-of-node ctx off))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  (-mcount [_] (count (entries-of-node ctx off)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  IRecordInfo
+  (-tkey [_] tkey)
+  (-fp [_] fp)
+  ;; a generic record carries its type's identity: the generated
+  ;; <Type>? predicates answer by type key for both of a type's
+  ;; forms (eve.deftype-proto.data/type-key-of)
+  d/ISabpType
+  (-sabp-type-key [_] tkey)
+  ecore/ICounted
+  (-count [_] (count (entries-of-node ctx off)))
+  ecore/ILookup
+  (-lookup [_ k] (lookup-node ctx off k nil))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  ecore/IAssociative
+  (-assoc [_ k v] (assoc-flat _ k v))
+  (-contains-key? [_ k] (not (identical? ::absent (lookup-node ctx off k ::absent))))
+  ecore/ISeqable
+  (-seq [_] (pg-entries-seq (entries-of-node ctx off)))
+  ecore/IMap
+  (-dissoc [_ k] (dissoc-flat _ k))
+  ecore/ICollection
+  (-conj [_ o] (pg-map-conj _ o))
+  ecore/IEmptyableCollection
+  (-empty [_] {})
+  ecore/IFn
+  (-invoke [_ k] (lookup-node ctx off k nil))
+  (-invoke [_ k nf] (lookup-node ctx off k nf))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (pg-entries-seq (entries-of-node ctx off))))
+  (-reduce [_ f init] (pg-reduce f init (pg-entries-seq (entries-of-node ctx off))))
+  ecore/IEquiv
+  (-equiv [_ other] (entries-equiv (entries-of-node ctx off) other))
+  ecore/IHash
+  (-hash [_] (entries-hasheq-of (entries-of-node ctx off)))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatRecord ctx off m _h _d tkey fp))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatTagged [ctx off mm _h _d tkey fp]
+  IFlatHandle
+  (-rep [_] (let [r (record-entries-rep tkey fp (entries-of-node ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatTagged ctx off m _h _d tkey fp))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (entries-of-node ctx off))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  (-mcount [_] (count (entries-of-node ctx off)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  IRecordInfo
+  (-tkey [_] tkey)
+  (-fp [_] fp)
+  IGenericRecord
+  ecore/ICounted
+  (-count [_] (count (entries-of-node ctx off)))
+  ecore/ILookup
+  (-lookup [_ k] (lookup-node ctx off k nil))
+  (-lookup [_ k nf] (lookup-node ctx off k nf))
+  ecore/IAssociative
+  (-assoc [_ k v] (assoc-flat _ k v))
+  (-contains-key? [_ k] (not (identical? ::absent (lookup-node ctx off k ::absent))))
+  ecore/ISeqable
+  (-seq [_] (pg-entries-seq (entries-of-node ctx off)))
+  ecore/IMap
+  (-dissoc [_ k] (dissoc-flat _ k))
+  ecore/ICollection
+  (-conj [_ o] (pg-map-conj _ o))
+  ecore/IEmptyableCollection
+  (-empty [_] {})
+  ecore/IFn
+  (-invoke [_ k] (lookup-node ctx off k nil))
+  (-invoke [_ k nf] (lookup-node ctx off k nf))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (pg-entries-seq (entries-of-node ctx off))))
+  (-reduce [_ f init] (pg-reduce f init (pg-entries-seq (entries-of-node ctx off))))
+  ecore/IEquiv
+  (-equiv [_ other] (entries-equiv (entries-of-node ctx off) other))
+  ecore/IHash
+  (-hash [_] (entries-hasheq-of (entries-of-node ctx off)))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatTagged ctx off m _h _d tkey fp))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatRow [ctx off row mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (entries-rep-of (row-entries ctx off row))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (row-digest-of _))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatRow ctx off row m _h _d))
+  (-hmeta [_] mm)
+  IMapSource
+  (-entries [_] (row-entries ctx off row))
+  (-lookup [_ k nf] (row-lookup ctx off row k nf))
+  (-mcount [_] (count (row-entries ctx off row)))
+  (-assoc-entry [_ k v] (assoc-flat _ k v))
+  (-dissoc-entry [_ k] (dissoc-flat _ k))
+  IRowHandle
+  (-row-index [_] row)
+  ecore/ICounted
+  (-count [_] (count (row-entries ctx off row)))
+  ecore/ILookup
+  (-lookup [_ k] (row-lookup ctx off row k nil))
+  (-lookup [_ k nf] (row-lookup ctx off row k nf))
+  ecore/IAssociative
+  (-assoc [_ k v] (assoc-flat _ k v))
+  (-contains-key? [_ k] (not (identical? ::absent (row-lookup ctx off row k ::absent))))
+  ecore/ISeqable
+  (-seq [_] (pg-entries-seq (row-entries ctx off row)))
+  ecore/IMap
+  (-dissoc [_ k] (dissoc-flat _ k))
+  ecore/ICollection
+  (-conj [_ o] (pg-map-conj _ o))
+  ecore/IEmptyableCollection
+  (-empty [_] {})
+  ecore/IFn
+  (-invoke [_ k] (row-lookup ctx off row k nil))
+  (-invoke [_ k nf] (row-lookup ctx off row k nf))
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (pg-entries-seq (row-entries ctx off row))))
+  (-reduce [_ f init] (pg-reduce f init (pg-entries-seq (row-entries ctx off row))))
+  ecore/IEquiv
+  (-equiv [_ other] (entries-equiv (row-entries ctx off row) other))
+  ecore/IHash
+  (-hash [_] (entries-hasheq-of (row-entries ctx off row)))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatRow ctx off row m _h _d))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(deftype FlatSet [ctx off mm _h _d]
+  IFlatHandle
+  (-rep [_] (let [r (into #{} (map rep-of) (set-elements ctx off))]
+              (if (some? mm) (MetaVal. r (to-rep mm)) r)))
+  (-chunk-bytes [_] (.-bs ctx))
+  IHandlePos
+  (-hctx [_] ctx)
+  (-hoff [_] off)
+  IFlatDigest
+  (-digest [_] (handle-digest ctx off))
+  IAttachMeta
+  (-attach-meta [_ m] (->FlatSet ctx off m _h _d))
+  (-hmeta [_] mm)
+  ecore/ICounted
+  (-count [_] (long (first (set-parts ctx off))))
+  ecore/ILookup
+  (-lookup [_ k] (some (fn [e] (when (= e k) e)) (set-elements ctx off)))
+  (-lookup [_ k nf] (let [es (set-elements ctx off)]
+                      (loop [i 0] (cond (== i (count es)) nf
+                                         (= (nth es i) k) (nth es i)
+                                         :else (recur (inc i))))))
+  ecore/ISeqable
+  (-seq [_] (when (pos? (long (first (set-parts ctx off))))
+              (seq (set-elements ctx off))))
+  ecore/ISet
+  (-disjoin [_ v] (disjoin-flat _ v))
+  ecore/ICollection
+  (-conj [_ v] (cons-flat _ v))
+  ecore/IEmptyableCollection
+  (-empty [_] #{})
+  ecore/IReduce
+  (-reduce [_ f] (pg-reduce f (seq (set-elements ctx off))))
+  (-reduce [_ f init] (pg-reduce f init (seq (set-elements ctx off))))
+  ecore/IEquiv
+  (-equiv [_ other] (node-equiv ctx off other))
+  ecore/IHash
+  (-hash [_] (node-hasheq ctx off))
+  ecore/IMeta
+  (-meta [_] mm)
+  ecore/IWithMeta
+  (-with-meta [_ m] (->FlatSet ctx off m _h _d))
+  ecore/IPrintWithWriter
+  (-pr-writer [_ w _] (ecore/-write w (pr-str (-rep _)))))
+
+(defmethod print-method FlatVec [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatColVec [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatList [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatBatch [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatMap [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatRecord [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatTagged [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatRow [x w] (ecore/-pr-writer x w nil))
+(defmethod print-method FlatSet [x w] (ecore/-pr-writer x w nil))
+
+)) ; end lg handles
 
 #?(:jank (do
 
@@ -4360,20 +5813,8 @@
 (defmethod print-method FlatRow [x w] (ecore/-pr-writer x w nil))
 (defmethod print-method FlatSet [x w] (ecore/-pr-writer x w nil))
 
-(extend-protocol d/IPlain
-  FlatVec (-plain [h] (unpack h))
-  FlatColVec (-plain [h] (unpack h))
-  FlatList (-plain [h] (unpack h))
-  FlatBatch (-plain [h] (unpack h))
-  FlatMap (-plain [h] (unpack h))
-  FlatRecord (-plain [h] (unpack h))
-  FlatTagged (-plain [h] (unpack h))
-  FlatRow (-plain [h] (unpack h))
-  FlatSet (-plain [h] (unpack h)))
-
 )) ; end jank handles
 
-#?(:cljs (do
 ;; ---------------------------------------------------------------------------
 ;; The ClojureScript handles: the same node walks over the same layout,
 ;; answered through this host's collection protocols. Since the trunk
@@ -4389,12 +5830,11 @@
 ;; (cons-flat & friends below).
 ;; ---------------------------------------------------------------------------
 
-(defn- node-seq-entries [ctx off]
+#?(:cljs (defn- node-seq-entries [ctx off]
   ;; seq-wrapped like seq-of-node: a CLJS -seq must answer nil, not an
   ;; empty LazySeq, for an empty node
-  (seq (map (fn [[k v]] (first (seq (array-map k v)))) (entries-of-node ctx off))))
-
-(deftype FlatVec [ctx off mm ^:mutable _h ^:mutable _d]
+  (seq (map (fn [[k v]] (first (seq (array-map k v)))) (entries-of-node ctx off)))))
+#?(:cljs (deftype FlatVec [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
   (-rep [_] (let [r (vec-rep-of ctx off)]
               (if (some? mm) (MetaVal. r (to-rep mm)) r)))
@@ -4433,8 +5873,8 @@
   (-with-meta [_ m] (->FlatVec ctx off m _h _d))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatColVec [ctx off mm ^:mutable _h ^:mutable _d]
+)
+#?(:cljs (deftype FlatColVec [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
   (-rep [_] (let [r (vec-rep-of ctx off)]
               (if (some? mm) (MetaVal. r (to-rep mm)) r)))
@@ -4473,8 +5913,8 @@
   (-with-meta [_ m] (->FlatColVec ctx off m _h _d))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatList [ctx off mm ^:mutable _h ^:mutable _d]
+)
+#?(:cljs (deftype FlatList [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
   (-rep [_] (let [r (list-rep-of ctx off)]
               (if (some? mm) (MetaVal. r (to-rep mm)) r)))
@@ -4507,8 +5947,8 @@
   (-with-meta [_ m] (->FlatList ctx off m _h _d))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatMap [ctx off mm ^:mutable _h ^:mutable _d]
+)
+#?(:cljs (deftype FlatMap [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
   (-rep [_] (let [r (entries-rep-of (entries-of-node ctx off))]
               (if (some? mm) (MetaVal. r (to-rep mm)) r)))
@@ -4547,8 +5987,8 @@
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatSet [ctx off mm ^:mutable _h ^:mutable _d]
+)
+#?(:cljs (deftype FlatSet [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
   (-rep [_] (let [r (into #{} (map rep-of) (set-elements ctx off))]
               (if (some? mm) (MetaVal. r (to-rep mm)) r)))
@@ -4586,8 +6026,8 @@
   (-with-meta [_ m] (->FlatSet ctx off m _h _d))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatBatch [ctx off mm ^:mutable _h ^:mutable _d]
+)
+#?(:cljs (deftype FlatBatch [ctx off mm ^:mutable _h ^:mutable _d]
   IFlatHandle
   (-rep [_] (let [r (batch-rep-of ctx off)]
               (if (some? mm) (MetaVal. r (to-rep mm)) r)))
@@ -4626,8 +6066,8 @@
   (-with-meta [_ m] (->FlatBatch ctx off m _h _d))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatRow [ctx off row mm ^:mutable _h ^:mutable _d]
+)
+#?(:cljs (deftype FlatRow [ctx off row mm ^:mutable _h ^:mutable _d]
   IFlatHandle
   (-rep [_] (let [r (entries-rep-of (row-entries ctx off row))]
               (if (some? mm) (MetaVal. r (to-rep mm)) r)))
@@ -4668,8 +6108,8 @@
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatTagged [ctx off mm ^:mutable _h ^:mutable _d tkey fp]
+)
+#?(:cljs (deftype FlatTagged [ctx off mm ^:mutable _h ^:mutable _d tkey fp]
   ;; the generic record's marker, as the JVM's and bb's FlatTagged carry
   ;; it: a typed node of a type this reader has no sister for (a changed
   ;; layout's fingerprint) is generic too, not only a 0x2A tagged node
@@ -4715,8 +6155,8 @@
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
   (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
-
-(deftype FlatRecord [ctx off mm ^:mutable _h ^:mutable _d tkey fp]
+)
+#?(:cljs (deftype FlatRecord [ctx off mm ^:mutable _h ^:mutable _d tkey fp]
   IRecordInfo
   (-tkey [_] tkey)
   (-fp [_] fp)
@@ -4762,7 +6202,7 @@
   (-invoke [this k] (-lookup this k))
   (-invoke [this k nf] (-lookup this k nf))
   IPrintWithWriter
-  (-pr-writer [_ w _] (-write w (pr-str (-rep _)))))
+  (-pr-writer [_ w _] (-write w (pr-str (-rep _))))))
 
 ;; --- collection-op completions (flat-all-hosts lane, Nov 16 2026):
 ;; cljs.core's conj / pop / empty / reduce dispatch DIRECTLY to
@@ -4775,13 +6215,12 @@
 ;; host's handles use. Map invocation (IFn) is carried in the map
 ;; deftypes' own bodies above — extend-protocol IFn breaks
 ;; shadow-cljs's IFn method synthesis, measured.
-(defn- cljs-map-conj [h x]
+#?(:cljs (defn- cljs-map-conj [h x]
   (cond (map-entry? x) (assoc-flat h (key x) (val x))
         (vector? x) (assoc-flat h (nth x 0) (nth x 1))
         (map? x) (reduce-kv (fn [m k v] (assoc-flat m k v)) h x)
-        :else (reduce (fn [m e] (assoc-flat m (key e) (val e))) h (seq x))))
-
-(extend-protocol ICollection
+        :else (reduce (fn [m e] (assoc-flat m (key e) (val e))) h (seq x)))))
+#?(:cljs (extend-protocol ICollection
   FlatVec (-conj [h x] (cons-flat h x))
   FlatColVec (-conj [h x] (cons-flat h x))
   FlatList (-conj [h x] (cons-flat h x))
@@ -4790,9 +6229,8 @@
   FlatMap (-conj [h x] (cljs-map-conj h x))
   FlatRecord (-conj [h x] (cljs-map-conj h x))
   FlatTagged (-conj [h x] (cljs-map-conj h x))
-  FlatRow (-conj [h x] (cljs-map-conj h x)))
-
-(extend-protocol IStack
+  FlatRow (-conj [h x] (cljs-map-conj h x))))
+#?(:cljs (extend-protocol IStack
   FlatVec (-peek [h] (let [c (elem-count (.-ctx h) (.-off h))]
                        (when (pos? c) (elem-at (.-ctx h) (.-off h) (dec c)))))
           (-pop [h] (pop-flat h))
@@ -4801,9 +6239,8 @@
              (-pop [h] (pop-flat h))
   FlatBatch (-peek [h] (let [c (elem-count (.-ctx h) (.-off h))]
                          (when (pos? c) (elem-at (.-ctx h) (.-off h) (dec c)))))
-            (-pop [h] (pop-flat h)))
-
-(extend-protocol IEmptyableCollection
+            (-pop [h] (pop-flat h))))
+#?(:cljs (extend-protocol IEmptyableCollection
   FlatVec (-empty [_] [])
   FlatColVec (-empty [_] [])
   FlatList (-empty [_] ())
@@ -4812,20 +6249,17 @@
   FlatRecord (-empty [_] {})
   FlatTagged (-empty [_] {})
   FlatRow (-empty [_] {})
-  FlatSet (-empty [_] #{}))
-
-(extend-protocol IReduce
-  FlatVec (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatColVec (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatList (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatBatch (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatMap (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatRecord (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatTagged (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatRow (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h)))
-  FlatSet (-reduce [h f] (reduce f (seq h))) (-reduce [h f init] (reduce f init (seq h))))
-
-))
+  FlatSet (-empty [_] #{})))
+#?(:cljs (extend-protocol IReduce
+  FlatVec (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatColVec (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatList (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatBatch (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatMap (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatRecord (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatTagged (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatRow (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))
+  FlatSet (-reduce ([h f] (reduce f (seq h))) ([h f init] (reduce f init (seq h))))))
 
 ;; ---------------------------------------------------------------------------
 ;; ---------------------------------------------------------------------------
@@ -4907,9 +6341,14 @@
    case the caller re-packs instead."
   [thunk]
   (try (thunk)
-       (catch #?(:jank Throwable :clj clojure.lang.ExceptionInfo :cljs cljs.core/ExceptionInfo) e
-         (when-not (= ::append-overflow (:type (ex-data e))) (throw e))
-         nil)))
+       ;; :cljs :default, as in eve.dataset.batch: cljs.core/ExceptionInfo
+       ;; names nothing an SCI host evaluating this file can resolve,
+       ;; and the body already discriminates on the ex-data type and
+       ;; rethrows everything else.
+       (catch #?(:jank Throwable :clj clojure.lang.ExceptionInfo :cljs :default :lpy basilisp.lang.exception/ExceptionInfo) e
+         (if (= ::append-overflow (:type (ex-data e)))
+           nil
+           (throw e)))))
 
 (defn- repack
   "The update path of last resort: apply f to the handle's rep and
@@ -4980,7 +6419,7 @@
   (let [ctx (handle-ctx h) off (handle-off h) t (tag-at ctx off) vr (to-rep v)
         n (elem-count ctx off)]
     (cond
-      (or (< i 0) (> i n)) (throw (IndexOutOfBoundsException. (str i)))
+      (or (< i 0) (> i n)) (throw #?(:cljs (js/Error. (str i)) :default (IndexOutOfBoundsException. (str i))))
       (== i n) (cons-flat h v)
       (== t 0x22)
       (or (when (appendable? ctx vr)
@@ -4999,6 +6438,7 @@
       (let [offs (child-offsets-of ctx off)]
         (if (empty? offs)
           (throw #?(:jank (ex-info "Can't pop empty vector" {})
+                    :cljs (js/Error. "Can't pop empty vector")
                     :default (IllegalStateException. "Can't pop empty vector")))
           (or (append-attempt
                (fn [] (let [w (grown-buf ctx)
@@ -5009,6 +6449,7 @@
       (let [offs (child-offsets-of ctx off)]
         (if (empty? offs)
           (throw #?(:jank (ex-info "Can't pop empty list" {})
+                    :cljs (js/Error. "Can't pop empty list")
                     :default (IllegalStateException. "Can't pop empty list")))
           (or (append-attempt
                (fn [] (let [w (grown-buf ctx)
@@ -5018,7 +6459,7 @@
       :else (repack h (fn [r] (pop r))))))
 
 (defn assoc-flat [h k v]
-  (let [ctx (handle-ctx h) off (handle-off h) t (tag-at ctx off) vr (to-rep v)]
+  (let [^Ctx ctx (handle-ctx h) off (handle-off h) t (tag-at ctx off) vr (to-rep v)]
     (cond
       ;; a row, a record, a tagged record: the rep path (a row's assoc
       ;; answers a plain flat map; a record stays a record)
@@ -5057,14 +6498,14 @@
   "The handle reading the packed chunk in bs — the trusted door of
    FORMAT-V1 §10: the header is checked, the nodes are not."
   [^bytes bs]
-  (let [ctx (header-ctx bs false)]
+  (let [^Ctx ctx (header-ctx bs false)]
     (read-value ctx (.-root ctx))))
 
 (defn open-checked
   "The untrusted door of §10 (header checks here; the deep node checks
    are lane C4's eve.flat.check, which this delegates to when present)."
   [^bytes bs]
-  (let [ctx (header-ctx bs true)]
+  (let [^Ctx ctx (header-ctx bs true)]
     (read-value ctx (.-root ctx))))
 
 (defn chunk-bytes
@@ -5168,7 +6609,7 @@
         (unpack (open x))
         x))
     (flat-handle? x)
-    (let [ctx (handle-ctx x)]
+    (let [^Ctx ctx (handle-ctx x)]
       (swap! (.-decodes ctx) inc)
       (let [v (if (satisfies? IRowHandle x)
                 (materialize-row ctx (handle-off x) (-row-index x))
@@ -5183,8 +6624,7 @@
 
 ;; --- the typed-array handoff (ClojureScript's zero-copy column view) --
 
-#?(:cljs (do
-(defn- column-typed-array [ctx col]
+#?(:cljs (defn- column-typed-array [ctx col]
   (when (:valid col)
     (throw (ex-info "flat chunk: a column with a validity bitmap has no dense typed view"
                     {:type ::no-dense-view :kind (:kind col)})))
@@ -5197,9 +6637,8 @@
       17 (js/Uint8Array. buf base n)
       18 (js/Uint16Array. buf base n)
       (throw (ex-info "flat chunk: no dense typed view for this column kind"
-                      {:type ::no-dense-view :kind (:kind col)})))))
-
-(defn column-view
+                      {:type ::no-dense-view :kind (:kind col)}))))))
+#?(:cljs (defn column-view
   "The dense typed array over a column of a flat chunk — zero copy,
    a view on the chunk's own buffer (the Node form of the §5/§8
    zero-copy handoff at chunk scope). One argument: the root is a COL
@@ -5223,5 +6662,4 @@
                                :else (recur (inc i))))]
        (when (neg? i)
          (throw (ex-info "flat chunk: no such field" {:type ::no-field :field field})))
-       (column-typed-array ctx (nth @(:cols bp) i))))))
-))
+       (column-typed-array ctx (nth @(:cols bp) i)))))))
