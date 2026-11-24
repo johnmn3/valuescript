@@ -1,0 +1,12 @@
+:mm [-2 9]
+:fib 12586269025
+:arity2 [8 40]
+:short-call [3 2 nil]
+:short-call-long [3 2 3]
+:nonlit [4 5]
+:norecur 7
+:hinted 6
+:anon [2 1]
+:as-param [2 1 [2 1]]
+:fib-seq-arg 55
+CNT-100k ms 484 allocs 586267 r 300000
