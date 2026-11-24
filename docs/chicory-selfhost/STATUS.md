@@ -22,6 +22,35 @@ The agent's A/B ran the front directly with VSROOT set in its shell. Through `ao
 After both, with VSROOT unset in the calling shell: `aot/out/vs test -v main_test` — **PASS (203 passed, 0 failed)**,
 `VS-TEST: files=1 pass=1 fail=0 walled=0`, 97 s at load 5.5 (bin/vs: PASS, 49 s at load 0.1, 1:20–1:21 AM ET).
 
+## vs.main — the run engine: the interpreter tier with promotion, measured (BUILD-CUTOVER §5b R3; 2026-11-24 2:19 AM ET)
+
+Branch `wip/vs-main-6` (from `cfdacfb299`, `03dc191258` merged). `vs.main.build/program-argv` runs a linked program on
+the interpreter tier — `vs-aot --ir` for the module's IR (cached by content), `vs-interp --promote N --wasm <module>`
+(VS_PROMOTE, default 1000: the background native build swaps hot functions in) — or on the native build (`vs-aot`);
+`VS_RUN_ENGINE=interp|native` selects. A test that traps on the interpreter is run again natively with `--names`, and
+the verdict reads THE TRAP REPORT's innermost frame as wasmtime writes it: `WALLED(run trap: <unknown>!trap-test/f)`,
+the bash's bytes.
+
+| measured                                                                         | bash    | native build    | interpreter + promotion                              | when (ET), load   |
+| -------------------------------------------------------------------------------- | ------- | --------------- | ---------------------------------------------------- | ----------------- |
+| per file, the 12 cold files (engine time; each engine its own pre-warmed cache)  | 24.2 s  | 178.3 s         | 94.4 s (+109.8 s of background builds past the runs) | 1:24–1:32 AM, 3–5 |
+| suite wall, `vs test` --jobs 1 over 12 files no engine had built (compile incl.) | 241.6 s | 295.7 s (1.22×) | 294.5 s (1.22×)                                      | 1:38–1:53 AM, 1–3 |
+
+Per file the interpreter halves the engine time, but its background builds outlive the runs and share the cores with
+the next file's compile, so the suite wall is a tie. Defaults: `vs test` takes the interpreter (the tie and §5b R3);
+`vs run` the native build — vs-interp's background build writes vs-aot's progress lines (`vs-aot: building module …
+ahead of time`) on the program's stderr, which `vs run`'s stderr parity with the bash cannot carry (vs-interp.c's
+builder dup2s only stdout). **Projected suite wall** from the measured suite-level ratio and the cited price (prices.tsv
+`suite` 4,800 s): ≈ 1.22 × 4,800 ≈ 5,900 s for either engine.
+
+**A/B on this front** (group 5's conditions; tests on the interpreter): the 17 named and 6 option argvs **23/23
+byte-equal** (1:55–2:15 AM ET, load 1.6–2.1); `--rebank` receipt and a red suite's refusal equal; the trap verdict
+equal; `aot/out/vs test -v` nested_anon_fn and main_test with VSROOT unset equal to bin/vs (2:15–2:18 AM ET).
+
+Not in this unit: THE LIBRARY STREAM (measured gain: main_test's compile 114 → 33 s, main_hosts_test 105 → 22 s; the
+other 15 named files under its floor); the served Java prelude and the served compile's source map — none of the 17
+named tests is served by them (eve_stream_decide on each, VS_EVE_STREAM unset: `none` for every one; no clock reading taken).
+
 ## vs.main group 5 — `vs test` natively (BUILD-CUTOVER §5a group 5; 2026-11-24 1:16 AM ET)
 
 Branch `wip/vs-main-5` (from `6cd7833751`). `src/vs/main/test.vs` (`vs.main.test`): test_mode, test_one, test_leg,

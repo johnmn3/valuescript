@@ -163,6 +163,38 @@
   (native-build! ctx module)
   (h/proc-run (vec (concat [(aot ctx)] loader-opts [module] args)) opts))
 
+(defn interp
+  "The interpreter tier: VS_INTERP, else vs-interp beside the native launcher."
+  [ctx]
+  (or (env ctx "VS_INTERP") (str (fs/dirname (aot ctx)) "/vs-interp")))
+
+(defn run-engine
+  "VS_RUN_ENGINE: `interp` (the interpreter tier with promotion) or `native` (the native build, then its run); else
+   `dflt`. MEASURED (2026-11-24 1:38–1:53 AM ET, load 1.0–3.3, 12 suite files no engine had built, `vs test` --jobs 1,
+   each engine over its own hard-linked copy of the object cache): bash 241.6 s, native 295.7 s, interp with promotion
+   294.5 s — a tie, so `vs test` takes the interpreter (BUILD-CUTOVER §5b R3) and `vs run` the native build: vs-interp's
+   background build writes vs-aot's progress lines on the program's stderr (`vs-aot: building module … ahead of time`),
+   which `vs run`'s stderr parity with the bash cannot carry."
+  [ctx dflt]
+  (let [e (env ctx "VS_RUN_ENGINE")] (if (contains? #{"interp" "native"} e) e dflt)))
+
+(defn program-argv
+  "The argv that runs a linked program `module` with the loader options `opts` (`--dir` pairs, `--env`, `--names`) and
+   the program's arguments: on the interpreter tier (BUILD-CUTOVER §5b R3) `<vs-interp> --promote N --wasm <module>
+   <--dir pairs> <ir> <module> <args>` — the module's IR by `<aot> --ir` (translated once, cached by content), run at once
+   interpreted, a function hot past N calls and back-edges (VS_PROMOTE, default 1000) starting the background native
+   build that swaps the hot functions in; else, and for options vs-interp does not take (`--env`, `--names`), on the
+   native engine, `<aot> <opts> <module> <args>` (vs-aot builds the module's object on its first run)."
+  [ctx opts module args dflt]
+  (let [dirs-only (loop [o (seq opts)] (cond (nil? o) true (= "--dir" (first o)) (recur (nnext o)) :else false))
+        ir (when (and dirs-only (= "interp" (run-engine ctx dflt)))
+             (let [r (h/proc-run [(aot ctx) "--ir" module] {:out :capture :err :capture :in :null})
+                   p (str/trim (or (:out r) ""))]
+               (when (and (= 0 (:exit r)) (not= p "")) p)))]
+    (if ir
+      (vec (concat [(interp ctx) "--promote" (or (env ctx "VS_PROMOTE") "1000") "--wasm" module] opts [ir module] args))
+      (vec (concat [(aot ctx)] opts [module] args)))))
+
 (defn guest-env-args
   "guest_env_args: --env pairs of the switches the guest reads with System/getenv, each only when set: VS_UNI_FRAME,
    then THE COMPILER'S SWITCHES (scripts/mesh-fast GUEST_SWITCHES)."
