@@ -7,6 +7,18 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## The two native harnesses, run with wasm-tools installed (coordinator, 10:18 AM ET, 2026-11-24)
+
+C4's last-gap section (below) left `aot/test/run` and `embed-ab` unrun for want of wasm-tools. Installed: wasm-tools
+1.263.0 (the Bytecode Alliance release, the version `test/embed/warm.wat` names) at /usr/local/bin. On the merged tip
+`6843e538c5`, private VS_AOT_CACHE:
+
+- `aot/out/test-run` (all cases, every tier against wasmtime): **111 passed, 0 failed**. One skip, named: `tablecopy` on
+  the native/mixed/promoted tiers — `emit-c: not compiled: opcode TABLE_COPY in function 5` (ModC's named refusal, §1 of
+  BUILD-CUTOVER: table.init/copy); the interpreted tier passes it.
+- `aot/out/embed-ab --cold` (vs-embed-native against vs-embed on wasmtime, every record built): **ROWS MATCH** —
+  spawn/xcall, the kernel row (kload, kcall, kecall), traps and the cross-module exception included.
+
 ## C4's last gap closed: a new record runs on the interpreter tier at once — 0.87 ms to its first execution natively, wasmtime 1.46 ms (4:39–5:05 AM ET, 2026-11-24)
 
 Branch `native-c4b` (from `d2f73c93a9`). This box: 4 cores, another agent running; one-minute load 0.6–4.8 across the
