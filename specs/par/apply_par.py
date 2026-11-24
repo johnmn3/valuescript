@@ -215,3 +215,41 @@ if "GUEST_SWITCHES=(VS_PAR VS_PAR_TRACE VS_ROW " not in t:
     if t.count(a) != 1: sys.exit("vs-wasm-leg anchor")
     t = t.replace(a, "GUEST_SWITCHES=(VS_PAR VS_PAR_TRACE VS_ROW VS_ROW_TRACE ")
     open(q, "w").write(t); print("vs-wasm-leg: switches forwarded")
+# ── PAR-HOFDATA: F1's purity gate reads a seq consumer's DATA arguments as data ──
+# f1-kids-purity judged every argument of a clojure.core hof (map, reduce, …) as a fn that will be called
+# (f1-arg-purity), so the COLLECTION argument — a local such as a defn's param — read "unknown", and any defn whose body
+# folds over its parameter, e.g. (defn line-sum [line] (reduce + 0 (map int line))), was never a pure step. MEASURED
+# 2026-11-24 on the PAR pair 9a03b5f1 (wpar/probes/diag_lines.vs, 4 workers): (reduce + 0 (map count lines)) spawned 16
+# units, (reduce + 0 (map line-sum lines)) spawned 0. Now the arguments a consumer never calls (the colls of map / filter /
+# remove / keep / mapcat / reduce …, reduce's init, transduce's init and coll, the last of into / sequence / sort) are
+# judged as values (f1-purity: a local read is pure, a call is judged as a call); the fn positions keep f1-arg-purity.
+s = open(p).read(); M2 = ";; PAR-HOFDATA (grok/par-fused-reduce, box 2026-11-24)"
+if M2 not in s:
+    rep("""(defn f1-call-purity [f h locals ns]""", M2 + """: the first argument index a consumer never calls
+(defn f1-hof-data-from [nm n]
+  (cond
+    (or (= nm "map") (= nm "mapv") (= nm "filter") (= nm "filterv") (= nm "remove") (= nm "keep") (= nm "mapcat")
+        (= nm "map-indexed") (= nm "keep-indexed") (= nm "reduce") (= nm "reduce-kv") (= nm "some") (= nm "every?")
+        (= nm "not-any?") (= nm "not-every?") (= nm "sort-by") (= nm "group-by") (= nm "partition-by")
+        (= nm "take-while") (= nm "drop-while") (= nm "run!") (= nm "apply")) 2
+    (= nm "transduce") 3
+    (or (= nm "into") (= nm "sequence") (= nm "sort")) (- n 1)
+    :else n))
+(defn f1-hof-kids-purity [f nm locals ns]
+  (let [n (form-count f)
+        d (f1-hof-data-from nm n)]
+    (loop [i 1 v "pure"]
+      (if (< i n)
+        (let [x (form-nth f i)
+              v2 (f1-join v (if (< i d) (f1-arg-purity x locals ns) (f1-purity x locals ns)))]
+          (if (= v2 "impure") "impure" (recur (+ i 1) v2)))
+        v))))
+(defn f1-call-purity [f h locals ns]""")
+    rep("""            (f1-kids-purity f 1 locals ns (if (nil? q) false
+                                              (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false)))""",
+        """            (if (if (nil? q) false (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false))
+              (f1-hof-kids-purity f (substring-from q 13) locals ns)
+              (f1-kids-purity f 1 locals ns false))""")
+    open(p, "w").write(s); print("analyzer: PAR-HOFDATA applied")
+else:
+    print("analyzer: PAR-HOFDATA already applied")
