@@ -1,9 +1,79 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-23, 5:14 PM ET (the section below); before it, 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-23, 7:31 PM ET (the section below); before it, 5:14 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## C2: the incremental native build — a records-only landing's builder rebuilds in 81 s instead of 254 s (5ddb471716)
+
+The operator's C2 choice ("Incremental static", BUILD-CUTOVER §5) and the follow-up ("maybe they should be grouped by
+namespace... a better seam along which to define module level, for fast loading") — built and measured. This box,
+2026-11-23, 7:24–7:31 PM ET: gcc 13.3.0, 4 CPUs, 4 cc jobs, the vs.main agent's builds running beside it (load 2.4–5.3),
+a fresh vs-aot cache (`VS_AOT_CACHE`), the three landed builders as `git show <commit>:src/vs/kernel/wasm/…` gives them
+(`valuescript.wasm` + its `.names`): CP12 `bc6405e131`, CP13 `638058130e` (a records-only landing), CP14 `d927c93e35`
+(a kernel landing; the builder on this branch).
+
+**What was built** (`5ddb471716`). A module with the link's names file beside it is emitted named (`ModC --names`):
+- a defined function is the symbol of its label (`F_<mangled label>`, an ordinal on a repeated label, `U_<index>`
+  unnamed); a global `pl:init` fills from a literal (`memory.init` of a segment, then the `global.set` within 6
+  instructions) is `G_<hash of the segment's bytes and those instructions>`; a data segment is `D_<hash of its bytes>`;
+  the indices they stand for (ref.func's, the globals' offsets, the segments') are `extern const`s the main file defines;
+- files: the main file (every prototype, the constants, the data, the tail), one file per namespace — the label's part
+  before `/` — cut into stable hash buckets of about 16 functions, and one per giant function. Each file carries exactly
+  the declarations its bodies use, sorted; there is no shared header, so a file's text alone decides its object;
+- vs-aot: `<stem>.names` joins the key and goes to the emitter; a named build's objects live in
+  `<cache>/.objects/<host>.<recipe8>/<sha256 of vsmod.h, the recipe and the file's text>.o` — a hit is linked from
+  there, a miss compiled and published by rename. `aot/test/run.c`: 111 passed, 0 failed in default mode and with
+  `VS_TEST_NAMED=1` (every case named: three namespaces, repeated labels, unnamed indices).
+
+**Measured** (vs-aot's own lines):
+
+| build | files | compiled | from the object cache | emit | compile | link | wall |
+|---|---|---|---|---|---|---|---|
+| CP12, cold | 974 | 974 | 0 | 12.3 s | 240.7 s | 0.55 s | **253.6 s** |
+| CP13 after CP12 (records-only landing) | 974 | 189 | 785 | 10.5 s | 70.2 s | 0.56 s | **81.3 s** |
+| CP14 after CP13 (kernel landing) | 974 | 3 | 971 | 9.1 s | 15.2 s | 0.61 s | **25.1 s** |
+
+CP14's three changed files: the main file (8.9 MB — the data, the constants and the tail change with every landing)
+and two bundles. CP13's 189: the main file, both giants (`pl:init`, `invoke/d1`: they grow with every definition) and 186
+bundles — 88 in vs.core (of its 128 buckets), 34 in no namespace, 26 in vs.analyzer, 16 in vs.wasm.backend, 22 elsewhere.
+The scratch measurement on the wasm alone had predicted 784 unchanged files; the build reused 785.
+
+**The named builder runs as the indexed one does.** CP14 named, CP14 indexed (vs-aot's existing object for the same
+module) and wasmtime 45.0.1, `count p.vs`: output identical (md5 `1dcca233…`), exit 0; `compile pair w0:1000000 p.vs`:
+the same 12 files, every sha256 identical, stdout identical. Seven alternating rounds (load 2.5):
+
+| verb | named | indexed | wasmtime |
+|---|---|---|---|
+| `count p.vs` | 249–271 ms, median 259 | 253–318 ms, median 263 | 549–608 ms, median 562 |
+| `compile pair w0:1000000 p.vs` | 460–561 ms, median 506 | 486–556 ms, median 511 | — |
+
+The `extern const` loads cost nothing measurable.
+
+**Why globals are named by their literal** (scratch tool `Ns.java` over the CP12 and CP13 builders, the same rounds).
+With functions keyed by label + ordinal and calls written as callee labels, 77.5 % of bodies were identical: in 4,093 of
+the changed functions the first difference was a global's index (9,604 → 9,622 globals; a landing inserts them
+mid-list). 8,924 globals are set by `pl:init` alone, each from the literal it interns — so the literal is the global's
+name. Naming globals by their first user instead made it worse (72.5 %); by their literal, 98.9 % of bodies are
+identical (94.8 % of instructions — the rest is mostly the two giants). Grouping, by the code in unchanged files:
+buckets of ~16 keep 77.7 %, ~32 68.2 %, ~64 57.4 %, whole namespaces 31.1 % — so the namespace is the grouping and the
+loading seam, and the hash bucket is the compile unit.
+
+**CORRECTION, banked.** The section below says 82.2 % of bodies survive CP12 → CP13 "once calls name their callee". The
+tool behind that number kept one body per repeated name (5,291 of the names file's 15,456 labels repeat), so it compared
+arbitrary members of a repeated name. With an ordinal per repeat the figure is 77.5 % (calls named, globals by index),
+and 98.9 % with globals named as above. CP13 → CP14 stays ~100 %.
+
+**What still changes, and the next levers** (not built):
+- vs.core's 88 changed buckets hold ~100 changed functions whose difference is an `i32.const` moving by 2 before a
+  `program/leg:utility.closure-N` call: a closure's row in the table (slots hold the link's shared stubs, `ROW/clo-N`,
+  `ROW/miss-N`, so the slot's occupant does not name the row). Naming them needs the row's name — the pool THE LINK
+  writes into the image (boot.vs §5) or a rows file beside the names file.
+- The giants, 36 s and 27 s of compile each (measured alone, STATUS "The build's cost was two functions"), are on every
+  records-only landing's critical path; `pl:init` runs once per process.
+- The object cache grows without bound (1,166 objects, after three builds); no collection yet.
+- The namespace as the *load* unit (a `.so` per namespace) is the next step of the operator's direction; it is not built.
 
 ## C2's direction, measured: keep THE LINK and make the native compile incremental; load records dynamically only for edits
 
