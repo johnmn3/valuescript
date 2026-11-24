@@ -97,3 +97,15 @@ No bar is claimed. vanilla_stream.vs at m5 is ~7,000 ns/row (honest unarmed) bef
   ancestors of the tip, so neither is carried.
 - Every number above is from the old base's box-local pairs; none is a -z measurement.
 - Open, unchanged: calm-gated m5 rows, the VS_PAR=0 4w parallelism explanation, scaling past ~2x.
+
+## Open item: the VS_PAR=0 4w speedup, explained by reading the source (2026-11-24 1:25 PM ET)
+
+vanilla_stream.vs's site is `(reduce merge-stats {} (map fold-chunk (partition-all chunk-lines lines)))` with `lines`
+a unit def `(str/split-lines text)` and `text` a unit def `(slurp file)`. That is exactly F6 DIRECT arm A'
+(analyzer.vs `f6-direct-a-site`, the F6 DIRECT note above `f6-direct-l2`). With VS_F6 on, A' rewrites the site to
+`vs.core/prog-h-fold-site` over LineRange chunks of the text, one fold-engine unit per chunk, so the site is parallel
+with or without PAR. The VS_PAR=0 4w row was taken with F6 on, which is why it was already parallel. PAR is not what
+fired there. On this program the honest PAR A/B is under VS_F6=0 (VS_ROW unset): F6 then leaves the site as written,
+and the only parallel path is PAR's, over `(vec (partition-all n lines))`. The par_collatz / par_lines probes are not
+A' shapes (no partition-all over a split-lines def; F is not a unit-def chunk fold), so their VS_PAR=0 rows are
+sequential. That matches collatz: VS_PAR=0 4w 34,309 ms against PAR 1w 34,192 ms.
