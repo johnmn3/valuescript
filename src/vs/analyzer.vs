@@ -4664,7 +4664,7 @@
 ;; outside it. It reads any reducer over a local transient (no program's wording), and it is how the direct fold walk's
 ;; arm A proves a chunk fn pure (f6-direct-a-site -> rd-f1-site -> f1-site's step gate); without it every such site is
 ;; refused. It arrived with the row fold's pair (PAIR13-ROWF1); the row fold is deleted, this rule is not its.
-(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts f1-step-kind f1-step-pure? f1-thread-form? f1-thread-last-expand)
+(declare agg-defs f6-direct-def-ent f6-direct-flag? f6-row-defn-parts f1-step-kind f1-step-pure? f1-thread-form? f1-thread-last-expand par-wide)
 (defn f1-tl-mut-name [nm]
   (cond (= nm "assoc!") "assoc" (= nm "conj!") "conj" (= nm "dissoc!") "dissoc" (= nm "disj!") "disj" :else nil))
 ;; x with every (assoc!|conj!|dissoc!|disj! ACC …) of clojure.core's, ACC the bare symbol named acc, spelled as its
@@ -4792,9 +4792,14 @@
         (let [q (f1-qname h ns)
               v (f1-qverdict q)]
           (if (= v "pure")
-            (if (if (nil? q) false (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false))
+            ;; PAR-HOFDATA's widened judging is PAR-local: it applies only while par-site? holds
+            ;; par-wide (below). Every other purity consumer — F1's fusion gates, F6's gates, the
+            ;; transient-local fold — gets the pre-HOFDATA call verbatim, so the default path's
+            ;; verdicts are the tip's own (the widening fused fold-chunk on the default path:
+            ;; vanilla fold 34 ms -> 1,541 ms at v500k, perf-eval EVAL.md).
+            (if (if (deref par-wide) (if (nil? q) false (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false)) false)
               (f1-hof-kids-purity f (substring-from q 13) locals ns)
-              (f1-kids-purity f 1 locals ns false))
+              (f1-kids-purity f 1 locals ns (if (nil? q) false (if (string-starts-with? q "clojure.core/") (f1-hof? (substring-from q 13)) false))))
             v)))))
 ;; f in value position: "pure" | "impure" | "unknown". A symbol read is pure (a fn read is not a call of it).
 (defn f1-purity [f locals ns]
@@ -5656,6 +5661,9 @@
 (defn par-trace! [msg] (if (par-trace?) (println (str "VS_PAR " msg)) nil))
 ;; true while PAR's own inner sites are lowered: F1 lowers them as written, they are never wrapped again
 (def par-inner (atom false))
+;; par-wide: held only by par-site? while it judges a site's steps; f1-call-purity reads it to
+;; decide whether PAR-HOFDATA's widened data-position judging applies (see there).
+(def par-wide (atom false))
 (defn par-s [nm] (vs.reader-host/sym nm nil))
 (defn par-c [nm] (vs.reader-host/sym nm "clojure.core"))
 (defn par-v [nm] (vs.reader-host/sym nm "vs.core"))
@@ -5713,8 +5721,12 @@
           m (form-count fns)]
       (if (< m 1)
         false
-        (loop [i 0]
-          (if (< i m) (if (f1-step-pure? (form-nth fns i) locals ns) (recur (+ i 1)) false) true))))
+        (let [old (deref par-wide)]
+          (reset! par-wide true)
+          (let [r (loop [i 0]
+                    (if (< i m) (if (f1-step-pure? (form-nth fns i) locals ns) (recur (+ i 1)) false) true))]
+            (reset! par-wide old)
+            r))))
     false))
 ;; the engine's go test: not on a worker, more than one processor, a counted seed of more than mn elements
 (defn par-go [ps mn]

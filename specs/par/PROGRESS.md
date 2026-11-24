@@ -205,3 +205,46 @@ fold-chunk's verdict with and without the widening) are therefore being taken at
 analysis itself, in a fast-loop session with the port's delta forms loaded over the tip's
 image — verdict-level evidence, no pair required.
 
+## PAR-HOFDATA gated PAR-locally — the redesign (2026-11-24)
+
+The perf-eval verdict (specs/perf-eval/EVAL.md, origin/perf-eval): with every lane switch
+off, HOFDATA alone took vanilla's fold from the base builder's 34 ms to 1,541 ms at v500k
+(m5 225-395 ms -> 17,949 ms); F1 judged fold-chunk pure, fused it, its emitted form grew
+3,129 B -> 255,831 B, arm A' no longer took the site, and vanilla's compile went 20 s ->
+192 s. The widening lived in f1-call-purity, the purity inference every consumer shares —
+F1's fusion gates, F6's gates, the transient-local fold — so a judging rule written for
+PAR's site analysis silently rewired the default path. Attribution there was by elimination
+(HOFDATA has no switch); the mechanism is confirmed in the source here: f1-hof-kids-purity
+is called from exactly one place, f1-call-purity's pure-core-hof branch.
+
+The fix (this commit, src/vs/analyzer.vs): the widened judging is gated behind a par-wide
+atom that only par-site? holds, set around its step loop with the same save/restore pattern
+par-inner already uses. With the flag down, f1-call-purity's branch is the pre-HOFDATA call
+verbatim — (f1-kids-purity f 1 locals ns <the tip's own hof? expression>) — so every
+non-PAR verdict is the tip's own BY CONSTRUCTION, not by re-measurement: fold-chunk is
+exactly as pure as the tip judges it, F1 does not fuse it, A' keeps vanilla's site. With
+the flag up (only while PAR judges a candidate site's steps), the widened data-position
+judging applies, so PAR keeps the reach HOFDATA was written for (a defn step folding over
+its own parameter — the line-sum shape). f1-step-pure?'s other callers (F1's gates, F6's)
+never hold the flag and are unaffected.
+
+Verification state, honestly: the edited file parses to 1,164 top-level forms (baseline
+1,163 + the par-wide def) and the three edited forms read back as intended. Pair-level
+verification is owed at stream 1's landing, because this tree currently cannot build a
+pair at all (the kernel-export inconsistency above) — the numbers to answer for are the
+eval's: default-path vanilla fold and compile wall with the fix must read at the base
+builder's rows (34 ms / 20 s class), and PAR's rows under VS_F6=0 must hold where they
+fired before. The alternative the eval lane is carrying, pair 2 (HOFDATA reverted whole),
+trades the line-sum reach away entirely; this gating keeps it, at the price of one atom
+read per purity call.
+
+The session route was attempted for verdict-level evidence and stopped: the dev session's
+exec protocol does not surface eval'd forms' results or prints in a readable row (V/T/P/D
+records only), (in-ns ...) enters a fresh empty namespace rather than the image's populated
+one, and reader-host names the analyzer declares (make-list) do not resolve in eval'd
+forms. Three probe drivers' worth of rows are on J (~/par-probe*.log) if stream 1 wants
+the archaeology. Item 4 (scaling pricing) rests on the measurements already banked: the
+AB seat's one-builder A/B (m5 4w/1w 2.55x over 20 units; v500k's 1.80x is its 2-unit
+bound) and the eval's hot-load rows (inconclusive at load1 30-35). No further pricing is
+possible from this lane until a pair can be built on this tree.
+
