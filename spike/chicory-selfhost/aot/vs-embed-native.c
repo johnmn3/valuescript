@@ -16,10 +16,15 @@
  * loader's ops are this embedder's (ABI §6): ecall, call, spawn, xcall, kload, kcall, kecall — rows L, R, X, D, the
  * same text as vs-embed's (timing fields aside).
  *
- * A record (a session module m<k>.wasm, or a kernel record) is compiled natively at its load: the bytes' sha256 and the
- * toolchain id give vs-aot's cache key; a miss is emitted to C by the resident emitter (a child process of this
- * binary, `--emitd`, hosting Endive's parser + ModC in one JVM through JNI — no JVM start per record), compiled by cc
- * with vs-aot's flags into <cache>/<key>/<host>.<recipe8>/module.so, then dlopen'd. Each import resolves by ABI §3's rule, in order:
+ * A record (a session module m<k>.wasm, or a kernel record): the bytes' sha256 and the toolchain id give vs-aot's cache
+ * key, and a record whose native object is there is dlopen'd. One that is not — a record THE SESSION just emitted —
+ * runs at once on the interpreter tier (VS_RECORD_TIER=interp, the default): its IR is ModI's translation by the
+ * resident emitter (a child process of this binary, `--emitd`, hosting Endive's parser, ModI and ModC in one JVM
+ * through JNI — no JVM start per record), read and run by vs-interp.c; a function of it that gets hot (VS_PROMOTE calls
+ * + back-edges, default 1000) starts its native build in the background, and is swapped to native code when the
+ * object is loaded (rec_add_interp, below). The native build — at the load under VS_RECORD_TIER=native, or for a
+ * record not interpretable — is the resident emitter's C, compiled by cc with vs-aot's flags into
+ * <cache>/<key>/<host>.<recipe8>/module.so, then dlopen'd. Each import resolves by ABI §3's rule, in order:
  * env.memory the image's memory; `c.<name>` the image's export <name>; any other `<mod>.<name>` the image's export of
  * that whole name, else its leg row in the sealed symtab → the image's `f<index>`; a leaf global `l.<leaf>` through the
  * image's ThreadUnsafeLoadScratch and vs.load.intern when it has them; a function nothing supplies a named trap stub
@@ -40,6 +45,7 @@
 #include "vs-load.c"
 #undef vs_trap
 #include <jni.h>
+#include <poll.h>
 #include <spawn.h>
 #include <stdarg.h>
 #include <sys/resource.h>
@@ -68,6 +74,7 @@ typedef struct thr {
   int has_image;               /* the session thread: the image instance runs here */
   vs_inst *inst[MAXREC];
   char have[MAXREC];
+  struct imod *im[MAXREC];     /* a record on the interpreter tier: this thread's module (its contexts copy the instance) */
 } thr_t;
 static __thread thr_t *cur_thr;
 
@@ -78,6 +85,11 @@ __attribute__((visibility("default"))) void vs_trap(vs_inst *I, const char *what
   h->trapped = 1;
   thread_exit(I, 134);
 }
+
+/* the interpreter tier (vs-interp.c: its interpreter, IR reader and promotion, on this runtime): a record compiled
+ * for the first time runs at once from its IR, and its native object is built in the background when it gets hot */
+#define VS_INTERP_LIB
+#include "vs-interp.c"
 
 /* ── rows ──────────────────────────────────────────────────────────────────────────────────────────────────── */
 static pthread_mutex_t out_mu = PTHREAD_MUTEX_INITIALIZER;
@@ -290,9 +302,10 @@ typedef struct {
   long long t_cc;
   char *why;
 } bjob_t;
-static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
+/* the key alone: the bytes' sha, the object's place, whether it is there */
+static void rb_key(const uint8_t *b, size_t n, bjob_t *j, char key[65]) {
   sha256_t s;
-  char key_in[256], key[65], in[4500], cfile[4500];
+  char key_in[256];
   memset(j, 0, sizeof *j);
   sha_init(&s);
   sha_add(&s, b, n);
@@ -304,6 +317,10 @@ static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
   snprintf(j->dir, sizeof j->dir, "%s/%s/%s", cache_dir, key, hostrecipe);
   snprintf(j->so, sizeof j->so, "%s/module.so", j->dir);
   j->bt.hit = access(j->so, R_OK) == 0;
+}
+static void rb_begin(const uint8_t *b, size_t n, bjob_t *j) {
+  char key[65], in[4500], cfile[4500];
+  rb_key(b, n, j, key);
   if (j->bt.hit) return;
   pthread_mutex_lock(&emit_mu);
   snprintf(j->tmp, sizeof j->tmp, "%s/%s.tmp.%d.%ld", cache_dir, key, (int) getpid(), ++build_seq);
@@ -368,6 +385,33 @@ static char *rec_build(const uint8_t *b, size_t n, char *so, size_t socap, build
   for (int i = 0; i < nprebuilt; i++)
     if (!strcmp(prebuilt[i].sha, bt->sha)) { *bt = prebuilt[i].bt; prebuilt[i].sha[0] = 0; break; }
   return w;
+}
+/* A record's IR (the interpreter tier's, ModI's — exactly vs-aot --ir's translation) from the resident emitter:
+ * `ir <in.wasm>` out, `ok <parse us> <translate us> <n>` + n bytes back (`refused <why>` / `failed <why>`). The bytes
+ * are the caller's (malloc'd); 0 and the reason in *why when there are none. */
+static uint8_t *ir_emit(const char *in, size_t *n, long long *ns, char **why) {
+  char ans[2048];
+  uint8_t *b = NULL;
+  long long t0 = now_ns();
+  pthread_mutex_lock(&emit_mu);
+  int okw = fprintf(emitd_in, "ir %s\n", in) > 0 && fflush(emitd_in) == 0;
+  char *got = okw ? fgets(ans, sizeof ans, emitd_out) : NULL;
+  long long pu, tu;
+  size_t len = 0;
+  if (got && sscanf(ans, "ok %lld %lld %zu", &pu, &tu, &len) == 3) {
+    b = malloc(len ? len : 1);
+    if (fread(b, 1, len, emitd_out) != len) { free(b); b = NULL; got = NULL; }
+  }
+  pthread_mutex_unlock(&emit_mu);
+  *ns = now_ns() - t0;
+  *n = len;
+  if (b) return b;
+  if (!got) *why = strdup("ir: the resident emitter is gone");
+  else {
+    for (char *p = ans; *p; p++) if (*p == '\n') *p = 0;
+    if (asprintf(why, "ir: %s", ans) < 0) *why = strdup("ir");
+  }
+  return NULL;
 }
 
 /* ── the resident emitter (`--emitd <classpath> <libjvm>`): Endive's parser + ModC in one JVM, driven through JNI.
@@ -453,23 +497,81 @@ static void *emitd_thread(void *arg) {
   jmethodID write = (*e)->GetMethodID(e, modc, "write", "(Ljava/nio/file/Path;)J");
   jmethodID get = (*e)->GetStaticMethodID(e, paths, "get", "(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;");
   if (!parse || !ctor || !split || !emit || !write || !get) { fprintf(stderr, "vs-embed-native emitd: methods missing\n"); A->rc = 70; return NULL; }
-  /* warm-up: the parser's and the emitter's first runs pay class loading and the JIT's first tiers */
-  const char *wn = getenv("VS_EMBED_NATIVE_WARM");
-  int nwarm = wn ? atoi(wn) : 20;
-  for (int w = 0; w < nwarm; w++) {
-    (*e)->PushLocalFrame(e, 16);
-    jbyteArray a = (*e)->NewByteArray(e, sizeof WARM);
-    (*e)->SetByteArrayRegion(e, a, 0, sizeof WARM, (const jbyte *) WARM);
-    jobject wm = (*e)->CallStaticObjectMethod(e, parser, parse, a);
-    jobject mc = wm ? (*e)->NewObject(e, modc, ctor, wm) : NULL;
-    if (mc) (*e)->CallObjectMethod(e, mc, emit);
-    if ((*e)->ExceptionCheck(e)) (*e)->ExceptionClear(e);
-    (*e)->PopLocalFrame(e, NULL);
-  }
-  fprintf(stderr, "vs-embed-native: emitter ready: JVM %lld ms, warm-up %d × %zu B %lld ms\n", (tj1 - tj0) / 1000000, nwarm,
-          sizeof WARM, (now_ns() - tj1) / 1000000);
+  /* the interpreter tier's translator, ModI (the same classes vs-aot --ir compiles: every .java of the module compiler) */
+  jclass modi = (*e)->FindClass(e, "spike/modc/ModI");
+  jclass unsi = modi ? (*e)->FindClass(e, "spike/modc/ModI$Unsupported") : NULL;
+  if (!modi || !unsi) { fprintf(stderr, "vs-embed-native emitd: classes missing (%s)\n", A->cp); A->rc = 70; return NULL; }
+  modi = (*e)->NewGlobalRef(e, modi);
+  unsi = (*e)->NewGlobalRef(e, unsi);
+  jmethodID ictor = (*e)->GetMethodID(e, modi, "<init>", "(Lrun/endive/wasm/WasmModule;)V");
+  jmethodID iemit = (*e)->GetMethodID(e, modi, "emit", "()[B");
+  if (!ictor || !iemit) { fprintf(stderr, "vs-embed-native emitd: ModI's methods missing\n"); A->rc = 70; return NULL; }
+  /* warm-up: the parser's and the translators' first runs pay class loading and the JIT's first tiers. The tier's
+   * own translator first, before the first request (the interpreter tier's ModI; ModC under VS_RECORD_TIER=native);
+   * the other one between requests, one module at a time while no request waits (a promotion's C is not on the
+   * session's path) */
+  const char *wn = getenv("VS_EMBED_NATIVE_WARM"), *tier = getenv("VS_RECORD_TIER");
+  int nwarm = wn ? atoi(wn) : 20, ir_first = !(tier && !strcmp(tier, "native"));
+  jclass wc[2] = {ir_first ? modi : modc, ir_first ? modc : modi};
+  jmethodID wctor[2] = {ir_first ? ictor : ctor, ir_first ? ctor : ictor}, wemit[2] = {ir_first ? iemit : emit, ir_first ? emit : iemit};
+#define WARM_ONE(t) do { \
+    (*e)->PushLocalFrame(e, 16); \
+    jbyteArray a_ = (*e)->NewByteArray(e, sizeof WARM); \
+    (*e)->SetByteArrayRegion(e, a_, 0, sizeof WARM, (const jbyte *) WARM); \
+    jobject wm_ = (*e)->CallStaticObjectMethod(e, parser, parse, a_); \
+    jobject m_ = wm_ ? (*e)->NewObject(e, wc[t], wctor[t], wm_) : NULL; \
+    if (m_) (*e)->CallObjectMethod(e, m_, wemit[t]); \
+    if ((*e)->ExceptionCheck(e)) (*e)->ExceptionClear(e); \
+    (*e)->PopLocalFrame(e, NULL); \
+  } while (0)
+  for (int w = 0; w < nwarm; w++) WARM_ONE(0);
+  fprintf(stderr, "vs-embed-native: emitter ready: JVM %lld ms, warm-up %d × %zu B %lld ms (%s)\n", (tj1 - tj0) / 1000000,
+          nwarm, sizeof WARM, (now_ns() - tj1) / 1000000, ir_first ? "ModI" : "ModC");
+  int idle_warm = nwarm;
   char line[9000], in[4500], outc[4500];
-  while (fgets(line, sizeof line, stdin)) {
+  for (;;) {
+    while (idle_warm > 0) {
+      struct pollfd pf = {.fd = 0, .events = POLLIN};
+      if (poll(&pf, 1, 0) != 0) break;
+      WARM_ONE(1);
+      idle_warm--;
+    }
+    if (!fgets(line, sizeof line, stdin)) break;
+    if (!strncmp(line, "ir ", 3)) {   /* the interpreter tier: ModI's IR, the bytes back on the reply pipe */
+      if (sscanf(line + 3, "%4499s", in) != 1) { printf("failed bad-request\n"); fflush(stdout); continue; }
+      size_t n;
+      uint8_t *b = read_file(in, &n);
+      if (!b) { printf("failed cannot-read %s\n", in); fflush(stdout); continue; }
+      (*e)->PushLocalFrame(e, 32);
+      long long t0 = now_ns(), t1 = 0;
+      jbyteArray a = (*e)->NewByteArray(e, (jsize) n);
+      (*e)->SetByteArrayRegion(e, a, 0, (jsize) n, (const jbyte *) b);
+      free(b);
+      int refused = 0;
+      char *why = NULL;
+      jbyteArray ir = NULL;
+      jobject wm = (*e)->CallStaticObjectMethod(e, parser, parse, a);
+      if ((*e)->ExceptionCheck(e)) why = jexc(e, unsi, &refused);
+      else {
+        t1 = now_ns();
+        jobject mi = (*e)->NewObject(e, modi, ictor, wm);
+        if (!(*e)->ExceptionCheck(e)) ir = (jbyteArray) (*e)->CallObjectMethod(e, mi, iemit);
+        if ((*e)->ExceptionCheck(e)) why = jexc(e, unsi, &refused);
+      }
+      long long t2 = now_ns();
+      if (why) printf("%s %s\n", refused ? "refused" : "failed", why);
+      else {
+        jsize L = (*e)->GetArrayLength(e, ir);
+        jbyte *p = (*e)->GetByteArrayElements(e, ir, NULL);
+        printf("ok %lld %lld %ld\n", (t1 - t0) / 1000, (t2 - t1) / 1000, (long) L);
+        fwrite(p, 1, (size_t) L, stdout);
+        (*e)->ReleaseByteArrayElements(e, ir, p, JNI_ABORT);
+      }
+      (*e)->PopLocalFrame(e, NULL);
+      fflush(stdout);
+      free(why);
+      continue;
+    }
     if (sscanf(line, "%4499s %4499s", in, outc) != 2) { printf("failed bad-request\n"); fflush(stdout); continue; }
     size_t n;
     uint8_t *b = read_file(in, &n);
@@ -509,6 +611,7 @@ static void *emitd_thread(void *arg) {
     fflush(stdout);
     free(why);
   }
+#undef WARM_ONE
   (*vm)->DestroyJavaVM(vm);
   A->rc = 0;
   return NULL;
@@ -738,10 +841,17 @@ typedef struct {
   int k;                       /* the image's module index: m<k>.wasm (or a kernel record's k) */
   module *mod;
   int nparams;                 /* its $entry's parameter count; 0 = run at load */
-  long long compile_ns;        /* emit + cc + dlopen (a cache hit: dlopen only) — the L row's compile column */
+  long long compile_ns;        /* emit + cc + dlopen (a cache hit: dlopen only; the interpreter tier: the IR's emit + read)
+                                * — the L row's compile column */
   build_t bt;
   long long dl_ns;
   int row, recorded, kernel, kind;
+  /* the interpreter tier (VS_RECORD_TIER, default interp): a record whose native object is not in the cache runs from
+   * its IR, each thread on its own module (im0 the first instance's); its bytes stay for the background build */
+  int interp, im0_used;
+  imod *im0;
+  uint8_t *ir, *wasm;
+  size_t irn, wasmn;
 } rec_t;
 static rec_t recs[MAXREC];
 static int nrecs;
@@ -758,34 +868,141 @@ static void build_note(int k, size_t n, const rec_t *r) {
   fprintf(stderr, "vs-embed-native: record %d %zu B %.12s %s emit %lld us cc %lld us dlopen %lld us\n", k, n, r->bt.sha,
           r->bt.hit ? "cache-hit" : "built", r->bt.emit_ns / 1000, r->bt.cc_ns / 1000, r->dl_ns / 1000);
 }
-static int rec_add(int k, const uint8_t *b, size_t n, int kernel, char **why) {
+/* the parameter count a load reads: a session record's $entry's (-1: none); a kernel record's one function export's */
+static int rec_params(const module *m, int kernel, int *np, char **why) {
+  *np = -1;
+  if (!kernel) { *np = entry_params(m); return 1; }
+  int nf = 0;
+  for (uint32_t i = 0; i < m->d->nexports; i++)
+    if (m->d->exports[i].kind == VSMOD_FUNC) {
+      char s[32];
+      nf++;
+      *np = sig_decode(m->d->fsigs[m->d->exports[i].index], s, sizeof s) ? (int) (strchr(s, ':') - s) : -1;
+    }
+  if (nf != 1) { *why = strdup("not-one-function-export"); return 0; }
+  return 1;
+}
+
+/* ── the interpreter tier for records (VS_RECORD_TIER=interp, the default; =native compiles every new record at its
+ * load, as before). A record whose native object is in the cache loads it (dlopen, microseconds). One that is not —
+ * a record THE SESSION just emitted — runs from its IR at once: ModI's translation by the resident emitter (the
+ * same JVM as the C emitter's), read by vs-interp.c's reader, instantiated over this embedder's ABI §3 binder. Its
+ * calls and loop back-edges are counted (vs-interp's promotion, VS_PROMOTE, default 1000 as `vs`'s run engine): a
+ * function that crosses the threshold starts the record's native build in the background — this embedder's own build,
+ * the resident emitter + cc into vs-aot's cache — and is swapped to native code when the object is loaded, one word per
+ * ref (its frefs entry, which the table row holds), never a restart. A record not interpretable (a signature with no
+ * adapter, a function ModI refuses) is built at its load, named on stderr. ── */
+static int rec_tier_interp = 1;
+static uint32_t rec_promote = 1000;
+static pthread_mutex_t bg_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t bg_cv = PTHREAD_COND_INITIALIZER;   /* a background build ended (the session's end waits) */
+/* imod.native: a hot record's native object, built in the background (on vs-interp's builder thread) */
+static int rec_native(imod *M, char *so, size_t cap) {
+  rec_t *r = M->native_arg;
+  bjob_t j;
+  long long t0 = now_ns();
+  rb_begin(r->wasm, r->wasmn, &j);
+  char *w = rb_end(&j);
+  if (w) fprintf(stderr, "vs-embed-native: record %d: its background build failed (%s); it stays interpreted\n", r->k, w);
+  else {
+    snprintf(so, cap, "%s", j.so);
+    fprintf(stderr, "vs-embed-native: record %d promoted: native object %s in %lld us (emit %lld us cc %lld us)\n", r->k,
+            j.bt.hit ? "found" : "built", (now_ns() - t0) / 1000, j.bt.emit_ns / 1000, j.bt.cc_ns / 1000);
+  }
+  int ok = !w;
+  free(w);
+  pthread_mutex_lock(&bg_mu);
+  pthread_cond_broadcast(&bg_cv);
+  pthread_mutex_unlock(&bg_mu);
+  return ok;
+}
+/* the record's IR read again: the module a thread instantiates (the first instance takes im0) */
+static imod *rec_imod(int ri, char **why) {
+  rec_t *r = &recs[ri];
+  pthread_mutex_lock(&rec_mu);
+  int fresh = !r->im0_used;
+  r->im0_used = 1;
+  pthread_mutex_unlock(&rec_mu);
+  if (fresh) return r->im0;
+  imod *M = ir_parse(r->ir, r->irn, r->im0->path);
+  if (!M) { *why = strdup(ir_error); return NULL; }
+  M->threshold = rec_promote;
+  M->native = rec_native;
+  M->native_arg = r;
+  return M;
+}
+/* -> the record's slot, -1 refused (why), -2 not interpretable: the caller builds it natively */
+static int rec_add_interp(int k, const char *path, const uint8_t *b, size_t n, int kernel, const build_t *key,
+                          long long t0, char **why) {
+  size_t irn = 0;
+  long long ens = 0;
+  char *w = NULL;
+  uint8_t *ir = ir_emit(path, &irn, &ens, &w);
+  if (!ir) {
+    fprintf(stderr, "vs-embed-native: record %d: no IR (%s); built natively\n", k, w);
+    free(w);
+    return -2;
+  }
+  long long t1 = now_ns();
+  char *nm = NULL;
+  if (asprintf(&nm, "record %d", k) < 0) nm = strdup("record");
+  imod *M = ir_parse(ir, irn, nm);
+  const char *uw = NULL;
+  int64_t uf = M ? ir_uninterpretable(M, &uw) : -1;
+  if (!M || uf >= 0) {
+    if (!M) fprintf(stderr, "vs-embed-native: record %d: its IR is unreadable (%s); built natively\n", k, ir_error);
+    else fprintf(stderr, "vs-embed-native: record %d: function %lld is not interpretable (%s); built natively\n", k,
+                 (long long) uf, uw);
+    free(ir);
+    return -2;
+  }
+  module *m = ir_module(M, NULL);
+  long long t2 = now_ns();
+  int np;
+  if (!rec_params(m, kernel, &np, why)) return -1;
+  M->threshold = rec_promote;
+  M->native = rec_native;
+  uint8_t *wb = malloc(n ? n : 1);
+  memcpy(wb, b, n);
+  pthread_mutex_lock(&rec_mu);
+  if (nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); *why = strdup("too-many-records"); return -1; }
+  int i = nrecs++;
+  build_t bt = *key;
+  bt.emit_ns = ens;
+  recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1, 1, 0, M, ir, wb, irn, n};
+  M->native_arg = &recs[i];
+  pthread_mutex_unlock(&rec_mu);
+  fprintf(stderr, "vs-embed-native: record %d %zu B %.12s interp ir %lld us read %lld us (%zu B IR)\n", k, n, bt.sha,
+          ens / 1000, (t2 - t1) / 1000, irn);
+  return i;
+}
+static int rec_add(int k, const char *path, const uint8_t *b, size_t n, int kernel, char **why) {
   char so[4500];
   build_t bt;
   long long t0 = now_ns();
+  if (rec_tier_interp) {
+    bjob_t j;
+    char key[65];
+    rb_key(b, n, &j, key);
+    if (!j.bt.hit) {
+      int i = rec_add_interp(k, path, b, n, kernel, &j.bt, t0, why);
+      if (i != -2) return i;
+    }
+  }
   char *w = rec_build(b, n, so, sizeof so, &bt);
   if (w) { *why = w; return -1; }
   long long t1 = now_ns();
   module *m = module_open(strdup(so));
   long long t2 = now_ns();
   if (!m) { *why = strdup("dlopen"); return -1; }
-  int np = -1;
-  if (kernel) {
-    int nf = 0;
-    for (uint32_t i = 0; i < m->d->nexports; i++)
-      if (m->d->exports[i].kind == VSMOD_FUNC) {
-        char s[32];
-        nf++;
-        np = sig_decode(m->d->fsigs[m->d->exports[i].index], s, sizeof s) ? (int) (strchr(s, ':') - s) : -1;
-      }
-    if (nf != 1) { *why = strdup("not-one-function-export"); return -1; }
-  } else np = entry_params(m);
+  int np;
+  if (!rec_params(m, kernel, &np, why)) return -1;
   pthread_mutex_lock(&rec_mu);
   if (nrecs == MAXREC) { pthread_mutex_unlock(&rec_mu); *why = strdup("too-many-records"); return -1; }
   int i = nrecs++;
   recs[i] = (rec_t) {k, m, np, t2 - t0, bt, t2 - t1, -1, 0, kernel, -1};
   pthread_mutex_unlock(&rec_mu);
   build_note(k, n, &recs[i]);
-  (void) t1;
   return i;
 }
 /* record k from the bytes the image wrote (moved, never read for meaning); -> its slot or -1 */
@@ -798,16 +1015,18 @@ static int rec_compile(int k, char **why) {
   size_t n = 0;
   uint8_t *b = read_file(path, &n);
   if (!b) { *why = strdup("no-module-file"); return -1; }
-  int i = rec_add(k, b, n, 0, why);
+  int i = rec_add(k, path, b, n, 0, why);
   free(b);
   return i;
 }
 /* a request's records built ahead of their loads: emitted one after another (one emitter), compiled side by side;
- * the loads that follow find them in the cache, in the request's order, and report each build's own costs */
+ * the loads that follow find them in the cache, in the request's order, and report each build's own costs. On the
+ * interpreter tier nothing is built ahead: a new record runs from its IR, its build waits for it to get hot. */
 static void prebuild(const int *ks, int cnt) {
   static bjob_t jobs[256];
   int nj = 0;
   nprebuilt = 0;
+  if (rec_tier_interp) return;
   for (int i = 0; i < cnt && nj < 256; i++) {
     int have = 0;
     pthread_mutex_lock(&rec_mu);
@@ -840,7 +1059,7 @@ static int kern_compile(const char *file, int k, char **why) {
   size_t n = 0;
   uint8_t *b = read_file(path, &n);
   if (!b) { *why = strdup("no-module-file"); return -1; }
-  int i = rec_add(k, b, n, 1, why);
+  int i = rec_add(k, path, b, n, 1, why);
   free(b);
   return i;
 }
@@ -946,11 +1165,16 @@ static int rec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *
  * instantiation does; -> 1 */
 static int rec_instantiate(thr_t *th, int ri, int *nstub, char **why) {
   rbind_ctx c = {th, &recs[ri], 0};
-  vs_inst *I = inst_new(recs[ri].mod, &th->vt, rec_bind, &c, why);
+  imod *M = NULL;
+  vs_inst *I;
+  if (recs[ri].interp) {   /* the interpreter tier: this thread's module, instantiated over the same binder */
+    if (!(M = rec_imod(ri, why))) return 0;
+    I = ir_instantiate_with(M, &th->vt, NULL, rec_bind, &c, why);
+  } else I = inst_new(recs[ri].mod, &th->vt, rec_bind, &c, why);
   *nstub = c.nstub;
   if (!I) return 0;
-  const vsmod_desc *d = recs[ri].mod->d;
-  if (d->init || d->start >= 0) {
+  const vsmod_desc *d = M ? &M->desc : recs[ri].mod->d;
+  if (M || d->init || d->start >= 0) {
     /* the init runs under the same frame as a call: a trap in a segment's bounds is the load's, named */
     jmp_buf esave;
     memcpy(esave, th->host.t.exit_frame, sizeof esave);
@@ -960,7 +1184,8 @@ static int rec_instantiate(thr_t *th, int ri, int *nstub, char **why) {
     if (setjmp(th->host.t.exit_frame)) { ok = 0; *why = trap_text(th->host.trapped ? th->host.trap : "init"); }
     else {
       th->host.armed = 1;
-      if (d->init) d->init(I);
+      if (M) ir_init(M);
+      else if (d->init) d->init(I);
     }
     th->host.armed = was;
     memcpy(th->host.t.exit_frame, esave, sizeof esave);
@@ -971,6 +1196,7 @@ static int rec_instantiate(thr_t *th, int ri, int *nstub, char **why) {
     }
   }
   th->inst[ri] = I;
+  th->im[ri] = M;
   return 1;
 }
 
@@ -1679,6 +1905,14 @@ static void serve(void) {
 int main(int argc, char **argv) {
   QUIET_TRAPS = 1; /* traps and refusals are this host's rows, never the loader's stderr lines */
   if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
+  {
+    const char *t = getenv("VS_RECORD_TIER"), *p = getenv("VS_PROMOTE");
+    if (t && *t) {
+      if (!strcmp(t, "native")) rec_tier_interp = 0;
+      else if (strcmp(t, "interp")) { fprintf(stderr, "vs-embed-native: VS_RECORD_TIER=%s: interp or native\n", t); return 2; }
+    }
+    if (p && *p) rec_promote = (uint32_t) strtoul(p, NULL, 10);
+  }
   const char *so = getenv("VS_EMBED_NATIVE_SO"), *symtab = NULL;
   const char *dirs[64];
   int ndirs = 0, i = 1;
@@ -1764,6 +1998,45 @@ int main(int argc, char **argv) {
   feed("", 0, 1);
   pthread_join(sth, NULL);
   for (int t = 0; t < nworkers; t++) { job_t q = {.op = 3}; run_job(t + 1, &q); pthread_join(workers[t]->pt, NULL); }
+  /* a background build under way finishes and publishes its object (the next session loads it), then the counts: a
+   * module whose build was started (vs-interp's hot) and is neither loaded nor failed is still building */
+  for (;;) {
+    int pending = 0;
+    for (int r = 0; r < nrecs && !pending; r++) {
+      if (!recs[r].interp) continue;
+      imod *ms[MAXTHR + 1];
+      int nm = 0;
+      ms[nm++] = recs[r].im0;
+      if (session_thr.im[r] && session_thr.im[r] != recs[r].im0) ms[nm++] = session_thr.im[r];
+      for (int t = 0; t < nworkers && nm < MAXTHR + 1; t++) if (workers[t]->th.im[r]) ms[nm++] = workers[t]->th.im[r];
+      for (int q = 0; q < nm && !pending; q++) {
+        pthread_mutex_lock(&ms[q]->mu);
+        pending = ms[q]->build_started && !ms[q]->ready && !ms[q]->build_failed;
+        pthread_mutex_unlock(&ms[q]->mu);
+      }
+    }
+    if (!pending) break;
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    ts.tv_nsec += 20000000;
+    if (ts.tv_nsec >= 1000000000) { ts.tv_sec++; ts.tv_nsec -= 1000000000; }
+    pthread_mutex_lock(&bg_mu);
+    pthread_cond_timedwait(&bg_cv, &bg_mu, &ts);
+    pthread_mutex_unlock(&bg_mu);
+  }
+  {
+    int hit = 0, built = 0, interp = 0, promoted = 0;
+    unsigned swapped = 0;
+    for (int r = 0; r < nrecs; r++) {
+      if (!recs[r].interp) { if (recs[r].bt.hit) hit++; else built++; continue; }
+      interp++;
+      if (recs[r].im0->ready) promoted++;
+      swapped += recs[r].im0->nswapped;
+    }
+    fprintf(stderr, "vs-embed-native: records %d: %d from the cache, %d built at load, %d interpreted (%d promoted, %u "
+                    "functions swapped; tier %s, promote at %u)\n", nrecs, hit, built, interp, promoted, swapped,
+            rec_tier_interp ? "interp" : "native", rec_promote);
+  }
   if (emitd_in) fclose(emitd_in);
   if (emitd_pid > 0) waitpid(emitd_pid, NULL, 0);
   return image_exit < 0 ? 0 : image_exit;

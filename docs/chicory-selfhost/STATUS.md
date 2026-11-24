@@ -1,11 +1,87 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 4:30 AM ET (C4: THE SESSION on the native embedder, the section below); before it, 3:58 AM ET
-(THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
+Last updated 2026-11-24, 5:05 AM ET (C4's last gap: a new record on the interpreter tier, the section below); before
+it, 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## C4's last gap closed: a new record runs on the interpreter tier at once — 0.87 ms to its first execution natively, wasmtime 1.46 ms (4:39–5:05 AM ET, 2026-11-24)
+
+Branch `native-c4b` (from `d2f73c93a9`). This box: 4 cores, another agent running; one-minute load 0.6–4.8 across the
+runs (each row gives its window). The dev image is the C4 agent's, copied, not linked again: `:redef`, sha
+726e80500e27dbad. Private caches: `XDG_CACHE_HOME` in the scratchpad, and per run a `VS_AOT_CACHE` hard-linked from one
+base holding the C4 agent's program objects (the dev image's, the builder's, rest_flavor's, session-start's) and **no
+record object**, so every record a run loads is new to it. `aot/build` 12 s.
+
+**The unit** (C8's tier, put under THE SESSION): vs-embed-native loads a record whose native object is in vs-aot's
+cache as before (dlopen, microseconds); a record that is not there — one THE SESSION just emitted — runs at once on the
+interpreter tier, and its native build happens in the background when it gets hot, the record swapping to the native
+object with no restart. Nothing is written twice:
+
+- the interpreter, the IR reader and the promotion are vs-interp.c's, included by the embedder (`VS_INTERP_LIB`: its
+  main and its one-letter macros left out; an unreadable IR an error returned, `ir_parse`, never the process's end; the
+  instance over the host's binder, `ir_instantiate_with` — so a record's imports resolve by ABI §3 exactly as a native
+  record's; the background build the host's own, `imod.native`);
+- the IR is ModI's, the translator `vs-aot --ir` runs, hosted in the resident emitter's JVM beside ModC (an `ir <m.wasm>`
+  request; the IR comes back on the reply pipe) — no JVM start per record;
+- promotion is vs-interp's: calls and loop back-edges counted per function; past `VS_PROMOTE` (default 1000, `vs`'s
+  run engine's) the record's native build starts on vs-interp's builder thread — this embedder's own build (resident
+  emitter + cc into vs-aot's cache) — and each hot function's ref is swapped, one word: its frefs entry, which the table
+  row 4R+j holds. The object lands in the cache, so the next session loads it natively;
+- each thread instantiates a record from its own module (an imod's contexts copy its one instance): a spawned worker
+  reads the record's IR again;
+- `VS_RECORD_TIER=native` keeps C4's behavior (every new record compiled at its load), for the A/B below; a record that
+  cannot be interpreted (a signature with no adapter, a function ModI refuses) is built at its load and named on stderr
+  — none in these runs.
+
+| measured (the same image, the same driver)                                             | wasmtime (vs-embed)                                                                      | native, interpreter tier (the default now)                                                        | native, `VS_RECORD_TIER=native` (C4's path)                                                     | when (ET), load          |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------ |
+| **a new record before its first execution** (L rows: compile + instantiate, 242 loads) | **0.55–5.24 ms, median 1.46**: Cranelift 0.54–5.0 ms (median 1.30) + 14–453 µs (med 167) | **0.34–7.32 ms, median 0.87**: IR 0.29–7.22 ms (median 0.78) + 1–176 µs (median 84)               | 107 built: emit + cc + dlopen 36.5–126 ms (median 47.9; cc 35.8–118.5); 135 found built earlier | see below                |
+| `toolchain/fast-loop` (30 edits over 13 cases)                                         | 30/30 right, **RED**: one edit 1,040 ms (resolve-in 2); T-edit 112–1,040 (median 242)    | **GREEN 30/30, T-edit 77–669 ms (median 210)**, 12.6 s                                            | GREEN 30/30, T-edit 76–550 ms (median 185), 15.5 s                                              | see below                |
+| of which the load (Q row), per edit                                                    | 2–15 ms (median 6)                                                                       | **1–12 ms (median 4)**                                                                            | 0–128 ms (median 46)                                                                            |                          |
+| of which THE SESSION's compile (D row), per edit                                       | 95–510 ms (median 168)                                                                   | 68–337 ms (median 123)                                                                            |                                                                                                 |                          |
+| the kernel-file edit (`kecall`, D row: eval · load · call µs)                          | 111,433 · 1,929 · 85                                                                     | 63,716 · 1,362 · 63                                                                               | 106,098 · 40,834 · 48                                                                           |                          |
+| `test-hosts/session/rest_flavor.vs` (5 scenarios, probe3's lib75 bundle)               | (C4: 40/40, 132.7 s)                                                                     | **40/40**, 11.9 s — no record object made: every record ran interpreted                           | (C4: 40/40, 18.7 s)                                                                             | 4:55:26–4:55:37, 0.4–1.0 |
+| `builder-ab --mode ecall` (T-edit's 12 edits on the builder, a call, `spawn`, `xcall`) | 252 rows; a record's compile + instantiate 0.82–1.84 ms (median 1.24)                    | 252 rows — **ROWS MATCH**; 0.69–3.34 ms (median 1.20); 24 records re-instantiated on the worker   |                                                                                                 | 4:49:25–4:49:47, 0.9     |
+| the same, the final build, beside rest_flavor's two runs                               | 252 rows; 0.73–1.35 ms (median 1.04)                                                     | 252 rows — **ROWS MATCH**; 0.85–2.53 ms (median 1.51)                                             |                                                                                                 | 4:55:32–4:55:55, 0.5–1.2 |
+| harvest of one core.vs edit (`session-start … --aot harvest`)                          | (C4: 151.9 s)                                                                            | 154.3 s; records **byte-identical** to C4's wasmtime harvest (`diff -r`: none; the same 35 paths) |                                                                                                 | 4:49:53–4:52:27, 1.0–1.4 |
+
+The fast-loop columns: wasmtime 4:48:17–4:48:52 AM ET (load 0.9–1.3); the interpreter tier 4:54:34–4:54:47 (load
+0.5–1.0, the final build); the native tier 4:47:37–4:47:52 (load 1.1–1.4). An earlier build — the same tier, before the
+session's end waited on its background builds — gave at 4:45:18 AM ET: 0.39–5.43 ms (median 1.02) before first execution,
+T-edit 79–539 ms (median 172), loads 1–10 ms; GREEN.
+
+**The bar, read:** the per-record time before first execution is now **below wasmtime's** in the fast loop (median 0.87
+against 1.46 ms; ABI §8's Cranelift compile 1.0–1.6 ms), where C4 measured 44–205 ms; on builder-ab's records it is at
+par alone (median 1.20 against 1.24 ms) and behind beside other work (1.51 against 1.04 ms: the resident emitter runs at
+nice 10, so its IR waits for the cores). T-edit is within its 1 s bar on every native run (max 669 ms); the wasmtime run
+of the same hour crossed it once, 1,040 ms on resolve-in's second edit (its compile 446 ms) — T-edit is THE SESSION's
+compile; the record's share of it, the load column, fell from a median 46 ms (C4's path) to 4 ms. The harvest's row is a
+regression check only: `session-start --aot` runs THE SESSION through `vs-aot` on vs-load, not through vs-embed-native,
+so the tier is not on its path.
+
+**Swapping to native, measured** (C8's second time). At the default threshold one fast-loop record (k 39) gets hot: built
+in the background in 95 ms (emit 9.2 ms, cc 85.1 ms), its 2 hot functions swapped, the run GREEN. Under `VS_PROMOTE=1` —
+every called function promotes, the swap path at full stress — the fast loop is **GREEN 30/30** (T-edit max 567 ms;
+4:54:47–4:54:59 AM ET): 107 background builds of 38–128 ms (median 53), 107 records promoted and 145 functions swapped
+mid-session, and 135 later loads of the same bytes found the objects built and loaded them natively; rest_flavor
+**40/40** with 116 records promoted (12.7 s, 4:55:38–4:55:50 AM ET). The session's end waits for a background build
+under way (vs-interp's started-and-not-loaded state, read per module), so its object is published, not left as a
+temporary directory; before that wait existed the end-of-session count read 106 promoted of 107 built.
+
+Found on the way: the first version warmed ModC and ModI 20 times each before serving its first request, and record 0
+waited 135.6 ms for it (4:42:53 AM ET run, GREEN otherwise); the emitter now warms the tier's own translator first (ModI:
+129–186 ms after a 21–28 ms JVM start) and the other one between requests, and record 0 costs 2.3–5.1 ms.
+
+**Not done, named:** on-stack replacement (vs-interp's: a swapped function's running invocation finishes interpreted);
+the IR is not cached across sessions (it costs a millisecond; a record promoted once is native in every later session
+through the object cache); `VS_RECORD_TIER` and `VS_PROMOTE` are environment switches, not argv. Not run here:
+`aot/test/run` (M6's conformance cases) and `embed-ab` — both assemble their `.wat` with wasm-tools, which this box does
+not have; vs-interp itself, after its library split, run on C4's macro program (`mp.vs`'s module, 1,551,114 B, IR from
+`vs-aot --ir`): stdout `cmp`-identical to wasmtime 45.0.1's, exit 0 (4:58 AM ET); builder-ab's worker rows stand in for
+embed-ab's `spawn`/`xcall`.
 
 ## C4: THE SESSION over a `:redef` dev image on the native embedder — 40/40, the fast loop GREEN, THE MACRO ROUTE served (3:46–4:30 AM ET, 2026-11-24)
 
