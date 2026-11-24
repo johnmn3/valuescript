@@ -787,10 +787,14 @@ the same posture on a pre-generation-1 image (`/home/user/w/probe3.sh`'s lib75, 
 | 1,158   | `src/eve/deftype_proto/data.cljc` · `(extend-default IEveSio …)`        | `Wrong number of args (4) passed to a fn`                                               |
 | 1,164   | `src/eve/deftype_proto/data.cljc` · `(defn type-key-of …)`              | `Unreadable form (line 1, col 3)`                                                       |
 
-None of the four files spells a 0x01 lead; each row is a macro expansion or a read inside the session, where code the
-generation-1 emitter compiled meets the image's records the shipped emitter compiled (their inlined isSym arm reads
-byte 0 only). They are generation 2's to clear (round B: the universe re-minted by generation 1), measured here
-first. The eve mint was stopped at the fourth E row (a mint requires 0). An earlier start of the same mint gave every
+None of the four files spells a 0x01 lead. **CORRECTION (3:30 PM ET, the second build below): request 1,062 is not
+generation 1's** — it reproduces on the image without generation 1 (`14f69bc8e6aff6bc`, as request 1,066 once the
+closure carries `ConcurrentHashMap.vs`), while `vs run` of `(java.util.concurrent.ConcurrentHashMap.)` on that same
+image answers. It is the re-vendor's: `eve.fast-proto` (new in eve 8e46085) constructs a ConcurrentHashMap in its
+`:clj` arm, and inside THE SESSION (`library`, the class's multi-arity `:ctor` fn loaded as a record) the 0-arg
+construction finds no ctor. The other three (987, 1,158, 1,164) did not appear on that image by request 1,066; they
+are generation 1's — code the generation-1 emitter compiled meeting records whose inlined isSym arm reads byte 0 only —
+and round B's to clear. The eve mint on generation 1 was stopped at the fourth E row (a mint requires 0). An earlier start of the same mint gave every
 record `load no-row` (1,445 X rows): the image's `.symtab` sidecar had not been copied beside it, so `vr-row-alloc`
 had no export to resolve — fixed by copying the sidecar, not a product defect.
 
@@ -800,3 +804,43 @@ record directories taken from `7de190a6ca` (`records.py check` stale 0 over 15,3
 by the shipped builder), linkstream, one `:redef` `byform-link` over the same kernel leg in the archive's own kernel
 directory; then the re-vendor + eve.bin + the closure into that tree, `eve-mint` by that image into its records,
 and item 7's tests there.
+
+### 7.3 Handoff: round B and B2 (the VIEW) — exact next steps (written 2026-11-24 at the coordinator's wind-down)
+
+Not started by this lane. Branch `binary-finish`; the scratch receipts it names are in its `.work/bn/` (`roundA.sh`,
+`roundA-a.sh`, `status.md`) and `/home/user/w/{bnB,bnS,bnimg}`.
+
+**Round B — generation 2 of the symbol class (TXT1), to b1_text_u0001 31/31 with eve compiling.**
+
+1. Re-derive §7.2.4's four eve-mint E rows on generation 1's image (`677a1aac16333e5b`, the `:redef` link of
+   `fac46ad81e`'s records over the kernel leg `/home/user/w/kleg`): one THE SESSION request each (host.vs's
+   `(defcore)`, fast_proto.cljc's `(java.util.concurrent.ConcurrentHashMap.)`, data.cljc's `(extend-default …)` and
+   `(defn type-key-of …)`) after loading the closure up to them. Name each producer: a 0x01-led value built by
+   generation-1 code (TXT1-marked) meeting a test the shipped emitter inlined (`reader-symbol?`, `quote-keyword-or-symbol?`,
+   `string-literal?`: byte 0 only), or a registry key spelled as text. Fix at the producer, in program_runtime.vs or the
+   emitter, before any mint.
+2. Generation 2 = the universe re-minted by generation 1 (procedure.md §1 step 5, `mint-records` under
+   `VS_DECOMMISSIONED_FLOW=1` with the reason named; [price:mint-universe] per mint), so every record's inlined isSym
+   arm reads the TXT1 word; `records.py check` stale 0.
+3. One `:redef` probe link over the kernel leg; `eve-mint` of the 132-file closure (E 0 required) into a scratch copy
+   of `records/`; then `b1_text_u0001` (31/31 already on generation 1, §7.2.4), `b1_text_utf16` 64/64, `b1_binary`
+   32/32, `numerics_strings`, `string_seq`, `eve_disk_test`, item 7's (a) on that image; the fixed-point line (one core.vs
+   file mint by generation 2 against generation 1's records).
+4. Round 3's named gaps stand: a TXT1 text of 1,950 bytes or more keys as its symbol (`$pg_tkr`), a TXT1 text inside a
+   collection key keys as its symbol (`$kcanon_elt`), eve's images drop the word (B4's codec).
+
+**B2 — the VIEW construction (§5.2), its first unit and its first measurement.**
+
+1. Measure first (rule 18): `records.py check` against `records.vs check` on the same tree, this box, the same load
+   window — the done bar is within 2x (§5.1: 72.9 s against 9.5 s, wasmtime). And vanilla 1BRC's bytes allocated per row
+   and fold ms on today's row fold (the baseline the view path is graded against).
+2. The first view is `eve.bin` (§7.2.1): a binary is already a view (chunk or block, offset, length) with a pin. The next
+   unit is the generated one: `eve/deftype` emits a view type — the schema, a source (`fio` chunk or slab block) and an
+   offset, field reads in place, no owned memory, no store path (it offers only reads and a write into a flat builder)
+   — and eve.view's `wrap` answers it where it answers a sister today. Its proof: a deftype record read out of a disk
+   atom on the JVM is a view (as `eve.bytes-scalar-test`'s `slab-view?` row), and copying it out allocates once.
+3. Then the pipeline: a transducer over views whose sink is `fio/buf` (Goose's destination-passing, §5.2 item 2) —
+   flat-to-flat with no persistent allocation — measured on 1BRC (bytes per row) before records.vs adopts it.
+4. On VS: the B1 binary has no view arm yet (a binary decoded from a VS byte-array or a slab block is copied once into a
+   binary, §7.2.1). A view arm (`[CID][count @16][VIEW mark @20][addr @24]`, read through one `bin_data`) is a
+   program_runtime change that touches THE TALLY (a view must hold its parent): read `docs/memory-model.md` first.
