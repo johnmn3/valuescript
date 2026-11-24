@@ -539,7 +539,7 @@ code: `scalar-body`'s bytes arm already writes the codec's bytes less the magic,
 MEASURED: `clojure -M:jvm-test` over `eve.bytes-scalar-test`, `eve.eve-bytes-fixture-test`, `eve.flat.chunk-test`: 15
 tests, 402 assertions, 0 failures — a persistent disk atom's `swap! assoc :b <byte[]>` now derefs to the bytes (before:
 a `FlatColVec` i8 column), and the domain's own files hold `eedb28060100ffc32880` verbatim; `bb test:bb
-eve.eve-bytes-fixture-test`: 75 rows, 0 failures. Not run: the Node and squint fixture runs (no `node_modules` here).
+eve.eve-bytes-fixture-test`: 75 rows, 0 failures. Then (same morning, after `npm install --ignore-scripts`): the js codec's rows on nbb (`bb test:nbb`) and on shadow-cljs Node: 56 rows, 129 assertions, 0 failures each. Squint not measured: `bb test:squint` stops compiling `eve.alpha` ("Protocol not found: ICounted") on eve's main `db0334c` without this change too (re-derived in a clean worktree), so its runner never starts. Eve's branch was then rebased onto main `db0334c`: the bytes commit is `8e46085` (was `af8fd4e`); the `:lpy-wasi` row dropped `adapters/journal-file/vshost`, as main removed the journal-file adapters (`d72cb21`); the JVM run re-measured on the rebase: 15 tests, 402 assertions, 0 failures.
 
 #### 7.1.4 State at the end of this round
 
