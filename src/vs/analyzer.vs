@@ -995,6 +995,7 @@
             (make-list (mx-acc-onto (accumulator-2 (form-nth form 0) (make-vector out)) form 2 (form-count form))))))
       nil)))
 ;; ---- the loop: plan = per binding pair its pattern's width, or -1 for a pair kept as it was ----
+(declare sbv-loop-plan0)
 (defn sbv-loop-plan [bv]
   (if (sbv-on?) (sbv-loop-plan0 bv) nil))
 (defn sbv-loop-plan0 [bv]
@@ -1131,6 +1132,7 @@
                          (make-list (accumulator-3 (vs.reader-host/sym "let" nil) (make-vector (js-nth r 1)) sl)))))
       nil)))
 ;; the fn with its self-recurring arities on slots; nil when none is
+(declare sbv-fn-form0)
 (defn sbv-fn-form [form scope nsc]
   (if (sbv-on?) (sbv-fn-form0 form scope nsc) nil))
 (defn sbv-fn-form0 [form scope nsc]
