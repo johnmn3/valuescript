@@ -46,6 +46,17 @@ the corpus (minted by the shipped builder a1e26109, the tree's builder of record
 records in the tree, bake-cut's loop takes `kernel-assemble` for mesh too, so no port of the template comes from WAT
 text any more. Not traced: this probe's template is 1,875,909 B where C4's was 1,875,908 B over the pre-harvest records.
 
+**Unit 2, measured:** `toolchain/serving-table.py` is now `vs.toolchain.serving` (`src/vs/toolchain/serving.vs`, beside
+records and served; the tool `toolchain/serving-table.vs`, serving-table.py's arguments and stdout). It reads bytes where
+the Python reads UTF-8 text; the two agree while the syntax the scan keys on is ASCII (its docstring names the three
+places they could differ). The Python stays: bake-cut still calls it.
+
+| run (the shipped pair; wasmtime 45.0.1)                                  | result                                                                | when (ET)            |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------- | -------------------- |
+| `vs compile toolchain/serving-table.vs`                                  | 173 s                                                                 | 11:52:11–11:55:04 AM |
+| `serving-table <C4's worktree> <out>` (C4's records, names, eve closure) | 52 s · `SERVING-TABLE: 229 rows` · **byte-equal to C4's serving.tsv** | 11:55:56 AM          |
+| `serving-table <this tree> <out>` against `serving-table.py <this tree>` | 29 s · 229 rows · **table and stdout byte-equal**                     | 11:56:25 AM          |
+
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 
 Branch `native-modc`, after the table.copy unit below. Same box and private cache; one-minute load 4.2 at the end.
