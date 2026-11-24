@@ -373,3 +373,164 @@ _The chain:_ program_runtime K1 re-encode · the generation-1 mint of jit_wasm.v
 records they invalidate) by the shipped pair · probe link 1 (kernel leg `cc4bbbed`) · the universe and the eve
 closure minted by generation 1 into a scratch copy (eve-mint under `library`) · link 2 · the named tests on generation
 2 · one core.vs file mint by generation 2 against generation 1's (the fixed-point line).
+
+**Round 3: the build (2026-11-24, from 1:16 AM ET).** Merged `claude/zealous-lamport-t99phl` at `ef55c727bd`.
+
+_The list, corrected where the build's reading of the sites refuted it_ (rule 22: these corrections were made before the
+re-encode that carries them, and the one census started before the last of them was stopped and restarted):
+
+- **Item 1.2 — "`$leaf_of_buf` and every builder that ends in `$leaf_seal` mark a 0x01-led result" is wrong for the
+  module's own symbols.** `$mklit` (a literal of up to 16 bytes, through `$leaf_of_buf`) builds 40 0x01-led values (call sites) that
+  are symbols or registry keys — `(var x)`'s head (`$vq`), `#uuid` / tagged-literal heads (`$vat`), and every
+  `"\x01va:"` / `"\x01mf:"` / `"\x01ru:"` key — and `$scat` / `$scatn` / `$pconcat_tab` concatenate them with names
+  (`$va_leaf`, `$mf_key`, `$mksym2`, …). Marking every 0x01-led result made `(var x)` a list headed by text. So: `$mklit`
+  and `$bw_lit4` clear the mark (a module literal is never text); `$leaf_of_buf` marks as listed (every raw byte source:
+  a char's text, a file, a binary, a decode, a slice); **the concatenations follow THE LEAD RULE** — text when the first
+  non-empty piece is TXT1 (`$scat`, `$scatn`, `$pconcat_tab`, `$pconcat_txt`, and `$st`, the `u.f2 str` row, which the list
+  did not name); **the slices follow THE SLICE RULE** — from byte 0, text when the source is; from a later byte, text when
+  0x01-led (`$ssub`, `$slice_str` under `$slc`); `$bcat` and rt-strleaf-done mark any 0x01-led result (a byte join is
+  never a symbol). `$leaf_seal` itself is unchanged: each caller marks before it seals (the mark and a classification
+  share the word, and a mark written over a 'cpix' table would leak the table).
+- **`rt-strput` (not in the list):** `vs.toolchain.bytes/join-bytes` — the coordinator's repro — builds its leaf with
+  `rt-strleaf` + `rt-strput` and never calls rt-strleaf-done, so nothing marked it. A piece put at byte 0 now leads the
+  leaf (THE LEAD RULE, applied after the bytes are written).
+- **`$wa_leaf` (not in the list)** builds the wide arm's private `\x01wa…` leaf through `$leaf_of_stg`: cleared, as `$sym2`.
+- **Item 2 — "the inlined `reader-symbol?` arm" is one of three.** jit_wasm.vs inlines the same isSym byte test in
+  `w5-emit-kwsym-pred` (`quote-keyword-or-symbol?`, ir.vs) and `w5-emit-stringlit-pred` (`string-literal?`,
+  analyzer_scope.vs); all three now add `i32.load offset=20 != TXT1`. `-w1-lit-mark`'s new 0x01 arm joins with
+  `vs.core/rt-scat`, not `str`: `str` would render a 0x01-led leaf the string table hands back unmarked as the symbol it
+  reads as, its 0x01 dropped.
+- **Item 3 — merkle.vs needs no code change.** `decode-key` already reads `[1][0x03 …]` as an escaped string
+  (UNDECODED, the fall-back) and `plain-string?` already refuses a 0x01 lead; the key comment names the escape (outside
+  every form: no record moves).
+- **Item 1.6:** a TXT1 text of 1,950 bytes or more keys content-addressed (`$pg_tkr`), the same key as the symbol of its
+  bytes — a named gap, with the collection keys' interning (`$kcanon_elt` interns a string element by its bytes, so a
+  TXT1 text inside a vector key keys as its symbol) and eve's images (the word is outside every image, so a TXT1 text
+  stored in an atom reads back as the symbol of its bytes: B4's codec).
+
+**Round 3 STOPPED (operator's pivot, 2026-11-24 1:57 AM ET): the symbol class stays an open, named defect with the
+frozen change list above and its corrections.** The exact step reached:
+
+1. The kernel leg rebuilt (`KERNEL_KEYSTREAM=1 scripts/kernel-rebuild`, fresh dir, window 160; 1:17:51-1:21:15 AM ET,
+   204 s): `kernel.wasm` **`cc4bbbed80e69ea2`** 402,859 B, census `ks_lowered` and `hm_cur_init` present — byte-equal to
+   round 1's leg. `runtime.wasm` was not rebuilt: round 1's runtime leg over this kernel is `cba89232d69736b6`, the shipped
+   file's own bytes. The shipped `kernel.wasm` `ad3b0e7f423d5238` / `runtime.wasm` `cba89232d69736b6` were never swapped
+   out (no link ran).
+2. The sources of the corrected list are written: program_runtime.vs (the TXT1 defns appended after `dfs_va`; the
+   in-place edits above), jit_wasm.vs (three arms, `-w1-lit-mark`), analyzer.vs (`f6-apar-merge-once`'s `quot`), merkle.vs
+   (the comment). They are banked in the commit that adds this paragraph and **reverted in the next commit**, so the
+   branch's records read clean for the next unit: re-apply that commit to resume.
+3. The program_runtime K1 re-encode was started twice and stopped both times in its census (the first to add
+   `rt-strput`'s lead rule before any record was written — rule 22; the second by the pivot, at ~430 of 3,065 defns). No
+   record was written: `records/` is unchanged; `kernel-encode-parity` never ran.
+4. Not reached: the generation-1 mint of jit_wasm.vs / analyzer.vs, probe link 1, the universe + eve mint, link 2, the
+   tests, the fixed-point line. No generation image exists.
+
+Resume at the chain's first step: the K1 re-encode of program_runtime (census · dsl-emit · wat2wasm · parity ·
+kernel-records), then the rest as listed. One expectation to re-derive there: the coordinator's repro line
+(`8 1 0 122 255 true`) does not match the units this tree's `$utf8_width` gives `y1` (`[1 118 97 200 0 122 81 255]`,
+the u0001 test's own row), which answer `.charCodeAt` 3 / 4 / 7 as 200 / 0 / 255.
+
+### 7.1 Round 4 — the binary scalar on disk: ONE encoding (2026-11-24, from 1:57 AM ET)
+
+The operator, 2026-11-24, verbatim: "I actually wanted to store eve data structures as 'flat values' on disk. They're
+designed to be an efficient wire format." · "the scalar binary blob that gets written in to the disk atom persistent
+blob store should be the same as we store in flat data and on disk. Those binary on disk types should not be
+different." · "Pivot the binary agent towards moving their work on to flat values on disk."
+
+#### 7.1.1 The census, re-derived
+
+Provenance: eve at `claude/zealous-lamport-t99phl` `1161aa3615a2` (read in place); VS at this branch (`338f1d341a`);
+OpenJDK 21.0.13, Clojure CLI 1.12.0.1530; a fresh disk domain per run. The JVM rows are one run of a read-only probe
+over eve's tree (a `byte[]` of `01 00 ff c3 28 80`, sha256 `f5cc11d9a2a2346e…`), 2:01-2:03 AM ET.
+
+| #  | where                                                                                               | encoding of a run of bytes                                                                                                                                                          | re-derived         |
+| -- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| E1 | eve slab / atom, JS + squint codecs                                                                 | `[EE DB][1B][subtype u8][len u32][raw]` — `FAST_TAG_TYPED_ARRAY`, subtype 1 for a `Uint8Array` (`serialize.cljc:72-74`; `codec.cljs:231`, squint `:245`)                            | read (no Node run) |
+| E2 | eve slab / atom, the JVM codec (and bb, CLR, basilisp, jank, glojure — `adapters/codec/byte-array`) | **none**: a `byte[]` falls to `:else`, a reference — `value->eve-bytes` answered `eedb15 <realm> <handle>` (tag `0x15`), which a disk domain refuses                                | MEASURED           |
+| E3 | eve disk atom on the JVM, `swap! a assoc :b bytes`                                                  | the value is frozen into the atom's flat form: `(:b @a)` came back an `eve.flat.chunk.FlatColVec` `[1 0 -1 -61 40 -128]` — a typed i8 column, not bytes, not `=` to the `byte[]`    | MEASURED           |
+| E4 | eve flat chunk (FORMAT-V1 §3)                                                                       | `[28][len varint][bytes]` — `chunk/pack` of `{:b bytes}` wrote `… 28 06 0100ffc32880 …`; `unpack` gave back a `byte[]`, `Arrays/equals` true (`chunk.cljc:197-212`, `:241`, `:251`) | MEASURED           |
+| E5 | eve flat chunk, a typed array other than bytes                                                      | a COL node, kind = Eve's subtype code (FORMAT-V1 §5); a `0x1B` scalar is sized by the reader (`chunk.cljc:240`) but refused by `open-checked` (`check.cljc:355`)                    | read               |
+| E6 | eve `EveArray`                                                                                      | its own slab blocks: `0x1C` pointer, `0x1D` block `[1D][subtype][pad][count u32][elements]`                                                                                         | read               |
+| V1 | VS's B1 binary value                                                                                | a block: the `byte` type-CID @0, the count @16, 0 @20, the bytes @24 (`program_runtime.vs` `$bin_new`)                                                                              | B1 round 2         |
+| V2 | VS, the binary's hash image                                                                         | `[EE DB][62][len u8][bytes]` / `[EE DB][63][len u32][bytes]` — private tags (`$wide_bin`), a fourth scalar form                                                                     | read               |
+| V3 | VS, eve's host bytes on VS (`byte-array`, what the vendored portable `eve.flat-io` uses as a chunk) | a Java-array emulation, `rt-arr` kind 1 (`core.vs` `prog--byte-array--1`) — not B1's binary, not a string leaf                                                                      | read               |
+| V4 | VS, eve's flat-io VS root                                                                           | a 4-line stub that says "a chunk is a VS string leaf" (`adapters/flat-io/vs/src/eve/flat_io.vs`); on no classpath — VS runs the portable root (V3)                                  | read               |
+| V5 | VS, the disk-domain participant `vs.eve-disk`                                                       | `eve-bytes` has no binary arm (it writes what eve's JVM writer writes: E2's gap)                                                                                                    | read               |
+| V6 | VS byte-view strings (`bytes`, `vs.net.bytes`, `vs.toolchain.bytes`)                                | string leaves holding bytes — B6's                                                                                                                                                  | B1                 |
+
+So today a run of bytes has six shapes across the two trees (E1, E2's reference, E3's i8 column, E4, V1/V2, V3), and
+the only hop that keeps the bytes as bytes end to end is E4.
+
+#### 7.1.2 The one encoding
+
+**A binary scalar is `[28][len varint][bytes]` — FORMAT-V1 §3's bytes scalar — and with Eve's two magic bytes in front,
+`[EE DB 28][len varint][bytes]`, everywhere a scalar has the magic: a slab block, an atom's value (inline or the `0x19`
+out-of-line block `[01][EE DB 28 …]`), a map key, the digest's input.** FORMAT-V1 §3's rule is the model: a scalar's
+flat bytes, its key bytes and its digest bytes are one string, and slab ↔ chunk is a copy. The bytes themselves are
+never transformed at any hop: the payload a binary value holds is the run after the varint, and moving it between a
+slab block, a chunk, a file and a VS binary value is one `memcpy` of that run plus the 1-6 header bytes.
+
+Why `0x28`, not `0x1B` subtype 1:
+
+1. It is the one already in the ruled storage format. FORMAT-V1 §3 adds it as "the scalar Eve lacks"; the flat writer
+   and reader carry it on every host (E4), and `open-checked` already refuses `0x1B` in a chunk (E5). Choosing `0x1B`
+   would re-open the ruled format; choosing `0x28` changes only the slab side, which today has no JVM encoding at all
+   (E2) and a JS one (E1) that no disk domain shares with the JVM.
+2. A binary is not a typed array. `0x1B` is a numeric vector with an element type; its flat form is a typed COL
+   (FORMAT-V1 §5, kind = the same subtype codes), aligned to its element size, which a scalar's payload cannot be. A
+   run of bytes has no element type and no alignment to keep.
+3. The varint length is the flat format's own (1 byte up to 127, against `0x1B`'s fixed 5), and it is the length every
+   flat reader already parses.
+
+Typed arrays against FORMAT-V1's columns: a `0x1B` scalar stays the slab's form of a typed array (subtypes 2-11, and
+subtype 1 read as before); in a chunk a typed array is a COL node of the same subtype code and `0x1B` is not written.
+A `Uint8Array` on JS is the host's bytes (`chunk.cljc` `host-bytes?`), so it becomes `0x28` in the slab too; `0x1B`
+subtype 1 is still READ, as bytes, so slab data written before this change reads back the same. The JVM disk atom's
+freeze of a `byte[]` into an i8 column (E3) is the same defect as E2 from the other side: a `byte[]` freezes as the
+`0x28` scalar, as `chunk/pack` already writes it.
+
+VS: B1's binary value (V1) keeps its block; its payload @24 is exactly the run, so it enters and leaves every eve form
+by one copy. Its hash and key image (V2) becomes `[EE DB 28][len varint][bytes]` — the private `62`/`63` tags go. On VS,
+eve's host bytes (V3) become B1's binary: the flat-io VS root's chunk is a binary value, and the codec's and the flat
+writer's `host-bytes?` arm on VS is `binary?`.
+
+#### 7.1.3 The change list (rule 22: frozen before any build)
+
+eve (`claude/zealous-lamport-t99phl`, `/home/user/eve`):
+
+1. `serialize.cljc`: `FAST_TAG_BYTES 0x28` — `[EE DB 28][len varint][bytes]`, with the tag table's comment.
+2. `adapters/codec/byte-array` (JVM, bb, CLR, basilisp, jank, glojure, and VS through the vendored copy): encode a host
+   byte array (`host-bytes?` moved out of `chunk.cljc` into the codec's reach, VS's arm `binary?`) as `0x28`; decode
+   `0x28` to a fresh host byte array (VS: a binary). The `:else` reference arm no longer sees one.
+3. `adapters/codec/js` and `squint`: a `Uint8Array` writes `0x28` (was `0x1B` subtype 1); `0x28` decodes to a
+   `Uint8Array`; `0x1B` subtype 1 still decodes, as before.
+4. `chunk.cljc` `scalar-body`: the host-bytes arm becomes the codec's bytes less the magic (the same bytes it writes
+   today — one writer, not two); the disk atom's freeze path (E3) packs a `byte[]` as that scalar, never as a COL.
+5. Fixtures (FORMAT-V1 §11): `eve-bytes.edn` rows `{:note "bytes" :value #eve/bytes "0100ffc32880" :bytes
+   "eedb28060100ffc32880"}`, an empty run (`"eedb2800"`) and one past 127 bytes (a two-byte varint);
+   `flat-bytes.edn` a row `{:b #eve/bytes …}` whose chunk carries `28 06 …`; the `#eve/bytes` reader in each host's
+   fixture test.
+6. Tests named by the change: `eve.eve-bytes-fixture-test`, `eve.flat.chunk-test` (flat-bytes), the flat-io
+   conformance test, and a new JVM round-trip test: a `byte[]` → disk atom `swap!` → deref → `chunk/pack` → file →
+   read → `unpack`, the scalar's bytes sha256-equal at every hop and `Arrays/equals` at every hop.
+7. `adapters/flat-io/vs`: the VS root, its chunk a B1 binary (reads through `binary-ubyte`, the writer a binary built
+   in place) — FLAT-IO.md's contract, the conformance test over it.
+
+VS (this branch):
+
+8. `program_runtime.vs` `$wide_bin`: the image `[EE DB 28][len varint][bytes]` (K1 re-encode).
+9. `src/vs/eve_disk.vs` `eve-bytes` / `eve-value`: a binary arm, `0x28` both ways.
+10. `vendor/eve`: re-vendored from eve's commit carrying 1-7 (`scripts/check-vendor-eve --from`), the eve family
+    re-minted (`toolchain/eve-mint`, the landing's step) — a landing, after eve's commit exists.
+11. Tests: `b1_binary` 32/32 (unchanged rows); a VS round trip — `(binary …)` → `vs.eve-disk` atom `update!` → `value` →
+    frozen to a chunk → `spit`-ed with `slurp-bytes` back — the scalar's bytes `cmp`-equal at every hop, `=` at every
+    hop; and the same domain read by the JVM (the cross-host hop).
+
+#### 7.1.4 State at the end of this round
+
+**Blocked at the first eve edit: this session cannot run git in `/home/user/eve`.** The session is isolated in its VS
+worktree; `git -C /home/user/eve …` and `cd /home/user/eve && git …` are refused by the harness ("a worktree-isolated
+agent's git operations must target its own worktree"), so items 1-7 cannot be committed on eve's branch from here, and
+items 8-11 wait on them (10 needs eve's commit; 8, 9 and 11 are written against 1's bytes). Not done here: any edit,
+build or test. What exists: the census above (E2, E3, E4 measured), the decision, this list.
