@@ -28,8 +28,11 @@ layout) is read against this file in §6; B1, the flat value, is §7.
 
 Bytes are the base; text is a typed view over bytes; both are persistent.
 
-- **Flat value.** A contiguous run of bytes in linear memory, `(pointer, length)`: the Component Model canonical
-  ABI's `list<u8>` (binary) and `string` in `utf8` (text). This is the wire form and the form of every small value.
+- **Flat value.** Eve's flat form: an `EVS1` chunk (eve `doc/flat/FORMAT-V1.md`; 64 KiB target, 32-byte header,
+  little-endian, 8-aligned, read in place, optional per-chunk SHA-256), designed as eve's wire AND storage form; a
+  file is `chunk* directory tail`. Binary and text inside it are byte runs (the Component Model canonical ABI's
+  `list<u8>` and `string` in `utf8` stay the shape at a component boundary, not the storage format). The VS
+  flat-io adapter's chunk is a string leaf today (`adapters/flat-io/vs`); it moves to B1's binary value.
 - **Rope.** Past a size threshold a value is a persistent tree of flat leaves, shared structurally like a vector.
   Each node caches its children's summaries, as narcis's `eve.text` nodes cache length and line count
   (`vendor/eve-text/src/eve/text.cljc`). The summaries are byte length, UTF-16 unit length and line-break count. A
@@ -73,9 +76,12 @@ None of these was a real choice: each follows from "default to Clojure" and the 
 
 ## 4. Still open
 
-- **On disk inside an atom.** narcis keeps the tree itself in the mmap atom (an edit copies one path; undo survives a
-  restart). A file written by `spit` is flat UTF-8. Whether an atom's on-disk rope needs anything beyond narcis's node
-  layout is not decided.
+- **On disk** (operator, 2026-11-24: "I actually wanted to store eve data structures as 'flat values' on disk. They're
+  designed to be an efficient wire format... That was the plan for them."): the disk form is eve's flat `EVS1`
+  chunks. Open inside that: FORMAT-V1 §12 defers the persistent spine over chunk leaves and the directory's zone maps,
+  so a flat value larger than a chunk is rewritten whole on any interior edit; the rope (B3) is that spine, its leaves
+  chunks. Per eve `doc/flat/STATUS.md:84` the research ran on no disk domain and no second process; IMPL-PLAN H1 is
+  the disk-domain lane.
 - **The leaf width and the flat/rope threshold**: measured, not chosen here.
 
 ## 5. Implementation plan, in dependency order
