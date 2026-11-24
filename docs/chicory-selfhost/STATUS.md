@@ -57,6 +57,22 @@ places they could differ). The Python stays: bake-cut still calls it.
 | `serving-table <C4's worktree> <out>` (C4's records, names, eve closure) | 52 s · `SERVING-TABLE: 229 rows` · **byte-equal to C4's serving.tsv** | 11:55:56 AM          |
 | `serving-table <this tree> <out>` against `serving-table.py <this tree>` | 29 s · 229 rows · **table and stdout byte-equal**                     | 11:56:25 AM          |
 
+**Unit 3, the change:** `vs.main.seslink` (`src/vs/main/seslink.vs`) is the bash's `macro_image_link` — linkstream plus
+byform-link under `:redef`, and the template bake-cut builds — with no bash or Python on the path; vs.main.build's
+`compile-session` calls it (`session-image-link!`) when `session-image` finds no image, and caches the result where the
+bash's link puts it (`<cache>/vs-hosts/dev-image/<artifact sha16>-<records id16>/byform.{wasm,symtab,names}`). The
+steps, tools, arguments and verdicts are byform-link's and bake-cut's in their order. What was Python or bash: the
+stream (`vs.toolchain.records/linkstream`, in-process), the serving table (`vs.toolchain.serving/table`, in-process), the
+seals (`vs.toolchain.seal` over the module's own `symtab -` image), the sha256 tool (the front's `file-sha`), `wasmtime
+compile` (the image's native build), cp / mv / rm (the WASI arms). Every kernel port, mesh included, comes from its
+records through `kernel-assemble.vs` (a port with none stops the link, named). The toolchain programs (wat-port.vs
+`generated`, kernel-assemble.vs, bake.vs `assemble`, dropdel.vs, the template's own `pairlink` and `symtab -`,
+unresolved.vs) are compiled by the front's `vs-tool` (`vs-tool-src` for wat-port.vs, which lives under the kernel) and
+run on the native engine. The one host program besides the engine: `ln -sfn ../.. .work/dev-image/vs`, the layout
+dropdel reads (`<repo>/vs/.dropdel-declared` and the corpus); the runtime has no symlink arm. A failed link exits 3 as
+the bash's does. `test/vs/main_test.vs` (`the-session-image-link`) pins the preflight and the serving table's two
+readers (`fn-type`, `file-sigs`, their expected values the Python's own answers on the same bytes).
+
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 
 Branch `native-modc`, after the table.copy unit below. Same box and private cache; one-minute load 4.2 at the end.
