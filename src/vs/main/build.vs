@@ -174,9 +174,12 @@
   "VS_RUN_ENGINE: `interp` (the interpreter tier with promotion) or `native` (the native build, then its run); else
    `dflt`. MEASURED (2026-11-24 1:38–1:53 AM ET, load 1.0–3.3, 12 suite files no engine had built, `vs test` --jobs 1,
    each engine over its own hard-linked copy of the object cache): bash 241.6 s, native 295.7 s, interp with promotion
-   294.5 s — a tie, so `vs test` takes the interpreter (BUILD-CUTOVER §5b R3) and `vs run` the native build: vs-interp's
-   background build writes vs-aot's progress lines on the program's stderr (`vs-aot: building module … ahead of time`),
-   which `vs run`'s stderr parity with the bash cannot carry."
+   294.5 s — a tie, so `vs test` takes the interpreter (BUILD-CUTOVER §5b R3). `vs run` takes it too since vs-interp's
+   background build writes its stderr to a log (054892e6e3): MEASURED (2026-11-24 4:18–4:25 AM ET, load 7–13, one
+   module a program, each engine its own hard-linked copy of the object cache; seconds, the interpreter's `--ir` and run
+   together) — a module's first run, hello 12.58 native / 2.65 interp, nqueen 11 21.22 / 17.74, matmul 200 23.94 /
+   30.78 (sum 57.7 / 51.2); a later run, 0.04 / 0.08, 0.28 / 0.46, 13.85 / 15.69 (sum 14.2 / 16.2). The first run of an
+   edited program decided it: the native build is paid before the first output, the interpreter starts at once."
   [ctx dflt]
   (let [e (env ctx "VS_RUN_ENGINE")] (if (contains? #{"interp" "native"} e) e dflt)))
 

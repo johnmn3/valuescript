@@ -192,7 +192,8 @@
             (when (pos? n)
               (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)")))
             (let [module (str tmp "/" stem ".wasm")
-                  argv (b/program-argv ctx (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")]) module args "native")
+                  ;; THE RUN ENGINE: the interpreter tier with promotion (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET)
+                  argv (b/program-argv ctx (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")]) module args "interp")
                   _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
                   r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
               {:exit (:exit r) :out (or (:out r) "")}))))

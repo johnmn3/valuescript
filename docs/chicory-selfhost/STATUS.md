@@ -7,6 +7,40 @@ re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## `vs run` on the interpreter tier by default, measured (BUILD-CUTOVER §5b R3; 4:18–4:37 AM ET, 2026-11-24)
+
+Branch `native-next`. `vs run` and `vs eval` (vs.main.run's run-program) now take the interpreter tier with promotion
+when VS_RUN_ENGINE is unset; VS_RUN_ENGINE=native keeps the native build. It became possible when vs-interp's
+background build stopped writing on the program's stderr (`054892e6e3`); the change waited on a measurement.
+
+**Measured** (4:18–4:25 AM ET, load 7–13, the toolchain built at 4:07 AM ET; one module a program, compiled once by
+`bin/vs`, each engine over its own hard-linked copy of the object cache, so neither sees the other's module objects;
+seconds; the interpreter's figure is `vs-aot --ir` plus the `vs-interp --promote 1000` run; every run's stdout equal):
+
+| program (args)    | wasmtime run  | native, first run (build + run) | interpreter, first run | native, later run | interpreter, later run |
+| ----------------- | ------------- | ------------------------------- | ---------------------- | ----------------- | ---------------------- |
+| hello             | 2.14 / 0.08   | 12.58                           | 2.31 + 0.34 = 2.65     | 0.04              | 0.01 + 0.07 = 0.08     |
+| plb2 nqueen (11)  | 3.36 / 0.43   | 21.22                           | 2.27 + 15.47 = 17.74   | 0.28              | 0.01 + 0.45 = 0.46     |
+| plb2 matmul (200) | 18.78 / 18.37 | 23.94                           | 1.94 + 28.84 = 30.78   | 13.85             | 0.01 + 15.68 = 15.69   |
+| sum               |               | 57.7                            | 51.2                   | 14.2              | 16.2                   |
+
+(The later runs are the second of two warm passes, 4:24:06–4:24:55 AM ET; the first pass read the same within 1 s.
+plb2 sudoku was started and stopped: 148 s on wasmtime alone at load 8, no row.)
+
+**What decided it:** a module's first run — what `vs run` of an edited program is — on hello (12.58 s native against
+2.65 s interpreted: the native build is paid before the first output) and nqueen (21.22 against 17.74). Against it:
+matmul's first run (23.94 against 30.78, the hot loop interpreted until its promotion lands) and every later run (the
+sum 14.2 against 16.2 s; at most 1.8 s a program). The first-run sum favors the interpreter by 11 %, the later-run sum
+the native build by 14 %.
+
+**A/B through `aot/out/vs`** against `bin/vs` (VSROOT unset; WASMTIME_BIN set so the bash runs one thread, as the native
+front does; VS_COMPILE_CACHE=0, VS_LIB_STREAM=0, a scratch TMPDIR a side, the front rebuilt by the launcher at
+4:27:00–4:30:48 AM ET): `run jp.vs` (a Java-spelling program), `run args.vs a --b` (its arguments, a line on stderr,
+`(System/exit 3)`) and `eval mesh.vs` — stdout, stderr and exit code **byte-equal**, 4:34:33–4:37:12 AM ET, load 1.6–2.7.
+`run trap.vs` (a stack overflow after one printed line): stdout and exit code 134 equal; stderr not — wasmtime writes
+its 72-line backtrace, the native front `vs-load: trap: unreachable`, and it writes the same line with
+VS_RUN_ENGINE=native: the run's trap report is the native engine's own gap, not this default's (not fixed here).
+
 ## tatwd_d3_bars 73/3 re-derived: not a regression — CORRECTION (4:00–4:10 AM ET, 2026-11-24)
 
 The section below and the native lane's brief carried "`vs test -v tatwd_d3_bars` gives 73 passed / 3 failed; group 5
