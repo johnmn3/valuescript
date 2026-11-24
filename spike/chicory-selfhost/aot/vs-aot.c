@@ -9,6 +9,8 @@
  *                                       loader opts (--dir <h>[::<g>], --env K=V, --inherit-env, --host, --term, --plain,
  *                                       --names <file>) go to vs-load
  *   vs-aot --build <module.wasm>        build (or find) the module's native object; print its path
+ *   vs-aot --built <module.wasm>        the module's native object when it is built already: its path, exit 0; else
+ *                                       exit 1, nothing built (the run engine's warm test, vs.main.build/program-argv)
  *   vs-aot --ir <module.wasm>           translate (or find) the module for the interpreter (ModI's IR, cached by
  *                                       content: BUILD-CUTOVER §5b P1); print its path — for vs-interp
  *   vs-aot --jar                        the pinned Endive jar (fetched and checked once): print its path
@@ -685,8 +687,9 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
   fprintf(stderr, "vs-aot: compiled in %.0f ms, linked in %.0f ms\n", t1 - t0, now_ms() - t1);
 }
 
-/* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj` ---- */
-static void native_object(const char *wasm, char *obj, size_t objn) {
+/* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj`. With `build` 0 nothing is built:
+ * the answer is whether tier 1 stands (1) or not (0) — `--built`, the run engine's question (vs.main.build) ---- */
+static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
        names[4200], nhex[65], objcache[4300];
   size_t wl = strlen(wasm);
@@ -706,7 +709,8 @@ static void native_object(const char *wasm, char *obj, size_t objn) {
   recipe_hash(rhex);
   snprintf(hostdir, sizeof hostdir, "%s/" HOST ".%.8s", keydir, rhex);
   snprintf(obj, objn, "%s/module.so", hostdir);
-  if (exists(obj)) return;
+  if (exists(obj)) return 1;
+  if (!build) return 0;
   if (!exists(built)) {
     char failed[4400];
     const char *retry = getenv("VS_AOT_RETRY");
@@ -725,6 +729,7 @@ static void native_object(const char *wasm, char *obj, size_t objn) {
     snprintf(objcache, sizeof objcache, "%s/.objects/" HOST ".%.8s", cache, rhex);
     compile_native(cdir, hostdir, obj, named ? objcache : 0);
   }
+  return 1;
 }
 
 int main(int argc, char **argv) {
@@ -732,7 +737,7 @@ int main(int argc, char **argv) {
   self_dir(selfdir, sizeof selfdir, argv[0]);
   snprintf(loader, sizeof loader, "%s/vs-load", selfdir);
   if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) {
-    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --jar | --law | --toolchain-id\n"
+    fprintf(stderr, "usage: vs-aot <module.wasm> [args...] | --build <module.wasm> | --built <module.wasm> | --jar | --law | --toolchain-id\n"
                     "  host " HOST ", loader %s, sources %s\n", loader, aot_dir());
     return argc < 2 ? 64 : 0;
   }
@@ -768,7 +773,14 @@ int main(int argc, char **argv) {
   }
   if (!strcmp(argv[1], "--build")) {
     if (argc != 3) die(64, "usage", "vs-aot --build <module.wasm>");
-    native_object(argv[2], obj, sizeof obj);
+    native_object(argv[2], obj, sizeof obj, 1);
+    printf("%s\n", obj);
+    return 0;
+  }
+  if (!strcmp(argv[1], "--built")) { /* the native object when it is built already (exit 0, its path printed), else
+                                       exit 1 and nothing printed: nothing is emitted, compiled or linked */
+    if (argc != 3) die(64, "usage", "vs-aot --built <module.wasm>");
+    if (!native_object(argv[2], obj, sizeof obj, 0)) return 1;
     printf("%s\n", obj);
     return 0;
   }
@@ -782,7 +794,7 @@ int main(int argc, char **argv) {
   }
   if (lo >= argc) die(64, "usage", "vs-aot [loader opts] <module.wasm> [args...]");
   if (!exists(loader)) die(74, "loader (vs-load, built beside vs-aot)", loader);
-  native_object(argv[lo], obj, sizeof obj);
+  native_object(argv[lo], obj, sizeof obj, 1);
   /* tier 1: vs-load <object> <module path as given> [args...]; the loader makes the module path the guest's argv[0],
    * as wasmtime does, and exits with the guest's code */
   {
