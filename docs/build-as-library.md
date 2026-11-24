@@ -306,3 +306,57 @@ ET): there is no session booted from records; a tool that needs THE SESSION spaw
 (`vs-embed --exec-load abi … session …`, or natively `vs-embed-native`). The build's sessions need no interleaved
 pipes: the harvest and both eve mints write their whole request stream first and read the rows after
 (`:in :text`, `:out :file`); the fast loop's interactive session is the dev flow, not a build step.
+
+### pmint2 / mint-records / `vs-build --plan` (2026-11-23, 7:25 PM ET)
+
+Ported: `src/vs/toolchain/mintplan.vs` (884 lines) and `toolchain/vs-build.vs` (376 lines; verbs `plan`, `mint`,
+`probes`, `plan2`, `tasks`). Every computation of pmint2.py's planner, pmint.py's `analyze_file` / `blanked_file` /
+`load_in_txt`, mint-records' decisions and `toolchain/vs-build --plan`'s classification is `.vs`; where Python or bash
+spawns a process, the `.vs` names the spawn and stops (below). Build: `bin/vs compile toolchain/vs-build.vs -o
+<x>.wasm`; run: `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --dir /::/
+<x>.wasm <verb> …`.
+
+| piece (Python / bash → `.vs`)                                                                                                                                                                                      | identity check                                                                                                                                                                                                   | result                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plan2` (records.py `units_of` on a whole-file dump, `analyze_file`, `split_forms`, `reaches`, `components`, `cand_costs`, `dp_partition`, `plan_file`, `lpt_makespan`, the beam; Python's `repr`, `.Nf`, `round`) | pmint2.py's own `do_plan2` (unchanged; its parse-probe session answered from the same walls) against `vs-build plan2 <work> <jobs> <out>`, `PMINT2_RATE_FACTOR` 1.68 / 1.0 / 1.38 / 1.03 at jobs 4 / 16 / 8 / 32 | stdout and the plan JSON (2,087,726 B) byte-identical at all four; the beam split analyzer 8, core 3, jit_wasm 3 at jobs 16                                                |
+| the parse probes (`blanked_file` with nothing kept, `load_in_txt`)                                                                                                                                                 | `vs-build probes <work>` against do_plan2's `parseprobe/`                                                                                                                                                        | 14 files byte-identical                                                                                                                                                    |
+| run2's tasks (`closure_of`, each task's blanked input, the LPT order, the `RUN2:` line)                                                                                                                            | `vs-build tasks <work> <plan> <jobs>` against `do_run2` up to its sessions (each answered rc 1)                                                                                                                  | jobs 16: 36 files byte-identical, `RUN2: 18 tasks over 7 files · jobs 16 · compiled 8466 defs`; jobs 4: 14 files; the submission order equal (Python prints by completion) |
+| mint-records' decisions (arguments, the six refusals, the header, reference reuse, the product's copy)                                                                                                             | `toolchain/mint-records` against `vs-build mint <repo> <cwd> …` over one fixture: reuse, out not empty, unknown spec, DECOMMISSIONED, no builder, out = root-serial, no source                                   | exit codes, stdout and stderr identical in 7 of 7 but the measured wall (`0.0s` / `0.2s`); the product trees equal (`diff -r`)                                             |
+| `toolchain/vs-build --plan` (the stale set by file, kernel / corpus / eve / other)                                                                                                                                 | against `vs-build plan <check-out> <tree>` over `records.py check`'s lines: this tree, and a hard-linked copy with `vs.macros/doseq-core` and `eve.slab-io/read-u8` removed                                      | identical but the clock (`(hh:mm:ss PM ET)`, masked): `0 records in 0 files`; `3493 records in 71 files` (2 corpus, 69 eve)                                                |
+
+The fixture: no serial dump of the corpus is on this disk (`find / -name serial-rows.json`: none), and making one is a
+mint. The corpus harvest at `/home/user/w/hv` loaded 7 of the 13 files whole (analyzer_scope, macros, analyzer, core,
+jit_wasm, runtime_abi, backend: 5,101 definitions); each file's dump is `harvest.rows` with request ids re-numbered so
+its load is request 1 (order kept), beside the harvest's `p.rec` and source copy. Walls are fixed in
+`serial-rows.json` and `parseprobe/<stem>/wall`. The 13-file proof on real dumps, once a mint has banked them
+(`<work>/serial/`, `serial-rows.json`): `PMINT2_RATE_FACTOR=1.68 python3 toolchain/pmint2.py plan2 <work> 4 py.json`
+(it runs the probes), each `files[i].parse_s` of py.json written to `<work>/parseprobe/<stem>/wall`, then `vs-build
+plan2 <work> 4 vs.json` and `cmp py.json vs.json` (stdout likewise).
+
+Speed: `vs-build plan2` 97 s (probes 91 s) against Python's 8 s on the fixture — each of the 7 dumps is the 4.2 MB
+harvest; a double `aset` costs ~4 µs and an int `aset` ~2.8 µs here (MEASURED, 3M-iteration loops), so the planner
+keeps every table in int arrays and counts unions with a stamped walk, not bitsets.
+
+The spawn gaps (the launcher's process capability, BUILD-CUTOVER.md C9): a whole-file session `wasmtime run <flags>
+--dir <d>::/ <builder> session <stem> < in.txt > ses.out` with its wall (the parse probes, the file sessions, run2's
+tasks); `wasmtime compile` of the builder (`ensure_cwasm`); `records.py write` / `stamps` / `check` (the records.py
+lane's `.vs` — a library call once it lands); and for `vs-build`: the check, kernel-census, dsl-emit + wat2wasm,
+kernel-encode-parity, kernel-records, the harvest, eve-mint, linkstream, byform-link, byform-land, kernel-rebuild,
+kernel-module-build, check-unresolved-callees and `vs test`. `vs-build mint` exits 3 naming the spawn it reached.
+
+Deleted: none. pmint2.py and mint-records stay until the sessions run from `.vs` (their serial2 / run2 / merge2 /
+verify drive sessions and records.py) and their callers move (`toolchain/fixed-point` runs mint-records;
+`scripts/check-procedure-current` lists it); `toolchain/vs-build` (bash) stays for its run steps.
+
+Defects found in the Python (each kept in the port for identity, none fixed here):
+
+- mint-records' `REPO` is `toolchain/../..` with no fallback: in the standalone tree its default builder and the
+  `core` / `universe` sets resolve to `<parent>/vs/…` (records.py has the fallback; vs-build works around it with
+  `.work/layout`). `vs-build mint` takes the repo explicitly.
+- `forms_with_offsets` locates each form by searching for its text from the previous form's end: a comment holding a
+  form's text ahead of it would misplace it.
+- `blanked_file` UTF-8-encodes the declare built from latin-1-read names: a non-ASCII name's bytes change.
+- plan2 on a file with no definitions raises KeyError (`ccost[(0, 0)]`); run2 asserts `len(cset) == set_size`, which a
+  repeated definition name breaks (set_size counts positions, the closure names).
+- plan2's output depends on measured walls (the serial rows and the probes), so it is not reproducible run to run:
+  identity holds only with the walls fixed.
