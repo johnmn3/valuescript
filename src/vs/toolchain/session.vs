@@ -660,6 +660,31 @@
                (conj mapping (str (inc rid) "=" logical ":" base))
                (conj reqs ["eval" rid] ["load" (inc rid)]))))))
 
+(defn- ascii-lstrip "bytes.lstrip(): t past its leading ASCII whitespace" [t]
+  (let [n (count t)
+        i (loop [i 0] (if (and (< i n) (let [c (vs.core/rt-str-byte-at t i)] (or (= c 32) (<= 9 c 13)))) (recur (inc i)) i))]
+    (subs t i)))
+
+(defn present-plan
+  "session-start.py present_plan: [[source-rel [form bytes …]] …] — each stale file's top-level forms (records.py
+   split_forms, file order) for re-presentation, but the ones defining a drop-hc name (builtin: a set; the built-in core
+   serves them). A form's name is its head after the def word and any metadata, qualified by the file's ns (the first
+   `(ns ` form's name) unless it holds a slash"
+  [vsdir stale-files builtin]
+  (mapv (fn [src]
+          (let [forms (split-forms (slurp (join vsdir src)))
+                nsf (some (fn [f] (let [x (ascii-lstrip f)] (when (starts? x "(ns ") x))) forms)
+                ns (when nsf
+                     (let [ws? (fn [c] (or (= c 32) (<= 9 c 13)))   ; a bytes regex's \s: ASCII whitespace
+                           b (loop [i 3] (if (and (< i (count nsf)) (ws? (vs.core/rt-str-byte-at nsf i))) (recur (inc i)) i))
+                           e (loop [i b] (if (and (< i (count nsf)) (let [c (vs.core/rt-str-byte-at nsf i)] (not (or (ws? c) (= c 41))))) (recur (inc i)) i))]
+                       (when (> e b) (subs nsf b e))))]
+            [src (vec (remove (fn [f]
+                                (let [h (def-head (ascii-lstrip f))]
+                                  (and h (contains? builtin (if (has-byte? h 47 0) h (if ns (str ns "/" h) h))))))
+                              forms))]))
+        stale-files))
+
 (def ^:private term-tags {"stat" "S" "inst" "IE" "eval" "D" "load" "D" "quit" "D" "dump" "D"})
 
 (defn- terminal?
@@ -682,7 +707,7 @@
         (let [[op rid] (first rs)
               j (loop [j i] (cond (>= j n) -1 (terminal? (nth lines j) op rid) j :else (recur (inc j))))]
           (if (< j 0)
-            {:rows acc :missing [op rid]}
+            {:rows acc :missing [op rid] :rest (subvec lines (min i n))}
             (recur (inc j) (rest rs) (conj acc (subvec lines i (inc j))))))))))
 
 (defn rm-tree!
