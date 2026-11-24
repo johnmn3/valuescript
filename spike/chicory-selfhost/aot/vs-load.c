@@ -321,8 +321,11 @@ static int32_t fdnew(int host, int is_dir) {
   return -1;
 }
 
-/* A guest path, relative to a directory fd: copied out of guest memory and refused when it could leave the sandbox
- * (absolute, or any ".." component), as wasmtime refuses an escape (ENOTCAPABLE). "" is the directory itself. */
+/* A guest path, relative to a directory fd: copied out of guest memory and resolved lexically — "." and empty
+ * components dropped, ".." taking back the component before it — and refused when it would leave the sandbox
+ * (absolute, or a ".." above the directory itself), as wasmtime refuses an escape (ENOTCAPABLE) and allows a ".." that
+ * stays inside (`a/../b` is `b`). "" is the directory itself. (Before 2026-11-24 any ".." component was refused:
+ * reported by stream 5's build tools under `--dir /::/`.) */
 static int32_t gpath(vs_inst *I, int32_t p, int32_t len, char *out, size_t cap) {
   if (!span(I, (uint32_t) p, (uint32_t) len)) return E_INVAL;
   if ((size_t) (uint32_t) len + 1 > cap) return E_NAMETOOLONG;
@@ -330,12 +333,23 @@ static int32_t gpath(vs_inst *I, int32_t p, int32_t len, char *out, size_t cap) 
   out[(uint32_t) len] = 0;
   if (memchr(out, 0, (uint32_t) len)) return E_INVAL;
   if (out[0] == '/') return E_NOTCAPABLE;
-  for (const char *c = out; *c;) {
-    const char *e = strchr(c, '/');
-    size_t n = e ? (size_t) (e - c) : strlen(c);
-    if (n == 2 && c[0] == '.' && c[1] == '.') return E_NOTCAPABLE;
-    c += n + (e ? 1 : 0);
+  size_t w = 0;   /* the resolved path is written over out[0..w) as the components are read; w never passes the read */
+  for (size_t r = 0; out[r];) {
+    size_t n = 0;
+    while (out[r + n] && out[r + n] != '/') n++;
+    if (n == 0 || (n == 1 && out[r] == '.')) { /* "" or ".": nothing */ }
+    else if (n == 2 && out[r] == '.' && out[r + 1] == '.') {
+      if (w == 0) return E_NOTCAPABLE;                  /* above the directory */
+      while (w > 0 && out[w - 1] != '/') w--;           /* drop the last component … */
+      if (w > 0) w--;                                   /* … and its separator */
+    } else {
+      if (w) out[w++] = '/';
+      memmove(out + w, out + r, n);
+      w += n;
+    }
+    r += n + (out[r + n] == '/' ? 1 : 0);
   }
+  out[w] = 0;
   if (!out[0]) { out[0] = '.'; out[1] = 0; }
   return E_SUCCESS;
 }
