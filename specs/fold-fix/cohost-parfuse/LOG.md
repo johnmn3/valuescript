@@ -2309,3 +2309,36 @@ The same boot (421 ok, 61 replaced, 191 host, 137 skipped, 0 errors), 833 events
   answer 3b3841e5f97b = cfast's** both runs (load 0.5–1.1).
 - Open in stream 4: item 5's served compile (1,216 s here, compile + first run, against the target ~83 s + 205 s);
   up1_ns_reflection reruns alone (it walled at its 60 s compile bound at load 5 beside a build).
+
+### Nov 23, 8:00–9:00 PM ET — stream 2 on probe pairs 5–7: the docstring proven; vanilla's chunks reach the byte loop, and the site is 7x slower for it
+
+- **The docstring splice (286b2eeac1) PROVEN on pair 5:** vanilla_main.vs as written (parse-tenths keeps its docstring)
+  under `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=1` compiles `vanilla-1brc/parse-line__bloop1` (2 name rows); on pair 4, none.
+- **The defer hook and arm A' agree on lines (9496cd4c61 + f4a1d945b7), PROVEN on pair 7** (builder a943066f, core
+  937d4eb5, kernel e18ec631; land gate 1.07 STOP — stream 3's residue). The trace reads `site: arm A' cuts the chunks from
+  the text's leaf; lines stays deferred`; the module holds the three `__f6cap` vars (pair 4: none). LOST TIME, rule 22:
+  pair 6 (builder 27aa1397, ~16 min) carried 9496cd4c61 alone and its compile of vanilla trapped (`memory fault at wasm
+  address 0xffffffff`, nsc-defs-has? under f6-direct-line-fn? under rd-aprime-site?): the walk's predicates read the
+  walk's namespace from f6-walk-ns, which only f6-direct-top sets — the defect was mine; f4a1d945b7 sets it for the
+  hook's call.
+- **Measured on pair 7 under the mesh, 4 workers, v500k chunk 20,000, alone (load 1.0–1.1), every answer 3b3841e5f97b =
+  cfast's:**
+
+| run                                               | fold-ms                  | BYTEROW lines |
+| ------------------------------------------------- | ------------------------ | ------------- |
+| generic, `VS_BYTEROW=trace`                       | 13,254                   | 25 (of 25)    |
+| generic, `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=1` x3 | 13,050 / 13,937 / 13,080 | —             |
+| the row fold (default) x2                         | 25 / 22                  | —             |
+
+Every chunk now reaches the byte loop, and the site is slower for it: 13.0–13.9 s against the 1.9–2.0 s the same
+program folded in over partition-all windows on pair 4. The loop is not the cost — one 20,000-row LineRange chunk
+folds in 35 ms called directly; 25 chunks over 4 workers is ~0.25 s — so ~0.5 s a chunk goes to the chunk itself on
+its way to a worker. That is the measured reason arm A' was switched off (analyzer.vs, VS_F6_LINES' note: every
+LineRange chunk stores the 6.85 MB text in a struct slot, which hashes the whole text, 41 ms a chunk; the arm "comes
+back on when its chunks are number triples walked by a twin of the chunk fn that takes the leaf as an operand"). The
+slice cache is not it (prog-h-fold-cache is nil unless fold-cache-arm!). The arm stays OFF by default (VS_F6_LINES
+unset), so nothing changes for a program that does not ask.
+
+- **Next unit, named:** split the ~0.5 s a chunk between the chunk's construction (line-range over the leaf) and its
+  hand-off to a worker, then the shape the note names — chunks as [lo hi lim] numbers, the leaf an operand of the chunk
+  fn's twin. After that the row itself (1.75 us against the row fold's ~0.18 us a row: the raw probe leg).
