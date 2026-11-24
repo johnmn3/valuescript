@@ -114,3 +114,67 @@ analyzer.vs (scoped mint; core_vars untouched). Verify after landing, on one bui
    - the whole `vs test` suite (≈80 min);
    - the user-macro fallback (the CLI can't load user macros);
    - calm-gate timings (load1 < 3).
+
+## Appendix (2026-11-24, Muse SBV seat): item-1 re-verification of the -z port, and the zipmap_big verdict
+
+### The port (eab923d9ca = integration tip 6d7de39c9f78 + the two SBV commits) re-verified
+
+Provenance: worktree of the port branch; fast-loop session in the tip's dev image (builder a1e26109de831770,
+wasmtime 45.0.1, wabt 1.0.39 on PATH). The SBV analyzer presented from source: 1,171 forms, zero E rows;
+session harvest reads `records.py check` stale 0 · doubled 0 (15,306 definitions). Base arm = the tip's
+shipped pair (bin/vs run), SBV arm = the session with the SBV analyzer loaded (all probes + the test file
+ran with SES E=0, rc=0 across 11 requests).
+
+- b_cases (36 escape cases): base output byte-identical to the committed b_cases.base.out.
+- f_fn: 11 case lines byte-identical to f_fn.base.out; CNT-100k allocs 432,654 · r 300000 on the tip base
+  (the old base.out's 586,267 was the pair-13-lineage builder; the tip base is leaner).
+- a_loop allocs/100k on the tip base: loop-vec 533,604 · let-vec 568,708 (old-base claims 779,640 /
+  691,905; SBV claims 203 / 202 — the SBV-arm counts ride on the session, whose protocol ships no eval
+  values as text; the differential is asserted in-guest in the follow-up session and is the one number
+  still owed from this seat).
+- d_rowstats on NK1 v500k, tip base: ROWSTATS [-486 698 88365110 500000] · allocs 5,988,183
+  (old base 6,094,259; SBV claim 4,598,352, same status as a_loop above).
+- Test file on the shipped pair: `bin/vs test sbv_static_binding_vecs` files=1 pass=1 fail=0.
+- Vanilla (specimen byte-identical; run on J, 4 cores, builder a1e26109 = the tip's shipped builder):
+  NK1 hashes = cfast at all four rows — v500k 9259dd6c5f124c92 @1w/@4w, m5 4ca733e3dfa80073 @1w/@4w.
+  SBV's rewrite cannot fire on the specimen (no let/loop site where a vector pattern meets a literal
+  vector; grep-verified), so these are the SBV rows as well. The pinned input set is on neither box;
+  NK1 provenance stands (inputs e1c7fc01… / d425d2ec…).
+
+### The probe-pair route is blocked at the tip — a tip defect, reconciled on two boxes
+
+`linkstream` + `byform-link` on the pristine integration tip fails the template build:
+`bake: kernel.hm_cur_init not a kernel export` (RUN-TRIP form 351). Re-derived on the local box and on J
+(ssh john@j.slaa.us, fresh clone, identical pin and tools): identical failure. Root cause:
+program_runtime.vs imports kernel/hm_cur_init (hamt.vs, lane D3 2026-11-23); hamt.vs has no records in
+the tree and the shipped kernel.wasm does not export it — the tip's kernel is one rebuild behind its
+kernel-port sources. Not an SBV defect; the kernel leg belongs to the stream-1 landing.
+
+### Museum exhibit zipmap_big — the unreachable at 500k, localized (no fix designed)
+
+Provenance: main @ b14aafbcf9 (contains all four -z branches and the museum), builder a1e26109de831770,
+wasmtime 45.0.1, wabt 1.0.39; reproduced via bench/museum/run.sh on the local box and on J.
+
+- CONFIRMED: n=50,000 passes with the baseline's exact hash (6095f601e10e781b) and allocs (821,430);
+  n=500,000 traps rc=134 (wasm `unreachable`), empty output. Exhibit threshold exactly n=190,687
+  (190,686 passes) for range-built lists.
+- It is the KERNEL zipmap (`zipmap_o` in src/vs/kernel/wasm/program_runtime.vs; `zipmap` there is the
+  map-literal / program zipmap), not clojure.core's zipmap and not into/transient assoc: a hand-rolled
+  `(assoc! m i i)` transient loop passes at 500,000, and a persistent `(into {} (map …) (range …))`
+  build passes at 500,000. Not a stack/recursion limit: count / nth / last / into over the same
+  500,000-element list all pass; every loop involved is iterative. Trap is inside the build
+  (a phase-marked variant never printed its post-build marker).
+- Discrimination: zipmap over two vectors passes at 500,000; either side a kernel LIST (from `range`
+  or `apply list`) traps; shifted keys (1,000,000…) trap (not key-specific); string keys trap;
+  `(set (range 500000))` passes — same items_vec conversion, same pg_hm_assoc_off, same
+  retire_tree_diff_free; `(apply hash-map (interleave …))` passes — same zipmap_o but lim=0.
+  The lazy path (zipmap_lz) traps too. The one step every trapping arm takes and every passing arm
+  lacks is `aord_w`, the array-map order bookkeeping zipmap_o / zipmap_lz call on every assoc at
+  lim=8 (hash-map's lim=0 turns aord off at entry; setof never calls it). The threshold is
+  construction-dependent (apply-built lists trap at ≤100,000), so the trigger is a size-dependent
+  state in that bookkeeping / map-root order state across the array→hash promotion, not an entry-count
+  constant. Trap backtrace (both boxes, host-linked module indices): funcs 3172 ← 3168 ← 3167 ←
+  19190/19195 ← … — small kernel helpers with shape guards (eqz / ==32 unreachable arms).
+- Lane switches: VS_SBV=0, VS_SBV=1, VS_ZH=0, VS_ZH=1 all trap rc=134 at n=500,000. Neither SBV's nor
+  ZH's rewrite touches the failing path (it is kernel-side, below the analyzer). No fix designed,
+  per the assignment; the fix belongs with whoever owns program_runtime.vs's aord bookkeeping.
