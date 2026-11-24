@@ -1,9 +1,26 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 1:16 AM ET (vs.main group 5, the section below); before it, 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-24, 1:26 AM ET (group 5 re-derived through the launcher, the section below); before it, 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## Group 5 re-derived through the launcher: two launcher defects found and fixed (1:19–1:26 AM ET, 2026-11-24)
+
+The agent's A/B ran the front directly with VSROOT set in its shell. Through `aot/out/vs` — the command a user types —
+`vs test -v main_test` walled twice before it passed:
+
+1. **WALLED(compile rc 2)** (1:19–1:21 AM ET): the test runner compiles in a second process of the front, located by
+   VS_FRONT else the committed seed (test.vs:52); the launcher did not name the front it ran, so the child ran the seed —
+   a front older than group 5's `--compile-core` — which refused it. Fixed in `6cbbd0b807`: the launcher passes
+   VS_FRONT=<the front it runs>.
+2. **WALLED(compile rc 1)** (1:22 AM ET): a logging vs-aot wrapper (VS_AOT) showed the child front building
+   `/src/vs/kernel/wasm/valuescript.wasm` (exit 66) — no VSROOT. The launcher gave VSROOT, PWD and VS_FRONT to the loader
+   only (`--env`: the guest's environment), and the front's children inherit the process's. Fixed in `3dd8f422ab`: the
+   launcher also sets them in its own environment.
+
+After both, with VSROOT unset in the calling shell: `aot/out/vs test -v main_test` — **PASS (203 passed, 0 failed)**,
+`VS-TEST: files=1 pass=1 fail=0 walled=0`, 97 s at load 5.5 (bin/vs: PASS, 49 s at load 0.1, 1:20–1:21 AM ET).
 
 ## vs.main group 5 — `vs test` natively (BUILD-CUTOVER §5a group 5; 2026-11-24 1:16 AM ET)
 
