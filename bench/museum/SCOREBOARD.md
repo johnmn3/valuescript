@@ -127,6 +127,62 @@ Builders, in the order first measured: `a1e26109de831770`
 | fib_lazy        | 1000000 | ✗ rc 134 - a/u, ~- ns/u      |
 | seq_combinators | 1000000 | ✗ rc 134 - a/u, ~- ns/u      |
 
+## c16-unshared-atom
+
+| probe          | n       | `a1e26109`               |
+| -------------- | ------- | ------------------------ |
+| atom_counter   | 1000000 | ✓ 23.39 a/u, ~15199 ns/u |
+| atom_map_accum | 500000  | ✓ 72.00 a/u, ~79729 ns/u |
+| atom_vec_conj  | 1000000 | ✓ 20.51 a/u, ~10496 ns/u |
+
+## c17-keyed-state
+
+| probe          | n       | `a1e26109`                 |
+| -------------- | ------- | -------------------------- |
+| map_loop_state | 1000000 | ✓ 94.10 a/u, ~49299 ns/u   |
+| record_reduce  | 1000000 | ✓ 360.37 a/u, ~214790 ns/u |
+| nested_state   | 500000  | ✓ 152.48 a/u, ~68806 ns/u  |
+
+## c18-string-building
+
+| probe           | n      | `a1e26109`                 |
+| --------------- | ------ | -------------------------- |
+| format_report   | 200000 | ✓ 198.96 a/u, ~275550 ns/u |
+| str_concat_rows | 500000 | ✓ 21.54 a/u, ~14934 ns/u   |
+| regex_fields    | 200000 | ✓ 803.97 a/u, ~535215 ns/u |
+
+## c19-boxed-doubles
+
+| probe          | n       | `a1e26109`               |
+| -------------- | ------- | ------------------------ |
+| leibniz_pi     | 1000000 | ✓ 5.50 a/u, ~1931 ns/u   |
+| trapezoid      | 1000000 | ✓ 21.17 a/u, ~10780 ns/u |
+| kahan_mean_var | 1000000 | ✓ 10.01 a/u, ~4495 ns/u  |
+
+## c20-lazy-fusion
+
+| probe            | n      | `a1e26109`                 |
+| ---------------- | ------ | -------------------------- |
+| iterate_chain    | 200000 | ✓ 88.21 a/u, ~43088 ns/u   |
+| interleave_pairs | 200000 | ✓ 250.42 a/u, ~133784 ns/u |
+| self_ref_fibs    | 200000 | ✓ 51.18 a/u, ~26686 ns/u   |
+
+## c21-socket-event-lines
+
+| probe                  | n      | `a1e26109`                 |
+| ---------------------- | ------ | -------------------------- |
+| event_writes           | 20000  | ✓ 588.86 a/u, ~920749 ns/u |
+| event_format_batched   | 200000 | ✓ 187.03 a/u, ~188144 ns/u |
+| source_lines_to_writer | 100000 | ✓ 122.78 a/u, ~119353 ns/u |
+
+## c22-trap-regression
+
+| probe         | n       | `a1e26109`               |
+| ------------- | ------- | ------------------------ |
+| zipmap_big    | 500000  | ✗ rc 134 - a/u, ~- ns/u  |
+| iterate_nth   | 1000000 | ✓ 47.00 a/u, ~20727 ns/u |
+| lazy_seq_deep | 1000000 | ✗ rc 134 - a/u, ~- ns/u  |
+
 ## Small size (correctness smoke)
 
-46 small-size runs, 46 with hash ✓.
+67 small-size runs, 67 with hash ✓.
