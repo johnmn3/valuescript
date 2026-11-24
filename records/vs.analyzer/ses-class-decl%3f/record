@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ses-class-decl?
+source src/vs/analyzer.vs
+span sha256:9d23ff8392774f799db44534b36a113bd262ea97473179356f7f61bb820cf53b 355
+module fn fn.wasm sha256:d97df81307bee5076a4137f82171e4e57ced0bac8783ec5645796ed86366bc72 1301 kind=1
+leaf fn 0 "register-class!"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.interop"
+leaf fn 3 "vs.cljs"
+leaf fn 4 "vs.core/prog-h-load-ns"
+leaf fn 5 "vs.analyzer-scope/nsc-registered"
+leaf fn 6 "vs.analyzer-scope/nsc-resolve-alias"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

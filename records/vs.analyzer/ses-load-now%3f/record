@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:e8ee8154d38a1dcd871547f47da78a445df6ea02404c164013ad8d5af9ec0b5e 4254
-module fn fn.wasm sha256:a7fbbe3c8fbd1e1361a8833f81c7f52eb3556e4263b2b3d4407b63fe9c197ee2 5568 kind=1
+span sha256:60ad13ab3f298e32a3debc46bd00796b731ae7887b9ce0ad0a85df6f50c60433 4272
+module fn fn.wasm sha256:a5d5c3842d7efc9f29eaced6db1e66edb099012b5d799167c14227d797a4e570 6482 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,27 +12,33 @@ leaf fn 5 "js-nth"
 leaf fn 6 "clojure.core"
 leaf fn 7 "values-equal"
 leaf fn 8 "cljs.core"
-leaf fn 9 "defmacro"
-leaf fn 10 "def"
-leaf fn 11 "fn"
-leaf fn 12 "fn*"
-leaf fn 13 "vs.analyzer/ses-def-cell-head?"
-leaf fn 14 "vs.core/prog-h-load-ns"
-leaf fn 15 "vs.analyzer/mx-table"
-leaf fn 16 "/"
-leaf fn 17 "str"
-leaf fn 18 "vs.analyzer/ses-file-defs"
-leaf fn 19 "count"
-leaf fn 20 "vs.analyzer/ses-io-form?"
-leaf fn 21 "nth"
-leaf fn 22 "vs.analyzer/rd-reads?"
-leaf fn 23 "identity"
-leaf fn 24 "conj"
-leaf fn 25 "reset!"
-leaf fn 26 "defonce"
-leaf fn 27 "ns"
-leaf fn 28 "in-ns"
+leaf fn 9 "register-class!"
+leaf fn 10 "vs.interop"
+leaf fn 11 "vs.cljs"
+leaf fn 12 "vs.core/prog-h-load-ns"
+leaf fn 13 "vs.analyzer-scope/nsc-registered"
+leaf fn 14 "vs.analyzer-scope/nsc-resolve-alias"
+leaf fn 15 "defmacro"
+leaf fn 16 "def"
+leaf fn 17 "fn"
+leaf fn 18 "fn*"
+leaf fn 19 "vs.analyzer/ses-def-cell-head?"
+leaf fn 20 "vs.analyzer/mx-table"
+leaf fn 21 "/"
+leaf fn 22 "str"
+leaf fn 23 "vs.analyzer/ses-file-defs"
+leaf fn 24 "count"
+leaf fn 25 "vs.analyzer/ses-io-form?"
+leaf fn 26 "nth"
+leaf fn 27 "vs.analyzer/rd-reads?"
+leaf fn 28 "identity"
+leaf fn 29 "conj"
+leaf fn 30 "reset!"
+leaf fn 31 "defonce"
+leaf fn 32 "ns"
+leaf fn 33 "in-ns"
+inline vs.analyzer/ses-class-decl?
 inline vs.analyzer/ses-file-work?
 inline vs.analyzer/ses-ns-has-macro?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

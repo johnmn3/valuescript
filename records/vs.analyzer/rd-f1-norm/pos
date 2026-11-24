@@ -7,6 +7,8 @@ b0+209 2 2 26 2 46
 b0+219 2 2 7 2 53
 b0+305 2 2 3 12 7
 b0+307 2 3 9 3 40 vs.analyzer/f6-direct-head?
+b0+626 2 -12 28 -12 50
+b0+630 2 3 9 3 40 vs.analyzer/f6-direct-head?
 b0+791 2 3 5 11 9
 b0+793 2 4 15 4 29
 b0+825 2 4 7 10 14
@@ -17,12 +19,19 @@ b0+1025 2 -29 7 -29 96
 b0+1035 2 -32 3 -4 106
 b0+1121 2 5 9 10 13
 b0+1123 2 6 15 6 44 vs.analyzer/f6-direct-head?
+b0+1258 2 -9 23 -9 61
+b0+1260 2 6 15 6 44 vs.analyzer/f6-direct-head?
+b0+1453 2 -11 28 -11 51
+b0+1485 2 6 15 6 44 vs.analyzer/f6-direct-head?
+b0+1491 2 -10 51 -10 125
+b0+1496 2 -11 23 -11 52
+b0+1501 2 6 15 6 44 vs.analyzer/f6-direct-head?
 b0+1607 2 6 11 9 15
 b0+1609 2 7 27 7 41
 b0+1641 2 7 13 8 114 vs.analyzer/f6-direct-l4
 b0+1643 2 7 42 7 56
-b0+1675 2 -9 44 -9 59
-b0+1677 2 -12 28 -12 50
+b0+1675 2 7 13 8 114 vs.analyzer/f6-direct-l4
+b0+1677 2 7 57 7 71
 b0+1709 2 7 13 8 114 vs.analyzer/f6-direct-l4
 b0+1711 2 8 41 8 82
 b0+1719 2 8 27 8 113 vs.analyzer/f6-direct-l3

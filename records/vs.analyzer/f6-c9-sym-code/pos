@@ -1,19 +1,20 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -78 68 -74 86 vs.analyzer/f6-direct-l4
-b0+65 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
-b0+70 2 -51 39 -51 54
-b0+141 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
-b0+368 2 -134 36 -134 85
-b0+380 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
-b0+435 2 -78 68 -74 86 vs.analyzer/f6-direct-l4
-b0+437 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
+b0+11 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
+b0+29 2 -51 39 -51 54
+b0+34 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
+b0+113 2 -78 68 -74 86 vs.analyzer/f6-direct-l4
+b0+118 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
+b0+242 2 -136 30 -129 40
+b0+254 2 -3 61 -3 83 vs.analyzer/f6-c9-core?
 b0+515 2 2 3 9 15 cond
 b0+522 2 4 5 4 27 vs.analyzer/f6-c9-core?
-b0+611 2 -78 68 -74 86 vs.analyzer/f6-direct-l4
-b0+616 2 4 5 4 27 vs.analyzer/f6-c9-core?
+b0+540 2 -78 68 -74 86 vs.analyzer/f6-direct-l4
+b0+552 2 4 5 4 27 vs.analyzer/f6-c9-core?
 b0+1026 2 2 3 9 15 cond
 b0+1033 2 5 9 5 33 vs.analyzer/f6-c9-core?
+b0+1166 2 -34 21 -34 31
+b0+1451 2 5 9 5 33 vs.analyzer/f6-c9-core?
 b0+1457 2 5 5 6 93 or
 b0+1546 2 5 34 5 58 vs.analyzer/f6-c9-core?
 b0+1970 2 5 5 6 93 or

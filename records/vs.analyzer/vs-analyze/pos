@@ -24,7 +24,7 @@ b0+1239 2 4 5 31 34 cond
 b0+1241 2 18 18 18 56
 b0+1253 2 18 9 21 39
 b0+1255 2 19 11 21 38
-b0+1339 2 -28 31 -28 120 vs.analyzer/vs-with-loc
+b0+1339 2 -11 29 -11 41 vs.analyzer/vs-with-loc
 b0+1928 2 19 11 21 38
 b0+1929 2 21 13 21 37 vs.analyzer/vs-unported-throw
 b0+2254 2 19 11 21 38
@@ -32,9 +32,9 @@ b0+2255 2 4 5 31 34 cond
 b0+2256 2 22 7 22 24
 b0+2369 2 4 5 31 34 cond
 b0+2371 2 -15 21 -15 65
-b0+2383 2 -48 7 -30 102 vs.analyzer/vs-with-loc
+b0+2383 2 -10 15 -10 34 vs.analyzer/vs-with-loc
 b0+2385 2 23 59 23 81
-b0+2391 2 -48 7 -30 102 vs.analyzer/vs-with-loc
+b0+2391 2 -10 15 -10 34 vs.analyzer/vs-with-loc
 b0+2978 2 4 5 31 34 cond
 b0+2979 2 24 7 24 26
 b0+3095 2 4 5 31 34 cond

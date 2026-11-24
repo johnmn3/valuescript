@@ -42,7 +42,8 @@ b0+831 2 15 70 15 153
 b0+833 2 15 104 15 124 vs.analyzer/rd-slurp-head
 b0+952 2 15 89 15 127 vs.analyzer/accumulator-2
 b0+970 2 15 70 15 153
-b0+971 2 15 128 15 152 vs.analyzer/accumulator-3
+b0+971 2 -47 5 -46 52
+b0+981 2 15 128 15 152 vs.analyzer/accumulator-3
 b0+993 2 15 70 15 153
 b0+994 2 15 59 15 154
 b0+998 2 -7 23 -7 52 vs.analyzer/accumulator-4

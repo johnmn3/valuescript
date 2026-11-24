@@ -15742,6 +15742,23 @@
             nil)
           true)
       false)))
+;; A CLASS DECLARATION LOADS (ses-load-now?'s one non-core head): a top-level `(vs.interop/register-class! "C" {…})` —
+;; or vs.cljs's, the JS classes' — is the class file's definition of C, not program work: Clojure's compiler has every
+;; JDK class before it compiles a form, so a value def a compile loads may construct one. MEASURED before (2026-11-24,
+;; gen-1 dev image 677a1aac16333e5b, `session lazy macros library` over eve-closure's first 23 files + a probe): the
+;; registry was EMPTY — `(count (keys @vs.interop/registry))` 0, `java.util.Random` and `ConcurrentHashMap` unregistered —
+;; so eve.fast-proto's `(def answers (java.util.concurrent.ConcurrentHashMap.))` stopped `No matching ctor found for
+;; class java.util.concurrent.ConcurrentHashMap taking 0 args` (the eve mint's request 1,062 / 1,066), while `vs run`,
+;; which runs every top-level form, constructed one. hs is the head's namespace as written: an alias is resolved in the
+;; namespace being loaded (its ns form loaded first, above).
+(defn ses-class-decl? [hs hn]
+  (if (and (= hn "register-class!") (not (nil? hs)))
+    (if (or (= hs "vs.interop") (= hs "vs.cljs"))
+      true
+      (let [c (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))
+            a (if (nil? c) nil (vs.analyzer-scope/nsc-resolve-alias c hs))]
+        (or (= a "vs.interop") (= a "vs.cljs"))))
+    false))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -15760,7 +15777,7 @@
             hs (reader-symbol-ns h)
             core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
         (cond
-          (not core?) false
+          (not core?) (ses-class-decl? hs hn)
           (= hn "defmacro") true
           (= hn "def")
             (if (< (form-count form) 3)
