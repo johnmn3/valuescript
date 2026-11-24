@@ -1,6 +1,7 @@
 # PAR — the parallel fused reduce (John t71u item 1) — progress at the pause, 2026-11-24 12:45 PM ET
 
 ## Design
+
 Every F1 reducible site — `(reduce F INIT CHAIN)` / `(transduce XF F INIT X)`, the map/filter/remove/keep steps F1
 already fuses, every step pure by F1's own purity gate — is lowered (analyzer.vs `par-emit`, called from `f1-walk`)
 to one run-time choice. On a worker thread, with one processor, or over a seed that is not a counted collection
@@ -24,46 +25,52 @@ ROW and its DEFER lane (the hand-written 1BRC raw-byte template, `rd-tpl-*`) arm
 VS_ROW_TRACE; open).
 
 ## Commits (source only) on grok/par-fused-reduce, from 4be2616de
+
 - 7f73008b1 carry pair 13's landed sources (analyzer = apply_rowf1 with the purity fix; PSORT; VS_ROW_TRACE forward)
 - 84432a215 PAR (analyzer.vs, vs-wasm-leg switches, specs/par/apply_par.py, probes)
 - da1f3034f PAR-HOFDATA
 - this report + scripts (specs/par/scripts: land-par.sh, build.sh, run.sh, cg.sh, bench-all.sh)
 
 ## Landed on the box (scoped analyzer.vs mint, 6K lineage, core_vars never minted; records check stale 0 doubled 0)
-| pair | builder | core | kernel | runtime | speed gate |
-|---|---|---|---|---|---|
-| PAR | 9a03b5f113d46fef | — | 533eb891 | 7173432c | 5.74 s vs 5.56 s, 1.03 PASS |
-| PAR + HOFDATA (current) | 2584197d49401e07 | 70ea38df8d1caeed | 533eb89131d4cc57 | 7173432cf1c34fae | 5.43 s vs 5.47 s, 0.99 PASS |
-Landed files kept at /workspace/jobs/vol/1brc/wpar/delta/pair (box). Rebuild: specs/par/scripts/land-par.sh over w13.
+
+| pair                                                                                                                  | builder          | core             | kernel           | runtime          | speed gate                  |
+| --------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------------- | ---------------- | ---------------- | --------------------------- |
+| PAR                                                                                                                   | 9a03b5f113d46fef | —                | 533eb891         | 7173432c         | 5.74 s vs 5.56 s, 1.03 PASS |
+| PAR + HOFDATA (current)                                                                                               | 2584197d49401e07 | 70ea38df8d1caeed | 533eb89131d4cc57 | 7173432cf1c34fae | 5.43 s vs 5.47 s, 0.99 PASS |
+| Landed files kept at /workspace/jobs/vol/1brc/wpar/delta/pair (box). Rebuild: specs/par/scripts/land-par.sh over w13. |                  |                  |                  |                  |                             |
 
 ## Measured (box, 8 cores). Calm gate = load1 < 3 at row start. No PAR row passed the calm gate on m5.
+
 ns/row is wall / rows; fold-ms is the program's own MAIN line. Every hash below = cfast's (m5 3499125e058dcd12,
 v500k 0dbaefdd9d9be356).
 
 Before (pair 13 builder ef7d4a5d, VS_F6=0 so ROW/arm A are off — the honest general path):
-| file | w | ns/row | fold-ms | load1 | gate |
-|---|---|---|---|---|---|
-| v500k | 1 | 7200 | 3474 | 2.79 | CALM |
-| v500k | 4 | 7094 | 3430 | 2.73 | CALM |
-| m5 | 4 | 6857 | 34069 | 2.96 start / 3.16 end | CALM at start (my analyzer mint was running) |
-| m5 | 1 | 7007 | 34799 | 5.76 | NOT calm (runner bug, since fixed: rows now SKIP) |
+
+| file  | w | ns/row | fold-ms | load1                 | gate                                              |
+| ----- | - | ------ | ------- | --------------------- | ------------------------------------------------- |
+| v500k | 1 | 7200   | 3474    | 2.79                  | CALM                                              |
+| v500k | 4 | 7094   | 3430    | 2.73                  | CALM                                              |
+| m5    | 4 | 6857   | 34069   | 2.96 start / 3.16 end | CALM at start (my analyzer mint was running)      |
+| m5    | 1 | 7007   | 34799   | 5.76                  | NOT calm (runner bug, since fixed: rows now SKIP) |
 
 Hand-written PAR expansion of vanilla_stream (probes/proto_par2.vs, internals, pair 13 builder; a prototype, NOT vanilla):
 v500k 1w 7252 ns/row (load1 2.83 CALM), 4w 5366 (2.83 CALM; v500k has only 2 chunks of 250,000).
 
 After — PAR pair 9a03b5f1, NOT calm (load1 ~9), same-process-load A/B only:
+
 - vanilla_stream.vs v500k fold-ms: VS_PAR=0 1w 2802 / 4w 1601; PAR 1w 2878 / 4w 1541. Note VS_PAR=0 4w is already
   parallel on this builder with F6 on — not yet explained (F6 producer or F5?). No m5 PAR row was taken.
 - par_collatz.vs (n=200,000, load1 5.3–5.9): PAR 1w 34,192 ms, 4w 19,436 ms; VS_PAR=0 4w 34,309 ms. All four answers
   = babashka's (best [156159 382], odd-total 12084762, capped 1000162 via `reduced`, long-ones 324 …).
 - par_lines.vs (v500k): answers = babashka's (checksum 287949863 with an order-dependent F, longest-name 26,
   neg-count 43078) at 1w/4w, PAR and not; no speedup on 9a03b5f1 → found the purity gap → PAR-HOFDATA.
-After — PAR+HOFDATA pair 2584197d, NOT calm: probes/diag_lines.vs (200k lines, 4w): `(reduce + 0 (map line-sum lines))`
-13,583 ms / 0 units spawned (9a03b5f1) → 6,561 ms / 16 units (2584197d). Answers equal.
+  After — PAR+HOFDATA pair 2584197d, NOT calm: probes/diag_lines.vs (200k lines, 4w): `(reduce + 0 (map line-sum lines))`
+  13,583 ms / 0 units spawned (9a03b5f1) → 6,561 ms / 16 units (2584197d). Answers equal.
 
 No bar is claimed. vanilla_stream.vs at m5 is ~7,000 ns/row (honest unarmed) before; PAR at m5 is unmeasured calm.
 
 ## Left
+
 1. Calm-gated m5/v500k rows for vanilla_stream (par_van vs seq_van, 1w/4w) and the two probes (scripts/bench-all.sh).
 2. Explain the VS_PAR=0 4w parallelism on the PAR pair (which F6/F5 path fires) and make the A/B clean.
 3. Scaling is ~1.8–2× on 4 workers where the step allocates (collatz arithmetic too); the per-row costs and allocator
@@ -73,6 +80,7 @@ No bar is claimed. vanilla_stream.vs at m5 is ~7,000 ns/row (honest unarmed) bef
 5. Battery / tests (fold_fusion_test etc.) not run on the PAR pair yet.
 
 ## Ported to grok/par-fused-reduce-z (2026-11-24, on claude/zealous-lamport-t99phl @ 6d7de39c9f)
+
 - Commit 7f73008b1 (carry pair 13's landed sources: ROWF1, PSORT, VS_ROW_TRACE) was NOT carried: the
   integration tip already carries the fold lane's work in its own form, and ROW/applier material stays
   behind per the porting order. PAR (84432a215) and PAR-HOFDATA (da1f3034f) cherry-picked on top.

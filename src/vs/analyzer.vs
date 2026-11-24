@@ -934,6 +934,15 @@
 ;; evaluate. MEASURED before (builder ef7d4a5d, specs/static-vecs/probes/a_loop.vs): the 4-slot loop 6,219 ms and
 ;; 779,640 allocs per 100k iterations; the same loop written by hand over scalars 2 ms and 203.
 (declare iife-sym-in? local-head? lookup-macro carried-macro-qname)
+;; VS_SBV=0 leaves every binding site as written (perf-eval, 2026-11-24: the lane's on/off switch, as VS_PAR / VS_ZH)
+(def sbv-mode (atom 0))
+(defn sbv-on? []
+  (let [m (deref sbv-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_SBV") "0"))]
+        (reset! sbv-mode (if b 2 1))
+        b)
+      (= m 2))))
 ;; p: a vector pattern of symbols and nested patterns, without `&` or `:as` (the vector itself is never named)
 (defn sbv-pat? [p]
   (if (form-vector? p)
@@ -1090,7 +1099,7 @@
     (vs-let-core form scope nsc opts)))
 (defn vs-let-core [form scope nsc opts]
   (let [bindings (polymorphic-nth form 1)
-        sf (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)) (sbv-let-hit? bindings))
+        sf (if (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1)) (sbv-on?) (sbv-let-hit? bindings))
              (sbv-let-form form) nil)   ;; SBV: a literal vector under a vector pattern is never built
         lf (if (and (nil? sf) (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))) (lu-let-form form nsc scope) nil)]
     (if (not (nil? sf))
@@ -1147,7 +1156,7 @@
                         (loop-budget form)))
       (and (form-vector? bindings) (= 0 (bit-and (polymorphic-count bindings) 1))
            (reader-symbol? (form-nth form 0)) (= (reader-symbol-name (form-nth form 0)) "loop"))
-        (vs-analyze (let [sf (sbv-loop-form form scope nsc)]        ;; SBV: literal-vector pairs on slots, recurs spread
+        (vs-analyze (let [sf (if (sbv-on?) (sbv-loop-form form scope nsc) nil)]        ;; SBV: literal-vector pairs on slots, recurs spread
                       (if (nil? sf) (loop-destructure-form form) sf))
                     scope nsc opts)     ;; `loop` destructures; `loop*` does not (UP1 D4)
       :else nil)))
@@ -4917,8 +4926,10 @@
   (cond
     (or (= nm "map") (= nm "mapv") (= nm "filter") (= nm "filterv") (= nm "remove") (= nm "keep") (= nm "mapcat")
         (= nm "map-indexed") (= nm "keep-indexed") (= nm "reduce") (= nm "reduce-kv") (= nm "some") (= nm "every?")
-        (= nm "not-any?") (= nm "not-every?") (= nm "sort-by") (= nm "group-by") (= nm "partition-by")
+        (= nm "not-any?") (= nm "not-every?") (= nm "group-by") (= nm "partition-by")
         (= nm "take-while") (= nm "drop-while") (= nm "run!") (= nm "apply")) 2
+    ;; (sort-by keyfn comp coll): the comparator is called too (perf-eval, 2026-11-24)
+    (= nm "sort-by") (if (> n 3) 3 2)
     (= nm "transduce") 3
     (or (= nm "into") (= nm "sequence") (= nm "sort")) (- n 1)
     :else n))
@@ -5896,10 +5907,14 @@
                             1
                             (par-l3 (par-c "quot") (par-l3 (par-s "+") pn (par-l3 (par-c "-") pw 1)) pw))))))
 ;; the combine: F over one slice's outputs in order from acc; a reduced answer is handed back as it is (the engine
-;; unwraps it and stops)
-(defn par-rf [fx k]
+;; unwraps it and stops). A slice whose fused steps threw hands back (list slice) instead of its outputs (par-emit's
+;; slice fn): `rerun` recomputes that slice on the caller element by element from acc, so the throw — or a reduced
+;; before it — lands exactly where the sequential loop has it, F applied to every element before it (perf-eval,
+;; 2026-11-24: a whole slice computed ahead of F threw before F saw the elements ahead of the throw)
+(defn par-rf [fx k rerun]
   (let [pa (par-t "a" k) pp (par-t "p" k) pn (par-t "n" k) pj (par-t "j" k) pb (par-t "b" k) pr (par-t "r" k)]
     (par-l3 (par-s "fn") (make-vector (accumulator-2 pa pp))
+            (par-l4 (par-s "if") (par-l2 (par-c "vector?") pp)
             (par-l3 (par-s "let") (make-vector (accumulator-2 pn (par-l2 (par-c "count") pp)))
                     (par-l3 (par-s "loop") (make-vector (accumulator-4 pj 0 pb pa))
                             (par-l4 (par-s "if") (par-l3 (par-s "<") pj pn)
@@ -5908,7 +5923,21 @@
                                             (par-l4 (par-s "if") (par-l2 (par-c "reduced?") pr)
                                                     pr
                                                     (par-l3 (par-s "recur") (par-l2 (par-s "inc") pj) pr)))
-                                    pb))))))
+                                    pb)))
+            rerun))))
+;; the rerun of a slice that threw: (let [cs (first p) g (fn [b x] F, a reduced kept reduced)] (reduce g a STEPS-over-cs))
+;; lowered by F1 as written, so the combine sees a reduced and stops the engine
+(defn par-rerun [fx kinds fns k locals ns top]
+  (let [pa (par-t "a" k) pp (par-t "p" k) pcs (par-t "cs" k) pg (par-t "g" k)
+        pgb (par-t "gb" k) pgx (par-t "gx" k) pgr (par-t "gr" k)
+        l4 (par-locals locals (reader-symbol-name pa) (reader-symbol-name pp) (reader-symbol-name pcs) (reader-symbol-name pg))
+        rr-orig (par-l4 (par-c "reduce") pg pa (par-chain kinds fns pcs))
+        rr-site (make-vector (accumulator-6 "reduce" pg pa kinds fns pcs))
+        rr-form (par-inner-emit rr-site l4 ns top rr-orig)
+        g-fn (par-l3 (par-s "fn") (make-vector (accumulator-2 pgb pgx))
+                     (par-l3 (par-s "let") (make-vector (accumulator-2 pgr (par-l3 fx pgb pgx)))
+                             (par-l4 (par-s "if") (par-l2 (par-c "reduced?") pgr) (par-l2 (par-c "reduced") pgr) pgr)))]
+    (par-l3 (par-s "let") (make-vector (accumulator-4 pcs (par-l2 (par-c "first") pp) pg g-fn)) rr-form)))
 (defn par-emit [site locals ns top orig]
   (let [mode (form-nth site 0)
         f0 (form-nth site 1)
@@ -5929,14 +5958,19 @@
         sl-orig (par-l4 (par-c "reduce") (par-c "conj!") tv (par-chain kinds fns pc))
         sl-site (make-vector (accumulator-6 "reduce" (par-c "conj!") tv kinds fns pc))
         sl-form (par-inner-emit sl-site l3 ns top sl-orig)
+        rerun (par-rerun fx kinds fns k l2 ns top)
         binds (let [a (if fsym? (reader-accum-new) (accumulator-2 pf (f1-walk-or f0 locals ns top)))]
                 (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
                   (reader-accum-push (reader-accum-push a pi) (f1-walk-or (form-nth site 2) locals ns top))
                   ps) seed)
                   pq) (par-l3 (par-s "fn") (make-vector (reader-accum-new)) seq-form))))
         engine (par-l6 (par-v "prog-h-fold-site")
-                       (par-rf fx k)
-                       (par-l3 (par-s "fn") (make-vector (accumulator-1 pc)) (par-l2 (par-c "persistent!") sl-form))
+                       (par-rf fx k rerun)
+                       ;; a slice whose steps throw answers (list slice): par-rf reruns it on the caller
+                       (par-l3 (par-s "fn") (make-vector (accumulator-1 pc))
+                               (par-l3 (par-s "try") (par-l2 (par-c "persistent!") sl-form)
+                                       (make-list (accumulator-4 (par-s "catch") (vs.reader-host/keyword "default" nil) (par-t "e" k)
+                                                                 (par-l2 (par-c "list") pc)))))
                        (par-slices ps k)
                        pi
                        pq)
@@ -8176,7 +8210,9 @@
 
 ;; THE HOOK (vs-analyze's arm, ahead of the whole-program walk): a root-scope form of a program unit, once — the
 ;; rewrite is analyzed under rd-busy, so its own children (analyzed at the same root scope) are not asked again
-(defn rd-hook-row? [form scope ns opts]
+;; (perf-eval, 2026-11-24: PAR's VS_ROW gate over this hook is not carried — on this tree the hook is DEFER, the
+;; general path arm A' reads, and the ROW template the gate was written to switch off is already deleted above)
+(defn rd-hook? [form scope ns opts]
   (if (or (form-list? form) (reader-symbol? form) (form-vector? form) (form-map? form) (form-set? form))
     (if (nil? (vs.analyzer-scope/sc-parent scope))
       (if (opt-allow-unresolved opts)
@@ -8193,17 +8229,6 @@
       false)
     false))
 
-;; PAR (grok/par-fused-reduce, box 2026-11-24): ROW and its DEFER lane (the hand-written 1BRC raw-byte template) arm only under VS_ROW=1
-(def row-mode (atom 0))
-(defn row-on? []
-  (let [m (deref row-mode)]
-    (if (= m 0)
-      (let [b (= (System/getenv "VS_ROW") "1")]
-        (reset! row-mode (if b 2 1))
-        b)
-      (= m 2))))
-(defn rd-hook? [form scope ns opts]
-  (if (row-on?) (rd-hook-row? form scope ns opts) false))
 (defn rd-analyze [scope ns opts]
   (let [f2 (deref rd-pending)]
     (reset! rd-pending nil)
