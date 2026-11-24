@@ -13,7 +13,10 @@
 ;; repro (a library whose defn calls System/getenv, required by a program) compiles and runs — not minimized further.
 
 (ns main-front
-  (:require [vs.main :as main]))
+  (:require [vs.main :as main]
+            [vs.main.fs :as fs]))
+
+(fs/seed! (System/currentTimeMillis))
 
 (def environment
   (reduce (fn [m k] (if-let [v (System/getenv k)] (assoc m k v) m)) {} main/env-names))

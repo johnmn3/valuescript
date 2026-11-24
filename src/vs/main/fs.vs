@@ -239,6 +239,19 @@
 
 (def ^:private temp-counter (atom 0))
 
+(def ^:private temp-seed (atom "0"))
+
+(defn seed!
+  "Seeds the names temp-dir and unique make with `s` (the program's clock, read by the program: this namespace reads no
+   host state)."
+  [s]
+  (reset! temp-seed (str s)))
+
+(defn unique
+  "A name part no other call of this process makes: the seed and a counter."
+  []
+  (str @temp-seed "-" (swap! temp-counter inc)))
+
 (defn temp-dir
   "`mktemp -d <parent>/<prefix>.XXXXXX`: a new directory under `parent`, its name the prefix and a suffix no other
    holds (the clock and a counter, retried while the name exists); its path, or nil when none can be made."
@@ -246,5 +259,5 @@
   (loop [k 0]
     (when (< k 1000)
       (let [n (swap! temp-counter inc)
-            p (str parent "/" prefix "." (System/currentTimeMillis) "-" n "-" k)]
+            p (str parent "/" prefix "." @temp-seed "-" n "-" k)]
         (if (mkdir p) p (recur (inc k)))))))

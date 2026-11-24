@@ -220,7 +220,7 @@
                                  (c/eve-stream-has-ns? ctx ns) (recur (rest nss) seen)
                                  (contains? seen p) (recur (rest nss) seen)
                                  :else (let [[m seen] (walk p (conj seen p))]
-                                         (if m [m seen] (recur (rest nss) seen))))))))))))]
+                                         (if m [m seen] (recur (rest nss) seen)))))))))))))]
     (first (walk file #{}))))
 
 (defn missing-ns-row
@@ -517,10 +517,11 @@
     [(str/join "+" ms) (str/join " " (map (fn [m] (str m ":" (get need m))) ms))]))
 
 (defn module-drops
-  "core-modules drops: the drop list (`<funcidx>\\t<name>` lines) of the template carrying `keep`."
-  [index-text keep]
-  (let [[drops _] (module-rows index-text)]
-    (str/join (keep (fn [[m fi nm]] (when-not (contains? (set keep) m) (str fi "\t" nm "\n"))) drops))))
+  "core-modules drops: the drop list (`<funcidx>\\t<name>` lines) of the template carrying the modules `kept`."
+  [index-text kept]
+  (let [[drops _] (module-rows index-text)
+        ks (set kept)]
+    (str/join (keep (fn [[m fi nm]] (when-not (contains? ks m) (str fi "\t" nm "\n"))) drops))))
 
 (defn core-variant
   "core_variant: the template carrying `mods` (rx, lib, rx+lib) — the core verb's output over the builder with every
@@ -609,14 +610,15 @@
   [ctx]
   (memo ctx [:launcher-id]
         (fn []
-          (let [d (str (:vsroot ctx) "/src/vs/main")]
-            (sha256-hex (str/join (map (fn [p] (sha-line ctx p))
-                                       (cons (str (:vsroot ctx) "/src/vs/main.vs")
-                                             (map (fn [nm] (str d "/" nm)) (sort (filter (fn [nm] (str/ends-with? nm ".vs")) (fs/list-names (path ctx d))))))))))))))
+          (let [d (str (:vsroot ctx) "/src/vs/main")
+                names (sort (filter (fn [nm] (str/ends-with? nm ".vs")) (or (fs/list-names (path ctx d)) [])))
+                files (cons (str (:vsroot ctx) "/src/vs/main.vs") (map (fn [nm] (str d "/" nm)) names))]
+            (sha256-hex (str/join (map (fn [p] (sha-line ctx p)) files)))))))
 
 (defn vs-tool
   "vs_tool: the toolchain program toolchain/<name>.vs compiled once into <cache>/vs-tools (the key: the program, its
-   chain, the builder, the core, this front — each by its SHA-256), its own compile attaching no source map; its path.
+   chain, the builder, the core — each by its SHA-256; not this front, as stream 5's 77dc9780e7 (D13) stopped keying
+   the tool on the launcher's bytes), its own compile attaching no source map; its path.
    A tool that does not compile: its compile output on stderr, nil."
   [ctx name]
   (let [src (str (:vsroot ctx) "/toolchain/" name ".vs")]
@@ -624,12 +626,12 @@
       (do (errln! ctx (str "vs: the tool " src " is absent")) nil)
       (let [cache (str (cache-home ctx) "/vs-tools")
             files (concat [src (artifact ctx) (core ctx)] (c/lib-chain ctx src))
-            key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (launcher-id ctx) "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
+            key (.slice (sha256-hex (str "vs-main-tool-key-v1 " name "\n" (str/join (map (fn [f] (str (file-sha ctx f) "\n")) files)))) 0 16)
             out (str cache "/" name "-" key ".wasm")]
         (if (and (fs/size out) (pos? (fs/size out)))
           out
           (do (fs/mkdirs cache)
-              (let [tmp (str cache "/" name "-" key "." (System/currentTimeMillis) ".wasm")
+              (let [tmp (str cache "/" name "-" key "." (fs/unique) ".wasm")
                     r (compile-file (assoc-in ctx [:env "VS_SOURCEMAP"] "0") src {:out tmp :quiet true})]
                 (if (and (= 0 (:exit r)) (fs/file? tmp))
                   (do (fs/rename tmp out) (fs/unlink (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")) out)
@@ -670,7 +672,8 @@
                   (if (and n (pos? n)) n 2)))))
 
 (defn- run-windows
-  "Runs the windows [[S E last?] …], `jobs` at a time, each `compile pair w<S>:<C>` in <lk>/s<S>."
+  "Runs the windows [[S E last?] …], `jobs` at a time, each `compile pair w<S>:<C>` in <lk>/s<S> — the last window
+   first (stream 5's 6ce9f63ef8: the later a window, the longer it runs)."
   [ctx lk file base comp wins njobs]
   (let [start (fn [[s e last]]
                 (let [wd (str lk "/s" s)
@@ -681,7 +684,7 @@
                                              [(artifact ctx) "compile" "pair" (str "w" s ":" cnt)]
                                              (drop 2 (:toks comp)) [base]))
                                 {:out :file :out-file (str wd "/out.txt") :err :file :err-file (str wd "/err.txt") :in :null})))]
-    (loop [todo wins running {}]
+    (loop [todo (reverse wins) running {}]
       (cond
         (and (seq todo) (< (count running) njobs))
         (let [w (first todo)] (recur (rest todo) (assoc running (start w) w)))
@@ -772,7 +775,7 @@
                         (die (str "compile: cannot write " dir "/" stem ".wasm") 1))
                       (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
                       (fs/rm-rf lk)
-                      0))))))))))
+                      0)))))))))
 
 (defn parse-double*
   "awk's numeric reading of a field: its leading number, 0 when none."
@@ -809,7 +812,7 @@
         dir (str home "/" nm "-" (.slice (sha256-hex repo) 0 8) "/" (if (= pin "") "HEAD" pin))]
     (when-not (fs/file? (str dir "/.vs-fetched"))
       (fs/mkdirs (fs/dirname dir))
-      (let [tmp (str dir ".tmp." (System/currentTimeMillis))
+      (let [tmp (str dir ".tmp." (fs/unique))
             r (h/proc-run ["git" "clone" "--quiet" repo tmp] {:env {:GIT_TERMINAL_PROMPT "0"} :out :null :err :capture :in :null})
             r (if (and (= 0 (:exit r)) (not= pin ""))
                 (h/proc-run ["git" "-C" tmp "checkout" "--quiet" pin] {:out :null :err :capture :in :null})
@@ -869,9 +872,9 @@
       (if (= 0 (:exit r))
         true
         (let [o (str (:out r) (:err r))
-              fn (second (re-find #"func(?:tion)?\[?([0-9]+)" o))
-              nm (when (and fn (fs/file? names)) (some (fn [l] (let [p (str/split l #"\t")] (when (= (first p) fn) (second p)))) (lines-of (fs/read-text names))))]
-          (errln! ctx (str "vs: compile: the linked module does not validate: function[" (or fn "?") "]" (if nm (str " " nm) "") ": "
+              fnum (second (re-find #"func(?:tion)?\[?([0-9]+)" o))
+              nm (when (and fnum (fs/file? names)) (some (fn [l] (let [p (str/split l #"\t")] (when (= (first p) fnum) (second p)))) (lines-of (fs/read-text names))))]
+          (errln! ctx (str "vs: compile: the linked module does not validate: function[" (or fnum "?") "]" (if nm (str " " nm) "") ": "
                        (str/trim (first (lines-of o))) " (left at " m ")"))
           false)))
     (do (when-not (:validator-said @(:memo ctx))
@@ -919,7 +922,7 @@
   [ctx key dest names]
   (when (and (not= "0" (env ctx "VS_COMPILE_CACHE")) key (fs/file? dest))
     (let [root (compile-cache-root ctx)
-          tmp (str root "/.tmp." key "." (System/currentTimeMillis))]
+          tmp (str root "/.tmp." key "." (fs/unique))]
       (fs/rm-rf tmp)
       (when (and (fs/mkdirs tmp) (fs/copy-file dest (str tmp "/out.wasm")))
         (when (fs/file? names) (fs/copy-file names (str tmp "/out.names")))
@@ -1004,7 +1007,7 @@
    compiled once as a tool) written to `out`."
   [ctx label m names out]
   (let [tool (or (vs-tool ctx "attach-names") (die (str label ": the attach-names tool (toolchain/attach-names.vs) did not compile") 1))
-        tmp (str out ".debug." (System/currentTimeMillis))
+        tmp (str out ".debug." (fs/unique))
         r (run-module ctx ["--dir" "/::/"] tool [m names "-o" tmp] {:out :capture :err :capture :in :null})]
     (if (and (= 0 (:exit r)) (fs/rename tmp out))
       true

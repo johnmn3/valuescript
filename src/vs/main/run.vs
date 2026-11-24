@@ -312,7 +312,7 @@
             args (vec (concat [at] (when out ["-o" out]) (when mode [mode])))]
         (if mode
           (:exit (tool-run ctx tool args {:in :inherit :out :inherit :err :inherit}))
-          (let [tmp (when-not out (str (b/tmpdir ctx) "/vs-detranspile." (System/currentTimeMillis)))
+          (let [tmp (when-not out (str (b/tmpdir ctx) "/vs-detranspile." (fs/unique)))
                 r (tool-run ctx tool (if out args [at "-o" tmp]) {:in :inherit :out :capture :err :inherit})
                 o (loop [o (or (:out r) "")] (if (str/ends-with? o "\n") (recur (.slice o 0 (dec (.-length o)))) o))]
             (if (= 0 (:exit r))
@@ -350,7 +350,7 @@
     (when-not (fs/file? out)
       (fs/mkdirs cache)
       (b/errln! ctx (str "vs src: compiling the " which " program (once per build) ..."))
-      (let [tmp (str cache "/" which "-" key "." (System/currentTimeMillis) ".wasm")
+      (let [tmp (str cache "/" which "-" key "." (fs/unique) ".wasm")
             r (b/compile-file ctx src {:out tmp :quiet true})]
         (when-not (and (= 0 (:exit r)) (fs/file? tmp))
           (b/err! ctx (:log r)) (fs/unlink tmp)

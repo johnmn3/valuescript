@@ -82,7 +82,7 @@
 (deftest program-arguments-verbatim
   (testing "every token after the file is the program's, `--` and -q included"
     (let [p (main/plan ctx ["run" fx "a" "--" "--" "b"])]
-      (is (= [69 "run" fx ["a" "--" "--" "b"]] [(:exit p) (:verb p) (:file p) (:args p)])))
+      (is (= [:run "run" fx ["a" "--" "--" "b"]] [(:do p) (:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx [fx "-q" "--" "x"])]
       (is (= ["run" fx ["-q" "--" "x"]] [(:verb p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["-q" "eval" "-q" "--" fx "a"])]
@@ -92,22 +92,33 @@
     (let [p (main/plan ctx ["mesh" fx "--" "a" "--"])]
       (is (= ["mesh" ["a" "--"]] [(:verb p) (:args p)])))
     (let [p (main/plan ctx ["-M" fx "a" "--" "b"])]
-      (is (= [69 fx ["a" "--" "b"]] [(:exit p) (:file p) (:args p)])))
+      (is (= [:clj fx ["a" "--" "b"]] [(:do p) (:file p) (:args p)])))
     (let [p (main/plan ctx ["--" fx "a"])]
       (is (= [fx ["a"]] [(:file p) (:args p)])))))
 
 (deftest the-wait
-  (testing "a verb whose work needs the compiler or a host is parsed, then waits on its §5a group (exit 69)"
-    (doseq [argv [["run" fx] ["count" fx] ["compile" fx "--aot"] ["test" "-v" "--jobs" "2" "cli_test"] ["src" "f.vs"]
-                  ["edit" fx] ["inspect" "--port" "8000"] ["-e" "1"] []]]
+  (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
+    (doseq [argv [["test" "-v" "--jobs" "2" "cli_test"] ["edit" fx] ["inspect" "--port" "8000"] ["mesh" fx] []]]
       (let [p (main/plan ctx argv)]
         (is (= 69 (:exit p)) (pr-str argv))
         (is (str/includes? (:err p) "§5a group") (pr-str argv))
-        (is (not (str/includes? (:err p) "C2")) (pr-str argv)))))
+        (is (nil? (:do p)) (pr-str argv)))))
+  (is (str/includes? (:err (main/plan ctx [])) "§5a group 6"))
+  (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"])))))
+
+(deftest the-work
+  (testing "the verbs groups 3 and 4 port are planned as work (vs.main.run/execute), not waited on"
+    (doseq [[argv w] [[["run" fx] :run] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
+                      [["compile" fx "--aot"] :compile] [["compile" fx "--print-sources"] :print-sources]
+                      [["-e" "1"] :eval-form] [["src" "f.vs"] :src] [["dwarf" fx] :dwarf] [["detranspile" fx] :detranspile]
+                      [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]]]
+      (let [p (main/plan ctx argv)]
+        (is (= w (:do p)) (pr-str argv))
+        (is (nil? (:exit p)) (pr-str argv)))))
   (is (= {:aot true :out "/tmp/o.wasm"} (:options (main/plan ctx ["compile" fx "--aot" "-o" "/tmp/o.wasm"]))))
-  (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"]))))
   (is (= "src-eval" (:program (main/plan ctx ["src!" "f.vs" "x" "--eval"]))))
-  (is (= "src" (:program (main/plan ctx ["src!" "f.vs" "x" "--" "--eval"])))))
+  (is (= "src" (:program (main/plan ctx ["src!" "f.vs" "x" "--" "--eval"]))))
+  (is (= [[:eval "(+ 1 2)"] [:file "x.vs"]] (:inits (main/plan ctx ["-M" "-e" "(+ 1 2)" "-i" "x.vs" fx])))))
 
 (deftest the-clj-grammar
   (is (= {:exit 2 :err "vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it"}
