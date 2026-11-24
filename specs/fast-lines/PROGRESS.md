@@ -149,14 +149,14 @@ rl — SAME. All 7 lane builds and both base builds rc=0.
 
 Timing rows, 1 worker, in-program ms (sums exact wherever the run completed):
 
-| probe | data | result | µs/line |
-|---|---|---|---|
-| lc_lseq2 | g500k | count-ms 33,626 · sum-ms 46,187 | 67.3 / 92.4 |
-| lc_rl | g500k | ms 23,849 | 47.7 |
-| lc_split2 | g500k | count-ms 1,035 · sum-ms 1,788 | 2.1 / 3.6 |
-| lc_lseq2 | g5m | TRAP rc=134 at wall 234 s (wasm `unreachable`) | — |
-| lc_rl | g5m | ms 296,160 | 59.2 |
-| lc_split2 | g5m | count-ms 17,270 · sum-ms 28,881 | 3.5 / 5.8 |
+| probe     | data  | result                                         | µs/line     |
+| --------- | ----- | ---------------------------------------------- | ----------- |
+| lc_lseq2  | g500k | count-ms 33,626 · sum-ms 46,187                | 67.3 / 92.4 |
+| lc_rl     | g500k | ms 23,849                                      | 47.7        |
+| lc_split2 | g500k | count-ms 1,035 · sum-ms 1,788                  | 2.1 / 3.6   |
+| lc_lseq2  | g5m   | TRAP rc=134 at wall 234 s (wasm `unreachable`) | —           |
+| lc_rl     | g5m   | ms 296,160                                     | 59.2        |
+| lc_split2 | g5m   | count-ms 17,270 · sum-ms 28,881                | 3.5 / 5.8   |
 
 The reader rows sit at general-path cost on this tip, not the engaged cost the old lineage measured —
 consistent with the perf-eval finding that readLine's text-buffer path does not engage here (allocations
