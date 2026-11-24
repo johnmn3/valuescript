@@ -301,7 +301,8 @@
       (binding [*out* *err*]
         (print (str "DECOMMISSIONED: this is being decommissioned - use the fast path.\n"
                     "  A file mint into the records tree is the old harvest. Write the edited files' records through THE SESSION:\n"
-                    "    python3 vs/toolchain/session-start.py harvest " (apply str (interpose " " specs)) "\n"
+                    "    vs-aot --host --inherit-env --dir /::/ \"$(vs/scripts/vs-wasm-leg --tool session-start)\" --root \"$PWD\" harvest "
+                    (apply str (interpose " " specs)) "\n"
                     "  (vs/docs/procedure.md §1 step 5; ~10x faster, the same records). A kernel port is encoded by its own tool.\n"
                     "  Override, with the reason named in your commit: VS_DECOMMISSIONED_FLOW=1\n"))
         (flush))
