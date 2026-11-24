@@ -1,0 +1,9 @@
+vs-record 1
+name vs.core/prog--binary--0
+source src/vs/core.vs
+span sha256:5816fce7e9bd5e33e6e8ff2cc43c1c019e17ef4553f6ab506ebfaf00245ebfaa 40
+module fn fn.wasm sha256:09973a3b1f9ab3986b80dfc5d50d63b0b9dc5823562e75abdcd26e80b91a8256 354 kind=1
+leaf fn 0 ""
+leaf fn 1 "vs.core/rt-bin-of"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

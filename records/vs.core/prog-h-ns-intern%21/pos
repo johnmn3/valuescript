@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -1 25 -1 83 vs.core/prog-h-var-split
+b0+11 2 2 11 2 31 vs.core/prog-h-var-split
 b0+348 2 2 3 6 7
 b0+350 2 3 12 3 28
 b0+364 2 2 3 6 7

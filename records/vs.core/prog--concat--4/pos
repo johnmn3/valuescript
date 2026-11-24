@@ -1,16 +1,16 @@
 == fn
 vs-pos 1 relative
-b0+9 2 0 40 0 57 vs.core/prog--list--1
+b0+9 2 -1 31 -1 52 vs.core/async-iter-source
 b0+589 2 2 7 2 70
 b0+596 2 2 43 2 69 vs.core/prog-h-concat-async?
 b0+1096 2 2 7 2 70
-b0+1177 2 2 3 4 61
+b0+1177 2 -2 7 -2 70
 b0+1179 2 3 31 3 52 vs.core/async-iter-source
-b0+1481 2 3 53 3 76
+b0+1481 2 -2 43 -2 69 vs.core/prog-h-async-iterable?
 b0+1491 2 3 5 3 77
-b0+1495 2 2 3 4 61
+b0+1495 2 -2 7 -2 70
 b0+1496 2 4 20 4 39
-b0+1504 2 0 20 0 39 vs.core/prog--list--2
+b0+1504 2 0 40 0 57 vs.core/prog--list--2
 b0+1524 2 4 5 4 60
-b0+1528 2 2 3 4 61
+b0+1528 2 -2 7 -2 70
 b0+1529 0 0 0 0 0

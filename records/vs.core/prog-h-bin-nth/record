@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog-h-bin-nth
+source src/vs/core.vs
+span sha256:1ba24836f908fe3f827e9e266788f4aded198a67f52242dd73f8d1c9dca6c834 136
+module fn fn.wasm sha256:e750eac232688b4206300a2435476530612f5aa4ab43b30653ee0da3dfd65f55 954 kind=1
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-bin-len"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.core/rt-bin-ubyte"
+leaf fn 4 "java.lang.IndexOutOfBoundsException"
+leaf fn 5 "nth: index out of bounds: "
+leaf fn 6 "vs.core/__vs-strConcat"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+inline vs.core/coll-nth-oob
+inline vs.core/prog-h-bin-in?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
