@@ -38,7 +38,7 @@
 ;; define-or-declare-before-use rule (the E mints' core rows).
 (declare prog-h-var-get-forced)
 (declare file-range? deferred-text? file-range file-range-of file-range-shape
-         deferred-text deferred-text-of deferred-text-range materialise-text!
+         deferred-text deferred-text-of deferred-text-range materialise-text! deferred-text-private
          fr-materialise-lines fr-materialise-text fr-tail-end file-slices
          file-slice-desc? prog-h-file-slice-fold fr-throw! fr-open-stamped
          fr-restamp! fr-u64 file-stamp-of-fd file-range-size)
@@ -18077,13 +18077,15 @@
 ;; (probes/gen/site_cost.vs on probe pair R1b: the text forced 103-115 ms where the read is 18; tools/psamp.c: the
 ;; var-root and cell stores 15 % of the run's sha_compress samples). The fold's site reads bytes; it needs no sealed
 ;; value. Before: (materialise-text! t).
+;; THE READ IS A DEFN OF ITS OWN (deferred-text-private, beside materialise-text!), not written out here: this defn
+;; calling fr-materialise-text itself had THE INLINER copy that body — and the closure of its (finally (wasi/close fd))
+;; — into this one, and the harvest then wrote that closure as a record with no source span (records/_/clo-598455…),
+;; which the link refuses: `RECORDS-LINKSTREAM-STALE clo-598455a52ce57f93 (span matches no form of the current
+;; source)` — relink R1d, 2026-11-24 11:07 AM ET, stopped there after a 544 s harvest.
 (defn prog-h-fold-line-chunks [t n]
   (let [k (prog-h-lzcount n)]
     (if (< 0 k)
-      (let [s (if (deferred-text? t)
-                (let [cur (rt-atom-peek (rt-struct-get t 2))]
-                  (if (prog--string?--1 cur) cur (fr-materialise-text (deferred-text-range t))))
-                t)]
+      (let [s (if (deferred-text? t) (deferred-text-private t) t)]
         (if (line-range-leaf? s)
           (let [len (rt-strlen s)]
             (if (if (< 0 len) (< len 2147483647) false)
@@ -18707,6 +18709,11 @@
           leaf
           (let [w (rt-atom-peek cell)]
             (if (prog--string?--1 w) w leaf)))))))
+;; a deferred text's string for ONE reader that keeps it to itself (prog-h-fold-line-chunks): the cell's when a string
+;; row has already materialised it, else the file read under the stamp bracket and NOT stored in the cell
+(defn deferred-text-private [dt]
+  (let [cur (rt-atom-peek (rt-struct-get dt 2))]
+    (if (prog--string?--1 cur) cur (fr-materialise-text (deferred-text-range dt)))))
 ;; E, the end of the file's lines: size less its trailing run of empty lines, read from
 ;; the last min(size, 65536) bytes by line-range-lim's own rule over the window leaf
 (defn fr-tail-of-text [text size]
