@@ -14,6 +14,16 @@
 ;;   tuple / col       the host's persistent vector built from the reads (as the portable root; a view is later work)
 ;; Every multi-byte read is little-endian; i64 is a VS long (64-bit two's complement, as the JVM's).
 ;;
+;; CONFORMANCE (MEASURED 2026-11-24 3:5x AM ET, VS probe image ff28d5568771bf97, `vs run` of this file renamed
+;; fioprobe.flat-io — a program may not require eve.* — over a copy of adapters/encoding/vs without its eve.host require):
+;; 112 of 112 rows of adapters/flat-io/test/eve/flat_io_conformance_test.cljc ported as plain checks, 0 failed —
+;; `chunks`, `offsets-narrow-and-wide`, `varints` (all nine edges, varint / -v / -next / -len), `utf8-of-every-width`,
+;; `i64-past-2-53` (all seven), `floats-nan-and-negative-zero` (f64 and f32, -0.0, NaN, Inf), `bytes-equal-and-compare`,
+;; three `key-cmp` rows, `the-writer` (width 2 and 4, patch, seek, align, i64 / f64, varints, growth past 256 to 5,200)
+;; and u8 / i8 `tuples`. Not run: `golden-chunks-every-offset` (eve's fixture files), the other tuple kinds and
+;; `key-cmp`'s full table, and the conformance test itself under VS (it needs this root on VS's classpath: eve's commit
+;; plus the eve family's re-mint).
+;;
 ;; What the shared code needs beside this file (eve-side, with it): eve.flat.chunk's `host-bytes?` and the byte-array
 ;; codec's take a `:vs` arm, `binary?` (today VS reads neither's: a binary packs as a 0x15 reference and is refused);
 ;; chunk.cljc's `bytes-range` and `scalar-at` answer a binary for the 0x28 node; eve.encoding (adapters/encoding/vs)
