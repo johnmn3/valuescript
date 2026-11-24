@@ -2698,3 +2698,14 @@ Validation for its probe pair: the plain-session trip repro (T) reads min-safe =
 p1.vs (U) without its release form reads the plain times; retire_parity_test, retire_sweep_cells_test,
 retire_write_leak_test, retire_oracle_rows_test; the land's SPEED-GATE (two more stores per pin on the swap path). Not
 done here (no link, mint, kernel rebuild or suite in this lane); the patch is bracket-balanced, not compiled.
+
+### CP19 change list, added: the eve re-vendor and the binary scalar (2026-11-24 ~4:10 AM ET, the coordinator)
+
+The re-vendor of eve `8e46085` (the one bytes scalar 0x28, rebased on eve main `db0334c`) was built on the lane as
+`133dc5382e` and reverted on the lane right after its merge: it leaves 514 eve-family records stale (source changes the
+lane cannot re-mint), and the landing re-mints the eve family anyway. CP19 carries it: re-apply `133dc5382e`; in
+`toolchain/eve-closure.txt` drop `adapters/journal-file/unsupported` and add `eve.fast-proto`, `eve.jlog`,
+`eve.fsync`, `eve.crc32`; the eve family re-minted loader-flavored by `toolchain/eve-mint` (`library`, family
+replaced). Validation adds `eve_disk_test` (its `binary-is-eves-bytes-scalar` row), the round trip
+`test-hosts/eve-mmap/progs/binary_disk.vs` (cmp and `=` at every hop) and its JVM hop `binary_disk_jvm.clj` both ways —
+all walled on this pin at the eve family's link-flavored records (docs/binary-native.md §7.1.6).
