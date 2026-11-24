@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_str_find
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3b3b111191cba7528c8566b888f6efe2785cbce8ce670726960041b5dae799af 191
-module kbody k1.body sha256:3738db3fa6732c93364cc24cbccd7f067f3015d8e1b8560887e49c69744a82e4 34 mode=k1
+module kbody k1.body sha256:c097930167b85c1300b08b42beddac6b60eef8678a14db02134e3682ac1c0bcb 34 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-rt-str-find"
 layout kernel

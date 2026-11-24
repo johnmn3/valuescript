@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_defer_seal
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5d80ebd50652070e6966d86b1daadd2dd2518007fc0321798bb65e39d07892c9 127
-module kbody k1.body sha256:00f4eaacb3269d8c3ab279149129f92cdab7690d5f45447135ab00a2cf7dae79 12 mode=k1
+module kbody k1.body sha256:a6994fda79898ef731f3805e825fb316b0ef0bd1de21dc949f59f74256ce46b4 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-defer-seal!"
 layout kernel

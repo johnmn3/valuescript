@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mm_wait
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:a8566969a08c4a5047de066a8c821a047271e3a343f6f49c2c56948aa7c1af5c 387
-module kbody k1.body sha256:ad7edd51e5de0e48fd66f5ac89ffc940b83d16f79e7de711205365acea302525 60 mode=k1
+module kbody k1.body sha256:ae2d4b7ca450d51ecde5209d0b3ad203a362df2b098463eeb5c37b5d74941c72 60 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:mmap/wait-i32/3"
 layout kernel

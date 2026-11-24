@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cb_boxfnparams
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ed95ad8d5e925dec5f91589669ac8b7667340f7b2018f9e9e3ec887641d7754e 880
-module kbody k1.body sha256:e8844b91f5ba590dfb7bced9c7be7b539eb3fa1892befaa3f63b251758b8c56d 139 mode=k1
+module kbody k1.body sha256:33e061d37da3205f1e6b0fd94a22c27a261c9dd61b629c195e9d4439f07a9ea2 139 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

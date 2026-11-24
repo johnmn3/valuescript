@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/kvolp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:809a69ae288eae09377352ebc88ca0070a26ae84a83119a73600ba859155a54f 177
-module kbody k1.body sha256:dacc0a9c66172f83167b9271694b92b5c2ad692cd38799f32a4010728ec550ef 35 mode=k1
+module kbody k1.body sha256:cba9f0f725d69c1ff529566ce58cc288d26a62d4693f20583c428fe94f7fcae4 35 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

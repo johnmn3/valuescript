@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_dropown
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:41c24de0a3ba69a6b9f4c891dae07970e51df77a030b631b6dd47358fbe5b9ed 130
-module kbody k1.body sha256:cf936e7314d1e8302aa4fba1ccb098dba4436665c37d6e60b6ed34ac83f9d1bc 13 mode=k1
+module kbody k1.body sha256:643606caf77439df91462a2f853454f733ccdbf2b03bc761df16964f23015d5c 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-drop-own"
 layout kernel

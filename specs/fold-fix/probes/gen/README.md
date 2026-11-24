@@ -4,11 +4,11 @@ The vanilla 1BRC program (`../vanilla_main.vs`) and three reworded twins. Each c
 against cfast's answer and against JVM Clojure 1.12.0. The bar (2026-11-24): with no recogniser in the compiler, all
 four fold at the same speed. A spelling that changes the speed by more than noise names a recogniser.
 
-| file             | what is reworded                                                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------------------- |
-| `twin_rename.vs` | every function and local renamed; shapes and order kept                                                  |
+| file             | what is reworded                                                                                                                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `twin_rename.vs` | every function and local renamed; shapes and order kept                                                                                                    |
 | `twin_let.vs`    | lets reordered; vectors destructured instead of read by `nth`; `if-let` written as `let` + `if`; the file work in one function's `let`, not top-level defs |
-| `twin_parse.vs`  | the line cut at its LAST `;`; the temperature read digit by digit in a loop; the per-station value a map `{:lo :sum :hi :n}`; the merge `merge-with` |
+| `twin_parse.vs`  | the line cut at its LAST `;`; the temperature read digit by digit in a loop; the per-station value a map `{:lo :sum :hi :n}`; the merge `merge-with`       |
 
 ## Running
 

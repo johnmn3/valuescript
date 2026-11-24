@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/coerce_str
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:44aa85cd77c0a59a5b3b0b9921d685cb966eb58b7f6eb35ad58889e78873cf65 2852
-module kbody k1.body sha256:fa3ffdc645d0c8d66526cef7cf1ad44ca1c0f138fa952b750f5a2c1931fa65a6 316 mode=k1
+module kbody k1.body sha256:03ce2d5ed05acfa1d999cf254dd04815b9403252823d4ed753b20e92f5c20965 316 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

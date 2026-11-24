@@ -3227,8 +3227,7 @@ specs/fold-fix/probes/s2/cut_parts.vs`, two passes): core's prog-h-line-skip ove
 The producer (jit_wasm.vs:3836 `w5-body-rung-frame?`): a frame's numbers are raw i64 only when its body calls a
 `vs.core/num-*` row (`w5-rung-scan` mode 1) AND holds no language-intrinsic numeric call (mode 2:
 `w5-intrinsic-numeric-call?` — the core names `+ - * < > = inc dec zero?` …). A user namespace's `+` is rewritten to
-`vs.core/num-add` by the analyzer, so the loop as a program defn is a typed frame (19–22 ms). In core.vs a bare `+ <
-=` IS the intrinsic, so core's copy is vetoed whole: CP18's compiled body (function 14147 of valuescript.wasm,
+`vs.core/num-add` by the analyzer, so the loop as a program defn is a typed frame (19–22 ms). In core.vs a bare `+ < =` IS the intrinsic, so core's copy is vetoed whole: CP18's compiled body (function 14147 of valuescript.wasm,
 `wasm-objdump -d`) is f64 arithmetic over boxed operands with a box allocation (`call 3097`), a scope open and close
 (`call 4044` / `4045`) and a generic `=` (`call 2750`) on every byte. 08b9c8ff28's `num-long` casts added a num-* call
 (mode 1) and left the vetoing intrinsics (mode 2) — why probe pair 8 read the same 10.5 s. The fix is the loop spelled
@@ -3244,12 +3243,12 @@ cfast's answer on JVM Clojure 1.12.0 (`/home/user/w/logs/jvm-twins.log`).
 CP18 (builder a1e26109), `vs mesh --workers 4`, `VS_MESH_FOLD=0` (the result store off), v500k fe8c15df, chunk 20,000,
 load 1.0–2.4, three runs each, every answer be977f024144 = cfast's; JVM Clojure 1.12.0, one cold run each, 4 cores:
 
-| program        | CP18 path taken                       | CP18 slurp-ms | CP18 split-ms | CP18 fold-ms             | JVM fold-ms (slurp / split) |
-| -------------- | ------------------------------------- | ------------- | ------------- | ------------------------ | --------------------------- |
-| vanilla_main   | the row fold (the recognizer)         | 2             | 0             | 16 · 18 · 16 · 19 · 17   | 468 (57 / 140)              |
-| twin_rename    | the row fold (names are not matched)  | 2–4           | 0             | 18 · 18 · 18             | 554 (60 / 165)              |
-| twin_let       | generic (no deferral: let-bound)      | 17            | 333–368       | 4,359 · 4,106 · 3,910    | 701 (57 / 147)              |
-| twin_parse     | generic over the deferred file vars   | 2             | 0–2           | 17,922 · 14,340 · 14,431 | 538 (69 / 145)              |
+| program      | CP18 path taken                      | CP18 slurp-ms | CP18 split-ms | CP18 fold-ms             | JVM fold-ms (slurp / split) |
+| ------------ | ------------------------------------ | ------------- | ------------- | ------------------------ | --------------------------- |
+| vanilla_main | the row fold (the recognizer)        | 2             | 0             | 16 · 18 · 16 · 19 · 17   | 468 (57 / 140)              |
+| twin_rename  | the row fold (names are not matched) | 2–4           | 0             | 18 · 18 · 18             | 554 (60 / 165)              |
+| twin_let     | generic (no deferral: let-bound)     | 17            | 333–368       | 4,359 · 4,106 · 3,910    | 701 (57 / 147)              |
+| twin_parse   | generic over the deferred file vars  | 2             | 0–2           | 17,922 · 14,340 · 14,431 | 538 (69 / 145)              |
 
 One computation, four spellings: 17 ms, 18 ms, 4.1 s, 14–18 s on the shipped pair — a 230x and an 840x cliff — where
 the JVM reads 470–700 ms for all four. The 17 ms is the recognizer's; VS's general path is 6–33x slower than a cold JVM.
@@ -3391,3 +3390,39 @@ lane cannot re-mint), and the landing re-mints the eve family anyway. CP19 carri
 replaced). Validation adds `eve_disk_test` (its `binary-is-eves-bytes-scalar` row), the round trip
 `test-hosts/eve-mmap/progs/binary_disk.vs` (cmp and `=` at every hop) and its JVM hop `binary_disk_jvm.clj` both ways —
 all walled on this pin at the eve family's link-flavored records (docs/binary-native.md §7.1.6).
+
+## 2026-11-24 4:40–5:16 AM ET — the lane moved onto stream 1/5's branch: merge `653fe99508` (claude/gracious-babbage-0odvl3)
+
+`origin/claude/zealous-lamport-t99phl` @ 65e03a8408 merged (a merge commit: no rebase, no force-push) into the lane's
+eight commits. The five both-sides files:
+
+- `program_runtime.vs`: stream 5's appended block stands first, as it landed (its 3,069 defns at the same ordinal: 3,069
+  of 3,069); this lane's `cas_scratch`, `k_extcid_at`, `pin_tab` follow `vl_val` at the module's end. `boot.vs` merged
+  with stream 5's order intact (481 of 481). Both ports re-encoded, never hand-merged: `reenc.sh` (kernel-census K1 →
+  dsl-emit → wabt 1.0.39 → kernel-encode-parity → kernel-records), builder a1e26109 — boot **481/481 equal**, 482
+  records (4:50 AM ET); program_runtime **3,071/3,071 equal**, 3,072 records (4:56 AM ET; 2,369 bodies differ from stream
+  5's records: this branch's port carries two imports theirs does not, `kernel/thw_pin_top` and `thw_pin_top_set` —
+  stream 7's — and an import moves every function index behind it). `vars.vs` (this branch's `vr_reg`) read "re-encode
+  the port" after the merge and was re-encoded too: **35/35 equal**, 36 records.
+- `core.vs`: by form; `prog-h-xv-resume` is stream 5's (`prog--quot--2`), B1's string forms theirs.
+- `LOG.md`: both sides, in time order. `scripts/vs-wasm-leg`: stream 5's, whole (frozen).
+- The launcher's `8a81a6ac67` (the analyzer's VS_ROW_TRACE / VS_F5_TRACE lines to stderr, each once) is vs.main's now:
+  `src/vs/main/build.vs` compile-windowed. A/B, `vs compile specs/fold-fix/probes/vanilla_main.vs` under both traces,
+  VS_COMPILE_CACHE=0 VS_LIB_STREAM=0, a scratch TMPDIR a side, a private VS_AOT_CACHE: the bash launcher carrying
+  8a81a6ac67 (worktree at 791f6f29bd, 1 m 11 s) against `aot/out/vs` (11 m 42 s: the front rebuilt from sources by the
+  launcher and the cold cache's native builds inside it) — **the modules byte-equal** (2,112,620 B, sha
+  c3a803bfe64953df), the 8 trace lines equal, in the same order, stdout equal; stderr differs by the native launcher's
+  own "the front's sources changed; rebuilding it" line and nothing else.
+
+`python3 toolchain/records.py check records` on stream 5's tip: stale 0. On the merge: **stale 166 · doubled 0**, every
+one a source edit of this branch that no landing has minted — vs.analyzer 130 (the row fold's deletion and F6 arm A /
+LIN), vs.core 13, vs.macros 10 (this lane); vs.jit-wasm 5, vs.wasm.backend 4, vs.jit.runtime-abi 4 (F2 and THE LAZY
+MARK, streams 2/3/4/7) — and no kernel-port record. `bb lint` (bb 1.12.209, clj-kondo 2026.10.26, splint 1.25.0, carve
+0.2.0, cljfmt 0.13.4, dprint 0.65.0): kondo 0 errors 0 warnings, splint 0, carve clean, cljfmt clean, dprint clean after
+`dprint fmt` of this lane's two files (this ledger's 1:15–2:05 AM entries and probes/gen/README.md).
+
+**A rule broken and corrected (this lane's, 2026-11-24).** "Commits carry no model identifiers." This lane's eight
+commits of 1:15–3:40 AM ET (ac992464c0 … cf2b558241) each end with a co-author trailer that names a model. They were
+pushed to `claude/gifted-fermi-gid8t3` before it was caught and are left as they are (history is kept, nothing is
+force-pushed). The merge commit was not yet pushed: its message was amended to drop the line (the tree and the parents
+unchanged), and every commit from here carries the session trailer only.

@@ -3,7 +3,7 @@ name vs.kernel.wasm.boot/module-form
 source src/vs/kernel/wasm/boot.vs
 span sha256:be784d49d212e5a9ebd9536f2891d4abd685d220c4739e3e8a178bab51427baf 35569
 module kcontext context sha256:be784d49d212e5a9ebd9536f2891d4abd685d220c4739e3e8a178bab51427baf 35569
-port sha256:1ce8fc64cc92f3d58a256ed9f346457296653cdbcccc5d1d9ee0183ffa209517
+port sha256:cefa01e892d3d2f3f204e1579016166d3570681b4958b61689ffaa5e36001293
 link kernel-context   # the module items every defn body of this port is written against
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

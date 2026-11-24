@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/macedges
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ee975cf3ad970c4e1439a381c6967b12ad9c90c62195cc1121db5e25afc4aa01 266
-module kbody k1.body sha256:40489c9cf96fb09f3b36359d028581b7655a358a3978b4949f649ad8909ebc22 35 mode=k1
+module kbody k1.body sha256:ceb3ebcc28769bb73902276b3f173faf6490df48ff77e4a7453ae844cd93a7df 35 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

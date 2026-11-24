@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/sx_delmax
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ff1def483367d1de18f17cc02d06f1528432cc42644414adafcec66ebc335e5c 245
-module kbody k1.body sha256:27ebb462620d6a61ee8bfcef0d87d5c75666f7ed28307741b091a71798c2f319 48 mode=k1
+module kbody k1.body sha256:f8837501ceafde71814ed72dbec6f34415bf700a3816495bad917acf6434fc78 48 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

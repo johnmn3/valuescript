@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ld_value
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:56596615c5e6fb02fd6aab28fe5282509676d7e875252cc3324011b376fe30c8 1922
-module kbody k1.body sha256:be259b05d8fabfdc39abc5a53c0306bcabd49da38dac317bd5a873d49c37beb2 288 mode=k1
+module kbody k1.body sha256:561dd4df461599675d4e1ede4d4df7e56ef45880b30e4836fcae4f18749b274c 288 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:lookup-value/L"
 layout kernel
