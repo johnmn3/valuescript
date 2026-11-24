@@ -18069,11 +18069,21 @@
 ;; non-string), or n reads as no positive count: the site then runs its own form. n is read by partition-all's own
 ;; rule (prog-h-lzcount, prog--partition-all--3's first line), so the chunks are partition-all's for every n it takes —
 ;; a parsed long, a boxed one — and an n it refuses is refused here with its exception. A deferred text (slurp's
-;; answer for a regular file, W7) is materialised once through its cell, stamp-checked, as a string row would read it.
+;; answer for a regular file, W7) is read for THIS site alone: its cell's string when a string row has already
+;; materialised it, else the file read under the stamp bracket (fr-materialise-text) and kept out of the cell. The
+;; chunks hold the leaf, nothing else does, and it is gone with them; a later reader of the text materialises it
+;; through the cell as before (the same bytes, or the stamp's named error).
+;; WHY (2026-11-24): the cell is an atom, and an atom's store seals its value — SHA-256 over the 6.85 MB of v500k
+;; (probes/gen/site_cost.vs on probe pair R1b: the text forced 103-115 ms where the read is 18; tools/psamp.c: the
+;; var-root and cell stores 15 % of the run's sha_compress samples). The fold's site reads bytes; it needs no sealed
+;; value. Before: (materialise-text! t).
 (defn prog-h-fold-line-chunks [t n]
   (let [k (prog-h-lzcount n)]
     (if (< 0 k)
-      (let [s (if (deferred-text? t) (materialise-text! t) t)]
+      (let [s (if (deferred-text? t)
+                (let [cur (rt-atom-peek (rt-struct-get t 2))]
+                  (if (prog--string?--1 cur) cur (fr-materialise-text (deferred-text-range t))))
+                t)]
         (if (line-range-leaf? s)
           (let [len (rt-strlen s)]
             (if (if (< 0 len) (< len 2147483647) false)
