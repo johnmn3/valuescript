@@ -3426,3 +3426,50 @@ commits of 1:15–3:40 AM ET (ac992464c0 … cf2b558241) each end with a co-auth
 pushed to `claude/gifted-fermi-gid8t3` before it was caught and are left as they are (history is kept, nothing is
 force-pushed). The merge commit was not yet pushed: its message was amended to drop the line (the tree and the parents
 unchanged), and every commit from here carries the session trailer only.
+
+## 2026-11-24 5:35 AM ET — F2's producer fix: THE RAW ARRAY. Probe pair R1's CHANGE LIST, FROZEN (rule 22)
+
+Re-derived first (this box, pair G1 at 791f6f29bd, 3:15 AM ET above): `SPEED-GATE … ratio 1.06 (tolerance 1.034) -> STOP`;
+stream 3's `mm_ops.vs`: an `aset` of a double 4,399 ns on CP18, 5,721 ns with F2. The cause read in the tree: a primitive
+array's slot holds a box, so every store has an old box to release (program_runtime.vs pstore -> tally_store_rel ->
+tl_floor_rel) and every store of a number past the box cache allocates one.
+
+**The fix.** A short / int / long array holds i64 elements and a float / double array f64 ones, 8 B each, in a data block
+that is no FORM and holds no reference ('rawa'). A store writes eight bytes: nothing is held, nothing released, no
+window bumped. The handle says so (class @+4, length @+8) and its old length word (@+28) is 0, so every record minted
+before this — and every reader not yet taught — finds no index in bounds and calls the row, which reads the element.
+A byte / char / boolean / Object array is unchanged (a byte's box is the cache's: its store has nothing to free).
+
+ONE build carries (the tree at this entry's commit; nothing is added after the kernel phase starts):
+
+1. **Kernel leg** (kernel-rebuild K1, fresh dir): tally.vs — 'rawa' freeable and edgeless; eve_core.vs — ec_aget /
+   ec_alength / ec_aset / ec_arr_elems read a raw handle, ec_arr_new writes the handle's two new words.
+2. **program_runtime port, re-encoded whole**: `acc_len` raw-aware; `acc_handle` writes the class and length words;
+   `acc_get` (an element as a value: a slot's word, a raw element a fresh Long / Double); `acc_mkraw` (rt-arr-kind!, the
+   one place an array gets its kind: kinds 2 3 4 -> i64, 5 6 -> f64; an element of another class leaves value slots);
+   `acc_unraw` / `acc_boxed` (a push or a pop gives the handle value slots back first); `seq_view` (a raw view: the
+   array's elements as they are when read); `rt-acc-set` (the 8-byte store); every element reader through `acc_get`
+   (aget1, nth2, acc_nth, acc_seal, accvec, json, apply's argument packs). The five new defns stand at the module's
+   end: no landed index moves.
+3. **Emitter, both code generators form for form** (jit_wasm.vs THE RAW ARRAY IN THE EMITTER; wasm/backend.vs d-raw-*):
+   - THE STORE STATEMENT — `(aset a i v)` in statement position (now also through a `let` there: w5-emit-let-at), a an
+     array local, i a local or a literal, v a raw number of the frame: one 8-byte store when the array is raw and its
+     kind takes v as it is; else the row by name over the boxed value, as before.
+   - THE RAW READ — `(aget a i)` feeding a bit operand or an f64 operand in a boxed frame: the element as that raw
+     number; else the read as before and the consumer's unbox. THE ARRAY READ INLINE's last arm boxes a raw element
+     inline before it falls to the row.
+   - THE DOUBLE DOOR — a rung frame's store statement whose value is + - * over leaves the rung cannot class (a boxed
+     local, an `(aget b j)`): when every such leaf is a Double / an f64 array at run time, computed in f64 and stored;
+     else the call it was. bench/plb2/matmul.vs's inner statement is this shape; nothing in the arm names it.
+4. **Harvest** (THE SESSION, the shipped builder a1e26109): jit_wasm.vs, wasm/backend.vs, jit/runtime_abi.vs (this
+   fix and F2's stale forms) and analyzer.vs, core.vs, macros.vs (the fold lane's next-build list, 2:05 AM ET above).
+5. check (stale 0) · linkstream · byform-link · byform-land — **the speed gate's figure against CP18 is this build's
+   answer** — then, on the pair: `test/vs/raw_array_test.vs` (88 assertions, every answer JVM Clojure 1.12.0's: 0
+   failures there), linear_accumulator, line_chunk, pscr_agg, door_tuple, pkt_a2_numbers, the self-test; matmul 200
+   against CP18; the fold scoreboard (vanilla_main and the three twins).
+
+**MEASURED on the JVM while writing the test, not this unit's:** `(aset (double-array 1) 0 5)` throws
+`IllegalArgumentException: No matching method aset found taking 3 args` on JVM Clojure 1.12.0 (Reflector matches a
+Long to no double parameter); VS's row coerces it and stores 5.0 (core.vs prog-h-aset-coerce, written to VSv1's typed
+arrays). The inline store keeps the row's answer exactly, whichever path runs; the test asserts neither. Changing the
+row's contract is `aset`'s own unit (the kind-by-class matrix of Reflector.paramArgTypeMatch), not F2's fix.

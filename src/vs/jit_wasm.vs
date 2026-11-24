@@ -5913,6 +5913,7 @@
   (vs.jit.wasm-builder/wasm-buffer-else mb)
   (vs.jit.wasm-builder/i32-const mb 0)
   (vs.jit.wasm-builder/wasm-buffer-end mb))
+(declare w5-emit-raw-boxed-read)
 (defn w5-emit-aget [mb node env]
   (let [ix (call-arg node 1) t (w5-mmap-scratch mb) s0 (w5-rung-s mb 0) lw (local-windex mb (call-arg node 0))
         rung-ix (= (w5-rung-mt ix env) 0xF2)]
@@ -5939,10 +5940,9 @@
     (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
     (vs.jit.wasm-builder/i32-load mb 2 24)
     (vs.jit.wasm-builder/wasm-buffer-else mb)
-    ;; the row by name
-    (vs.jit.wasm-builder/local-get mb lw)
-    (if rung-ix (w5-emit-box-local mb s0 0xF2) (vs.jit.wasm-builder/local-get mb t))
-    (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
+    ;; THE RAW ARRAY (below): a raw short / int / float / double array whose length bounds the index answers its element in a
+    ;; fresh box — r.bi of an int's value, a Double of an f64's (the numbox holds it for the box) — with no row call
+    (w5-emit-raw-boxed-read mb node env lw (if rung-ix 6 4) (if rung-ix s0 t))
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (w6-mt-host)))
 (defn w5-emit-aset [mb node env]
@@ -5991,6 +5991,429 @@
     (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
     (vs.jit.wasm-builder/wasm-buffer-end mb)
     (w6-mt-host)))
+
+;; ══ THE RAW ARRAY IN THE EMITTER (2026-11-24; program_runtime.vs THE RAW ARRAY — F2's producer fix) ══════════════════════════════
+;; A short / int / long array holds i64 elements and a float / double array f64 ones, 8 B each, behind a handle whose class word
+;; @+4 is 1 / 2, whose length is @+8 and whose @+28 is 0 (so THE ARRAY READ / WRITE INLINE's arms above, and every record minted
+;; before this, find no index in bounds and call the row, which reads the element there). Three arms read and write such an
+;; array with no box (vs.wasm.backend's d-raw-* are the DSL twins, form for form):
+;;   THE STORE STATEMENT (w5-emit-aset-stmt, reached from THE STATEMENT POSITION): `(aset a i v)` whose value the program drops —
+;;   a the array local, i a local or a literal (re-read freely: w5-raw-ix-kind), v a raw number of the frame (a boxed frame's i32
+;;   or f64; a rung frame's long or Double). v is evaluated once into a scratch; a raw array whose length bounds i and whose kind
+;;   takes v as it is (an i32 or a long into an int / long array, an integral f64 in i32 range the same, any of them into a
+;;   double array as its double) is one 8-byte store — no box, no call, nothing held and nothing released; anything else boxes
+;;   the scratch and calls the row by name, as the program did before. MEASURED before (stream 3, LOG 2026-11-24 12:35 AM ET):
+;;   an `aset` of a double 4,399 ns on CP18 and 5,721 ns with F2's release of the overwritten box.
+;;   THE RAW READ (w5-emit-raw-read): `(aget a i)` feeding a raw number's consumer in a boxed frame — a bit op's operand (ToInt32)
+;;   or an arithmetic / compare operand (f64). The index is evaluated once (an f64 into the numbox, an i32 or a boxed value into
+;;   the derived i32 scratch); a raw short / int / float / double array whose length bounds it answers the element as the
+;;   consumer's type, with no box; anything else is the read as before (the in-place slot or the row) and the consumer's unbox.
+;;   THE DOUBLE DOOR (w5-door-*, a rung frame's store statement): `(aset a i v)` whose v is + - * over leaves the rung cannot
+;;   class — a local holding a boxed value, an `(aget b j)` — beside rung values. When, at run time, every such local holds a
+;;   Double and every such array holds f64 elements (and a is a double array whose length bounds i), v is computed in f64 from
+;;   the leaves' raw values and stored: what the tower computes over the same Doubles (a Double over all: a long leaf converts;
+;;   no step of a fold combines two longs, whose product is the tower's checked long). Otherwise the statement is the call it
+;;   was. The guards read locals and array headers only, so v's operands are evaluated once, in the arm that runs.
+;; A raw store bumps no write window (rt-store!): it stores a number, never a reference, so nothing the window watches can
+;; come to be held by it.
+(declare w5-door-tree?)
+;; an index read with no evaluation of its own: 0 not one · 1 a non-negative i32 literal · 2 a local the frame types i32 ·
+;; 3 a local the frame types f64 · 4 a local holding a boxed value · 5 a rung long (a rung local, a guarded parameter, a literal)
+(defn w5-raw-ix-kind [mb node env]
+  (if (w5-rung-simple? node env)
+    5
+    (let [tn (ir-type-key node)]
+      (cond
+        (= tn 0x4e4c4954) (if (w5-lit-i32? node) (if (>= (ir-lit-int node) 0) 1 0) 0)
+        (= tn 0x4e4c4f43)
+        (if (< (local-fnidx mb node) 0)
+          (if (< (ir-local-slot node) 0)
+            0
+            (if (w5-rung-type? (w5-env-get env (ir-local-slot node)))
+              0                                         ;; a rung Double local is no index
+              (let [mt (w5-value-mt node env)]
+                (cond (= mt (w6-mt-host)) 4 (= mt 0x7c) 3 (= mt 0x7f) 2 :else 0))))
+          0)
+        :else 0))))
+;; the store statement's value: 0x7f / 0x7c a boxed frame's raw number (an i32 the frame would box as a number: no nil / bool
+;; kind) · 0xF2 / 0xF3 a rung value · 0xF4 THE DOUBLE DOOR's tree · -1 none
+(defn w5-aset-stmt-vt [mb node env]
+  (let [v (call-arg node 2)]
+    (if (w5-rung-frame? env)
+      (let [c (w5-rung-mt v env)]
+        (if (w5-rung-type? c) c (if (w5-door-tree? mb v env 0) 0xF4 -1)))
+      (let [mt (w5-value-mt v env)]
+        (cond (= mt 0x7c) 0x7c
+              (= mt 0x7f) (if (= (w5-nilbool-kind v env) 0) 0x7f -1)
+              :else -1)))))
+(defn w5-aset-stmt? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (if (= (ir-type-key node) 0x4e43414c)
+      (and (w5-f3j?) (uni-flag mb) (= (ir-call-argc node) 3) (w5-aset-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+           (w5-arr-local? mb (call-arg node 0) env)
+           (> (w5-raw-ix-kind mb (call-arg node 1) env) 0)
+           (= (-vcount (w5-ah-locals mb node env)) 0)
+           (let [vt (w5-aset-stmt-vt mb node env)]
+             ;; the door's index is a rung long (its guards and its address read it raw)
+             (if (= vt 0xF4) (= (w5-raw-ix-kind mb (call-arg node 1) env) 5) (>= vt 0))))
+      false)))
+;; THE DOUBLE DOOR's leaf: 1 a rung value · 2 a local holding a boxed value · 3 (aget L i), L such a local and i a rung long
+;; re-read freely · 0 none
+(defn w5-door-leaf [mb node env]
+  (if (w5-rung-type? (w5-rung-mt node env))
+    1
+    (let [tn (ir-type-key node)]
+      (cond
+        (= tn 0x4e4c4f43) (if (w5-arr-local? mb node env) 2 0)
+        (= tn 0x4e43414c) (if (and (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node))
+                                   (w5-arr-local? mb (call-arg node 0) env) (w5-rung-simple? (call-arg node 1) env))
+                            3 0)
+        :else 0))))
+;; + - * (the tower's checked rows, ops 1-3) of two or more operands whose first step combines no two longs
+(defn w5-door-op [node env]
+  (let [op (w5-rung-op node)]
+    (if (and (>= op 1) (<= op 3) (>= (ir-call-argc node) 2))
+      (if (and (= (w5-rung-mt (call-arg node 0) env) 0xF2) (= (w5-rung-mt (call-arg node 1) env) 0xF2)) 0 op)
+      0)))
+(defn w5-door-args? [mb node env depth]
+  (let [n (ir-call-argc node)]
+    (loop [i 0] (if (< i n) (if (w5-door-tree? mb (call-arg node i) env depth) (recur (inc i)) false) true))))
+;; a leaf, or a door op over door trees (four levels at most)
+(defn w5-door-tree? [mb node env depth]
+  (if (> (w5-door-leaf mb node env) 0)
+    true
+    (if (< depth 4)
+      (if (= (ir-type-key node) 0x4e43414c)
+        (if (> (w5-door-op node env) 0) (w5-door-args? mb node env (inc depth)) false)
+        false)
+      false)))
+
+;; the raw opcodes the arms write (the builder has no i64 / f64 memory writers): i64.load 0x29 · f64.load 0x2b · i64.store 0x37
+;; · f64.store 0x39, each align 3 and the offset; i32.trunc_sat_f64_s 0xfc 0x02
+(defn w5-raw-mem [mb opc off] (w5-op mb opc) (w5-op mb 0x03) (w5-op mb off))   ;; off below 128: one byte
+(defn w5-emit-trunc-sat [mb] (w5-op mb 0xfc) (w5-op mb 0x02))
+;; the raw handle's length (@+8: 0 for a handle of value slots, so no index is below it) and its element kind (@+12)
+(defn w5-emit-raw-len [mb lw] (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 8))
+(defn w5-emit-raw-kind [mb lw] (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 12))
+;; (kind - lo) <u 2: kind is lo or lo + 1
+(defn w5-emit-raw-kind2 [mb lw lo]
+  (w5-emit-raw-kind mb lw) (vs.jit.wasm-builder/i32-const mb lo) (vs.jit.wasm-builder/i32-sub mb)
+  (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-lt-u mb))
+(defn w5-emit-raw-kind= [mb lw k]
+  (w5-emit-raw-kind mb lw) (vs.jit.wasm-builder/i32-const mb k) (vs.jit.wasm-builder/i32-eq mb))
+;; the index (kind ik, read from local li or the node) as an i32
+(defn w5-emit-raw-idx [mb ix env ik li]             ;; (6: a long already in the i64 local li — the read's index in s0)
+  (cond (= ik 1) (vs.jit.wasm-builder/i32-const-int mb (ir-lit-int ix))
+        (= ik 2) (vs.jit.wasm-builder/local-get mb li)
+        (= ik 3) (do (vs.jit.wasm-builder/local-get mb li) (w5-emit-trunc-sat mb))
+        (= ik 4) (w5-emit-aidx mb li)
+        (= ik 6) (do (vs.jit.wasm-builder/local-get mb li) (w5-op mb 0xa7))
+        :else (do (w5-emit-rung mb ix env 0xF2) (w5-op mb 0xa7))))
+;; is the index below the raw length of the array in lw — an i32 0 / 1 (an f64 index integral, a boxed one a Long in i32)
+(defn w5-emit-raw-ix-ok [mb ix env ik li lw]
+  (cond
+    (= ik 3) (do (vs.jit.wasm-builder/local-get mb li) (w5-emit-trunc-sat mb) (vs.jit.wasm-builder/f64-convert-i32-s mb)
+                 (vs.jit.wasm-builder/local-get mb li) (vs.jit.wasm-builder/f64-eq mb)
+                 (vs.jit.wasm-builder/if-result-i32 mb)
+                 (w5-emit-raw-idx mb ix env ik li) (w5-emit-raw-len mb lw) (vs.jit.wasm-builder/i32-lt-u mb)
+                 (vs.jit.wasm-builder/wasm-buffer-else mb)
+                 (vs.jit.wasm-builder/i32-const mb 0)
+                 (vs.jit.wasm-builder/wasm-buffer-end mb))
+    (= ik 4) (do (w5-emit-guard-test-one mb li)
+                 (vs.jit.wasm-builder/if-result-i32 mb)
+                 (w5-emit-raw-idx mb ix env ik li) (w5-emit-raw-len mb lw) (vs.jit.wasm-builder/i32-lt-u mb)
+                 (vs.jit.wasm-builder/wasm-buffer-else mb)
+                 (vs.jit.wasm-builder/i32-const mb 0)
+                 (vs.jit.wasm-builder/wasm-buffer-end mb))
+    (= ik 5) (do (w5-emit-rung mb ix env 0xF2) (w5-emit-raw-len mb lw) (w5-op mb 0xad) (w5-op mb 0x54))
+    (= ik 6) (do (vs.jit.wasm-builder/local-get mb li) (w5-emit-raw-len mb lw) (w5-op mb 0xad) (w5-op mb 0x54))
+    :else (do (w5-emit-raw-idx mb ix env ik li) (w5-emit-raw-len mb lw) (vs.jit.wasm-builder/i32-lt-u mb))))
+;; the element's address less 24: the data block plus the index times 8
+(defn w5-emit-raw-addr [mb ix env ik li lw]
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
+  (w5-emit-raw-idx mb ix env ik li)
+  (vs.jit.wasm-builder/i32-const mb 3) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb))
+
+;; THE ARRAY READ INLINE's last arm (w5-emit-aget, the index in local li: ik 4 a boxed value, 6 a long): a raw short / int /
+;; float / double array whose length bounds the index answers the element boxed, anything else the row by name over the array
+;; and the boxed index. A slab offset is left on the stack
+(defn w5-emit-raw-boxed-read [mb node env lw ik li]
+  (let [ix (call-arg node 1) nb (numbox-scratch mb)]
+    (w5-emit-acc-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-ix-ok mb ix env ik li lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-kind2 mb lw 2) (w5-emit-raw-kind2 mb lw 5) (vs.jit.wasm-builder/i32-or mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-kind2 mb lw 2)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-addr mb ix env ik li lw) (w5-raw-mem mb 0x29 24) (w5-op mb 0xa7)
+    (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-box-i32))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-raw-addr mb ix env ik li lw) (w5-raw-mem mb 0x2b 24)
+    (vs.jit.wasm-builder/local-set mb nb)
+    (w5-emit-box-local mb nb 0xF3)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb lw)
+    (if (= ik 6) (w5-emit-box-local mb li 0xF2) (vs.jit.wasm-builder/local-get mb li))
+    (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+
+;; ── THE STORE STATEMENT ──
+;; the scratch a value of class vt waits in: an i32 the derived scratch (numbox+1), an f64 / Double the numbox, a long i64 scratch 0
+(defn w5-raw-sv [mb vt]
+  (cond (= vt 0x7f) (+ (numbox-scratch mb) 1) (= vt 0xF2) (+ (numbox-scratch mb) 2) :else (numbox-scratch mb)))
+;; does the array's kind take the value in sv as it is — an i32 0 / 1
+(defn w5-emit-raw-kind-ok [mb vt sv lw]
+  (cond
+    (= vt 0x7f) (do (w5-emit-raw-kind2 mb lw 3) (w5-emit-raw-kind= mb lw 6) (vs.jit.wasm-builder/i32-or mb))
+    (= vt 0x7c) (do (w5-emit-raw-kind= mb lw 6)
+                    (w5-emit-raw-kind2 mb lw 3)
+                    (vs.jit.wasm-builder/local-get mb sv) (w5-emit-trunc-sat mb) (vs.jit.wasm-builder/f64-convert-i32-s mb)
+                    (vs.jit.wasm-builder/local-get mb sv) (vs.jit.wasm-builder/f64-eq mb)
+                    (vs.jit.wasm-builder/i32-and mb)
+                    (vs.jit.wasm-builder/i32-or mb))
+    (= vt 0xF2) (do (w5-emit-raw-kind= mb lw 4) (w5-emit-raw-kind= mb lw 6) (vs.jit.wasm-builder/i32-or mb)
+                    (w5-emit-raw-kind= mb lw 3)
+                    (vs.jit.wasm-builder/local-get mb sv) (w5-op mb 0xa7) (w5-op mb 0xac)
+                    (vs.jit.wasm-builder/local-get mb sv) (w5-op mb 0x51)
+                    (vs.jit.wasm-builder/i32-and mb)
+                    (vs.jit.wasm-builder/i32-or mb))
+    :else (w5-emit-raw-kind= mb lw 6)))
+;; the value in sv stored into the element: a double array takes its double, an int / long array its long
+(defn w5-emit-raw-store [mb ix env ik li lw vt sv]
+  (if (= vt 0xF3)
+    (do (w5-emit-raw-addr mb ix env ik li lw) (vs.jit.wasm-builder/local-get mb sv) (w5-raw-mem mb 0x39 24))
+    (do (w5-emit-raw-kind= mb lw 6)
+        (w5-op mb 0x04) (w5-op mb 0x40)
+        (w5-emit-raw-addr mb ix env ik li lw) (vs.jit.wasm-builder/local-get mb sv)
+        (cond (= vt 0x7f) (vs.jit.wasm-builder/f64-convert-i32-s mb) (= vt 0xF2) (w5-op mb 0xb9) :else nil)
+        (w5-raw-mem mb 0x39 24)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (w5-emit-raw-addr mb ix env ik li lw) (vs.jit.wasm-builder/local-get mb sv)
+        (cond (= vt 0x7f) (w5-op mb 0xac) (= vt 0x7c) (do (w5-emit-trunc-sat mb) (w5-op mb 0xac)) :else nil)
+        (w5-raw-mem mb 0x37 24)
+        (vs.jit.wasm-builder/wasm-buffer-end mb))))
+;; the value in sv as a slab offset, as the frame boxes a number of its class
+(defn w5-emit-raw-box [mb vt sv]
+  (if (w5-rung-type? vt)
+    (w5-emit-box-local mb sv vt)
+    (do (vs.jit.wasm-builder/local-get mb sv) (w5-coerce mb vt (w6-mt-host)))))
+;; THE DOUBLE DOOR's guard over tree v: every local leaf a Double box (a FLOAT64 block marked `dbl`), every aget leaf an
+;; f64 array whose length bounds its index — an i32 0 / 1 (a rung leaf asks nothing)
+(defn w5-emit-door-dbl? [mb lp]
+  (vs.jit.wasm-builder/local-get mb lp) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb lp)
+  (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+  (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb lp) (vs.jit.wasm-builder/i32-load mb 2 0)
+  (vs.jit.wasm-builder/i32-const mb -151587082) (vs.jit.wasm-builder/i32-eq mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb lp) (vs.jit.wasm-builder/i32-load mb 2 8)
+  (vs.jit.wasm-builder/i32-const-int mb 843141205) (vs.jit.wasm-builder/i32-eq mb)     ;; "UPA2" — the mark's low word
+  (vs.jit.wasm-builder/local-get mb lp) (vs.jit.wasm-builder/i32-load mb 2 12)
+  (vs.jit.wasm-builder/i32-const-int mb 543908452) (vs.jit.wasm-builder/i32-eq mb)     ;; "dbl " — its high word
+  (vs.jit.wasm-builder/i32-and mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+(defn w5-emit-door-arr? [mb node env]             ;; (aget L i): L an f64 array whose length bounds i
+  (let [lw (local-windex mb (call-arg node 0)) ix (call-arg node 1)]
+    (w5-emit-acc-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-ix-ok mb ix env 5 -1 lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 4)
+    (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; the guard: an i32 1 on the stack is ANDed with each tested leaf's answer, left to right (each test reads locals and
+;; headers only, and runs only when what stands before it holds)
+(defn w5-emit-door-guard [mb node env]
+  (let [k (w5-door-leaf mb node env)]
+    (cond
+      (= k 1) nil
+      (= k 2) (do (vs.jit.wasm-builder/if-result-i32 mb)
+                  (w5-emit-door-dbl? mb (local-windex mb node))
+                  (vs.jit.wasm-builder/wasm-buffer-else mb)
+                  (vs.jit.wasm-builder/i32-const mb 0)
+                  (vs.jit.wasm-builder/wasm-buffer-end mb))
+      (= k 3) (do (vs.jit.wasm-builder/if-result-i32 mb)
+                  (w5-emit-door-arr? mb node env)
+                  (vs.jit.wasm-builder/wasm-buffer-else mb)
+                  (vs.jit.wasm-builder/i32-const mb 0)
+                  (vs.jit.wasm-builder/wasm-buffer-end mb))
+      :else (let [n (ir-call-argc node)]
+              (loop [i 0] (when (< i n) (w5-emit-door-guard mb (call-arg node i) env) (recur (inc i))))))))
+;; the tree's value, an f64, under the guard
+(defn w5-emit-door-f64 [mb node env]
+  (let [k (w5-door-leaf mb node env)]
+    (cond
+      (= k 1) (if (= (w5-rung-mt node env) 0xF3)
+                (w5-emit-rung mb node env 0xF3)
+                (do (w5-emit-rung mb node env 0xF2) (w5-op mb 0xb9)))
+      (= k 2) (do (vs.jit.wasm-builder/local-get mb (local-windex mb node)) (w5-raw-mem mb 0x2b 16))
+      (= k 3) (do (w5-emit-raw-addr mb (call-arg node 1) env 5 -1 (local-windex mb (call-arg node 0))) (w5-raw-mem mb 0x2b 24))
+      :else (let [n (ir-call-argc node) op (w5-door-op node env)]
+              (w5-emit-door-f64 mb (call-arg node 0) env)
+              (loop [i 1]
+                (when (< i n)
+                  (w5-emit-door-f64 mb (call-arg node i) env)
+                  (w5-op mb (cond (= op 1) 0xa0 (= op 2) 0xa1 :else 0xa2))
+                  (recur (inc i))))))))
+;; the statement: nothing is left on the stack
+(defn w5-emit-aset-stmt [mb node env]
+  (let [ix (call-arg node 1) v (call-arg node 2) lw (local-windex mb (call-arg node 0))
+        ik (w5-raw-ix-kind mb ix env) li (if (or (= ik 1) (= ik 5)) -1 (local-windex mb ix))
+        vt (w5-aset-stmt-vt mb node env) t (w5-mmap-scratch mb)]
+    (if (or (= vt 0xF3) (= vt 0xF4))
+      ;; a Double, or THE DOUBLE DOOR: the value is computed in the arm that stores it
+      (do
+        (w5-emit-acc-test mb lw)
+        (vs.jit.wasm-builder/if-result-i32 mb)
+        (w5-emit-raw-ix-ok mb ix env ik li lw)
+        (vs.jit.wasm-builder/if-result-i32 mb)
+        (w5-emit-raw-kind= mb lw 6)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (vs.jit.wasm-builder/i32-const mb 0)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (vs.jit.wasm-builder/i32-const mb 0)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (when (= vt 0xF4) (w5-emit-door-guard mb v env))
+        (w5-op mb 0x04) (w5-op mb 0x40)
+        (w5-emit-raw-addr mb ix env ik li lw)
+        (if (= vt 0xF4) (w5-emit-door-f64 mb v env) (w5-emit-rung mb v env 0xF3))
+        (w5-raw-mem mb 0x39 24)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (w5-emit-typed mb node env) (vs.jit.wasm-builder/wasm-buffer-drop mb)
+        (vs.jit.wasm-builder/wasm-buffer-end mb))
+      ;; a raw number: evaluated once into its scratch
+      (let [sv (w5-raw-sv mb vt)]
+        (w5-emit-as mb v env vt)
+        (vs.jit.wasm-builder/local-set mb sv)
+        (w5-emit-acc-test mb lw)
+        (vs.jit.wasm-builder/if-result-i32 mb)
+        (w5-emit-raw-ix-ok mb ix env ik li lw)
+        (vs.jit.wasm-builder/if-result-i32 mb)
+        (w5-emit-raw-kind-ok mb vt sv lw)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (vs.jit.wasm-builder/i32-const mb 0)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (vs.jit.wasm-builder/i32-const mb 0)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)
+        (w5-op mb 0x04) (w5-op mb 0x40)
+        (w5-emit-raw-store mb ix env ik li lw vt sv)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        ;; the row by name over the boxed value: boxed into the derived scratch first (the index's own boxing may take the numbox)
+        (w5-emit-raw-box mb vt sv)
+        (vs.jit.wasm-builder/local-set mb t)
+        (vs.jit.wasm-builder/local-get mb lw)
+        (w5-emit-as-boxed mb ix env (w6-mt-host))
+        (vs.jit.wasm-builder/local-get mb t)
+        (w5-emit-dcall mb (-wcoff node) (wu-fi-d3))
+        (vs.jit.wasm-builder/wasm-buffer-drop mb)
+        (vs.jit.wasm-builder/wasm-buffer-end mb)))))
+
+;; THE ARRAY READ INLINE's read with the boxed index already in local t (w5-emit-aget after its index): a builder whose
+;; length bounds it answers its slot in place, anything else the row by name
+(defn w5-emit-aget-tail [mb node lw t]
+  (w5-emit-acc-test mb lw)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (w5-emit-aidx-ok mb t lw)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/i32-const mb 0)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/i32-load mb 2 24)
+  (w5-emit-aidx mb t)
+  (vs.jit.wasm-builder/i32-const mb 2) (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-add mb)
+  (vs.jit.wasm-builder/i32-load mb 2 24)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (vs.jit.wasm-builder/local-get mb lw)
+  (vs.jit.wasm-builder/local-get mb t)
+  (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
+  (vs.jit.wasm-builder/wasm-buffer-end mb))
+
+;; ── THE RAW READ (a boxed frame) ──
+;; `(aget a i)` whose consumer reads a raw number: a the array local, the read's own call holding no argument
+(defn w5-raw-read? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (if (= (ir-type-key node) 0x4e43414c)
+      (and (w5-f3j?) (uni-flag mb) (not (w5-rung-frame? env)) (= (ir-call-argc node) 2)
+           (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+           (w5-arr-local? mb (call-arg node 0) env) (= (-vcount (w5-ah-locals mb node env)) 0))
+      false)))
+;; how the index is held once evaluated: 3 an f64 in the numbox · 2 an i32 in the derived scratch · 4 a boxed value there
+(defn w5-raw-read-ik [node env]
+  (let [mt (w5-value-mt (call-arg node 1) env)]
+    (cond (= mt 0x7c) 3
+          (= mt 0x7f) (if (= (w5-nilbool-kind (call-arg node 1) env) 0) 2 4)
+          :else 4)))
+;; want 0: the element as a bit operand (ToInt32) · 1: as an f64. Leaves that raw number on the stack
+(defn w5-emit-raw-read [mb node env want]
+  (let [ix (call-arg node 1) lw (local-windex mb (call-arg node 0)) t (w5-mmap-scratch mb) nb (numbox-scratch mb)
+        ik (w5-raw-read-ik node env) li (if (= ik 3) nb t)]
+    ;; the index, once
+    (cond (= ik 3) (w5-emit-as mb ix env 0x7c)
+          (= ik 2) (w5-emit-as mb ix env 0x7f)
+          :else (w5-emit-as-boxed mb ix env (w6-mt-host)))
+    (vs.jit.wasm-builder/local-set mb li)
+    ;; a raw short / int array (kinds 2 3) or float / double array (5 6) whose length bounds it
+    (w5-emit-acc-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-ix-ok mb ix env ik li lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-kind2 mb lw 2) (w5-emit-raw-kind2 mb lw 5) (vs.jit.wasm-builder/i32-or mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    ;; the element as the consumer's type
+    (w5-emit-raw-kind2 mb lw 2)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    (w5-emit-raw-addr mb ix env ik li lw) (w5-raw-mem mb 0x29 24)
+    (if (= want 0) (w5-op mb 0xa7) (w5-op mb 0xb9))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-raw-addr mb ix env ik li lw) (w5-raw-mem mb 0x2b 24)
+    (when (= want 0) (w5-emit-f64-toint32 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; anything else: the boxed index into the derived scratch, the read as before (the in-place slot where the frame reads
+    ;; one, else the row by name), then the consumer's unbox
+    (cond (= ik 3) (do (vs.jit.wasm-builder/local-get mb nb) (w5-coerce mb 0x7c (w6-mt-host)) (vs.jit.wasm-builder/local-set mb t))
+          (= ik 2) (do (vs.jit.wasm-builder/local-get mb t) (w5-coerce mb 0x7f (w6-mt-host)) (vs.jit.wasm-builder/local-set mb t))
+          :else nil)
+    (if (w5-aget? mb node env)
+      (w5-emit-aget-tail mb node lw t)
+      (do (vs.jit.wasm-builder/local-get mb lw) (vs.jit.wasm-builder/local-get mb t) (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))))
+    (if (= want 0) (w5-uni-unbox-bits mb) (w5-uni-unbox-f64 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
 
 ;; THE FIELD READ IN THE RUNG (L20 C4/C6: integers boxed only where they leave the rung): in a rung frame, a field read whose every
 ;; layout holds the field as an int32 (code 1) is a rung producer of class long, so `(+ (.-x p) off)` and a method's
@@ -7092,7 +7515,7 @@
 ;; (w5-uni-unbox-f64's shape). An idempotent operand, and any operand in a frame
 ;; without the scratch, keep the re-emit form.
 ;;
-(defn w5-emit-num-f64 [mb a env]
+(defn w5-emit-num-f64-host [mb a env]
   (if (= (w5-value-mt a env) (w6-mt-host))
     (let [s (+ (numbox-scratch mb) 1)]                ;; the derived i32 scratch (numbox+1)
       (if (and (>= s 1) (not (str-idem-arg? a)))
@@ -7122,6 +7545,10 @@
             (vs.jit.wasm-builder/f64-convert-i32-s mb)
             (vs.jit.wasm-builder/wasm-buffer-end mb))))
     (w5-emit-as mb a env 0x7c)))
+(defn w5-emit-num-f64 [mb a env]
+  (if (w5-raw-read? mb a env)
+    (w5-emit-raw-read mb a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
+    (w5-emit-num-f64-host mb a env)))
 (defn w5-emit-bitwise [mb name]
   (cond (= name "bit-and") (vs.jit.wasm-builder/i32-and mb) (= name "bit-or") (vs.jit.wasm-builder/i32-or mb)
         (= name "bit-xor") (vs.jit.wasm-builder/i32-xor mb) (= name "bit-shift-left") (vs.jit.wasm-builder/i32-shl mb)
@@ -8256,7 +8683,7 @@
 ;; `(bit-and 4294967295 127)` trapped `integer overflow` — w5-emit-idx's `i32.trunc_f64_s` narrowing a FLOAT64 operand
 ;; past i32): an f64 operand, or a uni frame's host operand holding a FLOAT64 box, wraps mod 2^32; an i32 operand, an
 ;; INT32 box and every other frame read as w5-emit-idx reads them
-(defn w5-emit-bit-operand [mb node env]
+(defn w5-emit-bit-operand-at [mb node env]
   (let [mt (w5-value-mt node env)]
     (if (= mt 0x7c)
       (do (w5-emit-as mb node env 0x7c) (w5-emit-f64-toint32 mb))
@@ -8264,6 +8691,11 @@
         (do (w5-emit-as mb node env (w6-mt-host)) (w5-uni-unbox-bits mb))
         (w5-emit-as mb node env 0x7f)))
     :ok))
+
+(defn w5-emit-bit-operand [mb node env]
+  (if (w5-raw-read? mb node env)
+    (do (w5-emit-raw-read mb node env 0) :ok)   ;; THE RAW READ: an array element's ToInt32, no box
+    (w5-emit-bit-operand-at mb node env)))
 
 ;; ── nested string concat over the str block (string-concat-3) ──
 ;; A right fold calling runtime_str_flat (r.scf, str-fi+3), a RAW join that renders
@@ -10315,10 +10747,15 @@
 ;; NIL block's lookup, an atomic load and a type check: two calls) only for the drop to discard it. MEASURED (the Step 0 profile,
 ;; 1BRC's loop of record at 1B rows on one worker): 29.5% of the worker's samples in box-nil and its three callees, from the
 ;; probe hit's two `(if (< temp (mmap/i32 …)) (mmap/i32! … temp) nil)`. vs.wasm.backend's d-emit-stmt is its DSL twin, form for form
+(declare w5-emit-let-at)
 (defn w5-emit-stmt [mb node env]
   (let [tn (if (nil? node) 0 (ir-type-key node))]
     (cond
       (or (= tn 0) (= tn 0x4e4c4954)) nil
+      ;; a let there is its bindings and its body as a statement (w5-emit-let-at): the body's value, which the do discards,
+      ;; is never produced — so a store statement inside a let is THE STORE STATEMENT too (THE RAW ARRAY IN THE EMITTER)
+      (= tn 0x4e4c4554) (w5-emit-let-at mb node env true)
+      (w5-aset-stmt? mb node env) (w5-emit-aset-stmt mb node env)
       (= tn 0x4e494620)
       (let [els (ir-if-else node)]
         (w5-emit-test mb (ir-if-test node) env)
@@ -10881,7 +11318,10 @@
                  (if (< i nb) (recur (inc i) (let [q (w5-sc-need (bind-init node i))] (if (> q m) q m))) m))))
         :else (w5-sc-need-kids node tk)))))
 
-(defn w5-emit-let-value [mb node env]
+(defn w5-emit-let-value [mb node env] (w5-emit-let-at mb node env false))
+;; stmt: the let stands in THE STATEMENT POSITION — its body is a statement, its holds are given back and its scope closed
+;; with no value passing through (the stack-neutral forms a recur uses)
+(defn w5-emit-let-at [mb node env stmt]
   (let [nb (nbinds node)
         sc (w5-sc-open? mb node env)                                   ;; L24: this let opens a scope (not elided)
         d0 (w5-sc-depth env)
@@ -10912,10 +11352,15 @@
                                     slot mt init e)]   ;; a number init marks the slot (w5-num-node?)
             (recur (inc i) (if (w5-typekey-call? init) (w5-env-put e1b (w5-typekey-marker slot) 1) e1b)
                    (if h (-vconj held slot) held))))
-        (let [r (w5-emit-typed mb (ir-body node) e)]
-          (w5-emit-rel-all mb e held r)           ;; the let's scope ends: its holds are given back (value exit)
-          (when sc (w5-emit-sc-close-all mb e (+ d0 1) d0 r))   ;; L24: the let's scope closes, its value kept into the parent
-          r)))))
+        (if stmt
+          (do (w5-emit-stmt mb (ir-body node) e)
+              (loop [k (- (-vcount held) 1)] (when (>= k 0) (w5-emit-rel-neutral mb e (-vnth held k)) (recur (- k 1))))
+              (when sc (w5-emit-sc-close-neutral-all mb e (+ d0 1) d0))
+              nil)
+          (let [r (w5-emit-typed mb (ir-body node) e)]
+            (w5-emit-rel-all mb e held r)           ;; the let's scope ends: its holds are given back (value exit)
+            (when sc (w5-emit-sc-close-all mb e (+ d0 1) d0 r))   ;; L24: the let's scope closes, its value kept into the parent
+            r))))))
 
 (defn w5-loop-slots [node]
   (let [nb (nbinds node)]

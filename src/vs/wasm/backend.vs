@@ -592,9 +592,16 @@
     (cu/dsl-list2 'wasm/i32-trunc-f64-s (cu/pair-form (d-emit-as cx node env 0x7c)))
     (cu/pair-form (d-emit-as cx node env 0x7f))))
 
+(declare d-emit-raw-read d-emit-num-f64-host)
 (defn d-emit-num-f64
   "w5-emit-num-f64: a numeric operand at f64 — a host offset read box-kind-aware (FLOAT box f64@+16, INT box
    i32@+16 converted), through the derived scratch when the operand is not idempotent to re-read"
+  [cx a env]
+  (if (jw/w5-raw-read? (cx-mb cx) a env)
+    (d-emit-raw-read cx a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
+    (d-emit-num-f64-host cx a env)))
+(defn d-emit-num-f64-host
+  "w5-emit-num-f64-host"
   [cx a env]
   (if (= (jw/w5-value-mt a env) host-type)
     (let [s (+ (jw/numbox-scratch (cx-mb cx)) 1)
@@ -1181,6 +1188,7 @@
                 (cu/dsl-list3 'wasm/<u (d-aidx (lsym p)) (cu/dsl-list4 'wasm/i32-load lw :offset 28))
                 0))
 
+(declare d-emit-raw-boxed-read)
 (defn d-emit-aget
   "w5-emit-aget: an array read inline (jit_wasm.vs THE ARRAY READ / WRITE INLINE) -> [form host-type]: the index once (a rung long into
    s0, else boxed into t), then a builder whose length bounds it answers its slot in place, anything else the row by name"
@@ -1200,8 +1208,9 @@
                                                        (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24)
                                                                      (cu/dsl-list3 'wasm/shl j 2))
                                                        :offset 24)
-                                         (dcall-form cx (cu/dsl-list2 lw (if rung-ix (d-box-local cx s0 0xF2) t))
-                                                     (jw/-wcoff node) (jw/wu-fi-d2))))
+                                         ;; THE RAW ARRAY: a raw element boxed inline, else the row by name
+                                         (d-emit-raw-boxed-read cx node env lw (if rung-ix 6 4)
+                                                                (if rung-ix (+ (jw/numbox-scratch mb) 2) ti))))
              host-type)))
 
 (defn d-emit-aset
@@ -1232,6 +1241,210 @@
         slow (dcall-form cx (cu/dsl-list3 lw (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t) (jw/-wcoff node) (jw/wu-fi-d3))]
     (cu/pair (cu/dsl-list3 'wasm/do set-v (cu/dsl-list6 'wasm/if :- :i32 fast? fast slow))
              host-type)))
+
+;; ══ THE RAW ARRAY IN THE EMITTER — the DSL twins of jit_wasm.vs's w5-emit-raw-* / w5-door-* / w5-emit-aset-stmt, form for
+;; form (every decision is jw/'s: w5-raw-ix-kind, w5-aset-stmt-vt, w5-door-leaf, w5-door-op, w5-raw-read-ik) ══
+(defn d-raw-len "w5-emit-raw-len: the raw handle's length @+8 (0 for a handle of value slots)" [lw]
+  (cu/dsl-list4 'wasm/i32-load lw :offset 8))
+(defn d-raw-kind "w5-emit-raw-kind: the handle's element kind @+12" [lw]
+  (cu/dsl-list4 'wasm/i32-load lw :offset 12))
+(defn d-raw-kind2 "w5-emit-raw-kind2: (kind - lo) <u 2" [lw lo]
+  (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/- (d-raw-kind lw) lo) 2))
+(defn d-raw-kind= "w5-emit-raw-kind=" [lw k]
+  (cu/dsl-list3 'wasm/= (d-raw-kind lw) k))
+(defn d-raw-idx
+  "w5-emit-raw-idx: the index (kind ik, in local li — its index — or the node) as an i32 form"
+  [cx ix env ik li]
+  (cond (= ik 1) (int-form (jw/ir-lit-int ix))
+        (= ik 2) (lsym li)
+        (= ik 3) (cu/dsl-list2 'wasm/i32-trunc-sat-f64-s (lsym li))
+        (= ik 4) (d-aidx (lsym li))
+        (= ik 6) (cu/dsl-list2 'wasm/i32-wrap-i64 (lsym li))
+        :else (cu/dsl-list2 'wasm/i32-wrap-i64 (d-emit-rung cx ix env 0xF2))))
+(defn d-raw-ix-ok
+  "w5-emit-raw-ix-ok: the index is below the raw length of the array in lw (its DSL name)"
+  [cx ix env ik li lw]
+  (cond
+    (= ik 3) (cu/dsl-list6 'wasm/if :- :i32
+                           (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/f64-convert-i32 (cu/dsl-list2 'wasm/i32-trunc-sat-f64-s (lsym li))) (lsym li))
+                           (cu/dsl-list3 'wasm/<u (d-raw-idx cx ix env ik li) (d-raw-len lw))
+                           0)
+    (= ik 4) (cu/dsl-list6 'wasm/if :- :i32 (d-guard-test-one li)
+                           (cu/dsl-list3 'wasm/<u (d-raw-idx cx ix env ik li) (d-raw-len lw))
+                           0)
+    (= ik 5) (cu/dsl-list3 'wasm/<u (d-emit-rung cx ix env 0xF2) (cu/dsl-list2 'wasm/i64-extend-i32-u (d-raw-len lw)))
+    (= ik 6) (cu/dsl-list3 'wasm/<u (lsym li) (cu/dsl-list2 'wasm/i64-extend-i32-u (d-raw-len lw)))
+    :else (cu/dsl-list3 'wasm/<u (d-raw-idx cx ix env ik li) (d-raw-len lw))))
+(defn d-raw-addr
+  "w5-emit-raw-addr: the element's address less 24"
+  [cx ix env ik li lw]
+  (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24) (cu/dsl-list3 'wasm/shl (d-raw-idx cx ix env ik li) 3)))
+(defn d-raw-kind-ok
+  "w5-emit-raw-kind-ok: the array's kind takes the value in sv (its DSL name) as it is"
+  [vt sv lw]
+  (cond
+    (= vt 0x7f) (cu/dsl-list3 'wasm/bit-or (d-raw-kind2 lw 3) (d-raw-kind= lw 6))
+    (= vt 0x7c) (cu/dsl-list3 'wasm/bit-or (d-raw-kind= lw 6)
+                              (cu/dsl-list3 'wasm/bit-and (d-raw-kind2 lw 3)
+                                            (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/f64-convert-i32 (cu/dsl-list2 'wasm/i32-trunc-sat-f64-s sv)) sv)))
+    (= vt 0xF2) (cu/dsl-list3 'wasm/bit-or (cu/dsl-list3 'wasm/bit-or (d-raw-kind= lw 4) (d-raw-kind= lw 6))
+                              (cu/dsl-list3 'wasm/bit-and (d-raw-kind= lw 3)
+                                            (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i64-extend-i32-s (cu/dsl-list2 'wasm/i32-wrap-i64 sv)) sv)))
+    :else (d-raw-kind= lw 6)))
+(defn d-raw-store
+  "w5-emit-raw-store: the value in sv stored into the element — a double array its double, an int / long array its long"
+  [cx ix env ik li lw vt sv]
+  (if (= vt 0xF3)
+    (cu/dsl-list5 'wasm/f64-store (d-raw-addr cx ix env ik li lw) sv :offset 24)
+    (cu/dsl-list6 'wasm/if :- :none (d-raw-kind= lw 6)
+                  (cu/dsl-list5 'wasm/f64-store (d-raw-addr cx ix env ik li lw)
+                                (cond (= vt 0x7f) (cu/dsl-list2 'wasm/f64-convert-i32 sv)
+                                      (= vt 0xF2) (cu/dsl-list2 'wasm/f64-convert-i64 sv)
+                                      :else sv)
+                                :offset 24)
+                  (cu/dsl-list5 'wasm/i64-store (d-raw-addr cx ix env ik li lw)
+                                (cond (= vt 0x7f) (cu/dsl-list2 'wasm/i64-extend-i32-s sv)
+                                      (= vt 0x7c) (cu/dsl-list2 'wasm/i64-extend-i32-s (cu/dsl-list2 'wasm/i32-trunc-sat-f64-s sv))
+                                      :else sv)
+                                :offset 24))))
+(defn d-raw-box
+  "w5-emit-raw-box: the value in sv as a slab offset, as the frame boxes a number of its class"
+  [cx vt sv]
+  (if (jw/w5-rung-type? vt) (d-box-local cx sv vt) (d-coerce cx sv vt host-type)))
+(defn d-door-dbl?
+  "w5-emit-door-dbl?: the local lp (its DSL name) holds a Double box — a FLOAT64 block marked `dbl`"
+  [lp]
+  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u lp (int-form 65536)) 0
+                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u lp (slab-end))
+                              (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load lp) -151587082)
+                                            (cu/dsl-list3 'wasm/bit-and
+                                                          (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lp :offset 8) (int-form 843141205))
+                                                          (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lp :offset 12) (int-form 543908452)))
+                                            0)
+                              0)))
+(defn d-door-arr?
+  "w5-emit-door-arr?: (aget L i) — L an f64 array whose length bounds i"
+  [cx node env]
+  (let [lw (lsym (jw/local-windex (cx-mb cx) (jw/call-arg node 0))) ix (jw/call-arg node 1)]
+    (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                  (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env 5 -1 lw)
+                                (cu/dsl-list3 'wasm/= (cu/dsl-list4 'wasm/i32-load lw :offset 4) 2)
+                                0)
+                  0)))
+(defn d-door-guard
+  "w5-emit-door-guard: the guard form g ANDed with each tested leaf's answer, left to right"
+  [cx node env g]
+  (let [mb (cx-mb cx) k (jw/w5-door-leaf mb node env)]
+    (cond
+      (= k 1) g
+      (= k 2) (cu/dsl-list6 'wasm/if :- :i32 g (d-door-dbl? (lsym (jw/local-windex mb node))) 0)
+      (= k 3) (cu/dsl-list6 'wasm/if :- :i32 g (d-door-arr? cx node env) 0)
+      :else (let [n (jw/ir-call-argc node)]
+              (loop [i 0 g g] (if (< i n) (recur (inc i) (d-door-guard cx (jw/call-arg node i) env g)) g))))))
+(defn d-door-f64
+  "w5-emit-door-f64: the tree's value, an f64 form, under the guard"
+  [cx node env]
+  (let [mb (cx-mb cx) k (jw/w5-door-leaf mb node env)]
+    (cond
+      (= k 1) (if (= (jw/w5-rung-mt node env) 0xF3)
+                (d-emit-rung cx node env 0xF3)
+                (cu/dsl-list2 'wasm/f64-convert-i64 (d-emit-rung cx node env 0xF2)))
+      (= k 2) (cu/dsl-list4 'wasm/f64-load (lsym (jw/local-windex mb node)) :offset 16)
+      (= k 3) (cu/dsl-list4 'wasm/f64-load
+                            (d-raw-addr cx (jw/call-arg node 1) env 5 -1 (lsym (jw/local-windex mb (jw/call-arg node 0))))
+                            :offset 24)
+      :else (let [n (jw/ir-call-argc node) op (jw/w5-door-op node env)
+                  h (cond (= op 1) 'wasm/+ (= op 2) 'wasm/- :else 'wasm/*)]
+              (loop [i 1 acc (d-door-f64 cx (jw/call-arg node 0) env)]
+                (if (< i n) (recur (inc i) (cu/dsl-list3 h acc (d-door-f64 cx (jw/call-arg node i) env))) acc))))))
+(defn d-emit-aset-stmt
+  "w5-emit-aset-stmt: THE STORE STATEMENT -> a statement form"
+  [cx node env]
+  (let [mb (cx-mb cx) ix (jw/call-arg node 1) v (jw/call-arg node 2)
+        lw (lsym (jw/local-windex mb (jw/call-arg node 0)))
+        ik (jw/w5-raw-ix-kind mb ix env) li (if (or (= ik 1) (= ik 5)) -1 (jw/local-windex mb ix))
+        vt (jw/w5-aset-stmt-vt mb node env) t (lsym (jw/w5-mmap-scratch mb))]
+    (if (or (= vt 0xF3) (= vt 0xF4))
+      (let [g0 (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                             (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw) (d-raw-kind= lw 6) 0)
+                             0)
+            g (if (= vt 0xF4) (d-door-guard cx v env g0) g0)]
+        (cu/dsl-list6 'wasm/if :- :none g
+                      (cu/dsl-list5 'wasm/f64-store (d-raw-addr cx ix env ik li lw)
+                                    (if (= vt 0xF4) (d-door-f64 cx v env) (d-emit-rung cx v env 0xF3))
+                                    :offset 24)
+                      (cu/dsl-list2 'wasm/drop (cu/pair-form (d-emit-typed cx node env)))))
+      (let [sv (lsym (jw/w5-raw-sv mb vt))]
+        (cu/dsl-list3 'wasm/do
+                      (cu/dsl-list3 'wasm/set! sv (cu/pair-form (d-emit-as cx v env vt)))
+                      (cu/dsl-list6 'wasm/if :- :none
+                                    (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                                                  (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw) (d-raw-kind-ok vt sv lw) 0)
+                                                  0)
+                                    (d-raw-store cx ix env ik li lw vt sv)
+                                    (cu/dsl-list3 'wasm/do
+                                                  (cu/dsl-list3 'wasm/set! t (d-raw-box cx vt sv))
+                                                  (cu/dsl-list2 'wasm/drop
+                                                                (dcall-form cx (cu/dsl-list3 lw (cu/pair-form (d-emit-as-boxed cx ix env host-type)) t)
+                                                                            (jw/-wcoff node) (jw/wu-fi-d3))))))))))
+(defn d-emit-aget-tail
+  "w5-emit-aget-tail: THE ARRAY READ INLINE's read with the boxed index already in local ti -> a host form"
+  [cx node lw ti]
+  (let [t (lsym ti)]
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw) (d-aidx-ok ti lw) 0)
+                  (cu/dsl-list4 'wasm/i32-load
+                                (cu/dsl-list3 'wasm/+ (cu/dsl-list4 'wasm/i32-load lw :offset 24) (cu/dsl-list3 'wasm/shl (d-aidx t) 2))
+                                :offset 24)
+                  (dcall-form cx (cu/dsl-list2 lw t) (jw/-wcoff node) (jw/wu-fi-d2)))))
+(defn d-emit-raw-boxed-read
+  "w5-emit-raw-boxed-read: THE ARRAY READ INLINE's last arm -> a host form: a raw short / int / float / double array's
+   element boxed, anything else the row by name"
+  [cx node env lw ik li]
+  (let [mb (cx-mb cx) ix (jw/call-arg node 1) nb (lsym (jw/numbox-scratch mb))]
+    (cu/dsl-list6 'wasm/if :- :i32
+                  (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                                (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw)
+                                              (cu/dsl-list3 'wasm/bit-or (d-raw-kind2 lw 2) (d-raw-kind2 lw 5))
+                                              0)
+                                0)
+                  (cu/dsl-list6 'wasm/if :- :i32 (d-raw-kind2 lw 2)
+                                (call-fi cx (jw/wh-fi-box-i32)
+                                         (cu/dsl-list1 (cu/dsl-list2 'wasm/i32-wrap-i64
+                                                                     (cu/dsl-list4 'wasm/i64-load (d-raw-addr cx ix env ik li lw) :offset 24))))
+                                (cu/dsl-list3 'wasm/do
+                                              (cu/dsl-list3 'wasm/set! nb (cu/dsl-list4 'wasm/f64-load (d-raw-addr cx ix env ik li lw) :offset 24))
+                                              (d-box-local cx nb 0xF3)))
+                  (dcall-form cx (cu/dsl-list2 lw (if (= ik 6) (d-box-local cx (lsym li) 0xF2) (lsym li)))
+                              (jw/-wcoff node) (jw/wu-fi-d2)))))
+(defn d-emit-raw-read
+  "w5-emit-raw-read: THE RAW READ -> the raw number's form (want 0 an i32, a bit operand's ToInt32; 1 an f64)"
+  [cx node env want]
+  (let [mb (cx-mb cx) ix (jw/call-arg node 1) lw (lsym (jw/local-windex mb (jw/call-arg node 0)))
+        ti (jw/w5-mmap-scratch mb) t (lsym ti) nbi (jw/numbox-scratch mb) nb (lsym nbi)
+        ik (jw/w5-raw-read-ik node env) li (if (= ik 3) nbi ti)
+        rt (if (= want 0) :i32 :f64)
+        set-ix (cu/dsl-list3 'wasm/set! (lsym li)
+                             (cu/pair-form (cond (= ik 3) (d-emit-as cx ix env 0x7c)
+                                                 (= ik 2) (d-emit-as cx ix env 0x7f)
+                                                 :else (d-emit-as-boxed cx ix env host-type))))
+        ok (cu/dsl-list6 'wasm/if :- :i32 (d-acc-test lw)
+                         (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env ik li lw)
+                                       (cu/dsl-list3 'wasm/bit-or (d-raw-kind2 lw 2) (d-raw-kind2 lw 5))
+                                       0)
+                         0)
+        il (cu/dsl-list4 'wasm/i64-load (d-raw-addr cx ix env ik li lw) :offset 24)
+        fl (cu/dsl-list4 'wasm/f64-load (d-raw-addr cx ix env ik li lw) :offset 24)
+        fast (cu/dsl-list6 'wasm/if :- rt (d-raw-kind2 lw 2)
+                           (if (= want 0) (cu/dsl-list2 'wasm/i32-wrap-i64 il) (cu/dsl-list2 'wasm/f64-convert-i64 il))
+                           (if (= want 0) (f64-toint32-form fl) fl))
+        tail (if (jw/w5-aget? mb node env)
+               (d-emit-aget-tail cx node lw ti)
+               (dcall-form cx (cu/dsl-list2 lw t) (jw/-wcoff node) (jw/wu-fi-d2)))
+        unb (if (= want 0) (unbox-int-form cx tail true) (unbox-f64-form cx tail))
+        slow (cond (= ik 3) (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t (d-coerce cx nb 0x7c host-type)) unb)
+                   (= ik 2) (cu/dsl-list3 'wasm/do (cu/dsl-list3 'wasm/set! t (d-coerce cx t 0x7f host-type)) unb)
+                   :else unb)]
+    (cu/dsl-list3 'wasm/do set-ix (cu/dsl-list6 'wasm/if :- rt ok fast slow))))
 
 (defn d-mmap-op-i32
   "w5-emit-mmap-op-i32: a memory load arm's i32 over the i32 address form a (40 load-i32 41 i32 42 u8 43 u16)"
@@ -1676,6 +1889,7 @@
              (cu/pair-form (d-emit-as cx els env rt)))]
     (cu/pair (cu/dsl-list6 'wasm/if :- (if (= rt 0x7c) :f64 :i32) test th el) rt)))
 
+(declare d-emit-let-at)
 (defn d-emit-stmt
   "w5-emit-stmt (THE STATEMENT POSITION, perf-1brc-emitter E7): a do's non-final form, its value discarded — an `if` a void if
    (wasm/when when it has no else) whose arms are statements, a `do` its forms as statements, a literal nothing (the empty
@@ -1684,6 +1898,8 @@
   (let [tn (if (nil? node) 0 (jw/ir-type-key node))]
     (cond
       (or (= tn 0) (= tn 0x4e4c4954)) (cu/dsl-list1 'wasm/do)
+      (= tn 0x4e4c4554) (d-emit-let-at cx node env true)   ;; a let there: its body a statement (jit_wasm.vs w5-emit-let-at)
+      (jw/w5-aset-stmt? (cx-mb cx) node env) (d-emit-aset-stmt cx node env)   ;; THE STORE STATEMENT
       (= tn 0x4e494620)
       (let [test (d-emit-test cx (jw/ir-if-test node) env)
             th (d-emit-stmt cx (jw/ir-if-then node) env)
@@ -1810,9 +2026,10 @@
       (d-sc-close-all cx env (jw/w5-sc-depth env) (jw/w5-sc-loop-base env) v rmt)
       v)))
 
-(defn d-emit-let-value
-  "w5-emit-let-value"
-  [cx node env]
+(defn d-emit-let-at
+  "w5-emit-let-at: a let -> [form mt], or, stmt (THE STATEMENT POSITION), a statement form — its body a statement, its
+   holds given back and its scope closed by the stack-neutral forms"
+  [cx node env stmt]
   (let [mb (cx-mb cx) nb (jw/nbinds node)
         sc (jw/w5-sc-open? mb node env)                                 ;; L24: this let opens a scope (not elided)
         d0 (jw/w5-sc-depth env)
@@ -1833,10 +2050,16 @@
                  (if (jw/w5-typekey-call? init) (jw/w5-env-put e1b (jw/w5-typekey-marker slot) 1) e1b)
                  (cu/form-conj sets (cu/dsl-list3 'wasm/set! (lsym (jw/windex mb slot)) v))
                  (if h (jw/-vconj held slot) held)))
-        (let [r (d-emit-typed cx (jw/ir-body node) e)
-              rf (d-rel-all cx e held (cu/pair-form r) (cu/pair-mt r))
-              rf (if sc (d-sc-close-all cx e (+ d0 1) d0 rf (cu/pair-mt r)) rf)]   ;; L24: the let's scope closes, its value kept
-          (cu/pair (cu/dsl-list* 'wasm/do (cu/form-conj sets rf)) (cu/pair-mt r)))))))
+        (if stmt
+          (let [acc (d-rel-neutral cx e held (cu/form-conj sets (d-emit-stmt cx (jw/ir-body node) e)))
+                acc (if sc (d-sc-close-neutral-all cx e (+ d0 1) d0 acc) acc)]
+            (cu/dsl-list* 'wasm/do acc))
+          (let [r (d-emit-typed cx (jw/ir-body node) e)
+                rf (d-rel-all cx e held (cu/pair-form r) (cu/pair-mt r))
+                rf (if sc (d-sc-close-all cx e (+ d0 1) d0 rf (cu/pair-mt r)) rf)]   ;; L24: the let's scope closes, its value kept
+            (cu/pair (cu/dsl-list* 'wasm/do (cu/form-conj sets rf)) (cu/pair-mt r))))))))
+
+(defn d-emit-let-value "w5-emit-let-value" [cx node env] (d-emit-let-at cx node env false))
 
 (defn d-emit-mkclo
   "w5-emit-mkclo: a value-position closure — its cid leaf, its captures, then u.C<capc> (mkclo-fi + capc).
@@ -3170,11 +3393,13 @@
    operand unboxed with the FLOAT64 box wrapped (w5-uni-unbox-bits), anything else at i32"
   [cx node env]
   (let [mb (cx-mb cx) mt (jw/w5-value-mt node env)]
-    (if (= mt 0x7c)
-      (f64-toint32-form (cu/pair-form (d-emit-as cx node env 0x7c)))
-      (if (and (jw/uni-flag mb) (= mt host-type))
-        (unbox-int-form cx (cu/pair-form (d-emit-as cx node env host-type)) true)
-        (cu/pair-form (d-emit-as cx node env 0x7f))))))
+    (if (jw/w5-raw-read? mb node env)
+      (d-emit-raw-read cx node env 0)   ;; THE RAW READ: an array element's ToInt32, no box
+      (if (= mt 0x7c)
+        (f64-toint32-form (cu/pair-form (d-emit-as cx node env 0x7c)))
+        (if (and (jw/uni-flag mb) (= mt host-type))
+          (unbox-int-form cx (cu/pair-form (d-emit-as cx node env host-type)) true)
+          (cu/pair-form (d-emit-as cx node env 0x7f)))))))
 
 (defn- boxed-float-pred-form
   "the js-nan? / quote-finite? arms' host-offset leg over the operand form off: a handle -> 0, a FLOAT64 box -> the f64

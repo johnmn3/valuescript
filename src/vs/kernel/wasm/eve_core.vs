@@ -465,12 +465,21 @@
        (wasm/when (wasm/<u x 65536) (wasm/return 0))
        (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
        (wasm/= (wasm/i32-load x) 1111704385))
+     ;; THE RAW ARRAY (program_runtime.vs, THE SLAB VECTOR BUILDER): a handle whose class word @+4 is 1 holds i64
+     ;; elements, 2 f64 elements, 8 B each @+24 of its data, its length @+8 and 0 @+28; 0 is a handle of value slots
+     (wasm/defn- ec_acc_len [x]
+       (wasm/if :- :i32 (wasm/i32-load x :offset 4) (wasm/i32-load x :offset 8) (wasm/i32-load (wasm/+ x 28))))
+     (wasm/defn- ec_acc_raw [x i]   ;; raw element i of the raw handle x, a fresh box
+       (wasm/let [a 0]
+         (wasm/set! a (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ x 24)) 24) (wasm/shl i 3)))
+         (wasm/if :- :i32 (wasm/= (wasm/i32-load x :offset 4) 1) (ec_mk_lng (wasm/i64-load a)) (ec_dbl (wasm/f64-load a)))))
      (wasm/defn ec_aget [x k]
        (wasm/let [i :- :i64 0 n 0]
          (wasm/when (wasm/zero? (ec_accp x)) (wasm/unreachable))
          (wasm/set! i (ec_lng k))
-         (wasm/set! n (wasm/i32-load (wasm/+ x 28)))
+         (wasm/set! n (ec_acc_len x))
          (wasm/when (wasm/bit-or (wasm/< i 0N) (wasm/>= i (wasm/i64-extend-i32-u n))) (wasm/unreachable))
+         (wasm/when (wasm/i32-load x :offset 4) (wasm/return (ec_acc_raw x (wasm/i32-wrap-i64 i))))
          ;; THE READ FLOOR (tally.vs): a builder's slot handed out uncounted — its depth marked inline (same module: no call)
          (wasm/global-set ThreadUnsafe_TALLY_RMASK
            (wasm/bit-or (wasm/global-get ThreadUnsafe_TALLY_RMASK)
@@ -479,7 +488,7 @@
          (wasm/i32-load (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ x 24)) 24) (wasm/shl (wasm/i32-wrap-i64 i) 2)))))
      (wasm/defn ec_alength [x]
        (wasm/when (wasm/zero? (ec_accp x)) (wasm/unreachable))
-       (ec_box_i32 (wasm/i32-load (wasm/+ x 28))))
+       (ec_box_i32 (ec_acc_len x)))
 
      ;; ── eve.int32: the kernel host's adapter (eve/adapters/int32), one instruction each ──────────────────────────
      (wasm/defn- ec_u32 [x] (wasm/i32-wrap-i64 (ec_lng x)))   ;; x's low 32 bits (the portable adapter's u32, as a pattern)
@@ -2840,6 +2849,8 @@
          (wasm/i32-store (wasm/+ d 16) n)
          (wasm/i32-store (wasm/+ d 20) n)
          (wasm/i32-store h 1111704385)
+         (wasm/i32-store h 0 :offset 4)    ;; value slots (THE RAW ARRAY's class word and length: every handle writes them)
+         (wasm/i32-store h 0 :offset 8)
          (wasm/i32-store (wasm/+ h 12) kind)
          (wasm/i32-store (wasm/+ h 16) 2)
          (wasm/i32-store (wasm/+ h 20) 0)
@@ -2870,16 +2881,26 @@
        (wasm/let [i :- :i64 0]
          (wasm/when (wasm/zero? (ec_accp a)) (wasm/unreachable))
          (wasm/set! i (ec_lng k))
-         (wasm/when (wasm/bit-or (wasm/< i 0N) (wasm/>= i (wasm/i64-extend-i32-u (wasm/i32-load (wasm/+ a 28))))) (wasm/unreachable))
+         (wasm/when (wasm/bit-or (wasm/< i 0N) (wasm/>= i (wasm/i64-extend-i32-u (ec_acc_len a)))) (wasm/unreachable))
+         ;; THE RAW ARRAY: eight bytes — a Long into i64 elements, a real number into f64 ones; another value traps
+         (wasm/when (wasm/= (wasm/i32-load a :offset 4) 1)
+           (wasm/i64-store (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ a 24)) 24) (wasm/shl (wasm/i32-wrap-i64 i) 3)) (ec_lng v))
+           (wasm/return v))
+         (wasm/when (wasm/= (wasm/i32-load a :offset 4) 2)
+           (wasm/f64-store (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ a 24)) 24) (wasm/shl (wasm/i32-wrap-i64 i) 3)) (ec_f64v v))
+           (wasm/return v))
          (wasm/i32-store (wasm/+ (wasm/+ (wasm/i32-load (wasm/+ a 24)) 24) (wasm/shl (wasm/i32-wrap-i64 i) 2)) v)
          v))
      (wasm/defn- ec_arr_elems [a]   ;; an array's elements as a fresh vector
        (wasm/let [r 0 i 0 n 0 d 0]
          (wasm/set! r (ec_vfresh))
-         (wasm/set! n (wasm/i32-load (wasm/+ a 28)))
+         (wasm/set! n (ec_acc_len a))
          (wasm/set! d (wasm/i32-load (wasm/+ a 24)))
          (wasm/block dl (wasm/loop l (wasm/br-if dl (wasm/>=u i n))
-           (wasm/set! r (ec_vpush r (wasm/i32-load (wasm/+ (wasm/+ d 24) (wasm/shl i 2))))) (wasm/set! i (wasm/+ i 1)) (wasm/br l)))
+           (wasm/set! r (ec_vpush r (wasm/if :- :i32 (wasm/i32-load a :offset 4)
+                                      (ec_acc_raw a i)   ;; THE RAW ARRAY: the element boxed
+                                      (wasm/i32-load (wasm/+ (wasm/+ d 24) (wasm/shl i 2))))))
+           (wasm/set! i (wasm/+ i 1)) (wasm/br l)))
          r))
 
      ;; ── native fns: eve-core's own fn values — +0 EC_NFN ("enfn"), +4 op, +8 a, +12 b: (map f) and (filter p) as

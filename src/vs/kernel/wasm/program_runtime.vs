@@ -1039,7 +1039,9 @@
        (wasm/let [n 0 d 0]
          (wasm/when (wasm/zero? (acc_is h)) (wasm/return (accconj h x)))
          (wasm/set! n (acc_len h))
-         (wasm/set! d (acc_data_copy (acc_data h) n (acc_cap_for (wasm/+ n 1))))
+         (wasm/set! d (wasm/if (acc_rawk h)
+                        (acc_boxed h n (acc_cap_for (wasm/+ n 1)))   ;; THE RAW ARRAY: its elements boxed
+                        (acc_data_copy (acc_data h) n (acc_cap_for (wasm/+ n 1)))))
          (wasm/set! d (acc_append d n x))
          (acc_handle d (wasm/+ n 1))))
      ;; push name onto the arm atom aa's accumulator, as a swap whose build is inside the loop:
@@ -6559,14 +6561,13 @@
          ;; a builder handle — len elements out of its data block
          (wasm/when (wasm/= tk 1111704385)
            (wasm/set! n (acc_len v))
-           (wasm/set! v (acc_data v))
            (jb_push h 91)
            (wasm/set! i 0)
            (wasm/block da
              (wasm/loop La
                (wasm/br-if da (wasm/>= i n))
                (wasm/when i (jb_push h 44))
-               (json_enc h (acc_slot v i))
+               (json_enc h (acc_get v i))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br La)))
            (wasm/return (jb_push h 93)))
@@ -6627,7 +6628,7 @@
        (wasm/let [tk 0]
          (wasm/set! tk (wasm/i32-load v))
          (wasm/when (wasm/= tk 1111704385)
-           (wasm/return (acc_slot (acc_data v) i)))
+           (wasm/return (acc_get v i)))
          (wasm/when (wasm/= tk 1431655765) (wasm/return (vnth v i)))
          (wasm/i32-load (wasm/+ (wasm/+ v 24) (wasm/shl i 2)))))
      ;; the items qi_at k, k+s, k+2s … (n of them) as a 'list' FORM of nodes; 0 when a leaf has no node
@@ -11939,7 +11940,7 @@
          (wasm/when (wasm/>= j 0)
            (wasm/when (acc_is c)
              (wasm/when (wasm/< j (acc_len c))
-               (wasm/return (acc_slot (acc_data c) j))))
+               (wasm/return (acc_get c j))))
            (wasm/when (wasm/bit-and (wasm/> c 65535) (is_form c))
              (wasm/when (wasm/< j (wasm/i32-load (wasm/+ c 16)))
                (wasm/return (wasm/i32-load (wasm/+ (wasm/+ c 24) (wasm/shl j 2))))))
@@ -12121,7 +12122,7 @@
          (wasm/when (wasm/< j 0) (wasm/return 0))
          (wasm/when (acc_is v)   ;; aget's totality over a builder handle
            (wasm/when (wasm/>=u j (acc_len v)) (wasm/return 0))
-           (wasm/return (acc_slot (acc_data v) j)))
+           (wasm/return (acc_get v j)))
          (wasm/when (is_form v)
            (wasm/when (wasm/>=u j (wasm/i32-load (wasm/+ v 16))) (wasm/return 0))
            (wasm/return (wasm/i32-load (wasm/+ (wasm/+ v 24) (wasm/shl j 2)))))
@@ -19676,7 +19677,26 @@
        (wasm/when (wasm/>=u x (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
        (wasm/= (wasm/i32-load x) 1986356000))
      (wasm/defn- acc_data [h] (wasm/i32-load (wasm/+ h 24)))
-     (wasm/defn- acc_len [h] (wasm/i32-load (wasm/+ h 28)))
+     ;; ── THE RAW ARRAY (2026-11-24; F2's producer fix: "primitive arrays hold raw values") ──────────────────────────
+     ;; A short / int / long array (kinds 2 3 4) holds its elements as i64, a float / double array (kinds 5 6) as f64
+     ;; (a float's the binary32 nearest, widened — rt-f32's value), 8 bytes an element, in a data block that is no FORM
+     ;; and holds no reference: typekey 'rawa' 1635213682 @+0 · 0 @+4 (never the FORM mark) · the class @+8 · the count
+     ;; @+16 and @+20 · the elements @+24. A store into it writes eight bytes and releases nothing: there is no box for
+     ;; the slot to hold, so THE STORE RULE and THE READ FLOOR have no work there. MEASURED before (stream 3, LOG
+     ;; 2026-11-24 12:35 AM ET, mm_ops.vs): an `aset` of a double 4,399 ns on CP18, 5,721 ns with F2's release of the
+     ;; overwritten box (+30 %); the speed gate 1.06–1.13 against 1.034.
+     ;; The HANDLE says so, not the block (a SEQ view's data pointer is inside its block): the class @+4 — 0 a builder of
+     ;; value slots (every builder $acc_handle makes: it writes the 0), 1 i64 elements, 2 f64 elements — the length @+8,
+     ;; and 0 @+28. The 0 @+28 is the old readers' answer: code compiled before this (a record's inline `aget`, which
+     ;; tests the type word and bounds the index by @+28, then loads a 4-byte slot) finds no index in bounds and calls
+     ;; the row, which reads the element here. Every reader in this module reads a length through $acc_len and an element
+     ;; through $acc_get; a writer that appends (accpush, accconj) first gives the handle value slots back ($acc_unraw:
+     ;; each element boxed), so the push arms never see a raw block. A read answers a FRESH box (mk_lng's cache box for a
+     ;; value in its range, else a block no one else holds; mk_dbl's): the array keeps no box to hand out, so a later
+     ;; store cannot change a value a reader already took.
+     ;; ($acc_rawk, $acc_get, $acc_boxed, $acc_unraw, $acc_mkraw are defined at the module's end: no landed index moves)
+     (wasm/defn- acc_len [h]
+       (wasm/if (wasm/i32-load h :offset 4) (wasm/i32-load h :offset 8) (wasm/i32-load (wasm/+ h 28))))
      ;; THE READ FLOOR (tally.vs tl_floor_rel): every builder slot read here may hand its value out uncounted — its mark
      ;; (the depth it is read at) bounds how long pstore's release keeps an overwritten value; a copy marks too (a leak of
      ;; precision, never a free)
@@ -19704,6 +19724,8 @@
          (wasm/set! h (kernel/alloc_block 3))
          (wasm/when (wasm/< h 0) (oom_vec))
          (wasm/i32-store h 1111704385)
+         (wasm/i32-store h 0 :offset 4)    ;; value slots (THE RAW ARRAY: the class word, read by $acc_rawk)
+         (wasm/i32-store h 0 :offset 8)
          (wasm/i32-store h 0 :offset 12)
          (wasm/i32-store (wasm/+ h 16) 2)
          (wasm/i32-store h 0 :offset 20)   ;; not a SEQ ($seqp)
@@ -19771,6 +19793,7 @@
      (wasm/defn accpush [h x]
        (wasm/let [v 0 n 0]
          (wasm/set! v (uzp h))
+         (wasm/when (acc_is v) (wasm/drop (acc_unraw v)))   ;; THE RAW ARRAY: value slots first (a push appends a value)
          (wasm/when (seqp v)   ;; a SEQ view: a real block first
            (acc_put_data v (acc_data_copy (acc_data v) (acc_len v) (acc_cap_for (wasm/+ (acc_len v) 1)))))
          (wasm/when (acc_is v)
@@ -19795,6 +19818,8 @@
          (wasm/set! v (uzp h))
          (wasm/when (acc_is v)
            (wasm/set! n (acc_len v))
+           (wasm/when (acc_rawk v)   ;; THE RAW ARRAY: its elements boxed into the fresh block
+             (wasm/return (acc_handle (acc_append (acc_boxed v n (acc_cap_for (wasm/+ n 1))) n x) (wasm/+ n 1))))
            (wasm/return
              (acc_handle
                (acc_append
@@ -19832,14 +19857,14 @@
          (wasm/block done
            (wasm/loop L
              (wasm/br-if done (wasm/>= i n))
-             (wasm/i32-store (wasm/+ (wasm/+ b 24) (wasm/shl i 2)) (acc_slot d i))
+             (wasm/i32-store (wasm/+ (wasm/+ b 24) (wasm/shl i 2)) (acc_get h i))   ;; a raw element boxed (THE RAW ARRAY)
              (wasm/set! i (wasm/+ i 1))
              (wasm/br L)))
          b))
      ;; a handle's element i, RAW (the slot ABI: the element's own offset) — TRAPS outside len
      (wasm/defn- acc_nth [h i]
        (wasm/when (wasm/>=u i (acc_len h)) (wasm/unreachable))
-       (acc_slot (acc_data h) i))
+       (acc_get h i))
      ;; the whp frames' method spellings of core's count / nth (h.c0 / h.c1 legs; receiver first)
      (wasm/defn hccnt [recv]
        (cnt recv))
@@ -22716,7 +22741,7 @@
          (wasm/block d
            (wasm/loop l
              (wasm/br-if d (wasm/>= i n))
-             (wasm/set! v (vjl v (acc_slot (acc_data h) i)))
+             (wasm/set! v (vjl v (acc_get h i)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          v))
@@ -22848,13 +22873,13 @@
              (scat
                (scat (mklit (wasm/i64-const "0x65756c6176206f4e") (wasm/i64-const "0x65696c7070757320") 16)
                  (mklit (wasm/i64-const "0x656b20726f662064") 2112121 11))
-               (pstr1 (acc_slot (acc_data o) (wasm/- n 1))))))
+               (pstr1 (acc_get o (wasm/- n 1))))))
          (wasm/set! w (zipmap (vec_create) (vec_create)))
          (wasm/set! i 0)
          (wasm/block d2
            (wasm/loop l2
              (wasm/br-if d2 (wasm/>= i n))
-             (wasm/set! w (passoc w (acc_slot (acc_data o) i) (acc_slot (acc_data o) (wasm/+ i 1))))
+             (wasm/set! w (passoc w (acc_get o i) (acc_get o (wasm/+ i 1))))
              (wasm/set! i (wasm/+ i 2))
              (wasm/br l2)))
          w))
@@ -22875,7 +22900,7 @@
            (wasm/loop ll
              (wasm/br-if ld (wasm/<= n 0))
              (wasm/set! n (wasm/- n 1))
-             (wasm/set! w (lconj w (acc_slot (acc_data o) n)))
+             (wasm/set! w (lconj w (acc_get o n)))
              (wasm/when (wasm/< w 0) (wasm/return (list_view o)))
              (wasm/br ll)))
          w))
@@ -25153,7 +25178,7 @@
            (wasm/block bd
              (wasm/loop bl
                (wasm/br-if bd (wasm/>= i n))
-               (wasm/drop (accpush r (acc_slot d i)))
+               (wasm/drop (accpush r (acc_get o i)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br bl)))
            (wasm/set! r (seq_from r 3 0)))
@@ -25182,15 +25207,15 @@
            (wasm/block bd
              (wasm/loop bl
                (wasm/br-if bd (wasm/>= i n))
-               (wasm/drop (accpush r (acc_slot d i)))
+               (wasm/drop (accpush r (acc_get o i)))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br bl)))
            (wasm/set! r (seq_from r 3 0)))
          (wasm/when (wasm/zero? nf) (wasm/return (pcall1 f r)))
          (wasm/when (wasm/= nf 1)
-           (wasm/return (pcall2 f (acc_slot d 0) r)))
+           (wasm/return (pcall2 f (acc_get o 0) r)))
          (wasm/when (wasm/= nf 2)
-           (wasm/return (pcall3 f (acc_slot d 0) (acc_slot d 1) r)))
+           (wasm/return (pcall3 f (acc_get o 0) (acc_get o 1) r)))
          ;; three to seven fixed params: the fn takes four to eight args, which it reads from ONE packed vector — the link
          ;; arms invoke.d1 so for a 4-8-arg lifted closure and a named fn of 4-8 params with no one-param def (boot.wat
          ;; $lk_rowfill)
@@ -25201,7 +25226,7 @@
            (wasm/block pd
              (wasm/loop pl
                (wasm/br-if pd (wasm/>= i nf))
-               (wasm/i32-store (wasm/+ (wasm/+ v 24) (wasm/shl i 2)) (acc_slot d i))
+               (wasm/i32-store (wasm/+ (wasm/+ v 24) (wasm/shl i 2)) (acc_get o i))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br pl)))
            (wasm/i32-store (wasm/+ (wasm/+ v 24) (wasm/shl nf 2)) r)
@@ -25340,11 +25365,11 @@
          (wasm/when (vfnp f) (wasm/return (vfn_acc f o)))
          (wasm/when (afnp f) (wasm/return (calln (afn_pick f n) o)))
          (wasm/when (wasm/zero? n) (wasm/return (pcall0 f)))
-         (wasm/when (wasm/= n 1) (wasm/return (pcall1 f (acc_slot d 0))))
+         (wasm/when (wasm/= n 1) (wasm/return (pcall1 f (acc_get o 0))))
          (wasm/when (wasm/= n 2)
-           (wasm/return (pcall2 f (acc_slot d 0) (acc_slot d 1))))
+           (wasm/return (pcall2 f (acc_get o 0) (acc_get o 1))))
          (wasm/when (wasm/= n 3)
-           (wasm/return (pcall3 f (acc_slot d 0) (acc_slot d 1) (acc_slot d 2))))
+           (wasm/return (pcall3 f (acc_get o 0) (acc_get o 1) (acc_get o 2))))
          (wasm/when (wasm/bit-and (closures/clo-is f) (wasm/<= n 8))
            (wasm/when (wasm/zero? (clo_core f))
              ;; register #59: the pack carries 'pak ' in its typekey word, so the invoke.d1 row
@@ -25367,7 +25392,7 @@
              (wasm/block pd
                (wasm/loop pl
                  (wasm/br-if pd (wasm/>= i n))
-                 (wasm/i32-store (wasm/+ (wasm/+ v 24) (wasm/shl i 2)) (acc_slot d i))
+                 (wasm/i32-store (wasm/+ (wasm/+ v 24) (wasm/shl i 2)) (acc_get o i))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br pl)))
              (wasm/return (closures/clo-invoke1 f v))))
@@ -25393,7 +25418,7 @@
        (wasm/let [dv 0]
          (wasm/set! dv
            (wasm/if (wasm/i32-load b :offset 32)
-             (pcall1 (wasm/i32-load b :offset 24) (acc_slot (acc_data o) 0))
+             (pcall1 (wasm/i32-load b :offset 24) (acc_get o 0))
              (calln (wasm/i32-load b :offset 24) o)))
          (calln (mfn_find b dv) o)))
      ;; a 'bfn ' applied to the n >= 4 args an ACC builder holds: its snapshot pushed around the call ($bfn_call)
@@ -25973,6 +25998,15 @@
        (wasm/let [v 0 n 0]
          (wasm/set! n (acc_len h))
          (wasm/when (wasm/> k n) (wasm/set! k n))
+         ;; THE RAW ARRAY: a view of raw elements is a raw handle too — its data pointer advanced k elements of 8 B, its
+         ;; class and length in the handle's raw words, 0 @+28 — so the view reads the array's elements as they are when
+         ;; it is read (a Java array's seq is a view of the array), each a fresh box
+         (wasm/when (acc_rawk h)
+           (wasm/set! v (acc_handle (wasm/+ (acc_data h) (wasm/shl k 3)) 0))
+           (wasm/i32-store v (wasm/- n k) :offset 8)
+           (wasm/i32-store v (acc_rawk h) :offset 4)
+           (wasm/i32-store v (wasm/if (lstp h) 542397260 542197075) :offset 20)
+           (wasm/return v))
          (wasm/set! v (acc_handle (wasm/+ (acc_data h) (wasm/shl k 2)) (wasm/- n k)))
          (wasm/i32-store v (wasm/if (lstp h) 542397260 542197075) :offset 20)
          v))
@@ -28750,6 +28784,16 @@
                  (scat (mklit (wasm/i64-const "0x20666f2074756f20") (wasm/i64-const "0x662073646e756f62") 16)
                    (mklit (wasm/i64-const "0x74676e656c20726f") 8296 10)))
                (pstr1 (cbox_i32 (acc_len b))))))
+         ;; THE RAW ARRAY: eight bytes written — nothing held, nothing released. A value of another class than the
+         ;; array's elements (core coerces before it stores, so none reaches here from `aset`) gives the handle value
+         ;; slots back first, and the store below is the store it always was
+         (wasm/when (acc_rawk b)
+           (wasm/when (wasm/if (wasm/= (acc_rawk b) 1) (lngp x) (wasm/>= (nkind x) 0))
+             (wasm/if (wasm/= (acc_rawk b) 1)
+               (wasm/i64-store (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 3)) (lngv x))
+               (wasm/f64-store (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 3)) (tof64 x)))
+             (wasm/return x))
+           (wasm/drop (acc_unraw b)))
          (pstore (acc_data b) (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 2))
                  (wasm/i32-load (wasm/+ (wasm/+ (acc_data b) 24) (wasm/shl j 2))) x)
          x))
@@ -29158,6 +29202,7 @@
      (wasm/defn f1156 {:export "prog:vs.core/rt-acc-empty?"} [a] (box_bool (wasm/zero? (acc_len a))))
      (wasm/defn f1157 {:export "prog:vs.core/rt-acc-pop!"} [a]
        (wasm/let [n 0 d 0]
+         (wasm/drop (acc_unraw a))   ;; THE RAW ARRAY: value slots first (the pop answers a slot's own value)
          (wasm/set! n (wasm/- (acc_len a) 1))
          (wasm/set! d (acc_data a))
          (wasm/i32-store a n :offset 28)
@@ -89194,9 +89239,18 @@
      ;; UP1 finish unit 7, A TYPED ARRAY's rows ($arr_kind): a builder's element kind (0: no Java array) · the builder a
      ;; marked kind k, answered
      (wasm/defn f1301e {:export "prog:vs.core/rt-arr-kind"} [x] (cbox_i32 (arr_kind x)))
+     ;; THE RAW ARRAY: the mark is where an array's elements become raw — kinds 2 3 4 (short int long) i64, kinds 5 6
+     ;; (float double) f64; a byte array's elements are the box cache's (-128..127: no store of one has a box to free)
+     ;; and stay value slots, as a char / boolean / Object array's do. A handle marked another kind gets value slots back
      (wasm/defn f1301f {:export "prog:vs.core/rt-arr-kind!"} [x k]
-       (wasm/when (acc_is x) (wasm/i32-store x (uzp k) :offset 12))
-       x)
+       (wasm/let [kk 0 cls 0]
+         (wasm/when (acc_is x)
+           (wasm/set! kk (uzp k))
+           (wasm/set! cls (wasm/if (wasm/bit-and (wasm/>= kk 2) (wasm/<= kk 6)) (wasm/if (wasm/>= kk 5) 2 1) 0))
+           (wasm/when (wasm/not= (acc_rawk x) cls) (wasm/drop (acc_unraw x)))
+           (wasm/when cls (wasm/drop (acc_mkraw x cls)))
+           (wasm/i32-store x kk :offset 12))
+         x))
      ;; ── L11 C12 (RAM-04): THE FIXED-LAYOUT STRUCT GENUS's rows (kernel sstruct.vs) ── begin
      ;; A deftype whose fields ALL carry a layout hint (^:int32 ^:float64 ^:boolean ^:ref; macros.vs expand-deftype-leg-kh*)
      ;; is ONE block of the kernel's struct genus (core.vs prog-h-type-shape! / prog-h-struct-*), not a map. The type's
@@ -92702,6 +92756,86 @@
            (wasm/when (wasm/< b 0) (wasm/return 0))
            (kernel/thw_memo_set 6 b))
          b))
+     ;; THE RAW ARRAY's accessors (THE SLAB VECTOR BUILDER names them; defined here so no landed index moves)
+     (wasm/defn- acc_rawk [h] (wasm/i32-load h :offset 4))
+     ;; element i of handle h, as a value: a value slot's own word ($acc_slot, which marks the read), a raw element a
+     ;; fresh Long / Double (THE RAW ARRAY). i is inside the handle's length (the caller's bound)
+     (wasm/defn- acc_get [h i]
+       (wasm/let [k 0]
+         (wasm/set! k (wasm/i32-load h :offset 4))
+         (wasm/when (wasm/zero? k) (wasm/return (acc_slot (acc_data h) i)))
+         (wasm/when (wasm/= k 1)
+           (wasm/return (mk_lng (wasm/i64-load (wasm/+ (wasm/+ (acc_data h) 24) (wasm/shl i 3))))))
+         (mk_dbl (wasm/f64-load (wasm/+ (wasm/+ (acc_data h) 24) (wasm/shl i 3))))))
+     ;; the first n elements of the raw handle h, each boxed, in a fresh 'vec ' data block of capacity cap (>= n), fill
+     ;; n — $acc_data_copy's answer for a raw source (the block is uncounted: its publish holds the boxes, tally_store K6)
+     (wasm/defn- acc_boxed [h n cap]
+       (wasm/let [d 0 i 0]
+         (wasm/set! d (acc_data_new cap))
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>= i n))
+             (wasm/i32-store (wasm/+ (wasm/+ d 24) (wasm/shl i 2)) (acc_get h i))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         (wasm/i32-store (wasm/+ d 16) n)
+         d))
+     ;; a raw handle given value slots back, in place: the same elements, boxed, in a 'vec ' data block the handle
+     ;; holds as $acc_put_data stores one; the raw block is let go by the same store. Its element kind stays (an int
+     ;; array is an int array whichever way it holds its elements). Answers h
+     (wasm/defn- acc_unraw [h]
+       (wasm/let [n 0 d 0 od 0]
+         (wasm/when (wasm/zero? (wasm/i32-load h :offset 4)) (wasm/return h))
+         (wasm/set! n (wasm/i32-load h :offset 8))
+         (wasm/set! d (acc_boxed h n (acc_cap_for n)))
+         (wasm/set! od (acc_data h))
+         (wasm/drop (kernel/tally_store h od d))
+         (wasm/i32-store (wasm/+ h 24) d)
+         (wasm/i32-store (wasm/+ h 28) n)
+         (wasm/i32-store h 0 :offset 8)
+         (wasm/i32-store h 0 :offset 4)
+         h))
+     ;; a builder's value slots made raw, in place (rt-arr-kind!, the one place an array gets its kind): cls 1 — every
+     ;; element a Long ($lngp) — or 2 — every element a real number. An element of another class leaves the handle as it
+     ;; is (answer 0: the array keeps value slots, which every reader reads); a SEQ view is never made raw (its data
+     ;; pointer is inside another handle's block). The raw block's every word is written before the handle names it
+     (wasm/defn- acc_mkraw [h cls]
+       (wasm/let [n 0 d 0 od 0 i 0 x 0]
+         (wasm/when (wasm/i32-load h :offset 4) (wasm/return (wasm/= (wasm/i32-load h :offset 4) cls)))
+         (wasm/when (wasm/i32-load h :offset 20) (wasm/return 0))
+         (wasm/set! n (wasm/i32-load (wasm/+ h 28)))
+         (wasm/set! od (acc_data h))
+         (wasm/set! i 0)
+         (wasm/block chk
+           (wasm/loop cl
+             (wasm/br-if chk (wasm/>= i n))
+             (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ od 24) (wasm/shl i 2))))
+             (wasm/when (wasm/zero? (wasm/if (wasm/= cls 1) (lngp x) (wasm/>= (nkind x) 0))) (wasm/return 0))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br cl)))
+         (wasm/set! d (alloc_sized (wasm/+ 24 (wasm/shl n 3))))
+         (wasm/i32-store d 1635213682)
+         (wasm/i32-store d 0 :offset 4)
+         (wasm/i32-store d cls :offset 8)
+         (wasm/i32-store d 0 :offset 12)
+         (wasm/i32-store (wasm/+ d 16) n)
+         (wasm/i32-store (wasm/+ d 20) n)
+         (wasm/set! i 0)
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>= i n))
+             (wasm/set! x (wasm/i32-load (wasm/+ (wasm/+ od 24) (wasm/shl i 2))))
+             (wasm/if (wasm/= cls 1)
+               (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) (lngv x))
+               (wasm/f64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) (tof64 x)))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         (wasm/drop (kernel/tally_store h od d))
+         (wasm/i32-store (wasm/+ h 24) d)
+         (wasm/i32-store h n :offset 8)
+         (wasm/i32-store (wasm/+ h 28) 0)
+         (wasm/i32-store h cls :offset 4)
+         1))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
