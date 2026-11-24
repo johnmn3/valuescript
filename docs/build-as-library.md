@@ -279,3 +279,12 @@ verbs; and its callers, which import it as a Python library — `session-start.p
 `mint-records`, `eve-mint`, `eve-mint-par`, `served-stream`, `kernel-records`, `fixed-point` — so records.py stays
 until they are `.vs` and call `vs.toolchain.records`. Where a verb's caller spawns a process (a session, the compiler)
 the gap is the native launcher's (`spike/chicory-selfhost/aot/`), not this file's.
+
+**The spawn and the front (operator, 2026-11-23 evening).** `scripts/vs-wasm-leg` is FROZEN: a change to the CLI's front
+goes to the native lane's `vs.main`, never the bash. A `.vs` build tool spawns through `vs.host`'s proc family
+(`proc-run`, `proc-spawn`, `proc-wait`; src/vs/host.vs at f3b49f39d5, from the native lane's 127152f247), run as
+`vs-aot --host --dir /::/ <tool.wasm>` — not by exiting 3 naming the step. C2 was decided incremental static (~7:08 PM
+ET): there is no session booted from records; a tool that needs THE SESSION spawns the existing dev-image session
+(`vs-embed --exec-load abi … session …`, or natively `vs-embed-native`). The build's sessions need no interleaved
+pipes: the harvest and both eve mints write their whole request stream first and read the rows after
+(`:in :text`, `:out :file`); the fast loop's interactive session is the dev flow, not a build step.
