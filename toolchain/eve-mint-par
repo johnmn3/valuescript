@@ -9,7 +9,7 @@ order, so each file's macros are loaded when a later file expands them. A file's
 before it, and of that only what its ns form names (its requires) and theirs: its CLOSURE. This tool owns each file to
 one of K groups; a group's session loads the union of its owned files' closures, in the list's order, with the same
 requests eve-mint sends (one form a request, file names e<i>_f<j>_<base> with i the file's place in the WHOLE list,
-`emit`, `dump`), on the same image and posture (vs-embed --exec-load abi, `session lazy macros`). Groups run --jobs
+`emit`, `dump`), on the same image and posture (vs-embed --exec-load abi, `session lazy macros library`). Groups run --jobs
 at a time.
 
 THE WRITE IS eve-mint's: each group's session is written by records.py write --forms, every request mapped, into its
@@ -261,7 +261,7 @@ def main():
         with open(os.path.join(gd, 'reqs'), 'rb') as fi, open(os.path.join(gd, 'rows'), 'wb') as fo, \
                 open(os.path.join(gd, 'rows.t'), 'w') as ft, open(os.path.join(gd, 'err'), 'wb') as fe:
             pr = subprocess.Popen([embed, '--exec-load', 'abi'] + cwa + ['--dir', ses + '::/', img, 'session', 'lazy',
-                                                                        'macros', 'e000.vs'],
+                                                                        'macros', 'library', 'e000.vs'],
                                   stdin=fi, stdout=subprocess.PIPE, stderr=fe)
             for line in pr.stdout:
                 fo.write(line); ft.write(f'{time.time() - t0:.2f} {" ".join(line[:24].decode("latin1").split(" ")[:2])}\n')

@@ -15036,7 +15036,7 @@
                ;; the request's last form included (THE MACRO LOAD below: a load request runs nothing at its end)
                (wasm/when (wasm/i32-load ss :offset 1504)
                  (wasm/set! ldn (ses_truthy (compiler/vs.analyzer/ses-load-now? pf)))))
-             (wasm/when ldn (ses_exm stg ss 1))
+             (wasm/when (wasm/bit-or ldn (wasm/i32-load ss :offset 1512)) (ses_exm stg ss 1))   ;; THE LIBRARY MINT: every form
              (wasm/when ck (ses_deps pir deps))
              ;; THE TEMPLATE EDGE: the templates this form's roots inline, named by THE INLINER as it inlines them
              ;; (program-runtime $il_note) — taken back after the last root, written as J rows below
@@ -15075,7 +15075,7 @@
                  (wasm/set! prc (wasm/+ prc 1))
                  (wasm/set! prj (wasm/+ prj 1))
                  (wasm/br el)))
-             (wasm/when ldn (ses_exm stg ss 0))
+             (wasm/when (wasm/bit-or ldn (wasm/i32-load ss :offset 1512)) (ses_exm stg ss 0))
              ;; `J <first record> 0 0 0 0 0 <template>`: one per template a root of this form inlined (repeats kept; a form
              ;; with no record writes none) — records.py writes them as the record's `inline` lines (U3.2)
              (wasm/set! inl (program/ilarm 0))
@@ -16289,7 +16289,7 @@
      ;; (THE DEFERRED EMIT, $e4_emit) a fn definition is analyzed, IR'd and prepared, and framed only when a request first
      ;; reaches it (ses_inc); the `emit` op frames every pending one.
      (wasm/defn- session {:return :none} [stg path]
-       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 sk 0 sm 0]
+       (wasm/let [ss 0 n 0 op 0 id 0 len 0 p 0 fd 0 got 0 i 0 a1 0 units 0 pg 0 r 0 exec 0 lazy 0 macros 0 library 0 sk 0 sm 0]
          (wasm/drop (boot-init))
          (wasm/set! ss (alloc_or_die 4096))
          (wasm/i32-store stg 1 :offset 4036)   ;; `pair`
@@ -16335,6 +16335,11 @@
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29551) (wasm/zero? (wasm/i32-load8-u a1 :offset 6))))
                (wasm/set! macros 1)
                (wasm/set! exec 1))
+             ;; "library\0" (with `macros`): THE LIBRARY MINT — every form's own records in the loader's flavor (ses_unit)
+             (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1919052140)   ;; "library\0"
+                          (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29281)
+                            (wasm/bit-and (wasm/= (wasm/i32-load8-u a1 :offset 6) 121) (wasm/zero? (wasm/i32-load8-u a1 :offset 7)))))
+               (wasm/set! library 1))
              (wasm/when (wasm/bit-and (wasm/= (wasm/i32-load a1) 1936614755)   ;; "census\0"
                           (wasm/bit-and (wasm/= (wasm/i32-load16-u a1 :offset 4) 29557) (wasm/zero? (wasm/i32-load8-u a1 :offset 6))))
                (wasm/i32-store ss 1 :offset 1488))
@@ -16349,6 +16354,13 @@
          ;; load only (01 "exm" = 1, program-runtime ses_execq) — every other form is emitted as a compile emits it, so `dump`
          ;; writes a stream THE LINK takes. ss+1504, written either way (rule 12)
          (wasm/i32-store ss macros :offset 1504)
+         ;; THE LIBRARY MINT (`library`, with `macros`; toolchain/eve-mint and eve-mint-par pass it): a library's records are
+         ;; INSTALLED (`inst`) and run by the ABI loader, so every form's own records are emitted in the loader's flavor, not
+         ;; only a form that loads now — MEASURED (2026-11-23, eve's family minted under `macros` alone): 385 install
+         ;; statements minted a closure from its bare content cid (link flavor: no h.V row lookup), the closure chain found no
+         ;; row and threw the cid (`E 6 0 5 … clo-adaa98e8663d0b59`). A program's compile (`macros` alone) is unchanged.
+         ;; ss+1512, written either way (rule 12)
+         (wasm/i32-store ss library :offset 1512)
          ;; `exec`: the lazy install's state, made once — the installed definitions (a bit a record), their slots and arities
          ;; (a word a record), one request's include and scan bits (ses_exec), stg for the leaf walk's mode 2 (ses_inc)
          (wasm/when exec
