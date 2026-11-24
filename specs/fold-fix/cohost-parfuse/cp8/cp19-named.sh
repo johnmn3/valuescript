@@ -2,7 +2,7 @@
 # cp19-named.sh <work> — CP19's named tests on the installed pair, one at a time (bin/vs test).
 # Each log is read into the summary, then deleted unless the test is not a clean pass (kept for re-derivation).
 set -uo pipefail
-T=/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7; K=$T/src/vs/kernel/wasm
+T=${T:-/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7}; K=$T/src/vs/kernel/wasm
 D=$(mkdir -p "${1:?work}" && cd "$1" && pwd); mkdir -p $D/tlogs
 export PATH=/root/.local/opt/wabt-1.0.39/bin:$HOME/.local/bin:$PATH
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }

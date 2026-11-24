@@ -1,7 +1,7 @@
 #!/bin/bash
 # re-derive the 60 s walls: the same tests at VS_TEST_TIMEOUT=600 (a measurement, not the verdict), wall + load each
 set -uo pipefail
-T=/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7; D=$1; mkdir -p $D
+T=${T:-/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7}; D=$1; mkdir -p $D
 export PATH=/root/.local/opt/wabt-1.0.39/bin:$HOME/.local/bin:$PATH
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 cd $T

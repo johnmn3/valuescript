@@ -2,7 +2,7 @@
 # CP19 item 3: the eve family re-minted on the landed pair's dev image (eve-mint: family replaced, `library`), its check,
 # the served-stream bundle from the minted records, and the bundle installed alone (inst + quit), its rows counted
 set -uo pipefail
-T=/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7; D=$1; mkdir -p $D
+T=${T:-/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7}; D=$1; mkdir -p $D
 export PATH=/root/.local/opt/wabt-1.0.39/bin:$HOME/.local/bin:$PATH
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 cd $T

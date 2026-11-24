@@ -1,7 +1,7 @@
 #!/bin/bash
 # the dev image of the landed pair: vs-wasm-leg's macro_image_link, run by hand (the same two commands, the same layout)
 set -uo pipefail
-T=/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7
+T=${T:-/home/user/valuescript/.claude/worktrees/agent-a5c8f4cf82c71dee7}
 export PATH=/root/.local/opt/wabt-1.0.39/bin:$HOME/.local/bin:$PATH
 say(){ echo "[$(TZ=America/New_York date '+%I:%M:%S %p ET')] $*"; }
 key=$(sha256sum < $T/src/vs/kernel/wasm/valuescript.wasm | cut -c1-16); rid=$(git -C $T rev-parse HEAD:records | cut -c1-16)
