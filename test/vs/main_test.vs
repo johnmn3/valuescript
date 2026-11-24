@@ -191,7 +191,7 @@
             54865 — the program's tail is its dialect line)"
     (let [web "/test/vs/main/fixtures/app/web.cljs"
           comp (b/compose (assoc-in ctx [:env "VS_SOURCE_DIR"] "/test/vs/main/fixtures/app") web false)]
-      (is (= (- (count (:pre-text comp)) (count "#vs/dialect \"cljs\"\n")) (:lib-bytes comp)))
+      (is (= (- (.-length (:pre-text comp)) (.-length "#vs/dialect \"cljs\"\n")) (:lib-bytes comp)))
       (is (nil? (:lib-bytes (b/compose ctx fx false))))))
   (testing "lib_stream_bytes: at most the prelude's size, nil under VS_LIB_STREAM_MIN (default 65536)"
     (let [leg "/scripts/vs-wasm-leg" n (fs/size leg)]
