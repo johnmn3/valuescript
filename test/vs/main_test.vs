@@ -186,6 +186,24 @@
            (b/print-sources ctx "/test/vs/main/fixtures/app/web.cljs")))
     (is (= (str fx "\n") (b/print-sources ctx fx)))))
 
+(deftest the-library-stream
+  (testing "the library part's bytes: the bash's pre.lib for web.cljs (2026-11-24 2:50 AM ET: pre.lib 54846, pre.vs
+            54865 — the program's tail is its dialect line)"
+    (let [web "/test/vs/main/fixtures/app/web.cljs"
+          comp (b/compose (assoc-in ctx [:env "VS_SOURCE_DIR"] "/test/vs/main/fixtures/app") web false)]
+      (is (= (- (.-length (:pre-text comp)) (.-length "#vs/dialect \"cljs\"\n")) (:lib-bytes comp)))
+      (is (nil? (:lib-bytes (b/compose ctx fx false))))))
+  (testing "lib_stream_bytes: at most the prelude's size, nil under VS_LIB_STREAM_MIN (default 65536)"
+    (let [leg "/scripts/vs-wasm-leg" n (fs/size leg)]
+      (is (= 70000 (b/lib-stream-bytes ctx {:pre leg :lib-bytes 70000})))
+      (is (= n (b/lib-stream-bytes ctx {:pre leg :lib-bytes (+ n 5)})))
+      (is (nil? (b/lib-stream-bytes ctx {:pre leg :lib-bytes 65535})))
+      (is (= 100 (b/lib-stream-bytes (main/context "" "/" {"VS_LIB_STREAM_MIN" "100"}) {:pre leg :lib-bytes 100})))
+      (is (nil? (b/lib-stream-bytes (main/context "" "/" {"VS_LIB_STREAM_MIN" "x"}) {:pre leg :lib-bytes 100})))
+      (is (nil? (b/lib-stream-bytes ctx {:pre nil :lib-bytes 70000})))))
+  (testing "a stream stands whole only with its runs, forms, shapes and last run"
+    (is (not (b/lib-stream-ready? "/test/vs/main/fixtures")))))
+
 (deftest the-clj-grammar
   (is (= {:exit 2 :err "vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it"}
          (main/plan ctx ["-Spath"])))

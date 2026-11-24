@@ -19,7 +19,8 @@
 ;; Not served (named, exit 69): a source THE MACRO ROUTE sends to THE SESSION (it or a library spells a defmacro: the
 ;; session compile runs vs-embed over a :redef dev image linked by the Python toolchain — waits on C4, records loaded
 ;; natively) and a program THE SERVED STREAM would serve (its chain reaches the vendored eve: the stream is minted and
-;; joined by toolchain/served-stream, Python).
+;; joined by toolchain/served-stream, Python). THE LIBRARY STREAM is served and minted here, its bookkeeping
+;; vs.toolchain.served's in-process (lib-mint, join: served-stream's verbs, byte-identical to the Python).
 ;; A user namespace (Clojure's model); text is read by byte through .charCodeAt, .-length and .slice.
 
 (ns vs.main.build
@@ -31,7 +32,8 @@
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
             [vs.main.java :as j]
-            [vs.main.read :as rd]))
+            [vs.main.read :as rd]
+            [vs.toolchain.served :as served]))
 
 ;; ── the context and the answers ──────────────────────────────────────────────────────────────────────────────────────
 
@@ -505,10 +507,11 @@
          base {:libs libs :sources sources}]
      (cond
        (or (seq libs) (not= data ""))
-       (let [pieces (concat (when names-test [(or (c/read-source ctx ctest) "")])
-                            (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
-                                             (or (c/read-source ctx l) "") "\n"])
-                                    libs)
+       (let [lpieces (concat (when names-test [(or (c/read-source ctx ctest) "")])
+                             (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
+                                              (or (c/read-source ctx l) "") "\n"])
+                                     libs))
+             pieces (concat lpieces
                             (when (not= data "") [(str data "\n")])
                             (when rstart [(str rstart "\n")])
                             (when nsuser ["(ns user)\n"])
@@ -527,7 +530,9 @@
            (fs/mkdirs d)
            (when-not (fs/file? (str d "/pre.vs")) (fs/write-file (str d "/pre.vs") pre))
            (when-not (fs/file? (str d "/pre.map")) (fs/write-file (str d "/pre.map") pmap)))
-         (merge base {:pre (str d "/pre.vs") :pre-text pre
+         ;; :lib-bytes — THE LIBRARY PART's byte count (the bash's pre.lib: clojure.test's runtime and the libraries,
+         ;; what THE LIBRARY STREAM serves); the program's own tail follows it in the prelude
+         (merge base {:pre (str d "/pre.vs") :pre-text pre :lib-bytes (reduce + 0 (map (fn [p] (.-length p)) lpieces))
                       :dirs (into [[(fs/dirname art) "/vs1"] [d "/vs1-lib"]] (c/foreign-dir-pairs ctx))
                       :toks ["link" (fs/basename art) "test" "pre.vs"]}))
        names-test
@@ -772,9 +777,10 @@
 
 (defn attach-sourcemap
   "attach_begin + attach_end, in sequence: the source map's tool over the windows <lk>/r<i>/ and the linked
-   <lk>/<stem>.wasm, `go` on its stdin; its module takes the link's place. VS_SOURCEMAP=0 attaches nothing. true, or
+   <lk>/<stem>.wasm, `go` on its stdin; its module takes the link's place. VS_SOURCEMAP=0 attaches nothing. `ls`, a
+   served LIBRARY STREAM's {:runs R :forms F} (R a number, F its text) or nil: the walk starts at r<R>, `--form-base F`. true, or
    false with the reason on stderr."
-  [ctx lk stem file pre]
+  [ctx lk stem file pre ls]
   (if (= "0" (env ctx "VS_SOURCEMAP"))
     true
     (let [tool (vs-tool ctx "attach-sourcemap")
@@ -784,13 +790,143 @@
                             (when-let [f (env ctx "VS_SOURCEMAP_FILE")] ["--file" f])
                             (when-let [f (env ctx "VS_SOURCEMAP_CONTENT")] ["--content" f])
                             (when (and pm (fs/file? pm)) ["--prelude-map" pm])
-                            (loop [i 0 out []] (if (fs/directory? (str lk "/r" i)) (recur (inc i) (conj out (str lk "/r" i))) out))))
+                            ;; THE LIBRARY STREAM: its runs are mapped by the compile that minted them, not walked again —
+                            ;; the tool reads the program's runs, numbered after the stream's forms (attach_begin's rule)
+                            (when ls ["--form-base" (:forms ls)])
+                            (loop [i (if ls (:runs ls) 0) out []] (if (fs/directory? (str lk "/r" i)) (recur (inc i) (conj out (str lk "/r" i))) out))))
           r (when tool (run-module ctx ["--dir" "/::/"] tool args {:in :text :in-text "go\n" :out :capture :err :capture}))]
       (if (and r (= 0 (:exit r)) (fs/size (str lk "/" stem ".sm.wasm")) (pos? (fs/size (str lk "/" stem ".sm.wasm"))))
         (do (fs/rename (str lk "/" stem ".sm.wasm") (str lk "/" stem ".wasm")) true)
         (do (fs/unlink (str lk "/" stem ".sm.wasm"))
             (errln! ctx (str "vs: compile: the source map was not attached: " (str/trimr (str (:out r) (:err r)))))
             false)))))
+
+;; ── THE LIBRARY STREAM (lib_stream_bytes, lib_stream_dir, lib_stream_ready, lib_stream_mint) ─────────────────────────
+;; A composed prelude's library part (clojure.test's runtime and the libraries: compose's :lib-bytes) is compiled once
+;; and kept as <cache>/vs-hosts/lib-stream/<key>/{r<j>/, p.rec, runs, forms, namespaces, shapes.vs, shapes.forms,
+;; macros}; a later compile whose library part is the same bytes composes only the shapes and its own tail and links
+;; the stream's runs first. The stream's bookkeeping is vs.toolchain.served's (lib-mint, join: toolchain/served-stream
+;; byte for byte), called in-process; the key and the directory are the bash's, so either front serves a stream the
+;; other minted. Not served: a library part under VS_LIB_STREAM_MIN bytes (default 65536), VS_LIB_STREAM=0, a served
+;; eve stream, THE MINIMAL CORE's one window.
+
+(defn lib-stream-bytes
+  "lib_stream_bytes: the library part's byte count of the composition `comp` (at most its prelude file's size), or nil
+   when it has none or it is under VS_LIB_STREAM_MIN."
+  [ctx comp]
+  (let [b (:lib-bytes comp)
+        s (when (:pre comp) (fs/size (:pre comp)))
+        v (or (env ctx "VS_LIB_STREAM_MIN") "65536")
+        floor (when (re-matches #"[0-9]+" v) (parse-long v))]
+    (when (and b s floor)
+      (let [b (min b s)] (when (>= b floor) b)))))
+
+(defn lib-stream-dir
+  "lib_stream_dir: the stream's directory (present or not) — keyed by the stream format's version, the builder, THE
+   COMPILER'S SWITCHES and the library part's bytes, as the bash keys it."
+  [ctx pre-text b]
+  (str (cache-home ctx) "/vs-hosts/lib-stream/"
+       (.slice (sha256-hex (str "lib-v1\n" (sha-line ctx (artifact ctx))
+                                (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) guest-switches)) "\n"
+                                (sha256-hex (.slice pre-text 0 b)) "  -\n"))
+               0 24)))
+
+(defn- nonempty? [p] (let [s (fs/size p)] (and s (pos? s))))
+
+(defn- read-trim [p] (str/trim (or (fs/read-text p) "")))
+
+(defn lib-stream-ready?
+  "lib_stream_ready: does the stream at `d` stand whole."
+  [d]
+  (and (nonempty? (str d "/p.rec")) (nonempty? (str d "/runs")) (nonempty? (str d "/forms"))
+       (fs/file? (str d "/shapes.vs")) (nonempty? (str d "/shapes.forms"))
+       (let [k (parse-long (read-trim (str d "/runs")))] (boolean (and k (fs/directory? (str d "/r" (dec k))))))))
+
+(defn- copy-tree
+  "`cp -a from to` over a directory of files (a run's directory): true when every file was copied."
+  [from to]
+  (and (fs/mkdirs to)
+       (every? (fn [nm] (let [f (str from "/" nm)]
+                          (if (fs/directory? f) (copy-tree f (str to "/" nm)) (fs/copy-file f (str to "/" nm)))))
+               (or (fs/list-names from) []))))
+
+(defn- mint-dir
+  "`mktemp -d <d>.mint.XXXXXX`: a new directory beside `d`, its suffix six characters as mktemp's are (the mint's
+   report names it, cut at 120 bytes); its path, or nil."
+  [d]
+  (loop [k 0]
+    (when (< k 1000)
+      (let [p (str d ".mint." (.slice (sha256-hex (str (fs/unique) "/" k)) 0 6))]
+        (if (fs/mkdir p) p (recur (inc k)))))))
+
+(defn- last-line [s] (or (last (lines-of (or s ""))) ""))
+
+(defn lib-stream-mint!
+  "lib_stream_mint: runs r0 … r<k-1> of the linked compile in `lk` kept as the stream `d` — built beside its place,
+   made servable by vs.toolchain.served/lib-mint over the prelude `pre` and its library part's `b` bytes, moved in whole
+   (two compiles minting at once both end with one); never fails the compile."
+  [ctx d lk k pre b]
+  (fs/mkdirs (fs/dirname d))
+  (when-let [w (mint-dir d)]
+    (if-not (every? (fn [j]
+                      (let [rd (str lk "/r" j) wd (str w "/r" j)]
+                        (and (fs/mkdir wd)
+                             (every? (fn [nm] (fs/copy-file (str rd "/" nm) (str wd "/" nm)))
+                                     (filter (fn [nm] (or (= nm "p.rec") (and (str/starts-with? nm "m") (str/ends-with? nm ".wasm"))))
+                                             (or (fs/list-names rd) [])))
+                             (do (when-let [p (fs/read-text (str rd "/p.rec"))] (fs/append-file (str w "/p.rec") p)) true))))
+                    (range k))
+      (fs/rm-rf w)
+      (do
+        (fs/write-file (str w "/runs") (str k "\n"))
+        (let [[ok log] (try [true (with-out-str (served/lib-mint w w pre b))]
+                            (catch :default e [false (str (ex-message e) "\n")]))]
+          (fs/write-file (str w "/mint.log") log)
+          (if-not ok
+            (do (errln! ctx (str "vs: compile: the library stream was not kept: " (last-line log))) (fs/rm-rf w))
+            (do (when-not (fs/rename w d) (fs/rm-rf w))
+                (let [l (last-line (fs/read-text (str d "/mint.log")))]
+                  (errln! ctx (str "vs: compile: libraries kept for the next compile: " d " (" (.slice l 0 (min 120 (.-length l))) ")"))))))))))
+
+(defn lib-stream
+  "THE LIBRARY STREAM's decision for the windowed compile of a composition: nil (not served, not minted); {:mode :mint
+   :dir :bytes}; or {:mode :serve :dir :bytes :runs :forms :shapes :comp :spd} — :comp the composition whose prelude is
+   the stream's shapes and the program's own tail (written to the scratch directory :spd, preopened at /vs1-lib in
+   the original prelude's place), :runs and :forms the stream's (strings), :shapes the shapes' form count."
+  [ctx comp single]
+  (let [pre (:pre comp)]
+    (when-let [b (and pre (not single) (not= "0" (env ctx "VS_LIB_STREAM")) (not (env ctx "VS_EVE_STREAM_USE"))
+                      (lib-stream-bytes ctx comp))]
+      (let [pre-text (or (fs/read-text pre) "")
+            d (lib-stream-dir ctx pre-text b)]
+        (if-not (lib-stream-ready? d)
+          {:mode :mint :dir d :bytes b}
+          (let [spd (or (fs/temp-dir (tmpdir ctx) "vs-libserved") (die "compile: no scratch directory for the served prelude" 1))
+                text (str (or (fs/read-text (str d "/shapes.vs")) "") (.slice pre-text b (.-length pre-text)))
+                _ (fs/write-file (str spd "/pre.vs") (if (= text "") "(ns user)\n" text))
+                pdir (fs/dirname pre)
+                ls {:mode :serve :dir d :bytes b :spd spd
+                    :runs (read-trim (str d "/runs")) :forms (read-trim (str d "/forms"))
+                    :shapes (or (parse-long (read-trim (str d "/shapes.forms"))) 0)
+                    :comp (assoc comp :pre (str spd "/pre.vs")
+                                 :dirs (mapv (fn [[hd g]] (if (and (= g "/vs1-lib") (= hd pdir)) [spd g] [hd g])) (:dirs comp)))}]
+            (errln! ctx (str "vs: compile: libraries served: " d " (" (:runs ls) " runs, " (:forms ls) " forms)"))
+            ls))))))
+
+(defn lib-stream-stage!
+  "The served stream's runs r0 … r<R-1> staged into `lk` (copied: the link only reads them), then the program's
+   windows renamed after them and joined (vs.toolchain.served/join: the shapes' forms dropped from the first program
+   run, the program's forms numbered after the stream's) into <lk>/<stem>.rec."
+  [lk stem ls wins]
+  (let [r (parse-long (:runs ls))]
+    (doseq [j (range r)]
+      (when-not (copy-tree (str (:dir ls) "/r" j) (str lk "/r" j))
+        (die (str "compile: cannot stage the library stream " (:dir ls)) 1)))
+    (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" (+ r i))))
+    (when-not (try (served/join (str lk "/" stem ".rec") (:dir ls) (mapv (fn [i] (str lk "/r" (+ r i) "/p.rec")) (range (count wins))) (:shapes ls))
+                   true
+                   (catch :default _ false))
+      (die "compile: cannot join the library stream with the program's runs" 1))))
 
 ;; ── THE WINDOWED COMPILE (compile_windowed) ──────────────────────────────────────────────────────────────────────────
 
@@ -834,7 +970,12 @@
   [ctx file single]
   (let [dir (fs/dirname file) base (fs/basename file)
         stem (fs/stem base)
-        comp (compose ctx file)
+        comp0 (compose ctx file)
+        ;; THE LIBRARY STREAM: served — the prelude is the stream's shapes and the program's own tail, the libraries
+        ;; link from the stream's runs — or minted by this compile, its windows cut at the libraries' end
+        ls (lib-stream ctx comp0 single)
+        serve (when (= :serve (:mode ls)) ls)
+        comp (if serve (:comp serve) comp0)
         pre (:pre comp)
         pre-text (when pre (fs/read-text pre))
         pb (if pre-text (inc (.-length pre-text)) 0)
@@ -843,7 +984,15 @@
         lk (or (fs/temp-dir (tmpdir ctx) "vs-windows") (die "compile: no scratch directory for the windows" 1))
         starts (vec (concat (when pre-text (form-starts 0 pre-text)) (form-starts pb src)))
         nf (count starts)
-        cuts (vec (concat [0] (if single [] (window-cuts total (let [v (env ctx "VS_COMPILE_WINDOW_SLICE")] (if v (parse-long v) 131072)) starts)) [nf]))
+        cuts0 (vec (concat [0] (if single [] (window-cuts total (let [v (env ctx "VS_COMPILE_WINDOW_SLICE")] (if v (parse-long v) 131072)) starts)) [nf]))
+        ;; minting: a cut where the libraries end (every window before it is the libraries' alone); served, no cut
+        ;; inside the shapes (the join drops them from the first run)
+        lsP (when (= :mint (:mode ls)) (count (filter (fn [x] (< x (:bytes ls))) starts)))
+        mint (when (and lsP (pos? lsP) (< lsP nf)) ls)
+        cuts (cond mint (vec (sort (distinct (conj cuts0 lsP))))
+                   (and serve (pos? (:shapes serve))) (vec (filter (fn [c] (or (= c 0) (> c (:shapes serve)))) cuts0))
+                   :else cuts0)
+        cleanup (fn [] (fs/rm-rf lk) (when serve (fs/rm-rf (:spd serve))))
         nw (dec (count cuts))
         wins0 (vec (for [i (range nw)] [(nth cuts i) (nth cuts (inc i)) (= (inc i) nw)]))
         njobs (jobs ctx nw)
@@ -875,7 +1024,7 @@
                   (if (:stop step) (:stop step) (recur (:rep step) (:todo step))))))
             {:wins wins}))]
     (if (:rc result)
-      (do (fs/rm-rf lk) (:rc result))
+      (do (cleanup) (:rc result))
       (let [wins (:wins result)
             outs (map (fn [[s]] (rd! s "out.txt")) wins)
             errs (map (fn [[s]] (rd! s "err.txt")) wins)
@@ -889,28 +1038,34 @@
         (if gap
           (do (out! ctx (str (long (reduce + 0 (map (fn [l] (parse-double* (field l 2))) (take (inc gap) vrows)))) "\n"))
               (err! ctx (render-lines (concat (take (inc gap) vrows) ["L 0 1 0 0"])))
-              (fs/rm-rf lk)
+              (cleanup)
               77)
           (do (out! ctx (str (long (reduce + 0 (map (fn [o] (parse-double* (nth (vec (numeric-lines o)) 3 "0"))) outs))) "\n"))
               (err! ctx (render-lines vrows))
               (when-not single
                 (errln! ctx (str "WINDOWED " (count wins) " forms=" (first (numeric-lines (first outs))) " bytes=" total
                              " peak=" (long (reduce max 0 (map (fn [l] (parse-double* (field l 3))) vrows))))))
-              (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" i)))
-              (fs/write-file (str lk "/" stem ".rec") "")
-              (doseq [i (range (count wins))] (fs/append-file (str lk "/" stem ".rec") (or (fs/read-text (str lk "/r" i "/p.rec")) "")))
-              (let [rc (link-stream ctx lk stem)]
+              (if serve
+                (lib-stream-stage! lk stem serve wins)
+                (do (doseq [[i [s]] (map-indexed vector wins)] (fs/rename (str lk "/s" s) (str lk "/r" i)))
+                    (fs/write-file (str lk "/" stem ".rec") "")
+                    (doseq [i (range (count wins))] (fs/append-file (str lk "/" stem ".rec") (or (fs/read-text (str lk "/r" i "/p.rec")) "")))))
+              (let [rc (link-stream ctx lk stem)
+                    ;; the runs the stream keeps: every window that ends at or before the libraries' end
+                    lsk (when mint (count (take-while (fn [[_ e]] (<= e lsP)) wins)))]
+                (when (and (= rc 0) mint (pos? lsk))
+                  (lib-stream-mint! ctx (:dir mint) lk lsk (:pre comp0) (:bytes mint)))
                 (cond
-                  (not= rc 0) (do (fs/rm-rf lk) rc)
+                  (not= rc 0) (do (cleanup) rc)
                   (or (some (fn [l] (str/starts-with? l "R ")) (lines-of (fs/read-text (str lk "/link.err"))))
                       (not (fs/file? (str lk "/" stem ".wasm"))))
-                  (do (fs/rm-rf lk) (die (str "compile: the stream's link wrote no program " stem ".wasm — this artifact's pairlink has no `program` flavor") 65))
-                  (not (attach-sourcemap ctx lk stem file pre)) (do (fs/rm-rf lk) 1)
+                  (do (cleanup) (die (str "compile: the stream's link wrote no program " stem ".wasm — this artifact's pairlink has no `program` flavor") 65))
+                  (not (attach-sourcemap ctx lk stem file pre (when serve {:runs (parse-long (:runs serve)) :forms (:forms serve)}))) (do (cleanup) 1)
                   :else
                   (do (when-not (fs/rename (str lk "/" stem ".wasm") (str dir "/" stem ".wasm"))
                         (die (str "compile: cannot write " dir "/" stem ".wasm") 1))
                       (when (fs/file? (str lk "/" stem ".names")) (fs/rename (str lk "/" stem ".names") (str dir "/" stem ".names")))
-                      (fs/rm-rf lk)
+                      (cleanup)
                       0)))))))))
 
 (defn parse-double*

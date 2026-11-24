@@ -31,7 +31,9 @@
    bigint->eve-bytes / ratio->eve-bytes / bigdec->eve-bytes): an integer by its magnitude — a BigInt in the long range
    is INT32 / INT64, past it BIGINT 0x16 [len:u32][two's complement, big-endian, minimal] — a Ratio 0x17 [len][numerator]
    [len][denominator], a BigDecimal 0x18 [scale:i32][len][unscaled], canonical (trailing zeros stripped down to scale
-   0). Typed arrays and objs (0x1C-0x1E) refuse loudly, and so does every value eve's format has no tag for.
+   0). A binary (B1) travels as eve's one bytes scalar 0x28 [len varint][bytes] — a byte[] on eve's JVM, a Uint8Array
+   on its JS hosts — both ways. Typed arrays and objs (0x1C-0x1E) refuse loudly, and so does every value eve's format
+   has no tag for.
 
    Reclamation is eve's own code, read as-is (eve's src/eve/tally.cljc, eve.deftype-proto.alloc — VS resolves eve's
    roots, scripts/vs-wasm-leg eve_vs_roots): the count of how many use each block, on its descriptor row, the same
@@ -599,6 +601,32 @@
     (reduce (fn [p x] (if (vector? x) (put-twos! p x) (do (mmap/i32! p x) (+ p 4)))) (+ a 3) parts)
     [a n]))
 
+(defn- varint-len [n] (loop [x n k 1] (if (< x 128) k (recur (unsigned-bit-shift-right x 7) (inc k)))))
+
+(defn- enc-bin
+  "A binary (B1, docs/binary-native.md §7.1.2): eve's one bytes scalar [0xEE 0xDB 0x28][len varint][bytes] — eve
+   serialize.cljc FAST_TAG_BYTES, FORMAT-V1 §3's bytes node with the magic in front, what eve's JVM codec writes for a
+   byte[] (eve af8fd4e) and the image the binary's own hash reads (program_runtime.vs $wide_bin). The run is copied,
+   never re-encoded."
+  [d v]
+  (let [n (vs.core/rt-bin-len v) k (varint-len n) a (scratch-alloc! d (+ 3 k n))]
+    (put-hdr! a 40)
+    (loop [x n p (+ a 3)]
+      (if (< x 128)
+        (mmap/u8! p x)
+        (do (mmap/u8! p (bit-or 128 (bit-and x 127))) (recur (unsigned-bit-shift-right x 7) (inc p)))))
+    (mmap/bytes! (+ a 3 k) (vs.core/rt-bin-str v))
+    [a (+ 3 k n)]))
+
+(defn- dec-bin
+  "The binary of the bytes scalar at a (enc-bin): its varint, then that many bytes, copied into a fresh binary."
+  [a]
+  (loop [p (+ a 3) n 0 sh 0]
+    (let [x (mmap/u8 p) n (bit-or n (bit-shift-left (bit-and x 127) sh))]
+      (if (< x 128)
+        (vs.core/rt-bin-of (mmap/bytes (inc p) n))
+        (recur (inc p) n (+ sh 7))))))
+
 (defn- enc-scalar
   "The EVE bytes of a scalar (a map key, or a value that is no collection); a collection here is a key's (flat)."
   [d v]
@@ -606,6 +634,7 @@
     (nil? v) [(scratch-alloc! d 0) 0]
     (true? v) (let [a (scratch-alloc! d 3)] (put-hdr! a 2) [a 3])
     (false? v) (let [a (scratch-alloc! d 3)] (put-hdr! a 1) [a 3])
+    (vs.core/rt-bin? v) (enc-bin d v)
     ;; an instant and a UUID before any map: VS's are maps ({:vs-type "java.util.Date" :millis …}, core.vs THE
     ;; INSTANT; {:vs-type "java.util.UUID" :uuid …}), so map? holds for them. MEASURED before (round 2): the wasm
     ;; participant wrote #inst as a HAMT map and eve's JVM read {:vs-type "java.util.Date", :millis 1792065600000}
@@ -642,7 +671,7 @@
     :else (throw (ex-info (str "eve-disk: no EVE encoding for " (pr-str v)) {:value v}))))
 
 (defn- eve-coll? [v]
-  (and (not (inst? v)) (not (vs-uuid? v)) (or (map? v) (set? v) (vector? v) (list? v) (seq? v))))
+  (and (not (vs.core/rt-bin? v)) (not (inst? v)) (not (vs-uuid? v)) (or (map? v) (set? v) (vector? v) (list? v) (seq? v))))
 
 (defn- enc-value
   "A value's EVE bytes, a collection written to the slab first and named by its 7-byte pointer (0x10 map, 0x11 set,
@@ -718,6 +747,7 @@
         17 (read-coll d (mmap/i32 (+ a 3)))
         18 (read-coll d (mmap/i32 (+ a 3)))
         19 (read-coll d (mmap/i32 (+ a 3)))
+        40 (dec-bin a)
         (throw (ex-info (str "eve-disk: EVE tag " tag " is not read here") {:tag tag}))))))
 
 ;; ── the scalar codec by itself — no domain, no host: a private scratch window (vs.mmap scratch!) ─────────────────

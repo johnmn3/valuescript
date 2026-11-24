@@ -1,9 +1,68 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 1:26 AM ET (group 5 re-derived through the launcher, the section below); before it, 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
+Last updated 2026-11-24, 3:58 AM ET (THE LIBRARY STREAM in vs.main, the section below); before it, 1:26 AM ET (group 5
+re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## THE LIBRARY STREAM in vs.main — served and minted natively, byte-equal to the bash (2:48–3:58 AM ET, 2026-11-24)
+
+Branch `native-libstream` (from `48997394d3`). `vs.main.build`'s windowed compile now serves a composed prelude's
+library part from THE LIBRARY STREAM and mints it on a miss, as the bash's compile_windowed does (lib_stream_bytes,
+lib_stream_dir, lib_stream_ready, lib_stream_mint; the served prelude — the stream's shapes and the program's own tail —
+at `/vs1-lib`; the mint's cut at the libraries' end; no cut inside the shapes; the stream's runs staged before the
+program's; the source map's `--form-base`). The bookkeeping is stream 5's `vs.toolchain.served` called in-process
+(`lib-mint`, `join`; not ported again); no process, no Python. The key and the directory are the bash's
+(`<cache>/vs-hosts/lib-stream/<key>`), so either front serves a stream the other minted: the native front served the
+bash-minted main_test stream `70ad16021f45caef7141dc4f` as its first served compile (3:05 AM ET). `compose` answers
+`:lib-bytes`, the bash's `pre.lib` (web.cljs: 54,846 on both, pinned by main_test's `the-library-stream`).
+
+**A/B through `aot/out/vs`** (VSROOT unset; group 5's conditions — WASMTIME_BIN set, VS_EVE_STREAM=0,
+VS_COMPILE_CACHE=0, VS_COMPILE_JOBS=2, a scratch TMPDIR and VS_SRC_CACHE a side — but THE LIBRARY STREAM on; the
+normalization adds the mint's six-character directory suffix; a private VS_AOT_CACHE holding the shared object cache by
+link, so no other tree's front rebuild reaches the run):
+
+| argv (stream state)                                         | stdout, stderr, rc, module, names | stream directory                 | bash    | native  | when (ET), load |
+| ----------------------------------------------------------- | --------------------------------- | -------------------------------- | ------- | ------- | --------------- |
+| `compile test/vs/main_test.vs -o …` (each side mints)       | equal                             | equal, every file but `mint.log` | 334.8 s | 322.2 s | 3:09–3:20, 6–9  |
+| `compile test/vs/main_test.vs -o …` (served)                | equal                             | —                                | 49.4 s  | 54.8 s  | 3:07–3:09, 5–8  |
+| `compile test/vs/main_hosts_test.vs -o …` (served)          | equal                             | —                                | 72.1 s  | 140.5 s | 3:20–3:24, 9–11 |
+| the same two, served, VS_COMPILE_VALIDATE=0: main_test      | equal                             | —                                | 58.9 s  | 48.1 s  | 3:39–3:40, 6–7  |
+| — main_hosts_test                                           | equal                             | —                                | 47.7 s  | 31.0 s  | 3:37–3:38, 6–8  |
+| `compile test/vs/main_test.vs -o …` (VS_LIB_STREAM=0)       | equal                             | —                                | 341.9 s | 318.2 s | 3:08–3:19, 5–10 |
+| `compile test/vs/main_hosts_test.vs -o …` (VS_LIB_STREAM=0) | equal                             | —                                | 305.8 s | 280.5 s | 3:31–3:36, 7–9  |
+
+**`vs test` with the stream on**, the same A/B: `test -v test/vs/<t>_test.vs` for group 5's 17 named files and six
+option argvs (`--jobs 3` over four files, `-j 2` over two patterns, `--list`, a pattern that matches nothing, `--jobs
+0`, an unknown option), 3:20–3:47 AM ET, load 4–11; main_test and main_hosts_test served by main_test's stream. **21 of
+23 equal on the first pass.** The two that differed were the 60 s default compile bound hit by one side under load, a
+different side each time: reduced_tag_tally (the bash `WALLED(compile rc 124: timeout 60s)`, the native PASS; re-run
+alone, equal, PASS, 23.9 / 22.1 s, 3:44 AM) and `--jobs 3` (bit_door walled on the native at 3:46 AM, on the bash at
+3:54 AM when re-run; with VS_TEST_TIMEOUT=240 on both sides, equal, 4/4 PASS, 69.4 / 61.9 s, 3:55–3:57 AM, load 8).
+main_test failed 211/1 on both sides in that pass — its new pin's own defect, below — and after the fix: equal, **PASS
+212/0 on both** (124.5 / 175.2 s, 3:52 AM ET, load 9–10). Every verdict PASS on both but tatwd_d3_bars: **FAIL 73
+passed, 3 failed on both**, and on the bash with VS_LIB_STREAM=0 (3:45 AM ET): not this unit's. Provenance: tree
+`043e223005` (`48997394d3` plus this unit, which changes nothing the bash runs), fresh TMPDIR, VS_COMPILE_CACHE=0; group
+5 read it PASS on `6cd7833751`, before collation 2 (`fae5d858b7`), which merged kernel-port and records changes
+(`src/vs/kernel/wasm/program_runtime.vs`, 1,963 files). Not root-caused here.
+
+**Speed, measured** (the rows above; the native compile includes its validation, `vs-aot --build` of the new module,
+where the bash's is `wasmtime compile`): main_test's compile through the native `vs` is **318.2 s with the stream off,
+54.8 s served (5.8×)**; the bash's 341.9 → 49.4 s. The front itself (631,511 bytes composed): `vs compile
+src/vs/main/front.vs` through the native `vs` (VS_FRONT the first dev front) minted its stream in 608.8 s, the dev
+front's own native build (134.6 s) inside it (2:54–3:04 AM ET, load 10–16; the bash minting the front's stream one edit
+of build.vs earlier: 328.0 s, 2:48–2:54 AM ET, load 8–11); then the launcher's rebuild of the front (`vs -V`, no
+manifest in the cache), served, in 94.7 s (3:05–3:07 AM ET, load 8–13). A miss costs more than before this unit: vs.main
+now composes `vs.toolchain.served` and its chain (records, bytes, sha256, wasm: 250,505 bytes of source), so main_test's
+composition is 654,381 bytes and every vs.main requirer's library part grows by that much; the cost lands only on a mint
+(an edit of vs.main or of that chain), measured above at 322–335 s for main_test. The earlier 114 → 33 s (the section
+below) was the bash at load 1–4 on the smaller composition; not re-measured on that tree here.
+
+Found on the way: main_test's new pin read the prelude's length with `count`, which counts UTF-8 characters in the
+runtime (51,826 for the prelude's 54,865 bytes); `.-length` is the byte count `:lib-bytes` and the bash use — a defect
+of the test, fixed before its A/B row above. Not done here: a mint racing another front's mint of the same key is
+settled by the rename as in the bash (the loser's directory is removed); not exercised.
 
 ## Group 5 re-derived through the launcher: two launcher defects found and fixed (1:19–1:26 AM ET, 2026-11-24)
 

@@ -548,3 +548,72 @@ worktree; `git -C /home/user/eve …` and `cd /home/user/eve && git …` are ref
 agent's git operations must target its own worktree"), so items 1-7 cannot be committed on eve's branch from here, and
 items 8-11 wait on them (10 needs eve's commit; 8, 9 and 11 are written against 1's bytes). Not done here: any edit,
 build or test. What exists: the census above (E2, E3, E4 measured), the decision, this list.
+
+#### 7.1.6 Round 5 — VS items 7-11 (2026-11-24, from 2:11 AM ET)
+
+Merged `claude/zealous-lamport-t99phl` at `47750edbac`, then at `0a7e2f314b` (the session calling convention: its
+program_runtime.vs and boot.vs defns are in this round's inputs). Eve's bytes-scalar commit is `8e46085` (rebased from
+`af8fd4e` onto eve main `db0334c`, content unchanged). A correction to §7.1.5's heading: eve's commit is dated 07:10 UTC,
+2:10 AM ET, not 7:15 AM ET.
+
+**The change list** (rule 22: the one build input, program_runtime.vs, frozen at 2:18 AM ET before its census; the rest
+compile per test and move no record):
+
+1. Item 8, `program_runtime.vs` `$wide_bin` (edited in place; no new defn): the binary's hash image is
+   `[EE DB 28][len varint][bytes]` — the private tags 98 / 99 are gone. K1 re-encode of program_runtime (census k1 ·
+   dsl-emit · wat2wasm · kernel-encode-parity · kernel-records), `records.py check` stale 0.
+2. Item 9, `src/vs/eve_disk.vs` (a default module compiled with each program; no record): `enc-scalar`'s binary arm
+   (`enc-bin`: tag 40, the varint, the bytes by `mmap/bytes!`), `dec-value`'s tag 40 (`dec-bin`: a fresh binary of the
+   run), `eve-coll?` refuses a binary.
+3. Item 11, tests: `test/vs/eve_disk_test.vs` `binary-is-eves-bytes-scalar` (the codec bytes, a two-byte varint, read
+   back, and the HAMT key hash — each value eve's JVM's, measured); `test-hosts/eve-mmap/progs/binary_disk.vs` (under
+   vs-eve-host: binary → atom → value → the chunk's bytes node → spit → slurp-bytes, and the JVM's write read back) with
+   its JVM half `binary_disk_jvm.clj` (run from an eve checkout); `b1_binary_test` unchanged.
+4. Item 10, the re-vendor (`python3 scripts/vendor.py sync` with `deps.edn` at eve `8e46085`): committed after the probe
+   link, so the link's records and their sources agree; the eve family's re-mint is the landing's.
+5. Item 7, `specs/eve-patches/flat_io.vs`: eve's VS flat-io root, its chunk a B1 binary — for eve to commit.
+
+**The build:** the kernel leg rebuilt (`KERNEL_KEYSTREAM=1 scripts/kernel-rebuild`, fresh dir, window 160), swapped in for
+the link only; `records.py linkstream`; one `toolchain/byform-link` at the default `:direct` policy; the shipped
+`kernel.wasm` restored after. The named tests run with `VALUESCRIPT_PATH` at the probe image.
+
+**Round 5's results** (MEASURED 2026-11-24, 2:18-3:58 AM ET; box load 6-17 from other sessions' jobs):
+
+| step                                                          | result                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| item 8, K1 re-encode at `0a7e2f314b`                          | census 3,062/3,062 written (stopped once by the harness's 30-minute background limit at 2,715 chunks and resumed for the 348 left, 521 s) · `kernel-encode-parity` 3,062/3,062 equal · kernel-records: `wide_bin` and `module-form` moved · `records.py check` stale 0 — `bd50487b6d`                                                                                        |
+| the kernel leg                                                | `kernel.wasm` **`cc4bbbed80e69ea2`** 402,859 B (218 s), byte-equal to rounds 1 and 3; swapped in for the two links only, the shipped `ad3b0e7f423d5238` restored after each                                                                                                                                                                                                  |
+| the probe link (`:direct`)                                    | **byform VALID: 17,963,271 B sha `ff28d5568771bf97`**, 310 s, ARM-CHECK CLEAN                                                                                                                                                                                                                                                                                                |
+| the macro image (`:redef`, `BYFORM_LINK_PURPOSE=macro-image`) | **byform VALID: 18,430,882 B sha `174885f7fb8789ac`**, 314 s — a second link: every compile reaching the eve family needs THE SESSION's image, and `vs-wasm-leg`'s own macro-image link over the shipped kernel fails (`bake: kernel.hm_cur_init not a kernel export`, re-derived twice)                                                                                     |
+| `b1_binary_test`                                              | **32/32** (hash rows included: the image is now `[EE DB 28][varint][bytes]`)                                                                                                                                                                                                                                                                                                 |
+| `eve_disk_test` (with `binary-is-eves-bytes-scalar`)          | **WALLED** at the file's own 180 s compile bound, twice. Re-derived: `vs: eve's records make no stream (rc 1)` — `RECORDS-BUNDLE: 4762 link-flavored fn modules … re-mint their sources with toolchain/eve-mint (loader flavor: invoke.d0-d3)`, so the compile builds the whole eve closure (128 sources, 4,715 definitions) from source in THE SESSION. Not run, not passed |
+| `binary_disk.vs` under vs-eve-host, and the JVM hop           | **not reached**: its `vs compile` (900 s bound) ended rc 124 at the same step. So the round trip, `cmp`, the JVM read of a VS-written domain and the reverse are not measured. The JVM half is: eve's `chunk/pack {:b 01 00 ff c3 28 80}` (104 bytes, the node at 86) and the byte[] key hash 67316247, pinned in the tests                                                  |
+| item 7, `specs/eve-patches/flat_io.vs`                        | 112/112 ported conformance rows on `ff28d556` (the file's header names them and what was not run)                                                                                                                                                                                                                                                                            |
+| the lane at `2302057827` merged                               | the records conflict (`module-form`) taken from the lane, never hand-merged; no defn re-encoded (every defn's bytes match a record); the merged port's parity **3,068/3,068 equal**; `records.py check` **stale 0 over 15,311** — `5094ddadf8`                                                                                                                               |
+| item 10, the re-vendor from eve `8e46085`                     | `vendor.py sync`: 150 files taken, 0 local edits, 0 conflicts — 42 modified, 9 added, 1 deleted (`133dc5382e`). Then **stale 514** (below)                                                                                                                                                                                                                                   |
+| `bb lint`                                                     | rc 0 (errors 0, warnings 0)                                                                                                                                                                                                                                                                                                                                                  |
+
+**The defect named here, not fixed: `(apply binary xs)` walls past 3 pieces.** On `ff28d556`, `(count (apply binary
+(range n)))` answers for n 0-3 and throws `Wrong number of args (n) passed to a fn` from 4 on (16 and 200 measured);
+the direct `(binary 1 2 3 4 5)` answers 5. The first-class value of `binary` carries arities 0-3 and no variadic arm.
+B1's, not this round's: its fix is the core fn-value table (the vars port's roster) re-encoded and a relink, a build this
+round did not carry. The tests build a multi-byte binary from a byte-array piece (`(binary (byte-array …))`), which
+`binary` already reads; no test here tests `apply`.
+
+**The eve family the re-vendor makes stale** (`records.py check`, 514 records, every one eve-family, by source): `flat/chunk.cljc`
+169 · `deftype_proto/alloc.cljc` 64 · `atom.cljc` 61 · `flat_io.cljc` (portable) 36 · `deftype_proto/vocab.cljc` 25 ·
+`map.cljc` 20 · `tally.cljc` 18 · `vec.cljc` 16 · `array.cljc` 13 · `obj/impl.cljc` 12 · `journal_file.cljc`
+(unsupported, deleted upstream: 12, "its source … is gone") · `codec.cljc` (byte-array) 11 · `flat/sister.cljc` 11 ·
+`guard.clj` 9 · `deftype_proto/data.cljc` 8 · `list.cljc` 7 · `set.cljc` 7 · `deftype_proto/serialize.cljc` 4 ·
+`deftype_proto/emission.cljc`, `deftype_proto/macros.cljc`, `deftype_proto/proto_map.cljc` 2 each · `xxh3.cljc`,
+`deftype/macros.cljc`, `deftype/slab_runtime.cljc`, `deftype_proto.cljc`, `deftype_proto/sio.cljc` 1 each. The closure
+moves with it (`toolchain/eve-closure.txt`, the landing's): `adapters/journal-file/unsupported` leaves (gone from
+hosts.edn's `:vs` row); `eve.fast-proto` (required by `deftype_proto/data.cljc` and the byte-array codec), `eve.jlog`
+(by `atom.cljc`), `eve.fsync` (by `deftype_proto/alloc.cljc`) and `eve.crc32` (by those two) enter. The vendored tree
+also takes eve's `src/eve/flat/pack_plain.js` (`check-js`: admitted). The re-vendor is the branch's last code commit
+and separable: reverted, the branch reads stale 0.
+
+**What the landing carries for items 9 and 11 to be measured:** the eve family re-minted loader-flavored at `8e46085`
+(with the closure above and item 7's root on eve's side, plus `host-bytes?` / the byte-array codec's `:vs` arm
+`binary?`), the pair landed over the rebuilt kernel (`hm_cur_init`); then `eve_disk_test`, `binary_disk.vs` under
+vs-eve-host and `binary_disk_jvm.clj read` / `write` run as written.

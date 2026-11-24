@@ -92364,25 +92364,31 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
          1))
-     ;; a binary's wide hash: the string arm's shape ($wide_of) under its own tag bytes (98 / 99 for 5 / 6), so a binary
-     ;; and the string of the same bytes hash apart, and two binaries of the same bytes alike
+     ;; a binary's wide hash: the hash of eve's one bytes scalar, [EE DB 28][len varint][bytes] (docs/binary-native.md
+     ;; §7.1.2; eve serialize.cljc FAST_TAG_BYTES, FORMAT-V1 §3's bytes node with the magic in front) — the same image a
+     ;; slab block, an atom's value, a map key and a flat chunk (less the magic) carry, so a binary and the string of the
+     ;; same bytes (tag 5 / 6) hash apart, and two binaries of the same bytes alike. The varint is unsigned LEB128: 1-5
+     ;; bytes for a 32-bit count, inside the buffer's 8 bytes of header room
      (wasm/defn- wide_bin [x out]
-       (wasm/let [n 0 buf 0]
+       (wasm/let [n 0 buf 0 p 0 v 0]
          (wasm/set! n (wasm/i32-load x :offset 16))
          (wasm/set! buf (alloc_sized (wasm/+ n 8)))
          (wasm/i32-store8 buf 238)
          (wasm/i32-store8 (wasm/+ buf 1) 219)
-         (wasm/if (wasm/<=u n 255)
-           (wasm/do
-             (wasm/i32-store8 (wasm/+ buf 2) 98)
-             (wasm/i32-store8 (wasm/+ buf 3) n)
-             (wasm/memory-copy (wasm/+ buf 4) (wasm/+ x 24) n)
-             (kernel/xxh3_128 buf (wasm/+ n 4) out))
-           (wasm/do
-             (wasm/i32-store8 (wasm/+ buf 2) 99)
-             (wasm/i32-store (wasm/+ buf 3) n)
-             (wasm/memory-copy (wasm/+ buf 7) (wasm/+ x 24) n)
-             (kernel/xxh3_128 buf (wasm/+ n 7) out)))
+         (wasm/i32-store8 (wasm/+ buf 2) 40)
+         (wasm/set! p (wasm/+ buf 3))
+         (wasm/set! v n)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/<u v 128))
+             (wasm/i32-store8 p (wasm/bit-or (wasm/bit-and v 127) 128))
+             (wasm/set! p (wasm/+ p 1))
+             (wasm/set! v (wasm/shr-u v 7))
+             (wasm/br l)))
+         (wasm/i32-store8 p v)
+         (wasm/set! p (wasm/+ p 1))
+         (wasm/memory-copy p (wasm/+ x 24) n)
+         (kernel/xxh3_128 buf (wasm/+ (wasm/- p buf) n) out)
          (free_sized buf (wasm/+ n 8))
          out))
      (wasm/defn f1401a {:export "prog:vs.core/rt-bin?"} [x] (box_bool (binp x)))
