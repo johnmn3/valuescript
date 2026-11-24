@@ -34,9 +34,16 @@
  * frame (locals, then one per operand-stack depth, then a scratch slot), an i32 or f32 zero-extended. Dispatch is
  * computed goto. Memory accesses rely on the loader's guard window (VS_GUARD's rule: an access past the committed
  * size faults inside the window and is reported as Wasm's trap); bulk and atomic accesses check explicitly.
+ *
+ * VS_INTERP_LIB: another host that has already included vs-load.c (the native embedder, vs-embed-native.c, which runs
+ * a newly emitted session record on this tier) includes this file for the interpreter, the IR reader and promotion,
+ * and brings its own main; it declares vs_trap first. An IR this host cannot read is then an error returned
+ * (ir_parse: 0, ir_error), never the end of the process, and the background build may be the host's own (imod.native).
  */
+#ifndef VS_INTERP_LIB
 #define VSRT_NO_MAIN
 #include "vs-load.c"
+#endif
 #include <math.h>
 #include <spawn.h>
 #include <sys/wait.h>
@@ -144,6 +151,10 @@ struct imod {
   const vsmod_desc *sod;           /* the compiled build's descriptor, once loaded */
   uint32_t threshold;              /* promotion: 0 off */
   const char *wasm, *engine;
+  /* the host's own native build (VS_INTERP_LIB): the module's compiled build's path into so; 1 when it has one. Absent,
+   * the background build is `<engine> --build <wasm>`. */
+  int (*native)(imod *M, char *so, size_t cap);
+  void *native_arg;
   pthread_mutex_t mu;
   int ready, build_started, build_failed;
   uint32_t *wanted, nwanted, capwanted;
@@ -157,7 +168,15 @@ struct imod {
 static double T_MAIN;
 #define RUN_RET 0xffffffffu
 
-static void die(const char *fmt, const char *a, const char *b) {
+/* An IR this tier cannot read: the end of the run (70); under VS_INTERP_LIB, while a host reads one through ir_parse,
+ * an error returned to it (ir_error), never the end of the host's process. */
+static __thread jmp_buf *ir_jb;
+static __thread char ir_error[320];
+static __attribute__((noreturn)) void ir_die(const char *fmt, const char *a, const char *b) {
+  if (ir_jb) {
+    snprintf(ir_error, sizeof ir_error, fmt, a, b);
+    longjmp(*ir_jb, 1);
+  }
   fprintf(stderr, "vs-interp: ");
   fprintf(stderr, fmt, a, b);
   fputc('\n', stderr);
@@ -290,9 +309,9 @@ static const vsmod_desc *so_open(imod *M, const char *path) {
  * lines) goes to a log of its own, $TMPDIR/vs-interp-build.<module's file name>.log — one per module name, overwritten by
  * the next build of it (a build outlives a short program, so its log cannot always be removed) and named by a failed
  * one: the program's own stderr carries only the program (2026-11-24: the build's lines on it broke `vs run`'s stderr
- * parity with the bash, so the front kept `vs run` on the native engine). */
-static void *builder(void *arg) {
-  imod *M = arg;
+ * parity with the bash, so the front kept `vs run` on the native engine). A host with its own build (imod.native: the
+ * native embedder's resident emitter + cc into its cache) gives the object's path instead. */
+static int engine_build(imod *M, char *so, size_t cap) {
   int pfd[2];
   char blog[4200];
   const char *td = getenv("TMPDIR");
@@ -300,7 +319,7 @@ static void *builder(void *arg) {
     const char *b = strrchr(M->wasm, '/');
     snprintf(blog, sizeof blog, "%s/vs-interp-build.%s.log", td && *td ? td : "/tmp", b ? b + 1 : M->wasm);
   }
-  if (pipe(pfd) != 0) { M->build_failed = 1; return 0; }
+  if (pipe(pfd) != 0) return 0;
   posix_spawn_file_actions_t fa;
   posix_spawn_file_actions_init(&fa);
   posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
@@ -308,31 +327,35 @@ static void *builder(void *arg) {
   posix_spawn_file_actions_addopen(&fa, 2, blog, O_WRONLY | O_CREAT | O_TRUNC, 0644);
   char *argv[] = { (char *) M->engine, "--build", (char *) M->wasm, 0 };
   pid_t pid;
-  double t0 = now_ms();
   if (posix_spawn(&pid, M->engine, &fa, 0, argv, environ) != 0) {
     fprintf(stderr, "vs-interp: cannot run %s\n", M->engine);
-    M->build_failed = 1;
     return 0;
   }
   close(pfd[1]);
-  char so[4096];
   size_t n = 0;
   ssize_t r;
-  while (n < sizeof so - 1 && (r = read(pfd[0], so + n, sizeof so - 1 - n)) > 0) n += (size_t) r;
+  while (n < cap - 1 && (r = read(pfd[0], so + n, cap - 1 - n)) > 0) n += (size_t) r;
   close(pfd[0]);
   so[n] = 0;
   while (n && (so[n - 1] == '\n' || so[n - 1] == '\r')) so[--n] = 0;
   int st = 0;
   waitpid(pid, &st, 0);
-  M->t_build = now_ms() - t0;
   if (!WIFEXITED(st) || WEXITSTATUS(st) != 0 || !n) {
     fprintf(stderr, "vs-interp: background build of %s failed (status %d; log %s); the module stays interpreted\n",
             M->wasm, st, blog);
-    M->build_failed = 1;
     return 0;
   }
   remove(blog);
-  const vsmod_desc *d = so_open(M, so);
+  return 1;
+}
+
+static void *builder(void *arg) {
+  imod *M = arg;
+  char so[4600];
+  double t0 = now_ms();
+  int ok = M->native ? M->native(M, so, sizeof so) : engine_build(M, so, sizeof so);
+  M->t_build = now_ms() - t0;
+  const vsmod_desc *d = ok ? so_open(M, so) : 0;
   if (!d) { M->build_failed = 1; return 0; }
   pthread_mutex_lock(&M->mu);
   M->sod = d;
@@ -754,10 +777,37 @@ static uint32_t run(ifn *F, val *R, const uint32_t *pc, int depth, int *odepth, 
   OP(BRGNOT) pc = (uint32_t) *M->gp[pc[1]] ? pc + 3 : code + pc[2]; NEXT;
 }
 
+/* the interpreter's one-letter macros end with it (a host including this file names its own) */
+#undef OP
+#undef NEXT
+#undef S
+#undef WI
+#undef WL
+#undef WF
+#undef WD
+#undef EA
+#undef BI
+#undef BL
+#undef IMMI
+#undef IMML
+#undef BF
+#undef UN
+#undef LD
+#undef ST
+#undef ALD
+#undef AST
+#undef ARMW
+#undef ACX
+#undef BRC
+#undef BRCI
+#undef ISA_LBL
+#undef TRUNC
+#undef TSAT
+
 /* ---- the IR file ---- */
 typedef struct { const uint8_t *p, *end; const char *path; } rd;
 static uint32_t r32(rd *r) {
-  if (r->p + 4 > r->end) die("%s: truncated IR%s", r->path, "");
+  if (r->p + 4 > r->end) ir_die("%s: truncated IR%s", r->path, "");
   uint32_t v;
   memcpy(&v, r->p, 4);
   r->p += 4;
@@ -767,7 +817,7 @@ static uint64_t r64(rd *r) { uint64_t lo = r32(r); return lo | (uint64_t) r32(r)
 static const uint8_t *rbytes(rd *r, uint32_t *n) {
   *n = r32(r);
   const uint8_t *b = r->p;
-  if ((uint64_t) (r->end - r->p) < ((uint64_t) *n + 3) / 4 * 4) die("%s: truncated IR%s", r->path, "");
+  if ((uint64_t) (r->end - r->p) < ((uint64_t) *n + 3) / 4 * 4) ir_die("%s: truncated IR%s", r->path, "");
   r->p += ((uint64_t) *n + 3) / 4 * 4;
   return b;
 }
@@ -786,16 +836,10 @@ static const vs_adapter *adapter_of(uint64_t code) {
   return 0;
 }
 
-static imod *ir_open(const char *path) {
-  int fd = open(path, O_RDONLY | O_CLOEXEC);
-  if (fd < 0) die("%s: %s", path, strerror(errno));
-  struct stat st;
-  fstat(fd, &st);
-  uint8_t *map = mmap(0, (size_t) st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
-  close(fd);
-  if (map == MAP_FAILED) die("%s: cannot map it%s", path, "");
-  rd r = { map, map + st.st_size, path };
-  if (st.st_size < 8 || memcmp(map, "VSI1", 4)) die("%s: not an IR file (VSI1)%s", path, "");
+/* the module from its IR's bytes (kept: the code, data and element items are read in place); `path` names it */
+static imod *ir_read(const uint8_t *map, size_t size, const char *path) {
+  rd r = { map, map + size, path };
+  if (size < 8 || memcmp(map, "VSI1", 4)) ir_die("%s: not an IR file (VSI1)%s", path, "");
   r.p += 4;
   uint32_t nisa = r32(&r);
   for (uint32_t k = 0; k < nisa; k++) {
@@ -804,10 +848,10 @@ static imod *ir_open(const char *path) {
     if (k >= NISA || strlen(ISA_NAMES[k]) != n || memcmp(ISA_NAMES[k], b, n)) {
       char got[64];
       snprintf(got, sizeof got, "%.*s", (int) (n < 60 ? n : 60), (const char *) b);
-      die("IR ISA differs from the interpreter's at %s (the IR's op %s): rebuild one of them", k < NISA ? ISA_NAMES[k] : "(end)", got);
+      ir_die("IR ISA differs from the interpreter's at %s (the IR's op %s): rebuild one of them", k < NISA ? ISA_NAMES[k] : "(end)", got);
     }
   }
-  if (nisa != NISA) die("IR ISA is shorter than the interpreter's%s%s", "", "");
+  if (nisa != NISA) ir_die("IR ISA is shorter than the interpreter's%s%s", "", "");
   imod *M = calloc(1, sizeof *M);
   M->path = path;
   pthread_mutex_init(&M->mu, 0);
@@ -847,7 +891,7 @@ static imod *ir_open(const char *path) {
   uint64_t *fsigs = malloc((M->nf + 1) * sizeof *fsigs);
   for (uint32_t f = 0; f < M->nf; f++) {
     M->fsig[f] = r32(&r);
-    if (M->fsig[f] >= M->nsigs) die("%s: bad signature index%s", path, "");
+    if (M->fsig[f] >= M->nsigs) ir_die("%s: bad signature index%s", path, "");
     fsigs[f] = M->sig[M->fsig[f]].code;
   }
   d->fsigs = fsigs;
@@ -908,7 +952,7 @@ static imod *ir_open(const char *path) {
   }
   d->start = (int32_t) r32(&r);
   uint32_t nd = r32(&r);
-  if (nd != M->nf - M->nfi) die("%s: function count mismatch%s", path, "");
+  if (nd != M->nf - M->nfi) ir_die("%s: function count mismatch%s", path, "");
   M->F = calloc(nd + 1, sizeof *M->F);
   for (uint32_t i = 0; i < nd; i++) {
     ifn *F = &M->F[i];
@@ -930,6 +974,36 @@ static imod *ir_open(const char *path) {
     r.p += 4 * (size_t) nc;
   }
   return M;
+}
+
+static imod *ir_open(const char *path) {
+  int fd = open(path, O_RDONLY | O_CLOEXEC);
+  if (fd < 0) ir_die("%s: %s", path, strerror(errno));
+  struct stat st;
+  fstat(fd, &st);
+  uint8_t *map = mmap(0, (size_t) st.st_size, PROT_READ, MAP_PRIVATE, fd, 0);
+  close(fd);
+  if (map == MAP_FAILED) ir_die("%s: cannot map it%s", path, "");
+  return ir_read(map, (size_t) st.st_size, path);
+}
+
+/* a host's read of an IR (VS_INTERP_LIB): the module, or 0 with the reason in ir_error */
+static imod *ir_parse(const uint8_t *b, size_t n, const char *path) {
+  jmp_buf jb;
+  imod *volatile M = 0;
+  if (setjmp(jb) == 0) {
+    ir_jb = &jb;
+    M = ir_read(b, n, path);
+  }
+  ir_jb = 0;
+  return M;
+}
+
+/* the first function that cannot run interpreted (its reason in *why), or -1: every one can */
+static int64_t ir_uninterpretable(const imod *M, const char **why) {
+  for (uint32_t i = 0; i < M->nf - M->nfi; i++)
+    if (!M->F[i].code) { *why = M->F[i].why; return M->F[i].fidx; }
+  return -1;
 }
 
 /* the instance: vs-load's instantiate() over a descriptor built from the IR, every defined function's code its
@@ -954,7 +1028,11 @@ static int spec_has(const char *spec, uint32_t f) {
   return 0;
 }
 
-static vs_inst *ir_instantiate(imod *M, vs_thread *thr, const char *compiled_spec) {
+/* the module as vs-load's: a descriptor over the IR, every defined function's code its signature's ENTRY adapter (or
+ * the compiled build's function), its exports hashed — made once, before the instance (a host reads its exports) */
+static module *ir_module(imod *M, const char *compiled_spec) {
+  module *mm = &M->mod;
+  if (mm->d) return mm;
   vsmod_desc *d = &M->desc;
   uint32_t nd = M->nf - M->nfi;
   void **funcs = calloc(nd + 1, sizeof *funcs);
@@ -966,21 +1044,29 @@ static vs_inst *ir_instantiate(imod *M, vs_thread *thr, const char *compiled_spe
     else {
       char idx[32];
       snprintf(idx, sizeof idx, "%u", F->fidx);
-      die("function %s is not interpretable (%s) and there is no compiled build (--so)", idx, F->why);
+      ir_die("function %s is not interpretable (%s) and there is no compiled build (--so)", idx, F->why);
     }
   }
   d->funcs = funcs;
   d->init = 0;
-  module *mm = &M->mod;
   mm->path = M->path;
-  mm->d = d;
   mm->hcap = 16;
   while (mm->hcap < 2 * d->nexports + 2) mm->hcap <<= 1;
   mm->hx = calloc(mm->hcap, sizeof *mm->hx);
   for (uint32_t k = 0; k < d->nexports; k++)
     for (uint32_t h = strhash(d->exports[k].name) & (mm->hcap - 1);; h = (h + 1) & (mm->hcap - 1))
       if (!mm->hx[h]) { mm->hx[h] = k + 1; break; }
-  vs_inst *I = instantiate(mm, thr);
+  mm->d = d;
+  return mm;
+}
+
+/* its one instance (each context holds a copy of it, so an imod is instantiated once), every import bound by `bind`
+ * (0: vs-load's exact-name rule over the --link providers) */
+static vs_inst *ir_instantiate_with(imod *M, vs_thread *thr, const char *compiled_spec, binder_fn bind, void *ctx,
+                                    char **why) {
+  uint32_t nd = M->nf - M->nfi;
+  module *mm = ir_module(M, compiled_spec);
+  vs_inst *I = instantiate_with(mm, thr, bind ? bind : default_binder, ctx, why);
   if (!I) return 0;
   M->I = I;
   M->gp = calloc(M->ng + 1, sizeof *M->gp);
@@ -990,6 +1076,9 @@ static vs_inst *ir_instantiate(imod *M, vs_thread *thr, const char *compiled_spe
     I->frefs[i].inst = (vs_inst *) &M->F[i];
   }
   return I;
+}
+static vs_inst *ir_instantiate(imod *M, vs_thread *thr, const char *compiled_spec) {
+  return ir_instantiate_with(M, thr, compiled_spec, 0, 0, 0);
 }
 
 /* the module's initialization, on the guest thread (a trap there unwinds to its exit frame): globals, element
@@ -1031,6 +1120,7 @@ static void ir_init(imod *M) {
   }
 }
 
+#ifndef VS_INTERP_LIB
 /* ---- main ---- */
 /* The modules of one run, in instantiation order: every --link module (registered under its name as a provider, so
  * a later module's imports of that name bind to it), then the main module. A module is interpreted (.vsi) or
@@ -1253,3 +1343,4 @@ int main(int argc, char **argv) {
   }
   return MAIN_TH.exit_code;
 }
+#endif /* VS_INTERP_LIB */
