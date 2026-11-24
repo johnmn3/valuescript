@@ -72,6 +72,10 @@
    ;; scratch kept or its dump moved
    "VS_CLI_SESSION_IMAGE" "VS_CLI_COMPILE" "VS_CLI_HOST" "VS_EVE_STREAM_SESSION" "VS_EMBED" "VS_SESSION_KEEP"
    "VS_SESSION_DUMP_TO" "VS_SESSION_DUMP_MAP"
+   ;; THE RUN ENGINE (vs.main.build/run-engine, program-argv, interp): the tier, the promotion threshold, the
+   ;; interpreter. MEASURED absent before (2026-11-24 11:00 AM ET): `VS_RUN_ENGINE=native vs run` ran vs-interp
+   ;; (strace: the run's execve), the switch read by build.vs never reaching the front
+   "VS_RUN_ENGINE" "VS_PROMOTE" "VS_INTERP"
    ;; group 5: the test runner
    "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD"])
 

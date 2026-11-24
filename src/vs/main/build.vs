@@ -192,10 +192,18 @@
    <--dir pairs> <ir> <module> <args>` — the module's IR by `<aot> --ir` (translated once, cached by content), run at once
    interpreted, a function hot past N calls and back-edges (VS_PROMOTE, default 1000) starting the background native
    build that swaps the hot functions in; else, and for options vs-interp does not take (`--env`, `--names`), on the
-   native engine, `<aot> <opts> <module> <args>` (vs-aot builds the module's object on its first run)."
+   native engine, `<aot> <opts> <module> <args>` (vs-aot builds the module's object on its first run).
+   WARM IS NATIVE: on the interpreter tier a module whose native object is built already (`<aot> --built`: an earlier
+   run's promotion or native run built it; the same cache law, nothing built by the question) runs on the native engine
+   from its start. MEASURED before (2026-11-24 10:58–11:00 AM ET, load 2–4, the speed gate's probe over its 1,000,000
+   bytes, its object built): the module alone 4.34 s native, 5.70 s wasmtime; `vs run` on the interpreter tier 5.4 s of
+   its 10.5 s in vs-interp — the probe's loop is one invocation, promoted only for its next call (no on-stack
+   replacement), so every later run ran it interpreted."
   [ctx opts module args dflt]
   (let [dirs-only (loop [o (seq opts)] (cond (nil? o) true (= "--dir" (first o)) (recur (nnext o)) :else false))
-        ir (when (and dirs-only (= "interp" (run-engine ctx dflt)))
+        built (and dirs-only (= "interp" (run-engine ctx dflt))
+                   (= 0 (:exit (h/proc-run [(aot ctx) "--built" module] {:out :capture :err :capture :in :null}))))
+        ir (when (and dirs-only (not built) (= "interp" (run-engine ctx dflt)))
              (let [r (h/proc-run [(aot ctx) "--ir" module] {:out :capture :err :capture :in :null})
                    p (str/trim (or (:out r) ""))]
                (when (and (= 0 (:exit r)) (not= p "")) p)))]
