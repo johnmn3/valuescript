@@ -121,6 +121,23 @@
   (when-not (fs/file? (path ctx (aot ctx)))
     (die (str "the native engine is absent: " (aot ctx) " (VS_AOT overrides; spike/chicory-selfhost/aot/build.c builds it)") 4)))
 
+(defn aot-build
+  "`<aot> --build m`, its output captured ({:exit :out :err}). Another process building the same module holds vs-aot's
+   lock — a directory, `<key>.lock`; the build answers exit 75, `build: being built (lock): <lock>` — so the build is
+   asked again once the lock is gone, waiting by the context's :sleep (front.vs hands Thread/sleep in: a vs.* library
+   cannot name a Java class's statics, see front.vs) at most 1,200 s in all. MEASURED before (2026-11-23 10:21 PM EST, the
+   run A/B beside the compile A/B, the CP18 core's first native build): `vs: the native build of …/valuescript-core.wasm
+   failed (… --build, exit 75)` and the run's rc 1."
+  [ctx m]
+  (loop [waited 0]
+    (let [r (h/proc-run [(aot ctx) "--build" m] {:out :capture :err :capture :in :null})
+          lock (when (= 75 (:exit r)) (second (re-find #"being built \(lock\): ([^ \n]+)" (str (:err r) (:out r)))))
+          nap (:sleep ctx)]
+      (if (and lock nap (< waited 1200000))
+        (let [w (loop [w 0] (if (and (fs/directory? lock) (< (+ waited w) 1200000)) (do (nap 250) (recur (+ w 250))) w))]
+          (recur (+ waited w 250)))
+        r))))
+
 (defn native-build!
   "The native object of `module` built (or found) by `<aot> --build`, its messages captured; once per module bytes per
    context. A build that fails ends the front: its output on stderr, exit 1."
@@ -128,7 +145,7 @@
   (let [m (path ctx module)]
     (memo ctx [:built m (fs/size m) (fs/mtime m)]
           (fn []
-            (let [r (h/proc-run [(aot ctx) "--build" m] {:out :capture :err :capture :in :null})]
+            (let [r (aot-build ctx m)]
               (when-not (= 0 (:exit r))
                 (err! ctx (:err r))
                 (die (str "the native build of " m " failed (" (aot ctx) " --build, exit " (:exit r) ")") 1))
@@ -936,7 +953,7 @@
    run of the module loads (vs-aot's cache law: the module's bytes). On a refusal: the failing function by index and by
    its names entry, the engine's first error line, on stderr; false."
   [ctx m names]
-  (let [r (h/proc-run [(aot ctx) "--build" m] {:out :capture :err :capture :in :null})]
+  (let [r (aot-build ctx m)]
     (if (= 0 (:exit r))
       (do (when-let [mm (:memo ctx)] (swap! mm assoc [:built m (fs/size m) (fs/mtime m)] true))
           true)
@@ -1007,6 +1024,16 @@
 
 ;; ── the verb: vs compile (cli_compile) ───────────────────────────────────────────────────────────────────────────────
 
+(defn aot-compile
+  "aot_compile: --aot, machine code at build time — here the native object `<aot> --build` makes of the module (vs-aot's
+   cache law keys it by the module's bytes; the bash's is <out>.cwasm, wasmtime's). A build that fails ends the compile,
+   exit 67, with the engine's last words."
+  [ctx m]
+  (let [r (aot-build ctx m)]
+    (when-not (= 0 (:exit r))
+      (let [o (str (:out r) (:err r))]
+        (die (str "compile --aot: the native engine could not build " m ": " (.slice o (max 0 (- (.-length o) 300)) (.-length o))) 67)))))
+
 (defn print-sources
   "`vs compile <file> --print-sources`: every source the compile of `file` composes — clojure.test's runtime when
    the file names it, the libraries compose_argv puts in front (THE JAVA, CLJS and REPL preludes, the JS aliases, the
@@ -1049,7 +1076,7 @@
         smsrc (or (env ctx "VS_SOURCEMAP_SOURCE") (fs/relative (fs/dirname dest) (str dir "/" base)) base)
         key (when (not= "0" (env ctx "VS_COMPILE_CACHE")) (compile-cache-key ctx (str dir "/" base) flags smsrc))]
     (if (and key (compile-cache-get ctx key dest names))
-      (do (when (:aot opts) (native-build! ctx dest)) {:exit 0 :log ""})
+      (do (when (:aot opts) (aot-compile ctx dest)) {:exit 0 :log ""})
       (let [tmp (or (fs/temp-dir (tmpdir ctx) "vs-compile") (die "compile: no scratch directory" 1))
             src (str tmp "/" base)
             _ (when-not (fs/copy-file (str dir "/" base) src) (die (str "compile: cannot copy " file " into " tmp) 1))
@@ -1074,7 +1101,7 @@
                 :else
                 (do (when (:debug opts) (attach-names ctx "compile --debug" dest names dest))
                     (when key (compile-cache-put ctx key dest names))
-                    (when (:aot opts) (native-build! ctx dest))
+                    (when (:aot opts) (aot-compile ctx dest))
                     {:exit 0}))))))))
 
 (defn attach-names

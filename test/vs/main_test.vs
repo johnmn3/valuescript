@@ -1,4 +1,4 @@
-;; vs-test-timeout: 180
+;; vs-test-timeout: 600 — measured 2026-11-23: the file composes vs.main.build and vs.main.run now (groups 3-4); its compile walled the 180 s bound at load 13 (9:43 PM EST), and the front, the same libraries, compiled in 133-185 s at load 6-11
 (ns main-test
   "vs.main (src/vs/main.vs) is the `vs` command's front and vs.main.compose / .read / .fs its program composition,
    ported from scripts/vs-wasm-leg (BUILD-CUTOVER §5a groups 1 and 2). Every expected value here is the bash's own
@@ -10,6 +10,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.main :as main]
+            [vs.main.build :as b]
             [vs.main.compose :as c]
             [vs.main.fs :as fs]
             [vs.main.java :as j]
@@ -36,7 +37,7 @@
 
 (deftest help-and-version
   (let [usage (heredoc "usage")]
-    (is (= 63 (count (str/split-lines usage))))
+    (is (= 66 (count (str/split-lines usage))))   ; 63 before stream 5's `vs run [--workers N]` (bcb7673fb4)
     (is (= {:exit 0 :out usage} (main/plan ctx ["--help"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-h"])))
     (is (= {:exit 0 :out usage} (main/plan ctx ["-?"])))
@@ -112,6 +113,27 @@
            (err (main/plan (main/context "" "/" {"VS_WORKERS" "1a"}) [fx]))))
     (is (= "3" (:workers (main/plan (main/context "" "/" {"VS_WORKERS" "3"}) ["run" "--workers" "" fx]))))))
 
+(deftest the-macro-route
+  (testing "macro_live: a (defmacro the read keeps — the bash's awk answers (2026-11-23, its rc 0 read as true) on
+            the same texts, under the clj dialect and the vs one (VS_HOST_ROOTS)"
+    (doseq [[text clj vs] [["(defmacro m [] 1)\n" true true]
+                           [";; (defmacro x [])\n(def y 1)\n" false false]
+                           ["(def s \"(defmacro x [])\")\n" false false]
+                           ["#?(:clj (defmacro m [] 1))\n" true false]
+                           ["#?(:vs (defmacro m [] 1))\n" true true]
+                           ["#?(:cljs (defmacro m [] 1) :default (defmacro n [] 2))\n" true true]
+                           ["#_(defmacro m [] 1)\n" true true]
+                           ["#?(:clj\n (defmacro m [] 1))\n" true false]
+                           ["#?(:cljs (defmacro m [] 1))\n" false false]
+                           ["#?(:clj (do (defmacro m [] 1)))\n" true false]
+                           ["#?(:cljs #_(x) (defmacro m [] 1) :clj 2)\n" false false]
+                           ["(defmacro\n m [] 1)\n" true true]
+                           ["(defmacrox m [] 1)\n" false false]
+                           ["#?@(:clj [(defmacro m [] 1)])\n" true false]
+                           ["#?(:cljs ^:x (defmacro m [] 1))\n" false false]]]
+      (is (= clj (b/macro-live? text "clj")) (pr-str text))
+      (is (= vs (b/macro-live? text "vs")) (pr-str text)))))
+
 (deftest the-wait
   (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
     (doseq [argv [["test" "-v" "--jobs" "2" "cli_test"] ["edit" fx] ["inspect" "--port" "8000"] ["mesh" fx] []]]
@@ -134,7 +156,12 @@
   (is (= {:aot true :out "/tmp/o.wasm"} (:options (main/plan ctx ["compile" fx "--aot" "-o" "/tmp/o.wasm"]))))
   (is (= "src-eval" (:program (main/plan ctx ["src!" "f.vs" "x" "--eval"]))))
   (is (= "src" (:program (main/plan ctx ["src!" "f.vs" "x" "--" "--eval"]))))
-  (is (= [[:eval "(+ 1 2)"] [:file "x.vs"]] (:inits (main/plan ctx ["-M" "-e" "(+ 1 2)" "-i" "x.vs" fx])))))
+  (is (= [[:eval "(+ 1 2)"] [:file fx]] (:inits (main/plan ctx ["-M" "-e" "(+ 1 2)" "-i" fx fx]))))
+  (testing "`vs compile <file> --print-sources`: what the bash's compose_argv composes for the file (2026-11-23, its
+            pre.map's pieces, then the file; VS_SOURCE_DIR the file's directory, as compile sets it)"
+    (is (= "/src/vs/cljs.vs\n/src/vs/cljs/string.vs\n/src/vs/cljs/seq.vs\n/test/vs/main/fixtures/app/web.cljs\n"
+           (b/print-sources ctx "/test/vs/main/fixtures/app/web.cljs")))
+    (is (= (str fx "\n") (b/print-sources ctx fx)))))
 
 (deftest the-clj-grammar
   (is (= {:exit 2 :err "vs: '-Spath' is not answered by the vs shell — parity row P12: the classpath print needs dependency resolution, which the vs shell does not perform — the resolver family owns it"}

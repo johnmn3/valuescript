@@ -13,7 +13,7 @@
 ;; 2026-11-23: a library namespace named vs.* whose defn calls System/… stops its requirer's compile at analyze,
 ;; `X 2 0 <form> No such namespace: System`, rc 75 (minimized: `(ns vs.sysprobe) (defn n [] (System/currentTimeMillis))`
 ;; required by a one-line program; the same library named outside vs.* compiles) — so the seed and the environment
-;; are read here.
+;; are read here, and Thread/sleep is handed in as the context's :sleep (the same gap: `No such namespace: Thread`).
 
 (ns main-front
   (:require [vs.main :as main]
@@ -24,5 +24,7 @@
 (def environment
   (reduce (fn [m k] (if-let [v (System/getenv k)] (assoc m k v) m)) {} main/env-names))
 
-(System/exit (main/main (main/context (or (System/getenv "VSROOT") "") (or (System/getenv "PWD") "/") environment)
+(System/exit (main/main (assoc (main/context (or (System/getenv "VSROOT") "") (or (System/getenv "PWD") "/") environment)
+                               ;; the wait on another process's build of the same module (vs.main.build/aot-build)
+                               :sleep (fn [ms] (Thread/sleep ms)))
                         (vec *command-line-args*)))
