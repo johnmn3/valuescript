@@ -3,6 +3,7 @@
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
 Last updated 2026-11-24, 3:00 PM ET (the session image linked natively: the section below); before it, 11:00 AM ET (the
 native front's remainder),
+Last updated 2026-11-24, 3:11 PM ET (`vs inspect` without Python: the host written, the A/B handed off); before it, 12:52 PM ET (`vs mesh` on the native embedder), 11:00 AM ET (the native front's remainder: the sections below it, newest first),
 5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
@@ -137,6 +138,155 @@ kernel-assemble.wasm, bake.wasm and dropdel.wasm each natively built twice (bake
 then 1:03–1:06 PM as `bake-<key>.wasm`). The
 names now move with the module. Read from vs-aot's key code (vs-aot.c native_object); not yet run (the front's
 rebuild is the next launch's).
+
+## `vs inspect` without Python: the host in VS (`inspect/launch.vs`) — written, compiled; the A/B against launch.py NOT run (handoff) (12:54 PM–3:11 PM ET, 2026-11-24)
+
+Branch `native-mesh`. This unit was stopped at the coordinator's wind-down. What is done is measured below; the bar (the
+HTTP answers diffed against launch.py's) is **not met**, and the steps that remain are at the end.
+
+**Written:**
+
+- **`inspect/launch.vs`** (`vs-inspect-launch`): launch.py's host in VS, on `vs-aot --host --inherit-env --dir /::/
+  launch.wasm <vsroot> <dashboard.wasm> [port] [--open]`. It does what launch.py does, in the same order:
+  - starts `bb net:local --no-open --no-build --port P --threads 3` in eve's tree (VS_INSPECT_EVE, else `<vsroot>/../eve`)
+    through the bridge's proc family, P being the first of five consecutive free ports (net-listen probes);
+  - reads its ready line, domain and API key with launch.py's patterns, polling with `timer-wait` 200 ms for up to
+    600 s;
+  - serves `/`, `/index.html`, `/api/topology`, `/api/store`, `/api/broker-log`, `POST /api/eval` and `POST /api/job`,
+    with launch.py's own-page checks (403), answers (400, 404) and key order. The JSON is written as json.dumps writes
+    it: an ordered emitter over vs.browser.serve's `py-str`, and an ordered reader for `/health` and the POST bodies;
+  - hands every other request to the browser host's server.
+
+  pids and liveness are read from `/proc` (bb's own pid is the host's child named `bb`). The two subprocesses get
+  launch.py's 120 s bound from coreutils `timeout`, whose exit 124 is launch.py's timeout answer. Its docstring names
+  every difference from launch.py:
+  - one request is answered at a time;
+  - the network's stdout and stderr go to two files, so the log lists stdout's lines before stderr's;
+  - the network is not its own process group;
+  - the host does not notice the network exiting;
+  - a `/health` fetch has no 1.5 s bound;
+  - `started` and `uptime_s` are written from millisecond clocks;
+  - the server node names `vs/inspect/launch.vs`.
+
+  The embedded bb program's lines are indented (bb ignores the whitespace): unindented, its column-0 `(` lines were
+  the suspect for the compile failure below, which turned out to be the library order.
+- **`src/vs/browser/serve.vs`** (`vs.browser.serve`): serve.vs as a library, so launch.vs composes its `handler` the
+  way launch.py subclassed serve.py's Handler. `with-isolation` and `open-page!` are now public.
+  `term/hosts/browser/serve.vs` is its three-line program, with the same command line.
+  **Defect found and fixed:** as a library it is composed _before_ THE JAVA PRELUDE's `java/lang/System.vs` (it
+  followed it as a program). Its `System/getenv` then failed the compile: `X 2 0 2257 No such namespace: System`, 3 runs,
+  1:26–1:33 PM ET; `vs compile --print-sources` shows the order. It now requires `[java.lang.System :as System]`.
+- **vs.main**: `vs inspect` is planned as work (`{:do :inspect}`), no longer THE WAIT, and `test/vs/main_test.vs` moves
+  it to the-work. `vs.main.run/inspect-run` does what cli_inspect does:
+  - checks bb on PATH (exit 4, the bash's text);
+  - compiles `inspect/dashboard.vs` and `inspect/launch.vs` into `<XDG cache>/vs-edit` (`edit-compile`: keyed by the
+    source, the builder, the core, VS_FRONT and the lib_chain sources);
+  - runs the host on the native launcher with VS_BIN set to the native `vs` unless already set.
+
+  The dashboard is compiled with **VS_EVE_STREAM=0**: it composes the vendored eve, which the bash serves through THE
+  SERVED STREAM (Python); natively compile-here refuses that, exit 69 (measured 12:54:15–12:54:56 PM ET).
+
+**Measured** (this box, private VS_AOT_CACHE / XDG_CACHE_HOME / TMPDIR under `.work/ab`):
+
+| step                                                                                      | result                                                                                                                                                                                                                                                       | ET, 2026-11-24                      |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `aot/out/vs compile inspect/launch.vs`                                                    | rc 0, 443 s, then 220 s after the fixes; the link names one unresolved callee, `vs.core/prog-h-lines-source` in `vs.interop/line-source`, which launch.vs does not call (its own `str/split-lines` call, which also reached it, was replaced)                | 1:33:39–1:41:02, 1:41:35–1:45:15 PM |
+| native `vs inspect`, the dashboard with the stream off, no session image                  | refused: `no macro image for THE SESSION … the native front does not link one` (the session-image gap recorded below)                                                                                                                                        | 12:55:25–12:57:10 PM                |
+| the same with VS_CLI_SESSION_IMAGE = the C4 `:redef` dev image (726e80500e27dbad, copied) | the image's native object (1,121 C files) failed in cc: **ENOSPC**, the box's disk at 99 % (907 MB free) from other jobs; my failed build was deleted                                                                                                        | 12:59:25–1:25:36 PM                 |
+| `bin/vs inspect` (the reference), cold cache                                              | also fails: eve's records make no stream (`4762 link-flavored fn modules … re-mint with toolchain/eve-mint`), and the macro image's link fails in bake-cut's template: `bake: kernel.hm_cur_init not a kernel export` — a defect at this pin, not fixed here | 1:45:28–1:58:53 PM                  |
+| `bin/vs inspect` with VS_CLI_SESSION_IMAGE = the dev image                                | the dashboard compile was still running after 86 min (windowed, load 15–18), and was stopped at the wind-down                                                                                                                                                | 1:45 PM start; stopped 3:11 PM      |
+
+**Handoff: what remains, in order.**
+
+1. A dashboard.wasm: `bin/vs inspect` with `VS_CLI_SESSION_IMAGE=<a :redef dev image>` (its compile is over 86 min at
+   load 15+), or fix one of the two pin defects above (the eve stream's link-flavored records, or bake's missing
+   `kernel.hm_cur_init` export) so the reference compiles from a cold cache.
+2. The A/B on the same input: start `python3 inspect/launch.py <dashboard.wasm> P1` and
+   `vs-aot --host --inherit-env --dir /::/ <launch.wasm> <vsroot> <dashboard.wasm> P2` in turn (VS_INSPECT_EVE=/home/user/eve,
+   the same VS_BIN), probe each route launch.py serves (`.work/ab/probe2.sh` in this worktree: 18 requests — the page,
+   /index.html, /program.wasm, dom.js, worker.js, a missing file, the three GET /api routes, an unknown /api route, a
+   foreign Host, POST /api/eval good / not-JSON / foreign Origin, POST /api/job bad x / x=7, an unknown POST, DELETE),
+   normalise the per-run values (ports, pid, domain, API key, uptime_s, started, ms, Server/Date headers — the last two
+   serve.vs's named difference) and diff. launch.vs is not yet run end to end: its first run is that A/B.
+3. Natively, `vs inspect` needs the dashboard compiled: today that means a session image (the session-image unit's
+   link half) or THE SERVED STREAM's port; either unblocks inspect-run unchanged. On a box with disk to spare,
+   `VS_CLI_SESSION_IMAGE` plus the image's native build (about 1 GB of C and objects) is the measured path.
+
+launch.py and serve.py are not deleted: launch.py is the bash's `vs inspect` host and the A/B's reference.
+
+## `vs mesh` on the native embedder: `vs-embed-native mesh`, and vs.main's mesh host points at it (11:21 AM–12:52 PM ET, 2026-11-24)
+
+Branch `native-mesh` (from `7de190a6ca`). The `vs mesh` section further down left the mesh host on wasmtime: `vs mesh` and THE DEFAULT MESH
+ran `term/hosts/c/vs-embed mesh`, because vs-embed-native had no mesh mode. Now it has one, and vs.main runs it:
+
+- **`vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]`**
+  (`spike/chicory-selfhost/aot/vs-embed-native-mesh.c`, included by vs-embed-native.c; `main` dispatches on the verb).
+  It follows term/hosts/c/mesh.c step for step, with wasmtime replaced by the module runtime the embedder's session
+  already runs on. There is one shared memory, sized from the sidecar's `mem_initial`/`mem_maximum` and grown to hold
+  the TCB. There is one native object, `vs-aot --build <module>`: the launcher's cache law, with the `.threads.names`
+  beside it joining the key. Its build lines are shown only if it fails. There are N+1 OS threads. Each thread
+  instantiates the module over that memory with `instantiate_with` and runs the init and the start function, as a
+  wasmtime instantiation does. The spawn/xcall workers use the same thread state, protected calls (`pcall`), trap
+  causes and fault handler. Each thread then stamps its ids (`vs_mesh_set_worker_id`, then the sidecar's setters), and
+  the threads meet at READY and GO. Main calls `vs_thread_init(N)` and `_start`; each worker calls
+  `vs_worker_loop(tcb, w)`. After main ends, the host calls `vs_mesh_shutdown`, waits up to 2 s for the workers, and
+  exits with main's code. Carried over as they are: THE EVE-MMAP DOORBELL (ops 10/4/12/11, on unless VS_MESH_MMAP=0),
+  THE BOOT SNAPSHOT (a module that exports vs_boot/vs_run/vs_restore), VS_MESH_PRECOMPILE_ONLY, VS_MESH_STATS and
+  VS_MESH_THP. Their store is `~/.cache/vs-hosts/vs-embed-native-mesh` (or VS_MESH_CWASM_DIR), keyed by the module's
+  sha256, which is memoised by dev, inode, size and mtime as mesh.c does. Not carried: `--cache-entry` (THE MESH RUN
+  CACHE's hit test, which execs the bash leg on a miss) is refused with its name, and VS_MESH_PROFILER is wasmtime's
+  JIT perf map.
+- **vs.main** (`src/vs/main/run.vs`): `mesh-host-argv`'s default host `embed` is now
+  `<aot>/out/vs-embed-native mesh …`. `--host wasmtime` is term/hosts/c/vs-embed, the old default, still built by
+  `embed-build!` when it is stale. `--host node` is unchanged. If the native embedder is absent, `vs mesh` exits 4 with
+  its name, and THE DEFAULT MESH runs on one thread and says so. `test/vs/main_hosts_test.vs`'s embed pin is updated to
+  the new argv.
+
+**On the embedders directly** (bin/vs compiled with VS_LINK_MESH=1; `mh.vs` prints the sum of a `pmap` over
+`(range 100)`, its arguments and a line on stderr; `mt.vs` prints a line, then recurses without bound):
+
+| run (`--workers 2 -- a --b`)                  | vs-embed (wasmtime)                                 | vs-embed-native                                           | compared                                                                                                              |
+| --------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `mh.threads.wasm`, first                      | rc 0, 2.73 s (its `.cwasm` compiled)                | rc 0, 34.26 s (the native object built: `vs-aot --build`) | stdout (`sum 328350`, `args [a --b]`), stderr (`to stderr`) and rc **equal**                                          |
+| `mt.threads.wasm`, first                      | rc 134, 3.11 s                                      | rc 134, 54.82 s (built)                                   | stdout (`before`) and rc **equal**; stderr not (below)                                                                |
+| `mh.threads.wasm`, 7 warm runs, alternating   | 40.0–59.3 ms, median 48.5                           | 53.5–108.2 ms, median 58.3                                | 11:33:01–11:33:02 AM ET, load 9.8                                                                                     |
+| the same, VS_MESH_STATS=1 (ms from the start) | module 2.9 · ready 6.9 · main ends 73.8 · exit 74.1 | module 65.2 · ready 71.1 · main ends 98.2 · exit 98.4     | the program's run (ready → main ends): **native 27.0 ms, wasmtime 66.9 ms**; the native front cost is the module step |
+
+The native module step is `vs-aot --build`'s cache hit, 19.9–27.9 ms measured alone (it hashes the toolchain's inputs
+and the module on every call), plus the dlopen and binding of the program's object. wasmtime maps its `.cwasm` in
+2.9 ms. Nothing memoises the native object's path past vs-aot: such a memo would outlive a change to the toolchain id's
+inputs that vs-aot itself would notice.
+
+**The trap's text differs:** wasmtime stops ``mt`` at its 64 MiB wasm stack: ``call stack exhausted``, after a 19-frame
+``wasm backtrace`` (1,082 B). Natively, the guest thread's stack is 1 GiB (VS_LOAD_STACK_MB), so the program reaches a
+wasm ``unreachable`` first: ``vs-mesh: crash: main trapped: wasm trap: wasm \``unreachable\` instruction executed``. Both
+exit 134. With no backtrace in the native text, vs.main's ``trap-frames``reads nothing, so it adds nothing. This is the
+native engine's own gap, the one the``vs run`` section records (``vs-load: trap: unreachable` on one thread). It is not
+the mesh's.
+
+`aot/out/embed-ab --cold` (wasm-tools 1.263.0, `/home/user/valuescript/term/hosts/c/vs-embed`): **ROWS MATCH**,
+11:33:20–11:33:26 AM ET.
+
+**A/B through `aot/out/vs`** against `bin/vs`. Settings: VSROOT unset, a private VS_AOT_CACHE, XDG_CACHE_HOME and
+TMPDIR under `.work/ab`, VS_COMPILE_CACHE=0, VS_LIB_STREAM=0 and VS_MESH_RUN_CACHE=0, so the bash takes the slow path,
+as the native front always does. The box has 4 CPUs.
+
+The launcher rebuilt the front from the committed seed in 18 min 10 s (12:04:15–12:22:25 PM ET, load up to 27.9: two
+other agents' builds were running). The first attempt, started at 11:33 AM ET, was stopped at its 30-minute background
+bound before the front was published. That front also carries the next section's vs.main change (`vs inspect`), since
+the launcher compiles the tree's sources; the mesh code it runs is this commit's.
+
+| argv                              | bash                                           | native                                        | compared                                                                                                                                   | ended (ET), load |
+| --------------------------------- | ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| `mesh mh.vs --workers 2 -- a --b` | rc 0, 215.7 s (first: the bash built vs-embed) | rc 0, 259.1 s (first: builder, core, program) | stdout and rc **equal**; stderr equal except the bash's 5 lines building `term/hosts/c/vs-embed` (its first use in this worktree)          | 12:30:20, 21.1   |
+| `run mh.vs a --b` (default mesh)  | rc **1**, 8.6 s                                | rc 0, 6.5 s                                   | stdout equal; stderr equal except the bash's two lines after the program: `line 4466: $!: unbound variable`, `line 1: t: unbound variable` | 12:30:35, 22.4   |
+| `run mt.vs` (default mesh)        | rc **1**, 10.0 s                               | rc 134, 112.7 s (first: its objects built)    | stdout (`before`) equal; stderr: the trap text as above (the native line against wasmtime's backtrace), then the bash's same two lines     | 12:32:38, 22.4   |
+
+The bash's rc 1 is the frozen-script defect recorded in the section below (scripts/vs-wasm-leg:4466, `wait $!` under
+`set -u`). It was re-derived here on the same lines: the program's own answer is rc 0 for `mh` and 134 for `mt`, which
+is what the native front exits with. The comparison is against the program's own output and exit code.
+
+`vs test -v main_hosts_test` through `aot/out/vs` (its mesh pin: the embed host's argv) WALLED twice at the runner's 180 s compile bound (12:32:51–12:36:12 and 12:36:32–12:39:55 PM ET, load 19–22). The same file compiled by `aot/out/vs compile` with no bound took 738 s (12:40:05–12:52:23 PM ET, load 15–20), and its module, run by `vs-aot`, answered **9 passed, 0 failed** (12:52:24 PM ET). The bound was left as it is.
 
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 
