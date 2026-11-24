@@ -588,8 +588,8 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
                   (and a (str/starts-with? a "-X")) (clj-refuse a "P31" "an exec function from a clj lib runs through the sister — the execution family owns it (Phase 3)")
                   (and a (str/starts-with? a "-T")) (clj-refuse a "P33" "tool mode is a delegation to an external clojure in stock's world; inside the vs embedding there is no external -T")
                   (and a (str/starts-with? a "-M") (not= a "-M")) (clj-refuse a "P34" "aliases on -M are inputs to the deps basis; the vs shell performs no resolution — the resolver family owns it")
-                  (= a "-M") (clj-main ctx (vec more) [])
-                  :else (clj-main ctx (vec args) []))]
+                  (= a "-M") (clj-main ctx (vec more))
+                  :else (clj-main ctx (vec args)))]
           (if verbose (assoc r :verbose (describe-edn ctx)) r))))))
 
 ;; ── the verb table (cli_entry) ───────────────────────────────────────────────────────────────────────────────────────

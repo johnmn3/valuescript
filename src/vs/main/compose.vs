@@ -51,8 +51,8 @@
   [ctx p]
   (fs/absolute (:pwd ctx) p))
 
-(defn- file? [ctx p] (fs/file? (path ctx p)))
-(defn- directory? [ctx p] (fs/directory? (path ctx p)))
+(defn file? [ctx p] (fs/file? (path ctx p)))
+(defn directory? [ctx p] (fs/directory? (path ctx p)))
 
 (defn read-source
   "The bytes of the file at `p`, or nil."
