@@ -5,6 +5,23 @@ Last updated 2026-11-24, 12:35 AM ET (`vs` natively end to end, the section belo
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
 
+## Packaging measurements: a native binary that is also a jar (2026-11-24, this box, OpenJDK 21.0.13, load 0.6)
+
+For BUILD-CUTOVER §5b (C10). A 16-line C program (`printf` of its argument count, exit 7) built with `cc -O2`, and a jar
+whose `Main-Class` (`Hand`, 9 lines) runs the jar's own file as a program (`ProcessBuilder(self, args…).inheritIO()`,
+then `System.exit` with its code), concatenated: `cat native hand.jar > vs.jar`. The one file is both:
+
+- **run directly** (`./vs.jar a b`): the native program — `native launcher, 2 args`, exit 7 — in **2 ms**;
+- **`java -jar vs.jar a b`**: the JVM starts, reads the jar (its zip reader finds the central directory from the end,
+  past the native bytes), and `Hand` runs the same file natively: the same output, exit 7 passed through, **62–69 ms**
+  (3 rounds; 62–64 ms with `-XX:TieredStopAtLevel=1`). That is the JVM's own start: no manifest attribute runs anything
+  before it. On Java 22+ the hand-off could `execv` through the FFM API (the JVM replaced, not a waiting parent); not
+  measured here (Java 21's FFM is a preview).
+
+The interpreter tier's and Endive's costs cited beside it in §5b are this file's: "Interpreter tier (M6)" (`p.wasm`
+interpreted 203–288 ms, native 21–40 ms, wasmtime 32–62 ms; ModI 1.31–1.36 s, the builder's IR 6.1 s) and "Interpreter
+— not broken" (`p.wasm` `_start`: Endive AOT 476–556 ms, Endive's interpreter 6,654–7,051 ms on HotSpot 21).
+
 ## `vs` runs natively end to end: the C launcher, the self-rebuilding front, its seed (12:29–12:35 AM ET, 2026-11-24)
 
 On the merged tree (vs.main groups 3–4 `1217521b2a`, the UI hosts `23f7a39ad5`): `aot/out/vs` (aot/vs.c) with its front
