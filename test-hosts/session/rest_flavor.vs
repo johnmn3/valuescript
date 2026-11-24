@@ -16,7 +16,10 @@
    number of args (n)\", rows 3 and 10 answered [1 2 3], 19 [:v2b 1 3], rows 4, 6, 9, 11 trapped (no answer); `linked`
    row 2 trapped; `defined` and `installed` answered. On the first probe of the flavor (image aad0f92de62849c2) every
    `defined` row trapped `\\x01vauser/<name>`: under `lazy` the packed call's private leaf reached no pending definition
-   (boot.vs $ses_nmatch, now taught the leaf). Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
+   (boot.vs $ses_nmatch, now taught the leaf). `linked-callers` holds a linked rest defn RAW for its LINKED callers (they
+   pack): with linked names WRAPPER (image 140bbf65cb014710) it answered [:seen (nil)]. `linked` row 2 is THE OPEN GAP,
+   red on probe3 and on the RAW-for-linked flavor alike: a session caller compiled raw against a linked rest name, called
+   after a session request redefined the name. Prints `HOST-TEST: session checks=N pass=P fail=F`; exit 0 only
    at F = 0 and N > 0."
   (:require [vs.host :as host]
             [clojure.string :as str]))
@@ -95,6 +98,15 @@
    ["(println \"CHK\" 3 (run t2))" "[:new 3 (1 2)]"]
    ["(println \"CHK\" 4 (apply vs.core/vs-disj #{1} [5 6]))" "[:new 1 (5 6)]"]])
 
+;; a linked rest defn redefined, called by its LINKED caller: vs.macros/readFusionFlags (the image's own body, compiled
+;; by a file mint with the def-index's va: marks) calls `(-obj)` packed — its record: `i32.const 0 · call r.bn ·
+;; global.get "seq-rest" · call u.d1 · global.get "vs.macros/-obj" · call u.d1` — through THE LINK's :redef route
+(def linked-callers
+  [["(ns vs.macros)"]
+   ["(defn- -obj [& kvs] [:seen kvs])"]
+   ["(ns user)"]
+   ["(println \"CHK\" 1 (pr-str (vs.macros/readFusionFlags nil)))" "[:seen nil]"]])
+
 (def installed
   [["(defn u1 [] (java.util.Arrays/asList 1 2 3))"]
    ["(println \"CHK\" 1 (some? (u1)))" "true"]
@@ -143,7 +155,8 @@
 (let [[embed img work bundle] *command-line-args*
       rs (concat [(scenario embed img work "declared" declared nil)
                   (scenario embed img work "defined" defined nil)
-                  (scenario embed img work "linked" linked nil)]
+                  (scenario embed img work "linked" linked nil)
+                  (scenario embed img work "linked-callers" linked-callers nil)]
                  (when bundle [(scenario embed img work "installed" installed bundle)]))
       n (reduce + (map first rs)) p (reduce + (map second rs))]
   (println (str "HOST-TEST: session checks=" n " pass=" p " fail=" (- n p)))

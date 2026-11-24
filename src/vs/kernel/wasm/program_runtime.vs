@@ -92473,8 +92473,9 @@
      ;; for Clojure's [1 2 (3)], and a nine-arg caller of a nine-param defn threw "Wrong number of args (9)" (MEASURED
      ;; 2026-11-24 on the :redef dev image of /home/user/R/probe3, one request a form). Each name's flavor is fixed ONCE,
      ;; at its first rest mark, and never changes:
-     ;;   RAW — the name already carried va: (a bundle install's REST bit, an earlier request's def): the raw row in the
-     ;;     public Var and every caller packs, as before; installed callers were compiled packed, so they keep working.
+     ;;   RAW — the name already carried va: (a bundle install's REST bit, an earlier request's def) or the running image
+     ;;     binds it (a linked form): the raw row in the public Var and every caller packs, as before; installed and
+     ;;     linked callers were compiled packed, so they keep working.
      ;;   WRAPPER — no mark before this one (vp:+name set, $vp_first): earlier requests may hold raw callers, so the raw row
      ;;     is published under the private leaf 0x01"va"+name ($vp_publish) and a 'vfn ' over it (six fixed for a wide
      ;;     defn, c-1 else) in the public Var; a packed call takes the leaf ($va_call), a read of the name is the Var's
@@ -92489,19 +92490,28 @@
        (wasm/when (wasm/zero? (ses_flavor)) (wasm/return 0))
        (wasm/not= (vars/vr-find-str (vp_key nm)) 0))
      ;; the name's first rest mark under THE SESSION: called just before va:+name is set — no va: yet makes it WRAPPER
-     ;; A LINKED form (a name the running image binds, $fn_fi) carries no va: here — the image's own marks are the build's,
-     ;; not this registry's — and is WRAPPER: its callers expect a complete fn in its Var. MEASURED (2026-11-24, the :redef
-     ;; dev image of /home/user/R/probe3, before this flavor): a session caller `(defn t1 [] (vs.core/vs-disj #{1 2 3} 1
-     ;; 2))` was compiled RAW (u.d3, no pack) and answered #{3} through the image's member, which packs a REST-shaped image
-     ;; fn's raw args; after `(defn vs-disj [coll & ks] …)` in vs.core, a later request, published the raw row, t1
-     ;; trapped `unreachable` — and a :redef image's own callers of a rest def apply its Var's value to raw args (boot.vs
-     ;; $lk_dredef's D10-59 route, redef-apply-rest through $calln)
+     ;; A LINKED form (a name the running image binds, $fn_fi at some arity 0 … 8) is RAW: its LINKED callers — the image's
+     ;; own bodies, compiled by a file mint with the def-index's va: marks — call it PACKED through THE LINK's :redef route
+     ;; (apply-value-n of the Var's value). MEASURED (2026-11-24, probe dev image 140bbf65cb014710, WRAPPER for linked names):
+     ;; after `(defn- -obj [& kvs] [:seen kvs])` in vs.macros, the linked `(vs.macros/readFusionFlags nil)` — whose record
+     ;; reads `i32.const 0 · call r.bn · global.get "seq-rest" · call u.d1 · global.get "vs.macros/-obj" · call u.d1` —
+     ;; answered [:seen (nil)] (packed twice); probe3 and Clojure [:seen nil]. A SESSION caller of a linked rest name is
+     ;; compiled raw (the name carries no va: here) and the member's by-name route packs it for the image's body; once a
+     ;; session request redefines the name RAW, that caller passes raw args to the raw row — the open gap, as before this
+     ;; flavor (`(defn t1 [] (vs.core/vs-disj #{1 2 3} 1 2))` traps after vs-disj [coll & ks] is redefined)
      (wasm/defn- vp_first {:return :none} [nm]
-       (wasm/when (wasm/<=u nm 65535) (wasm/return))
-       (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return))
-       (wasm/when (wasm/zero? (ses_flavor)) (wasm/return))
-       (wasm/when (vars/vr-find-str (va_key nm)) (wasm/return))   ;; marked before: RAW, for good
-       (wasm/drop (vars/vr-set (intern_leaf (vp_key nm)) (cbox_i32 1))))
+       (wasm/let [i 0]
+         (wasm/when (wasm/<=u nm 65535) (wasm/return))
+         (wasm/when (wasm/zero? (kernel/string_is_string nm)) (wasm/return))
+         (wasm/when (wasm/zero? (ses_flavor)) (wasm/return))
+         (wasm/when (vars/vr-find-str (va_key nm)) (wasm/return))   ;; marked before: RAW, for good
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/> i 8))
+             (wasm/when (wasm/>= (fn_fi nm i) 0) (wasm/return))   ;; linked: RAW, for its linked callers
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br l)))
+         (wasm/drop (vars/vr-set (intern_leaf (vp_key nm)) (cbox_i32 1)))))
      ;; $lr_publish's value $v for name $nm: a WRAPPER-flavored single-arity rest defn's row closure is published under its
      ;; private leaf (and its arm, $redef_arm) and answered as the 'vfn ' the public Var holds; anything else as it is
      (wasm/defn- vp_publish [nm v]
