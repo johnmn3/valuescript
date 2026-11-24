@@ -2342,3 +2342,18 @@ unset), so nothing changes for a program that does not ask.
 - **Next unit, named:** split the ~0.5 s a chunk between the chunk's construction (line-range over the leaf) and its
   hand-off to a worker, then the shape the note names — chunks as [lo hi lim] numbers, the leaf an operand of the chunk
   fn's twin. After that the row itself (1.75 us against the row fold's ~0.18 us a row: the raw probe leg).
+
+### Nov 23, 8:55–9:05 PM ET — stream 4 item 4: up1_ns_reflection no longer walls on its compile; it trips at run
+
+- **The compile bound was the library stream never kept.** Under `vs test` the composed program (the REPL engine in
+  front of the test, a `^:vs/repl` ns) walls its 60 s compile bound before the step that keeps the library stream, so
+  no run ever served it (two walls today, load 0.7 and 5). A plain `vs compile` of the test file (no bound) minted it
+  once: 217 s, `libraries kept for the next compile: …/lib-stream/56d871728865cfc1e6579a03`. `vs test` then compiled
+  served: 52 s in all.
+- **Then it trips at run:** `WALLED(run: form 1052 vs.core/eve-vector-raw)`; the program run directly (the minted
+  module) reads `RUN-TRIP form 1031 vs.core/eve-vector-raw`. That trip is a known class, written down in core.vs
+  (FRFOLD, 2026-11-15): a closure environment of 7 slots or more goes through vs-vector -> eve-vector-raw, which is
+  unbound in a compiled program. A form of the composed REPL program makes such a closure. Not fixed here; the next
+  step is the form (1031's source) and then the producer — bind the row in programs, or keep a wide environment off
+  vs-vector — not a workaround at the one site. Tree: the branch at 5826fd6020 (REPL source with 21a7b4fdd8), CP17's
+  pair, cohost not involved.
