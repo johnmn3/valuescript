@@ -3941,3 +3941,98 @@ message (543a9020ac) and this log at 11:09 — corrected here. The rule I broke 
 re-derived before it is fixed; I fixed the first from one log line.
 **NAMED, NOT FIXED (toolchain):** a harvested form that frames a closure another form holds gets a span-less
 record, caught only at the link. Until it is fixed, the text's seal (one SHA-256 of the file) stays in the fold.
+
+## Nov 24, 1:05–3:20 PM ET — CP19 PAIR LANDED, NOT VALIDATED: steps 1–5 handed off (they need load ≤ 8)
+
+Branch `cp19`, source commit 9c24ffcd3a (CP19 item 3's closure edit: StrictMath.vs and Math.vs back in
+toolchain/eve-closure.txt, 130 sources). This commit banks the nine landed files and kernel.wasm only: **no eve records
+are in it** — the closure names Math/StrictMath and `records/` holds no java.lang.Math or StrictMath record until step 2
+below runs. Box: 4 cores, shared by other agents, load 13–27 throughout.
+
+**Disk.** The first speed gate's "cannot compile" was the root filesystem full (244 KB available; 69 GB used of 252 GB
+by the box's worktrees, the mount's reservation holding the rest), not a pair defect — this landing's own work dirs were
+under 200 MB. Free space came back to ~830 MB with nothing deleted by me, then 12 GB after the coordinator freed
+finished worktrees (9.1 GB at 3:20 PM ET).
+
+**The landing.** Kernel rebuilt: kernel.wasm `6cc7602c7d4de711`; runtime.wasm `cba89232` unchanged. byform-link: the
+template from records 1,877,144 B sha 52a0fe31406c0dd2 in 368 s (01:05:14 PM ET), pairlink 221 s, done 01:15:47 PM ET.
+byform-land (re-run over the same link, 1:25:18–1:34:29 PM ET, 9 m 11 s, load 17.8 → 14.6):
+builder `cdacfd502aad9537` 17,738,301 B (6,861 members, imports wasi 22), core `9de0605374856676` 3,297,032 B (7,508
+functions, 4,183 rows); SYMTAB-VERIFY OK both; `SPEED-GATE: new cdacfd502aad9537 16.86 s · previous a1e26109de831770
+18.75 s · ratio 0.90 (tolerance 1.034) -> PASS`; prime images 106.9 s / 19.1 s, attach-sourcemap tool 158.0 s. The nine
+files copied into src/vs/kernel/wasm/ (the two .vimg are untracked); `check-unresolved-callees`: sites 1,086 · names 48
+· allowed 1,086 · stale 0 → CLEAN (95 s), `.unresolved-callees` unchanged.
+
+**Named tests (`bin/vs test`, one at a time, 1:42–2:11 PM ET, the default 60 s wall).** 19 PASS: fold_site 32 s,
+d2_stream_alloc 419 s, reduced_tag_tally 77 s, retire_class15_proof 36 s, aget_inline 23 s, tatwd_u2_kernel_rows 42 s,
+tatwd_u3_view 70 s, auto_par_scan 51 s, reduce_range_long 27 s, nested_anon_fn 22 s, small_vector_tuple 48 s,
+door_tuple 37 s, with_redefs_reaches_callers 23 s, qualified_macro_heads 24 s, linear_accumulator 46 s, line_chunk 38 s,
+declared_rest_call 25 s, b1_binary 31 s, b1_text_utf16 41 s (load 16–24). small_vector_tuple and door_tuple were red on
+CP18 (door_tuple 38/4) and are green. 9 WALLED their 60 s compile (load 16–21): splice_real_site, fold_par, bit_door,
+tatwd_d3_bars, analyzer_nonascii_name, pscr_agg, raw_array, native_reduce, byte_row.
+
+**The 9 walls re-derived** (`VS_TEST_TIMEOUT=600` — a measurement; the 60 s verdict stands, the wall is not raised;
+2:17–2:44 PM ET; wall = compile + run): byte_row PASS 248 s (load 22.3 → 21.7), splice_real_site PASS 195 s (21.7 →
+14.7), fold_par PASS 396 s (14.7 → 16.1), bit_door PASS 119 s (16.1 → 14.4), tatwd_d3_bars **FAIL 75/1** 120 s (14.4 →
+13.0), analyzer_nonascii_name PASS 141 s (13.0 → 20.7), pscr_agg PASS 101 s (20.7 → 18.2; 166/1 on CP18), raw_array
+PASS 183 s (18.2), native_reduce PASS 129 s (18.1). **byte_row's compile alone (`bin/vs compile`): 276 s at load 21.6 →
+22.3, against its 60 s wall.** Eight of the nine are load walls; four of them (splice_real_site, fold_par, bit_door,
+tatwd_d3_bars) passed at 60 s on CP18 at load 1–2.
+
+**tatwd_d3_bars 75/1 — PRE-EXISTING (coordinator's ruling; probe pair 8 read 75/1, CP18 73/3, no pair has read 76/76).**
+The row: `a-view-mapcat-stops-at-the-quota`, `(is (< a (* 1024 1024)))` (test/vs/tatwd_d3_bars_test.vs:136); its
+producer core.vs `prog-h-xv-resume` (core.vs:7752; its record records/vs.core/prog-h-xv-resume is in the tree — not a
+phantom). Bytes for the first output of `(sequence (mapcat (fn [_] (range n))) [1 2 3])`, probe cp8/cp19-d3q.vs, fresh
+`bin/vs run` (allocation counts are load-independent):
+
+    n          bytes        (bar 1,048,576 B; CP17 59,165,408 B)
+    1,000      47,136
+    10,000     133,232
+    100,000    4,822,960    (first run)
+    100,000    2,713,008    (second run)
+
+The bytes grow with n: the quota does not stop the inner expansion. Its fix is a CP20 unit (the coordinator's).
+
+**Does the dev image ship with the pair? No.** procedure.md §3's copy step is the nine files; §1: the dev image is the
+`:redef` link of the landing's records, "made once per landing and shared by every lane on the box, never per change.
+The shipped pair stays `:direct`." scripts/vs-wasm-leg's macro_image takes `<pair dir>/valuescript-dev.wasm` only "when
+a landing ships it" (no procedure step does), else links one per box into
+`~/.cache/vs-hosts/dev-image/<pair sha16>-<HEAD:records sha16>/`. Committing records changes HEAD:records, so the next
+compile on the box links a fresh one.
+
+**Step 1 — the dev image: KILLED at 2x its price, diagnosed, not re-run.** cp8/cp19-devimg.sh (vs-wasm-leg's
+macro_image_link by hand), key `cdacfd502aad9537-5f3a742172b3213c`, 2:54:09 PM ET, load 19.2: linkstream rc 0 31 s
+(13 runs, 6,962 definitions, 7,499 modules, all.rec 2,114,983 B); preflight bytes layer EQUAL; KERNEL_KEYSTREAM=1
+kernel 6cc7602c; the template built 1,877,144 B sha 52a0fe31406c0dd2 in **905 s**; `STOP link-redef: ran 1048s, past 2x
+its ledger price (524 s)` at 3:12:08 PM ET, load 22.8. Diagnosis: the SAME template, byte for byte, as this landing's
+`:direct` link built at 01:05 PM ET in 368 s — 2.46x the wall for identical inputs and output. The difference is the
+box: load 24–27 on 4 cores right after (another agent's probe link `wasmtime compile` at /home/user/w/bnB-probe,
+agent-a8007bbb's windowed compiles, a vs-session run, a clj-kondo commit; earlier another eve-mint at
+/home/user/w/bn-evemint). Contention, not a defect; the guard did its job.
+
+**HANDOFF — steps 1–5, on THIS pair (no relink), one heavy job at a time, at load ≤ 8:**
+
+1. `bash specs/fold-fix/cohost-parfuse/cp8/cp19-devimg.sh` — the dev image (link-redef row 524 s; the guard kills at
+   1,048 s). Its key moves with HEAD:records: run it before any records commit, as step 2 expects.
+2. `bash specs/fold-fix/cohost-parfuse/cp8/cp19-eve.sh <work>` — `toolchain/eve-mint toolchain/eve-closure.txt records`
+   (130 sources, family replaced, `library`) on that image; `records.py check` stale 0 · doubled 0; `served-stream
+   records` → eve.vsrb; the bundle installed alone (`inst` + `quit`, vs-embed `--exec-load abi … session lazy macros`),
+   counting L rows, `ran-trapped` and E rows. Bar: 0 ran-trapped, 0 E. Commit the eve records with its receipts.
+3. test-hosts/session/rest_flavor.vs 40/40 on that image. Its host is `vs-aot --host --inherit-env --dir /::/
+   rest_flavor.wasm <vs-embed> <dev image> <work> [<bundle.vsrb>]`; `vs-aot` is NOT built on this worktree
+   (spike/chicory-selfhost/aot/out holds only build and builder-ab): `cc -o out/build build.c && out/build` there
+   first (an earlier build on this box: 26.7 s). vs-term's bridge serves net/fetch/timer only, not `:proc`.
+4. The quick smoke (`bash bench/geomean/quick-smoke.sh cp19`, compared with bench/geomean/quick-compare.py).
+5. Vanilla: `bin/vs mesh specs/fold-fix/probes/vanilla_main.vs --workers {1,4} -- <v500k> 20000 phases`, 1 worker = 4
+   workers = cfast. CP18's v500k (answer hash 9259dd6c5f124c92) is NOT on this box; the box's file (500,000 rows,
+   6,853,100 B, in the landing agent's scratchpad cp19/data/) has cfast answer hash aa07311aaafc1e75 (cfast 23 ms, 4
+   workers). Without it, `node bench/1brc/generate.js --rows 500000` makes a new (unseeded) file and cfast answers it.
+
+A red from steps 2–5 is re-derived and reported, not committed over. The other drivers: cp8/cp19-named.sh (the 28),
+cp8/cp19-rewall.sh (the 600 s re-derivation).
+
+**CP20's list:** tatwd_d3_bars' quota unit (prog-h-xv-resume lets the inner expansion grow with n, the table above); the
+eve re-vendor 8e46085 (re-apply 133dc5382e; closure edits per the 4:10 AM ET entry; family re-minted); vs.wasm.encode's
+two ops (wasm/global-set, wasm/atomic-rmw-sub in src/vs/wasm/encode.vs, then records/vs.kernel.wasm.mesh by
+kernel-records); the session pin-leak patch (session-trip-unpin.patch, 1b6cfea142, reviewed against rule 12 first); the
+symbol class; the fold lane's handoff/ patches.
