@@ -5967,6 +5967,71 @@
                                     (-fnth detail 5))
                          (-fnth detail 6))))
 
+;; THE MERGE'S TABLE (F5 P2 on the direct fold site, 2026-11-24; core.vs prog-h-fold-site-m). For the defn FORM of a
+;; merge this grammar reads (-agg-merge-extract) whose every field combines the incoming entry's same field with the
+;; stored one and takes the incoming one for a new key (operand and INI both :entry), at most 7 fields: the form that
+;; opens its scratch table, (vs.ThreadUnsafePscr/open! nf shape 2 spec-lo spec-hi) — the combiner bytes -agg-pack packs,
+;; flags 2 so promotion builds vectors of Longs, the written merge's own values. Else nil: the site keeps its RF.
+;; It admits nothing else: the site calls absorb! on what its units answer, and absorb! refuses, whole, any map it does
+;; not read (program_runtime.vs pscr_absorb).
+(defn- -agg-merge-entry-all? [ops inis]
+  (let [n (vs.form-runtime/formCount ops)]
+    (loop [i 0]
+      (if (< i n)
+        (let [o (-fnth (-fnth ops i) 1)
+              v (-fnth inis i)]
+          (if (if (reader-keyword? o) (if (-kw-is? o "entry") (if (reader-keyword? v) (-kw-is? v "entry") false) false) false)
+            (recur (+ i 1))
+            false))
+        true))))
+;; the clojure.core names the merge grammar reads by their bare spelling: the FUNCTIONS (f6-merge-core-fns) and the
+;; binding forms (f6-merge-core-forms). The site checks no def, refer, macro or with-redefs mark of its unit takes one
+;; (analyzer.vs f6-direct-merge-names-core?), and no parameter of the merge or of its fn may be named as one.
+(defn f6-merge-core-fns []
+  ["reduce-kv" "get" "assoc" "nth" "min" "max" "+" "unchecked-add" "bit-or" "bit-and"])
+(defn f6-merge-core-forms [] ["if-let" "fn" "let" "if"])
+(defn- -agg-merge-params-plain? [parts]
+  (let [nms (-make-vector (loop [i 0 a (-as-accum (f6-merge-core-fns))]
+                            (if (< i (vs.form-runtime/formCount (f6-merge-core-forms)))
+                              (recur (+ i 1) (-acc-push a (-fnth (f6-merge-core-forms) i)))
+                              a)))
+        body (-fnth parts 2)
+        f (if (if (vs.form-runtime/isList body) (> (vs.form-runtime/formCount body) 1) false) (-fnth body 1) nil)
+        fp (if (if (nil? f) false (vs.form-runtime/isList f))
+             (if (reader-symbol? (-fnth f 1)) (-fnth f 2) (-fnth f 1))
+             nil)
+        hit? (fn [ps]
+               (if (if (nil? ps) false (vs.form-runtime/isVector ps))
+                 (loop [i 0]
+                   (if (< i (vs.form-runtime/formCount ps))
+                     (let [x (-fnth ps i)]
+                       (if (if (reader-symbol? x)
+                             (loop [j 0]
+                               (if (< j (vs.form-runtime/formCount nms))
+                                 (if (-val-eq (reader-symbol-name x) (-fnth nms j)) true (recur (+ j 1)))
+                                 false))
+                             true)
+                         true
+                         (recur (+ i 1))))
+                     false))
+                 true))]
+    (if (hit? (-fnth parts 1)) false (not (hit? fp)))))
+(defn f6-merge-open-form [form]
+  (let [parts (-agg-defn-parts form)
+        x (if (nil? parts) nil (if (-agg-merge-params-plain? parts) (-agg-merge-extract parts) nil))]
+    (if (if (nil? x) true (reader-keyword? x))
+      nil
+      (let [ops (-fnth x 4)
+            nf (vs.form-runtime/formCount ops)]
+        (if (if (> nf 0) (if (> nf 7) false (-agg-merge-entry-all? ops (-fnth x 5))) false)
+          (let [words (-agg-pack ops)]
+            (-make-list (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 (-agg-pscr "open!")) nf)
+                                                                    (-list3 (vs.reader-host/sym "prog-h-tuple-shape" "vs.core") nf 5))
+                                                         2)
+                                              (-fnth words 0))
+                                   (-fnth words 1))))
+          nil)))))
+
 ;; the stage chain re-applied to a remaining source (the deopt continuation)
 ;; the promoted map with the generic step's values: the table opens with flags bit1, so to-persistent! builds each value
 ;; as a vector of Longs in the kernel (pscr_promote_core), key order as the assoc chain's. A tuple stands for a vector in

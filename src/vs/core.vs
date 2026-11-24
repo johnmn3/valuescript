@@ -18150,6 +18150,55 @@
                   (frame-slot-offset r 0)
                   (recur (prog--next us) r))))))))))
 
+;; THE MERGE THROUGH THE TABLE (F5 P2 on the direct fold site, 2026-11-24). The site's RF is a merge the aggregation
+;; grammar reads (macros.vs -agg-merge-extract: each incoming entry combined field by field with the entry of its key —
+;; min, checked +, max … — or stored as it is when the key is new), and INIT is an empty plain map: then the partials
+;; are merged into ONE scratch table on the caller (vs.ThreadUnsafePscr/absorb!, a probe and nf raw combines an entry)
+;; and the map is built once at the end (to-persistent!: vectors of Longs, the written merge's own values).
+;; kit = [open absorb promote close], closures the SITE wrote over the table's rows (analyzer.vs f6-direct-engine).
+;; Everything the table does not take is the written form's:
+;;   - INIT not an empty plain map with no metadata, or no table to claim: the engine with RF, as before;
+;;   - a partial absorb! refuses whole (0: a non-string or escape-led key, a value that is no vector of nf Longs — a
+;;     Double's chunk, a deopted chunk's other shapes — a table that cannot grow) or that is no plain map: the table
+;;     so far becomes the accumulator (INIT itself while nothing is in it) and RF merges this partial and every later
+;;     one — the written reduce from that point, no unit run twice;
+;;   - a checked + that overflows inside a partial (absorb!'s 2: entries before it are merged): the table is dropped
+;;     and the site runs as written (rerun), which throws what the written merge throws;
+;;   - a unit's deopt or exception: the engine's own protocol, unchanged.
+;; An answer with no entry is INIT (the written merges answered their first operand each time).
+;; WHY (MEASURED, probe pair R1c builder cdacfd50, probes/gen/site_cost.vs, v500k in 25 chunks): the 25 merges
+;; 225-260 ms with the accumulator already written in place (F6 LIN) — 9 ms a 407-entry merge, each entry a lookup,
+;; a closure call, a new vector and a transient write; they run on the caller, so at 4 workers they are half the fold.
+;; Rule 12: the table is the ThreadUnsafe scratch of this one call on the caller's thread — opened here, closed in the
+;; finally, named by nothing that outlives the call. Units open and close their own frames inside their joins (LIFO).
+(def prog-h-fold-dirty (prog--atom--1 (rt-nil)))   ;; an object no program holds
+(defn prog-h-fold-site-m [rf slice-fn slices init rerun kit]
+  (if (if (prog-h-lin-map? init) (if (= 0 (rt-count init)) (rt-nil? (prog--meta--1 init)) false) false)
+    (let [tab (rt-call0 (prog--nth--2 kit 0))]
+      (if (rt-nil? tab)
+        (prog-h-fold-site rf slice-fn slices init rerun)
+        (try
+          (let [absorb (prog--nth--2 kit 1)
+                promote (prog--nth--2 kit 2)
+                r (prog-h-fold-site
+                    (fn [acc m]
+                      (if (rt-ident? acc tab)
+                        (let [a (if (prog-h-lin-map? m) (rt-call2 absorb tab m) (rt-nil))]
+                          (if (rt-ident? a tab)
+                            tab
+                            (if (rt-nil? a)
+                              (let [p (rt-call1 promote tab)]
+                                (rt-call2 rf (if (= 0 (rt-count p)) init p) m))
+                              (prog--reduced--1 prog-h-fold-dirty))))
+                        (rt-call2 rf acc m)))
+                    slice-fn slices tab rerun)]
+            (if (rt-ident? r tab)
+              (let [p (rt-call1 promote tab)]
+                (if (= 0 (rt-count p)) init p))
+              (if (rt-ident? r prog-h-fold-dirty) (rt-call0 rerun) r)))
+          (finally (rt-call1 (prog--nth--2 kit 3) tab)))))
+    (prog-h-fold-site rf slice-fn slices init rerun)))
+
 ;; ══ THE FILE RANGE + DEFERRED TEXT (W7, Landing E) ═══════════════════════════════════════════
 ;; A file-range is the bytes [off, off+len) of one regular file, held as a struct of the
 ;; LineRange genus: [path stamp off len], stamp the vector [dev ino size mtim] read from the

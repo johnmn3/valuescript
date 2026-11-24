@@ -91723,10 +91723,25 @@
      ;; fields at +264+8i) or, when the table's flags declare vector
      ;; values (bit1), as vectors of nf Longs. A validation failure answers
      ;; deopt (0) instead of trapping (O1.2, step 5a).
+     ;; THE MERGE'S ROW (2026-11-24: absorb! is called by the direct fold site's merge, core.vs prog-h-fold-site-m —
+     ;; until now no emitted program called it, macros.vs -agg-admit's "p2-unwired"). Three answers:
+     ;;   tab        the whole map is merged;
+     ;;   0          nothing of this map is stored — the caller merges it as written. Besides the refusals above:
+     ;;              a table that cannot grow; a stored key led by a byte str_key escapes (58, 3..7) — a keyword's
+     ;;              or a number's key form, or an escaped string, each of which pscr_probe would escape a second time
+     ;;              (MEASURED by reading: hm_keys answers STORED keys, the note at knc-vals; a keyword-keyed map was
+     ;;              taken as string keys); a value that is no block; a vector value that is no kernel vector ($seqkind 1) or holds
+     ;;              an element that is no Long ($nkind 0) — pass 2 reads each with lngv, which reads a Double's
+     ;;              truncation and anything else's bytes;
+     ;;   2 (INT32)  entries before this one are merged and this one is not: a checked + overflowed
+     ;;              (pscr_merge_staged_chk, the staged hit dropped), or the frame could not store the key. The
+     ;;              caller discards the table and runs the site as written, which throws what it throws. Before:
+     ;;              pscr_merge_staged, whose checked-+ arm traps, and a trap on probe's 2.
      (wasm/defn pscr_absorb {:export "prog:vs.ThreadUnsafePscr/absorb!"} [tab m]
        (wasm/let [B :- :i32 0 nf :- :i32 0 shape :- :i32 0 flags :- :i32 0
                   ks 0 vs 0 cnt :- :i32 0 j :- :i32 0 i :- :i32 0
-                  key 0 val 0 vb :- :i32 0 k :- :i32 0 fbuf :- :i32 0]
+                  key 0 val 0 vb :- :i32 0 k :- :i32 0 fbuf :- :i32 0
+                  kn :- :i32 0 kc :- :i32 0]
          (wasm/set! B (pscr_frameof tab))
          (wasm/set! nf (wasm/i32-load B :offset 16))
          (wasm/set! shape (wasm/i32-load B :offset 24))
@@ -91738,7 +91753,7 @@
          (wasm/block gd
            (wasm/loop gl
              (wasm/br-if gd (wasm/>= (wasm/i32-load B :offset 4) (wasm/+ (wasm/i32-load B :offset 12) cnt)))
-             (wasm/when (wasm/zero? (pscr_grow B)) (wasm/unreachable))
+             (wasm/when (wasm/zero? (pscr_grow B)) (wasm/return 0))
              (wasm/br gl)))
          (wasm/set! j 0)
          (wasm/block vd
@@ -91749,14 +91764,27 @@
              ;; instead of trapping; pass 1 has stored nothing, so the merge stays all-or-nothing and the
              ;; generic merge redoes the map (and throws whatever it throws) from the site.
              (wasm/when (wasm/zero? (kernel/string_is_string key)) (wasm/return 0))
-             (wasm/when (wasm/= (pscr_key_over (str_flat key) (kernel/string_length key)) 1) (wasm/return 0))
+             (wasm/set! kn (kernel/string_length key))
+             (wasm/when (wasm/> kn 0)
+               (wasm/set! kc (wasm/i32-load8-u (str_flat key)))
+               (wasm/when (wasm/bit-or (wasm/= kc 58) (wasm/bit-and (wasm/>= kc 3) (wasm/<= kc 7))) (wasm/return 0)))
+             (wasm/when (wasm/= (pscr_key_over (str_flat key) kn) 1) (wasm/return 0))
              (wasm/set! val (k_vnth vs j))
              (wasm/set! vb val)
+             (wasm/when (wasm/<u vb 65536) (wasm/return 0))
              (wasm/when (wasm/zero? (wasm/bit-and flags 2))
                (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ vb 256)) 26) (wasm/return 0))
                (wasm/when (wasm/not= (wasm/i32-load vb :offset 260) shape) (wasm/return 0)))
              (wasm/when (wasm/not= (wasm/bit-and flags 2) 0)
-               (wasm/when (wasm/not= (kernel/vec_count vb) nf) (wasm/return 0)))
+               (wasm/when (wasm/not= (seqkind vb) 1) (wasm/return 0))
+               (wasm/when (wasm/not= (kernel/vec_count vb) nf) (wasm/return 0))
+               (wasm/set! i 0)
+               (wasm/block ed
+                 (wasm/loop el
+                   (wasm/br-if ed (wasm/>= i nf))
+                   (wasm/when (wasm/not= (nkind (k_vnth vb i)) 0) (wasm/return 0))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br el))))
              (wasm/set! j (wasm/+ j 1))
              (wasm/br vl)))
          (wasm/set! j 0)
@@ -91777,8 +91805,11 @@
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br fl)))
              (wasm/set! k (pscr_probe B key))
-             (wasm/when (wasm/= k 2) (wasm/unreachable))
-             (wasm/when (wasm/= k 1) (pscr_merge_staged B))
+             (wasm/when (wasm/= k 2) (wasm/return (cbox_i32 2)))
+             (wasm/when (wasm/= k 1)
+               (wasm/when (wasm/= (pscr_merge_staged_chk B) 1)
+                 (wasm/i32-store B 0 :offset 92)
+                 (wasm/return (cbox_i32 2))))
              (pscr_doccommit B)
              (wasm/set! j (wasm/+ j 1))
              (wasm/br sl)))
