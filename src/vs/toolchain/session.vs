@@ -167,7 +167,7 @@
 
 (defn dir? [p] (let [r (wasi/path-filestat p)] (and (not (number? r)) (= (vs.core/rt-str-byte-at r 16) 3))))
 
-(defn- u64 [st k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (vs.core/rt-str-byte-at st (+ k j)))))))
+(defn u64 "the little-endian u64 at byte k of st" [st k] (loop [j 7 v 0] (if (< j 0) v (recur (dec j) (+ (* v 256) (vs.core/rt-str-byte-at st (+ k j)))))))
 
 (defn- dirents
   "acc and the names in one fd_readdir buffer (a 24-byte dirent header — d_next u64 · d_ino u64 · d_namlen u32 ·
