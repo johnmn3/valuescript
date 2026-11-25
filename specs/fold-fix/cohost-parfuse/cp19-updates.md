@@ -765,3 +765,12 @@ which rides CP21 on John's answer.
 - **Next:** the mint's end (about 9:00 AM; the last one took 4,699 s); the universe re-mint if the builder of record
   flips; then rest_flavor, the d3 bars, binary_disk, smoke, vanilla, the museum.
 - **Blocked:** none.
+
+## Nov 25, 8:00 AM ET
+
+- **Moved:** nothing since 7:39 AM. `claude/modest-franklin-h788yi` at `90ba47db2d` (git ls-remote). No new coordinator reply.
+- **Running:** CP20's eve mint on `9fc0e6dbd32dc463`'s dev image, since 7:38 AM ET at load 1.0–1.2. At 8:00 AM: request
+  2,846 of 3,918, **E 0** (measured here). It is past fast_proto (1,080) and moving faster than the last mint.
+- **Next:** the mint's end, its check (and the universe re-mint if the builder of record flips), bundle and install;
+  then the light validation and the museum.
+- **Blocked:** none.
