@@ -888,3 +888,15 @@ rule 12. CP20 stays frozen without it.
   CP19 at about row 117) are not reached yet.
 - **Next:** the museum's end (about 11:25 AM); CP20-SCOREBOARD.md and the LOG entry; the merge.
 - **Blocked:** none.
+
+## Nov 25, 10:56 AM ET
+
+- **Moved:** nothing since 10:34 AM. `claude/modest-franklin-h788yi` at `32efbeac99` (git ls-remote). No new coordinator reply.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.0–1.2. At 10:56 AM: 117 rows (measured
+  here).
+  - Reds, each rc 134 and each the same on `ae806849` (CP19-SCOREBOARD): `reduce_kv m`, `fib_lazy m`,
+    `seq_combinators m` (1 worker).
+  - No new red; every other row has its hash equal and rc 0.
+- **Next:** the museum's end (about 11:25 AM; c22 and the event probes remain); CP20-SCOREBOARD.md and the LOG entry; the
+  merge.
+- **Blocked:** none.
