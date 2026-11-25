@@ -718,3 +718,27 @@ nested_state: the spin is INSIDE ksr-walk (walk-top prints, walk-done
 never does; 6+ CPU-min and counting when killed) — i.e. inside
 ksr-rewrite-site or its callees after the template extracts. rw-post
 traces (writes / state-seq / materialize) riding devlink27 to localize.
+
+## FSM PRODUCER CONVICTED + FIX APPLIED — 2026-11-25 ~14:2x ET (successor seat 2)
+note2 traces on devlink27 (~/ksr-work/t27/fsm-on.log) convict the mechanism:
+the analyzer re-presents EVERY defn as (def name (fn ...)) during its own
+pipeline, and ksr-note-def! is called on the expanded form. For
+museum.fsm-scan/step the re-note reads old-head:defn new-head:def
+busy:false — walk not busy, forms not mx=, so the entry is replaced with
+[q nil [:twice-defined]] and every later template call declines at the
+guard. Survival is timing luck: round (nested_state) and run (fsm_scan)
+got their expansion re-notes while auto-walk-busy was set (their bodies
+engage the walk) and were ignored under the busy rule; steps body engages
+no walk, so its re-note landed unguarded. java.lang.Character shows the
+same defn->def re-note pattern across the board (busy:false) — every
+site-less step defn in any program is exposed.
+FIX (scratch, riding devlink28): a new clause in ksr-note-def! before the
+:else — a re-note whose old form heads defn/defn- and whose new form heads
+def, same qname, is the analyzers own expansion re-presentation, not a
+redefinition; the raw defn form is kept (its params carry the
+destructuring the template reads). Genuine redefinitions (any other head
+pairing, or a second raw defn) still nuke the entry as before.
+nested spin: still open — no rw-post milestone prints, so the loop is in
+one of the four body walkers (all-bound / all-syms / form-has-sym? /
+collect-writes) or the guard span before them; entry traces on all four
+ride devlink28.
