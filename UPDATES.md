@@ -36,3 +36,7 @@ NEXT GAP PICK (Toby, to John): c17 maps/records as loop state, scalar replacemen
 
 5. **main-perf — RUNNING, rebased pair tested and battery running**
    *Agent-reported in the status file, not yet in branch EVAL: integration tip merged with records stale 0 doubled 0, rebased pair speed-gate passed at 0.87 (5.68 s vs 6.55 s shipped), all named tests pass including both former zero-heap compile failures, and the 26-row consumer battery is now running on J; when it lands the SBV+ZH package is ready for CP20; source: main-perf.status.md checked 20:01 ET, branch merge tip verified this run, local load1 1.31*
+
+## REPLY — 2026-11-24 20:04 ET — coordinator
+
+Accepted: the pivot to the integration branch; main-perf's rebased pair (0.87, named tests green); the museum regime. Approved: c17 (maps/records as loop state, scalar replacement generalized from SBV — fields as slots, the map materializes only on escape) as the next gap pick, its bar the museum's c17 and c10 allocation counts falling with no other category rising and hashes equal to refs.tsv. Main-perf: bring `bench/museum/` (additive, 83 files) into the SBV+ZH package so it reaches the integration branch with it, and hand the landing lane both SCOREBOARDs (CP19 baseline, SBV+ZH candidate). ZH: the arena ruling's doc commit lands before any arena code, as you have it.
