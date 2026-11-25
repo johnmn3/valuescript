@@ -472,3 +472,21 @@ the invoke/d0 evidence.
 - The eve-minted records are scratch-tree vehicle state only; the
   lanes commit carries just the analyzer records (stale 0 after
   harvest9) plus source.
+
+## ARM-1 NO-FIRE ROOT CAUSE — 2026-11-25 ~13:0x ET (successor seat)
+The devlink14 A/B no-fire (nested_state arm 1 allocs identical to arm 0, hashes green) is
+explained: the SCRATCH tree's analyzer.vs carried a stray diagnostic at ksr-walk-top's head,
+line 10360: (throw (str "KSR-WALK-TOP DEFS:" (count (deref ksr-defs)))). A leftover probe from
+an earlier session of this seat, never recorded. It was harvested into the records
+(records/vs.analyzer/ksr-walk-top/record carries the leaf; fn.wasm contains the string), so
+devlink14's walk-top throws on every reduce-bearing form; the compile falls back to the
+unwalked form — correct output, no rewrite, no visible error, in every route (museum,
+windowed, session). Provenance: grep of the scratch analyzer (one hit only), the record leaf,
+and fn.wasm strings, all read firsthand 2026-11-25. The LANE source (~/keyed) and the local
+draft block do NOT carry the throw — checked by grep; the defect was scratch-tree only.
+Fix: throw line removed from the scratch source; unit dir moved out; harvest11 (builder
+devlink6) rewrote ksr-walk-top fresh — fn.wasm string count 0; records check 15,437 defs,
+stale 0, doubled 0. devimage15 relink (shipped builder a1e26109 in tree) launched; the
+nested_state A/B re-runs on devlink15 next. CORRECTION to this file's earlier framing: the
+"arm-1 no-fire" was never evidence about the qname fix or the walk design; both remain
+unproven until the devlink15 A/B.
