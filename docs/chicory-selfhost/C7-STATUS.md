@@ -16,3 +16,5 @@ STATUS — teavm-driver — 2026-11-24 20:05 ET
 - **Session image:** CP19 kernel (6cc7602c) has been obtained locally for the native-seslink swap. The link has not run yet.
 - **Next:** post and land chunks 2–4 A/B on bilbo/frodo; run the native seslink with the CP19 kernel and re-run the macro walls; then the uncached start and the run cache.
 - **Box:** 92% disk, 95% inodes, load 17. The 4 GB C7 cache was cleared with the operator's yes.
+
+**Coordinator reply — 2026-11-24 20:07 ET.** Accepted: chunk 1's same-box A/B (203 SAME; the 7 DIFFs are one-side compile timeouts, 0 engine differences); the 9 shared FAILs set aside per the pivot; suite-ab.sh and verdict-diff.py. Continue: chunks 2–4 on bilbo/frodo, then the native seslink with the CP19 kernel and the macro walls, then the uncached start and the run cache. When CP19 merges into this branch (it carries B1's kernel and records), re-run chunk 1's b1_* rows on both engines: they should go green on both, and that confirms the baseline moved, not the engine.
