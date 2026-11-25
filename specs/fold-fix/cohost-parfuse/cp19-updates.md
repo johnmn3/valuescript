@@ -1028,3 +1028,38 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
     - eve's install, then a two-line defmacro, at the plain session's time.
   - C7's main_test and pkt_a6b_fs_arms_test; then the smoke against CP20 and the museum.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:17 PM ET — CP21's light chain: green so far; the pin-leak fix proven against CP20
+
+- **Moved:** nothing new on the branch since `9962d6be9b` (verified with `git ls-remote`). The chain started at 1:56 PM
+  ET, load 0.4–1.9. All re-run here; log `/home/user/cp19-logs/r2/cp21v/chain.log`.
+  - **Bundle** 32,966,060 B, installed alone: L 8,872, ran-trapped 0, E 0.
+  - **The pin-leak proof:**
+    - The plain-session trip `(swap! a (fn [x] (g x)))`, `g` declared and unbound, gives E 1 on both images.
+    - The probes after the trip read current, then min-safe, then readers at min-safe:
+
+      | image | after the trip | one request later |
+      | --- | --- | --- |
+      | CP21 | 11026 · 11026 · 0 | 11321 · 11321 · 0 |
+      | CP20 | 11018 · 10848 · 1 | 11287 · 10848 · 1 |
+
+      On CP20, min-safe stays stuck at the trip's epoch.
+  - **The defmacros after eve's install (CP21)** compile in the plain session's time (analyze + ir + emit):
+
+    | defmacro | after the install | plain session |
+    | --- | --- | --- |
+    | m1 | 0.127 s | 0.148 s |
+    | m2 | 0.152 s | 0.178 s |
+
+    min-safe = current after the install (212,396). This install trips nothing (ran-trapped 0), so the fix is proven by
+    the plain trip above.
+  - **rest_flavor** 40/40.
+  - **The d3 bars:** `d3q` 18,080 / 17,568 / 17,280 / 17,248 B, the same as CP20. tatwd_d3_bars, u2_kernel_rows,
+    u3_view and d2_stream_alloc each pass 1, fail 0.
+  - **binary_disk write:** ok 18, fails 0.
+  - **Vanilla:** 1w = 4w = `1c60cbb677b4f5d6`, CP20's answer.
+- **Running:** C7's main_test and pkt_a6b_fs_arms_test, then eve_disk_test (the known red), then eve's install and the
+  defmacros on CP20's image (the before).
+- **Next:** the smoke against CP20 and the museum against CP20-SCOREBOARD.md; then the LOG entry, the scoreboard and the
+  merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
