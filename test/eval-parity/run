@@ -24,9 +24,12 @@
 #
 # Needs wasmtime on PATH and vs/bin/vs (node). Run it in the background: measured on a 4-core box (2026-10-04), the
 # boot interpreter's bank took 2:49 and the compiled path's check 4:17.
+#
+# VS_EVAL_PARITY_VS names the `vs` whose answers are checked (default vs/bin/vs): the native front's `vs test` names
+# its own command (aot/out/vs), so its eval-parity leg checks the native path, not wasmtime's (BUILD-CUTOVER §5 C7).
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-VS="$(cd "$HERE/../.." && pwd)/bin/vs"
+VS="${VS_EVAL_PARITY_VS:-$(cd "$HERE/../.." && pwd)/bin/vs}"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/cases" "$T/tmp"
 
