@@ -922,3 +922,29 @@ STATUS — C7 seat — 2026-11-25 16:56 ET — the eve DOM/OPFS unit STOPPED at 
 - **Running:** bilbo chunk 2 / frodo chunk 4.
 - **Next:** John's call on eve.atom / thread-host (asked); meanwhile chunks 2 / 4's DIFFs when they land.
 - **Blocked:** the DOM/OPFS unit, on the decision above.
+
+STATUS — C7 seat — 2026-11-25 17:01 ET — eve rebased onto the latest eve main (John's order); for Toby's lane: binary-native's eve work moved bases
+
+- **John (to this seat, ~16:5x ET):** VS has two layers — below eve (adapters so eve runs on VS) and over eve (language-level
+  features, `vs.*`); DOM is exposed as `vs.dom.*` at the language level over eve.dom, not as eve adapters. "We need to
+  rebase on the latest eve and revendor it in … that's part of the deal." Decided with him: this seat carries the
+  vendored branch's eve work onto eve main on a NEW eve branch (no history rewritten), Toby's lane told here.
+- **Moved:** SeniorCareMarket/eve **`claude/c7-eve-on-main` = `1256010b11`** (new; ls-remote): a merge commit with eve
+  `main` `6f52953` and `claude/zealous-lamport-t99phl` `6a67f76` as its parents. eve main was re-rooted 2026-11-24
+  (`49f5f8a`) and shares no history with the branch (git refuses: unrelated); the branch's divergence point is
+  `db0334c` (the old eve main it was rebased onto), used as the merge base. The branch's changes since `db0334c` are 20
+  files — eve.bin (`src/eve/bin.cljc`, `doc/flat/BIN.md`), the 0x28 codec arms (byte-array, js, squint), the VS flat-io
+  root, chunk / map / view / serialize, `bytes_scalar_test`, the eve-bytes fixtures and chunk test, and the vshost
+  crypto / process / region adapters — onto main with ONE conflict, `src/eve/flat/chunk.cljc`'s ns :require (both added
+  requires; both kept). Every other file is main's (eve.atom and thread-host included: the jlog-anchor / swap-vals lines
+  this seat flagged at 16:56 ET were old-main content main changed on purpose since `db0334c` — CORRECTION, direction:
+  a conflict claimed that was not one). **MEASURED** (eve `1256010`, OpenJDK 21, Clojure CLI 1.12.0.1530): `clojure
+  -M:jvm-test -n eve.bytes-scalar-test -n eve.eve-bytes-fixture-test -n eve.flat.chunk-test` **16 tests, 429
+  assertions, 0 failures** (17:00 ET). The merged eve has eve.bin AND eve main's adapters/dom + adapters/opfs.
+- **For Toby's lane (binary-native):** its eve work is unchanged in content and now also lives on eve main's base at
+  `claude/c7-eve-on-main`; `claude/zealous-lamport-t99phl` is untouched. VS will vendor from `claude/c7-eve-on-main`.
+- **Running:** nothing here; bilbo chunk 2 / frodo chunk 4.
+- **Next:** re-vendor VS from `claude/c7-eve-on-main` and re-mint the eve family in the same unit (so the integration
+  branch never carries stale records); then `vs.dom.*` over eve.dom (the headless executor in eve; dom.js's own
+  executor / opfs family deleted).
+- **Blocked:** none.
