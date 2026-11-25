@@ -1,0 +1,8 @@
+vs-record 1
+name clo-8b8de63c21c15212
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:a6f3cf8adae20ffb22525517eb36290fe523d0982f847983233d80ba86df2e4e 4913
+module clo-8b8de63c21c15212 clo-8b8de63c21c15212.wasm sha256:f1a0abee51bec06458e97a73322bd6195fe1a6a44df7e95f6b1f8f4eb581465c 606 kind=1 cid=clo-8b8de63c21c15212 capc=3 argc=0 arity=67
+leaf clo-8b8de63c21c15212 0 "clo-f2e056874fd0d071"
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

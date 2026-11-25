@@ -21,6 +21,12 @@ b0+307 2 7 9 8 98
 b0+309 2 8 18 8 25
 b0+315 2 8 26 8 61
 b0+317 2 8 39 8 60 vs.core/flat-map-key
+b0+527 2 -33 21 -33 29
+b0+532 2 8 39 8 60 vs.core/flat-map-key
+b0+628 2 -36 54 -36 62
+b0+638 2 8 39 8 60 vs.core/flat-map-key
+b0+720 2 -36 41 -36 66 vs.core/flat-off-at
+b0+936 2 8 39 8 60 vs.core/flat-map-key
 b0+1006 2 8 26 8 61
 b0+1010 2 8 62 8 96
 b0+1012 2 8 75 8 95

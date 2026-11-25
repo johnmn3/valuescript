@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/assoc-flat
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:28671490df8c0d16a610d289f7a690c6ace8198e0766b85b48765ff5a4eaaf27 1436
+span sha256:45bd0cd31228389b0689aa64a4eb14364f963c95902bf8816b1d4c4ae98ca05e 1441
 module meta meta.wasm sha256:89052bd6071943a3f0892c387d5acf787a15fb94c1fbb6b5f2077903aac7ca50 757 kind=0
 module value value.wasm sha256:f38201fffc14dd1e2a2a2af2a7f32c9a268e4ce3949d035f0dd5849a3da18adb 477 kind=2
 module meta.1 meta.1.wasm sha256:7e2a9c82415360706242e7622354a931084de66aa97fd91b1c5a407a0a42fc9a 702 kind=0
@@ -129,4 +129,4 @@ inline eve.flat.chunk/repack
 inline eve.flat.chunk/shape-index
 inline eve.flat.chunk/tag-at
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

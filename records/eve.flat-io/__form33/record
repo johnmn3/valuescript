@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat-io/__form33
+source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
+span sha256:a42681cb2e67456e2341aca0bf3c9a95492038a1754b97365508ad9aa66d5655 6825
+module meta meta.wasm sha256:613eb2b16b2296bbdc5192137e73849dbfed45924ad21135113734e19cefa097 828 kind=0
+leaf meta 0 "eve.flat-io/buf"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01buf"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A growable writer whose offsets (buf-off) are width bytes, 2 or 4."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01width"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline eve.flat-io/Buf--vs-new
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.fast-proto/remembered
+source vendor/eve/src/eve/fast_proto.cljc
+span sha256:acda56c02703fdb462805c0188fa1f840706a7b1e3185d06b8b0c61d2a6047f7 560
+order 1000000
+module fn fn.wasm sha256:7d62882b9820e8d9978cb89c1174dbf3721ee18bbf616dc3d72041f282217d19 1317 kind=1 arity=66
+leaf fn 0 "\x02:impls"
+leaf fn 1 "get"
+leaf fn 2 "eve.fast-proto/answers"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-map?"
+leaf fn 5 "\x02:vs-type"
+leaf fn 6 "vs.core/rt-var?"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "coll?"
+leaf fn 9 "aget"
+leaf fn 10 "identical?"
+leaf fn 11 "java.util.concurrent.ConcurrentHashMap"
+leaf fn 12 "vs.interop/construct"
+leaf fn 13 "put"
+leaf fn 14 "object-array"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

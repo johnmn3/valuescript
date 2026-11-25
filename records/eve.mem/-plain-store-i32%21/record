@@ -1,0 +1,11 @@
+vs-record 1
+name eve.mem/-plain-store-i32!
+source vendor/eve/src/eve/mem.cljc
+span sha256:054272d00f84494eaa709c7fc9283d2e96e0af4922dd6a96e9db17d54de3fa35 296
+order 1000000
+module fn fn.wasm sha256:d8631cfe4fd0ab47046f55030d660a9e9190335e8fab5b71f14c14be21d56df3 589 kind=1 arity=67
+leaf fn 0 "eve.mem/IPlainStore--vs-t--plain-store-i32!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

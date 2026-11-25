@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+15 2 2 11 2 40
 b0+21 2 2 3 5 10
 b0+23 2 3 14 3 21
-b0+33 2 -5 27 -5 87 vs.macros/-acc-into
+b0+33 2 3 9 3 52 and
 b0+119 2 3 33 3 50
 b0+121 2 3 42 3 49
 b0+155 2 3 33 3 50
@@ -12,7 +12,7 @@ b0+222 2 3 33 3 50
 b0+224 2 3 42 3 49
 b0+258 2 3 33 3 50
 b0+309 2 3 22 3 51
-b0+325 2 -5 27 -5 87 vs.macros/-acc-into
+b0+325 2 3 9 3 52 and
 b0+411 2 -6 13 -5 89 vs.macros/-list3
 b0+416 2 4 36 4 43 vs.macros/-acc0
 b0+420 2 -6 13 -5 89 vs.macros/-list3
@@ -26,5 +26,5 @@ b0+541 2 4 78 4 105 vs.macros/-acc-push
 b0+551 2 4 45 4 111
 b0+585 2 -6 13 -5 89 vs.macros/-list3
 b0+586 2 4 7 4 113 vs.macros/-make-vector
-b0+959 2 -5 27 -5 87 vs.macros/-acc-into
+b0+959 2 3 9 3 52 and
 b0+963 0 0 0 0 0

@@ -1,0 +1,65 @@
+vs-record 1
+name eve.array/__form18
+source vendor/eve/src/eve/array.cljc
+span sha256:cef89702e2ebcd3414a035c0101a983088dbc44bfc6d90dbb65bfe023cc044ad 465
+module meta meta.wasm sha256:30764636f06401c6162fc8e4d4a3da847c4b2070db0b97e2e7b6ed4492f1826d 515 kind=0
+module meta.1 meta.1.wasm sha256:6bb13f04ef61a75b9a8f246c524414c00defde991f5fd4a1f2135d990cdc88b2 816 kind=0
+module meta.2 meta.2.wasm sha256:5f4edcf8516e59c676dc9c408704743c99c57931fd8e7b7a25bb4eb603c1788b 813 kind=0
+module meta.3 meta.3.wasm sha256:9200a06416f715a3780168e1a123bddb8b27b089992c190b8a7a9c55450e6e73 814 kind=0
+module meta.4 meta.4.wasm sha256:969444840d3b817b5a9ae96ff24795a0982119c8a524f3d225bb1154b81b8f6e 821 kind=0
+leaf meta 0 "eve.array/IEveArray"
+leaf meta 1 "lookup-value"
+leaf meta 2 "indexed"
+leaf meta 3 "vs.core/prog-h-proto-type!"
+leaf meta.1 0 "indexed"
+leaf meta.1 1 "identity"
+leaf meta.1 2 "clo-18819af067ec8035"
+leaf meta.1 3 "vs.core/rt-win-open"
+leaf meta.1 4 "vs.core/rt-win-q1"
+leaf meta.1 5 "vs.core/rt-win-q2"
+leaf meta.1 6 "eve.array/IEveArray"
+leaf meta.1 7 "lookup-value"
+leaf meta.1 8 "clo-089c676a525e1159"
+leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.1 10 "-subtype"
+leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+leaf meta.2 0 "indexed"
+leaf meta.2 1 "identity"
+leaf meta.2 2 "clo-245bdb27118760ea"
+leaf meta.2 3 "vs.core/rt-win-open"
+leaf meta.2 4 "vs.core/rt-win-q1"
+leaf meta.2 5 "vs.core/rt-win-q2"
+leaf meta.2 6 "eve.array/IEveArray"
+leaf meta.2 7 "lookup-value"
+leaf meta.2 8 "clo-6ef453d07178baa3"
+leaf meta.2 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.2 10 "-aget"
+leaf meta.2 11 "vs.core/prog-h-ptab-put!"
+leaf meta.3 0 "indexed"
+leaf meta.3 1 "identity"
+leaf meta.3 2 "clo-96c3c51168c59d93"
+leaf meta.3 3 "vs.core/rt-win-open"
+leaf meta.3 4 "vs.core/rt-win-q1"
+leaf meta.3 5 "vs.core/rt-win-q2"
+leaf meta.3 6 "eve.array/IEveArray"
+leaf meta.3 7 "lookup-value"
+leaf meta.3 8 "clo-062c1723dc66ad91"
+leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.3 10 "-aset!"
+leaf meta.3 11 "vs.core/prog-h-ptab-put!"
+leaf meta.4 0 "indexed"
+leaf meta.4 1 "identity"
+leaf meta.4 2 "clo-96c3c51168c59d93"
+leaf meta.4 3 "vs.core/rt-win-open"
+leaf meta.4 4 "vs.core/rt-win-q1"
+leaf meta.4 5 "vs.core/rt-win-q2"
+leaf meta.4 6 "eve.array/IEveArray"
+leaf meta.4 7 "lookup-value"
+leaf meta.4 8 "clo-c8645bc58a35e8b1"
+leaf meta.4 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.4 10 "-update-elem!"
+leaf meta.4 11 "vs.core/prog-h-ptab-put!"
+inline eve.array/flat-refuse
+inline eve.array/flat-subtype
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

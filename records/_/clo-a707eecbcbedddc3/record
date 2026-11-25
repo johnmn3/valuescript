@@ -1,0 +1,19 @@
+vs-record 1
+name clo-a707eecbcbedddc3
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9e580020468d1ea9bc9c9b1b62b32951243962a9985096f86bd62dba706d59fd 307
+module clo-a707eecbcbedddc3 clo-a707eecbcbedddc3.wasm sha256:45c11cd26e7d38cb2fafe7b6397b37b1153657676a93c708a300c954701489a1 1435 kind=1 cid=clo-a707eecbcbedddc3 capc=2 argc=1 arity=67
+leaf clo-a707eecbcbedddc3 0 "deref"
+leaf clo-a707eecbcbedddc3 1 "alength"
+leaf clo-a707eecbcbedddc3 2 "vs.core/rt-scope-open-mark"
+leaf clo-a707eecbcbedddc3 3 "vs.core/rt-lng-bits"
+leaf clo-a707eecbcbedddc3 4 "vs.core/num-lt"
+leaf clo-a707eecbcbedddc3 5 "vs.core/num-add"
+leaf clo-a707eecbcbedddc3 6 "vs.core/num-double"
+leaf clo-a707eecbcbedddc3 7 "aget"
+leaf clo-a707eecbcbedddc3 8 "aset"
+leaf clo-a707eecbcbedddc3 9 "vs.core/num-inc"
+leaf clo-a707eecbcbedddc3 10 "lookup-value"
+leaf clo-a707eecbcbedddc3 11 "vswap!"
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+11 2 2 7 2 16
 b0+45 2 2 3 2 84
 b0+47 2 2 34 2 47 vs.jit-wasm/-vnth
-b0+936 2 -26 73 -26 80 vs.jit-wasm/-vempty
+b0+936 2 -14 33 -14 51 vs.jit-wasm/-vempty
 b0+1130 2 2 17 2 77
 b0+1132 2 2 52 2 67 vs.jit-wasm/-vnth
 b0+1368 2 -3 31 -3 75

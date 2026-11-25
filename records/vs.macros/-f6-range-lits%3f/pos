@@ -2,10 +2,8 @@
 vs-pos 1 relative
 b0+15 2 2 22 2 35
 b0+25 2 2 7 2 44 vs.macros/f6-sym-named?
-b0+423 2 -21 29 -21 53 vs.macros/f6-sym-named?
-b0+427 2 2 7 2 44 vs.macros/f6-sym-named?
-b0+685 2 -82 65 -82 90
-b0+887 2 2 7 2 44 vs.macros/f6-sym-named?
+b0+505 2 -22 27 -22 51 vs.macros/f6-sym-named?
+b0+515 2 2 7 2 44 vs.macros/f6-sym-named?
 b0+969 2 2 3 10 11
 b0+971 2 3 13 3 44
 b0+977 2 3 5 9 21

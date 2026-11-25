@@ -1,0 +1,21 @@
+vs-record 1
+name clo-7224e524ff269912
+source vendor/eve/src/eve/atom.cljc
+span sha256:001d7fe4a116d4d5fc4f113cb16576fcca39ee60a501799d1226c96d1abfff48 359
+module clo-7224e524ff269912 clo-7224e524ff269912.wasm sha256:a47765eccade0c39398d56af0355ace0aa30e5c5620b71b404a32001267387ec 1252 kind=1 cid=clo-7224e524ff269912 capc=1 argc=0 arity=65
+leaf clo-7224e524ff269912 0 "seq?"
+leaf clo-7224e524ff269912 1 "seq-to-map-for-destructuring"
+leaf clo-7224e524ff269912 2 "\x02:unforced"
+leaf clo-7224e524ff269912 3 "get"
+leaf clo-7224e524ff269912 4 "deref"
+leaf clo-7224e524ff269912 5 "vs.core/rt-kvmap-own"
+leaf clo-7224e524ff269912 6 "compare-and-set!"
+leaf clo-7224e524ff269912 7 "vals"
+leaf clo-7224e524ff269912 8 "\x02:sio"
+leaf clo-7224e524ff269912 9 "eve.deftype-proto.alloc/host-slab"
+leaf clo-7224e524ff269912 10 "lookup-value"
+leaf clo-7224e524ff269912 11 "\x02:sync-domain-sio!"
+leaf clo-7224e524ff269912 12 "eve.deftype-proto.alloc/sio-root"
+leaf clo-7224e524ff269912 13 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

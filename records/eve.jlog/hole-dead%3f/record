@@ -1,0 +1,51 @@
+vs-record 1
+name eve.jlog/hole-dead?
+source vendor/eve/src/eve/jlog.cljc
+span sha256:e985d66a57b6d9ff1922af1e3097bc3ad993b9bf8a22ad97d82b06a0949c346b 563
+module meta meta.wasm sha256:3fad51dd1ef8fafae21bc11e442c8fbf13bd6a82bfd50e5848320c6941228607 1106 kind=0
+module fn fn.wasm sha256:c3f236fce5c9d5f9518050b4119fd8fcb817c76bc7784f31af4ec55fa6d5cf0c 3514 kind=1 arity=69
+leaf meta 0 "eve.jlog/hole-dead?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hole-dead?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Whether the reserver of hole H (an unsealed seq at the watermark) is dead: its owner word names H and a worker\x0a   STALE? judges dead, or (never named) the hole has stood for STALE-MS since WAITED-SINCE."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01h"
+leaf meta 13 "\x01stale?"
+leaf meta 14 "\x01stale-ms"
+leaf meta 15 "\x01waited-since"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "\x02:mask"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:n"
+leaf fn 7 "\x02:s"
+leaf fn 8 "eve.jlog/STATE_BASE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 14 "vs.core/rt-ptab-call2"
+leaf fn 15 "=="
+leaf fn 16 "System/currentTimeMillis"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-gt"
+inline eve.jlog/sowner-off
+inline eve.mem/-load-i32
+inline eve.process/now-ms
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.atom/register-view-read!
+source vendor/eve/src/eve/atom.cljc
+span sha256:c9ee61d9ea45c8fb2bf77413dcd389c4642add75fe5708fa9204417e397fd905 128
+module meta meta.wasm sha256:4af014e9df13ede2da507cc64f35404672d419077f1f037229b4f8c96ffc0a84 847 kind=0
+module fn fn.wasm sha256:c147f75579b3b4f5c63c7cbfc1d257b888355a0c5ee88f98d35d8e8baa06c7b8 488 kind=1 arity=65
+leaf meta 0 "eve.atom/register-view-read!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01register-view-read!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "eve.view's registration of the view a read outside `$` answers."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/view-read-hook"
+leaf fn 1 "lookup-value"
+leaf fn 2 "reset!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

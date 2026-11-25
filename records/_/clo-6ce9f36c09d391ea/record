@@ -6,4 +6,4 @@ module clo-6ce9f36c09d391ea clo-6ce9f36c09d391ea.wasm sha256:25dcaa6d5b6cf3b9ff2
 leaf clo-6ce9f36c09d391ea 0 "\x02:millis"
 leaf clo-6ce9f36c09d391ea 1 "get"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

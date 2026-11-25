@@ -1,0 +1,55 @@
+vs-record 1
+name eve.jlog/rebuild-header!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:df8c9de30503478d9b22f2552258ef12a1f0f981ef9fa2482a279e7fd7ab559f 694
+module meta meta.wasm sha256:28549556d89ffc68a954734228cb945be0d832f56a38e112924af833d2058349 1087 kind=0
+module fn fn.wasm sha256:cb25a5d2e0e4b2881e977a424c1a6d976e5f20fbda5203abdd0684d99f6fadbb 4017 kind=1 arity=66
+leaf meta 0 "eve.jlog/rebuild-header!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rebuild-header!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Lay the reservation state down at NEXT (the seq after the recovered prefix): the tail, every slot ready for its\x0a   residue's next seq at or after NEXT, no owners, the watermark at NEXT; force the header and state pages. Run only\x0a   with no live writer (recovery, under the recovery hold)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01next"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "\x02:mask"
+leaf fn 3 "\x02:n"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "seq?"
+leaf fn 7 "seq-to-map-for-destructuring"
+leaf fn 8 "eve.jlog/STATE_BASE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 15 "vs.core/rt-ptab-call3"
+leaf fn 16 "\x02:s"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "eve.jlog/STRIPE_BASE"
+leaf fn 19 "eve.jlog/STRIPE_STRIDE"
+leaf fn 20 "eve.jlog/H_DURABLE"
+leaf fn 21 "\x02:data-off"
+leaf fn 22 "eve.mem/sync-region!"
+leaf fn 23 "vs.core/num-uint"
+leaf fn 24 "vs.core/num-long"
+inline eve.int32/i32
+inline eve.jlog/sowner-off
+inline eve.jlog/sstate-off
+inline eve.jlog/tail-off
+inline eve.mem/-store-i32!
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

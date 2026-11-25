@@ -1,0 +1,24 @@
+vs-record 1
+name clo-421f36ac565376f9
+source vendor/eve/src/eve/tally.cljc
+span sha256:2990328a9c07ef4f1cdb114cdaeb7b80731182495f8669da944256d19e6eb73a 1402
+module clo-421f36ac565376f9 clo-421f36ac565376f9.wasm sha256:aad9467cb9ef0e286c291cb0e7691674e9304bc5ba33918db5406fd6633b01f7 3885 kind=1 cid=clo-421f36ac565376f9 capc=3 argc=0 arity=67
+leaf clo-421f36ac565376f9 0 "eve.deftype-proto.alloc/desc-row"
+leaf clo-421f36ac565376f9 1 "nth"
+leaf clo-421f36ac565376f9 2 "number?"
+leaf clo-421f36ac565376f9 3 "vs.core/num-add"
+leaf clo-421f36ac565376f9 4 "vs.core/num-bnot"
+leaf clo-421f36ac565376f9 5 "mmap/load-i32"
+leaf clo-421f36ac565376f9 6 "mmap/i32"
+leaf clo-421f36ac565376f9 7 "eve.mem/-load-i32"
+leaf clo-421f36ac565376f9 8 "eve.tally/F_PUB"
+leaf clo-421f36ac565376f9 9 "lookup-value"
+leaf clo-421f36ac565376f9 10 "eve.deftype-proto.alloc/allocated?"
+leaf clo-421f36ac565376f9 11 "eve.slab-io/domains"
+leaf clo-421f36ac565376f9 12 "deref"
+leaf clo-421f36ac565376f9 13 "vs.core/rt-lng-bits"
+leaf clo-421f36ac565376f9 14 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-421f36ac565376f9 15 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-421f36ac565376f9 16 "vs.core/num-inc"
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

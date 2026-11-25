@@ -1,0 +1,18 @@
+vs-record 1
+name clo-99ab7efaa78359e9
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-99ab7efaa78359e9 clo-99ab7efaa78359e9.wasm sha256:bef72bb4a72d78c2ed2bf6ea683d76cee9ea397764383331980bd2138e7f3a89 1212 kind=1 cid=clo-99ab7efaa78359e9 capc=0 argc=1 arity=65
+leaf clo-99ab7efaa78359e9 0 "\x01_h"
+leaf clo-99ab7efaa78359e9 1 "\x01_d"
+leaf clo-99ab7efaa78359e9 2 "vs.core/rt-setof-own"
+leaf clo-99ab7efaa78359e9 3 "\x02:unsynchronized-mutable"
+leaf clo-99ab7efaa78359e9 4 "zipmap"
+leaf clo-99ab7efaa78359e9 5 "with-meta"
+leaf clo-99ab7efaa78359e9 6 "\x01ctx"
+leaf clo-99ab7efaa78359e9 7 "vs.core/num-equals"
+leaf clo-99ab7efaa78359e9 8 "\x02:tag"
+leaf clo-99ab7efaa78359e9 9 "\x01Ctx"
+leaf clo-99ab7efaa78359e9 10 "vs.core/rt-kvmap-own"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

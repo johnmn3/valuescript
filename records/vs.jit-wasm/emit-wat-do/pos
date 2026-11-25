@@ -1,8 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 3 2 44
-b0+15 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-b0+291 2 -16 43 -16 70
-b0+393 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+b0+15 2 -86 26 -86 43 vs.jit-wasm/ir-if-else
+b0+273 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+b0+291 2 -15 16 -15 23
+b0+393 2 -8 44 -8 52
 b0+478 2 2 3 2 44
 b0+482 0 0 0 0 0

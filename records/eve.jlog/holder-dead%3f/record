@@ -1,0 +1,52 @@
+vs-record 1
+name eve.jlog/holder-dead?
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9fcab8f9c667f7d8c70458c6c1b3e2dfb1557db4a945944a866cb8e22a443328 648
+module meta meta.wasm sha256:8aef19b2a862de57c97430448cad2c35bfaea6135192f30b343fcdb6a34e5201 1244 kind=0
+module fn fn.wasm sha256:9391b44def310ec1cb1f379bf59b42797b5083a32ba81b78057dc0a7354425de 3182 kind=1 arity=71
+leaf meta 0 "eve.jlog/holder-dead?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01holder-dead?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Whether the holder of seq ST in stripe K's slot I is dead: its owner word\x0a   names ST and a worker STALE? judges dead, or (its owner word not yet naming\x0a   ST: the holder died between its tail CAS and its owner store) the slot has\x0a   not moved for longer than STALE-MS since this waiter first saw it held."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01i"
+leaf meta 14 "\x01st"
+leaf meta 15 "\x01stale?"
+leaf meta 16 "\x01stale-ms"
+leaf meta 17 "\x01first-seen"
+leaf meta 18 "\x02:private"
+leaf meta 19 "zipmap"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:n"
+leaf fn 5 "\x02:s"
+leaf fn 6 "eve.jlog/STATE_BASE"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 11 "vs.core/rt-ptab-call2"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "=="
+leaf fn 15 "System/currentTimeMillis"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-gt"
+inline eve.jlog/sowner-off
+inline eve.mem/-load-i32
+inline eve.process/now-ms
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

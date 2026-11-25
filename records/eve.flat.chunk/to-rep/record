@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/to-rep
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:05eabceeb380ad25413c369a26f9dcb4033edc10094e0b1da174843a1328fb48 761
+span sha256:fbbd1e618f666bba13dffc1c43c48112787da25931a1ad88e2d8974afb94ceca 1173
 module meta meta.wasm sha256:c9033d1a577c82f4817cfe60096a85f0b3cfe892e23d9cab1aa4cbaf8c55790f 817 kind=0
 module value value.wasm sha256:0627737761c3388f54af6a866c1366d938ed046f92c10c04e8201e990c029bbb 473 kind=2
 module meta.1 meta.1.wasm sha256:50e80394f9a714d2ebfa69708727c53665bead360187dceabc414a619b5a3bdf 694 kind=0
-module fn fn.wasm sha256:a3eb1ef72216f0885f2c04612a7d82c04c3250193be643cf058da023fc391239 4078 kind=1 arity=65
+module fn fn.wasm sha256:da35d12a6f5174f927185e52edc78a0423505cfd03c3cb383365dbeef9a544ea 4944 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/to-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,35 +42,35 @@ leaf fn 2 "eve.flat.chunk/IFlatHandle--vs-t--rep"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/rt-ptab-call1"
 leaf fn 5 "some?"
-leaf fn 6 "[B"
-leaf fn 7 "vs.interop/for-name"
-leaf fn 8 "map?"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "get"
-leaf fn 11 "java.lang.Class"
-leaf fn 12 "values-equal"
-leaf fn 13 "\x02:name"
-leaf fn 14 "vs.interop/class-name-of"
-leaf fn 15 "vs.interop/linearize"
-leaf fn 16 "empty?"
-leaf fn 17 "first"
-leaf fn 18 "rest"
-leaf fn 19 "eve.flat.chunk/BytesVal--vs-shape"
-leaf fn 20 "\x02:vs-lay-910311519"
-leaf fn 21 "vs.core/rt-struct-alloc-t"
-leaf fn 22 "vs.core/rt-struct-set-mut"
-leaf fn 23 "record?"
-leaf fn 24 "eve.flat.chunk/typed-rep"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "clo-68bdb3937e5ab2e9"
-leaf fn 27 "map"
-leaf fn 28 "into"
-leaf fn 29 "set?"
-leaf fn 30 "vs.core/rt-setof-own"
-leaf fn 31 "eve.flat.chunk/to-rep"
-leaf fn 32 "make-fn-value"
-leaf fn 33 "vector?"
-leaf fn 34 "mapv"
+leaf fn 6 "eve.flat.chunk/byte-array-class"
+leaf fn 7 "map?"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "get"
+leaf fn 10 "java.lang.Class"
+leaf fn 11 "values-equal"
+leaf fn 12 "\x02:name"
+leaf fn 13 "vs.interop/class-name-of"
+leaf fn 14 "vs.interop/linearize"
+leaf fn 15 "empty?"
+leaf fn 16 "first"
+leaf fn 17 "rest"
+leaf fn 18 "eve.flat.chunk/BytesVal--vs-shape"
+leaf fn 19 "\x02:vs-lay-910311519"
+leaf fn 20 "vs.core/rt-struct-alloc-t"
+leaf fn 21 "vs.core/rt-struct-set-mut"
+leaf fn 22 "eve.flat.chunk/object-array-class"
+leaf fn 23 "eve.flat.chunk/to-rep"
+leaf fn 24 "make-fn-value"
+leaf fn 25 "mapv"
+leaf fn 26 "record?"
+leaf fn 27 "eve.flat.chunk/typed-rep"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "clo-68bdb3937e5ab2e9"
+leaf fn 30 "map"
+leaf fn 31 "into"
+leaf fn 32 "set?"
+leaf fn 33 "vs.core/rt-setof-own"
+leaf fn 34 "vector?"
 leaf fn 35 "sequential?"
 leaf fn 36 "list"
 leaf fn 37 "apply"
@@ -84,6 +84,7 @@ inline eve.flat.chunk/-rep
 inline eve.flat.chunk/BytesVal--vs-new
 inline eve.flat.chunk/MetaVal--vs-new
 inline eve.flat.chunk/host-bytes?
+inline eve.flat.chunk/host-object-array?
 inline vs.interop/instance-of?
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

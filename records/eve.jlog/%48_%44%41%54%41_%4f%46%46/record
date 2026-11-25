@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/H_DATA_OFF
+source vendor/eve/src/eve/jlog.cljc
+span sha256:89174702c95274cbc6aac22dfd7f13558ed4097840f70505d94c9d7e05a1c91f 27
+module value value.wasm sha256:f2e996886c9bd52b8e6557ff82433901317d2c135a2b94f35be5da8db4f4b88f 457 kind=2
+module meta meta.wasm sha256:ff1b32f65181e6bd793973fba02c97cd0a763f694240d2494ade60ed2005aadc 684 kind=0
+leaf value 0 "eve.jlog/H_DATA_OFF"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/H_DATA_OFF"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01H_DATA_OFF"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

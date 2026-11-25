@@ -2,7 +2,8 @@
 vs-pos 1 relative
 b0+11 2 2 7 2 18
 b0+148 2 2 3 4 67
-b0+155 2 4 9 4 31 vs.jit-wasm/-ir-node-block?
+b0+155 2 -39 28 -39 70 vs.jit-wasm/-u37-hash-intern-field
+b0+292 2 4 9 4 31 vs.jit-wasm/-ir-node-block?
 b0+564 2 4 5 4 66
 b0+566 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
 b0+1572 2 4 5 4 66

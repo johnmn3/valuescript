@@ -1,7 +1,7 @@
 vs-record 1
 name clo-32b410a4d4cb0939
 source vendor/eve/src/eve/array.cljc
-span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
 module clo-32b410a4d4cb0939 clo-32b410a4d4cb0939.wasm sha256:82a8e8f7bcaeed4ab6a1d90f5ab4093c742a38ae151b458ed601b093c790b351 577 kind=1 cid=clo-32b410a4d4cb0939 capc=0 argc=1 arity=65
 leaf clo-32b410a4d4cb0939 0 "\x02:sio__"
 leaf clo-32b410a4d4cb0939 1 "vs.core/prog-h-raw-get"
@@ -9,4 +9,4 @@ leaf clo-32b410a4d4cb0939 2 "\x02:offset__"
 leaf clo-32b410a4d4cb0939 3 "\x02:subtype__"
 leaf clo-32b410a4d4cb0939 4 "eve.deftype-proto.alloc/node-i32"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -8,15 +8,14 @@ b0+441 2 3 5 7 106
 b0+443 2 4 15 4 26 vs.macros/-sym
 b0+453 2 4 7 4 35 vs.macros/-list2
 b0+455 2 4 27 4 34 vs.macros/-vec0
-b0+722 2 -8 17 -8 42 vs.macros/-sym
-b0+728 2 4 27 4 34 vs.macros/-vec0
 b0+832 2 4 7 4 35 vs.macros/-list2
-b0+834 2 -9 11 -9 31
-b0+844 2 4 7 4 35 vs.macros/-list2
-b0+852 2 -13 7 -13 25
-b0+1034 2 4 7 4 35 vs.macros/-list2
+b0+834 2 -8 9 -8 59 vs.macros/-list4
+b0+850 2 4 7 4 35 vs.macros/-list2
+b0+852 2 -11 5 -7 52
+b0+1036 2 -13 3 -7 53
+b0+1215 2 -11 5 -7 52
 b0+1223 2 3 5 7 106
-b0+1224 2 5 15 5 26 vs.macros/-sym
+b0+1224 2 -21 9 -21 30 vs.macros/-sym
 b0+1234 2 5 7 7 105 vs.macros/-list3
 b0+1236 2 6 34 6 41 vs.macros/-vec0
 b0+1613 2 5 7 7 105 vs.macros/-list3

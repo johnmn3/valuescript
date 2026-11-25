@@ -1,8 +1,8 @@
 vs-record 1
 name clo-5a722eabdd7e172c
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
-module clo-5a722eabdd7e172c clo-5a722eabdd7e172c.wasm sha256:6392294b17184ca49b3abbb08374a726f6afe448da80ab4a4b4da939d6322493 4405 kind=1 cid=clo-5a722eabdd7e172c capc=0 argc=2 arity=66
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-5a722eabdd7e172c clo-5a722eabdd7e172c.wasm sha256:dacb4f26c3ca9a057e2675ff9f8ffb4a1f76d6b7e07883a84b561bc05077553c 6036 kind=1 cid=clo-5a722eabdd7e172c capc=0 argc=2 arity=66
 leaf clo-5a722eabdd7e172c 0 "\x02:sio__"
 leaf clo-5a722eabdd7e172c 1 "vs.core/prog-h-raw-get"
 leaf clo-5a722eabdd7e172c 2 "\x02:offset__"
@@ -19,20 +19,29 @@ leaf clo-5a722eabdd7e172c 12 "eve.codec/value->eve-bytes"
 leaf clo-5a722eabdd7e172c 13 "eve.hamt-util/portable-hash-bytes"
 leaf clo-5a722eabdd7e172c 14 "eve.map/KEY-MEMO-MAX"
 leaf clo-5a722eabdd7e172c 15 "eve.encoding/cache-put!"
-leaf clo-5a722eabdd7e172c 16 "eve.map/NIL_OFFSET"
-leaf clo-5a722eabdd7e172c 17 "=="
-leaf clo-5a722eabdd7e172c 18 "vs.core/prog-h-vs-type"
-leaf clo-5a722eabdd7e172c 19 "eve.deftype-proto.alloc/JvmSlabCtx"
-leaf clo-5a722eabdd7e172c 20 "vs.core/prog-h-type-key"
-leaf clo-5a722eabdd7e172c 21 "vs.core/num-equals"
-leaf clo-5a722eabdd7e172c 22 "eve.deftype-proto.alloc/LoggingSlabIO"
-leaf clo-5a722eabdd7e172c 23 "\x02:vs-lay--1679067756"
-leaf clo-5a722eabdd7e172c 24 "vs.core/rt-slot-ref"
-leaf clo-5a722eabdd7e172c 25 "\x02:inner"
-leaf clo-5a722eabdd7e172c 26 "vs.core/rt-field"
-leaf clo-5a722eabdd7e172c 27 "some?"
-leaf clo-5a722eabdd7e172c 28 "eve.map/hamt-get-view"
-leaf clo-5a722eabdd7e172c 29 "eve.map/hamt-get-words"
-leaf clo-5a722eabdd7e172c 30 "identical?"
+leaf clo-5a722eabdd7e172c 16 "vs.core/num-integer?"
+leaf clo-5a722eabdd7e172c 17 "number?"
+leaf clo-5a722eabdd7e172c 18 "eve.map/INT-KEY-MEMO-N"
+leaf clo-5a722eabdd7e172c 19 "vs.core/num-lt"
+leaf clo-5a722eabdd7e172c 20 "eve.map/int-key-memo"
+leaf clo-5a722eabdd7e172c 21 "vs.core/num-int"
+leaf clo-5a722eabdd7e172c 22 "aget"
+leaf clo-5a722eabdd7e172c 23 "aset"
+leaf clo-5a722eabdd7e172c 24 "eve.map/NIL_OFFSET"
+leaf clo-5a722eabdd7e172c 25 "=="
+leaf clo-5a722eabdd7e172c 26 "vs.core/prog-h-vs-type"
+leaf clo-5a722eabdd7e172c 27 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf clo-5a722eabdd7e172c 28 "vs.core/prog-h-type-key"
+leaf clo-5a722eabdd7e172c 29 "vs.core/num-equals"
+leaf clo-5a722eabdd7e172c 30 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-5a722eabdd7e172c 31 "\x02:vs-lay--1679067756"
+leaf clo-5a722eabdd7e172c 32 "vs.core/rt-slot-ref"
+leaf clo-5a722eabdd7e172c 33 "\x02:inner"
+leaf clo-5a722eabdd7e172c 34 "vs.core/rt-field"
+leaf clo-5a722eabdd7e172c 35 "some?"
+leaf clo-5a722eabdd7e172c 36 "eve.map/hamt-get-view"
+leaf clo-5a722eabdd7e172c 37 "eve.map/hamt-get-words"
+leaf clo-5a722eabdd7e172c 38 "identical?"
+leaf clo-5a722eabdd7e172c 39 "vs.core/num-neg?"
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

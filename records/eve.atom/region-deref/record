@@ -3,7 +3,7 @@ name eve.atom/region-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:9c8ed5595800a90736e30159a69a4ede8b61b8b658f8b970471d8ad1e7d41706 696
 module meta meta.wasm sha256:d928c4989e8b19a0ce1f2d76076515fbea92a2a600d42e35beaec8170a02bbfa 1248 kind=0
-module fn fn.wasm sha256:b974fc5d9fbb51125f8f23e444005c689269f8acc32437a57b45632ad399ac54 7456 kind=1 arity=66
+module fn fn.wasm sha256:b5518f70d2fdff8443ba61529fa667b253572d8c311112e45d90656aeacbf1ac 7248 kind=1 arity=66
 leaf meta 0 "eve.atom/region-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -93,4 +93,4 @@ inline eve.atom/refresh-slabs!
 inline eve.deftype-proto.data/atom-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

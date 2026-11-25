@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/REC_HEADER
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9d6bbc25ea743762a51eb68b126d4a862fa4249aa96c531108089dc17d5b90ed 27
+module value value.wasm sha256:c1b08842905d36530b42dbdbba45804fbe126c8193e109d05d30d749c1722ce0 457 kind=2
+module meta meta.wasm sha256:705248551dfab3ddf889d030aa9c98d55487681d0b96d6cf798ac02b5853baca 684 kind=0
+leaf value 0 "eve.jlog/REC_HEADER"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/REC_HEADER"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01REC_HEADER"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

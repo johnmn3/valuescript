@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/H_NONCE
+source vendor/eve/src/eve/jlog.cljc
+span sha256:71808292fe224d758e49dd45e2bc7ca13368323b3c6e8deb30d87bee7a08d108 24
+module value value.wasm sha256:ab6cc2f5d086d051bc50a9d0d53a8fb69a392ecacc19ab09ed9f2569af7a8dae 454 kind=2
+module meta meta.wasm sha256:fc7652f6d356bcc16ba075195ad5ecd1289e62b8a2879c3187960c18892698ff 678 kind=0
+leaf value 0 "eve.jlog/H_NONCE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/H_NONCE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01H_NONCE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

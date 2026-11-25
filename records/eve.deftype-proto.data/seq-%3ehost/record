@@ -1,0 +1,27 @@
+vs-record 1
+name eve.deftype-proto.data/seq->host
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:513f1285d384854c5a1877bb0d8df874da41a529c0e6f54fa9bb2573dfefacfd 48
+module meta meta.wasm sha256:bddab743985ab7516d6630d03be3c61ea4da31c2f11e0a082a9d2bf51e08c326 798 kind=0
+module fn fn.wasm sha256:e2287e3404d6c7fa2c68e83a533994397891cc9a0c837d77f068519b3fd4c6ed 508 kind=1 arity=65
+leaf meta 0 "eve.deftype-proto.data/seq->host"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq->host"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/eve->clj"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map"
+leaf fn 3 "doall"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

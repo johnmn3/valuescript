@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/unpin-epoch!
 source vendor/eve/src/eve/atom.cljc
-span sha256:a1da84485f40933a24d9fcf5883a5e481f2b3c3c3a131e988b08ec91ca6b1212 437
-module meta meta.wasm sha256:795a2d9cf3b318a96f2215d1c2b49e7af162a1ed871acd5d19c4651e58ac9307 895 kind=0
-module fn fn.wasm sha256:7276363817b67e089776151594834f9a8f23cac7a9d6052f463f3a9495181b9e 3793 kind=1 arity=65
+span sha256:aec0ee1a92e423ccf3030e7337d5f1b95ed67c6e3dc52e175d4bd0883b601695 704
+module meta meta.wasm sha256:07449811a0221bfaef04c54129ff13674d49c391dcef06e20a1f8fc8a89e927c 777 kind=0
+module fn fn.wasm sha256:c23cd8ab241ae8a18a9c241837661a1ee5efd6ece2f183b8ba9f0d3587136d17 3966 kind=1 arity=65
 leaf meta 0 "eve.atom/unpin-epoch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,16 +13,12 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01unpin-epoch!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x02:keys"
-leaf meta 10 "\x01root-r"
-leaf meta 11 "\x01slot-idx"
-leaf meta 12 "\x01pins"
-leaf meta 13 "\x01pin-lock"
-leaf meta 14 "zipmap"
-leaf meta 15 "\x02:private"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 9 "\x01ds"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq?"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "\x02:root-r"
@@ -60,4 +56,4 @@ leaf fn 33 "clo-b95962d2598f4206"
 leaf fn 34 "try-runtime"
 inline eve.host/lock!
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

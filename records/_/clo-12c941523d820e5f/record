@@ -1,0 +1,10 @@
+vs-record 1
+name clo-12c941523d820e5f
+source vendor/eve/src/eve/deftype_proto/emission.cljc
+span sha256:b5666c60263b0f733cb979a63760a37c13c81b18c1134e1c4335abd44e74bff0 1534
+module clo-12c941523d820e5f clo-12c941523d820e5f.wasm sha256:b530aff6d8365b4e6406a4ad034a542a419fbf8d2dc8a7b086631dca5439efd6 461 kind=1 cid=clo-12c941523d820e5f capc=0 argc=1 arity=65
+leaf clo-12c941523d820e5f 0 "\x01instance?"
+leaf clo-12c941523d820e5f 1 "\x01x"
+leaf clo-12c941523d820e5f 2 "list"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -23,13 +23,13 @@ b0+687 2 6 17 6 41 vs.macros/-wc-sym
 b0+713 2 6 9 10 94
 b0+715 2 7 48 7 55
 b0+749 2 7 34 7 56 vs.macros/-acc-from
-b0+929 2 -3 42 -3 75 vs.macros/-make-vector
+b0+929 2 -4 39 -4 57 vs.macros/-make-vector
 b0+1302 2 6 9 10 94
 b0+1304 2 8 40 8 52 vs.macros/-sym
 b0+1314 2 8 32 8 63 vs.macros/-list3
-b0+1711 2 -7 13 -7 26 vs.macros/-wc-atom?
+b0+1711 2 8 20 8 69
 b0+1719 2 6 9 10 94
-b0+1721 2 -2 17 -2 85
+b0+1721 2 -2 7 -2 90
 b0+1731 2 9 17 9 71
 b0+1735 2 9 43 9 57
 b0+1745 2 9 17 9 71

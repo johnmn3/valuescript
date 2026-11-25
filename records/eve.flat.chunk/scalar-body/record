@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-body
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a211a8f33e416604e7b52c6fb513dcb707401a5c3ed3ce95ba90d5e10df5c74b 1160
 module meta meta.wasm sha256:f573092e684b5d0a7a8e75e0b6668c70a672aa70404c0f46fb3c9f97045767bf 1253 kind=0
-module fn fn.wasm sha256:708ec1b75d42201411a576e78d3e559b6092c97d032f611e2dfd6bc4784f008b 11977 kind=1 arity=65
+module fn fn.wasm sha256:b6d3aacc49bfc7c999a92cf00ea2250e3eed126ee369dab154f093c35df413b6 11999 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/scalar-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,8 +24,8 @@ leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
-leaf fn 1 "[B"
-leaf fn 2 "vs.interop/for-name"
+leaf fn 1 "eve.flat.chunk/byte-array-class"
+leaf fn 2 "lookup-value"
 leaf fn 3 "map?"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "get"
@@ -84,4 +84,4 @@ inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/host-bytes?
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

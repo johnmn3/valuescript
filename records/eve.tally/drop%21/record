@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/drop!
 source vendor/eve/src/eve/tally.cljc
-span sha256:b50d43eab152e11ea6f48ad4686b8f9ee8402d3fa2dac1cecd6c0e44795b9f09 193
+span sha256:b25d0bc73be61f46f5f0809881d98c39210f667505468535f901afda75a8442b 246
 module meta meta.wasm sha256:c1032132b625f1d8460a961d4d57cc287eb9df48b2554e76c2466d85a7c00c47 915 kind=0
-module fn fn.wasm sha256:c32a4cb58e948b0074384ac83bb9111366c95b764a900726aa6597cee7e03efa 1736 kind=1 arity=68
+module fn fn.wasm sha256:3d11334144eb34c110224667f74317823cd36c55cf0156b44701be0e3d7a6df5 1818 kind=1 arity=68
 leaf meta 0 "eve.tally/drop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,10 +27,11 @@ leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "eve.tally/drop-one!"
-leaf fn 7 "vs.core/num-long"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "eve.tally/drop-one!"
+leaf fn 8 "vs.core/num-long"
 inline eve.tally/live?
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

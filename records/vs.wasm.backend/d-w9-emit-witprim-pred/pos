@@ -25,7 +25,7 @@ b0+289 2 12 54 12 126
 b0+291 2 12 83 12 114 vs.wasm.backend/d-host-operand
 b0+305 2 12 54 12 126
 b0+315 2 -8 172 -8 182
-b0+321 2 -22 79 -22 96 vs.wasm.backend/lsym
+b0+321 2 13 32 15 53
 b0+323 2 13 54 14 68
 b0+325 2 13 82 13 154
 b0+327 2 13 111 13 142 vs.wasm.backend/d-host-operand
@@ -33,7 +33,7 @@ b0+341 2 13 82 13 154
 b0+351 2 14 52 14 67 vs.wasm.backend/int-form
 b0+858 2 13 54 14 68
 b0+862 2 15 38 15 52 vs.wasm.backend/int-form
-b0+1369 2 -22 79 -22 96 vs.wasm.backend/lsym
+b0+1369 2 13 32 15 53
 b0+1373 2 -8 48 -8 144
 b0+1377 2 10 18 16 85
 b0+1379 2 16 27 16 34

@@ -1,0 +1,53 @@
+vs-record 1
+name eve.jlog/await-magic
+source vendor/eve/src/eve/jlog.cljc
+span sha256:af183fb094bb478f6adf91d91f53a29b42f1b2545b0ad40992ce2e05dd1147d5 673
+module meta meta.wasm sha256:264c1143ffcdc3b720a4bb2356a41b381562007580dfca427735fded9cb2ee01 1014 kind=0
+module fn fn.wasm sha256:3b411cd9e6480f9635a7c63d548c190016bffc39c9e7ea0e8e2fd5d9e268dfe6 2311 kind=1 arity=67
+leaf meta 0 "eve.jlog/await-magic"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01await-magic"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The header's magic once it is there: a joiner waits for the creator, which\x0a   writes it last. A creator that never finishes is reported after TIMEOUT-MS."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01path"
+leaf meta 13 "\x01timeout-ms"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "System/currentTimeMillis"
+leaf fn 1 "eve.jlog/H_MAGIC"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 4 "vs.core/rt-ptab-call2"
+leaf fn 5 "eve.jlog/LOG_MAGIC"
+leaf fn 6 "vs.core/num-uint"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "=="
+leaf fn 9 "vs.core/num-zero?"
+leaf fn 10 "eve.jlog: not a jlog file (wrong magic)"
+leaf fn 11 "\x02:path"
+leaf fn 12 "\x02:magic"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-gt"
+leaf fn 18 "eve.jlog: the log's creator never finished writing it"
+leaf fn 19 "Thread/sleep"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-inc"
+inline eve.int32/i32
+inline eve.mem/-load-i32
+inline eve.process/now-ms
+inline eve.process/sleep-ms!
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

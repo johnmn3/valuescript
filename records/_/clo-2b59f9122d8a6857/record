@@ -1,7 +1,7 @@
 vs-record 1
 name clo-2b59f9122d8a6857
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-2b59f9122d8a6857 clo-2b59f9122d8a6857.wasm sha256:681869e5dd3175de3572adfd62056d64930a7de09c9beadc98e24ba3dc1af1d3 855 kind=1 cid=clo-2b59f9122d8a6857 capc=0 argc=2 arity=66
 leaf clo-2b59f9122d8a6857 0 "eve.flat.chunk/IMapSource--vs-t--lookup"
 leaf clo-2b59f9122d8a6857 1 "lookup-value"
@@ -11,4 +11,4 @@ leaf clo-2b59f9122d8a6857 4 "identical?"
 leaf clo-2b59f9122d8a6857 5 "clojure.lang.MapEntry"
 leaf clo-2b59f9122d8a6857 6 "vs.interop/construct"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

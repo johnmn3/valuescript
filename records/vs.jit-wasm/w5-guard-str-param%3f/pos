@@ -4,11 +4,5 @@ b0+15 2 1 43 1 61 vs.jit-wasm/w5-guard-on?
 b0+34 2 1 38 1 104 and
 b0+120 2 1 77 1 97 vs.jit-wasm/w5-guard-smask
 b0+208 2 1 62 1 103 vs.jit-wasm/w5-guard-has?
-b0+306 2 -104 9 -104 100
-b0+316 2 1 62 1 103 vs.jit-wasm/w5-guard-has?
-b0+371 2 -103 7 -103 24
-b0+383 2 -102 25 -102 47 vs.jit-wasm/ir-set-bang-val
-b0+388 2 -102 7 -102 56
-b0+395 2 1 62 1 103 vs.jit-wasm/w5-guard-has?
 b0+608 2 1 38 1 104 and
 b0+612 0 0 0 0 0

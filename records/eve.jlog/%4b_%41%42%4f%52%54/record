@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/K_ABORT
+source vendor/eve/src/eve/jlog.cljc
+span sha256:0ea3352a2754a54daa0de765e8735a4bccce5fef643c5112b1146396118c6d95 23
+module value value.wasm sha256:f33aa09258702be059cf391244292477563391601d60f483d5291a603f3aad19 454 kind=2
+module meta meta.wasm sha256:6d72875e43ee53ae5786c4995fe0b89f7a29ac654c0961c80ccbe1c395213244 678 kind=0
+leaf value 0 "eve.jlog/K_ABORT"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/K_ABORT"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01K_ABORT"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

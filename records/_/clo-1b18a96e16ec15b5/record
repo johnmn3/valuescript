@@ -1,0 +1,11 @@
+vs-record 1
+name clo-1b18a96e16ec15b5
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-1b18a96e16ec15b5 clo-1b18a96e16ec15b5.wasm sha256:6e29bf769940c83d52c15e40ec3a0d2767082560e094b51978d678bac4ecf5ed 928 kind=1 cid=clo-1b18a96e16ec15b5 capc=1 argc=1 arity=66
+leaf clo-1b18a96e16ec15b5 0 "nth"
+leaf clo-1b18a96e16ec15b5 1 "vs.core/num-lt"
+leaf clo-1b18a96e16ec15b5 2 "clo-87ce2c3566998eb0"
+leaf clo-1b18a96e16ec15b5 3 "lazy-seq*"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

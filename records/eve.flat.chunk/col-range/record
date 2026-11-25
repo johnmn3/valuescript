@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/col-range
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:eb13a6338da6d441380bef3533c9c4e651add11ce4315e491cfd8fb06f769bc6 754
+span sha256:9688efc1aa2b98a429b5065ac65bd379cc45784d54985f2eed817f99924d25c9 180
 order 1000000
 module fn fn.wasm sha256:ecac34c4c1407b8a3f46df7eb20df66b04679b970dc614b73ca649ed0370484d 474 kind=1 arity=66
 leaf fn 0 "vs.core/num-subp"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

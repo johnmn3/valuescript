@@ -1,0 +1,11 @@
+vs-record 1
+name clo-af6aec734eb41c7c
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-af6aec734eb41c7c clo-af6aec734eb41c7c.wasm sha256:e3720283657a6d9dfdb674b1fcc7a30a803713c0f672ee0e4adaa8206805e7a0 524 kind=1 cid=clo-af6aec734eb41c7c capc=0 argc=1 arity=65
+leaf clo-af6aec734eb41c7c 0 "\x02:serialized"
+leaf clo-af6aec734eb41c7c 1 "\x02:type-class"
+leaf clo-af6aec734eb41c7c 2 "get"
+leaf clo-af6aec734eb41c7c 3 "vs.core/num-equals"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

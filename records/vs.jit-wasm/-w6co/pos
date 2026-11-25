@@ -9,4 +9,6 @@ b0+420 2 -3 11 -3 34
 b0+430 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 b0+432 2 -5 9 -5 18
 b0+532 2 1 20 1 37 vs.jit-wasm/-w6co-slab
+b0+539 2 -143 39 -143 53 vs.jit-wasm/ir-type-key
+b0+545 2 1 20 1 37 vs.jit-wasm/-w6co-slab
 b0+553 0 0 0 0 0

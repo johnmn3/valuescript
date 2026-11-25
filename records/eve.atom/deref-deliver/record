@@ -3,6 +3,8 @@ name eve.atom/deref-deliver
 source vendor/eve/src/eve/atom.cljc
 span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
 module meta meta.wasm sha256:3577b8458909298bf8a973b31fcac91d6ebf0fef955a16687d371cab731cb62c 1085 kind=0
+module value value.wasm sha256:b8e16bb5bcc87d2ae0782dbe05087d08efc803a26272f1305471649f097c13a8 474 kind=2
+module meta.1 meta.1.wasm sha256:b5834643c612f369d8839c7e36fe696c5226243003e3578b49e96ab6c8493670 696 kind=0
 module fn fn.wasm sha256:2bdc1fffee792a131b35011d901ba1b58ad7dbd5470045cd9dda439385faec97 1037 kind=1 arity=64
 leaf meta 0 "eve.atom/deref-deliver"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -20,6 +22,20 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.atom/deref-deliver"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.atom/deref-deliver"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.atom"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01deref-deliver"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/deref-deliver-hook"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -31,4 +47,4 @@ leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
 leaf fn 9 "reset!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

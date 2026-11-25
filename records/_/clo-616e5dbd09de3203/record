@@ -1,0 +1,21 @@
+vs-record 1
+name clo-616e5dbd09de3203
+source vendor/eve/src/eve/atom.cljc
+span sha256:0f9d7f39a521e9c9d50a4af96ee3c95af90fcfa14b9d8b217136bc0080a0eab7 1512
+module clo-616e5dbd09de3203 clo-616e5dbd09de3203.wasm sha256:c92cd80a2ca3641d64b0c381d4671ed1581747d1920be5445f6164542c9ab2dd 3014 kind=1 cid=clo-616e5dbd09de3203 capc=0 argc=1 arity=65
+leaf clo-616e5dbd09de3203 0 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-616e5dbd09de3203 1 "lookup-value"
+leaf clo-616e5dbd09de3203 2 "vs.core/num-bnot"
+leaf clo-616e5dbd09de3203 3 "vs.core/rt-lng-bits"
+leaf clo-616e5dbd09de3203 4 "vs.core/num-ulong"
+leaf clo-616e5dbd09de3203 5 "vs.core/num-int"
+leaf clo-616e5dbd09de3203 6 "vs.core/num-equals"
+leaf clo-616e5dbd09de3203 7 "java.lang.IllegalArgumentException"
+leaf clo-616e5dbd09de3203 8 "No matching clause: "
+leaf clo-616e5dbd09de3203 9 "str"
+leaf clo-616e5dbd09de3203 10 "vs.core/prog-h-throwable"
+leaf clo-616e5dbd09de3203 11 "throw-error"
+leaf clo-616e5dbd09de3203 12 "vs.core/num-add"
+leaf clo-616e5dbd09de3203 13 "vs.core/num-long"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

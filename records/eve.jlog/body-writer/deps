@@ -1,0 +1,17 @@
+clojure.core/alength
+clojure.core/byte-array
+clojure.core/merge
+deref
+eve.encoding/arraycopy
+eve.host/alength
+eve.host/byte-array
+eve.jlog/put-u32!
+list
+volatile!
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vswap!

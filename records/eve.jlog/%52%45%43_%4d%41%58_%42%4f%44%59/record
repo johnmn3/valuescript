@@ -1,0 +1,26 @@
+vs-record 1
+name eve.jlog/REC_MAX_BODY
+source vendor/eve/src/eve/jlog.cljc
+span sha256:af2aa2772a7a7c14846bae62676356c22c1306de14914e4959ce8a7fbe9121f1 54
+module value value.wasm sha256:b0695fbf8c5b96f5a93b3a4d2ece29baa93ab41204d187a5de253283c727c9b2 568 kind=2
+module meta meta.wasm sha256:961ceabc4e70b913bd17d145220d91d4271043f6bb30b4f4b6da81d8ad88fbb4 688 kind=0
+leaf value 0 "eve.jlog/REC_MAX_BODY"
+leaf value 1 "eve.jlog/SLOT_BYTES"
+leaf value 2 "lookup-value"
+leaf value 3 "eve.jlog/REC_HEADER"
+leaf value 4 "vs.core/num-sub"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/REC_MAX_BODY"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01REC_MAX_BODY"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

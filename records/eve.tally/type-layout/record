@@ -3,7 +3,7 @@ name eve.tally/type-layout
 source vendor/eve/src/eve/tally.cljc
 span sha256:5cc6d6e13f85e1b4cbbcdf1d96d6684537fde2488c4bd4c166c212e9c3f7aef1 462
 module meta meta.wasm sha256:2757b51909f95a3eac0009b6b7314c56ff812973bad8a6aa5e450ffb4454d06d 1032 kind=0
-module fn fn.wasm sha256:1157d3f05c4eded7f334fe86d593748ae9bb4b5fad29175d21c884c598d7fbd5 10617 kind=1 arity=66
+module fn fn.wasm sha256:0a1ed4fb90ea590b88009cb266aac255690f3fbba6eb1d836b5cae6b9f1ac414 10922 kind=1 arity=66
 leaf meta 0 "eve.tally/type-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,9 +34,9 @@ leaf fn 8 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 9 "lookup-value"
 leaf fn 10 "deref"
 leaf fn 11 "vs.core/num-int"
-leaf fn 12 "get-in"
+leaf fn 12 "get"
 leaf fn 13 "mmap/i32"
 inline eve.deftype-proto.serialize/type-refs
 inline eve.slab-io/read-u8
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

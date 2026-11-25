@@ -4247,3 +4247,325 @@ attributed.
 
 - nqueen 1.38× and the vanilla 1-worker fold, both slower against CP18 or the first pair;
 - the three non-c22 m-size traps, which predate CP19.
+
+## Nov 25, 2:27 AM ET — CP20 unit 1 (`d3-quota`, `271d44773f`) carried onto CP19: CHANGE LIST FROZEN, one probe pair
+
+The unit's own entry follows, carried as written on `d3-quota`. Its records were harvested on CP18's builder
+`a1e26109`, on a base from before CP19, so they are not carried: `core.vs` is harvested again here.
+
+**CHANGE LIST (frozen; one probe pair, no install).**
+
+1. `src/vs/core.vs`: `271d44773f`'s hunk, which adds `prog-h-xv-cat-range` and changes `prog-h-hof-xfcat` and
+   `prog-h-xv-resume`. It applies clean on `cd85070294` (CP19 merged, builder `ae80684997551e97`).
+2. Records: `session-start.py harvest src/vs/core.vs` on `ae806849`; check stale 0 · doubled 0.
+3. The probe pair: linkstream, `KERNEL_KEYSTREAM=1 byform-link` and byform-land into a work dir. It is **not
+   installed**. The tree's `kernel.wasm` is CP19's `6cc7602c`, the leg the entry below asks for.
+4. Its bars, with `VALUESCRIPT_PATH` on the probe pair:
+   - `vs run --workers 1 cp8/cp19-d3q.vs`: bytes flat in n, under 1 MB at 100,000;
+   - `vs test tatwd_d3_bars`: 76/76;
+   - `tatwd_u2_kernel_rows`, `tatwd_u3_view` and `d2_stream_alloc`: unchanged against CP19;
+   - the ROW probe, ROW9–ROW11 only. Those are the forms the entry spells out with their JVM answers. The probe file
+     for ROW1–8 and ROW12–14 was never committed, so those rows are not compared and not reconstructed.
+
+**The carried entry:**
+
+#### Nov 24, 3:00–3:20 PM ET — CP20 item: a view's mapcat over a range stops at the quota (core.vs prog-h-xv-cat-range) — UNPROVEN on a pair (wind-down)
+
+**Re-derived** (`vs run --workers 1|4`, VS_COMPILE_CACHE=0, the task's probe `d3q.vs`: bytes for the first output of
+`(sequence (mapcat (fn [_] (range n))) [1 2 3])`):
+
+| pair                                   | n = 100,000 (1st / 2nd run) | 10,000    | 1,000   |
+| -------------------------------------- | --------------------------- | --------- | ------- |
+| CP18 (a1e26109, this tree's committed) | 45–48 MB                    | 4,361,184 | 463,552 |
+| CP19 (cdacfd502aad9537, w=4)           | 4,822,960 / 2,713,008       | 133,232   | 47,136  |
+| CP19, w=1                              | 4,863,920 / 2,713,008       | 133,232   | 47,136  |
+
+The same CP19 run: `(first (seq (range 100000)))` 2,691,152 B, a `reduce` over `(range 100000)` stopped at the first
+element 4,672 B. **The producer:** prog-h-hof-xfcat handed a range to `(prog--seq y)`. A range of up to 2^20 numbers is a
+kind-1 generator carrier whose thunk builds EVERY number into one builder (prog-h-coll-range's eager arm), so the seq
+was the whole inner range before prog-h-xv-cat-seq's quota test ran once. The quota (D3 unit 2) works; its input was
+already expanded.
+
+**Fix** (core.vs): `prog-h-xv-cat-range` reads a kind-1 carrier by its numbers — start + k·step, read as
+prog-h-reduce-range reads them (num-long over slots 5–7) — through the stages, stopping at the quota and parking
+kind 3 (the carrier and its next index); prog-h-hof-xfcat takes it for any kind-1 input; prog-h-xv-resume drains a
+kind-3 cell. Clojure's cat is `(reduce rrf result input)` and LongRange's reduce walks its numbers without a seq, so
+this is Clojure's reading, for transduce / into / eduction too (no cell there: the whole range, no builder).
+No arena or scratch: the park is the existing cell.
+
+**Harvest** (THE SESSION, builder a1e26109, 365 s at load 27–29, 0 E rows): RECORDS-CHANGED prog-h-xv-cat-range (new),
+prog-h-hof-xfcat, prog-h-xv-resume — and two forms I did not edit, prog--all-ns--0 and prog--remove-ns--1: the
+session compiled `(prog-h-ns-gone)` as a call where their 3535c2e5 records had it inlined (leaf "gone" → leaf
+vs.core/prog-h-ns-gone). Same meaning; committed as written (procedure §1.5). The rest are `pos` line shifts.
+`records.py check`: stale 0 · doubled 0.
+
+**JVM Clojure 1.12.0** (`clojure -M`, the probe's printed outputs): every first output 0; ROW1 true · ROW2 [0 0 1 0 1 2] ·
+ROW3 300 · ROW4 [[0 1] [2 0] [1 2]] · ROW5 [0 0 1 0 1 2 0 1 2 3] · ROW6 [0 1 2] · ROW7 5870 · ROW8 100 ·
+ROW9 (take 70 of (mapcat #(range % 1000 7)) [3 5]) 3 10 … 486 · ROW10 `(transduce (mapcat range) + 0 [10 100000 3])`
+4999950048 · ROW11 `(into [] (comp (mapcat #(range % -5 -2)) (take 9)) [4 6])` [4 2 0 -2 -4 6 4 2 0] · ROW12
+java.lang.Long · ROW13 eduction [0 1 2 0 1 2 3] · ROW14 [33 27 100]. Not yet compared on VS: no pair carries the fix.
+
+**Not proven — wind-down.** No dev image of these records on the box (CP19's :redef link, started 2:54 PM by
+another seat, ended without writing its cache), so THE SESSION could not serve the forms, and the probe pair was not
+started. **Next step, one probe pair:** with CP19's kernel leg 6cc7602c in src/vs/kernel/wasm/kernel.wasm for the link
+and land only (this tree holds CP18's ad3b0e7f; /home/user/w/kleg's cc4bbbed is P8's older leg, not the one these
+records were linked with), then the shipped kernel restored: `records.py linkstream vs/records <P>/stream` ·
+`KERNEL_KEYSTREAM=1 byform-link <P>/link <P>/stream` · `byform-land <P>/link <this commit>` · then with
+`VALUESCRIPT_PATH=<P>/link/land/valuescript.wasm`: `vs run --workers 1 d3q.vs` (bar: flat in n, < 1 MB at 100,000),
+the ROW probe against the JVM lines above, and `vs test` of tatwd_d3_bars (bar 76/76; CP19 75/1), tatwd_u2_kernel_rows,
+tatwd_u3_view, d2_stream_alloc (unchanged against CP19, measured the same way).
+
+## Nov 25, 2:52 AM ET — CP20 unit 1 (`d3-quota`) PROVEN on a probe pair: the bytes flat in n, `tatwd_d3_bars` 76/76; the probe pair's speed gate STOP 1.04 (open)
+
+**The probe pair** (not installed). Built over `9d462a52f3`: core.vs's `prog-h-xv-cat-range` carried onto CP19, with its
+records harvested on `ae806849` (3 changed; stale 0 · doubled 0).
+
+- linkstream 5 s.
+- byform-link 518 s, VALID 17,804,327 B, sha `9fc0e6dbd32dc463` (2:30–2:38 AM ET, load 0.7–1.3).
+- byform-land over that link: SYMTAB-VERIFY OK on both (builder `9fc0e6dbd32dc463` 9,920 rows; core `c62b6bb0574cd91f`
+  4,184 rows).
+- **SPEED-GATE STOP**: new 4.58 s · previous `ae806849` 4.39 s · ratio 1.04 (tolerance 1.034), at load 1.2.
+  - The runs overlap: new 5.18 / 4.58 / 4.68 s, previous 4.95 / 4.63 / 4.39 s.
+  - Unlike CP19's 1.06 stop, the timed module really differs: the new probe module is 1,644,430 B against 1,616,235 B,
+    with indices shifted throughout.
+  - **Open**: not re-run, not attributed. The pair is not landed; this unit's landing must pass the gate.
+- The land wrote all nine files before the gate, so the bars below run on them (`VALUESCRIPT_PATH` /
+  `VALUESCRIPT_CORE_PATH`, `VS_COMPILE_CACHE=0`).
+
+**Lost step, owned.** The first landbuild died "HEAD moved since the link": I committed the mailbox file
+(`1573593f48`, cp19-updates.md only) while the link ran. byform-land was then run directly over the same link, with
+the link's own source commit `9d462a52f3` as its argument. Mailbox commits wait until a land finishes.
+
+**The bars (measured here, 2:43–2:51 AM ET, load 0.6–1.3).**
+
+The bytes, `vs run --workers 1 cp8/cp19-d3q.vs`, for the first output of `(sequence (mapcat (fn [_] (range n))) [1 2 3])`:
+
+| pair                      | n = 100,000 (1st / 2nd run) | 10,000  | 1,000  |
+| ------------------------- | --------------------------- | ------- | ------ |
+| CP19 (`ae806849`)         | 4,863,920 / 2,713,008       | 133,232 | 47,136 |
+| probe (`9fc0e6dbd32dc463`) | 18,080 / 17,568             | 17,280  | 17,248 |
+
+**Flat in n, under 1 MB at 100,000.** Bar met.
+
+- **ROW9–ROW11** equal the JVM answers in the entry above:
+  - ROW9 3 486 70: first, last and count of `(take 70 (sequence (mapcat #(range % 1000 7)) [3 5]))`, my reading of the
+    entry's "take 70 of (mapcat …)";
+  - ROW10 4999950048;
+  - ROW11 [4 2 0 -2 -4 6 4 2 0].
+  - ROW1–8 and ROW12–14 are not compared: their probe was never committed.
+- **`tatwd_d3_bars`** on the probe pair: `VS-TEST: files=1 pass=1 fail=0 walled=0`, 50 s.
+  - The file holds 76 `is`/`are` assertions. The runner prints counts only on a failure (CP19's run: FAIL 75/1).
+  - **76/76.** Bar met.
+- Unchanged against CP19, each `pass=1 fail=0` on both pairs:
+  - `tatwd_u2_kernel_rows`: probe 20 s, CP19 17 s;
+  - `tatwd_u3_view`: 16 s against 13 s;
+  - `d2_stream_alloc`: 154 s against 155 s.
+
+**Status.** The unit's bars are met on a probe pair. It lands with the next landing, whose speed gate must pass; the
+1.04 above is open. The source (`74c81e6826`) and records (`9d462a52f3`) are on `claude/modest-franklin-h788yi`.
+
+## Nov 25, 2:54 AM ET — CP20 unit 2: the eve re-vendor (`8e46085`, `133dc5382e`). CHANGE LIST FROZEN
+
+The coordinator's unit, from the "~4:10 AM ET" entry of Nov 24 (CP19's change list) and CP20's list. `133dc5382e` is in
+this tree's history but was reverted on the lane, so `vendor/eve` was the older vendor.
+
+1. Re-apply `133dc5382e` (`git cherry-pick -n`, clean): 52 files, `vendor/eve/**` and `deps.edn`.
+2. `toolchain/eve-closure.txt` (131 → 134 sources):
+   - drop `vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc`;
+   - add `vendor/eve/src/eve/{fast_proto,crc32,fsync,jlog}.cljc` at the positions `binary-finish`'s closure gives them
+     (after `encoding.vs`, `int32.vs`, `region.vs` and `obj.cljc`).
+   - `binary-finish`'s other closure differences are not this unit's, so they are not taken: `flat_io.vs` for
+     `flat_io.cljc`, `eve.bin`, `ConcurrentHashMap.vs`, and Math/StrictMath dropped.
+3. The eve family re-minted, loader-flavored, by `toolchain/eve-mint` (`library`, family replaced) on the shipped pair's
+   dev image (`ae80684997551e97-a34ed3528bd572c2`); `records.py check` stale 0 · doubled 0.
+4. Its validation:
+   - the bundle installed alone at 0 traps;
+   - rest_flavor 40/40;
+   - `eve_disk_test`'s `binary-is-eves-bytes-scalar` row;
+   - the round trip `test-hosts/eve-mmap/progs/binary_disk.vs` (cmp and `=` at every hop) and its JVM hop
+     `binary_disk_jvm.clj`, both ways. The box has `java` but no `clojure` CLI; the JVM hop runs if a Clojure jar is at
+     hand, and is reported as not run otherwise.
+
+### Nov 25, 3:50 AM ET — CP20 unit 2: the first re-mint's reds, and the change list amended
+
+The first eve re-mint ran 2:54–3:49 AM ET on the shipped pair's dev image (134 sources, 3,914 requests, load 1.0):
+`eve-mint: session rc 134 · 3306 s · V 3781 · E 1`, REFUSED. Two reds, both measured here.
+
+1. **`E 1080`**: `IllegalArgumentException "No matching ctor found for class java.util.concurrent.ConcurrentHashMap
+   taking 0 args"` at `e064_f0001_fast_proto.cljc`, `(def ^:private ^java.util.concurrent.ConcurrentHashMap answers …)`.
+   - Producer: the closure lacks `src/java/util/concurrent/ConcurrentHashMap.vs`, the class file that registers it.
+   - `fast_proto` is new in the closure with this unit. This is `6806cb81`'s second half (`af1732d02e`'s closure line on
+     binary-finish), which CP19 did not need.
+2. **The session trapped** `wasm unreachable`, with no out-of-memory line, compiling request 3,702,
+   `e132_f0195_atom.cljc` `(defn end-read-epoch! …)`, after `V 3701` (eve.atom's `begin-read!`). That form compiled
+   in CP19's mint with the old vendor.
+   - Not yet re-derived. Hypothesis: a knock-on of 1, since eve's protocol dispatch reads `fast_proto`'s `answers`,
+     which E 1080 left unbuilt.
+   - The re-mint below tests it: if the trap stays, it is re-derived on its own.
+
+**Amendment.** Add `src/java/util/concurrent/ConcurrentHashMap.vs` after `Callable.vs` (binary-finish's position):
+135 sources. Then the family is re-minted with the same command.
+
+## Nov 25, 6:43 AM ET — CP20 unit 2 (the eve re-vendor): green but for `eve_disk_test`, a KNOWN RED with its trace
+
+**What is green (measured here, branch `claude/modest-franklin-h788yi`).**
+
+- `133dc5382e` re-applied; the closure at 135 sources (journal_file out; fast_proto, crc32, fsync, jlog and
+  ConcurrentHashMap.vs in).
+- The eve family re-minted on `ae806849`'s dev image, 3:50–5:08 AM ET: `session rc 0 · 4626 s · V 3996 · E 0`.
+  - The first re-mint's two reds were fixed at their producers: E 1080 (the ConcurrentHashMap class file the closure
+    lacked) and the session trap at atom.cljc f0195, a knock-on of it.
+  - 12 orphan `eve.journal-file` records removed (their source deleted by the re-vendor). `records.py check`
+    **stale 0 · doubled 0**. Commit `d1391ec17f`.
+- Bundle 32,966,060 B (135 sources, 6,868 definitions). Installed alone: L 8,872, **ran-trapped 0, E 0**.
+- **rest_flavor 40/40** (112 s). Its first rc 70 was a `vs-aot` host built before `52949b7271`'s VSMOD_ABI 6, a
+  tooling phantom; rebuilt.
+- **`binary_disk.vs`, write half, under `vs-eve-host`: 18 `ok`, `fails 0`.** Scalar `eedb28060100ffc32880`, the
+  chunk's bytes node `28060100ffc32880`. The read half and the JVM hop need eve's JVM (no clojure CLI or eve checkout
+  here): not run.
+
+**`eve_disk_test`: KNOWN RED.** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` gives
+`WALLED(run: form 6911 throw … "mmap-atom: unknown root value type-id" {:type-id 237, :ptr 1})`, 383 s. The throw is
+`eve.atom/read-root-value` (vendor/eve/src/eve/atom.cljc:1497) on ptr 1. 237 is `0xED`, the codec's flat-map tag.
+
+The trace, each a fresh compile by `ae806849`, measured here:
+
+- **The minimal repro, `cp8/cp20-edct.vs`:** `(ns edct (:require [clojure.test :refer [deftest is testing]]
+  [vs.eve-disk :as ed]))`, `(deftest trivial (is (= [238 219 3 5 0 0 0] (ed/eve-bytes 5))))`, then a `println`.
+  `vs run` throws the same error at the same form 6911, before the `println`.
+- **Each half alone passes:**
+  - `vs.eve-disk` alone, under both plain wasmtime and vs-eve-host: `(ed/eve-bytes 1)` → `[238 219 3 1 0 0 0]`;
+  - `clojure.test` plus a trivial deftest, no eve: `CTONLY loaded`;
+  - plain atoms with vs.eve-disk loaded: deref, `swap!` and map `swap!` all correct. So eve does not hijack atoms.
+- **Not the producer:**
+  - the no-doorbell `ed/join!` row: it throws vs.mmap's host message, which `catch Exception` sees;
+  - the three slab deftests: removed, the same throw at the same form;
+  - the golden flat map, vector and set rows: they round-trip;
+  - all 71 `eve-bytes.edn` rows, each decoded and encoded alone: none throws.
+- **The discriminator (the coordinator's 6:11 AM reply):** CP18's pair (`/home/user/cp18`, `07b062060d`, `a1e26109`,
+  the vendor before the re-vendor) does **not** pass. It walls at compile, `WALLED(compile rc 3)`, because CP18's tree
+  holds 4,762 link-flavored eve records. So by the reply's rule this is not a CP18→CP19 regression: a known red.
+- **The binary lane hit the same wall** on binary-finish, which carries the same re-vendor (atom.broker
+  `lane-m/coord-mailbox` `seats/ds-lanes.md`, 4:26–4:31 AM ET entries; agent-reported). It names no producer.
+- **Where it stands:** the throw needs clojure.test and the re-vendored eve together, in a deftest whose `is` calls
+  into vs.eve-disk. The producer is between clojure.test's `is` / report path and eve's root read. Not found.
+  binary-finish's `flat_io.vs` and `eve.bin` closure lines, asked about at 5:20 AM, are untested here.
+
+## Nov 25, 6:55 AM ET — CP20 unit 3: the session pin-leak patch (`1b6cfea142`, session-trip-unpin.patch) reviewed against rule 12
+
+**What it is** (read here; its measurements are agent-reported, from its commit's 2026-11-24 entry). A trip skips every
+`finally`, so a `swap!` whose fn trips leaves its epoch-ring pin counted. THE SESSION goes on, min-safe sticks, nothing
+is freed, and the zero queue grows past `TALLY_ZQ_CAP / 2`: after eve's install a two-line defmacro took 181 s against
+0.22 s. The patch has three parts:
+
+- `retire.vs`: each thread notes the epochs it pins (`rt_pin_note` in `retire_begin_read`, `rt_pin_forget` in
+  `retire_end_read`), and `retire_thread_unpin_all` releases what is still noted;
+- `tally.vs`: `tally_pins_reset`, plus `retire_thread_unpin_all 1` at `tally_thread_release`;
+- `boot.vs`: `ses_unpin` at each request's end, beside `ses_unbind`.
+
+`git apply --check` against this tree: rc 0, clean.
+
+**Rule 12's per-thread scratch, clause by clause** (docs/memory-model.md:139–144, the operator's 2026-10-29 ruling):
+
+- **(a) holds.** `ThreadUnsafe_RT_PINS_BLK` names the block, per instance, never shared or published.
+- **(b) holds.** It holds epochs, not values, and no reader, slot or count names it.
+- **(c) holds.** The two header words are written when it is made, entries [0, n) are written before they are read,
+  growth copies [0, n), and nothing is zeroed. Setting the count word to 0 is a count, not zeroing.
+- **(d) is the open point.** It is thrown away by its thread (`tally_thread_release`) and never walked by the tally
+  (`rt_alloc_manual`: no log notes it). But its storage is an allocator block, freed through `free_block_off`, on
+  growth too. The rule's last sentence reads: "Anything that needs the tally, the epoch, or a free list to know about it
+  is an arena and is not built." Whether a manual block that the free list sees only when it is freed counts as "a free
+  list knowing about it" is a reading of the operator's ruling. I do not decide it.
+
+**Also to measure before landing.** It puts a note on every `retire_begin_read` and a forget on every `retire_end_read`
+(the top entry in the common, nested case). Those are hot paths for every program, not only the session. The cost needs
+a probe pair: the speed gate, the museum's allocation counts, and the eve compile wall it fixes (a defmacro after the
+install).
+
+**Change list, if accepted:** apply the patch (kernel `.vs` sources: `boot.vs`, `retire.vs`, `tally.vs`). Then
+kernel-rebuild, one probe pair, and the measurements above. It lands with CP20.
+
+**Question to the coordinator/operator:** does (d) accept a manual-lifetime allocator block (never in the tally's walk,
+freed by its own thread, the free list seeing it only at its free) as rule-12 scratch? If not, the notes need storage
+that no free list sees. I have no design for that here that is not itself a new arena.
+
+## Nov 25, 7:17 AM ET — CP20 LANDING, CHANGE LIST FROZEN (coordinator's 7:11 AM ruling: D1 escalated, D2/D3/D4 yes)
+
+The pair being replaced is CP19's: builder `ae80684997551e97`, core `f2e2d4dbcc755431`, source `ff07b47ef8`.
+
+**Carried:**
+
+1. **d3-quota:** `src/vs/core.vs` (`prog-h-xv-cat-range`, `prog-h-hof-xfcat`, `prog-h-xv-resume`), records
+   `9d462a52f3`. Proven on a probe pair (LOG 2:52 AM).
+2. **The eve re-vendor:** `vendor/eve` (`133dc5382e`) and `toolchain/eve-closure.txt` (135 sources); the eve family
+   minted by `ae806849`, records `d1391ec17f` (LOG 6:43 AM). Eve is no corpus, so this moves no pair byte.
+3. **encode.vs's two ops** (`wasm/global-set`, `wasm/atomic-rmw-sub`), from the zealous merge (`27923f14e0`).
+   encode.vs re-harvested on `ae806849` in the merge `7b184632a8`.
+
+**Not carried:** the pin-leak patch (D1, CP21), the symbol class (D2, through zealous), the fold patches (D3, a perf
+lane).
+
+**Measured here:** no kernel source differs from `ff07b47ef8` (git diff over `src/vs/kernel/wasm/`, pair files
+excluded), so there is **no kernel-rebuild**. The corpus diff is core.vs and wasm/encode.vs. `records.py check`
+definitions 17532 · stale 0 · doubled 0.
+
+**The landing:** `land-cp18.sh` link, landbuild, install, over this commit. No mailbox commit until landbuild ends. If
+its SPEED-GATE STOPs, d3-quota leaves the pair (core.vs's hunk and its 3 records reverted, relinked) and goes back to
+its lane with the number.
+
+**Validation:**
+
+- the dev image;
+- the eve mint, install at 0 traps, then the universe re-mint by the new builder if the builder of record flips
+  (CP19's ruling);
+- rest_flavor 40/40;
+- the d3 bars (`d3q.vs` flat in n; `tatwd_d3_bars`, `tatwd_u2_kernel_rows`, `tatwd_u3_view`, `d2_stream_alloc`);
+- binary_disk write; eve_disk_test (known red);
+- the smoke (alternating nqueen and sudoku against CP19);
+- vanilla 1w = 4w = cfast;
+- the shape museum against CP19's scoreboard;
+- then the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 25, 11:28 AM ET — CP20 VALIDATED on pair `9fc0e6dbd32dc463`: the landing, eve and universe minted (stale 0), the light chain, the smoke, the museum
+
+**The pair:** builder `9fc0e6dbd32dc463`, core `c62b6bb0574cd91f` (`509fd8f677`), over the frozen change list
+(`5361a24395`). It carries d3-quota, the eve re-vendor and encode.vs's two ops, and supersedes CP19's
+`ae80684997551e97`. Kernel `6cc7602c7d4de711` and runtime `cba89232d69736b6` are unchanged.
+
+**The landing, 7:17–7:25 AM ET:** byform-link 334 s VALID 17,804,327 B; unresolved callees CLEAN; byform-land 147 s;
+SYMTAB-VERIFY OK; **SPEED-GATE 5.20 s against 5.48 s, ratio 0.95, PASS**. The builder is byte-equal to the d3 probe
+pair's, whose gate read 1.04 at 2:42 AM: the same bytes, so that was run-to-run noise.
+
+**Validation (all measured here):**
+
+- **The dev image** `9fc0e6dbd32dc463-aaec06d70f125d08`: VALID; unresolved callees and the arm check CLEAN.
+- **The eve mint** (135 sources), 7:38–8:56 AM ET: `session rc 0 · 4614 s · V 3996 · E 0`.
+  - Its check read stale 6,965: the builder of record flipped, as at CP19.
+  - The universe re-mint by `9fc0e6dbd32dc463` (the 12:10 AM ruling) took **453.5 s**. The check then read **stale 0 ·
+    doubled 0**, with **no divergence**: every corpus record reproduced byte for byte. Commit `4e87a12023`.
+- **Bundle** 32,966,060 B, installed alone: L 8,872, **ran-trapped 0, E 0**.
+- **rest_flavor:** 40/40.
+- **The d3 bars:** `d3q.vs` 18,080 / 17,568 / 17,280 / 17,248 B, flat in n. tatwd_d3_bars, tatwd_u2_kernel_rows,
+  tatwd_u3_view and d2_stream_alloc each `pass=1 fail=0`.
+- **binary_disk write** under vs-eve-host: 18 ok, fails 0.
+- **Vanilla:** 1w = 4w = cfast `1c60cbb677b4f5d6`.
+- **eve_disk_test:** the known red (LOG 6:43 AM).
+- **The smoke** against CP19's pair (`/home/user/cp19base`, `ff07b47ef8`), 4 alternating rounds, warm rounds 2–4, every
+  answer agreeing: nqueen 1.05 / 0.91 / 1.02, sudoku 1.00 / 0.99 / 1.01, matmul 99–127 ms on both. **Neutral.**
+- **The shape museum** (`grok/shape-museum-z`, `--workers "1 4"`), 9:33–11:27 AM ET at load 1.0–1.5: **164 rows**,
+  [CP20-SCOREBOARD.md](CP20-SCOREBOARD.md).
+  - Against CP19's baseline, every row's hash verdict is identical.
+  - The red set is exactly CP19's, all rc 134: c22's `zipmap_big m`, `lazy_seq_deep m`, `zipmap_threshold s` and
+    `m`; and `reduce_kv m`, `fib_lazy m`, `seq_combinators m` at 1 and 4 workers.
+  - **Allocations per unit** (the bar): one probe moved more than 2%. **`keep_mapcat_remove` +3.2%** at both sizes
+    and both worker counts: s 52.97 → 54.69, m 53.57 → 55.29. It is a mapcat probe and d3-quota changes mapcat over a
+    range (`prog-h-xv-cat-range`), so d3 is the likely producer. Not attributed by a measurement here; it goes back to
+    d3's lane with the number.
+
+**CP21's list:**
+
+- the pin-leak patch, with John's D1 ruling verbatim in docs/memory-model.md beside rule 12 (coordinator 9:37 AM);
+- C7's program_runtime.vs size-0 read fix (`585e5b906` on zealous);
+- the symbol class when the binary lane merges it into zealous.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.

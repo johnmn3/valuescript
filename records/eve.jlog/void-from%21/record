@@ -1,0 +1,51 @@
+vs-record 1
+name eve.jlog/void-from!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:afbb9a6853f20d25ee7f0008f9b702b3bc8941223f8c743fe774bc21feab8541 560
+module meta meta.wasm sha256:19c7870e707e94f318b0bd5b8ec49eb98624cd0fa61ac7e47debe5113f700455 1046 kind=0
+module fn fn.wasm sha256:d139c4f3d1c04c242f0fe735b2f6e9a5bd1a8e9bbd421db3b0686aa65627fcf7 2670 kind=1 arity=66
+leaf meta 0 "eve.jlog/void-from!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01void-from!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Void every valid record whose seq is at or past NEXT (serial): its magic zeroed and its slot forced. Recovery\x0a   runs this before writing at NEXT: such records were never acknowledged, and left valid they would read as the\x0a   continuation of a later prefix."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01next"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:n"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "eve.jlog/decode-at"
+leaf fn 5 "\x02:seq"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-uint"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/num-neg?"
+leaf fn 10 "seq?"
+leaf fn 11 "seq-to-map-for-destructuring"
+leaf fn 12 "\x02:data-off"
+leaf fn 13 "eve.jlog/SLOT_BYTES"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "\x02:r"
+leaf fn 18 "byte-array"
+leaf fn 19 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 20 "vs.core/rt-ptab-call3"
+leaf fn 21 "eve.mem/sync-region!"
+leaf fn 22 "vs.core/num-inc"
+inline eve.jlog/serial-
+inline eve.jlog/slot-off
+inline eve.mem/-write-bytes!
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

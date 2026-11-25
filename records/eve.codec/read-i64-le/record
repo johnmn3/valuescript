@@ -1,7 +1,7 @@
 vs-record 1
 name eve.codec/read-i64-le
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:a78bbc02e408962f71d0b09bba5a25996b681adb6dbedf6a6d71625c058248b9 550
+span sha256:1148ec41306d5b8af193e3d76ac62e7c17a0b977fd26bfd65d3d54634fc10207 672
 module meta meta.wasm sha256:f0edf7f0bf349d6665e5e1ce669a55d2dc3c6cdb2cccabe154d65948b5444551 922 kind=0
 module fn fn.wasm sha256:be0fc03d227fc108cec9682b7f95d006f305fd0baf741cb7f072cd696733cf87 8935 kind=1 arity=66
 leaf meta 0 "eve.codec/read-i64-le"
@@ -32,4 +32,4 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-bor"
 leaf fn 6 "vs.core/num-double"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

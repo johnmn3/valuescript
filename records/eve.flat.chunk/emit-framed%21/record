@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/emit-framed!
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:e35d6ce876e7e04e084200794626a1dfb32811547582e2ce44d800a1cde40572 196
-module meta meta.wasm sha256:811ddc91ffb9e1ce08ef31da49f0fe7c43917f9273d89f3abf9c388aa6bf1a86 807 kind=0
+span sha256:f0d4c74fde0d65dd9c857ee7138f7cf35ba9715ec0b1b258af215394a7011724 393
+module meta meta.wasm sha256:62b7c239de6b81275268aa9eb3856a7c96ff34f010698740eaec2f13d5dd8e1f 1057 kind=0
 module value value.wasm sha256:b5cc5174af04c05132b5949f8f42d6815ba9d674c2e4a41d53e6dea8259fe3f2 479 kind=2
 module meta.1 meta.1.wasm sha256:1ff452dc54ec02c62834bd1eb14380f45d01afa07882de2a09b33427e570c214 706 kind=0
-module fn fn.wasm sha256:9de96b8c80de959b4e91cf401748a9e7cfa752b52b41e715dfb0058dcf91c316 1801 kind=1 arity=66
+module fn fn.wasm sha256:4dcbd5a06e6d7438cb8e401eef3bbc3c64073fe7d8e8cac2b54cf8473ed2ca19 877 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-framed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,14 +14,16 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01emit-framed!"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01out"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Frame x as [i32le length][bytes] in out. Length is patched after the\x0a   payload is written into the same writer: a temp writer + copy per\x0a   entry was the digest walk's allocation cost (thread-host pack-rep)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01out"
+leaf meta 12 "\x01x"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/emit-framed!"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/emit-framed!"
@@ -36,23 +38,16 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.flat-io/buf"
-leaf fn 1 "eve.flat.chunk/emit-flat-any!"
-leaf fn 2 "wPos"
-leaf fn 3 "vs.interop/invoke"
-leaf fn 4 "wRaw"
-leaf fn 5 "eve.flat-io/ba-copy-of"
-leaf fn 6 "eve.flat-io/chunk-bytes"
-leaf fn 7 "alength"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "wU8"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "wBytes"
-inline eve.flat-io/buf-bytes
-inline eve.flat.chunk/buf-bytes-out
-inline eve.flat.chunk/byte-len
+leaf fn 0 "wPos"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "wU8"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.flat.chunk/emit-flat-any!"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "wPatchU32"
+inline eve.flat-io/buf-patch-u32
+inline eve.flat-io/buf-pos
 inline eve.flat.chunk/emit-flat-value!
 inline eve.flat.chunk/emit-i32le
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.map/hamt-get
 source vendor/eve/src/eve/map.cljc
-span sha256:cb89be69efe16d5d3856b18ca2604e33ddfa1842f247190f7da4346e9b96b238 1722
+span sha256:32828d36c0f81c3a73b15b974933ec51b3e492c66ec9a97719724bf985ef6ed2 2130
 module meta meta.wasm sha256:2db21c1c46b2582461f80a2c37cfcde6a24e576cbb1e308faed5612e27f03ba4 2051 kind=0
-module fn fn.wasm sha256:550374be47414fec90837b96ddbe7aa95e3df15f7b288c209291ba5dd9e42220 4344 kind=1 arity=68
+module fn fn.wasm sha256:60130e5bc2caeb67710eace7f76ea32d9d7e439898f6266fbbd95ff012c605f2 5975 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,22 +37,31 @@ leaf fn 6 "eve.codec/value->eve-bytes"
 leaf fn 7 "eve.hamt-util/portable-hash-bytes"
 leaf fn 8 "eve.map/KEY-MEMO-MAX"
 leaf fn 9 "eve.encoding/cache-put!"
-leaf fn 10 "eve.map/NIL_OFFSET"
-leaf fn 11 "=="
-leaf fn 12 "vs.core/prog-h-vs-type"
-leaf fn 13 "eve.deftype-proto.alloc/JvmSlabCtx"
-leaf fn 14 "vs.core/prog-h-type-key"
-leaf fn 15 "vs.core/num-equals"
-leaf fn 16 "eve.deftype-proto.alloc/LoggingSlabIO"
-leaf fn 17 "\x02:vs-lay--1679067756"
-leaf fn 18 "vs.core/rt-slot-ref"
-leaf fn 19 "\x02:inner"
-leaf fn 20 "vs.core/rt-field"
-leaf fn 21 "some?"
-leaf fn 22 "eve.map/hamt-get-view"
-leaf fn 23 "eve.map/hamt-get-words"
-leaf fn 24 "vs.core/num-long"
+leaf fn 10 "vs.core/num-integer?"
+leaf fn 11 "number?"
+leaf fn 12 "eve.map/INT-KEY-MEMO-N"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "eve.map/int-key-memo"
+leaf fn 15 "vs.core/num-int"
+leaf fn 16 "aget"
+leaf fn 17 "aset"
+leaf fn 18 "eve.map/NIL_OFFSET"
+leaf fn 19 "=="
+leaf fn 20 "vs.core/prog-h-vs-type"
+leaf fn 21 "eve.deftype-proto.alloc/JvmSlabCtx"
+leaf fn 22 "vs.core/prog-h-type-key"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf fn 25 "\x02:vs-lay--1679067756"
+leaf fn 26 "vs.core/rt-slot-ref"
+leaf fn 27 "\x02:inner"
+leaf fn 28 "vs.core/rt-field"
+leaf fn 29 "some?"
+leaf fn 30 "eve.map/hamt-get-view"
+leaf fn 31 "eve.map/hamt-get-words"
+leaf fn 32 "vs.core/num-long"
+leaf fn 33 "vs.core/num-neg?"
 inline eve.deftype-proto.alloc/node-viewable?
 inline eve.map/key-bytes+hash
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

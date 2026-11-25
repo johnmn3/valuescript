@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c5ce993e96a937e6
 source vendor/eve/src/eve/guard.clj
-span sha256:46460f625937db8aa6127c81869a555a7732a605f02eac27c2a00ef62cbdaa41 1332
+span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
 module clo-c5ce993e96a937e6 clo-c5ce993e96a937e6.wasm sha256:7ba89f18b548092fce6faf878b4ca77a9d4e584daeb7f8a771d976d61904a694 1685 kind=1 cid=clo-c5ce993e96a937e6 capc=0 argc=2 arity=66
 leaf clo-c5ce993e96a937e6 0 "\x02:v"
 leaf clo-c5ce993e96a937e6 1 "vs.core/prog-h-raw-get"
@@ -20,4 +20,4 @@ leaf clo-c5ce993e96a937e6 13 "throw-error"
 leaf clo-c5ce993e96a937e6 14 "get"
 leaf clo-c5ce993e96a937e6 15 "eve.guard/wrap"
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

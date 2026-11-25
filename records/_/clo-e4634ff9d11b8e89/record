@@ -1,0 +1,11 @@
+vs-record 1
+name clo-e4634ff9d11b8e89
+source vendor/eve/src/eve/tally.cljc
+span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
+module clo-e4634ff9d11b8e89 clo-e4634ff9d11b8e89.wasm sha256:8e30f4c042977e6ba4bbf1b4112cb6ea3147dd520f866e5c5b4eaa387a9619ec 696 kind=1 cid=clo-e4634ff9d11b8e89 capc=4 argc=1 arity=69
+leaf clo-e4634ff9d11b8e89 0 "\x02:vnode"
+leaf clo-e4634ff9d11b8e89 1 "vs.core/num-sub"
+leaf clo-e4634ff9d11b8e89 2 "vs.core/num-mul"
+leaf clo-e4634ff9d11b8e89 3 "vs.core/num-add"
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

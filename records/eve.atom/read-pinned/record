@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/read-pinned
 source vendor/eve/src/eve/atom.cljc
-span sha256:0b35bcbcf24ca5a6f97cacdd0eeb9383a7cc63c6dd7f57917e3ca2a76dfc3f0c 728
+span sha256:1e30ec87dc133f3f49392f7204178d7e1b715442ce54cd901a659ea11889186c 1015
 module meta meta.wasm sha256:cd427c389e14faa037f95238a04417d33a810d8db928c7ba37d30713fde2af12 1113 kind=0
-module fn fn.wasm sha256:2a00cb05a6a71d17f4a2137ec1447e906742dfc30d7cc15db7f8e8f8b16179f6 4584 kind=1 arity=67 rest=1
+module fn fn.wasm sha256:ad099e4d7363ee4fe663b8fce6b63fea91cbc502ed7b8f4c7232cb74ab141bda 4480 kind=1 arity=67 rest=1
 leaf meta 0 "eve.atom/read-pinned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -81,7 +81,7 @@ leaf fn 54 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 55 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 56 "vs.core/rt-ptab-call2"
 leaf fn 57 "eve.atom/pin-epoch!"
-leaf fn 58 "clo-2286533a5e114186"
+leaf fn 58 "clo-0f602fe75f31206a"
 leaf fn 59 "clo-d9fc3d809198bd06"
 leaf fn 60 "try-runtime"
 inline eve.atom/-atom-slot-idx
@@ -89,4 +89,4 @@ inline eve.atom/atom-domain-state
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

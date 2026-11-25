@@ -1,0 +1,17 @@
+vs-record 1
+name clo-e3882fdaf0eb399c
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9e580020468d1ea9bc9c9b1b62b32951243962a9985096f86bd62dba706d59fd 307
+module clo-e3882fdaf0eb399c clo-e3882fdaf0eb399c.wasm sha256:6e41aa181ba3e7bad463cf3c04c7803d5b846b21738faeea4f67b63a403f58ea 1860 kind=1 cid=clo-e3882fdaf0eb399c capc=2 argc=1 arity=67
+leaf clo-e3882fdaf0eb399c 0 "deref"
+leaf clo-e3882fdaf0eb399c 1 "vs.core/num-bnot"
+leaf clo-e3882fdaf0eb399c 2 "vs.core/rt-lng-bits"
+leaf clo-e3882fdaf0eb399c 3 "vs.core/num-ubyte"
+leaf clo-e3882fdaf0eb399c 4 "vs.core/rt-store!"
+leaf clo-e3882fdaf0eb399c 5 "vs.core/rt-acc-set"
+leaf clo-e3882fdaf0eb399c 6 "aset"
+leaf clo-e3882fdaf0eb399c 7 "vs.core/num-add"
+leaf clo-e3882fdaf0eb399c 8 "lookup-value"
+leaf clo-e3882fdaf0eb399c 9 "vswap!"
+layout value collection
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,0 +1,16 @@
+==
+clojure.core/merge
+eve.host/unchecked-int
+eve.mem/-cas-i32!
+eve.mem/-load-i32
+list
+not
+vs.core/num-band
+vs.core/num-bnot
+vs.core/num-uint
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-not-core

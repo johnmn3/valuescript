@@ -1,18 +1,17 @@
 vs-record 1
 name clo-e1d5437fad2e2f99
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-module clo-e1d5437fad2e2f99 clo-e1d5437fad2e2f99.wasm sha256:5424797dfab4a017166409186cf035f10c2a8d20346e560041f9f6fe55bf7fd9 703 kind=1 cid=clo-e1d5437fad2e2f99 capc=0 argc=1 arity=65
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-e1d5437fad2e2f99 clo-e1d5437fad2e2f99.wasm sha256:903a5307a5233013c2b3575456c9a0ba782f399414a893fcd661fb7fa0205849 653 kind=1 cid=clo-e1d5437fad2e2f99 capc=0 argc=1 arity=65
 leaf clo-e1d5437fad2e2f99 0 "{"
 leaf clo-e1d5437fad2e2f99 1 "str"
 leaf clo-e1d5437fad2e2f99 2 "lookup-value"
 leaf clo-e1d5437fad2e2f99 3 ", "
 leaf clo-e1d5437fad2e2f99 4 "clo-d54f6e727c725f65"
-leaf clo-e1d5437fad2e2f99 5 "eve.flat.chunk/IMapSource--vs-t--entries"
-leaf clo-e1d5437fad2e2f99 6 "vs.core/rt-ptab-call1"
-leaf clo-e1d5437fad2e2f99 7 "map"
-leaf clo-e1d5437fad2e2f99 8 "interpose"
-leaf clo-e1d5437fad2e2f99 9 "apply"
-leaf clo-e1d5437fad2e2f99 10 "}"
+leaf clo-e1d5437fad2e2f99 5 "eve.flat.chunk/-entries"
+leaf clo-e1d5437fad2e2f99 6 "map"
+leaf clo-e1d5437fad2e2f99 7 "interpose"
+leaf clo-e1d5437fad2e2f99 8 "apply"
+leaf clo-e1d5437fad2e2f99 9 "}"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

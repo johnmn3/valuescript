@@ -1,10 +1,10 @@
 vs-record 1
 name eve.codec/eve-bytes->value
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:32e90941268656c9e2bcceafd53f9c56427f8fb0cca12242b214cbc9987481d2 7861
+span sha256:45891ebb03a5d903671d05fd83ee29d646dce9ea94bc2cdefb58e02fdbcbca1a 8015
 module meta meta.wasm sha256:1cfeedfaf98d90b479406dfec729caf2f9f4e6b99b30f967d34bf012f878a861 1610 kind=0
 module fn fn.wasm sha256:651ca8d6652036526a1855c5c0c4ba221e29c12bc3da86e4f5957796f61d03eb 477 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:b033fe0247590d25bb0032b9a0ac44876bef64279ad4eb4e2e230e63cf74fd95 182743 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:e634bb210c5d8d9144970b3da39f2e652ed2f64c7076c7482c637224d492bb06 177025 kind=1 arity=67
 leaf meta 0 "eve.codec/eve-bytes->value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,62 +69,67 @@ leaf fn.1 38 "vs.core/num-bigint"
 leaf fn.1 39 "vs.core/num-div"
 leaf fn.1 40 "vs.core/num-bigdec"
 leaf fn.1 41 "vs.core/num-mulp"
-leaf fn.1 42 "eve.deftype-proto.serialize/ref-table"
-leaf fn.1 43 "\x02:realm"
-leaf fn.1 44 "get"
-leaf fn.1 45 "vs.core/num-not-equals"
-leaf fn.1 46 "eve: a reference written by another process names nothing in this one"
-leaf fn.1 47 "\x02:this-realm"
-leaf fn.1 48 "\x02:handle"
-leaf fn.1 49 "\x02:by-handle"
-leaf fn.1 50 "contains?"
-leaf fn.1 51 "eve: a reference handle this process never issued"
-leaf fn.1 52 "eve.deftype-proto.serialize/value-block-io"
-leaf fn.1 53 "\x02:read"
-leaf fn.1 54 "eve.codec/eve-bytes->value"
-leaf fn.1 55 "eve.deftype-proto.serialize/type-constructors"
-leaf fn.1 56 "vs.core/num-int"
-leaf fn.1 57 "clo-f429b301916dc4bb"
-leaf fn.1 58 "EVE SAB_MAP: no constructor registered."
-leaf fn.1 59 "\x02:eve/unsupported"
-leaf fn.1 60 "zipmap"
-leaf fn.1 61 "clo-4730289977eae00e"
-leaf fn.1 62 "EVE SAB_SET: no constructor registered."
-leaf fn.1 63 "clo-64521c4e8d46c2f9"
-leaf fn.1 64 "EVE SAB_VEC: no constructor registered."
-leaf fn.1 65 "clo-3dfa8b574895dfac"
-leaf fn.1 66 "EVE SAB_LIST: no constructor registered."
-leaf fn.1 67 "clo-26f0d1438254a597"
-leaf fn.1 68 "EVE ARRAY (0x1C): no constructor registered."
-leaf fn.1 69 "clo-42809fdddeef40ea"
-leaf fn.1 70 "EVE ARRAY: no constructor registered."
-leaf fn.1 71 "clo-71ae91f5a4eb2895"
-leaf fn.1 72 "EVE OBJ: no constructor registered."
-leaf fn.1 73 "eve.codec/frozen-ctor"
-leaf fn.1 74 "EVE FROZEN (0x20): no constructor registered."
-leaf fn.1 75 "transient"
-leaf fn.1 76 "persistent!"
-leaf fn.1 77 "eve.encoding/copy-of-range"
-leaf fn.1 78 "eve.codec/read-i32-le"
-leaf fn.1 79 "assoc!"
-leaf fn.1 80 "vs.core/rt-setof-own"
-leaf fn.1 81 "conj!"
-leaf fn.1 82 "eve.deftype-proto.serialize/get-type-constructor"
-leaf fn.1 83 "Unknown EVE type tag"
-leaf fn.1 84 "\x02:tag"
-leaf fn.1 85 "vs.core/num-double"
+leaf fn.1 42 "byte-array"
+leaf fn.1 43 "vs.core/num-double"
+leaf fn.1 44 "aset"
+leaf fn.1 45 "vs.core/rt-drop-own"
+leaf fn.1 46 "eve.deftype-proto.serialize/ref-table"
+leaf fn.1 47 "\x02:realm"
+leaf fn.1 48 "get"
+leaf fn.1 49 "vs.core/num-not-equals"
+leaf fn.1 50 "eve: a reference written by another process names nothing in this one"
+leaf fn.1 51 "\x02:this-realm"
+leaf fn.1 52 "\x02:handle"
+leaf fn.1 53 "\x02:by-handle"
+leaf fn.1 54 "contains?"
+leaf fn.1 55 "eve: a reference handle this process never issued"
+leaf fn.1 56 "eve.deftype-proto.serialize/value-block-io"
+leaf fn.1 57 "\x02:read"
+leaf fn.1 58 "eve.codec/eve-bytes->value"
+leaf fn.1 59 "eve.deftype-proto.serialize/type-constructors"
+leaf fn.1 60 "vs.core/num-int"
+leaf fn.1 61 "clo-f429b301916dc4bb"
+leaf fn.1 62 "EVE SAB_MAP: no constructor registered."
+leaf fn.1 63 "\x02:eve/unsupported"
+leaf fn.1 64 "zipmap"
+leaf fn.1 65 "clo-4730289977eae00e"
+leaf fn.1 66 "EVE SAB_SET: no constructor registered."
+leaf fn.1 67 "clo-64521c4e8d46c2f9"
+leaf fn.1 68 "EVE SAB_VEC: no constructor registered."
+leaf fn.1 69 "clo-3dfa8b574895dfac"
+leaf fn.1 70 "EVE SAB_LIST: no constructor registered."
+leaf fn.1 71 "clo-26f0d1438254a597"
+leaf fn.1 72 "EVE ARRAY (0x1C): no constructor registered."
+leaf fn.1 73 "clo-42809fdddeef40ea"
+leaf fn.1 74 "EVE ARRAY: no constructor registered."
+leaf fn.1 75 "clo-71ae91f5a4eb2895"
+leaf fn.1 76 "EVE OBJ: no constructor registered."
+leaf fn.1 77 "eve.codec/frozen-ctor"
+leaf fn.1 78 "EVE FROZEN (0x20): no constructor registered."
+leaf fn.1 79 "eve.codec/read-i32-le"
+leaf fn.1 80 "transient"
+leaf fn.1 81 "persistent!"
+leaf fn.1 82 "eve.encoding/copy-of-range"
+leaf fn.1 83 "assoc!"
+leaf fn.1 84 "vs.core/rt-setof-own"
+leaf fn.1 85 "conj!"
+leaf fn.1 86 "eve.deftype-proto.serialize/get-type-constructor"
+leaf fn.1 87 "Unknown EVE type tag"
+leaf fn.1 88 "\x02:tag"
 inline eve.codec/read-f64-le
 inline eve.codec/read-i32-le
 inline eve.codec/read-i64-le
 inline eve.codec/read-u32-le
 inline eve.codec/read-u8
 inline eve.codec/read-utf8
+inline eve.codec/read-varint
 inline eve.deftype-proto.serialize/get-type-constructor
 inline eve.deftype-proto.serialize/handle->ref
 inline eve.deftype-proto.serialize/read-value-block
+inline eve.encoding/copy-of-range
 inline eve.encoding/make-bigdec
 inline eve.encoding/make-ratio
 inline eve.encoding/ms->date
 inline eve.encoding/unsupported
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

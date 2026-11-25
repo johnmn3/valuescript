@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/STRIPE_BASE
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9ac8f3b551421f00ac3c8bc90cfc696aa2f553a746e94ab979806d8617dd2c70 28
+module value value.wasm sha256:47cf8f3962df405e14bfd84d5d816c1a4bd0448b5bd30505c85967ffaa3f2d0d 459 kind=2
+module meta meta.wasm sha256:6231e01d85e658a0c620fcc717323fc03c27b46f545d8cb4e74e88a2d996e3f9 686 kind=0
+leaf value 0 "eve.jlog/STRIPE_BASE"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/STRIPE_BASE"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01STRIPE_BASE"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

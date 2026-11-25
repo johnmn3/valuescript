@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat-io/buf-seek
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:3f557ca3418a66595d6bd13ebfb8615902f065bf7fb28d247b71f271b1ff5f8e 178
+span sha256:b71b02e7ffa2fe02615fdafdc4103622eb5fb70ce859c29d06ccbc4305a2c454 247
 module meta meta.wasm sha256:61b61e9fd88c40261645de97b84ffb466bd42cdd2b33532396d4e6f5a97024dd 839 kind=0
 module value value.wasm sha256:d49d09db285100f2537238200b7585c50dd93b6b718765743871204b8fea2b1c 472 kind=2
 module meta.1 meta.1.wasm sha256:82fba39925a2f62a6e0a247886a360e904c316e1420e2b9f360b5a43f1c6504d 692 kind=0
@@ -40,4 +40,4 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "wSeek"
 leaf fn 1 "vs.interop/invoke"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

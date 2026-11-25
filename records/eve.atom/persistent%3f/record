@@ -1,0 +1,41 @@
+vs-record 1
+name eve.atom/persistent?
+source vendor/eve/src/eve/atom.cljc
+span sha256:bb9ef45fa254f8103ad450d4433973929ae9b68733f3670a11d8d79d780c62c5 583
+module meta meta.wasm sha256:57959b2d869216a1d7a4b0a5225de8ba43b2f6e641e3fc2943d0834491ef1b3a 1068 kind=0
+module fn fn.wasm sha256:1bbb9845bac0a46d7a0949bbc79a1b6474d2cb9ef2731a8ec82c52a009cae0c6 1851 kind=1 arity=65
+leaf meta 0 "eve.atom/persistent?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01persistent?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True for a value inside an atom: slab-backed, rooted in a domain (built in\x0a   a swap!, or read inside a swap! or a $ region). False for flat data \xe2\x80\x94 what\x0a   every exit from an atom delivers, and what eve constructors give outside\x0a   every atom (the value model, docs/ds-in-eve/EVE-FIX-PLAN.md \xc2\xa70)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "some?"
+leaf fn 1 "string?"
+leaf fn 2 "number?"
+leaf fn 3 "keyword?"
+leaf fn 4 "symbol?"
+leaf fn 5 "boolean?"
+leaf fn 6 "eve.deftype-proto.data/IEveRoot"
+leaf fn 7 "lookup-value"
+leaf fn 8 "satisfies?"
+leaf fn 9 "eve.deftype-proto.data/IEveSio"
+leaf fn 10 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 11 "vs.core/rt-ptab-call1"
+leaf fn 12 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 13 "=="
+leaf fn 14 "boolean"
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

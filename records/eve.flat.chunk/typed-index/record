@@ -3,7 +3,7 @@ name eve.flat.chunk/typed-index
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:db032d778f414ed45f5eceb85c2c47bb70dbb1b6190ee7fd8ed58f8954a07e00 100
 module meta meta.wasm sha256:f17bc7ae6c8b3c20fc58aee33648c5f4eb6a3992ff1ba509d44e92138b8d2a7f 805 kind=0
-module fn fn.wasm sha256:0f1fa24a6384943ae4d2a07d309fb46d302af522cd0b69b66fd39fe4e2ba5f80 874 kind=1 arity=66
+module fn fn.wasm sha256:ee7bd0ed6d5e1ad52869448e7ca5b559afa361280d1b2feabda391bc7acf8c17 879 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/typed-index"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,8 @@ leaf fn 2 "\x02:vs-lay--1536169871"
 leaf fn 3 "vs.core/rt-slot-ref"
 leaf fn 4 "\x02:tkey"
 leaf fn 5 "vs.core/rt-field"
-leaf fn 6 "\x02:fp"
-leaf fn 7 "eve.flat.chunk/fp-key"
+leaf fn 6 "identity"
+leaf fn 7 "\x02:fp"
+inline eve.flat.chunk/fp-key
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,24 +1,42 @@
 vs-record 1
 name eve.core/__form64
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:c3ed3ab121fd567a1770ef6bec4cfe643264c0a7947df22a143b69a045f59695 72
-module meta meta.wasm sha256:133382ca6005c41c01acca22f83cdda9f990fd4b1daeb45c22fde7ad888ba017 516 kind=0
-module meta.1 meta.1.wasm sha256:49007563304b084635a8f89db1e59f7a02e086b2d6895da8c774622815e0a7c9 814 kind=0
-leaf meta 0 "eve.core/IReversible"
+span sha256:0bdb6dc9b409d714c5549949b08d788f04534249ef1de420d5f03cda91baf9d3 88
+module meta meta.wasm sha256:03feca4e61844680ccd2b231635dfa92cba5948fface9b254a25ace488822361 506 kind=0
+module meta.1 meta.1.wasm sha256:366fed34fa7c916ee564f8571da03c917b087b6b4076ab8a84e603e445b8abc3 818 kind=0
+module meta.2 meta.2.wasm sha256:dd23c4dd292ca4eab49f3cd5adddf13208138a3a411b1e6969447b3e807a2019 510 kind=0
+module meta.3 meta.3.wasm sha256:0bb1a402909cfa5804e02c8046add380744d763a822aae2f60b917966b362fa5 808 kind=0
+leaf meta 0 "eve.core/INext"
 leaf meta 1 "lookup-value"
-leaf meta 2 "default"
+leaf meta 2 "nil"
 leaf meta 3 "vs.core/prog-h-proto-type!"
-leaf meta.1 0 "default"
+leaf meta.1 0 "nil"
 leaf meta.1 1 "identity"
-leaf meta.1 2 "clo-ab3914d42fcad7ac"
+leaf meta.1 2 "clo-35f46c02048bd5cb"
 leaf meta.1 3 "vs.core/rt-win-open"
 leaf meta.1 4 "vs.core/rt-win-q1"
 leaf meta.1 5 "vs.core/rt-win-q2"
-leaf meta.1 6 "eve.core/IReversible"
+leaf meta.1 6 "eve.core/INext"
 leaf meta.1 7 "lookup-value"
-leaf meta.1 8 "clo-77c58fefc4ceb217"
+leaf meta.1 8 "clo-3154ab361f5e4557"
 leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.1 10 "-rseq"
+leaf meta.1 10 "-next"
 leaf meta.1 11 "vs.core/prog-h-ptab-put!"
+leaf meta.2 0 "eve.core/INext"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "default"
+leaf meta.2 3 "vs.core/prog-h-proto-type!"
+leaf meta.3 0 "default"
+leaf meta.3 1 "identity"
+leaf meta.3 2 "clo-00d7153863165acc"
+leaf meta.3 3 "vs.core/rt-win-open"
+leaf meta.3 4 "vs.core/rt-win-q1"
+leaf meta.3 5 "vs.core/rt-win-q2"
+leaf meta.3 6 "eve.core/INext"
+leaf meta.3 7 "lookup-value"
+leaf meta.3 8 "clo-3154ab361f5e4557"
+leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.3 10 "-next"
+leaf meta.3 11 "vs.core/prog-h-ptab-put!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,8 +1,8 @@
 vs-record 1
 name eve.flat.chunk/handle-digest
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:a83c0f56c25eddf3bb859579cdd79ddd7d53203918d91dc100d7db84294808ea 505
-module meta meta.wasm sha256:4aee6bf664af7060cdadcc618920407a251d4c33ad581235d94e17100354aba9 988 kind=0
+span sha256:137512df12b11ed473326432f332c4f0545bd46748b2b7b40f8a585a7ce19915 728
+module meta meta.wasm sha256:4a162e096fd661b8179b827033445641f5969c8834ea8a990c880a7bf8cfca90 1064 kind=0
 module value value.wasm sha256:7b00434869a220ae895705ff70e4bfdf1567f03fffa06c3f5e6ff1e28364dc1c 480 kind=2
 module meta.1 meta.1.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
 module value.1 value.1.wasm sha256:7b00434869a220ae895705ff70e4bfdf1567f03fffa06c3f5e6ff1e28364dc1c 480 kind=2
@@ -20,12 +20,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The content digest of the node at off, or nil when any leaf has none\x0a   (a value Eve cannot digest: the walk decides equality instead)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/handle-digest"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/handle-digest"
@@ -65,4 +68,4 @@ leaf fn 7 "clo-6479bb7013a888ba"
 leaf fn 8 "clo-279dcd4409f53d93"
 leaf fn 9 "try-runtime"
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

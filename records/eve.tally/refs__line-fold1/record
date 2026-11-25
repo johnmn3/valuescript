@@ -51,6 +51,7 @@ leaf fn 8 "conj!"
 leaf fn 9 "reduced?"
 leaf fn 10 "unreduced"
 inline eve.slab-io/read-i32
+inline eve.tally/cache+
 inline eve.tally/live-slots
 inline eve.tally/live?
 inline eve.tally/refs__line-fold1
@@ -58,4 +59,4 @@ inline eve.tally/slot-refs
 inline eve.tally/tail-offset
 inline eve.tally/type-layout
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/host-bytes?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:955c11daced529ebfae95181fc0381c81370c5dce6f3186210076ea91624832f 999
+span sha256:ff36acbeaf29412a3a92ad86d1ec8b167676ce3986bc295a3335ec4b7be3ac66 995
 module meta meta.wasm sha256:b915a4636586bd1620a6a0e497e47ebe16ff8aecff071820cdf0e62e0e31ea0a 1139 kind=0
-module fn fn.wasm sha256:1d9fb67f194ac94a8c7018b77f354bb943e76cd6379585c2c94b964f45f488c2 1369 kind=1 arity=65
+module fn fn.wasm sha256:090d7096bf805625992f885f4242b344122b319c32397b2212e4589ab7cc61d7 1391 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-bytes?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "[B"
-leaf fn 1 "vs.interop/for-name"
+leaf fn 0 "eve.flat.chunk/byte-array-class"
+leaf fn 1 "lookup-value"
 leaf fn 2 "map?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "get"
@@ -36,4 +36,4 @@ leaf fn 11 "first"
 leaf fn 12 "rest"
 inline vs.interop/instance-of?
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

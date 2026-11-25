@@ -3,12 +3,7 @@ vs-pos 1 relative
 b0+11 2 1 30 1 52
 b0+51 2 1 26 1 100
 b0+53 2 1 53 1 76 vs.core/prog-h-fmt-radix
-b0+126 2 -14 61 -14 129 vs.core/prog-h-fmt-i32
-b0+138 2 1 53 1 76 vs.core/prog-h-fmt-radix
 b0+184 2 -10 23 -7 126
-b0+245 2 -5 88 -5 140
-b0+257 2 -12 25 -12 36
-b0+269 2 -10 23 -7 126
 b0+274 2 1 53 1 76 vs.core/prog-h-fmt-radix
 b0+516 2 1 26 1 100
 b0+517 2 1 77 1 99

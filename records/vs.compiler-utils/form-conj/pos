@@ -9,11 +9,8 @@ b0+53 2 2 52 2 59
 b0+86 2 2 48 2 123
 b0+88 2 2 67 2 74
 b0+100 2 2 83 2 98 vs.compiler-utils/form-nth
-b0+106 2 -10 1 -9 84 defn
-b0+138 2 2 83 2 98 vs.compiler-utils/form-nth
 b0+155 2 2 75 2 99 vs.compiler-utils/acc+
-b0+165 2 -4 1 -1 94 defn
-b0+187 2 2 48 2 123
+b0+165 2 2 48 2 123
 b0+188 2 2 111 2 121 vs.compiler-utils/acc+
 b0+196 2 2 101 2 122 vs.compiler-utils/acc-list
 b0+212 2 2 48 2 123

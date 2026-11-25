@@ -2,7 +2,7 @@ vs-record 1
 name clo-6d52054d061ce6c1
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-module clo-6d52054d061ce6c1 clo-6d52054d061ce6c1.wasm sha256:26b507ceccdf4cb02d097bff0c081dced45d7ea88b3d28bd81e0414b52c3232e 1066 kind=1 cid=clo-6d52054d061ce6c1 capc=1 argc=1 arity=66
+module clo-6d52054d061ce6c1 clo-6d52054d061ce6c1.wasm sha256:1b1c7b5c95eb7abccbb0afe23715a913cdbe711888416fd3e382bcc458f2b9cc 1960 kind=1 cid=clo-6d52054d061ce6c1 capc=1 argc=1 arity=66
 leaf clo-6d52054d061ce6c1 0 "nth"
 leaf clo-6d52054d061ce6c1 1 "keyword?"
 leaf clo-6d52054d061ce6c1 2 "eve.map/key-memo"
@@ -13,6 +13,15 @@ leaf clo-6d52054d061ce6c1 6 "eve.codec/value->eve-bytes"
 leaf clo-6d52054d061ce6c1 7 "eve.hamt-util/portable-hash-bytes"
 leaf clo-6d52054d061ce6c1 8 "eve.map/KEY-MEMO-MAX"
 leaf clo-6d52054d061ce6c1 9 "eve.encoding/cache-put!"
-leaf clo-6d52054d061ce6c1 10 "eve.codec/value+sio->eve-bytes"
+leaf clo-6d52054d061ce6c1 10 "vs.core/num-integer?"
+leaf clo-6d52054d061ce6c1 11 "number?"
+leaf clo-6d52054d061ce6c1 12 "vs.core/num-neg?"
+leaf clo-6d52054d061ce6c1 13 "eve.map/INT-KEY-MEMO-N"
+leaf clo-6d52054d061ce6c1 14 "vs.core/num-lt"
+leaf clo-6d52054d061ce6c1 15 "eve.map/int-key-memo"
+leaf clo-6d52054d061ce6c1 16 "vs.core/num-int"
+leaf clo-6d52054d061ce6c1 17 "aget"
+leaf clo-6d52054d061ce6c1 18 "aset"
+leaf clo-6d52054d061ce6c1 19 "eve.codec/value+sio->eve-bytes"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

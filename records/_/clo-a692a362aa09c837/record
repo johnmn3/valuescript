@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a692a362aa09c837
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:386dccb008f67c1b0d5fa6cd7f6aa346780041eed291b36b209b755696c02be4 824
+module clo-a692a362aa09c837 clo-a692a362aa09c837.wasm sha256:cbcbcf7f39473421a4b22129357619064508b9f823011ab46ccaceec0d2f8772 506 kind=1 cid=clo-a692a362aa09c837 capc=1 argc=1 arity=66
+leaf clo-a692a362aa09c837 0 "eve.deftype-proto.vocab/rewrite-set!-forms"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

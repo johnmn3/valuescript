@@ -1,0 +1,20 @@
+vs-record 1
+name clo-2fc70f9a55975286
+source src/java/util/concurrent/ConcurrentHashMap.vs
+span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
+module clo-2fc70f9a55975286 clo-2fc70f9a55975286.wasm sha256:27e2a300262f181fb08307cd1698d9acf8bbdfa705b427c6343ef21372899fb3 845 kind=1 cid=clo-2fc70f9a55975286 capc=0 argc=2 arity=66
+leaf clo-2fc70f9a55975286 0 "\x02:state"
+leaf clo-2fc70f9a55975286 1 "\x02:sorted"
+leaf clo-2fc70f9a55975286 2 "\x02:cmp"
+leaf clo-2fc70f9a55975286 3 "\x02:es"
+leaf clo-2fc70f9a55975286 4 "vs.core/rt-kvmap-own"
+leaf clo-2fc70f9a55975286 5 "\x02:m"
+leaf clo-2fc70f9a55975286 6 "\x02:ks"
+leaf clo-2fc70f9a55975286 7 "zipmap"
+leaf clo-2fc70f9a55975286 8 "identity"
+leaf clo-2fc70f9a55975286 9 "atom"
+leaf clo-2fc70f9a55975286 10 "\x02:vs-type"
+leaf clo-2fc70f9a55975286 11 "java.util.concurrent.ConcurrentHashMap"
+leaf clo-2fc70f9a55975286 12 "assoc"
+layout value
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
