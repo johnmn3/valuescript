@@ -971,3 +971,14 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   at the plain session's time), C7's main_test and fs_arms, the smoke against CP20, and the museum against
   CP20-SCOREBOARD.md.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 12:26 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `9e7f0c16e5` (verified with `git ls-remote`). CP21's dev image is
+  built: `e42c97f1484e4f05-4b6513426b6e2b0e`, VALID, 18,277,103 B. Unresolved callees CLEAN (1,084 sites); arm check
+  CLEAN (19,469 sites). Built 12:03–12:13 PM ET at load 1.0–1.4. Re-run here.
+- **Running:** the eve mint on that image (135 sources), started 12:26 PM ET at load 1.4. After it: the records check,
+  the served-stream bundle, and the install alone. Log: `/home/user/cp19-logs/r2/cp21-eve.log`. CP20's took 77 min.
+- **Next:** the universe re-mint if the builder of record flips, then rest_flavor, the d3 bars, binary_disk, vanilla,
+  the pin-leak proofs, C7's main_test and fs_arms, the smoke against CP20, and the museum.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
