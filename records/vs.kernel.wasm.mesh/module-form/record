@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.mesh/module-form
+source src/vs/kernel/wasm/mesh.vs
+span sha256:8899740629554ed35484110d626cb7fa099a2df2095355239068a80261a97814 7266
+module kcontext context sha256:8899740629554ed35484110d626cb7fa099a2df2095355239068a80261a97814 7266
+port sha256:f4e5cf2e27ebe2a625b60cbc398a5f064f42ff6216fef993587025e7330060e8
+link kernel-context   # the module items every defn body of this port is written against
+layout kernel
+minter 03c9f59e414cb1e0379468a9b83a7b9776b9998c849147c687bcf0659be3fd37
