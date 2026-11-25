@@ -203,3 +203,14 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** the mint's end (about 11:58 PM): E rows, rc (the last run aborted with a slab OOM after its dump), the
   records check, the bundle and install. Then step 3.
 - **Blocked:** none.
+
+## Nov 24, 11:41 PM ET
+
+- **Moved:** nothing since 11:19 PM. `claude/modest-franklin-h788yi` at `e2ebdb356a` (git ls-remote). No coordinator reply
+  since 9:11 PM.
+- **Running:** step 2, the eve mint on `ae806849`, since 10:58 PM ET at load 1.1. At 11:41 PM: request 3,068 of
+  3,599, **E 0** (measured here). It is past every request that was red on `57a11692` up to 3,068: guard, chunk f0160,
+  rseq, vec, map, and set's `EveHashSet` (3,043).
+- **Next:** the mint's end (about 11:58 PM): E rows, rc, the records check, the bundle and install. Then step 3,
+  rest_flavor 40/40 with the bundle.
+- **Blocked:** none.
