@@ -425,3 +425,24 @@ the invoke/d0 evidence.
 - Probe trap banked: pgrep -f with a pattern that also appears in the
   probing ssh command itself self-matches and reports phantom
   processes (three false STILL-RUNNING readings this session).
+
+## 2026-11-25 ~05:05 ET — devlink13 refusal: harvest source label is a PATH, not a namespace
+
+- Devlink13 failed at linkstream, before streaming: "linkstream:
+  records from sources outside the corpus: [vs.analyzer]" (0 modules
+  streamed). Cause, read off the records themselves: the five units
+  written by harvest7/8 carry `source vs.analyzer` in their record
+  headers, where every clean record carries `source
+  src/vs/analyzer.vs`.
+- session-start.py mode_harvest settles the grammar: the spec is
+  <path>=<logical> and the records source field is the logical side;
+  the tools own closure mechanism appends specs as {REPO}/vs/{src}={src}
+  — the logical is the vs-relative SOURCE PATH. Harvests 7/8 were
+  invoked with =vs.analyzer (the namespace name, following the
+  procedure docs shorthand) and stamped every unit they wrote with a
+  source outside linkstreams corpus. Harvest3-era units (path label)
+  are clean, including devlink6-minted ones — the stale-5 provenance
+  reading was a symptom of the same wrong label, not a minter gap.
+- Fix in flight: the five units (ksr-qname, __form0, ksr-note-def!,
+  ksr-rewrite-site, ksr-walk) moved out (~/ksr-work/wrongsource-backup/)
+  and harvest9 re-runs with src/vs/analyzer.vs=src/vs/analyzer.vs.
