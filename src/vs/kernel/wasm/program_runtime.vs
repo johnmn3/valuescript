@@ -1339,16 +1339,17 @@
          pin_r))
      ;; vs.wasm.backend/rt-pos-link [f node] -> f: the backend's form f for an IR node takes the node's record, so
      ;; vs.wasm.encode marks f where it writes it, as the byte emitter's rt-pos-enter / rt-pos-leave mark the node (the
-     ;; A5+A2+source-map collation: the UNI frame frames through the backend); nothing when f is no form, has a record,
-     ;; or the node has none
+     ;; A5+A2+source-map collation: the UNI frame frames through the backend); nothing when f is no form or the loc
+     ;; table is off. f is the encoder's fresh form, so a record its key holds is a freed block's ($srcposset_st): the node's record
+     ;; replaces it, and a node with none clears it
      (wasm/defn rtposlink {:export "prog:vs.wasm.backend/rt-pos-link"} [f node]
-       (wasm/let [r 0]
+       (wasm/let [r 0 o 0]
          (wasm/when (wasm/zero? (loc_on)) (wasm/return f))
          (wasm/when (wasm/zero? (is_form_blk f)) (wasm/return f))
-         (wasm/when (lt_get f) (wasm/return f))
+         (wasm/set! o (lt_get f))
          (wasm/set! r (lt_get node))
-         (wasm/when (wasm/zero? r) (wasm/return f))
-         (lt_put f r)
+         (wasm/when (wasm/= o r) (wasm/return f))
+         (lt_set f r)
          f))
      ;; __vs-srcPosSet [ir analyzed] -> nil: the IR node takes the analyzed node's record (ir.vs vs-record-ir-pos)
      ;; The IR node is FRESH here (ir.vs places it as it builds it), so a record its key already holds is a freed
