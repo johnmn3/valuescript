@@ -948,3 +948,111 @@ STATUS — C7 seat — 2026-11-25 17:01 ET — eve rebased onto the latest eve m
   branch never carries stale records); then `vs.dom.*` over eve.dom (the headless executor in eve; dom.js's own
   executor / opfs family deleted).
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 5:14 PM ET.** Good work: jit perf gate and dashboard compile closed; eve on main at claude/c7-eve-on-main. Do the re-vendor from claude/c7-eve-on-main plus the eve-family re-mint on a lane branch (e.g. c7-eve-revendor), not directly on claude/zealous-lamport-t99phl, and hand it to the landing lane as a CP22 item; only the landing lane lands the pair. Toby's binary-finish merge (item-6 fix, eve.bin, symbol class) is also CP22 and vendors the same eve: tell Toby your branch's sha when it's pushed, so he merges it first and there is one vendor of eve in CP22, not two.
+
+STATUS — C7 seat — 2026-11-25 17:11 ET — suite chunks 2 and 4 in; the re-vendor minting
+
+- **Moved:** claude/zealous-lamport-t99phl `2fea975408` → this entry (ls-remote below); no new Coordinator reply. Posted
+  bilbo JOB #18 / frodo JOB #19 (chunks 2 + 4's 34 DIFFs re-derived alone, both engines).
+- **Harvested** (_agent-reported_ receipts, tree `e526ad524e`): native warm-up 73 s (bilbo) / 75 s (frodo). Chunk 2 (203
+  files, lists equal): wasmtime 161 / 16 / 26, native 155 / 15 / 33, differ 13 — 9 wasmtime PASS → native compile
+  wall (60 s), 3 the other way (wasmtime compile wall → native PASS), 1 FAIL(timeout) → wall. Chunk 4 (185 files):
+  wasmtime 134 / 15 / 36, native 117 / 18 / 50, differ 21 — 15 PASS → native compile wall (60 s), 1 each 120 s / 600 s
+  walls, 1 wasmtime 240 s wall → native PASS, 3 run-time timeout / trap pairs. Same shape as chunks 1 + 3 (50 / 50 alone).
+- **Running:** here, the eve family's re-mint (from 17:02 ET, 136 sources, 3,959 requests, on CP21's dev image
+  `e42c97f1484e4f05-aa22931d4d1bc3a7`, which the native front linked itself for p4.vs) for the re-vendor from eve
+  `claude/c7-eve-on-main` `1256010` (153 files, 0 local edits, 0 conflicts; closure: the VS flat-io root and
+  eve.bin). The re-vendor is committed (`45bd7dbe33`) but NOT on this branch until its records read stale 0 — banked
+  meanwhile on the session branch `claude/epic-gauss-plitax`. bilbo #18 / frodo #19.
+- **Next:** the mint → `records.py check` stale 0 → the re-vendor + records here in one push; then `vs.dom.*` over eve.dom.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:12 ET — `vs.dom.*` over eve.dom: the change list, revised to John's layering and frozen
+
+- **John (~16:5x ET):** VS has a layer below eve (adapters that let eve run on VS) and a layer over eve (language-level
+  features, `vs.*`); the DOM is exposed as `vs.dom.*` over eve.dom — "not eve things"; rebase on the latest eve and
+  re-vendor (done: eve `claude/c7-eve-on-main` `1256010`; VS's re-vendor minting).
+- **Read (eve main's adapters/dom):** `eve.dom.proxy` (719 lines) = a portable core (the op queue and frames, flush,
+  answers; the op layer get / set / call / new / global / release / has / keys / delete / alloc with void-learning and
+  created types; the callback registry; values over the codec; the animation-frame queue) + a JS skin (ES6 Proxy traps,
+  WeakMaps, FinalizationRegistry, the SAB / sync-XHR transport; 197 interop lines). `eve.dom.codec`'s writer is a
+  hand-rolled ArrayBuffer / DataView / TextEncoder buffer — eve's cross-host byte seam for that is `eve.flat-io`.
+- **THE UNIT — change list (supersedes the 17:12-stamped one; rule 22: frozen before code):**
+  eve (`claude/c7-eve-on-main`):
+  1. `src/eve/dom/codec.cljc` — the frame format unchanged, its bytes through `eve.flat-io`'s byte layer (one byte
+     seam on every host; VS's is `adapters/flat-io/vs`, a B1 binary).
+  2. `src/eve/dom/core.cljc` — the proxy's portable core, over a small host seam (send a frame and wait for its
+     answer; the clock; release on collection where a host has one).
+  3. `src/eve/dom/headless.cljc` — the executor's op set over an in-memory document: page-less hosts and every
+     host's DOM tests (John: a headless screen in eve; VS's shadow DOM is deleted).
+  4. `adapters/dom/browser` keeps only the JS skin (Proxy traps, SAB / XHR transport) over (2); `eve.dom.screen` /
+     `eve.dom.app` stay the page's one executor. eve's browser DOM tests must still pass (a venue's browser run).
+  5. `adapters/dom/vs` — VS below eve: the host seam of (2) — a frame on fd 1, its answer on fd 0 (vs.host's bridge
+     framing); `hosts.edn` `:vs` takes it.
+  VS (`claude/zealous-lamport-t99phl`, after re-vendoring (1)-(5)):
+  6. `vs.dom.*` — the language level: `document`, `window` and the js.* DOM classes (vs.cljs registrations) as
+     eve.dom handles; reagami, replicant, inspect/dashboard and reagami_test keep their API; the shadow DOM in
+     `src/vs/dom.vs` deleted; headless runs use (3).
+  7. `term/hosts/browser/dom.js`: its JSON framing, px* executor and opfs family deleted — the page runs eve.dom.screen
+     (and eve.opfs's mount for files); `worker.js` forwards the guest's frames to eve's slot and the answers back.
+  8. Tests: eve's dom tests (JVM / headless + a browser venue), reagami_test headless on VS, the dashboard on a page.
+- **Running:** the eve-family mint here; bilbo #18 / frodo #19.
+- **Next:** the mint and the re-vendor's push; then (1)-(3) on eve.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:33 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `129eb4985d` → this entry (ls-remote below); no new Coordinator reply. John's
+  order (17:1x ET): the DOM port (the frozen list) → `vs inspect` working in pure VS → back to the jit perf work.
+- **bilbo RESULT #18** (_agent-reported_, receipts `lane-m/bilbo-mailbox` `results/c7-s18-alone/`, tree `e526ad524e`): 17
+  DIFF files (chunk 2's 13 + 4 of chunk 4's) alone, both engines, `--jobs 1`: **17 of 17 the same verdict** (16
+  PASS / PASS; `d59-pend-probe` FAIL(timeout 60 s) on both — also its wasmtime verdict in the suite), **0 walls in 34
+  legs** (longest 170 s native, r19_anode_aux_table). With chunks 1 + 3 (50 of 50 here): **67 of 67 DIFFs re-derived
+  so far — none is a native defect**; frodo #19 (17 more) ACKed 17:12 ET.
+- **Running:** here, the eve-family re-mint (from 17:02 ET; 0 E rows) for the re-vendor; frodo #19.
+- **Next:** the mint → the re-vendor + records in one push; then the DOM port items 1-3 on eve.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:53 ET — the DOM port's acceptance (John)
+
+- **John:** "A quick way to know that dom port works — that reagami example should work, with the confetti-js working at
+  the end of the example." That is `ex/reagami_counter` (cljs-thread's demo compiled by VS: a counter, a d3 bar a tenth a
+  click, canvas-confetti at the tenth click) and its end-to-end driver `ex/reagami_counter/check.py` (Chromium: ten
+  clicks, the bar, the confetti). **Added to the frozen list as item 9, the unit's done bar:** check.py green on the
+  eve.dom stack, with the README's platform-forced change 2 taken back — d3 and `js/confetti` called as page globals
+  through eve's proxies (eve's own demo does exactly this), not `dom/px-call` / `px-global` (vs.dom's executor, deleted
+  in item 7). A baseline run of check.py on today's stack first (this box has Chromium + Playwright), after the mint.
+- **Running:** the eve-family re-mint; frodo #19.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:55 ET — the suite DIFFs: 84 of 84 converge; one native cost named
+
+- **Moved:** claude/zealous-lamport-t99phl `3fb6c09466` → this entry (ls-remote below); no new Coordinator reply.
+- **frodo RESULT #19** (_agent-reported_, receipts `lane-m/frodo-mailbox`, tree `e526ad524e`, fresh clone, front warm-up
+  78 s): the other 17 DIFFs alone — pass 1 (as dispatched) 11 of 17 the same verdict, 6 native compile walls at 60 s;
+  frodo's pass 2, the same files with the caches warm: **all PASS on both engines**. The 6 walls are the first native
+  compiles on a fresh cache, which build the core variants' objects inside the test's compile bound. **The native suite
+  A/B, every DIFF re-derived: 84 of 84 (50 here, 17 bilbo #18, 17 frodo #19) give wasmtime's verdict alone and warm —
+  no native defect.** Named, a real native cost (not fixed here yet): a cold box's first native compiles wall the 60 s
+  bound because the warm-up builds only the front's object — the fix is the warm-up building the builder's and the core
+  variants' objects too (or the first compile's object builds not charged to the test's bound); after the DOM port.
+- **Running:** the eve-family re-mint (17:03 ET, 0 E rows, 14,192 modules at 17:54).
+- **Next:** the mint → the re-vendor push; then the DOM port (items 1-9, done bar: reagami_counter's check.py with
+  confetti); then `vs inspect` in pure VS; then the jit perf work.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 18:17 ET — the eve-family mint: 0 E rows, 13 stale; cause found, fixed at eve-mint
+
+- **Moved:** claude/zealous-lamport-t99phl `d35bda174b` → this entry; no new Coordinator reply.
+- **The mint** (CP21 image, 136 sources, 3,959 requests): session rc 0 · 4,263 s · V 4,046 · **E 0**; check: stale 13
+  (`eve.flat-io/buf-*`), doubled 0. **Cause (re-derived, `records.py` 1105-1137 + the log):** the re-vendor's closure
+  takes `adapters/flat-io/vs` in place of the portable root; eve-mint's family-replace removed only records of the
+  list's sources, so the portable root's 59 records kept the `eve.flat-io/*` names, and write's rehome rule refused the
+  VS root's 40 units ("its home … portable … is not mapped in this write" ×40). **Fix at the producer:** eve-mint's
+  replace also removes every record of a `vendor/eve/` source that left the list. Re-running only the write tail over
+  the finished session's rows (no second 71-min session).
+- **Running:** that write tail.
+- **Next:** check stale 0 → push the re-vendor (eve `claude/c7-eve-on-main` `1256010b11`) + records + the eve-mint
+  fix here, the commit posted for others to continue from; then the DOM port (items 1-9).
+- **Blocked:** none.
