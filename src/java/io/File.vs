@@ -63,11 +63,31 @@
       {:type 3 :size 0 :mtime 0}
       (try {:type 4 :size (count (slurp p)) :mtime 0} (catch :default e 44)))))
 
+(defn- -hread-until-eof
+  "open `p` and fd-read until EOF — used when path-read's filestat size is 0 (procfs)"
+  [p]
+  (let [fd (wasi/open p)]
+    (if-not fd
+      ""
+      (let [out (loop [acc []]
+                  (if-let [b (wasi/fd-read fd 65536)]
+                    (recur (conj acc b))
+                    (s/join acc)))]
+        (wasi/close fd)
+        out))))
+
 (defn -hread
-  "the bytes of the file at `p`, or its errno"
+  "the bytes of the file at `p`, or its errno. wasi/path-read sizes its buffer from
+   fd_filestat_get; a procfs file reports size 0, so that arm answers an empty string
+   even when the file has a body (MEASURED: /proc/self/stat under vs-aot --dir /::/).
+   An empty path-read is retried by reading until EOF, so a genuine empty file is
+   unchanged and /proc is readable."
   [p]
   (if (-arms?)
-    (wasi/path-read p)
+    (let [r (wasi/path-read p)]
+      (if (and (string? r) (= r ""))
+        (-hread-until-eof p)
+        r))
     (if (root-path? p) 31 (try (slurp p) (catch :default e 44)))))
 
 (defn -hwrite

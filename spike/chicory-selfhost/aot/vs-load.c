@@ -1011,6 +1011,11 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
   _exit(134);
 }
 
+static void on_host_signal(int s) {
+  proc_signal_kids(SIGINT, SIGKILL);
+  _exit(128 + s);
+}
+
 /* VSRT_NO_MAIN: another host (the native embedder, the interpreter tier) includes this file for its runtime —
  * memories, tables, exceptions, wait/notify, WASI, instantiation — and brings its own main */
 #ifndef VSRT_NO_MAIN
@@ -1092,6 +1097,17 @@ int main(int argc, char **argv) {
   sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
   sigaction(SIGSEGV, &sa, 0);
   sigaction(SIGBUS, &sa, 0);
+  /* --host without --term: the term pump is off, so SIGTERM used to take the default and leave the proc family's
+   * children running (MEASURED: vs-aot SIGTERM left eve's bb net:local and its thread servers). */
+  if (BRIDGE && !TERM_ON) {
+    struct sigaction hs;
+    memset(&hs, 0, sizeof hs);
+    hs.sa_handler = on_host_signal;
+    sigemptyset(&hs.sa_mask);
+    sigaction(SIGTERM, &hs, 0);
+    sigaction(SIGHUP, &hs, 0);
+    sigaction(SIGINT, &hs, 0);
+  }
   const char *mb = getenv("VS_LOAD_STACK_MB");
   size_t stack = (size_t) (mb ? strtoul(mb, 0, 10) : 1024) << 20;
   pthread_attr_t at;
@@ -1103,6 +1119,7 @@ int main(int argc, char **argv) {
   if (pthread_create(&th, &at, run_guest, 0) != 0) { term_restore(); fprintf(stderr, "vs-load: cannot start the guest thread\n"); return 70; }
   pthread_join(th, 0);
   term_restore();
+  if (BRIDGE) proc_signal_kids(SIGINT, SIGKILL);
   if (!T_END) T_END = now_ms();
   fflush(stdout);
   if (getenv("VS_LOAD_TIMES"))
