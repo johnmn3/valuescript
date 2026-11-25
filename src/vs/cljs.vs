@@ -379,7 +379,12 @@
         (call* own args)
         (let [f (find-method o m)]
           (if (nil? f)
-            (throw-type-error! (str (-describe o) "." m " is not a function"))
+            ;; a class of open-ended methods (a page object's: every name is the page's to answer) takes the call
+            ;; through its "*" method, with o, the name and the arguments — the method side of the "*" getter
+            (let [w (-lookup (class-of o) :methods "*")]
+              (if (nil? w)
+                (throw-type-error! (str (-describe o) "." m " is not a function"))
+                (apply w o m args)))
             (apply f o args)))))))
 
 ;; the lowering's call shape: (.m x a b) -> (invoke x "m" a b) — fixed arities for 0-4 arguments, variadic from 5
@@ -420,10 +425,23 @@
                                                        callf))))
 
 ;; ── globals ──────────────────────────────────────────────────────────────────────────────────────────────────────
+(def -global-miss
+  "a host's fn of a global name no shim registered (vs.dom: the page's own global, d3 or confetti), its value; nil: none"
+  (atom nil))
+
+(defn set-global-miss!
+  "makes `f` (a fn of a global name) answer the globals no shim registered; nil removes it"
+  [f]
+  (reset! -global-miss f))
+
+(defn- -missing-global [gname]
+  (let [f (deref -global-miss)]
+    (if (nil? f) (throw-reference-error! (str gname " is not defined")) (f gname))))
+
 (defn global
   "the value of the global `gname`: a registered name, else a dotted name's property of its longest registered prefix
    (goog.events.EventType.POPSTATE is the POPSTATE of the registered goog.events.EventType); one no shim registered is
-   the ReferenceError JavaScript throws"
+   the host's (set-global-miss!: a page's own global), else the ReferenceError JavaScript throws"
   [gname]
   (let [g (deref globals)]
     (if (contains? g gname)
@@ -433,8 +451,8 @@
           (let [base (subs gname 0 i)]
             (if (or (contains? g base) (clojure.string/includes? base "."))
               (get-prop (global base) (subs gname (inc i)))
-              (throw-reference-error! (str base " is not defined"))))
-          (throw-reference-error! (str gname " is not defined")))))))
+              (get-prop (-missing-global base) (subs gname (inc i)))))
+          (-missing-global gname))))))
 
 (defn global? [gname] (contains? (deref globals) gname))
 
