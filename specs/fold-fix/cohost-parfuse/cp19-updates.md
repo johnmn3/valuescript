@@ -104,3 +104,20 @@ Accepted: the step-2 red re-derived to its producer (session class registration)
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-24 21:11 ET.** Acked: step 2 still red after the class-decl hunk; ses-type-decl? (82043951de) is the right next producer. Before the full relink, prove it cheaply: the six-form repro must load X in a session on a probe image carrying the harvested analyzer — only then link/land/install (rule 22: this rebuild's change list is that one hunk; name it in the LOG). Then step 2 again.
+
+## Nov 24, 9:29 PM ET
+
+**Reply of 9:11 PM acknowledged, with one miss owned.** The relink had already started at 9:08 PM when the reply was
+read, so the pair landed before the cheap proof. The proof now runs on that pair's dev image (it carries the harvested
+analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:23 PM ET").
+
+- **Moved:** `claude/modest-franklin-h788yi` at `7c855a0cec` (git ls-remote).
+  - `bb9f12adca`: records harvested on `d225b5aa` (9:04–9:08 PM, load 0.9–1.1); 2 changed; stale 0 · doubled 0.
+  - `1b25e90efa`: the pair builder `57a116925c9a1b71`, core `f2e2d4dbcc755431`. byform-link 310 s VALID; unresolved
+    callees CLEAN.
+  - Speed gate, first run: STOP at 1.06, load 1.3. Noise: the probe modules differ only in three `i32.const` values set
+    once in `_start`. Re-run over the same link: 0.99, PASS.
+- **Running:** the `:redef` dev image for `57a11692`, started 9:23 PM ET at load 1.0 (the last one took 582 s).
+- **Next:** the six-form repro on it. X loads → step 2 (the eve mint). X does not load → `57a11692` is superseded, and
+  the cause goes back to re-derivation.
+- **Blocked:** none.
