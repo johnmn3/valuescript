@@ -229,3 +229,18 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
 - Next: `eve_disk_test` on the dev image (the type-id 237 red — its producer's fix `a72f497915` is on this branch); the
   top-level `(apply binary (range 4))` arity red (named 12:47 ET) to its producer; the item 8 closure probe.
 - Blocked: none.
+
+## STATUS — 2026-11-25 13:09 ET — item 1 closed: the vs.main port's A/B is byte-equal
+
+- Moved: `binary-finish` `a731687521` (ls-remote 13:08 ET); no new Coordinator reply. bilbo RESULT 5 (bn) (12:51 ET,
+  `lane-m/bilbo-mailbox` `results/bn-job5/`, _agent-reported_) at `308543670f`: s1.clj — A (the port taken back), B
+  (native, the port) and B's bash windowed route — **one module, byte-identical** (3,896,927 B, sha256 `f641daa8…`),
+  all three run `1 dflt` (`vs-aot --host`) and `vs run s1.clj` answers `1 dflt` on A and B; JOB 4's "make no stream"
+  lines are gone with the eve family's records. With RESULT 4's u1 / u2 (byte-equal A vs B): **the port is byte-equal
+  through `aot/out/vs` on every program measured.** Not shown by these programs: the route the port exists for — a
+  served compile on an artifact with no usable core (c393951486's `(:require [vs.mmap] [eve.tally])` case); none of the
+  three took it, so the port is shown equal, not shown to fix. Item 1 (the integration merge + the port) is closed on
+  that evidence.
+- Running: here, `eve_disk_test` on the dev image (from 13:03 ET; log `/home/user/bn-logs/eve-disk-test.log`).
+- Next: its verdict (type-id 237); the top-level `(apply binary (range 4))` arity red; the item 8 closure probe.
+- Blocked: none.
