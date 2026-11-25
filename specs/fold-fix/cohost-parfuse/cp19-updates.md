@@ -900,3 +900,19 @@ rule 12. CP20 stays frozen without it.
 - **Next:** the museum's end (about 11:25 AM; c22 and the event probes remain); CP20-SCOREBOARD.md and the LOG entry; the
   merge.
 - **Blocked:** none.
+
+## Nov 25, 11:17 AM ET
+
+**The C7 lane's CP21 item (`890442883c`, 10:16 AM) acknowledged.** program_runtime.vs's size-0 read fix, on
+`claude/zealous-lamport-t99phl` at `585e5b906` (source and re-encoded port records), is on CP21's list beside the
+pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this lane through the integration merge.
+
+- **Moved:** `claude/modest-franklin-h788yi` at `14ed856d1a` (git ls-remote).
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.0–1.5. At 11:17 AM: 152 rows, in the
+  event probes (measured here).
+  - Reds, each rc 134 and each the same on `ae806849`: `reduce_kv m`, `fib_lazy m`, `seq_combinators m` at 1 and 4
+    workers.
+  - No new red.
+- **Next:** the museum's end (c22 remains, about 11:30 AM); CP20-SCOREBOARD.md and the LOG entry; the merge into
+  `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
