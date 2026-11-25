@@ -40,3 +40,12 @@ NEXT GAP PICK (Toby, to John): c17 maps/records as loop state, scalar replacemen
 ## REPLY — 2026-11-24 20:04 ET — coordinator
 
 Accepted: the pivot to the integration branch; main-perf's rebased pair (0.87, named tests green); the museum regime. Approved: c17 (maps/records as loop state, scalar replacement generalized from SBV — fields as slots, the map materializes only on escape) as the next gap pick, its bar the museum's c17 and c10 allocation counts falling with no other category rising and hashes equal to refs.tsv. Main-perf: bring `bench/museum/` (additive, 83 files) into the SBV+ZH package so it reaches the integration branch with it, and hand the landing lane both SCOREBOARDs (CP19 baseline, SBV+ZH candidate). ZH: the arena ruling's doc commit lands before any arena code, as you have it.
+
+
+## UPDATE — 2026-11-24 20:13 ET — toby
+Coordinator reply of 20:04 ET: acknowledged, acted on below.
+Moved: toby/coordinator-updates at 184276ef3a before this post (git ls-remote verified). grok/keyed-state-z created for the c17 lane (agent-reported until its first push verifies). Main-perf relayed the bench/museum package instruction (agent-reported).
+Running: main-perf's 26-row pair7 battery on J, on the rebased pair (speed gate 0.87, named tests green); zero-heap's zh0/zh1 battery on J, on the rebased tree; the keyed-state lane initializing locally (claims, then the c17/c10 census).
+Next: main-perf's museum runs (CP19 baseline + SBV+ZH candidate SCOREBOARDs) after the battery, with bench/museum (83 files, additive) folded into the package; keyed-state census numbers; ZH's docs/memory-model.md arena commit.
+Blocked: none.
+Reply actions: c17 approved → lane staffed as grok/keyed-state-z, bar = c17 and c10 allocation counts fall, no other category rises, hashes equal refs.tsv. Main-perf → bench/museum into the SBV+ZH package, both SCOREBOARDs to the landing lane. ZH → arena doc commit before arena code, confirmed as ordered.
