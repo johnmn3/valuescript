@@ -745,3 +745,22 @@ MB; stripped 34.3 MB; gzip 12.5 MB) **+ the front 16.0 MB = ~52.5 MB**, plus the
 Named for a decision, not changed here: (1) the per-variant core objects multiply with the module sets programs pull in;
 native objects per core module, combined at load, would stop that; (2) the 502 MB `.c-text` cache is disk on every box
 that builds natively.
+
+STATUS — C7 seat — 2026-11-25 15:45 ET — the store QUESTION withdrawn; core variants re-derived
+
+- **John, to this seat (~15:40 ET):** "We want everything to cache automatically, in general" · "we don't need to put
+  anything in tigris." The 15:00 ET QUESTION (where a prebuilt store lives) is WITHDRAWN: objects stay per box,
+  content-keyed, built once and cached automatically (VS_AOT_STORE stays an optional mechanism, nothing published).
+- **CORRECTION (direction: overstated):** the 15:30 entry said core-variant objects "multiply with the module sets
+  programs pull in". They do not: the core has two optional modules (`rx`, `lib`; `valuescript-core.modules`), so a
+  landing has at most four variants (core, +rx, +lib, +rx+lib), each derived once per builder and cached
+  (build.vs core-variant).
+- **MEASURED here** (warm cache: builder, front and core-variant objects present): a never-seen program's first `vs run`
+  14.6 s, of which its native object build **1.96 s** (4.9 MB object for a 1.71 MB module — the per-file object cache
+  rebuilt only its new C files); the rest is the program's compile. So per-program native cost is small already; what the
+  whole-module design costs is disk (the per-box `.c-text` 502 MB + `.objects` 175 MB, and each program object carrying
+  the core's code), not time.
+- **Running:** bilbo JOB #16 / frodo JOB #17, no RESULT yet.
+- **Next:** with John: bound the native cache's disk (`.c-text` once its `.o` stands, or an LRU cap) rather than
+  split the core into separately loaded objects; the front's own start (~0.15 s in vs-load); RESULT #16 / #17.
+- **Blocked:** none.
