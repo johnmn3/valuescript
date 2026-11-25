@@ -164,6 +164,12 @@ counted reference — the box is what the tally counts — and a Long is a scala
 scalar's contents and holds no opinion about the number inside the box. No scratch address itself ever becomes a
 value word (the scratch backstop traps one that reaches a counted store).
 
+**Project ruling — the zero-heap arena (John, 24 Nov 2026, 15:16 ET, verbatim):** _"We can allow it under this
+project - the arena must be built according to these semantics. Fully thread local unless made thread safe
+explicitly."_ Recorded beside rule 12, whose block stands above unchanged: this ruling allows the arena under
+the zero-heap project only, built to those semantics — fully thread-local by default, and thread-safe only
+where a site makes it so explicitly.
+
 ## Operator ruling, 2026-11-21 (ET) — allocate nothing, reclaim nothing, on every pathway
 
 Verbatim:
