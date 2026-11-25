@@ -352,3 +352,14 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
   merge above.
 - **Blocked:** none.
+
+## Nov 25, 1:27 AM ET
+
+- **Moved:** nothing since 1:06 AM. `claude/modest-franklin-h788yi` at `87911e853e` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.1–1.2. At 1:27 AM: 95 rows (measured
+  here). The only non-pass is still `reduce_kv m` (rc 134, reported at 1:06, the same on `a1e26109`). Every other row
+  has its hash equal and rc 0.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge into `claude/zealous-lamport-t99phl` (encode.vs re-harvest, check stale 0).
+- **Blocked:** none.
