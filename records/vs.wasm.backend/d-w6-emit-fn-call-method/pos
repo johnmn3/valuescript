@@ -4,7 +4,7 @@ b0+17 2 5 17 5 39
 b0+23 2 5 14 5 42
 b0+57 2 5 3 12 118
 b0+59 2 6 30 6 57
-b0+65 2 -14 49 -14 62 vs.wasm.backend/d-host-operand
+b0+65 2 -24 14 -23 168 vs.wasm.backend/d-host-operand
 b0+81 2 5 3 12 118
 b0+83 2 7 34 7 57
 b0+93 2 7 16 7 58

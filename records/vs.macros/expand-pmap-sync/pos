@@ -1,24 +1,22 @@
 == fn
 vs-pos 1 relative
 b0+19 2 2 12 2 24 vs.macros/-truthy?
-b0+260 2 -6 9 -6 30
-b0+462 2 2 12 2 24 vs.macros/-truthy?
+b0+163 2 -6 9 -6 30
+b0+253 2 2 12 2 24 vs.macros/-truthy?
 b0+464 2 2 7 2 25
 b0+625 2 2 3 8 53
-b0+640 2 -4 7 -2 74
-b0+779 2 -8 7 -8 25
-b0+783 2 -4 7 -2 74
+b0+640 2 4 14 4 29 vs.macros/-truthy?
 b0+1085 2 4 9 4 30
 b0+1246 2 4 5 8 52
-b0+1261 2 6 11 6 31
+b0+1261 2 -8 12 -8 24 vs.macros/-truthy?
 b0+1347 2 6 7 8 51
-b0+1349 2 7 17 7 42 vs.macros/-sym
+b0+1349 2 -4 20 -4 53 vs.macros/-sym
 b0+1359 2 7 9 7 59 vs.macros/-list4
-b0+1575 2 -79 22 -79 29
-b0+1754 2 7 9 7 59 vs.macros/-list4
 b0+1762 2 6 7 8 51
-b0+1763 2 -6 14 -6 29 vs.macros/-sym
+b0+1763 2 8 17 8 42 vs.macros/-sym
 b0+1773 2 8 9 8 50 vs.macros/-list3
+b0+2150 2 -82 48 -82 67 vs.macros/-acc1
+b0+2160 2 8 9 8 50 vs.macros/-list3
 b0+2170 2 6 7 8 51
 b0+2171 2 4 5 8 52
 b0+2172 2 2 3 8 53

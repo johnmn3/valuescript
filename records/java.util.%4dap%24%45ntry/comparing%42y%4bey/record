@@ -8,4 +8,4 @@ module fn.1 fn.1.wasm sha256:62fa1af346e06a1cf6a91c97dba3a00a34cad9be56040a8ee06
 leaf fn 0 "clo-42f6c3172ebbf0c7"
 leaf fn.1 0 "clo-698eada8e1e9d587"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -3,26 +3,15 @@ vs-pos 1 relative
 b0+11 2 2 14 2 34 vs.jit-wasm/ir-local-slot
 b0+19 2 2 3 3 89
 b0+21 2 3 9 3 35
-b0+39 2 -121 31 -121 38
-b0+49 2 3 9 3 35
-b0+55 2 -131 30 -131 37
-b0+67 2 3 9 3 35
 b0+109 2 3 5 3 88
-b0+111 2 -107 31 -107 38
-b0+117 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
-b0+140 2 -113 7 -113 24
-b0+146 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
-b0+164 2 -114 15 -114 22
-b0+194 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
-b0+200 2 -121 46 -121 53
-b0+234 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
-b0+243 2 -128 54 -128 97
-b0+246 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
+b0+111 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
+b0+140 2 -110 11 -110 87
+b0+145 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
+b0+235 2 -152 62 -152 83 vs.jit-wasm/ir-bind-slot
+b0+238 2 3 36 3 64 vs.jit-wasm/w5-guard-alias
 b0+323 2 3 5 3 88
-b0+325 2 -120 7 -120 24
-b0+327 2 -108 15 -108 30 vs.jit-wasm/new-argc
-b0+330 2 -120 7 -120 24
-b0+331 2 3 5 3 88
+b0+325 2 -128 31 -128 38
+b0+370 2 3 5 3 88
 b0+371 2 3 65 3 87
 b0+379 2 3 5 3 88
 b0+380 0 0 0 0 0

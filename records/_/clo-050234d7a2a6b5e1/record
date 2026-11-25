@@ -74,4 +74,4 @@ leaf clo-050234d7a2a6b5e1 67 "vs.core/prog-h-throwable"
 leaf clo-050234d7a2a6b5e1 68 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

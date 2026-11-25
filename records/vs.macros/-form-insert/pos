@@ -2,13 +2,17 @@
 vs-pos 1 relative
 b0+19 2 -28 7 -28 76 and
 b0+23 2 2 45 2 111 vs.macros/-acc-onto-range
+b0+168 2 -123 35 -123 66 vs.macros/-val-eq
+b0+174 2 2 45 2 111 vs.macros/-acc-onto-range
 b0+190 2 2 34 2 114 vs.macros/-acc-push
 b0+200 2 2 17 3 70 vs.macros/-acc-onto-range
 b0+202 2 3 40 3 69
 b0+208 2 2 17 3 70 vs.macros/-acc-onto-range
 b0+332 2 -26 5 -13 13
+b0+340 2 -50 5 -50 33 vs.macros/-val-eq
+b0+343 2 -26 5 -13 13
 b0+344 2 2 17 3 70 vs.macros/-acc-onto-range
 b0+404 2 2 3 3 71 vs.macros/-make-vector
-b0+406 2 -50 5 -50 33 vs.macros/-val-eq
-b0+508 2 2 3 3 71 vs.macros/-make-vector
+b0+559 2 -125 88 -125 117 vs.macros/-val-eq
+b0+564 2 2 3 3 71 vs.macros/-make-vector
 b0+777 0 0 0 0 0

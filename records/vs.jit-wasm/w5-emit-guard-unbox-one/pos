@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+9 2 -4 17 -4 39 vs.jit-wasm/w5-guard-has?
+b0+9 2 2 3 2 39
 b0+17 0 0 0 0 0
 b0+18 2 2 40 2 84
 b0+20 2 -4 70 -4 99

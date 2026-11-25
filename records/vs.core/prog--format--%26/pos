@@ -5,7 +5,7 @@ b0+25 2 -8 27 -8 76 vs.core/prog-h-fmt-missing-arg
 b0+27 2 3 9 3 29 vs.core/prog--string?--1
 b0+296 2 -13 13 -13 23
 b0+300 2 3 9 3 29 vs.core/prog--string?--1
-b0+301 2 -40 7 -40 16
+b0+301 2 -15 31 -15 38
 b0+387 2 -15 50 -15 117
 b0+399 2 3 9 3 29 vs.core/prog--string?--1
 b0+487 2 3 5 8 132

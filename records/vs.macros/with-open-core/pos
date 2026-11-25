@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+64 2 2 11 2 47
 b0+70 2 2 3 11 70
-b0+72 2 -8 39 -8 83 vs.macros/-list3
+b0+72 2 3 9 3 16
 b0+106 2 3 5 11 69
 b0+108 2 4 38 4 49 vs.macros/-sym
 b0+118 2 4 31 4 50 vs.macros/-vec1

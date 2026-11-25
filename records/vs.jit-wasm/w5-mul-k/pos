@@ -4,7 +4,7 @@ b0+11 2 1 32 1 40
 b0+45 2 1 28 1 90
 b0+52 2 1 74 1 82
 b0+142 2 1 70 1 87
-b0+152 2 1 55 1 88 vs.jit-wasm/call-arg
-b0+263 2 1 43 1 89 vs.jit-wasm/ir-lit-int
+b0+152 2 -239 5 -239 94 vs.jit-wasm/call-arg
+b0+263 2 -220 60 -220 76 vs.jit-wasm/ir-lit-int
 b0+273 2 1 28 1 90
 b0+274 0 0 0 0 0

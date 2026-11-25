@@ -21,7 +21,7 @@ b0+484 2 7 36 7 108 vs.analyzer/accumulator-3
 b0+508 2 7 25 7 109
 b0+512 2 7 7 9 24 cond
 b0+513 2 8 13 8 25
-b0+601 2 -108 77 -108 99 vs.analyzer/cljs-core-sym
+b0+601 2 7 7 9 24 cond
 b0+603 2 8 52 8 72
 b0+609 2 8 37 8 122 vs.analyzer/accumulator-4
 b0+611 2 8 73 8 85
@@ -30,7 +30,6 @@ b0+645 2 8 102 8 120
 b0+649 2 8 91 8 121
 b0+653 2 8 37 8 122 vs.analyzer/accumulator-4
 b0+683 2 8 26 8 123
-b0+687 2 -108 77 -108 99 vs.analyzer/cljs-core-sym
-b0+691 2 7 7 9 24 cond
+b0+687 2 7 7 9 24 cond
 b0+692 2 2 3 9 26
 b0+693 0 0 0 0 0

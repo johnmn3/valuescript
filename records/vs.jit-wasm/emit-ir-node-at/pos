@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 b0+23 2 2 12 2 30 vs.jit-wasm/ir-type-key
+b0+264 2 -39 21 -39 28
+b0+336 2 2 12 2 30 vs.jit-wasm/ir-type-key
 b0+510 2 2 3 31 34
 b0+512 2 4 13 4 30
 b0+608 2 3 11 30 30 cond
@@ -21,8 +23,6 @@ b0+1190 2 3 11 30 30 cond
 b0+1191 2 8 13 8 30
 b0+1287 2 3 11 30 30 cond
 b0+1289 2 8 31 8 59 vs.jit-wasm/emit-wat-local
-b0+1345 2 -43 38 -43 58
-b0+1353 2 8 31 8 59 vs.jit-wasm/emit-wat-local
 b0+1416 2 3 11 30 30 cond
 b0+1417 2 9 13 9 30
 b0+1513 2 3 11 30 30 cond
@@ -58,7 +58,7 @@ b0+3842 2 16 31 16 57 vs.jit-wasm/emit-wat-map
 b0+4067 2 3 11 30 30 cond
 b0+4068 2 17 13 17 30
 b0+4164 2 3 11 30 30 cond
-b0+4166 2 -43 29 -43 59 vs.jit-wasm/emit-wat-set
+b0+4166 2 17 31 17 57 vs.jit-wasm/emit-wat-set
 b0+4360 2 3 11 30 30 cond
 b0+4361 2 18 13 18 30
 b0+4460 2 3 11 30 30 cond
