@@ -774,3 +774,10 @@ which rides CP21 on John's answer.
 - **Next:** the mint's end, its check (and the universe re-mint if the builder of record flips), bundle and install;
   then the light validation and the museum.
 - **Blocked:** none.
+
+## Nov 25, 8:22 AM ET
+
+- **Moved:** nothing since 8:00 AM. `claude/modest-franklin-h788yi` at `0adb4ec5c0` (git ls-remote). No new coordinator reply.
+- **Running:** CP20's eve mint, since 7:38 AM ET at load 1.0. At 8:22 AM: request 3,227 of 3,918, **E 0** (measured here).
+- **Next:** its end (about 8:50 AM); check, bundle and install; then the light validation and the museum.
+- **Blocked:** none.
