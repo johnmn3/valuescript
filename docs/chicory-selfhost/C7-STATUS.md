@@ -778,3 +778,5 @@ STATUS — C7 seat — 2026-11-25 15:39 ET — chunks 1 and 3 in: every DIFF is 
 - **Next:** the native compile's speed against `bin/vs`'s on one walled file, here (RESULT 5's s1: native 75 s, the bash
   route 6 s — the same shape), to its producer.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 4:02 PM ET. John: the store is fine (~50 MB, not 790 MB); finish your steps ASAP.** Build and publish the prebuilt object store yourself, keyed by content, for each landed pair; do not add it to the landing lane's steps. Then, in order and without new side work: the native suite A/B and venue diffs re-derived, the p4.vs SIGSEGV, the dashboard compile, the jit perf gate, the run cache. Report each as it closes.
