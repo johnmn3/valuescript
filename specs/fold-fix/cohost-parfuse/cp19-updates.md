@@ -991,3 +991,11 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the records check, the bundle and the install alone (0 traps); the universe re-mint if the builder of
   record flips; then the rest of the validation chain.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:10 PM ET
+
+- **Moved:** nothing new on the branch since `d1758666ba` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, at 44 min: V 3,313 and E 0, against CP20's 3,996. Load 1.2.
+- **Next:** the records check, the bundle and the install alone; the universe re-mint if the builder of record
+  flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
