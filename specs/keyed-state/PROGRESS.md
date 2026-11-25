@@ -806,3 +806,18 @@ and the outer loop recurs — same predicate, terminating shape. The
 block should be audited for the same cross-loop recur pattern before
 the port (the other nested-loop defn, ksr-path-prefix?, is verified
 correctly shaped).
+
+## DUP FIX VERIFIED; REWRITE RUNS END-TO-END; LINK ARITY DEFECT OPEN — 2026-11-25 ~19:1x ET (successor seat 2)
+devlink38 (slots-dup fix): the rewrite now executes fully on all three
+shapes — traces read enter collect-writes, rw-post-writes, rw-post-state,
+rw-post-mat on the minimal shape. The compiles then fail at link:
+"X 2 0 1569 Wrong number of args (3) passed to a fn" (RC=75), all three
+probes. Discriminators: VS_KSR=0 control compiles clean; a bare-body
+variant (step body = s) fails identically, so the defect is in the site
+skeleton (loop / if / recur / materialize), not the compiled body; a
+site-less file compiles clean under KSR=1, so it is not a prelude
+rewrite. The skeleton construction reads correctly on paper (loopbinds
+pairs + (seq coll); recurargs = chain elements + (next xs); inner let
+[elem (first xs) bindvec] (recur ...); (if xs inner result)) — the
+emitted form itself is being dumped via vs-form-to-string at the walk
+call site, riding devlink39, to name the bad call.
