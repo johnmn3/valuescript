@@ -800,3 +800,19 @@ STATUS — C7 seat — 2026-11-25 16:03 ET
 - **Next:** the 13, then RESULT #16 / #17's chunks 2 and 4 the same way; then p4.vs, the dashboard compile, the jit perf
   gate, the run cache, each re-verified firsthand at this tip.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:18 ET — chunks 1 and 3: all 50 DIFFs re-derived, none is a native defect
+
+- **Moved:** claude/zealous-lamport-t99phl `2d2aa0dfcd` → `0c3a74f8a0` → this entry (ls-remote below); no new Coordinator reply.
+  - **The 50 DIFFs of chunks 1 and 3, re-derived ALONE here** (native front, `--jobs 1`, the suite's own bounds,
+    16:0x-16:12 ET, load1 ~3): **46 PASS, 4 FAIL, 0 WALLED — every one the verdict wasmtime gave in the suite** (its 46
+    PASS; its 4 FAIL: main_test 216/1, memstat_test 22/1, meter_schedule_test 69/3, pins_cb91_scratch_test 30/1). The
+    suite's native walls are its 60 s compile bound under the suite's own load. Chunks 1 + 3 close: no native defect.
+  - `0c3a74f8a0` fix (this seat's defect in `9ddc3377cd`): the kept digest was written into the TREE by a child front
+    with the tree preopened as `/` and no HOME (an untracked `.cache/vs/sha/…` after `vs test` runs); now kept only for
+    an absolute path under a cache home the environment names. MEASURED: `vs test` mmap_arms PASS 29/0 with the checkout
+    clean; warm `vs run` 0.34 s. The stray directory removed. Seed refreshed over it.
+- **Running:** bilbo chunk 2 (tip: 6fad1bc7d bilbo: JOB #16 chunk 1 receipts (run.log, lists, verdict-diff, walls12), frodo chunk 4 (tip: f23a2a566 frodo: correction to STATUS #17 chunk 3 breakdown).
+- **Next:** chunks 2 and 4's DIFFs the same way when they land; meanwhile, in order: p4.vs, the dashboard compile, the
+  jit perf gate, the run cache — each re-verified firsthand at this tip.
+- **Blocked:** none.
