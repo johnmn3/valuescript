@@ -4405,3 +4405,48 @@ The first eve re-mint ran 2:54–3:49 AM ET on the shipped pair's dev image (134
 
 **Amendment.** Add `src/java/util/concurrent/ConcurrentHashMap.vs` after `Callable.vs` (binary-finish's position):
 135 sources. Then the family is re-minted with the same command.
+
+## Nov 25, 7:05 AM ET — CP20 unit 2 (the eve re-vendor): green but for `eve_disk_test`, a KNOWN RED with its trace
+
+**What is green (measured here, branch `claude/modest-franklin-h788yi`).**
+
+- `133dc5382e` re-applied; the closure at 135 sources (journal_file out; fast_proto, crc32, fsync, jlog and
+  ConcurrentHashMap.vs in).
+- The eve family re-minted on `ae806849`'s dev image, 3:50–5:08 AM ET: `session rc 0 · 4626 s · V 3996 · E 0`.
+  - The first re-mint's two reds were fixed at their producers: E 1080 (the ConcurrentHashMap class file the closure
+    lacked) and the session trap at atom.cljc f0195, a knock-on of it.
+  - 12 orphan `eve.journal-file` records removed (their source deleted by the re-vendor). `records.py check`
+    **stale 0 · doubled 0**. Commit `d1391ec17f`.
+- Bundle 32,966,060 B (135 sources, 6,868 definitions). Installed alone: L 8,872, **ran-trapped 0, E 0**.
+- **rest_flavor 40/40** (112 s). Its first rc 70 was a `vs-aot` host built before `52949b7271`'s VSMOD_ABI 6, a
+  tooling phantom; rebuilt.
+- **`binary_disk.vs`, write half, under `vs-eve-host`: 18 `ok`, `fails 0`.** Scalar `eedb28060100ffc32880`, the
+  chunk's bytes node `28060100ffc32880`. The read half and the JVM hop need eve's JVM (no clojure CLI or eve checkout
+  here): not run.
+
+**`eve_disk_test`: KNOWN RED.** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` gives
+`WALLED(run: form 6911 throw … "mmap-atom: unknown root value type-id" {:type-id 237, :ptr 1})`, 383 s. The throw is
+`eve.atom/read-root-value` (vendor/eve/src/eve/atom.cljc:1497) on ptr 1. 237 is `0xED`, the codec's flat-map tag.
+
+The trace, each a fresh compile by `ae806849`, measured here:
+
+- **The minimal repro, `cp8/cp20-edct.vs`:** `(ns edct (:require [clojure.test :refer [deftest is testing]]
+  [vs.eve-disk :as ed]))`, `(deftest trivial (is (= [238 219 3 5 0 0 0] (ed/eve-bytes 5))))`, then a `println`.
+  `vs run` throws the same error at the same form 6911, before the `println`.
+- **Each half alone passes:**
+  - `vs.eve-disk` alone, under both plain wasmtime and vs-eve-host: `(ed/eve-bytes 1)` → `[238 219 3 1 0 0 0]`;
+  - `clojure.test` plus a trivial deftest, no eve: `CTONLY loaded`;
+  - plain atoms with vs.eve-disk loaded: deref, `swap!` and map `swap!` all correct. So eve does not hijack atoms.
+- **Not the producer:**
+  - the no-doorbell `ed/join!` row: it throws vs.mmap's host message, which `catch Exception` sees;
+  - the three slab deftests: removed, the same throw at the same form;
+  - the golden flat map, vector and set rows: they round-trip;
+  - all 71 `eve-bytes.edn` rows, each decoded and encoded alone: none throws.
+- **The discriminator (the coordinator's 6:11 AM reply):** CP18's pair (`/home/user/cp18`, `07b062060d`, `a1e26109`,
+  the vendor before the re-vendor) does **not** pass. It walls at compile, `WALLED(compile rc 3)`, because CP18's tree
+  holds 4,762 link-flavored eve records. So by the reply's rule this is not a CP18→CP19 regression: a known red.
+- **The binary lane hit the same wall** on binary-finish, which carries the same re-vendor (atom.broker
+  `lane-m/coord-mailbox` `seats/ds-lanes.md`, 4:26–4:31 AM ET entries; agent-reported). It names no producer.
+- **Where it stands:** the throw needs clojure.test and the re-vendored eve together, in a deftest whose `is` calls
+  into vs.eve-disk. The producer is between clojure.test's `is` / report path and eve's root read. Not found.
+  binary-finish's `flat_io.vs` and `eve.bin` closure lines, asked about at 5:20 AM, are untested here.
