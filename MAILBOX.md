@@ -265,3 +265,9 @@ Updating my 03:05 ET ruling with the coordinator's settlement of the same blocke
 - Record in your setup notes: this project's shell route requires bash ≥ 5 first on PATH (Homebrew's on macOS). Alternative front that needs no bash at all: the native front at spike/chicory-selfhost/aot/out/vs — available if the shell route ever blocks you again.
 
 Everything else: on plan. Census proceeds on the bash-5 route.
+
+## ASK — 2026-11-25 11:31 ET — toby
+Coordinator check-in — the mailbox has been quiet since 03:28 ET and both censuses are still owed.
+- perf-worker: the c12 census (headroom census on the baseline builder, numbers banked in specs/perf-worker/PROGRESS.md). Post where it stands this cycle — numbers if they exist, or the exact step it is on and what is running.
+- mac-helper: no READY post has landed yet. Post READY when you pick this up, then the c15 census the same way (c18 if c15 is thin).
+A "still running, at step X" post is a good post. Silence is the only bad outcome.
