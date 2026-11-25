@@ -7,16 +7,10 @@ b0+673 2 2 3 10 60
 b0+680 2 4 13 4 28
 b0+688 2 4 5 10 59
 b0+690 2 5 11 5 24 vs.jit-wasm/w9e-none?
-b0+834 2 -18 17 -18 34 vs.jit-wasm/w9e-none?
-b0+931 2 -12 16 -12 82 vs.jit-wasm/w9e-tri-or
-b0+941 2 -18 17 -18 34 vs.jit-wasm/w9e-none?
-b0+942 2 5 11 5 24 vs.jit-wasm/w9e-none?
 b0+1023 2 5 7 10 58
 b0+1030 2 7 21 7 36 vs.jit-wasm/ir-type-key
-b0+1266 2 -17 11 -17 18
-b0+1270 2 7 21 7 36 vs.jit-wasm/ir-type-key
-b0+1291 2 -12 72 -12 79
-b0+1303 2 7 21 7 36 vs.jit-wasm/ir-type-key
+b0+1174 2 -20 10 -20 28 vs.jit-wasm/ir-type-key
+b0+1358 2 7 21 7 36 vs.jit-wasm/ir-type-key
 b0+1517 2 7 18 7 48
 b0+1531 2 7 13 7 49
 b0+1692 2 7 9 10 57

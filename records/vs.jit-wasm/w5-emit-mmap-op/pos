@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+9 2 3 5 3 14
-b0+99 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+9 2 -89 64 -89 79 vs.jit-wasm/w5-op
+b0+99 2 2 3 10 90 cond
 b0+101 2 3 19 3 34 vs.jit-wasm/w5-op
 b0+112 2 3 15 3 93
 b0+113 2 3 35 3 50 vs.jit-wasm/w5-op
@@ -11,15 +11,15 @@ b0+134 2 3 15 3 93
 b0+135 2 3 64 3 76 vs.jit-wasm/w5-op
 b0+145 2 3 15 3 93
 b0+146 2 3 77 3 92 vs.jit-wasm/w5-op
-b0+157 2 -44 97 -44 112 vs.jit-wasm/w5-op
-b0+158 2 -66 5 -66 42
-b0+248 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+157 2 2 3 10 90 cond
+b0+158 2 4 5 4 14
+b0+248 2 2 3 10 90 cond
 b0+250 2 4 19 4 56
 b0+264 2 4 15 4 73
 b0+265 2 4 57 4 72 vs.jit-wasm/w5-op
-b0+276 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+276 2 2 3 10 90 cond
 b0+277 2 5 5 5 14
-b0+367 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+367 2 2 3 10 90 cond
 b0+369 2 5 19 5 34 vs.jit-wasm/w5-op
 b0+379 2 5 15 5 77
 b0+380 2 5 35 5 47 vs.jit-wasm/w5-op
@@ -27,9 +27,9 @@ b0+390 2 5 15 5 77
 b0+391 2 5 48 5 60 vs.jit-wasm/w5-op
 b0+401 2 5 15 5 77
 b0+402 2 5 61 5 76 vs.jit-wasm/w5-op
-b0+413 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+413 2 2 3 10 90 cond
 b0+414 2 6 5 6 14
-b0+504 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+504 2 2 3 10 90 cond
 b0+506 2 6 19 6 34 vs.jit-wasm/w5-op
 b0+516 2 6 15 6 77
 b0+517 2 6 35 6 47 vs.jit-wasm/w5-op
@@ -37,17 +37,17 @@ b0+527 2 6 15 6 77
 b0+528 2 6 48 6 60 vs.jit-wasm/w5-op
 b0+538 2 6 15 6 77
 b0+539 2 6 61 6 76 vs.jit-wasm/w5-op
-b0+550 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+550 2 2 3 10 90 cond
 b0+551 2 7 5 7 14
-b0+641 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+641 2 2 3 10 90 cond
 b0+643 2 7 19 7 34 vs.jit-wasm/w5-op
 b0+653 2 7 15 7 61
 b0+654 2 7 35 7 47 vs.jit-wasm/w5-op
 b0+664 2 7 15 7 61
 b0+665 2 7 48 7 60 vs.jit-wasm/w5-op
-b0+675 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+675 2 2 3 10 90 cond
 b0+676 2 8 5 8 14
-b0+766 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+766 2 2 3 10 90 cond
 b0+768 2 8 19 8 34 vs.jit-wasm/w5-op
 b0+779 2 8 15 8 77
 b0+780 2 8 35 8 50 vs.jit-wasm/w5-op
@@ -55,10 +55,10 @@ b0+790 2 8 15 8 77
 b0+791 2 8 51 8 63 vs.jit-wasm/w5-op
 b0+801 2 8 15 8 77
 b0+802 2 8 64 8 76 vs.jit-wasm/w5-op
-b0+812 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+812 2 2 3 10 90 cond
 b0+813 2 9 5 9 14
-b0+903 2 -44 97 -44 112 vs.jit-wasm/w5-op
-b0+905 2 9 19 9 34 vs.jit-wasm/w5-op
+b0+903 2 2 3 10 90 cond
+b0+905 2 -22 34 -22 73 vs.jit-wasm/w5-op
 b0+916 2 9 15 9 93
 b0+917 2 9 35 9 50 vs.jit-wasm/w5-op
 b0+928 2 9 15 9 93
@@ -67,7 +67,7 @@ b0+939 2 9 15 9 93
 b0+940 2 9 64 9 76 vs.jit-wasm/w5-op
 b0+950 2 9 15 9 93
 b0+951 2 9 77 9 92 vs.jit-wasm/w5-op
-b0+962 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+962 2 2 3 10 90 cond
 b0+963 2 10 15 10 30 vs.jit-wasm/w5-op
 b0+974 2 10 11 10 89
 b0+975 2 10 31 10 46 vs.jit-wasm/w5-op
@@ -77,5 +77,5 @@ b0+996 2 10 11 10 89
 b0+997 2 10 60 10 72 vs.jit-wasm/w5-op
 b0+1007 2 10 11 10 89
 b0+1008 2 10 73 10 88 vs.jit-wasm/w5-op
-b0+1019 2 -44 97 -44 112 vs.jit-wasm/w5-op
+b0+1019 2 2 3 10 90 cond
 b0+1026 0 0 0 0 0

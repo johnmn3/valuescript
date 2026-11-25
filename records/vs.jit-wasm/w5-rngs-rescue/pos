@@ -1,20 +1,19 @@
 == fn
 vs-pos 1 relative
 b0+13 2 2 3 7 12
-b0+41 2 0 19 0 68 or
+b0+41 2 3 9 3 17
 b0+74 2 3 5 7 11
-b0+76 2 -1 46 -1 133 vs.jit-wasm/w5-rng-mk
-b0+483 2 4 17 4 30 vs.jit-wasm/-vnth
-b0+547 2 -4 23 -4 82 vs.jit-wasm/w5-rng-min
-b0+619 2 4 17 4 30 vs.jit-wasm/-vnth
-b0+851 2 -7 35 -7 49 vs.jit-wasm/ir-body
-b0+860 2 4 17 4 30 vs.jit-wasm/-vnth
-b0+1003 2 -9 29 -9 74
+b0+76 2 4 17 4 30 vs.jit-wasm/-vnth
+b0+485 2 0 15 0 81
+b0+849 2 -15 43 -15 57 vs.jit-wasm/ir-body
+b0+861 2 0 15 0 81
+b0+946 2 4 17 4 30 vs.jit-wasm/-vnth
+b0+1003 2 4 11 4 31
 b0+1138 2 4 7 6 29
 b0+1140 2 5 17 5 61
 b0+1203 2 5 9 5 119
-b0+1205 2 5 70 5 77
-b0+1217 2 5 82 5 90
+b0+1205 2 -3 37 -3 81 vs.jit-wasm/w5-rng-max
+b0+1217 2 -1 95 -1 132 vs.jit-wasm/w5-rng-max
 b0+1354 2 5 78 5 117
 b0+1359 2 5 95 5 116
 b0+1416 2 5 78 5 117

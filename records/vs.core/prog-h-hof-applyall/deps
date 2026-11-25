@@ -1,5 +1,6 @@
 =
 vs.core/prog--vec--1
+vs.core/prog-h-hof-applyrest
 vs.core/prog-h-lzapplycat
 vs.core/rt-calln
 vs.core/rt-clo-name

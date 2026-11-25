@@ -2,7 +2,11 @@
 vs-pos 1 relative
 b0+11 2 2 3 2 44
 b0+15 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-b0+291 2 -16 43 -16 70
-b0+393 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+b0+311 2 -49 43 -49 66 vs.jit-wasm/w5-typekey-call?
+b0+356 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+b0+414 2 -5 11 -5 29
+b0+426 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+b0+462 2 -33 14 -33 35 vs.jit-wasm/w5-hold-loop-id
+b0+467 2 2 29 2 43 vs.jit-wasm/w5-env-empty
 b0+478 2 2 3 2 44
 b0+482 0 0 0 0 0

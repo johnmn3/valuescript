@@ -3,7 +3,6 @@ vs-pos 1 relative
 b0+11 2 1 55 1 72 vs.jit-wasm/w5-rung-op
 b0+171 2 1 38 1 73 vs.jit-wasm/w5-rung-num-op?
 b0+685 2 1 34 1 103 or
-b0+687 2 -54 55 -54 107
 b0+774 2 1 74 1 102
-b0+780 2 -54 55 -54 107
+b0+780 2 1 34 1 103 or
 b0+781 0 0 0 0 0

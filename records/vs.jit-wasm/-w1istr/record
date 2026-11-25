@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/-w1istr
 source src/vs/jit_wasm.vs
-span sha256:a16a8d138646552c6c1b3e497475f5d92b96e9b02eca1fe36967621495330f70 150
-module fn fn.wasm sha256:e205cf23cf74c8627d0b61b600253d1f3e295bbef0d76315789ce07622bb289c 1633 kind=1
+span sha256:0d54998d497c6f7252c85c2232cbd134cba8bc871c882c3237c7895c8af39487 623
+module fn fn.wasm sha256:655cca8f711d175a0504746ba626085543096e1876548e6861e9e066e5c0bb25 1730 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "value"
@@ -10,15 +10,13 @@ leaf fn 3 "vs.ir/vs-lookup-string"
 leaf fn 4 "values-equal"
 leaf fn 5 ":unknown"
 leaf fn 6 ""
-leaf fn 7 "\x03\x02"
-leaf fn 8 "str"
-leaf fn 9 "\x03\x04"
-leaf fn 10 "count"
-leaf fn 11 "vs.core/rt-str-byte?"
-leaf fn 12 "\x03\x03"
-leaf fn 13 "vs.jit-wasm/wasm-intern-str"
+leaf fn 7 "valueHi"
+leaf fn 8 "count"
+leaf fn 9 "greater-than"
+leaf fn 10 "vs.core/rt-str-byte?"
+leaf fn 11 "vs.jit-wasm/wasm-intern-str"
+leaf fn 12 "vs.jit-wasm/-w1-lit-mark"
 inline vs.jit-wasm/-u5-strget
 inline vs.jit-wasm/-u5-w1-text
-inline vs.jit-wasm/-w1-lit-mark
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
