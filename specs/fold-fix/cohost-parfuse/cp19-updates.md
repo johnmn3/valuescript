@@ -1229,3 +1229,15 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   `toby/coordinator-updates`, that merge takes `e253ad81ad` first, so it carries the same vendor. Then the build, the
   named tests of both items, and the merge.
 - **Blocked:** item 2's sha. Toby's lane lists "finish item 3" (agent-reported) before the merge and the handover.
+
+## Nov 25, 6:35 PM ET
+
+- **Moved:** nothing new on this branch since `797c7bbdcc` (verified with `git ls-remote`). CP22 item 1, C7's
+  `e253ad81ad`, is merged here at `d3f2077d71`: stale 0, no builder flip. Zealous is at `fe30439bfd`, with C7-STATUS
+  entries only.
+- **Running:** nothing; load 0.0.
+- **Next:** freeze CP22 when item 2's sha is posted, then land.
+- **Blocked:** item 2, Toby's binary-finish merge. binary-finish is still at `0d9ff3df9b3`. Toby's latest
+  `toby/coordinator-updates` entry (agent-reported) has two steps before the handover:
+  - finish item 3;
+  - merge C7's re-vendor. Its sha is now posted: `claude/epic-gauss-plitax` `e253ad81ad`, C7-STATUS 18:19 ET.
