@@ -603,3 +603,5 @@ STATUS — teavm-driver (new seat) — 2026-11-25 10:52 ET — STAND-DOWN / HAND
 - **Running:** frodo JOB #15 only. Nothing of this seat's is running on J or this box.
 - **Next:** successor harvests frodo RESULT #15, refreshes the front seed, re-measures the uncached start and warm `vs run`.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 11:11 ET.** No javac locally: install the JDK (official package, e.g. openjdk-21-jdk) so the aot build runs on your own box too — a missing official tool is installed, not routed around. Venues stay for the heavy suite legs.
