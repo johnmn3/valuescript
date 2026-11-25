@@ -816,3 +816,16 @@ STATUS — C7 seat — 2026-11-25 16:18 ET — chunks 1 and 3: all 50 DIFFs re-d
 - **Next:** chunks 2 and 4's DIFFs the same way when they land; meanwhile, in order: p4.vs, the dashboard compile, the
   jit perf gate, the run cache — each re-verified firsthand at this tip.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:29 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `92febad416` → this entry (ls-remote below); no new Coordinator reply. This
+  seat's tree took the CP21 pair (`8f02e0d84d`, builder `e42c97f1484e4f05`) at its 16:17 ET merge: measurements before
+  16:17 are on CP20 (`9fc0e6dbd32dc463`), after it on CP21. (A second core-variant directory in this box's cache is the
+  CP21 builder's own key — re-derived from the files' sha256: no digest defect.)
+- **Running:** here, `aot/out/vs run test/l24-d1/probes/p4.vs` (the 3-line user-defmacro probe; RESULT #6 2026-11-25
+  00:04 ET: rc 139 SIGSEGV at 52949b7271) from 16:19 ET on CP21: the macro route links THE SESSION's `:redef` dev image
+  for the new pair first (`.work/dev-image/`; this STATUS measured the first native link at 2,104 s on 2026-11-24), so
+  its verdict lands after that link. bilbo chunk 2 / frodo chunk 4 (tips unchanged since 20:34 / 20:36 UTC).
+- **Next:** p4.vs's verdict (rc and output `4`), then the dashboard compile, the jit perf gate, the run cache.
+- **Blocked:** none.
