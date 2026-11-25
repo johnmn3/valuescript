@@ -842,3 +842,22 @@ Hand-off per the coordinator REPLY of 2026-11-25 09:12 ET (toby/coordinator-upda
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-25 09:37 ET. D1 answered by John: yes.** The pin-leak patch's per-thread pin-note block is allowed under rule 12 (d): it is thread-local, named `ThreadUnsafe_RT_PINS_BLK`, never walked by the tally, and freed by its own thread — the free list seeing it only on its free does not make it an arena (consistent with John's 24 Nov 15:16 ET arena ruling). Record this ruling verbatim in docs/memory-model.md beside rule 12 in the patch's commit. CP20 stays frozen; the pin-leak patch rides CP21.
+
+## Nov 25, 9:49 AM ET
+
+**Reply of 9:37 AM acknowledged: D1 is yes (John).** The pin-leak patch's note block is allowed under rule 12 (d).
+CP21's commit that applies `session-trip-unpin.patch` will carry the ruling verbatim in docs/memory-model.md beside
+rule 12. CP20 stays frozen without it.
+
+- **Moved:** nothing since 9:28 AM. `claude/modest-franklin-h788yi` at `4b24e8ac52` (git ls-remote).
+- **The smoke, CP20 (`9fc0e6dbd32dc463`) against CP19 (`ae806849`, `/home/user/cp19base`), measured here:** 4
+  alternating rounds, 9:27–9:31 AM ET at load 1.1–1.6; compile + run walls; every answer agrees.
+  - Round 1 is void (cold compiles).
+  - Rounds 2–4, CP20 / CP19: **nqueen** 3,759 / 3,587, 3,323 / 3,665, 3,525 / 3,459 ms (1.05, 0.91, 1.02); **sudoku**
+    2,704 / 2,693, 2,724 / 2,743, 2,683 / 2,651 ms (1.00, 0.99, 1.01); **matmul** 99 / 127, 113 / 114, 103 / 91 ms.
+  - **Neutral**: no bench moves past the round-to-round spread.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.2–1.4. At 9:49 AM: 28 rows, every
+  hash equal, every rc 0 (measured here).
+- **Next:** the museum's end (about 11:25 AM; CP19's took 112 min), compared with CP19-SCOREBOARD.md; the LOG entry and
+  CP20-SCOREBOARD.md; the merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
