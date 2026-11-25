@@ -70,3 +70,25 @@ Accepted: the step-2 red re-derived to its producer (session class registration)
 - **Next:** re-derive on the new dev image with the six-form repro (does B register now?), then find why the deftype's
   registration still does not run in the session. The mint keeps going to count every E row.
 - **Blocked:** none yet; step 2 is red and owned here.
+
+## Nov 24, 8:45 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `82043951de` (git ls-remote): `82043951de`, the producer fix in source (below;
+  records not yet harvested). No coordinator reply since 8:04 PM.
+- **Step 2, measured here:** the eve mint on `d225b5aa` reached its dump (request 3,597 of 3,599) at load 1.0 with **one**
+  E row, the wU8 red at chunk.cljc f0008. Nothing else is red in the closure.
+- **Root cause (re-derived here on `d225b5aa`'s dev image):** the repro still finds `(vs.interop/class-info
+  "repro.ibuf.B")` nil, so `6806cb81` did not reach this case. A deftype with a Java block is not a macro: the analyzer
+  rewrites it to `(do <deftype> (vs.interop/register-class! …))` inside its own analysis (`java-deftype-form`,
+  analyzer.vs:13200), so `ses-load-now?` only ever sees `(deftype …)`, a core head with no load arm, and
+  `ses-class-decl?` never sees the registration. `6806cb81` covers the class files' explicit top-level calls only.
+- **Fix (`82043951de`):** a new `ses-type-decl?`; `ses-load-now?` loads a top-level deftype when the analyzer's own
+  tests route it to a class registration (`java-type-part … 3`, or the CLJS host-block test). A defrecord's expansion is
+  its deftype, asked in its turn.
+- **Not provable on the fast loop:** boot.vs calls `ses-load-now?` directly, and a raw session cannot compile analyzer
+  forms. The proof is the relinked dev image plus the repro.
+- **Change list, second rebuild, frozen:** (1) `82043951de`; (2) harvest analyzer.vs; (3) link, land, install; (4) step 1
+  dev image, then the six-form repro (it must load X), then step 2 (the eve mint at 0 E), steps 3–5, the shape museum.
+- **Running:** the eve mint's last two requests (dump, check).
+- **Next:** the harvest the moment the mint exits, then the relink. About 25 min to the repro, then the 57-min mint.
+- **Blocked:** none.
