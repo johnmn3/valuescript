@@ -824,3 +824,19 @@ Hand-off per the coordinator REPLY of 2026-11-25 09:12 ET (toby/coordinator-upda
   - The carry itself (7 commits + records `14771fb9df`) sits unpushed in the evaluators J tree at `~/mp/parroot` — say the word and it is pushed to a branch for the landing.
 - **Running:** nothing on this seat for CP21 until the landing lanes word.
 - **Blocked:** none.
+
+## Nov 25, 9:28 AM ET — CP20 validation: green but the known red
+
+- **Moved:** nothing since 9:06 AM. `claude/modest-franklin-h788yi` at `48a8f2dc69` (git ls-remote). No new coordinator reply.
+- **CP20's light validation on `9fc0e6dbd32dc463` (measured here, 9:05–9:27 AM ET, load 0.9–1.9):**
+  - bundle 32,966,060 B; installed alone: L 8,872, **ran-trapped 0, E 0**;
+  - rest_flavor (recompiled by the CP20 pair): **40/40**;
+  - d3q bytes 18,080 / 17,568 / 17,280 / 17,248 (n = 100,000 / 100,000 / 10,000 / 1,000): **flat in n**;
+  - tatwd_d3_bars, tatwd_u2_kernel_rows, tatwd_u3_view and d2_stream_alloc: each `pass=1 fail=0`;
+  - binary_disk write under vs-eve-host: **18 ok, fails 0**;
+  - vanilla: w=1 and w=4 both `1c60cbb677b4f5d6` = cfast (w=1 fold 1,366 ms);
+  - eve_disk_test: the known red, `unknown root value type-id` (LOG 6:43 AM).
+- **Running:** the smoke rounds, 4 alternating rounds of nqueen, sudoku and matmul. The CP19 pair is a detached worktree
+  `/home/user/cp19base` at `ff07b47ef8`, builder `ae806849`. Started 9:27 AM; round 1 is a cold compile for CP20.
+- **Next:** the museum against CP19-SCOREBOARD.md; the LOG entry; the merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
