@@ -465,3 +465,21 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** check stale 0; install at 0 traps; rest_flavor 40/40; `eve_disk_test`'s `binary-is-eves-bytes-scalar`;
   the `binary_disk.vs` round trip; its JVM hop (`java` is on the box, the `clojure` CLI is not).
 - **Blocked:** none.
+
+## Nov 25, 3:16 AM ET
+
+- **Moved:** nothing since 2:55 AM. `claude/modest-franklin-h788yi` at `abcef662c0` (git ls-remote). No new coordinator reply.
+- **Running:** the eve re-mint (134 sources) on `ae806849`'s dev image, since 2:54 AM ET at load 1.0; request 2,842 at
+  3:16 AM.
+- **Red, re-derived here:** `E 1080 … IllegalArgumentException "No matching ctor found for class
+  java.util.concurrent.ConcurrentHashMap taking 0 args"`.
+  - Request 1080 is `e064_f0001_fast_proto.cljc`, `(def ^:private ^java.util.concurrent.ConcurrentHashMap answers …)`.
+  - `fast_proto` is new in the closure (this unit), and `src/java/util/concurrent/ConcurrentHashMap.vs`, the class file
+    that registers it, is not in the closure.
+  - It is `6806cb81`'s first error and the second half of its fix: `af1732d02e` put ConcurrentHashMap.vs in
+    binary-finish's closure. I did not carry that line at CP19 because nothing in cp19's closure needed it then; this
+    unit's `fast_proto` does.
+- **Fix:** add `src/java/util/concurrent/ConcurrentHashMap.vs` after `Callable.vs` (binary-finish's position). It is
+  added to the unit's change list once this mint ends and reports every E row (rule 22), then the family is re-minted.
+- **Next:** the mint's end and its full E count; the closure line; the re-mint.
+- **Blocked:** none.
