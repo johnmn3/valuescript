@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/atom-domain
 source vendor/eve/src/eve/atom.cljc
-span sha256:cf099240cb350a6b45bac04c9804abf3f47eeb9ec57015c84bb7713c1123eba7 481
+span sha256:4158c096f3063571df407b148ce109209133489ff210a2fc55c930f1c1ba07b7 493
 module meta meta.wasm sha256:47d3f69eb682b9862200c6eca8e7878e51a3cd4fd717120e1e14589f303fe3f2 1044 kind=0
-module fn fn.wasm sha256:04f60b9c804ed12b441e5f641be18601ce0db686d568dc40a9b4fa8428bf0f44 2181 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:987a3ada9a4ca76ad290afb7af4e79a3679313bf9f0fbcf5effc35b303570fb3 2189 kind=1 arity=66 rest=1
 leaf meta 0 "eve.atom/atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

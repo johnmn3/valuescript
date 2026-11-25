@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f657c498b4110377
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-f657c498b4110377 clo-f657c498b4110377.wasm sha256:cd6d8d3cc114a2af1f802c457d87f3234ac98be556b05da19fe5a4a6ba5fd1f6 460 kind=1 cid=clo-f657c498b4110377 capc=0 argc=1 arity=65
 leaf clo-f657c498b4110377 0 "hasheq"
 leaf clo-f657c498b4110377 1 "vs.interop/invoke"

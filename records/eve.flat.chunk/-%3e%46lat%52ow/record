@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/->FlatRow
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
+span sha256:f1d730bb6cd9ca1f30e6d4b3f4b1b7dc30e6abf6709261e93201fb82f8165984 236
 order 1000000
 module fn fn.wasm sha256:d1bc05b2cac31c4f72b3fb457ee6b6d2c6048a6fe7b0c8f9653ea8f4bab40a35 876 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"

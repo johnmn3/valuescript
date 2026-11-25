@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bf424efd2e92d79d
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-bf424efd2e92d79d clo-bf424efd2e92d79d.wasm sha256:93988389cc02a9368f8ac7990f6d7a0945a8dfb2d0f26b895321cdd0962c3dfe 1510 kind=1 cid=clo-bf424efd2e92d79d capc=0 argc=2 arity=66
 leaf clo-bf424efd2e92d79d 0 "clojure.lang/MapEntry"
 leaf clo-bf424efd2e92d79d 1 "vs.core/prog-h-type-object"

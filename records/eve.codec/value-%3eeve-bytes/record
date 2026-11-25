@@ -1,11 +1,11 @@
 vs-record 1
 name eve.codec/value->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:60e08c99a0479ff526875e6fc36d3f9d02dfc04c5c9bcd0455673d60a701d0d3 6591
+span sha256:2c9422be621db4822cab2abcb277e014991586d564fcd01258f4ad9e73332fc6 6708
 module meta meta.wasm sha256:ac6090b578a9f432e5215e89e79ee401588eae09f6436e156aa4f406f913fef6 1407 kind=0
 module value value.wasm sha256:7375efb40c6c7a3881dc80a06e3cb1b1ec628cae1e21386afac14023edbd168a 478 kind=2
 module meta.1 meta.1.wasm sha256:44cfc67fb456c1bf341a389c1ee97cbf27c50eb6c0d5c36fd73657e1976fa212 704 kind=0
-module fn fn.wasm sha256:20497e80a8089d73494925b6de562fd2335672fd009e47b5612214f5b8cb9e75 112289 kind=1 arity=65
+module fn fn.wasm sha256:a2cf5313dbba427b7854627d0ff8f3d824c04e071ec0a5a209030756faf40460 112855 kind=1 arity=65
 leaf meta 0 "eve.codec/value->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -140,24 +140,27 @@ leaf fn 100 "vs.interop/type-of"
 leaf fn 101 "identical?"
 leaf fn 102 "eve.codec/TAG-BYTES"
 leaf fn 103 "vs.core/num-bnot"
-leaf fn 104 "map?"
-leaf fn 105 "eve.codec/flat-map->eve-bytes"
-leaf fn 106 "set?"
-leaf fn 107 "eve.codec/flat-set->eve-bytes"
-leaf fn 108 "vector?"
-leaf fn 109 "sequential?"
-leaf fn 110 "seq?"
-leaf fn 111 "eve.codec/flat-vec->eve-bytes"
-leaf fn 112 "eve.deftype-proto.data/*domain-sio*"
-leaf fn 113 "eve.deftype-proto.serialize/shared-domain-fn"
-leaf fn 114 "boolean"
-leaf fn 115 "eve: a value with no eve bytes (a fn, a regex, an atom, a host object, ...) "
-leaf fn 116 "is held by reference, and a reference never reaches a shared domain"
-leaf fn 117 "\x02:value-type"
-leaf fn 118 "eve.deftype-proto.serialize/ref->handle!"
-leaf fn 119 "eve.codec/TAG-REF"
-leaf fn 120 "eve.deftype-proto.serialize/ref-table"
-leaf fn 121 "\x02:realm"
+leaf fn 104 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 105 "\x02:bin?"
+leaf fn 106 "boolean"
+leaf fn 107 "\x02:scalar-bytes"
+leaf fn 108 "map?"
+leaf fn 109 "eve.codec/flat-map->eve-bytes"
+leaf fn 110 "set?"
+leaf fn 111 "eve.codec/flat-set->eve-bytes"
+leaf fn 112 "vector?"
+leaf fn 113 "sequential?"
+leaf fn 114 "seq?"
+leaf fn 115 "eve.codec/flat-vec->eve-bytes"
+leaf fn 116 "eve.deftype-proto.data/*domain-sio*"
+leaf fn 117 "eve.deftype-proto.serialize/shared-domain-fn"
+leaf fn 118 "eve: a value with no eve bytes (a fn, a regex, an atom, a host object, ...) "
+leaf fn 119 "is held by reference, and a reference never reaches a shared domain"
+leaf fn 120 "\x02:value-type"
+leaf fn 121 "eve.deftype-proto.serialize/ref->handle!"
+leaf fn 122 "eve.codec/TAG-REF"
+leaf fn 123 "eve.deftype-proto.serialize/ref-table"
+leaf fn 124 "\x02:realm"
 inline eve.codec/bigdec->eve-bytes
 inline eve.codec/bigint->eve-bytes
 inline eve.codec/bytes->eve-bytes
@@ -168,6 +171,8 @@ inline eve.codec/put-i32-le!
 inline eve.codec/put-i64-le!
 inline eve.codec/ratio->eve-bytes
 inline eve.codec/ref->eve-bytes
+inline eve.deftype-proto.serialize/bin-scalar-bytes
+inline eve.deftype-proto.serialize/bin?
 inline eve.encoding/arraycopy
 inline eve.encoding/big-integer?
 inline eve.encoding/bigdec?

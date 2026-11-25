@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/jlog-replay!
 source vendor/eve/src/eve/atom.cljc
-span sha256:79e2b4b60f0afb256b271e3c0711309ed358801366202b1a7ea17a47046115ed 2347
+span sha256:decc64601ed05a0eb11c84a203e17075d6941617e1ae6eaa54534bdb679b41fd 2405
 module meta meta.wasm sha256:2cb5127cd8e2fc8bd08e92ffe1c33a8d1ce0f0fc5af8e09e13c2771ba63f8f5c 1405 kind=0
-module fn fn.wasm sha256:11c56be3704bd16ce7fbc38abd405fda2d266a6b1cee9c9c355d8b478e203f99 31184 kind=1 arity=67
+module fn fn.wasm sha256:bf4f9a709952244b4372c030f1a1ba7c5478dfe54427a8b5612dc1b455b9f56c 31427 kind=1 arity=67
 leaf meta 0 "eve.atom/jlog-replay!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -141,8 +141,9 @@ leaf fn 114 "eve.jlog/STRIPE_BASE"
 leaf fn 115 "eve.jlog/STRIPE_STRIDE"
 leaf fn 116 "eve.jlog/H_DURABLE"
 leaf fn 117 "vs.core/rt-drop-own"
-leaf fn 118 "eve.atom/jlog-anchor-fresh!"
-leaf fn 119 "mmap/i32"
+leaf fn 118 "eve.jlog/fold-rids"
+leaf fn 119 "eve.atom/jlog-anchor-fresh!"
+leaf fn 120 "mmap/i32"
 inline eve.deftype-proto.alloc/refresh!
 inline eve.deftype-proto.alloc/sync-sio!
 inline eve.int32/i32

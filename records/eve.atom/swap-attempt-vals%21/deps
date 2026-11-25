@@ -43,6 +43,7 @@ into
 list
 map?
 nil?
+nth
 pop-thread-bindings
 push-thread-bindings
 vs.core/num-add

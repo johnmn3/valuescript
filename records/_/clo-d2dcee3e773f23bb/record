@@ -1,7 +1,7 @@
 vs-record 1
 name clo-d2dcee3e773f23bb
 source vendor/eve/src/eve/atom.cljc
-span sha256:0f9d7f39a521e9c9d50a4af96ee3c95af90fcfa14b9d8b217136bc0080a0eab7 1512
+span sha256:6f070340f7147d4a20d24273ef61043a4de1dea38b882f02279dee3de142bf8a 1547
 module clo-d2dcee3e773f23bb clo-d2dcee3e773f23bb.wasm sha256:f0591681abd77fa9e9c2fa1231a44eb81ee6c9fb9dd2f48c4ac552a6fd6147ac 1631 kind=1 cid=clo-d2dcee3e773f23bb capc=1 argc=1 arity=66
 leaf clo-d2dcee3e773f23bb 0 "eve.deftype-proto.alloc/desc-row"
 leaf clo-d2dcee3e773f23bb 1 "nth"

@@ -1,0 +1,43 @@
+vs-record 1
+name eve.flat-io/grow!
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:fa17ae5c5a958b2b1dd3d2788ecb5ffd4b578b37dcbecf151abd4b60f6f97966 189
+module meta meta.wasm sha256:b0b21839511ed56dcd4cc27e602944d0e4c8966b3ab3c507e1d2bbc23f7acfc9 788 kind=0
+module fn fn.wasm sha256:7b40b3c89111cbd7cc4d90c5aea941f3cb02ae99170db483552ecb2d5b6b34f7 2755 kind=1 arity=66
+leaf meta 0 "eve.flat-io/grow!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01grow!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01need"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:b"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "alength"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-max"
+leaf fn 7 "byte-array"
+leaf fn 8 "vs.core/rt-scope-open-mark"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-double"
+leaf fn 13 "aget"
+leaf fn 14 "aset"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "vs.core/rt-drop-own"
+leaf fn 17 "reset!"
+inline eve.encoding/arraycopy
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/__form0
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:4ae4097b7793df33170ea3081f1667cdaa2c2fefef4e87cda88449b014078732 3443
+span sha256:fff6dd2b3650f32cb594a0e729d80dd16fa8e5524411f0c901b06418e40374dc 3992
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-module meta.1 meta.1.wasm sha256:f2e54abafe8b941d4cd2ed54066a268990337e392d6e4623296a3e6fa3732b20 620 kind=0
+module meta.1 meta.1.wasm sha256:955d8b622b2b2bbdfd53403d7474311daa8b32e899df52444295d7c72534fe0b 652 kind=0
 leaf meta.1 0 "eve.flat.chunk"
-leaf meta.1 1 "codec eve.codec enc eve.encoding crypto eve.crypto d eve.deftype-proto.data source eve.flat.source fio eve.flat-io platform eve.platform"
+leaf meta.1 1 "codec eve.codec enc eve.encoding crypto eve.crypto d eve.deftype-proto.data ser eve.deftype-proto.serialize source eve.flat.source fio eve.flat-io platform eve.platform"
 leaf meta.1 2 "bytes"
 leaf meta.1 3 ""
 leaf meta.1 4 "vs.core/prog-h-ns-load!"

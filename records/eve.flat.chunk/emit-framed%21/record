@@ -5,7 +5,7 @@ span sha256:f0d4c74fde0d65dd9c857ee7138f7cf35ba9715ec0b1b258af215394a7011724 393
 module meta meta.wasm sha256:62b7c239de6b81275268aa9eb3856a7c96ff34f010698740eaec2f13d5dd8e1f 1057 kind=0
 module value value.wasm sha256:b5cc5174af04c05132b5949f8f42d6815ba9d674c2e4a41d53e6dea8259fe3f2 479 kind=2
 module meta.1 meta.1.wasm sha256:1ff452dc54ec02c62834bd1eb14380f45d01afa07882de2a09b33427e570c214 706 kind=0
-module fn fn.wasm sha256:4dcbd5a06e6d7438cb8e401eef3bbc3c64073fe7d8e8cac2b54cf8473ed2ca19 877 kind=1 arity=66
+module fn fn.wasm sha256:dee6573c1d01aeedc5191e687469ec82ef18dfccadcca0ac4b77d2aa7505e148 1707 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-framed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,16 +38,22 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "wPos"
-leaf fn 1 "vs.interop/invoke"
-leaf fn 2 "wU8"
-leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 0 "\x02:p"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "eve.flat.chunk/emit-i32le"
 leaf fn 4 "eve.flat.chunk/emit-flat-any!"
 leaf fn 5 "vs.core/num-sub"
-leaf fn 6 "wPatchU32"
+leaf fn 6 "\x02:b"
+leaf fn 7 "vs.core/num-ubyte"
+leaf fn 8 "vs.core/rt-store!"
+leaf fn 9 "vs.core/rt-acc-set"
+leaf fn 10 "aset"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "vs.core/rt-lng-bits"
 inline eve.flat-io/buf-patch-u32
 inline eve.flat-io/buf-pos
 inline eve.flat.chunk/emit-flat-value!
-inline eve.flat.chunk/emit-i32le
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

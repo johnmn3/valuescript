@@ -41,6 +41,8 @@ eve.codec/put-i64-le!
 eve.codec/ratio->eve-bytes
 eve.codec/ref->eve-bytes
 eve.codec/small-int-cache
+eve.deftype-proto.serialize/bin-scalar-bytes
+eve.deftype-proto.serialize/bin?
 eve.encoding/arraycopy
 eve.encoding/big-integer?
 eve.encoding/bigdec?

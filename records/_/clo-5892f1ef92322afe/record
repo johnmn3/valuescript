@@ -1,7 +1,7 @@
 vs-record 1
 name clo-5892f1ef92322afe
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-5892f1ef92322afe clo-5892f1ef92322afe.wasm sha256:9c46a04977c77772aac8add8322d61a022578a444d8cb1f3c4dacbf4d5f25ef9 2302 kind=1 cid=clo-5892f1ef92322afe capc=0 argc=1 arity=65
 leaf clo-5892f1ef92322afe 0 "clo-b46359c457db8b2b"
 leaf clo-5892f1ef92322afe 1 "transient"

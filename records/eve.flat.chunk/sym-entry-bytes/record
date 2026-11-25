@@ -5,7 +5,7 @@ span sha256:0ab54e6ada96b46e18df55b75907522d049137ebde16e7591d40f08fb94c7f89 403
 module meta meta.wasm sha256:d41158bc2af125454bd99c28edcd4a798b021224823a3f6e88ded8ad6ba98bf3 982 kind=0
 module value value.wasm sha256:4a6c188038d303fc34388cd81e7b7a40278daf4104a7882be1f869fd19251f8f 482 kind=2
 module meta.1 meta.1.wasm sha256:e1b6dc945ec29adeaa4b02bc92f28c2a929fdd0835e3648fb1b5b7d4d2df104d 712 kind=0
-module fn fn.wasm sha256:a4293a43d8c38f14bbfad115824f04815dcd0a1fe758fb482e85bea16942003f 6829 kind=1 arity=66
+module fn fn.wasm sha256:5b898d14d56f39e049e306450d08ea85389f56c3b3c3c1a008067782b143f624 19629 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/sym-entry-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,12 +45,12 @@ leaf fn 0 "\x02:vs-lay--1363630886"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:b"
 leaf fn 3 "vs.core/rt-field"
-leaf fn 4 "eve.flat-io/u32"
-leaf fn 5 "eve.flat-io/u16"
+leaf fn 4 "binary-ubyte"
+leaf fn 5 "vs.core/num-bnot"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "\x02:wide?"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "\x02:wide?"
+leaf fn 9 "vs.core/num-ulong"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/num-long"
@@ -65,6 +65,8 @@ leaf fn 20 "vs.core/num-double"
 leaf fn 21 "aget"
 leaf fn 22 "aset"
 leaf fn 23 "vs.core/rt-drop-own"
+inline eve.flat-io/u16
+inline eve.flat-io/u32
 inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/off-at
 inline eve.flat.chunk/width-of

@@ -1,7 +1,7 @@
 vs-record 1
 name vaeve.flat.chunk/defmaphandle
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module meta meta.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
 module meta.1 meta.1.wasm sha256:6be750b84baf0719082040e2fec110f3735b0c194c3f1d23ca39fd2ff3558ee9 2482 kind=0
 module meta.2 meta.2.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0

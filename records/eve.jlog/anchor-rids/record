@@ -1,0 +1,50 @@
+vs-record 1
+name eve.jlog/anchor-rids
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9a36dbfdc97decd9c57a9a6c821af8051b9bf87bed88126738a12a93a2995b2a 428
+module meta meta.wasm sha256:837e2e1e60c0f775876ba033f7ed8ea08c7117b9b2fe05edb3105cc7afb006b5 836 kind=0
+module fn fn.wasm sha256:73f4680651c35306e435606d01e0828e55d00ddf16e00f557caec69a86e33382 3239 kind=1 arity=65
+leaf meta 0 "eve.jlog/anchor-rids"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01anchor-rids"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "An ANCHOR record's request-id table {client seq} ({} for none)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01anchor"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:body"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "eve.jlog/TABLE_BYTES"
+leaf fn 4 "lookup-value"
+leaf fn 5 "alength"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-bor"
+leaf fn 12 "vs.core/num-uint"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "eve.jlog/RID_TAG"
+leaf fn 15 "=="
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "clo-33b74ea53cdccc29"
+leaf fn 18 "map"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.core/num-quot"
+leaf fn 21 "vs.core/num-min"
+leaf fn 22 "range"
+leaf fn 23 "into"
+inline eve.int32/i32
+inline eve.jlog/get-i32
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

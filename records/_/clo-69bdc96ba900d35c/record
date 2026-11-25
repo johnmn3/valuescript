@@ -1,7 +1,7 @@
 vs-record 1
 name clo-69bdc96ba900d35c
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-69bdc96ba900d35c clo-69bdc96ba900d35c.wasm sha256:10c488ce5a932870627f4a2bbef8c002c93393d33a3bb2440e721bc40afe1d2d 465 kind=1 cid=clo-69bdc96ba900d35c capc=0 argc=1 arity=65
 leaf clo-69bdc96ba900d35c 0 "vs.core/rt-setof-own"
 layout value

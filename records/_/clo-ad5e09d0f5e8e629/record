@@ -2,37 +2,9 @@ vs-record 1
 name clo-ad5e09d0f5e8e629
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8294eb540e31d195e8f66ddb8f8ed9a4cb4879489de450ba10391933e09d284c 1803
-module clo-ad5e09d0f5e8e629 clo-ad5e09d0f5e8e629.wasm sha256:bc47409c621be337acd094f49ac68df8da6535b645387682d3da57744b90787d 8966 kind=1 cid=clo-ad5e09d0f5e8e629 capc=2 argc=1 arity=67
-leaf clo-ad5e09d0f5e8e629 0 "vs.core/rt-lng-bits"
-leaf clo-ad5e09d0f5e8e629 1 "\x02:vs-lay--1363630886"
-leaf clo-ad5e09d0f5e8e629 2 "vs.core/rt-slot-ref"
-leaf clo-ad5e09d0f5e8e629 3 "\x02:b"
-leaf clo-ad5e09d0f5e8e629 4 "vs.core/rt-field"
-leaf clo-ad5e09d0f5e8e629 5 "vs.core/rt-scope-open-mark"
-leaf clo-ad5e09d0f5e8e629 6 "vs.core/num-int"
-leaf clo-ad5e09d0f5e8e629 7 "vs.core/num-double"
-leaf clo-ad5e09d0f5e8e629 8 "aget"
-leaf clo-ad5e09d0f5e8e629 9 "vs.core/num-long"
-leaf clo-ad5e09d0f5e8e629 10 "vs.core/num-ulong"
-leaf clo-ad5e09d0f5e8e629 11 "=="
-leaf clo-ad5e09d0f5e8e629 12 "vs.core/num-inc"
-leaf clo-ad5e09d0f5e8e629 13 "eve.flat-io/varint"
-leaf clo-ad5e09d0f5e8e629 14 "nth"
-leaf clo-ad5e09d0f5e8e629 15 "\x02:wide?"
-leaf clo-ad5e09d0f5e8e629 16 "eve.flat.chunk/parse-column"
-leaf clo-ad5e09d0f5e8e629 17 "eve.flat.chunk/col-at"
-leaf clo-ad5e09d0f5e8e629 18 "vs.core/num-mul"
-leaf clo-ad5e09d0f5e8e629 19 "vs.core/num-add"
-leaf clo-ad5e09d0f5e8e629 20 "eve.flat-io/u32"
-leaf clo-ad5e09d0f5e8e629 21 "eve.flat-io/u16"
-leaf clo-ad5e09d0f5e8e629 22 "eve.flat.chunk/read-value"
-leaf clo-ad5e09d0f5e8e629 23 "flat chunk: not a sequential node"
-leaf clo-ad5e09d0f5e8e629 24 "\x02:tag"
-leaf clo-ad5e09d0f5e8e629 25 "\x02:offset"
-leaf clo-ad5e09d0f5e8e629 26 "vs.core/rt-kvmap-own"
-leaf clo-ad5e09d0f5e8e629 27 "ex-info"
-leaf clo-ad5e09d0f5e8e629 28 "throw-error"
-leaf clo-ad5e09d0f5e8e629 29 "eve.flat.chunk/flat-handle?"
-leaf clo-ad5e09d0f5e8e629 30 "eve.flat.chunk/unpack"
+module clo-ad5e09d0f5e8e629 clo-ad5e09d0f5e8e629.wasm sha256:132958a324be5c78a0a33677c905ac0edeef94d9ae0de9434b3c0460c1fad416 679 kind=1 cid=clo-ad5e09d0f5e8e629 capc=2 argc=1 arity=67
+leaf clo-ad5e09d0f5e8e629 0 "eve.flat.chunk/elem-at"
+leaf clo-ad5e09d0f5e8e629 1 "eve.flat.chunk/flat-handle?"
+leaf clo-ad5e09d0f5e8e629 2 "eve.flat.chunk/unpack"
 layout value collection
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

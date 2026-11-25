@@ -2,13 +2,7 @@ vs-record 1
 name clo-d5c69dc43da45134
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4923b02c52cbe88c23eb71c39dc8604e11b1a3eec118e79532daec708002d851 150
-module clo-d5c69dc43da45134 clo-d5c69dc43da45134.wasm sha256:b77fa8a948ede02bdeffb0760b82311a51725b84ecc981debe7ff0c2923cb400 2100 kind=1 cid=clo-d5c69dc43da45134 capc=1 argc=1 arity=66
-leaf clo-d5c69dc43da45134 0 "vs.core/rt-scope-open-mark"
-leaf clo-d5c69dc43da45134 1 "vs.core/rt-lng-bits"
-leaf clo-d5c69dc43da45134 2 "vs.core/num-int"
-leaf clo-d5c69dc43da45134 3 "aget"
-leaf clo-d5c69dc43da45134 4 "vs.core/num-long"
-leaf clo-d5c69dc43da45134 5 "vs.core/num-ulong"
-leaf clo-d5c69dc43da45134 6 "vs.core/num-double"
+module clo-d5c69dc43da45134 clo-d5c69dc43da45134.wasm sha256:482253ef0561a349c5135cc6a794a24fdeba46834ec1a035d030c729ff27037d 470 kind=1 cid=clo-d5c69dc43da45134 capc=1 argc=1 arity=66
+leaf clo-d5c69dc43da45134 0 "binary-ubyte"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

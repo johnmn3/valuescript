@@ -1,7 +1,7 @@
 vs-record 1
 name clo-0ce746dd95087f27
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:d0d7aff3b078675e3f232de32a94495916ae789a76883402171969bb9921ee43 1003
+span sha256:dfdf11ad81261de53615350be69899db5e39fc369b2761a46137a79a576cb6a2 1051
 module clo-0ce746dd95087f27 clo-0ce746dd95087f27.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 cid=clo-0ce746dd95087f27 capc=1 argc=0 arity=65
 leaf clo-0ce746dd95087f27 0 "eve.codec/value->eve-bytes"
 layout value

@@ -1,11 +1,11 @@
 vs-record 1
 name eve.atom/jlog-checkpoint!
 source vendor/eve/src/eve/atom.cljc
-span sha256:e7c542089533219d2642d0286f005cb731967998993c15533882c17e4255b79e 1024
+span sha256:69798664dc5fe6928dae3d85e1d6fb894c8dc8de260329c040baa73c6ea73ae9 1150
 module meta meta.wasm sha256:ade8f60983e03f28942a8f9d497d975840e11d0e30d64153b4b6e19780a607cc 1189 kind=0
 module value value.wasm sha256:93fdb607112021df1e80711ff3ea65bc522039e213c6ba5bc7893380e2f80f87 477 kind=2
 module meta.1 meta.1.wasm sha256:c34dabd1107b30768fa6fdbc781438bea3cde3c6ed81935f48e959eb838aa128 702 kind=0
-module fn fn.wasm sha256:128f02d40bf5dcb4321bc502333da70c677b3f146544775f2cdeedfc93a17dc2 4057 kind=1 arity=65
+module fn fn.wasm sha256:b8fa2d149208ec0a4f2b946c97d08bf163dc015956f3c71e312eb04c9616bb96 5421 kind=1 arity=65
 leaf meta 0 "eve.atom/jlog-checkpoint!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,16 +76,32 @@ leaf fn 35 "remove"
 leaf fn 36 "eve.jlog/logical"
 leaf fn 37 "eve.jlog/fold"
 leaf fn 38 "nth"
-leaf fn 39 "eve.jlog/K_ANCHOR"
-leaf fn 40 "alength"
-leaf fn 41 "eve.jlog/body-writer"
-leaf fn 42 "eve.atom/jlog-write!"
-leaf fn 43 "vs.core/num-sub"
-leaf fn 44 "vs.core/num-pos?"
-leaf fn 45 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 46 "vs.core/rt-ptab-fn"
-leaf fn 47 "apply"
-leaf fn 48 "eve.atom/jlog-drop-pending!"
+leaf fn 39 "vs.core/num-max"
+leaf fn 40 "eve.jlog/fold-rids"
+leaf fn 41 "\x02:rids"
+leaf fn 42 "merge-with"
+leaf fn 43 "eve.jlog/K_ANCHOR"
+leaf fn 44 "seq"
+leaf fn 45 "eve.jlog/ANCHOR_RIDS_MAX"
+leaf fn 46 "vs.core/num-sub"
+leaf fn 47 "key"
+leaf fn 48 "comp"
+leaf fn 49 "sort-by"
+leaf fn 50 "take"
+leaf fn 51 "alength"
+leaf fn 52 "vs.core/char-count"
+leaf fn 53 "vs.core/num-mul"
+leaf fn 54 "vs.core/num-add"
+leaf fn 55 "eve.jlog/body-writer"
+leaf fn 56 "eve.jlog/RID_TAG"
+leaf fn 57 "first"
+leaf fn 58 "next"
+leaf fn 59 "eve.atom/jlog-write!"
+leaf fn 60 "vs.core/num-pos?"
+leaf fn 61 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 62 "vs.core/rt-ptab-fn"
+leaf fn 63 "apply"
+leaf fn 64 "eve.atom/jlog-drop-pending!"
 inline eve.atom/jlog-force-domain!
 inline eve.int32/i32
 inline eve.jlog/advance-anchor!

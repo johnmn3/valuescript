@@ -1,18 +1,18 @@
 vs-record 1
 name eve.flat.chunk/__form22
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:053a342a4aef083e37d099b03efd9866ed5fd5a6369c7c1b77ce299da1c80ea1 183
-module meta meta.wasm sha256:aeef3b6f3371a60d099403466429b7d814973c15ebeedbf82a2929d523d21a34 868 kind=0
-leaf meta 0 "eve.flat.chunk/fp-cell"
+span sha256:578198fefd1a5425d2b54cbdf5e898dd23a4a333dc3f75a2e7ebc0fc2695c191 391
+module meta meta.wasm sha256:bfbec7808f7158dfb088b6e3d092197cf5a15b274c2a86401f4d1b234e0dbb28 882 kind=0
+leaf meta 0 "eve.flat.chunk/fp-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.flat.chunk"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fp-cell"
+leaf meta 6 "\x01fp-key"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "A fingerprint as the writer's i64 cell: a long."
+leaf meta 9 "A layout fingerprint as a registry / scan key: the long itself."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01fp"
 leaf meta 12 "\x02:private"

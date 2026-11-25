@@ -1,0 +1,11 @@
+vs-record 1
+name eve.set/__form62
+source vendor/eve/src/eve/set.cljc
+span sha256:7df0d06d5d4d67ccf58bd68f7013b9ad8d79707a5e950c05890e12af4199d96d 48
+module meta meta.wasm sha256:98b8ed81cd0ca49ca50518dc8fb67a1f2dd70305c0d0a7a1685c453f0b76c4c6 520 kind=0
+leaf meta 0 "\x02:set"
+leaf meta 1 "eve.set/eve-hash-set?"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "eve.deftype-proto.data/register-collection-pred!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

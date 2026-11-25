@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b04f08e7d75509c1
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-b04f08e7d75509c1 clo-b04f08e7d75509c1.wasm sha256:f45c2a68ceeeefe3ee1eece14f6f49c4d90b9503d7209f38494c10e17565cb3c 521 kind=1 cid=clo-b04f08e7d75509c1 capc=0 argc=3 arity=67
 leaf clo-b04f08e7d75509c1 0 "eve.flat.chunk/assocN-flat"
 layout value collection

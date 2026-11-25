@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/handle-digest
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:137512df12b11ed473326432f332c4f0545bd46748b2b7b40f8a585a7ce19915 728
+span sha256:d1e2141c983dd9aff6a916e352742f8167757065ee2c51e92c9b80bf9940d9e1 752
 module meta meta.wasm sha256:4a162e096fd661b8179b827033445641f5969c8834ea8a990c880a7bf8cfca90 1064 kind=0
 module value value.wasm sha256:7b00434869a220ae895705ff70e4bfdf1567f03fffa06c3f5e6ff1e28364dc1c 480 kind=2
 module meta.1 meta.1.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0

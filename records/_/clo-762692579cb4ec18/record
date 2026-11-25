@@ -1,7 +1,7 @@
 vs-record 1
 name clo-762692579cb4ec18
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-762692579cb4ec18 clo-762692579cb4ec18.wasm sha256:d066f46726e54b7582d28abfcdb4a74a7603ac02a9a14155992cd1b78f48ee6a 1301 kind=1 cid=clo-762692579cb4ec18 capc=0 argc=3 arity=67
 leaf clo-762692579cb4ec18 0 "java.util.ArrayList"
 leaf clo-762692579cb4ec18 1 "clo-9e7d601dd529e54c"

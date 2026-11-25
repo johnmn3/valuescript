@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bde062a3c3528ded
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-bde062a3c3528ded clo-bde062a3c3528ded.wasm sha256:8354fa363981b590492ba6064a6133af97af18ed6c73bc3e9d05b972048e4f7d 595 kind=1 cid=clo-bde062a3c3528ded capc=0 argc=2 arity=66
 leaf clo-bde062a3c3528ded 0 "clo-8c81814fe56d8ae9"
 leaf clo-bde062a3c3528ded 1 "seq"

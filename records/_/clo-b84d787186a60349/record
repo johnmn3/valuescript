@@ -2,24 +2,24 @@ vs-record 1
 name clo-b84d787186a60349
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:761112e05a46e10ac9cb5d5b2e96ebf2233ab78641d01e57ccef99e4e725ec68 557
-module clo-b84d787186a60349 clo-b84d787186a60349.wasm sha256:6db70f1b434709a8c29211de596452347d09b262aecbb24954865a39ac755be0 3178 kind=1 cid=clo-b84d787186a60349 capc=1 argc=1 arity=66
+module clo-b84d787186a60349 clo-b84d787186a60349.wasm sha256:a3f3a1ed10d6b60696a623ed49ba4753ca8cc240a1a80e1cdc5b04e67fee0b81 12205 kind=1 cid=clo-b84d787186a60349 capc=1 argc=1 arity=66
 leaf clo-b84d787186a60349 0 "nth"
 leaf clo-b84d787186a60349 1 "vs.core/num-mul"
 leaf clo-b84d787186a60349 2 "vs.core/num-add"
 leaf clo-b84d787186a60349 3 "vs.core/num-long"
 leaf clo-b84d787186a60349 4 "vs.core/rt-lng-bits"
-leaf clo-b84d787186a60349 5 "eve.flat-io/u32"
-leaf clo-b84d787186a60349 6 "eve.flat-io/u16"
-leaf clo-b84d787186a60349 7 "vs.core/num-ulong"
-leaf clo-b84d787186a60349 8 "eve.flat-io/varint"
-leaf clo-b84d787186a60349 9 "=="
-leaf clo-b84d787186a60349 10 "\x02:t"
-leaf clo-b84d787186a60349 11 "vs.core/num-pos?"
-leaf clo-b84d787186a60349 12 "vs.core/num-dec"
-leaf clo-b84d787186a60349 13 "\x02:ks"
-leaf clo-b84d787186a60349 14 "\x02:codes"
-leaf clo-b84d787186a60349 15 "vs.core/rt-kvmap-own"
-leaf clo-b84d787186a60349 16 "vs.core/num-inc"
+leaf clo-b84d787186a60349 5 "binary-ubyte"
+leaf clo-b84d787186a60349 6 "vs.core/num-bnot"
+leaf clo-b84d787186a60349 7 "vs.core/num-inc"
+leaf clo-b84d787186a60349 8 "vs.core/num-ulong"
+leaf clo-b84d787186a60349 9 "vs.core/num-lt"
+leaf clo-b84d787186a60349 10 "=="
+leaf clo-b84d787186a60349 11 "\x02:t"
+leaf clo-b84d787186a60349 12 "vs.core/num-pos?"
+leaf clo-b84d787186a60349 13 "vs.core/num-dec"
+leaf clo-b84d787186a60349 14 "\x02:ks"
+leaf clo-b84d787186a60349 15 "\x02:codes"
+leaf clo-b84d787186a60349 16 "vs.core/rt-kvmap-own"
 leaf clo-b84d787186a60349 17 "conj"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

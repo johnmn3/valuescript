@@ -1,9 +1,0 @@
-vs-record 1
-name clo-cfdd5d653f0bb3fd
-source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:6b6576f9eba08f70979c5ed8b008bf3b99f62059adeefdac70b5bf146b2556bf 3499
-module clo-cfdd5d653f0bb3fd clo-cfdd5d653f0bb3fd.wasm sha256:66bf0998548ef29fadf24316ee389e7153c89be334d154000bec2d419f5c8ed8 490 kind=1 cid=clo-cfdd5d653f0bb3fd capc=2 argc=0 arity=66
-leaf clo-cfdd5d653f0bb3fd 0 "wVarint"
-leaf clo-cfdd5d653f0bb3fd 1 "vs.interop/invoke"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

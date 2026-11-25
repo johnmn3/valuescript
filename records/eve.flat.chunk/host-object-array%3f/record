@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/host-object-array?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:b9108e6f0d04462c65dc71be4110b746db94830991c86dc4c453a4c982876e71 447
+span sha256:eb3fec679f041955e8083ac8406e424e8459b35c9ba501f844fb36fe07324e0e 631
 module meta meta.wasm sha256:86099023d9f2068c8c441239c72cad46540ef5c1f07f0f3ed28f8c820bc574ed 1042 kind=0
 module fn fn.wasm sha256:8cafc66d7fd05134798111f36cdfc78c96b4686efe82a44e80d3f706bf6182c2 1393 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-object-array?"
