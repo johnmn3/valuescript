@@ -3209,7 +3209,11 @@ compile_here() {
   eve_stream_decide "$src"           # THE SERVED STREAM: is this compile served? (before the chain is walked)
   missing_ns_row "$src" || return 75   # THE ABSENT NAMESPACE: refused, named, no module
   while IFS= read -r w; do argv+=("$w"); done < <(compose_argv compile "$src")
-  if [ "$(compile_bytes "$src" "${argv[@]}")" -gt "$WINDOW_BYTES" ]; then
+  # a SERVED compile (VS_EVE_STREAM_USE) is windowed: only the windowed link joins the stream as run 0, and the chain
+  # above already left out every namespace the stream carries. MEASURED before: an artifact with no core of its own
+  # (core_usable false) compiled `(:require [vs.mmap] [eve.tally])` in-process, rc 0 with `unresolved callee
+  # vs.mmap/reserve!`, and the run tripped `RUN-TRIP form 45 vs.mmap/reserve!`
+  if [ -n "${VS_EVE_STREAM_USE:-}" ] || [ "$(compile_bytes "$src" "${argv[@]}")" -gt "$WINDOW_BYTES" ]; then
     ( compile_windowed "$src" )
   elif core_usable; then
     ( compile_windowed "$src" 1 )
