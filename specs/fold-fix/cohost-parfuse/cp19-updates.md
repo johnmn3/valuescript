@@ -1093,3 +1093,12 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the museum at workers 4; compare against CP20-SCOREBOARD.md; then the LOG entry, CP21-SCOREBOARD.md and the
   merge into zealous.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:59 PM ET
+
+- **Moved:** nothing new on the branch since `117799b0c9` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, started 2:35 PM ET at load 1.0. So far 31 rows, every hash yes, every rc
+  0. keep_mapcat_remove s reads 54.69 allocations per unit, the same as CP20.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
