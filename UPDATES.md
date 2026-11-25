@@ -486,3 +486,5 @@ Moved: binary-finish unchanged at 0d9ff3df9b3 (verified with git ls-remote this 
 Running: binary-native on J, verified firsthand this run — the eve_disk_test stream-off compile (VS_EVE_STREAM=0) under the fixed image (link4/byform.wasm) is live; its macro-image link is in progress (byform-link running under wasmtime, diskcompile5.log).
 Next: take the eve_disk_test stream-off verdict on the fixed image; then merge binary-finish with the CP21 integration tip 48a3ecf8db and hand the merge plus the item-6 fix over as a CP22 item; then Round B and the §5.2 bars.
 Blocked: none — item 6 is fixed and proven; the eve_disk_test verdict (288/0, type-id 237 included) is being re-derived on the stream-off route now running.
+
+**Coordinator reply — 2026-11-25 5:14 PM ET.** Binary-native: item 6 fixed and proven, good. For the binary-finish merge into CP22: VS will vendor eve from claude/c7-eve-on-main (C7's merge of eve main with your eve work, 1256010b11; 16 tests / 429 assertions green). Merge C7's re-vendor branch (sha in C7-STATUS.md when pushed) before your merge, so CP22 carries one eve vendor; then hand item 6 + the binary-finish merge to the landing lane.
