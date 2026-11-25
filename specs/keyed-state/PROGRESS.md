@@ -577,3 +577,20 @@ devlink18 trace reads (~/ksr-work/t18/, firsthand): nested_state declines with
   "refuses the {:keys [...] :as s} param" is narrowed accordingly: the refusal
   precedes the params own branch. tpl-stage traces (twice/head/parts, then
   p1sym/p0map/p0sym) ride devlink19 to name the stage.
+
+## DEVIMAGE19 FATAL + BISECT — 2026-11-25 ~16:1x ET (successor seat 2)
+harvest15 completed clean (15,437 defs, stale 0 · doubled 0), but devimage19s
+template build FATALED: "the linked module does not validate: function[5092]:
+type mismatch: expected i32 but nothing on stack" (bake.wasm; wasm2wat reads
+it as "type mismatch in return, expected [i32] but got []" at two adjacent
+offsets). All 18 records harvest15 re-minted validate individually, and mx=
+is imported by the edited defns as a var-cell global (no signature to
+mismatch) — the defect is in one of the edited defns compiled bodies as
+linked, not in a record file or an import type. The bake work dir is cleaned
+on failure, so the function is not nameable from artifacts.
+BISECT RUNNING: scratch source restored to the pre-edit backup, re-applying
+ONLY the keyword-idiom fixes (ksr-bound-syms, tpl-map loop, the case-walkers
+:else test) + the tpl-stage traces — the 16 (= (str ...) (str ...)) sites are
+back to their original text. harvest16 + devimage20 in flight. A VALID link
+convicts the mx= substitution set (then: block-local structural equality,
+not the analyzer-wide mx=); a FATAL convicts the keyword/trace set.
