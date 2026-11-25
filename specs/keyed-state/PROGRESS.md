@@ -446,3 +446,29 @@ the invoke/d0 evidence.
 - Fix in flight: the five units (ksr-qname, __form0, ksr-note-def!,
   ksr-rewrite-site, ksr-walk) moved out (~/ksr-work/wrongsource-backup/)
   and harvest9 re-runs with src/vs/analyzer.vs=src/vs/analyzer.vs.
+
+## 2026-11-25 ~05:55 ET — museum vehicle: the Java prelude chain, three findings
+
+- Devlink14 (370f80ca72364a0b, LINK RC=0) is the fixed-KSR image. First
+  A/B attempts failed rc=4 on every row; the chain, each link measured:
+  (1) the Java prelude bundle (interop.vs + Character.vs for fsm_scan)
+  refuses the committed records — they are LINK-flavored (no invoke.d0
+  in fn.wasm; records.py bundle check). The 01:12 arm-0 runs passed
+  only because a pre-built eve-stream cache from another trees work
+  was served; once invalidated, no tree on the committed records can
+  build the bundle. (2) run.sh launches must carry ~/tools/bin on PATH
+  (wasmtime) or every probe dies rc=4 after the bundle builds.
+  (3) eve-mint fixes the flavor, but a PARTIAL list (the 2 prelude
+  sources) leaves most defs at order 1000000 — the deferred-emit
+  sentinel: no Y rows, no deps, installed with no entry, so by-name
+  resolution still fails (unresolved callees: Character/isDigit,
+  isLetter x2). The landing mint runs the FULL eve-closure list;
+  later sources reach the prelude defs during load and they earn real
+  orders (mp/vs isDigit: order 1006967). Full-closure eve-mint is
+  running in the scratch tree.
+- nested_state arm 0 already reproduces on devlink14 (hash yes,
+  143.27 / 144.91 — identical to the devlink8 baselines): the KSR-off
+  path is whole. fsm_scan waits on the prelude mint.
+- The eve-minted records are scratch-tree vehicle state only; the
+  lanes commit carries just the analyzer records (stale 0 after
+  harvest9) plus source.
