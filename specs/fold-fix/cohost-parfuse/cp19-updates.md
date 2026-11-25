@@ -483,3 +483,11 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   added to the unit's change list once this mint ends and reports every E row (rule 22), then the family is re-minted.
 - **Next:** the mint's end and its full E count; the closure line; the re-mint.
 - **Blocked:** none.
+
+## Nov 25, 3:37 AM ET
+
+- **Moved:** nothing since 3:16 AM. `claude/modest-franklin-h788yi` at `c3a152d5b9` (git ls-remote). No new coordinator reply.
+- **Running:** the eve re-mint, since 2:54 AM ET at load 1.0; request 3,223 at 3:37 AM, measured here. The only E row is
+  still 1080 (the ConcurrentHashMap class file the closure lacks, reported at 3:16).
+- **Next:** the mint's end (about 4:00 AM); the closure line; the re-mint; the validation chain.
+- **Blocked:** none.
