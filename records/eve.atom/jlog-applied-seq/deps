@@ -1,7 +1,22 @@
+<<<<<<<< HEAD:records/eve.jlog/encode-commit-body/deps
+clojure.core/alength
+========
+>>>>>>>> refs/tmp/eg:records/eve.atom/jlog-applied-seq/deps
 clojure.core/first
 clojure.core/get
 clojure.core/merge
 clojure.core/next
+<<<<<<<< HEAD:records/eve.jlog/encode-commit-body/deps
+clojure.core/nth
+clojure.core/seq
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
+eve.host/alength
+eve.jlog/body-writer
+eve.jlog/commit-body-size
+list
+vs.core/char-count
+========
 clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
@@ -13,10 +28,13 @@ get
 list
 nil?
 reset!
+>>>>>>>> refs/tmp/eg:records/eve.atom/jlog-applied-seq/deps
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
+vs.macros/doseq-core
+vs.macros/or-core
 vs.macros/when-core
 vs.macros/when-let-core

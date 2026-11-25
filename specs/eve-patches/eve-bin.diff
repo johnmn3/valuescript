@@ -1,0 +1,884 @@
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/adapters/codec/byte-array/src/eve/codec.cljc eve/adapters/codec/byte-array/src/eve/codec.cljc
+--- eve-base/adapters/codec/byte-array/src/eve/codec.cljc	2026-11-24 07:19:55.000000000 +0000
++++ eve/adapters/codec/byte-array/src/eve/codec.cljc	2026-11-24 17:01:22.954410840 +0000
+@@ -355,8 +355,9 @@
+           0x17 (let [[n o] (read-twos b 3) [d _] (read-twos b o)] (enc/make-ratio n d))   ; TAG-RATIO
+           0x18 (enc/make-bigdec (first (read-twos b 7)) (read-i32-le b 3))   ; TAG-BIGDEC
+ 
+-          ;; a run of bytes (ser/FAST_TAG_BYTES): a fresh host byte array
+-          0x28 (let [[n p] (read-varint b 3)] (enc/copy-of-range b p (+ p n)))
++          ;; a run of bytes (ser/FAST_TAG_BYTES): an eve binary viewing it in b, the bytes this decode was handed —
++          ;; no copy (eve.bin)
++          0x28 (let [[n p] (read-varint b 3)] (ser/bin-view b p n))
+ 
+           ;; a reference (§9): the value this process's table names, or a refusal
+           0x15 (ser/handle->ref (read-u32-le b 3) (read-u32-le b 7))   ; TAG-REF
+@@ -740,6 +741,10 @@
+     (host-bytes? v)
+     (bytes->eve-bytes v)
+ 
++    ;; an eve binary (eve.bin): its scalar bytes, the run copied once
++    (ser/bin? v)
++    (ser/bin-scalar-bytes v)
++
+     (map? v)
+     (flat-map->eve-bytes v)
+ 
+@@ -795,7 +800,7 @@
+ 
+       (or (nil? v) (boolean? v) (integer? v) (float? v) (string? v)
+           (keyword? v) (symbol? v) (enc/host-char? v)
+-          (uuid? v) (enc/date? v) (enc/ratio? v) (enc/bigdec? v) (host-bytes? v))
++          (uuid? v) (enc/date? v) (enc/ratio? v) (enc/bigdec? v) (host-bytes? v) (ser/bin? v))
+       (value->eve-bytes v)
+ 
+       ;; A host value presenting an Eve value (babashka's map entry, a
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/adapters/codec/js/src/eve/codec.cljs eve/adapters/codec/js/src/eve/codec.cljs
+--- eve-base/adapters/codec/js/src/eve/codec.cljs	2026-11-24 07:19:55.000000000 +0000
++++ eve/adapters/codec/js/src/eve/codec.cljs	2026-11-24 17:01:55.005396024 +0000
+@@ -215,6 +215,7 @@
+ ;; [0xEE][0xDB][0x28][len varint][raw] — the same bytes the JVM's codec writes for a byte[], the same run a flat chunk
+ ;; carries less the magic. Other typed arrays keep FAST_TAG_TYPED_ARRAY; 0x1B subtype 1 written before still reads.
+ (defn- bytes-run? [elem] (instance? js/Uint8Array elem))
++(defn- bin-bytes "An eve binary's scalar bytes (eve.bin): [EE DB 28][len varint][run]." [elem] (ser/bin-scalar-bytes elem))
+ 
+ (defn- serialize-bytes [^js elem]
+   (let [n (.-byteLength elem)
+@@ -232,12 +233,16 @@
+     buf))
+ 
+ (defn- read-bytes-run
+-  "A fresh Uint8Array of the bytes scalar whose varint starts at i of u8."
+-  [^js u8 i]
++  "The eve binary (eve.bin) of the bytes scalar whose varint starts at i of u8: a view of u8 — no copy — when copy? is
++   false and u8 is the decode's own buffer, else of a copy made once (u8 views a domain's slab — a SharedArrayBuffer —
++   which this read holds no pin on: binary-native §2's escape rule)."
++  [^js u8 i copy?]
+   (loop [i i v 0 sh 0]
+     (let [x (aget u8 i) v (+ v (* (bit-and x 0x7F) (js/Math.pow 2 sh)))]
+       (if (< x 0x80)
+-        (.slice u8 (inc i) (+ (inc i) v))
++        (if (or copy? (and (exists? js/SharedArrayBuffer) (instance? js/SharedArrayBuffer (.-buffer u8))))
++          (ser/bin-view (.slice u8 (inc i) (+ (inc i) v)) 0 v)
++          (ser/bin-view u8 (inc i) v))
+         (recur (inc i) v (+ sh 7))))))
+ 
+ (defn- serialize-typed-array
+@@ -761,6 +766,10 @@
+           (bytes-run? elem)
+           (serialize-bytes elem)
+ 
++          ;; an eve binary (eve.bin) — the same scalar
++          (ser/bin? elem)
++          (bin-bytes elem)
++
+           ;; JS typed arrays — serialize as flat byte blob
+           (some? (typed-array-subtype elem))
+           (serialize-typed-array elem)
+@@ -893,6 +902,10 @@
+           (bytes-run? elem)
+           (serialize-bytes elem)
+ 
++          ;; an eve binary (eve.bin) — the same scalar
++          (ser/bin? elem)
++          (bin-bytes elem)
++
+           ;; JS typed arrays — serialize as flat byte blob
+           (some? (typed-array-subtype elem))
+           (serialize-typed-array elem)
+@@ -1036,7 +1049,7 @@
+               (.getFloat64 dv 3 true))
+ 
+             (== tag FAST_TAG_BYTES)
+-            (read-bytes-run bytes 3)
++            (read-bytes-run bytes 3 false)
+ 
+             (== tag FAST_TAG_STRING_SHORT)
+             (let [str-len (aget bytes 3)]
+@@ -1286,7 +1299,7 @@
+ 
+           ;; String — subarray view (no copy), TextDecoder
+           (== tag FAST_TAG_BYTES)
+-          (read-bytes-run (js/Uint8Array. (.-buffer dv) (.-byteOffset dv) (.-byteLength dv)) (+ off 3))
++          (read-bytes-run (js/Uint8Array. (.-buffer dv) (.-byteOffset dv) (.-byteLength dv)) (+ off 3) true)
+ 
+           (== tag FAST_TAG_STRING_SHORT)
+           (let [str-len (.getUint8 dv (+ off 3))
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/adapters/codec/squint/src/eve/codec.cljs eve/adapters/codec/squint/src/eve/codec.cljs
+--- eve-base/adapters/codec/squint/src/eve/codec.cljs	2026-11-24 07:19:55.000000000 +0000
++++ eve/adapters/codec/squint/src/eve/codec.cljs	2026-11-24 17:02:06.072239589 +0000
+@@ -229,6 +229,7 @@
+ ;; [0xEE][0xDB][0x28][len varint][raw] — the same bytes the JVM's codec writes for a byte[], the same run a flat chunk
+ ;; carries less the magic. Other typed arrays keep FAST_TAG_TYPED_ARRAY; 0x1B subtype 1 written before still reads.
+ (defn- bytes-run? [elem] (instance? js/Uint8Array elem))
++(defn- bin-bytes "An eve binary's scalar bytes (eve.bin): [EE DB 28][len varint][run]." [elem] (ser/bin-scalar-bytes elem))
+ 
+ (defn- serialize-bytes [^js elem]
+   (let [n (.-byteLength elem)
+@@ -246,12 +247,16 @@
+     buf))
+ 
+ (defn- read-bytes-run
+-  "A fresh Uint8Array of the bytes scalar whose varint starts at i of u8."
+-  [^js u8 i]
++  "The eve binary (eve.bin) of the bytes scalar whose varint starts at i of u8: a view of u8 — no copy — when copy? is
++   false and u8 is the decode's own buffer, else of a copy made once (u8 views a domain's slab — a SharedArrayBuffer —
++   which this read holds no pin on: binary-native §2's escape rule)."
++  [^js u8 i copy?]
+   (loop [i i v 0 sh 0]
+     (let [x (aget u8 i) v (+ v (* (bit-and x 0x7F) (js/Math.pow 2 sh)))]
+       (if (< x 0x80)
+-        (.slice u8 (inc i) (+ (inc i) v))
++        (if (or copy? (and (exists? js/SharedArrayBuffer) (instance? js/SharedArrayBuffer (.-buffer u8))))
++          (ser/bin-view (.slice u8 (inc i) (+ (inc i) v)) 0 v)
++          (ser/bin-view u8 (inc i) v))
+         (recur (inc i) v (+ sh 7))))))
+ 
+ (defn- serialize-typed-array
+@@ -726,6 +731,10 @@
+           (bytes-run? elem)
+           (serialize-bytes elem)
+ 
++          ;; an eve binary (eve.bin) — the same scalar
++          (ser/bin? elem)
++          (bin-bytes elem)
++
+           ;; JS typed arrays — serialize as flat byte blob
+           (some? (typed-array-subtype elem))
+           (serialize-typed-array elem)
+@@ -853,6 +862,10 @@
+           (bytes-run? elem)
+           (serialize-bytes elem)
+ 
++          ;; an eve binary (eve.bin) — the same scalar
++          (ser/bin? elem)
++          (bin-bytes elem)
++
+           ;; JS typed arrays — serialize as flat byte blob
+           (some? (typed-array-subtype elem))
+           (serialize-typed-array elem)
+@@ -996,7 +1009,7 @@
+               (.getFloat64 dv 3 true))
+ 
+             (== tag FAST_TAG_BYTES)
+-            (read-bytes-run bytes 3)
++            (read-bytes-run bytes 3 false)
+ 
+             (== tag FAST_TAG_STRING_SHORT)
+             (let [str-len (aget bytes 3)]
+@@ -1246,7 +1259,7 @@
+ 
+           ;; String — subarray view (no copy), TextDecoder
+           (== tag FAST_TAG_BYTES)
+-          (read-bytes-run (js/Uint8Array. (.-buffer dv) (.-byteOffset dv) (.-byteLength dv)) (+ off 3))
++          (read-bytes-run (js/Uint8Array. (.-buffer dv) (.-byteOffset dv) (.-byteLength dv)) (+ off 3) true)
+ 
+           (== tag FAST_TAG_STRING_SHORT)
+           (let [str-len (.getUint8 dv (+ off 3))
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/adapters/flat-io/vs/src/eve/flat_io.vs eve/adapters/flat-io/vs/src/eve/flat_io.vs
+--- eve-base/adapters/flat-io/vs/src/eve/flat_io.vs	2026-11-24 08:58:18.000000000 +0000
++++ eve/adapters/flat-io/vs/src/eve/flat_io.vs	2026-11-24 17:11:56.963146790 +0000
+@@ -24,10 +24,10 @@
+ ;; `key-cmp`'s full table, and the conformance test itself under VS (it needs this root on VS's classpath: eve's commit
+ ;; plus the eve family's re-mint).
+ ;;
+-;; What the shared code needs beside this file (eve-side, with it): eve.flat.chunk's `host-bytes?` and the byte-array
+-;; codec's take a `:vs` arm, `binary?` (today VS reads neither's: a binary packs as a 0x15 reference and is refused);
+-;; chunk.cljc's `bytes-range` and `scalar-at` answer a binary for the 0x28 node; eve.encoding (adapters/encoding/vs)
+-;; keeps the byte-array for the codec's own scratch buffers.
++;; A binary eve READS (the 0x28 scalar) is eve.bin's value (doc/flat/BIN.md), a view over the chunk its run lies in:
++;; on VS that chunk is a B1 binary, so eve.bin's reads are this root's u8 / bytes= / bytes-cmp over it. eve.encoding
++;; (adapters/encoding/vs) keeps the byte-array for the codec's own scratch buffers; a byte-array handed to `chunk` is
++;; copied once into a binary (B6 retires the byte-array emulation).
+ (ns eve.flat-io
+   (:refer-clojure :exclude [chunk tuple])
+   (:require [eve.encoding :as enc]))
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/doc/flat/BIN.md eve/doc/flat/BIN.md
+--- eve-base/doc/flat/BIN.md	1970-01-01 00:00:00.000000000 +0000
++++ eve/doc/flat/BIN.md	2026-11-24 18:27:42.764137573 +0000
+@@ -0,0 +1,71 @@
++# eve.bin — eve's binary value (2026-11-24)
++
++Beside FORMAT-V1 §3, which gives a run of bytes its one encoding — `[0x28][len varint][bytes]` in a chunk, with eve's
++two magic bytes in front everywhere else (`[EE DB 28][len varint][bytes]`: a slab block, an atom's value, a map key, the
++digest's input) — this file says what that run IS when eve reads it back: an eve value of its own, `eve.bin`'s binary.
++
++The operator, 2026-11-24: "Why doesn't eve speak in these binary values natively?" · "what if we just had an eve.bin ns
++that ships with eve, and all clj*s have to do is plug in their low level handlers to the eve.bin adapters and then it'll
++automatically conform to the bin handling."
++
++## 1. What a binary is
++
++A binary is a VIEW of a run of bytes where the run lies:
++
++| where the run lies | what the binary holds | read through |
++|---|---|---|
++| a flat chunk (a file read back, a wire message, `chunk/pack`'s output) | the chunk, the run's offset and length | eve.flat-io (`u8`, `bytes=`, `bytes-cmp`) — the host's own byte handlers (FLAT-IO.md) |
++| the codec's decode buffer | that buffer as a chunk (`fio/chunk`) | eve.flat-io |
++| a block of an eve domain — a heap slab, an mmap'd disk domain | the slab I/O, the block, the run's offset in it | the slab's node reads (`alloc/node-u8`, `alloc/node-bytes`) |
++
++Decoding a `0x28` scalar never copies its run: the byte-array codec's `eve-bytes->value` answers a view of the bytes it
++was handed, `chunk/unpack` a view of the chunk, and a map's lookup (`eve.map`'s HAMT get) a view of the node's block. So
++the path from disk to a value read is allocationless for the run.
++
++A host conforms by the handlers it already plugs in: its flat-io root (FLAT-IO.md: the JVM's byte[], JavaScript's
++Uint8Array, ValueScript's B1 binary) and its slab I/O. `eve.bin` (`src/eve/bin.cljc`) is written once, in eve's shared
++code, over them; no host is taught what a binary is.
++
++## 2. Semantics (`eve.bin`)
++
++- `count` — the run's length; `seq` — its bytes, signed (as `(seq byte-array)`). `nth` — a byte SIGNED, -128..127, as Clojure reads a `byte[]`. `ubyte` — the same byte
++  unsigned, a named function.
++- `=` — by content: a binary equals another binary of the same bytes; never text, never a host byte array.
++- `hash` — the HAMT's key hash (`hamt-util/portable-hash-bytes`, Murmur3_x86_32) of the binary's eve bytes
++  `[EE DB 28][len varint][run]`: one string is the binary's value bytes, key bytes and hash input (§3, §8). A binary
++  used as a map key keys by the same bytes.
++- `compare` — unsigned lexicographic, a shorter run first on a common prefix (flat-io's `bytes-cmp` order).
++- `slice` — another view of the same bytes, no copy.
++- Printed `#eve/bytes "<hex>"`.
++
++## 3. Host byte arrays: only at the edges
++
++`of-bytes` (a host byte array in: one copy, so a later write to the array is not seen) and `->bytes` (out: one copy).
++A host byte array written to eve still encodes as the `0x28` scalar (FORMAT-V1 §3's fixtures hold), and reads back as a
++binary. An eve binary written to eve writes the same scalar (`scalar-bytes`), its run copied once into the writer.
++
++## 4. Lifetime: a view must not outlive its window
++
++A chunk view is owned: the chunk is a host value the host's GC keeps while the view is reachable. A block view is valid
++while the block's version is: read under a pin, the read's cell rides on the binary (`eve.view`'s `wrap` answers
++`pinned` — the read ends when the GC collects its last view, binary or collection), and inside a `swap!` the swap's own
++region. On a host whose GC cannot end a read (read-end C: `eve.gc/available?` false) a block view is copied once at the
++read (`own`). Any binary that escapes its window is copied once (`own`): a chunk view is returned as it is.
++
++## 5. Layering
++
++`eve.codec` and `eve.flat.chunk` load below `eve.bin` (eve.deftype's macros, which `eve.bin`'s type is written with,
++load them), so they reach it through `eve.deftype-proto.serialize`'s binary slot (`register-bin!`, `bin?`, `bin-view`,
++`bin-scalar-bytes`, `bin-run`), which `eve.bin` fills at its load. `eve.map` and `eve.view` require `eve.bin`, so any
++program holding eve data has it; a decode of `0x28` before it loads throws `:eve/no-bin`, never a silent host array.
++
++## 6. Measured, and not
++
++MEASURED 2026-11-24 (OpenJDK 21.0.13, Clojure CLI 1.12.0.1530, `clojure -M:jvm-test`): `eve.bytes-scalar-test` (the
++value's semantics; the codec, chunk, file and disk-atom hops; the persistent disk atom's `(:b @a)` is a block view —
++`slab-view?` true — equal to the bytes written, and `own` copies it once), `eve.eve-bytes-fixture-test` (75 rows),
++`eve.flat.chunk-test`, `build-test`, `contract-test`, `column-test`, `flat-smoke-test`, `char-key-test`,
++`keyring-test`: 59 tests, 10,461 assertions, 0 failures. nbb (`bb test:nbb eve.eve-bytes-fixture-test`): 56 rows, 129
++assertions, 0 failures. Not measured: shadow-cljs Node, squint (its runner does not start on eve's main), jank's codec
++(no `0x28` arm). ValueScript: binary-native.md §7.2 (a binary's chunk there is a B1 binary; a VS byte-array handed to
++`fio/chunk` is copied once into one until B6 retires the byte-array emulation).
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/doc/flat/FORMAT-V1.md eve/doc/flat/FORMAT-V1.md
+--- eve-base/doc/flat/FORMAT-V1.md	2026-11-19 18:43:46.000000000 +0000
++++ eve/doc/flat/FORMAT-V1.md	2026-11-24 17:09:33.892240466 +0000
+@@ -72,6 +72,9 @@
+ | `0x00` | nil | 1 byte (Eve's nil is zero bytes, which a node cannot address) |
+ | `0x28` | bytes | `[len varint][bytes]` — the scalar Eve lacks (A1) |
+ 
++What a `0x28` run reads back as — eve's binary value, a view of the run where it lies, with its `=`, hash, compare and
++signed reads — is [`BIN.md`](BIN.md) (`eve.bin`).
++
+ Not carried, by the rule a disk domain already applies: a reference (`0x15`) — a fn, a regex, a host object. The
+ writer refuses it by name (A12). A slab pointer tag (`0x10–0x13`, `0x19`, `0x1C–0x1F`, `0x40–0xEC`) never occurs in
+ a packed chunk.
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/hosts.edn eve/hosts.edn
+--- eve-base/hosts.edn	2026-11-24 07:19:55.000000000 +0000
++++ eve/hosts.edn	2026-11-24 17:11:56.963589825 +0000
+@@ -8,6 +8,8 @@
+ ;; adapters/flat-io/js/src, each BEFORE flat-io/portable on its row (portable's .cljc still serves the ClojureScript
+ ;; compiler's own Clojure). Every other row keeps portable alone: bb (it would load the JVM .clj), nbb and scittle (SCI's
+ ;; deftype takes no cljs core protocol — measured, U2b), jolt and cherry (unmeasured).
++;; :vs takes adapters/flat-io/vs/src before portable (2026-11-24, eve.bin): its chunk is ValueScript's B1 binary, so a
++;; binary eve reads on VS is a view over one (doc/flat/BIN.md).
+ {:jvm  ["apps/network-atoms/src" "adapters/slab-io/protocol/src" "adapters/http/java/src" "adapters/http-server/jdk/src" "adapters/crypto/java/src" "adapters/crypto/portable/src"
+         "adapters/core/clojure/src" "adapters/completion/clojure/src" "adapters/coll/jvm/src" "adapters/slab/heap/src" "adapters/region/jvm-varhandle/src"
+         "adapters/encoding/java/src" "adapters/int32/jvm/src" "adapters/codec/byte-array/src" "adapters/process/java/src" "adapters/gc/java/src" "adapters/thread/jvm/src"
+@@ -104,7 +106,7 @@
+  ;; bb test:vs-serve)
+  :vs   ["apps/network-atoms/src" "adapters/slab-io/vs/src" "adapters/http/vs/src" "adapters/http-server/vs/src" "adapters/core/vs/src" "adapters/completion/clojure/src" "adapters/slab/heap/src"
+         "adapters/region/vs/src" "adapters/encoding/vs/src" "adapters/int32/vs/src" "adapters/codec/byte-array/src"
+-        "adapters/process/vs/src" "adapters/gc/none/src" "adapters/coll/protocols/src" "adapters/types/vs/src" "adapters/crypto/vs/src" "adapters/crypto/portable/src" "adapters/thread/vs/src" "adapters/flat-io/portable/src"]
++        "adapters/process/vs/src" "adapters/gc/none/src" "adapters/coll/protocols/src" "adapters/types/vs/src" "adapters/crypto/vs/src" "adapters/crypto/portable/src" "adapters/thread/vs/src" "adapters/flat-io/vs/src" "adapters/flat-io/portable/src"]
+  ;; glojure, run as glj-eve (impls/glojure/build.sh: glojure v0.7.22 with eve's Go packages and its completion's
+  ;; patches): its regions over eve's Go region package, its core completed (deftype, reify, satisfies?, ...), eve's
+  ;; types as records on eve.core's protocols (babashka's coll adapter), the network atom's adapters among them
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/src/eve/bin.cljc eve/src/eve/bin.cljc
+--- eve-base/src/eve/bin.cljc	1970-01-01 00:00:00.000000000 +0000
++++ eve/src/eve/bin.cljc	2026-11-24 17:56:20.226613949 +0000
+@@ -0,0 +1,212 @@
++(ns eve.bin
++  "THE BINARY: eve's run of bytes as an eve value of its own (doc/flat/BIN.md; FORMAT-V1 §3's bytes scalar, tag 0x28).
++
++   A binary is a VIEW where its run lies — a flat chunk (eve.flat-io's chunk: the JVM's byte[], JavaScript's
++   Uint8Array, ValueScript's B1 binary) or a block of an eve domain (a heap slab or an mmap'd disk domain, read through
++   the slab's node reads). Decoding a 0x28 scalar never copies its run: the codec, the flat reader and a map's lookup
++   answer a view of the bytes they already hold. Every host conforms through the byte seams it already plugs in
++   (flat-io's u8 / bytes= / bytes-cmp, the slab's block reads); this namespace is the one place a binary's semantics
++   live:
++
++   - `count` the run's length; `nth` a byte SIGNED, -128..127, as Clojure reads a byte[]; `ubyte` the same unsigned.
++   - `=` by content (another binary of the same bytes), never `=` to text or to a host byte array; `hash` the HAMT's
++     key hash of its scalar bytes [EE DB 28][len varint][run] — a binary's flat bytes, key bytes and hash input are one
++     string (FORMAT-V1 §3, §8).
++   - `compare` unsigned lexicographic, a shorter run first on a common prefix (flat-io's bytes-cmp order).
++   - `slice` another view of the same bytes, no copy.
++   - host byte arrays only at the edges: `of-bytes` (in, one copy) and `->bytes` (out, one copy). A host byte array
++     written to eve still encodes as the 0x28 scalar.
++   - a view must not outlive its window (binary-native §2): a view of a domain's block read under a pin carries the
++     read's cell (`pinned`); one that escapes is copied once (`own`); a view of a chunk is already owned (the host's
++     GC keeps the chunk).
++
++   eve.codec and eve.flat.chunk load below this namespace (eve.deftype's macros load them), so they reach it through
++   eve.deftype-proto.serialize's binary slot, which this namespace fills at load (register-bin!)."
++  (:refer-clojure :exclude [aget aset alength unchecked-byte compare])
++  (:require [eve.host :refer [aget aset alength unchecked-byte field]]
++            [eve.encoding :as enc]
++            [eve.flat-io :as fio]
++            [eve.hamt-util :as hu]
++            [eve.deftype-proto.alloc :as alloc]
++            [eve.deftype-proto.serialize :as ser]
++            [eve.deftype-proto.macros :as eve]
++            [eve.type-readers]))
++
++(declare bin= bin-hash bin-hex ubyte)
++
++;; c: the flat-io chunk the run lies in, or nil — then the run lies in block blk of the domain whose slab I/O is sio,
++;; at byte off of the block. off / n: the run's first byte and its length. pin: the read's cell that keeps the block's
++;; version alive (eve.view), or nil.
++(eve/host-deftype Bin [c sio blk off n pin]
++  clojure.lang.Counted
++  (count [_] n)
++  clojure.lang.Indexed
++  (nth [this i]
++    (let [u (ubyte this i)] (if (< u 128) u (- u 256))))
++  (nth [this i nf]
++    (if (and (integer? i) (<= 0 i) (< i n))
++      (let [u (ubyte this i)] (if (< u 128) u (- u 256)))
++      nf))
++  clojure.lang.Seqable
++  (seq [this] (when (pos? n) (map (fn [i] (let [u (ubyte this i)] (if (< u 128) u (- u 256)))) (range n))))
++  clojure.lang.IHashEq
++  (hasheq [this] (bin-hash this))
++  java.lang.Object
++  (toString [this] (str "#eve/bytes \"" (bin-hex this) "\""))
++  (equals [this o] (bin= this o))
++  (hashCode [this] (bin-hash this))
++  IPrintWithWriter
++  (-pr-writer [this w _opts] (enc/write! w (str "#eve/bytes \"" (bin-hex this) "\""))))
++
++(defn bin?
++  "x is an eve binary."
++  [x]
++  (instance? Bin x))
++
++(defn- run-u8
++  "The unsigned byte at absolute offset i of b's source."
++  [b i]
++  (let [c (field b c)]
++    (if (some? c)
++      (fio/u8 c i)
++      (alloc/node-u8 (field b sio) (field b blk) i))))
++
++(defn ubyte
++  "The byte at index i of binary b, unsigned 0..255 (`nth` reads it signed)."
++  [b i]
++  (if (and (integer? i) (<= 0 i) (< i (field b n)))
++    (run-u8 b (+ (field b off) i))
++    (enc/throw-index-out-of-bounds (str "Index " i " out of bounds for a binary of " (field b n) " bytes"))))
++
++(defn view
++  "The binary of the n bytes at off of flat-io chunk c (the host's chunk over its byte array: `fio/chunk`) — no copy."
++  [c off n]
++  (Bin. c nil 0 off n nil))
++
++(defn view-bytes
++  "The binary of the n bytes at off of host byte array bs — a view of bs, no copy (the caller hands bs over: the codec's
++   own decode buffer, a chunk's bytes)."
++  [bs off n]
++  (view (fio/chunk bs) off n))
++
++(defn slab-view
++  "The binary of the n bytes at byte off of block blk of the domain whose slab I/O is sio — no copy. Valid while the
++   block's version is: under the read's pin (`pinned`), or inside the swap that read it."
++  [sio blk off n]
++  (Bin. nil sio blk off n nil))
++
++(defn slab-view?
++  "b is a binary viewing a domain's block (not a chunk)."
++  [b]
++  (and (bin? b) (nil? (field b c))))
++
++(defn pin-of
++  "The read's cell b holds, or nil."
++  [b]
++  (field b pin))
++
++(defn pinned
++  "b holding the read's cell (eve.view), so the block it views is reclaimed after no reader; a chunk view as it is."
++  [b cell]
++  (if (slab-view? b) (Bin. nil (field b sio) (field b blk) (field b off) (field b n) cell) b))
++
++(def ^:private host-bytes-type
++  ;; the host's byte array type, from eve.encoding's own constructor (as the byte-array codec names it)
++  (type (enc/make-bytes 0)))
++
++(defn- host-bytes? [x] (and (some? x) (identical? host-bytes-type (type x))))
++
++(defn- copy-run
++  "A fresh host byte array of the n bytes of host byte array bs from off (eve.encoding's make-bytes and arraycopy: every
++   host's encoding has them)."
++  [bs off n]
++  (let [out (enc/make-bytes n)] (enc/arraycopy bs off out 0 n) out))
++
++(defn ->bytes
++  "A fresh host byte array of binary b's bytes (the edge out: one copy). A chunk whose bytes are not the host's byte
++   array (ValueScript's chunk is a B1 binary) is read through flat-io, byte by byte."
++  [b]
++  (let [n (field b n) off (field b off) c (field b c)]
++    (if (some? c)
++      (let [hb (fio/chunk-bytes c)]
++        (if (host-bytes? hb)
++          (copy-run hb off n)
++          (let [out (enc/make-bytes n)]
++            (loop [i 0] (when (< i n) (aset out i (unchecked-byte (fio/u8 c (+ off i)))) (recur (inc i))))
++            out)))
++      (alloc/node-bytes (field b sio) (field b blk) off n))))
++
++(defn of-bytes
++  "The binary of host byte array bs's bytes (the edge in: one copy, so a later write to bs is not seen)."
++  [bs]
++  (let [n (alength bs)]
++    (view-bytes (copy-run bs 0 n) 0 n)))
++
++(defn own
++  "b as a value that outlives every read: a chunk view is itself; a view of a domain's block is copied once."
++  [b]
++  (if (slab-view? b) (view-bytes (->bytes b) 0 (field b n)) b))
++
++(defn run
++  "[host-bytes off] of binary b's run: a chunk view's own host bytes (no copy), else its bytes copied once — what a
++   writer copies the run from."
++  [b]
++  (let [c (field b c) hb (when (some? c) (fio/chunk-bytes c))]
++    (if (host-bytes? hb) [hb (field b off)] [(->bytes b) 0])))
++
++(defn slice
++  "The binary of bytes [from, to) of b — another view of the same bytes, no copy."
++  ([b from] (slice b from (field b n)))
++  ([b from to]
++   (when-not (and (<= 0 from) (<= from to) (<= to (field b n)))
++     (enc/throw-index-out-of-bounds (str "slice [" from ", " to ") out of bounds for a binary of " (field b n) " bytes")))
++   (Bin. (field b c) (field b sio) (field b blk) (+ (field b off) from) (- to from) (field b pin))))
++
++(defn- varint-len [n] (loop [n n k 1] (if (< n 0x80) k (recur (bit-shift-right n 7) (inc k)))))
++
++(defn scalar-bytes
++  "Binary b's eve bytes: [EE DB 28][len varint][run] — its value bytes, key bytes and hash input (FORMAT-V1 §3)."
++  [b]
++  (let [n (field b n) k (varint-len n) out (enc/make-bytes (+ 3 k n))
++        r (run b)]
++    (aset out 0 (unchecked-byte 0xEE)) (aset out 1 (unchecked-byte 0xDB)) (aset out 2 (unchecked-byte 0x28))
++    (loop [v n i 3]
++      (if (< v 0x80)
++        (aset out i (unchecked-byte v))
++        (do (aset out i (unchecked-byte (bit-or 0x80 (bit-and v 0x7F)))) (recur (bit-shift-right v 7) (inc i)))))
++    (enc/arraycopy (nth r 0) (nth r 1) out (+ 3 k) n)
++    out))
++
++(defn- bin-hash [b] (hu/portable-hash-bytes (scalar-bytes b)))
++
++(defn- bin-hex [b]
++  (let [hx "0123456789abcdef"]
++    (apply str (map (fn [i] (let [u (ubyte b i)] (str (nth hx (quot u 16)) (nth hx (mod u 16)))))
++                    (range (field b n))))))
++
++(defn- bin= [a o]
++  (and (bin? o)
++       (== (field a n) (field o n))
++       (let [ca (field a c) co (field o c) n (field a n)]
++         (if (and (some? ca) (some? co))
++           (boolean (fio/bytes= ca (field a off) n (fio/chunk-bytes co) (field o off)))
++           (loop [i 0]
++             (cond (>= i n) true
++                   (== (run-u8 a (+ (field a off) i)) (run-u8 o (+ (field o off) i))) (recur (inc i))
++                   :else false))))))
++
++(defn compare
++  "-1 / 0 / 1: binary a against binary b, unsigned lexicographic, a shorter run first on a common prefix."
++  [a b]
++  (let [na (field a n) nb (field b n) ca (field a c) cb (field b c)]
++    (if (and (some? ca) (some? cb))
++      (fio/bytes-cmp ca (field a off) na (fio/chunk-bytes cb) (field b off) nb)
++      (let [m (min na nb)]
++        (loop [i 0]
++          (if (< i m)
++            (let [x (run-u8 a (+ (field a off) i)) y (run-u8 b (+ (field b off) i))]
++              (cond (< x y) -1 (> x y) 1 :else (recur (inc i))))
++            (cond (< na nb) -1 (> na nb) 1 :else 0)))))))
++
++;; the slot eve.codec and eve.flat.chunk read (they load below this namespace)
++(ser/register-bin! {:bin? bin? :view-bytes view-bytes :scalar-bytes scalar-bytes :run run})
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/src/eve/deftype_proto/serialize.cljc eve/src/eve/deftype_proto/serialize.cljc
+--- eve-base/src/eve/deftype_proto/serialize.cljc	2026-11-24 07:19:55.000000000 +0000
++++ eve/src/eve/deftype_proto/serialize.cljc	2026-11-24 17:01:14.756327112 +0000
+@@ -80,6 +80,32 @@
+ ;; 0x1B subtype 1 (Uint8Array) written before this tag still reads, as bytes.
+ (def ^:const FAST_TAG_BYTES 0x28)
+ 
++;; THE BINARY SLOT (eve.bin, doc/flat/BIN.md): a 0x28 scalar reads back as an eve binary — a view of its run where the
++;; reader holds it, never a copy — and an eve binary writes as the 0x28 scalar. eve.bin owns the type and loads ABOVE the
++;; codec and the flat reader (eve.deftype's macros load them), so they reach it here; eve.bin fills the slot at its load.
++;; {:bin? (fn [x]) :view-bytes (fn [host-bytes off n] → a binary viewing them) :scalar-bytes (fn [b] → [EE DB 28 …])
++;;  :run (fn [b] → [host-bytes off] of its run)}
++(defonce ^:private bin-impl (atom nil))
++
++(defn register-bin! [m] (reset! bin-impl m))
++
++(defn bin?
++  "x is an eve binary (false before eve.bin loads: no value is one then)."
++  [x]
++  (let [m @bin-impl] (and (some? m) (boolean ((:bin? m) x)))))
++
++(defn bin-view
++  "The eve binary of the n bytes at off of host byte array bs: a view, no copy."
++  [bs off n]
++  (let [m @bin-impl]
++    (when (nil? m)
++      (throw (ex-info "eve: a binary (tag 0x28) is read as eve.bin's value: require eve.bin" {:type :eve/no-bin})))
++    ((:view-bytes m) bs off n)))
++
++(defn bin-scalar-bytes "Binary b's eve bytes [EE DB 28][len varint][run]." [b] ((:scalar-bytes @bin-impl) b))
++
++(defn bin-run "[host-bytes off] of binary b's run." [b] ((:run @bin-impl) b))
++
+ ;; EveArray tag — SAB pointer to a live eve-array (zero-copy wrapper).
+ ;; Format: [0xEE][0xDB][0x1C][block-offset:i32] = 7 bytes.
+ (def ^:const FAST_TAG_EVE_ARRAY 0x1C)
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/src/eve/flat/chunk.cljc eve/src/eve/flat/chunk.cljc
+--- eve-base/src/eve/flat/chunk.cljc	2026-11-24 07:19:31.000000000 +0000
++++ eve/src/eve/flat/chunk.cljc	2026-11-24 17:04:37.800686757 +0000
+@@ -21,6 +21,7 @@
+                :lg [eve.crypto :as crypto]
+                :lpy [eve.crypto :as crypto])
+             [eve.deftype-proto.data :as d]
++            [eve.deftype-proto.serialize :as ser]
+             [eve.flat.source :as source]
+             ;; every read and write of a chunk's bytes (doc/flat/FLAT-IO.md):
+             ;; the byte layer that stood in this file moved there (flat lanes U2a)
+@@ -249,8 +250,9 @@
+   (let [t (fio/u8 b i)]
+     (cond
+       (== t 0x00) nil
++      ;; a run of bytes: an eve binary viewing it in the chunk — no copy (eve.bin)
+       (== t 0x28) (let [[n p] (fio/varint b (inc i))]
+-                    (bytes-range (fio/chunk-bytes b) p (+ p n)))
++                    (ser/bin-view (fio/chunk-bytes b) p n))
+       :else (let [n (scalar-len b i)
+                   bs (enc/make-bytes (+ 2 n))]
+               (enc/arraycopy MAGIC 0 bs 0 2)
+@@ -453,6 +455,9 @@
+               (flat-handle? v) (-rep v)
+               (some? nom) nom
+               (host-bytes? v) (BytesVal. v)
++              ;; an eve binary (eve.bin): its run, as the bytes node of §3 (copied once only if it views a slab block)
++              (ser/bin? v) (BytesVal. (let [r (ser/bin-run v) bs (nth r 0) o (nth r 1) n (count v)]
++                                        (if (and (zero? o) (== n (byte-len bs))) bs (bytes-range bs o (+ o n)))))
+               ;; a host object array (an eve array's flat form, made outside
+               ;; every atom): its elements, as a vector
+               (host-object-array? v) (mapv to-rep v)
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/src/eve/map.cljc eve/src/eve/map.cljc
+--- eve-base/src/eve/map.cljc	2026-11-24 07:19:31.000000000 +0000
++++ eve/src/eve/map.cljc	2026-11-24 17:17:56.668338245 +0000
+@@ -37,6 +37,7 @@
+    [eve.type-readers]
+    [eve.vec :as evec]
+    [eve.codec :as codec]
++   [eve.bin :as bin]
+    [eve.digest :as dg]
+    #?(:jolt [jolt.scheme :as scheme])
+    #?(:jolt [eve.region :as region])))
+@@ -143,6 +144,22 @@
+   [val-bytes sio]
+   (codec/decode sio val-bytes))
+ 
++;; A map's value that is a binary (tag 0x28) reads as an eve binary viewing its run in the node — no copy (eve.bin,
++;; doc/flat/BIN.md): the read's pin (eve.view) or the swap that read it keeps the node's version alive, and a value
++;; that escapes is copied once (eve.bin/own). nil for any other value, which the caller decodes from its bytes.
++(defn- bin-at
++  [sio off field-off vl]
++  (when (and (>= vl 4)
++             (== 0x28 (alloc/node-u8 sio off (+ field-off 2)))
++             (== 0xEE (alloc/node-u8 sio off field-off))
++             (== 0xDB (alloc/node-u8 sio off (+ field-off 1))))
++    (loop [i (+ field-off 3) v 0 sh 0]
++      (let [x (alloc/node-u8 sio off i)
++            v (bit-or v (bit-shift-left (bit-and x 0x7F) sh))]
++        (if (< x 0x80)
++          (bin/slab-view sio off (inc i) v)
++          (recur (inc i) v (+ sh 7)))))))
++
+ (defn- default-sio
+   "The slab I/O a constructor given none allocates in: the running swap!'s
+    domain; outside a swap/domain context it throws (:no-domain-context)."
+@@ -572,9 +589,9 @@
+                         (if (and (== kl (bytes-length kb))
+                                  (alloc/node-bytes-equal? sio off (+ pos 4) kb))
+                           (let [vo (+ pos 4 kl)
+-                                vl (alloc/node-i32 sio off vo)
+-                                vb (alloc/node-bytes sio off (+ vo 4) vl)]
+-                            (deserialize-value-bytes vb sio))
++                                vl (alloc/node-i32 sio off vo)]
++                            (or (bin-at sio off (+ vo 4) vl)
++                                (deserialize-value-bytes (alloc/node-bytes sio off (+ vo 4) vl) sio)))
+                           not-found))))
+ 
+                   :else not-found))
+@@ -591,9 +608,9 @@
+                           (if (and (== kl (bytes-length kb))
+                                    (alloc/node-bytes-equal? sio off (+ pos 4) kb))
+                             (let [vo (+ pos 4 kl)
+-                                  vl (alloc/node-i32 sio off vo)
+-                                  vb (alloc/node-bytes sio off (+ vo 4) vl)]
+-                              (deserialize-value-bytes vb sio))
++                                  vl (alloc/node-i32 sio off vo)]
++                              (or (bin-at sio off (+ vo 4) vl)
++                                  (deserialize-value-bytes (alloc/node-bytes sio off (+ vo 4) vl) sio)))
+                             (let [vo (+ pos 4 kl)]
+                               (recur (inc i) (+ vo 4 (alloc/node-i32 sio off vo)))))))))))
+ 
+@@ -654,9 +671,10 @@
+                           (if (and (== kl (bytes-length kb))
+                                    (alloc/parts-bytes-equal? arr rgn (+ base pos 4) kb))
+                             (let [vo (+ pos 4 kl)
+-                                  vl (alloc/parts-i32 arr rgn base vo)
+-                                  vb (alloc/parts-bytes arr rgn (+ base vo 4) vl)]
+-                              (deserialize-value-bytes vb sio))
++                                  vl (alloc/parts-i32 arr rgn base vo)]
++                              (or (when (and (>= vl 4) (== 0x28 (alloc/parts-u8 arr rgn base (+ vo 6))))
++                                      (bin-at sio off (+ vo 4) vl))
++                                  (deserialize-value-bytes (alloc/parts-bytes arr rgn (+ base vo 4) vl) sio)))
+                             not-found))))
+ 
+                     :else not-found))
+@@ -673,9 +691,10 @@
+                             (if (and (== kl (bytes-length kb))
+                                      (alloc/parts-bytes-equal? arr rgn (+ base pos 4) kb))
+                               (let [vo (+ pos 4 kl)
+-                                    vl (alloc/parts-i32 arr rgn base vo)
+-                                    vb (alloc/parts-bytes arr rgn (+ base vo 4) vl)]
+-                                (deserialize-value-bytes vb sio))
++                                    vl (alloc/parts-i32 arr rgn base vo)]
++                                (or (when (and (>= vl 4) (== 0x28 (alloc/parts-u8 arr rgn base (+ vo 6))))
++                                      (bin-at sio off (+ vo 4) vl))
++                                    (deserialize-value-bytes (alloc/parts-bytes arr rgn (+ base vo 4) vl) sio)))
+                               (let [vo (+ pos 4 kl)]
+                                 (recur (inc i) (+ vo 4 (alloc/parts-i32 arr rgn base vo)))))))))))
+ 
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/src/eve/view.cljc eve/src/eve/view.cljc
+--- eve-base/src/eve/view.cljc	2026-11-23 19:30:08.000000000 +0000
++++ eve/src/eve/view.cljc	2026-11-24 17:05:07.304202161 +0000
+@@ -31,7 +31,8 @@
+             ;; bundle orders by requires; eve.deftype-guard-test's reader-registration-load-order)
+             [eve.type-readers]
+             [eve.core :as e]
+-            [eve.gc :as gc]))
++            [eve.gc :as gc]
++            [eve.bin :as bin]))
+ 
+ ;; ---------------------------------------------------------------------------
+ ;; the read's cell: holds the pin's release; collected with the last view
+@@ -397,6 +398,9 @@
+   [x cell]
+   (cond
+     (scalar? x) x
++    ;; a binary viewing the pinned block (eve.bin): it holds the read's cell, as a view does — or, on a host whose GC
++    ;; cannot end a read (read-end C: no pin outlives the access), it is copied once
++    (bin/bin? x) (if (bin/slab-view? x) (if (available?) (bin/pinned x cell) (bin/own x)) x)
+     (not (slab? x)) x
+     (sister-desc x) (deftype-view x (sister-desc x) cell)
+     (map? x) (ViewMap. x cell (volatile! nil))
+@@ -411,7 +415,7 @@
+   [raw ctx]
+   (let [[cell release-now] (cell-for ctx)
+         v (wrap raw cell)]
+-    (when-not (or (view? v) (satisfies? source/ISister v))
++    (when-not (or (view? v) (satisfies? source/ISister v) (and (bin/bin? v) (some? (bin/pin-of v))))
+       (release-now))
+     v))
+ 
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/test/eve/bytes_scalar_test.clj eve/test/eve/bytes_scalar_test.clj
+--- eve-base/test/eve/bytes_scalar_test.clj	2026-11-24 07:19:55.000000000 +0000
++++ eve/test/eve/bytes_scalar_test.clj	2026-11-24 17:05:59.364344030 +0000
+@@ -1,9 +1,11 @@
+ (ns eve.bytes-scalar-test
+-  "The one binary scalar (serialize/FAST_TAG_BYTES 0x28, doc/flat/FORMAT-V1.md §3): a byte[] keeps the same
+-   [len varint][bytes] run in the codec's bytes, an atom's value on disk, a flat chunk and a file — moved by copy,
+-   never re-encoded — and reads back equal at every hop."
++  "The one binary scalar (serialize/FAST_TAG_BYTES 0x28, doc/flat/FORMAT-V1.md §3) and eve's binary value (eve.bin,
++   doc/flat/BIN.md): a byte[] or an eve binary keeps the same [len varint][bytes] run in the codec's bytes, an atom's
++   value on disk, a flat chunk and a file — moved by copy, never re-encoded — and reads back as an eve binary that VIEWS
++   the run where the reader holds it: the codec's buffer, the chunk, the disk domain's block."
+   (:require [clojure.test :refer [deftest is testing]]
+             [eve.alpha :as e]
++            [eve.bin :as bin]
+             [eve.codec :as codec]
+             [eve.flat.chunk :as ch])
+   (:import [java.util Arrays]
+@@ -24,18 +26,51 @@
+ 
+ (def ^:private payload (bs 1 0 255 195 40 128))
+ 
++(defn- same-bytes? [b ^bytes expected]
++  (and (bin/bin? b) (Arrays/equals ^bytes (bin/->bytes b) expected)))
++
++(deftest the-binary-value
++  (let [b (bin/of-bytes payload)]
++    (testing "count, signed nth (Clojure's byte[] reads), the unsigned read a named fn"
++      (is (= 6 (count b)))
++      (is (= [1 0 -1 -61 40 -128] (mapv #(nth b %) (range 6))))
++      (is (= [1 0 255 195 40 128] (mapv #(bin/ubyte b %) (range 6))))
++      (is (= :nf (nth b 6 :nf)))
++      (is (thrown? Exception (nth b 6))))
++    (testing "= and hash by content; never = to text or to a host byte array"
++      (is (= b (bin/of-bytes (bs 1 0 255 195 40 128))))
++      (is (= (hash b) (hash (bin/of-bytes payload))))
++      (is (not= b (bin/of-bytes (bs 1 0 255 195 40))))
++      (is (not= b payload))
++      (is (not= (bin/of-bytes (.getBytes "ab" "UTF-8")) "ab"))
++      (is (= 1 (get {b 1} (bin/of-bytes payload)))))
++    (testing "the edge in copies: a later write to the host array is not seen"
++      (let [h (bs 1 2 3) v (bin/of-bytes h)]
++        (aset-byte h 0 9)
++        (is (= 1 (nth v 0)))))
++    (testing "slice is a view of the same bytes; compare is unsigned lexicographic, shorter first"
++      (let [s (bin/slice b 2 4)]
++        (is (= [-1 -61] (vec (map #(nth s %) (range 2)))))
++        (is (= s (bin/of-bytes (bs 255 195)))))
++      (is (= -1 (bin/compare (bin/of-bytes (bs 1 2)) (bin/of-bytes (bs 1 2 0)))))
++      (is (= 1 (bin/compare (bin/of-bytes (bs 0x80)) (bin/of-bytes (bs 0x7f)))))
++      (is (= 0 (bin/compare b (bin/of-bytes payload)))))
++    (testing "prints as #eve/bytes"
++      (is (= "#eve/bytes \"0100ffc32880\"" (pr-str b))))))
++
+ (deftest codec-writes-the-bytes-scalar
+   (is (= "eedb28060100ffc32880" (hex (codec/value->eve-bytes payload))))
++  (is (= "eedb28060100ffc32880" (hex (codec/value->eve-bytes (bin/of-bytes payload)))) "an eve binary: the same scalar")
+   (is (= "eedb2800" (hex (codec/value->eve-bytes (byte-array 0)))))
+   (let [big (byte-array 200 (unchecked-byte 7))
+         eb (codec/value->eve-bytes big)]
+     (testing "a run past 127 bytes takes a two-byte varint"
+       (is (= "eedb28c801" (subs (hex eb) 0 10)))
+       (is (= 205 (alength ^bytes eb)))))
+-  (testing "decoded back as a fresh host byte array"
++  (testing "decoded back as an eve binary viewing the decode's buffer"
+     (let [v (codec/eve-bytes->value (codec/value->eve-bytes payload))]
+-      (is (bytes? v))
+-      (is (Arrays/equals ^bytes v ^bytes payload)))))
++      (is (same-bytes? v payload))
++      (is (not (bin/slab-view? v))))))
+ 
+ (deftest flat-chunk-carries-the-same-run
+   (let [scalar (Arrays/copyOfRange ^bytes (codec/value->eve-bytes payload) 2 10)
+@@ -44,26 +79,36 @@
+       (is (= "28060100ffc32880" (hex scalar)))
+       (is (= (hex scalar) (hex (ch/scalar-body payload))))
+       (is (<= 0 (index-of chunk scalar))))
+-    (testing "chunk → file → read → unpack"
++    (testing "an eve binary packs to the same chunk"
++      (is (Arrays/equals ^bytes chunk ^bytes (ch/bytes-of (ch/pack {:b (bin/of-bytes payload)})))))
++    (testing "chunk → file → read → unpack: a view of the chunk read back"
+       (let [f (Files/createTempFile "eve-bytes" ".evs" (make-array FileAttribute 0))]
+         (try
+           (Files/write f ^bytes chunk (make-array java.nio.file.OpenOption 0))
+           (let [back (Files/readAllBytes f)
+                 v (:b (ch/unpack back))]
+             (is (Arrays/equals ^bytes back ^bytes chunk))
+-            (is (bytes? v))
+-            (is (Arrays/equals ^bytes v ^bytes payload)))
++            (is (same-bytes? v payload))
++            (is (= v (bin/of-bytes payload))))
+           (finally (Files/deleteIfExists f)))))))
+ 
+ (deftest disk-atom-holds-the-bytes-scalar
+   (let [dir (Files/createTempDirectory "eve-bytes-atom" (make-array FileAttribute 0))
+         ;; the domain's files are <path>.slabN, <path>.root, ... beside the path: a path inside a fresh dir
+         a (e/atom {:id :eve.bytes-scalar-test/b :persistent (str (.resolve dir "db"))} {:n 0})]
+-    (swap! a assoc :b payload)
++    (swap! a assoc :b payload :c (bin/of-bytes (bs 9 8 7)))
+     (let [v (:b @a)]
+-      (testing "deref answers the bytes, not an i8 column or a reference"
+-        (is (bytes? v))
+-        (is (Arrays/equals ^bytes v ^bytes payload))))
++      (testing "deref answers an eve binary VIEWING the domain's block: no copy of the run"
++        (is (bin/bin? v))
++        (is (bin/slab-view? v) "the read is a view of the slab block, not a copy")
++        (is (same-bytes? v payload))
++        (is (= v (bin/of-bytes payload)))
++        (is (= [1 0 -1 -61 40 -128] (mapv #(nth v %) (range 6))))
++        (is (= (bin/of-bytes (bs 9 8 7)) (:c @a))))
++      (testing "an escaping value is copied once, and is still the same value"
++        (let [o (bin/own v)]
++          (is (not (bin/slab-view? o)))
++          (is (= o v)))))
+     (testing "the atom's files hold the codec's bytes scalar verbatim"
+       (let [scalar (codec/value->eve-bytes payload)
+             hits (for [^java.io.File f (file-seq (.toFile dir)) :when (.isFile f)
+@@ -72,5 +117,8 @@
+         (is (seq hits) "no file of the domain holds eedb28060100ffc32880")))
+     (testing "deref → flat chunk → unpack"
+       (let [c (ch/bytes-of (ch/pack {:b (:b @a)}))]
+-        (is (Arrays/equals ^bytes (:b (ch/unpack c)) ^bytes payload))))
++        (is (same-bytes? (:b (ch/unpack c)) payload))))
++    (testing "a binary stored back into the atom keeps its bytes"
++      (swap! a (fn [m] (assoc m :d (:b m))))
++      (is (= (:b @a) (:d @a))))
+     (doseq [^java.io.File f (reverse (file-seq (.toFile dir)))] (.delete f))))
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/test/eve/eve_bytes_fixture_test.cljc eve/test/eve/eve_bytes_fixture_test.cljc
+--- eve-base/test/eve/eve_bytes_fixture_test.cljc	2026-11-24 07:19:55.000000000 +0000
++++ eve/test/eve/eve_bytes_fixture_test.cljc	2026-11-24 17:06:06.704781682 +0000
+@@ -18,6 +18,7 @@
+             [clojure.string :as str]
+             [eve.hamt-util :as hu]
+             [eve.codec :as codec]
++            [eve.bin :as bin]
+             [eve.numeric :as num]
+             [eve.deftype-proto.alloc :as alloc]))
+ 
+@@ -141,9 +142,9 @@
+   "Equality that holds a date by its time and NaN to itself."
+   [a b]
+   (cond
+-    ;; a run of bytes (the bytes scalar): equal by its bytes
++    ;; a run of bytes (the bytes scalar): the decode is an eve binary (eve.bin) of the same bytes
+     #?(:cljs (instance? js/Uint8Array a) :clj (bytes? a) :default false)
+-    (= (bytes->hex a) (bytes->hex b))
++    (and (bin/bin? b) (= (bytes->hex a) (bytes->hex (bin/->bytes b))))
+     (inst? a) (and (inst? b) (= #?(:squint (.getTime a) :default (inst-ms a))
+                                 #?(:squint (.getTime b) :default (inst-ms b))))
+     :else (= a b)))
+diff -ruN -x node_modules -x .cpcache -x .clj-kondo -x .lsp -x target eve-base/test/eve/flat/chunk_test.clj eve/test/eve/flat/chunk_test.clj
+--- eve-base/test/eve/flat/chunk_test.clj	2026-11-19 18:43:46.000000000 +0000
++++ eve/test/eve/flat/chunk_test.clj	2026-11-24 17:10:06.616226578 +0000
+@@ -7,6 +7,7 @@
+             [clojure.test.check.clojure-test :refer [defspec]]
+             [clojure.test.check.generators :as gen]
+             [clojure.test.check.properties :as prop]
++            [eve.bin :as bin]
+             [eve.flat.chunk :as chunk])
+   (:import [java.util Arrays Date UUID]))
+ 
+@@ -72,11 +73,13 @@
+ (defn- bytes-val? [x] (instance? byte-array-class x))
+ 
+ (defn- value=
+-  "Round-trip equality: byte arrays by content; maps and sets unordered
++  "Round-trip equality: byte arrays by content (a host one against the eve binary it reads back as); maps and sets unordered
+    (a packed map's iteration order is canonical key order, not the
+    original's); sequentials in order; everything else by =."
+   [a b]
+   (cond (and (bytes-val? a) (bytes-val? b)) (bytes= a b)
++        ;; a host byte array is written as the 0x28 scalar and reads back as an eve binary of its bytes (doc/flat/BIN.md)
++        (and (bytes-val? a) (bin/bin? b)) (bytes= a (bin/->bytes b))
+         (and (map? a) (map? b))
+         (and (= (count a) (count b))
+              (every? (fn [[k v]] (and (contains? b k) (value= v (get b k)))) a))
