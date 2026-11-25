@@ -916,3 +916,27 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the museum's end (c22 remains, about 11:30 AM); CP20-SCOREBOARD.md and the LOG entry; the merge into
   `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+## Nov 25, 11:29 AM ET — CP20 validated and merged
+
+- **Moved (git ls-remote):**
+  - `claude/modest-franklin-h788yi` at `581961db6b`: `581961db6b`, the LOG entry "CP20 VALIDATED" and CP20-SCOREBOARD.md;
+  - **`claude/zealous-lamport-t99phl` at `819d0c8876`**, the merge. It fast-forwarded zealous's 28 newer commits (C7's
+    `585e5b906` among them) and merged this branch with no conflict. The merged tree's builder is
+    `9fc0e6dbd32dc463`; `records.py check` stale 0 · doubled 0 (measured here).
+- **The museum on CP20 (measured here):** 164 rows, 9:33–11:27 AM ET at load 1.0–1.5.
+  - Every row's hash verdict is identical to CP19's, and the red set is exactly CP19's (c22's four; reduce_kv,
+    fib_lazy, seq_combinators m).
+  - **Allocations per unit: one probe moved, `keep_mapcat_remove` +3.2%** (s 52.97 → 54.69, m 53.57 → 55.29, both
+    worker counts). d3-quota changes mapcat over a range, so it is the likely producer; not attributed by a
+    measurement here. It goes back to d3's lane with the number.
+- **CP20 in full (LOG "CP20 VALIDATED"):** pair `9fc0e6dbd32dc463`, speed gate 0.95, eve and universe stale 0 with no
+  divergence, install 0 traps, rest_flavor 40/40, the d3 bars, binary_disk write, vanilla, smoke neutral, the museum.
+  eve_disk_test is a known red.
+- **Running:** none.
+- **Next, CP21:**
+  - the pin-leak patch, with John's D1 ruling verbatim in docs/memory-model.md;
+  - C7's size-0 read fix (`585e5b906`, now in this lane's base through zealous);
+  - the symbol class when the binary lane merges it into zealous;
+  - change list frozen first.
+- **Blocked:** none.
