@@ -29,3 +29,15 @@ STATUS — teavm-driver — 2026-11-24 20:12 ET
 - **Session image:** the local link is blocked on inodes (records/ is 97k files, more than half the free inodes). It is being posted as a job to the venue with the shorter queue: CP19 kernel swap (sha256 6cc7602c…), native-seslink with VS_CLI_SESSION_IMAGE unset, then the macro-walled files on both engines.
 - **Coordinator note (20:07 ET):** when CP19 merges into this branch, chunk 1's b1_* rows get re-run on both engines.
 - **Next:** diff the bilbo #1 and frodo #3 RESULTs as they land; then #2 and #4; then the seslink job and the macro walls. The uncached start and the run cache come after the diff.
+
+STATUS — teavm-driver — 2026-11-24 20:33 ET
+
+- **Moved:**  still at  (verified with ). No new commits on this branch since the 20:12 ET entry. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). No C7 RESULT on either venue. Bilbo mailbox tip  (); frodo tip  ().
+  - Same-box chunk 1 A/B unchanged (210 files; 203 SAME, 7 DIFF, all 60 s compile timeouts). Not re-run this cycle.
+  - Bilbo JOB #1 wasmtime leg (agent-reported, STATUS #1 at 20:17 ET, load 5.07 4.25 3.92): 210 files, 148 PASS, 6 FAIL, 56 WALLED, 1893 s, rc=1. Native warm-up 650 s; native leg started 20:11:23 ET. Those venue counts differ from the same-box wasmtime leg (172 PASS, 9 FAIL, 29 WALLED); the verdict waits on the native leg.
+- **Running:**
+  - Bilbo: JOB #1 native test leg in progress as of 20:17 ET (agent-reported). JOB #2 (chunk 2 A/B) and JOB #5 (native-seslink + chunk 1 macro walls) queued behind it.
+  - Frodo: JOB #3 native test leg in progress as of 20:21 ET (agent-reported in ACK #7; load ~8.9). JOB #4 (chunk 4 A/B) queued. No STATUS #3 has been posted since the 19:32 ET start.
+  - This box: idle for C7 (load 4.67, disk 91% / 13 GB free, inodes 95%). Uncached start and run cache untouched.
+- **Next:** diff bilbo RESULT #1 and frodo RESULT #3 when they land; then #2 and #4; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET). CP19 is still a separate branch (, not merged).
+- **Blocked:** none.
