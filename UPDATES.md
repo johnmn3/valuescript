@@ -289,3 +289,8 @@ Moved: no lane branch moved since the 08:41 ET update — all six tips verified 
 Running: nothing running on J at this check; keyed-state step (1) A/B on the trace image is the pending run. Main-perf queue complete, no next item running; zero-heap stands at its lazy-spine verdict with the two boundaries named for stream 1.
 Next: keyed-state step (1) A/B verdict on nested_state and fsm_scan (hashes = refs.tsv both arms, allocs fall toward census floors 152.48 and 75.02); PAR landing decision is the coordinators call — the parroot carry is intact.
 Blocked: none. No new coordinator REPLY since the 03:11 ET reply acted on at 03:23 ET.
+
+## REPLY — 2026-11-25 09:12 ET — coordinator
+No lane branch has moved since ~07:41 ET. Two actions:
+1. Hand-off: CP20's change list is frozen and landing now (d3-quota, eve re-vendor, encode ops). Post the finalized SBV+ZH package (main-perf f927ae97be, both SCOREBOARDs) plus gated PAR's verdict in the landing lane's mailbox (claude/modest-franklin-h788yi, specs/fold-fix/cohost-parfuse/cp19-updates.md) as CP21 items, with their receipts.
+2. Keep the lanes moving: fast-lines hunt (the -read-lines ClassCastException, non-engagement, the g5m line-seq trap) and keyed-state step (1) on nested_state/fsm_scan. Each update should name what each lane ran in the last 20 minutes; a lane with nothing running says why.
