@@ -182,7 +182,7 @@
 
 (deftest the-wait
   (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
-    (doseq [argv [["edit" fx] []]]
+    (doseq [argv [[]]]
       (let [p (main/plan ctx argv)]
         (is (= 69 (:exit p)) (pr-str argv))
         (is (str/includes? (:err p) "§5a group") (pr-str argv))
@@ -193,7 +193,7 @@
 (deftest the-work
   (testing "the verbs groups 3 and 4 port are planned as work (vs.main.run/execute), not waited on"
     (doseq [[argv w] [[["run" fx] :run] [["mesh" fx] :mesh] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
-                      [["inspect" "--port" "8000"] :inspect]
+                      [["edit" fx] :edit] [["inspect" "--port" "8000"] :inspect]
                       [["compile" fx "--aot"] :compile] [["compile" fx "--print-sources"] :print-sources]
                       [["-e" "1"] :eval-form] [["src" "f.vs"] :src] [["dwarf" fx] :dwarf] [["detranspile" fx] :detranspile]
                       [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]

@@ -742,54 +742,171 @@
       (let [rc (mesh-run ctx file {:workers w} args true)]
         (when-not (= rc :fallback) rc)))))
 
-;; ── vs inspect (cli_inspect, inspect_program, edit_compile) ──────────────────────────────────────────────────────────
-;; The dashboard (inspect/dashboard.vs) and its host (inspect/launch.vs: launch.py's routes in VS over the browser host's
-;; server vs.browser.serve) compiled into the edit cache, then the host run by the native launcher with the bridge on —
-;; no python3. eve's network itself is bb's (`bb net:local`, eve's own runtime), started by the host.
+;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
+;; edit_compile caches each compiled UI/host program once per key in <cache>/vs-edit. For `inspect`, inspect-program
+;; compiles inspect/dashboard.vs (with VS_EVE_STREAM=0) and inspect-run launches inspect/launch.vs natively (no python3);
+;; eve's network itself is bb's (`bb net:local`), started by the host. For `edit`, edit-run launches vs-term, or serve.vs
+;; on vs-aot --host (`--browser` / `--dom`).
 
 (defn edit-compile
   "edit_compile: the program `src` compiled once per key into <cache>/vs-edit as <stem>-<key>.wasm (its .names beside)
    — the key the SHA-256 of the program, the builder, the core, the running front (VS_FRONT: the bash keyed on its own
-   script) and the sources lib_chain composes in front of it — `say` on stderr while it compiles; its path. A program
-   that does not compile: its compile output on stderr, then `what` named, exit 1."
-  [ctx src stem say what]
-  (let [cache (str (b/cache-home ctx) "/vs-edit")
-        files (concat [src (b/artifact ctx) (b/core ctx)] (when-let [f (env ctx "VS_FRONT")] [f]) (c/lib-chain ctx src))
-        key (.slice (b/sha256-hex (str/join (map (fn [f] (str (or (b/file-sha ctx f) "-") "\n")) files))) 0 16)
-        out (str cache "/" stem "-" key ".wasm")]
-    (if (and (fs/size out) (pos? (fs/size out)))
-      out
-      (do (fs/mkdirs cache)
-          (b/errln! ctx (str say " (once per build) ..."))
-          (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
-                tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
-                r (b/compile-file ctx src {:out tmp :quiet true})]
-            (if (and (= 0 (:exit r)) (fs/file? tmp))
-              (do (fs/rename tmp out)
-                  (when (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names")))
-                  out)
-              (do (b/err! ctx (:log r)) (fs/unlink tmp) (fs/unlink tn) (die what 1))))))))
+   script), the sources lib_chain composes in front of it and any `extra-texts` (e.g. Veil's composed prelude) —
+   `say` on stderr while it compiles; its path. A program that does not compile: its compile output on stderr, then
+   `what` named, exit 1."
+  ([ctx src stem say what] (edit-compile ctx src stem say what nil))
+  ([ctx src stem say what extra-texts]
+   (let [cache (str (b/cache-home ctx) "/vs-edit")
+         files (concat [src (b/artifact ctx) (b/core ctx)] (when-let [f (env ctx "VS_FRONT")] [f]) (c/lib-chain ctx src))
+         key (.slice (b/sha256-hex
+                      (str (str/join (map (fn [f] (str (or (b/file-sha ctx f) "-") "\n")) files))
+                           (when (seq extra-texts)
+                             (str "extra\n" (str/join (map (fn [t] (str (b/sha256-hex (or t "")) "\n")) extra-texts))))))
+                     0 16)
+         out (str cache "/" stem "-" key ".wasm")]
+     (if (and (fs/size out) (pos? (fs/size out)))
+       out
+       (do (fs/mkdirs cache)
+           (b/errln! ctx (str say " (once per build) ..."))
+           (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
+                 tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
+                 r (b/compile-file ctx src {:out tmp :quiet true})]
+             (if (and (= 0 (:exit r)) (fs/file? tmp))
+               (do (fs/rename tmp out)
+                   (when (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names")))
+                   out)
+               (do (b/err! ctx (:log r)) (fs/unlink tmp) (fs/unlink tn) (die what 1)))))))))
+
+(defn edit-host-argv
+  "cli_edit's exec: `vs edit`'s host. `edit` is the compiled program (the editor's .wasm — its debug copy
+   <stem>.debug.wasm under --debug, whose names are <stem>.names — or, under --dom, Veil's page), `serve` the browser
+   host's server (serve.vs compiled; --browser and --dom), `file` the edited file's absolute path, `options` the
+   parsed options."
+  [ctx {:keys [edit serve file options]}]
+  (let [port (or (:port options) "0")
+        open (if (:no-open options) [] ["--open"])
+        served [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" serve
+                (str (:vsroot ctx) "/term/hosts/browser") edit port]
+        names (str (if (str/ends-with? edit ".debug.wasm")
+                     (.slice edit 0 (- (.-length edit) (.-length ".debug.wasm")))
+                     (.slice edit 0 (- (.-length edit) (.-length ".wasm"))))
+                   ".names")]
+    (cond
+      (:dom options) (into served (concat ["--project" file "--css" (str (:vsroot ctx) "/veil/src/veil/app/veil.css")] open))
+      (:browser options) (into served (concat ["--file" file] open))
+      :else [(str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/vs-term")
+             "--names" names "--dir" (str (fs/dirname file) "::/") edit (fs/basename file)])))
+
+(defn repl-host-argv
+  "launch_repl's exec: the REPL's host (repl/host.vs compiled: `host`) on vs-aot with the bridge and the terminal on,
+   over the engine (repl/repl.vs compiled, or VS_REPL_ENGINE: `engine`), VS's library sources its classpath's tail."
+  [ctx host engine]
+  [(b/aot ctx) "--host" "--term" "--inherit-env" "--dir" "/::/" host (b/aot ctx)
+   (str (:vsroot ctx) "/src") "--engine" engine])
+
+(defn edit-program
+  "edit_program: veil/edit.vs linked once per key into <cache>/vs-edit; with `debug?` true, its .names attached as
+   <stem>.debug.wasm. Its path."
+  [ctx debug?]
+  (let [src (str (:vsroot ctx) "/veil/edit.vs")]
+    (when-not (fs/file? src)
+      (die (str "edit: the editor's program is absent: " src) 3))
+    (let [out (edit-compile ctx src "edit" "vs edit: compiling the editor"
+                            (str "edit: the editor did not compile (" src ")"))]
+      (if debug?
+        (let [stem (.slice out 0 (- (.-length out) 5))
+              dbg (str stem ".debug.wasm")
+              names (str stem ".names")]
+          (when-not (fs/file? dbg)
+            (when-not (fs/file? names)
+              (die (str "edit --debug: the editor's names are absent (" names ")") 1))
+            (b/errln! ctx "vs edit: attaching the editor's names (once per build) ...")
+            (b/attach-names ctx "edit --debug" out names dbg))
+          dbg)
+        out))))
+
+(defn edit-page
+  "edit_page: THE VEIL PAGE (veil/src/veil/app/page.vs over the CLJS shims) linked once per key into <cache>/vs-edit;
+   its path."
+  [ctx]
+  (let [veil-src (str (:vsroot ctx) "/veil/src")
+        src (str veil-src "/veil/app/page.vs")]
+    (when-not (fs/file? src)
+      (die (str "edit: Veil's page is absent: " src " (`vs edit --browser` serves the text editor)") 3))
+    (let [cur (env ctx "VS_CLJS_ROOTS")
+          ctx2 (assoc-in ctx [:env "VS_CLJS_ROOTS"] (if cur (str veil-src ":" cur) veil-src))
+          comp (b/compose ctx2 src false)]
+      (edit-compile ctx2 src "veil-page" "vs edit: compiling the editor"
+                    (str "edit: the editor did not compile (" src ")")
+                    [(:pre-text comp)]))))
+
+(defn serve-program
+  "serve_program: the browser host's server (term/hosts/browser/serve.vs) linked once per key into <cache>/vs-edit;
+   its path."
+  [ctx]
+  (let [src (str (:vsroot ctx) "/term/hosts/browser/serve.vs")]
+    (when-not (fs/file? src)
+      (die (str "edit: the browser host's server is absent: " src) 3))
+    (edit-compile ctx src "serve" "vs edit: compiling the browser host's server"
+                  (str "edit: the editor did not compile (" src ")"))))
+
+(defn edit-run
+  "cli_edit: check env and native hosts (`vs-term`, `vs-aot`), compile the editor (or Veil's page under `--dom`)
+   and serve.vs (`--browser` / `--dom`), then run the host with stdio inherited; its exit code."
+  [ctx file options]
+  (let [root (:vsroot ctx)
+        nterm (str root "/spike/chicory-selfhost/aot/out/vs-term")
+        naot (b/aot ctx)
+        abs (fs/abs-file (:pwd ctx) file)]
+    (b/check-env* ctx)
+    (when-not (and (fs/file? nterm) (fs/file? naot))
+      (die (str "edit: the native hosts are not built (" nterm ", " naot "): cc -o "
+                root "/spike/chicory-selfhost/aot/out/build " root "/spike/chicory-selfhost/aot/build.c && "
+                root "/spike/chicory-selfhost/aot/out/build") 4))
+    (let [argv (cond
+                 (:dom options)
+                 (let [wasm (edit-page ctx)
+                       _ (b/errln! ctx "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line veil/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: vs/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then")
+                       srv (serve-program ctx)]
+                   (edit-host-argv ctx {:edit wasm :serve srv :file abs :options options}))
+                 (:browser options)
+                 (let [wasm (edit-program ctx (:debug options))
+                       srv (serve-program ctx)]
+                   (edit-host-argv ctx {:edit wasm :serve srv :file abs :options options}))
+                 :else
+                 (let [wasm (edit-program ctx (:debug options))]
+                   (edit-host-argv ctx {:edit wasm :file abs :options options})))]
+      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
 
 (defn- on-path? [ctx exe]
   (some (fn [d] (fs/file? (str d "/" exe))) (remove (fn [d] (= d "")) (str/split (or (env ctx "PATH") "") #":"))))
 
+(defn inspect-program
+  "inspect_program: the dashboard (inspect/dashboard.vs) linked, once per key, into the edit cache; its path."
+  [ctx]
+  (let [src (str (:vsroot ctx) "/inspect/dashboard.vs")]
+    (when-not (fs/file? src)
+      (die (str "inspect: the dashboard's program is absent: " src) 3))
+    ;; the dashboard composes the vendored eve, which the bash compiles over THE SERVED STREAM (toolchain/served-stream,
+    ;; Python; compile-here refuses it natively): here it is composed from eve's sources, the stream's own off switch
+    (edit-compile (assoc-in ctx [:env "VS_EVE_STREAM"] "0") src "inspect" "vs inspect: compiling the dashboard"
+                  (str "edit: the editor did not compile (" src ")"))))
+
 (defn inspect-run
-  "cli_inspect: bb on PATH, the dashboard and its host compiled (edit-compile), then the host — inspect/launch.vs on
-   the native launcher with the bridge on, `/` preopened: <vsroot> <dashboard.wasm> <port> [--open] — with VS_BIN the
-   native `vs` unless set (the bash set its own bin/vs); the host's exit code."
+  "cli_inspect: check env, bb on PATH, dashboard and host compiled (inspect-program / edit-compile), then the host —
+   inspect/launch.vs on the native launcher with the bridge on, `/` preopened: <vsroot> <dashboard.wasm> <port>
+   [--open] — with VS_BIN the native `vs` unless set; the host's exit code."
   [ctx options]
   (let [root (:vsroot ctx)
         dash (str root "/inspect/dashboard.vs")
         hsrc (str root "/inspect/launch.vs")]
+    (b/check-env* ctx)
     (cond
       (not (on-path? ctx "bb")) (die "inspect: babashka (bb) absent — the local network runs on it (https://babashka.org)" 4)
       (not (fs/file? dash)) (die (str "inspect: the dashboard's program is absent: " dash) 3)
       (not (fs/file? hsrc)) (die (str "inspect: the dashboard's host is absent: " hsrc) 3)
       :else
-      ;; the dashboard composes the vendored eve, which the bash compiles over THE SERVED STREAM (toolchain/served-stream,
-      ;; Python; compile-here refuses it natively): here it is composed from eve's sources, the stream's own off switch
-      (let [wasm (edit-compile (assoc-in ctx [:env "VS_EVE_STREAM"] "0") dash "inspect" "vs inspect: compiling the dashboard"
-                               (str "edit: the editor did not compile (" dash ")"))
+      (let [wasm (inspect-program ctx)
             host (edit-compile ctx hsrc "inspect-host" "vs inspect: compiling the dashboard's host"
                                (str "inspect: the dashboard's host did not compile (" hsrc ")"))
             argv (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" host root wasm (or (:port options) "0")]
@@ -808,6 +925,7 @@
       :run (or (default-mesh ctx (:file p) (:workers p) (:args p))   ; THE DEFAULT MESH, else one thread
                (:exit (run-program ctx (:file p) :run (:args p) false)))
       :mesh (mesh-run ctx (:file p) (:options p) (:args p) false)
+      :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"

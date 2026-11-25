@@ -492,7 +492,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (fs/directory? (path ctx (first files))) (die (str "edit: " (first files) " is a directory — `vs edit` edits one file"))
       (not (digits? port)) (die (str "edit: --port takes a number, not '" port "'"))
       (nil? (fs/cd-pwd (:pwd ctx) (fs/dirname (first files)))) (die (str "edit: no such directory: " (fs/dirname (first files))))
-      :else (wait "edit" :host {:file (first files) :options (:options r)}))))
+      :else {:do :edit :verb "edit" :file (first files) :options (:options r)})))
 
 (def inspect-specs
   "`vs inspect [--port <n>] [--no-open]`"
@@ -524,31 +524,14 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
   (str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/" name))
 
 (defn edit-host-argv
-  "cli_edit's exec: `vs edit`'s host. `edit` is the compiled program (the editor's .wasm — its debug copy
-   <stem>.debug.wasm under --debug, whose names are <stem>.names — or, under --dom, Veil's page), `serve` the browser
-   host's server (serve.vs compiled; --browser and --dom), `file` the edited file's absolute path, `options` the
-   parsed options. The terminal: vs-term on <file>'s directory as `/` with the names for THE TRAP REPORT; --browser /
-   --dom: serve.wasm on vs-aot --host with `/` preopened, <file> its --file or --project edge."
-  [ctx {:keys [edit serve file options]}]
-  (let [port (or (:port options) "0")
-        open (if (:no-open options) [] ["--open"])
-        served [(native-tool ctx "vs-aot") "--host" "--inherit-env" "--dir" "/::/" serve
-                (str (:vsroot ctx) "/term/hosts/browser") edit port]
-        names (str (if (str/ends-with? edit ".debug.wasm")
-                     (.slice edit 0 (- (.-length edit) (.-length ".debug.wasm")))
-                     (.slice edit 0 (- (.-length edit) (.-length ".wasm"))))
-                   ".names")]
-    (cond
-      (:dom options) (into served (concat ["--project" file "--css" (str (:vsroot ctx) "/veil/src/veil/app/veil.css")] open))
-      (:browser options) (into served (concat ["--file" file] open))
-      :else [(native-tool ctx "vs-term") "--names" names "--dir" (str (fs/dirname file) "::/") edit (fs/basename file)])))
+  "cli_edit's exec: `vs edit`'s host (vs.main.run/edit-host-argv)."
+  [ctx m]
+  (run/edit-host-argv ctx m))
 
 (defn repl-host-argv
-  "launch_repl's exec: the REPL's host (repl/host.vs compiled: `host`) on vs-aot with the bridge and the terminal on,
-   over the engine (repl/repl.vs compiled, or VS_REPL_ENGINE: `engine`), VS's library sources its classpath's tail."
+  "launch_repl's exec: the REPL's host (vs.main.run/repl-host-argv)."
   [ctx host engine]
-  [(native-tool ctx "vs-aot") "--host" "--term" "--inherit-env" "--dir" "/::/" host (native-tool ctx "vs-aot")
-   (str (:vsroot ctx) "/src") "--engine" engine])
+  (run/repl-host-argv ctx host engine))
 
 (defn mesh-host-argv
   "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
