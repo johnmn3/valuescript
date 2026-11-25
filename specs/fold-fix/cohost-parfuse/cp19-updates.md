@@ -189,3 +189,17 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** the wU8 repro (X must load) and the protocol repro (L must load, no `#object[fn]`); then the eve mint,
   read for E rows and the slab OOM.
 - **Blocked:** none.
+
+## Nov 24, 11:19 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `d21a7e8c45` (git ls-remote). No coordinator reply since 9:11 PM.
+- **Dev image for `ae806849` (measured here):** `ae80684997551e97-a34ed3528bd572c2`, 10:47–10:57 PM ET at load
+  1.3–1.4. VALID 18,216,310 B; unresolved callees and the arm check CLEAN.
+- **Both repros pass on it:** the wU8 repro loads X with no E row. The protocol repro loads L with no E row, and its
+  probe shows `IG` is no longer the stand-in (`fn?` false) while L's class registers.
+- **Running:** step 2, the eve mint on that image, since 10:58 PM ET at load 1.0. At 11:19 PM: request 2,687 of 3,599,
+  **E 0**. That is past eve.guard's two types (E at 1557 and 1558 last run) and at chunk.cljc f0160 (four E rows last
+  run).
+- **Next:** the mint's end (about 11:58 PM): E rows, rc (the last run aborted with a slab OOM after its dump), the
+  records check, the bundle and install. Then step 3.
+- **Blocked:** none.
