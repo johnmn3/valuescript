@@ -32,13 +32,22 @@
             [eve.encoding :as enc]
             [eve.atom :as ea]
             [eve.flat.chunk :as chunk]
+            [eve.fast-proto :as fp]
             [eve.flat.sister :as sister]
             [eve.flat.source :as source]
+            ;; Eve's own kinds with no collection shape, which eve->clj's
+            ;; kind arm (flat-of, below) materializes: eve->cljs's tag
+            ;; arms, in the one place that knows them
+            [eve.array :as earr]
+            [eve.dataset :as eds]
+            [eve.tensor :as etensor]
+            [eve.obj.impl :as eobj]
             ;; The protocol hosts (bb, glojure) spell the frozen
             ;; types' surface through the seat's eve.core protocols,
             ;; as chunk's handles do there.
             #?@(:bb [[eve.core :as ecore]]
-                :glj [[eve.core :as ecore]])))
+                :glj [[eve.core :as ecore]]
+                :lg [[eve.core :as ecore]])))
 
 ;; 0x20: eve's fixed fast-tag band (0x00-0x3F) ends its assignments
 ;; at 0x1F; 0x20 is the first unassigned byte there. NOT 0xF0:
@@ -117,6 +126,8 @@
   ([sio ^bytes stream-bytes] (write-chain! sio stream-bytes nil false))
   ([sio ^bytes stream-bytes digest-words] (write-chain! sio stream-bytes digest-words false))
   ([sio ^bytes stream-bytes digest-words framed?]
+   (write-chain! sio stream-bytes digest-words framed? false))
+  ([sio ^bytes stream-bytes digest-words framed? typed?]
    (let [total (alength stream-bytes)
          nseg (int (quot (+ total (dec SEG-PAYLOAD)) SEG-PAYLOAD))
          ;; segments last-to-first, so each knows its next
@@ -144,8 +155,11 @@
      (put-i32! harr 8 first-seg)
      (when digest-words
        (dotimes [w 8] (put-i32! harr (+ 12 (* 4 w)) (long (nth digest-words w)))))
+     ;; flags: 1 digest latched, 2 framed stream, 4 typed root (a flat
+     ;; eve-deftype: it reads back as its sister, EVE-FIX-PLAN X4)
      (put-u8! harr 44 (bit-or (if digest-words 1 0)
-                              (if framed? 2 0)))
+                              (if framed? 2 0)
+                              (if typed? 4 0)))
      (alloc/-sio-write-bytes! sio hdr 0 harr)
      hdr)))
 
@@ -223,13 +237,16 @@
 ;; opened chunk. It is an ordinary Eve value in the tree — the
 ;; root pointer neither knows nor cares that it is flat.
 
-(declare -handle)
-#?(:clj (declare based-of based-assoc based-pop))
+(declare -handle frozen-value?)
+#?(:clj (declare based-of based-assoc based-pop)
+   :lpy (declare based-of based-assoc based-pop))
 ;; The protocol hosts' spellings of the based/concat helpers
 ;; (eve.core calls instead of host collection calls), defined
 ;; after BasedValue below.
 #?(:bb (declare pg-based-of pg-based-assoc pg-based-pop pg-concat-assoc-n)
-    :glj (declare pg-based-of pg-based-assoc pg-based-pop pg-concat-assoc-n))
+    :glj (declare pg-based-of pg-based-assoc pg-based-pop pg-concat-assoc-n)
+    :lg (declare pg-based-of pg-based-assoc pg-based-pop pg-concat-assoc-n)
+    :cljs (declare pg-based-of pg-based-assoc pg-based-pop pg-concat-assoc-n))
 
 (defn plain-of
   "Materialize a chunk handle (or a plain value) into plain
@@ -242,9 +259,9 @@
     (vector? x) (mapv plain-of x)
     (set? x) (into #{} (map plain-of) x)
     (sequential? x) (mapv plain-of x)
-    ;; a frozen value materializes through its own -plain
-    ;; (the handle it wraps), never as the view object itself
-    (satisfies? d/IPlain x) (d/-plain x)
+    ;; a frozen value materializes as the handle it wraps,
+    ;; never as the view object itself
+    (frozen-value? x) (plain-of (-handle x (.-sio x) (.-hdr x)))
     ;; a generated sister is none of the collection shapes:
     ;; its plain form is its field structure, each field
     ;; materialized in turn (a nested sister recurses here)
@@ -253,13 +270,21 @@
           (source/-field-map (source/-sister-source x)))
     :else x))
 
+;; The three frozen types are not built on the ClojureScript face:
+;; every entry point there is gated (frozen-value? and its siblings
+;; answer false, multi-chunk open throws "not built on this host").
+;; The names are declared so the shared code below — the constructor
+;; calls in the assocN helpers and the gated instance? tests —
+;; resolves on that face; an SCI host evaluating this file rejects
+;; an undeclared type name outright, where the ClojureScript
+;; compiler only warns.
+#?(:cljs (declare FrozenValue ConcatBatch BasedValue))
+
 #?(:bb (do (deftype FrozenValue [sio hdr cells]
            d/IEveRoot
            (-root-header-off [_] hdr)
            d/IEveSio
            (-eve-sio [_] sio)
-           d/IPlain
-           (-plain [this] (plain-of (-handle this sio hdr)))
            ecore/ICounted
            (-count [this] (ecore/count (-handle this sio hdr)))
            ecore/IIndexed
@@ -295,13 +320,84 @@
                                     (ecore/equiv (-handle this sio hdr) other)))
            (hashCode [this] (unchecked-int (ecore/-hash (-handle this sio hdr))))
            (toString [_] (str "#eve/frozen " hdr))))
+    :cljs (do (deftype FrozenValue [sio hdr cells]
+           d/IEveRoot
+           (-root-header-off [_] hdr)
+           d/IEveSio
+           (-eve-sio [_] sio)
+           ICounted
+           (-count [this] (count (-handle this sio hdr)))
+           IIndexed
+           (-nth [this i] (nth (-handle this sio hdr) i))
+           (-nth [this i nf] (nth (-handle this sio hdr) i nf))
+           ILookup
+           (-lookup [this k] (get (-handle this sio hdr) k))
+           (-lookup [this k nf] (get (-handle this sio hdr) k nf))
+           IAssociative
+           (-assoc [this k v] (try (assoc (-handle this sio hdr) k v)
+                                   (catch :default _
+                                     (pg-based-assoc this k v))))
+           (-contains-key? [this k] (contains? (-handle this sio hdr) k))
+           ISeqable
+           (-seq [this] (seq (-handle this sio hdr)))
+           ICollection
+           (-conj [this x] (try (conj (-handle this sio hdr) x)
+                                (catch :default _
+                                  (conj (pg-based-of this) x))))
+           IEmptyableCollection
+           (-empty [_] (throw (js/Error. "empty on a frozen value")))
+           IStack
+           (-peek [this] (peek (-handle this sio hdr)))
+           (-pop [this] (try (pop (-handle this sio hdr))
+                             (catch :default _
+                               (pg-based-pop this))))
+           IEquiv
+           (-equiv [this other] (= (-handle this sio hdr) other))
+           IHash
+           (-hash [this] (-hash (-handle this sio hdr)))))
     :glj (do (deftype FrozenValue [sio hdr cells]
             d/IEveRoot
             (-root-header-off [_] hdr)
             d/IEveSio
             (-eve-sio [_] sio)
-            d/IPlain
-            (-plain [this] (plain-of (-handle this sio hdr)))
+            ecore/ICounted
+            (-count [this] (ecore/count (-handle this sio hdr)))
+            ecore/IIndexed
+            (-nth [this i] (ecore/nth (-handle this sio hdr) i))
+            (-nth [this i nf] (ecore/nth (-handle this sio hdr) i nf))
+            ecore/ILookup
+            (-lookup [this k] (ecore/get (-handle this sio hdr) k))
+            (-lookup [this k nf] (ecore/get (-handle this sio hdr) k nf))
+            ecore/IAssociative
+            (-assoc [this k v] (try (ecore/assoc (-handle this sio hdr) k v)
+                                    (catch UnsupportedOperationException _
+                                      (pg-based-assoc this k v))))
+            (-contains-key? [this k] (ecore/contains? (-handle this sio hdr) k))
+            ecore/ISeqable
+            (-seq [this] (ecore/seq (-handle this sio hdr)))
+            ecore/ICollection
+            (-conj [this x] (try (ecore/conj (-handle this sio hdr) x)
+                                 (catch UnsupportedOperationException _
+                                   (ecore/conj (pg-based-of this) x))))
+            ecore/IEmptyableCollection
+            (-empty [_] (throw (UnsupportedOperationException. "empty on a frozen value")))
+            ecore/IStack
+            (-peek [this] (ecore/peek (-handle this sio hdr)))
+            (-pop [this] (try (ecore/pop (-handle this sio hdr))
+                              (catch UnsupportedOperationException _
+                                (pg-based-pop this))))
+            ecore/IEquiv
+            (-equiv [this other] (ecore/equiv (-handle this sio hdr) other))
+            ecore/IHash
+            (-hash [this] (ecore/-hash (-handle this sio hdr)))
+            ecore/IPrintWithWriter
+            (-pr-writer [_ w _] (ecore/-write w (str "#eve/frozen " hdr))))
+           (defmethod print-method FrozenValue [x w] (ecore/-pr-writer x w nil)))
+    :lg (do (deftype FrozenValue [sio hdr cells]
+            d/IEveRoot
+            (-root-header-off [_] hdr)
+            d/IEveSio
+            (-eve-sio [_] sio)
             ecore/ICounted
             (-count [this] (ecore/count (-handle this sio hdr)))
             ecore/IIndexed
@@ -340,13 +436,6 @@
      (-root-header-off [_] hdr)
      d/IEveSio
      (-eve-sio [_] sio)
-     ;; materialization (the read-out law): eve->clj walks
-     ;; IPlain, so a frozen subtree — at the root or nested at
-     ;; any depth — derefs to plain data, never to this
-     ;; internal view object. The view exists only inside the
-     ;; atom's tenure (a swap's cur, a fresh freeze).
-     d/IPlain
-     (-plain [this] (plain-of (-handle this sio hdr)))
      clojure.lang.ILookup
      (valAt [this k] (get (-handle this sio hdr) k))
      (valAt [this k nf] (get (-handle this sio hdr) k nf))
@@ -471,7 +560,122 @@
                                      (ecore/equiv (vec (ecore/seq this)) (vec (ecore/seq other)))))
            (hashCode [this] (unchecked-int (ecore/hash-ordered-coll (ecore/seq this))))
            (toString [this] (pr-str (ecore/seq this)))))
+    :cljs (do (deftype ConcatBatch [handles cums total mm]
+           chunk/IFlatHandle
+           (-rep [this] (mapv chunk/rep-of this))
+           (-chunk-bytes [_] (frame-stream (mapv chunk/bytes-of handles)))
+           ICounted
+           (-count [_] total)
+           IIndexed
+           (-nth [this i] (if (and (<= 0 i) (< i total))
+                            (let [j (cb-locate cums i)]
+                              (nth (nth handles j) (- i (nth cums j))))
+                            (throw (js/Error. (str i)))))
+           (-nth [this i nf] (if (and (<= 0 i) (< i total)) (nth this i) nf))
+           ILookup
+           (-lookup [this k] (if (and (integer? k) (<= 0 (long k)) (< (long k) total))
+                               (nth this (long k)) nil))
+           (-lookup [this k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) total))
+                                  (nth this (long k)) nf))
+           IAssociative
+           (-assoc [this k v] (cond
+                                (not (integer? k)) (throw (js/Error.
+                                                           "Key must be integer"))
+                                (== (long k) total) (conj this v)
+                                :else (pg-concat-assoc-n handles cums total mm (long k) v)))
+           (-contains-key? [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) total)))
+           IVector
+           (-assoc-n [this i v] (pg-concat-assoc-n handles cums total mm i v))
+           ICollection
+           (-conj [this v] (let [h' (chunk/open (first (chunk/pack-all [v])))]
+                             (ConcatBatch. (conj handles h') (conj cums total)
+                                           (inc total) mm)))
+           IEmptyableCollection
+           (-empty [_] [])
+           IStack
+           (-peek [this] (when (pos? total) (nth this (dec total))))
+           (-pop [this] (if (zero? total)
+                          (throw (js/Error. "Can't pop empty vector"))
+                          (let [hl (peek handles)]
+                            (if (== 1 (count hl))
+                              (ConcatBatch. (pop handles) (pop cums) (dec total) mm)
+                              (ConcatBatch. (assoc handles (dec (count handles)) (pop hl))
+                                            cums (dec total) mm)))))
+           ISeqable
+           (-seq [_] (apply concat (map seq handles)))
+           IReduce
+           (-reduce [this f] (reduce f (seq this)))
+           (-reduce [this f init] (reduce f init (seq this)))
+           IEquiv
+           (-equiv [this other] (and (sequential? other)
+                                     (== total (count other))
+                                     (= (vec (seq this)) (vec (seq other)))))
+           IHash
+           (-hash [this] (hash-ordered-coll (seq this)))
+           IMeta
+           (-meta [_] mm)
+           IWithMeta
+           (-with-meta [_ m] (ConcatBatch. handles cums total m))))
     :glj (do (deftype ConcatBatch [handles cums total mm]
+            chunk/IFlatHandle
+            (-rep [this] (mapv chunk/rep-of this))
+            (-chunk-bytes [_] (frame-stream (mapv chunk/bytes-of handles)))
+            ecore/ICounted
+            (-count [_] total)
+            ecore/IIndexed
+            (-nth [this i] (if (and (<= 0 i) (< i total))
+                             (let [j (cb-locate cums i)]
+                               (ecore/nth (nth handles j) (- i (nth cums j))))
+                             (throw (IndexOutOfBoundsException. (str i)))))
+            (-nth [this i nf] (if (and (<= 0 i) (< i total)) (ecore/nth this i) nf))
+            ecore/ILookup
+            (-lookup [this k] (if (and (integer? k) (<= 0 (long k)) (< (long k) total))
+                                (ecore/nth this (long k)) nil))
+            (-lookup [this k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) total))
+                                   (ecore/nth this (long k)) nf))
+            ecore/IAssociative
+            (-assoc [this k v] (cond
+                                 (not (integer? k)) (throw (IllegalArgumentException.
+                                                            "Key must be integer"))
+                                 (== (long k) total) (ecore/conj this v)
+                                 :else (pg-concat-assoc-n handles cums total mm (long k) v)))
+            (-contains-key? [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) total)))
+            ecore/IVector
+            (-assoc-n [this i v] (pg-concat-assoc-n handles cums total mm i v))
+            ecore/ICollection
+            (-conj [this v] (let [h' (chunk/open (first (chunk/pack-all [v])))]
+                              (ConcatBatch. (conj handles h') (conj cums total)
+                                            (inc total) mm)))
+            ecore/IEmptyableCollection
+            (-empty [_] [])
+            ecore/IStack
+            (-peek [this] (when (pos? total) (ecore/nth this (dec total))))
+            (-pop [this] (if (zero? total)
+                           (throw (IllegalStateException. "Can't pop empty vector"))
+                           (let [hl (peek handles)]
+                             (if (== 1 (ecore/count hl))
+                               (ConcatBatch. (pop handles) (pop cums) (dec total) mm)
+                               (ConcatBatch. (assoc handles (dec (count handles)) (ecore/pop hl))
+                                             cums (dec total) mm)))))
+            ecore/ISeqable
+            (-seq [_] (apply concat (map ecore/seq handles)))
+            ecore/IReduce
+            (-reduce [this f] (reduce f (ecore/seq this)))
+            (-reduce [this f init] (reduce f init (ecore/seq this)))
+            ecore/IEquiv
+            (-equiv [this other] (and (ecore/sequential? other)
+                                      (== total (ecore/count other))
+                                      (ecore/equiv (vec (ecore/seq this)) (vec (ecore/seq other)))))
+            ecore/IHash
+            (-hash [this] (ecore/hash-ordered-coll (ecore/seq this)))
+            ecore/IMeta
+            (-meta [_] mm)
+            ecore/IWithMeta
+            (-with-meta [_ m] (ConcatBatch. handles cums total m))
+            ecore/IPrintWithWriter
+            (-pr-writer [this w _] (ecore/-write w (pr-str (ecore/seq this)))))
+           (defmethod print-method ConcatBatch [x w] (ecore/-pr-writer x w nil)))
+    :lg (do (deftype ConcatBatch [handles cums total mm]
             chunk/IFlatHandle
             (-rep [this] (mapv chunk/rep-of this))
             (-chunk-bytes [_] (frame-stream (mapv chunk/bytes-of handles)))
@@ -662,7 +866,110 @@
                                      (ecore/equiv (vec (ecore/seq this)) (vec (ecore/seq other)))))
            (hashCode [this] (unchecked-int (ecore/hash-ordered-coll (ecore/seq this))))
            (toString [this] (pr-str (ecore/seq this)))))
+    :cljs (do (deftype BasedValue [base edits tail n bc mm]
+           ICounted
+           (-count [_] n)
+           IIndexed
+           (-nth [this i] (if (and (<= 0 i) (< i n))
+                            (if (< i bc)
+                              (if (contains? edits i) (get edits i) (nth base i))
+                              (nth tail (- i bc)))
+                            (throw (js/Error. (str i)))))
+           (-nth [this i nf] (if (and (<= 0 i) (< i n)) (nth this i) nf))
+           ILookup
+           (-lookup [this k] (if (and (integer? k) (<= 0 (long k)) (< (long k) n))
+                               (nth this (long k)) nil))
+           (-lookup [this k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) n))
+                                  (nth this (long k)) nf))
+           IAssociative
+           (-assoc [this k v] (if (integer? k)
+                                (based-assoc-n base edits tail n bc mm (long k) v)
+                                (throw (js/Error.
+                                        "Key must be integer"))))
+           (-contains-key? [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) n)))
+           IVector
+           (-assoc-n [this i v] (based-assoc-n base edits tail n bc mm i v))
+           ICollection
+           (-conj [this v] (based-assoc-n base edits tail n bc mm n v))
+           IEmptyableCollection
+           (-empty [_] [])
+           IStack
+           (-peek [this] (when (pos? n) (nth this (dec n))))
+           (-pop [this] (if (zero? n)
+                          (throw (js/Error. "Can't pop empty vector"))
+                          (let [i (dec n)]
+                            (if (< i bc)
+                              (BasedValue. base (dissoc edits i) tail i bc mm)
+                              (BasedValue. base edits (pop tail) i bc mm)))))
+           ISeqable
+           (-seq [this] (when (pos? n) (map (fn [i] (nth this i)) (range n))))
+           IReduce
+           (-reduce [this f] (reduce f (seq this)))
+           (-reduce [this f init] (reduce f init (seq this)))
+           IEquiv
+           (-equiv [this other] (and (sequential? other)
+                                     (== n (count other))
+                                     (= (vec (seq this)) (vec (seq other)))))
+           IHash
+           (-hash [this] (hash-ordered-coll (seq this)))
+           IMeta
+           (-meta [_] mm)
+           IWithMeta
+           (-with-meta [_ m] (BasedValue. base edits tail n bc m))))
     :glj (do (deftype BasedValue [base edits tail n bc mm]
+            ecore/ICounted
+            (-count [_] n)
+            ecore/IIndexed
+            (-nth [this i] (if (and (<= 0 i) (< i n))
+                             (if (< i bc)
+                               (if (contains? edits i) (get edits i) (ecore/nth base i))
+                               (nth tail (- i bc)))
+                             (throw (IndexOutOfBoundsException. (str i)))))
+            (-nth [this i nf] (if (and (<= 0 i) (< i n)) (ecore/nth this i) nf))
+            ecore/ILookup
+            (-lookup [this k] (if (and (integer? k) (<= 0 (long k)) (< (long k) n))
+                                (ecore/nth this (long k)) nil))
+            (-lookup [this k nf] (if (and (integer? k) (<= 0 (long k)) (< (long k) n))
+                                   (ecore/nth this (long k)) nf))
+            ecore/IAssociative
+            (-assoc [this k v] (if (integer? k)
+                                 (based-assoc-n base edits tail n bc mm (long k) v)
+                                 (throw (IllegalArgumentException.
+                                         "Key must be integer"))))
+            (-contains-key? [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) n)))
+            ecore/IVector
+            (-assoc-n [this i v] (based-assoc-n base edits tail n bc mm i v))
+            ecore/ICollection
+            (-conj [this v] (based-assoc-n base edits tail n bc mm n v))
+            ecore/IEmptyableCollection
+            (-empty [_] [])
+            ecore/IStack
+            (-peek [this] (when (pos? n) (ecore/nth this (dec n))))
+            (-pop [this] (if (zero? n)
+                           (throw (IllegalStateException. "Can't pop empty vector"))
+                           (let [i (dec n)]
+                             (if (< i bc)
+                               (BasedValue. base (dissoc edits i) tail i bc mm)
+                               (BasedValue. base edits (pop tail) i bc mm)))))
+            ecore/ISeqable
+            (-seq [this] (when (pos? n) (map (fn [i] (ecore/nth this i)) (range n))))
+            ecore/IReduce
+            (-reduce [this f] (reduce f (ecore/seq this)))
+            (-reduce [this f init] (reduce f init (ecore/seq this)))
+            ecore/IEquiv
+            (-equiv [this other] (and (ecore/sequential? other)
+                                      (== n (ecore/count other))
+                                      (ecore/equiv (vec (ecore/seq this)) (vec (ecore/seq other)))))
+            ecore/IHash
+            (-hash [this] (ecore/hash-ordered-coll (ecore/seq this)))
+            ecore/IMeta
+            (-meta [_] mm)
+            ecore/IWithMeta
+            (-with-meta [_ m] (BasedValue. base edits tail n bc m))
+            ecore/IPrintWithWriter
+            (-pr-writer [this w _] (ecore/-write w (pr-str (ecore/seq this)))))
+           (defmethod print-method BasedValue [x w] (ecore/-pr-writer x w nil)))
+    :lg (do (deftype BasedValue [base edits tail n bc mm]
             ecore/ICounted
             (-count [_] n)
             ecore/IIndexed
@@ -767,6 +1074,189 @@
      (hashCode [this] (hash (vec (seq this))))
      (toString [this] (pr-str (seq this)))))
 
+#?(:lpy (do
+  ;; the frozen wrapper types on basilisp: the same three types the
+  ;; other runtime-require hosts define per-host above, spelled over
+  ;; basilisp.lang.interfaces. FrozenValue delegates every read to
+  ;; its opened handle; writes the handle refuses upgrade to a
+  ;; BasedValue embedding it, exactly as the :clj arm's law states.
+  ;; IAssociative cannot be listed beside IPersistentCollection
+  ;; (MRO), so FrozenValue claims the IAssociative-led set, whose
+  ;; abstract surface is precisely assoc/cons/contains/entry/seq/
+  ;; nth/val-at/peek/pop/reduce.
+  (defn- cb-assoc-one [cb k v]
+    (cond (not (integer? k)) (throw (python/ValueError "Key must be integer"))
+          (== (long k) (.-total cb)) (conj cb v)
+          :else (concat-assoc-n (.-handles cb) (.-cums cb) (.-total cb)
+                                (.-mm cb) (long k) v)))
+  (defn- bv-assoc-one [bv k v]
+    (if (integer? k)
+      (based-assoc-n (.-base bv) (.-edits bv) (.-tail bv) (.-n bv)
+                     (.-bc bv) (.-mm bv) (long k) v)
+      (throw (python/ValueError "Key must be integer"))))
+  (deftype FrozenValue [sio hdr cells]
+    d/IEveRoot
+    (-root-header-off [_] hdr)
+    d/IEveSio
+    (-eve-sio [_] sio)
+    basilisp.lang.interfaces/IAssociative
+    (assoc [this & kvs]
+      (loop [ret this xs (seq kvs)]
+        (if xs
+          (recur (if (identical? ret this)
+                   (try (assoc (-handle this sio hdr) (first xs) (second xs))
+                        (catch python/BaseException _
+                          (based-assoc this (first xs) (second xs))))
+                   (assoc ret (first xs) (second xs)))
+                 (nnext xs))
+          ret)))
+    (contains [this k] (contains? (-handle this sio hdr) k))
+    (entry [this k] (find (-handle this sio hdr) k))
+    (seq [this] (seq (-handle this sio hdr)))
+    (cons [this x] (try (conj (-handle this sio hdr) x)
+                        (catch python/BaseException _
+                          (conj (based-of this) x))))
+    (empty [_] (throw (python/NotImplementedError "empty on a frozen value")))
+    basilisp.lang.interfaces/ILookup
+    (val-at [this & args]
+      (let [h (-handle this sio hdr)]
+        (if (== 1 (count args))
+          (get h (first args))
+          (get h (first args) (second args)))))
+    basilisp.lang.interfaces/IIndexed
+    (^{:kwargs :collect} nth [this i & kwargs]
+      (let [nf (:notfound kwargs ::none)
+            h (-handle this sio hdr)]
+        (if (or (identical? nf ::none)
+                (identical? nf (.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)))
+          (nth h i)
+          (nth h i nf))))
+    basilisp.lang.interfaces/IPersistentStack
+    (peek [this] (peek (-handle this sio hdr)))
+    (pop [this] (try (pop (-handle this sio hdr))
+                     (catch python/BaseException _ (based-pop this))))
+    basilisp.lang.interfaces/IReduce
+    (reduce [this & args]
+      (if (== 1 (count args))
+        (clojure.core/reduce (first args) (seq this))
+        (clojure.core/reduce (first args) (second args) (seq this))))
+    (__len__ [this] (count (-handle this sio hdr)))
+    (__iter__ [this] (python/iter (or (seq this) ())))
+    (__eq__ [this other] (= (-handle this sio hdr) other))
+    (__hash__ [this] (hash (-handle this sio hdr)))
+    (__str__ [_] (str "#eve/frozen " hdr)))
+  (deftype ConcatBatch [handles cums total mm]
+    chunk/IFlatHandle
+    (-rep [this] (mapv chunk/rep-of this))
+    (-chunk-bytes [_] (frame-stream (mapv chunk/bytes-of handles)))
+    basilisp.lang.interfaces/IPersistentVector
+    (assoc [this & kvs]
+      (loop [ret this xs (seq kvs)]
+        (if xs
+          (recur (cb-assoc-one ret (first xs) (second xs)) (nnext xs))
+          ret)))
+    (cons [this v] (let [h' (chunk/open (first (chunk/pack-all [v])))]
+                     (ConcatBatch. (conj handles h') (conj cums total)
+                                   (inc total) mm)))
+    (contains [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) total)))
+    (entry [this k] (when (and (integer? k) (<= 0 (long k)) (< (long k) total))
+                      (basilisp.core/map-entry (long k) (nth this (long k)))))
+    (empty [_] [])
+    (seq [this] (apply concat (map seq handles)))
+    (peek [this] (when (pos? total) (nth this (dec total))))
+    (pop [this] (if (zero? total)
+                  (throw (python/RuntimeError "Can't pop empty vector"))
+                  (let [hl (peek handles)]
+                    (if (== 1 (count hl))
+                      (ConcatBatch. (pop handles) (pop cums) (dec total) mm)
+                      (ConcatBatch. (assoc handles (dec (count handles)) (pop hl))
+                                    cums (dec total) mm)))))
+    (^{:kwargs :collect} nth [this i & kwargs]
+      (let [nf (:notfound kwargs ::none)]
+        (if (and (integer? i) (<= 0 i) (< i total))
+          (let [j (cb-locate cums i)]
+            (nth (nth handles j) (- i (nth cums j))))
+          (if (or (identical? nf ::none)
+                  (identical? nf (.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)))
+            (throw (python/IndexError (str i)))
+            nf))))
+    (val-at [this & args]
+      (let [k (first args)]
+        (if (and (integer? k) (<= 0 (long k)) (< (long k) total))
+          (nth this (long k))
+          (when (== 2 (count args)) (second args)))))
+    basilisp.lang.interfaces/IReduce
+    (reduce [this & args]
+      (if (== 1 (count args))
+        (clojure.core/reduce (first args) (seq this))
+        (clojure.core/reduce (first args) (second args) (seq this))))
+    basilisp.lang.interfaces/IWithMeta
+    (meta [_] mm)
+    (with-meta [_ m] (ConcatBatch. handles cums total m))
+    (__len__ [_] total)
+    (__getitem__ [this i] (if (integer? i) (nth this i) (throw (python/IndexError (str i)))))
+    (__iter__ [this] (python/iter (or (seq this) ())))
+    (__eq__ [this other] (and (sequential? other)
+                              (== total (count other))
+                              (= (seq this) (seq other))))
+    (__hash__ [this] (hash (vec (seq this))))
+    (__str__ [this] (pr-str (seq this))))
+  (deftype BasedValue [base edits tail n bc mm]
+    basilisp.lang.interfaces/IPersistentVector
+    (assoc [this & kvs]
+      (loop [ret this xs (seq kvs)]
+        (if xs
+          (recur (bv-assoc-one ret (first xs) (second xs)) (nnext xs))
+          ret)))
+    (cons [this v] (based-assoc-n base edits tail n bc mm n v))
+    (contains [_ k] (and (integer? k) (<= 0 (long k)) (< (long k) n)))
+    (entry [this k] (when (and (integer? k) (<= 0 (long k)) (< (long k) n))
+                      (basilisp.core/map-entry (long k) (nth this (long k)))))
+    (empty [_] [])
+    (seq [this] (when (pos? n) (map (fn [i] (nth this i)) (range n))))
+    (peek [this] (when (pos? n) (nth this (dec n))))
+    (pop [this] (if (zero? n)
+                  (throw (python/RuntimeError "Can't pop empty vector"))
+                  (let [i (dec n)]
+                    (if (< i bc)
+                      (BasedValue. base (dissoc edits i) tail i bc mm)
+                      (BasedValue. base edits (pop tail) i bc mm)))))
+    (^{:kwargs :collect} nth [this i & kwargs]
+      (let [nf (:notfound kwargs ::none)]
+        (if (and (integer? i) (<= 0 i) (< i n))
+          (if (< i bc)
+            (if (contains? edits i) (get edits i) (nth base i))
+            (nth tail (- i bc)))
+          (if (or (identical? nf ::none)
+                  (identical? nf (.-NTH_SENTINEL basilisp.lang.interfaces/IIndexed)))
+            (throw (python/IndexError (str i)))
+            nf))))
+    (val-at [this & args]
+      (let [k (first args)]
+        (if (and (integer? k) (<= 0 (long k)) (< (long k) n))
+          (nth this (long k))
+          (when (== 2 (count args)) (second args)))))
+    basilisp.lang.interfaces/IReduce
+    (reduce [this & args]
+      (if (== 1 (count args))
+        (clojure.core/reduce (first args) (seq this))
+        (clojure.core/reduce (first args) (second args) (seq this))))
+    basilisp.lang.interfaces/IWithMeta
+    (meta [_] mm)
+    (with-meta [_ m] (BasedValue. base edits tail n bc m))
+    (__len__ [_] n)
+    (__getitem__ [this i] (if (integer? i) (nth this i) (throw (python/IndexError (str i)))))
+    (__iter__ [this] (python/iter (or (seq this) ())))
+    (__eq__ [this other] (and (sequential? other)
+                              (== n (count other))
+                              (= (seq this) (seq other))))
+    (__hash__ [this] (hash (vec (seq this))))
+    (__str__ [this] (pr-str (seq this))))
+  (python/setattr ConcatBatch "meta" (python/property (fn [this] (.-mm this))))
+  (python/setattr BasedValue "meta" (python/property (fn [this] (.-mm this))))
+  (python/setattr ConcatBatch "rseq" (fn [this] (seq (reverse (vec (seq this))))))
+  (python/setattr BasedValue "rseq" (fn [this] (seq (reverse (vec (seq this))))))))
+
 ;; the assocN logic of the two vector-shaped frozen types, as plain
 ;; fns in eve.flat.chunk's assocN-flat style: a method body that
 ;; self-calls (.assocN this ...) is a C++ member call on hosts whose
@@ -780,7 +1270,7 @@
 (defn- based-assoc-n [base edits tail n bc mm i v]
   (cond
     (or (< i 0) (> i n))
-    (throw (IndexOutOfBoundsException. (str i)))
+    (throw #?(:cljs (js/Error. (str i)) :default (IndexOutOfBoundsException. (str i))))
     (< i bc)
     (BasedValue. base (assoc edits i v) tail n bc mm)
     :else
@@ -800,6 +1290,10 @@
 #?(:clj (defn based-assoc [base k v] (assoc (based-of base) k v)))
 #?(:clj (defn based-pop [base] (pop (based-of base))))
 
+#?(:lpy (do (defn based-of [base] (BasedValue. base {} [] (count base) (count base) nil))
+            (defn based-assoc [base k v] (assoc (based-of base) k v))
+            (defn based-pop [base] (pop (based-of base)))))
+
 ;; The protocol hosts' spellings of the three helpers above and of
 ;; concat-assoc-n's handle assoc: the same logic with eve.core
 ;; calls where the base or the edited element is a flat value.
@@ -818,7 +1312,23 @@
           (defn- pg-based-of [base]
             (BasedValue. base {} [] (ecore/count base) (ecore/count base) nil))
           (defn- pg-based-assoc [base k v] (ecore/assoc (pg-based-of base) k v))
-          (defn- pg-based-pop [base] (ecore/pop (pg-based-of base)))))
+          (defn- pg-based-pop [base] (ecore/pop (pg-based-of base))))
+    :lg (do (defn- pg-concat-assoc-n [handles cums total mm i v]
+            (let [j (cb-locate cums i)
+                  h' (ecore/assoc (nth handles j) (- i (nth cums j)) v)]
+              (ConcatBatch. (assoc handles j h') cums total mm)))
+          (defn- pg-based-of [base]
+            (BasedValue. base {} [] (ecore/count base) (ecore/count base) nil))
+          (defn- pg-based-assoc [base k v] (ecore/assoc (pg-based-of base) k v))
+          (defn- pg-based-pop [base] (ecore/pop (pg-based-of base))))
+    :cljs (do (defn- pg-concat-assoc-n [handles cums total mm i v]
+            (let [j (cb-locate cums i)
+                  h' (assoc (nth handles j) (- i (nth cums j)) v)]
+              (ConcatBatch. (assoc handles j h') cums total mm)))
+          (defn- pg-based-of [base]
+            (BasedValue. base {} [] (count base) (count base) nil))
+          (defn- pg-based-assoc [base k v] (assoc (pg-based-of base) k v))
+          (defn- pg-based-pop [base] (pop (pg-based-of base)))))
 
 (defn open-stream
   "Open a frozen value's chunks (a vector of chunk byte arrays)
@@ -828,6 +1338,16 @@
   (if (== 1 (count chunks))
     (chunk/open (first chunks))
     #?(:clj (let [handles (mapv chunk/open chunks)
+                  counts (mapv count handles)
+                  cums (vec (reductions + 0 (butlast counts)))]
+              (ConcatBatch. handles cums (long (reduce + counts)) nil))
+       ;; let-go: the :clj body is host-neutral (chunk/open, count,
+       ;; reductions) and is spelled for it directly
+       :lg (let [handles (mapv chunk/open chunks)
+                 counts (mapv count handles)
+                 cums (vec (reductions + 0 (butlast counts)))]
+             (ConcatBatch. handles cums (long (reduce + counts)) nil))
+       :lpy (let [handles (mapv chunk/open chunks)
                   counts (mapv count handles)
                   cums (vec (reductions + 0 (butlast counts)))]
               (ConcatBatch. handles cums (long (reduce + counts)) nil))
@@ -848,6 +1368,29 @@
              (aset cells 0 h)
              h)))))
 
+;; let-go does not read :clj: the same body (its object-array cells
+;; answer aget/aset as the JVM's do)
+#?(:lg
+   (defn -handle [fv sio hdr]
+     (let [cells (.-cells fv)]
+       (or (aget cells 0)
+           (let [mode (aget cells 1)
+                 h (case mode
+                     :framed (open-stream (unframe-stream (read-chain-bytes sio hdr)))
+                     (chunk/open (read-chain-bytes sio hdr)))]
+             (aset cells 0 h)
+             h)))))
+#?(:lpy
+   (defn -handle [fv sio hdr]
+     (let [cells (.-cells fv)]
+       (or (nth @cells 0)
+           (let [mode (nth @cells 1)
+                 h (if (= mode :framed)
+                     (open-stream (unframe-stream (read-chain-bytes sio hdr)))
+                     (chunk/open (read-chain-bytes sio hdr)))]
+             (swap! cells assoc 0 h)
+             h)))))
+
 (defn frozen-value
   "The header constructor for 0x20: the value a frozen chain
    reads as. Registered below; also the direct constructor for
@@ -858,9 +1401,30 @@
   [sio header-off]
   #?(:clj (let [cells (object-array 2)
                 flags (slab/read-i32 sio header-off 44)]
-            (when (== (bit-and flags 2) 2)
-              (aset cells 1 :framed))
-            (->FrozenValue sio (long header-off) cells))
+            (if (== (bit-and flags 4) 4)
+              ;; a typed root (a flat eve-deftype stored in the atom): it
+              ;; answers as its type inside the atom — its sister over the
+              ;; chunk, as the ClojureScript arm below opens every chain
+              (chunk/open (read-chain-bytes sio header-off))
+              (do (when (== (bit-and flags 2) 2)
+                    (aset cells 1 :framed))
+                  (->FrozenValue sio (long header-off) cells))))
+     ;; let-go: the :clj body as it stands (object-array, aset and
+     ;; slab/read-i32 are all its own)
+     :lg (let [cells (object-array 2)
+               flags (slab/read-i32 sio header-off 44)]
+           (if (== (bit-and flags 4) 4)
+             (chunk/open (read-chain-bytes sio header-off))
+             (do (when (== (bit-and flags 2) 2)
+                   (aset cells 1 :framed))
+                 (->FrozenValue sio (long header-off) cells))))
+     :lpy (let [cells (atom [nil nil])
+                flags (slab/read-i32 sio header-off 44)]
+            (if (== (bit-and flags 4) 4)
+              (chunk/open (read-chain-bytes sio header-off))
+              (do (when (== (bit-and flags 2) 2)
+                    (swap! cells assoc 1 :framed))
+                  (->FrozenValue sio (long header-off) cells))))
      :cljs (chunk/open (read-chain-bytes sio header-off))))
 
 (defn enter-checked!
@@ -892,7 +1456,7 @@
   (let [chunks (if (sequential? v)
                  (chunk/pack-all v)
                  (let [h (chunk/pack v)]
-                   (when-not (satisfies? chunk/IFlatHandle h)
+                   (when-not (chunk/flat-handle? h)
                      (throw (ex-info "freeze: a scalar is its own flat form; nothing to freeze"
                                      {:value v})))
                    [(chunk/bytes-of h)]))
@@ -900,86 +1464,6 @@
     (if (== 1 (count chunks))
       (frozen-value sio (write-chain! sio (first chunks) words false))
       (frozen-value sio (write-chain! sio (frame-stream chunks) words true)))))
-
-(defn- zip-fn
-  "eve.flat.transfer/zip-root!, resolved lazily (transfer requires atom,
-   as freeze does; reached the way eve.atom's transfer-fn reaches it).
-   Nil where eve.flat.transfer is not built."
-  []
-  #?(:cljs nil
-     :default (try @(requiring-resolve 'eve.flat.transfer/zip-root!)
-                   (catch #?(:cljd dynamic :cljr Exception :lpy python/BaseException :clje _ :glj go/any :jank jank.runtime.object_ref :default Throwable) _ nil))))
-
-(defn- own-type-in
-  "The own-type instance v placed into the heap domain hs
-   (eve.flat.transfer/zip-root!) and reopened there by its type's
-   registered header constructor: v's own class, owning its memory."
-  [zip hs v]
-  (let [off (zip hs v)
-        ctor (ser/get-header-constructor (ser/read-header-tag hs off))]
-    (when-not ctor
-      (throw (ex-info "deliver-flat: an own-type value has no header constructor after placement"
-                      {:type-key (d/-sabp-type-key v)})))
-    (ctor hs off)))
-
-(defn- own-type-deliver
-  "An own-type root (eve.flat.sister/own-type-instance?: a slab instance
-   of a registered user eve-deftype) delivered as ITS OWN CLASS, owning
-   its memory: its blocks placed into a fresh heap domain
-   (eve.flat.transfer/zip-root!, the same block-for-block placement the
-   :zip foreign policy uses) and reopened there by the type's registered
-   header constructor. No pin, no epoch, no coupling to the source
-   domain, as a packed delivery — and a BTSet or a Datom comes back as
-   itself, its fields and class hints intact (design call, Nov 15 2026).
-   Nil where eve.flat.transfer is not built (the caller then packs)."
-  [v]
-  (when-let [zip (zip-fn)]
-    (own-type-in zip (alloc/heap-domain-sio! {}) v)))
-
-(defn- with-meta-of [src out]
-  (let [m (meta src)]
-    (if (and m #?(:clj (instance? clojure.lang.IObj out) :default (satisfies? IWithMeta out)))
-      (with-meta out m)
-      out)))
-
-(defn- own-type-materialize
-  "A collection root holding own-type instances (nested, e.g. {:db DB}),
-   delivered with each own-type instance as ITS OWN CLASS (placed into
-   one heap domain shared by the delivery) and the collections around
-   them as host collections of the same shape (map, set, vector, list;
-   metadata kept). A bytes-only flat chunk cannot hold an object of
-   another class, so the collections that hold own types are rebuilt;
-   everything else delivers as before: a record (or any other
-   sister-registered value) packs to its flat form, scalars as
-   themselves. Reads under the caller's pin (deliver-atom)."
-  [zip v]
-  (let [hs (delay (alloc/heap-domain-sio! {}))]
-    (letfn [(walk [x]
-              (cond
-                (nil? x) x
-                (sister/own-type-instance? x) (own-type-in zip @hs x)
-                (record? x) (chunk/pack x)
-                (map? x) (with-meta-of x (into {} (map (fn [e] [(walk (key e)) (walk (val e))])) x))
-                (set? x) (with-meta-of x (into #{} (map walk) x))
-                (vector? x) (with-meta-of x (mapv walk x))
-                (sequential? x) (with-meta-of x (apply list (map walk x)))
-                (and (satisfies? d/ISabpType x) (sister/descriptor (d/-sabp-type-key x))) (chunk/pack x)
-                :else x))]
-      (walk v))))
-
-(defn- pack-or-own
-  "pack (the flat delivery of a collection root); when the pack met an
-   own-type instance nested in the collection (eve.flat.sister's
-   writer flags it), the collection is delivered by
-   own-type-materialize instead, so the nested instances come back as
-   their own classes, not as flat sisters. Costs nothing extra when no
-   own type is inside."
-  [v pack]
-  (let [seen (volatile! false)
-        r (binding [sister/*own-type-seen* seen] (pack v))]
-    (if-let [zip (when @seen (zip-fn))]
-      (own-type-materialize zip v)
-      r)))
 
 ;; freeze's wrapper types exist on the runtime-require hosts; on
 ;; ClojureScript a frozen chain opens directly as its chunk handle
@@ -1004,20 +1488,19 @@
    walk and the delivery comes out torn. For atom values use
    deliver-atom, which packs inside the pin."
   [v]
-  ;; an own-type root (a registered user eve-deftype, consulted through
-  ;; eve.deftype.registry) delivers as its own class; else as before
-  (if-let [own (when (sister/own-type-instance? v) (own-type-deliver v))]
-    own
+  ;; one flat form on every host (the value model, EVE-FIX-PLAN §0): a
+  ;; deftype delivers as its flat sister, never as a copy placed into a
+  ;; private heap domain
   (cond
     ;; already flat: a frozen subtree delivers as its opened
     ;; handle (whose bytes were copied out of the slab — the
     ;; handle owns them); a heap flat handle delivers as itself.
-    #?(:clj (instance? FrozenValue v) :cljs false)
+    #?(:clj (instance? FrozenValue v) :cljs false :lg (instance? FrozenValue v) :lpy (instance? FrozenValue v))
     (-handle v (.-sio ^FrozenValue v) (.-hdr ^FrozenValue v))
-    #?(:clj (instance? ConcatBatch v) :cljs false) v
-    (satisfies? chunk/IFlatHandle v) v
-    (sequential? v) (pack-or-own v #(open-stream (chunk/pack-all %)))
-    (coll? v) (pack-or-own v chunk/pack)
+    #?(:clj (instance? ConcatBatch v) :cljs false :lg (instance? ConcatBatch v) :lpy (instance? ConcatBatch v)) v
+    (chunk/flat-handle? v) v
+    (sequential? v) (open-stream (chunk/pack-all v))
+    (coll? v) (chunk/pack v)
     ;; a slab instance of a sister-registered type that is not
     ;; itself a collection (a field-oriented deftype root): the
     ;; same pack — the writer's rep converter turns it into its
@@ -1027,7 +1510,7 @@
     (and (satisfies? d/ISabpType v)
          (sister/descriptor (d/-sabp-type-key v)))
     (chunk/pack v)
-    :else v)))
+    :else v))
 
 (defn deliver-atom
   "Deliver an Eve atom's current value as a heap flat object,
@@ -1060,15 +1543,22 @@
   ;; multi-chunk delivery fell through to the codec's vector
   ;; walk and re-embedded a chunk per element until the domain
   ;; OOMed (probe_embed, 2026-11-14).
-  (when (and (or (satisfies? chunk/IFlatHandle v)
+  (when (and (or (chunk/flat-handle? v)
                  (concat-batch? v)
                  (based-value? v))
              (not (frozen-value? v)))
-    (let [h (if (based-value? v) (deliver-flat (plain-of v)) v)
+    (let [h (cond (based-value? v) (deliver-flat (plain-of v))
+                  ;; a node nested in a larger value's chunk (a lookup into a
+                  ;; delivered flat value): its own chunk, never the whole
+                  ;; chunk it sits in (whose root is the larger value)
+                  (and (chunk/flat-handle? v)
+                       (not (chunk/root-handle? v))) (chunk/pack v)
+                  :else v)
           [stream framed?] (if (concat-batch? h)
                               [(frame-stream (mapv chunk/bytes-of (.-handles h))) true]
                               [(chunk/bytes-of h) false])
-          hdr (long (write-chain! sio stream nil framed?))
+          hdr (long (write-chain! sio stream nil framed?
+                                  (satisfies? source/ISister h)))
           ^bytes b (enc/make-bytes 7)]
       (aset b 0 (unchecked-byte 0xEE))
       (aset b 1 (unchecked-byte 0xDB))
@@ -1103,6 +1593,89 @@
 ;; the delivery with eve.atom, whose deref path calls it inside the
 ;; read pin. Registered here because atom cannot require freeze.
 (ea/register-deref-deliver! deliver-flat)
+
+;; eve->clj's kind arm (eve.deftype-proto.data/register-flat-of!): the one
+;; place eve->clj learns what the flat subsystem knows — a stored flat value
+;; is its content, an eve-deftype or record is its flat instance, an eve value
+;; array is its slots. Plain host collections answer nil at once.
+(defn- host-coll? [v]
+  #?(:clj (and (instance? clojure.lang.IPersistentCollection v)
+               (.startsWith (.getName (class v)) "clojure.lang."))
+     :default false))
+
+(defn- flat-of [v]
+  (when-not (host-coll? v)
+    (cond
+      (frozen-value? v)
+      (let [h (-handle v (.-sio v) (.-hdr v))]
+        (if (fp/fast-satisfies? source/ISister h) h (d/eve->clj h)))
+
+      (fp/fast-satisfies? source/ISister v) v
+
+      ;; a flat handle a host does not see as a collection (glojure, bb, jank:
+      ;; their handles are eve.core types) -> its host data, as the per-host
+      ;; IPlain unpack did (measured: without it, cohost-media's publish on
+      ;; glojure threw "wrong number of arguments (2)" on a FlatMap)
+      (and (chunk/flat-handle? v)
+           (not (or (map? v) (set? v) (vector? v) (sequential? v))))
+      (chunk/unpack v)
+
+      ;; Eve's kinds with no collection shape, as host data
+      (fp/fast-satisfies? eds/IDatasetAccess v)
+      (let [cm (eds/-col-map v)]
+        (into {} (map (fn [k] [k (d/eve->clj (get cm k))])) (eds/-column-names v)))
+
+      (fp/fast-satisfies? etensor/ITensorAccess v)
+      (let [sh (vec (etensor/-shape v))
+            st (vec (etensor/-strides v))
+            eo (long (etensor/-elem-offset v))
+            backing (d/eve->clj (etensor/-data v))]
+        (letfn [(build [dim base]
+                  (if (= dim (count sh))
+                    (nth backing base)
+                    (let [stride (nth st dim)]
+                      (mapv (fn [i] (build (inc dim) (+ base (* i stride))))
+                            (range (nth sh dim))))))]
+          (if (empty? sh) (nth backing eo) (build 0 eo))))
+
+      (fp/fast-satisfies? eobj/IEveObj v)
+      (into {} (map (fn [k] [k (d/eve->clj (eobj/field-value v k nil))]))
+            (:field-keys (first (eobj/-obj-parts v))))
+
+      (and (fp/fast-satisfies? d/ISabStorable v) (= :eve/array (d/-sab-tag v)))
+      (let [n (count v)]
+        (mapv (fn [i] (d/eve->clj (nth v i))) (range n)))
+
+      (not (fp/fast-satisfies? d/ISabpType v)) nil
+
+      (= "eve/ValueArray" (d/-sabp-type-key v))
+      (mapv d/eve->clj (seq v))
+
+      (and (fp/fast-satisfies? d/IEveRoot v)
+           (sister/descriptor (d/-sabp-type-key v))
+           (or (record? v)
+               (sister/own-type-instance? v)
+               (not (or (map? v) (set? v) (vector? v) (sequential? v)))))
+      (let [p (chunk/pack v)]
+        (if (fp/fast-satisfies? source/ISister p) p (d/eve->clj p)))
+
+      :else nil)))
+
+(d/register-flat-of! flat-of)
+
+;; A persistent eve typed array packs as its elements with its subtype as
+;; metadata — the form eve.array/eve-array builds outside every atom, which
+;; reads as an array of that subtype (eve.array's IEveArray on flat vectors).
+;; A nominal converter: claimed before the plain collection branches, and
+;; registered here because eve.array loads below the chunk on the JVM.
+(chunk/register-nominal-rep-converter!
+  (fn [v]
+    ;; fast-satisfies?: this runs for every value a pack converts -- each scalar field value of every value
+    ;; delivered -- and a raw satisfies? miss walked the class's supers each time
+    (when (and (fp/fast-satisfies? d/IEveRoot v)
+               (fp/fast-satisfies? d/ISabStorable v)
+               (= :eve/array (d/-sab-tag v)))
+      (chunk/to-rep (with-meta (vec (seq v)) {:eve/array-subtype (earr/-subtype v)})))))
 
 (ser/register-header-constructor! CHUNK-TAG frozen-value)
 (ser/register-header-disposer! CHUNK-TAG dispose-chain!)

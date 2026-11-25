@@ -4363,3 +4363,25 @@ The bytes, `vs run --workers 1 cp8/cp19-d3q.vs`, for the first output of `(seque
 
 **Status.** The unit's bars are met on a probe pair. It lands with the next landing, whose speed gate must pass; the
 1.04 above is open. The source (`74c81e6826`) and records (`9d462a52f3`) are on `claude/modest-franklin-h788yi`.
+
+## Nov 25, 3:00 AM ET — CP20 unit 2: the eve re-vendor (`8e46085`, `133dc5382e`). CHANGE LIST FROZEN
+
+The coordinator's unit, from the "~4:10 AM ET" entry of Nov 24 (CP19's change list) and CP20's list. `133dc5382e` is in
+this tree's history but was reverted on the lane, so `vendor/eve` was the older vendor.
+
+1. Re-apply `133dc5382e` (`git cherry-pick -n`, clean): 52 files, `vendor/eve/**` and `deps.edn`.
+2. `toolchain/eve-closure.txt` (131 → 134 sources):
+   - drop `vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc`;
+   - add `vendor/eve/src/eve/{fast_proto,crc32,fsync,jlog}.cljc` at the positions `binary-finish`'s closure gives them
+     (after `encoding.vs`, `int32.vs`, `region.vs` and `obj.cljc`).
+   - `binary-finish`'s other closure differences are not this unit's, so they are not taken: `flat_io.vs` for
+     `flat_io.cljc`, `eve.bin`, `ConcurrentHashMap.vs`, and Math/StrictMath dropped.
+3. The eve family re-minted, loader-flavored, by `toolchain/eve-mint` (`library`, family replaced) on the shipped pair's
+   dev image (`ae80684997551e97-a34ed3528bd572c2`); `records.py check` stale 0 · doubled 0.
+4. Its validation:
+   - the bundle installed alone at 0 traps;
+   - rest_flavor 40/40;
+   - `eve_disk_test`'s `binary-is-eves-bytes-scalar` row;
+   - the round trip `test-hosts/eve-mmap/progs/binary_disk.vs` (cmp and `=` at every hop) and its JVM hop
+     `binary_disk_jvm.clj`, both ways. The box has `java` but no `clojure` CLI; the JVM hop runs if a Clojure jar is at
+     hand, and is reported as not run otherwise.
