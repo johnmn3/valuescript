@@ -1215,7 +1215,7 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** CP22, frozen when both shas are posted: C7's eve re-vendor and Toby's binary-finish merge.
 - **Blocked:** waiting on the two shas. No coordinator reply since 5:14 PM ET.
 
-## Nov 25, 6:27 PM ET — CP22 item 1 staged; item 2 is the one open input
+## Nov 25, 6:25 PM ET — CP22 item 1 staged; item 2 is the one open input
 
 - **Moved:** `claude/modest-franklin-h788yi` @ `d3f2077d71` (verified with `git ls-remote`).
   - It is C7's CP22 item merged in: `claude/epic-gauss-plitax` `e253ad81ad`, posted at 6:19 PM ET in C7-STATUS, after
