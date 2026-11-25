@@ -158,3 +158,21 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** when the mint ends (about 10:35 PM), the third rebuild, change list `6fd3d33572` alone: harvest, relink,
   dev image, the two repros (wU8 and protocol), the eve mint.
 - **Blocked:** none.
+
+## Nov 24, 10:34 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `4af9e15128` (git ls-remote). No coordinator reply since 9:11 PM.
+- **Step 2 on `57a11692`, final (measured here):** `eve-mint: session rc 134 · 3546 s · V 3811 · E 20`, REFUSED,
+  9:34–10:33 PM ET at load 1.0.
+  - All 20 E rows are `ClassCastException "#object[fn]"`, over 17 requests. Every one is a type form:
+    eve.guard's `LazyMap` and `LazyColl`; `chunk.cljc` f0160; `RSeq`; `EveVector`, `TransientEveVector`;
+    `EveHashMap`, `TransientEveHashMap`; `EveHashSet`, `TransientEveHashSet`; `EveList`; `EveArray`; `Obj`,
+    `ObjArrayRow`, `ObjArray`; `MmapAtom`, `MmapAtomDomain`.
+  - The wU8 red is gone: no E row at chunk.cljc f0008.
+  - **New:** rc 134. After the dump answered (`D 3597`), the session aborted with "out of memory: no memory left in
+    the slab, building a runtime block". The previous mint exited rc 0. Loading types at compile time adds to the
+    session's memory. To watch on the next mint; not yet re-derived.
+- **Running:** the third rebuild's harvest (`6fd3d33572`, the defprotocol arm alone), since 10:33 PM ET at load 0.7.
+- **Next:** records check and commit; link, land, install; dev image; the two repros (wU8 must load X, and the
+  protocol case must load L); then the eve mint, read for E rows and rc.
+- **Blocked:** none.
