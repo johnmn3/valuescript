@@ -1144,3 +1144,13 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Running:** nothing.
 - **Next:** CP22 when its list arrives. The symbol class still has to reach zealous; nothing else is queued here.
 - **Blocked:** none.
+
+## Nov 25, 4:27 PM ET
+
+- **Moved:** nothing new on this branch since `fbfb86aa49` (verified with `git ls-remote`). Zealous has moved past the
+  CP21 merge (`48a3ecf8db`) to `92febad416` with C7's own commits (a vs.main build digest fix and C7-STATUS); none is a
+  landing item, and the symbol class is not among them.
+- **Running:** nothing; load 0.1.
+- **Next:** CP22 when its list arrives. A landing is now the build, the change's named tests and the merge (John,
+  4:02 PM).
+- **Blocked:** none. No coordinator reply since 4:02 PM ET.
