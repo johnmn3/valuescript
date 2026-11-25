@@ -14784,6 +14784,13 @@
           (= hn "in-ns") true
           ;; a deftype that declares a class loads (ses-type-decl?, above)
           (= hn "deftype") (ses-type-decl? form)
+          ;; … and so does every defprotocol, the declaration such a deftype's protocol blocks extend: Clojure's compiler
+          ;; has evaluated a top-level defprotocol before the next form. MEASURED before (2026-11-24, CP19 dev image
+          ;; 57a116925c9a1b71, `session lazy macros library`, interop.vs first): `(defprotocol IG (-unwrap [this]))` then
+          ;; `(deftype L [v] IG (-unwrap [_] v) clojure.lang.ILookup (valAt [_ k] k) (valAt [_ k nf] nf))` stopped
+          ;; `ClassCastException "#object[fn]"` at L's load — IG was the lazy install's stand-in fn (fn? true, map? false)
+          ;; while L's class registered; the eve mint stopped so at eve.guard's LazyMap and LazyColl (E 1557, E 1558)
+          (= hn "defprotocol") true
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
