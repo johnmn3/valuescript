@@ -237,8 +237,9 @@
                     argv (b/program-argv ctx opts module [] "interp")
                     native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
                     r (bounded ctx ftmo (if (= (first argv) (b/aot ctx)) (native) argv) {})
-                    ;; a trap on the interpreter tier is run again natively for THE TRAP REPORT's frames
-                    r (if (and (= 134 (:exit r)) (not= (first argv) (b/aot ctx)) (fs/file? names))
+                    ;; an uninterpretable module (rc 70) or a trap (rc 134) on the interpreter tier falls back to native
+                    r (if (and (not= (first argv) (b/aot ctx))
+                               (or (= 70 (:exit r)) (and (= 134 (:exit r)) (fs/file? names))))
                         (bounded ctx ftmo (native) {})
                         r)
                     rc (:exit r)
