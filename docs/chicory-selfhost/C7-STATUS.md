@@ -76,3 +76,16 @@ STATUS — teavm-driver — 2026-11-24 21:36 ET
   - This box: idle for C7 (load 2.51, disk 88% / 17G free, inodes 95%). Uncached start and run cache untouched.
 - **Next:** diff bilbo RESULT #2 and frodo RESULT #4 when they land; if #2/#4 still have no start STATUS, consider re-queue on another box (start window 10 min, queue-idle 20 min, both already exceeded). Re-derive any non-timeout venue DIFF alone on both engines (none in #1 or #3 — all 22 are 60 s walls/timeouts); then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
 - **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 21:54 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 3fe5332ec977 (verified with ls-remote). No new non-status commits since 35d782fe88. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). Standing instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle).
+  - Bilbo mailbox tip 03ad1e86413e (ls-remote). STATUS #2 posted 21:40 ET (agent-reported): JOB #2 (chunk 2 A/B) started 20:55:19 ET right after RESULT #1, on tree f86f75bf3b. wasmtime 20:55:21–21:25:11, 1790 s, rc=1, load at STATUS 11.93 6.24 4.96: 203 files, 160 PASS, 18 FAIL, 25 WALLED. Native warm-up 21:25:11–21:36:20, 669 s, rc=0; native leg started 21:36:21 ET (2 h cap, ends by 23:36). No results/c7-chunk2/ yet; no RESULT #2. Verdict waits on the native leg.
+  - Frodo mailbox tip 8d66bd22d539 (ls-remote). STATUS #4 posted 21:41 ET (agent-reported): JOB #4 (chunk 4 A/B) started 21:04:30 ET right after RESULT #3, on tree f86f75bf3b, 185 files. wasmtime 21:04:56–21:38:26, 2010 s, rc=1: 185 files, 129 PASS, 19 FAIL, 37 WALLED. Native front warm-up started 21:38:26 ET, then the native test (expected finish ~22:35 ET by chunk 3's durations). No results/c7-chunk4/ yet; no RESULT #4. Load 3.7–5.4 from the legs' --jobs 3 (agent-reported).
+  - Chunk 1/3 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts.
+- **Running:**
+  - Bilbo: JOB #2 native leg in progress as of 21:40 ET (agent-reported). JOB #5 (seslink) still queued behind #2, then bn JOB 2.
+  - Frodo: JOB #4 native warm-up/leg in progress as of 21:41 ET (agent-reported).
+  - This box: idle for C7 (load 2.62, disk 89% / 15G free, inodes 95%). Uncached start and run cache untouched.
+- **Next:** wait for bilbo RESULT #2 and frodo RESULT #4 (do not double-run; both venues asked not to); diff them firsthand and re-derive any non-timeout DIFF alone on both engines; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
