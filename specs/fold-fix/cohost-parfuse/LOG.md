@@ -4612,7 +4612,7 @@ claude/zealous-lamport-t99phl `819d0c8876` merged in, `records.py check` stale 0
 ## Nov 25, 4:04 PM ET — CP21 LANDED on pair `e42c97f1484e4f05`: the pin-leak patch and C7's size-0 read fix
 
 **The pair:** builder `e42c97f1484e4f05`, core `847bba23a99e7c34` (`8f02e0d84d`), kernel `2832f96e4d543d8e`, runtime
-`cba89232d69736b6` (unchanged). It supersedes CP20's `9fc0e6dbd32dc463`. It carries the frozen list (4:41 AM entry
+`cba89232d69736b6` (unchanged). It supersedes CP20's `9fc0e6dbd32dc463`. It carries the frozen list (11:41 AM entry
 above, "CP21, CHANGE LIST FROZEN"):
 
 - the pin-leak patch, with John's D1 ruling in docs/memory-model.md (`5cb227a153`);
