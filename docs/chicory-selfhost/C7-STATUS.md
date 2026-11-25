@@ -1025,3 +1025,19 @@ STATUS — C7 seat — 2026-11-25 17:53 ET — the DOM port's acceptance (John)
   in item 7). A baseline run of check.py on today's stack first (this box has Chromium + Playwright), after the mint.
 - **Running:** the eve-family re-mint; frodo #19.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:55 ET — the suite DIFFs: 84 of 84 converge; one native cost named
+
+- **Moved:** claude/zealous-lamport-t99phl `3fb6c09466` → this entry (ls-remote below); no new Coordinator reply.
+- **frodo RESULT #19** (_agent-reported_, receipts `lane-m/frodo-mailbox`, tree `e526ad524e`, fresh clone, front warm-up
+  78 s): the other 17 DIFFs alone — pass 1 (as dispatched) 11 of 17 the same verdict, 6 native compile walls at 60 s;
+  frodo's pass 2, the same files with the caches warm: **all PASS on both engines**. The 6 walls are the first native
+  compiles on a fresh cache, which build the core variants' objects inside the test's compile bound. **The native suite
+  A/B, every DIFF re-derived: 84 of 84 (50 here, 17 bilbo #18, 17 frodo #19) give wasmtime's verdict alone and warm —
+  no native defect.** Named, a real native cost (not fixed here yet): a cold box's first native compiles wall the 60 s
+  bound because the warm-up builds only the front's object — the fix is the warm-up building the builder's and the core
+  variants' objects too (or the first compile's object builds not charged to the test's bound); after the DOM port.
+- **Running:** the eve-family re-mint (17:03 ET, 0 E rows, 14,192 modules at 17:54).
+- **Next:** the mint → the re-vendor push; then the DOM port (items 1-9, done bar: reagami_counter's check.py with
+  confetti); then `vs inspect` in pure VS; then the jit perf work.
+- **Blocked:** none.
