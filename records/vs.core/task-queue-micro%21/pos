@@ -1,13 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+13 2 2 3 2 18 vs.core/task-next-id!
-b0+352 2 -2 26 -2 75
-b0+353 2 -1 9 -1 49 vs.core/task-micro
-b0+467 2 3 3 3 58 vs.core/reset!
+b0+353 2 -5 20 -5 22 vs.core/task-micro
+b0+467 0 0 0 0 0
 b0+469 2 3 41 3 53 vs.core/task-micro
 b0+583 2 -6 11 -6 25
 b0+587 2 3 24 3 57
-b0+593 2 3 3 3 58 vs.core/reset!
-b0+609 2 -2 26 -2 75
-b0+610 2 4 3 4 11
+b0+593 0 0 0 0 0
+b0+610 2 -4 11 -4 18
 b0+614 0 0 0 0 0

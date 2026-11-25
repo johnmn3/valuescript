@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/set-parts
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a4476d4323a7d42c13c8dd48851aa9d5f9b0cc9f4ef94ba942c91b2cf58cdc53 169
-module meta meta.wasm sha256:597901847c59bdd27b4c9dd72077eb14d7948675d9242113ecb49aaaa4d57bc2 929 kind=0
-module fn fn.wasm sha256:c5e8b1bbf304b18e2e506e503e93e9cc5b9e57f258a3c9a63eefdbfbd3d0010f 2863 kind=1 arity=66
+module meta meta.wasm sha256:090b0d61cd7f553e8e9549f9c366fb48fa447b6d57465c2f64b9796a7d5ce851 1007 kind=0
+module fn fn.wasm sha256:5a88538652b995792f71621c2627989e0713ff0150013f384a298f015d9452b8 2988 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/set-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 12 "vs.core/num-ulong"
 leaf fn 13 "identity"
 inline eve.flat.chunk/off-at
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

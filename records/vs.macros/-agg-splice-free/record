@@ -2,29 +2,30 @@ vs-record 1
 name vs.macros/-agg-splice-free
 source src/vs/macros.vs
 span sha256:2471e759c3c6bb71a34f4872a62d6f7036dfff2e1d36b6338ed3b54ab864bae5 2369
-module fn fn.wasm sha256:e432077223f98dbb4a093bd1de44d23a6dc9aceec2225e8dd01170c6552a6826 18808 kind=1
-leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-strict-eq"
-leaf fn 3 "indexOf"
-leaf fn 4 "__agg"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "vs.kernel-collections/reader_accum_new"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.kernel-collections/reader_accum_push"
-leaf fn 10 "vs.form-runtime/makeVector"
-leaf fn 11 "vs.reader-host/isSet"
-leaf fn 12 "quote"
-leaf fn 13 "let"
-leaf fn 14 "let*"
-leaf fn 15 "vs.macros/-agg-splice-plain-let?"
-leaf fn 16 "vs.macros/-agg-splice-free"
-leaf fn 17 ""
-leaf fn 18 "vs.macros/-agg-vec-push"
-leaf fn 19 "vs.macros/-form-into"
-leaf fn 20 "values-equal"
-leaf fn 21 "vs.macros/-agg-special-head?"
+module fn fn.wasm sha256:18dd2f9b7f03323f5cc97a94dc958ab96330b8690d882e29f81237beb7db9cc3 18842 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "indexOf"
+leaf fn 5 "__agg"
+leaf fn 6 "greater-or-equal"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "vs.reader-host/isSet"
+leaf fn 13 "quote"
+leaf fn 14 "let"
+leaf fn 15 "let*"
+leaf fn 16 "vs.macros/-agg-splice-plain-let?"
+leaf fn 17 "vs.macros/-agg-splice-free"
+leaf fn 18 ""
+leaf fn 19 "vs.macros/-agg-vec-push"
+leaf fn 20 "vs.macros/-form-into"
+leaf fn 21 "values-equal"
+leaf fn 22 "vs.macros/-agg-special-head?"
 inline vs.macros/-acc0
 inline vs.macros/-agg-head
 inline vs.macros/-agg-in-strs?
@@ -35,4 +36,4 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

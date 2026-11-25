@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/TransientEveHashSet--vs-new
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-order 1010084
-module fn fn.wasm sha256:6caf5e846912fc414d3527119434c583674026974e82b8569fa5d09041b8576c 545 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:21ce12da2c6e81784fb68f603a3a46581441bbbb1ec14c2ec26e4b5dd8188cc0 705 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.set/TransientEveHashSet"
 leaf fn 2 "\x02:s"
@@ -12,5 +12,5 @@ leaf fn 4 "\x02:sio"
 leaf fn 5 "\x02:pending"
 leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "vs.core/rt-typed-t"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

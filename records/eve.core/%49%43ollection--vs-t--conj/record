@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/ICollection--vs-t--conj
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:acbf447fea2871d7cc37320e1d757bea5fbd88fcb7fe5fcd6cfdf256754ffdc1 42
-order 4
-module value value.wasm sha256:695b1ff81eefcb135486b9d2d772be513fe68e71136e7936ec42bec540760fcf 415 kind=2
-module meta meta.wasm sha256:a11fbadd9289ed3b377fd8a2740278cd026019b33dcd60966a17b0cd1ed34ec6 419 kind=0
-module meta.1 meta.1.wasm sha256:3a1e87c4174f980b5bdb9d89b23e013c899b833dc16003d9b35ed1a6894f91b1 492 kind=0
-module meta.2 meta.2.wasm sha256:2ba78c170e48ff97eb795cafa2a4f2a14d5c770e725ffa2194e318308f1122b4 460 kind=0
-module meta.3 meta.3.wasm sha256:804412b5863617fa82d2ece4f7b263c3e0ce0201d9eaccac0d2e32de796fcba1 646 kind=0
+order 1
+module value value.wasm sha256:87b759d1c8e87d0bdf4767d1ba6d636e85c7be36621e8d60f6cd7520d2ea587f 493 kind=2
+module meta meta.wasm sha256:292685bb5cca2e3ba8ce0ac5ae860b97e169a6fc975c42c6ec245029a3be4ac3 497 kind=0
+module meta.1 meta.1.wasm sha256:6b34672997e43a7a427519d56a1b80593e9ad095a2f462b4112b193e778931ec 594 kind=0
+module meta.2 meta.2.wasm sha256:72903dfeb39ff4e06403873701ca39f795935eeb674fa3bfde55f5e0b0fb24d9 538 kind=0
+module meta.3 meta.3.wasm sha256:9011b371d7618acb063bf224555fd305ccf67c8e39b35e8655849bed1eda4049 725 kind=0
 leaf value 0 "eve.core/ICollection--vs-t--conj"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -37,5 +37,5 @@ leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "list"
 leaf meta.3 12 "merge"
 leaf meta.3 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,11 +2,8 @@ vs-record 1
 name eve.types/rewrite-method
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:ef641b47da6e3a436e36f5510c690fe15351b1520c3928ebb226d1189b452f19 165
-module meta meta.wasm sha256:f7f5f9b9c6cb1778c68a9b0e87c1b8eae8353073159c53e20718271590a1eb23 809 kind=0
+module meta meta.wasm sha256:2d23880b2d32adf4e1d48b692cfff212ba071617c2907572f64b84be4037bd5b 887 kind=0
 module fn fn.wasm sha256:c5a8f19323942f68edc4a9f68120a2c887ce0a54e545b32fb2b36c49460574dc 826 kind=1 arity=65
-module clo-2b1676ca7e066dea clo-2b1676ca7e066dea.wasm sha256:4b2235fbb586ab65423cf56ece8e6ff70196a633487b9d158b556399296bb72a 607 kind=1 cid=clo-2b1676ca7e066dea capc=1 argc=1 arity=66
-module clo-663ba6f1ff3cfed9 clo-663ba6f1ff3cfed9.wasm sha256:79f031f4ddfcc639684f9d0a1dbe9e82525211a93883059d9756dae41c4ccdc3 470 kind=1 cid=clo-663ba6f1ff3cfed9 capc=0 argc=1 arity=65
-module clo-64edc8ff0c1eb156 clo-64edc8ff0c1eb156.wasm sha256:6d7509111246bdf1f27ab20c9385c9a97c0d80d4cf41e331efe4181e19caf4b3 484 kind=1 cid=clo-64edc8ff0c1eb156 capc=0 argc=1 arity=65
 leaf meta 0 "eve.types/rewrite-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,13 +34,5 @@ leaf fn 7 "eve.types/bound-names"
 leaf fn 8 "clo-091866dc34a97348"
 leaf fn 9 "map"
 leaf fn 10 "assoc"
-leaf clo-2b1676ca7e066dea 0 "\x02:cljs-proto-override"
-leaf clo-2b1676ca7e066dea 1 "get"
-leaf clo-2b1676ca7e066dea 2 "\x02:cljs-proto"
-leaf clo-663ba6f1ff3cfed9 0 "\x02:cljs-proto-override"
-leaf clo-663ba6f1ff3cfed9 1 "dissoc"
-leaf clo-64edc8ff0c1eb156 0 "\x02:cljs-proto-override"
-leaf clo-64edc8ff0c1eb156 1 "get"
-leaf clo-64edc8ff0c1eb156 2 "boolean"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

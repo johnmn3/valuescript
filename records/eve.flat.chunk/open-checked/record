@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/open-checked
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:86c2dbcdbcddff7db6c1f87a4c8609f555a9e664d3f9373d8b6aabf39bd31d43 247
-module meta meta.wasm sha256:a46efd52b8689ab5803be91f00162d8b7b79bb3883aa8732f4579e60185d0bc2 925 kind=0
-module fn fn.wasm sha256:321224b774531bd3627b9c691b81edf8055f8fa97de1545bb49fdede356d3b12 490 kind=1 arity=65
+module meta meta.wasm sha256:a21d370cfd9489e773715acf86591f759c86c2f5e434aedf56290abf68034f98 1003 kind=0
+module fn fn.wasm sha256:25844b25f3e8b606ab4c8cd5de01e3359b8573da22a03f7c01040260cf0e1106 588 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/open-checked"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 1 "\x02:vs-lay--1363630886"
 leaf fn 2 "\x02:root"
 leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "eve.flat.chunk/read-value"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/view-bytes-equal?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:8b4da910759e72a11537558acc38889696f7661ae4e1186cedb5bebf0153b3c3 543
-module meta meta.wasm sha256:e32eebb5222fbc530f0a8885da7cd48c450a80a2fc3ec11a7eb6f04ea12153de 977 kind=0
-module fn fn.wasm sha256:8853b5515d718fc3b710ad3652de8cbc1a99cbce05b9af498fb30d24bd5397b8 5566 kind=1 arity=67
+module meta meta.wasm sha256:cbc8caf21234f846f2324f191a77dd0ae768a1ae7ead21cd042cb084d071a043 1055 kind=0
+module fn fn.wasm sha256:acce93648381520f289298f468c194fe8d9d8b6ed0d153c84dc77571f004592b 7157 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/view-bytes-equal?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,12 +35,14 @@ leaf fn 5 "eve.mem/IMemRegion--vs-t--read-bytes"
 leaf fn 6 "lookup-value"
 leaf fn 7 "vs.core/rt-ptab-call3"
 leaf fn 8 "=="
-leaf fn 9 "vs.core/num-ge"
-leaf fn 10 "aget"
-leaf fn 11 "vs.core/num-not-equals"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "vs.core/num-int"
+leaf fn 9 "vs.core/rt-scope-open-mark"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "aget"
+leaf fn 13 "vs.core/num-not-equals"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "vs.core/num-int"
 inline eve.encoding/bytes=
 inline eve.mem/-read-bytes
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,0 +1,21 @@
+vs-record 1
+name clo-d9b1bb2797eaa2e6
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+module clo-d9b1bb2797eaa2e6 clo-d9b1bb2797eaa2e6.wasm sha256:5da610268a84c4faa01157d071dca5cd71ac7c8f02719511ef2fa1ea16cd07df 1083 kind=1 cid=clo-d9b1bb2797eaa2e6 capc=0 argc=2 arity=66
+leaf clo-d9b1bb2797eaa2e6 0 "vs.core/num-integer?"
+leaf clo-d9b1bb2797eaa2e6 1 "greater-or-equal"
+leaf clo-d9b1bb2797eaa2e6 2 "count"
+leaf clo-d9b1bb2797eaa2e6 3 "less-than"
+leaf clo-d9b1bb2797eaa2e6 4 "nth"
+leaf clo-d9b1bb2797eaa2e6 5 "Index "
+leaf clo-d9b1bb2797eaa2e6 6 " out of bounds for length "
+leaf clo-d9b1bb2797eaa2e6 7 "str"
+leaf clo-d9b1bb2797eaa2e6 8 "\x02:vs-type"
+leaf clo-d9b1bb2797eaa2e6 9 "java.lang.IndexOutOfBoundsException"
+leaf clo-d9b1bb2797eaa2e6 10 "\x02:message"
+leaf clo-d9b1bb2797eaa2e6 11 "\x02:cause"
+leaf clo-d9b1bb2797eaa2e6 12 "vs.core/rt-kvmap-own"
+leaf clo-d9b1bb2797eaa2e6 13 "throw-error"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

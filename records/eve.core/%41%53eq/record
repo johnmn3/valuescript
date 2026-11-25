@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/ASeq
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:11901b406e1c361c58f2320217d306a7232100b87ce4695f3d94d6bf08b50f93 18
-module value value.wasm sha256:9b1824ffab7129cdc32c4b4ed7c39eeb6d3e2243c54710685de6b757c79ccec0 401 kind=2
-module meta meta.wasm sha256:0710bb4927955dc1546c8154a5583e86d06b2e6a5739e63f6c956d7e08297bcc 400 kind=0
-module meta.1 meta.1.wasm sha256:00fffb27019c7a5ffde85c5680ba03a078693dff75e5c613a6eb01262ea70c1b 657 kind=0
-module meta.2 meta.2.wasm sha256:656210231cfe4250d24f3379b2649ef021e70431fce3d60ad2098351223583a1 643 kind=0
+module value value.wasm sha256:ad01898355d3dc7c705b70429a533b5238d14946640c6565c03427a431b928b2 479 kind=2
+module meta meta.wasm sha256:e138b92bd1cca30942be5e290f8cd96ac7269969a6328c0a24119faf63cc70f2 478 kind=0
+module meta.1 meta.1.wasm sha256:f5218ca69f2fb08b0fcda607b8d6cbedd6e93a78f20875c11d5773a93e866ec9 736 kind=0
+module meta.2 meta.2.wasm sha256:055c36d7a5518a9dadfbcd70be9876ebee54abd0d55210360c86f0a311e1bab4 722 kind=0
 leaf value 0 "eve.core/ASeq"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -40,5 +40,5 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

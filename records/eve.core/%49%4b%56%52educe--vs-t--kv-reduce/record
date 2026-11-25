@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IKVReduce--vs-t--kv-reduce
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8d9c788dd5d7d8c360e0a388f2af32cf39ecb53c4084b4f64c36bf6f73d2d52e 50
-order 4
-module value value.wasm sha256:87fddc754062c3fecd7129509d23236e1a794ea44b75c2973e68bce5bcd45f25 418 kind=2
-module meta meta.wasm sha256:2d9c55074251b0d4d4ef4a156ad947107fbe6396f45dc2e8a0d0085c6036132b 422 kind=0
-module meta.1 meta.1.wasm sha256:12052c2100a1851769a7fdfe65e62397e0668d4475c7f72ec8567f55c643e3dc 495 kind=0
-module meta.2 meta.2.wasm sha256:2d2c8a5cac23ed4d25f826470917fbd04edb6115ea9ed4725cd8568ced8312e3 466 kind=0
-module meta.3 meta.3.wasm sha256:d97e2973f8b7133b7ccae474f25d5690fa97a5d36ba971da3b7f294769bf2402 675 kind=0
+order 1
+module value value.wasm sha256:b4c077bc2f021b68e44e97b2e7c838ac75b8daad228ac4f07bf2bc742a8ef603 496 kind=2
+module meta meta.wasm sha256:d6739bafd4a2dbaefbcf831c8fea117ba875b4940c5cf3af3b906903cb1b54d7 500 kind=0
+module meta.1 meta.1.wasm sha256:a86199708154c3770453ec0b7f3c11dd532df917b6a5cf1f847ca9939760b6c1 597 kind=0
+module meta.2 meta.2.wasm sha256:19b32c43818edc3edf789c5a1d5749eab23b23890a6a0db4e4b29aea5129cb73 544 kind=0
+module meta.3 meta.3.wasm sha256:7f619b78a783c103ba0958674e044815a1e065ad7658b565b7d6e60190aee6ed 754 kind=0
 leaf value 0 "eve.core/IKVReduce--vs-t--kv-reduce"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -38,5 +38,5 @@ leaf meta.3 11 "\x01a2__"
 leaf meta.3 12 "list"
 leaf meta.3 13 "merge"
 leaf meta.3 14 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,9 +2,9 @@ vs-record 1
 name java.nio.charset.Charset/forName
 source src/java/nio/charset/Charset.vs
 span sha256:74fdc475f2f8a0b2a934045a0b7112613e3aec952dfcfaee6527a27d105355ba 354
-order 1007482
-module fn fn.wasm sha256:6ed00bc24baa3203f5dc7f62993f7679be3f92194cc91ee0ab41439eede933ca 542 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a0a7ff4db9b3df15c36b169558414be57786af77ded5330d740ef16b31e6bff0 724 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:23e1eb12c171350a7954c442976831558e412e713942b0f0f0fb235094c3dc2d 640 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:e97687bee3f3ce4ee1b403b2500776365eb9c546299bf059c5b004b9b69a9b8f 891 kind=1 arity=66
 leaf fn 0 "java.nio.charset.UnsupportedCharsetException"
 leaf fn 1 "java.nio.charset.Charset/-canonical"
 leaf fn 2 "\x02:name"
@@ -21,4 +21,4 @@ leaf fn.1 5 "\x02:vs-type"
 leaf fn.1 6 "java.nio.charset.Charset"
 leaf fn.1 7 "assoc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

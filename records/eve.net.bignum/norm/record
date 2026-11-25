@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/norm
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:4d52ee181c8f042f6ba841deae0b78f3fc27e0746a23f43e630959dfa6c306e8 192
-module meta meta.wasm sha256:7600030f60288e25deda636fb8b12b6dc35da0b961638794d69472816c81e5b9 758 kind=0
-module fn fn.wasm sha256:90c4877828ceb82f3d82f0e79b1885e79354b7d4213729c5ab04d9cb680f39f1 776 kind=1 arity=65
+module meta meta.wasm sha256:6e2e6e3af909bd3e1f7b109aa35e99c5eb6c2fc68058d7576c6ef450c3f9bcf5 836 kind=0
+module fn fn.wasm sha256:080f31be16c7637b26015c857969b89e5382ccfc441b0eb9c4b7f854554f9353 874 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/norm"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 4 "peek"
 leaf fn 5 "vs.core/num-zero?"
 leaf fn 6 "pop"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

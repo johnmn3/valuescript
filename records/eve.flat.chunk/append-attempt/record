@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/append-attempt
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:667df0cf20582ca1964624184373078373c71e602dd0f9ddc9eca2b9af48452b 342
-module meta meta.wasm sha256:a65260cf8bcc96229a2ad978fc4c2317039722cbbf175b7c7519d62e9738483a 865 kind=0
-module fn fn.wasm sha256:d3ebdd4cc38fb331cd1f77a8fa3647245364518d3dc6f7da107a2e92f3fbafab 483 kind=1 arity=65
+module meta meta.wasm sha256:d3ad29c10c27e904bca52f35633328aa37431a97361a6c7f2a040adc847d6510 943 kind=0
+module fn fn.wasm sha256:078a1f794f02a6d61b7a34bbf2266148125676f45717d2be79c12e74ef912d79 623 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/append-attempt"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-b313bb77d5ca56a8"
 leaf fn 1 "clo-2191e296517a5bb1"
 leaf fn 2 "try-runtime"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

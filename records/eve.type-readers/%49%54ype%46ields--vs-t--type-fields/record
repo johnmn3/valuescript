@@ -2,12 +2,12 @@ vs-record 1
 name eve.type-readers/ITypeFields--vs-t--type-fields
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:e1f793347b2aa653cb435eaeffc8b675ea273c8669ea66e48949712790ef2791 95
-order 4
-module value value.wasm sha256:b00476fdcdd4b2417861ff4bbc59b934788d84ae4329a6ab6f6c1fe5ffabe9d4 430 kind=2
-module meta meta.wasm sha256:b0ab5b31c30b79b52699ee8b156e5c2a9cdc59d029e1887b31c7b1991d3ef252 434 kind=0
-module meta.1 meta.1.wasm sha256:341484e50b1a12a95012902c3462b40930008a211f3c200bb37a3771b2281a49 507 kind=0
-module meta.2 meta.2.wasm sha256:eec8ff31b3001959c9c56e85b3edcda5e211973ba62ac5958eb9926b91160adf 490 kind=0
-module meta.3 meta.3.wasm sha256:4dce4394033872efc87c1a054768f24be9332983251f5dc8800a32cfa88871c7 657 kind=0
+order 1
+module value value.wasm sha256:c1f877f75b10f1b5bdc3dc77aa7b6255355071bef04020e997e2feb0d7dfb3f4 508 kind=2
+module meta meta.wasm sha256:d009f6723386ab5e8ec528de65fcb8d6bbbf26d05904b85b34725c86b7b59c26 512 kind=0
+module meta.1 meta.1.wasm sha256:cb10ed3a65969961186b19857a745d4a3cb4aab5fa2a38b8507fe1f7b43a2e49 609 kind=0
+module meta.2 meta.2.wasm sha256:83a2cbda7c118658cb072451a0302108eba1e9905eb80dc1e2a42d8bfd6089bc 568 kind=0
+module meta.3 meta.3.wasm sha256:1ae7a2b9e1aa1127642533acf1d0ede30dccbd88b74e104357e9308c75f92b0b 736 kind=0
 leaf value 0 "eve.type-readers/ITypeFields--vs-t--type-fields"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

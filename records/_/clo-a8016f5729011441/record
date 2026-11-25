@@ -1,0 +1,24 @@
+vs-record 1
+name clo-a8016f5729011441
+source src/java/util/Collections.vs
+span sha256:9b1214cdcdc090a03552ccae2011813eb35d96f1292ff004c085a392ede9de02 84
+module clo-a8016f5729011441 clo-a8016f5729011441.wasm sha256:89c070667e987e98d5e924ad88b1343106849fa8ee7031ef90e87deaa46b5c94 1525 kind=1 cid=clo-a8016f5729011441 capc=1 argc=1 arity=66
+leaf clo-a8016f5729011441 0 "vs.interop/class-name-of"
+leaf clo-a8016f5729011441 1 "#"
+leaf clo-a8016f5729011441 2 "equals"
+leaf clo-a8016f5729011441 3 "str"
+leaf clo-a8016f5729011441 4 "vs.interop/-methods"
+leaf clo-a8016f5729011441 5 "lookup-value"
+leaf clo-a8016f5729011441 6 "deref"
+leaf clo-a8016f5729011441 7 "contains?"
+leaf clo-a8016f5729011441 8 "get"
+leaf clo-a8016f5729011441 9 "vs.interop/find-method*"
+leaf clo-a8016f5729011441 10 "vs.core/rt-win-open"
+leaf clo-a8016f5729011441 11 "vs.core/rt-win-q1"
+leaf clo-a8016f5729011441 12 "vs.core/rt-win-q2"
+leaf clo-a8016f5729011441 13 "assoc"
+leaf clo-a8016f5729011441 14 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-a8016f5729011441 15 "values-equal"
+leaf clo-a8016f5729011441 16 "true?"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

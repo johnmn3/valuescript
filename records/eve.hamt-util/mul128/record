@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-util/mul128
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:b51a7da3429b58469a4177fd04674c6e45a2429081e5411efcbb0dd08c08f61c 870
-module meta meta.wasm sha256:34ccc611bddd1a8b6dec27219f1144cfc893a2f20a17cc7bde427e7bcc63309e 875 kind=0
+module meta meta.wasm sha256:2e59536d217502f138b05fec443117effa329ef0d896c8f5fb1b46275923f9bc 953 kind=0
 module fn fn.wasm sha256:61c0cbcf2d95f63be1c309949881d5251f7f4c5c0ab7beac6c3c51221c16cd3b 1382 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mul128"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "conj"
 leaf fn 10 "vs.core/num-mul"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

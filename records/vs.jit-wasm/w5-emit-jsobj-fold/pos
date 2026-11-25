@@ -11,18 +11,18 @@ b0+362 2 6 22 6 32
 b0+396 2 6 17 6 33
 b0+397 2 6 11 9 29 when
 b0+399 2 7 38 7 55 vs.jit-wasm/call-arg
-b0+445 2 7 13 7 60 vs.jit-wasm/w6-emit-host-operand
-b0+461 2 6 11 9 29 when
-b0+462 2 -2 27 -2 72
+b0+445 2 6 11 9 29 when
+b0+462 2 8 13 8 54
 b0+468 2 6 11 9 29 when
 b0+469 2 9 20 9 27
 b0+481 2 6 11 9 29 when
+b0+493 2 -2 22 -2 89
+b0+501 2 6 11 9 29 when
 b0+502 2 5 9 9 30
-b0+503 2 -3 14 -3 40
+b0+503 2 4 7 12 22
 b0+504 2 10 49 10 59
 b0+538 2 10 34 10 60 vs.jit-wasm/call-arg
-b0+586 2 10 9 10 65 vs.jit-wasm/w6-emit-host-operand
-b0+602 2 -3 14 -3 40
+b0+586 2 4 7 12 22
 b0+624 2 3 5 26 29
 b0+627 2 13 18 13 39
 b0+633 2 13 7 26 28
@@ -31,21 +31,17 @@ b0+669 2 14 9 26 27
 b0+671 2 15 11 15 21
 b0+675 2 14 9 26 27
 b0+676 2 17 38 17 55 vs.jit-wasm/call-arg
-b0+721 2 17 13 17 60 vs.jit-wasm/w6-emit-host-operand
-b0+737 2 16 11 26 26
+b0+721 2 16 11 26 26
 b0+738 2 18 38 18 55 vs.jit-wasm/call-arg
-b0+783 2 18 13 18 60 vs.jit-wasm/w6-emit-host-operand
-b0+799 2 16 11 26 26
+b0+783 2 16 11 26 26
 b0+818 2 20 13 25 34
 b0+829 2 21 21 21 31
 b0+862 2 21 15 25 33 when
 b0+864 2 22 42 22 59 vs.jit-wasm/call-arg
-b0+910 2 22 17 22 64 vs.jit-wasm/w6-emit-host-operand
-b0+926 2 21 15 25 33 when
+b0+910 2 21 15 25 33 when
 b0+927 2 23 57 23 64
 b0+933 2 23 42 23 65 vs.jit-wasm/call-arg
-b0+981 2 23 17 23 70 vs.jit-wasm/w6-emit-host-operand
-b0+997 2 21 15 25 33 when
+b0+981 2 21 15 25 33 when
 b0+1016 2 25 24 25 31
 b0+1022 2 21 15 25 33 when
 b0+1043 2 20 13 25 34

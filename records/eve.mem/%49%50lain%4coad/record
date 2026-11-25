@@ -2,10 +2,10 @@ vs-record 1
 name eve.mem/IPlainLoad
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
-module value value.wasm sha256:65165d38b81862e83b8a6ddd93c3cb045a938f5ba694db4e5a7d217976ecca2c 406 kind=2
-module meta meta.wasm sha256:882965f3a0787db52b0b3da9634640d6d8e3dd2ca057aaa297221d1026a63c05 405 kind=0
-module meta.1 meta.1.wasm sha256:f859a8ca11febf9e76bf582a6c8ecebb95bc0e20bf8f255247c32ac4d554b6e8 667 kind=0
-module meta.2 meta.2.wasm sha256:2bf23c9dc65402f1aeb66b27faa9e1691dfcaa4102eb471422936b806d9cb315 653 kind=0
+module value value.wasm sha256:ec2d13d918ffffb2629cd7557f8fd291dd94a7305aa1cff5bb3213c86f91d1e9 484 kind=2
+module meta meta.wasm sha256:14e9677dbfd20328395594543b6a5360468014db386e98893cc00dc05e709e68 483 kind=0
+module meta.1 meta.1.wasm sha256:d3903fa70b95a3049490bec029ac7825fd8bcd657ecbd814ed0b447ae5193c08 746 kind=0
+module meta.2 meta.2.wasm sha256:7cb61be9f7c0925288b8f66881a0a9a5f2613d656f0788e3d3e67200153f1223 732 kind=0
 leaf value 0 "eve.mem/IPlainLoad"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.mem/IPlainLoad--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

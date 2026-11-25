@@ -2,10 +2,10 @@ vs-record 1
 name vs.interop/__form60
 source src/vs/interop.vs
 span sha256:2b527b5fd27d01ce0580ba5d135a014c4e587cf03b42954e49713af52571de29 54
-module meta meta.wasm sha256:dba0d778f371b0390f8c3c36075f664c485236a0066f29160885626da2dbd740 427 kind=0
+module meta meta.wasm sha256:47ae8811557ed568f025ae5d84fb46cc0fc1b158ca29f2b622b9915132913b7b 505 kind=0
 leaf meta 0 " vs-iface-method"
 leaf meta 1 "vs.interop/-iface-method"
 leaf meta 2 "make-fn-value"
 leaf meta 3 "vs.core/rt-var-set!"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

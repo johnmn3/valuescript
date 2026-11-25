@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IReduce--vs-t--reduce
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c06c8a41a57ca66554acd211bdb8ed3e9347bf5695e77ddf4d1da3002040c91b 55
-order 4
-module value value.wasm sha256:bd4d9d71658059ae4d3115f48b7d7d4abe69f5795b079a109d4ba398ec74e1cf 413 kind=2
-module meta meta.wasm sha256:0e136b645675e97e6b633a2799497d7f99c7221c5bf99508c0a89d1926bf0e61 417 kind=0
-module meta.1 meta.1.wasm sha256:6001e0a5662721e1c591b3b15873bed7713ce7583096aa66179693a5391dbc00 595 kind=0
-module meta.2 meta.2.wasm sha256:79d4ccd424ec562a85a3687d56b7132b8ad94a61bd8b41c9c608e90c11abf7b8 456 kind=0
-module meta.3 meta.3.wasm sha256:77b96cf6fc911157c946495143cac87107944edab672e03e83b18b357ff2f2b6 693 kind=0
+order 1
+module value value.wasm sha256:120a6b2245bfc22d1dd388deeab65a790bc79557985cc59620d6510e81a0d856 491 kind=2
+module meta meta.wasm sha256:b4119423fe2384b9b82778faf7334e2fc99aa633972b390caf29eb39a688bc62 495 kind=0
+module meta.1 meta.1.wasm sha256:9c3118b4197cdafaddfbdf16027bfa96daa6025cce6bc5c98f4eb29e22db6fe8 716 kind=0
+module meta.2 meta.2.wasm sha256:783b8861de140418a4882692f10503ed7f4a21e8760e13e47361af6d90610dc5 534 kind=0
+module meta.3 meta.3.wasm sha256:ea2c178b52c234d99a0eedbc96cda113773d901725f14a0c1d0def5739fb33eb 771 kind=0
 leaf value 0 "eve.core/IReduce--vs-t--reduce"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -41,5 +41,5 @@ leaf meta.3 11 "\x01a2__"
 leaf meta.3 12 "list"
 leaf meta.3 13 "merge"
 leaf meta.3 14 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

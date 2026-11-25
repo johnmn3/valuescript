@@ -2,12 +2,11 @@ vs-record 1
 name clo-f56feea559eb56eb
 source src/java/util/UUID.vs
 span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
-order 1011279
-module clo-f56feea559eb56eb clo-f56feea559eb56eb.wasm sha256:39e959b28ebfb6c798cc13bed927dd151fe9f62da91a3280204de90d9042b22f 666 kind=1 cid=clo-f56feea559eb56eb capc=1 argc=2 arity=67
+module clo-f56feea559eb56eb clo-f56feea559eb56eb.wasm sha256:2abe780fd2cdb18f83c5077e408e2545be30280c383f5c1808960be3374a418a 825 kind=1 cid=clo-f56feea559eb56eb capc=1 argc=2 arity=67
 leaf clo-f56feea559eb56eb 0 "subs"
 leaf clo-f56feea559eb56eb 1 "java.util.UUID/-hex-digits"
 leaf clo-f56feea559eb56eb 2 "lookup-value"
 leaf clo-f56feea559eb56eb 3 "clojure.string/lower-case"
 leaf clo-f56feea559eb56eb 4 "clojure.string/index-of"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

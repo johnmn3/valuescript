@@ -2,8 +2,7 @@ vs-record 1
 name clo-2fef0fd828437c5e
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:46c51f92dfda129e11a020e45211d9fbcdd212ccb9ad1c7ce189e3c21e09c56b 109
-order 1011047
-module clo-2fef0fd828437c5e clo-2fef0fd828437c5e.wasm sha256:da3361d7a6e9cb178efde7a12f9b229466115b1b66102f47572cf21edee108b9 5226 kind=1 cid=clo-2fef0fd828437c5e capc=2 argc=1 arity=67
+module clo-2fef0fd828437c5e clo-2fef0fd828437c5e.wasm sha256:9c5be101146a21e37ab8703839e902344b58739d802b7f3004baa6398d8ffb2c 5385 kind=1 cid=clo-2fef0fd828437c5e capc=2 argc=1 arity=67
 leaf clo-2fef0fd828437c5e 0 "vs.core/rt-lng-bits"
 leaf clo-2fef0fd828437c5e 1 "\x02:vs-lay--1363630886"
 leaf clo-2fef0fd828437c5e 2 "vs.core/rt-slot-ref"
@@ -39,4 +38,4 @@ leaf clo-2fef0fd828437c5e 31 "vs.core/rt-ptab-call1"
 leaf clo-2fef0fd828437c5e 32 "eve.flat.chunk/to-rep"
 leaf clo-2fef0fd828437c5e 33 "vs.core/num-long"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

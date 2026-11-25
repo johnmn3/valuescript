@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/limbs16
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:f5472f1200ad183d847491892a3e5dbe111bd128d374ed0d9d53451d12eb7e37 93
-module meta meta.wasm sha256:e46390956fc6be6d6904a44dbb8513f695c07c42d2487f4d6bf0c19dd7baf40e 766 kind=0
-module fn fn.wasm sha256:956885b743f5f5610521d37ac9e02a4f11b3bbe4caf4f2681b3c926024972f69 673 kind=1 arity=65
+module meta meta.wasm sha256:e563b4de31497fdc2bea259c80b2c3c25e435d41dea106494314319af859e3d5 844 kind=0
+module fn fn.wasm sha256:60dd05fe526d5d148d80d8c533efca34f5492e95cd8c5bc946fd06c39f78b35e 771 kind=1 arity=65
 leaf meta 0 "eve.net.ell2/limbs16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 3 "vs.core/num-sub"
 leaf fn 4 "repeat"
 leaf fn 5 "into"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

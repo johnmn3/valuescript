@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/ICollection
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:acbf447fea2871d7cc37320e1d757bea5fbd88fcb7fe5fcd6cfdf256754ffdc1 42
-module value value.wasm sha256:1568838c5a770f1270fb01110d3ea7c9597a4a03d48a39f3caf9b620a6376b5d 408 kind=2
-module meta meta.wasm sha256:840ab91bc471c05f21acf2d3b55751ab5d2f3e989f377d76f14f2165b44f89d9 407 kind=0
-module meta.1 meta.1.wasm sha256:4e05a566309facc2b05616d72051d4e363c059c58fb1736728211390c0839e11 671 kind=0
-module meta.2 meta.2.wasm sha256:31bce56cee3bd5a18b247a3a2c2cddcbf7dee718e63642970ab63e1e3e2cd965 657 kind=0
+module value value.wasm sha256:4d396510397e5ae293d439945b8448d3cd458cf8be20670b7230a1949bba3a7a 486 kind=2
+module meta meta.wasm sha256:235287944d005573aec2d3cfc2b7809b85e71db004f2fa40503c96802b6d695e 485 kind=0
+module meta.1 meta.1.wasm sha256:6a96667deb41be460e10f17b5bfa86f6e8583137500190de51acc80297879080 750 kind=0
+module meta.2 meta.2.wasm sha256:c7991af323850291b79265b29812005f0bb9617ca2b571726f12f550dfb23710 736 kind=0
 leaf value 0 "eve.core/ICollection"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/ICollection--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

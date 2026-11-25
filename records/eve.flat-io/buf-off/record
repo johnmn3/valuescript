@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat-io/buf-off
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:ffde31122b193cb918a73a3d3f39ef7c21292882715f09c5392076fe09be7ea2 157
-module meta meta.wasm sha256:57894a879aa1ae68fbff375c27c63a04eacd3c504c740c96694c486815c82b41 744 kind=0
-module value value.wasm sha256:27e5096d2c84ace7e0de4c9c86e6a02552a59fc35d9299555b05b5bb690b3250 393 kind=2
-module meta.1 meta.1.wasm sha256:8f07238fa5d76d52394a1fee1a611354a64c65a14643ba0283cb149d9449c928 612 kind=0
-module fn fn.wasm sha256:76e9fefa70644d9a76881c03b335fe988d618a59f73d969263c25ec008ac7b71 362 kind=1 arity=66
+module meta meta.wasm sha256:c583618f831153e057a4b9ab03c0ffb09886eb8f89191983dd28c02a01ad18fa 822 kind=0
+module value value.wasm sha256:bf1b3e84f40fefbebda0665a368c8b342f0a8e6bd5e0241537c887863022930f 471 kind=2
+module meta.1 meta.1.wasm sha256:b2e5f22c2318eae6cf2cbc4f70e1d1a36e56326e9440cec6ff7c3f42d23e6acb 690 kind=0
+module fn fn.wasm sha256:0ceb0ea744967518b2c76517e50fc341984a3a786ba827e6f019af815343cb19 487 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,5 +39,5 @@ leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "wOff"
 leaf fn 1 "vs.interop/invoke"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

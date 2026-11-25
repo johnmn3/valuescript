@@ -5,9 +5,5 @@ b0+17 2 2 3 2 73
 b0+19 2 2 39 2 47
 b0+156 2 2 35 2 72
 b0+163 2 2 51 2 71 vs.jit-wasm/w7i-pc-field-off
-b0+307 2 -8 34 -8 42
-b0+319 2 2 51 2 71 vs.jit-wasm/w7i-pc-field-off
-b0+572 2 -10 34 -10 42
-b0+988 2 2 51 2 71 vs.jit-wasm/w7i-pc-field-off
 b0+1000 2 2 35 2 72
 b0+1001 0 0 0 0 0

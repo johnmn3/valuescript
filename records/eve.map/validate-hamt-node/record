@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/validate-hamt-node
 source vendor/eve/src/eve/map.cljc
 span sha256:8d5d762aa6cc945e9ddd34f51c110c328a2bba6a40cdcf3807a7bd99329bd354 1537
-module meta meta.wasm sha256:e910e8a933af7fe0dfaa3ad33fd82153b542cddb07b6e98ec06d9ab1f034b399 870 kind=0
-module fn fn.wasm sha256:183f9a9f0cc11073e0f5f77e90212a5d0f22a402ad16b2ea8a3c739512c07f0a 11924 kind=1 arity=69
+module meta meta.wasm sha256:027f40aa387726297bcf192b699745412b68791c44affee8d9e23a1721342254 948 kind=0
+module fn fn.wasm sha256:a7ae05ce427613fed5f8af35ca14b3c7df4ee29be1f34ca0d82bf10921308fad 12224 kind=1 arity=69
 leaf meta 0 "eve.map/validate-hamt-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -79,5 +79,5 @@ inline eve.hamt-util/popcount32
 inline eve.map/validate-slab-offset
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

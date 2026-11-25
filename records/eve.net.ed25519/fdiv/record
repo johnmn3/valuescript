@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/fdiv
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:2a55909a32aeef5dc9e3cba65326fde679ada6a0a30644e27bea092cba9fdda0 124
-module meta meta.wasm sha256:ce804f3c1ac0821737a97982f894cd2b18dad6dbb6adb84459debc00d6583c52 832 kind=0
-module fn fn.wasm sha256:3dfc87c26973a8e38dd7a6ae1449d9287b4c8118e79df2776164fc00ce8cec5f 407 kind=1 arity=66
+module meta meta.wasm sha256:c78d84623d70e678332e925fade9464852b465f183d32669483b676be2e36deb 910 kind=0
+module fn fn.wasm sha256:4a9c0857d2c5466af9652711fba006b8a1edfb4049d535d73792287015e51ee7 532 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/fdiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-mod"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/num-quot"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

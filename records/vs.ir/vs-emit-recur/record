@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-emit-recur
 source src/vs/ir.vs
 span sha256:03a19451a682b2d7acbb67a9788e425a0d790288735333186fed7ce752ad1f31 88
-module fn fn.wasm sha256:585c4d740c4c8cae2e2621016ff5eb27e9edf497270c5c8ca9490285066da0ce 518 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.ir/vs-emit-children"
+module fn fn.wasm sha256:987d39fb83ebb97c0ea0047624f63973acade2617fa1e0714d5c6e3a94587dfc 552 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "args"
+leaf fn 2 "vs.ir/vs-emit-children"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

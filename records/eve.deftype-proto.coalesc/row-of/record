@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.coalesc/row-of
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:96d23cd0634e98d9bc9f0a4823da91839e4b4a6b846540dcc6186978c6d3b9e3 754
-module meta meta.wasm sha256:6f8521cedd8a9f13f9c2bc5503ce25e9fbcc54969b9f2948d7a3c5eb121c9a7c 1022 kind=0
+module meta meta.wasm sha256:4295eba874a3a2081ba805c87536669e088b0a478252243b58f87ebb01248b32 1100 kind=0
 module fn fn.wasm sha256:62735deb5e0c2a99e120ab9fb1fcd2eecc6b108e56fba9d3e9ff4b05916fdd73 21072 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.coalesc/row-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -54,4 +54,4 @@ inline eve.deftype-proto.coalesc/desc-table-offset
 inline eve.deftype-proto.coalesc/find-desc-by-data-offset
 inline eve.deftype-proto.coalesc/max-descs
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

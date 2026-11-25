@@ -2,32 +2,10 @@ vs-record 1
 name clojure.lang.Keyword/find
 source src/clojure/lang/Keyword.vs
 span sha256:8dcdb7e5f39254b1606aba496704313f14075801ef4f828fb4beccae934a6cc2 174
-order 1007403
-module fn fn.wasm sha256:6f8728469c0c21e6c2f49c7517323962fc70923fe1a8c3ddc3a8610b2651c398 343 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:25db815f37fe37792b0f8040007af39a88907f33586b01586d359436a6ba3d89 345 kind=1 arity=66
-module clo-26cc6c67fd00d1b4 clo-26cc6c67fd00d1b4.wasm sha256:e403c43534ef2fe1b44e09b624487a77a5907ef4b9e11806c9a7f3d4db5558c0 372 kind=1 cid=clo-26cc6c67fd00d1b4 capc=0 argc=1 arity=65
-module clo-5e4919c3cafae6ce clo-5e4919c3cafae6ce.wasm sha256:694bbfc0fa83af5c0dd29b78b7e531dc437e24d66dc478b605fda575b9fd3101 335 kind=1 cid=clo-5e4919c3cafae6ce capc=0 argc=1 arity=65
-module clo-87a662ebbf2db627 clo-87a662ebbf2db627.wasm sha256:232f2b054efc4807d884ee58f86ff608ff3f84bd451fd151c3eef5e7b936ac0b 340 kind=1 cid=clo-87a662ebbf2db627 capc=0 argc=1 arity=65
-module clo-45126cc8ce7ba615 clo-45126cc8ce7ba615.wasm sha256:7aa0d9467937ccf16442297849535d21bb01c1c9f926401ee4273eec8def796f 334 kind=1 cid=clo-45126cc8ce7ba615 capc=0 argc=1 arity=65
-module clo-9d7c3d56bd0de50d clo-9d7c3d56bd0de50d.wasm sha256:4791ef43045aebda458e4dcf05580d928d9b4a84ab6a0d3075fca082cb599399 1280 kind=1 cid=clo-9d7c3d56bd0de50d capc=0 argc=2 arity=66
-module clo-737fcc6d3ade7124 clo-737fcc6d3ade7124.wasm sha256:acb5485f3b992c7a318a2821f881c50f867e82fede0e2b1072444d82a9511b13 336 kind=1 cid=clo-737fcc6d3ade7124 capc=0 argc=2 arity=66
-module clo-71216309e8345858 clo-71216309e8345858.wasm sha256:d206e7a657a530dd9f38dec986d5553f507374c01c039ab4d730d2d097da0bf9 338 kind=1 cid=clo-71216309e8345858 capc=0 argc=3 arity=67
+order 1000000
+module fn fn.wasm sha256:d1c9c644e407fb761bf3baaf7a791a54de76cc17da859871a07f49bf6d5147f1 441 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0da714dad883e94b28bc8ade3d994e5ac944958187566f51fb044dc5470cb20d 470 kind=1 arity=66
 leaf fn 0 "find-keyword"
 leaf fn.1 0 "find-keyword"
-leaf clo-26cc6c67fd00d1b4 0 "namespace"
-leaf clo-26cc6c67fd00d1b4 1 "name"
-leaf clo-26cc6c67fd00d1b4 2 "symbol"
-leaf clo-5e4919c3cafae6ce 0 "name"
-leaf clo-87a662ebbf2db627 0 "namespace"
-leaf clo-45126cc8ce7ba615 0 "str"
-leaf clo-9d7c3d56bd0de50d 0 "namespace"
-leaf clo-9d7c3d56bd0de50d 1 "name"
-leaf clo-9d7c3d56bd0de50d 2 "symbol"
-leaf clo-9d7c3d56bd0de50d 3 "values-equal"
-leaf clo-9d7c3d56bd0de50d 4 "some?"
-leaf clo-9d7c3d56bd0de50d 5 "values-not-equal"
-leaf clo-9d7c3d56bd0de50d 6 "compare"
-leaf clo-737fcc6d3ade7124 0 "get"
-leaf clo-71216309e8345858 0 "get"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

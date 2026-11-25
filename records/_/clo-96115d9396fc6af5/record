@@ -1,0 +1,10 @@
+vs-record 1
+name clo-96115d9396fc6af5
+source src/java/lang/Character.vs
+span sha256:6ab24f6a233168925ce272c64c7f64a3f128e35d486f06c5a30a4fdd91cbde38 415
+module clo-96115d9396fc6af5 clo-96115d9396fc6af5.wasm sha256:e72334edaab41d3aa4b3c66e8206f74b98ddc6fa793002bcaa322476ba4ab2bc 556 kind=1 cid=clo-96115d9396fc6af5 capc=0 argc=1 arity=65
+leaf clo-96115d9396fc6af5 0 "number?"
+leaf clo-96115d9396fc6af5 1 "char"
+leaf clo-96115d9396fc6af5 2 "str"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

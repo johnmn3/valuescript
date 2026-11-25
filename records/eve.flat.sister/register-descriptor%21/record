@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/register-descriptor!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:d5479b77efa78671ce5e092aea5cf7af7606964ff540f30bf422cfec4450a2c7 532
-module meta meta.wasm sha256:5376b3c61a96dbe68ce637254cf80a663218d9fe2bb7e510e15a45a072943124 979 kind=0
-module fn fn.wasm sha256:0916dab4e0012198817c04c9145962909e173037ee92d01a396774e2aa5a5b9b 1019 kind=1 arity=65
+module meta meta.wasm sha256:a272412521aeee91207edbb780aa95b90b05ff07cdd309dafa3b4e9f852f6788 1057 kind=0
+module fn fn.wasm sha256:ecea3c1800555e2e18c300cb63c9abc00c205e93b72e8cf5b262629aad0ee18d 1109 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/register-descriptor!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 12 "\x01register-type!"
 leaf fn 13 "eve.flat.sister/chunk-var"
 leaf fn 14 "\x02:fingerprint"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

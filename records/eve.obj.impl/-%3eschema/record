@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/->schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:45f18abd0997caad906887bab524133b46250f990286063ed3b8bf770552a3c8 177
-module meta meta.wasm sha256:72045401c7894282442b86b250040a1b3619ccc31d8203563a1e917ee20d4dad 656 kind=0
-module fn fn.wasm sha256:d3adb25a586f1bcf5cd406b0d61fcdec32ae08b31264f37ed67b1497960aadba 856 kind=1 arity=65
+module meta meta.wasm sha256:ed1b01d0164e3ac651e4d2e0025aca8ffb4eb48c30b1c671757d19153113edae 735 kind=0
+module fn fn.wasm sha256:27366b2a75e94ffc2cd7f27dcb8d5a270a7d9233e67f3aa48b6d48ee9d6cc9b6 954 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/->schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 9 "\x02:order"
 leaf fn 10 "vs.core/rt-kvmap-own"
 inline eve.obj.impl/create-schema
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

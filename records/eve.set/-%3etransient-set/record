@@ -2,10 +2,10 @@ vs-record 1
 name eve.set/->transient-set
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-order 1005519
-module value value.wasm sha256:8a1776d3a143b7763ba402435f0f0653f24ab36c127fbd0ed528620a92117b18 397 kind=2
-module meta meta.wasm sha256:d59e678c330844d3ebc9767c7829431a3f16f6084e2d5dd05f25e02251093307 620 kind=0
-module fn fn.wasm sha256:90af0247d58ef068b079335a8ca138ed2df79b5b35359352885bedfdf94214c8 1872 kind=1 arity=65
+order 1000000
+module value value.wasm sha256:aa17dfe8c4cb47fedcf61c72a1d2f819496b13f7e2598b0e343dd810173fff5e 475 kind=2
+module meta meta.wasm sha256:f731b4e1e54d7ce8a283b89982fdacb65f8d6573ee33b29876d9979a5ac4441b 698 kind=0
+module fn fn.wasm sha256:ab4eb8d25802619de046c708a20ab45e33706105dbcde2b86888eafb08f472f0 1970 kind=1 arity=65
 leaf value 0 "eve.set/->transient-set"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.set/->transient-set"
@@ -52,4 +52,4 @@ leaf fn 28 "\x02:pending"
 leaf fn 29 "vs.core/rt-kvmap-own"
 leaf fn 30 "vs.core/rt-typed-t"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

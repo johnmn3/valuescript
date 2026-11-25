@@ -2,8 +2,7 @@ vs-record 1
 name clo-7a21cfb87180c1ac
 source vendor/eve/src/eve/digest.cljc
 span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
-order 1011118
-module clo-7a21cfb87180c1ac clo-7a21cfb87180c1ac.wasm sha256:7f6199ce7b88979001be989efe88347765c775b2b5dc68d6fba849dd0bd57229 3399 kind=1 cid=clo-7a21cfb87180c1ac capc=2 argc=1 arity=67
+module clo-7a21cfb87180c1ac clo-7a21cfb87180c1ac.wasm sha256:b57514991336d0be07712cee699d480d4837bdcd68e9ea6c09cb36ead71e9c9f 3558 kind=1 cid=clo-7a21cfb87180c1ac capc=2 argc=1 arity=67
 leaf clo-7a21cfb87180c1ac 0 "eve.digest/F_DIGEST"
 leaf clo-7a21cfb87180c1ac 1 "lookup-value"
 leaf clo-7a21cfb87180c1ac 2 "vs.core/rt-lng-bits"
@@ -14,5 +13,5 @@ leaf clo-7a21cfb87180c1ac 6 "mmap/i32"
 leaf clo-7a21cfb87180c1ac 7 "vs.core/num-bnot"
 leaf clo-7a21cfb87180c1ac 8 "mmap/load-i32"
 leaf clo-7a21cfb87180c1ac 9 "eve.deftype-proto.alloc/-sio-read-i32"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

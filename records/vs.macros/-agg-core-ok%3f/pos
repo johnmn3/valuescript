@@ -1,13 +1,31 @@
 == fn
 vs-pos 1 relative
 b0+23 2 2 13 2 36 vs.macros/-agg-local?
+b0+241 2 -92 96 -92 114 vs.macros/-val-eq
+b0+251 2 2 13 2 36 vs.macros/-agg-local?
+b0+324 2 -91 35 -91 64 vs.macros/-val-eq
+b0+336 2 2 13 2 36 vs.macros/-agg-local?
 b0+552 2 2 8 2 37
-b0+633 2 -11 15 -11 62 or
-b0+635 2 -4 8 -4 53
+b0+633 2 2 3 3 48 and
 b0+719 2 2 43 2 72 vs.macros/-agg-in-strs?
+b0+813 2 -91 13 -91 34 vs.macros/-val-eq
+b0+816 2 2 43 2 72 vs.macros/-agg-in-strs?
 b0+1248 2 2 38 2 73
-b0+1329 2 -4 8 -4 53
+b0+1329 2 -61 24 -61 44
 b0+1415 2 3 13 3 46 vs.macros/-agg-defs-name?
+b0+1460 2 -32 26 -32 52
+b0+1468 2 3 13 3 46 vs.macros/-agg-defs-name?
+b0+1722 2 -42 41 -40 49
+b0+1747 2 3 13 3 46 vs.macros/-agg-defs-name?
+b0+1778 2 -46 34 -46 58
+b0+1783 2 3 13 3 46 vs.macros/-agg-defs-name?
+b0+1852 2 -92 73 -92 95 vs.macros/-val-eq
+b0+1854 2 3 13 3 46 vs.macros/-agg-defs-name?
+b0+1905 2 -39 39 -35 83
+b0+1910 2 3 13 3 46 vs.macros/-agg-defs-name?
+b0+2131 2 -87 38 -87 60 vs.macros/-val-eq
+b0+2143 2 3 13 3 46 vs.macros/-agg-defs-name?
 b0+2149 2 3 8 3 47
-b0+2230 2 -4 8 -4 53
+b0+2230 2 -61 24 -61 44
+b0+2234 2 2 3 3 48 and
 b0+2238 0 0 0 0 0

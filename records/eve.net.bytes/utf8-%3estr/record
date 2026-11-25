@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/utf8->str
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:3e69a1a6be5e28a68c5245d8fd591baa090ec5e6c224b5f8a9e6db3523f4a66d 249
-module meta meta.wasm sha256:f9906b8b3a70747a1f436cac52af21e6c69fe02ecbe68cb55b3819558346e331 722 kind=0
-module fn fn.wasm sha256:ad30fb9f89727f832f7efaf8b8dab1df71cee56ecaa7fac94dd42b8b29c559cc 1527 kind=1 arity=65
+module meta meta.wasm sha256:7ed706c4fe38c9cf56d7915a042039b4bc76dd64b9279b9f3207d58fb472ea25 800 kind=0
+module fn fn.wasm sha256:5604da97d124f117ae4eb6d765791726203b26d48e0004e55e6754da62605fba 1625 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/utf8->str"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 10 "vs.core/num-add"
 leaf fn 11 "conj!"
 inline eve.net.bytes/decode-cp
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

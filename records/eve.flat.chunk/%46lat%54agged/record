@@ -2,12 +2,11 @@ vs-record 1
 name eve.flat.chunk/FlatTagged
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 107
-module value value.wasm sha256:c5e3e6c54f80701f981214da2004986353b3b15a8d0b5281aa6367a573b2a078 417 kind=2
-module meta meta.wasm sha256:ba9540f43e1fb5894a5006fe9a02c913bbdbe784de8e812cbafe1109c9603b51 412 kind=0
-module meta.1 meta.1.wasm sha256:db1370994ae0e00fb40b7477c68d6cda8dc258b1f7f5baa7779126ef1c3124e8 771 kind=0
-module meta.2 meta.2.wasm sha256:d7b3e5c8be6d232f69f0c52cf7915766d849ec24cf2d79b1352763afbd09ae5e 759 kind=0
-module meta.3 meta.3.wasm sha256:f56845a3a242ab347f5232c7377c8cf20a58d727560356283c1f5da8db777390 3464 kind=0
+module value value.wasm sha256:6f82ffa47d020a94b395846361905e089fa41f310ec604a4e43dfcc4efcb5a35 495 kind=2
+module meta meta.wasm sha256:a37ba1c1d1964726406ca1846ecf7b5fcedf9f504d45430f496704c7d91762e6 490 kind=0
+module meta.1 meta.1.wasm sha256:22ea54337edfdd072065f15e1030201e2b3ff95f914093b0f7962b9aef90aa30 849 kind=0
+module meta.2 meta.2.wasm sha256:e3c9ef02901e13b1347051d4c5a1e72e75d4d40fff5cc1180dde3071893a2a6c 837 kind=0
+module meta.3 meta.3.wasm sha256:a3084e2ae017e3b5e00ebfe7fab47244b57273d03619eb49795c078794b8e202 4440 kind=0
 leaf value 0 "eve.flat.chunk/FlatTagged"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -159,7 +158,7 @@ leaf meta.3 103 "clo-db70b1d198f51c65"
 leaf meta.3 104 "keySet"
 leaf meta.3 105 "clo-f681117f044ee371"
 leaf meta.3 106 "values"
-leaf meta.3 107 "clo-588fae06f9c6c0df"
+leaf meta.3 107 "clo-5892f1ef92322afe"
 leaf meta.3 108 "entrySet"
 leaf meta.3 109 "clo-f410dba8e3e22413"
 leaf meta.3 110 "vs.core/rt-kvmap-own"
@@ -177,5 +176,5 @@ inline eve.flat.chunk/entries-hasheq
 inline eve.flat.chunk/map-equiv-of
 inline eve.flat.chunk/node-digest-of
 inline eve.flat.chunk/record-rep-of
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

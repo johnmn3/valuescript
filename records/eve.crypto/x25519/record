@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/x25519
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:c7200cd9f21fe7edd19b7b1b7600cad3b95b00c0e4a5b1997db35b9587f04028 124
-module meta meta.wasm sha256:7fc454976952a353c4d5c97673ed5f7264d8b9044aa1dbde61cd38336228b5a2 784 kind=0
-module fn fn.wasm sha256:4198c9293a7e74276fc409ceb33368de90d436ef6c8d7523133ffd6db3f71939 425 kind=1 arity=66
+module meta meta.wasm sha256:d05354f895fd321bb369d05a2df94f88dcf56a4347f6f7c79c91164bce598903 862 kind=0
+module fn fn.wasm sha256:c7d1636c66e98c27ba0150f5da577f6a661ac3600ba7c8bc42fd0ef41f99a18c 550 kind=1 arity=66
 leaf meta 0 "eve.crypto/x25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 0 "eve.crypto/ED"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:x25519"
 leaf fn 3 "get"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

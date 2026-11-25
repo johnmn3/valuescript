@@ -2,8 +2,7 @@ vs-record 1
 name clo-07bf1e1e0f6c4486
 source vendor/eve/src/eve/set.cljc
 span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-order 1011204
-module clo-07bf1e1e0f6c4486 clo-07bf1e1e0f6c4486.wasm sha256:b7fd3a80939025fcb4ed95cdd33e3dcd59f14b6b3d37b24f2e673fff6f855aab 556 kind=1 cid=clo-07bf1e1e0f6c4486 capc=0 argc=3 arity=67
+module clo-07bf1e1e0f6c4486 clo-07bf1e1e0f6c4486.wasm sha256:7b18eb44f0d8bbe12dd8dd86c27e1fb95775d0ad3e3aafb7e3583fddd9ef3575 716 kind=1 cid=clo-07bf1e1e0f6c4486 capc=0 argc=3 arity=67
 leaf clo-07bf1e1e0f6c4486 0 "\x01eve.set\x00TransientEveHashSet"
 leaf clo-07bf1e1e0f6c4486 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
 leaf clo-07bf1e1e0f6c4486 2 "lookup-value"
@@ -12,5 +11,5 @@ leaf clo-07bf1e1e0f6c4486 4 "\x02:s"
 leaf clo-07bf1e1e0f6c4486 5 "\x02:sio"
 leaf clo-07bf1e1e0f6c4486 6 "\x02:pending"
 leaf clo-07bf1e1e0f6c4486 7 "eve.type-readers/write-tagged!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,12 +1,10 @@
 == fn
 vs-pos 1 relative
-327 2 2 28 2 39 vs.jit.wasm-numtype/env-empty
-329 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
-905 2 2 3 3 50
-907 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
-1010 2 -8 25 -8 62
-1024 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
-1209 2 3 5 3 49
-1211 2 3 27 3 43 vs.jit.wasm-numtype/machine-type
-1316 2 3 5 3 49
-1323 0 0 0 0 0
+b0+11 2 2 28 2 39 vs.jit.wasm-numtype/env-empty
+b0+13 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
+b0+535 2 2 3 3 50
+b0+537 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
+b0+821 2 3 5 3 49
+b0+823 2 3 27 3 43 vs.jit.wasm-numtype/machine-type
+b0+919 2 3 5 3 49
+b0+923 0 0 0 0 0

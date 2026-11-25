@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/fe=
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:e7c9b24a3e372df5d7cbcd247e0071397e63474b23d382aff50ca4d9d3539287 54
-module meta meta.wasm sha256:8abc3fcedd37ede4e39794cab6b7603a695a8fc2d773ccaf26e8b66c4ca4a427 644 kind=0
-module fn fn.wasm sha256:e565afc2651ea7961dec769cba5e1cdcd3c7fa84d6d3ad8eb3ebaf773a6e92f5 408 kind=1 arity=66
+module meta meta.wasm sha256:e3d00539933f62e9b38eaa4d30a8f725dc8e831593c1f4763919ce79a0fcc145 723 kind=0
+module fn fn.wasm sha256:2bc5d91c2ac4554466533521ba3e9866e66c33333fdbe193bc2993502d3bf9f9 533 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/fe="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/pack25519"
 leaf fn 1 "vs.core/num-equals"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

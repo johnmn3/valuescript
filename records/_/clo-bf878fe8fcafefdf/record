@@ -1,0 +1,27 @@
+vs-record 1
+name clo-bf878fe8fcafefdf
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-bf878fe8fcafefdf clo-bf878fe8fcafefdf.wasm sha256:d0515211bb0bee98d43a0904cfcce44f5eba14d6e46890a6427edd5b97b4d610 2559 kind=1 cid=clo-bf878fe8fcafefdf capc=0 argc=3 arity=67
+leaf clo-bf878fe8fcafefdf 0 "eve.core/pr-writer"
+leaf clo-bf878fe8fcafefdf 1 "make-fn-value"
+leaf clo-bf878fe8fcafefdf 2 "write"
+leaf clo-bf878fe8fcafefdf 3 "("
+leaf clo-bf878fe8fcafefdf 4 "str"
+leaf clo-bf878fe8fcafefdf 5 "vs.interop/invoke"
+leaf clo-bf878fe8fcafefdf 6 "eve.core/ISeqable--vs-t--seq"
+leaf clo-bf878fe8fcafefdf 7 "lookup-value"
+leaf clo-bf878fe8fcafefdf 8 "vs.core/rt-ptab-call1"
+leaf clo-bf878fe8fcafefdf 9 "seq?"
+leaf clo-bf878fe8fcafefdf 10 "eve.core/host-seq"
+leaf clo-bf878fe8fcafefdf 11 "*print-length*"
+leaf clo-bf878fe8fcafefdf 12 "vs.core/rt-dyn"
+leaf clo-bf878fe8fcafefdf 13 "vs.core/num-zero?"
+leaf clo-bf878fe8fcafefdf 14 " "
+leaf clo-bf878fe8fcafefdf 15 "..."
+leaf clo-bf878fe8fcafefdf 16 "first"
+leaf clo-bf878fe8fcafefdf 17 "next"
+leaf clo-bf878fe8fcafefdf 18 "vs.core/num-dec"
+leaf clo-bf878fe8fcafefdf 19 ")"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

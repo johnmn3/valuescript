@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/finish-append
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1cb694efff6523cf643f719bad5627860071577b8969812ced38bc627d4fcb2d 994
-module meta meta.wasm sha256:b781fd7391d57401294abe2fbd33e5f96aaf76ba09ad7b1fdb9db32e1b26829d 1055 kind=0
-module fn fn.wasm sha256:51756cdb94c8ce3d5d0863f7c4fd32b79607b4ab2067046ad0d8ddbf94f254d0 7741 kind=1 arity=67
+module meta meta.wasm sha256:c0cf14d1c219247aa93f205bf9abfbb5a61f51a35de518878ef7ba3ad998b127 1133 kind=0
+module fn fn.wasm sha256:bc6bb3c5095cc10e7543c7563cae2a9cba177636c5e9f69ab892369a15ed8e3e 8536 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/finish-append"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,22 +51,24 @@ leaf fn 20 "throw-error"
 leaf fn 21 "wPatchU32"
 leaf fn 22 "wSeek"
 leaf fn 23 "\x02:b"
-leaf fn 24 "vs.core/num-int"
-leaf fn 25 "aget"
-leaf fn 26 "vs.core/num-long"
-leaf fn 27 "vs.core/num-ulong"
-leaf fn 28 "wRaw"
-leaf fn 29 "eve.flat-io/ba-copy-of"
-leaf fn 30 "eve.flat-io/chunk-bytes"
-leaf fn 31 "\x02:syms"
-leaf fn 32 "\x02:shapes"
-leaf fn 33 "\x02:types"
-leaf fn 34 "\x02:decodes"
-leaf fn 35 "\x02:plans"
-leaf fn 36 "cons"
-leaf fn 37 "seq-rest"
-leaf fn 38 "eve.flat.chunk/->Ctx"
-leaf fn 39 "eve.flat.chunk/read-value"
+leaf fn 24 "vs.core/rt-scope-open-mark"
+leaf fn 25 "vs.core/num-int"
+leaf fn 26 "vs.core/num-double"
+leaf fn 27 "aget"
+leaf fn 28 "vs.core/num-long"
+leaf fn 29 "vs.core/num-ulong"
+leaf fn 30 "wRaw"
+leaf fn 31 "eve.flat-io/ba-copy-of"
+leaf fn 32 "eve.flat-io/chunk-bytes"
+leaf fn 33 "\x02:syms"
+leaf fn 34 "\x02:shapes"
+leaf fn 35 "\x02:types"
+leaf fn 36 "\x02:decodes"
+leaf fn 37 "\x02:plans"
+leaf fn 38 "cons"
+leaf fn 39 "seq-rest"
+leaf fn 40 "eve.flat.chunk/->Ctx"
+leaf fn 41 "eve.flat.chunk/read-value"
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-patch-u32
 inline eve.flat-io/buf-pos
@@ -74,4 +76,4 @@ inline eve.flat-io/buf-seek
 inline eve.flat-io/buf-u8
 inline eve.flat-io/u8
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

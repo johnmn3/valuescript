@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Float/floatToRawIntBits
 source src/java/lang/Float.vs
 span sha256:36842e86243092534e6407766331c10c8a35587197c4ada4a838becae426ca23 137
-order 1007092
-module fn fn.wasm sha256:e4e7d4f9941e054a4daefd6b6f00b805d0a6fd0a1b30a00a6f3d686ddc4c91bb 1315 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:62cf4c2b73fb03d7f2b514fd546a337b31cd74f6c933f78f32964a8895ddfc05 1413 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -26,4 +26,4 @@ leaf fn 18 "java.lang.IllegalArgumentException"
 leaf fn 19 "java.lang.Float/round-float"
 leaf fn 20 "java.lang.Float/float-bits"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

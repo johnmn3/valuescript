@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/__form51
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d11ba88bbe3fe5f0e8dc838342f50dd6e4573bf5fded8fb87ef1b5182bbd48a9 88
-module meta meta.wasm sha256:b64505b19019a95a36ff9869f525daccfdd2202a3ec9a3459d4e28eba65bbe04 428 kind=0
-module meta.1 meta.1.wasm sha256:9020150a7a0303dba239099ac50079798c66bc78cecccced31341b5185f36432 697 kind=0
-module meta.2 meta.2.wasm sha256:4660f4efec42d14b31cf20085671bb307b5c5275fd3906aa206f7957f2f429f0 432 kind=0
-module meta.3 meta.3.wasm sha256:7087339065b54a90445c790e01320b7ee82d6cdbeb768ac6a2134887c5f8499f 687 kind=0
+module meta meta.wasm sha256:751071d7d2ada55c6536001fa280f7e1a3690f9b908a6958609528cfec9c0f11 506 kind=0
+module meta.1 meta.1.wasm sha256:7be8f63520384608a2e9697559af43208053a593df1e9b9ee805e8a18b213b50 818 kind=0
+module meta.2 meta.2.wasm sha256:d8777a61a5ba5dd8015acb76b33e65eeacb78ae74051804cbe3591032aa4824c 510 kind=0
+module meta.3 meta.3.wasm sha256:c03d7f3717b4cee13d056e0664c9dda5239604515120632847b599505d0fff3e 808 kind=0
 leaf meta 0 "eve.core/IMeta"
 leaf meta 1 "lookup-value"
 leaf meta 2 "nil"
@@ -38,5 +38,5 @@ leaf meta.3 8 "clo-0a62dd7c668f8d6b"
 leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.3 10 "-meta"
 leaf meta.3 11 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

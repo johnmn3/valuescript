@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/key-bytes+hash
 source vendor/eve/src/eve/map.cljc
 span sha256:903a35ac448df3829bce9a978f2782939b60339ceb6e585fd59cb03eddbaba7c 365
-module meta meta.wasm sha256:fc91c9dd02ea4a8221468a602c68f39e4339fcf05cc57a96b691bd60521a72ce 780 kind=0
-module fn fn.wasm sha256:66041708bd54f3aa607fb69e72b179f8b86c1883584c1f42d5603c87c5ffef5a 792 kind=1 arity=65
+module meta meta.wasm sha256:9d6aec68562ff629a8084de8720d241f167213f77b2075e3b01c689459ce9c7a 858 kind=0
+module fn fn.wasm sha256:8cdaa6e42ed056d43464eb00d4b601a30f0183cdafe05f7d98c0a820449febc6 890 kind=1 arity=65
 leaf meta 0 "eve.map/key-bytes+hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 8 "eve.encoding/cache-put!"
 inline eve.encoding/cache-get
 inline eve.map/serialize-key-bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

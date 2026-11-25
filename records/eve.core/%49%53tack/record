@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IStack
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:4cf8f2b36f01d116be7b661485fba79d62722e58c0855380899f5e58cfb43610 49
-module value value.wasm sha256:b3e7658757a785c125e84a41da121e333e5b62b5d422c37a25df4aed6f438f57 403 kind=2
-module meta meta.wasm sha256:dde83e96cc9d03a992a4caa6bbcc0bc9812ede5e491ebaab024c00c862cef5d4 402 kind=0
-module meta.1 meta.1.wasm sha256:ce6f96c35abb6ea64fb4d6e2c6c0ba8c7af38c614e36e5a161bbe689bc1b60cf 661 kind=0
-module meta.2 meta.2.wasm sha256:185a64979e91c7021d1717449adb774ed82252030ea8ad6a4ee9c6c7fb6cc535 647 kind=0
+module value value.wasm sha256:67f80f17e7a0b1282522727df707c5ce9734189404f33f662de868ba213f1450 481 kind=2
+module meta meta.wasm sha256:ee616577c1c9e1f88887b91fad1483d87cebcaf64a4615fbb956832aef34f562 480 kind=0
+module meta.1 meta.1.wasm sha256:2981736480795a53757738e58f3c0200aa8eef841596f7263a7ec6968b797c5b 740 kind=0
+module meta.2 meta.2.wasm sha256:74669a312376bbd596c6441073d24b618f66fd70097d2347ab2d32fa3dc2d521 726 kind=0
 leaf value 0 "eve.core/IStack"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IStack--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

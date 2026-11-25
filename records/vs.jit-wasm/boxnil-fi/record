@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/boxnil-fi
 source src/vs/jit_wasm.vs
 span sha256:56731ee2b515c6262961d0cc89af75d8dd3c2d3b0880afc7d90045a4e5a0ad85 83
-module fn fn.wasm sha256:80680eadf5de20b6575b4ae42cf976447fcbf263239cb1f021af04f06ea1ac8e 595 kind=1
-leaf fn 0 "_boxNilFi"
+module fn fn.wasm sha256:5c917c1a2327d7b61562228273ceed9d971a30e015e6f02c68a3c7052a0c4615 629 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_boxNilFi"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

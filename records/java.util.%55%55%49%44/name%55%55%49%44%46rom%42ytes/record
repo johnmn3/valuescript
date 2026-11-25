@@ -2,8 +2,8 @@ vs-record 1
 name java.util.UUID/nameUUIDFromBytes
 source src/java/util/UUID.vs
 span sha256:847eb924d6ef947936edae384a0d3d32efe2abfe788c6bc9787eb58ae645e4c2 144
-order 1006832
-module fn fn.wasm sha256:0ab09b1ca22f5ec351e85a3d81c90454346e5c8be338500e86cd9717ee4399cb 560 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:c838fc187ec71117259a677a699bb4aa594f0492d8b768db612ed672b770ac5e 658 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.UnsupportedOperationException"
 leaf fn 2 "\x02:message"
@@ -11,5 +11,5 @@ leaf fn 3 "UUID.nameUUIDFromBytes needs MD5, which is not carried"
 leaf fn 4 "\x02:cause"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "throw-error"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

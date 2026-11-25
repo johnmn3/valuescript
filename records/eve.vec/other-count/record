@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/other-count
 source vendor/eve/src/eve/vec.cljc
 span sha256:8ea712774bdd5f6c4ddb32bda6f32c89ab41951ef68692dd196d13fb9065f3ab 66
-module meta meta.wasm sha256:8fbfa9e2b5c40121c9a628111a421c448964a2f26798d98f6fe226676aabd1ea 693 kind=0
-module fn fn.wasm sha256:2e1b33860e9a23a8eacd87c97eda520063d24405f4c27c3eb575d0cfdd089bde 349 kind=1 arity=65
+module meta meta.wasm sha256:0f310d760f95b2895e04ef7fced6bc18c47eacbedc61b87cd4ae6839141b3e51 772 kind=0
+module fn fn.wasm sha256:62e6113fc69b703c03ee71ba1993265c68aff33084c60871104cc7289c6f3432 447 kind=1 arity=65
 leaf meta 0 "eve.vec/other-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

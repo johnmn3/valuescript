@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Long/numberOfLeadingZeros
 source src/java/lang/Long.vs
 span sha256:e550d987c39ef1843fa8ee322bd75f74a19f0c6adc28d3370343d244e1ae8ab4 394
-order 1007230
-module fn fn.wasm sha256:5c01495ddcc076db413160cff4058401e3dd7fa0a50d73e9eef5550c848728fe 2661 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:7fb439de19728c8aa830d117c01724087e5e5fa580824e25f10de468087b304e 2759 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -28,4 +28,4 @@ leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
 leaf fn 22 "greater-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

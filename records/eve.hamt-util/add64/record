@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/add64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:0cf510d4c3d60d38fee4140d4bad2c6f04d85edc8ef8da9aea571338e548fc80 199
-module meta meta.wasm sha256:e89fccd52587793b22834b1fb2441741569a45831b61084c6ff49896a6046063 763 kind=0
-module fn fn.wasm sha256:1590044d240ace7a10866037b880700e73f5a63e64d1e315d6087c43f867857e 879 kind=1 arity=66
+module meta meta.wasm sha256:ca904113f69d3154bcb9d334053ff1634c3680e9c5cbb065f2027a6bd4b39112 841 kind=0
+module fn fn.wasm sha256:7db4047ab17bee03d25010da51d259232540094a631cdfc407c4bb38a0d109ee 1004 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/add64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-ge"
 leaf fn 5 "vs.core/num-sub"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

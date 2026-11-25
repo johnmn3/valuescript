@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/node-values-size
 source vendor/eve/src/eve/set.cljc
 span sha256:e54736af44f0f567a27e8302171df28e2dd9154592e1d6d6894316841d9ecb77 257
-module meta meta.wasm sha256:f0e3f64ca28f52dcb675da44bd507ca40a44f3c4513d4484be1073cdb4f7a857 774 kind=0
-module fn fn.wasm sha256:e09ad2e3ce717dd4167d133b5c55a25f88fbd0e64503b553324d1af1825323ec 6442 kind=1 arity=68
+module meta meta.wasm sha256:59f752cb4632ff944ab09441b1d8d5c5a0dbd9294292da9bbc78eba9007fb861 852 kind=0
+module fn fn.wasm sha256:f08b34914026358e9aea4a1a047676c57f06cd49abb10bf5b331648e1c991733 6675 kind=1 arity=68
 leaf meta 0 "eve.set/node-values-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,5 +40,5 @@ leaf fn 14 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/skip-value-at
 inline eve.set/values-start-off
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

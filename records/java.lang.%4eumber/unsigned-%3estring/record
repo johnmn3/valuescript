@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Number/unsigned->string
 source src/java/lang/Number.vs
 span sha256:fda949dd5fe90f3c664f788dd40399dbc62a80876f7f46a232b69ea802358bf2 329
-order 1007017
-module fn fn.wasm sha256:253f0d709887d0aace2c5257a86a98c9e6e0f8331aeeb8c39456b38c8ea222b2 3307 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:0c03509627c1cbeaa384674e26e771a6ce95a7807af9dc6e51ec8fa1b3336056 3466 kind=1 arity=67
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-litbits-lo"
@@ -20,5 +20,5 @@ leaf fn 12 "subs"
 leaf fn 13 "cons"
 leaf fn 14 "str"
 leaf fn 15 "apply"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

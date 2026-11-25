@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/watch-remove
 source vendor/eve/src/eve/atom.cljc
 span sha256:69ee61f5ecea5f59f06fe5731cd2d98ff262ac50cb1c01b243714d468e701bae 107
-module meta meta.wasm sha256:d0dbe1bf5fbc127fc7656b43fa1a682e1daa5024d0be03c31b6748a881201143 763 kind=0
-module fn fn.wasm sha256:3295b7a1e8c788b342a8df15ee47ceca59957bc95d3713bc5a8ff4fb2b7a7f8d 339 kind=1 arity=66
+module meta meta.wasm sha256:a232b0867684ca420a1c6d384731f63c0718fc65d7a79d262d456897a7f94d39 841 kind=0
+module fn fn.wasm sha256:8660a7de3b9c987b873b3ced665011385a6de614312755b0c60f18e5678831b7 464 kind=1 arity=66
 leaf meta 0 "eve.atom/watch-remove"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "dissoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

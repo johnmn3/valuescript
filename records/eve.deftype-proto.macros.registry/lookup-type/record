@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.macros.registry/lookup-type
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:a49a05fb4b86922590aeed0eada698b348c900f62aab5937ab408b0b7329f5bd 58
-module meta meta.wasm sha256:3aab9ef69bffa383a788ffeba5e8d2694f375497bdc6999dcecb2e85e4559d53 694 kind=0
-module fn fn.wasm sha256:177d1abc692326561f8879e65d9e36b9d6cf42e9c0e6fe95ca5d89c2db63e9d3 421 kind=1 arity=65
+module meta meta.wasm sha256:f2b5dbc14258cab2d3c39d5c87bc145074997b937a41b36158fbbea1813ccb18 773 kind=0
+module fn fn.wasm sha256:02ed4acff78409da89edbc0a97d7ee2b38759fa9860967189f81778aea746056 519 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/lookup-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf fn 0 "eve.deftype-proto.macros.registry/registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

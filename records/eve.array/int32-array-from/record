@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/int32-array-from
 source vendor/eve/src/eve/array.cljc
 span sha256:41276ea59fff8964eea408869dc9cd68c4eff8f6aac9ad6bca78df60002a5b21 138
-module meta meta.wasm sha256:9c16a2c6d6f8870c348d55b9544eeb38e347d2834e15c151de7b7d57e407705a 780 kind=0
-module fn fn.wasm sha256:6420ae1b93428a6ec38201c24f355eddae2f10e473aa5379a7800397d83df784 365 kind=1 arity=65
+module meta meta.wasm sha256:52e7ae401593a18985b50e178a81888bf2ea997b0da99e810d83c2e5170cab93 858 kind=0
+module fn fn.wasm sha256:55e7e1146533a7747e3de46811e4091528999c486990ab1bd1dc369f2bb9a03a 463 kind=1 arity=65
 leaf meta 0 "eve.array/int32-array-from"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:int32"
 leaf fn 1 "eve.array/eve-array"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

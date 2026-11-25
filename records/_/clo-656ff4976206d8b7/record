@@ -1,0 +1,10 @@
+vs-record 1
+name clo-656ff4976206d8b7
+source src/vs/interop.vs
+span sha256:8121fa962cacfdb2107792ebe67ffb1b2425e69a17e3dccaa25934546561bebd 233
+module clo-656ff4976206d8b7 clo-656ff4976206d8b7.wasm sha256:f422fb06dbd9b5c502bc7bc94eb37bbd870f7c034e7da0ad0a2ae757bc46545a 475 kind=1 cid=clo-656ff4976206d8b7 capc=0 argc=1 arity=65
+leaf clo-656ff4976206d8b7 0 "toString"
+leaf clo-656ff4976206d8b7 1 "vs.interop/invoke"
+leaf clo-656ff4976206d8b7 2 "str"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

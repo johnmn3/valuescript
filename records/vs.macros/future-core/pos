@@ -3,22 +3,14 @@ vs-pos 1 relative
 b0+23 2 2 16 2 48
 b0+29 2 2 7 2 51 vs.macros/-val-eq
 b0+413 2 2 3 7 53
-b0+428 2 4 13 4 35 vs.macros/-sym
+b0+428 2 -4 36 -4 43 vs.macros/-sym
 b0+438 2 4 5 7 52 vs.macros/-list2
 b0+440 2 5 15 5 26 vs.macros/-sym
 b0+450 2 5 7 7 51 vs.macros/-list3
-b0+452 2 6 34 6 41 vs.macros/-vec0
-b0+458 2 -10 3 -3 56
-b0+568 2 -27 23 -27 36
-b0+639 2 -10 3 -3 56
-b0+640 2 6 34 6 41 vs.macros/-vec0
+b0+452 2 -8 9 -8 53 vs.macros/-vec0
 b0+829 2 5 7 7 51 vs.macros/-list3
-b0+831 2 7 34 7 50
+b0+831 2 -3 36 -3 52
 b0+837 2 5 7 7 51 vs.macros/-list3
-b0+899 2 -21 45 -21 54 vs.macros/-vec1
-b0+924 2 5 7 7 51 vs.macros/-list3
 b0+1234 2 4 5 7 52 vs.macros/-list2
-b0+1438 2 -18 23 -18 99
-b0+1442 2 4 5 7 52 vs.macros/-list2
 b0+1625 2 2 3 7 53
 b0+1626 0 0 0 0 0

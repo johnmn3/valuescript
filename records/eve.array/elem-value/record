@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/elem-value
 source vendor/eve/src/eve/array.cljc
 span sha256:ce9ca6588b8f2362e5a8f83cc8dfee60a12390baba9606c935b96c40489cb895 299
-module meta meta.wasm sha256:2f78aecc02ae73bef26f49850a728c6120b350f0d7b8c6bbdcbb0b5b7c79f7ef 884 kind=0
-module fn fn.wasm sha256:e132809342bc1f68a238ff893c80c52d81cf91416d6c69f2917f696652508c38 1975 kind=1 arity=66
+module meta meta.wasm sha256:02ff6e51456dff82fa5a10e19cde93bcc1e642122026fa162d0d3db6dc875765 962 kind=0
+module fn fn.wasm sha256:2fb9be6c079d193a77f4935f09a4c4f905a94826d6045019a4624c5f2709fce4 2100 kind=1 arity=66
 leaf meta 0 "eve.array/elem-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "vs.core/num-neg?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

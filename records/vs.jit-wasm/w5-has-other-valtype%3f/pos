@@ -8,13 +8,12 @@ b0+351 2 3 14 3 29 vs.jit-wasm/-vcount
 b0+517 2 3 9 3 30
 b0+548 2 3 5 5 13
 b0+550 2 -10 9 -10 70 and
-b0+687 2 4 26 4 41 vs.jit-wasm/-vnth
 b0+689 2 -12 12 -12 29 vs.jit-wasm/call-arg
-b0+693 2 4 26 4 41 vs.jit-wasm/-vnth
+b0+693 2 -10 9 -10 70 and
 b0+694 2 -12 33 -12 50 vs.jit-wasm/call-arg
-b0+876 2 4 26 4 41 vs.jit-wasm/-vnth
+b0+876 2 -10 9 -10 70 and
 b0+959 2 -12 3 -10 72
-b0+965 2 4 26 4 41 vs.jit-wasm/-vnth
+b0+965 2 -10 9 -10 70 and
 b0+1477 2 4 19 4 44 vs.jit-wasm/-vnth
 b0+2316 2 4 16 4 50
 b0+2322 2 4 11 4 103 and

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/jvm-read-header-type-byte
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
-order 1008598
-module fn fn.wasm sha256:41d842b8ad62dbf574cc45ab98d0dd01e65367b7fefad2446439b139696bceeb 2851 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:41858ed21ce2d584e6ca7915e01ff17c958cda330abb411af71682654cea17fb 2976 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-mul"
@@ -13,4 +13,4 @@ leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "mmap/i32"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

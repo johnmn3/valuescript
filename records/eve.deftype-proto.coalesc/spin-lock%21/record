@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/spin-lock!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:15c24b88247ab7d67613c0660758c0dea31ec63a7b0d55966fc6b2d4fd451f4a 270
-module meta meta.wasm sha256:02a9de415d70cc0be39134400e98c170607c02efe96c1f1bce913a367e887cf6 932 kind=0
-module fn fn.wasm sha256:a612a7a1380c776eb1c5e4a5bd12ffa4aeecd6936d321bbde4a500fa4ebad5b5 9479 kind=1 arity=69
+module meta meta.wasm sha256:a74bc26a31e887bfdc4e0cd3c25301c9686b10121469d2cdc345e43c27949a84 1010 kind=0
+module fn fn.wasm sha256:14b70c2ea8e1fe306b30170c4091c9212cda2b93935c173a5e301b1cad6d034e 9737 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.coalesc/spin-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,5 +49,5 @@ leaf fn 20 "eve.mem/-cas-i32!"
 leaf fn 21 "vs.core/num-inc"
 leaf fn 22 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/try-lock!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

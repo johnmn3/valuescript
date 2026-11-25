@@ -9,9 +9,9 @@ b0+156 2 4 47 4 76
 b0+179 2 4 38 4 97 vs.macros/-val-eq
 b0+499 2 4 15 4 98 vs.macros/-leg-slab?
 b0+715 2 2 3 57 17
-b0+717 2 -11 65 -11 80
+b0+717 2 5 15 5 60
 b0+807 2 5 24 5 55
-b0+817 2 -11 65 -11 80
+b0+817 2 5 15 5 60
 b0+823 2 2 3 57 17
 b0+825 2 8 15 8 43
 b0+831 2 2 3 57 17
@@ -71,13 +71,15 @@ b0+3616 2 31 54 33 88 vs.macros/-list4
 b0+3618 2 33 62 33 87
 b0+3626 2 31 54 33 88 vs.macros/-list4
 b0+4055 2 30 46 33 89 vs.macros/-list3
+b0+4058 2 -5 61 -4 86 vs.macros/-sym
+b0+4062 2 30 46 33 89 vs.macros/-list3
 b0+4508 2 28 39 33 90 vs.macros/-acc3
 b0+4536 2 27 37 35 52
 b0+4537 2 34 46 34 57 vs.macros/-sym
 b0+4547 2 34 39 35 51 vs.macros/-acc2
 b0+4568 2 27 37 35 52
 b0+4569 2 27 26 39 126 vs.macros/-acc-push
-b0+4572 2 36 45 36 58 vs.macros/-sym
+b0+4572 2 -7 61 -6 91
 b0+4582 2 36 37 39 125 vs.macros/-list4
 b0+4585 2 36 78 36 95 vs.macros/-leg-syms
 b0+4809 2 36 64 36 96 vs.macros/-make-vector
@@ -93,6 +95,10 @@ b0+5361 2 39 99 39 114 vs.macros/-make-map
 b0+5783 2 39 47 39 123 vs.macros/-list4
 b0+6241 2 37 45 39 124
 b0+6242 2 36 37 39 125 vs.macros/-list4
+b0+6245 2 -181 68 -181 84 vs.macros/-leg-in?
+b0+6269 2 36 37 39 125 vs.macros/-list4
+b0+6532 2 -179 65 -178 104 vs.macros/-acc5
+b0+6691 2 36 37 39 125 vs.macros/-list4
 b0+6701 2 27 26 39 126 vs.macros/-acc-push
 b0+6714 2 27 15 41 106 vs.macros/-acc-push
 b0+6717 2 40 34 40 47 vs.macros/-sym

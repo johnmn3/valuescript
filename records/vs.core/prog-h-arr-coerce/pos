@@ -10,7 +10,7 @@ b0+452 2 2 3 12 17 cond
 b0+454 2 3 29 3 47 vs.core/prog-h-arr-num
 b0+704 2 3 17 3 48
 b0+708 2 2 3 12 17 cond
-b0+709 2 4 9 4 16
+b0+709 2 -1 14 0 127 vs.core/prog-h-throwable
 b0+799 2 2 3 12 17 cond
 b0+801 2 4 27 4 45 vs.core/prog-h-arr-num
 b0+1051 2 4 17 4 46

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b930f21dde3238b9
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:2c2717e37f4e8668c14721d1feb94a0a72177cb49d9844d8f24530ac2a41c486 106
+module clo-b930f21dde3238b9 clo-b930f21dde3238b9.wasm sha256:26ae593d650cf1442050fdcb75fe78a3d809b7c4174b19d5b7fc973bcb5f48f2 535 kind=1 cid=clo-b930f21dde3238b9 capc=2 argc=1 arity=67
+leaf clo-b930f21dde3238b9 0 "-empty"
+leaf clo-b930f21dde3238b9 1 "get"
+leaf clo-b930f21dde3238b9 2 "assoc"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

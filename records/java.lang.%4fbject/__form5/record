@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Object/__form5
 source src/java/lang/Object.vs
 span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
-module meta meta.wasm sha256:71afce9e7bf4c9485b12f8b49207d9b490c065553e845a09045aad0aedc38837 712 kind=0
+module meta meta.wasm sha256:b24195ba18d8bb8b74cc9ebe153fca613deee5220406f9f299c49fb5b2f09fbe 852 kind=0
 leaf meta 0 "java.lang.Object"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -18,5 +18,5 @@ leaf meta 11 "vs.interop/register-class!"
 inline java.lang.Object/hex
 inline java.lang.Object/object?*
 inline vs.interop/new-object
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

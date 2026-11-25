@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/kv-pos-parts
 source vendor/eve/src/eve/map.cljc
 span sha256:4f9797dbd6c12fabe5782072cc322ddc630b2fe58c7c245e7c38d0f009798f93 228
-module meta meta.wasm sha256:771cf363b489aa7367bc168dc463c89070b7dbeebcb11db9a94b3fc3bd8dbc0c 911 kind=0
-module fn fn.wasm sha256:b90188035daa2478858df48733ff7943d5a4a9844b1d03ad5553ffba80a5c7e1 10781 kind=1 arity=68
+module meta meta.wasm sha256:1def1a63b473009e4db0889c3709aeda73ea03172b79295b9f2269badacc1713 989 kind=0
+module fn fn.wasm sha256:1fa2b476d20b167f974984cfdeaa5fadd6bbca390d6ec61497dfc264c882b5f1 13326 kind=1 arity=68
 leaf meta 0 "eve.map/kv-pos-parts"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,6 +39,7 @@ leaf fn 10 "vs.core/num-bor"
 leaf fn 11 "vs.core/num-uint"
 leaf fn 12 "vs.core/num-ulong"
 leaf fn 13 "vs.core/num-inc"
+leaf fn 14 "vs.core/num-double"
 inline eve.deftype-proto.alloc/parts-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

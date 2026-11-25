@@ -1,0 +1,12 @@
+vs-record 1
+name clo-58b42d28a55be0ad
+source src/java/util/Arrays.vs
+span sha256:4c8c40beeb7775edcb17f0a804649ffcc265a7a11a1e9766d4913e336bf19d08 54
+module clo-58b42d28a55be0ad clo-58b42d28a55be0ad.wasm sha256:2a7898c848f5f895cec97338024ccd79920979105b4c5ce5b7324ec7b9bed50b 1141 kind=1 cid=clo-58b42d28a55be0ad capc=1 argc=2 arity=67
+leaf clo-58b42d28a55be0ad 0 "compare"
+leaf clo-58b42d28a55be0ad 1 "fn?"
+leaf clo-58b42d28a55be0ad 2 "true?"
+leaf clo-58b42d28a55be0ad 3 "false?"
+leaf clo-58b42d28a55be0ad 4 "vs.interop/invoke"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

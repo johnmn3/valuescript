@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/modmul
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:ae0abc94421eb96358c632a7bf4f2a84b5c7fd3896dba4e7357c2d4ddf66ddef 120
-module meta meta.wasm sha256:afe75a681026620c61a2f9830f157e01e2415e43e33ed03355f4c7d2e83a21ec 803 kind=0
-module fn fn.wasm sha256:e1c4408c92d9a09ef9902d5fa85131189338191d0a4c977300be56b91dcf1e9e 2344 kind=1 arity=67
+module meta meta.wasm sha256:1490ea0e148ce292abdb2fe42aee3331522d5be9fc067689100858d525673ebd 881 kind=0
+module fn fn.wasm sha256:c6f205b267647dfcfb825188056e86704676642a5695012d17897cbc2b3874bb 2503 kind=1 arity=67
 leaf meta 0 "eve.net.portable-crypto/modmul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,5 +39,5 @@ leaf fn 13 "second"
 leaf fn 14 "eve.net.bignum/modmul-limbs"
 leaf fn 15 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/modmul
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

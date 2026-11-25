@@ -2,8 +2,7 @@ vs-record 1
 name clo-baea02fc4934edf3
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:936036f4142be9517f14430cf8874512e3b4a03cd6ac4fd4bfa49d06cb8351b9 465
-order 1010911
-module clo-baea02fc4934edf3 clo-baea02fc4934edf3.wasm sha256:74bca38d4d0a6b1d77a0babdfa91ba4c7b68b666200dfb0a3abf7e2253644f8d 357 kind=1 cid=clo-baea02fc4934edf3 capc=1 argc=2 arity=67
+module clo-baea02fc4934edf3 clo-baea02fc4934edf3.wasm sha256:12dd5c7ca30dfa8159fba54f623142f39c52a3af5a2b2fc7b12cf6a785fbe232 517 kind=1 cid=clo-baea02fc4934edf3 capc=1 argc=2 arity=67
 leaf clo-baea02fc4934edf3 0 "eve.net.ed25519/select"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

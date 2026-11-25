@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/ed25519-scalarmult
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:3e9ad8239df44107ae037a93e236149098f0bca5d319fdc2ad2debeed5b502b7 129
-module meta meta.wasm sha256:68337a21765649a2d5773c4b522a1cffcdf272ddac1fb736b0ceeafe6d8e5d95 819 kind=0
-module fn fn.wasm sha256:68ba51055971af6981ceb9f9321fa86234ba719a5c50fbfc4a6bee53c2c8d017 846 kind=1 arity=66
+module meta meta.wasm sha256:75cd9c55dc82e2d9cca227885d848b806f565dfe45897a47499103901ae07227 897 kind=0
+module fn fn.wasm sha256:6717ff8800ed93fe9eb3f80677b7c337a984b6a3c5417e8dbb8fd7126473b984 971 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/ed25519-scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 9 "vs.core/num-add"
 leaf fn 10 "assoc"
 inline eve.net.ed25519/scalarmult-packed
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d334fef2c96c11ba
+source vendor/eve/src/eve/atom.cljc
+span sha256:42f75fc19b66df3cbd23526375d595b5b9b42bb65535161a7573534cd64b347c 715
+module clo-d334fef2c96c11ba clo-d334fef2c96c11ba.wasm sha256:313353ee5f45afb17c5a0148ea729a6321a16854e619c5369f8ee4ff06c30fcf 708 kind=1 cid=clo-d334fef2c96c11ba capc=3 argc=0 arity=67
+leaf clo-d334fef2c96c11ba 0 "reset!"
+leaf clo-d334fef2c96c11ba 1 "clo-f61b1865c2d9efe9"
+leaf clo-d334fef2c96c11ba 2 "clo-474de94953f003f8"
+leaf clo-d334fef2c96c11ba 3 "try-runtime"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,7 +2,7 @@ vs-record 1
 name eve.tally/drop-one!
 source vendor/eve/src/eve/tally.cljc
 span sha256:6d670da38b73b79e085c7ca5b3e24cd16b2d61bf47304beb5b444f5ec45c7c1e 788
-module meta meta.wasm sha256:78f57b5aa98b345340da850107bfdd60938f6ac7808c55cc0fd1195c07590345 1013 kind=0
+module meta meta.wasm sha256:053a627f08eb6f8bc8a627948932135c8d960bc516a043481bc55baa4d99ddf1 1091 kind=0
 module fn fn.wasm sha256:f2bf26f5f8ea0b6059def32ce6be681ecfab903b1909624798beaf67dd7e4bd8 9031 kind=1 arity=68
 leaf meta 0 "eve.tally/drop-one!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -106,4 +106,4 @@ inline eve.tally/flags
 inline eve.tally/note-touch!
 inline eve.tally/set-flag!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,7 @@ vs-record 1
 name clo-6f8cf575803a3c80
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:391b5a2d723d3fbd9f8861bda041038d605d755ccc41d41cb058bd2e93f86b3c 2039
-order 1011018
-module clo-6f8cf575803a3c80 clo-6f8cf575803a3c80.wasm sha256:e2e7513da0d9934eb7ca52ef8daf6b12ff26d383d64d14e831606596a5188848 624 kind=1 cid=clo-6f8cf575803a3c80 capc=1 argc=2 arity=67
+module clo-6f8cf575803a3c80 clo-6f8cf575803a3c80.wasm sha256:f3e6edd3926c10e933cab7047616c549141d53e816070aad5afbb57d6166f610 784 kind=1 cid=clo-6f8cf575803a3c80 capc=1 argc=2 arity=67
 leaf clo-6f8cf575803a3c80 0 "vs.core/num-add"
 leaf clo-6f8cf575803a3c80 1 "subvec"
 leaf clo-6f8cf575803a3c80 2 "eve.flat.chunk/scan"
@@ -13,5 +12,5 @@ leaf clo-6f8cf575803a3c80 5 "vs.core/num-ulong"
 leaf clo-6f8cf575803a3c80 6 "eve.flat.chunk/CHUNK-TARGET"
 leaf clo-6f8cf575803a3c80 7 "lookup-value"
 leaf clo-6f8cf575803a3c80 8 "vs.core/num-le"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

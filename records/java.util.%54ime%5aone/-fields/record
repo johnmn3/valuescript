@@ -2,8 +2,8 @@ vs-record 1
 name java.util.TimeZone/-fields
 source src/java/util/TimeZone.vs
 span sha256:82c504819a53f022cf3db918248614ef1ddf4ccef8b22c1137d95aec4f9a8544 650
-order 1006715
-module fn fn.wasm sha256:c2485dde4ebb3d3497688c70d75de9de5a3b6fa264498f06a644ec71378d344b 4998 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:d75188d49dcb0f21fc8e548110477ea2e39d0edb5a121dab551cc58e0942b95a 5123 kind=1 arity=66
 leaf fn 0 "quot"
 leaf fn 1 "values-equal"
 leaf fn 2 "number-negative?"
@@ -24,4 +24,4 @@ leaf fn 16 "\x02:days"
 leaf fn 17 "vs.core/rt-kvmap-own"
 leaf fn 18 "vs.core/rt-drop-own"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

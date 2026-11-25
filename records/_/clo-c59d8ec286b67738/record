@@ -1,0 +1,14 @@
+vs-record 1
+name clo-c59d8ec286b67738
+source src/java/util/TimeZone.vs
+span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
+module clo-c59d8ec286b67738 clo-c59d8ec286b67738.wasm sha256:43f4d2939748882b552cd6dd954098f63183af7814d8653f3c5e525955e370f4 648 kind=1 cid=clo-c59d8ec286b67738 capc=0 argc=1 arity=65
+leaf clo-c59d8ec286b67738 0 "\x02:vs-type"
+leaf clo-c59d8ec286b67738 1 "java.lang.UnsupportedOperationException"
+leaf clo-c59d8ec286b67738 2 "\x02:message"
+leaf clo-c59d8ec286b67738 3 "TimeZone.toZoneId (java.time is not carried)"
+leaf clo-c59d8ec286b67738 4 "\x02:cause"
+leaf clo-c59d8ec286b67738 5 "vs.core/rt-kvmap-own"
+leaf clo-c59d8ec286b67738 6 "throw-error"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

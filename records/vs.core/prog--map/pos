@@ -1,19 +1,14 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 7 2 33 vs.core/prog-h-async-iterable?
-b0+131 2 -10 67 -10 74
-b0+183 2 2 7 2 33 vs.core/prog-h-async-iterable?
-b0+192 2 -13 23 -13 34
-b0+210 2 2 7 2 33 vs.core/prog-h-async-iterable?
+b0+11 2 -5 28 -5 46
+b0+97 2 -5 20 -5 47
 b0+297 2 2 3 2 100
 b0+299 2 2 34 2 61
 b0+307 2 2 3 2 100
 b0+308 2 2 62 2 99
-b0+314 2 -18 23 -18 40 vs.core/prog-h-jview
-b0+603 2 -21 13 -21 25
-b0+611 2 -16 17 -14 52
-b0+697 2 -21 13 -21 25
-b0+711 2 -18 23 -18 40 vs.core/prog-h-jview
+b0+314 2 -5 11 -4 94 vs.core/prog-h-jview
+b0+502 2 -18 15 -14 53
+b0+712 2 -5 11 -4 94 vs.core/prog-h-jview
 b0+822 2 2 62 2 99
 b0+830 2 2 3 2 100
 b0+831 0 0 0 0 0

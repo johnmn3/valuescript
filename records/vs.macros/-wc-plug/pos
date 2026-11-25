@@ -1,40 +1,72 @@
 == fn
 vs-pos 1 relative
-b0+56 2 3 14 3 25
-b0+66 2 -4 5 -4 18
-b0+160 2 -3 5 -3 29
+b0+56 2 -6 5 -6 31
+b0+66 2 -5 5 -5 33
+b0+158 2 2 3 13 105 cond
+b0+160 2 4 9 4 37
 b0+252 2 4 5 4 99
 b0+254 2 4 45 4 74
 b0+260 2 4 42 4 77
 b0+354 2 4 38 4 94
 b0+356 2 4 78 4 89 vs.macros/-vec2
+b0+617 2 -49 72 -49 103
+b0+629 2 4 78 4 89 vs.macros/-vec2
 b0+771 2 4 38 4 94
 b0+777 2 4 5 4 99
-b0+783 2 -4 5 -4 18
+b0+783 2 2 3 13 105 cond
 b0+784 2 5 5 5 33
-b0+876 2 -4 5 -4 18
+b0+790 2 -48 80 -48 97
+b0+793 2 5 5 5 33
+b0+876 2 2 3 13 105 cond
 b0+883 2 6 14 6 25
 b0+893 2 6 5 6 32
-b0+985 2 -4 5 -4 18
+b0+985 2 2 3 13 105 cond
 b0+987 2 7 20 7 32 vs.macros/-sym
 b0+997 2 7 12 7 67 vs.macros/-list3
 b0+999 2 7 40 7 51
 b0+1009 2 7 33 7 54 vs.macros/-vec2
+b0+1239 2 -72 38 -72 66 vs.macros/-list2
+b0+1244 2 7 33 7 54 vs.macros/-vec2
+b0+1263 2 -69 61 -69 82 vs.macros/-core-sym
+b0+1272 2 -75 41 -75 90
+b0+1302 2 -69 61 -69 82 vs.macros/-core-sym
+b0+1418 2 7 33 7 54 vs.macros/-vec2
 b0+1426 2 7 12 7 67 vs.macros/-list3
 b0+1428 2 7 55 7 66
 b0+1438 2 7 12 7 67 vs.macros/-list3
+b0+1440 2 -70 46 -69 94 vs.macros/-list4
+b0+1462 2 7 12 7 67 vs.macros/-list3
+b0+1464 2 -66 39 -66 106 vs.macros/-vec2
+b0+1472 2 -67 31 -65 43 vs.macros/-list3
+b0+1542 2 -59 74 -59 95 vs.macros/-core-sym
+b0+1555 2 -67 31 -65 43 vs.macros/-list3
+b0+1730 2 -74 41 -74 99 vs.macros/-list3
+b0+1735 2 -67 31 -65 43 vs.macros/-list3
+b0+1857 2 7 12 7 67 vs.macros/-list3
 b0+1861 2 7 5 7 70 vs.macros/-vec2
-b0+2278 2 -4 5 -4 18
+b0+2172 2 -59 96 -59 125 vs.macros/-list2
+b0+2208 2 7 5 7 70 vs.macros/-vec2
+b0+2245 2 -49 80 -49 97
+b0+2253 2 7 5 7 70 vs.macros/-vec2
+b0+2278 2 2 3 13 105 cond
 b0+2279 2 8 5 8 18 vs.macros/-wc-atom?
-b0+2799 2 -4 5 -4 18
+b0+2425 2 -61 70 -61 99 vs.macros/-list3
+b0+2438 2 8 5 8 18 vs.macros/-wc-atom?
+b0+2667 2 -70 54 -70 65 vs.macros/-sym
+b0+2694 2 8 5 8 18 vs.macros/-wc-atom?
+b0+2725 2 -60 66 -60 83 vs.macros/-core-sym
+b0+2735 2 8 5 8 18 vs.macros/-wc-atom?
+b0+2799 2 2 3 13 105 cond
 b0+2801 2 9 20 9 31 vs.macros/-sym
 b0+2811 2 9 12 9 58 vs.macros/-list4
 b0+2813 2 9 34 9 45
 b0+2823 2 9 12 9 58 vs.macros/-list4
-b0+2825 2 9 46 9 57
+b0+2825 2 -55 31 -55 83 vs.macros/-list2
 b0+2835 2 9 12 9 58 vs.macros/-list4
 b0+3264 2 9 5 9 61 vs.macros/-vec2
-b0+3681 2 -4 5 -4 18
+b0+3420 2 -51 60 -47 65
+b0+3476 2 9 5 9 61 vs.macros/-vec2
+b0+3681 2 2 3 13 105 cond
 b0+3682 2 11 13 11 24
 b0+3692 2 11 5 13 104
 b0+3694 2 12 13 12 26 vs.macros/-wc-sym
@@ -42,18 +74,33 @@ b0+3718 2 11 5 13 104
 b0+3720 2 13 22 13 34 vs.macros/-sym
 b0+3730 2 13 14 13 94 vs.macros/-list3
 b0+3733 2 13 35 13 46 vs.macros/-vec2
-b0+3816 2 -3 5 -3 29
-b0+3822 2 13 35 13 46 vs.macros/-vec2
+b0+3947 2 -74 49 -74 64 vs.macros/-core-sym
+b0+3951 2 13 35 13 46 vs.macros/-vec2
+b0+4008 2 -72 46 -72 63 vs.macros/-core-sym
+b0+4016 2 13 35 13 46 vs.macros/-vec2
 b0+4148 2 13 14 13 94 vs.macros/-list3
 b0+4151 2 13 55 13 66 vs.macros/-sym
 b0+4161 2 13 47 13 93 vs.macros/-list4
 b0+4163 2 13 69 13 80
+b0+4165 2 -61 58 -61 69 vs.macros/-sym
+b0+4169 2 13 69 13 80
 b0+4173 2 13 47 13 93 vs.macros/-list4
 b0+4175 2 13 81 13 92
 b0+4185 2 13 47 13 93 vs.macros/-list4
+b0+4386 2 -70 37 -69 95 vs.macros/-vec2
+b0+4413 2 13 47 13 93 vs.macros/-list4
+b0+4471 2 -68 51 -68 66 vs.macros/-core-sym
+b0+4508 2 13 47 13 93 vs.macros/-list4
 b0+4640 2 13 14 13 94 vs.macros/-list3
+b0+4952 2 -50 62 -48 104
+b0+4959 2 13 14 13 94 vs.macros/-list3
 b0+5093 2 13 7 13 103 vs.macros/-vec2
 b0+5096 2 13 95 13 102
 b0+5130 2 13 7 13 103 vs.macros/-vec2
-b0+5630 2 -4 5 -4 18
+b0+5133 2 -61 40 -58 64 vs.macros/-vec2
+b0+5489 2 -61 78 -61 93 vs.macros/-core-sym
+b0+5495 2 -61 40 -58 64 vs.macros/-vec2
+b0+5507 2 -62 40 -62 52 vs.macros/-sym
+b0+5578 2 -61 40 -58 64 vs.macros/-vec2
+b0+5630 2 2 3 13 105 cond
 b0+5634 0 0 0 0 0

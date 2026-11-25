@@ -2,8 +2,7 @@ vs-record 1
 name clo-c363b26e44f4412e
 source vendor/eve/src/eve/list.cljc
 span sha256:61799815771d1b6e1816f2efd739d4cb043d80a7e55fff7aad8159d81ecb82fb 704
-order 1011211
-module clo-c363b26e44f4412e clo-c363b26e44f4412e.wasm sha256:509800f146e149a8cbaa98106d816b24cd301c070b7d5cdd1f86adc246bece0d 8650 kind=1 cid=clo-c363b26e44f4412e capc=3 argc=0 arity=67
+module clo-c363b26e44f4412e clo-c363b26e44f4412e.wasm sha256:b28e9a2d27dcb489f834de36d67b238d7c1c0c19509360813b7a8153b8492593 8809 kind=1 cid=clo-c363b26e44f4412e capc=3 argc=0 arity=67
 leaf clo-c363b26e44f4412e 0 "eve.list/NODE_VLEN_OFFSET"
 leaf clo-c363b26e44f4412e 1 "lookup-value"
 leaf clo-c363b26e44f4412e 2 "number?"
@@ -29,5 +28,5 @@ leaf clo-c363b26e44f4412e 21 "eve.list/NODE_NEXT_OFFSET"
 leaf clo-c363b26e44f4412e 22 "vs.core/num-dec"
 leaf clo-c363b26e44f4412e 23 "eve.list/list-seq"
 leaf clo-c363b26e44f4412e 24 "cons"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

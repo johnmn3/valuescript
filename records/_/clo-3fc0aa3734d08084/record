@@ -1,0 +1,38 @@
+vs-record 1
+name clo-3fc0aa3734d08084
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-3fc0aa3734d08084 clo-3fc0aa3734d08084.wasm sha256:9beb9e004fedef02164fcfb8b8f4d99da90af2d52dff50229a12fa9b494ffc24 2701 kind=1 cid=clo-3fc0aa3734d08084 capc=0 argc=3 arity=67
+leaf clo-3fc0aa3734d08084 0 "\x02:vs-type"
+leaf clo-3fc0aa3734d08084 1 "java.lang.NullPointerException"
+leaf clo-3fc0aa3734d08084 2 "\x02:message"
+leaf clo-3fc0aa3734d08084 3 "Cannot invoke \"String.length()\" because \"regex\" is null"
+leaf clo-3fc0aa3734d08084 4 "\x02:cause"
+leaf clo-3fc0aa3734d08084 5 "vs.core/rt-kvmap-own"
+leaf clo-3fc0aa3734d08084 6 "throw-error"
+leaf clo-3fc0aa3734d08084 7 "re-pattern"
+leaf clo-3fc0aa3734d08084 8 "string?"
+leaf clo-3fc0aa3734d08084 9 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-3fc0aa3734d08084 10 "replacement"
+leaf clo-3fc0aa3734d08084 11 "\" is null"
+leaf clo-3fc0aa3734d08084 12 "str"
+leaf clo-3fc0aa3734d08084 13 "map?"
+leaf clo-3fc0aa3734d08084 14 "get"
+leaf clo-3fc0aa3734d08084 15 "some?"
+leaf clo-3fc0aa3734d08084 16 "java.lang.CharSequence"
+leaf clo-3fc0aa3734d08084 17 "java.lang.Class"
+leaf clo-3fc0aa3734d08084 18 "values-equal"
+leaf clo-3fc0aa3734d08084 19 "\x02:name"
+leaf clo-3fc0aa3734d08084 20 "vs.interop/class-name-of"
+leaf clo-3fc0aa3734d08084 21 "vs.interop/linearize"
+leaf clo-3fc0aa3734d08084 22 "empty?"
+leaf clo-3fc0aa3734d08084 23 "first"
+leaf clo-3fc0aa3734d08084 24 "rest"
+leaf clo-3fc0aa3734d08084 25 "toString"
+leaf clo-3fc0aa3734d08084 26 "vs.interop/invoke"
+leaf clo-3fc0aa3734d08084 27 "class "
+leaf clo-3fc0aa3734d08084 28 " cannot be cast to class java.lang.String"
+leaf clo-3fc0aa3734d08084 29 "java.lang.ClassCastException"
+leaf clo-3fc0aa3734d08084 30 "clojure.string/replace"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

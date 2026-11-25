@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/EveHashSet-type-id--dispose
 source vendor/eve/src/eve/set.cljc
 span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
-order 1010113
-module fn fn.wasm sha256:41ceb27db87ef8e418426c80d8ebec3292e89f464812a022934991c57fd57c61 2927 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:32624b720f2e73a4731acefaec6b8ef2855c5f6e422ac5d9ce25138d193ae868 3052 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1936406032"
@@ -30,4 +30,4 @@ leaf fn 22 "nth"
 leaf fn 23 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-free!"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

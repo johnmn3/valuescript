@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/live-ptr?
 source vendor/eve/src/eve/atom.cljc
 span sha256:adbe62a487ad866a71d741d4304d382295cda3bd027259927964e7288b6aa57b 87
-module meta meta.wasm sha256:a85c318a6e9d55d47412604fb7648c1b65c1509673fe9b74bbf84f1cfcf5c770 693 kind=0
-module fn fn.wasm sha256:a69afca4072d942e34372e13c79680fb62a49f0dfdba42f05a0dd6f27d5642f9 572 kind=1 arity=65
+module meta meta.wasm sha256:5315f40402cf6ff14dc70c5edabf564cb3d3e873cb56724c314762e53fe4be79 772 kind=0
+module fn fn.wasm sha256:9de592f7722eb3df2bc1fa89d30aaee95084b7004234341b792e87d571fc8647 670 kind=1 arity=65
 leaf meta 0 "eve.atom/live-ptr?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-not-equals"
 leaf fn 3 "eve.atom/CLAIMED_SENTINEL"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

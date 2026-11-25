@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/registration-form
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:8147f8befb387a66a12b1f5738851ad7ec02b9fe986aad505f7d3612593acdc0 319
-module meta meta.wasm sha256:692e050bb8648b19159fa6fb26a2bbe706cc3b52fc719fe3cb7fa78c4bddbca2 917 kind=0
-module fn fn.wasm sha256:704984c2b7e0b09c516e7fdf644609f7acdefdf93560b4c89416c958919825cd 662 kind=1 arity=67
+module meta meta.wasm sha256:c30958e447896431b8cdbbfbc912eb53b58e66e0df2ba78c8966e9ec2bf6e275 995 kind=0
+module fn fn.wasm sha256:b849219f52f938ed197ccfc6da8feac1af1363710e8c54e2a550181166729a0f 821 kind=1 arity=67
 leaf meta 0 "eve.deftype.registry/registration-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,5 +35,5 @@ leaf fn 9 "str"
 leaf fn 10 "\x01quote"
 leaf fn 11 "list"
 inline eve.deftype.registry/qualified-type-key
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

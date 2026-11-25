@@ -2,8 +2,7 @@ vs-record 1
 name clo-481cdd6c1c4c4747
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
-order 1011329
-module clo-481cdd6c1c4c4747 clo-481cdd6c1c4c4747.wasm sha256:711e74d5236e6ee93026ecb12cede51e6a223584030fa754d29710999e9e0091 493 kind=1 cid=clo-481cdd6c1c4c4747 capc=0 argc=1 arity=65
+module clo-481cdd6c1c4c4747 clo-481cdd6c1c4c4747.wasm sha256:2f8248c09a450fdce1ba96a69036783b31407268ac4f351842a30f1e4f646fff 591 kind=1 cid=clo-481cdd6c1c4c4747 capc=0 argc=1 arity=65
 leaf clo-481cdd6c1c4c4747 0 "\x02:class"
 leaf clo-481cdd6c1c4c4747 1 "vs.interop/type-of"
 leaf clo-481cdd6c1c4c4747 2 "str"
@@ -12,5 +11,5 @@ leaf clo-481cdd6c1c4c4747 4 "ex-message"
 leaf clo-481cdd6c1c4c4747 5 "\x02:data"
 leaf clo-481cdd6c1c4c4747 6 "ex-data"
 leaf clo-481cdd6c1c4c4747 7 "vs.core/rt-kvmap-own"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

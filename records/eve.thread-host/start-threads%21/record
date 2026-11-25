@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/start-threads!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:6b9291b1f9cedb814b2fbdbcf65728fcdf907be90178c965444b0b94be223d65 754
-module meta meta.wasm sha256:dbf333b9a0f5ae81f81ee96886cc6fffaa5b1b11936396ed109d2654f51d7b24 715 kind=0
-module fn fn.wasm sha256:2697ccf0c00de7e165e5ba0b9f26ba05150e9a906c4e98601c98513c105e1a8a 2180 kind=1 arity=68
+module meta meta.wasm sha256:34f2a41283859c0575d7a242f72c37985b751d477a387b80fdbbd75c21a6fd4f 793 kind=0
+module fn fn.wasm sha256:ae3b6efc5691685cd74297e9d2980a935d8c6c994f62ec8df8ff3c7da8740980 2437 kind=1 arity=68
 leaf meta 0 "eve.thread-host/start-threads!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,5 +54,5 @@ leaf fn 30 "range"
 leaf fn 31 "mapv"
 inline eve.thread-host/mesh?
 inline eve.thread-host/self
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

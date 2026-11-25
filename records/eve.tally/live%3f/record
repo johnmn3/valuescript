@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/live?
 source vendor/eve/src/eve/tally.cljc
 span sha256:93e478914099806a7214fec141059f0fedec0de8c34c2b56b72fe7cf4a0d5d1b 77
-module meta meta.wasm sha256:c01f4cd50a41af5731c63910d3a0064c8c30fc1260e733357c2079331329a595 687 kind=0
-module fn fn.wasm sha256:f39cf6eaefaf49b36a5d05acbb654ce9d40639df88412a50f65e757b1b9ce8a6 952 kind=1 arity=65
+module meta meta.wasm sha256:3fb628796f228fe3c76774629d6b1706e665ae4a4fb421ec8c05d34fc2755556 766 kind=0
+module fn fn.wasm sha256:e4798c55fb5f7257daea3f2b36580b411d9a8fa1fc505eabbf9297d3e915a1e5 1050 kind=1 arity=65
 leaf meta 0 "eve.tally/live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 5 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf fn 6 "vs.core/num-lt"
 inline eve.deftype-proto.alloc/decode-class-idx
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

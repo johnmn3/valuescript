@@ -2,7 +2,7 @@ vs-record 1
 name eve.hamt-batch/build
 source vendor/eve/src/eve/hamt_batch.cljc
 span sha256:64173f01a8c9b49a78600e5862d08caeddf3e8b09be4e4abfb82d2a2bac529c8 949
-module meta meta.wasm sha256:ea14514aa8dc39039b3d0ffab40029a242c4276f3a5e77a2c81a7c693ee7a26f 1033 kind=0
+module meta meta.wasm sha256:0ee1055080e1d392be24fb8bc26f9f0ad7a4d03b1a5fed40e2d66524ddfc299c 1111 kind=0
 module fn fn.wasm sha256:c1064436ac03ec00c91865d6c21b0d038f695c6d714d945a68151cf9dd351d76 1380 kind=1 arity=68
 leaf meta 0 "eve.hamt-batch/build"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,4 +34,4 @@ leaf fn 7 "nth"
 leaf fn 8 "apply"
 leaf fn 9 "vs.core/num-gt"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

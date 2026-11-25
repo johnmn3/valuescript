@@ -2,8 +2,7 @@ vs-record 1
 name clo-c0721bc140baaabc
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1fa8492f953c985fb2b825d10d38bf35e03bd3a10ff65f0c99cc57d966420e43 208
-order 1011019
-module clo-c0721bc140baaabc clo-c0721bc140baaabc.wasm sha256:5e6a97a4a14812ea3b7a39dc002dd091c99d920ef286b81d070724eb3594fddf 6989 kind=1 cid=clo-c0721bc140baaabc capc=1 argc=1 arity=66
+module clo-c0721bc140baaabc clo-c0721bc140baaabc.wasm sha256:3ac3d6659746b736048e1524604a1d6fcaf5ae45c2a543cf95f55ee55e92bd0e 9246 kind=1 cid=clo-c0721bc140baaabc capc=1 argc=1 arity=66
 leaf clo-c0721bc140baaabc 0 "nth"
 leaf clo-c0721bc140baaabc 1 "vs.core/num-mul"
 leaf clo-c0721bc140baaabc 2 "vs.core/num-add"
@@ -12,20 +11,22 @@ leaf clo-c0721bc140baaabc 4 "vs.core/rt-lng-bits"
 leaf clo-c0721bc140baaabc 5 "eve.flat-io/u32"
 leaf clo-c0721bc140baaabc 6 "eve.flat-io/u16"
 leaf clo-c0721bc140baaabc 7 "vs.core/num-ulong"
-leaf clo-c0721bc140baaabc 8 "vs.core/num-int"
-leaf clo-c0721bc140baaabc 9 "aget"
-leaf clo-c0721bc140baaabc 10 "=="
-leaf clo-c0721bc140baaabc 11 "vs.core/num-inc"
-leaf clo-c0721bc140baaabc 12 "eve.flat-io/varint"
-leaf clo-c0721bc140baaabc 13 "eve.flat-io/chunk-bytes"
-leaf clo-c0721bc140baaabc 14 "vs.core/num-sub"
-leaf clo-c0721bc140baaabc 15 "byte-array"
-leaf clo-c0721bc140baaabc 16 "vs.core/num-lt"
-leaf clo-c0721bc140baaabc 17 "aset"
-leaf clo-c0721bc140baaabc 18 "vs.core/rt-drop-own"
-leaf clo-c0721bc140baaabc 19 "eve.flat.chunk/scalar-len"
-leaf clo-c0721bc140baaabc 20 "eve.flat.chunk/MAGIC"
-leaf clo-c0721bc140baaabc 21 "lookup-value"
-leaf clo-c0721bc140baaabc 22 "eve.codec/eve-bytes->value"
+leaf clo-c0721bc140baaabc 8 "vs.core/rt-scope-open-mark"
+leaf clo-c0721bc140baaabc 9 "vs.core/num-int"
+leaf clo-c0721bc140baaabc 10 "vs.core/num-double"
+leaf clo-c0721bc140baaabc 11 "aget"
+leaf clo-c0721bc140baaabc 12 "=="
+leaf clo-c0721bc140baaabc 13 "vs.core/num-inc"
+leaf clo-c0721bc140baaabc 14 "eve.flat-io/varint"
+leaf clo-c0721bc140baaabc 15 "eve.flat-io/chunk-bytes"
+leaf clo-c0721bc140baaabc 16 "vs.core/num-sub"
+leaf clo-c0721bc140baaabc 17 "byte-array"
+leaf clo-c0721bc140baaabc 18 "vs.core/num-lt"
+leaf clo-c0721bc140baaabc 19 "aset"
+leaf clo-c0721bc140baaabc 20 "vs.core/rt-drop-own"
+leaf clo-c0721bc140baaabc 21 "eve.flat.chunk/scalar-len"
+leaf clo-c0721bc140baaabc 22 "eve.flat.chunk/MAGIC"
+leaf clo-c0721bc140baaabc 23 "lookup-value"
+leaf clo-c0721bc140baaabc 24 "eve.codec/eve-bytes->value"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

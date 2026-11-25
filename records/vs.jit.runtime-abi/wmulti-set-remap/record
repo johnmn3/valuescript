@@ -2,9 +2,8 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-set-remap
 source src/vs/jit/runtime_abi.vs
 span sha256:e3471a4110894586770c2793188d83c5c84f711cb945abef33840ef52740c99d 162
-module fn fn.wasm sha256:8d2d0eee73c73f0c21b4186fa74afdf54639de4c14ea7bb4d32ef4536244e99e 623 kind=1
+module fn fn.wasm sha256:9c6dc4fc83fc004fc6fa8dabce95f46a8a22311a4c65501775c5810a828f96d3 590 kind=1
 leaf fn 0 "vs.jit-wasm/mb-fn-begin"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "vs.jit-wasm/mb-set-remap"
+leaf fn 1 "vs.jit-wasm/mb-set-remap"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

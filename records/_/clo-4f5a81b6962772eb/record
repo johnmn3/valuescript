@@ -1,0 +1,8 @@
+vs-record 1
+name clo-4f5a81b6962772eb
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:a2da2b9aa3852c9541b1200a61bf9e02bff562be372e9956c3bf74b99db15f6a 129
+module clo-4f5a81b6962772eb clo-4f5a81b6962772eb.wasm sha256:0da23e695de51a8b6ba8110b9c7b1d2bf9aa7d4ae283cec771a056fcbeb51973 547 kind=1 cid=clo-4f5a81b6962772eb capc=0 argc=3 arity=67
+leaf clo-4f5a81b6962772eb 0 "vs.core/print-method-mfn"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

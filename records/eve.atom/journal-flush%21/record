@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/journal-flush!
 source vendor/eve/src/eve/atom.cljc
 span sha256:46035826d4e98e2124885a2ea1c0c463a4d6b52ceef1264d6e99f945522ffdb6 3836
-module meta meta.wasm sha256:b3cb55348386e031cc4afc6da619a4270c82a1d8bc109fb5d22951b1d913bed6 1415 kind=0
+module meta meta.wasm sha256:a42d2db283696497d286d8501afca2cb8da5faa35425fe140ff2acb58d065935 1493 kind=0
 module fn fn.wasm sha256:801bcfa51b1b19f7e9e785f32c6efcbaab5aecf99492cff046f8317893591ef0 2829 kind=1 arity=66
 leaf meta 0 "eve.atom/journal-flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -58,4 +58,4 @@ inline eve.atom/now-ms
 inline eve.journal-file/with-journal-lock
 inline eve.mem/-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

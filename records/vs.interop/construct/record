@@ -2,16 +2,16 @@ vs-record 1
 name vs.interop/construct
 source src/vs/interop.vs
 span sha256:b631ebd61fa10eb5ab06e0ffc97dd22e8d2a0d9a0988de6c8127bf90c7ba13b5 282
-order 1000001
-module fn fn.wasm sha256:ba387ccb8f31604381ad26a876c3a825525108daafbe38a792d9cc7ab5e72b83 354 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:9ed1212085e66e6a840d88144bb8040ce92abd1e93744d550abc6a56f199ac8a 358 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:c818a6dec2ba743ab70a1cced864faf25950de80827310bc128b6c54e78e9acf 362 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:753590424359464bb0e2faa2d1f8e8fd272193e465799874bfa407df1ec10639 366 kind=1 arity=68
-module fn.4 fn.4.wasm sha256:d136382072ed57a6601e77c0b20fb992d70f8e9e4bb4b1a55a04db7bc8ed07c3 370 kind=1 arity=69
+order 1000000
+module fn fn.wasm sha256:367471ed2810664f5c1569632b72d700b2dd5f8e179994f7a660062b6376b858 452 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:eb236b01957ee0bc488b18d943347d5f937567460440e017abbbc26ff94c9a55 483 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:30dab9fc1e135ab4bbb7876c13c11b45f4cd8100ee1ce324230bb4438b2a84ed 522 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:526a90a31ecffe40c41ccf381320898bbd8c4f1677767957debf849cf8bf9ae9 600 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:5dfd256728e97f103222c47e3840fc1f829db10bb05e2ac02a1ca39733b8e415 629 kind=1 arity=69
 leaf fn 0 "vs.interop/construct*"
 leaf fn.1 0 "vs.interop/construct*"
 leaf fn.2 0 "vs.interop/construct*"
 leaf fn.3 0 "vs.interop/construct*"
 leaf fn.4 0 "vs.interop/construct*"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

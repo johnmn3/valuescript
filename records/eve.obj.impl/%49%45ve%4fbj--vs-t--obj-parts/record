@@ -2,12 +2,12 @@ vs-record 1
 name eve.obj.impl/IEveObj--vs-t--obj-parts
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6bfbc41ff024e2af05645f22adf3272fd3695c5847fef0432eba8b1c335fec08 182
-order 4
-module value value.wasm sha256:aaeceee9b64c6bff422c1aa25578deb8fa23b639c020c01129622a5dd9aa1856 420 kind=2
-module meta meta.wasm sha256:a8abf6f3954a03240e2ea3a05c5703153fa7611a3030cb53aec662f57fd0b088 424 kind=0
-module meta.1 meta.1.wasm sha256:a90ffb6e0fd226bce6ab88f95429cecaea540574aacba763da44d2581c429021 497 kind=0
-module meta.2 meta.2.wasm sha256:ceba38f208eade0e5fb037d6fcd264a784d70804932ed917b085fa4de09352af 470 kind=0
-module meta.3 meta.3.wasm sha256:f8fcec3fcfe6e8bb35c4e0a2df61e0cd154dbbaf6301a8f3da0496964669fd19 645 kind=0
+order 1
+module value value.wasm sha256:25388ea5dcf034f2f367f3b5a14ca95e5865afd2f1555ba19d0f78242d941837 498 kind=2
+module meta meta.wasm sha256:39214c113d6f6581c61ff737fcdf7f37e7d6ced1f8c464868a89e5d2485abea9 502 kind=0
+module meta.1 meta.1.wasm sha256:b91b7df7643b625bbabbd982ae3d053bae4633748eb3996d5afe5656ca4062ac 599 kind=0
+module meta.2 meta.2.wasm sha256:29278199fa9efcf894483ccfbc9968b33fc5ef54916c73c953bdddd74373e312 548 kind=0
+module meta.3 meta.3.wasm sha256:c3e1860e552337b4655f801f817233a759a1da85171eefce62edd2b1b621fe9d 724 kind=0
 leaf value 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

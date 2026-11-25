@@ -1,0 +1,18 @@
+vs-record 1
+name clo-01f6703d2501a692
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:df4acb4a0c01b0a9a8cf299c0636f1dfc84df916f5fd4e2178a6869735e20d0e 9511
+module clo-01f6703d2501a692 clo-01f6703d2501a692.wasm sha256:6f189b9a31cdcf8b71e8fd21d6372be2f3cf134ee16540a1e69ddbe4081a8e61 1212 kind=1 cid=clo-01f6703d2501a692 capc=0 argc=1 arity=65
+leaf clo-01f6703d2501a692 0 "\x02:type-class"
+leaf clo-01f6703d2501a692 1 "get"
+leaf clo-01f6703d2501a692 2 "\x02:eve-type"
+leaf clo-01f6703d2501a692 3 "vs.core/num-equals"
+leaf clo-01f6703d2501a692 4 "\x02:deftype"
+leaf clo-01f6703d2501a692 5 "\x02:serialized"
+leaf clo-01f6703d2501a692 6 "\x02:vval"
+leaf clo-01f6703d2501a692 7 "\x02:primitive"
+leaf clo-01f6703d2501a692 8 "\x02:ref?"
+leaf clo-01f6703d2501a692 9 "\x02:pointer?"
+leaf clo-01f6703d2501a692 10 "\x02:offset"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

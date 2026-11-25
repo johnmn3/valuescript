@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:42e6884a44bb148caf629725fa2ddb33eb119bfa1e4121691165be2f4fd84103 318
-module meta meta.wasm sha256:633f4027e9a7f79590535d7bac1d2fb6b7119e530d9243c7a49f0492647e5e65 711 kind=0
-module fn fn.wasm sha256:336c8fae8f254642caabe64a017671ba4c2c8a41e9119b2c16c197c02461fd4e 3261 kind=1 arity=65
+module meta meta.wasm sha256:bb516d030a4b99ac4ed69e89a339fb6a8deb92902e2e664ef4734fb1a33ac702 790 kind=0
+module fn fn.wasm sha256:327fe959e1df5fd5289c764dbd17ad39fac9a1cabfcbcecfe927bd2d5e7dc891 3359 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ inline vs.interop/class-of
 inline vs.interop/instance-of?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

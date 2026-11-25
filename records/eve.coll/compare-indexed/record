@@ -2,9 +2,9 @@ vs-record 1
 name eve.coll/compare-indexed
 source vendor/eve/src/eve/coll.cljc
 span sha256:72bbaf32ca04e9e81c21ccb356c1ee3b62ef7246ab570b0fcd196837e93fc208 411
-module meta meta.wasm sha256:88c219a32b5319249f32fd55dc4a45384fba2e453fcfbc7d707c5550225ead7b 838 kind=0
-module fn fn.wasm sha256:78760fbdc9e79cf7f3f9ad8af6133430d44870a4450759d75757654fa9dacec7 832 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:cc2ae78498fe1db3f77778caabe90c3cb566b707124870c75d53fe6298ec3365 895 kind=1 arity=68
+module meta meta.wasm sha256:395e4505854688d53cf6ebbba17d680670b396ad99ab482ddf0f789d1184c0cc 916 kind=0
+module fn fn.wasm sha256:fafd1d839ade88f1c061cf732c5a2da0898271e486b956f4a1909d990a33d878 957 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:d84c96a8e9804d44edce0acfd4851463b4ace5f23a2541651d58acac53de26f7 1128 kind=1 arity=68
 leaf meta 0 "eve.coll/compare-indexed"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,5 @@ leaf fn.1 6 "vs.core/num-lt"
 leaf fn.1 7 "vs.core/num-inc"
 inline eve.core/count
 inline eve.core/nth
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

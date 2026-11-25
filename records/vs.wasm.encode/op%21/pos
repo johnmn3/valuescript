@@ -1,11 +1,17 @@
 == fn
 vs-pos 1 relative
-348 2 2 7 2 15
-441 2 2 3 2 108
-443 2 -6 9 -6 22
-457 2 2 16 2 71 vs.wasm.encode/refuse!
-725 2 2 3 2 108
-726 2 2 93 2 103 vs.wasm.encode/st-mb
-739 2 2 72 2 107
-748 2 2 3 2 108
-749 0 0 0 0 0
+b0+7 2 -6 55 -6 71
+b0+9 0 0 0 0 0
+b0+11 2 2 7 2 15
+b0+101 2 2 3 2 108
+b0+103 2 2 25 2 70
+b0+111 2 2 16 2 71 vs.wasm.encode/refuse!
+b0+299 2 -6 9 -6 22
+b0+307 2 2 16 2 71 vs.wasm.encode/refuse!
+b0+315 2 -5 69 -5 100 vs.wasm.encode/by-type
+b0+331 2 2 16 2 71 vs.wasm.encode/refuse!
+b0+340 2 2 3 2 108
+b0+341 2 2 93 2 103 vs.wasm.encode/st-mb
+b0+351 2 2 72 2 107
+b0+357 2 2 3 2 108
+b0+358 0 0 0 0 0

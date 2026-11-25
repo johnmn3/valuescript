@@ -1,0 +1,40 @@
+vs-record 1
+name clo-b7e688ee1be13f05
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-b7e688ee1be13f05 clo-b7e688ee1be13f05.wasm sha256:19ea5773275fe65706da159debd16d03ca21228c37b740e06d6fdc39a91fb251 3298 kind=1 cid=clo-b7e688ee1be13f05 capc=0 argc=2 arity=66
+leaf clo-b7e688ee1be13f05 0 "java.lang.String/units"
+leaf clo-b7e688ee1be13f05 1 "string?"
+leaf clo-b7e688ee1be13f05 2 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-b7e688ee1be13f05 3 "s"
+leaf clo-b7e688ee1be13f05 4 "\" is null"
+leaf clo-b7e688ee1be13f05 5 "str"
+leaf clo-b7e688ee1be13f05 6 "\x02:vs-type"
+leaf clo-b7e688ee1be13f05 7 "java.lang.NullPointerException"
+leaf clo-b7e688ee1be13f05 8 "\x02:message"
+leaf clo-b7e688ee1be13f05 9 "\x02:cause"
+leaf clo-b7e688ee1be13f05 10 "vs.core/rt-kvmap-own"
+leaf clo-b7e688ee1be13f05 11 "throw-error"
+leaf clo-b7e688ee1be13f05 12 "map?"
+leaf clo-b7e688ee1be13f05 13 "get"
+leaf clo-b7e688ee1be13f05 14 "some?"
+leaf clo-b7e688ee1be13f05 15 "java.lang.CharSequence"
+leaf clo-b7e688ee1be13f05 16 "java.lang.Class"
+leaf clo-b7e688ee1be13f05 17 "values-equal"
+leaf clo-b7e688ee1be13f05 18 "\x02:name"
+leaf clo-b7e688ee1be13f05 19 "vs.interop/class-name-of"
+leaf clo-b7e688ee1be13f05 20 "vs.interop/linearize"
+leaf clo-b7e688ee1be13f05 21 "empty?"
+leaf clo-b7e688ee1be13f05 22 "first"
+leaf clo-b7e688ee1be13f05 23 "rest"
+leaf clo-b7e688ee1be13f05 24 "toString"
+leaf clo-b7e688ee1be13f05 25 "vs.interop/invoke"
+leaf clo-b7e688ee1be13f05 26 "class "
+leaf clo-b7e688ee1be13f05 27 " cannot be cast to class java.lang.String"
+leaf clo-b7e688ee1be13f05 28 "java.lang.ClassCastException"
+leaf clo-b7e688ee1be13f05 29 "count"
+leaf clo-b7e688ee1be13f05 30 "nth"
+leaf clo-b7e688ee1be13f05 31 "values-not-equal"
+leaf clo-b7e688ee1be13f05 32 "greater-or-equal"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

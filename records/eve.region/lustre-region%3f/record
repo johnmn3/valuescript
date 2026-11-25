@@ -2,8 +2,8 @@ vs-record 1
 name eve.region/lustre-region?
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:d4c6adef8fba4dd7a717764fb316c04ebeabe6d3500765d4e40e5e933fdd21fd 129
-module meta meta.wasm sha256:0fad3acc759a3b5efe089306e36308961b563fa84f4aba0cb6eeecc467718683 789 kind=0
-module fn fn.wasm sha256:31ebb19959fa2bfb650fe21b840335142458f3bbc685a818eab379b5a06cb373 329 kind=1 arity=65
+module meta meta.wasm sha256:4ada1c84c565b923ce894496d7778fae97fa4ec4b03cfecf35395c6878861bed 867 kind=0
+module fn fn.wasm sha256:7a210eaa4fd701cf7f0a8c2b7efe6ef4e3ddc4a23047f78082544cab161f2b85 427 kind=1 arity=65
 leaf meta 0 "eve.region/lustre-region?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

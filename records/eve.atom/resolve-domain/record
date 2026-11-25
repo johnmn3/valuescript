@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/resolve-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:043d69bb5ba6109c3720583b4ae8b0c5c0fe2507647888a126fd711c885427ee 397
-module meta meta.wasm sha256:79ea85b77f86ce2fcb8074e203c6e093df58d7aa6b706285b9650fecead9da93 855 kind=0
-module fn fn.wasm sha256:5e4d7a5bf04bb99e1593b188b3d669326e67161fe3c6c8baf276214ad001f9b5 791 kind=1 arity=65
+module meta meta.wasm sha256:830c786a5ab5d2b98d49c54dfc1e1c7c941b5ebeb575f4a2d9f530fc8a1e7255 933 kind=0
+module fn fn.wasm sha256:3456d75633ec63651f430851a67a153c2102028b202ca0ba5de1f26ac1933864 889 kind=1 arity=65
 leaf meta 0 "eve.atom/resolve-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 7 "eve.atom/*global-persistent-atom-domain*"
 leaf fn 8 "lookup-value"
 leaf fn 9 "./eve/"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Number/parse-integral!
 source src/java/lang/Number.vs
 span sha256:9a665e265b9528fa27fb90df69ac7583a66d118bfb35016e18e708c543b4e98e 313
-order 1007019
-module fn fn.wasm sha256:907a1f2f7d409b62e95856af6a9f9fcfa29d565d4eb4234d2fc64a51c0b9cc03 1657 kind=1 arity=70
+order 1000000
+module fn fn.wasm sha256:0438e2814ee377292583bc3779a8869f0f0c0283df6a7db0c3e7054fce516fe1 1940 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NumberFormatException"
 leaf fn 2 "\x02:message"
@@ -26,5 +26,5 @@ leaf fn 18 "values-equal"
 leaf fn 19 "For input string: \""
 leaf fn 20 "\""
 leaf fn 21 "\" under radix "
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

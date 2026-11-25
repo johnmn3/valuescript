@@ -2,8 +2,7 @@ vs-record 1
 name clo-7c2ceacc6537c7dd
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
-order 1011085
-module clo-7c2ceacc6537c7dd clo-7c2ceacc6537c7dd.wasm sha256:7d1639dd4c2cf6680b24403fd82f30fd42058ea1bf93e1c071e59c1e9d160090 12703 kind=1 cid=clo-7c2ceacc6537c7dd capc=4 argc=0 arity=68
+module clo-7c2ceacc6537c7dd clo-7c2ceacc6537c7dd.wasm sha256:b9e6eeaeaa8513df33f61747f28e4b333cef369c398194c7f26cba5bd1a2084d 13772 kind=1 cid=clo-7c2ceacc6537c7dd capc=4 argc=0 arity=68
 leaf clo-7c2ceacc6537c7dd 0 "\x02:vs-lay--1363630886"
 leaf clo-7c2ceacc6537c7dd 1 "vs.core/rt-slot-ref"
 leaf clo-7c2ceacc6537c7dd 2 "\x02:vs-lay-910311519"
@@ -59,19 +58,21 @@ leaf clo-7c2ceacc6537c7dd 51 "ex-info"
 leaf clo-7c2ceacc6537c7dd 52 "throw-error"
 leaf clo-7c2ceacc6537c7dd 53 "wPatchU32"
 leaf clo-7c2ceacc6537c7dd 54 "wSeek"
-leaf clo-7c2ceacc6537c7dd 55 "vs.core/num-int"
-leaf clo-7c2ceacc6537c7dd 56 "aget"
-leaf clo-7c2ceacc6537c7dd 57 "wRaw"
-leaf clo-7c2ceacc6537c7dd 58 "eve.flat-io/ba-copy-of"
-leaf clo-7c2ceacc6537c7dd 59 "eve.flat-io/chunk-bytes"
-leaf clo-7c2ceacc6537c7dd 60 "\x02:syms"
-leaf clo-7c2ceacc6537c7dd 61 "\x02:shapes"
-leaf clo-7c2ceacc6537c7dd 62 "\x02:types"
-leaf clo-7c2ceacc6537c7dd 63 "\x02:decodes"
-leaf clo-7c2ceacc6537c7dd 64 "\x02:plans"
-leaf clo-7c2ceacc6537c7dd 65 "cons"
-leaf clo-7c2ceacc6537c7dd 66 "seq-rest"
-leaf clo-7c2ceacc6537c7dd 67 "eve.flat.chunk/->Ctx"
-leaf clo-7c2ceacc6537c7dd 68 "eve.flat.chunk/read-value"
+leaf clo-7c2ceacc6537c7dd 55 "vs.core/rt-scope-open-mark"
+leaf clo-7c2ceacc6537c7dd 56 "vs.core/num-int"
+leaf clo-7c2ceacc6537c7dd 57 "vs.core/num-double"
+leaf clo-7c2ceacc6537c7dd 58 "aget"
+leaf clo-7c2ceacc6537c7dd 59 "wRaw"
+leaf clo-7c2ceacc6537c7dd 60 "eve.flat-io/ba-copy-of"
+leaf clo-7c2ceacc6537c7dd 61 "eve.flat-io/chunk-bytes"
+leaf clo-7c2ceacc6537c7dd 62 "\x02:syms"
+leaf clo-7c2ceacc6537c7dd 63 "\x02:shapes"
+leaf clo-7c2ceacc6537c7dd 64 "\x02:types"
+leaf clo-7c2ceacc6537c7dd 65 "\x02:decodes"
+leaf clo-7c2ceacc6537c7dd 66 "\x02:plans"
+leaf clo-7c2ceacc6537c7dd 67 "cons"
+leaf clo-7c2ceacc6537c7dd 68 "seq-rest"
+leaf clo-7c2ceacc6537c7dd 69 "eve.flat.chunk/->Ctx"
+leaf clo-7c2ceacc6537c7dd 70 "eve.flat.chunk/read-value"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

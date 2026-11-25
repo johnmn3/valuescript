@@ -2,17 +2,17 @@ vs-record 1
 name eve.flat.sister/IFreezeThaw--vs-t--freeze
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
-order 4
-module value value.wasm sha256:02a54591c842da93b61fa9ce018751f18bf404d750be0839d5a10b5f03847a90 424 kind=2
-module meta meta.wasm sha256:915e5fced7078b7528bbf1a927d026b5a744c7d0d80cb969e2405a666f36ba63 428 kind=0
-module meta.1 meta.1.wasm sha256:3e7cd40411db92e3b8ea1c00cd0f1e8db7ce292b78229a87af7273638376fe1d 501 kind=0
-module meta.2 meta.2.wasm sha256:5c56f9cb5e896b476069648be13e50be20f0de694ca0d58f8fd06e7b18e5b34d 478 kind=0
-module meta.3 meta.3.wasm sha256:e636564f2a27d1914176e08cd6f8af57531685280f128313af269aa5b23f3d45 664 kind=0
-module value.1 value.1.wasm sha256:8bee904e971c988cd4234ecd950fddb2f5404ac1f731302189521287cfe23cff 422 kind=2 fname=eve.flat.sister%2f%49%46reeze%54haw--vs-t--thaw
-module meta.4 meta.4.wasm sha256:44ce70338c3ed8eaf0409feb44d24df5101cf5f74ae740a8fa5e10da3a0139bb 426 kind=0
-module meta.5 meta.5.wasm sha256:d828649a5bec5410ab5d5eb24be26a38f2323b66867f62c0dc09a30ed3358da2 499 kind=0
-module meta.6 meta.6.wasm sha256:03c9c19fd7aa87209754c45ebda7c45c232368f5191c10e28ba0230d231cff17 474 kind=0
-module meta.7 meta.7.wasm sha256:9db0e6f841b496d37b2e368bebe867c83efd189c2a90abd3d1495787e115f24a 641 kind=0
+order 1
+module value value.wasm sha256:118d69ec27742a8a062c12167d4d7a486aeaf4068cbc88a262d283f7079c7892 502 kind=2
+module meta meta.wasm sha256:7b3ddd51be2bfcff48fa0830accb31b5591fdb56d80759ed72de061489904f1f 506 kind=0
+module meta.1 meta.1.wasm sha256:0d6378e88c43a6ecff50ba989d0b9027c9f292444e92a9d00c12c2ab77d0a67d 603 kind=0
+module meta.2 meta.2.wasm sha256:fae85c13ae7d4a530bb7fee4e199071deebaae837e5f95e142fa1ffcadc5ddd2 556 kind=0
+module meta.3 meta.3.wasm sha256:0f30ef52bc884fa153f88bd60bd62a286719fb7152c2cdaf310d9fa2677ea6f5 743 kind=0
+module value.1 value.1.wasm sha256:1d68059d33b2f9e12ab9c1dfe2d3462d407aa82f6845fb13a7eee99c25287aa5 500 kind=2 fname=eve.flat.sister%2f%49%46reeze%54haw--vs-t--thaw
+module meta.4 meta.4.wasm sha256:818e9cde7a29275c0ae7432aacecea6c283bdb0506d8b456f4d67b152a67dde1 504 kind=0
+module meta.5 meta.5.wasm sha256:2002e90e25488264602d6355b0a65ef932f9d514d4e73ce0e1f0219d3a425134 601 kind=0
+module meta.6 meta.6.wasm sha256:4e815c407d68cb2c39827e8e417b17a9826854b5272071dbe2607597309b7730 552 kind=0
+module meta.7 meta.7.wasm sha256:e9e9f00e27f2d17c7208cf70c54e07d200afaff5c67c52e721c222aefc6a38b8 720 kind=0
 leaf value 0 "eve.flat.sister/IFreezeThaw--vs-t--freeze"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -70,5 +70,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

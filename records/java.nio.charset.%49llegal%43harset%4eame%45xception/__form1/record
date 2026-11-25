@@ -2,12 +2,12 @@ vs-record 1
 name java.nio.charset.IllegalCharsetNameException/__form1
 source src/java/nio/charset/IllegalCharsetNameException.vs
 span sha256:ece002686b92dc67533d64aac02dd44c735b7cf3a0adb665016490940296d9a8 127
-module meta meta.wasm sha256:e4b8c7765edc04759bfe87468e5bf7a5902790f88cc0461909497f325a170351 514 kind=0
+module meta meta.wasm sha256:746d8d82de1069cfbd1a42104dd319c7bcacd3d2fb069a5a4a781eee8e4eabe3 592 kind=0
 leaf meta 0 "java.nio.charset.IllegalCharsetNameException"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
 leaf meta 3 "java.lang.IllegalArgumentException"
 leaf meta 4 "zipmap"
 leaf meta 5 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -58,11 +58,11 @@ b0+2250 2 -18 90 -18 108 vs.analyzer/mx-list-from
 b0+2339 2 5 62 5 79
 b0+2347 2 -18 90 -18 108 vs.analyzer/mx-list-from
 b0+2436 2 -4 84 -4 100
-b0+2444 2 -92 18 -92 32
+b0+2444 2 -25 63 -25 127 vs.analyzer/accumulator-2
 b0+2533 2 5 98 5 113
-b0+2541 2 -92 18 -92 32
+b0+2541 2 -25 63 -25 127 vs.analyzer/accumulator-2
 b0+2630 2 6 7 6 31
-b0+2638 2 -92 18 -92 32
+b0+2638 2 -25 63 -25 127 vs.analyzer/accumulator-2
 b0+2640 2 -18 90 -18 108 vs.analyzer/mx-list-from
 b0+2644 2 -5 100 -5 110
 b0+2646 2 -4 7 -4 18

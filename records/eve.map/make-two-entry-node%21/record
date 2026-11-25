@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/make-two-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:835e58c8123ad8526c8e5ae2a9b3a71f9aafa360cfceb7f80936d4c0672344ba 762
-module meta meta.wasm sha256:7b9c9824ef4be4309e79040f29c62ca24c5ffbe9b59e98b33a4af0e831c9d35c 948 kind=0
-module fn fn.wasm sha256:46e7f95f1515a0ed0854fa08cdae3396a8450781c0190329575508fab2d5a27d 26121 kind=1 arity=72
+module meta meta.wasm sha256:808af44e2cfa9a5675597128d6a32c25509c3ed107c12e60eef253050acac00f 1026 kind=0
+module fn fn.wasm sha256:3b43502f13df3d4c5c4aa392995e28d46b2770677294a6874b70a1c2100aeaa5 26402 kind=1 arity=72
 leaf meta 0 "eve.map/make-two-entry-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,5 +59,5 @@ inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

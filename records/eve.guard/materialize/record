@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/materialize
 source vendor/eve/src/eve/guard.clj
 span sha256:840bba8864e53248a0518a5ee1e84d083b38a7e9a4346c08755c5b19423c0b0a 124
-module meta meta.wasm sha256:6b6ec46ee380a7f6c4f13b15ca59d0babdfd50fee78e3c868e6173e3a47d10cc 770 kind=0
-module fn fn.wasm sha256:ae5cdff1fdf610cad71db8eae21bc88a80b007ac899f623f323d6a95ec5a0c88 362 kind=1 arity=65
+module meta meta.wasm sha256:fa4f7a547e724c908847b4b6f1b6a8b28963cacbcaab2f9af4db73ba00bd1cd2 848 kind=0
+module fn fn.wasm sha256:361279ae8a51b0441aab6c929bf87b894c5c99393a34a5049a24fda0df9a15cd 460 kind=1 arity=65
 leaf meta 0 "eve.guard/materialize"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.deftype-proto.data/eve->clj"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IHash--vs-t--hash
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:1b5a57c5305d6c01e74408d18086063c5adba0e2244085987892c6c2633255c9 31
-order 4
-module value value.wasm sha256:0f364ee4bbc7456238212d77c08477d1e5bd6f07d8dd7e7e8727aac2fd369157 409 kind=2
-module meta meta.wasm sha256:dffdcd66217185a5ba55827be1cc5f2d9e33d9064566154aadc01d676e60b8d6 413 kind=0
-module meta.1 meta.1.wasm sha256:e0e67b1ee2dd1cc168bb023908a7d09ef700ba53ab95adce536662a90620fa04 486 kind=0
-module meta.2 meta.2.wasm sha256:352da44b28418ed65d0035b7f1224db833412d92af540033e79000b7e93f0e3f 448 kind=0
-module meta.3 meta.3.wasm sha256:f1095124226fbe30aec444615a3d6f24f8e0cf2630fd7cddcf809fa8189690e8 627 kind=0
+order 1
+module value value.wasm sha256:704186181a20cb2edceac8260321135e1587745cc47dd212a9004f4bcaa03c20 487 kind=2
+module meta meta.wasm sha256:0fe13480be81dddec7f2747645ee57f91ce81790b954c3a8012bbc44de8a9425 491 kind=0
+module meta.1 meta.1.wasm sha256:7c8ca4141addb968c81f6284e06504ee18ed013aaacfb4f9649040d6f6bad07f 588 kind=0
+module meta.2 meta.2.wasm sha256:47839bfada669b44e52853152cad52c3950b33c5675e193971b3a988e4c98ec1 526 kind=0
+module meta.3 meta.3.wasm sha256:2c001e1b975f7d9106e9b8b9aa4f001d90ab71e874fd2f273d0b600ce0eae947 706 kind=0
 leaf value 0 "eve.core/IHash--vs-t--hash"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,16 +2,16 @@ vs-record 1
 name clo-7279ca35f0e9ab60
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
-order 1011314
-module clo-7279ca35f0e9ab60 clo-7279ca35f0e9ab60.wasm sha256:048b8a5b1014146f5db3ed66ec6e4dfb92fd94b863c8dbe2668e1e46a315a98a 634 kind=1 cid=clo-7279ca35f0e9ab60 capc=2 argc=1 arity=67
-leaf clo-7279ca35f0e9ab60 0 "\x02:name"
-leaf clo-7279ca35f0e9ab60 1 "\x02:class"
-leaf clo-7279ca35f0e9ab60 2 "vs.core/prog-h-fieldable?"
-leaf clo-7279ca35f0e9ab60 3 "\x02:fields"
-leaf clo-7279ca35f0e9ab60 4 "vs.core/prog-h-dot-get"
-leaf clo-7279ca35f0e9ab60 5 "fields"
-leaf clo-7279ca35f0e9ab60 6 "get"
-leaf clo-7279ca35f0e9ab60 7 "eve.flat.chunk/field-class"
-leaf clo-7279ca35f0e9ab60 8 "vs.core/rt-kvmap-own"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+module clo-7279ca35f0e9ab60 clo-7279ca35f0e9ab60.wasm sha256:090349d24480f6991e9e797583f83ed1e889e2792e3117aa2f4346133eb72351 827 kind=1 cid=clo-7279ca35f0e9ab60 capc=2 argc=1 arity=67
+leaf clo-7279ca35f0e9ab60 0 "vs.core/rt-scope-open-mark"
+leaf clo-7279ca35f0e9ab60 1 "\x02:name"
+leaf clo-7279ca35f0e9ab60 2 "\x02:class"
+leaf clo-7279ca35f0e9ab60 3 "vs.core/prog-h-fieldable?"
+leaf clo-7279ca35f0e9ab60 4 "\x02:fields"
+leaf clo-7279ca35f0e9ab60 5 "vs.core/prog-h-dot-get"
+leaf clo-7279ca35f0e9ab60 6 "fields"
+leaf clo-7279ca35f0e9ab60 7 "get"
+leaf clo-7279ca35f0e9ab60 8 "eve.flat.chunk/field-class"
+leaf clo-7279ca35f0e9ab60 9 "vs.core/rt-kvmap-own"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

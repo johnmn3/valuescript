@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IComparable--vs-t--compare
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c42c37c07c10fa2fa3b86da274ea0c5bfec44546300bbc2eb6c53fc527b64f9 42
-order 4
-module value value.wasm sha256:9b69fc4e9be016515684e32fe69abf0cb1eec3b0f53d13c4a5bfb4c1014758ad 418 kind=2
-module meta meta.wasm sha256:d9be1ab07f49ec0349beec5bb9465dafaf31c3da587f5896929e1723e39a7172 422 kind=0
-module meta.1 meta.1.wasm sha256:a669463cbb9ad04b2addd58ff48a1d19681e3da323029b85d4de589963b26811 495 kind=0
-module meta.2 meta.2.wasm sha256:d808f43b84eb78343fb1c749890b8486e4b3dcb8aa7af616cd1fe5d2b96ca683 466 kind=0
-module meta.3 meta.3.wasm sha256:9373a643112018c6606f9ccc07c69aec04ab0056836f0efac86559c7c78db257 652 kind=0
+order 1
+module value value.wasm sha256:c153b7f28a418089091830f1ff21338ca52f9bb6ad3fa63ad3cfe30347260a9f 496 kind=2
+module meta meta.wasm sha256:fe3f4d6b1c6861da120d940b402cfc0f12a1e597c1be637d184ead75accd268d 500 kind=0
+module meta.1 meta.1.wasm sha256:ecff21a15ac1fb98884f4642cafc8dcdbcf410f328531ba1918b8125bb0ab9a4 597 kind=0
+module meta.2 meta.2.wasm sha256:ea692c4158c74a870227540edc790cf2d1358f52e40d0882a4beef345a3fb9f4 544 kind=0
+module meta.3 meta.3.wasm sha256:5ad38760fcb46d87951722ac2597e700700f3a4e68c120844ea07d1ffd858c31 731 kind=0
 leaf value 0 "eve.core/IComparable--vs-t--compare"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -37,5 +37,5 @@ leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "list"
 leaf meta.3 12 "merge"
 leaf meta.3 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

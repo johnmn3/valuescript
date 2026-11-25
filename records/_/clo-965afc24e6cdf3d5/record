@@ -1,0 +1,12 @@
+vs-record 1
+name clo-965afc24e6cdf3d5
+source src/java/util/Collections.vs
+span sha256:09353131d7893a4418a853262cb521e9838bcec152f06de31e3e718a75da9e73 233
+module clo-965afc24e6cdf3d5 clo-965afc24e6cdf3d5.wasm sha256:55365ee0abd7ab2b63f8085df723976f7130f8498e87fcbecdaeb1d4f66753bc 1288 kind=1 cid=clo-965afc24e6cdf3d5 capc=2 argc=2 arity=68
+leaf clo-965afc24e6cdf3d5 0 "compare"
+leaf clo-965afc24e6cdf3d5 1 "fn?"
+leaf clo-965afc24e6cdf3d5 2 "true?"
+leaf clo-965afc24e6cdf3d5 3 "false?"
+leaf clo-965afc24e6cdf3d5 4 "vs.interop/invoke"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

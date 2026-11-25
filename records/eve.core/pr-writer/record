@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/pr-writer
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d8b4f8fb18c50bd766d7be079fa9148628c5bb00df4bed1687a45dcd1ea3b567 49
-module meta meta.wasm sha256:dacb3aa280b5f3c46331920d712378f884d0ed284002de26a075d946518121de 667 kind=0
-module fn fn.wasm sha256:155a70699b7c913f5bb13505af469476b92663cd9e5f99a8eaef34c27f5bb09c 428 kind=1 arity=67
+module meta meta.wasm sha256:8791dc56111ed9ad79c8c925a702e861672f9aa5b3b3036141be14424d98d9c0 746 kind=0
+module fn fn.wasm sha256:f9a52f38f557bac4f942162867232368a84c2acaf8a2a51282a180b9e0321971 588 kind=1 arity=67
 leaf meta 0 "eve.core/pr-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf fn 0 "eve.core/IPrintWithWriter--vs-t--pr-writer"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"
 inline eve.core/-pr-writer
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,14 +2,12 @@
 vs-pos 1 relative
 b0+15 2 5 11 5 31
 b0+51 2 5 3 17 33
-b0+53 2 -1 18 -1 77
+b0+53 2 6 14 6 50 vs.wasm.backend/d-emit-jstype-host-leg
 b0+149 2 5 3 17 33
 b0+151 2 7 14 11 23
-b0+156 2 -1 32 -1 76 vs.wasm.backend/d-host-operand
-b0+160 2 7 14 11 23
-b0+181 2 -1 95 -1 108
+b0+181 2 8 20 8 46
 b0+183 2 8 25 8 45
-b0+189 2 -1 95 -1 108
+b0+189 2 8 20 8 46
 b0+220 2 8 16 11 22
 b0+222 2 9 54 9 74
 b0+277 2 9 26 9 75 vs.wasm.backend/d-eq-emit-word-eq

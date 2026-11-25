@@ -63,10 +63,6 @@ b0+2106 2 15 17 17 25
 b0+2108 2 16 22 16 41 vs.analyzer/agg-tail-str
 b0+2356 2 16 61 16 86 vs.analyzer/agg-defn-tail-from
 b0+3047 2 16 42 16 87 vs.analyzer/agg-tail-str
-b0+3224 2 -86 83 -86 106
-b0+3233 2 16 42 16 87 vs.analyzer/agg-tail-str
-b0+3265 2 -86 50 -86 73
-b0+3274 2 16 42 16 87 vs.analyzer/agg-tail-str
 b0+3296 2 16 19 16 88
 b0+3300 2 15 17 17 25
 b0+3306 2 14 15 18 23

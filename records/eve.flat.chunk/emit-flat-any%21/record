@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/emit-flat-any!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8daacdbf5595ddd400962626d1cc7a043e33c8a9d882ad7ff4ba9378b1df3d5c 946
-module meta meta.wasm sha256:1bf505a8bc5fa4baf6c5da80cda54d9a392382c8701e26b6f48545fd95562e41 794 kind=0
-module value value.wasm sha256:e2f049601b7eccb36877d9c101d999f8b9b20eff2d0e676e05d4289a8e7afe20 403 kind=2
-module meta.1 meta.1.wasm sha256:72978fe907757ccc46d09a85f14404dc9942211b696875265077e442c46f09cd 632 kind=0
-module fn fn.wasm sha256:f883a047f942403e5d2189d54a564c46679631f01df9d8f2d168d0d00573dc24 4176 kind=1 arity=66
+module meta meta.wasm sha256:23637a5b4c8e1cf476aa75a38bb41dc5b3cb4642cc36e91aa6781f81033cce95 872 kind=0
+module value value.wasm sha256:b86d381ba8e2a1e12b687b119df93ce46fbaf0db23372d9453eefff1cd1959f1 481 kind=2
+module meta.1 meta.1.wasm sha256:622c62d2fe2d46687a21c850c33733987baa7c29bf015b8fdbbd360d49062aab 710 kind=0
+module fn fn.wasm sha256:b2c02488540de7338013f5d6e0c15d972cccb4284f914fbadda9f9abcd134900 4301 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-flat-any!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,4 +76,4 @@ inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

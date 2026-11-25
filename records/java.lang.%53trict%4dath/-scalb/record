@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.StrictMath/-scalb
+source src/java/lang/StrictMath.vs
+span sha256:d32804f85561c923bb8768568ce6c678ae60c79fde2aab8c6a8e1d02bee62e2d 590
+order 1000000
+module fn fn.wasm sha256:b782ec65740bfd7c0cf07b5f331bbc4ea289e373dfcbf362a23e325d5566bd99 2354 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "NaN?"
+leaf fn 2 "rem"
+leaf fn 3 "less-than"
+leaf fn 4 "java.lang.StrictMath/-pow2"
+leaf fn 5 "java.lang.StrictMath/-nz"
+leaf fn 6 "lookup-value"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

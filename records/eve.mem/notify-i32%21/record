@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/notify-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:85d9467f10aa0a87001d1ac2c94cf12ba21b438e21d58e3b1df524a47d90eeb8 75
-module meta meta.wasm sha256:09fbaa6ded14d58b250b254a4d5c15fb500e3eed7ab0de9f6517b8bda6c61dfc 673 kind=0
-module fn fn.wasm sha256:a92f660ca2f7d765ec31b223ab948d6b3f774742fb4fb1608b1ae9e618be60b5 423 kind=1 arity=67
+module meta meta.wasm sha256:b84c4475fca85794154834ccc31c63ae4cc7d16a5aa7b6e85192ec3718138ec5 752 kind=0
+module fn fn.wasm sha256:6574c98a14cec80f7cb81a88f276aac8b13c7a590da168105e979719e98e2357 583 kind=1 arity=67
 leaf meta 0 "eve.mem/notify-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf fn 0 "eve.mem/IMemRegion--vs-t--notify-i32!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"
 inline eve.mem/-notify-i32!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

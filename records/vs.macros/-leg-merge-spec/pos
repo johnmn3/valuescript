@@ -5,8 +5,9 @@ b0+25 2 2 53 2 72 vs.macros/-acc1
 b0+37 2 2 34 2 75
 b0+43 2 2 15 2 78
 b0+49 2 2 3 2 79 vs.macros/-make-list
-b0+235 2 -1 32 -1 50 vs.macros/-acc-from
-b0+239 2 2 3 2 79 vs.macros/-make-list
-b0+320 2 -5 63 -5 74 vs.macros/-acc-push
-b0+375 2 2 3 2 79 vs.macros/-make-list
+b0+241 2 -2 33 -2 47
+b0+249 2 -2 7 -2 48
+b0+320 2 0 5 0 27 vs.macros/-acc-onto
+b0+375 2 -2 7 -2 48
+b0+414 2 2 3 2 79 vs.macros/-make-list
 b0+422 0 0 0 0 0

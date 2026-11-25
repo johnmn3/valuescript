@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/hamt-seq
 source vendor/eve/src/eve/set.cljc
 span sha256:12f4fff170140bbeb9ac93f57a80d552cfbb1cf456fb12531d04d1e500156fa8 196
-module meta meta.wasm sha256:c9a5d2b31c6ac02c6343a7cc78ebd69715b1ef25111e4a4ecf28ea37acacd558 714 kind=0
-module fn fn.wasm sha256:199908e55ffa19146e9a014f88634d6df98bce7cfe5cab9a027e0a5ff93665f3 555 kind=1 arity=66
+module meta meta.wasm sha256:8b1f9c2e7ff36e3a54600b0fd797272e5593c6e72095d2e508329124f3c94c79 792 kind=0
+module fn fn.wasm sha256:b9b17ed8a7b9c273bf0870447e15ddb27cb6fc86055a7a3dfa6a6c44b546ee86 705 kind=1 arity=66
 leaf meta 0 "eve.set/hamt-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 4 "eve.set/hamt-val-reduce"
 leaf fn 5 "deref"
 leaf fn 6 "persistent!"
 leaf fn 7 "seq"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

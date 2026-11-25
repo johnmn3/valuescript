@@ -3,7 +3,7 @@ name vs.interop/find-method*
 source src/vs/interop.vs
 span sha256:962f0aea4e9454951243138113cbf4aa2a4d6446876ef9646da676b69eff8647 315
 order 1000000
-module fn fn.wasm sha256:c579b74aa76b9b3a26fd5f9537faa12f9f571e19d31f9eef663ec454d32ea73c 1370 kind=1 arity=66
+module fn fn.wasm sha256:2c7a54bdd57363733085c045ef6d1ff3cba5eb1931dba3d98e2774d9a69982e9 1495 kind=1 arity=66
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "empty?"
 leaf fn 2 "first"
@@ -18,4 +18,4 @@ leaf fn 10 "merge"
 leaf fn 11 "\x02:methods"
 leaf fn 12 "rest"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

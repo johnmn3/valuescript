@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/hold-one!
 source vendor/eve/src/eve/tally.cljc
 span sha256:133bb5155d807a5710c8c95bde4fa5bb31cac5649105a9570608bc790478a795 1579
-module meta meta.wasm sha256:26cc40127d6d386d523b5cd98012b49e5d597432d018db97204f13822cfbe1db 1106 kind=0
-module fn fn.wasm sha256:7ab555ff2213859f0249eb6b301bd3e8a981ef1b881c26ee4066b0901e17ebdf 12921 kind=1 arity=67
+module meta meta.wasm sha256:a37d47cf8838c808f2d5b52e5d375aaa7be892669850112a3536db23d90041cf 1184 kind=0
+module fn fn.wasm sha256:854b04165b552e149f7883e7aeec5b469e2be54132dca4b2fc567fe7081d42c3 12922 kind=1 arity=67
 leaf meta 0 "eve.tally/hold-one!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -117,4 +117,4 @@ inline eve.tally/flags
 inline eve.tally/note-touch!
 inline eve.tally/set-flag!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

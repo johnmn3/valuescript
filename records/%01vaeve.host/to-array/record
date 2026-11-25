@@ -2,7 +2,6 @@ vs-record 1
 name vaeve.host/to-array
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
-order 60
 module meta meta.wasm sha256:2fc79584d506265d5161f51ea458be90b9c3f92a7d845ca8f6d95311be50c96e 541 kind=0
 module meta.1 meta.1.wasm sha256:21230813ffa2ad5a9f41348f3c8404befb4256f2966305936d06ed545adfa6be 760 kind=0
 module meta.2 meta.2.wasm sha256:2fc79584d506265d5161f51ea458be90b9c3f92a7d845ca8f6d95311be50c96e 541 kind=0
@@ -39,4 +38,4 @@ leaf meta.3 1 "vs.core/rt-var-of"
 leaf fn 0 "\x01clojure.core\x00to-array"
 leaf fn 1 "cons"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

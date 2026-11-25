@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/__form67
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:08cf17a7eac2df276a76ad2d5c3b1fe135426566edf4f785cc283f8e3f1975b3 135
-module meta meta.wasm sha256:43e518f565dcd682e76cc8ed95e1172cf73c0fb211e5587f39fb39d3d862a632 447 kind=0
-module meta.1 meta.1.wasm sha256:6703e5df297456a5f3eb6987681181c59b420a8903ea4cc0d772ab53b7e73f5e 703 kind=0
-module meta.2 meta.2.wasm sha256:38f839fceb3975175f6049334d4ecc9466636ce57efe382da87cc86c16f3015a 709 kind=0
+module meta meta.wasm sha256:32772192bc8219b5585270b5e323260eea3770e30ab142f4900fc7092f86eaa6 525 kind=0
+module meta.1 meta.1.wasm sha256:33f53c66e79faeefda61a6f3d47fd801d8a71c9d91ac9d82276ef333b26d8a51 824 kind=0
+module meta.2 meta.2.wasm sha256:175d0c40c6eafc59dbcd4955d0c7698316d71fcafdf8a95aa0e171d5fccf77cd 830 kind=0
 leaf meta 0 "eve.core/ITransientCollection"
 leaf meta 1 "lookup-value"
 leaf meta 2 "default"
@@ -33,5 +33,5 @@ leaf meta.2 8 "clo-585201b96f61bec1"
 leaf meta.2 9 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.2 10 "-persistent!"
 leaf meta.2 11 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

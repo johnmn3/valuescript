@@ -2,7 +2,7 @@ vs-record 1
 name eve.types/hooks
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:6aad54fdb0cfc7ff678ad5ec1f8f1b82c646776cc7f161e5a1cca7a0c8beb9b3 892
-module meta meta.wasm sha256:cbac108f8d8d0cca323a0351c129c5a09a2f7580fb3b6c60e4fabb99b7a702a6 756 kind=0
+module meta meta.wasm sha256:033093e2451534844c21e79fdd0e8cde2d3aaf772b5d09e2d693b7c4fd643947 834 kind=0
 module fn fn.wasm sha256:e359f0e1a9cd46ea8d3e3a534e2cdbfa9a3f6a818776f84bd29f846be001b571 909 kind=1 arity=64
 leaf meta 0 "eve.types/hooks"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,4 +35,4 @@ leaf fn 11 "eve.types/define"
 leaf fn 12 "make-fn-value"
 leaf fn 13 "vs.core/rt-kvmap-own"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

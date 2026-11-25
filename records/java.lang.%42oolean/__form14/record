@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Boolean/__form14
 source src/java/lang/Boolean.vs
 span sha256:a16ac0f05ad0963f5c1f8dbf141cc1b350f26899d930a08652ceeae1c5a618df 485
-module meta meta.wasm sha256:559c986ecfdc0a2a2c97864718e77e5e6f0fd88f339bc2a5d445ab24caec1c03 904 kind=0
+module meta meta.wasm sha256:2ff94980213d8a4439b86b68ad163580d7cdff949336d1ba535fdc1793565660 1098 kind=0
 leaf meta 0 "java.lang.Boolean"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -28,5 +28,5 @@ inline java.lang.Boolean/compare-booleans
 inline java.lang.Boolean/hashCode
 inline java.lang.Boolean/parseBoolean
 inline java.lang.Boolean/toString
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/__form60
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:6323b98930a25aff5c07518aeb1c3a031b3730a73f96178c4d257899e9d8e9cf 136
-module meta meta.wasm sha256:9c503ec9b68df7d129ce7e58fd76db755070daf3048c23e8caf4b25d0e7b90f2 429 kind=0
-module meta.1 meta.1.wasm sha256:d5cc2fce552682a1aa2a18a6b18f5579f6ab420253805d6eda8992bc1a672ec8 698 kind=0
-module meta.2 meta.2.wasm sha256:f9f6ed0091b5d3930c09b789e9c6ca18d4cff2b43c55867db311cac4eaff2766 697 kind=0
-module meta.3 meta.3.wasm sha256:393ae8b75c6b21ef6b3961e8a2381c54034b5a14b40ea7cdf3e43c9e4577349c 433 kind=0
-module meta.4 meta.4.wasm sha256:221a8870ba8289e7e0be99f9861a11765f3a6b12885dea0ec63a07a9a604a3ff 688 kind=0
-module meta.5 meta.5.wasm sha256:173e64ddec3f55e2a83802df31d7608c6c8944f9b3283513f86a8cf3500731c9 687 kind=0
+module meta meta.wasm sha256:4c375f7bf9161f6cccce62b1cc542930a19adf1a0509cc6c129e58f2e1749bbf 507 kind=0
+module meta.1 meta.1.wasm sha256:91353e472140c261edd288289e6ff63f68ed51f5eea1245b60e4ef611e49aa23 819 kind=0
+module meta.2 meta.2.wasm sha256:5df0ab5014d0759ca0332ec3952bd467d0b8d26a93490f7eb9d7e4c92d64ad78 818 kind=0
+module meta.3 meta.3.wasm sha256:dacf5a662c684e87ab5bbd9f15b9c6e72b03b3adde03f8dd787d26313b6ac72e 511 kind=0
+module meta.4 meta.4.wasm sha256:827db6a98bafa16f4dcc3e0f8f209196274d35f0609a93d1bac12ac275e6685b 809 kind=0
+module meta.5 meta.5.wasm sha256:5f01bb5015a256300c9586fe7a46c978a7174a5ea4499e65d30caaea22330313 808 kind=0
 leaf meta 0 "eve.core/IStack"
 leaf meta 1 "lookup-value"
 leaf meta 2 "nil"
@@ -64,5 +64,5 @@ leaf meta.5 8 "clo-7b902032d2a76091"
 leaf meta.5 9 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.5 10 "-pop"
 leaf meta.5 11 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

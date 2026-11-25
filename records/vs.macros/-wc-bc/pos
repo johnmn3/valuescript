@@ -1,5 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+15 2 1 26 1 37 vs.macros/-kw
+b0+17 2 0 28 0 39 vs.macros/-kw
+b0+21 2 1 26 1 37 vs.macros/-kw
 b0+25 2 1 19 1 40 vs.macros/-vec2
+b0+27 2 -11 21 -11 45 vs.macros/-list3
+b0+37 2 1 19 1 40 vs.macros/-vec2
 b0+416 0 0 0 0 0

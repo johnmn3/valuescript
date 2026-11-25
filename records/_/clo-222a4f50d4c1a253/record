@@ -1,0 +1,41 @@
+vs-record 1
+name clo-222a4f50d4c1a253
+source vendor/eve/src/eve/array.cljc
+span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
+module clo-222a4f50d4c1a253 clo-222a4f50d4c1a253.wasm sha256:983e1e8c4adbcc86b9f281bf75ff698ae39301385929661bd3e91fc1ce6bb9a1 5041 kind=1 cid=clo-222a4f50d4c1a253 capc=0 argc=1 arity=65
+leaf clo-222a4f50d4c1a253 0 "\x02:sio__"
+leaf clo-222a4f50d4c1a253 1 "vs.core/prog-h-raw-get"
+leaf clo-222a4f50d4c1a253 2 "\x02:offset__"
+leaf clo-222a4f50d4c1a253 3 "\x02:subtype__"
+leaf clo-222a4f50d4c1a253 4 "eve.deftype-proto.alloc/node-i32"
+leaf clo-222a4f50d4c1a253 5 "=="
+leaf clo-222a4f50d4c1a253 6 "eve.array/HEADER_SIZE"
+leaf clo-222a4f50d4c1a253 7 "lookup-value"
+leaf clo-222a4f50d4c1a253 8 "vs.core/num-mul"
+leaf clo-222a4f50d4c1a253 9 "number?"
+leaf clo-222a4f50d4c1a253 10 "vs.core/num-bnot"
+leaf clo-222a4f50d4c1a253 11 "vs.core/rt-lng-bits"
+leaf clo-222a4f50d4c1a253 12 "vs.core/num-add"
+leaf clo-222a4f50d4c1a253 13 "mmap/i32"
+leaf clo-222a4f50d4c1a253 14 "byte-array"
+leaf clo-222a4f50d4c1a253 15 "vs.core/num-lt"
+leaf clo-222a4f50d4c1a253 16 "mmap/u8"
+leaf clo-222a4f50d4c1a253 17 "vs.core/num-ubyte"
+leaf clo-222a4f50d4c1a253 18 "vs.core/rt-store!"
+leaf clo-222a4f50d4c1a253 19 "vs.core/rt-acc-set"
+leaf clo-222a4f50d4c1a253 20 "aset"
+leaf clo-222a4f50d4c1a253 21 "vs.core/num-inc"
+leaf clo-222a4f50d4c1a253 22 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-222a4f50d4c1a253 23 "double-array"
+leaf clo-222a4f50d4c1a253 24 "eve.encoding/-cell"
+leaf clo-222a4f50d4c1a253 25 "deref"
+leaf clo-222a4f50d4c1a253 26 "eve.encoding/CELL_BYTES"
+leaf clo-222a4f50d4c1a253 27 "mmap/reserve!"
+leaf clo-222a4f50d4c1a253 28 "reset!"
+leaf clo-222a4f50d4c1a253 29 "vs.core/rt-scope-open-mark"
+leaf clo-222a4f50d4c1a253 30 "vs.core/num-double"
+leaf clo-222a4f50d4c1a253 31 "aget"
+leaf clo-222a4f50d4c1a253 32 "mmap/u8!"
+leaf clo-222a4f50d4c1a253 33 "mmap/f64"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

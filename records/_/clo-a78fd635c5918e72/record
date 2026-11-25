@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a78fd635c5918e72
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+module clo-a78fd635c5918e72 clo-a78fd635c5918e72.wasm sha256:4ffd0f03d30269274008564a2ac7cd97cb398e6c422cb385f1d028dc4a62f423 450 kind=1 cid=clo-a78fd635c5918e72 capc=0 argc=1 arity=65
+leaf clo-a78fd635c5918e72 0 "eve.obj.impl/obj-hash"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

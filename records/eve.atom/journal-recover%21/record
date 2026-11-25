@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/journal-recover!
 source vendor/eve/src/eve/atom.cljc
 span sha256:e98188417c6b45cab696f677448e43444a2a029815a2668c51d422efbe5d35e0 2963
-module meta meta.wasm sha256:b4eeec4a9861ae7e19b28092a7514b33c3279afa78f7351a345f2f0780f70aa1 1607 kind=0
+module meta meta.wasm sha256:3da230754aac65d25ddacde750796bf55cedb460295c7e77f7827e30023b7079 1685 kind=0
 module fn fn.wasm sha256:88b65fe28b9bf027bb30be68aea0e25dba2e61ce82c46c4f6a17b3ba972bf883 858 kind=1 arity=67
 leaf meta 0 "eve.atom/journal-recover!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -32,4 +32,4 @@ leaf fn 5 "ex-info"
 leaf fn 6 "throw-error"
 inline eve.journal-file/with-journal-lock
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

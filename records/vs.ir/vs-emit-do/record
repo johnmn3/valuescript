@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-emit-do
 source src/vs/ir.vs
 span sha256:e43f13b53e707d128d790c2fce8aa44201588bbff2fb6eceada57cfb2a32ce0b 83
-module fn fn.wasm sha256:46fe022efdabfa2294d3f5831997fa33c4ec5d641876c1bbbce9a62d1e29a494 522 kind=1
-leaf fn 0 "forms"
-leaf fn 1 "vs.ir/vs-emit-children"
+module fn fn.wasm sha256:d0a081cd95f293e7d30fa6b9e5c6cf49a3497f2329b7a81c79b9c86b172fc497 556 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "forms"
+leaf fn 2 "vs.ir/vs-emit-children"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

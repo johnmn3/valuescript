@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/alloc-eve-region
 source vendor/eve/src/eve/array.cljc
 span sha256:812bc0917ccbfd658707464773ee8eea05b94b10872e15bc6060ae62dccc00d9 669
-module meta meta.wasm sha256:edf2dc68e3554873566203308a9b714faf3fbef44bf9260f98c272d9520752cb 1043 kind=0
-module fn fn.wasm sha256:0a07b6e95d2da083e64fcb3ebcd8fe0b56861f40e346beaf71e66193189862a9 16608 kind=1 arity=67
+module meta meta.wasm sha256:dac036419388e0d0414bdcc3e6e3043fc3708cfd7dd5a6f8e77bd67fdc0de859 1121 kind=0
+module fn fn.wasm sha256:aeb98f8728b482da4d716a7ddbbcacaeb5a29c5a86837d84bd20b18c0ed01b47 16590 kind=1 arity=67
 leaf meta 0 "eve.array/alloc-eve-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

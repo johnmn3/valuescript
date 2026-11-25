@@ -6,7 +6,7 @@ b0+75 2 3 5 4 163
 b0+152 2 3 50 3 73
 b0+224 2 3 32 4 162 vs.analyzer-scope/-list-append-off
 b0+226 2 4 90 4 102 vs.analyzer-scope/-nsmod-new
-b0+240 2 4 77 4 119 vs.analyzer-scope/-nsmod-mid!
+b0+240 2 0 44 0 90 vs.analyzer-scope/-nsmod-mid!
 b0+664 2 4 63 4 140 vs.analyzer-scope/-nsmod-head!
 b0+1059 2 4 50 4 161 vs.analyzer-scope/-nsmod-tail
 b0+1854 2 3 32 4 162 vs.analyzer-scope/-list-append-off

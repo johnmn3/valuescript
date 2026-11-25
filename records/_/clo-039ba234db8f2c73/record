@@ -2,10 +2,9 @@ vs-record 1
 name clo-039ba234db8f2c73
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-order 23
 module clo-039ba234db8f2c73 clo-039ba234db8f2c73.wasm sha256:a812982cea04bcabd3bbe5cea5bca962ee859f94045dcf9d3d1b88c92ef5aa10 489 kind=1 cid=clo-039ba234db8f2c73 capc=0 argc=2 arity=66
 leaf clo-039ba234db8f2c73 0 "\x02:state"
 leaf clo-039ba234db8f2c73 1 "get"
 leaf clo-039ba234db8f2c73 2 "deref"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

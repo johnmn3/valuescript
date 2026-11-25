@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/copy-block!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:1ddc1284d05e53b7570db6a7606fcc8dd903c721d1ec7182d045709eb431c5cb 188
-module meta meta.wasm sha256:50ad0472281c5c1420223cbf230da6f8fb040705e907225e0c1d6783ea7c84ef 732 kind=0
-module fn fn.wasm sha256:fc708dc5d31851083b8b14ce11eaec286de60470d4339718e146892ddc34842f 3870 kind=1 arity=70
+module meta meta.wasm sha256:b6eb1fe6c9d17afd85294dc14cbcc51fa7b0fef7231da88c2ec6be9f93d9d653 810 kind=0
+module fn fn.wasm sha256:c915ead2e912815d4b82454540f20f93a831bc661b5d92b12735ece48147f255 4153 kind=1 arity=70
 leaf meta 0 "eve.slab-io/copy-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,5 +31,5 @@ leaf fn 5 "mmap/copy!"
 leaf fn 6 "eve.deftype-proto.alloc/-sio-copy-block!"
 leaf fn 7 "vs.core/num-bnot"
 inline eve.slab-io/addr
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

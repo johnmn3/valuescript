@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Math/PI
+source src/java/lang/Math.vs
+span sha256:fc31ce2168901b81c6e936a43c3b5e49ef0c5c2b2be54ded76759e23465ef314 26
+module value value.wasm sha256:dbade3617f7e70b8cb59e6f72aebd672c6dc7ea917d3b1216b22495cb8fcbe72 507 kind=2
+leaf value 0 "java.lang.Math/PI"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

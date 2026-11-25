@@ -2,9 +2,9 @@ vs-record 1
 name eve.list/empty-list
 source vendor/eve/src/eve/list.cljc
 span sha256:b4332c2fc334daae5e4ab5a7cf6a094048bffbddc0d378b42aab3038dd986098 802
-order 6
+order 1
 module fn fn.wasm sha256:7d663ca8d3731dfcc44a8cd637d81e995356191c01e4ed09c08688fd0047cd31 786 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:bc44a937b90ef44c963ddea7c0183080e284725f77b7fa4237dbab92c3460d04 10722 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5d780f50003bf65e856e70910cb85f21f6717794d6f0dbc6da671cfd3df3783b 10698 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/*domain-sio*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "Eve data must be constructed inside a swap! (or an explicit Eve domain context)"
@@ -42,4 +42,4 @@ leaf fn.1 24 "\x02:vs-lay-466857137"
 leaf fn.1 25 "vs.core/rt-struct-alloc-t"
 leaf fn.1 26 "vs.core/rt-struct-set-mut"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,7 +2,6 @@ vs-record 1
 name clo-89aec6e620e2f0e8
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-order 4
 module clo-89aec6e620e2f0e8 clo-89aec6e620e2f0e8.wasm sha256:7c4afe184cd3f4f13188d0191edd8bdfbe1a76800d30c74538fc18d486a9c16c 2654 kind=1 cid=clo-89aec6e620e2f0e8 capc=0 argc=3 arity=67
 leaf clo-89aec6e620e2f0e8 0 "\x02:state"
 leaf clo-89aec6e620e2f0e8 1 "get"
@@ -29,4 +28,4 @@ leaf clo-89aec6e620e2f0e8 21 "second"
 leaf clo-89aec6e620e2f0e8 22 "\x02:m"
 leaf clo-89aec6e620e2f0e8 23 "contains?"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

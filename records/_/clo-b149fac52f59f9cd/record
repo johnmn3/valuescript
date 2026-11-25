@@ -1,0 +1,30 @@
+vs-record 1
+name clo-b149fac52f59f9cd
+source vendor/eve/src/eve/vec.cljc
+span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+module clo-b149fac52f59f9cd clo-b149fac52f59f9cd.wasm sha256:88fc66228ba0de6015d65bc31ed80995efb184a9c99ce7acbffa079aa004edf6 1728 kind=1 cid=clo-b149fac52f59f9cd capc=0 argc=3 arity=67
+leaf clo-b149fac52f59f9cd 0 "\x02:vs-lay--163166450"
+leaf clo-b149fac52f59f9cd 1 "vs.core/rt-slot-ref"
+leaf clo-b149fac52f59f9cd 2 "\x02:sio__"
+leaf clo-b149fac52f59f9cd 3 "vs.core/rt-field"
+leaf clo-b149fac52f59f9cd 4 "\x02:offset__"
+leaf clo-b149fac52f59f9cd 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-b149fac52f59f9cd 6 "=="
+leaf clo-b149fac52f59f9cd 7 "eve.core/ICollection--vs-t--conj"
+leaf clo-b149fac52f59f9cd 8 "lookup-value"
+leaf clo-b149fac52f59f9cd 9 "vs.core/rt-ptab-call2"
+leaf clo-b149fac52f59f9cd 10 "vs.core/num-neg?"
+leaf clo-b149fac52f59f9cd 11 "vs.core/num-gt"
+leaf clo-b149fac52f59f9cd 12 "Index "
+leaf clo-b149fac52f59f9cd 13 " out of bounds [0,"
+leaf clo-b149fac52f59f9cd 14 "]"
+leaf clo-b149fac52f59f9cd 15 "cons"
+leaf clo-b149fac52f59f9cd 16 "seq-rest"
+leaf clo-b149fac52f59f9cd 17 "vs.interop/java-str"
+leaf clo-b149fac52f59f9cd 18 "\x02:eve/index-out-of-bounds"
+leaf clo-b149fac52f59f9cd 19 "zipmap"
+leaf clo-b149fac52f59f9cd 20 "ex-info"
+leaf clo-b149fac52f59f9cd 21 "throw-error"
+leaf clo-b149fac52f59f9cd 22 "eve.vec/vec-assoc-n-impl"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

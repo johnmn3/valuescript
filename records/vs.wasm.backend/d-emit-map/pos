@@ -16,3 +16,8 @@ b0+523 2 7 40 7 82
 b0+527 2 7 14 7 83 vs.wasm.backend/call-fi
 b0+543 2 7 5 7 94
 b0+553 0 0 0 0 0
+== clo-7e834685c97de395
+vs-pos 1 relative
+b0+5 2 5 12 5 60 vs.wasm.backend/conj-all
+b0+9 2 4 11 4 30
+b0+21 0 0 0 0 0

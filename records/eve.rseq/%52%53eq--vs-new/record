@@ -2,12 +2,12 @@ vs-record 1
 name eve.rseq/RSeq--vs-new
 source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
-order 1009500
-module fn fn.wasm sha256:8f55d3b96ef8d65342ec2e88380e49b343726e4eec3729909b073dacece7dfe5 521 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:87d30dd4d7828e3289fe5efc10558969f8bd6eebf0049ad20f3cef5fb1782473 681 kind=1 arity=67
 leaf fn 0 "eve.rseq/RSeq--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-955158652"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

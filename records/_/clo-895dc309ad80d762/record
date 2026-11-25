@@ -1,0 +1,8 @@
+vs-record 1
+name clo-895dc309ad80d762
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+module clo-895dc309ad80d762 clo-895dc309ad80d762.wasm sha256:9e56b91cd91c106e0f19f2e2979230910a3a5152a16c19d7c98f5db0de47b1a1 530 kind=1 cid=clo-895dc309ad80d762 capc=0 argc=3 arity=67
+leaf clo-895dc309ad80d762 0 "clojure.lang.APersistentVector/nth*"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

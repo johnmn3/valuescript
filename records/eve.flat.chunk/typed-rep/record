@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/typed-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
-order 1009124
-module fn fn.wasm sha256:1cf638359f859e590ea400cb3c833bc657863e6416c93b02a193e397b33f4629 2558 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:f84d5c47a76a0784e81d997cbbf6a0d5790c951eebb9e6b28a10718d323f6127 2919 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "string?"
 leaf fn 2 "/"
@@ -35,18 +35,21 @@ leaf fn 27 "vs.interop/java-str"
 leaf fn 28 "clo-a869b69fe9e04bdc"
 leaf fn 29 "eve.flat.chunk/record-basis"
 leaf fn 30 "mapv"
-leaf fn 31 "clo-b2c41f16fe203f5c"
-leaf fn 32 "array-map"
-leaf fn 33 "keys"
-leaf fn 34 "concat"
-leaf fn 35 "distinct"
-leaf fn 36 "reduce"
-leaf fn 37 "eve.flat.chunk/fingerprint"
-leaf fn 38 "eve.flat.chunk/TypedVal--vs-shape"
-leaf fn 39 "lookup-value"
-leaf fn 40 "\x02:vs-lay--1536169871"
-leaf fn 41 "vs.core/rt-struct-alloc-t"
-leaf fn 42 "vs.core/rt-struct-set-mut"
+leaf fn 31 "array-map"
+leaf fn 32 "keys"
+leaf fn 33 "concat"
+leaf fn 34 "distinct"
+leaf fn 35 "vs.core/prog-h-lin-asis?"
+leaf fn 36 "clo-eb1803b72dd804f6"
+leaf fn 37 "reduce"
+leaf fn 38 "clo-bbbe49d022bad74a"
+leaf fn 39 "vs.core/prog-h-lin-seal"
+leaf fn 40 "eve.flat.chunk/fingerprint"
+leaf fn 41 "eve.flat.chunk/TypedVal--vs-shape"
+leaf fn 42 "lookup-value"
+leaf fn 43 "\x02:vs-lay--1536169871"
+leaf fn 44 "vs.core/rt-struct-alloc-t"
+leaf fn 45 "vs.core/rt-struct-set-mut"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

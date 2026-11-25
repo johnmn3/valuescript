@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/IChunkedNext--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
-order 1008168
-module fn fn.wasm sha256:642d5364fdc2be7860ce6a9f0d4257cc9eb5f96df25d65e134ee2e9a9d68ee9f 5382 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:2adffe3bc97a94c204ac584fd52c8e421d405cf902770982a981b7ca9b11cbd6 5507 kind=1 arity=66
 leaf fn 0 "eve.core/IChunkedNext"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

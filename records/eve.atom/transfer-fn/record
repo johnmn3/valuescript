@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/transfer-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:e985ac9e30036aa5ffdd66e833b6ce40ccc5a582f3285890048105914ca5e0ed 829
-module meta meta.wasm sha256:d60841367a23233dede50aebc54e18b2b29547eed55e65fe0c1b699b61a0c253 1045 kind=0
+module meta meta.wasm sha256:9538744afc7940b7b88b6e39c223f2200ab9643720c9ce4d50e0cd5aa6f48e13 1123 kind=0
 module fn fn.wasm sha256:88f5c1cd599de3ea16668672aace882f00cd113a59f4f0b4519f2630c87b67ce 916 kind=1 arity=65
 leaf meta 0 "eve.atom/transfer-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -33,4 +33,4 @@ leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

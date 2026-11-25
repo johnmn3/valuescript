@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/ed25519-scalarmult
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:297ef11f035728b17177bc69ee0f8c519cce322f1cb40e8db6d5394a297434d8 125
-module meta meta.wasm sha256:cc9ea78713fc0a82d3427cb641c00f461a1804f2f1e4e1e4ba3094f6a8b1449f 793 kind=0
-module fn fn.wasm sha256:d1b1ec5b1a5886d8f4fa1f98a7567172b6baef928d2454345afbd333ad5c60db 429 kind=1 arity=66
+module meta meta.wasm sha256:222fd7254fb3269f1c65d083a05a0e16cffb42898b4131eb0f9847120c4852a6 871 kind=0
+module fn fn.wasm sha256:52a7900b06a4cd262024730991ee7daf78141b7d505eb84db3223647bdb94f61 554 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-scalarmult"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 0 "eve.crypto/ED"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:scalarmult"
 leaf fn 3 "get"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

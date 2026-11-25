@@ -1,0 +1,18 @@
+vs-record 1
+name clo-5e11042f76a41666
+source vendor/eve/src/eve/array.cljc
+span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
+module clo-5e11042f76a41666 clo-5e11042f76a41666.wasm sha256:2191ec8f061f11de70e4512bf40f83ce93be6aa056168bd7839a731a8dd6b0c3 1778 kind=1 cid=clo-5e11042f76a41666 capc=0 argc=3 arity=67
+leaf clo-5e11042f76a41666 0 "\x02:sio__"
+leaf clo-5e11042f76a41666 1 "vs.core/prog-h-raw-get"
+leaf clo-5e11042f76a41666 2 "\x02:offset__"
+leaf clo-5e11042f76a41666 3 "\x02:subtype__"
+leaf clo-5e11042f76a41666 4 "eve.deftype-proto.alloc/node-i32"
+leaf clo-5e11042f76a41666 5 "vs.core/rt-lng-bits"
+leaf clo-5e11042f76a41666 6 "vs.core/num-lt"
+leaf clo-5e11042f76a41666 7 "eve.array/read-element"
+leaf clo-5e11042f76a41666 8 "reduced?"
+leaf clo-5e11042f76a41666 9 "deref"
+leaf clo-5e11042f76a41666 10 "vs.core/num-inc"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

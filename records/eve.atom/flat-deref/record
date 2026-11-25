@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/flat-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:e4d8b8c34cb569290e7372eee0c9a25d1076af30fc1528f4f5b8d379994e54e4 1153
-module meta meta.wasm sha256:41f4a678a0e8c3dbc5920c52e8c8129af22cc76957dd992a66fbb5a75cf34bde 1344 kind=0
-module fn fn.wasm sha256:1f67e030e753665a064bba4866e7eb1ba1ac82357a447349deb36543e5232b80 4431 kind=1 arity=66
+module meta meta.wasm sha256:51a30e29b8ddaebbdf2f1ba0789b9a5912b0fc80a3948560062e743dd5c16d12 1422 kind=0
+module fn fn.wasm sha256:653b6758aca99ab5d961a3ad407320a84486942a7bdda737a52e25f10f2c7240 4595 kind=1 arity=66
 leaf meta 0 "eve.atom/flat-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -90,4 +90,4 @@ leaf fn 60 "eve.atom/plain-deref"
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

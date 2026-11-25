@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/gf-mul
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:6706dcf650b6ede847b623c6ca3c0cecafba9bbd95647cee751c25b85a983ca5 377
-module meta meta.wasm sha256:89463d3f720b939e9f044cc63c323b424130cd9b5ff94940b24631bd5c69f42e 786 kind=0
-module fn fn.wasm sha256:0adff0d39f1d69b908ea63d99b63dfde8e816c35bfe01cf86e673d5cf0798f12 2310 kind=1 arity=66
+module meta meta.wasm sha256:f8f71928a2e130317d7a3b3385e77b242e3adecff966e6850650ac04905ce3f1 864 kind=0
+module fn fn.wasm sha256:e337531ac738b042ac397a61b7d3b654c50ee8257a52a335395f1a9913d8176f 2435 kind=1 arity=66
 leaf meta 0 "eve.net.gcm/gf-mul"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 11 "eve.net.gcm/R-BLOCK"
 leaf fn 12 "vs.core/num-inc"
 inline eve.net.gcm/xor-bytes
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

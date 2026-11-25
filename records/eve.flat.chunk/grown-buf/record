@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/grown-buf
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:3ab644d8e080abbc98bcf171d4370cd368e0703c34c34c7c4ec2c82047b0fc59 258
-module meta meta.wasm sha256:573d8a6cdf23986723f22eb7e3250bf1883d7c4ea7706e7320e033807dc170f0 938 kind=0
-module fn fn.wasm sha256:2d8b1e43d2eac4bb44c3f5ab6f58945398821d1b81e93baf54d35dbe77d8866d 1024 kind=1 arity=65
+module meta meta.wasm sha256:a809dd55142c6d13cf42b68a865a7b8b0411ab9f4b8f0041a7427b3a022f0e73 1016 kind=0
+module fn fn.wasm sha256:a860ad7a2f26a95fcb688f24a6f0a4491829eddd8d115b4c6c416edfcbe1a832 1122 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/grown-buf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 11 "vs.interop/invoke"
 inline eve.flat-io/buf-bytes
 inline eve.flat.chunk/byte-len
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

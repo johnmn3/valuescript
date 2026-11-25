@@ -1,8 +1,8 @@
 vs-record 1
 name clo-f66aa7bed540713c
 source src/vs/interop.vs
-order 97
-module clo-f66aa7bed540713c clo-f66aa7bed540713c.wasm sha256:06b2fbb4872bd4f3cbe55550dcc75819d281685d13c6039a2c132e4ed59a61fd 812 kind=1 cid=clo-f66aa7bed540713c capc=0 argc=2
+span sha256:3bd491c14203ab178e8091d2906281902deac0cd99f38e1ba548acfb09263a2d 90
+module clo-f66aa7bed540713c clo-f66aa7bed540713c.wasm sha256:43c8386a23aeb86471f620a86fa0da9adfb3bcdbba040a6d124c7481cc4898bc 937 kind=1 cid=clo-f66aa7bed540713c capc=0 argc=2 arity=66
 leaf clo-f66aa7bed540713c 0 "vs.interop/class-name-of"
 leaf clo-f66aa7bed540713c 1 "values-equal"
 leaf clo-f66aa7bed540713c 2 "vs.interop/linearize"
@@ -10,4 +10,4 @@ leaf clo-f66aa7bed540713c 3 "empty?"
 leaf clo-f66aa7bed540713c 4 "first"
 leaf clo-f66aa7bed540713c 5 "rest"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

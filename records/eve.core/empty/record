@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/empty
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:a3f5e0ec42457305919e6cd0ce683e88dec1c9fe69f35414cab1ef51d05ec480 33
-module meta meta.wasm sha256:324f245cdc6e7647682ae8c67eed79b4b2c3f657cf678d675ccc80040c68ffa0 624 kind=0
-module value value.wasm sha256:09c66990d3cc1fbf098704d64366a8d26c25377e422564d3317f595771d3718e 388 kind=2
-module meta.1 meta.1.wasm sha256:ee3f53d3945714e26514561f1f8241eb05b873e3374523d5f3ee412123ce6629 599 kind=0
-module fn fn.wasm sha256:cdb35d25b85d414dd6ed167f2d5d72815b0901bbd8d9e8e28bf02938e0e4754d 424 kind=1 arity=65
+module meta meta.wasm sha256:695c29594970baba6dc3476d12e2679811eef9a01b26e6170ed20abf473fead4 703 kind=0
+module value value.wasm sha256:00f2e7e3abea6056b577dcf12148d2caaeff81e0a72d3003130dfcb4435e240c 466 kind=2
+module meta.1 meta.1.wasm sha256:3595554e9c4e17104cfe8011b4253c64a1989b81ce3473f1d776a2702cde6241 677 kind=0
+module fn fn.wasm sha256:296b88a2b3c4881aa87829e73c919ee87ec962ec801eb359ab5265d8e11bd999 522 kind=1 arity=65
 leaf meta 0 "eve.core/empty"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,5 @@ leaf fn 0 "eve.core/IEmptyableCollection--vs-t--empty"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.core/-empty
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

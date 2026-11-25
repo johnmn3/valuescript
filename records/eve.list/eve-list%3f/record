@@ -2,10 +2,10 @@ vs-record 1
 name eve.list/eve-list?
 source vendor/eve/src/eve/list.cljc
 span sha256:710de6923c661df9f52b339ef107fbcf0b4324f5b695ff20b7d7e974e4520e4b 201
-module meta meta.wasm sha256:4bbfedd4c66413dd5a7d0301d904d55315f26c17c115e75316539bf83fd5bccd 837 kind=0
-module value value.wasm sha256:de40689555c555e43913b726937d0bcb3fbd7acb7f75e03a2dabc6b2ba7174b4 392 kind=2
-module meta.1 meta.1.wasm sha256:bb98eab61a85c21cf027fa9c7e2e3a4b7dff0e154cab82bd9bb1f3ef546919b5 610 kind=0
-module fn fn.wasm sha256:55c23c82107da9d7526b9e426d6960fca0d124c886c99b4aa9f9415d8be34a50 478 kind=1 arity=65
+module meta meta.wasm sha256:b2d785443ceee4b901530207cb36c97e8b292f22ce825c29a55428a7b01cb6ee 915 kind=0
+module value value.wasm sha256:430d1eb75b357898e20226d86f929dd2a47f0ec1afda2417f65188ddfb832b00 470 kind=2
+module meta.1 meta.1.wasm sha256:a20b100a9c587d4e5ec2c35a73fddc33d977b8ecea95afcaff927cf48fc65b17 688 kind=0
+module fn fn.wasm sha256:fd3e4d36f260909167757b88e15fa9cec63543397b80e6b9916681e836efa62f 576 kind=1 arity=65
 leaf meta 0 "eve.list/eve-list?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,5 @@ leaf fn 1 "eve.list/EveList"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/to-int
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:478c93645485e41edcb535de968893eded5dc52b53e9e3541481c9c19c8b6382 115
-module meta meta.wasm sha256:fbcc2e91e7cc48b34767a45b6e67da4647bd2181f92db8f5afb3aeb11f95abbc 726 kind=0
-module fn fn.wasm sha256:a2efec82ad54ef7058ffc7a578659850ea37af72a410378f1698e44e38a8981e 436 kind=1 arity=65
+module meta meta.wasm sha256:b540db54c577d0ed54ca5ef7917df5919ef7b97e4cc6cba535c66cdf2c6db292 804 kind=0
+module fn fn.wasm sha256:9b5ab48c55f90fcc1581fcfaef0831414a4d378642c4c6fa867607b1d5f345cc 558 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/to-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 0 "clo-92a625fbd43b0218"
 leaf fn 1 "vec"
 leaf fn 2 "reverse"
 leaf fn 3 "reduce"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

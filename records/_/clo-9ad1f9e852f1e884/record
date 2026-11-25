@@ -1,0 +1,13 @@
+vs-record 1
+name clo-9ad1f9e852f1e884
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+module clo-9ad1f9e852f1e884 clo-9ad1f9e852f1e884.wasm sha256:974e70e3a61f26305e3639cbe1f02811f6997fae6e19a1291f08279ee74a4304 1124 kind=1 cid=clo-9ad1f9e852f1e884 capc=0 argc=2 arity=66
+leaf clo-9ad1f9e852f1e884 0 "eve.core/ISeqable--vs-t--seq"
+leaf clo-9ad1f9e852f1e884 1 "lookup-value"
+leaf clo-9ad1f9e852f1e884 2 "vs.core/rt-ptab-call1"
+leaf clo-9ad1f9e852f1e884 3 "seq?"
+leaf clo-9ad1f9e852f1e884 4 "eve.core/host-seq"
+leaf clo-9ad1f9e852f1e884 5 "vs.core/num-equals"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

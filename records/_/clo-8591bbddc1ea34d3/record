@@ -2,26 +2,9 @@ vs-record 1
 name clo-8591bbddc1ea34d3
 source vendor/eve/src/eve/vec.cljc
 span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
-order 1009700
-module clo-8591bbddc1ea34d3 clo-8591bbddc1ea34d3.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
-module clo-8591bbddc1ea34d3.1 clo-8591bbddc1ea34d3.1.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
-module clo-8591bbddc1ea34d3.2 clo-8591bbddc1ea34d3.2.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
-module clo-8591bbddc1ea34d3.3 clo-8591bbddc1ea34d3.3.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
-module clo-8591bbddc1ea34d3.4 clo-8591bbddc1ea34d3.4.wasm sha256:c71c8498753cf7b5db7581517eed706e1ea53c6d27efc1358527af29501b6e3d 376 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
+module clo-8591bbddc1ea34d3 clo-8591bbddc1ea34d3.wasm sha256:a6be7f7563827879105c84727a2fc9a384f5223d09bb582f064a641d66ea42f2 536 kind=1 cid=clo-8591bbddc1ea34d3 capc=2 argc=1 arity=67
 leaf clo-8591bbddc1ea34d3 0 "-freeze"
 leaf clo-8591bbddc1ea34d3 1 "get"
 leaf clo-8591bbddc1ea34d3 2 "assoc"
-leaf clo-8591bbddc1ea34d3.1 0 "-freeze"
-leaf clo-8591bbddc1ea34d3.1 1 "get"
-leaf clo-8591bbddc1ea34d3.1 2 "assoc"
-leaf clo-8591bbddc1ea34d3.2 0 "-freeze"
-leaf clo-8591bbddc1ea34d3.2 1 "get"
-leaf clo-8591bbddc1ea34d3.2 2 "assoc"
-leaf clo-8591bbddc1ea34d3.3 0 "-freeze"
-leaf clo-8591bbddc1ea34d3.3 1 "get"
-leaf clo-8591bbddc1ea34d3.3 2 "assoc"
-leaf clo-8591bbddc1ea34d3.4 0 "-freeze"
-leaf clo-8591bbddc1ea34d3.4 1 "get"
-leaf clo-8591bbddc1ea34d3.4 2 "assoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/mul128-fold64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:82b9769055016866ba3915064fa6ddf79d73ab93c89ba67a5b2e7e3933e2edfe 152
-module meta meta.wasm sha256:ddfcbeb3900b30672d63e8a6a0a27de7764835a7e617add5efa573d76f94fd7c 837 kind=0
-module fn fn.wasm sha256:16a422000c405a5a335fd6a7f25531f33bc18b58f766dfbd7bd83d6ee99931da 1403 kind=1 arity=66
+module meta meta.wasm sha256:fe0b11090be2b490003af4542fa46534d9167db15979316f9a35796dc16836ac 915 kind=0
+module fn fn.wasm sha256:25fb685dc79a26bf310d232efe82635587eae2a7f81d72c285e96f7c6f51e01c 1528 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mul128-fold64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "identity"
 inline eve.hamt-util/xor64
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

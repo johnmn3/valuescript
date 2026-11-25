@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/x25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:6f79a0a427d0ba7ce9358fb958eecd29d751b7395905d34ec6e454c90bb05113 133
-module meta meta.wasm sha256:2f4cf29c43caa278a4054937e6cb2f33f59295766699b3d02bab8211ef6ae94c 810 kind=0
-module fn fn.wasm sha256:4d3bd9747769717d435b521f2a85beba87829d45af56bb5c73b74a4ec86aadc0 372 kind=1 arity=66
+module meta meta.wasm sha256:72deb813350b51f3e64b76af5773fa600ea2ca17b38cf5a32e9a288a719b16b7 888 kind=0
+module fn fn.wasm sha256:975827b3e2e21b382030079aa1b76ca68fcdc72331283490a67d585f6d8cb81e 497 kind=1 arity=66
 leaf meta 0 "eve.net.portable-crypto/x25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vec"
 leaf fn 1 "eve.net.ed25519/x25519"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

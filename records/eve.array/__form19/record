@@ -2,10 +2,9 @@ vs-record 1
 name eve.array/__form19
 source vendor/eve/src/eve/array.cljc
 span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
-order 63
-module meta meta.wasm sha256:e31d9617d693663187884bff72b1c3da7f38cf5067ad43476174c62e13e20530 493 kind=0
-module meta.1 meta.1.wasm sha256:9e53e866833c0c37409819eb042b419dc271429679e6e2dc1d238f6cce83d345 750 kind=0
-module meta.2 meta.2.wasm sha256:135c2d108ba3684df2ced15b3baa5ddf8aa58dc7d9d2450e1f913930ab2f2c92 748 kind=0
+module meta meta.wasm sha256:76c5f57c783ed3ab2796a80897036fecd9807536390288261cccd1f5b05820bf 571 kind=0
+module meta.1 meta.1.wasm sha256:382aa1f494ff6fc52071a3f5dab9371950cae4a79ccfcf12d57eb1101a98aa25 871 kind=0
+module meta.2 meta.2.wasm sha256:566b3aa0916147214a9e37238ab811fccfd0eb3f57210fad01e2f20f36d1392d 869 kind=0
 leaf meta 0 "eve.flat.sister/IFreezeThaw"
 leaf meta 1 "lookup-value"
 leaf meta 2 "eve.array/EveArray"
@@ -39,5 +38,5 @@ leaf meta.2 11 "-thaw"
 leaf meta.2 12 "vs.core/prog-h-ptab-put!"
 inline eve.flat.sister/freeze-instance
 inline eve.flat.sister/thaw-instance
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

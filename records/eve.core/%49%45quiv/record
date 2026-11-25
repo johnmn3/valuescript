@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IEquiv
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d29d8d3f20d127dc53806348bb9ee5860bd7e05180109487f5a0cee19132046a 39
-module value value.wasm sha256:2abc449ab7707a2bb0ec7e8fa18061498f61eca6e246833a325a1f74ec7bd60a 403 kind=2
-module meta meta.wasm sha256:e196cf05b30845a04f2addc495607e747e4e236dd98541ab564e24fd7baf8c67 402 kind=0
-module meta.1 meta.1.wasm sha256:4e841937b1df8be418d751f6eddb37c5400cfdbf6e6008b81d805968a8a51ac2 661 kind=0
-module meta.2 meta.2.wasm sha256:73effc2fbff8909bc789495237504b67430afbf84ef83ba02d9fb8815f3a0c4a 647 kind=0
+module value value.wasm sha256:8b2e2244315138efdc5ea278cf72e38d8ca12b6be648edff980100d52c09146c 481 kind=2
+module meta meta.wasm sha256:1cc537798bede47071d0be01e69a2a5100e175edae6fabc19a2422d369b65d1b 480 kind=0
+module meta.1 meta.1.wasm sha256:2c329dc58d083dcd5375a529b8a3f31eb5063f4b5308b4775f4cb316d91a30ff 740 kind=0
+module meta.2 meta.2.wasm sha256:d86a4403549ab607e45faf5b2098c9a1cfdb685553c1124a9c5e3a01a9a26798 726 kind=0
 leaf value 0 "eve.core/IEquiv"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IEquiv--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

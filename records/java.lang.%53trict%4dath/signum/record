@@ -1,0 +1,23 @@
+vs-record 1
+name java.lang.StrictMath/signum
+source src/java/lang/StrictMath.vs
+span sha256:3620ed052c07aa58150973cecb7afe069efe021d627b56a33dc3655629670b30 55
+order 1000000
+module fn fn.wasm sha256:58c575682690ccac19f8c494ec8cd0c6858bf189722812db1b9a170cbe5ea11b 1150 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "signum"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "values-equal"
+leaf fn 13 "NaN?"
+leaf fn 14 "vs.core/rt-dbl"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

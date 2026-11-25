@@ -1,26 +1,26 @@
 == fn
 vs-pos 1 relative
-345 2 2 15 2 31 vs.jit.wasm-numtype/let-binds
-358 2 2 3 11 42
-360 2 3 15 3 28
-369 2 2 3 11 42
-371 2 4 5 11 41
-399 2 5 11 5 18
-432 2 5 7 11 40
-434 2 6 20 6 33
-492 2 6 9 10 46
-494 2 7 20 7 46
-507 2 6 9 10 46
-509 2 8 20 8 32
-522 2 6 9 10 46
-524 2 9 20 9 39 vs.jit.wasm-numtype/infer-type
-1098 2 6 9 10 46
-1100 2 10 18 10 25
-1106 2 10 26 10 44 vs.jit.wasm-numtype/env-put
-1126 2 6 9 10 46
-1148 2 5 7 11 40
-1149 2 11 21 11 36 vs.jit.wasm-numtype/let-body
-1162 2 11 9 11 39 vs.jit.wasm-numtype/infer-type
-1786 2 5 7 11 40
-1787 2 4 5 11 41
-1788 0 0 0 0 0
+b0+15 2 -5 22 -5 36 vs.jit.wasm-numtype/let-binds
+b0+25 2 2 3 11 42
+b0+27 2 3 15 3 28
+b0+33 2 2 3 11 42
+b0+35 2 4 5 11 41
+b0+63 2 5 11 5 18
+b0+96 2 5 7 11 40
+b0+98 2 6 20 6 33
+b0+153 2 6 9 10 46
+b0+155 2 -5 3 -4 42 vs.jit.wasm-numtype/join2
+b0+165 2 6 9 10 46
+b0+167 2 8 20 8 32
+b0+177 2 6 9 10 46
+b0+179 2 9 20 9 39 vs.jit.wasm-numtype/infer-type
+b0+699 2 6 9 10 46
+b0+701 2 10 18 10 25
+b0+707 2 10 26 10 44 vs.jit.wasm-numtype/env-put
+b0+721 2 6 9 10 46
+b0+743 2 5 7 11 40
+b0+744 2 11 21 11 36 vs.jit.wasm-numtype/let-body
+b0+754 2 11 9 11 39 vs.jit.wasm-numtype/infer-type
+b0+1324 2 5 7 11 40
+b0+1325 2 4 5 11 41
+b0+1326 0 0 0 0 0

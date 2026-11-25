@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/nCopies
 source src/java/util/Collections.vs
 span sha256:21035f90e57032adc7c4ece89510c8c66d85a3b02a5312af6713affc001b07df 131
-order 1007355
-module fn fn.wasm sha256:1264e341af99efe6b72b524d2efb70f708fbff998a8e62b08224dcbce88fdb18 608 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:5db5a694b78c87b3ccf65c4cda8a07f7a9e0327caf907e816e6d707653b82cbe 734 kind=1 arity=66
 leaf fn 0 "List length = "
 leaf fn 1 "str"
 leaf fn 2 "\x02:vs-type"
@@ -15,4 +15,4 @@ leaf fn 7 "throw-error"
 leaf fn 8 "repeat"
 leaf fn 9 "vec"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

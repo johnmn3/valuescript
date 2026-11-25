@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/steps
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:46313d8ab30d7f3e05e9be468516b874252064086d72463ead71c5a19c253aec 424
-module meta meta.wasm sha256:2f45bca5a8eef799b2f45dab8c26a926135e8a289f87ae0dd5659a041cf6df35 1047 kind=0
-module fn fn.wasm sha256:d1094410e1d46c01305d85167d583cf88e74715a7c202bdb747f356aa26655a0 471 kind=1 arity=67
+module meta meta.wasm sha256:714d5f5bf0ef4e70bbe78c7c8daf1e726e0b480af57ab02bcbfcecf5d008773e 1125 kind=0
+module fn fn.wasm sha256:3d1ba235e45a3e1aeccfd06fb1bc7c5715f533082d3dcfc22be6fa2d1a04c58f 673 kind=1 arity=67
 leaf meta 0 "eve.net.u64/steps"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 0 "clo-73051797f9c9019c"
 leaf fn 1 "clo-3a1efe12ebbd5d77"
 leaf fn 2 "iterate"
 leaf fn 3 "take-while"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

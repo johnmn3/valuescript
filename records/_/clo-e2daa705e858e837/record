@@ -2,8 +2,7 @@ vs-record 1
 name clo-e2daa705e858e837
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:8d025509d87c82d88d067fa7488afaefc75d3f1bf05de38effa67208d31df952 3476
-order 1011317
-module clo-e2daa705e858e837 clo-e2daa705e858e837.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 cid=clo-e2daa705e858e837 capc=1 argc=0 arity=65
+module clo-e2daa705e858e837 clo-e2daa705e858e837.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 cid=clo-e2daa705e858e837 capc=1 argc=0 arity=65
 leaf clo-e2daa705e858e837 0 "eve.codec/value->eve-bytes"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

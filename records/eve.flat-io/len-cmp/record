@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/len-cmp
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:ff4993dc099f9ff44581a5d12981081707ca0fe852325f43a93266f7672fc27c 581
-module meta meta.wasm sha256:d5436034f65e62b10f3bc6c81643559e3a0dbaff8ba85ae5910d207ceca1c6d9 974 kind=0
-module fn fn.wasm sha256:6e6f2c3840725ef26926b226030009c1f75384781af7996a6e56caa3b767c514 2223 kind=1 arity=66
+module meta meta.wasm sha256:79dbe22cae3f4c02a4cc918f9afba0d4d665e28a1dc881770ff24eae3f4d7370 1052 kind=0
+module fn fn.wasm sha256:4f8029a2ba4c534deed140287c4e2256190fa6f55f4a7c575b7a7cee38d55958 2348 kind=1 arity=66
 leaf meta 0 "eve.flat-io/len-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-inc"
 leaf fn 4 "vs.core/num-long"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

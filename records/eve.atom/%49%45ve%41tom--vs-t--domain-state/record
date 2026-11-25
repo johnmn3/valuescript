@@ -2,17 +2,17 @@ vs-record 1
 name eve.atom/IEveAtom--vs-t--domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:42309dc9797afe7896337bb7557cf73ee57af40be242e78131f7da2fcb4e084b 144
-order 4
-module value value.wasm sha256:27871046c587c4566522c4e5dfce0ecbb23ad5f87d2e4df1fb88bea464f11a56 420 kind=2
-module meta meta.wasm sha256:22d5e132af4071befc3f3c2d550d17964fa0e5c4f2c2bb27438c56365d3bc48b 424 kind=0
-module meta.1 meta.1.wasm sha256:30917afba8d065a5257df33f5ac2758b2f4d7c80e2edbc08d40ff1d62cf22b46 497 kind=0
-module meta.2 meta.2.wasm sha256:7d0912530342f0e70c25441d0243b2f8eec6b149ffc5ffdfaf677eb8cef15caa 470 kind=0
-module meta.3 meta.3.wasm sha256:de8b3910fb44dc3add69e9ff566964f6f39557f65e101e3c3804acd4b4056e1d 643 kind=0
-module value.1 value.1.wasm sha256:2f3127d38bf82af0eea53c5acdcce917adf7ac74325593191737bf41a0f174e1 421 kind=2 fname=eve.atom%2f%49%45ve%41tom--vs-t--atom-slot-idx
-module meta.4 meta.4.wasm sha256:df70ff2e4287fd4697b0699fd46a3157788eec5b7ede15e768817fc9dc73ed5b 425 kind=0
-module meta.5 meta.5.wasm sha256:959b83ce0319b44c58be6249cb02cc53e6fe0d6747eb133e9857af26f67dbaa0 498 kind=0
-module meta.6 meta.6.wasm sha256:34337201381d025b3d13de1aa707838ead3f3da5669d00f95e7bdf8114786c2d 472 kind=0
-module meta.7 meta.7.wasm sha256:67bc83ff4e170fdd5557a5b5cef5e34439d713633881c52fb37083e6d9e73e65 645 kind=0
+order 1
+module value value.wasm sha256:be3dd17347b87aa0fa9cb4dbc76e3e3e88170baea26c2ad98504b08185bf186e 498 kind=2
+module meta meta.wasm sha256:357cd0a4e1bdc312bae1b4f7523ae5a9ea1da31deb3cc9833173e38abcebd72c 502 kind=0
+module meta.1 meta.1.wasm sha256:19eb4d2676ad7b6326a667d7ca9ba119efec75c339b8cb54c7dff531a5d1ca4f 599 kind=0
+module meta.2 meta.2.wasm sha256:2c9e26e5fdfc80e042548196c3bd04036776b75bec96b6dcb8836821d5954e4e 548 kind=0
+module meta.3 meta.3.wasm sha256:a7d23351b0a3cce4fc28bc25ea5427e73c9285549db45e432621a3cb1aae5055 722 kind=0
+module value.1 value.1.wasm sha256:b000737ee37ae86ea644fc66f9fc2cf022e30d1f5d19fa25a35535494461beb3 499 kind=2 fname=eve.atom%2f%49%45ve%41tom--vs-t--atom-slot-idx
+module meta.4 meta.4.wasm sha256:aeb8af1dfbf5d36e9a3e00654de34f0ff53df7fa2c28cdf22cbc0b8132a06c51 503 kind=0
+module meta.5 meta.5.wasm sha256:b4d38d498a63ffb28ff57a7d517bb062d593632319192bbb2da6b8080dfe9cb5 600 kind=0
+module meta.6 meta.6.wasm sha256:1d49dc8f3cf0df27f6ec727f18f0b7b544075f3b46903ec3f44bac0f500bf55a 550 kind=0
+module meta.7 meta.7.wasm sha256:da39c4c28ce8cd8df6af710c803fba80233f4548aecfea135a0c6ee850b5f585 724 kind=0
 leaf value 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -69,5 +69,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

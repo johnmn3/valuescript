@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/divmod
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:47a3f4f7d567d4c82b9d08feeb0d6c7f8ee85d8f6b9a0ce7e124ded924969dc1 777
-module meta meta.wasm sha256:88a086d6e5a47f34ae44f6dad00e3e21666e72f5f62f0097633f7408a2db99a7 740 kind=0
-module fn fn.wasm sha256:055eecfadf0cbe4906a99534ebf2511b7d1a1a18b62bfd57fcbd2cc55c35e409 8208 kind=1 arity=66
+module meta meta.wasm sha256:99227fa47b00701cbe7bea38f3d3abf9c25230abaef89ccb309a20ef2c35ee8b 818 kind=0
+module fn fn.wasm sha256:8f323dd9d9ab1e3be11a7b48f95b963d8efdc5427f9c62bd19dfe30b2a66e228 8333 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/divmod"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ inline eve.net.bignum/norm
 inline eve.net.bignum/shl1
 inline eve.net.bignum/sub
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

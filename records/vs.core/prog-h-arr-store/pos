@@ -2,11 +2,11 @@
 vs-pos 1 relative
 b0+11 2 7 7 7 15
 b0+45 2 7 3 19 71
-b0+47 2 -6 9 -6 16
+b0+47 2 8 5 8 28
 b0+55 2 7 3 19 71
 b0+56 2 9 9 9 20
 b0+142 2 9 5 19 70
-b0+147 2 11 26 11 46 vs.core/prog-h-arr-classes
+b0+147 2 -3 9 -3 16 vs.core/prog-h-arr-classes
 b0+251 2 11 16 11 58
 b0+255 2 11 49 11 57
 b0+289 2 11 16 11 58
@@ -21,9 +21,17 @@ b0+376 2 14 16 15 49
 b0+378 2 15 27 15 48
 b0+384 2 14 16 15 49
 b0+388 2 11 7 19 69
-b0+390 2 -5 43 -4 160 vs.core/prog-h-hier-assignable?
-b0+394 2 -5 9 -5 16
-b0+398 2 -5 43 -4 160 vs.core/prog-h-hier-assignable?
+b0+390 2 16 13 16 44 vs.core/prog-h-hier-assignable?
+b0+394 2 -7 17 -7 44
+b0+398 2 16 13 16 44 vs.core/prog-h-hier-assignable?
+b0+603 2 -8 9 -8 16
+b0+607 2 16 13 16 44 vs.core/prog-h-hier-assignable?
+b0+616 2 -10 29 -10 47 vs.core/prog-h-arr-num
+b0+801 2 -10 17 -10 48
+b0+805 2 -10 29 -10 47 vs.core/prog-h-arr-num
+b0+806 2 -10 9 -10 16
+b0+810 2 -10 29 -10 47 vs.core/prog-h-arr-num
+b0+812 2 16 13 16 44 vs.core/prog-h-hier-assignable?
 b0+894 2 16 9 19 68
 b0+899 2 18 18 19 66 vs.core/prog-h-throwable
 b0+919 2 16 9 19 68

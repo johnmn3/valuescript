@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/reset-pools!
 source vendor/eve/src/eve/list.cljc
 span sha256:e680e7d43345fc0156423018b2aab4f1f93a2b201117f3e73d46fb9288210ae6 26
-module meta meta.wasm sha256:1bd8db62ab7db1e33901ad8bb1e8a9889ab9b8c63ab4ee3539775dc95a5e33be 622 kind=0
-module fn fn.wasm sha256:5e8f1e71bcfc9a1b225cee7c5e37d9dcca171e755ac9749f89b16d7f454a4218 329 kind=1 arity=64
+module meta meta.wasm sha256:8387572f10d4c0c58b31613d5fbb1f70b65425a76e3017ee2ea2f3c95d116c07 700 kind=0
+module fn fn.wasm sha256:719928242f6fa25c3ecfec4369274158be5e41bdd5846bca42a20b234b979308 407 kind=1 arity=64
 leaf meta 0 "eve.list/reset-pools!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +16,5 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "list"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

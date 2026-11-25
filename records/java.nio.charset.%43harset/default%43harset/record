@@ -2,13 +2,13 @@ vs-record 1
 name java.nio.charset.Charset/defaultCharset
 source src/java/nio/charset/Charset.vs
 span sha256:2df7f898b863cf11b84239cef0f1faafd50b7ebbcea9c5c9648bfc311bbef87b 42
-order 1007484
-module fn fn.wasm sha256:74c817dcec3c248fab3c7d912d1260307bbeeb7f7bee715b4b2cec9504a63caf 452 kind=1 arity=64
+order 1000000
+module fn fn.wasm sha256:2d81ec467c41ae50f8cc9b3b22808832dd8d4579b6c885728ac652661032eeaa 530 kind=1 arity=64
 leaf fn 0 "\x02:name"
 leaf fn 1 "UTF-8"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "java.nio.charset.Charset"
 leaf fn 5 "assoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

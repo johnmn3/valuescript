@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/slab-layout
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:6810ab8a120f899a5e853ad50ecbf29e8782c8880b2c422809373d47a6aad60d 878
-module meta meta.wasm sha256:0da7be5c2896a68b146a0567c95fd51cf476f939fb014587e5467144f1b61259 1053 kind=0
-module fn fn.wasm sha256:71fdf9db5a031178d392e105378d7802e279ca1b04d93d0cff77ca5bb9231356 1180 kind=1 arity=66
+module meta meta.wasm sha256:5b9f188211577d893b1fd8ad383b3889bc3c3d452de417981ebf6bc0dea11280 1131 kind=0
+module fn fn.wasm sha256:a8f11ab35ccf7af9baeed5fc0976376824b2fb17b659e072d33a3714d219f7a0 1305 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 13 "vs.core/rt-kvmap-own"
 inline eve.deftype-proto.data/bitmap-byte-size
 inline eve.deftype-proto.data/desc-table-byte-size
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

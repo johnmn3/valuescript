@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/reader-ctor-fi
 source src/vs/jit_wasm.vs
 span sha256:f86be8958b02543d4b7f14d7fea7ed7077a9c2a2232d327f156e0e431242f5df 96
-module fn fn.wasm sha256:7df0c3c5af0d5b90d18f87cce92e6ff81281abe78766ed8d86f516e2bf7893cd 599 kind=1
-leaf fn 0 "_readerCtorFi"
+module fn fn.wasm sha256:27f8521b6547dfca9e924c18d57bdff6ce2abe48bdeb604e56b4d9d31f5d78b4 633 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_readerCtorFi"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,35 +2,33 @@ vs-record 1
 name eve.map/copy-node-add-kv!
 source vendor/eve/src/eve/map.cljc
 span sha256:ba8f01c1102a3996b027ceccde06d9d6a76455ae267b33992df489554bf15aa5 1989
-module meta meta.wasm sha256:7d2aa2c0d2a881ba6f0df63cbdb852d7e5a21901ac6f6cb5380fe87c7466bae4 1027 kind=0
-module fn fn.wasm sha256:4051b1259c7c2c8687e591e60eb1e3e5909a228f549ae1a33993368e95581e2d 53410 kind=1 arity=71 rest=1
+module meta meta.wasm sha256:1696c5858feb154bdc506de9fbaf1c2ee2c6ebbff3da719ec070358e4a8639dc 1049 kind=0
+module fn fn.wasm sha256:86f295f443fb2c54fbfcbc3637647ee24405d6317e4df0c4e8f73df656f12bd5 53658 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-add-kv!"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "eve.map"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01copy-node-add-kv!"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Copy a bitmap node, inserting a new KV at data-idx."
-leaf meta 12 "\x02:arglists"
-leaf meta 13 "\x01sio"
-leaf meta 14 "\x01src-off"
-leaf meta 15 "\x01src-data-bm"
-leaf meta 16 "\x01new-data-bm"
-leaf meta 17 "\x01node-bm"
-leaf meta 18 "\x01data-idx"
-leaf meta 19 "\x01kh"
-leaf meta 20 "\x01kb"
-leaf meta 21 "\x01vb"
-leaf meta 22 "\x02:private"
-leaf meta 23 "zipmap"
-leaf meta 24 "list"
-leaf meta 25 "merge"
-leaf meta 26 "vs.core/prog-h-def-meta!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01copy-node-add-kv!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Copy a bitmap node, inserting a new KV at data-idx."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01src-off"
+leaf meta 13 "\x01src-data-bm"
+leaf meta 14 "\x01new-data-bm"
+leaf meta 15 "\x01node-bm"
+leaf meta 16 "\x01data-idx"
+leaf meta 17 "\x01kh"
+leaf meta 18 "\x01kb"
+leaf meta 19 "\x01vb"
+leaf meta 20 "\x02:private"
+leaf meta 21 "zipmap"
+leaf meta 22 "list"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-add"
@@ -80,5 +78,5 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

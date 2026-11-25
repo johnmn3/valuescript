@@ -2,11 +2,10 @@ vs-record 1
 name vs.core/prog-h-load-ns
 source src/vs/core.vs
 span sha256:f0f714d582989b2923086a848df6300c59a29285ccf4173ebf0d2a960b7a7b74 88
-order 1000009
 module fn fn.wasm sha256:cac8e17e083c100f1e0a5ea61076c4b9c3e3c730dc158a0ca1f23ce6e5a5bc0d 496 kind=1
 leaf fn 0 " vs-load-ns"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "user"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

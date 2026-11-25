@@ -2,8 +2,8 @@ vs-record 1
 name eve.process/read-line
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:9f6ef86bb4ce04e38ceefea086aadba6e59a94e60cff8cb00937a3a6a3bf04e6 620
-module meta meta.wasm sha256:c071e76e47ae47d557d71c9a832c0f13783cb5fe0ccaf9df27b9102c3e05cb1a 823 kind=0
-module fn fn.wasm sha256:79a33e31eaf8467fc92c8634306427435eb7d7197233013c69a95357b70752f3 1567 kind=1 arity=64
+module meta meta.wasm sha256:7b975b28c3cf586024ab93c67399f9a3706258b7f42842f52c6b646cd0f08859 902 kind=0
+module fn fn.wasm sha256:6df485a01ac8f536abc21e9b7a33ba0ee58e5c8c5dca8b49953209cc8141c0b2 1645 kind=1 arity=64
 leaf meta 0 "eve.process/read-line"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 17 "vs.core/num-equals"
 leaf fn 18 "seq"
 leaf fn 19 "str"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

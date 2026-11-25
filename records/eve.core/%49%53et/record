@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/ISet
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d3d2452d7af63f4a64bf11d375ee7755832c74612fd677891c5cbb4a0cdead3f 38
-module value value.wasm sha256:8f48fb4a50790db21c61832124cfef7db9bbf97e3ea7e1de903d2ae65ba73968 401 kind=2
-module meta meta.wasm sha256:3b04bb39675ac86eeb8b7af38b94d5760ca16c1f4dd930aac6660301d3a1afa9 400 kind=0
-module meta.1 meta.1.wasm sha256:f1b8eee84b5e8d178fd16eb3430d1bfd672a6df8dbb48d8c21f971fbc4ba8b48 657 kind=0
-module meta.2 meta.2.wasm sha256:ca6f59a8c72c42b5808d41edce39b6bf215a4c73c5d0c771caa47a4ae7e1056a 643 kind=0
+module value value.wasm sha256:9bfcd844fa56e24d4d7ca522521b47c6fe96379d4544aa6f6f9072bb6df8c9dc 479 kind=2
+module meta meta.wasm sha256:e50be294b26f477b13da92d5aa9a3ae773631c64d2ee4b7f47aea8f0e3bafa90 478 kind=0
+module meta.1 meta.1.wasm sha256:3fd679496570b513d5f06407c96eb54eb5dc959305e979b586756ca94c7c1c25 736 kind=0
+module meta.2 meta.2.wasm sha256:99163e3007e6a93d90709570b2081ddec8cdda50d564a0afa5f4a7465d7c0d78 722 kind=0
 leaf value 0 "eve.core/ISet"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/ISet--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

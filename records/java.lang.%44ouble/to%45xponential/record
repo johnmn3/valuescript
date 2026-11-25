@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.Double/toExponential
 source src/java/lang/Double.vs
 span sha256:1bc08a9b6e5c0d1d13658d2bff31a273224609c9d0cf6d9f88e8384b9c796d12 1395
-order 1007054
-module fn fn.wasm sha256:adc13fbb0710205ad215b8b59285a5f1ddd02987fe1375b5dbb6ecb36ee6074a 4125 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:53b0ed8fc67cb5ee6bc9e086ef102f5fa0f32d7c36cc25236b5a4d3ed5d785f7 3090 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:0f8c9d3b90e6d5be905edc7eb1f394d4a0c8cb99a912573127881a06a9148b8a 4223 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:c7b2b54cc1cf8ef08c621741205dc91fcc77b7fd56cc165a149a13abf7a17d87 3215 kind=1 arity=66
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -74,4 +74,4 @@ leaf fn.1 31 "."
 leaf fn.1 32 "e"
 leaf fn.1 33 "+"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

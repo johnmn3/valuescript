@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/parse-hex
 source src/java/lang/Double.vs
 span sha256:dc835fe2885673304f9a4b610c32de41b4c74bba65d226ea8025aa45e5366dd4 1848
-order 1007059
-module fn fn.wasm sha256:e86de9007c21dc5f7649dccc387071fc4d92640dd6ea7d073e692eeef4233aaa 10514 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:2bff7593a0a4a8804f23d1547e6ee14077c2b4d2073f4539240811acd3f1be3d 10636 kind=1 arity=65
 leaf fn 0 "int"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
@@ -20,4 +20,4 @@ leaf fn 12 "values-not-equal"
 leaf fn 13 "vs.core/rt-dbl"
 leaf fn 14 "vs--neg-zero"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

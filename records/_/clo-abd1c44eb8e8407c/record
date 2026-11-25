@@ -1,0 +1,8 @@
+vs-record 1
+name clo-abd1c44eb8e8407c
+source vendor/eve/src/eve/array.cljc
+span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
+module clo-abd1c44eb8e8407c clo-abd1c44eb8e8407c.wasm sha256:74d299add62993800527d788b2fce3f8caf2e286be175c6a5a8f3f5f168096d3 435 kind=1 cid=clo-abd1c44eb8e8407c capc=0 argc=1 arity=65
+leaf clo-abd1c44eb8e8407c 0 "eve.array/EveArray"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

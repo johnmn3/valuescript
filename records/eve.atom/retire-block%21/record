@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/retire-block!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2e04856cf01c4bbf95109b6302df2a61fc6461dd50cc25a521cade6159161934 244
-module meta meta.wasm sha256:417b7570c8f28cdd8c8b13a66a141c81dab30d9498db104fcba4a1bf14afd199 671 kind=0
-module fn fn.wasm sha256:7b9922e46b8353df0a01f8b3b1388001df4a49bd219298d397cf1cbf3e0454f9 880 kind=1 arity=66
+module meta meta.wasm sha256:ebeac32233d45e7bbf04ea21703bfcd1ee8c13d6e4979252f218ffd1e843f3b1 750 kind=0
+module fn fn.wasm sha256:29b56f05b76cf08ed83ed14f356851a6aaf57150148792c9f6bf71f7a74e3bdf 1005 kind=1 arity=66
 leaf meta 0 "eve.atom/retire-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,5 +36,5 @@ leaf fn 14 "\x02:offset"
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
 inline eve.atom/get-current-epoch
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

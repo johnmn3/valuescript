@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/eval-form
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:edf3f3968545c92590369e5780be1489f254c9a3f4828139d5c9437a9c5af2a9 174
-module meta meta.wasm sha256:f3e2efc26202eed21d381a20cb0f95e3bdfa50197684fc60dcc987738cf0e9fe 650 kind=0
-module fn fn.wasm sha256:c78248fb996a36bdc8f75c02217e1807ee7e47af4fac537b31d7d169b3d8115d 512 kind=1 arity=65
+module meta meta.wasm sha256:5410fed4210cec3a4943b87c681cb58f051e0fe36502b4c3eea13ac35b5cca6b 729 kind=0
+module fn fn.wasm sha256:2377c2416272ed55bbeb23cebe2ba76ace19eb31c0f31119d15bb618c65c3ff7 610 kind=1 arity=65
 leaf meta 0 "eve.thread-host/eval-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf fn 2 "\x02:eval"
 leaf fn 3 "zipmap"
 leaf fn 4 "ex-info"
 leaf fn 5 "throw-error"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

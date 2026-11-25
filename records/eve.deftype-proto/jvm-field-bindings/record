@@ -2,10 +2,8 @@ vs-record 1
 name eve.deftype-proto/jvm-field-bindings
 source vendor/eve/src/eve/deftype_proto.cljc
 span sha256:57a66a1cb29a37e09761c947b6c527209304cfa426d72503bf81e1c4d16340c4 262
-module meta meta.wasm sha256:c4223cf9eb546b073a8c285cb64b0e950ea047d1941aeed3daf4291c28d37ec3 808 kind=0
+module meta meta.wasm sha256:a3ba64df6a52ddca0735a7b9a3daf8fa9cf1bd4f754535f0b16b43b709476608 886 kind=0
 module fn fn.wasm sha256:49464808b601cc6f794cbc0abe925926ab0af6de70c1a529e545a4c0b41df9ea 566 kind=1 arity=66
-module clo-4d0c6bbfce181ad3 clo-4d0c6bbfce181ad3.wasm sha256:24ba6a896ac6ec0c2f31a686b21b58fd012237a8592b9774a9172396787c202c 541 kind=1 cid=clo-4d0c6bbfce181ad3 capc=2 argc=1 arity=67
-module clo-e08c0e53059a0b4f clo-e08c0e53059a0b4f.wasm sha256:0eda66d0bff7c703b4e3a3cf85d5c0dc05647d113f3c29bae5e5a102d05b3638 2742 kind=1 cid=clo-e08c0e53059a0b4f capc=1 argc=1 arity=66
 leaf meta 0 "eve.deftype-proto/jvm-field-bindings"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,53 +24,5 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-e08c0e53059a0b4f"
 leaf fn 1 "mapcat"
 leaf fn 2 "vec"
-leaf clo-4d0c6bbfce181ad3 0 "eve.deftype-proto/jvm-rewrite-set!-forms"
-leaf clo-e08c0e53059a0b4f 0 "\x02:name"
-leaf clo-e08c0e53059a0b4f 1 "get"
-leaf clo-e08c0e53059a0b4f 2 "symbol"
-leaf clo-e08c0e53059a0b4f 3 "identity"
-leaf clo-e08c0e53059a0b4f 4 "\x02:offset"
-leaf clo-e08c0e53059a0b4f 5 "seq?"
-leaf clo-e08c0e53059a0b4f 6 "seq-to-map-for-destructuring"
-leaf clo-e08c0e53059a0b4f 7 "\x02:type-hint"
-leaf clo-e08c0e53059a0b4f 8 "\x02:type-class"
-leaf clo-e08c0e53059a0b4f 9 "\x02:primitive"
-leaf clo-e08c0e53059a0b4f 10 "vs.core/num-equals"
-leaf clo-e08c0e53059a0b4f 11 "\x02:int8"
-leaf clo-e08c0e53059a0b4f 12 "\x01let"
-leaf clo-e08c0e53059a0b4f 13 "\x01b__jvm"
-leaf clo-e08c0e53059a0b4f 14 "\x01eve.slab-io\x00read-u8"
-leaf clo-e08c0e53059a0b4f 15 "\x01sio__"
-leaf clo-e08c0e53059a0b4f 16 "list"
-leaf clo-e08c0e53059a0b4f 17 "\x01if"
-leaf clo-e08c0e53059a0b4f 18 "\x01>"
-leaf clo-e08c0e53059a0b4f 19 "\x01-"
-leaf clo-e08c0e53059a0b4f 20 "\x02:uint8"
-leaf clo-e08c0e53059a0b4f 21 "\x02:int16"
-leaf clo-e08c0e53059a0b4f 22 "\x01v__jvm"
-leaf clo-e08c0e53059a0b4f 23 "\x01eve.slab-io\x00read-u16"
-leaf clo-e08c0e53059a0b4f 24 "\x02:uint16"
-leaf clo-e08c0e53059a0b4f 25 "\x02:int32"
-leaf clo-e08c0e53059a0b4f 26 "\x01eve.slab-io\x00read-i32"
-leaf clo-e08c0e53059a0b4f 27 "\x02:uint32"
-leaf clo-e08c0e53059a0b4f 28 "\x01bit-and"
-leaf clo-e08c0e53059a0b4f 29 "\x01long"
-leaf clo-e08c0e53059a0b4f 30 "vs.core/rt-lng-bits"
-leaf clo-e08c0e53059a0b4f 31 "\x02:float32"
-leaf clo-e08c0e53059a0b4f 32 "\x01Float\x00intBitsToFloat"
-leaf clo-e08c0e53059a0b4f 33 "\x01int"
-leaf clo-e08c0e53059a0b4f 34 "\x02:float64"
-leaf clo-e08c0e53059a0b4f 35 "\x01lo__jvm"
-leaf clo-e08c0e53059a0b4f 36 "\x01hi__jvm"
-leaf clo-e08c0e53059a0b4f 37 "vs.core/num-add"
-leaf clo-e08c0e53059a0b4f 38 "\x01Double\x00longBitsToDouble"
-leaf clo-e08c0e53059a0b4f 39 "\x01bit-or"
-leaf clo-e08c0e53059a0b4f 40 "\x01bit-shift-left"
-leaf clo-e08c0e53059a0b4f 41 "java.lang.IllegalArgumentException"
-leaf clo-e08c0e53059a0b4f 42 "No matching clause: "
-leaf clo-e08c0e53059a0b4f 43 "str"
-leaf clo-e08c0e53059a0b4f 44 "vs.core/prog-h-throwable"
-leaf clo-e08c0e53059a0b4f 45 "throw-error"
-leaf clo-e08c0e53059a0b4f 46 "\x02:eve-type"
-layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

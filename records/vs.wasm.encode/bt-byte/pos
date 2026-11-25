@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-341 2 1 78 1 86
-478 2 1 74 1 104
-486 2 1 92 1 103 vs.wasm.encode/vt-byte
-588 2 -1 41 -1 51
-682 2 1 92 1 103 vs.wasm.encode/vt-byte
-792 2 -1 25 -1 35
-886 2 1 92 1 103 vs.wasm.encode/vt-byte
-1283 2 1 74 1 104
-1284 0 0 0 0 0
+b0+11 2 1 78 1 86
+b0+148 2 1 74 1 104
+b0+156 2 1 92 1 103 vs.wasm.encode/vt-byte
+b0+252 2 -1 41 -1 51
+b0+340 2 1 92 1 103 vs.wasm.encode/vt-byte
+b0+444 2 -8 15 -8 28
+b0+532 2 1 92 1 103 vs.wasm.encode/vt-byte
+b0+878 2 1 74 1 104
+b0+879 0 0 0 0 0
