@@ -121,3 +121,21 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** the six-form repro on it. X loads → step 2 (the eve mint). X does not load → `57a11692` is superseded, and
   the cause goes back to re-derivation.
 - **Blocked:** none.
+
+## Nov 24, 9:50 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `c7e8798ff7` (git ls-remote). No coordinator reply since 9:11 PM.
+- **The proof (measured here):** dev image `57a116925c9a1b71-9100b49984ab8d54`, 9:23–9:33 PM ET at load 1.0–1.3. The
+  link VALID 18,216,106 B; unresolved callees and the arm check CLEAN. On it the six-form repro loads X with no E row,
+  and `(vs.interop/class-info "repro.ibuf.B")` is `{:super "java.lang.Object", :interfaces ["repro.ibuf.IB"],
+  :methods {"wU8" …}}` (nil on `cdacfd50` and `d225b5aa`).
+- **Running:** step 2, the eve mint on that image, since 9:34 PM ET at load 1.0; request 2,687 of 3,599 at 9:50 PM.
+- **New red (measured here), caused by `ses-type-decl?`:** `E 1557` and `E 1558`, `ClassCastException
+  "#object[fn]"`, at `e074_f0015_guard.clj` and `e074_f0016_guard.clj` (eve.guard's `LazyMap` and `LazyColl`).
+  Each implements the protocol `IGuarded` (f0014) beside its `clojure.lang` blocks. Both loaded green in the previous
+  mint, where the deftype was not loaded at compile time.
+- **Hypothesis, not yet measured:** the loaded deftype extends `IGuarded`, whose `defprotocol` THE SESSION never
+  loaded, so it reads a fn stand-in.
+- **Next:** re-derive with a three-form repro (`defprotocol` + a deftype with a protocol block and a Java block) on
+  this image. The mint keeps going to count every E row; the fix waits for the full count (rule 22).
+- **Blocked:** none.
