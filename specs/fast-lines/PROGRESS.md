@@ -178,3 +178,18 @@ Two failures, both attributed by discriminator runs on J (discrim-j.log):
 lc4g on J: rc=0 — available 2147483647, skipped 4,699,999,900, tail-lines 4 ("tail-one" "tail-two"
 "tail-three" + the unterminated "tail-four-no-newline"), over the sparse 4,699,999,950-byte file.
 Corroborates the >4 GiB proof in the -z status above.
+
+## Museum claim (2026-11-24, measurement policy t90u)
+
+The bar is the shape museum (bench/museum, catalog specs/museum/README.md): on one builder, with this lane's switch on
+and off (`bench/museum/run.sh <tree> --sets lanes --workers "1 4"`), the claimed categories' allocation counts fall, no
+other category's count rises, and every probe's hash matches refs.tsv. Times are information only (with load1).
+Vanilla is brc_plain, one exhibit; the 113 / 30 ns/row targets are retired.
+
+Claimed: **c02** disk → disk (FL line reading), **c03** disk → socket (FL), **c14** Rosetta text (FL). FL has no
+switch: on/off is this tree's java.io (on) against the integration tip's java.io (off), the same builder, the claimed
+probes only.
+
+Next gap claim: **c21 throwaway per-event lines**. Analysis: write-through string building, a linear string builder
+whose single-use result is appended straight into the writer / socket buffer, so no line object exists; the read
+side's batched buffer is the mirror of it.
