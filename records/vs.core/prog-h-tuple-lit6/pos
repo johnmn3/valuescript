@@ -2,11 +2,12 @@
 vs-pos 1 relative
 b0+11 2 2 62 2 82 vs.core/prog-h-tup-class
 b0+385 2 2 45 2 104 vs.core/prog-h-tup-join
-b0+387 2 -6 83 -6 103 vs.core/prog-h-tup-class
-b0+481 2 2 83 2 103 vs.core/prog-h-tup-class
+b0+387 2 2 83 2 103 vs.core/prog-h-tup-class
 b0+761 2 2 45 2 104 vs.core/prog-h-tup-join
 b0+1059 2 2 28 3 105 vs.core/prog-h-tup-join
 b0+1061 2 3 62 3 82 vs.core/prog-h-tup-class
+b0+1389 2 -6 83 -6 103 vs.core/prog-h-tup-class
+b0+1401 2 3 62 3 82 vs.core/prog-h-tup-class
 b0+1435 2 3 45 3 104 vs.core/prog-h-tup-join
 b0+1437 2 3 83 3 103 vs.core/prog-h-tup-class
 b0+1811 2 3 45 3 104 vs.core/prog-h-tup-join

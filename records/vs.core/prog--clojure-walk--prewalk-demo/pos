@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
+b0+7 2 -35 46 -35 56
 b0+11 2 1 72 1 80
 b0+15 2 1 47 1 86 vs.core/prog-h-walk-rec
 b0+165 0 0 0 0 0

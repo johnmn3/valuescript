@@ -1,0 +1,11 @@
+*
++
+<
+inc
+vs.core/frame-slot-int
+vs.core/num-long
+vs.core/prog-h-hof-xfstep
+vs.core/prog-h-reduced?
+vs.core/prog-h-xv-full?
+vs.core/prog-h-xv-park
+vs.macros/defn-core
