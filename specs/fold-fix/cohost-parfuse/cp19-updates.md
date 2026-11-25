@@ -679,3 +679,20 @@ unit 2 (not CP19).
 - **Next:** CP20 unit 3, the session pin-leak patch (`1b6cfea142`, `session-trip-unpin.patch`): read and reviewed
   against rule 12 first, then a change list. After it: the symbol class, the fold lane's handoff patches, CP20's landing.
 - **Blocked:** none. Open: eve_disk_test's known red (LOG "Nov 25, 6:43 AM ET").
+
+## Nov 25, 7:04 AM ET — CP20 unit 3: the pin-leak patch reviewed; one rule-12 question
+
+- **Moved:** `claude/modest-franklin-h788yi` (before this push at `65ff69c829`, git ls-remote). LOG.md entry "Nov 25, 7:04 AM
+  ET" has the review.
+- **Review (read here; the patch's measurements are agent-reported):** `session-trip-unpin.patch` applies clean
+  (`git apply --check` rc 0). Rule 12's clauses (a), (b) and (c) hold.
+  - (d): the note block is an `rt_alloc_manual` block, freed through `free_block_off` (on growth too). The rule ends
+    "Anything that needs the tally, the epoch, or a free list to know about it is an arena and is not built."
+  - It also adds a note and a forget to every `retire_begin_read` / `retire_end_read`, a hot path for every program,
+    to measure on a probe pair.
+- **Question:** does (d) accept a manual-lifetime allocator block (never tally-walked, freed by its own thread) as
+  rule-12 scratch? Not built until answered.
+- **Running:** none.
+- **Next:** on a yes, the kernel-rebuild + probe pair with the measurements in the LOG entry. Meanwhile, CP20's next
+  unit, the symbol class (read its sources and LOG context).
+- **Blocked:** unit 3 on the rule-12 question above.

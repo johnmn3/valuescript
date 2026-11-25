@@ -4450,3 +4450,41 @@ The trace, each a fresh compile by `ae806849`, measured here:
 - **Where it stands:** the throw needs clojure.test and the re-vendored eve together, in a deftest whose `is` calls
   into vs.eve-disk. The producer is between clojure.test's `is` / report path and eve's root read. Not found.
   binary-finish's `flat_io.vs` and `eve.bin` closure lines, asked about at 5:20 AM, are untested here.
+
+## Nov 25, 7:04 AM ET — CP20 unit 3: the session pin-leak patch (`1b6cfea142`, session-trip-unpin.patch) reviewed against rule 12
+
+**What it is** (read here; its measurements are agent-reported, from its commit's 2026-11-24 entry). A trip skips every
+`finally`, so a `swap!` whose fn trips leaves its epoch-ring pin counted. THE SESSION goes on, min-safe sticks, nothing
+is freed, and the zero queue grows past `TALLY_ZQ_CAP / 2`: after eve's install a two-line defmacro took 181 s against
+0.22 s. The patch has three parts:
+
+- `retire.vs`: each thread notes the epochs it pins (`rt_pin_note` in `retire_begin_read`, `rt_pin_forget` in
+  `retire_end_read`), and `retire_thread_unpin_all` releases what is still noted;
+- `tally.vs`: `tally_pins_reset`, plus `retire_thread_unpin_all 1` at `tally_thread_release`;
+- `boot.vs`: `ses_unpin` at each request's end, beside `ses_unbind`.
+
+`git apply --check` against this tree: rc 0, clean.
+
+**Rule 12's per-thread scratch, clause by clause** (docs/memory-model.md:139–144, the operator's 2026-10-29 ruling):
+
+- **(a) holds.** `ThreadUnsafe_RT_PINS_BLK` names the block, per instance, never shared or published.
+- **(b) holds.** It holds epochs, not values, and no reader, slot or count names it.
+- **(c) holds.** The two header words are written when it is made, entries [0, n) are written before they are read,
+  growth copies [0, n), and nothing is zeroed. Setting the count word to 0 is a count, not zeroing.
+- **(d) is the open point.** It is thrown away by its thread (`tally_thread_release`) and never walked by the tally
+  (`rt_alloc_manual`: no log notes it). But its storage is an allocator block, freed through `free_block_off`, on
+  growth too. The rule's last sentence reads: "Anything that needs the tally, the epoch, or a free list to know about it
+  is an arena and is not built." Whether a manual block that the free list sees only when it is freed counts as "a free
+  list knowing about it" is a reading of the operator's ruling. I do not decide it.
+
+**Also to measure before landing.** It puts a note on every `retire_begin_read` and a forget on every `retire_end_read`
+(the top entry in the common, nested case). Those are hot paths for every program, not only the session. The cost needs
+a probe pair: the speed gate, the museum's allocation counts, and the eve compile wall it fixes (a defmacro after the
+install).
+
+**Change list, if accepted:** apply the patch (kernel `.vs` sources: `boot.vs`, `retire.vs`, `tally.vs`). Then
+kernel-rebuild, one probe pair, and the measurements above. It lands with CP20.
+
+**Question to the coordinator/operator:** does (d) accept a manual-lifetime allocator block (never in the tally's walk,
+freed by its own thread, the free list seeing it only at its free) as rule-12 scratch? If not, the notes need storage
+that no free list sees. I have no design for that here that is not itself a new arena.
