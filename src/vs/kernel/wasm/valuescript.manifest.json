@@ -1,8 +1,8 @@
 {
   "artifact": "src/vs/kernel/wasm/valuescript.wasm",
   "artifactKind": "hostless",
-  "bytes": 17740814,
-  "sha256": "d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d",
+  "bytes": 17744704,
+  "sha256": "57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e",
   "memory": {
     "defined": true,
     "min": 263,
@@ -16,18 +16,18 @@
     "count": 2,
     "start": true,
     "memory": true,
-    "published": 29099
+    "published": 29101
   },
   "symtab": {
     "file": "src/vs/kernel/wasm/valuescript.symtab",
-    "sha256": "bbbb98d785d58283a6a946a1a91298666c8f6a7ff4e8c65f0314aa2b2b03adb0",
-    "rows": 9918,
-    "bytes": 516256,
-    "sigSourceDefault": 6607
+    "sha256": "8b8722c5f12c3a11e81d8ff2e1348e50fdb03c2e924ee4a327081a9f7cfcdb8a",
+    "rows": 9919,
+    "bytes": 516320,
+    "sigSourceDefault": 6608
   },
   "names": {
     "file": "src/vs/kernel/wasm/valuescript.names",
-    "sha256": "9c26fd98f5e98b09257df9511cfa05c877adeab6234dc9993bd878fdb5226593"
+    "sha256": "cdc7f4de37196d470c3659966f623253765e4a13f62195f22a09159f8199e1c7"
   },
   "memberNames": [
     "vs.analyzer-scope/-git-pin",
@@ -891,6 +891,7 @@
     "vs.analyzer/ses-ns-has-macro?",
     "vs.analyzer/ses-top-forms",
     "vs.analyzer/ses-top-unroll",
+    "vs.analyzer/ses-type-decl?",
     "vs.analyzer/simple-bindings",
     "vs.analyzer/single-arity-shape",
     "vs.analyzer/special-form-name?",
@@ -6895,13 +6896,13 @@
   ],
   "generation": {
     "maker": "BY-FORM (vs/toolchain/records.py linkstream over the checked-in records tree vs/records, then `pairlink <template> all.rec`): the corpus taken from its records, no generation windows compiled",
-    "sourceCommit": "edefaa8e477db5008318757b94a71f7103e1fdd2",
+    "sourceCommit": "bb9f12adcad1136833737c270c4e648873e41bb3",
     "corpus": {
       "vs/src/vs/reader.vs": "1a509011c5b63182300df1468e869fab1c4d989c832ee5c7a2f3eec1fec53281",
       "vs/src/vs/ir.vs": "2e6ffef80c98d99df994aa2a39321e816f859d6db2682c38543d7737f3aa9919",
       "vs/src/vs/analyzer_scope.vs": "83409f9d7f8fd82d376c726f95cd06053913c00462f852a02e86834458803264",
       "vs/src/vs/macros.vs": "0c41240576e0160c62bf441dcd814d91739d89d4d011b967dff54b2c8f18dc23",
-      "vs/src/vs/analyzer.vs": "8bdbb3d299970a3623122a9131ce20bfa733f69f493289b86160a33313225351",
+      "vs/src/vs/analyzer.vs": "113bf79584e1c01f4fe1c34fbc253e89cf8b1efd32377f6e4e65c54fd4865a23",
       "vs/src/vs/core.vs": "e632494a8d4e259f0a9a8ef9213c466256bf96d7457852c635a5b2050eaced9e",
       "vs/src/vs/jit/wasm_numtype.vs": "2ce2e1aef1534a703a669d1a2ac8ab03750199a59160eb69af268b7994230d4e",
       "vs/src/vs/jit/wasm_builder.vs": "d1df15b6ac2ad6fc391c428f3bb62085b34bc126e6bccf5d047355995f5dae43",
@@ -6915,10 +6916,10 @@
       "sha256": "52a0fe31406c0dd2fa9cdaaf7f3f09da2d031a352cbbc584a2f41a9548390395",
       "bytes": 1877144,
       "was": "src/vs/kernel/wasm/valuescript.wasm",
-      "wasSha256": "cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185"
+      "wasSha256": "d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d"
     },
     "method": "by-form",
-    "records": 7500,
+    "records": 7501,
     "kept": [],
     "orphans": [],
     "dropped": []
