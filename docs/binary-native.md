@@ -947,13 +947,24 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    | generation 2 (7f6b907654ed379a)                   | 830                                |
    | + 5a432d44a6 (05434b9935a5a5f1)                   | 323                                |
    | + 416053db67 (1a0f55276ea2ded7, bn-work/fp3-root) | 300                                |
+   | + 1666efc0a3 (cacccc4bf111ea8b, bn-work/fp5-root) | 0                                  |
 
    core.vs is byte-identical between 611885cb75 and the tree, so the class is not generation 1's: the shipped mint has
    it too, in other sidecars. Its `-c2-get2` happens to be clean, but 407 of its files are not. fp3's `pos` sidecars
    differ from the tree's (generation 1) in 935 files and from the shipped mint's in 1,737 (one file missing there). The
-   fixed point holds on modules and records. On `pos` it is OPEN: 300 files remain, `-c2-get2`'s
-   `b0+5 2 -17 8 -17 17` among them. Re-derived: these are nodes no put ever places (an analyzed node built with no
-   loc, a node a later pass makes), so their lookup reads a freed block's key. No fresh-put rule reaches them. The fix
-   needs the table to forget a key when its block is freed, or entries tagged with the form that put them and read
-   only by that form's framing. That change spans boot.vs (the session's form and framing) and program_runtime.vs. The
-   `pos` sidecar is debug-only (records.py: no record digest, stamp or seal reads it), so no stamp moves either way.
+   fixed point holds on modules and records. 300 files remained after 416053db67, `-c2-get2`'s
+   `b0+5 2 -17 8 -17 17` among them: nodes no put ever places (an analyzed node built with no loc, a node a later pass
+   makes) read a freed block's key, which no fresh-put rule reaches.
+   FIXED (1666efc0a3, program_runtime.vs only; no boot.vs change was needed): THE ENTRY LIVES AS LONG AS ITS BLOCK. A
+   placed key carries its record as its tally SIDE ROW too (tally.vs ML-13: dropped by the block's free, never read by
+   the block reused at its address), and `$lt_get_st` counts an entry only while that row still names it. A key on no
+   allocator page is never freed, so its entry stands alone. `__vs-srcPositions`' list keeps the record placed, not the
+   node. MEASURED 2026-11-25 05:4x-05:5x AM ET: K1 re-encode, `:redef` link cacccc4bf111ea8b (VALID, UNRESOLVED CLEAN,
+   ARM-CHECK CLEAN), core mint E 0, stale 0. 0 of 2,706 `pos` files have a negative-line row, and modules and records
+   (minter aside) are identical to fp3's. `prog--bit-and--1` loses its only, stale, row and so its sidecar. All 98 `clo-…`
+   closure sections go too. A user probe (bn-work/i7/clo.vs) has no closure rows on either image, and shipped and fp3
+   give the same closure different rows over byte-identical modules. So those rows were reused-address luck: closure
+   bodies are never placed (an open producer gap, not this item). source_loc_test 13/0 (shipped, g1t, this image; 12/1
+   on 1a0f55276ea2). srcloc_leak_test is 2/1 on every builder, shipped included (pre-existing). Re-counted by the same
+   rule, bn-work/ship-core/records gives 777 rather than the 407 row above; the 407 is not reproduced. The `pos` sidecar
+   is debug-only (records.py: no record digest, stamp or seal reads it), so no stamp moves either way.
