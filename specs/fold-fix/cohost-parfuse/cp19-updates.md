@@ -696,3 +696,34 @@ unit 2 (not CP19).
 - **Next:** on a yes, the kernel-rebuild + probe pair with the measurements in the LOG entry. Meanwhile, CP20's next
   unit, the symbol class (read its sources and LOG context).
 - **Blocked:** unit 3 on the rule-12 question above.
+
+## Nov 25, 7:06 AM ET — CP20: every unit's state, and four decisions (each with a recommendation)
+
+- **Moved:** `claude/modest-franklin-h788yi` at `58b28b4463` (git ls-remote). No new coordinator reply.
+- **CP20's list, read here (agent-reported where marked):**
+  1. **d3-quota:** proven on a probe pair (bytes flat in n, tatwd_d3_bars 76/76). Its probe pair's speed gate read
+     **STOP 1.04**, open.
+  2. **The eve re-vendor:** green (re-mint E 0, check stale 0, install 0 traps, rest_flavor 40/40, binary_disk write 18
+     ok). `eve_disk_test` is a known red (LOG 6:43 AM).
+  3. **encode.vs's two ops:** already in this tree through the zealous merge (`27923f14e0`, mesh records included).
+  4. **The pin-leak patch:** reviewed (LOG 6:55 AM). It waits on the rule-12 (d) question.
+  5. **The symbol class:** `4a3e068959` plus five follow-ups on binary-finish (`5f80b9070c` QSYM, `7c3dc25ec4` QTXT,
+     `5a432d44a6` and `416053db67` the source-location table, `1666efc0a3`, 5:42 AM today). They touch analyzer.vs,
+     jit_wasm.vs, the program_runtime port and merkle.vs. The binary lane is still moving it.
+  6. **The fold lane's handoff patches** (HANDOFF.md, agent-reported):
+     - `1-inline-probe`: compile 1:55 → 5:45, and byte_row and byte_loop_keys wall at 60 s;
+     - `2-text-held-analyzer`: regresses, cause not found;
+     - `3-table-merge`: never built. None is landable as is.
+- **Decisions needed:**
+  - **(D1) rule 12 (d) for the pin-leak patch's note block** (LOG 6:55 AM). No recommendation: it is a reading of the
+    operator's rule.
+  - **(D2) the symbol class's cut.** Recommend: it reaches CP20 the integration way. The binary lane closes §7.4 and
+    merges into `claude/zealous-lamport-t99phl`, and this lane takes it from there, rather than cherry-picking a moving
+    branch.
+  - **(D3) the fold patches.** Recommend: out of CP20, back to a perf lane with HANDOFF.md's blockers as their units.
+  - **(D4) CP20's landing now, with what is ready:** d3-quota, the re-vendor, encode.vs's ops, and the pin-leak patch if
+    D1 is yes. Recommend: yes, change list frozen first (rule 22). The landing's own speed gate decides d3's 1.04. The
+    symbol class and the fold patches go to CP21.
+- **Running:** none.
+- **Next:** on the replies, CP20's change list in the LOG and the landing. Until then, no build.
+- **Blocked:** CP20's landing on D1–D4.
