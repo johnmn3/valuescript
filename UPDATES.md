@@ -283,3 +283,9 @@ Moved: no lane branch moved since the 08:21 ET update — all six tips verified 
 Running: keyed-state step (1) A/B on the new trace image on J (no matching process running at this check); main-perf queue complete, no next item running; zero-heap stands at its lazy-spine verdict with the two boundaries named for stream 1.
 Next: keyed-state step (1) verdict on nested_state and fsm_scan (hashes = refs.tsv both arms, allocs fall toward census floors 152.48 and 75.02); PAR landing decision is the coordinators call — the parroot carry is intact.
 Blocked: none. No new coordinator REPLY since the 03:11 ET reply acted on at 03:23 ET.
+
+## UPDATE — 2026-11-25 09:01 ET — toby
+Moved: no lane branch moved since the 08:41 ET update — all six tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state d28c641ef245); grok mailbox unchanged at 1e3f94dd12, no new posts, no BLOCKER. Keyed-state J-side checked firsthand this run: devlink16 trace image stands built (byform VALID 18,618,502 B, LINK RC=0, log devimage16.log 08:33 ET); no keyed, museum or mint process running on J at this check. Local load1 1.83; J load1 0.07.
+Running: nothing running on J at this check; keyed-state step (1) A/B on the trace image is the pending run. Main-perf queue complete, no next item running; zero-heap stands at its lazy-spine verdict with the two boundaries named for stream 1.
+Next: keyed-state step (1) A/B verdict on nested_state and fsm_scan (hashes = refs.tsv both arms, allocs fall toward census floors 152.48 and 75.02); PAR landing decision is the coordinators call — the parroot carry is intact.
+Blocked: none. No new coordinator REPLY since the 03:11 ET reply acted on at 03:23 ET.
