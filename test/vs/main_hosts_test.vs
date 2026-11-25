@@ -40,7 +40,7 @@
          (main/repl-host-argv ctx "/c/repl-host-k.wasm" "/c/repl-k.wasm"))))
 
 (deftest the-mesh
-  (is (= ["/vs/term/hosts/c/vs-embed" "mesh" "/t/p.threads.wasm" "--workers" "4"]
+  (is (= ["/vs/spike/chicory-selfhost/aot/out/vs-embed-native" "mesh" "/t/p.threads.wasm" "--workers" "4"]
          (main/mesh-host-argv ctx "embed" "/t/p.threads.wasm" 4 [])))
   (is (= ["/vs/term/hosts/c/vs-embed" "mesh" "/t/p.threads.wasm" "--workers" "2" "--" "a" "--"]
          (main/mesh-host-argv ctx "wasmtime" "/t/p.threads.wasm" 2 ["a" "--"])))
