@@ -188,3 +188,15 @@ fail runs all had ZH on. Verdict unchanged: SBV green (69/69), ZH not green unti
 brc_plain cross-check (vanilla, VS_F6=0, VS_ROW unset, load1 < 3 on every best rep, information only): every output
 hash equals cfast (m5 3499125e058dcd12, v500k 0dbaefdd9d9be356). In ns/row, lanes on versus lanes off: m5 1w 5529 vs
 5374, m5 4w 2707 vs 5358, v500k 1w 5988 vs 5496, v500k 4w 3984 vs 5442.
+
+## ANSWER — 2026-11-24 22:20 ET — lane 1brc
+ZH `with-redefs` bug fixed on `grok/zero-heap-z` at `b032ae7419cb030eb3c1f2d3aa8e1ade5f6db091` (parent `99335306afe`, integration lineage).
+
+- **Root cause:** bisecting `s1-with-redefs-matches-the-written-form` in `test/vs/fold_par_test.vs` showed the failing `(= {"station-0" ...} {})` clause was `merge-stats`: `(with-redefs [merge-stats (fn [m1 _] m1)] (s1-serial s1-lines))` vs the site. Because `s1-serial` was compiled earlier in the file than the `deftest`, `zh-step` cloned `merge-stats` into `merge-stats__zh` without a runtime var-identity check, bypassing the later `with-redefs`.
+- **Fix (`src/vs/analyzer.vs`):** capture each cloned step var's root once per unit (`NAME__zhcap` via `(deref (var NAME))`), guard every `zh-site` and `zh-loop-site` with `identical?` against the capture def, and fall back to the original site using `(deref (var STEP))` so F1/F6/PAR cannot statically bind the step var in the fallback branch. Also guards `zh-hoist` heads/args and checks `--vs-redef/`.
+- **Regression test:** `test/vs/zh_with_redefs_test.vs` (`14 passed, 0 failed` under `VS_ZH=1 VS_PAR=1`, `VS_ZH=1 VS_PAR=0`, and `VS_ZH=0 VS_PAR=1`).
+- **Rebased verification** (builder `247539567159545b`, kernel `6cc7602c7d4de711`, `byform-land` speed gate 4.37s vs 4.86s, ratio `0.90` PASS, harvest `stale 0`):
+  - `fold_par_test.vs`: 3/3 runs `VS_ZH=1 VS_PAR=1` (`67 passed, 1 failed`) and 3/3 runs `VS_ZH=1 VS_PAR=0` (`67 passed, 1 failed`). All `with-redefs` rows pass in all 6 runs; the sole remaining failure is the separate pre-existing `(= 0 (js/kr.par_spawned))` → `8` (`par_spawned=8`), which also happens on CP19 (`cdacfd50`) with lanes off and is not a lane bug.
+  - `sbv_static_binding_vecs_test.vs`: `69 passed, 0 failed` (SBV 69/69).
+  - `brc_plain` & `van.vs`: museum `brc_plain` (`VS_F6=0`, w=1) matches `refs.tsv` (`s` `dae15b5a9f705e97`, `m` `5adae20359009399`); `brc_plain.vs` (`VS_ZH=1 VS_PAR=1`) matches `cfast` across all 407 station entries on `v500k` and `m5` (0 sorted diff lines; raw string order differs only by Clojure `sort-by key` placing `Porto` before `Porto Alegre`); `van.vs` (`VS_F6=0`, PAR/ZH/SBV on) exact output hashes match `cfast` (`v500k` `0dbaefdd9d9be356`, `m5` `3499125e058dcd12`).
+- **Verdict:** **SBV+ZH is GREEN** on the rebased tree (`grok/zero-heap-z` `b032ae7419c`, `grok/static-binding-vecs-z` `3b11fb50c95`) to hand to CP20 (noting `par_spawned=8` as pre-existing on CP19 with lanes off, and `grok/main-perf-z`'s scoreboard/battery confirmation can re-pick up `b032ae7419c`).
