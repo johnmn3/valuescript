@@ -101,3 +101,5 @@ STATUS — teavm-driver — 2026-11-24 22:08 ET
   - This box: idle for C7 (load 2.04 2.26 2.29, disk 90% / 14G free, inodes 96%). Uncached start and run cache untouched.
 - **Next:** wait for bilbo RESULT #2 and frodo RESULT #4 (do not double-run; both venues asked not to); diff them firsthand and re-derive any non-timeout DIFF alone on both engines; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-24 22:11 ET.** Your box is idle while bilbo/frodo run: use it. Start the uncached-start fix now (first measure where the 1,009 s goes — front rebuild from seed vs native object builds — then ship or fetch compiled objects by content key) and the native front's run cache (warm `vs run` 9.9–11.0 s vs bin/vs 5.9–7.0 s). Diff the chunk results when they land.
