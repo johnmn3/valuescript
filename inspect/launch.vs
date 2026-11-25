@@ -90,43 +90,47 @@
                    (vs.core/rt-byte (bit-or 128 (bit-and (bit-shift-right cp 6) 63)))
                    (vs.core/rt-byte (bit-or 128 (bit-and cp 63))))))
 
+;; This reader compares bytes with `.charCodeAt` (not `.charAt`). inspect/launch.vs is not a `vs.*`
+;; namespace: the analyzer lowers a user `.charAt` to `nth`, which answers a Character (UP1 A1),
+;; so `(= (.charAt s i) "{")` is never true and every object/array/string reads as not JSON.
 (defn- jstr [s i]
   (loop [i i out []]
     (let [c (.charCodeAt s i)]
       (cond
         (= c 34) [(apply str out) (inc i)]
-        (= c 92) (let [e (.charAt s (inc i))]
-                   (if (= e "u")
+        (= c 92) (let [e (.charCodeAt s (inc i))]
+                   (if (= e 117)
                      (recur (+ i 6) (conj out (utf8 (reduce (fn [a k] (+ (* 16 a) (str/index-of "0123456789abcdef"
-                                                                                                 (str/lower-case (.charAt s k)))))
+                                                                                                 (str/lower-case (vs.core/rt-byte (.charCodeAt s k))))))
                                                             0 (range (+ i 2) (+ i 6))))))
-                     (recur (+ i 2) (conj out (get {"n" "\n" "t" "\t" "r" "\r" "b" "\b" "f" "\f"} e e)))))
+                     (let [ch (vs.core/rt-byte e)]
+                       (recur (+ i 2) (conj out (get {"n" "\n" "t" "\t" "r" "\r" "b" "\b" "f" "\f"} ch ch))))))
         :else (recur (inc i) (conj out (vs.core/rt-byte c)))))))
 
 (defn- jval [s i]
   (let [i (ws s i)
-        c (.charAt s i)]
+        c (.charCodeAt s i)]
     (cond
-      (= c "{") (loop [i (ws s (inc i)) acc [::obj]]
-                  (if (= "}" (.charAt s i))
+      (= c 123) (loop [i (ws s (inc i)) acc [::obj]]
+                  (if (= 125 (.charCodeAt s i))
                     [acc (inc i)]
                     (let [[k i] (jstr s (inc (ws s i)))
                           i (ws s i)
-                          _ (when-not (= ":" (.charAt s i)) (throw (ex-info "not JSON" {})))
+                          _ (when-not (= 58 (.charCodeAt s i)) (throw (ex-info "not JSON" {})))
                           [v i] (jval s (inc i))
                           i (ws s i)
                           acc (conj acc [k v])]
-                      (cond (= "," (.charAt s i)) (recur (ws s (inc i)) acc)
-                            (= "}" (.charAt s i)) [acc (inc i)]
+                      (cond (= 44 (.charCodeAt s i)) (recur (ws s (inc i)) acc)
+                            (= 125 (.charCodeAt s i)) [acc (inc i)]
                             :else (throw (ex-info "not JSON" {}))))))
-      (= c "[") (loop [i (ws s (inc i)) acc []]
-                  (if (= "]" (.charAt s i))
+      (= c 91) (loop [i (ws s (inc i)) acc []]
+                  (if (= 93 (.charCodeAt s i))
                     [acc (inc i)]
                     (let [[v i] (jval s i) i (ws s i) acc (conj acc v)]
-                      (cond (= "," (.charAt s i)) (recur (inc i) acc)
-                            (= "]" (.charAt s i)) [acc (inc i)]
+                      (cond (= 44 (.charCodeAt s i)) (recur (inc i) acc)
+                            (= 93 (.charCodeAt s i)) [acc (inc i)]
                             :else (throw (ex-info "not JSON" {}))))))
-      (= c "\"") (jstr s (inc i))
+      (= c 34) (jstr s (inc i))
       (str/starts-with? (vs.core/rt-ssub s i (.-length s)) "true") [true (+ i 4)]
       (str/starts-with? (vs.core/rt-ssub s i (.-length s)) "false") [false (+ i 5)]
       (str/starts-with? (vs.core/rt-ssub s i (.-length s)) "null") [nil (+ i 4)]
