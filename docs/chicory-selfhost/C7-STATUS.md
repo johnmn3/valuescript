@@ -722,3 +722,13 @@ Options: (a) the landing lane builds them at each landing and publishes to a buc
 https, `VS_AOT_STORE` pointing there; (b) a shared directory on each venue box only; (c) none — the uncached start stays
 an object build. Recommendation: (a), produced by the landing lane beside the nine files, keyed by content so a stale
 object can never be fetched for a different module.
+
+STATUS — C7 seat — 2026-11-25 15:16 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `5f260a6805` → this entry (ls-remote below); no new Coordinator reply (the 15:00
+  ET QUESTION on the prebuilt store stands).
+- **Running:** bilbo JOB #16 / frodo JOB #17 — tips unchanged since their ACKs (14:13 / 14:11 ET); a chunk's two legs
+  took ~1.5 h on 2026-11-24, so RESULTs are expected from ~15:45 ET.
+- **Next:** the warm run's front start (~0.2 s inside vs-load before the front's first syscall of its own: the 15 MB
+  object's load and the module's start) — measured split before any change; RESULT #16 / #17 and their DIFFs alone.
+- **Blocked:** none.
