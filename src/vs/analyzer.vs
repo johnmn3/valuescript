@@ -1204,7 +1204,10 @@
           (or (= nm "let") (= nm "let*")) (if (> n 2) (sbv-wrap-each x (- n 1) 1 n w kk scope nsc) nil)
           (sbv-if-head? nm) (if (= n 4) (sbv-wrap-each x 2 1 4 w kk scope nsc) nil)
           (= nm "cond") (if (sbv-cond-total? x) (sbv-wrap-each x 2 2 n w kk scope nsc) nil)
-          (= nm "case") (if (and (> n 2) (= 1 (bit-and (- n 2) 1))) (sbv-wrap-each x 3 2 n w kk scope nsc) nil)
+          (= nm "case") (if (and (> n 2) (= 1 (bit-and (- n 2) 1)))
+                          (let [r (sbv-wrap-each x 3 2 (- n 1) w kk scope nsc)]
+                            (if (nil? r) nil (sbv-wrap-each (js-nth r 0) (- n 1) 1 n w kk scope nsc)))
+                          nil)
           :else nil))
     :else nil))
 (defn sbv-sym [k s] (vs.reader-host/sym (str "sbvr__" k "_" s) nil))

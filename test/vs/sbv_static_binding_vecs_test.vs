@@ -81,6 +81,8 @@
   (is (= "[2 3]" (pr-str (reduce (fn [[e o] x] (if (even? x) [(inc e) o] [e (inc o)])) [0 0] [1 2 3 4 5]))) ":if-tail")
   (is (= "[2 1 2]" (pr-str (reduce (fn [[a b c] x] (cond (< x 0) [(inc a) b c] (= x 0) [a (inc b) c] :else [a b (inc c)])) [0 0 0] [-1 0 3 4 -5]))) ":cond-tail")
   (is (= "[2 2]" (pr-str (reduce (fn [[a b] x] (case x 1 [(inc a) b] [a (inc b)])) [0 0] [1 2 1 3]))) ":case-tail")
+  (is (= "[12 11]" (pr-str (reduce (fn [[a b] x] (case x 1 [(inc a) b] 2 [a (inc b)] [(+ a 10) (+ b 10)])) [0 0] [1 2 3 1]))) ":case-tail-multi")
+  (is (= "[2 1]" (pr-str (reduce (fn [[a b] x] (case x 1 [(inc a) b] (vector a (inc b)))) [0 0] [1 2 1]))) ":case-tail-nonlit-default")
   (is (= "[6 14]" (pr-str (reduce (fn [[s q] x] (let [y (* x x)] [(+ s x) (+ q y)])) [0 0] [1 2 3]))) ":let-tail")
   (is (= "[4]" (pr-str (reduce (fn [[s] x] (when (pos? x) [(+ (or s 0) x)])) [0] [1 2 -3 4]))) ":when-tail")
   (is (= "[6]" (pr-str (reduce (fn [[a b] x] [(+ a x)]) [0 0] [1 2 3]))) ":width-change")
