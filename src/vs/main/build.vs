@@ -109,7 +109,14 @@
 ;; MEASURED before (2026-11-25, 4-core box, CP20 tip, a warm native `vs run` of a 2-form program, ~0.65 s): every run
 ;; read and hashed the 17.8 MB builder for the symtab's seal (table-ctx) — strace: the whole file read, then ~0.15-0.2 s
 ;; of hashing, before the run cache's hit.
-(defn- sha-kept-file [ctx a] (str (cache-home ctx) "/vs/sha/" (str/replace a #"/" "%")))
+;; Kept only for an absolute path and a cache home the environment names (XDG_CACHE_HOME or HOME): a front run as a child
+;; with the tree preopened as `/` and no HOME (the test runner's bounded compiles) resolved "/.cache" to the TREE and keyed
+;; a relative path — MEASURED 2026-11-25 4:12 PM ET, an untracked `.cache/vs/sha/%src%vs%kernel%wasm%valuescript.wasm` in
+;; the checkout after a `vs test` run. Otherwise nil: the digest is computed, not kept.
+(defn- sha-kept-file [ctx a]
+  (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (when (not= h "") (str h "/.cache"))))]
+    (when (and home (str/starts-with? home "/") (str/starts-with? a "/"))
+      (str home "/vs/sha/" (str/replace a #"/" "%")))))
 
 (defn file-sha
   "The SHA-256 of the file at `p` (\"absent\" when it cannot be read), kept per context with the file's size and
@@ -121,15 +128,15 @@
           (fn []
             (let [sig (fs/stat-sig a)
                   kf (sha-kept-file ctx a)
-                  kept (when sig (fs/read-text kf))
+                  kept (when (and sig kf) (fs/read-text kf))
                   i (when kept (.indexOf kept " "))]
               (if (and kept (pos? i) (= sig (.slice kept 0 i)) (= 64 (- (.-length kept) i 1)))
                 (.slice kept (inc i) (.-length kept))
                 (if-let [b (fs/read-text a)]
                   (let [h (sha256-hex b)]
-                    (when (and sig (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                    (when (and sig kf (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
                       (let [tmp (str kf "." (fs/unique))]
-                        (when (and (fs/mkdirs (str (cache-home ctx) "/vs/sha")) (fs/write-file tmp (str sig " " h)))
+                        (when (and (fs/mkdirs (.slice kf 0 (.lastIndexOf kf "/"))) (fs/write-file tmp (str sig " " h)))
                           (when-not (fs/rename tmp kf) (fs/unlink tmp)))))
                     h)
                   "absent")))))))
