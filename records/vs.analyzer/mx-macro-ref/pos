@@ -13,7 +13,7 @@ b0+855 2 4 16 4 77
 b0+856 2 3 5 10 17 cond
 b0+857 2 5 7 5 30 vs.analyzer/mx-var-flag?
 b0+1045 2 3 5 10 17 cond
-b0+1047 2 -4 61 -4 84 vs.analyzer/mx-var-flag?
+b0+1047 2 -115 53 -115 61 vs.analyzer/mx-var-flag?
 b0+1155 2 6 13 7 90 and
 b0+1241 2 7 26 7 55
 b0+1247 2 7 36 7 54 vs.analyzer/str-last-slash

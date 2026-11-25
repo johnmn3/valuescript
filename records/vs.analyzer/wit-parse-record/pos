@@ -12,11 +12,10 @@ b0+175 2 4 28 4 46
 b0+179 2 4 5 11 103
 b0+209 2 5 15 5 45 vs.analyzer/wit-at?
 b0+695 2 5 11 5 75 or
-b0+784 2 -72 24 -72 97 vs.analyzer/wit-at?
+b0+784 2 5 46 5 74 vs.analyzer/wit-at?
 b0+1274 2 5 11 5 75 or
 b0+1355 2 5 7 11 102
-b0+1357 2 -75 13 -75 27 vs.analyzer/wit-digit?
-b0+1361 2 6 27 6 63 vs.analyzer/accumulator-3
+b0+1357 2 6 27 6 63 vs.analyzer/accumulator-3
 b0+1379 2 6 9 6 102 vs.analyzer/wit-parse-result
 b0+1381 2 6 64 6 101
 b0+1395 2 6 9 6 102 vs.analyzer/wit-parse-result
@@ -28,11 +27,10 @@ b0+1552 2 8 20 8 91
 b0+1554 2 8 37 8 74
 b0+1570 2 8 20 8 91
 b0+1580 2 7 9 11 101
-b0+1582 2 -79 13 -79 21
+b0+1582 2 9 18 9 48
 b0+1592 2 7 9 11 101
 b0+1594 2 10 36 10 54 vs.analyzer/wit-parse-pos
-b0+1626 2 10 20 10 67 vs.analyzer/wit-match
-b0+1628 2 -84 27 -84 40
+b0+1626 2 -76 72 -76 86 vs.analyzer/wit-match
 b0+2281 2 7 9 11 101
 b0+2285 2 11 23 11 99
 b0+2287 2 11 78 11 97 vs.analyzer/wit-parse-node

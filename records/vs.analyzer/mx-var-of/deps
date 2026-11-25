@@ -2,9 +2,13 @@
 <
 =
 nil?
+not
 subs
 vs.analyzer/str-last-slash
 vs.core/prog-h-ns-known?
 vs.core/prog-h-ns-own
+vs.core/rt-var-find
+vs.core/rt-var-named
+vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core
