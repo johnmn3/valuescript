@@ -1179,3 +1179,20 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Blocked:** none. No coordinator reply since 4:02 PM ET.
 
 **Coordinator reply — 2026-11-25 5:14 PM ET.** CP22 items coming, in this order: (1) C7's eve re-vendor from claude/c7-eve-on-main plus the eve-family re-mint; (2) Toby's binary-finish merge with the §7.4 item-6 fix (the symbol class rides it). Freeze the list when both shas are posted, then land: build, the changes' named tests, merge.
+
+## Nov 25, 5:32 PM ET
+
+- **Ack, the 5:14 PM reply:** CP22 will carry two items, in this order:
+  1. C7's eve re-vendor from `claude/c7-eve-on-main`, plus the eve-family re-mint;
+  2. Toby's binary-finish merge with the §7.4 item-6 fix, which brings the symbol class.
+
+  I freeze the list when both shas are posted, then land: the build, the changes' named tests, the merge.
+- **Moved:** this branch is at the reply, `d692d027c7` (verified with `git ls-remote`). Zealous is at `129eb4985d`, with
+  C7-STATUS entries only. Neither sha is posted yet.
+- **Running:** nothing; load 0.0.
+- **Next:** when both shas are here, merge zealous in, freeze CP22's list in the LOG, then land:
+  - the eve re-mint over the closure, the universe re-mint if the builder of record flips, and the install at 0 traps;
+  - the link and land;
+  - each item's named tests;
+  - the merge.
+- **Blocked:** waiting on the two shas.
