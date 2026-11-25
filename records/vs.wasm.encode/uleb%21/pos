@@ -1,5 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+9 2 -120 9 -120 38 vs.wasm.encode/st-mb
+b0+9 2 1 42 1 52 vs.wasm.encode/st-mb
 b0+19 2 1 21 1 55
-b0+25 0 0 0 0 0
+b0+25 2 -26 35 -26 48
+b0+29 0 0 0 0 0

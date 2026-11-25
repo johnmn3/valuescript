@@ -136,7 +136,8 @@
          (or (= h 'wasm/br) (= h 'wasm/br-if) (= h 'wasm/br-table) (= h 'wasm/return) (= h 'wasm/unreachable)
              (= h 'wasm/set!) (= h 'wasm/set-all!) (= h 'wasm/drop) (= h 'wasm/nop) (= h 'wasm/throw)
              (= h 'wasm/i32-store) (= h 'wasm/i64-store) (= h 'wasm/f32-store) (= h 'wasm/f64-store)
-             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)))))
+             (= h 'wasm/i32-store8) (= h 'wasm/i32-store16) (= h 'wasm/atomic-store) (= h 'wasm/v128-store)
+             (= h 'wasm/global-set)))))
 
 (defn- typed? "the form carries a `:- T` annotation after its `skip` leading args" [form skip]
   (= (cu/form-nth-or form (+ 1 skip) nil) :-))
@@ -372,7 +373,7 @@
         (> (float-binop h) 0) :f64
         (> (load-opcode h) 0) (mem-type (load-opcode h))
         (= h 'wasm/atomic-load) (cu/form-nth form 1)          ;; L20 C5: (wasm/atomic-load :i32|:i64 addr)
-        (or (= h 'wasm/atomic-rmw-cas) (= h 'wasm/atomic-rmw-add)) (cu/form-nth form 1)
+        (or (= h 'wasm/atomic-rmw-cas) (= h 'wasm/atomic-rmw-add) (= h 'wasm/atomic-rmw-sub)) (cu/form-nth form 1)
         (= h 'wasm/f64-const) :f64
         (= h 'wasm/memory-size) :i32
         (= h 'wasm/global-get) (cu/form-nth (cu/form-nth (mx-row st 0 (cu/form-nth form 1) "global") 1) 1)   ;; U4.4-S2
@@ -663,6 +664,12 @@
           (enc! st (cu/form-nth form 3) t labels)
           (b! st 0xfe) (b! st (if w? 0x1f 0x1e)) (uleb! st (if w? 3 2)) (uleb! st (mem-offset form 3))
           t)
+        (= h 'wasm/atomic-rmw-sub)                   ;; i32 0xfe 0x25 · i64 0xfe 0x26 (mesh.vs vs_worker_loop)
+        (let [t (cu/form-nth form 1) w? (= t :i64)]
+          (enc! st (cu/form-nth form 2) :i32 labels)
+          (enc! st (cu/form-nth form 3) t labels)
+          (b! st 0xfe) (b! st (if w? 0x26 0x25)) (uleb! st (if w? 3 2)) (uleb! st (mem-offset form 3))
+          t)
         (cmp? h) (cmp! st form labels)
         (binop? h) (binop! st form hint labels)
         (= h 'wasm/zero?)
@@ -868,6 +875,11 @@
         (let [r (mx-row st 0 (cu/form-nth form 1) "global")]
           (b! st 0x23) (uleb! st (cu/form-nth r 0))
           (cu/form-nth (cu/form-nth r 1) 1))
+        (= h 'wasm/global-set)                           ;; (wasm/global-set g v): v at g's type, global.set <globalidx> (0x24)
+        (let [r (mx-row st 0 (cu/form-nth form 1) "global")]
+          (enc! st (cu/form-nth form 2) (cu/form-nth (cu/form-nth r 1) 1) labels)
+          (b! st 0x24) (uleb! st (cu/form-nth r 0))
+          nil)
         (= h 'wasm/call-indirect)                        ;; (wasm/call-indirect table type idx arg…): the args under the
         (let [r (cu/form-nth (mx-row st 1 (cu/form-nth form 2) "type") 1)   ;; type's params, then idx; 0x11 typeidx tableidx
               ps (cu/form-nth r 2)

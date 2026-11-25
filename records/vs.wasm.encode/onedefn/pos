@@ -5,17 +5,11 @@ b0+117 2 10 3 38 41
 b0+119 2 -3 34 -3 63
 b0+129 2 10 3 38 41
 b0+131 2 12 15 12 27
-b0+133 2 -2 42 -2 74
-b0+137 2 12 15 12 27
 b0+141 2 10 3 38 41
 b0+143 2 -2 23 -2 120
 b0+153 2 10 3 38 41
 b0+155 2 14 25 14 34 vs.wasm.encode/defn?
 b0+415 2 -7 12 -6 96 vs.wasm.encode/bcat
-b0+441 2 -2 60 -2 72
-b0+453 2 -7 12 -6 96 vs.wasm.encode/bcat
-b0+522 2 -2 75 -2 93 vs.wasm.encode/od-byte-str
-b0+547 2 -7 12 -6 96 vs.wasm.encode/bcat
 b0+590 2 10 3 38 41
 b0+592 2 15 15 15 25 vs.wasm.encode/fnth
 b0+602 2 10 3 38 41
@@ -23,39 +17,21 @@ b0+604 2 16 15 16 29
 b0+610 2 10 3 38 41
 b0+612 2 17 27 17 37
 b0+622 2 17 15 17 38 vs.wasm.encode/reach-of
+b0+721 2 -7 57 -7 75 vs.wasm.encode/od-byte-str
+b0+784 2 17 15 17 38 vs.wasm.encode/reach-of
 b0+819 2 10 3 38 41
 b0+821 2 18 43 18 56
-b0+831 2 -5 60 -5 73
-b0+863 2 -2 94 -2 116
-b0+874 2 -5 60 -5 73
-b0+920 2 -2 103 -2 115
-b0+926 2 -5 60 -5 73
-b0+1343 2 -7 57 -7 75 vs.wasm.encode/od-byte-str
-b0+1347 2 -5 60 -5 73
+b0+831 2 18 24 18 57 vs.wasm.encode/distinct-in-order
 b0+1392 2 18 15 18 65
 b0+1400 2 10 3 38 41
 b0+1402 2 19 34 19 47
 b0+1412 2 19 15 19 48 vs.wasm.encode/distinct-in-order
-b0+1604 2 -5 108 -5 121
-b0+1668 2 19 15 19 48 vs.wasm.encode/distinct-in-order
-b0+1728 2 -1 52 -1 64
-b0+1733 2 19 15 19 48 vs.wasm.encode/distinct-in-order
 b0+1973 2 10 3 38 41
 b0+1975 2 20 34 20 47
 b0+1985 2 20 15 20 48 vs.wasm.encode/distinct-in-order
-b0+2046 2 -5 98 -5 122
-b0+2052 2 20 15 20 48 vs.wasm.encode/distinct-in-order
-b0+2125 2 -5 90 -5 123
-b0+2364 2 20 15 20 48 vs.wasm.encode/distinct-in-order
 b0+2546 2 10 3 38 41
 b0+2548 2 21 34 21 47
 b0+2558 2 21 15 21 48 vs.wasm.encode/distinct-in-order
-b0+2758 2 -5 82 -5 89
-b0+2761 2 21 15 21 48 vs.wasm.encode/distinct-in-order
-b0+2777 2 -5 55 -5 74
-b0+2786 2 21 15 21 48 vs.wasm.encode/distinct-in-order
-b0+3024 2 -7 38 -7 56 vs.wasm.encode/od-byte-str
-b0+3079 2 21 15 21 48 vs.wasm.encode/distinct-in-order
 b0+3119 2 10 3 38 41
 b0+3121 2 22 15 22 37
 b0+3205 2 22 23 22 33
@@ -65,7 +41,7 @@ b0+3212 2 22 15 22 37
 b0+3213 2 10 3 38 41
 b0+3215 2 23 25 23 40 vs.wasm.encode/shim-sigs
 b0+3475 2 23 15 23 62 vs.wasm.encode/conj-all
-b0+3477 2 23 41 23 61 vs.wasm.encode/call-sigs
+b0+3477 2 -1 52 -1 64 vs.wasm.encode/call-sigs
 b0+3666 2 23 15 23 62 vs.wasm.encode/conj-all
 b0+3845 2 10 3 38 41
 b0+3847 2 24 15 24 27
@@ -106,8 +82,6 @@ b0+4773 2 31 55 31 103 vs.wasm.encode/conj-all
 b0+4952 2 31 45 31 118 vs.wasm.encode/conj-all
 b0+4954 2 31 104 31 117
 b0+4960 2 31 45 31 118 vs.wasm.encode/conj-all
-b0+4992 2 -7 19 -7 37 vs.wasm.encode/od-byte-str
-b0+4998 2 31 45 31 118 vs.wasm.encode/conj-all
 b0+5139 2 31 35 31 133 vs.wasm.encode/conj-all
 b0+5141 2 31 119 31 132
 b0+5147 2 31 35 31 133 vs.wasm.encode/conj-all
@@ -123,26 +97,24 @@ b0+5708 2 10 3 38 41
 b0+5710 2 35 26 35 56
 b0+5736 2 35 16 35 57
 b0+5740 2 10 3 38 41
-b0+5742 2 36 30 37 94
+b0+5742 2 -2 54 -2 73
 b0+5748 2 36 42 36 51
-b0+5754 2 36 30 37 94
+b0+5754 2 -2 54 -2 73
 b0+5760 2 36 56 36 70
-b0+5766 2 36 30 37 94
+b0+5766 2 -2 54 -2 73
 b0+5780 2 36 106 36 116
-b0+5786 2 36 30 37 94
+b0+5786 2 -2 54 -2 73
 b0+5792 2 37 31 37 41
-b0+5798 2 36 30 37 94
+b0+5798 2 -2 54 -2 73
 b0+5804 2 37 56 37 66
-b0+5810 2 36 30 37 94
+b0+5810 2 -2 54 -2 73
 b0+5812 2 37 67 37 93
-b0+5902 2 36 30 37 94
+b0+5902 2 -2 54 -2 73
 b0+5904 2 36 24 37 95 vs.wasm.encode/strv
 b0+6083 2 36 13 38 39 vs.wasm.encode/conj-all
 b0+6089 2 36 23 37 96
 b0+6095 2 36 13 38 39 vs.wasm.encode/conj-all
 b0+6097 2 38 23 38 38 vs.wasm.encode/column
-b0+6276 2 -1 43 -1 65
-b0+6282 2 38 23 38 38 vs.wasm.encode/column
 b0+6288 2 36 13 38 39 vs.wasm.encode/conj-all
 b0+6467 2 10 3 38 41
 b0+6473 2 36 5 38 40

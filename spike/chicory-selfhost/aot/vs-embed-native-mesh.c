@@ -1,0 +1,623 @@
+/*
+ * vs-embed-native-mesh.c — `vs-embed-native mesh`: the worker mesh on the native embedder. term/hosts/c/mesh.c's
+ * protocol (`vs-embed mesh`, THE MESH PROTOCOL of wasm-threads/transform.py, which vs-mesh and mesh.mjs also serve)
+ * with wasmtime replaced by the ABI-3 module runtime (vsmod.h, vs-load.c) this embedder already runs its session on.
+ * Included by vs-embed-native.c (its threads, protected calls, trap rows and fault handler are this file's too).
+ *
+ *   vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]
+ *
+ * Same steps as mesh.c, nothing a program means: ONE shared memory (the sidecar <module>.tcb.json's initial/maximum
+ * pages, grown to hold the TCB) and ONE native object of the module (`vs-aot --build <module>`: the launcher's cache
+ * law, its names file beside it joining the key; a build's progress lines are shown only when it fails); N+1 OS
+ * threads, each its own instance over that memory (its own globals and tables: vs-load's instantiate_with, the init's
+ * data segments and the start function run at instantiation, as wasmtime instantiates) and the one WASI of this
+ * process (argv "program" + the arguments after --, the environment inherited, stdio, the guest's "/" preopened as the
+ * host's "/" or VS_MESH_PREOPEN); every worker stamps its thread ids (vs_mesh_set_worker_id, then the sidecar's
+ * setters — the allocator's id wid + 1, every other wid), reaches READY and waits at GO; main runs vs_thread_init(N)
+ * after every instance exists, then _start; a worker calls vs_worker_loop(tcb, w). When main returns (or exits through
+ * proc_exit) the host calls vs_mesh_shutdown (or sets the TCB's flag word), waits for the workers up to a short grace
+ * and exits with main's code. Exit codes as mesh.c: main's, 134 a trap, 1 a host error or a worker failure; a trap is
+ * named as this embedder's rows name it (wasm trap: <cause>; no wasm backtrace: a native frame is not a wasm one).
+ *
+ * Carried from mesh.c unchanged in meaning: THE EVE-MMAP DOORBELL (on unless VS_MESH_MMAP=0: the memory grown to its
+ * maximum, the version word, VS_EVE_DOORBELL; ops 10 MAP-RANGE, 4 UNMAP, 12/11 THE FOLD STORE's GET/PUT), THE BOOT
+ * SNAPSHOT (a module exporting vs_boot/vs_run/vs_restore: VS_MESH_SNAP), VS_MESH_PRECOMPILE_ONLY, VS_MESH_STATS,
+ * VS_MESH_THP. The store of both is VS_MESH_CWASM_DIR, else ~/.cache/vs-hosts/vs-embed-native-mesh (its own: a
+ * snapshot is this engine's memory image), keyed by the module's sha256 (memoised by the file's dev, inode, size and
+ * mtime, mesh.c's rule). Not carried: `--cache-entry` (THE MESH RUN CACHE's hit test, which execs the bash leg on a
+ * miss) is refused, named; VS_MESH_PROFILER (perf maps of wasmtime's JIT) has no meaning for a native object.
+ */
+#define MESH_GRACE_NS 2000000000LL
+#define MESH_MAXW 64
+#define MESH_DOORBELL 0x7FFF0000u
+
+static const module *mmod;
+static vs_memory *mshm;
+static int m_nworkers = 3, m_no_alloc = 0;
+static long long m_tcb_base, m_tcb_size, m_mem_initial, m_mem_maximum;
+static long long m_snap_header = 65536, m_snap_region = 0;
+static char m_setters[16][96];
+static int m_nsetters;
+static pthread_barrier_t m_ready, m_go;
+static volatile int m_main_rc = 0;
+static int m_done = 0;
+static pthread_mutex_t m_done_mu = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t m_done_cv = PTHREAD_COND_INITIALIZER;
+static long long m_t_start, m_t_inst, m_t_init, m_t_main_end;
+static double m_t_snap_ms = -1;
+static char m_sha[65], m_dir[4096];
+
+static void mdie(int code, const char *what, const char *why) {
+  fprintf(stderr, "vs-mesh: crash: %s%s%s\n", what, why ? ": " : "", why ? why : "");
+  fflush(stdout);
+  fflush(stderr);
+  _exit(code);
+}
+static uint8_t *mbase(void) { return mshm->base; }
+static size_t msize(void) { return (size_t) __atomic_load_n(&mshm->size, __ATOMIC_SEQ_CST); }
+static int mgrow_to(uint64_t bytes) {
+  if (msize() >= bytes) return 1;
+  vs_inst g = {.memory = mshm};
+  return vs_memory_grow(&g, (uint32_t) ((bytes - msize() + 65535) / 65536)) >= 0;
+}
+static void msha(const uint8_t *b, size_t n, char out[65]) {
+  sha256_t s;
+  sha_init(&s);
+  sha_add(&s, b, n);
+  sha_hex(&s, out);
+}
+static int mkdirs_m(const char *d) {
+  char t[4200];
+  snprintf(t, sizeof t, "%s", d);
+  for (char *p = t + 1; *p; p++) if (*p == '/') { *p = 0; mkdir(t, 0755); *p = '/'; }
+  return mkdir(t, 0755) == 0 || errno == EEXIST;
+}
+
+/* ── the sidecar (mesh.c load_sidecar, the same keys) ─────────────────────────────────────────────────────────── */
+static long long mjson_int(const char *j, const char *key, int *found) {
+  char pat[64];
+  snprintf(pat, sizeof pat, "\"%s\":", key);
+  const char *p = strstr(j, pat);
+  if (!p) { *found = 0; return 0; }
+  *found = 1;
+  return strtoll(p + strlen(pat), NULL, 10);
+}
+static void mload_sidecar(const char *path) {
+  char side[4200];
+  snprintf(side, sizeof side, "%s.tcb.json", path);
+  size_t n;
+  char *j = (char *) read_file(side, &n);
+  if (!j) {
+    fprintf(stderr, "vs-mesh: crash: missing TCB sidecar %s: run vs/wasm-threads/transform.py first (refusing to guess the TCB address)\n", side);
+    _exit(1);
+  }
+  j = realloc(j, n + 1);
+  j[n] = 0;
+  int f1, f2, f3, f4;
+  m_tcb_base = mjson_int(j, "tcb_base", &f1);
+  m_tcb_size = mjson_int(j, "tcb_size", &f2);
+  { int g1 = 0, g2 = 0; long long hs = mjson_int(j, "header_size", &g1), rs = mjson_int(j, "region_size", &g2);
+    if (g1 && g2 && hs > 0 && rs > 0) { m_snap_header = hs; m_snap_region = rs; } }
+  m_mem_initial = mjson_int(j, "mem_initial", &f3);
+  m_mem_maximum = mjson_int(j, "mem_maximum", &f4);
+  if (!(f1 && f2 && f3 && f4)) { fprintf(stderr, "vs-mesh: crash: sidecar %s lacks a TCB key\n", side); _exit(1); }
+  const char *s = strstr(j, "\"setters\":");
+  if (s && (s = strchr(s, '['))) {
+    const char *e = strchr(s, ']');
+    for (const char *p = s; p && p < e && m_nsetters < 16;) {
+      const char *q1 = strchr(p, '"');
+      if (!q1 || q1 > e) break;
+      const char *q2 = strchr(q1 + 1, '"');
+      if (!q2 || q2 > e) break;
+      snprintf(m_setters[m_nsetters++], sizeof m_setters[0], "%.*s", (int) (q2 - q1 - 1), q1 + 1);
+      p = q2 + 1;
+    }
+  }
+  free(j);
+}
+
+/* ── the module: its content key (memoised) and its native object (vs-aot --build, quiet unless it fails) ─────── */
+static void mmodule_key(const char *path) {
+  const char *home = getenv("HOME");
+  snprintf(m_dir, sizeof m_dir, "%s", getenv("VS_MESH_CWASM_DIR") ? getenv("VS_MESH_CWASM_DIR") : "");
+  if (!m_dir[0]) snprintf(m_dir, sizeof m_dir, "%s/.cache/vs-hosts/vs-embed-native-mesh", home ? home : "/tmp");
+  struct stat st;
+  if (stat(path, &st)) mdie(1, "cannot stat the module", NULL);
+  char memo[4400];
+  snprintf(memo, sizeof memo, "%s/memo/%llu-%llu-%lld-%lld.%09ld", m_dir, (unsigned long long) st.st_dev,
+           (unsigned long long) st.st_ino, (long long) st.st_size, (long long) st.st_mtim.tv_sec, st.st_mtim.tv_nsec);
+  FILE *m = fopen(memo, "r");
+  if (m) { if (fscanf(m, "%64s", m_sha) != 1 || strlen(m_sha) != 64) m_sha[0] = 0; fclose(m); }
+  if (m_sha[0]) return;
+  size_t n;
+  uint8_t *b = read_file(path, &n);
+  if (!b) mdie(1, "cannot read the module", NULL);
+  msha(b, n, m_sha);
+  free(b);
+  char md[4200], tmp[4500];
+  snprintf(md, sizeof md, "%s/memo", m_dir);
+  if (mkdirs_m(md)) {
+    snprintf(tmp, sizeof tmp, "%s.%d.tmp", memo, (int) getpid());
+    FILE *f = fopen(tmp, "w");
+    if (f) { fprintf(f, "%s\n", m_sha); if (fclose(f) || rename(tmp, memo)) unlink(tmp); }
+  }
+}
+static void mmodule_object(const char *path, char *so, size_t cap) {
+  char log[] = "/tmp/vs-embed-native-mesh.XXXXXX";
+  int lfd = mkstemp(log);
+  if (lfd < 0) mdie(1, "cannot make the build's log", strerror(errno));
+  unlink(log);
+  int pfd[2];
+  if (pipe(pfd)) mdie(1, "pipe", strerror(errno));
+  posix_spawn_file_actions_t fa;
+  posix_spawn_file_actions_init(&fa);
+  posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
+  posix_spawn_file_actions_adddup2(&fa, lfd, 2);
+  posix_spawn_file_actions_addclose(&fa, pfd[0]);
+  char *av[] = {engine_path, "--build", (char *) path, NULL};
+  pid_t pid;
+  int rc = posix_spawn(&pid, engine_path, &fa, NULL, av, environ);
+  posix_spawn_file_actions_destroy(&fa);
+  close(pfd[1]);
+  if (rc) mdie(1, "cannot start vs-aot (the module's native build)", engine_path);
+  size_t n = 0;
+  ssize_t r;
+  while (n < cap - 1 && (r = read(pfd[0], so + n, cap - 1 - n)) > 0) n += (size_t) r;
+  close(pfd[0]);
+  so[n] = 0;
+  while (n && (so[n - 1] == '\n' || so[n - 1] == ' ')) so[--n] = 0;
+  int st = -1;
+  while (waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
+  if (!WIFEXITED(st) || WEXITSTATUS(st) || access(so, R_OK)) {
+    char buf[8192];
+    lseek(lfd, 0, SEEK_SET);
+    while ((r = read(lfd, buf, sizeof buf)) > 0) if (write(2, buf, (size_t) r)) {}
+    mdie(1, "the module has no native build (vs-aot --build failed)", path);
+  }
+  close(lfd);
+}
+
+/* ── THE EVE-MMAP DOORBELL (mesh.c's, over this embedder's memory: its window is reserved up front, so a MAP_FIXED
+ * mapping inside the committed size is the guest's to read) ──────────────────────────────────────────────────────── */
+static int mdb_on = 0, mdb_populate = 0;
+static struct { char path[4100]; int fd; } mdb_fds[16];
+static int mdb_nfds = 0;
+static volatile int mdb_stop = 0;
+static int mboot_encrypts(void) {
+  int sw = -1, door = 0, cachep = 0;
+  for (char **e = environ; *e; e++) {
+    if (!strncmp(*e, "VS_SLAB_ENCRYPT=", 16)) sw = (*e)[16] == '0' ? 0 : (*e)[16] == '1' ? 1 : sw;
+    else if (!strncmp(*e, "VS_EVE_DOORBELL=", 16)) door = 1;
+    else if (!strncmp(*e, "VS_CACHE_PATH=", 14)) cachep = 1;
+  }
+  if (sw < 0) sw = door && cachep;
+  return sw == 1;
+}
+static int mdb_fd_of(const char *path) {
+  for (int i = 0; i < mdb_nfds; i++) if (!strcmp(mdb_fds[i].path, path)) return mdb_fds[i].fd;
+  int fd = open(path, O_RDONLY);
+  if (fd < 0) return -errno;
+  if (mdb_nfds < 16) { snprintf(mdb_fds[mdb_nfds].path, sizeof mdb_fds[0].path, "%s", path); mdb_fds[mdb_nfds++].fd = fd; }
+  return fd;
+}
+static int mdb_fold_entry(const uint8_t *db, char *out, size_t cap, struct stat *st, int mk) {
+  int32_t n = *(volatile int32_t *) (db + 48);
+  if (n < 1 || n > 4000 || !m_dir[0] || !m_sha[0]) return 22;
+  char path[4100];
+  int k = 0;
+  if (db[64] != '/') path[k++] = '/';
+  memcpy(path + k, db + 64, (size_t) n);
+  path[k + n] = 0;
+  if (stat(path, st)) return errno;
+  if (!S_ISREG(st->st_mode)) return 22;
+  int64_t gsize = *(volatile int64_t *) (db + 24);
+  double gmt = *(volatile double *) (db + 56);
+  long double mt = (long double) st->st_mtim.tv_sec * 1e9L + (long double) st->st_mtim.tv_nsec;
+  if (gsize != (int64_t) st->st_size || fabsl(mt - (long double) gmt) > 4096.0L) return 116;
+  char buf[512], hex[65];
+  int m = snprintf(buf, sizeof buf, "%s|row1|%llu|%llu|%lld|%lld.%09ld|%lld.%09ld", m_sha,
+                   (unsigned long long) st->st_dev, (unsigned long long) st->st_ino, (long long) st->st_size,
+                   (long long) st->st_mtim.tv_sec, st->st_mtim.tv_nsec, (long long) st->st_ctim.tv_sec, st->st_ctim.tv_nsec);
+  msha((const uint8_t *) buf, (size_t) m, hex);
+  snprintf(out, cap, "%s/fold", m_dir);
+  if (mk && mkdir(out, 0700) && errno != EEXIST) return errno;
+  snprintf(out, cap, "%s/fold/%s.row", m_dir, hex);
+  return 0;
+}
+static char mdb_miss[4400];
+static void mdb_fold(uint8_t *base, int32_t op, uint32_t addr, int64_t len, int32_t *err, int64_t *size) {
+  uint8_t *db = base + MESH_DOORBELL;
+  char path[4400];
+  struct stat st;
+  const char *off = getenv("VS_MESH_FOLD");
+  if (mboot_encrypts() || (off && !strcmp(off, "0"))) { *err = 95; return; }
+  if (len < 0 || (uint64_t) addr + (uint64_t) len > MESH_DOORBELL) { *err = 22; return; }
+  int e = mdb_fold_entry(db, path, sizeof path, &st, op == 11);
+  if (e) { *err = e; return; }
+  if (op == 11) {
+    if (strcmp(path, mdb_miss)) { *err = 11; return; }
+    char tmp[4500];
+    snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int) getpid());
+    int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+    if (fd < 0) { *err = errno; return; }
+    for (int64_t w = 0; w < len;) {
+      ssize_t k = write(fd, base + addr + w, (size_t) (len - w));
+      if (k <= 0) { *err = k < 0 ? errno : 5; close(fd); unlink(tmp); return; }
+      w += k;
+    }
+    if (close(fd) || rename(tmp, path)) { *err = errno; unlink(tmp); return; }
+    mdb_miss[0] = 0;
+    *size = len;
+    return;
+  }
+  int fd = open(path, O_RDONLY);
+  if (fd < 0) { *err = errno; if (errno == ENOENT) snprintf(mdb_miss, sizeof mdb_miss, "%s", path); return; }
+  struct stat cs;
+  if (fstat(fd, &cs)) { *err = errno; close(fd); return; }
+  if (cs.st_size > len) { *err = 27; close(fd); return; }
+  int64_t flen = (cs.st_size + 4095) & ~(int64_t) 4095;
+  if (flen > 0 && mmap(base + addr, (size_t) flen, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0) == MAP_FAILED) {
+    *err = errno; close(fd); return;
+  }
+  close(fd);
+  *size = cs.st_size;
+}
+static void mdb_serve(uint8_t *base, int32_t *err, int64_t *size) {
+  uint8_t *db = base + MESH_DOORBELL;
+  int32_t op = *(volatile int32_t *) (db + 4);
+  uint32_t addr = *(volatile uint32_t *) (db + 8);
+  int64_t len = *(volatile int64_t *) (db + 16);
+  *err = 0; *size = 0;
+  if (op == 4) {
+    if (mmap(base + addr, (size_t) len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED) *err = errno;
+    return;
+  }
+  if (op == 11 || op == 12) { mdb_fold(base, op, addr, len, err, size); return; }
+  if (op != 10) { *err = 95; return; }
+  int64_t off = *(volatile int64_t *) (db + 24);
+  int32_t n = *(volatile int32_t *) (db + 48);
+  if (n < 0 || n > 4032) { *err = 22; return; }
+  char path[4100];
+  memcpy(path, db + 64, (size_t) n);
+  path[n] = 0;
+  int fd = mdb_fd_of(path);
+  if (fd < 0) { *err = -fd; fprintf(stderr, "vs-embed mesh: MAP-RANGE OPEN FAIL path=%s errno=%d\n", path, -fd); return; }
+  struct stat st;
+  if (fstat(fd, &st)) { *err = errno; return; }
+  *size = st.st_size;
+  int64_t file_len = 0;
+  if (off < st.st_size) {
+    file_len = (st.st_size - off + 4095) & ~(int64_t) 4095;
+    if (file_len > len) file_len = len;
+    if (mmap(base + addr, (size_t) file_len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | (mdb_populate ? MAP_POPULATE : 0),
+             fd, off) == MAP_FAILED) {
+      *err = errno;
+      fprintf(stderr, "vs-embed mesh: MAP-RANGE FAIL file addr=%#x len=%lld off=%lld errno=%d\n", addr, (long long) file_len, (long long) off, *err);
+      return;
+    }
+  }
+  if (file_len < len &&
+      mmap(base + addr + file_len, (size_t) (len - file_len), PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED | MAP_ANONYMOUS, -1, 0) == MAP_FAILED)
+    *err = errno;
+}
+static void *mdb_thread(void *arg) {
+  (void) arg;
+  uint8_t *base = mbase();
+  volatile int32_t *state = (volatile int32_t *) (base + MESH_DOORBELL);
+  long nap = 20000;
+  long long quiet = now_ns();
+  while (!mdb_stop) {
+    if (__atomic_load_n(state, __ATOMIC_ACQUIRE) == 1) {
+      int32_t e; int64_t sz;
+      mdb_serve(base, &e, &sz);
+      *(volatile int32_t *) (base + MESH_DOORBELL + 32) = e;
+      *(volatile int64_t *) (base + MESH_DOORBELL + 40) = sz;
+      __atomic_store_n(state, 2, __ATOMIC_RELEASE);
+      nap = 20000;
+      quiet = now_ns();
+      continue;
+    }
+    struct timespec ts = {0, nap};
+    nanosleep(&ts, NULL);
+    long cap = now_ns() - quiet > 250000000LL ? 1000000 : 50000;
+    nap = nap * 2 < cap ? nap * 2 : cap;
+  }
+  return NULL;
+}
+
+/* ── THE BOOT SNAPSHOT (mesh.c's: keyed by the module's sha256 and the guest's VS_* environment) ──────────────── */
+static int menv_cmp(const void *a, const void *b) { return strcmp(*(char *const *) a, *(char *const *) b); }
+static void mboot_env_key(char out[17]) {
+  size_t n = 0, len = 0;
+  for (char **e = environ; *e; e++)
+    if (!strncmp(*e, "VS_", 3) && strncmp(*e, "VS_MESH_", 8)) { n++; len += strlen(*e) + 1; }
+  char **v = malloc((n + 1) * sizeof *v), *buf = malloc(len + 1), hex[65];
+  if (!v || !buf) mdie(1, "snapshot: out of memory", NULL);
+  n = 0;
+  for (char **e = environ; *e; e++)
+    if (!strncmp(*e, "VS_", 3) && strncmp(*e, "VS_MESH_", 8)) v[n++] = *e;
+  qsort(v, n, sizeof *v, menv_cmp);
+  len = 0;
+  for (size_t i = 0; i < n; i++) { size_t k = strlen(v[i]) + 1; memcpy(buf + len, v[i], k); len += k; }
+  msha((const uint8_t *) buf, len, hex);
+  memcpy(out, hex, 16); out[16] = 0;
+  free(v); free(buf);
+}
+static int msnap_map(const char *path) {
+  int fd = open(path, O_RDONLY);
+  if (fd < 0) return 0;
+  struct stat st;
+  if (fstat(fd, &st) || st.st_size <= 0 || (size_t) st.st_size > msize()) { close(fd); return 0; }
+  void *r = mmap(mbase(), (size_t) st.st_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_FIXED, fd, 0);
+  close(fd);
+  if (r == MAP_FAILED) { fprintf(stderr, "vs-embed mesh: snapshot map failed: errno %d\n", errno); _exit(1); }
+  return 1;
+}
+static void msnap_write(const char *path) {
+  uint8_t *base = mbase();
+  size_t n = msize(), last = 0;
+  if (mdb_on && n > MESH_DOORBELL) n = MESH_DOORBELL;
+  uint32_t ctr = __atomic_load_n((uint32_t *) base, __ATOMIC_ACQUIRE);
+  size_t hw = (size_t) m_snap_header + (size_t) ctr * (size_t) m_snap_region, tend = (size_t) (m_tcb_base + m_tcb_size);
+  if (hw < tend) hw = tend;
+  if (m_snap_region > 0 && hw < n) n = (hw + 4095) & ~(size_t) 4095;
+  char tmp[4500];
+  snprintf(tmp, sizeof tmp, "%s.tmp.%d", path, (int) getpid());
+  int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+  if (fd < 0) { fprintf(stderr, "vs-embed mesh: snapshot write failed: errno %d\n", errno); return; }
+  static const uint8_t zero[4096];
+  for (size_t off = 0; off < n; off += 4096) {
+    if (!memcmp(base + off, zero, 4096)) continue;
+    if (pwrite(fd, base + off, 4096, (off_t) off) != 4096) { fprintf(stderr, "vs-embed mesh: snapshot pwrite failed\n"); close(fd); unlink(tmp); return; }
+    last = off + 4096;
+  }
+  if (ftruncate(fd, (off_t) last)) {}
+  close(fd);
+  rename(tmp, path);
+}
+
+/* ── one OS thread's instance over the shared memory ─────────────────────────────────────────────────────────── */
+static int mesh_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
+  (void) ctx;
+  (void) m;
+  if (im->kind == VSMOD_MEMORY && !strcmp(im->module, "env") && !strcmp(im->name, "memory")) { I->memories[kidx] = mshm; if (kidx == 0) I->memory = mshm; return 1; }
+  if (im->kind == VSMOD_FUNC) {
+    void *fn = wasi_fn(im);
+    if (fn) { I->fimp[kidx] = (vs_ref) {vs_sigcode(im->sig), fn, I}; return 1; }
+  }
+  if (asprintf(why, "the module's import %s.%s (%s) has no binding", im->module, im->name, im->sig) < 0) *why = strdup("unbound import");
+  return 0;
+}
+/* call name(args) -> 0 ok (*res the i32 result when the function has one), 1 a trap, 2 an exit (*code),
+ * 3 an exception nothing caught; the cause in *why (the caller frees it) */
+static int mcall(thr_t *th, vs_inst *I, const char *name, const int32_t *args, int nargs, int32_t *res, char **why, int *code) {
+  const vsmod_export *ex = export_find(mmod, name);
+  if (!ex || ex->kind != VSMOD_FUNC) { fprintf(stderr, "vs-mesh: crash: no export %s\n", name); _exit(1); }
+  const vs_ref *r = func_ref(mmod, I, ex->index);
+  char rs = 0;
+  int np = sig_ints(r->sig, &rs);
+  if (np != nargs) { fprintf(stderr, "vs-mesh: crash: export %s does not take %d integer arguments\n", name, nargs); _exit(1); }
+  int64_t a[16] = {0};
+  for (int i = 0; i < nargs; i++) a[i] = args[i];
+  uint64_t out = 0;
+  *why = NULL;
+  th->host.t.exit_code = 0;
+  if (pcall(th, r, a, &out, why)) {
+    if (res && rs) *res = (int32_t) out;
+    return 0;
+  }
+  if (th->host.trapped) return 1;
+  if (*why && !strncmp(*why, "thrown Wasm exception", 21)) return 3;
+  *code = th->host.t.exit_code;
+  return 2;
+}
+static int mexported(const char *name) {
+  const vsmod_export *ex = export_find(mmod, name);
+  return ex && ex->kind == VSMOD_FUNC;
+}
+/* instantiate on this thread, then the init (globals, element and active data segments) and the start function, under
+ * a protected call: wasmtime's instantiation */
+static vs_inst *minst_new(thr_t *th, const char *who) {
+  char *why = NULL;
+  vs_inst *I = inst_new(mmod, &th->vt, mesh_bind, NULL, &why);
+  if (!I) mdie(1, who, why);
+  int64_t a[16] = {0};
+  if (mmod->d->init) {
+    vs_ref r = {vs_sigcode(":"), (void *) mmod->d->init, I};
+    if (!pcall(th, &r, a, NULL, &why)) mdie(th->host.trapped ? 134 : 1, who, why);
+  }
+  if (mmod->d->start >= 0 && !pcall(th, func_ref(mmod, I, (uint32_t) mmod->d->start), a, NULL, &why))
+    mdie(th->host.trapped ? 134 : 1, who, why);
+  return I;
+}
+static thr_t *m_thr[MESH_MAXW + 1];
+static void *mworker(void *arg) {
+  int w = (int) (intptr_t) arg, wid = w + 1;
+  thr_t *th = m_thr[wid];
+  thread_enter(th);
+  char who[64], *why = NULL;
+  int code = 0;
+  snprintf(who, sizeof who, "worker %d: cannot start", wid);
+  vs_inst *I = minst_new(th, who);
+  int32_t a = wid;
+  if (mcall(th, I, "vs_mesh_set_worker_id", &a, 1, NULL, &why, &code)) mdie(1, who, why);
+  for (int i = 0; i < m_nsetters; i++) {
+    if (m_no_alloc && !strcmp(m_setters[i], "alloc_set_current_thread_id")) continue;
+    if (!mexported(m_setters[i])) continue;
+    a = !strcmp(m_setters[i], "alloc_set_current_thread_id") ? wid + 1 : wid;
+    if (mcall(th, I, m_setters[i], &a, 1, NULL, &why, &code)) mdie(1, who, why);
+  }
+  pthread_barrier_wait(&m_ready);
+  pthread_barrier_wait(&m_go);
+  int32_t args[2] = {(int32_t) m_tcb_base, w}, st = 0;
+  int k = mcall(th, I, "vs_worker_loop", args, 2, &st, &why, &code);
+  char m[96];
+  if (k == 1) { snprintf(m, sizeof m, "worker %d trapped", wid); mdie(134, m, why); }
+  if (k == 2) { snprintf(m, sizeof m, "worker %d called proc_exit(%d)", wid, code); mdie(code ? code : 1, m, NULL); }
+  if (k == 3) { snprintf(m, sizeof m, "worker %d failed", wid); mdie(1, m, why); }
+  if (st) {
+    fprintf(stderr, "vs-mesh: crash: worker %d: the globals image main published does not match this module (vs_worker_loop status %d)\n", wid, st);
+    _exit(1);
+  }
+  pthread_mutex_lock(&m_done_mu);
+  m_done++;
+  pthread_cond_broadcast(&m_done_cv);
+  pthread_mutex_unlock(&m_done_mu);
+  return NULL;
+}
+static void *mrun_main(void *arg) {
+  (void) arg;
+  thr_t *th = m_thr[0];
+  thread_enter(th);
+  vs_inst *I = minst_new(th, "main: cannot start");
+  pthread_barrier_wait(&m_ready);
+  char *why = NULL;
+  int code = 0;
+  int32_t n = m_nworkers;
+  m_t_inst = now_ns();
+  const char *snap = getenv("VS_MESH_SNAP");
+  char snapp[4400];
+  if ((snap && !strcmp(snap, "0")) || mboot_encrypts()) snap = NULL;
+  else if (!(snap && *snap)) {
+    snap = NULL;
+    if (m_sha[0] && m_dir[0] && mkdirs_m(m_dir)) {
+      char ek[17];
+      mboot_env_key(ek);
+      snprintf(snapp, sizeof snapp, "%s/%s-snap2-%s.snap", m_dir, m_sha, ek);
+      snap = snapp;
+    }
+  }
+  int split = snap && mexported("vs_boot") && mexported("vs_run") && mexported("vs_restore");
+  int restored = 0;
+  if (split) { long long a = now_ns(); restored = msnap_map(snap); if (restored) m_t_snap_ms = (now_ns() - a) / 1e6; }
+  if (mcall(th, I, "vs_thread_init", &n, 1, NULL, &why, &code)) mdie(1, "main: vs_thread_init", why);
+  m_t_init = now_ns();
+  pthread_barrier_wait(&m_go);
+  int k;
+  if (!split) k = mcall(th, I, "_start", NULL, 0, NULL, &why, &code);
+  else {
+    k = mcall(th, I, restored ? "vs_restore" : "vs_boot", NULL, 0, NULL, &why, &code);
+    if (k == 0 && !restored) msnap_write(snap);
+    if (k == 0) { free(why); k = mcall(th, I, "vs_run", NULL, 0, NULL, &why, &code); }
+  }
+  fflush(stdout);
+  if (k == 0) m_main_rc = 0;
+  else if (k == 2) m_main_rc = code;
+  else if (k == 1) { fprintf(stderr, "vs-mesh: crash: main trapped: %s\n", why ? why : "wasm trap"); m_main_rc = 134; }
+  else { fprintf(stderr, "vs-mesh: crash: main failed: %s\n", why ? why : "error"); m_main_rc = 1; }
+  free(why);
+  m_t_main_end = now_ns();
+  if (!mexported("vs_mesh_shutdown") || mcall(th, I, "vs_mesh_shutdown", NULL, 0, NULL, &why, &code))
+    __atomic_store_n((uint32_t *) (mbase() + m_tcb_base + 4), 1u, __ATOMIC_SEQ_CST);
+  return NULL;
+}
+static void musage(void) {
+  fprintf(stderr, "usage: vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- program args...]\n");
+  exit(2);
+}
+
+/* argv[0] is "mesh" */
+static int mesh_main(int argc, char **argv) {
+  m_t_start = now_ns();
+  QUIET_TRAPS = 1;
+  if (argc < 2 || !strcmp(argv[1], "-h") || !strcmp(argv[1], "--help")) musage();
+  if (!strcmp(argv[1], "--cache-entry")) {
+    fprintf(stderr, "vs-mesh: --cache-entry (THE MESH RUN CACHE's hit test, which execs the bash leg on a miss) is vs-embed's; the native embedder runs the module it is given\n");
+    return 2;
+  }
+  const char *path = argv[1];
+  const char **pav = malloc(sizeof(char *) * (size_t) (argc + 1));
+  int pac = 0;
+  pav[pac++] = "program";
+  for (int i = 2; i < argc; i++) {
+    if (!strcmp(argv[i], "--workers") && i + 1 < argc) m_nworkers = atoi(argv[++i]);
+    else if (!strcmp(argv[i], "--no-alloc-id")) m_no_alloc = 1;
+    else if (!strcmp(argv[i], "--")) { for (int j = i + 1; j < argc; j++) pav[pac++] = argv[j]; break; }
+    else { fprintf(stderr, "vs-mesh: unknown argument: %s\n", argv[i]); musage(); }
+  }
+  pav[pac] = NULL;
+  if (m_nworkers < 1 || m_nworkers > MESH_MAXW) { fprintf(stderr, "vs-mesh: --workers must be 1..%d\n", MESH_MAXW); musage(); }
+  {
+    ssize_t k = readlink("/proc/self/exe", self_dir, sizeof self_dir - 1);
+    if (k <= 0) mdie(1, "cannot find this executable's directory", NULL);
+    self_dir[k] = 0;
+    char *sl = strrchr(self_dir, '/');
+    if (sl) *sl = 0;
+    if (!engine_path[0]) snprintf(engine_path, sizeof engine_path, "%s/vs-aot", self_dir);
+  }
+  mload_sidecar(path);
+  char so[4600];
+  mmodule_object(path, so, sizeof so);
+  mmodule_key(path);
+  if (getenv("VS_MESH_PRECOMPILE_ONLY")) return 0;
+  mmod = module_open(so);
+  if (!mmod) mdie(1, "cannot load the module's native object", so);
+  long long t_mod = now_ns();
+  if (!(mshm = memory_new((uint32_t) m_mem_initial, (uint32_t) m_mem_maximum, 1))) mdie(1, "shared memory", NULL);
+  img_mem = mshm;   /* an uncaught exception's word is read in this memory (exn_text) */
+  if (!mgrow_to((uint64_t) (m_tcb_base + m_tcb_size))) mdie(1, "grow", NULL);
+  if (getenv("VS_MESH_THP") && !strcmp(getenv("VS_MESH_THP"), "1")) {
+    size_t len = (size_t) m_mem_maximum * 65536;
+    uintptr_t a = (uintptr_t) mbase() & ~(uintptr_t) (2 * 1024 * 1024 - 1);
+    if (madvise((void *) a, len + ((uintptr_t) mbase() - a), MADV_HUGEPAGE) && getenv("VS_MESH_STATS"))
+      fprintf(stderr, "vs-embed mesh: madvise(MADV_HUGEPAGE) refused: %s\n", strerror(errno));
+  }
+  mdb_on = !getenv("VS_MESH_MMAP") || strcmp(getenv("VS_MESH_MMAP"), "0");
+  mdb_populate = getenv("VS_MESH_MMAP_POPULATE") && !strcmp(getenv("VS_MESH_MMAP_POPULATE"), "1");
+  if (mdb_on) {   /* THE DOORBELL: the memory at its maximum (the page must exist), the version word, the environment */
+    if (!mgrow_to((uint64_t) m_mem_maximum * 65536)) mdie(1, "grow to the doorbell page", NULL);
+    if (msize() < (size_t) MESH_DOORBELL + 65536) mdb_on = 0;
+    else {
+      *(volatile int32_t *) (mbase() + MESH_DOORBELL + 52) = 1;
+      setenv("VS_EVE_DOORBELL", "2147418112", 1);
+    }
+  }
+  /* WASI: the arguments, the whole environment (as wasmtime's inherit_env), stdio and the guest's "/" */
+  H.argc = pac;
+  H.argv = (char **) pav;
+  for (char **e = environ; *e; e++) genv_set(*e);
+  for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
+  {
+    const char *pre = getenv("VS_MESH_PREOPEN");
+    if (!pre || !*pre) pre = "/";
+    int h = open(pre, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (h < 0) mdie(1, "cannot preopen the guest's /", strerror(errno));
+    FD[fdnew(h, 1)].pre = "/";
+  }
+  struct sigaction sa;
+  memset(&sa, 0, sizeof sa);
+  sa.sa_sigaction = on_fault;
+  sa.sa_flags = SA_ONSTACK | SA_SIGINFO | SA_NODEFER;
+  sigaction(SIGSEGV, &sa, 0);
+  sigaction(SIGBUS, &sa, 0);
+  for (int t = 0; t <= m_nworkers; t++) {
+    if (!(m_thr[t] = calloc(1, sizeof(thr_t)))) mdie(1, "out of memory", NULL);
+    m_thr[t]->tid = t;
+  }
+  if (mdb_on) spawn_big(mdb_thread, NULL);
+  pthread_barrier_init(&m_ready, NULL, (unsigned) m_nworkers + 1);
+  pthread_barrier_init(&m_go, NULL, (unsigned) m_nworkers + 1);
+  for (int w = 0; w < m_nworkers; w++) spawn_big(mworker, (void *) (intptr_t) w);
+  pthread_t mt = spawn_big(mrun_main, NULL);
+  pthread_join(mt, NULL);
+  long long deadline = now_ns() + MESH_GRACE_NS;
+  pthread_mutex_lock(&m_done_mu);
+  while (m_done < m_nworkers) {
+    long long r = deadline - now_ns();
+    if (r <= 0) break;
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    long long ns = ts.tv_nsec + (r < 50000000LL ? r : 50000000LL);
+    ts.tv_sec += ns / 1000000000LL;
+    ts.tv_nsec = ns % 1000000000LL;
+    pthread_cond_timedwait(&m_done_cv, &m_done_mu, &ts);
+  }
+  pthread_mutex_unlock(&m_done_mu);
+  if (getenv("VS_MESH_STATS"))
+    fprintf(stderr, "vs-embed-native mesh: stats module %.1f inst+ready %.1f thread_init %.1f main_end %.1f exit %.1f ms workers=%d snap-map %.2f ms\n",
+            (t_mod - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6, (m_t_init - m_t_start) / 1e6,
+            (m_t_main_end - m_t_start) / 1e6, (now_ns() - m_t_start) / 1e6, m_nworkers, m_t_snap_ms);
+  fflush(stdout);
+  fflush(stderr);
+  _exit(m_main_rc);
+}
