@@ -1,9 +1,9 @@
 vs-record 1
 name vajava.util.List/of
 source src/java/util/List.vs
-span sha256:367f3a2b5d7892ff855198cb02aba11cdc59b69d086425a50494610c63ed634d 326
-order 1006947
-module fn fn.wasm sha256:dfb55b146e52986943e551d66a067b64d6502eabf526a3533b95ce43ceaeaf6b 875 kind=1 arity=67
+span sha256:dd16ef1ae22b90b217e6770546fc1d5025e15e26e50c781a0ee91df47bc342e3 451
+order 1000000
+module fn fn.wasm sha256:151bcaf8d3641a4afec7e72b976bc16be0587a5a09489542d1f5d40ddb1dfc12 1034 kind=1 arity=67
 leaf fn 0 "concat"
 leaf fn 1 "seq"
 leaf fn 2 "first"
@@ -15,5 +15,5 @@ leaf fn 7 "vs.core/rt-kvmap-own"
 leaf fn 8 "throw-error"
 leaf fn 9 "next"
 leaf fn 10 "vec"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

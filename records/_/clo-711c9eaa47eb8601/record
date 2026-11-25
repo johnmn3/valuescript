@@ -1,0 +1,9 @@
+vs-record 1
+name clo-711c9eaa47eb8601
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:04a70c5a5273bca5be0e84de257a5cd18fe804e3adadb372c4e0a736d587c4bc 1725
+module clo-711c9eaa47eb8601 clo-711c9eaa47eb8601.wasm sha256:50bfeb98ba4b0995ddcf2498ffe9b4cbfb09ecab0acc08d45775b2adafb0bb10 533 kind=1 cid=clo-711c9eaa47eb8601 capc=0 argc=1 arity=65
+leaf clo-711c9eaa47eb8601 0 "nth"
+leaf clo-711c9eaa47eb8601 1 "eve.deftype-proto.data/eve->clj"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

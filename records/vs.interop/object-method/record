@@ -3,7 +3,7 @@ name vs.interop/object-method
 source src/vs/interop.vs
 span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
 order 1000000
-module fn fn.wasm sha256:6ae8b38496aee2addda512b80b79ef15396d71f4016fa54fe081e3d302e65779 1556 kind=1 arity=67
+module fn fn.wasm sha256:69fdb61e0aa997ba42230192cfb4fdc0b2e6f2650c798b98eff7bff6749040b3 1829 kind=1 arity=67
 leaf fn 0 "getClass"
 leaf fn 1 "values-equal"
 leaf fn 2 "clo-889fd891c48fcc67"
@@ -19,5 +19,5 @@ leaf fn 11 "getLocalizedMessage"
 leaf fn 12 "clo-626b13be1e8031e4"
 leaf fn 13 "getCause"
 leaf fn 14 "clo-378285155d0a63b6"
-layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

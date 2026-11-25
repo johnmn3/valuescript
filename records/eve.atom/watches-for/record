@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/watches-for
 source vendor/eve/src/eve/atom.cljc
 span sha256:a1519bd7b84751ebfc2ddd75ff5bf83ff938a6a04ae5c5f42f72bec8225f8c84 98
-module meta meta.wasm sha256:cb84711bc0842f2d9f6ca005bbcf67536b7f40d82d348c25b66131c5ca1b5520 726 kind=0
-module fn fn.wasm sha256:6c2a55ab19eb84c0b11b40bf61c06b71ce0a9e12b850f49860c5a339a30efd48 488 kind=1 arity=66
+module meta meta.wasm sha256:a7c40a74f6cb22221de01327424a7b86a6d6ce46e27454217afdcdf1c96b5fea 804 kind=0
+module fn fn.wasm sha256:d9a69cef5d7b91a29337c0ac40bac4a2f437db6f6ed6617d6d44777bc315cae7 613 kind=1 arity=66
 leaf meta 0 "eve.atom/watches-for"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 0 "\x02:watches"
 leaf fn 1 "get"
 leaf fn 2 "deref"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

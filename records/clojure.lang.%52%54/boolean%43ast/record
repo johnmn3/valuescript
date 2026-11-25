@@ -2,9 +2,9 @@ vs-record 1
 name clojure.lang.RT/booleanCast
 source src/clojure/lang/RT.vs
 span sha256:6dcdcbb0a90217aa369a6189b1885ff4418309b0c3e8eea6bc38a2722cd3f8cb 52
-order 1007426
-module fn fn.wasm sha256:02aa591cddda70333ec7b049619e25ae9c27c3fe77a2549b4f2bc121f1cdb71e 442 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:78aa2379438753a8b7ed287a30899c5a3fb39ae337e5be5d0fe0cd08e5d19b96 541 kind=1 arity=65
 leaf fn 0 "boolean?"
 leaf fn 1 "some?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

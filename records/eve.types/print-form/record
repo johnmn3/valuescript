@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/print-form
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:841d2d9168240e66fa26f0541f2004761b69b41e4798f38ebc851e3c3ce860cb 229
-module meta meta.wasm sha256:449aa4df490e4f1cf76ced47d7b3644111f5a7a959e8d2f0d5396d1c06b24da0 915 kind=0
-module fn fn.wasm sha256:5fecce457e79aa6eb46fd057f4393282f5cfb85a36d7682d57f0c295ef931f83 329 kind=1 arity=67
+module meta meta.wasm sha256:52b52c91a6a62fd3794512c85d1851d985e74865cb8285b1d3f8ab651894ea0f 993 kind=0
+module fn fn.wasm sha256:6aea0ee2882be25679387b5480a3ad02778604b0a68561fb3a2c27b7cd5db58d 488 kind=1 arity=67
 leaf meta 0 "eve.types/print-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

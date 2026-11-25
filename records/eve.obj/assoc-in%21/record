@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/assoc-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:dcbbddd614799ecca01c6689791c8e966db3c997b68f57679ad2aae72530e014 130
-module meta meta.wasm sha256:3f94bcad3c2f3c9d35f69ce1db269c9a2abd248c34d16de341aed25d7f62c5be 796 kind=0
-module fn fn.wasm sha256:f50d8c1854f383d4ce6ef0978700f23606ab9042371d7321189a1d19142dc98b 1281 kind=1 arity=67
+module meta meta.wasm sha256:d4d03c3a34f1fe21da0a4fa9abddbe7a206f79faef8f109e0d38d1c4b09d4c1a 874 kind=0
+module fn fn.wasm sha256:ca5d3d9e54665cf49b4a8d6659540d1ad68fcf1cfe4210ed33e2a448ee4a26ad 1440 kind=1 arity=67
 leaf meta 0 "eve.obj/assoc-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,5 @@ leaf fn 19 "eve.array/IEveArray--vs-t--aset!"
 leaf fn 20 "vs.core/rt-ptab-call3"
 inline eve.array/aset!
 inline eve.obj/column!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,9 +2,8 @@ vs-record 1
 name eve.atom/with-held-write*
 source vendor/eve/src/eve/atom.cljc
 span sha256:f4af8535cd599d3f491bd7ca4eebee18e827d3ba8f23962fc58adee400473717 1069
-module meta meta.wasm sha256:e9bce9491e9a034e082f38ae17bf8706031305435776b0a73c20b875cdb00ff3 1209 kind=0
-module fn fn.wasm sha256:72334a1987e8506b88860b68ca8ede4d2092513a7d5f0bee3bea839a4e749759 4356 kind=1 arity=67
-module clo-98efb1e2cebc5499 clo-98efb1e2cebc5499.wasm sha256:e761ed89eac467d067a2c7d447524c139c8c406aa2008e1f2734e06e0f50e922 467 kind=1 cid=clo-98efb1e2cebc5499 capc=1 argc=0 arity=65
+module meta meta.wasm sha256:c4359706c761d44218d3601c6932467bb4fe022c9658ef6b57faeb0010ee019d 1287 kind=0
+module fn fn.wasm sha256:83a0e39e82d61bd9b1886d0d1db988db91ed0119fc88a6ee070ba76a8d051e7f 4590 kind=1 arity=67
 leaf meta 0 "eve.atom/with-held-write*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,30 +46,31 @@ leaf fn 19 "System/currentTimeMillis"
 leaf fn 20 "vs.core/num-sub"
 leaf fn 21 "eve.atom/HOLD_JOINING"
 leaf fn 22 "=="
-leaf fn 23 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
-leaf fn 24 "vs.core/num-gt"
-leaf fn 25 "vs.core/num-dec"
-leaf fn 26 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
-leaf fn 27 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf fn 28 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf fn 29 "vs.core/num-mul"
-leaf fn 30 "vs.core/num-add"
-leaf fn 31 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-leaf fn 32 "vs.core/rt-lng-bits"
-leaf fn 33 "eve.mem/IMemRegion--vs-t--cas-i32!"
-leaf fn 34 "vs.core/rt-ptab-fn"
-leaf fn 35 "apply"
-leaf fn 36 "Thread/sleep"
-leaf fn 37 "vs.core/num-inc"
-leaf fn 38 "vs.core/rt-drop-own"
-leaf fn 39 "clo-e043f9f7a813952f"
-leaf fn 40 "clo-63111a42c0407696"
-leaf fn 41 "try-runtime"
-leaf fn 42 "vs.core/num-lt"
-leaf fn 43 "\x02:leave"
+leaf fn 23 "eve.atom/HOLD_RECOVERING"
+leaf fn 24 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 25 "vs.core/num-gt"
+leaf fn 26 "vs.core/num-dec"
+leaf fn 27 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf fn 28 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf fn 29 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf fn 30 "vs.core/num-mul"
+leaf fn 31 "vs.core/num-add"
+leaf fn 32 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf fn 33 "vs.core/rt-lng-bits"
+leaf fn 34 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 35 "vs.core/rt-ptab-fn"
+leaf fn 36 "apply"
+leaf fn 37 "Thread/sleep"
+leaf fn 38 "vs.core/num-inc"
+leaf fn 39 "vs.core/rt-drop-own"
+leaf fn 40 "clo-e043f9f7a813952f"
+leaf fn 41 "clo-63111a42c0407696"
+leaf fn 42 "try-runtime"
+leaf fn 43 "vs.core/num-lt"
+leaf fn 44 "\x02:leave"
 inline eve.atom/enter-inflight!
 inline eve.atom/leave-inflight!
 inline eve.atom/wait-hold-clear!
 inline eve.mem/-cas-i32!
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

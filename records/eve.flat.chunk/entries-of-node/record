@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/entries-of-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:024649270949a9b846b28e0f80528d02f6608d8228194d66490a0d40cae9b366 646
-module meta meta.wasm sha256:aba0e360743b45a9ccc8c56056fad9bedea4db91cb5b330483fc35b1ceefe0ab 974 kind=0
-module value value.wasm sha256:c8e3142b403b9d531e0458a1fd523394c51ba9cbcd58e00c88b26ef4b464cf6b 404 kind=2
-module meta.1 meta.1.wasm sha256:75e34ebdf0e3061bbc1c2f45e824a7f91870e3bc37fb07ebea2c2f35b35be9fb 634 kind=0
-module fn fn.wasm sha256:f0ea5ba9c7c7c385361c65fc5c484b35ab6022277f591f72bd95866785153d3a 9472 kind=1 arity=66
+module meta meta.wasm sha256:9f21b233edacf1d276da041c3f81d1264a475849724ec42e12e6f090080f123f 1052 kind=0
+module value value.wasm sha256:02b1ad75e7f673a52976015f234e287c2d4bfb2dc9d8cf09f90ac9d60b913336 482 kind=2
+module meta.1 meta.1.wasm sha256:3ee63dd310dea8e2e666a6c59dd8a14366e890604c3f8104d3fb7dadfbad242a 712 kind=0
+module fn fn.wasm sha256:991793c5c0aafa91ed6204869f3a8cfd53d64538b3d0c065e486f8703735b83a 6145 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/entries-of-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,13 +48,13 @@ leaf fn 2 "vs.core/rt-slot-ref"
 leaf fn 3 "\x02:b"
 leaf fn 4 "vs.core/rt-field"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-int"
-leaf fn 7 "aget"
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "vs.core/num-ulong"
-leaf fn 10 "=="
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "eve.flat-io/varint"
+leaf fn 6 "binary-ubyte"
+leaf fn 7 "vs.core/num-ulong"
+leaf fn 8 "=="
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/num-add"
 leaf fn 13 "nth"
 leaf fn 14 "\x02:shapes"
 leaf fn 15 "\x02:wide?"
@@ -64,19 +64,17 @@ leaf fn 18 "get"
 leaf fn 19 "vs.core/char-count"
 leaf fn 20 "range"
 leaf fn 21 "mapv"
-leaf fn 22 "eve.flat-io/u32"
-leaf fn 23 "eve.flat-io/u16"
-leaf fn 24 "vs.core/num-add"
-leaf fn 25 "clo-b5863754cb6c89db"
-leaf fn 26 "flat chunk: not a map node"
-leaf fn 27 "\x02:tag"
-leaf fn 28 "\x02:offset"
-leaf fn 29 "vs.core/rt-kvmap-own"
-leaf fn 30 "ex-info"
-leaf fn 31 "throw-error"
-inline eve.flat.chunk/kmap-parts
+leaf fn 22 "eve.flat.chunk/kmap-parts"
+leaf fn 23 "clo-6c49bda8ae2e1253"
+leaf fn 24 "flat chunk: not a map node"
+leaf fn 25 "\x02:tag"
+leaf fn 26 "\x02:offset"
+leaf fn 27 "vs.core/rt-kvmap-own"
+leaf fn 28 "ex-info"
+leaf fn 29 "throw-error"
+leaf fn 30 "vs.core/num-long"
 inline eve.flat.chunk/map-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

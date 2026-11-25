@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/write-keys-node!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9948cc33ea5c17c7c00d615fba67d28c05885c88a1ca74f87f87d0eaa8f1eb00 509
-module meta meta.wasm sha256:a54a62f0a07917735c5f29bb737bd24123b69f032ed9dc033ecb17de19268508 936 kind=0
-module fn fn.wasm sha256:23b61489ccbe152a9932b5ff5e7338de746c90605a0185c26d80639b7e812f78 1767 kind=1 arity=67
+module meta meta.wasm sha256:99904f4f99b7141d98be2f1ffead4a5683d98119acbfee860684ba96d994c177 1014 kind=0
+module fn fn.wasm sha256:b8d38116eb3ddb3e95f281e0bd0c2092155b8f615a4e6d850d689452dcc90e05 4274 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-keys-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,25 +30,34 @@ leaf fn 0 "identity"
 leaf fn 1 "clo-aa5a61ab16c7d90e"
 leaf fn 2 "every?"
 leaf fn 3 "eve.flat.chunk/column-plan"
-leaf fn 4 "wPos"
-leaf fn 5 "vs.interop/invoke"
-leaf fn 6 "wU8"
-leaf fn 7 "vs.core/char-count"
-leaf fn 8 "wVarint"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "eve.flat.chunk/write-column!"
-leaf fn 11 "clo-2a78ea6561acc13c"
-leaf fn 12 "mapv"
-leaf fn 13 "clo-ea0654cc27e60ceb"
-leaf fn 14 "seq"
-leaf fn 15 "first"
-leaf fn 16 "vs.core/num-long"
-leaf fn 17 "wOff"
-leaf fn 18 "next"
-leaf fn 19 "vs.core/num-ulong"
+leaf fn 4 "\x02:p"
+leaf fn 5 "get"
+leaf fn 6 "deref"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "\x02:b"
+leaf fn 9 "alength"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "vs.core/num-mul"
+leaf fn 12 "vs.core/num-max"
+leaf fn 13 "byte-array"
+leaf fn 14 "vs.core/rt-scope-open-mark"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "aget"
+leaf fn 19 "aset"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "reset!"
+leaf fn 22 "vs.core/num-ubyte"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "eve.flat.chunk/write-column!"
+leaf fn 25 "clo-2a78ea6561acc13c"
+leaf fn 26 "mapv"
+leaf fn 27 "clo-ea0654cc27e60ceb"
+leaf fn 28 "eve.flat.chunk/write-offsets-node!"
+leaf fn 29 "vs.core/num-ulong"
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
-inline eve.flat.chunk/write-offsets-node!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

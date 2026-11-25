@@ -1,0 +1,14 @@
+vs-record 1
+name clo-75873a9353e3c532
+source src/java/nio/charset/Charset.vs
+span sha256:79c1a4514431714eb964cf3ab4883f7a95993ec92edc1d96a98e55f8ebf27035 105
+module clo-75873a9353e3c532 clo-75873a9353e3c532.wasm sha256:3b91ee4d4721f9a8e13bce60e5861487fd92091e553f6e76d2419537fd4d4557 848 kind=1 cid=clo-75873a9353e3c532 capc=2 argc=1 arity=67
+leaf clo-75873a9353e3c532 0 "vs.core/rt-scope-open-mark"
+leaf clo-75873a9353e3c532 1 "vs.core/rt-map?"
+leaf clo-75873a9353e3c532 2 "\x02:vs-type"
+leaf clo-75873a9353e3c532 3 "get"
+leaf clo-75873a9353e3c532 4 "charCodeAt"
+leaf clo-75873a9353e3c532 5 "vs.interop/invoke"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

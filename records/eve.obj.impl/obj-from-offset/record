@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj.impl/obj-from-offset
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6a78f4625f833f197fdcdc3c2741431e13b25843d7706e627d213bc69b12d73b 271
-module meta meta.wasm sha256:4842292f9895c3496bf43b2d8107813425e763ffa2f47139b22e3e396a8c811b 777 kind=0
+module meta meta.wasm sha256:59f49bdc55b4ec97ffb05a44950ac022869fb3571232716a4515151f76165971 855 kind=0
 module fn fn.wasm sha256:f4309b963cafa8e604f4c920d937aeaf8cdb94f8a5f8fc940bdbe0232ba05eaf 6985 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/obj-from-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -59,4 +59,4 @@ inline eve.obj.impl/create-schema
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-u16
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

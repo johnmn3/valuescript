@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/subtype->elem-size
 source vendor/eve/src/eve/array.cljc
 span sha256:95747e40cca400556a84444b0a80cc3fa1ce2ddb51cb5190e132aa8890cfc6a0 122
-module meta meta.wasm sha256:a61833a44d7d00a057031387ba505b437b632655d56c9faac8baed2499ee41e1 744 kind=0
-module fn fn.wasm sha256:272a71669872b61869deec965fbf76b643633368ea8bed78b25ecdf6431b00bd 1688 kind=1 arity=65
+module meta meta.wasm sha256:30be8082126ae9eb9ee8e43d4f72d335baafcf8e678d4053b53c14df23211b71 822 kind=0
+module fn fn.wasm sha256:7fc78a9dc35d617cae4f046bec4cca53bf6e3db240f7f68c78270e42c8054a9a 1786 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->elem-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/rt-lng-bits"
 inline eve.array/subtype->elem-shift
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

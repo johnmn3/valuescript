@@ -1,0 +1,10 @@
+vs-record 1
+name clo-de029654f9cff66d
+source vendor/eve/src/eve/map.cljc
+span sha256:25584fca8f9ae76f42ad5e5d3c9474b9f5578fae5208acd5cfa51cdba1accaec 1437
+module clo-de029654f9cff66d clo-de029654f9cff66d.wasm sha256:28d26e11185d4815bce7b55d97e58fdaf4f576a42b5042a199ea90817b6cedac 590 kind=1 cid=clo-de029654f9cff66d capc=0 argc=2 arity=66
+leaf clo-de029654f9cff66d 0 "nth"
+leaf clo-de029654f9cff66d 1 "alength"
+leaf clo-de029654f9cff66d 2 "vs.core/num-add"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

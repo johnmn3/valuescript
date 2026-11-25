@@ -1,0 +1,8 @@
+vs-record 1
+name clo-7153e1b896d85f08
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-7153e1b896d85f08 clo-7153e1b896d85f08.wasm sha256:bdf934654a1ee81ccd2bc7d467acf8a5ed67ea32a3bef2a8213cbf708efd9e51 577 kind=1 cid=clo-7153e1b896d85f08 capc=0 argc=4 arity=68
+leaf clo-7153e1b896d85f08 0 "format"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

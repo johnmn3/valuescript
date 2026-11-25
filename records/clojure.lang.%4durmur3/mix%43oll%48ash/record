@@ -2,19 +2,10 @@ vs-record 1
 name clojure.lang.Murmur3/mixCollHash
 source src/clojure/lang/Murmur3.vs
 span sha256:317a4a58875956a423e94483a2dbfc23b53bee55f6b12978c77c0e3a330d76ce 106
-order 1000535
+order 1000000
 module fn fn.wasm sha256:8e61fd991a79752f96d55f9333ab927fd9e7506ae571e43ed5a69541edb2f545 1298 kind=1 arity=66
-module clo-f8131faf05cb69af clo-f8131faf05cb69af.wasm sha256:3fda47fa6bf77ecad2374184da211e61c2578f2ce2ebd0980999899e4849be8d 821 kind=1 cid=clo-f8131faf05cb69af capc=0 argc=2 arity=66
-module clo-4859c25fac32e5e1 clo-4859c25fac32e5e1.wasm sha256:7bc1ea2bcd5f6ef9c56c380893ef5743b12d76a3a0d737380d4a981740916ac9 872 kind=1 cid=clo-4859c25fac32e5e1 capc=0 argc=2 arity=66
 leaf fn 0 "clojure.lang.Murmur3/C1"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clojure.lang.Murmur3/C2"
-leaf clo-f8131faf05cb69af 0 "first"
-leaf clo-f8131faf05cb69af 1 "clojure.lang.Murmur3/hasheq*"
-leaf clo-f8131faf05cb69af 2 "identity"
-leaf clo-f8131faf05cb69af 3 "second"
-leaf clo-4859c25fac32e5e1 0 "quot"
-leaf clo-4859c25fac32e5e1 1 "conj"
-leaf clo-4859c25fac32e5e1 2 "rem"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

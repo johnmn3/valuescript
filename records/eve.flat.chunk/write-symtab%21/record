@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/write-symtab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:ce3234e9d12db84591c08ab67a3e24058c77a1609743b287819e4ed6ac6f4f8d 700
-module meta meta.wasm sha256:237fe95046bce596ec2a9b3f5bc86d0aea6ad5edc3a7632b0b0cce63a2aa0e69 750 kind=0
-module fn fn.wasm sha256:4e2facce6fa11a892a3bad2155e04a73c6d3fc561f543cbe8507c5bea76c306a 2543 kind=1 arity=67
+module meta meta.wasm sha256:6f7abed1e2ed60e709da6cda6bb1f36c02566e9bf64a7c431c9b108d5b4f8d21 828 kind=0
+module fn fn.wasm sha256:0ff264f60531c4403fb25b2606c71c933a8be57fdd7c7af3f4cf073e5ed75943 20055 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/write-symtab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,24 +24,38 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:syms"
 leaf fn 1 "get"
 leaf fn 2 "vs.core/char-count"
-leaf fn 3 "wPos"
-leaf fn 4 "vs.interop/invoke"
+leaf fn 3 "\x02:p"
+leaf fn 4 "deref"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "wOff"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "wSeek"
-leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "nth"
-leaf fn 13 "eve.flat.chunk/scalar-body"
-leaf fn 14 "alength"
-leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "wBytes"
+leaf fn 7 "\x02:width"
+leaf fn 8 "=="
+leaf fn 9 "\x02:b"
+leaf fn 10 "alength"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-max"
+leaf fn 14 "byte-array"
+leaf fn 15 "vs.core/rt-scope-open-mark"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "aget"
+leaf fn 19 "aset"
+leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 21 "reset!"
+leaf fn 22 "vs.core/num-ubyte"
+leaf fn 23 "eve.flat-io/buf-u32"
+leaf fn 24 "vs.core/num-sub"
+leaf fn 25 "vs.core/num-bnot"
+leaf fn 26 "nth"
+leaf fn 27 "eve.flat.chunk/scalar-body"
+leaf fn 28 "vs.core/num-ulong"
+leaf fn 29 "binary?"
+leaf fn 30 "binary-ubyte"
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-seek
 inline eve.flat.chunk/byte-len
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

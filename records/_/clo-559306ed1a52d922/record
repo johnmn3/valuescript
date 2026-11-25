@@ -1,0 +1,32 @@
+vs-record 1
+name clo-559306ed1a52d922
+source vendor/eve/src/eve/guard.clj
+span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
+module clo-559306ed1a52d922 clo-559306ed1a52d922.wasm sha256:2eca5662bd7517bebf9ce124c481ddf2e0ffef0e417838a1f67a0711ba8d61fe 3394 kind=1 cid=clo-559306ed1a52d922 capc=2 argc=2 arity=68
+leaf clo-559306ed1a52d922 0 "number?"
+leaf clo-559306ed1a52d922 1 "string?"
+leaf clo-559306ed1a52d922 2 "keyword?"
+leaf clo-559306ed1a52d922 3 "boolean?"
+leaf clo-559306ed1a52d922 4 "eve.deftype_proto.data/IEveRoot"
+leaf clo-559306ed1a52d922 5 "vs.core/prog-h-type-object"
+leaf clo-559306ed1a52d922 6 "map?"
+leaf clo-559306ed1a52d922 7 "\x02:vs-type"
+leaf clo-559306ed1a52d922 8 "get"
+leaf clo-559306ed1a52d922 9 "java.lang.Class"
+leaf clo-559306ed1a52d922 10 "values-equal"
+leaf clo-559306ed1a52d922 11 "\x02:name"
+leaf clo-559306ed1a52d922 12 "vs.interop/class-name-of"
+leaf clo-559306ed1a52d922 13 "vs.interop/linearize"
+leaf clo-559306ed1a52d922 14 "empty?"
+leaf clo-559306ed1a52d922 15 "first"
+leaf clo-559306ed1a52d922 16 "rest"
+leaf clo-559306ed1a52d922 17 "clojure.lang/IPersistentMap"
+leaf clo-559306ed1a52d922 18 "eve.guard/LazyMap--vs-shape"
+leaf clo-559306ed1a52d922 19 "lookup-value"
+leaf clo-559306ed1a52d922 20 "\x02:vs-lay-1198488566"
+leaf clo-559306ed1a52d922 21 "vs.core/rt-struct-alloc-t"
+leaf clo-559306ed1a52d922 22 "vs.core/rt-struct-set-mut"
+leaf clo-559306ed1a52d922 23 "eve.guard/LazyColl--vs-shape"
+leaf clo-559306ed1a52d922 24 "\x02:vs-lay--1183633495"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

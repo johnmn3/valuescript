@@ -1,14 +1,13 @@
 vs-record 1
 name eve.obj.impl/__form15
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
-order 38
-module meta meta.wasm sha256:117824ba5c03fec3cd81dec49049dcb177152e9173ca6c478ab4ab97ff273dba 481 kind=0
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module meta meta.wasm sha256:e50452b27f8dcd837b843fea447491a5b38532488fb101ef1ca79b37ebeb701c 559 kind=0
 leaf meta 0 "eve.obj.impl/Obj"
 leaf meta 1 "lookup-value"
 leaf meta 2 "\x02:storage"
 leaf meta 3 "\x02:process-local"
 leaf meta 4 "zipmap"
 leaf meta 5 "eve.deftype.registry/register-host-type!"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

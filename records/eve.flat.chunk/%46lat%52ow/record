@@ -1,13 +1,12 @@
 vs-record 1
 name eve.flat.chunk/FlatRow
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 112
-module value value.wasm sha256:ae0f6a7c31bd74f56ab2f9fa76db68146dd1bbf0b356e508d4dbf8af12c56a06 414 kind=2
-module meta meta.wasm sha256:65a15968edc8846695f138c5c99b85d990d69f704731441ee9340ded9a51ae57 409 kind=0
-module meta.1 meta.1.wasm sha256:00cb1656df0b59842c9540a405495c673a2855821dadaad3f654a605159e2dbd 747 kind=0
-module meta.2 meta.2.wasm sha256:ae92e8a4bfebf44533a863525dc089bc047e99419fc23a781e23aee23badef28 735 kind=0
-module meta.3 meta.3.wasm sha256:ddd38e1550bf872401198447f4f6a0dca4c811524a0360b379b6b0ff7c887275 3342 kind=0
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module value value.wasm sha256:bb4cb915fb186b93fe4e40a4d488334d24042483ebe5216b4a2db5f924eef824 492 kind=2
+module meta meta.wasm sha256:84d5b123bd147977a3d10472e3c01928a0b3c2f36c76ca99219fd5eaa77b8a5e 487 kind=0
+module meta.1 meta.1.wasm sha256:d52101bd4a69ceeedbfa05cc6ad9f702416da5e6583583679ccc2b62a173a925 825 kind=0
+module meta.2 meta.2.wasm sha256:6c4f4d103cdbaf25d1b3a359bb956082f9074c8828ad15eab53311c613fa7d75 813 kind=0
+module meta.3 meta.3.wasm sha256:03776e088cd1e36d2d6bd85e3317f60bbae0be24836eb1b278c8f8d7fdc203d9 4300 kind=0
 leaf value 0 "eve.flat.chunk/FlatRow"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -154,7 +153,7 @@ leaf meta.3 100 "clo-db70b1d198f51c65"
 leaf meta.3 101 "keySet"
 leaf meta.3 102 "clo-f681117f044ee371"
 leaf meta.3 103 "values"
-leaf meta.3 104 "clo-588fae06f9c6c0df"
+leaf meta.3 104 "clo-5892f1ef92322afe"
 leaf meta.3 105 "entrySet"
 leaf meta.3 106 "clo-f410dba8e3e22413"
 leaf meta.3 107 "vs.core/rt-kvmap-own"
@@ -163,7 +162,6 @@ leaf meta.3 109 "vs.interop/register-class!"
 inline eve.flat.chunk/->FlatRow
 inline eve.flat.chunk/-assoc-entry
 inline eve.flat.chunk/-dissoc-entry
-inline eve.flat.chunk/-entries
 inline eve.flat.chunk/-lookup
 inline eve.flat.chunk/-mcount
 inline eve.flat.chunk/FlatRow--vs-new
@@ -172,5 +170,5 @@ inline eve.flat.chunk/entries-hasheq
 inline eve.flat.chunk/map-equiv-of
 inline eve.flat.chunk/map-rep-of
 inline eve.flat.chunk/row-lookup
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-df52107e4d8afaa6
+source src/java/util/Collections.vs
+span sha256:981a819f2eae999c92bba01d838b771c30612c495f0dfc70a4844a14602a8573 200
+module clo-df52107e4d8afaa6 clo-df52107e4d8afaa6.wasm sha256:190ba1a081e44c1a7840c6bfc15e81ed0de6046f8434573b37c86e5763b24f92 525 kind=1 cid=clo-df52107e4d8afaa6 capc=2 argc=1 arity=67
+leaf clo-df52107e4d8afaa6 0 "java.util.Collections/-sub-at?"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

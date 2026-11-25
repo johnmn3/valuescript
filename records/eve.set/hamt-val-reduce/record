@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/hamt-val-reduce
 source vendor/eve/src/eve/set.cljc
 span sha256:d87654562d616113494b9586a97f3e07160bdfbab7aa1f4db299070e1b9bfb95 1598
-module meta meta.wasm sha256:1bc0f11e08a7538da0bd8c9db313128c139bac322e03001f5235410bd5739a84 703 kind=0
-module fn fn.wasm sha256:4592d3f74d49aff3fd75c392cd3860de5442cf81453051e97eb55ec875d16881 35593 kind=1 arity=68
+module meta meta.wasm sha256:bb2e5d3749f4023730768707b4aebbccc0f2d4a74b8eec0a712f6a25a595d21c 781 kind=0
+module fn fn.wasm sha256:471ede25633dfc2b3f908154971be172d6d8c4d672998b654d1e50be120d3bc1 35826 kind=1 arity=68
 leaf meta 0 "eve.set/hamt-val-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,5 +58,5 @@ inline eve.set/values-start-off
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-a2759e088950e0b1
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-a2759e088950e0b1 clo-a2759e088950e0b1.wasm sha256:bf984ccea3b6439a6cf7c039709a7f23cfca6ab196d291a68af9f6e906c28e34 542 kind=1 cid=clo-a2759e088950e0b1 capc=2 argc=1 arity=67
+leaf clo-a2759e088950e0b1 0 "-write-bytes!"
+leaf clo-a2759e088950e0b1 1 "get"
+leaf clo-a2759e088950e0b1 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

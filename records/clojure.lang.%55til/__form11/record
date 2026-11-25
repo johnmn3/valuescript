@@ -2,12 +2,12 @@ vs-record 1
 name clojure.lang.Util/__form11
 source src/clojure/lang/Util.vs
 span sha256:635b776e4473fe377c37b88b5c69ccd04df4c8c4359d7d9f327da8ddd93c5928 79
-module meta meta.wasm sha256:3e597ddaf283d63d0ac3ac934ec1b9800d66e4d756edf5089ebca2848372a13d 509 kind=0
+module meta meta.wasm sha256:9362451c7e4e00f1e677e7fb515186f6642c6f057cf95cce94c057472eb5cb3b 587 kind=0
 leaf meta 0 "clojure.lang.APersistentSet"
 leaf meta 1 "\x02:methods"
 leaf meta 2 "clojure.lang.Util/value-hash-methods"
 leaf meta 3 "lookup-value"
 leaf meta 4 "vs.core/rt-kvmap-own"
 leaf meta 5 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

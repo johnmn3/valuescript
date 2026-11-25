@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/children
 source vendor/eve/src/eve/retire.cljc
 span sha256:061dd4e3a5d8c8c3a325248cb3ee5b9daadaf95588a6574e66854356995b17d0 955
-module meta meta.wasm sha256:f1ff5d26de30c86d1ce1837fab52817bf5dcc55f7c334e8354d1d00262572d88 825 kind=0
-module fn fn.wasm sha256:0875e32d78b4817ead092b8227701b0d77e0fddb7852eaba80ee2182dba0ce80 39799 kind=1 arity=67
+module meta meta.wasm sha256:06a1d546f0a21e6db0f2764a241f4316cb2ba738497d42e7f7ce3729056c8cc2 903 kind=0
+module fn fn.wasm sha256:4505ce3ce660e962ea379f6b292e83649868afd233825109cfe61b310138666b 40000 kind=1 arity=67
 leaf meta 0 "eve.retire/children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,5 +60,5 @@ inline eve.retire/inline-pointer
 inline eve.retire/slots
 inline eve.retire/trie-live
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

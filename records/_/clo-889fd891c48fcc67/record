@@ -1,0 +1,20 @@
+vs-record 1
+name clo-889fd891c48fcc67
+source src/vs/interop.vs
+span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
+module clo-889fd891c48fcc67 clo-889fd891c48fcc67.wasm sha256:744f60c06145916c63c01f07eb40e3c49bdd049e3b4fadc2f439da1b7cdc18f2 1296 kind=1 cid=clo-889fd891c48fcc67 capc=0 argc=1 arity=65
+leaf clo-889fd891c48fcc67 0 "vs.core/prog-h-vs-type"
+leaf clo-889fd891c48fcc67 1 "string?"
+leaf clo-889fd891c48fcc67 2 "/"
+leaf clo-889fd891c48fcc67 3 "clojure.string/includes?"
+leaf clo-889fd891c48fcc67 4 "vs.core/rt-typed-kind"
+leaf clo-889fd891c48fcc67 5 "less-than"
+leaf clo-889fd891c48fcc67 6 "vs.core/prog-h-struct?"
+leaf clo-889fd891c48fcc67 7 "vs.core/prog-h-type-object"
+leaf clo-889fd891c48fcc67 8 "vs.interop/class-name-of"
+leaf clo-889fd891c48fcc67 9 "\x02:vs-type"
+leaf clo-889fd891c48fcc67 10 "java.lang.Class"
+leaf clo-889fd891c48fcc67 11 "\x02:name"
+leaf clo-889fd891c48fcc67 12 "vs.core/rt-kvmap-own"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

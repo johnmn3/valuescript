@@ -2,9 +2,9 @@ vs-record 1
 name vs.mmap/page-window!
 source src/vs/mmap.vs
 span sha256:d6e625847d4bf4d7836604737b656eeb199c191fd6b3f522241d0a8d2bcd2cfa 461
-order 1008483
-module fn fn.wasm sha256:ab13e957abef918f830a53e7f5b25853e5e86298fe597fe4a25b29c124635506 678 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:207ff826b6f94315eda3294b380a6942a82bb42755db4a6d2e6415581e5ee6e1 1287 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:465f9b560824bd7bc6d4815659ddbe2a9cb4054e8448b3fe7a7bf939d1bc7772 756 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:b15ff8addead28aceb8e6edb678084d8c0e6d4f288036423a3375a48a5b1aed8 1409 kind=1 arity=65
 leaf fn 0 "VS_EVE_WINDOW_MB"
 leaf fn 1 "System/getenv"
 leaf fn 2 "parse-long"
@@ -24,4 +24,4 @@ leaf fn.1 11 "clo-630e00e99b191e13"
 leaf fn.1 12 "range"
 leaf fn.1 13 "mapv"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

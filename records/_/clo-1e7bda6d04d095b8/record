@@ -1,6 +1,7 @@
 vs-record 1
 name clo-1e7bda6d04d095b8
 source src/java/util/AbstractMap.vs
+span sha256:942aa4d542e2e5bfc80665b19bbd25887ec142ad0ae1f58dfc619b4d8d09c9df 372
 module clo-1e7bda6d04d095b8 clo-1e7bda6d04d095b8.wasm sha256:80f74c61cb26d047736a4b1661d9902e3f466dd7d27eff734a359cd213cd5a0d 2340 kind=1 cid=clo-1e7bda6d04d095b8 capc=1 argc=1 arity=66
 leaf clo-1e7bda6d04d095b8 0 "first"
 leaf clo-1e7bda6d04d095b8 1 "map?"
@@ -28,4 +29,4 @@ leaf clo-1e7bda6d04d095b8 22 "vs.core/prog-h-state-swap-stmt4"
 leaf clo-1e7bda6d04d095b8 23 "values-equal"
 leaf clo-1e7bda6d04d095b8 24 "vs.core/rt-drop-own"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

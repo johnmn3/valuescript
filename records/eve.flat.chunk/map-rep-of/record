@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/map-rep-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d9b2c0f7b21e568aa3ebfc4bfeef7f4ec5055685768aeb103503c224c1d5cb42 54
-module meta meta.wasm sha256:126eac6f6f0f5dfd822e44587bb3eb4fb6ea50071a9698c369ee450e2c751bfe 705 kind=0
-module fn fn.wasm sha256:ac88c0251d6763068df124a2c30a498bc2452da7a9aa267931a7dc248f05f3cc 461 kind=1 arity=65
+module meta meta.wasm sha256:4927315e364b1f45923f4bccc024a1476cb829fe6df9c057fc69921eef2a4ce4 784 kind=0
+module fn fn.wasm sha256:bddeb701890d8e1f26a82423cebe68acf4e7a8186b9bedb042a5a5198502214e 491 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/map-rep-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,10 +19,7 @@ leaf meta 11 "zipmap"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--entries"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "eve.flat.chunk/entries-rep-of"
-inline eve.flat.chunk/-entries
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 0 "eve.flat.chunk/-entries"
+leaf fn 1 "eve.flat.chunk/entries-rep-of"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

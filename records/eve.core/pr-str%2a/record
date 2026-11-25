@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/pr-str*
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:972bd032b51663b351fce908b85f7d62ea1550db05f6118926c353b2a6670413 29
-module meta meta.wasm sha256:6e5a813efa95bb562458483990816702a23f61a84478ba007c60c37e6eb62703 628 kind=0
-module fn fn.wasm sha256:3badb085cc529ee9f66113f77d20eecf229ecac9ef0e8672f97a36cb657f082d 337 kind=1 arity=65
+module meta meta.wasm sha256:3c74f0d57121e9ac4dba283991ab41c93291c66d48224aa29d341023b8232c11 707 kind=0
+module fn fn.wasm sha256:7cfcd2f13ad3b07d7255bb56604ad7d41faaa36e558a162ccffe671507d0b76a 435 kind=1 arity=65
 leaf meta 0 "eve.core/pr-str*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +18,5 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "pr-str"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

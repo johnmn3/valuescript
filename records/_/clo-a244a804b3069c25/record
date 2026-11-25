@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a244a804b3069c25
+source vendor/eve/src/eve/atom.cljc
+span sha256:209fad762246ea996616213e5a3a8e7f348461853855cde3a62e35205e1f6025 1151
+module clo-a244a804b3069c25 clo-a244a804b3069c25.wasm sha256:359999eb7a2b0dd41d48e4784ba580a199730a5d0896ddd1888936154be71711 450 kind=1 cid=clo-a244a804b3069c25 capc=1 argc=0 arity=65
+leaf clo-a244a804b3069c25 0 "eve.atom/unpin-epoch!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

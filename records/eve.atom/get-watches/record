@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/get-watches
 source vendor/eve/src/eve/atom.cljc
 span sha256:691e76fb3dcc78d51a0c0454204e8d75c06bea8abbcff611f431aad183194cf8 126
-module meta meta.wasm sha256:c7630556e6a9233bc0f827deec46dfca728b5d5b2f4783ef732b2e5436858130 723 kind=0
-module fn fn.wasm sha256:3e3d6e0ffc85f8c4797a23435f3bfc70dcfcf52a4e935fad91141249aa6192e7 572 kind=1 arity=65
+module meta meta.wasm sha256:ad7466e89f03f66ba71591635abda59bdbfe31effa06c5b0309b889b3ac86013 801 kind=0
+module fn fn.wasm sha256:9440e3eb4568bfc55f68b907ea28064d6e3c9ca2da8125c5447d9fabee62540f 670 kind=1 arity=65
 leaf meta 0 "eve.atom/get-watches"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,5 @@ leaf fn 6 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
 leaf fn 7 "vs.core/rt-kvmap-own"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

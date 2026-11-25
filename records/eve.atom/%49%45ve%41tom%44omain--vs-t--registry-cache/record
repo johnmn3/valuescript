@@ -2,12 +2,12 @@ vs-record 1
 name eve.atom/IEveAtomDomain--vs-t--registry-cache
 source vendor/eve/src/eve/atom.cljc
 span sha256:7df5857df7ce35045ae71ba01083e1841bd6b5aca157a5d3e316b1ece46e04cb 120
-order 4
-module value value.wasm sha256:5b1d5516de9a597e1894f390c35954535aea8003149868ab933ff9dda1e3a9dc 428 kind=2
-module meta meta.wasm sha256:116a0b8653503efcdd9b37ae5b4fbea375531c95e06dc98e2bfc52794487e8e8 432 kind=0
-module meta.1 meta.1.wasm sha256:54da1279da2d05ee34b1313babf268c872dd37c820f750d49df9fddd1dfa577d 505 kind=0
-module meta.2 meta.2.wasm sha256:b983a6baa2edf76c1d655467edbf2c045bd1dd6ae39548d82fdb9fbea6acdc3a 486 kind=0
-module meta.3 meta.3.wasm sha256:23a3f445a6afc1046bc2487650d033b7964f2012858f4d75f23ba0c008d4f38f 647 kind=0
+order 1
+module value value.wasm sha256:620b219f076964d6b7e3905999426522e19e883c71a8092146c0c332d75008dd 506 kind=2
+module meta meta.wasm sha256:6dbb4a798c79583ba1997eedba8b4f5e9421f9b6abd6f34c3959095a050c5d59 510 kind=0
+module meta.1 meta.1.wasm sha256:31d0f3f7ba3263ac16fa5c2c6a3e7dfb27d367224faac26170a67dac4fb7ba33 607 kind=0
+module meta.2 meta.2.wasm sha256:e3d8751902d7c4e19e5fc477176acfebc3f2b5c7f1f42de96d7536061d150fae 564 kind=0
+module meta.3 meta.3.wasm sha256:09a55009ba5a7383723995f160ba660c9a4338f67e294113075868ed48f88074 726 kind=0
 leaf value 0 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

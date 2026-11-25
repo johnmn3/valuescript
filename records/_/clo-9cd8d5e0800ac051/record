@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9cd8d5e0800ac051
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-9cd8d5e0800ac051 clo-9cd8d5e0800ac051.wasm sha256:166c229ef663a9100856137a62e2fc09675bda6f3ff5ab04ec2e8dcc62cec8a2 888 kind=1 cid=clo-9cd8d5e0800ac051 capc=0 argc=1 arity=65
+leaf clo-9cd8d5e0800ac051 0 "\x02:vs-lay-184380227"
+leaf clo-9cd8d5e0800ac051 1 "vs.core/rt-slot-ref"
+leaf clo-9cd8d5e0800ac051 2 "\x02:sio__"
+leaf clo-9cd8d5e0800ac051 3 "vs.core/rt-field"
+leaf clo-9cd8d5e0800ac051 4 "\x02:offset__"
+leaf clo-9cd8d5e0800ac051 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-9cd8d5e0800ac051 6 "eve.map/->transient-map"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

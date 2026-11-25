@@ -1,0 +1,10 @@
+vs-record 1
+name clo-98e2ed0fcf865dea
+source src/java/util/Random.vs
+span sha256:4cad4c1ce01f48a380e054f72bfcfd4ad5cb46cefb414effb03f6e82c443e7a2 802
+module clo-98e2ed0fcf865dea clo-98e2ed0fcf865dea.wasm sha256:de1e9c08668b2afc4a61cc4a58059c32fb45bc8930ae2625153b34ce909d64b7 692 kind=1 cid=clo-98e2ed0fcf865dea capc=0 argc=1 arity=65
+leaf clo-98e2ed0fcf865dea 0 "number-negative?"
+leaf clo-98e2ed0fcf865dea 1 "java.util.Random/-p32"
+leaf clo-98e2ed0fcf865dea 2 "lookup-value"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

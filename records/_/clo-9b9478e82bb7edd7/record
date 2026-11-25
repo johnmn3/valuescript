@@ -2,10 +2,9 @@ vs-record 1
 name clo-9b9478e82bb7edd7
 source vendor/eve/adapters/crypto/portable/src/eve/net/aes.cljc
 span sha256:7c89ccf8057fc372505d296c310e089b791fa8c880621ed38513951be1eec1e3 819
-order 1010937
-module clo-9b9478e82bb7edd7 clo-9b9478e82bb7edd7.wasm sha256:d5cb1f4ab7de9d13ac2a5776c0f59223737fa0e742660e8ebc89202034c2d2e9 411 kind=1 cid=clo-9b9478e82bb7edd7 capc=1 argc=1 arity=66
+module clo-9b9478e82bb7edd7 clo-9b9478e82bb7edd7.wasm sha256:dbfe4bcf4f17ba0c825de55a286cde19b308079c3faf5589d1a4ae82b84537a0 536 kind=1 cid=clo-9b9478e82bb7edd7 capc=1 argc=1 arity=66
 leaf clo-9b9478e82bb7edd7 0 "vs.core/num-mul"
 leaf clo-9b9478e82bb7edd7 1 "vs.core/num-add"
 leaf clo-9b9478e82bb7edd7 2 "subvec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

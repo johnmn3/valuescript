@@ -2,8 +2,7 @@ vs-record 1
 name clo-b17ae4cd7bb259b1
 source src/vs/net/bytes.vs
 span sha256:0d43eeb093f430b25d352fd828cf56f11d93f3afafc6f29375422ecc8267ed7c 364
-order 1010959
-module clo-b17ae4cd7bb259b1 clo-b17ae4cd7bb259b1.wasm sha256:6915d449fdc1f805581efe219ab81449c6c0c7c768a74d7bcec7d2340f2679c4 357 kind=1 cid=clo-b17ae4cd7bb259b1 capc=2 argc=1 arity=67
+module clo-b17ae4cd7bb259b1 clo-b17ae4cd7bb259b1.wasm sha256:fedd81d227b700b54024bae6a2f7191eae03813f61d6a019d02f24dee28e02fb 517 kind=1 cid=clo-b17ae4cd7bb259b1 capc=2 argc=1 arity=67
 leaf clo-b17ae4cd7bb259b1 0 "vs.net.bytes/group-b64"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

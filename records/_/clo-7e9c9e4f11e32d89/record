@@ -1,0 +1,30 @@
+vs-record 1
+name clo-7e9c9e4f11e32d89
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-7e9c9e4f11e32d89 clo-7e9c9e4f11e32d89.wasm sha256:5f4ea20c12d32ad5100f01e3fed1832453247293824c0db579277a2e9d7d9c1a 1889 kind=1 cid=clo-7e9c9e4f11e32d89 capc=0 argc=4 arity=68
+leaf clo-7e9c9e4f11e32d89 0 "\x02:sio__"
+leaf clo-7e9c9e4f11e32d89 1 "vs.core/prog-h-raw-get"
+leaf clo-7e9c9e4f11e32d89 2 "\x02:offset__"
+leaf clo-7e9c9e4f11e32d89 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-7e9c9e4f11e32d89 4 "vs.core/prog-h-vs-type"
+leaf clo-7e9c9e4f11e32d89 5 "eve.array/EveArray"
+leaf clo-7e9c9e4f11e32d89 6 "lookup-value"
+leaf clo-7e9c9e4f11e32d89 7 "vs.core/prog-h-type-key"
+leaf clo-7e9c9e4f11e32d89 8 "vs.core/num-equals"
+leaf clo-7e9c9e4f11e32d89 9 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-7e9c9e4f11e32d89 10 "vs.core/rt-ptab-call1"
+leaf clo-7e9c9e4f11e32d89 11 "=="
+leaf clo-7e9c9e4f11e32d89 12 "some?"
+leaf clo-7e9c9e4f11e32d89 13 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-7e9c9e4f11e32d89 14 "vs.core/num-not-equals"
+leaf clo-7e9c9e4f11e32d89 15 "number?"
+leaf clo-7e9c9e4f11e32d89 16 "eve.slab-io/domains"
+leaf clo-7e9c9e4f11e32d89 17 "deref"
+leaf clo-7e9c9e4f11e32d89 18 "vs.core/num-add"
+leaf clo-7e9c9e4f11e32d89 19 "mmap/i32"
+leaf clo-7e9c9e4f11e32d89 20 "nth"
+leaf clo-7e9c9e4f11e32d89 21 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-7e9c9e4f11e32d89 22 "eve.deftype-proto.alloc/-sio-free!"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,22 @@
+vs-record 1
+name eve.fsync/EXT4_SUPER_MAGIC
+source vendor/eve/src/eve/fsync.cljc
+span sha256:4f9b8b8da0d330220b3c34f735a1aa2d9834aedbfdde2a23a188054ce4be5396 37
+module value value.wasm sha256:e12343ae15ec6e2d947cc0a610b2ecba1c49362b7431bc509f23c6631b0c9252 466 kind=2
+module meta meta.wasm sha256:9b7d11e79ba8e6e37902d6e036db998b7ae18f060f61cb463623a76b172dc1c3 698 kind=0
+leaf value 0 "eve.fsync/EXT4_SUPER_MAGIC"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.fsync/EXT4_SUPER_MAGIC"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.fsync"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01EXT4_SUPER_MAGIC"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/aes256-gcm-open
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:f8108bd1ec14f014c71ed258ca43027133022abe57cc1d96fd42c88f8b284dda 149
-module meta meta.wasm sha256:9537a21c6cdbe7cf02514abd19de1407d0d33189ee8826985f14650df467fee2 827 kind=0
-module fn fn.wasm sha256:408c0528e8779cf98e6613edd77dc609cc36202282e53d451129283f1c13acb2 406 kind=1 arity=68
+module meta meta.wasm sha256:feb3e1f876260ca537e477d4cde8481d043e80606c7784b7a89f932cc84775c9 905 kind=0
+module fn fn.wasm sha256:efb6e40aca599e0f1eae7fdd776afdd386ae12df3a2e3c85ea9b6dc9f0b38f38 640 kind=1 arity=68
 leaf meta 0 "eve.crypto/aes256-gcm-open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,5 @@ leaf fn 0 "eve.net.aes/aes256-ctr"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "eve.net.gcm/open"
 inline eve.net.portable-crypto/aes256-gcm-open
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

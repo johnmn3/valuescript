@@ -1,0 +1,13 @@
+vs-record 1
+name clo-2aa7194f1a4f903a
+source src/java/util/Iterator.vs
+span sha256:a9b995227c5dfd72af2880c01b9023e789be0aba9903439c64b8e02c027f7839 914
+module clo-2aa7194f1a4f903a clo-2aa7194f1a4f903a.wasm sha256:8131b17032b5f6373086f9bc4a0b180029fcde0c940b2f01d0070374c326dbc2 515 kind=1 cid=clo-2aa7194f1a4f903a capc=0 argc=1 arity=65
+leaf clo-2aa7194f1a4f903a 0 "\x02:pos"
+leaf clo-2aa7194f1a4f903a 1 "get"
+leaf clo-2aa7194f1a4f903a 2 "deref"
+leaf clo-2aa7194f1a4f903a 3 "\x02:items"
+leaf clo-2aa7194f1a4f903a 4 "count"
+leaf clo-2aa7194f1a4f903a 5 "less-than"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

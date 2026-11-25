@@ -1,0 +1,64 @@
+vs-record 1
+name eve.jlog/legacy-records
+source vendor/eve/src/eve/jlog.cljc
+span sha256:d2135bdca7fffbe2b14f4c2b9adc0d2ec1b66784544613ff51a86e14ce417ed8 1208
+module meta meta.wasm sha256:fb00c1471b962e457ab4fee5856a07cd7b7d021b36195e4c8e619962b800a042 1282 kind=0
+module fn fn.wasm sha256:0262b3ccc17444cbf0c757929aa58c0ce7c08d07f3f462471a95ac2f35a5113e 11061 kind=1 arity=65
+leaf meta 0 "eve.jlog/legacy-records"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01legacy-records"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The CRC-valid EVJ1 records in B (a legacy journal file's whole bytes), in\x0a   file order, each {:epoch :table :pos}. Record: [magic][len][epoch]\x0a   [table-len][table][crc32 over epoch..table-end], big-endian. Unlike the\x0a   per-host scanners it replaces, a framing failure does not end the read: the\x0a   scan resyncs on the magic a byte further on, so a record another host's\x0a   append overwrote never hides the good ones after it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "eve.jlog/LEGACY_MAGIC"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/num-uint"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "aget"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-bor"
+leaf fn 12 "=="
+leaf fn 13 "eve.jlog/TABLE_BYTES"
+leaf fn 14 "vs.core/num-le"
+leaf fn 15 "java.util.zip.CRC32"
+leaf fn 16 "vs.interop/construct"
+leaf fn 17 "update"
+leaf fn 18 "vs.core/num-int"
+leaf fn 19 "vs.interop/invoke"
+leaf fn 20 "getValue"
+leaf fn 21 "byte-array"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "aset"
+leaf fn 24 "vs.core/num-inc"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "identity"
+leaf fn 27 "\x02:epoch"
+leaf fn 28 "\x02:table"
+leaf fn 29 "\x02:pos"
+leaf fn 30 "vs.core/rt-kvmap-own"
+leaf fn 31 "conj"
+leaf fn 32 "vs.core/rt-supersede"
+inline eve.crc32/crc32
+inline eve.encoding/arraycopy
+inline eve.int32/i32
+inline eve.jlog/get-i32-be
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6edcb9c3156eb1b6
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:1e4380e99ff56780996d537629aac49095311e666a02ac2fa9263843e1d4c96b 2270
+module clo-6edcb9c3156eb1b6 clo-6edcb9c3156eb1b6.wasm sha256:b1b1bf65d4e62c6522baed7e55c8b9bd0d3e1f1462fbe153387afd39e1b78ce4 609 kind=1 cid=clo-6edcb9c3156eb1b6 capc=0 argc=1 arity=65
+leaf clo-6edcb9c3156eb1b6 0 "java.lang.Throwable"
+leaf clo-6edcb9c3156eb1b6 1 "vs.core/prog-h-catch?"
+leaf clo-6edcb9c3156eb1b6 2 "throw-error"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

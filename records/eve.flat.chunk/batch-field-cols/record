@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/batch-field-cols
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d7ca507b0351ab54ee1955f515274a14976c3c4da5376efeb418d1f78807734d 485
-module meta meta.wasm sha256:5af2fc1e258238a1469add416bb3a5bd44a4c53dd04b7b9c4d0011183b4e3398 1043 kind=0
-module value value.wasm sha256:b04193047996ebab31965fa698b57337b2b9dc7e5fa8aa93afd336f45dff9e25 405 kind=2
-module meta.1 meta.1.wasm sha256:d6df76b361ca8bf1b012923400c92b59b3b98e462080e22efaca4f9c065144c5 636 kind=0
-module fn fn.wasm sha256:c07cf6d4f7fb3a47046e0c1048c1bc743ac9c7d609dd024983a0c37216acc9f6 3448 kind=1 arity=66
+module meta meta.wasm sha256:c7f00b70dd503df335086077e745bb1ab14a0bd60e35e52aabc9555cb6b5086e 1121 kind=0
+module value value.wasm sha256:fe967ed060d60c426cc653342680a67478211437bd1743c2172bd8f6bd91a39a 483 kind=2
+module meta.1 meta.1.wasm sha256:481e24712c957b5879e4662ee144871c73b4ab9b68299d8b541652a4e0e7f958 714 kind=0
+module fn fn.wasm sha256:f62a9ad92bf426b9b930b9a7db2f58782d67b3f62050708f5618a2471e943e1b 3573 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/batch-field-cols"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ leaf fn 20 "zipmap"
 leaf fn 21 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

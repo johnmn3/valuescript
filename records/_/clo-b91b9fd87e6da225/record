@@ -1,0 +1,10 @@
+vs-record 1
+name clo-b91b9fd87e6da225
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:a2da2b9aa3852c9541b1200a61bf9e02bff562be372e9956c3bf74b99db15f6a 129
+module clo-b91b9fd87e6da225 clo-b91b9fd87e6da225.wasm sha256:581000a596597fa5f8297f61531a5cd251088844a0cf394fe9f4ae1e7c385d2c 539 kind=1 cid=clo-b91b9fd87e6da225 capc=2 argc=1 arity=67
+leaf clo-b91b9fd87e6da225 0 "-pr-writer"
+leaf clo-b91b9fd87e6da225 1 "get"
+leaf clo-b91b9fd87e6da225 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

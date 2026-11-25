@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2398f662fbe81fdf
+source src/java/util/Random.vs
+span sha256:239f78ef80d9bf5829d5633de7dc81b2347b8c9f77d877b0711c0afd583d0454 377
+module clo-2398f662fbe81fdf clo-2398f662fbe81fdf.wasm sha256:d6174dfeef02690cd1319a6a5f2ea6d0786dc62db92ea6c526744f545db9bb3b 477 kind=1 cid=clo-2398f662fbe81fdf capc=1 argc=1 arity=66
+leaf clo-2398f662fbe81fdf 0 "\x02:seed"
+leaf clo-2398f662fbe81fdf 1 "assoc"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

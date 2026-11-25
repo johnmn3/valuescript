@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/write-collection!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:a3d385e5d0a5c48bda1ccbbf2d0e323b458b56b718fc0dba62ad445ee1c6732a 397
-module meta meta.wasm sha256:abe9306382115a17dae44c6d0da44441cb9a91d91c5315d88931b863aaf698f8 894 kind=0
-module fn fn.wasm sha256:5edd5721a2a9015c2535617a872aedfca56b11c5c3e563aa5ffd9e601e98b41a 759 kind=1 arity=67
+module meta meta.wasm sha256:87391f78f93b5055ad7c211eb6dd1b0980ba5379ead95c91e3528d6ff91f0ede 972 kind=0
+module fn fn.wasm sha256:6ac0c28b882c7b43016e96543662e081bc02d777e1e9815cb3fbafebd0355192 942 kind=1 arity=67
 leaf meta 0 "eve.codec/write-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,5 @@ leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 inline eve.deftype-proto.serialize/get-coll-writer
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

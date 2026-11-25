@@ -2,10 +2,10 @@ vs-record 1
 name eve.vec/vec-from-header
 source vendor/eve/src/eve/vec.cljc
 span sha256:ef34e157b3c34bb82851687043764946f460c2b410eaba52dd7b9a8b2711bb28 785
-order 1005127
-module value value.wasm sha256:a564b6efcf1bfa22da203c5acecba66eb10a4d9f9c70448aa52abd40ff610c83 397 kind=2
-module meta meta.wasm sha256:ba4584a3dcb00f0f23e7d56485b31a7cf31ddb5c4b026594398b6b17816eb2e9 620 kind=0
-module fn fn.wasm sha256:7b80afbafd9be796433a63ad43d97186b45498125b8a25774934ddd87afa4107 513 kind=1 arity=66
+order 1000000
+module value value.wasm sha256:d954d0b0875062c28f5f27d16e318c12f01475223bd4e638b0b2c468b51a5b1f 475 kind=2
+module meta meta.wasm sha256:761ce706ecd0276dbccf031a192b5bd30ca5dc74ccacd91f4d537473766620af 698 kind=0
+module fn fn.wasm sha256:103125268038eafba0928305502f1303e667047034dca1fd6ddefc6b67ebd6c5 639 kind=1 arity=66
 leaf value 0 "eve.vec/vec-from-header"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.vec/vec-from-header"
@@ -25,5 +25,5 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--163166450"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

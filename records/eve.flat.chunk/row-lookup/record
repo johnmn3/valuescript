@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/row-lookup
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9889de0b865e99241926c895598462149effc2c2c68d3b1aa00da48e8c6d9e15 206
-module meta meta.wasm sha256:1cdc8ab82f2954d14d86aa1c5a02d2a24c57431928ee335568b235b428a0b763 855 kind=0
-module value value.wasm sha256:92d5937c2c6a2287dba68dcca4c351ea86fc5f91b52bbbcfc0afe834c6ecd59f 399 kind=2
-module meta.1 meta.1.wasm sha256:dc2a2c4112b3c6a70e3e61b16226d2f83fa7fcc8bad12dcc510cc4a9574c26cd 624 kind=0
-module fn fn.wasm sha256:4e88bfef04451e0ad194cc6f8d2c49a41d5bc44c489db43379cc357074caa44f 8360 kind=1 arity=69
+module meta meta.wasm sha256:f9b7d0f8db4038d2cee24c83e0a7019923dc0f2a118db2ea05b33a2cdfbe4859 933 kind=0
+module value value.wasm sha256:f1f4fc202b2b35a0898b598782e3f4857dd87ec4de13389a10a3478b4efb6bc8 477 kind=2
+module meta.1 meta.1.wasm sha256:0eb5c4ac730d6f9b6cb8252e32eb7021c5b1570da765fe307acac26abf0866b2 702 kind=0
+module fn fn.wasm sha256:e098b60ace293de920354474514f2df5570d94bcf3a0c9a6ff67fa55c7204b67 8618 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/row-lookup"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -87,4 +87,4 @@ leaf fn 41 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 inline eve.flat.chunk/shape-index
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

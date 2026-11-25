@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/round-digits
 source src/java/lang/Double.vs
 span sha256:21a5827ccaf280ae8f893df33e8847afd593643de3dffafd6bfe60134ff77d6f 622
-order 1007049
-module fn fn.wasm sha256:ab6bc6b9069600097bf6d0f954b3bd18de544030b77b42251bfcb22d4839f400 1408 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:6989568e82db83fd287f8f6b566107bca9559e386ec89e335788398aa22c4dff 1557 kind=1 arity=66
 leaf fn 0 "clo-bec2c73010215b89"
 leaf fn 1 "int"
 leaf fn 2 "lookup-value"
@@ -20,4 +20,4 @@ leaf fn 12 "cons"
 leaf fn 13 "assoc"
 leaf fn 14 "java.lang.Double/digits-str"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

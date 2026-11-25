@@ -1,0 +1,13 @@
+vs-record 1
+name eve.atom/__form145
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module meta meta.wasm sha256:105f55d1dedfc38d55417854a4b773a37a498d95c2c5bff2cbfb0feaaebef844 566 kind=0
+leaf meta 0 "eve.atom/MmapAtomDomain"
+leaf meta 1 "lookup-value"
+leaf meta 2 "\x02:storage"
+leaf meta 3 "\x02:process-local"
+leaf meta 4 "zipmap"
+leaf meta 5 "eve.deftype.registry/register-host-type!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

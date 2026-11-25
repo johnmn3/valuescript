@@ -1,0 +1,14 @@
+vs-record 1
+name clo-56021b982b205445
+source src/java/util/Collections.vs
+span sha256:887f9adf900dcf71c2ada4eb3bf7db3b17e555a1e9d2d0e5de5bf08d6f102255 585
+module clo-56021b982b205445 clo-56021b982b205445.wasm sha256:6cb77bab97f0ce280a5af3dced735e1bd8087c82abda1d598124d8eab79db112 829 kind=1 cid=clo-56021b982b205445 capc=0 argc=1 arity=65
+leaf clo-56021b982b205445 0 "clo-7c69b898c0399280"
+leaf clo-56021b982b205445 1 "clo-572b04bc2feaa0c8"
+leaf clo-56021b982b205445 2 "clo-7f2f8abbb8433118"
+leaf clo-56021b982b205445 3 "clo-db4a187fc2212ee8"
+leaf clo-56021b982b205445 4 "clo-203aff59f3881578"
+leaf clo-56021b982b205445 5 "cons"
+leaf clo-56021b982b205445 6 "make-arity-fn"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

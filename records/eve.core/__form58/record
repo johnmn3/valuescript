@@ -1,68 +1,42 @@
 vs-record 1
 name eve.core/__form58
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:cd7e72c7507303c49d7c9301504669235eff17a66b9323c5108a751ec6c6c49c 196
-module meta meta.wasm sha256:f7df9096c2ae4c53af158918edc9613b8cffce37a7fc32bdae23e9630a8686db 435 kind=0
-module meta.1 meta.1.wasm sha256:58636d273baff16e0cd031d878958cd2bf325ea953a726aa56bf654b97a72f36 713 kind=0
-module meta.2 meta.2.wasm sha256:ca440ba60479b72ff80fe48d21c16842aee4ecf53a64ca18289aff707a84a713 691 kind=0
-module meta.3 meta.3.wasm sha256:d910e9a8fed75231311f6feb50f1c1cab25a83b09ad60d1f99fc171286418c41 439 kind=0
-module meta.4 meta.4.wasm sha256:6f74d31568ba96bfa809d88c1097fcced83e1c6574dc6fcf6422f2e90128a0cf 703 kind=0
-module meta.5 meta.5.wasm sha256:c4d3e9290fdd2cdf87eb2102c2ab9b54fdef928925c571dd08b129025de5bc5b 695 kind=0
-leaf meta 0 "eve.core/IAssociative"
+span sha256:561519d51568d9d00aa65311cb8deea912c9576d5dbfaba51ac3c8efbfdc94f7 130
+module meta meta.wasm sha256:ab47c8df425a062261e7427b6f8828dfe7bd0b8e2dfccac8eb4d87041fce1ede 510 kind=0
+module meta.1 meta.1.wasm sha256:78aa1f32e38e8528e9f2a2f8ffab3b076670f61078d57cadf97b5d2d5a330518 813 kind=0
+module meta.2 meta.2.wasm sha256:74d3ef3e709ecba63020fc9d57646cb2a7b86cd50e96b7c797fbfe341ca18029 514 kind=0
+module meta.3 meta.3.wasm sha256:3488050788b0bc6d79717992e44df573da07e39fa19c9c52961c828912081140 817 kind=0
+leaf meta 0 "eve.core/IKVReduce"
 leaf meta 1 "lookup-value"
 leaf meta 2 "nil"
 leaf meta 3 "vs.core/prog-h-proto-type!"
 leaf meta.1 0 "nil"
 leaf meta.1 1 "identity"
-leaf meta.1 2 "clo-4e0b67e17863eae3"
+leaf meta.1 2 "clo-243d95d9ab3ec1fc"
 leaf meta.1 3 "vs.core/rt-win-open"
 leaf meta.1 4 "vs.core/rt-win-q1"
 leaf meta.1 5 "vs.core/rt-win-q2"
-leaf meta.1 6 "eve.core/IAssociative"
+leaf meta.1 6 "eve.core/IKVReduce"
 leaf meta.1 7 "lookup-value"
-leaf meta.1 8 "clo-9a25fb4989a44251"
+leaf meta.1 8 "clo-fd7dc76819bf6271"
 leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.1 10 "-contains-key?"
+leaf meta.1 10 "-kv-reduce"
 leaf meta.1 11 "vs.core/prog-h-ptab-put!"
-leaf meta.2 0 "nil"
-leaf meta.2 1 "identity"
-leaf meta.2 2 "clo-a1555493ce296a6c"
-leaf meta.2 3 "vs.core/rt-win-open"
-leaf meta.2 4 "vs.core/rt-win-q1"
-leaf meta.2 5 "vs.core/rt-win-q2"
-leaf meta.2 6 "eve.core/IAssociative"
-leaf meta.2 7 "lookup-value"
-leaf meta.2 8 "clo-a98b1e63f9492bf1"
-leaf meta.2 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.2 10 "-assoc"
-leaf meta.2 11 "vs.core/prog-h-ptab-put!"
-leaf meta.3 0 "eve.core/IAssociative"
-leaf meta.3 1 "lookup-value"
-leaf meta.3 2 "default"
-leaf meta.3 3 "vs.core/prog-h-proto-type!"
-leaf meta.4 0 "default"
-leaf meta.4 1 "identity"
-leaf meta.4 2 "clo-396a2afeb6238ffc"
-leaf meta.4 3 "vs.core/rt-win-open"
-leaf meta.4 4 "vs.core/rt-win-q1"
-leaf meta.4 5 "vs.core/rt-win-q2"
-leaf meta.4 6 "eve.core/IAssociative"
-leaf meta.4 7 "lookup-value"
-leaf meta.4 8 "clo-9a25fb4989a44251"
-leaf meta.4 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.4 10 "-contains-key?"
-leaf meta.4 11 "vs.core/prog-h-ptab-put!"
-leaf meta.5 0 "default"
-leaf meta.5 1 "identity"
-leaf meta.5 2 "clo-c4474d17991eff77"
-leaf meta.5 3 "vs.core/rt-win-open"
-leaf meta.5 4 "vs.core/rt-win-q1"
-leaf meta.5 5 "vs.core/rt-win-q2"
-leaf meta.5 6 "eve.core/IAssociative"
-leaf meta.5 7 "lookup-value"
-leaf meta.5 8 "clo-a98b1e63f9492bf1"
-leaf meta.5 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.5 10 "-assoc"
-leaf meta.5 11 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf meta.2 0 "eve.core/IKVReduce"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "default"
+leaf meta.2 3 "vs.core/prog-h-proto-type!"
+leaf meta.3 0 "default"
+leaf meta.3 1 "identity"
+leaf meta.3 2 "clo-45625e65a775f104"
+leaf meta.3 3 "vs.core/rt-win-open"
+leaf meta.3 4 "vs.core/rt-win-q1"
+leaf meta.3 5 "vs.core/rt-win-q2"
+leaf meta.3 6 "eve.core/IKVReduce"
+leaf meta.3 7 "lookup-value"
+leaf meta.3 8 "clo-fd7dc76819bf6271"
+leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.3 10 "-kv-reduce"
+leaf meta.3 11 "vs.core/prog-h-ptab-put!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

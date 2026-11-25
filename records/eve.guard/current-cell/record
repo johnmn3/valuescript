@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/current-cell
 source vendor/eve/src/eve/guard.clj
 span sha256:86250dd4153b257056efcc8088de890e13f8c02927e731a74c0c897a51bfe911 46
-module meta meta.wasm sha256:523e0f0999616215dc09e8fc6f1d94d6069b23791fdbd5e327381ea0b773d74e 624 kind=0
-module fn fn.wasm sha256:c3e1d99616e986299e2d4231cead1a95e851c632050c972ac279890cba26583e 561 kind=1 arity=64
+module meta meta.wasm sha256:e375b11d1d4544edaa23d9a40fa482e2514c76137adc564874b164e5e6ae12c6 702 kind=0
+module fn fn.wasm sha256:9c201fb24df265d6647c6be3e08ae2183b307e615f0a05f3f3e16cc14837efc6 639 kind=1 arity=64
 leaf meta 0 "eve.guard/current-cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,4 +21,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:cell"
 leaf fn 3 "get"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

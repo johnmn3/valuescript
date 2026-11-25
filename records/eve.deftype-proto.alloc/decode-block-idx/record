@@ -1,9 +1,9 @@
 vs-record 1
 name eve.deftype-proto.alloc/decode-block-idx
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7e3a2ea349b60442b4502208f08f4b5c58faff0e2df09304f1ade95636c8c3d2 250
-module meta meta.wasm sha256:7cd8e3867694acd2847df18befde72a119f6a3d1f29f539557ab290ab0cdf862 880 kind=0
-module fn fn.wasm sha256:95a39fe8ec6bc715621f17a100cb1c2c08585a5eb60eab1a7f6962b5fb76abef 860 kind=1 arity=65
+span sha256:4e431e35752604cf59cae7304b1f7f4f782a49f5b099809621fe472e8c8c5466 309
+module meta meta.wasm sha256:4cc033c5913eee7649918cafa52c27b2a33e85dd799f5759424cb5accbb83280 1089 kind=0
+module fn fn.wasm sha256:d3c663efada944e476bb6446cacfc38bff304667bc3f3393d37a1f1531f90970 1356 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/decode-block-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,17 +13,21 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01decode-block-idx"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "Extract the block index from a slab-qualified offset.\x0a   Treats the offset as an unsigned 32-bit integer (handles sign-extended i32 reads)."
+leaf meta 9 "Extract the block index from a slab-qualified offset.\x0a   Treats the offset as an unsigned 32-bit integer (handles sign-extended i32 reads).\x0a   A primitive long on the JVM, as decode-class-idx."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01slab-offset"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/num-long"
-leaf fn 1 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/num-bnot"
-leaf fn 4 "vs.core/rt-lng-bits"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01long"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-ulong"
+leaf fn 5 "vs.core/num-long"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

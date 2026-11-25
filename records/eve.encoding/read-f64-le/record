@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/read-f64-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2ed4929ca536371a3f788979c37a8046fecb7fdd13e0d7abaad821f0cc4e9aac 59
-module meta meta.wasm sha256:78db471bdd3653965240edc19b50b76f17cd3ceaaa39ed7f5a4c2b1c489613aa 662 kind=0
-module fn fn.wasm sha256:0309d77d5a45bba549ee06df64144503e58fe8d0bc442336904003ad08374696 1812 kind=1 arity=66
+module meta meta.wasm sha256:7ef0a2eb5401e978e42be7d00dd7c085055be14bd74072765dfe0a9edbb8a43f 741 kind=0
+module fn fn.wasm sha256:99ab4b9794adba560d6c7f623f676c5ad335a718cc0b070731bab156db22516a 1971 kind=1 arity=66
 leaf meta 0 "eve.encoding/read-f64-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,13 +24,14 @@ leaf fn 2 "deref"
 leaf fn 3 "eve.encoding/CELL_BYTES"
 leaf fn 4 "mmap/reserve!"
 leaf fn 5 "reset!"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "mmap/u8!"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "mmap/f64"
+leaf fn 6 "vs.core/rt-scope-open-mark"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "mmap/u8!"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "mmap/f64"
 inline eve.encoding/bytes->cell
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

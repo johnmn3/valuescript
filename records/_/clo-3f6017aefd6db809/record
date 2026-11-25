@@ -1,0 +1,19 @@
+vs-record 1
+name clo-3f6017aefd6db809
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:50008a95430c32aa195746fe7898352d0823b1ce1b79edbcacafa982c82e9e17 1123
+module clo-3f6017aefd6db809 clo-3f6017aefd6db809.wasm sha256:f639b8e7569c2fcdaa4de01daad694b1a532391d64c175d3e40728e1819fdef3 1127 kind=1 cid=clo-3f6017aefd6db809 capc=2 argc=1 arity=67
+leaf clo-3f6017aefd6db809 0 "\x02:type-io"
+leaf clo-3f6017aefd6db809 1 "get"
+leaf clo-3f6017aefd6db809 2 "identity"
+leaf clo-3f6017aefd6db809 3 "clo-03992cab06389798"
+leaf clo-3f6017aefd6db809 4 "vs.core/rt-kvmap-own"
+leaf clo-3f6017aefd6db809 5 "reduce-kv"
+leaf clo-3f6017aefd6db809 6 "\x02:reader-active?"
+leaf clo-3f6017aefd6db809 7 "assoc-in"
+leaf clo-3f6017aefd6db809 8 "merge"
+leaf clo-3f6017aefd6db809 9 "lookup-value"
+leaf clo-3f6017aefd6db809 10 "update"
+leaf clo-3f6017aefd6db809 11 "\x02:type-key"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -3,7 +3,7 @@ name vs.interop/bases
 source src/vs/interop.vs
 span sha256:338dd55cf9a310d2ca17d445ab00126837c0b36077ca7d73d17369aed49b23e7 251
 order 1000000
-module fn fn.wasm sha256:11c5b186a336be48f17b79568b023b5a3f38a42bb32c15365a87274603b9f25f 849 kind=1 arity=65
+module fn fn.wasm sha256:0ad42a108bddb8c06893063df314a3d74e23bcfffb3e731cbb1b604ef835868f 947 kind=1 arity=65
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -17,4 +17,4 @@ leaf fn 9 "make-fn-value"
 leaf fn 10 "map"
 leaf fn 11 "seq"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

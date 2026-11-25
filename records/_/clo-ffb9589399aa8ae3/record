@@ -1,0 +1,19 @@
+vs-record 1
+name clo-ffb9589399aa8ae3
+source src/java/util/HashMap.vs
+span sha256:98336bb12e09830580b299c73b81f369216d4668f1b17016aaa535dd54ace436 498
+module clo-ffb9589399aa8ae3 clo-ffb9589399aa8ae3.wasm sha256:10c36ee0755bd4fee5b65cdb1420edf19d5233e54399010b1361336b643ee9b4 909 kind=1 cid=clo-ffb9589399aa8ae3 capc=1 argc=3 arity=68
+leaf clo-ffb9589399aa8ae3 0 "\x02:state"
+leaf clo-ffb9589399aa8ae3 1 "\x02:sorted"
+leaf clo-ffb9589399aa8ae3 2 "\x02:cmp"
+leaf clo-ffb9589399aa8ae3 3 "\x02:es"
+leaf clo-ffb9589399aa8ae3 4 "vs.core/rt-kvmap-own"
+leaf clo-ffb9589399aa8ae3 5 "\x02:m"
+leaf clo-ffb9589399aa8ae3 6 "\x02:ks"
+leaf clo-ffb9589399aa8ae3 7 "zipmap"
+leaf clo-ffb9589399aa8ae3 8 "identity"
+leaf clo-ffb9589399aa8ae3 9 "atom"
+leaf clo-ffb9589399aa8ae3 10 "\x02:vs-type"
+leaf clo-ffb9589399aa8ae3 11 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-64faabd3628a26ca
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-64faabd3628a26ca clo-64faabd3628a26ca.wasm sha256:4c34a5c314bf8c2ffbedbe0fb8596ae594b70837a0074746841ba0e755c447b8 716 kind=1 cid=clo-64faabd3628a26ca capc=0 argc=2 arity=66
+leaf clo-64faabd3628a26ca 0 "\x02:sio__"
+leaf clo-64faabd3628a26ca 1 "vs.core/prog-h-raw-get"
+leaf clo-64faabd3628a26ca 2 "\x02:offset__"
+leaf clo-64faabd3628a26ca 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-64faabd3628a26ca 4 "eve.vec/vec-conj-impl"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

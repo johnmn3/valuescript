@@ -1,0 +1,8 @@
+vs-record 1
+name clo-9a053bd4b3c75272
+source src/java/lang/Throwable.vs
+span sha256:62e3bc33d5b49c42735e03bddb04bf743ac349c2c08670bda062ad45c4f29232 418
+module clo-9a053bd4b3c75272 clo-9a053bd4b3c75272.wasm sha256:215000e8a6165717e5dd95744b3615941eb65dcf24d3d58633c71ea9fb8f57e0 621 kind=1 cid=clo-9a053bd4b3c75272 capc=1 argc=1 arity=66
+leaf clo-9a053bd4b3c75272 0 "conj"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,11 +1,9 @@
 vs-record 1
 name eve.flat-io/buf-off
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:ffde31122b193cb918a73a3d3f39ef7c21292882715f09c5392076fe09be7ea2 157
-module meta meta.wasm sha256:57894a879aa1ae68fbff375c27c63a04eacd3c504c740c96694c486815c82b41 744 kind=0
-module value value.wasm sha256:27e5096d2c84ace7e0de4c9c86e6a02552a59fc35d9299555b05b5bb690b3250 393 kind=2
-module meta.1 meta.1.wasm sha256:8f07238fa5d76d52394a1fee1a611354a64c65a14643ba0283cb149d9449c928 612 kind=0
-module fn fn.wasm sha256:76e9fefa70644d9a76881c03b335fe988d618a59f73d969263c25ec008ac7b71 362 kind=1 arity=66
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:b8c12634be187d22db8fb5024c88d719fee5ba1b4a3c6b445993b4ff428a42fd 113
+module meta meta.wasm sha256:c583618f831153e057a4b9ab03c0ffb09886eb8f89191983dd28c02a01ad18fa 822 kind=0
+module fn fn.wasm sha256:3cdfb94675e98e149b9f87223877e45a7974c2f357924a029da4b9bceb329ff8 4781 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,21 +21,29 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat-io/buf-off"
-leaf value 1 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat-io/buf-off"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat-io"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01buf-off"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "wOff"
-leaf fn 1 "vs.interop/invoke"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 0 "\x02:width"
+leaf fn 1 "get"
+leaf fn 2 "=="
+leaf fn 3 "\x02:p"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "\x02:b"
+leaf fn 7 "alength"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-max"
+leaf fn 11 "byte-array"
+leaf fn 12 "vs.core/rt-scope-open-mark"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "aget"
+leaf fn 17 "aset"
+leaf fn 18 "vs.core/rt-drop-own"
+leaf fn 19 "reset!"
+leaf fn 20 "vs.core/num-ubyte"
+leaf fn 21 "eve.flat-io/buf-u32"
+leaf fn 22 "vs.core/num-bnot"
+inline eve.flat-io/buf-u16
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

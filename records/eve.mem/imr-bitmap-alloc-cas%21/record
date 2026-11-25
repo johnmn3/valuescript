@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/imr-bitmap-alloc-cas!
 source vendor/eve/src/eve/mem.cljc
 span sha256:1d6bb5ea6a24e0c41d8d12beca1991649be7631fc24a92fd49e24f189a554d05 678
-module meta meta.wasm sha256:218eda96c25348ea748c8cf75de60bb167c2fb2d23a1ff875cc16140c319f1ca 911 kind=0
+module meta meta.wasm sha256:a91fb1dd89359075b56abd250e6a34a586ee14d9c0ea2c40d38bc369a2616338 989 kind=0
 module fn fn.wasm sha256:f58e945deafec6c798953f1797dc92b9c9d2a96b72b29242a016433abc07291a 2968 kind=1 arity=67
 leaf meta 0 "eve.mem/imr-bitmap-alloc-cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -36,4 +36,4 @@ leaf fn 10 "=="
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

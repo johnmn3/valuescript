@@ -1,0 +1,8 @@
+vs-record 1
+name clo-3442a0504999a04c
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:57fb894ffb027545f94ce7ea65632e6ecb3114dc10deb4dec4bc3ee4df2a7de0 102
+module clo-3442a0504999a04c clo-3442a0504999a04c.wasm sha256:0ef24b440e63108fbe86d30649e7beee0f9237932f9c5bef53c149b2118e77f3 494 kind=1 cid=clo-3442a0504999a04c capc=0 argc=2 arity=66
+leaf clo-3442a0504999a04c 0 "vs.core/num-equals"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/bigdec->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:7f93a89d1d0c01a7cdb62a7b31ebd22718f4cdc719d8d84b12836f08c600843d 344
-module meta meta.wasm sha256:a52391ebb8a68574afd25dbfc90bb3ce3a8eb0e49363a24576753ec9d2515c3c 887 kind=0
-module fn fn.wasm sha256:9700ab44a773a19201061192c4a4550b74b780b4cacb69f6ab1e012b0e29ade1 3378 kind=1 arity=65
+module meta meta.wasm sha256:09bc5c81962dd1bc9e0e49787597b23f9ec513037a93ef710028c774ce7424a9 965 kind=0
+module fn fn.wasm sha256:83bc792d600666f60442055bafb39c8492e4727f365fe998d881e669c91a6c28 3476 kind=1 arity=65
 leaf meta 0 "eve.codec/bigdec->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ inline eve.codec/put-i32-le!
 inline eve.codec/tagged
 inline eve.encoding/integer->twos
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

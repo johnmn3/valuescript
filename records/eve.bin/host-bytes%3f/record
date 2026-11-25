@@ -1,0 +1,28 @@
+vs-record 1
+name eve.bin/host-bytes?
+source vendor/eve/src/eve/bin.cljc
+span sha256:37c3a316a1a284e5accf94655890d5195800f1b4a1c62f4dbb3326715449cead 77
+module meta meta.wasm sha256:45a00c32686f9f2e11d4aac39c4e917539bcecd10035d76862a1fe12adb87499 772 kind=0
+module fn fn.wasm sha256:e57a97b6397f0f54ab11bb76cecb06726b5a37fde6eb2753e2b801068dcb1b2c 631 kind=1 arity=65
+leaf meta 0 "eve.bin/host-bytes?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-bytes?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "some?"
+leaf fn 1 "eve.bin/host-bytes-type"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.interop/type-of"
+leaf fn 4 "identical?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

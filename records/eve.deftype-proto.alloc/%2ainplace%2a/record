@@ -1,0 +1,24 @@
+vs-record 1
+name eve.deftype-proto.alloc/*inplace*
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:352be1fcf10a335618a32c9d86fc944281d038ec878447584acb42762ad7f26c 384
+module value value.wasm sha256:0767fcf3950013c4fdac8ff80884b6543d713a02b7ad5ff26884056bd733a604 485 kind=2
+module meta meta.wasm sha256:6ddcc090800cdd1a8aa6b000b28f584d5141b1a44e85649cf243d42f87d32e7b 1096 kind=0
+leaf value 0 "eve.deftype-proto.alloc/*inplace*"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.alloc/*inplace*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01*inplace*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:dynamic"
+leaf meta 9 "zipmap"
+leaf meta 10 "\x02:doc"
+leaf meta 11 "Bound by a redo-log commit attempt (eve.atom, jlog v2) to an atom of a set: each block an eve-deftype set! or cas!\x0a   writes in place is noted in it (note-write!), so a commit that wrote into a block it did not allocate takes the\x0a   forced fallback \xe2\x80\x94 a record carries the bytes of the commit's own new blocks, never of a block other values share."
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

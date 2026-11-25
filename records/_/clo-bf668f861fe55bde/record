@@ -1,0 +1,14 @@
+vs-record 1
+name clo-bf668f861fe55bde
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-bf668f861fe55bde clo-bf668f861fe55bde.wasm sha256:14cb9c387fbc2ea5cb52654654937f11a91bd3e2ccc0e2c87799ecf49720e7e8 543 kind=1 cid=clo-bf668f861fe55bde capc=0 argc=1 arity=65
+leaf clo-bf668f861fe55bde 0 "\x02:protocol"
+leaf clo-bf668f861fe55bde 1 "get"
+leaf clo-bf668f861fe55bde 2 "IEveRoot"
+leaf clo-bf668f861fe55bde 3 "IEveSio"
+leaf clo-bf668f861fe55bde 4 "set"
+leaf clo-bf668f861fe55bde 5 "name"
+leaf clo-bf668f861fe55bde 6 "contains?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

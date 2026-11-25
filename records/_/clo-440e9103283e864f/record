@@ -1,0 +1,26 @@
+vs-record 1
+name clo-440e9103283e864f
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-440e9103283e864f clo-440e9103283e864f.wasm sha256:624e4e4df2badb97853a4e15969c1005346e128044262f240ef6978c88ea9232 4629 kind=1 cid=clo-440e9103283e864f capc=0 argc=4 arity=68
+leaf clo-440e9103283e864f 0 "vs.core/rt-scope-open-mark"
+leaf clo-440e9103283e864f 1 "\x02:vs-lay--1267614709"
+leaf clo-440e9103283e864f 2 "vs.core/rt-slot-ref"
+leaf clo-440e9103283e864f 3 "\x02:regions"
+leaf clo-440e9103283e864f 4 "vs.core/rt-field"
+leaf clo-440e9103283e864f 5 "\x02:data-offsets"
+leaf clo-440e9103283e864f 6 "\x02:block-sizes"
+leaf clo-440e9103283e864f 7 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-440e9103283e864f 8 "lookup-value"
+leaf clo-440e9103283e864f 9 "vs.core/num-bnot"
+leaf clo-440e9103283e864f 10 "vs.core/rt-lng-bits"
+leaf clo-440e9103283e864f 11 "vs.core/num-ulong"
+leaf clo-440e9103283e864f 12 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf clo-440e9103283e864f 13 "aget"
+leaf clo-440e9103283e864f 14 "vs.core/num-mul"
+leaf clo-440e9103283e864f 15 "vs.core/num-add"
+leaf clo-440e9103283e864f 16 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf clo-440e9103283e864f 17 "vs.core/rt-ptab-call3"
+leaf clo-440e9103283e864f 18 "vs.core/num-long"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

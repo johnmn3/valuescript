@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9cb18682d26ce46f
+source src/vs/interop.vs
+span sha256:01cd69ee37fcf8761463920d0fb0af75f4c71b0214e1d7ec090026e60e94ccea 408
+module clo-9cb18682d26ce46f clo-9cb18682d26ce46f.wasm sha256:b6d5c50b93d50c4d824eee85e5c9e1707f274a11d4884279db8c17fcc5ca7b02 526 kind=1 cid=clo-9cb18682d26ce46f capc=0 argc=1 arity=65
+leaf clo-9cb18682d26ce46f 0 "str"
+leaf clo-9cb18682d26ce46f 1 "lookup-value"
+leaf clo-9cb18682d26ce46f 2 "\x02:st"
+leaf clo-9cb18682d26ce46f 3 "get"
+leaf clo-9cb18682d26ce46f 4 "deref"
+leaf clo-9cb18682d26ce46f 5 "\x02:parts"
+leaf clo-9cb18682d26ce46f 6 "apply"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

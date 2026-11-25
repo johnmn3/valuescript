@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/read-u32le
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:28466e752196d39266f3dce914b37aec22a04c3a76759b8055531a4cc51aab6d 152
-module meta meta.wasm sha256:dbfceb938e99514defe49afb8b9d43ec896283fa1acc0b19fe3fed87d68da6a2 725 kind=0
-module fn fn.wasm sha256:a809b8fb247fbf717465377acb051838f48fff09892edc85d19358c3c059239a 4507 kind=1 arity=66
+module meta meta.wasm sha256:aaf7c21e9681560bea06703fd70b6d2349673b6ec08c49a24eef5678677c582f 803 kind=0
+module fn fn.wasm sha256:e62a70030c3a908b1e482e30cd986b0dca8c17f24c3bbb000da4d49b49d3645d 4688 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/read-u32le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,12 +20,13 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "aget"
-leaf fn 2 "vs.core/num-bnot"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-mul"
-leaf fn 5 "vs.core/num-long"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-long"
 inline eve.hamt-util/ubyte
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

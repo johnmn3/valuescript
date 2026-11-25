@@ -1,0 +1,8 @@
+vs-record 1
+name clo-10f870a6e50cc391
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-10f870a6e50cc391 clo-10f870a6e50cc391.wasm sha256:051296b1e434a5146fafd67cc5a6ede38dbab06217bf564d6bcdb79ff14dedcf 485 kind=1 cid=clo-10f870a6e50cc391 capc=0 argc=2 arity=66
+leaf clo-10f870a6e50cc391 0 "java.lang.String/substring*"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

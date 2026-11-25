@@ -2,9 +2,9 @@ vs-record 1
 name eve.flat.chunk/register-type!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:47bbc72e1f5e292d1d88dbbdf8da37c7ab47a0ac93473d723495697eda861427 466
-module meta meta.wasm sha256:69430bf55abd1a4dd770fc41adac32bf173c0935bf6d434f645cc23e171e8125 1076 kind=0
-module fn fn.wasm sha256:267eed98d4f2d2c1af2e04cbcc4976db27e64c6c8b5122800e250b3bf4cf7b0a 380 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:b4fe6073b3723084e8ca09cc0fdd3902475d5c36bbc0a15e398e4cc454fade68 611 kind=1 arity=67
+module meta meta.wasm sha256:a988fa4592e9c2b71b273b6c558bccd059e076fa177fa9ff283578b500830ddf 1154 kind=0
+module fn fn.wasm sha256:19fa1c1b076960e12f135ec97b794f5fd1302b959db966fa236aeebf3bd29fe9 505 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:fe2f5cb01e8fa9e730deb7d919e8a0a4e92aa5e2a137532c95eb5d020f850a81 740 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/register-type!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,7 +30,7 @@ leaf fn.1 2 "vs.core/rt-win-q2"
 leaf fn.1 3 "eve.flat.chunk/type-registry"
 leaf fn.1 4 "lookup-value"
 leaf fn.1 5 "assoc"
-leaf fn.1 6 "eve.flat.chunk/fp-key"
-leaf fn.1 7 "vs.core/prog-h-state-swap-stmt4"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn.1 6 "vs.core/prog-h-state-swap-stmt4"
+inline eve.flat.chunk/fp-key
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,7 +2,6 @@ vs-record 1
 name clo-5accf5d4e155836c
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-order 19
 module clo-5accf5d4e155836c clo-5accf5d4e155836c.wasm sha256:5f886116d5cf7f781059ab7f6262107c633d6cfcd1285bf94352b64f8f8d4fa8 3094 kind=1 cid=clo-5accf5d4e155836c capc=0 argc=3 arity=67
 leaf clo-5accf5d4e155836c 0 "\x02:state"
 leaf clo-5accf5d4e155836c 1 "get"
@@ -32,4 +31,4 @@ leaf clo-5accf5d4e155836c 24 "apply"
 leaf clo-5accf5d4e155836c 25 "java.util.AbstractMap/-remove!"
 leaf clo-5accf5d4e155836c 26 "java.util.AbstractMap/-put!"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

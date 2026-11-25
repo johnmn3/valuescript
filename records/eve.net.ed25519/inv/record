@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/inv
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:b1204408c1c89c5b3e0d562983a208da54a510cb5d13d550f69bd04968cc0c2b 118
-module meta meta.wasm sha256:e50b3abb87fda4831782fe7c38a75021654be5e16a7c68fee6880440cfbbdc1d 697 kind=0
-module fn fn.wasm sha256:2c3d0dee1d57ef6b8f7aa8a20dcae429de7678297e039f2e08dbcd4520dbeafc 453 kind=1 arity=65
+module meta meta.wasm sha256:b0b63d9888ba5fd5b290a26da26ec35544c398cc2af28a7de991944c096ac7b9 775 kind=0
+module fn fn.wasm sha256:548fdab85ac4a9dcf7807e98cdf5a5b4afd6d0460d330ba9726867ef0e7715f3 575 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/inv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-ff8beff98528e7d3"
 leaf fn 1 "eve.net.ed25519/down"
 leaf fn 2 "reduce"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

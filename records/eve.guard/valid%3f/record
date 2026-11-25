@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/valid?
 source vendor/eve/src/eve/guard.clj
 span sha256:4f88ea61a70df4e66cf962736d941304f6d65a6ffc3e00f1334d8bf77da49f11 141
-module meta meta.wasm sha256:4250eb6ca384026a52ec7b4dd48f1b78b026e90c5f1b72c8135114b1f19aba15 719 kind=0
-module fn fn.wasm sha256:cb5529244bf85434a983744c9b1ce1f350345cdc42165b2f887583e7fce4cecb 1087 kind=1 arity=65
+module meta meta.wasm sha256:162b22edb60684844480fca60a6a87c052ad99fd05c82d29ad556df29c453f0d 797 kind=0
+module fn fn.wasm sha256:5cfb1e0c5735f469f85f0c41ae49d9fd05bd475b95d4bb1e273b9fd77ec5ac6f 1185 kind=1 arity=65
 leaf meta 0 "eve.guard/valid?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 3 "vs.core/rt-field"
 leaf fn 4 "deref"
 leaf fn 5 "\x02:parent"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

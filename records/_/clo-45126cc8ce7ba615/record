@@ -1,0 +1,8 @@
+vs-record 1
+name clo-45126cc8ce7ba615
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-45126cc8ce7ba615 clo-45126cc8ce7ba615.wasm sha256:f85ca2c7400137e71543f7aa9f78e6dac8ecef7e4c3b225ccfb47e8a59dbe418 432 kind=1 cid=clo-45126cc8ce7ba615 capc=0 argc=1 arity=65
+leaf clo-45126cc8ce7ba615 0 "str"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

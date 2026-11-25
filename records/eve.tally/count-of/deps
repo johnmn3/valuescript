@@ -1,6 +1,6 @@
 ==
 clojure.core/merge
-eve.deftype-proto.alloc/desc-of
+eve.deftype-proto.alloc/desc-row
 eve.tally/CDEAD
 eve.tally/F_PUB
 eve.tally/cnt

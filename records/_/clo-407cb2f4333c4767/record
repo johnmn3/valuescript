@@ -1,0 +1,10 @@
+vs-record 1
+name clo-407cb2f4333c4767
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8e0cd8641e4c7a4da93129196ed7f497e8b4d28701b3d143b2be83715f04b879 359
+module clo-407cb2f4333c4767 clo-407cb2f4333c4767.wasm sha256:74d0b5eadc9343ac97dd1dcfeab3bff8fc94b41b73baec7d9237aef03242e707 667 kind=1 cid=clo-407cb2f4333c4767 capc=0 argc=3 arity=67
+leaf clo-407cb2f4333c4767 0 "clo-379bc601e6721ad7"
+leaf clo-407cb2f4333c4767 1 "clo-a1940bb2598db38a"
+leaf clo-407cb2f4333c4767 2 "try-runtime"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

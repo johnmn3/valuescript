@@ -1,0 +1,8 @@
+vs-record 1
+name clo-245bdb27118760ea
+source vendor/eve/src/eve/array.cljc
+span sha256:cef89702e2ebcd3414a035c0101a983088dbc44bfc6d90dbb65bfe023cc044ad 465
+module clo-245bdb27118760ea clo-245bdb27118760ea.wasm sha256:a140ee4b4c4abb025d3c80e804a8f129766e31575807d494e16a186633e9a640 461 kind=1 cid=clo-245bdb27118760ea capc=0 argc=2 arity=66
+leaf clo-245bdb27118760ea 0 "nth"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

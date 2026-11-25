@@ -1,9 +1,9 @@
 vs-record 1
 name eve.vec/EveVector
 source vendor/eve/src/eve/vec.cljc
-span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
-module value value.wasm sha256:1f13a926ed658620c3829cc7928a8fad150cc9fa7197145ef219f2b094deb40b 409 kind=2
-module meta meta.wasm sha256:4016e757648b4596af86426f467e0dd051a635ab89b0ca97a3a3934aab81da29 404 kind=0
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module value value.wasm sha256:b8d49c105a854caf0f29b37f71a45dc9ba8247c79da4f15c1f4d474884a33101 487 kind=2
+module meta meta.wasm sha256:2448e52f1352fd5014b5b8f8b5c438c850dddd071327c3ff8d9ee021213e0388 482 kind=0
 leaf value 0 "eve.vec/EveVector"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -15,7 +15,6 @@ inline eve.core/-assoc-n
 inline eve.core/-conj
 inline eve.core/-hash
 inline eve.core/-nth
-inline eve.core/seq
 inline eve.core/sequential?
 inline eve.encoding/throw-index-out-of-bounds
 inline eve.platform/throw!
@@ -25,5 +24,5 @@ inline eve.vec/alloc-node!
 inline eve.vec/other-count
 inline eve.vec/other-nth
 inline eve.vec/root-digest-verdict
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

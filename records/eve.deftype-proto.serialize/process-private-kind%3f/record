@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.serialize/process-private-kind?
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:ae16d41a6d3b5c74961ec3ad9d8f79edc678c04aba348dfbc80747cd1179807e 152
-module meta meta.wasm sha256:1146eed9794aa00cfb868e157ee6ac11803cf44e52bef14974f50d56a3a0f187 821 kind=0
-module fn fn.wasm sha256:7cf4bce96e4bf3c14cc757a2c37fa71ce4d6ebb462ddaf51f143e20a0a99d9d4 470 kind=1 arity=65
+module meta meta.wasm sha256:f9b680fc32a5d5f643a1b301d7b4e834ad3c974f1edb7e604fc6204536a2dbba 899 kind=0
+module fn fn.wasm sha256:b7e58a43c0ea86921fd1cc7aad50ee013c9b9e95760cda09b6fc1d2c918fbeca 568 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/process-private-kind?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 0 "vs.core/num-int"
 leaf fn 1 "eve.deftype-proto.serialize/PROCESS_PRIVATE_KIND_MIN"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-ge"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

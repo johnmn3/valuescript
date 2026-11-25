@@ -1,0 +1,16 @@
+clojure.core/merge
+eve.atom/claim-live-slot!
+eve.atom/jlog-for-recovery
+eve.atom/jlog-replay!
+eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET
+eve.mem/-store-i32!
+eve.process/file-exists?
+eve.process/rename-file!
+list
+str
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/when-core

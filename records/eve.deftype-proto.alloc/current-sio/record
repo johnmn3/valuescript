@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/current-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:bccc738c98dd22ca365b16b4efe7b41de6d4dfdd99f83178adf33fb417713423 356
-module meta meta.wasm sha256:f9f3a4d4372d760a916cbc9e25d347886542753fd87a52322eca6f0b546670f2 989 kind=0
-module fn fn.wasm sha256:33b30925cccde16ec51fdf0ec4592d6ff444b010fe0d0d17409ab5ed0c86c0fe 679 kind=1 arity=64
+module meta meta.wasm sha256:7a33353387bba27892168bd58a2c4fc585cb014e413e7f488812abbaab622eff 1068 kind=0
+module fn fn.wasm sha256:8a9782ca7f65a112c48a27c61a2abb044d19ba62aaabf98fec59246f404e0bec 757 kind=1 arity=64
 leaf meta 0 "eve.deftype-proto.alloc/current-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 6 "ex-info"
 leaf fn 7 "throw-error"
 inline eve.deftype-proto.alloc/no-domain-context!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,9 +2,8 @@ vs-record 1
 name clo-ff8beff98528e7d3
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:b1204408c1c89c5b3e0d562983a208da54a510cb5d13d550f69bd04968cc0c2b 118
-order 1010906
-module clo-ff8beff98528e7d3 clo-ff8beff98528e7d3.wasm sha256:e7a1d763134e9b5e2aae2a09afe40cf74493482fa0fc6a281c41ebe26da555f2 605 kind=1 cid=clo-ff8beff98528e7d3 capc=1 argc=2 arity=67
+module clo-ff8beff98528e7d3 clo-ff8beff98528e7d3.wasm sha256:3705ba777e2696ced148d5aa0e0db84a7efbf8802b9ec54b860973389c471583 764 kind=1 cid=clo-ff8beff98528e7d3 capc=1 argc=2 arity=67
 leaf clo-ff8beff98528e7d3 0 "eve.net.ed25519/fmul"
 leaf clo-ff8beff98528e7d3 1 "vs.core/num-equals"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

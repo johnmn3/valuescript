@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a9c640decc132a55
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-a9c640decc132a55 clo-a9c640decc132a55.wasm sha256:ae7cf37bc4028409889bb4e73f52918a8687fc69e5dabfa077028e9781be77e6 769 kind=1 cid=clo-a9c640decc132a55 capc=0 argc=1 arity=65
+leaf clo-a9c640decc132a55 0 "\x02:vs-lay--96311099"
+leaf clo-a9c640decc132a55 1 "vs.core/rt-slot-ref"
+leaf clo-a9c640decc132a55 2 "\x02:schema"
+leaf clo-a9c640decc132a55 3 "vs.core/rt-field"
+leaf clo-a9c640decc132a55 4 "\x02:field-keys"
+leaf clo-a9c640decc132a55 5 "get"
+leaf clo-a9c640decc132a55 6 "eve.core/ICounted--vs-t--count"
+leaf clo-a9c640decc132a55 7 "lookup-value"
+leaf clo-a9c640decc132a55 8 "vs.core/rt-ptab-call1"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

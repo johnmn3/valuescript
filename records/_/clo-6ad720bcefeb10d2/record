@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6ad720bcefeb10d2
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-6ad720bcefeb10d2 clo-6ad720bcefeb10d2.wasm sha256:379483e3dcce3ccd10d89966ac553bd551e37cbcfc294178402d1cded2b5011d 754 kind=1 cid=clo-6ad720bcefeb10d2 capc=0 argc=1 arity=65
+leaf clo-6ad720bcefeb10d2 0 "java.util.UUID/-words"
+leaf clo-6ad720bcefeb10d2 1 "nth"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

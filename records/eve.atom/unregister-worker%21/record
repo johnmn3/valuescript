@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/unregister-worker!
 source vendor/eve/src/eve/atom.cljc
 span sha256:97e324d47f87c9268bc30e4006989d326c8989407b90d66c55d45113734800a1 86
-module meta meta.wasm sha256:7f6f092f2235376ca3b01f742370a893c6daf2c051f1bcad00817a8b8ee4c904 675 kind=0
-module fn fn.wasm sha256:7657e970707b5cfe219f6f50d3dc12fb09878a31c03daee293b390323709a800 1054 kind=1 arity=66
+module meta meta.wasm sha256:b523a327a2bb9eaa4749dc409655265780a779bd2ffc5273294e817c0d266cd3 754 kind=0
+module fn fn.wasm sha256:e248fd5785dcf85e21a38c58690065efe0c0c37d1964ec823a4b501a49fb2877 1179 kind=1 arity=66
 leaf meta 0 "eve.atom/unregister-worker!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 10 "eve.deftype-proto.data/OFFSET_WS_STATUS"
 leaf fn 11 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
 inline eve.atom/mmap-release-slot!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

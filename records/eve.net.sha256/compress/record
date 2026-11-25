@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/compress
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:89a82c447c37a0a25fbb79887a706380d242ae8468039bb2eafe9f619d1bb87a 644
-module meta meta.wasm sha256:7a11a127ba2665ff5b79953bab7131400210a1e0847ce1ec9da24f0c2f9db71a 719 kind=0
-module fn fn.wasm sha256:31b779c1666a9d220240bbc6610eaaed54a58be4e1f1d59bb4bdcf5400b7125b 710 kind=1 arity=66
+module meta meta.wasm sha256:88a088e0ecda60b77c93e35ee8d2edfcc155fc7a39e78f83dc921ecf43177be6 797 kind=0
+module fn fn.wasm sha256:42a1e0ec09a1e1c2a8aa641c92656c84f284c563e12162b648ede32d350ce01e 859 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/compress"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 4 "eve.net.sha256/add"
 leaf fn 5 "make-fn-value"
 leaf fn 6 "make-variadic-fn"
 leaf fn 7 "mapv"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,30 @@
+vs-record 1
+name clo-63f4604fc11115d9
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
+module clo-63f4604fc11115d9 clo-63f4604fc11115d9.wasm sha256:cb328cb528cb2781d618e15bc32cf2ed7b3fcdd8634f4a723f9c2f83ebcc9cd0 1847 kind=1 cid=clo-63f4604fc11115d9 capc=0 argc=2 arity=66
+leaf clo-63f4604fc11115d9 0 "\x02:vs-lay--1333778344"
+leaf clo-63f4604fc11115d9 1 "vs.core/rt-slot-ref"
+leaf clo-63f4604fc11115d9 2 "\x02:parent"
+leaf clo-63f4604fc11115d9 3 "vs.core/rt-field"
+leaf clo-63f4604fc11115d9 4 "\x02:idx"
+leaf clo-63f4604fc11115d9 5 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf clo-63f4604fc11115d9 6 "lookup-value"
+leaf clo-63f4604fc11115d9 7 "vs.core/rt-ptab-call1"
+leaf clo-63f4604fc11115d9 8 "nth"
+leaf clo-63f4604fc11115d9 9 "get"
+leaf clo-63f4604fc11115d9 10 "vs.core/num-ge"
+leaf clo-63f4604fc11115d9 11 "vs.core/num-lt"
+leaf clo-63f4604fc11115d9 12 "eve.core/ICounted--vs-t--count"
+leaf clo-63f4604fc11115d9 13 "Index out of bounds: "
+leaf clo-63f4604fc11115d9 14 "cons"
+leaf clo-63f4604fc11115d9 15 "seq-rest"
+leaf clo-63f4604fc11115d9 16 "vs.interop/java-str"
+leaf clo-63f4604fc11115d9 17 "\x02:eve/index-out-of-bounds"
+leaf clo-63f4604fc11115d9 18 "zipmap"
+leaf clo-63f4604fc11115d9 19 "ex-info"
+leaf clo-63f4604fc11115d9 20 "throw-error"
+leaf clo-63f4604fc11115d9 21 "eve.array/IEveArray--vs-t--aget"
+leaf clo-63f4604fc11115d9 22 "vs.core/rt-ptab-call2"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

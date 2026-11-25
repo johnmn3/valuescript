@@ -3,7 +3,7 @@ name vs.interop/register-class!
 source src/vs/interop.vs
 span sha256:ebe790efa37f85d342f2096fa3d699cdcdfa646c1221f08dbc2172b9b31d4cc1 879
 order 1000000
-module fn fn.wasm sha256:e1f1f0a5359dde717082103562ea82a48686a6216360144aa52ef429d79e2c5b 813 kind=1 arity=66
+module fn fn.wasm sha256:0b8c8ab6357a4f526f0124e75dd1c6fe3bbf042261b1d7a391849a2862d59506 964 kind=1 arity=66
 leaf fn 0 "vs.core/rt-win-open"
 leaf fn 1 "vs.core/rt-win-q1"
 leaf fn 2 "vs.core/rt-win-q2"
@@ -19,5 +19,5 @@ leaf fn 11 "vs.interop/-calls"
 leaf fn 12 "\x02:vs-type"
 leaf fn 13 "java.lang.Class"
 leaf fn 14 "\x02:name"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

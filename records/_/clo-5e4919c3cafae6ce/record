@@ -1,0 +1,8 @@
+vs-record 1
+name clo-5e4919c3cafae6ce
+source src/clojure/lang/Symbol.vs
+span sha256:66ad83f5eda13c0dad3ffad85b0449790aedf6be5b070debb926e9872e856731 679
+module clo-5e4919c3cafae6ce clo-5e4919c3cafae6ce.wasm sha256:00c2d6ce912d65b6b1e1184ced7fad811c53a7ae96fd8199e5137cd12406314c 433 kind=1 cid=clo-5e4919c3cafae6ce capc=0 argc=1 arity=65
+leaf clo-5e4919c3cafae6ce 0 "name"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

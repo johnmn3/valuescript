@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Long/bitCount
 source src/java/lang/Long.vs
 span sha256:750a630236a6529aac63de4540b1ed5507398348d29c93bef53a2dd9e494d892 366
-order 1007232
-module fn fn.wasm sha256:feb60504e0c2ab258e08d20d1468a3fb21feb1c642062b74f26fe5053ac39f0d 2718 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:3189c2a7c2ab9e8c8a91400599d01a7ed0c31d3aeede8c907ffd06b2b1b3b958 2816 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -27,4 +27,4 @@ leaf fn 19 "less-than"
 leaf fn 20 "values-not-equal"
 leaf fn 21 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/set-foreign-policy!
 source vendor/eve/src/eve/atom.cljc
 span sha256:98631403dacef9ee05ceffd02777480e45bd8c53385e311c413ae740fbf74e75 405
-module meta meta.wasm sha256:800fd63f177c72b50b5bf4c4233a384d823d81d3119dc5838155e83889a3e615 991 kind=0
-module fn fn.wasm sha256:edd14e23a366e7fedd14dad62d80273a0a2756d8348e6ee5d271d8d7a1eb77bf 1121 kind=1 arity=66
+module meta meta.wasm sha256:d6250ca52b2e794f40e62a64adf725eabc28317fc68c786a40ca303faca5e391 1069 kind=0
+module fn fn.wasm sha256:61c849cdd72f2882dee4eef41f56e11faedbe1b5b61c64fca4dd3b60d30f22fd 1246 kind=1 arity=66
 leaf meta 0 "eve.atom/set-foreign-policy!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ leaf fn 20 "get"
 leaf fn 21 "reset!"
 inline eve.atom/atom-domain-state
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

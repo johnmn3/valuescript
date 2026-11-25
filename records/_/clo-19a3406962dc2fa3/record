@@ -1,0 +1,13 @@
+vs-record 1
+name clo-19a3406962dc2fa3
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
+module clo-19a3406962dc2fa3 clo-19a3406962dc2fa3.wasm sha256:3c138a166b001def6fb8c08098c9bd7d01973d5c190e9b7b261439eab5904d1e 902 kind=1 cid=clo-19a3406962dc2fa3 capc=0 argc=1 arity=65
+leaf clo-19a3406962dc2fa3 0 "vector?"
+leaf clo-19a3406962dc2fa3 1 "eve.types/bind-names"
+leaf clo-19a3406962dc2fa3 2 "seq?"
+leaf clo-19a3406962dc2fa3 3 "first"
+leaf clo-19a3406962dc2fa3 4 "symbol?"
+leaf clo-19a3406962dc2fa3 5 "name"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

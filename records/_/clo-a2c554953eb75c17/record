@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a2c554953eb75c17
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:eac044192ac24722e87840ee147c6a9730b17ec111155759bf0ff5a114f6e782 88
+module clo-a2c554953eb75c17 clo-a2c554953eb75c17.wasm sha256:2e6599e9e970562aa5edb0f595e6cb3fbc6eadbcbbdd99e56dc132c3cdd53b9c 432 kind=1 cid=clo-a2c554953eb75c17 capc=0 argc=1 arity=65
+leaf clo-a2c554953eb75c17 0 "seq"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-fd6126b1e34e32ff
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-fd6126b1e34e32ff clo-fd6126b1e34e32ff.wasm sha256:74d4527e9111881d16b52c46c26f5c324635b517c020c039f9a666138f6d22db 492 kind=1 cid=clo-fd6126b1e34e32ff capc=0 argc=2 arity=66
+leaf clo-fd6126b1e34e32ff 0 "eve.deftype-proto.alloc/ctx-alloc!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

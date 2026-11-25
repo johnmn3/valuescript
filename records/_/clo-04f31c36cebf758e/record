@@ -1,0 +1,24 @@
+vs-record 1
+name clo-04f31c36cebf758e
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-04f31c36cebf758e clo-04f31c36cebf758e.wasm sha256:bba9f99306ca090e4634e398bc790eb1c0d60f0aa09a8ab0495f67f07096c002 1153 kind=1 cid=clo-04f31c36cebf758e capc=0 argc=2 arity=66
+leaf clo-04f31c36cebf758e 0 "\x02:length"
+leaf clo-04f31c36cebf758e 1 "vs.core/prog-h-raw-get"
+leaf clo-04f31c36cebf758e 2 "vs.core/num-ge"
+leaf clo-04f31c36cebf758e 3 "vs.core/num-lt"
+leaf clo-04f31c36cebf758e 4 "eve.obj.impl/ObjArrayRow--vs-shape"
+leaf clo-04f31c36cebf758e 5 "lookup-value"
+leaf clo-04f31c36cebf758e 6 "\x02:vs-lay--1333778344"
+leaf clo-04f31c36cebf758e 7 "vs.core/rt-struct-alloc-t"
+leaf clo-04f31c36cebf758e 8 "vs.core/rt-struct-set-mut"
+leaf clo-04f31c36cebf758e 9 "Index out of bounds: "
+leaf clo-04f31c36cebf758e 10 "cons"
+leaf clo-04f31c36cebf758e 11 "seq-rest"
+leaf clo-04f31c36cebf758e 12 "vs.interop/java-str"
+leaf clo-04f31c36cebf758e 13 "\x02:eve/index-out-of-bounds"
+leaf clo-04f31c36cebf758e 14 "zipmap"
+leaf clo-04f31c36cebf758e 15 "ex-info"
+leaf clo-04f31c36cebf758e 16 "throw-error"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

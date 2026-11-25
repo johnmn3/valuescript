@@ -1,0 +1,8 @@
+vs-record 1
+name clo-a721b11622fdf699
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-a721b11622fdf699 clo-a721b11622fdf699.wasm sha256:238adff2b9cd84a7d910b6e12d60369820d8346dc82d594101692ef10011e98c 456 kind=1 cid=clo-a721b11622fdf699 capc=0 argc=1 arity=65
+leaf clo-a721b11622fdf699 0 "java.util.Random/-next!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

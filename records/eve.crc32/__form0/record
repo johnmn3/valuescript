@@ -1,0 +1,14 @@
+vs-record 1
+name eve.crc32/__form0
+source vendor/eve/src/eve/crc32.cljc
+span sha256:87e71ef6408c984593a9a3fed5433166075b108528eaf8e24880ffdd29836924 961
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:1068e60461733e2925eacb01a3c8309f5cdc62eea3c218495d7e3d801d018485 598 kind=0
+leaf meta.1 0 "eve.crc32"
+leaf meta.1 1 "i32 eve.int32"
+leaf meta.1 2 "unsigned-bit-shift-right aget"
+leaf meta.1 3 "aget eve.host/aget unsigned-bit-shift-right eve.host/unsigned-bit-shift-right"
+leaf meta.1 4 ""
+leaf meta.1 5 "vs.core/prog-h-ns-load!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

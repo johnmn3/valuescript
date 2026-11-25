@@ -1,9 +1,9 @@
 vs-record 1
 name eve.map/hamt-get-view
 source vendor/eve/src/eve/map.cljc
-span sha256:b15a77f8138e461ba7318e10cdc282db5939ec634cacc45b8814a6268fb1b644 3328
-module meta meta.wasm sha256:3a8244c8c5e73e1c5116b29323f57e627d0133bd6fdd6a68bfa2a4ce42f1ddf1 1151 kind=0
-module fn fn.wasm sha256:19915702b48c287961475f8d5f0b0d0dde9a262c159990ef753482a45d5371cf 112441 kind=1 arity=68
+span sha256:e00dae16219d8fa6784fc2e7ae166c1fe49c83b03ce4a7a488ce08eb9047db17 3604
+module meta meta.wasm sha256:aca106c16c0774a21686adf93efbead99bddaa6472cd2eba52a64dbf44e692cf 1229 kind=0
+module fn fn.wasm sha256:3641a1b7ddf12266fae8bb0bcc9e469f3c81be664d4bddbc84f59dc89cabee40 124914 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-view"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,40 +43,46 @@ leaf fn 12 "vs.core/rt-slot-ref"
 leaf fn 13 "\x02:inner"
 leaf fn 14 "vs.core/rt-field"
 leaf fn 15 "identity"
-leaf fn 16 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
-leaf fn 17 "vs.core/num-bnot"
-leaf fn 18 "\x02:vs-lay--1267614709"
-leaf fn 19 "\x02:regions"
-leaf fn 20 "vs.core/num-int"
-leaf fn 21 "aget"
-leaf fn 22 "eve.mem/IHeapBytes--vs-t--heap-bytes"
-leaf fn 23 "vs.core/rt-ptab-call1"
-leaf fn 24 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
-leaf fn 25 "\x02:data-offsets"
-leaf fn 26 "\x02:block-sizes"
-leaf fn 27 "vs.core/num-mul"
-leaf fn 28 "vs.core/num-add"
-leaf fn 29 "vs.core/num-ulong"
-leaf fn 30 "eve.map/hamt-get-words"
-leaf fn 31 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
-leaf fn 32 "vs.core/rt-ptab-call2"
-leaf fn 33 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
-leaf fn 34 "vs.core/num-uadd-int"
-leaf fn 35 "vs.core/num-bor"
-leaf fn 36 "vs.core/num-uint"
-leaf fn 37 "eve.map/NODE_HEADER_SIZE"
-leaf fn 38 "vs.core/num-dec"
-leaf fn 39 "vs.core/num-sub"
-leaf fn 40 "eve.map/SHIFT_STEP"
-leaf fn 41 "eve.map/kv-pos-parts"
-leaf fn 42 "alength"
-leaf fn 43 "vs.core/num-lt"
-leaf fn 44 "vs.core/num-inc"
-leaf fn 45 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 46 "vs.core/rt-ptab-call3"
-leaf fn 47 "eve.codec/eve-bytes->value"
-leaf fn 48 "eve.map/COLLISION_HEADER_SIZE"
-leaf fn 49 "vs.core/num-ge"
+leaf fn 16 "vs.core/rt-scope-open-mark"
+leaf fn 17 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 18 "vs.core/num-bnot"
+leaf fn 19 "\x02:vs-lay--1267614709"
+leaf fn 20 "\x02:regions"
+leaf fn 21 "vs.core/num-int"
+leaf fn 22 "aget"
+leaf fn 23 "eve.mem/IHeapBytes--vs-t--heap-bytes"
+leaf fn 24 "vs.core/rt-ptab-call1"
+leaf fn 25 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf fn 26 "\x02:data-offsets"
+leaf fn 27 "\x02:block-sizes"
+leaf fn 28 "vs.core/num-mul"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "vs.core/num-ulong"
+leaf fn 31 "eve.map/hamt-get-words"
+leaf fn 32 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
+leaf fn 33 "vs.core/rt-ptab-call2"
+leaf fn 34 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf fn 35 "vs.core/num-uadd-int"
+leaf fn 36 "vs.core/num-bor"
+leaf fn 37 "vs.core/num-uint"
+leaf fn 38 "eve.map/NODE_HEADER_SIZE"
+leaf fn 39 "vs.core/num-dec"
+leaf fn 40 "vs.core/num-sub"
+leaf fn 41 "eve.map/SHIFT_STEP"
+leaf fn 42 "eve.map/kv-pos-parts"
+leaf fn 43 "alength"
+leaf fn 44 "vs.core/num-lt"
+leaf fn 45 "vs.core/num-inc"
+leaf fn 46 "vs.core/num-ge"
+leaf fn 47 "eve.deftype-proto.alloc/node-u8"
+leaf fn 48 "eve.bin/Bin--vs-shape"
+leaf fn 49 "\x02:vs-lay-1414753326"
+leaf fn 50 "vs.core/rt-struct-alloc-t"
+leaf fn 51 "vs.core/rt-struct-set-mut"
+leaf fn 52 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 53 "vs.core/rt-ptab-call3"
+leaf fn 54 "eve.codec/eve-bytes->value"
+leaf fn 55 "eve.map/COLLISION_HEADER_SIZE"
 inline eve.deftype-proto.alloc/node-view
 inline eve.deftype-proto.alloc/parts-bytes
 inline eve.deftype-proto.alloc/parts-bytes-equal?
@@ -85,9 +91,10 @@ inline eve.deftype-proto.alloc/parts-u8
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
+inline eve.map/bin-at
 inline eve.map/bytes-length
 inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off
 inline eve.map/kv-data-start-off
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

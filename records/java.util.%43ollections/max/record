@@ -2,10 +2,10 @@ vs-record 1
 name java.util.Collections/max
 source src/java/util/Collections.vs
 span sha256:bec249e65dcd67767f0a765e1b678693222d9582c4d1201539db6a986122e01d 64
-order 1007367
-module fn fn.wasm sha256:5e6e400aedbe6e9218b934ee3f3068850a45f040db3fe0b0b109b752016ac277 383 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:faaecb349300179eb44c5ca2b99e9f9a08d8e2604377125e084148dd4a57f9a2 367 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:5575314fbe264f563c7edb397b10749ff2c3f97195b6f23bb249ddec8073396c 481 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5a8d5e6b9a2eae471eb2bc703eed08fa7b2968f1e6006efb24ae382182c7ef85 492 kind=1 arity=66
 leaf fn 0 "java.util.Collections/-extreme"
 leaf fn.1 0 "java.util.Collections/-extreme"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

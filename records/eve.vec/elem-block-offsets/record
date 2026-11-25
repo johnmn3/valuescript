@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/elem-block-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:6783ae78168d60d1dd4f059570cbf84f104fdc59450bfdd605edf6419e1b5b1e 1131
-module meta meta.wasm sha256:92c7acea91fb1a315460018a47d78c396aeaf7ae63937fa47dedf962f5ac127b 813 kind=0
-module fn fn.wasm sha256:550ce0a210b10003a1a93529dbf3da229573fca36a1811ffe82c182e450e731d 1793 kind=1 arity=65
+module meta meta.wasm sha256:7ddbb5d4053028e88dda08f0fc95ebf012e02e057ddc735e7af2edd8e25064fb 891 kind=0
+module fn fn.wasm sha256:eabfb0ed0a29745a41806df172bbdd0216a82b26dfd0529c0c256493f1748fee 1933 kind=1 arity=65
 leaf meta 0 "eve.vec/elem-block-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/tail-offset-calc
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6a226f0f39bd1d56
+source vendor/eve/src/eve/deftype_proto/type_io.cljc
+span sha256:6235716378a65c53391199b3f1fcee1eed7ac627d6d7457dcb556f8a7e9dda61 2056
+module clo-6a226f0f39bd1d56 clo-6a226f0f39bd1d56.wasm sha256:2b01cbe5e17effd683704d22a28580b5292f91e3b89acf9d9f2a6fe21ad91d63 450 kind=1 cid=clo-6a226f0f39bd1d56 capc=0 argc=1 arity=65
+leaf clo-6a226f0f39bd1d56 0 "name"
+leaf clo-6a226f0f39bd1d56 1 "keyword"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

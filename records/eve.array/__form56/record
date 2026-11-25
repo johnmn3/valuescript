@@ -1,11 +1,12 @@
 vs-record 1
 name eve.array/__form56
 source vendor/eve/src/eve/array.cljc
-span sha256:4bdf26b35c2f296cc40262daa81643288d00fac9f3f6e0e3d0705c23cdfef637 99
-module meta meta.wasm sha256:938e95775915b9483305df77d1360c3ebda5494208f171b0bf9097058251e3cf 446 kind=0
-leaf meta 0 "\x02:array"
-leaf meta 1 "clo-43aa41cbbd20bfd9"
-leaf meta 2 "eve.codec/register-collection-writer!"
-inline eve.array/write-host-array!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+span sha256:3eacaf3651497ce9a36bfb63bdaa5521dcc990b860ab590fe9ad40789a58a6d3 110
+module meta meta.wasm sha256:3cbe58160d5480298b309b5ebb0f47c5b6c0a684311c849f7f25c287d5058c87 609 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/EVE_ARRAY_SLAB_TYPE_ID"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.array/eve-array-from-offset"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-type-constructor!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,10 +2,10 @@ vs-record 1
 name eve.array/-update-elem!
 source vendor/eve/src/eve/array.cljc
 span sha256:13b68f870fd34063fe89b0679c5e907e14e3ace1d18b67e462989e4979af6ff6 605
-order 1010257
-module fn fn.wasm sha256:e9414eafe55cf949d13265f86b799d8c91f6354909e39672792fccb237086d63 425 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:17ab455955d12149057c32f249db6198e9ef3b43190730c3008e15faf26f8fe5 585 kind=1 arity=67
 leaf fn 0 "eve.array/IEveArray--vs-t--update-elem!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

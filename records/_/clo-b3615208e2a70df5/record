@@ -1,0 +1,36 @@
+vs-record 1
+name clo-b3615208e2a70df5
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-b3615208e2a70df5 clo-b3615208e2a70df5.wasm sha256:b1ba03fcc31625ae79bca73df4af0fe36b45138690396998ea81c7330af8b2fc 5981 kind=1 cid=clo-b3615208e2a70df5 capc=0 argc=2 arity=66
+leaf clo-b3615208e2a70df5 0 "\x02:sio__"
+leaf clo-b3615208e2a70df5 1 "vs.core/prog-h-raw-get"
+leaf clo-b3615208e2a70df5 2 "\x02:offset__"
+leaf clo-b3615208e2a70df5 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-b3615208e2a70df5 4 "vs.core/num-integer?"
+leaf clo-b3615208e2a70df5 5 "vs.core/num-ge"
+leaf clo-b3615208e2a70df5 6 "vs.core/num-lt"
+leaf clo-b3615208e2a70df5 7 "vs.core/rt-lng-bits"
+leaf clo-b3615208e2a70df5 8 "=="
+leaf clo-b3615208e2a70df5 9 "eve.list/NODE_VLEN_OFFSET"
+leaf clo-b3615208e2a70df5 10 "lookup-value"
+leaf clo-b3615208e2a70df5 11 "number?"
+leaf clo-b3615208e2a70df5 12 "vs.core/num-bnot"
+leaf clo-b3615208e2a70df5 13 "vs.core/num-mul"
+leaf clo-b3615208e2a70df5 14 "vs.core/num-add"
+leaf clo-b3615208e2a70df5 15 "mmap/i32"
+leaf clo-b3615208e2a70df5 16 "mmap/load-i32"
+leaf clo-b3615208e2a70df5 17 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-b3615208e2a70df5 18 "eve.list/NODE_VDATA_OFFSET"
+leaf clo-b3615208e2a70df5 19 "byte-array"
+leaf clo-b3615208e2a70df5 20 "mmap/u8"
+leaf clo-b3615208e2a70df5 21 "vs.core/num-ubyte"
+leaf clo-b3615208e2a70df5 22 "vs.core/rt-store!"
+leaf clo-b3615208e2a70df5 23 "vs.core/rt-acc-set"
+leaf clo-b3615208e2a70df5 24 "aset"
+leaf clo-b3615208e2a70df5 25 "vs.core/num-inc"
+leaf clo-b3615208e2a70df5 26 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-b3615208e2a70df5 27 "eve.codec/eve-bytes->value"
+leaf clo-b3615208e2a70df5 28 "eve.list/NODE_NEXT_OFFSET"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

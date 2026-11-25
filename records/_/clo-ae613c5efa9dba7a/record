@@ -1,0 +1,19 @@
+vs-record 1
+name clo-ae613c5efa9dba7a
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:35d6ba97536e39f2a00820c2f2c1e664f7ca89d237c9259aa98e26bf9baf76e9 978
+module clo-ae613c5efa9dba7a clo-ae613c5efa9dba7a.wasm sha256:fafc5e2e69b1fcba25ea7e61c58839364ebe51cf8814878f33e0aa9ba0ceb421 1130 kind=1 cid=clo-ae613c5efa9dba7a capc=2 argc=1 arity=67
+leaf clo-ae613c5efa9dba7a 0 "nth"
+leaf clo-ae613c5efa9dba7a 1 "\x02:methods"
+leaf clo-ae613c5efa9dba7a 2 "mapcat"
+leaf clo-ae613c5efa9dba7a 3 "clo-d4682e3854f163f5"
+leaf clo-ae613c5efa9dba7a 4 "some"
+leaf clo-ae613c5efa9dba7a 5 "\x01java.lang.Object"
+leaf clo-ae613c5efa9dba7a 6 "vs.core/num-equals"
+leaf clo-ae613c5efa9dba7a 7 "\x01Object"
+leaf clo-ae613c5efa9dba7a 8 "empty?"
+leaf clo-ae613c5efa9dba7a 9 "clo-74213037ce58c706"
+leaf clo-ae613c5efa9dba7a 10 "map"
+leaf clo-ae613c5efa9dba7a 11 "cons"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

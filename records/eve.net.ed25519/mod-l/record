@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/mod-l
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-order 1008907
-module fn fn.wasm sha256:c5075196ab3a2fb0b23230c64876e484b97db22977d8fab6228b79c3fc240620 5991 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:8a51354e63a31c8d51674cd931b989c8164e76a4d2d1a767c7284d36cc683a04 6149 kind=1 arity=65
 leaf fn 0 "clo-4ee262fa1e853ea4"
 leaf fn 1 "vec"
 leaf fn 2 "range"
@@ -47,4 +47,4 @@ leaf fn 39 "reduce"
 leaf fn 40 "conj"
 leaf fn 41 "vs.core/rt-supersede"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

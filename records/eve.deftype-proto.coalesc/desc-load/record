@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/desc-load
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:9ceec5dbb6a0f4c242d362dd46d8b13027fe33ceacc039587108886e6509cf44 171
-module meta meta.wasm sha256:284ca4e3d2cf0bd494e6be87a6d1f7ae45d3e8f14832a57e46c90cfa3a9f4a61 893 kind=0
-module fn fn.wasm sha256:48f1b6167257983b19e50d85cb0526d7a9f62d70508d69477a552b6cbcca1b61 4395 kind=1 arity=69
+module meta meta.wasm sha256:e9793dabbc7e325587d9708caee7cc34ef2099149fe84cb072dd6794e796817f 971 kind=0
+module fn fn.wasm sha256:d470465ee934ea64f77047d8cee807a960d13994f68baaa30655532cabb2aace 4653 kind=1 arity=69
 leaf meta 0 "eve.deftype-proto.coalesc/desc-load"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,5 +44,5 @@ leaf fn 15 "eve.mem/-load-i32"
 leaf fn 16 "vs.core/num-bnot"
 inline eve.deftype-proto.coalesc/desc-byte-off
 inline eve.slab-io/region-load-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-ed7d2e03c01ddafc
+source vendor/eve/src/eve/tally.cljc
+span sha256:fded9e8b7fcd12cd326bd8c58ded49aff91174a52f93831cf903e8db037a330c 324
+module clo-ed7d2e03c01ddafc clo-ed7d2e03c01ddafc.wasm sha256:3d571ab5530fe6c52e766bc4b7e94be250cf0722932ec8403c80db9f3e714cfc 612 kind=1 cid=clo-ed7d2e03c01ddafc capc=1 argc=1 arity=66
+leaf clo-ed7d2e03c01ddafc 0 "nth"
+leaf clo-ed7d2e03c01ddafc 1 "identical?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

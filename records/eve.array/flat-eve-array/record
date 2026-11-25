@@ -1,9 +1,9 @@
 vs-record 1
 name eve.array/flat-eve-array
 source vendor/eve/src/eve/array.cljc
-span sha256:5a92f1a613a6e8387fc11c4fdb93471b90ee836f617d003613b302b13286a89b 1176
-module meta meta.wasm sha256:d7921e9ce2f47d8624a7a05178b41050284a8d5bd34a5ab2f04b1c22fd55981c 1170 kind=0
-module fn fn.wasm sha256:6c15b39417cf0abaefc1218b2ac8a677dfc374903c13e0886a3326a4883f0b1f 1483 kind=1 arity=67
+span sha256:fd63429c599f990cb69f7935a8db74ed5b49e038ca433d3dc09886ef5f10a0aa 1414
+module meta meta.wasm sha256:25af70f5cb2f4743278ab00bf0d3e13c77b365196e64a1fbc84e38b75fb3c4d6 1248 kind=0
+module fn fn.wasm sha256:1d4bc322006ba3d3bc3508a7366e9ad07ebf96b90875a9c44fc7e0fb18a44c3e 3292 kind=1 arity=67
 leaf meta 0 "eve.array/flat-eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,14 +32,41 @@ leaf fn 5 "set"
 leaf fn 6 "vs.core/rt-dbl-bits"
 leaf fn 7 "repeat"
 leaf fn 8 "vec"
-leaf fn 9 "clo-80bb41fbbb900859"
-leaf fn 10 "clo-15c2f24c54ef70c8"
-leaf fn 11 "try-runtime"
-leaf fn 12 "eve-array: the flat path is unavailable on this host"
-leaf fn 13 "\x02:eve.alloc/error"
-leaf fn 14 "\x02:no-flat-path"
-leaf fn 15 "zipmap"
-leaf fn 16 "ex-info"
-leaf fn 17 "throw-error"
+leaf fn 9 "\x02:uint8"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "eve.deftype-proto.serialize/TYPED_ARRAY_UINT8"
+leaf fn 12 "lookup-value"
+leaf fn 13 "\x02:int8"
+leaf fn 14 "eve.deftype-proto.serialize/TYPED_ARRAY_INT8"
+leaf fn 15 "\x02:uint8-clamped"
+leaf fn 16 "eve.deftype-proto.serialize/TYPED_ARRAY_UINT8_CLAMPED"
+leaf fn 17 "\x02:int16"
+leaf fn 18 "eve.deftype-proto.serialize/TYPED_ARRAY_INT16"
+leaf fn 19 "\x02:uint16"
+leaf fn 20 "eve.deftype-proto.serialize/TYPED_ARRAY_UINT16"
+leaf fn 21 "\x02:int32"
+leaf fn 22 "eve.deftype-proto.serialize/TYPED_ARRAY_INT32"
+leaf fn 23 "\x02:uint32"
+leaf fn 24 "eve.deftype-proto.serialize/TYPED_ARRAY_UINT32"
+leaf fn 25 "eve.deftype-proto.serialize/TYPED_ARRAY_FLOAT32"
+leaf fn 26 "eve.deftype-proto.serialize/TYPED_ARRAY_FLOAT64"
+leaf fn 27 "Unknown eve-array type: "
+leaf fn 28 ". Supported: :int8 :uint8 :uint8-clamped :int16 :uint16 :int32 :uint32 :float32 :float64"
+leaf fn 29 "str"
+leaf fn 30 "\x02:eve/illegal-argument"
+leaf fn 31 "zipmap"
+leaf fn 32 "ex-info"
+leaf fn 33 "throw-error"
+leaf fn 34 "identity"
+leaf fn 35 "\x02:eve/array-subtype"
+leaf fn 36 "vs.core/rt-kvmap-own"
+leaf fn 37 "with-meta"
+leaf fn 38 "clo-9e8bd63ae009a36c"
+leaf fn 39 "clo-15c2f24c54ef70c8"
+leaf fn 40 "try-runtime"
+leaf fn 41 "eve-array: the flat path is unavailable on this host"
+leaf fn 42 "\x02:eve.alloc/error"
+leaf fn 43 "\x02:no-flat-path"
+inline eve.array/type-kw->subtype
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

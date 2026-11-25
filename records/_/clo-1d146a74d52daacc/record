@@ -1,0 +1,23 @@
+vs-record 1
+name clo-1d146a74d52daacc
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-1d146a74d52daacc clo-1d146a74d52daacc.wasm sha256:94aeeb361d07c2419b607dc33fe708a8c2e0b7f875a5d39f6dcc73cb31662f6e 914 kind=1 cid=clo-1d146a74d52daacc capc=0 argc=3 arity=67
+leaf clo-1d146a74d52daacc 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
+leaf clo-1d146a74d52daacc 1 "lookup-value"
+leaf clo-1d146a74d52daacc 2 "vs.core/rt-ptab-call1"
+leaf clo-1d146a74d52daacc 3 "nth"
+leaf clo-1d146a74d52daacc 4 "#eve/obj-array [schema="
+leaf clo-1d146a74d52daacc 5 "\x02:field-map"
+leaf clo-1d146a74d52daacc 6 "get"
+leaf clo-1d146a74d52daacc 7 "pr-str"
+leaf clo-1d146a74d52daacc 8 " length="
+leaf clo-1d146a74d52daacc 9 "]"
+leaf clo-1d146a74d52daacc 10 "cons"
+leaf clo-1d146a74d52daacc 11 "seq-rest"
+leaf clo-1d146a74d52daacc 12 "vs.interop/java-str"
+leaf clo-1d146a74d52daacc 13 "write"
+leaf clo-1d146a74d52daacc 14 "str"
+leaf clo-1d146a74d52daacc 15 "vs.interop/invoke"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

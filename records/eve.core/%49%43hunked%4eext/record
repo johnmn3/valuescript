@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IChunkedNext
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
-module value value.wasm sha256:b9758c76019e58f3bd1534950318e95581135d228eadae1e7d5f0c17d46b3cec 409 kind=2
-module meta meta.wasm sha256:fcaa4fa8a66be5b41e5cdeb61ff076995fe8feb63cc2320f146e2e5c2fcf6a92 408 kind=0
-module meta.1 meta.1.wasm sha256:a684b292a2fcf7197610450b82062679a99631ae244cf009661b8ed067ddacdd 673 kind=0
-module meta.2 meta.2.wasm sha256:152674a515f75a0035aeffe7f8f9010ddde241208a14452375a68e22b6b5b7f0 659 kind=0
+module value value.wasm sha256:362ab4b730550a3108563df2b61c7e8f529a766ed057dea9b592ff2e5890cf44 487 kind=2
+module meta meta.wasm sha256:942bd2552a2b988e3f980f992a2db4c20cd02ef0b258388453b7f51cc0a5ed3d 486 kind=0
+module meta.1 meta.1.wasm sha256:75d2c7b5b582e8469d3ad2d76f9c8200003235823b1a9d30513079d71cfb3eeb 752 kind=0
+module meta.2 meta.2.wasm sha256:a77a98b050417766b8ccc80a346e34ce3c7d296931289cac275fbba4d5f0c4eb 738 kind=0
 leaf value 0 "eve.core/IChunkedNext"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IChunkedNext--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

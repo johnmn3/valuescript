@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/host-coll?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:94a7b07d3c9b2047c6b422a68ce01b34a2b9bd8b908394c698e08990d98b4090 224
-module meta meta.wasm sha256:772181c5e3b3c6b719b47d8befb80a05ab46ebf0366e6418bc1b83e751e4e6a3 906 kind=0
-module fn fn.wasm sha256:571067c047dbe65bd1e0e2f086c34904b41433a38895bc9f4a5a0ff7167faa35 501 kind=1 arity=65
+module meta meta.wasm sha256:301e329fbcc2cd2747cfd3267c709e5ea06dab5c312bae105b60a227e47bb982 984 kind=0
+module fn fn.wasm sha256:a98c7fe6698b29e06284d147c30db41b93a429ec8e6bb06ccd14d47e813ac00f 599 kind=1 arity=65
 leaf meta 0 "eve.core/host-coll?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "coll?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

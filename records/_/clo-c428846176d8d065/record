@@ -1,0 +1,14 @@
+vs-record 1
+name clo-c428846176d8d065
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-c428846176d8d065 clo-c428846176d8d065.wasm sha256:522b443eae18778db127c6743c60e2a65f00651833e67e0ecdcbe6da754b3fd6 638 kind=1 cid=clo-c428846176d8d065 capc=0 argc=1 arity=65
+leaf clo-c428846176d8d065 0 "\x0d\x0a|\x0d|\x0a"
+leaf clo-c428846176d8d065 1 "re-pattern"
+leaf clo-c428846176d8d065 2 "clojure.string/split"
+leaf clo-c428846176d8d065 3 ""
+leaf clo-c428846176d8d065 4 "values-equal"
+leaf clo-c428846176d8d065 5 "list"
+leaf clo-c428846176d8d065 6 "seq"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-2f2605ae6980754d
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:348757495d275be81c906436e8b5876b8754906c8aaceb5155d2ee24ed310fe2 2317
+module clo-2f2605ae6980754d clo-2f2605ae6980754d.wasm sha256:a0203ae5daeaef0693eb4f942cb7c6af040c9b2ee4cc6bebd48815e97926956b 541 kind=1 cid=clo-2f2605ae6980754d capc=0 argc=1 arity=65
+leaf clo-2f2605ae6980754d 0 "\x02:methods"
+leaf clo-2f2605ae6980754d 1 "clo-86e3b7ac61cb1177"
+leaf clo-2f2605ae6980754d 2 "update"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-3ea7dafb44c24aa4
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-3ea7dafb44c24aa4 clo-3ea7dafb44c24aa4.wasm sha256:2fb5e7ef1741aee43bc91ca263b7696a74609213d5d71be4cd526322df50ea1e 727 kind=1 cid=clo-3ea7dafb44c24aa4 capc=0 argc=2 arity=66
+leaf clo-3ea7dafb44c24aa4 0 "\x02:sio__"
+leaf clo-3ea7dafb44c24aa4 1 "vs.core/prog-h-raw-get"
+leaf clo-3ea7dafb44c24aa4 2 "\x02:offset__"
+leaf clo-3ea7dafb44c24aa4 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-3ea7dafb44c24aa4 4 "vs.core/num-int"
+leaf clo-3ea7dafb44c24aa4 5 "eve.core/IIndexed--vs-t--nth"
+leaf clo-3ea7dafb44c24aa4 6 "lookup-value"
+leaf clo-3ea7dafb44c24aa4 7 "vs.core/rt-ptab-fn"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

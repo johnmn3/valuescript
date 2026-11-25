@@ -1,0 +1,8 @@
+vs-record 1
+name clo-626b13be1e8031e4
+source src/vs/interop.vs
+span sha256:f41109fdc44b4ab8d3712c6766925bc85f165b3475ce84474318320adcfe4cd1 1244
+module clo-626b13be1e8031e4 clo-626b13be1e8031e4.wasm sha256:ec28218102d42d3e44c5f1f9e583b5236fcd4eacf36fe7c93581e0c9f64013b4 439 kind=1 cid=clo-626b13be1e8031e4 capc=0 argc=1 arity=65
+leaf clo-626b13be1e8031e4 0 "ex-message"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

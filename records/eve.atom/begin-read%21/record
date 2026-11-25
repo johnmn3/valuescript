@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/begin-read!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6f05d439cdc27597be1c7612fc4875b3a47d2411699b9a58be468f9f2ad4cf94 175
-module meta meta.wasm sha256:eb9a509f9d4075173cb6f81e4ef4eece81a773a4ee92151cfcb30993b8ec9e09 661 kind=0
-module fn fn.wasm sha256:0b5897f26568a87dba5b4252ecd45809dd4df2fcb1a0939e57072bc2a9346890 1003 kind=1 arity=66
+module meta meta.wasm sha256:a3df5b494256c23357ff72ef62c091703b520bfb9548316cea4d42cd9b3cd84a 740 kind=0
+module fn fn.wasm sha256:a1967115a7f127d8af06423ea25ac59f0ec9a02a5c665ceaa417bea5a9be627e 1128 kind=1 arity=66
 leaf meta 0 "eve.atom/begin-read!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 12 "vs.core/rt-ptab-call3"
 inline eve.atom/mmap-pin-epoch!
 inline eve.mem/-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

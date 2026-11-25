@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.PersistentList/__form5
 source src/clojure/lang/PersistentList.vs
 span sha256:a3f95b17e5c84eff1795968c27dc1c2956543b26a10e5a40956ad636becd58f2 123
-module meta meta.wasm sha256:497e4891bc96c271599bd3e7ed95f8b64eef4f06799cf3521a8f2076d473496a 525 kind=0
+module meta meta.wasm sha256:363e00b1b69539be326679240a12f34752bd633dbe9f765f82e16ca3f1b3477d 603 kind=0
 leaf meta 0 "clojure.lang.Obj"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -11,5 +11,5 @@ leaf meta 4 "clojure.lang.IObj"
 leaf meta 5 "java.io.Serializable"
 leaf meta 6 "zipmap"
 leaf meta 7 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

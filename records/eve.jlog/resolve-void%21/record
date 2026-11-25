@@ -1,0 +1,64 @@
+vs-record 1
+name eve.jlog/resolve-void!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:d4bf41cda78b1485bdf8fac0fb861de031819998fd747f4503f439fee588c480 711
+module meta meta.wasm sha256:17d42289de392d4096bbae02d13d102d3048a1027ccaa54593f252ff34d225e9 1139 kind=0
+module fn fn.wasm sha256:329664aaeaaf4be545c16b97a2174175eba6254580710941895abc9567d33175 5719 kind=1 arity=67
+leaf meta 0 "eve.jlog/resolve-void!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01resolve-void!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Void hole H whose reserver is dead: win its owner word, run (FORCE!) \xe2\x80\x94 a whole-domain force: the dead writer's\x0a   published blocks are in the page cache, and the VOID lets later records' commits, which may reach them, become\x0a   durable \xe2\x80\x94 then write VOID and release the slot."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01h"
+leaf meta 13 "\x01force!"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "\x02:mask"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:n"
+leaf fn 7 "\x02:s"
+leaf fn 8 "eve.jlog/STATE_BASE"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 14 "vs.core/rt-ptab-call2"
+leaf fn 15 "eve.jlog/OWNER_RESOLVED"
+leaf fn 16 "=="
+leaf fn 17 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 18 "vs.core/rt-ptab-fn"
+leaf fn 19 "apply"
+leaf fn 20 "eve.jlog/K_VOID"
+leaf fn 21 "\x02:nonce"
+leaf fn 22 "eve.jlog/encode-record"
+leaf fn 23 "\x02:data-off"
+leaf fn 24 "eve.jlog/SLOT_BYTES"
+leaf fn 25 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 26 "vs.core/rt-ptab-call3"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "vs.core/num-uint"
+leaf fn 29 "vs.core/num-long"
+leaf fn 30 "eve.mem/IMemRegion--vs-t--store-i32!"
+inline eve.int32/i32
+inline eve.jlog/release!
+inline eve.jlog/sowner-off
+inline eve.jlog/write-slot!
+inline eve.mem/-cas-i32!
+inline eve.mem/-load-i32
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

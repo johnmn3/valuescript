@@ -2,26 +2,24 @@ vs-record 1
 name eve.core/array
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:15f2ff383417b62fee9ee4f2a532ce0dc48ffa6b27891f57f781031eeb7bb004 37
-module meta meta.wasm sha256:7e2af518c58fe02934e62b9beb4b2423561960952619ea8baa1ff806e4b4a4a0 697 kind=0
-module value value.wasm sha256:446d8988d44118f4cfc027eff8847c5422c76f507cc61842fff368af1b07a3b2 388 kind=2
-module meta.1 meta.1.wasm sha256:373a4f51e5278a8cb2264df98483c214fb4879b6039a2a1ac4cab2e39cd55ba9 599 kind=0
-module fn fn.wasm sha256:e3a7127bb0bf47bc7f1043a69d432646431b8953aa064cdde038279c0b908b30 343 kind=1 arity=65 rest=1
+module meta meta.wasm sha256:d1766b182c3013d9e75620092fb6fb7eed5e0c05516fdea198d3e72f3d999be1 717 kind=0
+module value value.wasm sha256:ac1abe36319ef0a7330f7288631fc1965281f130d502cc30253b91fc4136ea7d 466 kind=2
+module meta.1 meta.1.wasm sha256:86c29165639ca4c8beef9525d6a5516493e19924f402d356db7a6fa93ca4da48 677 kind=0
+module fn fn.wasm sha256:154669451e73029545d323d98a6db3dd0981fa5902fc48b175625557d78c6b9c 441 kind=1 arity=65 rest=1
 leaf meta 0 "eve.core/array"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "eve.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01array"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01xs"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01&"
+leaf meta 10 "\x01xs"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.core/array"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.core/array"
@@ -37,5 +35,5 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "object-array"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

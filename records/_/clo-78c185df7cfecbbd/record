@@ -1,0 +1,8 @@
+vs-record 1
+name clo-78c185df7cfecbbd
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:24fd1e9efb6ca4e2ffdaf6f3e00aacb52b350d9c39bd8b3f83b53abbb49ad809 94
+module clo-78c185df7cfecbbd clo-78c185df7cfecbbd.wasm sha256:13001a8ff3f2ec9c3643d6e1d28d2b447dedbe636826a5c2f08139411cce87cd 501 kind=1 cid=clo-78c185df7cfecbbd capc=0 argc=3 arity=67
+leaf clo-78c185df7cfecbbd 0 "assoc!"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-688ef5242ba93d01
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:b9af0e319d6b2a26023ac6cf92455aa69dc64e9384a4fe19c980e39aabd722a0 624
+module clo-688ef5242ba93d01 clo-688ef5242ba93d01.wasm sha256:ba5ce9748029f91c3ce6e6b0a4faade9cf2ab96d6ebb031e81ee5964f5c366a6 541 kind=1 cid=clo-688ef5242ba93d01 capc=2 argc=1 arity=67
+leaf clo-688ef5242ba93d01 0 "-atomic-rmw?"
+leaf clo-688ef5242ba93d01 1 "get"
+leaf clo-688ef5242ba93d01 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

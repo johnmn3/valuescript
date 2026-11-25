@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/xor3
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6e4963a85d4cde17556fd3f31fb536c56c978a687181c69ddc84bfb6cc3f3664 54
-module meta meta.wasm sha256:cc2516242a9133cf52869834f12b198dd6af72b5c077c8f0c3288788cf8f68df 727 kind=0
-module fn fn.wasm sha256:a80b487ffcded822879e14561bd20c0314153522e60d1983c386c0c70064f2ed 1319 kind=1 arity=67
+module meta meta.wasm sha256:e2bbf7edea3a6cc8ebfdbf3265c173baece91a38482d91d638cb77abb02070db 805 kind=0
+module fn fn.wasm sha256:73350101209d2e6200f3fb0f02263f48b38758dc8cd17298dbdeaaef64463ad9 1478 kind=1 arity=67
 leaf meta 0 "eve.net.sha256/xor3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,5 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-mod"
 leaf fn 4 "vs.core/num-bnot"
 inline eve.net.u64/u32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

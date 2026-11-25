@@ -1,0 +1,40 @@
+vs-record 1
+name eve.map/bin-at
+source vendor/eve/src/eve/map.cljc
+span sha256:3abd5ba1a0d799e634dd6671e672464e79e76a31814149cda4cdec60cd1058f0 496
+module meta meta.wasm sha256:f1b00fb848e99e87f1b21ccb2ef666a70028a5f6ea7256df7d51185bad9bad3a 824 kind=0
+module fn fn.wasm sha256:6be44ebf7a587ca0fc8abf327183c0e235184319ec832b8406bb98afe2d48064 3673 kind=1 arity=68
+leaf meta 0 "eve.map/bin-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bin-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sio"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01field-off"
+leaf meta 12 "\x01vl"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "eve.deftype-proto.alloc/node-u8"
+leaf fn 4 "=="
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "eve.bin/Bin--vs-shape"
+leaf fn 9 "lookup-value"
+leaf fn 10 "\x02:vs-lay-1414753326"
+leaf fn 11 "vs.core/rt-struct-alloc-t"
+leaf fn 12 "vs.core/rt-struct-set-mut"
+inline eve.bin/slab-view
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

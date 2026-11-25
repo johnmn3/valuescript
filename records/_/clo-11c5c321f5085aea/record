@@ -1,0 +1,14 @@
+vs-record 1
+name clo-11c5c321f5085aea
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-11c5c321f5085aea clo-11c5c321f5085aea.wasm sha256:9db7aee47f802b4234806c4d853c316d85beb74cd3944beff9c7246773657964 645 kind=1 cid=clo-11c5c321f5085aea capc=0 argc=1 arity=65
+leaf clo-11c5c321f5085aea 0 "\x02:vs-type"
+leaf clo-11c5c321f5085aea 1 "java.lang.UnsupportedOperationException"
+leaf clo-11c5c321f5085aea 2 "\x02:message"
+leaf clo-11c5c321f5085aea 3 "Date.toInstant (java.time is not carried)"
+leaf clo-11c5c321f5085aea 4 "\x02:cause"
+leaf clo-11c5c321f5085aea 5 "vs.core/rt-kvmap-own"
+leaf clo-11c5c321f5085aea 6 "throw-error"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

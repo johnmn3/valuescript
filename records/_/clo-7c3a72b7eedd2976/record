@@ -2,10 +2,9 @@ vs-record 1
 name clo-7c3a72b7eedd2976
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69eee2d2bf516b8e0283fe9c73a644e56dab79108992398b59cd5f96beac6be6 546
-order 1011073
-module clo-7c3a72b7eedd2976 clo-7c3a72b7eedd2976.wasm sha256:9ae49f2c101d38f86455799308df8d585edd4a3bc81602d9e335c1eefbe98977 436 kind=1 cid=clo-7c3a72b7eedd2976 capc=0 argc=2 arity=66
+module clo-7c3a72b7eedd2976 clo-7c3a72b7eedd2976.wasm sha256:45a55ac9d9f2c259d75d2874154effd9b76f2b8ee98c57a187405b289852fb12 562 kind=1 cid=clo-7c3a72b7eedd2976 capc=0 argc=2 arity=66
 leaf clo-7c3a72b7eedd2976 0 "nth"
 leaf clo-7c3a72b7eedd2976 1 "conj"
 leaf clo-7c3a72b7eedd2976 2 "eve.flat.chunk/rep-symbols"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

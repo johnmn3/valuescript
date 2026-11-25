@@ -1,0 +1,28 @@
+vs-record 1
+name eve.jlog/tail-off
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9ebd4175f0e25420b27ae784e682ac130be7b7f407beceb5f84d76b23c1d7109 56
+module meta meta.wasm sha256:ace9fff14eae43c21293b53f91b08653263539d3b6ae9bcfd7a4c66284f3c1d7 768 kind=0
+module fn fn.wasm sha256:bfb16279f98735d5f621f59987e41e8170ceea232dca9e43e06b5380fe86141f 557 kind=1 arity=65
+leaf meta 0 "eve.jlog/tail-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tail-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.jlog/STRIPE_BASE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.jlog/STRIPE_STRIDE"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

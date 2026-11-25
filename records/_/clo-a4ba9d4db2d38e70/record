@@ -1,0 +1,18 @@
+vs-record 1
+name clo-a4ba9d4db2d38e70
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-a4ba9d4db2d38e70 clo-a4ba9d4db2d38e70.wasm sha256:9ece70d0912fdd79f6e39daf52c62b2dc66d917d18e502f492317fbfea0efa89 2377 kind=1 cid=clo-a4ba9d4db2d38e70 capc=0 argc=2 arity=66
+leaf clo-a4ba9d4db2d38e70 0 "\x02:ctx"
+leaf clo-a4ba9d4db2d38e70 1 "vs.core/prog-h-raw-get"
+leaf clo-a4ba9d4db2d38e70 2 "\x02:off"
+leaf clo-a4ba9d4db2d38e70 3 "vs.core/num-long"
+leaf clo-a4ba9d4db2d38e70 4 "vs.core/rt-lng-bits"
+leaf clo-a4ba9d4db2d38e70 5 "eve.flat.chunk/handle-digest"
+leaf clo-a4ba9d4db2d38e70 6 "eve.flat.chunk/flat-handle?"
+leaf clo-a4ba9d4db2d38e70 7 "eve.flat.chunk/digest-of"
+leaf clo-a4ba9d4db2d38e70 8 "eve.flat.chunk/eve-digest"
+leaf clo-a4ba9d4db2d38e70 9 "vs.core/num-equals"
+leaf clo-a4ba9d4db2d38e70 10 "eve.flat.chunk/node-equiv-walk"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

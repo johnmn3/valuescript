@@ -1,0 +1,10 @@
+vs-record 1
+name clo-3116acca18e9e005
+source vendor/eve/src/eve/atom.cljc
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+module clo-3116acca18e9e005 clo-3116acca18e9e005.wasm sha256:1b81404e1a600bab8709086b170588d761c0881b86978bd29fdacd6217e12036 542 kind=1 cid=clo-3116acca18e9e005 capc=2 argc=1 arity=67
+leaf clo-3116acca18e9e005 0 "-domain-state"
+leaf clo-3116acca18e9e005 1 "get"
+leaf clo-3116acca18e9e005 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-94a46c4b36dae5a9
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:94c1263f7cd414ee6493f23347e70563122375c747d66aeed3bc4ab25c14b391 221
+module clo-94a46c4b36dae5a9 clo-94a46c4b36dae5a9.wasm sha256:b63ca8e8977b86a28d332d96fed911f5d1740c2aaad833858758c83dca4f7a42 1052 kind=1 cid=clo-94a46c4b36dae5a9 capc=1 argc=1 arity=66
+leaf clo-94a46c4b36dae5a9 0 "java.lang.UnsupportedOperationException"
+leaf clo-94a46c4b36dae5a9 1 "vs.core/prog-h-catch?"
+leaf clo-94a46c4b36dae5a9 2 "eve.core/ISeqable--vs-t--seq"
+leaf clo-94a46c4b36dae5a9 3 "lookup-value"
+leaf clo-94a46c4b36dae5a9 4 "vs.core/rt-ptab-call1"
+leaf clo-94a46c4b36dae5a9 5 "seq?"
+leaf clo-94a46c4b36dae5a9 6 "eve.core/host-seq"
+leaf clo-94a46c4b36dae5a9 7 "vs.core/char-count"
+leaf clo-94a46c4b36dae5a9 8 "throw-error"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

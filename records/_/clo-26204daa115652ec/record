@@ -1,0 +1,14 @@
+vs-record 1
+name clo-26204daa115652ec
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-26204daa115652ec clo-26204daa115652ec.wasm sha256:e7ec95dda69eacbe07c829751bf6e76f3ac4d52da1e213c8062efbe46e60e149 804 kind=1 cid=clo-26204daa115652ec capc=0 argc=3 arity=67
+leaf clo-26204daa115652ec 0 "\x02:sio__"
+leaf clo-26204daa115652ec 1 "vs.core/prog-h-raw-get"
+leaf clo-26204daa115652ec 2 "\x02:offset__"
+leaf clo-26204daa115652ec 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-26204daa115652ec 4 "clo-b7427af854392368"
+leaf clo-26204daa115652ec 5 "eve.map/hamt-kv-reduce"
+leaf clo-26204daa115652ec 6 "unreduced"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

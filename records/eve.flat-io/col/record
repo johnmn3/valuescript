@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat-io/col
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:0e55e8929b415ce151e523ae98ee6b29f713ff0584bc3fd44bb019e5d83611a3 130
-module meta meta.wasm sha256:7e3422f92ef3d929de228f4f383f207597961de9612bbac1f833c7cccc482a5c 804 kind=0
-module fn fn.wasm sha256:d886fe45bb7b7e935e090a43b18dac9afe35eeaa491788f4878560fd12bbccda 354 kind=1 arity=68
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:208f63f391b9a3bbee18fdd50949ffbeaf0798f74ecf7878c769ff39963b3402 124
+module meta meta.wasm sha256:4c7914d4856e5820226b975ec6c34cc4da559ad4f82a07152585a9044872b702 882 kind=0
+module fn fn.wasm sha256:04ec9ce5e19c61c6113c9e2d04b5b9662f2fb2b514d24aa6f637e9a77b729c5f 588 kind=1 arity=68
 leaf meta 0 "eve.flat-io/col"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat-io/tuple"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

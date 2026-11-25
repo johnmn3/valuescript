@@ -1,0 +1,16 @@
+vs-record 1
+name clo-723e69ab45a3d680
+source vendor/eve/src/eve/atom.cljc
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+module clo-723e69ab45a3d680 clo-723e69ab45a3d680.wasm sha256:f960f6c561cc14dcb6f6805843938b5536ea9b3a00ffde009c37f313894a0c37 674 kind=1 cid=clo-723e69ab45a3d680 capc=0 argc=1 arity=65
+leaf clo-723e69ab45a3d680 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
+leaf clo-723e69ab45a3d680 1 "lookup-value"
+leaf clo-723e69ab45a3d680 2 "vs.core/rt-ptab-call1"
+leaf clo-723e69ab45a3d680 3 "#eve/shared-atom {:id "
+leaf clo-723e69ab45a3d680 4 " :idx "
+leaf clo-723e69ab45a3d680 5 "}"
+leaf clo-723e69ab45a3d680 6 "cons"
+leaf clo-723e69ab45a3d680 7 "seq-rest"
+leaf clo-723e69ab45a3d680 8 "vs.interop/java-str"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -3,11 +3,11 @@ name vs.interop/builtin
 source src/vs/interop.vs
 span sha256:de23a2fee305841da3dae6d7a2b2d5baa455c974d69bccab378364f5d2e3658f 334
 order 1000000
-module fn fn.wasm sha256:b54174a664e0762f5a847786c5913ee014cbaece08a0534f640afeb7ba38f090 602 kind=1 arity=64
+module fn fn.wasm sha256:3d840f49296daff4cf08b3449de09fce7a68bb116b3b7a006befdf5ac3034cc7 680 kind=1 arity=64
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.interop/-read-builtin"
 leaf fn 4 "reset!"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

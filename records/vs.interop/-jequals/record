@@ -3,9 +3,7 @@ name vs.interop/-jequals
 source src/vs/interop.vs
 span sha256:77d7a3810a300fda1c65d3c3327363718c3519faa0ee9684d4548c8b6117ba97 197
 order 1000000
-module fn fn.wasm sha256:230034231a9b907133182967fae3ea43d2cf31bc58c504464ffc2de62814dcf6 1305 kind=1 arity=66
-module clo-afc5e1239637ca95 clo-afc5e1239637ca95.wasm sha256:2f836fc2cfcfbb3c502f13d37554272013ba9763853409f15ecb744080bd4045 736 kind=1 cid=clo-afc5e1239637ca95 capc=0 argc=2 arity=66
-module clo-426a2029e2decdea clo-426a2029e2decdea.wasm sha256:08a57260fe229f30002d3b72ffd792381770b8a4165ca52f17855cfe55f569ac 1392 kind=1 cid=clo-426a2029e2decdea capc=0 argc=1 arity=65
+module fn fn.wasm sha256:d5e6866700fd6dc0d477dd857803a47ee8055b865e6be8efecc4e4febce92011 1430 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IPersistentCollection"
 leaf fn 2 "values-equal"
@@ -17,18 +15,5 @@ leaf fn 7 "equiv"
 leaf fn 8 "vs.interop/-own-method"
 leaf fn 9 "equals"
 leaf fn 10 "boolean"
-leaf clo-afc5e1239637ca95 0 "vs.core/rt-tuple?"
-leaf clo-afc5e1239637ca95 1 "vs.interop/-jequals"
-leaf clo-426a2029e2decdea 0 "vs.core/rt-tuple?"
-leaf clo-426a2029e2decdea 1 "vs.interop/class-name-of"
-leaf clo-426a2029e2decdea 2 "clojure.lang.IHashEq"
-leaf clo-426a2029e2decdea 3 "values-equal"
-leaf clo-426a2029e2decdea 4 "vs.interop/linearize"
-leaf clo-426a2029e2decdea 5 "empty?"
-leaf clo-426a2029e2decdea 6 "first"
-leaf clo-426a2029e2decdea 7 "rest"
-leaf clo-426a2029e2decdea 8 "hasheq"
-leaf clo-426a2029e2decdea 9 "vs.interop/-own-method"
-leaf clo-426a2029e2decdea 10 "hashCode"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

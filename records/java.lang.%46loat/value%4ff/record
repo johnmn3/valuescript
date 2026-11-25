@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Float/valueOf
 source src/java/lang/Float.vs
 span sha256:302bbabba7750a54067888c81412eb3fa13f2c996739f89bf530d2e36b2ac28e 120
-order 1007086
-module fn fn.wasm sha256:53fe08c30c06cf688d0b87d4bf1c8dff66d57f99cc59c53c40ce333615cad4e7 3772 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:f61559641deff436a0eb486c9acd230f7741b53da9c7ae1b391f70b01faf4f8a 3870 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -47,4 +47,4 @@ leaf fn 39 "For input string: \""
 leaf fn 40 "\""
 leaf fn 41 "vs.core/rt-dbl"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

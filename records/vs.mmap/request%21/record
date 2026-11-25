@@ -2,7 +2,7 @@ vs-record 1
 name vs.mmap/request!
 source src/vs/mmap.vs
 span sha256:1b94f44937d30afb441bd585c764ea7d0854bd2e788c5ef104042a6b88adf5b6 2015
-order 1005207
+order 1000000
 module fn fn.wasm sha256:b9ddd8f5f87503eff14c8e3e8c35bbcd8da60cebe7461fb9e5cdb7a9fb7297f8 698 kind=1 arity=70
 module fn.1 fn.1.wasm sha256:b7ef0eb25b779de27d78ecc7d11c46c167b0dd4f78d04ddd94791279ad14eccb 3634 kind=1 arity=71
 leaf fn 0 "vs.mmap/request!"
@@ -32,4 +32,4 @@ leaf fn.1 22 "vs.mmap: the host did not answer the doorbell within 10 s"
 leaf fn.1 23 "vs.mmap/-answer!"
 leaf fn.1 24 "mmap/i64"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

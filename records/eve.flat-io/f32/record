@@ -1,19 +1,47 @@
 vs-record 1
 name eve.flat-io/f32
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
-order 1004676
-module fn fn.wasm sha256:1ae1ff8bfd280d587b7e06b06db10957dfdb09ea095f57ec16ecfead626350d7 7930 kind=1 arity=66
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-int"
-leaf fn 2 "aget"
-leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-uint"
-leaf fn 9 "java.lang.Float/intBitsToFloat"
-leaf fn 10 "vs.core/num-double"
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:51be86b4c024af42b446212ad19cb457c70e0f923e26f45bac6f6885afc8d39a 224
+module meta meta.wasm sha256:3c89fa96c08295869e80e6c5ceb82c635c64609c73ae7bfdbdad4d06cfa8f72e 860 kind=0
+module fn fn.wasm sha256:62715bf083f7d9c35cea918686c17baf3cac08fd2b17dfa7946299d06738279b 3662 kind=1 arity=66
+leaf meta 0 "eve.flat-io/f32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The f32 at i, widened to a double: its four bytes through eve.encoding's read-f32-le."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01i"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "byte-array"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "binary-ubyte"
+leaf fn 4 "vs.core/num-ubyte"
+leaf fn 5 "vs.core/rt-store!"
+leaf fn 6 "vs.core/rt-acc-set"
+leaf fn 7 "aset"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "eve.encoding/-cell"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "eve.encoding/CELL_BYTES"
+leaf fn 13 "mmap/reserve!"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.core/rt-scope-open-mark"
+leaf fn 16 "aget"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "mmap/u8!"
+leaf fn 19 "mmap/f32"
+inline eve.encoding/read-f32-le
+inline eve.flat-io/u8
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

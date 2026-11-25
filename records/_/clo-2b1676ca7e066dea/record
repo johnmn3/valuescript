@@ -1,0 +1,10 @@
+vs-record 1
+name clo-2b1676ca7e066dea
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:7aa0630a95fd136c462b46f029e4ba4d8cbbc417b4f89450bfa0c4235153568f 1831
+module clo-2b1676ca7e066dea clo-2b1676ca7e066dea.wasm sha256:4b2235fbb586ab65423cf56ece8e6ff70196a633487b9d158b556399296bb72a 607 kind=1 cid=clo-2b1676ca7e066dea capc=1 argc=1 arity=66
+leaf clo-2b1676ca7e066dea 0 "\x02:cljs-proto-override"
+leaf clo-2b1676ca7e066dea 1 "get"
+leaf clo-2b1676ca7e066dea 2 "\x02:cljs-proto"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

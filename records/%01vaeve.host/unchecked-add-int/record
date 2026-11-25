@@ -2,7 +2,6 @@ vs-record 1
 name vaeve.host/unchecked-add-int
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
-order 85
 module meta meta.wasm sha256:3200466459add5d62fed3447bc89b7b3dda766a80382ad66e83674dc10cec285 550 kind=0
 module meta.1 meta.1.wasm sha256:f0ea6aceccfca63e9881b220605530c0c31a83aaede44a4ad2b665fe95921677 781 kind=0
 module meta.2 meta.2.wasm sha256:3200466459add5d62fed3447bc89b7b3dda766a80382ad66e83674dc10cec285 550 kind=0
@@ -39,4 +38,4 @@ leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf fn 0 "\x01clojure.core\x00unchecked-add-int"
 leaf fn 1 "cons"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

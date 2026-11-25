@@ -1,0 +1,12 @@
+vs-record 1
+name clo-a7093b5dd868059d
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-a7093b5dd868059d clo-a7093b5dd868059d.wasm sha256:b6540b0abc864df7b6903a694743eb10b515d83ba434d4fa73013e7af6f7499d 579 kind=1 cid=clo-a7093b5dd868059d capc=0 argc=1 arity=65
+leaf clo-a7093b5dd868059d 0 "\x02:sio__"
+leaf clo-a7093b5dd868059d 1 "vs.core/prog-h-raw-get"
+leaf clo-a7093b5dd868059d 2 "\x02:offset__"
+leaf clo-a7093b5dd868059d 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-a7093b5dd868059d 4 "\x02:eve-map"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

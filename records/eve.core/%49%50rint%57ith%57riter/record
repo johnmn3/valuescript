@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IPrintWithWriter
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
-module value value.wasm sha256:589f4a186b942ca36de3f7f245681099ac657b8be42b34d7ac58872e758681c7 413 kind=2
-module meta meta.wasm sha256:34e6f12caa107153092ae111535bdfa8c6b767e71c1c7c3047d66a5656ba17ec 412 kind=0
-module meta.1 meta.1.wasm sha256:fddbbd4a3541464d8f9ef4477723bb049b20855ea7b065c6e5395ecbf3b705e4 681 kind=0
-module meta.2 meta.2.wasm sha256:651eeb65cc10cf4dc29db734919ce223cda7099f2f43c60ebf6dc080774cc08b 667 kind=0
+module value value.wasm sha256:34d5ce222747519e70e54acd72c2f445374fe8e6f9fb976198a91d58c242ad00 491 kind=2
+module meta meta.wasm sha256:6be3610d4bbb2388d35e9ba15d0058239cbc7b90f29e061690170980e7701628 490 kind=0
+module meta.1 meta.1.wasm sha256:3d292c2e3f95a05e330fb621bf2677334845e74aa104ea4ef4e83e9b8dabbe3f 760 kind=0
+module meta.2 meta.2.wasm sha256:c03e609ec183ef1efc65761272b71ae281c2885aa683a698acbdbecde9caec3e 746 kind=0
 leaf value 0 "eve.core/IPrintWithWriter"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IPrintWithWriter--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

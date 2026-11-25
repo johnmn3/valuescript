@@ -1,0 +1,25 @@
+vs-record 1
+name clo-7e7486cfc55ffc44
+source vendor/eve/src/eve/guard.clj
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module clo-7e7486cfc55ffc44 clo-7e7486cfc55ffc44.wasm sha256:894bd5945ccfe130586f6872c8add4e76c04235a84aad077bb979ee1129147d3 1854 kind=1 cid=clo-7e7486cfc55ffc44 capc=0 argc=1 arity=65
+leaf clo-7e7486cfc55ffc44 0 "\x02:v"
+leaf clo-7e7486cfc55ffc44 1 "vs.core/prog-h-raw-get"
+leaf clo-7e7486cfc55ffc44 2 "\x02:cell"
+leaf clo-7e7486cfc55ffc44 3 "identity"
+leaf clo-7e7486cfc55ffc44 4 "\x02:vs-lay--536323654"
+leaf clo-7e7486cfc55ffc44 5 "vs.core/rt-slot-ref"
+leaf clo-7e7486cfc55ffc44 6 "\x02:open?"
+leaf clo-7e7486cfc55ffc44 7 "vs.core/rt-field"
+leaf clo-7e7486cfc55ffc44 8 "deref"
+leaf clo-7e7486cfc55ffc44 9 "\x02:parent"
+leaf clo-7e7486cfc55ffc44 10 "eve.guard: lazy eve value used after its guard extent closed (materialize it inside the extent)"
+leaf clo-7e7486cfc55ffc44 11 "\x02:eve.guard/closed"
+leaf clo-7e7486cfc55ffc44 12 "zipmap"
+leaf clo-7e7486cfc55ffc44 13 "ex-info"
+leaf clo-7e7486cfc55ffc44 14 "throw-error"
+leaf clo-7e7486cfc55ffc44 15 "seq"
+leaf clo-7e7486cfc55ffc44 16 "clo-94c22b6d50e94b14"
+leaf clo-7e7486cfc55ffc44 17 "map"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

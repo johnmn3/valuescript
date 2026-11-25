@@ -1,0 +1,8 @@
+vs-record 1
+name clo-edc8d1d1f91d6fc5
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-edc8d1d1f91d6fc5 clo-edc8d1d1f91d6fc5.wasm sha256:b0300e1bf62ce898d1dac01798b39670b9d4739d07fa8ed5e7371790e67153fe 492 kind=1 cid=clo-edc8d1d1f91d6fc5 capc=0 argc=2 arity=66
+leaf clo-edc8d1d1f91d6fc5 0 "eve.core/-lookup"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

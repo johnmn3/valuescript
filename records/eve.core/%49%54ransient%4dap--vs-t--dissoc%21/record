@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/ITransientMap--vs-t--dissoc!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:c4d3ed11f23b1650d08ea1b04dc63eb09dc77ceba11fa73885648d1300cc2d56 50
-order 4
-module value value.wasm sha256:74bb1375ad6722b4c5affcc0b103e84e8c615bf5c35c303192456df2aa6d4a9d 420 kind=2
-module meta meta.wasm sha256:b322ba586e70ade40b92455a6714a1a7c5b1b3aee7b43ee005de0f91c65bc02d 424 kind=0
-module meta.1 meta.1.wasm sha256:23cde06dfe71d25732a522d7235081977c53236ddcc972c4dd5b8fc779ca66e6 497 kind=0
-module meta.2 meta.2.wasm sha256:edd30d9b99d9077869cddf338b0b8a804c7138f5069d0182489d8df671425d47 470 kind=0
-module meta.3 meta.3.wasm sha256:a1e6a779ca54844db8561f2be635008e5559323a33d078afe88ddd34d6d743f8 652 kind=0
+order 1
+module value value.wasm sha256:f0e71d672591dee0c77ac36e20bb942c35b0c24f865f9de91db7dfdb7536db8c 498 kind=2
+module meta meta.wasm sha256:32aa5fd45b69fcbd4ee4fe798203ce32968c4c241974f4f6f8539918f8047091 502 kind=0
+module meta.1 meta.1.wasm sha256:81f8945e49c7beb8b00d6316d800808722d611d7a867c9338aa829649237524f 599 kind=0
+module meta.2 meta.2.wasm sha256:aa323f36f9caac350d88a836f1658d9950b0df6a542f3b2fb6201cab7eb0d577 548 kind=0
+module meta.3 meta.3.wasm sha256:25a378560704d2fdbe81593d249aa8df93020d9e47ac759278e687e5ad9cf390 731 kind=0
 leaf value 0 "eve.core/ITransientMap--vs-t--dissoc!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -37,5 +37,5 @@ leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "list"
 leaf meta.3 12 "merge"
 leaf meta.3 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

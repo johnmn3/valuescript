@@ -1,0 +1,8 @@
+vs-record 1
+name clo-dbeb64842c97ba70
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-dbeb64842c97ba70 clo-dbeb64842c97ba70.wasm sha256:e3fb1e2bcf58a4efbde245f14059ebbe2723629064c55c454a4861bd0df79a54 461 kind=1 cid=clo-dbeb64842c97ba70 capc=0 argc=1 arity=65
+leaf clo-dbeb64842c97ba70 0 "java.util.Random/-next-gaussian!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,73 @@
+vs-record 1
+name eve.bin/bin=
+source vendor/eve/src/eve/bin.cljc
+span sha256:0af9ab83fe4e4d4c8c0437aa77ae319b8b90d8208d88f810d04cd483040c4257 451
+module meta meta.wasm sha256:80ce14d4629f05054a036519e24d262d0c86af3603cf43dd68f360252dee51ff 775 kind=0
+module value value.wasm sha256:d7c01134b594bd9d7c1fb2a507de9fec3d9e11438ce1441ccb38016b2bad2e6c 464 kind=2
+module meta.1 meta.1.wasm sha256:8ec82fd755597cc80608a60a30ceb75c154b206c7ae4558c9a037e4866c66e61 676 kind=0
+module fn fn.wasm sha256:12d1c48ae1a6f95d6c638d56631fa86d80f8f8b7978f3009fdba737d2fa631c4 5127 kind=1 arity=66
+leaf meta 0 "eve.bin/bin="
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bin="
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01o"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.bin/bin="
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.bin/bin="
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.bin"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01bin="
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/prog-h-vs-type"
+leaf fn 1 "eve.bin/Bin"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/prog-h-type-key"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "\x02:vs-lay-1414753326"
+leaf fn 6 "vs.core/rt-slot-ref"
+leaf fn 7 "\x02:n"
+leaf fn 8 "vs.core/rt-field"
+leaf fn 9 "=="
+leaf fn 10 "\x02:c"
+leaf fn 11 "some?"
+leaf fn 12 "\x02:off"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "binary?"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "alength"
+leaf fn 17 "vs.core/num-le"
+leaf fn 18 "vs.core/rt-scope-open-mark"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "binary-ubyte"
+leaf fn 21 "aget"
+leaf fn 22 "vs.core/num-bnot"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "boolean"
+leaf fn 25 "vs.core/num-ge"
+leaf fn 26 "\x02:sio"
+leaf fn 27 "\x02:blk"
+leaf fn 28 "eve.deftype-proto.alloc/node-u8"
+inline eve.bin/bin?
+inline eve.bin/run-u8
+inline eve.flat-io/bytes=
+inline eve.flat-io/chunk-bytes
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

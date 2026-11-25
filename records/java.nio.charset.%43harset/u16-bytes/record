@@ -2,9 +2,9 @@ vs-record 1
 name java.nio.charset.Charset/u16-bytes
 source src/java/nio/charset/Charset.vs
 span sha256:f6f65b120be7a538df3cdf6d79b3645ee3207c9c8aa64e53d09c3681f7b903f5 128
-order 1007471
-module fn fn.wasm sha256:80553063aaa9f081d0c9be488adb8b99f0a79d6e82c2c618d84651614dfc9f7b 602 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:129f3b60ba8b677cdab06f3059c732dc50bff5578e1183ad16af5064dffc12f5 727 kind=1 arity=66
 leaf fn 0 "byte"
 leaf fn 1 "bytes"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

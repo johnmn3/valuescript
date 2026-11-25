@@ -1,0 +1,28 @@
+vs-record 1
+name clo-a62c04097f9ac66d
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-a62c04097f9ac66d clo-a62c04097f9ac66d.wasm sha256:83aaaf0d1d8f2623809f285703760d134be205c4a482ec3100d9c70a3f6b7f56 1438 kind=1 cid=clo-a62c04097f9ac66d capc=0 argc=3 arity=67
+leaf clo-a62c04097f9ac66d 0 "\x02:sio__"
+leaf clo-a62c04097f9ac66d 1 "vs.core/prog-h-raw-get"
+leaf clo-a62c04097f9ac66d 2 "\x02:offset__"
+leaf clo-a62c04097f9ac66d 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-a62c04097f9ac66d 4 "=="
+leaf clo-a62c04097f9ac66d 5 "eve.core/ICollection--vs-t--conj"
+leaf clo-a62c04097f9ac66d 6 "lookup-value"
+leaf clo-a62c04097f9ac66d 7 "vs.core/rt-ptab-call2"
+leaf clo-a62c04097f9ac66d 8 "vs.core/num-neg?"
+leaf clo-a62c04097f9ac66d 9 "vs.core/num-gt"
+leaf clo-a62c04097f9ac66d 10 "Index "
+leaf clo-a62c04097f9ac66d 11 " out of bounds [0,"
+leaf clo-a62c04097f9ac66d 12 "]"
+leaf clo-a62c04097f9ac66d 13 "cons"
+leaf clo-a62c04097f9ac66d 14 "seq-rest"
+leaf clo-a62c04097f9ac66d 15 "vs.interop/java-str"
+leaf clo-a62c04097f9ac66d 16 "\x02:eve/index-out-of-bounds"
+leaf clo-a62c04097f9ac66d 17 "zipmap"
+leaf clo-a62c04097f9ac66d 18 "ex-info"
+leaf clo-a62c04097f9ac66d 19 "throw-error"
+leaf clo-a62c04097f9ac66d 20 "eve.vec/vec-assoc-n-impl"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

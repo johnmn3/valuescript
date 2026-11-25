@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/worker-slot-offset
 source vendor/eve/src/eve/atom.cljc
 span sha256:e8ea797f310c24e1f50e1bc60a33da9d88af5a97927f054bd126afe3b7e103af 130
-module meta meta.wasm sha256:589f403ef9525381a2dd16c5991f8a076f646771eedb378c83b1df450d4a97b7 745 kind=0
-module fn fn.wasm sha256:17eb80d9ec08e30cf6b5c0bb8de9f20f4a6d251d59d16011e67d0ee8e709a2df 507 kind=1 arity=66
+module meta meta.wasm sha256:89db1b7f4f86af68e02698d9db1a3c90e8ef44751a1f5cb30c100232994fb5a1 823 kind=0
+module fn fn.wasm sha256:13f5713cba6e90f506cecab55db72ed4b97640ad79785d8ecaf9acbbb8ee052c 632 kind=1 arity=66
 leaf meta 0 "eve.atom/worker-slot-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

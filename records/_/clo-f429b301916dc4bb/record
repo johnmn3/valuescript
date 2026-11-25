@@ -1,0 +1,7 @@
+vs-record 1
+name clo-f429b301916dc4bb
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:c648ba7ec4f2599e21ef3a3486a334c467c2c2d570a2617a70a9786796467897 8079
+module clo-f429b301916dc4bb clo-f429b301916dc4bb.wasm sha256:17d3a7e383e9a047b6c1556c4d2d940c1d9342fc6c98ac822b80be4ab1d6a7dd 519 kind=1 cid=clo-f429b301916dc4bb capc=2 argc=1 arity=67
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

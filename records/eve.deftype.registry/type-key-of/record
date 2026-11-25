@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/type-key-of
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:b6dfab3614b3499683b4a81ddfe7beaa6de3d107f8496ccf43918c14414c0781 488
-module meta meta.wasm sha256:fc88bd9b96ad0587b1f1dcf7b7e14480748b16a14153b9a7139cf6cc395b848f 932 kind=0
-module fn fn.wasm sha256:83f10b3932198c81e8587f1518d8ab26dfcd57e50be43d0b1cb473b625aec860 935 kind=1 arity=65
+module meta meta.wasm sha256:fbe995411fc2d2db6a2a769908b73ae2671d14cc334246bee37bd671e100c47a 1010 kind=0
+module fn fn.wasm sha256:8995393b0afe70e76a84f5b0cdbbcf40d387ed5e65692ee4fdb99f773c39b1bb 1057 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/type-key-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "eve.deftype.registry/registry"
 leaf fn 8 "some"
 inline eve.deftype-proto.serialize/presented-backing
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

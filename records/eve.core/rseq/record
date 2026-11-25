@@ -2,12 +2,10 @@ vs-record 1
 name eve.core/rseq
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:58c2083857e8d167f4eda0f01edeaca46ef9be45c7ec800b93620b8f56ad82d5 37
-module meta meta.wasm sha256:64bd6366c611d0f3bc5a26545cb6fcfad894cdaa58a61b21d4577694cdd8344f 622 kind=0
-module value value.wasm sha256:125667d6d39818db7d242be8f1b1215aee5a0857f10948ef07aebb75d3c3ed95 387 kind=2
-module meta.1 meta.1.wasm sha256:676373f7c9a8f4c14a884a242234a5e4227567bbf581f4ac2bb061baec83e4d1 597 kind=0
+module meta meta.wasm sha256:bbc4be610e521bed0cc1a668b75a07595a706aa4bac3979d4f61b7e0fa276a10 701 kind=0
+module value value.wasm sha256:24f131cdd772d3dfd3455ce687670c648dd2b85057fdbcd348ae06d91c697c6f 465 kind=2
+module meta.1 meta.1.wasm sha256:91d59d05828a06280f6c242ae56d704fd4dea9936aa55ed8bffabfbb3e6f4df5 675 kind=0
 module fn fn.wasm sha256:7b0e07da5145046aece1823093c44e681b13f964ed6ae6c59db7842a6436fc34 858 kind=1 arity=65
-module clo-d84c2899c1a0d447 clo-d84c2899c1a0d447.wasm sha256:1abdb26866382f9556967c17ee3343c020baaa3e2f337200fcba7b31ba0fa22c 1050 kind=1 cid=clo-d84c2899c1a0d447 capc=0 argc=2 arity=66
-module clo-c029e6c802b21abf clo-c029e6c802b21abf.wasm sha256:896010e1e63c7f97e97b8f86a824fef34f6dfb8002878f49f7b56660edaa2b0a 528 kind=1 cid=clo-c029e6c802b21abf capc=0 argc=1 arity=65
 leaf meta 0 "eve.core/rseq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -41,20 +39,7 @@ leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "eve.core/ISeqable--vs-t--seq"
 leaf fn 4 "seq?"
 leaf fn 5 "eve.core/host-seq"
-leaf clo-d84c2899c1a0d447 0 "vs.core/rt-lng-bits"
-leaf clo-d84c2899c1a0d447 1 "nth"
-leaf clo-d84c2899c1a0d447 2 "eve.net.ed25519/P"
-leaf clo-d84c2899c1a0d447 3 "lookup-value"
-leaf clo-d84c2899c1a0d447 4 "vs.core/num-sub"
-leaf clo-d84c2899c1a0d447 5 "vs.core/num-mod"
-leaf clo-d84c2899c1a0d447 6 "vs.core/num-quot"
-leaf clo-d84c2899c1a0d447 7 "vs.core/num-inc"
-leaf clo-d84c2899c1a0d447 8 "conj"
-leaf clo-d84c2899c1a0d447 9 "eve.net.ed25519/select"
-leaf clo-c029e6c802b21abf 0 "vs.core/num-mod"
-leaf clo-c029e6c802b21abf 1 "vs.core/num-sub"
-leaf clo-c029e6c802b21abf 2 "vs.core/num-quot"
 inline eve.core/-rseq
 inline eve.core/seq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

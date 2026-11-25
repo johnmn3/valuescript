@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/-writable!
 source src/java/util/Collections.vs
 span sha256:8977986f911aa7c678eb18412acb2995da65cf01caa251fa230c0f81b002d943 209
-order 1007356
-module fn fn.wasm sha256:3ca27645012508f80fad09cb30f67632810f2e1154005bc051f9df57a2c6a271 1745 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:1e2ecfb38613da3dc210f325e8146d4c3de2f34dfdd2568a8c1ae1896794c91d 1843 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -29,4 +29,4 @@ leaf fn 21 "assoc"
 leaf fn 22 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 23 "java.lang.UnsupportedOperationException"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

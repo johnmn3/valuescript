@@ -1,0 +1,8 @@
+vs-record 1
+name clo-8729de002984c210
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:178c868946008074bef17beeed00db4ad846a9b3db4107054a34389f30c95bc8 1389
+module clo-8729de002984c210 clo-8729de002984c210.wasm sha256:b5d9ee0de3edb2e3ecbda0990d3b332d8b7c982878eec7bff485d24930b95578 506 kind=1 cid=clo-8729de002984c210 capc=1 argc=1 arity=66
+leaf clo-8729de002984c210 0 "eve.deftype-proto.vocab/rewrite-set!-forms"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

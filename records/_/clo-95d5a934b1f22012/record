@@ -1,0 +1,8 @@
+vs-record 1
+name clo-95d5a934b1f22012
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:3c08513fcf0b45ac987ff42bdeb38da6c32ab1f1f866caf24a36a0e073bea800 1281
+module clo-95d5a934b1f22012 clo-95d5a934b1f22012.wasm sha256:77c461efc50f126e13fae75bffbe67b1e7a7ff078a8b781b61e8b5d1aec29fd4 552 kind=1 cid=clo-95d5a934b1f22012 capc=1 argc=1 arity=66
+leaf clo-95d5a934b1f22012 0 "nth"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

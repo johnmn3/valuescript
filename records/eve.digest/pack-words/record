@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/pack-words
 source vendor/eve/src/eve/digest.cljc
 span sha256:81d90dd56504c45fe41dcc32f54987a4136587a6bd7ba0c3601297aec4899fce 772
-module meta meta.wasm sha256:5e1ae8d96949e38ca3ed1213d0f452a587af0a5a84055280f6af9ca0f3d513da 1181 kind=0
-module fn fn.wasm sha256:9dfbd400578a6d59b002292ede1967311f7cad0cef1849b4c5c321e9975bfe24 419 kind=1 arity=65
+module meta meta.wasm sha256:61e4956dfca21af13183969ce57af19b389275339ee7c483422928ca4d03c52b 1259 kind=0
+module fn fn.wasm sha256:84d2ecd99a73326b0bcb34726cf39fadebe46698a9071139bc51cb65c89f048f 541 kind=1 arity=65
 leaf meta 0 "eve.digest/pack-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-82bb2127ee2f9014"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-4651eb410fe7daf7
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+module clo-4651eb410fe7daf7 clo-4651eb410fe7daf7.wasm sha256:5c85315660d4b3db13456acfd55c819bdd747ab58fb3e5dcad54596fd135f7a2 2048 kind=1 cid=clo-4651eb410fe7daf7 capc=0 argc=3 arity=67
+leaf clo-4651eb410fe7daf7 0 "\x02:vs-lay--885134282"
+leaf clo-4651eb410fe7daf7 1 "vs.core/rt-slot-ref"
+leaf clo-4651eb410fe7daf7 2 "\x02:v"
+leaf clo-4651eb410fe7daf7 3 "vs.core/rt-field"
+leaf clo-4651eb410fe7daf7 4 "\x02:start"
+leaf clo-4651eb410fe7daf7 5 "\x02:end"
+leaf clo-4651eb410fe7daf7 6 "vs.core/num-sub"
+leaf clo-4651eb410fe7daf7 7 "vs.core/num-lt"
+leaf clo-4651eb410fe7daf7 8 "vs.core/num-add"
+leaf clo-4651eb410fe7daf7 9 "eve.core/IIndexed--vs-t--nth"
+leaf clo-4651eb410fe7daf7 10 "lookup-value"
+leaf clo-4651eb410fe7daf7 11 "vs.core/rt-ptab-fn"
+leaf clo-4651eb410fe7daf7 12 "vs.core/num-le"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

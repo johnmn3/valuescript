@@ -1,0 +1,18 @@
+vs-record 1
+name clo-d32c5069fecccf4e
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-d32c5069fecccf4e clo-d32c5069fecccf4e.wasm sha256:2066867d5f20ee591922747dd0bd5f3fa49a67e85a245f1f36fe21acb41f1ff7 1329 kind=1 cid=clo-d32c5069fecccf4e capc=0 argc=3 arity=67
+leaf clo-d32c5069fecccf4e 0 "\x02:vs-lay--163166450"
+leaf clo-d32c5069fecccf4e 1 "vs.core/rt-slot-ref"
+leaf clo-d32c5069fecccf4e 2 "\x02:sio__"
+leaf clo-d32c5069fecccf4e 3 "vs.core/rt-field"
+leaf clo-d32c5069fecccf4e 4 "\x02:offset__"
+leaf clo-d32c5069fecccf4e 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-d32c5069fecccf4e 6 "vs.core/num-neg?"
+leaf clo-d32c5069fecccf4e 7 "vs.core/num-ge"
+leaf clo-d32c5069fecccf4e 8 "eve.core/IIndexed--vs-t--nth"
+leaf clo-d32c5069fecccf4e 9 "lookup-value"
+leaf clo-d32c5069fecccf4e 10 "vs.core/rt-ptab-fn"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

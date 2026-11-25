@@ -2,11 +2,10 @@ vs-record 1
 name eve.vec/__form67
 source vendor/eve/src/eve/vec.cljc
 span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
-order 6
-module meta meta.wasm sha256:bfb8d7975749f3427e2bf53d9ecaf30e986811f97f5c435d2d0c351f4621bc07 446 kind=0
+module meta meta.wasm sha256:69848105d8eb05237544f5d12182241969351e10659e3b2762973349a1f9faec 524 kind=0
 leaf meta 0 "\x02:vec"
 leaf meta 1 "eve.vec/-write-vec-coll!"
 leaf meta 2 "make-fn-value"
 leaf meta 3 "eve.deftype-proto.serialize/register-coll-writer!"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

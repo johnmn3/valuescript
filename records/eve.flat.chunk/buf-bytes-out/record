@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/buf-bytes-out
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2dc64af84c2e881440a20402bf85029691c48173783ab3f3faf698039e6c46ae 151
-module meta meta.wasm sha256:8cd47c6f8dc03b4ce67f1ae548dbb1c399d600a47c037c7c65f341cb49be1e10 819 kind=0
-module fn fn.wasm sha256:471877eab27794d5119d548365b5ce6d00b0924abfcf95ac814bc930b238d544 449 kind=1 arity=65
+module meta meta.wasm sha256:9572dac194c12c023aac7abee0fd9865c2552fac4e3d018f3a60f261cb44d955 897 kind=0
+module fn fn.wasm sha256:dd06ed18e29618c3f81a1d7144a93813e82a9dad16b5e204b748fa2e8e305bb3 1334 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/buf-bytes-out"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,12 +21,22 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "wPos"
-leaf fn 1 "vs.interop/invoke"
-leaf fn 2 "wRaw"
-leaf fn 3 "eve.flat-io/ba-copy-of"
-leaf fn 4 "eve.flat-io/chunk-bytes"
+leaf fn 0 "\x02:p"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:b"
+leaf fn 4 "byte-array"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "aget"
+leaf fn 10 "aset"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "vs.core/rt-drop-own"
+leaf fn 13 "binary"
 inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-pos
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+inline eve.flat-io/chunk-bytes
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

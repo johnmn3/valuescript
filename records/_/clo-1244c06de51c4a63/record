@@ -1,0 +1,13 @@
+vs-record 1
+name clo-1244c06de51c4a63
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-1244c06de51c4a63 clo-1244c06de51c4a63.wasm sha256:012945975b491781dde29e0f8187741992bce8af7dbb1f03ce921d387089c4a7 652 kind=1 cid=clo-1244c06de51c4a63 capc=0 argc=2 arity=66
+leaf clo-1244c06de51c4a63 0 "\x02:v"
+leaf clo-1244c06de51c4a63 1 "vs.core/prog-h-raw-get"
+leaf clo-1244c06de51c4a63 2 "vs.core/prog-h-cell-get"
+leaf clo-1244c06de51c4a63 3 "eve.core/IIndexed--vs-t--nth"
+leaf clo-1244c06de51c4a63 4 "lookup-value"
+leaf clo-1244c06de51c4a63 5 "vs.core/rt-ptab-fn"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

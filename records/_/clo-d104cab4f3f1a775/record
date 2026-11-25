@@ -2,8 +2,7 @@ vs-record 1
 name clo-d104cab4f3f1a775
 source vendor/eve/src/eve/map.cljc
 span sha256:cf1b3eb721eb2c6e9a3424ea09bb8521de000392713719d3cc183924bd78663a 5505
-order 1011136
-module clo-d104cab4f3f1a775 clo-d104cab4f3f1a775.wasm sha256:618a0f87a1da73dd496a9fca2f368546bb759918168885bab1bfd945fc4cf52c 3159 kind=1 cid=clo-d104cab4f3f1a775 capc=2 argc=1 arity=67
+module clo-d104cab4f3f1a775 clo-d104cab4f3f1a775.wasm sha256:5d81cfdefe3756444d5ed7a22669fe533fdd63bf71f053afb1aae85eb289171e 3318 kind=1 cid=clo-d104cab4f3f1a775 capc=2 argc=1 arity=67
 leaf clo-d104cab4f3f1a775 0 "eve.map/NODE_HEADER_SIZE"
 leaf clo-d104cab4f3f1a775 1 "lookup-value"
 leaf clo-d104cab4f3f1a775 2 "vs.core/num-mul"
@@ -14,5 +13,5 @@ leaf clo-d104cab4f3f1a775 6 "mmap/i32"
 leaf clo-d104cab4f3f1a775 7 "vs.core/num-bnot"
 leaf clo-d104cab4f3f1a775 8 "mmap/load-i32"
 leaf clo-d104cab4f3f1a775 9 "eve.deftype-proto.alloc/-sio-read-i32"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

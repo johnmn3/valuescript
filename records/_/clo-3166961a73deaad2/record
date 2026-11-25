@@ -2,10 +2,9 @@ vs-record 1
 name clo-3166961a73deaad2
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:2dbe13e7534fe361bcb0dedc2ba5a1a4110d40e3cb56b37196efd7e3233b0020 42
-order 1010931
-module clo-3166961a73deaad2 clo-3166961a73deaad2.wasm sha256:695b6e5f9fb83c7fa753cb67f0d0ed6508d9f13fd7e40c65cf4793deaf62709f 384 kind=1 cid=clo-3166961a73deaad2 capc=2 argc=0 arity=66
+module clo-3166961a73deaad2 clo-3166961a73deaad2.wasm sha256:83fa6a9eeb33692f5128e54c01fab94e612b83ac7101d39a145511e4acd4f271 509 kind=1 cid=clo-3166961a73deaad2 capc=2 argc=0 arity=66
 leaf clo-3166961a73deaad2 0 "vs.core/num-add"
 leaf clo-3166961a73deaad2 1 "lookup-value"
 leaf clo-3166961a73deaad2 2 "reduce"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

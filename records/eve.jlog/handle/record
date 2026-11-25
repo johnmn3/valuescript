@@ -1,0 +1,37 @@
+vs-record 1
+name eve.jlog/handle
+source vendor/eve/src/eve/jlog.cljc
+span sha256:adfa1955bcf4eb06354e18d4a2be679dc3508eb07453a8741aeafd303c312a60 118
+module meta meta.wasm sha256:080e1877df3a7a4cc6edf5c5241ff061eef35482336f2d2f04ae356d3b9b8c97 859 kind=0
+module fn fn.wasm sha256:feb51adb7acf26dd0f1d48dd9af61350db3cc6ca39dd901214a5583ee2dddf26 800 kind=1 arity=70
+leaf meta 0 "eve.jlog/handle"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01handle"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01path"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x01s"
+leaf meta 13 "\x01nonce"
+leaf meta 14 "\x01data-off"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "\x02:path"
+leaf fn 2 "\x02:n"
+leaf fn 3 "\x02:s"
+leaf fn 4 "\x02:mask"
+leaf fn 5 "vs.core/num-dec"
+leaf fn 6 "\x02:nonce"
+leaf fn 7 "\x02:data-off"
+leaf fn 8 "vs.core/rt-kvmap-own"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

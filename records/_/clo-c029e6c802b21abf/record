@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c029e6c802b21abf
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:a948849d926a91f8adae5f24c77bfd67a6deac091f1c3a41363c60574974d217 757
+module clo-c029e6c802b21abf clo-c029e6c802b21abf.wasm sha256:896010e1e63c7f97e97b8f86a824fef34f6dfb8002878f49f7b56660edaa2b0a 528 kind=1 cid=clo-c029e6c802b21abf capc=0 argc=1 arity=65
+leaf clo-c029e6c802b21abf 0 "vs.core/num-mod"
+leaf clo-c029e6c802b21abf 1 "vs.core/num-sub"
+leaf clo-c029e6c802b21abf 2 "vs.core/num-quot"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,7 +2,7 @@ vs-record 1
 name eve.mem/imr-bitmap-find-free-bulk
 source vendor/eve/src/eve/mem.cljc
 span sha256:2739fb43a7d0957a53ab010a80c72388d86dbc7d15414ec162a5570821dd2d64 1178
-module meta meta.wasm sha256:08315556ee74e74b1fa0cbb5c4b9384f241733d20e1bfd5efb0e9cc0d018d597 1259 kind=0
+module meta meta.wasm sha256:82271cec54fa230e51add759c990d3cd756d2cc68fa3d4aff60968fd3ebfe6fb 1337 kind=0
 module fn fn.wasm sha256:2360b055585a1970e03abf5b835f4487a76bfcd15bcc9592fc9c8f8eed2fe81b 4733 kind=1 arity=68
 leaf meta 0 "eve.mem/imr-bitmap-find-free-bulk"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -45,4 +45,4 @@ inline eve.mem/-read-bytes
 inline eve.mem/bitmap-bits-in-region
 inline eve.mem/scan-free
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

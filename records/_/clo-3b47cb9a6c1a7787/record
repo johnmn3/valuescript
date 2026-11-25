@@ -1,0 +1,33 @@
+vs-record 1
+name clo-3b47cb9a6c1a7787
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-3b47cb9a6c1a7787 clo-3b47cb9a6c1a7787.wasm sha256:6ace32427d1ff323d66298b30fe42b2590c50208546e04193a1c4f2a4af91b95 3681 kind=1 cid=clo-3b47cb9a6c1a7787 capc=1 argc=1 arity=66
+leaf clo-3b47cb9a6c1a7787 0 "vs.core/num-integer?"
+leaf clo-3b47cb9a6c1a7787 1 "\x02:vs-lay-1414753326"
+leaf clo-3b47cb9a6c1a7787 2 "vs.core/rt-slot-ref"
+leaf clo-3b47cb9a6c1a7787 3 "\x02:n"
+leaf clo-3b47cb9a6c1a7787 4 "vs.core/rt-field"
+leaf clo-3b47cb9a6c1a7787 5 "vs.core/num-lt"
+leaf clo-3b47cb9a6c1a7787 6 "\x02:off"
+leaf clo-3b47cb9a6c1a7787 7 "vs.core/num-add"
+leaf clo-3b47cb9a6c1a7787 8 "\x02:c"
+leaf clo-3b47cb9a6c1a7787 9 "some?"
+leaf clo-3b47cb9a6c1a7787 10 "binary-ubyte"
+leaf clo-3b47cb9a6c1a7787 11 "\x02:sio"
+leaf clo-3b47cb9a6c1a7787 12 "\x02:blk"
+leaf clo-3b47cb9a6c1a7787 13 "eve.deftype-proto.alloc/node-u8"
+leaf clo-3b47cb9a6c1a7787 14 "Index "
+leaf clo-3b47cb9a6c1a7787 15 " out of bounds for a binary of "
+leaf clo-3b47cb9a6c1a7787 16 " bytes"
+leaf clo-3b47cb9a6c1a7787 17 "cons"
+leaf clo-3b47cb9a6c1a7787 18 "seq-rest"
+leaf clo-3b47cb9a6c1a7787 19 "vs.interop/java-str"
+leaf clo-3b47cb9a6c1a7787 20 "\x02:eve/index-out-of-bounds"
+leaf clo-3b47cb9a6c1a7787 21 "zipmap"
+leaf clo-3b47cb9a6c1a7787 22 "ex-info"
+leaf clo-3b47cb9a6c1a7787 23 "throw-error"
+leaf clo-3b47cb9a6c1a7787 24 "vs.core/num-sub"
+leaf clo-3b47cb9a6c1a7787 25 "vs.core/num-le"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

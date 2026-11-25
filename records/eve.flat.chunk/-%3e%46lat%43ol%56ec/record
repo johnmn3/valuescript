@@ -2,28 +2,24 @@ vs-record 1
 name eve.flat.chunk/->FlatColVec
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
-order 2
-module value value.wasm sha256:4f8574defc92ac0f219a2bff1ab8481e53550b1c9c6075bac2ad4b6641359a94 401 kind=2
-module meta meta.wasm sha256:f828cf6d73e26ec4f58aa443b0b7746f349beefd21095a571bc772b6631b5afd 628 kind=0
-module value.1 value.1.wasm sha256:012afde64376302fb6a03b9b6db09a3348db68ccf777005e4f323405a9a7a0de 399 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%4cist
-module meta.1 meta.1.wasm sha256:f6edac19f7ed9239940b087f68a93c26b23286710ee9e37bd44611d744957f45 624 kind=0
-module value.2 value.2.wasm sha256:0dac9eadd7ba91c4fe67561b383af46dd87b914262a37455ba5fbfdcb8179d8b 398 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%53et
-module meta.2 meta.2.wasm sha256:4ddade4857b497eac9c21c6b2ecedd55f232b028b2b3daddd6c385730b1bfee8 622 kind=0
-module value.3 value.3.wasm sha256:bc0a2ed5624a4d75e89da7b363d012782f71f5636013ac1f3d3be4c3bf2610e0 398 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%4dap
-module meta.3 meta.3.wasm sha256:34b230d8f61d46a3b6f0f08679f4f5170324b645ec4314f287cab2178e7e973b 622 kind=0
-module value.4 value.4.wasm sha256:0d02693ab2b4e5a6f11cb4d1449ff19ec0011fe72c3313fa7be796cf684fc3d3 400 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%42atch
-module meta.4 meta.4.wasm sha256:59a54e39723e80d79560c31d07dc045ad97da677d91ceeab37085329e0866c4d 626 kind=0
-module value.5 value.5.wasm sha256:4f434f027fc0b4572c85b34927e7b6cb7302136cb75c5bf13d6e11f6735605c3 398 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%52ow
-module meta.5 meta.5.wasm sha256:4c41c8b8ec29e5522e924c551c186951c48816f105936ddb0fff3c7dda79518f 622 kind=0
-module value.6 value.6.wasm sha256:02e84b876e577a00d4d00be843890afa3e3bde1ac28685bdee65a9b0374a21ab 401 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%52ecord
-module meta.6 meta.6.wasm sha256:9589e227593292a0f2e4e0bd590dd6b3d923f4077492b1e42daf08b0c676af4f 628 kind=0
-module value.7 value.7.wasm sha256:14c6448ac513bf4a60611d0a49e3b29567a0e117d3b285f66bd44aeac0a57fd5 401 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%54agged
-module meta.7 meta.7.wasm sha256:9d39fb04b1a66731dd3a9d5f57b79af558d6b62c888113213027547c0a0574d5 628 kind=0
-module fn fn.wasm sha256:02af0e5265f0c6e54ad42294c3166e21cb57a6a81dff155c66f4fcb31ecf3033 576 kind=1 arity=69
-module clo-d86398747525c20d clo-d86398747525c20d.wasm sha256:cfee864955e8eaff9d2ef100258162423557358696c1e6336e83989739da3299 693 kind=1 cid=clo-d86398747525c20d capc=0 argc=2 arity=66
-module clo-541cecb741734088 clo-541cecb741734088.wasm sha256:b81e2ef0a61ee85eaa1fa91cab1c9c3450428742666ceedfce71d9e8f41a9ae3 789 kind=1 cid=clo-541cecb741734088 capc=0 argc=1 arity=65
-module clo-45816b13c4a61712 clo-45816b13c4a61712.wasm sha256:4d4bf4df786f203c1c29545fb90508de7a79172e40628d6aa392e3bc93ed21ea 693 kind=1 cid=clo-45816b13c4a61712 capc=0 argc=2 arity=66
-module clo-f4b90b187f7f0f4c clo-f4b90b187f7f0f4c.wasm sha256:fd4e0ce2a5ab3089a8bc1ab051d985dee1b7014c7cf714a8bdc2868b69ca9a9a 789 kind=1 cid=clo-f4b90b187f7f0f4c capc=0 argc=1 arity=65
+order 1
+module value value.wasm sha256:272615b46efbd7434da670c45e2920ca567df7d919700bd35dea18aa61a8b042 479 kind=2
+module meta meta.wasm sha256:d3d4105e18b13c8a43fb5041696bccded2bb7b3e5f8dc0f6a7aa706f086f6f9c 706 kind=0
+module value.1 value.1.wasm sha256:68c1bc93842ae7686177cdd45bd6f1467b5ebeecdf0d58512045b63d9e81b9fe 477 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%4cist
+module meta.1 meta.1.wasm sha256:0af32cb9902322ef17afdebffc773c0336754a02f127f128a6f70638540f5595 702 kind=0
+module value.2 value.2.wasm sha256:81f2d04a0d223a7926199bba7ab0f7d5df1623d73a8580fb84ec45c385988993 476 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%53et
+module meta.2 meta.2.wasm sha256:dcee78cbb743e24dda7f0fb61b49d43411dee990bf034892f24af28d1de0d409 700 kind=0
+module value.3 value.3.wasm sha256:811cb3d19661b93ead345dac705200fd90a7c0eb28ba37dfd92c0d0f96c50c17 476 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%4dap
+module meta.3 meta.3.wasm sha256:dc394ec0f8151d0525d1cfc61169600c0816d68b55ab18de236d50fdbff57abf 700 kind=0
+module value.4 value.4.wasm sha256:dc053806dbe872530d2b308fa3c6ffa498b9b015d9c71256776d6dd9f4c12ad0 478 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%42atch
+module meta.4 meta.4.wasm sha256:2738a3b7eb683105cd839867c98d3a9d3af17f606e5f305586ceaffaae3b4925 704 kind=0
+module value.5 value.5.wasm sha256:d674b37ae11dbbcad3bea074f1c9b2a9a521d98fe28662c9b12d4d11652a1797 476 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%52ow
+module meta.5 meta.5.wasm sha256:551a441d61e3412ebc5e7c5feae8bd7d84e2007d3d7505e821ee4e7a8699365e 700 kind=0
+module value.6 value.6.wasm sha256:5a78260c8678efccffc70d92b8b0d8965ce0fcdef84e772668fcff399d2561e3 479 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%52ecord
+module meta.6 meta.6.wasm sha256:794c31dca0777d1274766a1d63f20a95b69e4c040a3ecc116455463a8908a3fc 706 kind=0
+module value.7 value.7.wasm sha256:b35ebb8ea5a32d6d631eb0c182deb9bf9454bee321748d4f8478e30001cd9b64 479 kind=2 fname=eve.flat.chunk%2f-%3e%46lat%54agged
+module meta.7 meta.7.wasm sha256:e379490aeaa57a1f680fe6bce7d7ebce2b0c952e7e77d160f18b2094329cb120 706 kind=0
+module fn fn.wasm sha256:6b0f5adc4ef46831fe0d4ced359df7e1d7debc1f2288032d1d9efc3643a6f9f4 835 kind=1 arity=69
 leaf value 0 "eve.flat.chunk/->FlatColVec"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/->FlatColVec"
@@ -146,53 +142,5 @@ leaf fn 6 "vs.core/prog-h-field-cell"
 leaf fn 7 "\x02:_d"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "vs.core/rt-typed-t"
-leaf clo-d86398747525c20d 0 "\x02:ctx"
-leaf clo-d86398747525c20d 1 "vs.core/prog-h-raw-get"
-leaf clo-d86398747525c20d 2 "\x02:off"
-leaf clo-d86398747525c20d 3 "\x02:_h"
-leaf clo-d86398747525c20d 4 "\x02:_d"
-leaf clo-d86398747525c20d 5 "vs.core/prog-h-cell-get"
-leaf clo-d86398747525c20d 6 "\x02:vs-type"
-leaf clo-d86398747525c20d 7 "eve.flat.chunk/FlatColVec"
-leaf clo-d86398747525c20d 8 "\x02:mm"
-leaf clo-d86398747525c20d 9 "vs.core/prog-h-field-cell"
-leaf clo-d86398747525c20d 10 "vs.core/rt-kvmap-own"
-leaf clo-d86398747525c20d 11 "vs.core/rt-typed-t"
-leaf clo-541cecb741734088 0 "\x02:ctx"
-leaf clo-541cecb741734088 1 "vs.core/prog-h-raw-get"
-leaf clo-541cecb741734088 2 "\x02:off"
-leaf clo-541cecb741734088 3 "\x02:mm"
-leaf clo-541cecb741734088 4 "eve.flat.chunk/vec-rep-of"
-leaf clo-541cecb741734088 5 "some?"
-leaf clo-541cecb741734088 6 "eve.flat.chunk/to-rep"
-leaf clo-541cecb741734088 7 "eve.flat.chunk/MetaVal--vs-shape"
-leaf clo-541cecb741734088 8 "lookup-value"
-leaf clo-541cecb741734088 9 "\x02:vs-lay--249236041"
-leaf clo-541cecb741734088 10 "vs.core/rt-struct-alloc-t"
-leaf clo-541cecb741734088 11 "vs.core/rt-struct-set-mut"
-leaf clo-45816b13c4a61712 0 "\x02:ctx"
-leaf clo-45816b13c4a61712 1 "vs.core/prog-h-raw-get"
-leaf clo-45816b13c4a61712 2 "\x02:off"
-leaf clo-45816b13c4a61712 3 "\x02:_h"
-leaf clo-45816b13c4a61712 4 "\x02:_d"
-leaf clo-45816b13c4a61712 5 "vs.core/prog-h-cell-get"
-leaf clo-45816b13c4a61712 6 "\x02:vs-type"
-leaf clo-45816b13c4a61712 7 "eve.flat.chunk/FlatColVec"
-leaf clo-45816b13c4a61712 8 "\x02:mm"
-leaf clo-45816b13c4a61712 9 "vs.core/prog-h-field-cell"
-leaf clo-45816b13c4a61712 10 "vs.core/rt-kvmap-own"
-leaf clo-45816b13c4a61712 11 "vs.core/rt-typed-t"
-leaf clo-f4b90b187f7f0f4c 0 "\x02:ctx"
-leaf clo-f4b90b187f7f0f4c 1 "vs.core/prog-h-raw-get"
-leaf clo-f4b90b187f7f0f4c 2 "\x02:off"
-leaf clo-f4b90b187f7f0f4c 3 "\x02:mm"
-leaf clo-f4b90b187f7f0f4c 4 "eve.flat.chunk/vec-rep-of"
-leaf clo-f4b90b187f7f0f4c 5 "some?"
-leaf clo-f4b90b187f7f0f4c 6 "eve.flat.chunk/to-rep"
-leaf clo-f4b90b187f7f0f4c 7 "eve.flat.chunk/MetaVal--vs-shape"
-leaf clo-f4b90b187f7f0f4c 8 "lookup-value"
-leaf clo-f4b90b187f7f0f4c 9 "\x02:vs-lay--249236041"
-leaf clo-f4b90b187f7f0f4c 10 "vs.core/rt-struct-alloc-t"
-leaf clo-f4b90b187f7f0f4c 11 "vs.core/rt-struct-set-mut"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

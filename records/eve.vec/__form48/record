@@ -2,8 +2,7 @@ vs-record 1
 name eve.vec/__form48
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-order 25
-module meta meta.wasm sha256:0c58c3ca1e860d5a91276b89c9dcc16a544390d2c07b09daf007f61a2f29ca5b 642 kind=0
+module meta meta.wasm sha256:9e636c48725971d1e299e2c9309baaeb0bc96a93f4d92b07e50b7f59029698d5 721 kind=0
 leaf meta 0 "eve.vec/->transient-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +20,5 @@ inline eve.deftype-proto.alloc/transient-scope
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/->TransientEveVector
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

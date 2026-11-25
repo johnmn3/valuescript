@@ -3,9 +3,9 @@ name vs.interop/supers-of
 source src/vs/interop.vs
 span sha256:a2cf60b13aea106462134925c8357a3b9f4e00070caeffeab904075e762e3393 129
 order 1000000
-module fn fn.wasm sha256:8330a1a87833b1f9f62837131cd3a9745ce2d2a2951603f92c8fbe2e0d649783 378 kind=1 arity=65
+module fn fn.wasm sha256:7fd4355e1c1b603e1f7ede25391bb6847647562efe6b4daca993035395d45f3a 476 kind=1 arity=65
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "rest"
 leaf fn 2 "vec"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

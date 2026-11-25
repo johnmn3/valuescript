@@ -2,9 +2,9 @@ vs-record 1
 name java.util.AbstractCollection/-list-hash
 source src/java/util/AbstractCollection.vs
 span sha256:040d0d798f04512c4ae285bc9398741be1516604a0a3d98bc432d0cc87fb7556 139
-order 1000360
+order 1000000
 module fn fn.wasm sha256:ebcc4110895a05fa942a549b02031ef3f22048f046efbc1609b196e5192c7ce6 528 kind=1 arity=65
 leaf fn 0 "clo-2f4adf9cc3b0df6e"
 leaf fn 1 "reduce"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

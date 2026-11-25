@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat-io/bytes=
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:2a2ef01c5d7d5c0e31e4e5b69ae8b95c562ab84bf7b600f665b39558c21628e2 435
-module meta meta.wasm sha256:b84e5c39b0144faa30429a3cb5ea04af37ce57e15f54db6ef116210c3ea1dc64 877 kind=0
-module fn fn.wasm sha256:84fd35842dcc0807092e2ace0a15e882be4759266675bc85b0d75580dd9c4c9d 3995 kind=1 arity=69
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:466178efe0318e0e0f43552ba7cd9e622d3e9b39023428a5c1b87bedea8a58da 338
+module meta meta.wasm sha256:463713bd3379133f88ce5f53aebfd60668965484b5f4a280995fd368de07623d 952 kind=0
+module fn fn.wasm sha256:b4cb95006b3a2550dad8ba12597daab8e0c7a8069c288c496a714e7f8b252936 3388 kind=1 arity=69
 leaf meta 0 "eve.flat-io/bytes="
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01bytes="
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "Are the n bytes of chunk c at off equal to host bytes bs from boff?\x0a   False when bs holds fewer than n bytes from boff."
+leaf meta 9 "Are the n bytes of chunk c at off equal to host bytes bs from boff? False when bs holds fewer than n bytes from boff."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
 leaf meta 12 "\x01off"
@@ -24,17 +24,20 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "alength"
-leaf fn 3 "vs.core/num-le"
-leaf fn 4 "=="
-leaf fn 5 "vs.core/num-int"
-leaf fn 6 "aget"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "vs.core/num-ulong"
-leaf fn 9 "eve.flat-io/hb"
-leaf fn 10 "vs.core/num-inc"
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "binary?"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "alength"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "=="
+leaf fn 8 "binary-ubyte"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "vs.core/num-inc"
+inline eve.flat-io/hb
+inline eve.flat-io/hlen
 inline eve.flat-io/u8
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,7 @@
+vs-record 1
+name clo-bd6f7f9daaf5a7bf
+source src/vs/thread.vs
+span sha256:4ae2cbea8ae405f51d366b324f0bb715d4e4117ef395fc869477efaf6338721c 945
+module clo-bd6f7f9daaf5a7bf clo-bd6f7f9daaf5a7bf.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-bd6f7f9daaf5a7bf capc=2 argc=0 arity=66
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

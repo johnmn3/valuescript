@@ -1,0 +1,28 @@
+vs-record 1
+name clo-9200a1a9cf0ed2e2
+source src/java/util/Random.vs
+span sha256:f3d13904f5dbc11119992f97c79cc88565fce23143b5a753b7acb3b46e42a1dd 1512
+module clo-9200a1a9cf0ed2e2 clo-9200a1a9cf0ed2e2.wasm sha256:df5706d03e063bea02f039c960064d0cd6f2efc4a1075120b93e16ed97b67388 1534 kind=1 cid=clo-9200a1a9cf0ed2e2 capc=0 argc=0 arity=64
+leaf clo-9200a1a9cf0ed2e2 0 "java.util.Random/-uniquifier"
+leaf clo-9200a1a9cf0ed2e2 1 "lookup-value"
+leaf clo-9200a1a9cf0ed2e2 2 "clo-1bbf86875aa16011"
+leaf clo-9200a1a9cf0ed2e2 3 "swap!"
+leaf clo-9200a1a9cf0ed2e2 4 "java.util.Random/-p32"
+leaf clo-9200a1a9cf0ed2e2 5 "mod"
+leaf clo-9200a1a9cf0ed2e2 6 "System/nanoTime"
+leaf clo-9200a1a9cf0ed2e2 7 "\x02:state"
+leaf clo-9200a1a9cf0ed2e2 8 "java.util.Random/-p48"
+leaf clo-9200a1a9cf0ed2e2 9 "java.util.Random/-p24"
+leaf clo-9200a1a9cf0ed2e2 10 "quot"
+leaf clo-9200a1a9cf0ed2e2 11 "java.util.Random/-mult-hi"
+leaf clo-9200a1a9cf0ed2e2 12 "java.util.Random/-mult-lo"
+leaf clo-9200a1a9cf0ed2e2 13 "identity"
+leaf clo-9200a1a9cf0ed2e2 14 "\x02:seed"
+leaf clo-9200a1a9cf0ed2e2 15 "\x02:gauss"
+leaf clo-9200a1a9cf0ed2e2 16 "vs.core/rt-kvmap-own"
+leaf clo-9200a1a9cf0ed2e2 17 "atom"
+leaf clo-9200a1a9cf0ed2e2 18 "\x02:vs-type"
+leaf clo-9200a1a9cf0ed2e2 19 "java.util.Random"
+leaf clo-9200a1a9cf0ed2e2 20 "assoc"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

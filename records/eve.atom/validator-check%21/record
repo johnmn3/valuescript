@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/validator-check!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3916763b070b2c9568731c6a9bbe9f124cbe9541f7f55187fdfac1700ccae56d 414
-module meta meta.wasm sha256:8a718dda9c519f53e63b7661bca2ed8905dd3076d2a56804940e53d0f54a619a 994 kind=0
-module fn fn.wasm sha256:1be459d74111c9b6edf9a2c94e6f43cf6892acfdf2ad9e3a48c19f54e22bf03a 769 kind=1 arity=66
+module meta meta.wasm sha256:911cbc4f73eeaca47e24ac6b800931a919fb5897d8e341bac8ed9aa35ae3a1cb 1072 kind=0
+module fn fn.wasm sha256:93e9b15fb29310137b4300ef804554f4fad29d698d61d9264ad002f9a726b575 894 kind=1 arity=66
 leaf meta 0 "eve.atom/validator-check!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 3 "vs.interop/construct"
 leaf fn 4 "throw-error"
 inline eve.atom/illegal-state
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

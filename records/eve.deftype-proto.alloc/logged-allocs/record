@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/logged-allocs
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:421114f214ae401bd85e58d2ae2f06ba303441845e7d737e09926647dd40f473 245
-module meta meta.wasm sha256:cf1c9ce0592253ab32e929cff86e5c44c6d9fe9c86374716d9c9edd54dee6148 850 kind=0
-module fn fn.wasm sha256:e0e1902b574033f393546d1e697b390ad13c57773f933de4bc3331394bc73c7d 911 kind=1 arity=65
+module meta meta.wasm sha256:58a16ca2964f171e469d4fc96560b907eb9b2f6a71ce0522eafe305a1e8b19a0 928 kind=0
+module fn fn.wasm sha256:3d5aef61d3442652b854df3c1ca45fc97b59e8efcce3d79660cd473676e9aa66 1009 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/logged-allocs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "\x02:log"
 leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "deref"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

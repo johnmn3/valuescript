@@ -2,9 +2,8 @@ vs-record 1
 name clo-96cb9aca25816c56
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
-order 1011307
-module clo-96cb9aca25816c56 clo-96cb9aca25816c56.wasm sha256:85f0279ac80ec76e3860337ad0e8fb55dda7fd99f3f52922e4336a33706e12bf 385 kind=1 cid=clo-96cb9aca25816c56 capc=0 argc=1 arity=65
+module clo-96cb9aca25816c56 clo-96cb9aca25816c56.wasm sha256:5eab508f6b912bd20042b56817b38056ac23121f581c0cbf1d693a4da66a3b2d 483 kind=1 cid=clo-96cb9aca25816c56 capc=0 argc=1 arity=65
 leaf clo-96cb9aca25816c56 0 "vs.core/num-mod"
 leaf clo-96cb9aca25816c56 1 "vs.core/num-add"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

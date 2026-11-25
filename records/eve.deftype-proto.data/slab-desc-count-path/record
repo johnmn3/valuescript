@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/slab-desc-count-path
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:f18a1f195f1be2e35ae61ebc2903a59f25fa2345c74069d7bcb51004501f6d75 193
-module meta meta.wasm sha256:6f5bd7d54561b440e7dd279bb887f7e8c1235192e7d3e5bd76684d41eaff5825 854 kind=0
-module fn fn.wasm sha256:2b74722e32c919459e77f1b9321cfd8416308d8979224b8ceba4f6d6a7d7e99d 368 kind=1 arity=66
+module meta meta.wasm sha256:2bf6a4eacdd24948992848733009f71e1cd94a5458483971b804e4580c20657a 932 kind=0
+module fn fn.wasm sha256:7fbaacd8ae3327f3797f4f5bf8002a7cd2ce1da4a7dbab59590b23f298a4494d 493 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-desc-count-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 ".slab"
 leaf fn 1 ".desc-count"
 leaf fn 2 "str"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

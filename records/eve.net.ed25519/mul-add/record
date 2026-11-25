@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/mul-add
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:bb465918a2c855c373d234f0c1bf2eccb4b4ff30976394227b10e66181eb6540 222
-module meta meta.wasm sha256:1deb4c19ad12833c6cc1781e5ff2f01e9cade02e2b407eacbceb7a16a32c6de2 823 kind=0
-module fn fn.wasm sha256:e6e07fbd8bfa8039ad4bb525068efb933c4cf802df361c34bb499f825abe9d09 1387 kind=1 arity=68
+module meta meta.wasm sha256:dd118a807c1b9d1cf390216cf1723dc51030bd2812fbf12170a61aa798c39f9f 901 kind=0
+module fn fn.wasm sha256:57fd13d0b6fb91f8d974949bdb2c1b5f01c22516b13263121c45dea9ab65fa64 1620 kind=1 arity=68
 leaf meta 0 "eve.net.ed25519/mul-add"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,5 +40,5 @@ leaf fn 13 "vs.core/num-mul"
 leaf fn 14 "assoc"
 inline eve.net.ed25519/pack
 inline eve.net.ed25519/padd
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

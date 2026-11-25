@@ -1,0 +1,43 @@
+vs-record 1
+name eve.bin/of-bytes
+source vendor/eve/src/eve/bin.cljc
+span sha256:72636129af70267b408e9c8d32e68c684425ac803f132f467f206870dbe2db19 192
+module meta meta.wasm sha256:6a8b8dcf6178715d29fb4223ef6147b4a9e4741565e40cd664517ce1de4c9e75 862 kind=0
+module fn fn.wasm sha256:24d061cb6b925c91172eb8b680dbe859261dc5e035c9cd064704bec2ce0384df 1642 kind=1 arity=65
+leaf meta 0 "eve.bin/of-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01of-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The binary of host byte array bs's bytes (the edge in: one copy, so a later write to bs is not seen)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "byte-array"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "aget"
+leaf fn 7 "aset"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "binary?"
+leaf fn 11 "binary"
+leaf fn 12 "eve.bin/Bin--vs-shape"
+leaf fn 13 "lookup-value"
+leaf fn 14 "\x02:vs-lay-1414753326"
+leaf fn 15 "vs.core/rt-struct-alloc-t"
+leaf fn 16 "vs.core/rt-struct-set-mut"
+inline eve.bin/copy-run
+inline eve.bin/view-bytes
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-07463f233370baf1
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-07463f233370baf1 clo-07463f233370baf1.wasm sha256:ef601d9fd16eecd20f964567f0d9bf7af968bcd17113914216c260084f21bd14 547 kind=1 cid=clo-07463f233370baf1 capc=0 argc=1 arity=65
+leaf clo-07463f233370baf1 0 "\x02:v"
+leaf clo-07463f233370baf1 1 "vs.core/prog-h-raw-get"
+leaf clo-07463f233370baf1 2 "\x02:sio"
+leaf clo-07463f233370baf1 3 "vs.core/prog-h-cell-get"
+leaf clo-07463f233370baf1 4 "array-map"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

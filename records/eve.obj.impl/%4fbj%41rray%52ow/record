@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/ObjArrayRow
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
-module value value.wasm sha256:b9dbce2cb674fd4f672dbb8c7e51d261fc462530cfa42a19ea0532a484da8626 416 kind=2
-module meta meta.wasm sha256:4f3a789315e7ec595989d6020665acf4592c3bcad587c9a7ef7eb87d797206f0 411 kind=0
+module value value.wasm sha256:4ea6f11844dc946e2734c44a409481fb02bfb7cbc63991f5e697e990768e1cd7 494 kind=2
+module meta meta.wasm sha256:9ae6158b4b6303a3a2cf030c65a7e9bf147ea1aa9458536fa70ec827b245e165 489 kind=0
 leaf value 0 "eve.obj.impl/ObjArrayRow"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -16,5 +16,5 @@ inline eve.core/seq
 inline eve.obj.impl/-obj-array-parts
 inline eve.obj.impl/ObjArrayRow--vs-new
 inline eve.obj.impl/row-value
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

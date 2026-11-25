@@ -2,8 +2,8 @@ vs-record 1
 name eve.types/existing-def
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:d6fba108fd91b139466cefc49baec3960584fde7bea18f11f7378d1ccc07620c 155
-module meta meta.wasm sha256:d20c1bac8e38f92563808fcdae2d4a75824cf1ecf3bea96a97ac21b3264e3339 791 kind=0
-module fn fn.wasm sha256:0c38f375412ebc70e5db92f86c9753c02056ffc9068cfa0e71e948b973b16102 520 kind=1 arity=66
+module meta meta.wasm sha256:c62182094610c719ec1f802704217267c6e4de7af91164e188ed1bf377600b47 869 kind=0
+module fn fn.wasm sha256:200ea70bd8919b5394b2caeee216d5b6e79fab9bef23a5d64ae119d0eefa9df9 645 kind=1 arity=66
 leaf meta 0 "eve.types/existing-def"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 1 "\x02:value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-kvmap-own"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

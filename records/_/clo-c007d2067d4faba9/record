@@ -2,8 +2,7 @@ vs-record 1
 name clo-c007d2067d4faba9
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:024649270949a9b846b28e0f80528d02f6608d8228194d66490a0d40cae9b366 646
-order 1011028
-module clo-c007d2067d4faba9 clo-c007d2067d4faba9.wasm sha256:4caa57db53cc634c8f6b305c01ee5211152234d19a7d2a4ffbb85a0c7ca9cdce 2491 kind=1 cid=clo-c007d2067d4faba9 capc=4 argc=1 arity=69
+module clo-c007d2067d4faba9 clo-c007d2067d4faba9.wasm sha256:d8e3b5b155fccf890fee0bd3f467ad9a29f58c2e04cc926f739b8c9516789221 6500 kind=1 cid=clo-c007d2067d4faba9 capc=4 argc=1 arity=69
 leaf clo-c007d2067d4faba9 0 "\x02:ks"
 leaf clo-c007d2067d4faba9 1 "get"
 leaf clo-c007d2067d4faba9 2 "nth"
@@ -15,10 +14,11 @@ leaf clo-c007d2067d4faba9 7 "vs.core/rt-lng-bits"
 leaf clo-c007d2067d4faba9 8 "vs.core/num-mul"
 leaf clo-c007d2067d4faba9 9 "vs.core/num-add"
 leaf clo-c007d2067d4faba9 10 "\x02:wide?"
-leaf clo-c007d2067d4faba9 11 "eve.flat-io/u32"
-leaf clo-c007d2067d4faba9 12 "eve.flat-io/u16"
-leaf clo-c007d2067d4faba9 13 "vs.core/num-ulong"
-leaf clo-c007d2067d4faba9 14 "eve.flat.chunk/read-value"
-leaf clo-c007d2067d4faba9 15 "vs.core/num-long"
+leaf clo-c007d2067d4faba9 11 "binary-ubyte"
+leaf clo-c007d2067d4faba9 12 "vs.core/num-bnot"
+leaf clo-c007d2067d4faba9 13 "vs.core/num-inc"
+leaf clo-c007d2067d4faba9 14 "vs.core/num-ulong"
+leaf clo-c007d2067d4faba9 15 "eve.flat.chunk/read-value"
+leaf clo-c007d2067d4faba9 16 "vs.core/num-long"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

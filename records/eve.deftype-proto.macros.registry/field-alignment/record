@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.macros.registry/field-alignment
 source vendor/eve/src/eve/deftype_proto/macros/registry.cljc
 span sha256:43980d64dcf8f903730b39634dba1f4ec335491f1271dfcc16d358b0eee63a82 180
-module meta meta.wasm sha256:c68ed00f15ce293c8b200f9057859631cf8547c9ce86614072a502c05ecaf690 700 kind=0
-module fn fn.wasm sha256:ae11c7bbe0423612d98536b4ee5931248bff178759023020830a38ee8d5bd8b3 1246 kind=1 arity=65
+module meta meta.wasm sha256:03234246e5ed08bf09dc7e7731520a5515dd76e3e217189f35b8c8612b259ea2 779 kind=0
+module fn fn.wasm sha256:a794154922404dde433a6f1809607a0ce55d3ad89ef7bccd4bd259a8eafdfdc9 1344 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros.registry/field-alignment"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 6 "\x02:uint32"
 leaf fn 7 "\x02:float32"
 leaf fn 8 "\x02:float64"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

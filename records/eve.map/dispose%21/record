@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/dispose!
 source vendor/eve/src/eve/map.cljc
 span sha256:2a5555c0e1b4c95f569b34e801a6d6ef302e551f5f6b268baefca67cfd289dfc 408
-module meta meta.wasm sha256:92fa6f039195fa9dd8142ed1025789352f784885b625ff6adc003a4aa0840801 757 kind=0
-module fn fn.wasm sha256:5a48e2e886f50aec988871b76e2e3ba34065ec85c6da1ec83adb8d213570c16b 2734 kind=1 arity=65
+module meta meta.wasm sha256:6688c2efe279aaddcbfd9be59b5d2e76b068d1c5cf6e253534e0a06291764691 835 kind=0
+module fn fn.wasm sha256:bc6c209363a6b7413b37f9c630372c802471e650b297a9010934fcd556661389 2832 kind=1 arity=65
 leaf meta 0 "eve.map/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

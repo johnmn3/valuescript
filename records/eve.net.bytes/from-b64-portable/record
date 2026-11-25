@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/from-b64-portable
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:e4d8df918b3fa0b78e26d1911b2c0464ae0ac334d315289069eec6f96ed6429c 1556
-module meta meta.wasm sha256:d1695e4e5a5a8933455b5548233ef1fc19467ab463ccd7408718f7cfbee40bbf 884 kind=0
-module fn fn.wasm sha256:beb09757d7471efdb56556c270a1719657b1466faec9e03ca07e71a7816fcc86 2164 kind=1 arity=65
+module meta meta.wasm sha256:b8c47f106dbfa2da8d32dfe0e6faaf4342fbb04d4912ada083c7db7843acc244 962 kind=0
+module fn fn.wasm sha256:03b2f2bf85147915fd32af850c4fa023ec39f95bbfc4c43b337781fe8db84026 2262 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/from-b64-portable"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 10 "vs.core/num-neg?"
 leaf fn 11 "vs.core/num-inc"
 leaf fn 12 "vs.core/num-bnot"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

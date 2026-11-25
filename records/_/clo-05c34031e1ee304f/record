@@ -1,0 +1,10 @@
+vs-record 1
+name clo-05c34031e1ee304f
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-05c34031e1ee304f clo-05c34031e1ee304f.wasm sha256:b332b9e65058a8dd4f14bc36bcf0d80a7d7daecc0b1d9bd48816669ea2af4113 748 kind=1 cid=clo-05c34031e1ee304f capc=0 argc=2 arity=66
+leaf clo-05c34031e1ee304f 0 "\x02:millis"
+leaf clo-05c34031e1ee304f 1 "get"
+leaf clo-05c34031e1ee304f 2 "number?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

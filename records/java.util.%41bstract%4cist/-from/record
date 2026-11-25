@@ -2,8 +2,8 @@ vs-record 1
 name java.util.AbstractList/-from
 source src/java/util/AbstractList.vs
 span sha256:28ce3b8c2fb061996f1c01cb3e7b11358f2f89aa9c4d1fe287e73bcc1fd97896 214
-order 1007183
-module fn fn.wasm sha256:8108b587e832a8ff7e3662b7b12f6936367b405e09c899cb3ec47fe1cb56a731 2572 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:5f2f6755148b312e55db52e2a3d00a59e994d05f0bba9dcf97240203c3738e9e 2697 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -35,4 +35,4 @@ leaf fn 27 "seq"
 leaf fn 28 "\x02:state"
 leaf fn 29 "atom"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

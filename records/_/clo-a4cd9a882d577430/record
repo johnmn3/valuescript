@@ -1,0 +1,16 @@
+vs-record 1
+name clo-a4cd9a882d577430
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-a4cd9a882d577430 clo-a4cd9a882d577430.wasm sha256:1b74f06df16be56ecf522427b7add9c7815735adb088a8e76c36df399f8af8db 1109 kind=1 cid=clo-a4cd9a882d577430 capc=0 argc=2 arity=66
+leaf clo-a4cd9a882d577430 0 "\x02:vs-lay-1936406032"
+leaf clo-a4cd9a882d577430 1 "vs.core/rt-slot-ref"
+leaf clo-a4cd9a882d577430 2 "\x02:sio__"
+leaf clo-a4cd9a882d577430 3 "vs.core/rt-field"
+leaf clo-a4cd9a882d577430 4 "\x02:offset__"
+leaf clo-a4cd9a882d577430 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-a4cd9a882d577430 6 "eve.codec/value->eve-bytes"
+leaf clo-a4cd9a882d577430 7 "eve.hamt-util/portable-hash-bytes"
+leaf clo-a4cd9a882d577430 8 "eve.set/hamt-find"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

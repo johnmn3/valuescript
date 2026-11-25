@@ -2,8 +2,7 @@ vs-record 1
 name clo-ff0a0837c7f08c22
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:716434914d310ca9c24c12016596de5cbea261baff05f3d4ba0eaf3484710fa5 612
-order 1010902
-module clo-ff0a0837c7f08c22 clo-ff0a0837c7f08c22.wasm sha256:e81ad70b169212c65d38cacaa46e0dc0a77b67b844b0c2f3efada21ce36e4e5d 29732 kind=1 cid=clo-ff0a0837c7f08c22 capc=1 argc=2 arity=67
+module clo-ff0a0837c7f08c22 clo-ff0a0837c7f08c22.wasm sha256:f738cf957c5c244271371347cf511c8f09cb9677b2bcf90142b5ea521437a8f6 29891 kind=1 cid=clo-ff0a0837c7f08c22 capc=1 argc=2 arity=67
 leaf clo-ff0a0837c7f08c22 0 "nth"
 leaf clo-ff0a0837c7f08c22 1 "eve.net.u64/POW2"
 leaf clo-ff0a0837c7f08c22 2 "lookup-value"
@@ -22,5 +21,5 @@ leaf clo-ff0a0837c7f08c22 14 "cons"
 leaf clo-ff0a0837c7f08c22 15 "seq-rest"
 leaf clo-ff0a0837c7f08c22 16 "eve.net.sha512/add"
 leaf clo-ff0a0837c7f08c22 17 "vs.core/num-ge"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

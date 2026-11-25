@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/error-data
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:161d8b4608799254cf9c16e3adfae351259345cbc9f210f6a39c98495ea1b90c 37
-module meta meta.wasm sha256:0942dee4c5fafa50b4c7dfe5a3f2090b5be33bf312827fad8e8a65f361e1bc9c 648 kind=0
-module fn fn.wasm sha256:711e74d5236e6ee93026ecb12cede51e6a223584030fa754d29710999e9e0091 493 kind=1 arity=65
+module meta meta.wasm sha256:c4e342f87e8411bef5bbb9e86b39b0f3b704710bc550b744057e879176e6c44d 727 kind=0
+module fn fn.wasm sha256:2f8248c09a450fdce1ba96a69036783b31407268ac4f351842a30f1e4f646fff 591 kind=1 arity=65
 leaf meta 0 "eve.thread-host/error-data"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 5 "\x02:data"
 leaf fn 6 "ex-data"
 leaf fn 7 "vs.core/rt-kvmap-own"
 inline eve.thread-host/error-data*
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

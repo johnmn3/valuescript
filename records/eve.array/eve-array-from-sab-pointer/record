@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/eve-array-from-sab-pointer
 source vendor/eve/src/eve/array.cljc
 span sha256:0a0373664be8f2271aeddc2c7629e4266430ee9beb3bd222fc669ff7728f35fc 275
-module meta meta.wasm sha256:d2a84c61f3d4cc8dd50620d90012cca768d3da984efdaab1039c919fc6902210 754 kind=0
-module fn fn.wasm sha256:ec2a1aa31c8de7344c66d86897abee8970c3ca997a240b9e7b9b4700f5872424 10185 kind=1 arity=66
+module meta meta.wasm sha256:946e0fce254e4d99214abe29ec836080d3f99af5016c1daf2b3b7660e52663dd 832 kind=0
+module fn fn.wasm sha256:24dacb0e67b28ff0d702252495afd378049e5c47a14b995ec940d12597b7916b 10310 kind=1 arity=66
 leaf meta 0 "eve.array/eve-array-from-sab-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ inline eve.array/subtype->atomic?
 inline eve.array/subtype->elem-shift
 inline eve.slab-io/read-u8
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

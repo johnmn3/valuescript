@@ -2,9 +2,9 @@ vs-record 1
 name eve.array/write-host-array!
 source vendor/eve/src/eve/array.cljc
 span sha256:bc376d5f110dc7112df5fe6a35f398e82c0bf0652cd4450fa36a8e3cd897f478 676
-module meta meta.wasm sha256:5ca0e16829f359d956ff8fcaee1f6a3593f5bf8e8022d435e7ab6dd2b6434c0b 987 kind=0
+module meta meta.wasm sha256:bfb1bfabb05281759b07c9ebafaeb8c15a053828f7aae8704ada74ba7edc5aab 1065 kind=0
 module fn fn.wasm sha256:0679fc40fdcd191c57576cae9ef9c54db74ff317d00b087acf15d44567d2fcf7 503 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:1c965231f5a5adea641d7d3ab1f7567750d0b5d727ae3648a8723527ed1e15a7 8386 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:3a938aa63a99d60735df9972d3c234af5780c172778ddea31540a430b5e23150 8422 kind=1 arity=67
 leaf meta 0 "eve.array/write-host-array!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,14 +52,15 @@ leaf fn.1 24 "number?"
 leaf fn.1 25 "vs.core/num-mul"
 leaf fn.1 26 "vs.core/num-add"
 leaf fn.1 27 "mmap/i32"
-leaf fn.1 28 "vs.core/num-lt"
-leaf fn.1 29 "aget"
-leaf fn.1 30 "mmap/u8!"
-leaf fn.1 31 "vs.core/num-inc"
-leaf fn.1 32 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn.1 28 "vs.core/rt-scope-open-mark"
+leaf fn.1 29 "vs.core/num-lt"
+leaf fn.1 30 "aget"
+leaf fn.1 31 "mmap/u8!"
+leaf fn.1 32 "vs.core/num-inc"
+leaf fn.1 33 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.array/subtype->elem-size
 inline eve.encoding/array-subtype+bytes
 inline eve.encoding/illegal-argument
 inline eve.slab-io/write-bytes!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,12 +2,12 @@ vs-record 1
 name vs.interop/invoke
 source src/vs/interop.vs
 span sha256:61a8eeaed6810ade8953e77de21ddaaddef82a5dd8463d5f06f339291ab1d49b 660
-order 1000001
-module fn fn.wasm sha256:7b6bbec3b629609848125f69b3e28c2edd8997a8e8c90c99c5eb93912472e0fc 818 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:1e55d16a8ed2ee4819bbce997188183b7ef14a3775ce81f6fe1151d0d87d367b 824 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:fc65e6a8036332c3ff75819c761fd106d039db23f1440e0edc59099dc6ab3b20 830 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:3757b5e6e2fd015bf71f3343af7431a38a1e3063241563aeda66b9a2b3d56767 831 kind=1 arity=69
-module fn.4 fn.4.wasm sha256:cafba0caea309757cdef4a433dd93794bcee5045dd636147eefddec58c2a8300 369 kind=1 arity=70
+order 1000000
+module fn fn.wasm sha256:684ac2a0477d6905e1491f1247aab420ef29ee765a9387871d9f2c75e37364bb 943 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:f78cdf1ab4f34fbee0f1af9332a407c2962f1a3390b9a6827c523d1317691b0f 983 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:6d8d34029cdc40fd8a198adcefae6267990e53c6a6dad71d15050e3c6d61e466 1063 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:965015a532e591459aef9eb14aec6012681bbfb60e82a856560b5a2ab445a97b 1089 kind=1 arity=69
+module fn.4 fn.4.wasm sha256:a508ce8b4aa81f195677f7edcd602ab11529b1fd98e32b39ef3743dc21faaf7e 653 kind=1 arity=70
 leaf fn 0 "vs.interop/-calls"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -34,5 +34,5 @@ leaf fn.3 4 "get"
 leaf fn.3 5 "vs.interop/invoke*"
 leaf fn.3 6 "apply"
 leaf fn.4 0 "vs.interop/invoke*"
-layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

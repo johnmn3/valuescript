@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/utf8-string
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:fec43da67443032d5cab6f0bdcccba36ffd9ab1c8e63301930d3c40cf95a2e88 175
-module meta meta.wasm sha256:6c34bebafad0b4007f02020bcb5606030c36184b9141dfd5be0c59cc488799b3 680 kind=0
-module fn fn.wasm sha256:f7bbf140a5fe7272b215e679a1525d9022b514d0c2dd7596392ba9f973205747 3266 kind=1 arity=67
+module meta meta.wasm sha256:d7ee0fdb99971d1dacfed6461142f39c56f1bf9823bd8a1d16da507357bf6635 759 kind=0
+module fn fn.wasm sha256:a23d843c50b465ff58d1b18365352631dfdcf2f21093b3e6468610e5b70bf669 3461 kind=1 arity=67
 leaf meta 0 "eve.encoding/utf8-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,14 +25,15 @@ leaf fn 2 "deref"
 leaf fn 3 "eve.encoding/CELL_BYTES"
 leaf fn 4 "mmap/reserve!"
 leaf fn 5 "reset!"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-bnot"
-leaf fn 10 "mmap/u8!"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "mmap/bytes"
-leaf fn 13 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-scope-open-mark"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "mmap/u8!"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "mmap/bytes"
+leaf fn 14 "vs.core/num-lt"
 inline eve.encoding/cell
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

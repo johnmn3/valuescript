@@ -2,12 +2,12 @@ vs-record 1
 name java.lang.Character/lower-cp
 source src/java/lang/Character.vs
 span sha256:5c8a6f1ab334d7b9e5a3e9beca03e4987cc1f89d3ab394f2130b2b4bccb1226c 1147
-order 1006984
-module fn fn.wasm sha256:fc25142c990c99b1beb2063203907dd3df1da0a091212c5c9fda71ba8dc9ace5 6259 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:d5dd046335a6eb5eadf6d2339aef70df2e163fd0cf9cb0a777e6b61c6c94c374 6357 kind=1 arity=65
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
 leaf fn 2 "values-not-equal"
 leaf fn 3 "values-equal"
 leaf fn 4 "java.lang.Character/upper-cp"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

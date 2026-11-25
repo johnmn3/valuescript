@@ -1,0 +1,11 @@
+vs-record 1
+name java.util.concurrent.ConcurrentHashMap/-m
+source src/java/util/concurrent/ConcurrentHashMap.vs
+span sha256:3555272c41d512b0e4e4464852804f5e29b9047bd394d9099fca973d5a153ec6 41
+order 1000000
+module fn fn.wasm sha256:f313ccf058086e96e9d147593cebdeb19ccde1aa0d533f0b8169d9535411312b 492 kind=1 arity=65
+leaf fn 0 "java.util.AbstractMap/-methods"
+leaf fn 1 "lookup-value"
+leaf fn 2 "get"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -3,8 +3,8 @@ name vs.interop/-slurp
 source src/vs/interop.vs
 span sha256:c4b7cc6c3bee0b3179d0d7650c20fdf3f46a29ca67dfafb492628a4bd761bc75 342
 order 1000000
-module fn fn.wasm sha256:6045f73ea5e36de69a877c71e41bc89e876df43ae0d1eb88a60bcbfb3ad1ac0b 366 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:8d7fbb24be80da66e717d34f6c01a4c727a32ebc0f97399f2ef8dd589e8b849e 899 kind=1 arity=66
+module fn fn.wasm sha256:aace63a9adc24c070f2ec742dda26793127878d7deab4c7957e8ca09e938d589 464 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:15c6a52d9df0e1f2831acba55493a06725a4287652d47f511cd12dfedc224383 1024 kind=1 arity=66
 leaf fn 0 "vs.interop/-slurp"
 leaf fn.1 0 "vs.interop/-io"
 leaf fn.1 1 "lookup-value"
@@ -23,4 +23,4 @@ leaf fn.1 13 "\x02:cause"
 leaf fn.1 14 "vs.core/rt-kvmap-own"
 leaf fn.1 15 "throw-error"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

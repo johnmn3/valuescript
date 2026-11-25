@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ef1767d71faf9307
+source vendor/eve/src/eve/vec.cljc
+span sha256:bead465740c0af5a0092bcb235edcdd8237d414243ddd641ac0126c87e1c20d5 697
+module clo-ef1767d71faf9307 clo-ef1767d71faf9307.wasm sha256:9a72a4e42c84e77463a8aa6b4e0382fcf0682299a9790d8a786bca6c8866116f 546 kind=1 cid=clo-ef1767d71faf9307 capc=2 argc=1 arity=67
+leaf clo-ef1767d71faf9307 0 "-sab-retire-diff!"
+leaf clo-ef1767d71faf9307 1 "get"
+leaf clo-ef1767d71faf9307 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

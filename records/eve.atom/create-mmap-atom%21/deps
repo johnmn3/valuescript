@@ -7,6 +7,8 @@ eve.atom/MmapAtom--vs-new
 eve.atom/atom-domain-state
 eve.atom/claim-atom-slot!
 eve.atom/fnv-1a-hash
+eve.atom/jlog-note-claim!
+eve.atom/jlog?
 eve.atom/mmap-swap!
 eve.atom/register-name!
 eve.atom/with-domain-write

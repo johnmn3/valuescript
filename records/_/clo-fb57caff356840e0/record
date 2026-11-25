@@ -2,7 +2,6 @@ vs-record 1
 name clo-fb57caff356840e0
 source src/java/util/AbstractSet.vs
 span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
-order 7
 module clo-fb57caff356840e0 clo-fb57caff356840e0.wasm sha256:cc46a569f1626ed92bc7d01641725f40e64de548c8295011be5cef1844bc05f4 2462 kind=1 cid=clo-fb57caff356840e0 capc=0 argc=2 arity=66
 leaf clo-fb57caff356840e0 0 "clo-cf4b568f7b4a0cca"
 leaf clo-fb57caff356840e0 1 "map?"
@@ -30,4 +29,4 @@ leaf clo-fb57caff356840e0 22 "vector?"
 leaf clo-fb57caff356840e0 23 "seq"
 leaf clo-fb57caff356840e0 24 "reduce"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

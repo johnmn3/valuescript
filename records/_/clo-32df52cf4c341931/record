@@ -1,0 +1,8 @@
+vs-record 1
+name clo-32df52cf4c341931
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:5d4158dcbc940a140223da5dce35d7b57380c50741cc093665d0e5bbceb40336 608
+module clo-32df52cf4c341931 clo-32df52cf4c341931.wasm sha256:163eec64ba175d085451e156428e097f38d372fbc24952a47b53893f7e00ff9a 548 kind=1 cid=clo-32df52cf4c341931 capc=1 argc=1 arity=66
+leaf clo-32df52cf4c341931 0 "nth"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

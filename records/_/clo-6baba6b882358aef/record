@@ -2,8 +2,6 @@ vs-record 1
 name clo-6baba6b882358aef
 source src/java/lang/Throwable.vs
 span sha256:85a9c64ca7a9cadd8a53ff5b5cfa80098a9097fd0d92ef3f3fdf5bd970415855 830
-order 1000346
 module clo-6baba6b882358aef clo-6baba6b882358aef.wasm sha256:e882c00825bfe10e9fa21ab63bcdd6ad82c388a47bee6b1519a945a4d277a315 454 kind=1 cid=clo-6baba6b882358aef capc=0 argc=2 arity=66
-module clo-6baba6b882358aef.1 clo-6baba6b882358aef.1.wasm sha256:e882c00825bfe10e9fa21ab63bcdd6ad82c388a47bee6b1519a945a4d277a315 454 kind=1 cid=clo-6baba6b882358aef capc=0 argc=2 arity=66
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

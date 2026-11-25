@@ -2,8 +2,8 @@ vs-record 1
 name vs.mmap/await-answer!
 source src/vs/mmap.vs
 span sha256:b6f07a87d02ea023c5f484a5bc364ef1e07647b8992a4bba4e925fa51f415951 655
-order 1008461
-module fn fn.wasm sha256:716ddda6225d0ff425b2298c68f495c55989b985d1acb61e947b202812aaff67 905 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:0ec8678ce367a62b420753a8106436e9a976b68c912f396b88dc663998778fe1 1003 kind=1 arity=65
 leaf fn 0 "mmap/load-i32"
 leaf fn 1 "values-equal"
 leaf fn 2 "mmap/wait-i32"
@@ -13,4 +13,4 @@ leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "ex-info"
 leaf fn 7 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

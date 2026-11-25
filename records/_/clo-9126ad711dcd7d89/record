@@ -1,0 +1,9 @@
+vs-record 1
+name clo-9126ad711dcd7d89
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:fb4238285ffe5d6f95cd49e663bd50a7fccaa9bb419ba083c635f89c2bc57483 802
+module clo-9126ad711dcd7d89 clo-9126ad711dcd7d89.wasm sha256:6818552b06e520364ad4ffb91976861f641767545ca75a27eecb31aa8693d395 528 kind=1 cid=clo-9126ad711dcd7d89 capc=0 argc=1 arity=65
+leaf clo-9126ad711dcd7d89 0 "nth"
+leaf clo-9126ad711dcd7d89 1 "eve.codec/value->eve-bytes"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

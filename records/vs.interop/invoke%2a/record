@@ -3,7 +3,7 @@ name vs.interop/invoke*
 source src/vs/interop.vs
 span sha256:01a3bf5c14841f25f32acae7e20f0c5ad0f7a14f8221d2f55ad9d39a85ff11c5 1675
 order 1000000
-module fn fn.wasm sha256:ef13d18cffe64f216e5ac00a884d06c76c2a8a5ca281ad36d6a69e8483fe6c97 3183 kind=1 arity=67
+module fn fn.wasm sha256:1109310f456dbc62ad76b94458c582e378bdf2c85664b125e0e26fab0b1e9400 3342 kind=1 arity=67
 leaf fn 0 "Cannot invoke \""
 leaf fn 1 "()\" because the receiver is null"
 leaf fn 2 "str"
@@ -48,5 +48,5 @@ leaf fn 40 " args for class "
 leaf fn 41 "vs.interop/-call-method"
 leaf fn 42 "vs.interop/-calls"
 leaf fn 43 "assoc-in"
-layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

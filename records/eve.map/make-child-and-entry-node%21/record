@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/make-child-and-entry-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:555f091c0c4f17ee80a101db4f51fbf2acf1b558aaa1ef37e2ccb61eaf36c84a 675
-module meta meta.wasm sha256:52dc93568947962b9d92580a210a048c5366a6fb59a04490487752d4b31559c9 936 kind=0
-module fn fn.wasm sha256:b9ea2abc265745159d487e2d603e6420ba65b6f89a2248ae88afb7f63d61f732 25808 kind=1 arity=71
+module meta meta.wasm sha256:83b685d617d0773ffbe9bbca0afb0943194d5869e3cb8e8c8bcb227efa94dd13 1014 kind=0
+module fn fn.wasm sha256:7963072a4fd074bd2144897eae994914b5381d58261d8febe4ed29c94a10643b 26116 kind=1 arity=71
 leaf meta 0 "eve.map/make-child-and-entry-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,5 +58,5 @@ inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,12 +2,12 @@ vs-record 1
 name eve.obj.impl/ObjArray--vs-new
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
-order 1010485
-module fn fn.wasm sha256:f0edd11254a549f2c605dec76c0bc80a1c2e677ea89ee53cfcc8228dd82bed58 544 kind=1 arity=68
+order 1000000
+module fn fn.wasm sha256:47561a4e6ea6febce6df4c29134fb7f6ad517fc8a311d3779309819080327d7a 778 kind=1 arity=68
 leaf fn 0 "eve.obj.impl/ObjArray--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1756735819"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

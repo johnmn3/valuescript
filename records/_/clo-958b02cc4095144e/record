@@ -1,0 +1,35 @@
+vs-record 1
+name clo-958b02cc4095144e
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-958b02cc4095144e clo-958b02cc4095144e.wasm sha256:8e94ec8301a7f6efe59d74ef4d88413fd3ba9e659461cd01ac362f417920df76 4367 kind=1 cid=clo-958b02cc4095144e capc=0 argc=1 arity=65
+leaf clo-958b02cc4095144e 0 "\x02:vs-lay-466857137"
+leaf clo-958b02cc4095144e 1 "vs.core/rt-slot-ref"
+leaf clo-958b02cc4095144e 2 "\x02:sio__"
+leaf clo-958b02cc4095144e 3 "vs.core/rt-field"
+leaf clo-958b02cc4095144e 4 "\x02:offset__"
+leaf clo-958b02cc4095144e 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-958b02cc4095144e 6 "vs.core/num-pos?"
+leaf clo-958b02cc4095144e 7 "eve.list/NODE_VLEN_OFFSET"
+leaf clo-958b02cc4095144e 8 "lookup-value"
+leaf clo-958b02cc4095144e 9 "number?"
+leaf clo-958b02cc4095144e 10 "vs.core/num-bnot"
+leaf clo-958b02cc4095144e 11 "vs.core/rt-lng-bits"
+leaf clo-958b02cc4095144e 12 "vs.core/num-mul"
+leaf clo-958b02cc4095144e 13 "vs.core/num-add"
+leaf clo-958b02cc4095144e 14 "mmap/i32"
+leaf clo-958b02cc4095144e 15 "mmap/load-i32"
+leaf clo-958b02cc4095144e 16 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-958b02cc4095144e 17 "eve.list/NODE_VDATA_OFFSET"
+leaf clo-958b02cc4095144e 18 "byte-array"
+leaf clo-958b02cc4095144e 19 "vs.core/num-lt"
+leaf clo-958b02cc4095144e 20 "mmap/u8"
+leaf clo-958b02cc4095144e 21 "vs.core/num-ubyte"
+leaf clo-958b02cc4095144e 22 "vs.core/rt-store!"
+leaf clo-958b02cc4095144e 23 "vs.core/rt-acc-set"
+leaf clo-958b02cc4095144e 24 "aset"
+leaf clo-958b02cc4095144e 25 "vs.core/num-inc"
+leaf clo-958b02cc4095144e 26 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-958b02cc4095144e 27 "eve.codec/eve-bytes->value"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

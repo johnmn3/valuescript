@@ -1,0 +1,8 @@
+vs-record 1
+name clo-67d1f82c3ec8007f
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:6cbc2ede875609de9673ed8f520b4be99b7ec7fc8ba9744b443613968680f4ac 70
+module clo-67d1f82c3ec8007f clo-67d1f82c3ec8007f.wasm sha256:fd6271e565bb372d9b15b29ef191ec92dfb9d8ee0ce4a464b23abf9ed1623c15 569 kind=1 cid=clo-67d1f82c3ec8007f capc=0 argc=1 arity=65
+leaf clo-67d1f82c3ec8007f 0 "eve.deftype-proto.serialize/fresh-ref-table"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

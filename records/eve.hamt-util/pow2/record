@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/pow2
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:eda59d0545c6ef5321183b8e9627ded05dfeaa3fcae33d330c6b6e7537f639f2 37
-module meta meta.wasm sha256:5520efff4a247773ef905bbc3f414a1a9e884e1dc46bc0090d478cb6e4ef7618 691 kind=0
-module fn fn.wasm sha256:2eb1ea45a85568ca5db63a6fd0026da54cb2041a2bcf8edba39140ecc9b81574 388 kind=1 arity=65
+module meta meta.wasm sha256:752b490ff7df167556d294b78cb235a489aa90c6213674c422b972ee92cef5f3 770 kind=0
+module fn fn.wasm sha256:73f647ecbaa41ac311da832895059ec9b41720e8b461c707adfdbb3bc1252de1 486 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/pow2"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-util/pow2-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "nth"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

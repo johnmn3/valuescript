@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/cons-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
-module meta meta.wasm sha256:c59cfc3532f47b3fb2d71f8032c833b84d2c4d1086a6a3f264feb1b8d4792f09 660 kind=0
-module value value.wasm sha256:c1ff17452eb10df08d5d32ea6607ba9265579fe98bc15addd4209dcd37a84db6 398 kind=2
-module meta.1 meta.1.wasm sha256:069fd410fb75fee91b3ad937e883b4e825dbe96da359eb48b5181d13b3324fb9 622 kind=0
-module fn fn.wasm sha256:49a7e8f3f71ee56418783b7aa4b612175e3901e9a5c28284182475962b119869 5647 kind=1 arity=66
+module meta meta.wasm sha256:6d0adf831c224cae2d0fd00c6be20b5f8369c5d59d1fd2ccb2d8ddf935f57233 739 kind=0
+module value value.wasm sha256:a9afdf1b3cd0cad17583ff5cbcfed365eb38303f4019c8566c526e181217488f 476 kind=2
+module meta.1 meta.1.wasm sha256:aedac1ae8f6cf58b2aff1a184bf67d9a6e27a5b90910245e0024db5bbab709b6 700 kind=0
+module fn fn.wasm sha256:927c4fb890906149bcb33223cc1c04102b59f992ed2e10bb69b9225e5d686161 7651 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/cons-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,37 +45,36 @@ leaf fn 7 "vs.core/rt-slot-ref"
 leaf fn 8 "\x02:b"
 leaf fn 9 "vs.core/rt-field"
 leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-int"
-leaf fn 12 "aget"
-leaf fn 13 "vs.core/num-ulong"
-leaf fn 14 "eve.flat.chunk/to-rep"
-leaf fn 15 "=="
-leaf fn 16 "eve.flat.chunk/appendable?"
-leaf fn 17 "clo-258ea0cdb8acdcd7"
-leaf fn 18 "eve.flat.chunk/append-attempt"
-leaf fn 19 "clo-cf74027484ebf56e"
-leaf fn 20 "eve.flat.chunk/IFlatHandle--vs-t--rep"
-leaf fn 21 "eve.flat.chunk/scan"
-leaf fn 22 "eve.flat.chunk/build-chunk"
-leaf fn 23 "eve.flat.chunk/open"
-leaf fn 24 "clo-2726dd26dc84166a"
-leaf fn 25 "vs.core/num-inc"
-leaf fn 26 "eve.flat-io/varint"
-leaf fn 27 "nth"
-leaf fn 28 "\x02:wide?"
-leaf fn 29 "eve.flat-io/u32"
-leaf fn 30 "eve.flat-io/u16"
-leaf fn 31 "second"
-leaf fn 32 "clo-5ce095e6be0a273f"
-leaf fn 33 "eve.flat.chunk/set-elements"
-leaf fn 34 "some"
-leaf fn 35 "boolean"
-leaf fn 36 "clo-7c2ceacc6537c7dd"
-leaf fn 37 "clo-540e9b90c793d392"
+leaf fn 11 "binary-ubyte"
+leaf fn 12 "vs.core/num-ulong"
+leaf fn 13 "eve.flat.chunk/to-rep"
+leaf fn 14 "=="
+leaf fn 15 "eve.flat.chunk/appendable?"
+leaf fn 16 "clo-258ea0cdb8acdcd7"
+leaf fn 17 "eve.flat.chunk/append-attempt"
+leaf fn 18 "clo-cf74027484ebf56e"
+leaf fn 19 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 20 "eve.flat.chunk/scan"
+leaf fn 21 "eve.flat.chunk/build-chunk"
+leaf fn 22 "eve.flat.chunk/open"
+leaf fn 23 "clo-2726dd26dc84166a"
+leaf fn 24 "vs.core/num-inc"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "vs.core/num-bnot"
+leaf fn 27 "vs.core/num-add"
+leaf fn 28 "nth"
+leaf fn 29 "\x02:wide?"
+leaf fn 30 "second"
+leaf fn 31 "clo-5ce095e6be0a273f"
+leaf fn 32 "eve.flat.chunk/set-elements"
+leaf fn 33 "some"
+leaf fn 34 "boolean"
+leaf fn 35 "clo-a415e950a3ca7f5d"
+leaf fn 36 "clo-540e9b90c793d392"
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack
 inline eve.flat.chunk/set-parts
 inline eve.flat.chunk/tag-at
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Arrays/-default-of
 source src/java/util/Arrays.vs
 span sha256:df9d3cc81bc85f94dc44df7526102f136249badc6a452fa15608cbc9c87ec231 367
-order 1007112
-module fn fn.wasm sha256:7204c619c31231941edf8e6d2db474383b4113d37796174c533443dcd641af74 789 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:77810d715320f905eb24b446a0b3a9643ba69c90c917da6f6b49b53733c61442 911 kind=1 arity=65
 leaf fn 0 "clo-52be763d21f751e9"
 leaf fn 1 "filter"
 leaf fn 2 "empty?"
@@ -12,4 +12,4 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "every?"
 leaf fn 6 "boolean?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

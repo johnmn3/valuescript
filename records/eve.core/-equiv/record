@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/-equiv
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d29d8d3f20d127dc53806348bb9ee5860bd7e05180109487f5a0cee19132046a 39
-order 1008059
-module fn fn.wasm sha256:69f97b5532328197390e4792b8acab8e5dc2e4a5b8d28b7de5f95073e27294ae 412 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:d7c312bc7f3b25bfe00f9e69d14012a44f74a3809750f162ed9ec2a98763c84f 537 kind=1 arity=66
 leaf fn 0 "eve.core/IEquiv--vs-t--equiv"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call2"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

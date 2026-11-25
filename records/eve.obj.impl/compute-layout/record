@@ -2,9 +2,8 @@ vs-record 1
 name eve.obj.impl/compute-layout
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:0970be047a7e3bb5b939ef437b88ff6ad275ff212c428e359cededde164e62dc 1176
-module meta meta.wasm sha256:88af6c4f288becb14dd766b5fc64a512c6b17e6648f96c97617dbe5a398790d8 872 kind=0
+module meta meta.wasm sha256:b4a3b84ea286ff11701cd58ccabb8a06f0435167ee0cfc0ed457336cc7c39682 950 kind=0
 module fn fn.wasm sha256:ca0c976248d9cf5b9a2c217e686be595458e392133d626d53ec5e891111b7b1a 1530 kind=1 arity=65
-module clo-992204f843b2df55 clo-992204f843b2df55.wasm sha256:466c4f0c1f04798c7167b3aac9a08acca2b3e4afd2f9c826ee9ed19b249b99ad 606 kind=1 cid=clo-992204f843b2df55 capc=0 argc=1 arity=65
 leaf meta 0 "eve.obj.impl/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,12 +45,6 @@ leaf fn 20 "identity"
 leaf fn 21 "\x02:fields"
 leaf fn 22 "\x02:order"
 leaf fn 23 "\x02:total-size"
-leaf clo-992204f843b2df55 0 "nth"
-leaf clo-992204f843b2df55 1 "eve.obj.impl/type-alignments"
-leaf clo-992204f843b2df55 2 "lookup-value"
-leaf clo-992204f843b2df55 3 "get"
-leaf clo-992204f843b2df55 4 "vs.core/num-sub"
-leaf clo-992204f843b2df55 5 "str"
 inline eve.obj.impl/align-offset
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

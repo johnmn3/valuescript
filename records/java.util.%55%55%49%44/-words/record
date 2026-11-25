@@ -2,8 +2,8 @@ vs-record 1
 name java.util.UUID/-words
 source src/java/util/UUID.vs
 span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
-order 1006824
-module fn fn.wasm sha256:a6a8dded933146d87f99f34554109d428cc73f773f8b773dfc3dd13d8ffc87c3 558 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:1faff36b18a5b1124bf44cd5cf317aa83d87291e1ef64fcd7806c5b5e7df147e 681 kind=1 arity=65
 leaf fn 0 "\x02:uuid"
 leaf fn 1 "get"
 leaf fn 2 "-"
@@ -11,5 +11,5 @@ leaf fn 3 ""
 leaf fn 4 "clojure.string/replace"
 leaf fn 5 "identity"
 leaf fn 6 "clo-7b072b20192f6776"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

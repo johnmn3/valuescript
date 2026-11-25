@@ -1,0 +1,11 @@
+vs-record 1
+name clo-506aef7a72433f7a
+source src/vs/interop.vs
+span sha256:01cd69ee37fcf8761463920d0fb0af75f4c71b0214e1d7ec090026e60e94ccea 408
+module clo-506aef7a72433f7a clo-506aef7a72433f7a.wasm sha256:29c811496c74bc7213eeefcac62c0a24484b002221033a1a7c4158187db47734 620 kind=1 cid=clo-506aef7a72433f7a capc=0 argc=2 arity=66
+leaf clo-506aef7a72433f7a 0 "number?"
+leaf clo-506aef7a72433f7a 1 "char"
+leaf clo-506aef7a72433f7a 2 "str"
+leaf clo-506aef7a72433f7a 3 "vs.interop/-pm-append"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

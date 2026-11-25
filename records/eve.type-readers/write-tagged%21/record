@@ -2,9 +2,9 @@ vs-record 1
 name eve.type-readers/write-tagged!
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:79656c36ae93da113dfe3efff27f7e240707d849d20d61b1ad68e350bbbcd8ce 499
-module meta meta.wasm sha256:760bf0d616d5c97fcb0ebbc1411d18781f90f81e97d85f4ad7cbf82043cb4383 958 kind=0
-module fn fn.wasm sha256:445928f5022c0838e58aeec68fddbc8f1fa6ad59ea08e1a0378457cf64c04b72 422 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:45e40ea102107d12afed9b72cbfdbcaeb0b32dd9a960c24b3a5187047811052e 564 kind=1 arity=68
+module meta meta.wasm sha256:db5e0fc9cd69ecb251e3e4b5105f56ca7b4a6873c719d7d7dc3d5d5ffc1a5135 1036 kind=0
+module fn fn.wasm sha256:d754f1f1c50b847620f09daf1022b11b539cc47fbadcc3517d5446015d9c2c6d 582 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:fef3f94e4ca42454f1e584dc356fdd69c653e2c915251b54b64e6cfb99a72343 822 kind=1 arity=68
 leaf meta 0 "eve.type-readers/write-tagged!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,5 +43,5 @@ leaf fn.1 9 "}"
 leaf fn.1 10 "write"
 leaf fn.1 11 "vs.interop/invoke"
 inline eve.encoding/write!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

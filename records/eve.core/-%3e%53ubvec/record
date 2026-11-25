@@ -2,109 +2,12 @@ vs-record 1
 name eve.core/->Subvec
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
-order 1008327
-module fn fn.wasm sha256:7259e0f31d5edce5f37fba97ee00ec05a7b7d6fe3cdd987100956fb817a61e65 537 kind=1 arity=68
-module clo-ebd117ec5132c9c0 clo-ebd117ec5132c9c0.wasm sha256:39a57280534da8dcc390eb46cebb3dbb21911764dfd5c55e067950c76c4e6075 718 kind=1 cid=clo-ebd117ec5132c9c0 capc=0 argc=1 arity=65
-module clo-a997368bb6b92f01 clo-a997368bb6b92f01.wasm sha256:a97fa9522444967ac9fc61dce822728220e6bdbc6a0d60ec08b6d351bcdcf292 375 kind=1 cid=clo-a997368bb6b92f01 capc=2 argc=1 arity=67
-module clo-aee725d31baf28fb clo-aee725d31baf28fb.wasm sha256:d609f946d632efeb036bab9df3666895e792f02e640f84c34daa6fdff03dc7ee 1989 kind=1 cid=clo-aee725d31baf28fb capc=0 argc=2 arity=66
-module clo-4651eb410fe7daf7 clo-4651eb410fe7daf7.wasm sha256:3f5f481a1bf1bbca4789c065ed1a2f6baa4c3b1c8e42e05d028972533b6c4888 1889 kind=1 cid=clo-4651eb410fe7daf7 capc=0 argc=3 arity=67
-module clo-084c2a116e93d22d clo-084c2a116e93d22d.wasm sha256:652e4a079387a8b55c59c2467e365c4d7cdc13f02d42a30c4b59382824e54fc0 373 kind=1 cid=clo-084c2a116e93d22d capc=2 argc=1 arity=67
-module clo-a0290998889fe7cf clo-a0290998889fe7cf.wasm sha256:698e2c2f11799aef8615ceb34b407b403b7bf29c5d1264d0b05cb542cb3f6f67 1082 kind=1 cid=clo-a0290998889fe7cf capc=0 argc=1 arity=65
-module clo-3cd53b8d71488ec1 clo-3cd53b8d71488ec1.wasm sha256:04d0c5cb054f4c2e17eade72cbb1c107a721a0278a5fc0b33f3f53c506138142 373 kind=1 cid=clo-3cd53b8d71488ec1 capc=2 argc=1 arity=67
-module clo-9ad1f9e852f1e884 clo-9ad1f9e852f1e884.wasm sha256:9a1b28573abb04d180edaf32890848958a561ec5d78dde699a1403b987ce7272 999 kind=1 cid=clo-9ad1f9e852f1e884 capc=0 argc=2 arity=66
-module clo-e5dea8ad6bab65c5 clo-e5dea8ad6bab65c5.wasm sha256:b5521be0d8ae81ff6515fa29162db95c1bf680fb92f6a84727362cc0a8e8c44a 375 kind=1 cid=clo-e5dea8ad6bab65c5 capc=2 argc=1 arity=67
-module clo-648ebb75ca0c109c clo-648ebb75ca0c109c.wasm sha256:4a4fed04fc9a5fd4279cf6fb310ce7318ca732048a66e724a04bfab953ea7acc 542 kind=1 cid=clo-648ebb75ca0c109c capc=0 argc=1 arity=65
-module clo-0a62dd7c668f8d6b clo-0a62dd7c668f8d6b.wasm sha256:c686d589bf911e74914b3320cce876e6f10b036b680498ff082feee40c6d4306 374 kind=1 cid=clo-0a62dd7c668f8d6b capc=2 argc=1 arity=67
-module clo-f81c04243745821c clo-f81c04243745821c.wasm sha256:e3edae518f16800bd69de8ac6cb31129bb70906f3284c50988ab655aa2b1a1bf 1018 kind=1 cid=clo-f81c04243745821c capc=0 argc=2 arity=66
-module clo-dd5870af6113d39d clo-dd5870af6113d39d.wasm sha256:21d9205cfa6f131c2c65ddc34a1ec1204ef7da05f893844302fcfa828e44a34d 379 kind=1 cid=clo-dd5870af6113d39d capc=2 argc=1 arity=67
+order 1000000
+module fn fn.wasm sha256:1b9674135ba263e783ea51c2a6323a140f8d9998b870d621e0a9a14662b59678 771 kind=1 arity=68
 leaf fn 0 "eve.core/Subvec--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--885134282"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-leaf clo-ebd117ec5132c9c0 0 "\x02:vs-lay--885134282"
-leaf clo-ebd117ec5132c9c0 1 "vs.core/rt-slot-ref"
-leaf clo-ebd117ec5132c9c0 2 "\x02:start"
-leaf clo-ebd117ec5132c9c0 3 "vs.core/rt-field"
-leaf clo-ebd117ec5132c9c0 4 "\x02:end"
-leaf clo-ebd117ec5132c9c0 5 "vs.core/num-sub"
-leaf clo-a997368bb6b92f01 0 "-count"
-leaf clo-a997368bb6b92f01 1 "get"
-leaf clo-a997368bb6b92f01 2 "assoc"
-leaf clo-aee725d31baf28fb 0 "\x02:vs-lay--885134282"
-leaf clo-aee725d31baf28fb 1 "vs.core/rt-slot-ref"
-leaf clo-aee725d31baf28fb 2 "\x02:v"
-leaf clo-aee725d31baf28fb 3 "vs.core/rt-field"
-leaf clo-aee725d31baf28fb 4 "\x02:start"
-leaf clo-aee725d31baf28fb 5 "\x02:end"
-leaf clo-aee725d31baf28fb 6 "vs.core/num-sub"
-leaf clo-aee725d31baf28fb 7 "vs.core/num-lt"
-leaf clo-aee725d31baf28fb 8 "vs.core/num-add"
-leaf clo-aee725d31baf28fb 9 "eve.core/IIndexed--vs-t--nth"
-leaf clo-aee725d31baf28fb 10 "lookup-value"
-leaf clo-aee725d31baf28fb 11 "vs.core/rt-ptab-fn"
-leaf clo-aee725d31baf28fb 12 "java.lang.IndexOutOfBoundsException"
-leaf clo-aee725d31baf28fb 13 "vs.interop/construct"
-leaf clo-aee725d31baf28fb 14 "throw-error"
-leaf clo-aee725d31baf28fb 15 "vs.core/num-le"
-leaf clo-4651eb410fe7daf7 0 "\x02:vs-lay--885134282"
-leaf clo-4651eb410fe7daf7 1 "vs.core/rt-slot-ref"
-leaf clo-4651eb410fe7daf7 2 "\x02:v"
-leaf clo-4651eb410fe7daf7 3 "vs.core/rt-field"
-leaf clo-4651eb410fe7daf7 4 "\x02:start"
-leaf clo-4651eb410fe7daf7 5 "\x02:end"
-leaf clo-4651eb410fe7daf7 6 "vs.core/num-sub"
-leaf clo-4651eb410fe7daf7 7 "vs.core/num-lt"
-leaf clo-4651eb410fe7daf7 8 "vs.core/num-add"
-leaf clo-4651eb410fe7daf7 9 "eve.core/IIndexed--vs-t--nth"
-leaf clo-4651eb410fe7daf7 10 "lookup-value"
-leaf clo-4651eb410fe7daf7 11 "vs.core/rt-ptab-fn"
-leaf clo-4651eb410fe7daf7 12 "vs.core/num-le"
-leaf clo-084c2a116e93d22d 0 "-nth"
-leaf clo-084c2a116e93d22d 1 "get"
-leaf clo-084c2a116e93d22d 2 "assoc"
-leaf clo-a0290998889fe7cf 0 "\x02:vs-lay--885134282"
-leaf clo-a0290998889fe7cf 1 "vs.core/rt-slot-ref"
-leaf clo-a0290998889fe7cf 2 "\x02:v"
-leaf clo-a0290998889fe7cf 3 "vs.core/rt-field"
-leaf clo-a0290998889fe7cf 4 "identity"
-leaf clo-a0290998889fe7cf 5 "\x02:start"
-leaf clo-a0290998889fe7cf 6 "\x02:end"
-leaf clo-a0290998889fe7cf 7 "vs.core/num-lt"
-leaf clo-a0290998889fe7cf 8 "clo-32d9fbf9aa5ffb04"
-leaf clo-a0290998889fe7cf 9 "range"
-leaf clo-a0290998889fe7cf 10 "map"
-leaf clo-3cd53b8d71488ec1 0 "-seq"
-leaf clo-3cd53b8d71488ec1 1 "get"
-leaf clo-3cd53b8d71488ec1 2 "assoc"
-leaf clo-9ad1f9e852f1e884 0 "eve.core/ISeqable--vs-t--seq"
-leaf clo-9ad1f9e852f1e884 1 "lookup-value"
-leaf clo-9ad1f9e852f1e884 2 "vs.core/rt-ptab-call1"
-leaf clo-9ad1f9e852f1e884 3 "seq?"
-leaf clo-9ad1f9e852f1e884 4 "eve.core/host-seq"
-leaf clo-9ad1f9e852f1e884 5 "vs.core/num-equals"
-leaf clo-e5dea8ad6bab65c5 0 "-equiv"
-leaf clo-e5dea8ad6bab65c5 1 "get"
-leaf clo-e5dea8ad6bab65c5 2 "assoc"
-leaf clo-648ebb75ca0c109c 0 "\x02:vs-lay--885134282"
-leaf clo-648ebb75ca0c109c 1 "vs.core/rt-slot-ref"
-leaf clo-648ebb75ca0c109c 2 "\x02:meta"
-leaf clo-648ebb75ca0c109c 3 "vs.core/rt-field"
-leaf clo-0a62dd7c668f8d6b 0 "-meta"
-leaf clo-0a62dd7c668f8d6b 1 "get"
-leaf clo-0a62dd7c668f8d6b 2 "assoc"
-leaf clo-f81c04243745821c 0 "\x02:vs-lay--885134282"
-leaf clo-f81c04243745821c 1 "vs.core/rt-slot-ref"
-leaf clo-f81c04243745821c 2 "\x02:v"
-leaf clo-f81c04243745821c 3 "vs.core/rt-field"
-leaf clo-f81c04243745821c 4 "\x02:start"
-leaf clo-f81c04243745821c 5 "\x02:end"
-leaf clo-f81c04243745821c 6 "eve.core/Subvec--vs-shape"
-leaf clo-f81c04243745821c 7 "lookup-value"
-leaf clo-f81c04243745821c 8 "vs.core/rt-struct-alloc-t"
-leaf clo-f81c04243745821c 9 "vs.core/rt-struct-set-mut"
-leaf clo-dd5870af6113d39d 0 "-with-meta"
-leaf clo-dd5870af6113d39d 1 "get"
-leaf clo-dd5870af6113d39d 2 "assoc"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/to-rep
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:05eabceeb380ad25413c369a26f9dcb4033edc10094e0b1da174843a1328fb48 761
-module meta meta.wasm sha256:7533f3c01970ee35a2b0ea6dbabae6e6e13048d2550d8319994f63bbfce05041 739 kind=0
-module value value.wasm sha256:0c32dab5d315f6b21dca53ec34efb57db1f1c3942910cdd5215faf3114b59534 395 kind=2
-module meta.1 meta.1.wasm sha256:704ed3939458c83766c6ed77b27b0541abe3807973cf84fcdb94e246cfda2c88 616 kind=0
-module fn fn.wasm sha256:b4678fecd740a3c2fd7c260056820412a69b299fcb75ca8ea74571dc7d808ce2 3956 kind=1 arity=65
+span sha256:9220241bb8e622ab697238fa71b330b69a1182847295e3b34065df53f891691d 1507
+module meta meta.wasm sha256:c9033d1a577c82f4817cfe60096a85f0b3cfe892e23d9cab1aa4cbaf8c55790f 817 kind=0
+module value value.wasm sha256:0627737761c3388f54af6a866c1366d938ed046f92c10c04e8201e990c029bbb 473 kind=2
+module meta.1 meta.1.wasm sha256:50e80394f9a714d2ebfa69708727c53665bead360187dceabc414a619b5a3bdf 694 kind=0
+module fn fn.wasm sha256:e00e7a846bfc1a6340f53b60adbf6ac0c2bf297013a9a85fceb2d6a590be0189 6696 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/to-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,48 +42,74 @@ leaf fn 2 "eve.flat.chunk/IFlatHandle--vs-t--rep"
 leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/rt-ptab-call1"
 leaf fn 5 "some?"
-leaf fn 6 "[B"
-leaf fn 7 "vs.interop/for-name"
-leaf fn 8 "map?"
-leaf fn 9 "\x02:vs-type"
-leaf fn 10 "get"
-leaf fn 11 "java.lang.Class"
-leaf fn 12 "values-equal"
-leaf fn 13 "\x02:name"
-leaf fn 14 "vs.interop/class-name-of"
-leaf fn 15 "vs.interop/linearize"
-leaf fn 16 "empty?"
-leaf fn 17 "first"
-leaf fn 18 "rest"
-leaf fn 19 "eve.flat.chunk/BytesVal--vs-shape"
-leaf fn 20 "\x02:vs-lay-910311519"
-leaf fn 21 "vs.core/rt-struct-alloc-t"
-leaf fn 22 "vs.core/rt-struct-set-mut"
-leaf fn 23 "record?"
-leaf fn 24 "eve.flat.chunk/typed-rep"
-leaf fn 25 "vs.core/rt-kvmap-own"
-leaf fn 26 "clo-68bdb3937e5ab2e9"
-leaf fn 27 "map"
-leaf fn 28 "into"
-leaf fn 29 "set?"
-leaf fn 30 "vs.core/rt-setof-own"
-leaf fn 31 "eve.flat.chunk/to-rep"
-leaf fn 32 "make-fn-value"
-leaf fn 33 "vector?"
-leaf fn 34 "mapv"
-leaf fn 35 "sequential?"
-leaf fn 36 "list"
-leaf fn 37 "apply"
-leaf fn 38 "eve.flat.chunk/convert-rep"
-leaf fn 39 "clojure.lang/IObj"
-leaf fn 40 "vs.core/prog-h-type-object"
-leaf fn 41 "meta"
-leaf fn 42 "eve.flat.chunk/MetaVal--vs-shape"
-leaf fn 43 "\x02:vs-lay--249236041"
+leaf fn 6 "eve.flat.chunk/byte-array-class"
+leaf fn 7 "map?"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "get"
+leaf fn 10 "java.lang.Class"
+leaf fn 11 "values-equal"
+leaf fn 12 "\x02:name"
+leaf fn 13 "vs.interop/class-name-of"
+leaf fn 14 "vs.interop/linearize"
+leaf fn 15 "empty?"
+leaf fn 16 "first"
+leaf fn 17 "rest"
+leaf fn 18 "eve.flat.chunk/BytesVal--vs-shape"
+leaf fn 19 "\x02:vs-lay-910311519"
+leaf fn 20 "vs.core/rt-struct-alloc-t"
+leaf fn 21 "vs.core/rt-struct-set-mut"
+leaf fn 22 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 23 "deref"
+leaf fn 24 "\x02:bin?"
+leaf fn 25 "boolean"
+leaf fn 26 "\x02:run"
+leaf fn 27 "nth"
+leaf fn 28 "vs.core/char-count"
+leaf fn 29 "vs.core/num-zero?"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "alength"
+leaf fn 32 "vs.core/num-ulong"
+leaf fn 33 "=="
+leaf fn 34 "vs.core/num-add"
+leaf fn 35 "vs.core/num-sub"
+leaf fn 36 "byte-array"
+leaf fn 37 "vs.core/rt-scope-open-mark"
+leaf fn 38 "vs.core/num-lt"
+leaf fn 39 "aget"
+leaf fn 40 "aset"
+leaf fn 41 "vs.core/num-inc"
+leaf fn 42 "vs.core/rt-drop-own"
+leaf fn 43 "eve.flat.chunk/object-array-class"
+leaf fn 44 "eve.flat.chunk/to-rep"
+leaf fn 45 "make-fn-value"
+leaf fn 46 "mapv"
+leaf fn 47 "record?"
+leaf fn 48 "eve.flat.chunk/typed-rep"
+leaf fn 49 "vs.core/rt-kvmap-own"
+leaf fn 50 "clo-68bdb3937e5ab2e9"
+leaf fn 51 "map"
+leaf fn 52 "into"
+leaf fn 53 "set?"
+leaf fn 54 "vs.core/rt-setof-own"
+leaf fn 55 "vector?"
+leaf fn 56 "sequential?"
+leaf fn 57 "list"
+leaf fn 58 "apply"
+leaf fn 59 "eve.flat.chunk/convert-rep"
+leaf fn 60 "clojure.lang/IObj"
+leaf fn 61 "vs.core/prog-h-type-object"
+leaf fn 62 "meta"
+leaf fn 63 "eve.flat.chunk/MetaVal--vs-shape"
+leaf fn 64 "\x02:vs-lay--249236041"
+inline eve.deftype-proto.serialize/bin-run
+inline eve.deftype-proto.serialize/bin?
 inline eve.flat.chunk/-rep
 inline eve.flat.chunk/BytesVal--vs-new
 inline eve.flat.chunk/MetaVal--vs-new
+inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/host-bytes?
+inline eve.flat.chunk/host-object-array?
 inline vs.interop/instance-of?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,22 @@
+vs-record 1
+name clo-3078aa5540f5a685
+source vendor/eve/src/eve/atom.cljc
+span sha256:867a0a1f8f43b8cc96169999525df48b9b9ba5c3b4e4e50ab8cd081f93d4374f 65
+module clo-3078aa5540f5a685 clo-3078aa5540f5a685.wasm sha256:0eef0f6d3752d932a51698b5364d3dc4b60f59cec799d2ec6e2a2beb032fda23 1563 kind=1 cid=clo-3078aa5540f5a685 capc=1 argc=1 arity=66
+leaf clo-3078aa5540f5a685 0 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
+leaf clo-3078aa5540f5a685 1 "lookup-value"
+leaf clo-3078aa5540f5a685 2 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
+leaf clo-3078aa5540f5a685 3 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
+leaf clo-3078aa5540f5a685 4 "vs.core/num-mul"
+leaf clo-3078aa5540f5a685 5 "vs.core/num-add"
+leaf clo-3078aa5540f5a685 6 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-3078aa5540f5a685 7 "vs.core/rt-ptab-call2"
+leaf clo-3078aa5540f5a685 8 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
+leaf clo-3078aa5540f5a685 9 "vs.core/num-neg?"
+leaf clo-3078aa5540f5a685 10 "vs.core/rt-lng-bits"
+leaf clo-3078aa5540f5a685 11 "System/currentTimeMillis"
+leaf clo-3078aa5540f5a685 12 "vs.core/num-sub"
+leaf clo-3078aa5540f5a685 13 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf clo-3078aa5540f5a685 14 "vs.core/num-gt"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-fb167b425e16d041
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-fb167b425e16d041 clo-fb167b425e16d041.wasm sha256:f4604c909ec6d0557aedee998a31fa63c5d0f208b018dcee57288b59a6493189 538 kind=1 cid=clo-fb167b425e16d041 capc=2 argc=1 arity=67
+leaf clo-fb167b425e16d041 0 "-add-i64!"
+leaf clo-fb167b425e16d041 1 "get"
+leaf clo-fb167b425e16d041 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

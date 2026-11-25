@@ -1,0 +1,24 @@
+vs-record 1
+name clo-c58edb4e2d830787
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-c58edb4e2d830787 clo-c58edb4e2d830787.wasm sha256:221be5e467c76e3ba60b4e567508e8369e22b0adfae7f95b98cd9b378f735316 1127 kind=1 cid=clo-c58edb4e2d830787 capc=0 argc=2 arity=66
+leaf clo-c58edb4e2d830787 0 "\x02:sio__"
+leaf clo-c58edb4e2d830787 1 "vs.core/prog-h-raw-get"
+leaf clo-c58edb4e2d830787 2 "\x02:offset__"
+leaf clo-c58edb4e2d830787 3 "\x02:subtype__"
+leaf clo-c58edb4e2d830787 4 "eve.deftype-proto.alloc/node-i32"
+leaf clo-c58edb4e2d830787 5 "vs.core/num-ge"
+leaf clo-c58edb4e2d830787 6 "vs.core/num-lt"
+leaf clo-c58edb4e2d830787 7 "eve.array/read-element"
+leaf clo-c58edb4e2d830787 8 "Index out of bounds: "
+leaf clo-c58edb4e2d830787 9 " for length "
+leaf clo-c58edb4e2d830787 10 "cons"
+leaf clo-c58edb4e2d830787 11 "seq-rest"
+leaf clo-c58edb4e2d830787 12 "vs.interop/java-str"
+leaf clo-c58edb4e2d830787 13 "\x02:eve/index-out-of-bounds"
+leaf clo-c58edb4e2d830787 14 "zipmap"
+leaf clo-c58edb4e2d830787 15 "ex-info"
+leaf clo-c58edb4e2d830787 16 "throw-error"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

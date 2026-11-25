@@ -1,0 +1,12 @@
+vs-record 1
+name eve.mem/-cas-i32!
+source vendor/eve/src/eve/mem.cljc
+span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1000000
+module fn fn.wasm sha256:fe6fcea5f6205607e13d2d916b455e6e29863e5c4e0ebe1258040c29fa4d38b6 680 kind=1 arity=68
+leaf fn 0 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn 3 "apply"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

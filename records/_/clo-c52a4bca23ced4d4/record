@@ -1,0 +1,7 @@
+vs-record 1
+name clo-c52a4bca23ced4d4
+source src/java/nio/charset/Charset.vs
+span sha256:a3ad2dd21e6b5aa244ea8326570fcdf2706d881a5bf121ec8a6eeb39b123a202 908
+module clo-c52a4bca23ced4d4 clo-c52a4bca23ced4d4.wasm sha256:622bedd479706e535a2fb095d485c98c94613d274b046b036fc3fa6d7ca5531f 476 kind=1 cid=clo-c52a4bca23ced4d4 capc=0 argc=1 arity=65
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

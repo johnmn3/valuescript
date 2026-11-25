@@ -1,9 +1,9 @@
 vs-record 1
 name eve.map/hamt-assoc
 source vendor/eve/src/eve/map.cljc
-span sha256:1e199cf7c79c855aae6b00c253b948238262f50cda05348deac1ecdafb46c59c 8492
-module meta meta.wasm sha256:c34dc5161fca3f12910e90d2c794749d38f15d3de09cda1e85ceee633cb84f7b 836 kind=0
-module fn fn.wasm sha256:3863523cf6c597762d619acb50e670122bf23d77fcd7a7e8d9337b274800bf56 120507 kind=1 arity=70
+span sha256:3a36598ccabfa941c06bb6d9216f76e36c66a561ec2365b94f35f3f023312e90 8613
+module meta meta.wasm sha256:8d2f60b44f23c4100057f8abef56da3bddcf43183d8a3cc5fd8f4a440a4bb522 914 kind=0
+module fn fn.wasm sha256:72f19b1b301bfd16a09a61276bf161f4df50e63eda803a5958c9b99b2397a7f2 120838 kind=1 arity=70
 leaf meta 0 "eve.map/hamt-assoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,33 +54,34 @@ leaf fn 25 "vs.core/num-inc"
 leaf fn 26 "eve.deftype-proto.alloc/node-i32"
 leaf fn 27 "alength"
 leaf fn 28 "eve.deftype-proto.alloc/node-bytes-equal?"
-leaf fn 29 "vs.core/num-ge"
-leaf fn 30 "aget"
-leaf fn 31 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 32 "vs.core/num-not-equals"
-leaf fn 33 "eve.map/copy-node-replace-kv!"
-leaf fn 34 "byte-array"
-leaf fn 35 "vs.core/num-lt"
-leaf fn 36 "vs.core/num-ubyte"
-leaf fn 37 "vs.core/rt-store!"
-leaf fn 38 "vs.core/rt-acc-set"
-leaf fn 39 "aset"
-leaf fn 40 "eve.map/make-collision-node!"
-leaf fn 41 "cons"
-leaf fn 42 "seq-rest"
-leaf fn 43 "eve.map/copy-node-remove-kv-add-child!"
-leaf fn 44 "eve.slab-io/domains"
-leaf fn 45 "deref"
-leaf fn 46 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 47 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 48 "eve.map/make-two-entry-node!"
-leaf fn 49 "eve.map/copy-node-add-kv!"
-leaf fn 50 "eve.map/COLLISION_HEADER_SIZE"
-leaf fn 51 "conj"
-leaf fn 52 "into"
-leaf fn 53 "eve.map/make-single-child-node!"
-leaf fn 54 "eve.map/make-child-and-entry-node!"
-leaf fn 55 "vs.core/num-gt"
+leaf fn 29 "vs.core/rt-scope-open-mark"
+leaf fn 30 "vs.core/num-ge"
+leaf fn 31 "aget"
+leaf fn 32 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf fn 33 "vs.core/num-not-equals"
+leaf fn 34 "eve.map/copy-node-replace-kv!"
+leaf fn 35 "byte-array"
+leaf fn 36 "vs.core/num-lt"
+leaf fn 37 "vs.core/num-ubyte"
+leaf fn 38 "vs.core/rt-store!"
+leaf fn 39 "vs.core/rt-acc-set"
+leaf fn 40 "aset"
+leaf fn 41 "eve.map/make-collision-node!"
+leaf fn 42 "cons"
+leaf fn 43 "seq-rest"
+leaf fn 44 "eve.map/copy-node-remove-kv-add-child!"
+leaf fn 45 "eve.slab-io/domains"
+leaf fn 46 "deref"
+leaf fn 47 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 48 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 49 "eve.map/make-two-entry-node!"
+leaf fn 50 "eve.map/copy-node-add-kv!"
+leaf fn 51 "eve.map/COLLISION_HEADER_SIZE"
+leaf fn 52 "conj"
+leaf fn 53 "into"
+leaf fn 54 "eve.map/make-single-child-node!"
+leaf fn 55 "eve.map/make-child-and-entry-node!"
+leaf fn 56 "vs.core/num-gt"
 inline eve.hamt-util/bitpos
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
@@ -97,5 +98,5 @@ inline eve.slab-io/free!
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

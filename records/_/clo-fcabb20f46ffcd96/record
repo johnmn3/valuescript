@@ -1,0 +1,13 @@
+vs-record 1
+name clo-fcabb20f46ffcd96
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-fcabb20f46ffcd96 clo-fcabb20f46ffcd96.wasm sha256:cde20f45ecb7ec50b032d9a6034d57c3679837e323a6e93474af110a3ed6e11c 533 kind=1 cid=clo-fcabb20f46ffcd96 capc=0 argc=1 arity=65
+leaf clo-fcabb20f46ffcd96 0 "\x01Object"
+leaf clo-fcabb20f46ffcd96 1 "\x01java.lang.Object"
+leaf clo-fcabb20f46ffcd96 2 "hash-set"
+leaf clo-fcabb20f46ffcd96 3 "\x02:protocol"
+leaf clo-fcabb20f46ffcd96 4 "get"
+leaf clo-fcabb20f46ffcd96 5 "contains?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

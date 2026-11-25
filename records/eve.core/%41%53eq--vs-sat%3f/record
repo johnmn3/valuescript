@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/ASeq--vs-sat?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:11901b406e1c361c58f2320217d306a7232100b87ce4695f3d94d6bf08b50f93 18
-order 1008126
-module fn fn.wasm sha256:344d0adf8632f830fcf663f2da34d4cdf9efa626573b789bb681599998989253 2744 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:2f37fb6af297c800300a80ee03dedaa2279fe9c991d6c84e6c20dd04a7c1a33a 2842 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "map?"
 leaf fn 2 "map"
@@ -42,4 +42,4 @@ leaf fn 34 "some?"
 leaf fn 35 "default"
 leaf fn 36 "rest"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,26 @@
+vs-record 1
+name clo-d05b54a5f5f5e903
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-d05b54a5f5f5e903 clo-d05b54a5f5f5e903.wasm sha256:388148e50f6f37be44b286b6e29efc63e056baa89642ec2a8d3f728f2b4b428b 4592 kind=1 cid=clo-d05b54a5f5f5e903 capc=0 argc=3 arity=67
+leaf clo-d05b54a5f5f5e903 0 "vs.core/rt-scope-open-mark"
+leaf clo-d05b54a5f5f5e903 1 "\x02:vs-lay--1267614709"
+leaf clo-d05b54a5f5f5e903 2 "vs.core/rt-slot-ref"
+leaf clo-d05b54a5f5f5e903 3 "\x02:regions"
+leaf clo-d05b54a5f5f5e903 4 "vs.core/rt-field"
+leaf clo-d05b54a5f5f5e903 5 "\x02:data-offsets"
+leaf clo-d05b54a5f5f5e903 6 "\x02:block-sizes"
+leaf clo-d05b54a5f5f5e903 7 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-d05b54a5f5f5e903 8 "lookup-value"
+leaf clo-d05b54a5f5f5e903 9 "vs.core/num-bnot"
+leaf clo-d05b54a5f5f5e903 10 "vs.core/rt-lng-bits"
+leaf clo-d05b54a5f5f5e903 11 "vs.core/num-ulong"
+leaf clo-d05b54a5f5f5e903 12 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
+leaf clo-d05b54a5f5f5e903 13 "aget"
+leaf clo-d05b54a5f5f5e903 14 "vs.core/num-mul"
+leaf clo-d05b54a5f5f5e903 15 "vs.core/num-add"
+leaf clo-d05b54a5f5f5e903 16 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
+leaf clo-d05b54a5f5f5e903 17 "vs.core/rt-ptab-call2"
+leaf clo-d05b54a5f5f5e903 18 "vs.core/num-long"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

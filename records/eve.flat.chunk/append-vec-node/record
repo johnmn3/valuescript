@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/append-vec-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6e709cfc2ce512188f798bd1cc15ffebbf78aec2f012f58e14d6cb1e73b82465 202
-module meta meta.wasm sha256:bb638b678ada42413762879206d66ebfbbfea010a774f7d5fc28b7d1fe9858eb 924 kind=0
-module fn fn.wasm sha256:8fcf62636dd6094f8f181f1b289e628eceb73e395f043ba0494bccaa8f49d826 1175 kind=1 arity=66
+module meta meta.wasm sha256:96efd23b5f347cdf0669767a18981acf5ff45626d545b9c0e6518e89b6c0e6e5 1002 kind=0
+module fn fn.wasm sha256:ef486c97960f7d088e8a016602f59d75f3f8103499df29222bc1f43fc1d67175 686 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/append-vec-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,16 +27,7 @@ leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "identity"
 leaf fn 1 "clo-ada048989e207584"
-leaf fn 2 "wPos"
-leaf fn 3 "vs.interop/invoke"
-leaf fn 4 "wU8"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "seq"
-leaf fn 7 "first"
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "wOff"
-leaf fn 10 "next"
-leaf fn 11 "vs.core/num-ulong"
-inline eve.flat.chunk/write-offsets-node!
+leaf fn 2 "eve.flat.chunk/write-offsets-node!"
+leaf fn 3 "vs.core/num-ulong"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

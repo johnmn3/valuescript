@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/subvec-sharing
 source vendor/eve/src/eve/vec.cljc
 span sha256:8aca6513a691e96b968ccbcd72632ca5c1fcc123169f6d189acc48c5b72967a7 212
-module meta meta.wasm sha256:2eee964f11b62c993de52f617931d23aa9a3b55b88ce1b6b6abb9566a84b4eef 834 kind=0
-module fn fn.wasm sha256:c4d1fc9db67dd5da0bf221a165a0a98b3bd2f130f900cc461fedb6a91875fb9f 574 kind=1 arity=67
+module meta meta.wasm sha256:16d09f8b28bff4cc349248ce764623fe3ca6cae6b7ed21b2c708b97ce480947e 912 kind=0
+module fn fn.wasm sha256:ae0bd9057979c4d473f486cef55bff410091034d94fd03febd8dc51eb34cb087 734 kind=1 arity=67
 leaf meta 0 "eve.vec/subvec-sharing"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 6 "eve.vec/assemble-vec!"
 leaf fn 7 "eve.vec/vec-from-header"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.vec/build-vec
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

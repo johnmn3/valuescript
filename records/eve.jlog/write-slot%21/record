@@ -1,0 +1,43 @@
+vs-record 1
+name eve.jlog/write-slot!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9dac012133f6f92f14b0d50fd393b4b26633b33776e1dab8a2b4d467ceae5622 177
+module meta meta.wasm sha256:ea46f75a9b488df24dbd7c0d7603c7f30c914929596696f6a21fb20873ca53c1 861 kind=0
+module fn fn.wasm sha256:9f690b3a51d721a0d8e269a824db3aaf531edc9a7e4685d2ede85e13bee56ebe 1889 kind=1 arity=67
+leaf meta 0 "eve.jlog/write-slot!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-slot!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Write the record bytes REC into SEQ's slot (no force)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01seq"
+leaf meta 13 "\x01rec"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "\x02:mask"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:n"
+leaf fn 7 "\x02:data-off"
+leaf fn 8 "eve.jlog/SLOT_BYTES"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 14 "vs.core/rt-ptab-call3"
+inline eve.jlog/slot-off
+inline eve.mem/-write-bytes!
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

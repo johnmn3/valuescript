@@ -1,0 +1,13 @@
+vs-record 1
+name clo-2aa149d6f40d8f12
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-2aa149d6f40d8f12 clo-2aa149d6f40d8f12.wasm sha256:0d79349c5965ce57cc5e9c4708a6f020b23c07e5272d9171f5a289422401cc3a 1487 kind=1 cid=clo-2aa149d6f40d8f12 capc=0 argc=3 arity=67
+leaf clo-2aa149d6f40d8f12 0 "vs.core/rt-lng-bits"
+leaf clo-2aa149d6f40d8f12 1 "vs.core/num-add"
+leaf clo-2aa149d6f40d8f12 2 "vs.core/num-uint"
+leaf clo-2aa149d6f40d8f12 3 "mmap/load-i32"
+leaf clo-2aa149d6f40d8f12 4 "mmap/cas-i32!"
+leaf clo-2aa149d6f40d8f12 5 "vs.core/num-equals"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,19 @@
+vs-record 1
+name clo-c524bcbec10f8f60
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:348ca096a64cefce097454e66e995ac5ddf634317f87c315caaaff1c26b27832 896
+module clo-c524bcbec10f8f60 clo-c524bcbec10f8f60.wasm sha256:4ae38bedae4217a2c6bcca3324fc6468cf85c2e66b8e9be990dc26a2a3f7c7de 1034 kind=1 cid=clo-c524bcbec10f8f60 capc=2 argc=2 arity=68
+leaf clo-c524bcbec10f8f60 0 "eve.deftype-proto.serialize/header-name-hash-reader"
+leaf clo-c524bcbec10f8f60 1 "lookup-value"
+leaf clo-c524bcbec10f8f60 2 "deref"
+leaf clo-c524bcbec10f8f60 3 "vs.core/num-int"
+leaf clo-c524bcbec10f8f60 4 "get"
+leaf clo-c524bcbec10f8f60 5 "eve-deftype: no type with this type-id and name hash"
+leaf clo-c524bcbec10f8f60 6 "\x02:type-id"
+leaf clo-c524bcbec10f8f60 7 "\x02:name-hash"
+leaf clo-c524bcbec10f8f60 8 "\x02:header-off"
+leaf clo-c524bcbec10f8f60 9 "vs.core/rt-kvmap-own"
+leaf clo-c524bcbec10f8f60 10 "ex-info"
+leaf clo-c524bcbec10f8f60 11 "throw-error"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

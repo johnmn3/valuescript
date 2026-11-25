@@ -1,0 +1,8 @@
+vs-record 1
+name clo-fa7f975568829729
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:c1f17b70c0356dae5d94135e54c6a867dc27f84a55942d328fbd1258232660ea 70
+module clo-fa7f975568829729 clo-fa7f975568829729.wasm sha256:e3b89ce414cab2e0f151f6613ca96fba995e1c9ae67cb4e4f97db8e829cb3baf 446 kind=1 cid=clo-fa7f975568829729 capc=0 argc=1 arity=65
+leaf clo-fa7f975568829729 0 "vs.core/num-ubyte"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

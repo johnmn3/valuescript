@@ -71,10 +71,20 @@ import importlib.util, os, shutil, sys
 out, lst, vs = sys.argv[1:]
 s = importlib.util.spec_from_file_location('records', os.path.join(vs, 'toolchain', 'records.py'))
 R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
-srcs = {l.strip() for l in open(lst) if l.strip()}; gone = 0
+srcs = {l.strip() for l in open(lst) if l.strip()}; gone = 0; left = 0
+# ... and every record of an eve source that LEFT the closure (neither eve-closure.txt nor the compiler's corpus names
+# it): the source it was minted from is superseded. MEASURED before (mint3, 2026-11-24, after the re-vendor moved eve's
+# flat-io root to adapters/flat-io/vs/src/eve/flat_io.vs): 47 records kept `source …/flat-io/portable/…/flat_io.cljc`
+# and 12 `…/journal-file/unsupported/…/journal_file.cljc`; write refused 40 units "its home … is not mapped in this
+# write", linkstream refused the tree ("records from sources outside the corpus"), and a served program linked
+# `unresolved callee eve.flat-io/buf-u32`
 for _ns, _n, d in list(R.all_defs(out)):
-    if R.read_record(d).get('source') in srcs: shutil.rmtree(d); gone += 1
-print(f'eve-mint: {gone} records of the list\'s sources removed from {out} before the write', file=sys.stderr)
+    sr = R.read_record(d).get('source')
+    if sr in srcs: shutil.rmtree(d); gone += 1
+    elif sr and sr.startswith('vendor/eve/') and sr not in R.EVE_ORDER and sr not in R.CORPUS_ORDER:
+        shutil.rmtree(d); left += 1
+print(f'eve-mint: {gone} records of the list\'s sources removed from {out} before the write, {left} of sources that left '
+      f'the closure retired', file=sys.stderr)
 PY2
 python3 "$VS/toolchain/records.py" write "$SES" "$W/rows" "$OUT" "${map[@]}" --forms "--minter=$MINTER" && \
 python3 "$VS/toolchain/records.py" stamps "$OUT" && python3 "$VS/toolchain/records.py" check "$OUT"

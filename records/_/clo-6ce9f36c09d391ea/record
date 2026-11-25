@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6ce9f36c09d391ea
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-6ce9f36c09d391ea clo-6ce9f36c09d391ea.wasm sha256:25dcaa6d5b6cf3b9ff2b197c9b9b519e42fb4d114a0a3eba57ad18449ffdc6d6 448 kind=1 cid=clo-6ce9f36c09d391ea capc=0 argc=1 arity=65
+leaf clo-6ce9f36c09d391ea 0 "\x02:millis"
+leaf clo-6ce9f36c09d391ea 1 "get"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

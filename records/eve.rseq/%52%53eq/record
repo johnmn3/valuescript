@@ -2,8 +2,8 @@ vs-record 1
 name eve.rseq/RSeq
 source vendor/eve/src/eve/rseq.cljc
 span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
-module value value.wasm sha256:46cbac46e064f3bcd55f43b287ca42d1274892ede1df498a2f1577044cbcca40 405 kind=2
-module meta meta.wasm sha256:bc4c768df91f9cba5950f56026a04e1bfc7b50133ed0ca9546884e3b51d05ebd 400 kind=0
+module value value.wasm sha256:97a110991bfc7d0cad0fa6c5250e96198e06efc1ada66ae1a8515459978caf06 483 kind=2
+module meta meta.wasm sha256:07f91f98c6c5d2de8e84abf5d293db8ca01b8595a91eb2fbfc3006157d9926de 478 kind=0
 leaf value 0 "eve.rseq/RSeq"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -17,5 +17,5 @@ inline eve.core/nth
 inline eve.core/pr-str*
 inline eve.core/seq
 inline eve.rseq/RSeq--vs-new
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

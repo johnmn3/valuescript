@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/map-to-curve
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:2b7716bf37cd16f3bf8e118a5099f2a15846d04009c23639414a13d77c415641 144
-module meta meta.wasm sha256:995dfcb1e824894ff75f611a795c21f3cde857b93cd5dd70c9c741ae145b0d33 760 kind=0
-module fn fn.wasm sha256:c6b741c7520cd37e91c144d98214055c67c6cdbc543ddd39b05fbc405cb1f2dd 859 kind=1 arity=66
+module meta meta.wasm sha256:8dacb5e455cf5cd612ce8864984380da117dab68d031b89fd24221d8668b8bad 838 kind=0
+module fn fn.wasm sha256:925a29440e8d1eb8cf603735ee7ac0cd160c09b3aa88f0c807181b6bcf632e42 984 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/map-to-curve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,5 +33,5 @@ leaf fn 8 "eve.net.ed25519/unpack25519"
 leaf fn 9 "eve.net.ed25519/fmul"
 leaf fn 10 "eve.net.ed25519/gf1"
 inline eve.net.ell2/affine->point
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

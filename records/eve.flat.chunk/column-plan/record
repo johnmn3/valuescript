@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/column-plan
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:ded6e5f40f6b12aea20fd75a685bb3e1dc993e47552fd6e1dcb9a580bbcaef6f 2096
-module meta meta.wasm sha256:d4b3a8becacd18b0ce16689b140f1654b48f39742933a34be21a355a205f4212 1133 kind=0
-module fn fn.wasm sha256:49ca2390fe07fd8cc780cecf23ff5add2a7ff22cd58ab586af2a74ae153a78df 3415 kind=1 arity=66
+span sha256:d2dd9c31e8acbcfe243ba626d3aa5c6e88f876fd7687e73a04a60a55538b5299 2155
+module meta meta.wasm sha256:70cfab77e0e05f25b3cab11d176d8f2d43bc65a41444377dc1e7feef39059dcb 1211 kind=0
+module fn fn.wasm sha256:40d208949a689b1b2a6e3e8f337caf970cc75232de9e26520bad941b0aaadd73 3651 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/column-plan"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,8 +36,8 @@ leaf fn 10 "eve.flat.chunk/plain-integer?"
 leaf fn 11 "make-fn-value"
 leaf fn 12 "eve.flat.chunk/col-min"
 leaf fn 13 "eve.flat.chunk/col-max"
-leaf fn 14 "eve.flat.chunk/col-range"
-leaf fn 15 "eve.flat.chunk/ile"
+leaf fn 14 "vs.core/num-subp"
+leaf fn 15 "vs.core/num-le"
 leaf fn 16 "\x02:base"
 leaf fn 17 "\x02:width"
 leaf fn 18 "vs.core/rt-kvmap-own"
@@ -60,5 +60,7 @@ leaf fn 34 "eve.flat.chunk/runs-of"
 leaf fn 35 "vs.core/num-quot"
 leaf fn 36 "\x02:base-plan"
 leaf fn 37 "\x02:runs"
+inline eve.flat.chunk/col-range
+inline eve.flat.chunk/ile
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-42d1563ac0e6aa2e
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-42d1563ac0e6aa2e clo-42d1563ac0e6aa2e.wasm sha256:00d6464b30f13d47706b035704d76a9b6e504c03f9c8676ed9adb3306cee3bdc 884 kind=1 cid=clo-42d1563ac0e6aa2e capc=0 argc=2 arity=66
+leaf clo-42d1563ac0e6aa2e 0 "quot"
+leaf clo-42d1563ac0e6aa2e 1 "rem"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

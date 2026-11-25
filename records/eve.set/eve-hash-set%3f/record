@@ -2,10 +2,10 @@ vs-record 1
 name eve.set/eve-hash-set?
 source vendor/eve/src/eve/set.cljc
 span sha256:c04107ecae55ca601adf84548d35fd571fcb8d0b6f065e70db580af3acd8785c 209
-module meta meta.wasm sha256:a2fe331c3f5316019b7e53e06c82d8e073df609c3bbdc552b7d4d9822b032afb 844 kind=0
-module value value.wasm sha256:e638d2a845127c23740ad95d9b707ccb7707f5b90ee195ca00ffdbe3cbb398d0 395 kind=2
-module meta.1 meta.1.wasm sha256:7df13a525959f9a180b4fc0e22bebcb3c34480ab3f1241c098cafb3697538e0d 616 kind=0
-module fn fn.wasm sha256:c217378d2d41a7107c8ff9affa3954cfb71750c05159e082a7cad147fea1ff10 480 kind=1 arity=65
+module meta meta.wasm sha256:e790288a9088fecd58e653fae20b9249843931819dcfd76537f763441e09adb2 922 kind=0
+module value value.wasm sha256:f6859a66afb44f9ad071b62b42b89d968db084235edae49aaeb648ea6169f950 473 kind=2
+module meta.1 meta.1.wasm sha256:8f197044d419135987558361b24637b70006c66485afd01eb54647fa957bb5ef 694 kind=0
+module fn fn.wasm sha256:e90ffda77c99421841f0e95e60bf371e417cca258521bd107ea656d660d62e62 578 kind=1 arity=65
 leaf meta 0 "eve.set/eve-hash-set?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,5 +41,5 @@ leaf fn 1 "eve.set/EveHashSet"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/prog-h-type-key"
 leaf fn 4 "vs.core/num-equals"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

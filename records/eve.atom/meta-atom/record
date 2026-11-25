@@ -2,9 +2,9 @@ vs-record 1
 name eve.atom/meta-atom
 source vendor/eve/src/eve/atom.cljc
 span sha256:5d6fe18a7c3ff533eac29babb1563779a112cdb05e5e21a3e2ed2643552b3e08 670
-module meta meta.wasm sha256:ad8cd808dd7bba896ed05ff338951dd45f156662d8d7412ed002ccee0ca05a1d 1005 kind=0
-module fn fn.wasm sha256:ad2d4823dc6bc42cf3a38f1c21f4752281bad3dc1f8266b4a102d7bb6308dcf3 367 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:1d1cd46fa7e14749b014ffce0812b327270cc27f7aa1a51ab01252241b23c869 1823 kind=1 arity=66
+module meta meta.wasm sha256:def35e25514ab874b13be12fb281917e5d7668b74448e44fbe2d907517a6f7ee 1083 kind=0
+module fn fn.wasm sha256:80b067b6d4672aee4f4523d406eb6b0216cf65f5de71abdab6177e22b6c06c2b 465 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:9ec9f4494dc141fbc4dbeb764e31509bfa85405efab3d31c12dda4380e9328ec 1948 kind=1 arity=66
 leaf meta 0 "eve.atom/meta-atom"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,4 +59,4 @@ inline eve.atom/MmapAtomDomain--vs-new
 inline eve.atom/atom-domain-state
 inline eve.atom/lookup-or-create-mmap-atom!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

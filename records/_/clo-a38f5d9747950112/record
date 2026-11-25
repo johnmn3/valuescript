@@ -1,0 +1,20 @@
+vs-record 1
+name clo-a38f5d9747950112
+source vendor/eve/src/eve/jlog.cljc
+span sha256:4b629031449a259eb597d255f39efc584c6979f811fe82eaa36e555f06ae8f2a 1057
+module clo-a38f5d9747950112 clo-a38f5d9747950112.wasm sha256:a71174cbc5e06cb17e272cd1b7bb24fa4b93286fb98ddad642d58d1584fd86b5 8525 kind=1 cid=clo-a38f5d9747950112 capc=2 argc=1 arity=67
+leaf clo-a38f5d9747950112 0 "vs.core/rt-scope-open-mark"
+leaf clo-a38f5d9747950112 1 "vs.core/rt-lng-bits"
+leaf clo-a38f5d9747950112 2 "vs.core/num-add"
+leaf clo-a38f5d9747950112 3 "vs.core/num-mul"
+leaf clo-a38f5d9747950112 4 "aget"
+leaf clo-a38f5d9747950112 5 "vs.core/num-bnot"
+leaf clo-a38f5d9747950112 6 "vs.core/num-bor"
+leaf clo-a38f5d9747950112 7 "vs.core/num-uint"
+leaf clo-a38f5d9747950112 8 "vs.core/num-long"
+leaf clo-a38f5d9747950112 9 "identity"
+leaf clo-a38f5d9747950112 10 "\x02:off"
+leaf clo-a38f5d9747950112 11 "\x02:flags"
+leaf clo-a38f5d9747950112 12 "vs.core/rt-kvmap-own"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

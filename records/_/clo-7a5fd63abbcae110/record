@@ -1,0 +1,19 @@
+vs-record 1
+name clo-7a5fd63abbcae110
+source src/java/util/HashSet.vs
+span sha256:89519542e982e16d86d93494a21cebb31b6d3f78e39769211ab3d2eeb8e4b74e 307
+module clo-7a5fd63abbcae110 clo-7a5fd63abbcae110.wasm sha256:ae58daa3003ff842c074967b1106aa086f67806d4f978f11c1f5a7d486be5344 835 kind=1 cid=clo-7a5fd63abbcae110 capc=1 argc=2 arity=67
+leaf clo-7a5fd63abbcae110 0 "\x02:state"
+leaf clo-7a5fd63abbcae110 1 "\x02:sorted"
+leaf clo-7a5fd63abbcae110 2 "\x02:cmp"
+leaf clo-7a5fd63abbcae110 3 "\x02:es"
+leaf clo-7a5fd63abbcae110 4 "vs.core/rt-kvmap-own"
+leaf clo-7a5fd63abbcae110 5 "\x02:m"
+leaf clo-7a5fd63abbcae110 6 "\x02:ks"
+leaf clo-7a5fd63abbcae110 7 "zipmap"
+leaf clo-7a5fd63abbcae110 8 "identity"
+leaf clo-7a5fd63abbcae110 9 "atom"
+leaf clo-7a5fd63abbcae110 10 "\x02:vs-type"
+leaf clo-7a5fd63abbcae110 11 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

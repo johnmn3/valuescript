@@ -1,0 +1,39 @@
+vs-record 1
+name eve.flat.chunk/host-object-array?
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:b9108e6f0d04462c65dc71be4110b746db94830991c86dc4c453a4c982876e71 447
+module meta meta.wasm sha256:86099023d9f2068c8c441239c72cad46540ef5c1f07f0f3ed28f8c820bc574ed 1042 kind=0
+module fn fn.wasm sha256:8cafc66d7fd05134798111f36cdfc78c96b4686efe82a44e80d3f706bf6182c2 1393 kind=1 arity=65
+leaf meta 0 "eve.flat.chunk/host-object-array?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-object-array?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x is a host object array: the JVM's Object[], a JS array. Jank and\x0a   glojure keep the per-call lookup they had before object-array-class\x0a   (they read :clj but have no top-level object-array-class)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat.chunk/object-array-class"
+leaf fn 1 "lookup-value"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "get"
+leaf fn 5 "java.lang.Class"
+leaf fn 6 "values-equal"
+leaf fn 7 "\x02:name"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "vs.interop/linearize"
+leaf fn 10 "empty?"
+leaf fn 11 "first"
+leaf fn 12 "rest"
+inline vs.interop/instance-of?
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

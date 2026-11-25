@@ -1,0 +1,11 @@
+vs-record 1
+name clo-974c31dd0b7e936a
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-974c31dd0b7e936a clo-974c31dd0b7e936a.wasm sha256:0710bfc0ac1febe853a04c936a570dba92a521bbb62af8574e56335bd496ff5a 534 kind=1 cid=clo-974c31dd0b7e936a capc=0 argc=1 arity=65
+leaf clo-974c31dd0b7e936a 0 "\x02:schema"
+leaf clo-974c31dd0b7e936a 1 "vs.core/prog-h-raw-get"
+leaf clo-974c31dd0b7e936a 2 "\x02:length"
+leaf clo-974c31dd0b7e936a 3 "\x02:columns"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

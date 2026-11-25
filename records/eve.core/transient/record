@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/transient
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:21d6ee6edc76f671e3ee4fb3cb2d11ffd9ee05f137313a127c3ddecd8b458b52 44
-module meta meta.wasm sha256:470a0de4f2f376973f446a31eebea66917b2ff08562593c17c04d4b0f31b3ec4 632 kind=0
-module value value.wasm sha256:6ccbebae3b791dbe2eedb9e1b2731f22a1004716b619d4780dfaa567bdca4ec5 392 kind=2
-module meta.1 meta.1.wasm sha256:f911f97a772fe1790d263e969f64f015a5c7d908f9432ca197f13205da1345f4 607 kind=0
+module meta meta.wasm sha256:8c23fbf4926309853cb02a92d2e7ec0092197ba568d6c5c17a14d58bde147a69 711 kind=0
+module value value.wasm sha256:45d2425b01f89a4d99e559dfdc02e0a412a397d4081ae23e7d81e419c2478930 470 kind=2
+module meta.1 meta.1.wasm sha256:5bcd5249cc44693c1f25b56912ded8766cc4b8725cf7c8a0f3fe125a26f99759 685 kind=0
 module fn fn.wasm sha256:ea41c53d5169ac814396c67cde85aa4a1bea47ba216e322271245a7969f3abee 528 kind=1 arity=65
 leaf meta 0 "eve.core/transient"
 leaf meta 1 "vs.core/rt-var-of"
@@ -38,4 +38,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.core/-as-transient
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

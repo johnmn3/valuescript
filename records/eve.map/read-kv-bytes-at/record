@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/read-kv-bytes-at
 source vendor/eve/src/eve/map.cljc
 span sha256:9ea60a4c0e31071cceaad727a3cd7229c49d6279236f4762c059e99898f4e521 394
-module meta meta.wasm sha256:08afdb99841b6e6262d036483ec66727073b61fffc94e36b9839bd5039249b74 970 kind=0
-module fn fn.wasm sha256:71c810781e5ff7d26f2a40b82797166904eff601c28f9149082b04622d9d4f02 7447 kind=1 arity=67
+module meta meta.wasm sha256:10b6d864289a6c5b7394e9626311cdca80db69c41a4e3de1db923620b709c2b8 1048 kind=0
+module fn fn.wasm sha256:bb556df1ec4db2e074433f8e562ec1cbfb6bdb8b1244cbfb09ab819d1f91abe8 7606 kind=1 arity=67
 leaf meta 0 "eve.map/read-kv-bytes-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,5 +43,5 @@ leaf fn 13 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf fn 14 "mmap/i32"
 leaf fn 15 "vs.core/num-long"
 inline eve.slab-io/read-bytes
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

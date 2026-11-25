@@ -1,0 +1,34 @@
+vs-record 1
+name eve.jlog/sstate-off
+source vendor/eve/src/eve/jlog.cljc
+span sha256:22f91a5b7b96c0434abe3626f5a5a356b1257227b0d56d7c5a676bc44d68f944 71
+module meta meta.wasm sha256:92a4222733bd4648c87fc8190abd1ff5583e74a35391591c40e97a7930d95815 853 kind=0
+module fn fn.wasm sha256:24f00c6ba3ad3bd60a3dc95f5f339246bea3233429a56e82ac3e21202ba75798 779 kind=1 arity=67
+leaf meta 0 "eve.jlog/sstate-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sstate-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:keys"
+leaf meta 10 "\x01n"
+leaf meta 11 "zipmap"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01i"
+leaf meta 14 "\x02:private"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:n"
+leaf fn 3 "get"
+leaf fn 4 "eve.jlog/STATE_BASE"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

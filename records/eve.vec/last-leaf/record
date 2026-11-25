@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/last-leaf
 source vendor/eve/src/eve/vec.cljc
 span sha256:8c5146f44e20fcd58cf3b506b49b4f09569edab916f69f0f4ac2fc8112be92e2 414
-module meta meta.wasm sha256:53b8da4df71e0120eb2cfac5eb289ab3d7dbc4ce87b773ed782baf2582832d6d 935 kind=0
-module fn fn.wasm sha256:e7f078051d7771daf619fbdd11cf224ace516d80e1902f9c0fdffa244d20a98a 2722 kind=1 arity=68
+module meta meta.wasm sha256:8c826e5fb2d3d796da6b4711ce19674aa68e3163d8996eb3541489303c3a7e43 1013 kind=0
+module fn fn.wasm sha256:bb2c49aac40eda70b92610b184742a4713e11d94031bccfbee4a613d126239e0 2955 kind=1 arity=68
 leaf meta 0 "eve.vec/last-leaf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,5 @@ leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 11 "vs.core/num-pos?"
 inline eve.vec/node-get
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

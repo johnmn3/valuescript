@@ -1,24 +1,24 @@
 vs-record 1
 name eve.core/__form69
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:d362276e5b84208668f94e2333d1d31e3b2cfd32a755a56d94a498442af2e169 71
-module meta meta.wasm sha256:f7a2c6f3045a8a3a0b2bf4d5c14fa73f3f12f8992a0489c92de207724efd2971 440 kind=0
-module meta.1 meta.1.wasm sha256:a0cfbc3004d507544b31e11110b72a89c268016f597af68d0827592076f7d2da 698 kind=0
-leaf meta 0 "eve.core/ITransientMap"
+span sha256:24fd1e9efb6ca4e2ffdaf6f3e00aacb52b350d9c39bd8b3f83b53abbb49ad809 94
+module meta meta.wasm sha256:2d65bf9d2df2209f199e4f9c48e58bb8eca83f1ba1b1afcef192a7d6490c8559 526 kind=0
+module meta.1 meta.1.wasm sha256:d1778b2be9add2395a817c6b2ede7cf12ece26c7230cecf11388818b4fbcaa85 826 kind=0
+leaf meta 0 "eve.core/ITransientAssociative"
 leaf meta 1 "lookup-value"
 leaf meta 2 "default"
 leaf meta 3 "vs.core/prog-h-proto-type!"
 leaf meta.1 0 "default"
 leaf meta.1 1 "identity"
-leaf meta.1 2 "clo-d8da3a2f8be272e2"
+leaf meta.1 2 "clo-78c185df7cfecbbd"
 leaf meta.1 3 "vs.core/rt-win-open"
 leaf meta.1 4 "vs.core/rt-win-q1"
 leaf meta.1 5 "vs.core/rt-win-q2"
-leaf meta.1 6 "eve.core/ITransientMap"
+leaf meta.1 6 "eve.core/ITransientAssociative"
 leaf meta.1 7 "lookup-value"
-leaf meta.1 8 "clo-6823964c3fa0d8d1"
+leaf meta.1 8 "clo-b0e62f0a59aa6aa5"
 leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.1 10 "-dissoc!"
+leaf meta.1 10 "-assoc!"
 leaf meta.1 11 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

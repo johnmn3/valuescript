@@ -1,0 +1,20 @@
+vs-record 1
+name clo-84de4440181f480a
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:9fd4e593271377e83ec1cc8bc70ee6b2652a53c10fb0173babe57cdee2df7098 367
+module clo-84de4440181f480a clo-84de4440181f480a.wasm sha256:52df576919f3f93e35d6c269bada67c7c69370f62d71e0a319c351317762d555 4391 kind=1 cid=clo-84de4440181f480a capc=1 argc=2 arity=67
+leaf clo-84de4440181f480a 0 "alength"
+leaf clo-84de4440181f480a 1 "vs.core/num-long"
+leaf clo-84de4440181f480a 2 "vs.core/rt-lng-bits"
+leaf clo-84de4440181f480a 3 "vs.core/num-ubyte"
+leaf clo-84de4440181f480a 4 "aset"
+leaf clo-84de4440181f480a 5 "vs.core/num-add"
+leaf clo-84de4440181f480a 6 "vs.core/rt-scope-open-mark"
+leaf clo-84de4440181f480a 7 "vs.core/num-lt"
+leaf clo-84de4440181f480a 8 "aget"
+leaf clo-84de4440181f480a 9 "vs.core/num-inc"
+leaf clo-84de4440181f480a 10 "vs.core/rt-drop-own"
+leaf clo-84de4440181f480a 11 "vs.core/rt-store!"
+leaf clo-84de4440181f480a 12 "vs.core/rt-acc-set"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

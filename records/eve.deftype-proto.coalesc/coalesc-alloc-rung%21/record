@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/coalesc-alloc-rung!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:87ef7b49deb1c3619a80ebb1ef2ef0f0737fba40da309a630d1dc079f9b7c149 947
-module meta meta.wasm sha256:a0621bb312d58e4f8eeb5aca851de5d01778ed321ade57755fc3cc0ef0040ad7 932 kind=0
-module fn fn.wasm sha256:a61b6100a12fe8524ac4ad2c793bf540c302ab3018f5866f55abeb65bf23c289 14560 kind=1 arity=66
+module meta meta.wasm sha256:dfa3f5812697d61f15d90f8163fefc090ecb9496905bbf3d4ed22d1ef15fbf59 1010 kind=0
+module fn fn.wasm sha256:45660d81e0108d64f9828f3329fde71cdd8145955bce2b57876c5291d6f3d0ee 14685 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.coalesc/coalesc-alloc-rung!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,4 +66,4 @@ inline eve.deftype-proto.coalesc/find-zeroed-slot
 inline eve.deftype-proto.coalesc/max-descs
 inline eve.deftype-proto.coalesc/try-coalesc-alloc-rung!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

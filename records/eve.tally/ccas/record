@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/ccas
 source vendor/eve/src/eve/tally.cljc
-span sha256:e53ee3c92970b1b414a11453a04536dcfef827328203ccd4977dd6246d41973e 97
-module meta meta.wasm sha256:a9a956063b097e2f36f1041b6626c2fd3667afb34e56013fac22c9d0bbe7676b 723 kind=0
-module fn fn.wasm sha256:d7ad9dd2c6c1413478b05f89ab3241103f3eae44cce4a4e7f449bd975623d389 1024 kind=1 arity=67
+span sha256:19dbe0767966388c84dcd366d750d8deffcea07bd62516c12135d3083af55008 81
+module meta meta.wasm sha256:3c052ff55fe2f10e1cb3ffecfc5dd151d8a50a84898a7d1c29a026b588d4d8c3 801 kind=0
+module fn fn.wasm sha256:f803c2048916726a132b9436944c7f2468c56ee970081deeaa3edae72d4d71b4 1151 kind=1 arity=67
 leaf meta 0 "eve.tally/ccas"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 4 "mmap/cas-i32!"
 leaf fn 5 "eve.mem/-cas-i32!"
 leaf fn 6 "vs.core/num-uint"
 inline eve.slab-io/region-cas-i32!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

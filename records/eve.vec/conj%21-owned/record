@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/conj!-owned
 source vendor/eve/src/eve/vec.cljc
 span sha256:53f8af6600ba04509913b76768b4aa3c6196cf5973b07defb061b76b4a6db39e 924
-module meta meta.wasm sha256:6e8b1fd442e9bbabd6bd61baffc10d57bd68b75fd1cd355f465601c5d6060b10 1145 kind=0
-module fn fn.wasm sha256:509b9866afb6c9e70de9b9eb5e736a148274da9bc4e33fd06de1a11f31627f8e 25425 kind=1 arity=67
+module meta meta.wasm sha256:a1dcc52760607d15400be06b79141a62e99b48831bb9ec1ed613c57e83cbf657 1223 kind=0
+module fn fn.wasm sha256:3b051e8a5bd922445238bc11dd6163ac4e629bde7791aafa3ace9f503e450ae1 25662 kind=1 arity=67
 leaf meta 0 "eve.vec/conj!-owned"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,22 +59,23 @@ leaf fn 32 "mmap/store-i32!"
 leaf fn 33 "mmap/i32!"
 leaf fn 34 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 35 "vs.core/num-pos?"
-leaf fn 36 "aget"
-leaf fn 37 "mmap/u8!"
-leaf fn 38 "vs.core/num-inc"
-leaf fn 39 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 40 "eve.vec/SABVECROOT_CNT_OFFSET"
-leaf fn 41 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
-leaf fn 42 "eve.vec/vec-from-header"
-leaf fn 43 "clo-f797331fc0891d9c"
-leaf fn 44 "=="
-leaf fn 45 "eve.vec/collect-retire-diff-offsets"
-leaf fn 46 "\x02:keep"
-leaf fn 47 "seq"
-leaf fn 48 "first"
-leaf fn 49 "eve.deftype-proto.alloc/ctx-free!"
-leaf fn 50 "eve.deftype-proto.alloc/-sio-free!"
-leaf fn 51 "next"
+leaf fn 36 "vs.core/rt-scope-open-mark"
+leaf fn 37 "aget"
+leaf fn 38 "mmap/u8!"
+leaf fn 39 "vs.core/num-inc"
+leaf fn 40 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 41 "eve.vec/SABVECROOT_CNT_OFFSET"
+leaf fn 42 "eve.vec/SABVECROOT_TAIL_LEN_OFFSET"
+leaf fn 43 "eve.vec/vec-from-header"
+leaf fn 44 "clo-f797331fc0891d9c"
+leaf fn 45 "=="
+leaf fn 46 "eve.vec/collect-retire-diff-offsets"
+leaf fn 47 "\x02:keep"
+leaf fn 48 "seq"
+leaf fn 49 "first"
+leaf fn 50 "eve.deftype-proto.alloc/ctx-free!"
+leaf fn 51 "eve.deftype-proto.alloc/-sio-free!"
+leaf fn 52 "next"
 inline eve.deftype-proto.alloc/owns?
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/write-i32!
@@ -83,4 +84,4 @@ inline eve.vec/make-value-block!
 inline eve.vec/node-set!
 inline eve.vec/serialize-element-bytes
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

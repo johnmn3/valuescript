@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c4f56c5ce61d185f
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-c4f56c5ce61d185f clo-c4f56c5ce61d185f.wasm sha256:05a04247d3ec5d5f95ba98aa7b9a1d8cd32d5e05c148106b06020a7595eac2bf 992 kind=1 cid=clo-c4f56c5ce61d185f capc=0 argc=2 arity=66
+leaf clo-c4f56c5ce61d185f 0 "java.lang.Double/double-limbs"
+leaf clo-c4f56c5ce61d185f 1 "nth"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

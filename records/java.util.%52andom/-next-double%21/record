@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Random/-next-double!
 source src/java/util/Random.vs
 span sha256:3f16e451cae4240f6d9092315aa8efe2cfc2a677cf68a6b8f06214669a04531a 122
-order 1006791
-module fn fn.wasm sha256:e8b80da19c9bb359f0c4c7c8f36d3ae4f47fb1ef7e7743c5801d65c05bb3634b 505 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:d51373493afae6db6e4d3b8655c1f9e856237656fd5a15adb991922b3f5ceaca 603 kind=1 arity=65
 leaf fn 0 "java.util.Random/-next!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

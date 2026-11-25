@@ -1,0 +1,8 @@
+vs-record 1
+name clo-53d3efed394be2f7
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
+module clo-53d3efed394be2f7 clo-53d3efed394be2f7.wasm sha256:bed506630c4b71365a693fb2286ad864c6111f2dd7b5db90de9a40f22e8afc59 613 kind=1 cid=clo-53d3efed394be2f7 capc=4 argc=1 arity=69
+leaf clo-53d3efed394be2f7 0 "apply"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

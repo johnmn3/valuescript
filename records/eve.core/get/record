@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/get
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:5118d8443908e5ab27004d81cb8457d8e827b0843ce2e9b3ae9e5b8dc33ef061 74
-module meta meta.wasm sha256:945a3a23e6b0675227ad3bdf7728881c0a2f9dc8fa59cdfcfc85b1372dd96b44 681 kind=0
-module value value.wasm sha256:aa2d48b96445666caa7c5ae02285052a0039603b2a9f95ce3ac757938bd521b0 386 kind=2
-module meta.1 meta.1.wasm sha256:bb00244c41f25a7f2b6c37816d7d54a3c3032a40d678740cea361c8e523fc46b 595 kind=0
+module meta meta.wasm sha256:0e0b941c6383cbc8e5e004ac2c7136aaa7c025f2e7788b8e536f892497b0af7a 759 kind=0
+module value value.wasm sha256:039dadc2d95e0927c5de08f3efb315cea1d69bf45cc1313cb9ea16ad7822503b 464 kind=2
+module meta.1 meta.1.wasm sha256:dcef4b95e38df7a758ab617a9e075f7a5c21622d2d5a2e9976473b0d97055848 673 kind=0
 module fn fn.wasm sha256:1ba7f687e6744ab39295312cad8c3c35b75a07533aa96fa9a06cfd884f91ee80 568 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:26bb39dbd46d99d7020681e7e385105cb5684d1648bb22e54fa901621e83f9e4 511 kind=1 arity=67
 leaf meta 0 "eve.core/get"
@@ -42,4 +42,4 @@ leaf fn 2 "vs.core/rt-ptab-fn"
 leaf fn.1 0 "eve.core/-lookup"
 inline eve.core/-lookup
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

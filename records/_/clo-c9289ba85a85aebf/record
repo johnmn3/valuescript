@@ -1,0 +1,19 @@
+vs-record 1
+name clo-c9289ba85a85aebf
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-c9289ba85a85aebf clo-c9289ba85a85aebf.wasm sha256:4f6fb099bc1edd46a41ea0dc8e21238bccddda1928d2a2e069e325c1613b627f 1015 kind=1 cid=clo-c9289ba85a85aebf capc=0 argc=3 arity=67
+leaf clo-c9289ba85a85aebf 0 "\x02:sio__"
+leaf clo-c9289ba85a85aebf 1 "vs.core/prog-h-raw-get"
+leaf clo-c9289ba85a85aebf 2 "\x02:offset__"
+leaf clo-c9289ba85a85aebf 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-c9289ba85a85aebf 4 "vs.core/num-integer?"
+leaf clo-c9289ba85a85aebf 5 "eve.core/IVector--vs-t--assoc-n"
+leaf clo-c9289ba85a85aebf 6 "lookup-value"
+leaf clo-c9289ba85a85aebf 7 "vs.core/rt-ptab-call3"
+leaf clo-c9289ba85a85aebf 8 "Vector's key for assoc must be a number."
+leaf clo-c9289ba85a85aebf 9 "vs.core/rt-kvmap-own"
+leaf clo-c9289ba85a85aebf 10 "ex-info"
+leaf clo-c9289ba85a85aebf 11 "throw-error"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/below-l?
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:af31de932daa5b4031caaca87f41a2335fc49f015c578964ae40332835d3467d 214
-module meta meta.wasm sha256:82db9be30b624c226b430c07a98ec222d7f537a71e4602f0ccf055410d6fa7bd 737 kind=0
-module fn fn.wasm sha256:3a7d54f2f5c009bd68a0404bd2bceecc26872bd3f001330c1682c7360a19311d 947 kind=1 arity=65
+module meta meta.wasm sha256:ed8ddf6febf8e2f98cf4ac56812f9d581041605190a9b95e9e076f7c5c25cd4b 815 kind=0
+module fn fn.wasm sha256:c1be07449199d6776f0af586e2d82d9a55b7a9f94969fc754e9ed1d660e8dbb4 1045 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/below-l?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "vs.core/num-dec"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

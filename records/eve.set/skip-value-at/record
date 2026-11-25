@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/skip-value-at
 source vendor/eve/src/eve/set.cljc
 span sha256:17261d2e1339e921955297b21a0cb8bf959186701cbc92516bca2853702df998 160
-module meta meta.wasm sha256:d750bfde543eb06e3e1f9c5a427ce0c17813605d1f45e6be8ca7e069fa91849a 829 kind=0
-module fn fn.wasm sha256:79d846606f365be3d9a67899fe22bb79764f69033b44686bda1c3b01e2045d59 3257 kind=1 arity=67
+module meta meta.wasm sha256:6fe76976f47af939d0d731760eb150bdbe87c1133d89441ed14e1c7e69c5a3e6 907 kind=0
+module fn fn.wasm sha256:61fbed3b67d76dfd35eb570ca66780fb117136777f2dbdf9b75d2e7298e0a555 3416 kind=1 arity=67
 leaf meta 0 "eve.set/skip-value-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 5 "mmap/load-i32"
 leaf fn 6 "mmap/i32"
 leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

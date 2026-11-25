@@ -1,0 +1,25 @@
+vs-record 1
+name clo-f7e72a9247e61262
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:f2ed57f4d49c532bc7617930f334efdabe2474e4738e8aff4175616c636ec9b5 425
+module clo-f7e72a9247e61262 clo-f7e72a9247e61262.wasm sha256:c3a59ed3e044bbc3233dc24bf7c70878a02dcb8faef476bd3a6d7b73bca4566c 1345 kind=1 cid=clo-f7e72a9247e61262 capc=0 argc=3 arity=67
+leaf clo-f7e72a9247e61262 0 "eve.region/file-backed"
+leaf clo-f7e72a9247e61262 1 "lookup-value"
+leaf clo-f7e72a9247e61262 2 "deref"
+leaf clo-f7e72a9247e61262 3 "contains?"
+leaf clo-f7e72a9247e61262 4 "vs.core/num-add"
+leaf clo-f7e72a9247e61262 5 "vs.mmap/OP_SYNC"
+leaf clo-f7e72a9247e61262 6 "vs.mmap/request!"
+leaf clo-f7e72a9247e61262 7 "number?"
+leaf clo-f7e72a9247e61262 8 "less-than"
+leaf clo-f7e72a9247e61262 9 "vs.mmap: "
+leaf clo-f7e72a9247e61262 10 "cannot sync "
+leaf clo-f7e72a9247e61262 11 ": errno "
+leaf clo-f7e72a9247e61262 12 "str"
+leaf clo-f7e72a9247e61262 13 "\x02:errno"
+leaf clo-f7e72a9247e61262 14 "\x02:path"
+leaf clo-f7e72a9247e61262 15 "vs.core/rt-kvmap-own"
+leaf clo-f7e72a9247e61262 16 "ex-info"
+leaf clo-f7e72a9247e61262 17 "throw-error"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

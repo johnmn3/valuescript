@@ -2,8 +2,8 @@ vs-record 1
 name vs.mmap/reserve!
 source src/vs/mmap.vs
 span sha256:8d9428f43b86dfe0dfdd60bf9bb2a099ab15d487d8e4a2294987f4eaa0e76560 307
-order 1008466
-module fn fn.wasm sha256:99c2e8168bcaa7a82b9e328bb0763894bc786bf90f92674df6d522f63d7d5e51 933 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:4ee9443455a4c509bda21621c6168a34489cca3bfef8f8cb3cdbc64a6ec09807 1031 kind=1 arity=65
 leaf fn 0 "vs.mmap/WASM_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "quot"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "ex-info"
 leaf fn 8 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

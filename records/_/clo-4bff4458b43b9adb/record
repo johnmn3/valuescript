@@ -1,0 +1,8 @@
+vs-record 1
+name clo-4bff4458b43b9adb
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-4bff4458b43b9adb clo-4bff4458b43b9adb.wasm sha256:d74be0df8b50a08b6e520ff6a51addbfe2cc6f76c24775951c2ceb7abba63780 501 kind=1 cid=clo-4bff4458b43b9adb capc=0 argc=2 arity=66
+leaf clo-4bff4458b43b9adb 0 "vs.core/prog-h-var-root!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

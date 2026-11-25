@@ -2,12 +2,12 @@ vs-record 1
 name java.lang.String/copyValueOf
 source src/java/lang/String.vs
 span sha256:9fbf7ebb6fa6ca3f2f14a58a18ae952241660ba78e7908562827132a34f2bd0c 94
-order 1007537
-module fn fn.wasm sha256:c810388100a5ce81d8c19592ace7e0807acac759e41b61e2d6a3e21309bbaf70 369 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:a1f0ee2ab58f6b1c69236842e0de99b84979592d3b8dba6f692a5e82de15bc05 359 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:1c25c50a10da75b81567cacb34cb44f810258236029b517b69282a2166244004 467 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:8db09f124cd16e8467ffc348725b841071718f49f491469d3dbb9a02a0f24b4a 519 kind=1 arity=67
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "apply"
 leaf fn.1 0 "java.lang.String/valueOf"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

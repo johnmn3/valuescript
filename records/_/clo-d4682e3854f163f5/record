@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d4682e3854f163f5
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:35d6ba97536e39f2a00820c2f2c1e664f7ca89d237c9259aa98e26bf9baf76e9 978
+module clo-d4682e3854f163f5 clo-d4682e3854f163f5.wasm sha256:6ad649c834b6fd9e6f1faf174cf3b2ae1cb34f5f47622da1923155d0d8ac97b7 465 kind=1 cid=clo-d4682e3854f163f5 capc=0 argc=1 arity=65
+leaf clo-d4682e3854f163f5 0 "\x02:methods"
+leaf clo-d4682e3854f163f5 1 "get"
+leaf clo-d4682e3854f163f5 2 "empty?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

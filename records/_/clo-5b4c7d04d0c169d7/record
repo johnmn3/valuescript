@@ -1,0 +1,24 @@
+vs-record 1
+name clo-5b4c7d04d0c169d7
+source src/java/lang/Object.vs
+span sha256:8bc526abc56824aca9094c5b007d1d7628bb79fb01c99c46cfc8331b7c8b53a1 746
+module clo-5b4c7d04d0c169d7 clo-5b4c7d04d0c169d7.wasm sha256:e385eed6b0b6af6d39f66879162299307ecde679271d029a09230519a27a0a5a 1327 kind=1 cid=clo-5b4c7d04d0c169d7 capc=0 argc=1 arity=65
+leaf clo-5b4c7d04d0c169d7 0 "map?"
+leaf clo-5b4c7d04d0c169d7 1 "\x02:vs-type"
+leaf clo-5b4c7d04d0c169d7 2 "get"
+leaf clo-5b4c7d04d0c169d7 3 "java.lang.Object"
+leaf clo-5b4c7d04d0c169d7 4 "values-equal"
+leaf clo-5b4c7d04d0c169d7 5 "java.lang.Object@"
+leaf clo-5b4c7d04d0c169d7 6 "\x02:id"
+leaf clo-5b4c7d04d0c169d7 7 "list"
+leaf clo-5b4c7d04d0c169d7 8 "quot"
+leaf clo-5b4c7d04d0c169d7 9 "0123456789abcdef"
+leaf clo-5b4c7d04d0c169d7 10 "subs"
+leaf clo-5b4c7d04d0c169d7 11 "cons"
+leaf clo-5b4c7d04d0c169d7 12 "str"
+leaf clo-5b4c7d04d0c169d7 13 "lookup-value"
+leaf clo-5b4c7d04d0c169d7 14 "apply"
+leaf clo-5b4c7d04d0c169d7 15 "toString"
+leaf clo-5b4c7d04d0c169d7 16 "vs.interop/object-method"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.deftype.slab-runtime/slab-read-serialized
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
-span sha256:61c934714b90fc1d632250e28384cf43acc8e34dd18255f435748e0c52f2956c 475
-module meta meta.wasm sha256:8826540db63b64ccf2e2cd426c2749caf3b90f1196ffc1d0c139b24cb6a566a6 972 kind=0
-module fn fn.wasm sha256:7bbf0c29d516b67e877c13c8f793a72a383ae2ce3efda4346b51dd8929d851fa 10260 kind=1 arity=67
+span sha256:5afdff737e93f686636a301ec0e9784840804d081e94f1bf7d71828941ee8e0e 716
+module meta meta.wasm sha256:f8b9b4bd28588c8bf2cfad9e3cf69d3246ce00257910e509fb2a613456bc7770 1050 kind=0
+module fn fn.wasm sha256:e482796cd49c7643f8d028b71f7afe12991f08d7baaf26dbb7a6bd676f0fc5d9 10419 kind=1 arity=67
 leaf meta 0 "eve.deftype.slab-runtime/slab-read-serialized"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,5 +44,5 @@ leaf fn 18 "eve.codec/eve-bytes->value"
 inline eve.codec/decode
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

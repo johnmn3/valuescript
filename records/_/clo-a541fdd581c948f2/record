@@ -1,0 +1,19 @@
+vs-record 1
+name clo-a541fdd581c948f2
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-a541fdd581c948f2 clo-a541fdd581c948f2.wasm sha256:c5dc24e2fcffacbf707ce491518bd9d9e40d02ae829a0707ab03c259667ec2c0 1128 kind=1 cid=clo-a541fdd581c948f2 capc=0 argc=1 arity=65
+leaf clo-a541fdd581c948f2 0 "\x02:vs-lay-955158652"
+leaf clo-a541fdd581c948f2 1 "vs.core/rt-slot-ref"
+leaf clo-a541fdd581c948f2 2 "\x02:ci"
+leaf clo-a541fdd581c948f2 3 "vs.core/rt-field"
+leaf clo-a541fdd581c948f2 4 "\x02:i"
+leaf clo-a541fdd581c948f2 5 "vs.core/num-pos?"
+leaf clo-a541fdd581c948f2 6 "vs.core/num-dec"
+leaf clo-a541fdd581c948f2 7 "eve.rseq/RSeq--vs-shape"
+leaf clo-a541fdd581c948f2 8 "lookup-value"
+leaf clo-a541fdd581c948f2 9 "vs.core/rt-struct-alloc-t"
+leaf clo-a541fdd581c948f2 10 "vs.core/rt-struct-set-mut"
+leaf clo-a541fdd581c948f2 11 "list"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

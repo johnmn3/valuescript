@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/rotate
 source src/java/util/Collections.vs
 span sha256:0ef5908ad9b6255f354fceb7ea3f0c45412f42cef57a1d1d29b875c20bf360a9 282
-order 1007365
-module fn fn.wasm sha256:70372617b8f41d532f96169cd3cfe5d757355924021f7b2ba55048eabbcbe396 3756 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:69d149dc39e6d1b1155dc1daf302de1982550a8561d70b49cc50449cdd118b11 3905 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -46,4 +46,4 @@ leaf fn 38 "first"
 leaf fn 39 "second"
 leaf fn 40 "next"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

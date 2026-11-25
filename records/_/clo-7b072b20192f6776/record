@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7b072b20192f6776
+source src/java/util/UUID.vs
+span sha256:2b6934b24dcb06d7659ac59a1c1cdde8d24fd7da9268b1422b2739c3cf0b72ab 282
+module clo-7b072b20192f6776 clo-7b072b20192f6776.wasm sha256:d68f9313687cc39e05664a6bc752ca40b53492fb5b662833921e01e8658fdfba 655 kind=1 cid=clo-7b072b20192f6776 capc=1 argc=1 arity=66
+leaf clo-7b072b20192f6776 0 "clo-f56feea559eb56eb"
+leaf clo-7b072b20192f6776 1 "range"
+leaf clo-7b072b20192f6776 2 "reduce"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

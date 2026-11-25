@@ -2,8 +2,8 @@ vs-record 1
 name clojure.lang.PersistentVector/__form15
 source src/clojure/lang/PersistentVector.vs
 span sha256:a25d30f0eacee377c5aac9698f99abaed0c662d21a7a6be4e942d7cd4d4170f2 36
-module meta meta.wasm sha256:535623b9273956ee4cdba508c8cf8560a9b8d16e9f692c9266e48ee49fef3486 397 kind=0
+module meta meta.wasm sha256:5c9e7849b091b6a77d48e053b34a0345ba8453ae911490308fbca22751f0792a 475 kind=0
 leaf meta 0 "clojure.lang.IMeta"
 leaf meta 1 "clojure.lang.PersistentVector/interface!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

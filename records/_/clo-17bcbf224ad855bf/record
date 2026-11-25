@@ -1,0 +1,10 @@
+vs-record 1
+name clo-17bcbf224ad855bf
+source src/java/util/UUID.vs
+span sha256:20a0fc76f1beaad6d4ed3da086e9e438076fa964df78b708771ddf142762b0f8 617
+module clo-17bcbf224ad855bf clo-17bcbf224ad855bf.wasm sha256:a74afc218c8a2d89e7f2ad2883fba76ae4401120972b131e19184ac36a5e61e8 668 kind=1 cid=clo-17bcbf224ad855bf capc=1 argc=0 arity=65
+leaf clo-17bcbf224ad855bf 0 "nextInt"
+leaf clo-17bcbf224ad855bf 1 "vs.interop/invoke"
+leaf clo-17bcbf224ad855bf 2 "number-negative?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

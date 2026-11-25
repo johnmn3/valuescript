@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d1066cf85c18e9f0
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-d1066cf85c18e9f0 clo-d1066cf85c18e9f0.wasm sha256:3f471f3e9a3334d54e581e33bbd481170a4d55ae65fcb86384b28128b1127513 688 kind=1 cid=clo-d1066cf85c18e9f0 capc=0 argc=1 arity=65
+leaf clo-d1066cf85c18e9f0 0 "\x02:sio__"
+leaf clo-d1066cf85c18e9f0 1 "vs.core/prog-h-raw-get"
+leaf clo-d1066cf85c18e9f0 2 "\x02:offset__"
+leaf clo-d1066cf85c18e9f0 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-d1066cf85c18e9f0 4 "clo-04fd23477df4aff9"
+leaf clo-d1066cf85c18e9f0 5 "eve.digest/root-hash"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

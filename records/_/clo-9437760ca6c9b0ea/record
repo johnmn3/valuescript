@@ -1,0 +1,13 @@
+vs-record 1
+name clo-9437760ca6c9b0ea
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:5bdf79bce21484f89d4f6139807e0e5d8b6543a3f0be2b32f36936eebe3530ea 249
+module clo-9437760ca6c9b0ea clo-9437760ca6c9b0ea.wasm sha256:f431b3e2ea156079ef5f4e2d32c87c9428503dc874f3c6a5067f083e8800a088 1860 kind=1 cid=clo-9437760ca6c9b0ea capc=2 argc=1 arity=67
+leaf clo-9437760ca6c9b0ea 0 "vs.core/num-add"
+leaf clo-9437760ca6c9b0ea 1 "vs.core/num-long"
+leaf clo-9437760ca6c9b0ea 2 "vs.core/rt-scope-open-mark"
+leaf clo-9437760ca6c9b0ea 3 "vs.core/rt-lng-bits"
+leaf clo-9437760ca6c9b0ea 4 "aget"
+leaf clo-9437760ca6c9b0ea 5 "vs.core/num-bnot"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

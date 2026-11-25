@@ -2,11 +2,10 @@ vs-record 1
 name clo-1c54fde2c697e734
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
-order 1011351
-module clo-1c54fde2c697e734 clo-1c54fde2c697e734.wasm sha256:ebcae832f774d6572a7e0531082cabc2bd6ee6a2668f6be12e6d76e232717ab0 418 kind=1 cid=clo-1c54fde2c697e734 capc=3 argc=0 arity=67
+module clo-1c54fde2c697e734 clo-1c54fde2c697e734.wasm sha256:49e38d4988f0536844f941fc44b98d610b85a20ad1bda725fd05a0fb270365fb 578 kind=1 cid=clo-1c54fde2c697e734 capc=3 argc=0 arity=67
 leaf clo-1c54fde2c697e734 0 "resolve"
 leaf clo-1c54fde2c697e734 1 "\x02:self"
 leaf clo-1c54fde2c697e734 2 "assoc"
 leaf clo-1c54fde2c697e734 3 "\x02:normal"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

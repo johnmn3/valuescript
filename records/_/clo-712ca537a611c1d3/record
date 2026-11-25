@@ -1,0 +1,9 @@
+vs-record 1
+name clo-712ca537a611c1d3
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:ec0cd26f06e4ddc84b7a442395652898f34a53bad23014b9e258c0c0c10584a0 1030
+module clo-712ca537a611c1d3 clo-712ca537a611c1d3.wasm sha256:02eef79ee642e9f951b1d23b12a1a293e455e0c7462c0146c577395461fdd1e9 885 kind=1 cid=clo-712ca537a611c1d3 capc=0 argc=2 arity=66
+leaf clo-712ca537a611c1d3 0 "vs.core/num-bnot"
+leaf clo-712ca537a611c1d3 1 "vs.core/rt-lng-bits"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

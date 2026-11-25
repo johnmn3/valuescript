@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractMap/__form25
 source src/java/util/AbstractMap.vs
 span sha256:05be39c9447e35f67c71602c1fab1ea7b9935604c00500d7fd0be18756653023 127
-module meta meta.wasm sha256:6dc05d3dfb29eca0d23660ddbf6497626204a52740bf78bc43e45519e0abf304 589 kind=0
+module meta meta.wasm sha256:e7f0204b8bdb5ce9e44d148a84c76356823e8d6e3d399c09eca88aa23b9d4726 667 kind=0
 leaf meta 0 "java.util.AbstractMap"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -13,5 +13,5 @@ leaf meta 6 "java.util.AbstractMap/-methods"
 leaf meta 7 "lookup-value"
 leaf meta 8 "vs.core/rt-kvmap-own"
 leaf meta 9 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

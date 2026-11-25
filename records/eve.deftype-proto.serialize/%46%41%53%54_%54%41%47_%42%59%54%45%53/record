@@ -1,0 +1,22 @@
+vs-record 1
+name eve.deftype-proto.serialize/FAST_TAG_BYTES
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:f66c35104a0b409ea0d5c5815847360a3f84ed05a87969f51b103ea204a68b9f 33
+module value value.wasm sha256:43c0a4348b0aa517a7e61e44043d29f97abd7e63c49984466983701c2b8e3cf5 480 kind=2
+module meta meta.wasm sha256:2c6e46d7272b7e9b149e9f6fcf905ac3d98ffce2e96aa7961db4c5eb0cc675ff 730 kind=0
+leaf value 0 "eve.deftype-proto.serialize/FAST_TAG_BYTES"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.serialize/FAST_TAG_BYTES"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.serialize"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01FAST_TAG_BYTES"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

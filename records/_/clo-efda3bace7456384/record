@@ -1,0 +1,11 @@
+vs-record 1
+name clo-efda3bace7456384
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-efda3bace7456384 clo-efda3bace7456384.wasm sha256:a52e5e3678caee7369a7c754805d86e00d65094528ae90d5715da44002e3e786 536 kind=1 cid=clo-efda3bace7456384 capc=0 argc=1 arity=65
+leaf clo-efda3bace7456384 0 "\x02:domain-state"
+leaf clo-efda3bace7456384 1 "vs.core/prog-h-raw-get"
+leaf clo-efda3bace7456384 2 "\x02:registry-cache"
+leaf clo-efda3bace7456384 3 "array-map"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

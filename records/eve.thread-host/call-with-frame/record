@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/call-with-frame
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:eaef92f3ab5bc04588893e080441d696fd2a9ff7f7a4927d154d0d0eed901211 57
-module meta meta.wasm sha256:396ff476f6d1624147abb4fa6fee7cb74e758edd3922482a18344f1a8914a1e2 678 kind=0
-module fn fn.wasm sha256:892f779b01579a43deef02fa0a77184504b133c3d14fe2d40c4bb230b420118f 347 kind=1 arity=66
+module meta meta.wasm sha256:0236c2e2a022d18217914326d04da80c42dfb1240f901d2d9d81584414987985 757 kind=0
+module fn fn.wasm sha256:df51e7f9a8767ad8d127f348c9e615095540dd275d6e7002bbd70068cb5ae1cb 472 kind=1 arity=66
 leaf meta 0 "eve.thread-host/call-with-frame"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -19,5 +19,5 @@ leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "with-bindings*"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,11 +2,8 @@ vs-record 1
 name eve.mem/imr-bitmap-free!
 source vendor/eve/src/eve/mem.cljc
 span sha256:a9012617b7c423148b06bcc51a0ecd5e97d1bdceca9e1c0846f16bd9432fd7ea 799
-module meta meta.wasm sha256:76b0f4ebbcb5ae91ee096be1ea2c984ec5c94de2cbc1a16881782044d8602609 907 kind=0
+module meta meta.wasm sha256:381bdaeb48d5a23d6bddcb5680b9e7948d581b793b5ba6783ee562ff3019a5e9 985 kind=0
 module fn fn.wasm sha256:9c27f6ddae6da75d41a194689c808a4c1037a4c564a027aa7d7bfabb5079d767 2978 kind=1 arity=67
-module clo-2336abd66c161e19 clo-2336abd66c161e19.wasm sha256:87ef3eca3f89c1248e147819bb631f1dc593594f33438877dd740c52e1b4a873 1432 kind=1 cid=clo-2336abd66c161e19 capc=1 argc=2 arity=67
-module clo-2cb36da6e291503f clo-2cb36da6e291503f.wasm sha256:031fab0c28dab76195a1dbcaf668995cbdd60fce1479cf427161cb3417aa85f9 446 kind=1 cid=clo-2cb36da6e291503f capc=1 argc=0 arity=65
-module clo-e05a8dec63968c1f clo-e05a8dec63968c1f.wasm sha256:9cfb39be8650a13eebc541123fd202022343b2ec774e1ab11cf19136a0b1d111 609 kind=1 cid=clo-e05a8dec63968c1f capc=0 argc=1 arity=65
 leaf meta 0 "eve.mem/imr-bitmap-free!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,19 +33,7 @@ leaf fn 7 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 8 "vs.core/rt-ptab-fn"
 leaf fn 9 "apply"
 leaf fn 10 "=="
-leaf clo-2336abd66c161e19 0 "nth"
-leaf clo-2336abd66c161e19 1 "alength"
-leaf clo-2336abd66c161e19 2 "=="
-leaf clo-2336abd66c161e19 3 "vs.core/rt-lng-bits"
-leaf clo-2336abd66c161e19 4 "vs.core/num-ge"
-leaf clo-2336abd66c161e19 5 "aget"
-leaf clo-2336abd66c161e19 6 "vs.core/num-not-equals"
-leaf clo-2336abd66c161e19 7 "vs.core/num-inc"
-leaf clo-2cb36da6e291503f 0 "requiring-resolve"
-leaf clo-e05a8dec63968c1f 0 "java.lang.Throwable"
-leaf clo-e05a8dec63968c1f 1 "vs.core/prog-h-catch?"
-leaf clo-e05a8dec63968c1f 2 "throw-error"
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

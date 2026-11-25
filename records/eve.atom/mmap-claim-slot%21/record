@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/mmap-claim-slot!
 source vendor/eve/src/eve/atom.cljc
 span sha256:10d20dff3d74e1740cbe9a09d3b15ab4dde96dc3990b0b7db3b14133ab3e9da2 1437
-module meta meta.wasm sha256:a73bee2220c792014c4e5bd50f747be585f2a0be099425473dab49a79927b68e 956 kind=0
+module meta meta.wasm sha256:43a03590399aa7a660bbfb832023c84a687a73882aaaede5b531e82dafa4ca2a 1034 kind=0
 module fn fn.wasm sha256:2d6e35aacb07ea36f2bd729f69efa4f9aadb7f8f5d15667573c79270fa6a837a 3474 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-claim-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -59,4 +59,4 @@ inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-store-i32!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

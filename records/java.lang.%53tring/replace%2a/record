@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/replace*
 source src/java/lang/String.vs
 span sha256:506053f20551aecd0946f702330b0873d64acb55eaed13bc665cbfac895bc567 544
-order 1007526
-module fn fn.wasm sha256:98a68162520b2f0331aecece2ef5398921567a92342b7c18382682690043feaf 5544 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:3def9f2f41f3d0c0daa66bace81c8bb1134c3bba7e7c84af1a17f1ce3a63fa66 5727 kind=1 arity=67
 leaf fn 0 "number?"
 leaf fn 1 "char"
 leaf fn 2 "str"
@@ -51,5 +51,5 @@ leaf fn 43 "vs.core/rt-supersede"
 leaf fn 44 "map"
 leaf fn 45 "apply"
 leaf fn 46 "clojure.string/replace"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

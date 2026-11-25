@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5c3f30b4388c38f9
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module clo-5c3f30b4388c38f9 clo-5c3f30b4388c38f9.wasm sha256:3562e8dbf5250b1be5a65d41f7e177a308d3d92ec219fb375a157be0f546412f 641 kind=1 cid=clo-5c3f30b4388c38f9 capc=0 argc=2 arity=66
+leaf clo-5c3f30b4388c38f9 0 "empty?"
+leaf clo-5c3f30b4388c38f9 1 "vs.core/rt-dbl"
+leaf clo-5c3f30b4388c38f9 2 "java.lang.Double/toExponential"
+leaf clo-5c3f30b4388c38f9 3 "first"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/emit-flat-any!
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:8daacdbf5595ddd400962626d1cc7a043e33c8a9d882ad7ff4ba9378b1df3d5c 946
-module meta meta.wasm sha256:1bf505a8bc5fa4baf6c5da80cda54d9a392382c8701e26b6f48545fd95562e41 794 kind=0
-module value value.wasm sha256:e2f049601b7eccb36877d9c101d999f8b9b20eff2d0e676e05d4289a8e7afe20 403 kind=2
-module meta.1 meta.1.wasm sha256:72978fe907757ccc46d09a85f14404dc9942211b696875265077e442c46f09cd 632 kind=0
-module fn fn.wasm sha256:f883a047f942403e5d2189d54a564c46679631f01df9d8f2d168d0d00573dc24 4176 kind=1 arity=66
+span sha256:314b0e57567df3914abc887305779f00930ffa0ef63399e778bc08074911028a 1172
+module meta meta.wasm sha256:23637a5b4c8e1cf476aa75a38bb41dc5b3cb4642cc36e91aa6781f81033cce95 872 kind=0
+module value value.wasm sha256:b86d381ba8e2a1e12b687b119df93ce46fbaf0db23372d9453eefff1cd1959f1 481 kind=2
+module meta.1 meta.1.wasm sha256:622c62d2fe2d46687a21c850c33733987baa7c29bf015b8fdbbd360d49062aab 710 kind=0
+module fn fn.wasm sha256:fc699c06feacf3cb5d2d9e30d6a4d79ccdf5bd68323cb42d317eefefacd9fb37 8146 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-flat-any!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,38 +42,52 @@ leaf fn 1 "eve.flat.chunk/IMapSource--vs-t--entries"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/rt-ptab-call1"
 leaf fn 4 "eve.flat.chunk/MAGIC"
-leaf fn 5 "wBytes"
-leaf fn 6 "vs.interop/invoke"
-leaf fn 7 "wU8"
-leaf fn 8 "vs.core/char-count"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "seq"
-leaf fn 11 "first"
-leaf fn 12 "nth"
-leaf fn 13 "eve.flat-io/buf"
-leaf fn 14 "eve.flat.chunk/emit-flat-any!"
-leaf fn 15 "wPos"
-leaf fn 16 "wRaw"
-leaf fn 17 "eve.flat-io/ba-copy-of"
-leaf fn 18 "eve.flat-io/chunk-bytes"
-leaf fn 19 "alength"
-leaf fn 20 "vs.core/num-ulong"
-leaf fn 21 "vs.core/num-bnot"
-leaf fn 22 "next"
-leaf fn 23 "eve.flat.chunk/flat-handle?"
-leaf fn 24 "eve.flat.chunk/IHandlePos--vs-t--hctx"
-leaf fn 25 "eve.flat.chunk/IHandlePos--vs-t--hoff"
-leaf fn 26 "eve.flat.chunk/flat-emit!"
-leaf fn 27 "eve.codec/value->eve-bytes"
+leaf fn 5 "\x02:p"
+leaf fn 6 "get"
+leaf fn 7 "deref"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "\x02:b"
+leaf fn 10 "alength"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-mul"
+leaf fn 13 "vs.core/num-max"
+leaf fn 14 "byte-array"
+leaf fn 15 "vs.core/rt-scope-open-mark"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "aget"
+leaf fn 19 "aset"
+leaf fn 20 "vs.core/num-inc"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf fn 22 "reset!"
+leaf fn 23 "binary?"
+leaf fn 24 "binary-ubyte"
+leaf fn 25 "vs.core/num-bnot"
+leaf fn 26 "vs.core/num-ubyte"
+leaf fn 27 "vs.core/char-count"
+leaf fn 28 "eve.flat.chunk/emit-i32le"
+leaf fn 29 "seq"
+leaf fn 30 "first"
+leaf fn 31 "nth"
+leaf fn 32 "eve.flat.chunk/emit-flat-any!"
+leaf fn 33 "vs.core/num-sub"
+leaf fn 34 "vs.core/rt-store!"
+leaf fn 35 "vs.core/rt-acc-set"
+leaf fn 36 "next"
+leaf fn 37 "eve.flat.chunk/flat-handle?"
+leaf fn 38 "eve.flat.chunk/IHandlePos--vs-t--hctx"
+leaf fn 39 "eve.flat.chunk/IHandlePos--vs-t--hoff"
+leaf fn 40 "eve.flat.chunk/flat-emit!"
+leaf fn 41 "eve.codec/value->eve-bytes"
+leaf fn 42 "vs.core/num-ulong"
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-u8
 inline eve.flat.chunk/-entries
 inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/emit-framed!
-inline eve.flat.chunk/emit-i32le
 inline eve.flat.chunk/emit-magic!
 inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

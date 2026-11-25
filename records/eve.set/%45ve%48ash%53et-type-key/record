@@ -1,8 +1,7 @@
 vs-record 1
 name eve.set/EveHashSet-type-key
 source vendor/eve/src/eve/set.cljc
-span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
-order 49
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
 module value value.wasm sha256:a35912801f1aefabfc2680bd0d06f6bb6ffc599c82c37456243dbb1b26cc4608 487 kind=2
 module meta meta.wasm sha256:40181f0e2a55d98cb517fd70a662b0baed9d755e5fa12b93bf091c84110a5621 492 kind=0
 leaf value 0 "eve.set/EveHashSet-type-key"
@@ -12,4 +11,4 @@ leaf meta 0 "eve.set/EveHashSet-type-key"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

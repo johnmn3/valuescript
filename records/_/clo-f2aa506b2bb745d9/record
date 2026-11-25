@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f2aa506b2bb745d9
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-f2aa506b2bb745d9 clo-f2aa506b2bb745d9.wasm sha256:7c6908a1cfea3d7e8358b2886d3c70f31f1ae7fbdd019d7f366cc72f362c5d30 540 kind=1 cid=clo-f2aa506b2bb745d9 capc=2 argc=1 arity=67
+leaf clo-f2aa506b2bb745d9 0 "-store-i64!"
+leaf clo-f2aa506b2bb745d9 1 "get"
+leaf clo-f2aa506b2bb745d9 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

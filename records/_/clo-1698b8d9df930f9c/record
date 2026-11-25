@@ -1,0 +1,8 @@
+vs-record 1
+name clo-1698b8d9df930f9c
+source vendor/eve/src/eve/atom.cljc
+span sha256:ca044ec175d72c06a693ab837378566a39b5fe798388c41119e8adc9c6705e08 333
+module clo-1698b8d9df930f9c clo-1698b8d9df930f9c.wasm sha256:c61d5e8cb147ab580cbb4f050e59eb55b860608dd93eb742be60f3c059100060 454 kind=1 cid=clo-1698b8d9df930f9c capc=1 argc=0 arity=65
+leaf clo-1698b8d9df930f9c 0 "eve.atom/mmap-claim-slot!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6ea14cf6b9e476fb
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-6ea14cf6b9e476fb clo-6ea14cf6b9e476fb.wasm sha256:6880fd0cca6193e7090f7b9620272f4c8e7587c54589160e000c44915e97de2e 538 kind=1 cid=clo-6ea14cf6b9e476fb capc=2 argc=1 arity=67
+leaf clo-6ea14cf6b9e476fb 0 "-sub-i64!"
+leaf clo-6ea14cf6b9e476fb 1 "get"
+leaf clo-6ea14cf6b9e476fb 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

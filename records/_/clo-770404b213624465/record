@@ -1,0 +1,10 @@
+vs-record 1
+name clo-770404b213624465
+source vendor/eve/src/eve/guard.clj
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module clo-770404b213624465 clo-770404b213624465.wasm sha256:6561dd89aef233d89297f1ccff62354cf9e399989a5addd8c59ab48b0c7aef45 545 kind=1 cid=clo-770404b213624465 capc=2 argc=1 arity=67
+leaf clo-770404b213624465 0 "-root-header-off"
+leaf clo-770404b213624465 1 "get"
+leaf clo-770404b213624465 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

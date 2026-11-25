@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/with-exclusive-hold*
 source vendor/eve/src/eve/atom.cljc
 span sha256:54d8d570bc41c22f44ad161c219129adc4ccd10ecb96e79659d88c02bdc95db9 919
-module meta meta.wasm sha256:192207e8f2d0fc417c3fbf1623c63c84a6399ecff93872c0cd3de14939d7abf6 877 kind=0
+module meta meta.wasm sha256:fea15e439acc63838370ea8ab714bcd67b690c8ca7bcf41876b652087345f197 955 kind=0
 module fn fn.wasm sha256:aa09cec229d2c2a34b86d0856641d8f8f1242211a416cfb0a32141014e6fec48 782 kind=1 arity=67
 leaf meta 0 "eve.atom/with-exclusive-hold*"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -30,4 +30,4 @@ leaf fn 3 "eve.mem/IHostAtomics--vs-t--with-file-lock"
 leaf fn 4 "vs.core/rt-ptab-call3"
 inline eve.mem/-with-file-lock
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

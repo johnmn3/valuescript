@@ -1,0 +1,10 @@
+vs-record 1
+name clo-518f8f5005bab6b1
+source vendor/eve/src/eve/mem.cljc
+span sha256:314ba5876112c3626da98e4effa9d42288bcb499d14d72bf53c1ae5b1e5024b5 1243
+module clo-518f8f5005bab6b1 clo-518f8f5005bab6b1.wasm sha256:f8ea4fd41ca8e172646e948b8b27b60c70b4e88ca8b75e4cd279258e208bece0 543 kind=1 cid=clo-518f8f5005bab6b1 capc=2 argc=1 arity=67
+leaf clo-518f8f5005bab6b1 0 "-plain-load-u8"
+leaf clo-518f8f5005bab6b1 1 "get"
+leaf clo-518f8f5005bab6b1 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

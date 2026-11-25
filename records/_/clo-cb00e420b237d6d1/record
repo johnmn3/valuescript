@@ -1,0 +1,10 @@
+vs-record 1
+name clo-cb00e420b237d6d1
+source vendor/eve/src/eve/mem.cljc
+span sha256:14ade33df7075ee5f136f4a7d5a1de9d849b0b2f501dccfb131a3e2dd22f0409 546
+module clo-cb00e420b237d6d1 clo-cb00e420b237d6d1.wasm sha256:37536ebcfdde9a9c47b85ad77ee060811a1ade8bdf01b7ae691d7a11d326c0c7 546 kind=1 cid=clo-cb00e420b237d6d1 capc=2 argc=1 arity=67
+leaf clo-cb00e420b237d6d1 0 "-plain-store-i32!"
+leaf clo-cb00e420b237d6d1 1 "get"
+leaf clo-cb00e420b237d6d1 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

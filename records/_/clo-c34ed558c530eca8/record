@@ -1,0 +1,15 @@
+vs-record 1
+name clo-c34ed558c530eca8
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
+module clo-c34ed558c530eca8 clo-c34ed558c530eca8.wasm sha256:a64de8b470ed0861674c0a1fef74f2614d6777bef162a413bf620742449d924e 992 kind=1 cid=clo-c34ed558c530eca8 capc=0 argc=1 arity=65
+leaf clo-c34ed558c530eca8 0 "\x02:host"
+leaf clo-c34ed558c530eca8 1 "\x02:type-class"
+leaf clo-c34ed558c530eca8 2 "get"
+leaf clo-c34ed558c530eca8 3 "vs.core/num-equals"
+leaf clo-c34ed558c530eca8 4 "\x02:immutable"
+leaf clo-c34ed558c530eca8 5 "\x02:mutability"
+leaf clo-c34ed558c530eca8 6 "\x02:eve-type"
+leaf clo-c34ed558c530eca8 7 "vs.core/num-not-equals"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

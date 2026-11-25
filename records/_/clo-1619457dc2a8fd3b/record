@@ -1,0 +1,27 @@
+vs-record 1
+name clo-1619457dc2a8fd3b
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-1619457dc2a8fd3b clo-1619457dc2a8fd3b.wasm sha256:c0db9ab9a687ddb25ed36f5639f5988926c49fbd0935467785feea7f1f49bee2 3175 kind=1 cid=clo-1619457dc2a8fd3b capc=0 argc=1 arity=65
+leaf clo-1619457dc2a8fd3b 0 "java.lang.Character/whitespace-cp?"
+leaf clo-1619457dc2a8fd3b 1 "make-fn-value"
+leaf clo-1619457dc2a8fd3b 2 "java.lang.String/units"
+leaf clo-1619457dc2a8fd3b 3 "count"
+leaf clo-1619457dc2a8fd3b 4 "less-than"
+leaf clo-1619457dc2a8fd3b 5 "nth"
+leaf clo-1619457dc2a8fd3b 6 "identity"
+leaf clo-1619457dc2a8fd3b 7 "greater-than"
+leaf clo-1619457dc2a8fd3b 8 "values-equal"
+leaf clo-1619457dc2a8fd3b 9 "subs"
+leaf clo-1619457dc2a8fd3b 10 "subvec"
+leaf clo-1619457dc2a8fd3b 11 "str"
+leaf clo-1619457dc2a8fd3b 12 "lookup-value"
+leaf clo-1619457dc2a8fd3b 13 "char"
+leaf clo-1619457dc2a8fd3b 14 "greater-or-equal"
+leaf clo-1619457dc2a8fd3b 15 "less-or-equal"
+leaf clo-1619457dc2a8fd3b 16 "conj"
+leaf clo-1619457dc2a8fd3b 17 "vs.core/rt-supersede"
+leaf clo-1619457dc2a8fd3b 18 "map"
+leaf clo-1619457dc2a8fd3b 19 "apply"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,14 @@
+vs-record 1
+name eve.jlog/__form0
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9b9b813ee45e4a85009f661c592f5ee23433d221ab0d110852e7a6e4d041089a 2484
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:30ed0aae519bc8956f6d5f53e67bfe192702933f0d5ef092eed6f45a96fbca05 854 kind=0
+leaf meta.1 0 "eve.jlog"
+leaf meta.1 1 "enc eve.encoding i32 eve.int32 crc eve.crc32 mem eve.mem proc eve.process region eve.region d eve.deftype-proto.data"
+leaf meta.1 2 "unsigned-bit-shift-right alength aget aset byte-array unchecked-byte"
+leaf meta.1 3 "aget eve.host/aget aset eve.host/aset alength eve.host/alength byte-array eve.host/byte-array unchecked-byte eve.host/unchecked-byte unsigned-bit-shift-right eve.host/unsigned-bit-shift-right"
+leaf meta.1 4 ""
+leaf meta.1 5 "vs.core/prog-h-ns-load!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

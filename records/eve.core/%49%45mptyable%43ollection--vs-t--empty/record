@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IEmptyableCollection--vs-t--empty
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
-order 4
-module value value.wasm sha256:1694e7eb63289d4d4257b3e9ec29b7730692501fcd5ab09ba7480f7f976d921e 425 kind=2
-module meta meta.wasm sha256:424353aafafe89aece35e1f73d54871a65ea80d437771a7b70261b61bad41b82 429 kind=0
-module meta.1 meta.1.wasm sha256:4387a966cf6c0975b77de7041ded24512d2fe700bc210edf5dbe90802093b43f 502 kind=0
-module meta.2 meta.2.wasm sha256:6e189b3818271726117e19f9a6e13578b5d9af38c5aaeab40cdfa5a7eb4fccae 480 kind=0
-module meta.3 meta.3.wasm sha256:fe6f1baf6761e9ebcdc1d54be000eb1d46f4e8f282aee4810d7e8c10fdb72aa2 629 kind=0
+order 1
+module value value.wasm sha256:ac3eeef0ef86ed740f39e60d7ed1dad56f29f154607cba5880f17fe337e4878b 503 kind=2
+module meta meta.wasm sha256:61c2d25b5cc42419aeb7371d98b8c1cbe15fe07861ced19882302ad8e3a6db21 507 kind=0
+module meta.1 meta.1.wasm sha256:864efce058696624aaa48c4c40bef4eb5461d0afdcd91c96697ff25cedcdb94b 604 kind=0
+module meta.2 meta.2.wasm sha256:1bafebf85fd596f5906ffd35656c75ddd145bb91086c0ed9a9b87f553935787c 558 kind=0
+module meta.3 meta.3.wasm sha256:d5e755764d9dcd0aaa46c529a7fc1ffb95385918baf6a6a7d1dd9fd0a8d9c6be 708 kind=0
 leaf value 0 "eve.core/IEmptyableCollection--vs-t--empty"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

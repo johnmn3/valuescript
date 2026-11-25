@@ -1,9 +1,8 @@
 vs-record 1
 name clo-75ada5317aba7510
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:ffcbdd04ae9af3f1c3bad4d7e5f67d98bb5641ce719eada36dbf21751cd044eb 293
-order 1010982
-module clo-75ada5317aba7510 clo-75ada5317aba7510.wasm sha256:e5ca5dd3c16f5711351f9391a925e59cf6ad75e16050a8463d984ee8f1ec6ccf 693 kind=1 cid=clo-75ada5317aba7510 capc=0 argc=2 arity=66
+span sha256:9dd6668af026f93f31a5e11d6e6b45d699268936e40bfc2ebb5e53a543f9cfb7 309
+module clo-75ada5317aba7510 clo-75ada5317aba7510.wasm sha256:65d86b6713e4a65c2f779c173a4699efbeeca66c909fb1096c491deae227dd5f 818 kind=1 cid=clo-75ada5317aba7510 capc=0 argc=2 arity=66
 leaf clo-75ada5317aba7510 0 "seq"
 leaf clo-75ada5317aba7510 1 "peek"
 leaf clo-75ada5317aba7510 2 "first"
@@ -13,4 +12,4 @@ leaf clo-75ada5317aba7510 5 "second"
 leaf clo-75ada5317aba7510 6 "vs.core/num-inc"
 leaf clo-75ada5317aba7510 7 "conj"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

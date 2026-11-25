@@ -1,0 +1,13 @@
+vs-record 1
+name clo-f15bbc2d03ff90fa
+source src/java/nio/charset/Charset.vs
+span sha256:18467b6ce0830c0098fa32c44845a2bb00a110b149d6a3e5086d33f78891a6d5 87
+module clo-f15bbc2d03ff90fa clo-f15bbc2d03ff90fa.wasm sha256:a0a6aca6e38fd759e2e49e65cdba22a8d84d6785ca7ae4f837f50ff1a7b8044d 569 kind=1 cid=clo-f15bbc2d03ff90fa capc=0 argc=1 arity=65
+leaf clo-f15bbc2d03ff90fa 0 "\x02:name"
+leaf clo-f15bbc2d03ff90fa 1 "vs.core/rt-kvmap-own"
+leaf clo-f15bbc2d03ff90fa 2 "\x02:vs-type"
+leaf clo-f15bbc2d03ff90fa 3 "java.nio.charset.Charset"
+leaf clo-f15bbc2d03ff90fa 4 "assoc"
+leaf clo-f15bbc2d03ff90fa 5 "identity"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

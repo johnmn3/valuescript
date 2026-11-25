@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/write-plain-collection!
 source vendor/eve/src/eve/atom.cljc
 span sha256:c20974d8c7876ba35462418c5065d19e96304066194348f910332fe59529cea8 860
-module meta meta.wasm sha256:6f8a3bc3504f801996d86da8d15bed1fc8af34de3f7118707e1822c14ace4cff 989 kind=0
-module fn fn.wasm sha256:8506b46df0b0da41ecbbf2e8453b243010211f25445657f10c9f2ea8057f6deb 2388 kind=1 arity=66
+module meta meta.wasm sha256:cd6a03cb1f31edcb845aa1c9a57e279da5bcdc7580d80b11c1f6274ad5c36a74 1067 kind=0
+module fn fn.wasm sha256:5707c14b44331ba7af7fc7d4f237ce93c51fdfc903cc1464e56b0fea0f7a0bb5 2513 kind=1 arity=66
 leaf meta 0 "eve.atom/write-plain-collection!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.deftype-proto.serialize/convert-to-eve
 inline eve.deftype-proto.serialize/get-coll-writer
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

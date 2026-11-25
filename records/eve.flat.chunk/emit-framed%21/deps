@@ -1,11 +1,10 @@
 clojure.core/merge
-eve.flat-io/buf
-eve.flat-io/buf-bytes
-eve.flat.chunk/buf-bytes-out
-eve.flat.chunk/byte-len
+eve.flat-io/buf-patch-u32
+eve.flat-io/buf-pos
 eve.flat.chunk/emit-flat-value!
 eve.flat.chunk/emit-i32le
 list
+vs.core/num-sub
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

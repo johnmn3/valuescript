@@ -1,0 +1,10 @@
+vs-record 1
+name clo-585201b96f61bec1
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:08cf17a7eac2df276a76ad2d5c3b1fe135426566edf4f785cc283f8e3f1975b3 135
+module clo-585201b96f61bec1 clo-585201b96f61bec1.wasm sha256:a5cb1954d68baa3636e97948da18514a6e2e66b1610b39e01f25a1622bc2656b 541 kind=1 cid=clo-585201b96f61bec1 capc=2 argc=1 arity=67
+leaf clo-585201b96f61bec1 0 "-persistent!"
+leaf clo-585201b96f61bec1 1 "get"
+leaf clo-585201b96f61bec1 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

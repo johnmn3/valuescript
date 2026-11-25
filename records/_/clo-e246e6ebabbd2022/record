@@ -1,0 +1,17 @@
+vs-record 1
+name clo-e246e6ebabbd2022
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-e246e6ebabbd2022 clo-e246e6ebabbd2022.wasm sha256:66ac6b26b0c523930d0f28bab5a1be547f119dab9560fdacba2b4bf365099948 879 kind=1 cid=clo-e246e6ebabbd2022 capc=0 argc=2 arity=66
+leaf clo-e246e6ebabbd2022 0 "\x02:vs-type"
+leaf clo-e246e6ebabbd2022 1 "java.lang.NullPointerException"
+leaf clo-e246e6ebabbd2022 2 "\x02:message"
+leaf clo-e246e6ebabbd2022 3 "Cannot invoke \"String.length()\" because \"regex\" is null"
+leaf clo-e246e6ebabbd2022 4 "\x02:cause"
+leaf clo-e246e6ebabbd2022 5 "vs.core/rt-kvmap-own"
+leaf clo-e246e6ebabbd2022 6 "throw-error"
+leaf clo-e246e6ebabbd2022 7 "re-pattern"
+leaf clo-e246e6ebabbd2022 8 "re-matches"
+leaf clo-e246e6ebabbd2022 9 "some?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

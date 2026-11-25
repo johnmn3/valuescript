@@ -1,0 +1,8 @@
+vs-record 1
+name clo-01592cb2ede42ff0
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-01592cb2ede42ff0 clo-01592cb2ede42ff0.wasm sha256:1f56c2a236d93f58ff4912679a3abaf8b5de111ad2efa2b84a975f4499cfd77f 457 kind=1 cid=clo-01592cb2ede42ff0 capc=0 argc=1 arity=65
+leaf clo-01592cb2ede42ff0 0 "java.lang.String/upper-case*"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

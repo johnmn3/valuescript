@@ -2,7 +2,6 @@ vs-record 1
 name vaeve.host/aset
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
-order 5
 module meta meta.wasm sha256:5c5e8886038c4b92780c1fbe1703f6c1c5158390313b89d1c4c143cd7b09cbee 537 kind=0
 module meta.1 meta.1.wasm sha256:cc6a921514d505625649865b62f198a59cb348b2cf3911028d8ef314146a69c3 752 kind=0
 module meta.2 meta.2.wasm sha256:5c5e8886038c4b92780c1fbe1703f6c1c5158390313b89d1c4c143cd7b09cbee 537 kind=0
@@ -39,4 +38,4 @@ leaf meta.3 1 "vs.core/rt-var-of"
 leaf fn 0 "\x01clojure.core\x00aset"
 leaf fn 1 "cons"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

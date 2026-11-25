@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b7b28f6219d3af8d
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-b7b28f6219d3af8d clo-b7b28f6219d3af8d.wasm sha256:fbef03e1c19e7b2ee888134376bc581bce848b3f60ce3c65511b84c7d1163c53 514 kind=1 cid=clo-b7b28f6219d3af8d capc=0 argc=3 arity=67
+leaf clo-b7b28f6219d3af8d 0 "seq"
+leaf clo-b7b28f6219d3af8d 1 "reduce"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,7 @@
+vs-record 1
+name clo-3a83a7de1bd9ec37
+source src/java/lang/Boolean.vs
+span sha256:a16ac0f05ad0963f5c1f8dbf141cc1b350f26899d930a08652ceeae1c5a618df 485
+module clo-3a83a7de1bd9ec37 clo-3a83a7de1bd9ec37.wasm sha256:4a1e3422ef3149d98717024e17078d841889d726ea0175329a91b92dae0d48ea 504 kind=1 cid=clo-3a83a7de1bd9ec37 capc=0 argc=1 arity=65
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

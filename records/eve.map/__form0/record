@@ -1,14 +1,14 @@
 vs-record 1
 name eve.map/__form0
 source vendor/eve/src/eve/map.cljc
-span sha256:e0e25e3f72076989be953c39e7f24027001b6686b98dd089430e498bc7737374 1828
+span sha256:0eda4521e5d4e2c35191d3ccf5ed71105d333fc2c792911f47afb432e9d0c3d2 1960
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
-module meta.1 meta.1.wasm sha256:ed14af3b9878aeb4845ffa4eaf5bea0c3e6d919b3f03b34443eb63c704865f49 1355 kind=0
+module meta.1 meta.1.wasm sha256:453498af64b2656db64dd4df27e066cc255ea99279840fbaed3a9e24bbb69aaa 1439 kind=0
 leaf meta.1 0 "eve.map"
-leaf meta.1 1 "slab eve.slab-io alloc eve.deftype-proto.alloc d eve.deftype-proto.data ser eve.deftype-proto.serialize batch eve.hamt-batch hu eve.hamt-util enc eve.encoding ecore eve.core p eve.platform eve eve.deftype-proto.macros evec eve.vec codec eve.codec dg eve.digest"
-leaf meta.1 2 "alength aget hash-map persistent! transient unsigned-bit-shift-right bytes vswap! volatile! long conj!"
-leaf meta.1 3 "field eve.host/field aget eve.host/aget alength eve.host/alength unsigned-bit-shift-right eve.host/unsigned-bit-shift-right volatile! eve.host/volatile! vswap! eve.host/vswap! transient eve.host/transient persistent! eve.host/persistent! conj! eve.host/conj! long eve.host/long bytes eve.host/bytes portable-hash-bytes eve.hamt-util/portable-hash-bytes popcount32 eve.hamt-util/popcount32 bitpos eve.hamt-util/bitpos node-bit eve.hamt-util/node-bit has-bit? eve.hamt-util/has-bit? get-index eve.hamt-util/get-index"
+leaf meta.1 1 "slab eve.slab-io alloc eve.deftype-proto.alloc d eve.deftype-proto.data ser eve.deftype-proto.serialize batch eve.hamt-batch hu eve.hamt-util enc eve.encoding ecore eve.core p eve.platform eve eve.deftype-proto.macros evec eve.vec codec eve.codec bin eve.bin dg eve.digest"
+leaf meta.1 2 "alength aget aset hash-map persistent! transient unsigned-bit-shift-right bytes vswap! volatile! object-array long conj!"
+leaf meta.1 3 "field eve.host/field aget eve.host/aget aset eve.host/aset alength eve.host/alength object-array eve.host/object-array unsigned-bit-shift-right eve.host/unsigned-bit-shift-right volatile! eve.host/volatile! vswap! eve.host/vswap! transient eve.host/transient persistent! eve.host/persistent! conj! eve.host/conj! long eve.host/long bytes eve.host/bytes portable-hash-bytes eve.hamt-util/portable-hash-bytes popcount32 eve.hamt-util/popcount32 bitpos eve.hamt-util/bitpos node-bit eve.hamt-util/node-bit has-bit? eve.hamt-util/has-bit? get-index eve.hamt-util/get-index"
 leaf meta.1 4 ""
 leaf meta.1 5 "vs.core/prog-h-ns-load!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

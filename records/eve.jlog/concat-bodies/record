@@ -1,0 +1,41 @@
+vs-record 1
+name eve.jlog/concat-bodies
+source vendor/eve/src/eve/jlog.cljc
+span sha256:0f7c23310f20423c4f8e6dafd49b18db4ec31fccd51e2adef7d6248f6ebaffbc 328
+module meta meta.wasm sha256:5f038fa2158ee30e49c468b180076cb3bf222a18f0dd082b717f207918d17ae6 783 kind=0
+module fn fn.wasm sha256:7beac7cc10cbb5ed3aca0dd473b13ef119930d2d763e624e4a7e1acf3309f117 1541 kind=1 arity=65
+leaf meta 0 "eve.jlog/concat-bodies"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01concat-bodies"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bodies"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "lookup-value"
+leaf fn 2 "clo-beb580e9483f2a37"
+leaf fn 3 "map"
+leaf fn 4 "reduce"
+leaf fn 5 "byte-array"
+leaf fn 6 "seq"
+leaf fn 7 "first"
+leaf fn 8 "alength"
+leaf fn 9 "vs.core/rt-scope-open-mark"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "aget"
+leaf fn 13 "aset"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf fn 16 "next"
+inline eve.encoding/arraycopy
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

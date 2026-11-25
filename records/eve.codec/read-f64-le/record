@@ -1,9 +1,9 @@
 vs-record 1
 name eve.codec/read-f64-le
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:07257bc236b35f4a668b18c694d3c13f36367d6e46970af81aa1ec84fb6a24bc 83
-module meta meta.wasm sha256:762148f112f51bbc6b328fd17ecac17b8ceb631cf130c1ec398b9e18b333e380 844 kind=0
-module fn fn.wasm sha256:7537203b76c7701ac5d7ce236635cfc336fa201a31ff90c326379ac7c48ede12 7877 kind=1 arity=66
+span sha256:7bde742062f1da1448cd551ae39628a2d4de25ce9a8bbcce61468f233a59c644 121
+module meta meta.wasm sha256:606134954bef1d73644b7843e04d3aaae75e25a187a76884feb007474adb7cd7 922 kind=0
+module fn fn.wasm sha256:c05a59527ab3df17e25069d3ab64def27550782e25d121a7091591e3adf48589 8040 kind=1 arity=66
 leaf meta 0 "eve.codec/read-f64-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,20 +24,21 @@ leaf meta 16 "\x02:private"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "aget"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/num-add"
-leaf fn 4 "vs.core/num-bor"
-leaf fn 5 "eve.encoding/-cell"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "eve.encoding/CELL_BYTES"
-leaf fn 9 "mmap/reserve!"
-leaf fn 10 "reset!"
-leaf fn 11 "mmap/i64!"
-leaf fn 12 "mmap/f64"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-long"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-bor"
+leaf fn 6 "eve.encoding/-cell"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "eve.encoding/CELL_BYTES"
+leaf fn 10 "mmap/reserve!"
+leaf fn 11 "reset!"
+leaf fn 12 "mmap/i64!"
+leaf fn 13 "mmap/f64"
 inline eve.codec/read-i64-le
 inline eve.encoding/long-bits->double
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-4ef8ffcbdf6987b3
+source src/vs/mmap.vs
+span sha256:304bc20e85c3a4d17c34bb68ee0b38655490bf955f7c292f2125bc235aae344f 252
+module clo-4ef8ffcbdf6987b3 clo-4ef8ffcbdf6987b3.wasm sha256:4dc7817f7c6109446c5fb4c9fb98a2dba8732c133b3450dcee3c96fc5c7bbac6 695 kind=1 cid=clo-4ef8ffcbdf6987b3 capc=1 argc=1 arity=66
+leaf clo-4ef8ffcbdf6987b3 0 "\x02:bits"
+leaf clo-4ef8ffcbdf6987b3 1 "get"
+leaf clo-4ef8ffcbdf6987b3 2 "quot"
+leaf clo-4ef8ffcbdf6987b3 3 "nth"
+leaf clo-4ef8ffcbdf6987b3 4 "rem"
+leaf clo-4ef8ffcbdf6987b3 5 "values-not-equal"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

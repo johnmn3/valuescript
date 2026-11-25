@@ -1,0 +1,22 @@
+vs-record 1
+name clo-0d47a619363c7c66
+source vendor/eve/src/eve/tally.cljc
+span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
+module clo-0d47a619363c7c66 clo-0d47a619363c7c66.wasm sha256:5c673f5ca3913e55de001d20f91ac0d5f19abfed6daf51fe3ac768e3e64eda7c 4576 kind=1 cid=clo-0d47a619363c7c66 capc=2 argc=1 arity=67
+leaf clo-0d47a619363c7c66 0 "nth"
+leaf clo-0d47a619363c7c66 1 "number?"
+leaf clo-0d47a619363c7c66 2 "vs.core/rt-lng-bits"
+leaf clo-0d47a619363c7c66 3 "vs.core/num-mul"
+leaf clo-0d47a619363c7c66 4 "vs.core/num-add"
+leaf clo-0d47a619363c7c66 5 "mmap/i32"
+leaf clo-0d47a619363c7c66 6 "vs.core/num-bnot"
+leaf clo-0d47a619363c7c66 7 "mmap/load-i32"
+leaf clo-0d47a619363c7c66 8 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-0d47a619363c7c66 9 "vs.core/num-long"
+leaf clo-0d47a619363c7c66 10 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-0d47a619363c7c66 11 "lookup-value"
+leaf clo-0d47a619363c7c66 12 "vs.core/num-ulong"
+leaf clo-0d47a619363c7c66 13 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf clo-0d47a619363c7c66 14 "vs.core/num-lt"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/freeze
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:e8390672bb2c3c25d1ba4e10927b90009c11db2a61426e4469de451123da2a03 264
-module meta meta.wasm sha256:b9c34149762a14a1c58b56a1e625614fe6d7168e2a62c0c52812198c46dc0b45 868 kind=0
-module fn fn.wasm sha256:f81508315dd8145b69424b509ea4531c7359eee1904a60384efd406444935df3 3237 kind=1 arity=66
+module meta meta.wasm sha256:62a4b650add51323a5f85d88c85df1dc1907df8b2b541f7346841928a99205f1 946 kind=0
+module fn fn.wasm sha256:c37c19d363a636989187d097627f3c8e713d6a772a32fbd00f5937323fa0d16f 3362 kind=1 arity=66
 leaf meta 0 "eve.flat.sister/freeze"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -70,4 +70,4 @@ inline eve.flat.sister/-freeze
 inline eve.flat.sister/IFreezeThaw--vs-sat?
 inline eve.flat.sister/freeze-instance
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

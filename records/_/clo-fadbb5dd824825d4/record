@@ -2,7 +2,6 @@ vs-record 1
 name clo-fadbb5dd824825d4
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:0f5a0c406d77d15ba11614516dbe137d4fd571aa6a9e351cf278fc473de83a00 74
-order 1011112
-module clo-fadbb5dd824825d4 clo-fadbb5dd824825d4.wasm sha256:b037bad30a8752d4ebe04495ccc3dab7f27e35fe4f8ac879dccc249fe3d08114 345 kind=1 cid=clo-fadbb5dd824825d4 capc=0 argc=1 arity=65
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+module clo-fadbb5dd824825d4 clo-fadbb5dd824825d4.wasm sha256:c8f614546287fedd30bf008ecaa3aeeec5ea8dc8c9acba152bff863f0eb6998e 443 kind=1 cid=clo-fadbb5dd824825d4 capc=0 argc=1 arity=65
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-4346e6e9fefe0816
+source src/java/util/Arrays.vs
+span sha256:06d27e60c950bae0c794651c3196a59f094212d631b78be2bc7991dcf4cd489e 491
+module clo-4346e6e9fefe0816 clo-4346e6e9fefe0816.wasm sha256:837a4938f429752bca8cbd5ee98e5c82592dd16be3c00e4a9e8214205a02be12 594 kind=1 cid=clo-4346e6e9fefe0816 capc=2 argc=1 arity=67
+leaf clo-4346e6e9fefe0816 0 "count"
+leaf clo-4346e6e9fefe0816 1 "nth"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

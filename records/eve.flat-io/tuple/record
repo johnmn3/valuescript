@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat-io/tuple
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:1432f8335eec95834791ba8b12a4f196a33d131ab2d26555e1b9628eab9f77b0 528
-module meta meta.wasm sha256:1120ceaec325f9d6daa2193e29daf9d9834ff9737e0c03713cc1ef0247e514d6 1177 kind=0
-module fn fn.wasm sha256:585d4e1baa08be84ce2e7a2f0e84708ae9d09ee21f20097c9d46552b19a1f62a 421 kind=1 arity=68
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:a61ba00303faed6c93d9a823c193d6f7103dfa99a6d199d3fccd1e51b9c2f9c4 300
+module meta meta.wasm sha256:b843f96a01dd8f3af0e243cd7d916176e8ed98218bfba75b1a1badb8ca4bc979 1027 kind=0
+module fn fn.wasm sha256:5290ab8a6647b5a07cdcbbf215aa3d87459c0db7e93431df7942284fd472478c 679 kind=1 arity=68
 leaf meta 0 "eve.flat-io/tuple"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01tuple"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "The n elements of column kind kind (FORMAT-V1 \xc2\xa75: 1 u8 \xc2\xb7 2 i8 \xc2\xb7 4 i16 \xc2\xb7 5 u16\x0a   \xc2\xb7 6 i32 \xc2\xb7 7 u32 \xc2\xb7 8 f32 \xc2\xb7 9 f64 \xc2\xb7 10 i64 \xc2\xb7 11 u64) stored at data-off of\x0a   chunk c, as the host's persistent vector. On the JVM-class hosts an f32 is\x0a   a Float, an i64 and a u64 a long (a u64 past 2^63 reads as its two's\x0a   complement, as eve.flat.column reads kind 11); on ClojureScript an i64 /\x0a   u64 is a js/BigInt (the contract's i64)."
+leaf meta 9 "The n elements of column kind kind (FORMAT-V1 \xc2\xa75: 1 u8 \xc2\xb7 2 i8 \xc2\xb7 4 i16 \xc2\xb7 5 u16 \xc2\xb7 6 i32 \xc2\xb7 7 u32 \xc2\xb7 8 f32 \xc2\xb7 9 f64 \xc2\xb7\x0a   10 i64 \xc2\xb7 11 u64) stored at data-off of chunk c, as the host's persistent vector."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
 leaf meta 12 "\x01data-off"
@@ -26,5 +26,5 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-c05acb8580777a18"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

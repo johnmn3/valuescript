@@ -2,8 +2,8 @@ vs-record 1
 name java.util.TimeZone/-info
 source src/java/util/TimeZone.vs
 span sha256:6c467a960bb6a41aa2e515c71cfb8084923d3de9a23f726ed9619a50f319433e 363
-order 1006708
-module fn fn.wasm sha256:984dd8ef31c748fb398b19b120d5f92c217d9d9a57e720a72151ec0b27042840 1095 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:f4a8c2a89b0c1807b82e5cea79540b71d85077ce2d7cd6046199bd2c5ca0a63d 1193 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "\x02:id"
 leaf fn 2 "get"
@@ -18,4 +18,4 @@ leaf fn 10 "\x02:rule"
 leaf fn 11 "\x02:names"
 leaf fn 12 "vs.core/rt-kvmap-own"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

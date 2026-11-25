@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/accumulate-512
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:4d7c7ea0ab167f4f898c29b432494cc986cca82c008132f9bdf402583ea39cec 315
-module meta meta.wasm sha256:b394d1de2ec5b4ee8845c0424ebb3e17c7c1fdfb03038fea9723859403e22877 763 kind=0
-module fn fn.wasm sha256:6ded2552d51fdc73e969f2446614dba6e8f61c20325ae32254d2c89db7bc02c7 427 kind=1 arity=68
+module meta meta.wasm sha256:918c5ae47dd50b660e1f1ff5869b582b663f20941f24a3fb75d151ac0360b4c0 841 kind=0
+module fn fn.wasm sha256:d045e961c72528f1523f6c881ecc0f80362a13abc5ca09f13fa48afd8295c40e 685 kind=1 arity=68
 leaf meta 0 "eve.net.xxh3/accumulate-512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-e4e09733506b2e24"
 leaf fn 1 "range"
 leaf fn 2 "reduce"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

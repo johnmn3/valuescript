@@ -1,0 +1,38 @@
+vs-record 1
+name clo-18a84d3f5376ce4c
+source vendor/eve/src/eve/guard.clj
+span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
+module clo-18a84d3f5376ce4c clo-18a84d3f5376ce4c.wasm sha256:dbdeb6f1db59a31040c134f2906a1b5c4223af43c14fc30436523b13a8ad92eb 2814 kind=1 cid=clo-18a84d3f5376ce4c capc=0 argc=2 arity=66
+leaf clo-18a84d3f5376ce4c 0 "\x02:v"
+leaf clo-18a84d3f5376ce4c 1 "vs.core/prog-h-raw-get"
+leaf clo-18a84d3f5376ce4c 2 "\x02:cell"
+leaf clo-18a84d3f5376ce4c 3 "\x02:vs-lay--536323654"
+leaf clo-18a84d3f5376ce4c 4 "vs.core/rt-slot-ref"
+leaf clo-18a84d3f5376ce4c 5 "\x02:open?"
+leaf clo-18a84d3f5376ce4c 6 "vs.core/rt-field"
+leaf clo-18a84d3f5376ce4c 7 "deref"
+leaf clo-18a84d3f5376ce4c 8 "\x02:parent"
+leaf clo-18a84d3f5376ce4c 9 "eve.guard: lazy eve value used after its guard extent closed (materialize it inside the extent)"
+leaf clo-18a84d3f5376ce4c 10 "\x02:eve.guard/closed"
+leaf clo-18a84d3f5376ce4c 11 "zipmap"
+leaf clo-18a84d3f5376ce4c 12 "ex-info"
+leaf clo-18a84d3f5376ce4c 13 "throw-error"
+leaf clo-18a84d3f5376ce4c 14 "eve.guard/IGuarded"
+leaf clo-18a84d3f5376ce4c 15 "vs.core/prog-h-type-object"
+leaf clo-18a84d3f5376ce4c 16 "map?"
+leaf clo-18a84d3f5376ce4c 17 "\x02:vs-type"
+leaf clo-18a84d3f5376ce4c 18 "get"
+leaf clo-18a84d3f5376ce4c 19 "java.lang.Class"
+leaf clo-18a84d3f5376ce4c 20 "values-equal"
+leaf clo-18a84d3f5376ce4c 21 "\x02:name"
+leaf clo-18a84d3f5376ce4c 22 "vs.interop/class-name-of"
+leaf clo-18a84d3f5376ce4c 23 "vs.interop/linearize"
+leaf clo-18a84d3f5376ce4c 24 "empty?"
+leaf clo-18a84d3f5376ce4c 25 "first"
+leaf clo-18a84d3f5376ce4c 26 "rest"
+leaf clo-18a84d3f5376ce4c 27 "eve.guard/IGuarded--vs-t--unwrap"
+leaf clo-18a84d3f5376ce4c 28 "lookup-value"
+leaf clo-18a84d3f5376ce4c 29 "vs.core/rt-ptab-call1"
+leaf clo-18a84d3f5376ce4c 30 "vs.core/num-equals"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

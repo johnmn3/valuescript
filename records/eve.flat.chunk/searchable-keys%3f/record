@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/searchable-keys?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c7ff8c1a984699e68e3e52b06e803c3ca2966571f656bf79cb2dbfaa3cf5556f 1291
-module meta meta.wasm sha256:cee4f306818c260289ea1b99393c3d338f720c467a2cc3d75603fc0c45c9077c 1200 kind=0
-module fn fn.wasm sha256:66b101aa5ecd66a5cb9c5153940415cd6b88aec8e9cff324eb05d2b40f43b164 11503 kind=1 arity=66
+module meta meta.wasm sha256:8ae53a6c525cdd63da8393fe878f903105ec21f4e387dff9d995194f4c5fb271 1278 kind=0
+module fn fn.wasm sha256:626e953226be98953b41b92a24e936fc0aa4c88c2ddfc4dc315549ec5247a538 17734 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/searchable-keys?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,30 +37,28 @@ leaf fn 7 "\x02:eve.flat.chunk/none"
 leaf fn 8 "get"
 leaf fn 9 "identical?"
 leaf fn 10 "\x02:b"
-leaf fn 11 "vs.core/num-int"
-leaf fn 12 "aget"
-leaf fn 13 "vs.core/num-long"
-leaf fn 14 "vs.core/num-ulong"
-leaf fn 15 "=="
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "eve.flat-io/varint"
+leaf fn 11 "binary-ubyte"
+leaf fn 12 "vs.core/num-ulong"
+leaf fn 13 "=="
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-bnot"
+leaf fn 17 "vs.core/num-add"
 leaf fn 18 "nth"
 leaf fn 19 "\x02:wide?"
 leaf fn 20 "eve.flat.chunk/parse-column"
 leaf fn 21 "\x02:valid"
 leaf fn 22 "\x02:kind"
-leaf fn 23 "vs.core/num-mul"
-leaf fn 24 "vs.core/num-add"
-leaf fn 25 "eve.flat-io/u32"
-leaf fn 26 "eve.flat-io/u16"
-leaf fn 27 "vs.core/num-le"
-leaf fn 28 "identity"
-leaf fn 29 "vs.core/rt-win-open"
-leaf fn 30 "vs.core/rt-win-q1"
-leaf fn 31 "vs.core/rt-win-q2"
-leaf fn 32 "assoc"
-leaf fn 33 "lookup-value"
-leaf fn 34 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 23 "vs.core/num-long"
+leaf fn 24 "vs.core/num-mul"
+leaf fn 25 "vs.core/num-le"
+leaf fn 26 "identity"
+leaf fn 27 "vs.core/rt-win-open"
+leaf fn 28 "vs.core/rt-win-q1"
+leaf fn 29 "vs.core/rt-win-q2"
+leaf fn 30 "assoc"
+leaf fn 31 "lookup-value"
+leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
 inline eve.flat-io/u8
 inline eve.flat.chunk/col-parts
 inline eve.flat.chunk/off-at
@@ -68,4 +66,4 @@ inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

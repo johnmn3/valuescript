@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/slots
 source vendor/eve/src/eve/retire.cljc
 span sha256:cb6a15428cc8e6254117aa66f41d5d550117211ba2fade936b90a335b807472e 269
-module meta meta.wasm sha256:d512445fd9cd7a79ae3591a10106c039ddf94cea326b017030efc91eec5df29f 852 kind=0
-module fn fn.wasm sha256:518976346cf5840d0f022e8604d86ee91a0921d32a21d33223cfc55cb5221096 4795 kind=1 arity=68
+module meta meta.wasm sha256:333a193d3980a20e3bad9c5139a7b8d68c2a1034f67ca94a455d7fa25455f6c2 930 kind=0
+module fn fn.wasm sha256:1f7dbae2331e975d99383d9a3776eff09bc096cec5479645da3ff33b52c9416a 5028 kind=1 arity=68
 leaf meta 0 "eve.retire/slots"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,5 @@ leaf fn 10 "eve.retire/NIL"
 leaf fn 11 "lookup-value"
 leaf fn 12 "conj"
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

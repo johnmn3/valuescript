@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/toLowerCase
 source src/java/lang/Character.vs
 span sha256:0efa371e48d21a99bc58caef6108de661fa3f34debfe8616a62e93b635d0a5ef 52
-order 1006988
-module fn fn.wasm sha256:c318f7b9efce352619b72961830153dc7b22e9426bbabbbad51a63199e0a146e 1403 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:6b54be3b079320a165e83722a324ce0cfa794ded93b728f29eeb5dffe04bd007 1501 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -22,4 +22,4 @@ leaf fn 14 "java.lang.ClassCastException"
 leaf fn 15 "java.lang.Character/lower-cp"
 leaf fn 16 "char"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

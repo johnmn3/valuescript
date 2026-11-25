@@ -1,0 +1,13 @@
+vs-record 1
+name clo-08456f8b808a5bbb
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-08456f8b808a5bbb clo-08456f8b808a5bbb.wasm sha256:6ed87d94a057a562f0a1fc34d6ada73556606ace508662c07ae48ed77fc39ec8 688 kind=1 cid=clo-08456f8b808a5bbb capc=0 argc=1 arity=65
+leaf clo-08456f8b808a5bbb 0 "\x02:sio__"
+leaf clo-08456f8b808a5bbb 1 "vs.core/prog-h-raw-get"
+leaf clo-08456f8b808a5bbb 2 "\x02:offset__"
+leaf clo-08456f8b808a5bbb 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-08456f8b808a5bbb 4 "clo-ec0eea02a6ca5a1a"
+leaf clo-08456f8b808a5bbb 5 "eve.digest/root-hash"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/unpack-slab-class
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c48f554cd04d1f39b615d506eae60de12a0af4f5661e43d1e9369215fe7177a2 160
-module meta meta.wasm sha256:bcc89fcbc267414192d25ef69751bb082bd5c2c3e7168d8ab1c8635c5b3e4243 799 kind=0
-module fn fn.wasm sha256:87f3037f0c6795a2725840923c3b52ad9fc680aade3a87034c7fd8501d3437c7 586 kind=1 arity=65
+module meta meta.wasm sha256:e2e091c410fd3b3d63866131538eaf8ae9b9b6605b376e6d372b64d73897a376 877 kind=0
+module fn fn.wasm sha256:cc6cf2a9646287910638a120e6207a26bbf0deb8f7c75a7cbb726e3a67718fca 684 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.data/unpack-slab-class"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

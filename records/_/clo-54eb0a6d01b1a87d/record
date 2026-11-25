@@ -1,0 +1,14 @@
+vs-record 1
+name clo-54eb0a6d01b1a87d
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-54eb0a6d01b1a87d clo-54eb0a6d01b1a87d.wasm sha256:cc98447123226fc0bf460f81b5c7bbe39ba6e132ee8f53b1e1cf54621d80d428 1099 kind=1 cid=clo-54eb0a6d01b1a87d capc=0 argc=1 arity=65
+leaf clo-54eb0a6d01b1a87d 0 "\x02:vs-lay--96311099"
+leaf clo-54eb0a6d01b1a87d 1 "vs.core/rt-slot-ref"
+leaf clo-54eb0a6d01b1a87d 2 "\x02:schema"
+leaf clo-54eb0a6d01b1a87d 3 "vs.core/rt-field"
+leaf clo-54eb0a6d01b1a87d 4 "\x02:sio"
+leaf clo-54eb0a6d01b1a87d 5 "\x02:slab-off"
+leaf clo-54eb0a6d01b1a87d 6 "\x02:data-off"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

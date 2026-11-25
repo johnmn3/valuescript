@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/vec-assoc-n-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
-order 1009598
-module fn fn.wasm sha256:ad52b47e4ae5dbc677226108cf27709c112f77bd8737359390d50608b806a30a 20670 kind=1 arity=72
+order 1000000
+module fn fn.wasm sha256:d20bfd57e92c3798f1a93752547ec9129f573ed7d2fd8b1ca7dde5c8af80fdb5 21039 kind=1 arity=72
 leaf fn 0 "eve.codec/value+sio->eve-bytes"
 leaf fn 1 "alength"
 leaf fn 2 "vs.core/num-add"
@@ -23,19 +23,20 @@ leaf fn 15 "mmap/store-i32!"
 leaf fn 16 "mmap/i32!"
 leaf fn 17 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 18 "vs.core/num-pos?"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "aget"
-leaf fn 21 "mmap/u8!"
-leaf fn 22 "vs.core/num-inc"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 24 "eve.vec/NODE_SIZE"
-leaf fn 25 "vs.core/num-dec"
-leaf fn 26 "eve.vec/SHIFT_STEP"
-leaf fn 27 "mmap/copy!"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-copy-block!"
-leaf fn 29 "vs.core/num-sub"
-leaf fn 30 "eve.vec/make-vec-impl"
-leaf fn 31 "eve.vec/do-assoc"
-leaf fn 32 "vs.core/num-ge"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+leaf fn 19 "vs.core/rt-scope-open-mark"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "aget"
+leaf fn 22 "mmap/u8!"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 25 "eve.vec/NODE_SIZE"
+leaf fn 26 "vs.core/num-dec"
+leaf fn 27 "eve.vec/SHIFT_STEP"
+leaf fn 28 "mmap/copy!"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-copy-block!"
+leaf fn 30 "vs.core/num-sub"
+leaf fn 31 "eve.vec/make-vec-impl"
+leaf fn 32 "eve.vec/do-assoc"
+leaf fn 33 "vs.core/num-ge"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

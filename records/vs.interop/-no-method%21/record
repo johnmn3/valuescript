@@ -3,7 +3,7 @@ name vs.interop/-no-method!
 source src/vs/interop.vs
 span sha256:72a0a5e04acb21467f938ff5465541986c7d5455ab623dad3c5c4eda78dc70d3 315
 order 1000000
-module fn fn.wasm sha256:1ebd98fb9d542dbe0666c7c8129538074b5d044ea5559b6cee1d919729343d89 822 kind=1 arity=67
+module fn fn.wasm sha256:6984dc6d23248e9fe2ebbb75acca1a9a744c9db2669f3eca7092cd33828096b8 981 kind=1 arity=67
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
 leaf fn 2 "No matching field found: "
@@ -18,5 +18,5 @@ leaf fn 10 "throw-error"
 leaf fn 11 "No matching method "
 leaf fn 12 " found taking "
 leaf fn 13 " args for class "
-layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

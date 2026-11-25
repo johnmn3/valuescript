@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/logging-sio
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:d83dff279c55f7cbe588fd526b2ac257bf6ac123fc28ddef8946bd6088d0b0c0 156
-module meta meta.wasm sha256:f303aad8bfe6b78135d1db94ea92cdfb3ea8b03df5c3f2ae44ec09ce216423c6 763 kind=0
-module fn fn.wasm sha256:45688c124894e767a8ef55f87dbad2e76025bf3df1a3012fc10967e4ad0c39e8 667 kind=1 arity=65
+module meta meta.wasm sha256:b87e802845c76f9cefd1f9269751329764ec4ef303b567ed607b7336c92a957e 841 kind=0
+module fn fn.wasm sha256:7c48d7fc595fe4895d6e1f83626d0ec6e720e4f7664d409b64ee2448ff895c2e 766 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/logging-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 5 "\x02:vs-lay--1679067756"
 leaf fn 6 "vs.core/rt-struct-alloc-t"
 leaf fn 7 "vs.core/rt-struct-set-mut"
 inline eve.deftype-proto.alloc/LoggingSlabIO--vs-new
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-45b21f30144926a2
+source vendor/eve/src/eve/jlog.cljc
+span sha256:e28596454140615d9604026c7d2ecd01105b92bb8b1e84dd3036348fb0376de3 229
+module clo-45b21f30144926a2 clo-45b21f30144926a2.wasm sha256:03da2cd18dc71d1c7cf57054c79b862c4d800f7c26de5f4bae3c3d40927a8eae 497 kind=1 cid=clo-45b21f30144926a2 capc=0 argc=1 arity=65
+leaf clo-45b21f30144926a2 0 "\x02:bytes"
+leaf clo-45b21f30144926a2 1 "get"
+leaf clo-45b21f30144926a2 2 "alength"
+leaf clo-45b21f30144926a2 3 "vs.core/num-add"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

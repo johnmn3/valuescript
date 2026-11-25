@@ -1,0 +1,10 @@
+vs-record 1
+name eve.deftype-proto.alloc/__form95
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:1a27df0321b5ee74bd105092bf9d25feca5aac2ea83b0d58adcc278a07ca4498 47
+module meta meta.wasm sha256:e494bbdeac4f2331661621821dd101e4b3b1db8501c00d8994450d7f568276f2 530 kind=0
+leaf meta 0 "eve.deftype-proto.alloc/shared-domain?"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "eve.deftype-proto.serialize/register-shared-domain-fn!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

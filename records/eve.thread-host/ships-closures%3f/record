@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/ships-closures?
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:8b82e54c2fe98d390c9c9d87cf78f71eb09de4abee3e25a7e044811db9b78cb2 30
-module meta meta.wasm sha256:0b5b498cbb067f7b764af2f717761afa60256eb67037a3725f700c5686a30ced 642 kind=0
-module fn fn.wasm sha256:f38b9f5cb9935894ee823604ff3842f24aa9eff9ad6cdabe8762c48a7792dc4b 329 kind=1 arity=64
+module meta meta.wasm sha256:7642a3be9e1aa2a9a56198baef3aec4a5d43d7f8a5d3dd4044161399a63152f8 720 kind=0
+module fn fn.wasm sha256:373a1eb377fc33d0a522cfae3b6670d0370bb0492ef9856386ca608c6e7d76e9 407 kind=1 arity=64
 leaf meta 0 "eve.thread-host/ships-closures?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -16,5 +16,5 @@ leaf meta 8 "\x02:arglists"
 leaf meta 9 "list"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,41 @@
+vs-record 1
+name clo-9d1b90d626175364
+source vendor/eve/src/eve/atom.cljc
+span sha256:cb6f10640f1b5082bb5313f6b1b55711f55159eb0fe857dc1ff7e5ff42941a42 1166
+module clo-9d1b90d626175364 clo-9d1b90d626175364.wasm sha256:9d5547c195fb204bf303a513066a593bf8e9f2c37706793c25d81202a20b5fa6 2517 kind=1 cid=clo-9d1b90d626175364 capc=2 argc=1 arity=67
+leaf clo-9d1b90d626175364 0 "eve.atom/fnv-1a-hash"
+leaf clo-9d1b90d626175364 1 "eve.deftype-proto.data/ROOT_ATOM_TABLE_CAPACITY"
+leaf clo-9d1b90d626175364 2 "lookup-value"
+leaf clo-9d1b90d626175364 3 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-9d1b90d626175364 4 "vs.core/rt-ptab-call2"
+leaf clo-9d1b90d626175364 5 "vs.core/num-pos?"
+leaf clo-9d1b90d626175364 6 "eve.deftype-proto.data/MAX_ATOM_SLOTS"
+leaf clo-9d1b90d626175364 7 "vs.core/num-min"
+leaf clo-9d1b90d626175364 8 "eve.deftype-proto.data/ROOT_SLOT_HINT_OFFSET"
+leaf clo-9d1b90d626175364 9 "vs.core/num-max"
+leaf clo-9d1b90d626175364 10 "vs.core/num-ge"
+leaf clo-9d1b90d626175364 11 "vs.core/num-gt"
+leaf clo-9d1b90d626175364 12 "mmap-atom: the domain's atom slots pass this participant's root region (FORMAT-DECISIONS \xc2\xa712)"
+leaf clo-9d1b90d626175364 13 "mmap-atom: no free atom slot"
+leaf clo-9d1b90d626175364 14 "\x02:capacity"
+leaf clo-9d1b90d626175364 15 "\x02:region-slots"
+leaf clo-9d1b90d626175364 16 "vs.core/rt-kvmap-own"
+leaf clo-9d1b90d626175364 17 "ex-info"
+leaf clo-9d1b90d626175364 18 "throw-error"
+leaf clo-9d1b90d626175364 19 "eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET"
+leaf clo-9d1b90d626175364 20 "eve.deftype-proto.data/ATOM_TABLE_START"
+leaf clo-9d1b90d626175364 21 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
+leaf clo-9d1b90d626175364 22 "vs.core/num-mul"
+leaf clo-9d1b90d626175364 23 "vs.core/num-add"
+leaf clo-9d1b90d626175364 24 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-9d1b90d626175364 25 "=="
+leaf clo-9d1b90d626175364 26 "eve.atom/CLAIMED_SENTINEL"
+leaf clo-9d1b90d626175364 27 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf clo-9d1b90d626175364 28 "vs.core/rt-ptab-fn"
+leaf clo-9d1b90d626175364 29 "apply"
+leaf clo-9d1b90d626175364 30 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
+leaf clo-9d1b90d626175364 31 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf clo-9d1b90d626175364 32 "vs.core/rt-ptab-call3"
+leaf clo-9d1b90d626175364 33 "vs.core/num-inc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/*flush-timing*
 source vendor/eve/src/eve/atom.cljc
-span sha256:f77427c0f4fbca330e153e25d6fbcc6a6ebc3e253a50090c7e9546af4ed591b4 203
+span sha256:a3f8e87ecb587e03396517b03138feb70daf7d5eafb618941a5423e63476a663 220
 module value value.wasm sha256:f31920fb87c02c6c095c191dd9bb6038f56efda42deae081c4b3b4df31d66e51 475 kind=2
-module meta meta.wasm sha256:856cedf68853ca4f4609eff6426d05af7386274006f0ab7803ee33329e4cfdbe 890 kind=0
+module meta meta.wasm sha256:2738ed86ae39d4602473df8331e9e9645ad04172e4681b6c4c6cd1aa3469d809 907 kind=0
 leaf value 0 "eve.atom/*flush-timing*"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.atom/*flush-timing*"
@@ -17,8 +17,8 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:dynamic"
 leaf meta 9 "zipmap"
 leaf meta 10 "\x02:doc"
-leaf meta 11 "When bound to an atom, journal-flush! conjs each flush's wall time\x0a  in ms (whole call: lock + slab sweep + append + journal force).\x0a  Bench instrumentation only."
+leaf meta 11 "When bound to an atom, each commit's wait on the log's watermark\x0a  (jlog-commit!: the force that makes its record durable) conjs its wall\x0a  time in ms. Bench instrumentation only."
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

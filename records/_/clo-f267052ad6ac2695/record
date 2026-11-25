@@ -1,10 +1,9 @@
 vs-record 1
 name clo-f267052ad6ac2695
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:561e4c6af9793ac40397d37550bd3ecc67ec07cb0d5e7b9d46aa2d79c11fe6c3 3401
-order 1010865
-module clo-f267052ad6ac2695 clo-f267052ad6ac2695.wasm sha256:6d8fd267553e11c6ec434d8b10e194de51a34ecaa5a8b63fc445f708ca06ba64 354 kind=1 cid=clo-f267052ad6ac2695 capc=1 argc=0 arity=65
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-f267052ad6ac2695 clo-f267052ad6ac2695.wasm sha256:6bd6e94e04d6201e0f44ded0b22f9e2905921325dd46e9f5b3121d9bbde1d311 452 kind=1 cid=clo-f267052ad6ac2695 capc=1 argc=0 arity=65
 leaf clo-f267052ad6ac2695 0 "\x02:iface"
 leaf clo-f267052ad6ac2695 1 "group-by"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

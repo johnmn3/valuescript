@@ -2,17 +2,8 @@ vs-record 1
 name eve.region/file-lock!
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:5474e7d347bb0038d02fde52e1a9ab2226c7cdf3ef76e26c8a5c903c5a98ded4 435
-module meta meta.wasm sha256:a8269ad29c666a3797b1578d5dfcd3f5f5ed5df148621cf49744721d3ae24ee0 914 kind=0
-module fn fn.wasm sha256:a4c906414fac68ffdbcce9ce110dc8080c2f3be77074b05171219a82f064c804 904 kind=1 arity=66
-module clo-137c608a9e7f91d9 clo-137c608a9e7f91d9.wasm sha256:81d28f63a80c1dc8e8da625c6cd11e70c66a3a8cf4567675cb2579bd8d210048 329 kind=1 cid=clo-137c608a9e7f91d9 capc=0 argc=1 arity=65
-module clo-688ef5242ba93d01 clo-688ef5242ba93d01.wasm sha256:be4edd1bee34bf1fc1ac63e97ce4d06bd8542c5b3b8cbbf3ab4a4431fca1b9e7 381 kind=1 cid=clo-688ef5242ba93d01 capc=2 argc=1 arity=67
-module clo-2569c00950de4b7b clo-2569c00950de4b7b.wasm sha256:01e0f841e0ea01873e157345b1475a668cd1f14cd411c8de0a3d55f09debfbdf 351 kind=1 cid=clo-2569c00950de4b7b capc=0 argc=3 arity=67
-module clo-8e05f344fd0ff3d3 clo-8e05f344fd0ff3d3.wasm sha256:f6d938d17ab4253d8ce444056b9085e695a61a88e5fcf51cbc4b676221cc19c0 384 kind=1 cid=clo-8e05f344fd0ff3d3 capc=2 argc=1 arity=67
-module clo-d3c501b78ff4cbc0 clo-d3c501b78ff4cbc0.wasm sha256:da022c9982d86986d7c56bab48f3f03be696a71db5955b078cb4981520a1cb70 1219 kind=1 cid=clo-d3c501b78ff4cbc0 capc=0 argc=3 arity=67
-module clo-ca7329159feb168e clo-ca7329159feb168e.wasm sha256:a49e82f2d185d6ec35b3f6625170aadf8a9f4fe3f3018d7edec356980dfe837a 1204 kind=1 cid=clo-ca7329159feb168e capc=0 argc=1 arity=65
-module clo-f2c9a9f501e6d911 clo-f2c9a9f501e6d911.wasm sha256:45a5d9be94e004fd1b836a18af106476ca0f4372747aa97348e0e1cbbca84ee3 375 kind=1 cid=clo-f2c9a9f501e6d911 capc=2 argc=1 arity=67
-module clo-f7e72a9247e61262 clo-f7e72a9247e61262.wasm sha256:a96a4af26a20db7da37d05116a5200dca765e9c46e9caf8a2c91740f39af1852 1186 kind=1 cid=clo-f7e72a9247e61262 capc=0 argc=3 arity=67
-module clo-ef8c28ca4b24b83d clo-ef8c28ca4b24b83d.wasm sha256:a546eee269d10b274e87effb421bfe7c5c7a1d2ed10aa235c8f1ac281c5de798 381 kind=1 cid=clo-ef8c28ca4b24b83d capc=2 argc=1 arity=67
+module meta meta.wasm sha256:7211c7f8bb4880605161d21498c9c481de778d64efa1922b4ee768e44bd8b42a 992 kind=0
+module fn fn.wasm sha256:96c24c75ff98d4500ebbd641aeafbaea69f98d8b070be93efd3fc77520b26e47 1029 kind=1 arity=66
 leaf meta 0 "eve.region/file-lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,73 +35,5 @@ leaf fn 9 "vs.core/rt-dbl-bits"
 leaf fn 10 "mmap/wait-i32"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-inc"
-leaf clo-688ef5242ba93d01 0 "-atomic-rmw?"
-leaf clo-688ef5242ba93d01 1 "get"
-leaf clo-688ef5242ba93d01 2 "assoc"
-leaf clo-8e05f344fd0ff3d3 0 "-with-file-lock"
-leaf clo-8e05f344fd0ff3d3 1 "get"
-leaf clo-8e05f344fd0ff3d3 2 "assoc"
-leaf clo-d3c501b78ff4cbc0 0 "eve.region/file-backed"
-leaf clo-d3c501b78ff4cbc0 1 "lookup-value"
-leaf clo-d3c501b78ff4cbc0 2 "deref"
-leaf clo-d3c501b78ff4cbc0 3 "contains?"
-leaf clo-d3c501b78ff4cbc0 4 "vs.mmap/flock!"
-leaf clo-d3c501b78ff4cbc0 5 "eve.region: file lock timeout"
-leaf clo-d3c501b78ff4cbc0 6 "\x02:region"
-leaf clo-d3c501b78ff4cbc0 7 "\x02:byte-off"
-leaf clo-d3c501b78ff4cbc0 8 "vs.core/rt-kvmap-own"
-leaf clo-d3c501b78ff4cbc0 9 "ex-info"
-leaf clo-d3c501b78ff4cbc0 10 "throw-error"
-leaf clo-d3c501b78ff4cbc0 11 "eve.region/lock-wait-word"
-leaf clo-d3c501b78ff4cbc0 12 "vs.core/rt-dbl-bits"
-leaf clo-d3c501b78ff4cbc0 13 "mmap/wait-i32"
-leaf clo-d3c501b78ff4cbc0 14 "vs.core/rt-lng-bits"
-leaf clo-d3c501b78ff4cbc0 15 "vs.core/num-inc"
-leaf clo-d3c501b78ff4cbc0 16 "clo-e6b3e31c51ccbeae"
-leaf clo-d3c501b78ff4cbc0 17 "clo-9010f78ab35f4276"
-leaf clo-d3c501b78ff4cbc0 18 "try-runtime"
-leaf clo-ca7329159feb168e 0 "eve.region/file-backed"
-leaf clo-ca7329159feb168e 1 "lookup-value"
-leaf clo-ca7329159feb168e 2 "deref"
-leaf clo-ca7329159feb168e 3 "contains?"
-leaf clo-ca7329159feb168e 4 "eve.region/sizes"
-leaf clo-ca7329159feb168e 5 "get"
-leaf clo-ca7329159feb168e 6 "vs.mmap/OP_SYNC"
-leaf clo-ca7329159feb168e 7 "vs.mmap/request!"
-leaf clo-ca7329159feb168e 8 "number?"
-leaf clo-ca7329159feb168e 9 "less-than"
-leaf clo-ca7329159feb168e 10 "vs.mmap: "
-leaf clo-ca7329159feb168e 11 "cannot sync "
-leaf clo-ca7329159feb168e 12 ": errno "
-leaf clo-ca7329159feb168e 13 "str"
-leaf clo-ca7329159feb168e 14 "\x02:errno"
-leaf clo-ca7329159feb168e 15 "\x02:path"
-leaf clo-ca7329159feb168e 16 "vs.core/rt-kvmap-own"
-leaf clo-ca7329159feb168e 17 "ex-info"
-leaf clo-ca7329159feb168e 18 "throw-error"
-leaf clo-f2c9a9f501e6d911 0 "-sync!"
-leaf clo-f2c9a9f501e6d911 1 "get"
-leaf clo-f2c9a9f501e6d911 2 "assoc"
-leaf clo-f7e72a9247e61262 0 "eve.region/file-backed"
-leaf clo-f7e72a9247e61262 1 "lookup-value"
-leaf clo-f7e72a9247e61262 2 "deref"
-leaf clo-f7e72a9247e61262 3 "contains?"
-leaf clo-f7e72a9247e61262 4 "vs.core/num-add"
-leaf clo-f7e72a9247e61262 5 "vs.mmap/OP_SYNC"
-leaf clo-f7e72a9247e61262 6 "vs.mmap/request!"
-leaf clo-f7e72a9247e61262 7 "number?"
-leaf clo-f7e72a9247e61262 8 "less-than"
-leaf clo-f7e72a9247e61262 9 "vs.mmap: "
-leaf clo-f7e72a9247e61262 10 "cannot sync "
-leaf clo-f7e72a9247e61262 11 ": errno "
-leaf clo-f7e72a9247e61262 12 "str"
-leaf clo-f7e72a9247e61262 13 "\x02:errno"
-leaf clo-f7e72a9247e61262 14 "\x02:path"
-leaf clo-f7e72a9247e61262 15 "vs.core/rt-kvmap-own"
-leaf clo-f7e72a9247e61262 16 "ex-info"
-leaf clo-f7e72a9247e61262 17 "throw-error"
-leaf clo-ef8c28ca4b24b83d 0 "-sync-range!"
-leaf clo-ef8c28ca4b24b83d 1 "get"
-leaf clo-ef8c28ca4b24b83d 2 "assoc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

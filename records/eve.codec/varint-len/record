@@ -1,0 +1,29 @@
+vs-record 1
+name eve.codec/varint-len
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:bef309ada6d8b0ad1953bd73c06246f405e9d56a9b8271721d48a11d061a778d 112
+module meta meta.wasm sha256:734f619545cada5c7a4a194b2d3453a1fe3557647834f6e654930241d74db4e8 852 kind=0
+module fn fn.wasm sha256:994ec06a912a09a1aa6a08cb39d1c1147669a9ab31d5bc933878a0b2ef8dcf32 1055 kind=1 arity=65
+leaf meta 0 "eve.codec/varint-len"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01varint-len"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01long"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x02:private"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-inc"
+leaf fn 2 "vs.core/num-long"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

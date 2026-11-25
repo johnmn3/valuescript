@@ -2,7 +2,6 @@ vs-record 1
 name clo-05d9b37d4ed30a64
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-order 32
 module clo-05d9b37d4ed30a64 clo-05d9b37d4ed30a64.wasm sha256:754ad2845249159cd7085add6ad03eaec7a69ec70e39c34e7be98f5baac4e1ee 598 kind=1 cid=clo-05d9b37d4ed30a64 capc=0 argc=1 arity=65
 leaf clo-05d9b37d4ed30a64 0 "\x02:vs-type"
 leaf clo-05d9b37d4ed30a64 1 "get"
@@ -14,4 +13,4 @@ leaf clo-05d9b37d4ed30a64 6 "atom"
 leaf clo-05d9b37d4ed30a64 7 "vs.core/rt-kvmap-own"
 leaf clo-05d9b37d4ed30a64 8 "assoc"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

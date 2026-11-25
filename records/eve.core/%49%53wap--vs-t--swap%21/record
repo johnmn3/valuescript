@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/ISwap--vs-t--swap!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
-order 4
-module value value.wasm sha256:8927b672a377275592db50680ab031e58d531de80f6a1a91475fe764b149b6c6 410 kind=2
-module meta meta.wasm sha256:d95e66b4eb88df2e9b73185a983a5be85d92dcf05a2bbf0b83beb608d5336b7a 414 kind=0
-module meta.1 meta.1.wasm sha256:1bef27fd7319812ef3b2df7cd2dc0797f97663f25adb50074fa05a77c38be107 676 kind=0
-module meta.2 meta.2.wasm sha256:9087686a8f14f826734e4c0576eb61f69b33039f6e7eae0bc5c0947034da246c 450 kind=0
-module meta.3 meta.3.wasm sha256:b6bd941bd3f0b31ee92b0c8a8ba520072a6374326fcf77634fc64b22411d484e 797 kind=0
+order 1
+module value value.wasm sha256:ce62fad4a363dacf74edcc5850dcb13119410af89828c123df086a0e1e819f32 488 kind=2
+module meta meta.wasm sha256:d6c781f7202ffe416539253eaed6597debe29abbef840d4936794633b832c600 492 kind=0
+module meta.1 meta.1.wasm sha256:5869b4c2332d86f90d1b7f7e435754f4371a6e3adfd349e287e80307cb393f99 834 kind=0
+module meta.2 meta.2.wasm sha256:c06d1f086f225b1f1a08cbd08679f56b9730082d5b82016a4f1f9583dee9b49e 528 kind=0
+module meta.3 meta.3.wasm sha256:3f97e2e83dc47c45f6a19d2d3781bb8e5e06ec967a33e57de11c5aa60987b2ce 875 kind=0
 leaf value 0 "eve.core/ISwap--vs-t--swap!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -45,5 +45,5 @@ leaf meta.3 13 "\x01a4__"
 leaf meta.3 14 "list"
 leaf meta.3 15 "merge"
 leaf meta.3 16 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

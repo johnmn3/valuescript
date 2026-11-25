@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a2189540343a6258
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-a2189540343a6258 clo-a2189540343a6258.wasm sha256:0f5dad66c066866e8eb9bd8958eb8fc49565afe3e9b9e274da863b4e2e493467 615 kind=1 cid=clo-a2189540343a6258 capc=0 argc=2 arity=66
+leaf clo-a2189540343a6258 0 "clo-ddcdfb0e9d89b607"
+leaf clo-a2189540343a6258 1 "eve.flat.chunk/-entries"
+leaf clo-a2189540343a6258 2 "some"
+leaf clo-a2189540343a6258 3 "boolean"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

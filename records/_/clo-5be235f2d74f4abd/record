@@ -1,0 +1,10 @@
+vs-record 1
+name clo-5be235f2d74f4abd
+source vendor/eve/src/eve/tally.cljc
+span sha256:b8aa9762f1dbeec75fd7328265dcf2fdfb135992c010b0cb011261cf08839938 5771
+module clo-5be235f2d74f4abd clo-5be235f2d74f4abd.wasm sha256:da7124b842086a8f9d16f0e090d23d9269e66e599e322a5a78c095400451e404 532 kind=1 cid=clo-5be235f2d74f4abd capc=2 argc=1 arity=67
+leaf clo-5be235f2d74f4abd 0 "deref"
+leaf clo-5be235f2d74f4abd 1 "concat"
+leaf clo-5be235f2d74f4abd 2 "into"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

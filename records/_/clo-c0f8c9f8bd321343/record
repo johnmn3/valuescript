@@ -1,0 +1,28 @@
+vs-record 1
+name clo-c0f8c9f8bd321343
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
+module clo-c0f8c9f8bd321343 clo-c0f8c9f8bd321343.wasm sha256:90468998e40afc2c94bcf5b74a06ee5bc7315db1ad2b5bacc60368384a64911e 1750 kind=1 cid=clo-c0f8c9f8bd321343 capc=0 argc=2 arity=66
+leaf clo-c0f8c9f8bd321343 0 "\x02:vs-lay--1679067756"
+leaf clo-c0f8c9f8bd321343 1 "vs.core/rt-slot-ref"
+leaf clo-c0f8c9f8bd321343 2 "\x02:inner"
+leaf clo-c0f8c9f8bd321343 3 "vs.core/rt-field"
+leaf clo-c0f8c9f8bd321343 4 "\x02:log"
+leaf clo-c0f8c9f8bd321343 5 "number?"
+leaf clo-c0f8c9f8bd321343 6 "eve.slab-io/domains"
+leaf clo-c0f8c9f8bd321343 7 "lookup-value"
+leaf clo-c0f8c9f8bd321343 8 "deref"
+leaf clo-c0f8c9f8bd321343 9 "vs.core/num-add"
+leaf clo-c0f8c9f8bd321343 10 "mmap/i32"
+leaf clo-c0f8c9f8bd321343 11 "nth"
+leaf clo-c0f8c9f8bd321343 12 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-c0f8c9f8bd321343 13 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf clo-c0f8c9f8bd321343 14 "vs.core/rt-win-open"
+leaf clo-c0f8c9f8bd321343 15 "vs.core/rt-win-q1"
+leaf clo-c0f8c9f8bd321343 16 "vs.core/rt-win-q2"
+leaf clo-c0f8c9f8bd321343 17 "conj"
+leaf clo-c0f8c9f8bd321343 18 "vs.core/num-long"
+leaf clo-c0f8c9f8bd321343 19 "vs.core/rt-lng-bits"
+leaf clo-c0f8c9f8bd321343 20 "vs.core/prog-h-state-swap-stmt3"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

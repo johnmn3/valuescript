@@ -1,0 +1,9 @@
+vs-record 1
+name clo-adb6bbfb3d7e045d
+source vendor/eve/src/eve/atom.cljc
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+module clo-adb6bbfb3d7e045d clo-adb6bbfb3d7e045d.wasm sha256:a973e7cd3a8ed8470e7fe5a7f116298e99afb54808ff90bb57bb40ab2db75e6d 479 kind=1 cid=clo-adb6bbfb3d7e045d capc=0 argc=1 arity=65
+leaf clo-adb6bbfb3d7e045d 0 "\x02:domain-state"
+leaf clo-adb6bbfb3d7e045d 1 "vs.core/prog-h-raw-get"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

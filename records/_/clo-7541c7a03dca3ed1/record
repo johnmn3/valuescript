@@ -1,0 +1,13 @@
+vs-record 1
+name clo-7541c7a03dca3ed1
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-7541c7a03dca3ed1 clo-7541c7a03dca3ed1.wasm sha256:f282dda4738b79e8ca80d02d9f8ca84d92e73c4453fa2079a831a65c4bc4ace4 728 kind=1 cid=clo-7541c7a03dca3ed1 capc=0 argc=1 arity=65
+leaf clo-7541c7a03dca3ed1 0 "\x02:sio__"
+leaf clo-7541c7a03dca3ed1 1 "vs.core/prog-h-raw-get"
+leaf clo-7541c7a03dca3ed1 2 "\x02:offset__"
+leaf clo-7541c7a03dca3ed1 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-7541c7a03dca3ed1 4 "vs.core/num-pos?"
+leaf clo-7541c7a03dca3ed1 5 "eve.map/hamt-seq"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

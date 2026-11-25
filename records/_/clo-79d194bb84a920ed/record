@@ -1,0 +1,19 @@
+vs-record 1
+name clo-79d194bb84a920ed
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-79d194bb84a920ed clo-79d194bb84a920ed.wasm sha256:41bf0616b0a06695bb5e71aa2962b2d294a1862f7305469f0c831a55f98d699c 1171 kind=1 cid=clo-79d194bb84a920ed capc=0 argc=1 arity=65
+leaf clo-79d194bb84a920ed 0 "\x02:vs-lay--163166450"
+leaf clo-79d194bb84a920ed 1 "vs.core/rt-slot-ref"
+leaf clo-79d194bb84a920ed 2 "\x02:sio__"
+leaf clo-79d194bb84a920ed 3 "vs.core/rt-field"
+leaf clo-79d194bb84a920ed 4 "\x02:offset__"
+leaf clo-79d194bb84a920ed 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-79d194bb84a920ed 6 "vs.core/num-zero?"
+leaf clo-79d194bb84a920ed 7 "Can't pop empty vector"
+leaf clo-79d194bb84a920ed 8 "vs.core/rt-kvmap-own"
+leaf clo-79d194bb84a920ed 9 "ex-info"
+leaf clo-79d194bb84a920ed 10 "throw-error"
+leaf clo-79d194bb84a920ed 11 "eve.vec/vec-pop-impl"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

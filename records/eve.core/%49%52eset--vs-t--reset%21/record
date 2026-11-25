@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IReset--vs-t--reset!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bb80fdef30dbfaf2a7613ed9e2fd845e8ba73e68c88aff8cbc295754bcd51aa1 36
-order 4
-module value value.wasm sha256:ef3d0e3b18b7bb0f70b430b239bb5b137ef1192620035dced3fe3b0677ded26a 412 kind=2
-module meta meta.wasm sha256:1eb47c45389fd17e228dcfcd0afd89b229058d222998260276d37c9a032847a1 416 kind=0
-module meta.1 meta.1.wasm sha256:1385eb33b9abcd523a913814987f0561cb385a8d13241250303c265064242665 489 kind=0
-module meta.2 meta.2.wasm sha256:b69f3d86ad12d271acd1e8b77d105aaf02fe627e9ee4a29bbfc3a6744e16e8c3 454 kind=0
-module meta.3 meta.3.wasm sha256:f7f7f1cdc860b7be5ff628674a93216f96d33e46156a10285ac9171121a429a1 650 kind=0
+order 1
+module value value.wasm sha256:8b75d6d92e17b394465baf53baed9b989a99288f5ca076b95b62cde39eebd227 490 kind=2
+module meta meta.wasm sha256:f5ceb70f10b344c5a08e9258d61c9e28633d67ca3c6e923c2a536a3b6bb36430 494 kind=0
+module meta.1 meta.1.wasm sha256:2c6dc578a058241268257f4643f22e6be199fc4a968a682a04adca215ae83542 591 kind=0
+module meta.2 meta.2.wasm sha256:970481da10a9711d1e31ce7b619c0cf21e6bb6f7a1851e3e5738a9075e447e7b 532 kind=0
+module meta.3 meta.3.wasm sha256:817454b659b20070b485ae4c7a606244a11faea2903aa37ba085e81447622995 729 kind=0
 leaf value 0 "eve.core/IReset--vs-t--reset!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -37,5 +37,5 @@ leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "list"
 leaf meta.3 12 "merge"
 leaf meta.3 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

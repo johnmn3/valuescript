@@ -1,0 +1,21 @@
+vs-record 1
+name clo-7310babc7ecb8813
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-7310babc7ecb8813 clo-7310babc7ecb8813.wasm sha256:ba2de6984a3f0d6bb2d46407c402e9d59acb0d26f80ffb172a86797dd2d348a9 1713 kind=1 cid=clo-7310babc7ecb8813 capc=0 argc=2 arity=66
+leaf clo-7310babc7ecb8813 0 "\x02:vs-lay-1936406032"
+leaf clo-7310babc7ecb8813 1 "vs.core/rt-slot-ref"
+leaf clo-7310babc7ecb8813 2 "\x02:sio__"
+leaf clo-7310babc7ecb8813 3 "vs.core/rt-field"
+leaf clo-7310babc7ecb8813 4 "\x02:offset__"
+leaf clo-7310babc7ecb8813 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-7310babc7ecb8813 6 "eve.core/ISeqable--vs-t--seq"
+leaf clo-7310babc7ecb8813 7 "lookup-value"
+leaf clo-7310babc7ecb8813 8 "vs.core/rt-ptab-call1"
+leaf clo-7310babc7ecb8813 9 "seq?"
+leaf clo-7310babc7ecb8813 10 "eve.core/host-seq"
+leaf clo-7310babc7ecb8813 11 "first"
+leaf clo-7310babc7ecb8813 12 "rest"
+leaf clo-7310babc7ecb8813 13 "eve.core/reduce"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

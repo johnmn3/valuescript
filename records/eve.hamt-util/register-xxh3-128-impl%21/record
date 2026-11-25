@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/register-xxh3-128-impl!
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:387b95afeecdd9a4496f3fb9f3c9f0ce5acf3957375480073a7e9d31742f9bea 361
-module meta meta.wasm sha256:9826fe2f584505f990f2d54ddb00ef3660bb06b6f7ac418d35ddefd283d1408b 1011 kind=0
-module fn fn.wasm sha256:c4b74b813a8e0736bcaf085827deb812cca8521bfbf7b760dafeb1951ee044e6 401 kind=1 arity=65
+module meta meta.wasm sha256:03cec872db9b4c0f86f31647523eebf701dfe0d819b51dc65f1b14462acbd02f 1089 kind=0
+module fn fn.wasm sha256:f1ca549249972b57e1a6b67c48ecc2f8c0c1433297b1dd2f124af36746e06ace 499 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/register-xxh3-128-impl!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-util/xxh3-128-native-impl"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

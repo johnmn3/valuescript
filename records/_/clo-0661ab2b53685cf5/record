@@ -1,0 +1,16 @@
+vs-record 1
+name clo-0661ab2b53685cf5
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:ae92b3fa2237c38c17a835ceae6c8a5496fcc6a08f6f45e522475c8610c05aaa 367
+module clo-0661ab2b53685cf5 clo-0661ab2b53685cf5.wasm sha256:4b9b4f62e874f667893dde8813346c43f14edea045968a7171f788f4c227d320 1429 kind=1 cid=clo-0661ab2b53685cf5 capc=3 argc=1 arity=68
+leaf clo-0661ab2b53685cf5 0 "vs.core/rt-scope-open-mark"
+leaf clo-0661ab2b53685cf5 1 "vs.core/num-add"
+leaf clo-0661ab2b53685cf5 2 "aget"
+leaf clo-0661ab2b53685cf5 3 "vs.core/num-bnot"
+leaf clo-0661ab2b53685cf5 4 "vs.core/rt-lng-bits"
+leaf clo-0661ab2b53685cf5 5 "vs.core/num-quot"
+leaf clo-0661ab2b53685cf5 6 "nth"
+leaf clo-0661ab2b53685cf5 7 "vs.core/num-mod"
+leaf clo-0661ab2b53685cf5 8 "str"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

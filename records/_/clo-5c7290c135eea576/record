@@ -1,0 +1,14 @@
+vs-record 1
+name clo-5c7290c135eea576
+source vendor/eve/src/eve/read_region.cljc
+span sha256:d2065445efeb4d69736bfe269e685c3861f24ee3dd3a004d5ed42a6b53949a54 493
+module clo-5c7290c135eea576 clo-5c7290c135eea576.wasm sha256:672e849fc14a9c05cfcfbcb4a5e91f91a7b274cbc829a07b9481ef6347dbbff8 797 kind=1 cid=clo-5c7290c135eea576 capc=3 argc=0 arity=67
+leaf clo-5c7290c135eea576 0 "eve.read-region/*region*"
+leaf clo-5c7290c135eea576 1 "vs.core/rt-var-of"
+leaf clo-5c7290c135eea576 2 "hash-map"
+leaf clo-5c7290c135eea576 3 "push-thread-bindings"
+leaf clo-5c7290c135eea576 4 "clo-096eb586b0b097fe"
+leaf clo-5c7290c135eea576 5 "clo-162e40408396c845"
+leaf clo-5c7290c135eea576 6 "try-runtime"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

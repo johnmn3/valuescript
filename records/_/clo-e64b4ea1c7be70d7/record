@@ -1,0 +1,16 @@
+vs-record 1
+name clo-e64b4ea1c7be70d7
+source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
+span sha256:50859e983381c078f1f56a750c560ee6616d8fd557cddf65f77f1edb39255658 253
+module clo-e64b4ea1c7be70d7 clo-e64b4ea1c7be70d7.wasm sha256:4e91ee90c00393c78a9452ff8763088f6a330058e47ff7b348370c139ee247f1 1218 kind=1 cid=clo-e64b4ea1c7be70d7 capc=1 argc=3 arity=68
+leaf clo-e64b4ea1c7be70d7 0 "seq?"
+leaf clo-e64b4ea1c7be70d7 1 "seq-to-map-for-destructuring"
+leaf clo-e64b4ea1c7be70d7 2 "\x02:int"
+leaf clo-e64b4ea1c7be70d7 3 "get"
+leaf clo-e64b4ea1c7be70d7 4 "\x02:mul"
+leaf clo-e64b4ea1c7be70d7 5 "\x02:mod"
+leaf clo-e64b4ea1c7be70d7 6 "\x02:quot"
+leaf clo-e64b4ea1c7be70d7 7 "\x02:even?"
+leaf clo-e64b4ea1c7be70d7 8 "\x02:zero?"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,11 @@
+vs-record 1
+name eve.fsync/__form0
+source vendor/eve/src/eve/fsync.cljc
+span sha256:0e62b74645fc11ee13499cf8da23185d0f5cef9922ddcd575fecbad42827f357 2072
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:14e0d60be54deb780abf3c86d654496db13c114061f80a03576b82a2a4a9851d 461 kind=0
+leaf meta.1 0 "eve.fsync"
+leaf meta.1 1 ""
+leaf meta.1 2 "vs.core/prog-h-ns-load!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

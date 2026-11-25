@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/hex
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:923d60202927cf92b3167c0905ca92fe6382ed2a0e67ac54e11b86247b5d4ae2 82
-module meta meta.wasm sha256:408486767f9308a91c5d3286493038a442a473b115beb98c0e3864f6f2abdc13 740 kind=0
-module fn fn.wasm sha256:0d1c5b5a5a12b0a9bee87c2e21f49cca83f5eb797700cc66b5f3d0c6fd8bdaf6 428 kind=1 arity=65
+module meta meta.wasm sha256:4512813291bebc475ab7c2aaf205c826c39bdc3473768dad7f56ce3a43c0e78c 818 kind=0
+module fn fn.wasm sha256:dd6ec8db01d824309c1ba591dfe3bdec9774538b5ed144eb6b41b582efd302f4 526 kind=1 arity=65
 leaf meta 0 "eve.net.u64/hex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.net.u64/hex32"
 leaf fn 2 "str"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

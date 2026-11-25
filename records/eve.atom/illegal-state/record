@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/illegal-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:53961dcd6ef4946973c6fb27c71e5b6fffce375f61511f25ae4d44db8fff43bb 301
-module meta meta.wasm sha256:666390768a1ae898f149a0e7a9be1f5af9846697a7b6cdfcf798ac1dbd2db1f7 701 kind=0
-module fn fn.wasm sha256:b538222d71f717b9412750a3cc3327952f385906917dc8b3de39928d9f1e17e6 390 kind=1 arity=65
+module meta meta.wasm sha256:0d2a39cc49c69aa300db7c7c9aa92ee352ed68c81ecf14c8765c1d357c5f01b4 780 kind=0
+module fn fn.wasm sha256:394852f2a14d91450f0d5dd5c7181ac4f315e4531468e3813b65c8af8056cd5b 488 kind=1 arity=65
 leaf meta 0 "eve.atom/illegal-state"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "java.lang.IllegalStateException"
 leaf fn 1 "vs.interop/construct"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

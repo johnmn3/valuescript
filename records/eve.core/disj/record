@@ -2,11 +2,10 @@ vs-record 1
 name eve.core/disj
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:f7c560219e8e764351047b06fdc7f2fc692c6eaab076482272db87204db8fdf5 32
-module meta meta.wasm sha256:fa79707da46f1d13cf97863ab02c4d33fb2a58b85f1552d7e45a92dfd28be369 635 kind=0
-module value value.wasm sha256:d3ebbb1be6031757485c61611932d8864c71838b774e924e0d63e382dd62615a 387 kind=2
-module meta.1 meta.1.wasm sha256:529b5a05fb25dec1f0e07977fc97028c03b2152e8cf233f3c218734f2dd8c542 597 kind=0
+module meta meta.wasm sha256:cb04f03e4a3379cffc266cd7293b4d159c8fcdc3038d2b199b4844b3fa81c404 714 kind=0
+module value value.wasm sha256:933795a00545bb2ef95ce2ca9b04495eedaad0fe75be2c5769493ba40ed32953 465 kind=2
+module meta.1 meta.1.wasm sha256:265a14c95c2c5d5fc181242bb96bb3bfb54eb72392555d39cc51a99016166861 675 kind=0
 module fn fn.wasm sha256:d8e2587e6493d7b5f4908b5c7d5f7e25622e78ab207515a3dc7d1cb3cbf8855c 537 kind=1 arity=66
-module clo-44a2b789e4e02359 clo-44a2b789e4e02359.wasm sha256:02e64c61a3d6f5555fb98295350a5ea83bb2ae784ba50256859737ca40842016 537 kind=1 cid=clo-44a2b789e4e02359 capc=1 argc=1 arity=66
 leaf meta 0 "eve.core/disj"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -40,4 +39,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call2"
 inline eve.core/-disjoin
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

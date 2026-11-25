@@ -1,0 +1,12 @@
+vs-record 1
+name clo-b0f56352427f9818
+source src/vs/mmap.vs
+span sha256:2f44eb2b74683074cb93eda27c8591c79b45a986c10003c131e8d419db717956 420
+module clo-b0f56352427f9818 clo-b0f56352427f9818.wasm sha256:76c20317cb34b3a4d41a341334fbdd94f954123896de3d8446af5deffa329b78 789 kind=1 cid=clo-b0f56352427f9818 capc=0 argc=1 arity=65
+leaf clo-b0f56352427f9818 0 "\x02:remaps"
+leaf clo-b0f56352427f9818 1 "mmap/i64"
+leaf clo-b0f56352427f9818 2 "\x02:page-files"
+leaf clo-b0f56352427f9818 3 "\x02:rss-file"
+leaf clo-b0f56352427f9818 4 "vs.core/rt-kvmap-own"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

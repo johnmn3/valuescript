@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/hamt-children
 source vendor/eve/src/eve/retire.cljc
 span sha256:6fcac58a9eebb8bbc6302b347dec906d291d0d021d7356c0f32e0d5648cdb5d1 1996
-module meta meta.wasm sha256:a400e16007ab78dcda1882adf26ad2f4922060e7444d83814da4ee4a8f6f4e82 1005 kind=0
-module fn fn.wasm sha256:5beffdc76357f0012c424a53e83b4af7d9273aadeb96decd6316420486c89f96 55187 kind=1 arity=67
+module meta meta.wasm sha256:5dca8528c1de61af06b65613f77798edd904d8d544ef67a8a5c050c77ba3d29a 1083 kind=0
+module fn fn.wasm sha256:8b9f9beca4a5e7415c8cc2f789863f63926341c8647ec1bcb72bf4cb18abe4bf 55346 kind=1 arity=67
 leaf meta 0 "eve.retire/hamt-children"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,5 +53,5 @@ inline eve.retire/inline-pointer
 inline eve.retire/u32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

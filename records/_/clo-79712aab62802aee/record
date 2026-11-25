@@ -2,8 +2,7 @@ vs-record 1
 name clo-79712aab62802aee
 source vendor/eve/src/eve/map.cljc
 span sha256:b0079f4f4d7a7b9c569cc95a81c17e86f8e2520170b69995bd94de1a66473f9a 1480
-order 1011155
-module clo-79712aab62802aee clo-79712aab62802aee.wasm sha256:c9b97ea69fa83b1e471981b45c3c4347bfb213052b1169b031ebb6eecc1c25b6 3518 kind=1 cid=clo-79712aab62802aee capc=1 argc=1 arity=66
+module clo-79712aab62802aee clo-79712aab62802aee.wasm sha256:0407615166edf796e48fbb8ba3b33d90ca582414c08eb77e1e0670d17263374c 3643 kind=1 cid=clo-79712aab62802aee capc=1 argc=1 arity=66
 leaf clo-79712aab62802aee 0 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
 leaf clo-79712aab62802aee 1 "lookup-value"
 leaf clo-79712aab62802aee 2 "vs.core/rt-ptab-call1"
@@ -17,4 +16,4 @@ leaf clo-79712aab62802aee 9 "mmap/i32"
 leaf clo-79712aab62802aee 10 "mmap/load-i32"
 leaf clo-79712aab62802aee 11 "eve.deftype-proto.alloc/-sio-read-i32"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

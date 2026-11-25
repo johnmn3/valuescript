@@ -2,11 +2,10 @@ vs-record 1
 name eve.vec/collect-retire-diff-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:d6b358bd485ef29657d82c5afde4988328a4296a0ee932e5efddccae39d840a0 2266
-module meta meta.wasm sha256:8d3703b797c826ce5cb02ead648134ece4e1aa5ce6b09aeb687c1993c2276edd 1216 kind=0
-module value value.wasm sha256:46c6fc4c5d4d07d3df66b03e9d9f5d7a398ec89e73ff6c95d706a9bc61ecd989 409 kind=2
-module meta.1 meta.1.wasm sha256:43db2dcf016c11dcd6f8e1f7b3359856e8cbdee3b4731ec934c2c539c878891e 644 kind=0
-module fn fn.wasm sha256:1665f94d0408208dc80a15b908c20d23633d83137127dfbc54f0678b443a4303 6953 kind=1 arity=66
-module clo-2a038ab58a1c6792 clo-2a038ab58a1c6792.wasm sha256:8532f2ea607fedd80e563bef127feba3e23f7727714642336441f7923f889026 8957 kind=1 cid=clo-2a038ab58a1c6792 capc=0 argc=4 arity=68
+module meta meta.wasm sha256:f0760309defbcf9c9623633ad495bf7c38311d57a70da6d6cf79d23e4904188f 1294 kind=0
+module value value.wasm sha256:12a645d22f3afe08464edcfd0ca0e833c6d3a3de7c3eb31f4f100804edd5a9f3 487 kind=2
+module meta.1 meta.1.wasm sha256:4f5b895b88c8c9aa22218147ca4ef10ec748d1c3b94a997e6ce6d07d3f434a44 722 kind=0
+module fn fn.wasm sha256:9a7b3028fdef50dd655aa79037a4938504e78688f77488141fdff067a2250d09 7078 kind=1 arity=66
 leaf meta 0 "eve.vec/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,55 +77,10 @@ leaf fn 36 "first"
 leaf fn 37 "contains?"
 leaf fn 38 "next"
 leaf fn 39 "rest"
-leaf clo-2a038ab58a1c6792 0 "\x02:vs-lay--163166450"
-leaf clo-2a038ab58a1c6792 1 "vs.core/rt-slot-ref"
-leaf clo-2a038ab58a1c6792 2 "\x02:sio__"
-leaf clo-2a038ab58a1c6792 3 "vs.core/rt-field"
-leaf clo-2a038ab58a1c6792 4 "\x02:offset__"
-leaf clo-2a038ab58a1c6792 5 "eve.vec/SABVECROOT_ROOT_OFFSET"
-leaf clo-2a038ab58a1c6792 6 "lookup-value"
-leaf clo-2a038ab58a1c6792 7 "number?"
-leaf clo-2a038ab58a1c6792 8 "vs.core/num-bnot"
-leaf clo-2a038ab58a1c6792 9 "vs.core/rt-lng-bits"
-leaf clo-2a038ab58a1c6792 10 "vs.core/num-mul"
-leaf clo-2a038ab58a1c6792 11 "vs.core/num-add"
-leaf clo-2a038ab58a1c6792 12 "mmap/i32"
-leaf clo-2a038ab58a1c6792 13 "mmap/load-i32"
-leaf clo-2a038ab58a1c6792 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-2a038ab58a1c6792 15 "eve.vec/SABVECROOT_SHIFT_OFFSET"
-leaf clo-2a038ab58a1c6792 16 "eve.vec/eve-vector?"
-leaf clo-2a038ab58a1c6792 17 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf clo-2a038ab58a1c6792 18 "vs.core/rt-ptab-call1"
-leaf clo-2a038ab58a1c6792 19 "eve.deftype-proto.alloc/NIL_OFFSET"
-leaf clo-2a038ab58a1c6792 20 "vs.core/num-not-equals"
-leaf clo-2a038ab58a1c6792 21 "eve.slab-io/domains"
-leaf clo-2a038ab58a1c6792 22 "deref"
-leaf clo-2a038ab58a1c6792 23 "nth"
-leaf clo-2a038ab58a1c6792 24 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-2a038ab58a1c6792 25 "eve.deftype-proto.alloc/-sio-free!"
-leaf clo-2a038ab58a1c6792 26 "vs.core/num-pos?"
-leaf clo-2a038ab58a1c6792 27 "eve.vec/MASK"
-leaf clo-2a038ab58a1c6792 28 "eve.deftype-proto.alloc/node-i32"
-leaf clo-2a038ab58a1c6792 29 "=="
-leaf clo-2a038ab58a1c6792 30 "eve.vec/SHIFT_STEP"
-leaf clo-2a038ab58a1c6792 31 "vs.core/num-sub"
-leaf clo-2a038ab58a1c6792 32 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
-leaf clo-2a038ab58a1c6792 33 "eve.vec/vec-shape"
-leaf clo-2a038ab58a1c6792 34 "transient"
-leaf clo-2a038ab58a1c6792 35 "volatile!"
-leaf clo-2a038ab58a1c6792 36 "eve.vec/collect-trie-live!"
-leaf clo-2a038ab58a1c6792 37 "conj!"
-leaf clo-2a038ab58a1c6792 38 "vreset!"
-leaf clo-2a038ab58a1c6792 39 "vs.core/num-lt"
-leaf clo-2a038ab58a1c6792 40 "vs.core/num-inc"
-leaf clo-2a038ab58a1c6792 41 "persistent!"
-leaf clo-2a038ab58a1c6792 42 "seq"
-leaf clo-2a038ab58a1c6792 43 "first"
-leaf clo-2a038ab58a1c6792 44 "next"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.vec/last-leaf
 inline eve.vec/live-offsets
 inline eve.vec/node-get
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

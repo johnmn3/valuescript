@@ -1,0 +1,25 @@
+vs-record 1
+name eve.deftype-proto.data/flat-of-hook
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:d1b29a4947c1b74a7943df43f26ebe4b528aaaeb7c7c97b3b73c9bee3d3f8694 314
+module value value.wasm sha256:8381aa869c420531fdc9656790dd5b725a0d55d138b9a5cb99533bf0dcc487fb 633 kind=2
+module meta meta.wasm sha256:ce0cd7a5d7824379ecace992a825b7cd6c1573487fce70794e16a7d8678425d4 718 kind=0
+leaf value 0 "eve.deftype-proto.data/flat-of-hook"
+leaf value 1 "vs.core/rt-var-of"
+leaf value 2 "clo-413984bb1c0f2815"
+leaf value 3 "vs.core/prog-h-defonce"
+leaf value 4 "vs.core/rt-def-set!"
+leaf meta 0 "eve.deftype-proto.data/flat-of-hook"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.data"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-of-hook"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

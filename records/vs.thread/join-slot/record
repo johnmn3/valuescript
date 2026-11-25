@@ -2,8 +2,8 @@ vs-record 1
 name vs.thread/join-slot
 source src/vs/thread.vs
 span sha256:6fb1c5ac265f52b66deb265f3a25828ee9485a054bb710e437f9d7354a358dc7 669
-order 1007612
-module fn fn.wasm sha256:8c788be2a0acd0dd300e61687130896673ba4ca725080ed51c6ec4ae23619441 1954 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:950c5201a452ab9dd995307b59800400c4a9d2f1a2ff36abd34314423ccd3606 2079 kind=1 arity=66
 leaf fn 0 "vs.core/prog-h-vfuture-cell"
 leaf fn 1 "deref"
 leaf fn 2 "nth"
@@ -21,4 +21,4 @@ leaf fn 13 "vs.core/rt-thrown-value"
 leaf fn 14 "vreset!"
 leaf fn 15 "vs.thread/mesh-rethrow"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

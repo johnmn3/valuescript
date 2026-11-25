@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/isNaN
 source src/java/lang/Double.vs
 span sha256:7b7b092debec312d709210349b2a7927af81deb8d96aef719f6e6fda702770aa 25
-order 1007028
-module fn fn.wasm sha256:a1f60951f2fc3aa247020687099270a0ea17723feb965701c7624a85bf09cbfc 335 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:acca473f01150b025af68b5b2d09b8d139530a6c775b33a66f07dcafcf433fc0 433 kind=1 arity=65
 leaf fn 0 "NaN?"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

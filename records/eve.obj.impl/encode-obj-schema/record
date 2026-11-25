@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/encode-obj-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:69a43e6c06276280bded5dd019bdab16fabdf5802faacff9291adb7639c49317 757
-module meta meta.wasm sha256:9131910b1bf8b270aefff6ea75f8f7c206a871bdfde01949f18a6b24dab31ede 843 kind=0
-module fn fn.wasm sha256:a7e59b600a84c6888c0e5cada3f54e15ae7cee24365590392a0236c1a25bdcf8 2298 kind=1 arity=65
+module meta meta.wasm sha256:a1d5ea6cc492691b417fbdaa967878b270158473d964416c221686022b82c008 921 kind=0
+module fn fn.wasm sha256:da4f25b5ea05e369a279a8987b49d6aa55ef0e3799e4c8fe8df84bca431ea373 2332 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/encode-obj-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,13 +42,14 @@ leaf fn 17 "first"
 leaf fn 18 "nth"
 leaf fn 19 "alength"
 leaf fn 20 "vs.core/num-inc"
-leaf fn 21 "vs.core/rt-lng-bits"
-leaf fn 22 "vs.core/num-lt"
-leaf fn 23 "aget"
-leaf fn 24 "vs.core/rt-drop-own"
-leaf fn 25 "next"
+leaf fn 21 "vs.core/rt-scope-open-mark"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "aget"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "next"
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 inline eve.obj.impl/align-offset
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

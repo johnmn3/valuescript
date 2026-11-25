@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a0fe970680cf8806
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:4b0f28c76c2ff1593302c490a800b6a319702f682cf8e08a7ea7962f0661f6ed 1247
+module clo-a0fe970680cf8806 clo-a0fe970680cf8806.wasm sha256:7f08324874e4d12f6e4949d8020644266d72dd45939114683c0ded95a427eed9 627 kind=1 cid=clo-a0fe970680cf8806 capc=3 argc=1 arity=68
+leaf clo-a0fe970680cf8806 0 "eve.flat.chunk/elem-at"
+leaf clo-a0fe970680cf8806 1 "eve.flat.chunk/equiv-any"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

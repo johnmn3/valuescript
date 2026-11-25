@@ -1,0 +1,18 @@
+vs-record 1
+name clo-fbbaa33834fbfadc
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-fbbaa33834fbfadc clo-fbbaa33834fbfadc.wasm sha256:adf75d40a319843e24e777271b22f09e66efee5d0e220b18b825ebf5ba2e1d21 863 kind=1 cid=clo-fbbaa33834fbfadc capc=0 argc=1 arity=65
+leaf clo-fbbaa33834fbfadc 0 "\x02:ci"
+leaf clo-fbbaa33834fbfadc 1 "vs.core/prog-h-raw-get"
+leaf clo-fbbaa33834fbfadc 2 "\x02:i"
+leaf clo-fbbaa33834fbfadc 3 "vs.core/num-pos?"
+leaf clo-fbbaa33834fbfadc 4 "vs.core/num-dec"
+leaf clo-fbbaa33834fbfadc 5 "eve.rseq/RSeq--vs-shape"
+leaf clo-fbbaa33834fbfadc 6 "lookup-value"
+leaf clo-fbbaa33834fbfadc 7 "\x02:vs-lay-955158652"
+leaf clo-fbbaa33834fbfadc 8 "vs.core/rt-struct-alloc-t"
+leaf clo-fbbaa33834fbfadc 9 "vs.core/rt-struct-set-mut"
+leaf clo-fbbaa33834fbfadc 10 "list"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

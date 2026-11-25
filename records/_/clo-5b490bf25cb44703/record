@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5b490bf25cb44703
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:b51a7da3429b58469a4177fd04674c6e45a2429081e5411efcbb0dd08c08f61c 870
+module clo-5b490bf25cb44703 clo-5b490bf25cb44703.wasm sha256:43e3f7e9efc4be34c8eb0a33682ea5c6b37da57e4390f1c938afc83a4449ea76 718 kind=1 cid=clo-5b490bf25cb44703 capc=3 argc=2 arity=69
+leaf clo-5b490bf25cb44703 0 "vs.core/num-add"
+leaf clo-5b490bf25cb44703 1 "lookup-value"
+leaf clo-5b490bf25cb44703 2 "vs.core/num-mul"
+leaf clo-5b490bf25cb44703 3 "update"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

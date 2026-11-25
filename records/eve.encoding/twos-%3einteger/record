@@ -2,13 +2,8 @@ vs-record 1
 name eve.encoding/twos->integer
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:d145b4a56823a80c338212cb2c8df105bf8095eda43a3caaf8f57eacf58f53dd 330
-module meta meta.wasm sha256:91d4b6ccb7009f9465e6c1046a203119dc56cb3db6fefd5f1a33845786c6afc1 794 kind=0
+module meta meta.wasm sha256:b1956794fcaa5c14f22f3a52b48b5bff56ad681bcb545e156a4336d48d3cb9ee 872 kind=0
 module fn fn.wasm sha256:8f6cb640694430a76bbade105d91e987bb1837ea5c5eef28d8c48c1452b42c5c 911 kind=1 arity=65
-module clo-67d1f82c3ec8007f clo-67d1f82c3ec8007f.wasm sha256:fd6271e565bb372d9b15b29ef191ec92dfb9d8ee0ce4a464b23abf9ed1623c15 569 kind=1 cid=clo-67d1f82c3ec8007f capc=0 argc=1 arity=65
-module clo-22b1cf53c83cb24b clo-22b1cf53c83cb24b.wasm sha256:21ac328e444c5df4b9abd6b42d30fe26911dd5a7b6ac9a959f2079b25587f2f7 461 kind=1 cid=clo-22b1cf53c83cb24b capc=0 argc=0 arity=64
-module clo-e05a8dec63968c1f clo-e05a8dec63968c1f.wasm sha256:9cfb39be8650a13eebc541123fd202022343b2ec774e1ab11cf19136a0b1d111 609 kind=1 cid=clo-e05a8dec63968c1f capc=0 argc=1 arity=65
-module clo-a221aa9823d09213 clo-a221aa9823d09213.wasm sha256:335c68114aee4ada813b4108b64031016d74582fd576df5a2c7ed2ce37c1ce84 505 kind=1 cid=clo-a221aa9823d09213 capc=0 argc=2 arity=66
-module clo-19abaeeb26be1dd3 clo-19abaeeb26be1dd3.wasm sha256:e52b8ea43254532560f53ee5ab1ad2b79a4dc5939d904d2ad439a23067eebee3 477 kind=1 cid=clo-19abaeeb26be1dd3 capc=0 argc=2 arity=66
 leaf meta 0 "eve.encoding/twos->integer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,14 +28,5 @@ leaf fn 4 "first"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "clo-19abaeeb26be1dd3"
 leaf fn 7 "vs.core/num-subp"
-leaf clo-67d1f82c3ec8007f 0 "eve.deftype-proto.serialize/fresh-ref-table"
-leaf clo-22b1cf53c83cb24b 0 "\x01eve.flat.freeze\x00frozen-value"
-leaf clo-22b1cf53c83cb24b 1 "requiring-resolve"
-leaf clo-e05a8dec63968c1f 0 "java.lang.Throwable"
-leaf clo-e05a8dec63968c1f 1 "vs.core/prog-h-catch?"
-leaf clo-e05a8dec63968c1f 2 "throw-error"
-leaf clo-a221aa9823d09213 0 "vs.core/num-mulp"
-leaf clo-a221aa9823d09213 1 "vs.core/num-addp"
-leaf clo-19abaeeb26be1dd3 0 "vs.core/num-mulp"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

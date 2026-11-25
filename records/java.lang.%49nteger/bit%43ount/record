@@ -2,9 +2,8 @@ vs-record 1
 name java.lang.Integer/bitCount
 source src/java/lang/Integer.vs
 span sha256:f6415e8a5ce0b505b5a88bbb71cf37dc7fa48246b10204131749095a2356375e 229
-order 1007267
-module fn fn.wasm sha256:4ac775d5379cfd103d0d1817bf551201957d0ba76e7c930d3a2487280d747786 3733 kind=1 arity=65
-module clo-50471534475a1a0c clo-50471534475a1a0c.wasm sha256:8e4e29e6663fba23514cf8cf177c7a6d69b48f3e80cb7b51eb88123dbc8479fc 1974 kind=1 cid=clo-50471534475a1a0c capc=0 argc=1 arity=65
+order 1000000
+module fn fn.wasm sha256:592095bae885f5443e77d2b004e7ad4f18b6592da133d1a54007c4d8d7d164bb 3831 kind=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-litbits-lo"
@@ -24,32 +23,5 @@ leaf fn 15 "apply"
 leaf fn 16 "identity"
 leaf fn 17 "count"
 leaf fn 18 "1"
-leaf clo-50471534475a1a0c 0 "string?"
-leaf clo-50471534475a1a0c 1 "java.lang.Integer/pos-lo"
-leaf clo-50471534475a1a0c 2 "lookup-value"
-leaf clo-50471534475a1a0c 3 "java.lang.Integer/neg-lo"
-leaf clo-50471534475a1a0c 4 "\x02:vs-type"
-leaf clo-50471534475a1a0c 5 "java.lang.NumberFormatException"
-leaf clo-50471534475a1a0c 6 "\x02:message"
-leaf clo-50471534475a1a0c 7 "Cannot parse null string: null"
-leaf clo-50471534475a1a0c 8 "\x02:cause"
-leaf clo-50471534475a1a0c 9 "vs.core/rt-kvmap-own"
-leaf clo-50471534475a1a0c 10 "throw-error"
-leaf clo-50471534475a1a0c 11 "class "
-leaf clo-50471534475a1a0c 12 "vs.interop/class-name-of"
-leaf clo-50471534475a1a0c 13 " cannot be cast to class "
-leaf clo-50471534475a1a0c 14 "java.lang.String"
-leaf clo-50471534475a1a0c 15 "str"
-leaf clo-50471534475a1a0c 16 "java.lang.ClassCastException"
-leaf clo-50471534475a1a0c 17 "radix "
-leaf clo-50471534475a1a0c 18 " less than Character.MIN_RADIX"
-leaf clo-50471534475a1a0c 19 " greater than Character.MAX_RADIX"
-leaf clo-50471534475a1a0c 20 "java.lang.Number/parse-integral"
-leaf clo-50471534475a1a0c 21 "values-equal"
-leaf clo-50471534475a1a0c 22 "For input string: \""
-leaf clo-50471534475a1a0c 23 "\""
-leaf clo-50471534475a1a0c 24 "\" under radix "
-leaf clo-50471534475a1a0c 25 "number?"
-leaf clo-50471534475a1a0c 26 "java.lang.Number"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

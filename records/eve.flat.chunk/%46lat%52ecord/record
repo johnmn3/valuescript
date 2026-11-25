@@ -1,13 +1,12 @@
 vs-record 1
 name eve.flat.chunk/FlatRecord
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 102
-module value value.wasm sha256:3b44462fc22e598c5b2c429fdf7e41394afc50cad06bbe9de33101dfa1d87ed6 417 kind=2
-module meta meta.wasm sha256:55686d10dc9943003d91d32d1325bf0dabcdbeaafd82f5e26c09ba7d8f6faf68 412 kind=0
-module meta.1 meta.1.wasm sha256:4a743d6e162094330f9c204c878cfe199e3ff24daf1a337e159618c53b2a1058 771 kind=0
-module meta.2 meta.2.wasm sha256:33cf4b814dd57705441182269b18e681ab81e9159f0d4f846832cd209b80308d 759 kind=0
-module meta.3 meta.3.wasm sha256:42e93d7def1c0dacb57874a55f199889a6f16000779c26d06abaf3ad7b65c50d 3425 kind=0
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module value value.wasm sha256:e28ba08936522c7a519cd411255f30c2718df6218f52cdc4a40c1e9ac0543f09 495 kind=2
+module meta meta.wasm sha256:ecdde87dc103748a3b627437c5d76d161e75fad32cc0eef500ef60ac87400aa1 490 kind=0
+module meta.1 meta.1.wasm sha256:d207036f93065b455d596e409c76c886d4b9d072700651de7f488ea5f6d08676 849 kind=0
+module meta.2 meta.2.wasm sha256:d89824a07b99f0c438940b0f4d3762a44972e43d6ff4287a1b7b332be3648e8a 837 kind=0
+module meta.3 meta.3.wasm sha256:cd67fe8d14a5d9ff6f88d88f80fe4966a6189182565e9cc5ac916796bf2c1398 4401 kind=0
 leaf value 0 "eve.flat.chunk/FlatRecord"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -158,7 +157,7 @@ leaf meta.3 102 "clo-db70b1d198f51c65"
 leaf meta.3 103 "keySet"
 leaf meta.3 104 "clo-f681117f044ee371"
 leaf meta.3 105 "values"
-leaf meta.3 106 "clo-588fae06f9c6c0df"
+leaf meta.3 106 "clo-5892f1ef92322afe"
 leaf meta.3 107 "entrySet"
 leaf meta.3 108 "clo-f410dba8e3e22413"
 leaf meta.3 109 "vs.core/rt-kvmap-own"
@@ -167,7 +166,6 @@ leaf meta.3 111 "vs.interop/register-class!"
 inline eve.flat.chunk/->FlatRecord
 inline eve.flat.chunk/-assoc-entry
 inline eve.flat.chunk/-dissoc-entry
-inline eve.flat.chunk/-entries
 inline eve.flat.chunk/-lookup
 inline eve.flat.chunk/-mcount
 inline eve.flat.chunk/FlatRecord--vs-new
@@ -176,5 +174,5 @@ inline eve.flat.chunk/entries-hasheq
 inline eve.flat.chunk/map-equiv-of
 inline eve.flat.chunk/node-digest-of
 inline eve.flat.chunk/record-rep-of
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

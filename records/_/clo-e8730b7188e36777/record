@@ -1,6 +1,7 @@
 vs-record 1
 name clo-e8730b7188e36777
 source src/java/util/AbstractMap.vs
+span sha256:567a07c06f216d7ebd78c4948fb75aa6a8a443b4003a783e35ed21a8a626554b 119
 module clo-e8730b7188e36777 clo-e8730b7188e36777.wasm sha256:15d594fd770af8bfffc291a1b9491033efd2382ff0c3fa3e57c541bb5e71c729 2633 kind=1 cid=clo-e8730b7188e36777 capc=2 argc=1 arity=67
 leaf clo-e8730b7188e36777 0 "\x02:sorted"
 leaf clo-e8730b7188e36777 1 "get"
@@ -31,4 +32,4 @@ leaf clo-e8730b7188e36777 25 "contains?"
 leaf clo-e8730b7188e36777 26 "\x02:ks"
 leaf clo-e8730b7188e36777 27 "conj"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

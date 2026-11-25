@@ -2,8 +2,7 @@ vs-record 1
 name clo-add6fc8f5212535f
 source vendor/eve/src/eve/retire.cljc
 span sha256:9f3d297b47f74851f5bd0f5ec42c367e561015a1fc6ff6d51653c9fa14f95f54 453
-order 1011215
-module clo-add6fc8f5212535f clo-add6fc8f5212535f.wasm sha256:c20b278dde88c2bbdc8eb716425822b3a9774955a25777cbe8842af40f658550 3684 kind=1 cid=clo-add6fc8f5212535f capc=2 argc=2 arity=68
+module clo-add6fc8f5212535f clo-add6fc8f5212535f.wasm sha256:84f59ec2c74d9a71b11a4a59b8aae8915440fdeb2bdb13038b025f16729e8994 3917 kind=1 cid=clo-add6fc8f5212535f capc=2 argc=2 arity=68
 leaf clo-add6fc8f5212535f 0 "nth"
 leaf clo-add6fc8f5212535f 1 "number?"
 leaf clo-add6fc8f5212535f 2 "vs.core/rt-lng-bits"
@@ -21,5 +20,5 @@ leaf clo-add6fc8f5212535f 13 "vs.core/num-equals"
 leaf clo-add6fc8f5212535f 14 "\x02:val"
 leaf clo-add6fc8f5212535f 15 "\x02:vblock"
 leaf clo-add6fc8f5212535f 16 "conj"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

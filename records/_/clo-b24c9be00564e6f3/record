@@ -1,0 +1,14 @@
+vs-record 1
+name clo-b24c9be00564e6f3
+source vendor/eve/src/eve/guard.clj
+span sha256:6a550c752d173a7439d80d8dfc69c54b21a5bfe62f3fd027bb7f730aa9604776 795
+module clo-b24c9be00564e6f3 clo-b24c9be00564e6f3.wasm sha256:34bafebfd199e5ff49a918d626c828da7e514f35b28d91c1e5d413a438580a27 755 kind=1 cid=clo-b24c9be00564e6f3 capc=2 argc=0 arity=66
+leaf clo-b24c9be00564e6f3 0 "eve.guard/*extent*"
+leaf clo-b24c9be00564e6f3 1 "vs.core/rt-var-of"
+leaf clo-b24c9be00564e6f3 2 "hash-map"
+leaf clo-b24c9be00564e6f3 3 "push-thread-bindings"
+leaf clo-b24c9be00564e6f3 4 "clo-c13912a58bea9191"
+leaf clo-b24c9be00564e6f3 5 "clo-162e40408396c845"
+leaf clo-b24c9be00564e6f3 6 "try-runtime"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

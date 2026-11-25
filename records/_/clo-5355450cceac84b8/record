@@ -1,0 +1,17 @@
+vs-record 1
+name clo-5355450cceac84b8
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-5355450cceac84b8 clo-5355450cceac84b8.wasm sha256:54ab39a4ebbbea6b6d35f27e08436caaf41b7b5800d70fe3431fbe9563b70190 880 kind=1 cid=clo-5355450cceac84b8 capc=0 argc=2 arity=66
+leaf clo-5355450cceac84b8 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
+leaf clo-5355450cceac84b8 1 "lookup-value"
+leaf clo-5355450cceac84b8 2 "vs.core/rt-ptab-call1"
+leaf clo-5355450cceac84b8 3 "nth"
+leaf clo-5355450cceac84b8 4 "\x02:layout"
+leaf clo-5355450cceac84b8 5 "get"
+leaf clo-5355450cceac84b8 6 "\x02:offset"
+leaf clo-5355450cceac84b8 7 "vs.core/num-add"
+leaf clo-5355450cceac84b8 8 "\x02:type"
+leaf clo-5355450cceac84b8 9 "eve.obj.impl/read-field"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

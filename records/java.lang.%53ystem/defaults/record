@@ -1,0 +1,39 @@
+vs-record 1
+name java.lang.System/defaults
+source src/java/lang/System.vs
+span sha256:a0adf5aacadce4131f69dcaa9786483cb7e40f0ce4256520a49b743de62f9f49 466
+module value value.wasm sha256:a233a15f493dc8ac534c43a77f36dce5db16819a00c4021e4add99fe61e2425b 1064 kind=2
+leaf value 0 "java.lang.System/defaults"
+leaf value 1 "line.separator"
+leaf value 2 "file.separator"
+leaf value 3 "path.separator"
+leaf value 4 "file.encoding"
+leaf value 5 "native.encoding"
+leaf value 6 "sun.jnu.encoding"
+leaf value 7 "user.dir"
+leaf value 8 "java.io.tmpdir"
+leaf value 9 "os.name"
+leaf value 10 "os.arch"
+leaf value 11 "os.version"
+leaf value 12 "java.version"
+leaf value 13 "java.specification.version"
+leaf value 14 "java.vendor"
+leaf value 15 "java.vm.name"
+leaf value 16 "java.class.path"
+leaf value 17 "java.class.version"
+leaf value 18 "\x0a"
+leaf value 19 "/"
+leaf value 20 ":"
+leaf value 21 "UTF-8"
+leaf value 22 "/tmp"
+leaf value 23 "WASI"
+leaf value 24 "wasm32"
+leaf value 25 "preview1"
+leaf value 26 "21"
+leaf value 27 "ValueScript"
+leaf value 28 ""
+leaf value 29 "65.0"
+leaf value 30 "zipmap"
+leaf value 31 "vs.core/rt-def-set!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

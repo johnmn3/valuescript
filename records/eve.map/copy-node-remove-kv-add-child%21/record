@@ -2,35 +2,33 @@ vs-record 1
 name eve.map/copy-node-remove-kv-add-child!
 source vendor/eve/src/eve/map.cljc
 span sha256:36cf530203d642368c73e87dcce0b5f88ce49ad83597fdd25c218ce0bf615413 2502
-module meta meta.wasm sha256:80fe624f89274fd31c43a338cd396b488c48863f9438f33b8396945aab675f91 1109 kind=0
-module fn fn.wasm sha256:e2292d98d3aafb95d1eaaf3085412e61998d129dd759f48040caa687122e44b4 66575 kind=1 arity=71 rest=1
+module meta meta.wasm sha256:cfbc6af18642146b9bb32cd84278bc746a9a52c0ee44d7c629c50f762f30dba5 1131 kind=0
+module fn fn.wasm sha256:c7612b49f6fa8865a6b99e42719c43f2d36cfc30501c20828da8516172661a0d 66883 kind=1 arity=71 rest=1
 leaf meta 0 "eve.map/copy-node-remove-kv-add-child!"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "eve.map"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01copy-node-remove-kv-add-child!"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "Copy a bitmap node, removing a KV entry and inserting a child pointer."
-leaf meta 12 "\x02:arglists"
-leaf meta 13 "\x01sio"
-leaf meta 14 "\x01src-off"
-leaf meta 15 "\x01src-data-bm"
-leaf meta 16 "\x01src-node-bm"
-leaf meta 17 "\x01new-data-bm"
-leaf meta 18 "\x01new-node-bm"
-leaf meta 19 "\x01remove-idx"
-leaf meta 20 "\x01new-child-idx"
-leaf meta 21 "\x01new-child-off"
-leaf meta 22 "\x02:private"
-leaf meta 23 "zipmap"
-leaf meta 24 "list"
-leaf meta 25 "merge"
-leaf meta 26 "vs.core/prog-h-def-meta!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.map"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01copy-node-remove-kv-add-child!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Copy a bitmap node, removing a KV entry and inserting a child pointer."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01src-off"
+leaf meta 13 "\x01src-data-bm"
+leaf meta 14 "\x01src-node-bm"
+leaf meta 15 "\x01new-data-bm"
+leaf meta 16 "\x01new-node-bm"
+leaf meta 17 "\x01remove-idx"
+leaf meta 18 "\x01new-child-idx"
+leaf meta 19 "\x01new-child-off"
+leaf meta 20 "\x02:private"
+leaf meta 21 "zipmap"
+leaf meta 22 "list"
+leaf meta 23 "merge"
+leaf meta 24 "vs.core/prog-h-def-meta!"
 leaf fn 0 "nth"
 leaf fn 1 "eve.map/node-kv-total-size"
 leaf fn 2 "eve.map/NODE_HEADER_SIZE"
@@ -77,5 +75,5 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-de81d94acfcf8bce
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-de81d94acfcf8bce clo-de81d94acfcf8bce.wasm sha256:98502f4bcb1e65a8b91f1e66e37c617d5742fab1cd17a1bd13b3146f995a06fd 752 kind=1 cid=clo-de81d94acfcf8bce capc=0 argc=2 arity=66
+leaf clo-de81d94acfcf8bce 0 "map?"
+leaf clo-de81d94acfcf8bce 1 "\x02:vs-type"
+leaf clo-de81d94acfcf8bce 2 "get"
+leaf clo-de81d94acfcf8bce 3 "java.util.UUID"
+leaf clo-de81d94acfcf8bce 4 "values-equal"
+leaf clo-de81d94acfcf8bce 5 "\x02:uuid"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

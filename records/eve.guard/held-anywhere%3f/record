@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/held-anywhere?
 source vendor/eve/src/eve/guard.clj
 span sha256:666b59f3fac9fcacc4b9288305f3616a8a8db8ee579769afb642eb666904d84e 174
-module meta meta.wasm sha256:86607d00d696fea6c85a28e5e432759a2faa799a260225f73af7d6e96a29467c 723 kind=0
-module fn fn.wasm sha256:eecf22dc7524f1dda989f027ae52f6002caf37a2eb043bc9a0e1b6a8f1359095 777 kind=1 arity=66
+module meta meta.wasm sha256:1efc04c3d3231f3bee4849548e84b0048cc28b93fdb94cc897988bd81fe57182 801 kind=0
+module fn fn.wasm sha256:600f1275733249be68df61a6834911b6bc7fa7b41b2f7358ba3faa62aa0d8ba8 926 kind=1 arity=66
 leaf meta 0 "eve.guard/held-anywhere?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 3 "deref"
 leaf fn 4 "some"
 leaf fn 5 "\x02:parent"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

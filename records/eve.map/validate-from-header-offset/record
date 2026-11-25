@@ -2,9 +2,8 @@ vs-record 1
 name eve.map/validate-from-header-offset
 source vendor/eve/src/eve/map.cljc
 span sha256:148dfeb56a2b23436d98c60f3c9a8ec0358ae8d6b68badc8a3310a9662615c9c 492
-module meta meta.wasm sha256:e099bdc778f5e2f0d8e57d8cc345f79635fc5fd365f43c763dddb30e77a0e406 1019 kind=0
-module fn fn.wasm sha256:da3153eb62e7c8989121deabf4063ea84f6d31c13ecd8d0c13d065dce88e5f52 3236 kind=1 arity=66
-module clo-9ad10e201b459c25 clo-9ad10e201b459c25.wasm sha256:041ef6de078d1348f0014b7fb8bb75f45ae15b332fcbc3d242555bebe64d5cdb 4812 kind=1 cid=clo-9ad10e201b459c25 capc=0 argc=4 arity=68
+module meta meta.wasm sha256:8c2c5ccfe32694b4743d284a7a32b13c8fe29af8a0bd83477b089ee6a358b417 1097 kind=0
+module fn fn.wasm sha256:c558dccd18243b22e301401be55ae2ceddfd9b45ab72e229c884a59be7600be4 3361 kind=1 arity=66
 leaf meta 0 "eve.map/validate-from-header-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,37 +34,6 @@ leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 10 "eve.map/validate-hamt-tree"
 leaf fn 11 "\x02:root-off"
 leaf fn 12 "assoc"
-leaf clo-9ad10e201b459c25 0 "\x02:vs-lay-184380227"
-leaf clo-9ad10e201b459c25 1 "vs.core/rt-slot-ref"
-leaf clo-9ad10e201b459c25 2 "\x02:sio__"
-leaf clo-9ad10e201b459c25 3 "vs.core/rt-field"
-leaf clo-9ad10e201b459c25 4 "\x02:offset__"
-leaf clo-9ad10e201b459c25 5 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
-leaf clo-9ad10e201b459c25 6 "lookup-value"
-leaf clo-9ad10e201b459c25 7 "number?"
-leaf clo-9ad10e201b459c25 8 "vs.core/num-bnot"
-leaf clo-9ad10e201b459c25 9 "vs.core/rt-lng-bits"
-leaf clo-9ad10e201b459c25 10 "vs.core/num-mul"
-leaf clo-9ad10e201b459c25 11 "vs.core/num-add"
-leaf clo-9ad10e201b459c25 12 "mmap/i32"
-leaf clo-9ad10e201b459c25 13 "mmap/load-i32"
-leaf clo-9ad10e201b459c25 14 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-9ad10e201b459c25 15 "eve.deftype-proto.data/ISabpType"
-leaf clo-9ad10e201b459c25 16 "satisfies?"
-leaf clo-9ad10e201b459c25 17 "eve.map/EveHashMap-type-key"
-leaf clo-9ad10e201b459c25 18 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf clo-9ad10e201b459c25 19 "vs.core/rt-ptab-call1"
-leaf clo-9ad10e201b459c25 20 "vs.core/num-equals"
-leaf clo-9ad10e201b459c25 21 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
-leaf clo-9ad10e201b459c25 22 "eve.map/retire-tree-diff!"
-leaf clo-9ad10e201b459c25 23 "eve.map/NIL_OFFSET"
-leaf clo-9ad10e201b459c25 24 "vs.core/num-not-equals"
-leaf clo-9ad10e201b459c25 25 "eve.map/free-hamt-node!"
-leaf clo-9ad10e201b459c25 26 "eve.slab-io/domains"
-leaf clo-9ad10e201b459c25 27 "deref"
-leaf clo-9ad10e201b459c25 28 "nth"
-leaf clo-9ad10e201b459c25 29 "eve.deftype-proto.alloc/ctx-free!"
-leaf clo-9ad10e201b459c25 30 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.slab-io/read-i32
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

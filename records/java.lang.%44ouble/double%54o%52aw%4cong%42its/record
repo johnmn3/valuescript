@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/doubleToRawLongBits
 source src/java/lang/Double.vs
 span sha256:a84c82938ed0be4807bcc26d4b2845aba30f69d61ddbd712c14d3fee4c30de2e 154
-order 1007035
-module fn fn.wasm sha256:756aab5ad35f32cb2098e84c9c90a1b761ffdd5b4cf4242462a7e92468ee3305 1441 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:14cd47daf3e895213420297f8640cef5749f55d8d38dc4e39c37ea941b3ff5f6 1539 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -23,4 +23,4 @@ leaf fn 15 "lookup-value"
 leaf fn 16 "less-than"
 leaf fn 17 "vs.core/rt-lng-bits"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

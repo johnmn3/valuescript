@@ -3,7 +3,7 @@ name vs.interop/array-component-name
 source src/vs/interop.vs
 span sha256:350895b665a57a9b053f42b1a7ba866771ba0fc9e698ab9710635f87a5447bdc 522
 order 1000000
-module fn fn.wasm sha256:e5f9aa23eb9f88ef67dbf6997a3bde7bc34b1061d4957d56d5cf67d491067fae 1641 kind=1 arity=65
+module fn fn.wasm sha256:a0b990c27762a179e7efb37cdeaaa49b825670987f70f7ec523e7d1eb9d07101 1739 kind=1 arity=65
 leaf fn 0 "vs.interop/array-descriptor?"
 leaf fn 1 "subs"
 leaf fn 2 "B"
@@ -27,4 +27,4 @@ leaf fn 19 "["
 leaf fn 20 "clojure.string/starts-with?"
 leaf fn 21 "count"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

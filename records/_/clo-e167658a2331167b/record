@@ -1,0 +1,12 @@
+vs-record 1
+name clo-e167658a2331167b
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+module clo-e167658a2331167b clo-e167658a2331167b.wasm sha256:2abe6972b4ab0473ebd8d3708fcb42a796fa4ba714efe3ab9c352ff9e1bb1b90 507 kind=1 cid=clo-e167658a2331167b capc=0 argc=0 arity=64
+leaf clo-e167658a2331167b 0 "\x01setValue"
+leaf clo-e167658a2331167b 1 "\x01_"
+leaf clo-e167658a2331167b 2 "\x01throw"
+leaf clo-e167658a2331167b 3 "\x01UnsupportedOperationException."
+leaf clo-e167658a2331167b 4 "list"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

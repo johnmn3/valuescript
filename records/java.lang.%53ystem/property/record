@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.System/property
+source src/java/lang/System.vs
+span sha256:77675be39aa30f12a264cc0ec12fa92b8a8cba6f4472359cd0f5c0d195a13fb1 226
+order 1000000
+module fn fn.wasm sha256:f7d3a5ef9c847a3c58b8192ed91300d284dfd779510564c5dffb7aff74a9f8f9 1151 kind=1 arity=65
+leaf fn 0 "java.lang.System/overrides"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "contains?"
+leaf fn 4 "get"
+leaf fn 5 "user.home"
+leaf fn 6 "values-equal"
+leaf fn 7 "HOME"
+leaf fn 8 "java.lang.System/getenv"
+leaf fn 9 "/"
+leaf fn 10 "user.name"
+leaf fn 11 "USER"
+leaf fn 12 ""
+leaf fn 13 "java.lang.System/defaults"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

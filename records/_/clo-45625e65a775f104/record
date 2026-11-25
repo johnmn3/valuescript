@@ -1,0 +1,8 @@
+vs-record 1
+name clo-45625e65a775f104
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:561519d51568d9d00aa65311cb8deea912c9576d5dbfaba51ac3c8efbfdc94f7 130
+module clo-45625e65a775f104 clo-45625e65a775f104.wasm sha256:dd5505800e36c3a8737b165a816e967b04baf4e7406b338f6d4bc2d9fc1d4e9e 504 kind=1 cid=clo-45625e65a775f104 capc=0 argc=3 arity=67
+leaf clo-45625e65a775f104 0 "reduce-kv"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

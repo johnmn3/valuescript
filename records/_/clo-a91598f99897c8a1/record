@@ -1,0 +1,30 @@
+vs-record 1
+name clo-a91598f99897c8a1
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-a91598f99897c8a1 clo-a91598f99897c8a1.wasm sha256:ae927bb6fbbb9c1bd1080fcdd4e5033437b68dfb444f64f0ba28142f76ca3b1a 2758 kind=1 cid=clo-a91598f99897c8a1 capc=0 argc=2 arity=66
+leaf clo-a91598f99897c8a1 0 "\x02:sio__"
+leaf clo-a91598f99897c8a1 1 "vs.core/prog-h-raw-get"
+leaf clo-a91598f99897c8a1 2 "\x02:offset__"
+leaf clo-a91598f99897c8a1 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-a91598f99897c8a1 4 "eve.deftype-proto.data/IDirectSerialize--vs-t--direct-serialize"
+leaf clo-a91598f99897c8a1 5 "lookup-value"
+leaf clo-a91598f99897c8a1 6 "vs.core/rt-ptab-call1"
+leaf clo-a91598f99897c8a1 7 "eve.deftype-proto.data/ISabStorable--vs-t--sab-tag"
+leaf clo-a91598f99897c8a1 8 "eve.deftype-proto.serialize/sab-tag->fast-tag*"
+leaf clo-a91598f99897c8a1 9 "deref"
+leaf clo-a91598f99897c8a1 10 "get"
+leaf clo-a91598f99897c8a1 11 "encode-eve-pointer: no pointer tag registered for -sab-tag"
+leaf clo-a91598f99897c8a1 12 "\x02:sab-tag"
+leaf clo-a91598f99897c8a1 13 "vs.core/rt-kvmap-own"
+leaf clo-a91598f99897c8a1 14 "ex-info"
+leaf clo-a91598f99897c8a1 15 "throw-error"
+leaf clo-a91598f99897c8a1 16 "byte-array"
+leaf clo-a91598f99897c8a1 17 "vs.core/num-long"
+leaf clo-a91598f99897c8a1 18 "vs.core/num-ubyte"
+leaf clo-a91598f99897c8a1 19 "vs.core/rt-store!"
+leaf clo-a91598f99897c8a1 20 "vs.core/rt-acc-set"
+leaf clo-a91598f99897c8a1 21 "aset"
+leaf clo-a91598f99897c8a1 22 "vs.core/rt-lng-bits"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

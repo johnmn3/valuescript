@@ -3,7 +3,7 @@ name vs.interop/-java-to-string
 source src/vs/interop.vs
 span sha256:719b966302cd27f18a06d6e279bceecc9ae38f184a7967103a10d76cebbfb7b9 845
 order 1000000
-module fn fn.wasm sha256:2a0b027f9eec37adbe44bd9191214ea696e2a54985aafebfc9c86ec0126c7f60 3327 kind=1 arity=65
+module fn fn.wasm sha256:7ca28d781e3abb74e6dac6de2af02e84e46e99cd296e0142569b848ada7c4bec 3425 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "string?"
 leaf fn 2 "number?"
@@ -37,4 +37,4 @@ leaf fn 29 "quot"
 leaf fn 30 "0123456789abcdef"
 leaf fn 31 "subs"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-ab3914d42fcad7ac
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:c3ed3ab121fd567a1770ef6bec4cfe643264c0a7947df22a143b69a045f59695 72
+module clo-ab3914d42fcad7ac clo-ab3914d42fcad7ac.wasm sha256:0c28f6357c8e64d3717c676bbe555e50ffa415c89dbe8d6e73be6d86b42ece20 433 kind=1 cid=clo-ab3914d42fcad7ac capc=0 argc=1 arity=65
+leaf clo-ab3914d42fcad7ac 0 "rseq"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

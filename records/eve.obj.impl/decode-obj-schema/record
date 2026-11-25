@@ -2,9 +2,8 @@ vs-record 1
 name eve.obj.impl/decode-obj-schema
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b0cb6ab4a2d455113ff98022c71f736e340c971bde7baeb7f2caca4a29550546 452
-module meta meta.wasm sha256:dbd25ec95ae21874f10c7a1232f96f3a2e0d603028e0853459fcb8e80b746e3f 878 kind=0
-module fn fn.wasm sha256:dfc8457abf4e05db7cfafe95e270327444e9af7db4a1433eca740a0d6d243f19 3864 kind=1 arity=65
-module clo-9c5185d05fd20cc8 clo-9c5185d05fd20cc8.wasm sha256:cb50ed83a473e9b9d07c9b6521ac00bb9298a959870e57808aa3de8082360fd0 911 kind=1 cid=clo-9c5185d05fd20cc8 capc=1 argc=1 arity=66
+module meta meta.wasm sha256:2275dcdc9d41ce0070adf2b06182e68b5f8d104f856865806ebdeac024076bde 956 kind=0
+module fn fn.wasm sha256:74c0344fc33711dd8e4812c4f593fef7942f4834ea2334eb150ca408ca0903f3 3898 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/decode-obj-schema"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,33 +36,31 @@ leaf fn 8 "deref"
 leaf fn 9 "eve.encoding/CELL_BYTES"
 leaf fn 10 "mmap/reserve!"
 leaf fn 11 "reset!"
-leaf fn 12 "aget"
-leaf fn 13 "vs.core/num-bnot"
-leaf fn 14 "mmap/u8!"
-leaf fn 15 "mmap/bytes"
-leaf fn 16 "keyword"
-leaf fn 17 "vs.core/num-int"
-leaf fn 18 "vs.core/num-equals"
-leaf fn 19 "\x02:int8"
-leaf fn 20 "\x02:uint8"
-leaf fn 21 "\x02:int16"
-leaf fn 22 "\x02:uint16"
-leaf fn 23 "\x02:int32"
-leaf fn 24 "\x02:uint32"
-leaf fn 25 "\x02:float32"
-leaf fn 26 "\x02:float64"
-leaf fn 27 "\x02:obj"
-leaf fn 28 "\x02:array"
-leaf fn 29 "java.lang.IllegalArgumentException"
-leaf fn 30 "No matching clause: "
-leaf fn 31 "str"
-leaf fn 32 "vs.core/prog-h-throwable"
-leaf fn 33 "throw-error"
-leaf fn 34 "assoc"
-leaf clo-9c5185d05fd20cc8 0 "aget"
-leaf clo-9c5185d05fd20cc8 1 "vs.core/num-long"
-leaf clo-9c5185d05fd20cc8 2 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/rt-scope-open-mark"
+leaf fn 13 "aget"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "mmap/u8!"
+leaf fn 16 "mmap/bytes"
+leaf fn 17 "keyword"
+leaf fn 18 "vs.core/num-int"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "\x02:int8"
+leaf fn 21 "\x02:uint8"
+leaf fn 22 "\x02:int16"
+leaf fn 23 "\x02:uint16"
+leaf fn 24 "\x02:int32"
+leaf fn 25 "\x02:uint32"
+leaf fn 26 "\x02:float32"
+leaf fn 27 "\x02:float64"
+leaf fn 28 "\x02:obj"
+leaf fn 29 "\x02:array"
+leaf fn 30 "java.lang.IllegalArgumentException"
+leaf fn 31 "No matching clause: "
+leaf fn 32 "str"
+leaf fn 33 "vs.core/prog-h-throwable"
+leaf fn 34 "throw-error"
+leaf fn 35 "assoc"
 inline eve.encoding/utf8-string
 inline eve.obj.impl/obj-code->type-kw
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

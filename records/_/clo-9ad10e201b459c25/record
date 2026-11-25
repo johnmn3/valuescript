@@ -1,0 +1,38 @@
+vs-record 1
+name clo-9ad10e201b459c25
+source vendor/eve/src/eve/map.cljc
+span sha256:1111cdafd29d4f3209204469f424b76c0dad8a8b3d5e9308d65d3355c36193a6 623
+module clo-9ad10e201b459c25 clo-9ad10e201b459c25.wasm sha256:7823dd371ffc696f26fd0069ec0da4eee53f891f47fdc47a7efa0d325425417a 5045 kind=1 cid=clo-9ad10e201b459c25 capc=0 argc=4 arity=68
+leaf clo-9ad10e201b459c25 0 "\x02:vs-lay-184380227"
+leaf clo-9ad10e201b459c25 1 "vs.core/rt-slot-ref"
+leaf clo-9ad10e201b459c25 2 "\x02:sio__"
+leaf clo-9ad10e201b459c25 3 "vs.core/rt-field"
+leaf clo-9ad10e201b459c25 4 "\x02:offset__"
+leaf clo-9ad10e201b459c25 5 "eve.map/SABMAPROOT_ROOT_OFF_OFFSET"
+leaf clo-9ad10e201b459c25 6 "lookup-value"
+leaf clo-9ad10e201b459c25 7 "number?"
+leaf clo-9ad10e201b459c25 8 "vs.core/num-bnot"
+leaf clo-9ad10e201b459c25 9 "vs.core/rt-lng-bits"
+leaf clo-9ad10e201b459c25 10 "vs.core/num-mul"
+leaf clo-9ad10e201b459c25 11 "vs.core/num-add"
+leaf clo-9ad10e201b459c25 12 "mmap/i32"
+leaf clo-9ad10e201b459c25 13 "mmap/load-i32"
+leaf clo-9ad10e201b459c25 14 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-9ad10e201b459c25 15 "eve.deftype-proto.data/ISabpType"
+leaf clo-9ad10e201b459c25 16 "satisfies?"
+leaf clo-9ad10e201b459c25 17 "eve.map/EveHashMap-type-key"
+leaf clo-9ad10e201b459c25 18 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf clo-9ad10e201b459c25 19 "vs.core/rt-ptab-call1"
+leaf clo-9ad10e201b459c25 20 "vs.core/num-equals"
+leaf clo-9ad10e201b459c25 21 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-9ad10e201b459c25 22 "eve.map/retire-tree-diff!"
+leaf clo-9ad10e201b459c25 23 "eve.map/NIL_OFFSET"
+leaf clo-9ad10e201b459c25 24 "vs.core/num-not-equals"
+leaf clo-9ad10e201b459c25 25 "eve.map/free-hamt-node!"
+leaf clo-9ad10e201b459c25 26 "eve.slab-io/domains"
+leaf clo-9ad10e201b459c25 27 "deref"
+leaf clo-9ad10e201b459c25 28 "nth"
+leaf clo-9ad10e201b459c25 29 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-9ad10e201b459c25 30 "eve.deftype-proto.alloc/-sio-free!"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

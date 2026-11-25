@@ -1,17 +1,13 @@
 vs-record 1
 name eve.flat.chunk/->MetaVal
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:1fa64c862854e582c731cea7f2db7dbecc802b653fd65da916b105a0fcf4aeb5 278
-order 1009106
-module fn fn.wasm sha256:4e5abab2feed41e4474b5574374fc948fafebcb547500b188c6ef202607916d0 518 kind=1 arity=66
-module clo-ed8cf09e379d0702 clo-ed8cf09e379d0702.wasm sha256:b6cc28da0004c8b90a1e56571d7212107f1250031858972cc0a27244c51a1919 390 kind=1 cid=clo-ed8cf09e379d0702 capc=0 argc=1 arity=65
+span sha256:22ea0f06b8519452e2a6dfa066a9fbda268448ebe8b166355f3aa8d84dd860df 951
+order 1000000
+module fn fn.wasm sha256:0e648c199e7c935d852753a060251728d7b7441f1a01e2020a711652184d4c8b 644 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/MetaVal--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--249236041"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-leaf clo-ed8cf09e379d0702 0 "\x02:inner"
-leaf clo-ed8cf09e379d0702 1 "vs.core/prog-h-raw-get"
-leaf clo-ed8cf09e379d0702 2 "pr-str"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

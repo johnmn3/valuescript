@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bytes/join
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:45298ce91b0af5fdc7b01f169f35b707b64f839a6d2de8f1e18398fe1b6cb72c 277
-module meta meta.wasm sha256:1b299867918bae6355653cb9f7d99532aaf7e5b4c721daf6329cf6dd8d9f74be 896 kind=0
-module fn fn.wasm sha256:c8595516f1441827a039179c4d62c55b889e2c88c86effb8ba72554cdf613ed4 404 kind=1 arity=65
+module meta meta.wasm sha256:c6947d065f5f3c0178941495ee36296f095b154f2faee32c2028986c21fc8c89 974 kind=0
+module fn fn.wasm sha256:5f44f7cabd946d7cef205142bb59760f83ab97a5c17d873381e702204d492193 526 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/join"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-4356fe571a3d0897"
 leaf fn 1 "reduce"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Float/__form32
 source src/java/lang/Float.vs
 span sha256:7a5f543188c9ffb8454c1940dfeefc571cf06cf1de3e7b90d74efcc44e6ef515 187
-module meta meta.wasm sha256:cd1670d005aa39500095b88de25360b7769347506b25d180e208e623cff11f7a 592 kind=0
+module meta meta.wasm sha256:6fe9fbc213631d5c5522eb03a546786f82ca4d51aa6ebdefb8352c270db89e59 694 kind=0
 leaf meta 0 "java.lang.Float"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Number"
@@ -14,5 +14,5 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "vs.interop/register-class!"
 inline java.lang.Float/float-cast!
 inline java.lang.Float/parseFloat
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

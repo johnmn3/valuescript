@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d993afbc8031da6e
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-d993afbc8031da6e clo-d993afbc8031da6e.wasm sha256:f766bb281609c7afc6f218856868ecd8f62040aeb17a6b20d215763cda81dd52 471 kind=1 cid=clo-d993afbc8031da6e capc=0 argc=1 arity=65
+leaf clo-d993afbc8031da6e 0 "\x02:tkey"
+leaf clo-d993afbc8031da6e 1 "vs.core/prog-h-raw-get"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

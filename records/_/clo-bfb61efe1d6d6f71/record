@@ -1,0 +1,10 @@
+vs-record 1
+name clo-bfb61efe1d6d6f71
+source vendor/eve/src/eve/atom.cljc
+span sha256:72b923a45b8fd8b845350c5e7e15177eca494b560329d810629a490bcc85a180 159
+module clo-bfb61efe1d6d6f71 clo-bfb61efe1d6d6f71.wasm sha256:ee1644a4345a9ffbc4f5c0207a779cd84a55d14eaa5227d2109ade6ce05860cf 1360 kind=1 cid=clo-bfb61efe1d6d6f71 capc=0 argc=2 arity=66
+leaf clo-bfb61efe1d6d6f71 0 "vs.core/rt-lng-bits"
+leaf clo-bfb61efe1d6d6f71 1 "vs.core/num-umul-int"
+leaf clo-bfb61efe1d6d6f71 2 "vs.core/num-bnot"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

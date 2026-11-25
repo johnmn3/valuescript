@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c019333b6d42d97f
+source vendor/eve/src/eve/type_readers.cljc
+span sha256:79656c36ae93da113dfe3efff27f7e240707d849d20d61b1ad68e350bbbcd8ce 499
+module clo-c019333b6d42d97f clo-c019333b6d42d97f.wasm sha256:69f0288bfdef315f1810e265b856cd88efbf6517e8d4c07a2f973a577e191fa0 505 kind=1 cid=clo-c019333b6d42d97f capc=1 argc=1 arity=66
+leaf clo-c019333b6d42d97f 0 "pr-str"
+leaf clo-c019333b6d42d97f 1 " "
+leaf clo-c019333b6d42d97f 2 "get"
+leaf clo-c019333b6d42d97f 3 "str"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

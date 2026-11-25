@@ -1,0 +1,15 @@
+vs-record 1
+name clo-71a9a269cc6c7008
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-71a9a269cc6c7008 clo-71a9a269cc6c7008.wasm sha256:e8b4b6511088502149c838fd3a44d202a38747f8d7222dedf4d7bb650f2a735c 979 kind=1 cid=clo-71a9a269cc6c7008 capc=0 argc=1 arity=65
+leaf clo-71a9a269cc6c7008 0 "\x02:vs-lay-1936406032"
+leaf clo-71a9a269cc6c7008 1 "vs.core/rt-slot-ref"
+leaf clo-71a9a269cc6c7008 2 "\x02:sio__"
+leaf clo-71a9a269cc6c7008 3 "vs.core/rt-field"
+leaf clo-71a9a269cc6c7008 4 "\x02:offset__"
+leaf clo-71a9a269cc6c7008 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-71a9a269cc6c7008 6 "clo-04fd23477df4aff9"
+leaf clo-71a9a269cc6c7008 7 "eve.digest/root-hash"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

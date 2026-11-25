@@ -1,0 +1,10 @@
+vs-record 1
+name clo-83f150098e03dc71
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:5323305f6c9b72b325dccb768dfb7dfd98f74e2e1dbd58f18f181a82f5d46116 207
+module clo-83f150098e03dc71 clo-83f150098e03dc71.wasm sha256:6948447554b8c199f1e0169d172b21ecac019e49668625eddf7cd83e79be2b2e 539 kind=1 cid=clo-83f150098e03dc71 capc=2 argc=1 arity=67
+leaf clo-83f150098e03dc71 0 "-field-map"
+leaf clo-83f150098e03dc71 1 "get"
+leaf clo-83f150098e03dc71 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

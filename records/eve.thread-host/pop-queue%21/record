@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/pop-queue!
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:676c5fa0674aea32606cd69d3e533ca8403d6fdc0af6412c0aaf5ba6a1f04d85 309
-module meta meta.wasm sha256:7cca57c24c6f94664d443555350b79b758cc904164648d438eda8297352528a9 912 kind=0
-module fn fn.wasm sha256:fab60694baf3c245f3e8da03efbe7ecc8619c1ce061e0445e401d1a5de32efa5 584 kind=1 arity=65
+module meta meta.wasm sha256:27ab1fa72f138d7ea65c64ae66af7c81b56996f20222dc56f6b268459b2fc3f5 990 kind=0
+module fn fn.wasm sha256:83b630f185976f6208f6d9b13dde61cac86aa12f586db798a144a7a1df588c2f 706 kind=1 arity=65
 leaf meta 0 "eve.thread-host/pop-queue!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 4 "vs.core/rt-win-q2"
 leaf fn 5 "clo-2d932b7595bd93eb"
 leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
 leaf fn 7 "deref"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

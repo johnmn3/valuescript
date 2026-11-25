@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/typed-aset!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:8145d18232b9920d63258be1d7814a0672ab5fda24aac5330b419a3413d35408 54
-module meta meta.wasm sha256:4ad80d933936a6376421ab8fc88856a162461f4a43716bc231f0315c305026a5 699 kind=0
-module fn fn.wasm sha256:24043013608b4a36fbddcc1f169d92eb3ee528cc3fdaf7ba0d8bb2689deb8f74 453 kind=1 arity=68
+module meta meta.wasm sha256:581ec2a8c8c09f8626714826de18d661e78f0385468b87c079ffbbd666b0e838 777 kind=0
+module fn fn.wasm sha256:a76a73c787caa5c82b6ebe64cf66f63f4b4334e818c4c06a2b8a00f0289099ed 687 kind=1 arity=68
 leaf meta 0 "eve.encoding/typed-aset!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 2 "zipmap"
 leaf fn 3 "ex-info"
 leaf fn 4 "throw-error"
 inline eve.encoding/throw-unsupported
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

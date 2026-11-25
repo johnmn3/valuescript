@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/unpack
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:f324f779e17ed780d160ec4efb83d87171be5065bbc8d6408a836808e0aaa6f2 320
-module meta meta.wasm sha256:f616866f3dfda0e5f269d99b5a78fdd1bfd028dc0c062aee628e95b8d3454126 782 kind=0
-module fn fn.wasm sha256:e44e91dc9052f95ea0b46b6b7a386190f065b07e659305d02582293acd82c4f7 2124 kind=1 arity=65
+module meta meta.wasm sha256:cfe767f6cc1ded1a0ade7ed65fd0892678162d8b790a25d9645453df47e1683e 860 kind=0
+module fn fn.wasm sha256:ad7245ffab686992a2e05c22b8210183bfebbf928c88e337f5ca84c6782c94ff 2222 kind=1 arity=65
 leaf meta 0 "eve.net.ed25519/unpack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 19 "identity"
 inline eve.net.ed25519/fsub
 inline eve.net.ed25519/unpack-neg
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

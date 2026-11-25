@@ -1,0 +1,20 @@
+vs-record 1
+name clo-0819f21ae6a87e5f
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-0819f21ae6a87e5f clo-0819f21ae6a87e5f.wasm sha256:cdbd6f3689327b06b467e83ac70164d362fa3475ad5c4f9c439f3cdefe9aac16 1116 kind=1 cid=clo-0819f21ae6a87e5f capc=0 argc=2 arity=66
+leaf clo-0819f21ae6a87e5f 0 "\x02:vs-type"
+leaf clo-0819f21ae6a87e5f 1 "java.lang.NullPointerException"
+leaf clo-0819f21ae6a87e5f 2 "\x02:message"
+leaf clo-0819f21ae6a87e5f 3 "Cannot invoke \"String.isEmpty()\" because \"str\" is null"
+leaf clo-0819f21ae6a87e5f 4 "\x02:cause"
+leaf clo-0819f21ae6a87e5f 5 "vs.core/rt-kvmap-own"
+leaf clo-0819f21ae6a87e5f 6 "throw-error"
+leaf clo-0819f21ae6a87e5f 7 "string?"
+leaf clo-0819f21ae6a87e5f 8 "str"
+leaf clo-0819f21ae6a87e5f 9 "class "
+leaf clo-0819f21ae6a87e5f 10 "vs.interop/class-name-of"
+leaf clo-0819f21ae6a87e5f 11 " cannot be cast to class java.lang.String"
+leaf clo-0819f21ae6a87e5f 12 "java.lang.ClassCastException"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

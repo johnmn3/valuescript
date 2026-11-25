@@ -3,12 +3,7 @@ name vs.interop/-jinvoke
 source src/vs/interop.vs
 span sha256:39eb4dba4db8aa3ee1be136b3a831be93e0fb8fb2192c7759ad09392dc25cd93 246
 order 1000000
-module fn fn.wasm sha256:5742d5d6f69d3a930a13a3b49bce59d0197727e3f63de722ecb1b17b87f470bd 1374 kind=1 arity=66
-module clo-2ba1e7c01a04aa88 clo-2ba1e7c01a04aa88.wasm sha256:a67441776b7e365f4e318a078edb7ab2cc11df69ace406bf89bcbb63269c6115 486 kind=1 cid=clo-2ba1e7c01a04aa88 capc=0 argc=2 arity=66
-module clo-3693d33367720bfe clo-3693d33367720bfe.wasm sha256:e087ecbfda804d162f824dd8317050dee9976dbb0c281eb7dad9b69fcbe09cc8 494 kind=1 cid=clo-3693d33367720bfe capc=0 argc=3 arity=67
-module clo-f66aa7bed540713c clo-f66aa7bed540713c.wasm sha256:06b2fbb4872bd4f3cbe55550dcc75819d281685d13c6039a2c132e4ed59a61fd 812 kind=1 cid=clo-f66aa7bed540713c capc=0 argc=2 arity=66
-module clo-e5a2efa681a5003d clo-e5a2efa681a5003d.wasm sha256:e7ff12ad48968856af24af2d864f122c16cceca8275d3c761ce8d21df43519e6 845 kind=1 cid=clo-e5a2efa681a5003d capc=0 argc=1 arity=65
-module clo-2038f3ac7f43acb6 clo-2038f3ac7f43acb6.wasm sha256:b106d31b84b7131ada07b33f426bfa89236ac33bf8e749cfc75dd3f365c04c17 1566 kind=1 cid=clo-2038f3ac7f43acb6 capc=0 argc=1 arity=65
+module fn fn.wasm sha256:9154ab423bc177ef0b94d45319e6d961c3a1dd036e7f5bffb997feee41064225 1499 kind=1 arity=66
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "clojure.lang.IFn"
 leaf fn 2 "values-equal"
@@ -28,38 +23,5 @@ leaf fn 15 "\x02:cause"
 leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "throw-error"
 leaf fn 18 "apply"
-leaf clo-2ba1e7c01a04aa88 0 "vs.core/rt-tuple?"
-leaf clo-2ba1e7c01a04aa88 1 "nth"
-leaf clo-2ba1e7c01a04aa88 2 "vs.interop/-jinvoke"
-leaf clo-3693d33367720bfe 0 "vs.core/rt-tuple?"
-leaf clo-3693d33367720bfe 1 "nth"
-leaf clo-3693d33367720bfe 2 "vs.interop/-jinvoke"
-leaf clo-f66aa7bed540713c 0 "vs.interop/class-name-of"
-leaf clo-f66aa7bed540713c 1 "values-equal"
-leaf clo-f66aa7bed540713c 2 "vs.interop/linearize"
-leaf clo-f66aa7bed540713c 3 "empty?"
-leaf clo-f66aa7bed540713c 4 "first"
-leaf clo-f66aa7bed540713c 5 "rest"
-leaf clo-e5a2efa681a5003d 0 "vs.interop/class-name-of"
-leaf clo-e5a2efa681a5003d 1 "clojure.lang.IPersistentMap"
-leaf clo-e5a2efa681a5003d 2 "values-equal"
-leaf clo-e5a2efa681a5003d 3 "vs.interop/linearize"
-leaf clo-e5a2efa681a5003d 4 "empty?"
-leaf clo-e5a2efa681a5003d 5 "first"
-leaf clo-e5a2efa681a5003d 6 "rest"
-leaf clo-2038f3ac7f43acb6 0 "vs.interop/class-name-of"
-leaf clo-2038f3ac7f43acb6 1 "clojure.lang.Seqable"
-leaf clo-2038f3ac7f43acb6 2 "values-equal"
-leaf clo-2038f3ac7f43acb6 3 "vs.interop/linearize"
-leaf clo-2038f3ac7f43acb6 4 "empty?"
-leaf clo-2038f3ac7f43acb6 5 "first"
-leaf clo-2038f3ac7f43acb6 6 "rest"
-leaf clo-2038f3ac7f43acb6 7 "seq"
-leaf clo-2038f3ac7f43acb6 8 "vs.interop/-own-method"
-leaf clo-2038f3ac7f43acb6 9 "identical?"
-leaf clo-2038f3ac7f43acb6 10 "next"
-leaf clo-2038f3ac7f43acb6 11 "conj"
-leaf clo-2038f3ac7f43acb6 12 "vs.core/rt-supersede"
-leaf clo-2038f3ac7f43acb6 13 "vec"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

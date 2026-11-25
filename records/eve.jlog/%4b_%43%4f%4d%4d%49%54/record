@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/K_COMMIT
+source vendor/eve/src/eve/jlog.cljc
+span sha256:169b3e0144e85e483d4b33857c3e6886e3d64d38ab1aa1b8ac9749c9e80b1d91 24
+module value value.wasm sha256:f8c4487339f84aba18538acbff0a1e0674cf3acc2bd626f917bc48486c0ed096 455 kind=2
+module meta meta.wasm sha256:5be6764a022afe79d874f24e83ed84ff4b0d7d7a2e2e2dd986b2f3c3d37b5ac3 680 kind=0
+leaf value 0 "eve.jlog/K_COMMIT"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/K_COMMIT"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01K_COMMIT"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

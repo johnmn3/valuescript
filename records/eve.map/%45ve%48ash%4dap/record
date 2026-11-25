@@ -1,9 +1,9 @@
 vs-record 1
 name eve.map/EveHashMap
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
-module value value.wasm sha256:d13de85dbd482ce4005368c41977db529320a89523b45e47b68e508f5026415e 410 kind=2
-module meta meta.wasm sha256:1ee45bdc96410e5c120fe45cd9774b03ae91df69d78d478da7eb3d135d17a5e5 405 kind=0
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module value value.wasm sha256:e576406dd4ac918cb01c57a926414b780ab8067833f57f676652f459c5cdf3dc 488 kind=2
+module meta meta.wasm sha256:15e406652b23f5a9e41b9f6bb6162b37690576c73e2014d640de7f5b2bcb9f21 483 kind=0
 leaf value 0 "eve.map/EveHashMap"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -15,7 +15,6 @@ inline eve.core/-assoc
 inline eve.core/-hash
 inline eve.core/nth
 inline eve.core/reduce-kv
-inline eve.core/seq
 inline eve.core/sequential?
 inline eve.map/EveHashMap--vs-new
 inline eve.map/hamt-get
@@ -23,5 +22,5 @@ inline eve.map/root-digest-verdict
 inline eve.map/serialize-key-bytes
 inline eve.map/serialize-val-bytes
 inline eve.vec/eve-vector?
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

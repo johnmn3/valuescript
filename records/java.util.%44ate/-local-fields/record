@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Date/-local-fields
 source src/java/util/Date.vs
 span sha256:3e79ef58503c9c24107145af6fe6bfafd30a8af348af4b93697c8e0efabe52a3 171
-order 1006743
-module fn fn.wasm sha256:ef535a93d37818a978563aa0a38c57e7ac531b79df4825b2f11ce9b0d49bd329 2114 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:0813bfe40b1982532d44e92c5e561c4327473f4d3ab80fd69b5d1ddea7915113 2212 kind=1 arity=65
 leaf fn 0 "\x02:millis"
 leaf fn 1 "get"
 leaf fn 2 "java.util.TimeZone/-default"
@@ -32,4 +32,4 @@ leaf fn 24 "\x02:names"
 leaf fn 25 "java.util.TimeZone/-in-dst?"
 leaf fn 26 "java.util.TimeZone/-fields"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

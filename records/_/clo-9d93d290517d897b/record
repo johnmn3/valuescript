@@ -2,7 +2,6 @@ vs-record 1
 name clo-9d93d290517d897b
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-order 25
 module clo-9d93d290517d897b clo-9d93d290517d897b.wasm sha256:41341c1b306f5d76cddb00b52068ce906cf72f20582e59cf46d539abbcb6ab29 611 kind=1 cid=clo-9d93d290517d897b capc=0 argc=1 arity=65
 leaf clo-9d93d290517d897b 0 "clo-0b866db043babd10"
 leaf clo-9d93d290517d897b 1 "\x02:state"
@@ -11,4 +10,4 @@ leaf clo-9d93d290517d897b 3 "deref"
 leaf clo-9d93d290517d897b 4 "java.util.AbstractMap/-entries"
 leaf clo-9d93d290517d897b 5 "reduce"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

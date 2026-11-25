@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/off-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5007e88a0f32f4e3a52d961158e488ce251f5acbb250ab7e6cfbced21bcf2b65 79
-module meta meta.wasm sha256:cd865508c55d6c562f5bc165e0d7ae2fcee62cb2930dfcd3ba5546727df7f78e 852 kind=0
-module fn fn.wasm sha256:21ec79c20aec24efe3ff3298b76d0f00ac23dd3c5a4df6ad71121dbd17734830 1461 kind=1 arity=67
+module meta meta.wasm sha256:bbf4203e7bb104d34745908de57b30d8599d008f348509e96a45c7a46ff3a297 930 kind=0
+module fn fn.wasm sha256:f07aca36abb47158deb01cc4bf846cbe4aa06df1e27eb7ba13dcf71881bf5311 5514 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/off-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,9 +25,13 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "eve.flat-io/u32"
-leaf fn 2 "eve.flat-io/u16"
-leaf fn 3 "vs.core/num-ulong"
-leaf fn 4 "vs.core/num-long"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 1 "binary-ubyte"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/num-inc"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "vs.core/num-long"
+inline eve.flat-io/u16
+inline eve.flat-io/u32
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,8 +1,7 @@
 vs-record 1
 name clo-7615c6d7b58ce65d
 source vendor/eve/src/eve/atom.cljc
-span sha256:dcf5d958cd0fceb88f189b35255d756d0d75d58561d4e8a9754b2cdbc3cad9dd 379
-order 1006469
+span sha256:aecbc5133e47b3761136d59475193758d5ba4b1d632372e1e2ca300da77ffe28 805
 module clo-7615c6d7b58ce65d clo-7615c6d7b58ce65d.wasm sha256:5f861b2fd0460576b6ea08cdbb0a9ffbb713839db23a921cc333109a3d601a08 1516 kind=1 cid=clo-7615c6d7b58ce65d capc=1 argc=0 arity=65
 leaf clo-7615c6d7b58ce65d 0 "vs.core/rt-lng-bits"
 leaf clo-7615c6d7b58ce65d 1 "vs.core/num-add"
@@ -11,4 +10,4 @@ leaf clo-7615c6d7b58ce65d 3 "mmap/i32"
 leaf clo-7615c6d7b58ce65d 4 "mmap/i32!"
 leaf clo-7615c6d7b58ce65d 5 "mmap/store-i32!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

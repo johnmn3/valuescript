@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.String/substring*
 source src/java/lang/String.vs
 span sha256:bdf3ad24dd14a42541ba0f961e73692630613fa0e5a5b119cf985c8a59bbd91b 393
-order 1007513
-module fn fn.wasm sha256:9ab1402bae76e00fb8870684a5cc688602251c0f6284382d1fd1aef3d321cc14 409 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:afe3269b07e6b7a55429f3472af68091a734607c397bd9d4172610fb4135fc69 2351 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:a09604b60a897870d69e0896932ea17752428c55105842d7754ef60300bd3e8a 534 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:207665356e8b6369f118ea347ffa817d41e22ccd1c4d13c9fac8f6b83b68d383 2510 kind=1 arity=67
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "java.lang.String/substring*"
@@ -34,5 +34,5 @@ leaf fn.1 22 "conj"
 leaf fn.1 23 "vs.core/rt-supersede"
 leaf fn.1 24 "map"
 leaf fn.1 25 "apply"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-43c36020bea1f415
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-43c36020bea1f415 clo-43c36020bea1f415.wasm sha256:bf54832d96e6cfaafd273b9254624ed59e99646ac82b61754ee1f5fed6c7d0e2 1355 kind=1 cid=clo-43c36020bea1f415 capc=0 argc=2 arity=66
+leaf clo-43c36020bea1f415 0 "map?"
+leaf clo-43c36020bea1f415 1 "\x02:vs-type"
+leaf clo-43c36020bea1f415 2 "get"
+leaf clo-43c36020bea1f415 3 "java.lang.Class"
+leaf clo-43c36020bea1f415 4 "values-equal"
+leaf clo-43c36020bea1f415 5 "\x02:name"
+leaf clo-43c36020bea1f415 6 "vs.interop/class-name-of"
+leaf clo-43c36020bea1f415 7 "vs.interop/linearize"
+leaf clo-43c36020bea1f415 8 "empty?"
+leaf clo-43c36020bea1f415 9 "first"
+leaf clo-43c36020bea1f415 10 "rest"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

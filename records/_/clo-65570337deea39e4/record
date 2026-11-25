@@ -1,0 +1,8 @@
+vs-record 1
+name clo-65570337deea39e4
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-65570337deea39e4 clo-65570337deea39e4.wasm sha256:71e9881f8ba2b8837de819a8c1fff958806941384507d8cbf4638b1b0750e29a 511 kind=1 cid=clo-65570337deea39e4 capc=1 argc=1 arity=66
+leaf clo-65570337deea39e4 0 "eve.deftype-proto.vocab/user-provides-protocol?"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -3,7 +3,7 @@ name vs.interop/for-name
 source src/vs/interop.vs
 span sha256:7a0a5e41b229c3d47b386aa6a3fe3dc09cdcbfaaf6cd41acb2a74785fc7b5d5f 696
 order 1000000
-module fn fn.wasm sha256:fe2f0e73b07bf3b4f48c881cb5389220df73db98029ad384636f0408c487beff 1795 kind=1 arity=65
+module fn fn.wasm sha256:d55b4121537f09ddffe70277538acb63b03341f7f1bc645e139a145838c895d6 1893 kind=1 arity=65
 leaf fn 0 "java.lang.NullPointerException"
 leaf fn 1 ""
 leaf fn 2 "vs.interop/throw!"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/rt-kvmap-own"
 leaf fn 17 "java.lang.ClassNotFoundException"
 leaf fn 18 "str"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

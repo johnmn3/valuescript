@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/materialize-row
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:984a9eb0594a79e6bdcd55ad3f506d0dcfaa3ef8d291c73686d55bc6154b7a12 160
-module meta meta.wasm sha256:d19117cda980485c90bc27ebb6deeb1e1e93788c06099cef6f3f02d8a7298b20 923 kind=0
-module value value.wasm sha256:16636c8367c0e1c6c86fee49d52207c7c7cc514a937cd11d571b7f85fc9b3f38 404 kind=2
-module meta.1 meta.1.wasm sha256:e3b0b9cbca38bd7a4b8eac10d454c35cef083cc81aeb3391190d483b2a306657 634 kind=0
-module fn fn.wasm sha256:53a0bd72ecd43f37a32f04e226c1d6787226ff1e76b18494c96f7c721d9aec61 1401 kind=1 arity=67
+module meta meta.wasm sha256:3690a0cdace908ba3f7329d788f483e1eafd475b8edc08adc74f76505ea4c9f5 1001 kind=0
+module value value.wasm sha256:b4eb9a42212e349d3024eda2703cfd43cd0a8a5935a525b55e012d7e98d8e1bb 482 kind=2
+module meta.1 meta.1.wasm sha256:b9dafa194399ff623fda98f1e788d5832ff2dc1f4b3e4e16c4848bc7403d772b 712 kind=0
+module fn fn.wasm sha256:fa34b3c9cd659e6893fb5de999aeff8fef496dbdd1d4b4c927814da4b7e01381 1602 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/materialize-row"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,5 +48,5 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "eve.flat.chunk/row-entries"
 leaf fn 5 "into"
 leaf fn 6 "vs.core/num-long"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

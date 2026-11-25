@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/cached-arith
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:a691f5cab511af977e7afee811a3023b19d186ae21444bda770f85d962bb95b6 705
-module meta meta.wasm sha256:add474e26811f6efa5861296df5b48b1bea75d26647dcc9f7c5aabd685663658 842 kind=0
-module fn fn.wasm sha256:037f1be5fbd0d78c2746f913a4dc5f7d8f96e32fa47f886a0ea5b96fc7f471e7 734 kind=1 arity=65
+module meta meta.wasm sha256:563a523543ffd93f9ab0a4ff842bedcdc53a7c00244a4a9b359b894ec8814a4c 920 kind=0
+module fn fn.wasm sha256:33fb32f9cd9035b5d8aa607457356e0807a871363bd54ce851d659458d5fe278 876 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/cached-arith"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,5 @@ leaf fn 10 "\x02:modinv"
 leaf fn 11 "eve.net.bignum/modinv"
 leaf fn 12 "make-fn-value"
 leaf fn 13 "vs.core/rt-kvmap-own"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

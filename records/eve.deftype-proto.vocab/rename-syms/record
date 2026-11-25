@@ -2,22 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/rename-syms
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:c27b416af2c5274d7de2c71bf6da59a6800c82f60fe8e420ca1ea44605b60e1c 614
-module meta meta.wasm sha256:9896360731f3db64b91eef58a775d292a0e04c488741c90b88bed324f3e69443 847 kind=0
+module meta meta.wasm sha256:9393e679d2bd0fbf8f95aad624c74758a5bc9987a01f82e74a92203954a79a92 925 kind=0
 module fn fn.wasm sha256:ba35925161304edd455ee3abdc62a611d596816f3b96134ccbdcab4b16e09515 1241 kind=1 arity=66
-module clo-44a2b789e4e02359 clo-44a2b789e4e02359.wasm sha256:02e64c61a3d6f5555fb98295350a5ea83bb2ae784ba50256859737ca40842016 537 kind=1 cid=clo-44a2b789e4e02359 capc=1 argc=1 arity=66
-module clo-3f6017aefd6db809 clo-3f6017aefd6db809.wasm sha256:f639b8e7569c2fcdaa4de01daad694b1a532391d64c175d3e40728e1819fdef3 1127 kind=1 cid=clo-3f6017aefd6db809 capc=2 argc=1 arity=67
-module clo-1addbfb9d607347e clo-1addbfb9d607347e.wasm sha256:ffff65501147af7fd39bdece34fbba02e4357ada0dba9a3d68dbb679b40ab01c 530 kind=1 cid=clo-1addbfb9d607347e capc=0 argc=1 arity=65
-module clo-03399b9a05f751b9 clo-03399b9a05f751b9.wasm sha256:f321f02c05e8ee72104d8b1a94155711dd73c4b2c6b5677b69ccfa3470a9e6ad 505 kind=1 cid=clo-03399b9a05f751b9 capc=1 argc=1 arity=66
-module clo-cc5fd07422128ef8 clo-cc5fd07422128ef8.wasm sha256:2549fb886072edb37eaf9f76b27d7193bc5bcbff417ca2bb73d9758d66255316 884 kind=1 cid=clo-cc5fd07422128ef8 capc=0 argc=1 arity=65
-module clo-1f56799b24a9c900 clo-1f56799b24a9c900.wasm sha256:8bc8be3c6e43216a2a93122ae4c723b80a02ab04a5f2146cbd6efa3228c354bc 814 kind=1 cid=clo-1f56799b24a9c900 capc=2 argc=1 arity=67
-module clo-459fa45f80930a60 clo-459fa45f80930a60.wasm sha256:6f7856adaad949bfebb9d10ed3716bbeb29682dd838815780722e1f6bf96912a 535 kind=1 cid=clo-459fa45f80930a60 capc=0 argc=1 arity=65
-module clo-53d3efed394be2f7 clo-53d3efed394be2f7.wasm sha256:bed506630c4b71365a693fb2286ad864c6111f2dd7b5db90de9a40f22e8afc59 613 kind=1 cid=clo-53d3efed394be2f7 capc=4 argc=1 arity=69
-module clo-d4354010332c95e8 clo-d4354010332c95e8.wasm sha256:92a0d264d8fe5cb821b3ba426d9de10411e33c9599a3923329158ec212fd8b96 1044 kind=1 cid=clo-d4354010332c95e8 capc=0 argc=1 arity=65
-module clo-fb035a60fb38fe71 clo-fb035a60fb38fe71.wasm sha256:c6e0219a40d583b160161dc7299cbc52cadbf81e844d03af254207dcc3c3ace1 462 kind=1 cid=clo-fb035a60fb38fe71 capc=0 argc=1 arity=65
-module clo-f1df9736a83fcbb2 clo-f1df9736a83fcbb2.wasm sha256:78707db918db9394010d6d657f54f72e1c71073b0fd68c4a31a687219b539cb5 600 kind=1 cid=clo-f1df9736a83fcbb2 capc=0 argc=2 arity=66
-module clo-bef64ae4609d3eb4 clo-bef64ae4609d3eb4.wasm sha256:b0aac49acf85d868d4568b4c28619c3b7ae69d904dab234a9bac2ee1ccfac50c 499 kind=1 cid=clo-bef64ae4609d3eb4 capc=1 argc=1 arity=66
-module clo-796564c2d1014a51 clo-796564c2d1014a51.wasm sha256:16a00fe96eeb950030dbd5588a206d598cf7920c57c008bbb04819e27da7a3f0 569 kind=1 cid=clo-796564c2d1014a51 capc=1 argc=1 arity=66
-module clo-03992cab06389798 clo-03992cab06389798.wasm sha256:99b8ae574916caa1f4279ca9d53b1b8fdae80e11d14628960855e8ba4585e056 832 kind=1 cid=clo-03992cab06389798 capc=1 argc=3 arity=68
 leaf meta 0 "eve.deftype-proto.vocab/rename-syms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,79 +37,5 @@ leaf fn 12 "map?"
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "clo-796564c2d1014a51"
 leaf fn 15 "into"
-leaf clo-3f6017aefd6db809 0 "\x02:type-io"
-leaf clo-3f6017aefd6db809 1 "get"
-leaf clo-3f6017aefd6db809 2 "identity"
-leaf clo-3f6017aefd6db809 3 "clo-03992cab06389798"
-leaf clo-3f6017aefd6db809 4 "vs.core/rt-kvmap-own"
-leaf clo-3f6017aefd6db809 5 "reduce-kv"
-leaf clo-3f6017aefd6db809 6 "\x02:reader-active?"
-leaf clo-3f6017aefd6db809 7 "assoc-in"
-leaf clo-3f6017aefd6db809 8 "merge"
-leaf clo-3f6017aefd6db809 9 "lookup-value"
-leaf clo-3f6017aefd6db809 10 "update"
-leaf clo-3f6017aefd6db809 11 "\x02:type-key"
-leaf clo-1addbfb9d607347e 0 "\x02:volatile-mutable"
-leaf clo-1addbfb9d607347e 1 "\x02:mutability"
-leaf clo-1addbfb9d607347e 2 "get"
-leaf clo-1addbfb9d607347e 3 "vs.core/num-equals"
-leaf clo-03399b9a05f751b9 0 "eve.deftype-proto/user-provides-protocol?"
-leaf clo-cc5fd07422128ef8 0 "\x02:unsynchronized-mutable"
-leaf clo-cc5fd07422128ef8 1 "zipmap"
-leaf clo-cc5fd07422128ef8 2 "identity"
-leaf clo-cc5fd07422128ef8 3 "\x02:name"
-leaf clo-cc5fd07422128ef8 4 "get"
-leaf clo-cc5fd07422128ef8 5 "symbol"
-leaf clo-cc5fd07422128ef8 6 "\x02:host"
-leaf clo-cc5fd07422128ef8 7 "\x02:type-class"
-leaf clo-cc5fd07422128ef8 8 "vs.core/num-equals"
-leaf clo-cc5fd07422128ef8 9 "\x02:mutable"
-leaf clo-cc5fd07422128ef8 10 "\x02:mutability"
-leaf clo-cc5fd07422128ef8 11 "with-meta"
-leaf clo-1f56799b24a9c900 0 "seq?"
-leaf clo-1f56799b24a9c900 1 "seq-to-map-for-destructuring"
-leaf clo-1f56799b24a9c900 2 "\x02:protocol"
-leaf clo-1f56799b24a9c900 3 "get"
-leaf clo-1f56799b24a9c900 4 "\x02:methods"
-leaf clo-1f56799b24a9c900 5 "clo-f9c18e8f7421386d"
-leaf clo-1f56799b24a9c900 6 "map"
-leaf clo-1f56799b24a9c900 7 "cons"
-leaf clo-459fa45f80930a60 0 "\x01slab-off__"
-leaf clo-459fa45f80930a60 1 "\x02:name"
-leaf clo-459fa45f80930a60 2 "get"
-leaf clo-459fa45f80930a60 3 "symbol"
-leaf clo-459fa45f80930a60 4 "eve.deftype-proto.sio/jvm-emit-field-write"
-leaf clo-53d3efed394be2f7 0 "apply"
-leaf clo-d4354010332c95e8 0 "\x02:host"
-leaf clo-d4354010332c95e8 1 "\x02:type-class"
-leaf clo-d4354010332c95e8 2 "get"
-leaf clo-d4354010332c95e8 3 "vs.core/num-equals"
-leaf clo-d4354010332c95e8 4 "\x02:immutable"
-leaf clo-d4354010332c95e8 5 "\x02:mutability"
-leaf clo-d4354010332c95e8 6 "\x02:eve-type"
-leaf clo-d4354010332c95e8 7 "vs.core/num-not-equals"
-leaf clo-d4354010332c95e8 8 "\x01slab-off__"
-leaf clo-d4354010332c95e8 9 "eve.deftype-proto.sio/jvm-emit-field-read"
-leaf clo-fb035a60fb38fe71 0 "\x02:name"
-leaf clo-fb035a60fb38fe71 1 "get"
-leaf clo-fb035a60fb38fe71 2 "symbol"
-leaf clo-f1df9736a83fcbb2 0 "\x01eve.slab-io\x00write-u8!"
-leaf clo-f1df9736a83fcbb2 1 "list"
-leaf clo-f1df9736a83fcbb2 2 "\x01sio__"
-leaf clo-f1df9736a83fcbb2 3 "\x01slab-off__"
-leaf clo-f1df9736a83fcbb2 4 "vs.core/num-inc"
-leaf clo-f1df9736a83fcbb2 5 "concat"
-leaf clo-f1df9736a83fcbb2 6 "seq"
-leaf clo-bef64ae4609d3eb4 0 "eve.deftype-proto.vocab/rename-syms"
-leaf clo-796564c2d1014a51 0 "nth"
-leaf clo-796564c2d1014a51 1 "eve.deftype-proto.vocab/rename-syms"
-leaf clo-03992cab06389798 0 "\x02:tag"
-leaf clo-03992cab06389798 1 "get"
-leaf clo-03992cab06389798 2 "\x02:type-io"
-leaf clo-03992cab06389798 3 "get-in"
-leaf clo-03992cab06389798 4 "vs.core/num-equals"
-leaf clo-03992cab06389798 5 "\x02:reader-active?"
-leaf clo-03992cab06389798 6 "assoc-in"
-leaf clo-03992cab06389798 7 "assoc"
-layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

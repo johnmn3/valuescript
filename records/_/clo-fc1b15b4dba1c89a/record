@@ -2,7 +2,6 @@ vs-record 1
 name clo-fc1b15b4dba1c89a
 source vendor/eve/src/eve/mem.cljc
 span sha256:d565630fb862155dece3d3b21d58e4425fab85502e48784b1cf917ef77e1c50e 761
-order 1005206
 module clo-fc1b15b4dba1c89a clo-fc1b15b4dba1c89a.wasm sha256:ff0c10b5dd605ebf24d3b1112b92221b5ff4c69dda846f1df7b26a9694daa4aa 1137 kind=1 cid=clo-fc1b15b4dba1c89a capc=2 argc=1 arity=67
 leaf clo-fc1b15b4dba1c89a 0 "vs.core/rt-lng-bits"
 leaf clo-fc1b15b4dba1c89a 1 "vs.core/num-mul"
@@ -11,4 +10,4 @@ leaf clo-fc1b15b4dba1c89a 3 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf clo-fc1b15b4dba1c89a 4 "lookup-value"
 leaf clo-fc1b15b4dba1c89a 5 "vs.core/rt-ptab-call2"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

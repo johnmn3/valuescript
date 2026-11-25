@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/pack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1894b9f2c0aca29de551bd94021a681ef4c1f52e12506f483c605b6f02bca977 472
-module meta meta.wasm sha256:47d42a4358e9cff59bd05c6009e60bb61676e501c19cb83bb008d0533775bef6 910 kind=0
-module fn fn.wasm sha256:70c2c9a38107bfeaf9d59f1edd60d505a877ce1a3ac624139739740e2c20cfbe 2283 kind=1 arity=65
+module meta meta.wasm sha256:89cb72810791efa8ac221d1c965f61967a5d43fa7255bf1c6f87b621bfa93d0b 988 kind=0
+module fn fn.wasm sha256:7e78877ad97b4d06b629cc0e88e914ad97945d80a0989b592130dedc821fe850 2403 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,8 +21,8 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "coll?"
-leaf fn 1 "[B"
-leaf fn 2 "vs.interop/for-name"
+leaf fn 1 "eve.flat.chunk/byte-array-class"
+leaf fn 2 "lookup-value"
 leaf fn 3 "map?"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "get"
@@ -43,4 +43,4 @@ leaf fn 19 "eve.flat.chunk/open"
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/pack-rep
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

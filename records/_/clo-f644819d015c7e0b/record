@@ -1,0 +1,8 @@
+vs-record 1
+name clo-f644819d015c7e0b
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-f644819d015c7e0b clo-f644819d015c7e0b.wasm sha256:84a1b8f54d43c8ee8f1151b7b99a5456b24974d4dd340cecff6078f426188773 433 kind=1 cid=clo-f644819d015c7e0b capc=0 argc=1 arity=65
+leaf clo-f644819d015c7e0b 0 "eve.list/EveList"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

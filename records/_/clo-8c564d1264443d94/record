@@ -1,0 +1,35 @@
+vs-record 1
+name clo-8c564d1264443d94
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-8c564d1264443d94 clo-8c564d1264443d94.wasm sha256:423bf019dd00f1b539cda315ab15234dba767583d93e0abc2cc0e1b36bc3d872 2370 kind=1 cid=clo-8c564d1264443d94 capc=0 argc=2 arity=66
+leaf clo-8c564d1264443d94 0 "string?"
+leaf clo-8c564d1264443d94 1 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-8c564d1264443d94 2 "cs"
+leaf clo-8c564d1264443d94 3 "\" is null"
+leaf clo-8c564d1264443d94 4 "str"
+leaf clo-8c564d1264443d94 5 "\x02:vs-type"
+leaf clo-8c564d1264443d94 6 "java.lang.NullPointerException"
+leaf clo-8c564d1264443d94 7 "\x02:message"
+leaf clo-8c564d1264443d94 8 "\x02:cause"
+leaf clo-8c564d1264443d94 9 "vs.core/rt-kvmap-own"
+leaf clo-8c564d1264443d94 10 "throw-error"
+leaf clo-8c564d1264443d94 11 "map?"
+leaf clo-8c564d1264443d94 12 "get"
+leaf clo-8c564d1264443d94 13 "some?"
+leaf clo-8c564d1264443d94 14 "java.lang.CharSequence"
+leaf clo-8c564d1264443d94 15 "java.lang.Class"
+leaf clo-8c564d1264443d94 16 "values-equal"
+leaf clo-8c564d1264443d94 17 "\x02:name"
+leaf clo-8c564d1264443d94 18 "vs.interop/class-name-of"
+leaf clo-8c564d1264443d94 19 "vs.interop/linearize"
+leaf clo-8c564d1264443d94 20 "empty?"
+leaf clo-8c564d1264443d94 21 "first"
+leaf clo-8c564d1264443d94 22 "rest"
+leaf clo-8c564d1264443d94 23 "toString"
+leaf clo-8c564d1264443d94 24 "vs.interop/invoke"
+leaf clo-8c564d1264443d94 25 "class "
+leaf clo-8c564d1264443d94 26 " cannot be cast to class java.lang.String"
+leaf clo-8c564d1264443d94 27 "java.lang.ClassCastException"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,8 +2,8 @@ vs-record 1
 name eve.process/on-process-exit!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:ece5cc6b5fb6712338e7f6365f736c72952a342ababc99b729ed767d5b479c4c 31
-module meta meta.wasm sha256:29786dcacc1f9f89158d19aeda1e1329348035d743a2038900a202a2b409da39 652 kind=0
-module fn fn.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 arity=65
+module meta meta.wasm sha256:11271699a22420221d90553d86b70d0da295e8d676d4bf21c9a40f4a6a794d8e 731 kind=0
+module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65
 leaf meta 0 "eve.process/on-process-exit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,5 +17,5 @@ leaf meta 9 "\x01f"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

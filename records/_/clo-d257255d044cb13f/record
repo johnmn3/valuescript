@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d257255d044cb13f
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:f4882f9ef2f9cbdebd30c8e95f432bf07ad29bdfcb3bedb895acece2aad7d405 137
+module clo-d257255d044cb13f clo-d257255d044cb13f.wasm sha256:8032bbe7bacab1f2747e2608f2ea944a525a1dd0161d8c3d54bbfc77aa7c21a4 446 kind=1 cid=clo-d257255d044cb13f capc=0 argc=1 arity=65
+leaf clo-d257255d044cb13f 0 "char"
+leaf clo-d257255d044cb13f 1 "str"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

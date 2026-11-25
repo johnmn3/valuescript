@@ -1,0 +1,13 @@
+vs-record 1
+name clo-9c20319d1060fc3e
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-9c20319d1060fc3e clo-9c20319d1060fc3e.wasm sha256:dbc9257d0c23e0118cf6e8c22f3671a1e3723263a408759a645f4418d4bd92a6 596 kind=1 cid=clo-9c20319d1060fc3e capc=0 argc=1 arity=65
+leaf clo-9c20319d1060fc3e 0 "\x02:v"
+leaf clo-9c20319d1060fc3e 1 "vs.core/prog-h-raw-get"
+leaf clo-9c20319d1060fc3e 2 "vs.core/prog-h-cell-get"
+leaf clo-9c20319d1060fc3e 3 "eve.core/ICounted--vs-t--count"
+leaf clo-9c20319d1060fc3e 4 "lookup-value"
+leaf clo-9c20319d1060fc3e 5 "vs.core/rt-ptab-call1"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

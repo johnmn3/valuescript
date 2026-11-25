@@ -1,0 +1,11 @@
+vs-record 1
+name clo-86c15b49f0c6cb1d
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-86c15b49f0c6cb1d clo-86c15b49f0c6cb1d.wasm sha256:acff396b0f46b6d5aa1cd8b2ebc0191856be145145f6b66105c571c76025ba7a 650 kind=1 cid=clo-86c15b49f0c6cb1d capc=0 argc=1 arity=65
+leaf clo-86c15b49f0c6cb1d 0 "\x02:vs-lay--965737891"
+leaf clo-86c15b49f0c6cb1d 1 "vs.core/rt-slot-ref"
+leaf clo-86c15b49f0c6cb1d 2 "\x02:registry-cache"
+leaf clo-86c15b49f0c6cb1d 3 "vs.core/rt-field"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

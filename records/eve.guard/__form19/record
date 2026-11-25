@@ -1,0 +1,10 @@
+vs-record 1
+name eve.guard/__form19
+source vendor/eve/src/eve/guard.clj
+span sha256:51cfc981c8ee2c1a9c0cc37680bfc69f60726b4b55295877448c4ab8735bde88 27
+module meta meta.wasm sha256:48791abf2dde770abdcb88d0899fde823867e179d8b6ae7ee61d7abe9d2a43e1 493 kind=0
+leaf meta 0 "eve.guard/unwrap"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "eve.deftype-proto.data/register-unwrap!"
+layout value
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

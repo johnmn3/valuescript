@@ -2,8 +2,8 @@ vs-record 1
 name java.util.TimeZone/-offset-text
 source src/java/util/TimeZone.vs
 span sha256:f7c0da29338592f3cb0cefa18bbefafcbbeee6e7f8f09c9d80583ecb0f40112a 248
-order 1006716
-module fn fn.wasm sha256:77aab993a734355ffe66c54ac1427ef1c614114b7a833edf3d7d737ffdcae875 1543 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:bd4af4698b8dc85c06a03a569786b89d7d0c6c8b57ba22f18ef07930af6fd3da 1641 kind=1 arity=65
 leaf fn 0 "number-negative?"
 leaf fn 1 "-"
 leaf fn 2 "+"
@@ -15,4 +15,4 @@ leaf fn 7 "count"
 leaf fn 8 "0"
 leaf fn 9 "mod"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

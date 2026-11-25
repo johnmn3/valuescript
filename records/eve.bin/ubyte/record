@@ -1,0 +1,68 @@
+vs-record 1
+name eve.bin/ubyte
+source vendor/eve/src/eve/bin.cljc
+span sha256:26b5fda8224a5619510188cc2e53078c1c4298a492f852a7e315d93f2ca47e41 294
+module meta meta.wasm sha256:e6e64b1048b124b8583f787b0af10e9d7321cb377808744fbe7d8b20531bf138 844 kind=0
+module value value.wasm sha256:f2e7f11d8908cfff6f6e24fd71dc88c78c173254ba4bcf4edcca54059ba123b9 465 kind=2
+module meta.1 meta.1.wasm sha256:4a5d37bb4a720b148e278bdf820b0b0772ecd6c4aeda83af246f0ebfe4b03f65 678 kind=0
+module fn fn.wasm sha256:7f4528c3af3ff4d893d49f095df3b5d75118c84ccc892719ddbdcd77b68326b9 3440 kind=1 arity=66
+leaf meta 0 "eve.bin/ubyte"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ubyte"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The byte at index i of binary b, unsigned 0..255 (`nth` reads it signed)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01i"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf value 0 "eve.bin/ubyte"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta.1 0 "eve.bin/ubyte"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.bin"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01ubyte"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:declared"
+leaf meta.1 9 "zipmap"
+leaf meta.1 10 "merge"
+leaf meta.1 11 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "\x02:vs-lay-1414753326"
+leaf fn 2 "vs.core/rt-slot-ref"
+leaf fn 3 "\x02:n"
+leaf fn 4 "vs.core/rt-field"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "\x02:off"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "\x02:c"
+leaf fn 9 "some?"
+leaf fn 10 "binary-ubyte"
+leaf fn 11 "\x02:sio"
+leaf fn 12 "\x02:blk"
+leaf fn 13 "eve.deftype-proto.alloc/node-u8"
+leaf fn 14 "Index "
+leaf fn 15 " out of bounds for a binary of "
+leaf fn 16 " bytes"
+leaf fn 17 "cons"
+leaf fn 18 "seq-rest"
+leaf fn 19 "vs.interop/java-str"
+leaf fn 20 "\x02:eve/index-out-of-bounds"
+leaf fn 21 "zipmap"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.core/num-le"
+inline eve.bin/run-u8
+inline eve.encoding/throw-index-out-of-bounds
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

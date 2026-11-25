@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f53079eeb03c2e6b
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+module clo-f53079eeb03c2e6b clo-f53079eeb03c2e6b.wasm sha256:f6c41e45f8f6515bd26a7b5dc79775b999addcdd85edb242a4848ba497d5afb5 542 kind=1 cid=clo-f53079eeb03c2e6b capc=2 argc=1 arity=67
+leaf clo-f53079eeb03c2e6b 0 "-sio-read-i32"
+leaf clo-f53079eeb03c2e6b 1 "get"
+leaf clo-f53079eeb03c2e6b 2 "assoc"
+layout value collection
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
