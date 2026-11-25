@@ -940,3 +940,19 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   - the symbol class when the binary lane merges it into zealous;
   - change list frozen first.
 - **Blocked:** none.
+
+## Nov 25, 11:42 AM ET — CP21 started
+
+- **Moved:** `claude/modest-franklin-h788yi` at `5cb227a153` (git ls-remote). No new coordinator reply.
+  - `bc3eca15f1`: claude/zealous-lamport-t99phl `819d0c8876` merged in. It carries C7's `585e5b906`; records check
+    stale 0.
+  - `863cc0de8b`: LOG "CP21, CHANGE LIST FROZEN": the pin-leak patch with D1's ruling, C7's size-0 read fix. The
+    symbol class is not in zealous yet, so it rides the landing after.
+  - `5cb227a153`: the patch applied (boot.vs, retire.vs, tally.vs), and John's D1 ruling recorded verbatim (as relayed
+    at 9:37 AM) in docs/memory-model.md beside rule 12 (d).
+- **Box:** restarted around 11:39 AM ET; nothing lost.
+- **Running:** the kernel leg, `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild` (window 160; price row 1,236 s), then
+  wat2wasm and the export census (ks_lowered, retire_thread_unpin_all, tally_pins_reset). Started 11:42 AM ET.
+- **Next:** install kernel.wasm; re-encode the boot port (`tools/reenc.sh boot`); check stale 0; commit; link, land,
+  install; the validation, including the pin-leak proof and C7's main_test and fs_arms.
+- **Blocked:** none.
