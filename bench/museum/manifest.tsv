@@ -66,3 +66,4 @@ source_lines_to_writer	c21-socket-event-lines	c21-socket-event-lines/source_line
 zipmap_big	c22-trap-regression	c22-trap-regression/zipmap_big.vs	run	-	50000	500000	-
 iterate_nth	c22-trap-regression	c22-trap-regression/iterate_nth.vs	run	-	100000	1000000	-
 lazy_seq_deep	c22-trap-regression	c22-trap-regression/lazy_seq_deep.vs	run	-	100000	1000000	-
+zipmap_threshold	c22-trap-regression	c22-trap-regression/zipmap_threshold.vs	run	-	190686	190687	-

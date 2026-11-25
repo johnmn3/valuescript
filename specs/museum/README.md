@@ -66,7 +66,7 @@ with `--sets lanes` where the tree's launcher serves it.
 | c19 | boxed doubles                        | leibniz_pi, trapezoid, kahan_mean_var                                    | double loop locals; reduce + over a map of doubles                                               | **gap**: unboxing: type inference of double loop locals and fused reduce accumulators (f64 slots, no box per op)             | **none** (par splits trapezoid only)          |
 | c20 | lazy-chain fusion                    | iterate_chain, interleave_pairs, self_ref_fibs                           | iterate → map → filter → take → reduce; interleave + partition; self-referential lazy-cat        | **gap**: deforestation over infinite sources (iterate/range/cycle as generators, take as a counter); memoized self-reference | **none**                                      |
 | c21 | throwaway per-event lines on sockets | event_writes, event_format_batched, source_lines_to_writer               | one str line per event written at once; format lines joined per batch; per-line .write to a file | **gap**: write-through string building (append into the socket/writer buffer, no line object)                                | **none** (fl reads only)                      |
-| c22 | trap regression                      | zipmap_big, iterate_nth, lazy_seq_deep                                   | zipmap 500k; nth of iterate 1M; lazy-seq / interleave 1M                                         | **runtime bug**, not an analysis: slab out-of-memory for long lazy chains; a message-less `unreachable` in zipmap at 500k    | **none** (owner: runtime)                     |
+| c22 | trap regression                      | zipmap_big, zipmap_threshold, iterate_nth, lazy_seq_deep                 | zipmap 500k; nth of iterate 1M; lazy-seq / interleave 1M                                         | **runtime bug**, not an analysis: slab out-of-memory for long lazy chains; a message-less `unreachable` in zipmap at 500k    | **none** (owner: runtime)                     |
 
 The injest list, from `injest.data`: **par-regs** (fusable and parallel under `=>>`) are map, filter, keep, remove,
 mapcat, cat, replace, take-while, halt-when, dedupe, random-sample, disj!, dissoc!. **def-regs** (fusable under
@@ -165,6 +165,10 @@ so no timing is valid. Allocations per unit, medium size:
   runs out before 1M. This is fib_lazy's and seq_combinators' failure.
 - **zipmap_big at 500k:** a wasm `unreachable` inside `program/zipmap`, with no message. It passes at 50k and is
   reduce_kv's failure.
+- **zipmap_threshold (banked):** the same zipmap over range-built lists passes at exactly n=190,686 and traps at
+  n=190,687 (Muse SBV seat's localization, specs/static-vecs/PROGRESS.md appendix). The trap is in the kernel's
+  `zipmap_o`, in the array-map order bookkeeping `aord_w` (lim=8). A kernel defect, on CP20's list as a
+  program_runtime unit. Size s is the last passing n, size m the first trapping n; m turns green when it lands.
 - **iterate_nth at 1M passes,** so fib_lazy's trap came from its lazy-seq half, not from iterate.
 
 Reducing allocations per element (c20 fusion) would move the slab limit. zipmap needs its own diagnosis.

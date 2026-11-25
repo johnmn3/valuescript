@@ -133,3 +133,5 @@ iterate_nth	s	100000	46ff2672fc236ce6	jvm-clojure	2026-11-24 03:13:11 PM ET
 iterate_nth	m	1000000	ecd59ffdd3c1d69b	jvm-clojure	2026-11-24 03:13:11 PM ET
 lazy_seq_deep	s	100000	cde5f987b145ced6	jvm-clojure	2026-11-24 03:13:12 PM ET
 lazy_seq_deep	m	1000000	3cb526488c1f2427	jvm-clojure	2026-11-24 03:13:14 PM ET
+zipmap_threshold	s	190686	3f3c9cd1f1579b83	jvm-clojure	2026-11-24 07:19:32 PM ET
+zipmap_threshold	m	190687	62db10fd88a8a589	jvm-clojure	2026-11-24 07:19:33 PM ET
