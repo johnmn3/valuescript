@@ -612,3 +612,25 @@ devlink18 from, VALID) + harvest17 + devimage21. If the control ALSO
 fatals at 5092, the defect is vehicle/records-state drift since devlink18,
 not any edit of this seat; if it validates, the shared edit set (keyword
 fixes / tpl-stage traces) is convicted and gets bisected within itself.
+
+## CONTROL VERDICT + PRODUCER CONVICTED — 2026-11-25 ~11:4x ET (successor seat 2)
+devimage21 (byte-identical pre-edit source, harvest14s recipe) FATALED with
+the same function[5092] signature. Every edit of this seat is EXONERATED —
+the failure is records-state drift after devlink18. All four builds
+(18/19/20/21) stream 7,023 defs / 7,560 modules; devlink21s all.rec is
+byte-size-identical to devlink18s (2,132,066 B).
+THE PRODUCER: at 08:25 ET — after devlink18 linked — the T18 windowed
+compiles (bin/vs compile under an image carrying the analyzer baked) rewrote
+two analyzer records in the scratch tree: ksr-walk-top/fn.wasm shrank to a
+75-byte $entry stub (589 B file) and auto-walk-analyze/fn.wasm was rewritten
+with it. A compile run under a baked-analyzer image persists stub records
+for analyzer defns it exercises. The analyzer-only harvests (15/16/17) never
+re-minted them — their sources never changed — so every later link carried
+the stub: the template trampolines handlers for the walk chain resolved to
+2-byte placeholder functions returning nothing where an i32 was required.
+FIX APPLIED: both record dirs deleted from the scratch tree (backed up at
+~/ksr-work/poison-backup/) so the harvest re-mints them fresh; harvest18 +
+devimage22 in flight on the unedited source — a VALID link proves the
+producer. STANDING HAZARD for this lane: never link from a records tree
+that a baked-image compile has run in without re-checking the exercised
+analyzer records first; windowed compiles belong in a throwaway copy.
