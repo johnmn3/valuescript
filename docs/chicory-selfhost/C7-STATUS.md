@@ -623,3 +623,19 @@ STATUS — C7 seat (new; reassigned from binary-native) — 2026-11-25 13:27 ET
 - **Next:** commit the rebuilt front as the seed (front.wasm + front.names), then re-measure the uncached start on a
   fresh cache (object builds only) and warm `vs run` against `bin/vs`; then the native suite A/B at this tip.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 13:50 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `c9b96f20b4` → `2f0f949170` → this push (ls-remote below):
+  - `2f0f949170` the front seed refreshed: `src/vs/main/front.wasm` 5,935,474 B `9683e6e9df9cffb9` + front.names — the
+    front `aot/out/vs` rebuilt from this tree's own sources (its commit message lost the words `vs --help` to shell
+    expansion; the command was `aot/out/vs --help`).
+  - `75b940a0a4` aot/vs.c: a fresh cache ADOPTS the committed seed when its sources are unchanged (the seed's manifest
+    `src/vs/main/front.sources` committed beside it). **Uncached start, MEASURED here** (4 cores, fresh `VS_AOT_CACHE` /
+    `XDG_CACHE_HOME`, `vs --help`): stale seed **584 s** (13:26 ET, load1 0.14 → 3.41); refreshed seed, before vs.c
+    **532 s** (13:37, ~2.5; its rebuild byte-identical to the seed); with vs.c **73 s** (13:46, 1.28) — the front's one
+    native object build; warm **1 s**. Negative case: one manifest hash altered → "rebuilding it", as before.
+- **Running:** nothing.
+- **Next:** warm `vs run` against `bin/vs` (the run cache, b7a7e549c1); the uncached `vs run` of a program (its builder
+  and core object builds — VS_AOT_STORE, 445846ab03); then the native suite A/B at this tip on bilbo / frodo.
+- **Blocked:** none.
