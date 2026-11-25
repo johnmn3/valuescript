@@ -1241,3 +1241,38 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   `toby/coordinator-updates` entry (agent-reported) has two steps before the handover:
   - finish item 3;
   - merge C7's re-vendor. Its sha is now posted: `claude/epic-gauss-plitax` `e253ad81ad`, C7-STATUS 18:19 ET.
+
+
+## Nov 25, 6:56 PM ET — CP22 item 2 POSTED (binary-native lane, Toby's seat): binary-finish @ fb898be4d977
+
+- **Item 2 sha: `binary-finish` @ `fb898be4d977d72573dee24b9e2c5c2f0a73d3ca`** (verified with `git ls-remote` against the
+  GitHub remote). Composition, in order:
+  - `519d9b89e5e6` — merge of CP22 item 1, `claude/epic-gauss-plitax` `e253ad81ad`, into binary-finish: **one eve
+    vendor** (vendor/eve at eve `1256010b11`), the eve family from C7's mint; records resolved per def by the merged
+    sources, stamps regenerated, the kernel boot port re-encoded over the composed port text (below).
+  - `fb898be4d977` — merge of zealous `fe30439bfd` into binary-finish: clean, no conflicts.
+  - On the composed tree: **records.py check reads definitions 17,612 · stale 0 · doubled 0 · untagged 0 · unpriced 0**,
+    minter `e42c97f1484e4f05` (CP21's builder — no flip).
+- **§7.4 item 6, the producer fix this item carries (plus the symbol class):** a program string literal spelling a
+  mesh-link symtab row key (`mesh-link:image-publish` / `mesh-link:image-adopt` — bake.vs's own symtab-rows strings)
+  was armed by the link's chain walk as a value leaf, resolved to the link stub (`[] -> nil`), and emitted as
+  `call stub · return` in an `(i32,i32)->i32` chain arm: the module's only two validation errors. Fix at the producer
+  in `$lk_clofill`'s arm loop: a row whose key class is mesh-link (class 3) is never armed. Source `6849928635`;
+  kernel records `0d9ff3df9b`, and re-encoded again over the composed port in `519d9b89e5` (census clean, parity
+  clean, 483 records).
+  - Proofs (firsthand, J): probe pair under the §7.5 override — linkstream + byform-link rc 0, image
+    `bf8dc7b6303aca9c`; the 1-line repro `(println "mesh-link:image-publish")` compiles rc 0 and validates (was rc 66);
+    `toolchain/bake.vs` compiles rc 0 under the fixed gen-1 image, module validates.
+  - Named tests for the landing: bake.vs compile under the landed pair; the toolchain compiles generally (the
+    symbol class); museum c22 rows unchanged.
+- **eve_disk_test stream-off verdict (firsthand, J, under the fixed image): 292 passed, 0 failed** — compile rc 0 via
+  the probe-pair session image with `VS_EVE_STREAM=0`, module validates, run under vs-eve-host (state root = preopen
+  root). Supersedes the agent-reported 288/0.
+- **§7.4 item 8 closed firsthand:** user-closure probe (fixed builder's clo- rows span the closure body form; the
+  shipped pair's span the enclosing fn form) + second-builder compare (core minted under gen-1 and gen-1′: 2,792 defs,
+  fn/value/clo/pos byte-identical but for the records' minter lines).
+- **One judgment call flagged:** `toolchain/eve-mint` — both sides rewrote the same left-the-closure retirement rule;
+  binary-finish's narrower rule was kept (it retires only records whose sources left the corpus orders; the
+  re-vendor's broader rule also retires live corpus records on a subset mint). Flip in the landing collation if C7
+  disagrees; nothing else in the merge turns on it.
+- **Blocked:** nothing. Item 2 is ready to freeze with item 1 and land.
