@@ -55,3 +55,48 @@ called from outside the site, or the state escapes inside it.
   (`fatal: cannot create directory at 'records/vs.jit-wasm/w5-emit-eq-typekey/built': Disk quota exceeded`
   at 65% of 104,935 files); working tree moved to J (~/keyed), the lanes' sanctioned route.
 - 2026-11-24 ~20:25 ET — branch grok/keyed-state-z created from integration tip 35d782fe88; claims committed and pushed.
+
+## Census (2026-11-24, J)
+
+Provenance: builder a1e26109de831770 (the shipped pair of integration tip 35d782fe88e — the
+same builder as the catalog baseline), tree ~/keyed on J (= grok/keyed-state-z base), museum
+run.sh base set (VS_F6=0, w=1), sizes s+m. Every original reproduced its catalog number and
+hash (= refs.tsv): the catalog's desk numbers are confirmed at this pin, not inherited.
+
+Method: for each probe, two hand-derived variants with identical computations and identical
+printed results (output hash of every variant equals its original's hash — checked):
+- **slots**: the state carried as plain loop locals — the floor KSR aims to reproduce.
+- **transient** (map_loop_state, bank_sim only): the state carried as one transient map
+  updated in place — splits persistence copying from map representation/access.
+
+Allocations per unit (size m):
+
+| probe | original | transient | slots floor | keyed-state share |
+| --- | --- | --- | --- | --- |
+| c17 map_loop_state | 94.10 | 60.02 | 0.0001 | ~94.1 (≈100%) |
+| c17 record_reduce | 360.37 | — | 9.06 | ~351.3 (97.5%) |
+| c17 nested_state | 152.48 | — | 0.0001 | ~152.5 (≈100%) |
+| c10 bank_sim | 66.09 | 41.00 | 0.0003 | ~66.1 (≈100%) |
+| c10 record_bodies | 231.00 | — | 30.00 | ~201.0 (87%) |
+| c10 fsm_scan | 75.02 | — | 13.35 | ~61.7 (82%) |
+
+Reading of the split (map_loop_state / bank_sim, the two three-way probes): persistence
+copying is the smaller half (34.1 / 25.1 per unit); map representation + access + boxing the
+field values into the map is the larger half (60.0 / 41.0) — a transient alone does NOT
+capture the win. The slots floors (≈0 for the four pure-state probes) show the compiler's
+plain-locals machinery carries unboxed fields at no per-step cost, so KSR's design goal is
+to make the analyzer produce literally that shape. The two nonzero floors are values, not
+state: record_bodies' 30.0 is double-arithmetic boxing in the step math, fsm_scan's 13.35 is
+gen-text string building (identical in both arms; if anything the floor overstates, as the
+variant walks (seq text) where the original reduces over the string).
+
+**Verdict: the analysis pays on all six probes** — the keyed state is 82–100% of all
+allocations in its categories. Proceed to design against SBV's analyzer forms.
+
+## Log
+
+- 2026-11-24 ~20:47 ET — census landed (above). First variant batch was corrupted by a
+  stdin-sharing flaw in the lane's own ssh writes (6 files 0-byte, 2 concatenated; the one
+  apparent result, 255 allocs, was VOID — a concatenated file's last #museum line);
+  rewritten as single files, byte-verified, rerun clean. Discriminator: file sizes +
+  per-file ns count + variant/original hash equality.
