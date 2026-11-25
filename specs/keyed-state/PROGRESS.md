@@ -490,3 +490,15 @@ stale 0, doubled 0. devimage15 relink (shipped builder a1e26109 in tree) launche
 nested_state A/B re-runs on devlink15 next. CORRECTION to this file's earlier framing: the
 "arm-1 no-fire" was never evidence about the qname fix or the walk design; both remain
 unproven until the devlink15 A/B.
+
+## CORRECTION — 2026-11-25 ~13:2x ET (same seat)
+The root-cause entry above is WRONG in its load-bearing claim and is retracted. Evidence,
+read firsthand after the devimage15 link: devlink15 is BYTE-IDENTICAL to devlink14
+(sha 370f80ca72364a0b, cmp clean) and strings on the image find ZERO "KSR-WALK-TOP" — the
+throw never reached either image. The bake compiles the vs.* sources, and the throw was
+inserted into the scratch source (and harvested into its records) only AFTER devlink14
+linked at 05:09 ET; devlink14 was always clean of it. What stands: a stray throw probe did
+sit in the scratch tree's source + records (a hazard, now removed; harvest11 stale 0,
+doubled 0), and the lane source never carried it. What falls: the throw did NOT cause the
+devlink14 arm-1 no-fire. That no-fire is OPEN again; next discriminator is a trace-instrumented
+image (println at ksr-walk-top and ksr-rewrite-site entries) read through a windowed compile.
