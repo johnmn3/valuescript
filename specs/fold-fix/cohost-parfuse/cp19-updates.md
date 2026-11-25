@@ -176,3 +176,16 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** records check and commit; link, land, install; dev image; the two repros (wU8 must load X, and the
   protocol case must load L); then the eve mint, read for E rows and rc.
 - **Blocked:** none.
+
+## Nov 24, 10:57 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `ff07b47ef8` (git ls-remote). No coordinator reply since 9:11 PM.
+  - `3867bda96f`: the defprotocol arm's records, harvested on `57a11692` (10:33–10:37 PM, load 0.7–1.0); 1 changed
+    (`ses-load-now?`); stale 0 · doubled 0.
+  - `ff07b47ef8`: the third pair, builder `ae80684997551e97`; core `f2e2d4dbcc755431` unchanged. byform-link 308 s
+    VALID 17,744,908 B; unresolved callees CLEAN; SPEED-GATE 4.42 s vs 4.62 s, ratio 0.96, PASS (load 0.9–1.7).
+    Supersedes `57a11692`.
+- **Running:** the `:redef` dev image for `ae806849`, since 10:47 PM ET at load 1.4.
+- **Next:** the wU8 repro (X must load) and the protocol repro (L must load, no `#object[fn]`); then the eve mint,
+  read for E rows and the slab OOM.
+- **Blocked:** none.
