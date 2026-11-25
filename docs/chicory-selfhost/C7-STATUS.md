@@ -699,3 +699,26 @@ STATUS — C7 seat — 2026-11-25 14:54 ET
 - **Next:** here, the uncached `vs run` of a program (296 s: the builder's and core's native object builds) through the
   VS_AOT_STORE fetch path (445846ab03); then the warm run's process hops.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 15:00 ET — the uncached start is a store question
+
+- **Moved:** claude/zealous-lamport-t99phl `351ea083fc` → this entry (ls-remote below); no new Coordinator reply.
+- **MEASURED here** (CP20 tip with this seat's three front changes; fresh `VS_AOT_CACHE` / `XDG_CACHE_HOME`;
+  `VS_AOT_STORE` = a local directory holding the 8 `module.so` objects this box had built — the store layout
+  `<key>/linux-x86_64.<recipe8>/module.so` is the cache's own, 445846ab03): uncached `vs --help` **0.66 s** (73 s without
+  the store), uncached `vs run w1.vs` **38.5 s** (296 s without; `bin/vs`'s own uncached first run 97.5 s), **0 native
+  object builds** ("ahead of time" lines: 0). What is left of the uncached run is the program's compile in the builder.
+  So the uncached-start bar is met wherever a store of the shipped modules' objects is reachable; on a box without one,
+  every module's object is built (front 73 s; builder + core variants ~220 s).
+- **Running:** bilbo JOB #16 / frodo JOB #17, no RESULT yet.
+- **Next:** the warm run's process hops (vs → vs-aot → vs-load; --built / --build / run: ~0.1 s of the 0.34 s); RESULT
+  #16 / #17.
+- **Blocked:** none on the code.
+
+QUESTION — 2026-11-25 15:00 ET — where does the prebuilt object store live? The mechanism ships (VS_AOT_STORE: a
+directory or an http(s) URL, plus `<aot>/prebuilt`); what is missing is a published store of each landed pair's module
+objects (the builder, the core variants, the front, the tools — 8 objects, ~790 MB on linux-x86_64 for this tip).
+Options: (a) the landing lane builds them at each landing and publishes to a bucket (the Tigris dev account) served over
+https, `VS_AOT_STORE` pointing there; (b) a shared directory on each venue box only; (c) none — the uncached start stays
+an object build. Recommendation: (a), produced by the landing lane beside the nine files, keyed by content so a stale
+object can never be fetched for a different module.
