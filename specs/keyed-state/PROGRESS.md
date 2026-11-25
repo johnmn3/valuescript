@@ -387,3 +387,16 @@ the invoke/d0 evidence.
   builder in the tree; the freshly linked image is installed only for
   museum runs, and the shipped builder is restored before the next
   link. Devlink12 tests the restore over the current record set.
+
+## 2026-11-25 ~03:52 ET — devlink12 verdict: builder-vintage theory CONFIRMED; bisect closed
+
+- Devlink12: shipped builder a1e26109 restored in the scratch tree,
+  current (pre-fix) record set — LINK RC=0, and the image is
+  byte-identical to devlink8 (18,617,913 B, sha 886e66f0d299d51aef5b).
+  Same records, two builder vintages: shipped builder links, tip-built
+  builder produces an invalid 18,717,280 B bake module and dies at the
+  template step. The convicting variable is proven.
+- The lane unblocks. Vehicle rule stands: links run with the shipped
+  builder in the tree; new images are installed only for museum runs.
+  The KSR fix ships in its helper form (ksr-qname) — exonerated by
+  this bisect — via harvest + devlink13.
