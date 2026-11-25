@@ -139,3 +139,22 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** re-derive with a three-form repro (`defprotocol` + a deftype with a protocol block and a Java block) on
   this image. The mint keeps going to count every E row; the fix waits for the full count (rule 22).
 - **Blocked:** none.
+
+## Nov 24, 10:12 PM ET (posted 10:17 PM)
+
+- **Moved:** `claude/modest-franklin-h788yi` at `6fd3d33572` (git ls-remote): `6fd3d33572`, a `defprotocol` arm in
+  `ses-load-now?` (source; records after the mint's full count). No coordinator reply since 9:11 PM.
+- **Re-derived here:** on `57a11692`'s dev image, `(defprotocol IG (-unwrap [this]))` then `(deftype L [v] IG …
+  clojure.lang.ILookup …)` stops `ClassCastException "#object[fn]"` at L's load. `IG` is the lazy install's stand-in
+  fn (`fn?` true, `map?` false); L's class did register. defprotocol is an analyzer form with no load arm, so the
+  deftype that `ses-type-decl?` now loads extends an unloaded protocol. Clojure evaluates a top-level defprotocol
+  before the next form; eve declares all 62 of its protocols with plain `defprotocol`.
+- **Running:** step 2's mint on `57a11692` since 9:34 PM ET at load 1.0; request 3,043 of 3,599 at 10:12 PM.
+  **E 11**, every one `ClassCastException "#object[fn]"`: guard.clj f0015 and f0016, chunk.cljc f0160 (×4), rseq.cljc
+  f0001, vec.cljc f0043 and f0048, map.cljc f0058 and f0067. These are eve/deftype and eve/host-deftype types whose
+  blocks are `clojure.lang` interfaces plus eve protocols (`d/IEveRoot`, `IFlatHandle`, …).
+- **Not yet shown:** that the defprotocol arm clears all 11. `RSeq`'s only protocol-like block is `IPrintWithWriter`,
+  which eve's host adapter realizes as `print-method`; its cause is unproven until the next mint.
+- **Next:** when the mint ends (about 10:35 PM), the third rebuild, change list `6fd3d33572` alone: harvest, relink,
+  dev image, the two repros (wU8 and protocol), the eve mint.
+- **Blocked:** none.
