@@ -393,7 +393,7 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   merge into `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
 
-## Nov 25, 2:27 AM ET — CP19 validated and merged
+## Nov 25, 2:25 AM ET — CP19 validated and merged
 
 - **Moved (git ls-remote):**
   - `claude/modest-franklin-h788yi` at `0ac1ca9f53`: `0ac1ca9f53`, the LOG entry "Nov 25, 2:22 AM ET", CP19-SCOREBOARD.md beside
@@ -414,4 +414,20 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Running:** none.
 - **Next:** CP20's first unit, branch `d3-quota` (`271d44773f`): its probe pair per its LOG entry; the bar is
   `tatwd_d3_bars` 76/76 and the byte table flat in n.
+- **Blocked:** none.
+
+## Nov 25, 2:33 AM ET — CP20 unit 1 (`d3-quota`) started
+
+- **Moved:** `claude/modest-franklin-h788yi` at `9d462a52f3` (git ls-remote). No new coordinator reply. The previous heading is
+  corrected to 2:25 AM, its clock reading.
+  - `cd85070294`: claude/zealous-lamport-t99phl merged in (CP19's merge `7b184632a8`).
+  - `74c81e6826`: `271d44773f`'s core.vs hunk (`prog-h-xv-cat-range`), applied clean. The LOG carries the frozen change
+    list (one probe pair, no install) and the unit's own entry.
+  - `9d462a52f3`: core.vs harvested on `ae806849` (2:27–2:29 AM ET, load 0.2–0.9): 3 records changed (the three edited
+    forms); check stale 0 · doubled 0.
+- **Running:** the probe pair (`land-cp18.sh` link and landbuild into `cp19-logs/r2/d3pair`; not installed), started
+  2:30 AM ET at load 0.7.
+- **Next:** on the probe pair, the `d3q.vs` bytes table (flat in n, under 1 MB at 100,000); `tatwd_d3_bars` 76/76;
+  `tatwd_u2_kernel_rows`, `tatwd_u3_view` and `d2_stream_alloc` against CP19; ROW9–ROW11 against the entry's JVM
+  answers (ROW1–8 and 12–14 were never committed as a probe, so they are not compared).
 - **Blocked:** none.
