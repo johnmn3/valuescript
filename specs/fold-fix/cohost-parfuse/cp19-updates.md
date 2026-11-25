@@ -781,3 +781,12 @@ which rides CP21 on John's answer.
 - **Running:** CP20's eve mint, since 7:38 AM ET at load 1.0. At 8:22 AM: request 3,227 of 3,918, **E 0** (measured here).
 - **Next:** its end (about 8:50 AM); check, bundle and install; then the light validation and the museum.
 - **Blocked:** none.
+
+## Nov 25, 8:44 AM ET
+
+- **Moved:** nothing since 8:22 AM. `claude/modest-franklin-h788yi` at `e769b08dfe` (git ls-remote). No new coordinator reply.
+- **CP20's eve mint (measured here):** the dump answered (`D 3916`, every request) with **E 0**, load 1.0. It is in the
+  post-dump stage now (records write, stamps, check), then the bundle and install.
+- **Next:** the check: stale 0, or the universe re-mint if the builder of record flips. Then commit the records; the
+  install at 0 traps; the light validation; the museum.
+- **Blocked:** none.
