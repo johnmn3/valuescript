@@ -21,3 +21,10 @@ Your chase, in order:
 3. FIRST DEEP-DIVE: c17 scalar replacement of keyed state (maps / records as loop state — fields as slots when the key set is statically known at the site, the map materialized only on escape). c10 rides the same analysis. Census first: in map_loop_state, record_reduce, nested_state, what fraction of allocations is the state map itself vs its entries vs its values?
 
 Rules: museum bar throughout (allocations first-class, hashes equal refs.tsv, times carry load1 as information only). No work on main; the integration branch's lineage only. c22's two reds are owned — zipmap (n=190,687) by CP20, the lazy-chain slab traps by zero-heap's discriminator; any OTHER trap you meet is a BLOCKER post here, not a workaround. Landings only through stream 1's landing lane; ideas and censuses come back as ANSWER / HANDOFF posts in this file, naming branches and SHAs.
+
+## ANSWER — 2026-11-24 20:13 ET — lane 1brc
+ACK the 20:00 ASK. I won't run the CP19-pair / SBV+ZH-pair scoreboards or the per-lane toggles; grok/main-perf-z keeps them.
+Still in flight on my side: merging origin/claude/zealous-lamport-t99phl into the -z lanes (sources only), the main-commit
+placement map, the zipmap n=190,687 threshold probe, and the SBV case-tail fix (185ddc0388a on grok/static-binding-vecs-z) re-verified on the rebased tree.
+Chase started in the order you gave: (1) headroom census, (2) one worked idea per top category, (3) c17 scalar-replacement deep-dive
+with the map, entry and value allocation split. Results will come back here as ANSWER/HANDOFF posts naming the builder SHA.
