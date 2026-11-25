@@ -1,36 +1,39 @@
 vs-record 1
 name vs.analyzer/zh-hoist
 source src/vs/analyzer.vs
-span sha256:85919939267733296bbc1c343002cbdc0423fa322960ac1c7d121bfe0cb2607a 952
-module fn fn.wasm sha256:915f86049f70b9aa265b46b4ae2507e62697a57e1a3ba34d8de9086d630ac2ef 3109 kind=1
+span sha256:f33341463ddcfc6b08767aa280d2bcfb41eac23ecf3aaf612835a6d5ffc28b6d 1374
+module fn fn.wasm sha256:bc844e10b081787296241e78f6cfca4795a6d9ee55946663aa400c8d063af9b3 3875 kind=1
 leaf fn 0 "vs.analyzer/zh-top"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "form-count"
 leaf fn 4 "js-nth"
-leaf fn 5 "fnil"
-leaf fn 6 "vs.analyzer/f1-core-head?"
-leaf fn 7 "partial"
-leaf fn 8 "comp"
-leaf fn 9 "complement"
-leaf fn 10 "constantly"
-leaf fn 11 "juxt"
-leaf fn 12 "every-pred"
-leaf fn 13 "some-fn"
-leaf fn 14 "vs.analyzer/zh-const-arg?"
-leaf fn 15 "vs.analyzer/zh-n"
-leaf fn 16 "reset!"
-leaf fn 17 "__zh-f"
-leaf fn 18 "str"
-leaf fn 19 "vs.reader-host/sym"
-leaf fn 20 "def"
-leaf fn 21 "vs.analyzer/accumulator-3"
-leaf fn 22 "vs.analyzer/make-list"
-leaf fn 23 "vs.analyzer/zh-helpers"
-leaf fn 24 "vs.analyzer/reader-accum-new"
-leaf fn 25 "vs.analyzer/reader-accum-push"
-leaf fn 26 "vs.analyzer/make-vector"
+leaf fn 5 "--vs-redef/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 8 "fnil"
+leaf fn 9 "vs.analyzer/f1-core-head?"
+leaf fn 10 "partial"
+leaf fn 11 "comp"
+leaf fn 12 "complement"
+leaf fn 13 "constantly"
+leaf fn 14 "juxt"
+leaf fn 15 "every-pred"
+leaf fn 16 "some-fn"
+leaf fn 17 "vs.analyzer/zh-const-arg?"
+leaf fn 18 "vs.analyzer/zh-n"
+leaf fn 19 "reset!"
+leaf fn 20 "__zh-f"
+leaf fn 21 "vs.reader-host/sym"
+leaf fn 22 "vs.analyzer/zh-push-var!"
+leaf fn 23 "def"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/zh-helpers"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/reader-accum-push"
+leaf fn 29 "vs.analyzer/make-vector"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778

@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/zh-caps-emitted
+source src/vs/analyzer.vs
+span sha256:b4e303ef16885b89d5fca855373fe9559e9ae1b0c7279bccca950132d5f7561a 32
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778

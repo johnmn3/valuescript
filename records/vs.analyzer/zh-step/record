@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-step
 source src/vs/analyzer.vs
-span sha256:13f98e0cfa2f258287bdc70995102f8b22d43243e51a760e71bcc4c9483c1328 1853
-module fn fn.wasm sha256:25cfb86c124b5694b3f2df721a07e17fe274ae10bcd883c9521231da87c2a633 7582 kind=1
+span sha256:da8ccd27b7122882783c3d300af8e1168d635d2e32337c1fee0f43067116e3f8 1882
+module fn fn.wasm sha256:026000df5fb97e00bfaeb99b401a566168b03d2cec715577c6254fb39ffb3c6e 7619 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "fn"
@@ -33,12 +33,13 @@ leaf fn 26 "vs.analyzer/make-vector"
 leaf fn 27 "vs.analyzer/zh-lin"
 leaf fn 28 "__zh"
 leaf fn 29 "vs.reader-host/sym"
-leaf fn 30 "vs.analyzer/zh-helpers"
-leaf fn 31 "defn"
-leaf fn 32 "vs.analyzer/accumulator-4"
-leaf fn 33 "reset!"
-leaf fn 34 "vs.analyzer/agg-note-def!"
-leaf fn 35 "vs.analyzer/f1-note-def!"
+leaf fn 30 "vs.analyzer/zh-push-var!"
+leaf fn 31 "vs.analyzer/zh-helpers"
+leaf fn 32 "defn"
+leaf fn 33 "vs.analyzer/accumulator-4"
+leaf fn 34 "reset!"
+leaf fn 35 "vs.analyzer/agg-note-def!"
+leaf fn 36 "vs.analyzer/f1-note-def!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-local?
@@ -49,4 +50,4 @@ inline vs.analyzer/zh-helper-has?
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778

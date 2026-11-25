@@ -1,13 +1,16 @@
 vs-record 1
 name vs.analyzer/zh-const-arg?
 source src/vs/analyzer.vs
-span sha256:ed1911ab931d142b06992caa3d9863137f8b6ac5e93a67378cfa3e99e909a6dd 308
-module fn fn.wasm sha256:96b25bbfe230f26460375151ad023797e4cb0fc99257d25cfa44649f8f8bd282 1738 kind=1
+span sha256:f2a53274dc408c1655a22fd7b1490ccebc3816ba7176049d13faf1d14d502804 423
+module fn fn.wasm sha256:8f8e9f03ab0bc60be4ed1a2958ae993c501ff7d8a30e36b7420008a07051ddab 1930 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer-scope/nsc-core-referred?"
-leaf fn 4 "vs.analyzer/form-set?"
+leaf fn 3 "--vs-redef/"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 6 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 7 "vs.analyzer/form-set?"
 inline vs.analyzer/f1-local?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778

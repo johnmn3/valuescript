@@ -1,0 +1,25 @@
+vs-record 1
+name vs.analyzer/zh-guard
+source src/vs/analyzer.vs
+span sha256:89b5b05cd2a70b86eed862744e6275a60cc40d9b535083c3d2bd3f2f0100cce5 508
+module fn fn.wasm sha256:c3b34413ce1aa3c9772fb91b6133687cd4829ea2db9713b8a3f9153015efb7dc 1750 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/zh-cap!"
+leaf fn 3 "identical?"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "deref"
+leaf fn 7 "var"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "__zhcap"
+leaf fn 11 "str"
+leaf fn 12 "zhcap_c_"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "if"
+leaf fn 15 "vs.analyzer/accumulator-4"
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-var-check
+layout value
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778

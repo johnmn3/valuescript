@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/zh-cap!
+source src/vs/analyzer.vs
+span sha256:6ca0ab561ef60ab9690dd8e53bc9e2c0bbf0ccd03066d7a92f4885647d54add4 898
+module fn fn.wasm sha256:2c0bc638e8e5e099497ca181f6404bba77bdaaa52734e0d1c531b8f549b6b290 2568 kind=1
+leaf fn 0 "__zhcap"
+leaf fn 1 "str"
+leaf fn 2 "zhcap_c_"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "/"
+leaf fn 5 "vs.analyzer/zh-caps-emitted"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "form-count"
+leaf fn 9 "js-nth"
+leaf fn 10 "values-equal"
+leaf fn 11 "identity"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "reset!"
+leaf fn 16 "def"
+leaf fn 17 "vs.reader-host/sym"
+leaf fn 18 "clojure.core"
+leaf fn 19 "var"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "vs.analyzer/accumulator-3"
+leaf fn 23 "vs.analyzer/zh-helpers"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/zh-cap-sym-name
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-push-helper!
+inline vs.analyzer/zh-sym
+layout value
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778

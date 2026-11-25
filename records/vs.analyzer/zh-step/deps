@@ -28,6 +28,7 @@ vs.analyzer/zh-lin
 vs.analyzer/zh-lin-body
 vs.analyzer/zh-mentions?
 vs.analyzer/zh-push-helper!
+vs.analyzer/zh-push-var!
 vs.macros/add-binding-locals
 vs.macros/cond-core
 vs.macros/defn-core

@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/zh-push-var!
+source src/vs/analyzer.vs
+span sha256:552fe118db639ba5131a1915f06dd8133fb770f0d64e766def67d26aa502f58d 425
+module fn fn.wasm sha256:2bcee744b472d1fa8b9b97f6a0b68c863a28c6c86d0f8c7c43ecdbb6eb909928 2025 kind=1
+leaf fn 0 "__zhcap"
+leaf fn 1 "str"
+leaf fn 2 "zhcap_c_"
+leaf fn 3 "vs.analyzer/zh-site-vars"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "form-count"
+leaf fn 7 "js-nth"
+leaf fn 8 "values-equal"
+leaf fn 9 "identity"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "reset!"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/zh-cap-sym-name
+layout value
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778

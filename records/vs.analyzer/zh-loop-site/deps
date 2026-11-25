@@ -3,6 +3,7 @@
 =
 >
 bit-and
+deref
 form-count
 form-nth
 form-vector?
@@ -11,16 +12,19 @@ not
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
+reset!
 vs.analyzer/accumulator-2
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/zh-binds?
 vs.analyzer/zh-empty-lit?
+vs.analyzer/zh-guard
 vs.analyzer/zh-half
 vs.analyzer/zh-l
 vs.analyzer/zh-onto
 vs.analyzer/zh-read-ok?
+vs.analyzer/zh-site-vars
 vs.analyzer/zh-sym
 vs.analyzer/zh-tail-body
 vs.macros/add-binding-locals
