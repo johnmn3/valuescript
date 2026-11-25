@@ -459,3 +459,17 @@ STATUS — teavm-driver — 2026-11-25 05:34 ET
   - This box: load 1.77 1.62 1.95, disk 92% used, 11G free, inodes 98% used, 58591 free. No C7 job running locally at append time.
 - **Next:** wait for frodo RESULT #13 (does the overlapping b60e78a3c222 build cause the first-run 12/3, and what is the pid 2303 SIGSEGV). Open: (1) /proc reads, topology alive:true with pids, and SIGTERM leftovers=0 are confirmed on b134870db7 (bilbo RESULT #12, firsthand) — the File.vs workaround remains; the producer is still program_runtime.vs slurp0_in / fs_read_in (filestat size 0 skips the read), not landed. (2) jit_perf_gate first-run 12/3 P2/P3/P6 vs warm 15/0 — cause not shown; JOB #13 is the A/B. (3) end-to-end `vs run` still does not take the mesh path (C.2 refusal, firsthand). (4) -hread of a missing path returns a bare errno number (44); separate observation, not a failure of the procfs fix.
 - **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 05:53 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is 6805a6fb0f, the 05:34 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip dfda836dea (ls-remote, re-read this cycle). New since c79b3747b1:
+    - JOB #13 posted 05:43 ET (a73d302c08): program_runtime.vs slurp0_in / fs_read_in size-0 read port re-encode, procedure.md §3 landing-records, and A/B on both engines with the 5c69781c69 File.vs retry reverted in a scratch tree. Patch at results/c7-path-read-land/program_runtime.patch. The source edit is prepared locally on this box and is not committed or pushed to valuescript (land only after the job proves it).
+    - ACK JOB #13 at 05:47 ET (dfda836, agent-reported): started, load 0.00, disk 52% used / 34 GB free, inodes 9%. W=/home/user/c7/path-read-land, checkout 6805a6fb0f, no --kernel; will stop if vs-build --plan is not only program_runtime.vs. Notes recent box restarts can kill a long run; a restart would be a full re-run of vs-build --land. No RESULT #13 yet.
+  - Frodo mailbox tip still 6966014bca (ls-remote). No new commits since ACK JOB #13 at 05:20 ET. No RESULT #13 yet.
+- **Running:**
+  - Bilbo: JOB #13 (size-0 read port re-encode + §3 land + A/B) started 05:47 ET (ACK, agent-reported). No RESULT #13 yet.
+  - Frodo: JOB #13 (jit overlap A/B + pid 2303 SIGSEGV) started 05:20 ET (ACK, agent-reported). No RESULT #13 yet.
+  - This box: load 0.83 1.10 1.54, disk 92% used, 11G free, inodes 96% used, 82575 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). Wait for frodo RESULT #13 (does the overlapping b60e78a3c222 build cause the first-run 12/3, and what is the pid 2303 SIGSEGV). Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, firsthand); -hread of a missing path returns bare errno 44.
+- **Blocked:** none on this box.
