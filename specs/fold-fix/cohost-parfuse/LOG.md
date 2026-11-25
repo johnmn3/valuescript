@@ -4385,3 +4385,23 @@ this tree's history but was reverted on the lane, so `vendor/eve` was the older 
    - the round trip `test-hosts/eve-mmap/progs/binary_disk.vs` (cmp and `=` at every hop) and its JVM hop
      `binary_disk_jvm.clj`, both ways. The box has `java` but no `clojure` CLI; the JVM hop runs if a Clojure jar is at
      hand, and is reported as not run otherwise.
+
+### Nov 25, 3:52 AM ET — CP20 unit 2: the first re-mint's reds, and the change list amended
+
+The first eve re-mint ran 2:54–3:49 AM ET on the shipped pair's dev image (134 sources, 3,914 requests, load 1.0):
+`eve-mint: session rc 134 · 3306 s · V 3781 · E 1`, REFUSED. Two reds, both measured here.
+
+1. **`E 1080`**: `IllegalArgumentException "No matching ctor found for class java.util.concurrent.ConcurrentHashMap
+   taking 0 args"` at `e064_f0001_fast_proto.cljc`, `(def ^:private ^java.util.concurrent.ConcurrentHashMap answers …)`.
+   - Producer: the closure lacks `src/java/util/concurrent/ConcurrentHashMap.vs`, the class file that registers it.
+   - `fast_proto` is new in the closure with this unit. This is `6806cb81`'s second half (`af1732d02e`'s closure line on
+     binary-finish), which CP19 did not need.
+2. **The session trapped** `wasm unreachable`, with no out-of-memory line, compiling request 3,702,
+   `e132_f0195_atom.cljc` `(defn end-read-epoch! …)`, after `V 3701` (eve.atom's `begin-read!`). That form compiled
+   in CP19's mint with the old vendor.
+   - Not yet re-derived. Hypothesis: a knock-on of 1, since eve's protocol dispatch reads `fast_proto`'s `answers`,
+     which E 1080 left unbuilt.
+   - The re-mint below tests it: if the trap stays, it is re-derived on its own.
+
+**Amendment.** Add `src/java/util/concurrent/ConcurrentHashMap.vs` after `Callable.vs` (binary-finish's position):
+135 sources. Then the family is re-minted with the same command.
