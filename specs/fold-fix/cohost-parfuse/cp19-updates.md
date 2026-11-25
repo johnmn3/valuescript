@@ -1165,3 +1165,15 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Running:** nothing; load 0.0.
 - **Next:** CP22 when its list arrives.
 - **Blocked:** none. No coordinator reply since 4:02 PM ET.
+
+## Nov 25, 5:10 PM ET
+
+- **Moved:** nothing new on this branch since `fe89364b11` (verified with `git ls-remote`).
+  - Zealous is at `2fea975408` with C7-STATUS entries only.
+  - Agent-reported, not re-run here: the jit perf gate is 15/0 on both engines on CP21. Eve has been rebased onto eve
+    main on `claude/c7-eve-on-main`, for John's eve DOM/OPFS unit; a new vendored eve will be a landing item when it
+    reaches zealous.
+  - The symbol class is not in zealous yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP22 when its list arrives.
+- **Blocked:** none. No coordinator reply since 4:02 PM ET.
