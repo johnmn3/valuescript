@@ -113,3 +113,25 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
   `BYFORM_LINK_POLICY=redef` link here, `VS_DECOMMISSIONED_FLOW=1` with §7.5's reason), to `records.py check` stale 0;
   then the round trip on this box (VS and the JVM over one disk domain); RESULT 4 (bn) from bilbo when it lands.
 - Blocked: none.
+
+## STATUS — 2026-11-25 11:20 ET
+
+- Moved: `binary-finish` `1aa5c3f29e` → `fca331ac1b` (ls-remote 11:11 ET): **the program_runtime K1 re-encode over the merged
+  source and `$cl_pos`, and the core.vs / jit_wasm.vs harvest — minter the shipped builder `ae80684997551e97`.**
+  `toolchain/vs-build --jobs 4` here, 11:02-11:10 ET (load1 0.4-4): census defns 3,089 · written 3,089 · refused 0 ·
+  failed 0; KERNEL-ENCODE-PARITY 3,089/3,089 equal (wabt code entries 3,090); HARVEST core.vs + jit_wasm.vs.
+  `records.py check`: definitions 17,218 · stale 1,095 · doubled 0, every stale record an eve-closure source's (re-read
+  by source). The JVM half's first hop, run here on eve `6a67f76` (`binary_disk_jvm.clj chunk`, OpenJDK 21, Clojure CLI
+  1.12.0.1530): codec `eedb28060100ffc32880`, key hash 67316247, and the 104-byte chunk EQUAL to `binary_disk.vs`'s pin
+  byte for byte. This entry's push waits on GitHub: fetch and push answered `503 credential service temporarily
+  unavailable` at 11:19 ET (four tries with backoff), so no Coordinator reply and no bilbo / frodo tip was read this
+  check — re-read at the next.
+- Running: here, the lane's dev image — `records.py linkstream` (rc 0) then `VS_DECOMMISSIONED_FLOW=1
+  BYFORM_LINK_POLICY=redef byform-link` over `fca331ac1b`'s records and the shipped CP19 kernel `6cc7602c7d4de711`
+  (log `/home/user/bn-logs/dev1.log`, from 11:10 ET): template from records 1,878,519 B `6bc8606b94eb565f` (227 s);
+  **byform VALID: 18,275,379 B sha `d5616167f0773779`**; its arm check and callee read still running. bilbo: JOB 4 (bn).
+- Next: the eve-mint of the closure on that image (`toolchain/eve-mint toolchain/eve-closure.txt records`, E 0 required)
+  to `records.py check` stale 0; then the round trip here (`binary_disk.vs` under vs-eve-host, compiled by the windowed
+  route the vs.main port takes — `VS_COMPILE_WINDOW_BYTES=1` on the frozen bash front — and `binary_disk_jvm.clj` read /
+  write against the same domain, `cmp` and `=` at every hop).
+- Blocked: GitHub fetch / push (503, above) — retried at the next step.
