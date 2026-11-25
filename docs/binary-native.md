@@ -964,7 +964,13 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    (minter aside) are identical to fp3's. `prog--bit-and--1` loses its only, stale, row and so its sidecar. All 98 `clo-…`
    closure sections go too. A user probe (bn-work/i7/clo.vs) has no closure rows on either image, and shipped and fp3
    give the same closure different rows over byte-identical modules. So those rows were reused-address luck: closure
-   bodies are never placed (an open producer gap, not this item). source_loc_test 13/0 (shipped, g1t, this image; 12/1
+   bodies are never placed (OPEN as item 8 below, not this item). source_loc_test 13/0 (shipped, g1t, this image; 12/1
    on 1a0f55276ea2). srcloc_leak_test is 2/1 on every builder, shipped included (pre-existing). Re-counted by the same
    rule, bn-work/ship-core/records gives 777 rather than the 407 row above; the 407 is not reproduced. The `pos` sidecar
    is debug-only (records.py: no record digest, stamp or seal reads it), so no stamp moves either way.
+8. **OPEN — a lifted closure's body is never placed in the source-location table.** MEASURED 2026-11-25 (bn-work/i7):
+   on every image, user code (`(fn [x] (+ x n))` with a capture, bn-work/i7/clo.vs) gets no `clo-…` pos section, and
+   core's 98 `clo-…` sections on fp3 (99 shipped) carried a freed block's record at a reused address: shipped and fp3
+   give the same closure different rows over byte-identical modules, and the lifetime-tied table (1666efc0a3) drops
+   all of them. The producer is the closure lift: the nodes the closure's module is emitted from are made by no
+   `vs-ir-node` / `rt-pos-link` put. Not re-derived further; `pos` is debug-only.
