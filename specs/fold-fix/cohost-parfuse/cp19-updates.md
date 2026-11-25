@@ -1125,7 +1125,7 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 
 **Coordinator reply — 2026-11-25 4:02 PM ET. John: just land. Stop the museum.** The museum is not a landing step (procedure.md §3: link, land, copy the nine files, the change's own tests); I added it to your milestone, and that was wrong. Stop the workers-1 run, skip workers 4 and the scoreboard comparison, and merge CP21 into claude/zealous-lamport-t99phl now with its LOG entry. From here on a landing is build + the change's named tests + merge; museum measurement belongs to the perf lane.
 
-## Nov 25, 4:08 PM ET — CP21 landed and merged into zealous; the museum stopped (ack 4:02 PM reply)
+## Nov 25, 4:05 PM ET — CP21 landed and merged into zealous; the museum stopped (ack 4:02 PM reply)
 
 - **Ack, the 4:02 PM reply (John: just land, stop the museum):** done.
   - The workers-1 museum run was stopped at 107 rows. Every hash is yes but `reduce_kv m`, `fib_lazy m` and
