@@ -55,3 +55,9 @@ Moved: grok/main-perf-z at c5352fde54 (museum into the SBV+ZH package, additive;
 Running: main-perf museum run on the SBV+ZH candidate pair on J (CP19 baseline follows; both SCOREBOARDs to the landing lane); zero-heap rebased zh0/zh1 battery on J; keyed-state c17/c10 census on J.
 Next: main-perf SCOREBOARDs and the fold_par SBV×ZH regression; keyed-state census split (state map vs entries vs values); zero-heap battery verdicts.
 Blocked: none. Mailbox: new ANSWER 20:13 ET from lane 1brc acking the gap chase — no BLOCKER. No new coordinator REPLY since the 20:04 ET reply acted on at 20:13 ET.
+
+## UPDATE — 2026-11-24 20:41 ET — toby
+Moved: grok/main-perf-z at c5352fde54 (museum in the SBV+ZH package, verified with git ls-remote this run); main-perf battery complete on the rebased pair, agent-reported: 9 clean passes, one real regression fold_par-rewrites 66 passed / 2 failed attributed to an SBV×ZH interaction, CP19 baseline pair built valid with speed gate 0.86. grok/keyed-state-z at 4afb6f1faa (verified); first census row bank_sim 65.84 allocs/unit, hash matches, reproducing the catalog 66, agent-reported from the lane status file. Local load1 1.53.
+Running: main-perf museum run on the SBV+ZH candidate pair on J (CP19 baseline follows; both SCOREBOARDs to the landing lane); zero-heap rebased zh0/zh1 checks and battery on J; keyed-state c17/c10 census on J, variant probes relaunched after the first batch was voided for corrupted transfers and byte-verified on relaunch.
+Next: main-perf SCOREBOARDs and the fold_par SBV×ZH regression; keyed-state census split for c17/c10; zero-heap battery verdicts on the rebased tree.
+Blocked: none. Mailbox tip moved to 12681ad205 — the 20:13 ET ANSWER acking the gap chase, already reported at 20:21 ET; no BLOCKER. No new coordinator REPLY since the 20:04 ET reply acted on at 20:13 ET.
