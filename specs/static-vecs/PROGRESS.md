@@ -178,3 +178,17 @@ wasmtime 45.0.1, wabt 1.0.39; reproduced via bench/museum/run.sh on the local bo
 - Lane switches: VS_SBV=0, VS_SBV=1, VS_ZH=0, VS_ZH=1 all trap rc=134 at n=500,000. Neither SBV's nor
   ZH's rewrite touches the failing path (it is kernel-side, below the analyzer). No fix designed,
   per the assignment; the fix belongs with whoever owns program_runtime.vs's aord bookkeeping.
+
+## Museum claim (2026-11-24, measurement policy t90u)
+
+The bar is the shape museum (bench/museum, catalog specs/museum/README.md): on one builder, with this lane's switch on
+and off (`bench/museum/run.sh <tree> --sets lanes --workers "1 4"`), the claimed categories' allocation counts fall, no
+other category's count rises, and every probe's hash matches refs.tsv. Times are information only (with load1).
+Vanilla is brc_plain, one exhibit; the 113 / 30 ns/row targets are retired.
+
+Claimed: **c01** (tuple entries only), **c09** literal tuples, **c13** (fannkuch's reduce tuple), **c15** (the pair in
+iterate). Switch: VS_SBV.
+
+Next gap claim: **c17 maps / records as loop state**. Analysis: scalar replacement of keyed state, SBV generalized
+from vectors to maps and records (fields as slots when every use is a literal-key get / assoc / update and the map
+does not escape), on LIN's proof that the state is single-use.
