@@ -27,8 +27,7 @@
 #include <stdint.h>
 #include <string.h>
 
-#define VSMOD_ABI 5u /* 4: every global's type and mutability (gsigs), checked at binding; 5: element segments'
-                           * dropped flags (nelem, edropped: table.init and elem.drop) */
+#define VSMOD_ABI 6u /* 4: gsigs; 5: element dropped flags; 6: multi-memory (memories[], mem_initials/maxes/shareds) */
 #define VSMOD_PAGE 65536u
 /* The address window reserved for every memory on 64-bit hosts: any i32 address plus any u32 offset plus the widest
  * access lands inside it, so a module built with VS_GUARD needs no explicit bounds check on a load or store — an
@@ -62,6 +61,8 @@ typedef struct vs_thread {
 struct vs_inst {
   uint8_t *mem;                    /* memory 0's base (== memory->base, cached: it never moves) */
   vs_memory *memory;               /* memory 0 */
+  vs_memory **memories;            /* every memory, imported then defined */
+  uint32_t nmemories;
   vs_ref *fimp;                    /* function imports, bound: fimp[k] for function index k < nfuncs_imported */
   vs_ref *frefs;                   /* this instance's own functions as refs: frefs[i - nfuncs_imported] */
   uint64_t *globals;               /* defined globals' 64-bit slots: globals[g - nglobals_imported] */
@@ -104,11 +105,15 @@ typedef struct {
   void (*init)(vs_inst *);         /* globals' initial values, element segments, then active data segments */
   int32_t start;                   /* the Wasm start function's index, or -1 */
   uint32_t nelem;                  /* element segments (I->edropped's size) */
+  uint32_t nmemories_imported, nmemories;
+  const uint32_t *mem_initials, *mem_maxes;
+  const int *mem_shareds;
 } vsmod_desc;
 
 /* Provided by the loader (exported from its executable; modules link against them at dlopen). */
 void vs_trap(vs_inst *I, const char *what) __attribute__((noreturn));
 int32_t vs_memory_grow(vs_inst *I, uint32_t delta);
+int32_t vs_memory_grow_idx(vs_inst *I, uint32_t midx, uint32_t delta);
 int32_t vs_table_grow(vs_inst *I, vs_table *t, uint32_t delta, const vs_ref *init);
 vs_exn *vs_exn_new(vs_inst *I, const vs_tag *tag, uint32_t n);
 void vs_throw(vs_inst *I, vs_exn *e) __attribute__((noreturn));
@@ -140,10 +145,13 @@ static inline uint64_t vs_sigcode(const char *s) {
 /* Bounds. VS_GUARD (64-bit hosts; the loader reserves VSMOD_WINDOW): loads and stores are unchecked, the guard pages
  * trap. Otherwise every access checks addr + width against the memory's committed size. Bulk operations and atomics
  * always check explicitly (their trap must come before any byte moves, and atomics also check alignment). */
-#define VS_BCHECK(I, a, w) do { if ((uint64_t) (a) + (w) > (I)->memory->size) vs_trap((I), "out of bounds memory access"); } while (0)
+#define VS_BCHECK_M(I, m, a, w) do { if ((uint64_t) (a) + (w) > (m)->size) vs_trap((I), "out of bounds memory access"); } while (0)
+#define VS_BCHECK(I, a, w) VS_BCHECK_M((I), (I)->memory, (a), (w))
 #ifdef VS_GUARD
+#define VS_CHECK_M(I, m, a, w) do { (void) (I); (void) (m); } while (0)
 #define VS_CHECK(I, a, w) do { (void) (I); } while (0)
 #else
+#define VS_CHECK_M(I, m, a, w) VS_BCHECK_M((I), (m), (a), (w))
 #define VS_CHECK(I, a, w) VS_BCHECK(I, a, w)
 #endif
 

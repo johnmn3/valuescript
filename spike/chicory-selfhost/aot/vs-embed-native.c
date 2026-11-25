@@ -1105,7 +1105,7 @@ static int bind_from_image(vs_inst *I, const vsmod_import *im, uint32_t kidx, co
       return 1;
     case VSMOD_TABLE: I->tables[kidx] = img_I->tables[x->index]; return 1;
     case VSMOD_TAG: I->tags[kidx] = img_I->tags[x->index]; return 1;
-    case VSMOD_MEMORY: I->memory = img_I->memory; return 1;
+    case VSMOD_MEMORY: I->memories[kidx] = img_I->memories[x->index]; if (kidx == 0) I->memory = I->memories[0]; return 1;
   }
   return 0;
 }
@@ -1114,7 +1114,7 @@ static int rec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *
   rbind_ctx *c = ctx;
   char full[600];
   snprintf(full, sizeof full, "%s.%s", im->module, im->name);
-  if (im->kind == VSMOD_MEMORY && !strcmp(full, "env.memory")) { I->memory = img_mem; return 1; }
+  if (im->kind == VSMOD_MEMORY && !strcmp(full, "env.memory")) { I->memories[kidx] = img_mem; if (kidx == 0) I->memory = img_mem; return 1; }
   if (c->th->has_image) {
     const char *look = !strcmp(im->module, "c") ? im->name : full;
     const vsmod_export *x = img_find(look);
