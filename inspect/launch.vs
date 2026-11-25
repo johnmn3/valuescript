@@ -22,12 +22,12 @@
    Differences from launch.py, named: the server answers one request at a time (vs.http.net's loop: a /api/eval or
    /api/job holds the others until it answers; launch.py's ThreadingHTTPServer ran them side by side); the network's
    stdout and stderr are two files the log reads in turn (launch.py merged the streams into one pipe), so
-   /api/broker-log lists its stdout's lines before its stderr's; the network is not its own process group: Ctrl+C at
-   the terminal reaches it with this host (net:local's shutdown hook stops its nodes), and a signal to this host alone
-   leaves it running (launch.py killed its group on SIGTERM); this host does not notice the network exiting by itself
-   (its nodes read alive false in /api/topology); a /health fetch has no 1.5 s bound; the two subprocesses' 120 s bound
-   is coreutils `timeout` (its exit 124 is launch.py's timeout answer); `started` and `uptime_s` are written from
-   millisecond clocks; the dashboard server's node names this program, vs/inspect/launch.vs."
+   /api/broker-log lists its stdout's lines before its stderr's; the network starts as its own process group
+   (`proc-spawn` :session true, as launch.py's start_new_session) and a SIGTERM/SIGHUP/SIGINT of this host stops
+   that group (net:local's shutdown hook, then SIGKILL), as launch.py did; this host does not notice the network
+   exiting by itself (its nodes read alive false in /api/topology); a /health fetch has no 1.5 s bound; the two
+   subprocesses' 120 s bound is coreutils `timeout` (its exit 124 is launch.py's timeout answer); `started` and
+   `uptime_s` are written from millisecond clocks; the dashboard server's node names this program, vs/inspect/launch.vs."
   (:require [vs.browser.serve :as serve]
             [vs.http.net :as net]
             [vs.host :as host]
@@ -223,7 +223,7 @@
   (let [port (free-base (+ 2 THREADS))
         out (str tmp "/net.out") err (str tmp "/net.err")
         id (host/proc-spawn ["bb" "net:local" "--no-open" "--no-build" "--port" (str port) "--threads" (str THREADS)]
-                            {:cwd eve :in :null :out :file :out-file out :err :file :err-file err})]
+                            {:cwd eve :in :null :out :file :out-file out :err :file :err-file err :session true})]
     (swap! -net assoc :id id :out out :err err)
     (let [deadline (+ (now-ms) 600000)]
       (loop []
