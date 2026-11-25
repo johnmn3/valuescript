@@ -1,0 +1,18 @@
+STATUS — teavm-driver — 2026-11-24 20:05 ET
+
+**C7 native cutover.** Updates are appended every 20 minutes, newest at the bottom. Raw logs stay on the teavm-driver box under /workspace/c7-notes/runs/.
+
+- **Build:** `cc -o aot/out/build aot/build.c && aot/out/build` returned rc 0 in about 13 s. `aot/out` must be created first; it is not in git.
+- **Chunk 1 A/B, same box, back to back (bin/vs, then aot/out/vs, private caches):** 210 files.
+  - wasmtime: 172 PASS, 9 FAIL, 29 WALLED.
+  - native: 177 PASS, 9 FAIL, 24 WALLED.
+  - verdict-diff.py: 203 SAME, 7 DIFF, 0 run by one side only.
+  - All 7 DIFFs are 60 s compile timeouts on one side only (load 7–17), not engine differences. Six of them went native-pass/wasmtime-wall: cljs_struct_fields, core_async, fin_u7_cljs_arrays, text_render, parse_l3c_rename and w3_simd. One went the other way: parse_dead_type_elim.
+  - Rerunning the 7 DIFFs natively (rw1): 6 pass, 1 walled. A rederive pass (rn1) is running now.
+  - The 9 FAILs match on both engines (b1_text_utf16, b1_text_u0001, canonical_form, the two binding refusal tests, js_string, aset_retention, core_template_calls, w4_roundtrip). By the pivot rule they are not C7 work.
+  - chunk 1 has 21 compile-rc-124 walls (walls124-chunk1.txt), queued for the quiet-hour rerun.
+- **Tools on this branch:** c7-tools/verdict-diff.py and c7-tools/suite-ab.sh. suite-ab.sh runs one chunk on both fronts back to back, then runs the diff, with a tree-wide watchdog.
+- **Venues:** chunks 1–2 go to bilbo and chunks 3–4 to frodo (lane-m/{bilbo,frodo}-mailbox). Job posts are NOT CHECKED: no post headings were visible on the remote at 20:03 ET.
+- **Session image:** CP19 kernel (6cc7602c) has been obtained locally for the native-seslink swap. The link has not run yet.
+- **Next:** post and land chunks 2–4 A/B on bilbo/frodo; run the native seslink with the CP19 kernel and re-run the macro walls; then the uncached start and the run cache.
+- **Box:** 92% disk, 95% inodes, load 17. The 4 GB C7 cache was cleared with the operator's yes.
