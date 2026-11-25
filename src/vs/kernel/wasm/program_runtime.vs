@@ -1244,6 +1244,7 @@
      (wasm/defn- lt_set_st {:return :none} [st k r]
        (wasm/let [w 0 a 0 e 0 root 0 nr 0 cr 0]
          (wasm/set! k (uzp k))
+         (wasm/when (wasm/<=u k 65535) (wasm/return))   ;; no block below 64 KiB is keyed ($lt_put_st's rule)
          (wasm/when (wasm/zero? st) (wasm/return))
          (wasm/set! a (wasm/i32-load (wasm/+ st 16)))
          (wasm/set! w (alloc_sized 64))
@@ -1286,10 +1287,11 @@
              (wasm/br L)))
          (loc_install (loc_build name prelude (wasm/+ nl 1) 0))
          0))
-     ;; vs.analyzer/rt-loc-link [node loc] -> nil: the analyzed node takes the form's record (vs-with-loc)
+     ;; vs.analyzer/rt-loc-link [node loc] -> nil: the analyzed node takes the form's record (vs-with-loc); the node is
+     ;; fresh, so a record its key holds is a freed block's and the form's replaces it ($lt_set, as $srcposset_st)
      (wasm/defn rtloclink {:export "prog:vs.analyzer/rt-loc-link"} [node loc]
        (wasm/when (wasm/zero? (locrp loc)) (wasm/return 0))
-       (lt_put node loc)
+       (lt_set node loc)
        0)
      ;; vs.analyzer/rt-loc-macro [x form name] -> x: a macro's expansion x that the reader never placed takes the
      ;; macro call's record with the macro's name — the breadcrumb that says which macro wrote the code
@@ -1349,13 +1351,23 @@
          (lt_put f r)
          f))
      ;; __vs-srcPosSet [ir analyzed] -> nil: the IR node takes the analyzed node's record (ir.vs vs-record-ir-pos)
+     ;; The IR node is FRESH here (ir.vs places it as it builds it), so a record its key already holds is a freed
+     ;; block's: the table is keyed by block offset and THE SESSION empties it only once no root is pending, so a
+     ;; later form's node in a reused block met the earlier form's record. MEASURED before (2026-11-25, the core mint
+     ;; on generations 1 and 2): 342 of 2,707 `pos` sidecars carried the previous form's position (`vs.core/-c2-get2`
+     ;; `b0+5 2 -10 16 -10 42`, a line of `-c2-conj-vals`). The node's own record replaces it, and a node with none
+     ;; clears it ($lt_set)
      (wasm/defn- srcposset_st [st ir an]
-       (wasm/let [r 0 a 0 e 0 root 0 nr 0 cr 0]
+       (wasm/let [r 0 a 0 e 0 root 0 nr 0 cr 0 o 0]
          (wasm/when (wasm/zero? st) (wasm/return 0))
          (wasm/set! r (lt_get an))
-         (wasm/when (wasm/zero? r) (wasm/return 0))
-         (wasm/when (lt_get ir) (wasm/return 0))
-         (lt_put ir r)
+         (wasm/set! o (lt_get ir))
+         (wasm/when (wasm/zero? r)
+           (wasm/when o (lt_set ir 0))
+           (wasm/return 0))
+         (wasm/when (wasm/= o r) (wasm/return 0))
+         (lt_set ir r)
+         (wasm/when o (wasm/return 0))
          (wasm/set! a (wasm/i32-load (wasm/+ st 36)))
          (wasm/set! e (kernel/retire_begin_read))
          (wasm/block d
@@ -1410,7 +1422,8 @@
            (wasm/block d
              (wasm/loop L
                (wasm/br-if d (wasm/>=u i n))
-               (wasm/set! v (vec_conj v (locr_vec (lt_get (k_vnth l i)))))
+               ;; a node whose record a later put cleared ($srcposset_st) is skipped
+               (wasm/when (lt_get (k_vnth l i)) (wasm/set! v (vec_conj v (locr_vec (lt_get (k_vnth l i))))))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br L))))
          (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
