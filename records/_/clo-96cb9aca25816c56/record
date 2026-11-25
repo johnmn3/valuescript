@@ -6,4 +6,4 @@ module clo-96cb9aca25816c56 clo-96cb9aca25816c56.wasm sha256:5eab508f6b912bd2004
 leaf clo-96cb9aca25816c56 0 "vs.core/num-mod"
 leaf clo-96cb9aca25816c56 1 "vs.core/num-add"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

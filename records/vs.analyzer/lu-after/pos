@@ -4,17 +4,15 @@ b0+15 2 2 19 2 36
 b0+23 2 2 11 2 37 vs.analyzer/lu-sym
 b0+35 2 2 3 3 124
 b0+37 2 -1 67 -1 96 vs.analyzer/lu-sym
-b0+39 2 -40 56 -40 70
-b0+43 2 -1 67 -1 96 vs.analyzer/lu-sym
 b0+47 2 3 50 3 115 vs.analyzer/accumulator-2
 b0+49 2 3 94 3 113 vs.analyzer/accumulator-2
-b0+65 2 -41 13 -41 47 and
+b0+65 2 3 81 3 114
 b0+69 2 3 50 3 115 vs.analyzer/accumulator-2
 b0+87 2 3 35 3 119 vs.analyzer/lu-drops-onto
-b0+159 2 -40 13 -40 74 and
-b0+165 2 3 35 3 119 vs.analyzer/lu-drops-onto
-b0+183 2 -42 13 -42 39 and
-b0+185 2 3 35 3 119 vs.analyzer/lu-drops-onto
+b0+218 2 -40 24 -40 40
+b0+228 2 3 35 3 119 vs.analyzer/lu-drops-onto
+b0+296 2 -40 75 -40 117 vs.analyzer/lu-max
+b0+300 2 3 35 3 119 vs.analyzer/lu-drops-onto
 b0+379 2 3 16 3 122
-b0+385 2 -42 24 -42 38
+b0+385 2 3 5 3 123
 b0+389 0 0 0 0 0

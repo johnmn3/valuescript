@@ -6,4 +6,4 @@ module clo-2f6178129e138a27 clo-2f6178129e138a27.wasm sha256:a2e00a4a9ecb414ebb8
 leaf clo-2f6178129e138a27 0 "clo-64edc8ff0c1eb156"
 leaf clo-2f6178129e138a27 1 "group-by"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

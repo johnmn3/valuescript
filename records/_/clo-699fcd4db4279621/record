@@ -75,4 +75,4 @@ leaf clo-699fcd4db4279621 68 "throw-error"
 leaf clo-699fcd4db4279621 69 "apply"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

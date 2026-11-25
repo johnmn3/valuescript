@@ -6,4 +6,4 @@ module clo-fec431428bf7e677 clo-fec431428bf7e677.wasm sha256:be1a3bd973a2a2a1ccc
 leaf clo-fec431428bf7e677 0 "vs.net.bytes/at"
 leaf clo-fec431428bf7e677 1 "vs.core/rt-byte"
 layout value collection
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

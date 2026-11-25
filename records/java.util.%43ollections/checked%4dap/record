@@ -5,4 +5,4 @@ span sha256:9d5a838fb40db9cb7ac04cb2645ac6c8e1dfae6eba6fc8a10781f31b281519fd 29
 order 1000000
 module fn fn.wasm sha256:7c1bb455633967acdc05dcce79ffee6de1f9e1e74880017e186f2e6ef87830da 472 kind=1 arity=67
 layout value collection
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

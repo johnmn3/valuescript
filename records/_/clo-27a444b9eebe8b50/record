@@ -6,4 +6,4 @@ module clo-27a444b9eebe8b50 clo-27a444b9eebe8b50.wasm sha256:dfc301eb47cb8429f62
 leaf clo-27a444b9eebe8b50 0 "\x02:name"
 leaf clo-27a444b9eebe8b50 1 "get"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

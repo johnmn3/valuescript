@@ -8,7 +8,7 @@ b0+35 2 4 19 4 51 vs.analyzer/f6-direct-sym
 b0+45 2 -5 75 -5 89 vs.analyzer/f6-direct-l3
 b0+47 2 5 33 5 54 vs.analyzer/f6-direct-sym
 b0+57 2 5 19 5 83 vs.analyzer/f6-direct-l2
-b0+59 2 -5 45 -5 71
+b0+59 2 5 55 5 82
 b0+67 2 5 19 5 83 vs.analyzer/f6-direct-l2
 b0+81 2 -5 75 -5 89 vs.analyzer/f6-direct-l3
 b0+83 2 6 33 6 53 vs.analyzer/f6-direct-sym

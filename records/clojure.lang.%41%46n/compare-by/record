@@ -7,4 +7,4 @@ module fn fn.wasm sha256:99e8f870ddb2a17a47132c04ded4e37cf563e6f8ac6d339016105fc
 leaf fn 0 "true?"
 leaf fn 1 "false?"
 layout value collection
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

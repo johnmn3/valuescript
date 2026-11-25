@@ -6,4 +6,4 @@ module clo-4f72407a80aab493 clo-4f72407a80aab493.wasm sha256:dfc301eb47cb8429f62
 leaf clo-4f72407a80aab493 0 "\x02:name"
 leaf clo-4f72407a80aab493 1 "get"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
