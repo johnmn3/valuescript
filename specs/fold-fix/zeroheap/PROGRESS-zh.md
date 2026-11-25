@@ -506,3 +506,68 @@ the walk passes. Judged on fib_lazy, seq_combinators and
 lazy_seq_deep passing at size m with hash = refs.tsv and no other
 museum row changing. No fix code is in this classification; the
 classification is the deliverable.
+
+## The lazy-spine fix — mechanism proof (2026-11-25, successor seat)
+
+Re-derivation at the exhibit pin (builder a1e26109de831770, tree
+~/zh-work/base-vs, pin main b14aafbcf9, VS_F6=0, direct runs
+bin/vs run; wabt 1.0.39, wasmtime 45.0.1, J). The banked
+classification stands in effect — the three chains die of retained
+bytes at the 2 GiB ceiling — but the mechanism is narrower than
+"the realized prefix stays resident", and the consumer is
+exonerated:
+
+- Live-bytes curves (vs.memstat: per-class live blocks x block
+  sizes + class-15 bytes, sampled inside the walk): the
+  counter+take chain grows +80 MB per 100k steps (~802 B/step);
+  the fib pipeline (filter over take over fib-seq) ~1,000 B per
+  fib step (class census at n=250000: 64 B class +2,499,451,
+  128 B +624,852, 32 B +311,443 = 249.9 MB retained); the
+  partition/interleave/map chain ~1,700 B/step. All dead linear.
+  Frees run throughout (~10 blocks/step: replaced LZST states,
+  scope-tossed temporaries), but each step's terminal web —
+  carrier frame, its atom, the realized LZST state, the cons
+  cell, the force and thunk closures — never reaches count zero:
+  every web block is held by its predecessor (the tally reads the
+  LZSQ edges at slots 0 and 2; the realized state holds the cell;
+  the cell's rest holds the next carrier) and the head carrier is
+  held by the enclosing scope's allocation log (tally.vs: a block
+  an open log notes is kept by that log for every frame inside its
+  scope), so the flush's freeing cascade never starts.
+- The consumer's shape is not a factor (correction to any
+  consumer-side theory): (reduce + chain) and a hand-written loop
+  over the same fib chain at n=250000 allocate the same
+  (22,827,773 vs 22,578,101) and grow live bytes IDENTICALLY,
+  class for class. The bare counter chain passes at n=1000000
+  under reduce, a hand loop and nth alike (73.8M / 71.9M / 44.0M
+  allocs): it fits under the ceiling; it does not stream. The
+  deaths are per-shape web weight x steps, summed over a probe's
+  walks inside one fn body.
+
+The fix — ZH's linearity treatment extended to the spine. Where a
+lazy pipeline is singly consumed (each carrier forced once, never
+touched after the walk passes it), each layer releases the
+carrier it has just stepped past: one committed atom write —
+reset! of the carrier's atom (slot 2 of the LZSQ frame) to nil —
+drops the realized state; the state drops the cons cell; the cell
+drops the next carrier's chain hold; the tally flush frees the
+web inside its normal lag. A passed carrier is never forced again
+(linearity), so the tombstone is unobservable; realize-once holds
+for every carrier ahead of the frontier.
+
+Miniature (hand-written releasing pipeline compiled by the base
+builder, no analyzer change; probes ~/zh-work/spine/x-rel-fib.vs):
+releasing take / filter / walker over the fib chain. At n=250000
+the sum is 62506264819512, byte-identical to the plain walk's;
+live-bytes plateau at ~3.98 MB (baseline 1.97 MB) against the
+plain walk's ~250 MB retained at the same n. At n=1000000 the
+plateau holds (~3.96 MB at 150k outputs; the plain walk reads
+302 MB there). vs.core/frame-slot-offset and vs.core/lazy-seq?
+are callable from program code; reset! on a carrier's atom is a
+plain committed write. Next: the same helpers for map /
+interleave / partition (lazy_seq_deep's shapes), the
+seq_combinators last-use question (its bound chains are read
+again by take-last / take 5 — only its final pipeline is a
+last-use site), then the analyzer implementation: zh-spine sites
+in analyzer.vs under VS_ZH, with the fold fix's guard discipline
+(captured vars, original-form fallback).
