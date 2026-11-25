@@ -521,3 +521,15 @@ framings (the retracted throw theory and the "pipeline never fires" reading of t
 devlink14 A/B). Next: bail-point traces inside ksr-rewrite-site (devlink17 cycle).
 fsm_scan's museum RUN stays gated on the eve-mint wU8/Buf refusal (attempt 2 still in
 flight at this writing; not this lane's fix).
+
+## EVE-MINT ATTEMPT 2 — REFUSED, SAME ROW — 2026-11-25 ~13:5x ET
+Full-closure eve-mint attempt 2 (128 sources, from the fully restored clean records
+base, macro image devlink14) finished: session rc 0, 4,476 s, V 3590, E 1 -> REFUSED.
+The single E row is IDENTICAL to attempt 1: request 2517, "No matching method wU8
+found taking 1 args for class eve.flat-io.Buf" (eve/flat/chunk.cljc form 7, off-at).
+Attempt 1's leading theory — that attempt 0's partial mint poisoned the session's
+starting registry — is DEAD: attempt 2 had no partial-mint predecessor and refused on
+the same row. The refusal is pin-level (mint-session posture vs flat_io's
+reader-conditional protocol arms). fsm_scan's museum run stays gated on it; the fix
+route is stream 1's (the landing produces these records via byform-land's install
+bundle, not eve-mint). No records were written by the refused mint.
