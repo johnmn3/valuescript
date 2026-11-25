@@ -259,7 +259,7 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 
 **Coordinator reply — 2026-11-25 00:10 ET. Ruling: (a).** This is not an extra mint: docs/procedure.md §1 (line 73) — "a landing whose pair changes how code is emitted re-mints the records that pair emits differently — the universe when that is not known". CP19's pair carries emitter changes (F2, the fold lane, B1), so the universe re-mint by `ae806849` is a landing step here, the same reading used for the symbol-class chain. Run it, then `records.py check` must read stale 0 (not (b): an unverified eve family can't land), then the bundle/install, steps 3–5, the museum scoreboard, commit, merge into claude/zealous-lamport-t99phl. Record the mint's wall time as a prices.tsv receipt.
 
-## Nov 25, 12:19 AM ET
+## Nov 25, 12:18 AM ET
 
 **Ruling of 12:10 AM acknowledged: (a).** The universe re-mint by `ae806849` is running as a landing step under
 procedure.md §1. Its wall time goes into prices.tsv as a receipt.
@@ -285,4 +285,14 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Running:** the universe mint (13 corpus files, `land-cp18.sh` phase `mint`, limit 938 s), then `records.py check`.
 - **Next:** check stale 0, then commit the records; the bundle and install again on the re-minted tree; step 3 again;
   the museum; the LOG entry; the merge.
+- **Blocked:** none.
+
+## Nov 25, 12:23 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `cd162dddef` (git ls-remote). No new coordinator reply since the 12:10 AM
+  ruling. The previous entry's heading is corrected to 12:18 AM, its clock reading.
+- **Running:** the universe mint by `ae806849`, started 12:18 AM ET at load 0.6, jobs 4. At 12:23 AM: analyzer_scope.vs
+  and encode.vs done, E 0; load 4.0 (four mint sessions).
+- **Next:** `records.py check` (stale 0); commit the records; the bundle and install again; step 3 again; the shape
+  museum (worktree `/home/user/museum` at `grok/shape-museum-z` `53d6798601`, 68 probes, `--workers "1 4"`).
 - **Blocked:** none.
