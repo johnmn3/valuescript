@@ -358,3 +358,69 @@ logs (16 TCB-sidecar crashes apiece). The vanilla rows above were run
 by repairing that env by hand — same ladder, same built wasms, pyshim
 on PATH.
 
+## Arena design (John's project ruling, 2026-11-24 15:16 ET) — design only
+
+The ruling stands verbatim in docs/memory-model.md beside rule 12:
+"We can allow it under this project - the arena must be built according
+to these semantics. Fully thread local unless made thread safe
+explicitly." Rule 12's own block stands unchanged above it: a per-thread
+scratch is allowed when it (a) is a `ThreadUnsafe…` global of the wasm
+instance, never shared and never published; (b) holds no value and is
+never reachable from one; (c) is fully overwritten by each use before
+any read; (d) is thrown away by its thread when done, never adopted by
+the allocator's lifetime rules or the tally's walk. This design keeps
+the arena inside those clauses and inside the ruling.
+
+**Shape.** The arena is a per-thread bump region owned by the ZH pass's
+rewritten sites — the second half of zero-heap, after the transient
+rewrite. Per wasm thread: one arena state (base, cursor, high-water) in
+`ThreadUnsafe…` globals of the instance, mirroring the F5
+`vs.ThreadUnsafePscr` precedent. Allocation is a cursor bump: no free
+list, no tally entry, no epoch — nothing about an arena block is known
+to the allocator, per clause (d) and rule 12's line that anything
+needing the tally, the epoch, or a free list is not built. Arena blocks
+are laid out exactly as eve blocks (the persistent-scratch shape), so a
+value that escapes is *copied in* at the boundary — never adopted, never
+referenced in place.
+
+**Confinement (no cross-thread pointers).** A site is arena-eligible
+only when the same linearity/escape analysis that licenses the
+transient rewrite proves the arena-allocated shapes thread-confined for
+the site's activation. Escape happens exactly one way: copy-in at the
+site boundary (the `persistent!` move is the existing model — the
+transient's contents are copied into counted blocks; the arena cursor
+then resets). A future/pmap boundary is an escape point: a value that
+crosses to another thread is copied in first. No pointer into another
+thread's arena can exist, because no arena address ever becomes a value
+word — the same backstop rule 12 keeps for scratch.
+
+**Lifetime and reset.** Arena lifetime is one rewritten site activation
+(a reduce / loop-step region). The cursor is saved at site entry and
+restored at exit — thrown away whole, per clause (d); reused space is
+overwritten by construction before any read, per clause (c); nothing is
+zeroed (rule 12: never zero on reuse). If a site activation outgrows
+the region, that activation falls back to counted allocation — never a
+trap, never a wrap.
+
+**The explicit thread-safe variant.** The default is always
+thread-local. Where a site must build shared structure (the PAR combine
+shape: per-worker partials merged into one result), the site names the
+thread-safe form explicitly — working name `arena/ts`, priced and named
+at the site, never inferred: an atomic-bump shared region whose blocks,
+once published, are immutable, and which escape by the same copy-in
+rule. No other sharing exists.
+
+**Interaction with the rest of ZH.** Arena selection is part of the
+same rewrite, so the with-redefs guard/fallback discipline applies
+unchanged: the fallback (original) form never touches the arena.
+Unprovable confinement means the site is simply not arena-selected —
+the transient rewrite remains its treatment.
+
+**First target and open questions.** The first measured target is the
+freq_p residue banked earlier in this file (ZH 3,812,771 allocs vs the
+hand twin's 2,212,768): per-row update temporaries the transient
+rewrite still allocates as counted blocks. Open for the build phase,
+named not decided: region sizing (fixed per-thread region vs throwaway
+segments — a segment is discarded whole, never adopted); the mesh
+worker model's ThreadUnsafe discipline at spawn/join; the price of the
+`arena/ts` atomic bump measured against the copy-in cost it replaces.
