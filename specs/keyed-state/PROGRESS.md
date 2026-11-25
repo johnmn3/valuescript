@@ -336,3 +336,54 @@ in ~/keyed and the scratch tree). Note for what follows: because the rewrite nev
 NONE of the downstream machinery (template extraction, the two compilers, the site
 rewrite) has executed yet — the next A/B is its first exercise, and a further per-probe
 no-fire is bisected, not assumed away.
+
+
+## Devlink9 bake failure — bisect state (2026-11-25 ~03:2x ET)
+
+Post-fix record set (harvest3, builder devlink8): linkstream RC=0 (7,560 modules), then
+byform-link's template step FATAL: "the linked module does not validate: function[5092]
+invoke/d0: type mismatch: expected i32 but nothing on stack" (devlink9/logs/template.log;
+bake.wasm = the linked module, 18,717,280 B). Facts, all firsthand:
+- The 4 delta records (ksr-qname new; ksr-note-def!, ksr-rewrite-site, ksr-walk recompiled)
+  each validate standalone (wasm-validate, wabt 1.0.39, rc=0).
+- Function 5092 is invoke/d0 in BOTH devlink8 (valid, 11,145 B, compare-chain dispatch)
+  and the failed module (12,863 B, hash-dispatch prologue) — same name/index/signature,
+  a different compilation of the dispatcher body.
+- Records are deterministic across builder vintages: harvest4 (builder devlink6) over the
+  post-fix source changed 0 records. The vintage theory is dead; the post-fix record SET
+  is the delta (take 8 linked the pre-fix set clean).
+- The VS_KSR=0 relink (devlink9b) failed identically, but that test is VOID for the
+  env-scrubbed legs: bake-cut forwards only KERNEL_KEYSTREAM (its KSFWD) to the dsl-emit
+  legs, so the switch cannot be shown to have reached the bake.
+Bisect V3 (running): the qname fix with the helper INLINED at its three call sites and the
+ksr-qname defn removed (block back to 1,582 lines; scratch tree only, ~/keyed untouched).
+V3 links => the new var is the trigger (a toolchain finding for stream 1; V3 ships as the
+fix's form). V3 fails => the call-site changes themselves are implicated; escalate with
+the invoke/d0 evidence.
+
+## 2026-11-25 ~03:40 ET — bisect verdict: the analyzer records are EXONERATED; the convicting variable is the tree builder during the bake
+
+- Devlink11 (the byte-identical take-8 record set, pre-fix source sha
+  90ac407b77a187c8) failed with the same template FATAL. The post-fix
+  records, the qname helper, and the V3 inline form are all cleared: no
+  analyzer record set links differently from any other on this tree.
+- The one state that changed between take 8 (success) and takes 9-11
+  (failures): the scratch tree builder. Take 8 baked with the shipped
+  CP18 pair a1e26109de831770 in src/vs/kernel/wasm/valuescript.wasm;
+  devlink8 (886e66f0d299d51aef5b) was installed over it at 06:07:56 UTC,
+  after take 8 finished and before the museum runs, and every later
+  bake compiled bake.vs with the tip compiler. The failing bake.wasm
+  (18,717,280 B, identical across takes 9/9b/10/11) carries a
+  hash-dispatch invoke/d0 the shipped compiler emits as a compare
+  chain; the tip-emitted form does not validate (function[5092]:
+  expected i32 but nothing on stack).
+- Read: a backend self-host defect at the integration tip, exposed by
+  compiling toolchain/bake.vs with the tip compiler — NOT a KSR
+  defect. (Consistent with the earlier correction: the auto-walk,
+  KSR included, never runs on vs.* namespaces during the bake.)
+  Flagged for stream 1: the pair-after-next landing will bake with a
+  tip-built pair as its builder and can hit the same wall.
+- Vehicle rule for this lane from here: links run with the SHIPPED
+  builder in the tree; the freshly linked image is installed only for
+  museum runs, and the shipped builder is restored before the next
+  link. Devlink12 tests the restore over the current record set.
