@@ -3,7 +3,7 @@ name eve.mem/i32-pattern-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:7a901be634703567f56845629d65918597eb37be5f0aca1120ad81c566d23743 2736
 module meta meta.wasm sha256:f53a3ded3a58165078b8c627b9d6bcc190049231bba36a20c87b03ac08ca3bc7 912 kind=0
-module fn fn.wasm sha256:39d23e85fe83853f2801fd920b8c31ec2d35045a72286b0559694441ebf5d08a 4682 kind=1 arity=66
+module fn fn.wasm sha256:dc37c518beaf0debf596b5d384b2f74014e92db4b516e7f42d4a7ab1181a6fcd 5084 kind=1 arity=66
 leaf meta 0 "eve.mem/i32-pattern-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-inc"
 leaf fn 10 "vs.core/num-lt"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -3,7 +3,7 @@ name eve.vec/dispose!
 source vendor/eve/src/eve/vec.cljc
 span sha256:e05c7dba7a602a0c7a89f1c7a36209dca76abf7ac5a9039efde0e158e0266efb 372
 module meta meta.wasm sha256:56b67cc8a8724136a0a2a2b394a2ab61ae8fa3174aebd0737353553fb427330d 979 kind=0
-module fn fn.wasm sha256:20f4c17b7afa802b0acc6661cab8b4f310ec5536b83153338799b4fded0e89bb 2466 kind=1 arity=65
+module fn fn.wasm sha256:1b7383bb5bfcf9b344e3f78542faa39e04e6179a083cfa1e4d173b28be121343 2462 kind=1 arity=65
 leaf meta 0 "eve.vec/dispose!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.vec/live-offsets
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

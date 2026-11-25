@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 24 2 37
-b0+17 2 2 3 2 38 vs.jit.wasm-builder/wasm-buffer-uleb
-b0+350 0 0 0 0 0
-b0+351 2 3 3 3 31
-b0+359 0 0 0 0 0
+b0+17 0 0 0 0 0
+b0+348 2 3 3 3 31
+b0+356 0 0 0 0 0

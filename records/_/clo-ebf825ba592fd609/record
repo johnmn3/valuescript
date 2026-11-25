@@ -1,0 +1,19 @@
+vs-record 1
+name clo-ebf825ba592fd609
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:35d6ba97536e39f2a00820c2f2c1e664f7ca89d237c9259aa98e26bf9baf76e9 978
+module clo-ebf825ba592fd609 clo-ebf825ba592fd609.wasm sha256:721feef3cb0325865d144ece5b97aabf01d86aa91edff7db19b770ae8ecfd25e 1130 kind=1 cid=clo-ebf825ba592fd609 capc=2 argc=1 arity=67
+leaf clo-ebf825ba592fd609 0 "nth"
+leaf clo-ebf825ba592fd609 1 "\x02:methods"
+leaf clo-ebf825ba592fd609 2 "mapcat"
+leaf clo-ebf825ba592fd609 3 "clo-d4682e3854f163f5"
+leaf clo-ebf825ba592fd609 4 "some"
+leaf clo-ebf825ba592fd609 5 "\x01java.lang.Object"
+leaf clo-ebf825ba592fd609 6 "vs.core/num-equals"
+leaf clo-ebf825ba592fd609 7 "\x01Object"
+leaf clo-ebf825ba592fd609 8 "empty?"
+leaf clo-ebf825ba592fd609 9 "clo-5df2d15449af71af"
+leaf clo-ebf825ba592fd609 10 "map"
+leaf clo-ebf825ba592fd609 11 "cons"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -3,7 +3,7 @@ name eve.vec/collect-trie-live!
 source vendor/eve/src/eve/vec.cljc
 span sha256:5e65642e500d5828dabca37ed7241a2e83a7f1bf736aea639c20de167cce6c4f 525
 module meta meta.wasm sha256:02b1731fa0f028a1c76e6aaa400948b88e19dfaccf2dec9d620c2edef604b6e0 1065 kind=0
-module fn fn.wasm sha256:1e75bef1dc88e56bc7fa333c833e96c778671df26c6ec4fddfd5d6ed8a9b4a59 4264 kind=1 arity=70
+module fn fn.wasm sha256:1496565eaf1ce3fbe2dd97134ecac0fc74f99c8aea153c609470a6d1f0a5430c 4258 kind=1 arity=70
 leaf meta 0 "eve.vec/collect-trie-live!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 21 "vs.core/num-zero?"
 inline eve.vec/live-slots
 inline eve.vec/node-get
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

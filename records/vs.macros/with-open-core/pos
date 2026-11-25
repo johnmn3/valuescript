@@ -13,7 +13,7 @@ b0+935 2 5 15 5 33
 b0+945 2 5 7 11 68
 b0+947 2 6 17 6 29 vs.macros/-sym
 b0+957 2 6 9 11 67 vs.macros/-list3
-b0+960 2 -4 29 -4 87 vs.macros/-make-list
+b0+960 2 -4 11 -4 23 vs.macros/-sym
 b0+970 2 6 30 6 58 vs.macros/-vec2
 b0+1387 2 6 9 11 67 vs.macros/-list3
 b0+1390 2 7 19 7 31 vs.macros/-sym

@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+15 2 2 35 2 52 vs.jit-wasm/call-arg
 b0+60 2 2 23 2 57
-b0+66 2 -1 28 -1 35 vs.jit-wasm/call-arg
+b0+66 2 3 27 3 44 vs.jit-wasm/call-arg
 b0+111 2 3 15 3 49
 b0+117 2 2 11 3 50
 b0+121 2 2 3 7 45
@@ -14,14 +14,14 @@ b0+287 2 4 9 4 39 or
 b0+368 2 0 78 0 89
 b0+370 2 4 9 4 39 or
 b0+374 2 0 78 0 89
-b0+375 2 0 52 0 76 vs.jit-wasm/w5-rng-min
+b0+375 2 6 29 6 38
 b0+385 2 6 15 6 39 vs.jit-wasm/w5-rng-pow10
 b0+794 2 6 7 7 43
-b0+796 2 -3 3 0 92
+b0+796 2 7 20 7 33
 b0+799 2 7 25 7 32
-b0+839 2 -3 3 0 92
-b0+840 2 7 9 7 42 vs.jit-wasm/w5-rng-mk
+b0+839 2 7 20 7 33
+b0+840 2 0 7 0 90 vs.jit-wasm/w5-rng-mk
 b0+842 2 7 34 7 41
-b0+882 2 7 9 7 42 vs.jit-wasm/w5-rng-mk
+b0+882 2 0 7 0 90 vs.jit-wasm/w5-rng-mk
 b0+1580 2 0 78 0 89
 b0+1581 0 0 0 0 0

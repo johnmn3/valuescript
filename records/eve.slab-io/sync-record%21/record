@@ -3,7 +3,7 @@ name eve.slab-io/sync-record!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:8535f8a35134459f058e94468d08ced2ee0da0c64ae9fcf844a81c696d447de0 391
 module meta meta.wasm sha256:a26399b71c94e8c6866a58ab6a714c01c66b90c0faec994f49236e30a90df32d 903 kind=0
-module fn fn.wasm sha256:c49b2bf579c4974892ee678eb756acd56bbb893b6da56b21e6aa86fc171af216 4088 kind=1 arity=66
+module fn fn.wasm sha256:fe34ed9d7cc0f8508c4bbe92fab766dcfe7b9c46d1f91de4bd63065810d7a0a6 5124 kind=1 arity=66
 leaf meta 0 "eve.slab-io/sync-record!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,10 +36,11 @@ leaf fn 10 "vs.core/num-min"
 leaf fn 11 "vs.core/rt-scope-open-mark"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "aget"
-leaf fn 15 "vs.core/num-mul"
-leaf fn 16 "vs.core/num-add"
-leaf fn 17 "mmap/i32!"
-leaf fn 18 "vs.core/num-inc"
+leaf fn 14 "vs.core/num-double"
+leaf fn 15 "aget"
+leaf fn 16 "vs.core/num-mul"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "mmap/i32!"
+leaf fn 19 "vs.core/num-inc"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

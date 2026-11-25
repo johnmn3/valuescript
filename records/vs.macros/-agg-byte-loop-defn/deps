@@ -2,16 +2,15 @@ nil?
 vs.macros/-acc-push
 vs.macros/-acc5
 vs.macros/-acc6
+vs.macros/-agg-byte-loop-eol
 vs.macros/-agg-byte-loop-name
 vs.macros/-agg-byte-row
 vs.macros/-fnth
 vs.macros/-list2
 vs.macros/-list3
 vs.macros/-list4
-vs.macros/-list5
 vs.macros/-make-vector
 vs.macros/-sym
 vs.macros/-vec2
 vs.macros/-wc-u8
 vs.macros/defn-core
-vs.reader-host/sym

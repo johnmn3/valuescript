@@ -1,12 +1,8 @@
 clojure.core/merge
-eve.flat-io/buf-u8
 list
-vs.core/num-band
-vs.core/num-bor
-vs.core/num-lt
-vs.core/num-ushr
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
+vs.interop/invoke
 vs.macros/defn-core

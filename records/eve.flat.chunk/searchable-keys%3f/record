@@ -3,7 +3,7 @@ name eve.flat.chunk/searchable-keys?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c7ff8c1a984699e68e3e52b06e803c3ca2966571f656bf79cb2dbfaa3cf5556f 1291
 module meta meta.wasm sha256:8ae53a6c525cdd63da8393fe878f903105ec21f4e387dff9d995194f4c5fb271 1278 kind=0
-module fn fn.wasm sha256:626e953226be98953b41b92a24e936fc0aa4c88c2ddfc4dc315549ec5247a538 17734 kind=1 arity=66
+module fn fn.wasm sha256:18750086ebcc308b2e684509b7edcc4dbc2203b3a3bf3fae3bae3d1ad6b9b791 12844 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/searchable-keys?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,28 +37,32 @@ leaf fn 7 "\x02:eve.flat.chunk/none"
 leaf fn 8 "get"
 leaf fn 9 "identical?"
 leaf fn 10 "\x02:b"
-leaf fn 11 "binary-ubyte"
-leaf fn 12 "vs.core/num-ulong"
-leaf fn 13 "=="
-leaf fn 14 "vs.core/num-inc"
-leaf fn 15 "vs.core/num-lt"
-leaf fn 16 "vs.core/num-bnot"
-leaf fn 17 "vs.core/num-add"
-leaf fn 18 "nth"
-leaf fn 19 "\x02:wide?"
-leaf fn 20 "eve.flat.chunk/parse-column"
-leaf fn 21 "\x02:valid"
-leaf fn 22 "\x02:kind"
-leaf fn 23 "vs.core/num-long"
-leaf fn 24 "vs.core/num-mul"
-leaf fn 25 "vs.core/num-le"
-leaf fn 26 "identity"
-leaf fn 27 "vs.core/rt-win-open"
-leaf fn 28 "vs.core/rt-win-q1"
-leaf fn 29 "vs.core/rt-win-q2"
-leaf fn 30 "assoc"
-leaf fn 31 "lookup-value"
-leaf fn 32 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 11 "vs.core/rt-scope-open-mark"
+leaf fn 12 "vs.core/num-int"
+leaf fn 13 "vs.core/num-double"
+leaf fn 14 "aget"
+leaf fn 15 "vs.core/num-long"
+leaf fn 16 "vs.core/num-ulong"
+leaf fn 17 "=="
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "eve.flat-io/varint"
+leaf fn 20 "nth"
+leaf fn 21 "\x02:wide?"
+leaf fn 22 "eve.flat.chunk/parse-column"
+leaf fn 23 "\x02:valid"
+leaf fn 24 "\x02:kind"
+leaf fn 25 "vs.core/num-mul"
+leaf fn 26 "vs.core/num-add"
+leaf fn 27 "eve.flat-io/u32"
+leaf fn 28 "eve.flat-io/u16"
+leaf fn 29 "vs.core/num-le"
+leaf fn 30 "identity"
+leaf fn 31 "vs.core/rt-win-open"
+leaf fn 32 "vs.core/rt-win-q1"
+leaf fn 33 "vs.core/rt-win-q2"
+leaf fn 34 "assoc"
+leaf fn 35 "lookup-value"
+leaf fn 36 "vs.core/prog-h-state-swap-stmt4"
 inline eve.flat-io/u8
 inline eve.flat.chunk/col-parts
 inline eve.flat.chunk/off-at
@@ -66,4 +70,4 @@ inline eve.flat.chunk/seq-parts
 inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

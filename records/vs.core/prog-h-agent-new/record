@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-agent-new
 source src/vs/core.vs
 span sha256:e9af982c7b63f6ab618867d942cfc9fbc387ae53ee37bd2977237dc6d965227e 649
-module fn fn.wasm sha256:89c284ecd290d04a2beb80bceb4e1f28ed746fefb9d19da3a61999409f42b5f3 1800 kind=1
+module fn fn.wasm sha256:c66e478cc46efa15d6c8cceaaf01eed616c56a416b5f8ac63e12a9e1c954768e 1802 kind=1
 leaf fn 0 "vs.core/rt-atom-new"
 leaf fn 1 "\x02:error-handler"
 leaf fn 2 "vs.core/rt-nil"
@@ -35,4 +35,4 @@ leaf fn 28 "throw-error"
 inline vs.core/prog-h-meta-opt
 inline vs.core/prog-h-ref-validate
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

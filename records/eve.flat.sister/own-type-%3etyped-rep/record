@@ -3,7 +3,7 @@ name eve.flat.sister/own-type->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:1b1508593509c29baf4c45d5ecb496fd25aef9beed551f583c6ae1e4961aa0f6 481
 module meta meta.wasm sha256:32ca1e2946b20d9d926fc64e6f6865140af12ba47c1895b1ebd6f77646eef1cc 993 kind=0
-module fn fn.wasm sha256:57f6a9c9e2a5072235fb8be27e30354fbc9cfbe335f3b91d243b5ac47bb2fdf7 1030 kind=1 arity=65
+module fn fn.wasm sha256:ae33d6d0c53a75c2273310b37f1114bdbcc96f366da4ebb14c48af97bcaea932 1026 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type->typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 11 "eve.flat.sister/typed-rep-of"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.flat.sister/descriptor
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

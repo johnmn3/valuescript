@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-var-intern
 source src/vs/core.vs
 span sha256:e838c5033e41a187291372601ab9294275291c7ca05a0fb6266534f94f3ea842 374
-module fn fn.wasm sha256:38e873fd57cdeae5ca50061f9632feb9fd24c9b4f95f4a3043ceb394b44f2f2a 2813 kind=1
+module fn fn.wasm sha256:037af05d0a1f5908c63eab1ab1713059543c783318bf130c2eab96a613be9ff5 2815 kind=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/rt-ns-name"
@@ -45,4 +45,4 @@ inline vs.core/prog-h-has-root?
 inline vs.core/prog-h-unbound
 inline vs.core/prog-h-var-root!
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

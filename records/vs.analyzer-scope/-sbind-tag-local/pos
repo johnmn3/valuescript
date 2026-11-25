@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 15 2 28 vs.analyzer-scope/bind-slot
-b0+83 2 -3 29 -3 42 vs.analyzer-scope/-sbind-new
+b0+83 2 2 3 2 66 vs.analyzer-scope/-sbind-new
 b0+85 2 2 29 2 42 vs.analyzer-scope/bind-type
-b0+157 2 -3 29 -3 42 vs.analyzer-scope/-sbind-new
+b0+157 2 2 3 2 66 vs.analyzer-scope/-sbind-new
 b0+159 2 2 43 2 57 vs.analyzer-scope/bind-rest?
-b0+322 2 -3 29 -3 42 vs.analyzer-scope/-sbind-new
+b0+322 2 2 3 2 66 vs.analyzer-scope/-sbind-new
 b0+800 0 0 0 0 0

@@ -6,14 +6,9 @@ b0+508 2 2 25 2 125
 b0+519 2 2 43 2 50
 b0+552 2 2 37 2 124 when
 b0+554 2 2 93 2 105 vs.jit-wasm/-vnth
-b0+799 2 -31 31 -31 39
-b0+801 2 2 93 2 105 vs.jit-wasm/-vnth
 b0+1481 2 2 80 2 106 vs.jit-wasm/-vnth
-b0+2141 2 -27 89 -27 105 vs.jit-wasm/-vnth
-b0+2153 2 2 80 2 106 vs.jit-wasm/-vnth
-b0+2372 2 2 51 2 107 vs.jit-wasm/w5-emit-cx-keep
-b0+2606 2 2 37 2 124 when
-b0+2607 2 2 115 2 122
+b0+2372 2 2 37 2 124 when
+b0+2607 2 -2 44 -2 66 vs.jit-wasm/w5-sc-fi-keepset
 b0+2619 2 2 37 2 124 when
 b0+2640 2 2 25 2 125
 b0+2641 0 0 0 0 0

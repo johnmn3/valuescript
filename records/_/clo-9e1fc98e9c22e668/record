@@ -1,0 +1,36 @@
+vs-record 1
+name clo-9e1fc98e9c22e668
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+module clo-9e1fc98e9c22e668 clo-9e1fc98e9c22e668.wasm sha256:eb5ace55c23596c8c00d874579b54ec0adcb91e1dbf556aaa35352a26a8f0f19 2825 kind=1 cid=clo-9e1fc98e9c22e668 capc=1 argc=1 arity=66
+leaf clo-9e1fc98e9c22e668 0 "vs.core/rt-scope-open-mark"
+leaf clo-9e1fc98e9c22e668 1 "vs.core/prog-h-vs-type"
+leaf clo-9e1fc98e9c22e668 2 "eve.flat.chunk/TypedVal"
+leaf clo-9e1fc98e9c22e668 3 "lookup-value"
+leaf clo-9e1fc98e9c22e668 4 "vs.core/prog-h-type-key"
+leaf clo-9e1fc98e9c22e668 5 "vs.core/num-equals"
+leaf clo-9e1fc98e9c22e668 6 "\x02:vs-lay--1536169871"
+leaf clo-9e1fc98e9c22e668 7 "vs.core/rt-slot-ref"
+leaf clo-9e1fc98e9c22e668 8 "\x02:tkey"
+leaf clo-9e1fc98e9c22e668 9 "vs.core/rt-field"
+leaf clo-9e1fc98e9c22e668 10 "\x02:fp"
+leaf clo-9e1fc98e9c22e668 11 "containsKey"
+leaf clo-9e1fc98e9c22e668 12 "vs.interop/invoke"
+leaf clo-9e1fc98e9c22e668 13 "put"
+leaf clo-9e1fc98e9c22e668 14 "vs.core/prog-h-fieldable?"
+leaf clo-9e1fc98e9c22e668 15 "\x02:fields"
+leaf clo-9e1fc98e9c22e668 16 "vs.core/prog-h-dot-get"
+leaf clo-9e1fc98e9c22e668 17 "fields"
+leaf clo-9e1fc98e9c22e668 18 "seq"
+leaf clo-9e1fc98e9c22e668 19 "first"
+leaf clo-9e1fc98e9c22e668 20 "nth"
+leaf clo-9e1fc98e9c22e668 21 "clo-9e1fc98e9c22e668"
+leaf clo-9e1fc98e9c22e668 22 "next"
+leaf clo-9e1fc98e9c22e668 23 "eve.flat.chunk/MetaVal"
+leaf clo-9e1fc98e9c22e668 24 "\x02:vs-lay--249236041"
+leaf clo-9e1fc98e9c22e668 25 "\x02:inner"
+leaf clo-9e1fc98e9c22e668 26 "eve.flat.chunk/BytesVal"
+leaf clo-9e1fc98e9c22e668 27 "coll?"
+leaf clo-9e1fc98e9c22e668 28 "map?"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

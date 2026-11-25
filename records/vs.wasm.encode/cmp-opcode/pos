@@ -2,49 +2,56 @@
 vs-pos 1 relative
 b0+9 2 2 9 2 22
 b0+97 2 2 3 7 17 cond
-b0+99 2 2 23 2 54 vs.wasm.encode/by-type
+b0+99 2 -2 38 -2 51 vs.wasm.encode/by-type
 b0+481 2 2 3 7 17 cond
 b0+482 2 2 55 2 71
 b0+570 2 2 3 7 17 cond
 b0+572 2 2 72 2 103 vs.wasm.encode/by-type
-b0+854 2 -7 9 -7 24
-b0+951 2 2 72 2 103 vs.wasm.encode/by-type
+b0+854 2 -28 59 -28 74 vs.wasm.encode/typed?
+b0+862 2 2 72 2 103 vs.wasm.encode/by-type
 b0+954 2 2 3 7 17 cond
 b0+955 2 3 9 3 22
 b0+1043 2 2 3 7 17 cond
 b0+1045 2 3 23 3 54 vs.wasm.encode/by-type
 b0+1427 2 2 3 7 17 cond
 b0+1428 2 3 55 3 68
-b0+1516 2 2 3 7 17 cond
+b0+1516 2 -2 66 -2 80
 b0+1518 2 3 69 3 100 vs.wasm.encode/by-type
-b0+1900 2 2 3 7 17 cond
+b0+1900 2 -2 66 -2 80
 b0+1901 2 4 9 4 23
-b0+1989 2 2 3 7 17 cond
+b0+1989 2 -2 66 -2 80
 b0+1991 2 4 24 4 55 vs.wasm.encode/by-type
-b0+2373 2 2 3 7 17 cond
+b0+2103 2 -92 14 -92 36
+b0+2105 2 4 24 4 55 vs.wasm.encode/by-type
+b0+2225 2 -27 64 -27 81
+b0+2237 2 4 24 4 55 vs.wasm.encode/by-type
+b0+2373 2 -2 66 -2 80
 b0+2374 2 4 56 4 70
-b0+2462 2 2 3 7 17 cond
+b0+2462 2 -2 66 -2 80
 b0+2464 2 4 71 4 102 vs.wasm.encode/by-type
-b0+2846 2 2 3 7 17 cond
+b0+2746 2 -8 9 -8 26
+b0+2756 2 -18 66 -18 81
+b0+2843 2 4 71 4 102 vs.wasm.encode/by-type
+b0+2846 2 -2 66 -2 80
 b0+2847 2 5 9 5 23
-b0+2935 2 2 3 7 17 cond
+b0+2935 2 -2 66 -2 80
 b0+2937 2 5 24 5 49 vs.wasm.encode/by-type
-b0+3317 2 2 3 7 17 cond
+b0+3317 2 -2 66 -2 80
 b0+3318 2 5 50 5 64
-b0+3406 2 2 3 7 17 cond
+b0+3406 2 -2 66 -2 80
 b0+3408 2 5 65 5 90 vs.wasm.encode/by-type
-b0+3788 2 2 3 7 17 cond
+b0+3788 2 -2 66 -2 80
 b0+3789 2 6 9 6 24
-b0+3877 2 -12 69 -12 94 vs.wasm.encode/by-type
-b0+3879 2 6 25 6 50 vs.wasm.encode/by-type
-b0+4259 2 -12 69 -12 94 vs.wasm.encode/by-type
+b0+3877 2 -2 66 -2 80
+b0+3879 2 -6 26 -6 51 vs.wasm.encode/by-type
+b0+4194 2 -9 51 -9 66
+b0+4206 2 -6 26 -6 51 vs.wasm.encode/by-type
+b0+4259 2 -2 66 -2 80
 b0+4260 2 6 51 6 66
-b0+4278 2 -28 59 -28 74 vs.wasm.encode/typed?
-b0+4288 2 6 51 6 66
-b0+4348 2 -12 69 -12 94 vs.wasm.encode/by-type
+b0+4348 2 -2 66 -2 80
 b0+4350 2 6 67 6 92 vs.wasm.encode/by-type
-b0+4665 2 -27 48 -27 56
-b0+4716 2 6 67 6 92 vs.wasm.encode/by-type
-b0+4730 2 -12 69 -12 94 vs.wasm.encode/by-type
-b0+4735 2 2 3 7 17 cond
+b0+4665 2 -10 9 -10 27
+b0+4717 2 6 67 6 92 vs.wasm.encode/by-type
+b0+4730 2 -2 66 -2 80
+b0+4740 2 2 3 7 17 cond
 b0+4743 0 0 0 0 0

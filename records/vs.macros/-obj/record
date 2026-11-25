@@ -2,14 +2,15 @@ vs-record 1
 name vs.macros/-obj
 source src/vs/macros.vs
 span sha256:c72536ccc628a08f3f2b70feeb0bdb5cd2a15b9217a5b51eb8d1af9b9e897cf8 183
-module fn fn.wasm sha256:ac3fa7ec98d7d06cbfbc627c1794b7c560a292e49dd9f5bfacbaffb0373e4d23 1267 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "length"
-leaf fn 2 "Object"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/rt-store!"
-leaf fn 5 "vs.core/rt-acc-set"
-leaf fn 6 "aset"
+module fn fn.wasm sha256:a1cd0a63805394fa73b1a1d800cc554e98e907365bd73a9eb55c45f302b8ebd6 1861 kind=1
+leaf fn 0 "length"
+leaf fn 1 "Object"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/rt-store!"
+leaf fn 6 "vs.core/rt-acc-set"
+leaf fn 7 "aset"
 inline vs.macros/-obj-set
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

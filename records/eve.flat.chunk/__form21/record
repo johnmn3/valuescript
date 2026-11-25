@@ -1,24 +1,28 @@
 vs-record 1
 name eve.flat.chunk/__form21
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:578198fefd1a5425d2b54cbdf5e898dd23a4a333dc3f75a2e7ebc0fc2695c191 391
-module meta meta.wasm sha256:bfbec7808f7158dfb088b6e3d092197cf5a15b274c2a86401f4d1b234e0dbb28 882 kind=0
-leaf meta 0 "eve.flat.chunk/fp-key"
+span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
+module meta meta.wasm sha256:8faf8a2839fa04c3191b7dfd11743f0f08249ce271c0e3ab8d48565876e3ec20 1313 kind=0
+leaf meta 0 "eve.flat.chunk/fingerprint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.flat.chunk"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fp-key"
+leaf meta 6 "\x01fingerprint"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "A layout fingerprint as a registry / scan key: the long itself."
+leaf meta 9 "The 64-bit layout fingerprint of \xc2\xa76: a hash over the type key, the\x0a   field names and the field value classes, in declaration order.\x0a   The digest goes through eve.crypto (sha-vec) rather than\x0a   java.security.MessageDigest directly: the bytes are the same\x0a   SHA-256 on every host, and a :clj-reading host without a JDK\x0a   provider for MessageDigest (jolt, measured) still answers."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01fp"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 11 "\x01tkey"
+leaf meta 12 "\x01fields"
+leaf meta 13 "\x02:tag"
+leaf meta 14 "\x01long"
+leaf meta 15 "zipmap"
+leaf meta 16 "with-meta"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

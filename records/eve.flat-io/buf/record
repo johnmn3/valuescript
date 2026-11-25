@@ -1,30 +1,17 @@
 vs-record 1
 name eve.flat-io/buf
-source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
-span sha256:35112e87bc3cdb758497537e1cffe0b7b4e604aa41b7f5503d4d67cc65600fc9 147
-module meta meta.wasm sha256:613eb2b16b2296bbdc5192137e73849dbfed45924ad21135113734e19cefa097 828 kind=0
-module fn fn.wasm sha256:2117b9bb43f713afb76d7a2dfc680fead858ed50a075a8b98784396ab89f7921 547 kind=1 arity=65
-leaf meta 0 "eve.flat-io/buf"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.flat-io"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01buf"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A growable writer whose offsets (buf-off) are width bytes, 2 or 4."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01width"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:b"
-leaf fn 1 "byte-array"
-leaf fn 2 "atom"
-leaf fn 3 "\x02:p"
-leaf fn 4 "\x02:width"
-leaf fn 5 "vs.core/rt-kvmap-own"
+source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
+span sha256:c06ad9890f2c5accb2a4ff237ff8482adcdd2f6eb1e16c32035facf1038a2c76 5563
+order 1000000
+module fn fn.wasm sha256:50240c841e16e9481215b75ac32b77b8d966bc8c1007d92dbc362630b302fbbd 659 kind=1 arity=65
+leaf fn 0 "byte-array"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "eve.flat-io/Buf"
+leaf fn 3 "\x02:b"
+leaf fn 4 "vs.core/prog-h-field-cell"
+leaf fn 5 "\x02:p"
+leaf fn 6 "\x02:width"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "vs.core/rt-typed-t"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

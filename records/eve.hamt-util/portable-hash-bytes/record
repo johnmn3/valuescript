@@ -3,7 +3,7 @@ name eve.hamt-util/portable-hash-bytes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:99dcfc72c83fc8e52cdc2c5fd6f4a4ce80b787a5c8de0fe062a1ed73b0bbd2d3 2858
 module meta meta.wasm sha256:c3fd3af306c89301968c8279b49ecdd2d79d00b0f90feb9b88573ad859884bca 1076 kind=0
-module fn fn.wasm sha256:1912f82282670e9026e1c8bbcb51e705a3738db8b1444020e7a75be702b49e02 21450 kind=1 arity=65
+module fn fn.wasm sha256:c1edfaa4d8d7afdeea41abfd316afcb426f3aa0a415bb2c80ec1fba09a843773 23224 kind=1 arity=65
 leaf meta 0 "eve.hamt-util/portable-hash-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,10 +37,11 @@ leaf fn 10 "vs.core/num-inc"
 leaf fn 11 "vs.core/num-int"
 leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "identity"
+leaf fn 14 "vs.core/num-double"
 inline eve.hamt-util/ubyte
 inline eve.int32/i32
 inline eve.int32/imul
 inline eve.int32/rotl
 inline eve.int32/ushr
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

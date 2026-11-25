@@ -3,7 +3,7 @@ name eve.flat.chunk/chunk-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b6dbb3daf99c22151d3e0e7d1dab56331c91c5389eb6b176ac81a3ac34cdbf3e 240
 module meta meta.wasm sha256:f08e9e5b9a34502c40cd7676cf35db834adbc1abcc31b1eb65fcb72015582274 902 kind=0
-module fn fn.wasm sha256:b5ed3d3de155e5c079cd8f16128c95a46e8fd7da0702fcfbb8af6cce68805f60 1873 kind=1 arity=65
+module fn fn.wasm sha256:9b39b5014820214592560debf7b19b8b19145505b220ac74d1407204dbda1fd0 1869 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/chunk-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,26 +27,27 @@ leaf fn 0 "eve.flat.chunk/flat-handle?"
 leaf fn 1 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/rt-ptab-call1"
-leaf fn 4 "eve.flat.chunk/byte-array-class"
-leaf fn 5 "map?"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "get"
-leaf fn 8 "java.lang.Class"
-leaf fn 9 "values-equal"
-leaf fn 10 "\x02:name"
-leaf fn 11 "vs.interop/class-name-of"
-leaf fn 12 "vs.interop/linearize"
-leaf fn 13 "empty?"
-leaf fn 14 "first"
-leaf fn 15 "rest"
-leaf fn 16 "flat chunk: not a flat handle"
-leaf fn 17 "\x02:type"
-leaf fn 18 "\x02:eve.flat.chunk/not-a-handle"
-leaf fn 19 "\x02:value"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "ex-info"
-leaf fn 22 "throw-error"
+leaf fn 4 "[B"
+leaf fn 5 "vs.interop/for-name"
+leaf fn 6 "map?"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "get"
+leaf fn 9 "java.lang.Class"
+leaf fn 10 "values-equal"
+leaf fn 11 "\x02:name"
+leaf fn 12 "vs.interop/class-name-of"
+leaf fn 13 "vs.interop/linearize"
+leaf fn 14 "empty?"
+leaf fn 15 "first"
+leaf fn 16 "rest"
+leaf fn 17 "flat chunk: not a flat handle"
+leaf fn 18 "\x02:type"
+leaf fn 19 "\x02:eve.flat.chunk/not-a-handle"
+leaf fn 20 "\x02:value"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "ex-info"
+leaf fn 23 "throw-error"
 inline eve.flat.chunk/-chunk-bytes
 inline eve.flat.chunk/host-bytes?
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

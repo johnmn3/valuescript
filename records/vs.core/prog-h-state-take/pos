@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 17 2 39 vs.core/-atom-or-volatile?
+b0+11 2 -8 16 -8 42
+b0+97 2 2 17 2 39 vs.core/-atom-or-volatile?
 b0+191 2 2 13 2 81
 b0+193 2 2 40 2 63
 b0+199 2 2 13 2 81

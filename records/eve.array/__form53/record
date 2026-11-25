@@ -1,0 +1,12 @@
+vs-record 1
+name eve.array/__form53
+source vendor/eve/src/eve/array.cljc
+span sha256:3eacaf3651497ce9a36bfb63bdaa5521dcc990b860ab590fe9ad40789a58a6d3 110
+module meta meta.wasm sha256:3cbe58160d5480298b309b5ebb0f47c5b6c0a684311c849f7f25c287d5058c87 609 kind=0
+leaf meta 0 "eve.deftype-proto.serialize/EVE_ARRAY_SLAB_TYPE_ID"
+leaf meta 1 "lookup-value"
+leaf meta 2 "eve.array/eve-array-from-offset"
+leaf meta 3 "make-fn-value"
+leaf meta 4 "eve.deftype-proto.serialize/register-type-constructor!"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

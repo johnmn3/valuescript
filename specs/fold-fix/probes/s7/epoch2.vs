@@ -1,0 +1,5 @@
+(ns epoch2)
+(defn d [label f] (let [c0 (js/kr.retire_epoch_current) r (f) c1 (js/kr.retire_epoch_current)] (println label (- c1 c0)) r))
+(let [a (atom {:x 1})] (d "first reset! of the program " (fn [] (reset! a {:z 9}))))
+(let [a (atom {:x 1})] (d "second reset!               " (fn [] (reset! a {:z 9}))))
+(let [a (atom {:k 1})] (d "the test's forcing shape    " (fn [] (swap! a (fn [old] (if (contains? old :k) (do (reset! a {:z 9}) (assoc old :w 1)) (assoc old :w 1)))))))

@@ -1,0 +1,30 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 7 2 27
+b0+97 2 2 3 7 43
+b0+99 2 3 13 3 26
+b0+105 2 3 5 6 48
+b0+107 2 -25 14 -25 37
+b0+141 2 4 11 4 46
+b0+143 2 4 23 4 39
+b0+157 2 4 11 4 46
+b0+243 2 4 7 6 47
+b0+245 2 5 9 5 53
+b0+251 2 5 32 5 52 vs.core/line-range-lim
+b0+494 2 -9 12 -9 31 vs.core/prog-h-gen-kind
+b0+506 2 5 32 5 52 vs.core/line-range-lim
+b0+704 2 -7 32 -7 52
+b0+714 2 5 32 5 52 vs.core/line-range-lim
+b0+716 2 5 9 5 53
+b0+720 2 4 7 6 47
+b0+721 2 -9 7 -9 32
+b0+816 2 -5 84 -5 103
+b0+920 2 -9 7 -9 32
+b0+921 2 4 7 6 47
+b0+922 2 2 3 7 43
+b0+923 2 7 5 7 42 vs.core/prog--clojure-string--split-lines
+b0+1109 2 -6 5 -4 16
+b0+1121 2 7 5 7 42 vs.core/prog--clojure-string--split-lines
+b0+1123 2 2 3 7 43
+b0+1124 2 -15 37 -15 68 vs.core/line-range-line
+b0+1128 0 0 0 0 0

@@ -6,4 +6,4 @@ order 1
 module fn fn.wasm sha256:0b748edd422af87dd5783b541674a6e7eb5ad4ab7b6e682127c09446a149f36c 608 kind=1 arity=68
 leaf fn 0 "eve.deftype.macros/extend-host-vectors*"
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,5 +1,6 @@
 =
+System/getenv
 deref
+reset!
 vs.macros/byterow-mode
-vs.macros/byterow-on?
 vs.macros/defn-core

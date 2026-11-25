@@ -1,18 +1,19 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -117 100 -117 114 vs.core/carrier-head
+b0+11 2 2 14 2 33 vs.core/carrier-head
 b0+445 2 2 3 7 31
 b0+524 2 3 9 3 19
 b0+661 2 3 5 7 30
 b0+663 2 4 11 4 27
-b0+800 2 -117 65 -117 92
+b0+800 2 4 7 4 57
 b0+802 2 4 28 4 46
-b0+816 2 -117 65 -117 92
+b0+816 2 4 7 4 57
 b0+828 2 3 5 7 30
 b0+829 2 5 11 5 18
 b0+841 2 -34 14 -34 33 vs.core/carrier-head
 b0+843 2 6 30 6 48 vs.core/carrier-rest
-b0+941 2 -31 13 -31 27 vs.core/carrier-head
+b0+941 2 6 16 6 49 vs.core/carrier-head
+b0+943 2 -30 15 -30 22
 b0+1377 2 6 50 6 57
 b0+1389 2 -34 14 -34 33 vs.core/carrier-head
 b0+1423 2 7 9 7 28 vs.core/carrier-first

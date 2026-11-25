@@ -14,6 +14,7 @@ eve.process/ensure-parent-dir!
 false?
 get
 list
+nil?
 not
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt4

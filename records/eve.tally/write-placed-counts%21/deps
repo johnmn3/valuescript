@@ -7,7 +7,7 @@ clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 contains?
-eve.deftype-proto.alloc/desc-row
+eve.deftype-proto.alloc/desc-of
 eve.slab-io/region-store-i32!
 eve.tally/F_LEAF
 eve.tally/F_PUB

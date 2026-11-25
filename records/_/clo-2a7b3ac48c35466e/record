@@ -6,4 +6,4 @@ module clo-2a7b3ac48c35466e clo-2a7b3ac48c35466e.wasm sha256:18df5738ac8b90748a0
 leaf clo-2a7b3ac48c35466e 0 "\x02:message"
 leaf clo-2a7b3ac48c35466e 1 "get"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

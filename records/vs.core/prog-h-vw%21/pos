@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+9 2 2 3 2 30
-b0+23 2 0 79 0 110
+b0+23 0 0 0 0 0
 b0+24 2 3 16 3 33 vs.core/prog-h-vw-key
 b0+36 2 3 3 3 36
 b0+42 0 0 0 0 0

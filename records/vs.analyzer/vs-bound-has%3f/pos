@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -3 61 -3 91
+b0+11 2 2 9 2 21
 b0+148 2 2 3 4 20 cond
 b0+155 2 3 32 3 48
 b0+165 2 3 12 3 49 vs.analyzer/vs-str-index

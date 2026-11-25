@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/nsc-git-dep-add!
 source src/vs/analyzer_scope.vs
 span sha256:75f05918c9ac373a9096cd8c5afe0a0df71397b7dca5c0902c19fc706d8d5d41 399
-module fn fn.wasm sha256:563dc2e6b96f326983e3f445ba287111a44a565878e87e5d65c0ff1689099604 3711 kind=1
+module fn fn.wasm sha256:e7147628a3832dd16312f561d6ab6169b918629aeba4472b255c6adf276b909b 3706 kind=1
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "nsc: not an NsContext (no NSCTX)"
 leaf fn 2 "ex-info"
@@ -22,4 +22,4 @@ inline vs.analyzer-scope/-nx
 inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/nsc-add-alias!
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

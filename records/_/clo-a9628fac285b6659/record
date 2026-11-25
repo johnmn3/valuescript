@@ -6,4 +6,4 @@ module clo-a9628fac285b6659 clo-a9628fac285b6659.wasm sha256:77db5ea0aa44a68f9e7
 leaf clo-a9628fac285b6659 0 "vec"
 leaf clo-a9628fac285b6659 1 "rseq"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

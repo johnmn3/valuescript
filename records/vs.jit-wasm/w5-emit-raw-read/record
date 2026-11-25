@@ -1,0 +1,53 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-raw-read
+source src/vs/jit_wasm.vs
+span sha256:59a0d4182bad1ca67611a908b408b095729f6c6c121a983fd38a67f247dbdf52 2463
+module fn fn.wasm sha256:680cb16c8bde1d61d04403d5c7c83fdc9a931ede85b3da5636d7737f6132dfd2 4642 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/local-windex"
+leaf fn 3 "vs.jit-wasm/numbox-scratch"
+leaf fn 4 "vs.jit-wasm/w5-value-mt"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 7 "vs.jit-wasm/w5-emit-rung"
+leaf fn 8 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 9 "vs.jit-wasm/w6-mt-host"
+leaf fn 10 "vs.jit.wasm-builder/local-set"
+leaf fn 11 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 12 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 13 "vs.jit.wasm-builder/local-get"
+leaf fn 14 "vs.jit.wasm-builder/i32-load"
+leaf fn 15 "vs.jit.wasm-builder/i32-const"
+leaf fn 16 "vs.jit.wasm-builder/i32-sub"
+leaf fn 17 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 20 "vs.jit-wasm/w5-emit-raw-ix-ok"
+leaf fn 21 "vs.jit.wasm-builder/i32-or"
+leaf fn 22 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 23 "vs.jit-wasm/w5-emit-raw-idx"
+leaf fn 24 "vs.jit.wasm-builder/i32-shl"
+leaf fn 25 "vs.jit.wasm-builder/i32-add"
+leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 27 "vs.jit-wasm/w5-coerce"
+leaf fn 28 "vs.jit-wasm/w5-aget?"
+leaf fn 29 "vs.jit-wasm/w5-emit-aget-tail"
+leaf fn 30 "vs.jit-wasm/-wcoff"
+leaf fn 31 "vs.jit-wasm/wu-fi-d2"
+leaf fn 32 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 33 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 34 "vs.jit-wasm/w5-uni-unbox-f64"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-emit-as
+inline vs.jit-wasm/w5-emit-f64-toint32
+inline vs.jit-wasm/w5-emit-raw-addr
+inline vs.jit-wasm/w5-emit-raw-kind2
+inline vs.jit-wasm/w5-emit-raw-test
+inline vs.jit-wasm/w5-mmap-scratch
+inline vs.jit-wasm/w5-op
+inline vs.jit-wasm/w5-raw-mem
+inline vs.jit-wasm/w5-raw-read-ik
+inline vs.jit-wasm/w5-uni-unbox-bits
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

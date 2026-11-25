@@ -1,0 +1,11 @@
+deref
+form-nth
+reader-symbol-name
+str
+vs.analyzer/f6-direct-bound?
+vs.analyzer/f6-direct-core
+vs.analyzer/f6-direct-l2
+vs.analyzer/f6-direct-l3
+vs.analyzer/f6-direct-pushv
+vs.analyzer/f6-direct-sym
+vs.macros/defn-core

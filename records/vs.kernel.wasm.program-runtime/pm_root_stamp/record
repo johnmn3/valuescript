@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_root_stamp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:f557fca17189e27a8399cf84443a8f585798ee8070086c606215354fecc83786 997
-module kbody k1.body sha256:7df1ebcfd84af2f5f3789145df1b93ed9a12eb486f65e8175ab7cf4e8ccd2aba 156 mode=k1
+module kbody k1.body sha256:4a43a70b12ae0ac5564da956324f9c68e7010bec7ca100388da72fc7b3c6bb42 156 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-root-stamp!"
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

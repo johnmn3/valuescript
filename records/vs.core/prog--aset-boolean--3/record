@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-boolean--3
 source src/vs/core.vs
 span sha256:3a316264990abf2dd167195cc4f9b5e55ae1b2d58319913c3c58dd9c163c2060 79
-module fn fn.wasm sha256:924bd811939c2adcd052c6c9993a4cc88619b7d5cb3e33ba1f4230f3ad9cbd1a 1128 kind=1
+module fn fn.wasm sha256:6d300ad0e26fe669ca07109a41556a3d7ec91de75701d8e6e98f508a791c6ca1 1130 kind=1
 leaf fn 0 "vs.core/rt-truthy?"
 leaf fn 1 "vs.core/rt-acc?"
 leaf fn 2 "vs.core/rt-store!"
@@ -22,4 +22,4 @@ leaf fn 15 "throw-error"
 inline vs.core/prog--aset--3
 inline vs.core/prog--boolean--1
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,19 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -37 25 -36 69
-b0+148 2 -6 41 -6 51
-b0+155 2 -76 7 -76 24
-b0+484 2 4 9 4 31 vs.jit-wasm/-ir-node-block?
+b0+11 2 2 7 2 18
+b0+148 2 2 3 4 67
+b0+155 2 4 9 4 31 vs.jit-wasm/-ir-node-block?
 b0+564 2 4 5 4 66
-b0+566 2 -57 25 -54 71
-b0+646 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
-b0+689 2 -69 28 -69 67 vs.jit-wasm/-u37-hash-handle-field
-b0+693 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
-b0+929 2 -74 28 -74 64
-b0+1067 2 -40 7 -40 24
-b0+1075 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
-b0+1098 2 -53 7 -53 24
-b0+1100 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
+b0+566 2 4 32 4 61 vs.jit-wasm/-ir-slab-get
 b0+1572 2 4 5 4 66
-b0+1578 2 -6 41 -6 51
+b0+1578 2 2 3 4 67
 b0+1579 0 0 0 0 0

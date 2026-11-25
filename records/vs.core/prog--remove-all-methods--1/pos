@@ -1,14 +1,17 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 35 2 56 vs.core/prog-h-mfn-check
+b0+104 2 -1 35 -1 56 vs.core/prog-h-mfn-check
+b0+116 2 2 35 2 56 vs.core/prog-h-mfn-check
 b0+131 2 2 19 2 57 vs.core/prog-h-mm-atom
-b0+139 2 2 3 2 98 vs.core/prog--swap!--2
+b0+139 0 0 0 0 0
 b0+141 2 2 58 2 97
-b0+145 2 2 3 2 98 vs.core/prog--swap!--2
-b0+235 2 -1 58 -1 95
-b0+259 2 2 3 2 98 vs.core/prog--swap!--2
-b0+285 0 0 0 0 0
+b0+145 0 0 0 0 0
+b0+239 2 -3 57 -3 92
+b0+243 0 0 0 0 0
+b0+251 2 -1 58 -1 95
+b0+255 0 0 0 0 0
 == clo-f901ac52a0aff661
 vs-pos 1 relative
-b0+310 2 2 58 2 97
-b0+440 0 0 0 0 0
+b0+310 2 2 19 2 57 vs.core/prog-h-mm-atom
+b0+396 0 0 0 0 0

@@ -3,6 +3,7 @@
 -
 <
 =
+bit-shift-right
 form-count
 form-nth
 nil?
@@ -12,6 +13,8 @@ reader-symbol-ns
 reader-symbol?
 vs.analyzer/accumulator-2
 vs.analyzer/f6-apar-extend-one
+vs.analyzer/f6-apar-lines-form?
+vs.analyzer/f6-apar-lines?
 vs.analyzer/f6-apar-pipeline?
 vs.analyzer/f6-apar-subst
 vs.analyzer/f6-apar-uses
@@ -21,6 +24,5 @@ vs.analyzer/f6-direct-syms
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
-vs.core/prog--quot--2
 vs.macros/and-core
 vs.macros/defn-core

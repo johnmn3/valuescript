@@ -7,7 +7,7 @@ b0+64 2 4 15 4 32 vs.jit-wasm/call-arg
 b0+110 2 4 7 7 17
 b0+112 2 5 13 5 38 vs.jit-wasm/w5-fold-safe-int-lit?
 b0+570 2 5 9 7 16
-b0+572 2 -4 60 -4 67
+b0+572 2 6 18 6 25
 b0+578 2 6 26 6 79
 b0+580 2 6 39 6 53 vs.jit-wasm/ir-lit-int
 b0+588 2 6 31 6 78

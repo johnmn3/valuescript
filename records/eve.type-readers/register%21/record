@@ -3,7 +3,7 @@ name eve.type-readers/register!
 source vendor/eve/src/eve/type_readers.cljc
 span sha256:6a230f074a333ecb3cc893216e0e09f55ad2b8eabc41f1ccb7f7cbe953d6fe33 2182
 module meta meta.wasm sha256:9b54380d0147d1e6bdc1446bd0f13e8d41f1dff7c9a1d089f75067b8bc2e7b22 1071 kind=0
-module fn fn.wasm sha256:a303b04611ddfc9da21130b6f6f9ecf349f5905d6310cc5c7a0f60dbe10eb280 1060 kind=1 arity=68
+module fn fn.wasm sha256:740b40f34aaae56ce19a8a9c2123bbfec921fc86c506a2c4dbe0fe3e110e8cc2 1056 kind=1 arity=68
 leaf meta 0 "eve.type-readers/register!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 12 "alter-var-root"
 leaf fn 13 "\x01default-data-readers"
 leaf fn 14 "resolve"
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

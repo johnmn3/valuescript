@@ -3,7 +3,7 @@ name eve.flat.sister/record->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:5babe6d2954b7b4500d25c41081ab0477028b01909f2a83546368e24e16233cf 974
 module meta meta.wasm sha256:07d740601ccaf69ce7b5179b7d9101bff9a980d0da6efecfcc058abcdeb8e902 1329 kind=0
-module fn fn.wasm sha256:89778df94d1e821cedbc805fb124338330a733648b6bbc305918954fa005b35d 4848 kind=1 arity=65
+module fn fn.wasm sha256:c92b3d23b86c1ae2b1d46437f9704575c770f010085008a35fc9fe7668c61d54 4733 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/record->typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,22 +62,21 @@ leaf fn 38 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf fn 39 "vs.core/rt-ptab-call1"
 leaf fn 40 "eve.flat.sister/descriptors"
 leaf fn 41 "deref"
-leaf fn 42 "\x02:record?"
-leaf fn 43 "contains?"
-leaf fn 44 "vs.core/rt-setof-own"
-leaf fn 45 "\x02:keyword"
-leaf fn 46 "map"
-leaf fn 47 "\x02:fields"
-leaf fn 48 "into"
-leaf fn 49 "\x02:record-extmap__"
-leaf fn 50 "\x02:record-meta__"
-leaf fn 51 "\x02:fingerprint"
-leaf fn 52 "eve.flat.sister/field-values"
-leaf fn 53 "eve.flat.sister/typed-rep-of"
+leaf fn 42 "vs.core/rt-setof-own"
+leaf fn 43 "\x02:keyword"
+leaf fn 44 "map"
+leaf fn 45 "\x02:fields"
+leaf fn 46 "into"
+leaf fn 47 "\x02:record-extmap__"
+leaf fn 48 "contains?"
+leaf fn 49 "\x02:record-meta__"
+leaf fn 50 "\x02:fingerprint"
+leaf fn 51 "eve.flat.sister/field-values"
+leaf fn 52 "eve.flat.sister/typed-rep-of"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.flat.sister/descriptor
 inline eve.flat.sister/plain-value?
 inline eve.flat.sister/record-descriptor?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -3,7 +3,7 @@ name eve.hamt-util/mix32b
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:18ad7687bca023ce851e201cf300a02bcafc0df2df39d58758029fdf0cb9eafa 400
 module meta meta.wasm sha256:9ca2f04e684ff1b00864a4a98b33472a7b637d026e15400ce765d291b7509672 984 kind=0
-module fn fn.wasm sha256:6a85b48ae60bc3206cd8447b21e6ff4a378f0ff9298b10088b954ebfa82c85c1 45183 kind=1 arity=70
+module fn fn.wasm sha256:90263ee9c61608c5f0c44b433f2e8201e4b73a354a28b2563bb38b569143a877 50967 kind=1 arity=70
 leaf meta 0 "eve.hamt-util/mix32b"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,8 +40,9 @@ leaf fn 10 "vs.core/num-bnot"
 leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "identity"
 leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-double"
 inline eve.hamt-util/add64
 inline eve.hamt-util/read-u64le
 inline eve.hamt-util/xor64
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

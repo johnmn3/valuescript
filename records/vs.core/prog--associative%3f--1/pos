@@ -8,16 +8,18 @@ b0+283 2 0 69 0 90 vs.core/prog-h-pred-uvec?
 b0+285 2 0 3 0 136
 b0+289 2 0 69 0 90 vs.core/prog-h-pred-uvec?
 b0+671 2 3 7 3 28 vs.core/prog-h-pred-uvec?
-b0+854 2 -2 62 -2 83 vs.core/prog-h-pred-uvec?
+b0+854 2 3 3 3 109
 b0+861 2 3 38 3 49
 b0+947 2 3 34 3 108
 b0+949 2 3 54 3 65
 b0+1035 2 3 50 3 93
-b0+1042 2 -2 3 -2 85 vs.core/prog-h-coll-map?
+b0+1037 2 -2 62 -2 83 vs.core/prog-h-pred-uvec?
+b0+1041 2 3 50 3 93
+b0+1042 2 3 72 3 92 vs.core/prog-h-coll-map?
 b0+1284 2 3 50 3 93
 b0+1285 2 3 34 3 108
 b0+1286 2 3 94 3 107
 b0+1292 2 3 34 3 108
-b0+1293 2 -2 62 -2 83 vs.core/prog-h-pred-uvec?
+b0+1293 2 3 3 3 109
 b0+1294 2 2 3 3 111
 b0+1295 0 0 0 0 0

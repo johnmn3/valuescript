@@ -11,7 +11,6 @@ eve.host/unlock!
 eve.process/thread-id
 get
 list
-not
 swap!
 vs.core/num-inc
 vs.core/num-min
@@ -21,4 +20,3 @@ vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-by-name
-vs.macros/when-not-core

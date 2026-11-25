@@ -3,7 +3,7 @@ name eve.flat.chunk/byte-vec
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4923b02c52cbe88c23eb71c39dc8604e11b1a3eec118e79532daec708002d851 150
 module meta meta.wasm sha256:45e7e5e49ac1e91dc86835b5b97ad7932a2a619d947549c281240c83e1aadb61 859 kind=0
-module fn fn.wasm sha256:0929f92d0cad30927f9c42b99cdaa145be4d32c3b13f2e4e77537aa03b9dc3bd 714 kind=1 arity=65
+module fn fn.wasm sha256:2db464e6f5ae9b44e919e05f637c500237dd6ced3253993064c95c6938af1727 621 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/byte-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,14 +21,11 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "binary?"
-leaf fn 1 "binary"
-leaf fn 2 "identity"
-leaf fn 3 "clo-d5c69dc43da45134"
-leaf fn 4 "vs.core/char-count"
-leaf fn 5 "range"
-leaf fn 6 "mapv"
-inline eve.flat-io/chunk
-inline eve.flat-io/chunk-len
+leaf fn 0 "eve.flat-io/chunk"
+leaf fn 1 "identity"
+leaf fn 2 "clo-d5c69dc43da45134"
+leaf fn 3 "eve.flat-io/chunk-len"
+leaf fn 4 "range"
+leaf fn 5 "mapv"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

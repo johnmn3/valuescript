@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/sha-vec
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:05288f66048435b086e420c9a773a3717997a7d8ae1917dcf89ebf3bd4274040 675
+span sha256:42eac3e22bcc19817042235c692d8f57b511140083c7a16934d56e85646e0fe0 574
 module meta meta.wasm sha256:4a73afbc3359705759a1323e1902e71c60ccf069e266a13227e20a4d07385d10 946 kind=0
 module value value.wasm sha256:ac3de03015381e85a23b7818a076e5fbe7dc181e8896db9433d8b425000a2f7c 474 kind=2
 module meta.1 meta.1.wasm sha256:22c0cb54ca32fd299b34842cb68fc32293c6314627a9d236173a28468c2b8b18 696 kind=0
@@ -73,4 +73,4 @@ leaf fn 16 "persistent!"
 leaf fn 17 "mapv"
 inline eve.crypto/sha256
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fs_write
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b648a7b80bf76c41e24d6b484bb68347eef46cf1d5de8d989f173a5b8b0972ae 263
-module kbody k1.body sha256:6a9ff64711e27dabd92501b1a3656c24f8cc04baae43bd1354ab855d66632b67 29 mode=k1
+module kbody k1.body sha256:ee0cbffa3e2826837e113b7cec298206f2095b039b289274efe67dc8a8f3e325 29 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/path-write/3"
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

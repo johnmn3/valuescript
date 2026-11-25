@@ -1,16 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+15 2 -3 31 -3 39
-b0+21 2 2 21 2 67 vs.core/prog-h-fmt-biginteger-hash
+b0+15 2 2 49 2 66
+b0+21 2 -3 31 -3 39 vs.core/prog-h-fmt-biginteger-hash
 b0+114 2 -2 29 -2 41
-b0+124 2 2 21 2 67 vs.core/prog-h-fmt-biginteger-hash
+b0+124 2 -3 31 -3 39 vs.core/prog-h-fmt-biginteger-hash
 b0+226 2 2 96 2 115
 b0+232 2 2 68 2 116 vs.core/prog-h-fmt-biginteger-hash
-b0+234 2 -3 5 -1 38
-b0+248 2 -150 42 -150 51
-b0+252 2 -135 89 -135 97
-b0+259 2 -150 42 -150 51
-b0+319 2 -3 5 -1 38
-b0+320 2 2 68 2 116 vs.core/prog-h-fmt-biginteger-hash
+b0+234 2 -110 42 -110 50
+b0+320 2 -3 9 -3 126
 b0+437 2 2 3 2 117
 b0+441 0 0 0 0 0

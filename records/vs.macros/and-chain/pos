@@ -10,7 +10,7 @@ b0+583 2 4 15 4 34 vs.macros/tmp-sym
 b0+603 2 4 5 9 42
 b0+605 2 5 15 5 27 vs.macros/-sym
 b0+615 2 5 7 9 41 vs.macros/-list3
-b0+617 2 -19 26 -19 55
+b0+617 2 6 20 6 35
 b0+625 2 6 9 6 36 vs.macros/-vec2
 b0+1016 2 5 7 9 41 vs.macros/-list3
 b0+1018 2 7 17 7 28 vs.macros/-sym

@@ -2,28 +2,27 @@ vs-record 1
 name vs.macros/with-precision-core
 source src/vs/macros.vs
 span sha256:aecf95f81463beba76cb16059b5f1d47a1c3814de23c620c357cbb7298dd71cd 691
-module fn fn.wasm sha256:03f67d405f0654a25613fb27ad8ef30f13ff21a5e1eebcac593c784d8af538b9 3549 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "vs.macros/-fnth"
-leaf fn 4 "name"
-leaf fn 5 "rounding"
-leaf fn 6 "vs.macros/-strict-eq"
-leaf fn 7 "str"
-leaf fn 8 "vs.macros/-tail-of"
-leaf fn 9 "with-precision*"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 ""
-leaf fn 12 "HALF_UP"
-leaf fn 13 "fn"
-leaf fn 14 "vs.kernel-collections/reader_accum_new"
-leaf fn 15 "vs.form-runtime/isVector"
-leaf fn 16 "vs.form-runtime/isList"
-leaf fn 17 "vs.kernel-collections/reader_accum_push"
-leaf fn 18 "vs.form-runtime/makeVector"
-leaf fn 19 "vs.macros/one-or-do"
-leaf fn 20 "vs.form-runtime/makeList"
+module fn fn.wasm sha256:ee2e5749c951bdb562872117eec6559e9d06efdf4f29974688e31bfe7a12c78a 3515 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "greater-or-equal"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "name"
+leaf fn 4 "rounding"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "str"
+leaf fn 7 "vs.macros/-tail-of"
+leaf fn 8 "with-precision*"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 ""
+leaf fn 11 "HALF_UP"
+leaf fn 12 "fn"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.form-runtime/isVector"
+leaf fn 15 "vs.form-runtime/isList"
+leaf fn 16 "vs.kernel-collections/reader_accum_push"
+leaf fn 17 "vs.form-runtime/makeVector"
+leaf fn 18 "vs.macros/one-or-do"
+leaf fn 19 "vs.form-runtime/makeList"
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
@@ -31,4 +30,4 @@ inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

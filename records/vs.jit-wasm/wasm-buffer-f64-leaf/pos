@@ -1,8 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 10 2 28 vs.jit-wasm/ir-type-key
-b0+252 2 -47 28 -45 107
-b0+318 2 2 10 2 28 vs.jit-wasm/ir-type-key
+b0+11 2 -14 55 -14 70
+b0+148 2 2 10 2 28 vs.jit-wasm/ir-type-key
 b0+498 2 2 7 2 40
 b0+595 2 2 3 11 43
 b0+597 2 0 41 0 48
@@ -10,12 +9,6 @@ b0+605 2 3 5 10 89
 b0+607 2 4 17 4 34 vs.jit-wasm/w9e-none?
 b0+940 2 4 13 4 54
 b0+945 2 4 37 4 53 vs.jit-wasm/ir-count
-b0+973 2 -45 62 -45 104
-b0+985 2 4 37 4 53 vs.jit-wasm/ir-count
-b0+1095 2 -45 37 -45 44
-b0+1155 2 4 37 4 53 vs.jit-wasm/ir-count
-b0+1336 2 -47 32 -47 56 or
-b0+1408 2 4 37 4 53 vs.jit-wasm/ir-count
 b0+1580 2 4 13 4 54
 b0+1581 2 3 5 10 89
 b0+1583 2 5 11 5 18
@@ -28,24 +21,14 @@ b0+1743 2 10 58 10 80
 b0+1766 2 10 72 10 79
 b0+1773 2 10 58 10 80
 b0+1782 2 10 32 10 81 vs.jit-wasm/w9e-wasm-buffer-f64-tail
-b0+1784 2 -14 55 -14 70
-b0+1841 2 -11 26 -11 57
-b0+2116 2 10 32 10 81 vs.jit-wasm/w9e-wasm-buffer-f64-tail
-b0+2139 2 -9 26 -9 44
-b0+2191 2 10 32 10 81 vs.jit-wasm/w9e-wasm-buffer-f64-tail
-b0+2311 2 -45 45 -45 105 vs.jit-wasm/w9e-tri-or
-b0+2362 2 10 32 10 81 vs.jit-wasm/w9e-wasm-buffer-f64-tail
-b0+2379 2 -86 7 -86 25
-b0+2381 2 10 16 10 82 vs.jit-wasm/w9e-tri-or
-b0+2395 2 -86 44 -86 62
-b0+2403 2 10 16 10 82 vs.jit-wasm/w9e-tri-or
-b0+2450 2 -85 33 -85 59
-b0+2453 2 10 16 10 82 vs.jit-wasm/w9e-tri-or
+b0+2379 2 10 16 10 82 vs.jit-wasm/w9e-tri-or
 b0+2659 2 10 13 10 85
 b0+2669 2 8 11 10 86
 b0+2670 2 5 7 10 88
 b0+2671 2 2 3 11 43
 b0+2672 2 11 8 11 39 vs.jit-wasm/w9e-wasm-buffer-f64-tail
+b0+2913 2 -14 22 -14 71
+b0+2999 2 11 8 11 39 vs.jit-wasm/w9e-wasm-buffer-f64-tail
 b0+3267 2 11 5 11 42
 b0+3275 2 2 3 11 43
 b0+3276 0 0 0 0 0

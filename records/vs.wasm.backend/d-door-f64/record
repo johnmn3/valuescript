@@ -1,0 +1,33 @@
+vs-record 1
+name vs.wasm.backend/d-door-f64
+source src/vs/wasm/backend.vs
+span sha256:317aaedb0135a92571711ec390c407f7f51d0bfb44a86ccc88d0b6e9951e6923 978
+module fn fn.wasm sha256:2bad1ce877525fd75b75fd108b8ebbb610cd259611e2c3693530eb3c325e8283 1938 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w5-door-leaf"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.jit-wasm/w5-rung-mt"
+leaf fn 4 "vs.wasm.backend/d-emit-rung"
+leaf fn 5 "\x01wasm\x00f64-convert-i64"
+leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "\x01wasm\x00f64-load"
+leaf fn 8 "vs.jit-wasm/local-windex"
+leaf fn 9 "l"
+leaf fn 10 "str"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "\x02:offset"
+leaf fn 13 "vs.compiler-utils/dsl-list4"
+leaf fn 14 "\x01wasm\x00+"
+leaf fn 15 "\x01wasm\x00i32-load"
+leaf fn 16 "\x01wasm\x00shl"
+leaf fn 17 "vs.wasm.backend/d-raw-idx"
+leaf fn 18 "vs.compiler-utils/dsl-list3"
+leaf fn 19 "vs.jit-wasm/w5-door-op"
+leaf fn 20 "\x01wasm\x00-"
+leaf fn 21 "\x01wasm\x00*"
+leaf fn 22 "vs.wasm.backend/d-door-f64"
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-raw-addr
+inline vs.wasm.backend/lsym
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

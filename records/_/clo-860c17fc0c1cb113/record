@@ -1,0 +1,22 @@
+vs-record 1
+name clo-860c17fc0c1cb113
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+module clo-860c17fc0c1cb113 clo-860c17fc0c1cb113.wasm sha256:b2046d8b96686926a01f39f7d75da28bece640e80e46ba5db936a8d1e864ccdb 967 kind=1 cid=clo-860c17fc0c1cb113 capc=1 argc=1 arity=66
+leaf clo-860c17fc0c1cb113 0 "map?"
+leaf clo-860c17fc0c1cb113 1 "Eve tagged type expects a field map"
+leaf clo-860c17fc0c1cb113 2 "\x02:tag"
+leaf clo-860c17fc0c1cb113 3 "\x01eve.obj.impl\x00Obj"
+leaf clo-860c17fc0c1cb113 4 "\x02:value"
+leaf clo-860c17fc0c1cb113 5 "vs.core/rt-kvmap-own"
+leaf clo-860c17fc0c1cb113 6 "ex-info"
+leaf clo-860c17fc0c1cb113 7 "throw-error"
+leaf clo-860c17fc0c1cb113 8 "\x02:schema"
+leaf clo-860c17fc0c1cb113 9 "get"
+leaf clo-860c17fc0c1cb113 10 "\x02:sio"
+leaf clo-860c17fc0c1cb113 11 "\x02:slab-off"
+leaf clo-860c17fc0c1cb113 12 "\x02:data-off"
+leaf clo-860c17fc0c1cb113 13 "\x02:mta"
+leaf clo-860c17fc0c1cb113 14 "apply"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

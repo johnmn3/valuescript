@@ -1,0 +1,370 @@
+diff --git a/src/vs/analyzer.vs b/src/vs/analyzer.vs
+index ed8df461d0..ecdc3b1e27 100644
+--- a/src/vs/analyzer.vs
++++ b/src/vs/analyzer.vs
+@@ -7094,14 +7094,80 @@
+ ;; bench/wr/wr_probe.vs, fold_site_test): this runtime reads a var named in value position and a var called in call
+ ;; position by different rules once a with-redefs form has named it, so a (fn [c] (CFN c)) wrapper answered the
+ ;; redefined fn where the written (pmap CFN …) answered the first one. The site keeps the written operands.
+-(defn f6-direct-engine [site slices orig]
+-  (let [fn-sym (f6-direct-sym "fn")]
+-    (f6-direct-l6 (f6-direct-core "prog-h-fold-site")
+-                  (form-nth site 1)
+-                  (form-nth (form-nth site 3) 1)
+-                  slices
+-                  (form-nth site 2)
+-                  (f6-direct-l3 fn-sym (make-vector (reader-accum-new)) orig))))
++;; THE MERGE THROUGH THE TABLE (F5 P2, 2026-11-24): when RF is a unit defn the aggregation grammar reads as a merge
++;; (vs.macros/f6-merge-open-form: its table's open form), the site is handed to vs.core/prog-h-fold-site-m with the kit
++;; [open absorb promote close] — four closures over vs.ThreadUnsafePscr's rows, written HERE, in the program's own
++;; namespace, where the aggregation walk's emissions already call those rows. The engine decides at run time whether
++;; the table is used (INIT an empty plain map) and falls back to RF for anything the table does not take.
++(defn f6-direct-pscr [nm] (vs.reader-host/sym nm "vs.ThreadUnsafePscr"))
++(defn f6-direct-merge-kit [open-form]
++  (let [fn-sym (f6-direct-sym "fn")
++        t (f6-direct-sym "t__f6m")
++        m (f6-direct-sym "m__f6m")]
++    (make-vector
++      (accumulator-4 (f6-direct-l3 fn-sym (make-vector (reader-accum-new)) open-form)
++                     (f6-direct-l3 fn-sym (make-vector (accumulator-2 t m)) (f6-direct-l3 (f6-direct-pscr "absorb!") t m))
++                     (f6-direct-l3 fn-sym (make-vector (accumulator-1 t)) (f6-direct-l2 (f6-direct-pscr "to-persistent!") t))
++                     (f6-direct-l3 fn-sym (make-vector (accumulator-1 t)) (f6-direct-l2 (f6-direct-pscr "close!") t))))))
++;; the def entry's own test: a name defined once in the unit (the table merge reads RF's FORM, so a second def of the
++;; name is refused here and a root moved at run time is caught by the capture's identity check below)
++(defn f6-direct-once-def? [x cx]
++  (let [e (f6-direct-def-ent (form-nth cx 1) (str (form-nth cx 2) (reader-symbol-name x)))]
++    (if (nil? e) false (not (f6-direct-flag? (form-nth e 2) :twice-defined)))))
++;; every clojure.core name the merge grammar reads bare is clojure.core's here: no def, refer or with-redefs mark of
++;; this unit takes it (f6-c9-core?, the symbol check C9 uses for its reducers)
++(declare f6-c9-core?)
++(defn f6-direct-merge-names-core? [cx]
++  (let [fns (vs.macros/f6-merge-core-fns)
++        forms (vs.macros/f6-merge-core-forms)
++        ns (form-nth cx 5)]
++    (if (loop [i 0]
++          (if (< i (form-count fns))
++            (if (f6-c9-core? (f6-direct-sym (form-nth fns i)) (form-nth fns i) cx) (recur (+ i 1)) false)
++            true))
++      ;; a binding form: no local, no def of this unit and no user macro takes its name
++      (loop [i 0]
++        (if (< i (form-count forms))
++          (let [nm (form-nth forms i)]
++            (if (if (f6-direct-bound? (form-nth cx 0) nm)
++                  false
++                  (if (vs.analyzer-scope/nsc-defs-has? ns nm) false (nil? (mx-macro-for-head (f6-direct-sym nm) ns))))
++              (recur (+ i 1))
++              false))
++          true))
++      false)))
++(declare rd-trace! f6-direct-caps! f6-direct-ident)
++(defn f6-direct-engine [site slices orig cx]
++  (let [fn-sym (f6-direct-sym "fn")
++        rf (form-nth site 1)
++        rfd (f6-direct-unit-def rf cx)
++        open-form (if (nil? rfd)
++                    nil
++                    (if (if (f6-direct-once-def? rf cx) (f6-direct-merge-names-core? cx) false)
++                      (vs.macros/f6-merge-open-form rfd)
++                      nil))
++        rerun (f6-direct-l3 fn-sym (make-vector (reader-accum-new)) orig)
++        plain (f6-direct-l6 (f6-direct-core "prog-h-fold-site")
++                            rf
++                            (form-nth (form-nth site 3) 1)
++                            slices
++                            (form-nth site 2)
++                            rerun)]
++    (if (nil? open-form)
++      plain
++      (do (rd-trace! (str "site: the merge " (reader-symbol-name rf) " runs through one scratch table (F5 P2)"))
++          (f6-direct-caps! (make-vector (accumulator-1 rf)) cx)
++          ;; (if (identical? (deref (var RF)) RF__f6cap) <the table merge> <the engine with RF>)
++          (f6-direct-l4 (f6-direct-sym "if")
++                        (f6-direct-ident rf)
++                        (make-list (reader-accum-push (accumulator-6 (f6-direct-core "prog-h-fold-site-m")
++                                                                     rf
++                                                                     (form-nth (form-nth site 3) 1)
++                                                                     slices
++                                                                     (form-nth site 2)
++                                                                     rerun)
++                                                      (f6-direct-merge-kit open-form)))
++                        plain)))))
+ 
+ ;; ARM A' IS THE SITE'S PATH WHEREVER ITS TESTS HOLD — no switch (2026-11-24; VS_F6_LINES is deleted). It was off by
+ ;; measurement from 2026-11-14 for two costs on the caller, both producer defects, both fixed in core.vs rather than
+@@ -7944,7 +8010,7 @@
+         (f6-direct-l3 let-sym
+                       (make-vector (accumulator-6 n nform tt ti
+                                                   cs (f6-direct-l3 (f6-direct-core "prog-h-fold-line-chunks") tt n)))
+-                      (f6-direct-l4 if-sym cs (f6-direct-engine site cs orig) orig)))
++                      (f6-direct-l4 if-sym cs (f6-direct-engine site cs orig cx) orig)))
+     (if line?
+       ;; A': (let [n N cs (if <src, text, chunk-fn unchanged> (line-chunks text n) nil)] (if cs <engine over cs> <site>))
+       ;; A SRC the defer hook left deferred (rd-lines-var?; rd-rewrite leaves it unforced at this site) is checked by its
+@@ -7979,7 +8045,7 @@
+                                                                                                nil)
+                                                                                  nil)
+                                                                    nil)))
+-                      (f6-direct-l4 if-sym cs (f6-direct-engine site cs orig) orig)))
++                      (f6-direct-l4 if-sym cs (f6-direct-engine site cs orig cx) orig)))
+       ;; A: (let [n N s SRC] (if (counted? s) <engine over (partition-all n s)> <site>)) — preceded by the hook's force of
+       ;; SRC when the record holds it as a lines var: the hook decides before the walk (rd-aprime-site?), and should the
+       ;; walk take A where the hook saw A', SRC is still forced before any read (a forced root passes the force unchanged)
+@@ -7988,7 +8054,7 @@
+             a (f6-direct-l3 let-sym
+                             (make-vector (accumulator-4 n nform s src))
+                             (f6-direct-l4 if-sym (f6-direct-l2 (f6-direct-core "prog-h-fold-counted?") s)
+-                                          (f6-direct-engine site (f6-direct-l3 (form-nth input 0) n s) orig)
++                                          (f6-direct-engine site (f6-direct-l3 (form-nth input 0) n s) orig cx)
+                                           orig))]
+         (if (if (reader-symbol? src) (rd-lines-var? (reader-symbol-name src) nsn) false)
+           (f6-direct-l3 (f6-direct-sym "do") (rd-force-form (reader-symbol-name src) nsn) a)
+diff --git a/src/vs/core.vs b/src/vs/core.vs
+index 42df9d8a8b..c223fc6163 100644
+--- a/src/vs/core.vs
++++ b/src/vs/core.vs
+@@ -18069,21 +18069,17 @@
+ ;; non-string), or n reads as no positive count: the site then runs its own form. n is read by partition-all's own
+ ;; rule (prog-h-lzcount, prog--partition-all--3's first line), so the chunks are partition-all's for every n it takes —
+ ;; a parsed long, a boxed one — and an n it refuses is refused here with its exception. A deferred text (slurp's
+-;; answer for a regular file, W7) is read for THIS site alone: its cell's string when a string row has already
+-;; materialised it, else the file read under the stamp bracket (fr-materialise-text) and kept out of the cell. The
+-;; chunks hold the leaf, nothing else does, and it is gone with them; a later reader of the text materialises it
+-;; through the cell as before (the same bytes, or the stamp's named error).
+-;; WHY (2026-11-24): the cell is an atom, and an atom's store seals its value — SHA-256 over the 6.85 MB of v500k
+-;; (probes/gen/site_cost.vs on probe pair R1b: the text forced 103-115 ms where the read is 18; tools/psamp.c: the
+-;; var-root and cell stores 15 % of the run's sha_compress samples). The fold's site reads bytes; it needs no sealed
+-;; value. Before: (materialise-text! t).
++;; answer for a regular file, W7) is materialised once through its cell, stamp-checked, as a string row would read it.
++;; TRIED AND TAKEN BACK (2026-11-24): reading the file for this site alone and keeping it out of the cell — the cell is
++;; an atom whose store seals the string, SHA-256 over 6.85 MB of v500k — by calling fr-materialise-text from here, then
++;; from a defn beside materialise-text!. Both harvested clean and the link refused both: the harvested form framed
++;; closures other forms hold (fr-materialise-text's finally, the *-shape defs' test) and the harvest filed them under
++;; records/_ with no source span (RECORDS-LINKSTREAM-STALE clo-598455a52ce57f93, clo-1a5d0dd7e32281b0). The seal is
++;; still paid here once; the var-root store the defer hook used to add is gone (analyzer.vs rd-held?).
+ (defn prog-h-fold-line-chunks [t n]
+   (let [k (prog-h-lzcount n)]
+     (if (< 0 k)
+-      (let [s (if (deferred-text? t)
+-                (let [cur (rt-atom-peek (rt-struct-get t 2))]
+-                  (if (prog--string?--1 cur) cur (fr-materialise-text (deferred-text-range t))))
+-                t)]
++      (let [s (if (deferred-text? t) (materialise-text! t) t)]
+         (if (line-range-leaf? s)
+           (let [len (rt-strlen s)]
+             (if (if (< 0 len) (< len 2147483647) false)
+@@ -18150,6 +18146,55 @@
+                   (frame-slot-offset r 0)
+                   (recur (prog--next us) r))))))))))
+ 
++;; THE MERGE THROUGH THE TABLE (F5 P2 on the direct fold site, 2026-11-24). The site's RF is a merge the aggregation
++;; grammar reads (macros.vs -agg-merge-extract: each incoming entry combined field by field with the entry of its key —
++;; min, checked +, max … — or stored as it is when the key is new), and INIT is an empty plain map: then the partials
++;; are merged into ONE scratch table on the caller (vs.ThreadUnsafePscr/absorb!, a probe and nf raw combines an entry)
++;; and the map is built once at the end (to-persistent!: vectors of Longs, the written merge's own values).
++;; kit = [open absorb promote close], closures the SITE wrote over the table's rows (analyzer.vs f6-direct-engine).
++;; Everything the table does not take is the written form's:
++;;   - INIT not an empty plain map with no metadata, or no table to claim: the engine with RF, as before;
++;;   - a partial absorb! refuses whole (0: a non-string or escape-led key, a value that is no vector of nf Longs — a
++;;     Double's chunk, a deopted chunk's other shapes — a table that cannot grow) or that is no plain map: the table
++;;     so far becomes the accumulator (INIT itself while nothing is in it) and RF merges this partial and every later
++;;     one — the written reduce from that point, no unit run twice;
++;;   - a checked + that overflows inside a partial (absorb!'s 2: entries before it are merged): the table is dropped
++;;     and the site runs as written (rerun), which throws what the written merge throws;
++;;   - a unit's deopt or exception: the engine's own protocol, unchanged.
++;; An answer with no entry is INIT (the written merges answered their first operand each time).
++;; WHY (MEASURED, probe pair R1c builder cdacfd50, probes/gen/site_cost.vs, v500k in 25 chunks): the 25 merges
++;; 225-260 ms with the accumulator already written in place (F6 LIN) — 9 ms a 407-entry merge, each entry a lookup,
++;; a closure call, a new vector and a transient write; they run on the caller, so at 4 workers they are half the fold.
++;; Rule 12: the table is the ThreadUnsafe scratch of this one call on the caller's thread — opened here, closed in the
++;; finally, named by nothing that outlives the call. Units open and close their own frames inside their joins (LIFO).
++(def prog-h-fold-dirty (prog--atom--1 (rt-nil)))   ;; an object no program holds
++(defn prog-h-fold-site-m [rf slice-fn slices init rerun kit]
++  (if (if (prog-h-lin-map? init) (if (= 0 (rt-count init)) (rt-nil? (prog--meta--1 init)) false) false)
++    (let [tab (rt-call0 (prog--nth--2 kit 0))]
++      (if (rt-nil? tab)
++        (prog-h-fold-site rf slice-fn slices init rerun)
++        (try
++          (let [absorb (prog--nth--2 kit 1)
++                promote (prog--nth--2 kit 2)
++                r (prog-h-fold-site
++                    (fn [acc m]
++                      (if (rt-ident? acc tab)
++                        (let [a (if (prog-h-lin-map? m) (rt-call2 absorb tab m) (rt-nil))]
++                          (if (rt-ident? a tab)
++                            tab
++                            (if (rt-nil? a)
++                              (let [p (rt-call1 promote tab)]
++                                (rt-call2 rf (if (= 0 (rt-count p)) init p) m))
++                              (prog--reduced--1 prog-h-fold-dirty))))
++                        (rt-call2 rf acc m)))
++                    slice-fn slices tab rerun)]
++            (if (rt-ident? r tab)
++              (let [p (rt-call1 promote tab)]
++                (if (= 0 (rt-count p)) init p))
++              (if (rt-ident? r prog-h-fold-dirty) (rt-call0 rerun) r)))
++          (finally (rt-call1 (prog--nth--2 kit 3) tab)))))
++    (prog-h-fold-site rf slice-fn slices init rerun)))
++
+ ;; ══ THE FILE RANGE + DEFERRED TEXT (W7, Landing E) ═══════════════════════════════════════════
+ ;; A file-range is the bytes [off, off+len) of one regular file, held as a struct of the
+ ;; LineRange genus: [path stamp off len], stamp the vector [dev ino size mtim] read from the
+diff --git a/src/vs/kernel/wasm/program_runtime.vs b/src/vs/kernel/wasm/program_runtime.vs
+index dfaf9e44f0..62cccbef67 100644
+--- a/src/vs/kernel/wasm/program_runtime.vs
++++ b/src/vs/kernel/wasm/program_runtime.vs
+@@ -91723,10 +91723,25 @@
+      ;; fields at +264+8i) or, when the table's flags declare vector
+      ;; values (bit1), as vectors of nf Longs. A validation failure answers
+      ;; deopt (0) instead of trapping (O1.2, step 5a).
++     ;; THE MERGE'S ROW (2026-11-24: absorb! is called by the direct fold site's merge, core.vs prog-h-fold-site-m —
++     ;; until now no emitted program called it, macros.vs -agg-admit's "p2-unwired"). Three answers:
++     ;;   tab        the whole map is merged;
++     ;;   0          nothing of this map is stored — the caller merges it as written. Besides the refusals above:
++     ;;              a table that cannot grow; a stored key led by a byte str_key escapes (58, 3..7) — a keyword's
++     ;;              or a number's key form, or an escaped string, each of which pscr_probe would escape a second time
++     ;;              (MEASURED by reading: hm_keys answers STORED keys, the note at knc-vals; a keyword-keyed map was
++     ;;              taken as string keys); a value that is no block; a vector value that is no kernel vector ($seqkind 1) or holds
++     ;;              an element that is no Long ($nkind 0) — pass 2 reads each with lngv, which reads a Double's
++     ;;              truncation and anything else's bytes;
++     ;;   2 (INT32)  entries before this one are merged and this one is not: a checked + overflowed
++     ;;              (pscr_merge_staged_chk, the staged hit dropped), or the frame could not store the key. The
++     ;;              caller discards the table and runs the site as written, which throws what it throws. Before:
++     ;;              pscr_merge_staged, whose checked-+ arm traps, and a trap on probe's 2.
+      (wasm/defn pscr_absorb {:export "prog:vs.ThreadUnsafePscr/absorb!"} [tab m]
+        (wasm/let [B :- :i32 0 nf :- :i32 0 shape :- :i32 0 flags :- :i32 0
+                   ks 0 vs 0 cnt :- :i32 0 j :- :i32 0 i :- :i32 0
+-                  key 0 val 0 vb :- :i32 0 k :- :i32 0 fbuf :- :i32 0]
++                  key 0 val 0 vb :- :i32 0 k :- :i32 0 fbuf :- :i32 0
++                  kn :- :i32 0 kc :- :i32 0]
+          (wasm/set! B (pscr_frameof tab))
+          (wasm/set! nf (wasm/i32-load B :offset 16))
+          (wasm/set! shape (wasm/i32-load B :offset 24))
+@@ -91738,7 +91753,7 @@
+          (wasm/block gd
+            (wasm/loop gl
+              (wasm/br-if gd (wasm/>= (wasm/i32-load B :offset 4) (wasm/+ (wasm/i32-load B :offset 12) cnt)))
+-             (wasm/when (wasm/zero? (pscr_grow B)) (wasm/unreachable))
++             (wasm/when (wasm/zero? (pscr_grow B)) (wasm/return 0))
+              (wasm/br gl)))
+          (wasm/set! j 0)
+          (wasm/block vd
+@@ -91749,14 +91764,27 @@
+              ;; instead of trapping; pass 1 has stored nothing, so the merge stays all-or-nothing and the
+              ;; generic merge redoes the map (and throws whatever it throws) from the site.
+              (wasm/when (wasm/zero? (kernel/string_is_string key)) (wasm/return 0))
+-             (wasm/when (wasm/= (pscr_key_over (str_flat key) (kernel/string_length key)) 1) (wasm/return 0))
++             (wasm/set! kn (kernel/string_length key))
++             (wasm/when (wasm/> kn 0)
++               (wasm/set! kc (wasm/i32-load8-u (str_flat key)))
++               (wasm/when (wasm/bit-or (wasm/= kc 58) (wasm/bit-and (wasm/>= kc 3) (wasm/<= kc 7))) (wasm/return 0)))
++             (wasm/when (wasm/= (pscr_key_over (str_flat key) kn) 1) (wasm/return 0))
+              (wasm/set! val (k_vnth vs j))
+              (wasm/set! vb val)
++             (wasm/when (wasm/<u vb 65536) (wasm/return 0))
+              (wasm/when (wasm/zero? (wasm/bit-and flags 2))
+                (wasm/when (wasm/not= (wasm/i32-load8-u (wasm/+ vb 256)) 26) (wasm/return 0))
+                (wasm/when (wasm/not= (wasm/i32-load vb :offset 260) shape) (wasm/return 0)))
+              (wasm/when (wasm/not= (wasm/bit-and flags 2) 0)
+-               (wasm/when (wasm/not= (kernel/vec_count vb) nf) (wasm/return 0)))
++               (wasm/when (wasm/not= (seqkind vb) 1) (wasm/return 0))
++               (wasm/when (wasm/not= (kernel/vec_count vb) nf) (wasm/return 0))
++               (wasm/set! i 0)
++               (wasm/block ed
++                 (wasm/loop el
++                   (wasm/br-if ed (wasm/>= i nf))
++                   (wasm/when (wasm/not= (nkind (k_vnth vb i)) 0) (wasm/return 0))
++                   (wasm/set! i (wasm/+ i 1))
++                   (wasm/br el))))
+              (wasm/set! j (wasm/+ j 1))
+              (wasm/br vl)))
+          (wasm/set! j 0)
+@@ -91777,8 +91805,11 @@
+                  (wasm/set! i (wasm/+ i 1))
+                  (wasm/br fl)))
+              (wasm/set! k (pscr_probe B key))
+-             (wasm/when (wasm/= k 2) (wasm/unreachable))
+-             (wasm/when (wasm/= k 1) (pscr_merge_staged B))
++             (wasm/when (wasm/= k 2) (wasm/return (cbox_i32 2)))
++             (wasm/when (wasm/= k 1)
++               (wasm/when (wasm/= (pscr_merge_staged_chk B) 1)
++                 (wasm/i32-store B 0 :offset 92)
++                 (wasm/return (cbox_i32 2))))
+              (pscr_doccommit B)
+              (wasm/set! j (wasm/+ j 1))
+              (wasm/br sl)))
+diff --git a/src/vs/macros.vs b/src/vs/macros.vs
+index a882d3a241..afe2854a56 100644
+--- a/src/vs/macros.vs
++++ b/src/vs/macros.vs
+@@ -5967,6 +5967,71 @@
+                                     (-fnth detail 5))
+                          (-fnth detail 6))))
+ 
++;; THE MERGE'S TABLE (F5 P2 on the direct fold site, 2026-11-24; core.vs prog-h-fold-site-m). For the defn FORM of a
++;; merge this grammar reads (-agg-merge-extract) whose every field combines the incoming entry's same field with the
++;; stored one and takes the incoming one for a new key (operand and INI both :entry), at most 7 fields: the form that
++;; opens its scratch table, (vs.ThreadUnsafePscr/open! nf shape 2 spec-lo spec-hi) — the combiner bytes -agg-pack packs,
++;; flags 2 so promotion builds vectors of Longs, the written merge's own values. Else nil: the site keeps its RF.
++;; It admits nothing else: the site calls absorb! on what its units answer, and absorb! refuses, whole, any map it does
++;; not read (program_runtime.vs pscr_absorb).
++(defn- -agg-merge-entry-all? [ops inis]
++  (let [n (vs.form-runtime/formCount ops)]
++    (loop [i 0]
++      (if (< i n)
++        (let [o (-fnth (-fnth ops i) 1)
++              v (-fnth inis i)]
++          (if (if (reader-keyword? o) (if (-kw-is? o "entry") (if (reader-keyword? v) (-kw-is? v "entry") false) false) false)
++            (recur (+ i 1))
++            false))
++        true))))
++;; the clojure.core names the merge grammar reads by their bare spelling: the FUNCTIONS (f6-merge-core-fns) and the
++;; binding forms (f6-merge-core-forms). The site checks no def, refer, macro or with-redefs mark of its unit takes one
++;; (analyzer.vs f6-direct-merge-names-core?), and no parameter of the merge or of its fn may be named as one.
++(defn f6-merge-core-fns []
++  ["reduce-kv" "get" "assoc" "nth" "min" "max" "+" "unchecked-add" "bit-or" "bit-and"])
++(defn f6-merge-core-forms [] ["if-let" "fn" "let" "if"])
++(defn- -agg-merge-params-plain? [parts]
++  (let [nms (-make-vector (loop [i 0 a (-as-accum (f6-merge-core-fns))]
++                            (if (< i (vs.form-runtime/formCount (f6-merge-core-forms)))
++                              (recur (+ i 1) (-acc-push a (-fnth (f6-merge-core-forms) i)))
++                              a)))
++        body (-fnth parts 2)
++        f (if (if (vs.form-runtime/isList body) (> (vs.form-runtime/formCount body) 1) false) (-fnth body 1) nil)
++        fp (if (if (nil? f) false (vs.form-runtime/isList f))
++             (if (reader-symbol? (-fnth f 1)) (-fnth f 2) (-fnth f 1))
++             nil)
++        hit? (fn [ps]
++               (if (if (nil? ps) false (vs.form-runtime/isVector ps))
++                 (loop [i 0]
++                   (if (< i (vs.form-runtime/formCount ps))
++                     (let [x (-fnth ps i)]
++                       (if (if (reader-symbol? x)
++                             (loop [j 0]
++                               (if (< j (vs.form-runtime/formCount nms))
++                                 (if (-val-eq (reader-symbol-name x) (-fnth nms j)) true (recur (+ j 1)))
++                                 false))
++                             true)
++                         true
++                         (recur (+ i 1))))
++                     false))
++                 true))]
++    (if (hit? (-fnth parts 1)) false (not (hit? fp)))))
++(defn f6-merge-open-form [form]
++  (let [parts (-agg-defn-parts form)
++        x (if (nil? parts) nil (if (-agg-merge-params-plain? parts) (-agg-merge-extract parts) nil))]
++    (if (if (nil? x) true (reader-keyword? x))
++      nil
++      (let [ops (-fnth x 4)
++            nf (vs.form-runtime/formCount ops)]
++        (if (if (> nf 0) (if (> nf 7) false (-agg-merge-entry-all? ops (-fnth x 5))) false)
++          (let [words (-agg-pack ops)]
++            (-make-list (-acc-push (-acc-push (-acc-push (-acc-push (-acc-push (-acc1 (-agg-pscr "open!")) nf)
++                                                                    (-list3 (vs.reader-host/sym "prog-h-tuple-shape" "vs.core") nf 5))
++                                                         2)
++                                              (-fnth words 0))
++                                   (-fnth words 1))))
++          nil)))))
++
+ ;; the stage chain re-applied to a remaining source (the deopt continuation)
+ ;; the promoted map with the generic step's values: the table opens with flags bit1, so to-persistent! builds each value
+ ;; as a vector of Longs in the kernel (pscr_promote_core), key order as the assoc chain's. A tuple stands for a vector in

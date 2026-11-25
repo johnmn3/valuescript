@@ -1,52 +1,23 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -7 78 -7 93
+b0+11 2 2 34 2 68
 b0+17 2 2 11 2 72
 b0+23 2 2 3 7 29
 b0+25 2 3 13 3 21
-b0+82 2 -74 5 -74 32
-b0+112 2 -81 5 -81 28
-b0+164 2 -74 5 -74 32
-b0+171 2 -77 5 -77 31
-b0+231 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+240 2 -77 5 -77 31
-b0+247 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+254 2 -76 5 -76 30
-b0+279 2 -54 5 -54 24
-b0+291 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+311 2 -46 5 -46 30
-b0+315 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+413 2 -80 5 -80 33
-b0+499 2 -56 5 -56 21
-b0+510 2 -80 5 -80 33
-b0+543 2 -37 5 -37 23
-b0+548 2 -80 5 -80 33
-b0+593 2 -55 5 -55 27
-b0+617 2 -80 5 -80 33
-b0+656 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+734 2 -76 5 -76 30
-b0+742 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+758 2 -74 5 -74 32
-b0+767 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+808 2 -55 5 -55 27
-b0+816 2 4 18 4 51 vs.analyzer/special-name-excluded?
-b0+1400 2 -11 75 -11 108
-b0+1446 2 -48 5 -48 25
-b0+1458 2 -11 75 -11 108
-b0+1459 2 -50 5 -50 23
-b0+1471 2 -11 75 -11 108
-b0+1489 2 4 18 4 51 vs.analyzer/special-name-excluded?
+b0+82 2 3 9 5 63 or
+b0+171 2 4 18 4 51 vs.analyzer/special-name-excluded?
+b0+395 2 -81 5 -81 28
+b0+1314 2 4 18 4 51 vs.analyzer/special-name-excluded?
+b0+1316 2 -11 75 -11 108
+b0+1493 2 4 18 4 51 vs.analyzer/special-name-excluded?
 b0+1772 2 4 13 5 62 and
-b0+1774 2 -54 5 -54 24
 b0+1858 2 4 58 4 84
 b0+1864 2 4 52 4 85
-b0+1919 2 -54 5 -54 24
-b0+1921 2 -75 5 -75 28
+b0+1919 2 4 13 5 62 and
 b0+2005 2 5 23 5 60
 b0+2011 2 5 18 5 61
-b0+2092 2 -75 5 -75 28
-b0+2096 2 -54 5 -54 24
-b0+2100 2 -74 5 -74 32
+b0+2092 2 4 13 5 62 and
+b0+2100 2 3 9 5 63 or
 b0+2181 2 3 5 7 28
 b0+2183 2 4 13 5 62 and
 b0+2187 2 3 5 7 28

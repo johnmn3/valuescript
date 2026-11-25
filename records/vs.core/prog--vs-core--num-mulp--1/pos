@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+9 2 1 38 1 60 vs.core/prog-h-cast-number
+b0+41 2 -1 38 -1 52 vs.core/num-fold
+b0+53 2 1 38 1 60 vs.core/prog-h-cast-number
 b0+107 0 0 0 0 0

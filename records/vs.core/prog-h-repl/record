@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-repl
 source src/vs/core.vs
-span sha256:5be38ab91a30aa53382aee6425e0af158e8b61bcfb9fa438771f498969003b08 565
-module fn fn.wasm sha256:7a0bd65e90e9a3aab13a0fc456113bb3511402e2c28185cbf3f4d582759a6976 821 kind=1
+span sha256:eb77bf7b7b73d91259eed622f327a1fff8c7346e55e29d65397d578e7d20c178 961
+module fn fn.wasm sha256:837741a5b0445efe375298e93e2ceb1bc6519f948e583024def950cf8196f041 783 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,7 +14,6 @@ leaf fn 7 "java.lang.UnsupportedOperationException"
 leaf fn 8 "vs.core/rt-passoc"
 leaf fn 9 "\x02:message"
 leaf fn 10 "throw-error"
-leaf fn 11 "vs.core/prog-h-undefer-all!"
 inline vs.core/prog-h-throwable
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

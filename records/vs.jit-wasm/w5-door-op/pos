@@ -1,0 +1,34 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 12 2 29 vs.jit-wasm/w5-rung-op
+b0+171 2 2 3 5 10
+b0+173 2 3 14 3 23
+b0+183 2 3 9 3 61 and
+b0+269 2 3 24 3 33
+b0+279 2 3 9 3 61 and
+b0+281 2 -4 36 -4 61
+b0+363 2 3 9 3 61 and
+b0+365 2 3 38 3 57 vs.jit-wasm/ir-call-argc
+b0+375 2 -9 7 -9 44 vs.jit-wasm/w5-rung-type?
+b0+514 2 3 9 3 61 and
+b0+518 2 -9 7 -9 44 vs.jit-wasm/w5-rung-type?
+b0+526 2 3 34 3 60
+b0+534 2 3 9 3 61 and
+b0+622 2 -26 31 -26 60 vs.jit-wasm/w5-arr-local?
+b0+624 2 -9 7 -9 44 vs.jit-wasm/w5-rung-type?
+b0+632 2 -6 7 -1 17 cond
+b0+648 2 -9 7 -9 44 vs.jit-wasm/w5-rung-type?
+b0+656 2 -6 7 -1 17 cond
+b0+669 2 4 19 4 53
+b0+675 2 4 16 4 59
+b0+684 2 4 11 4 104 and
+b0+686 2 -3 54 -3 71 vs.jit-wasm/call-arg
+b0+768 2 -4 9 -4 26
+b0+770 2 4 75 4 92 vs.jit-wasm/call-arg
+b0+815 2 4 63 4 97
+b0+821 2 4 60 4 103
+b0+830 2 -4 9 -4 26
+b0+834 2 4 11 4 104 and
+b0+914 2 4 7 4 110
+b0+924 2 -26 31 -26 60 vs.jit-wasm/w5-arr-local?
+b0+930 0 0 0 0 0

@@ -1,8 +1,8 @@
 vs-record 1
 name clo-eca79bde9b493c50
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
-module clo-eca79bde9b493c50 clo-eca79bde9b493c50.wasm sha256:20663d4fe68cd279f5f94605310f5a50a906dd33608ad2fb875964f564118c32 1329 kind=1 cid=clo-eca79bde9b493c50 capc=0 argc=2 arity=66
+span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+module clo-eca79bde9b493c50 clo-eca79bde9b493c50.wasm sha256:94ade49abfa689d78237846aef9bfff7abe4a1392559dcecbbb03b83b793f3fd 9717 kind=1 cid=clo-eca79bde9b493c50 capc=0 argc=2 arity=66
 leaf clo-eca79bde9b493c50 0 "\x02:ctx"
 leaf clo-eca79bde9b493c50 1 "vs.core/prog-h-raw-get"
 leaf clo-eca79bde9b493c50 2 "\x02:off"
@@ -13,12 +13,39 @@ leaf clo-eca79bde9b493c50 6 "count"
 leaf clo-eca79bde9b493c50 7 "vs.interop/invoke"
 leaf clo-eca79bde9b493c50 8 "coll?"
 leaf clo-eca79bde9b493c50 9 "vs.core/char-count"
-leaf clo-eca79bde9b493c50 10 "vs.core/num-le"
-leaf clo-eca79bde9b493c50 11 "vs.core/num-lt"
-leaf clo-eca79bde9b493c50 12 "eve.flat.chunk/elem-at"
-leaf clo-eca79bde9b493c50 13 "java.lang.IndexOutOfBoundsException"
-leaf clo-eca79bde9b493c50 14 "str"
-leaf clo-eca79bde9b493c50 15 "vs.interop/construct"
-leaf clo-eca79bde9b493c50 16 "throw-error"
-layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+leaf clo-eca79bde9b493c50 10 "vs.core/num-lt"
+leaf clo-eca79bde9b493c50 11 "vs.core/num-long"
+leaf clo-eca79bde9b493c50 12 "\x02:vs-lay--1363630886"
+leaf clo-eca79bde9b493c50 13 "vs.core/rt-slot-ref"
+leaf clo-eca79bde9b493c50 14 "\x02:b"
+leaf clo-eca79bde9b493c50 15 "vs.core/rt-field"
+leaf clo-eca79bde9b493c50 16 "vs.core/rt-scope-open-mark"
+leaf clo-eca79bde9b493c50 17 "vs.core/rt-lng-bits"
+leaf clo-eca79bde9b493c50 18 "vs.core/num-int"
+leaf clo-eca79bde9b493c50 19 "vs.core/num-double"
+leaf clo-eca79bde9b493c50 20 "aget"
+leaf clo-eca79bde9b493c50 21 "vs.core/num-ulong"
+leaf clo-eca79bde9b493c50 22 "=="
+leaf clo-eca79bde9b493c50 23 "vs.core/num-inc"
+leaf clo-eca79bde9b493c50 24 "eve.flat-io/varint"
+leaf clo-eca79bde9b493c50 25 "nth"
+leaf clo-eca79bde9b493c50 26 "\x02:wide?"
+leaf clo-eca79bde9b493c50 27 "eve.flat.chunk/parse-column"
+leaf clo-eca79bde9b493c50 28 "eve.flat.chunk/col-at"
+leaf clo-eca79bde9b493c50 29 "vs.core/num-mul"
+leaf clo-eca79bde9b493c50 30 "vs.core/num-add"
+leaf clo-eca79bde9b493c50 31 "eve.flat-io/u32"
+leaf clo-eca79bde9b493c50 32 "eve.flat-io/u16"
+leaf clo-eca79bde9b493c50 33 "eve.flat.chunk/read-value"
+leaf clo-eca79bde9b493c50 34 "flat chunk: not a sequential node"
+leaf clo-eca79bde9b493c50 35 "\x02:tag"
+leaf clo-eca79bde9b493c50 36 "\x02:offset"
+leaf clo-eca79bde9b493c50 37 "vs.core/rt-kvmap-own"
+leaf clo-eca79bde9b493c50 38 "ex-info"
+leaf clo-eca79bde9b493c50 39 "throw-error"
+leaf clo-eca79bde9b493c50 40 "java.lang.IndexOutOfBoundsException"
+leaf clo-eca79bde9b493c50 41 "str"
+leaf clo-eca79bde9b493c50 42 "vs.interop/construct"
+leaf clo-eca79bde9b493c50 43 "vs.core/num-le"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -384,14 +384,15 @@
          ;; writer, and the CAS bails as a lost CAS does today), copy the expected slot beside it,
          ;; resolve a zero band in EITHER copy via _extcid_resolve, and compare the copies with the
          ;; unchanged extcid_digest_equal. Two threads resolving the same pending root compute the same
-         ;; bytes into their own copies; the installed slot is never written by a reader. Scratch is
-         ;; freed on every path before Phase 3.
-         (wasm/set! cs (alloc_block 4))   ;; class 4, 64 B: the prepared copy of the current slot
+         ;; bytes into their own copies; the installed slot is never written by a reader. The copies live in
+         ;; THIS THREAD's ATOM SCRATCH (thread_word.vs thw_atom_scratch; rule 12): each is written whole by
+         ;; the memory-copy below before _extcid_resolve or the compare reads it, and nothing between the
+         ;; copy and the compare runs a CAS on this thread (_extcid_resolve computes an image; no serve, no
+         ;; program code), so no reentry rewrites them. MEASURED before (pair 9556c54e, a compiled program,
+         ;; 20,000 calls): `swap!`'s CAS allocated five class-4 blocks a call, these two among them.
+         (wasm/set! cs (thw_atom_scratch))   ;; the prepared copy of the current slot @0
          (wasm/when (wasm/< cs 0) (wasm/return 0))
-         (wasm/set! es (alloc_block 4))   ;; class 4, 64 B: the prepared copy of the expected slot
-         (wasm/when (wasm/< es 0)
-           (wasm/drop (free_block_off cs))
-           (wasm/return 0))
+         (wasm/set! es (wasm/+ cs 64))       ;; the prepared copy of the expected slot @64
          (wasm/block vdone
            (wasm/loop vloop
              (wasm/br-if vdone (wasm/>=u tries (wasm/global-get ATOM_DEREF_RETRY_CAP)))
@@ -405,18 +406,13 @@
                (wasm/set! ok 1)
                (wasm/br vdone))
              (wasm/br vloop)))
-         (wasm/when (wasm/zero? ok)
-           (wasm/drop (free_block_off cs))
-           (wasm/drop (free_block_off es))
-           (wasm/return 0))
+         (wasm/when (wasm/zero? ok) (wasm/return 0))   ;; the scratch is the thread's: nothing to free
          (wasm/memory-copy es expected_extcid_off
                         (wasm/global-get EXTCID_CORE)
                         :memory data)
          (_extcid_resolve cs)
          (_extcid_resolve es)
          (wasm/set! eq (extcid_digest_equal cs es))
-         (wasm/drop (free_block_off cs))
-         (wasm/drop (free_block_off es))
          (wasm/when (wasm/zero? eq) (wasm/return 0))
          ;; Phase 3: acquire WIP via CAS v → v | WIP_BIT. The CAS is also shape (a)'s re-verification
          ;; before Phase 4: it lands only if version_seq is still the validated v — if it moved, the CAS

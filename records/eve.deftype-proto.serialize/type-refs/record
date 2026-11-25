@@ -1,9 +1,9 @@
 vs-record 1
 name eve.deftype-proto.serialize/type-refs
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
-span sha256:fa244be9ddbbe265cc29d77b339cdd18aa7925da0e296c21d05a87648c20fd1c 431
+span sha256:0814fc46a5f971ec46cb5560db4cb0276406be450619b65714b22d5d067f4982 214
 module meta meta.wasm sha256:bd455c5f1d2445f7fcb6dd2d2062a2c2690e67308557b60133663c2ba1ca91ee 941 kind=0
-module fn fn.wasm sha256:a8af00b3d0c86d57b6d1a2a4a976f636f88704d016542cbac8e66d955e99faad 752 kind=1 arity=66
+module fn fn.wasm sha256:4034c2ecaa7b6440f0558eeb4201fd8fe5d2c04efda2580371c167b99e5a85a7 590 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.serialize/type-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,6 +25,6 @@ leaf fn 0 "eve.deftype-proto.serialize/type-refs-registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/num-int"
-leaf fn 4 "get"
+leaf fn 4 "get-in"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

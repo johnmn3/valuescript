@@ -3,7 +3,7 @@ name eve.vec/vec-pop-impl
 source vendor/eve/src/eve/vec.cljc
 span sha256:69d4c770c72107cc923c520c8083c47992f06a8f6589fb9bb4dea6e6660dd463 3436
 order 1000000
-module fn fn.wasm sha256:a5d25553f0f021d23b3b6810d59c3a5a825bdeb5bdfa8ca56601030859d4c1dc 22340 kind=1 arity=70
+module fn fn.wasm sha256:c81f44efacce0af920faecb22720589856eb5a156101b5efb966c31c7baad327 22316 kind=1 arity=70
 leaf fn 0 "=="
 leaf fn 1 "eve.vec/NODE_SIZE"
 leaf fn 2 "lookup-value"
@@ -37,4 +37,4 @@ leaf fn 29 "vs.core/num-gt"
 leaf fn 30 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 31 "eve.deftype-proto.alloc/-sio-free!"
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

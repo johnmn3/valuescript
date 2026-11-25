@@ -1,31 +1,31 @@
 == fn
 vs-pos 1 relative
 b0+13 2 2 14 2 33
-b0+19 2 -170 9 -170 45 vs.jit-wasm/objmodel-emit-coll-abs
-b0+53 2 -216 11 -216 54 vs.jit-wasm/w5-emit-dcall
+b0+19 2 2 11 2 36
+b0+53 2 2 3 13 15
 b0+55 2 3 18 3 38
-b0+61 2 -201 9 -201 56 vs.jit-wasm/w6-emit-host-operand
-b0+142 2 3 9 3 48 or
-b0+144 2 -202 9 -202 56 vs.jit-wasm/w6-emit-host-operand
-b0+226 2 3 9 3 48 or
-b0+231 2 -175 33 -175 58
-b0+288 2 3 9 3 48 or
-b0+369 2 -212 9 -212 45 vs.jit-wasm/objmodel-emit-coll-abs
-b0+371 2 4 7 4 40 vs.jit-wasm/w5-anode-push-field
-b0+385 2 -212 9 -212 45 vs.jit-wasm/objmodel-emit-coll-abs
-b0+386 2 -222 5 -222 29 vs.jit-wasm/w6-emit-host-operand
-b0+400 2 -217 11 -217 58 vs.jit-wasm/w6-emit-host-operand
-b0+401 2 7 9 7 45
-b0+456 2 -217 11 -217 58 vs.jit-wasm/w6-emit-host-operand
-b0+457 2 8 9 8 45
-b0+512 2 -217 11 -217 58 vs.jit-wasm/w6-emit-host-operand
-b0+513 2 -139 34 -139 51 vs.jit-wasm/call-arg
-b0+527 2 -217 11 -217 58 vs.jit-wasm/w6-emit-host-operand
+b0+61 2 3 13 3 39
+b0+142 2 -78 9 -78 47
+b0+144 2 -175 5 -175 59 or
+b0+231 2 3 40 3 47
+b0+288 2 -175 5 -175 59 or
+b0+289 2 -78 9 -78 47
+b0+369 2 3 5 13 14
+b0+371 2 -70 9 -70 49 vs.jit-wasm/w5-anode-push-field
+b0+385 2 3 5 13 14
+b0+386 2 -220 7 -220 63 vs.jit-wasm/w6-emit-host-operand
+b0+400 2 -282 5 -282 42
+b0+401 2 -221 5 -215 25
+b0+456 2 -282 5 -282 42
+b0+457 2 -223 3 -56 34 cond
+b0+512 2 -282 5 -282 42
+b0+513 2 9 9 9 46
+b0+527 2 -282 5 -282 42
 b0+528 2 10 9 10 54
-b0+542 2 -217 11 -217 58 vs.jit-wasm/w6-emit-host-operand
+b0+542 2 -282 5 -282 42
 b0+543 2 11 9 11 40
-b0+549 2 -217 11 -217 58 vs.jit-wasm/w6-emit-host-operand
-b0+550 2 -78 9 -78 47
-b0+556 2 -217 11 -217 58 vs.jit-wasm/w6-emit-host-operand
-b0+559 2 -212 9 -212 45 vs.jit-wasm/objmodel-emit-coll-abs
+b0+549 2 -282 5 -282 42
+b0+550 2 12 9 12 41
+b0+556 2 -282 5 -282 42
+b0+559 2 3 5 13 14
 b0+560 0 0 0 0 0

@@ -2,15 +2,16 @@ vs-record 1
 name clo-2eb44882b530d7da
 source vendor/eve/src/eve/set.cljc
 span sha256:2b56e126afa8f4e60328650ad777d7073a5a56c58208f17d7e61b4c8081927a1 3947
-module clo-2eb44882b530d7da clo-2eb44882b530d7da.wasm sha256:213ce1db70caa2ea0a7c5252a9b3743d1bd0c5e69c2a0057eee4ba4028053355 1452 kind=1 cid=clo-2eb44882b530d7da capc=2 argc=1 arity=67
+module clo-2eb44882b530d7da clo-2eb44882b530d7da.wasm sha256:d419f61f8d434d9dcea68db6d89529292da88fca6c37a3271c4c828585776d16 1816 kind=1 cid=clo-2eb44882b530d7da capc=2 argc=1 arity=67
 leaf clo-2eb44882b530d7da 0 "nth"
 leaf clo-2eb44882b530d7da 1 "alength"
 leaf clo-2eb44882b530d7da 2 "=="
 leaf clo-2eb44882b530d7da 3 "vs.core/rt-scope-open-mark"
 leaf clo-2eb44882b530d7da 4 "vs.core/rt-lng-bits"
 leaf clo-2eb44882b530d7da 5 "vs.core/num-ge"
-leaf clo-2eb44882b530d7da 6 "aget"
-leaf clo-2eb44882b530d7da 7 "vs.core/num-not-equals"
-leaf clo-2eb44882b530d7da 8 "vs.core/num-inc"
+leaf clo-2eb44882b530d7da 6 "vs.core/num-double"
+leaf clo-2eb44882b530d7da 7 "aget"
+leaf clo-2eb44882b530d7da 8 "vs.core/num-not-equals"
+leaf clo-2eb44882b530d7da 9 "vs.core/num-inc"
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-8bd99649db5367e3
-source vendor/eve/src/eve/atom.cljc
-span sha256:209fad762246ea996616213e5a3a8e7f348461853855cde3a62e35205e1f6025 1151
-module clo-8bd99649db5367e3 clo-8bd99649db5367e3.wasm sha256:a7dcaf27afc40f739d39252f86b351f2e0a25eafbd9d2950d8925438fdb4c86b 570 kind=1 cid=clo-8bd99649db5367e3 capc=2 argc=0 arity=66
-leaf clo-8bd99649db5367e3 0 "eve.atom/view-pin!"
-leaf clo-8bd99649db5367e3 1 "clo-d0c801d3bfbc1599"
-layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

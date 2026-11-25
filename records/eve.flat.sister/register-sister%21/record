@@ -4,7 +4,7 @@ source vendor/eve/src/eve/flat/sister.cljc
 span sha256:06e7b39e48dafb3ab3733dd21131fc3f35d3e126d5f565b19033239cd89a33ec 1291
 module meta meta.wasm sha256:457435dec35c73022ffefb659482c313771ad240c7d0525f460f3d1a0d4e421b 1770 kind=0
 module fn fn.wasm sha256:92a38a3d6b0fd60fc1425c4405bd71b04013c43a7b984b1183e95b7ccf922106 545 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:0aee1cc5d66edaf7e4ba6ab1d38d86fc1b13a86ef32de5cbe7a2badd9c478e9e 2153 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:861c66d54dcd56444e815cdccb257e5dc0983d3fb567739b769c3ed32beb9684 1867 kind=1 arity=68
 leaf meta 0 "eve.flat.sister/register-sister!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,24 +43,16 @@ leaf fn.1 12 "\x02:factory"
 leaf fn.1 13 "vs.core/rt-kvmap-own"
 leaf fn.1 14 "seq"
 leaf fn.1 15 "assoc"
-leaf fn.1 16 "vs.core/rt-setof-own"
-leaf fn.1 17 "\x02:keyword"
-leaf fn.1 18 "map"
-leaf fn.1 19 "into"
-leaf fn.1 20 "\x02:record?"
-leaf fn.1 21 "\x02:record-extmap__"
-leaf fn.1 22 "contains?"
-leaf fn.1 23 "\x02:record-meta__"
-leaf fn.1 24 "vs.core/rt-win-open"
-leaf fn.1 25 "vs.core/rt-win-q1"
-leaf fn.1 26 "vs.core/rt-win-q2"
-leaf fn.1 27 "eve.flat.sister/descriptors"
-leaf fn.1 28 "lookup-value"
-leaf fn.1 29 "vs.core/prog-h-state-swap-stmt4"
-leaf fn.1 30 "eve.flat.sister/converter-registered"
-leaf fn.1 31 "deref"
-leaf fn.1 32 "\x01register-type!"
-leaf fn.1 33 "eve.flat.sister/chunk-var"
+leaf fn.1 16 "vs.core/rt-win-open"
+leaf fn.1 17 "vs.core/rt-win-q1"
+leaf fn.1 18 "vs.core/rt-win-q2"
+leaf fn.1 19 "eve.flat.sister/descriptors"
+leaf fn.1 20 "lookup-value"
+leaf fn.1 21 "vs.core/prog-h-state-swap-stmt4"
+leaf fn.1 22 "eve.flat.sister/converter-registered"
+leaf fn.1 23 "deref"
+leaf fn.1 24 "\x01register-type!"
+leaf fn.1 25 "eve.flat.sister/chunk-var"
 inline eve.flat.sister/register-descriptor!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

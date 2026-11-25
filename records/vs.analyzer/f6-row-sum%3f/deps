@@ -1,9 +1,0 @@
-=
-form-count
-form-list?
-form-nth
-reader-symbol-name
-vs.analyzer/f6-direct-is-sym?
-vs.analyzer/f6-row-call?
-vs.analyzer/rd-row-get?
-vs.macros/defn-core

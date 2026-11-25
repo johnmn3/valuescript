@@ -1,9 +1,6 @@
 clojure.core/merge
-concat
 list
-map
 name
-seq
 str
 symbol
 vs.core/prog-h-def-meta!

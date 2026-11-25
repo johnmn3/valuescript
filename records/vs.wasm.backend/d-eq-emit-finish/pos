@@ -4,11 +4,11 @@ b0+11 2 2 12 2 54
 b0+95 2 2 23 2 51
 b0+103 2 2 12 2 54
 b0+107 2 2 3 3 76
-b0+109 2 3 5 3 75
-b0+196 2 -3 40 -3 84 vs.wasm.backend/cx-mb
+b0+109 2 -3 11 -2 46 vs.wasm.backend/dcall-form
+b0+196 2 -3 26 -3 130 vs.wasm.backend/cx-mb
 b0+206 2 -1 39 -1 70
-b0+210 2 -9 36 -9 76 vs.wasm.backend/call-fi
+b0+210 2 3 17 3 74 vs.wasm.backend/call-fi
 b0+212 2 3 56 3 73
-b0+218 2 -9 36 -9 76 vs.wasm.backend/call-fi
-b0+234 2 3 5 3 75
+b0+218 2 3 17 3 74 vs.wasm.backend/call-fi
+b0+234 2 -3 11 -2 46 vs.wasm.backend/dcall-form
 b0+235 0 0 0 0 0

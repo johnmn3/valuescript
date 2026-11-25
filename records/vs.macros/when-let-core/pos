@@ -1,15 +1,15 @@
 == fn
 vs-pos 1 relative
 b0+35 2 2 17 2 52
-b0+41 2 -6 28 -6 47 vs.macros/-acc1
+b0+41 2 2 12 2 102 and
 b0+127 2 2 62 2 98
-b0+133 2 2 53 2 101 vs.macros/-val-eq
-b0+437 2 -6 28 -6 47 vs.macros/-acc1
+b0+133 2 -8 11 -8 22 vs.macros/-val-eq
+b0+437 2 2 12 2 102 and
 b0+441 2 2 7 2 103
 b0+602 2 2 3 7 97
 b0+617 2 4 15 4 39 vs.macros/tmp-sym
 b0+639 2 4 5 7 96
-b0+641 2 5 15 5 27 vs.macros/-sym
+b0+641 2 -8 3 -6 55 vs.macros/-sym
 b0+651 2 5 7 7 95 vs.macros/-list3
 b0+653 2 5 39 5 57
 b0+663 2 5 28 5 58 vs.macros/-vec2

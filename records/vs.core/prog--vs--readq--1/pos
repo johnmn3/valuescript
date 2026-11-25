@@ -2,8 +2,6 @@
 vs-pos 1 relative
 b0+19 2 1 49 1 69 vs.core/prog-h-misc-join
 b0+126 2 0 13 0 29
-b0+348 2 -3 13 -3 50
-b0+353 2 0 13 0 29
 b0+393 2 1 49 1 69 vs.core/prog-h-misc-join
 b0+710 2 -5 7 -5 18
 b0+724 2 1 49 1 69 vs.core/prog-h-misc-join

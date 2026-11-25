@@ -2,7 +2,7 @@ vs-record 1
 name clo-d3176d4b80d6c005
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:daeb82f57bd8c0622f82652875d8e1c63b9fecd1cf38ab9ea3ae4b604f2c1255 213
-module clo-d3176d4b80d6c005 clo-d3176d4b80d6c005.wasm sha256:409950ce787594ad342f89e648e93b1e280ad33f96eeca100ef6c4c2adfdbf57 15432 kind=1 cid=clo-d3176d4b80d6c005 capc=1 argc=1 arity=66
+module clo-d3176d4b80d6c005 clo-d3176d4b80d6c005.wasm sha256:dfb5440d79859283637a114c85886a30e7b975c91ae47b517339db893ea1c3ed 18328 kind=1 cid=clo-d3176d4b80d6c005 capc=1 argc=1 arity=66
 leaf clo-d3176d4b80d6c005 0 "nth"
 leaf clo-d3176d4b80d6c005 1 "eve.hamt-util/pow2-table"
 leaf clo-d3176d4b80d6c005 2 "lookup-value"
@@ -15,10 +15,11 @@ leaf clo-d3176d4b80d6c005 8 "vs.core/num-bnot"
 leaf clo-d3176d4b80d6c005 9 "identity"
 leaf clo-d3176d4b80d6c005 10 "eve.hamt-util/xxh3-secret"
 leaf clo-d3176d4b80d6c005 11 "vs.core/rt-scope-open-mark"
-leaf clo-d3176d4b80d6c005 12 "aget"
-leaf clo-d3176d4b80d6c005 13 "eve.hamt-util/prime32-1"
-leaf clo-d3176d4b80d6c005 14 "eve.hamt-util/mul128"
-leaf clo-d3176d4b80d6c005 15 "second"
-leaf clo-d3176d4b80d6c005 16 "vs.core/num-long"
+leaf clo-d3176d4b80d6c005 12 "vs.core/num-double"
+leaf clo-d3176d4b80d6c005 13 "aget"
+leaf clo-d3176d4b80d6c005 14 "eve.hamt-util/prime32-1"
+leaf clo-d3176d4b80d6c005 15 "eve.hamt-util/mul128"
+leaf clo-d3176d4b80d6c005 16 "second"
+leaf clo-d3176d4b80d6c005 17 "vs.core/num-long"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

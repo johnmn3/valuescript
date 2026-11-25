@@ -1,8 +1,10 @@
+clojure.core/get
 clojure.core/merge
+clojure.core/seq-to-map-for-destructuring
+clojure.core/seq?
 conj
 eve.deftype-proto.data/ROOT_EPOCH_OFFSET
 eve.mem/-load-i32
-get
 list
 swap!
 vs.core/prog-h-def-meta!

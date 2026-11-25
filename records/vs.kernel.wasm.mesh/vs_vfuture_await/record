@@ -1,0 +1,8 @@
+vs-record 1
+name vs.kernel.wasm.mesh/vs_vfuture_await
+source src/vs/kernel/wasm/mesh.vs
+span sha256:52526642c63b1d41058d081a9c315c672b1fdbb00a44dcca51dfcf267f275428 1168
+module kbody k1.body sha256:7af4c842389380b9ac29e2cf916d3ccdd19cdd3907955825ce639b5792184534 141 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+layout kernel
+minter 03c9f59e414cb1e0379468a9b83a7b9776b9998c849147c687bcf0659be3fd37

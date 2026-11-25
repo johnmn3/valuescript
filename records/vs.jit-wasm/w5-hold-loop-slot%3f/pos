@@ -3,21 +3,19 @@ vs-pos 1 relative
 b0+11 2 2 7 2 16
 b0+45 2 2 3 2 84
 b0+47 2 2 34 2 47 vs.jit-wasm/-vnth
-b0+801 2 -2 44 -2 52
-b0+847 2 2 34 2 47 vs.jit-wasm/-vnth
-b0+927 2 -20 13 -20 25
-b0+935 2 2 34 2 47 vs.jit-wasm/-vnth
-b0+936 2 2 21 2 48 vs.jit-wasm/w5-hold-mt?
-b0+1038 2 -4 14 -4 33
-b0+1049 2 2 21 2 48 vs.jit-wasm/w5-hold-mt?
-b0+1130 2 -20 9 -16 13
-b0+1132 2 -2 40 -2 137
-b0+1269 2 2 52 2 67 vs.jit-wasm/-vnth
-b0+1276 2 -14 33 -14 51 vs.jit-wasm/-vempty
-b0+1366 2 2 52 2 67 vs.jit-wasm/-vnth
-b0+1750 2 -14 25 -14 135
-b0+2008 2 2 52 2 67 vs.jit-wasm/-vnth
+b0+936 2 -26 73 -26 80 vs.jit-wasm/-vempty
+b0+1130 2 2 17 2 77
+b0+1132 2 2 52 2 67 vs.jit-wasm/-vnth
+b0+1368 2 -3 31 -3 75
+b0+1372 2 2 52 2 67 vs.jit-wasm/-vnth
+b0+1577 2 -1 29 -1 43 vs.jit-wasm/ir-body
+b0+1581 2 2 52 2 67 vs.jit-wasm/-vnth
+b0+1750 2 -1 9 -1 53
+b0+1822 2 2 52 2 67 vs.jit-wasm/-vnth
+b0+1886 2 -4 5 -1 55
+b0+1926 2 -2 7 -1 54
+b0+1932 2 2 52 2 67 vs.jit-wasm/-vnth
 b0+2021 2 2 49 2 70
-b0+2029 2 -20 9 -16 13
+b0+2029 2 2 17 2 77
 b0+2035 2 2 3 2 84
 b0+2041 0 0 0 0 0

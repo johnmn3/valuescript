@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.encode/no-fall-through?
 source src/vs/wasm/encode.vs
-span sha256:eb18cb7733adb60a3a81209622cc53f9887c11b619f5e209015f39410c6c9401 519
-module fn fn.wasm sha256:8487d5c7157afc8149366c5ad0f3ecc472800e302ba59a48a1a4c6120363c3c4 2546 kind=1
+span sha256:16ebc9cf79d27767dfaf5a53efa085087faa03ee8c05cd4c8062e638cde4a88c 555
+module fn fn.wasm sha256:7828f63e1a0c4fe60f0f3b30ec34ac1897ba2af5a3267f655fff7d5d566af217 2666 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-form?"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "\x01wasm\x00br"
@@ -24,5 +24,6 @@ leaf fn 17 "\x01wasm\x00i32-store8"
 leaf fn 18 "\x01wasm\x00i32-store16"
 leaf fn 19 "\x01wasm\x00atomic-store"
 leaf fn 20 "\x01wasm\x00v128-store"
+leaf fn 21 "\x01wasm\x00global-set"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

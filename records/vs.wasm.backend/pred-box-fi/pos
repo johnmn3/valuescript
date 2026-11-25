@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+9 2 -16 9 -15 44 vs.wasm.backend/cx-mb
-b0+19 2 -14 9 -14 63
+b0+9 2 -44 35 -44 61 vs.wasm.backend/d-emit-as
+b0+19 2 5 3 5 29
 b0+23 0 0 0 0 0

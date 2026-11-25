@@ -2,13 +2,14 @@ vs-record 1
 name vs.macros/-copy-meta
 source src/vs/macros.vs
 span sha256:11f8d18c60448d252ff53cad5fb85bedaf28f89254d11f54e68e81fbe8fcaa02 109
-module fn fn.wasm sha256:4d538372693ae716a5575656821cdfd98e72a94f3206f6d2bb89aaaf21213d06 867 kind=1
+module fn fn.wasm sha256:0feeac75d3037b9d163424a5c2edf0a64b8140b4428ed65c70c8c0246eff67f5 1177 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "js/Array.isArray"
 leaf fn 2 "_meta"
-leaf fn 3 "aget"
-leaf fn 4 "aset"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "aget"
+leaf fn 5 "aset"
 inline vs.macros/-js-get
 inline vs.macros/-obj-set
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

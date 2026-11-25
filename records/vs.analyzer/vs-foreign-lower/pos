@@ -2,26 +2,14 @@
 vs-pos 1 relative
 b0+19 2 3 5 3 19
 b0+132 2 2 3 6 13 cond
-b0+134 2 3 20 3 50
-b0+142 2 2 3 6 13 cond
 b0+143 2 4 5 4 21
 b0+259 2 2 3 6 13 cond
-b0+261 2 0 24 0 57 vs.analyzer/vs-foreign-lower-items
-b0+344 2 -1 41 -1 74 vs.analyzer/vs-foreign-lower-items
-b0+384 2 -7 7 -7 16
-b0+390 2 -1 41 -1 74 vs.analyzer/vs-foreign-lower-items
-b0+392 2 -4 40 -4 73 vs.analyzer/vs-foreign-lower-items
-b0+470 2 0 13 0 58
-b0+476 2 -1 41 -1 74 vs.analyzer/vs-foreign-lower-items
+b0+261 2 4 35 4 68 vs.analyzer/vs-foreign-lower-items
 b0+515 2 4 22 4 69
 b0+519 2 2 3 6 13 cond
-b0+520 2 -5 75 -5 89
+b0+520 2 5 5 5 18
 b0+636 2 2 3 6 13 cond
 b0+638 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
-b0+767 2 -9 16 -9 25
-b0+857 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
-b0+880 2 -9 12 -9 45
-b0+890 2 5 31 5 64 vs.analyzer/vs-foreign-lower-items
 b0+892 2 5 19 5 65 vs.analyzer/reader-map
 b0+900 2 2 3 6 13 cond
 b0+906 0 0 0 0 0

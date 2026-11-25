@@ -11,7 +11,6 @@ vs.jit.wasm-builder/i32-gt-s
 vs.jit.wasm-builder/i32-load
 vs.jit.wasm-builder/i32-load8-u
 vs.jit.wasm-builder/i32-mul
-vs.jit.wasm-builder/i32-ne
 vs.jit.wasm-builder/if-result-i32
 vs.jit.wasm-builder/memory-size
 vs.jit.wasm-builder/wasm-buffer-call

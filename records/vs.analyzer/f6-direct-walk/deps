@@ -16,6 +16,7 @@ vs.analyzer/f6-c9-site
 vs.analyzer/f6-direct-arm-a
 vs.analyzer/f6-direct-kids
 vs.analyzer/f6-direct-let
+vs.analyzer/f6-lin-site
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/mx-macro-for-head

@@ -1,7 +1,6 @@
 ==
 clojure.core/merge
 eve.atom/HOLD_JOINING
-eve.atom/HOLD_RECOVERING
 eve.atom/heartbeat-stale?
 eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS
 list
@@ -12,4 +11,3 @@ vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
-vs.macros/or-core

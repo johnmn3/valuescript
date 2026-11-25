@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -27 25 -27 42 vs.analyzer/f1-bare-ok?
+b0+11 2 2 8 2 37 vs.analyzer/f1-bare-ok?
 b0+31 2 2 3 6 37 and
 b0+117 2 2 38 2 68 vs.analyzer/f1-bare-ok?
 b0+137 2 2 3 6 37 and

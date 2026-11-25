@@ -2,15 +2,15 @@ vs-record 1
 name vs.jit.wasm-builder/import-mem
 source src/vs/jit/wasm_builder.vs
 span sha256:94082188da171fcee9f251361505b2452123ef6ea170c8db43ffbcaa985ee470 355
-module fn fn.wasm sha256:dc763866d860e45397f193ab259dd48d363087a0d5775064722b679392004814 1864 kind=1
+module fn fn.wasm sha256:d5eddeae52dc9fc9e8b12dde517e6c1466878a329f33b802442d5e8bb0535ffb 1858 kind=1
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "\x02:ok"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 5 "\x02:ok"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-name
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

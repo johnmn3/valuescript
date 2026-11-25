@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 0 9 0 20
+b0+11 2 2 25 2 34
 b0+15 2 2 14 2 62
 b0+23 2 2 3 2 96
 b0+25 2 2 69 2 95 vs.core/prog-h-qname-cname

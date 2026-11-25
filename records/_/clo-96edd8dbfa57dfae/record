@@ -1,0 +1,10 @@
+vs-record 1
+name clo-96edd8dbfa57dfae
+source vendor/eve/src/eve/atom.cljc
+span sha256:cc23c8cb0daca447d9ef2f75fb693a7f2204e94bde62e9cbf41c1f9bd799651c 9309
+module clo-96edd8dbfa57dfae clo-96edd8dbfa57dfae.wasm sha256:43fc97a0c8f214c3dc417e6f0277b7a7675ff30cf17f421192cee5941f58189c 597 kind=1 cid=clo-96edd8dbfa57dfae capc=1 argc=0 arity=65
+leaf clo-96edd8dbfa57dfae 0 "clo-5cf47d25725c1f6e"
+leaf clo-96edd8dbfa57dfae 1 "clo-dfe23119dfeddd24"
+leaf clo-96edd8dbfa57dfae 2 "try-runtime"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

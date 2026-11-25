@@ -3,7 +3,5 @@ vs-pos 1 relative
 b0+11 2 2 7 2 18
 b0+148 2 2 3 2 45
 b0+155 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-b0+1115 2 -58 7 -58 24
-b0+1119 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
 b0+1135 2 2 3 2 45
 b0+1136 0 0 0 0 0

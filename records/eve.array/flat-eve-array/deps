@@ -1,5 +1,4 @@
 clojure.core/merge
-eve.array/type-kw->subtype
 ex-info
 list
 not
@@ -17,4 +16,3 @@ vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-not-core
-with-meta

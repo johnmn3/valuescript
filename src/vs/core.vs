@@ -36,7 +36,7 @@
 ;; implementation at the file's end, but core's doors reach it from line ~1935
 ;; on — declared here, at the head, per the mint session's
 ;; define-or-declare-before-use rule (the E mints' core rows).
-(declare prog-h-var-get-forced prog-h-undefer-all!)
+(declare prog-h-var-get-forced)
 (declare file-range? deferred-text? file-range file-range-of file-range-shape
          deferred-text deferred-text-of deferred-text-range materialise-text!
          fr-materialise-lines fr-materialise-text fr-tail-end file-slices
@@ -238,7 +238,7 @@
 (declare prog-h-has-root? prog-h-hexdigit? prog-h-hexval prog-h-hier-class? prog-h-hier-set prog-h-hier-union)
 (declare prog-h-mm-atom prog-h-mm-st prog-h-mm-methods prog-h-mm-state0 prog-h-mm-add prog-h-mm-rm)
 (declare prog-h-hof-apply prog-h-hof-applyv prog-h-hof-bitfn? prog-h-hof-cat prog-h-hof-lzapply-afn prog-h-hof-lzmapn prog-h-hof-lzsrcs)
-(declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfdone prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
+(declare prog-h-hof-mapnx prog-h-hof-nth prog-h-hof-xfb3 prog-h-hof-xfb4 prog-h-hof-xfcat prog-h-hof-xfdone prog-h-hof-xfstep prog-h-hof-xfstep-t prog-h-host-obj?)
 (declare prog-h-host-unseqable? prog-h-ident-key? prog-h-idrop-count prog-h-int-cast prog-h-interleave prog-h-jdouble-small)
 (declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
@@ -7186,7 +7186,7 @@
 ;; rows read by index, prog-h-reduce-window); the else arm is kind 4, a cycle, ONLY — a new kind needs its own arm here.
 ;; TATWD U3 (wave 2): kind 6, a `sequence` view, reduced by its chunks' items (prog-h-reduce-xview: no cell made); kind 7,
 ;; an eduction, reduced by running its transformation afresh (prog-h-reduce-educ: Clojure's Eduction.reduce, no cache)
-(declare prog-h-reduce-xview prog-h-reduce-educ prog-h-reduce-lines)
+(declare prog-h-reduce-xview prog-h-reduce-educ prog-h-reduce-lines prog-h-reduce-linechunk)
 (defn prog-h-reduce-gen [f init c seeded]
   (let [g (frame-slot-int c 4)]
     (if (= g 1)
@@ -7203,7 +7203,9 @@
                 (prog-h-reduce-educ f init c seeded)
                 (if (= g 8)
                   (prog-h-reduce-lines f init c seeded)
-                  (prog-h-reduce-cycle f init c seeded))))))))))
+                  (if (= g 9)
+                    (prog-h-reduce-linechunk f init c seeded)   ;; a LINE CHUNK of a text (prog-h-line-chunk)
+                    (prog-h-reduce-cycle f init c seeded)))))))))))
 (defn prog--reduce--3 [f init c]
   (let [c (prog-h-jview c)]
   (if (rt-lazy? c)
@@ -7743,6 +7745,10 @@
 ;; before a pull of a view run: each pause cell's quota set to want, then the parked remainders drained, the latest
 ;; stage first (its outputs come before any later input of an earlier stage) — answers true when the run ended (a stage
 ;; or the reducing fn answered reduced: the completion is flushed into items), else false (the chunk may be full)
+;; The stage count is prog--quot--2's (stream 5, the form the records hold): a bare `quot` over the record's raw length
+;; trapped on the first pull of every view (MEASURED, the probe pair over d5862b0a49: `(def s (sequence (comp (map g)
+;; (take 3)) [1 2 3 4 5 6]))` RUN-TRIP form 3 quot; 398a8bea37 on this lane counted the stages in the quota loop
+;; instead — the same defect fixed twice, one form kept at the merge of 2026-11-24)
 (defn prog-h-xv-resume [r items want]
   (let [m (- (rt-hof-len r) 1)]
     (loop [b 0]
@@ -9526,6 +9532,43 @@
      (rt-call2 jm-- m k))))
 ;; merge-with: each later map's entries into the first non-nil map, a key present in both taking (f old new), left to
 ;; right; nil maps add nothing, and all-nil maps answer nil (Clojure's `(when (some identity maps) …)`)
+;; ══ THE LINEAR ACCUMULATOR (2026-11-24; analyzer.vs F6 LIN is its compile half) ══════════════════════════════════════
+;; A map threaded through a loop as its ONLY holder — each step reads it, makes the next version with assoc, and hands
+;; that on; nothing else ever sees a version — may be written in place: the answer is the map the persistent assocs
+;; would have made. That matters here more than on the JVM: a persistent assoc re-seals every node on its path under
+;; the SHA-256 of its bytes (MEASURED C11, 2026-11-23: an assoc on a 407-entry map 7,142-7,177 B and 33-73 us; an
+;; assoc! 1,016 B), and a transient seals once, at persistent!.
+;; THE LAZY TRANSIENT. The accumulator stays the persistent map it was handed until its first write: prog-h-lin-assoc
+;; takes the transient of a PLAIN persistent map there (prog-h-lin-map?: a kernel map — no set, no transient, no record
+;; / deftype map, no host object) and writes every later version in place; any other accumulator (nil, a vector, a
+;; record, a sorted map's typed kin) is written by the persistent row it was always written by. prog-h-lin-seal ends
+;; the loop: a transient the steps made is persisted and given back the metadata of the map it was taken of (assoc
+;; keeps a map's metadata; persistent! answers none); anything else — an accumulator no step wrote — is answered as it
+;; is, the very object. So a loop that writes nothing answers its init, identical, as the written form does.
+;; Rule 11: the transient is made, written and sealed inside one call on one thread and is never a value another
+;; frame, thread or collection holds.
+(declare prog-h-assoc!)
+(def prog-h-lin-none (prog--atom--1 (rt-nil)))   ;; an object no program holds: a get's "no entry" answer
+(defn prog-h-lin-map? [a]
+  (if (rt-map? a)
+    (if (rt-set? a) false (if (rt-transient? a) false (if (= 0 (rt-typed-kind a)) (if (prog-h-host-obj? a) false true) false)))
+    false))
+;; (assoc a k v), a an accumulator the compiler proved linear (analyzer.vs f6-lin-tail)
+(defn prog-h-lin-assoc [a k v]
+  (if (rt-transient? a)
+    (prog-h-assoc! a k v)
+    (if (prog-h-lin-map? a)
+      (prog-h-assoc! (rt-transient a) k v)
+      (prog--assoc--3 a k v))))
+;; is the init an accumulator the site leaves as written: a transient map the PROGRAM made (a persistent assoc of one
+;; throws, as written; in place it would not)
+(defn prog-h-lin-asis? [i] (rt-transient? i))
+(defn prog-h-lin-seal [r init]
+  (if (rt-transient? r)
+    (let [p (prog--persistent!--1 r)
+          m (prog--meta--1 init)]
+      (if (rt-nil? m) p (prog--with-meta--2 p m)))
+    r))
 (defn prog-h-coll-merge-with [f a0 b0]
   (let [a (if (rt-map? a0) a0 (flat-promote a0)) b (if (rt-map? b0) b0 (flat-promote b0))]   ;; RACE-NK FLAT U1: a flat map merges as its HAMT, on either side
   (if (rt-nil? b)
@@ -9533,14 +9576,22 @@
     (if (rt-map? b)
       (let [it (rt-items b)
             n (rt-seqn it 1)]
+        ;; THE LINEAR ACCUMULATOR: m's versions are this loop's alone, so a plain map is written in place from its first
+        ;; entry (the lazy transient; f's calls, their order and their operands are the written loop's) and sealed once.
+        ;; One lookup an entry: the entry's value, or prog-h-lin-none for no entry (a nil value is an entry). Before
+        ;; (2026-11-24): rt-coll-map-has? then -c2-get3 then a persistent rt-passoc an entry.
         (loop [i 0 m (if (rt-nil? a) (rt-zipmap (rt-nil) (rt-nil)) a)]
           (if (< i n)
             (let [e (rt-seqat it 1 i)
                   k (rt-seqat e 1 0)
-                  v (rt-seqat e 1 1)]
+                  v (rt-seqat e 1 1)
+                  o (-c2-get3 m k prog-h-lin-none)
+                  w (if (rt-ident? o prog-h-lin-none) v (rt-call2 f o v))]
               (recur (+ i 1)
-                     (rt-passoc m k (if (rt-coll-map-has? m k) (rt-call2 f (-c2-get3 m k (rt-nil)) v) v))))
-            m)))
+                     (if (rt-transient? m)
+                       (prog-h-assoc! m k w)
+                       (if (prog-h-lin-map? m) (prog-h-assoc! (rt-transient m) k w) (rt-passoc m k w)))))
+            (prog-h-lin-seal m a))))
       (if (if (rt-str? b) true (not (= (rt-seqkind b) 0)))
         (throw (prog-h-throwable "java.lang.ClassCastException" (prog--str--2 "merge-with: not a map entry in: " (rt-jstype b))))
         (throw (prog-h-throwable "java.lang.IllegalArgumentException" (prog--str--2 "Don't know how to create ISeq from: " (rt-jstype b)))))))))
@@ -11107,8 +11158,12 @@
 ;; reaches one of two loops, which take the operands themselves: no closure is minted per call and no vector is built
 ;; on the path that answers the new value (C4: a swap! win allocates what a reset! of the same value does not).
 ;; Each attempt reads `old` (rt-atom-peek: it marks nothing), applies f, runs the validator on THIS attempt's candidate
-;; (C9: a retry's candidate is validated too), and CASes `old` -> candidate (`js/kr.runtime_cas_BANG`, kernel kcas: ONE
-;; attempt, 1 iff the atom's version is still `old`; a won CAS advances the retire epoch exactly once, C10). A lost
+;; (C9: a retry's candidate is validated too), and CASes `old` -> candidate (rt-atom-cas-id!, kernel kcas_id: ONE
+;; attempt, 1 iff the atom's version is still `old` BY IDENTITY — Clojure's Atom.swap / resetVals compareAndSet, an
+;; AtomicReference compare; stream 7, 2026-11-23: it was the content compare of js/kr.runtime_cas_BANG (kcas), under which
+;; a swap fn that wrote a content-equal fresh value won where Clojure retries — MEASURED on CP17, kcas_displaced_old_test
+;; c: the fn ran 1 time, Clojure 2; a: +2,015 live blocks over 2,000 such rounds; a won CAS advances the retire epoch
+;; exactly once, C10). A lost
 ;; CAS re-reads and re-applies, up to 1000 retries after the first attempt -- 1001 attempts, then the IllegalStateException
 ;; below (C2: the cap is the pair leg's; a hang, which Clojure's loop gives these shapes, is not a contract here). The
 ;; lost attempt's candidate is left exactly as it is, unpublished and unreleased (C3: RE-6, js-parity X1). Every attempt
@@ -11193,7 +11248,7 @@
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
           nv (do (rt-atom-mark! a old) (prog-h-state-pinned-apply e a f old x y n))]
-      (if (= 1 (js/kr.runtime_cas_BANG a old nv))
+      (if (= 1 (rt-atom-cas-id! a old nv))
         (do (rt-atom-mark! a nv)
             (rt-atom-retire! a old nv)
             (prog-h-state-tail e a old nv true)
@@ -11212,7 +11267,7 @@
     (let [e (rt-epoch-pin)
           old (rt-atom-peek a)
           nv (prog-h-state-pinned-apply e a f old x y n)]
-      (if (= 1 (js/kr.runtime_cas_BANG a old nv))
+      (if (= 1 (rt-atom-cas-id! a old nv))
         (do (rt-atom-retire! a old nv)
             (when (not own) (rt-atom-mark! a nv))
             (prog-h-state-tail e a old nv own))
@@ -11229,7 +11284,7 @@
           old (rt-atom-peek a)
           nv (prog-h-state-pinned-apply e a f old x y n)
           own (prog-h-state-own? f old x y q0 q1 q2)]
-      (if (= 1 (js/kr.runtime_cas_BANG a old nv))
+      (if (= 1 (rt-atom-cas-id! a old nv))
         (do (rt-atom-retire! a old nv)
             (when (not own) (rt-atom-mark! a nv))
             (prog-h-state-tail e a old nv own))
@@ -11591,7 +11646,8 @@
       (prog-h-future-done? x)
       (if (if (rt-lazy? x) (not (rt-cell? x)) false)
         (let [g (prog-h-gen-kind x)]
-          (if (= 5 g) true (if (= 6 g) (prog-h-xv-realized? x) (lazy-realized? x))))   ;; 6: a view (TATWD U3)
+          ;; 5 a window and 9 a line chunk are partition-all's segments — Clojure's is (doall (take n s)), realized from its birth
+          (if (if (= 5 g) true (= 9 g)) true (if (= 6 g) (prog-h-xv-realized? x) (lazy-realized? x))))   ;; 6: a view (TATWD U3)
         (if (prog-h-promise? x)
           (not (= (rt-seqat (js/kr.runtime_deref (prog-h-promise-cell x)) 1 0) 0))
           (throw (prog-h-throwable "java.lang.ClassCastException" "realized?: not a delay, a future or a lazy seq"))))))))
@@ -12136,7 +12192,7 @@
   (prog-h-state-validate a v)
   (loop [i 0]
     (let [old (prog-h-state-take a)]
-      (if (= 1 (js/kr.runtime_cas_BANG a old v))
+      (if (= 1 (rt-atom-cas-id! a old v))
         (do (rt-atom-mark! a v)
             (rt-atom-retire! a old v)
             (prog-h-state-notify a old v)
@@ -17011,9 +17067,13 @@
     (if (rt-nil? h)
       (throw (prog-h-throwable "java.lang.UnsupportedOperationException"
                                (rt-scat op " needs the REPL: this artifact was compiled without it (vs compile --repl carries the runtime compiler)")))
-      ;; RUNTIME UNDEFER (CP13): code the REPL compiles now reads vars directly, past prog-h-var-get-forced — every
-      ;; deferred var is forced first, as the analyzer forces them before a form holding a dynamic lookup
-      (do (prog-h-undefer-all!) h))))
+      ;; RUNTIME UNDEFER (CP13) is the REPL's own read: its evaluator reads a compiled program var through
+      ;; prog-h-var-get-forced (src/vs/repl/eval.vs program-value), so a deferred root is materialised where the REPL
+      ;; reads it. MEASURED before (2026-11-23, stream 4): this hook forced EVERY var of EVERY namespace on every eval /
+      ;; load-string / load-file / macroexpand (prog-h-undefer-all!: ns-interns of each namespace, every root
+      ;; tested) — (eval '(zz 3)) 95 ms in the cohost boot program against 3 ms without it, the core.clj boot 282 s
+      ;; against 47 s (specs/fold-fix/cohost-parfuse/LOG.md, 2026-11-23)
+      h)))
 (defn prog--eval--1 [form] (rt-call2 (prog-h-repl "eval") :eval form))
 (defn prog--load-string--1 [s] (rt-call2 (prog-h-repl "load-string") :load-string s))
 (defn prog--load-file--1 [p] (rt-call2 (prog-h-repl "load-file") :load-file p))
@@ -17907,11 +17967,67 @@
 ;; handed its chunks as LineRanges over the text's ONE leaf instead of vectors of line strings: no line is made on the
 ;; caller, each worker walks its own byte range (the aggregation loop's line arm, macros.vs -agg-loop; F1's arm 1), and
 ;; the chunks are exactly partition-all's — n lines each, the last one shorter — so the site answers what it answered.
-;; [leaf lo hi lim] of a LineRange, nil for anything else: the line arm's door (rt-window-parts' pattern)
+;; A LINE CHUNK (2026-11-24): the lines of the byte range [lo, end) of ONE string leaf, as the seq of them — a GENERATOR
+;; carrier of kind 9 (lazy-seq-gen-w's layout: the leaf's word at slot 5, held by the carrier's force closure for the
+;; carrier's life; lo and end raw words at 6 and 7). lo is a line start; a line ends at the first \n at or past its
+;; start before end, else at end, a \r before that \n left out (line-range-eol / line-range-line with hi = end), and the
+;; next starts one past the \n while it is below end — the LineRange [leaf lo end end]'s rule. It is what partition-all's
+;; chunk of a text's lines IS in Clojure: a seq of the lines. Unfused code reads it as that (the thunk makes the lines
+;; once, first / next / count / map over the cells); reduce walks the bytes by its own loop (prog-h-reduce-linechunk);
+;; the fused loops take its three words through prog-h-line-parts and never make a line.
+;; WHY NOT A LineRange STRUCT. A struct's ref slot is stored under the SHA-256 of the value it holds (kernel eve.vs, the
+;; slot's tier 3), computed at every store: MEASURED 2026-11-24 on CP18 (probes/gen/carrier_cost.vs, 25 chunks over
+;; v500k's 6.85 MB text) 25 LineRange structs 827-984 ms, 25 vectors [text lo hi] conj'd into one vector 825-871 ms,
+;; 25 of these carriers 0.28-0.30 ms; each then handed through pmap 2.3-3.6 ms, all three. A closure's environment and a
+;; frame's word are not stores under a digest.
+(declare prog-h-line-vec)
+(defn prog-h-line-chunk [leaf lo end]
+  (lazy-seq-gen-w (fn [] (let [v (prog-h-line-vec leaf lo end)] (prog-h-lzpvcells v 0 (rt-vcount v)))) nil 9 leaf lo end))
+;; the lines of [lo, end) of leaf as a vector (line-range-lines' walk over [leaf lo end end])
+(defn prog-h-line-vec [leaf lo end]
+  (let [o (rt-accnew)]
+    (loop [p lo]
+      (if (< p end)
+        (let [le (line-range-eol leaf p end)]
+          (rt-accpush o (line-range-line leaf p le end))
+          (recur (+ le 1)))
+        (rt-accvec o)))))
+;; reduce over a line chunk's lines, each made when it is reached; a reduced value ends the walk; with no init the first
+;; line seeds it and an empty chunk answers (f) — prog--reduce--3 / prog--reduce--2's rules (line-range-reduce's loop)
+(defn prog-h-reduce-linechunk [f init c seeded]
+  (let [leaf (frame-slot-offset c 5)
+        lo (frame-slot-int c 6)
+        end (frame-slot-int c 7)]
+    (if (if seeded false (if (< lo end) false true))
+      (rt-call0 f)
+      (let [le0 (if seeded lo (line-range-eol leaf lo end))]
+        (loop [p (if seeded lo (+ le0 1))
+               acc (if seeded init (line-range-line leaf lo le0 end))]
+          (if (< p end)
+            (let [le (line-range-eol leaf p end)
+                  r (rt-call2 f acc (line-range-line leaf p le end))]
+              (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ le 1) r)))
+            acc))))))
+;; [leaf lo hi lim] of a line chunk (kind 9: [leaf lo end end]) or of a LineRange, nil for anything else: the line arm's
+;; door (rt-window-parts' pattern)
 (defn prog-h-line-parts [s]
-  (if (line-range? s)
-    (prog--vector--4 (rt-struct-get s 0) (rt-struct-get s 1) (rt-struct-get s 2) (rt-struct-get s 3))
-    (rt-nil)))
+  (if (= 9 (prog-h-gen-kind s))
+    (prog--vector--4 (frame-slot-offset s 5) (num-long (frame-slot-int s 6)) (num-long (frame-slot-int s 7))
+                     (num-long (frame-slot-int s 7)))
+    (if (line-range? s)
+      (prog--vector--4 (rt-struct-get s 0) (rt-struct-get s 1) (rt-struct-get s 2) (rt-struct-get s 3))
+      (rt-nil))))
+;; (str/split-lines s) as ONE line chunk over the whole of s when s is a STRING_LEAF of 1 to 2^31 - 1 bytes; otherwise
+;; (str/split-lines s) itself (a rope, "", a non-string's own refusal) — F1's source door (macros.vs -f1-source: a fold's
+;; seed spelled (split-lines s) is handed to the site as this, and the site's line arm walks the bytes). It replaces
+;; line-range-of there: that door built a LineRange struct, whose ref slot hashes the whole text at the build.
+(defn line-chunk-of [s]
+  (if (line-range-leaf? s)
+    (let [n (rt-strlen s)]
+      (if (if (< 0 n) (< n 2147483647) false)
+        (prog-h-line-chunk s 0 (line-range-lim s n))
+        (prog--clojure-string--split-lines s)))
+    (prog--clojure-string--split-lines s)))
 ;; lr's lines n at a time, each chunk a LineRange over the same leaf. A chunk's lines are lr's own: its hi and lim are
 ;; the byte past its last line's \n (never past lr's), so the line rule ends each line where lr's walk ends it — the \r
 ;; before a \n left out, a last line with no \n ending at hi — and the chunk's walk stops at the next chunk's start.
@@ -17920,28 +18036,59 @@
 ;; before hi, else at hi, and the next starts one past it). A byte loop over the leaf's own bytes (a STRING_LEAF's at
 ;; +24, rt-scan16's read): MEASURED on pair 23818e80 (2026-11-14, 500,000 lines), the first body asked
 ;; line-range-eol once a line and cut the chunks in 1,849 ms on the caller; the same count by a byte loop took 22 ms.
+;; ITS ARITHMETIC IS THE TOWER'S ROWS BY NAME (num-add, num-lt, num-equals) — what the analyzer writes for a program's
+;; + < = — and no bare + < = : the emitter keeps a frame's numbers as raw i64 only when its body calls a vs.core/num-*
+;; row and holds NO language-intrinsic numeric call (jit_wasm.vs w5-body-rung-frame?: w5-rung-scan mode 1 and not mode
+;; 2), and in this file a bare + < = IS the intrinsic. MEASURED before (2026-11-23/24, probes/s2/cut_parts.vs): spelled
+;; with bare + < = this loop took 8,584-10,618 ms to cut v500k's 25 chunks of 20,000 lines (CP18 and probe pairs 7-8;
+;; the compiled body, function 14147 of CP18's valuescript.wasm: f64 arithmetic over boxes, a box allocation, a scope
+;; open / close and a generic `=` call on every byte), where the same body as a program's defn took 19-22 ms
+;; (probes/s2/line_skip.vs). 08b9c8ff28's num-long casts of the operands added a num-* call and left the vetoing
+;; intrinsics, so probe pair 8 read the same 10.5 s.
 (defn prog-h-line-skip [leaf p hi n]
-  (let [base (+ (rt-addr leaf) 24)]
-    (loop [q p k 0]
-      (if (< k n)
-        (if (< q hi)
-          (recur (+ q 1) (if (= (mmap/u8 (+ base q)) 10) (+ k 1) k))
-          (+ hi 1))
+  (let [base (num-long (num-add (rt-addr leaf) 24))   ;; the long door over the sum: a long whatever class rt-addr's answer is read as
+        h (num-long hi)
+        m (num-long n)]
+    (loop [q (num-long p) k 0]
+      (if (num-lt k m)
+        (if (num-lt q h)
+          (recur (num-add q 1) (if (num-equals (mmap/u8 (num-add base q)) 10) (num-add k 1) k))
+          (num-add h 1))
         q))))
-(defn prog-h-line-chunks [lr n]
-  (let [leaf (rt-struct-get lr 0)
-        hi (rt-struct-get lr 2)
-        lim (rt-struct-get lr 3)]
-    (loop [p (rt-struct-get lr 1) acc (rt-vec0)]
-      (if (< p lim)
-        (let [e (prog-h-line-skip leaf p hi n)]
-          (recur e (rt-vconj acc (line-range leaf p (prog--min--2 e hi) (prog--min--2 e lim)))))
+;; the chunks of [leaf lo hi lim]'s lines, n lines each: line chunks (prog-h-line-chunk) [p, (min e lim)), e the start of
+;; the line n lines past p. A chunk that ends at lim is the range's last: the bytes of [lim, hi) are its trailing run of
+;; empty lines (\r?\n to the end, line-range-lim), which split-lines drops, so the last line ends at lim exactly as it
+;; ends at the \n before lim under [.. hi lim].
+;; THE FRAME THE CUT RUNS IN (2026-11-24). THE INLINER copies prog-h-line-skip's loop into this defn, and a frame's
+;; numbers are raw only when its body calls a num-* row and holds NO language-intrinsic numeric call (jit_wasm.vs
+;; w5-body-rung-frame?: a core defn's bare `+ < =` are the intrinsics). This body compared with `(< p lim)` and took its
+;; min through prog--min--2, so the copied loop ran boxed — a scope opened and closed, two num-add calls and a box a
+;; BYTE. MEASURED (probe pair R1, builder 635314f7, v500k fe8c15df, probes/gen/phase_cost.vs, one worker): the cut of
+;; 6,851,896 bytes into 25 chunks **11,815 ms** — the whole of vanilla_main's 11.3–12.0 s fold on the general path, and
+;; why four workers read the same as one (it runs on the caller before a unit starts); a 20,000-line chunk then walks
+;; in 60 ms. In the linked program prog-h-line-skip's own two bodies are `unreachable` stubs and this defn holds two
+;; loops, no i64 op, 51 calls (num-add 5, num-long 4, runtime.box-i32 7, r.so / r.sc 5 / 9). So the compare and the
+;; min here are the tower's rows by name, as the loop's are: one frame, every number a long.
+(defn prog-h-line-chunks-of [leaf lo hi lim n]
+  (let [l (num-long lim)]
+    (loop [p (num-long lo) acc (rt-vec0)]
+      (if (num-lt p l)
+        (let [e (num-long (prog-h-line-skip leaf p hi n))]
+          (recur e (rt-vconj acc (prog-h-line-chunk leaf p (num-min e l)))))
         acc))))
+(defn prog-h-line-chunks [lr n]
+  (prog-h-line-chunks-of (rt-struct-get lr 0) (rt-struct-get lr 1) (rt-struct-get lr 2) (rt-struct-get lr 3) n))
 ;; the n-line chunks of the text t's lines, or nil — t is not a flat string leaf of 1 to 2^31 - 1 bytes (a rope, "", a
 ;; non-string), or n reads as no positive count: the site then runs its own form. n is read by partition-all's own
 ;; rule (prog-h-lzcount, prog--partition-all--3's first line), so the chunks are partition-all's for every n it takes —
 ;; a parsed long, a boxed one — and an n it refuses is refused here with its exception. A deferred text (slurp's
 ;; answer for a regular file, W7) is materialised once through its cell, stamp-checked, as a string row would read it.
+;; TRIED AND TAKEN BACK (2026-11-24): reading the file for this site alone and keeping it out of the cell — the cell is
+;; an atom whose store seals the string, SHA-256 over 6.85 MB of v500k — by calling fr-materialise-text from here, then
+;; from a defn beside materialise-text!. Both harvested clean and the link refused both: the harvested form framed
+;; closures other forms hold (fr-materialise-text's finally, the *-shape defs' test) and the harvest filed them under
+;; records/_ with no source span (RECORDS-LINKSTREAM-STALE clo-598455a52ce57f93, clo-1a5d0dd7e32281b0). The seal is
+;; still paid: here through the cell, and once more where the defer hook forces the text's var before the site.
 (defn prog-h-fold-line-chunks [t n]
   (let [k (prog-h-lzcount n)]
     (if (< 0 k)
@@ -17949,7 +18096,7 @@
         (if (line-range-leaf? s)
           (let [len (rt-strlen s)]
             (if (if (< 0 len) (< len 2147483647) false)
-              (prog-h-line-chunks (line-range s 0 len (line-range-lim s len)) k)
+              (prog-h-line-chunks-of s 0 len (line-range-lim s len) k)   ;; no LineRange of the whole text: its build hashes it
               (rt-nil)))
           (rt-nil)))
       (rt-nil))))
@@ -18204,11 +18351,6 @@
         (if (flat-map? x)
           (prog-h-var-root! v (flat-map->map x))
           x)))))
-;; RUNTIME UNDEFER (CP13): every namespace's vars read through prog-h-var-get-forced — each deferred root materialised
-(defn prog-h-undefer-all! []
-  (prog--reduce--3 (fn [_ n] (prog--reduce--3 (fn [_ v] (prog-h-var-get-forced v) nil) nil (prog--vals--1 (prog--ns-interns--1 n))))
-                   nil (prog--all-ns--0))
-  nil)
 (defn flat-map-hooks! []
   (rt-var-set! " vs-flat-map-items" (fn [x] (flat-map-items x)))
   (rt-var-set! " vs-flat-map-count" (fn [x] (flat-map-n x)))

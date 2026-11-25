@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/bw2_binds3
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:46c8a844699d98d9438279e640161eeb44a079fb20171778b000537fbe09cee9 356
-module kbody k1.body sha256:0e7ecc26c4f73be5af3ee94c6c3691958ba36d7c4427c06bf63e8ef54911eaad 82 mode=k1
+module kbody k1.body sha256:78c71c0339cf2a18a2c3d2b6d6999246089521b2c6ec2efce819050c1c384f29 82 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

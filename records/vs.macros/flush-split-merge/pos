@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+60 2 2 15 2 33 vs.macros/-sym
+b0+60 2 -7 7 -7 25 vs.macros/-sym
 b0+70 2 2 3 19 72
 b0+72 2 3 12 3 38
 b0+78 2 2 3 19 72

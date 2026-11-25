@@ -3,7 +3,7 @@ name eve.set/make-child-and-value-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:2750b1cef6179f9e06ac59bc05b8378fe66d7db3a24a9f84bba73492b5c9499e 546
 module meta meta.wasm sha256:ac385da4a7a6161c337dcca4efb339c439d730513665b246613082da5e9a4cb0 890 kind=0
-module fn fn.wasm sha256:eaffb0bfc9e4820dcbcded1895cae33f3d764a15f1d5981e5a6630cc5ab2005d 29492 kind=1 arity=69
+module fn fn.wasm sha256:676496063e738d1dc1bda11916edbf14e1420887fbf7bc6e7b6982f5647e9177 30162 kind=1 arity=69
 leaf meta 0 "eve.set/make-child-and-value-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,9 +49,10 @@ leaf fn 22 "vs.core/num-uint"
 leaf fn 23 "vs.core/num-pos?"
 leaf fn 24 "vs.core/rt-scope-open-mark"
 leaf fn 25 "vs.core/num-lt"
-leaf fn 26 "aget"
-leaf fn 27 "vs.core/num-inc"
-leaf fn 28 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 26 "vs.core/num-double"
+leaf fn 27 "aget"
+leaf fn 28 "vs.core/num-inc"
+leaf fn 29 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.set/bytes-length
 inline eve.set/write-value!
 inline eve.slab-io/alloc!
@@ -59,4 +60,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

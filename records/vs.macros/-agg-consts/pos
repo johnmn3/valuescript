@@ -26,5 +26,5 @@ b0+438 2 14 43 14 68
 b0+448 2 9 30 14 70 vs.macros/-acc-push
 b0+458 2 7 21 15 25
 b0+492 2 5 19 15 26
-b0+493 2 -84 9 -84 46 vs.macros/-make-vector
+b0+493 2 5 5 15 27 vs.macros/-make-vector
 b0+866 0 0 0 0 0

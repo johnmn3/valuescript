@@ -1,8 +1,0 @@
-vs-record 1
-name clo-9ad07fb88941259b
-source vendor/eve/src/eve/vec.cljc
-span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-module clo-9ad07fb88941259b clo-9ad07fb88941259b.wasm sha256:ff2867ae6d264ff67281207ba029783544bb793f3c5b597fb8d17698319d05da 604 kind=1 cid=clo-9ad07fb88941259b capc=0 argc=3 arity=67
-leaf clo-9ad07fb88941259b 0 "clo-f17142b2842f9443"
-layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

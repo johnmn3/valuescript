@@ -3,7 +3,7 @@ name eve.obj.impl/write-field!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:16af62317c44387107fb36585e97c3a187482ee25d59b421454d748b8319e824 543
 module meta meta.wasm sha256:5c85c055288c082f1df65fafdaba211432d48bbdae9ffb05bf1d26c9ea3444ea 923 kind=0
-module fn fn.wasm sha256:fa20e864d9e3f7889adf36ba46b88e02bf168bbbbddf6914de7d05b0c5b1085d 23901 kind=1 arity=69
+module fn fn.wasm sha256:52744dba5be657dc6fef6b9fa6d89d5118afb2edfba70a884bee3decd1e42755 25345 kind=1 arity=69
 leaf meta 0 "eve.obj.impl/write-field!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,18 +63,19 @@ leaf fn 35 "aset"
 leaf fn 36 "alength"
 leaf fn 37 "vs.core/rt-scope-open-mark"
 leaf fn 38 "vs.core/num-lt"
-leaf fn 39 "aget"
-leaf fn 40 "vs.core/num-inc"
-leaf fn 41 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 42 "\x02:float64"
-leaf fn 43 "mmap/f64!"
-leaf fn 44 "java.lang.IllegalArgumentException"
-leaf fn 45 "No matching clause: "
-leaf fn 46 "str"
-leaf fn 47 "vs.core/prog-h-throwable"
-leaf fn 48 "throw-error"
-leaf fn 49 "mmap/i32"
-leaf fn 50 "vs.core/num-long"
+leaf fn 39 "vs.core/num-double"
+leaf fn 40 "aget"
+leaf fn 41 "vs.core/num-inc"
+leaf fn 42 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 43 "\x02:float64"
+leaf fn 44 "mmap/f64!"
+leaf fn 45 "java.lang.IllegalArgumentException"
+leaf fn 46 "No matching clause: "
+leaf fn 47 "str"
+leaf fn 48 "vs.core/prog-h-throwable"
+leaf fn 49 "throw-error"
+leaf fn 50 "mmap/i32"
+leaf fn 51 "vs.core/num-long"
 inline eve.encoding/f32-le-bytes
 inline eve.encoding/f64-le-bytes
 inline eve.slab-io/write-bytes!
@@ -82,4 +83,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

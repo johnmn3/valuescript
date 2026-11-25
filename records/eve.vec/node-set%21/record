@@ -3,7 +3,7 @@ name eve.vec/node-set!
 source vendor/eve/src/eve/vec.cljc
 span sha256:3db24d2037a9a7d9ef71f5582aeda5e5e73efbf735a13123f874c39fb0e25248 94
 module meta meta.wasm sha256:42b723e1925c6e5bada30ee13618156108955f98079b564afbacab84e85c9bc6 828 kind=0
-module fn fn.wasm sha256:5e3d5c1f0d11408ce95539f948929f3ec5013ce90f3b186f4978a92070d83eaa 3731 kind=1 arity=68
+module fn fn.wasm sha256:c5e8df444f70c2971357cd3ea112fed46c021acdb299c096bd46f6c7b027fe5d 3723 kind=1 arity=68
 leaf meta 0 "eve.vec/node-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 8 "mmap/i32"
 leaf fn 9 "vs.core/num-uint"
 inline eve.slab-io/write-i32!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

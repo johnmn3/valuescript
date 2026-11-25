@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog-h-reduce-gen
 source src/vs/core.vs
-span sha256:07cec58c83a172bd77e367eb71b3d95aa939b92011babdebb24dd7e65c96e50f 644
-module fn fn.wasm sha256:1b17612f6563296af0255c08baff7c4d6c6135e93e2329fef5a3e108de944be6 3433 kind=1
+span sha256:c5edec3b2835e080182ee5902fe02f9af62d3de308588dd663a48154b8e13046 787
+module fn fn.wasm sha256:e0812e776ea19c8b954422f43956620c0c23854837726ca8c2c063c228a341e8 3578 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/prog-h-reduce-range"
 leaf fn 2 "vs.core/num-long"
@@ -13,11 +13,12 @@ leaf fn 6 "vs.core/prog-h-reduce-window"
 leaf fn 7 "vs.core/prog-h-reduce-xview"
 leaf fn 8 "vs.core/prog-h-reduce-educ"
 leaf fn 9 "vs.core/prog-h-reduce-lines"
-leaf fn 10 "vs.core/prog--next"
-leaf fn 11 "vs.core/rt-nil?"
-leaf fn 12 "vs.core/prog--first"
+leaf fn 10 "vs.core/prog-h-reduce-linechunk"
+leaf fn 11 "vs.core/prog--next"
+leaf fn 12 "vs.core/rt-nil?"
+leaf fn 13 "vs.core/prog--first"
 inline vs.core/prog-h-reduce-count
 inline vs.core/prog-h-reduce-cycle
 inline vs.core/prog-h-reduce-iterate
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

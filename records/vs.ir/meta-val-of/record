@@ -2,18 +2,17 @@ vs-record 1
 name vs.ir/meta-val-of
 source src/vs/ir.vs
 span sha256:5c6371e5525a4a59ce8018ab811b574b02fa7cdbd603f85ae6443749b9ec16ff 49
-module fn fn.wasm sha256:87ffaf5c61b395c1420b56ca4ab0baa27c061562408ce5236915dbde22ad9d00 1306 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "v"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.ir/__vs-irLitTrue"
-leaf fn 4 "vs.ir/__vs-irLitFalse"
-leaf fn 5 "vs.ir/__vs-isInt"
-leaf fn 6 "vs.ir/__vs-irLitInt"
-leaf fn 7 "vs.ir/__vs-toJsForm"
-leaf fn 8 "vs.ir/vs-encode-quoted-form"
-leaf fn 9 "vs.ir/__vs-irQuoteFromEncoded"
-leaf fn 10 "vs.ir/__vs-metaStrNode"
+module fn fn.wasm sha256:07699b8b5b806446261e2837b0691816fadc181a3c570c20af36c606603e201c 1272 kind=1
+leaf fn 0 "v"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.ir/__vs-irLitTrue"
+leaf fn 3 "vs.ir/__vs-irLitFalse"
+leaf fn 4 "vs.ir/__vs-isInt"
+leaf fn 5 "vs.ir/__vs-irLitInt"
+leaf fn 6 "vs.ir/__vs-toJsForm"
+leaf fn 7 "vs.ir/vs-encode-quoted-form"
+leaf fn 8 "vs.ir/__vs-irQuoteFromEncoded"
+leaf fn 9 "vs.ir/__vs-metaStrNode"
 inline vs.ir/vs-emit-meta-val
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

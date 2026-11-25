@@ -128,7 +128,7 @@ struct ifn {
 };
 
 typedef struct { uint32_t kind; uint64_t v; } cexpr;   /* 0 bits, 1 global.get, 2 ref.null, 3 ref.func */
-typedef struct { int active; cexpr off; const uint8_t *bytes; uint32_t len; } idata;
+typedef struct { int active; uint32_t mem; cexpr off; const uint8_t *bytes; uint32_t len; } idata;
 typedef struct { uint32_t kind, table; cexpr off; uint32_t n; const int32_t *items; } ielem;
 
 struct imod {
@@ -875,7 +875,7 @@ static const vs_adapter *adapter_of(uint64_t code) {
 /* the module from its IR's bytes (kept: the code, data and element items are read in place); `path` names it */
 static imod *ir_read(const uint8_t *map, size_t size, const char *path) {
   rd r = { map, map + size, path };
-  if (size < 8 || memcmp(map, "VSI1", 4)) ir_die("%s: not an IR file (VSI1)%s", path, "");
+  if (size < 8 || memcmp(map, "VSI2", 4)) ir_die("%s: not an IR file (VSI2)%s", path, "");
   r.p += 4;
   uint32_t nisa = r32(&r);
   for (uint32_t k = 0; k < nisa; k++) {
@@ -964,15 +964,28 @@ static imod *ir_read(const uint8_t *map, size_t size, const char *path) {
   uint32_t *tagn = calloc(M->ntag + 1, 4);
   for (uint32_t t = 0; t < M->ntag; t++) { M->tagl[t] = rstr(&r); tagn[t] = (uint32_t) strlen(M->tagl[t]); }
   d->tag_nvals = tagn;
-  d->has_memory = (int) r32(&r);
-  d->memory_imported = (int) r32(&r);
-  d->mem_initial = r32(&r);
-  d->mem_max = r32(&r);
-  d->mem_shared = (int) r32(&r);
+  d->nmemories_imported = r32(&r);
+  d->nmemories = r32(&r);
+  uint32_t *minit = calloc(d->nmemories + 1, 4), *mmax = calloc(d->nmemories + 1, 4);
+  int *msh = calloc(d->nmemories + 1, sizeof *msh);
+  for (uint32_t mm = 0; mm < d->nmemories; mm++) {
+    minit[mm] = r32(&r);
+    mmax[mm] = r32(&r);
+    msh[mm] = (int) r32(&r);
+  }
+  d->mem_initials = minit;
+  d->mem_maxes = mmax;
+  d->mem_shareds = msh;
+  d->has_memory = d->nmemories > 0;
+  d->memory_imported = d->nmemories_imported > 0;
+  d->mem_initial = d->nmemories ? minit[0] : 0;
+  d->mem_max = d->nmemories ? mmax[0] : 65536;
+  d->mem_shared = d->nmemories ? msh[0] : 0;
   M->ndata = d->ndata = r32(&r);
   M->data = calloc(M->ndata + 1, sizeof *M->data);
   for (uint32_t s = 0; s < M->ndata; s++) {
     M->data[s].active = (int) r32(&r);
+    M->data[s].mem = r32(&r);
     M->data[s].off = rcexpr(&r);
     M->data[s].bytes = rbytes(&r, &M->data[s].len);
   }
@@ -1071,6 +1084,10 @@ static module *ir_module(imod *M, const char *compiled_spec) {
   module *mm = &M->mod;
   if (mm->d) return mm;
   vsmod_desc *d = &M->desc;
+  if (d->nmemories > 1 && !M->sod) {
+    char nm[32]; snprintf(nm, sizeof nm, "%u", d->nmemories);
+    ir_die("module uses %s memories and there is no compiled build (--so)%s", nm, "");
+  }
   uint32_t nd = M->nf - M->nfi;
   void **funcs = calloc(nd + 1, sizeof *funcs);
   for (uint32_t i = 0; i < nd; i++) {
@@ -1151,8 +1168,9 @@ static void ir_init(imod *M) {
   for (uint32_t s = 0; s < M->ndata; s++) {
     if (!M->data[s].active) continue;
     uint64_t o = (uint32_t) ceval(M, M->data[s].off);
-    VS_BCHECK(I, o, M->data[s].len);
-    memcpy(I->mem + o, M->data[s].bytes, M->data[s].len);
+    vs_memory *dm = I->memories[M->data[s].mem];
+    VS_BCHECK_M(I, dm, o, M->data[s].len);
+    memcpy(dm->base + o, M->data[s].bytes, M->data[s].len);
     I->dropped[s] = 1;
   }
 }

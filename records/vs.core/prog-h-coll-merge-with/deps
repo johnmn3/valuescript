@@ -5,9 +5,13 @@ not
 vs.core/-c2-get3
 vs.core/flat-promote
 vs.core/prog--str--2
+vs.core/prog-h-assoc!
+vs.core/prog-h-lin-map?
+vs.core/prog-h-lin-none
+vs.core/prog-h-lin-seal
 vs.core/prog-h-throwable
 vs.core/rt-call2
-vs.core/rt-coll-map-has?
+vs.core/rt-ident?
 vs.core/rt-items
 vs.core/rt-jstype
 vs.core/rt-map?
@@ -18,5 +22,7 @@ vs.core/rt-seqat
 vs.core/rt-seqkind
 vs.core/rt-seqn
 vs.core/rt-str?
+vs.core/rt-transient
+vs.core/rt-transient?
 vs.core/rt-zipmap
 vs.macros/defn-core

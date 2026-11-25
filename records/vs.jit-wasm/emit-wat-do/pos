@@ -1,13 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -34 14 -34 30 vs.jit-wasm/w5-hold-fi
+b0+11 2 2 3 2 44
 b0+15 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-b0+23 2 -23 15 -23 97
-b0+35 2 -20 38 -20 70
-b0+37 2 -29 66 -29 81 vs.jit-wasm/-vnth
-b0+273 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-b0+462 2 -18 5 -15 26
-b0+467 2 -10 11 -10 20
-b0+474 2 2 29 2 43 vs.jit-wasm/w5-env-empty
-b0+478 2 -34 14 -34 30 vs.jit-wasm/w5-hold-fi
+b0+291 2 -16 43 -16 70
+b0+393 2 2 29 2 43 vs.jit-wasm/w5-env-empty
+b0+478 2 2 3 2 44
 b0+482 0 0 0 0 0

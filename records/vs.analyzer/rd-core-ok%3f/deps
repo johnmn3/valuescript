@@ -1,5 +1,0 @@
-nil?
-vs.analyzer-scope/nsc-resolve-alias
-vs.analyzer/rd-binders-ok?
-vs.analyzer/rd-ok4?
-vs.macros/defn-core

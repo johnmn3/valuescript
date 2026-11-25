@@ -1,0 +1,28 @@
+== fn
+vs-pos 1 relative
+b0+15 2 2 7 2 18
+b0+152 2 2 3 8 23
+b0+159 2 4 14 4 32
+b0+207 2 4 5 8 22
+b0+209 2 6 9 6 26
+b0+305 2 5 7 8 21 cond
+b0+307 2 6 38 6 65
+b0+313 2 6 27 6 87 vs.jit-wasm/w5-any-n?
+b0+323 2 6 73 6 86 vs.jit-wasm/nbinds
+b0+551 2 6 27 6 87 vs.jit-wasm/w5-any-n?
+b0+755 2 5 7 8 21 cond
+b0+756 2 7 9 7 26
+b0+855 2 5 7 8 21 cond
+b0+857 2 7 35 7 53 vs.jit-wasm/forms-count
+b0+1018 2 7 32 7 56
+b0+1026 2 7 27 7 96 and
+b0+1112 2 7 76 7 94 vs.jit-wasm/forms-nth
+b0+1157 2 7 57 7 95
+b0+1161 2 7 27 7 96 and
+b0+1165 2 5 7 8 21 cond
+b0+1172 2 2 3 8 23
+b0+1173 0 0 0 0 0
+== clo-279ff0c149911a5e
+vs-pos 1 relative
+b0+44 2 7 57 7 95
+b0+82 0 0 0 0 0

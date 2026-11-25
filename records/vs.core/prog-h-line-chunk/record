@@ -1,0 +1,13 @@
+vs-record 1
+name vs.core/prog-h-line-chunk
+source src/vs/core.vs
+span sha256:95bd9f3f80fd8e37d979bc814fa91d18ba78ed31c4b2c957459cd34e4704efd0 160
+module fn fn.wasm sha256:56eebe3bdf62a8b532ca0b99d2c262f035ae75435b01cb10a599f3cfd8f4e0fc 450 kind=1
+module clo-ee94e46d2b15e2fc clo-ee94e46d2b15e2fc.wasm sha256:11f482abecc6e6a6c1d1c9e1ce71d60900b2ee5b9508fe8260fe295def2567b5 431 kind=1 cid=clo-ee94e46d2b15e2fc capc=3 argc=0
+leaf fn 0 "clo-ee94e46d2b15e2fc"
+leaf fn 1 "vs.core/lazy-seq-gen-w"
+leaf clo-ee94e46d2b15e2fc 0 "vs.core/prog-h-line-vec"
+leaf clo-ee94e46d2b15e2fc 1 "vs.core/rt-vcount"
+leaf clo-ee94e46d2b15e2fc 2 "vs.core/prog-h-lzpvcells"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

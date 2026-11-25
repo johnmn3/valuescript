@@ -6,8 +6,6 @@ b0+330 2 2 40 2 57 vs.jit-wasm/call-arg
 b0+375 2 2 23 2 62 vs.jit-wasm/w5-rung-simple?
 b0+654 2 2 18 2 63
 b0+735 2 -8 37 -8 56 vs.jit-wasm/ir-call-argc
-b0+737 2 3 50 3 90 or
-b0+819 2 -8 37 -8 56 vs.jit-wasm/ir-call-argc
 b0+821 2 3 30 3 47 vs.jit-wasm/call-arg
 b0+866 2 3 17 3 48
 b0+882 2 3 30 3 47 vs.jit-wasm/call-arg
@@ -19,8 +17,7 @@ b0+1036 2 3 17 3 48
 b0+1041 2 3 8 3 91
 b0+1043 2 3 54 3 71
 b0+1059 2 3 50 3 90 or
-b0+1061 2 -10 7 -10 27 vs.jit-wasm/w5-rung-frame?
-b0+1148 2 -10 3 -7 11
-b0+1164 2 -10 7 -10 27 vs.jit-wasm/w5-rung-frame?
+b0+1148 2 3 72 3 89
+b0+1164 2 3 50 3 90 or
 b0+1165 2 -8 37 -8 56 vs.jit-wasm/ir-call-argc
 b0+1173 0 0 0 0 0

@@ -1,6 +1,6 @@
 ==
 clojure.core/merge
-eve.deftype-proto.alloc/desc-row
+eve.deftype-proto.alloc/desc-of
 eve.tally/F_LEAF
 eve.tally/F_PUB
 eve.tally/drop!

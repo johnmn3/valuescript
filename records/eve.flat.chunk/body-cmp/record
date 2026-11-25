@@ -3,7 +3,7 @@ name eve.flat.chunk/body-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9405c10e0c5dd2e23e471812531d2faf00320317fc05c9d17dba48affc54f53b 779
 module meta meta.wasm sha256:fe1d33eeba62a98bd65d0ab60b1c5158d6ada1564a007c505f3fe279cb8df6d1 1324 kind=0
-module fn fn.wasm sha256:f2ba76b69eb029bf98d53068e6bad221a6e0745d2cdd6d69b667aa045a1dd89d 27116 kind=1 arity=69
+module fn fn.wasm sha256:73f89c25af646784df6dd5abac6318c884c19eb98889441ea70b54cb59dc2902 8662 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/body-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,42 +25,26 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "binary-ubyte"
-leaf fn 2 "string?"
-leaf fn 3 "=="
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "vs.core/num-inc"
-leaf fn 6 "eve.encoding/-cell"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "eve.encoding/CELL_BYTES"
-leaf fn 10 "mmap/reserve!"
-leaf fn 11 "reset!"
-leaf fn 12 "mmap/bytes!"
-leaf fn 13 "byte-array"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "mmap/u8"
-leaf fn 16 "vs.core/num-ubyte"
-leaf fn 17 "vs.core/rt-store!"
-leaf fn 18 "vs.core/rt-acc-set"
-leaf fn 19 "aset"
-leaf fn 20 "alength"
-leaf fn 21 "vs.core/num-gt"
-leaf fn 22 "vs.core/num-bnot"
-leaf fn 23 "vs.core/num-mul"
-leaf fn 24 "identity"
-leaf fn 25 "vs.core/num-zero?"
-leaf fn 26 "vs.core/rt-scope-open-mark"
-leaf fn 27 "binary?"
-leaf fn 28 "aget"
-leaf fn 29 "vs.core/num-ulong"
-leaf fn 30 "vs.core/num-sub"
-leaf fn 31 "vs.core/num-long"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-int"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "string?"
+leaf fn 7 "=="
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "eve.flat-io/key-cmp"
+leaf fn 11 "eve.flat-io/u32"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "alength"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "eve.flat-io/hb"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "vs.core/num-double"
 inline eve.flat-io/bytes-cmp
-inline eve.flat-io/key-cmp
-inline eve.flat-io/u32
 inline eve.flat-io/u8
 inline eve.flat.chunk/byte-len
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,26 +1,22 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -37 74 -37 90
+b0+11 2 2 8 2 29
 b0+62 2 2 3 5 71 and
-b0+64 2 -7 8 -7 33 vs.analyzer/cljs-core-alias?
 b0+148 2 2 41 2 64
 b0+171 2 2 35 2 65
 b0+226 2 2 30 2 66
-b0+307 2 -7 8 -7 33 vs.analyzer/cljs-core-alias?
-b0+393 2 -78 7 -78 106 and
-b0+416 2 3 8 3 53 vs.analyzer/cljs-core-alias?
-b0+428 2 -36 9 -36 29
-b0+518 2 3 8 3 53 vs.analyzer/cljs-core-alias?
-b0+626 2 -7 8 -7 33 vs.analyzer/cljs-core-alias?
+b0+307 2 2 3 5 71 and
+b0+393 2 3 29 3 52
+b0+416 2 -128 49 -128 66
+b0+626 2 -36 81 -36 96
 b0+712 2 4 17 4 42
 b0+735 2 4 8 5 70
 b0+737 2 5 14 5 37 vs.analyzer/special-form-name?
-b0+1658 2 -41 69 -41 87
-b0+1740 2 5 14 5 37 vs.analyzer/special-form-name?
 b0+1835 2 5 10 5 69 or
 b0+1924 2 5 49 5 66 vs.analyzer/lookup-macro
 b0+2020 2 5 43 5 67
 b0+2075 2 5 38 5 68
 b0+2156 2 5 10 5 69 or
-b0+2157 2 -7 8 -7 33 vs.analyzer/cljs-core-alias?
+b0+2157 2 -36 81 -36 96
+b0+2161 2 2 3 5 71 and
 b0+2169 0 0 0 0 0

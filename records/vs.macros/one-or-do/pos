@@ -8,6 +8,10 @@ b0+421 2 2 3 4 56
 b0+422 2 4 35 4 46 vs.macros/-sym
 b0+432 2 4 28 4 47 vs.macros/-acc1
 b0+444 2 4 17 4 54 vs.macros/-acc-into
+b0+446 2 -6 7 -3 13
+b0+452 2 4 17 4 54 vs.macros/-acc-into
 b0+619 2 4 5 4 55 vs.macros/-make-list
+b0+811 2 -4 16 -4 72 vs.macros/arr-push
+b0+819 2 4 5 4 55 vs.macros/-make-list
 b0+992 2 2 3 4 56
 b0+993 0 0 0 0 0

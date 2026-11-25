@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/lu-note-def!
 source src/vs/analyzer.vs
 span sha256:803c32424afff2c5efea571408b956b89c29bfa805c6ac27c268fce17cd8a6fb 313
-module fn fn.wasm sha256:a9a12ebc2621afc24d3091098164fd26ee5266be43688322c19ba1baf9c03c04 2941 kind=1
+module fn fn.wasm sha256:bdd1507dff0cf2a09092c9c8846af8a9a89de4ec97e07f2c97e951d441d15c83 2936 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
@@ -25,4 +25,4 @@ inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-add-fresh!
 inline vs.analyzer/lu-fresh-name?
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185 cutoff=d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d,57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

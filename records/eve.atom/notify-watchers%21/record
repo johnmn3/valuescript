@@ -5,7 +5,7 @@ span sha256:c78b25fa659ed42c5dd994292456b66373113d772d6031c44efb9abb0023f358 644
 module meta meta.wasm sha256:8cb0c8ea69dbf8f56187c592d5e328e97e2ba5e0972d1a56e4a1b7bcd6d1790b 1247 kind=0
 module value value.wasm sha256:2515e9ce0b82fd8ad864069fd107f13741370a446eef771ac1fcda740137b1d2 477 kind=2
 module meta.1 meta.1.wasm sha256:8251edc92b9021f59488cc56327a3eb79b64a226903050162ff40b04be7c6428 702 kind=0
-module fn fn.wasm sha256:4f98ad149f1e16678851ad4068963b903646cf2afd83ebe114f9a41eef3a58aa 1426 kind=1 arity=68
+module fn fn.wasm sha256:8bc8fdef117acb746e9057f4ccf2f8c7bc9ca36c89869ea55a32df1e7aae78a0 1421 kind=1 arity=68
 leaf meta 0 "eve.atom/notify-watchers!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ inline eve.atom/MmapAtom--vs-new
 inline eve.atom/fire-watches!
 inline eve.atom/watches-for
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

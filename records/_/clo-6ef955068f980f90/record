@@ -1,16 +1,14 @@
 vs-record 1
 name clo-6ef955068f980f90
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-module clo-6ef955068f980f90 clo-6ef955068f980f90.wasm sha256:2472e757703c317bec294f6578e5c4239b17cf361ec55c99ff75783d1d64d6df 1155 kind=1 cid=clo-6ef955068f980f90 capc=0 argc=1 arity=65
-leaf clo-6ef955068f980f90 0 "vs.core/rt-scope-open-mark"
-leaf clo-6ef955068f980f90 1 "key"
-leaf clo-6ef955068f980f90 2 "val"
-leaf clo-6ef955068f980f90 3 "keyword?"
-leaf clo-6ef955068f980f90 4 "symbol?"
-leaf clo-6ef955068f980f90 5 "vs.core/rt-lng-bits"
-leaf clo-6ef955068f980f90 6 "aget"
-leaf clo-6ef955068f980f90 7 "vs.core/num-ge"
-leaf clo-6ef955068f980f90 8 "vs.core/num-pos?"
+span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+module clo-6ef955068f980f90 clo-6ef955068f980f90.wasm sha256:e552170809ec7cc363ff5930b9d287f1b3a461901b8f2cb028e24683d125794f 866 kind=1 cid=clo-6ef955068f980f90 capc=0 argc=1 arity=65
+leaf clo-6ef955068f980f90 0 "key"
+leaf clo-6ef955068f980f90 1 "val"
+leaf clo-6ef955068f980f90 2 "keyword?"
+leaf clo-6ef955068f980f90 3 "symbol?"
+leaf clo-6ef955068f980f90 4 "aget"
+leaf clo-6ef955068f980f90 5 "vs.core/num-ge"
+leaf clo-6ef955068f980f90 6 "vs.core/num-pos?"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

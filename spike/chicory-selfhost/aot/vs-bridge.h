@@ -21,9 +21,11 @@
  *   opts (an object, every key optional): "cwd" a directory; "env" an object of overrides over this process's
  *   environment (a null value unsets); "in" "inherit" (default) | "null" | "text" with "in-text" the bytes | "pipe";
  *   "out" / "err" "inherit" (default) | "capture" | "null" | "file" with "out-file" / "err-file" a path (truncated) |
- *   "pipe". A pipe (spawn only) is the stream as a handle of the net family's table: the child's stdin written with
- *   [net write h …], its stdout or stderr read with [net read h …] as it comes, each closed with [net close h].
- *   An exit by signal reads 128 + the signal, as a shell reports it.
+ *   "pipe". "session" true: the child is a new process group (POSIX_SPAWN_SETPGROUP 0; launch.py's start_new_session);
+ *   proc-kill and a SIGTERM/SIGHUP/SIGINT of this host are delivered to that group. A pipe (spawn only) is the stream
+ *   as a handle of the net family's table: the child's stdin written with [net write h …], its stdout or stderr read
+ *   with [net read h …] as it comes, each closed with [net close h]. An exit by signal reads 128 + the signal, as a
+ *   shell reports it.
  * A wrapper decides nothing: the op is one platform call, its answer the call's result.
  */
 #include <spawn.h>
@@ -231,9 +233,28 @@ static void answer_error(jv *rid, const char *why) {
 #include "vs-bridge-net.h"   /* net, fetch, timer — and the handle table proc's pipes join */
 
 /* ---- proc ---- */
-typedef struct { int id; pid_t pid; int out_fd, err_fd; long ph[3]; } kid;   /* ph: the pipes' handles, -1 none */
+typedef struct { int id; pid_t pid; int pgrp; int out_fd, err_fd; long ph[3]; } kid;   /* pgrp: :session; ph: pipes, -1 none */
 #define NKIDS 256
 static kid KIDS[NKIDS];
+
+/* SIGTERM/SIGHUP/SIGINT of this host, and a normal exit after the guest: stop every child the proc family started
+ * (a :session child's whole process group — launch.py killed its group so eve's thread servers go with bb). first,
+ * then last if it differs (SIGINT then SIGKILL). Async-signal-safe. */
+static void proc_signal_kids(int first, int last) {
+  for (int i = 0; i < NKIDS; i++) {
+    pid_t p = KIDS[i].pid;
+    if (!p) continue;
+    if (KIDS[i].pgrp) killpg(p, first);
+    else kill(p, first);
+  }
+  if (last && last != first)
+    for (int i = 0; i < NKIDS; i++) {
+      pid_t p = KIDS[i].pid;
+      if (!p) continue;
+      if (KIDS[i].pgrp) killpg(p, last);
+      else kill(p, last);
+    }
+}
 static int KID_NEXT = 1;
 
 static int tmpfd(void) {
@@ -348,6 +369,7 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
   for (int s = 0; s < 3; s++) fds[s] = keeps[s] = -1;
   for (int s = 0; s < 3 && ok; s++) ok = stream_fd(opts, s, &fds[s], &caps[s], &keeps[s], piped, why, whyn);
   pid_t pid = -1;
+  int session = 0;
   if (ok) {
     posix_spawn_file_actions_t fa;
     posix_spawn_file_actions_init(&fa);
@@ -371,7 +393,14 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
       sigaddset(&all, (int[]) {SIGPIPE, SIGINT, SIGQUIT, SIGTERM, SIGHUP, SIGTSTP, SIGCONT, SIGWINCH}[k]);
     posix_spawnattr_setsigmask(&sa, &none);
     posix_spawnattr_setsigdefault(&sa, &all);
-    posix_spawnattr_setflags(&sa, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF);
+    short saflags = POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF;
+    jv *ses = jget(opts, "session");
+    if (ses && ((ses->t == J_BOOL && ses->num) || (ses->t == J_NUM && ses->num))) {
+      session = 1;
+      saflags |= POSIX_SPAWN_SETPGROUP;
+      posix_spawnattr_setpgroup(&sa, 0);
+    }
+    posix_spawnattr_setflags(&sa, saflags);
     if (ok) {
       int r = posix_spawnp(&pid, av[0], &fa, &sa, av, ev);
       if (r != 0) { snprintf(why, whyn, "proc: %s: %s", av[0], strerror(r)); ok = 0; }
@@ -386,6 +415,7 @@ static int proc_start(jv *argv, jv *opts, kid *k, int piped, char *why, size_t w
   if (!ok) { for (int s = 0; s < 3; s++) if (keeps[s] >= 0) close(keeps[s]); return 0; }
   for (int s = 0; s < 3; s++) if (keeps[s] >= 0) k->ph[s] = sk_new_kind(keeps[s], 0, 0);
   k->pid = pid;
+  k->pgrp = session;
   k->out_fd = fds[1];
   k->err_fd = fds[2];
   return 1;
@@ -443,7 +473,9 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
     int sig = nargs > 1 && args[1].t == J_NUM ? (int) args[1].num : SIGKILL;
     for (int i = 0; i < NKIDS; i++)
       if (KIDS[i].pid && KIDS[i].id == want) {
-        if (kill(KIDS[i].pid, sig) != 0) { snprintf(why, sizeof why, "proc: kill: %s", strerror(errno)); answer_error(rid, why); return; }
+        if ((KIDS[i].pgrp ? killpg(KIDS[i].pid, sig) : kill(KIDS[i].pid, sig)) != 0) {
+          snprintf(why, sizeof why, "proc: kill: %s", strerror(errno)); answer_error(rid, why); return;
+        }
         answer_value(rid, "true");
         return;
       }

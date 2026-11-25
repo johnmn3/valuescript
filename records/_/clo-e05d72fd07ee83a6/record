@@ -1,11 +1,45 @@
 vs-record 1
 name clo-e05d72fd07ee83a6
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
-module clo-e05d72fd07ee83a6 clo-e05d72fd07ee83a6.wasm sha256:2231e121aa1b7aebe76bf35b320bd3821b4729c1c8ae8059cd8feda151df4280 528 kind=1 cid=clo-e05d72fd07ee83a6 capc=0 argc=1 arity=65
+span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+module clo-e05d72fd07ee83a6 clo-e05d72fd07ee83a6.wasm sha256:141888fb993936dffbfb9918ae86aff6d6bae1fc6d7c890776b3514bf9651d6f 4362 kind=1 cid=clo-e05d72fd07ee83a6 capc=0 argc=1 arity=65
 leaf clo-e05d72fd07ee83a6 0 "\x02:ctx"
 leaf clo-e05d72fd07ee83a6 1 "vs.core/prog-h-raw-get"
 leaf clo-e05d72fd07ee83a6 2 "\x02:off"
-leaf clo-e05d72fd07ee83a6 3 "eve.flat.chunk/elem-count"
-layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+leaf clo-e05d72fd07ee83a6 3 "vs.core/num-long"
+leaf clo-e05d72fd07ee83a6 4 "\x02:vs-lay--1363630886"
+leaf clo-e05d72fd07ee83a6 5 "vs.core/rt-slot-ref"
+leaf clo-e05d72fd07ee83a6 6 "\x02:b"
+leaf clo-e05d72fd07ee83a6 7 "vs.core/rt-field"
+leaf clo-e05d72fd07ee83a6 8 "vs.core/rt-scope-open-mark"
+leaf clo-e05d72fd07ee83a6 9 "vs.core/rt-lng-bits"
+leaf clo-e05d72fd07ee83a6 10 "vs.core/num-int"
+leaf clo-e05d72fd07ee83a6 11 "vs.core/num-double"
+leaf clo-e05d72fd07ee83a6 12 "aget"
+leaf clo-e05d72fd07ee83a6 13 "vs.core/num-ulong"
+leaf clo-e05d72fd07ee83a6 14 "=="
+leaf clo-e05d72fd07ee83a6 15 "vs.core/num-inc"
+leaf clo-e05d72fd07ee83a6 16 "eve.flat-io/varint"
+leaf clo-e05d72fd07ee83a6 17 "nth"
+leaf clo-e05d72fd07ee83a6 18 "\x02:wide?"
+leaf clo-e05d72fd07ee83a6 19 "eve.flat.chunk/parse-column"
+leaf clo-e05d72fd07ee83a6 20 "\x02:n"
+leaf clo-e05d72fd07ee83a6 21 "get"
+leaf clo-e05d72fd07ee83a6 22 "first"
+leaf clo-e05d72fd07ee83a6 23 "\x02:plans"
+leaf clo-e05d72fd07ee83a6 24 "deref"
+leaf clo-e05d72fd07ee83a6 25 "eve.flat.chunk/batch-parts*"
+leaf clo-e05d72fd07ee83a6 26 "vs.core/rt-win-open"
+leaf clo-e05d72fd07ee83a6 27 "vs.core/rt-win-q1"
+leaf clo-e05d72fd07ee83a6 28 "vs.core/rt-win-q2"
+leaf clo-e05d72fd07ee83a6 29 "assoc"
+leaf clo-e05d72fd07ee83a6 30 "lookup-value"
+leaf clo-e05d72fd07ee83a6 31 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-e05d72fd07ee83a6 32 "flat chunk: not a sequential node"
+leaf clo-e05d72fd07ee83a6 33 "\x02:tag"
+leaf clo-e05d72fd07ee83a6 34 "\x02:offset"
+leaf clo-e05d72fd07ee83a6 35 "vs.core/rt-kvmap-own"
+leaf clo-e05d72fd07ee83a6 36 "ex-info"
+leaf clo-e05d72fd07ee83a6 37 "throw-error"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

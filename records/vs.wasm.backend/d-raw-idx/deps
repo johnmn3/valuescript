@@ -1,0 +1,9 @@
+=
+vs.compiler-utils/dsl-list2
+vs.jit-wasm/ir-lit-int
+vs.macros/cond-core
+vs.macros/defn-core
+vs.wasm.backend/d-aidx
+vs.wasm.backend/d-emit-rung
+vs.wasm.backend/int-form
+vs.wasm.backend/lsym

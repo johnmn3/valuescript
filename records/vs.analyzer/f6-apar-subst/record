@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-apar-subst
 source src/vs/analyzer.vs
-span sha256:5829c36b0f421c944e7d750b9fcf6f8119e1576bb0aa5bf62daa1526fc804385 2113
-module fn fn.wasm sha256:a36284ba5cc9c1f736eca19e9fd611f9600be7e8c6e2bd2c0a8f232a8670ffbd 5577 kind=1
+span sha256:16883ecf415a4acb0015065551e123e53d3018e57cafc174259cd9748f34c466 2636
+module fn fn.wasm sha256:33dcc4f8ae54d410af84464f6aea83ace63c6b01b21a07c89071cc04187f65d7 7655 kind=1
 leaf fn 0 "vs.analyzer/f6-direct-head"
 leaf fn 1 "js-nth"
 leaf fn 2 "form-count"
@@ -10,25 +10,30 @@ leaf fn 3 "quote"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.analyzer/accumulator-2"
 leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "greater-than"
-leaf fn 8 "reduce"
-leaf fn 9 "transduce"
-leaf fn 10 "vs.analyzer/reader-accum-new"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.macros/f6-stage-recipe"
-leaf fn 14 "\x02:stateless"
-leaf fn 15 "->>"
-leaf fn 16 "->"
-leaf fn 17 "fn"
-leaf fn 18 "fn*"
-leaf fn 19 "defn"
-leaf fn 20 "defn-"
-leaf fn 21 "let"
-leaf fn 22 "let*"
-leaf fn 23 "loop"
-leaf fn 24 "binding"
-leaf fn 25 "vs.analyzer/f6-apar-subst-children"
+leaf fn 7 "partition-all"
+leaf fn 8 "split-lines"
+leaf fn 9 "vs.analyzer/accumulator-3"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "greater-than"
+leaf fn 12 "reduce"
+leaf fn 13 "transduce"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.macros/f6-stage-recipe"
+leaf fn 17 "\x02:stateless"
+leaf fn 18 "->>"
+leaf fn 19 "->"
+leaf fn 20 "fn"
+leaf fn 21 "fn*"
+leaf fn 22 "defn"
+leaf fn 23 "defn-"
+leaf fn 24 "let"
+leaf fn 25 "let*"
+leaf fn 26 "loop"
+leaf fn 27 "binding"
+leaf fn 28 "vs.analyzer/f6-apar-subst-children"
 inline vs.analyzer/f6-apar-drop-last
+inline vs.analyzer/f6-apar-lines-form?
+inline vs.analyzer/f6-direct-l3
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185,d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d,57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

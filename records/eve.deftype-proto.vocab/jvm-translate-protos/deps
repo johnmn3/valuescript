@@ -32,7 +32,6 @@ ex-info
 first
 get
 group-by
-hash-set
 into
 keep-indexed
 lazy-seq*

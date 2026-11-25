@@ -1,0 +1,15 @@
+vs.jit-wasm/-wcoff
+vs.jit-wasm/w5-emit-acc-test
+vs.jit-wasm/w5-emit-aidx
+vs.jit-wasm/w5-emit-aidx-ok
+vs.jit-wasm/w5-emit-dcall
+vs.jit-wasm/wu-fi-d2
+vs.jit.wasm-builder/i32-add
+vs.jit.wasm-builder/i32-const
+vs.jit.wasm-builder/i32-load
+vs.jit.wasm-builder/i32-shl
+vs.jit.wasm-builder/if-result-i32
+vs.jit.wasm-builder/local-get
+vs.jit.wasm-builder/wasm-buffer-else
+vs.jit.wasm-builder/wasm-buffer-end
+vs.macros/defn-core

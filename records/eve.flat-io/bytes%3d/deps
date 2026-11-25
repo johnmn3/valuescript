@@ -1,12 +1,13 @@
 ==
+alength
 clojure.core/merge
 eve.flat-io/hb
-eve.flat-io/hlen
 eve.flat-io/u8
 list
 vs.core/num-add
 vs.core/num-inc
 vs.core/num-le
+vs.core/num-long
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

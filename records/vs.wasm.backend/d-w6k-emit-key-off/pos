@@ -4,7 +4,7 @@ b0+60 2 4 11 4 21 vs.wasm.backend/w6k-s
 b0+92 2 4 3 37 123
 b0+94 2 5 13 5 63
 b0+98 2 4 3 37 123
-b0+100 2 -17 28 -17 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+b0+100 2 6 5 37 122
 b0+102 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 b0+154 2 7 11 37 121
 b0+156 2 7 16 7 44
@@ -64,14 +64,12 @@ b0+4817 2 24 81 24 97
 b0+4823 2 24 56 24 98 vs.wasm.backend/call-fi
 b0+4893 2 25 56 37 112
 b0+4895 2 25 61 25 93 vs.wasm.backend/d-w6k-emit-lo-eq
-b0+4915 2 -83 16 -83 32
-b0+4931 2 25 61 25 93 vs.wasm.backend/d-w6k-emit-lo-eq
 b0+5365 2 26 73 26 85
 b0+5399 2 26 61 26 103 vs.wasm.backend/call-fi
 b0+5401 2 26 86 26 102
 b0+5407 2 26 61 26 103 vs.wasm.backend/call-fi
 b0+5477 2 29 61 37 111
-b0+5479 2 -63 14 -63 51
+b0+5479 2 29 66 29 97 vs.wasm.backend/d-w6k-emit-lo-eq
 b0+5957 2 30 78 30 90
 b0+5991 2 30 66 30 108 vs.wasm.backend/call-fi
 b0+5994 2 30 91 30 107
@@ -80,8 +78,6 @@ b0+6073 2 31 66 37 110
 b0+6075 2 31 71 33 110
 b0+6077 2 32 77 32 170
 b0+6079 2 32 104 32 136 vs.wasm.backend/d-w6k-emit-lo-eq
-b0+6083 2 -64 15 -64 57
-b0+6093 2 32 104 32 136 vs.wasm.backend/d-w6k-emit-lo-eq
 b0+6557 2 32 137 32 169 vs.wasm.backend/d-w6k-emit-lo-eq
 b0+7035 2 32 77 32 170
 b0+7039 2 33 77 33 109 vs.wasm.backend/d-w6k-emit-lo-eq
@@ -110,9 +106,5 @@ b0+7785 2 11 26 37 118
 b0+7787 2 9 21 37 119
 b0+7789 2 8 16 37 120
 b0+7791 2 7 11 37 121
-b0+7793 2 -17 28 -17 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+b0+7793 2 6 5 37 122
 b0+7797 0 0 0 0 0
-== clo-2deca1a0c7259aaf
-vs-pos 1 relative
-b0+5 2 29 61 37 111
-b0+29 0 0 0 0 0

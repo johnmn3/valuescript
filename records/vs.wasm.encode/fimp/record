@@ -2,20 +2,19 @@ vs-record 1
 name vs.wasm.encode/fimp
 source src/vs/wasm/encode.vs
 span sha256:d9a59e4d42ff2f1f2356d028e33ca740ed9d7a8c0eb0f7337815d347ed4e1eed 100
-module fn fn.wasm sha256:bccf23fdaca7c3521d6862d13486f2ff6baca065c4a3c0fa3fa8ee114a09cc5d 1094 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "vs.wasm.encode/name-bytes"
-leaf fn 2 "vs.wasm.encode/od-byte-state"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "second"
-leaf fn 6 "aget"
-leaf fn 7 "vs.wasm.encode/od-uleb"
-leaf fn 8 "count"
-leaf fn 9 "nth"
-leaf fn 10 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 11 "vs.wasm.encode/__vs-rt-strput"
+module fn fn.wasm sha256:00c6f45e9c5719aff9d5ee71c4752074559e7cccbffdcd3cc8f640c89aeb67b5 1060 kind=1
+leaf fn 0 "vs.wasm.encode/name-bytes"
+leaf fn 1 "vs.wasm.encode/od-byte-state"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "second"
+leaf fn 5 "aget"
+leaf fn 6 "vs.wasm.encode/od-uleb"
+leaf fn 7 "count"
+leaf fn 8 "nth"
+leaf fn 9 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 10 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

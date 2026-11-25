@@ -1,11 +1,11 @@
 +
 <
 =
-js/kr.runtime_cas_BANG
 vs.core/prog-h-state-cap-exhausted
 vs.core/prog-h-state-notify
 vs.core/prog-h-state-take
 vs.core/prog-h-state-validate
+vs.core/rt-atom-cas-id!
 vs.core/rt-atom-mark!
 vs.core/rt-atom-retire!
 vs.macros/defn-core

@@ -1,8 +1,0 @@
-vs-record 1
-name clo-53120d3c8125cd0b
-source vendor/eve/src/eve/fsync.cljc
-span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
-module clo-53120d3c8125cd0b clo-53120d3c8125cd0b.wasm sha256:08a0cc18ac441dd00adcf9a3e67c4ca3ff43e35d8ee08b97f4d6bf5bc4c0d883 630 kind=1 cid=clo-53120d3c8125cd0b capc=1 argc=1 arity=66
-leaf clo-53120d3c8125cd0b 0 "vs.core/num-ge"
-layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

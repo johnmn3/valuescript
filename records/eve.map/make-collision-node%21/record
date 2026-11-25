@@ -3,7 +3,7 @@ name eve.map/make-collision-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:8e11a2cb8e9903bd49e31127ff5bb07c1f971c79ebe139fbb35a6f8160080238 608
 module meta meta.wasm sha256:ed1bfc3583b59096efb46e360685a9cc1f42f8487b88070a10d2bf8a8f069493 1003 kind=0
-module fn fn.wasm sha256:2ee4a443087cb96d76d0c301b79fde6bfe19c753eb6a30599ea1f5001cb9848e 15310 kind=1 arity=67
+module fn fn.wasm sha256:50576839b3e8407248750c1bf45773eebba555de5fe1a968f934c1556848bf66 15292 kind=1 arity=67
 leaf meta 0 "eve.map/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

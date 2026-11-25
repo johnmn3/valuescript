@@ -1,0 +1,12 @@
+== cp17
+before   live c3 c4 c5 c14 [8627 1510 293 23] epoch 941 min-safe 941
+matgen x1 live [31589 1522 298 25] epoch 968 min-safe 968
+matmul   live [3429694 1545 303 25] epoch 970 min-safe 970
+-14.126666656790121
+PEAK wall=14.95 maxrss_mb=304 rc=0
+== probe
+before   live c3 c4 c5 c14 [8630 1520 297 24] epoch 953 min-safe 953
+matgen x1 live [31592 1532 304 35] epoch 980 min-safe 980
+matmul   live [3429697 1555 309 1366] epoch 982 min-safe 982
+-14.126666656790121
+PEAK wall=16.54 maxrss_mb=316 rc=0

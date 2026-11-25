@@ -17853,7 +17853,10 @@
      ;; f sets a global as another live body would — the image's candidates are the globals only `_start` sets — unless f is
      ;; the driver or one of THE BOOT SNAPSHOT's own bodies (vs_boot's relocations, vs_restore's reload of every global:
      ;; $lk_mesh_snap appends them before the walk, transform.py's split after its image). MEASURED before (P8, every
-     ;; check-mesh-link program): those two marked every candidate, so the link's image_globals read 0 (hello: transform 910)
+     ;; check-mesh-link program): those two marked every candidate, so the link's image_globals read 0 (hello: transform 910);
+     ;; and (streams 2/3/7's probe pair over d5862b0a49, D4's 3314983067 in) a mesh link's sidecar read "image_globals": 0
+     ;; against CP17's 1,237: workers adopted none of main's globals and a core fn value invoked on a worker tripped —
+     ;; (pmap inc …), (fold 50 + + …), vanilla 1BRC on the mesh (RUN-TRIP form 17 / worker trapped)
      (wasm/defn- lk_mesh_other_setter {:raw-memory true} [M f drv]
        (wasm/bit-and (wasm/bit-and (wasm/not= f drv) (wasm/not= f (wasm/i32-load M :offset 64)))
                      (wasm/bit-and (wasm/not= f (wasm/i32-load M :offset 68)) (wasm/not= f (wasm/i32-load M :offset 72)))))

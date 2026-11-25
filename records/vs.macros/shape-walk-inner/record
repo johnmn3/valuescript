@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/shape-walk-inner
 source src/vs/macros.vs
 span sha256:e09ead6fd41413296b1c87cfa013217f929a44bd1f8202012e123322c1f24592 1946
-module fn fn.wasm sha256:6c699b22969093e85622dbda312275c8321b1bc7747bf8d4d455c0abe355947b 10355 kind=1
+module fn fn.wasm sha256:d0b42a65d25cfddcdde73fb7e26db16f193bc84944704fcd002afc6118b68b53 10665 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.macros/-defined?"
 leaf fn 2 "fn?"
@@ -19,30 +19,31 @@ leaf fn 12 "vs.macros/shape-walk"
 leaf fn 13 "vs.macros/-form-conj"
 leaf fn 14 "vs.macros/-re-tag"
 leaf fn 15 "_meta"
-leaf fn 16 "aget"
-leaf fn 17 ""
-leaf fn 18 "vs.macros/-copy-meta"
-leaf fn 19 "no-fuse"
-leaf fn 20 "auto-explain"
-leaf fn 21 "quote"
-leaf fn 22 "vs.reader-host/sym"
-leaf fn 23 "vs.form-runtime/makeList"
-leaf fn 24 "defn"
-leaf fn 25 "defn-"
-leaf fn 26 "vs.macros/shape-walk-defn-arm"
-leaf fn 27 "def"
-leaf fn 28 "vs.macros/shape-walk-def-arm"
-leaf fn 29 "fn"
-leaf fn 30 "fn*"
-leaf fn 31 "vs.macros/shape-walk-fn-arm"
-leaf fn 32 "let"
-leaf fn 33 "loop"
-leaf fn 34 "binding"
-leaf fn 35 "doseq"
-leaf fn 36 "dotimes"
-leaf fn 37 "for"
-leaf fn 38 "vs.macros/shape-walk-binding-arm"
-leaf fn 39 "vs.macros/shape-walk-default-arm"
+leaf fn 16 "vs.core/num-double"
+leaf fn 17 "aget"
+leaf fn 18 ""
+leaf fn 19 "vs.macros/-copy-meta"
+leaf fn 20 "no-fuse"
+leaf fn 21 "auto-explain"
+leaf fn 22 "quote"
+leaf fn 23 "vs.reader-host/sym"
+leaf fn 24 "vs.form-runtime/makeList"
+leaf fn 25 "defn"
+leaf fn 26 "defn-"
+leaf fn 27 "vs.macros/shape-walk-defn-arm"
+leaf fn 28 "def"
+leaf fn 29 "vs.macros/shape-walk-def-arm"
+leaf fn 30 "fn"
+leaf fn 31 "fn*"
+leaf fn 32 "vs.macros/shape-walk-fn-arm"
+leaf fn 33 "let"
+leaf fn 34 "loop"
+leaf fn 35 "binding"
+leaf fn 36 "doseq"
+leaf fn 37 "dotimes"
+leaf fn 38 "for"
+leaf fn 39 "vs.macros/shape-walk-binding-arm"
+leaf fn 40 "vs.macros/shape-walk-default-arm"
 inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-list2
@@ -52,4 +53,4 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

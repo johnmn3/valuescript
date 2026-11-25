@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--eval--1
 source src/vs/core.vs
 span sha256:70589a18e8cc35fe19d8bd23fd14350350c4851551cebecd79ae900305c6ba79 70
-module fn fn.wasm sha256:84f3bc4a895a37dff4bfe0cb71e58d7970092ea09fff7ca2a422509c064bb382 873 kind=1
+module fn fn.wasm sha256:7a25b4f0619c7988ac4ab51903ccbbc982b7b933f9a7049bd7729cfe84debcc3 835 kind=1
 leaf fn 0 " vs-repl"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -15,9 +15,8 @@ leaf fn 8 "java.lang.UnsupportedOperationException"
 leaf fn 9 "vs.core/rt-passoc"
 leaf fn 10 "\x02:message"
 leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/prog-h-undefer-all!"
-leaf fn 13 "\x02:eval"
-leaf fn 14 "vs.core/rt-call2"
+leaf fn 12 "\x02:eval"
+leaf fn 13 "vs.core/rt-call2"
 inline vs.core/prog-h-repl
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

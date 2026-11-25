@@ -3,9 +3,7 @@ clojure.core/nth
 eve.atom/cas-backoff!
 eve.atom/notify-watchers!
 eve.atom/swap-attempt!
-eve.atom/swap-attempt-vals!
 eve.atom/try-flush-retires!
-eve.atom/watched?
 eve.atom/with-domain-write
 eve.deftype-proto.data/ATOM_SLOT_PTR_OFFSET
 eve.deftype-proto.data/MAX_SWAP_RETRIES
@@ -24,8 +22,6 @@ vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.interop/java-str
-vs.macros/and-core
 vs.macros/case-core
-vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-core

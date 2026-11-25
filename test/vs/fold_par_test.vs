@@ -188,8 +188,12 @@
              (s1-serial s1-lines))
            (with-redefs [add-row (fn [acc _] acc)]
              (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
+    ;; fold-chunk redefined: the form as written, kept unfused, is the expectation. s1-serial inlines its own reduce
+    ;; and never calls fold-chunk, so it is no copy of the written form under this redefinition. MEASURED on JVM
+    ;; Clojure 1.12.0 (2026-11-24, stream 2): (s1-serial s1-lines) under it is the 7-station map, the site is {} — the
+    ;; row as it stood was false on the JVM; a pair that answered it true ignored the with-redefs at the site.
     (is (= (with-redefs [fold-chunk (fn [_] {})]
-             (s1-serial s1-lines))
+             (no-fuse (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines)))))
            (with-redefs [fold-chunk (fn [_] {})]
              (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines))))))
     (is (= (with-redefs [merge-stats (fn [m1 _] m1)]

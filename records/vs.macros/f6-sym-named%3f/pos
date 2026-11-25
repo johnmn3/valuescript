@@ -1,28 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -23 72 -23 87
-b0+148 2 -35 55 -35 115 vs.macros/-list2
-b0+150 2 -24 18 -24 44 vs.macros/-val-eq
-b0+160 2 -35 55 -35 115 vs.macros/-list2
-b0+171 2 -23 72 -23 87
-b0+263 2 -21 86 -21 100
-b0+267 2 -23 72 -23 87
+b0+11 2 2 7 2 24 vs.macros/sym-named?
 b0+475 2 2 3 2 76 or
-b0+505 2 -19 49 -18 149 vs.macros/-acc-push
-b0+557 2 2 3 2 76 or
 b0+564 2 2 36 2 74
-b0+572 2 -29 24 -29 35 vs.macros/-sym
-b0+574 2 -35 22 -32 69 vs.macros/-list3
-b0+590 2 -23 24 -23 36 vs.macros/-sym
-b0+592 2 -21 22 -21 34 vs.macros/-sym
-b0+594 2 -23 24 -23 36 vs.macros/-sym
-b0+603 2 -35 22 -32 69 vs.macros/-list3
-b0+752 2 -24 18 -24 44 vs.macros/-val-eq
-b0+757 2 -21 54 -21 69
-b0+764 2 -35 22 -32 69 vs.macros/-list3
-b0+808 2 -25 13 -25 26 vs.macros/-f1-t
-b0+812 2 -35 22 -32 69 vs.macros/-list3
-b0+848 2 -19 13 -17 144
-b0+853 2 -35 22 -32 69 vs.macros/-list3
+b0+572 2 2 25 2 75 vs.macros/-val-eq
 b0+872 2 2 3 2 76 or
 b0+873 0 0 0 0 0

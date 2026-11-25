@@ -53,11 +53,8 @@ b0+1592 0 0 0 0 0
 vs-pos 1 relative
 b0+11 2 16 41 16 81 vs.core/prog--mapv
 b0+23 2 4 5 23 16
-b0+29 2 2 3 23 17
 b0+35 0 0 0 0 0
 == clo-bc3fcc8170d029e0
 vs-pos 1 relative
-b0+47 2 2 3 23 17
-b0+80 0 0 0 0 0
 b0+108 2 15 7 15 22
 b0+167 0 0 0 0 0

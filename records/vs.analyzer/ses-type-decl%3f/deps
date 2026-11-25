@@ -1,0 +1,9 @@
+nil?
+vs.analyzer-scope/nsc-registered
+vs.analyzer/cljs-lowering?
+vs.analyzer/cljs-type-form?
+vs.analyzer/java-type-part
+vs.core/prog-h-load-ns
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

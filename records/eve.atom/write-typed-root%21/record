@@ -3,7 +3,7 @@ name eve.atom/write-typed-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3cb357db6ef841a9d3277f7c979239890b4dafabdd258ecbae1c9fa19a79a97d 400
 module meta meta.wasm sha256:6099be4b30e3d146ed4cc5a2c2ac8d5457b08c957b0372f9d361e1a47bed234d 994 kind=0
-module fn fn.wasm sha256:df508163022f477cfd42df5a631b67701498522f1f8a34fd0f7e12783d1e2722 9463 kind=1 arity=66
+module fn fn.wasm sha256:0f0618d37c6908bdf972df1584e44c79032ed1d451061cb3c45862491bf5c95e 10159 kind=1 arity=66
 leaf meta 0 "eve.atom/write-typed-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,13 +59,14 @@ leaf fn 33 "vs.core/num-add"
 leaf fn 34 "mmap/i32"
 leaf fn 35 "vs.core/rt-scope-open-mark"
 leaf fn 36 "vs.core/num-lt"
-leaf fn 37 "aget"
-leaf fn 38 "mmap/u8!"
-leaf fn 39 "vs.core/num-inc"
-leaf fn 40 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 37 "vs.core/num-double"
+leaf fn 38 "aget"
+leaf fn 39 "mmap/u8!"
+leaf fn 40 "vs.core/num-inc"
+leaf fn 41 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.array/write-host-array!
 inline eve.deftype-proto.data/-backing-array
 inline eve.deftype-proto.data/-backing-subtype
 inline eve.encoding/host-array?
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

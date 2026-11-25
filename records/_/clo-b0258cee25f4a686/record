@@ -1,9 +1,0 @@
-vs-record 1
-name clo-b0258cee25f4a686
-source vendor/eve/src/eve/bin.cljc
-span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
-module clo-b0258cee25f4a686 clo-b0258cee25f4a686.wasm sha256:55fcc8bb772758afd210dc366b1e4558d39f7a7fcf81dde1be88bc33ef7df7f0 468 kind=1 cid=clo-b0258cee25f4a686 capc=0 argc=1 arity=65
-leaf clo-b0258cee25f4a686 0 "\x02:n"
-leaf clo-b0258cee25f4a686 1 "vs.core/prog-h-raw-get"
-layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

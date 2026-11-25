@@ -602,7 +602,9 @@
   ([argv opts] (-proc-end (value! [:proc :run (vec argv) (-proc-opts opts)]))))
 
 (defn proc-spawn
-  "starts `argv` as proc-run would and returns at once: the child's id, for proc-wait"
+  "starts `argv` as proc-run would and returns at once: the child's id, for proc-wait.
+   `opts` as proc-run, plus :session true — the child is a new process group (launch.py's
+   start_new_session); proc-kill and a SIGTERM/SIGHUP/SIGINT of this host reach the group."
   ([argv] (proc-spawn argv {}))
   ([argv opts] (long (get (value! [:proc :spawn (vec argv) (-proc-opts opts)]) "id"))))
 

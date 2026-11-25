@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-holds?
 source src/vs/jit_wasm.vs
-span sha256:783a7d688086b6c4ccb295207e424cfe7d79d5c53c5d28df81df6974eb199ba1 2615
-module fn fn.wasm sha256:0b2faa35f58f2c920b0e37b93de39197d35ea6fe4211961afef92b6222f20f50 7386 kind=1
+span sha256:dca44bc981d0c5c24b6872a710979da5f16574b3e10561492a020c342005d3ab 2996
+module fn fn.wasm sha256:d4abb25984904337009b1162e2197411a8b3aec9c9f371851a8ba1c6af715dc7 7476 kind=1
 module clo-df1ad76f8e2e9441 clo-df1ad76f8e2e9441.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-df1ad76f8e2e9441 capc=0 argc=1
 module clo-c0c627b4f3330edc clo-c0c627b4f3330edc.wasm sha256:4a34caea1823406b32c33cd5c15bfd988e67c46c019d6d695bad5829f0c41a3f 587 kind=1 cid=clo-c0c627b4f3330edc capc=4 argc=1
 module clo-e74bbed7586eadce clo-e74bbed7586eadce.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-e74bbed7586eadce capc=1 argc=1
@@ -10,8 +10,7 @@ module clo-e323bfbae6b3364b clo-e323bfbae6b3364b.wasm sha256:ab64c131f43cc7abe7f
 module clo-6da90e27d476ba45 clo-6da90e27d476ba45.wasm sha256:116244e4efb981882239aecc77ebf7e66a331e3159752c16432fcaaa2650144c 993 kind=1 cid=clo-6da90e27d476ba45 capc=3 argc=1
 module clo-7def8113ae39fbb2 clo-7def8113ae39fbb2.wasm sha256:f8a33c2c0687611543be81849e7dd2c135ff30e3902556e0bff7e9a5f0e61d08 470 kind=1 cid=clo-7def8113ae39fbb2 capc=2 argc=1
 module clo-042b8864686844cd clo-042b8864686844cd.wasm sha256:8d54a68e61f968879f6a7cf465f095788126e9fad5ae2665d1f09cf9966310c4 450 kind=1 cid=clo-042b8864686844cd capc=0 argc=1
-module clo-db3bec83978e7426 clo-db3bec83978e7426.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-db3bec83978e7426 capc=1 argc=1
-module clo-466990154c587acd clo-466990154c587acd.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-466990154c587acd capc=1 argc=1
+module clo-12f2269ee588039b clo-12f2269ee588039b.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-12f2269ee588039b capc=1 argc=1
 module clo-0a53dd77299fcc3a clo-0a53dd77299fcc3a.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-0a53dd77299fcc3a capc=1 argc=1
 module clo-afb152e8fff2a67b clo-afb152e8fff2a67b.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-afb152e8fff2a67b capc=1 argc=1
 module clo-d8e4dd46b6005094 clo-d8e4dd46b6005094.wasm sha256:a22e867896c50fef7e4c01c035ff85181316667c21f162716c8782fc6c32a86a 356 kind=1 cid=clo-d8e4dd46b6005094 capc=1 argc=1
@@ -40,8 +39,8 @@ leaf fn 20 "greater-or-equal"
 leaf fn 21 "+"
 leaf fn 22 "*"
 leaf fn 23 "clo-6da90e27d476ba45"
-leaf fn 24 "clo-db3bec83978e7426"
-leaf fn 25 "clo-466990154c587acd"
+leaf fn 24 "fn"
+leaf fn 25 "clo-12f2269ee588039b"
 leaf fn 26 "clo-0a53dd77299fcc3a"
 leaf fn 27 "clo-afb152e8fff2a67b"
 leaf fn 28 "bindings"
@@ -66,9 +65,7 @@ leaf clo-6da90e27d476ba45 4 "vs.jit-wasm/w5-holds?"
 leaf clo-7def8113ae39fbb2 0 "args"
 leaf clo-7def8113ae39fbb2 1 "vs.jit-wasm/ir-get"
 leaf clo-042b8864686844cd 0 "vs.jit-wasm/w5-rel-free?"
-leaf clo-db3bec83978e7426 0 "args"
-leaf clo-db3bec83978e7426 1 "vs.jit-wasm/ir-get"
-leaf clo-466990154c587acd 0 "vs.jit-wasm/w5-holds?"
+leaf clo-12f2269ee588039b 0 "vs.jit-wasm/w5-holds?"
 leaf clo-0a53dd77299fcc3a 0 "bindings"
 leaf clo-0a53dd77299fcc3a 1 "vs.jit-wasm/ir-get"
 leaf clo-afb152e8fff2a67b 0 "vs.jit-wasm/w5-holds?"
@@ -89,4 +86,4 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-any-n?
 inline vs.jit-wasm/w5-num-consumer?
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -3,13 +3,13 @@ vs-pos 1 relative
 b0+15 2 2 13 2 29 vs.jit-wasm/w5-hold-fi
 b0+103 2 2 9 2 32
 b0+107 2 5 3 6 79 when
-b0+109 2 -1 27 -1 100 when
+b0+109 2 3 5 3 85
 b0+113 2 3 29 3 80
 b0+115 2 3 48 3 69 vs.jit-wasm/w5-hold-loop-id
 b0+320 2 3 29 3 80
 b0+367 2 3 70 3 79 vs.jit-wasm/-vempty
 b0+830 2 3 29 3 80
-b0+834 2 -1 27 -1 100 when
+b0+834 2 3 5 3 85
 b0+840 2 5 3 6 79 when
 b0+843 2 5 9 5 27
 b0+931 2 5 3 6 79 when

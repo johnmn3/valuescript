@@ -39,48 +39,48 @@ the direction and the provider's layer: `↓` below, `→` the same layer, `↑`
 `const` a bake-time constant. The block is `scripts/check-import-dag --table`, and the gate fails when the page
 differs from it; after an edge changes, `--write-doc` rewrites the block.
 
+<!-- dprint-ignore-start -->
 <!-- check-import-dag --table: begin -->
-
-| layer | module                | namespace                                                  | resolves to                                                              |       |
-| ----: | --------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ | ----- |
-|     1 | `kernel.wasm`         | `env`                                                      | the memory                                                               | ↓ 0   |
-|     2 | `runtime.wasm`        | `env`                                                      | the memory                                                               | ↓ 0   |
-|     2 | `runtime.wasm`        | `alloc` `atom` `eve` `hamt` `kernel` `list` `string` `vec` | `kernel.wasm`, by name                                                   | ↓ 1   |
-|     2 | `runtime.wasm`        | `host`                                                     | the host: no body of the cut may reach it                                | host  |
-|     3 | `slab-io.wat`         | `env`                                                      | the memory                                                               | ↓ 0   |
-|     3 | `slab-io.wat`         | `kernel`                                                   | `kernel.wasm`                                                            | ↓ 1   |
-|     3 | `vars.wat`            | `env`                                                      | the memory                                                               | ↓ 0   |
-|     3 | `vars.wat`            | `kernel`                                                   | `kernel.wasm`                                                            | ↓ 1   |
-|     3 | `vars.wat`            | `runtime`                                                  | `runtime.wasm`                                                           | ↓ 2   |
-|     3 | `vars.wat`            | `closures`                                                 | `closures.wat`                                                           | → 3   |
-|     3 | `vars.wat`            | `program`                                                  | `program-runtime.wat`                                                    | → 3   |
-|     3 | `program-runtime.wat` | `env`                                                      | the memory                                                               | ↓ 0   |
-|     3 | `program-runtime.wat` | `kernel`                                                   | `kernel.wasm`                                                            | ↓ 1   |
-|     3 | `program-runtime.wat` | `runtime`                                                  | `runtime.wasm`                                                           | ↓ 2   |
-|     3 | `program-runtime.wat` | `closures`                                                 | `closures.wat`                                                           | → 3   |
-|     3 | `program-runtime.wat` | `vars`                                                     | `vars.wat`                                                               | → 3   |
-|     3 | `program-runtime.wat` | `wasi_snapshot_preview1`                                   | WASI                                                                     | host  |
-|     3 | `program-runtime.wat` | `bake`                                                     | bake-time constants: interned names' offsets                             | const |
-|     3 | `closures.wat`        | `env`                                                      | the memory                                                               | ↓ 0   |
-|     3 | `closures.wat`        | `kernel`                                                   | `kernel.wasm`                                                            | ↓ 1   |
-|     3 | `mesh.wat`            | `env`                                                      | the memory                                                               | ↓ 0   |
-|     3 | `mesh.wat`            | `kernel`                                                   | `kernel.wasm`                                                            | ↓ 1   |
-|     3 | `mesh.wat`            | `program`                                                  | `program-runtime.wat`                                                    | → 3   |
-|     3 | `mesh.wat`            | `link` `program`                                           | link stubs: bodies the bake synthesizes, THE LINK writes the mesh link's | const |
-|     5 | `boot.wat`            | `env`                                                      | the memory                                                               | ↓ 0   |
-|     5 | `boot.wat`            | `kernel`                                                   | `kernel.wasm`                                                            | ↓ 1   |
-|     5 | `boot.wat`            | `runtime`                                                  | `runtime.wasm`                                                           | ↓ 2   |
-|     5 | `boot.wat`            | `program`                                                  | `program-runtime.wat`                                                    | ↓ 3   |
-|     5 | `boot.wat`            | `vars`                                                     | `vars.wat`                                                               | ↓ 3   |
-|     5 | `boot.wat`            | `compiler`                                                 | corpus members, by name                                                  | ↓ 4   |
-|     5 | `boot.wat`            | `wasi_snapshot_preview1`                                   | WASI                                                                     | host  |
-|     5 | `boot.wat`            | `bake`                                                     | bake-time constants: interned names' offsets                             | const |
+| layer | module | namespace | resolves to | |
+|---:|---|---|---|---|
+| 1 | `kernel.wasm` | `env` | the memory | ↓ 0 |
+| 2 | `runtime.wasm` | `env` | the memory | ↓ 0 |
+| 2 | `runtime.wasm` | `alloc` `atom` `eve` `hamt` `kernel` `list` `string` `vec` | `kernel.wasm`, by name | ↓ 1 |
+| 2 | `runtime.wasm` | `host` | the host: no body of the cut may reach it | host |
+| 3 | `slab-io.wat` | `env` | the memory | ↓ 0 |
+| 3 | `slab-io.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 3 | `vars.wat` | `env` | the memory | ↓ 0 |
+| 3 | `vars.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 3 | `vars.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
+| 3 | `vars.wat` | `closures` | `closures.wat` | → 3 |
+| 3 | `vars.wat` | `program` | `program-runtime.wat` | → 3 |
+| 3 | `program-runtime.wat` | `env` | the memory | ↓ 0 |
+| 3 | `program-runtime.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 3 | `program-runtime.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
+| 3 | `program-runtime.wat` | `closures` | `closures.wat` | → 3 |
+| 3 | `program-runtime.wat` | `vars` | `vars.wat` | → 3 |
+| 3 | `program-runtime.wat` | `wasi_snapshot_preview1` | WASI | host |
+| 3 | `program-runtime.wat` | `bake` | bake-time constants: interned names' offsets | const |
+| 3 | `closures.wat` | `env` | the memory | ↓ 0 |
+| 3 | `closures.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 3 | `mesh.wat` | `env` | the memory | ↓ 0 |
+| 3 | `mesh.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 3 | `mesh.wat` | `program` | `program-runtime.wat` | → 3 |
+| 3 | `mesh.wat` | `link` `program` | link stubs: bodies the bake synthesizes, THE LINK writes the mesh link's | const |
+| 5 | `boot.wat` | `env` | the memory | ↓ 0 |
+| 5 | `boot.wat` | `kernel` | `kernel.wasm` | ↓ 1 |
+| 5 | `boot.wat` | `runtime` | `runtime.wasm` | ↓ 2 |
+| 5 | `boot.wat` | `program` | `program-runtime.wat` | ↓ 3 |
+| 5 | `boot.wat` | `vars` | `vars.wat` | ↓ 3 |
+| 5 | `boot.wat` | `compiler` | corpus members, by name | ↓ 4 |
+| 5 | `boot.wat` | `wasi_snapshot_preview1` | WASI | host |
+| 5 | `boot.wat` | `bake` | bake-time constants: interned names' offsets | const |
 
 The upward imports (0): none — no kernel WAT imports from the corpus, and `vs/.import-dag-upcalls` keeps no line.
 
 Inside layer 3: `vars` → `closures`, `program-runtime` · `program-runtime` → `closures`, `vars` · `mesh` → `program-runtime` — both ways: `program-runtime` ↔ `vars` · imported by none: `slab-io`, `mesh`.
-
 <!-- check-import-dag --table: end -->
+<!-- dprint-ignore-end -->
 
 The pair stands for the corpus. A generation's own records are linked by THE LINK over the cut's symbol table — each
 import becomes a member, a closure, an override, a runtime leg or a named trap stub (`docs/architecture.md`) — and

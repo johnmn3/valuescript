@@ -3,22 +3,16 @@ name java.lang.Object/string-hash__line-fold1
 source src/java/lang/Object.vs
 span sha256:7a9e370aedd3613f3d81fe5cc359dfea3716eeede7ee30b06137434fcf166ca5 419
 order 1000000
-module fn fn.wasm sha256:fb7da33b1645d8762fe796577e037f5d7ed67d232a6edd40a46eae8d23ad4044 2261 kind=1 arity=67
-leaf fn 0 "\x02:vs-lay-1981831716"
-leaf fn 1 "vs.core/rt-slot-ref"
-leaf fn 2 "\x02:leaf"
-leaf fn 3 "vs.core/rt-field"
-leaf fn 4 "\x02:hi"
-leaf fn 5 "\x02:lim"
-leaf fn 6 "vs.core/rt-addr"
-leaf fn 7 "long"
-leaf fn 8 "\x02:lo"
-leaf fn 9 "vs.core/rt-scan16"
-leaf fn 10 "mmap/u8"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.core/bw-view"
-leaf fn 13 "int"
-leaf fn 14 "reduced?"
-leaf fn 15 "unreduced"
+module fn fn.wasm sha256:ac78dfad826418ec00467a5878a17fdfa1b876f48e2d3ebc0b8ec278c2bc00a0 1689 kind=1 arity=67
+leaf fn 0 "nth"
+leaf fn 1 "long"
+leaf fn 2 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-scan16"
+leaf fn 4 "mmap/u8"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.core/bw-view"
+leaf fn 7 "int"
+leaf fn 8 "reduced?"
+leaf fn 9 "unreduced"
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

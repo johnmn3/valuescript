@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3oddp
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:840b505e94e8b92162d8b22601cc411444ea6e60167cf1414736c5a02adff170 74
-module kbody k1.body sha256:49b5e7401e031d0964005c0e2d8a6a506f3d08d518f74b429aeea954cb09c1e5 9 mode=k1
+module kbody k1.body sha256:f2f24bbe9ec0e2f5c0a56e98e5274c841688f8da69f3f101d7e127f6f21e04c7 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-odd?/1"
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-940f249393925965
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
+module clo-940f249393925965 clo-940f249393925965.wasm sha256:5ea876cc476b13a534c75fd90af2a6b4ff9a681d04f0008211ea1c9cf2d3fcc5 1440 kind=1 cid=clo-940f249393925965 capc=3 argc=1 arity=68
+leaf clo-940f249393925965 0 "clo-dd8c405fe9523d18"
+leaf clo-940f249393925965 1 "mapv"
+leaf clo-940f249393925965 2 "eve.flat.chunk/columnable-map-rows?"
+leaf clo-940f249393925965 3 "eve.flat.chunk/column-plan"
+leaf clo-940f249393925965 4 "eve.flat.chunk/write-batch!"
+leaf clo-940f249393925965 5 "wPos"
+leaf clo-940f249393925965 6 "vs.interop/invoke"
+leaf clo-940f249393925965 7 "wU8"
+leaf clo-940f249393925965 8 "wOff"
+leaf clo-940f249393925965 9 "eve.flat.chunk/write-column!"
+leaf clo-940f249393925965 10 "clo-592ff962042ef338"
+leaf clo-940f249393925965 11 "\x02:kind"
+leaf clo-940f249393925965 12 "zipmap"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

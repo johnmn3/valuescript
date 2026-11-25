@@ -3,7 +3,7 @@ name eve.hamt-util/merge-accs
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:77bb713193528b514cf71a4a311e1c2fc9286f676ffed7198e660153c7dec6fc 717
 module meta meta.wasm sha256:01c62dd9ad02269383e4862d0a91e23f2f13e9919712ed863253bbd0faf3c05e 827 kind=0
-module fn fn.wasm sha256:e279f9ce14f1cc51f46419ea36b2d17fcee4ad98a063cce904ee015cdc56a2d1 28349 kind=1 arity=67
+module fn fn.wasm sha256:2cecd9b443f8d5bfaabb2f8ae1ff62015c0dbb43a665fbc3113376bc2ee7bad0 34133 kind=1 arity=67
 leaf meta 0 "eve.hamt-util/merge-accs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,19 +27,20 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "eve.hamt-util/xxh3-secret"
 leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/rt-scope-open-mark"
-leaf fn 6 "aget"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "identity"
-leaf fn 10 "eve.hamt-util/mul128"
-leaf fn 11 "eve.hamt-util/u32-range"
-leaf fn 12 "vs.core/num-ge"
-leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "eve.hamt-util/xxh3-avalanche"
-leaf fn 15 "vs.core/num-long"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "identity"
+leaf fn 11 "eve.hamt-util/mul128"
+leaf fn 12 "eve.hamt-util/u32-range"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "eve.hamt-util/xxh3-avalanche"
+leaf fn 16 "vs.core/num-long"
 inline eve.hamt-util/add64
 inline eve.hamt-util/mul128-fold64
 inline eve.hamt-util/s64
 inline eve.hamt-util/xor64
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

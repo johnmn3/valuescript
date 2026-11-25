@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/wb_ircall_fn
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:adbcf2d4df5d3ec959ea7cda586512acfc1af16deeea2624fbf9fd4a3331a21a 178
-module kbody k1.body sha256:033fcb8613c2f09b26d28ceeacc87cb671b9516d663c33b5c61096d910d5fe87 29 mode=k1
+module kbody k1.body sha256:8286ca7c78883dd5d758562f420ef4337a6ee32fe9a759475c7b944656fa371a 29 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

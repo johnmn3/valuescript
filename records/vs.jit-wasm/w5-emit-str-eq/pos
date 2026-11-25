@@ -3,15 +3,12 @@ vs-pos 1 relative
 b0+9 2 2 3 2 49
 b0+11 2 2 27 2 44 vs.jit-wasm/call-arg
 b0+56 2 2 3 2 49
-b0+62 2 -236 42 -236 53 vs.jit-wasm/-vnth
+b0+62 0 0 0 0 0
 b0+63 2 3 3 3 49
 b0+65 2 3 27 3 44 vs.jit-wasm/call-arg
-b0+100 2 -257 9 -257 70 and
-b0+105 2 3 27 3 44 vs.jit-wasm/call-arg
 b0+110 2 3 3 3 49
-b0+116 2 -236 42 -236 53 vs.jit-wasm/-vnth
+b0+116 0 0 0 0 0
 b0+201 2 4 14 4 45
-b0+207 2 -236 42 -236 53 vs.jit-wasm/-vnth
+b0+207 0 0 0 0 0
 b0+209 2 4 46 4 77
-b0+215 2 -236 42 -236 53 vs.jit-wasm/-vnth
-b0+220 0 0 0 0 0
+b0+215 0 0 0 0 0

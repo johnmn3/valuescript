@@ -8,8 +8,6 @@ b0+39 2 4 16 4 41
 b0+152 2 4 12 4 53
 b0+160 2 2 3 12 36
 b0+162 2 6 14 6 30 vs.macros/-val-eq
-b0+398 2 -119 48 -119 67 vs.macros/-val-eq
-b0+457 2 6 14 6 30 vs.macros/-val-eq
 b0+544 2 5 12 11 30 cond
 b0+549 2 7 14 7 30 vs.macros/-val-eq
 b0+931 2 5 12 11 30 cond

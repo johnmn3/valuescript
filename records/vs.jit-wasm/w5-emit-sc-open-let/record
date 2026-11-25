@@ -1,0 +1,13 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-sc-open-let
+source src/vs/jit_wasm.vs
+span sha256:eec4ad14d759e2f4c224c7e4b66ebd12b5e49ddc0ff276a7f3627c6684a471db 200
+module fn fn.wasm sha256:a7ef8cb4c65c5b375f32f5b04e635088b7a19c864c2547a03df98b716c4da4fe 1104 kind=1
+leaf fn 0 "vs.jit-wasm/w5-emit-sc-open-for"
+leaf fn 1 "vs.jit-wasm/w5-sc-let-lazy?"
+leaf fn 2 "vs.jit-wasm/w5-env-get"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.jit-wasm/w5-env-put"
+inline vs.jit-wasm/w5-sc-open-env-for
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

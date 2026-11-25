@@ -8,7 +8,7 @@ b0+433 2 2 12 2 102 and
 b0+437 2 2 7 2 103
 b0+598 2 2 3 7 61
 b0+613 2 4 13 4 25 vs.macros/-sym
-b0+623 2 -14 64 -14 79 vs.macros/-list3
+b0+623 2 4 5 7 60 vs.macros/-list3
 b0+625 2 5 15 5 26 vs.macros/-sym
 b0+635 2 5 7 7 59 vs.macros/-list3
 b0+637 2 6 17 6 31 vs.macros/-sym
@@ -21,6 +21,6 @@ b0+1062 2 7 32 7 51 vs.macros/-acc1
 b0+1074 2 7 21 7 57 vs.macros/-acc-into
 b0+1249 2 7 9 7 58 vs.macros/-make-list
 b0+1622 2 5 7 7 59 vs.macros/-list3
-b0+2019 2 -14 64 -14 79 vs.macros/-list3
+b0+2019 2 4 5 7 60 vs.macros/-list3
 b0+2416 2 2 3 7 61
 b0+2417 0 0 0 0 0

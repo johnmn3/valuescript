@@ -1,9 +1,0 @@
-vs-record 1
-name clo-c6ad31b6977a7a44
-source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
-span sha256:e76833f3561cf55fc8b586c1d976fde3b35d34e0270b55b61bb569536e81c659 496
-module clo-c6ad31b6977a7a44 clo-c6ad31b6977a7a44.wasm sha256:2dee61bdf0db2b85f29cabe0fa42bc4a0ec5978a1f2ff51c8a62a1453197e38a 607 kind=1 cid=clo-c6ad31b6977a7a44 capc=2 argc=1 arity=67
-leaf clo-c6ad31b6977a7a44 0 "clo-b085cd49e1d987d0"
-leaf clo-c6ad31b6977a7a44 1 "lazy-seq*"
-layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

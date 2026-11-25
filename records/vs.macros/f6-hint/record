@@ -2,24 +2,23 @@ vs-record 1
 name vs.macros/f6-hint
 source src/vs/macros.vs
 span sha256:94bea9be303b0342829402a0a36e95d17648eec081a131456ffe5588db8d0e08 1549
-module fn fn.wasm sha256:f3c401cc256a58a9dcc3fe3d11fe74357f5107043cf9bdb30baadbba6211ad41 4121 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "vs.core/rt-reader-meta-form"
-leaf fn 2 "vs.macros/-defined?"
-leaf fn 3 "fn?"
-leaf fn 4 "vs.form-runtime/isNumberForm"
-leaf fn 5 "vs.macros/-strict-eq"
-leaf fn 6 "_meta"
-leaf fn 7 "aget"
-leaf fn 8 ""
-leaf fn 9 "vs.form-runtime/isList"
-leaf fn 10 "vs.form-runtime/formCount"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.macros/-fnth"
-leaf fn 13 "combiner"
-leaf fn 14 "vs.macros/-kw-is?"
+module fn fn.wasm sha256:19014bbe0f982c753e96819728b7c23c234a48ba6e16546594b5448b74aed084 3904 kind=1
+leaf fn 0 "vs.core/rt-reader-meta-form"
+leaf fn 1 "vs.macros/-defined?"
+leaf fn 2 "fn?"
+leaf fn 3 "vs.form-runtime/isNumberForm"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "_meta"
+leaf fn 6 "aget"
+leaf fn 7 ""
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/formCount"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "combiner"
+leaf fn 13 "vs.macros/-kw-is?"
 inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-truthy?
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

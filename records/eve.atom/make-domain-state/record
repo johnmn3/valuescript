@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/make-domain-state
 source vendor/eve/src/eve/atom.cljc
-span sha256:b67463a5d4a66f544ea28f4fd4cb93bf0de78fc70bf8be542a8a8d3b6fb9637c 1685
+span sha256:7afc8e4c2dfde5571bac0bcd808abbb3078a4115be1229cd4dd8c8eb4d1e9742 1603
 module meta meta.wasm sha256:7ce93e3948ca324c7b1a77d3c9653c61620186d21bc1140780741b06c60ded21 902 kind=0
-module fn fn.wasm sha256:aa2d7a7a2478537f4019fdb3b248435538bdc14b7caad239c6c33acd3cb99a4a 1475 kind=1 arity=70
+module fn fn.wasm sha256:74f61c7c40d0b52a771bc4a25d26eb4f5bd4e0baf148f4a6f16dbe09c61ea878 1446 kind=1 arity=70
 leaf meta 0 "eve.atom/make-domain-state"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,19 +39,18 @@ leaf fn 11 "atom"
 leaf fn 12 "\x02:unforced"
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "\x02:flush-ts"
-leaf fn 15 "\x02:flush-n"
-leaf fn 16 "volatile!"
-leaf fn 17 "\x02:pins"
-leaf fn 18 "\x02:pin-lock"
-leaf fn 19 "\x02:holder"
-leaf fn 20 "\x02:closed?"
-leaf fn 21 "\x02:watches"
-leaf fn 22 "\x02:validators"
-leaf fn 23 "\x02:foreign-policy"
-leaf fn 24 "\x02:throw"
-leaf fn 25 "eve.atom/park-fn"
-leaf fn 26 "eve.tally/register-parker!"
-leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 15 "\x02:pins"
+leaf fn 16 "\x02:pin-lock"
+leaf fn 17 "volatile!"
+leaf fn 18 "\x02:holder"
+leaf fn 19 "\x02:closed?"
+leaf fn 20 "\x02:watches"
+leaf fn 21 "\x02:validators"
+leaf fn 22 "\x02:foreign-policy"
+leaf fn 23 "\x02:throw"
+leaf fn 24 "eve.atom/park-fn"
+leaf fn 25 "eve.tally/register-parker!"
+leaf fn 26 "vs.core/rt-drop-own"
 inline eve.mem/-atomic-rmw?
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

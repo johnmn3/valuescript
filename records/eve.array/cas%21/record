@@ -3,7 +3,7 @@ name eve.array/cas!
 source vendor/eve/src/eve/array.cljc
 span sha256:58b16e32b28a1a47c1883e7b869bc8015e6d311b2d91bf55d2c6f48e5ee6f0ba 272
 module meta meta.wasm sha256:53840fa52f511f94db6919e7adc67855e033fcbefc0f076507e62e9309b18a3a 899 kind=0
-module fn fn.wasm sha256:00e56d1d4764f1136cd2f28d3aa2580c24201a7fd83b58fccd280ee7538cbc06 1911 kind=1 arity=68
+module fn fn.wasm sha256:961e9fa4908c8740667e7c08ebab39edd533db636c8b3e7328a4d95e6db7741f 1907 kind=1 arity=68
 leaf meta 0 "eve.array/cas!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,4 +53,4 @@ inline eve.array/-update-elem!
 inline eve.array/bounds-check!
 inline eve.array/require-atomic!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,18 +1,15 @@
 vs-record 1
 name vs.macros/byterow-trace?
 source src/vs/macros.vs
-span sha256:ffce24c04c9532b4a940d4b58a19fe85b8d221b332c21edbcd4ec24ce0235065 76
-module fn fn.wasm sha256:fdcdc89b37b8e6d544ed2b8ccb1162fb31be7751a7b21c19557b82fd8f5b2325 1034 kind=1
+span sha256:cb4cb36f86003f3a7e90ea651f5abaaa66c99cb5412fd4158fdab9f893a8c3a8 196
+module fn fn.wasm sha256:f298382bf023cd65d5eb92ce312990152bd2371d5ed4a1cc850bc5e6964f207c 691 kind=1
 leaf fn 0 "vs.macros/byterow-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "values-equal"
 leaf fn 4 "VS_BYTEROW"
 leaf fn 5 "System/getenv"
-leaf fn 6 "1"
-leaf fn 7 "trace"
-leaf fn 8 "reset!"
-leaf fn 9 "greater-or-equal"
-inline vs.macros/byterow-on?
+leaf fn 6 "trace"
+leaf fn 7 "reset!"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

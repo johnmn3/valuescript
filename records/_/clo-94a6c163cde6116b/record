@@ -1,8 +1,8 @@
 vs-record 1
 name clo-94a6c163cde6116b
 source vendor/eve/src/eve/array.cljc
-span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
-module clo-94a6c163cde6116b clo-94a6c163cde6116b.wasm sha256:272e5468bc0873f6ba726c43c0dd02f08f10ce882665a5610408bb85397f5b31 5198 kind=1 cid=clo-94a6c163cde6116b capc=0 argc=1 arity=65
+span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
+module clo-94a6c163cde6116b clo-94a6c163cde6116b.wasm sha256:561595310a94515861f5bfde4856efee38d15fe9146c5bcb9a93a23b89e50289 5902 kind=1 cid=clo-94a6c163cde6116b capc=0 argc=1 arity=65
 leaf clo-94a6c163cde6116b 0 "\x02:sio__"
 leaf clo-94a6c163cde6116b 1 "vs.core/prog-h-raw-get"
 leaf clo-94a6c163cde6116b 2 "\x02:offset__"
@@ -28,9 +28,10 @@ leaf clo-94a6c163cde6116b 21 "vs.core/num-inc"
 leaf clo-94a6c163cde6116b 22 "eve.deftype-proto.alloc/-sio-read-bytes"
 leaf clo-94a6c163cde6116b 23 "int-array"
 leaf clo-94a6c163cde6116b 24 "vs.core/rt-scope-open-mark"
-leaf clo-94a6c163cde6116b 25 "aget"
-leaf clo-94a6c163cde6116b 26 "vs.core/num-bor"
-leaf clo-94a6c163cde6116b 27 "vs.core/num-ge"
-leaf clo-94a6c163cde6116b 28 "vs.core/num-sub"
+leaf clo-94a6c163cde6116b 25 "vs.core/num-double"
+leaf clo-94a6c163cde6116b 26 "aget"
+leaf clo-94a6c163cde6116b 27 "vs.core/num-bor"
+leaf clo-94a6c163cde6116b 28 "vs.core/num-ge"
+leaf clo-94a6c163cde6116b 29 "vs.core/num-sub"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

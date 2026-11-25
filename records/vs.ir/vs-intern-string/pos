@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -156 7 -156 23 vs.ir/vs-seed-string-id
+b0+11 2 2 3 2 22 vs.ir/vs-seed-string-id
 b0+15 0 0 0 0 0
 b0+16 2 3 18 3 39
 b0+22 2 3 3 6 35

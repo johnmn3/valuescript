@@ -4,6 +4,7 @@ list
 vs.core/num-band
 vs.core/num-gt
 vs.core/num-inc
+vs.core/num-long
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-shr

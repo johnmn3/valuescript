@@ -4,6 +4,8 @@
  *
  *   vs-embed-native [--so <image.so>] [--symtab <file>] [--exec-load abi] --dir <host>::<guest> [--dir …]
  *                   <image.wasm> <argv…>
+ *   vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]   the worker mesh
+ *                   (vs-embed-native-mesh.c: vs-embed mesh's protocol, term/hosts/c/mesh.c, over native modules)
  *
  * vs-embed's argv is taken as it stands: its `-W <flag>` and `--cwasm <file>` are read and unused (natively every
  * proposal is on, and the image's native object is vs-aot's, found by its cache law), so a caller written for vs-embed
@@ -1103,7 +1105,7 @@ static int bind_from_image(vs_inst *I, const vsmod_import *im, uint32_t kidx, co
       return 1;
     case VSMOD_TABLE: I->tables[kidx] = img_I->tables[x->index]; return 1;
     case VSMOD_TAG: I->tags[kidx] = img_I->tags[x->index]; return 1;
-    case VSMOD_MEMORY: I->memory = img_I->memory; return 1;
+    case VSMOD_MEMORY: I->memories[kidx] = img_I->memories[x->index]; if (kidx == 0) I->memory = I->memories[0]; return 1;
   }
   return 0;
 }
@@ -1112,7 +1114,7 @@ static int rec_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *
   rbind_ctx *c = ctx;
   char full[600];
   snprintf(full, sizeof full, "%s.%s", im->module, im->name);
-  if (im->kind == VSMOD_MEMORY && !strcmp(full, "env.memory")) { I->memory = img_mem; return 1; }
+  if (im->kind == VSMOD_MEMORY && !strcmp(full, "env.memory")) { I->memories[kidx] = img_mem; if (kidx == 0) I->memory = img_mem; return 1; }
   if (c->th->has_image) {
     const char *look = !strcmp(im->module, "c") ? im->name : full;
     const vsmod_export *x = img_find(look);
@@ -1902,7 +1904,12 @@ static void serve(void) {
   }
 }
 
+/* `vs-embed-native mesh`: the worker mesh (vs-embed mesh's protocol) over native modules */
+#include <math.h>
+#include "vs-embed-native-mesh.c"
+
 int main(int argc, char **argv) {
+  if (argc > 1 && !strcmp(argv[1], "mesh")) return mesh_main(argc - 1, argv + 1);   /* its own argument shape */
   QUIET_TRAPS = 1; /* traps and refusals are this host's rows, never the loader's stderr lines */
   if (argc == 4 && !strcmp(argv[1], "--emitd")) return emitd_main(argv[2], argv[3]);
   {

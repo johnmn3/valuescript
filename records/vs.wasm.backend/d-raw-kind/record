@@ -1,0 +1,10 @@
+vs-record 1
+name vs.wasm.backend/d-raw-kind
+source src/vs/wasm/backend.vs
+span sha256:9bfc810f4305b9ebc59bf794db900cc985d5a23a3e5017d7e9d3a714476bdea6 119
+module fn fn.wasm sha256:6426578aaa8698140f58bc6b3e9ddc9dd15b1c2e09c47533df1b42fe9c0cef69 400 kind=1
+leaf fn 0 "\x01wasm\x00i32-load"
+leaf fn 1 "\x02:offset"
+leaf fn 2 "vs.compiler-utils/dsl-list4"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

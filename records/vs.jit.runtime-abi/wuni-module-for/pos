@@ -1,18 +1,16 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -8 3 -3 16 vs.jit.runtime-abi/uni-frame-bytes?
-b0+115 2 -324 15 -324 31 vs.jit.runtime-abi/param-count
-b0+121 2 -8 3 -3 16 vs.jit.runtime-abi/uni-frame-bytes?
-b0+129 2 -317 15 -317 50
-b0+135 2 -312 15 -312 49
-b0+217 2 -313 16 -313 54
-b0+225 2 -317 15 -317 50
-b0+231 2 -319 15 -319 38
-b0+234 2 -8 3 -3 16 vs.jit.runtime-abi/uni-frame-bytes?
-b0+235 2 -294 15 -294 53
-b0+245 2 -8 3 -3 16 vs.jit.runtime-abi/uni-frame-bytes?
+b0+11 2 2 7 2 25 vs.jit.runtime-abi/uni-frame-bytes?
+b0+129 2 -255 14 -255 51
+b0+135 2 -241 16 -241 203
+b0+217 2 -242 13 -242 47
+b0+225 2 -255 14 -255 51
+b0+231 2 -262 16 -262 47
+b0+234 2 2 7 2 25 vs.jit.runtime-abi/uni-frame-bytes?
+b0+235 2 -231 16 -231 39
+b0+245 2 2 7 2 25 vs.jit.runtime-abi/uni-frame-bytes?
 b0+326 2 2 3 11 80
-b0+328 2 -5 32 -5 42
+b0+328 2 3 5 3 36
 b0+336 2 2 3 11 80
 b0+337 2 4 9 4 35
 b0+421 2 4 5 11 79

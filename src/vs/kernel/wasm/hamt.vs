@@ -627,15 +627,17 @@
        (wasm/let [span     :- :i64 (key_canonical_span key_off)
                key_data :- :i32 (wasm/i32-wrap-i64 (wasm/shr-u span 32))
                key_len  :- :i32 (wasm/i32-wrap-i64 span)
-               buf      :- :i32 (alloc_block 4)   ;; the 8-B cookie @0, the 16-B key hash @32 (hm_get_off's layout)
+               ;; the 8-B cookie @0, the 16-B key hash @32 (hm_get_off's layout), in THIS THREAD's 64-B scratch
+               ;; (thread_word.vs thw_hm_scratch; rule 12): written by xxh3_128 and hm_get before each read, no reentry
+               ;; between (hm_get is a lookup; a page fault unwinds out of this call and its retry writes them again).
+               ;; MEASURED before (pair 9556c54e): every `get` with a not-found allocated and freed this block
+               buf      :- :i32 (thw_hm_scratch)
                found    :- :i32 0
-               val_off  :- :i32 0
-               discard  :- :i32 0]
+               val_off  :- :i32 0]
          (wasm/when (wasm/< buf 0) (wasm/return buf))
          (xxh3_128 key_data key_len (wasm/+ buf 32))
          (wasm/set! found (hm_get root (wasm/+ buf 32) key_data key_len buf))
          (wasm/set! val_off (wasm/i32-load buf :memory data))
-         (wasm/set! discard (free_block_off buf))
          (wasm/when (wasm/zero? found) (wasm/return nf))
          (wasm/return (eve_slot_child val_off))
          (wasm/unreachable)))

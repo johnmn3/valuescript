@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-nth-total
 source src/vs/core.vs
 span sha256:f824ba04f484b32996b03bda3821babac5e5900fa55a0a7fe9e72c47977d89a1 1652
-module fn fn.wasm sha256:1221298b7fb8d7e2f4ba7c08d0b833b34d81243ad15498c7e69ea612c7e9766d 4536 kind=1
+module fn fn.wasm sha256:24441e55dd25ea3ab76fb469dfaba97e3d1cffc19b41630e01ec9c08e5638609 4846 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/js-typeof"
 leaf fn 2 "number"
@@ -25,19 +25,20 @@ leaf fn 18 "greater-or-equal"
 leaf fn 19 "java.lang.IndexOutOfBoundsException"
 leaf fn 20 "nth: index out of bounds: "
 leaf fn 21 "vs.core/prog-h-throwable"
-leaf fn 22 "aget"
-leaf fn 23 "charAt"
-leaf fn 24 "vs.core/-c2-nth3"
-leaf fn 25 "vs.core/line-view?"
-leaf fn 26 "vs.core/rt-nan?"
-leaf fn 27 "vs.core/line-view-nth"
-leaf fn 28 "vs.core/rt-trunc"
-leaf fn 29 "vs.core/line-view-nth-d"
-leaf fn 30 "nth: unsupported collection type 0x"
-leaf fn 31 "vs.core/coll-hex-byte"
-leaf fn 32 "nth: can't apply to "
+leaf fn 22 "vs.core/num-double"
+leaf fn 23 "aget"
+leaf fn 24 "charAt"
+leaf fn 25 "vs.core/-c2-nth3"
+leaf fn 26 "vs.core/line-view?"
+leaf fn 27 "vs.core/rt-nan?"
+leaf fn 28 "vs.core/line-view-nth"
+leaf fn 29 "vs.core/rt-trunc"
+leaf fn 30 "vs.core/line-view-nth-d"
+leaf fn 31 "nth: unsupported collection type 0x"
+leaf fn 32 "vs.core/coll-hex-byte"
+leaf fn 33 "nth: can't apply to "
 inline vs.core/coll-nth-oob
 inline vs.core/consish?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

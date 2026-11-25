@@ -1,8 +1,0 @@
-vs-record 1
-name clo-943b86792066654d
-source vendor/eve/src/eve/atom.cljc
-span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
-module clo-943b86792066654d clo-943b86792066654d.wasm sha256:c4935e8e0aea04195918b8df6ad52d1f7352868938c6a9e0ca31d25e0af11a92 604 kind=1 cid=clo-943b86792066654d capc=0 argc=3 arity=67
-leaf clo-943b86792066654d 0 "clo-ded9eccd2016404d"
-layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

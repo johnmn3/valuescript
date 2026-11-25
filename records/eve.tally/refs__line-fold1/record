@@ -4,7 +4,7 @@ source vendor/eve/src/eve/tally.cljc
 span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
 module meta meta.wasm sha256:2f01211e2e5288055cc51ecff654837877cca7c81a022c2bee5e375a7fdeff94 778 kind=0
 module meta.1 meta.1.wasm sha256:51d8180bff9ea635c9679fe6ad3f40979031fb633b52d4308c8b0bc21db96239 907 kind=0
-module fn fn.wasm sha256:810dc65d9611276bc917b6e3ff9d665cdd1c3eac021f5cc8096036496c9d7378 6106 kind=1 arity=67
+module fn fn.wasm sha256:5c8ff0594b8a218955f6eb3229e6885f79c65ff22eda0d1eb7664a1eb4784ec7 4538 kind=1 arity=67
 leaf meta 0 "eve.tally/refs__line-fold1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,25 +39,18 @@ leaf meta.1 15 "zipmap"
 leaf meta.1 16 "list"
 leaf meta.1 17 "merge"
 leaf meta.1 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:vs-lay-1981831716"
-leaf fn 1 "vs.core/rt-slot-ref"
-leaf fn 2 "\x02:leaf"
-leaf fn 3 "vs.core/rt-field"
-leaf fn 4 "\x02:hi"
-leaf fn 5 "vs.core/rt-long-of"
-leaf fn 6 "\x02:lim"
-leaf fn 7 "vs.core/rt-addr"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "\x02:lo"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "vs.core/num-dec"
-leaf fn 13 "vs.core/bw-view"
-leaf fn 14 "conj!"
-leaf fn 15 "reduced?"
-leaf fn 16 "unreduced"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-dec"
+leaf fn 7 "vs.core/bw-view"
+leaf fn 8 "conj!"
+leaf fn 9 "reduced?"
+leaf fn 10 "unreduced"
 inline eve.slab-io/read-i32
-inline eve.tally/cache+
 inline eve.tally/live-slots
 inline eve.tally/live?
 inline eve.tally/refs__line-fold1
@@ -65,4 +58,4 @@ inline eve.tally/slot-refs
 inline eve.tally/tail-offset
 inline eve.tally/type-layout
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

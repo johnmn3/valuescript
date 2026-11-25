@@ -2,8 +2,6 @@
 vs-pos 1 relative
 b0+11 2 6 46 6 64
 b0+17 2 7 50 7 72 vs.jit-wasm/-acc-handle?
-b0+258 2 -5 15 -5 29
-b0+330 2 7 50 7 72 vs.jit-wasm/-acc-handle?
 b0+424 2 7 46 7 108
 b0+429 2 7 81 7 107
 b0+435 2 7 46 7 108

@@ -1,0 +1,31 @@
+vs-record 1
+name vs.macros/-agg-byte-loop-eol
+source src/vs/macros.vs
+span sha256:6d31206079835df3eab3773ef98ab5549ec8282e6b92a4e5892187b6a2cb549c 420
+module fn fn.wasm sha256:724dab49be7140aa501c465b5a951d61f04ae994032e02df446cd9d40fd9e278 5174 kind=1
+leaf fn 0 "q"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "loop"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "if"
+leaf fn 11 "<"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "="
+leaf fn 14 "u8"
+leaf fn 15 "mmap"
+leaf fn 16 "+"
+leaf fn 17 "recur"
+leaf fn 18 "inc"
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-vec2
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

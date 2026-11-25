@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-hof-comp
 source src/vs/core.vs
 span sha256:d80402c01d408f7384b59a713b17b4d04b63a2ea54480a5e25c720b2dfff094f 255
-module fn fn.wasm sha256:3064e93a1e49f385586fc6f74031075634dfd43cb21fb78ade2576e305a53e07 2013 kind=1
+module fn fn.wasm sha256:fba3e6f3ac8b4a16482263821df88c6413c997aa67daabf6c8fd9eca9b53c2ce 2015 kind=1
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/rt-xf-kind"
@@ -20,4 +20,4 @@ leaf fn 13 "vs.core/prog-h-hof-compfn"
 inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-hof-stages
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

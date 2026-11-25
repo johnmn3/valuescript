@@ -17,12 +17,12 @@ b0+900 2 7 11 9 67 vs.macros/-list3
 b0+902 2 7 31 7 44 vs.macros/-vec1
 b0+1292 2 7 11 9 67 vs.macros/-list3
 b0+1294 2 8 21 8 38 vs.macros/-core-sym
-b0+1302 2 -12 7 -12 50 vs.macros/-list2
+b0+1302 2 8 13 9 66 vs.macros/-list2
 b0+1304 2 9 23 9 40 vs.macros/-sym
 b0+1314 2 9 15 9 65 vs.macros/-list3
 b0+1316 2 9 41 9 58
 b0+1322 2 9 15 9 65 vs.macros/-list3
-b0+1726 2 -12 7 -12 50 vs.macros/-list2
+b0+1726 2 8 13 9 66 vs.macros/-list2
 b0+2124 2 7 11 9 67 vs.macros/-list3
 b0+2528 2 6 9 9 68 vs.macros/-list2
 b0+2926 2 10 17 10 31 vs.macros/-sym

@@ -2,4 +2,8 @@
 vs-pos 1 relative
 b0+11 2 2 28 2 67
 b0+27 2 2 3 2 84 vs.jit.wasm-builder/-wasm-buffer-zero-slots
+b0+37 2 -95 14 -95 21
+b0+40 2 2 3 2 84 vs.jit.wasm-builder/-wasm-buffer-zero-slots
+b0+225 2 -85 37 -85 44
+b0+230 2 2 3 2 84 vs.jit.wasm-builder/-wasm-buffer-zero-slots
 b0+290 0 0 0 0 0

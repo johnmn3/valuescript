@@ -1,0 +1,9 @@
+vs-record 1
+name clo-80bb41fbbb900859
+source vendor/eve/src/eve/array.cljc
+span sha256:5a92f1a613a6e8387fc11c4fdb93471b90ee836f617d003613b302b13286a89b 1176
+module clo-80bb41fbbb900859 clo-80bb41fbbb900859.wasm sha256:ff8ad9d8edd74e3f2e6e986d7c37fd35aa23c028829ef0ce0c59231ce5fd0f05 452 kind=1 cid=clo-80bb41fbbb900859 capc=0 argc=0 arity=64
+leaf clo-80bb41fbbb900859 0 "\x01eve.flat.chunk\x00pack"
+leaf clo-80bb41fbbb900859 1 "requiring-resolve"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

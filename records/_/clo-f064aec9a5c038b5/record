@@ -6,4 +6,4 @@ module clo-f064aec9a5c038b5 clo-f064aec9a5c038b5.wasm sha256:1f7469a11213060f5d8
 leaf clo-f064aec9a5c038b5 0 "second"
 leaf clo-f064aec9a5c038b5 1 "values-equal"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

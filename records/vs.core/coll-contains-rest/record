@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/coll-contains-rest
 source src/vs/core.vs
 span sha256:41e5da3914bb8db56c00f9d2b600f1e39827301c8512eafe94984bd7b163fe2e 876
-module fn fn.wasm sha256:f4df38838a70a45ec0e087f951166f437df37236fc223253a2654c9feeec10e7 3284 kind=1
+module fn fn.wasm sha256:111ca1220abcc47e2b2dd7c7faa56325ab3519a7e2eb33fee6335d27d2139e5f 4452 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/js-typeof"
 leaf fn 2 "number"
@@ -14,14 +14,15 @@ leaf fn 7 "length"
 leaf fn 8 "less-than"
 leaf fn 9 "js/Array.isArray"
 leaf fn 10 "_type"
-leaf fn 11 "aget"
-leaf fn 12 "js-map"
-leaf fn 13 "sorted-map"
-leaf fn 14 "alength"
-leaf fn 15 "js-set"
-leaf fn 16 "sorted-set"
-leaf fn 17 "set"
+leaf fn 11 "vs.core/num-double"
+leaf fn 12 "aget"
+leaf fn 13 "js-map"
+leaf fn 14 "sorted-map"
+leaf fn 15 "alength"
+leaf fn 16 "js-set"
+leaf fn 17 "sorted-set"
+leaf fn 18 "set"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

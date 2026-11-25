@@ -5,17 +5,12 @@ b0+56 2 2 3 6 39
 b0+58 2 3 12 3 29 vs.jit-wasm/call-arg
 b0+103 2 2 3 6 39
 b0+105 2 4 14 4 30 vs.jit-wasm/w2-str-lit?
-b0+209 2 -230 42 -230 53 vs.jit-wasm/-vnth
-b0+221 2 4 14 4 30 vs.jit-wasm/w2-str-lit?
-b0+234 2 -230 35 -230 88 or
-b0+239 2 4 14 4 30 vs.jit-wasm/w2-str-lit?
 b0+477 2 4 10 4 48 or
+b0+479 2 0 7 0 57
 b0+566 2 4 31 4 47 vs.jit-wasm/w2-str-lit?
-b0+938 2 4 10 4 48 or
+b0+938 2 0 7 0 57
 b0+939 2 4 5 6 38 and
 b0+1025 2 5 10 5 37 vs.jit-wasm/w5-str-operand-ok?
-b0+1099 2 -230 35 -230 88 or
-b0+1170 2 5 10 5 37 vs.jit-wasm/w5-str-operand-ok?
 b0+1504 2 4 5 6 38 and
 b0+1590 2 6 10 6 37 vs.jit-wasm/w5-str-operand-ok?
 b0+2069 2 4 5 6 38 and

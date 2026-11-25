@@ -3,6 +3,6 @@ vs-pos 1 relative
 b0+13 2 2 7 2 29
 b0+99 2 2 3 2 80
 b0+101 2 2 52 2 74 vs.macros/-js-get
-b0+437 2 2 30 2 75 vs.macros/-obj-set
-b0+452 2 2 3 2 80
-b0+456 0 0 0 0 0
+b0+723 2 -9 52 -9 66 vs.macros/-obj-set
+b0+738 2 2 3 2 80
+b0+742 0 0 0 0 0

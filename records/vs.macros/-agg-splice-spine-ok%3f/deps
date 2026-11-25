@@ -6,6 +6,7 @@ vs.form-runtime/isList
 vs.form-runtime/isVector
 vs.macros/-agg-head
 vs.macros/-agg-sym-meta
+vs.macros/-docstring-form?
 vs.macros/-fnth
 vs.macros/-truthy?
 vs.macros/-val-eq

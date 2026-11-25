@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 12 2 27 vs.jit.wasm-numtype/lit-type
 b0+21 2 2 3 7 31
-b0+23 2 -9 3 -9 42 or
+b0+23 2 4 7 4 18
 b0+111 2 3 5 7 30 cond
 b0+113 2 4 40 4 56 vs.jit.wasm-numtype/lit-value
 b0+437 2 4 25 4 57 vs.jit.wasm-numtype/in-i32-range?

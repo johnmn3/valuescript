@@ -1,11 +1,10 @@
 ==
-clojure.core/list
 clojure.core/merge
-clojure.core/with-meta
 eve.flat-io/buf
 eve.flat.chunk/buf-bytes-out
 eve.flat.chunk/flat-emit!
 eve.flat.chunk/sha-vec
+list
 some?
 vs.core/prog-h-catch?
 vs.core/prog-h-def-meta!

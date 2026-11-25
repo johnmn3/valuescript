@@ -1,0 +1,22 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-door-guard
+source src/vs/jit_wasm.vs
+span sha256:76f1eae4e068fa66844d1e72aba270324f7cd27302d46f1052ab8ab185dbb30c 831
+module fn fn.wasm sha256:708bbd2b1ac35854b24dcb2e90140799ae2c352915e9bb970beb92013c40cb4a 1426 kind=1
+leaf fn 0 "vs.jit-wasm/w5-door-leaf"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 3 "vs.jit-wasm/local-windex"
+leaf fn 4 "vs.jit-wasm/w5-emit-door-dbl?"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 6 "vs.jit.wasm-builder/i32-const"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 8 "vs.jit-wasm/w5-emit-door-arr?"
+leaf fn 9 "args"
+leaf fn 10 "vs.jit-wasm/ir-get"
+leaf fn 11 "vs.jit-wasm/ir-count"
+leaf fn 12 "vs.jit-wasm/w5-emit-door-guard"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

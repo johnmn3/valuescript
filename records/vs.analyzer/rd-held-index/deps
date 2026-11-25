@@ -1,0 +1,13 @@
++
+<
+=
+deref
+form-count
+form-nth
+nil?
+str
+vs.analyzer/auto-walk-busy
+vs.analyzer/rd-count
+vs.analyzer/rd-trace!
+vs.analyzer/rd-walk-held
+vs.macros/defn-core

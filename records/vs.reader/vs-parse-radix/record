@@ -2,13 +2,13 @@ vs-record 1
 name vs.reader/vs-parse-radix
 source src/vs/reader.vs
 span sha256:7d73db7c7efc4635f7585ce071cf9a3e39aba3a73a770dd3be2e96195bdc6f2a 478
-module fn fn.wasm sha256:346e7bca42e89be993a184a63389182923b8813dde4dff593bf8dd30a52c4373 1228 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "toLowerCase"
+module fn fn.wasm sha256:6a6a6bed8c04306ae94b8c1783189b94c2b2af90beeb0c6425c44ad7529a9792 1226 kind=1
+leaf fn 0 "toLowerCase"
+leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "length"
 leaf fn 3 "charCodeAt"
 leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

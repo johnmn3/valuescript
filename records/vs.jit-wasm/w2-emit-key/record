@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w2-emit-key
 source src/vs/jit_wasm.vs
 span sha256:505b4f0671b5deaa7e418a85abeee06c906472f4985b5a5cd8c7854068c780cc 471
-module fn fn.wasm sha256:5f1fae10c7a29a9b21a458a88c564a35e7dde2b775c89e1be458d8904a03feb0 1155 kind=1
+module fn fn.wasm sha256:f1b7892b83bed2fd405facf83ae48af55db0c7dc122af55e66daa6589128dc44 1156 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -15,4 +15,4 @@ leaf fn 8 "\x02:ok"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/w2-str-lit?
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

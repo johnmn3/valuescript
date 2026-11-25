@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-aget
 source src/vs/wasm/backend.vs
-span sha256:c96dd1dff8308e99d1d81c1e0cc0aee9308846b3c96551002efcfd4ec706e4de 1682
-module fn fn.wasm sha256:bc3d0a3e6dd900048d204afaf9bfa18132f68bbf70048450e3326898e95a5336 2677 kind=1
+span sha256:9ee20681efdb62707a38ab624f92f72217e76678844045d2976d3c332886205d 1797
+module fn fn.wasm sha256:38913ebd5caea1838391ca25fea46d4341071e2769fede37c0a2f21f8af0378a 2675 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 2 "l"
@@ -38,17 +38,11 @@ leaf fn 31 "\x01wasm\x00do"
 leaf fn 32 "vs.wasm.backend/d-acc-test"
 leaf fn 33 "\x01wasm\x00+"
 leaf fn 34 "\x01wasm\x00shl"
-leaf fn 35 "vs.wasm.backend/d-box-local"
-leaf fn 36 "vs.jit-wasm/-wcoff"
-leaf fn 37 "vs.jit-wasm/wu-fi-d2"
-leaf fn 38 "vs.compiler-utils/form-conj"
-leaf fn 39 "vs.wasm.backend/callee"
-leaf fn 40 "vs.compiler-utils/dsl-list*"
-leaf fn 41 "vs.compiler-utils/pair"
+leaf fn 35 "vs.wasm.backend/d-emit-raw-boxed-read"
+leaf fn 36 "vs.compiler-utils/pair"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-aidx
-inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

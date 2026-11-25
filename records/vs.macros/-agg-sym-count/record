@@ -1,0 +1,14 @@
+vs-record 1
+name vs.macros/-agg-sym-count
+source src/vs/macros.vs
+span sha256:0f4bae1e6bab14d499a6dc6206b0b405a6a4310d74742c6c2c6d8e14c1290887 310
+module fn fn.wasm sha256:64707ce0e31af01d743bc23f9e12d43400da9731b0191e1ead9c668f45898760 1504 kind=1
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.macros/-agg-sym-count"
+inline vs.macros/-val-eq
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

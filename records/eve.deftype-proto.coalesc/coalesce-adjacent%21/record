@@ -5,7 +5,7 @@ span sha256:b46ba3348c14b5d93ae73970ddd4e064c910136d8e69f5c837a8f3c9af07c560 484
 module meta meta.wasm sha256:a45689dfd5823bcc8c32e6e0e9837101b84ef5110188266337eb3e3759d69224 1083 kind=0
 module value value.wasm sha256:672ae10fc7818ddb27177ea54ecd3b3ab5ef9ec98ebe94ed1cb811ec667a3577 496 kind=2
 module meta.1 meta.1.wasm sha256:3dfa3dda1b4cbd0921331335affe61ead3f75a1a9c38948e67b58f86d97d9009 740 kind=0
-module fn fn.wasm sha256:94f429df405b5412d5c684a750495d0b28a0185f7f443a95ae190d3e1ff43755 164660 kind=1 arity=68
+module fn fn.wasm sha256:003fdbf087373d571f6aed1e90ebb2c934f60f5980358fd0a0f2c027d9153b66 164622 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/coalesce-adjacent!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -85,4 +85,4 @@ inline eve.deftype-proto.coalesc/desc-store!
 inline eve.deftype-proto.coalesc/spin-lock!
 inline eve.deftype-proto.coalesc/unlock!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

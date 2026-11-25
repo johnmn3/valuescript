@@ -3,7 +3,7 @@ name eve.vec/make-value-block!
 source vendor/eve/src/eve/vec.cljc
 span sha256:23a925c309e84784c9f496120ffd12e3fc179270d2e7bfdb9a3fbd99096ddd28 298
 module meta meta.wasm sha256:3b5427e34fdfd4d2c2b0649416b0afc58f37be0db6a4a6f88e37132fdd325d63 811 kind=0
-module fn fn.wasm sha256:00885e60cbf103b890a98277817a9ec62ae5dee734a13caf5073aefdc96b2ec9 9130 kind=1 arity=66
+module fn fn.wasm sha256:7c6a3bb8e581f177b9f199606a5e4048b826210e719bee2b50922d89e6e7c9b6 9814 kind=1 arity=66
 leaf meta 0 "eve.vec/make-value-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,13 +40,14 @@ leaf fn 16 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 17 "vs.core/num-pos?"
 leaf fn 18 "vs.core/rt-scope-open-mark"
 leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "aget"
-leaf fn 21 "mmap/u8!"
-leaf fn 22 "vs.core/num-inc"
-leaf fn 23 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 20 "vs.core/num-double"
+leaf fn 21 "aget"
+leaf fn 22 "mmap/u8!"
+leaf fn 23 "vs.core/num-inc"
+leaf fn 24 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 inline eve.vec/bytes-length
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

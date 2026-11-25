@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-sc-let-lazy?
+source src/vs/jit_wasm.vs
+span sha256:78cea5a4c77e4adc371dcebb11d62bbf7b6059dee3399ea3a5a7bd37fcd9ef58 141
+module fn fn.wasm sha256:84344a609d37d43e0961a5c21c0db2343e428e8f872a59e3a891bb775d48917d 1443 kind=1
+leaf fn 0 "vs.jit-wasm/w5-sc-lazy-shape?"
+leaf fn 1 "vs.jit-wasm/w5-soft-loop?"
+leaf fn 2 "vs.jit-wasm/numbox-scratch"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "vs.jit-wasm/wasm-intern-str"
+leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 7 "vs.jit-wasm/w5-holds?"
+inline vs.jit-wasm/w5-sc-open-mark?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

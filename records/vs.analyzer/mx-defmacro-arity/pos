@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+19 2 -11 40 -11 115
-b0+51 2 -14 27 -14 99
+b0+19 2 2 12 2 26
+b0+51 2 -42 5 -32 54 cond
 b0+53 2 3 85 3 117
 b0+63 2 3 70 4 117 vs.analyzer/accumulator-2
 b0+65 2 4 85 4 116
@@ -10,11 +10,9 @@ b0+93 2 3 57 5 91 vs.analyzer/mx-acc-onto
 b0+95 2 5 75 5 90
 b0+178 2 3 57 5 91 vs.analyzer/mx-acc-onto
 b0+341 2 3 44 5 92
-b0+345 2 -13 20 -13 27 vs.analyzer/accumulator-1
-b0+357 2 -48 11 -48 47 vs.analyzer/mx-acc-onto
+b0+345 2 3 29 5 93 vs.analyzer/accumulator-1
+b0+357 2 -10 9 -10 31 vs.analyzer/mx-acc-onto
 b0+359 2 6 33 6 47
-b0+442 2 -48 11 -48 47 vs.analyzer/mx-acc-onto
-b0+516 2 -159 72 -159 89
-b0+522 2 -48 11 -48 47 vs.analyzer/mx-acc-onto
+b0+442 2 -10 9 -10 31 vs.analyzer/mx-acc-onto
 b0+605 2 3 5 6 49
 b0+609 0 0 0 0 0

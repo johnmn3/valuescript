@@ -1,0 +1,15 @@
+vs-record 1
+name vs.core/prog-h-line-chunks-of
+source src/vs/core.vs
+span sha256:52fa868478f6cf3b4aca3d3c16d9e1cd3d1b2d987d1600f1abfc600bc0bff900 289
+module fn fn.wasm sha256:1895b34d9df4c8324186e7c3192087006f18cdd545cb136d3f19354abc221409 3751 kind=1
+leaf fn 0 "vs.core/rt-vec0"
+leaf fn 1 "vs.core/rt-addr"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/prog-h-line-chunk"
+leaf fn 6 "vs.core/rt-vconj"
+inline vs.core/prog-h-line-skip
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

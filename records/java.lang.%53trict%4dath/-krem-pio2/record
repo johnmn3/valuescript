@@ -1,0 +1,29 @@
+vs-record 1
+name java.lang.StrictMath/-krem-pio2
+source src/java/lang/StrictMath.vs
+span sha256:d3c18492a9a892b92be978eb4833d9f3fe867c4fe713650e9f25b0973348de55 3045
+order 1000000
+module fn fn.wasm sha256:ac1593f825102d9777c577a83e85e182c76d5ef43aa9363a8d7a7974a6adff5f 14823 kind=1 arity=67
+leaf fn 0 "quot"
+leaf fn 1 "java.lang.StrictMath/-two-over-pi"
+leaf fn 2 "lookup-value"
+leaf fn 3 "nth"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+leaf fn 6 "values-equal"
+leaf fn 7 "NaN?"
+leaf fn 8 "rem"
+leaf fn 9 "less-than"
+leaf fn 10 "java.lang.StrictMath/-pow2"
+leaf fn 11 "java.lang.StrictMath/-nz"
+leaf fn 12 "greater-or-equal"
+leaf fn 13 "less-or-equal"
+leaf fn 14 "java.lang.StrictMath/-krem-ih"
+leaf fn 15 "identity"
+leaf fn 16 "repeat"
+leaf fn 17 "vec"
+leaf fn 18 "assoc"
+leaf fn 19 "greater-than"
+leaf fn 20 "java.lang.StrictMath/-pio2-chunks"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

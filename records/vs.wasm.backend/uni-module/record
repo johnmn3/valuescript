@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/uni-module
 source src/vs/wasm/backend.vs
-span sha256:839ab460df7338aed1e36a6df9d5f46c40206f7c20f0b2b64ad0b1c8ca748fba 11421
-module fn fn.wasm sha256:19cebd0c8a6680226bf2ef45a7e7fa12f6361f16af2ff9a711da5a35e0b97699 26834 kind=1
+span sha256:fa7663957eaac815a21d0ec68a97890264c9ed6178a1241c4711bdfcbe41b22f 11496
+module fn fn.wasm sha256:abdeceb27f72e3f1ed194004b5388760d929987a4aecb39ff37ee13b77268199 26904 kind=1
 module clo-5cf84819d738397b clo-5cf84819d738397b.wasm sha256:ba7df104cfded51c945157d9b4f0ef099a06568b2c4421b07e05bcf7e5eb4a55 406 kind=1 cid=clo-5cf84819d738397b capc=0 argc=1
 leaf fn 0 "vs.jit.runtime-abi/wuni-entry-typeidx"
 leaf fn 1 "vs.jit.runtime-abi/body-has-mapcap?"
@@ -160,7 +160,7 @@ leaf fn 152 "vs.jit-wasm/w5-fn-cx-positions"
 leaf fn 153 "vs.jit-wasm/-vempty"
 leaf fn 154 "vs.jit-wasm/-vcount"
 leaf fn 155 "vs.jit-wasm/w5-fn-cx?"
-leaf fn 156 "vs.jit-wasm/w5-fn-sc-env"
+leaf fn 156 "vs.jit-wasm/w5-fn-sc-env-for"
 leaf fn 157 "L"
 leaf fn 158 "vs.compiler-utils/fresh-label"
 leaf fn 159 "vs.wasm.backend/host-type"
@@ -208,4 +208,4 @@ leaf clo-5cf84819d738397b 1 "vs.reader-host/sym"
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/imp+
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

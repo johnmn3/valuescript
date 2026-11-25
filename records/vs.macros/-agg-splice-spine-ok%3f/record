@@ -1,24 +1,25 @@
 vs-record 1
 name vs.macros/-agg-splice-spine-ok?
 source src/vs/macros.vs
-span sha256:7816b408d64db3f4d7fc30e6508f042ce770e16acdc88342974756ced8602c24 960
-module fn fn.wasm sha256:2b1e24f37e5690d4bc9eb834ef55833f0c452486234f81764949f729fc7536cc 6468 kind=1
+span sha256:7a732f51ceae0072e52d7eb506b56afde805befe403c007b9e32148c00e1db56 1065
+module fn fn.wasm sha256:6872e2b0457a2dfa59baae59fc38a578e8a7895aa795d1edbccf5c23c5cbc7e2 7029 kind=1
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "defn"
 leaf fn 4 "vs.macros/-strict-eq"
 leaf fn 5 "defn-"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-reader-meta-form"
-leaf fn 8 ""
+leaf fn 6 "vs.core/rt-reader-meta-form"
+leaf fn 7 ""
+leaf fn 8 "values-equal"
 leaf fn 9 "vs.form-runtime/isVector"
 leaf fn 10 "def"
 leaf fn 11 "fn"
 leaf fn 12 "fn*"
 inline vs.macros/-agg-head
 inline vs.macros/-agg-sym-meta
+inline vs.macros/-docstring-form?
 inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

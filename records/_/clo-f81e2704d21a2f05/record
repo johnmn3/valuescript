@@ -1,0 +1,27 @@
+vs-record 1
+name clo-f81e2704d21a2f05
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:6aad54fdb0cfc7ff678ad5ec1f8f1b82c646776cc7f161e5a1cca7a0c8beb9b3 892
+module clo-f81e2704d21a2f05 clo-f81e2704d21a2f05.wasm sha256:49492c4e0ae1f724df9e886c836729fb89b31de5beebd9aed8ef5776e6620966 1457 kind=1 cid=clo-f81e2704d21a2f05 capc=0 argc=5 arity=69
+leaf clo-f81e2704d21a2f05 0 "eve.types/translate-protos"
+leaf clo-f81e2704d21a2f05 1 "\x01deftype"
+leaf clo-f81e2704d21a2f05 2 "list"
+leaf clo-f81e2704d21a2f05 3 "eve.deftype-proto.vocab/impls->forms"
+leaf clo-f81e2704d21a2f05 4 "concat"
+leaf clo-f81e2704d21a2f05 5 "seq"
+leaf clo-f81e2704d21a2f05 6 "eve.types/printed?"
+leaf clo-f81e2704d21a2f05 7 "\x01eve.core\x00-pr-writer"
+leaf clo-f81e2704d21a2f05 8 "x"
+leaf clo-f81e2704d21a2f05 9 "gensym"
+leaf clo-f81e2704d21a2f05 10 "w"
+leaf clo-f81e2704d21a2f05 11 "\x01do"
+leaf clo-f81e2704d21a2f05 12 "\x01clojure.core\x00defmethod"
+leaf clo-f81e2704d21a2f05 13 "\x01eve.deftype-proto.sio\x00print-method"
+leaf clo-f81e2704d21a2f05 14 "vector"
+leaf clo-f81e2704d21a2f05 15 "lookup-value"
+leaf clo-f81e2704d21a2f05 16 "apply"
+leaf clo-f81e2704d21a2f05 17 "\x01print-dup"
+leaf clo-f81e2704d21a2f05 18 "resolve"
+leaf clo-f81e2704d21a2f05 19 "\x01defmethod"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

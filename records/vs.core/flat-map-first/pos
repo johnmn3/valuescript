@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+15 2 2 11 2 29
 b0+21 2 2 3 3 85
 b0+23 2 3 9 3 31
-b0+26 2 3 14 3 30
+b0+26 2 -9 19 -9 37 vs.core/flat-map-ord
 b0+40 2 3 9 3 31
 b0+71 2 3 5 3 84
 b0+73 2 3 53 3 71 vs.core/flat-map-ord

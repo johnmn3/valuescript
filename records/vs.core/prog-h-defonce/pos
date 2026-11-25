@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -1 15 -1 25 vs.core/prog-h-defonce-rooted?
+b0+11 2 1 32 1 58 vs.core/prog-h-defonce-rooted?
 b0+499 2 1 28 1 87
 b0+501 2 1 59 1 73
 b0+507 2 1 28 1 87

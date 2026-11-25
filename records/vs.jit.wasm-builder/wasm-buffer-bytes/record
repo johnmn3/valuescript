@@ -2,12 +2,13 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-bytes
 source src/vs/jit/wasm_builder.vs
 span sha256:8367e58f8194675ddd87b26501efe83ed8e494fe6c9d16ba01e725572d17edd7 272
-module fn fn.wasm sha256:84891da6d9b3e1f6623b9bbbcfc396856f7b07d7274a2f2ff0402515f67b8681 816 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "length"
-leaf fn 2 "aget"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "\x02:ok"
+module fn fn.wasm sha256:86712cd705c2d26ecc21e6abd97af48001f0de31f5f869d1150019731d030c6c 1124 kind=1
+leaf fn 0 "length"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "vs.core/num-double"
+leaf fn 3 "aget"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "\x02:ok"
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

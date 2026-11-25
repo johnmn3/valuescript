@@ -16,8 +16,6 @@ b0+2319 2 3 64 3 82 vs.macros/-val-eq
 b0+2697 2 3 60 4 52
 b0+2704 2 3 92 3 110 vs.macros/-val-eq
 b0+3082 2 3 88 4 51
-b0+3084 2 -1 24 -1 54 vs.macros/-vec2
-b0+3088 2 3 88 4 51
 b0+3089 2 4 7 4 25 vs.macros/-val-eq
 b0+3467 2 4 3 4 50
 b0+3474 2 4 31 4 49 vs.macros/-val-eq

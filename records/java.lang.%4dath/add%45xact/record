@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.Math/addExact
+source src/java/lang/Math.vs
+span sha256:a33464ba9cebf9c025c2e813deb433b6f0ff21c5d58c98d4d6bd96aee9c66958 39
+order 1000000
+module fn fn.wasm sha256:075fd38a545519ec6e7d115503506fffda3f588f4bd5458015908a21d515d8a0 533 kind=1 arity=66
+leaf fn 0 "addExact"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "vs.core/num-addx"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

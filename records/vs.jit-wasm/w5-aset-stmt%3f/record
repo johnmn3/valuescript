@@ -1,0 +1,40 @@
+vs-record 1
+name vs.jit-wasm/w5-aset-stmt?
+source src/vs/jit_wasm.vs
+span sha256:20b32a41b6ddb21e66cc1d83edb137f4890316a7b924ef2374b1ced4b4cda316 648
+module fn fn.wasm sha256:c43af3c9571007f65b882c16c94497a221b2ed87e639b8ea82bcd4c38ab1a808 3573 kind=1
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.jit-wasm/uni-flag"
+leaf fn 8 "args"
+leaf fn 9 "vs.jit-wasm/ir-get"
+leaf fn 10 "vs.jit-wasm/ir-count"
+leaf fn 11 "vs.jit-wasm/uni-callee-name"
+leaf fn 12 "aset"
+leaf fn 13 "clojure.core/aset"
+leaf fn 14 "vs.core/aset"
+leaf fn 15 "vs.jit-wasm/-wcoff"
+leaf fn 16 "greater-or-equal"
+leaf fn 17 "vs.jit-wasm/local-fnidx"
+leaf fn 18 "slot"
+leaf fn 19 "vs.jit-wasm/w5-env-get"
+leaf fn 20 "vs.jit-wasm/w6-mt-host"
+leaf fn 21 "vs.jit-wasm/w5-raw-ix-kind"
+leaf fn 22 "greater-than"
+leaf fn 23 "vs.jit-wasm/w5-ah-locals"
+leaf fn 24 "vs.jit-wasm/-ACCB-TK"
+leaf fn 25 "count"
+leaf fn 26 "vs.jit-wasm/w5-aset-stmt-vt"
+inline vs.jit-wasm/-vcount
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+inline vs.jit-wasm/w5-arr-local?
+inline vs.jit-wasm/w5-aset-name?
+inline vs.jit-wasm/w5-f3j?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

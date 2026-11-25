@@ -7,9 +7,9 @@ b0+107 2 3 19 3 69
 b0+138 2 3 3 6 78
 b0+140 2 4 9 4 26
 b0+147 2 4 5 6 77
-b0+152 2 -7 23 -7 46 vs.jit.wasm-builder/wasm-buffer-length
-b0+154 2 -5 22 -5 45 vs.jit.wasm-builder/wasm-buffer-length
-b0+164 2 -7 23 -7 46 vs.jit.wasm-builder/wasm-buffer-length
-b0+217 2 6 7 6 76
+b0+152 2 6 11 6 71
+b0+154 2 6 38 6 60
+b0+164 2 6 11 6 71
+b0+217 2 -4 11 -4 24
 b0+224 2 4 5 6 77
 b0+225 0 0 0 0 0

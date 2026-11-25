@@ -1,0 +1,25 @@
+vs-record 1
+name vs.jit-wasm/w5-sc-lazy-shape?
+source src/vs/jit_wasm.vs
+span sha256:9f4da27943d1e4a48f9c0fae3638c0b894c205359c3bf63591e8edcfa547b203 310
+module fn fn.wasm sha256:1541d2f3383be88d24723bb24e47723516e18705ceceb51835807af5f1701e9d 1777 kind=1
+module clo-279ff0c149911a5e clo-279ff0c149911a5e.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-279ff0c149911a5e capc=1 argc=1
+leaf fn 0 "values-equal"
+leaf fn 1 "clo-279ff0c149911a5e"
+leaf fn 2 "vs.jit-wasm/w5-ci?"
+leaf fn 3 "make-fn-value"
+leaf fn 4 "bindings"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/ir-count"
+leaf fn 7 "forms"
+leaf fn 8 "greater-than"
+leaf fn 9 "vs.jit-wasm/w5-sc-lazy-shape?"
+leaf clo-279ff0c149911a5e 0 "bindings"
+leaf clo-279ff0c149911a5e 1 "vs.jit-wasm/ir-get"
+inline vs.jit-wasm/bind-init
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+inline vs.jit-wasm/nbinds
+inline vs.jit-wasm/w5-any-n?
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 7 2 18
-b0+94 2 -50 28 -50 69 vs.jit-wasm/-u37-hash-intern-field
-b0+146 2 2 7 2 18
 b0+148 2 2 3 2 43
 b0+153 2 2 21 2 42 vs.jit-wasm/-ir-slab-count
 b0+645 2 2 3 2 43

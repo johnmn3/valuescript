@@ -3,7 +3,7 @@ name eve.vec/live-offsets
 source vendor/eve/src/eve/vec.cljc
 span sha256:61075d0f2c7c60c443c872fee23ae312044dfb7dcd16169bc0c4f5a6ecd071eb 615
 module meta meta.wasm sha256:1f97efed1bac07e31cd8cdc3c460f6e62341d4e0685b1986f207afa802c27a10 944 kind=0
-module fn fn.wasm sha256:2c750e484e6092e122516d97e8fa0783bfa38120e10a6ed944a88896326c4670 1756 kind=1 arity=66
+module fn fn.wasm sha256:7ad9f9987fdc523f1f8d3ee4b48965a3781e1df8e6ecbd073cc2e07b8901b5b2 1752 kind=1 arity=66
 leaf meta 0 "eve.vec/live-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 16 "vs.core/num-inc"
 leaf fn 17 "persistent!"
 inline eve.vec/node-get
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

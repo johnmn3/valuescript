@@ -4,7 +4,7 @@ b0+15 2 2 11 2 31 vs.analyzer/wit-token
 b0+109 2 2 3 22 66
 b0+111 2 3 17 3 35 vs.analyzer/wit-token-kind
 b0+143 2 3 14 3 44
-b0+149 2 -1 46 -1 59
+b0+149 2 3 9 3 45
 b0+310 2 3 5 22 65
 b0+312 2 4 24 4 100
 b0+314 2 4 51 4 69 vs.analyzer/wit-token-kind
@@ -44,7 +44,7 @@ b0+1566 2 8 11 19 90
 b0+1568 2 15 15 15 28
 b0+1656 2 14 13 19 89 cond
 b0+1658 2 15 49 15 74 vs.analyzer/accumulator-2
-b0+1674 2 -4 7 -4 17 vs.analyzer/wit-parse-result
+b0+1674 2 15 31 15 80 vs.analyzer/wit-parse-result
 b0+1692 2 14 13 19 89 cond
 b0+1693 2 16 15 16 30
 b0+1781 2 14 13 19 89 cond

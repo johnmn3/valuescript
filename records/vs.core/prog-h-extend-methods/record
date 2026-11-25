@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-extend-methods
 source src/vs/core.vs
 span sha256:4a04d87f37876ab417bc9239587f7b9ebf069deb134bd5eb3d18541477587ab8 454
-module fn fn.wasm sha256:af938d098bada84a7ceb8293a74653b815c0f00243814b1ddf6a3e36fc63f336 1067 kind=1
+module fn fn.wasm sha256:6945447160da854c37d3185d04c95319ea047d9156c6bd03202b2e528b6ce26c 1068 kind=1
 module clo-9db188231d129325 clo-9db188231d129325.wasm sha256:6c750c04adf9c38edc83c1473e6a1e7c041741afb3cc708975e34cfd3e833a6f 556 kind=1 cid=clo-9db188231d129325 capc=0 argc=4
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
@@ -24,4 +24,4 @@ leaf clo-9db188231d129325 4 "vs.core/rt-passoc"
 inline vs.core/prog--swap!--5
 inline vs.core/prog-h-map-or0
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

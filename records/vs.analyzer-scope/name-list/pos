@@ -1,9 +1,10 @@
 == fn
 vs-pos 1 relative
 b0+15 2 1 25 1 41
-b0+131 2 1 21 1 65
-b0+133 2 1 42 1 62 vs.analyzer-scope/collect-refers
+b0+131 2 -26 27 -26 52 vs.analyzer-scope/-strlist-has?
+b0+133 2 -6 11 -6 28
+b0+216 2 1 42 1 62 vs.analyzer-scope/collect-refers
 b0+256 2 -3 15 -3 61 and
 b0+262 2 1 42 1 62 vs.analyzer-scope/collect-refers
-b0+547 2 1 21 1 65
+b0+547 2 -26 27 -26 52 vs.analyzer-scope/-strlist-has?
 b0+553 0 0 0 0 0

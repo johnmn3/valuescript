@@ -3,7 +3,7 @@ name eve.obj.impl/write-obj-block!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:e7a25ccbc16f9513134d1611222d8392337fde04ed8c0a63d48c1484bd235c5d 767
 module meta meta.wasm sha256:5f879c4fcc5d3ca8f9c07f8a153823e95bf3695f92f6b97912725b327b4385d2 975 kind=0
-module fn fn.wasm sha256:537f35831a673fc69710caf7b6a05cc0b1815d12914a062cc167da0bd1af57b2 17134 kind=1 arity=67
+module fn fn.wasm sha256:3f9d56bb4cd34edda14aa07990cc53e51ddf6b75aa07cf5a64a79a3ddd3822b0 17822 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/write-obj-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,19 +54,20 @@ leaf fn 28 "mmap/u16!"
 leaf fn 29 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 30 "vs.core/rt-scope-open-mark"
 leaf fn 31 "vs.core/num-lt"
-leaf fn 32 "aget"
-leaf fn 33 "vs.core/num-inc"
-leaf fn 34 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 35 "seq"
-leaf fn 36 "first"
-leaf fn 37 "\x02:offset"
-leaf fn 38 "\x02:type"
-leaf fn 39 "eve.obj.impl/write-field!"
-leaf fn 40 "next"
+leaf fn 32 "vs.core/num-double"
+leaf fn 33 "aget"
+leaf fn 34 "vs.core/num-inc"
+leaf fn 35 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 36 "seq"
+leaf fn 37 "first"
+leaf fn 38 "\x02:offset"
+leaf fn 39 "\x02:type"
+leaf fn 40 "eve.obj.impl/write-field!"
+leaf fn 41 "next"
 inline eve.obj.impl/->schema
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

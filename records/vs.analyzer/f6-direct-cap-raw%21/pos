@@ -1,0 +1,25 @@
+== fn
+vs-pos 1 relative
+b0+23 2 2 14 2 29
+b0+55 2 2 3 10 17
+b0+57 2 3 16 3 31
+b0+89 2 2 3 10 17
+b0+91 2 -7 20 -7 27
+b0+114 2 4 12 4 50
+b0+120 2 2 3 10 17
+b0+122 2 5 27 5 41
+b0+128 2 5 9 5 45 vs.analyzer/f6-direct-bound?
+b0+514 2 5 5 10 16
+b0+521 2 7 47 7 68 vs.analyzer/f6-direct-sym
+b0+531 2 -10 17 -10 34 vs.analyzer/f6-direct-l3
+b0+533 2 7 69 7 87 vs.analyzer/f6-direct-sym
+b0+543 2 -10 17 -10 34 vs.analyzer/f6-direct-l3
+b0+545 2 -11 11 -11 34 vs.analyzer/f6-direct-core
+b0+553 2 -10 9 -4 35 vs.analyzer/f6-direct-l2
+b0+555 2 8 105 8 126 vs.analyzer/f6-direct-sym
+b0+565 2 8 91 8 129 vs.analyzer/f6-direct-l2
+b0+579 2 -10 9 -4 35 vs.analyzer/f6-direct-l2
+b0+593 2 -10 17 -10 34 vs.analyzer/f6-direct-l3
+b0+609 2 7 7 10 15
+b0+1161 2 5 5 10 16
+b0+1162 0 0 0 0 0

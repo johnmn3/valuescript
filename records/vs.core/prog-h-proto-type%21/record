@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-proto-type!
 source src/vs/core.vs
 span sha256:3264e15c9d26de99cac974e1285623c4cd8151357fdd02aef67db5cb67d9478c 383
-module fn fn.wasm sha256:d3dfb250884cef9d45ed03c62e8357901d06148e9cc3b817e779287f83bb0a79 1260 kind=1
+module fn fn.wasm sha256:0a73aba07f2f16a1d8ae9adf9bfbb259d9e02ecbc9528e43c30bbaf339f9a085 1261 kind=1
 module clo-dc0c474889d5734a clo-dc0c474889d5734a.wasm sha256:51204612a6de8bd96d0a387a00180b410c62a4841a639dc5195bae8a08069e89 824 kind=1 cid=clo-dc0c474889d5734a capc=0 argc=3
 leaf fn 0 "clo-dc0c474889d5734a"
 leaf fn 1 "vs.core/rt-known-swap-fn?"
@@ -25,4 +25,4 @@ leaf clo-dc0c474889d5734a 6 " vs-extenders"
 inline vs.core/prog--swap!--4
 inline vs.core/prog-h-map-or0
 layout value
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

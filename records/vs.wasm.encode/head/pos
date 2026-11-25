@@ -2,6 +2,9 @@
 vs-pos 1 relative
 b0+9 2 1 21 1 37
 b0+95 2 1 17 1 60
-b0+97 2 1 38 1 55 vs.wasm.encode/fnth-or
+b0+97 2 0 30 0 104
+b0+137 2 1 38 1 55 vs.wasm.encode/fnth-or
 b0+155 2 1 17 1 60
+b0+156 2 -2 27 -2 71 vs.wasm.encode/kwv
+b0+160 2 1 17 1 60
 b0+161 0 0 0 0 0

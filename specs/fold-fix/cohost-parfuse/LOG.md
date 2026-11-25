@@ -1925,6 +1925,439 @@ claude/pensive-einstein-3n121g. The receiving agent starts from the branch tip a
   mint jit_wasm.vs, one probe pair, the 5-round gate alone, micro loops, matmul 200/500 at 1 and 4 workers.
 - **Stream 7 (D2, D3):** nothing local; D2's temporary probe-rows commit is `specs/handoff/patches/`.
 
+## 2026-11-23 ~9:33 AM ET — streams 2, 3, 7 (one agent): the probe pair's change list, frozen (rule 22)
+
+Tree 35e18f91bd (branch claude/gracious-babbage-0odvl3 over 5708556a81), shipped pair CP17 (builder 9556c54e, kernel
+ad3b0e7f). Box: 4 cores, 15 GB, this agent's alone (load ~1). Built in a worktree (/home/user/w/bt) so the tree's
+records/ stay as committed; the pair's files are never committed.
+**Measured first, on CP17** (`vs run`, 20,000 ops, specs/fold-fix/probes/s7/*.out, load 1.0–1.3):
+
+| op                                                                                                                         | B/op | where (rows lapped alone)                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------- |
+| `swap! a + 1`                                                                                                              | 673  | the `+` read 256 + the pin's cell 32 + rt-atom-peek's 64-B copy + the CAS's five 64-B copies 320        |
+| `swap! a plus-var 1` (a def'd var)                                                                                         | 417  | the pin 32 + the peek 64 + the CAS 320                                                                  |
+| `reset! a i`                                                                                                               | 481  |                                                                                                         |
+| read `+` as a value                                                                                                        | 256  | lookup-value: vr_reg's 64-B registry copy (x2: vr_lookup, vr-get-tail) + hm_get_or_off's 64-B buffer, … |
+| read a user defn as a value                                                                                                | 897  | make-fn-value/1 (not attributed further)                                                                |
+| **CORRECTION (stream 2):** the "9/11-argument call defect" is a phantom. On CP17 a compiled program's                      |      |                                                                                                         |
+| `(vs.ThreadUnsafePscr/add-row! tab "oslo" 5 5 5 1 0 0 0)` answers 0 and `add-row-w!` at 11 args answers 0; user defns of   |      |                                                                                                         |
+| 9 and 11 params answer 45 / 66 (specs/fold-fix/probes/s2/arity9.vs, .out). The failures came from bytewin_test §8, which   |      |                                                                                                         |
+| calls a retired PSCR API: `open!` with 4 args (it takes 5), `add-row!` with 6, `add-row-w!` with 8, and `promote` /        |      |                                                                                                         |
+| `probe-and-update!`, which exist nowhere in the tree. The producer is the test (retargeted below); no linker change.       |      |                                                                                                         |
+| **CORRECTION (session):** THE SESSION on the :redef dev image of CP17's records (69da4cc0) traps (`unreachable`) compiling |      |                                                                                                         |
+| `fold-chunk` once unit 7's census forms make the splice engage (with or without VS_BYTEROW) — cause not found here; a      |      |                                                                                                         |
+| suspected `(declare x)` unbinding a value def is disproved ((def zz (atom 5)) (declare zz) @zz → 5, bound? true). So the   |      |                                                                                                         |
+| VS_RUNG=why check runs on the probe pair's own compile instead (rule 7: changed tactic after two failures).                |      |                                                                                                         |
+| **The build carries, and nothing else:**                                                                                   |      |                                                                                                         |
+| kernel leg (kernel-rebuild, KERNEL_KEYSTREAM=1, fresh dir, window 160):                                                    |      |                                                                                                         |
+
+1. thread_word.vs — ThreadUnsafe_THW_CAS_SCRATCH / _PIN_TAB / _PIN_TOP / _ATOM_SCRATCH / _HM_SCRATCH appended; thw_memo k 5, 6;
+   thw_pin_top(_set), thw_atom_scratch, thw_hm_scratch (stream 7).
+2. atom.vs atom_cas_x — its two prepared copies in THE ATOM SCRATCH (stream 7).
+3. hamt.vs hm_get_or_off — its buffer in THE HAMT GET SCRATCH (stream 7); + D3's map step (d324a671a2).
+4. tally.vs / alloc.vs / eve_core.vs / header-map.vs — F2 as merged (805abc582f … 36c64fd59c, 05062b22e9) (stream 3).
+5. runtime.vs — the unsigned memory-end compare (fde23ec814) (runtime leg).
+   kernel ports (specs/macro/tools/ndefn.sh --all, K1 records re-encoded by the CP17 builder's kernel-encode):
+6. program_runtime.vs — F2's imports and rows; stream 7: katom_now via tally_atom_now, THE CAS SCRATCH (kcas, kcas_id,
+   kwrite), THE PIN STACK (rt-epoch-pin / -unpin), vr_find_user's probe in the scratch; D2's key scratch, write-line;
+   D3's map cursor; af332ff172's redef scan.
+7. vars.vs — vr_reg via tally_atom_now (stream 7).
+8. boot.vs — the tree's (D4's breadcrumb + boot snapshot, F17's window stop) — re-encoded because its records are stale.
+   corpus (session-start.py harvest, CP17 builder): core.vs, analyzer.vs, analyzer_scope.vs, interop.vs, macros.vs (A2's byte
+   loop 1f9eda6e23; unit 7's splice), jit_wasm.vs (F2 + 44ba53b833 w5-holds? + the callee walk), wasm/backend.vs,
+   jit/runtime_abi.vs — as the tree has them. Known limit: core's records are emitted by the CP17 emitter (no universe
+   re-mint on a probe), so core's own inline agets carry CP17's scope opens.
+   Then linkstream · byform-link (K1) · byform-land (its SPEED-GATE vs CP17). No second link.
+   **Measured on the pair, each A/B interleaved against CP17 with the load beside it:** speed gate alone (5 rounds);
+   matmul 200 peak RSS and 500 at 1 and 4 workers; vanilla_main fold-ms (VS_ROW=0 VS_F6_LINES=1, VS_BYTEROW unset / 1 /
+   trace) and lr2.vs B/row, µs/row; the VS_RUNG=why compile of the byte loop; probes/s7 B/op; tests d2_stream_alloc,
+   d2_line_source, tatwd_d3_bars, tatwd_u2_kernel_rows, tatwd_u3_view, byte_row, reduced_tag_tally, retire_class15_proof,
+   fold_par.
+
+### Nov 23, 9:36–10:46 AM ET — streams 2/3/7: the probe pair built (builder 0d0b694b, core 83d1ca5a, kernel e18ec631)
+
+Tree 44787573b8 + the two build fixes below (local input commit d5862b0a49), built in /home/user/w/bt; nothing of the
+pair is committed. Steps and walls (this box alone, load 0.5–4): K1 kernel-rebuild 467 s (1,811 bodies, 12 windows) ·
+the three ports re-encoded K1 in 3.5 min by batched encodes (`specs/macro/tools/ndefn-batch.sh`; one defn a process
+had done 241 of 3,034 in 631 s) · the corpus harvest 1,341 s (8 files, 0 E rows; `records.py check` stale 510, every one
+provenance — CP17-builder records under the CP16 builder of record — doubled 31 → 0) · runtime leg 97 s · linkstream 6 s ·
+byform-link 690 s (VALID 17,936,905 B, arm check CLEAN) · byform-land 280 s.
+
+**Defects met on the way, fixed at their producers (committed on the branch):**
+
+- `scripts/kernel-rebuild` sourced `art_table` without `art_sha_prime` / `_ART_SHA_OF` (the launcher's 21e12e9e5e): every
+  `art_table` call read `_ART_SHA_OF: unbound variable` under `set -u` (`05bf4515b6`).
+- `core.vs` called `prog-h-hof-xfdone` (D3's ae9d6e990c) above its defn with no declare: the harvest refused
+  (`E … Unable to resolve symbol: prog-h-hof-xfdone`, form 1085) (`dd086231ff`).
+- A layout link `vs -> /abs/path` is not followed under WASI's `/` preopen: the land's sha256 tool read nothing; the link
+  must be relative, as the landing scripts make it (`vs -> ../..`).
+
+**Stream 7 — what a write costs, CP17 → this pair** (`specs/fold-fix/probes/s7/{fnval,swapparts}.vs`, 20,000 ops, one
+worker, bytes exact, load 1.5–2): `swap! a plus-var 1` 417 → **1** B · `reset! a i` 481 → **1** B · `swap! a + 1` 673 →
+129 B (the `+` read's one 128-B block left) · read `+` as a value 256 → 128 B · a user defn read as a value 897 → 641 B ·
+peek + CAS 385 → 1 B (3,049 → 663 ns) · pin + unpin 32 → 0 B (615 → 129 ns) · rt-atom-peek 65 → 1 B. Tests on the pair:
+d2_stream_alloc and d2_line_source pass (CP17: d2_line_source 24 passed, 3 failed); tatwd_u2_kernel_rows, the l07 swap /
+validator / watch set, lazy_atom, lazy_seq, mm_g1_registry_atoms, swap_non_atom_pin, future_pins, deref_semantics,
+reduced_tag_tally, retire_class15_proof pass; kcas_displaced_old 10 passed, 2 failed as on CP17 (its identity-CAS fix,
+f29c7aa841, is not in this pair).
+
+**Stream 3 — F2 on this pair.** Speed gate alone: 1.08 (the land's 3 rounds, 7.62 vs 7.03 s), 1.13 (3 rounds, 7.58 vs
+6.72), 1.11 (5 rounds, 7.40 vs 6.69); load ≤ 1. STOP: 5–10 % over 1.034. Attribution (specs/fold-fix/probes/s3, /home/user/w/s3):
+the probe's `hex` compiles to the same 10,917 instructions on both pairs (4 of its scope opens marking); the micro loops,
+interleaved 3 rounds, load ~1: an `aset` of a boxed int +10.5 %, of a fresh string +16 %, the schedule loop's shape
++17 %, a small-int `aset` +5 %, pin + unpin −23 %. The cost is the overwritten box's release (CP17 run-kept it: a leak);
+the producer is the box itself — `int-array` / `double-array` elements are value words, so every int past the raw range
+and every double is a heap box that a store must release.
+matmul: 500 at one worker still traps on this pair (2,039 MB, 207 s; CP17 2,130 MB, 250 s). What an overwriting `aset`
+leaves live (`release.vs`, the third of three churns): a plain loop CP17 +20,000 → this pair −468 (all released); but
+matmul.vs's own shape at n=150 keeps all 3,429,694 of its stores on BOTH pairs, here in 1,366 full 10-KB floor-chain
+blocks — the read floor files them under a depth that stays open across the whole of `matmul`. Not the depth-0 mark (a
+literal n and no read before `matmul`: unchanged — two of my suspects disproved). Naming that depth needs a row that
+reads the thread's RMASK / DEPTH / FLR, a kernel change: the next build.
+
+**Stream 2 on this pair** (`specs/fold-fix/probes/s2`, /home/user/w/ab-rows.out, 20,000 rows, one worker). The 9- and
+11-argument calls (add-row!, add-row-w!) are a PHANTOM: both compile and answer right on CP17 (`s2/arity9.vs`); the one
+red, bytewin_test §8, was the test calling the retired 4-argument shapes (retargeted, 05bf4515b6). The line arm of `lr2`
+(VS_F6_LINES=1) 318 B / 13.9 µs a row against the vector arm's 192 B / 9.6 µs; the byte loop (VS_BYTEROW=1) 3,886 B /
+80.9 µs a row, ~100 class-3 boxes a row; answers equal (407 stations) on every arm. The producer: the row runs a
+SCOPE-OPEN per row at the `vs.ThreadUnsafePscr/probe` call, and `probe` takes boxed Long arguments and answers `cbox_i32`
+of an address — the row's words are boxed at a call the loop makes per row. Not built: a probe the rung lowers to a raw
+op (no call, no box).
+
+### Nov 23, 11:53 AM–12:10 PM ET — pair 2: the cross-thread trip is the boot port's; println loses its newline (fixed)
+
+- **Pair 1's cross-thread regression.** On pair 1 a core fn value invoked on a worker trips: `(pmap inc …)`,
+  `(fold 50 + + …)`, vanilla on the mesh (`RUN-TRIP form 17 throw {nil nil}`, `worker 1 trapped`); CP17 runs all three.
+  Pair 2 is pair 1's records relinked with ONE change, CP17's `vs.kernel.wasm.boot` records instead of the re-encoded
+  ones (/home/user/w/relink-boot.sh; mine kept in /home/user/w/b237/boot-probe): `pmap` (1 2 3 4), `fold` 4950, `future`
+  45, vanilla w4 runs — the trip is in boot.vs's changes since CP17, which the landing re-encodes: D4's boot snapshot
+  (3314983067) and F17's window stop (6ce9f63ef8). Not yet attributed between them; the next landing must not carry the
+  re-encoded boot port until it is. Pair 2's land: SPEED-GATE 1.09 (7.73 vs 7.09 s) STOP.
+- **println of a string writes no newline** (D2's 904d518d26, stream 7's writer): `/home/user/w/fp/nl.vs`, six
+  printlns, CP17 six lines, pair 2 ONE line of 42,000 B. The leaf and the newline were two iovecs of one `fd_write`;
+  wasmtime 45's preview1 `fd_write` writes only the first non-empty iovec and answers its count (the OOM writer at
+  program_runtime.vs ~89030 records the same). d2_stream_alloc passed because `with-out-str` writes a StringWriter, not
+  this path. Fixed at the producer: the write finishes a short write from where it stopped (c763f64935; the defn
+  encodes K1); it reaches an artifact at the next pair. The vanilla A/B's "DIFF" answers on pair 2 are this defect: the
+  line-1 hash covers the whole run-together output; the station lines themselves equal cfast's.
+- **Vanilla on pair 2** (/home/user/w/ab-van2.out, w4, interleaved, load 1.0–1.6): row 25–33 ms (CP17 24–31); generic
+  3.2–3.5 s; byte loop 3.3–4.0 s. CP17 has no generic switch, so its "gen" runs took the row fold (22–40 ms).
+- **matmul** (`vs run`, compile included; /home/user/w/ab-mm.out): n=200 CP17 28.2–37.8 s / 438 MB, pair 1 37.1–41.4 s /
+  470–562 MB, answers equal (-18.9179166625); n=500 traps on pair 1 at w1 (2,039 MB, 207 s) and w4 (2,356 MB, 184 s).
+
+**Gaps, with the reason named:** stream 3's gate 1.08–1.13 against ≤ 1.034 — the release of the overwritten box in an
+int/double array (CP17 leaked it); matmul 500 still out of memory — its stores park in floor-chain blocks under a depth
+open across `matmul`, not yet named. Stream 2's generic fold 3.2 s against the row fold's 25 ms — a boxed call per row in
+the byte loop. Stream 7: `swap! a + 1` 129 B (the `+` read's block), a user defn read 641 B, the 1,155 B map entry —
+not reached this round. Next build's change list: the newline fix, the swap!/reset-vals! identity CAS (f29c7aa841),
+CP17's boot records (or the trip's producer fixed), a row reading RMASK / DEPTH / FLR.
+
+### Nov 23, 12:05 PM–1:00 PM ET — streams 2/3/4/7: five producers re-derived from pair 1/2's own outputs; pair 3's change list
+
+Every item below was watched failing at this pin (pair 1/2 over d5862b0a49, CP17 beside it) before its fix was written.
+None is proven on a build yet: pair 3 carries them all.
+
+- **println of a string wrote no newline** (c763f64935). `/home/user/w/fp/nl.vs`, six printlns: CP17 six lines, pair 2
+  one line of 42,000 B. D2's rt-write-line wrote the leaf and the newline as two iovecs of one `fd_write`; wasmtime 45
+  writes only the first non-empty iovec and answers its count (program_runtime.vs's OOM writer records the same). The
+  write now finishes a short write from where it stopped. The vanilla A/B's "DIFF" answers on pair 2 were this.
+- **Every sequence view's first pull trapped in `quot`** (398a8bea37). `(def s (sequence (comp (map g) (take 3)) [1 2
+  3 4 5 6]))` → `RUN-TRIP form 3 quot`, g never called (CP17: [10 20 30], g on 1 2 3); fold_par_test (form 12) and
+  tatwd_u3_view_test (form 151) walled the same way on pair 1 and pair 2. D3's prog-h-xv-resume divided the run record's
+  raw length with `quot`; it now counts the stages in the loop that already walks them.
+- **The cross-thread trip was the boot snapshot emptying the globals image** (49b0586a58). Discriminator: the mesh
+  link's sidecar. Pair 1 (D4's 3314983067): `"image_globals": 0` with a snapshot; CP17 1,237 and pair 2 1,241, no
+  snapshot; the TCB clears the data in both (16,966,048 over 16,949,664). lk_mesh_image keeps a global the driver sets
+  unless another reached body sets it; vs_boot / vs_run / vs_restore set them all, so every image global left and no
+  worker adopted main's. The image test now skips the snapshot's three functions as it skips the driver. F17's window
+  stop (6ce9f63ef8) touches no runtime path.
+- **matmul 500's memory was the top-level let's open mark** (3996d91fdf). Read from the pair's own compile of
+  bench/plb2/matmul.vs (wasm2wat): every loop iteration of matmul opens and closes its own scope, the k and j
+  iterations marking, so their releases are bounded per k iteration. What stays open across matmul is the top-level
+  let: its region holds `(println (aget (aget c mid) mid))`, so it opened marking depth 1 before `(matmul a b n)` ran,
+  and every overwritten box was kept at depth 1 until the let closed (3,429,694 values in full floor blocks at n=150;
+  2,039 MB at n=500). A let whose binding inits may run user code and whose region has no loop the walk enters now opens
+  plain, its reads taking the row (prog--aget--2 → acc_slot → tally_floor_mark), which marks at the read.
+- **The byte loop never ran in the rung** (bdf5375edc, stream 2). lr2/parse-line__bloop1 shipped as the boxed
+  fallback: one body of 9,677 instructions, no i64 op, 873 box-i32 and 475 num-add/2 calls (3,886 B / 80.9 µs a row).
+  VS_UNI_FRAME=why: the rung frame (SCOPE-OPEN fn/6) then `UNI-GAP vs.wasm.encode: local l1145` — rt-scan16's v128
+  needle local, declared only when w5-body-scan16? finds the call, whose walk reads ir-count of a node (0) and never
+  does. VS_UNI_FRAME=bytes: the program link died rc 81 on 0xfd (`R 439 253 15 33`, i8x16.splat; lk_inext has no SIMD
+  arm). The loop now scans for the row's end with the line arm's scalar loop. NAMED, NOT FIXED: w5-body-scan16?'s walk
+  — fixed alone it turns a silent fallback into rc 81 until the program link decodes 0xfd and the hoist keys v128.
+
+Re-derived and left: the speed gate's 5–10 % (1.08–1.13 on pairs 1 and 2) is the release of the boxed int words the
+probe (toolchain/speed-probe.vs, sha256's schedule) overwrites; every F2 commit was already in pair 1 (0c103cc618,
+9645ce9ec8, 805abc582f, 23b155ba3f ancestors of d5862b0a49), so pair 3 is not expected to move it. The producer is the
+representation: int/double array elements are value words. Stream 7: a core fn read by name (`+`, `inc`) allocates
+and frees one 128-B block a read (alloc trace: site 1 then site 3 at one offset; a var holding the same value: none);
+identity holds (`(identical? held-read later-read)` true on CP17 and the pair). Located to lookup-value's bare-name
+miss path (vr-cached → var_or_fnval → var_lookup → vr-find-str / vr_find_user / vr-get-tail → fnval's memo); none of
+those reads allocates on inspection — not found here.
+
+### Nov 23, 12:55 PM–1:55 PM ET — probe pair 3 (builder f5fbecfa, core 60aaf9e9, kernel e18ec631) over bdf5375edc: the fixes proven
+
+Built in /home/user/w/bt3 (/home/user/w/build-p3.sh): pair 1's records and K1 kernel reused (no kernel source changed
+since), the two ports re-encoded (program_runtime 400 s, `f_wline` alone changed; boot 40 s, 369 records), the corpus
+harvested (core, analyzer, jit_wasm, macros: 1,214 s, 0 E rows, 55 records written; its rc 1 is records.py's new
+provenance verdict — 538 records "minted by 9556c54e, which diverged from the tree's builder of record 3535c2e5" — the
+pair-1 situation, not a refusal), linkstream 5 s, byform-link 611 s (CLEAN), byform-land 337 s. The harvest was restarted
+once (12:53 PM ET) to carry macros.vs (rule 22's restart, not a rebuild). Checks, each against CP17 (/home/user/w/m3-*.log):
+
+- nl.vs: 6 lines, lengths 5 100 5000 20000 16890 5 = CP17's (c763f64935 proven).
+- sequence + take: `(10 5 3)`, g called on 1 2 3 only = CP17's (398a8bea37 proven); tatwd_u3_view_test PASS (walled on
+  pairs 1 and 2).
+- 4 workers: `(pmap inc (range 4))` (1 2 3 4), `(fold 50 + + (range 100))` 4950, `@(future (reduce + (range 10)))` 45
+  (all tripped on pair 1), with D4's boot snapshot in the link (49b0586a58 proven). The sidecar now reads
+  "image_globals": 9090 (CP17's vanilla 1,237): vs_boot, cut from the untrimmed `_start` before the trim and saving every
+  mutable global, keeps every boot relocation live. scope_threads_test — the test the comment in lk_mesh_image names
+  for an untrimmed image's wrong answers — PASS, and pmap_release_test PASS. Finding, not fixed: the snapshot should be
+  cut from the trimmed `_start`, as transform.py splits the final module.
+- Tests (two at a time, load 2.7–8.3): d2_stream_alloc, d2_line_source, tatwd_u2_kernel_rows, byte_row, bytewin, l07
+  c10 / c1 / c4, retire_write_leak, lazy_atom, lazy_seq, future_pins, reduced_tag_tally, retire_class15_proof,
+  mm_g1_registry_atoms PASS. fold_par WALLED on its 60 s compile bound at load 2.7 (reruns alone).
+  kcas_displaced_old 11 passed, 1 failed (CP17 and pairs 1–2: 10 / 2): the identity CAS (f29c7aa841) made the
+  identity-contract row pass; the swap! :equal memory row leaks 4,013 live blocks over 2,000 rounds (CP17 2,015) —
+  class 3, the 2-element vectors x / y, ~1 a round on CP17 and ~2 on pair 3: the identity CAS's lost first attempt adds
+  a second peeked-and-marked version per round, and both survive the round. Open, named: where the swap loop's
+  keeps land (a scope that never tosses per round); the leak itself predates this branch (CP17's ~1 a round).
+- The land's speed gate: 0.90 (8.83 s vs 9.77 s, PASS) at load ~2.2 beside the cohost boot profile — reruns alone.
+
+### Nov 23, 1:48–1:55 PM ET — stream 2 on pair 3: the byte loop runs in the rung (bdf5375edc proven)
+
+lr2.vs on pair 3 (/home/user/w/lr2-p3.log; 1 worker, 20,000 rows, load 5–6 — the cohost baseline build beside it):
+VS_UNI_FRAME=why prints no gap for the byte loop (the two left are the ns forms, `NNS `); its frame now carries a rung
+body — 21,658 i64 ops in 116,237 instructions, where pair 1's had none. The byte loop: **115 B / 1,676 ns a row**
+(pair 1: 3,886 B / 80,860 ns), answers equal (407 stations); the line arm 318 B / 7,608 ns; the vector arm 192 B /
+5,718 ns. Left a row: one scope open (SCOPE-OPEN fn/6 first-impure=call:vs.ThreadUnsafePscr/probe, 31 sites) and ~2
+class-3 boxes — `probe`'s boxed call. Next unit: `probe` as a raw-typed leg import the frame appends when its body calls
+it (the r.pb / r.qe block pattern, runtime_abi.vs), lowered as a pure rung op — no box, no scope.
+
+### Nov 23, 1:31–3:45 PM ET — stream 4 item 1: CORRECTION — the boot's slowdown is not 6c5e379e31; probe pair 4; matmul re-derived
+
+**CORRECTION (direction: misattributed producer).** The handoff attributed "core.clj boot 279 s vs 47 s, eval-str 31 s
+vs 4.6 s" to the defmacro-Var change (6c5e379e31). Re-derived with two boot programs built on one tree (c98e77a65), one
+builder (CP17 9556c54e), one cohost (7b35acd), one script (`specs/fold-fix/cohost-parfuse/boot/record-emit11.repl`:
+record-emit10 with cohost's boot profiler on):
+
+| boot program                                                  | core.clj boot | eval phase | codemod | eval-str | emit     |
+| ------------------------------------------------------------- | ------------- | ---------- | ------- | -------- | -------- |
+| the tree (src/vs/repl at c98e77a65), load 2–3 (a link beside) | 350 s         | 251 s      | 84 s    | 37.6 s   | > 33 min |
+| REPL before 6c5e379e31 (src/vs/repl at 4fcb6d4795), alone     | 282 s         | 199 s      | 71 s    | 33.3 s   | ~ 45 min |
+
+Both: 0 errors, 833 events, emit failures 0, the same 230,284-B program. The three REPL commits cost at most the load
+difference; the regression lies between boot19 (the F17 measurement: record + emit 248 s, built on the CP11/CP12-era
+builder before THE LIBRARY STREAM) and 4fcb6d4795 — its builder or its compile route (the library stream, 31f3d05ddb).
+The discriminating build (the same tree, VS_LIB_STREAM=0) is running. Side finding: the whole-program compile cache's
+key carries no VS_LIB_STREAM (a VS_LIB_STREAM=0 build was served boot-cur's module in 38 s), so the A/B needs
+VS_COMPILE_CACHE=0. What runs slow is REPL-evaluated code generally — the stock forms' eval, the vanilla program inside
+eval-str (2,000 rows: fold 2.6 s), and emit-cp.repl (minutes for what was seconds) — not one REPL arm. 21a7b4fdd8's
+library-stream mint fix is proven by these builds: "libraries kept for the next compile" (it was never kept before).
+
+**Probe pair 4 (builder 1033535f, core 779dd846; /home/user/w/build-p4.sh)** = pair 3 + 5089b01c91 (THE LAZY MARK in every
+emitter: 3996d91fdf had reached only the byte emitter's lets, so pair 3's mm3 census was unchanged and its form4 still
+opened marking). Its land gate read 1.17 at load 2.5–5; pair 3's 0.90 under like load — the gate probe's two functions
+(hex, msg-byte) compile byte-identically on both pairs (10,919 and 582 instructions, the same opens and calls), so both
+readings are load; the gate reruns alone. matmul on pair 4 (memory, load-independent):
+
+- mm3.vs (n=150, census after matmul): 120,988 live class-3 (pair 3: 3,429,690), 349 floor blocks (1,366): the lazy
+  mark took (form2 / form4 open plain, their reads through the row).
+- bench/plb2/matmul.vs n=300: peak 1,496 MB (pair 3: 1,497); n=500 still traps (2,040 MB, 126 s). Its first binding,
+  `(if (seq *command-line-args*) (js/parseInt (first *command-line-args*)) …)`, reads an acc-backed list (pargv's
+  plist_acc) through acc_slot, which marks the let's depth at that read — before matmul runs. mmlit.vs (n a literal):
+  872 MB.
+- A second producer, open: mm3's shape at n=300 keeps 14,632,345 live class-3 values after matmul (~54 % of its 27M
+  stores; c5 48,355, floor blocks 565) where n=150 keeps none, the epoch advancing and min-safe = current (no reader
+  pinned) — mm5.vs (a census inside matmul) shows it growing ~48,000 a row of i. Not found here.
+
+### Nov 23, ~3:50 PM ET — the second matmul producer located to a count: ~145 k-iterations a row of i
+
+mm3.vs's shape on probe pair 4 at four sizes (census after matmul, class 3 / class 5 live): n=150 120,988 / 601; n=200
+2,278,974 / 11,136; n=256 7,643,352 / 29,443; n=300 14,632,345 / 48,355. The kept values fit n² · (n − 145) (2.0M, 6.9M,
+13.5M) and the class-5 blocks ~one per n of them: in every row of i, the first ~145 k-iterations release their j-loop's
+stores and every k-iteration after keeps all n of its releases and one 128-B block, past matmul's return, with the
+epoch advancing and no reader pinned. Something counted per i-row with room for ~145 k-iterations (a keep chain, a
+scope's records) overflows and then holds instead of releasing. Not fixed here; the next unit's first measurement is that
+count's owner (a census of keep blocks and floor blocks per k-iteration at n=146 vs 150 vs 160).
+
+### Nov 23, 4:30–6:15 PM ET — stream 2: why vanilla's generic fold never reaches the byte loop (probe pair 4, measured)
+
+Probe pair 4 (builder 1033535f, /home/user/w/bt3), `vanilla_main.vs` and `probes/s2/vanilla_nodoc.vs` (its
+parse-tenths docstring deleted) under `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=trace`, v500k, chunk 20,000:
+
+- **Under the mesh, 4 workers** (load 0.9): answer 3b3841e5f97b = cfast's, fold-ms 1,985 and 1,897, **no BYTEROW
+  line** — no chunk reached the byte loop.
+- **The loop itself works:** `fold-chunk` called directly on one LineRange chunk (`prog-h-fold-line-chunks text 20000`:
+  25 chunks, text a flat leaf) ran 35 ms — 1.75 us a row, one BYTEROW line answering -1 (every row in the table) —
+  against 108 ms on a 20,000-line vector.
+- **Three producers stand between the site and the loop:**
+  - parse-tenths' docstring refused parse-line's splice as a closure name of its body (`-agg-splice-spine-ok?`);
+    admitted in 286b2eeac1, UNPROVEN until the next pair.
+  - The windowed compile dropped every `VS_ROW_TRACE` / `VS_F5_TRACE` line (only RUNG-OFF / SCOPE-OPEN / UNI-GAP were
+    forwarded); fixed in 8a81a6ac67 (bash, proven by this entry's trace). The trace then reads: `text def text:
+    deferred` · `lines def lines: the file-range of text` · `site: VS_F6=0 or VS_ROW=0, the site stays as written` ·
+    `force vanilla-1brc/lines before a form that may read it`.
+  - **That force refuses arm A'.** It is `(alter-var-root (var lines) (fn [x__row] …))` in stats' own root form
+    (analyzer.vs rd-rewrite / rd-force-form). The census (agg-census-root!) reads alter-var-root as a meaning shift
+    after lines' def, so `f6-direct-lines-of` refuses lines as a line source and A' is not emitted: the module holds no
+    `__f6cap` var (a runtime `resolve` of text / lines / fold-chunk `__f6cap`: none, while add-row / parse-line /
+    parse-tenths `__aggcap` exist). The site runs over partition-all windows — the 1.9 s. Exempting the force from the
+    census is not enough: A''s caps are prepended to the walked root form, before the force, so `lines__f6cap` would
+    hold the file-range and the forced var the materialised vector, and A''s identity check would send every run to the
+    written form.
+- **Next unit (named, not built): the defer hook and arm A' agree on lines.** Either the hook leaves lines unforced
+  where the site takes A' (A' reads text, never lines), or the census and the cap placement read rd's force as no
+  shift and capture after it. Measured inputs for what A' would then cost: the cutter 22 ms (its byte loop), a chunk 35
+  ms in the loop; 25 chunks over 4 workers is ~220 ms plus the cut, still ~10x the row fold's 22 ms. The rest is the
+  row: 1.75 us against the row fold's ~0.18 us (500,000 rows in 22 ms at 4 workers) — the raw probe leg unit (no box,
+  no scope a row).
+- Not explained, recorded: one wasmtime instance (no mesh) folds in 4,477 ms; the same program with a probe root form
+  before stats (calling the cutter) folds in 15,358–15,447 ms, with no BYTEROW line either.
+
+### Nov 23, 5:00–5:25 PM ET — stream 4 item 1: the builder is not the boot's slowdown (CP11 vs CP17, measured alone)
+
+The REPL's evaluator and cohost's codemod are compiled code built from a handful of runtime operations, so a builder
+that made the boot 10x slower would make some of them slower. `specs/fold-fix/probes/s4/repl_ops.vs` times them (200,000
+passes each, ns a pass), compiled by CP11 (33b6de76, boot18's builder; worktree at f1276a986c) and CP17 (9556c54e), run
+alone and alternating, two rounds each, load 0.8–2.1:
+
+| op (ns a pass)          | CP11 r1 / r2  | CP17 r1 / r2  |
+| ----------------------- | ------------- | ------------- |
+| env chain lookup, 10    | 5,607 / 6,064 | 2,877 / 2,777 |
+| env extend, 2           | 10,569/11,676 | 10,592/10,242 |
+| atom swap!              | 9,461 / 9,637 | 8,918 / 8,841 |
+| map assoc (10 keys)     | 16,472/15,594 | 15,663/15,786 |
+| map get (10 keys)       | 7,622 / 7,818 | 7,378 / 7,788 |
+| 2-vector                | 5,035 / 5,181 | 4,710 / 4,666 |
+| try around a call       | 3,800 / 4,022 | 3,348 / 3,428 |
+| apply over [a b]        | 8,788 / 9,507 | 8,516 / 8,237 |
+| binding 2 vars + read   | 46,241/45,755 | 43,186/47,553 |
+| with-meta (a list)      | 44,447/42,859 | 42,648/46,076 |
+| into {} of 2 pairs      | 29,482/28,559 | 28,897/29,818 |
+| a defn form's walk (x1) | ~1.0 ms       | ~1.0–1.3 ms   |
+
+Every op equal or faster on CP17. The same inside a future (a unit, `repl_ops_unit.vs`): unchanged (map get 6,770,
+assoc 15,004), so the run's scope is not the cost either. And beside a large live heap (`repl_ops_big.vs`: a million
+small maps held and read first — built in 44,450 / 44,419 ms on CP11, 43,388 / 43,477 on CP17): every op unchanged on
+both. The builder is cleared. The REPL engine changed by 20 lines between boot19's tree (0914734840) and
+4fcb6d4795 (`src/vs/repl/session.vs`). What remains is to re-derive the baseline itself: the boot program in boot19's
+configuration (CP11 builder, the tree at 0914734840, cohost 7b35acd) is building (5:25 PM ET), to run
+record-emit11 alone.
+
+Recorded beside it, not this item's: every one of these ops costs microseconds on both builders (a map get ~7 us, a
+2-vector ~5 us, a bare loop pass with a string compare ~0.8 us, a small map built in a `for` ~44 us) — the general
+cost of code the rung does not type.
+
+The guest profiler (`wasmtime run --profile=guest`) wrote no profile on this box for any of these modules, a normally
+exiting one included; `perf` is not installed.
+
+### Nov 23, 5:25–7:00 PM ET — stream 4 item 1: FOUND — CP13's runtime undefer swept every var on every eval (4dbb32bdfa)
+
+- **The baseline re-derived** (the phantom rule's first step): the boot program rebuilt in boot19's configuration — CP11
+  builder 33b6de76, the tree at 0914734840, cohost 7b35acd — 2,304 s (`/home/user/w/s4b/build-b19.log`), then
+  record-emit11 run alone (load 1.7): **core.clj boot 47,019 ms**, eval-str 4,125 ms, emit failures 0, the whole run 211 s;
+  the emitted program byte-identical to the current tree's (sha 83bc522d35777dc1). The current tree's: boot 282,432 ms,
+  eval-str 33,306 ms, the run 3,119 s. Phases fast -> slow: codemod 4.2 -> 70.8 s, eval 30.2 -> 198.9 s, reading 3.5 ->
+  3.3 s, scan-macros 5.3 -> 5.1 s.
+- **One script, both programs** (`specs/fold-fix/cohost-parfuse/boot/ops.repl`, alternating, two rounds, load
+  0.6–0.8), us a call: `(eval '(zz 3))` **3,118 / 3,287 fast against 95,260 / 95,867 slow**; eval of a defn 23,877 /
+  22,979 against 115,474 / 123,692; read-string, macroexpand, symbol, keyword, with-meta, binding, assoc, str and an
+  interpreted loop equal within noise.
+- **The producer:** core.vs `prog-h-repl` — the hook every `eval`, `load-string`, `load-file`, `macroexpand` and
+  `macroexpand-1` goes through — called `prog-h-undefer-all!` (CP13, 3d36db0157): `ns-interns` of every namespace and
+  every root tested, on every call. In the boot program that is 93 namespaces and 3,249 vars; `ns-interns` of every
+  namespace alone costs 34 ms there (both programs, measured), the roots' tests the rest of the ~92 ms. The cohost boot
+  evaluates every stock form (and its codemod macroexpands), so every form paid it.
+- **Fix (4dbb32bdfa):** the deferred roots live only in compiled program vars, which the REPL reads in one place,
+  `vs.repl.eval/program-value` (and the mirrored-def fallback); both now read through `prog-h-var-get-forced` — CP13's
+  own per-var rule, one type test a read — and `prog-h-repl` sweeps nothing (`prog-h-undefer-all!` deleted).
+  UNPROVEN: the core half takes effect on the next probe pair; its checks are runtime_undefer_test, the eval path's
+  `undefer_probe.vs`, and the boot timed alone.
+- **Ruled out on the way, measured alone** (`specs/fold-fix/probes/s4/`): the builder — every REPL / codemod runtime op
+  (env chains, atoms, maps, vectors, try, apply, binding, with-meta, into, mapv, a form walk, symbol / keyword making,
+  read-string, gensym) equal or faster on CP17 than CP11, on a small heap, inside a future, beside a million live maps;
+  the two programs' code (cohost 1.03x, core 1.01x, the analyzer 1.00x the bytes). Not this item's: these ops cost
+  microseconds on both builders (a map get ~7 us, a small map ~44 us), and keyword making grows with the table (50 ->
+  66 us over 100,000 new keywords) on both.
+
+### Nov 23, 6:45–8:00 PM ET — probe pair 5 (builder 197d2048, core e134e586, kernel e18ec631): stream 4 item 1 PROVEN
+
+Change list (frozen, `/home/user/w/build-p5.sh`): core.vs — prog-h-repl sweeps no var, the REPL reads a program var
+through prog-h-var-get-forced (4dbb32bdfa); macros.vs — the splice admits a docstring (286b2eeac1). Everything else pair
+4's. harvest 376 s (0 E rows; rc 1 the provenance verdict, 548 records minted by 9556c54e), linkstream 5 s, byform-link
+599 s (CLEAN), byform-land 216 s: SPEED-GATE 1.06 STOP (7.20 vs 6.79 s, load ~1.1) — stream 3's named residue (boxed
+int array elements' release), not this pair's two changes.
+
+- **The undefer contract** (alone, load 0.8–1.7): runtime_undefer_test `VS-TEST: files=1 pass=1 fail=0`; the eval path's
+  `undefer_probe.vs` compiled `--repl` (249 s), v500k: eval / resolve / ns-interns of lines -> PersistentVector 500000,
+  var-get of text -> String 6853754 (v500k's bytes) — JVM Clojure's answers on every path.
+- **The boot** — the boot program rebuilt on pair 5 from the branch tip (1,741 s), record-emit11 run alone (load 1.9):
+
+| boot program                   | core.clj boot | codemod | eval    | eval-str  | whole run |
+| ------------------------------ | ------------- | ------- | ------- | --------- | --------- |
+| boot19's configuration (CP11)  | 47,019 ms     | 4.2 s   | 30.2 s  | 4,125 ms  | 211 s     |
+| the tree before the fix (CP17) | 282,432 ms    | 70.8 s  | 198.9 s | 33,306 ms | 3,119 s   |
+| **pair 5 (the fix)**           | **45,946 ms** | 3.5 s   | 31.4 s  | 3,991 ms  | **188 s** |
+
+The same boot (421 ok, 61 replaced, 191 host, 137 skipped, 0 errors), 833 events, emit failures 0.
+
+- **The emitted program changed in 16 lines and still answers right.** Pair 5's emit (sha 67268e1f) writes
+  core.clj's definline bodies (`booleans` and its kin) as the reader's `(clojure.core/syntax-quote …)` form where the
+  sweep-era emit wrote its expansion `(clojure.core/seq (clojure.core/concat …))` — the swept var reads had realised the
+  REPL's lazily expanded macro forms as a side effect. Compiled and run on the mesh by pair 5 (the cohost prelude served,
+  VS_HOST_ROOTS = cohost 7b35acd), 4 workers, v500k chunk 20,000: compile + first run 1,216 s, **fold-ms 28 and 33,
+  answer 3b3841e5f97b = cfast's** both runs (load 0.5–1.1).
+- Open in stream 4: item 5's served compile (1,216 s here, compile + first run, against the target ~83 s + 205 s);
+  up1_ns_reflection reruns alone (it walled at its 60 s compile bound at load 5 beside a build).
+
+### Nov 23, 8:00–9:00 PM ET — stream 2 on probe pairs 5–7: the docstring proven; vanilla's chunks reach the byte loop, and the site is 7x slower for it
+
+- **The docstring splice (286b2eeac1) PROVEN on pair 5:** vanilla_main.vs as written (parse-tenths keeps its docstring)
+  under `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=1` compiles `vanilla-1brc/parse-line__bloop1` (2 name rows); on pair 4, none.
+- **The defer hook and arm A' agree on lines (9496cd4c61 + f4a1d945b7), PROVEN on pair 7** (builder a943066f, core
+  937d4eb5, kernel e18ec631; land gate 1.07 STOP — stream 3's residue). The trace reads `site: arm A' cuts the chunks from
+  the text's leaf; lines stays deferred`; the module holds the three `__f6cap` vars (pair 4: none). LOST TIME, rule 22:
+  pair 6 (builder 27aa1397, ~16 min) carried 9496cd4c61 alone and its compile of vanilla trapped (`memory fault at wasm
+  address 0xffffffff`, nsc-defs-has? under f6-direct-line-fn? under rd-aprime-site?): the walk's predicates read the
+  walk's namespace from f6-walk-ns, which only f6-direct-top sets — the defect was mine; f4a1d945b7 sets it for the
+  hook's call.
+- **Measured on pair 7 under the mesh, 4 workers, v500k chunk 20,000, alone (load 1.0–1.1), every answer 3b3841e5f97b =
+  cfast's:**
+
+| run                                               | fold-ms                  | BYTEROW lines |
+| ------------------------------------------------- | ------------------------ | ------------- |
+| generic, `VS_BYTEROW=trace`                       | 13,254                   | 25 (of 25)    |
+| generic, `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=1` x3 | 13,050 / 13,937 / 13,080 | —             |
+| the row fold (default) x2                         | 25 / 22                  | —             |
+
+Every chunk now reaches the byte loop, and the site is slower for it: 13.0–13.9 s against the 1.9–2.0 s the same
+program folded in over partition-all windows on pair 4. The loop is not the cost — one 20,000-row LineRange chunk
+folds in 35 ms called directly; 25 chunks over 4 workers is ~0.25 s — so ~0.5 s a chunk goes to the chunk itself on
+its way to a worker. That is the measured reason arm A' was switched off (analyzer.vs, VS_F6_LINES' note: every
+LineRange chunk stores the 6.85 MB text in a struct slot, which hashes the whole text, 41 ms a chunk; the arm "comes
+back on when its chunks are number triples walked by a twin of the chunk fn that takes the leaf as an operand"). The
+slice cache is not it (prog-h-fold-cache is nil unless fold-cache-arm!). The arm stays OFF by default (VS_F6_LINES
+unset), so nothing changes for a program that does not ask.
+
+- **Next unit, named:** split the ~0.5 s a chunk between the chunk's construction (line-range over the leaf) and its
+  hand-off to a worker, then the shape the note names — chunks as [lo hi lim] numbers, the leaf an operand of the chunk
+  fn's twin. After that the row itself (1.75 us against the row fold's ~0.18 us a row: the raw probe leg).
+
+### Nov 23, 8:55–9:05 PM ET — stream 4 item 4: up1_ns_reflection no longer walls on its compile; it trips at run
+
+- **The compile bound was the library stream never kept.** Under `vs test` the composed program (the REPL engine in
+  front of the test, a `^:vs/repl` ns) walls its 60 s compile bound before the step that keeps the library stream, so
+  no run ever served it (two walls today, load 0.7 and 5). A plain `vs compile` of the test file (no bound) minted it
+  once: 217 s, `libraries kept for the next compile: …/lib-stream/56d871728865cfc1e6579a03`. `vs test` then compiled
+  served: 52 s in all.
+- **Then it trips at run:** `WALLED(run: form 1052 vs.core/eve-vector-raw)`; the program run directly (the minted
+  module) reads `RUN-TRIP form 1031 vs.core/eve-vector-raw`. That trip is a known class, written down in core.vs
+  (FRFOLD, 2026-11-15): a closure environment of 7 slots or more goes through vs-vector -> eve-vector-raw, which is
+  unbound in a compiled program. A form of the composed REPL program makes such a closure. Not fixed here; the next
+  step is the form (1031's source) and then the producer — bind the row in programs, or keep a wide environment off
+  vs-vector — not a workaround at the one site. Tree: the branch at 5826fd6020 (REPL source with 21a7b4fdd8), CP17's
+  pair, cohost not involved.
+
 ## 2026-11-23 12:17 PM ET — stream 8 (lane D4) handed over: Clojure-semantics reds
 
 Everything is on the branch through `88ad4dce5a` (lane-d4 worktree clean: nothing uncommitted, build outputs removed). No
@@ -2699,6 +3132,254 @@ p1.vs (U) without its release form reads the plain times; retire_parity_test, re
 retire_write_leak_test, retire_oracle_rows_test; the land's SPEED-GATE (two more stores per pin on the swap path). Not
 done here (no link, mint, kernel rebuild or suite in this lane); the patch is bracket-balanced, not compiled.
 
+### Nov 23–24, 9:15 PM–12:30 AM ET — the native lane merged; CP18 re-baselined; probe pair 8 (the branch's whole delta over CP18)
+
+- **Merged** `origin/spike/chicory-selfhost` (tip 8be590a0f4, stream 5's collation 3ad13fb268, CP18) with `--no-ff`:
+  ea279d256f. Five conflicts composed: scripts/kernel-rebuild, boot.vs's mesh image test and program_runtime.vs's short
+  `fd_write` — the same defects fixed on both sides; one implementation each (the native lane's, which CP18 ships) with
+  both receipts — core.vs's declare line (the same names, two orders) and this LOG (both blocks). Marker sweep: 21 files
+  in HEAD and in each parent, none new.
+- **CP18 re-baselined** (builder a1e26109, core 9f218e05, kernel ad3b0e7f; alone, load 1.0–1.7; every answer cfast's):
+  vanilla row 23 / 20 ms; `VS_ROW=0 VS_F6_LINES=1 VS_BYTEROW=1` 21 / 22 ms — the trace reads `stats takes the streamed
+  row fold`, so CP18 has no generic baseline; core's cutter 11,124–11,432 ms (prog-h-line-skip 10,205–10,433, 25
+  structs 995–1,054); matmul 200 24.35 / 24.36 s, 530 / 439 MB; matmul 500 traps at 2,039 MB (119 s);
+  kcas_displaced_old 10 / 2; fold_par PASS; tatwd_d3_bars 73 / 3.
+- **Probe pair 8** (builder b4671168, core bc568281, kernel e18ec631; `/home/user/w/build-p8.sh`): K1 kernel rebuild
+  338 s; harvest of core / analyzer / macros / jit_wasm / jit/runtime_abi / wasm/backend 1,194 s, 0 E rows; the
+  program_runtime re-encode under `ndefn.sh --all` walled its 3,600 s bound (rc 124) — rerun with ndefn-batch.sh
+  (program_runtime 81 s, boot 18 s, vars 3 s); link 631 s, land 253 s, SPEED-GATE 1.10 STOP (stream 3's residue).
+  Against CP18 (alone, load 1.0–1.5, every answer cfast's): vanilla row 24 / 29 ms (same); generic 13,178 / 13,217 ms
+  (pair 7's); **the cutter unmoved** — prog-h-line-skip 10,564 / 10,805 ms with num-long (08b9c8ff28 cast nothing that
+  costs: the producer is elsewhere in core's compile of that loop, named not found); matmul 200 **28.59 / 28.14 s**,
+  558 / 469 MB (CP18 24.4 s — the branch's delta is ~16 % slower, as pair 4 was); matmul 500 traps at 2,039 MB;
+  **kcas_displaced_old 11 / 1** (10 / 2); **tatwd_d3_bars 75 / 1** (73 / 3); fold_par 67 / 1.
+- **fold_par's row was false on JVM Clojure 1.12.0** (1768b2bfce): `(with-redefs [fold-chunk (fn [_] {})] …)` compared
+  s1-serial — which never calls fold-chunk: the JVM answers the 7-station map — with the site — the JVM answers {}.
+  Pair 8 answered both sides as the JVM does; CP18 passed with a left side of {}. The row now compares the written form
+  kept unfused: PASS on pair 8 and CP18.
+- Open, in order: matmul 200's ~16 % (the branch's delta; pair 4 measured the same after THE LAZY MARK); the cutter's
+  loop in core (10.5 s where the same body as a program defn is 19–22 ms); matmul 500.
+
+### Nov 24, 12:35–12:50 AM ET — stream 3: matmul 200's ~16 % on the branch is F2's release on every `aset`
+
+matmul's hot function compiles identically on CP18 and probe pair 8 (1,067 instructions, 43 loads, 107 calls — box-i32
+48, rt-lng-bits 16, prog--aget--2 6; pair 8 opens two scopes fewer), so the cost is in what it calls.
+`specs/fold-fix/probes/s3/mm_ops.vs`, both pairs, alternating, two rounds, load 0.6–0.9, ns a pass: `(aget (aget m i)
+j)` 2,805 / 2,850 CP18 against 2,814 / 2,963; **`aset` of a double 4,399 / 4,374 against 5,721 / 5,725 (+30 %)**;
+mul-add 4,293 / 4,306 against 4,215 / 4,363; a let per pass 3,208 / 3,103 against 3,097 / 3,174. CP18 is "wave 3 minus
+F2"; the branch carries F2 — an overwritten element released to THE READ FLOOR (tally.vs tl_floor_rel) — so every store
+pays it, and matmul stores one per inner iteration. The same producer as the speed gate's residue: array elements are
+boxes, so a store has an old box to release. The fix named: primitive arrays (double-array, long-array, int-array) hold
+raw 8-byte values — a store releases nothing — a representation change of the kernel's arrays, its own unit.
+
+## 2026-11-24 1:15 AM ET — auto-par-fuse taken over (one agent, fresh box): the row fold is to be deleted, the general path made the only path
+
+Branch `claude/gifted-fermi-gid8t3`, fast-forwarded to `claude/gracious-babbage-0odvl3` @ 5edfb45bab. Shipped pair CP18
+(builder a1e26109). Box: 4 vCPU, 15 GB, fresh — `/home/user/w` (probe pair 8, the JVM jars, v500k) did not exist here.
+Installed this session: wasmtime 45.0.1 CLI + c-api (the C embedder built), npm wabt 1.0.39, Clojure 1.12.0 +
+spec.alpha 0.5.238 + core.specs.alpha 0.4.74 from Maven Central (`/home/user/w/jvm-clj`, runner `/home/user/w/clj.sh`).
+v500k REGENERATED (`bench/1brc/generate.js` is unseeded): sha256 fe8c15dfe3a36444, 6,851,896 B, 500,000 rows; cfast's
+answer on it (sha256 of its two output lines) be977f024144. Every fold-ms below is this file's, chunk 20,000, `vs mesh`.
+
+### 1:22 AM ET — THE ROW FOLD HAS A RESULT STORE IN THE HOST (found by reading; not in the handoff)
+
+`term/hosts/c/mesh.c` "THE FOLD STORE" (doorbell ops 11 PUT / 12 GET, `db_fold`): the row fold's finished, merged table
+is written to `~/.cache/vs-hosts/vs-embed-mesh/fold/<sha>.row`, keyed by the module's sha256 and the input file's dev /
+ino / size / mtime / ctime; `__row-run` asks for it first (`__row-cget`, analyzer.vs rd-tpl-20) and a later run of the
+same program on the same unchanged file loads the stored answer and folds nothing. `VS_MESH_FOLD=0` turns it off.
+MEASURED (CP18, vanilla_main.vs, default = the row fold, load 0.6–1.0, every answer = cfast's):
+
+| run                                  | workers | fold-ms                |
+| ------------------------------------ | ------- | ---------------------- |
+| first run of the file (store empty)  | 4       | 18                     |
+| repeats, store on (the default)      | 4       | 7 · 7                  |
+| repeat, store on                     | 1       | 11                     |
+| store off (`VS_MESH_FOLD=0`), 5 runs | 4       | 16 · 18 · 16 · 19 · 17 |
+| store off                            | 1       | 25                     |
+
+So a repeated default run of the row fold reports a cached answer's load time, not a fold. The store is part of the
+row fold and is deleted with it. The row fold's own number on this box: 16–19 ms at 4 workers, 25 ms at 1.
+
+### 1:20–1:30 AM ET — VSv1's measured number, with its source
+
+VSv1's auto-par-fuse was the JavaScript fusor `src/vs/macros.js` (2,988 lines at atom.broker b8fb6a8712fa, the parent
+of a8f5151791ae "D1 CLOSES: retire the auto-par-fuse fusor", 2026-08-05; copied to `/home/user/w/v1/` for reading). Its
+recorded number: `docs/auto-par-fuse/perf-tracking.md` and `docs/auto-par-fuse/README.md` at atom.broker 19371a631 —
+reference bench `bench/1brc/idiomatic_1brc_fold.vs` (the reducer tagged `^{:combiner merge-stats}`), `--no-cache`,
+4-core sandbox, auto-fold + auto-deftype: **10k rows 0.66 s · 100k rows 3.1 s · 1M rows 27 s** (plain serial 2.6 s /
+30 s / 381 s). That is 27–31 µs a row; no 500k figure is recorded (3.1 s × 5 = 15.5 s, 27 s / 2 = 13.5 s by its own
+rows). Its design, read: unwind the form to a step list; classify each step (transducible and parallel-safe /
+stateful / other) with an inferred purity gate; fuse the stages into one transducer; a reduce whose reducer is in the
+associative roster (+ * min max bit-or bit-and bit-xor; str / concat ordered; into [] #{} {}) or carries a user
+`^{:combiner m}` becomes `(reduce m init (pmap-sync (fn [chunk] (transduce xf f init chunk)) (partition-all N coll)))`.
+No byte scanner, no shape matcher for one program.
+
+### 1:27 AM ET — the reference a general runtime reaches: JVM Clojure 1.12.0 on the same program, same file, this box
+
+`/home/user/w/clj.sh specs/fold-fix/probes/vanilla_main.vs data/v500k.txt 20000 phases` (one cold JVM run, 4 cores):
+slurp-ms 57 · split-ms 140 · **fold-ms 468** · answer be977f024144 = cfast's.
+
+### 1:24 AM ET — the cutter's defect, re-derived on CP18 and located in the emitter's frame rule (static)
+
+Re-derived (tree 5edfb45bab, CP18 a1e26109, wasmtime 45.0.1, fresh v500k, `vs mesh --workers 1
+specs/fold-fix/probes/s2/cut_parts.vs`, two passes): core's prog-h-line-skip over the 25 chunk starts 8,584 / 8,623 ms;
+25 line-range structs 870 / 851 ms; the whole cutter 9,026 / 9,748 ms.
+The producer (jit_wasm.vs:3836 `w5-body-rung-frame?`): a frame's numbers are raw i64 only when its body calls a
+`vs.core/num-*` row (`w5-rung-scan` mode 1) AND holds no language-intrinsic numeric call (mode 2:
+`w5-intrinsic-numeric-call?` — the core names `+ - * < > = inc dec zero?` …). A user namespace's `+` is rewritten to
+`vs.core/num-add` by the analyzer, so the loop as a program defn is a typed frame (19–22 ms). In core.vs a bare `+ < =` IS the intrinsic, so core's copy is vetoed whole: CP18's compiled body (function 14147 of valuescript.wasm,
+`wasm-objdump -d`) is f64 arithmetic over boxed operands with a box allocation (`call 3097`), a scope open and close
+(`call 4044` / `4045`) and a generic `=` (`call 2750`) on every byte. 08b9c8ff28's `num-long` casts added a num-* call
+(mode 1) and left the vetoing intrinsics (mode 2) — why probe pair 8 read the same 10.5 s. The fix is the loop spelled
+in the tower's rows (`num-add`, `num-lt`, `num-equals`), as the analyzer spells a program's; unproven until a pair.
+
+### 1:27–1:32 AM ET — THE SCOREBOARD BEFORE ANY CHANGE: the shipped pair on the program and three reworded twins
+
+Twins, `specs/fold-fix/probes/gen/`: `twin_rename.vs` (every function and local renamed, shapes and order kept) ·
+`twin_let.vs` (lets reordered, vectors destructured instead of read by nth, if-let written as let + if, the file work
+in one function's let instead of top-level defs) · `twin_parse.vs` (the line cut at its last `;`, the temperature read
+digit by digit in a loop, the per-station value a map `{:lo :sum :hi :n}`, the merge `merge-with`). Each answers
+cfast's answer on JVM Clojure 1.12.0 (`/home/user/w/logs/jvm-twins.log`).
+CP18 (builder a1e26109), `vs mesh --workers 4`, `VS_MESH_FOLD=0` (the result store off), v500k fe8c15df, chunk 20,000,
+load 1.0–2.4, three runs each, every answer be977f024144 = cfast's; JVM Clojure 1.12.0, one cold run each, 4 cores:
+
+| program      | CP18 path taken                      | CP18 slurp-ms | CP18 split-ms | CP18 fold-ms             | JVM fold-ms (slurp / split) |
+| ------------ | ------------------------------------ | ------------- | ------------- | ------------------------ | --------------------------- |
+| vanilla_main | the row fold (the recognizer)        | 2             | 0             | 16 · 18 · 16 · 19 · 17   | 468 (57 / 140)              |
+| twin_rename  | the row fold (names are not matched) | 2–4           | 0             | 18 · 18 · 18             | 554 (60 / 165)              |
+| twin_let     | generic (no deferral: let-bound)     | 17            | 333–368       | 4,359 · 4,106 · 3,910    | 701 (57 / 147)              |
+| twin_parse   | generic over the deferred file vars  | 2             | 0–2           | 17,922 · 14,340 · 14,431 | 538 (69 / 145)              |
+
+One computation, four spellings: 17 ms, 18 ms, 4.1 s, 14–18 s on the shipped pair — a 230x and an 840x cliff — where
+the JVM reads 470–700 ms for all four. The 17 ms is the recognizer's; VS's general path is 6–33x slower than a cold JVM.
+
+### 1:33 AM ET — what it costs to HOLD the 6.85 MB text (probes/gen/slot_cost.vs, CP18, three rounds, ms)
+
+a var's root (`def`) 46.8 / 67.9 / 69.3 · a map value 46.9 / 34.0 / 33.8 · an atom 47.3 / 34.8 / 40.1 · a struct field
+(`vs.core/line-range`) 47.8 / 34.0 / 39.9 · a transient map's `assoc!` 35.9 / 35.7 / 48.9 · **a vector slot 0.0 · a
+closure's environment 0.0 · a pmap over a fn closing over it 1.0–2.5**. The producer (kernel eve.vs, the slot's tier
+3): a STRING_LEAF stored in an ExtCID-headed slot is stored under the SHA-256 of its bytes, computed at every store
+(~34 ms for 6.85 MB). So arm A''s 25 LineRange structs pay 25 hashes (851–870 ms measured), and a top-level
+`(def text (slurp f))` pays 47–69 ms before any fold. A chunk held as a VECTOR `[leaf lo hi lim]` pays none.
+CORRECTION (1:40 AM ET, probes/gen/carrier_cost.vs and door_cost.vs, CP18): a vector holding the text pays nothing
+when BUILT (a literal, `vs.core/prog--vector--4`, the line arm's door: 0.0 ms a call) and 33–35 ms when it is conj'd
+into another vector (25 of them 825–871 ms). A generator carrier (`vs.core/lazy-seq-gen-w`: the text held by the
+carrier's force closure, lo / hi raw words) pays nothing either way: 25 built 0.28–0.30 ms, 25 LineRange structs
+827–984 ms; each kind through pmap 2.3–3.6 ms. The byte loop's 1.7 us a row is the row's own (the door is 0.0 ms).
+
+### 1:35–1:46 AM ET — PROBE PAIR G1, CHANGE LIST FROZEN (rule 22): the row fold deleted, the general path its only path
+
+Built in `/home/user/w/bt1` with `specs/fold-fix/cohost-parfuse/cp8/probe-s8.sh` (stream 8's script: a throwaway worktree,
+nothing of the pair committed). Kernel and ports are the tip's, no edit of mine: K1 kernel-rebuild 1:34–1:38 AM ET →
+kernel.wasm e18ec6317fc77cd0 (probe pair 8's), runtime cba89232 (CP18's); boot re-encoded 107 s, program_runtime
+re-encoding. The harvest (shipped builder a1e26109) of analyzer.vs, analyzer_scope.vs, core.vs, macros.vs,
+wasm/backend.vs, jit_wasm.vs, jit/runtime_abi.vs — the tip's state plus, and nothing else:
+
+1. **analyzer.vs — THE ROW FOLD DELETED**: 117 definitions, 1,373 lines. The hand-written byte scanner carried as text
+   (rd-tpl-0…22, rd-tpl-vsf / vsf2 / vsf-off, rd-helper-text), the 1BRC shape matchers (f6-row-tenths? / -parse? /
+   -step? / -seed? / -assoc? / -sum? / -slot? / -nth? / -subs3? / -subs4? / -pl? / -str? / -num? / -call? / -iflet /
+   -no-shift?, rd-merge? / -merge-fn? / -merge-assoc? / rd-nth-pair?, rd-form=?), the record row (rd-row-type … rd-step-rt),
+   the row plan and its site forms (rd-site-plan / -plan2 / -plan-row / -plan-f1, rd-row-of, rd-cfn-f1, rd-site-form /
+   -row / -chunk, rd-helper-forms / -let, rd-idents, rd-row-prelude), the `VS_ROW` switch (rd-row-on?), the flat-map
+   cursor sites (rd-fc-*: 40 definitions) and rd-core-ok? / rd-names-free? / rd-tinit?. SORTED, not swept: the cut is
+   the set of definitions the kept entry points no longer reach once rd-rewrite holds no row plan and no flat arm
+   (`/home/user/w/closure.py`: 64 kept, each named with its caller in the block's new header). KEPT, with the general
+   path's use of each: the deferral record and its forces (rd-rewrite → arm A' reads the text, lines unread);
+   rd-reads? (the hook's test; ses-file-work?); f6-row-fn-parts / -defn-parts (F1's f1-tl-rf-purity, C9's
+   f6-c9-rf-code); rd-f1-site / rd-pa? (arm A's site, f6-direct-a-site); EAGERMAP (rd-eager-root); THE TRANSIENT-LOCAL
+   FOLD (f1-tl-*: the purity rule by which arm A proves a chunk fn pure — a rule over any reducer on a local
+   transient, relabelled, not the row fold's).
+2. **analyzer.vs — arm A' with no switch**: `VS_F6_LINES` / f6-lines-on? deleted (rd-aprime-site?, f6-direct-aprime-t).
+3. **core.vs — the cutter typed**: prog-h-line-skip's arithmetic in the tower's rows (num-add, num-lt, num-equals), its
+   base through the long door.
+4. **core.vs — THE LINE CHUNK**: a chunk of a text's lines is a generator carrier of kind 9 (prog-h-line-chunk: the
+   seq of the lines of [lo, end) of the leaf; prog-h-line-vec its lines; prog-h-reduce-linechunk its reduce arm in
+   prog-h-reduce-gen); prog-h-line-chunks / prog-h-fold-line-chunks cut these, and no LineRange of the whole text is
+   built; prog-h-line-parts answers a line chunk's parts as well as a LineRange's; line-chunk-of is F1's source door.
+5. **macros.vs**: F1's arm 1 enters through prog-h-line-parts (its helper reads the parts, not a LineRange's fields);
+   `-f1-source` hands a `(split-lines s)` seed as `(vs.core/line-chunk-of s)`; THE BYTE ROW with no switch
+   (`VS_BYTEROW=1` deleted, `=trace` kept as a witness line); the line arm's deopt continues over a line chunk.
+6. **host**: `term/hosts/c/mesh.c` THE FOLD STORE deleted (doorbell ops 11 / 12, db_fold, db_fold_entry, `VS_MESH_FOLD`);
+   `scripts/mesh-fast` GUEST_SWITCHES without `VS_F6_LINES` and `VS_ROW`.
+
+Then check · linkstream · byform-link (K1) · byform-land. No second link.
+**Measured on the pair, against CP18's table above:** cut_parts.vs (the cutter); vanilla_main and the three twins,
+fold-ms at 4 workers and 1, every answer against cfast's; the tests fold_par, fold_site, fold_fusion, fold_engine_reduced,
+auto_par_fuse, auto_par_scan, line_range_seq, line_view, split_lines_contract, d2_line_source, file_range,
+runtime_undefer, byte_row, pscr_agg, agg_stage_splice, splice_real_site, par_dispatch_drain.
+**NOT in this build, named now (the next unit's list):** the dead code this deletion leaves with no producer — core.vs's
+FlatMap (its type and its arms in ~25 core rows), THE ROW TYPE, `rt-row-map`, the kernel port's flat rows and
+`rowmap` export (a port re-encode); the deferral's top-level-def spelling dependence (twin_let); the cutter as a
+word-at-a-time scan; the merge.
+
+### 1:58 AM ET — WHY THE REWORDED TWINS ARE SLOW: what one plain operation costs (probes/gen/ops_cost.vs)
+
+CP18 (`vs mesh --workers 1`, the harvest running on another core) against JVM Clojure 1.12.0 (one cold run), ns a call
+over 200,000 calls; every row includes one call of a fn value (the first row is that alone):
+
+| operation                                   | VS (CP18) | JVM | VS / JVM |
+| ------------------------------------------- | --------- | --- | -------- |
+| an empty pass (one call of a fn value)      | 1,870     | 91  | 21x      |
+| index-of / subs / parse-long tenths         | 3,565     | 429 | 8x       |
+| the digit-loop tenths (loop + nth of a str) | 9,509     | 318 | 30x      |
+| `(nth s i)` of a string                     | 2,305     | 64  | 36x      |
+| `subs`                                      | 2,913     | 89  | 33x      |
+| parse a line to `[station t]`               | 7,866     | 119 | 66x      |
+| parse a line to `{:station … :t …}`         | 31,000    | 280 | 111x     |
+| `[a b]` destructure                         | 4,599     | 80  | 57x      |
+| `{:keys [a b]}` destructure                 | 11,720    | 79  | 148x     |
+| a 2-vector literal                          | 3,795     | 36  | 105x     |
+| a 2-key map literal                         | 21,173    | 37  | 572x     |
+| `(nth v 2)` of a 4-vector                   | 3,069     | 16  | 192x     |
+| `(:hi m)` of a 4-key map                    | 9,124     | 19  | 480x     |
+| bump a `[lo sum hi n]` vector               | 4,864     | 124 | 39x      |
+| bump a `{:lo :sum :hi :n}` map              | 50,482    | 181 | 279x     |
+| `get` from a transient map, 400 keys        | 11,318    | 133 | 85x      |
+| `assoc!` a held vector                      | 6,968     | 113 | 62x      |
+| `assoc!` a fresh 4-vector                   | 11,412    | 155 | 74x      |
+| `assoc!` a fresh 4-key map                  | 32,269    | 83  | 389x     |
+| `get` from a persistent map, 400 keys       | 7,276     | 47  | 155x     |
+| persistent `assoc`, 400 keys                | 6,439     | 142 | 45x      |
+
+twin_parse's row is a map literal (21 us), a `{:keys}` destructure (12 us), a map bump (50 us) and an `assoc!` of a
+fresh map (32 us): ~115 us a row a thread, 500,000 rows over 4 workers = 14 s — its measured 14.3–17.9 s. So the
+reworded twins are slow because a plain VS operation is 8–570x the JVM's, and a call of a fn value alone is 1.9 us.
+No fold fusion covers that: it is the runtime's own cost, and it is what the row fold's 17 ms hid.
+
+### 2:02 AM ET — G1's harvest: 943 s, 0 E rows; the records check's provenance verdict; linking
+
+`session-start.py harvest` of the seven files on the shipped builder a1e26109: 943 s, no E row, 121 records deleted (the
+row fold's 117 definitions and four others the tip had already removed); rc 1 is `records.py check`'s provenance
+verdict — `stale 464 · doubled 0 … diverged 3535c2e5e08b2e71/a1e26109de831770 35` (records minted by the shipped
+builder, which a record shows diverging from the tree's builder of record) — the state probe pairs 3, 5 and 8 linked
+from. linkstream 4 s; byform-link running.
+
+### 2:05 AM ET — THE LANDING'S OBSTACLE, found by reading (no pushed tree holds CP18's sources)
+
+CP18 was linked from a tree with F2 reverted (8a49849654, landed af4b6d1feb, in the worktree `lane-land`, "NOT
+pushed"): neither commit is on any remote branch (`git cat-file -t`: absent here after fetching
+claude/gracious-babbage-0odvl3 and spike/chicory-selfhost). The commit that installed CP18's nine files on the pushed
+line, 10f679cadb, holds tally.vs / alloc.vs / eve_core.vs / header-map.vs byte-identical to this branch's tip — F2 is in
+every pushed tree's sources. So a pair built from this branch carries F2, and every such pair's land read SPEED-GATE
+1.06–1.13 STOP (probe pairs 1, 2, 5, 7, 8 above; limit 1.034): not installable. A dry run of reverting F2's six
+commits on the tip (05062b22e9 first) conflicts in jit_wasm.vs. What I am doing about it: the fold work is proven on
+probe pairs first (G1, then the next); the landing tree then carries the F2 revert redone by hand, a K1 kernel
+rebuild and a full harvest — its own build, its change list frozen before it.
+
+### 2:05 AM ET — THE NEXT BUILD's LIST SO FAR (committed UNPROVEN on the branch; frozen only after G1 is measured)
+
+- analyzer.vs **F6 LIN, THE LINEAR ACCUMULATOR** + core.vs prog-h-lin-*: a `(reduce-kv F INIT M)` / `(reduce F INIT C)`
+  whose fn literal names its accumulator only in `(get ACC …)` reads and in tails that are ACC or `(assoc ACC K V)`
+  writes a plain map in place through a lazy transient (taken at the first write, sealed with the init's metadata at
+  the end; an init that is no plain map is written as before; a loop that writes nothing answers its init, identical).
+  core's `merge-with` writes its result the same way. Reason: a persistent assoc re-seals its path under SHA-256.
+  `test/vs/linear_accumulator_test.vs`: 45 assertions, run on JVM Clojure 1.12.0 first — 0 failures there.
+- analyzer.vs **arm A over an inline `(split-lines T)`** and the let reorganisation inlining a let-bound lines binding
+  used once as `partition-all`'s source (twin_let's spelling: no top-level defs).
+- macros.vs **THE DESTRUCTURING READING**: the aggregation gate reads `(let [[k v] row …] …)` and `(let [[f0 f1 …] s]
+  (assoc! …))` as the parameter destructuring and the `(nth s j)` reads they mean.
+- core.vs: a line chunk answers `realized?` true, as partition-all's segment does.
+
 ### CP19 change list, added: the eve re-vendor and the binary scalar (2026-11-24 ~4:10 AM ET, the coordinator)
 
 The re-vendor of eve `8e46085` (the one bytes scalar 0x28, rebased on eve main `db0334c`) was built on the lane as
@@ -2718,3 +3399,851 @@ has no `wasm/global-set` and no `wasm/atomic-rmw-sub` — and the tools run the 
 them only through a landing. CP19 carries: the two ops in `encode.vs` (re-minted with the corpus), then
 `records/vs.kernel.wasm.mesh` minted by `kernel-records` (it does not exist today). Receipt: docs/chicory-selfhost/
 STATUS.md, "Native front remainder" unit 2.
+
+## 2026-11-24 4:40–5:16 AM ET — the lane moved onto stream 1/5's branch: merge `653fe99508` (claude/gracious-babbage-0odvl3)
+
+`origin/claude/zealous-lamport-t99phl` @ 65e03a8408 merged (a merge commit: no rebase, no force-push) into the lane's
+eight commits. The five both-sides files:
+
+- `program_runtime.vs`: stream 5's appended block stands first, as it landed (its 3,069 defns at the same ordinal: 3,069
+  of 3,069); this lane's `cas_scratch`, `k_extcid_at`, `pin_tab` follow `vl_val` at the module's end. `boot.vs` merged
+  with stream 5's order intact (481 of 481). Both ports re-encoded, never hand-merged: `reenc.sh` (kernel-census K1 →
+  dsl-emit → wabt 1.0.39 → kernel-encode-parity → kernel-records), builder a1e26109 — boot **481/481 equal**, 482
+  records (4:50 AM ET); program_runtime **3,071/3,071 equal**, 3,072 records (4:56 AM ET; 2,369 bodies differ from stream
+  5's records: this branch's port carries two imports theirs does not, `kernel/thw_pin_top` and `thw_pin_top_set` —
+  stream 7's — and an import moves every function index behind it). `vars.vs` (this branch's `vr_reg`) read "re-encode
+  the port" after the merge and was re-encoded too: **35/35 equal**, 36 records.
+- `core.vs`: by form; `prog-h-xv-resume` is stream 5's (`prog--quot--2`), B1's string forms theirs.
+- `LOG.md`: both sides, in time order. `scripts/vs-wasm-leg`: stream 5's, whole (frozen).
+- The launcher's `8a81a6ac67` (the analyzer's VS_ROW_TRACE / VS_F5_TRACE lines to stderr, each once) is vs.main's now:
+  `src/vs/main/build.vs` compile-windowed. A/B, `vs compile specs/fold-fix/probes/vanilla_main.vs` under both traces,
+  VS_COMPILE_CACHE=0 VS_LIB_STREAM=0, a scratch TMPDIR a side, a private VS_AOT_CACHE: the bash launcher carrying
+  8a81a6ac67 (worktree at 791f6f29bd, 1 m 11 s) against `aot/out/vs` (11 m 42 s: the front rebuilt from sources by the
+  launcher and the cold cache's native builds inside it) — **the modules byte-equal** (2,112,620 B, sha
+  c3a803bfe64953df), the 8 trace lines equal, in the same order, stdout equal; stderr differs by the native launcher's
+  own "the front's sources changed; rebuilding it" line and nothing else.
+
+`python3 toolchain/records.py check records` on stream 5's tip: stale 0. On the merge: **stale 166 · doubled 0**, every
+one a source edit of this branch that no landing has minted — vs.analyzer 130 (the row fold's deletion and F6 arm A /
+LIN), vs.core 13, vs.macros 10 (this lane); vs.jit-wasm 5, vs.wasm.backend 4, vs.jit.runtime-abi 4 (F2 and THE LAZY
+MARK, streams 2/3/4/7) — and no kernel-port record. `bb lint` (bb 1.12.209, clj-kondo 2026.10.26, splint 1.25.0, carve
+0.2.0, cljfmt 0.13.4, dprint 0.65.0): kondo 0 errors 0 warnings, splint 0, carve clean, cljfmt clean, dprint clean after
+`dprint fmt` of this lane's two files (this ledger's 1:15–2:05 AM entries and probes/gen/README.md).
+
+**A rule broken and corrected (this lane's, 2026-11-24).** "Commits carry no model identifiers." This lane's eight
+commits of 1:15–3:40 AM ET (ac992464c0 … cf2b558241) each end with a co-author trailer that names a model. They were
+pushed to `claude/gifted-fermi-gid8t3` before it was caught and are left as they are (history is kept, nothing is
+force-pushed). The merge commit was not yet pushed: its message was amended to drop the line (the tree and the parents
+unchanged), and every commit from here carries the session trailer only.
+
+## 2026-11-24 5:35 AM ET — F2's producer fix: THE RAW ARRAY. Probe pair R1's CHANGE LIST, FROZEN (rule 22)
+
+Re-derived first (this box, pair G1 at 791f6f29bd, 3:15 AM ET above): `SPEED-GATE … ratio 1.06 (tolerance 1.034) -> STOP`;
+stream 3's `mm_ops.vs`: an `aset` of a double 4,399 ns on CP18, 5,721 ns with F2. The cause read in the tree: a primitive
+array's slot holds a box, so every store has an old box to release (program_runtime.vs pstore -> tally_store_rel ->
+tl_floor_rel) and every store of a number past the box cache allocates one.
+
+**The fix.** A short / int / long array holds i64 elements and a float / double array f64 ones, 8 B each, in a data block
+that is no FORM and holds no reference ('rawa'). A store writes eight bytes: nothing is held, nothing released, no
+window bumped. The handle says so (class @+4, length @+8) and its old length word (@+28) is 0, so every record minted
+before this — and every reader not yet taught — finds no index in bounds and calls the row, which reads the element.
+A byte / char / boolean / Object array is unchanged (a byte's box is the cache's: its store has nothing to free).
+
+ONE build carries (the tree at this entry's commit; nothing is added after the kernel phase starts):
+
+1. **Kernel leg** (kernel-rebuild K1, fresh dir): tally.vs — 'rawa' freeable and edgeless; eve_core.vs — ec_aget /
+   ec_alength / ec_aset / ec_arr_elems read a raw handle, ec_arr_new writes the handle's two new words.
+2. **program_runtime port, re-encoded whole**: `acc_len` raw-aware; `acc_handle` writes the class and length words;
+   `acc_get` (an element as a value: a slot's word, a raw element a fresh Long / Double); `acc_mkraw` (rt-arr-kind!, the
+   one place an array gets its kind: kinds 2 3 4 -> i64, 5 6 -> f64; an element of another class leaves value slots);
+   `acc_unraw` / `acc_boxed` (a push or a pop gives the handle value slots back first); `seq_view` (a raw view: the
+   array's elements as they are when read); `rt-acc-set` (the 8-byte store); every element reader through `acc_get`
+   (aget1, nth2, acc_nth, acc_seal, accvec, json, apply's argument packs). The five new defns stand at the module's
+   end: no landed index moves.
+3. **Emitter, both code generators form for form** (jit_wasm.vs THE RAW ARRAY IN THE EMITTER; wasm/backend.vs d-raw-*):
+   - THE STORE STATEMENT — `(aset a i v)` in statement position (now also through a `let` there: w5-emit-let-at), a an
+     array local, i a local or a literal, v a raw number of the frame: one 8-byte store when the array is raw and its
+     kind takes v as it is; else the row by name over the boxed value, as before.
+   - THE RAW READ — `(aget a i)` feeding a bit operand or an f64 operand in a boxed frame: the element as that raw
+     number; else the read as before and the consumer's unbox. THE ARRAY READ INLINE's last arm boxes a raw element
+     inline before it falls to the row.
+   - THE DOUBLE DOOR — a rung frame's store statement whose value is + - * over leaves the rung cannot class (a boxed
+     local, an `(aget b j)`): when every such leaf is a Double / an f64 array at run time, computed in f64 and stored;
+     else the call it was. bench/plb2/matmul.vs's inner statement is this shape; nothing in the arm names it.
+4. **Harvest** (THE SESSION, the shipped builder a1e26109): jit_wasm.vs, wasm/backend.vs, jit/runtime_abi.vs (this
+   fix and F2's stale forms) and analyzer.vs, core.vs, macros.vs (the fold lane's next-build list, 2:05 AM ET above).
+5. check (stale 0) · linkstream · byform-link · byform-land — **the speed gate's figure against CP18 is this build's
+   answer** — then, on the pair: `test/vs/raw_array_test.vs` (88 assertions, every answer JVM Clojure 1.12.0's: 0
+   failures there), linear_accumulator, line_chunk, pscr_agg, door_tuple, pkt_a2_numbers, the self-test; matmul 200
+   against CP18; the fold scoreboard (vanilla_main and the three twins).
+
+**MEASURED on the JVM while writing the test, not this unit's:** `(aset (double-array 1) 0 5)` throws
+`IllegalArgumentException: No matching method aset found taking 3 args` on JVM Clojure 1.12.0 (Reflector matches a
+Long to no double parameter); VS's row coerces it and stores 5.0 (core.vs prog-h-aset-coerce, written to VSv1's typed
+arrays). The inline store keeps the row's answer exactly, whichever path runs; the test asserts neither. Changing the
+row's contract is `aset`'s own unit (the kind-by-class matrix of Reflector.paramArgTypeMatch), not F2's fix.
+
+### 6:15–6:40 AM ET — R1's first link: a defect of this fix, found at the gate, root-caused, fixed. One rebuild, charged
+
+R1's phases ran clean to the land: kernel-rebuild 260 s (K1 5b00ef71f2fd2d86, 403,637 B; `hm_cur_init`, `thw_pin_top`,
+`tally_store_rel` exported), runtime leg 54 s (cba89232, unchanged), boot re-encoded 481/481 equal, program_runtime
+**3,076/3,076 equal** (341 s), harvest 896 s · **0 E rows · stale 0**, linkstream 4 s, byform-link 537 s **VALID**
+(17,726,082 B, sha eec1235c51deb9a3; unresolved callees CLEAN, arm check CLEAN), SYMTAB-VERIFY OK twice — then
+`SPEED-GATE: UNMEASURED — the NEW pair eec1235c51deb9a3 cannot compile the probe`.
+
+The trap (speed/compile-new.log, names from valuescript.names): `out of bounds memory access` under
+`vs.jit.wasm-numtype/infer-type -> vs.core/-c2-nth2 -> coll-nth-total -> coll-node? -> program/aget1 -> acc_get`.
+Cause, read in the tree: **the builder handle has a second maker.** The emitter's own vectors are
+`(frame-create 'ACCB' 2)` (jit_wasm.vs -acc-handle-new), and program_runtime.vs `fcre` writes THE FORM MARK @+4 and the
+typekey's complement @+8 on every block it makes — the two words this fix took for free and gave to the raw class and
+the raw length. `acc_rawk` read "non-zero @+4" as raw, so every one of the compiler's vectors was an array of numbers.
+I searched the makers by the constant's decimal spelling (1111704385) and missed the one that spells it 0x42434341
+through `frame-create`: mine.
+
+Fixed at the producer (kernel and both code generators): the class is tested as **exactly 1 or 2** — `acc_rawk`,
+`acc_len`, `acc_get`, `acc_unraw`, eve_core's `ec_acc_rawp` — `acc_mkraw` gives raw words only to a handle `acc_handle`
+made (0 @+4), and every inline arm asks `w5-emit-raw-test` / `d-raw-test` (a builder whose class word is 1 or 2)
+before it reads @+8 or @+12; a frame-made handle's @+8 would have bounded any index and its @+12 is unwritten. The
+makers in the linked pair, all read now: `acc_handle` (0 @+4), `fcre` (the FORM mark), eve_core `ec_arr_new` (0).
+kernel_collections.vs's `-acc-handle` has no record in the tree (the JS runtime's twin).
+
+**Charged (rule 22):** the rebuild is this defect's — kernel leg, program_runtime re-encode, the two emitter files'
+harvest, link, land. Lost: the first attempt's link 537 s + land 165 s and the kernel leg 314 s + re-encode 381 s run
+twice — 23 min. The harvest of analyzer / core / macros / runtime-abi stands (their records are in the probe tree).
+
+**A reader not taught, named:** the link's `u.m1` / `u.mp` / `u.mc` legs (`(.map arr f)`, a `{:vs/lang true}`
+namespace's interop; toolchain bake.vs slab-io-arm) read a builder's length @+28 and 4-byte slots. A raw array reads
+empty there. No Clojure program reaches it (a Java array has no `.map`); it is the link's arm to teach, not this
+build's.
+
+### 6:41–7:20 AM ET — PROBE PAIR R1: THE SPEED GATE PASSES (0.93 / 0.92 against 1.034); matmul 200 does not — a second defect of this fix, found and fixed
+
+Pair R1 (tree bf35293dce): builder `6296fc041245b10c` · core `7f4a2bd03cca1617` · kernel leg K1 `6cc7602c7d4de711`
+(403,609 B, 248 s) · runtime leg cba89232 (unchanged) · program_runtime re-encoded 184 s · the two emitter files'
+harvest 256 s, 0 E rows · byform-link 330 s VALID (17,727,585 B) · byform-land 180 s.
+
+| measure (this box, load 1.0–1.3)               | CP18 (a1e26109)         | R1                      | ratio    |
+| ---------------------------------------------- | ----------------------- | ----------------------- | -------- |
+| THE SPEED GATE, the land's own                 | 5.83 s                  | 5.45 s                  | **0.93** |
+| THE SPEED GATE, run again alone                | 5.25 s                  | 4.81 s                  | **0.92** |
+| the same branch without this fix (G1, 3:15 AM) | 5.77 s                  | 6.12 s                  | 1.06     |
+| matmul 200, three alternating warm runs        | 20.35 · 20.33 · 20.67 s | 29.54 · 29.69 · 28.74 s | **1.44** |
+
+Tests on the pair: linear_accumulator PASS · pscr_agg PASS · door_tuple PASS · raw_array 85 passed, 3 failed · line_chunk
+183 passed, 1 failed · pkt_a2_numbers walled at its compile (60 s).
+
+**matmul: re-derived, not guessed.** Its inner statement compiled to THE DOUBLE DOOR as written (the disassembly of
+`user/matmul`: the three guards, then `f64.load · f64.load · f64.mul · f64.add · f64.store`). Timed alone
+(`dbg/kern.vs`, `dbg/kern2.vs`, ns an inner iteration, n 1,000):
+
+| shape of `(aset ci j (+ (aget ci j) (* t (aget bk j))))`                     | CP18        | R1          |
+| ---------------------------------------------------------------------------- | ----------- | ----------- |
+| t a literal                                                                  | 3,399       | **38**      |
+| no multiplier (`(+ (aget ci j) (aget bk j))`), arrays out of an Object array | —           | **52**      |
+| t read out of a double array (matmul's)                                      | 2,019–2,340 | 3,264–3,414 |
+
+So the door runs at 38–52 ns where its guard holds, and the guard on the boxed multiplier never held. The box, dumped
+(`dbg/dump.vs`, `mmap/i32` over `rt-addr`): `w0 -151587082 · w8 843141205 · w12 543973988`. The guard compared w12
+with 543908452. The Double mark is 0x206c626432415055; its high word 0x206c6264 is 543,973,988 — I converted it by hand
+and wrote a wrong number. With the guard failing, every iteration took the old arm, which now boxes two raw reads
+(r.bf and a num-double call each): the 1.44.
+
+Fixed: the constant, in both code generators (jit_wasm.vs w5-emit-door-dbl?, wasm/backend.vs d-door-dbl?), checked
+against the dump and against `python3 -c 'print(0x206c6264)'`.
+
+**Charged (rule 22):** a second rebuild for this — the two emitter files' harvest, link, land. A number converted by
+hand and not checked against the block it describes is this lane's mistake; nothing about it was unforeseeable.
+
+**raw_array's 3 failures are one row, and CP18 fails it too:** a seq taken before a store answers the array as it was
+(`int first 1 vec [1 2 3]`, `double rest first 2.0`, `object first 1` on CP18 and R1 alike; the JVM reads the store
+through the seq). Not the array's representation: an Object array, untouched, answers the same. Producer, read:
+core.vs prog-h-seq-plain takes an array down the vector's chunked arm (rt-lix copies its items). Pinned with its
+measurements as `test-xfail/collections/array_seq_live_test.vs` (4 JVM-true rows); `test/vs/raw_array_test.vs` is 85
+assertions, 0 failures on the JVM. Its fix is core's seq (what an array's seq is: its class, its chunking, its
+liveness), with its own JVM rows — not carried by this build.
+
+## 2026-11-24 7:35 AM ET — F2's FIX PROVEN ON ONE PROBE PAIR: the speed gate 0.87 (0.84 alone) against 1.034; matmul 200 0.49 s against 21 s
+
+Pair R1 as relinked with the corrected mark word (tree e66cec6c4c): builder `635314f72d2f1ec9` · core
+`7f4a2bd03cca1617` · kernel leg K1 `6cc7602c7d4de711` (rebuilt for the link, in the probe worktree only: the checkout's
+shipped kernel.wasm ad3b0e7f is untouched) · runtime leg cba89232. Harvest of the two emitter files 260 s, 0 E rows ·
+byform-link 329 s VALID (17,727,585 B; unresolved callees CLEAN, arm check CLEAN) · byform-land 173 s.
+
+| measure (this box, load 1.0–1.3)         | CP18 (a1e26109)         | R1 (635314f7)           | ratio     |
+| ---------------------------------------- | ----------------------- | ----------------------- | --------- |
+| THE SPEED GATE, the land's own           | 5.69 s                  | 4.93 s                  | **0.87**  |
+| THE SPEED GATE, run again alone          | 5.54 s                  | 4.68 s                  | **0.84**  |
+| the branch without the fix (G1, 3:15 AM) | 5.77 s                  | 6.12 s                  | 1.06      |
+| matmul 200, three alternating warm runs  | 21.26 · 21.30 · 21.90 s | 0.488 · 0.485 · 0.497 s | **0.023** |
+
+matmul's answer is the same on both (-18.9179166625). Its 44x is THE DOUBLE DOOR on the inner statement; nothing in
+the arm names the program (dbg/kern2.vs: the same statement over arrays read out of an Object array, 52 ns an
+iteration; with a literal multiplier 38 ns against CP18's 3,399 ns).
+
+Tests on the pair (`vs test`, the pair's builder and core): raw_array PASS (85 assertions) · linear_accumulator PASS ·
+line_chunk PASS (184; its one red row was the test's own sum, 16 where the five lines' lengths add to 18 — JVM-checked,
+corrected) · pscr_agg PASS · door_tuple PASS. pkt_a2_numbers: walled at its 60 s compile on R1 and on CP18 alike; with a
+300 s bound **244 passed, 1 failed on both pairs** — the same count, so not this fix's (which row, not read).
+
+**Banked on the branch:** the fix's records — vs.jit-wasm, vs.wasm.backend, vs.jit.runtime-abi (THE SESSION's
+harvest, builder a1e26109) and the program_runtime port (re-encoded, 3,076/3,076 equal). `records.py check`:
+**stale 153 · doubled 0** — vs.analyzer 130, vs.core 13, vs.macros 10: the fold lane's unlanded edits, and nothing
+else. A landing needs the kernel leg rebuilt (K1) as every pair of this branch does.
+
+**For CP19 (stream 1/5): what is ready and what is not.**
+
+- READY — F2 with its producer fix: the kernel sources (tally.vs, eve_core.vs and the branch's other kernel inputs),
+  the program_runtime port, jit_wasm.vs, wasm/backend.vs, jit/runtime_abi.vs, and their records as banked here.
+  Commits cdca119aa9, bf35293dce, 23e6dc05e1 (sources) and this one (records).
+- NOT READY — the fold lane's analyzer.vs / core.vs / macros.vs edits (and term/hosts/c/mesh.c's fold store removal,
+  scripts/mesh-fast): their records are deliberately not banked. Measured on this same pair, which carries them:
+
+| program (v500k fe8c15df, chunk 20,000, `vs mesh`, answers = cfast's be977f024144) | workers | fold-ms on R1                               | CP18                   |
+| --------------------------------------------------------------------------------- | ------- | ------------------------------------------- | ---------------------- |
+| vanilla_main                                                                      | 4       | 11,719 · 11,947 · 11,279                    | 16–19 (the recognizer) |
+| vanilla_main                                                                      | 1       | 12,007                                      | 25 (the recognizer)    |
+| twin_rename                                                                       | 4       | 11,641 · 11,921 · 11,837                    | 18 (the recognizer)    |
+| twin_rename                                                                       | 1       | 11,517                                      | —                      |
+| twin_let                                                                          | 4       | does not compile (rc 75, `X 2 0 1937 quot`) | 3,910–4,359            |
+| twin_parse                                                                        | 4       | not run (the job reached its 30-min limit)  | 14,340–17,922          |
+
+With the recognizer deleted, vanilla_main folds on the general path at 23 µs a row — VSv1's measured rate (27–31 µs a
+row, 13.5–15.5 s for these rows) and 600x the recognizer's 17 ms. Four workers read the same as one: the fold is
+not running in parallel. Landing these three files now would move vanilla_main from 17 ms to 11.7 s. They stay
+unlanded until the general path is fast; that is this lane's open work, not CP19's.
+
+### 7:40–8:05 AM ET — the fold lane on pair R1: the general path's 11.7 s is the CUT (11,815 ms), and why; twin_let's compile wall
+
+Both re-derived on the pair (builder 635314f7), not carried from an earlier entry.
+
+**vanilla_main takes arm A' and folds in 11.3–12.0 s, the same at 1 and 4 workers.** Its trace (VS_ROW_TRACE=1
+VS_F5_TRACE=1, read from the kept windows — the frozen bash launcher does not forward the lines; vs.main does):
+`add-row tier 1` · `text: deferred` · `lines: the file-range of text` · `site: arm A' cuts the chunks from the text's
+leaf; lines stays deferred`. Phase by phase (`probes/gen/phase_cost.vs`, one worker, v500k):
+
+| phase                                             | ms         |
+| ------------------------------------------------- | ---------- |
+| slurp (6,851,896 B)                               | 18         |
+| the cut into 25 chunks (prog-h-fold-line-chunks)  | **11,815** |
+| one 20,000-line chunk walked (reduce, count only) | 60         |
+| the same, each line's length summed               | 68         |
+| the same, each line split at `;` (str/split)      | 592        |
+
+The cut is the fold. It runs on the caller before any unit starts, which is why workers do not matter. My 1:15 AM
+rewrite of prog-h-line-skip (every operation a num-* row, to make its loop raw) did not reach the program: THE INLINER
+copies that loop into its caller, prog-h-line-chunks-of, and a frame is raw only when its WHOLE body holds no
+language-intrinsic numeric call (jit_wasm.vs w5-body-rung-frame?). The caller compared with `(< p lim)`. In the linked
+vanilla_main, prog-h-line-skip's two bodies are `unreachable` stubs and prog-h-line-chunks-of holds both loops: no i64
+instruction, 51 calls (num-add 5, num-long 4, runtime.box-i32 7, r.so / r.sc 5 / 9) — a scope opened and closed and
+two tower calls a byte, 1.7 µs a byte. I wrote "the cutter fix is written, unproven" at 1:15 AM; proven wrong here.
+
+Fix (core.vs): prog-h-line-chunks-of's own compare and min are the tower's rows by name (num-lt, num-min, num-long),
+as the copied loop's are — one frame, every number a long.
+
+**twin_let does not compile on the pair:** `X 2 0 1937 quot`, exit 75. The let merge this lane extended (a let-bound
+`(split-lines T)` used once as partition-all's source) reaches analyzer.vs f6-apar-merge-once's `pj (quot j 2)`, and a
+compiler member cannot call `quot` by name (the wall stream 5 fixed in core, 035be6b05a). On CP18 no merge happened
+for this program, so the line never ran. Fix: `(bit-shift-right j 1)`; no other by-name numeric callee stands in
+analyzer.vs or macros.vs.
+
+**The next relink carries exactly these two** (core.vs prog-h-line-chunks-of; analyzer.vs f6-apar-merge-once), the
+kernel and the emitter untouched: harvest of the two files, link, land; then phase_cost and the four programs at 4
+workers and 1.
+
+### 8:04–8:13 AM ET — pair R1b (the cut's frame raw, the merge's quot gone): the cut 11,815 ms -> 29 ms; the scoreboard
+
+Tree 70fe596fb4 · builder `d3a2aa402bbfdb71` · core `7f4a2bd03cca1617` · kernel leg 6cc7602c (unchanged). Harvest of
+core.vs and analyzer.vs 0 E rows, stale 0 · byform-link 357 s VALID · byform-land 198 s · SPEED-GATE 4.64 s against
+5.57 s, **0.83**. `probes/gen/phase_cost.vs`, one worker: slurp 18 ms · **cut 29 ms** (25 chunks; 11,815 before) · a
+20,000-line chunk walked 70 ms · its lengths summed 59 ms · each line split at `;` 548 ms.
+
+v500k fe8c15df, chunk 20,000, `vs mesh`, load 1.1–2.6, every answer be977f024144 = cfast's:
+
+| program      | fold-ms, 4 workers       | 1 worker | R1 before this relink | CP18                   | JVM 1.12.0, cold |
+| ------------ | ------------------------ | -------- | --------------------- | ---------------------- | ---------------- |
+| vanilla_main | 1,649 · 1,788 · 1,572    | 1,850    | 11,279–11,947         | 16–19 (the recognizer) | 468              |
+| twin_rename  | 1,816 · 1,745 · 1,639    | 1,876    | 11,641–11,921         | 18 (the recognizer)    | 554              |
+| twin_let     | 665 · 720 · 618          | 884      | did not compile       | 3,910–4,359            | 701              |
+| twin_parse   | 16,433 · 14,112 · 16,772 | 39,230   | not run               | 14,340–17,922          | 538              |
+
+Read plainly: the general path now folds the vanilla program in 1.6–1.8 s — 3.3 µs a row, eight times VSv1's rate,
+3.5 times a cold JVM, and still ~100 times the deleted recognizer's 17 ms. vanilla_main and twin_rename read the same
+(names are not matched); twin_let, the same computation with its lines let-bound, is 2.5 times FASTER than vanilla,
+and twin_parse 9 times slower: the spelling still decides the speed, so the generality bar is not met. vanilla gains
+10 % from four workers, twin_let 25 %, twin_parse 2.4–2.8x: the vanilla units are not running in parallel, or the
+time is on the caller. Next measured: the units and the merges apart (`probes/gen/unit_cost.vs`).
+
+### 8:14–8:30 AM ET — where vanilla_main's 1.6 s goes on pair R1b: two producer defects, both in analyzer.vs
+
+Pair R1b (builder `d3a2aa402bbfdb71`, tree 70fe596fb4), v500k fe8c15df, `vs mesh`, load 0.5–1.3.
+
+**The fold's pieces, measured apart.** `probes/gen/unit_cost.vs` (the program's own fns, its site split by hand), 25
+chunks of 20,000 lines:
+
+| workers | cut | first unit | 25 units, serial | 25 merges | 25 units, pmap | 25 merges again |
+| ------- | --- | ---------- | ---------------- | --------- | -------------- | --------------- |
+| 4       | 144 | 28         | 693              | 487       | 283            | 433             |
+| 1       | 139 | 44         | 712              | 456       | 729            | 396             |
+
+`probes/gen/site_cost.vs` (new: the same pieces as arm A' emits them, and THE SITE'S ENGINE called by name), ms:
+
+| workers · chunks | slurp | text forced | cut | engine | written `(reduce … (pmap …))` | pmap, all | merges | `merge-with` |
+| ---------------- | ----- | ----------- | --- | ------ | ----------------------------- | --------- | ------ | ------------ |
+| 4 · 25           | 3     | 115         | 104 | 669    | 700                           | 281       | 502    | 249          |
+| 1 · 25           | 3     | 109         | 71  | 975    | 893                           | 658       | 462    | 223          |
+| 4 · 1            | 2     | 103         | 95  | 611    | 520                           | 659       | 14     | 8            |
+
+So the pieces sum to ~890 ms at 4 workers (text 115, cut ≤ 104, engine 669) and the program reads 1,572–1,788. The
+chunk size does not explain it: vanilla_main's fold-ms at 4 workers with 1 chunk 1,528 · 5 chunks 1,282 · 25 chunks
+1,737 · 100 chunks 3,208 (1 worker: 1,686 · 1,742 · 1,814 · 3,467) — ~0.7 s is there with ONE chunk.
+
+**Defect 1 — the split-lines var is forced at the site that exists to never make its lines.** `VS_ROW_TRACE` of
+vanilla_main's compile, in order:
+
+    text def text: deferred
+    lines def lines: the file-range of text
+    site: arm A' cuts the chunks from the text's leaf; lines stays deferred
+    force vanilla-1brc/text before a form that may read it
+    force vanilla-1brc/lines before a form that may read it
+
+The hook answers nil for the site's root form (it leaves `lines` deferred for arm A'), so the form goes to the walk;
+the walk's emission — `(do (def lines__f6cap …) (def text__f6cap …) … (def stats (let […] …)))` — is analyzed at root
+scope with rd-busy off, the hook is asked about IT, and it reads names: the emission names `lines` (the raw root
+check, the capture, the fallback), so the hook forces it. Every line of the file is made (500,000 strings, ~0.7 s),
+then the chunks are cut from the leaf anyway. twin_parse traces the same two forces; twin_let, whose lines are
+let-bound (no deferred var), traces none and folds in 639 ms — the 2.5x that read as "the spelling decides" at 8:13.
+Fix (analyzer.vs `rd-held-index`, `rd-walk-held`): arm A''s emitter names the lines var it holds deferred; while the
+walk's result is analyzed, a form holding that var's raw capture `NAME__f6cap` is not forced for it. A walk result
+without the emission is forced as before.
+
+**Defect 2 — THE LINEAR ACCUMULATOR never saw a `reduce-kv` defn.** In the linked vanilla_main,
+`vanilla-1brc/merge-stats` is one `vs.core/prog--reduce-kv` call over a closure and `prog-h-lin-assoc / -seal / -asis?`
+have no caller. A root form reaches the walk only when a cheap test names one of its heads (`auto-walk-eligible?`:
+`auto-walk-has?`, `f1-has?`, `agg-has?`, `f6-c9-has?`), and none names `reduce-kv` — the head F6 LIN was written for.
+`linear_accumulator_test`'s reduce-kv rows passed regardless: they pin the answer, which the written form gives too.
+I reported LIN as covering the merge; for a `reduce-kv` it never ran. Fix: `f6-c9-has?` reads `(reduce-kv F INIT M)`.
+
+**Also read off the tables, not fixed here:** a deferred text costs 103–115 ms to force where a plain `slurp` of the
+same file is 18 ms (phase_cost); core's own `merge-with` — already the lazy transient — still costs 10 ms a 407-entry
+merge (24 µs an entry); 25 units through pmap take 281 ms at 4 workers against 658–693 serial (2.4x of 4); twin_parse
+(rows and stats as maps, a char loop for the number) has no F5 tier line in its trace — its units run as written,
+16.3 s. Next: a function-level profile of one unit and one merge (wasmtime's guest profiler on a one-thread run).
+
+### 10:11–10:30 AM ET — the box restarted; a real profile of the fold; the byte loop's scope a row
+
+The session's worker restarted at 10:11 AM ET (cause: don't know). Nothing was lost: the two analyzer fixes were on
+disk and are committed (991636ec9e), the probe pair and its worktree stood.
+
+**A profiler that works here** (`tools/psamp.c`, `ptop.py`, `psamp-run.sh`, e9f6d4aa7c). wasmtime 45's guest profiler
+(`--profile=guest`) writes its file only when `_start` returns: a module ending through `proc_exit`, or cut by
+`-W timeout`, leaves none (two 12-line WAT modules, measured), and every VS program ends through `proc_exit`. psamp
+stops the main thread by ptrace every 300 µs, walks the rbp chain (compiled wasm keeps frames) and resolves through
+`--profile=perfmap`'s map; the kernel's functions carry no name in a linked program, so they are named by matching
+bodies against `kernel.wasm` in the order of `kernel.wat` (895 of the 1,458 functions below the first named one).
+
+**vanilla_main, one thread, pair R1b** (builder d3a2aa40, v500k, fold-ms 2,852 under the sampler against 1,850
+plain; 4,910 samples in compiled wasm):
+
+| where                                                        | samples | share |
+| ------------------------------------------------------------ | ------- | ----- |
+| the units — under `vanilla-1brc/parse-line__bloop1`          | 1,329   | 27 %  |
+| the merges — under `vanilla-1brc/merge-stats`                | 1,022   | 21 %  |
+| SHA-256 anywhere (`sha_compress` self 1,015 + `read_be32`)   | 1,255   | 26 %  |
+| the rest: the forced lines, the text's stores, format, start | ~2,500  | ~50 % |
+
+- **A unit's time is the scope, not the parse.** Under the byte loop its own code is 12.2 % of the samples; the rest
+  is what a scope opened and closed EVERY ROW costs — `tl_desc` 11.4 %, `ks_load32` 8.6 %, `tally_scope_close` and
+  `_toss` 8.7 %, `tl_page_of_desc`, `region_in_foreign_run`, `page_of`, `bitmap_free_in_page_plain`, `r.so`. The row
+  calls `vs.ThreadUnsafePscr/probe` (and, on a miss, `bw-view` and tier 1's helper); the emitter opens a scope an
+  iteration for a loop holding any call it cannot prove allocation-free, and probe's operands and answer are boxed
+  Longs. So the "1.4 µs a row" was ~0.17 µs of work and ~1.2 µs of bookkeeping.
+- **SHA-256 is a quarter of the run.** Its callers: the merges' persistent assocs (22 % of the SHA samples), the two
+  `alter-var-root` forces (15 %: the 6.85 MB text and the 500,000-line vector stored as var roots), the rest the
+  values sealed on their way into maps and vars.
+
+**Fix written for the unit, not built (8af6d38696, macros.vs):** THE INLINE PROBE — the key's hash, the table walk
+and the byte compare as raw code over the table's memory, so a row whose key is already in its chunk's table calls
+nothing; the byte loop is two loops, the inner over the rows that hit, the outer once a row the inner stops at (the
+kernel-probe row as before). A slot is answered only on equal bytes, so a wrong hash can only miss.
+`test/vs/byte_loop_keys_test.vs` (plain Clojure, JVM 1.12.0: 36 assertions, 0 failures) holds the keys that lookup
+could get wrong. Expected, from the profile: a unit's 28 ms toward 4–6 ms.
+
+**Charged:** one relink start lost 15 s to my own wrong argument (`P8_HARVEST` takes names under `src/vs`; I passed
+`src/vs/analyzer.vs`); two profile runs lost to the guest profiler's silence before I tested it on a tiny module.
+
+### 10:18–10:38 AM ET — pair R1c (the two analyzer fixes): vanilla_main 1,572–1,788 ms -> 555–637 ms at 4 workers
+
+Tree 991636ec9e · builder `cdacfd502aad9537` · core `9de0605374856676` · kernel leg 6cc7602c (unchanged). Harvest of
+analyzer.vs 232 s, 0 E rows, stale 0 · byform-link 348 s VALID · byform-land 187 s · SPEED-GATE 5.74 s against 6.27 s,
+**0.92**.
+
+**What the compile decided** (`tools/site-witness.sh`, VS_ROW_TRACE / VS_RUNG=why):
+
+    text def text: deferred
+    lines def lines: the file-range of text
+    site: arm A' cuts the chunks from the text's leaf; lines stays deferred
+    site emission: lines stays deferred (arm A' reads its root raw and forces it before its fallback)
+    force vanilla-1brc/text before a form that may read it
+    LIN: reduce-kv's accumulator m is written in place
+    SCOPE-OPEN fn/6 loop first-impure=call:vs.ThreadUnsafePscr/probe        (31 lines)
+
+No `force …/lines`. LIN reads merge-stats. The last line is the emitter saying what the 10:11 profile showed: the
+byte loop opens a scope a row because of `probe`.
+
+**vanilla_main, v500k fe8c15df, chunk 20,000, `vs mesh`, load 1.3–1.8, every answer be977f024144 = cfast's:**
+
+| workers | R1c fold-ms           | R1b                   |
+| ------- | --------------------- | --------------------- |
+| 4       | 585 · 609 · 637 · 555 | 1,649 · 1,788 · 1,572 |
+| 1       | 1,072                 | 1,850                 |
+
+**The pieces on R1c** (`probes/gen/site_cost.vs`), ms:
+
+| workers | text forced | cut | engine | written | pmap, all | merges | `merge-with` |
+| ------- | ----------- | --- | ------ | ------- | --------- | ------ | ------------ |
+| 4       | 123         | 92  | 422    | 417     | 297       | 225    | 233          |
+| 1       | 110         | 91  | 843    | 820     | 749       | 260    | 278          |
+
+The merges fell from 462–502 ms to 225–260 (LIN, as core's own merge-with) — still 9 ms a 407-entry merge. The
+units are unchanged (297 ms through pmap at 4 workers, 749 at 1): that is the scope a row, fixed in 8af6d38696, not
+in this pair. The text still costs 110–123 ms to force: fixed in 196da740dd, not in this pair.
+
+**Tests on R1c: not run.** My measure script handed `vs test` absolute paths; it takes a path under the tree, and
+said `no .vs test file matched` six times in 12 s. They run on the next pair, whose tree holds the new files.
+
+### 10:39–10:52 AM ET — the inline probe gated on the fast path before any relink: right answers, the wrong shape
+
+R1c's profile first (one thread, `tools/psamp.c`, 2,594 samples in compiled wasm, fold-ms 1,404 under the sampler):
+the units 54 % · the merges 15 % · the text's `alter-var-root` 8 % · the cut 2 % · SHA-256 anywhere 15 %.
+
+Then the inline probe, checked BY HAND on R1c instead of by a relink (rule 22). Each check is a `.vs` program that
+holds the text the macro would emit, written out, against the kernel's own rows over a real table:
+
+| check                              | what it showed                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------------- |
+| `probes/gen/probe_inline_check.vs` | 6,047 key windows, half inserted: the hand text and `probe` agree on 6,047      |
+| the same, `VS_RUNG=why`            | `SCOPE-OPEN fn/3 loop first-impure=boxed-arm:mmap/i32` — as I wrote it, NOT raw |
+| each loop as its own defn          | no SCOPE-OPEN                                                                   |
+| one frame, four variants           | as written: scope · no key guard: scope · hash alone: clean · **walk with       |
+|                                    | every test inline, no binding in the loop, a long local for -1: clean**         |
+| the whole byte loop by hand, v500k | 500,000 rows, 407 handed back (the first row of each station), map = the        |
+|                                    | generic fold's; 1,200 ms — slower than the kernel probe's loop, not faster      |
+
+So the text I committed in 8af6d38696 would have built, answered right, and opened a scope a row all the same. Two
+things the emitter does that I did not know, read off jit_wasm.vs after the checks named them:
+
+1. A let binding whose slot another binding of a different valtype shares is DEMOTED to a box (w5-demote-type), and a
+   memory read over a boxed operand is not raw. Bindings inside the walk's loop (`c`, `s`, `hit`) did that.
+2. An `if` with integer literals in both arms, BOUND to a local, is typed a language int, not a rung long; arithmetic
+   over it falls to the boxed rows. My hand-written parse had one (`vneg (if (= b 45) 1 0)`); it is the likely cause
+   of the 1,200 ms and is being re-run without it. The macro's own row never binds one (its ifs are control flow).
+
+macros.vs now emits the clean shape (uncommitted until the whole loop reads clean and fast by hand). Also seen: a
+frame this deep compiles slowly — the hand-written byte loop alone took 95 s to compile. A fold program's compile
+already spends 58 s in its generated byte loop on R1b; that is a cost every `vs run` of such a program pays, named
+here, not yet measured apart.
+
+### 10:53–10:58 AM ET — the byte loop by hand in the FLAT shape: 500,000 rows in 88 ms on one thread
+
+(10:53 AM ET: the operator asked what the deleted recogniser matched. Answered from `ef6a635bba^:src/vs/analyzer.vs`:
+six exact shapes — the fold line over a top-level slurp / split-lines pair, the chunk fn, the line parser, the tenths
+parser, the `[min sum max count]` step seeded `[t t t 1]`, the reduce-kv merge — and a byte scanner carried as text.)
+
+The whole byte loop written by hand over v500k against one scratch table, one thread, pair R1c, each compiled under
+`VS_RUNG=why` (scratch programs `/home/user/w/pc/pc5.vs … pc8.vs`; the lookup's text is
+`probes/gen/probe_inline_check.vs`'s):
+
+| the lookup's shape in the row                                                                     | the frame's why line               | 500,000 rows   |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------- | -------------- |
+| the slot bound to an `if` over a `let` over the walk                                              | `SCOPE-OPEN … call:vs.core/num-lt` | 1,200–1,339 ms |
+| the same inside the two-loop defn (outer loop, kernel-probe row)                                  | the same, two loops                | 1,121 ms       |
+| **flat: hash, h32, tag, slot each bound directly, slot = the walk loop, the key guard inside it** | none                               | **88 ms**      |
+
+Every run: 407 rows handed back (the first of each station), 407 stations, 500,000 rows, the map equal to the
+generic fold's. Each construct alone, in a small defn, reads clean (the if-valued line end, the `;` scan answering a
+long local for none, the tenths loop, a let in test position): what breaks is one big frame in which a binding the
+emitter cannot class shares its typing with the rest — a `let` is a raw value only when the WHOLE let is pure
+(w5-rung-let-mt), so the slot bound through if / let fell to a box and took the row's compares with it.
+
+88 ms is 176 ns a row against ~1.4 µs through the kernel probe (693–749 ms for the same rows on R1c). macros.vs now
+emits the flat shape (-wc-probe-binds). The last gate before the relink — the two-loop defn with the flat lookup —
+is running.
+
+**10:58 AM ET — the last gate:** the two-loop defn (the inner loop over the rows that hit, the outer once a handed
+row with the kernel-probe row and the helper inside) with the flat lookup, by hand, v500k, one thread: **75 ms**,
+every row taken inside the defn, the map equal to the generic fold's. Its one why line is the outer loop's (it holds
+the kernel-probe row; it runs 407 times). The relink R1d carries: macros.vs THE INLINE PROBE (flat) and the
+two-loop byte loop; analyzer.vs + core.vs the text unforced and unsealed at the site (196da740dd). Expected: a
+unit's 28 ms toward 4; the fold's 555–637 ms at 4 workers toward ~350, the merges (225 ms) then the largest piece.
+
+### 10:58–11:02 AM ET — relink R1d started; the merge through the table committed unproven; the operator's second question
+
+- R1d: `/home/user/w/r1d.sh 749a23348a R1d` — harvest of analyzer.vs, core.vs, macros.vs at 749a23348a (the flat
+  inline probe + the unsealed text), link, land, then witness / vanilla / the three twins / site_cost / tests /
+  profile. Started 10:58:20 AM ET.
+- 1d364c2cf3 (UNPROVEN, the relink after R1d): the fold site's merge through one scratch table — program_runtime.vs
+  `pscr_absorb` made safe to call (it was never called by an emitted program: clean refusals, Long checks, no trap on
+  overflow), core.vs `prog-h-fold-site-m`, macros.vs `f6-merge-open-form`, analyzer.vs `f6-direct-engine` under the
+  merge's own identity check; `test/vs/fold_merge_table_test.vs` (JVM: 50 assertions, 0 failures).
+- The operator asked (11:00 AM ET) whether each of the six matched pieces gets its own optimisation. Answered: in the
+  deleted recogniser none did (six checks, one hand-written replacement). In the general path there are four
+  mechanisms — the fold line and its chunking (byte ranges, no line made), the row's parse compiled over bytes (the
+  line parser and the number parser together, by the string operations they use), the per-row step into a table of
+  raw fields, the merge (written in place; next, through one table). Said plainly: the step and the table merge still
+  read a FAMILY of shapes (a map of key -> vector of numbers, six combiners), and a program outside it — twin_parse:
+  maps, a char loop — gets none of it and still takes 16 s.
+
+### 11:07–11:09 AM ET — R1d's link refused a record of mine; fixed at its source; charged
+
+R1d's harvest passed (analyzer.vs, core.vs, macros.vs: 544 s, 0 E rows, stale 0) and the link's first step stopped:
+
+    RECORDS-LINKSTREAM-STALE clo-598455a52ce57f93 (span matches no form of the current source)
+    linkstream: 1 stale records — re-mint their files before linking
+
+The record is a closure of `src/vs/core.vs` whose one leaf is `wasi/close`, written by this harvest under
+`records/_/` with NO span line (every other record there has one). It is the `(finally (wasi/close fd))` of
+`fr-materialise-text`: 196da740dd made `prog-h-fold-line-chunks` call `fr-materialise-text` itself, THE INLINER
+copied that body into the caller, and the harvest wrote the copied closure as a record of its own without a source
+span. Before, the caller reached that read through `materialise-text!`, one defn further, and always linked.
+
+Fix (core.vs, 543a9020ac): the private read is a defn of its own, `deferred-text-private`, beside
+`materialise-text!` and of its shape. The probe worktree builds from fe09ace7f2 (749a23348a + that one change; the
+branch tip also holds the table merge, which this relink must not carry), core.vs harvested again, the stale record
+removed.
+
+**Charged to me:** 9 minutes — a 544 s harvest whose link could not run, for a change I did not gate (the text
+change went into the build on reading alone; the inline probe, gated by hand, did not fail). NAMED, NOT FIXED: the
+harvest writing a span-less record for a closure inlined from another form — it should either carry the callee
+form's span or refuse at the harvest, where it costs seconds, not at the link.
+
+### 11:10–11:13 AM ET — R1d's second start failed the same way; my first reading of the cause was wrong; the change is taken back
+
+The second start (core.vs alone harvested, 34 s, 0 E rows, stale 0) stopped at the same step with TWO records:
+
+    RECORDS-LINKSTREAM-STALE clo-1a5d0dd7e32281b0 (span matches no form of the current source)
+    RECORDS-LINKSTREAM-STALE clo-598455a52ce57f93 (span matches no form of the current source)
+
+The harvest's own log had said it: `RECORDS-CHANGED vs.core/prog-h-fold-line-chunks · vs.core/deferred-text-private ·
+clo-1a5d0dd7e32281b0 · clo-598455a52ce57f93`. The two closures belong to forms I did not edit — the `*-shape` defs'
+test (leaves rt-struct-shape, values-equal) and `fr-materialise-text` / `file-range-of`'s `(finally (wasi/close fd))`
+— and the committed tree holds no `records/_` entry for either. The harvested form frames them again (it reaches
+their forms' bodies) and the harvest files what it framed under `records/_/<cid>` with no span, `order 1000000`.
+At 11:09 I wrote that a hop defn "of materialise-text!'s shape, which always linked" would cure it. That was an
+inference from a form minted whole, not harvested; the hop moved the framing and added a second closure.
+
+**Taken back** (branch 4th commit after 749a23348a; probe worktree 14b2d1d6c3 = 749a23348a's analyzer.vs and
+macros.vs with R1c's core.vs): `prog-h-fold-line-chunks` calls `materialise-text!` as on R1c. What R1d still carries
+of that change is the analyzer's half — the hook no longer forces the text at the site, one sealed store of the
+file's string instead of two.
+
+**Charged to me:** the second start's 5 minutes, on top of the first's 9, and a wrong cause written into a commit
+message (543a9020ac) and this log at 11:09 — corrected here. The rule I broke is this file's own: a defect is
+re-derived before it is fixed; I fixed the first from one log line.
+**NAMED, NOT FIXED (toolchain):** a harvested form that frames a closure another form holds gets a span-less
+record, caught only at the link. Until it is fixed, the text's seal (one SHA-256 of the file) stays in the fold.
+
+## Nov 24, 1:05–3:20 PM ET — CP19 PAIR LANDED, NOT VALIDATED: steps 1–5 handed off (they need load ≤ 8)
+
+Branch `cp19`, source commit 9c24ffcd3a (CP19 item 3's closure edit: StrictMath.vs and Math.vs back in
+toolchain/eve-closure.txt, 130 sources). This commit banks the nine landed files and kernel.wasm only: **no eve records
+are in it** — the closure names Math/StrictMath and `records/` holds no java.lang.Math or StrictMath record until step 2
+below runs. Box: 4 cores, shared by other agents, load 13–27 throughout.
+
+**Disk.** The first speed gate's "cannot compile" was the root filesystem full (244 KB available; 69 GB used of 252 GB
+by the box's worktrees, the mount's reservation holding the rest), not a pair defect — this landing's own work dirs were
+under 200 MB. Free space came back to ~830 MB with nothing deleted by me, then 12 GB after the coordinator freed
+finished worktrees (9.1 GB at 3:20 PM ET).
+
+**The landing.** Kernel rebuilt: kernel.wasm `6cc7602c7d4de711`; runtime.wasm `cba89232` unchanged. byform-link: the
+template from records 1,877,144 B sha 52a0fe31406c0dd2 in 368 s (01:05:14 PM ET), pairlink 221 s, done 01:15:47 PM ET.
+byform-land (re-run over the same link, 1:25:18–1:34:29 PM ET, 9 m 11 s, load 17.8 → 14.6):
+builder `cdacfd502aad9537` 17,738,301 B (6,861 members, imports wasi 22), core `9de0605374856676` 3,297,032 B (7,508
+functions, 4,183 rows); SYMTAB-VERIFY OK both; `SPEED-GATE: new cdacfd502aad9537 16.86 s · previous a1e26109de831770
+18.75 s · ratio 0.90 (tolerance 1.034) -> PASS`; prime images 106.9 s / 19.1 s, attach-sourcemap tool 158.0 s. The nine
+files copied into src/vs/kernel/wasm/ (the two .vimg are untracked); `check-unresolved-callees`: sites 1,086 · names 48
+· allowed 1,086 · stale 0 → CLEAN (95 s), `.unresolved-callees` unchanged.
+
+**Named tests (`bin/vs test`, one at a time, 1:42–2:11 PM ET, the default 60 s wall).** 19 PASS: fold_site 32 s,
+d2_stream_alloc 419 s, reduced_tag_tally 77 s, retire_class15_proof 36 s, aget_inline 23 s, tatwd_u2_kernel_rows 42 s,
+tatwd_u3_view 70 s, auto_par_scan 51 s, reduce_range_long 27 s, nested_anon_fn 22 s, small_vector_tuple 48 s,
+door_tuple 37 s, with_redefs_reaches_callers 23 s, qualified_macro_heads 24 s, linear_accumulator 46 s, line_chunk 38 s,
+declared_rest_call 25 s, b1_binary 31 s, b1_text_utf16 41 s (load 16–24). small_vector_tuple and door_tuple were red on
+CP18 (door_tuple 38/4) and are green. 9 WALLED their 60 s compile (load 16–21): splice_real_site, fold_par, bit_door,
+tatwd_d3_bars, analyzer_nonascii_name, pscr_agg, raw_array, native_reduce, byte_row.
+
+**The 9 walls re-derived** (`VS_TEST_TIMEOUT=600` — a measurement; the 60 s verdict stands, the wall is not raised;
+2:17–2:44 PM ET; wall = compile + run): byte_row PASS 248 s (load 22.3 → 21.7), splice_real_site PASS 195 s (21.7 →
+14.7), fold_par PASS 396 s (14.7 → 16.1), bit_door PASS 119 s (16.1 → 14.4), tatwd_d3_bars **FAIL 75/1** 120 s (14.4 →
+13.0), analyzer_nonascii_name PASS 141 s (13.0 → 20.7), pscr_agg PASS 101 s (20.7 → 18.2; 166/1 on CP18), raw_array
+PASS 183 s (18.2), native_reduce PASS 129 s (18.1). **byte_row's compile alone (`bin/vs compile`): 276 s at load 21.6 →
+22.3, against its 60 s wall.** Eight of the nine are load walls; four of them (splice_real_site, fold_par, bit_door,
+tatwd_d3_bars) passed at 60 s on CP18 at load 1–2.
+
+**tatwd_d3_bars 75/1 — PRE-EXISTING (coordinator's ruling; probe pair 8 read 75/1, CP18 73/3, no pair has read 76/76).**
+The row: `a-view-mapcat-stops-at-the-quota`, `(is (< a (* 1024 1024)))` (test/vs/tatwd_d3_bars_test.vs:136); its
+producer core.vs `prog-h-xv-resume` (core.vs:7752; its record records/vs.core/prog-h-xv-resume is in the tree — not a
+phantom). Bytes for the first output of `(sequence (mapcat (fn [_] (range n))) [1 2 3])`, probe cp8/cp19-d3q.vs, fresh
+`bin/vs run` (allocation counts are load-independent):
+
+    n          bytes        (bar 1,048,576 B; CP17 59,165,408 B)
+    1,000      47,136
+    10,000     133,232
+    100,000    4,822,960    (first run)
+    100,000    2,713,008    (second run)
+
+The bytes grow with n: the quota does not stop the inner expansion. Its fix is a CP20 unit (the coordinator's).
+
+**Does the dev image ship with the pair? No.** procedure.md §3's copy step is the nine files; §1: the dev image is the
+`:redef` link of the landing's records, "made once per landing and shared by every lane on the box, never per change.
+The shipped pair stays `:direct`." scripts/vs-wasm-leg's macro_image takes `<pair dir>/valuescript-dev.wasm` only "when
+a landing ships it" (no procedure step does), else links one per box into
+`~/.cache/vs-hosts/dev-image/<pair sha16>-<HEAD:records sha16>/`. Committing records changes HEAD:records, so the next
+compile on the box links a fresh one.
+
+**Step 1 — the dev image: KILLED at 2x its price, diagnosed, not re-run.** cp8/cp19-devimg.sh (vs-wasm-leg's
+macro_image_link by hand), key `cdacfd502aad9537-5f3a742172b3213c`, 2:54:09 PM ET, load 19.2: linkstream rc 0 31 s
+(13 runs, 6,962 definitions, 7,499 modules, all.rec 2,114,983 B); preflight bytes layer EQUAL; KERNEL_KEYSTREAM=1
+kernel 6cc7602c; the template built 1,877,144 B sha 52a0fe31406c0dd2 in **905 s**; `STOP link-redef: ran 1048s, past 2x
+its ledger price (524 s)` at 3:12:08 PM ET, load 22.8. Diagnosis: the SAME template, byte for byte, as this landing's
+`:direct` link built at 01:05 PM ET in 368 s — 2.46x the wall for identical inputs and output. The difference is the
+box: load 24–27 on 4 cores right after (another agent's probe link `wasmtime compile` at /home/user/w/bnB-probe,
+agent-a8007bbb's windowed compiles, a vs-session run, a clj-kondo commit; earlier another eve-mint at
+/home/user/w/bn-evemint). Contention, not a defect; the guard did its job.
+
+**HANDOFF — steps 1–5, on THIS pair (no relink), one heavy job at a time, at load ≤ 8:**
+
+1. `bash specs/fold-fix/cohost-parfuse/cp8/cp19-devimg.sh` — the dev image (link-redef row 524 s; the guard kills at
+   1,048 s). Its key moves with HEAD:records: run it before any records commit, as step 2 expects.
+2. `bash specs/fold-fix/cohost-parfuse/cp8/cp19-eve.sh <work>` — `toolchain/eve-mint toolchain/eve-closure.txt records`
+   (130 sources, family replaced, `library`) on that image; `records.py check` stale 0 · doubled 0; `served-stream
+   records` → eve.vsrb; the bundle installed alone (`inst` + `quit`, vs-embed `--exec-load abi … session lazy macros`),
+   counting L rows, `ran-trapped` and E rows. Bar: 0 ran-trapped, 0 E. Commit the eve records with its receipts.
+3. test-hosts/session/rest_flavor.vs 40/40 on that image. Its host is `vs-aot --host --inherit-env --dir /::/
+   rest_flavor.wasm <vs-embed> <dev image> <work> [<bundle.vsrb>]`; `vs-aot` is NOT built on this worktree
+   (spike/chicory-selfhost/aot/out holds only build and builder-ab): `cc -o out/build build.c && out/build` there
+   first (an earlier build on this box: 26.7 s). vs-term's bridge serves net/fetch/timer only, not `:proc`.
+4. The quick smoke (`bash bench/geomean/quick-smoke.sh cp19`, compared with bench/geomean/quick-compare.py).
+5. Vanilla: `bin/vs mesh specs/fold-fix/probes/vanilla_main.vs --workers {1,4} -- <v500k> 20000 phases`, 1 worker = 4
+   workers = cfast. CP18's v500k (answer hash 9259dd6c5f124c92) is NOT on this box; the box's file (500,000 rows,
+   6,853,100 B, in the landing agent's scratchpad cp19/data/) has cfast answer hash aa07311aaafc1e75 (cfast 23 ms, 4
+   workers). Without it, `node bench/1brc/generate.js --rows 500000` makes a new (unseeded) file and cfast answers it.
+
+A red from steps 2–5 is re-derived and reported, not committed over. The other drivers: cp8/cp19-named.sh (the 28),
+cp8/cp19-rewall.sh (the 600 s re-derivation).
+
+**CP20's list:** tatwd_d3_bars' quota unit (prog-h-xv-resume lets the inner expansion grow with n, the table above); the
+eve re-vendor 8e46085 (re-apply 133dc5382e; closure edits per the 4:10 AM ET entry; family re-minted); vs.wasm.encode's
+two ops (wasm/global-set, wasm/atomic-rmw-sub in src/vs/wasm/encode.vs, then records/vs.kernel.wasm.mesh by
+kernel-records); the session pin-leak patch (session-trip-unpin.patch, 1b6cfea142, reviewed against rule 12 first); the
+symbol class; the fold lane's handoff/ patches.
+
+## Nov 24–25, 5:46 PM–7:07 PM ET — CP19 steps 1–5 on a fresh box: 1, 3 (no bundle) and 5 green; step 2 RED; step 4 no verdict
+
+Branch `cp19` (from 69edad06a2), a fresh container: wasmtime 45.0.1 into ~/.local/bin, npm wabt 1.0.39 into
+~/.local/opt/wabt-1.0.39/bin (where the drivers look); the drivers' tree is now `$T` (a5115715f3; the landing agent's
+worktree is not on this box). Load 0.3–1.5 throughout.
+
+1. **Dev image — GREEN.** cp19-devimg.sh, key `cdacfd502aad9537-5f3a742172b3213c` (HEAD:records unchanged):
+   byform-link (redef) 626 s at load 1.4 (row 524 s, guard 1,048 s); byform VALID 18,209,550 B sha 93200f8f7e15b963;
+   UNRESOLVED-CALLEES sites 1,086 names 48 stale 0 CLEAN; ARM-CHECK sites 19,473 unserved 9 CLEAN.
+2. **Eve mint — RED, not committed over.** cp19-eve.sh: vs-embed built (--if-stale, libwasmtime 7a4f3bfb53620dea);
+   eve-mint 130 sources, 3,581 requests, 3,400 s at load ~1: session rc 0, V 3,793, **E 1**, `eve-mint: REFUSED`:
+   `E 2517 4037 5 … java.lang.IllegalArgumentException "No matching method wU8 found taking 1 args for class
+   eve.flat-io.Buf"` — request 2517 = the load of vendor/eve/src/eve/flat/chunk.cljc form 7, `(defn- off-at ^long [b
+   ^long i wide?] (if wide? (fio/u32 b i) (fio/u16 b i)))`, which calls no wU8 (IBuf, a definterface under :clj,
+   flat_io.cljc:256). Fresh image, fresh vs-embed, fresh mint dir: not stale state. The tree holds older eve.flat.chunk
+   records (1e32a56c90); the only 0-trap install under the `library` posture covered eve 1–75 and chunk.cljc is source
+   111 — whether CP19 or the posture is the cause is NOT isolated. No records check, bundle or install count followed.
+3. **rest_flavor — 38/38 without a bundle** (99 s): `HOST-TEST: session checks=38 pass=38 fail=0`; the two missing
+   checks are the `installed` scenario, which runs only with step 2's bundle.
+4. **Quick smoke — NO VERDICT.** Four sittings on this box swing by multiples (the compile cache dominates the wall):
+   first CP19 162 s (x514.84) vs CP18 70 s (x192.64); CP19 again 0.121 of that; both with VS_COMPILE_CACHE=0 back to
+   back (7:05 PM ET): delta **0.614**, nqueen 1.76, sudoku 1.19, bedcov 1.07, matmul 0.06; every answer True (bench/quick/
+   runs-quick-{cp18,cp19,cp19b,cp18nc,cp19nc}-2026-11-25.json). nqueen and sudoku want alternating rounds.
+5. **Vanilla — GREEN.** A new 500,000-row file (generate.js, unseeded, 6,850,410 B): cfast (4 workers, 8 ms) answer
+   hash 1c60cbb677b4f5d6; `bin/vs mesh specs/fold-fix/probes/vanilla_main.vs --workers 1` 88 s and `--workers 4`:
+   both 1c60cbb677b4f5d6 — 1w = 4w = cfast.
+
+Not merged into claude/zealous-lamport-t99phl: step 2 is red. Open: step 2's root cause (who: this lane or CP20's eve
+re-vendor); step 3's two `installed` checks wait on it; step 4's rounds. CP20 (d3-quota 271d44773f) not started.
+
+## Nov 24, 7:25 PM ET — step 2's red re-derived: THE SESSION never ran the deftype's class registration. CP19 re-landing, CHANGE LIST FROZEN (rule 22)
+
+**Corrections to the entry above.** (1) Request 2517 is chunk.cljc's form f0008 (0-based), `(def ^:private MAGIC (let
+[w (fio/buf 4)] (fio/buf-u8 w 0xEE) …))`, not form 7 `off-at`. The discriminator is the request's own payload,
+`load 2517 21\ne111_f0008_chunk.cljc`. MAGIC is a value def, so THE SESSION loads it and its init runs `fio/buf-u8` →
+`(.wU8 ^IBuf w v)` at load. (2) That entry's header date is Nov 24, not Nov 24–25 (the clock read 7:21 PM ET Nov 24
+when this entry began).
+
+**Re-derivation.** Tree cp19 fcc45ec035. Step 1's dev image `cdacfd502aad9537-5f3a742172b3213c`. THE SESSION run as
+eve-mint runs it (vs-embed `--exec-load abi … session lazy macros library`), on a fresh work dir. The repro is a
+six-form file:
+
+- `(ns repro.ibuf)`
+- `(definterface IB (wU8 [^long v]))`
+- `(deftype B [^:unsynchronized-mutable p] IB (wU8 [_ v] (set! p (+ p v)) p))`
+- `(defn b-u8 [w v] (.wU8 ^IB w v))`
+- `(def X (let [b (B. 1)] (b-u8 b 5)))`
+- `(println "X =" X)`
+
+Results:
+
+- `bin/vs run` on cp19's shipped pair prints `X = 6` (66 s).
+- THE SESSION loads `src/vs/interop.vs` and `src/java/lang/Object.vs` first (the closure's order), then the repro. X's def
+  gives `E … java.lang.IllegalArgumentException "No matching method wU8 found taking 1 args for class repro.ibuf.B"`.
+  That is the red's exact shape.
+- A probe value def after the deftype found `(vs.interop/class-info "repro.ibuf.B")` nil. `java.lang.Object`'s info
+  was present and `vs.interop/registry` was an atom, so B's class never registered.
+- Without interop.vs loaded first, calls into vs.interop throw their own name (`vs.interop/invoke`,
+  `vs.interop/class-info`). That is a probe artifact, not this red.
+
+**Producer.**
+
+- A deftype expands to a top-level `(vs.interop/register-class! "<ns>.<T>" {…})` (macros.vs:9190).
+- THE SESSION asks `ses-load-now?` of each spliced form. On cp19 the non-core arm returns false (`(not core?) false`),
+  so the registration is emitted and never run.
+- `6806cb818d` on binary-finish adds `ses-class-decl?`, which loads that arm.
+
+**CHANGE LIST, FROZEN (one rebuild).**
+
+1. `src/vs/analyzer.vs`: 6806cb818d's hunk, applied clean. It adds the new `ses-class-decl?` and changes
+   `ses-load-now?` to `(not core?) (ses-class-decl? hs hn)`. Its dependencies (`nsc-registered`, `nsc-resolve-alias`,
+   `prog-h-load-ns`) are in cp19.
+2. `toolchain/eve-closure.txt`: add `src/java/lang/System.vs` after Callable.vs (131 sources). 6806cb818d's other
+   closure line, ConcurrentHashMap.vs, comes from af1732d02e, which cp19 lacks, so it is not carried.
+3. Records: harvested on cp19's shipped builder `cdacfd502aad9537` with `session-start.py harvest
+   src/vs/analyzer.vs=src/vs/analyzer.vs`, 0 E rows; records.py check stale 0 · doubled 0. 6806cb818d's own 371 record
+   files are not carried: they belong to binary-finish's tree, whose analyzer.vs is about 1,000 lines longer.
+4. Commit the sources, the records and this entry.
+5. The landing over that commit: land-cp18.sh's `link`, `landbuild` and `install` phases, with `T` made overridable.
+   They run linkstream, byform-link, byform-land (its SPEED-GATE against cdacfd50), the nine files and
+   check-unresolved-callees. No kernel source changed, so there is no kernel-rebuild.
+6. Steps 1–5 on the new pair:
+   - step 1: the dev image;
+   - step 2: eve-mint (131 sources, family replaced) and install at 0 traps;
+   - step 3: rest_flavor 40/40 with the bundle;
+   - step 4: the smoke, with alternating rounds of nqueen and sudoku (CP18 against the new pair, `VS_COMPILE_CACHE=0`)
+     and matmul re-confirmed;
+   - step 5: vanilla 1w = 4w = cfast.
+
+The first CP19 pair (69edad06a2, builder `cdacfd502aad9537`) is superseded once item 5 installs.
+
+## Nov 24, 9:23 PM ET — CP19's second rebuild: `ses-type-decl?`. CHANGE LIST (one hunk), and the pair it landed
+
+**Why a second rebuild.** The first rebuild (`edefaa8e47`, `6806cb818d`'s `ses-class-decl?`, pair `d225b5aaff7eced4`)
+did not clear step 2. Its eve mint gave `session rc 0 · 3656 s · V 3811 · E 1`, the same wU8 red at
+`e112_f0008_chunk.cljc` (8:03–9:04 PM ET, load 1.0). The six-form repro on its dev image still found
+`(vs.interop/class-info "repro.ibuf.B")` nil.
+
+**The producer.** A deftype with a Java block is not a macro. The analyzer rewrites it to `(do <deftype>
+(vs.interop/register-class! …))` inside its own analysis (`java-deftype-form`, analyzer.vs:13200). `ses-load-now?` sees
+only the reader form `(deftype …)`, a core head with no load arm, so `ses-class-decl?` never meets the registration.
+`ses-class-decl?` covers the class files' explicit top-level calls only.
+
+**CHANGE LIST (one hunk), `82043951de`.** `src/vs/analyzer.vs`:
+
+- a new `ses-type-decl?`, which uses the analyzer's own tests (`java-type-part form 3 ns 3`, or the CLJS host-block test);
+- `ses-load-now?` gains the arm `(= hn "deftype") (ses-type-decl? form)`.
+
+Nothing else changed. A defrecord's expansion is its deftype, asked in its turn.
+
+**Records.** `session-start.py harvest src/vs/analyzer.vs` on `d225b5aa`, 9:04–9:08 PM ET at load 0.9–1.1:
+
+- RECORDS-WRITE units 1112 · records changed 2 · diverged 0;
+- RECORDS-CHECK stale 0 · doubled 0;
+- commit `bb9f12adca`.
+
+**The landing (`land-cp18.sh` link, landbuild, install).**
+
+- linkstream 4 s.
+- byform-link 310 s, VALID 17,744,704 B; unresolved callees CLEAN.
+- byform-land, first gate: SPEED-GATE STOP at ratio 1.06 (new 5.00 / 4.47 / 4.49 s against previous 4.36 / 4.20 / 4.63 s,
+  load 1.3).
+- That stop was noise. The two probe modules differ only in three `i32.const` values set once in `_start`
+  (1056→1057, 1078→1079, 1079→1080: the builder's one extra definition), not in the timed hashing loop.
+- byform-land re-run over the same link (CP19's first landing did the same): SPEED-GATE new 4.61 s · previous 4.68 s ·
+  ratio 0.99 → PASS. SYMTAB-VERIFY OK on both.
+- Installed: builder `57a116925c9a1b71`, core `f2e2d4dbcc755431`, commit `1b25e90efa`. Kernel and runtime unchanged.
+
+**Order, owned here.** The coordinator's 9:11 PM reply asked for the repro to load X on a probe image carrying the
+harvested analyzer *before* link, land and install. The relink had started at 9:08 PM, before that reply was read, so the
+pair landed first. The proof is now this pair's dev image plus the six-form repro. If X does not load there, `57a11692` is
+superseded like `d225b5aa`.
+
+**Superseded:** `d225b5aaff7eced4` (`728249af92`).
+
+## Nov 25, 2:22 AM ET — CP19 VALIDATED on pair `ae80684997551e97`: steps 1–5 green, eve and universe minted (stale 0), museum baseline
+
+**The pair.** Builder `ae80684997551e97`, core `f2e2d4dbcc755431` (`ff07b47ef8`), on `claude/modest-franklin-h788yi`.
+
+- It supersedes `57a116925c9a1b71` (`1b25e90efa`), `d225b5aaff7eced4` (`728249af92`) and the first CP19 pair,
+  `cdacfd502aad9537` (`69edad06a2`).
+- Kernel `6cc7602c7d4de711` and runtime `cba89232d69736b6` are unchanged throughout.
+
+**Step 2's red: three producer fixes, three rebuilds.** Each was re-derived with a repro in THE SESSION before it was fixed.
+
+1. `ses-class-decl?` (`6806cb818d`'s hunk, `edefaa8e47`): a top-level `register-class!` call loads.
+2. `ses-type-decl?` (`82043951de`): a deftype with a Java or CLJS host block loads. The analyzer rewrites it to a
+   `register-class!` inside its own analysis (`java-deftype-form`), so fix 1 never saw that call.
+3. The defprotocol arm (`6fd3d33572`): every defprotocol loads. Fix 2 loads deftypes whose protocol blocks extend
+   protocols THE SESSION had not loaded. The lazy install's stand-in fn gave `ClassCastException "#object[fn]"`, E 20
+   on `57a11692`.
+
+Records: harvests `bb9f12adca` and `3867bda96f`. Both repros pass on `ae806849`'s dev image: X loads (wU8), and L loads
+with `IG` no longer the stand-in.
+
+**Step 1.** Dev image `ae80684997551e97-a34ed3528bd572c2`: VALID 18,216,310 B; unresolved callees and the arm check CLEAN
+(10:47–10:57 PM ET).
+
+**Step 2.**
+
+- Eve mint (131 sources, `library`, family replaced), 10:58 PM–12:06 AM ET at load 1.0–1.2: `session rc 0 · 4001 s ·
+  V 3811 · E 0`.
+- Its check read stale 6,964. The builder of record went to whichever minter minted the most records, and the replaced
+  eve family (6,613) outnumbered `3535c2e5` (6,240), so every 3535-minted corpus record read unverified.
+- Coordinator ruling, 12:10 AM ET: per procedure.md §1, the universe re-mint by `ae806849` is a landing step.
+  `land-cp18.sh` phase `mint`, 13 files, jobs 4, 12:18–12:24 AM ET at load 0.6–4.0: **wall 395.6 s**, every file E 0.
+- `RECORDS-CHECK: definitions 17194 · stale 0 · doubled 0 · … minter ae80684997551e97 13577 · diverged
+  a1e26109de831770/ae80684997551e97`. The divergence is 17 vs.core records that the pair now emits differently (e.g.
+  `-host-method-call-5`, `char-index-of`, `prog-h-type-object`). Commit `db3a632592`.
+- Bundle from the re-minted records: `eve.vsrb` 36,955,490 B (131 sources, 6,613 definitions), byte-identical to the
+  pre-mint bundle.
+- Installed alone: rc 0, L 8,452, **ran-trapped 0, E 0** (12:27 AM ET, load 1.3).
+
+**Step 3.** rest_flavor, recompiled by the new pair, run with that bundle: **40/40** (158 s, 12:30 AM ET, load 1.9).
+Before the re-mint it was also 40/40 (135 s).
+
+**Step 4.** Three alternating rounds, CP18 (`07b062060d`) against CP19, 12:12–12:15 AM ET at load 1.1–1.7. The figures
+are compile + run walls; every answer agrees with the reference.
+
+- Round 1 is void: `bench/geomean/sitting.mjs` ignores `VS_COMPILE_CACHE=0`, so CP19's first run compiled cold.
+- Rounds 2 and 3, both warm:
+  - **nqueen** CP19 3,231 / 3,243 ms against CP18 2,306 / 2,361 ms, **1.38× slower** in both rounds;
+  - **sudoku** 2,381 / 2,483 ms against 2,248 / 2,231 ms, 1.06–1.11×;
+  - **matmul** 101 / 77 ms against 2,502 / 2,537 ms, **0.03–0.04×**, re-confirmed. That is F2's raw array (this LOG,
+    Nov 24 7:35 AM entry).
+- The nqueen slowdown is measured, not attributed.
+
+**Step 5.** Vanilla on a 500,000-row file: 1 worker (96 s) and 4 workers both answer `1c60cbb677b4f5d6` = cfast's.
+**1w = 4w = cfast.** The 1-worker fold took 1,393 ms, against 793 ms on `cdacfd50` at 7:06 PM: one run each, not
+attributed.
+
+**The shape museum: the baseline for later landings, [CP19-SCOREBOARD.md](CP19-SCOREBOARD.md).**
+
+- `grok/shape-museum-z` `53d6798601`, `bench/museum/run.sh /home/user/cp19 --workers "1 4" --fg`, 12:30–2:22 AM ET at
+  load 1.0–1.5: **164 rows**.
+- Every red row is rc 134 (`wasm trap: unreachable`, vs-mesh main trapped). Every row that ran to completion has its
+  hash equal to the JVM reference.
+- c22's known reds: `zipmap_big m`, `lazy_seq_deep m`, `zipmap_threshold s` and `m`.
+- **Reported, not c22, not committed over:** `reduce_kv m` (c08), `fib_lazy m` and `seq_combinators m` (c15), at 1
+  worker. All three are rc 134 for `a1e26109` too in the museum branch's results.tsv (agent-reported, not re-run here):
+  they predate CP19.
+- `seq_combinators m` also traps at 4 workers, which has no `a1e26109` row.
+- Their s sizes pass on every builder.
+
+**Prices.** `mint-universe` 395.6 s (jobs 4) is this entry's receipt (toolchain/prices.tsv).
+
+**Open, measured and not fixed here:**
+
+- nqueen 1.38× and the vanilla 1-worker fold, both slower against CP18 or the first pair;
+- the three non-c22 m-size traps, which predate CP19.

@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.StrictMath/toIntExact
+source src/java/lang/StrictMath.vs
+span sha256:db557a9e9c996a9021a9861155afc79f9134ef4eeb382e0a89b525cd907a3344 260
+order 1000000
+module fn fn.wasm sha256:b86fdcf2d2d050461c0816a9e3db0f439c7b2e64aefed890896c4c9b1c0ddde6 1784 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "class "
+leaf fn 10 " cannot be cast to class java.lang.Number ("
+leaf fn 11 "java."
+leaf fn 12 "clojure.string/starts-with?"
+leaf fn 13 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 14 "str"
+leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 16 "java.lang.ClassCastException"
+leaf fn 17 "quot"
+leaf fn 18 "greater-than"
+leaf fn 19 "less-than"
+leaf fn 20 "java.lang.ArithmeticException"
+leaf fn 21 "integer overflow"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

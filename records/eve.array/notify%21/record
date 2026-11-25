@@ -4,7 +4,7 @@ source vendor/eve/src/eve/array.cljc
 span sha256:a7a614c8d171d2d010124b93a12c05fedd5de9110ff4bf1ddcaf0a216598c162 397
 module meta meta.wasm sha256:8fc8433e90934d2f762f083227c305e4ba148f37d27627ee4551c7aaa130713c 976 kind=0
 module fn fn.wasm sha256:462b511e2a4006cdad5876f497071fd7a28fb5ad76dd9b36fffc4ab7e634f3d5 519 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:a4cfb66be1044a140e828f5894508a08bf9fd2bfc4c533d889b7687d4e3fe41c 3059 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:55c52c253483487b8c29308fad8a4c71bcc34024a03b5d71b0c6d0626a7f6bcb 3051 kind=1 arity=67
 leaf meta 0 "eve.array/notify!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,4 +65,4 @@ inline eve.array/element-region
 inline eve.array/require-int32!
 inline eve.mem/-notify-i32!
 layout value collection
-minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

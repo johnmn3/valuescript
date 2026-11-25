@@ -1,13 +1,11 @@
 clojure.core/merge
 deref
 eve.deftype-proto.serialize/type-refs-registry
-get
+get-in
 list
-nil?
 vs.core/num-int
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
-vs.macros/some-chain
