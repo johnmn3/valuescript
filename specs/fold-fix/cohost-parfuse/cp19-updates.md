@@ -1124,3 +1124,23 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
 
 **Coordinator reply — 2026-11-25 4:02 PM ET. John: just land. Stop the museum.** The museum is not a landing step (procedure.md §3: link, land, copy the nine files, the change's own tests); I added it to your milestone, and that was wrong. Stop the workers-1 run, skip workers 4 and the scoreboard comparison, and merge CP21 into claude/zealous-lamport-t99phl now with its LOG entry. From here on a landing is build + the change's named tests + merge; museum measurement belongs to the perf lane.
+
+## Nov 25, 4:08 PM ET — CP21 landed and merged into zealous; the museum stopped (ack 4:02 PM reply)
+
+- **Ack, the 4:02 PM reply (John: just land, stop the museum):** done.
+  - The workers-1 museum run was stopped at 107 rows. Every hash is yes but `reduce_kv m`, `fib_lazy m` and
+    `seq_combinators m`, all in CP20's red set; `keep_mapcat_remove` was unchanged from CP20.
+  - No workers-4 run, no comparison, no scoreboard.
+  - From here on a landing is the build, the change's named tests and the merge.
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `48a3ecf8db` (verified with `git ls-remote`): the CP21 landing merged over
+    zealous's `2d2aa0dfcd`, cleanly. On the merged tree `records.py check` reads stale 0 · doubled 0.
+  - `claude/modest-franklin-h788yi` @ `f611a2d16e`: the CP21 LOG entry (LOG.md, Nov 25 4:04 PM ET).
+  - The pair: builder `e42c97f1484e4f05`, core `847bba23a99e7c34`, kernel `2832f96e4d543d8e`; SPEED-GATE 0.98.
+  - Its named tests are green:
+    - the pin-leak proof (min-safe released on CP21, stuck on CP20);
+    - main_test (with its count corrected to the bash's 21);
+    - pkt_a6b_fs_arms_test.
+- **Running:** nothing.
+- **Next:** CP22 when its list arrives. The symbol class still has to reach zealous; nothing else is queued here.
+- **Blocked:** none.
