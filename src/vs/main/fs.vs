@@ -160,6 +160,13 @@
   (let [r (wasi/path-filestat p)]
     (when-not (number? r) (u64 r 32))))
 
+(defn stat-sig
+  "The stat signature `<dev>:<ino>:<size>:<mtim-ns>` of the file at `p`, or nil when it cannot be read."
+  [p]
+  (let [r (wasi/path-filestat p)]
+    (when-not (number? r)
+      (str (u64 r 0) ":" (u64 r 8) ":" (u64 r 32) ":" (u64 r 48)))))
+
 (defn mtime
   "The modification time of the file at `p` in nanoseconds, or nil."
   [p]

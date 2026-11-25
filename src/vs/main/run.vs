@@ -158,47 +158,177 @@
 
 ;; ── run_program ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
+;; ── run cache (vs/run-fast, vs/run, vs/run-mesh) ───────────────────────────────────────────────────────────────────
+
+(defn- run-cache-on? [ctx]
+  (and (not= "0" (env ctx "VS_RUN_CACHE")) (not= "0" (env ctx "VS_COMPILE_CACHE"))))
+
+(def ^:private run-cache-env-keys
+  ["VS_SOURCE_DIR" "VS_LIB_ROOTS" "VS_REPL" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_UNI_FRAME"
+   "VS_UNRESOLVED" "VS_COMPILE_WINDOW_BYTES" "VS_COMPILE_WINDOW_SLICE" "VS_EVE_STREAM"
+   "VS_EVE_STREAM_USE" "VS_LIB_STREAM" "VS_CLI_SESSION_IMAGE" "VS_FRONT" "VALUESCRIPT_PATH"
+   "VS_CORE_WASM" "VS_RUN_ENGINE"])
+
+(defn- run-switches-base [ctx extra]
+  (str (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) (concat b/guest-switches run-cache-env-keys)))
+       extra))
+
+(defn- run-switches-current [ctx abs extra]
+  (str (run-switches-base ctx extra)
+       (when (b/session-route? ctx abs) (str " session-image=" (b/session-image-id ctx)))))
+
+(defn- run-switches-match? [ctx saved extra]
+  (let [base (run-switches-base ctx extra)
+        want (if (str/includes? saved " session-image=")
+               (str base " session-image=" (b/session-image-id ctx))
+               base)]
+    (= saved want)))
+
+(defn- run-fast-key [ctx abs]
+  (str (str/replace (:vsroot ctx) #"/" "%") "@@" (str/replace abs #"/" "%")))
+
+(defn- run-paths-stats [ctx abs]
+  (let [ps (vec (distinct (filter (fn [p] (and p (fs/file? p)))
+                                  (concat [abs (b/artifact ctx) (b/core ctx) (b/core-modules-file ctx)]
+                                          (when-let [f (env ctx "VS_FRONT")] [f])
+                                          (when (b/repl-mode? ctx abs)
+                                            (let [e (str (:vsroot ctx) "/src/vs/repl/embed.vs")]
+                                              (conj (c/lib-chain ctx e) e)))
+                                          (c/lib-chain ctx abs)))))
+        ss (mapv (fn [p] (or (fs/stat-sig p) "-")) ps)]
+    [ps ss]))
+
+(defn- run-stats-hit? [d]
+  (when-let [pt (fs/read-text (str d "/paths"))]
+    (when-let [st (fs/read-text (str d "/stats"))]
+      (let [ps (rd/source-lines pt)
+            ss (rd/source-lines st)]
+        (and (seq ps)
+             (= (count ps) (count ss))
+             (every? (fn [[p s]] (= (fs/stat-sig p) s)) (map vector ps ss)))))))
+
+(defn- trim-cache-dir! [root]
+  (let [es (remove (fn [nm] (str/starts-with? nm ".")) (or (fs/list-names root) []))]
+    (when (> (count es) 80)
+      (doseq [e (drop 64 (sort-by (fn [e] (- (or (fs/mtime (str root "/" e)) 0))) es))]
+        (fs/rm-rf (str root "/" e))))))
+
+(defn- run-module-exec [ctx file module args capture]
+  ;; THE RUN ENGINE: the interpreter tier with promotion (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET)
+  (let [opts (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")])
+        argv (b/program-argv ctx opts module args "interp")
+        _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
+        r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
+    (if (and (= 70 (:exit r)) (not= (first argv) (b/aot ctx)))
+      (let [nav (vec (concat [(b/aot ctx)] opts [module] args))]
+        (b/native-build! ctx module)
+        (let [r2 (h/proc-run nav {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
+          {:exit (:exit r2) :out (or (:out r2) "")}))
+      {:exit (:exit r) :out (or (:out r) "")})))
+
+(defn- run-cache-emit-unres! [ctx n]
+  (when (pos? n)
+    (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)"))))
+
+(defn- run-fast-hit [ctx abs]
+  (when (run-cache-on? ctx)
+    (let [d (str (b/cache-home ctx) "/vs/run-fast/" (run-fast-key ctx abs))]
+      (when (and (fs/file? (str d "/out.wasm"))
+                 (when-let [sw (fs/read-text (str d "/switches"))]
+                   (run-switches-match? ctx sw ""))
+                 (run-stats-hit? d))
+        {:module (str d "/out.wasm")
+         :unres (or (parse-long (str/trim (or (fs/read-text (str d "/out.unres")) "0"))) 0)}))))
+
+(defn- run-fast-put! [ctx abs module names unres]
+  (when (and (run-cache-on? ctx) (fs/file? module))
+    (let [root (str (b/cache-home ctx) "/vs/run-fast")
+          k (run-fast-key ctx abs)
+          tmp (str root "/.tmp." k "." (fs/unique))
+          dst (str root "/" k)
+          [ps ss] (run-paths-stats ctx abs)
+          sw (run-switches-current ctx abs "")]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file module (str tmp "/out.wasm"))
+                 (or (not (fs/file? names)) (fs/copy-file names (str tmp "/out.names")))
+                 (fs/write-file (str tmp "/out.unres") (str unres "\n"))
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
+                 (fs/write-file (str tmp "/switches") sw))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
+(defn- run-sha-get [ctx key]
+  (when (and (run-cache-on? ctx) key)
+    (let [d (str (b/cache-home ctx) "/vs/run/" key)]
+      (when (fs/file? (str d "/out.wasm"))
+        {:module (str d "/out.wasm")
+         :unres (or (parse-long (str/trim (or (fs/read-text (str d "/out.unres")) "0"))) 0)}))))
+
+(defn- run-sha-put! [ctx key module names unres]
+  (when (and (run-cache-on? ctx) key (fs/file? module))
+    (let [root (str (b/cache-home ctx) "/vs/run")
+          tmp (str root "/.tmp." key "." (fs/unique))
+          dst (str root "/" key)]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file module (str tmp "/out.wasm"))
+                 (or (not (fs/file? names)) (fs/copy-file names (str tmp "/out.names")))
+                 (fs/write-file (str tmp "/out.unres") (str unres "\n")))
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
 (defn run-program
-  "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`): a scratch copy of `file` (eval: of its
-   eval_source) compiled and linked (compile_here, the receipts kept, shown only on a failure), then run on the native
-   engine with the working directory preopened at / and `args` as its arguments; stdin and stderr the front's, stdout
-   the front's or (`capture`) captured. {:exit n :out s}."
+  "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`): uses the native run cache when warm
+   (vs/run-fast by stat signature for :run, vs/run by compile-cache-key SHA-256 otherwise); on a miss, compiles a
+   scratch copy (compile_here) and caches the module, then runs it on the native engine with `/` preopened."
   [ctx file mode args capture]
   (let [ctx (b/table-ctx ctx)
         _ (b/check-env* ctx)
-        base (let [bn (fs/basename file)] (if (str/ends-with? bn ".vs") bn (str bn ".vs")))
-        stem (.slice base 0 (- (.-length base) 3))
-        tmp (or (fs/temp-dir (b/tmpdir ctx) "vs-run") (die "run: no scratch directory" 1))
-        src (str tmp "/" base)
-        text (or (fs/read-text (b/path ctx file)) "")]
-    (try
-      (when-not (fs/write-file src (if (= mode :eval) (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")) text))
-        (die (if (= mode :eval) (str "eval: cannot write the program into " tmp) (str "run: cannot copy " file " into " tmp)) 1))
-      (let [ctx (-> ctx
-                    (assoc-in [:env "VS_SOURCE_DIR"] (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file))))
-                    (assoc-in [:env "VS_RUN_COPY"] src))
-            cout (atom "") cerr (atom "")
-            rc (try (b/compile-here (assoc ctx :sink-out cout :sink-err cerr) src)
-                    (catch :default e
-                      (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))]
-        (cond
-          (or (not= rc 0) (not (fs/file? (str tmp "/" stem ".wasm"))))
-          (do (b/err! ctx @cerr)
-              (when (= rc 0)
-                (die (str "run: the compile completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
-              {:exit rc :out ""})
-          :else
-          (let [n (count (filter (fn [l] (str/starts-with? l "unresolved callee ")) (rd/source-lines @cerr)))]
-            (when (pos? n)
-              (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)")))
-            (let [module (str tmp "/" stem ".wasm")
-                  ;; THE RUN ENGINE: the interpreter tier with promotion (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET)
-                  argv (b/program-argv ctx (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")]) module args "interp")
-                  _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
-                  r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
-              {:exit (:exit r) :out (or (:out r) "")}))))
-      (finally (fs/rm-rf tmp)))))
-
+        abs (fs/abs-file (:pwd ctx) file)
+        sdir (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file)))
+        cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)]
+    (if-let [hit (when (= mode :run) (run-fast-hit cctx abs))]
+      (do (run-cache-emit-unres! ctx (:unres hit))
+          (run-module-exec ctx file (:module hit) args capture))
+      (let [base (let [bn (fs/basename file)] (if (str/ends-with? bn ".vs") bn (str bn ".vs")))
+            stem (.slice base 0 (- (.-length base) 3))
+            tmp (or (fs/temp-dir (b/tmpdir ctx) "vs-run") (die "run: no scratch directory" 1))
+            src (str tmp "/" base)
+            text (or (fs/read-text (b/path ctx file)) "")]
+        (try
+          (when-not (fs/write-file src (if (= mode :eval) (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")) text))
+            (die (if (= mode :eval) (str "eval: cannot write the program into " tmp) (str "run: cannot copy " file " into " tmp)) 1))
+          (let [skey (when (run-cache-on? cctx)
+                       (b/compile-cache-key cctx src {:run true :smap (not= "0" (env cctx "VS_SOURCEMAP"))} base))]
+            (if-let [hit (run-sha-get cctx skey)]
+              (do (when (= mode :run)
+                    (let [hdir (str (b/cache-home cctx) "/vs/run/" skey)]
+                      (run-fast-put! cctx abs (:module hit) (str hdir "/out.names") (:unres hit))))
+                  (run-cache-emit-unres! ctx (:unres hit))
+                  (run-module-exec ctx file (:module hit) args capture))
+              (let [kctx (assoc-in cctx [:env "VS_RUN_COPY"] src)
+                    cout (atom "") cerr (atom "")
+                    rc (try (b/compile-here (assoc kctx :sink-out cout :sink-err cerr) src)
+                            (catch :default e
+                              (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))]
+                (cond
+                  (or (not= rc 0) (not (fs/file? (str tmp "/" stem ".wasm"))))
+                  (do (b/err! ctx @cerr)
+                      (when (= rc 0)
+                        (die (str "run: the compile completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
+                      {:exit rc :out ""})
+                  :else
+                  (let [n (count (filter (fn [l] (str/starts-with? l "unresolved callee ")) (rd/source-lines @cerr)))
+                        module (str tmp "/" stem ".wasm")
+                        names (str tmp "/" stem ".names")]
+                    (run-sha-put! cctx skey module names n)
+                    (when (= mode :run) (run-fast-put! cctx abs module names n))
+                    (run-cache-emit-unres! ctx n)
+                    (run-module-exec ctx file module args capture))))))
+          (finally (fs/rm-rf tmp)))))))
 (defn run-eval-file-bb
   "run_eval_file_bb: `-e`'s run of an already-written file — run_program's eval with its output read as the bash's
    $(…) reads it (trailing newlines dropped) and a final `nil` line dropped (bb-style); the run's exit code."
@@ -506,6 +636,51 @@
     (h/net-close (:err ph))
     (:exit (h/proc-wait (:id ph)))))
 
+(defn- run-mesh-cache-on? [ctx]
+  (and (run-cache-on? ctx) (not= "0" (env ctx "VS_MESH_RUN_CACHE"))))
+
+(defn- run-mesh-hit [ctx abs mlink host]
+  (when (and (run-mesh-cache-on? ctx) (= mlink "1"))
+    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-fast-key ctx abs))
+          tw (str d "/prog.threads.wasm")]
+      (when (and (fs/file? tw)
+                 (fs/file? (str tw ".tcb.json"))
+                 (when-let [sw (fs/read-text (str d "/switches"))]
+                   (run-switches-match? ctx sw (str " mesh-link=" mlink " host=" host)))
+                 (run-stats-hit? d))
+        {:tw tw :tn (str d "/prog.threads.names")}))))
+
+(defn- run-mesh-put! [ctx abs mlink host tw tn]
+  (when (and (run-mesh-cache-on? ctx) (= mlink "1") (fs/file? tw) (fs/file? (str tw ".tcb.json")))
+    (let [root (str (b/cache-home ctx) "/vs/run-mesh")
+          k (run-fast-key ctx abs)
+          tmp (str root "/.tmp." k "." (fs/unique))
+          dst (str root "/" k)
+          [ps ss] (run-paths-stats ctx abs)
+          sw (run-switches-current ctx abs (str " mesh-link=" mlink " host=" host))]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file tw (str tmp "/prog.threads.wasm"))
+                 (fs/copy-file (str tw ".tcb.json") (str tmp "/prog.threads.wasm.tcb.json"))
+                 (or (not (fs/file? tn)) (fs/copy-file tn (str tmp "/prog.threads.names")))
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
+                 (fs/write-file (str tmp "/switches") sw))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
+(defn- mesh-exec [ctx host tw tn workers args fallback]
+  (let [argv (mesh-host-argv ctx host tw workers args)]
+    (if (and fallback (= host "embed"))
+      (let [ef (str (b/tmpdir ctx) "/vs-mesh-err." (fs/unique))]
+        (try
+          (let [rc (run-teeing ctx argv {"VS_MESH_PREOPEN" (:pwd ctx) "VS_MESH_FALLBACK" "1"} ef)]
+            (when (not= rc 0) (trap-frames ctx tw ef tn))
+            rc)
+          (finally (fs/unlink ef))))
+      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
+
 (defn mesh-run
   "cli_mesh: the program `file` compiled (vs compile, its output kept and shown only on a failure) with THE MESH LINK's
    threads module, then run by the mesh host on `workers` workers with `args` after `--`. Under `fallback` (THE DEFAULT
@@ -530,31 +705,29 @@
                             (or (when (= 0 (:exit r)) (str/trim (or (:out r) ""))) "2")))
               _ (when-not (and (re-matches #"[0-9]+" workers) (pos? (parse-long workers)))
                   (die (str "mesh: --workers is a count >= 1, not '" workers "'") 2))
+              abs (fs/abs-file (:pwd ctx) file)
               base (fs/basename file)
               stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)
               mlink (if (or (= "0" (env ctx "VS_MESH_LINK")) (= "1" (env ctx "VS_MESH_TRANSFORM"))) "0" "1")]
-          (with-scratch ctx "vs-mesh"
-            (fn [t]
-              (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] mlink) (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
-                    c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
-                    tw (str t "/" stem ".threads.wasm")
-                    linked (and (= mlink "1") (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0)))]
-                (cond
-                  (not= 0 (:exit c)) (do (b/err! ctx (:log c)) (:exit c))
-                  (not linked)
-                  (let [why (if (= mlink "0")
-                              "VS_MESH_LINK=0 asks for the thread transform, wasm-threads/transform.py (Python), which the native front does not run"
-                              "this builder's link wrote no threads module, and the thread transform (wasm-threads/transform.py, Python) is not run natively")]
-                    (if fallback (one (str "the thread transform refused " file " (" why ")")) (die (str "mesh: " why) 1)))
-                  :else
-                  (let [argv (mesh-host-argv ctx host tw workers args)]
-                    (if (and fallback (= host "embed"))
-                      (let [ef (str t "/run.err")
-                            rc (run-teeing ctx argv {"VS_MESH_PREOPEN" (:pwd ctx) "VS_MESH_FALLBACK" "1"} ef)]
-                        (when (not= rc 0) (trap-frames ctx tw ef (str t "/" stem ".threads.names")))
-                        rc)
-                      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))))))))))
-
+          (if-let [hit (run-mesh-hit ctx abs mlink host)]
+            (mesh-exec ctx host (:tw hit) (:tn hit) workers args fallback)
+            (with-scratch ctx "vs-mesh"
+              (fn [t]
+                (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] mlink) (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
+                      c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
+                      tw (str t "/" stem ".threads.wasm")
+                      tn (str t "/" stem ".threads.names")
+                      linked (and (= mlink "1") (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0)))]
+                  (cond
+                    (not= 0 (:exit c)) (do (b/err! ctx (:log c)) (:exit c))
+                    (not linked)
+                    (let [why (if (= mlink "0")
+                                "VS_MESH_LINK=0 asks for the thread transform, wasm-threads/transform.py (Python), which the native front does not run"
+                                "this builder's link wrote no threads module, and the thread transform (wasm-threads/transform.py, Python) is not run natively")]
+                      (if fallback (one (str "the thread transform refused " file " (" why ")")) (die (str "mesh: " why) 1)))
+                    :else
+                    (do (run-mesh-put! ctx abs mlink host tw tn)
+                        (mesh-exec ctx host tw tn workers args fallback))))))))))))
 (defn default-mesh
   "run_default_mesh: the run's workers (--workers, else VS_WORKERS, else the online CPUs, `getconf _NPROCESSORS_ONLN`)
    — more than one, no THE INLINER's run row (VS_INLINING, any word but 0) and no named wasmtime (WASMTIME_BIN) — run
