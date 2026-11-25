@@ -57,7 +57,8 @@ static uint8_t *mbase(void) { return mshm->base; }
 static size_t msize(void) { return (size_t) __atomic_load_n(&mshm->size, __ATOMIC_SEQ_CST); }
 static int mgrow_to(uint64_t bytes) {
   if (msize() >= bytes) return 1;
-  vs_inst g = {.memory = mshm};
+  vs_memory *gm[1] = {mshm};
+  vs_inst g = {.memory = mshm, .memories = gm, .nmemories = 1};
   return vs_memory_grow(&g, (uint32_t) ((bytes - msize() + 65535) / 65536)) >= 0;
 }
 static void msha(const uint8_t *b, size_t n, char out[65]) {
