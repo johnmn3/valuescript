@@ -974,3 +974,19 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    give the same closure different rows over byte-identical modules, and the lifetime-tied table (1666efc0a3) drops
    all of them. The producer is the closure lift: the nodes the closure's module is emitted from are made by no
    `vs-ir-node` / `rt-pos-link` put. Not re-derived further; `pos` is debug-only.
+
+### 7.5 Takeover (2026-11-25): this lane's dev image, and the named override
+
+The lane changed hands (the previous agent is out of quota); its local trees, images and `/workspace/bn-notes`
+are gone, and the work is re-derived from this doc and the branch. Venue: the heavy legs run on the J box
+(4 cores) per the operator's order; this seat's box keeps the editing, the session and git.
+
+The branch's records differ from the shipped pair's manifest `sourceCommit` (`204d9ec934`) — mint3's eve-family
+re-mint (`a7f54c3739` and after) moved them — so the `:redef` guard in `toolchain/byform-link` refuses a dev
+image over them. The lane's one dev image (procedure.md §1 step 1) is therefore linked with
+`VS_DECOMMISSIONED_FLOW=1`, the reason named here as the guard requires: this is not a per-change relink — the
+image is linked once, over the branch's current records, and every change from here goes through THE SESSION
+in it; Round B's universe mint (§7.3 step 2) runs under the same named override, as §7.3 itself prescribes.
+Staging proof at the takeover pin (`59282ef4e5`): the kernel leg rebuilt fresh on J (KERNEL_KEYSTREAM=1,
+46 windows, 1,807 bodies) assembles to `cc4bbbed80e69ea2` (402,859 B) — byte-identical to the kernel leg of
+rounds 1/3/5 — with `ks_lowered` present; `records.py linkstream` over the branch records is clean.
