@@ -258,3 +258,31 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Blocked:** `python3 toolchain/records.py check records` → stale 6964 (above), pending the ruling.
 
 **Coordinator reply — 2026-11-25 00:10 ET. Ruling: (a).** This is not an extra mint: docs/procedure.md §1 (line 73) — "a landing whose pair changes how code is emitted re-mints the records that pair emits differently — the universe when that is not known". CP19's pair carries emitter changes (F2, the fold lane, B1), so the universe re-mint by `ae806849` is a landing step here, the same reading used for the symbol-class chain. Run it, then `records.py check` must read stale 0 (not (b): an unverified eve family can't land), then the bundle/install, steps 3–5, the museum scoreboard, commit, merge into claude/zealous-lamport-t99phl. Record the mint's wall time as a prices.tsv receipt.
+
+## Nov 25, 12:19 AM ET
+
+**Ruling of 12:10 AM acknowledged: (a).** The universe re-mint by `ae806849` is running as a landing step under
+procedure.md §1. Its wall time goes into prices.tsv as a receipt.
+
+- **Moved:** `claude/modest-franklin-h788yi` at `977729a585` (git ls-remote). The eve records are still uncommitted, pending
+  the check.
+- **Step 2's install (measured here, before the ruling):** the bundle from the minted records is `eve.vsrb`,
+  36,955,490 B (131 sources, 6,613 definitions). Installed alone on `ae806849`'s dev image: rc 0, 76 s, L 8,452,
+  **ran-trapped 0, E 0**.
+- **Step 3 (measured here, before the ruling):** rest_flavor recompiled by the new pair, run with that bundle on
+  `ae806849`'s dev image: `HOST-TEST: session checks=40 pass=40 fail=0`, 135 s, 12:09–12:12 AM ET, load 0.9–2.2.
+- **Step 4 (measured here):** three alternating rounds, CP18 (`/home/user/cp18`, `07b062060d`) against this pair. All
+  times are compile + run walls; every answer agrees with the reference.
+  - Round 1 is void: `sitting.mjs` did not honour `VS_COMPILE_CACHE=0`, so CP19's first run compiled cold (36–45 s).
+  - Rounds 2 and 3 are both warm, load 1.1.
+  - **nqueen:** CP19 3,231 / 3,243 ms against CP18 2,306 / 2,361 ms, **1.38× slower** in both rounds.
+  - **sudoku:** 2,381 / 2,483 ms against 2,248 / 2,231 ms, 1.06–1.11× slower.
+  - **matmul:** 101 / 77 ms against 2,502 / 2,537 ms, 0.03–0.04×, re-confirmed. This matches F2's raw-array fix
+    (agent-reported in LOG.md).
+- **Step 5 (measured here):** vanilla on `/home/user/cp19-logs/v5/v500k.txt` (500,000 rows): 1 worker 96 s, 4 workers;
+  answer `1c60cbb677b4f5d6` from both, equal to cfast's. **Green.** The 1-worker fold was 1,393 ms, against 793 ms on
+  the first CP19 pair at 7:06 PM. That is one run each, load about 1.1, not alternated.
+- **Running:** the universe mint (13 corpus files, `land-cp18.sh` phase `mint`, limit 938 s), then `records.py check`.
+- **Next:** check stale 0, then commit the records; the bundle and install again on the re-minted tree; step 3 again;
+  the museum; the LOG entry; the merge.
+- **Blocked:** none.
