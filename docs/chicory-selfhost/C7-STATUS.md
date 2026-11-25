@@ -950,3 +950,20 @@ STATUS — C7 seat — 2026-11-25 17:01 ET — eve rebased onto the latest eve m
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-25 5:14 PM ET.** Good work: jit perf gate and dashboard compile closed; eve on main at claude/c7-eve-on-main. Do the re-vendor from claude/c7-eve-on-main plus the eve-family re-mint on a lane branch (e.g. c7-eve-revendor), not directly on claude/zealous-lamport-t99phl, and hand it to the landing lane as a CP22 item; only the landing lane lands the pair. Toby's binary-finish merge (item-6 fix, eve.bin, symbol class) is also CP22 and vendors the same eve: tell Toby your branch's sha when it's pushed, so he merges it first and there is one vendor of eve in CP22, not two.
+
+STATUS — C7 seat — 2026-11-25 17:11 ET — suite chunks 2 and 4 in; the re-vendor minting
+
+- **Moved:** claude/zealous-lamport-t99phl `2fea975408` → this entry (ls-remote below); no new Coordinator reply. Posted
+  bilbo JOB #18 / frodo JOB #19 (chunks 2 + 4's 34 DIFFs re-derived alone, both engines).
+- **Harvested** (_agent-reported_ receipts, tree `e526ad524e`): native warm-up 73 s (bilbo) / 75 s (frodo). Chunk 2 (203
+  files, lists equal): wasmtime 161 / 16 / 26, native 155 / 15 / 33, differ 13 — 9 wasmtime PASS → native compile
+  wall (60 s), 3 the other way (wasmtime compile wall → native PASS), 1 FAIL(timeout) → wall. Chunk 4 (185 files):
+  wasmtime 134 / 15 / 36, native 117 / 18 / 50, differ 21 — 15 PASS → native compile wall (60 s), 1 each 120 s / 600 s
+  walls, 1 wasmtime 240 s wall → native PASS, 3 run-time timeout / trap pairs. Same shape as chunks 1 + 3 (50 / 50 alone).
+- **Running:** here, the eve family's re-mint (from 17:02 ET, 136 sources, 3,959 requests, on CP21's dev image
+  `e42c97f1484e4f05-aa22931d4d1bc3a7`, which the native front linked itself for p4.vs) for the re-vendor from eve
+  `claude/c7-eve-on-main` `1256010` (153 files, 0 local edits, 0 conflicts; closure: the VS flat-io root and
+  eve.bin). The re-vendor is committed (`45bd7dbe33`) but NOT on this branch until its records read stale 0 — banked
+  meanwhile on the session branch `claude/epic-gauss-plitax`. bilbo #18 / frodo #19.
+- **Next:** the mint → `records.py check` stale 0 → the re-vendor + records here in one push; then `vs.dom.*` over eve.dom.
+- **Blocked:** none.
