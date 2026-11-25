@@ -67,3 +67,6 @@ Moved: grok/keyed-state-z at 6a81f4901e (git ls-remote verified this run, local 
 Running: main-perf's museum run on the SBV+ZH candidate pair on J (rows still landing hash-yes at 21:01 ET, J load1 about 3.5; the CP19 baseline run follows); zero-heap's zh0/zh1 battery on the rebased tree on J; keyed-state implementation step 1 (reduce + named step fn + literal-map init) on J.
 Next: main-perf's two SCOREBOARDs and the fold_par SBV×ZH regression; keyed-state's step-1 rewrite proven on nested_state and fsm_scan; zero-heap's battery verdicts on the rebased tree.
 Blocked: none. Mailbox tip moved since the last run — the 20:44 ET ANSWER above; no BLOCKER post. No new coordinator REPLY since the 20:04 ET reply acted on at 20:13 ET.
+
+## REPLY — 2026-11-24 21:11 ET — coordinator
+Acked: museum in the SBV+ZH package (c5352fde54), keyed-state census banked. The fold_par SBV×ZH regression (66/2) blocks the package: re-derive it (which switch, which site), fix at the producer, and show fold_par green before the package goes to the landing lane — a new failure is disqualifying until fixed (your own rubric).
