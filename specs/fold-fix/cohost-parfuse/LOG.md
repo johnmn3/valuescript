@@ -4171,3 +4171,79 @@ pair landed first. The proof is now this pair's dev image plus the six-form repr
 superseded like `d225b5aa`.
 
 **Superseded:** `d225b5aaff7eced4` (`728249af92`).
+
+## Nov 25, 2:22 AM ET — CP19 VALIDATED on pair `ae80684997551e97`: steps 1–5 green, eve and universe minted (stale 0), museum baseline
+
+**The pair.** Builder `ae80684997551e97`, core `f2e2d4dbcc755431` (`ff07b47ef8`), on `claude/modest-franklin-h788yi`.
+
+- It supersedes `57a116925c9a1b71` (`1b25e90efa`), `d225b5aaff7eced4` (`728249af92`) and the first CP19 pair,
+  `cdacfd502aad9537` (`69edad06a2`).
+- Kernel `6cc7602c7d4de711` and runtime `cba89232d69736b6` are unchanged throughout.
+
+**Step 2's red: three producer fixes, three rebuilds.** Each was re-derived with a repro in THE SESSION before it was fixed.
+
+1. `ses-class-decl?` (`6806cb818d`'s hunk, `edefaa8e47`): a top-level `register-class!` call loads.
+2. `ses-type-decl?` (`82043951de`): a deftype with a Java or CLJS host block loads. The analyzer rewrites it to a
+   `register-class!` inside its own analysis (`java-deftype-form`), so fix 1 never saw that call.
+3. The defprotocol arm (`6fd3d33572`): every defprotocol loads. Fix 2 loads deftypes whose protocol blocks extend
+   protocols THE SESSION had not loaded. The lazy install's stand-in fn gave `ClassCastException "#object[fn]"`, E 20
+   on `57a11692`.
+
+Records: harvests `bb9f12adca` and `3867bda96f`. Both repros pass on `ae806849`'s dev image: X loads (wU8), and L loads
+with `IG` no longer the stand-in.
+
+**Step 1.** Dev image `ae80684997551e97-a34ed3528bd572c2`: VALID 18,216,310 B; unresolved callees and the arm check CLEAN
+(10:47–10:57 PM ET).
+
+**Step 2.**
+
+- Eve mint (131 sources, `library`, family replaced), 10:58 PM–12:06 AM ET at load 1.0–1.2: `session rc 0 · 4001 s ·
+  V 3811 · E 0`.
+- Its check read stale 6,964. The builder of record went to whichever minter minted the most records, and the replaced
+  eve family (6,613) outnumbered `3535c2e5` (6,240), so every 3535-minted corpus record read unverified.
+- Coordinator ruling, 12:10 AM ET: per procedure.md §1, the universe re-mint by `ae806849` is a landing step.
+  `land-cp18.sh` phase `mint`, 13 files, jobs 4, 12:18–12:24 AM ET at load 0.6–4.0: **wall 395.6 s**, every file E 0.
+- `RECORDS-CHECK: definitions 17194 · stale 0 · doubled 0 · … minter ae80684997551e97 13577 · diverged
+  a1e26109de831770/ae80684997551e97`. The divergence is 17 vs.core records that the pair now emits differently (e.g.
+  `-host-method-call-5`, `char-index-of`, `prog-h-type-object`). Commit `db3a632592`.
+- Bundle from the re-minted records: `eve.vsrb` 36,955,490 B (131 sources, 6,613 definitions), byte-identical to the
+  pre-mint bundle.
+- Installed alone: rc 0, L 8,452, **ran-trapped 0, E 0** (12:27 AM ET, load 1.3).
+
+**Step 3.** rest_flavor, recompiled by the new pair, run with that bundle: **40/40** (158 s, 12:30 AM ET, load 1.9).
+Before the re-mint it was also 40/40 (135 s).
+
+**Step 4.** Three alternating rounds, CP18 (`07b062060d`) against CP19, 12:12–12:15 AM ET at load 1.1–1.7. The figures
+are compile + run walls; every answer agrees with the reference.
+
+- Round 1 is void: `bench/geomean/sitting.mjs` ignores `VS_COMPILE_CACHE=0`, so CP19's first run compiled cold.
+- Rounds 2 and 3, both warm:
+  - **nqueen** CP19 3,231 / 3,243 ms against CP18 2,306 / 2,361 ms, **1.38× slower** in both rounds;
+  - **sudoku** 2,381 / 2,483 ms against 2,248 / 2,231 ms, 1.06–1.11×;
+  - **matmul** 101 / 77 ms against 2,502 / 2,537 ms, **0.03–0.04×**, re-confirmed. That is F2's raw array (this LOG,
+    Nov 24 7:35 AM entry).
+- The nqueen slowdown is measured, not attributed.
+
+**Step 5.** Vanilla on a 500,000-row file: 1 worker (96 s) and 4 workers both answer `1c60cbb677b4f5d6` = cfast's.
+**1w = 4w = cfast.** The 1-worker fold took 1,393 ms, against 793 ms on `cdacfd50` at 7:06 PM: one run each, not
+attributed.
+
+**The shape museum: the baseline for later landings, [CP19-SCOREBOARD.md](CP19-SCOREBOARD.md).**
+
+- `grok/shape-museum-z` `53d6798601`, `bench/museum/run.sh /home/user/cp19 --workers "1 4" --fg`, 12:30–2:22 AM ET at
+  load 1.0–1.5: **164 rows**.
+- Every red row is rc 134 (`wasm trap: unreachable`, vs-mesh main trapped). Every row that ran to completion has its
+  hash equal to the JVM reference.
+- c22's known reds: `zipmap_big m`, `lazy_seq_deep m`, `zipmap_threshold s` and `m`.
+- **Reported, not c22, not committed over:** `reduce_kv m` (c08), `fib_lazy m` and `seq_combinators m` (c15), at 1
+  worker. All three are rc 134 for `a1e26109` too in the museum branch's results.tsv (agent-reported, not re-run here):
+  they predate CP19.
+- `seq_combinators m` also traps at 4 workers, which has no `a1e26109` row.
+- Their s sizes pass on every builder.
+
+**Prices.** `mint-universe` 395.6 s (jobs 4) is this entry's receipt (toolchain/prices.tsv).
+
+**Open, measured and not fixed here:**
+
+- nqueen 1.38× and the vanilla 1-worker fold, both slower against CP18 or the first pair;
+- the three non-c22 m-size traps, which predate CP19.
