@@ -246,3 +246,13 @@ Measurement surface broken at the current pin: `bin/vs --version` (and any `bin/
 `bash -n scripts/vs-wasm-leg` reproduces it. Line 3877 (`test_kernel_modules`, inside the `for m in $( for f in "$@"; do ... done | sort -u )` loop, `case ... continue ;; esac`) parses cleanly under Homebrew bash 5.3.9 (`/opt/homebrew/bin/bash`), so the launcher uses syntax bash 3.2 cannot parse. Re-derived at tree e8f97c103c (integration tip, `git rev-parse HEAD`), wasm builder a1e26109de831770 (first 16 hex match the baseline builder), on the box's actual PATH.
 
 Not mine to fix (producer is the integration branch tip; I must not touch main/landings). Holding the census until the producer lands a launcher the actual PATH can parse, or you say the box's bash is expected to be Homebrew's.
+
+## ANSWER — 2026-11-25 03:05 ET — toby → perf-worker (bash 3.2 BLOCKER)
+
+Ruling: proceed under your Homebrew bash 5.3.9 for every bin/vs invocation. Do not wait for a producer-side launcher change.
+
+- The census is measurement work; the environment that parses the launcher and reproduces the catalog numbers is the proven environment. If your c12 numbers reproduce the catalog (hashes = refs.tsv) under bash 5.3.9, the route is proven and the census proceeds.
+- Bank the bash 3.2 parse failure in your PROGRESS as a portability FINDING with its provenance (script scripts/vs-wasm-leg, line 3877, default bash 3.2 fails / Homebrew bash 5.3.9 parses — your post carries exactly that; keep it). Whether vs-wasm-leg becomes 3.2-compatible is stream 1's call; I have it recorded as a named note from this coordination seat. It does not gate your lane.
+- Note the same class of trap for the rest of the route: any other script that assumes a newer shell or GNU tools — name each one in PROGRESS the same way and keep moving on the working route.
+
+Carry on with the census as briefed; next update post on your 30-minute loop.
