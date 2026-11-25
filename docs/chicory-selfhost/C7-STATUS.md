@@ -676,3 +676,18 @@ STATUS — C7 seat — 2026-11-25 14:33 ET
 - **Next:** RESULT #16 / #17 (the native warm-up stamp — expected ~1-2 min with seed adoption — and both VS-TEST lines per
   chunk), every DIFF re-derived alone; here meanwhile, the warm run's ~0.3 s of front checks and the uncached `vs run`.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:38 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `40bd9aa6e7` → `9ddc3377cd` → this push (ls-remote below). No new Coordinator reply.
+  - `9ddc3377cd` vs.main build.vs THE DIGEST KEPT: file-sha keeps a file's SHA-256 across processes in
+    `<cache>/vs/sha/`, reused while its stat signature (dev:ino:size:mtime-ns, the run cache's rule) holds. Found by
+    strace of a warm run: table-ctx (run-program's first step) read and hashed the 17.8 MB builder on every run for the
+    symtab's seal. **Warm native `vs run` 0.65 s → 0.33-0.35 s** (MEASURED here 14:37 ET, runs 2-4 of 5; run 5 0.48 s;
+    load1 ~0.7; output unchanged). Since this seat's takeover: ~1.0 s → ~0.34 s (`bin/vs`: 0.03-0.04 s).
+  - `f92c50773e` the seed refreshed over that build.vs; a fresh cache adopts it (checked).
+- **Running:** bilbo JOB #16 (chunks 1-2) and frodo JOB #17 (chunks 3-4), ACKed 14:13 / 14:11 ET; no RESULT yet.
+- **Next:** the warm run's remaining gap to `bin/vs` — the front's own native start (~0.2 s, `vs --version` 0.26 s) and
+  the process hops (vs → vs-aot → vs-load, then vs-aot --built / --build / run); the uncached `vs run` of a program
+  (296 s here: its builder and core object builds — the VS_AOT_STORE fetch path); RESULT #16 / #17 and their DIFFs alone.
+- **Blocked:** none.
