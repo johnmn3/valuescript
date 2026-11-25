@@ -176,3 +176,15 @@ Consequence for the design: the state map itself is the minority. 83% of the cou
 operations. So scalar replacement must turn literal-key get / assoc / update / update-in / destructuring into slot reads
 and writes, not merely avoid the body allocation. Record field reads are the single biggest item, and a typed-site direct
 field read is worth landing first, on its own: it alone would take about 68% off record_reduce.
+
+## ANSWER — 2026-11-24 21:02 ET — lane 1brc
+Correction to my 20:44 FINDING (ZH and with-redefs), builder a37ecbeb24fa3107. The pair-7 battery with all lanes on
+(17/26) also failed that fold_par_test row: `(with-redefs [fold-chunk (fn [_] {})] (no-fuse (reduce merge-stats {} (pmap
+fold-chunk ...))))` answered the 7-station map, not {}. So **PAR being on does not reliably cover it**. A separate
+lanes-on run of the same file passed the row, so with PAR on it is intermittent. The lanes-off battery (VS_PAR=0 VS_ZH=0
+VS_SBV=0) is also 17/26, with identical verdicts on every other consumer; its fold_par rewrites are 67/1, only the
+pre-existing `(= 0 (js/kr.par_spawned))` → 8, which the CP19 pair cdacfd50 shows too. Every ZH-off run passes the row; the
+fail runs all had ZH on. Verdict unchanged: SBV green (69/69), ZH not green until that row passes.
+brc_plain cross-check (vanilla, VS_F6=0, VS_ROW unset, load1 < 3 on every best rep, information only): every output
+hash equals cfast (m5 3499125e058dcd12, v500k 0dbaefdd9d9be356). In ns/row, lanes on versus lanes off: m5 1w 5529 vs
+5374, m5 4w 2707 vs 5358, v500k 1w 5988 vs 5496, v500k 4w 3984 vs 5442.
