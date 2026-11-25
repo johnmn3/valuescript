@@ -3889,7 +3889,14 @@
                        ;; args (p-1 <= k): a rest-pack arm over it — the fixed arm at a count wins, the rest arm packs the
                        ;; trailing args, as the static call ($va_call) and the value ($sv_afn) answer
                        (wasm/when (wasm/< mfi 0) (wasm/set! mfi (lk_restdef L cid k)))
-                       (wasm/when (wasm/>= mfi 0)
+                       ;; a mesh-link row is never armed by name: its key is link-internal (no VS code names it)
+                       ;; and its target is the link stub — () -> nil until a mesh link writes the real body over
+                       ;; it ($lk_mesh_image) — so an arm's call · return leaves the i32 chain's return bare and
+                       ;; the module does not validate (§7.4 item 6: the intern table is content-addressed, so a
+                       ;; string literal spelling the row's key — bake.vs's own symtab-rows strings — IS the
+                       ;; row's leaf, and the §5.6 value-leaf flag above arms it)
+                       (wasm/when (wasm/bit-and (wasm/>= mfi 0)
+                                    (wasm/not= (mesh_class (wasm/+ cid 24) (wasm/i32-load cid :offset 16)) 3))
                          (wasm/set! s d)
                          (wasm/set! d (lk_armb L d cid k mfi 2))
                          (wasm/set! na (lk_bkrec at na s d cid))
