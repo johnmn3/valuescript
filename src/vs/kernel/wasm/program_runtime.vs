@@ -1186,20 +1186,21 @@
           ;; put (k, r) into table t, which has room; 1 when k was absent and is now there, 0 when k had a record
           ;; every key is the block itself: a node that reaches here through an INT32 box (ir.vs vs-emit-ir-inner
      ;; unboxes with __vs-anodeViewOf = $uzp1) is keyed by the block the box holds
+     ;; THE ENTRY LIVES AS LONG AS ITS BLOCK: the table is keyed by block offset, and a block freed and reused at the same
+     ;; offset (THE SESSION empties the table only once no root is pending) met the freed block's record. A placed key
+     ;; carries its record as its SIDE ROW too (tally.vs ML-13: a value kept under a block's identity, dropped by the
+     ;; block's free, never read by the block reused at its address — $lt_mark), and an entry counts only while that row
+     ;; still names it. A key on no allocator page (tally_side_get -1: a template's static block) is never freed: its entry
+     ;; stands alone. MEASURED before (2026-11-25, the core mint on generation 2 after 5a432d44a6 / 416053db67): 300 of
+     ;; 2,707 `pos` sidecars carried another form's position (`vs.core/-c2-get2` `b0+5 2 -17 8 -17 17`) — nodes never
+     ;; placed ($srcposset_st, $rtposlink) read a freed block's key
      (wasm/defn- lt_get_st [st k]
-       (wasm/let [w 0 e 0 v 0]
-         (wasm/set! k (uzp k))
-         (wasm/when (wasm/<=u k 65535) (wasm/return 0))
-         (wasm/when (wasm/zero? st) (wasm/return 0))
-         (wasm/set! w (alloc_sized 64))
-         (wasm/i32-store w k :offset 24)
-         (kernel/xxh3_128 (wasm/+ w 24) 4 w)
-         (wasm/set! e (kernel/retire_begin_read))
-         (wasm/when (pg_hm_get (kernel/tally_atom_now (wasm/i32-load (wasm/+ st 16))) w (wasm/+ w 24) 4 (wasm/+ w 16))
-           (wasm/set! v (wasm/i32-load (wasm/i32-load (wasm/+ w 16)))))
-         (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
-         (free_sized w 64)
-         v))
+       (wasm/let [v 0 s 0]
+         (wasm/set! v (lt_raw_st st k))
+         (wasm/when (wasm/zero? v) (wasm/return 0))
+         (wasm/set! s (kernel/tally_side_get (uzp k)))
+         (wasm/when (wasm/= s -1) (wasm/return v))
+         (wasm/if (wasm/= s v) v 0)))
      ;; lt_get pinned from its read of the state through its last use (D10-4: replaced states are freed, behind the pin)
      (wasm/defn- lt_get [k]
        (wasm/let [pin_g 0 pin_r 0]
@@ -1209,7 +1210,7 @@
          pin_r))
      ;; place k at record r unless k has one; the table is minted at 4096 slots and doubled at half load
      (wasm/defn- lt_put_st {:return :none} [st k r]
-       (wasm/let [w 0 a 0 e 0 root 0 nr 0 cr 0]
+       (wasm/let [w 0 a 0 e 0 root 0 nr 0 cr 0 ok 0 v 0 s 0]
          (wasm/set! k (uzp k))
          (wasm/when (wasm/<=u k 65535) (wasm/return))
          (wasm/when (wasm/zero? st) (wasm/return))
@@ -1222,18 +1223,23 @@
          (wasm/block d
            (wasm/loop l
              (wasm/set! root (kernel/tally_atom_now a))
-             ;; a key keeps the first record put for it: already present -> nothing to do
-             (wasm/when (pg_hm_get root w (wasm/+ w 24) 4 (wasm/+ w 16)) (wasm/br d))
+             ;; a key keeps the first record put for it: already present, its block's own ($lt_get_st) -> nothing to do;
+             ;; a freed block's record is replaced
+             (wasm/when (pg_hm_get root w (wasm/+ w 24) 4 (wasm/+ w 16))
+               (wasm/set! v (wasm/i32-load (wasm/i32-load (wasm/+ w 16))))
+               (wasm/set! s (kernel/tally_side_get k))
+               (wasm/br-if d (wasm/bit-or (wasm/= s -1) (wasm/= s v))))
              (wasm/drop (kernel/tally_quiet_begin))
              (wasm/set! nr (pg_hm_assoc root w (wasm/+ w 24) 4 (wasm/+ w 32) 4 (wasm/+ w 36)))
              (wasm/drop (kernel/tally_quiet_end))
              (wasm/when (wasm/<= nr 0) (wasm/br d))
              (wasm/set! cr (kernel/tally_atom_cas a root nr))
-             (wasm/when (wasm/= cr 1) (wasm/br d))
+             (wasm/when (wasm/= cr 1) (wasm/set! ok 1) (wasm/br d))
              (wasm/when (wasm/< cr 0) (wasm/unreachable))
              (wasm/br l)))
          (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
-         (free_sized w 64)))
+         (free_sized w 64)
+         (wasm/when ok (lt_mark k r))))
      ;; lt_put pinned from its read of the state through its last use (D10-4: replaced states are freed, behind the pin)
      (wasm/defn- lt_put {:return :none} [k r]
        (wasm/let [pin_g 0]
@@ -1242,7 +1248,7 @@
          (wasm/when (wasm/>= pin_g 0) (wasm/drop (kernel/retire_end_read pin_g)))))
      ;; replace k's record with r (or place it): $atm's explicit line and column, the one overwrite
      (wasm/defn- lt_set_st {:return :none} [st k r]
-       (wasm/let [w 0 a 0 e 0 root 0 nr 0 cr 0]
+       (wasm/let [w 0 a 0 e 0 root 0 nr 0 cr 0 ok 0]
          (wasm/set! k (uzp k))
          (wasm/when (wasm/<=u k 65535) (wasm/return))   ;; no block below 64 KiB is keyed ($lt_put_st's rule)
          (wasm/when (wasm/zero? st) (wasm/return))
@@ -1260,11 +1266,12 @@
              (wasm/drop (kernel/tally_quiet_end))
              (wasm/when (wasm/<= nr 0) (wasm/br d))
              (wasm/set! cr (kernel/tally_atom_cas a root nr))
-             (wasm/when (wasm/= cr 1) (wasm/br d))
+             (wasm/when (wasm/= cr 1) (wasm/set! ok 1) (wasm/br d))
              (wasm/when (wasm/< cr 0) (wasm/unreachable))
              (wasm/br l)))
          (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
-         (free_sized w 64)))
+         (free_sized w 64)
+         (wasm/when ok (lt_mark k r))))
      ;; lt_set pinned from its read of the state through its last use (D10-4: replaced states are freed, behind the pin)
      (wasm/defn- lt_set {:return :none} [k r]
        (wasm/let [pin_g 0]
@@ -1346,7 +1353,7 @@
        (wasm/let [r 0 o 0]
          (wasm/when (wasm/zero? (loc_on)) (wasm/return f))
          (wasm/when (wasm/zero? (is_form_blk f)) (wasm/return f))
-         (wasm/set! o (lt_get f))
+         (wasm/set! o (lt_raw f))
          (wasm/set! r (lt_get node))
          (wasm/when (wasm/= o r) (wasm/return f))
          (lt_set f r)
@@ -1368,13 +1375,15 @@
            (wasm/return 0))
          (wasm/when (wasm/= o r) (wasm/return 0))
          (lt_set ir r)
-         (wasm/when o (wasm/return 0))
+         ;; the list keeps the RECORD placed, not the node: a node freed before the list is read (its entry gone with its
+         ;; block, $lt_get_st) still placed it. MEASURED before (2026-11-25, source_loc_test on the lifetime-tied table):
+         ;; `(has? ps [4 1 5 19 "when" 1])` failed — the `when` expansion's IR node was freed before the read
          (wasm/set! a (wasm/i32-load (wasm/+ st 36)))
          (wasm/set! e (kernel/retire_begin_read))
          (wasm/block d
            (wasm/loop l
              (wasm/set! root (kernel/tally_atom_now a))
-             (wasm/set! nr (vec_conj (wasm/if root root (vec_create)) (uzp ir)))
+             (wasm/set! nr (vec_conj (wasm/if root root (vec_create)) r))
              (wasm/set! cr (kernel/tally_atom_cas a root nr))
              (wasm/when (wasm/= cr 1) (wasm/br d))
              (wasm/when (wasm/< cr 0) (wasm/unreachable))
@@ -1409,7 +1418,7 @@
          (wasm/set! v (vec_conj v (cbox_i32 (wasm/i32-load (wasm/+ r 28)))))
          (wasm/set! v (vec_conj v (wasm/i32-load (wasm/+ r 32))))
          (vec_conj v (cbox_i32 (wasm/i32-load (wasm/+ r 36))))))
-     ;; __vs-srcPositions [] -> the IR nodes' records in the order they were placed, each as $locr_vec writes it
+     ;; __vs-srcPositions [] -> the records IR nodes were given, in the order they were placed, each as $locr_vec writes it
      (wasm/defn- srcpositions_st [st]
        (wasm/let [l 0 n 0 i 0 v 0 e 0]
          (wasm/set! v (vec_create))
@@ -1423,8 +1432,8 @@
            (wasm/block d
              (wasm/loop L
                (wasm/br-if d (wasm/>=u i n))
-               ;; a node whose record a later put cleared ($srcposset_st) is skipped
-               (wasm/when (lt_get (k_vnth l i)) (wasm/set! v (vec_conj v (locr_vec (lt_get (k_vnth l i))))))
+               ;; each item the record an IR node was given ($srcposset_st)
+               (wasm/when (locrp (k_vnth l i)) (wasm/set! v (vec_conj v (locr_vec (k_vnth l i)))))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br L))))
          (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
@@ -92746,6 +92755,41 @@
                   (wasm/bit-and (wasm/> (kernel/string_length v) 0) (wasm/= (pg_string_byte_at v 0) 1)))
          (irlit (intern_leaf v) 4 1)
          (irlitstr v)))
+     ;; ── THE SOURCE-LOCATION TABLE: THE ENTRY'S LIFE ($lt_get_st, above) — at the module's end, so no earlier function
+     ;; index moves
+     ;; k's record in the table, unchecked ($lt_get_st checks it)
+     (wasm/defn- lt_raw_st [st k]
+       (wasm/let [w 0 e 0 v 0]
+         (wasm/set! k (uzp k))
+         (wasm/when (wasm/<=u k 65535) (wasm/return 0))
+         (wasm/when (wasm/zero? st) (wasm/return 0))
+         (wasm/set! w (alloc_sized 64))
+         (wasm/i32-store w k :offset 24)
+         (kernel/xxh3_128 (wasm/+ w 24) 4 w)
+         (wasm/set! e (kernel/retire_begin_read))
+         (wasm/when (pg_hm_get (kernel/tally_atom_now (wasm/i32-load (wasm/+ st 16))) w (wasm/+ w 24) 4 (wasm/+ w 16))
+           (wasm/set! v (wasm/i32-load (wasm/i32-load (wasm/+ w 16)))))
+         (wasm/when (wasm/>= e 0) (wasm/drop (kernel/retire_end_read e)))
+         (free_sized w 64)
+         v))
+     ;; k's record as the table holds it, its block's life unread ($srcposset_st, $rtposlink: what a fresh key replaces)
+     (wasm/defn- lt_raw [k]
+       (wasm/let [pin_g 0 pin_r 0]
+         (wasm/set! pin_g (kernel/retire_begin_read))
+         (wasm/set! pin_r (lt_raw_st (loc_state) k))
+         (wasm/when (wasm/>= pin_g 0) (wasm/drop (kernel/retire_end_read pin_g)))
+         pin_r))
+     ;; block k (unboxed) takes record r as its side row — the entry's life ($lt_get_st); nothing for a key on no allocator
+     ;; page, and a row another owner keeps (a meta map, a promise's cell: no LOCR) is left as it is, the entry then read as
+     ;; none
+     (wasm/defn- lt_mark {:return :none} [k r]
+       (wasm/let [s 0]
+         (wasm/when (wasm/<=u k 65535) (wasm/return))
+         (wasm/set! s (kernel/tally_side_get k))
+         (wasm/when (wasm/< s 0) (wasm/return))
+         (wasm/when (wasm/bit-and (wasm/not= s 0) (wasm/zero? (locrp s))) (wasm/return))
+         (wasm/drop (kernel/tally_side_put k r))))
+     ;; ── THE ENTRY'S LIFE ── end
      ;; ── B1 ROUND 3: TXT1 ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
