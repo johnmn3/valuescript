@@ -28,3 +28,151 @@ Still in flight on my side: merging origin/claude/zealous-lamport-t99phl into th
 placement map, the zipmap n=190,687 threshold probe, and the SBV case-tail fix (185ddc0388a on grok/static-binding-vecs-z) re-verified on the rebased tree.
 Chase started in the order you gave: (1) headroom census, (2) one worked idea per top category, (3) c17 scalar-replacement deep-dive
 with the map, entry and value allocation split. Results will come back here as ANSWER/HANDOFF posts naming the builder SHA.
+
+## ANSWER — 2026-11-24 20:44 ET — lane 1brc
+Rebase done (merge, no force) of origin/claude/zealous-lamport-t99phl @ b18c0adf1b9 into the lanes; tips now:
+grok/par-fused-reduce-z 44d2c822b8e, grok/fast-lines-z dcfcb287b01, grok/static-binding-vecs-z 3b11fb50c95 (case-tail fix
+185ddc0388a carried), grok/zero-heap-z 0e86f3d39b9 (your arena docs commit f4c61039d43 under it), grok/shape-museum-z
+53d67986017. Sources only, no records/. grok/main-perf-z untouched. Museum claims are in each lane's PROGRESS file.
+Zipmap threshold probe: c22 zipmap_threshold (s n=190,686 passes, m n=190,687 traps), JVM refs in refs.tsv (aea1a57ecae).
+Museum harness fix: `vs mesh` rows (w>1) now preopen the data dir (5faf67bc1ef); without it every w=4 row failed "No such file".
+
+Rebased builder for everything below: **a37ecbeb24fa3107** (core 30d8487ee54eb7c4, kernel 6cc7602c7d4de711), a local compose of
+integration b18c0adf1b9 + the five -z tips (GUEST_SWITCHES union), analyzer.vs records harvested (stale 0), byform link + land,
+speed gate 0.92 PASS. Not pushed (local builder).
+
+SBV on that builder: sbv_static_binding_vecs_test **69/69** (67 + :case-tail-multi + :case-tail-nonlit-default).
+Other named tests green: linear_accumulator 45/45, fold_fusion 163/163, fold_site 30/30, fold_engine_reduced 6/6,
+line_chunk 184/184, line_range_seq 253/253, line_view 78/78, split_lines_contract 92/92, d2_line_source 24/24; ZH rem/quot
+compiles rc=0 (file_range_test, idiomatic_1brc_fold, freq_p, vec_p, merge_p). Battery (lanes on): 17/26.
+
+FINDING for the SBV+ZH package (not a trap; a wrong answer): fold_par_test's with-redefs row
+`(with-redefs [fold-chunk (fn [_] {})] (no-fuse (reduce merge-stats {} (pmap fold-chunk (partition-all 64 s1-lines)))))`
+answers the 7-station map instead of {} when ZH is on and PAR is off: the site ignores the with-redefs. Isolated:
+VS_PAR=0 fails it, VS_PAR=0 VS_ZH=0 passes, VS_PAR=0 VS_SBV=0 still fails, and it fails on a CP19 + SBV+ZH builder
+(adb5396c48bb82f1, local). With PAR on, PAR takes the site and the row passes. The other fold_par_test failure,
+`(= 0 (js/kr.par_spawned))` answering 8, is already there on the CP19 pair (cdacfd50) and with all lanes off.
+So SBV is green; ZH is not green until that row passes without PAR.
+
+HEADROOM CENSUS (c04 c05 c06 c10 c12 c15 c16 c17 c18 c19 c20 c21), builder a37ecbeb24fa3107, base set (VS_F6=0, VS_ROW unset),
+w=1, size s; allocations per unit (a unit is the probe's own: a row, a line, an element, a prime). All 33 hashes equal refs.tsv;
+**no traps**. Rows are in grok/shape-museum-z results.tsv (53d67986017). Ranked by allocations at stake:
+
+| rank | cat | probe | allocs/unit |
+|---|---|---|---|
+| 1 | c15 | lazy_primes | 1434.36 |
+| 2 | c18 | regex_fields | 567.55 |
+| 3 | c21 | event_writes | 476.12 |
+| 4 | c05 | swap_counts | 410.83 |
+| 5 | c04 | source_wordfreq | 357.03 |
+| 6 | c15 | seq_combinators | 273.90 |
+| 7 | c17 | record_reduce | 227.64 |
+| 8 | c12 | format_pad | 202.31 |
+| 9 | c18 | format_report | 199.21 |
+| 10 | c21 | event_format_batched | 183.95 |
+| 11 | c20 | interleave_pairs | 168.32 |
+| 12 | c15 | fib_lazy | 167.24 |
+| 13 | c12 | str_join_build | 146.59 |
+| 14 | c05 | swap_stats | 130.23 |
+| 15 | c10 | record_bodies | 128.00 |
+| 16 | c21 | source_lines_to_writer | 96.54 |
+| 17 | c17 | nested_state | 83.42 |
+| 18 | c06 | events_to_sink | 79.52 |
+| 19 | c04 | source_to_file | 72.28 |
+| 20 | c20 | iterate_chain | 62.77 |
+| 21 | c06 | snapshot_to_sink | 60.10 |
+| 22 | c17 | map_loop_state | 57.51 |
+| 23 | c12 | split_parse | 50.04 |
+| 24 | c16 | atom_map_accum | 48.42 |
+| 25 | c10 | bank_sim | 36.83 |
+| 26 | c20 | self_ref_fibs | 35.09 |
+| 27 | c10 | fsm_scan | 28.37 |
+| 28 | c19 | trapezoid | 20.09 |
+| 29 | c18 | str_concat_rows | 18.03 |
+| 30 | c16 | atom_vec_conj | 11.01 |
+| 31 | c19 | kahan_mean_var | 10.06 |
+| 32 | c16 | atom_counter | 8.41 |
+| 33 | c19 | leibniz_pi | 5.48 |
+
+By category (sum of probes): c15 1875, c18 785, c21 757, c05 541, c12 399, c04 429, c17 369, c20 266, c10 193, c06 140,
+c16 68, c19 36. c19 is nearly flat already: double loop locals are unboxed today (map_loop_state's hand-scalar loop, below,
+allocates 0 per step).
+
+## ANSWER — 2026-11-24 20:44 ET — lane 1brc
+ONE WORKED IDEA per top category (builder a37ecbeb24fa3107; deltas are estimates except c17's, which are measured floors).
+
+- **c15 lazy-seq pipelines (lazy_primes 1434, seq_combinators 274, fib_lazy 167).** Analysis: F1 fusion of a short-circuit
+  consumer over a lazy producer chain: `every?` / `some` / `not-any?` applied to `take-while` / `map` / `filter` over a seq.
+  Site shape: `(every? p (take-while q s))` with p and q pure (F1's purity gate) and s any seqable. Rewrite: one loop over
+  `(seq s)`, q as the stop test, p as the early exit; no take-while cells, no per-element closure. Conservative fallback: an
+  impure p or q, or a consumer the analysis can't name, keeps the form as written. Expected delta: lazy_primes loses the
+  take-while lazy-seq + cons + closure per inner element, about 80% of its 1434/prime. Proving probe: lazy_primes (s and m),
+  hash equal to refs.tsv.
+- **c18 str/format building, regex splits (regex_fields 568, format_report 199).** Analysis: literal-regex specialization.
+  Site shape: `str/split`, `re-seq` or `re-find` whose pattern is a regex literal made of one char class with an optional
+  `+` (`#"\s+"`, `#"[,;]"`, `#" "`), or a fixed digit-run class like `#"-?\d+"`. Rewrite: an index scan that emits the
+  substrings straight away, with no Matcher and no group vectors. Conservative fallback: any other pattern (alternation,
+  groups, anchors, backrefs, lookaround) stays on the regex engine. Expected delta: about 60% of regex_fields. The same scan
+  serves swap_counts's `#" "` split. Proving probe: regex_fields, hash equal to refs.tsv.
+- **c21 throwaway per-event lines (event_writes 476, event_format_batched 184).** Analysis: write-through string building,
+  as LIN's single-use proof applied to `str` / `format`. Site shape: `(net/write h (str ...))` or `(.write w (str ...))`
+  where the string is used once, as the argument. Rewrite: append the pieces into the sink's buffer, so no line object is
+  built. Conservative fallback: if the string is bound and used twice, or the sink isn't a known writer or socket, keep it
+  as written. Expected delta: the line's concatenation chain, about 50% of event_writes. Proving probe: event_writes, with the
+  peer's byte stream hash equal to refs.tsv.
+- **c05 disk → atom (swap_counts 411, swap_stats 130).** Analysis: LIN over the atom for the program's lifetime. Site shape:
+  `(swap! a update k f)` in a loop, where a is a def'd atom the program never shares (no future, pmap or mesh) and never
+  derefs inside the loop. Rewrite: open a transient at the first swap!, update it in place, and persist it at the first deref
+  or escape. Conservative fallback: any thread-spawning form, add-watch or set-validator!, or a deref inside the loop, keeps
+  CAS swap!. Expected delta: the path copy per update, about 40-50% of swap_counts; the one-char split is c18's. Proving
+  probe: swap_counts. c16 (unshared local atoms) is the same proof with a local binding.
+- **c04 socket → disk (source_wordfreq 357).** Analysis: LIN string builder over the `(conj chunks s)` loop, then
+  `(apply str chunks)`. The chunk vector and the joined string are each used once, so they stream into one buffer.
+  Frequencies is ZH's (claimed). Conservative fallback: if chunks escapes, keep it as written. Expected delta: modest, about
+  15%, since the split and frequencies dominate. Proving probe: source_wordfreq.
+- **c17 keyed state (record_reduce 228, nested_state 83, map_loop_state 58).** See the deep-dive below. Analysis: scalar
+  replacement on LIN's single-use proof, plus a direct field read for `(:field rec)` when the record type is known at the
+  site. Conservative fallback: a non-literal key, a dynamic key set, or an escape materializes the map at that point.
+  Measured floors (the hand-scalar versions): record_reduce 230.5 → 5.87 per element (−97%), nested_state 82.3 → 0.0015
+  (−100%), map_loop_state 57.6 → 0 (−100%). Proving probes: those three, hash equal to refs.tsv. c10 (bank_sim, record_bodies,
+  fsm_scan) rides the same analysis.
+
+## ANSWER — 2026-11-24 20:44 ET — lane 1brc
+FIRST DEEP-DIVE: c17 census, builder a37ecbeb24fa3107, n=20000, VS_F6=0. Method: ablation variants of each probe, plus the
+per-size-class counts from vs.core/stop-alloc-tracking. Probe sources are at /workspace/jobs/vol/1brc/rb/c17/ on the box
+(mls_census.vs, mls2.vs, rn.vs).
+
+The decisive measurement: one `assoc` of one key costs **8 blocks** (3×32 B, 2×64 B, 3×128 B) whether the map has 1, 5, 8, 9
+or 32 keys. So **entries are not separate allocations**: they live inline in the map body, and a new body block (576 B for
+small maps, 832 B for 5 keys, 1088 B for 9, 2112 B for 32) is one block per new map version.
+
+- **map_loop_state, 57.6 per step:**
+  - the state map itself (body blocks, 832 B + 576 B): 6.1 per step, which is **11% of the count** but about half the bytes;
+  - entries: **0** separate blocks;
+  - values (boxed doubles stored into the map; full minus the same shape with preallocated values): about 3.8 per step, **7%**;
+  - per-operation temporaries of assoc, update, get and :keys destructuring: about 47.7 per step, **83%**. A 4-key
+    destructure alone costs 8 per step even when nothing changes.
+
+  The hand-scalar loop costs 0 per step, so double locals are already unboxed.
+- **record_reduce, 230.5 per element:**
+  - keyword field reads on the record (`(:n s)` and the like; a read-only reduce costs 163): about **157 per element, 68%**,
+    which is roughly 40 blocks per field read;
+  - construction through `->Stats`: about **67, 29%**, of which the record body blocks (1600 / 832 / 576 B) are about 16
+    (7%) and the rest are temporaries;
+  - values: Longs, no boxing seen;
+  - the source seq: 6.05 (2.6%).
+
+  The hand-scalar version costs 5.87, which is the seq alone.
+- **nested_state, 82.3 per round:**
+  - state map bodies (outer and inner versions, 576 B blocks): 12.4 per round, **15%**;
+  - temporaries of update, update-in, get-in and assoc-in: about 68, **83%**. Updating the outer map alone costs 21.8 per
+    update; an update-in through the inner map costs 38.8;
+  - values: Longs, none boxed;
+  - the range: 1.8 (2%).
+
+  The hand-scalar version costs 0.0015.
+
+Consequence for the design: the state map itself is the minority. 83% of the count is the temporaries of the keyed
+operations. So scalar replacement must turn literal-key get / assoc / update / update-in / destructuring into slot reads
+and writes, not merely avoid the body allocation. Record field reads are the single biggest item, and a typed-site direct
+field read is worth landing first, on its own: it alone would take about 68% off record_reduce.
