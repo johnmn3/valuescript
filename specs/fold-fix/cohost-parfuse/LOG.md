@@ -4386,7 +4386,7 @@ this tree's history but was reverted on the lane, so `vendor/eve` was the older 
      `binary_disk_jvm.clj`, both ways. The box has `java` but no `clojure` CLI; the JVM hop runs if a Clojure jar is at
      hand, and is reported as not run otherwise.
 
-### Nov 25, 3:52 AM ET — CP20 unit 2: the first re-mint's reds, and the change list amended
+### Nov 25, 3:50 AM ET — CP20 unit 2: the first re-mint's reds, and the change list amended
 
 The first eve re-mint ran 2:54–3:49 AM ET on the shipped pair's dev image (134 sources, 3,914 requests, load 1.0):
 `eve-mint: session rc 134 · 3306 s · V 3781 · E 1`, REFUSED. Two reds, both measured here.

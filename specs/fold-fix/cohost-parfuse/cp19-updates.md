@@ -491,3 +491,18 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   still 1080 (the ConcurrentHashMap class file the closure lacks, reported at 3:16).
 - **Next:** the mint's end (about 4:00 AM); the closure line; the re-mint; the validation chain.
 - **Blocked:** none.
+
+## Nov 25, 4:00 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `40f1b0725a` (git ls-remote): `40f1b0725a`, `ConcurrentHashMap.vs` after
+  `Callable.vs` in the closure (135 sources). LOG.md has the first re-mint's reds and the amended change list; its
+  heading is corrected from 3:52 to 3:50 AM, the clock reading. No new coordinator reply.
+- **First re-mint, final (measured here):** 2:54–3:49 AM ET at load 1.0: `session rc 134 · 3306 s · V 3781 · E 1`.
+  - E 1080 is the ConcurrentHashMap red.
+  - The session trapped `unreachable` (no out-of-memory line) compiling request 3,702, `e132_f0195_atom.cljc`
+    `(defn end-read-epoch! …)`. Not yet re-derived.
+- **Running:** the second re-mint (135 sources), since 3:51 AM ET at load 1.0–1.1. At 4:00 AM: request 1,640, **E 0**,
+  past fast_proto's 1080.
+- **Next:** whether the session gets past atom.cljc f0195. If the trap was a knock-on of E 1080, it should; if not, it
+  is re-derived on its own. Then check, bundle, install and the validation chain.
+- **Blocked:** none.
