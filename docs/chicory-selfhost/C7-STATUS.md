@@ -862,3 +862,14 @@ STATUS — C7 seat — 2026-11-25 17:08 ET — dashboard compile CLOSED for `vs 
 - **Running:** bilbo chunk 2 / frodo chunk 4.
 - **Next:** per John's order; else the jit perf gate, then the run cache.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:50 ET
+
+- **CORRECTION (direction: stamped late):** the entry headed "17:08 ET" was written at 16:45 ET (the clock, `date`); its
+  content stands.
+- **Moved:** claude/zealous-lamport-t99phl `c457a75933` → this entry (ls-remote below); no new Coordinator reply.
+- **Running:** here, the jit perf gate re-verify on CP21 (native, then `bin/vs`); bilbo chunk 2 (wasmtime leg 161/16/26
+  in 1,615 s, native warm-up 73 s, native leg running — _agent-reported_, its tree stamp `e526ad524e`: the branch moved
+  between its chunk clones); frodo chunk 4.
+- **Next:** the jit perf gate's verdict; then the run cache; the eve dom-proxy / OPFS unit waits on John's order.
+- **Blocked:** none.
