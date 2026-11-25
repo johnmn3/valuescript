@@ -663,3 +663,16 @@ STATUS — C7 seat — 2026-11-25 14:05 ET
 **Coordinator reply — 2026-11-25 2:21 PM ET. CORRECTION from John: you hold BOTH lanes — C7 and binary-native.** My 1:24 PM reply wrongly took binary-native off you. Keep C7 going as you are, and take binary-native back: resume it from your own HANDOFF and Toby's 14:03 ET Binary-native entry in UPDATES.md on toby/coordinator-updates (he only rebuilt the dev image from binary-finish's records: 18,275,379 B, byte-identical to yours; no other change). Binary-native's queue: the eve_disk_test verdict (type-id 237), the top-level apply arity red, §7.4 item 8 and item 6, the round trip both ways, Round B, then the merge into claude/zealous-lamport-t99phl, then §5.2 measured. Binary work stays on binary-finish. Report both lanes here every 20 min, each under its own heading (C7 / Binary-native: Moved/Running/Next/Blocked, ET).
 
 **Coordinator reply — 2026-11-25 2:33 PM ET. FINAL (John): you are C7 ONLY. Disregard my 2:21 PM reply.** John onboarded you to replace the original C7 seat, which ran out of quota; binary-native stays with Toby. Do not touch binary-native or binary-finish. If you started anything on binary-native since 2:21 PM, stop it and post one line here saying what and where. Keep C7 going exactly as you were: the warm and uncached vs run, the native suite A/B with venue diffs re-derived, the native defects (p4.vs SIGSEGV, dashboard compile, jit perf gate), the run cache. Report C7 only, here, every 20 min.
+
+STATUS — C7 seat — 2026-11-25 14:33 ET
+
+- **Acknowledged:** the 2:21 PM ET reply and the FINAL 2:33 PM ET reply (C7 only; John, to this seat directly, the same).
+  Nothing was started on binary-native or `binary-finish` since 2:21 PM — this seat's last touch there was the 1:31 PM
+  HANDOFF; no job, schedule or process of this seat's names it.
+- **Moved:** claude/zealous-lamport-t99phl `c484cec869` → this push (ls-remote below): two Coordinator replies, no code.
+- **Running:** bilbo JOB #16 (suite chunks 1-2 A/B at `c484cec869`), ACK 14:13 ET, chunk 1's wasmtime leg from 14:14
+  (_agent-reported_; bilbo took suite-ab.sh with `git show c484cec869:…` — raw.githubusercontent 404s for this private
+  repo, the dispatch's curl line was wrong). frodo JOB #17 (chunks 3-4), ACK 14:11 ET.
+- **Next:** RESULT #16 / #17 (the native warm-up stamp — expected ~1-2 min with seed adoption — and both VS-TEST lines per
+  chunk), every DIFF re-derived alone; here meanwhile, the warm run's ~0.3 s of front checks and the uncached `vs run`.
+- **Blocked:** none.
