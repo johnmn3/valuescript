@@ -14706,6 +14706,22 @@
             a (if (nil? c) nil (vs.analyzer-scope/nsc-resolve-alias c hs))]
         (or (= a "vs.interop") (= a "vs.cljs"))))
     false))
+;; A CLASS-DECLARING TYPE LOADS (ses-load-now?'s deftype arm; a defrecord's expansion is its deftype, asked in its turn):
+;; a top-level deftype with a Java block registers `<ns>.<T>` with vs.interop — the analyzer rewrites it to
+;; `(do <the deftype> (vs.interop/register-class! …))` inside its own analysis (java-deftype-form), so ses-class-decl? never
+;; sees that call — and a CLJS host block registers with vs.cljs (cljs-deftype-form). Either is the class's declaration, as
+;; Clojure's compiler defines a deftype's class before it compiles the next form; this asks the analyzer's own tests.
+;; MEASURED before (2026-11-24, CP19 dev images cdacfd50 and d225b5aa, `session lazy macros library`, interop.vs first):
+;; a definterface + a deftype implementing it + a value def calling the method stopped `No matching method wU8 found
+;; taking 1 args for class repro.ibuf.B` — (vs.interop/class-info "repro.ibuf.B") nil — while `vs run` printed X = 6; the
+;; eve mint stopped there at eve.flat.chunk's MAGIC (eve.flat-io.Buf, IBuf a :clj definterface), E 2517 / E 2535.
+(defn ses-type-decl? [form]
+  (let [ns (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))]
+    (cond
+      (nil? ns) false
+      (and (cljs-lowering? ns) (cljs-type-form? form ns)) true
+      (java-type-part form 3 ns 3) true
+      :else false)))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -14766,6 +14782,8 @@
           ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
           (= hn "ns") true
           (= hn "in-ns") true
+          ;; a deftype that declares a class loads (ses-type-decl?, above)
+          (= hn "deftype") (ses-type-decl? form)
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──
