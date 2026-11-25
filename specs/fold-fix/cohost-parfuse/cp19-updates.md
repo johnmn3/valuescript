@@ -379,3 +379,16 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
   merge into `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+## Nov 25, 2:11 AM ET
+
+- **Moved:** nothing since 1:50 AM. `claude/modest-franklin-h788yi` at `5cca3fa61e` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.0–1.2. At 2:11 AM: 151 rows (measured
+  here); it is past c19 and into the event probes.
+- **One new red row, same probe:** `seq_combinators m` at **4 workers**, rc 134 (the 1-worker row was reported at
+  1:50). results.tsv has no 4-worker row of it for `a1e26109` to compare against. The reds stay the three m-size
+  probes (reduce_kv, fib_lazy, seq_combinators). Every other row has its hash equal and rc 0.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
