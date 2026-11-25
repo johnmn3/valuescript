@@ -594,3 +594,21 @@ ONLY the keyword-idiom fixes (ksr-bound-syms, tpl-map loop, the case-walkers
 back to their original text. harvest16 + devimage20 in flight. A VALID link
 convicts the mx= substitution set (then: block-local structural equality,
 not the analyzer-wide mx=); a FATAL convicts the keyword/trace set.
+
+## BISECT RESULT + CONTROL CYCLE — 2026-11-25 ~16:5x ET (successor seat 2)
+devimage20 (keyword fixes + traces only, mx= set reverted) FATALED with the
+IDENTICAL signature: function[5092], "expected i32 but nothing on stack".
+The mx= substitution set is EXONERATED. Disassembly of the bad bake
+(~/ksr-work/bd20.txt) reads the defect directly: func[5092] is a tag-dispatch
+trampoline (br_table on a tag; per-arm var-identity check + handler call +
+return); two adjacent handler calls (5184, 5185) resolve to 2-byte STUB
+functions (sig returns i32, body empty) — the linker had no bodies for two
+defs it referenced. All 18 harvest-re-minted records validate standalone;
+no record files are missing vs the lane tree; the linker logs no stub
+warning. The stubbed defs are not yet named.
+CONTROL CYCLE RUNNING: scratch source restored to the byte-identical
+pre-edit backup (sha e071c1a45e7b4cb5 — the exact input harvest14 built
+devlink18 from, VALID) + harvest17 + devimage21. If the control ALSO
+fatals at 5092, the defect is vehicle/records-state drift since devlink18,
+not any edit of this seat; if it validates, the shared edit set (keyword
+fixes / tpl-stage traces) is convicted and gets bisected within itself.
