@@ -919,3 +919,18 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    `b0+5 2 -10 16 -10 42`, generation 2 `b0+5 2 -17 8 -17 17`). A negative relative line is no position: a node built by
    generation-1 code carries a position the reader never gave it. The eve closure's mint is a fixed point on generation 2
    (6,696 records equal but the minter line).
+   RE-DERIVED (2026-11-25 ~3:50 AM ET, read from the source and the two rows; no fix run yet): the stray row is the
+   PREVIOUS form's position. `-c2-get2` is core.vs line 3991, a one-line defn; the preceding defn is `-c2-conj-vals`
+   (lines 3971-3983). Generation 1's `-10 16 -10 42` is absolute line 3980 cols 16-42, `(conj-slab-arm coll vals2)`.
+   Generation 2's `-17 8 -17 17` is line 3973 cols 8-17, `(= tb 22)`. Both are inside `-c2-conj-vals`. Others of the
+   342 are the same class mid-body (`prog-h-coll-merge-with` `b0+507`: the tree's `2 8 49 8 57`, generation 2's
+   `2 -15 30 -15 41`). The producer is program_runtime.vs THE SOURCE-LOCATION TABLE. The table is keyed by a block's
+   offset. `lt_put_st` keeps the FIRST record put for a key ("already present -> nothing to do"), and
+   `srcposset_st` / `rtlocmacro` / `rt-pos-link` return early when the key already has one. THE SESSION empties the
+   table (boot.vs `ses_unit`, `vs-clear-ir-source-positions`) only once no root is pending. Under THE DEFERRED EMIT a
+   whole core.vs unit stays pending, so the table outlives the blocks it names. A freed analyzed or IR node's block,
+   reused by a later form's node, keeps the earlier form's record: the new node's own record is refused, or a node with
+   none reads the stale one. Which blocks get reused depends on the allocator, so generation 1, generation 2 and the
+   shipped pair each write different rows. The fix belongs in program_runtime.vs: a fresh node's put replaces a key's
+   record, and a node with no record clears it (`lt_set`). Then the kernel re-encode (K1), the `:redef` relink and the
+   core mint on generation 1 and generation 2 for the fixed-point compare.
