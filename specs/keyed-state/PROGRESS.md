@@ -290,3 +290,14 @@ linkstream + byform-link :redef over the harvested records, K1 kernel 6cc7602c c
 in the scratch tree. Its verdict banks here when it lands; then the image installs as the
 scratch tree's valuescript.wasm and the museum A/B (nested_state + fsm_scan, VS_KSR 0/1)
 runs.
+
+## Take-7 dev image LANDED (2026-11-25 ~02:1x ET)
+
+devimage8.sh (devimage6.sh's link half verbatim, devlink8): LINKSTREAM RC=0 · byform-link
+:redef over the harvested records · link round 1 pairlink 18,617,913 B, verify rc=0 ·
+**LINK RC=0 · byform.wasm 18,617,913 B sha 886e66f0d299d51aef5b** at
+~/ksr-work/devlink8/byform.wasm (K1 kernel 6cc7602c). This is the first image whose
+analyzer carries the KSR block (devlink6 7da3b25b was the pre-KSR control). Next, in
+order: install as the scratch tree's valuescript.wasm → museum A/B on nested_state +
+fsm_scan only (VS_KSR 0/1, hashes vs refs.tsv both arms, allocs vs the census floors
+152.48 → ~0 and 75.02 → 13.35) → port source + records to ~/keyed and commit the step.
