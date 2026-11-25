@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ses-load-now?
 source src/vs/analyzer.vs
-span sha256:4012c1ce8d283a32ebc00ebeec34bc9b1f62dfa8c67d4d45ff4ff1c65fe04286 4396
-module fn fn.wasm sha256:20a27934cc1ab9d7cd45ab96830b5954808e79b314a1cdb8b23aab7bef8b3fa9 7602 kind=1
+span sha256:378db7d64ff17694f1ffd8fe44a7428b7521f092967958167a4095643c77791d 5153
+module fn fn.wasm sha256:4daab72577420836f624b2bd4f8fd0781f5182d915488a0cf818dacd4aedf173 7715 kind=1
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -44,9 +44,10 @@ leaf fn 37 "vs."
 leaf fn 38 "vs.analyzer/cljs-mutable-fields"
 leaf fn 39 "vs.analyzer/cljs-type-part"
 leaf fn 40 "vs.analyzer/java-type-part"
+leaf fn 41 "defprotocol"
 inline vs.analyzer/ses-class-decl?
 inline vs.analyzer/ses-file-work?
 inline vs.analyzer/ses-ns-has-macro?
 inline vs.analyzer/ses-type-decl?
 layout value
-minter d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d
+minter 57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e

@@ -1,8 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 3 12 42
-b0+92 2 -12 64 -12 73
-b0+96 2 3 13 3 33 vs.analyzer/wit-token
+b0+92 2 3 13 3 33 vs.analyzer/wit-token
 b0+129 2 3 5 12 41
 b0+131 2 4 13 4 31 vs.analyzer/wit-token-kind
 b0+163 2 3 5 12 41

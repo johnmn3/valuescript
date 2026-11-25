@@ -21,8 +21,6 @@ b0+2550 2 2 3 7 114 cond
 b0+2552 2 5 68 5 105
 b0+2560 2 2 3 7 114 cond
 b0+2561 2 6 21 6 45 vs.analyzer/java-class-symbol
-b0+2654 2 -8 29 -8 43
-b0+2829 2 6 21 6 45 vs.analyzer/java-class-symbol
 b0+2925 2 6 11 7 113
 b0+2927 2 7 17 7 27
 b0+3064 2 7 13 7 112
