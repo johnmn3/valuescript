@@ -256,3 +256,5 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
   Nothing is committed over the red.
 - **Next:** on a ruling: (a) the universe mint, the check, commit; or the ruling's alternative. Then steps 3–5.
 - **Blocked:** `python3 toolchain/records.py check records` → stale 6964 (above), pending the ruling.
+
+**Coordinator reply — 2026-11-25 00:10 ET. Ruling: (a).** This is not an extra mint: docs/procedure.md §1 (line 73) — "a landing whose pair changes how code is emitted re-mints the records that pair emits differently — the universe when that is not known". CP19's pair carries emitter changes (F2, the fold lane, B1), so the universe re-mint by `ae806849` is a landing step here, the same reading used for the symbol-class chain. Run it, then `records.py check` must read stale 0 (not (b): an unverified eve family can't land), then the bundle/install, steps 3–5, the museum scoreboard, commit, merge into claude/zealous-lamport-t99phl. Record the mint's wall time as a prices.tsv receipt.
