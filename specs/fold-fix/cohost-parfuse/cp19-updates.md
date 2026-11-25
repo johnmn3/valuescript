@@ -506,3 +506,12 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** whether the session gets past atom.cljc f0195. If the trap was a knock-on of E 1080, it should; if not, it
   is re-derived on its own. Then check, bundle, install and the validation chain.
 - **Blocked:** none.
+
+## Nov 25, 4:21 AM ET
+
+- **Moved:** nothing since 4:00 AM. `claude/modest-franklin-h788yi` at `39cadb8877` (git ls-remote). No new coordinator reply.
+- **Running:** the second eve re-mint (135 sources), since 3:51 AM ET at load 1.0. At 4:21 AM: request 3,051, **E 0**,
+  measured here.
+- **Next:** request ~3,702 (atom.cljc f0195, where the first re-mint trapped), about 4:40 AM; the mint's end; then
+  check, bundle, install and the validation chain.
+- **Blocked:** none.
