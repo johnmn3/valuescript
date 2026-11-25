@@ -1008,3 +1008,23 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the records check, the bundle and the install alone; the universe re-mint if the builder of record
   flips; then the rest of the validation chain.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:59 PM ET — CP21: eve and universe minted, stale 0
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `e424e5746b` (verified with `git ls-remote`): CP21's records.
+  - The eve mint took 4,347 s (session 4,280 s). V 3,996, E 0. Its check read stale 6,965: the builder of record
+    flipped, as at CP19 and CP20.
+  - The universe re-mint by `e42c97f1484e4f05` (the 12:10 AM ruling) took 396.9 s, every file E 0. The check then read
+    definitions 17,533, stale 0, doubled 0.
+  - Every record changed only its minter line; the rest of the diff is 445 pos files. Load 1.0–1.9. Re-run here.
+  - The worker restarted at about 1:50 PM ET; the box and the finished mint survived.
+- **Running:** nothing yet. CP21's light chain is next.
+- **Next:**
+  - The bundle and the install alone (0 traps), rest_flavor, the d3 bars, binary_disk write, vanilla 1w = 4w, and
+    eve_disk_test (the known red).
+  - The pin-leak proofs:
+    - the plain-session trip, `(swap! a (fn [x] (g x)))` with `g` unbound, reading min-safe against the current epoch on
+      CP21's image and on CP20's;
+    - eve's install, then a two-line defmacro, at the plain session's time.
+  - C7's main_test and pkt_a6b_fs_arms_test; then the smoke against CP20 and the museum.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
