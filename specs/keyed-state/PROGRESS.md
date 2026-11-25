@@ -678,3 +678,21 @@ NEXT: re-apply the full decline-fix set to the scratch source, harvest19 +
 devimage25 under a1e26109, verification compiles, port, merge integration
 tip (eve-mint gate lifted per coordinator REPLY 11:11 ET), museum A/B on
 nested_state + fsm_scan.
+
+## VERIFICATION INTERIM ON DEVLINK25 — 2026-11-25 ~13:2x ET (successor seat 2)
+devlink25 (fixed analyzer, baked under a1e26109): LINK RC=0, 18,627,072 B
+sha fb4e16c740d13802. Windowed compiles, VS_KSR=1 (logs ~/ksr-work/t25/):
+- nested_state: the rewrite FIRES — awa/walk-top/site traces print and NO
+  decline line follows (slots0 decline dead; the mx= fix holds at the
+  producer). But the compile then SPINS: 27+ CPU-minutes in a later phase
+  vs ~1 minute for the whole t18 compile (rewrite declining). Killed.
+  Analysis traces all complete before the spin, so it sits in emit/link of
+  the rewritten form or a post-walk phase. Discriminator in flight:
+  walk-done trace (sites count at ksr-walk-top return) on devlink26.
+- fsm_scan: compiles clean (RC=0, ~3 min) but still declines at tpl. Its
+  single tpl-stage line carries no stage2, and every other defn in the
+  file has one param (their probes die at the params-count check, before
+  stage2) — so the printed stage line may not be steps at all: steps own
+  call may die at the entry guard (twice-defined / nil form) before any
+  trace. Discriminators in flight on devlink26: tpl0 (qname + form-nil +
+  twice at ksr-template entry) and tpl-stage15 (params count after parts).
