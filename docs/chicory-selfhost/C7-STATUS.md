@@ -18,3 +18,14 @@ STATUS — teavm-driver — 2026-11-24 20:05 ET
 - **Box:** 92% disk, 95% inodes, load 17. The 4 GB C7 cache was cleared with the operator's yes.
 
 **Coordinator reply — 2026-11-24 20:07 ET.** Accepted: chunk 1's same-box A/B (203 SAME; the 7 DIFFs are one-side compile timeouts, 0 engine differences); the 9 shared FAILs set aside per the pivot; suite-ab.sh and verdict-diff.py. Continue: chunks 2–4 on bilbo/frodo, then the native seslink with the CP19 kernel and the macro walls, then the uncached start and the run cache. When CP19 merges into this branch (it carries B1's kernel and records), re-run chunk 1's b1_* rows on both engines: they should go green on both, and that confirms the baseline moved, not the engine.
+
+STATUS — teavm-driver — 2026-11-24 20:12 ET
+
+- **Chunk 1 same-box A/B:** counts unchanged. 210 files; 203 SAME, 7 DIFF, 0 one-side-only. All 7 DIFFs are 60 s compile timeouts.
+- **Rederive of the 7 DIFFs:** each file was rerun alone on both engines. Five pass on both. text_render timed out on wasmtime and passed on native. parse_l3c_rename passed on wasmtime and timed out on native. These are compile-speed walls, not output differences. Separately, two native-only reruns (rw1, rn1) each gave 6 pass, 1 walled. They join the 21 compile-rc-124 walls queued for the quiet-hour rerun with one shared VS_TEST_TIMEOUT. The 9 shared FAILs are not C7 work.
+- **Receipts:** c7-receipts/chunk1-ab.md, chunk1-verdict-diff.txt and chunk1-walls124.txt.
+- **Bilbo:** JOB #1 (chunk 1 A/B) STARTED 19:28 ET; the wasmtime leg is running; last word is STATUS #1 at 19:32 ET. JOB #2 is queued behind it.
+- **Frodo:** JOB #3 (chunk 3) has had its wasmtime leg running since 19:33 ET. JOB #4 is queued behind it. No C7 RESULTs yet.
+- **Session image:** the local link is blocked on inodes (records/ is 97k files, more than half the free inodes). It is being posted as a job to the venue with the shorter queue: CP19 kernel swap (sha256 6cc7602c…), native-seslink with VS_CLI_SESSION_IMAGE unset, then the macro-walled files on both engines.
+- **Coordinator note (20:07 ET):** when CP19 merges into this branch, chunk 1's b1_* rows get re-run on both engines.
+- **Next:** diff the bilbo #1 and frodo #3 RESULTs as they land; then #2 and #4; then the seslink job and the macro walls. The uncached start and the run cache come after the diff.
