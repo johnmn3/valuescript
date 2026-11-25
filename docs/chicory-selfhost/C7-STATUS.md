@@ -1000,3 +1000,16 @@ STATUS — C7 seat — 2026-11-25 17:12 ET — `vs.dom.*` over eve.dom: the chan
 - **Running:** the eve-family mint here; bilbo #18 / frodo #19.
 - **Next:** the mint and the re-vendor's push; then (1)-(3) on eve.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:33 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `129eb4985d` → this entry (ls-remote below); no new Coordinator reply. John's
+  order (17:1x ET): the DOM port (the frozen list) → `vs inspect` working in pure VS → back to the jit perf work.
+- **bilbo RESULT #18** (_agent-reported_, receipts `lane-m/bilbo-mailbox` `results/c7-s18-alone/`, tree `e526ad524e`): 17
+  DIFF files (chunk 2's 13 + 4 of chunk 4's) alone, both engines, `--jobs 1`: **17 of 17 the same verdict** (16
+  PASS / PASS; `d59-pend-probe` FAIL(timeout 60 s) on both — also its wasmtime verdict in the suite), **0 walls in 34
+  legs** (longest 170 s native, r19_anode_aux_table). With chunks 1 + 3 (50 of 50 here): **67 of 67 DIFFs re-derived
+  so far — none is a native defect**; frodo #19 (17 more) ACKed 17:12 ET.
+- **Running:** here, the eve-family re-mint (from 17:02 ET; 0 E rows) for the re-vendor; frodo #19.
+- **Next:** the mint → the re-vendor + records in one push; then the DOM port items 1-3 on eve.
+- **Blocked:** none.
