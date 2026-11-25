@@ -513,3 +513,20 @@ STATUS — teavm-driver — 2026-11-25 06:31 ET
   - This box: load 1.45 1.32 1.63, disk 92% used, 11G free, inodes 90% used, 208841 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
 - **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). For jit_perf: first-run 12/3 is the interpreter tier, not the overlapping build (frodo RESULT #13). Next is a producer change so the first `vs test` of jit_perf_gate runs on the native tier (prebuild, or do not bench on interp), then re-A/B; do not lower the 3.0x bound. Frodo is idle and can take that job once the change is ready. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); -hread of a missing path returns bare errno 44 (not re-run this cycle).
 - **Blocked:** none on this box.
+
+
+STATUS — teavm-driver — 2026-11-25 06:51 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is f92b933d40, the 06:31 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip b01de74a32 (ls-remote, re-read this cycle). No new commits since the 06:20 ET STATUS #13 (b01de74a3). No RESULT #13 yet. Phase 1 re-run (`vs-build --jobs 4 --land`, harness limit 4500 s, vs-build cap 4416 s) started 06:20 ET is still running (agent-reported; mailbox tip unchanged this cycle). Elapsed about 29 min at this append; attempt 1 was killed at about 30 min in the same census leg, so a finish before the 4416 s cap is still expected.
+  - Frodo mailbox tip 2b68924b6a (ls-remote, re-read this cycle). New since f1a651285c:
+    - AVAILABLE 06:29, 06:34, and 06:40 ET (agent-reported). Last AVAILABLE 06:40 ET: load 0.00 0.00 0.07, disk 60% used / 29G free.
+    - JOB #14 posted 06:36 ET (5e844c6): A/B of candidate `vs-test-tier: native` marker on jit_perf_gate_test.vs (not pushed to valuescript; patch results/c7-jit-tier-fix/jit-tier-fix.patch on tree 599f9b45d4). Fresh private cache first run + warm rerun on both engines + verdict-diff. Bound unchanged.
+    - ACK #14 at 06:40 ET (2b68924, agent-reported): starting now, alone, load1 0.0, disk 60% used / 29 GB free, W=/home/user/c7/jit-tier-fix, candidate tree $W/vs-cand @ 599f9b45d4 + the patch (2 files). Front warm-up expected ~11 min, then cand-run1 under strace execve, cand-run2 warm, wasmtime runs 1-2, two verdict-diffs. VS_TEST_TIMEOUT unset so the file's `;; vs-test-timeout: 300` marker is exercised. No RESULT #14 yet.
+- **Running:**
+  - Bilbo: JOB #13 Phase 1 re-run (`vs-build --jobs 4 --land`, harness 4500 s) still going since 06:20 ET. No RESULT #13 yet (agent-reported; mailbox tip unchanged this cycle).
+  - Frodo: JOB #14 started 06:40 ET (ACK, agent-reported); candidate jit-tier-fix A/B. No RESULT #14 yet.
+  - This box: load 1.19 1.29 1.46, disk 92% used, 11G free, inodes 90% used, 208202 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). Wait for frodo RESULT #14 (candidate vs-test-tier native marker A/B); if first-run and warm rerun are 15/0 on both engines with 0 diffs, land the patch on this branch. Do not lower the 3.0x bound. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); -hread of a missing path returns bare errno 44 (not re-run this cycle).
+- **Blocked:** none on this box.
+
