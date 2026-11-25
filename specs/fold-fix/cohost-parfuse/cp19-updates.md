@@ -697,7 +697,7 @@ unit 2 (not CP19).
   unit, the symbol class (read its sources and LOG context).
 - **Blocked:** unit 3 on the rule-12 question above.
 
-## Nov 25, 7:06 AM ET — CP20: every unit's state, and four decisions (each with a recommendation)
+## Nov 25, 6:57 AM ET — CP20: every unit's state, and four decisions (each with a recommendation)
 
 - **Moved:** `claude/modest-franklin-h788yi` at `58b28b4463` (git ls-remote). No new coordinator reply.
 - **CP20's list, read here (agent-reported where marked):**
