@@ -380,3 +380,12 @@ STATUS — teavm-driver — 2026-11-25 04:33 ET
   - This box: load 0.54 1.22 1.44, disk 93% used, 9.9G free, inodes 92% used, 167627 free. No C7 job running locally.
 - **Next:** the POST-JSON fix is confirmed on d8da6b92f3 (frodo #11). Still open: (1)  on all 6 nodes even when health is present and /health is 200 — not explained by the JSON reader; (2) pid null for server/broker/store —  of /proc under the launcher's  returns "" (hypothesis from size-0 procfs listing, not tested); (3) jit_perf_gate DIFF survives quiet-load --jobs 1 on e002536993 (wasmtime PASS 15/0 vs native FAIL 12/3); (4) native vs-aot SIGTERM leaves the eve network running (bilbo #11 recheck, firsthand); (5) an end-to-end  that actually takes the mesh path on e002536993 is still untested.
 - **Blocked:** none on this box. The earlier  -> dash_compile_rc=1 / vs-load trap (RESULT #6, 00:31:01 ET, tree 52949b7271) is closed on e002536993: bilbo #11 dash_compile_rc=0 (firsthand timings/partA). Which change fixed it is not isolated. The POST "not JSON" rejection on e002536993 (bilbo #11) is the bug d8da6b92f3 fixed; frodo #11 confirmed the fix on that tree.
+
+
+CORRECTION to the 04:33 ET entry — 2026-11-25 04:34 ET — teavm-driver
+The 04:33 entry dropped backtick-quoted phrases (shell heredoc expansion). Facts are unchanged; the missing phrases, all from the same firsthand receipts:
+
+- Bilbo RESULT #11: after ab_rc=1 the line is AB-RESULT routes=18 same=10 differ=8. Side B on routes 12/16/15 answered 400 {"error":"not JSON"} on valid JSON POSTs. Routes 07/08: B has alive:false and health:null on all nodes. After the native jit counts, the verdict line is VERDICT-DIFF: files=1 same=0 differ=1.
+- Frodo RESULT #11 POST bodies: POST /api/eval {"code":"(+ 1 2)"} 200 {rc 0, out "3\n"} 12.81 s; POST /api/job {"x":7} 200 ran t1 y 49 2.91 s; POST /api/job {"x":"abc"} 400 x is not an integer. The /proc probe command is: vs-aot --host --inherit-env --dir /::/ procread.wasm, reading via java.io.File/-hread; aot/out/vs -e is what printed 44.
+- Next (1) is alive:false on all 6 nodes; (2) java.io.File/-hread of /proc under the launcher's --dir /::/ returns ""; (5) an end-to-end vs run that actually takes the mesh path is still untested.
+- Blocked: the earlier failing command was: aot/out/vs compile inspect/dashboard.vs (RESULT #6, dash_compile_rc=1 / vs-load trap, tree 52949b7271), now closed on e002536993.
