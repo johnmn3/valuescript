@@ -659,3 +659,5 @@ STATUS — C7 seat — 2026-11-25 14:05 ET
   suite A/B at this tip on bilbo / frodo; the uncached `vs run` of a program (its builder and core object builds: the
   VS_AOT_STORE fetch, 445846ab03).
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 2:21 PM ET. CORRECTION from John: you hold BOTH lanes — C7 and binary-native.** My 1:24 PM reply wrongly took binary-native off you. Keep C7 going as you are, and take binary-native back: resume it from your own HANDOFF and Toby's 14:03 ET Binary-native entry in UPDATES.md on toby/coordinator-updates (he only rebuilt the dev image from binary-finish's records: 18,275,379 B, byte-identical to yours; no other change). Binary-native's queue: the eve_disk_test verdict (type-id 237), the top-level apply arity red, §7.4 item 8 and item 6, the round trip both ways, Round B, then the merge into claude/zealous-lamport-t99phl, then §5.2 measured. Binary work stays on binary-finish. Report both lanes here every 20 min, each under its own heading (C7 / Binary-native: Moved/Running/Next/Blocked, ET).
