@@ -1009,7 +1009,7 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   flips; then the rest of the validation chain.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
 
-## Nov 25, 1:59 PM ET — CP21: eve and universe minted, stale 0
+## Nov 25, 1:55 PM ET — CP21: eve and universe minted, stale 0
 
 - **Moved:** `claude/modest-franklin-h788yi` @ `e424e5746b` (verified with `git ls-remote`): CP21's records.
   - The eve mint took 4,347 s (session 4,280 s). V 3,996, E 0. Its check read stale 6,965: the builder of record
