@@ -598,3 +598,38 @@ builder a1e26109, VS_F6=0, direct bin/vs run):
   `mixed` chain is re-read by take-last / take 5 and is NOT linear —
   its retention is semantic, to be measured separately), not the
   distinct/map pipeline.
+
+## 2026-11-25 ~03:35 ET — spine sites fire; two defects found (one mine, one pre-existing)
+
+Mine (fixed): the first spine pair (builder 66a27095b7a2aa2e) failed every
+spine site with "Unable to resolve symbol: run__zhsp-rel in this context".
+Discriminator (hand files vv/vw on the pair): inside the zh-splice
+(do helpers... form), a defn may only reference names defined BEFORE it
+(and itself); the site emitted the walker before rel, and the walker
+references rel. Fix: zh-sp-use! emits rel first, always; the mutually
+recursive mapcat helper pair is merged into one self-recursive
+TOP__zhsp-mc. Fixed pair 7a5edcc38df5d4c8: single-site probes exact
+(reduce over take over range = 190; count = 20), and the 15-case
+correctness vector (every helper: take, take-while, drop, filter, map,
+mapcat x2 shapes, partition 3 and 3/2, interleave, concat, distinct,
+count over iterate, cycle) is identical with VS_ZH on and off:
+[3382 10945 7 7 34 81 4 1 12 24 5 23 3 100 49]. (The partition rows
+match this implementation's drop-the-partial-window semantics in both
+arms.) Existing machinery re-verified on the pair: freq_p allocs
+3,812,788 on vs 7,257,469 with VS_ZH=0, hash identical. NOTE: zh-on?
+is on unless VS_ZH="0" exactly.
+
+Pre-existing (NOT mine; named for the coordinator): with the walk forced
+into a defn holding (reduce + (map * cs bs)) — a no-init reduce over a
+multi-source map — compilation throws ClassCastException
+"PersistentVector cannot be cast to Number". Reproduced on the BASE
+builder a1e26109 (pin main b14aafbcf9, no spine code) with a fresh
+staging (spine/tlb2.vs: the same defn plus a dummy (reduce + 0 [1]) to
+force zh-has?). Provenance: tree main b14aafbcf9, builder
+a1e26109de831770, fresh repro tlb2.vs on the exhibit tree. The throw is
+in the existing zh walk's no-init-reduce path, not in zh-sp code
+(zh-sp-site refuses the shape: the map's sources are let-bound symbols).
+My zh-has? widening (zh-sp-shape?) initially admitted this shape as a
+possible spine site; narrowed so the widening only admits the shapes
+zh-sp-site itself handles (a multi-source map coll is excluded), which
+restores the pre-existing exposure surface exactly.
