@@ -742,3 +742,18 @@ nested spin: still open — no rw-post milestone prints, so the loop is in
 one of the four body walkers (all-bound / all-syms / form-has-sym? /
 collect-writes) or the guard span before them; entry traces on all four
 ride devlink28.
+
+## FSM FIX VERIFIED; SPIN NARROWED — 2026-11-25 ~15:0x ET (successor seat 2)
+devlink28 (note-def fix aboard): fsm_scan now reads tpl0 for step
+form-nil:false twice:false, tpl-stage15 pcount:2, tpl-stage2 p0map:true —
+the entry survives the expansion re-note and template extraction runs
+into the map-param branch for the first time. The compile then spins in
+the same post-site region as nested_state: no walker entry trace
+(all-bound / all-syms / form-has-sym? / collect-writes) ever prints, and
+the map branch itself is all bounded loops over a 4-child map form, so
+the loop sits in {template return -> slots0 -> slots -> gens -> keys-ok}
+or in the test-phase walk of the prelude. Bisect prints rw-tpl-ok (site,
+after template returns) and rw-keys-ok (after the keys-ok binding) ride
+devlink29. Both step-(1) declines are now fixed at their producers
+(slots0 by mx=, tpl by the note-def clause); what remains before the port
+is this spin, then slot-shape verification in the artifacts.
