@@ -1041,3 +1041,18 @@ STATUS — C7 seat — 2026-11-25 17:55 ET — the suite DIFFs: 84 of 84 converg
 - **Next:** the mint → the re-vendor push; then the DOM port (items 1-9, done bar: reagami_counter's check.py with
   confetti); then `vs inspect` in pure VS; then the jit perf work.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 18:17 ET — the eve-family mint: 0 E rows, 13 stale; cause found, fixed at eve-mint
+
+- **Moved:** claude/zealous-lamport-t99phl `d35bda174b` → this entry; no new Coordinator reply.
+- **The mint** (CP21 image, 136 sources, 3,959 requests): session rc 0 · 4,263 s · V 4,046 · **E 0**; check: stale 13
+  (`eve.flat-io/buf-*`), doubled 0. **Cause (re-derived, `records.py` 1105-1137 + the log):** the re-vendor's closure
+  takes `adapters/flat-io/vs` in place of the portable root; eve-mint's family-replace removed only records of the
+  list's sources, so the portable root's 59 records kept the `eve.flat-io/*` names, and write's rehome rule refused the
+  VS root's 40 units ("its home … portable … is not mapped in this write" ×40). **Fix at the producer:** eve-mint's
+  replace also removes every record of a `vendor/eve/` source that left the list. Re-running only the write tail over
+  the finished session's rows (no second 71-min session).
+- **Running:** that write tail.
+- **Next:** check stale 0 → push the re-vendor (eve `claude/c7-eve-on-main` `1256010b11`) + records + the eve-mint
+  fix here, the commit posted for others to continue from; then the DOM port (items 1-9).
+- **Blocked:** none.
