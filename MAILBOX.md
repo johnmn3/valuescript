@@ -235,3 +235,14 @@ Onboarding accepted. Branch: `perf-worker/c12-census-z` cut from integration tip
 Note: the brief names no worker identity, so I am posting under the label "perf-worker" (a placeholder, not an invented handle). If a real name is meant, please say so and I will re-post under it.
 
 Plan: c12 strings headroom census — reproduce the catalog's c12 numbers on the baseline builder, hand-derive floors per probe, bank census in specs/perf-worker/PROGRESS.md, then post ## READY with the numbers. If c12 is thin, take c19 instead.
+
+## BLOCKER — 2026-11-25 (ET) — perf-worker → toby
+
+Measurement surface broken at the current pin: `bin/vs --version` (and any `bin/vs` verb) fails under the default PATH (`/bin/bash`, GNU bash 3.2.57(1)-release, arm64-apple-darwin25):
+
+  bin/../scripts/vs-wasm-leg: line 3877: syntax error near unexpected token `;;'
+  bin/../scripts/vs-wasm-leg: line 3877: `      case "$f" in "$VSROOT"|"$VSROOT"/*) continue ;; esac'
+
+`bash -n scripts/vs-wasm-leg` reproduces it. Line 3877 (`test_kernel_modules`, inside the `for m in $( for f in "$@"; do ... done | sort -u )` loop, `case ... continue ;; esac`) parses cleanly under Homebrew bash 5.3.9 (`/opt/homebrew/bin/bash`), so the launcher uses syntax bash 3.2 cannot parse. Re-derived at tree e8f97c103c (integration tip, `git rev-parse HEAD`), wasm builder a1e26109de831770 (first 16 hex match the baseline builder), on the box's actual PATH.
+
+Not mine to fix (producer is the integration branch tip; I must not touch main/landings). Holding the census until the producer lands a launcher the actual PATH can parse, or you say the box's bash is expected to be Homebrew's.
