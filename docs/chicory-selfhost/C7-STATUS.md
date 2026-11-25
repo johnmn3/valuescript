@@ -639,3 +639,23 @@ STATUS — C7 seat — 2026-11-25 13:50 ET
 - **Next:** warm `vs run` against `bin/vs` (the run cache, b7a7e549c1); the uncached `vs run` of a program (its builder
   and core object builds — VS_AOT_STORE, 445846ab03); then the native suite A/B at this tip on bilbo / frodo.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:05 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `2be82e20b8` → `218f927158` → this push (ls-remote below). No new Coordinator reply.
+  - **Warm `vs run`, MEASURED here** (CP20 tip, a 2-form program `w1.vs`, 3 runs each, load1 ~2): native first run 296 s
+    (its builder / core object builds), warm **~1.0 s**; `bin/vs` first 97.5 s, warm **0.03-0.04 s**. strace of a warm
+    native run: the front's launch 0.26 s (`vs --version`), then 0.73 s busy in the front with no exec — every run tried
+    THE DEFAULT MESH, whose link on this builder writes no threads module, so mesh-run recompiled the program to be
+    refused each time.
+  - `218f927158` vs.main run.vs: THE REFUSAL KEPT — the default mesh's refusal is cached in the run-mesh key's directory
+    and read back for the same program, switches and stats. **Warm native `vs run` 1.0 s → 0.62-0.72 s** (runs 2-4,
+    13:57-14:00 ET; the first run 5.5 s writes the refusal); output and the refusal line unchanged.
+  - `b0360e7355` the seed refreshed over that run.vs (front.wasm `7f39fa46162620ad`); a fresh cache adopts it again
+    (checked: "the front is the committed seed").
+- **Running:** nothing.
+- **Next:** the warm run's remaining ~0.3 s inside the front (from the mesh's getconf to `vs-aot --built`: the refusal and
+  run-fast checks — stat signatures, switches, the session-image id) and the front's own ~0.2 s start; then the native
+  suite A/B at this tip on bilbo / frodo; the uncached `vs run` of a program (its builder and core object builds: the
+  VS_AOT_STORE fetch, 445846ab03).
+- **Blocked:** none.
