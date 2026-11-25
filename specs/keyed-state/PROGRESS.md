@@ -502,3 +502,22 @@ sit in the scratch tree's source + records (a hazard, now removed; harvest11 sta
 doubled 0), and the lane source never carried it. What falls: the throw did NOT cause the
 devlink14 arm-1 no-fire. That no-fire is OPEN again; next discriminator is a trace-instrumented
 image (println at ksr-walk-top and ksr-rewrite-site entries) read through a windowed compile.
+
+## TRACE VERDICT — 2026-11-25 ~13:4x ET (devlink16 trace image, sha 0399ce2244bff181241b)
+Trace image: scratch analyzer + three println traces (auto-walk-analyze entry "awa",
+ksr-walk-top entry "walk-top", ksr-rewrite-site entry "site"), harvested (stale 0) and
+linked with the shipped builder in tree; traces are scratch-only, never committed.
+Windowed compiles (VS_CLI_COMPILE=windowed, cwd museum-data, PATH incl. ~/tools/bin):
+- nested_state VS_KSR=1: awa 3, walk-top 1, site 1. Artifact: ZERO ksr$ slot names —
+  the rewrite is ENTERED for run's reduce site and DECLINES (returns nil).
+- nested_state VS_KSR=0 (control): awa 3, walk-top 0, site 0 — the switch gates exactly.
+- fsm_scan VS_KSR=1 (bench/museum/c10-map-state/fsm_scan.vs; compile needs no eve
+  prelude): awa 2, walk-top 1, site 1. Artifact: ZERO ksr$ slots — declines too.
+VERDICT: the engagement chain is PROVEN end to end on a clean image for both step-(1)
+shapes — noting in eligible?, ksr-has?, auto-walk-analyze, ksr-walk descent, site
+attempt. The arm-1 no-fire is a DECLINE inside ksr-rewrite-site (template extraction or
+the state/value compile), not an engagement failure. This supersedes both earlier
+framings (the retracted throw theory and the "pipeline never fires" reading of the
+devlink14 A/B). Next: bail-point traces inside ksr-rewrite-site (devlink17 cycle).
+fsm_scan's museum RUN stays gated on the eve-mint wU8/Buf refusal (attempt 2 still in
+flight at this writing; not this lane's fix).
