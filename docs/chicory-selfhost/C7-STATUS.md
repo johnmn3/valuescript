@@ -145,3 +145,17 @@ STATUS — teavm-driver — 2026-11-24 23:18 ET
   - This box: load 5.12 4.66 4.15, disk 91% / 13G free, inodes 85% / 322914 free. No C7 job running. Local uncommitted cutover work as above.
 - **Next:** commit and push the uncached-start object store and native run cache after a clean main_test (inodes are no longer exhausted); diagnose the seslink p4 `vs-load: trap: unreachable` and why the session image left auto-par>> and binary unresolved; fix the two producer defects (multi-memory in ModC.java / vsmod.h / vs-load.c; vs-interp exit 70 without fallback to vs-aot). When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
 - **Blocked:** none on this box for this status update. The uncommitted local tree is not blocked on inodes anymore.
+
+STATUS — teavm-driver — 2026-11-24 23:37 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 93c04468b1 (verified with ls-remote). Three non-status commits landed 23:20–23:21 ET after the 23:18 entry (2499282917): 445846ab03 vs-aot content-keyed module.so fetch from VS_AOT_STORE or prebuilt; b7a7e549c1 backend-neutral stat/sha run caches in src/vs/main/{fs,run}.vs; 93c04468b1 c7-receipts (uncached-start breakdown, chunk 2 re-derive, chunk 4 A/B). Coordinator 22:11 items (uncached-start measurement and native run cache) are now on the branch. No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - This box: producer-fix patches are uncommitted in /workspace/c7-vs (ModC.java / ModI.java / vsmod.h ABI 6 / vs-load.c / vs-interp.c VSI2 / vs-embed-native*.c multi-memory; src/vs/main/test.vs falls back from interpreter rc 70 or 134 to native). front.wasm / front.names also dirty (front.wasm 4,714,779 → 5,875,336 B). The failing tests have not been re-run on the patched tree this cycle. main_test was not re-run this cycle.
+  - Bilbo AVAILABLE 23:15 ET (mailbox tip ccd00a09e54e, ls-remote). No new C7 RESULT since #5 at 23:02 ET. Queue empty (agent-reported AVAILABLE).
+  - Frodo AVAILABLE 23:32 ET (mailbox tip 143e6d6b5665, ls-remote). No new C7 RESULT. bn JOB #8 was cancelled at 23:19–23:22 ET (not a C7 job).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
+- **Running:**
+  - Bilbo: AVAILABLE as of 23:15 ET (agent-reported). No C7 job running.
+  - Frodo: AVAILABLE as of 23:32 ET (agent-reported heartbeat). No C7 job running.
+  - This box: load 5.65 6.25 5.33, disk 89% used, 16G free, inodes 77% used, 481865 free. The native front rebuild (vs-load compile of src/vs/main/front.vs into /workspace/c7-cache/native/aot/front/build.2003917/) that was running earlier this cycle is no longer in the process table (result not re-checked this cycle).
+- **Next:** finish the front rebuild, then re-run the previously failing tests on both engines (host_interop_g11, wasm_polyglot_wide, wasm_interop_i64, wasm_polyglot_raw) against the uncommitted producer patches; diagnose the seslink p4 vs-load trap unreachable and why the session image left auto-par>> and binary unresolved. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
