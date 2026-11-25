@@ -1214,3 +1214,18 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Running:** nothing; load 0.0.
 - **Next:** CP22, frozen when both shas are posted: C7's eve re-vendor and Toby's binary-finish merge.
 - **Blocked:** waiting on the two shas. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 6:27 PM ET — CP22 item 1 staged; item 2 is the one open input
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `d3f2077d71` (verified with `git ls-remote`).
+  - It is C7's CP22 item merged in: `claude/epic-gauss-plitax` `e253ad81ad`, posted at 6:19 PM ET in C7-STATUS, after
+    my 6:14 check.
+  - That item is the eve re-vendor from eve `claude/c7-eve-on-main` `1256010b11`, plus the eve family minted.
+  - The merge is clean. On the merged tree records.py check reads definitions 17,596 · stale 0 · doubled 0 · minter
+    `e42c97f1484e4f05` 13,896: CP21's builder, so no builder flip and no universe re-mint.
+  - No corpus source or kernel pair file changed. Re-run here.
+- **Running:** nothing.
+- **Next:** freeze CP22's list when Toby's binary-finish merge is posted (item 6 plus the symbol class). Per
+  `toby/coordinator-updates`, that merge takes `e253ad81ad` first, so it carries the same vendor. Then the build, the
+  named tests of both items, and the merge.
+- **Blocked:** item 2's sha. Toby's lane lists "finish item 3" (agent-reported) before the merge and the handover.
