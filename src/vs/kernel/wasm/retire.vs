@@ -933,8 +933,108 @@
              (wasm/br-if done (wasm/= (wasm/atomic-rmw-cas :i32 slot n (wasm/- n 1)) n))
              (wasm/br again)))))
 
+     ;; ── THIS THREAD'S OPEN PINS (the session's trip recovery, item 3 of the eve compile wall, 2026-11-24). A TRIP skips
+     ;; every finally (core.vs prog-h-state-pinned-apply: "rt-try0 lets a trip go on"), so a trip crossing a pinned region
+     ;; — a swap! fn calling a member with no row — leaves its ring slot counted for ever. A run ends at its trip; THE
+     ;; SESSION (and the REPL, REPL-DECISIONS ruling 8) goes on, and from then retire_min_safe_epoch answers the leaked
+     ;; epoch: no flush frees anything, the zero queue grows past TALLY_ZQ_CAP / 2, and every materialized toss then walks
+     ;; the whole queue (tl_toss_flush_due's pressure arm). MEASURED (probe image 68fdc768, loader-flavor eve bundle,
+     ;; `session lazy macros`): after eve's install (395 tripped statements) min-safe 85,073 vs current 101,825, queue
+     ;; 87,518; `(ns …)` 17 s, a one-line def 71 s, a two-line defmacro 181 s — against 0.01 / 0.11 / 0.22 s with no
+     ;; install. A plain session reproduces it with one trip: `(swap! a (fn [x] (g x)))`, g declared and unbound.
+     ;; So each thread notes the epochs it pins (a pin is the protocol's alone: begun and ended on its thread) and the
+     ;; session releases what a request left (retire_thread_unpin_all, boot.vs at a request's end, beside ses_unbind).
+     ;; Rule 12's per-thread scratch: the block is named by a ThreadUnsafe global only, holds epochs (no value), its two
+     ;; words are written at its making and entries [0, count) before they are read; it is manual-lifetime (rt_alloc_manual:
+     ;; no log notes it), the thread's own, freed by retire_thread_unpin_all's thread-end call (tally_thread_release).
+     ;; @0 count · @4 capacity · @8 the epochs. It grows by class (288 B → … → 10,240 B, 2,558 epochs): eve's install left
+     ;; 385 pins in ONE request (MEASURED, above). A pin past the largest is counted in ThreadUnsafe_RT_PINS_LOST only.
+     (wasm/global ThreadUnsafe_RT_PINS_BLK  {:mut :i32} 0)
+     (wasm/global ThreadUnsafe_RT_PINS_LOST {:mut :i32} 0)
+     (wasm/global RT_PINS_BYTES0 288)
+     (wasm/defn- rt_pin_block [bytes]
+       (wasm/let [c :- :i32 (size_to_class bytes)
+               b :- :i32 0]
+         (wasm/when (wasm/< c 0) (wasm/return 0))
+         (wasm/set! b (rt_alloc_manual c))
+         (wasm/when (wasm/> b 0)
+           (wasm/i32-store b 0 :memory data)
+           (wasm/i32-store (wasm/+ b 4) (wasm/shr-u (wasm/- (class_to_block_size c) 8) 2) :memory data))
+         b))
+     (wasm/defn- rt_pin_lost {:return :none} []
+       (wasm/global-set ThreadUnsafe_RT_PINS_LOST (wasm/+ (wasm/global-get ThreadUnsafe_RT_PINS_LOST) 1)))
+     (wasm/defn- rt_pin_note {:return :none} [tok]
+       (wasm/let [b :- :i32 (wasm/global-get ThreadUnsafe_RT_PINS_BLK)
+               n :- :i32 0
+               cap :- :i32 0
+               nb :- :i32 0]
+         (wasm/when (wasm/zero? b)
+           (wasm/set! b (rt_pin_block (wasm/global-get RT_PINS_BYTES0)))
+           (wasm/when (wasm/<= b 0) (rt_pin_lost) (wasm/return))
+           (wasm/global-set ThreadUnsafe_RT_PINS_BLK b))
+         (wasm/set! n (wasm/i32-load b :memory data))
+         (wasm/set! cap (wasm/i32-load (wasm/+ b 4) :memory data))
+         (wasm/when (wasm/>=u n cap)
+           ;; full: the next class up takes the entries (its two words written at its making, [0, n) copied before any
+           ;; read), the old block freed
+           (wasm/set! nb (rt_pin_block (wasm/shl (wasm/+ (wasm/shl cap 2) 8) 1)))
+           (wasm/when (wasm/<= nb 0) (rt_pin_lost) (wasm/return))
+           (wasm/memory-copy (wasm/+ nb 8) (wasm/+ b 8) (wasm/shl n 2) :memory data)
+           (wasm/i32-store nb n :memory data)
+           (wasm/drop (free_block_off b))
+           (wasm/set! b nb)
+           (wasm/global-set ThreadUnsafe_RT_PINS_BLK b))
+         (wasm/i32-store (wasm/+ b (wasm/+ 8 (wasm/shl n 2))) tok :memory data)
+         (wasm/i32-store b (wasm/+ n 1) :memory data)))
+     ;; the newest matching entry goes (the common case is the top: pins nest); the last entry takes its place. A token
+     ;; this thread never noted (a stray end, S-2; a pin past the cap) changes nothing here
+     (wasm/defn- rt_pin_forget {:return :none} [tok]
+       (wasm/let [b :- :i32 (wasm/global-get ThreadUnsafe_RT_PINS_BLK)
+               n :- :i32 0
+               i :- :i32 0]
+         (wasm/when (wasm/zero? b) (wasm/return))
+         (wasm/set! n (wasm/i32-load b :memory data))
+         (wasm/set! i n)
+         (wasm/block d
+           (wasm/loop l
+             (wasm/br-if d (wasm/zero? i))
+             (wasm/set! i (wasm/- i 1))
+             (wasm/when (wasm/= (wasm/i32-load (wasm/+ b (wasm/+ 8 (wasm/shl i 2))) :memory data) tok)
+               (wasm/set! n (wasm/- n 1))
+               (wasm/i32-store (wasm/+ b (wasm/+ 8 (wasm/shl i 2)))
+                               (wasm/i32-load (wasm/+ b (wasm/+ 8 (wasm/shl n 2))) :memory data) :memory data)
+               (wasm/i32-store b n :memory data)
+               (wasm/return))
+             (wasm/br l)))))
+     ;; every pin this thread still holds released (its ring slot decremented, once per note) — the caller holds none it
+     ;; will end (THE SESSION at a request's end: the request's protocol regions are over, so what is open was left by a
+     ;; trip). drop_blk 1 also throws the block away (the thread's end). Answers the pins released; the untracked ones past
+     ;; the largest block are reported in the high half (count << 16) and their count reset — they stay pinned
+     (wasm/defn retire_thread_unpin_all {:export true} [drop_blk]
+       (wasm/let [base :- :i32 (wasm/atomic-load :i32 (wasm/global-get RETIRE_RING_BASE_OFF))
+               b :- :i32 (wasm/global-get ThreadUnsafe_RT_PINS_BLK)
+               n :- :i32 0
+               i :- :i32 0
+               lost :- :i32 (wasm/global-get ThreadUnsafe_RT_PINS_LOST)]
+         (wasm/global-set ThreadUnsafe_RT_PINS_LOST 0)
+         (wasm/when (wasm/zero? b) (wasm/return (wasm/shl lost 16)))
+         (wasm/set! n (wasm/i32-load b :memory data))
+         (wasm/when (wasm/> base 0)
+           (wasm/block d
+             (wasm/loop l
+               (wasm/br-if d (wasm/>=u i n))
+               (rt_ring_dec (rt_ring_slot base (wasm/i32-load (wasm/+ b (wasm/+ 8 (wasm/shl i 2))) :memory data)))
+               (wasm/set! i (wasm/+ i 1))
+               (wasm/br l))))
+         (wasm/i32-store b 0 :memory data)
+         (wasm/when drop_blk
+           (wasm/drop (free_block_off b))
+           (wasm/global-set ThreadUnsafe_RT_PINS_BLK 0))
+         (wasm/bit-or n (wasm/shl lost 16))))
+
      ;; THE PIN WINDOW (header): pin at e, re-read the epoch, re-pin at the new epoch until it held still across the
      ;; increment; answer THE PIN TOKEN (e mod 2^31), or -1 when the ring could not be claimed (THE FAILED RING).
+     ;; The pin is noted as this thread's (rt_pin_note, above) and forgotten by its end.
      (wasm/defn retire_begin_read {:export true} []
        (wasm/let [base :- :i32 (rt_ring_base)
                e :- :i32 0
@@ -951,13 +1051,16 @@
              (rt_ring_dec (rt_ring_slot base e))
              (wasm/set! e now)
              (wasm/br again)))
-         (wasm/bit-and e (wasm/global-get RT_PIN_TOKEN))))
+         (wasm/set! e (wasm/bit-and e (wasm/global-get RT_PIN_TOKEN)))
+         (rt_pin_note e)
+         e))
 
      (wasm/defn retire_end_read {:export true} [epoch]
        (wasm/let [base :- :i32 (wasm/atomic-load :i32 (wasm/global-get RETIRE_RING_BASE_OFF))]
          ;; 0: never claimed; RT_RING_FAILED: no pin was ever taken
          (wasm/when (wasm/<= base 0) (wasm/return 0))
          (rt_ring_dec (rt_ring_slot base epoch))
+         (rt_pin_forget (wasm/bit-and epoch (wasm/global-get RT_PIN_TOKEN)))
          1))
 
      (wasm/defn retire_readers {:export true} [epoch]
