@@ -1,0 +1,17 @@
+vs-record 1
+name clo-f07096acdf2140c1
+source vendor/eve/src/eve/tally.cljc
+span sha256:b8aa9762f1dbeec75fd7328265dcf2fdfb135992c010b0cb011261cf08839938 5771
+module clo-f07096acdf2140c1 clo-f07096acdf2140c1.wasm sha256:dbf91c450a724e1485582d5af8864f9f08ff880949cf1d98983bf078ed6f8fcf 1052 kind=1 cid=clo-f07096acdf2140c1 capc=4 argc=2 arity=70
+leaf clo-f07096acdf2140c1 0 "seq?"
+leaf clo-f07096acdf2140c1 1 "seq-to-map-for-destructuring"
+leaf clo-f07096acdf2140c1 2 "\x02:off"
+leaf clo-f07096acdf2140c1 3 "get"
+leaf clo-f07096acdf2140c1 4 "\x02:kind"
+leaf clo-f07096acdf2140c1 5 "\x02:epoch"
+leaf clo-f07096acdf2140c1 6 "vector"
+leaf clo-f07096acdf2140c1 7 "conj"
+leaf clo-f07096acdf2140c1 8 "identity"
+leaf clo-f07096acdf2140c1 9 "clo-7add42695c841149"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

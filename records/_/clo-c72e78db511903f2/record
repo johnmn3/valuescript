@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c72e78db511903f2
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module clo-c72e78db511903f2 clo-c72e78db511903f2.wasm sha256:f4a3f0126204aa887942e0a8c78956b73c3d61abf9172ad83c0bedcc87544de3 855 kind=1 cid=clo-c72e78db511903f2 capc=0 argc=1 arity=65
 leaf clo-c72e78db511903f2 0 "\x02:vs-lay-184380227"
 leaf clo-c72e78db511903f2 1 "vs.core/rt-slot-ref"

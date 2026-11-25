@@ -1,7 +1,7 @@
 vs-record 1
 name clo-5fa8d23f9ed92470
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 module clo-5fa8d23f9ed92470 clo-5fa8d23f9ed92470.wasm sha256:12f6d381648c9fe6985dd45f57a8529e0c3d8963a8682cf747b836140e4e3a0c 613 kind=1 cid=clo-5fa8d23f9ed92470 capc=0 argc=1 arity=65
 leaf clo-5fa8d23f9ed92470 0 "vs.core/rt-scope-open-mark"
 leaf clo-5fa8d23f9ed92470 1 "val"

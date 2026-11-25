@@ -1,0 +1,26 @@
+vs-record 1
+name eve.jlog/TABLE_BYTES
+source vendor/eve/src/eve/jlog.cljc
+span sha256:33be9e2f2fab0531fd682da3c6db3e7c8b4860f739e0b0cffff4d72cd8afbe5b 63
+module value value.wasm sha256:e859b47e1d7bc29682765635871efedad66afe955f2d5d4977e6aff4d7307f14 599 kind=2
+module meta meta.wasm sha256:25d3bab98c3c3f53166e85b5a1b825b9b614a32e22be2d977f4a9c20d2d21f2e 686 kind=0
+leaf value 0 "eve.jlog/TABLE_BYTES"
+leaf value 1 "eve.deftype-proto.data/MAX_ATOM_SLOTS"
+leaf value 2 "lookup-value"
+leaf value 3 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
+leaf value 4 "vs.core/num-mul"
+leaf value 5 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/TABLE_BYTES"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01TABLE_BYTES"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

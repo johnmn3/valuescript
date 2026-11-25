@@ -3,7 +3,7 @@ name eve.atom/sync!
 source vendor/eve/src/eve/atom.cljc
 span sha256:05e3295107d3e5f4b913877e0aa9addea554ab8b81356bfc05bc6d92586ffd38 533
 module meta meta.wasm sha256:0791cf1212850a2d70ff9bc104b3194aa9bbe82b4ed3d902a9cd5bc2be80881d 1217 kind=0
-module fn fn.wasm sha256:00f614a261a9211903261c81fe2dd45581d18eeabb7b9266a279f35d4a22d096 1043 kind=1 arity=65
+module fn fn.wasm sha256:d35f89e541fc98a5c9a47514e8541d730bf8938d250d98c3ece6ac47d520898a 558 kind=1 arity=65
 leaf meta 0 "eve.atom/sync!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,16 +23,7 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-leaf fn 3 "\x02:journal"
-leaf fn 4 "get"
-leaf fn 5 "\x02:pending"
-leaf fn 6 "deref"
-leaf fn 7 "vs.core/num-pos?"
-leaf fn 8 "reset!"
-leaf fn 9 "eve.atom/journal-flush!"
-leaf fn 10 "eve.atom/sync-domain!"
-leaf fn 11 "eve.atom/journal-anchor!"
+leaf fn 3 "eve.atom/journal-checkpoint!"
 inline eve.atom/atom-domain-state
-inline eve.atom/journal-checkpoint!
 layout value
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

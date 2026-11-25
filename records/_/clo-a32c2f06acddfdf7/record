@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a32c2f06acddfdf7
 source vendor/eve/src/eve/vec.cljc
-span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
 module clo-a32c2f06acddfdf7 clo-a32c2f06acddfdf7.wasm sha256:e1a888ffb9e86808194e786bd5781f1c75dd153c66f7f50c4856bdddb7f806ac 5307 kind=1 cid=clo-a32c2f06acddfdf7 capc=0 argc=2 arity=66
 leaf clo-a32c2f06acddfdf7 0 "\x02:vs-lay--163166450"
 leaf clo-a32c2f06acddfdf7 1 "vs.core/rt-slot-ref"

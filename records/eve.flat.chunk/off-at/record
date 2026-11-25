@@ -3,7 +3,7 @@ name eve.flat.chunk/off-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5007e88a0f32f4e3a52d961158e488ce251f5acbb250ab7e6cfbced21bcf2b65 79
 module meta meta.wasm sha256:bbf4203e7bb104d34745908de57b30d8599d008f348509e96a45c7a46ff3a297 930 kind=0
-module fn fn.wasm sha256:dd7ae412db3f313d07aadc501e07a648e1ab1c2b89232a2e81f8ea458d61e8d7 1620 kind=1 arity=67
+module fn fn.wasm sha256:f07aca36abb47158deb01cc4bf846cbe4aa06df1e27eb7ba13dcf71881bf5311 5514 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/off-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,9 +25,13 @@ leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "eve.flat-io/u32"
-leaf fn 2 "eve.flat-io/u16"
-leaf fn 3 "vs.core/num-ulong"
-leaf fn 4 "vs.core/num-long"
+leaf fn 1 "binary-ubyte"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/num-inc"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "vs.core/num-long"
+inline eve.flat-io/u16
+inline eve.flat-io/u32
 layout value collection
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

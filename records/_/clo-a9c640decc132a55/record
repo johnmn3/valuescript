@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a9c640decc132a55
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
 module clo-a9c640decc132a55 clo-a9c640decc132a55.wasm sha256:ae7cf37bc4028409889bb4e73f52918a8687fc69e5dabfa077028e9781be77e6 769 kind=1 cid=clo-a9c640decc132a55 capc=0 argc=1 arity=65
 leaf clo-a9c640decc132a55 0 "\x02:vs-lay--96311099"
 leaf clo-a9c640decc132a55 1 "vs.core/rt-slot-ref"

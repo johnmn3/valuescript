@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b0fa055bb7e52aaf
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
 module clo-b0fa055bb7e52aaf clo-b0fa055bb7e52aaf.wasm sha256:4575ec51fcfcf71bce3e73191d3892bdd40d72cb2fa25958112eff6880832d05 969 kind=1 cid=clo-b0fa055bb7e52aaf capc=0 argc=1 arity=65
 leaf clo-b0fa055bb7e52aaf 0 "#eve/obj "
 leaf clo-b0fa055bb7e52aaf 1 "vs.core/rt-kvmap-own"

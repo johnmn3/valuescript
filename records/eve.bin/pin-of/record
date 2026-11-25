@@ -1,0 +1,28 @@
+vs-record 1
+name eve.bin/pin-of
+source vendor/eve/src/eve/bin.cljc
+span sha256:21697ee21d64b18184bed42d7166d437ef2f87346f59f2234924982c992c7ed9 72
+module meta meta.wasm sha256:1e6ae9cb7f208f62beb6f5ce9364a07f6b7417472b1475f7dd85d74ebc1d451f 788 kind=0
+module fn fn.wasm sha256:2de568272dbc65c570e6a972c52775f3c08d62a710f02cc9350249933475d30d 633 kind=1 arity=65
+leaf meta 0 "eve.bin/pin-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pin-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The read's cell b holds, or nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay-1414753326"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:pin"
+leaf fn 3 "vs.core/rt-field"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

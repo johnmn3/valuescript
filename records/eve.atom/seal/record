@@ -3,7 +3,7 @@ name eve.atom/seal
 source vendor/eve/src/eve/atom.cljc
 span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
 module meta meta.wasm sha256:d3a9468d45c7419759b37a04b0790c8a9818e45012216b83701300d5af89cc39 1194 kind=0
-module fn fn.wasm sha256:a659db8c179c4aa6bdb46fe8ccd0923236c44228cba31cfdb24f831f665b20cb 4519 kind=1 arity=65
+module fn fn.wasm sha256:3ae7c1adf70129a804bed1f6882fc50e7b0e527e3eacb5bb696c56a67eb85ee1 4415 kind=1 arity=65
 leaf meta 0 "eve.atom/seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

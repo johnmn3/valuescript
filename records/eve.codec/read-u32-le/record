@@ -1,7 +1,7 @@
 vs-record 1
 name eve.codec/read-u32-le
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:2deaf48f5909eb6699862fbdb91c10e782e4e821298ab66d589ccef432406ade 289
+span sha256:383c700a08eb1ccb64b57891a83efb457a62c70c8e41d46b5269c5da8e1ee3d7 363
 module meta meta.wasm sha256:4a8ec2aec57098aeb2f322487fe6ece086b68efee58bf7587d192e06c4346cef 922 kind=0
 module fn fn.wasm sha256:e5c0fd2c736a6ae9b1d0ddfd8d3f265e0e3b130eef434049e226b42166bf795a 4850 kind=1 arity=66
 leaf meta 0 "eve.codec/read-u32-le"

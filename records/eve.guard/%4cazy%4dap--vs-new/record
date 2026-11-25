@@ -1,7 +1,7 @@
 vs-record 1
 name eve.guard/LazyMap--vs-new
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 order 1000000
 module fn fn.wasm sha256:18efd815a8b6cbde260e121124f911fb4a4d3d7b2041c3aa849671982ddd0b56 642 kind=1 arity=66
 leaf fn 0 "eve.guard/LazyMap--vs-shape"

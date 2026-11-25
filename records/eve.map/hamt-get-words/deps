@@ -14,6 +14,7 @@ eve.map/COLLISION_HEADER_SIZE
 eve.map/NIL_OFFSET
 eve.map/NODE_HEADER_SIZE
 eve.map/SHIFT_STEP
+eve.map/bin-at
 eve.map/bytes-length
 eve.map/deserialize-value-bytes
 eve.map/hashes-start-off
@@ -36,3 +37,4 @@ vs.macros/and-core
 vs.macros/case-core
 vs.macros/cond-core
 vs.macros/defn-core
+vs.macros/or-core

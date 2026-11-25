@@ -3,7 +3,7 @@ name eve.flat.sister/read-f64
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:d438379a3ec7a8d16c50c76eb330297624e3b2ac05f12a7a371ae27527861d38 87
 module meta meta.wasm sha256:9600df71b8e93e97bd4a308e561edbff574bdb0bc547f7024dfe7c1483054c20 819 kind=0
-module fn fn.wasm sha256:a7370dcdfa0d82c53779fc5d1e622d61bba4dd735ee9492549d950594fbc521b 3687 kind=1 arity=67
+module fn fn.wasm sha256:6f761b737c26238218f0ce5958810f1f07d14d411dcacdcc49b0795f9a138009 10026 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,10 +33,21 @@ leaf fn 8 "vs.core/rt-acc-set"
 leaf fn 9 "aset"
 leaf fn 10 "vs.core/num-inc"
 leaf fn 11 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf fn 12 "eve.flat-io/chunk"
-leaf fn 13 "eve.flat-io/f64"
-leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "mmap/i32"
+leaf fn 12 "binary?"
+leaf fn 13 "binary"
+leaf fn 14 "binary-ubyte"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "eve.encoding/-cell"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "eve.encoding/CELL_BYTES"
+leaf fn 20 "mmap/reserve!"
+leaf fn 21 "reset!"
+leaf fn 22 "mmap/i64!"
+leaf fn 23 "mmap/f64"
+leaf fn 24 "mmap/i32"
+inline eve.flat-io/chunk
+inline eve.flat-io/f64
 inline eve.slab-io/read-bytes
 layout value collection
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

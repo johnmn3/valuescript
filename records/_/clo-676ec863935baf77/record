@@ -1,0 +1,23 @@
+vs-record 1
+name clo-676ec863935baf77
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+module clo-676ec863935baf77 clo-676ec863935baf77.wasm sha256:2708c9964a4765bfa7ae12d5ea5000e3b8071b1b9cda81e7c7a392ba0975736a 700 kind=1 cid=clo-676ec863935baf77 capc=0 argc=0 arity=64
+leaf clo-676ec863935baf77 0 "\x01count"
+leaf clo-676ec863935baf77 1 "\x01this"
+leaf clo-676ec863935baf77 2 "\x01loop"
+leaf clo-676ec863935baf77 3 "\x01s"
+leaf clo-676ec863935baf77 4 "\x01.seq"
+leaf clo-676ec863935baf77 5 "list"
+leaf clo-676ec863935baf77 6 "\x01i"
+leaf clo-676ec863935baf77 7 "\x01int"
+leaf clo-676ec863935baf77 8 "\x01if"
+leaf clo-676ec863935baf77 9 "\x01recur"
+leaf clo-676ec863935baf77 10 "\x01.next"
+leaf clo-676ec863935baf77 11 "\x02:tag"
+leaf clo-676ec863935baf77 12 "\x01clojure.lang.ISeq"
+leaf clo-676ec863935baf77 13 "zipmap"
+leaf clo-676ec863935baf77 14 "with-meta"
+leaf clo-676ec863935baf77 15 "\x01unchecked-inc-int"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

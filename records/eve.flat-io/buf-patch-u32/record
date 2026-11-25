@@ -1,0 +1,36 @@
+vs-record 1
+name eve.flat-io/buf-patch-u32
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:fd988d1cdaf76b0a98b7727461cb33e8b9a6bfa923b4215c1324d6c41e321270 321
+module meta meta.wasm sha256:ca62546af255b916e3bae973d4b08b3de0ed214e320aaa6707b04ce0691f8e4b 857 kind=0
+module fn fn.wasm sha256:7deefaafdf65c87c63191bcdaa96ade6199e422d78d672c835e3b58dc49f12f9 1587 kind=1 arity=67
+leaf meta 0 "eve.flat-io/buf-patch-u32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01buf-patch-u32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Overwrite the u32 at at (the position stays)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01w"
+leaf meta 12 "\x01at"
+leaf meta 13 "\x01v"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:b"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/num-ubyte"
+leaf fn 4 "vs.core/rt-store!"
+leaf fn 5 "vs.core/rt-acc-set"
+leaf fn 6 "aset"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/rt-lng-bits"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

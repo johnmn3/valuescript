@@ -1,7 +1,7 @@
 vs-record 1
 name clo-450a24603c641e8d
 source vendor/eve/src/eve/guard.clj
-span sha256:46460f625937db8aa6127c81869a555a7732a605f02eac27c2a00ef62cbdaa41 1332
+span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
 module clo-450a24603c641e8d clo-450a24603c641e8d.wasm sha256:8b0ed22804d12df4c7442e333451bc92b2ca7b31daaf3a4f71aea3aa8add4515 1721 kind=1 cid=clo-450a24603c641e8d capc=0 argc=3 arity=67
 leaf clo-450a24603c641e8d 0 "\x02:v"
 leaf clo-450a24603c641e8d 1 "vs.core/prog-h-raw-get"

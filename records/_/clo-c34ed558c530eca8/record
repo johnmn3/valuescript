@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c34ed558c530eca8
 source vendor/eve/src/eve/deftype/macros.cljc
-span sha256:df4acb4a0c01b0a9a8cf299c0636f1dfc84df916f5fd4e2178a6869735e20d0e 9511
+span sha256:3a0240eb76979d08da4f3d622ae95073f9224098757973086d5a8a4655d0c03f 10608
 module clo-c34ed558c530eca8 clo-c34ed558c530eca8.wasm sha256:a64de8b470ed0861674c0a1fef74f2614d6777bef162a413bf620742449d924e 992 kind=1 cid=clo-c34ed558c530eca8 capc=0 argc=1 arity=65
 leaf clo-c34ed558c530eca8 0 "\x02:host"
 leaf clo-c34ed558c530eca8 1 "\x02:type-class"

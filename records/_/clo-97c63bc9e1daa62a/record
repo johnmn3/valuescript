@@ -1,7 +1,7 @@
 vs-record 1
 name clo-97c63bc9e1daa62a
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:28671490df8c0d16a610d289f7a690c6ace8198e0766b85b48765ff5a4eaaf27 1436
+span sha256:45bd0cd31228389b0689aa64a4eb14364f963c95902bf8816b1d4c4ae98ca05e 1441
 module clo-97c63bc9e1daa62a clo-97c63bc9e1daa62a.wasm sha256:612940e2ea1021ae5a8bb37f5fe73950a72ce3b3fafd344b45084e7d28a95f1b 1515 kind=1 cid=clo-97c63bc9e1daa62a capc=2 argc=1 arity=67
 leaf clo-97c63bc9e1daa62a 0 "vs.core/rt-scope-open-mark"
 leaf clo-97c63bc9e1daa62a 1 "vs.core/prog-h-vs-type"

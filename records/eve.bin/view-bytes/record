@@ -1,0 +1,35 @@
+vs-record 1
+name eve.bin/view-bytes
+source vendor/eve/src/eve/bin.cljc
+span sha256:366ec1e0af03da104af7607950d094c0c9eb497dfa51ae616e53942ad7f216bd 224
+module meta meta.wasm sha256:7c64b20651243d05b95519f565b7461e59163c6c412b3fb7b7685355b03c997e 960 kind=0
+module fn fn.wasm sha256:3a9dc2a5ca9d31f7bd1083d6348a891dcb65d0485e9550a85585a35fd82ca9f7 865 kind=1 arity=67
+leaf meta 0 "eve.bin/view-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01view-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The binary of the n bytes at off of host byte array bs \xe2\x80\x94 a view of bs, no copy (the caller hands bs over: the codec's\x0a   own decode buffer, a chunk's bytes)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01n"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "binary?"
+leaf fn 1 "binary"
+leaf fn 2 "eve.bin/Bin--vs-shape"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x02:vs-lay-1414753326"
+leaf fn 5 "vs.core/rt-struct-alloc-t"
+leaf fn 6 "vs.core/rt-struct-set-mut"
+inline eve.bin/view
+inline eve.flat-io/chunk
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

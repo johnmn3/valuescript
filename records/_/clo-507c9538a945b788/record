@@ -1,7 +1,7 @@
 vs-record 1
 name clo-507c9538a945b788
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module clo-507c9538a945b788 clo-507c9538a945b788.wasm sha256:957f079c7fceb098ff7106794c0ec4daf52e806c042279543bea883b9b2b4904 978 kind=1 cid=clo-507c9538a945b788 capc=0 argc=1 arity=65
 leaf clo-507c9538a945b788 0 "\x02:vs-lay-184380227"
 leaf clo-507c9538a945b788 1 "vs.core/rt-slot-ref"

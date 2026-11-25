@@ -1,7 +1,7 @@
 vs-record 1
 name clo-8742a3798aa12a72
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-8742a3798aa12a72 clo-8742a3798aa12a72.wasm sha256:d164272257ac4da6634fd8f3d2548b0f8af5ea9c8a7d1da6aafdc4bd4a8eb5fc 1208 kind=1 cid=clo-8742a3798aa12a72 capc=0 argc=2 arity=66
 leaf clo-8742a3798aa12a72 0 "java.util.ArrayList"
 leaf clo-8742a3798aa12a72 1 "seq"

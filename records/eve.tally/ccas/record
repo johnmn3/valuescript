@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/ccas
 source vendor/eve/src/eve/tally.cljc
-span sha256:e53ee3c92970b1b414a11453a04536dcfef827328203ccd4977dd6246d41973e 97
+span sha256:19dbe0767966388c84dcd366d750d8deffcea07bd62516c12135d3083af55008 81
 module meta meta.wasm sha256:3c052ff55fe2f10e1cb3ffecfc5dd151d8a50a84898a7d1c29a026b588d4d8c3 801 kind=0
-module fn fn.wasm sha256:f79291bcaecec47c410e7dc79a816c22ca0844eb3104fc16f66cbd1da66d90b3 1183 kind=1 arity=67
+module fn fn.wasm sha256:f803c2048916726a132b9436944c7f2468c56ee970081deeaa3edae72d4d71b4 1151 kind=1 arity=67
 leaf meta 0 "eve.tally/ccas"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

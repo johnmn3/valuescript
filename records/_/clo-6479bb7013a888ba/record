@@ -1,15 +1,27 @@
 vs-record 1
 name clo-6479bb7013a888ba
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:a83c0f56c25eddf3bb859579cdd79ddd7d53203918d91dc100d7db84294808ea 505
-module clo-6479bb7013a888ba clo-6479bb7013a888ba.wasm sha256:d77f18dc7d1ed25c45a041f3737431d22379c88e1cc9df58da9f9352e611863c 680 kind=1 cid=clo-6479bb7013a888ba capc=2 argc=0 arity=66
-leaf clo-6479bb7013a888ba 0 "eve.flat-io/buf"
-leaf clo-6479bb7013a888ba 1 "eve.flat.chunk/flat-emit!"
-leaf clo-6479bb7013a888ba 2 "wPos"
-leaf clo-6479bb7013a888ba 3 "vs.interop/invoke"
-leaf clo-6479bb7013a888ba 4 "wRaw"
-leaf clo-6479bb7013a888ba 5 "eve.flat-io/ba-copy-of"
-leaf clo-6479bb7013a888ba 6 "eve.flat-io/chunk-bytes"
-leaf clo-6479bb7013a888ba 7 "eve.flat.chunk/sha-vec"
+span sha256:137512df12b11ed473326432f332c4f0545bd46748b2b7b40f8a585a7ce19915 728
+module clo-6479bb7013a888ba clo-6479bb7013a888ba.wasm sha256:5f3b898718ea3a28165df556c303b49416616d98144497f17b6796443b30f2f6 1729 kind=1 cid=clo-6479bb7013a888ba capc=2 argc=0 arity=66
+leaf clo-6479bb7013a888ba 0 "\x02:b"
+leaf clo-6479bb7013a888ba 1 "byte-array"
+leaf clo-6479bb7013a888ba 2 "atom"
+leaf clo-6479bb7013a888ba 3 "\x02:p"
+leaf clo-6479bb7013a888ba 4 "\x02:width"
+leaf clo-6479bb7013a888ba 5 "vs.core/rt-kvmap-own"
+leaf clo-6479bb7013a888ba 6 "eve.flat.chunk/flat-emit!"
+leaf clo-6479bb7013a888ba 7 "get"
+leaf clo-6479bb7013a888ba 8 "deref"
+leaf clo-6479bb7013a888ba 9 "vs.core/rt-scope-open-mark"
+leaf clo-6479bb7013a888ba 10 "vs.core/rt-lng-bits"
+leaf clo-6479bb7013a888ba 11 "vs.core/num-lt"
+leaf clo-6479bb7013a888ba 12 "vs.core/num-add"
+leaf clo-6479bb7013a888ba 13 "vs.core/num-double"
+leaf clo-6479bb7013a888ba 14 "aget"
+leaf clo-6479bb7013a888ba 15 "aset"
+leaf clo-6479bb7013a888ba 16 "vs.core/num-inc"
+leaf clo-6479bb7013a888ba 17 "vs.core/rt-drop-own"
+leaf clo-6479bb7013a888ba 18 "binary"
+leaf clo-6479bb7013a888ba 19 "eve.flat.chunk/sha-vec"
 layout value
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

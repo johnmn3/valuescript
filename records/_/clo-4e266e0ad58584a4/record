@@ -1,7 +1,7 @@
 vs-record 1
 name clo-4e266e0ad58584a4
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 module clo-4e266e0ad58584a4 clo-4e266e0ad58584a4.wasm sha256:49233de0e45455b1e878339449522127e727c42e113cb70d627a902abfd49e8a 577 kind=1 cid=clo-4e266e0ad58584a4 capc=0 argc=1 arity=65
 leaf clo-4e266e0ad58584a4 0 "nth"
 leaf clo-4e266e0ad58584a4 1 "\x02:t"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-ddcafd6587abd252
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module clo-ddcafd6587abd252 clo-ddcafd6587abd252.wasm sha256:8fcea42ae0f535aa7e90912421eb5eac6f131484870a38fb4612cd98fbf984b9 880 kind=1 cid=clo-ddcafd6587abd252 capc=0 argc=1 arity=65
 leaf clo-ddcafd6587abd252 0 "\x02:vs-lay-184380227"
 leaf clo-ddcafd6587abd252 1 "vs.core/rt-slot-ref"

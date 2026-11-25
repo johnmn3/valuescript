@@ -1,7 +1,7 @@
 vs-record 1
 name eve.map/EveHashMap
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module value value.wasm sha256:e576406dd4ac918cb01c57a926414b780ab8067833f57f676652f459c5cdf3dc 488 kind=2
 module meta meta.wasm sha256:15e406652b23f5a9e41b9f6bb6162b37690576c73e2014d640de7f5b2bcb9f21 483 kind=0
 leaf value 0 "eve.map/EveHashMap"
@@ -15,7 +15,6 @@ inline eve.core/-assoc
 inline eve.core/-hash
 inline eve.core/nth
 inline eve.core/reduce-kv
-inline eve.core/seq
 inline eve.core/sequential?
 inline eve.map/EveHashMap--vs-new
 inline eve.map/hamt-get

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/flush!
 source vendor/eve/src/eve/tally.cljc
-span sha256:59b2570406f2d56ff1b23d18b4b30360e02e1999527d3c500deb04feb869b583 4577
+span sha256:b8aa9762f1dbeec75fd7328265dcf2fdfb135992c010b0cb011261cf08839938 5771
 module meta meta.wasm sha256:0517fa0de57e9c7db78cca992a1a1cd93deee307aeb4e99b8f133150ba34612d 2835 kind=0
-module fn fn.wasm sha256:4d8ae79c63338fb519f8894fb39761361fbb863bcc6f39d50be704196a29976c 2823 kind=1 arity=68
+module fn fn.wasm sha256:65dadc2bf570d41132d5031c27b52b533d6b1f2f83340a68697ee4b9282e78bd 2823 kind=1 arity=68
 leaf meta 0 "eve.tally/flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,7 +38,7 @@ leaf fn 11 "vs.core/num-inc"
 leaf fn 12 "subvec"
 leaf fn 13 "volatile!"
 leaf fn 14 "clo-350cfcecfc6cb885"
-leaf fn 15 "clo-8d4ca4194387c83b"
+leaf fn 15 "clo-f07096acdf2140c1"
 leaf fn 16 "reduce"
 leaf fn 17 "vs.core/rt-win-open"
 leaf fn 18 "vs.core/rt-win-q1"

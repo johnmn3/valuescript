@@ -3,7 +3,7 @@ name eve.tally/shamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:727222f655bb9a49f56fb48f86a100b9797384b5251b63d53fe5fac3f1043f93 221
 module meta meta.wasm sha256:0314986c201fc02893c7bb8a73435d07567bca609e42ec94469745355ba3c2f6 904 kind=0
-module fn fn.wasm sha256:44d0b087ee192e0054cc39247681436db7f9a33f1d661cf53918dc60c29fe138 12578 kind=1 arity=66
+module fn fn.wasm sha256:74ee75a931a21b63756028c7021c593170909dbc2054d637e65817277abb1187 12652 kind=1 arity=66
 leaf meta 0 "eve.tally/shamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

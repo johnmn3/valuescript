@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f727aff9c8775842
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module clo-f727aff9c8775842 clo-f727aff9c8775842.wasm sha256:043bcb549f44714ba218eb935e521ed7a009cd48d92afef382ae9b2c3befbb83 848 kind=1 cid=clo-f727aff9c8775842 capc=2 argc=3 arity=69
 leaf clo-f727aff9c8775842 0 "vs.core/rt-kvmap-own"
 leaf clo-f727aff9c8775842 1 "first"

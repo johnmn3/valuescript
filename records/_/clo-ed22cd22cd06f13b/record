@@ -1,7 +1,7 @@
 vs-record 1
 name clo-ed22cd22cd06f13b
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-ed22cd22cd06f13b clo-ed22cd22cd06f13b.wasm sha256:2c0ed74b3144c1f0405a9722743057e4f36cf58a600de15afc174d220728d847 819 kind=1 cid=clo-ed22cd22cd06f13b capc=0 argc=2 arity=66
 leaf clo-ed22cd22cd06f13b 0 "\x02:ctx"
 leaf clo-ed22cd22cd06f13b 1 "vs.core/prog-h-raw-get"

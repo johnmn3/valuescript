@@ -1,0 +1,27 @@
+vs-record 1
+name eve.tally/free-unreached!
+source vendor/eve/src/eve/tally.cljc
+span sha256:2990328a9c07ef4f1cdb114cdaeb7b80731182495f8669da944256d19e6eb73a 1402
+module meta meta.wasm sha256:d1b08ccc5f518fe856c9b9a6afb4519daf7860e2fbaf69662273e944663f8117 1539 kind=0
+module fn fn.wasm sha256:948986c023e264e35b9ae945d3ecabf31f5ee50d7891bf52745f1dc44a2a2baa 599 kind=1 arity=66
+leaf meta 0 "eve.tally/free-unreached!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.tally"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01free-unreached!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A WON attempt's allocations its new root does not reach, freed: every block of offs that has a row and that no\x0a   holder took (no PUB) \xe2\x80\x94 the swap function's intermediates (the first of a two-key assoc's two maps, a transient's\x0a   discarded nodes, the value a validator saw and f replaced). hold-root! has already counted everything the new\x0a   root reaches, and another atom's hold of a block this attempt allocated set its PUB too, so a block still without\x0a   PUB here is held by nothing: never published, no reader can hold it. A block with no row is kept \xe2\x80\x94 hold-one!\x0a   answers :norow for such a block and holds it uncounted, so it may be part of the published tree (the leak\x0a   direction, never a use-after-free). Answers how many."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sio"
+leaf meta 12 "\x01offs"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-71134a7d1d0591b4"
+leaf fn 1 "reduce"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

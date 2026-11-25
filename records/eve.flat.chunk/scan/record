@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/scan
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 1000000
-module fn fn.wasm sha256:d6713b331f4650c20014004630df41ea9f42c427290452ad2fdd6c0e63c281c4 1522 kind=1 arity=65
+module fn fn.wasm sha256:d39642f6bb7b7d5c7c8c0319e569b8ed04df503dc1f707c31864dfe9e441962e 1522 kind=1 arity=65
 leaf fn 0 "java.util.HashMap"
 leaf fn 1 "vs.interop/construct"
 leaf fn 2 "identity"
@@ -21,7 +21,7 @@ leaf fn 13 "clo-4bf0cb209d3f1cb1"
 leaf fn 14 "map"
 leaf fn 15 "clo-b82c5d7291d7e272"
 leaf fn 16 "clo-86adaa70eab78ece"
-leaf fn 17 "clo-9e1fc98e9c22e668"
+leaf fn 17 "clo-c60b44d3f845ab75"
 leaf fn 18 "\x02:sym"
 leaf fn 19 "range"
 leaf fn 20 "zipmap"

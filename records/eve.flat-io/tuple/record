@@ -1,0 +1,30 @@
+vs-record 1
+name eve.flat-io/tuple
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:a61ba00303faed6c93d9a823c193d6f7103dfa99a6d199d3fccd1e51b9c2f9c4 300
+module meta meta.wasm sha256:b843f96a01dd8f3af0e243cd7d916176e8ed98218bfba75b1a1badb8ca4bc979 1027 kind=0
+module fn fn.wasm sha256:5290ab8a6647b5a07cdcbbf215aa3d87459c0db7e93431df7942284fd472478c 679 kind=1 arity=68
+leaf meta 0 "eve.flat-io/tuple"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tuple"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The n elements of column kind kind (FORMAT-V1 \xc2\xa75: 1 u8 \xc2\xb7 2 i8 \xc2\xb7 4 i16 \xc2\xb7 5 u16 \xc2\xb7 6 i32 \xc2\xb7 7 u32 \xc2\xb7 8 f32 \xc2\xb7 9 f64 \xc2\xb7\x0a   10 i64 \xc2\xb7 11 u64) stored at data-off of chunk c, as the host's persistent vector."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01data-off"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01kind"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "clo-c05acb8580777a18"
+leaf fn 1 "range"
+leaf fn 2 "mapv"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

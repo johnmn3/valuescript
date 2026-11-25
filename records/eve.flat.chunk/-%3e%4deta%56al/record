@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/->MetaVal
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:1fa64c862854e582c731cea7f2db7dbecc802b653fd65da916b105a0fcf4aeb5 278
+span sha256:22ea0f06b8519452e2a6dfa066a9fbda268448ebe8b166355f3aa8d84dd860df 951
 order 1000000
 module fn fn.wasm sha256:0e648c199e7c935d852753a060251728d7b7441f1a01e2020a711652184d4c8b 644 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/MetaVal--vs-shape"

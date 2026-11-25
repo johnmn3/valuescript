@@ -1,8 +1,0 @@
-vs-record 1
-name clo-03399b9a05f751b9
-source vendor/eve/src/eve/deftype/macros.cljc
-span sha256:df4acb4a0c01b0a9a8cf299c0636f1dfc84df916f5fd4e2178a6869735e20d0e 9511
-module clo-03399b9a05f751b9 clo-03399b9a05f751b9.wasm sha256:f321f02c05e8ee72104d8b1a94155711dd73c4b2c6b5677b69ccfa3470a9e6ad 505 kind=1 cid=clo-03399b9a05f751b9 capc=1 argc=1 arity=66
-leaf clo-03399b9a05f751b9 0 "eve.deftype-proto/user-provides-protocol?"
-layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,0 +1,55 @@
+vs-record 1
+name eve.atom/jlog-for-recovery
+source vendor/eve/src/eve/atom.cljc
+span sha256:2c39e000f4aa2e7abb09477e0ff2e12c1a19a979d8e4095d073a199b45981dad 726
+module meta meta.wasm sha256:31a082cef6f6a12447c26e32b245f5421ed7dab210a9362d1bc630b9bf4f87b3 1195 kind=0
+module fn fn.wasm sha256:1c1f3dbe61bd9422db5ab3fe9c429cf773f200f7b7c993c9c8f87b048b4ebc3b 1768 kind=1 arity=67
+leaf meta 0 "eve.atom/jlog-for-recovery"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-for-recovery"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The log a non-live open recovers from: the existing one; else a fresh one \xe2\x80\x94 after migrating a legacy\x0a   <base>.journal into the root (legacy-install!) when there is one, or when the log's creator died before\x0a   writing its magic (magic 0). A wrong magic or version throws (eve.jlog/open): a log is never overwritten."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01base-path"
+leaf meta 13 "\x01opts"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 ".jlog"
+leaf fn 1 "str"
+leaf fn 2 ".journal"
+leaf fn 3 "wasi/path-filestat"
+leaf fn 4 "number?"
+leaf fn 5 "eve.region/open-mmap-region"
+leaf fn 6 "eve.jlog/H_MAGIC"
+leaf fn 7 "lookup-value"
+leaf fn 8 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 9 "vs.core/rt-ptab-call2"
+leaf fn 10 "vs.core/num-zero?"
+leaf fn 11 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 12 "\x02:lustre?"
+leaf fn 13 "get"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "eve.jlog/open"
+leaf fn 16 "eve.atom/legacy-install!"
+leaf fn 17 "\x02:jlog-slots"
+leaf fn 18 "eve.jlog/DEFAULT_SLOTS"
+leaf fn 19 "identity"
+leaf fn 20 "\x02:slots"
+leaf fn 21 "\x02:region"
+leaf fn 22 "eve.jlog/create!"
+inline eve.atom/jlog-create-opts
+inline eve.atom/jlog-path
+inline eve.atom/jlog-region-opts
+inline eve.jlog/magic
+inline eve.process/file-exists?
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

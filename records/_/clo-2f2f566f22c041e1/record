@@ -1,7 +1,7 @@
 vs-record 1
 name clo-2f2f566f22c041e1
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
 module clo-2f2f566f22c041e1 clo-2f2f566f22c041e1.wasm sha256:76e9d21388fd9375cda1ebde2d91a7f2009ea7765a8f870e5049b2f51afd8206 543 kind=1 cid=clo-2f2f566f22c041e1 capc=2 argc=1 arity=67
 leaf clo-2f2f566f22c041e1 0 "-sio-write-u8!"
 leaf clo-2f2f566f22c041e1 1 "get"

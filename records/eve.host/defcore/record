@@ -6,7 +6,7 @@ module meta meta.wasm sha256:c4656888e153654832108afccad26dd9191a906071b931197d9
 module meta.1 meta.1.wasm sha256:c01f6c8cd8f56b07f897e8283f1cd2d26eeb81ff3c8f470ff347d5c2bda7f89e 767 kind=0
 module meta.2 meta.2.wasm sha256:c4656888e153654832108afccad26dd9191a906071b931197d948d629ece36c1 444 kind=0
 module meta.3 meta.3.wasm sha256:da28d4be33ab7acce8683930a82ac47cfc3c5ae596db540a251f78217c26f70a 451 kind=0
-module fn fn.wasm sha256:b7bb2177f66b5467a4228794d3080328059f2e633ecfe296ee00df1879783dbf 2298 kind=1 arity=66
+module fn fn.wasm sha256:63aee2d8fde0bac52d4e42e2c9ae0d5b9108100a5ebec53dc34e8870b2277b88 2298 kind=1 arity=66
 leaf meta 0 "eve.host/defcore"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.host/defcore"
@@ -80,7 +80,7 @@ leaf fn 48 "clo-f3578cffe1e8dc5f"
 leaf fn 49 "identity"
 leaf fn 50 "\x01do"
 leaf fn 51 "list"
-leaf fn 52 "clo-b61b25249cc09301"
+leaf fn 52 "clo-c8472ddb9cd33509"
 leaf fn 53 "map"
 leaf fn 54 "\x01defmacro"
 leaf fn 55 "\x01token"

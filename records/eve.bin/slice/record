@@ -1,0 +1,62 @@
+vs-record 1
+name eve.bin/slice
+source vendor/eve/src/eve/bin.cljc
+span sha256:0112f6f46f1726b5260c0e0c118a179bfe799025d70e524eb3034dfa5e91bb73 439
+module meta meta.wasm sha256:1628db5b90761304a14aed9a6622343db39c3842375b0146d59aadf8153ea696 893 kind=0
+module fn fn.wasm sha256:c8ea75c87a93efc49c84acc95eb58573960243cde22b7bb19fe06708f444a411 685 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:6919518813c441852222958d50fb4aa1baf6ecd52a47dfd128c23b861ad55c7f 4161 kind=1 arity=67
+leaf meta 0 "eve.bin/slice"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slice"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The binary of bytes [from, to) of b \xe2\x80\x94 another view of the same bytes, no copy."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01to"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay-1414753326"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:n"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "eve.bin/slice"
+leaf fn.1 0 "\x02:vs-lay-1414753326"
+leaf fn.1 1 "vs.core/rt-slot-ref"
+leaf fn.1 2 "\x02:n"
+leaf fn.1 3 "vs.core/rt-field"
+leaf fn.1 4 "vs.core/num-le"
+leaf fn.1 5 "slice ["
+leaf fn.1 6 ", "
+leaf fn.1 7 ") out of bounds for a binary of "
+leaf fn.1 8 " bytes"
+leaf fn.1 9 "cons"
+leaf fn.1 10 "seq-rest"
+leaf fn.1 11 "vs.interop/java-str"
+leaf fn.1 12 "\x02:eve/index-out-of-bounds"
+leaf fn.1 13 "zipmap"
+leaf fn.1 14 "ex-info"
+leaf fn.1 15 "throw-error"
+leaf fn.1 16 "\x02:c"
+leaf fn.1 17 "\x02:sio"
+leaf fn.1 18 "\x02:blk"
+leaf fn.1 19 "\x02:off"
+leaf fn.1 20 "vs.core/num-add"
+leaf fn.1 21 "vs.core/rt-lng-bits"
+leaf fn.1 22 "vs.core/num-sub"
+leaf fn.1 23 "\x02:pin"
+leaf fn.1 24 "eve.bin/Bin--vs-shape"
+leaf fn.1 25 "lookup-value"
+leaf fn.1 26 "vs.core/rt-struct-alloc-t"
+leaf fn.1 27 "vs.core/rt-struct-set-mut"
+inline eve.bin/Bin--vs-new
+inline eve.encoding/throw-index-out-of-bounds
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

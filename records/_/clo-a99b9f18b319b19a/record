@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a99b9f18b319b19a
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
+span sha256:211fa8512ffe850eb282b19e56066e8923007a62438f2cce669e285ab49d1e94 3611
 module clo-a99b9f18b319b19a clo-a99b9f18b319b19a.wasm sha256:807aa8f45a30f5f07db58d462b52ce9116fe4ccdd395b97a40ffee61958e89ea 609 kind=1 cid=clo-a99b9f18b319b19a capc=0 argc=1 arity=65
 leaf clo-a99b9f18b319b19a 0 "java.lang.Throwable"
 leaf clo-a99b9f18b319b19a 1 "vs.core/prog-h-catch?"

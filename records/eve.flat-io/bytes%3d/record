@@ -1,0 +1,44 @@
+vs-record 1
+name eve.flat-io/bytes=
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:466178efe0318e0e0f43552ba7cd9e622d3e9b39023428a5c1b87bedea8a58da 338
+module meta meta.wasm sha256:463713bd3379133f88ce5f53aebfd60668965484b5f4a280995fd368de07623d 952 kind=0
+module fn fn.wasm sha256:8c8929f87a820f34046f2d4aedf20d50adbdb15a2d6cb8e18fbf2061ae0776b5 3868 kind=1 arity=69
+leaf meta 0 "eve.flat-io/bytes="
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes="
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Are the n bytes of chunk c at off equal to host bytes bs from boff? False when bs holds fewer than n bytes from boff."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01bs"
+leaf meta 15 "\x01boff"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "binary?"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "alength"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "=="
+leaf fn 8 "binary-ubyte"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "aget"
+leaf fn 11 "vs.core/num-bnot"
+leaf fn 12 "vs.core/num-inc"
+inline eve.flat-io/hb
+inline eve.flat-io/hlen
+inline eve.flat-io/u8
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

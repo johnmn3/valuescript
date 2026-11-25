@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c520555f1216dcb5
 source vendor/eve/src/eve/list.cljc
-span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
 module clo-c520555f1216dcb5 clo-c520555f1216dcb5.wasm sha256:6405855bb706136087a16b69032aeca537f13ef395b2f42051c9dc212850233a 871 kind=1 cid=clo-c520555f1216dcb5 capc=0 argc=1 arity=65
 leaf clo-c520555f1216dcb5 0 "\x02:vs-lay-466857137"
 leaf clo-c520555f1216dcb5 1 "vs.core/rt-slot-ref"

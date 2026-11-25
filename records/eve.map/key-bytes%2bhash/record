@@ -1,9 +1,9 @@
 vs-record 1
 name eve.map/key-bytes+hash
 source vendor/eve/src/eve/map.cljc
-span sha256:903a35ac448df3829bce9a978f2782939b60339ceb6e585fd59cb03eddbaba7c 365
+span sha256:ab7802ad67296424bc10cc23089f428480d8764caa970565b5705905f6333a0c 988
 module meta meta.wasm sha256:9d6aec68562ff629a8084de8720d241f167213f77b2075e3b01c689459ce9c7a 858 kind=0
-module fn fn.wasm sha256:8cdaa6e42ed056d43464eb00d4b601a30f0183cdafe05f7d98c0a820449febc6 890 kind=1 arity=65
+module fn fn.wasm sha256:7e4181d4d1e1a3e6a36a0da9e71e65b5ddbe17e9e2e71be4033573f054038756 1832 kind=1 arity=65
 leaf meta 0 "eve.map/key-bytes+hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,15 +21,25 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "keyword?"
-leaf fn 1 "eve.map/key-memo"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "get"
-leaf fn 5 "eve.codec/value->eve-bytes"
-leaf fn 6 "eve.hamt-util/portable-hash-bytes"
-leaf fn 7 "eve.map/KEY-MEMO-MAX"
-leaf fn 8 "eve.encoding/cache-put!"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "keyword?"
+leaf fn 2 "eve.map/key-memo"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "get"
+leaf fn 6 "eve.codec/value->eve-bytes"
+leaf fn 7 "eve.hamt-util/portable-hash-bytes"
+leaf fn 8 "eve.map/KEY-MEMO-MAX"
+leaf fn 9 "eve.encoding/cache-put!"
+leaf fn 10 "vs.core/num-integer?"
+leaf fn 11 "number?"
+leaf fn 12 "vs.core/num-neg?"
+leaf fn 13 "eve.map/INT-KEY-MEMO-N"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "eve.map/int-key-memo"
+leaf fn 16 "vs.core/num-int"
+leaf fn 17 "aget"
+leaf fn 18 "aset"
 inline eve.encoding/cache-get
 inline eve.map/serialize-key-bytes
 layout value

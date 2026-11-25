@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/col-max
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:eb13a6338da6d441380bef3533c9c4e651add11ce4315e491cfd8fb06f769bc6 754
+span sha256:52eaf0eea2ad49a1f7b30cb7431095fe6188a66b4bb0fe2809cc5f2748fbc51f 277
 order 1000000
 module fn fn.wasm sha256:4b17a111b7a95e5f8f506fcfa192690a02980d9e26f943057b7cd207aa8a37bc 678 kind=1 arity=65
 leaf fn 0 "identity"

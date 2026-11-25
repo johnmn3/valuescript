@@ -1,7 +1,7 @@
 vs-record 1
 name clo-be102d17af2f3db8
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
 module clo-be102d17af2f3db8 clo-be102d17af2f3db8.wasm sha256:54ab39a4ebbbea6b6d35f27e08436caaf41b7b5800d70fe3431fbe9563b70190 880 kind=1 cid=clo-be102d17af2f3db8 capc=0 argc=2 arity=66
 leaf clo-be102d17af2f3db8 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf clo-be102d17af2f3db8 1 "lookup-value"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-34fa66e8cf3919dd
 source vendor/eve/src/eve/atom.cljc
-span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
 module clo-34fa66e8cf3919dd clo-34fa66e8cf3919dd.wasm sha256:b0300e1bf62ce898d1dac01798b39670b9d4739d07fa8ed5e7371790e67153fe 492 kind=1 cid=clo-34fa66e8cf3919dd capc=0 argc=2 arity=66
 leaf clo-34fa66e8cf3919dd 0 "eve.core/-lookup"
 layout value

@@ -51,6 +51,7 @@ leaf fn 8 "conj!"
 leaf fn 9 "reduced?"
 leaf fn 10 "unreduced"
 inline eve.slab-io/read-i32
+inline eve.tally/cache+
 inline eve.tally/live-slots
 inline eve.tally/live?
 inline eve.tally/refs__line-fold1

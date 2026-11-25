@@ -1,7 +1,7 @@
 vs-record 1
 name clo-047176f1a5a75f61
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-047176f1a5a75f61 clo-047176f1a5a75f61.wasm sha256:0d45f2e5e8adf40c7dcb798180be6840c2757f9496e03933d159d85bb607b19b 694 kind=1 cid=clo-047176f1a5a75f61 capc=0 argc=2 arity=66
 leaf clo-047176f1a5a75f61 0 "\x02:ctx"
 leaf clo-047176f1a5a75f61 1 "vs.core/prog-h-raw-get"

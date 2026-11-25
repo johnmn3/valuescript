@@ -3,7 +3,7 @@ name eve.deftype-proto.alloc/alloc-run!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:97d6276e7decb7882d8c7da0b3155821225bc899c55a868b5ba956e00e86430a 932
 module meta meta.wasm sha256:d3f167c63832ad992ad55dbec4775cf3592880c45e0b6b388cd35a1039dad937 1236 kind=0
-module fn fn.wasm sha256:3e8da3158ce95fd0469a684bd9aa88f2cd6fcb6c5c62a909d8d837779dde8119 7300 kind=1 arity=67
+module fn fn.wasm sha256:8a5fadfc3632c973255cf4a1d039c246ff308cbc3f68dd83609208c91d09cc1b 7395 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.alloc/alloc-run!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,12 +73,13 @@ leaf fn 47 "vs.core/num-long"
 leaf fn 48 "eve.deftype-proto.alloc/BLOCK_IDX_MASK"
 leaf fn 49 "vs.core/num-bnot"
 leaf fn 50 "vs.core/rt-lng-bits"
-leaf fn 51 "identity"
-leaf fn 52 "clo-cb3b7e8959d69f4e"
-leaf fn 53 "range"
-leaf fn 54 "mapv"
-leaf fn 55 "clo-10b734702c9fc7d0"
-leaf fn 56 "vs.core/num-zero?"
+leaf fn 51 "vs.core/num-ulong"
+leaf fn 52 "identity"
+leaf fn 53 "clo-cb3b7e8959d69f4e"
+leaf fn 54 "range"
+leaf fn 55 "mapv"
+leaf fn 56 "clo-10b734702c9fc7d0"
+leaf fn 57 "vs.core/num-zero?"
 inline eve.deftype-proto.alloc/-sio-alloc-run!
 inline eve.deftype-proto.alloc/ISlabRunAlloc--vs-sat?
 inline eve.deftype-proto.alloc/decode-block-idx

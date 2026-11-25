@@ -1,7 +1,7 @@
 vs-record 1
 name clo-7501a76c58223fa5
 source vendor/eve/src/eve/atom.cljc
-span sha256:9ab831329d98f2db9dfc5c6c5d9eb9874212a62885be0aea78e8d485b13306e6 1803
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
 module clo-7501a76c58223fa5 clo-7501a76c58223fa5.wasm sha256:ad36d891b915f219524b7dcab4097cf07662c878756770a06f4dac914ddaa7fb 795 kind=1 cid=clo-7501a76c58223fa5 capc=0 argc=3 arity=67
 leaf clo-7501a76c58223fa5 0 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
 leaf clo-7501a76c58223fa5 1 "lookup-value"

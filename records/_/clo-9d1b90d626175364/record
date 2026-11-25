@@ -1,7 +1,7 @@
 vs-record 1
 name clo-9d1b90d626175364
 source vendor/eve/src/eve/atom.cljc
-span sha256:5d45a4c5115f018530b6acec5c65f89d6481cf2b8d59251e79c112673df62b09 998
+span sha256:cb6f10640f1b5082bb5313f6b1b55711f55159eb0fe857dc1ff7e5ff42941a42 1166
 module clo-9d1b90d626175364 clo-9d1b90d626175364.wasm sha256:9d5547c195fb204bf303a513066a593bf8e9f2c37706793c25d81202a20b5fa6 2517 kind=1 cid=clo-9d1b90d626175364 capc=2 argc=1 arity=67
 leaf clo-9d1b90d626175364 0 "eve.atom/fnv-1a-hash"
 leaf clo-9d1b90d626175364 1 "eve.deftype-proto.data/ROOT_ATOM_TABLE_CAPACITY"

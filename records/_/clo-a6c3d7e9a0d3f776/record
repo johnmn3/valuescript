@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a6c3d7e9a0d3f776
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-a6c3d7e9a0d3f776 clo-a6c3d7e9a0d3f776.wasm sha256:ebb104e45584b7d776adad265904740347964ec7079352a1e6c6a5fe1f70a6d7 642 kind=1 cid=clo-a6c3d7e9a0d3f776 capc=2 argc=3 arity=69
 leaf clo-a6c3d7e9a0d3f776 0 "eve.guard/wrap"
 layout value collection

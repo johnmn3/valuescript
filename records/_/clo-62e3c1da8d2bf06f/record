@@ -1,7 +1,7 @@
 vs-record 1
 name clo-62e3c1da8d2bf06f
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module clo-62e3c1da8d2bf06f clo-62e3c1da8d2bf06f.wasm sha256:78078dfeb453cb0845272c2cbdc51e2ba2628c21f416f610e2fc8c858f23b042 580 kind=1 cid=clo-62e3c1da8d2bf06f capc=0 argc=1 arity=65
 leaf clo-62e3c1da8d2bf06f 0 "\x02:sio__"
 leaf clo-62e3c1da8d2bf06f 1 "vs.core/prog-h-raw-get"

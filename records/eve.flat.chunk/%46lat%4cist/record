@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/FlatList
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module value value.wasm sha256:dcf7842fbb8f18b46e783ea58b0d15894aa71d4184dcf540774dc8c5d2a57ae3 493 kind=2
 module meta meta.wasm sha256:5ffd3a441be94e97a69704bc45f800892cd594b3b44b606c87ac7438df06cc8a 488 kind=0
 module meta.1 meta.1.wasm sha256:7c3b9192cf51db35695a70fff5e95cd3ea64b9bad2bccb6d4515e26bdc33fea9 809 kind=0
@@ -289,8 +289,6 @@ leaf meta.17 98 "vs.interop/register-class!"
 inline eve.flat.chunk/-rep
 inline eve.flat.chunk/FlatList--vs-new
 inline eve.flat.chunk/MetaVal--vs-new
-inline eve.flat.chunk/elem-at
-inline eve.flat.chunk/elem-count
 inline eve.flat.chunk/node-equiv
 inline eve.flat.chunk/node-hasheq
 inline java.util.Collections/unmodifiableList

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c4a77633a356d6cd
 source vendor/eve/src/eve/list.cljc
-span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
 module clo-c4a77633a356d6cd clo-c4a77633a356d6cd.wasm sha256:0e4e151306e7002b7ae0999de6a4c24cce87393bacfe2244df7137ecb2460bca 2627 kind=1 cid=clo-c4a77633a356d6cd capc=0 argc=1 arity=65
 leaf clo-c4a77633a356d6cd 0 "\x02:vs-lay-466857137"
 leaf clo-c4a77633a356d6cd 1 "vs.core/rt-slot-ref"

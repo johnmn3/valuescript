@@ -1,0 +1,28 @@
+vs-record 1
+name eve.flat-io/col
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:208f63f391b9a3bbee18fdd50949ffbeaf0798f74ecf7878c769ff39963b3402 124
+module meta meta.wasm sha256:4c7914d4856e5820226b975ec6c34cc4da559ad4f82a07152585a9044872b702 882 kind=0
+module fn fn.wasm sha256:04ec9ce5e19c61c6113c9e2d04b5b9662f2fb2b514d24aa6f637e9a77b729c5f 588 kind=1 arity=68
+leaf meta 0 "eve.flat-io/col"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01col"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The n elements of the column of kind kind at data-off (as tuple)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01data-off"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01kind"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.flat-io/tuple"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

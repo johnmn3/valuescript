@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f068952da9c3e002
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-f068952da9c3e002 clo-f068952da9c3e002.wasm sha256:d173fe3746283502ed6b0c7be2098c9c5d349e2da71cdd2f7800a7dbe3770ba2 782 kind=1 cid=clo-f068952da9c3e002 capc=0 argc=3 arity=67
 leaf clo-f068952da9c3e002 0 "java.lang.UnsupportedOperationException"
 leaf clo-f068952da9c3e002 1 "eve.guard: "

@@ -1,15 +1,10 @@
 vs-record 1
 name clo-d064c3b91d4e3aef
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:848afe3c7877c30b68349d960dd4dd8f44d607cc0d94369910e41b14dd8a6272 2927
-module clo-d064c3b91d4e3aef clo-d064c3b91d4e3aef.wasm sha256:a892938aef681222555fef9f059a15f00020366c1b93d6a309b4bd9e38cf45af 2243 kind=1 cid=clo-d064c3b91d4e3aef capc=1 argc=1 arity=66
+span sha256:08e9e40c5e6ccb36626e859c1d9757440a51b8869948a56eb23bcf7c45d60bd0 3262
+module clo-d064c3b91d4e3aef clo-d064c3b91d4e3aef.wasm sha256:ca48e8f778d8407c14f1fa563b71e7a7a82b4811bbe38e484d618db223c59e37 772 kind=1 cid=clo-d064c3b91d4e3aef capc=1 argc=1 arity=66
 leaf clo-d064c3b91d4e3aef 0 "vs.core/rt-lng-bits"
 leaf clo-d064c3b91d4e3aef 1 "vs.core/num-add"
-leaf clo-d064c3b91d4e3aef 2 "vs.core/rt-scope-open-mark"
-leaf clo-d064c3b91d4e3aef 3 "vs.core/num-int"
-leaf clo-d064c3b91d4e3aef 4 "aget"
-leaf clo-d064c3b91d4e3aef 5 "vs.core/num-long"
-leaf clo-d064c3b91d4e3aef 6 "vs.core/num-ulong"
-leaf clo-d064c3b91d4e3aef 7 "vs.core/num-double"
+leaf clo-d064c3b91d4e3aef 2 "binary-ubyte"
 layout value
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

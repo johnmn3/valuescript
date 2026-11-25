@@ -1,7 +1,7 @@
 vs-record 1
 name clo-ba3b64ad3e62158a
 source vendor/eve/src/eve/vec.cljc
-span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
 module clo-ba3b64ad3e62158a clo-ba3b64ad3e62158a.wasm sha256:a53ded942ea2ffb94a076682ee65fadff1e95f82ae78217120732a4250ecdf2b 694 kind=1 cid=clo-ba3b64ad3e62158a capc=0 argc=1 arity=65
 leaf clo-ba3b64ad3e62158a 0 "\x02:sio__"
 leaf clo-ba3b64ad3e62158a 1 "vs.core/prog-h-raw-get"

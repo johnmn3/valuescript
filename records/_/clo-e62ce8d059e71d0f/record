@@ -1,7 +1,7 @@
 vs-record 1
 name clo-e62ce8d059e71d0f
 source vendor/eve/src/eve/atom.cljc
-span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
 module clo-e62ce8d059e71d0f clo-e62ce8d059e71d0f.wasm sha256:6ade306b580effd56ee9a572ff6c199f00520d4aea259764cc993898be98c4c5 1409 kind=1 cid=clo-e62ce8d059e71d0f capc=0 argc=3 arity=67
 leaf clo-e62ce8d059e71d0f 0 "\x02:vs-lay--965737891"
 leaf clo-e62ce8d059e71d0f 1 "vs.core/rt-slot-ref"

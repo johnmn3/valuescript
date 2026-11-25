@@ -1,7 +1,7 @@
 vs-record 1
 name clo-cab1b1951b792165
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-cab1b1951b792165 clo-cab1b1951b792165.wasm sha256:b14e29a4236777985e0df133bb6d05ee8e1afacf426f5c4e915764641cbafc4f 1723 kind=1 cid=clo-cab1b1951b792165 capc=0 argc=1 arity=65
 leaf clo-cab1b1951b792165 0 "\x02:v"
 leaf clo-cab1b1951b792165 1 "vs.core/prog-h-raw-get"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-12997ab525359090
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:42b4ade029e7a8814f1dfd9071acbc0bb2ff994037e797a361a1aee0fb28f050 4947
+span sha256:e47edaa6afb032a718ee6101bffe34c2e27bf165477e07bb20ec39df30f89ea3 5481
 module clo-12997ab525359090 clo-12997ab525359090.wasm sha256:1b03b8c11f09ede365c4c58c9537d006bf8e1c04a6f07f281e480842350dbf0f 480 kind=1 cid=clo-12997ab525359090 capc=1 argc=1 arity=66
 leaf clo-12997ab525359090 0 ".slab"
 leaf clo-12997ab525359090 1 "str"

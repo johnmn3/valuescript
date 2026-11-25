@@ -1,7 +1,7 @@
 vs-record 1
 name eve.list/->EveList
 source vendor/eve/src/eve/list.cljc
-span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
 order 1000000
 module fn fn.wasm sha256:389a90aacae418f7c782744ca3cc265716655b54d2b051b0cc34215a86533cea 636 kind=1 arity=66
 leaf fn 0 "eve.list/EveList--vs-shape"

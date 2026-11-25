@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b9784b462df7944c
 source vendor/eve/src/eve/map.cljc
-span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
 module clo-b9784b462df7944c clo-b9784b462df7944c.wasm sha256:9a4b88b11836c080456cbe33e91aa6551bd79a30936ff70cd857ff85a97743d9 580 kind=1 cid=clo-b9784b462df7944c capc=0 argc=1 arity=65
 leaf clo-b9784b462df7944c 0 "\x02:sio__"
 leaf clo-b9784b462df7944c 1 "vs.core/prog-h-raw-get"

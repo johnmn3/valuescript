@@ -1,7 +1,7 @@
 vs-record 1
 name clo-6768a679843b7d14
 source vendor/eve/src/eve/deftype_proto/macros.cljc
-span sha256:a7073d48d08e118c1ebacf17266666f7d35734925b61f02624aae6245de7c422 13906
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
 module clo-6768a679843b7d14 clo-6768a679843b7d14.wasm sha256:bd076818acc32af4f3aa0f2b53925e727479f1b9449ccd62aa706fde85cbff36 551 kind=1 cid=clo-6768a679843b7d14 capc=0 argc=1 arity=65
 leaf clo-6768a679843b7d14 0 "\x02:cached?"
 leaf clo-6768a679843b7d14 1 "get"

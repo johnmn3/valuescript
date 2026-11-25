@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a80c22c08bccf1e8
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-a80c22c08bccf1e8 clo-a80c22c08bccf1e8.wasm sha256:9d6fdbaf60c8e149c2985a2d4cdcd22a4d340f2403e622cf0638db1747599fd8 1966 kind=1 cid=clo-a80c22c08bccf1e8 capc=0 argc=1 arity=65
 leaf clo-a80c22c08bccf1e8 0 "\x02:vs-lay-1198488566"
 leaf clo-a80c22c08bccf1e8 1 "vs.core/rt-slot-ref"

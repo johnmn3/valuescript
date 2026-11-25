@@ -1,0 +1,85 @@
+vs-record 1
+name eve.atom/jlog-anchor-fresh!
+source vendor/eve/src/eve/atom.cljc
+span sha256:cc19958c06ff243194631db00f96fbffc86b49c4257e3e5522522d9b68c8738c 745
+module meta meta.wasm sha256:d26a3c3124e3937df026fe9e4ffaef6ec80aff77ff6d4a9586589a20ad612231 1044 kind=0
+module fn fn.wasm sha256:861057804cb3c90b43cd1709705a969462efe0185af06909a27cc92b3cea8487 6768 kind=1 arity=66
+leaf meta 0 "eve.atom/jlog-anchor-fresh!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-anchor-fresh!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Lay down a fresh ANCHOR of the root's table at the log's tail (a new log, or recovery's end): reserve, write,\x0a   force, advance. Run with no live writer (create, or under the recovery hold)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01log"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "constantly"
+leaf fn 1 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 2 "lookup-value"
+leaf fn 3 "eve.jlog/reserve!"
+leaf fn 4 "seq?"
+leaf fn 5 "seq-to-map-for-destructuring"
+leaf fn 6 "\x02:seq"
+leaf fn 7 "get"
+leaf fn 8 "eve.deftype-proto.data/ATOM_TABLE_START"
+leaf fn 9 "eve.jlog/TABLE_BYTES"
+leaf fn 10 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 11 "vs.core/rt-ptab-call3"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "\x02:mask"
+leaf fn 14 "\x02:n"
+leaf fn 15 "\x02:s"
+leaf fn 16 "eve.jlog/STATE_BASE"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "\x02:r"
+leaf fn 21 "eve.jlog/OWNER_SEALING"
+leaf fn 22 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 23 "vs.core/rt-ptab-fn"
+leaf fn 24 "apply"
+leaf fn 25 "=="
+leaf fn 26 "eve.jlog/K_ANCHOR"
+leaf fn 27 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 28 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 29 "vs.core/rt-ptab-call2"
+leaf fn 30 "\x02:nonce"
+leaf fn 31 "alength"
+leaf fn 32 "eve.jlog/body-writer"
+leaf fn 33 "nth"
+leaf fn 34 "eve.jlog/encode-record"
+leaf fn 35 "\x02:data-off"
+leaf fn 36 "eve.jlog/SLOT_BYTES"
+leaf fn 37 "eve.mem/IMemRegion--vs-t--write-bytes!"
+leaf fn 38 "vs.core/rt-drop-own"
+leaf fn 39 "vs.core/num-uint"
+leaf fn 40 "vs.core/num-long"
+leaf fn 41 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 42 "eve.jlog/H_DURABLE"
+leaf fn 43 "eve.jlog/decode-at"
+leaf fn 44 "vs.core/num-inc"
+leaf fn 45 "vs.core/num-sub"
+leaf fn 46 "vs.core/num-pos?"
+leaf fn 47 "vs.core/num-min"
+leaf fn 48 "eve.mem/sync-region!"
+leaf fn 49 "eve.mem/IMemRegion--vs-t--notify-i32!"
+leaf fn 50 "eve.jlog/H_ANCHOR"
+inline eve.jlog/advance-anchor!
+inline eve.jlog/claim-seal!
+inline eve.jlog/encode-anchor-body
+inline eve.jlog/force-through!
+inline eve.jlog/release!
+inline eve.jlog/write-slot!
+inline eve.mem/-load-i32
+inline eve.mem/-read-bytes
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

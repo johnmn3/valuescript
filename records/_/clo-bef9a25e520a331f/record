@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bef9a25e520a331f
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-bef9a25e520a331f clo-bef9a25e520a331f.wasm sha256:6e912b874e612c2da2ffa199271d2eb25f216f2459b4388f35ff7075645015f4 720 kind=1 cid=clo-bef9a25e520a331f capc=0 argc=1 arity=65
 leaf clo-bef9a25e520a331f 0 "java.lang.UnsupportedOperationException"
 leaf clo-bef9a25e520a331f 1 "eve.guard: "

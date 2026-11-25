@@ -1,9 +1,0 @@
-vs-record 1
-name clo-3312cf8cc27151ca
-source vendor/eve/src/eve/atom.cljc
-span sha256:182e05e01f469b945c2eb50d4c283616fa58c8ad473a122eb15c7eee9d403500 902
-module clo-3312cf8cc27151ca clo-3312cf8cc27151ca.wasm sha256:9d0c599fde2146ac4a99e9f2f8474f6b389ae94ad8ec1ed5b4724f7d1a5e3b77 461 kind=1 cid=clo-3312cf8cc27151ca capc=0 argc=0 arity=64
-leaf clo-3312cf8cc27151ca 0 "\x01eve.flat.freeze\x00deliver-flat"
-leaf clo-3312cf8cc27151ca 1 "requiring-resolve"
-layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

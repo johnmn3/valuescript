@@ -1,7 +1,7 @@
 vs-record 1
 name clo-4507b6881ed4f1cd
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-4507b6881ed4f1cd clo-4507b6881ed4f1cd.wasm sha256:20f13d48404dad58a971ad0ecc8ef4d93c8f0468ba438eea80f48558b0154840 544 kind=1 cid=clo-4507b6881ed4f1cd capc=0 argc=1 arity=65
 leaf clo-4507b6881ed4f1cd 0 "eve.flat.chunk/IMapSource--vs-t--mcount"
 leaf clo-4507b6881ed4f1cd 1 "lookup-value"

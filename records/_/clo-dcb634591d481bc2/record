@@ -1,0 +1,23 @@
+vs-record 1
+name clo-dcb634591d481bc2
+source vendor/eve/src/eve/tally.cljc
+span sha256:b5e3fb8f297ffb630aff939c287ffdf39c514f1ddc3f1b887b5063d12db8a7c0 375
+module clo-dcb634591d481bc2 clo-dcb634591d481bc2.wasm sha256:f1b44c3062a63d78adbf5b95d756419dafa2c265d8fd5dabd7546d4ad406d401 3811 kind=1 cid=clo-dcb634591d481bc2 capc=1 argc=2 arity=67
+leaf clo-dcb634591d481bc2 0 "eve.deftype-proto.alloc/desc-row"
+leaf clo-dcb634591d481bc2 1 "nth"
+leaf clo-dcb634591d481bc2 2 "number?"
+leaf clo-dcb634591d481bc2 3 "vs.core/num-add"
+leaf clo-dcb634591d481bc2 4 "vs.core/num-bnot"
+leaf clo-dcb634591d481bc2 5 "mmap/load-i32"
+leaf clo-dcb634591d481bc2 6 "mmap/i32"
+leaf clo-dcb634591d481bc2 7 "eve.mem/-load-i32"
+leaf clo-dcb634591d481bc2 8 "eve.tally/F_PUB"
+leaf clo-dcb634591d481bc2 9 "lookup-value"
+leaf clo-dcb634591d481bc2 10 "eve.slab-io/domains"
+leaf clo-dcb634591d481bc2 11 "deref"
+leaf clo-dcb634591d481bc2 12 "vs.core/rt-lng-bits"
+leaf clo-dcb634591d481bc2 13 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-dcb634591d481bc2 14 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-dcb634591d481bc2 15 "vs.core/num-inc"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,7 +1,7 @@
 vs-record 1
 name eve.deftype-proto.alloc/logging-sio?
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:76ed26d83375510c1008cbd72e3cae5491bfc395c9ca53b970aceb906c322b11 59
+span sha256:9928f69657fac0eb0c132c6bbcaa375b08716060d5d9bfc338071788a0a5337f 102
 module meta meta.wasm sha256:d02ab23ba57e65526ea1fc5b65b2fef15522d17e596c5289580964a10e610253 749 kind=0
 module fn fn.wasm sha256:734182cada50b2c8ade36cb50af3a2c1464d2022708e8c98d9dc88fa0330bca5 597 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/logging-sio?"

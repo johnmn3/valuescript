@@ -1,7 +1,7 @@
 vs-record 1
 name clo-dd947bcb87d245dd
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:2cd5684edfdb79810dfc5e106edbed320e708a08e58d098de7726d1a35e382e3 1215
+span sha256:178c868946008074bef17beeed00db4ad846a9b3db4107054a34389f30c95bc8 1389
 module clo-dd947bcb87d245dd clo-dd947bcb87d245dd.wasm sha256:5b2ad479a3b6be088589aca03220ef972d9c815f0c1411e946e0464a57ba3832 576 kind=1 cid=clo-dd947bcb87d245dd capc=1 argc=1 arity=66
 leaf clo-dd947bcb87d245dd 0 "nth"
 leaf clo-dd947bcb87d245dd 1 "eve.deftype-proto.vocab/rewrite-set!-forms"

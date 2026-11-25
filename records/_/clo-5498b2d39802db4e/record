@@ -1,7 +1,7 @@
 vs-record 1
 name clo-5498b2d39802db4e
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-5498b2d39802db4e clo-5498b2d39802db4e.wasm sha256:7e6dea2843c879066a75fbf81b19c3fb91e07c617139d39c3fdcca5b3939f420 488 kind=1 cid=clo-5498b2d39802db4e capc=0 argc=2 arity=66
 leaf clo-5498b2d39802db4e 0 "valAt"
 leaf clo-5498b2d39802db4e 1 "vs.interop/invoke"

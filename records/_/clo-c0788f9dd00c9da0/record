@@ -2,35 +2,7 @@ vs-record 1
 name clo-c0788f9dd00c9da0
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6d8c1db9b293823590d772d44172200607b55ef7218e1780aaa661dca630bae5 488
-module clo-c0788f9dd00c9da0 clo-c0788f9dd00c9da0.wasm sha256:955d9b18dd4208589a80e970447065699af777e8fa9cc9ab35ddbafcd923257e 8601 kind=1 cid=clo-c0788f9dd00c9da0 capc=2 argc=1 arity=67
-leaf clo-c0788f9dd00c9da0 0 "vs.core/rt-lng-bits"
-leaf clo-c0788f9dd00c9da0 1 "\x02:vs-lay--1363630886"
-leaf clo-c0788f9dd00c9da0 2 "vs.core/rt-slot-ref"
-leaf clo-c0788f9dd00c9da0 3 "\x02:b"
-leaf clo-c0788f9dd00c9da0 4 "vs.core/rt-field"
-leaf clo-c0788f9dd00c9da0 5 "vs.core/rt-scope-open-mark"
-leaf clo-c0788f9dd00c9da0 6 "vs.core/num-int"
-leaf clo-c0788f9dd00c9da0 7 "vs.core/num-double"
-leaf clo-c0788f9dd00c9da0 8 "aget"
-leaf clo-c0788f9dd00c9da0 9 "vs.core/num-long"
-leaf clo-c0788f9dd00c9da0 10 "vs.core/num-ulong"
-leaf clo-c0788f9dd00c9da0 11 "=="
-leaf clo-c0788f9dd00c9da0 12 "vs.core/num-inc"
-leaf clo-c0788f9dd00c9da0 13 "eve.flat-io/varint"
-leaf clo-c0788f9dd00c9da0 14 "nth"
-leaf clo-c0788f9dd00c9da0 15 "\x02:wide?"
-leaf clo-c0788f9dd00c9da0 16 "eve.flat.chunk/parse-column"
-leaf clo-c0788f9dd00c9da0 17 "eve.flat.chunk/col-at"
-leaf clo-c0788f9dd00c9da0 18 "vs.core/num-mul"
-leaf clo-c0788f9dd00c9da0 19 "vs.core/num-add"
-leaf clo-c0788f9dd00c9da0 20 "eve.flat-io/u32"
-leaf clo-c0788f9dd00c9da0 21 "eve.flat-io/u16"
-leaf clo-c0788f9dd00c9da0 22 "eve.flat.chunk/read-value"
-leaf clo-c0788f9dd00c9da0 23 "flat chunk: not a sequential node"
-leaf clo-c0788f9dd00c9da0 24 "\x02:tag"
-leaf clo-c0788f9dd00c9da0 25 "\x02:offset"
-leaf clo-c0788f9dd00c9da0 26 "vs.core/rt-kvmap-own"
-leaf clo-c0788f9dd00c9da0 27 "ex-info"
-leaf clo-c0788f9dd00c9da0 28 "throw-error"
+module clo-c0788f9dd00c9da0 clo-c0788f9dd00c9da0.wasm sha256:56cedef6efcc6bb6d5125d94540c29e1fa33de90d35859c868fb1fcb6e52cb9c 517 kind=1 cid=clo-c0788f9dd00c9da0 capc=2 argc=1 arity=67
+leaf clo-c0788f9dd00c9da0 0 "eve.flat.chunk/elem-at"
 layout value collection
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

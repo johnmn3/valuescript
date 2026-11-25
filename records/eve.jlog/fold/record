@@ -1,0 +1,62 @@
+vs-record 1
+name eve.jlog/fold
+source vendor/eve/src/eve/jlog.cljc
+span sha256:af4ef2195485d82e9fc55450a222ef2594ccdaf530d5a4d03838dad5dd5fa3e4 972
+module meta meta.wasm sha256:ee391b4356eb78c1747afd93b03022fff9ba181d925aee5db2ee741a117bca49 1108 kind=0
+module fn fn.wasm sha256:2e224ced4c861d8a6b00d6a2964006432c5006f4f87482af65c5f9d7582cb76e 11258 kind=1 arity=66
+leaf meta 0 "eve.jlog/fold"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fold"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[table label]: ANCHOR's atom table (a copy) with the deltas of RECS' COMMIT and NOREDO records applied in log\x0a   order \xe2\x80\x94 each the slot's new pointer and its name hash \xe2\x80\x94 and the highest label (serial) among the anchor's and\x0a   theirs. ABORT and VOID records carry no delta; an ANCHOR among RECS is a fold of what came before it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01anchor"
+leaf meta 12 "\x01recs"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.jlog/TABLE_BYTES"
+leaf fn 1 "lookup-value"
+leaf fn 2 "byte-array"
+leaf fn 3 "\x02:body"
+leaf fn 4 "get"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-double"
+leaf fn 10 "aget"
+leaf fn 11 "aset"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "seq"
+leaf fn 15 "\x02:label"
+leaf fn 16 "first"
+leaf fn 17 "eve.jlog/K_COMMIT"
+leaf fn 18 "\x02:kind"
+leaf fn 19 "=="
+leaf fn 20 "eve.jlog/K_NOREDO"
+leaf fn 21 "vs.core/num-bnot"
+leaf fn 22 "vs.core/num-bor"
+leaf fn 23 "vs.core/num-uint"
+leaf fn 24 "vs.core/num-long"
+leaf fn 25 "vs.core/num-mul"
+leaf fn 26 "vs.core/num-le"
+leaf fn 27 "vs.core/num-ubyte"
+leaf fn 28 "vs.core/rt-store!"
+leaf fn 29 "vs.core/rt-acc-set"
+leaf fn 30 "next"
+leaf fn 31 "vs.core/num-sub"
+leaf fn 32 "vs.core/num-pos?"
+inline eve.encoding/arraycopy
+inline eve.jlog/get-i32
+inline eve.jlog/put-u32!
+inline eve.jlog/serial-
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
