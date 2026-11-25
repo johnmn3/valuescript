@@ -90267,7 +90267,7 @@
      ;; (MEASURED 2026-10-25 with a bare WASI probe: 64 MiB reads whole; 127 MiB - 1 and up refuse; node reads 256 MiB
      ;; whole) — which read as `java.io.FileNotFoundException` for every file of 128 MiB or more.
      (wasm/defn- slurp0_in [path st]
-       (wasm/let [fd 0 sz 0 buf 0 got 0 s 0 n 0 big 0]
+       (wasm/let [fd 0 sz 0 buf 0 got 0 s 0 n 0 big 0 eof 0 ncap 0 nbuf 0]
          (wasm/when (wasm/zero? (kernel/string_is_string path)) (wasm/return 0))
          (wasm/set! fd (wopen_in path st))
          (wasm/when (wasm/< fd 0) (wasm/return 0))
@@ -90275,7 +90275,10 @@
            (wasm/drop (wasi_snapshot_preview1/fd_close fd))
            (wasm/return 0))
          (wasm/set! sz (wasm/i32-wrap-i64 (wasm/i64-load st :offset 32)))
-         (wasm/set! big (wasm/>u (wasm/+ sz 24) 10240))
+         (wasm/when (wasm/zero? sz)
+           (wasm/set! eof 1)
+           (wasm/set! sz 8192))
+         (wasm/set! big (wasm/if eof 0 (wasm/>u (wasm/+ sz 24) 10240)))
          (wasm/if big
            (wasm/do
              (wasm/set! s (leaf_big sz))
@@ -90285,7 +90288,16 @@
              (st_note st 120 buf (wasm/+ sz 24))))
          (wasm/block rd
            (wasm/loop rl
-             (wasm/br-if rd (wasm/>=u got sz))
+             (wasm/when (wasm/>=u got sz)
+               (wasm/br-if rd (wasm/zero? eof))
+               (wasm/when (wasm/>=u sz 1073741824) (wasm/br rd))
+               (wasm/set! ncap (wasm/shl sz 1))
+               (wasm/set! nbuf (alloc_sized (wasm/+ ncap 24)))
+               (wasm/memory-copy nbuf buf got)
+               (free_sized buf (wasm/+ sz 24))
+               (wasm/set! buf nbuf)
+               (wasm/set! sz ncap)
+               (st_note st 120 buf (wasm/+ sz 24)))
              (wasm/set! n (wasm/- sz got))
              (wasm/when (wasm/>u n 67108864) (wasm/set! n 67108864))
              (wasm/i32-store st (wasm/+ buf got))
@@ -90377,7 +90389,7 @@
          (wasm/when (wasm/< s 0) (wasm/unreachable))
          s))
      (wasm/defn- fs_read_in [path st]
-       (wasm/let [e 0 fd 0 sz 0 buf 0 got 0 s 0]
+       (wasm/let [e 0 fd 0 sz 0 buf 0 got 0 s 0 n 0 eof 0 ncap 0 nbuf 0]
          (wasm/set! e (ppath path st))
          (wasm/when e (wasm/return (cbox_i32 e)))
          (wasm/set! e
@@ -90392,13 +90404,27 @@
            (wasm/drop (wasi_snapshot_preview1/fd_close fd))
            (wasm/return (cbox_i32 e)))
          (wasm/set! sz (wasm/i32-wrap-i64 (wasm/i64-load st :offset 64)))
+         (wasm/when (wasm/zero? sz)
+           (wasm/set! eof 1)
+           (wasm/set! sz 8192))
          (wasm/set! buf (alloc_sized (wasm/+ sz 24)))
          (st_note st 120 buf (wasm/+ sz 24))
          (wasm/block rd
            (wasm/loop rl
-             (wasm/br-if rd (wasm/>=u got sz))
+             (wasm/when (wasm/>=u got sz)
+               (wasm/br-if rd (wasm/zero? eof))
+               (wasm/when (wasm/>=u sz 1073741824) (wasm/br rd))
+               (wasm/set! ncap (wasm/shl sz 1))
+               (wasm/set! nbuf (alloc_sized (wasm/+ ncap 24)))
+               (wasm/memory-copy nbuf buf got)
+               (free_sized buf (wasm/+ sz 24))
+               (wasm/set! buf nbuf)
+               (wasm/set! sz ncap)
+               (st_note st 120 buf (wasm/+ sz 24)))
+             (wasm/set! n (wasm/- sz got))
+             (wasm/when (wasm/>u n 67108864) (wasm/set! n 67108864))
              (wasm/i32-store st (wasm/+ buf got) :offset 16)
-             (wasm/i32-store st (wasm/- sz got) :offset 20)
+             (wasm/i32-store st n :offset 20)
              (wasm/set! e (wasi_snapshot_preview1/fd_read fd (wasm/+ st 16) 1 (wasm/+ st 24)))
              (wasm/when e
                (wasm/drop (wasi_snapshot_preview1/fd_close fd))
