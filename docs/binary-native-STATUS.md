@@ -293,3 +293,30 @@ last entry on `binary-finish`; it pushes nothing more here.
   (`d5616167f0773779`, `:redef`, over `fca331ac1b`'s records); logs `/home/user/bn-logs/`; round trip work
   `/home/user/bn-work/rt/`; core mint scratch `/home/user/bn-work/fp1/root`. The dev image is rebuilt from the branch's
   records by one `VS_DECOMMISSIONED_FLOW=1 BYFORM_LINK_POLICY=redef byform-link` (11 min here).
+
+
+## STATUS — 2026-11-25 18:56 ET — CP22 item 2 handed to the landing lane; §7.4 closed
+
+- **Moved:** binary-finish `0d9ff3df9b` → `519d9b89e5` (merge of C7's CP22 item 1, `claude/epic-gauss-plitax`
+  `e253ad81ad`: one eve vendor at eve `1256010b11`; records per-def by the merged sources; stamps regenerated; kernel
+  boot port re-encoded over the composed port text — census clean, parity clean, 483 records) → `fb898be4d9`
+  (merge of zealous `fe30439bfd`, clean). Both pushes verified with `git ls-remote` against the GitHub remote.
+  Records on the composed tree: **17,612 defs · stale 0 · doubled 0 · untagged 0 · unpriced 0** (records.py check,
+  rc 0), minter `e42c97f1484e4f05`.
+- **CP22 item 2 posted** to the landing lane's mailbox (cp19-updates.md on `claude/modest-franklin-h788yi` @
+  `7a906e3f01af`, read back from a fresh fetch): item 6's producer fix + the symbol class + the merges.
+- **§7.4 item 6 — fixed at the producer and proven firsthand:** the chain-arm condition in `$lk_clofill` never arms a
+  mesh-link row (source `6849928635`, kernel records `0d9ff3df9b`, re-encoded in `519d9b89e5`); probe pair image
+  `bf8dc7b6303aca9c`; the 1-line repro and `toolchain/bake.vs` compile rc 0 and validate under the fixed image
+  (repro was rc 66).
+- **eve_disk_test, stream-off, firsthand: 292 passed, 0 failed** (fixed image, vs-eve-host). Item 8 closed firsthand
+  (user-closure probe + second-builder compare: 2,792 core defs byte-identical across gen-1/gen-1′ but for minter
+  lines). Arity spot-check closed firsthand (the red lives only on the shipped pair; beware the mesh-run cache —
+  it has no builder in its key and replays cross-builder modules).
+- **Flagged judgment call:** `toolchain/eve-mint` — both lineages rewrote the same retirement rule; binary-finish's
+  narrower rule kept, named in the merge commit and the CP22 post for C7/coordinator to flip if they disagree.
+- **Running:** nothing.
+- **Next:** the landing lane lands CP22. This lane's remaining queue: item 3 (stream link resolution — scoped, not
+  convicted), item 4 (shipped front's silent rc 95 — narrowed to the builder session's exit, not convicted), the
+  vs-eve-host round trip, Round B (§7.3), §5.2 bars.
+- **Blocked:** none.
