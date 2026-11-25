@@ -4525,3 +4525,47 @@ its lane with the number.
 - vanilla 1w = 4w = cfast;
 - the shape museum against CP19's scoreboard;
 - then the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 25, 11:28 AM ET — CP20 VALIDATED on pair `9fc0e6dbd32dc463`: the landing, eve and universe minted (stale 0), the light chain, the smoke, the museum
+
+**The pair:** builder `9fc0e6dbd32dc463`, core `c62b6bb0574cd91f` (`509fd8f677`), over the frozen change list
+(`5361a24395`). It carries d3-quota, the eve re-vendor and encode.vs's two ops, and supersedes CP19's
+`ae80684997551e97`. Kernel `6cc7602c7d4de711` and runtime `cba89232d69736b6` are unchanged.
+
+**The landing, 7:17–7:25 AM ET:** byform-link 334 s VALID 17,804,327 B; unresolved callees CLEAN; byform-land 147 s;
+SYMTAB-VERIFY OK; **SPEED-GATE 5.20 s against 5.48 s, ratio 0.95, PASS**. The builder is byte-equal to the d3 probe
+pair's, whose gate read 1.04 at 2:42 AM: the same bytes, so that was run-to-run noise.
+
+**Validation (all measured here):**
+
+- **The dev image** `9fc0e6dbd32dc463-aaec06d70f125d08`: VALID; unresolved callees and the arm check CLEAN.
+- **The eve mint** (135 sources), 7:38–8:56 AM ET: `session rc 0 · 4614 s · V 3996 · E 0`.
+  - Its check read stale 6,965: the builder of record flipped, as at CP19.
+  - The universe re-mint by `9fc0e6dbd32dc463` (the 12:10 AM ruling) took **453.5 s**. The check then read **stale 0 ·
+    doubled 0**, with **no divergence**: every corpus record reproduced byte for byte. Commit `4e87a12023`.
+- **Bundle** 32,966,060 B, installed alone: L 8,872, **ran-trapped 0, E 0**.
+- **rest_flavor:** 40/40.
+- **The d3 bars:** `d3q.vs` 18,080 / 17,568 / 17,280 / 17,248 B, flat in n. tatwd_d3_bars, tatwd_u2_kernel_rows,
+  tatwd_u3_view and d2_stream_alloc each `pass=1 fail=0`.
+- **binary_disk write** under vs-eve-host: 18 ok, fails 0.
+- **Vanilla:** 1w = 4w = cfast `1c60cbb677b4f5d6`.
+- **eve_disk_test:** the known red (LOG 6:43 AM).
+- **The smoke** against CP19's pair (`/home/user/cp19base`, `ff07b47ef8`), 4 alternating rounds, warm rounds 2–4, every
+  answer agreeing: nqueen 1.05 / 0.91 / 1.02, sudoku 1.00 / 0.99 / 1.01, matmul 99–127 ms on both. **Neutral.**
+- **The shape museum** (`grok/shape-museum-z`, `--workers "1 4"`), 9:33–11:27 AM ET at load 1.0–1.5: **164 rows**,
+  [CP20-SCOREBOARD.md](CP20-SCOREBOARD.md).
+  - Against CP19's baseline, every row's hash verdict is identical.
+  - The red set is exactly CP19's, all rc 134: c22's `zipmap_big m`, `lazy_seq_deep m`, `zipmap_threshold s` and
+    `m`; and `reduce_kv m`, `fib_lazy m`, `seq_combinators m` at 1 and 4 workers.
+  - **Allocations per unit** (the bar): one probe moved more than 2%. **`keep_mapcat_remove` +3.2%** at both sizes
+    and both worker counts: s 52.97 → 54.69, m 53.57 → 55.29. It is a mapcat probe and d3-quota changes mapcat over a
+    range (`prog-h-xv-cat-range`), so d3 is the likely producer. Not attributed by a measurement here; it goes back to
+    d3's lane with the number.
+
+**CP21's list:**
+
+- the pin-leak patch, with John's D1 ruling verbatim in docs/memory-model.md beside rule 12 (coordinator 9:37 AM);
+- C7's program_runtime.vs size-0 read fix (`585e5b906` on zealous);
+- the symbol class when the binary lane merges it into zealous.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.
