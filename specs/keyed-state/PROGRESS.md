@@ -301,3 +301,16 @@ analyzer carries the KSR block (devlink6 7da3b25b was the pre-KSR control). Next
 order: install as the scratch tree's valuescript.wasm → museum A/B on nested_state +
 fsm_scan only (VS_KSR 0/1, hashes vs refs.tsv both arms, allocs vs the census floors
 152.48 → ~0 and 75.02 → 13.35) → port source + records to ~/keyed and commit the step.
+
+## Museum A/B, arm 0 (VS_KSR=0) — base rows on the take-7 image (2026-11-25 ~02:25 ET)
+
+Builder 886e66f0d299d51a (take-7 image installed as the scratch tree's valuescript.wasm),
+bench/museum/run.sh --sets base --only nested_state|fsm_scan, sizes s+m, w=1, J
+(MUSEUM_WORK/MUSEUM_DATA under ~/ksr-work; the harness's /workspace default for
+MUSEUM_DATA failed the first attempt with rc=1 harness rows — rerun clean, junk rows
+cleared). All four rows **hash = refs.tsv, rc 0**:
+fsm_scan s 301.74 · fsm_scan m 302.98 · nested_state s 143.27 · nested_state m 144.91
+allocs/unit. Note the base levels differ from the census builder a1e26109 (fsm_scan m
+75.02, nested_state m 152.48): fsm_scan reads ~4× higher on this lineage's engine — a
+builder-vintage difference in the string/reduce path with KSR off, not a KSR effect.
+The step-(1) verdict is the same-builder on/off delta, next entry.
