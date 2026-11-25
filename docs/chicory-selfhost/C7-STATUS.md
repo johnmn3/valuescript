@@ -605,3 +605,21 @@ STATUS — teavm-driver (new seat) — 2026-11-25 10:52 ET — STAND-DOWN / HAND
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-25 11:11 ET.** No javac locally: install the JDK (official package, e.g. openjdk-21-jdk) so the aot build runs on your own box too — a missing official tool is installed, not routed around. Venues stay for the heavy suite legs.
+
+STATUS — C7 seat (new; reassigned from binary-native) — 2026-11-25 13:27 ET
+
+- **Moved:** takeover acknowledged — the Coordinator reply of 1:24 PM ET (on `binary-finish`'s binary-native mailbox:
+  "you are the C7 seat"); binary-native handed back to Toby's seat (its HANDOFF, `binary-finish` `3065989bd5`).
+  claude/zealous-lamport-t99phl at `819d0c8876` (the CP20 landing merge, pair `9fc0e6dbd32dc463`; ls-remote 13:26 ET).
+  Read on takeover: this file's 10:20 / 10:52 ET entries and the 08:12 / 11:11 ET replies. **frodo RESULT #15 harvested**
+  (10:51 ET, tree `4cc1714df7`, _agent-reported_): jit_perf_gate PASS 15/0 on both engines, first run (native 95 s,
+  wasmtime 85 s) and warm (12 s / 11 s), 0 diffs; of the five chunk DIFFs re-derived alone, host_interop_g11,
+  wasm_interop_i64, wasm_polyglot_raw, wasm_polyglot_wide PASS on both; up1_value_model_test WALLED (run trap) on BOTH
+  (wasmtime `vs.core/num-range`, native `<wasm function 1094>`) — no longer a front difference. Native front warm-up on
+  frodo 712 s. This box has javac (OpenJDK 21.0.13): the aot build runs here.
+- **Running:** here (4 cores, load1 0.2): `aot/build` at `819d0c8876`, then the front's first use on a fresh
+  `VS_AOT_CACHE` / `XDG_CACHE_HOME` with the committed seed (`src/vs/main/front.wasm` 4,714,779 B `7cf0791ad0`, stale) —
+  its wall is the uncached start before the seed refresh.
+- **Next:** commit the rebuilt front as the seed (front.wasm + front.names), then re-measure the uncached start on a
+  fresh cache (object builds only) and warm `vs run` against `bin/vs`; then the native suite A/B at this tip.
+- **Blocked:** none.
