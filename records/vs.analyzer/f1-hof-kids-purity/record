@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/f1-hof-kids-purity
+source src/vs/analyzer.vs
+span sha256:a975e1bb6412479bcaee2e40232fc1681d70fb565560d8874a978482e1cf19e5 344
+module fn fn.wasm sha256:60bddc24e2bfd75e178f3c92727d50ee2bae809d8d6cbe6861b2afba9ba4808b 962 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/f1-hof-data-from"
+leaf fn 2 "pure"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/f1-arg-purity"
+leaf fn 5 "vs.analyzer/f1-purity"
+leaf fn 6 "vs.macros/purity-join"
+leaf fn 7 "impure"
+leaf fn 8 "values-equal"
+inline vs.analyzer/f1-join
+layout value
+minter 0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

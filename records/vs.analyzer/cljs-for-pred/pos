@@ -16,8 +16,6 @@ b0+392 2 4 18 4 91 vs.analyzer/accumulator-3
 b0+394 2 4 67 4 84 vs.analyzer/accumulator-1
 b0+404 2 4 54 4 85
 b0+408 2 4 18 4 91 vs.analyzer/accumulator-3
-b0+410 2 -56 105 -56 129 vs.analyzer/cljs-required-count
-b0+426 2 4 18 4 91 vs.analyzer/accumulator-3
 b0+432 2 4 7 4 92
 b0+444 2 3 5 10 36
 b0+445 2 5 15 5 30

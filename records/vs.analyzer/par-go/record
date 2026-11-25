@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/par-go
+source src/vs/analyzer.vs
+span sha256:84e8579da64950483579254b5a77b45b14cf30c060c76385f93edaaaa9e3bf40 448
+module fn fn.wasm sha256:d6d725e2273fd38655a4437201ecc731d3a57da40ad1cce93b952f25899329dd 886 kind=1
+leaf fn 0 "if"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "prog-h-worker?"
+leaf fn 3 "vs.core"
+leaf fn 4 "vs.analyzer/accumulator-1"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "<"
+leaf fn 7 "prog--available-processors--0"
+leaf fn 8 "vs.analyzer/accumulator-3"
+leaf fn 9 "prog-h-fold-counted?"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "count"
+leaf fn 12 "clojure.core"
+leaf fn 13 "vs.analyzer/accumulator-4"
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-s
+inline vs.analyzer/par-v
+layout none
+minter 0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

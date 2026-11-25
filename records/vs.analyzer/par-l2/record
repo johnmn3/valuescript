@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/par-l2
+source src/vs/analyzer.vs
+span sha256:f83e8171293079ef3ab9fe993c9e2d8716a6ce29ba0ef2c588c75590858858b4 51
+module fn fn.wasm sha256:ce1fe0e4f4440665c9fe50b254eb098b301310b2f2e42ee9f3b1314742fe4a09 389 kind=1
+leaf fn 0 "vs.analyzer/accumulator-2"
+leaf fn 1 "vs.analyzer/make-list"
+layout none
+minter 0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

@@ -35,9 +35,15 @@ b0+1665 2 11 42 11 117 vs.analyzer/accumulator-1
 b0+1677 2 11 27 12 60 vs.analyzer/__vs-jsConcat
 b0+1679 2 12 42 12 59 vs.analyzer/form-slice
 b0+2070 2 11 27 12 60 vs.analyzer/__vs-jsConcat
+b0+2435 2 -78 74 -78 91
+b0+2450 2 11 27 12 60 vs.analyzer/__vs-jsConcat
+b0+2451 2 -78 56 -78 108 vs.analyzer/vs-analyze-child
+b0+2506 2 11 27 12 60 vs.analyzer/__vs-jsConcat
 b0+2556 2 11 16 12 61
 b0+2560 2 10 14 13 91
 b0+2561 2 13 62 13 85
+b0+2565 2 -53 48 -53 63
+b0+2572 2 13 62 13 85
 b0+2584 2 13 42 13 88
 b0+2590 2 13 27 13 89 vs.analyzer/accumulator-1
 b0+2602 2 13 16 13 90
@@ -67,13 +73,23 @@ b0+3222 2 19 61 19 122
 b0+3226 2 19 46 19 127 vs.analyzer/accumulator-2
 b0+3244 2 19 31 20 63 vs.analyzer/__vs-jsConcat
 b0+3246 2 20 46 20 62 vs.analyzer/form-slice
+b0+3542 2 -77 65 -77 82
+b0+3548 2 -71 44 -71 61
+b0+3567 2 -77 65 -77 82
+b0+3597 2 20 46 20 62 vs.analyzer/form-slice
 b0+3637 2 19 31 20 63 vs.analyzer/__vs-jsConcat
-b0+3871 2 -50 81 -50 96
-b0+3874 2 19 31 20 63 vs.analyzer/__vs-jsConcat
-b0+3876 2 -50 58 -50 111
-b0+3880 2 19 31 20 63 vs.analyzer/__vs-jsConcat
-b0+3895 2 -51 76 -51 128 vs.analyzer/vs-analyze-child
-b0+4112 2 19 31 20 63 vs.analyzer/__vs-jsConcat
+b0+3707 2 -54 63 -54 78
+b0+3719 2 19 31 20 63 vs.analyzer/__vs-jsConcat
+b0+3777 2 -54 59 -54 138
+b0+3780 2 19 31 20 63 vs.analyzer/__vs-jsConcat
+b0+3790 2 -52 115 -52 151 vs.analyzer/vs-analyze-child
+b0+3794 2 19 31 20 63 vs.analyzer/__vs-jsConcat
+b0+3880 2 -69 58 -69 110 vs.analyzer/vs-analyze-child
+b0+3882 2 19 31 20 63 vs.analyzer/__vs-jsConcat
+b0+3884 2 -79 75 -79 93
+b0+3892 2 19 31 20 63 vs.analyzer/__vs-jsConcat
+b0+3971 2 -52 39 -50 112
+b0+3977 2 19 31 20 63 vs.analyzer/__vs-jsConcat
 b0+4123 2 19 20 20 64
 b0+4127 2 18 18 21 101
 b0+4128 2 21 61 21 93
@@ -86,4 +102,5 @@ b0+4183 2 18 18 21 101
 b0+4184 2 16 9 21 103
 b0+4206 2 15 7 22 13
 b0+4218 2 14 5 22 14
-b0+4219 0 0 0 0 0
+b0+4219 2 -52 77 -52 152
+b0+4223 0 0 0 0 0

@@ -1,0 +1,31 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 11 2 23 vs.analyzer/par-s
+b0+21 2 2 3 8 33 vs.analyzer/par-l4
+b0+23 2 2 50 2 74 vs.analyzer/par-v
+b0+31 2 2 35 2 75
+b0+35 2 -4 52 -4 68
+b0+39 2 2 3 8 33 vs.analyzer/par-l4
+b0+41 2 4 19 4 31 vs.analyzer/par-s
+b0+51 2 4 11 8 32 vs.analyzer/par-l4
+b0+53 2 4 40 4 51 vs.analyzer/par-s
+b0+63 2 4 32 4 122 vs.analyzer/par-l3
+b0+65 2 4 78 4 117 vs.analyzer/par-v
+b0+73 2 -7 19 -7 35
+b0+77 2 4 52 4 119
+b0+81 2 4 32 4 122 vs.analyzer/par-l3
+b0+99 2 4 11 8 32 vs.analyzer/par-l4
+b0+101 2 6 27 6 39 vs.analyzer/par-s
+b0+111 2 6 19 8 31 vs.analyzer/par-l4
+b0+113 2 6 48 6 78 vs.analyzer/par-v
+b0+121 2 6 40 6 82 vs.analyzer/par-l2
+b0+135 2 6 19 8 31 vs.analyzer/par-l4
+b0+137 2 7 35 7 46 vs.analyzer/par-s
+b0+147 2 7 27 7 78 vs.analyzer/par-l3
+b0+149 2 -12 7 -12 51 vs.analyzer/par-c
+b0+157 2 7 50 7 77 vs.analyzer/par-l2
+b0+171 2 7 27 7 78 vs.analyzer/par-l3
+b0+187 2 6 19 8 31 vs.analyzer/par-l4
+b0+207 2 4 11 8 32 vs.analyzer/par-l4
+b0+227 2 2 3 8 33 vs.analyzer/par-l4
+b0+247 0 0 0 0 0

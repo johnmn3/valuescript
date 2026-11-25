@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/f1-hof-data-from
+source src/vs/analyzer.vs
+span sha256:392d6e0245acc6cf1fe06eaa185344edb56e355e9aa304c19801e2911e8a702d 552
+module fn fn.wasm sha256:e618828e04321a226a1d719ea779a7bd97a1449831bfdb8de9332c4099c44579 3301 kind=1
+leaf fn 0 "map"
+leaf fn 1 "values-equal"
+leaf fn 2 "mapv"
+leaf fn 3 "filter"
+leaf fn 4 "filterv"
+leaf fn 5 "remove"
+leaf fn 6 "keep"
+leaf fn 7 "mapcat"
+leaf fn 8 "map-indexed"
+leaf fn 9 "keep-indexed"
+leaf fn 10 "reduce"
+leaf fn 11 "reduce-kv"
+leaf fn 12 "some"
+leaf fn 13 "every?"
+leaf fn 14 "not-any?"
+leaf fn 15 "not-every?"
+leaf fn 16 "sort-by"
+leaf fn 17 "group-by"
+leaf fn 18 "partition-by"
+leaf fn 19 "take-while"
+leaf fn 20 "drop-while"
+leaf fn 21 "run!"
+leaf fn 22 "apply"
+leaf fn 23 "transduce"
+leaf fn 24 "into"
+leaf fn 25 "sequence"
+leaf fn 26 "sort"
+layout value
+minter 0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

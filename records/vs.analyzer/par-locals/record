@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/par-locals
+source src/vs/analyzer.vs
+span sha256:259d1756ca14179875f9a7036986cf6b8fccf3ce9f6ec9afd612737ce0748cfe 185
+module fn fn.wasm sha256:02b8330f76299c84587fbba559a1dbcfc599b4862f686516b896ce73fa3442a2 750 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-acc-from
+layout value
+minter 0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

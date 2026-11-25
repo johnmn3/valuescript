@@ -8,4 +8,4 @@ leaf fn 1 "macros"
 leaf fn 2 "get"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778
+minter 0b6d8199064bddd5198bca587a514f1fbe91c5119894c7a4e50077c4a0f49778 cutoff=0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

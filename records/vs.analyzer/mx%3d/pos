@@ -3,6 +3,8 @@ vs-pos 1 relative
 b0+23 2 3 5 3 21 vs.analyzer/mx-seq-form?
 b0+262 2 2 3 11 19 cond
 b0+264 2 3 27 3 43 vs.analyzer/mx-seq-form?
+b0+386 2 -94 67 -94 89
+b0+422 2 3 27 3 43 vs.analyzer/mx-seq-form?
 b0+423 2 3 22 3 60 and
 b0+425 2 -11 9 -11 29
 b0+507 2 3 22 3 60 and

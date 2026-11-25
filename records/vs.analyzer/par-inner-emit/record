@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/par-inner-emit
+source src/vs/analyzer.vs
+span sha256:bf3c622a35b4aea185f7fb424bbc7ce5e70d34afc23af7209e2cdb39103d5c05 192
+module fn fn.wasm sha256:18c20bdb85d69ffebb1d3b85c87d3c602aa44c236086f81bdaf07d6e92b80dc0 486 kind=1
+leaf fn 0 "vs.analyzer/par-inner"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/f1-emit"
+layout none
+minter 0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

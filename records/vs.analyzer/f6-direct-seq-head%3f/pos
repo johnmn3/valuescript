@@ -2,9 +2,9 @@
 vs-pos 1 relative
 b0+11 2 2 7 2 40
 b0+23 2 2 3 4 82 or
-b0+25 2 -86 21 -86 36 vs.analyzer/f1-acc-from
+b0+25 2 -85 17 -85 38 vs.analyzer/f1-acc-from
 b0+112 2 2 41 2 77
-b0+124 2 -86 21 -86 36 vs.analyzer/f1-acc-from
+b0+124 2 -85 17 -85 38 vs.analyzer/f1-acc-from
 b0+213 2 2 78 2 114
 b0+225 2 -10 24 -7 31
 b0+314 2 3 7 3 41
@@ -19,5 +19,5 @@ b0+629 2 -14 11 -14 28
 b0+718 2 4 47 4 81
 b0+730 2 -14 11 -14 28
 b0+734 2 -10 24 -7 31
-b0+735 2 -86 21 -86 36 vs.analyzer/f1-acc-from
+b0+735 2 -85 17 -85 38 vs.analyzer/f1-acc-from
 b0+737 0 0 0 0 0

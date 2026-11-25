@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/par-chain
+source src/vs/analyzer.vs
+span sha256:7db3d763975966eacc6cd3e82d57e50575a13a16986eff9cd736af6dac6567e4 174
+module fn fn.wasm sha256:66f980ec4d0fe553696f802ce9a339fc5e6bcbc3100dc33d67342f534e4a3225 822 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "clojure.core"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "vs.analyzer/accumulator-3"
+leaf fn 5 "vs.analyzer/make-list"
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l3
+layout value
+minter 0d10843839ce868ce4de8755d10ff70982fed90c03ef4278ad984170f0ea4199

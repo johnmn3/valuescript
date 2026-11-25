@@ -105,7 +105,7 @@ b0+3373 2 2 3 44 69
 b0+3375 2 38 40 38 62
 b0+3381 2 38 25 40 49 vs.analyzer/accumulator-3
 b0+3383 2 39 96 39 119 vs.analyzer/cljs-core-sym
-b0+3391 2 39 81 39 125 vs.analyzer/accumulator-2
+b0+3391 2 -105 49 -105 63 vs.analyzer/accumulator-2
 b0+3409 2 39 70 39 126
 b0+3413 2 39 53 39 127 vs.analyzer/accumulator-2
 b0+3431 2 39 40 39 128
