@@ -296,3 +296,24 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** `records.py check` (stale 0); commit the records; the bundle and install again; step 3 again; the shape
   museum (worktree `/home/user/museum` at `grok/shape-museum-z` `53d6798601`, 68 probes, `--workers "1 4"`).
 - **Blocked:** none.
+
+## Nov 25, 12:31 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `db3a632592` (git ls-remote): `db3a632592`, the eve family and the universe
+  minted by `ae806849`. No new coordinator reply.
+- **Universe mint (measured here):** 13 files, jobs 4, 12:18–12:24 AM ET at load 0.6–4.0; **wall 395.6 s**; every file E 0.
+  - `records.py check`: definitions 17194 · **stale 0 · doubled 0** · minter `ae80684997551e97` 13,577.
+  - `diverged a1e26109/ae80684997551e97`: 17 vs.core records reproduce differently under the new builder (e.g.
+    `-host-method-call-5`, `char-index-of`, `prog-h-type-object`), the pair's emitter changes.
+  - The prices.tsv receipt goes in with the LOG entry it cites.
+- **On the re-minted tree (measured here):**
+  - the bundle is byte-identical (36,955,490 B);
+  - install alone: rc 0, L 8,452, **ran-trapped 0, E 0** (12:27 AM, load 1.3);
+  - step 3 again: **40/40** (158 s, 12:30 AM, load 1.9).
+  - Steps 4 and 5 stand: `db3a632592` changes only `records/`, so no pair file moved.
+- **Running:** the shape museum, `bench/museum/run.sh /home/user/cp19 --workers "1 4" --fg` (worktree
+  `/home/user/museum` at `grok/shape-museum-z` `53d6798601`), started 12:30 AM ET at load 1.5. The previous builder's
+  full run took 78 min.
+- **Next:** the SCOREBOARD beside the LOG entry; report any trap or hash mismatch other than c22's known zipmap and
+  lazy-chain reds; the LOG entry and the prices.tsv receipt; commit; merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
