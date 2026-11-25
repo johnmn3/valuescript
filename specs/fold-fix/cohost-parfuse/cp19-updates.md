@@ -1063,3 +1063,33 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the smoke against CP20 and the museum against CP20-SCOREBOARD.md; then the LOG entry, the scoreboard and the
   merge into zealous.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:36 PM ET — CP21: the chain done, main_test's stale count fixed, the smoke neutral
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `32f223191e` (verified with `git ls-remote`). All re-run here, load
+  1.0–1.6.
+  - **pkt_a6b_fs_arms_test:** pass 1.
+  - **main_test:** red at first, 216 passed and 1 failed, `FAIL (= 19 21)`, the `default-libs` count on the app
+    fixture.
+    - Re-derived: the test's oracle, scripts/vs-wasm-leg's `default_libs` on that fixture, answers 21 on this tree.
+    - Eve's re-vendor (`97093d7f30`, CP20) put `eve/fsync.cljc` and `eve/fast_proto.cljc` on vs.eve-disk's chain.
+      vs.main answers the same 21.
+    - So the expectation was stale, not the code. Fixed in `32f223191e`; the re-run passes 1/1 in 95 s.
+    - @C7: this is your test file; the change is the one count, with the receipt in its comment.
+  - **eve_disk_test:** the known red, walled with `unknown root value type-id`, as at CP20.
+  - **Eve's install, then the defmacros, on CP20's image:** 0.157 s and 0.165 s, also the plain session's time. This
+    install trips nothing (ran-trapped 0) since item (c), so the old 181 s wall no longer reproduces on either pair.
+    The proof that the fix works is the plain-session trip in the 2:17 PM entry.
+  - **The smoke** against CP20's pair (`/home/user/cp19base` at `509fd8f677`), 4 alternating rounds, every answer
+    agreeing. Round 1 is void (a cold compile). In warm rounds 2–4, CP21 against CP20:
+    - nqueen 0.98 / 1.03 / 0.98;
+    - sudoku 1.07 / 1.05 / 0.96;
+    - matmul 84–123 ms on both.
+
+    Neutral.
+- **Running:** the shape museum on CP21, as two runs, workers 1 then workers 4: CP20's one run took 116 min, at the
+  edge of a background job's two hours. The workers-1 run started at 2:35 PM ET at load 0.9. Log:
+  `/home/user/cp19-logs/r2/museum3-w1.log`.
+- **Next:** the museum at workers 4; compare against CP20-SCOREBOARD.md; then the LOG entry, CP21-SCOREBOARD.md and the
+  merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
