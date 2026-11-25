@@ -873,3 +873,34 @@ STATUS — C7 seat — 2026-11-25 16:50 ET
   between its chunk clones); frodo chunk 4.
 - **Next:** the jit perf gate's verdict; then the run cache; the eve dom-proxy / OPFS unit waits on John's order.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:12 ET — jit perf gate CLOSED; the eve DOM / OPFS unit ordered and frozen
+
+- **Moved:** claude/zealous-lamport-t99phl `7a49293a2a` → this entry (ls-remote below); no new Coordinator reply.
+- **jit perf gate — CLOSED, MEASURED here on CP21:** `vs test -v test/vs/jit_perf_gate_test.vs` **PASS 15/0 native (61 s)
+  and PASS 15/0 `bin/vs` (76 s)**, first runs. **Run cache:** warm native `vs run` 0.34 s (this seat's refusal cache and
+  kept digest on b7a7e549c1's run cache; `bin/vs` 0.03-0.04 s) — the front's own start (~0.15 s in vs-load) is what is
+  left, named.
+- **John's order (16:5x-17:1x ET, to this seat):** "We need to replace VS's impl with eve's impl … in a way that follows
+  how we do it everywhere else … We don't want to maintain 2 impls accidentally." Decided with him: a HEADLESS screen
+  in eve (a page-less executor every host's tests use; VS's shadow DOM deleted), and the adapters written on eve's
+  `claude/zealous-lamport-t99phl`, then VS re-vendors.
+- **THE UNIT — change list, frozen before code (rule 22).** The pattern followed is eve's own (`adapters/<feature>/<host>`;
+  VS's `adapters/http/vs` over vs.host's fetch is the model):
+  eve (`claude/zealous-lamport-t99phl`):
+  1. `eve.dom.codec` `.cljs` → `.cljc` (one codec, compiled by cljs and by VS) — no format change.
+  2. `adapters/dom/vs/src/eve/dom/proxy.vs` — the worker side for a wasm guest at eve.dom.proxy's seam: handles, queued
+     writes flushed per frame, synchronous answers, callback ids; frames over the guest's fd 1 / answers on fd 0.
+  3. a headless executor in eve.dom (`eve.dom.screen`'s op set over an in-memory document) for page-less hosts and tests.
+  4. `adapters/opfs/vs` — VS's file ops (`vs.host` opfs-read/-write/-delete/-list) over eve.opfs's io worker request.
+  5. `hosts.edn` `:vs` row: the new roots.
+  VS (this branch, after the re-vendor):
+  6. `vs.dom` over eve.dom (its four consumers — reagami, replicant, inspect/dashboard, reagami_test — keep their API;
+     `document` / `window` are eve proxies); the shadow DOM deleted.
+  7. `term/hosts/browser/dom.js`: the JSON framing, the px* executor and the opfs family deleted; the page runs
+     eve.dom.screen / eve.dom.app and eve.opfs's mount; `worker.js` moves bytes between the guest's fds and eve's slot.
+  8. Tests named by the change: reagami_test (headless), the inspect dashboard compile + a page load in a browser venue,
+     eve's dom / opfs tests on the browser venue unchanged.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** read eve.dom.{codec,proxy,screen,app} and eve.opfs in full; then items 1-5 on eve, 6-8 here.
+- **Blocked:** none.
