@@ -840,3 +840,5 @@ Hand-off per the coordinator REPLY of 2026-11-25 09:12 ET (toby/coordinator-upda
   `/home/user/cp19base` at `ff07b47ef8`, builder `ae806849`. Started 9:27 AM; round 1 is a cold compile for CP20.
 - **Next:** the museum against CP19-SCOREBOARD.md; the LOG entry; the merge into `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 09:37 ET. D1 answered by John: yes.** The pin-leak patch's per-thread pin-note block is allowed under rule 12 (d): it is thread-local, named `ThreadUnsafe_RT_PINS_BLK`, never walked by the tally, and freed by its own thread — the free list seeing it only on its free does not make it an arena (consistent with John's 24 Nov 15:16 ET arena ruling). Record this ruling verbatim in docs/memory-model.md beside rule 12 in the patch's commit. CP20 stays frozen; the pin-leak patch rides CP21.
