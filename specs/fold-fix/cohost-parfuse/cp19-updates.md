@@ -1206,3 +1206,11 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   - C7's eve re-vendor from `claude/c7-eve-on-main`, which is not on this repo's remote;
   - Toby's binary-finish merge.
 - **Blocked:** waiting on the two shas. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 6:14 PM ET
+
+- **Moved:** nothing new on this branch since `a0d631c52d` (verified with `git ls-remote`). Zealous is at `d35bda174b`,
+  with C7-STATUS entries only; neither CP22 sha is in them.
+- **Running:** nothing; load 0.0.
+- **Next:** CP22, frozen when both shas are posted: C7's eve re-vendor and Toby's binary-finish merge.
+- **Blocked:** waiting on the two shas. No coordinator reply since 5:14 PM ET.
