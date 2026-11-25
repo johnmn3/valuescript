@@ -100,3 +100,44 @@ allocations in its categories. Proceed to design against SBV's analyzer forms.
   apparent result, 255 allocs, was VOID — a concatenated file's last #museum line);
   rewritten as single files, byte-verified, rerun clean. Discriminator: file sizes +
   per-file ns count + variant/original hash equality.
+
+## Design (2026-11-24)
+
+A source→source rewrite in src/vs/analyzer.vs (the `ksr-*` forms), mirroring SBV's shape
+(the `sbv-*` forms on grok/static-binding-vecs-z — that code is not on this lineage yet, so
+KSR is written fresh here, not layered on it). Switch `VS_KSR`, read once like `f5-on?`,
+served in scripts/mesh-fast GUEST_SWITCHES. `VS_KSR=0` turns every rewrite off. No core
+rem/quot in the ksr-* forms (SBV's two failed landings: the analyzer image does not resolve
+them).
+
+**Sites.** A loop or reduce whose state is a map/record with a statically known key set:
+- init is a literal map (nested literal maps flatten recursively: `{:scores {:a :b}}` →
+  slots `scores__a`, `scores__b`), or a `(->Record …)` / `(map->Record …)` whose defrecord
+  is defined in the same namespace (key set = its fields);
+- the step is either the loop body itself, or a named same-namespace fn used ONLY at this
+  site (never referenced as a value, never called from elsewhere). The step fn's body is
+  inlined at the site with its state parameter replaced by the slots; a step fn whose
+  return is immediately destructured (record_bodies' `[a2 b2]`) is seen through when the
+  returned vector's elements are assoc/->Record expressions over the state params.
+
+**Rewrite.** State bindings become one slot local per key. Inside the step body:
+`(:k s)` / `(get s :k)` / param destructuring `{:keys […]}` read slots; `(assoc s :k v …)`,
+`(update s :k f …)`, `(assoc-in s [:k…] v)`, `(update-in s [:k…] f …)` over literal key
+paths become slot assignments, sequenced through a let so Clojure's evaluation order and
+cond->'s pre-step test reads hold exactly. Recur/reduce-step returns pass the slots as
+separate values. The map materializes only where the state escapes: a known-key get at the
+exit reads the slot; returning or passing the state itself builds the map/record once.
+
+**Bail (keep the original form) on anything unseen:** the state passed as a value to any
+call, seq/keys/vals/count/merge/dissoc over it, assoc with a non-literal key or a key
+outside the known set (for records: an assoc key outside the fields would land in the
+extmap), the step fn referenced as a value or called from another site, a non-literal init,
+a recur/return shape the walk doesn't read (the tail walk covers do/let/if/when/cond/cond->
+/case, as SBV's does).
+
+**Implementation order** (each step proven on its probes before the next): (1) reduce +
+named step fn + literal-map init (nested_state, fsm_scan); (2) loop + named step fn
+(bank_sim, map_loop_state); (3) defrecord init via ->Record (record_reduce); (4) two-record
+step with vector destructure at the call site (record_bodies). Developed on the fast loop
+only (docs/procedure.md §1); correctness before speed: each probe's output byte-identical
+VS_KSR on/off, then the museum bar.
