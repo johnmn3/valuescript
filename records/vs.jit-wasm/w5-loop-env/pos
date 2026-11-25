@@ -7,8 +7,12 @@ b0+273 2 4 11 4 19
 b0+279 2 4 7 4 89
 b0+281 2 4 27 4 34
 b0+293 2 4 35 4 85
-b0+295 2 4 49 4 70 vs.jit-wasm/ir-bind-slot
+b0+295 2 -2 39 -2 67 vs.jit-wasm/ir-bind-slot
 b0+351 2 4 71 4 84 vs.jit-wasm/-vnth
+b0+983 2 -30 62 -30 77 vs.jit-wasm/-vconj
+b0+987 2 4 71 4 84 vs.jit-wasm/-vnth
+b0+1222 2 -3 89 -3 108
+b0+1277 2 4 71 4 84 vs.jit-wasm/-vnth
 b0+1278 2 4 35 4 85
 b0+1282 2 4 7 4 89
 b0+1316 2 3 5 4 90

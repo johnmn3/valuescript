@@ -15798,9 +15798,10 @@
 (defn -w1istr [node]
   (let [k (ir-get node "kind")
         s (-u5-w1-text k (-u5-strget (ir-get node "value")))]
-    ;; QSYM (program_runtime.vs $irlitq): kind 4 with valueHi 1 is a quoted symbol's leaf — never marked, so the linked
-    ;; program's leg!intern interns it back to the symbol, not a fresh TXT1 leaf
-    (if (and (= k 4) (= (ir-get node "valueHi") 1))
+    ;; a 0x01-led kind-4 literal is marked only as a TEXT (QTXT, valueHi 2: program_runtime.vs $irlitstr read the TXT1
+    ;; word before interning); a symbol (QSYM, $irlitq) or a private 0x01 leaf (0x01"va"+name) is a name, never marked, so
+    ;; the linked program's leg!intern interns it back, not a fresh TXT1 leaf
+    (if (and (= k 4) (not (= (ir-get node "valueHi") 2)) (not (nil? s)) (> (count s) 0) (vs.core/rt-str-byte? s 0 1))
       (wasm-intern-str s)
       (wasm-intern-str (-w1-lit-mark k s)))))
 ;; ir-get-field: the field offset an ir-get call names -- 24 "internId" ("args" is not folded: see -u5-irget-field-for)

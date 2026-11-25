@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 15 2 30 vs.jit-wasm/w8j-number?
-b0+244 2 -214 29 -214 61
+b0+244 2 -157 1 -36 25 defn
 b0+246 2 -6 34 -6 44 vs.jit-wasm/ir-count
 b0+396 2 -25 17 -25 35
 b0+880 2 -6 34 -6 44 vs.jit-wasm/ir-count
-b0+881 2 -214 29 -214 61
+b0+881 2 -157 1 -36 25 defn
 b0+885 2 2 3 8 31
 b0+887 2 3 9 3 16
 b0+892 2 -21 18 -21 34 vs.jit-wasm/ir-call-argc

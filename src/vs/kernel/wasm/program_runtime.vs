@@ -6056,8 +6056,11 @@
          (wasm/set! b (wasm/i64-reinterpret-f64 (k7_f64of v)))
          (irlit (wasm/i32-wrap-i64 b) 6 (wasm/i32-wrap-i64 (wasm/shr-u b 32)))))
      ;; irLitString [s] and irJsStarTemplate [template]: internString(s) -> LIT_STRING
+     ;; valueHi 2 (QTXT) when v is a TXT1 text: the one 0x01-led string literal $lit_mark escapes. The intern table is
+     ;; content-addressed, so the mark is read HERE, at the producer, before intern_leaf answers the bytes' one leaf; every
+     ;; other 0x01-led kind-4 literal (a symbol, a rest arm's private 0x01"va" leaf, …) is a name and stays as it is
      (wasm/defn irlitstr [v]
-       (irlit (intern_leaf v) 4 0))
+       (irlit (intern_leaf v) 4 (wasm/if (txt1p v) 2 0)))
      ;; irLitKw [kw]: core-intern(":" ns "/" name) -> LIT_KW
      (wasm/defn irlitkw [v]
        (blk_guard v)
@@ -20075,9 +20078,14 @@
          (wasm/set! v (uzp node))
          (wasm/set! k (uzp (irget v (bake/kind))))
          (wasm/set! s (strget (irget v (bake/value))))
-         ;; QSYM ($irlitq): a quoted symbol's leaf, never marked — leg!intern's no-mark arm interns it back to the symbol
-         (wasm/when (wasm/bit-and (wasm/= k 4) (wasm/= (uzp (irget v (bake/valueHi))) 1))
-           (wasm/when s (wasm/return (strid s))))
+         ;; a 0x01-led kind-4 literal is escaped only as a TEXT (QTXT, valueHi 2, $irlitstr): a symbol (QSYM, $irlitq) or a
+         ;; private 0x01 leaf (the rest arm's 0x01"va"+name, $va_leaf) is a NAME — leg!intern's no-mark arm interns it back.
+         ;; MEASURED on gen-1 img 97b02757: `(def f (fn ([& a] …)))` RUN-TRIPs (its "\x03\x01va…" leaf a fresh TXT1 text), so
+         ;; every `(defmacro m [& args] …)` answered `Wrong number of args` (eve.host's defcore, extend-default)
+         (wasm/when (wasm/bit-and (wasm/= k 4) (wasm/not= (uzp (irget v (bake/valueHi))) 2))
+           (wasm/when s
+             (wasm/when (wasm/> (kernel/string_length s) 0)
+               (wasm/when (wasm/= (pg_string_byte_at s 0) 1) (wasm/return (strid s))))))
          (wasm/when (wasm/zero? s)
            (wasm/when (wasm/= k 5)
              (wasm/return (strid (lit_mark k (u5_lit_unknown)))))

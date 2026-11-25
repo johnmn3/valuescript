@@ -4,18 +4,18 @@ b0+11 2 2 12 2 34
 b0+19 2 -45 44 -45 63
 b0+21 2 3 22 3 39 vs.jit-wasm/ir-if-test
 b0+29 2 3 5 3 44 vs.jit-wasm/w5-emit-test
-b0+64 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+64 2 -45 44 -45 63
 b0+65 2 -47 58 -2 44
-b0+156 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+156 2 -45 44 -45 63
 b0+158 2 -30 34 -30 71
-b0+164 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+164 2 -45 44 -45 63
 b0+166 2 -13 34 -13 65
-b0+172 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+172 2 -45 44 -45 63
 b0+174 2 5 20 5 37 vs.jit-wasm/ir-if-then
 b0+182 2 5 5 5 45 vs.jit-wasm/w5-emit-as
-b0+407 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+407 2 -45 44 -45 63
 b0+408 2 -8 36 -8 88
-b0+414 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+414 2 -45 44 -45 63
 b0+415 2 13 15 13 32 vs.jit-wasm/ir-if-else
 b0+423 2 13 5 18 37
 b0+425 2 14 11 14 21
@@ -29,7 +29,7 @@ b0+672 2 15 9 17 48
 b0+673 2 14 7 18 36
 b0+674 2 18 9 18 35 vs.jit-wasm/w5-emit-as
 b0+897 2 14 7 18 36
-b0+898 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+898 2 -45 44 -45 63
 b0+899 2 19 5 19 45
-b0+905 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
+b0+905 2 -45 44 -45 63
 b0+908 0 0 0 0 0

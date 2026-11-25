@@ -7,7 +7,7 @@ b0+159 2 2 50 2 70 vs.jit-wasm/ir-local-slot
 b0+167 2 2 46 2 73
 b0+175 2 2 7 2 74 and
 b0+259 2 2 3 5 7
-b0+261 2 3 35 3 55 vs.jit-wasm/ir-local-slot
+b0+261 2 -37 64 -37 77 vs.jit-wasm/ir-local-slot
 b0+269 2 3 13 3 56 vs.jit-wasm/w5-boolmark-kind
 b0+361 2 3 5 4 37
 b0+363 2 4 15 4 22

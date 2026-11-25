@@ -2,11 +2,17 @@
 vs-pos 1 relative
 b0+11 2 2 7 2 18
 b0+148 2 2 3 2 45
-b0+150 2 -56 7 -56 24
-b0+154 2 2 3 2 45
-b0+155 2 -43 28 -43 64
-b0+161 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
-b0+163 2 -52 28 -52 67
-b0+300 2 -71 25 -69 69
+b0+155 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+b0+246 2 -52 28 -52 67
+b0+251 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+b0+329 2 -56 34 -56 53
+b0+336 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+b0+355 2 -46 28 -46 64
+b0+360 2 -50 7 -50 24
+b0+367 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+b0+380 2 -47 28 -47 69 vs.jit-wasm/-u37-hash-intern-field
+b0+385 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
+b0+1115 2 -38 7 -38 24
+b0+1119 2 2 23 2 44 vs.jit-wasm/-ir-slab-nth
 b0+1135 2 2 3 2 45
 b0+1136 0 0 0 0 0

@@ -1,4 +1,9 @@
 =
+>
+count
+nil?
+not
+vs.core/rt-str-byte?
 vs.jit-wasm/-u5-strget
 vs.jit-wasm/-u5-w1-text
 vs.jit-wasm/-w1-lit-mark

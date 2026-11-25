@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -34 51 -34 61 vs.jit-wasm/ir-interop-kind
+b0+11 2 2 10 2 32 vs.jit-wasm/ir-interop-kind
 b0+19 2 2 7 2 35
 b0+107 2 2 3 13 11
 b0+109 2 3 16 3 35 vs.jit-wasm/interop-argc
@@ -11,16 +11,16 @@ b0+378 2 3 5 12 19
 b0+380 2 4 11 4 20
 b0+517 2 4 7 12 18
 b0+524 2 6 16 6 34
-b0+530 2 -24 9 -21 30
+b0+530 2 -31 37 -31 55 vs.jit-wasm/wext-d-funcidx
 b0+616 2 6 9 12 17
 b0+618 2 7 15 7 26
 b0+652 2 7 11 11 19
-b0+654 2 -23 11 -21 29 when
+b0+654 2 8 17 8 28
 b0+688 2 8 13 10 21
 b0+690 2 9 34 9 54 vs.jit-wasm/interop-arg
-b0+923 2 9 19 9 55 vs.jit-wasm/w6-call-pure?
+b0+923 2 -36 3 -15 24 vs.jit-wasm/w6-call-pure?
 b0+1177 2 9 15 9 102
-b0+1184 2 9 76 9 100 vs.jit-wasm/ir-interop-target
+b0+1184 2 -20 9 -16 27 vs.jit-wasm/ir-interop-target
 b0+1192 2 9 61 9 101 vs.jit-wasm/w6-call-pure?
 b0+1366 2 9 15 9 102
 b0+1367 2 8 13 10 21

@@ -20,7 +20,7 @@ b0+1054 2 6 27 6 36 vs.jit-wasm/-vempty
 b0+1517 2 6 5 35 15
 b0+1547 2 7 11 7 19
 b0+1553 2 7 7 35 14
-b0+1555 2 8 20 8 41 vs.jit-wasm/ir-bind-slot
+b0+1555 2 -11 14 -11 32 vs.jit-wasm/ir-bind-slot
 b0+1611 2 8 9 31 53
 b0+1613 2 8 47 8 65 vs.jit-wasm/bind-init
 b0+1667 2 8 9 31 53

@@ -1,11 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 15 2 31 vs.jit-wasm/param-count
-b0+21 2 -173 17 -173 49
-b0+80 2 2 15 2 31 vs.jit-wasm/param-count
 b0+172 2 2 3 13 58
 b0+174 2 3 15 3 61
-b0+178 2 3 38 3 60
+b0+178 2 -26 75 -26 90 vs.jit-wasm/-vconj
 b0+186 2 3 15 3 61
 b0+190 2 2 3 13 58
 b0+192 2 4 15 4 44

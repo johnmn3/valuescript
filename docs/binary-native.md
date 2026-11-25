@@ -889,3 +889,15 @@ E rows from request 1,009 on (`name: not a string, symbol or keyword: ()`, then 
 3. `valueHi` is hashed by `$cid_rawf`, so an IR content id with a quoted symbol moves: generation 2's re-mint (§7.3
    round B item 2) carries it.
 4. Not 7de190a6ca's revert: generation 1 stays; the fix is at the producer.
+
+**The second producer (MEASURED 2026-11-24 7:37-8:10 PM ET, eve-mint on the QSYM image `97b02757a52ddc12`).** Requests
+1-1,012 clean (defcore's request now passes), then from 1,013 (`eve.host/lock-slot`) `Wrong number of args (4)` and the
+names defcore writes unresolved: every variadic `defmacro` answers an arity error; `(def f (fn ([& a] …)))` RUN-TRIPs under
+`vs run` on that image (the shipped pair runs it). Its compiled module holds the literal `"\x03\x01vaprobe-c/mm5"`: the rest
+arm's private leaf `0x01"va"+name` (`$va_leaf`) is a 0x01-led kind-4 literal too, escaped by round 3's arm, read back as a
+fresh TXT1 text — not the name the arm is published under. QSYM was one producer of a class: the escape must ask whether
+the literal IS a text, and only the producer can tell (the intern table is content-addressed).
+
+5. (frozen 8:12 PM ET, before the re-encode) `program_runtime.vs` `$irlitstr`: `valueHi` 2 (QTXT) when its leaf is a TXT1
+   text; `$w1istr` and `jit_wasm.vs` `-w1istr` escape a 0x01-led kind-4 literal only when `valueHi` is 2 — a symbol
+   (QSYM) or a private 0x01 leaf is a name and is never escaped. K1 re-encode, harvest, relink, eve-mint.

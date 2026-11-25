@@ -8,6 +8,9 @@ b0+279 2 4 7 16 11
 b0+281 2 5 20 5 41 vs.jit-wasm/ir-bind-slot
 b0+337 2 5 9 15 104
 b0+339 2 5 47 5 65 vs.jit-wasm/bind-init
+b0+363 2 -125 48 -125 65
+b0+374 2 -120 5 -120 94 and
+b0+392 2 5 47 5 65 vs.jit-wasm/bind-init
 b0+393 2 5 9 15 104
 b0+395 2 6 20 6 47 vs.jit-wasm/w5-binding-mt
 b0+411 2 5 9 15 104
@@ -27,8 +30,8 @@ b0+720 2 14 20 14 92
 b0+724 2 5 9 15 104
 b0+726 2 15 18 15 25
 b0+738 2 15 30 15 53 vs.jit-wasm/w5-typekey-call?
-b0+816 2 -74 50 -74 63
-b0+823 2 15 30 15 53 vs.jit-wasm/w5-typekey-call?
+b0+802 2 -125 76 -125 92
+b0+807 2 15 30 15 53 vs.jit-wasm/w5-typekey-call?
 b0+1084 2 15 26 15 102
 b0+1086 2 15 54 15 97
 b0+1088 2 15 70 15 94 vs.jit-wasm/w5-typekey-marker
