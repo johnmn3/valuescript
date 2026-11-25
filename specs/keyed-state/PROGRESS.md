@@ -757,3 +757,21 @@ after template returns) and rw-keys-ok (after the keys-ok binding) ride
 devlink29. Both step-(1) declines are now fixed at their producers
 (slots0 by mx=, tpl by the note-def clause); what remains before the port
 is this spin, then slot-shape verification in the artifacts.
+
+## CORRECTION + INSTRUMENT CHANGE — 2026-11-25 ~16:1x ET (successor seat 2)
+The spin is real (flat RSS, CPU advancing 1:1 for 10-34 min, reproduced
+by the minimal fsm_symparam shape: symbol-param step, 5-key flat init,
+empty keylocals) but its LOCATION is not yet measured, and two of my
+earlier location claims are withdrawn as unproven: the guests stdout is
+block-buffered (~13 KB flushes), so every milestone after the last flush
+was invisible — "inside ksr-walk" (from walk-done not printing) and
+"in {slots0..keys-ok}" (from rw-keys-ok not printing) both rested on
+buffered reads. What is actually known: traces flush through rw-slots0
+n:5; a site whose rewrite proceeds past the template stage makes the
+compile burn unbounded CPU at flat memory; a declining site (t27 fsm)
+completes in ~3 min. Also banked: two orphaned guests from killed chains
+burned 27 and 34 CPU-min and starved later compiles — check for chain
+orphans before every launch. Instrument change riding devlink31: all
+KSRTRACE points now go through ksr-tap (spit "ksr-trace.txt" :append,
+catch :default fallback to println) — an unbuffered file channel in the
+compile cwd.
