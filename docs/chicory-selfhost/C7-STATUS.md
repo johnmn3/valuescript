@@ -216,3 +216,17 @@ STATUS — teavm-driver — 2026-11-25 00:48 ET
   - This box: load 1.34 1.50 1.93, disk 91% used, 13G free, inodes 79% used, 437968 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Diagnose the dashboard compile trap and the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
 - **Blocked:** none on this box. Still open from RESULT #6, firsthand: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+
+STATUS — teavm-driver — 2026-11-25 01:12 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote; branch tip is 3099e6462b, the 00:48 ET status entry). No new non-status commits since the 00:48 ET entry (3099e6462b). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - Bilbo mailbox tip still 00d77b7a25 (ls-remote, re-read this cycle). No new commits since STATUS #7 at 00:34 ET. JOB #7 (walls124 Half A) last reported as phase 1 setup + wasmtime leg at 00:34 ET (agent-reported STATUS #7, load1 0.74); no later STATUS or RESULT. JOB #8 (p4.vs diag) still queued behind #7 (ACK #8 at 00:32 ET, agent-reported).
+  - Frodo mailbox tip still 5f61ea166f (ls-remote, re-read this cycle). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); no later STATUS or RESULT. bn JOB #9 still queued behind #8 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 99c26835c4. RESULT #6 findings unchanged (not re-run this cycle).
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) started 00:34 ET (agent-reported STATUS #7); last word is still phase 1 wasmtime; mailbox silent since 00:34 ET, but a 600 s cap on 69 files can legitimately run long (venue noted a 110 m phase cap). JOB #8 (p4.vs diag) queued behind #7.
+  - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); mailbox silent since 00:12 ET, same long-leg caveat. bn JOB #9 queued behind #8.
+  - This box: load 1.66 1.50 1.55, disk 91% used, 13G free, inodes 79% used, 436116 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Diagnose the dashboard compile trap and the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle):  → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET;  → dash_compile_rc=1 at 00:31:01 ET, last line .
