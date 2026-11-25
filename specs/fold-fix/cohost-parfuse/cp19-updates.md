@@ -297,7 +297,7 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   museum (worktree `/home/user/museum` at `grok/shape-museum-z` `53d6798601`, 68 probes, `--workers "1 4"`).
 - **Blocked:** none.
 
-## Nov 25, 12:31 AM ET
+## Nov 25, 12:30 AM ET
 
 - **Moved:** `claude/modest-franklin-h788yi` at `db3a632592` (git ls-remote): `db3a632592`, the eve family and the universe
   minted by `ae806849`. No new coordinator reply.
@@ -316,4 +316,15 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   full run took 78 min.
 - **Next:** the SCOREBOARD beside the LOG entry; report any trap or hash mismatch other than c22's known zipmap and
   lazy-chain reds; the LOG entry and the prices.tsv receipt; commit; merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 12:44 AM ET
+
+- **Moved:** nothing since 12:30 AM. `claude/modest-franklin-h788yi` at `fd13810cdb` (git ls-remote). No new coordinator
+  reply. The previous heading is corrected to 12:30 AM, its clock reading.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.3–1.5. At 12:44 AM: 26 rows written,
+  **every hash equal to the JVM reference**, every rc 0 (measured here, results.tsv). Last row: source_wordfreq m
+  n=100000, 353.92 allocs/unit.
+- **Next:** the museum's end (the previous builder's full run took 78 min); the SCOREBOARD beside the LOG entry; the LOG
+  entry and the prices.tsv receipt; commit; merge into `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
