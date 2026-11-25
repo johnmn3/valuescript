@@ -592,3 +592,14 @@ STATUS — teavm-driver (new seat) — 2026-11-25 10:20 ET
 - **Running:** nothing heavy on this box (load ~4, shared cell). This box has no JDK, so the aot build (javac) cannot run here; builds and suite legs go to bilbo/frodo/J per the operator's offload order.
 - **Next:** post to frodo: re-derive the five non-timeout chunk DIFFs alone on both engines on 585e5b906 (host_interop_g11, wasm_interop_i64, wasm_polyglot_raw, wasm_polyglot_wide, up1_value_model) plus the jit_perf_gate confirmation A/B on the landed tree. On J: build aot/out/vs at 585e5b906 and measure the uncached start (fresh VS_AOT_CACHE) and warm `vs run` against bin/vs.
 - **Blocked:** none. Local aot build is unavailable (no javac on this box) — routed to venues, not a blocker.
+
+STATUS — teavm-driver (new seat) — 2026-11-25 10:52 ET — STAND-DOWN / HANDOFF
+
+- **This seat stands down (operator's order, 10:51 ET): another agent takes over the C7 lane.** State handed over, all on claude/zealous-lamport-t99phl:
+  - The size-0 read fix is committed (585e5b906: program_runtime.vs + 3,079 re-encoded port records; records check stale 0 · doubled 0 re-verified firsthand) and posted to the landing lane as a CP21 item (claude/modest-franklin-h788yi cp19-updates.md @ 890442883c). After CP21 lands, drop the File.vs `-hread-until-eof` workaround (5c69781c69).
+  - Frodo JOB #15 is posted and ACKed (10:29 ET, mailbox c2b577e): landed-tree jit_perf_gate confirmation A/B + alone re-derives of host_interop_g11, wasm_interop_i64, wasm_polyglot_raw, wasm_polyglot_wide, up1_value_model on 4cc1714df7. Its RESULT is the next thing to harvest.
+  - Uncached start, firsthand on J this morning: a fresh clone at this tip still rebuilds the front on first use — the committed seed `src/vs/main/front.wasm` (4,714,779 B, 6cd7833751) predates the inspect port (aad59f8190), the repl port (99c26835c4) and the test.vs tier change (029568c16b); the 5,875,336 B rebuild of Nov 24 was never committed. The cold run on J (load 2.8→7, shared with the bn lane) was stopped at stand-down before finishing; no cold wall is claimed. Next step for the successor: refresh the committed front.wasm/front.names seed from a current build, then re-measure cold (object builds only) — the VS_AOT_STORE fetch (445846ab03) and run caches (b7a7e549c1) are already on the branch.
+  - J work tree left in place: ~/c7-work/vs (clone at 4cc1714df7, aot built, BUILD-RC=0) and ~/c7-work/cold-nat (partial cold cache from the stopped run). Local clone here: ~/src/valuescript-c7.
+- **Running:** frodo JOB #15 only. Nothing of this seat's is running on J or this box.
+- **Next:** successor harvests frodo RESULT #15, refreshes the front seed, re-measures the uncached start and warm `vs run`.
+- **Blocked:** none.
