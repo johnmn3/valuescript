@@ -789,3 +789,20 @@ therefore in rewrite-sites guard span (ksr-all-bound / shadow and free
 scans / ksr-all-syms / ksr-form-has-sym?) or in the slots/gens/keys-ok
 bindings — all bounded on paper, so one of them differs at runtime from
 its source reading. Probe at ksr-all-bound entry rides devlink36.
+
+## SPIN CONVICTED + FIXED — 2026-11-25 ~18:3x ET (successor seat 2)
+Crash-probe bisection (state-seq, collect-writes, all-bound entries
+never reached; slots-done binding never reached) cornered the loop into
+{decline check, slots, xs}. Producer: ksr-slots-dup? — its inner j-loop,
+on exhausting without a match, recurs (+ i 1), but recur targets the
+INNER loop, rebinding j := i+1 forever; the outer i never advances. Any
+site reaching the decline check with distinct slots spun. The defect was
+latent under the old str comparison (which false-positived a duplicate
+on the first pair and returned at once — the original slots0 decline);
+the honest mx= comparison exposed it, which is why the spin appeared
+exactly when the declines were fixed, on both step-(1) shapes.
+FIX (scratch, riding devlink38): the inner loop now returns a boolean
+and the outer loop recurs — same predicate, terminating shape. The
+block should be audited for the same cross-loop recur pattern before
+the port (the other nested-loop defn, ksr-path-prefix?, is verified
+correctly shaped).
