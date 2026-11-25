@@ -1,23 +1,22 @@
 vs-record 1
 name eve.flat.chunk/__form74
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:d991eee907907d4de3e9076b3853b517f1fb792592056ee6b27d797be7d3721f 142
-module meta meta.wasm sha256:0f7a7fe2169c72374aca1c1ec3b2cb987b76a152c2f7a985cfd3deef5fd820fa 787 kind=0
-leaf meta 0 "eve.flat.chunk/ile"
+span sha256:706dfddb79156439aca4b21cd06f9cf687cdb11707c421284da25c8402e7fc26 411
+module meta meta.wasm sha256:74ad3d0105156a4a844d2b7e67e811f8ad919a03d606cb903e8034926c13969c 784 kind=0
+leaf meta 0 "eve.flat.chunk/col-min"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.flat.chunk"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ile"
+leaf meta 6 "\x01col-min"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 9 "\x01present"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-a5e8f3433320e2fa
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:3c6ededb0a1f7b78708b0d2a14616a543e3b242d698e360ea8dd0c53ecbca6dd 2157
+module clo-a5e8f3433320e2fa clo-a5e8f3433320e2fa.wasm sha256:cd67aaeffd390d38a48c1d0e600c6e72a7b98e015031d2b82b1bb8a9bfd954f8 533 kind=1 cid=clo-a5e8f3433320e2fa capc=0 argc=1 arity=65
+leaf clo-a5e8f3433320e2fa 0 "nth"
+leaf clo-a5e8f3433320e2fa 1 "eve.deftype-proto.data/eve->clj"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

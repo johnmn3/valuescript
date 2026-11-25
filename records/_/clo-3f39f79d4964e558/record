@@ -1,0 +1,16 @@
+vs-record 1
+name clo-3f39f79d4964e558
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:d2b75911956f2e90a9e6f529079f6812bcafd644fce628ad502e4bf0a37fdd27 220
+module clo-3f39f79d4964e558 clo-3f39f79d4964e558.wasm sha256:8ed0e2d5ca2e75a5098eb7682408954d988731ece66c5092eadcf338f2b770a8 915 kind=1 cid=clo-3f39f79d4964e558 capc=0 argc=1 arity=65
+leaf clo-3f39f79d4964e558 0 "seq?"
+leaf clo-3f39f79d4964e558 1 "seq-to-map-for-destructuring"
+leaf clo-3f39f79d4964e558 2 "\x02:protocol"
+leaf clo-3f39f79d4964e558 3 "get"
+leaf clo-3f39f79d4964e558 4 "\x02:methods"
+leaf clo-3f39f79d4964e558 5 "\x01clojure.lang.IPersistentCollection"
+leaf clo-3f39f79d4964e558 6 "vs.core/num-equals"
+leaf clo-3f39f79d4964e558 7 "clo-8552f95c9523d6df"
+leaf clo-3f39f79d4964e558 8 "some"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,26 +1,11 @@
 vs-record 1
 name eve.set/__form66
 source vendor/eve/src/eve/set.cljc
-span sha256:16980c63c0d6e2be19acdfa177f7c9dc2e4708b9ae1c31da9a34085aff7ff35c 555
-module meta meta.wasm sha256:c1b1a9779432087e92231586b2d8c7e765d780ae96d1c75849fa7564e7e15146 1002 kind=0
-leaf meta 0 "eve.set/jvm-eve-hash-set-from-offset"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.set"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jvm-eve-hash-set-from-offset"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Reconstruct an EveHashSet from a header offset.\x0a        Backward-compat alias. coll-factory arg is ignored (registry-based)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01header-off"
-leaf meta 13 "\x01_coll-factory"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline eve.set/hash-set-from-header
+span sha256:37fbfc57f6206b5bcae351e74a9c63fb0bddbf14e2d11bde8b31266dbfbba0e3 388
+module meta meta.wasm sha256:25d79e08e0afc39070dc74986398d89951fa9d50f5da5fea9b86ee83a1206db6 524 kind=0
+leaf meta 0 "\x02:set"
+leaf meta 1 "eve.set/-write-set-coll!"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "eve.deftype-proto.serialize/register-coll-writer!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

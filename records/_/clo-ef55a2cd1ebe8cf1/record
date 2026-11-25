@@ -1,0 +1,34 @@
+vs-record 1
+name clo-ef55a2cd1ebe8cf1
+source vendor/eve/src/eve/atom.cljc
+span sha256:8ce353ff1b370f021a12eeb7667a14b1562b8ad5357ef4c749b2bfa80e70f466 2281
+module clo-ef55a2cd1ebe8cf1 clo-ef55a2cd1ebe8cf1.wasm sha256:ddaecce4dd27d037420f6c776aa19424c6399ef7eebf97d9566cf04ef1b62739 2290 kind=1 cid=clo-ef55a2cd1ebe8cf1 capc=1 argc=1 arity=66
+leaf clo-ef55a2cd1ebe8cf1 0 "nth"
+leaf clo-ef55a2cd1ebe8cf1 1 "cons"
+leaf clo-ef55a2cd1ebe8cf1 2 "seq-rest"
+leaf clo-ef55a2cd1ebe8cf1 3 "eve.atom/swap-attempt-vals!"
+leaf clo-ef55a2cd1ebe8cf1 4 "\x02:ok"
+leaf clo-ef55a2cd1ebe8cf1 5 "first"
+leaf clo-ef55a2cd1ebe8cf1 6 "vs.core/num-equals"
+leaf clo-ef55a2cd1ebe8cf1 7 "\x02:retire-q"
+leaf clo-ef55a2cd1ebe8cf1 8 "get"
+leaf clo-ef55a2cd1ebe8cf1 9 "\x02:flush-ts"
+leaf clo-ef55a2cd1ebe8cf1 10 "\x02:flush-n"
+leaf clo-ef55a2cd1ebe8cf1 11 "System/currentTimeMillis"
+leaf clo-ef55a2cd1ebe8cf1 12 "deref"
+leaf clo-ef55a2cd1ebe8cf1 13 "vs.core/num-inc"
+leaf clo-ef55a2cd1ebe8cf1 14 "vreset!"
+leaf clo-ef55a2cd1ebe8cf1 15 "vs.core/num-sub"
+leaf clo-ef55a2cd1ebe8cf1 16 "eve.atom/FLUSH_INTERVAL_MS"
+leaf clo-ef55a2cd1ebe8cf1 17 "lookup-value"
+leaf clo-ef55a2cd1ebe8cf1 18 "vs.core/num-gt"
+leaf clo-ef55a2cd1ebe8cf1 19 "vs.core/char-count"
+leaf clo-ef55a2cd1ebe8cf1 20 "eve.atom/FLUSH_COMMIT_THRESHOLD"
+leaf clo-ef55a2cd1ebe8cf1 21 "vs.core/num-ge"
+leaf clo-ef55a2cd1ebe8cf1 22 "vs.core/rt-lng-bits"
+leaf clo-ef55a2cd1ebe8cf1 23 "eve.atom/FLUSH_QUEUE_THRESHOLD"
+leaf clo-ef55a2cd1ebe8cf1 24 "eve.atom/FLUSH_QUEUE_CAP"
+leaf clo-ef55a2cd1ebe8cf1 25 "reset!"
+leaf clo-ef55a2cd1ebe8cf1 26 "eve.atom/flush-zero-queue!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

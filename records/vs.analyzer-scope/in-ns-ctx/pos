@@ -13,6 +13,8 @@ b0+1220 2 3 5 9 15
 b0+1227 2 5 16 5 32 vs.analyzer-scope/ns-qual-name
 b0+1392 2 5 7 9 14
 b0+1394 2 6 15 6 34 vs.analyzer-scope/nsc-registered
+b0+1796 2 -51 27 -51 53
+b0+1888 2 6 15 6 34 vs.analyzer-scope/nsc-registered
 b0+1917 2 5 7 9 14
 b0+1919 2 7 13 7 21
 b0+2056 2 7 9 9 13

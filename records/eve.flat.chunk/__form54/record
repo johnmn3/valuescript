@@ -1,24 +1,24 @@
 vs-record 1
-name eve.flat.chunk/__form54
+name eve.flat.chunk/__form35
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
-module meta meta.wasm sha256:9d1628eb6188685aa45c7f0ac9b9271e026c0faba2ed6ad4f6d9c959fa6fa90d 871 kind=0
-leaf meta 0 "eve.flat.chunk/scan"
+span sha256:f3ce97456aad8579bb8f18aa3ed4d31c0cdc4c6d378102fd79182f99ed840411 373
+module meta meta.wasm sha256:2df0f7fbe7d80d1b82c68a84fd5f969991495c547896aa970c018b4e6007f36d 798 kind=0
+leaf meta 0 "eve.flat.chunk/plain-non-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.flat.chunk"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scan"
+leaf meta 6 "\x01plain-non-handle?"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "The chunk context for rep: symbol codes, shapes, types."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01rep"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.interop/class-of
+inline vs.interop/instance-of?
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

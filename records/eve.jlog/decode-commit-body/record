@@ -1,9 +1,9 @@
 vs-record 1
 name eve.jlog/decode-commit-body
 source vendor/eve/src/eve/jlog.cljc
-span sha256:4b629031449a259eb597d255f39efc584c6979f811fe82eaa36e555f06ae8f2a 1057
+span sha256:52ee74b9a8979d22d6ac3249d412dfb1247f068f8cbf30f962b6f1e41442bed9 1084
 module meta meta.wasm sha256:48ee6cd3e4a3ffb694828025ff3571d10ff2cb1ca933abd98a8a3db22b47aa9b 938 kind=0
-module fn fn.wasm sha256:6fcdc2282b8e6a9cc87d9574df45a2ed5cc2e7d7a97465116b8da5fccc2be486 20126 kind=1 arity=65
+module fn fn.wasm sha256:589955d40364b71c583c5d05ce4483af0416cbeb42c7e949eedc4dfe71bcc3c8 24377 kind=1 arity=65
 leaf meta 0 "eve.jlog/decode-commit-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,27 +37,33 @@ leaf fn 10 "\x02:hash"
 leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "alength"
 leaf fn 13 "vs.core/num-le"
-leaf fn 14 "\x02:blocks"
-leaf fn 15 "\x02:pins"
-leaf fn 16 "assoc"
-leaf fn 17 "vs.core/rt-scope-open-mark"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "vs.core/num-add"
-leaf fn 20 "vs.core/num-double"
-leaf fn 21 "byte-array"
-leaf fn 22 "aset"
-leaf fn 23 "vs.core/num-inc"
-leaf fn 24 "vs.core/rt-drop-own"
-leaf fn 25 "\x02:off"
-leaf fn 26 "\x02:flags"
-leaf fn 27 "\x02:pointer"
-leaf fn 28 "\x02:bytes"
-leaf fn 29 "conj"
-leaf fn 30 "nth"
-leaf fn 31 "clo-a38f5d9747950112"
-leaf fn 32 "range"
-leaf fn 33 "mapv"
+leaf fn 14 "eve.jlog/RID_BYTES"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "=="
+leaf fn 18 "eve.jlog/RID_TAG"
+leaf fn 19 "some?"
+leaf fn 20 "\x02:blocks"
+leaf fn 21 "\x02:pins"
+leaf fn 22 "assoc"
+leaf fn 23 "vs.core/rt-scope-open-mark"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "vs.core/num-double"
+leaf fn 26 "byte-array"
+leaf fn 27 "aset"
+leaf fn 28 "vs.core/num-inc"
+leaf fn 29 "vs.core/rt-drop-own"
+leaf fn 30 "\x02:off"
+leaf fn 31 "\x02:flags"
+leaf fn 32 "\x02:pointer"
+leaf fn 33 "\x02:bytes"
+leaf fn 34 "conj"
+leaf fn 35 "nth"
+leaf fn 36 "clo-53d60ed13351ded2"
+leaf fn 37 "range"
+leaf fn 38 "mapv"
 inline eve.encoding/arraycopy
 inline eve.jlog/get-i32
+inline eve.jlog/rid-at
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

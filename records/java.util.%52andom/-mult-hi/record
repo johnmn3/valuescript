@@ -6,4 +6,4 @@ module value value.wasm sha256:8880dee67746c6d2b28c2b37a297cee6d88d5d0be9af27d8a
 leaf value 0 "java.util.Random/-mult-hi"
 leaf value 1 "vs.core/rt-def-set!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

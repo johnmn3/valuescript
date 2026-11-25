@@ -21,6 +21,8 @@ b0+767 2 5 7 9 42
 b0+769 2 6 35 6 54
 b0+775 2 6 26 6 55
 b0+779 2 6 9 6 63 vs.core/prog-h-fmt-text
+b0+941 2 -79 25 -79 46 vs.core/prog-h-fmt-has?
+b0+948 2 6 9 6 63 vs.core/prog-h-fmt-text
 b0+1121 2 5 7 9 42
 b0+1122 2 8 42 8 93
 b0+1124 2 8 69 8 92

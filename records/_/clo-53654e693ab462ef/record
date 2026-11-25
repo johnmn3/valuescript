@@ -5,4 +5,4 @@ span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 179
 module clo-53654e693ab462ef clo-53654e693ab462ef.wasm sha256:80aaf9f1cecfc50e66c7b61d27d28adf9a71b7fa41bacb21225f3d82d8b5bac4 492 kind=1 cid=clo-53654e693ab462ef capc=0 argc=2 arity=66
 leaf clo-53654e693ab462ef 0 "vs.core/prog-h-var-set-dynamic!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,11 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+7 2 -39 90 -39 103
 b0+11 2 2 7 2 21
+b0+70 2 -79 51 -79 73 vs.macros/-agg-in-strs?
+b0+82 2 2 7 2 21
 b0+99 2 2 3 2 58
 b0+106 2 2 36 2 43
 b0+112 2 2 27 2 57 vs.macros/-val-eq
-b0+114 2 -13 31 -13 70 vs.macros/-agg-defs-index
+b0+114 2 2 44 2 56
 b0+122 2 2 27 2 57 vs.macros/-val-eq
 b0+422 2 2 3 2 58
 b0+423 0 0 0 0 0

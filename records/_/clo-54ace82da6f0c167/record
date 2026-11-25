@@ -1,0 +1,14 @@
+vs-record 1
+name clo-54ace82da6f0c167
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-54ace82da6f0c167 clo-54ace82da6f0c167.wasm sha256:100534003a1eefc3bb45011ec8257991be24366adfc236bcbd8241ae48bba708 715 kind=1 cid=clo-54ace82da6f0c167 capc=0 argc=3 arity=67
+leaf clo-54ace82da6f0c167 0 "\x01eve.atom\x00MmapAtomDomain"
+leaf clo-54ace82da6f0c167 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf clo-54ace82da6f0c167 2 "lookup-value"
+leaf clo-54ace82da6f0c167 3 "vs.core/rt-ptab-call1"
+leaf clo-54ace82da6f0c167 4 "\x02:domain-state"
+leaf clo-54ace82da6f0c167 5 "\x02:registry-cache"
+leaf clo-54ace82da6f0c167 6 "eve.type-readers/write-tagged!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

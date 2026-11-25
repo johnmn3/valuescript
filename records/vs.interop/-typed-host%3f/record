@@ -7,4 +7,4 @@ module fn fn.wasm sha256:7bc0c1c5723d8fde1b0baf808663a077809908f415a196147afd296
 leaf fn 0 "vs.core/rt-typed-kind"
 leaf fn 1 "less-than"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,9 +1,0 @@
-vs-record 1
-name clo-a0d9f84ecb122000
-source vendor/eve/src/eve/atom.cljc
-span sha256:99ee61e906290286cb5c61c6be21dacd10987880afa549d9bcca39da92c1ae52 12387
-module clo-a0d9f84ecb122000 clo-a0d9f84ecb122000.wasm sha256:f1b9a34df1903ab0f7dcaa0eecf2308d5891fabde1630a173ca15c0dae33dec8 490 kind=1 cid=clo-a0d9f84ecb122000 capc=2 argc=0 arity=66
-leaf clo-a0d9f84ecb122000 0 "nth"
-leaf clo-a0d9f84ecb122000 1 "apply"
-layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

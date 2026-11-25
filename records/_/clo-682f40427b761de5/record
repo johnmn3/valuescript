@@ -1,0 +1,10 @@
+vs-record 1
+name clo-682f40427b761de5
+source vendor/eve/src/eve/atom.cljc
+span sha256:83a92698746d734786045759cec88012c9b1ca0c470dabc7d18e339647609b97 269
+module clo-682f40427b761de5 clo-682f40427b761de5.wasm sha256:7889074486dc67caf830d8695a678debd4d3c33dd82e9d3b8d157bbc8706c5f8 653 kind=1 cid=clo-682f40427b761de5 capc=2 argc=1 arity=67
+leaf clo-682f40427b761de5 0 "get"
+leaf clo-682f40427b761de5 1 "vs.core/num-max"
+leaf clo-682f40427b761de5 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

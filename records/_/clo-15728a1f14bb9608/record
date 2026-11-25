@@ -1,0 +1,18 @@
+vs-record 1
+name clo-15728a1f14bb9608
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
+module clo-15728a1f14bb9608 clo-15728a1f14bb9608.wasm sha256:32f6cb6da7359cfc9d89af83d12a299c13da15137bac8e9cbb44f0c5e5002d2b 911 kind=1 cid=clo-15728a1f14bb9608 capc=1 argc=1 arity=66
+leaf clo-15728a1f14bb9608 0 "map?"
+leaf clo-15728a1f14bb9608 1 "Eve tagged type expects a field map"
+leaf clo-15728a1f14bb9608 2 "\x02:tag"
+leaf clo-15728a1f14bb9608 3 "\x01eve.obj.impl\x00ObjArrayRow"
+leaf clo-15728a1f14bb9608 4 "\x02:value"
+leaf clo-15728a1f14bb9608 5 "vs.core/rt-kvmap-own"
+leaf clo-15728a1f14bb9608 6 "ex-info"
+leaf clo-15728a1f14bb9608 7 "throw-error"
+leaf clo-15728a1f14bb9608 8 "\x02:parent"
+leaf clo-15728a1f14bb9608 9 "get"
+leaf clo-15728a1f14bb9608 10 "\x02:idx"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

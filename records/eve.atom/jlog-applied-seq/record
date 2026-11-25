@@ -1,0 +1,41 @@
+vs-record 1
+name eve.atom/jlog-applied-seq
+source vendor/eve/src/eve/atom.cljc
+span sha256:2cf850729656512e2b9398c106372340d91eee461c8cd1596cea64aaa528c4ad 586
+module meta meta.wasm sha256:3225a5a374e5a7d30c83436b7b7bf1f778d08582d3fdf3b38fa66ebf6de2966c 1146 kind=0
+module fn fn.wasm sha256:ca80542e85eae92bc2f3fef53253b398149f1133dcb3d981b77045495b62b31b 1242 kind=1 arity=66
+leaf meta 0 "eve.atom/jlog-applied-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-applied-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The highest seq of CLIENT's requests the journaled domain DS applied (*request-id*), or nil: read from the log\x0a   (the newest anchor's table and the prefix after it) on first use, then kept by this process's commits \xe2\x80\x94 the\x0a   one process that writes request ids (the owner tab's follower server)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01client"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:journal"
+leaf fn 1 "get"
+leaf fn 2 "seq?"
+leaf fn 3 "seq-to-map-for-destructuring"
+leaf fn 4 "\x02:rids"
+leaf fn 5 "\x02:log"
+leaf fn 6 "deref"
+leaf fn 7 "eve.jlog/recovery-prefix"
+leaf fn 8 "seq"
+leaf fn 9 "first"
+leaf fn 10 "next"
+leaf fn 11 "eve.jlog/logical"
+leaf fn 12 "eve.jlog/fold-rids"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "reset!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

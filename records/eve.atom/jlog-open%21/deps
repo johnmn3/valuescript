@@ -15,6 +15,7 @@ eve.jlog/open
 eve.mem/-atomic-rmw?
 eve.mem/-cas-i32!
 eve.mem/-store-i32!
+eve.mem/fresh-region?
 eve.process/file-exists?
 ex-info
 list
@@ -25,5 +26,6 @@ vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
+vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-not-core

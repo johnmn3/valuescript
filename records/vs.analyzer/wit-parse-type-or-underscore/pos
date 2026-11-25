@@ -3,9 +3,7 @@ vs-pos 1 relative
 b0+11 2 2 7 2 37 vs.analyzer/wit-at?
 b0+577 2 2 3 4 35
 b0+579 2 3 27 3 36
-b0+613 2 3 5 3 37 vs.analyzer/wit-parse-result
-b0+627 2 -15 15 -15 30
-b0+676 2 3 5 3 37 vs.analyzer/wit-parse-result
+b0+613 2 -15 15 -15 30
 b0+680 2 2 3 4 35
 b0+681 2 4 5 4 34
 b0+691 2 2 3 4 35

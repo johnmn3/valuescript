@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/MAGIC
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:de0eb00c14407d75a922deee9f5f6cb7920bd46313c108c75c6f3e067dc23cd2 240
-module value value.wasm sha256:da72b1ae6bcddddebf2e2db49c02ba2780f693ad7df08fdf105fad538881bb3a 3395 kind=2
-module meta meta.wasm sha256:4e63d2e8752213575b1fa0b6b6f461f538985755df2cdf7f1ec437bd06c76842 825 kind=0
+span sha256:ea69c42d6a9ef76e5a7932b71680ae99f60154dc5db11e59a310a368bc0431f4 449
+module value value.wasm sha256:0921032be9847b158d0891a6beb01a9e7af4a62989e71ebba0395c0682de1c84 3413 kind=2
+module meta meta.wasm sha256:e46bac07eaf0413c88aec242b204d5b1ecd9de0ee32515e9a55855b95fb031da 979 kind=0
 leaf value 0 "eve.flat.chunk/MAGIC"
 leaf value 1 "\x02:b"
 leaf value 2 "byte-array"
@@ -29,7 +29,8 @@ leaf value 21 "vs.core/rt-drop-own"
 leaf value 22 "reset!"
 leaf value 23 "vs.core/num-ubyte"
 leaf value 24 "binary"
-leaf value 25 "vs.core/rt-def-set!"
+leaf value 25 "identity"
+leaf value 26 "vs.core/rt-def-set!"
 leaf meta 0 "eve.flat.chunk/MAGIC"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -41,7 +42,7 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "\x02:doc"
-leaf meta 11 "Eve's two magic bytes, EE DB, as a host byte array (made through the\x0a   writer, so no host spells them)."
+leaf meta 11 "Eve's two magic bytes, EE DB, as a host byte array (made through the\x0a   writer, so no host spells them). clojerl compiles a def's value into its module as a literal, which a heap\x0a   array is not: there it is held as eve.host's const array of the same bytes."
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 inline eve.flat-io/buf
@@ -49,4 +50,4 @@ inline eve.flat-io/buf-chunk
 inline eve.flat-io/buf-u8
 inline eve.flat-io/chunk-bytes
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

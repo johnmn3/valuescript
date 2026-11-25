@@ -5,7 +5,7 @@ b0+25 2 2 7 2 50 vs.macros/-val-eq
 b0+409 2 2 3 4 56
 b0+411 2 3 5 3 18
 b0+421 2 2 3 4 56
-b0+422 2 -18 53 -18 68 vs.macros/-sym
+b0+422 2 4 35 4 48 vs.macros/-sym
 b0+432 2 4 28 4 49 vs.macros/-acc1
 b0+444 2 4 17 4 54 vs.macros/-acc-into
 b0+619 2 4 5 4 55 vs.macros/-make-list

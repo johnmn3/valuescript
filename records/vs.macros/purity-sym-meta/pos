@@ -7,10 +7,14 @@ b0+152 2 3 5 8 14
 b0+154 2 4 11 4 23 vs.macros/-truthy?
 b0+679 2 4 7 8 13
 b0+681 2 5 23 5 41 vs.macros/-js-get
-b0+1303 2 -6 24 -6 34 vs.macros/-js-fn?
+b0+1303 2 -29 12 -27 51 vs.macros/-js-fn?
 b0+1830 2 5 9 7 61
 b0+1835 2 7 25 7 45 vs.macros/-js-get
-b0+2457 2 -16 61 -16 68 vs.macros/-truthy?
+b0+2457 2 -4 7 -4 45 vs.macros/-truthy?
+b0+2542 2 -88 22 -88 60 and
+b0+2567 2 -12 132 -12 139 vs.macros/-acc0
+b0+2579 2 -88 22 -88 60 and
+b0+2594 2 -4 7 -4 45 vs.macros/-truthy?
 b0+2984 2 7 11 7 60
 b0+2994 2 5 9 7 61
 b0+2995 2 4 7 8 13

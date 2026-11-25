@@ -143,6 +143,14 @@ temporary's block, a worklist chunk kept aside) is allowed when it
 
 Anything that needs the tally, the epoch, or a free list to know about it is an arena and is not built.
 
+**The ruling on (d) for a manual-lifetime block (John, 2026-11-25; relayed verbatim by the coordinator at 09:37 ET,
+specs/fold-fix/cohost-parfuse/cp19-updates.md, "D1 answered by John: yes").** _"The pin-leak patch's per-thread
+pin-note block is allowed under rule 12 (d): it is thread-local, named `ThreadUnsafe_RT_PINS_BLK`, never walked by the
+tally, and freed by its own thread — the free list seeing it only on its free does not make it an arena (consistent
+with John's 24 Nov 15:16 ET arena ruling)."_ So a per-thread scratch may live in an `rt_alloc_manual` block (no log
+notes it, never in the tally's walk) that its own thread frees with `free_block_off`, on growth and at the thread's
+end (retire.vs, THIS THREAD'S OPEN PINS).
+
 **The rule-12 reading for a compiler-made stats table: the persistent scratch (U2.2, 2026-11-07; U2.2-CHANGES
 §1e's ledger line, brief §2.6 — "it is not left implicit").** The F5 aggregation table lives in rule 12's
 per-thread scratch, and its shape is Q1's (fastpath RULINGS-2026-11-05, operator, verbatim):

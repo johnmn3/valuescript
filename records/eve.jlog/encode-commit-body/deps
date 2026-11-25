@@ -8,10 +8,14 @@ clojure.core/seq
 clojure.core/seq-to-map-for-destructuring
 clojure.core/seq?
 eve.host/alength
+eve.jlog/RID_BYTES
+eve.jlog/RID_TAG
 eve.jlog/body-writer
 eve.jlog/commit-body-size
 list
+nth
 vs.core/char-count
+vs.core/num-add
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

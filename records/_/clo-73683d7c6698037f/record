@@ -1,8 +1,0 @@
-vs-record 1
-name clo-73683d7c6698037f
-source vendor/eve/src/eve/map.cljc
-span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
-module clo-73683d7c6698037f clo-73683d7c6698037f.wasm sha256:539c8ea8727af94fc9f51d09cd1382febe5379276dbe831b3cdae6e919dfcfed 604 kind=1 cid=clo-73683d7c6698037f capc=0 argc=3 arity=67
-leaf clo-73683d7c6698037f 0 "clo-6f4a35bfcd0b7483"
-layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

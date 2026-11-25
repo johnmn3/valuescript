@@ -8,4 +8,4 @@ leaf clo-220c9cdff4d646b5 1 "get"
 leaf clo-220c9cdff4d646b5 2 "symbol"
 leaf clo-220c9cdff4d646b5 3 "eve.deftype-proto.macros/ctor-field-write"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

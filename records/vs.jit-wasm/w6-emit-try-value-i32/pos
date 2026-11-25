@@ -1,30 +1,30 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 19 2 37 vs.jit-wasm/ir-try-body
-b0+19 2 2 3 32 25
+b0+19 2 22 7 22 34 and
 b0+21 2 3 19 3 37 vs.jit-wasm/try-catches
-b0+29 2 2 3 32 25
+b0+29 2 22 7 22 34 and
 b0+31 2 4 19 4 37 vs.jit-wasm/try-finally
-b0+39 2 2 3 32 25
+b0+39 2 22 7 22 34 and
 b0+41 2 5 19 5 57 and
 b0+129 2 5 35 5 53 vs.jit-wasm/catch-count
 b0+290 2 5 32 5 56
 b0+298 2 5 19 5 57 and
-b0+302 2 2 3 32 25
+b0+302 2 22 7 22 34 and
 b0+304 2 6 19 6 56
 b0+388 2 6 33 6 51 vs.jit-wasm/catch-nth
 b0+433 2 6 19 6 56
-b0+439 2 2 3 32 25
+b0+439 2 22 7 22 34 and
 b0+441 2 7 19 7 59
 b0+525 2 7 29 7 55 vs.jit-wasm/ir-catch-bind-slot
 b0+533 2 7 19 7 59
-b0+539 2 2 3 32 25
+b0+539 2 22 7 22 34 and
 b0+541 2 8 19 8 52
 b0+625 2 8 29 8 47 vs.jit-wasm/catch-body
 b0+633 2 8 19 8 52
-b0+639 2 2 3 32 25
+b0+639 2 22 7 22 34 and
 b0+641 2 9 19 9 44 vs.jit-wasm/w6-tail-throw-expr
-b0+1368 2 2 3 32 25
+b0+1368 2 22 7 22 34 and
 b0+1370 2 14 7 14 28 and
 b0+1374 2 0 5 0 40
 b0+1464 2 14 7 14 28 and

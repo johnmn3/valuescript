@@ -1,31 +1,32 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -76 81 -76 90
-b0+16 2 2 11 2 18
-b0+45 2 2 7 2 80
-b0+47 2 -3 42 -3 63 vs.core/prog-h-fmt-has?
+b0+11 2 -3 17 -3 41 vs.core/prog-h-fmt-has?
+b0+45 2 -4 41 -4 48
+b0+47 2 2 23 2 44 vs.core/prog-h-fmt-has?
 b0+237 2 2 19 2 73
+b0+239 2 -3 13 -3 70
+b0+243 2 2 19 2 73
 b0+244 2 2 50 2 72 vs.core/prog-h-fmt-has?
 b0+354 2 2 19 2 73
-b0+355 2 2 7 2 80
+b0+355 2 -4 41 -4 48
 b0+441 2 2 3 6 11
 b0+443 2 3 31 3 55
-b0+449 2 -4 41 -4 48 vs.core/prog-h-fmt-missing-width
+b0+449 2 3 5 3 56 vs.core/prog-h-fmt-missing-width
 b0+477 2 2 3 6 11
 b0+478 2 -4 31 -4 38 vs.core/prog-h-fmt-has?
-b0+668 2 4 13 4 67
+b0+668 2 -4 73 -4 80
 b0+670 2 4 39 4 60 vs.core/prog-h-fmt-has?
-b0+780 2 4 13 4 67
-b0+866 2 -3 13 -3 70
-b0+868 2 -3 17 -3 41 vs.core/prog-h-fmt-has?
-b0+872 2 -3 13 -3 70
-b0+873 2 4 77 4 98 vs.core/prog-h-fmt-has?
-b0+1063 2 -2 11 -2 36 vs.core/prog-h-fmt-mismatch
+b0+780 2 -4 73 -4 80
+b0+866 2 4 9 4 129
+b0+873 2 -13 13 -13 32 vs.core/prog-h-fmt-has?
+b0+1063 2 4 73 4 128
 b0+1065 2 -4 21 -4 28 vs.core/prog-h-fmt-has?
-b0+1175 2 -2 11 -2 36 vs.core/prog-h-fmt-mismatch
-b0+1181 2 -3 13 -3 70
+b0+1175 2 4 73 4 128
+b0+1176 2 -3 13 -3 70
+b0+1180 2 4 73 4 128
+b0+1181 2 4 9 4 129
 b0+1262 2 -5 5 0 10
-b0+1264 2 5 7 5 31 vs.core/prog-h-fmt-bad-flags
+b0+1264 2 -4 7 -1 28 vs.core/prog-h-fmt-bad-flags
 b0+1314 2 -5 5 0 10
 b0+1318 2 2 3 6 11
 b0+1319 0 0 0 0 0

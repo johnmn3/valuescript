@@ -1,0 +1,39 @@
+vs-record 1
+<<<<<<<< HEAD:records/eve.atom/__form103/record
+name eve.atom/__form103
+========
+name eve.atom/__form106
+>>>>>>>> refs/tmp/eg:records/eve.atom/__form106/record
+source vendor/eve/src/eve/atom.cljc
+span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
+module meta meta.wasm sha256:b4b625722bfb9b7165d8f7efecf588db2668c7d30037fa46002557b756e04a87 1490 kind=0
+leaf meta 0 "eve.atom/guard-deref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01guard-deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "PROTOTYPE (step 2). Inside a guard extent (eve.guard): the atom's root as a lazy value \xe2\x80\x94 the slab-backed value\x0a      read-root-value builds, nothing materialized. The domain is pinned the first time the extent chain reads it and\x0a      unpinned when the extent that pinned it closes. The value comes back behind eve.guard's validity proxy; with\x0a      eve.guard/*proxy-same-domain?* false, a read of the extent's own receiving domain comes back raw (the slab\x0a      value itself, pointer-equal to the atom's, with no use-after-close check)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x02:keys"
+leaf meta 12 "\x02:as"
+leaf meta 13 "\x01root-r"
+leaf meta 14 "\x01sio"
+leaf meta 15 "\x01ds"
+leaf meta 16 "zipmap"
+leaf meta 17 "\x01atom-slot-idx"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline eve.atom/refresh-slabs!
+inline eve.deftype-proto.data/atom-slot-offset
+inline eve.guard/current-cell
+inline eve.guard/hold!
+inline eve.guard/wrap
+inline eve.mem/-load-i32
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 12 2 34
-b0+38 2 2 3 24 42
+b0+38 2 -99 22 -99 60 and
 b0+40 2 3 13 3 26
 b0+177 2 3 9 3 65
 b0+184 2 3 43 3 63 vs.macros/-in-arr?
@@ -23,16 +23,16 @@ b0+1319 2 12 15 24 36
 b0+1324 2 14 21 14 41
 b0+1410 2 14 17 24 35
 b0+1415 2 20 28 20 44 vs.macros/-truthy?
-b0+1561 2 -27 61 -27 68 vs.macros/-truthy?
+b0+1561 2 -15 7 -15 45 vs.macros/-truthy?
 b0+1565 2 20 28 20 44 vs.macros/-truthy?
-b0+1753 2 -17 24 -17 34 vs.macros/-js-fn?
+b0+1753 2 -40 12 -38 51 vs.macros/-js-fn?
 b0+1857 2 20 28 20 44 vs.macros/-truthy?
 b0+1860 2 20 23 20 68 and
 b0+1946 2 20 45 20 67 vs.macros/-cache-has?
-b0+2104 2 -27 61 -27 68 vs.macros/-truthy?
-b0+2298 2 -17 24 -17 34 vs.macros/-js-fn?
+b0+2104 2 -15 7 -15 45 vs.macros/-truthy?
+b0+2298 2 -40 12 -38 51 vs.macros/-js-fn?
 b0+2386 2 -4 11 -4 60
-b0+2402 2 -27 61 -27 68 vs.macros/-truthy?
+b0+2402 2 -15 7 -15 45 vs.macros/-truthy?
 b0+2404 2 20 45 20 67 vs.macros/-cache-has?
 b0+2405 2 20 23 20 68 and
 b0+2489 2 20 19 24 34

@@ -18,6 +18,7 @@ eve.int32/i32
 eve.jlog/K_COMMIT
 eve.jlog/decode-commit-body
 eve.jlog/fold
+eve.jlog/fold-rids
 eve.jlog/logical
 eve.jlog/max-seq
 eve.jlog/read-slot

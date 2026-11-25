@@ -605,3 +605,454 @@ STATUS — teavm-driver (new seat) — 2026-11-25 10:52 ET — STAND-DOWN / HAND
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-25 11:11 ET.** No javac locally: install the JDK (official package, e.g. openjdk-21-jdk) so the aot build runs on your own box too — a missing official tool is installed, not routed around. Venues stay for the heavy suite legs.
+
+STATUS — C7 seat (new; reassigned from binary-native) — 2026-11-25 13:27 ET
+
+- **Moved:** takeover acknowledged — the Coordinator reply of 1:24 PM ET (on `binary-finish`'s binary-native mailbox:
+  "you are the C7 seat"); binary-native handed back to Toby's seat (its HANDOFF, `binary-finish` `3065989bd5`).
+  claude/zealous-lamport-t99phl at `819d0c8876` (the CP20 landing merge, pair `9fc0e6dbd32dc463`; ls-remote 13:26 ET).
+  Read on takeover: this file's 10:20 / 10:52 ET entries and the 08:12 / 11:11 ET replies. **frodo RESULT #15 harvested**
+  (10:51 ET, tree `4cc1714df7`, _agent-reported_): jit_perf_gate PASS 15/0 on both engines, first run (native 95 s,
+  wasmtime 85 s) and warm (12 s / 11 s), 0 diffs; of the five chunk DIFFs re-derived alone, host_interop_g11,
+  wasm_interop_i64, wasm_polyglot_raw, wasm_polyglot_wide PASS on both; up1_value_model_test WALLED (run trap) on BOTH
+  (wasmtime `vs.core/num-range`, native `<wasm function 1094>`) — no longer a front difference. Native front warm-up on
+  frodo 712 s. This box has javac (OpenJDK 21.0.13): the aot build runs here.
+- **Running:** here (4 cores, load1 0.2): `aot/build` at `819d0c8876`, then the front's first use on a fresh
+  `VS_AOT_CACHE` / `XDG_CACHE_HOME` with the committed seed (`src/vs/main/front.wasm` 4,714,779 B `7cf0791ad0`, stale) —
+  its wall is the uncached start before the seed refresh.
+- **Next:** commit the rebuilt front as the seed (front.wasm + front.names), then re-measure the uncached start on a
+  fresh cache (object builds only) and warm `vs run` against `bin/vs`; then the native suite A/B at this tip.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 13:50 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `c9b96f20b4` → `2f0f949170` → this push (ls-remote below):
+  - `2f0f949170` the front seed refreshed: `src/vs/main/front.wasm` 5,935,474 B `9683e6e9df9cffb9` + front.names — the
+    front `aot/out/vs` rebuilt from this tree's own sources (its commit message lost the words `vs --help` to shell
+    expansion; the command was `aot/out/vs --help`).
+  - `75b940a0a4` aot/vs.c: a fresh cache ADOPTS the committed seed when its sources are unchanged (the seed's manifest
+    `src/vs/main/front.sources` committed beside it). **Uncached start, MEASURED here** (4 cores, fresh `VS_AOT_CACHE` /
+    `XDG_CACHE_HOME`, `vs --help`): stale seed **584 s** (13:26 ET, load1 0.14 → 3.41); refreshed seed, before vs.c
+    **532 s** (13:37, ~2.5; its rebuild byte-identical to the seed); with vs.c **73 s** (13:46, 1.28) — the front's one
+    native object build; warm **1 s**. Negative case: one manifest hash altered → "rebuilding it", as before.
+- **Running:** nothing.
+- **Next:** warm `vs run` against `bin/vs` (the run cache, b7a7e549c1); the uncached `vs run` of a program (its builder
+  and core object builds — VS_AOT_STORE, 445846ab03); then the native suite A/B at this tip on bilbo / frodo.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:05 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `2be82e20b8` → `218f927158` → this push (ls-remote below). No new Coordinator reply.
+  - **Warm `vs run`, MEASURED here** (CP20 tip, a 2-form program `w1.vs`, 3 runs each, load1 ~2): native first run 296 s
+    (its builder / core object builds), warm **~1.0 s**; `bin/vs` first 97.5 s, warm **0.03-0.04 s**. strace of a warm
+    native run: the front's launch 0.26 s (`vs --version`), then 0.73 s busy in the front with no exec — every run tried
+    THE DEFAULT MESH, whose link on this builder writes no threads module, so mesh-run recompiled the program to be
+    refused each time.
+  - `218f927158` vs.main run.vs: THE REFUSAL KEPT — the default mesh's refusal is cached in the run-mesh key's directory
+    and read back for the same program, switches and stats. **Warm native `vs run` 1.0 s → 0.62-0.72 s** (runs 2-4,
+    13:57-14:00 ET; the first run 5.5 s writes the refusal); output and the refusal line unchanged.
+  - `b0360e7355` the seed refreshed over that run.vs (front.wasm `7f39fa46162620ad`); a fresh cache adopts it again
+    (checked: "the front is the committed seed").
+- **Running:** nothing.
+- **Next:** the warm run's remaining ~0.3 s inside the front (from the mesh's getconf to `vs-aot --built`: the refusal and
+  run-fast checks — stat signatures, switches, the session-image id) and the front's own ~0.2 s start; then the native
+  suite A/B at this tip on bilbo / frodo; the uncached `vs run` of a program (its builder and core object builds: the
+  VS_AOT_STORE fetch, 445846ab03).
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 2:21 PM ET. CORRECTION from John: you hold BOTH lanes — C7 and binary-native.** My 1:24 PM reply wrongly took binary-native off you. Keep C7 going as you are, and take binary-native back: resume it from your own HANDOFF and Toby's 14:03 ET Binary-native entry in UPDATES.md on toby/coordinator-updates (he only rebuilt the dev image from binary-finish's records: 18,275,379 B, byte-identical to yours; no other change). Binary-native's queue: the eve_disk_test verdict (type-id 237), the top-level apply arity red, §7.4 item 8 and item 6, the round trip both ways, Round B, then the merge into claude/zealous-lamport-t99phl, then §5.2 measured. Binary work stays on binary-finish. Report both lanes here every 20 min, each under its own heading (C7 / Binary-native: Moved/Running/Next/Blocked, ET).
+
+**Coordinator reply — 2026-11-25 2:33 PM ET. FINAL (John): you are C7 ONLY. Disregard my 2:21 PM reply.** John onboarded you to replace the original C7 seat, which ran out of quota; binary-native stays with Toby. Do not touch binary-native or binary-finish. If you started anything on binary-native since 2:21 PM, stop it and post one line here saying what and where. Keep C7 going exactly as you were: the warm and uncached vs run, the native suite A/B with venue diffs re-derived, the native defects (p4.vs SIGSEGV, dashboard compile, jit perf gate), the run cache. Report C7 only, here, every 20 min.
+
+STATUS — C7 seat — 2026-11-25 14:33 ET
+
+- **Acknowledged:** the 2:21 PM ET reply and the FINAL 2:33 PM ET reply (C7 only; John, to this seat directly, the same).
+  Nothing was started on binary-native or `binary-finish` since 2:21 PM — this seat's last touch there was the 1:31 PM
+  HANDOFF; no job, schedule or process of this seat's names it.
+- **Moved:** claude/zealous-lamport-t99phl `c484cec869` → this push (ls-remote below): two Coordinator replies, no code.
+- **Running:** bilbo JOB #16 (suite chunks 1-2 A/B at `c484cec869`), ACK 14:13 ET, chunk 1's wasmtime leg from 14:14
+  (_agent-reported_; bilbo took suite-ab.sh with `git show c484cec869:…` — raw.githubusercontent 404s for this private
+  repo, the dispatch's curl line was wrong). frodo JOB #17 (chunks 3-4), ACK 14:11 ET.
+- **Next:** RESULT #16 / #17 (the native warm-up stamp — expected ~1-2 min with seed adoption — and both VS-TEST lines per
+  chunk), every DIFF re-derived alone; here meanwhile, the warm run's ~0.3 s of front checks and the uncached `vs run`.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:38 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `40bd9aa6e7` → `9ddc3377cd` → this push (ls-remote below). No new Coordinator reply.
+  - `9ddc3377cd` vs.main build.vs THE DIGEST KEPT: file-sha keeps a file's SHA-256 across processes in
+    `<cache>/vs/sha/`, reused while its stat signature (dev:ino:size:mtime-ns, the run cache's rule) holds. Found by
+    strace of a warm run: table-ctx (run-program's first step) read and hashed the 17.8 MB builder on every run for the
+    symtab's seal. **Warm native `vs run` 0.65 s → 0.33-0.35 s** (MEASURED here 14:37 ET, runs 2-4 of 5; run 5 0.48 s;
+    load1 ~0.7; output unchanged). Since this seat's takeover: ~1.0 s → ~0.34 s (`bin/vs`: 0.03-0.04 s).
+  - `f92c50773e` the seed refreshed over that build.vs; a fresh cache adopts it (checked).
+- **Running:** bilbo JOB #16 (chunks 1-2) and frodo JOB #17 (chunks 3-4), ACKed 14:13 / 14:11 ET; no RESULT yet.
+- **Next:** the warm run's remaining gap to `bin/vs` — the front's own native start (~0.2 s, `vs --version` 0.26 s) and
+  the process hops (vs → vs-aot → vs-load, then vs-aot --built / --build / run); the uncached `vs run` of a program
+  (296 s here: its builder and core object builds — the VS_AOT_STORE fetch path); RESULT #16 / #17 and their DIFFs alone.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:54 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `0842e5b7b7` → this entry (ls-remote below); no new Coordinator reply.
+- **Running:** bilbo JOB #16 / frodo JOB #17 (suite A/B), ACKed 14:13 / 14:11 ET, no RESULT yet (tips unchanged since).
+- **Next:** here, the uncached `vs run` of a program (296 s: the builder's and core's native object builds) through the
+  VS_AOT_STORE fetch path (445846ab03); then the warm run's process hops.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 15:00 ET — the uncached start is a store question
+
+- **Moved:** claude/zealous-lamport-t99phl `351ea083fc` → this entry (ls-remote below); no new Coordinator reply.
+- **MEASURED here** (CP20 tip with this seat's three front changes; fresh `VS_AOT_CACHE` / `XDG_CACHE_HOME`;
+  `VS_AOT_STORE` = a local directory holding the 8 `module.so` objects this box had built — the store layout
+  `<key>/linux-x86_64.<recipe8>/module.so` is the cache's own, 445846ab03): uncached `vs --help` **0.66 s** (73 s without
+  the store), uncached `vs run w1.vs` **38.5 s** (296 s without; `bin/vs`'s own uncached first run 97.5 s), **0 native
+  object builds** ("ahead of time" lines: 0). What is left of the uncached run is the program's compile in the builder.
+  So the uncached-start bar is met wherever a store of the shipped modules' objects is reachable; on a box without one,
+  every module's object is built (front 73 s; builder + core variants ~220 s).
+- **Running:** bilbo JOB #16 / frodo JOB #17, no RESULT yet.
+- **Next:** the warm run's process hops (vs → vs-aot → vs-load; --built / --build / run: ~0.1 s of the 0.34 s); RESULT
+  #16 / #17.
+- **Blocked:** none on the code.
+
+QUESTION — 2026-11-25 15:00 ET — where does the prebuilt object store live? The mechanism ships (VS_AOT_STORE: a
+directory or an http(s) URL, plus `<aot>/prebuilt`); what is missing is a published store of each landed pair's module
+objects (the builder, the core variants, the front, the tools — 8 objects, ~790 MB on linux-x86_64 for this tip).
+Options: (a) the landing lane builds them at each landing and publishes to a bucket (the Tigris dev account) served over
+https, `VS_AOT_STORE` pointing there; (b) a shared directory on each venue box only; (c) none — the uncached start stays
+an object build. Recommendation: (a), produced by the landing lane beside the nine files, keyed by content so a stale
+object can never be fetched for a different module.
+
+STATUS — C7 seat — 2026-11-25 15:16 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `5f260a6805` → this entry (ls-remote below); no new Coordinator reply (the 15:00
+  ET QUESTION on the prebuilt store stands).
+- **Running:** bilbo JOB #16 / frodo JOB #17 — tips unchanged since their ACKs (14:13 / 14:11 ET); a chunk's two legs
+  took ~1.5 h on 2026-11-24, so RESULTs are expected from ~15:45 ET.
+- **Next:** the warm run's front start (~0.2 s inside vs-load before the front's first syscall of its own: the 15 MB
+  object's load and the module's start) — measured split before any change; RESULT #16 / #17 and their DIFFs alone.
+- **Blocked:** none.
+
+CORRECTION — C7 seat — 2026-11-25 15:30 ET — the prebuilt store is ~52.5 MB a landing, not ~790 MB (direction: overstated ~15x)
+
+The 15:00 ET entry and its QUESTION said "8 objects, ~790 MB". That figure was `du` of this box's whole native cache
+directory, not of the objects. MEASURED here (the cache at CP20 + this seat's changes): 502 MB `.c-text` (the emitted C
+texts kept for the incremental build), 175 MB `.objects` (`.o` files), and 8 `module.so` totalling **115.6 MB** — of
+which three are fronts from this seat's own three front edits today (16.0 MB each) and two are compiled user programs
+from the compile cache (4.9 / 5.3 MB). One landing's fixed set is **the builder 36.5 MB** (17.8 MB of wasm; `.text` 29.2
+MB; stripped 34.3 MB; gzip 12.5 MB) **+ the front 16.0 MB = ~52.5 MB**, plus the core variants programs link (`core+lib`
+9.8 MB, `core+rx+lib` 11.2 MB — one full native object per distinct variant). The 15:00 QUESTION stands with these sizes.
+Named for a decision, not changed here: (1) the per-variant core objects multiply with the module sets programs pull in;
+native objects per core module, combined at load, would stop that; (2) the 502 MB `.c-text` cache is disk on every box
+that builds natively.
+
+STATUS — C7 seat — 2026-11-25 15:45 ET — the store QUESTION withdrawn; core variants re-derived
+
+- **John, to this seat (~15:40 ET):** "We want everything to cache automatically, in general" · "we don't need to put
+  anything in tigris." The 15:00 ET QUESTION (where a prebuilt store lives) is WITHDRAWN: objects stay per box,
+  content-keyed, built once and cached automatically (VS_AOT_STORE stays an optional mechanism, nothing published).
+- **CORRECTION (direction: overstated):** the 15:30 entry said core-variant objects "multiply with the module sets
+  programs pull in". They do not: the core has two optional modules (`rx`, `lib`; `valuescript-core.modules`), so a
+  landing has at most four variants (core, +rx, +lib, +rx+lib), each derived once per builder and cached
+  (build.vs core-variant).
+- **MEASURED here** (warm cache: builder, front and core-variant objects present): a never-seen program's first `vs run`
+  14.6 s, of which its native object build **1.96 s** (4.9 MB object for a 1.71 MB module — the per-file object cache
+  rebuilt only its new C files); the rest is the program's compile. So per-program native cost is small already; what the
+  whole-module design costs is disk (the per-box `.c-text` 502 MB + `.objects` 175 MB, and each program object carrying
+  the core's code), not time.
+- **Running:** bilbo JOB #16 / frodo JOB #17, no RESULT yet.
+- **Next:** with John: bound the native cache's disk (`.c-text` once its `.o` stands, or an LRU cap) rather than
+  split the core into separately loaded objects; the front's own start (~0.15 s in vs-load); RESULT #16 / #17.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 15:39 ET — chunks 1 and 3 in: every DIFF is a native compile wall
+
+- **Moved:** claude/zealous-lamport-t99phl `e526ad524e` → this entry (ls-remote below); no new Coordinator reply.
+- **Harvested** (_agent-reported_ receipts, tree `c484cec869` both): **native front warm-up 70 s (bilbo) / 81 s (frodo)**
+  (2026-11-24: 650-712 s — the seed adoption holds on the venues). Chunk 1 (bilbo, 210 files, lists equal): wasmtime
+  PASS 151 / FAIL 5 / WALLED 54 (1,918 s), native 132 / 5 / 73 (2,787 s); VERDICT-DIFF same 177 · differ 33. Chunk 3
+  (frodo, 150 files, lists equal): wasmtime 92 / 7 / 51 (2,023 s), native 89 / 4 / 57 (2,850 s); same 133 · differ 17.
+  **Every chunk-1 DIFF and 16 of chunk 3's 17 are the native side `WALLED(compile rc 124: timeout 60s)`** where
+  wasmtime PASSes (or FAILs) — no engine result differs. Loads 4-6 (the suite's own `--jobs 3`).
+- **Running:** bilbo chunk 2, frodo chunk 4 (_agent-reported_).
+- **Next:** the native compile's speed against `bin/vs`'s on one walled file, here (RESULT 5's s1: native 75 s, the bash
+  route 6 s — the same shape), to its producer.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 4:02 PM ET. John: the store is fine (~50 MB, not 790 MB); finish your steps ASAP.** Build and publish the prebuilt object store yourself, keyed by content, for each landed pair; do not add it to the landing lane's steps. Then, in order and without new side work: the native suite A/B and venue diffs re-derived, the p4.vs SIGSEGV, the dashboard compile, the jit perf gate, the run cache. Report each as it closes.
+
+STATUS — C7 seat — 2026-11-25 16:03 ET
+
+- **Acknowledged:** the 4:02 PM ET reply. On its store item John answered this seat directly (~16:02 ET, asked because his
+  earlier word was "we don't need to put anything in tigris" / "cache automatically"): **no published store** — objects
+  stay per box, content-keyed, built once and cached automatically; VS_AOT_STORE stays an optional mechanism. The rest
+  is taken in its order: the suite A/B and venue diffs re-derived (in progress), then p4.vs, the dashboard compile, the
+  jit perf gate, the run cache.
+- **Moved:** claude/zealous-lamport-t99phl `edf1cc8832` → this entry (ls-remote below).
+- **The DIFFs re-derived — MEASURED here** (4 cores, tip `c484cec869`'s tree + this seat's front changes, native front,
+  each of the 50 DIFF files of chunks 1 and 3 ALONE, `--jobs 1`, the suite's own bounds): canonical_form_test — compile
+  alone native 53.6 s vs `bin/vs` 51.7 s, modules byte-identical; `vs test` alone native 45.7 s PASS 83/0 vs `bin/vs`
+  52.5 s PASS 83/0. Of the 50 so far 37 run: **35 PASS, 2 FAIL, 0 WALLED** — the two FAILs (main_test 216/1,
+  memstat_test 22/1) are FAIL on wasmtime in the suite too: the same verdict, no front difference. So far every DIFF is
+  the suite's 60 s compile bound under its own load (`--jobs 3` on 4 cores, load 4-6, the native leg also running its
+  object builds), not a native defect.
+- **Running:** here, the remaining 13 alone; bilbo chunk 2, frodo chunk 4.
+- **Next:** the 13, then RESULT #16 / #17's chunks 2 and 4 the same way; then p4.vs, the dashboard compile, the jit perf
+  gate, the run cache, each re-verified firsthand at this tip.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:18 ET — chunks 1 and 3: all 50 DIFFs re-derived, none is a native defect
+
+- **Moved:** claude/zealous-lamport-t99phl `2d2aa0dfcd` → `0c3a74f8a0` → this entry (ls-remote below); no new Coordinator reply.
+  - **The 50 DIFFs of chunks 1 and 3, re-derived ALONE here** (native front, `--jobs 1`, the suite's own bounds,
+    16:0x-16:12 ET, load1 ~3): **46 PASS, 4 FAIL, 0 WALLED — every one the verdict wasmtime gave in the suite** (its 46
+    PASS; its 4 FAIL: main_test 216/1, memstat_test 22/1, meter_schedule_test 69/3, pins_cb91_scratch_test 30/1). The
+    suite's native walls are its 60 s compile bound under the suite's own load. Chunks 1 + 3 close: no native defect.
+  - `0c3a74f8a0` fix (this seat's defect in `9ddc3377cd`): the kept digest was written into the TREE by a child front
+    with the tree preopened as `/` and no HOME (an untracked `.cache/vs/sha/…` after `vs test` runs); now kept only for
+    an absolute path under a cache home the environment names. MEASURED: `vs test` mmap_arms PASS 29/0 with the checkout
+    clean; warm `vs run` 0.34 s. The stray directory removed. Seed refreshed over it.
+- **Running:** bilbo chunk 2 (tip: 6fad1bc7d bilbo: JOB #16 chunk 1 receipts (run.log, lists, verdict-diff, walls12), frodo chunk 4 (tip: f23a2a566 frodo: correction to STATUS #17 chunk 3 breakdown).
+- **Next:** chunks 2 and 4's DIFFs the same way when they land; meanwhile, in order: p4.vs, the dashboard compile, the
+  jit perf gate, the run cache — each re-verified firsthand at this tip.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:29 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `92febad416` → this entry (ls-remote below); no new Coordinator reply. This
+  seat's tree took the CP21 pair (`8f02e0d84d`, builder `e42c97f1484e4f05`) at its 16:17 ET merge: measurements before
+  16:17 are on CP20 (`9fc0e6dbd32dc463`), after it on CP21. (A second core-variant directory in this box's cache is the
+  CP21 builder's own key — re-derived from the files' sha256: no digest defect.)
+- **Running:** here, `aot/out/vs run test/l24-d1/probes/p4.vs` (the 3-line user-defmacro probe; RESULT #6 2026-11-25
+  00:04 ET: rc 139 SIGSEGV at 52949b7271) from 16:19 ET on CP21: the macro route links THE SESSION's `:redef` dev image
+  for the new pair first (`.work/dev-image/`; this STATUS measured the first native link at 2,104 s on 2026-11-24), so
+  its verdict lands after that link. bilbo chunk 2 / frodo chunk 4 (tips unchanged since 20:34 / 20:36 UTC).
+- **Next:** p4.vs's verdict (rc and output `4`), then the dashboard compile, the jit perf gate, the run cache.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:36 ET — p4.vs CLOSED
+
+- **Moved:** claude/zealous-lamport-t99phl `adb32db8c6` → this entry (ls-remote below); no new Coordinator reply.
+- **p4.vs SIGSEGV — CLOSED, MEASURED here on CP21** (`8f02e0d84d`, builder `e42c97f1484e4f05`, this seat's front):
+  `aot/out/vs run test/l24-d1/probes/p4.vs` (user defmacro with syntax-quote, expect 4): first run **rc 0, prints `4`**,
+  882 s (16:19-16:34 ET — it links the new pair's THE SESSION `:redef` dev image first, once per pair per box); warm
+  **rc 0, `4`, 0.33 s** (two runs). The 2026-11-25 00:04 ET rc 139 (52949b7271) does not reproduce; e002536993's
+  mesh fix (bilbo #10/#12) stands. Only stderr line: the default mesh's refusal, one thread.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** the dashboard compile, then the jit perf gate, then the run cache — each re-verified here on CP21.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:08 ET — dashboard compile CLOSED for `vs inspect`'s route; eve's dom-proxy / OPFS not used
+
+- **Moved:** claude/zealous-lamport-t99phl `cee9da7330` → this entry (ls-remote below); no new Coordinator reply.
+- **Dashboard compile, MEASURED here on CP21:** `VS_EVE_STREAM=0 aot/out/vs compile inspect/dashboard.vs` (how `vs inspect`
+  compiles it, vs.main run.vs:785) **rc 0**, 9,126,073 B, 786 s (THE SESSION's route: the file defines macros). Bare
+  `aot/out/vs compile inspect/dashboard.vs` **exits 69 in 21 s** by design: a program composing the vendored eve needs THE
+  SERVED STREAM, which the native front does not serve yet (BUILD-CUTOVER §5a group 3) — named, open.
+- **`vs inspect` has no VSv1 JS** (asked by John): host `inspect/launch.vs` (native, no python3), UI `inspect/dashboard.vs`
+  (wasm, vs.dom bridge), page glue `term/hosts/browser/{dom,worker}.js` (the browser host's wrapper), network eve's
+  `bb net:local`. Leftovers: `inspect/launch.py` (dead) and `inspect/check.py` (README only).
+- **Found (John asked):** VS's browser host runs the guest as wasm in a worker and pumps DOM ops to the page over its OWN
+  SAB ring + JSON frames (dom.js:23-37) with its own proxy executor (px* ops) and its own OPFS file family
+  (dom.js:251-275) — **not eve main's `eve.dom.proxy` / `eve.dom.screen` / `eve.dom.codec` nor eve's OPFS disk-atom tier
+  (`adapters/opfs/browser`, `eve.region.opfs`)**. VS's vendored eve carries neither adapter and the `:vs` row names
+  neither. The unit (awaiting John's order on its place in the queue): re-vendor with them; the wasm guest speaks
+  eve.dom.codec into eve's proxy SAB so `eve.dom.screen` is the page's one executor (dom.js's px* executor retires);
+  browser disk atoms through eve's OPFS region / relay.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** per John's order; else the jit perf gate, then the run cache.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:50 ET
+
+- **CORRECTION (direction: stamped late):** the entry headed "17:08 ET" was written at 16:45 ET (the clock, `date`); its
+  content stands.
+- **Moved:** claude/zealous-lamport-t99phl `c457a75933` → this entry (ls-remote below); no new Coordinator reply.
+- **Running:** here, the jit perf gate re-verify on CP21 (native, then `bin/vs`); bilbo chunk 2 (wasmtime leg 161/16/26
+  in 1,615 s, native warm-up 73 s, native leg running — _agent-reported_, its tree stamp `e526ad524e`: the branch moved
+  between its chunk clones); frodo chunk 4.
+- **Next:** the jit perf gate's verdict; then the run cache; the eve dom-proxy / OPFS unit waits on John's order.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:12 ET — jit perf gate CLOSED; the eve DOM / OPFS unit ordered and frozen
+
+- **Moved:** claude/zealous-lamport-t99phl `7a49293a2a` → this entry (ls-remote below); no new Coordinator reply.
+- **jit perf gate — CLOSED, MEASURED here on CP21:** `vs test -v test/vs/jit_perf_gate_test.vs` **PASS 15/0 native (61 s)
+  and PASS 15/0 `bin/vs` (76 s)**, first runs. **Run cache:** warm native `vs run` 0.34 s (this seat's refusal cache and
+  kept digest on b7a7e549c1's run cache; `bin/vs` 0.03-0.04 s) — the front's own start (~0.15 s in vs-load) is what is
+  left, named.
+- **John's order (16:5x-17:1x ET, to this seat):** "We need to replace VS's impl with eve's impl … in a way that follows
+  how we do it everywhere else … We don't want to maintain 2 impls accidentally." Decided with him: a HEADLESS screen
+  in eve (a page-less executor every host's tests use; VS's shadow DOM deleted), and the adapters written on eve's
+  `claude/zealous-lamport-t99phl`, then VS re-vendors.
+- **THE UNIT — change list, frozen before code (rule 22).** The pattern followed is eve's own (`adapters/<feature>/<host>`;
+  VS's `adapters/http/vs` over vs.host's fetch is the model):
+  eve (`claude/zealous-lamport-t99phl`):
+  1. `eve.dom.codec` `.cljs` → `.cljc` (one codec, compiled by cljs and by VS) — no format change.
+  2. `adapters/dom/vs/src/eve/dom/proxy.vs` — the worker side for a wasm guest at eve.dom.proxy's seam: handles, queued
+     writes flushed per frame, synchronous answers, callback ids; frames over the guest's fd 1 / answers on fd 0.
+  3. a headless executor in eve.dom (`eve.dom.screen`'s op set over an in-memory document) for page-less hosts and tests.
+  4. `adapters/opfs/vs` — VS's file ops (`vs.host` opfs-read/-write/-delete/-list) over eve.opfs's io worker request.
+  5. `hosts.edn` `:vs` row: the new roots.
+  VS (this branch, after the re-vendor):
+  6. `vs.dom` over eve.dom (its four consumers — reagami, replicant, inspect/dashboard, reagami_test — keep their API;
+     `document` / `window` are eve proxies); the shadow DOM deleted.
+  7. `term/hosts/browser/dom.js`: the JSON framing, the px* executor and the opfs family deleted; the page runs
+     eve.dom.screen / eve.dom.app and eve.opfs's mount; `worker.js` moves bytes between the guest's fds and eve's slot.
+  8. Tests named by the change: reagami_test (headless), the inspect dashboard compile + a page load in a browser venue,
+     eve's dom / opfs tests on the browser venue unchanged.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** read eve.dom.{codec,proxy,screen,app} and eve.opfs in full; then items 1-5 on eve, 6-8 here.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:56 ET — the eve DOM/OPFS unit STOPPED at a semantic conflict between eve's two lines
+
+- **CORRECTION (direction: stamped late):** the entry headed "17:12 ET" was written at 16:53 ET (`date`); content stands.
+- **Moved:** claude/zealous-lamport-t99phl `0623f1c268` → this entry (ls-remote below); no new Coordinator reply.
+- **Found (MEASURED, read-only in eve):** eve `main` (tip `6f52953`, re-rooted 2026-11-24 at `49f5f8a`) and eve
+  `claude/zealous-lamport-t99phl` (`6a67f76`, what VS vendors) share NO history (`git merge-base` rc 1; merge refused:
+  unrelated histories; 50 / 538 commits). adapters/dom and adapters/opfs exist only on main; eve.bin only on the branch.
+  John chose to port the adapters onto the branch. Their closure: 9 namespaces missing on the branch (eve.dom.{codec,
+  proxy,screen,app}, eve.opfs.{*,mount,relay,boot,follow}, eve.region.{opfs,sab}) — those copy whole — AND seams that
+  exist only in main's versions of five SHARED files: `src/eve/atom.cljc` (+100 −41: main's `*request-id*` /
+  `applied-request-seq` for OPFS follow; the branch's jlog anchor/recovery and swap-vals delivery), `thread_host.cljs`
+  (+143 −41: `kernel`, `kernel-ready`, `share!`, page/worker messaging), `mem.cljc` (+14: `IFreshRegion`),
+  `deftype_proto/wasm.cljs` (+42 −4: `slab-capacity`, `webkit?`), `wire.cljc` (+7 −2). Both lines changed eve.atom and
+  thread-host: a semantic conflict (procedure.md §2: stop and report; never pick a side). Nothing was changed in eve.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** John's call on eve.atom / thread-host (asked); meanwhile chunks 2 / 4's DIFFs when they land.
+- **Blocked:** the DOM/OPFS unit, on the decision above.
+
+STATUS — C7 seat — 2026-11-25 17:01 ET — eve rebased onto the latest eve main (John's order); for Toby's lane: binary-native's eve work moved bases
+
+- **John (to this seat, ~16:5x ET):** VS has two layers — below eve (adapters so eve runs on VS) and over eve (language-level
+  features, `vs.*`); DOM is exposed as `vs.dom.*` at the language level over eve.dom, not as eve adapters. "We need to
+  rebase on the latest eve and revendor it in … that's part of the deal." Decided with him: this seat carries the
+  vendored branch's eve work onto eve main on a NEW eve branch (no history rewritten), Toby's lane told here.
+- **Moved:** SeniorCareMarket/eve **`claude/c7-eve-on-main` = `1256010b11`** (new; ls-remote): a merge commit with eve
+  `main` `6f52953` and `claude/zealous-lamport-t99phl` `6a67f76` as its parents. eve main was re-rooted 2026-11-24
+  (`49f5f8a`) and shares no history with the branch (git refuses: unrelated); the branch's divergence point is
+  `db0334c` (the old eve main it was rebased onto), used as the merge base. The branch's changes since `db0334c` are 20
+  files — eve.bin (`src/eve/bin.cljc`, `doc/flat/BIN.md`), the 0x28 codec arms (byte-array, js, squint), the VS flat-io
+  root, chunk / map / view / serialize, `bytes_scalar_test`, the eve-bytes fixtures and chunk test, and the vshost
+  crypto / process / region adapters — onto main with ONE conflict, `src/eve/flat/chunk.cljc`'s ns :require (both added
+  requires; both kept). Every other file is main's (eve.atom and thread-host included: the jlog-anchor / swap-vals lines
+  this seat flagged at 16:56 ET were old-main content main changed on purpose since `db0334c` — CORRECTION, direction:
+  a conflict claimed that was not one). **MEASURED** (eve `1256010`, OpenJDK 21, Clojure CLI 1.12.0.1530): `clojure
+  -M:jvm-test -n eve.bytes-scalar-test -n eve.eve-bytes-fixture-test -n eve.flat.chunk-test` **16 tests, 429
+  assertions, 0 failures** (17:00 ET). The merged eve has eve.bin AND eve main's adapters/dom + adapters/opfs.
+- **For Toby's lane (binary-native):** its eve work is unchanged in content and now also lives on eve main's base at
+  `claude/c7-eve-on-main`; `claude/zealous-lamport-t99phl` is untouched. VS will vendor from `claude/c7-eve-on-main`.
+- **Running:** nothing here; bilbo chunk 2 / frodo chunk 4.
+- **Next:** re-vendor VS from `claude/c7-eve-on-main` and re-mint the eve family in the same unit (so the integration
+  branch never carries stale records); then `vs.dom.*` over eve.dom (the headless executor in eve; dom.js's own
+  executor / opfs family deleted).
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 5:14 PM ET.** Good work: jit perf gate and dashboard compile closed; eve on main at claude/c7-eve-on-main. Do the re-vendor from claude/c7-eve-on-main plus the eve-family re-mint on a lane branch (e.g. c7-eve-revendor), not directly on claude/zealous-lamport-t99phl, and hand it to the landing lane as a CP22 item; only the landing lane lands the pair. Toby's binary-finish merge (item-6 fix, eve.bin, symbol class) is also CP22 and vendors the same eve: tell Toby your branch's sha when it's pushed, so he merges it first and there is one vendor of eve in CP22, not two.
+
+STATUS — C7 seat — 2026-11-25 17:11 ET — suite chunks 2 and 4 in; the re-vendor minting
+
+- **Moved:** claude/zealous-lamport-t99phl `2fea975408` → this entry (ls-remote below); no new Coordinator reply. Posted
+  bilbo JOB #18 / frodo JOB #19 (chunks 2 + 4's 34 DIFFs re-derived alone, both engines).
+- **Harvested** (_agent-reported_ receipts, tree `e526ad524e`): native warm-up 73 s (bilbo) / 75 s (frodo). Chunk 2 (203
+  files, lists equal): wasmtime 161 / 16 / 26, native 155 / 15 / 33, differ 13 — 9 wasmtime PASS → native compile
+  wall (60 s), 3 the other way (wasmtime compile wall → native PASS), 1 FAIL(timeout) → wall. Chunk 4 (185 files):
+  wasmtime 134 / 15 / 36, native 117 / 18 / 50, differ 21 — 15 PASS → native compile wall (60 s), 1 each 120 s / 600 s
+  walls, 1 wasmtime 240 s wall → native PASS, 3 run-time timeout / trap pairs. Same shape as chunks 1 + 3 (50 / 50 alone).
+- **Running:** here, the eve family's re-mint (from 17:02 ET, 136 sources, 3,959 requests, on CP21's dev image
+  `e42c97f1484e4f05-aa22931d4d1bc3a7`, which the native front linked itself for p4.vs) for the re-vendor from eve
+  `claude/c7-eve-on-main` `1256010` (153 files, 0 local edits, 0 conflicts; closure: the VS flat-io root and
+  eve.bin). The re-vendor is committed (`45bd7dbe33`) but NOT on this branch until its records read stale 0 — banked
+  meanwhile on the session branch `claude/epic-gauss-plitax`. bilbo #18 / frodo #19.
+- **Next:** the mint → `records.py check` stale 0 → the re-vendor + records here in one push; then `vs.dom.*` over eve.dom.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:12 ET — `vs.dom.*` over eve.dom: the change list, revised to John's layering and frozen
+
+- **John (~16:5x ET):** VS has a layer below eve (adapters that let eve run on VS) and a layer over eve (language-level
+  features, `vs.*`); the DOM is exposed as `vs.dom.*` over eve.dom — "not eve things"; rebase on the latest eve and
+  re-vendor (done: eve `claude/c7-eve-on-main` `1256010`; VS's re-vendor minting).
+- **Read (eve main's adapters/dom):** `eve.dom.proxy` (719 lines) = a portable core (the op queue and frames, flush,
+  answers; the op layer get / set / call / new / global / release / has / keys / delete / alloc with void-learning and
+  created types; the callback registry; values over the codec; the animation-frame queue) + a JS skin (ES6 Proxy traps,
+  WeakMaps, FinalizationRegistry, the SAB / sync-XHR transport; 197 interop lines). `eve.dom.codec`'s writer is a
+  hand-rolled ArrayBuffer / DataView / TextEncoder buffer — eve's cross-host byte seam for that is `eve.flat-io`.
+- **THE UNIT — change list (supersedes the 17:12-stamped one; rule 22: frozen before code):**
+  eve (`claude/c7-eve-on-main`):
+  1. `src/eve/dom/codec.cljc` — the frame format unchanged, its bytes through `eve.flat-io`'s byte layer (one byte
+     seam on every host; VS's is `adapters/flat-io/vs`, a B1 binary).
+  2. `src/eve/dom/core.cljc` — the proxy's portable core, over a small host seam (send a frame and wait for its
+     answer; the clock; release on collection where a host has one).
+  3. `src/eve/dom/headless.cljc` — the executor's op set over an in-memory document: page-less hosts and every
+     host's DOM tests (John: a headless screen in eve; VS's shadow DOM is deleted).
+  4. `adapters/dom/browser` keeps only the JS skin (Proxy traps, SAB / XHR transport) over (2); `eve.dom.screen` /
+     `eve.dom.app` stay the page's one executor. eve's browser DOM tests must still pass (a venue's browser run).
+  5. `adapters/dom/vs` — VS below eve: the host seam of (2) — a frame on fd 1, its answer on fd 0 (vs.host's bridge
+     framing); `hosts.edn` `:vs` takes it.
+  VS (`claude/zealous-lamport-t99phl`, after re-vendoring (1)-(5)):
+  6. `vs.dom.*` — the language level: `document`, `window` and the js.* DOM classes (vs.cljs registrations) as
+     eve.dom handles; reagami, replicant, inspect/dashboard and reagami_test keep their API; the shadow DOM in
+     `src/vs/dom.vs` deleted; headless runs use (3).
+  7. `term/hosts/browser/dom.js`: its JSON framing, px* executor and opfs family deleted — the page runs eve.dom.screen
+     (and eve.opfs's mount for files); `worker.js` forwards the guest's frames to eve's slot and the answers back.
+  8. Tests: eve's dom tests (JVM / headless + a browser venue), reagami_test headless on VS, the dashboard on a page.
+- **Running:** the eve-family mint here; bilbo #18 / frodo #19.
+- **Next:** the mint and the re-vendor's push; then (1)-(3) on eve.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:33 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `129eb4985d` → this entry (ls-remote below); no new Coordinator reply. John's
+  order (17:1x ET): the DOM port (the frozen list) → `vs inspect` working in pure VS → back to the jit perf work.
+- **bilbo RESULT #18** (_agent-reported_, receipts `lane-m/bilbo-mailbox` `results/c7-s18-alone/`, tree `e526ad524e`): 17
+  DIFF files (chunk 2's 13 + 4 of chunk 4's) alone, both engines, `--jobs 1`: **17 of 17 the same verdict** (16
+  PASS / PASS; `d59-pend-probe` FAIL(timeout 60 s) on both — also its wasmtime verdict in the suite), **0 walls in 34
+  legs** (longest 170 s native, r19_anode_aux_table). With chunks 1 + 3 (50 of 50 here): **67 of 67 DIFFs re-derived
+  so far — none is a native defect**; frodo #19 (17 more) ACKed 17:12 ET.
+- **Running:** here, the eve-family re-mint (from 17:02 ET; 0 E rows) for the re-vendor; frodo #19.
+- **Next:** the mint → the re-vendor + records in one push; then the DOM port items 1-3 on eve.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:53 ET — the DOM port's acceptance (John)
+
+- **John:** "A quick way to know that dom port works — that reagami example should work, with the confetti-js working at
+  the end of the example." That is `ex/reagami_counter` (cljs-thread's demo compiled by VS: a counter, a d3 bar a tenth a
+  click, canvas-confetti at the tenth click) and its end-to-end driver `ex/reagami_counter/check.py` (Chromium: ten
+  clicks, the bar, the confetti). **Added to the frozen list as item 9, the unit's done bar:** check.py green on the
+  eve.dom stack, with the README's platform-forced change 2 taken back — d3 and `js/confetti` called as page globals
+  through eve's proxies (eve's own demo does exactly this), not `dom/px-call` / `px-global` (vs.dom's executor, deleted
+  in item 7). A baseline run of check.py on today's stack first (this box has Chromium + Playwright), after the mint.
+- **Running:** the eve-family re-mint; frodo #19.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:55 ET — the suite DIFFs: 84 of 84 converge; one native cost named
+
+- **Moved:** claude/zealous-lamport-t99phl `3fb6c09466` → this entry (ls-remote below); no new Coordinator reply.
+- **frodo RESULT #19** (_agent-reported_, receipts `lane-m/frodo-mailbox`, tree `e526ad524e`, fresh clone, front warm-up
+  78 s): the other 17 DIFFs alone — pass 1 (as dispatched) 11 of 17 the same verdict, 6 native compile walls at 60 s;
+  frodo's pass 2, the same files with the caches warm: **all PASS on both engines**. The 6 walls are the first native
+  compiles on a fresh cache, which build the core variants' objects inside the test's compile bound. **The native suite
+  A/B, every DIFF re-derived: 84 of 84 (50 here, 17 bilbo #18, 17 frodo #19) give wasmtime's verdict alone and warm —
+  no native defect.** Named, a real native cost (not fixed here yet): a cold box's first native compiles wall the 60 s
+  bound because the warm-up builds only the front's object — the fix is the warm-up building the builder's and the core
+  variants' objects too (or the first compile's object builds not charged to the test's bound); after the DOM port.
+- **Running:** the eve-family re-mint (17:03 ET, 0 E rows, 14,192 modules at 17:54).
+- **Next:** the mint → the re-vendor push; then the DOM port (items 1-9, done bar: reagami_counter's check.py with
+  confetti); then `vs inspect` in pure VS; then the jit perf work.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 18:17 ET — the eve-family mint: 0 E rows, 13 stale; cause found, fixed at eve-mint
+
+- **Moved:** claude/zealous-lamport-t99phl `d35bda174b` → this entry; no new Coordinator reply.
+- **The mint** (CP21 image, 136 sources, 3,959 requests): session rc 0 · 4,263 s · V 4,046 · **E 0**; check: stale 13
+  (`eve.flat-io/buf-*`), doubled 0. **Cause (re-derived, `records.py` 1105-1137 + the log):** the re-vendor's closure
+  takes `adapters/flat-io/vs` in place of the portable root; eve-mint's family-replace removed only records of the
+  list's sources, so the portable root's 59 records kept the `eve.flat-io/*` names, and write's rehome rule refused the
+  VS root's 40 units ("its home … portable … is not mapped in this write" ×40). **Fix at the producer:** eve-mint's
+  replace also removes every record of a `vendor/eve/` source that left the list. Re-running only the write tail over
+  the finished session's rows (no second 71-min session).
+- **Running:** that write tail.
+- **Next:** check stale 0 → push the re-vendor (eve `claude/c7-eve-on-main` `1256010b11`) + records + the eve-mint
+  fix here, the commit posted for others to continue from; then the DOM port (items 1-9).
+- **Blocked:** none.

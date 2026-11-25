@@ -1,10 +1,10 @@
 vs-record 1
 name clo-0273bf88ee1e4617
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:d0d7aff3b078675e3f232de32a94495916ae789a76883402171969bb9921ee43 1003
+span sha256:dfdf11ad81261de53615350be69899db5e39fc369b2761a46137a79a576cb6a2 1051
 module clo-0273bf88ee1e4617 clo-0273bf88ee1e4617.wasm sha256:b9a5ac036d3cef4c085a3166d06284a07fd3d46dd892b602380b881180827623 609 kind=1 cid=clo-0273bf88ee1e4617 capc=0 argc=1 arity=65
 leaf clo-0273bf88ee1e4617 0 "java.lang.Throwable"
 leaf clo-0273bf88ee1e4617 1 "vs.core/prog-h-catch?"
 leaf clo-0273bf88ee1e4617 2 "throw-error"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

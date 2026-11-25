@@ -104,6 +104,4 @@ b0+6603 2 19 15 26 22
 b0+6607 2 2 3 27 37
 b0+6609 2 27 17 27 35 vs.macros/-acc-push
 b0+6617 2 27 5 27 36 vs.macros/-make-list
-b0+6620 2 -52 46 -52 57 vs.macros/-sym
-b0+6627 2 27 5 27 36 vs.macros/-make-list
 b0+7042 0 0 0 0 0

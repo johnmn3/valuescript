@@ -1,10 +1,13 @@
 *
 +
 -
+=
 not
 vs.core/prog--seq
+vs.core/prog-h-gen-kind
 vs.core/prog-h-lzchunked?
 vs.core/prog-h-xv-cat-ix
+vs.core/prog-h-xv-cat-range
 vs.core/prog-h-xv-cat-seq
 vs.core/rt-items
 vs.core/rt-lix

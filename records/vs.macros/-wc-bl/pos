@@ -1,10 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+15 2 1 28 1 39 vs.macros/-kw
-b0+25 2 -10 21 -10 45 vs.macros/-list3
-b0+27 2 -11 15 -11 22
-b0+31 2 -10 29 -10 39 vs.macros/-sym
-b0+49 2 -10 21 -10 45 vs.macros/-list3
-b0+249 2 -9 24 -5 46 vs.macros/-make-vector
-b0+414 2 -10 21 -10 45 vs.macros/-list3
+b0+25 2 1 21 1 44 vs.macros/-vec3
+b0+312 2 -3 11 -3 35
+b0+318 2 1 21 1 44 vs.macros/-vec3
 b0+422 0 0 0 0 0

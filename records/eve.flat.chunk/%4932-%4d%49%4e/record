@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/I32-MIN
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:f7554e11a71d08e53c10dc28a38811538dfc22780857f6ed44a99c9a51a2af61 211
+span sha256:ae2f507429e8bc040c1678286f93d8031a8d222e6629011f6b9419fd0ae0b7f7 301
 module value value.wasm sha256:7110ed79e6ad9d87f79fdf272f44c66b41e2340d2aece3dd6940e017cfa3a906 513 kind=2
 module meta meta.wasm sha256:2e59c6a6c29e83f933d94ffd7eba116a9a77e5cbeb77a398ef09bb1ed8bb96da 692 kind=0
 leaf value 0 "eve.flat.chunk/I32-MIN"
@@ -21,4 +21,4 @@ leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

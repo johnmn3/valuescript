@@ -13,6 +13,7 @@ eve.deftype-proto.data/atom-slot-offset
 ex-info
 first
 list
+not
 nth
 vs.core/num-equals
 vs.core/num-ge

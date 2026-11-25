@@ -1,20 +1,9 @@
 vs-record 1
 name clo-f672bee94763f541
 source src/java/util/concurrent/ConcurrentHashMap.vs
-span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
-module clo-f672bee94763f541 clo-f672bee94763f541.wasm sha256:cf6c07d7c1e7d510b25c295c62cd52df205e5f40b16398d0a93f4abec6958881 798 kind=1 cid=clo-f672bee94763f541 capc=0 argc=0 arity=64
-leaf clo-f672bee94763f541 0 "\x02:state"
-leaf clo-f672bee94763f541 1 "\x02:sorted"
-leaf clo-f672bee94763f541 2 "\x02:cmp"
-leaf clo-f672bee94763f541 3 "\x02:es"
-leaf clo-f672bee94763f541 4 "vs.core/rt-kvmap-own"
-leaf clo-f672bee94763f541 5 "\x02:m"
-leaf clo-f672bee94763f541 6 "\x02:ks"
-leaf clo-f672bee94763f541 7 "zipmap"
-leaf clo-f672bee94763f541 8 "identity"
-leaf clo-f672bee94763f541 9 "atom"
-leaf clo-f672bee94763f541 10 "\x02:vs-type"
-leaf clo-f672bee94763f541 11 "java.util.concurrent.ConcurrentHashMap"
-leaf clo-f672bee94763f541 12 "assoc"
-layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+order 1
+module clo-f672bee94763f541 clo-f672bee94763f541.wasm sha256:364b0512cadfca1527768d69501b0a2f11c6c04881d62fa3d35bafa531296c58 423 kind=1 cid=clo-f672bee94763f541 capc=0 argc=0
+leaf clo-f672bee94763f541 0 "java.util.concurrent.ConcurrentHashMap"
+leaf clo-f672bee94763f541 1 "java.util.AbstractMap/-new"
+layout none
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

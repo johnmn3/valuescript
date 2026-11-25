@@ -2,6 +2,7 @@
 clojure.core/merge
 clojure.core/nth
 conj
+deref
 eve.atom/jlog-await!
 eve.atom/jlog-drop-pending!
 eve.atom/jlog-force-domain!
@@ -13,14 +14,17 @@ eve.jlog/advance-anchor!
 eve.jlog/anchor-seq
 eve.jlog/encode-anchor-body
 eve.jlog/fold
+eve.jlog/fold-rids
 eve.jlog/logical
 eve.jlog/read-record
 get
 list
+merge-with
 nil?
 remove
 vs.core/num-dec
 vs.core/num-inc
+vs.core/num-max
 vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-kvmap-own
@@ -28,4 +32,5 @@ vs.core/rt-ns-of
 vs.core/rt-supersede
 vs.core/rt-var-of-fn
 vs.macros/defn-core
+vs.macros/some-chain
 vs.macros/when-core

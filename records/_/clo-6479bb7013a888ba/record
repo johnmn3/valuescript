@@ -1,7 +1,7 @@
 vs-record 1
 name clo-6479bb7013a888ba
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:137512df12b11ed473326432f332c4f0545bd46748b2b7b40f8a585a7ce19915 728
+span sha256:d1e2141c983dd9aff6a916e352742f8167757065ee2c51e92c9b80bf9940d9e1 752
 module clo-6479bb7013a888ba clo-6479bb7013a888ba.wasm sha256:5f3b898718ea3a28165df556c303b49416616d98144497f17b6796443b30f2f6 1729 kind=1 cid=clo-6479bb7013a888ba capc=2 argc=0 arity=66
 leaf clo-6479bb7013a888ba 0 "\x02:b"
 leaf clo-6479bb7013a888ba 1 "byte-array"
@@ -24,4 +24,4 @@ leaf clo-6479bb7013a888ba 17 "vs.core/rt-drop-own"
 leaf clo-6479bb7013a888ba 18 "binary"
 leaf clo-6479bb7013a888ba 19 "eve.flat.chunk/sha-vec"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

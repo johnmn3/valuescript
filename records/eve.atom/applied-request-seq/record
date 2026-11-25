@@ -1,0 +1,46 @@
+vs-record 1
+name eve.atom/applied-request-seq
+source vendor/eve/src/eve/atom.cljc
+span sha256:9f1a5aaa443af43839eeeb3d1cbf2e57a6f92544746645319a1fd5aecf23abfe 331
+module meta meta.wasm sha256:37aa17db8ede39c70fc02a300d2b9e133b619b9d7fe6ec0093ccb3a329b5c11e 1026 kind=0
+module fn fn.wasm sha256:c14044f951639d0bd6bb8bcb5e0dc5d4b5bebeded537052ce16314e70629d285 1537 kind=1 arity=66
+leaf meta 0 "eve.atom/applied-request-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01applied-request-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The highest seq of CLIENT's requests (*request-id*) the journaled DOMAIN (an MmapAtomDomain) applied, or nil:\x0a   what the newest anchor and the log after it say, kept by this process's commits after the first read."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01domain"
+leaf meta 12 "\x01client"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay--965737891"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:vs-lay--1739884453"
+leaf fn 3 "\x02:domain-state"
+leaf fn 4 "vs.core/rt-field2"
+leaf fn 5 "\x02:journal"
+leaf fn 6 "get"
+leaf fn 7 "seq?"
+leaf fn 8 "seq-to-map-for-destructuring"
+leaf fn 9 "\x02:rids"
+leaf fn 10 "\x02:log"
+leaf fn 11 "deref"
+leaf fn 12 "eve.jlog/recovery-prefix"
+leaf fn 13 "seq"
+leaf fn 14 "first"
+leaf fn 15 "next"
+leaf fn 16 "eve.jlog/logical"
+leaf fn 17 "eve.jlog/fold-rids"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "reset!"
+inline eve.atom/jlog-applied-seq
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

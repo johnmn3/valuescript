@@ -1,7 +1,7 @@
 vs-record 1
 name clo-d72618abb30f7378
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-d72618abb30f7378 clo-d72618abb30f7378.wasm sha256:d815fbc9c3b8ff8227b2ccffa766cf4c654823812b2716097d91b26d484c4d2d 561 kind=1 cid=clo-d72618abb30f7378 capc=0 argc=1 arity=65
 leaf clo-d72618abb30f7378 0 "\x02:ctx"
 leaf clo-d72618abb30f7378 1 "vs.core/prog-h-raw-get"
@@ -9,4 +9,4 @@ leaf clo-d72618abb30f7378 2 "\x02:off"
 leaf clo-d72618abb30f7378 3 "eve.flat.chunk/entries-of-node"
 leaf clo-d72618abb30f7378 4 "vs.core/char-count"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,7 +1,7 @@
 vs-record 1
 name eve.atom/read-root-value
 source vendor/eve/src/eve/atom.cljc
-span sha256:70305d3efd7c14a49f72873f950622a64fc753fc6035268ab10b80b0a4d4fefe 25
+span sha256:5d14cb3b63df534130623600196799b1ca450a0d80c12bf76d218f992a481ead 48
 module value value.wasm sha256:d567b673e8025937dfe8193e74408d7a75c3e18c0a8109df8c121c82c342b769 476 kind=2
 module meta meta.wasm sha256:b96ac6c07aceae46571f10a309d2a81be1aef6610c0dc56bc12d34240061b843 700 kind=0
 module fn fn.wasm sha256:0b3ce9e9171b5ed4803b3b6d924b5c5ed4302e5a9228deefb6c907e5645ae81c 10041 kind=1 arity=66
@@ -81,4 +81,4 @@ leaf meta.1 15 "list"
 leaf meta.1 16 "merge"
 leaf meta.1 17 "vs.core/prog-h-def-meta!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

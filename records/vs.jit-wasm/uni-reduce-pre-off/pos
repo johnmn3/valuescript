@@ -5,10 +5,8 @@ b0+17 2 2 3 4 74
 b0+19 2 3 9 3 17
 b0+156 2 3 5 4 73
 b0+163 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
-b0+754 2 -44 14 -44 25
-b0+826 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
 b0+890 2 0 38 0 56 vs.jit-wasm/w7i-rd-reducer
-b0+893 2 0 9 0 17
+b0+893 2 -36 15 -10 84
 b0+902 2 0 38 0 56 vs.jit-wasm/w7i-rd-reducer
 b0+903 2 4 11 4 30 vs.jit-wasm/w7i-rd-pre-self
 b0+1080 2 4 7 4 72

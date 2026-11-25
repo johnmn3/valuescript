@@ -2,9 +2,12 @@
 vs-pos 1 relative
 b0+21 2 5 15 5 25
 b0+55 2 5 3 31 36
-b0+57 2 5 32 5 42
+b0+57 2 -15 87 -15 94
+b0+69 2 5 32 5 42
 b0+91 2 5 3 31 36
 b0+93 2 5 52 5 62
+b0+107 2 -15 65 -15 102
+b0+115 2 5 52 5 62
 b0+127 2 5 3 31 36
 b0+129 2 5 72 5 82
 b0+163 2 5 3 31 36
@@ -15,35 +18,25 @@ b0+235 2 5 3 31 36
 b0+237 2 6 43 6 53
 b0+271 2 5 3 31 36
 b0+273 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
-b0+275 2 -20 63 -20 84
-b0+279 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
-b0+281 2 -20 31 -20 85
-b0+284 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
-b0+287 2 -19 7 -19 31
-b0+296 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
-b0+405 2 -18 7 -18 31
-b0+411 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
-b0+429 2 -18 105 -18 112
-b0+437 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
+b0+336 2 -20 31 -20 85
+b0+338 2 -16 32 -16 92
+b0+342 2 -20 77 -20 83
+b0+348 2 -16 53 -16 91
+b0+360 2 -20 77 -20 83
+b0+376 2 -20 41 -20 62 vs.wasm.backend/int-form
+b0+379 2 -20 77 -20 83
+b0+387 2 -20 31 -20 85
+b0+391 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
+b0+419 2 -19 67 -19 73
+b0+427 2 7 14 7 59 vs.wasm.backend/d-emit-conjslab-hostleg
 b0+443 2 5 3 31 36
 b0+445 2 8 14 31 24
 b0+447 2 9 12 9 95
 b0+449 2 9 37 9 49 vs.wasm.backend/lsym
-b0+455 2 -17 36 -17 102
-b0+457 2 -17 86 -17 92
-b0+460 2 -17 36 -17 102
-b0+489 2 -17 93 -17 100
-b0+492 2 -17 36 -17 102
-b0+495 2 -17 57 -17 101
-b0+499 2 -17 36 -17 102
-b0+500 2 9 37 9 49 vs.wasm.backend/lsym
-b0+504 2 -16 75 -16 82
-b0+508 2 9 37 9 49 vs.wasm.backend/lsym
+b0+451 2 -17 7 -17 35
+b0+455 2 9 37 9 49 vs.wasm.backend/lsym
 b0+512 2 9 69 9 89
 b0+548 2 9 50 9 94 vs.wasm.backend/d-host-operand
-b0+550 2 -18 53 -18 118
-b0+556 2 -18 7 -18 31
-b0+560 2 -18 53 -18 118
 b0+564 2 9 12 9 95
 b0+568 2 10 12 10 95
 b0+570 2 10 37 10 49 vs.wasm.backend/lsym
@@ -52,50 +45,51 @@ b0+669 2 10 50 10 94 vs.wasm.backend/d-host-operand
 b0+685 2 10 12 10 95
 b0+689 2 11 12 11 93
 b0+691 2 11 37 11 52 vs.wasm.backend/lsym
-b0+699 2 -59 7 -59 38
-b0+702 2 11 37 11 52 vs.wasm.backend/lsym
 b0+754 2 11 53 11 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
 b0+867 2 11 12 11 93
-b0+871 2 -15 7 -15 32
+b0+871 2 12 12 12 93
 b0+873 2 12 37 12 52 vs.wasm.backend/lsym
-b0+875 2 -23 86 -23 93
-b0+879 2 12 37 12 52 vs.wasm.backend/lsym
 b0+936 2 12 53 12 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
-b0+974 2 -15 43 -15 64 vs.wasm.backend/int-form
-b0+1023 2 12 53 12 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
-b0+1049 2 -15 7 -15 32
+b0+978 2 -23 86 -23 93
+b0+984 2 12 53 12 92 vs.wasm.backend/d-w6k-emit-coll-abs-of-local
+b0+1049 2 12 12 12 93
 b0+1053 2 13 12 31 23
-b0+1059 2 13 43 13 155
+b0+1059 2 -16 83 -16 90
 b0+1061 2 13 71 13 112
 b0+1063 2 13 94 13 109 vs.wasm.backend/lsym
+b0+1075 2 -61 89 -61 96
+b0+1087 2 13 94 13 109 vs.wasm.backend/lsym
 b0+1126 2 13 71 13 112
 b0+1134 2 13 113 13 154
 b0+1136 2 13 136 13 151 vs.wasm.backend/lsym
-b0+1142 2 -53 64 -53 94
-b0+1187 2 13 136 13 151 vs.wasm.backend/lsym
 b0+1199 2 13 113 13 154
-b0+1207 2 13 43 13 155
+b0+1207 2 -16 83 -16 90
 b0+1211 2 14 18 30 29
 b0+1217 2 14 49 15 122
 b0+1219 2 14 77 14 151
 b0+1221 2 14 99 14 147
-b0+1223 2 -53 64 -53 94
-b0+1225 2 -16 67 -16 74
-b0+1229 2 -18 32 -18 119
-b0+1248 2 -18 82 -18 117
-b0+1260 2 -18 32 -18 119
-b0+1261 2 -53 64 -53 94
+b0+1223 2 -19 32 -19 83
+b0+1229 2 -18 7 -18 31
+b0+1274 2 -19 32 -19 83
+b0+1278 2 14 131 14 146 vs.wasm.backend/lsym
 b0+1286 2 14 99 14 147
-b0+1290 2 14 77 14 151
+b0+1290 2 -60 66 -60 99
+b0+1294 2 14 77 14 151
 b0+1298 2 15 47 15 121
 b0+1300 2 15 69 15 117
-b0+1302 2 -16 7 -16 31
+b0+1302 2 15 101 15 116 vs.wasm.backend/lsym
+b0+1310 2 -18 53 -18 118
+b0+1313 2 15 101 15 116 vs.wasm.backend/lsym
+b0+1327 2 -17 7 -17 35
+b0+1339 2 15 101 15 116 vs.wasm.backend/lsym
 b0+1365 2 15 69 15 117
 b0+1369 2 15 47 15 121
 b0+1377 2 14 49 15 122
 b0+1381 2 16 24 29 43
 b0+1383 2 17 30 18 119
 b0+1385 2 17 55 17 64 vs.wasm.backend/lsym
+b0+1387 2 -16 7 -16 31
+b0+1436 2 17 55 17 64 vs.wasm.backend/lsym
 b0+1448 2 18 36 18 118
 b0+1450 2 18 67 18 79
 b0+1484 2 18 55 18 111 vs.wasm.backend/call-fi
@@ -104,14 +98,10 @@ b0+1549 2 18 80 18 110
 b0+1553 2 18 55 18 111 vs.wasm.backend/call-fi
 b0+1616 2 18 36 18 118
 b0+1624 2 17 30 18 119
-b0+1628 2 19 30 19 84
+b0+1628 2 -62 101 -62 108
 b0+1630 2 19 55 19 67 vs.wasm.backend/lsym
-b0+1670 2 -16 83 -16 90
-b0+1673 2 19 55 19 67 vs.wasm.backend/lsym
 b0+1693 2 19 68 19 83 vs.wasm.backend/lsym
-b0+1733 2 -59 7 -59 38
-b0+1736 2 19 68 19 83 vs.wasm.backend/lsym
-b0+1756 2 19 30 19 84
+b0+1756 2 -62 101 -62 108
 b0+1760 2 20 30 20 67
 b0+1762 2 20 55 20 64 vs.wasm.backend/lsym
 b0+1825 2 20 30 20 67
@@ -121,8 +111,8 @@ b0+1841 2 23 42 23 123
 b0+1845 2 23 79 23 122
 b0+1847 2 23 102 23 111 vs.wasm.backend/lsym
 b0+1910 2 23 112 23 121 vs.wasm.backend/lsym
-b0+1916 2 -20 7 -20 30
-b0+1935 2 23 112 23 121 vs.wasm.backend/lsym
+b0+1916 2 -15 43 -15 64 vs.wasm.backend/int-form
+b0+1948 2 23 112 23 121 vs.wasm.backend/lsym
 b0+1973 2 23 79 23 122
 b0+1977 2 23 42 23 123
 b0+1981 2 24 42 26 183
@@ -131,24 +121,28 @@ b0+2046 2 25 60 25 73
 b0+2050 2 25 48 26 182 vs.wasm.backend/call-fi
 b0+2052 2 26 71 26 83 vs.wasm.backend/lsym
 b0+2115 2 26 96 26 108
-b0+2129 2 -63 69 -63 91
-b0+2134 2 26 96 26 108
 b0+2149 2 26 84 26 180 vs.wasm.backend/call-fi
 b0+2151 2 26 123 26 138 vs.wasm.backend/lsym
+b0+2157 2 -22 7 -22 31
+b0+2163 2 26 123 26 138 vs.wasm.backend/lsym
 b0+2214 2 26 167 26 176 vs.wasm.backend/lsym
-b0+2216 2 -54 74 -54 81
-b0+2220 2 26 167 26 176 vs.wasm.backend/lsym
+b0+2220 2 -61 97 -61 104
+b0+2239 2 -15 33 -15 103
+b0+2251 2 -61 97 -61 104
+b0+2265 2 26 167 26 176 vs.wasm.backend/lsym
 b0+2277 2 26 153 26 177
 b0+2281 2 26 139 26 178 vs.wasm.backend/call-fi
 b0+2299 2 26 109 26 179
 b0+2303 2 26 84 26 180 vs.wasm.backend/call-fi
-b0+2345 2 -62 7 -62 33
-b0+2348 2 26 84 26 180 vs.wasm.backend/call-fi
-b0+2366 2 -61 82 -61 88
+b0+2351 2 -17 71 -17 77
+b0+2355 2 26 84 26 180 vs.wasm.backend/call-fi
+b0+2366 2 26 57 26 181
 b0+2370 2 25 48 26 182 vs.wasm.backend/call-fi
 b0+2386 2 24 42 26 183
 b0+2390 2 27 42 27 112
-b0+2392 2 -19 53 -19 82
+b0+2392 2 27 67 27 76 vs.wasm.backend/lsym
+b0+2447 2 -18 105 -18 112
+b0+2451 2 27 67 27 76 vs.wasm.backend/lsym
 b0+2455 2 27 77 27 111
 b0+2457 2 27 99 27 108 vs.wasm.backend/lsym
 b0+2520 2 27 77 27 111

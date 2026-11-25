@@ -1,0 +1,18 @@
+vs-record 1
+name clo-698c1be73d0a339e
+source vendor/eve/src/eve/jlog.cljc
+span sha256:a93213a3dff13ef92d3b0948a46da1e1b39bea140e17a3f06ff790c7f241f518 443
+module clo-698c1be73d0a339e clo-698c1be73d0a339e.wasm sha256:636fec6b110d58037aa22819fa3ba42034c98bac9870651e14083ab56d7c6745 1030 kind=1 cid=clo-698c1be73d0a339e capc=0 argc=2 arity=66
+leaf clo-698c1be73d0a339e 0 "eve.jlog/K_COMMIT"
+leaf clo-698c1be73d0a339e 1 "lookup-value"
+leaf clo-698c1be73d0a339e 2 "\x02:kind"
+leaf clo-698c1be73d0a339e 3 "get"
+leaf clo-698c1be73d0a339e 4 "=="
+leaf clo-698c1be73d0a339e 5 "eve.jlog/K_NOREDO"
+leaf clo-698c1be73d0a339e 6 "\x02:body"
+leaf clo-698c1be73d0a339e 7 "eve.jlog/body-rid"
+leaf clo-698c1be73d0a339e 8 "nth"
+leaf clo-698c1be73d0a339e 9 "vs.core/num-max"
+leaf clo-698c1be73d0a339e 10 "vs.core/prog-h-lin-assoc"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

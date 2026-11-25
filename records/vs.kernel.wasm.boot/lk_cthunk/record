@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_cthunk
 source src/vs/kernel/wasm/boot.vs
 span sha256:34aecb29ec46aaad53f24173502e807606efe39d403ac30c9734f9cba7808746 854
-module kbody k1.body sha256:6f8e157e09f230f7c226bace6fe7906f55c09c14ee392d062f2ef5aa31c92a65 147 mode=k1
+module kbody k1.body sha256:c2d36ea4c34ae1cce6703c081df8e9372f9aff353f3b9f2a74caf7efcf6a4763 147 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

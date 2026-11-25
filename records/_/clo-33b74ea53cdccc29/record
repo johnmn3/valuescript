@@ -1,0 +1,16 @@
+vs-record 1
+name clo-33b74ea53cdccc29
+source vendor/eve/src/eve/jlog.cljc
+span sha256:9a36dbfdc97decd9c57a9a6c821af8051b9bf87bed88126738a12a93a2995b2a 428
+module clo-33b74ea53cdccc29 clo-33b74ea53cdccc29.wasm sha256:eb8d5f5e66283271a62675fe12c730a82d0508864065bcd1bdb0a9da52df37a9 6297 kind=1 cid=clo-33b74ea53cdccc29 capc=2 argc=1 arity=67
+leaf clo-33b74ea53cdccc29 0 "vs.core/rt-lng-bits"
+leaf clo-33b74ea53cdccc29 1 "vs.core/num-add"
+leaf clo-33b74ea53cdccc29 2 "vs.core/num-mul"
+leaf clo-33b74ea53cdccc29 3 "aget"
+leaf clo-33b74ea53cdccc29 4 "vs.core/num-bnot"
+leaf clo-33b74ea53cdccc29 5 "vs.core/num-bor"
+leaf clo-33b74ea53cdccc29 6 "vs.core/num-uint"
+leaf clo-33b74ea53cdccc29 7 "vs.core/num-long"
+leaf clo-33b74ea53cdccc29 8 "identity"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-ee08125dd007d02e
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module clo-ee08125dd007d02e clo-ee08125dd007d02e.wasm sha256:e27602b02a0137a4da27ec7b95ebc892a09c9ddc3b79c82c10e1394e7d7413d6 929 kind=1 cid=clo-ee08125dd007d02e capc=0 argc=1 arity=65
+leaf clo-ee08125dd007d02e 0 "seq?"
+leaf clo-ee08125dd007d02e 1 "seq-to-map-for-destructuring"
+leaf clo-ee08125dd007d02e 2 "\x02:protocol"
+leaf clo-ee08125dd007d02e 3 "get"
+leaf clo-ee08125dd007d02e 4 "\x01Object"
+leaf clo-ee08125dd007d02e 5 "\x01java.lang.Object"
+leaf clo-ee08125dd007d02e 6 "vs.core/rt-setof-own"
+leaf clo-ee08125dd007d02e 7 "contains?"
+leaf clo-ee08125dd007d02e 8 "\x02:methods"
+leaf clo-ee08125dd007d02e 9 "clo-cb718d50056755cc"
+leaf clo-ee08125dd007d02e 10 "update"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

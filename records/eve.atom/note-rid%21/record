@@ -1,0 +1,33 @@
+vs-record 1
+name eve.atom/note-rid!
+source vendor/eve/src/eve/atom.cljc
+span sha256:83a92698746d734786045759cec88012c9b1ca0c470dabc7d18e339647609b97 269
+module meta meta.wasm sha256:c0969ffc537c784c89989a7fd1c0d6471239945fada5d26a1fe019c40268e892 984 kind=0
+module fn fn.wasm sha256:9068d1c71a8dcf129e2ecca4a75a7bdb88f736d7ccd8e41c5be82ee1d1cd4bca 764 kind=1 arity=66
+leaf meta 0 "eve.atom/note-rid!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01note-rid!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A commit this process wrote carried request id [client seq]: the journal's table (once read: applied-request-seq)\x0a   takes it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01journal"
+leaf meta 12 "\x01c"
+leaf meta 13 "\x01q"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "identity"
+leaf fn 2 "\x02:rids"
+leaf fn 3 "get"
+leaf fn 4 "clo-682f40427b761de5"
+leaf fn 5 "swap!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

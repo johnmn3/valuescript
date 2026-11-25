@@ -5,7 +5,7 @@ span sha256:ca91ef213a337ad5c00c0bb1ac1b548e5759ff199c2f5856a73db670667d89cf 121
 module meta meta.wasm sha256:bf01182b7243a0f9db8d53749f742c1525d6edac7e22a3559591cf6c3bf346f7 1244 kind=0
 module value value.wasm sha256:f7ded09ff0c459b4864db0c10bd951ce00001d94222596e8bcb3cb84016ec104 486 kind=2
 module meta.1 meta.1.wasm sha256:22944a9046c91870215724ad1dc9680c1c616eb9a7ade375b118dbd1b4b7d05b 720 kind=0
-module fn fn.wasm sha256:db2612a468bffc6dae4e81d83ada94a77a64bb81a5f7fee817462bc547e5d38a 9035 kind=1 arity=66
+module fn fn.wasm sha256:652ffad105aba90400922061cae491c5ed2ab4e28e18eddf2f2b8d9d202775b6 9035 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -72,11 +72,11 @@ leaf fn 28 "make-variadic-fn"
 leaf fn 29 "clo-ce0069c8fb11b99a"
 leaf fn 30 "clo-878764a4eb0ad805"
 leaf fn 31 "vector"
-leaf fn 32 "clo-7a16cbd2d04865d1"
+leaf fn 32 "clo-936e355f66e62c08"
 leaf fn 33 "vreset!"
 leaf fn 34 "conj"
-leaf fn 35 "clo-df906ff34ca04cc2"
-leaf fn 36 "clo-3c2f56728ecb5b9e"
+leaf fn 35 "clo-8a0ee1c7d3758859"
+leaf fn 36 "clo-6d0b45770b84ddb7"
 leaf fn 37 "vs.core/num-inc"
 leaf fn 38 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
 leaf fn 39 "vs.core/num-double"
@@ -88,4 +88,4 @@ leaf fn 44 "ex-info"
 leaf fn 45 "throw-error"
 inline eve.deftype-proto.data/size->class-idx
 layout value collection
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,11 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 7 2 26 vs.analyzer/java-lowering?
-b0+104 2 -5 75 -5 92
-b0+188 2 -6 57 -6 74
-b0+275 2 -5 75 -5 92
-b0+279 2 2 7 2 26 vs.analyzer/java-lowering?
+b0+11 2 -5 57 -5 74
+b0+17 2 -9 128 -9 152 vs.analyzer/java-lowering?
+b0+157 2 -71 5 -70 52
+b0+169 2 -9 128 -9 152 vs.analyzer/java-lowering?
 b0+359 2 2 3 2 72
-b0+361 2 2 27 2 67
+b0+361 2 -4 74 -4 116 vs.analyzer/accumulator-1
 b0+369 2 2 3 2 72
 b0+375 0 0 0 0 0

@@ -1,13 +1,13 @@
 == fn
 vs-pos 1 relative
 b0+13 2 2 26 2 43 vs.macros/-js-get
-b0+635 2 0 24 0 34 vs.macros/-js-fn?
-b0+643 2 -10 61 -10 68 vs.macros/-truthy?
+b0+635 2 -23 12 -21 51 vs.macros/-js-fn?
+b0+643 2 2 7 2 45 vs.macros/-truthy?
+b0+906 2 -78 37 -78 64 vs.macros/-agg-head-any
+b0+908 2 2 7 2 45 vs.macros/-truthy?
 b0+1170 2 2 3 4 16
 b0+1172 2 3 5 3 15
 b0+1180 2 2 3 4 16
 b0+1181 2 4 5 4 15
-b0+1259 2 -58 55 -58 66
-b0+1261 2 4 5 4 15
 b0+1658 2 2 3 4 16
 b0+1659 0 0 0 0 0

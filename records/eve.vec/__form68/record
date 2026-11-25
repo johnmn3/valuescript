@@ -1,26 +1,11 @@
 vs-record 1
 name eve.vec/__form68
 source vendor/eve/src/eve/vec.cljc
-span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
-module meta meta.wasm sha256:7c694fa673c06be56d1bb8436ad95b955bf46f5696aacd10103d00fb58c28c0d 989 kind=0
-leaf meta 0 "eve.vec/jvm-sabvec-from-offset"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "eve.vec"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01jvm-sabvec-from-offset"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Reconstruct an EveVector from a header offset.\x0a        Backward-compat alias. coll-factory arg is ignored (registry-based)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01sio"
-leaf meta 12 "\x01header-off"
-leaf meta 13 "\x01_coll-factory"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-inline eve.vec/vec-from-header
+span sha256:2f5af7fb5e4bcb4ecd0a7b401366235680ccff3d2ba5faf09ce0a7ee1795344a 377
+module meta meta.wasm sha256:69848105d8eb05237544f5d12182241969351e10659e3b2762973349a1f9faec 524 kind=0
+leaf meta 0 "\x02:vec"
+leaf meta 1 "eve.vec/-write-vec-coll!"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "eve.deftype-proto.serialize/register-coll-writer!"
 layout value
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
