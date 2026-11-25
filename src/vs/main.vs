@@ -77,7 +77,7 @@
    ;; (strace: the run's execve), the switch read by build.vs never reaching the front
    "VS_RUN_ENGINE" "VS_PROMOTE" "VS_INTERP"
    ;; group 5: the test runner
-   "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD"])
+   "VS_FRONT" "VS_TEST_TIMEOUT" "VS_TEST_UP1_CMD" "VS_TEST_UP1_RECEIPT" "VS_TEST_EVAL_PARITY_CMD" "VS_REPL_ENGINE" "VS_BIN"])
 
 (defn- env [ctx k] (let [v (get (:env ctx) k)] (when (and v (not= v "")) v)))
 
@@ -254,12 +254,9 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
          m))
 
 (defn- repl
-  "launch_repl: the REPL engine (<vsroot>/repl/vs-repl) — absent, exit 1, named; else THE WAIT."
-  [ctx]
-  (let [r (str (:vsroot ctx) "/repl/vs-repl")]
-    (if (fs/file? (path ctx r))
-      (wait "repl" :repl {})
-      (die (str "the REPL launcher is absent: " r) 1))))
+  "launch_repl: the REPL's host (repl/host.vs) and engine (repl/repl.vs)."
+  [_ctx]
+  {:do :repl :verb "repl"})
 
 ;; ── options through vs.cli ───────────────────────────────────────────────────────────────────────────────────────────
 

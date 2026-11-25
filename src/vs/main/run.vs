@@ -914,6 +914,27 @@
         (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit
                                  :env {"VS_BIN" (or (env ctx "VS_BIN") (str (fs/dirname (b/aot ctx)) "/vs"))}}))))))
 
+(defn repl-run
+  "launch_repl: compile repl/host.vs and repl/repl.vs (or VS_REPL_ENGINE) into <cache>/vs-edit and exec the REPL host
+   (repl-host-argv) on vs-aot --host --term; its exit code."
+  [ctx]
+  (let [root (:vsroot ctx)
+        hsrc (str root "/repl/host.vs")
+        eng-env (env ctx "VS_REPL_ENGINE")
+        esrc (or eng-env (str root "/repl/repl.vs"))]
+    (b/check-env* ctx)
+    (when-not (fs/file? hsrc)
+      (die (str "repl: the REPL's host is absent: " hsrc) 3))
+    (let [engine (if (and eng-env (str/ends-with? eng-env ".wasm") (fs/file? (b/path ctx eng-env)))
+                   (b/path ctx eng-env)
+                   (do (when-not (fs/file? esrc)
+                         (die (str "repl: the REPL's engine is absent: " esrc) 3))
+                       (edit-compile ctx esrc "repl" "vs: compiling the REPL's engine"
+                                     (str "repl: the engine did not compile (" esrc ")"))))
+          host (edit-compile ctx hsrc "repl-host" "vs: compiling the REPL's host"
+                             (str "repl: the host did not compile (" hsrc ")"))]
+      (:exit (h/proc-run (repl-host-argv ctx host engine) {:in :inherit :out :inherit :err :inherit})))))
+
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
    detranspile, dwarf, src; the exit code. A die anywhere below ends it with its message on stderr."
@@ -925,6 +946,7 @@
       :run (or (default-mesh ctx (:file p) (:workers p) (:args p))   ; THE DEFAULT MESH, else one thread
                (:exit (run-program ctx (:file p) :run (:args p) false)))
       :mesh (mesh-run ctx (:file p) (:options p) (:args p) false)
+      :repl (repl-run ctx)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
