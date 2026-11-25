@@ -481,8 +481,11 @@
                                                  (or (env ctx "VS_TEST_UP1_RECEIPT") (str root "/test/up1-conformance/receipts/finish-11a577fe.tsv"))
                                                  "--out" (str rd "/up1")]))
                               (test-leg ctx "eval-parity" (str rd "/eval-parity.log")
+                                        ;; the leg checks THIS command's answers: the native `vs` beside the engine
+                                        ;; (test/eval-parity/run's VS_EVAL_PARITY_VS; its default is bin/vs, the bash's)
                                         (if-let [v (env ctx "VS_TEST_EVAL_PARITY_CMD")] (words v)
-                                                ["bash" (str (:vsroot ctx) "/test/eval-parity/run")]))]
+                                                ["env" (str "VS_EVAL_PARITY_VS=" (fs/dirname (b/aot ctx)) "/vs")
+                                                 "bash" (str (:vsroot ctx) "/test/eval-parity/run")]))]
                              [nil nil])]
               (b/out! ctx (str "VS-TEST: files=" n " pass=" pass " fail=" fail " walled=" walled
                                (if legs (str " up1-smoke=" up1 " eval-parity=" ep) "") "\n"))

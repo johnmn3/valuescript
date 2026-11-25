@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.mesh/f56
+source src/vs/kernel/wasm/mesh.vs
+span sha256:5b27f935c2395740f68186dd198a49187807114e54b34e7f811e94b4af8a4bcc 116
+module kbody k1.body sha256:f1592c68cbf843aed60335cadd0fe7496d4bb4f88d74c5766076e56b73a56e4f 6 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "mesh:vs.core/prog-h-vfuture-slot-cancel"
+layout kernel
+minter 03c9f59e414cb1e0379468a9b83a7b9776b9998c849147c687bcf0659be3fd37
