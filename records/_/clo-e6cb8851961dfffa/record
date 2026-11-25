@@ -6,4 +6,4 @@ module clo-e6cb8851961dfffa clo-e6cb8851961dfffa.wasm sha256:3f5744ecf376ce9f78d
 leaf clo-e6cb8851961dfffa 0 "getMessage"
 leaf clo-e6cb8851961dfffa 1 "vs.interop/invoke"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

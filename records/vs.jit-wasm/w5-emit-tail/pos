@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -68 54 -68 72 vs.jit-wasm/w5-boolmark
+b0+11 2 2 12 2 34
 b0+19 2 2 3 5 7
-b0+21 2 3 11 3 58
+b0+21 2 -17 71 -17 85 vs.jit-wasm/ir-body
 b0+37 2 2 3 5 7
 b0+39 2 -25 35 -25 61
 b0+47 2 2 3 5 7

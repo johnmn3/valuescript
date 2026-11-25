@@ -6,4 +6,4 @@ module clo-80bb41fbbb900859 clo-80bb41fbbb900859.wasm sha256:ff8ad9d8edd74e3f2e6
 leaf clo-80bb41fbbb900859 0 "\x01eve.flat.chunk\x00pack"
 leaf clo-80bb41fbbb900859 1 "requiring-resolve"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

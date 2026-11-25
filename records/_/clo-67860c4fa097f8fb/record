@@ -6,4 +6,4 @@ module clo-67860c4fa097f8fb clo-67860c4fa097f8fb.wasm sha256:78cfde348769a3816b6
 leaf clo-67860c4fa097f8fb 0 "deref"
 leaf clo-67860c4fa097f8fb 1 "apply"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,16 +1,16 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 13 2 40 vs.jit-wasm/w5-emit-typed
+b0+11 2 -60 24 -58 66 vs.jit-wasm/w5-emit-typed
 b0+54 2 2 3 76 18
 b0+56 2 5 16 5 28
 b0+67 2 -4 31 -4 43
 b0+156 2 5 29 5 41
 b0+167 2 -4 31 -4 43
-b0+168 2 -58 52 -58 64 vs.jit-wasm/ir-call-argc
+b0+168 2 -10 13 -10 32 vs.jit-wasm/ir-call-argc
 b0+170 2 -4 28 -4 60
-b0+252 2 -58 52 -58 64 vs.jit-wasm/ir-call-argc
+b0+252 2 -10 13 -10 32 vs.jit-wasm/ir-call-argc
 b0+254 2 5 43 5 66
-b0+262 2 -58 52 -58 64 vs.jit-wasm/ir-call-argc
+b0+262 2 -10 13 -10 32 vs.jit-wasm/ir-call-argc
 b0+346 2 3 5 76 17 cond
 b0+348 2 6 11 6 52
 b0+354 2 6 7 6 90

@@ -5,8 +5,6 @@ b0+498 2 2 12 2 42
 b0+512 2 2 7 2 43
 b0+673 2 2 3 18 17
 b0+678 2 4 16 4 47 vs.jit-wasm/w9e-wasm-buffer-callee-bare
-b0+755 2 -19 37 -19 44
-b0+780 2 4 16 4 47 vs.jit-wasm/w9e-wasm-buffer-callee-bare
 b0+796 2 4 5 18 16
 b0+798 2 5 16 5 33
 b0+806 2 4 5 18 16

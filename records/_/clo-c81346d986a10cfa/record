@@ -6,4 +6,4 @@ module clo-c81346d986a10cfa clo-c81346d986a10cfa.wasm sha256:ee467a80eb736775568
 leaf clo-c81346d986a10cfa 0 "get"
 leaf clo-c81346d986a10cfa 1 "eve.flat.chunk/write-node!"
 layout value collection
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

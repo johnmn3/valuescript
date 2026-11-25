@@ -9,6 +9,8 @@ b0+307 2 3 5 3 95 or
 b0+312 2 3 24 3 40 vs.jit-wasm/w5-compare?
 b0+614 2 3 5 3 95 or
 b0+703 2 3 41 3 57 vs.jit-wasm/w5-bitwise?
+b0+1091 2 -54 17 -54 77
+b0+1295 2 3 41 3 57 vs.jit-wasm/w5-bitwise?
 b0+1299 2 3 5 3 95 or
 b0+1388 2 3 58 3 70
 b0+1396 2 3 5 3 95 or

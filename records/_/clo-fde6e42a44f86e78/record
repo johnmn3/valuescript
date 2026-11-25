@@ -6,4 +6,4 @@ module clo-fde6e42a44f86e78 clo-fde6e42a44f86e78.wasm sha256:51bc99db94aa0c44bd5
 leaf clo-fde6e42a44f86e78 0 "clo-1eae6ae7afad63db"
 leaf clo-fde6e42a44f86e78 1 "delay*"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

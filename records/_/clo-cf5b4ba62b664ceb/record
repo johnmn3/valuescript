@@ -18,4 +18,4 @@ leaf clo-cf5b4ba62b664ceb 11 "\x02:cause"
 leaf clo-cf5b4ba62b664ceb 12 "vs.core/rt-kvmap-own"
 leaf clo-cf5b4ba62b664ceb 13 "throw-error"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

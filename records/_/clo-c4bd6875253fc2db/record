@@ -6,4 +6,4 @@ module clo-c4bd6875253fc2db clo-c4bd6875253fc2db.wasm sha256:624a41e9d8bf5c22b6e
 leaf clo-c4bd6875253fc2db 0 "mmap/bytes!"
 leaf clo-c4bd6875253fc2db 1 "mmap/store-i32!"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

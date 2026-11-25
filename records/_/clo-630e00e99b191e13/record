@@ -6,4 +6,4 @@ module clo-630e00e99b191e13 clo-630e00e99b191e13.wasm sha256:727594fd008dc15a76e
 leaf clo-630e00e99b191e13 0 "vs.mmap/REGION"
 leaf clo-630e00e99b191e13 1 "lookup-value"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
