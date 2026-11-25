@@ -14516,9 +14516,16 @@
       (let [nsn (subs qname 0 i)]
         (if (or (= nsn "clojure.core") (= nsn "cljs.core"))
           nil                                     ;; the core's macros are the analyzer's own (macros.vs), never a Var's fn
-          (if (vs.core/prog-h-ns-known? nsn)
-            (let [v (vs.core/prog-h-ns-own nsn (subs qname (+ i 1)))] (if (nil? v) nil v))
-            nil))))))
+          ;; the namespace's own map (a user namespace's interns, a carried library's publics), else the var registry
+          ;; by the qualified name: a language namespace's ({:vs/lang true}) defs are never interned, so a defmacro the
+          ;; session loaded there was found by neither. MEASURED before (CP21's dev image, 2026-11-25): a program
+          ;; requiring cljs-thread.core — future, spawn, in — failed its compile, `the macro cljs-thread.core/future is
+          ;; not loaded`; a two-file repro, (ns aa.lang {:vs/lang true}) (defmacro twice …), the same E row, gone with
+          ;; this fallback loaded into the running image
+          (let [v (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (subs qname (+ i 1))) nil)]
+            (cond (not (nil? v)) v
+                  (nil? (vs.core/rt-var-find qname)) nil
+                  :else (vs.core/rt-var-named qname))))))))
 (defn mx-var-flag? [v k] (if (vs.core/-c2-get3 (vs.core/prog--meta--1 v) k nil) true false))
 ;; a def's metadata FORM carrying :macro true — `^:macro`, `^{:macro true}`, a defn's attr map (meta-form-private?'s walk)
 (defn meta-form-macro? [mf]
