@@ -363,3 +363,19 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
   merge into `claude/zealous-lamport-t99phl` (encode.vs re-harvest, check stale 0).
 - **Blocked:** none.
+
+## Nov 25, 1:50 AM ET
+
+- **Moved:** nothing since 1:27 AM. `claude/modest-franklin-h788yi` at `d583ffa445` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.1–1.2. At 1:50 AM: 117 rows (measured
+  here).
+- **Traps to report (not c22), all rc 134 `unreachable` on `ae806849` (measured here):**
+  - `reduce_kv m` (c08-folds, reported at 1:06);
+  - `fib_lazy m` and `seq_combinators m` (c15-lazy-seqs).
+  - All three are rc 134 / fail for the previous builder `a1e26109` too, in results.tsv from the museum branch's
+    earlier run (agent-reported, not re-run here), so they predate CP19.
+  - Their `s` sizes pass on every builder. Every other row has its hash equal and rc 0.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
