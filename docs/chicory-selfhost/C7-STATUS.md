@@ -1073,3 +1073,26 @@ STATUS — C7 seat — 2026-11-25 18:19 ET — CP22 item: eve re-vendored + the 
 - **Next:** the DOM port (items 1-9) on eve claude/c7-eve-on-main + this lane branch; done bar reagami_counter's
   check.py with confetti; then `vs inspect` in pure VS; then the jit perf work.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 18:39 ET — DOM port items 1, 2, 4 green on every eve browser path; the reagami baseline red at the tip (a macro-load defect, being fixed)
+
+- **Moved:** claude/zealous-lamport-t99phl `fe30439bfd` (this entry next); eve `claude/epic-gauss-plitax` `11d347c0ac`
+  (new, ls-remote): eve.dom's codec and the proxy's core portable — `src/eve/dom/codec.cljc` (bytes through eve.flat-io,
+  strings through eve.encoding; the browser's DataView codec deleted), `src/eve/dom/core.cljc` (queue, frames, ops,
+  learning, callbacks, values, animation frames, over a host map); `adapters/dom/browser` keeps only its skin.
+  claude/c7-eve-on-main is untouched (others build on it). No new Coordinator reply.
+- **Measured** (eve's own `bb` tasks on this box; tree eve `11d347c0ac`; chromium 158 at /opt/pw-browsers):
+  `test:browser:dom` — sab, unisolated sab, sw: **14 tests · 45 pass · 0 fail · 0 error each** (at the parent
+  `1256010`: the same, sab; sync round trips 78 → 77); `test:browser:dom-demo` (reagami + d3 + canvas-confetti in
+  main's worker): **9/9**, confetti drew. Box setup (scratch, outside the repos): python playwright 1.63.0, babashka
+  1.12.200, shadow-cljs 3.3.6 through a scratch `clojure` shim (no Clojure CLI here), reagami 562cf3d cloned; two Maven
+  jars fetched by curl (the JVM got a non-jar body through the proxy; sha1 verified).
+- **reagami_counter baseline (the done bar's example, today's stack): RED before any DOM change** — `vs compile
+  ex/reagami_counter/core.cljs`: `E … macroexpand: the macro cljs-thread.core/future is not loaded` (also `spawn`,
+  `in`). Provenance: the zealous tip `fe30439bfd` on the CP21 image (149 s) and the re-vendor `e253ad81ad` (130 s) —
+  the same E rows, so the re-vendor did not cause it. Unit: fix the session compile's load of a required library's
+  macros (src/vs/main/build.vs compile-session / compose's prelude).
+- **Running:** the compile with VS_SESSION_KEEP=1 (the session's staged prelude, read next).
+- **Next:** that fix → baseline green → item 5 (adapters/dom/vs, drafted) → 6 (vs.dom over eve.dom; vs.cljs's "*"
+  method and page-global fallback) → 3 (headless) → 7 (dom.js's executor → eve's screen bundle) → the done bar.
+- **Blocked:** none.
