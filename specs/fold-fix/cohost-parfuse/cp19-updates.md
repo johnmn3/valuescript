@@ -733,3 +733,24 @@ unit 2 (not CP19).
 - **D3: yes** — the fold patches go back to a perf lane with HANDOFF.md's blockers as units; out of CP20.
 - **D4: yes** — land CP20 now with what is ready (d3-quota, the eve re-vendor, encode.vs's ops), change list frozen first. d3's 1.04: the landing's own speed gate decides; if it STOPs at the landing, d3 comes out of the pair and goes back to its lane with the number. The museum scoreboard against CP19's baseline is part of validation.
 - **D1 (rule 12 (d), the pin-leak patch):** a reading of John's rule — escalated to him. Don't wait on it: freeze CP20 without the pin-leak patch; it rides CP21 once he answers.
+
+## Nov 25, 7:27 AM ET — CP20 landed (speed gate 0.95); validation started
+
+**Reply of 7:11 AM acknowledged.** D2: the symbol class comes through zealous. D3: the fold patches go to a perf lane.
+D4: CP20 landed with d3-quota, the eve re-vendor and encode.vs's ops. D1: CP20 is frozen without the pin-leak patch,
+which rides CP21 on John's answer.
+
+- **Moved (git ls-remote):** `claude/modest-franklin-h788yi` at `509fd8f677`.
+  - `5361a24395`: the frozen change list (LOG "CP20 LANDING, CHANGE LIST FROZEN", 7:17 AM).
+  - `509fd8f677`: **the CP20 pair, builder `9fc0e6dbd32dc463`, core `c62b6bb0574cd91f`.**
+- **The landing (measured here, 7:17–7:25 AM ET, load 0.8–1.9):**
+  - byform-link 334 s, VALID 17,804,327 B; unresolved callees CLEAN (1,084 sites, 48 names, stale 0);
+  - byform-land 147 s; SYMTAB-VERIFY OK on both;
+  - **SPEED-GATE 5.20 s against CP19's 5.48 s, ratio 0.95: PASS.** No kernel-rebuild (no kernel source changed).
+  - The builder is byte-equal to the d3 probe pair's (`9fc0e6dbd32dc463`), whose gate read 1.04 at 2:42 AM. The same
+    bytes read 0.95 now, so that 1.04 was run-to-run noise, and d3-quota stays in the pair.
+- **Running:** the dev image for `9fc0e6dbd32dc463`, since 7:26 AM.
+- **Next:** the eve mint on it (about 80 min) and install at 0 traps, plus the universe re-mint if the builder of record
+  flips; rest_flavor; the d3 bars; binary_disk write; eve_disk_test (known red); the smoke rounds; vanilla; the museum
+  against CP19's scoreboard; the merge.
+- **Blocked:** none.
