@@ -533,3 +533,19 @@ the same row. The refusal is pin-level (mint-session posture vs flat_io's
 reader-conditional protocol arms). fsm_scan's museum run stays gated on it; the fix
 route is stream 1's (the landing produces these records via byform-land's install
 bundle, not eve-mint). No records were written by the refused mint.
+
+## BAIL VERDICTS — 2026-11-25 ~14:1x ET (devlink17 bail-trace image, sha 8cb885836996ca45)
+Bail-point traces at ksr-rewrite-site's four decline points (scratch-only), windowed
+compiles VS_KSR=1 (logs ~/ksr-work/bail-nested.log, bail-fsm.log):
+- nested_state: "decline slots0 nil:false" — the entry and template are fine;
+  ksr-init-slots returns a NON-NIL table that is empty or duplicate-pathed for
+  {:turn 0 :scores {:a 0 :b 0} :streak 0 :best 0}. Discriminator still owed:
+  count vs dup (a finer trace rides the next cycle).
+- fsm_scan: "decline tpl entry-nil:false" — the registry entry for step IS found;
+  ksr-template itself refuses step's {:keys [...] :as s} destructure param.
+A finer trace in ksr-template's map-param branch ("tpl-map bad:<kl2> as-nil:<kl1>")
+is in the scratch source; harvest14 + devimage18 were launched to read it and are
+in flight at this writing (the launching seat was interrupted by a runtime restart;
+the chain survived on J and was verified running firsthand). No fix has been applied
+for either decline yet. (This entry also closes the bookkeeping gap: the bail cycle
+ran but had not been banked when the seat was interrupted.)
