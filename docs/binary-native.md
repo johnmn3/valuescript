@@ -911,3 +911,11 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    5089 holds a 13,341-byte body under the `invoke/d0` entry's name (the entries are runtime_abi.vs
    `invoke-bodies`), so a body or the code section's count is out of step in that emit; the gen-2 link (which bakes with
    the shipped pair) is unaffected.
+7. (OPEN, MEASURED 2026-11-25 ~3:00 AM ET; generation 1 and 2) THE FIXED-POINT LINE: `mint-records … --builder
+   <generation 2 7f6b907654ed379a> core` into a scratch root (2,783 definitions, 461 s, stale 0) against the tree's
+   generation-1 records (`f9b27e9283`): every module byte-identical (8,303 files identical, 2,783 `record` files differ
+   only in their `minter` line), but 342 of 2,707 `pos` sidecars differ — both generations write a source-position row
+   the shipped pair's mint does not (`vs.core/-c2-get2`: shipped `b0+9 …`, `b0+21 …`; generation 1 adds
+   `b0+5 2 -10 16 -10 42`, generation 2 `b0+5 2 -17 8 -17 17`). A negative relative line is no position: a node built by
+   generation-1 code carries a position the reader never gave it. The eve closure's mint is a fixed point on generation 2
+   (6,696 records equal but the minter line).
