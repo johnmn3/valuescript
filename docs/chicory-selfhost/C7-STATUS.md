@@ -841,3 +841,24 @@ STATUS — C7 seat — 2026-11-25 16:36 ET — p4.vs CLOSED
 - **Running:** bilbo chunk 2 / frodo chunk 4.
 - **Next:** the dashboard compile, then the jit perf gate, then the run cache — each re-verified here on CP21.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:08 ET — dashboard compile CLOSED for `vs inspect`'s route; eve's dom-proxy / OPFS not used
+
+- **Moved:** claude/zealous-lamport-t99phl `cee9da7330` → this entry (ls-remote below); no new Coordinator reply.
+- **Dashboard compile, MEASURED here on CP21:** `VS_EVE_STREAM=0 aot/out/vs compile inspect/dashboard.vs` (how `vs inspect`
+  compiles it, vs.main run.vs:785) **rc 0**, 9,126,073 B, 786 s (THE SESSION's route: the file defines macros). Bare
+  `aot/out/vs compile inspect/dashboard.vs` **exits 69 in 21 s** by design: a program composing the vendored eve needs THE
+  SERVED STREAM, which the native front does not serve yet (BUILD-CUTOVER §5a group 3) — named, open.
+- **`vs inspect` has no VSv1 JS** (asked by John): host `inspect/launch.vs` (native, no python3), UI `inspect/dashboard.vs`
+  (wasm, vs.dom bridge), page glue `term/hosts/browser/{dom,worker}.js` (the browser host's wrapper), network eve's
+  `bb net:local`. Leftovers: `inspect/launch.py` (dead) and `inspect/check.py` (README only).
+- **Found (John asked):** VS's browser host runs the guest as wasm in a worker and pumps DOM ops to the page over its OWN
+  SAB ring + JSON frames (dom.js:23-37) with its own proxy executor (px* ops) and its own OPFS file family
+  (dom.js:251-275) — **not eve main's `eve.dom.proxy` / `eve.dom.screen` / `eve.dom.codec` nor eve's OPFS disk-atom tier
+  (`adapters/opfs/browser`, `eve.region.opfs`)**. VS's vendored eve carries neither adapter and the `:vs` row names
+  neither. The unit (awaiting John's order on its place in the queue): re-vendor with them; the wasm guest speaks
+  eve.dom.codec into eve's proxy SAB so `eve.dom.screen` is the page's one executor (dom.js's px* executor retires);
+  browser disk atoms through eve's OPFS region / relay.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** per John's order; else the jit perf gate, then the run cache.
+- **Blocked:** none.
