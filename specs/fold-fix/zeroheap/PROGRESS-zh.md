@@ -151,3 +151,18 @@ battery at the ZH-off control line → allocation A/B) stays FIRST and
 blocking. The arena is a new item after it, under the same generality rules:
 no shape keyed to a literal program, allocation counts first, timings only
 behind the calm gate.
+
+## Museum claim (2026-11-24, measurement policy t90u)
+
+The bar is the shape museum (bench/museum, catalog specs/museum/README.md): on one builder, with this lane's switch on
+and off (`bench/museum/run.sh <tree> --sets lanes --workers "1 4"`), the claimed categories' allocation counts fall, no
+other category's count rises, and every probe's hash matches refs.tsv. Times are information only (with load1).
+Vanilla is brc_plain, one exhibit; the 113 / 30 ns/row targets are retired.
+
+Claimed: **c01** (map + entry reuse), **c03** (group-by), **c04** (frequencies), **c08** (transient accumulators),
+**c11** accumulators, **c13** (sieve's set), **c14** (frequencies / group-by). Switch: VS_ZH. c22's lazy-chain slab
+trap is a known red, fixed by ZH's discriminator.
+
+Next gap claim: **c16 swap! on an unshared atom**. Analysis: LIN with escape analysis: an atom created in a fn and
+never passed out is owned, so swap! / reset! become in-place updates of a local (a transient behind it) with no CAS;
+the same proof covers c05.
