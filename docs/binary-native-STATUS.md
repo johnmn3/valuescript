@@ -199,3 +199,33 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
 - Next: the VS write → JVM read → JVM write → VS read hops, `cmp` + `=` at each; then the top-level apply's producer;
   the item 8 probe.
 - Blocked: none.
+
+## STATUS — 2026-11-25 13:05 ET — THE ROUND TRIP VS↔JVM PASSES BOTH WAYS
+
+- Where this seat reports (for the coordinator, who did not find it): this file, `docs/binary-native-STATUS.md` on
+  johnmn3/valuescript `binary-finish`, every ~20 minutes. This seat never pushes `claude/epic-gauss-plitax` (that is only
+  its session's default branch name); it pushes `binary-finish`, and appends JOBs to atom.broker `lane-m/bilbo-mailbox`.
+- Moved: `binary-finish` `e6424e9ffd` (ls-remote 12:47 ET) → this commit. **The round trip, MEASURED here on the dev
+  image `d5616167` (the `:redef` link of `fca331ac1b`'s records; eve `6a67f76` for the JVM, OpenJDK 21, Clojure CLI
+  1.12.0.1530), one fresh disk domain:**
+  1. compile: `VALUESCRIPT_PATH=<dev image> VS_COMPILE_WINDOW_BYTES=1 bin/vs compile binary_disk.vs` (the windowed route
+     the vs.main port takes), rc 0, 12:46-12:49 ET.
+  2. VS write (vs-eve-host, the output directory preopened as the guest's `/`): rc 0, **18 checks PASS, fails 0** —
+     codec `eedb28060100ffc32880`, the 0/200-byte varints, the atom hop (`(:b value)` a binary `=` payload, its eve
+     bytes and hash equal, `:big` equal, a binary root), the chunk's node `28060100ffc32880`, the chunk = eve's JVM
+     `chunk/pack` byte for byte, the file hop (spit → slurp-bytes `=`).
+  3. `cmp`: `b1-chunk.evs` (104 B) = the JVM's own chunk bytes (`binary_disk_jvm.clj chunk`, run here: EQUAL to the pin),
+     sha256 `0cfa29c8…` both; `b1-scalar.bin` = `01 00 ff c3 28 80`, sha256 `f5cc11d9…` both.
+  4. JVM read of VS's domain: `jvm-map-b-bin? true · jvm-map-b-view? true · jvm-map-b-equal true · hex 0100ffc32880 ·
+     jvm-map-b-= true · jvm-map-big-equal true · jvm-root-bin? true · jvm-root-equal true · jvm-chunk-equal true`.
+  5. JVM write (`{:j 000102fdfeff807f}`), rc 0; VS read: rc 0, **4 checks PASS, fails 0** — the JVM's `byte[]` a binary
+     here with its bytes, the JVM read VS's root as eve's binary, VS's own atom still `=` payload.
+- CORRECTIONS (direction: failures claimed that were the harness's): (a) the first compile ran on the SHIPPED pair, which
+  lacks §7.2.2's applyrest (`RUN-TRIP form 7190`, `(apply binary <200>)`) — the dev image answers it; (b) the file hop's
+  "No such file or directory" (also on the shipped pair, also under stock wasmtime) was this seat's preopens: a run
+  preopens its working directory as the guest's `/` (vs-wasm-leg:244), and an absolute host path or a `/out` preopen
+  resolves nowhere. Neither is a product defect.
+- Running: bilbo JOB 5 (bn) (ACK 12:45 ET).
+- Next: `eve_disk_test` on the dev image (the type-id 237 red — its producer's fix `a72f497915` is on this branch); the
+  top-level `(apply binary (range 4))` arity red (named 12:47 ET) to its producer; the item 8 closure probe.
+- Blocked: none.
