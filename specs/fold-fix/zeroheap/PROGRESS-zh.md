@@ -424,3 +424,31 @@ named not decided: region sizing (fixed per-thread region vs throwaway
 segments — a segment is discarded whole, never adopted); the mesh
 worker model's ThreadUnsafe discipline at spawn/join; the price of the
 `arena/ts` atomic bump measured against the copy-in cost it replaces.
+
+## Battery tail — the zh0/zh1 full diff on the fixed pair (2026-11-25, successor seat)
+
+The zh0 control battery (VS_ZH=0) on the fixed pair completed
+2026-11-25 ~00:55 ET: battery rc=0, verdict consumers this pass 13/26,
+skipped none (log battery-fix-zh0b.log on J, staging batt-zh0; the
+earlier battery-fix-zh0.log run is VOID — bare PATH, bin/vs exits 4,
+the banked vehicle defect; battery-zh1-fix.log is void for the same
+reason). The zh1 arm is battery-zh1-fix2.log (13/26, same builder /
+core / kernel; its driver log carries three appended passes — the
+13/26 pass is the last one).
+
+Row-by-row diff of all 26 consumer rows (driver logs, timestamps
+stripped): 25 rows byte-identical. The one differing row, edge_probe,
+differs only in a trailing log annotation — zh1 prints
+"EDGE fails= 0" in the detail field, zh0 leaves it empty — and its
+verdict is the same in both modes: pass 1w=0 4w=0 (expect 64/64).
+fold_par-original and fold_par-rewrites read 67/1 in BOTH modes (the
+1 = par_spawned-waits-3s, the ZH-independent timing row named in the
+re-prove above). No row is worse with VS_ZH=1 than with VS_ZH=0
+anywhere in the battery; the 13 non-passing rows are the same
+ZH-independent set in both modes. With this diff the re-prove is
+complete: the fix changes no battery row, and the item-1 evidence
+(alloc A/B, vanilla = cfast) stands reproduced on the fixed pair.
+
+Provenance: pair builder b0121fec794f7676, core 9f218e056fc1, kernel
+6cc7602c (CP19 K1); wabt 1.0.39, wasmtime 45.0.1, J (load1 ~4-5
+during the runs; rows are pass/fail counts, not timings).
