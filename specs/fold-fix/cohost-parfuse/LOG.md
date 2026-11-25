@@ -4569,3 +4569,42 @@ pair's, whose gate read 1.04 at 2:42 AM: the same bytes, so that was run-to-run 
 - the symbol class when the binary lane merges it into zealous.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 25, 11:41 AM ET — CP21, CHANGE LIST FROZEN (the pin-leak patch with D1's ruling; C7's size-0 read fix)
+
+The pair being replaced is CP20's: builder `9fc0e6dbd32dc463`, core `c62b6bb0574cd91f`. The base is `bc3eca15f1`:
+claude/zealous-lamport-t99phl `819d0c8876` merged in, `records.py check` stale 0.
+
+**Carried:**
+
+1. **The pin-leak patch,** `specs/fold-fix/cohost-parfuse/session-trip-unpin.patch` (`1b6cfea142`): `git apply`
+   clean on this tree; boot.vs, retire.vs and tally.vs are unchanged since CP19's pair.
+   - With it, **John's D1 ruling** (coordinator, 9:37 AM ET) written into docs/memory-model.md beside rule 12's clause
+     (d).
+2. **C7's program_runtime.vs size-0 read fix,** `585e5b906`: source and re-encoded port records, already in this tree
+   through zealous.
+
+**Not carried:** the symbol class. It is not in zealous yet; it rides the landing after it reaches zealous.
+
+**The build (one build, rule 22):**
+
+- **(a) The kernel leg** (retire.vs and tally.vs are kernel.wasm sources):
+  `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild <wat> 160`, then `wat2wasm --enable-threads --enable-exceptions
+  --enable-multi-memory`. The census must show `ks_lowered` and the new exports `retire_thread_unpin_all` and
+  `tally_pins_reset`. Then `kernel.wasm` is installed. The price row `kernel-rebuild` is 1,236 s.
+- **(b) The boot port re-encoded** (boot.vs's `ses_unpin`): `tools/reenc.sh boot vs.kernel.wasm.boot` (census k1,
+  dsl-emit, kernel-encode-parity, kernel-records); `records/vs.kernel.wasm.boot` replaced.
+- **(c)** `records.py check` stale 0, then commit.
+- **(d)** `land-cp18.sh` link, landbuild and install (the SPEED-GATE against CP20). No mailbox commit while the link or
+  the land runs.
+
+**Validation:**
+
+- CP20's chain: the dev image; the eve mint and install at 0 traps, plus the universe re-mint if the builder of record
+  flips; rest_flavor; the d3 bars; binary_disk; vanilla; eve_disk_test (known red); the smoke against CP20; the museum
+  against CP20-SCOREBOARD.md.
+- The pin-leak patch's own proof:
+  - a session with one trip inside a `swap!` fn: min-safe released at the request's end;
+  - eve's install then a two-line defmacro, at the plain session's time (0.26 s, not 181 s; the patch's commit,
+    agent-reported).
+- C7's own tests: main_test and fs_arms.
