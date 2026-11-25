@@ -92,3 +92,24 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
 - Next: JOB AB1 once its venue is answered; then the one K1 re-encode of program_runtime (merged source + `$cl_pos`),
   the session harvest of jit_wasm / core, the eve-mint, the `:redef` dev image, the round trip.
 - Blocked: the 11:00 ET QUESTION (the dispatch venue) is open.
+
+## STATUS — 2026-11-25 11:03 ET — venue answered by John; the K1 re-encode + harvest running here
+
+- John, to this seat (~10:59 ET): "You don't use J from here. Either run things locally or use bilbo and frodo." That
+  answers the 11:00 ET QUESTION: heavy legs run on this box or go to bilbo / frodo by their mailboxes (append-only).
+- Moved: `binary-finish` `2cb6196bb0` → `c4af271323` (ls-remote 11:02 ET): the 72 record directories of two eve sources
+  that left the closure retired (the portable flat-io root — the `:vs` row takes `adapters/flat-io/vs` — and
+  journal-file/unsupported, absent from the vendored tree), as the eve-mint's family replace would;
+  `toolchain/vs-build` refuses a stale record of no known family. `records.py check`: definitions 17,204 · stale 1,137
+  · doubled 0. atom.broker `lane-m/bilbo-mailbox` `663ce334a` → `735abb8a76` (ls-remote): JOB 4 (bn) posted — the A/B of
+  the vs.main port through `aot/out/vs` (A `45fe644753`, B `fa9646bd4f`; u1 / u2 unserved, s1.clj served).
+- Running: on this box (4 cores, 15 GB; load1 0.5 at the start): `toolchain/vs-build --jobs 4` at `c4af271323`, from
+  11:02 ET, `KERNEL_CENSUS_CHUNK=40`, log `/home/user/bn-logs/vsb1.log` — the program_runtime K1 re-encode (census ·
+  dsl-emit · wat2wasm · parity · kernel-records; the merged tail + `$cl_pos`, minted by the shipped builder
+  `ae80684997551e97`) beside the session harvest of core.vs and jit_wasm.vs. Tools installed here for it: wasmtime
+  45.0.1, wabt 1.0.39, `term/hosts/c/vs-embed` (built against the 45.0.1 C API). Expected after it: stale = the eve
+  family only.
+- Next: the eve family — `toolchain/eve-mint` on THE SESSION's `:redef` dev image of the re-encoded tree (one
+  `BYFORM_LINK_POLICY=redef` link here, `VS_DECOMMISSIONED_FLOW=1` with §7.5's reason), to `records.py check` stale 0;
+  then the round trip on this box (VS and the JVM over one disk domain); RESULT 4 (bn) from bilbo when it lands.
+- Blocked: none.
