@@ -149,3 +149,91 @@ battery at the ZH-off control line → allocation A/B) stays FIRST and
 blocking. The arena is a new item after it, under the same generality rules:
 no shape keyed to a literal program, allocation counts first, timings only
 behind the calm gate.
+
+## Item 1 — build-level proof COMPLETE on the rebased branch (2026-11-24)
+
+Provenance: tree grok/zero-heap-z @ f4c61039d43 (merge of integration tip
+b18c0adf1b9c + the memory-model ruling commit); probe pair built on J
+(4 cores) with wasmtime 45.0.1, wabt 1.0.39, node v24.4.1: builder
+d569eba85816b462 · core 9f218e056fc18496 · kernel 6cc7602c7d4de711 (the
+rebuilt kernel, byte-identical to CP19's kernel leg, linked per John's
+pivot until CP19 lands; the merged tree's shipped kernel ad3b0e7f423d5238
+still lacks hm_cur_init — byform-link RUN-TRIPs on it, template.log form
+351, re-derived firsthand on J). Records settled by session harvest
+(stale 0 · doubled 0, 15,427 definitions).
+
+- The two formerly-failing compiles are DEAD: file_range_test.vs and
+  idiomatic_1brc_fold.vs compile rc=0 at VS_ZH=1 and VS_ZH=0 (were rc=75,
+  the zh-lin-cond rem call; the branch source uses bit-and parity).
+- Allocation A/B (one pair, hashes equal on/off, sem_q byte-identical):
+  freq_p 3,812,769 on vs 7,257,469 off (−47.5%); vec_p 725,928 on = its
+  hand twin exactly (off 1,309,009); merge_p 195,867 on vs twin 195,869
+  (off 323,098). Identical numbers on the old base and the rebased pair.
+- Vanilla (NK1 inputs, J): all 16 ladder rows hash = cfast (m5
+  4ca733e3dfa80073, v500k 9259dd6c5f124c92), ZH on = ZH off on every hash.
+- Battery (pair7 consumer battery, this staging): zh0 17/26, zh1 17/26 —
+  row-identical EXCEPT fold_par (next section). The other non-passes are
+  ZH-independent (pscr_cce_probe stop-at-106=0, hint_census m1 rc=1,
+  ctime-v4 rc=1, door absent in this staging, w12-devimg gated off) and
+  read the same at ZH off on both bases.
+
+### The fold_par regression — ZH-on-only, deterministic, site named
+
+Battery fold_par-original and fold_par-rewrites: 67 passed / 1 failed at
+VS_ZH=0; 66 passed / 2 failed at VS_ZH=1. The extra failure is one
+with-redefs row: with fold-chunk redefined to (fn [_] {}), the no-fuse
+spelling of (reduce merge-stats {} (pmap fold-chunk (partition-all 64
+s1-lines))) answered the full 7-station map — the original fold-chunk
+ran — where the rebind requires {} (the JVM Clojure 1.12.0 reading is
+banked in the test's own comment). The fused spelling honored the
+rebind. Determinism: standalone reruns on the rebased pair read 66/2 at
+VS_ZH=1 (2/2) and 67/1 at VS_ZH=0; independent seats report the same
+split (every failing run ZH-on, every ZH-off run passing; SBV's battery
+69/69 green). The compile of the test file at VS_ZH=1 contains exactly
+ONE __zh name: fold-par-test/merge-stats__zh — ZH synthesizes a
+transient-step variant of merge-stats (whose body is a reduce-kv over
+its second argument with the first as init) for the merge reduce sites.
+Status: BLOCKS the SBV+ZH package (coordinator, 2026-11-24 21:11 ET).
+Main-perf owns the re-derivation; if it convicts the zh rewrite, the fix
+is this lane's, at the producer, ahead of the arena design.
+
+### Corrections banked by this seat
+
+- The inherited probe-pair driver's linkstream call passed the repo root
+  as the records root (records.py expects the records dir itself): the
+  stream came out empty. Never fired locally (the driver only ever
+  queued). Proven shape (pair21.sh): run from inside vs/, `records.py
+  linkstream records <stream>`, byform-link with KERNEL_KEYSTREAM=1.
+- The fnil hoist did NOT fully close the freq gap: freq_p under ZH is
+  3,812,769 allocs vs the hand twin's 2,212,768 (both modes). The residue
+  is the per-row fn call of the hoisted (fnil inc 0) through the update
+  rewrite — the twin inlines (inc (get m k 0)) and calls no fn. An
+  efficacy item (update sites with a literal pure fn argument), not a
+  defect: ZH's contract — fewer allocations, identical semantics — holds.
+
+## Museum claims (John, 2026-11-24 19:50 ET)
+
+This lane claims, from the catalog's "should be optimized by" column:
+
+- c01 group-by fold (brc_plain, sales_rollup, log_status) — ZH map +
+  entry reuse. Catalog baseline allocs/unit: 42.7 / 396 / 130.
+- c08 folds (sum_frequencies, group_merge, reduce_kv) — ZH transient
+  accumulators. Baselines: 144 / 79 per unit; reduce_kv at size m is the
+  zipmap trap (CP20's, not this lane's).
+- c11 accumulators (conj_into, assoc_build, update_in_nested) — ZH
+  transients. Baselines: 20 / 40 / 75 per unit.
+- c13 sieve only (of Rosetta numeric) — ZH set (disj). Baseline: 48
+  allocs/unit.
+- c14 Rosetta text (word_freq, anagrams, levenshtein) — ZH frequencies /
+  group-by. Baselines per pair: word_freq 486, anagrams 239,
+  levenshtein 3,163 (its DP row vector is LIN's part of the row).
+
+The bar, per category on one builder (run.sh --sets lanes --workers
+"1 4"): claimed categories' allocation counts fall with VS_ZH on, no
+other category's count rises, every probe's hash matches refs.tsv;
+times carry load1 as information only. c22's lazy-chain slab traps
+(fib_lazy, seq_combinators, lazy_seq_deep) are this lane's discriminator
+item: the classification is the deliverable, and the fix is judged on
+those probes passing with hash = refs.tsv. Their exhibit pin is main
+b14aafbcf9 (the baseline that names the failure); measurement runs on
+the integration lineage only.
