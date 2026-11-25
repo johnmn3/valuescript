@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 14 2 35 vs.jit-wasm/call-core-name
-b0+17 2 2 3 6 44
-b0+19 2 -7 19 -7 36 vs.jit-wasm/call-arg
-b0+25 2 2 3 6 44
-b0+27 2 6 5 6 43
+b0+11 2 -3 3 -3 40 vs.jit-wasm/call-core-name
+b0+17 2 -6 3 -6 39
+b0+19 2 3 14 3 26
+b0+25 2 -6 3 -6 39
+b0+27 2 -10 28 -10 45 vs.jit-wasm/call-arg
 b0+41 0 0 0 0 0

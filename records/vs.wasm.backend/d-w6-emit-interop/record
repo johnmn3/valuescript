@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-interop
 source src/vs/wasm/backend.vs
 span sha256:da7d4ade1704f7900c691ebb094873450e3c8828d3d4ae2b9d8039f674be7d9b 2265
-module fn fn.wasm sha256:e5fa6fad430ceec075bfd53151f5ff95c98ef716c512cd0d5b1fd88c12378f6e 6382 kind=1
-module clo-cf9718647b2e6ff6 clo-cf9718647b2e6ff6.wasm sha256:83307d90b428cf1153d03fb909f8af8c5ea8fd742a3f45d24e4c70ac20f82fbd 761 kind=1 cid=clo-cf9718647b2e6ff6 capc=3 argc=1
+module fn fn.wasm sha256:5703250d44e35afe53a12bf978eb4b575570c6875097e1295ffebe1394849949 5829 kind=1
+module clo-cf9718647b2e6ff6 clo-cf9718647b2e6ff6.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-cf9718647b2e6ff6 capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.jit-wasm/host-abi"
@@ -35,47 +35,37 @@ leaf fn 27 "vs.jit-wasm/w6-fn-call-method?"
 leaf fn 28 "vs.wasm.backend/d-w6-emit-fn-call-method"
 leaf fn 29 "vs.jit-wasm/-w6noff"
 leaf fn 30 "w6-emit-interop: an un-internable name (the current frame gaps)"
-leaf fn 31 "kind"
-leaf fn 32 "vs.jit-wasm/ir-get"
-leaf fn 33 "vs.jit-wasm/interop-target-is-runtime"
-leaf fn 34 "vs.jit-wasm/-ir-node-block?"
-leaf fn 35 "args"
-leaf fn 36 "vs.jit-wasm/-ir-slab-get"
-leaf fn 37 "vs.jit-wasm/ir-count"
-leaf fn 38 "w6-emit-interop: a runtime-target method past 4 args (the current frame gaps)"
-leaf fn 39 "clo-cf9718647b2e6ff6"
-leaf fn 40 "vs.compiler-utils/form-range"
-leaf fn 41 "vs.jit-wasm/wu-fi-d0"
-leaf fn 42 "vs.jit-wasm/wu-fi-d1"
-leaf fn 43 "vs.jit-wasm/wu-fi-d2"
-leaf fn 44 "vs.jit-wasm/wu-fi-d3"
-leaf fn 45 "vs.jit-wasm/wu-fi-d4"
-leaf fn 46 "vs.compiler-utils/form-conj"
-leaf fn 47 "vs.wasm.backend/callee"
-leaf fn 48 "vs.compiler-utils/dsl-list*"
-leaf fn 49 "vs.wasm.backend/host-type"
-leaf fn 50 "vs.compiler-utils/pair"
-leaf fn 51 "vs.jit-wasm/wh-fi-ig"
-leaf fn 52 "target"
-leaf fn 53 "vs.wasm.backend/d-host-operand-c"
-leaf fn 54 "vs.compiler-utils/dsl-list2"
-leaf fn 55 "vs.wasm.backend/d-w6-emit-wide-method-call"
-leaf fn 56 "vs.jit-wasm/wh-fi-ic0"
-leaf fn 57 "vs.jit-wasm/wh-fi-ic1"
-leaf fn 58 "vs.jit-wasm/wh-fi-ic2"
-leaf fn 59 "vs.compiler-utils/form-concat"
-leaf clo-cf9718647b2e6ff6 0 "vs.jit-wasm/-ir-node-block?"
-leaf clo-cf9718647b2e6ff6 1 "args"
-leaf clo-cf9718647b2e6ff6 2 "vs.jit-wasm/-ir-slab-get"
-leaf clo-cf9718647b2e6ff6 3 "vs.wasm.backend/d-host-operand-c"
-inline vs.jit-wasm/interop-arg
-inline vs.jit-wasm/interop-argc
-inline vs.jit-wasm/ir-interop-kind
-inline vs.jit-wasm/ir-interop-target
+leaf fn 31 "vs.jit-wasm/ir-interop-kind"
+leaf fn 32 "vs.jit-wasm/interop-target-is-runtime"
+leaf fn 33 "vs.jit-wasm/interop-argc"
+leaf fn 34 "w6-emit-interop: a runtime-target method past 4 args (the current frame gaps)"
+leaf fn 35 "clo-cf9718647b2e6ff6"
+leaf fn 36 "vs.compiler-utils/form-range"
+leaf fn 37 "vs.jit-wasm/wu-fi-d0"
+leaf fn 38 "vs.jit-wasm/wu-fi-d1"
+leaf fn 39 "vs.jit-wasm/wu-fi-d2"
+leaf fn 40 "vs.jit-wasm/wu-fi-d3"
+leaf fn 41 "vs.jit-wasm/wu-fi-d4"
+leaf fn 42 "vs.compiler-utils/form-conj"
+leaf fn 43 "vs.wasm.backend/callee"
+leaf fn 44 "vs.compiler-utils/dsl-list*"
+leaf fn 45 "vs.wasm.backend/host-type"
+leaf fn 46 "vs.compiler-utils/pair"
+leaf fn 47 "vs.jit-wasm/wh-fi-ig"
+leaf fn 48 "vs.jit-wasm/ir-interop-target"
+leaf fn 49 "vs.wasm.backend/d-host-operand-c"
+leaf fn 50 "vs.compiler-utils/dsl-list2"
+leaf fn 51 "vs.wasm.backend/d-w6-emit-wide-method-call"
+leaf fn 52 "vs.jit-wasm/wh-fi-ic0"
+leaf fn 53 "vs.jit-wasm/wh-fi-ic1"
+leaf fn 54 "vs.jit-wasm/wh-fi-ic2"
+leaf fn 55 "vs.compiler-utils/form-concat"
+leaf clo-cf9718647b2e6ff6 0 "vs.jit-wasm/interop-arg"
+leaf clo-cf9718647b2e6ff6 1 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

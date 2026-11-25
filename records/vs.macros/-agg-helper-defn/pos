@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+35 2 2 13 2 29
+b0+35 2 -15 22 -15 40 vs.macros/-agg-pscr
 b0+45 2 2 3 12 25
 b0+47 2 3 11 3 42
 b0+53 2 2 3 12 25
@@ -10,7 +10,7 @@ b0+67 2 5 13 5 25 vs.macros/-sym
 b0+77 2 2 3 12 25
 b0+79 2 6 14 6 43
 b0+91 2 2 3 12 25
-b0+93 2 -11 16 -11 23 vs.macros/-sym
+b0+93 2 7 13 7 26 vs.macros/-sym
 b0+103 2 7 5 12 24 vs.macros/-list4
 b0+105 2 7 33 7 56
 b0+113 2 7 27 7 57 vs.macros/-sym
@@ -20,7 +20,7 @@ b0+137 2 8 38 8 75 vs.macros/-acc-push
 b0+139 2 8 61 8 74 vs.macros/-sym
 b0+149 2 8 38 8 75 vs.macros/-acc-push
 b0+159 2 8 27 8 78 vs.macros/-acc-push
-b0+169 2 -16 12 -16 19 vs.macros/-make-vector
+b0+169 2 8 13 8 79 vs.macros/-make-vector
 b0+542 2 7 5 12 24 vs.macros/-list4
 b0+544 2 9 21 9 32 vs.macros/-sym
 b0+554 2 9 13 12 23 vs.macros/-list4

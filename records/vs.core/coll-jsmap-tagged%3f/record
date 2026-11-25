@@ -2,11 +2,12 @@ vs-record 1
 name vs.core/coll-jsmap-tagged?
 source src/vs/core.vs
 span sha256:f87fa91902c4943a5a168098a4634948cce1ec55468f8a0979573a94b0b6a433 102
-module fn fn.wasm sha256:5c86f072d7ca6088a28c3fd20aae5c7deba6329ab8ce3e650e1642f0e711d760 701 kind=1
-leaf fn 0 "_type"
-leaf fn 1 "aget"
-leaf fn 2 "js-map"
-leaf fn 3 "values-equal"
-leaf fn 4 "sorted-map"
+module fn fn.wasm sha256:7c1c2374e6f49eb9e19b74e7086913dc59b6a855aebdcb8f6159526d38c7d65c 735 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_type"
+leaf fn 2 "aget"
+leaf fn 3 "js-map"
+leaf fn 4 "values-equal"
+leaf fn 5 "sorted-map"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

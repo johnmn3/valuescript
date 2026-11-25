@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-325 2 1 26 1 64
-329 2 1 48 1 63 vs.wasm.encode/od-byte-str
-364 2 1 26 1 64
-371 0 0 0 0 0
+b0+11 2 1 26 1 64
+b0+15 2 1 48 1 63 vs.wasm.encode/od-byte-str
+b0+35 2 1 26 1 64
+b0+39 0 0 0 0 0

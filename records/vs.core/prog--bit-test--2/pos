@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-339 2 1 47 1 65 vs.core/prog-h-bit-num
-726 2 1 38 1 84
-792 2 1 66 1 83 vs.core/prog-h-bit-of
-1248 2 1 38 1 84
-1249 2 1 35 1 87
-1342 2 1 31 1 99
-1354 0 0 0 0 0
+b0+9 2 0 43 0 61 vs.core/prog-h-bit-num
+b0+339 2 1 38 1 84
+b0+405 2 1 66 1 83 vs.core/prog-h-bit-of
+b0+804 2 1 38 1 84
+b0+805 2 1 35 1 87
+b0+895 2 0 25 0 62
+b0+907 0 0 0 0 0

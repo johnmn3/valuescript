@@ -2,17 +2,18 @@ vs-record 1
 name vs.core/coll-node?
 source src/vs/core.vs
 span sha256:5e71d40ae7bc3d866fd8c9aa82ec6911bf7ccba1474881a1c2ca20c52c35e217 124
-module fn fn.wasm sha256:fd05aba7eff4dd2ae74ea1aeb16d3c990f30591772ec23ff3798645eed210e41 1516 kind=1
-leaf fn 0 "_isCons"
-leaf fn 1 "aget"
-leaf fn 2 "values-equal"
-leaf fn 3 "_isChunked"
-leaf fn 4 "\x02:_chunk"
-leaf fn 5 "name"
-leaf fn 6 "count"
-leaf fn 7 "greater-than"
+module fn fn.wasm sha256:e14aef9fb019f70a146896415181947e2abffbc53aee986c0cf6015bd1e6a505 1550 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_isCons"
+leaf fn 2 "aget"
+leaf fn 3 "values-equal"
+leaf fn 4 "_isChunked"
+leaf fn 5 "\x02:_chunk"
+leaf fn 6 "name"
+leaf fn 7 "count"
+leaf fn 8 "greater-than"
 inline vs.core/coll-chunked?
 inline vs.core/coll-cons?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -1,23 +1,21 @@
 == fn
 vs-pos 1 relative
-b0+15 2 -10 11 -10 26 vs.jit-wasm/w5-hold-fi
-b0+67 2 -3 74 -3 89 vs.jit-wasm/-vnth
-b0+79 2 -10 11 -10 26 vs.jit-wasm/w5-hold-fi
+b0+15 2 2 13 2 29 vs.jit-wasm/w5-hold-fi
 b0+103 2 2 9 2 32
 b0+107 2 5 3 6 79 when
-b0+109 2 3 5 3 85
+b0+109 2 -1 27 -1 100 when
 b0+113 2 3 29 3 80
 b0+115 2 3 48 3 69 vs.jit-wasm/w5-hold-loop-id
 b0+320 2 3 29 3 80
 b0+367 2 3 70 3 79 vs.jit-wasm/-vempty
 b0+830 2 3 29 3 80
-b0+834 2 3 5 3 85
+b0+834 2 -1 27 -1 100 when
 b0+840 2 5 3 6 79 when
 b0+843 2 5 9 5 27
 b0+931 2 5 3 6 79 when
 b0+933 2 6 5 6 78
 b0+937 2 6 34 6 51
-b0+943 2 -8 11 -8 48 or
+b0+943 2 6 52 6 73
 b0+949 2 6 5 6 78
 b0+955 2 5 3 6 79 when
 b0+961 0 0 0 0 0

@@ -1,4 +1,6 @@
 == value
 vs-pos 1 relative
-339 2 1 20 1 30
-350 0 0 0 0 0
+b0+5 2 -20 29 -20 41 vs.wasm.encode/b!
+b0+9 2 1 20 1 30
+b0+17 2 -9 59 -9 71 vs.wasm.encode/b!
+b0+21 0 0 0 0 0

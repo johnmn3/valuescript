@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 19 2 34 vs.core/prog-h-gsym-k
-b0+125 2 2 3 2 37
+b0+125 2 0 113 0 128
 b0+133 2 0 32 0 60
 b0+134 2 3 19 3 36 vs.core/prog-h-gsym-tag
 b0+248 2 3 3 3 39

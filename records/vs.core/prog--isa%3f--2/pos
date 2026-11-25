@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 49 1 69 vs.core/prog-h-hier-global
+b0+11 2 -9 17 -9 42 vs.core/prog-h-pred-vec?
 b0+159 2 1 36 1 83
 b0+167 0 0 0 0 0

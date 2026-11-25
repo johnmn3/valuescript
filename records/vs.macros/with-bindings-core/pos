@@ -5,15 +5,6 @@ b0+37 2 2 3 2 95 vs.macros/-list3
 b0+39 2 2 67 2 78 vs.macros/-sym
 b0+49 2 2 60 2 87 vs.macros/-acc2
 b0+51 2 2 79 2 86 vs.macros/-vec0
-b0+65 2 -2 19 -2 67 vs.macros/-acc-into
-b0+159 2 2 79 2 86 vs.macros/-vec0
-b0+241 2 -7 17 -4 23
-b0+318 2 -8 15 -4 24
-b0+324 2 -3 5 -1 65 vs.macros/-list3
-b0+326 2 -18 9 -15 52 vs.macros/-list3
-b0+381 2 -3 5 -1 65 vs.macros/-list3
-b0+385 2 -7 17 -4 23
-b0+420 2 2 79 2 86 vs.macros/-vec0
 b0+428 2 2 60 2 87 vs.macros/-acc2
 b0+446 2 2 49 2 93 vs.macros/-acc-into
 b0+621 2 2 37 2 94 vs.macros/-make-list

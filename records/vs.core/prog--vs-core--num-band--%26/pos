@@ -1,5 +1,9 @@
 == fn
 vs-pos 1 relative
-345 2 0 11 0 18
-354 2 1 38 1 53 vs.core/num-bfold
-790 0 0 0 0 0
+b0+15 2 0 7 0 73
+b0+21 2 1 38 1 53 vs.core/num-bfold
+b0+63 2 -1 5 0 74
+b0+96 2 1 38 1 53 vs.core/num-bfold
+b0+98 2 -2 3 0 75
+b0+104 2 1 38 1 53 vs.core/num-bfold
+b0+433 0 0 0 0 0

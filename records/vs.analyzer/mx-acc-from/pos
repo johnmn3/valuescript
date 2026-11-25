@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 3 3 74
+b0+31 2 -54 52 -54 68 vs.analyzer/form-slice
+b0+57 2 2 3 3 74
 b0+60 2 2 19 2 37
 b0+64 2 2 3 3 74
 b0+94 2 3 9 3 17

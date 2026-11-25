@@ -2,20 +2,21 @@ vs-record 1
 name vs.ir/vs-emit-fn
 source src/vs/ir.vs
 span sha256:ae5e43d51ab3f3d56ec3649881d5cb543de7317cff34f82d4bfa4d3145c0764a 233
-module fn fn.wasm sha256:27c205447d80866cdc447ec7a1d9ce1c8b11f1e8a842be49ae3108b216710f04 1008 kind=1
+module fn fn.wasm sha256:27be43b840e879c9adb90f08c6ca108dffc5d54c4843ee3eeb8199f065ee2059 1042 kind=1
 module clo-35d77a35cf4cd2d3 clo-35d77a35cf4cd2d3.wasm sha256:7137cbcdddedc82c1001b2cbc4b8d286d5a235a025a05f7b73cdf142cabee696 356 kind=1 cid=clo-35d77a35cf4cd2d3 capc=1 argc=1
-leaf fn 0 "multi"
-leaf fn 1 "selfSlot"
-leaf fn 2 "identity"
-leaf fn 3 "arities"
-leaf fn 4 "clo-35d77a35cf4cd2d3"
-leaf fn 5 "vs.ir/reader-accum-new"
-leaf fn 6 "form-count"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.ir/reader-accum-push"
-leaf fn 9 "vs.ir/ir-fn-multi"
-leaf fn 10 "vs.ir/vs-emit-single-fn"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "multi"
+leaf fn 2 "selfSlot"
+leaf fn 3 "identity"
+leaf fn 4 "arities"
+leaf fn 5 "clo-35d77a35cf4cd2d3"
+leaf fn 6 "vs.ir/reader-accum-new"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.ir/reader-accum-push"
+leaf fn 10 "vs.ir/ir-fn-multi"
+leaf fn 11 "vs.ir/vs-emit-single-fn"
 leaf clo-35d77a35cf4cd2d3 0 "vs.ir/vs-emit-single-fn"
 inline vs.ir/map-form
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

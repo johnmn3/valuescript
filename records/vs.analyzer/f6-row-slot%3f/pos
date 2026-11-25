@@ -22,8 +22,6 @@ b0+1138 2 6 28 6 48
 b0+1148 2 6 9 6 55
 b0+1234 2 6 5 12 13
 b0+1236 2 7 11 7 33 vs.analyzer/f6-row-call?
-b0+1445 2 -3 28 -3 48
-b0+1449 2 7 11 7 33 vs.analyzer/f6-row-call?
 b0+1720 2 7 7 11 15
 b0+1722 2 8 32 8 46
 b0+1754 2 8 13 8 70 vs.analyzer/f6-direct-is-sym?

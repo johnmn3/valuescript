@@ -10,13 +10,13 @@ b0+553 2 2 73 2 80
 b0+688 2 2 69 2 99
 b0+695 2 2 83 2 98 vs.jit-wasm/-vnth
 b0+1622 2 2 69 2 99
-b0+1623 2 -40 41 -40 58 vs.jit-wasm/-vconj
+b0+1623 2 2 57 2 100 vs.jit-wasm/-vconj
 b0+2034 2 -4 31 -4 54
-b0+2106 2 -40 41 -40 58 vs.jit-wasm/-vconj
-b0+2223 2 -42 9 -42 28
-b0+2325 2 -40 41 -40 58 vs.jit-wasm/-vconj
-b0+2528 2 -29 5 -29 84 vs.jit-wasm/ir-type-key
-b0+2536 2 -40 41 -40 58 vs.jit-wasm/-vconj
+b0+2106 2 2 57 2 100 vs.jit-wasm/-vconj
+b0+2223 2 -3 13 -3 70
+b0+2325 2 2 57 2 100 vs.jit-wasm/-vconj
+b0+2528 2 -10 12 -10 30 vs.jit-wasm/ir-type-key
+b0+2536 2 2 57 2 100 vs.jit-wasm/-vconj
 b0+2537 2 2 29 2 106
 b0+2571 2 2 3 2 107
 b0+2572 0 0 0 0 0

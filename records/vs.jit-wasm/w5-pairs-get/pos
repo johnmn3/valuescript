@@ -1,31 +1,22 @@
 == fn
 vs-pos 1 relative
 b0+13 2 2 3 5 13
-b0+24 2 3 9 3 30
-b0+26 2 -56 31 -56 47 vs.jit-wasm/-acc-handle?
-b0+262 2 -70 16 -70 29 vs.jit-wasm/nbinds
-b0+266 2 -56 31 -56 47 vs.jit-wasm/-acc-handle?
-b0+267 2 -57 27 -57 41 vs.jit-wasm/ir-body
-b0+339 2 -69 16 -62 31
-b0+351 2 -56 31 -56 47 vs.jit-wasm/-acc-handle?
-b0+433 2 -55 31 -55 47 vs.jit-wasm/-acc-handle?
-b0+435 2 -81 7 -81 24
-b0+507 2 -55 31 -55 47 vs.jit-wasm/-acc-handle?
-b0+510 2 -54 7 -54 24
-b0+516 2 -55 31 -55 47 vs.jit-wasm/-acc-handle?
-b0+517 2 3 9 3 30
-b0+548 2 3 5 5 12
-b0+550 2 -27 7 -27 24 vs.jit-wasm/-vnth
-b0+1477 2 -30 7 -28 86 vs.jit-wasm/-vnth
-b0+2009 2 -72 5 -1 17 cond
-b0+2021 2 -30 7 -28 86 vs.jit-wasm/-vnth
-b0+2316 2 -42 11 -42 55
+b0+24 2 -40 15 -40 33 vs.jit-wasm/forms-count
+b0+26 2 -90 51 -90 61
+b0+433 2 -97 11 -89 120
+b0+517 2 -40 15 -40 33 vs.jit-wasm/forms-count
+b0+548 2 -53 7 -46 49
+b0+550 2 -49 19 -49 103 vs.jit-wasm/-vnth
+b0+1477 2 4 14 4 39 vs.jit-wasm/-vnth
+b0+2316 2 4 11 4 45
 b0+2402 2 4 7 4 88
-b0+2404 2 4 53 4 68 vs.jit-wasm/-vnth
+b0+2404 2 -31 7 -31 24 vs.jit-wasm/-vnth
 b0+3331 2 4 46 4 71 vs.jit-wasm/-vnth
 b0+4182 2 4 7 4 88
-b0+4183 2 4 79 4 86
+b0+4183 2 -50 17 -49 104
 b0+4195 2 4 7 4 88
-b0+4207 2 3 5 5 12
+b0+4207 2 -53 7 -46 49
+b0+4208 2 -57 9 -55 95
+b0+4217 2 -53 7 -46 49
 b0+4218 2 2 3 5 13
 b0+4219 0 0 0 0 0

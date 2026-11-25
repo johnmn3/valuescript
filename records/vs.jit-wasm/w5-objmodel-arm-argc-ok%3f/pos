@@ -9,20 +9,21 @@ b0+200 2 2 3 7 46 cond
 b0+202 2 3 38 3 48
 b0+212 2 2 3 7 46 cond
 b0+213 2 4 9 4 34
-b0+301 2 2 3 7 46 cond
+b0+301 2 -10 5 -10 52 vs.jit-wasm/w6-emit-host-operand
 b0+303 2 4 35 4 45
-b0+313 2 2 3 7 46 cond
+b0+313 2 -10 5 -10 52 vs.jit-wasm/w6-emit-host-operand
 b0+314 2 5 9 5 34
-b0+402 2 2 3 7 46 cond
+b0+402 2 -10 5 -10 52 vs.jit-wasm/w6-emit-host-operand
 b0+404 2 5 39 5 49
 b0+414 2 5 35 5 61 or
 b0+503 2 5 50 5 60
 b0+513 2 5 35 5 61 or
-b0+514 2 2 3 7 46 cond
+b0+514 2 -10 5 -10 52 vs.jit-wasm/w6-emit-host-operand
 b0+515 2 6 9 6 33
-b0+603 2 2 3 7 46 cond
+b0+603 2 -10 5 -10 52 vs.jit-wasm/w6-emit-host-operand
 b0+605 2 6 34 6 44
-b0+615 2 2 3 7 46 cond
+b0+615 2 -10 5 -10 52 vs.jit-wasm/w6-emit-host-operand
 b0+616 2 7 35 7 45
-b0+626 2 2 3 7 46 cond
+b0+626 2 -10 5 -10 52 vs.jit-wasm/w6-emit-host-operand
+b0+629 2 2 3 7 46 cond
 b0+631 0 0 0 0 0

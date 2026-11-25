@@ -2,9 +2,9 @@
 vs-pos 1 relative
 b0+60 2 2 15 2 33 vs.macros/-sym
 b0+70 2 2 3 19 72
-b0+72 2 -8 22 -8 49 vs.macros/-acc-push
+b0+72 2 3 12 3 38
 b0+78 2 2 3 19 72
-b0+80 2 4 20 4 43 vs.macros/-val-eq
+b0+80 2 -10 3 -7 27 vs.macros/-val-eq
 b0+484 2 4 16 8 63
 b0+486 2 5 26 5 43 vs.macros/-sym
 b0+496 2 5 18 5 44 vs.macros/-list1

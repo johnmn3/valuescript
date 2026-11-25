@@ -2,10 +2,11 @@ vs-record 1
 name vs.macros/-last-segment
 source src/vs/macros.vs
 span sha256:fd76b8e65fd634af3da1b50e430bbd8e1d5a9ab4ce76fd2145ac17a544568260 92
-module fn fn.wasm sha256:d1ab5fe3cedf2b7a35c95e31b875aa35c17224519c6fc5801dbb6d20712e3efd 509 kind=1
-leaf fn 0 "lastIndexOf"
-leaf fn 1 "/"
-leaf fn 2 "slice"
+module fn fn.wasm sha256:8faf9ab4a248a01ca46ab859c637ae947b6f8b58dcae524d3c7571fa125b1a60 543 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "lastIndexOf"
+leaf fn 2 "/"
+leaf fn 3 "slice"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

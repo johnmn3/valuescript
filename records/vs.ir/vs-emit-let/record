@@ -2,10 +2,11 @@ vs-record 1
 name vs.ir/vs-emit-let
 source src/vs/ir.vs
 span sha256:ebdb9df76ffb4ba690b87997e082545ea84f75561734b97e2f4bb38b11c84340 145
-module fn fn.wasm sha256:c02cafbb6e3e2e7162d5c5fb09418ae6892ad48538264444fb7f96ab0022cf04 570 kind=1
-leaf fn 0 "bindings"
-leaf fn 1 "vs.ir/vs-emit-bindings"
-leaf fn 2 "body"
-leaf fn 3 "vs.ir/vs-emit-ir-inner"
+module fn fn.wasm sha256:b090fd6465e051d78cc14313cb6406bd9b5331d7de53eb4eceb1583cc0007bb2 604 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "bindings"
+leaf fn 2 "vs.ir/vs-emit-bindings"
+leaf fn 3 "body"
+leaf fn 4 "vs.ir/vs-emit-ir-inner"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

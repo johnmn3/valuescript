@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+15 2 2 12 2 25 vs.jit-wasm/nbinds
 b0+243 2 2 3 10 13
 b0+245 2 3 5 10 12
-b0+273 2 -109 34 -109 54
+b0+273 2 4 11 4 19
 b0+279 2 4 7 10 11
 b0+281 2 5 20 5 41 vs.jit-wasm/ir-bind-slot
 b0+337 2 5 9 9 30
@@ -11,13 +11,11 @@ b0+339 2 6 20 6 38 vs.jit-wasm/bind-init
 b0+393 2 5 9 9 30
 b0+395 2 7 20 7 83
 b0+399 2 7 39 7 82
-b0+403 2 -74 12 -74 55 or
+b0+403 2 -24 7 -24 24
 b0+411 2 7 39 7 82
 b0+415 2 7 20 7 83
 b0+419 2 5 9 9 30
 b0+421 2 8 24 8 47 vs.jit-wasm/w5-typekey-call?
-b0+674 2 -82 12 -82 55 or
-b0+682 2 8 24 8 47 vs.jit-wasm/w5-typekey-call?
 b0+767 2 8 20 8 94
 b0+769 2 8 48 8 90
 b0+771 2 8 63 8 87 vs.jit-wasm/w5-typekey-marker

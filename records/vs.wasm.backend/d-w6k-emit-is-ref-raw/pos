@@ -4,20 +4,32 @@ b0+11 2 5 11 5 21 vs.wasm.backend/w6k-s
 b0+43 2 5 3 9 105
 b0+45 2 6 5 9 104
 b0+47 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+b0+49 2 -2 54 -2 122
+b0+59 2 -4 54 -4 86
+b0+63 2 6 28 6 74 vs.wasm.backend/d-w6k-emit-operand-to-scratch
 b0+99 2 7 11 9 103
 b0+105 2 7 42 7 70
 b0+113 2 7 11 9 103
 b0+117 2 8 17 9 102
 b0+123 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
+b0+157 2 -10 61 -10 93 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+165 2 -12 24 -1 61
+b0+172 2 -10 30 -1 60
+b0+187 2 -10 61 -10 93 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+189 2 -13 49 -13 73 vs.wasm.backend/d-w6k-emit-handle-p
+b0+397 2 -2 85 -2 116
+b0+422 2 -13 49 -13 73 vs.wasm.backend/d-w6k-emit-handle-p
+b0+428 2 -14 12 -1 63
+b0+435 2 -13 18 -1 62
+b0+438 2 -13 49 -13 73 vs.wasm.backend/d-w6k-emit-handle-p
+b0+456 2 -10 61 -10 93 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+540 2 -15 14 -1 64
+b0+550 2 -10 61 -10 93 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+575 2 8 48 8 72 vs.wasm.backend/d-w6k-emit-handle-p
 b0+579 2 8 17 9 102
 b0+583 2 9 23 9 101
 b0+585 2 9 50 9 77
-b0+591 2 -56 22 -56 59 vs.wasm.backend/slab-guard-form
-b0+605 2 9 78 9 100 vs.wasm.backend/d-w6k-emit-node-p
-b0+635 2 -4 54 -4 86
-b0+637 2 -3 79 -3 124
-b0+669 2 -4 54 -4 86
-b0+673 2 9 78 9 100 vs.wasm.backend/d-w6k-emit-node-p
+b0+591 2 9 78 9 100 vs.wasm.backend/d-w6k-emit-node-p
 b0+711 2 9 23 9 101
 b0+715 2 8 17 9 102
 b0+719 2 7 11 9 103

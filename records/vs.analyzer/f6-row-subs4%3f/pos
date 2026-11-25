@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -57 11 -57 44 or
+b0+11 2 2 11 2 25
 b0+124 2 2 7 2 53
 b0+126 2 2 29 2 43
 b0+209 2 2 26 2 46
@@ -9,28 +9,8 @@ b0+220 2 -4 20 -4 34
 b0+224 2 2 7 2 53
 b0+305 2 -6 9 -6 35 vs.analyzer/f6-row-call?
 b0+307 2 3 9 3 35 vs.analyzer/f6-row-call?
-b0+350 2 -79 32 -79 48
-b0+352 2 3 9 3 35 vs.analyzer/f6-row-call?
-b0+444 2 -78 47 -78 63
-b0+451 2 3 9 3 35 vs.analyzer/f6-row-call?
-b0+572 2 -77 52 -77 68
-b0+577 2 3 9 3 35 vs.analyzer/f6-row-call?
-b0+660 2 -80 23 -72 31
-b0+664 2 3 9 3 35 vs.analyzer/f6-row-call?
-b0+675 2 -53 49 -53 63
-b0+689 2 3 9 3 35 vs.analyzer/f6-row-call?
-b0+723 2 -87 70 -87 87
-b0+730 2 3 9 3 35 vs.analyzer/f6-row-call?
-b0+737 2 -70 60 -70 108
-b0+762 2 -84 23 -84 64 vs.analyzer/f6-direct-is-sym?
-b0+774 2 -53 64 -53 88
-b0+779 2 -84 23 -84 64 vs.analyzer/f6-direct-is-sym?
-b0+787 2 -70 60 -70 108
-b0+789 2 3 9 3 35 vs.analyzer/f6-row-call?
 b0+791 2 3 5 7 13
-b0+793 2 -5 11 -5 68 vs.analyzer/f6-direct-is-sym?
-b0+799 2 -70 60 -70 108
-b0+810 2 -5 11 -5 68 vs.analyzer/f6-direct-is-sym?
+b0+793 2 -19 5 -19 23 vs.analyzer/f6-direct-is-sym?
 b0+825 2 4 11 4 68 vs.analyzer/f6-direct-is-sym?
 b0+827 2 -6 9 -6 35 vs.analyzer/f6-row-call?
 b0+850 2 4 11 4 68 vs.analyzer/f6-direct-is-sym?
@@ -38,12 +18,10 @@ b0+1266 2 4 7 6 15
 b0+1268 2 5 24 5 38
 b0+1300 2 5 13 5 41
 b0+1386 2 5 9 5 77
-b0+1388 2 -11 7 -11 28
+b0+1388 2 -7 29 -7 43
 b0+1420 2 5 42 5 70
 b0+1426 2 5 9 5 77
 b0+1432 2 4 7 6 15
 b0+1438 2 3 5 7 13
 b0+1444 2 -6 9 -6 35 vs.analyzer/f6-row-call?
-b0+1445 2 -16 41 -16 54
-b0+1449 2 -6 9 -6 35 vs.analyzer/f6-row-call?
 b0+1450 0 0 0 0 0

@@ -2,25 +2,26 @@ vs-record 1
 name vs.macros/f6-source-reduce-fused
 source src/vs/macros.vs
 span sha256:e24dd50d22be6762297e5218abbfad7a9e5126450892b2fff1338bbb70cf4eef 984
-module fn fn.wasm sha256:da2f8edba797c14130e947ce8b4f11ae0aa119334f6276ff2567fecc6a76b699 2263 kind=1
-leaf fn 0 "vs.macros/-fnth"
-leaf fn 1 "rt-reduce"
-leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "reduce"
-leaf fn 4 "vs.reader-host/keyword"
-leaf fn 5 "vs.macros/-list6"
-leaf fn 6 "vs.macros/-defined?"
-leaf fn 7 "fn?"
-leaf fn 8 "vs.form-runtime/isNumberForm"
-leaf fn 9 "vs.macros/-strict-eq"
-leaf fn 10 "_meta"
-leaf fn 11 "aget"
-leaf fn 12 "aset"
-leaf fn 13 "vs.macros/f6-walk-top"
+module fn fn.wasm sha256:572941ecea5db1af2662262234bfcab6fad063dc72ffc377753ced38fe266bb8 2297 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "rt-reduce"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "reduce"
+leaf fn 5 "vs.reader-host/keyword"
+leaf fn 6 "vs.macros/-list6"
+leaf fn 7 "vs.macros/-defined?"
+leaf fn 8 "fn?"
+leaf fn 9 "vs.form-runtime/isNumberForm"
+leaf fn 10 "vs.macros/-strict-eq"
+leaf fn 11 "_meta"
+leaf fn 12 "aget"
+leaf fn 13 "aset"
+leaf fn 14 "vs.macros/f6-walk-top"
 inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-kw
 inline vs.macros/-obj-set
 inline vs.macros/-sym
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

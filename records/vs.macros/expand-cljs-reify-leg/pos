@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+76 2 2 16 2 33 vs.macros/-sym
 b0+86 2 2 3 25 37
-b0+88 2 -11 12 -11 55 vs.macros/-vec0
+b0+88 2 3 34 3 41 vs.macros/-vec0
 b0+491 2 3 16 3 48 vs.macros/-leg-field-impls
 b0+912 2 2 3 25 37
 b0+914 2 4 34 4 41 vs.macros/-vec0
@@ -47,7 +47,7 @@ b0+2632 2 14 67 14 114
 b0+2648 2 14 94 14 110
 b0+2711 2 14 87 14 113
 b0+2719 2 14 67 14 114
-b0+2722 2 14 50 14 115
+b0+2722 2 -38 91 -38 111 vs.macros/-sym
 b0+2726 2 14 35 14 116 vs.macros/-acc-push
 b0+2737 2 13 18 15 39
 b0+2765 2 15 20 15 38 vs.macros/-make-vector

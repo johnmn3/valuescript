@@ -25,6 +25,8 @@ b0+626 2 16 43 16 56 vs.macros/-sym
 b0+636 2 16 36 16 57 vs.macros/-acc1
 b0+648 2 16 25 16 62 vs.macros/-acc-into
 b0+823 2 16 13 16 63 vs.macros/-make-list
+b0+1106 2 -7 29 -7 47 vs.macros/-sym
+b0+1118 2 16 13 16 63 vs.macros/-make-list
 b0+1204 2 14 11 16 64
 b0+1205 2 9 9 16 65
 b0+1206 2 8 7 16 66

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 3 2 32 vs.core/prog-h-state-validate
-b0+525 2 -10 5 -10 46
+b0+525 0 0 0 0 0
 b0+526 2 3 7 3 40
 b0+530 2 3 12 3 39
 b0+540 2 3 7 3 40

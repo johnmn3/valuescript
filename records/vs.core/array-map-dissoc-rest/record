@@ -2,10 +2,11 @@ vs-record 1
 name vs.core/array-map-dissoc-rest
 source src/vs/core.vs
 span sha256:1a1ca49836d2a44553f7cf34233864741f7a5dd639911d9276b4ee7a8672b45d 139
-module fn fn.wasm sha256:df9d2ef90f1e3cb66bd03e74406b229a0d57d641ec9f898fda678c7216319b51 777 kind=1
-leaf fn 0 "alength"
-leaf fn 1 "aget"
-leaf fn 2 "vs.core/am-dissoc-arm"
-leaf fn 3 "vs.core/array-map-dissoc-rest"
+module fn fn.wasm sha256:1fe92a2bafe168409716c424570bf30398afab4dc710d2efff4ff26522295a6b 811 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "alength"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/am-dissoc-arm"
+leaf fn 4 "vs.core/array-map-dissoc-rest"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

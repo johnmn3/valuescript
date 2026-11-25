@@ -3,9 +3,9 @@ vs-pos 1 relative
 b0+11 2 2 10 2 28
 b0+59 2 2 7 2 40
 b0+156 2 2 3 16 9
-b0+158 2 0 91 0 108 vs.jit-wasm/ir-if-else
+b0+158 2 -15 7 -15 40 vs.jit-wasm/ir-if-else
 b0+166 2 3 5 15 17
-b0+168 2 0 39 0 69 vs.jit-wasm/ir-if-then
+b0+168 2 3 35 3 52 vs.jit-wasm/ir-if-then
 b0+176 2 3 5 15 17
 b0+178 2 3 56 3 73 vs.jit-wasm/ir-if-test
 b0+186 2 3 5 15 17

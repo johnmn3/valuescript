@@ -1,12 +1,18 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 7 2 27 vs.core/prog--string?--1
+b0+192 2 -5 15 -5 49
+b0+285 2 -6 16 -6 28
+b0+383 2 -5 15 -5 49
+b0+384 2 2 7 2 27 vs.core/prog--string?--1
+b0+385 2 -6 13 -6 41
+b0+389 2 2 7 2 27 vs.core/prog--string?--1
 b0+471 2 2 3 5 96
 b0+473 2 3 5 3 18
 b0+479 2 2 3 5 96
 b0+480 2 5 30 5 93
 b0+482 2 5 71 5 92
 b0+488 2 5 30 5 93
-b0+492 2 4 12 5 94 vs.core/prog-h-throwable
+b0+492 2 -4 21 -4 40 vs.core/prog-h-throwable
 b0+514 2 2 3 5 96
 b0+519 0 0 0 0 0

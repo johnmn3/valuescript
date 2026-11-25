@@ -1,12 +1,15 @@
 == fn
 vs-pos 1 relative
-327 2 3 5 3 24
-418 2 2 3 6 15 cond
-426 2 4 10 4 29
-440 2 -33 7 -33 24 vs.jit.wasm-numtype/unary-arith?
-526 2 4 30 4 49
-540 2 -33 7 -33 24 vs.jit.wasm-numtype/unary-arith?
-624 2 2 3 6 15 cond
-626 2 5 5 5 47
-635 2 2 3 6 15 cond
-643 0 0 0 0 0
+b0+11 2 -53 11 -53 49 vs.jit.wasm-numtype/args-all-pred?
+b0+99 2 2 3 6 15 cond
+b0+104 2 4 10 4 29
+b0+112 2 4 5 4 50 and
+b0+114 2 -38 9 -38 53
+b0+196 2 -37 9 -37 53 vs.jit.wasm-numtype/args-all-pred?
+b0+198 2 -44 7 -44 68
+b0+206 2 -37 9 -37 53 vs.jit.wasm-numtype/args-all-pred?
+b0+210 2 4 5 4 50 and
+b0+290 2 2 3 6 15 cond
+b0+292 2 5 5 5 47
+b0+298 2 2 3 6 15 cond
+b0+303 0 0 0 0 0

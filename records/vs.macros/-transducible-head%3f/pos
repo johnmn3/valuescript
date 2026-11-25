@@ -9,49 +9,40 @@ b0+1157 2 2 3 23 17 cond
 b0+1164 2 6 5 6 24 vs.macros/-val-eq
 b0+1542 2 2 3 23 17 cond
 b0+1549 2 7 5 7 26 vs.macros/-val-eq
-b0+1644 2 -32 45 -27 49
-b0+1781 2 7 5 7 26 vs.macros/-val-eq
-b0+1927 2 2 3 23 17 cond
+b0+1927 2 -7 15 -7 60
 b0+1934 2 8 5 8 24 vs.macros/-val-eq
-b0+2312 2 2 3 23 17 cond
+b0+2312 2 -9 18 -9 40 vs.macros/-js-get
 b0+2319 2 9 5 9 24 vs.macros/-val-eq
-b0+2414 2 -41 66 -41 109
-b0+2616 2 9 5 9 24 vs.macros/-val-eq
-b0+2697 2 2 3 23 17 cond
-b0+2704 2 -41 39 -41 110 and
-b0+2792 2 10 5 10 30 vs.macros/-val-eq
-b0+3082 2 2 3 23 17 cond
+b0+2697 2 -7 34 -7 55 vs.macros/-js-get
+b0+2704 2 10 5 10 30 vs.macros/-val-eq
+b0+3082 2 -63 30 -63 44
 b0+3089 2 11 5 11 30 vs.macros/-val-eq
-b0+3179 2 -38 48 -38 78
-b0+3183 2 11 5 11 30 vs.macros/-val-eq
-b0+3467 2 2 3 23 17 cond
+b0+3467 2 -63 30 -63 44
 b0+3474 2 12 5 12 28 vs.macros/-val-eq
-b0+3569 2 -39 50 -39 71
-b0+3771 2 12 5 12 28 vs.macros/-val-eq
-b0+3852 2 2 3 23 17 cond
+b0+3852 2 -63 30 -63 44
 b0+3859 2 13 5 13 33 vs.macros/-val-eq
-b0+4093 2 -36 43 -36 64 vs.macros/-val-eq
-b0+4150 2 13 5 13 33 vs.macros/-val-eq
-b0+4237 2 2 3 23 17 cond
-b0+4244 2 -34 49 -34 81
-b0+4332 2 14 5 14 32 vs.macros/-val-eq
-b0+4622 2 2 3 23 17 cond
-b0+4629 2 -50 89 -50 116 vs.macros/-val-eq
-b0+5007 2 2 3 23 17 cond
-b0+5014 2 -77 9 -77 44
-b0+5102 2 16 5 16 28 vs.macros/-val-eq
-b0+5392 2 2 3 23 17 cond
+b0+4237 2 -63 30 -63 44
+b0+4244 2 14 5 14 32 vs.macros/-val-eq
+b0+4622 2 -63 30 -63 44
+b0+4629 2 15 5 15 26 vs.macros/-val-eq
+b0+5007 2 -63 30 -63 44
+b0+5014 2 16 5 16 28 vs.macros/-val-eq
+b0+5392 2 -63 30 -63 44
 b0+5399 2 17 5 17 27 vs.macros/-val-eq
-b0+5777 2 2 3 23 17 cond
+b0+5777 2 -63 30 -63 44
 b0+5784 2 18 5 18 31 vs.macros/-val-eq
-b0+6162 2 2 3 23 17 cond
+b0+6162 2 -63 30 -63 44
 b0+6169 2 19 5 19 32 vs.macros/-val-eq
-b0+6547 2 2 3 23 17 cond
+b0+6547 2 -63 30 -63 44
 b0+6554 2 20 5 20 33 vs.macros/-val-eq
-b0+6932 2 2 3 23 17 cond
+b0+6932 2 -63 30 -63 44
 b0+6939 2 21 5 21 29 vs.macros/-val-eq
-b0+7317 2 -43 41 -43 67 vs.macros/-val-eq
+b0+7317 2 -7 19 -7 33 vs.macros/-truthy?
 b0+7324 2 22 5 22 23 vs.macros/-val-eq
-b0+7702 2 -43 41 -43 67 vs.macros/-val-eq
-b0+7715 2 2 3 23 17 cond
+b0+7702 2 -7 19 -7 33 vs.macros/-truthy?
+b0+7715 2 -63 30 -63 44
+b0+7726 2 -7 34 -7 55 vs.macros/-js-get
+b0+7727 2 -9 18 -9 40 vs.macros/-js-get
+b0+7728 2 -7 15 -7 60
+b0+7729 2 2 3 23 17 cond
 b0+7733 0 0 0 0 0

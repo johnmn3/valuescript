@@ -1,7 +1,5 @@
 == fn
 vs-pos 1 relative
-327 2 1 50 1 62
-336 2 1 31 1 63 vs.core/prog-h-trampoline
-482 2 -21 22 -21 37
-492 2 1 31 1 63 vs.core/prog-h-trampoline
-494 0 0 0 0 0
+b0+11 2 1 50 1 62
+b0+17 2 1 31 1 63 vs.core/prog-h-trampoline
+b0+169 0 0 0 0 0

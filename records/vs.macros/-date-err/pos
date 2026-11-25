@@ -8,6 +8,24 @@ b0+47 2 1 86 1 108 vs.macros/-core-sym
 b0+55 2 1 78 1 125 vs.macros/-list3
 b0+57 2 1 109 1 122 vs.macros/-kw
 b0+67 2 1 78 1 125 vs.macros/-list3
+b0+69 2 -132 38 -132 55 vs.macros/-core-sym
+b0+73 2 1 78 1 125 vs.macros/-list3
+b0+335 2 -27 75 -27 88 vs.macros/-sym
+b0+340 2 1 78 1 125 vs.macros/-list3
+b0+368 2 -18 23 -18 35 vs.macros/-kw
+b0+400 2 1 78 1 125 vs.macros/-list3
+b0+402 2 -19 71 -19 99 vs.macros/-list4
+b0+407 2 1 78 1 125 vs.macros/-list3
 b0+464 2 1 49 1 126 vs.macros/-list3
+b0+841 2 -53 55 -52 103
+b0+847 2 1 49 1 126 vs.macros/-list3
 b0+861 2 1 26 1 127 vs.macros/-list2
+b0+1009 2 -27 67 -27 116 vs.macros/-list3
+b0+1060 2 1 26 1 127 vs.macros/-list2
+b0+1088 2 -50 79 -50 115 vs.macros/-list4
+b0+1090 2 1 26 1 127 vs.macros/-list2
+b0+1123 2 -107 63 -107 82 vs.macros/-core-sym
+b0+1128 2 1 26 1 127 vs.macros/-list2
+b0+1177 2 -24 32 -24 49 vs.macros/-sym
+b0+1186 2 1 26 1 127 vs.macros/-list2
 b0+1252 0 0 0 0 0

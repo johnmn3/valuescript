@@ -2,17 +2,18 @@ vs-record 1
 name vs.analyzer/ctor-class-name
 source src/vs/analyzer.vs
 span sha256:053594ca349b4c2a9c800273a05ad3a2ed9e187c03d78b1fd55aede27551982e 525
-module fn fn.wasm sha256:542fb31005b124bddf370a2982ee003db9ea39afb65cf95e6c3b5a3e90c11b20 1403 kind=1
-leaf fn 0 "/"
-leaf fn 1 "str"
-leaf fn 2 "endsWith"
-leaf fn 3 "."
-leaf fn 4 "slice"
-leaf fn 5 "includes"
-leaf fn 6 "js"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 9 "vs.analyzer-scope/nsc-name"
+module fn fn.wasm sha256:ed0ccc68beb140467e20f797bbe29cb3a2dff8e3102985b1b3c0b9a880b188ea 1437 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "/"
+leaf fn 2 "str"
+leaf fn 3 "endsWith"
+leaf fn 4 "."
+leaf fn 5 "slice"
+leaf fn 6 "includes"
+leaf fn 7 "js"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 10 "vs.analyzer-scope/nsc-name"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

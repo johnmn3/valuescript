@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer/wit-skip-block
 source src/vs/analyzer.vs
 span sha256:e6a7bb4e25aca60a953ab9d856f518feada1be1673f0579b0f170164054f7dd9 422
-module fn fn.wasm sha256:192955c74cd87ee53a41caf2a6af6ff6a172306fe85f05fe6518aa3c1cabddf1 1715 kind=1
-leaf fn 0 "length"
-leaf fn 1 "less-than"
-leaf fn 2 "charCodeAt"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/wit-step-char"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/reader-accum-push"
+module fn fn.wasm sha256:13ea93baa92d16c88f3dd55b8faf9fe6cd5b1db3eb7b3159046dfe6c43b40171 1753 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "length"
+leaf fn 2 "less-than"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer/wit-step-char"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
 inline vs.analyzer/accumulator-3
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

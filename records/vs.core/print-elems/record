@@ -2,12 +2,13 @@ vs-record 1
 name vs.core/print-elems
 source src/vs/core.vs
 span sha256:263ce5c587ce4368d7429b75a5d150bef7919d2e087c52d6fdc541029971f093 396
-module fn fn.wasm sha256:bacfe26153599f8c02b9a8dbf5e29f85e78a8b14508a41992c48aae173bb07b6 1096 kind=1
-leaf fn 0 "alength"
-leaf fn 1 "values-equal"
-leaf fn 2 ""
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/vs-pr-str"
-leaf fn 5 "vs.core/__vs-strConcat"
+module fn fn.wasm sha256:bccdebd1006495c1b06907bf1604c60977356143b54621e3c2cfffd5e5464014 1134 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "alength"
+leaf fn 2 "values-equal"
+leaf fn 3 ""
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/vs-pr-str"
+leaf fn 6 "vs.core/__vs-strConcat"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

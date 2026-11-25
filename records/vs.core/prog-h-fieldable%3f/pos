@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-341 2 1 33 1 44
-430 2 1 29 1 69
-437 2 -6 83 -6 103 vs.core/prog-h-tup-class
-804 2 1 29 1 69
-805 0 0 0 0 0
+b0+11 2 1 33 1 44
+b0+97 2 -10 61 -10 86 vs.core/prog-h-tup-class
+b0+104 2 1 50 1 68 vs.core/prog-h-struct?
+b0+465 2 -10 61 -10 86 vs.core/prog-h-tup-class
+b0+466 0 0 0 0 0

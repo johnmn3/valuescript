@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-341 2 2 9 2 23
-430 0 0 0 0 0
-432 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
-1202 0 0 0 0 0
+b0+11 2 2 9 2 23
+b0+97 2 -4 9 -4 23
+b0+99 2 2 24 2 56 vs.jit.wasm-builder/-wasm-buffer-slab-patch
+b0+869 2 -4 9 -4 23
+b0+876 0 0 0 0 0

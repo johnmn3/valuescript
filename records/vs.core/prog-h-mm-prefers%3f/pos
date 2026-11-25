@@ -13,7 +13,9 @@ b0+134 2 4 70 4 90 vs.core/prog--parents--1
 b0+500 2 4 21 4 91 vs.core/prog--some
 b0+1302 2 4 9 4 92
 b0+1386 2 4 5 6 91
-b0+1393 2 6 31 6 67
+b0+1388 2 -1 46 -1 57
+b0+1392 2 4 5 6 91
+b0+1393 2 -1 5 -1 84
 b0+1401 2 6 19 6 89 vs.core/prog--some
 b0+1403 2 6 68 6 88 vs.core/prog--parents--1
 b0+1769 2 6 19 6 89 vs.core/prog--some

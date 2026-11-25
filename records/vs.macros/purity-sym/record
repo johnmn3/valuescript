@@ -2,23 +2,24 @@ vs-record 1
 name vs.macros/purity-sym
 source src/vs/macros.vs
 span sha256:859568646431bcf3c224a86a0b2cd2585b04c506a61988974946b67fe91bd61b 1019
-module fn fn.wasm sha256:e964c3e9e575f1b9224ea94550a2e6ad1d4d9240e63d57ad7afbfacf667a9a92 4613 kind=1
-leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-strict-eq"
-leaf fn 3 ""
-leaf fn 4 "pure"
-leaf fn 5 "vs.macros/-pure-builtin?"
-leaf fn 6 "vs.macros/-impure-builtin?"
-leaf fn 7 "impure"
-leaf fn 8 "vs.macros/bare-name"
-leaf fn 9 "vs.macros/js-interop-sym?"
-leaf fn 10 "aget"
-leaf fn 11 "vs.macros/-defined?"
-leaf fn 12 "vs.macros/-cache-get"
-leaf fn 13 "unknown"
+module fn fn.wasm sha256:e7dd0087647c7969ba455d0302f8226d1b15befb44822b3fba8ef5654b679437 4647 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 ""
+leaf fn 5 "pure"
+leaf fn 6 "vs.macros/-pure-builtin?"
+leaf fn 7 "vs.macros/-impure-builtin?"
+leaf fn 8 "impure"
+leaf fn 9 "vs.macros/bare-name"
+leaf fn 10 "vs.macros/js-interop-sym?"
+leaf fn 11 "aget"
+leaf fn 12 "vs.macros/-defined?"
+leaf fn 13 "vs.macros/-cache-get"
+leaf fn 14 "unknown"
 inline vs.macros/-cache-has?
 inline vs.macros/-in-arr?
 inline vs.macros/-truthy?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

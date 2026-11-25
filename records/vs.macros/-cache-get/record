@@ -2,15 +2,16 @@ vs-record 1
 name vs.macros/-cache-get
 source src/vs/macros.vs
 span sha256:26d96f9b98eb3c60d8a2c10955af21dbfc8162a0f69550180274c59556684b33 100
-module fn fn.wasm sha256:69227c7621c0f1d923ee22548b2ecc604637ba48e2aaab59d2a7dad9dda998e0 1471 kind=1
-leaf fn 0 "get"
-leaf fn 1 "aget"
-leaf fn 2 "fn?"
-leaf fn 3 "vs.macros/-strict-eq"
-leaf fn 4 ""
+module fn fn.wasm sha256:2f02db944c56a65d475e60bce43c251b245a85980a275593705e4c9df6d41728 1505 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "get"
+leaf fn 2 "aget"
+leaf fn 3 "fn?"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 ""
 inline vs.macros/-js-fn?
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

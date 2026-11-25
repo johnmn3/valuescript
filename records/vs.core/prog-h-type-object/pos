@@ -4,7 +4,7 @@ b0+11 2 2 11 2 43
 b0+17 2 2 3 11 16
 b0+19 2 3 9 3 20
 b0+105 2 3 5 11 15
-b0+107 2 4 15 4 46 vs.core/prog-h-make-type-object
+b0+107 2 -2 9 -2 20 vs.core/prog-h-make-type-object
 b0+346 2 4 7 6 11
 b0+348 2 5 9 5 85
 b0+350 2 5 65 5 74

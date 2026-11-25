@@ -3,6 +3,16 @@ vs-pos 1 relative
 b0+9 2 2 9 2 21
 b0+43 2 2 3 2 87 cond
 b0+45 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
+b0+332 2 -139 95 -139 107
+b0+336 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
+b0+348 2 -139 65 -139 115
+b0+361 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
+b0+443 2 -132 49 -132 88
+b0+461 2 -132 66 -132 87
+b0+486 2 -132 52 -132 65
+b0+511 2 -132 66 -132 87
+b0+513 2 -132 49 -132 88
+b0+514 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
 b0+815 2 2 3 2 87 cond
 b0+816 2 2 49 2 60
 b0+906 2 2 3 2 87 cond

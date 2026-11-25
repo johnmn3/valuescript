@@ -1,4 +1,10 @@
 == fn
 vs-pos 1 relative
 b0+11 2 1 33 1 60 vs.jit-wasm/-u37-intern-cid-slab
+b0+217 2 -34 28 -34 64
+b0+229 2 1 33 1 60 vs.jit-wasm/-u37-intern-cid-slab
+b0+237 2 -25 7 -25 24
+b0+242 2 1 33 1 60 vs.jit-wasm/-u37-intern-cid-slab
+b0+281 2 -35 7 -35 24
+b0+364 2 1 33 1 60 vs.jit-wasm/-u37-intern-cid-slab
 b0+381 0 0 0 0 0

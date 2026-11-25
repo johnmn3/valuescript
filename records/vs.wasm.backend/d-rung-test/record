@@ -2,20 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-rung-test
 source src/vs/wasm/backend.vs
 span sha256:f35fe0ef8813c789373b39f7c5c48bc2c568e7b073c00596776c676f084bf7ba 698
-module fn fn.wasm sha256:bff3540b8d7198eaf332c75c44239345120c467ce8684c874327954da563d67a 1105 kind=1
+module fn fn.wasm sha256:bf11d81adfff5fcac578e5512a3a9db488c5aa1d36f76852218f308c7fc36fc1 1053 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-nilfold?"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "\x01wasm\x00do"
-leaf fn 4 "\x01wasm\x00drop"
-leaf fn 5 "vs.jit-wasm/w5-rung-mt"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "vs.jit-wasm/w5-rung-intfold?"
-leaf fn 10 "vs.jit-wasm/w5-rung-op"
-leaf fn 11 "vs.wasm.backend/d-rung-cmp"
-leaf fn 12 "vs.wasm.backend/d-rung-pred"
-inline vs.jit-wasm/call-arg
+leaf fn 1 "\x01wasm\x00do"
+leaf fn 2 "\x01wasm\x00drop"
+leaf fn 3 "vs.jit-wasm/w5-rung-mt"
+leaf fn 4 "vs.wasm.backend/d-emit-rung"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "vs.jit-wasm/w5-rung-intfold?"
+leaf fn 8 "vs.jit-wasm/w5-rung-op"
+leaf fn 9 "vs.wasm.backend/d-rung-cmp"
+leaf fn 10 "vs.wasm.backend/d-rung-pred"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

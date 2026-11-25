@@ -1,6 +1,5 @@
 == value
 vs-pos 1 relative
-b0+5 2 -55 25 -55 32
-b0+7 0 0 0 0 0
-b0+9 2 -66 24 -66 39 vs.analyzer/ns-loaded?
+b0+9 2 -75 44 -75 51
+b0+13 2 -75 39 -75 72 and
 b0+17 0 0 0 0 0

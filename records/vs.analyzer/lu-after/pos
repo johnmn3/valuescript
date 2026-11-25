@@ -10,5 +10,5 @@ b0+65 2 3 81 3 114
 b0+69 2 3 50 3 115 vs.analyzer/accumulator-2
 b0+87 2 3 35 3 119 vs.analyzer/lu-drops-onto
 b0+379 2 3 16 3 122
-b0+385 2 3 5 3 123
+b0+385 2 -1 82 -1 95 vs.analyzer/lu-sym
 b0+389 0 0 0 0 0

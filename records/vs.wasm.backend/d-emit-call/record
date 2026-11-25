@@ -2,10 +2,9 @@ vs-record 1
 name vs.wasm.backend/d-emit-call
 source src/vs/wasm/backend.vs
 span sha256:7f96ff68eb9e13ddf89b160538d743f6208967e65edeb3566667f5fc03c08d83 173
-module fn fn.wasm sha256:495e4e13d37ff8396481b3e4ffdf85327d30e37cdfaf5b4c90850faf5d2d8a32 432 kind=1
-leaf fn 0 "vs.jit-wasm/-u5-core-name"
+module fn fn.wasm sha256:7cabb803decf17ef359273296d790d4eb9df2b1cdc90fa69561e1d533403730f 433 kind=1
+leaf fn 0 "vs.jit-wasm/call-core-name"
 leaf fn 1 "vs.jit-wasm/-wcnm"
 leaf fn 2 "vs.wasm.backend/d-emit-call-cmp"
-inline vs.jit-wasm/call-core-name
 layout none
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

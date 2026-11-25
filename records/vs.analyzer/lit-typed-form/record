@@ -16,4 +16,4 @@ leaf fn 9 "values-equal"
 leaf fn 10 "vs.analyzer/lit-elem-ok?"
 leaf fn 11 "vs.analyzer/lit-typed-build"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

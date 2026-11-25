@@ -2,9 +2,10 @@ vs-record 1
 name vs.core/coll-cons?
 source src/vs/core.vs
 span sha256:9050e440bf7f478c45d89d386659dcca64a9d7f527d51a96b7c94f85b7dd885c 71
-module fn fn.wasm sha256:ab16fecff23372d11cc715a1b90a202c49183986a8c3ae83ef0537373855b614 720 kind=1
-leaf fn 0 "_isCons"
-leaf fn 1 "aget"
-leaf fn 2 "values-equal"
+module fn fn.wasm sha256:bb698365af2fae569ce518dd009304c290a4d28d399f3d0cdfae94c97cea7f59 754 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_isCons"
+leaf fn 2 "aget"
+leaf fn 3 "values-equal"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

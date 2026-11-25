@@ -3,6 +3,8 @@ vs-pos 1 relative
 b0+11 2 5 3 5 78
 b0+17 2 5 34 5 73
 b0+21 2 5 62 5 72 vs.wasm.backend/slab-end
+b0+137 2 -94 11 -87 124
+b0+206 2 5 62 5 72 vs.wasm.backend/slab-end
 b0+439 2 5 34 5 73
 b0+443 2 5 3 5 78
 b0+451 0 0 0 0 0

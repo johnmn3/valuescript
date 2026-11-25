@@ -2,25 +2,26 @@ vs-record 1
 name vs.wasm.encode/mem-imp
 source src/vs/wasm/encode.vs
 span sha256:e65d98236912f4acb18d323746106143a501431a4daa88c9d289c54ed4d86b33 187
-module fn fn.wasm sha256:3553bf69d0d80431741e01fd9121cffac96c081a5098889455007ae055b267bd 1213 kind=1
-leaf fn 0 "env"
-leaf fn 1 "vs.wasm.encode/name-bytes"
-leaf fn 2 "memory"
-leaf fn 3 "vs.wasm.encode/od-byte-state"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "second"
-leaf fn 7 "aget"
-leaf fn 8 "vs.form-runtime/formNth"
-leaf fn 9 "vs.wasm.encode/od-uleb"
-leaf fn 10 "count"
-leaf fn 11 "nth"
-leaf fn 12 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 13 "vs.wasm.encode/__vs-rt-strput"
-leaf fn 14 "identity"
-leaf fn 15 "I memory env memory"
+module fn fn.wasm sha256:1c6c5e135b3ac45176f60c5160651a8f87f183aca180cb53d020a8fbd68d91f0 1247 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "env"
+leaf fn 2 "vs.wasm.encode/name-bytes"
+leaf fn 3 "memory"
+leaf fn 4 "vs.wasm.encode/od-byte-state"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "second"
+leaf fn 8 "aget"
+leaf fn 9 "vs.form-runtime/formNth"
+leaf fn 10 "vs.wasm.encode/od-uleb"
+leaf fn 11 "count"
+leaf fn 12 "nth"
+leaf fn 13 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 14 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 15 "identity"
+leaf fn 16 "I memory env memory"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/od-byte-str
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -2,9 +2,10 @@ vs-record 1
 name vs.core/coll-chunked?
 source src/vs/core.vs
 span sha256:59b4c8c1055195f5879aad0e5c0c505e24cbda1b985cce1e8a7cc70f4ca0b367 77
-module fn fn.wasm sha256:95b1bb574602014f0078e662b78e90d5e0b554677a2f53f30d2d876d7475dd47 723 kind=1
-leaf fn 0 "_isChunked"
-leaf fn 1 "aget"
-leaf fn 2 "values-equal"
+module fn fn.wasm sha256:79af44f6bb8aa08af9e2884c9aa1f86d591b3f9b2f2235b1833d128c21505923 757 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_isChunked"
+leaf fn 2 "aget"
+leaf fn 3 "values-equal"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

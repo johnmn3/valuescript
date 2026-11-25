@@ -3,11 +3,9 @@ vs-pos 1 relative
 b0+11 2 2 14 2 40
 b0+21 2 2 3 9 17
 b0+23 2 3 12 3 26 vs.jit-wasm/-vcount
-b0+514 2 -13 7 -13 23 vs.jit-wasm/w5-hold-mt?
+b0+514 2 3 9 3 29
 b0+602 2 3 5 9 16
 b0+604 2 4 7 4 39 vs.jit-wasm/w5-emit-call-plain
-b0+758 2 -53 76 -53 93 vs.jit-wasm/call-arg
-b0+766 2 4 7 4 39 vs.jit-wasm/w5-emit-call-plain
 b0+898 2 3 5 9 16
 b0+899 2 6 9 6 29
 b0+907 2 5 7 9 15

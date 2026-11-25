@@ -1,11 +1,16 @@
 == fn
 vs-pos 1 relative
 b0+15 2 1 28 1 39 vs.macros/-kw
-b0+25 2 1 21 1 44 vs.macros/-vec3
-b0+235 2 -3 11 -3 35
-b0+239 2 1 21 1 44 vs.macros/-vec3
-b0+277 2 -10 21 -10 45 vs.macros/-list3
-b0+310 2 1 21 1 44 vs.macros/-vec3
-b0+320 2 -2 57 -2 64 vs.macros/-vec0
-b0+375 2 1 21 1 44 vs.macros/-vec3
+b0+17 2 -3 41 -3 65
+b0+21 2 1 28 1 39 vs.macros/-kw
+b0+25 2 -11 23 -11 31 vs.macros/-vec3
+b0+27 2 -12 29 -12 36 vs.macros/-vec0
+b0+37 2 -11 23 -11 31 vs.macros/-vec3
+b0+241 2 -12 11 -12 18
+b0+247 2 -14 15 -14 26
+b0+277 2 -3 7 -3 66
+b0+312 2 -16 5 -1 17 cond
+b0+318 2 -3 7 -3 66
+b0+413 2 -14 15 -14 26
+b0+414 2 -11 23 -11 31 vs.macros/-vec3
 b0+422 0 0 0 0 0

@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+9 2 -71 9 -71 30 vs.jit-wasm/w6-emit-host-operand
-b0+23 0 0 0 0 0
+b0+5 2 -41 9 -41 45 vs.jit-wasm/objmodel-emit-coll-abs
+b0+9 2 -14 34 -14 51 vs.jit-wasm/w6-emit-host-operand
+b0+23 2 -41 9 -41 45 vs.jit-wasm/objmodel-emit-coll-abs
+b0+27 0 0 0 0 0

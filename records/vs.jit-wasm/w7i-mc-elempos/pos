@@ -1,4 +1,5 @@
 == fn
 vs-pos 1 relative
+b0+5 2 -180 52 -180 64
 b0+9 2 1 26 1 37 vs.jit-wasm/-vnth
 b0+846 0 0 0 0 0

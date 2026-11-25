@@ -17,17 +17,16 @@ b0+380 2 5 7 5 24
 b0+476 2 3 5 8 19 cond
 b0+478 2 5 25 5 44
 b0+484 2 3 5 8 19 cond
-b0+485 2 0 14 0 24
+b0+485 2 6 7 6 24
 b0+581 2 3 5 8 19 cond
 b0+583 2 6 34 6 54 vs.jit-wasm/ir-local-slot
 b0+591 2 6 30 6 57
-b0+599 2 0 9 0 56 and
-b0+601 2 -4 12 -4 33 vs.jit-wasm/call-core-name
-b0+685 2 -4 3 0 58
+b0+599 2 6 25 7 87 and
+b0+685 2 7 33 7 83
 b0+687 2 7 61 7 81 vs.jit-wasm/ir-local-slot
 b0+695 2 7 49 7 82 vs.jit-wasm/w5-nummark
-b0+734 2 -4 3 0 58
+b0+734 2 7 33 7 83
 b0+785 2 7 30 7 86
-b0+793 2 -4 12 -4 33 vs.jit-wasm/call-core-name
+b0+793 2 6 25 7 87 and
 b0+797 2 3 5 8 19 cond
 b0+805 0 0 0 0 0

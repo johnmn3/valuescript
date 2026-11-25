@@ -2,24 +2,25 @@ vs-record 1
 name vs.core/count-nonslab
 source src/vs/core.vs
 span sha256:86d660e8fe7472244b3a16a264de9bae36467e1d7c9e2d400a3eb96c6dbf4955 653
-module fn fn.wasm sha256:c186aae9024b7fefa72b34b663be1d8b9207ec4d3b71f3113621679529ad3dbb 1657 kind=1
-leaf fn 0 "js/Array.isArray"
-leaf fn 1 "_type"
-leaf fn 2 "js-map"
-leaf fn 3 "values-equal"
-leaf fn 4 "sorted-map"
-leaf fn 5 "alength"
-leaf fn 6 "vs.core/js-typeof"
-leaf fn 7 "number"
-leaf fn 8 "string"
-leaf fn 9 "boolean"
-leaf fn 10 "object"
-leaf fn 11 "vs.core/char-code-at-0"
-leaf fn 12 "java.lang.UnsupportedOperationException"
-leaf fn 13 "count: can't apply to symbol"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-leaf fn 16 "length"
-leaf fn 17 "vs.core/coll-count-rest"
+module fn fn.wasm sha256:5d837590265c7ef97fc614c99e2765eb0e656291fff69d9daaf6d96166061d6e 1691 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "js/Array.isArray"
+leaf fn 2 "_type"
+leaf fn 3 "js-map"
+leaf fn 4 "values-equal"
+leaf fn 5 "sorted-map"
+leaf fn 6 "alength"
+leaf fn 7 "vs.core/js-typeof"
+leaf fn 8 "number"
+leaf fn 9 "string"
+leaf fn 10 "boolean"
+leaf fn 11 "object"
+leaf fn 12 "vs.core/char-code-at-0"
+leaf fn 13 "java.lang.UnsupportedOperationException"
+leaf fn 14 "count: can't apply to symbol"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf fn 17 "length"
+leaf fn 18 "vs.core/coll-count-rest"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

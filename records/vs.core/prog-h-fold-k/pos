@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-343 2 6 3 6 67 vs.core/prog--max--2
-357 2 6 50 6 63
-387 2 6 55 6 62
-427 2 6 50 6 63
-428 2 6 35 6 66 vs.core/prog--quot--2
-617 2 6 3 6 67 vs.core/prog--max--2
-900 0 0 0 0 0
+b0+13 2 6 3 6 67 vs.core/prog--max--2
+b0+21 2 6 50 6 63
+b0+51 2 6 55 6 62
+b0+91 2 6 50 6 63
+b0+92 2 6 35 6 66 vs.core/prog--quot--2
+b0+263 2 6 3 6 67 vs.core/prog--max--2
+b0+534 0 0 0 0 0

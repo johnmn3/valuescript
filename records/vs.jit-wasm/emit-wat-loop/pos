@@ -1,10 +1,5 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 31 2 45 vs.jit-wasm/w5-env-empty
-b0+33 2 -27 61 -27 76 vs.jit-wasm/-vnth
-b0+99 2 -27 48 -27 77 vs.jit-wasm/w5-holdmark
-b0+114 2 2 31 2 45 vs.jit-wasm/w5-env-empty
-b0+183 2 -27 79 -27 89
-b0+188 2 2 31 2 45 vs.jit-wasm/w5-env-empty
 b0+474 2 2 3 2 46 vs.jit-wasm/w5-emit-loop-value
 b0+490 0 0 0 0 0

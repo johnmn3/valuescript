@@ -2,23 +2,24 @@ vs-record 1
 name vs.reader/vs-read-until
 source src/vs/reader.vs
 span sha256:c416abc0efd589cc3bce06856a681fe796d4b2e12780eb78dac5cf6c58025155 903
-module fn fn.wasm sha256:c47f2540c1c8d2691e8ef2359363598638bfaff244c312540573f66e8f1cf37a 1724 kind=1
-leaf fn 0 "charCodeAt"
-leaf fn 1 "vs.reader/reader-accum-new"
-leaf fn 2 "vs.reader/vs-skip-whitespace"
-leaf fn 3 "vs.reader/cursor-at-end?"
-leaf fn 4 "vs.reader/eof-error!"
-leaf fn 5 "vs.reader/cursor-peek-byte"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.reader/cursor-advance-byte"
-leaf fn 8 "vs.reader/vs-read-form"
-leaf fn 9 "vs.reader/eof-sentinel?"
-leaf fn 10 "vs.reader/skip-sentinel?"
-leaf fn 11 "vs.reader/splice-marker?"
-leaf fn 12 "vs.reader/splice-unwrap"
-leaf fn 13 "form-count"
-leaf fn 14 "js-nth"
-leaf fn 15 "vs.reader/reader-accum-push"
+module fn fn.wasm sha256:33a9364e46ffba25f4440d5834339a58caef28a3767be52beb570332e244ffdc 1758 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "charCodeAt"
+leaf fn 2 "vs.reader/reader-accum-new"
+leaf fn 3 "vs.reader/vs-skip-whitespace"
+leaf fn 4 "vs.reader/cursor-at-end?"
+leaf fn 5 "vs.reader/eof-error!"
+leaf fn 6 "vs.reader/cursor-peek-byte"
+leaf fn 7 "values-equal"
+leaf fn 8 "vs.reader/cursor-advance-byte"
+leaf fn 9 "vs.reader/vs-read-form"
+leaf fn 10 "vs.reader/eof-sentinel?"
+leaf fn 11 "vs.reader/skip-sentinel?"
+leaf fn 12 "vs.reader/splice-marker?"
+leaf fn 13 "vs.reader/splice-unwrap"
+leaf fn 14 "form-count"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.reader/reader-accum-push"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

@@ -6,7 +6,7 @@ b0+99 2 3 13 3 35
 b0+105 2 3 5 4 77
 b0+107 2 4 7 4 76
 b0+191 2 4 34 4 70
-b0+199 2 -1 3 0 68 vs.analyzer/num-param-hint-conv
+b0+199 2 4 13 4 71 vs.analyzer/num-param-hint-conv
 b0+676 2 4 7 4 76
 b0+682 2 2 3 5 9
 b0+688 0 0 0 0 0

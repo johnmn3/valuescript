@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 0 60 0 95 vs.core/prog-h-pred-vec?
+b0+15 2 2 7 2 27 vs.core/prog-h-pred-vec?
 b0+663 2 2 3 9 51
 b0+665 2 3 13 3 34 vs.core/prog-h-coll-count
 b0+955 2 3 5 8 15

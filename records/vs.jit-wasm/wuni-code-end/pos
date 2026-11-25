@@ -2,10 +2,11 @@
 vs-pos 1 relative
 b0+11 2 2 3 2 49
 b0+21 0 0 0 0 0
-b0+22 2 3 19 3 42 vs.jit-wasm/wasm-buffer-length
+b0+22 2 -6 7 -6 53 vs.jit-wasm/wasm-buffer-length
 b0+28 2 3 3 8 9
 b0+30 2 4 19 4 50
-b0+60 2 4 30 4 49 vs.jit-wasm/-vnth
+b0+60 2 -65 67 -65 74
+b0+467 2 4 30 4 49 vs.jit-wasm/-vnth
 b0+897 2 4 19 4 50
 b0+928 2 3 3 8 9
 b0+930 2 5 19 5 50
@@ -18,6 +19,8 @@ b0+2669 2 6 5 6 78
 b0+2722 2 3 3 8 9
 b0+2723 2 7 5 7 77
 b0+2725 2 7 48 7 67 vs.jit-wasm/-vnth
+b0+2864 2 -232 11 -232 29
+b0+2868 2 7 48 7 67 vs.jit-wasm/-vnth
 b0+3562 2 7 5 7 77
 b0+3615 2 3 3 8 9
 b0+3618 0 0 0 0 0

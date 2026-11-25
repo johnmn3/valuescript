@@ -2,25 +2,26 @@ vs-record 1
 name vs.core/coll-contains-rest
 source src/vs/core.vs
 span sha256:41e5da3914bb8db56c00f9d2b600f1e39827301c8512eafe94984bd7b163fe2e 876
-module fn fn.wasm sha256:b2154372e4fc03acc4174537a743d2fb3c6d1fc5e973886e2b4f97e390590148 3246 kind=1
-leaf fn 0 "vs.core/js-typeof"
-leaf fn 1 "number"
-leaf fn 2 "string"
-leaf fn 3 "boolean"
-leaf fn 4 "object"
-leaf fn 5 "values-equal"
-leaf fn 6 "length"
-leaf fn 7 "less-than"
-leaf fn 8 "js/Array.isArray"
-leaf fn 9 "_type"
-leaf fn 10 "aget"
-leaf fn 11 "js-map"
-leaf fn 12 "sorted-map"
-leaf fn 13 "alength"
-leaf fn 14 "js-set"
-leaf fn 15 "sorted-set"
-leaf fn 16 "set"
+module fn fn.wasm sha256:f4df38838a70a45ec0e087f951166f437df37236fc223253a2654c9feeec10e7 3284 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/js-typeof"
+leaf fn 2 "number"
+leaf fn 3 "string"
+leaf fn 4 "boolean"
+leaf fn 5 "object"
+leaf fn 6 "values-equal"
+leaf fn 7 "length"
+leaf fn 8 "less-than"
+leaf fn 9 "js/Array.isArray"
+leaf fn 10 "_type"
+leaf fn 11 "aget"
+leaf fn 12 "js-map"
+leaf fn 13 "sorted-map"
+leaf fn 14 "alength"
+leaf fn 15 "js-set"
+leaf fn 16 "sorted-set"
+leaf fn 17 "set"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

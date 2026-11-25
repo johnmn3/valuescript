@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-341 2 1 41 1 48
-350 2 -18 20 -18 37 vs.ir/vs-emit-meta-val
-1063 0 0 0 0 0
+b0+13 2 1 41 1 48
+b0+19 2 -35 40 -35 73 vs.ir/vs-emit-meta-val
+b0+702 0 0 0 0 0

@@ -1,7 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 39 1 56 vs.macros/-acc5
+b0+15 2 -14 72 -14 84 vs.macros/-sym
 b0+49 2 1 27 1 57 vs.macros/-make-list
-b0+345 2 -3 44 -3 55 vs.macros/-sym
-b0+357 2 1 27 1 57 vs.macros/-make-list
 b0+422 0 0 0 0 0

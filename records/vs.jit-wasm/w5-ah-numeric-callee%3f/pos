@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 12 2 33 vs.jit-wasm/call-core-name
-b0+17 2 -3 25 -3 98
+b0+17 2 -1 12 -1 27 vs.jit-wasm/ir-type-key
 b0+19 2 3 9 3 23 vs.jit-wasm/w5-arith?
 b0+223 2 3 5 3 95 or
 b0+312 2 3 24 3 40 vs.jit-wasm/w5-compare?

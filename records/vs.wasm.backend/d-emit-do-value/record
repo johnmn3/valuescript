@@ -2,25 +2,21 @@ vs-record 1
 name vs.wasm.backend/d-emit-do-value
 source src/vs/wasm/backend.vs
 span sha256:16fdde144c37960728d51ac969ed4df3677dbd89011371a4377ecec6a2253ec2 415
-module fn fn.wasm sha256:da7c29cf954dd9a3616a09ebfd154a9ee055631da11b809f67fac908aafb5fcf 1300 kind=1
-module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
-leaf fn 0 "forms"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.compiler-utils/pair"
-leaf fn 5 "clo-ebfd656133fd7001"
-leaf fn 6 "vs.compiler-utils/form-range"
-leaf fn 7 "vs.wasm.backend/d-emit-typed"
-leaf fn 8 "\x01wasm\x00do"
-leaf fn 9 "vs.compiler-utils/pair-form"
-leaf fn 10 "vs.compiler-utils/form-conj"
-leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "vs.compiler-utils/pair-mt"
-leaf clo-ebfd656133fd7001 0 "forms"
-leaf clo-ebfd656133fd7001 1 "vs.jit-wasm/ir-get"
-leaf clo-ebfd656133fd7001 2 "vs.wasm.backend/d-emit-stmt"
-inline vs.jit-wasm/forms-count
-inline vs.jit-wasm/forms-nth
+module fn fn.wasm sha256:4ab21079bf0bd10199b41be9214da070e6baf3818ece539f5127301a1333202a 1131 kind=1
+module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
+leaf fn 0 "vs.jit-wasm/forms-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.compiler-utils/pair"
+leaf fn 3 "clo-ebfd656133fd7001"
+leaf fn 4 "vs.compiler-utils/form-range"
+leaf fn 5 "vs.jit-wasm/forms-nth"
+leaf fn 6 "vs.wasm.backend/d-emit-typed"
+leaf fn 7 "\x01wasm\x00do"
+leaf fn 8 "vs.compiler-utils/pair-form"
+leaf fn 9 "vs.compiler-utils/form-conj"
+leaf fn 10 "vs.compiler-utils/dsl-list*"
+leaf fn 11 "vs.compiler-utils/pair-mt"
+leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
+leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

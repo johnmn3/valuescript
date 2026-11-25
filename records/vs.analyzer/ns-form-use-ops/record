@@ -2,18 +2,19 @@ vs-record 1
 name vs.analyzer/ns-form-use-ops
 source src/vs/analyzer.vs
 span sha256:3aeaac4adddce3dcd790ad3851a4073bf2b1bfcd4e49db8246404e34aad83093 1426
-module fn fn.wasm sha256:f37de8188a3dc90dc7aaf6c50c86f54fea87ebf23b3cb4c14d2c3ed088caed25 2599 kind=1
+module fn fn.wasm sha256:b151ed0f6e212a1e808de9654b2d3c3b58849b961106ab49b0aceab4681a174b 2639 kind=1
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "greater-than"
-leaf fn 3 "name"
-leaf fn 4 "use"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/ns-use-op-form"
-leaf fn 7 "conj"
-leaf fn 8 "require"
-leaf fn 9 "refer"
-leaf fn 10 "vs.analyzer-scope/spec-opt"
-leaf fn 11 "all"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "js-nth"
+leaf fn 3 "greater-than"
+leaf fn 4 "name"
+leaf fn 5 "use"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/ns-use-op-form"
+leaf fn 8 "conj"
+leaf fn 9 "require"
+leaf fn 10 "refer"
+leaf fn 11 "vs.analyzer-scope/spec-opt"
+leaf fn 12 "all"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

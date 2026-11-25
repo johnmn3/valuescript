@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+13 2 -2 5 -2 14
-b0+19 2 2 11 2 31 vs.jit-wasm/w5-mmap-scratch
+b0+13 2 2 11 2 31 vs.jit-wasm/w5-mmap-scratch
 b0+53 2 2 3 12 18
 b0+55 2 2 35 2 52 vs.jit-wasm/w5-rung-op
 b0+215 2 2 3 12 18
@@ -10,7 +9,7 @@ b0+219 2 3 26 3 43 vs.jit-wasm/call-arg
 b0+264 2 3 5 3 61
 b0+266 2 3 48 3 60
 b0+270 2 3 5 3 61
-b0+274 2 2 3 12 18
+b0+274 2 -2 5 -2 14
 b0+275 2 4 5 4 41
 b0+330 2 2 3 12 18
 b0+331 2 5 5 5 34

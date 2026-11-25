@@ -2,14 +2,15 @@ vs-record 1
 name vs.core/coll-hash-set-nonstorable
 source src/vs/core.vs
 span sha256:6ea0deb1198e39991bcef451e51ffa0fab00871be76f45376605d69da1c01d08 281
-module fn fn.wasm sha256:0f2d2432a73fd4113b315f3fa44b47ca57c63e8137a6fb47f2294b1618433931 1420 kind=1
+module fn fn.wasm sha256:5a648cc393d793695eb6a37c17d542b52301407d550bff93f794fcbedb0d4003 1456 kind=1
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-acc-sized"
-leaf fn 2 "aget"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-accpush"
-leaf fn 5 "js-set"
-leaf fn 6 "vs.core/coll-tag"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "aget"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-accpush"
+leaf fn 6 "js-set"
+leaf fn 7 "vs.core/coll-tag"
 inline vs.core/coll-set-idx
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

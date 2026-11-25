@@ -2,22 +2,23 @@ vs-record 1
 name vs.macros/inferPurity
 source src/vs/macros.vs
 span sha256:d57390da06abe655117a75bee357e228fcc1c150793ff362b5ede2fbd9794ba6 276
-module fn fn.wasm sha256:68210bf89ce716f5f8118726e8bf181e0eb89c4d9975096ed46608a2ab9f72fe 3663 kind=1
-leaf fn 0 "vs.macros/-strict-eq"
-leaf fn 1 ""
-leaf fn 2 "locals"
-leaf fn 3 "aget"
-leaf fn 4 "vs.kernel-collections/reader_accum_new"
-leaf fn 5 "vs.form-runtime/isVector"
-leaf fn 6 "vs.form-runtime/isList"
-leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.macros/-fnth"
-leaf fn 9 "vs.kernel-collections/reader_accum_push"
-leaf fn 10 "vs.form-runtime/makeVector"
-leaf fn 11 "cache"
-leaf fn 12 "vs.macros/purity-infer"
+module fn fn.wasm sha256:c8d42d811d6e22293196980506fd5908044eca2246ccd42857a91bbbc881efac 3697 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 ""
+leaf fn 3 "locals"
+leaf fn 4 "aget"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.form-runtime/formCount"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "cache"
+leaf fn 13 "vs.macros/purity-infer"
 inline vs.macros/-empty-locals
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

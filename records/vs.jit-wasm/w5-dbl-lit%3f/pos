@@ -1,14 +1,15 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 11 2 30 vs.jit-wasm/ir-call-argc
+b0+11 2 -3 15 -3 32 vs.jit-wasm/ir-call-argc
 b0+172 2 2 8 2 33
 b0+180 2 2 3 4 40 and
 b0+182 2 -3 7 -3 77
 b0+264 2 2 3 4 40 and
 b0+266 2 3 21 3 38 vs.jit-wasm/call-arg
 b0+311 2 3 8 3 39 vs.jit-wasm/w5-lit-i32?
-b0+695 2 2 3 4 40 and
+b0+695 2 -4 12 -4 30 vs.jit-wasm/ir-lit-kind
 b0+781 2 4 21 4 38 vs.jit-wasm/call-arg
 b0+826 2 4 8 4 39 vs.jit-wasm/w5-lit-i32?
-b0+1210 2 2 3 4 40 and
+b0+1210 2 -4 12 -4 30 vs.jit-wasm/ir-lit-kind
+b0+1214 2 2 3 4 40 and
 b0+1218 0 0 0 0 0

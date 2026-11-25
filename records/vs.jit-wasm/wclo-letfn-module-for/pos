@@ -48,10 +48,10 @@ b0+1111 2 13 51 13 81 vs.jit-wasm/wclo-uniform-functypes
 b0+1300 2 13 9 13 82
 b0+1304 2 5 7 29 18
 b0+1305 2 14 9 14 80
-b0+1307 2 14 51 14 79 vs.jit-wasm/wclo-letfn-typeidxs
+b0+1307 2 -1 55 -1 72 vs.jit-wasm/wclo-letfn-typeidxs
 b0+1621 2 14 9 14 80
 b0+1625 2 5 7 29 18
-b0+1626 2 15 9 15 49
+b0+1626 2 -1 9 -1 16
 b0+1636 2 5 7 29 18
 b0+1637 2 16 9 16 50
 b0+1647 2 5 7 29 18

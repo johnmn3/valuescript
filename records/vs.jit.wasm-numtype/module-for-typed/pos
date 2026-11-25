@@ -1,28 +1,28 @@
 == fn
 vs-pos 1 relative
-327 2 2 28 2 39 vs.jit.wasm-numtype/env-empty
-329 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
-905 2 2 3 14 13
-907 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
-1209 2 3 5 14 12
-1211 2 4 17 4 33 vs.jit.wasm-numtype/machine-type
-1316 2 4 7 13 18
-1318 2 5 17 5 37 vs.jit.wasm-numtype/mt->result-byte
-1430 2 4 7 13 18
-1432 2 6 9 6 40
-1441 2 4 7 13 18
-1442 2 -10 5 -10 46
-1453 2 4 7 13 18
-1454 2 -34 15 -34 53
-1463 2 4 7 13 18
-1464 2 -22 14 -22 28 vs.jit.wasm-numtype/if-test
-1473 2 4 7 13 18
-1474 2 10 25 10 62
-1487 2 10 9 12 55
-1489 2 11 31 11 42 vs.jit.wasm-numtype/env-empty
-1491 2 11 11 11 43 vs.jit.wasm-numtype/emit-as
-1817 2 10 9 12 55
-1818 2 12 11 12 54
-1829 2 4 7 13 18
-1835 2 3 5 14 12
-1842 0 0 0 0 0
+b0+11 2 2 28 2 39 vs.jit.wasm-numtype/env-empty
+b0+13 2 2 11 2 40 vs.jit.wasm-numtype/infer-type
+b0+535 2 2 3 14 13
+b0+537 2 3 9 3 26 vs.jit.wasm-numtype/numeric-type?
+b0+821 2 3 5 14 12
+b0+823 2 4 17 4 33 vs.jit.wasm-numtype/machine-type
+b0+919 2 4 7 13 18
+b0+921 2 5 17 5 37 vs.jit.wasm-numtype/mt->result-byte
+b0+1021 2 4 7 13 18
+b0+1023 2 6 9 6 40
+b0+1029 2 4 7 13 18
+b0+1030 2 -9 5 -9 39 vs.jit.wasm-numtype/emit-as
+b0+1038 2 4 7 13 18
+b0+1039 2 8 9 8 50
+b0+1045 2 4 7 13 18
+b0+1046 2 -21 14 -21 37 vs.jit.wasm-numtype/emit-node
+b0+1052 2 4 7 13 18
+b0+1053 2 10 25 10 62
+b0+1063 2 10 9 12 55
+b0+1065 2 11 31 11 42 vs.jit.wasm-numtype/env-empty
+b0+1067 2 11 11 11 43 vs.jit.wasm-numtype/emit-as
+b0+1372 2 10 9 12 55
+b0+1373 2 12 11 12 54
+b0+1381 2 4 7 13 18
+b0+1384 2 3 5 14 12
+b0+1388 0 0 0 0 0

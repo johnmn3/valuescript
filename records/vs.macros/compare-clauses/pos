@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+39 2 -5 5 -5 33
+b0+39 2 2 11 2 23
 b0+47 2 2 3 10 59
 b0+49 2 3 29 3 59
 b0+55 2 3 26 3 62
@@ -10,8 +10,7 @@ b0+485 2 4 9 4 25 vs.macros/-cmp-inline?
 b0+1293 2 4 5 10 58
 b0+1295 2 5 15 5 30 vs.macros/-list3
 b0+1690 2 5 7 6 82
-b0+1692 2 -7 7 -7 49 vs.macros/-val-eq
-b0+1774 2 6 9 6 81
+b0+1692 2 6 9 6 81
 b0+1776 2 6 19 6 29 vs.macros/-list1
 b0+2159 2 6 9 6 81
 b0+2160 2 6 30 6 80
@@ -37,9 +36,9 @@ b0+2945 2 9 30 9 97 vs.macros/-cmp-and
 b0+3367 2 9 18 9 98
 b0+3368 2 7 7 10 57
 b0+3370 2 10 25 10 37 vs.macros/-sym
-b0+3380 2 -17 7 -17 25 vs.macros/-list3
-b0+3382 2 10 38 10 49 vs.macros/-vec2
-b0+3771 2 -17 7 -17 25 vs.macros/-list3
+b0+3380 2 10 17 10 55 vs.macros/-list3
+b0+3382 2 -24 5 -24 23 vs.macros/-vec2
+b0+3771 2 10 17 10 55 vs.macros/-list3
 b0+4168 2 10 9 10 56 vs.macros/-list1
 b0+4553 2 4 5 10 58
 b0+4554 0 0 0 0 0

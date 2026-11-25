@@ -4,6 +4,9 @@ b0+27 2 2 11 2 22 vs.macros/-sym
 b0+37 2 2 3 4 55 vs.macros/-list3
 b0+39 2 3 13 3 25 vs.macros/-sym
 b0+49 2 3 5 3 31 vs.macros/-list2
+b0+51 2 -4 11 -4 22 vs.macros/-sym
+b0+55 2 -3 17 -3 53 vs.macros/-acc-into
+b0+61 2 3 5 3 31 vs.macros/-list2
 b0+440 2 2 3 4 55 vs.macros/-list3
 b0+442 2 4 35 4 46 vs.macros/-sym
 b0+452 2 4 28 4 47 vs.macros/-acc1

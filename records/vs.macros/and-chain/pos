@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+27 2 2 19 2 52
-b0+33 2 -8 5 -8 34
+b0+33 2 2 16 2 55
 b0+94 2 2 7 2 58 vs.macros/-val-eq
 b0+572 2 2 3 9 43
 b0+574 2 3 5 3 20
@@ -10,7 +10,7 @@ b0+583 2 4 15 4 34 vs.macros/tmp-sym
 b0+603 2 4 5 9 42
 b0+605 2 5 15 5 27 vs.macros/-sym
 b0+615 2 5 7 9 41 vs.macros/-list3
-b0+617 2 6 20 6 35
+b0+617 2 -19 26 -19 55
 b0+625 2 6 9 6 36 vs.macros/-vec2
 b0+1016 2 5 7 9 41 vs.macros/-list3
 b0+1018 2 7 17 7 28 vs.macros/-sym

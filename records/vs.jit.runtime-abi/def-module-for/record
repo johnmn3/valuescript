@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/def-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:8e8b7f151c1a1570df76f65b96bd57f6e6cf691381b9e59bcdef080f37a6a712 6215
-module fn fn.wasm sha256:5ffb0be1671e45d2b57c65cc4b825547aa2654b96d443437e349c229ad76341b 5080 kind=1
+module fn fn.wasm sha256:8882215b58d7087339b700dcb6380dda1c541cfd0f4de5745af28804ae849908 5051 kind=1
 leaf fn 0 "vs.jit-wasm/def-name-id"
 leaf fn 1 "greater-than"
 leaf fn 2 "_wbSlab"
@@ -45,15 +45,14 @@ leaf fn 38 "vs.jit.wasm-builder/import-section-end"
 leaf fn 39 "vs.jit.wasm-builder/func-section-one"
 leaf fn 40 "vs.jit.wasm-builder/export-func-at"
 leaf fn 41 "vs.jit-wasm/set-def-store-funcidx"
-leaf fn 42 "vs.core/rt-drop-own"
-leaf fn 43 "vs.jit.wasm-builder/code-begin"
-leaf fn 44 "vs.jit-wasm/emit-wat-def"
-leaf fn 45 "vs.jit.wasm-builder/code-end"
-leaf fn 46 "\x02:emitted"
+leaf fn 42 "vs.jit.wasm-builder/code-begin"
+leaf fn 43 "vs.jit-wasm/emit-wat-def"
+leaf fn 44 "vs.jit.wasm-builder/code-end"
+leaf fn 45 "\x02:emitted"
 inline vs.jit.runtime-abi/def-functypes
 inline vs.jit.runtime-abi/def-name-bytes
 inline vs.jit.runtime-abi/def-store-bytes
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

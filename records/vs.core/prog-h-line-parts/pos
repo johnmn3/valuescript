@@ -1,16 +1,16 @@
 == fn
 vs-pos 1 relative
-341 2 2 7 2 22 vs.core/line-range?
-1005 2 2 3 4 14
-1007 2 3 22 3 41
-1020 2 3 5 3 102 vs.core/prog--vector--4
-1022 2 -6 5 -6 103
-1035 2 3 5 3 102 vs.core/prog--vector--4
-1037 2 -6 94 -6 102
-1050 2 3 5 3 102 vs.core/prog--vector--4
-1052 2 3 82 3 101
-1065 2 3 5 3 102 vs.core/prog--vector--4
-1110 2 2 3 4 14
-1111 2 4 5 4 13
-1118 2 2 3 4 14
-1119 0 0 0 0 0
+b0+11 2 2 7 2 22 vs.core/line-range?
+b0+654 2 2 3 4 14
+b0+656 2 3 22 3 41
+b0+666 2 3 5 3 102 vs.core/prog--vector--4
+b0+668 2 3 42 3 61
+b0+678 2 3 5 3 102 vs.core/prog--vector--4
+b0+680 2 3 62 3 81
+b0+690 2 3 5 3 102 vs.core/prog--vector--4
+b0+692 2 3 82 3 101
+b0+702 2 3 5 3 102 vs.core/prog--vector--4
+b0+732 2 2 3 4 14
+b0+733 2 4 5 4 13
+b0+737 2 2 3 4 14
+b0+738 0 0 0 0 0

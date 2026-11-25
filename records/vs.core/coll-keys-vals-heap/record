@@ -2,31 +2,32 @@ vs-record 1
 name vs.core/coll-keys-vals-heap
 source src/vs/core.vs
 span sha256:54df97562e6679f613bd8ee5f5ae95a3a9ee0c6692c5bddb649eb085de591b04 1128
-module fn fn.wasm sha256:f980abe2f13648874801eb199b86a2b0f10251e4b84eef951fd709aa972b599d 3003 kind=1
-leaf fn 0 "js/Array.isArray"
-leaf fn 1 "alength"
-leaf fn 2 "values-equal"
-leaf fn 3 "_type"
-leaf fn 4 "aget"
-leaf fn 5 "js-map"
-leaf fn 6 "sorted-map"
-leaf fn 7 "java.lang.UnsupportedOperationException"
-leaf fn 8 ": hostless wall \xe2\x80\x94 "
-leaf fn 9 "vs.core/__vs-strConcat"
-leaf fn 10 "a js-map-tagged JS array's column is extracted into a freshly minted list-tagged JS array, a JS-heap rep"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/js-typeof"
-leaf fn 14 "undefined"
-leaf fn 15 "a JS array of pairs extracts its column into a freshly minted list-tagged JS array, a JS-heap rep"
-leaf fn 16 "number"
-leaf fn 17 "string"
-leaf fn 18 "boolean"
-leaf fn 19 "object"
-leaf fn 20 "a plain JS object enumerates through Object.keys/values, and a deftype through its backing-map offset"
-leaf fn 21 "java.lang.IllegalArgumentException"
-leaf fn 22 "Don't know how to create ISeq from: "
+module fn fn.wasm sha256:cc9a46c5c037fbca548b13807700022a38cc0258528e08ec93a6c74c3870eaf4 3039 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "js/Array.isArray"
+leaf fn 2 "alength"
+leaf fn 3 "values-equal"
+leaf fn 4 "_type"
+leaf fn 5 "aget"
+leaf fn 6 "js-map"
+leaf fn 7 "sorted-map"
+leaf fn 8 "java.lang.UnsupportedOperationException"
+leaf fn 9 ": hostless wall \xe2\x80\x94 "
+leaf fn 10 "vs.core/__vs-strConcat"
+leaf fn 11 "a js-map-tagged JS array's column is extracted into a freshly minted list-tagged JS array, a JS-heap rep"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/js-typeof"
+leaf fn 15 "undefined"
+leaf fn 16 "a JS array of pairs extracts its column into a freshly minted list-tagged JS array, a JS-heap rep"
+leaf fn 17 "number"
+leaf fn 18 "string"
+leaf fn 19 "boolean"
+leaf fn 20 "object"
+leaf fn 21 "a plain JS object enumerates through Object.keys/values, and a deftype through its backing-map offset"
+leaf fn 22 "java.lang.IllegalArgumentException"
+leaf fn 23 "Don't know how to create ISeq from: "
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0

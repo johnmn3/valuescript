@@ -2,9 +2,10 @@ vs-record 1
 name vs.reader/instant-field-end
 source src/vs/reader.vs
 span sha256:3ad75c0e773c7aedf1498fb2b5fa3c88c46432aa4d7a38be6d6379f3f42b98de 131
-module fn fn.wasm sha256:b333a86170b30fba58cd5cfda05a9db8df3cf7ce2417cde565c5da3527fb2d7f 747 kind=1
-leaf fn 0 "length"
-leaf fn 1 "less-than"
-leaf fn 2 "vs.reader/instant-digits?"
+module fn fn.wasm sha256:84d8c3c7a6a1aa05466433cdf6c90794fa9f366d7ef4273e8027d3165325270e 783 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "length"
+leaf fn 2 "less-than"
+leaf fn 3 "vs.reader/instant-digits?"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter bc30d78d4951ab7472580a10acd99385ce01d44a76716c290be708e5c950fbd0
