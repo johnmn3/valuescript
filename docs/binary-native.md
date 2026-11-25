@@ -934,3 +934,26 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    shipped pair each write different rows. The fix belongs in program_runtime.vs: a fresh node's put replaces a key's
    record, and a node with no record clears it (`lt_set`). Then the kernel re-encode (K1), the `:redef` relink and the
    core mint on generation 1 and generation 2 for the fixed-point compare.
+   FIXED IN PART (5a432d44a6: $srcposset_st, $rtloclink, $lt_set_st, $srcpositions_st; 416053db67: $rtposlink; K1 parity
+   3077/3077 each time). MEASURED 2026-11-25 04:0x-04:3x AM ET, the core mint into scratch roots. Each image is a
+   `:redef` link of the tree over kernel leg cc4bbbed (VALID, UNRESOLVED CLEAN, ARM-CHECK CLEAN). In every row the mint
+   has E 0 and stale 0, and its modules and records (the minter line aside) are byte-identical to generation 2's.
+   The count is of core `pos` sidecars with a negative-line row, out of 2,707:
+
+   | minter                                         | pos files with a negative-line row |
+   | ---------------------------------------------- | ---------------------------------- |
+   | the shipped mint (611885cb75, 3535c2e5)        | 407                                |
+   | the tree (generation 1, bc30d78d)              | 834                                |
+   | generation 2 (7f6b907654ed379a)                | 830                                |
+   | + 5a432d44a6 (05434b9935a5a5f1)                | 323                                |
+   | + 416053db67 (1a0f55276ea2ded7, bn-work/fp3-root) | 300                             |
+
+   core.vs is byte-identical between 611885cb75 and the tree, so the class is not generation 1's: the shipped mint has
+   it too, in other sidecars. Its `-c2-get2` happens to be clean, but 407 of its files are not. fp3's `pos` sidecars
+   differ from the tree's (generation 1) in 935 files and from the shipped mint's in 1,737 (one file missing there). The
+   fixed point holds on modules and records. On `pos` it is OPEN: 300 files remain, `-c2-get2`'s
+   `b0+5 2 -17 8 -17 17` among them. Re-derived: these are nodes no put ever places (an analyzed node built with no
+   loc, a node a later pass makes), so their lookup reads a freed block's key. No fresh-put rule reaches them. The fix
+   needs the table to forget a key when its block is freed, or entries tagged with the form that put them and read
+   only by that form's framing. That change spans boot.vs (the session's form and framing) and program_runtime.vs. The
+   `pos` sidecar is debug-only (records.py: no record digest, stamp or seal reads it), so no stamp moves either way.
