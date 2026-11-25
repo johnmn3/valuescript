@@ -328,3 +328,27 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** the museum's end (the previous builder's full run took 78 min); the SCOREBOARD beside the LOG entry; the LOG
   entry and the prices.tsv receipt; commit; merge into `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+## Nov 25, 1:06 AM ET
+
+- **Moved:** nothing since 12:44 AM. `claude/modest-franklin-h788yi` at `710c06dd05` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.0–1.5. At 1:06 AM: 64 rows (measured
+  here, results.tsv).
+- **A trap to report (not c22):** `reduce_kv m n=500000`, rc 134, `wasm trap: wasm \`unreachable\` instruction
+  executed` (vs-mesh: main trapped), hash fail.
+  - The same row is rc 134 / fail for the previous builder `a1e26109de831770` in results.tsv, from the museum branch's
+    earlier run (agent-reported, not re-run here). So it predates CP19 rather than being caused by it.
+  - `reduce_kv s n=50000` passes on both.
+  - Every other row so far: hash equal, rc 0.
+- **The merge, dry-run with `git merge-tree`:**
+  - `claude/zealous-lamport-t99phl` (`8208c99d44`) is 42 commits ahead of this branch's base; this branch is 40 ahead.
+  - The only conflicts are 293 paths under `records/vs.wasm.encode`. zealous's `27923f14e0` edited
+    `src/vs/wasm/encode.vs` (`wasm/global-set`, `wasm/atomic-rmw-sub`) and minted it, while this landing re-minted
+    the old source.
+  - Plan: take zealous's `encode.vs`, re-harvest it with `ae806849` on the merged tree (and any other zealous-minted
+    file that reads unverified), `records.py check` stale 0, then push.
+  - The pair does not carry that encode.vs edit; it waits for the next landing.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge above.
+- **Blocked:** none.
