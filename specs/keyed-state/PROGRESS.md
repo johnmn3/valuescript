@@ -141,3 +141,39 @@ named step fn + literal-map init (nested_state, fsm_scan); (2) loop + named step
 step with vector destructure at the call site (record_bodies). Developed on the fast loop
 only (docs/procedure.md §1); correctness before speed: each probe's output byte-identical
 VS_KSR on/off, then the museum bar.
+
+## Cross-check — grok lane 1brc's c17 deep-dive (mailbox ANSWER, 2026-11-24 20:44 ET)
+
+Independent seat's read on the same sites (their builder a37ecbeb24fa3107 — a local compose
+of integration b18c0adf1b9 + the five -z tips, NOT the catalog baseline; size s / n=20000;
+my census: a1e26109, size m — totals differ by conditions, verdicts are what compare).
+
+AGREES with this lane's census and design, on every point step (1) rests on:
+- Floors: their hand-scalar versions measure record_reduce 230.5 → 5.87, nested_state
+  82.3 → 0.0015, map_loop_state 57.6 → 0 — the analysis pays, slots floor ≈ 0 (mine:
+  360.37 → 9.06, 152.48 → ~0, 94.10 → ~0; record_reduce's nonzero floor is the source
+  seq on their reading, 6.05/unit — consistent with my 9.06 residual).
+- The state map's body is the minority of the count (theirs: 11% map_loop_state, 15%
+  nested_state; entries are inline in the body, 0 separate blocks). The majority is the
+  per-operation cost of assoc / update / get / update-in / destructuring (theirs: ~83%
+  temporaries; mine: representation + access + boxing 60.0 of 94.10, the larger half vs
+  persistence copying). Same consequence, sharper split: the rewrite must turn the
+  OPERATIONS into slot reads/writes — a transient or body-avoidance alone does not win.
+  That is the design as banked.
+- Double locals are unboxed today (their c19 note; my census's plain-locals reading).
+- Destructuring is itself a cost (theirs: a 4-key destructure ≈ 8/step even when nothing
+  changes) — fsm_scan's {:keys [...] :as s} param must be renamed to slots, as designed.
+
+RE-DERIVATION ITEM R1 (theirs, not yet mine — settled before step (3), does not block
+step (1)): their split of record_reduce puts keyword field reads at ~68% (~40 blocks per
+field read; a read-only reduce costs 163 of 230.5) and ->Stats construction at ~29%, and
+on that basis a typed-site direct field read would be worth landing first, alone. My
+census measured record_reduce's keyed-state share (97.5%) but did not split reads vs
+construction, and 40 blocks per field read is surprising enough to re-derive, not adopt:
+before step (3) is designed, run my own ablation at this pin (a step variant reading
+every field but returning the state unchanged, vs one constructing without reading).
+Their ablation sources (mls_census.vs, mls2.vs, rn.vs) live on their box, not J — the
+re-derivation is my own variants at my pin, per the phantom-defect clause.
+
+Noted, not adopted: their fallback granularity (materialize at the escape point) vs this
+design's whole-site bail — a design choice, not a measurement; the banked design stands.
