@@ -580,3 +580,26 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   closure first.
 - **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`
   `{:type-id 237, :ptr 1}`.
+
+## Nov 25, 5:46 AM ET
+
+- **Moved:** nothing committed since 5:25 AM. `claude/modest-franklin-h788yi` at `f800b20d2e` (git ls-remote). No new
+  coordinator reply; the flat_io.vs / eve.bin question is open.
+- **`binary_disk.vs`, write half (measured here):** compiled by the new pair (253 s), run under `vs-eve-host` (`--dir
+  /::/`, `--eve-root` a fresh dir, `B1_MODE=write`): **rc 0, 18 `ok` lines, `fails 0`** (22 s, load 1.6). The scalar is
+  `eedb28060100ffc32880`, the chunk's bytes node `28060100ffc32880`; `b1-chunk.evs` 104 B and `b1-scalar.bin` 6 B
+  written.
+  - A first run with `--dir <out>::/out` failed at the spit (`/out/b1-chunk.evs (No such file or directory)`): my
+    preopen, not the program.
+  - The read half and the JVM hop need eve's JVM (no clojure CLI or eve checkout here): **not run**.
+- **`eve_disk_test`, re-derivation so far (measured here, each a fresh compile by the new pair under plain wasmtime):**
+  - Loading `vs.eve-disk` alone: `(ed/eve-bytes 1)` = `[238 219 3 1 0 0 0]`, no throw, also under vs-eve-host. So it
+    is not a load-time form.
+  - The no-doorbell row's `(ed/join! "/eve-disk-test-no-host/k2")` throws
+    `vs.mmap: no embedder serves the doorbell — run the program under vs-eve-host`, which `(catch Exception …)`
+    catches. So it is not that row.
+  - **Running:** a per-deftest probe (the test file plus a trailer running each of its 12 deftests in `try`) to name the
+    one that throws `mmap-atom: unknown root value type-id` `{:type-id 237, :ptr 1}`. The likely pair:
+    `reserve-marks-a-foreign-run` and `allocator-walks-step-over-a-foreign-run`.
+- **Next:** the deftest named, then its form; the producer; then the fix or the ruling.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
