@@ -249,3 +249,18 @@ the archaeology. Item 4 (scaling pricing) rests on the measurements already bank
 AB seat's one-builder A/B (m5 4w/1w 2.55x over 20 units; v500k's 1.80x is its 2-unit
 bound) and the eval's hot-load rows (inconclusive at load1 30-35). No further pricing is
 possible from this lane until a pair can be built on this tree.
+
+## Museum claim (2026-11-24, measurement policy t90u)
+
+The bar is the shape museum (bench/museum, catalog specs/museum/README.md): on one builder, with this lane's switch on
+and off (`bench/museum/run.sh <tree> --sets lanes --workers "1 4"`), the claimed categories' allocation counts fall, no
+other category's count rises, and every probe's hash matches refs.tsv. Times are information only (with load1).
+Vanilla is brc_plain, one exhibit; the 113 / 30 ns/row targets are retired.
+
+Claimed (from the catalog's "should be optimized by" column): **c01** group-by fold (PAR split + merge), **c07**
+injest parfusables (PAR across workers for the stateless part), **c08** folds (PAR merge-with), **c13** Rosetta numeric
+(mandelbrot only). Switch: VS_PAR. PAR's first-class effect is at 4 workers; at 1 worker its counts must not rise.
+
+Next gap claim: **c20 lazy-chain fusion**. Analysis: deforestation over infinite sources (iterate / range / cycle as
+generators, take as a counter), so F1 sees a finite fused loop and PAR can split it by index; c20's iterate_chain is
+the first probe.
