@@ -1294,11 +1294,14 @@
              (wasm/br L)))
          (loc_install (loc_build name prelude (wasm/+ nl 1) 0))
          0))
-     ;; vs.analyzer/rt-loc-link [node loc] -> nil: the analyzed node takes the form's record (vs-with-loc); the node is
-     ;; fresh, so a record its key holds is a freed block's and the form's replaces it ($lt_set, as $srcposset_st)
+     ;; vs.analyzer/rt-loc-link [node loc] -> nil: the analyzed node takes the form's record (vs-with-loc) unless it holds
+     ;; its own: a macro's expansion is analyzed under its breadcrumb (rt-loc-macro) and the call's vs-with-loc then meets
+     ;; the node again, so the first record stands ($lt_put); a freed block's record is no record ($lt_get_st, the side
+     ;; row) and is replaced. MEASURED before (2026-11-25, source_loc_test on the leg, generations g2g-g2j): $lt_set here
+     ;; dropped the breadcrumb — `(has? ps [2 1 3 11 "defn" 1])` and `[4 1 5 19 "when" 1]` read nil for the macro
      (wasm/defn rtloclink {:export "prog:vs.analyzer/rt-loc-link"} [node loc]
        (wasm/when (wasm/zero? (locrp loc)) (wasm/return 0))
-       (lt_set node loc)
+       (lt_put node loc)
        0)
      ;; vs.analyzer/rt-loc-macro [x form name] -> x: a macro's expansion x that the reader never placed takes the
      ;; macro call's record with the macro's name — the breadcrumb that says which macro wrote the code
@@ -1369,12 +1372,12 @@
        (wasm/let [r 0 a 0 e 0 root 0 nr 0 cr 0 o 0]
          (wasm/when (wasm/zero? st) (wasm/return 0))
          (wasm/set! r (lt_get an))
+         (wasm/when (wasm/zero? r) (wasm/return 0))
+         ;; a node holding its own record keeps it (the first placed, a macro's breadcrumb among them); a freed block's
+         ;; record reads 0 here ($lt_get_st) and $lt_put_st replaces it
          (wasm/set! o (lt_get ir))
-         (wasm/when (wasm/zero? r)
-           (wasm/when o (lt_set ir 0))
-           (wasm/return 0))
-         (wasm/when (wasm/= o r) (wasm/return 0))
-         (lt_set ir r)
+         (wasm/when o (wasm/return 0))
+         (lt_put ir r)
          ;; the list keeps the RECORD placed, not the node: a node freed before the list is read (its entry gone with its
          ;; block, $lt_get_st) still placed it. MEASURED before (2026-11-25, source_loc_test on the lifetime-tied table):
          ;; `(has? ps [4 1 5 19 "when" 1])` failed — the `when` expansion's IR node was freed before the read
