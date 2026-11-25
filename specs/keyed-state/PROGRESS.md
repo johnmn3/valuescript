@@ -634,3 +634,24 @@ devimage22 in flight on the unedited source — a VALID link proves the
 producer. STANDING HAZARD for this lane: never link from a records tree
 that a baked-image compile has run in without re-checking the exercised
 analyzer records first; windowed compiles belong in a throwaway copy.
+
+## CORRECTION + NEXT DISCRIMINATOR — 2026-11-25 ~12:1x ET (successor seat 2)
+devimage22 FATALED identically (function[5092]). CORRECTION to the entry
+above: the "poisoned stub record" conviction was wrong in its specifics —
+harvest18 re-minted ksr-walk-top at exactly 589 B / 75-byte $entry and
+auto-walk-analyze at exactly 4,192 B, byte-size-identical to the records I
+deleted. Those are the devlink6 builders legitimate outputs for these
+defns (thin $entry forwarders; bodies in sibling functions), not poison.
+The T18-compiles-as-producer theory is accordingly DEAD, and the record
+deletion changed nothing. What stands: the control verdict (unedited
+source fatals; all this seats edits exonerated) and the stub-handler shape
+in the bad bake. Two inputs still differ between the valid devlink18 build
+and every fatal build since: (1) the resident bake compiler — devlink18
+baked under the 17,537,986 B pre-18 image; builds 19-22 baked under
+devlink18s own 18,623,996 B image (installed by this seat); (2) the trees
+persistent .work bake state, which accumulated session/bake fragments
+after devlink18 (a banked failure shape in this workspace: empty
+emit-cache fragments poisoning later bakes). DISCRIMINATOR RUNNING:
+devimage23 = same records, same resident image, .work moved aside
+(~/ksr-work/work-purged-22). Valid => the .work state; fatal => swap the
+resident image back to the pre-18 backup and rebuild.
