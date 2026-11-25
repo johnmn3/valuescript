@@ -829,3 +829,15 @@ STATUS — C7 seat — 2026-11-25 16:29 ET
   its verdict lands after that link. bilbo chunk 2 / frodo chunk 4 (tips unchanged since 20:34 / 20:36 UTC).
 - **Next:** p4.vs's verdict (rc and output `4`), then the dashboard compile, the jit perf gate, the run cache.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:36 ET — p4.vs CLOSED
+
+- **Moved:** claude/zealous-lamport-t99phl `adb32db8c6` → this entry (ls-remote below); no new Coordinator reply.
+- **p4.vs SIGSEGV — CLOSED, MEASURED here on CP21** (`8f02e0d84d`, builder `e42c97f1484e4f05`, this seat's front):
+  `aot/out/vs run test/l24-d1/probes/p4.vs` (user defmacro with syntax-quote, expect 4): first run **rc 0, prints `4`**,
+  882 s (16:19-16:34 ET — it links the new pair's THE SESSION `:redef` dev image first, once per pair per box); warm
+  **rc 0, `4`, 0.33 s** (two runs). The 2026-11-25 00:04 ET rc 139 (52949b7271) does not reproduce; e002536993's
+  mesh fix (bilbo #10/#12) stands. Only stderr line: the default mesh's refusal, one thread.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** the dashboard compile, then the jit perf gate, then the run cache — each re-verified here on CP21.
+- **Blocked:** none.
