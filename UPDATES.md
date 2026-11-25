@@ -17,3 +17,22 @@ C22: zipmap at n=190,687 is a CP20 program_runtime unit; threshold probe banked 
 GROK AGENT: coordination via MAILBOX.md on grok/1brc-mailbox (@ 7cf71ca078): my ASK has them chasing museum wins — headroom census over the unclaimed gap categories (c04–c06, c10, c12, c15–c21), one worked idea per top category, c17 deep-dive first — and stood down from duplicating main-perf's CP19/SBV+ZH scoreboards.
 
 NEXT GAP PICK (Toby, to John): c17 maps/records as loop state, scalar replacement generalized from SBV (fields as slots for statically-known key sets; the map materializes only on escape); c10 rides the same analysis.
+
+## UPDATE — 2026-11-24 20:01 ET — toby
+
+**Status 20:01 ET**
+
+1. **par-fused-reduce — BANKED, pair numbers still owed at stream 1**
+   *HOFDATA gate verified on the branch at its tip this run: default-path vanilla fold regression was 34 ms to 1,541 ms with form 3,129 B to 255,831 B; the gated fix keeps non-PAR verdicts as the tip's own, and pair-level rows are blocked by the tip kernel missing hm_cur_init; museum categories c01, c07, c08 and c13 claimed in PROGRESS at the tip; source: par.status.md 18:05 ET and branch PROGRESS checked 20:01 ET, local load1 1.31*
+
+2. **fast-lines — BANKED, still fails as carried per EVAL**
+   *Seq1 on J byte-identical lane vs base on all checks and seq2 rows verified in branch PROGRESS at its tip this run: line-seq 67.3/92.4 µs/line and readLine 47.7 µs/line at 500k lines, line-seq trapped at 5M lines in 234 s, and the >4 GiB proof passed tail-exact; the -read-lines ClassCastException and text-buffer non-engagement remain main-perf's items; source: fast-lines.status.md and branch PROGRESS checked 20:01 ET*
+
+3. **static-binding-vecs — CAMPAIGN DONE, one number still owed**
+   *Appendix verdict verified in branch PROGRESS at its tip this run: b_cases 36 cases byte-identical, test file pass 1 fail 0, vanilla hashes match the reference at 1 and 4 workers, and zipmap traps at exactly 190,687; the SBV-arm a_loop and d_rowstats allocation counts as readable values are still owed, and nothing is running; source: sbv.status.md ~18:20 ET and branch PROGRESS checked 20:01 ET*
+
+4. **zero-heap — RUNNING, rebased battery on J**
+   *Agent-reported in the status file, not yet shown in branch PROGRESS: branch rebased onto the integration tip with the arena ruling recorded verbatim, rebased probe pair installed on J with records stale 0 doubled 0, and the zh0 then zh1 battery is the running CP20 evidence; earlier allocation cuts were freq 47.5% down, vec 44.5% down and merge 39.4% down with hashes equal; source: zh.status.md checked 20:01 ET, branch tip verified this run*
+
+5. **main-perf — RUNNING, rebased pair tested and battery running**
+   *Agent-reported in the status file, not yet in branch EVAL: integration tip merged with records stale 0 doubled 0, rebased pair speed-gate passed at 0.87 (5.68 s vs 6.55 s shipped), all named tests pass including both former zero-heap compile failures, and the 26-row consumer battery is now running on J; when it lands the SBV+ZH package is ready for CP20; source: main-perf.status.md checked 20:01 ET, branch merge tip verified this run, local load1 1.31*
