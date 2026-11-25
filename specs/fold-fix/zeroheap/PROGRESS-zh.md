@@ -633,3 +633,101 @@ My zh-has? widening (zh-sp-shape?) initially admitted this shape as a
 possible spine site; narrowed so the widening only admits the shapes
 zh-sp-site itself handles (a multi-source map coll is excluded), which
 restores the pre-existing exposure surface exactly.
+
+## 2026-11-25 ~05:05 ET — the lazy spine, implemented and committed (0c38c722985); the bar met where the walk reaches, two named boundaries
+
+IMPLEMENTATION (branch grok/zero-heap-z @ 0c38c722985, source +
+records, stale 0 / doubled 0, 15481 definitions): zh-sp sites in
+src/vs/analyzer.vs, VS_ZH-gated, off arm untouched. A terminal walk
+(reduce, no-init reduce, count, last) over a pipeline is rewritten to
+releasing variants (TOP__zhsp-rel/-take/-take-while/-drop/-filter/
+-map/-mc/-part/-interleave/-concat/-distinct/-reduce/-reduce1/
+-count/-last) when zh-sp-fresh? proves every layer and the source
+fresh: literals, core constructors (range, iterate, cycle, repeat,
+repeatedly, list, vec, vector), (lazy-seq …) / (cons …) with a fresh
+tail, combinator chains whose sources are all fresh, and calls to
+fresh-chain defns (plain single-arity defns whose one body is a
+fresh chain; recursion by induction; dynamic / macro / twice-defined
+/ redef-marked refused). Each releasing layer, having extracted an
+element and the rest, drops the handed seq's realized state with one
+committed write — (reset! (vs.core/frame-slot-offset s 2) nil) — so
+the tally frees the passed web as consumption advances. The site is
+guarded like every zh site (combinator, terminal and producer vars
+captured; a rebind routes to the form as written). Two splice laws
+were learned by measurement and are now in the code's comments: a
+defn inside the splice may only reference names defined before it
+(and itself) — rel is emitted first, and mapcat is one self-recursive
+helper, not a mutually recursive pair; and zh-on? is on unless
+VS_ZH="0" exactly.
+
+PROVEN on the lane probe pair (builder 3bfc97381f1c1bac, core
+9f218e056fc18496, kernel CP19 6cc7602c7d4de711), all firsthand:
+- correctness: single-site probes exact (reduce over take over range
+  = 190, count = 20, both arms); the 15-case vector (every helper,
+  incl. partition 3 and 3/2, mapcat over vectors and over ranges,
+  interleave of a defn chain with (range), concat, distinct, count
+  over iterate, cycle) identical with VS_ZH on and off:
+  [3382 10945 7 7 34 81 4 1 12 24 5 23 3 100 49].
+- engagement: the same fib walk compiled in direct, let and
+  call-nested body positions plateaus at ~4.7 MB live bytes after
+  250k steps (vs ~252 MB plain); helper names present in the compiled
+  program's name section (run__zhsp-rel/-take/-filter/-reduce).
+- item 1 keeps its banked A/B (hashes equal in every row): freq_p
+  3,812,788 / 7,257,469; vec_p 725,928 / 1,309,009; merge_p 195,874 /
+  323,098 (the merge_p off arm reads 483,494 under VS_F6=0 — the ROW
+  switch, not this change; under the banked conditions it reads
+  323,098 exactly).
+- vanilla NK1 = cfast in both arms (m5 4ca733e3dfa80073, v500k
+  9259dd6c5f124c92, at 1 and 4 workers, ZH on and VS_ZH=0).
+- fold_par: PASS with VS_ZH on and with VS_ZH=0 (VS_TEST_TIMEOUT
+  raised; the 60 s default cap walls the compile on this loaded box
+  in both arms — a harness bound, not a failure).
+- the hand-written miniature (the design's proof, banked earlier):
+  fib chain exact at 250k and 1M in ~4 MB; lazy_seq_deep shape exact
+  at 500k and complete at 1M, [499999500000 375014249964], ~4 MB.
+
+BOUNDARY 1 — THE WALK DOES NOT REACH A SITE INSIDE A LITERAL FN
+BODY. fib_lazy's and lazy_seq_deep's walks sit inside vector
+literals that are their run defns' direct bodies, and there the
+rewrite does not engage (compiled name section: 0 zhsp names; live
+bytes after the walk ~252 MB, the plain reading). Measured boundary,
+all on the pair: a site fires in a direct list body, a let body, a
+let init, a vector inside a call, a vector inside a do, and a do
+inside a body vector — and does not fire in a vector or map that is
+the fn's direct body (sole or among body forms). The same boundary
+blocks the EXISTING transient treatment identically (freq-shaped
+site in a vector body: 8,160,384 allocs, the untreated reading; in a
+do: 3,812,435, the treated reading), so it is a pre-existing
+property of the walk pipeline, not a zh-sp defect. It does not yield
+to VS_F1=0 or VS_F5=0, and a zh-walk-level normalization (wrapping
+the literal body in a do, zh-body-lit-wrap, still in the tree) does
+not reach it either — the fn form the walk effectively processes is
+not the surface expansion. The mechanism lives in the agg/f6
+pipeline's treatment of literal fn bodies; it is stream 1's engine
+room, named here with its evidence rather than dug into further from
+this lane. When it closes, fib_lazy's and lazy_seq_deep's sites
+engage with no further zh-sp change: their shapes are already
+admitted and proven in every reachable position. Until then those
+two probes reproduce the baseline OOM at size m on this pair, and
+the c22 bar is met for them only by the hand-written miniature.
+
+BOUNDARY 2 — seq_combinators HAS NO LINEAR SITE IN ITS CURRENT
+TEXT. Its chains are let-bound (a, b, mixed, windows, sums, tagged)
+and multiply read: tagged is consumed in full by two walks, mixed's
+head is re-read after its full consumption (take 5), so no walk is
+singly-consumed and zh-sp-site correctly refuses every one. Its
+retention is semantic, not a linearity failure; the mechanism that
+could move it is rematerialization (recompute a bound chain at its
+last use instead of retaining it), a different treatment, named
+here and not widened into silently.
+
+CORRECTION to the 7e9143d019 entry: the ClassCastException on
+(reduce + (map * cs bs)) is NOT in the zh walk. It reproduces on the
+base builder a1e26109 with VS_ZH=0 (spine/te.vs: the map alone over
+vs.memstat call sources throws; spine/td.vs under a reduce throws;
+literal-source variants pass). Provenance: pin main b14aafbcf9,
+builder a1e26109de831770, ZH off, fresh repros in ~/zh-work/spine.
+The defect sits in a default-on walk's handling of map over
+non-literal sources; it is named for the coordinator, and zh-sp
+neither causes nor widens it (zh-sp-shape? stays narrowed to zh-sp
+shapes regardless).
