@@ -691,3 +691,11 @@ STATUS — C7 seat — 2026-11-25 14:38 ET
   the process hops (vs → vs-aot → vs-load, then vs-aot --built / --build / run); the uncached `vs run` of a program
   (296 s here: its builder and core object builds — the VS_AOT_STORE fetch path); RESULT #16 / #17 and their DIFFs alone.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:54 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `0842e5b7b7` → this entry (ls-remote below); no new Coordinator reply.
+- **Running:** bilbo JOB #16 / frodo JOB #17 (suite A/B), ACKed 14:13 / 14:11 ET, no RESULT yet (tips unchanged since).
+- **Next:** here, the uncached `vs run` of a program (296 s: the builder's and core's native object builds) through the
+  VS_AOT_STORE fetch path (445846ab03); then the warm run's process hops.
+- **Blocked:** none.
