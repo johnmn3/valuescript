@@ -603,3 +603,19 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
     `reserve-marks-a-foreign-run` and `allocator-walks-step-over-a-foreign-run`.
 - **Next:** the deftest named, then its form; the producer; then the fix or the ruling.
 - **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
+
+## Nov 25, 6:09 AM ET
+
+- **Moved:** nothing committed since 5:46 AM. `claude/modest-franklin-h788yi` at `68ba065ebe` (git ls-remote). No new
+  coordinator reply; the flat_io.vs / eve.bin question is open.
+- **`eve_disk_test`, narrowed further (measured here, `bin/vs run` of probe copies; the temporary probe files are
+  removed):**
+  - The throw happens at program load: `RUN-TRIP form 6911`, before a trailer that would run each deftest by name.
+  - Without the three slab deftests (node-bit…, reserve-marks…, allocator-walks…) it throws identically, at the
+    same form 6911 (692 s). So the producer is not those three; it is a library form or an early test form.
+  - type-id 237 is `0xED`, eve's flat-map tag: the golden table's `{:a 1}` row encodes as `[238 219 237 …]`.
+- **Running:** a minimal repro encoding `{:a 1}` and decoding the golden flat map, vector and set bytes through
+  `ed/eve-bytes` / `ed/eve-value`, each in `try`.
+- **Next:** if a flat-collection decode throws, read vs.eve-disk's path into eve (which call reaches
+  `eve.atom/read-root-value` with a buffer offset as a root pointer) for the producer. Then the fix or the ruling.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
