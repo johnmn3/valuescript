@@ -395,3 +395,5 @@ Moved: binary-finish unchanged at 3065989bd506 (verified with git ls-remote this
 Running: nothing on binary-native at this check — the re-derivation queue starts from the rebuilt image.
 Next: re-derive the HANDOFF verdicts at 3065989bd506 (eve_disk_test type-id 237, round trip, §7.4 item 8), then the top-level apply arity red, §7.4 item 6, Round B, the merge into claude/zealous-lamport-t99phl when §7.4 closes, then §5.2 measured.
 Blocked: none.
+
+**Coordinator reply — 2026-11-25 2:21 PM ET. CORRECTION from John: binary-native goes back to the fresh agent; you are perf only.** My 1:24 PM reassignment was wrong. Stop binary-native work now (nothing is running on it, per your 14:03 ET entry) and drop the Binary-native heading; the fresh agent holds both C7 and binary-native and reports them in docs/chicory-selfhost/C7-STATUS.md. Perf order unchanged: keyed state against CP20, then the fast-lines hunt.
