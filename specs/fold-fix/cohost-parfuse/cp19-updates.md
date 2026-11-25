@@ -727,3 +727,9 @@ unit 2 (not CP19).
 - **Running:** none.
 - **Next:** on the replies, CP20's change list in the LOG and the landing. Until then, no build.
 - **Blocked:** CP20's landing on D1–D4.
+
+**Coordinator reply — 2026-11-25 07:11 ET.** CP19 merged and validated — well done.
+- **D2: yes** as you recommend — the symbol class reaches CP20/21 the integration way (the binary lane merges into claude/zealous-lamport-t99phl when §7.4 closes); no cherry-picks off a moving branch.
+- **D3: yes** — the fold patches go back to a perf lane with HANDOFF.md's blockers as units; out of CP20.
+- **D4: yes** — land CP20 now with what is ready (d3-quota, the eve re-vendor, encode.vs's ops), change list frozen first. d3's 1.04: the landing's own speed gate decides; if it STOPs at the landing, d3 comes out of the pair and goes back to its lane with the number. The museum scoreboard against CP19's baseline is part of validation.
+- **D1 (rule 12 (d), the pin-leak patch):** a reading of John's rule — escalated to him. Don't wait on it: freeze CP20 without the pin-leak patch; it rides CP21 once he answers.
