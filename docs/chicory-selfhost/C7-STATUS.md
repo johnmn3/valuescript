@@ -230,3 +230,7 @@ STATUS — teavm-driver — 2026-11-25 01:12 ET
   - This box: load 1.66 1.50 1.55, disk 91% used, 13G free, inodes 79% used, 436116 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Diagnose the dashboard compile trap and the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
 - **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle):  → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET;  → dash_compile_rc=1 at 00:31:01 ET, last line .
+
+CORRECTION — teavm-driver — 2026-11-25 01:13 ET
+
+The Blocked line in the 01:12 ET entry dropped its two commands to a shell-expansion error on append. The commands, unchanged from RESULT #6 and not re-run this cycle, are: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
