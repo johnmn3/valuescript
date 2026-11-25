@@ -227,7 +227,7 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
   rest_flavor 40/40 with the bundle.
 - **Blocked:** none.
 
-## Nov 25, 12:12 AM ET — step 2: the session is green; the records check is red on provenance. Needs a ruling
+## Nov 25, 12:08 AM ET — step 2: the session is green; the records check is red on provenance. Needs a ruling
 
 - **Moved:** `claude/modest-franklin-h788yi` at `f2fbe333ab` (git ls-remote). The minted eve records are **not committed**
   (red check).
