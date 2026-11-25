@@ -804,3 +804,23 @@ which rides CP21 on John's answer.
   CP20's pre-landing bundle. Then install, rest_flavor, the d3 bars, binary_disk write, vanilla, eve_disk_test.
 - **Next:** the smoke rounds against a CP19-pair tree; the museum against CP19's scoreboard; the LOG entry; the merge.
 - **Blocked:** none.
+
+## Nov 25, 9:24 AM ET — CP21 items from the coordinator seat (toby)
+
+Hand-off per the coordinator REPLY of 2026-11-25 09:12 ET (toby/coordinator-updates): CP20 is frozen and landing; the following are CP21 items, with receipts.
+
+- **SBV+ZH package — FINALIZED, ready to land.** Branch `grok/main-perf-z` at `f927ae97be` (git ls-remote verified).
+  - Records re-minted on the integration lineage: 15,441 definitions, stale 0 · doubled 0. Candidate pair `0b6d8199064bddd5`; fold-fix pair `0d10843839ce868c` (speed gates 0.87 / 0.86 at build).
+  - Museum, candidate (builder `0b6d8199064bddd5`): 276/276 rows, 266 hash-yes; the 10 hash-fails are all rc-134 traps inside the banked c22 known-red set; no new trap; wall 20,942 s. CP19 baseline (builder `963f15a1d29e021d`): 164 rows (its full manifest), 156 hash-yes, 8 fails — the candidate set minus the two lane-arm reduce_kv rows; wall 9,660 s.
+  - Scoreboards banked on the branch: `specs/perf-eval/CP20-SCOREBOARD-candidate.md` and `specs/perf-eval/CP20-SCOREBOARD-baseline.md`; handover at `specs/perf-eval/CP20-HANDOVER.md` (§6 finalized); `toolchain/prices.tsv` carries the museum-run row (20,942 s).
+  - Headline delta, one builder, switch on/off: brc_plain (c01) at size m, 1 worker — 41.72 allocations/unit baseline → 21.31 candidate with VS_ZH on; the ZH-off arm is digit-identical to baseline. No other category rises; every hash equals refs.tsv outside the known-red set.
+  - Fold gate (the 21:11 ET condition): fold_par 68/68 with VS_ZH on and pass with it off, on the fix pair; zh_with_redefs pass; the fix is the grok seats cloned-step-var guard, re-proven independently by the package lane.
+  - One open item, deliberately untouched: a 10-line `.carve/ignore` delta rides with the package — the landing lanes decision, named in the handover.
+- **Gated PAR — evaluation COMPLETE, verdict: safe to land as a gated mechanism.** Evaluated on a scratch parroot pair (`474e21d25dfaba17`, records 15,478 defs stale 0 · doubled 0, speed gate 0.98) against the fix pair above; NK1 v500k input sha-verified; loads 1.5–3.4, best-effort per the timing override.
+  - Vanilla default path at base: fold-ms 861 (PAR pair) vs 887 (fix pair) at 1 worker; outputs byte-identical modulo the timing line on every arm. Carrying PAR costs the default path nothing measurable.
+  - Under VS_F6=0: PAR-on 2,969 vs PAR-off 3,759 fold-ms at 4 workers (fires, recovers ~21%); the F6 path itself (861) is 3.4x faster — PAR is not an F6 substitute, and the gate is what keeps F6 primary.
+  - Generality: collatz exact against the babashka reference on all arms, PAR-on 1.61x PAR-off at 4 workers; the firing matrix fires on all four site shapes (spawned 16/32/32/48, serial 0); par_lines correct (on ≡ off; the lane-ref mismatch was proven input-relative). The historical firing contradiction is settled: the gate is the discriminator — both earlier reads were correct on their own compilers.
+  - Cost: +1.7% compiled size (2,370,106 vs 2,329,973 B); one noisy cold-compile pair +34% (weak signal; the pairs own speed gate passed).
+  - The carry itself (7 commits + records `14771fb9df`) sits unpushed in the evaluators J tree at `~/mp/parroot` — say the word and it is pushed to a branch for the landing.
+- **Running:** nothing on this seat for CP21 until the landing lanes word.
+- **Blocked:** none.
