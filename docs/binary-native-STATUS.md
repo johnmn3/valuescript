@@ -33,3 +33,42 @@ target); SeniorCareMarket/eve `claude/zealous-lamport-t99phl` (eve changes). Int
   the re-derivation of the stale set on CP19 (program_runtime K1 re-encode, the session harvest of jit_wasm / core,
   the eve-mint), the `:redef` dev image, and the round trip VS↔JVM both ways.
 - Blocked: none.
+
+## STATUS — 2026-11-25 11:00 ET — the A/B job, written; its venue asked
+
+- Moved: `binary-finish` `45fe644753` → `fa9646bd4f` (pushed 10:55 ET, `git ls-remote` equal): the vs.main port and this
+  mailbox. Box load1 0.07.
+- Running: nothing.
+- Next: JOB AB1 below, on bilbo or frodo (both AVAILABLE at 10:39 / 10:55 ET, their mailbox tips read 10:55 ET).
+- Blocked: the dispatch itself — see the QUESTION.
+
+QUESTION — 2026-11-25 11:00 ET — this seat's push order is `binary-finish` only, and bilbo / frodo take jobs on
+atom.broker `lane-m/bilbo-mailbox` / `lane-m/frodo-mailbox`. Either relay JOB AB1 to one of them, or say this seat may
+append its JOB entries to those two mailboxes itself (append-only, nothing else). Recommendation: the latter, so the
+lane's heavy legs (this A/B, the K1 re-encode, the eve-mint, the round trip) are dispatched without a relay hop.
+
+**JOB AB1 — the vs.main served→windowed port, A/B through `aot/out/vs`** (read-only on every repo; heavy: one leg at a
+time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1 on PATH):
+
+1. Two sparse clones of johnmn3/valuescript `binary-finish` (as `docs/chicory-selfhost/c7-tools/suite-ab.sh` does:
+   `--filter=blob:none`, sparse `'/*' '!/bench/' '!/specs/'` — records/ KEPT, the served stream is minted from them):
+   A at `45fe644753` (before the port), B at `fa9646bd4f` (after). In each: `cd spike/chicory-selfhost && mkdir -p
+   aot/out && cc -o aot/out/build aot/build.c && aot/out/build`. Private caches per tree (`XDG_CACHE_HOME`,
+   `VS_AOT_CACHE`, `TMPDIR`), `VSROOT` unset; warm each front with `timeout 75m aot/out/vs --help` (the front rebuilds
+   from the seed; report its wall time).
+2. Programs (write them in a scratch dir outside both trees):
+   - `u1.vs`: `(ns u1) (println (reduce + (map inc (range 10))) (str "a" 1 :b))`
+   - `u2`: the tree's own `test/vs/string_seq_test.vs` (compile only).
+   - `s1.clj` (Clojure dialect, its Java prelude inside `toolchain/eve-closure.txt` — the java-prelude stream serves it):
+     `(ns s1) (let [m (java.util.concurrent.ConcurrentHashMap.)] (.put m "a" 1) (println (.get m "a") (System/getProperty "no.such.prop" "dflt")))`
+3. For each program X, each tree T in {A, B}: `timeout -k 10 1800 <T>/spike/chicory-selfhost/aot/out/vs compile X -o
+   out-T-X.wasm` (stderr kept: its `LINK-TEMPLATE …`, `libraries served` / served-stream lines and any `unresolved
+   callee` line), then `timeout -k 10 300 <T>/spike/chicory-selfhost/aot/out/vs run out-T-X.wasm` (stdout, rc).
+   And for `s1.clj` on B's tree: the bash leg's windowed route, `VS_COMPILE_WINDOW_BYTES=1 timeout -k 10 1800
+   <B>/bin/vs compile s1.clj -o out-bash-s1.wasm`, then its run.
+4. Report as `RESULT AB1`: the two shas, each command with rc and wall time (ET), `sha256sum` of every module,
+   `cmp` of out-A-u1 / out-B-u1 and out-A-u2 / out-B-u2 (expected equal: the port changes no unserved compile), `cmp`
+   of out-B-s1 / out-bash-s1 (expected equal: the same windowed route), each run's stdout, and the first 40 stderr lines
+   of any compile that is not rc 0. Whether `s1.clj`'s compile was decided served (its stderr says so) is the first
+   thing to read: if neither A nor B served it, say so — then the A/B has no served row and this seat picks another
+   program.
