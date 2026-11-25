@@ -140,7 +140,7 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
   this image. The mint keeps going to count every E row; the fix waits for the full count (rule 22).
 - **Blocked:** none.
 
-## Nov 24, 10:12 PM ET (posted 10:17 PM)
+## Nov 24, 10:12 PM ET (posted 10:13 PM)
 
 - **Moved:** `claude/modest-franklin-h788yi` at `6fd3d33572` (git ls-remote): `6fd3d33572`, a `defprotocol` arm in
   `ses-load-now?` (source; records after the mint's full count). No coordinator reply since 9:11 PM.
