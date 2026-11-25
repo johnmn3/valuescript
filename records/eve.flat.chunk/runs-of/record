@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/runs-of
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9dd6668af026f93f31a5e11d6e6b45d699268936e40bfc2ebb5e53a543f9cfb7 309
+span sha256:f458b0027dde6536c610da3d5e8ea0d1bb815433c5a838934bac1c5b236a9e19 325
 module meta meta.wasm sha256:113a422d20b9a314cbea0a8c88d23045ea098a3a9ada44333a97cfaed2835352 881 kind=0
 module fn fn.wasm sha256:f9bb4f2ae81730d462363671e9171fb7087aa7b2a00caa1f5bdf433a88d57f6c 540 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/runs-of"

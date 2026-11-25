@@ -1,0 +1,39 @@
+vs-record 1
+name eve.bin/copy-run
+source vendor/eve/src/eve/bin.cljc
+span sha256:524b4366aa05a81f886d3810024f19aa8309369e2bedb7cfad08c2eab7c54341 249
+module meta meta.wasm sha256:fbeacf697f13b1852a7a40c0cfa680b118b1c131ac5668ea997d0c48b49bb01a 991 kind=0
+module fn fn.wasm sha256:08a4fe558bf6dd2c43de2c1c0bd61ba83722392a078dca73d2e827264754bccf 2499 kind=1 arity=67
+leaf meta 0 "eve.bin/copy-run"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01copy-run"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A fresh host byte array of the n bytes of host byte array bs from off (eve.encoding's make-bytes and arraycopy: every\x0a   host's encoding has them)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "byte-array"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-double"
+leaf fn 5 "aget"
+leaf fn 6 "aset"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "vs.core/num-lt"
+inline eve.encoding/arraycopy
+inline eve.encoding/make-bytes
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

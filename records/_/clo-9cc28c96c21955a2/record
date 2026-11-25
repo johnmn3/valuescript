@@ -1,7 +1,7 @@
 vs-record 1
 name clo-9cc28c96c21955a2
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-9cc28c96c21955a2 clo-9cc28c96c21955a2.wasm sha256:64d1a351c016e4f7d84c808b19467f5b9ce661ff2e450f96f9d3260d6a448ce6 2167 kind=1 cid=clo-9cc28c96c21955a2 capc=0 argc=2 arity=66
 leaf clo-9cc28c96c21955a2 0 "vs.core/rt-lng-bits"
 leaf clo-9cc28c96c21955a2 1 "vs.core/rt-map?"

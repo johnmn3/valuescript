@@ -1,0 +1,11 @@
+vs-record 1
+name eve.mem/-fresh?
+source vendor/eve/src/eve/mem.cljc
+span sha256:0ad47f90b70c4d220f9bb89716cda4bed75bc8303eec98ff0d46de118b74461a 128
+order 1000000
+module fn fn.wasm sha256:d6a30a1ea8fb110cd82fae675cd65fe248e37006e4e3bf123844a3e3853beed6 514 kind=1 arity=65
+leaf fn 0 "eve.mem/IFreshRegion--vs-t--fresh?"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call1"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

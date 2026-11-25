@@ -104,13 +104,42 @@
   [bytes]
   (fs/hex (crypto/sha256 bytes) 0 32))
 
+;; THE DIGEST KEPT: a file's SHA-256 outlives the process in <cache>/vs/sha/<the path, escaped> as `<stat-sig> <hex>`,
+;; reused while the file's stat signature (dev:ino:size:mtime-ns, fs/stat-sig — the run cache's own rule) is the same.
+;; MEASURED before (2026-11-25, 4-core box, CP20 tip, a warm native `vs run` of a 2-form program, ~0.65 s): every run
+;; read and hashed the 17.8 MB builder for the symtab's seal (table-ctx) — strace: the whole file read, then ~0.15-0.2 s
+;; of hashing, before the run cache's hit.
+;; Kept only for an absolute path and a cache home the environment names (XDG_CACHE_HOME or HOME): a front run as a child
+;; with the tree preopened as `/` and no HOME (the test runner's bounded compiles) resolved "/.cache" to the TREE and keyed
+;; a relative path — MEASURED 2026-11-25 4:12 PM ET, an untracked `.cache/vs/sha/%src%vs%kernel%wasm%valuescript.wasm` in
+;; the checkout after a `vs test` run. Otherwise nil: the digest is computed, not kept.
+(defn- sha-kept-file [ctx a]
+  (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (when (not= h "") (str h "/.cache"))))]
+    (when (and home (str/starts-with? home "/") (str/starts-with? a "/"))
+      (str home "/vs/sha/" (str/replace a #"/" "%")))))
+
 (defn file-sha
   "The SHA-256 of the file at `p` (\"absent\" when it cannot be read), kept per context with the file's size and
-   mtime (THE DIGEST MEMO's rule: a rewritten file is a new key)."
+   mtime (THE DIGEST MEMO's rule: a rewritten file is a new key), and across processes by its stat signature (THE
+   DIGEST KEPT)."
   [ctx p]
   (let [a (path ctx p)]
     (memo ctx [:sha a (fs/size a) (fs/mtime a)]
-          (fn [] (if-let [b (fs/read-text a)] (sha256-hex b) "absent")))))
+          (fn []
+            (let [sig (fs/stat-sig a)
+                  kf (sha-kept-file ctx a)
+                  kept (when (and sig kf) (fs/read-text kf))
+                  i (when kept (.indexOf kept " "))]
+              (if (and kept (pos? i) (= sig (.slice kept 0 i)) (= 64 (- (.-length kept) i 1)))
+                (.slice kept (inc i) (.-length kept))
+                (if-let [b (fs/read-text a)]
+                  (let [h (sha256-hex b)]
+                    (when (and sig kf (= sig (fs/stat-sig a)))   ; unchanged while it was read: keep it
+                      (let [tmp (str kf "." (fs/unique))]
+                        (when (and (fs/mkdirs (.slice kf 0 (.lastIndexOf kf "/"))) (fs/write-file tmp (str sig " " h)))
+                          (when-not (fs/rename tmp kf) (fs/unlink tmp)))))
+                    h)
+                  "absent")))))))
 
 (defn sha-line
   "`sha256sum < p` as the bash prints it: the hex, two spaces, `-`, a newline."

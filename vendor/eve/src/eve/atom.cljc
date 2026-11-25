@@ -826,6 +826,12 @@
   ;; (phase 3). The adapter's now-ms is the one clock on every host.
   (proc/now-ms))
 
+(def ^:dynamic *request-id*
+  "When bound to [client seq] (two i32s: the OPFS tier's follower server, applying a follower tab's compare-and-set),
+  the journaled commit a swap! wins carries it in its record (eve.jlog's request-id trailer), and anchors carry each
+  client's highest seq (applied-request-seq), so a request resent after the owner's tab went is applied once."
+  nil)
+
 (def ^:dynamic *flush-log*
   "When bound to an atom, each commit's wait on the log's watermark (jlog-commit!) conjs {:at <wall-ms> :ms
   <duration-ms>}. Bench/workload instrumentation only."
@@ -947,9 +953,27 @@
             pins (filterv (fn [off] (and (not (contains? mine off)) (alloc/desc-row sio off)))
                           (distinct (map u32 touches)))
             body (+ 24 (reduce + 0 (map (fn [off] (+ 16 (d/slab-size (alloc/decode-class-idx off)))) kept))
-                    (* 8 (count pins)))
+                    (* 8 (count pins)) (if *request-id* jlog/RID_BYTES 0))
             cnt (max 1 (quot (+ body (dec jlog/REC_MAX_BODY)) jlog/REC_MAX_BODY))]
         (if (> cnt (quot (:n log) 4)) :fallback {:cnt cnt :kept kept :pins pins})))))
+
+(defn- note-rid!
+  "A commit this process wrote carried request id [client seq]: the journal's table (once read: applied-request-seq)
+   takes it."
+  [journal [c q]]
+  (when-let [rids (:rids journal)]
+    (swap! rids (fn [m] (when m (assoc m c (max q (get m c q))))))))
+
+(defn- jlog-applied-seq
+  "The highest seq of CLIENT's requests the journaled domain DS applied (*request-id*), or nil: read from the log
+   (the newest anchor's table and the prefix after it) on first use, then kept by this process's commits — the
+   one process that writes request ids (the owner tab's follower server)."
+  [ds client]
+  (when-let [{:keys [rids log]} (:journal ds)]
+    (when (nil? @rids)
+      (reset! rids (let [[anchor & recs] (jlog/recovery-prefix log)]
+                     (if anchor (jlog/fold-rids anchor (jlog/logical recs)) {}))))
+    (get @rids client)))
 
 (defn- jlog-drop-pending!
   "Let go the old roots a batch's commits deferred (their records are durable now)."
@@ -967,11 +991,13 @@
   (let [{:keys [root-r sio journal]} ds
         delta {:slot slot :old old-ptr :new new-ptr
                :hash (mem/-load-i32 root-r (d/atom-slot-offset slot d/ATOM_SLOT_HASH_OFFSET))}
+        rid *request-id*
         body (if fallback?
-               (jlog/encode-commit-body delta nil nil)
+               (jlog/encode-commit-body delta nil nil rid)
                (let [[blocks pins] (jlog-redo sio (:kept plan) (:pins plan))]
-                 (jlog/encode-commit-body delta blocks pins)))
+                 (jlog/encode-commit-body delta blocks pins rid)))
         written? (jlog-write! ds seq (if fallback? jlog/K_NOREDO jlog/K_COMMIT) label body cnt)
+        _ (when rid (note-rid! journal rid))
         last-seq (i32/i32 (+ seq (dec cnt)))
         limit (:limit journal)
         boundary? (or (<= limit 1)
@@ -1027,25 +1053,29 @@
           anchor (jlog/read-record log a)
           recs (loop [s (i32/i32 (inc a)) acc []]
                  (if (== s seq) acc (recur (i32/i32 (inc s)) (conj acc (jlog/read-record log s)))))
-          [table label] (jlog/fold anchor (jlog/logical (remove nil? recs)))]
-      (when (jlog-write! ds seq jlog/K_ANCHOR label (jlog/encode-anchor-body table))
+          lrecs (jlog/logical (remove nil? recs))
+          [table label] (jlog/fold anchor lrecs)
+          rids (merge-with max (jlog/fold-rids anchor lrecs) (some-> (:rids (:journal ds)) deref))]
+      (when (jlog-write! ds seq jlog/K_ANCHOR label (jlog/encode-anchor-body table rids))
         (jlog-await! ds seq)
         (jlog/advance-anchor! log seq)))
     (jlog-drop-pending! ds)))
 
 (defn- jlog-anchor-fresh!
-  "Lay down a fresh ANCHOR of the root's table at the log's tail (a new log, or recovery's end): reserve, write,
-   force, advance. Run with no live writer (create, or under the recovery hold)."
-  [root-r log]
-  (let [{:keys [seq]} (jlog/reserve! log 0 0 (constantly false) d/HEARTBEAT_TIMEOUT_MS)
-        table (mem/-read-bytes root-r d/ATOM_TABLE_START jlog/TABLE_BYTES)]
-    (jlog/claim-seal! log seq 0)
-    (jlog/write-slot! log seq (jlog/encode-record seq jlog/K_ANCHOR (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET)
-                                                  (:nonce log) 0 (jlog/encode-anchor-body table)))
-    (jlog/release! log seq)
-    (jlog/force-through! log)
-    (jlog/advance-anchor! log seq)
-    seq))
+  "Lay down a fresh ANCHOR of the root's table (and RIDS, the request-id table recovery folded) at the log's tail (a
+   new log, or recovery's end): reserve, write, force, advance. Run with no live writer (create, or under the
+   recovery hold)."
+  ([root-r log] (jlog-anchor-fresh! root-r log nil))
+  ([root-r log rids]
+   (let [{:keys [seq]} (jlog/reserve! log 0 0 (constantly false) d/HEARTBEAT_TIMEOUT_MS)
+         table (mem/-read-bytes root-r d/ATOM_TABLE_START jlog/TABLE_BYTES)]
+     (jlog/claim-seal! log seq 0)
+     (jlog/write-slot! log seq (jlog/encode-record seq jlog/K_ANCHOR (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET)
+                                                   (:nonce log) 0 (jlog/encode-anchor-body table rids)))
+     (jlog/release! log seq)
+     (jlog/force-through! log)
+     (jlog/advance-anchor! log seq)
+     seq)))
 
 (defn- jlog-replay!
   "Recovery of a log (doc/jlog-redo-spec.md §6), under the recovery hold, no live writer: the newest anchor and
@@ -1084,7 +1114,7 @@
       ;; later recovery would read them as the prefix's continuation
       (jlog/void-from! log next)
       (jlog/rebuild-header! log next)
-      (jlog-anchor-fresh! root-r log)
+      (jlog-anchor-fresh! root-r log (when anchor (jlog/fold-rids anchor (jlog/logical recs))))
       (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET))))
 
 (defn- domain-live?
@@ -1210,7 +1240,9 @@
 (defn- jlog-open!
   "The jlog side of opening a domain. A creator — whose root went down under HOLD_RECOVERING (init-domain-root!) —
    lays the log down with its first ANCHOR, claims its slot, then lets the hold go. A joiner takes the recovery hold: a
-   live domain is joined as it stands; a domain no process holds is recovered (jlog-recover!). Answers {:log
+   live domain is joined as it stands; a domain no process holds is recovered (jlog-recover!) — and so is one whose
+   root this open read fresh from storage (eve.mem/fresh-region?: a browser's OPFS file no live worker holds), whatever
+   its heartbeats say. Answers {:log
    :slot-idx}."
   [root-r sio base-path create? opts]
   (if create?
@@ -1222,7 +1254,9 @@
         (mem/-store-i32! root-r d/ROOT_HOLD_OFFSET 0))
       {:log log :slot-idx slot-idx})
     (let [res (with-recovery-hold* root-r
-                (fn [] (if (domain-live? root-r) ::live (jlog-recover! root-r sio base-path opts))))]
+                (fn [] (if (and (not (mem/fresh-region? root-r)) (domain-live? root-r))
+                         ::live
+                         (jlog-recover! root-r sio base-path opts))))]
       (if (= ::live res)
         (let [path (jlog-path base-path)
               _ (when-not (proc/file-exists? path)
@@ -1238,8 +1272,10 @@
   "Create (create? true) or join the mmap domain at base-path. Returns the
    domain state. The process's slabs are this domain's from here on (CLJS
    slabs are module state: one mmap domain per process). A creator writes the
-   slabs, then the root, its magic last; a joiner opens the slabs only once
-   the magic is there."
+   slabs, then the root, its magic last; on storage no process maps (a fresh
+   root: eve.mem/fresh-region?, a browser's OPFS) it forces them, since a page
+   may die before its first commit's force, and a domain whose root never
+   reached the disk could not be opened again; a joiner opens the slabs only once the magic is there."
   [base-path {:keys [capacities lustre? create?] :as opts}]
   (when create? (proc/ensure-parent-dir! base-path))
   (let [root-r (region/open-mmap-region (str base-path ".root") ROOT_BYTES
@@ -1251,12 +1287,18 @@
         jlog? (:journal? opts)
         _ (when create? (init-domain-root! root-r (if jlog? HOLD_RECOVERING 0)))
         jl (when jlog? (jlog-open! root-r sio base-path create? opts))
+        _ (when (and create? (mem/fresh-region? root-r))
+            (alloc/sync-sio! sio)
+            (mem/sync-region! rmap-r)
+            (mem/sync-region! root-r))
         journal  (when jl
                    {:log     (:log jl)
                     :limit   (or (:journal-batch opts) 1)
                     :pending (clojure.core/atom 0)
                     ;; the old roots a batch's commits let go once their records are durable (jlog-commit!)
-                    :pending-drops (clojure.core/atom [])})
+                    :pending-drops (clojure.core/atom [])
+                    ;; the request-id table (applied-request-seq), read from the log on first use
+                    :rids (clojure.core/atom nil)})
         journal  (cond-> journal
                    (:journal-window-ms opts)
                    (assoc :window-ms (:journal-window-ms opts)
@@ -1714,7 +1756,9 @@
     (finally
       (unpin-epoch! ds))))
 
-(declare read-root-value)
+;; clojerl: a declare of a var already defined rebinds it to :__unbound__
+;; (measured), so on clje it is left out where the definition came first
+#?(:clje nil :default (declare read-root-value))
 
 (defn- view-deref
   "deref outside `$` (and outside a swap!), where views are built: the root
@@ -1917,7 +1961,7 @@
    f
    args
    exclusive?]
-  (swap-attempt-vals! ds ptr-off atom-slot-idx f args exclusive? false))
+  (swap-attempt-vals! ds ptr-off atom-slot-idx f args exclusive? false true))
 
 (defn- swap-attempt-vals!
   [ds
@@ -1926,7 +1970,8 @@
    f
    args
    exclusive?
-   want-vals?]
+   want-vals?
+   answer?]
   (let [root-r (:root-r ds) sio (:sio ds) durable-commits? (:durable-commits? ds) journal (:journal ds)
         pin-e (do (refresh-slabs! ds) (mem/-load-i32 root-r d/ROOT_EPOCH_OFFSET))]
     (pin-epoch! ds pin-e)
@@ -1962,7 +2007,9 @@
                             ;; model: what leaves an atom is flat), under this attempt's pin
                           (let [delivery (let [w? (or want-vals? (watched? ds atom-slot-idx))
                                                dv (when w? (deliver-value ds atom-slot-idx old-val))]
-                                           [dv dv (read-answer ds atom-slot-idx old-val (answer-epoch root-r pin-e ptr-off old-ptr))])]
+                                           (if (or w? answer?)
+                                             [dv dv (when answer? (read-answer ds atom-slot-idx old-val (answer-epoch root-r pin-e ptr-off old-ptr)))]
+                                             ::none))]
                               ;; nothing published: whatever f allocated on the way to the old value is held by nothing
                             (tally/free-unreached! sio (alloc/logged-allocs lsio))
                             (alloc/stop-logging! lsio)
@@ -2032,10 +2079,13 @@
                                   ;; [old new] flat when a watcher or swap-vals! reads them;
                                   ;; swap!'s answer (a view, or flat) for the new root always
                                 (let [w? (or want-vals? (watched? ds atom-slot-idx))
-                                      new-raw (read-root-value sio new-ptr)
-                                      delivery [(when w? (deliver-value ds atom-slot-idx old-val))
-                                                (when w? (deliver-value ds atom-slot-idx new-raw))
-                                                (read-answer ds atom-slot-idx new-raw (answer-epoch root-r pin-e ptr-off new-ptr))]]
+                                      need? (or w? answer?)
+                                      new-raw (when need? (read-root-value sio new-ptr))
+                                      delivery (if need?
+                                                 [(when w? (deliver-value ds atom-slot-idx old-val))
+                                                  (when w? (deliver-value ds atom-slot-idx new-raw))
+                                                  (when answer? (read-answer ds atom-slot-idx new-raw (answer-epoch root-r pin-e ptr-off new-ptr)))]
+                                                 ::none)]
                                   (alloc/stop-logging! lsio)
                                   [:ok new-val delivery]))
                               (let [offs (alloc/logged-allocs lsio)]
@@ -2080,18 +2130,21 @@
    callback that swaps cannot deadlock the domain. It answers the new value
    delivered flat under the attempt's pin (the value model: what leaves an
    atom is flat); with want-vals?, [old new], both delivered flat
-   (swap-vals!, reset-vals!)."
-  ([ds atom-slot-idx f args] (mmap-swap! ds atom-slot-idx f args false))
-  ([ds atom-slot-idx f args want-vals?]
+   (swap-vals!, reset-vals!). answer? (default true) builds that answer
+   (a view outside `$`); false is for a write whose caller does not keep
+   the answer, so no view pin is left for the host GC to end."
+  ([ds atom-slot-idx f args] (mmap-swap! ds atom-slot-idx f args false true))
+  ([ds atom-slot-idx f args want-vals?] (mmap-swap! ds atom-slot-idx f args want-vals? true))
+  ([ds atom-slot-idx f args want-vals? answer?]
   (let [ptr-off (d/atom-slot-offset atom-slot-idx d/ATOM_SLOT_PTR_OFFSET)]
     (loop [attempt 0]
       (when (>= attempt d/MAX_SWAP_RETRIES)
         (throw (ex-info "mmap-atom swap!: max retries exceeded" {:attempts attempt})))
       (let [[tag result delivery] (with-domain-write ds false
                                     (fn [exclusive?]
-                                      (let [r (if want-vals?
-                                                (swap-attempt-vals! ds ptr-off atom-slot-idx f args exclusive? true)
-                                                (swap-attempt! ds ptr-off atom-slot-idx f args exclusive?))]
+                                      (let [r (if (and (not want-vals?) answer?)
+                                                (swap-attempt! ds ptr-off atom-slot-idx f args exclusive?)
+                                                (swap-attempt-vals! ds ptr-off atom-slot-idx f args exclusive? want-vals? answer?))]
                                         (when (= :ok (first r))
                                           (try-flush-retires! ds))
                                         r)))]
@@ -2510,6 +2563,12 @@
         (swap! domain-cache assoc base-path d)
         d)))
 
+(defn applied-request-seq
+  "The highest seq of CLIENT's requests (*request-id*) the journaled DOMAIN (an MmapAtomDomain) applied, or nil:
+   what the newest anchor and the log after it say, kept by this process's commits after the first read."
+  [domain client]
+  (jlog-applied-seq (.-domain-state ^MmapAtomDomain domain) client))
+
 (defn join-atom-domain
   "Join an existing mmap domain at base-path (prefer persistent-atom-domain)."
   [base-path]
@@ -2642,7 +2701,7 @@
                          ;; every attempt overwrites: the committed one's counts
                          (vreset! got (if (some? have) have slot-idx))
                          (if (some? have) reg (ecore/assoc reg kw-str slot-idx))))
-                [])
+                [] false false)
     @got))
 
 (defn- read-registry [ds]
@@ -2663,11 +2722,11 @@
         ;; a redo log keeps the claim (the slot's CLAIMED pointer and name hash) durable before the slot is used
         _ (when (jlog? ds) (jlog-note-claim! ds mine))]
     (when (some? initial-val)
-      (mmap-swap! ds mine (constantly initial-val) []))
+      (mmap-swap! ds mine (constantly initial-val) [] false false))
     (let [slot (register-name! ds kw-str mine)]
       (when-not (== slot mine)
         ;; nil is the NIL root pointer: the slot is free again
-        (mmap-swap! ds mine (constantly nil) []))
+        (mmap-swap! ds mine (constantly nil) [] false false))
       (swap! (-registry-cache domain) assoc kw-str slot)
       (MmapAtom. ds slot))))
 
@@ -2887,7 +2946,7 @@
   (let [ds (open-heap-domain! opts)
         domain (MmapAtomDomain. ds (clojure.core/atom {}))]
     (alloc/init-domain-views!)
-    (mmap-swap! ds 0 (constantly initial-value) [])
+    (mmap-swap! ds 0 (constantly initial-value) [] false false)
     (create-atom-domain! domain initial-value)
     domain))
 

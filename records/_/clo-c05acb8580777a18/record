@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c05acb8580777a18
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:1432f8335eec95834791ba8b12a4f196a33d131ab2d26555e1b9628eab9f77b0 528
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:a61ba00303faed6c93d9a823c193d6f7103dfa99a6d199d3fccd1e51b9c2f9c4 300
 module clo-c05acb8580777a18 clo-c05acb8580777a18.wasm sha256:293ed85cb6095ea8780ce709e7c3935b7387630ff79b59fd0ebae018761c3ebe 590 kind=1 cid=clo-c05acb8580777a18 capc=3 argc=1 arity=68
 leaf clo-c05acb8580777a18 0 "eve.flat-io/elem-at"
 layout value collection

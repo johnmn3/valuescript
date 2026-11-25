@@ -96,7 +96,7 @@ vendor/eve/adapters/types/vs/src/eve/types.vs
 vendor/eve/src/eve/tally.cljc
 vendor/eve/src/eve/deftype/slab_runtime.cljc
 vendor/eve/src/eve/flat/source.cljc
-vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
+vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 vendor/eve/src/eve/net/bytes.cljc
 vendor/eve/src/eve/net/u64.cljc
@@ -120,6 +120,7 @@ vendor/eve/src/eve/rseq.cljc
 vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 vendor/eve/src/eve/digest.cljc
 vendor/eve/src/eve/vec.cljc
+vendor/eve/src/eve/bin.cljc
 vendor/eve/src/eve/map.cljc
 vendor/eve/src/eve/set.cljc
 vendor/eve/src/eve/list.cljc

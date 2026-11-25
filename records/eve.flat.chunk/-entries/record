@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/-entries
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:20ab93a630d040ed91b4fe20179ffc1b46941ff2b1e754b94fdc01202758864f 18
+span sha256:34872eeffa3139cf4aa4e495756cc67507e3d25c072ede45d0d9cc810f16c211 41
 module value value.wasm sha256:54f17390f7a3a47c0bc941b2425f6c2390d192c3eebf6e09bb894e9e44741050 475 kind=2
 module meta meta.wasm sha256:936ec7e738829ce0136d5245b007187df504ad0e65df77c94426fc038bbc9446 698 kind=0
 module fn fn.wasm sha256:d37e44f1c484c5bb676e87fd2fbe58da99664189e03d29dfb05f0f36b3aaf10f 520 kind=1 arity=65

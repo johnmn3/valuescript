@@ -1,0 +1,48 @@
+vs-record 1
+name eve.jlog/body-rid
+source vendor/eve/src/eve/jlog.cljc
+span sha256:dcfb7a807f60736c0b0626caf2ccdf88bf3be2d195ebee09e53389dfcc67e36e 480
+module meta meta.wasm sha256:5548ddc1c0917344970f06a4bdaef7d9609c8f801956b70da4f89b0863f90a4a 938 kind=0
+module fn fn.wasm sha256:4fc2bdb086f57b54106dbcc3d4bd1c0e68c0a0f5bead45da37ed2a13d1874010 13557 kind=1 arity=65
+leaf meta 0 "eve.jlog/body-rid"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-rid"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A COMMIT or NOREDO body's request id [client seq], or nil: its structure walked, no bytes copied."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "eve.jlog/RID_BYTES"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "=="
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-bor"
+leaf fn 10 "vs.core/num-uint"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "eve.jlog/RID_TAG"
+leaf fn 13 "identity"
+leaf fn 14 "vs.core/rt-scope-open-mark"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "vs.core/num-double"
+leaf fn 18 "vs.core/num-mul"
+inline eve.jlog/get-i32
+inline eve.jlog/rid-at
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

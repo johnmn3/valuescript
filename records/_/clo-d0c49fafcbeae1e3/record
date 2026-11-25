@@ -1,0 +1,17 @@
+vs-record 1
+name clo-d0c49fafcbeae1e3
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
+module clo-d0c49fafcbeae1e3 clo-d0c49fafcbeae1e3.wasm sha256:216ab040ad664736c98707085cf90ed5a4f0ef89ef97042ac2c02807c1a886ab 1082 kind=1 cid=clo-d0c49fafcbeae1e3 capc=1 argc=0 arity=65
+leaf clo-d0c49fafcbeae1e3 0 "seq"
+leaf clo-d0c49fafcbeae1e3 1 "first"
+leaf clo-d0c49fafcbeae1e3 2 "seq?"
+leaf clo-d0c49fafcbeae1e3 3 "seq-to-map-for-destructuring"
+leaf clo-d0c49fafcbeae1e3 4 "\x02:methods"
+leaf clo-d0c49fafcbeae1e3 5 "get"
+leaf clo-d0c49fafcbeae1e3 6 "clo-c4314436d3b462c1"
+leaf clo-d0c49fafcbeae1e3 7 "rest"
+leaf clo-d0c49fafcbeae1e3 8 "clo-0be0e95a57e97f53"
+leaf clo-d0c49fafcbeae1e3 9 "concat"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

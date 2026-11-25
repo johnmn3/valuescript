@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/host-bytes?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:ff36acbeaf29412a3a92ad86d1ec8b167676ce3986bc295a3335ec4b7be3ac66 995
+span sha256:46c29cec64238b4a04d78a8126d926fc3d1bf3022eb96592e08c313b9a156197 1374
 module meta meta.wasm sha256:b915a4636586bd1620a6a0e497e47ebe16ff8aecff071820cdf0e62e0e31ea0a 1139 kind=0
 module fn fn.wasm sha256:090d7096bf805625992f885f4242b344122b319c32397b2212e4589ab7cc61d7 1391 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/host-bytes?"

@@ -1,17 +1,27 @@
 vs-record 1
 name eve.flat-io/u16
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:974dea68d63fc4b64d7de584ad9c0bee9542c7aaca7cd3ae5021f9d163209153 2565
-order 1000000
-module fn fn.wasm sha256:63b7f3bfb522836ae3e2024c84caf5336824967bcc44d3a9547654082be196ea 4357 kind=1 arity=66
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-int"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "vs.core/num-ulong"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "vs.core/num-double"
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:7cb72ef5cbdf211cf2c9d5bbd7e547ae6959c4d4da15f083a4fd2ed2a55ba0a6 68
+module meta meta.wasm sha256:ba72c4b68acebfcc8bcd9c0e77f6730af10a9db47b63ae64e64f11b40c6a9e8a 721 kind=0
+module fn fn.wasm sha256:10fe6dfb9e5a8923be1d8aa90167d8a1a6ab498a048058a9efac139b78da16ee 1556 kind=1 arity=66
+leaf meta 0 "eve.flat-io/u16"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01u16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01i"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "binary-ubyte"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-inc"
+inline eve.flat-io/u8
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

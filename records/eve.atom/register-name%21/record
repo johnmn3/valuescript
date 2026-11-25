@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/register-name!
 source vendor/eve/src/eve/atom.cljc
-span sha256:67a5d58df0006d60d2c0cf1604122f84f5c30b51e92a8cc6bd034d35263cb5c0 770
+span sha256:63bde6f9dfbabc5e59a7b602d8fdfcb415b6ce5a8f560a186f3d6a0aadc62a57 782
 module meta meta.wasm sha256:4d28d7ba6a271c18708b360b9b1ee2f5a8117abed8b484010a4943701024b3b0 1159 kind=0
-module fn fn.wasm sha256:4cf0dc5539060fddba919885c79c984492bafdba8c1181a43d259b51603a396b 688 kind=1 arity=67
+module fn fn.wasm sha256:448d97255f45beead88c257abe105a69764b7ad8c04a699fc58e6f97c714e01c 696 kind=1 arity=67
 leaf meta 0 "eve.atom/register-name!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

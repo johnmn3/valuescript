@@ -1,8 +1,8 @@
 vs-record 1
 name eve.flat-io/tuple
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:1432f8335eec95834791ba8b12a4f196a33d131ab2d26555e1b9628eab9f77b0 528
-module meta meta.wasm sha256:3dff2cd0e40c164375223f870aa18e126b23c07c6763ee8ecc2712b67f89f3bf 1255 kind=0
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:a61ba00303faed6c93d9a823c193d6f7103dfa99a6d199d3fccd1e51b9c2f9c4 300
+module meta meta.wasm sha256:b843f96a01dd8f3af0e243cd7d916176e8ed98218bfba75b1a1badb8ca4bc979 1027 kind=0
 module fn fn.wasm sha256:5290ab8a6647b5a07cdcbbf215aa3d87459c0db7e93431df7942284fd472478c 679 kind=1 arity=68
 leaf meta 0 "eve.flat-io/tuple"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01tuple"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "The n elements of column kind kind (FORMAT-V1 \xc2\xa75: 1 u8 \xc2\xb7 2 i8 \xc2\xb7 4 i16 \xc2\xb7 5 u16\x0a   \xc2\xb7 6 i32 \xc2\xb7 7 u32 \xc2\xb7 8 f32 \xc2\xb7 9 f64 \xc2\xb7 10 i64 \xc2\xb7 11 u64) stored at data-off of\x0a   chunk c, as the host's persistent vector. On the JVM-class hosts an f32 is\x0a   a Float, an i64 and a u64 a long (a u64 past 2^63 reads as its two's\x0a   complement, as eve.flat.column reads kind 11); on ClojureScript an i64 /\x0a   u64 is a js/BigInt (the contract's i64)."
+leaf meta 9 "The n elements of column kind kind (FORMAT-V1 \xc2\xa75: 1 u8 \xc2\xb7 2 i8 \xc2\xb7 4 i16 \xc2\xb7 5 u16 \xc2\xb7 6 i32 \xc2\xb7 7 u32 \xc2\xb7 8 f32 \xc2\xb7 9 f64 \xc2\xb7\x0a   10 i64 \xc2\xb7 11 u64) stored at data-off of chunk c, as the host's persistent vector."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
 leaf meta 12 "\x01data-off"

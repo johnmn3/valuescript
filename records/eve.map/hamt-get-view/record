@@ -1,9 +1,9 @@
 vs-record 1
 name eve.map/hamt-get-view
 source vendor/eve/src/eve/map.cljc
-span sha256:b15a77f8138e461ba7318e10cdc282db5939ec634cacc45b8814a6268fb1b644 3328
+span sha256:e00dae16219d8fa6784fc2e7ae166c1fe49c83b03ce4a7a488ce08eb9047db17 3604
 module meta meta.wasm sha256:aca106c16c0774a21686adf93efbead99bddaa6472cd2eba52a64dbf44e692cf 1229 kind=0
-module fn fn.wasm sha256:fc6737116da46a9f314087fe9bd90cea192c29a4103053663a193b8d2e77e49d 147504 kind=1 arity=68
+module fn fn.wasm sha256:96ffe5dcd4aefee79f7af1c472969bab60d2ed37010d03b86d9447df4f36db2c 160812 kind=1 arity=68
 leaf meta 0 "eve.map/hamt-get-view"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -74,11 +74,16 @@ leaf fn 43 "eve.map/kv-pos-parts"
 leaf fn 44 "alength"
 leaf fn 45 "vs.core/num-lt"
 leaf fn 46 "vs.core/num-inc"
-leaf fn 47 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf fn 48 "vs.core/rt-ptab-call3"
-leaf fn 49 "eve.codec/eve-bytes->value"
-leaf fn 50 "eve.map/COLLISION_HEADER_SIZE"
-leaf fn 51 "vs.core/num-ge"
+leaf fn 47 "vs.core/num-ge"
+leaf fn 48 "eve.deftype-proto.alloc/node-u8"
+leaf fn 49 "eve.bin/Bin--vs-shape"
+leaf fn 50 "\x02:vs-lay-1414753326"
+leaf fn 51 "vs.core/rt-struct-alloc-t"
+leaf fn 52 "vs.core/rt-struct-set-mut"
+leaf fn 53 "eve.mem/IMemRegion--vs-t--read-bytes"
+leaf fn 54 "vs.core/rt-ptab-call3"
+leaf fn 55 "eve.codec/eve-bytes->value"
+leaf fn 56 "eve.map/COLLISION_HEADER_SIZE"
 inline eve.deftype-proto.alloc/node-view
 inline eve.deftype-proto.alloc/parts-bytes
 inline eve.deftype-proto.alloc/parts-bytes-equal?
@@ -87,6 +92,7 @@ inline eve.deftype-proto.alloc/parts-u8
 inline eve.hamt-util/get-index
 inline eve.hamt-util/has-bit?
 inline eve.hamt-util/node-bit
+inline eve.map/bin-at
 inline eve.map/bytes-length
 inline eve.map/deserialize-value-bytes
 inline eve.map/hashes-start-off

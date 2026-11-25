@@ -1,7 +1,7 @@
 vs-record 1
 name clo-e5b1dcb35db965ac
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:89c12ab6d4abaa1eea1df1169b0783c2b9ae4a68e63670ebf435afbcb9247cb2 844
+span sha256:490988b38c8a097daca24565f963cbc9411911c6b7989415dd4cb968792ec6ed 868
 module clo-e5b1dcb35db965ac clo-e5b1dcb35db965ac.wasm sha256:2a97e4733da75a0b7152e747952d20de8f45ec1e23dc7725e970347a203bc69b 630 kind=1 cid=clo-e5b1dcb35db965ac capc=0 argc=1 arity=65
 leaf clo-e5b1dcb35db965ac 0 "clo-9525a34fba0f56cd"
 leaf clo-e5b1dcb35db965ac 1 "clo-ddd9871f1f22c78f"

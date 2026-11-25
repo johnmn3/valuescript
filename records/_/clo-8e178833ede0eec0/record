@@ -1,7 +1,7 @@
 vs-record 1
 name clo-8e178833ede0eec0
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:6b6576f9eba08f70979c5ed8b008bf3b99f62059adeefdac70b5bf146b2556bf 3499
+span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 3523
 module clo-8e178833ede0eec0 clo-8e178833ede0eec0.wasm sha256:210c1e4023e9894cf078fa89266cf27171936c6bc305d2b518d2c78e11be7289 521 kind=1 cid=clo-8e178833ede0eec0 capc=2 argc=1 arity=67
 leaf clo-8e178833ede0eec0 0 "eve.flat.chunk/write-node!"
 layout value collection

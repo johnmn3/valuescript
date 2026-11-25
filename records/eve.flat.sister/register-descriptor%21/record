@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.sister/register-descriptor!
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:5b47c97137ba34df70c47b2d850a880311cf586e7c83bf2f44ffa0b567b1d830 898
+span sha256:b361b274b02574ba7ee3fa5dd6066e4143878c5d9ee18cb6bcab1881c0364fac 939
 module meta meta.wasm sha256:a272412521aeee91207edbb780aa95b90b05ff07cdd309dafa3b4e9f852f6788 1057 kind=0
 module fn fn.wasm sha256:4e78fdd0dfaff4a6a090ff58fcb08e1840b86896dd7a8e7fe0b7c26d59e3c609 1401 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/register-descriptor!"

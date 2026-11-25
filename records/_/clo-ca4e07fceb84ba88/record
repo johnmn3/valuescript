@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ca4e07fceb84ba88
+source vendor/eve/src/eve/atom.cljc
+span sha256:f79b165505f6ecc71b24b83044356264d0eab9ad05fe7d996150c8e4645e1cb4 12739
+module clo-ca4e07fceb84ba88 clo-ca4e07fceb84ba88.wasm sha256:7c2a36de638b4a0aba3d61cacfdd66df6baecb23939f9fe0ab1a55ac84cfed11 636 kind=1 cid=clo-ca4e07fceb84ba88 capc=1 argc=0 arity=65
+leaf clo-ca4e07fceb84ba88 0 "clo-7fd269e4c327d004"
+leaf clo-ca4e07fceb84ba88 1 "clo-dfe23119dfeddd24"
+leaf clo-ca4e07fceb84ba88 2 "try-runtime"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

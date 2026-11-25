@@ -3,6 +3,7 @@
   (:refer-clojure :exclude [defrecord])
   #?(:cljs (:require-macros [eve.record]))
   (:require [eve.host]
+            #?(:clje [eve.host :refer [unchecked-int]])
             [eve.core :as e]
             [eve.deftype]
             [eve.deftype.registry :as registry]
@@ -50,7 +51,7 @@
   ;; check, and no trial encode (the :else arm's codec/encode-key was most of
   ;; a basilisp parse-query, whose records hold keywords and symbols)
   (if (or (nil? x) (keyword? x) (symbol? x) (string? x) (boolean? x)
-          (int? x) (double? x))
+          (int? x) #?(:clje (float? x) :default (double? x)))
     x
     (assert-portable-walk! sio x path)))
 
@@ -132,9 +133,13 @@
 
 (defn lookup [r k not-found]
   (let [i (first (keep-indexed (fn [i key] (when (= key k) i)) (-declared-keys r)))]
-    (if (nil? i)
-      (binding [context/*slab-values* true] (e/get (-extras r) k not-found))
-      (nth (-record-values r) i))))
+    ;; Declared fields too: *slab-values* was only bound on the extmap path,
+    ;; so a host whose reader-of materializes host collections (glojure)
+    ;; returned a plain vector from (e/get p :y) (record-operations).
+    (binding [context/*slab-values* true]
+      (if (nil? i)
+        (e/get (-extras r) k not-found)
+        (nth (-record-values r) i)))))
 
 (defn contains-key? [r k]
   (or (boolean (some #(= k %) (-declared-keys r))) (e/contains? (-extras r) k)))
@@ -186,8 +191,8 @@
     (record? x) [:eve.record/value (type-key x)
                  (mapv canonical (-record-values x)) (canonical (-extras x))]
     (map? x) (into {} (map (fn [[k v]] [(canonical k) (canonical v)])) x)
-    (set? x) (into #{} (map canonical) x)
-    (sequential? x) (mapv canonical x)
+    (or (set? x) (eve.set/eve-hash-set? x)) (into #{} (map canonical) x)
+    (or (sequential? x) (eve.vec/eve-vector? x)) (mapv canonical x)
     :else x))
 
 (defn hash-record [r]

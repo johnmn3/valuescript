@@ -670,6 +670,39 @@
         (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
         (trim-cache-dir! root)))))
 
+;; THE REFUSAL KEPT: a mesh the build refused (no threads module from this builder's link) is refused again for the same
+;; program, switches and file stats, so THE DEFAULT MESH's fallback reads the refusal instead of compiling the program
+;; once more to learn it. MEASURED before (2026-11-25, 4-core box, CP20 tip, a warm `vs run` of a 2-form program): 1.0 s
+;; native against `bin/vs`'s 0.03 s — 0.73 s of it this compile, each run, before the run cache's hit (strace: the front
+;; busy with no exec from the mesh's getconf to `vs-aot --built`). An entry is the run-mesh key's directory holding
+;; `refused` (the reason) instead of a threads module; any changed input misses it, as a module's entry does.
+(defn- run-mesh-refused [ctx abs mlink host]
+  (when (run-mesh-cache-on? ctx)
+    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-fast-key ctx abs))]
+      (when (and (fs/file? (str d "/refused"))
+                 (when-let [sw (fs/read-text (str d "/switches"))]
+                   (run-switches-match? ctx sw (str " mesh-link=" mlink " host=" host)))
+                 (run-stats-hit? d))
+        (fs/read-text (str d "/refused"))))))
+
+(defn- run-mesh-refuse-put! [ctx abs mlink host why]
+  (when (run-mesh-cache-on? ctx)
+    (let [root (str (b/cache-home ctx) "/vs/run-mesh")
+          k (run-fast-key ctx abs)
+          tmp (str root "/.tmp." k "." (fs/unique))
+          dst (str root "/" k)
+          [ps ss] (run-paths-stats ctx abs)
+          sw (run-switches-current ctx abs (str " mesh-link=" mlink " host=" host))]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/write-file (str tmp "/refused") why)
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
+                 (fs/write-file (str tmp "/switches") sw))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
 (defn- mesh-exec [ctx host tw tn workers args fallback]
   (let [argv (mesh-host-argv ctx host tw workers args)]
     (if (and fallback (= host "embed"))
@@ -711,6 +744,8 @@
               mlink (if (or (= "0" (env ctx "VS_MESH_LINK")) (= "1" (env ctx "VS_MESH_TRANSFORM"))) "0" "1")]
           (if-let [hit (run-mesh-hit ctx abs mlink host)]
             (mesh-exec ctx host (:tw hit) (:tn hit) workers args fallback)
+            (if-let [why (when fallback (run-mesh-refused ctx abs mlink host))]
+              (one (str "the thread transform refused " file " (" why ")"))
             (with-scratch ctx "vs-mesh"
               (fn [t]
                 (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] mlink) (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
@@ -724,10 +759,13 @@
                     (let [why (if (= mlink "0")
                                 "VS_MESH_LINK=0 asks for the thread transform, wasm-threads/transform.py (Python), which the native front does not run"
                                 "this builder's link wrote no threads module, and the thread transform (wasm-threads/transform.py, Python) is not run natively")]
-                      (if fallback (one (str "the thread transform refused " file " (" why ")")) (die (str "mesh: " why) 1)))
+                      (if fallback
+                        (do (run-mesh-refuse-put! ctx abs mlink host why)
+                            (one (str "the thread transform refused " file " (" why ")")))
+                        (die (str "mesh: " why) 1)))
                     :else
                     (do (run-mesh-put! ctx abs mlink host tw tn)
-                        (mesh-exec ctx host tw tn workers args fallback))))))))))))
+                        (mesh-exec ctx host tw tn workers args fallback)))))))))))))
 (defn default-mesh
   "run_default_mesh: the run's workers (--workers, else VS_WORKERS, else the online CPUs, `getconf _NPROCESSORS_ONLN`)
    — more than one, no THE INLINER's run row (VS_INLINING, any word but 0) and no named wasmtime (WASMTIME_BIN) — run

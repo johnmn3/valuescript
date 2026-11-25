@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f4ca4e3fc58daa29
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-f4ca4e3fc58daa29 clo-f4ca4e3fc58daa29.wasm sha256:91993632fde5d33cc39e4459b182a61c2d1b5461505c4d4aecc485f6f3e74b45 485 kind=1 cid=clo-f4ca4e3fc58daa29 capc=0 argc=2 arity=66
 leaf clo-f4ca4e3fc58daa29 0 "eve.flat.chunk/disjoin-flat"
 layout value

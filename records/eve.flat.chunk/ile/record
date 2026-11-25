@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/ile
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:d991eee907907d4de3e9076b3853b517f1fb792592056ee6b27d797be7d3721f 142
+span sha256:702277a0f9d775e00f9c7d0f9ba2aa9945e4037210a72d862288d5ad67b41006 214
 order 1000000
 module fn fn.wasm sha256:b11b610a97b387f8c46851fa3b9c573265d23cbd75b53a1dd5fe9ef298208196 490 kind=1 arity=66
 leaf fn 0 "vs.core/num-le"

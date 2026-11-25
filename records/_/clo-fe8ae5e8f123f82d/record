@@ -1,7 +1,7 @@
 vs-record 1
 name clo-fe8ae5e8f123f82d
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-fe8ae5e8f123f82d clo-fe8ae5e8f123f82d.wasm sha256:6e6b74af9f90675e8da116ef8403bebd0d98ba3574d0813410ce28c37fc01ec7 494 kind=1 cid=clo-fe8ae5e8f123f82d capc=1 argc=1 arity=66
 leaf clo-fe8ae5e8f123f82d 0 "vs.core/num-equals"
 layout value

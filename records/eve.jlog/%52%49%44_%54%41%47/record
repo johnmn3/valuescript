@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/RID_TAG
+source vendor/eve/src/eve/jlog.cljc
+span sha256:4e360c765b443931c2cecf65f6c2963cb552592fd749e6b5a99860066d544738 32
+module value value.wasm sha256:22e7929a82c84400c73c56aa48a2d679b5d8ec68f4134deeba442d1082630940 458 kind=2
+module meta meta.wasm sha256:6bf3f6832927b9e3ca4a5d6f2f38648fd9ecfae342e9477805dd56da231a8101 678 kind=0
+leaf value 0 "eve.jlog/RID_TAG"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/RID_TAG"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01RID_TAG"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
