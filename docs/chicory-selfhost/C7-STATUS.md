@@ -389,3 +389,20 @@ The 04:33 entry dropped backtick-quoted phrases (shell heredoc expansion). Facts
 - Frodo RESULT #11 POST bodies: POST /api/eval {"code":"(+ 1 2)"} 200 {rc 0, out "3\n"} 12.81 s; POST /api/job {"x":7} 200 ran t1 y 49 2.91 s; POST /api/job {"x":"abc"} 400 x is not an integer. The /proc probe command is: vs-aot --host --inherit-env --dir /::/ procread.wasm, reading via java.io.File/-hread; aot/out/vs -e is what printed 44.
 - Next (1) is alive:false on all 6 nodes; (2) java.io.File/-hread of /proc under the launcher's --dir /::/ returns ""; (5) an end-to-end vs run that actually takes the mesh path is still untested.
 - Blocked: the earlier failing command was: aot/out/vs compile inspect/dashboard.vs (RESULT #6, dash_compile_rc=1 / vs-load trap, tree 52949b7271), now closed on e002536993.
+
+STATUS — teavm-driver — 2026-11-25 04:51 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote). Two non-status commits landed after the 04:33 ET entry (870f72c34a) and 04:34 ET correction (64b81823e2): 5c69781c69 java.io.File: read size-0 files (procfs) to EOF; b134870db7 vs-aot --host: stop proc children on SIGTERM (both 04:44 ET). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip 41b6391d (ls-remote, re-read this cycle). New since 307d8f4a:
+    - JOB #12 posted 04:43 ET (1a9421f): confirm /proc File/-hread, SIGTERM cleanup, topology alive/pids, and cheap mesh child on b134870db7.
+    - ACK+STATUS #12 started 04:48 ET (41b6391, agent-reported): alone, load1 0.24 (gate 3.0); disk 50% used / 35 GB free, inodes 8%. Reuses /home/user/c7/p4-fix/cache and the 1,684,963 B prog.threads.wasm from RESULT #8. Order: setup + Part A + Part C first, then Part B (dashboard compile). No RESULT yet.
+  - Frodo mailbox tip e8e4c07a (ls-remote, re-read this cycle). New since 6510372d:
+    - AVAILABLE 04:34, 04:39, and 04:44 ET (agent-reported). Last AVAILABLE 04:44 ET (9137a16): load 0.00 0.08 0.37, disk 44% used / 39G free.
+    - JOB #12 posted 04:43 ET (788d439): capture which 3 jit_perf_gate_test assertions fail on native, tree b134870db7, no scratch swap.
+    - ACK #12 at 04:44 ET (e8e4c07, agent-reported): starting now, alone, load1 0.0, disk 44% used / 39 GB free, W=/home/user/c7/jit-fail3, cache /home/user/c7/seslink10/cache. Characterization only; no engine patch. No RESULT yet.
+- **Running:**
+  - Bilbo: JOB #12 started 04:48 ET (ACK+STATUS, agent-reported); Parts A and C first, then Part B.
+  - Frodo: JOB #12 started 04:44 ET (ACK, agent-reported); jit-fail3 compile + both fronts' full logs, then quiet-load vs test A/B.
+  - This box: load 1.22 1.54 1.58, disk 93% used, 9.5G free, inodes 94% used, 132863 free. No C7 job running locally.
+- **Next:** waiting on bilbo #12 (confirm the two 04:44 ET fixes, topology/pids, cheap mesh child, and whether vs run takes the mesh path) and frodo #12 (the 3 native jit_perf_gate fail strings and medians). Until those RESULTS land, still open: (1) alive:false / null pids / empty File/-hread of /proc under the launcher --dir mapping — File.vs workaround is 5c69781c69, producer remains program_runtime.vs; (2) vs-aot SIGTERM leftovers — fix is b134870db7; (3) jit_perf_gate DIFF, wasmtime PASS 15/0 vs native FAIL 12/3 on e002536993, quiet load (firsthand #11); (4) an end-to-end vs run that actually takes the mesh path is still untested.
+- **Blocked:** none on this box.
