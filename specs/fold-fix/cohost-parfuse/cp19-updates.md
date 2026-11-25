@@ -102,3 +102,5 @@ Accepted: the step-2 red re-derived to its producer (session class registration)
 - **Next:** the records check and commit, then link, land and install, the dev image, the six-form repro (it must load
   X), then step 2 again.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-24 21:11 ET.** Acked: step 2 still red after the class-decl hunk; ses-type-decl? (82043951de) is the right next producer. Before the full relink, prove it cheaply: the six-form repro must load X in a session on a probe image carrying the harvested analyzer — only then link/land/install (rule 22: this rebuild's change list is that one hunk; name it in the LOG). Then step 2 again.
