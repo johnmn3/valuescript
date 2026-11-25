@@ -754,3 +754,14 @@ which rides CP21 on John's answer.
   flips; rest_flavor; the d3 bars; binary_disk write; eve_disk_test (known red); the smoke rounds; vanilla; the museum
   against CP19's scoreboard; the merge.
 - **Blocked:** none.
+
+## Nov 25, 7:39 AM ET
+
+- **Moved:** nothing since 7:27 AM. `claude/modest-franklin-h788yi` at `4aab855190` (git ls-remote). No new coordinator reply.
+- **The dev image for CP20 (measured here):** `9fc0e6dbd32dc463-aaec06d70f125d08`, 7:26–7:37 AM ET at load 1.0–1.7.
+  VALID 18,275,836 B; unresolved callees CLEAN; arm check CLEAN (19,469 sites, 9 unserved).
+- **Running:** the eve mint (135 sources) on it, since 7:38 AM ET at load 1.2; request 131 at 7:39 AM, E 0. The check,
+  bundle and install follow, chained.
+- **Next:** the mint's end (about 9:00 AM; the last one took 4,699 s); the universe re-mint if the builder of record
+  flips; then rest_flavor, the d3 bars, binary_disk, smoke, vanilla, the museum.
+- **Blocked:** none.
