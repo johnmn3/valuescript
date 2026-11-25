@@ -19457,7 +19457,7 @@
          (wasm/when (wasm/= tk 1313623875)   ;; IRLocal [slot]
            (wasm/set! b (ppblk 1313623875 1))
            (wasm/i32-store (wasm/+ b 24) (cl_rs (wasm/i32-load (wasm/+ x 24)) map))
-           (wasm/return b))
+           (wasm/return (cl_pos b x)))
          ;; IRQuote · IRLiteral
          ;; IRSymRef · IRVarRef
          (wasm/when (wasm/bit-or (wasm/bit-or (wasm/= tk 1313952800) (wasm/= tk 1313622356))   ;; IRNs
@@ -19471,18 +19471,18 @@
            (wasm/i32-store (wasm/+ b 24) (cl_cp (wasm/i32-load (wasm/+ x 24)) map))
            (wasm/i32-store (wasm/+ b 28) (cl_cp (wasm/i32-load (wasm/+ x 28)) map))
            (wasm/i32-store (wasm/+ b 32) (cl_meta (irunboxn (wasm/i32-load (wasm/+ x 32))) map))
-           (wasm/return b))
+           (wasm/return (cl_pos b x)))
          (wasm/when (wasm/= tk 1313030484)   ;; IRCatch [bindSlot body]
            (wasm/i32-store (wasm/+ b 24) (cl_rs (wasm/i32-load (wasm/+ x 24)) map))
            (wasm/i32-store (wasm/+ b 28) (cl_cp (wasm/i32-load (wasm/+ x 28)) map))
-           (wasm/return b))
+           (wasm/return (cl_pos b x)))
          (wasm/when (wasm/bit-or (wasm/= tk 1313752407) (wasm/= tk 1313097030))   ;; IRNew [classId args] · IRDef [nameId init meta]
            (wasm/i32-store (wasm/+ b 28) (cl_cp (wasm/i32-load (wasm/+ x 28)) map))
-           (wasm/return b))
+           (wasm/return (cl_pos b x)))
          (wasm/when (wasm/= tk 1313427028)   ;; IRInterop [kind target nameId args]
            (wasm/i32-store (wasm/+ b 28) (cl_cp (wasm/i32-load (wasm/+ x 28)) map))
            (wasm/i32-store (wasm/+ b 36) (cl_cp (wasm/i32-load (wasm/+ x 36)) map))
-           (wasm/return b))
+           (wasm/return (cl_pos b x)))
          ;; every other shape: its first 1-3 fields are refs / lists (IRCall · IRMap · IRSetBang · IRJsStar ·
          ;; IRLet · IRLetfn: 2 · IRIf · IRTry: 3 · IRDo · IRVector · IRSet · IRRecur · IRThrow · IRJsAwait: 1 ·
          ;; IRLoop: 2 refs + an i32n budget)
@@ -19495,7 +19495,7 @@
                (cl_cp (wasm/i32-load (wasm/+ (wasm/+ x 24) (wasm/shl i 2))) map))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br l)))
-         b))
+         (cl_pos b x)))
      ;; a PROGRAM CLOSURE LIFTED — [fn cid] -> IRDef [nameId = cid, init = the fn with its
      ;; captured slots PREPENDED to its params (IRLocal nodes, capture order = closedOver order = the
      ;; order w5-emit-mkclo pushes them) and every slot renumbered dense ($cl_cp: captures 0.., params
@@ -93043,6 +93043,20 @@
          (wasm/i32-store (wasm/+ h 28) 0)
          (wasm/i32-store h cls :offset 4)
          1))
+     ;; ── THE LIFTED CLOSURE'S POSITIONS (binary-native §7.4 item 8) — the module's last defn, so no function index moves.
+     ;; $clolift's $cl_cp copies every IR node of the closure's body into a fresh block (its slots renumbered), and the
+     ;; emitter's marks ($rtposenter) read each node's own record: the copies had none, so a lifted closure's module
+     ;; (`clo-…`) carried no `vs.pos`. MEASURED before (2026-11-25, bn-work/i7/clo.vs `(fn [x] (+ x n))`): no `clo-`
+     ;; section on any image; core's 98 `clo-` sections read a freed block's record at a reused address, and the
+     ;; lifetime-tied table (1666efc0a3) dropped them all. The copy takes the record of the node it copies, as the
+     ;; inliner's copy takes its call's ($srcinl); answers b
+     (wasm/defn- cl_pos [b x]
+       (wasm/let [r 0]
+         (wasm/when (wasm/zero? (loc_on)) (wasm/return b))
+         (wasm/when (wasm/zero? (irnode_p b)) (wasm/return b))
+         (wasm/set! r (lt_get x))
+         (wasm/when r (lt_put b r))
+         b))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

@@ -72,3 +72,23 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
    of any compile that is not rc 0. Whether `s1.clj`'s compile was decided served (its stderr says so) is the first
    thing to read: if neither A nor B served it, say so — then the A/B has no served row and this seat picks another
    program.
+
+## STATUS — 2026-11-25 11:00 ET — §7.4 item 8's producer; the 237 red's fix is on this branch only
+
+- CORRECTION: the previous entry's heading read 11:00 ET; it was written at 10:57 ET (the clock, `date`).
+- Moved: `binary-finish` `1ea5e5b77d` (ls-remote 10:58 ET) → this commit. §7.4 item 8 (a lifted closure's body is
+  never placed) re-derived to its producer by reading the source (not run): `$clolift` builds the lifted body with
+  `$cl_cp`, which copies every IR node into a fresh block, and the emitter's marks read each node's own record — the
+  copies have none, so a `clo-…` module gets no `vs.pos`. Fix written (program_runtime.vs, source only): `$cl_pos`, the
+  module's last defn, places each copy at its original's record, as `$srcinl` does for the inliner. UNPROVEN: it rides
+  the one K1 re-encode of program_runtime the merge already needs (rule 22: one build carries both); this box has no
+  wasmtime. `binary-native.md` §7.4 item 8 carries the reading and the proof the build must show.
+  The round trip's known red "mmap-atom: unknown root value type-id 237" (eve_disk_test): its producer and fix are
+  already on this branch — `a72f497915` (served stream: `shapes.vs` ends in `(ns user)`, in both `toolchain/served-stream`
+  and its `.vs` twin `src/vs/toolchain/served.vs`); the shapes ended in `(ns eve.atom)`, so the test runtime compiled as
+  `eve.atom` and its `(atom 0)` made an eve disk atom. It is on `binary-finish` only, not on
+  `claude/zealous-lamport-t99phl` — why CP20 still shows the red. Unmeasured after the fix: the round trip runs it.
+- Running: nothing (load1 0.25).
+- Next: JOB AB1 once its venue is answered; then the one K1 re-encode of program_runtime (merged source + `$cl_pos`),
+  the session harvest of jit_wasm / core, the eve-mint, the `:redef` dev image, the round trip.
+- Blocked: the 11:00 ET QUESTION (the dispatch venue) is open.

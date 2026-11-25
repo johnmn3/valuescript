@@ -974,6 +974,18 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    give the same closure different rows over byte-identical modules, and the lifetime-tied table (1666efc0a3) drops
    all of them. The producer is the closure lift: the nodes the closure's module is emitted from are made by no
    `vs-ir-node` / `rt-pos-link` put. Not re-derived further; `pos` is debug-only.
+   RE-DERIVED to its producer (2026-11-25 10:58 AM ET, read from the source at `1ea5e5b77d`): boot.vs `$clo_scan`
+   lifts each nested fn through program_runtime.vs `$clolift` and emits the result with `$e4_emit`, which does flush
+   the module's marks (`$srcflush`). But `$clolift` builds the lifted body with `$cl_cp`, which copies every IR node
+   into a fresh block (`ppblk` + `memory-copy`) to renumber its slots, and the emitter's marks (`$rtposenter`) read
+   each node's own record (`$lt_get`): the copies have none, so the `clo-…` module gets no `vs.pos`. The leaf shapes
+   (IRQuote, IRLiteral, IRSymRef, IRVarRef, IRNs) are returned as they are and keep theirs.
+   THE FIX (source only, UNPROVEN until the K1 re-encode it rides — the one program_runtime re-encode the integration
+   merge already needs): `$cl_pos [b x]`, the module's last defn (no function index moves), places the copy `b` at the
+   record of the node it copies (`$lt_put`, as the inliner's `$srcinl` does for its copy); `$cl_cp`'s six node-copy
+   returns (IRLocal, IRFn, IRCatch, IRNew / IRDef, IRInterop, the general shape) go through it. Its proof: a user
+   closure (`(fn [x] (+ x n))` with a capture) gets a `clo-` `vs.pos` section whose rows are the fn's own lines, and
+   core's `clo-` sections read the same rows on two builders over byte-identical modules.
 
 ### 7.5 Takeover (2026-11-25): this lane's dev image, and the named override
 
