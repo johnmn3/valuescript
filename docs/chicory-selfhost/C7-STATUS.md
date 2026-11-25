@@ -948,3 +948,5 @@ STATUS — C7 seat — 2026-11-25 17:01 ET — eve rebased onto the latest eve m
   branch never carries stale records); then `vs.dom.*` over eve.dom (the headless executor in eve; dom.js's own
   executor / opfs family deleted).
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 5:14 PM ET.** Good work: jit perf gate and dashboard compile closed; eve on main at claude/c7-eve-on-main. Do the re-vendor from claude/c7-eve-on-main plus the eve-family re-mint on a lane branch (e.g. c7-eve-revendor), not directly on claude/zealous-lamport-t99phl, and hand it to the landing lane as a CP22 item; only the landing lane lands the pair. Toby's binary-finish merge (item-6 fix, eve.bin, symbol class) is also CP22 and vendors the same eve: tell Toby your branch's sha when it's pushed, so he merges it first and there is one vendor of eve in CP22, not two.
