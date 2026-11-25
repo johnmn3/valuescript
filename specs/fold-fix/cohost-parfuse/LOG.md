@@ -4036,3 +4036,33 @@ eve re-vendor 8e46085 (re-apply 133dc5382e; closure edits per the 4:10 AM ET ent
 two ops (wasm/global-set, wasm/atomic-rmw-sub in src/vs/wasm/encode.vs, then records/vs.kernel.wasm.mesh by
 kernel-records); the session pin-leak patch (session-trip-unpin.patch, 1b6cfea142, reviewed against rule 12 first); the
 symbol class; the fold lane's handoff/ patches.
+
+## Nov 24–25, 5:46 PM–7:07 PM ET — CP19 steps 1–5 on a fresh box: 1, 3 (no bundle) and 5 green; step 2 RED; step 4 no verdict
+
+Branch `cp19` (from 69edad06a2), a fresh container: wasmtime 45.0.1 into ~/.local/bin, npm wabt 1.0.39 into
+~/.local/opt/wabt-1.0.39/bin (where the drivers look); the drivers' tree is now `$T` (a5115715f3; the landing agent's
+worktree is not on this box). Load 0.3–1.5 throughout.
+
+1. **Dev image — GREEN.** cp19-devimg.sh, key `cdacfd502aad9537-5f3a742172b3213c` (HEAD:records unchanged):
+   byform-link (redef) 626 s at load 1.4 (row 524 s, guard 1,048 s); byform VALID 18,209,550 B sha 93200f8f7e15b963;
+   UNRESOLVED-CALLEES sites 1,086 names 48 stale 0 CLEAN; ARM-CHECK sites 19,473 unserved 9 CLEAN.
+2. **Eve mint — RED, not committed over.** cp19-eve.sh: vs-embed built (--if-stale, libwasmtime 7a4f3bfb53620dea);
+   eve-mint 130 sources, 3,581 requests, 3,400 s at load ~1: session rc 0, V 3,793, **E 1**, `eve-mint: REFUSED`:
+   `E 2517 4037 5 … java.lang.IllegalArgumentException "No matching method wU8 found taking 1 args for class
+   eve.flat-io.Buf"` — request 2517 = the load of vendor/eve/src/eve/flat/chunk.cljc form 7, `(defn- off-at ^long [b
+   ^long i wide?] (if wide? (fio/u32 b i) (fio/u16 b i)))`, which calls no wU8 (IBuf, a definterface under :clj,
+   flat_io.cljc:256). Fresh image, fresh vs-embed, fresh mint dir: not stale state. The tree holds older eve.flat.chunk
+   records (1e32a56c90); the only 0-trap install under the `library` posture covered eve 1–75 and chunk.cljc is source
+   111 — whether CP19 or the posture is the cause is NOT isolated. No records check, bundle or install count followed.
+3. **rest_flavor — 38/38 without a bundle** (99 s): `HOST-TEST: session checks=38 pass=38 fail=0`; the two missing
+   checks are the `installed` scenario, which runs only with step 2's bundle.
+4. **Quick smoke — NO VERDICT.** Four sittings on this box swing by multiples (the compile cache dominates the wall):
+   first CP19 162 s (x514.84) vs CP18 70 s (x192.64); CP19 again 0.121 of that; both with VS_COMPILE_CACHE=0 back to
+   back (7:05 PM ET): delta **0.614**, nqueen 1.76, sudoku 1.19, bedcov 1.07, matmul 0.06; every answer True (bench/quick/
+   runs-quick-{cp18,cp19,cp19b,cp18nc,cp19nc}-2026-11-25.json). nqueen and sudoku want alternating rounds.
+5. **Vanilla — GREEN.** A new 500,000-row file (generate.js, unseeded, 6,850,410 B): cfast (4 workers, 8 ms) answer
+   hash 1c60cbb677b4f5d6; `bin/vs mesh specs/fold-fix/probes/vanilla_main.vs --workers 1` 88 s and `--workers 4`:
+   both 1c60cbb677b4f5d6 — 1w = 4w = cfast.
+
+Not merged into claude/zealous-lamport-t99phl: step 2 is red. Open: step 2's root cause (who: this lane or CP20's eve
+re-vendor); step 3's two `installed` checks wait on it; step 4's rounds. CP20 (d3-quota 271d44773f) not started.
