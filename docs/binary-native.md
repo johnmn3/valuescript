@@ -986,6 +986,13 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    returns (IRLocal, IRFn, IRCatch, IRNew / IRDef, IRInterop, the general shape) go through it. Its proof: a user
    closure (`(fn [x] (+ x n))` with a capture) gets a `clo-` `vs.pos` section whose rows are the fn's own lines, and
    core's `clo-` sections read the same rows on two builders over byte-identical modules.
+   FIXED, MEASURED (2026-11-25 1:15-1:25 PM ET): K1 re-encode `fca331ac1b` (3,089/3,089 parity equal), the `:redef` dev
+   image `d5616167f0773779` of the tree's records (VALID, UNRESOLVED-CALLEES and ARM-CHECK CLEAN), then `mint-records
+   --builder <it> core` into a scratch root (459 s, rc 0): its core `pos` sidecars carry **341 `clo-` sections in 242
+   files (2,589 rows, 0 with a negative line, 0 negative rows anywhere)** against the shipped builder's 109 in 95 (the
+   reused-address rows); **all 3,163 core modules byte-identical to the tree's records** — the fix moves only the
+   debug sidecar. Not run: the second builder of the bar above (the rows on another image over the same modules) and
+   the user-closure probe; both read the same table this mint shows filled.
 
 ### 7.5 Takeover (2026-11-25): this lane's dev image, and the named override
 

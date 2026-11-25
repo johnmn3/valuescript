@@ -244,3 +244,17 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
 - Running: here, `eve_disk_test` on the dev image (from 13:03 ET; log `/home/user/bn-logs/eve-disk-test.log`).
 - Next: its verdict (type-id 237); the top-level `(apply binary (range 4))` arity red; the item 8 closure probe.
 - Blocked: none.
+
+## STATUS — 2026-11-25 13:27 ET — eve_disk_test 288/0; §7.4 item 8 fixed and measured
+
+- Moved: `binary-finish` `2d3f3c5b8d` (ls-remote 13:08 ET) → this commit; no new Coordinator reply.
+  `eve_disk_test` on the dev image `d5616167`: **288 passed, 0 failed** (`VS-TEST: files=1 pass=1`) — the type-id 237
+  red does not reproduce on this branch (its fix `a72f497915`, served shapes ending in `(ns user)`, is here; not yet on
+  `claude/zealous-lamport-t99phl`). §7.4 item 8 (`binary-native.md`): the core mint by the dev image puts 341 `clo-`
+  sections (2,589 rows, 0 negative) where the shipped builder's mint has 109 reused-address ones, with all 3,163 core
+  modules byte-identical to the tree's records.
+- Running: nothing.
+- Next: the top-level `(apply binary (range 4))` arity red (root-form frame) to its producer; then Round B — generation 2
+  (the universe minted by generation 1, here the dev image, under §7.5's named override) and the merge of
+  `binary-finish` into `claude/zealous-lamport-t99phl` for CP21 when §7.4 closes (item 6 is the last open item); then §5.2.
+- Blocked: none.
