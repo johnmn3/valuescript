@@ -670,3 +670,12 @@ unit 2 (not CP19).
   - The eve_disk_test producer stays open with its trace, unless a reply says otherwise.
 - **Blocked:** none for unit 2's bar under the 6:11 rule. Open: `VS_TEST_TIMEOUT=600 bin/vs test
   test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
+
+## Nov 25, 6:54 AM ET
+
+- **Moved:** nothing since 6:44 AM. `claude/modest-franklin-h788yi` at `3442af6368` (git ls-remote). No new coordinator reply.
+- **Box:** restarted around 6:53 AM ET (`uptime` 0 min). Nothing lost: everything was pushed and nothing was running.
+- **Running:** none.
+- **Next:** CP20 unit 3, the session pin-leak patch (`1b6cfea142`, `session-trip-unpin.patch`): read and reviewed
+  against rule 12 first, then a change list. After it: the symbol class, the fold lane's handoff patches, CP20's landing.
+- **Blocked:** none. Open: eve_disk_test's known red (LOG "Nov 25, 6:43 AM ET").
