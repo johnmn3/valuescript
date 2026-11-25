@@ -956,3 +956,18 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** install kernel.wasm; re-encode the boot port (`tools/reenc.sh boot`); check stale 0; commit; link, land,
   install; the validation, including the pin-leak proof and C7's main_test and fs_arms.
 - **Blocked:** none.
+
+## Nov 25, 12:05 PM ET — CP21 landed
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `8f02e0d84d` (verified with `git ls-remote`): the CP21 pair, landed
+  over `1e9f67fba8`. Builder `e42c97f1484e4f05`, core `847bba23a99e7c34`, kernel `2832f96e4d543d8e`. linkstream 4 s;
+  byform-link 492 s, VALID, 17,805,585 B, unresolved callees CLEAN (1,084 sites); byform-land 246 s, SYMTAB-VERIFY OK
+  on both. SPEED-GATE ratio 0.98 against CP20's `9fc0e6dbd32dc463` (4.69 s vs 4.77 s) → PASS. The medians were
+  5.00 vs 4.81, so that is one to watch. Load 1.4–1.6. Re-run here.
+- **Running:** CP21's dev image (`/home/user/cp19-logs/r2/cp21-devimg.log`), started 12:03 PM ET at load 1.0.
+- **Next:** CP20's validation chain on CP21: the eve mint and install at 0 traps (plus the universe re-mint if the
+  builder of record flips); rest_flavor 40/40; the d3 bars; binary_disk write; vanilla 1w = 4w = cfast. Then the
+  pin-leak proofs (min-safe released at request end after a trip inside `swap!`; eve install, then a two-line defmacro
+  at the plain session's time), C7's main_test and fs_arms, the smoke against CP20, and the museum against
+  CP20-SCOREBOARD.md.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
