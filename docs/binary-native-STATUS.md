@@ -180,3 +180,22 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
   (the tip with the port reverted, one line), native `vs compile s1.clj`, `vs-aot --host` runs; plus the bash
   `VS_COMPILE_WINDOW_BYTES=1` route. Here: the round trip and the item 8 probe.
 - Blocked: none.
+
+## STATUS — 2026-11-25 12:47 ET
+
+- Moved: `binary-finish` `042c7c63cf` → `308543670f` (ls-remote 12:36 ET): **the eve family minted on the dev image —
+  `records.py check` definitions 17,582 · stale 0 · doubled 0** (eve-mint 11:22-12:35 ET, 136 sources, 3,934 requests,
+  0 E rows; minter `ae80684997551e97`). The merge's stale set is re-derived whole. JOB 5 (bn) posted to bilbo
+  (`lane-m/bilbo-mailbox` `10f826b3b2`): the A/B's served row at `308543670f`; ACKed 12:45 ET. No new Coordinator reply.
+- Round trip, first attempt (here): `binary_disk.vs` compiled on the SHIPPED pair (windowed, rc 0, 12:37-12:40 ET) and
+  its VS write run tripped `RUN-TRIP form 7190 … Wrong number of args (> 20)` — form 7190 is `(def big (bin-of …))`,
+  `(apply binary <200>)`. Re-derived: the shipped pair lacks §7.2.2's `prog-h-hof-applyrest` (in this tree's core records,
+  not in the shipped pair — a landing installs it); on the dev image `d5616167` `(apply binary …)` inside a defn answers
+  for a vector, a list and a range (5 each), and `str` / `distinct?` too. Not a product defect of this tree: the test
+  must run on a pair from this tree's records. NAMED, not fixed: on the dev image a TOP-LEVEL `(println (count (apply
+  binary (range 4))))` still throws "Wrong number of args (4)" (the root form's frame; inside a defn it answers) —
+  re-derived next to its producer.
+- Running: here, the round trip's compile again with `VALUESCRIPT_PATH` at the dev image (from 12:44 ET); bilbo JOB 5.
+- Next: the VS write → JVM read → JVM write → VS read hops, `cmp` + `=` at each; then the top-level apply's producer;
+  the item 8 probe.
+- Blocked: none.
