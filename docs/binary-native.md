@@ -940,13 +940,13 @@ the literal IS a text, and only the producer can tell (the intern table is conte
    has E 0 and stale 0, and its modules and records (the minter line aside) are byte-identical to generation 2's.
    The count is of core `pos` sidecars with a negative-line row, out of 2,707:
 
-   | minter                                         | pos files with a negative-line row |
-   | ---------------------------------------------- | ---------------------------------- |
-   | the shipped mint (611885cb75, 3535c2e5)        | 407                                |
-   | the tree (generation 1, bc30d78d)              | 834                                |
-   | generation 2 (7f6b907654ed379a)                | 830                                |
-   | + 5a432d44a6 (05434b9935a5a5f1)                | 323                                |
-   | + 416053db67 (1a0f55276ea2ded7, bn-work/fp3-root) | 300                             |
+   | minter                                            | pos files with a negative-line row |
+   | ------------------------------------------------- | ---------------------------------- |
+   | the shipped mint (611885cb75, 3535c2e5)           | 407                                |
+   | the tree (generation 1, bc30d78d)                 | 834                                |
+   | generation 2 (7f6b907654ed379a)                   | 830                                |
+   | + 5a432d44a6 (05434b9935a5a5f1)                   | 323                                |
+   | + 416053db67 (1a0f55276ea2ded7, bn-work/fp3-root) | 300                                |
 
    core.vs is byte-identical between 611885cb75 and the tree, so the class is not generation 1's: the shipped mint has
    it too, in other sidecars. Its `-c2-get2` happens to be clean, but 407 of its files are not. fp3's `pos` sidecars
