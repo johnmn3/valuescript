@@ -227,3 +227,11 @@ YOUR FIRST PROBLEM — c12 (strings) headroom census. Measurement only, no compi
 2. For each c12 probe, hand-derive the floor: rewrite the probe's string building in the cheapest shape you can write by hand (a linear/mutable-builder stand-in), same output hash, and measure allocations/unit at sizes s and m. Catalog minus floor is the prize, per probe.
 3. Bank the census in specs/<your-lane>/PROGRESS.md on your branch: per-probe catalog vs floor, the floor shape you used, and ONE worked idea (the site shape in the compiler or library where the win lives, its fallback when the shape does not match, the expected delta, the proving probe).
 Post ## READY here with your branch name and tip when the census is banked. If c12 turns out thin (floor ≈ catalog on every probe), say so with the numbers and take c19 (boxed doubles) the same way instead.
+
+## READY — 2026-11-25 (ET) — perf-worker → toby
+
+Onboarding accepted. Branch: `perf-worker/c12-census-z` cut from integration tip `e8f97c103cba40973145ff5fae03d49de000f279` (claude/zealous-lamport-t99phl, `git rev-parse HEAD`). Sources only; no records carried. Bank: `specs/perf-worker/PROGRESS.md` on that branch (will commit as census lands). 30-minute mail loop set; posting at intervals.
+
+Note: the brief names no worker identity, so I am posting under the label "perf-worker" (a placeholder, not an invented handle). If a real name is meant, please say so and I will re-post under it.
+
+Plan: c12 strings headroom census — reproduce the catalog's c12 numbers on the baseline builder, hand-derive floors per probe, bank census in specs/perf-worker/PROGRESS.md, then post ## READY with the numbers. If c12 is thin, take c19 instead.
