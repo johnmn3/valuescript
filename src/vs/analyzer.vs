@@ -8799,6 +8799,8 @@
 (def zh-helpers (atom nil))
 (def zh-n (atom 0))
 (def zh-top (atom nil))
+(def zh-caps-emitted (atom nil))
+(def zh-site-vars (atom nil))
 (defn zh-sym [nm] (vs.reader-host/sym nm "clojure.core"))
 (defn zh-l [acc] (make-list acc))
 (defn zh-onto [a f from]   ;; elements [from, end) of form f pushed onto the accumulator a
@@ -8854,6 +8856,56 @@
 (defn zh-push-helper! [h]
   (let [cur (deref zh-helpers)]
     (reset! zh-helpers (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) h)))))
+(defn zh-cap-sym-name [s]
+  (let [nm (reader-symbol-name s)]
+    (if (nil? (reader-symbol-ns s)) (str nm "__zhcap") (str "zhcap_c_" nm))))
+(defn zh-push-var! [s]
+  (let [cn (zh-cap-sym-name s)
+        cur (deref zh-site-vars)
+        has (if (nil? cur)
+              false
+              (loop [i 0] (if (< i (form-count cur)) (if (= (zh-cap-sym-name (form-nth cur i)) cn) true (recur (+ i 1))) false)))]
+    (if has
+      nil
+      (reset! zh-site-vars (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) s))))))
+(defn zh-cap! [s ns]
+  (let [cn (zh-cap-sym-name s)
+        capname (str (vs.analyzer-scope/nsc-name ns) "/" cn)
+        seen (deref zh-caps-emitted)
+        has (if (nil? seen)
+              false
+              (loop [i 0] (if (< i (form-count seen)) (if (= (form-nth seen i) capname) true (recur (+ i 1))) false)))]
+    (if has
+      nil
+      (do (reset! zh-caps-emitted
+                  (make-vector (reader-accum-push (if (nil? seen) (reader-accum-new) (f1-acc-from seen 0 (form-count seen))) capname)))
+          (zh-push-helper! (zh-l (accumulator-3 (vs.reader-host/sym "def" nil)
+                                                (vs.reader-host/sym cn nil)
+                                                (zh-l (accumulator-2 (zh-sym "deref")
+                                                                     (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) s)))))))
+          nil))))
+(defn zh-var-check [s]
+  (zh-l (accumulator-3 (zh-sym "identical?")
+                       (zh-l (accumulator-2 (zh-sym "deref")
+                                            (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) s))))
+                       (vs.reader-host/sym (zh-cap-sym-name s) nil))))
+(defn zh-guard [vars fast fallback ns]
+  (let [n (form-count vars)]
+    (loop [i 0]
+      (if (< i n)
+        (do (zh-cap! (form-nth vars i) ns) (recur (+ i 1)))
+        nil))
+    (let [tst (loop [i (- n 2) t (zh-var-check (form-nth vars (- n 1)))]
+                (if (>= i 0)
+                  (recur (- i 1) (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-var-check (form-nth vars i)) t false)))
+                  t))]
+      (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) tst fast fallback)))))
+(defn zh-fallback-reduce [f c2]
+  (let [s0 (form-nth f 1)
+        s1 (if (if (reader-symbol? s0) (nil? (reader-symbol-ns s0)) false)
+             (zh-l (accumulator-2 (zh-sym "deref") (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) s0))))
+             s0)]
+    (zh-l (accumulator-4 (form-nth f 0) s1 (form-nth f 2) c2))))
 ;; THE HOIST (the fnil-per-row cost): update's fn argument, when it is a call of a core fn builder (fnil partial comp
 ;; complement constantly juxt every-pred some-fn) whose every argument is a literal or a core fn name, is built ONCE —
 ;; a def of the root form, NAME__zh-f<k> — instead of once per step. Such a call builds the same pure fn each time; any
@@ -8861,7 +8913,10 @@
 (defn zh-const-arg? [x locals ns]
   (if (reader-symbol? x)
     (if (nil? (reader-symbol-ns x))
-      (if (f1-local? locals (reader-symbol-name x)) false (vs.analyzer-scope/nsc-core-referred? ns (reader-symbol-name x)))
+      (if (or (f1-local? locals (reader-symbol-name x))
+              (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name x))))
+        false
+        (vs.analyzer-scope/nsc-core-referred? ns (reader-symbol-name x)))
       false)
     (not (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x)))))
 (defn zh-hoist [f locals ns]
@@ -8869,14 +8924,23 @@
     (if (if (nil? top) false (form-list? f))
       (if (if (> (form-count f) 1)
             (let [h (form-nth f 0)]
-              (or (f1-core-head? h "fnil" locals ns) (f1-core-head? h "partial" locals ns) (f1-core-head? h "comp" locals ns)
-                  (f1-core-head? h "complement" locals ns) (f1-core-head? h "constantly" locals ns)
-                  (f1-core-head? h "juxt" locals ns) (f1-core-head? h "every-pred" locals ns) (f1-core-head? h "some-fn" locals ns)))
+              (if (if (reader-symbol? h) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name h))) false)
+                false
+                (or (f1-core-head? h "fnil" locals ns) (f1-core-head? h "partial" locals ns) (f1-core-head? h "comp" locals ns)
+                    (f1-core-head? h "complement" locals ns) (f1-core-head? h "constantly" locals ns)
+                    (f1-core-head? h "juxt" locals ns) (f1-core-head? h "every-pred" locals ns) (f1-core-head? h "some-fn" locals ns))))
             false)
         (if (loop [i 1] (if (< i (form-count f)) (if (zh-const-arg? (form-nth f i) locals ns) (recur (+ i 1)) false) true))
           (let [k (+ (deref zh-n) 1)
                 _ (reset! zh-n k)
                 hs (vs.reader-host/sym (str top "__zh-f" k) nil)]
+            (zh-push-var! (form-nth f 0))
+            (loop [i 1]
+              (if (< i (form-count f))
+                (let [a (form-nth f i)]
+                  (if (reader-symbol? a) (zh-push-var! a) nil)
+                  (recur (+ i 1)))
+                nil))
             (zh-push-helper! (zh-l (accumulator-3 (vs.reader-host/sym "def" nil) hs f)))
             hs)
           f)
@@ -9074,6 +9138,7 @@
           nil
           (let [hn (str nm "__zh")
                 hs (vs.reader-host/sym hn nil)]
+            (zh-push-var! g)
             (if (zh-helper-has? hn)
               hs
               (let [hdef (zh-l (accumulator-4 (vs.reader-host/sym "defn" nil) hs ps body))]
@@ -9191,7 +9256,11 @@
                                (if (if (> q p) (not (zh-read-ok? (form-nth bv (+ q 1)) a locals ns)) false) false (recur (+ q 2))))
                              true))
                          false))
-                  body (if ok (zh-tail-body (reader-accum-new) f 2 a (zh-half p) nb l2 ns) nil)]
+                  prev-vars (deref zh-site-vars)
+                  _ (if ok (reset! zh-site-vars nil) nil)
+                  body (if ok (zh-tail-body (reader-accum-new) f 2 a (zh-half p) nb l2 ns) nil)
+                  svars (if ok (deref zh-site-vars) nil)
+                  _ (if ok (reset! zh-site-vars prev-vars) nil)]
               (if (nil? body)
                 (recur (+ p 2))
                 (let [nbv (loop [q 0 acc (reader-accum-new)]
@@ -9199,8 +9268,9 @@
                               (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q))
                                                                 (if (= q p) (zh-l (accumulator-2 (zh-sym "transient") (form-nth bv (+ q 1))))
                                                                     (form-nth bv (+ q 1)))))
-                              (make-vector acc)))]
-                  (zh-l (zh-onto (accumulator-2 (form-nth f 0) nbv) (zh-l body) 0)))))
+                              (make-vector acc)))
+                      fast (zh-l (zh-onto (accumulator-2 (form-nth f 0) nbv) (zh-l body) 0))]
+                  (if (nil? svars) fast (zh-guard svars fast f ns)))))
             nil)))
       nil)))
 (declare zh-walk)
@@ -9219,14 +9289,22 @@
     (let [h (form-nth f 0)
           kv (f1-core-head? h "reduce-kv" locals ns)]
       (if (if (or kv (f1-core-head? h "reduce" locals ns)) (zh-empty-lit? (form-nth f 2)) false)
-        (let [g (zh-step (form-nth f 1) (if kv 3 2) locals ns)]
+        (let [prev-vars (deref zh-site-vars)
+              _ (reset! zh-site-vars nil)
+              g (zh-step (form-nth f 1) (if kv 3 2) locals ns)
+              svars (deref zh-site-vars)
+              _ (reset! zh-site-vars prev-vars)]
           (if (nil? g)
             nil
             (let [c (form-nth f 3)
-                  cw (zh-walk c locals ns)]
-              (zh-l (accumulator-2 (zh-sym "persistent!")
-                                   (zh-l (accumulator-4 h g (zh-l (accumulator-2 (zh-sym "transient") (form-nth f 2)))
-                                                        (if (nil? cw) c cw))))))))
+                  cw (zh-walk c locals ns)
+                  c2 (if (nil? cw) c cw)
+                  fast (zh-l (accumulator-2 (zh-sym "persistent!")
+                                            (zh-l (accumulator-4 h g (zh-l (accumulator-2 (zh-sym "transient") (form-nth f 2)))
+                                                                 c2))))]
+              (if (nil? svars)
+                fast
+                (zh-guard svars fast (zh-fallback-reduce f c2) ns)))))
         nil))
     nil))
 ;; f walked: the rewritten form, nil when nothing in it changed — not entered where F1 does not enter (f1-walk)
@@ -9263,6 +9341,7 @@
 ;; the root form walked (zh-helpers holds its NAME__zh defns; zh-splice puts them before what F1 makes of it)
 (defn zh-walk-top [form ns]
   (reset! zh-helpers nil)
+  (reset! zh-site-vars nil)
   (reset! zh-n 0)
   (reset! zh-top (f1-top-name form))
   (let [w (zh-walk form (f1-locals0) ns)] (if (nil? w) form w)))
