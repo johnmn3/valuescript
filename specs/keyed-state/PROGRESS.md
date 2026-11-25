@@ -655,3 +655,26 @@ emit-cache fragments poisoning later bakes). DISCRIMINATOR RUNNING:
 devimage23 = same records, same resident image, .work moved aside
 (~/ksr-work/work-purged-22). Valid => the .work state; fatal => swap the
 resident image back to the pre-18 backup and rebuild.
+
+## PRODUCER VERDICT — THE RESIDENT BAKE COMPILER — 2026-11-25 ~12:2x ET (successor seat 2)
+devimage24: LINK RC=0, byform VALID 18,623,996 B sha 1c5ab857a78ec6af —
+byte-identical to devlink18. The only input changed vs the four fatal
+builds: the resident compiler image at src/vs/kernel/wasm/valuescript.wasm.
+Under devlink18s own image (installed by this seat for the T19 compiles)
+the template bake emits the walk-dispatch trampoline with two handler
+bodies stubbed (function[5092]); under the CP18 baseline image
+a1e26109de831770 — the resident image throughout the predecessors whole
+devlink14-18 chain — the same records bake a valid template and reproduce
+devlink18 byte-for-byte. Verdict: image18 is a sound compiler for programs
+but cannot bake its own successors template; the self-bake break lives in
+the KSR-era analyzer compiling the templates dispatch defn. Not this lanes
+fix target (stream 1s compiler line owns it); the lanes operating rule,
+now proven: BAKE ONLY UNDER a1e26109 (or another known-good baker) —
+install a fresh devlink as resident only for windowed compiles, restore
+a1e26109 before any link. All earlier theories are closed: edits
+exonerated (control), mx= exonerated (bisect), records exonerated
+(byte-identical re-mint), .work exonerated (purge build still fataled).
+NEXT: re-apply the full decline-fix set to the scratch source, harvest19 +
+devimage25 under a1e26109, verification compiles, port, merge integration
+tip (eve-mint gate lifted per coordinator REPLY 11:11 ET), museum A/B on
+nested_state + fsm_scan.
