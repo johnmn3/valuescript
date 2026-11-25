@@ -571,3 +571,30 @@ again by take-last / take 5 — only its final pipeline is a
 last-use site), then the analyzer implementation: zh-spine sites
 in analyzer.vs under VS_ZH, with the fold fix's guard discipline
 (captured vars, original-form fallback).
+
+## 2026-11-25 ~02:20 ET — releasing-pipeline miniature extended: lazy_seq_deep shape proven at 500k and at the bar size 1M; seq_combinators walk attribution
+
+Hand-written releasing variants (same code as the fib miniature, base
+builder a1e26109, VS_F6=0, direct bin/vs run):
+
+- lazy_seq_deep shape (r-take over counter; r-partition-3-1 over
+  r-take over r-interleave of [(range) (cycle [7 11 13])], both walks
+  releasing): at n=500000 the result is [124999750000 93757124970],
+  byte-identical to the plain reference at the same size, final
+  live-bytes 4,003,621 (plain at 500k retains its webs; at 1M it dies).
+  At n=1000000 — the museum's dying size — it completes:
+  [499999500000 375014249964], live-bytes flat at ~3.99 MB through both
+  walks, final 4,003,621. Walk 1 checks exactly (sum 0..999999).
+  Cycle carriers are safe to release: a corrupted cycle would change
+  walk 2's sum loudly; it matches the plain computation at 500k and
+  the same code path runs at 1M.
+- seq_combinators shape with ONLY its final pipeline releasing
+  (r-count over r-distinct over r-map over the bound `tagged`; walks 1
+  and 3 plain): at n=500000 the result is [104168416654 1000 833338],
+  byte-identical to plain. Live-bytes: after walk 1 (plain) 1,375,409,477;
+  after walk 2 (releasing) 999,707,301 — the releasing walk added no
+  retention of its own. So seq_combinators' wall is walk 1's retention
+  (the inline count-of-take-of-map-over-range is a v1 site; the bound
+  `mixed` chain is re-read by take-last / take 5 and is NOT linear —
+  its retention is semantic, to be measured separately), not the
+  distinct/map pipeline.
