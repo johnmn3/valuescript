@@ -124,6 +124,8 @@
      (wasm/import kernel/tally_scope_open [])   ;; THE SESSION's units posture: every request a tally scope (ses_toss)
      (wasm/import kernel/bnd_n [])   ;; THE SESSION: the per-thread binding stack's depth (bnd.vs), unwound at a request's end (ses_unbind)
      (wasm/import kernel/bnd_pop_frame [])
+     (wasm/import kernel/retire_thread_unpin_all [:i32])   ;; THE SESSION: the ring pins a trip left, released at a request's end (ses_unpin)
+     (wasm/import kernel/tally_pins_reset [])
      (wasm/import kernel/tally_scope_toss [:i32])
      (wasm/import kernel/tally_scope_current [])   ;; L24: the link's receipts name the thread's open scope (S rows)
      (wasm/import kernel/tally_hold [:i32])   ;; the session holds what it keeps of a request (ses_keep)
@@ -14467,6 +14469,21 @@
              (wasm/br-if d (wasm/zero? n))
              (wasm/br-if d (wasm/>=u (kernel/bnd_pop_frame) n))
              (wasm/br l)))))
+     ;; a request's end: the epoch pins the request left on this thread released (kernel retire.vs, THIS THREAD'S OPEN PINS)
+     ;; and the writer-pin count cleared (tally.vs tally_pins_reset). Every pin a request's protocol takes is ended inside
+     ;; the request but a trip's: a TRIP skips every finally (core.vs prog-h-state-pinned-apply, "rt-try0 lets a trip go
+     ;; on"), so a swap! whose fn tripped kept its ring slot counted for the rest of the session — min-safe stuck there, no
+     ;; flush frees, the zero queue past TALLY_ZQ_CAP / 2 and every materialized toss walking it. MEASURED before (probe
+     ;; image 68fdc768, the loader-flavor eve bundle, `session lazy macros`; 2026-11-24): after `inst` (395 tripped
+     ;; statements) min-safe 85,073 vs current 101,825, queue 87,518; `(ns …)` 17 s, a one-line def 71 s, a two-line
+     ;; defmacro 181 s, each compile slower than the last (THE EVE COMPILE WALL); with no install 0.01 / 0.11 / 0.22 s.
+     ;; MEASURED with the release emulated by a program form after the install (rt-epoch-end at min-safe until it is the
+     ;; current epoch: 385 pins ended, queue 122,561 -> 2, 1.5 s): the defmacros 0.26 s each, a def 0.11 s — the plain
+     ;; session's times.
+     ;; The session holds no pin between requests (ses_pub and ses_ckout end theirs), so what is open here is a trip's.
+     (wasm/defn- ses_unpin {:return :none} []
+       (wasm/drop (kernel/retire_thread_unpin_all 0))
+       (wasm/drop (kernel/tally_pins_reset)))
      ;; a request's end under `units`: its scope (ss+1476, opened at the request's start) tossed — the U row's counters
      ;; count the tosses (ss+1480) and the blocks they freed (ss+1484)
      (wasm/defn- ses_toss {:return :none} [ss]
@@ -16450,6 +16467,7 @@
                (wasm/when units (wasm/drop (kernel/tally_quiet_end)))
                (wasm/when (wasm/bit-and exec (wasm/zero? macros)) (ses_exec stg ss id (wasm/i32-load ss :offset 1496)))
                (ses_unbind)   ;; the frames the request left (a trip's, a hand-written push) end with it
+               (ses_unpin)    ;; and the epoch pins a trip left
                (wasm/when units   ;; what the request made that the session keeps, held; the rest tossed
                  (ses_keep stg ss got)
                  (wasm/when (wasm/i32-load ss :offset 1488) (ses_lcen ss id))
@@ -16490,6 +16508,7 @@
                (wasm/when units (wasm/drop (kernel/tally_quiet_end)))
                (wasm/when (wasm/bit-and exec (wasm/zero? macros)) (ses_exec stg ss id got))
                (ses_unbind)   ;; the frames the request left (a trip's, a hand-written push) end with it
+               (ses_unpin)    ;; and the epoch pins a trip left
                (wasm/when units   ;; what the request made that the session keeps, held; the rest tossed
                  (ses_keep stg ss got)
                  (wasm/when (wasm/i32-load ss :offset 1488) (ses_lcen ss id))
@@ -16530,6 +16549,8 @@
                      (ses_exm stg ss 1)
                      (ses_exec stg ss id r)
                      (ses_exm stg ss 0))))
+               (ses_unbind)   ;; what the bundle's tripped forms left, as a load's request end
+               (ses_unpin)
                (ses_pub stg ss)
                (wasm/br L))
              ;; "stat": forms · errors · records · pages · modules — after, in the units posture, a U row: the scopes'

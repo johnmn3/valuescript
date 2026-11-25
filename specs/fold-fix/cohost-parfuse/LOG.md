@@ -4569,3 +4569,127 @@ pair's, whose gate read 1.04 at 2:42 AM: the same bytes, so that was run-to-run 
 - the symbol class when the binary lane merges it into zealous.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 25, 11:41 AM ET — CP21, CHANGE LIST FROZEN (the pin-leak patch with D1's ruling; C7's size-0 read fix)
+
+The pair being replaced is CP20's: builder `9fc0e6dbd32dc463`, core `c62b6bb0574cd91f`. The base is `bc3eca15f1`:
+claude/zealous-lamport-t99phl `819d0c8876` merged in, `records.py check` stale 0.
+
+**Carried:**
+
+1. **The pin-leak patch,** `specs/fold-fix/cohost-parfuse/session-trip-unpin.patch` (`1b6cfea142`): `git apply`
+   clean on this tree; boot.vs, retire.vs and tally.vs are unchanged since CP19's pair.
+   - With it, **John's D1 ruling** (coordinator, 9:37 AM ET) written into docs/memory-model.md beside rule 12's clause
+     (d).
+2. **C7's program_runtime.vs size-0 read fix,** `585e5b906`: source and re-encoded port records, already in this tree
+   through zealous.
+
+**Not carried:** the symbol class. It is not in zealous yet; it rides the landing after it reaches zealous.
+
+**The build (one build, rule 22):**
+
+- **(a) The kernel leg** (retire.vs and tally.vs are kernel.wasm sources):
+  `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild <wat> 160`, then `wat2wasm --enable-threads --enable-exceptions
+  --enable-multi-memory`. The census must show `ks_lowered` and the new exports `retire_thread_unpin_all` and
+  `tally_pins_reset`. Then `kernel.wasm` is installed. The price row `kernel-rebuild` is 1,236 s.
+- **(b) The boot port re-encoded** (boot.vs's `ses_unpin`): `tools/reenc.sh boot vs.kernel.wasm.boot` (census k1,
+  dsl-emit, kernel-encode-parity, kernel-records); `records/vs.kernel.wasm.boot` replaced.
+- **(c)** `records.py check` stale 0, then commit.
+- **(d)** `land-cp18.sh` link, landbuild and install (the SPEED-GATE against CP20). No mailbox commit while the link or
+  the land runs.
+
+**Validation:**
+
+- CP20's chain: the dev image; the eve mint and install at 0 traps, plus the universe re-mint if the builder of record
+  flips; rest_flavor; the d3 bars; binary_disk; vanilla; eve_disk_test (known red); the smoke against CP20; the museum
+  against CP20-SCOREBOARD.md.
+- The pin-leak patch's own proof:
+  - a session with one trip inside a `swap!` fn: min-safe released at the request's end;
+  - eve's install then a two-line defmacro, at the plain session's time (0.26 s, not 181 s; the patch's commit,
+    agent-reported).
+- C7's own tests: main_test and fs_arms.
+
+## Nov 25, 4:04 PM ET — CP21 LANDED on pair `e42c97f1484e4f05`: the pin-leak patch and C7's size-0 read fix
+
+**The pair:** builder `e42c97f1484e4f05`, core `847bba23a99e7c34` (`8f02e0d84d`), kernel `2832f96e4d543d8e`, runtime
+`cba89232d69736b6` (unchanged). It supersedes CP20's `9fc0e6dbd32dc463`. It carries the frozen list (11:41 AM entry
+above, "CP21, CHANGE LIST FROZEN"):
+
+- the pin-leak patch, with John's D1 ruling in docs/memory-model.md (`5cb227a153`);
+- C7's program_runtime.vs size-0 read fix (`585e5b906`).
+
+The symbol class is not carried; it is still not in zealous.
+
+**The build (all measured here):**
+
+- **The kernel leg,** 11:42–11:46 AM ET:
+  - kernel-rebuild took **258 s** (1,820 function bodies, 12 windows). The price row `kernel-rebuild` is 1,236 s.
+  - wat2wasm made 404,545 B, `2832f96e4d543d8e`.
+  - The census exports `ks_lowered`, `retire_thread_unpin_all` and `tally_pins_reset`.
+  - kernel.wasm was installed in `227cdbd98e`.
+- **The boot port re-encoded:** KERNEL-ENCODE-PARITY 482/482 equal; kernel-records 483, one new (`ses_unpin`).
+  records.py check stale 0. Commit `1e9f67fba8`.
+- **The landing,** 11:49 AM–12:01 PM ET:
+  - linkstream 4 s;
+  - byform-link 492 s, VALID, 17,805,585 B; unresolved callees CLEAN;
+  - byform-land 246 s, SYMTAB-VERIFY OK on both;
+  - **SPEED-GATE 4.69 s against CP20's 4.77 s, ratio 0.98, PASS.**
+
+**The change's tests:**
+
+- **The pin-leak fix, proven against CP20.** A plain session (`session lazy macros`) runs
+  `(declare g) (def a (atom 0)) (def z (swap! a (fn [x] (g x))))`, then probes. Both images give E 1 on the swap. The
+  probes read current · min-safe · readers at min-safe:
+
+  | image | after the trip | one request later |
+  | --- | --- | --- |
+  | CP21 | 11026 · 11026 · 0 | 11321 · 11321 · 0 |
+  | CP20 | 11018 · 10848 · 1 | 11287 · 10848 · 1 |
+
+  On CP20, min-safe stays stuck at the trip's epoch.
+- **The defmacros after eve's install** (analyze + ir + emit):
+
+  | defmacro | CP21, after the install | CP21, plain session | CP20, after the install |
+  | --- | --- | --- | --- |
+  | m1 | 0.127 s | 0.148 s | 0.156 s |
+  | m2 | 0.152 s | 0.178 s | 0.165 s |
+
+  Both installs trip nothing (ran-trapped 0, min-safe = current after them), so the 181 s wall the patch's commit
+  measured no longer reproduces on either pair. The plain trip above is the proof.
+- **C7's tests:** pkt_a6b_fs_arms_test passes 1.
+  - main_test read 216 passed and 1 failed, `FAIL (= 19 21)`, the `default-libs` count on the app fixture.
+  - Re-derived: the test's oracle, scripts/vs-wasm-leg's `default_libs`, answers 21 on this tree. Eve's re-vendor
+    (`97093d7f30`, CP20) put `eve/fsync.cljc` and `eve/fast_proto.cljc` on vs.eve-disk's chain, and vs.main answers
+    the same.
+  - The expectation was corrected in `32f223191e`; main_test now passes 1/1.
+
+**Also run** (CP20's chain, before John's 4:02 PM ruling below):
+
+- **The dev image** `e42c97f1484e4f05-4b6513426b6e2b0e`: VALID; unresolved callees and the arm check CLEAN.
+- **The eve mint** (135 sources): `session rc 0 · 4280 s · V 3996 · E 0`.
+  - Its check read stale 6,965: the builder of record flipped.
+  - The universe re-mint by `e42c97f1484e4f05` took 396.9 s, every file E 0.
+  - The check then read stale 0 · doubled 0. Every record changed only its minter line; the rest of the diff is 445
+    pos files. Commit `e424e5746b`.
+- **Bundle** 32,966,060 B, installed alone: L 8,872, ran-trapped 0, E 0.
+- **rest_flavor** 40/40.
+- **The d3 bars:** `d3q` 18,080 / 17,568 / 17,280 / 17,248 B, the same as CP20. tatwd_d3_bars, u2_kernel_rows, u3_view
+  and d2_stream_alloc each pass 1.
+- **binary_disk write:** ok 18, fails 0.
+- **Vanilla:** 1w = 4w = `1c60cbb677b4f5d6`.
+- **eve_disk_test:** the known red.
+- **The smoke** against CP20's pair, 4 alternating rounds, every answer agreeing, warm rounds 2–4:
+  - nqueen 0.98 / 1.03 / 0.98;
+  - sudoku 1.07 / 1.05 / 0.96;
+  - matmul 84–123 ms on both.
+
+  Neutral.
+- **The museum,** stopped at John's word (below) after 107 rows at workers 1. Every hash is yes but `reduce_kv m`,
+  `fib_lazy m` and `seq_combinators m`, all rc 134 and all in CP19's and CP20's red set. `keep_mapcat_remove` reads
+  54.69 / 55.29 allocations per unit, unchanged from CP20. No workers-4 run, no comparison, no scoreboard.
+
+**The ruling** (coordinator, 4:02 PM ET, relaying John): *"just land. Stop the museum."* The museum is not a landing step
+(procedure.md §3). From here on a landing is the build, the change's named tests and the merge; museum measurement
+belongs to the perf lane.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`. The symbol class rides the landing after it reaches zealous.

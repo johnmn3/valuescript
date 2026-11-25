@@ -6,4 +6,4 @@ module clo-5a6f4f3d069f5c31 clo-5a6f4f3d069f5c31.wasm sha256:4f04229a17d36785e0c
 leaf clo-5a6f4f3d069f5c31 0 "clo-9bf0a9b31750791b"
 leaf clo-5a6f4f3d069f5c31 1 "some"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

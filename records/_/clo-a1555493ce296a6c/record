@@ -5,4 +5,4 @@ span sha256:cd7e72c7507303c49d7c9301504669235eff17a66b9323c5108a751ec6c6c49c 196
 module clo-a1555493ce296a6c clo-a1555493ce296a6c.wasm sha256:2059f905dab325ac0ca0a3a4351a42b397a0cf7251d3ecb68a4f11b4debc7561 519 kind=1 cid=clo-a1555493ce296a6c capc=0 argc=3 arity=67
 leaf clo-a1555493ce296a6c 0 "vs.core/rt-kvmap-own"
 layout value collection
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -19,8 +19,6 @@ b0+852 2 11 49 11 66
 b0+942 2 11 46 11 69
 b0+952 2 11 5 11 103 and
 b0+1044 2 11 76 11 101 vs.analyzer/scope-local
-b0+1054 2 -29 44 -29 68
-b0+1201 2 11 76 11 101 vs.analyzer/scope-local
 b0+1317 2 11 70 11 102
 b0+1376 2 11 5 11 103 and
 b0+1471 2 2 3 52 15 cond
@@ -44,9 +42,11 @@ b0+2010 2 14 50 14 82
 b0+2026 2 14 64 14 81
 b0+2058 2 14 50 14 82
 b0+2074 2 14 5 14 116 and
+b0+2076 2 -15 59 -15 76
 b0+2166 2 14 89 14 114 vs.analyzer/scope-local
 b0+2439 2 14 83 14 115
-b0+2498 2 14 5 14 116 and
+b0+2498 2 -15 59 -15 76
+b0+2502 2 14 5 14 116 and
 b0+2598 2 2 3 52 15 cond
 b0+2600 2 15 41 15 58
 b0+2632 2 15 24 15 59
@@ -62,8 +62,7 @@ b0+2792 2 16 5 16 119 and
 b0+2886 2 16 65 16 82
 b0+2976 2 16 62 16 85
 b0+2986 2 16 5 16 119 and
-b0+3080 2 -14 37 -14 112 vs.analyzer/accumulator-3
-b0+3088 2 16 92 16 117 vs.analyzer/scope-local
+b0+3080 2 16 92 16 117 vs.analyzer/scope-local
 b0+3353 2 16 86 16 118
 b0+3412 2 16 5 16 119 and
 b0+3508 2 2 3 52 15 cond
@@ -71,7 +70,7 @@ b0+3510 2 17 15 17 32
 b0+3542 2 20 15 20 73 and
 b0+3545 2 18 15 18 38
 b0+3640 2 18 9 23 25 cond
-b0+3642 2 -14 90 -14 111 vs.analyzer/cljs-sym
+b0+3642 2 19 43 19 71 vs.analyzer/cljs-sym
 b0+3650 2 -18 75 -18 96 vs.analyzer/accumulator-3
 b0+3652 2 19 72 19 94
 b0+3659 2 -18 75 -18 96 vs.analyzer/accumulator-3
@@ -101,6 +100,8 @@ b0+4267 2 24 5 25 93 and
 b0+4361 2 24 33 24 50
 b0+4451 2 24 30 24 53
 b0+4461 2 24 5 25 93 and
+b0+4464 2 -35 28 -35 54
+b0+4553 2 24 5 25 93 and
 b0+4555 2 24 70 24 87
 b0+4587 2 24 54 24 88
 b0+4603 2 24 70 24 87
@@ -136,8 +137,6 @@ b0+6456 2 27 5 29 47 and
 b0+6550 2 27 33 27 50
 b0+6640 2 27 30 27 53
 b0+6650 2 27 5 29 47 and
-b0+6653 2 -7 52 -7 76 vs.analyzer/cljs-sym
-b0+6742 2 27 5 29 47 and
 b0+6744 2 27 70 27 87
 b0+6776 2 27 54 27 88
 b0+6792 2 27 70 27 87
@@ -170,6 +169,8 @@ b0+7803 2 31 81 31 119
 b0+7806 2 31 65 31 122
 b0+7814 2 31 54 31 123 vs.analyzer/cljs-dots
 b0+8510 2 31 33 31 124 vs.analyzer/cljs-strings-vector
+b0+8688 2 -16 18 -16 25
+b0+8704 2 31 33 31 124 vs.analyzer/cljs-strings-vector
 b0+8706 2 30 18 31 125 vs.analyzer/accumulator-2
 b0+8724 2 30 7 31 126
 b0+8728 2 -16 9 -13 59
@@ -179,8 +180,6 @@ b0+8831 2 32 33 32 50
 b0+8921 2 32 30 32 53
 b0+8931 2 32 5 32 91 and
 b0+9025 2 32 60 32 89 vs.analyzer/scope-local
-b0+9189 2 -9 98 -9 134
-b0+9297 2 32 60 32 89 vs.analyzer/scope-local
 b0+9298 2 32 54 32 90
 b0+9357 2 32 5 32 91 and
 b0+9453 2 -28 24 -27 59 vs.analyzer/__vs-jsConcat
@@ -214,11 +213,15 @@ b0+11276 2 41 56 41 78 vs.analyzer/cljs-sym
 b0+11284 2 41 41 41 114 vs.analyzer/accumulator-2
 b0+11286 2 41 100 41 112
 b0+11293 2 41 79 41 113 vs.analyzer/cljs-path-form
+b0+11300 2 -22 116 -22 123
+b0+11343 2 41 79 41 113 vs.analyzer/cljs-path-form
+b0+11408 2 -22 106 -22 124
+b0+11509 2 41 79 41 113 vs.analyzer/cljs-path-form
 b0+11548 2 41 41 41 114 vs.analyzer/accumulator-2
 b0+11566 2 41 26 42 61 vs.analyzer/__vs-jsConcat
-b0+11568 2 -49 11 -49 30 vs.analyzer/form-slice
+b0+11568 2 42 41 42 60 vs.analyzer/form-slice
 b0+11862 2 -9 112 -9 130
-b0+11947 2 -49 11 -49 30 vs.analyzer/form-slice
+b0+11947 2 42 41 42 60 vs.analyzer/form-slice
 b0+11990 2 41 26 42 61 vs.analyzer/__vs-jsConcat
 b0+12518 2 41 15 42 62
 b0+12522 2 38 9 51 106 cond
@@ -253,7 +256,7 @@ b0+14961 2 38 9 51 106 cond
 b0+14962 2 48 16 48 34
 b0+15017 2 48 11 49 93 and
 b0+15111 2 48 41 48 61
-b0+15136 2 48 35 48 62
+b0+15136 2 -16 26 -16 104
 b0+15195 2 48 11 49 93 and
 b0+15289 2 49 16 49 92
 b0+15291 2 49 57 49 79
@@ -266,7 +269,7 @@ b0+15437 2 51 43 51 83 vs.analyzer/accumulator-2
 b0+15458 2 51 28 51 104 vs.analyzer/__vs-jsConcat
 b0+15461 2 51 84 51 103 vs.analyzer/form-slice
 b0+15897 2 51 28 51 104 vs.analyzer/__vs-jsConcat
-b0+16462 2 51 17 51 105
+b0+16462 2 -28 77 -28 111 vs.analyzer/cljs-path-form
 b0+16466 2 38 9 51 106 cond
 b0+16469 2 -28 24 -27 59 vs.analyzer/__vs-jsConcat
 b0+16476 2 -16 9 -13 59

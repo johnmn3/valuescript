@@ -6,4 +6,4 @@ module clo-2854b36d643930a8 clo-2854b36d643930a8.wasm sha256:e00ffe9319c6e89d89f
 leaf clo-2854b36d643930a8 0 "contains"
 leaf clo-2854b36d643930a8 1 "vs.interop/invoke"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

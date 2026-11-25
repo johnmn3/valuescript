@@ -6,4 +6,4 @@ module clo-13c48093b74e9d74 clo-13c48093b74e9d74.wasm sha256:126bad3752f768860b2
 leaf clo-13c48093b74e9d74 0 "vs.core/num-mod"
 leaf clo-13c48093b74e9d74 1 "vs.core/num-zero?"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -41,9 +41,8 @@ b0+1228 2 9 48 9 74
 b0+1234 2 9 37 9 127 vs.jit-wasm/w5-any-n?
 b0+1236 2 9 75 9 106
 b0+1240 2 9 37 9 127 vs.jit-wasm/w5-any-n?
-b0+1242 2 9 107 9 126 vs.jit-wasm/ir-call-argc
-b0+1403 2 -14 40 -14 66
-b0+1405 2 9 37 9 127 vs.jit-wasm/w5-any-n?
+b0+1242 2 -14 40 -14 66
+b0+1403 2 9 37 9 127 vs.jit-wasm/w5-any-n?
 b0+1634 2 9 32 9 128
 b0+1715 2 8 27 9 129 and
 b0+1719 2 -2 12 -2 33 vs.jit-wasm/call-core-name

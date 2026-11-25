@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/ses_toss
 source src/vs/kernel/wasm/boot.vs
 span sha256:20a6e5e09d442258fd02ee161bcea82e6fe4baa5a84e1dfd6e4c265ad0f50255 273
-module kbody k1.body sha256:d54067f0d39a97bff7dbbe4fc6036ecbcb9fe6d085a05a2013bd21e8025e690c 48 mode=k1
+module kbody k1.body sha256:37c32f17398c87c56c4af27c7f92c2138e5bbe8efc1c500b69a07602103479d1 48 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 11 2 25
-b0+98 2 -9 33 -9 55 vs.analyzer/mx-map-index
+b0+98 2 -3 19 -3 50 vs.analyzer/mx-map-index
 b0+100 2 3 9 3 29
 b0+104 2 3 14 3 28
 b0+187 2 3 9 3 29

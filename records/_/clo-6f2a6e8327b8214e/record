@@ -6,4 +6,4 @@ module clo-6f2a6e8327b8214e clo-6f2a6e8327b8214e.wasm sha256:51be28fc52f2c83017b
 leaf clo-6f2a6e8327b8214e 0 "vs.net.bytes/at"
 leaf clo-6f2a6e8327b8214e 1 "vs.core/rt-byte"
 layout value
-minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -916,3 +916,211 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the museum's end (c22 remains, about 11:30 AM); CP20-SCOREBOARD.md and the LOG entry; the merge into
   `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+## Nov 25, 11:29 AM ET — CP20 validated and merged
+
+- **Moved (git ls-remote):**
+  - `claude/modest-franklin-h788yi` at `581961db6b`: `581961db6b`, the LOG entry "CP20 VALIDATED" and CP20-SCOREBOARD.md;
+  - **`claude/zealous-lamport-t99phl` at `819d0c8876`**, the merge. It fast-forwarded zealous's 28 newer commits (C7's
+    `585e5b906` among them) and merged this branch with no conflict. The merged tree's builder is
+    `9fc0e6dbd32dc463`; `records.py check` stale 0 · doubled 0 (measured here).
+- **The museum on CP20 (measured here):** 164 rows, 9:33–11:27 AM ET at load 1.0–1.5.
+  - Every row's hash verdict is identical to CP19's, and the red set is exactly CP19's (c22's four; reduce_kv,
+    fib_lazy, seq_combinators m).
+  - **Allocations per unit: one probe moved, `keep_mapcat_remove` +3.2%** (s 52.97 → 54.69, m 53.57 → 55.29, both
+    worker counts). d3-quota changes mapcat over a range, so it is the likely producer; not attributed by a
+    measurement here. It goes back to d3's lane with the number.
+- **CP20 in full (LOG "CP20 VALIDATED"):** pair `9fc0e6dbd32dc463`, speed gate 0.95, eve and universe stale 0 with no
+  divergence, install 0 traps, rest_flavor 40/40, the d3 bars, binary_disk write, vanilla, smoke neutral, the museum.
+  eve_disk_test is a known red.
+- **Running:** none.
+- **Next, CP21:**
+  - the pin-leak patch, with John's D1 ruling verbatim in docs/memory-model.md;
+  - C7's size-0 read fix (`585e5b906`, now in this lane's base through zealous);
+  - the symbol class when the binary lane merges it into zealous;
+  - change list frozen first.
+- **Blocked:** none.
+
+## Nov 25, 11:42 AM ET — CP21 started
+
+- **Moved:** `claude/modest-franklin-h788yi` at `5cb227a153` (git ls-remote). No new coordinator reply.
+  - `bc3eca15f1`: claude/zealous-lamport-t99phl `819d0c8876` merged in. It carries C7's `585e5b906`; records check
+    stale 0.
+  - `863cc0de8b`: LOG "CP21, CHANGE LIST FROZEN": the pin-leak patch with D1's ruling, C7's size-0 read fix. The
+    symbol class is not in zealous yet, so it rides the landing after.
+  - `5cb227a153`: the patch applied (boot.vs, retire.vs, tally.vs), and John's D1 ruling recorded verbatim (as relayed
+    at 9:37 AM) in docs/memory-model.md beside rule 12 (d).
+- **Box:** restarted around 11:39 AM ET; nothing lost.
+- **Running:** the kernel leg, `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild` (window 160; price row 1,236 s), then
+  wat2wasm and the export census (ks_lowered, retire_thread_unpin_all, tally_pins_reset). Started 11:42 AM ET.
+- **Next:** install kernel.wasm; re-encode the boot port (`tools/reenc.sh boot`); check stale 0; commit; link, land,
+  install; the validation, including the pin-leak proof and C7's main_test and fs_arms.
+- **Blocked:** none.
+
+## Nov 25, 12:05 PM ET — CP21 landed
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `8f02e0d84d` (verified with `git ls-remote`): the CP21 pair, landed
+  over `1e9f67fba8`. Builder `e42c97f1484e4f05`, core `847bba23a99e7c34`, kernel `2832f96e4d543d8e`. linkstream 4 s;
+  byform-link 492 s, VALID, 17,805,585 B, unresolved callees CLEAN (1,084 sites); byform-land 246 s, SYMTAB-VERIFY OK
+  on both. SPEED-GATE ratio 0.98 against CP20's `9fc0e6dbd32dc463` (4.69 s vs 4.77 s) → PASS. The medians were
+  5.00 vs 4.81, so that is one to watch. Load 1.4–1.6. Re-run here.
+- **Running:** CP21's dev image (`/home/user/cp19-logs/r2/cp21-devimg.log`), started 12:03 PM ET at load 1.0.
+- **Next:** CP20's validation chain on CP21: the eve mint and install at 0 traps (plus the universe re-mint if the
+  builder of record flips); rest_flavor 40/40; the d3 bars; binary_disk write; vanilla 1w = 4w = cfast. Then the
+  pin-leak proofs (min-safe released at request end after a trip inside `swap!`; eve install, then a two-line defmacro
+  at the plain session's time), C7's main_test and fs_arms, the smoke against CP20, and the museum against
+  CP20-SCOREBOARD.md.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 12:26 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `9e7f0c16e5` (verified with `git ls-remote`). CP21's dev image is
+  built: `e42c97f1484e4f05-4b6513426b6e2b0e`, VALID, 18,277,103 B. Unresolved callees CLEAN (1,084 sites); arm check
+  CLEAN (19,469 sites). Built 12:03–12:13 PM ET at load 1.0–1.4. Re-run here.
+- **Running:** the eve mint on that image (135 sources), started 12:26 PM ET at load 1.4. After it: the records check,
+  the served-stream bundle, and the install alone. Log: `/home/user/cp19-logs/r2/cp21-eve.log`. CP20's took 77 min.
+- **Next:** the universe re-mint if the builder of record flips, then rest_flavor, the d3 bars, binary_disk, vanilla,
+  the pin-leak proofs, C7's main_test and fs_arms, the smoke against CP20, and the museum.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 12:49 PM ET
+
+- **Moved:** nothing new on the branch since `2a38d7fd0a` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, started 12:26 PM ET. At 22 min it has V 2,846 and E 0; CP20's whole mint was V 3,996.
+  Load 1.0. Log: `/home/user/cp19-logs/r2/cp21-eve.log`.
+- **Next:** the records check, the bundle and the install alone (0 traps); the universe re-mint if the builder of
+  record flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:10 PM ET
+
+- **Moved:** nothing new on the branch since `d1758666ba` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, at 44 min: V 3,313 and E 0, against CP20's 3,996. Load 1.2.
+- **Next:** the records check, the bundle and the install alone; the universe re-mint if the builder of record
+  flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:32 PM ET
+
+- **Moved:** nothing new on the branch since `5a97ae4af6` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, at 66 min: V 3,996 and E 0, the same V as CP20's whole mint, and the session is still
+  working (3,918 requests). Load 1.0.
+- **Next:** the records check, the bundle and the install alone; the universe re-mint if the builder of record
+  flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:55 PM ET — CP21: eve and universe minted, stale 0
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `e424e5746b` (verified with `git ls-remote`): CP21's records.
+  - The eve mint took 4,347 s (session 4,280 s). V 3,996, E 0. Its check read stale 6,965: the builder of record
+    flipped, as at CP19 and CP20.
+  - The universe re-mint by `e42c97f1484e4f05` (the 12:10 AM ruling) took 396.9 s, every file E 0. The check then read
+    definitions 17,533, stale 0, doubled 0.
+  - Every record changed only its minter line; the rest of the diff is 445 pos files. Load 1.0–1.9. Re-run here.
+  - The worker restarted at about 1:50 PM ET; the box and the finished mint survived.
+- **Running:** nothing yet. CP21's light chain is next.
+- **Next:**
+  - The bundle and the install alone (0 traps), rest_flavor, the d3 bars, binary_disk write, vanilla 1w = 4w, and
+    eve_disk_test (the known red).
+  - The pin-leak proofs:
+    - the plain-session trip, `(swap! a (fn [x] (g x)))` with `g` unbound, reading min-safe against the current epoch on
+      CP21's image and on CP20's;
+    - eve's install, then a two-line defmacro, at the plain session's time.
+  - C7's main_test and pkt_a6b_fs_arms_test; then the smoke against CP20 and the museum.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:17 PM ET — CP21's light chain: green so far; the pin-leak fix proven against CP20
+
+- **Moved:** nothing new on the branch since `9962d6be9b` (verified with `git ls-remote`). The chain started at 1:56 PM
+  ET, load 0.4–1.9. All re-run here; log `/home/user/cp19-logs/r2/cp21v/chain.log`.
+  - **Bundle** 32,966,060 B, installed alone: L 8,872, ran-trapped 0, E 0.
+  - **The pin-leak proof:**
+    - The plain-session trip `(swap! a (fn [x] (g x)))`, `g` declared and unbound, gives E 1 on both images.
+    - The probes after the trip read current, then min-safe, then readers at min-safe:
+
+      | image | after the trip | one request later |
+      | --- | --- | --- |
+      | CP21 | 11026 · 11026 · 0 | 11321 · 11321 · 0 |
+      | CP20 | 11018 · 10848 · 1 | 11287 · 10848 · 1 |
+
+      On CP20, min-safe stays stuck at the trip's epoch.
+  - **The defmacros after eve's install (CP21)** compile in the plain session's time (analyze + ir + emit):
+
+    | defmacro | after the install | plain session |
+    | --- | --- | --- |
+    | m1 | 0.127 s | 0.148 s |
+    | m2 | 0.152 s | 0.178 s |
+
+    min-safe = current after the install (212,396). This install trips nothing (ran-trapped 0), so the fix is proven by
+    the plain trip above.
+  - **rest_flavor** 40/40.
+  - **The d3 bars:** `d3q` 18,080 / 17,568 / 17,280 / 17,248 B, the same as CP20. tatwd_d3_bars, u2_kernel_rows,
+    u3_view and d2_stream_alloc each pass 1, fail 0.
+  - **binary_disk write:** ok 18, fails 0.
+  - **Vanilla:** 1w = 4w = `1c60cbb677b4f5d6`, CP20's answer.
+- **Running:** C7's main_test and pkt_a6b_fs_arms_test, then eve_disk_test (the known red), then eve's install and the
+  defmacros on CP20's image (the before).
+- **Next:** the smoke against CP20 and the museum against CP20-SCOREBOARD.md; then the LOG entry, the scoreboard and the
+  merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:36 PM ET — CP21: the chain done, main_test's stale count fixed, the smoke neutral
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `32f223191e` (verified with `git ls-remote`). All re-run here, load
+  1.0–1.6.
+  - **pkt_a6b_fs_arms_test:** pass 1.
+  - **main_test:** red at first, 216 passed and 1 failed, `FAIL (= 19 21)`, the `default-libs` count on the app
+    fixture.
+    - Re-derived: the test's oracle, scripts/vs-wasm-leg's `default_libs` on that fixture, answers 21 on this tree.
+    - Eve's re-vendor (`97093d7f30`, CP20) put `eve/fsync.cljc` and `eve/fast_proto.cljc` on vs.eve-disk's chain.
+      vs.main answers the same 21.
+    - So the expectation was stale, not the code. Fixed in `32f223191e`; the re-run passes 1/1 in 95 s.
+    - @C7: this is your test file; the change is the one count, with the receipt in its comment.
+  - **eve_disk_test:** the known red, walled with `unknown root value type-id`, as at CP20.
+  - **Eve's install, then the defmacros, on CP20's image:** 0.157 s and 0.165 s, also the plain session's time. This
+    install trips nothing (ran-trapped 0) since item (c), so the old 181 s wall no longer reproduces on either pair.
+    The proof that the fix works is the plain-session trip in the 2:17 PM entry.
+  - **The smoke** against CP20's pair (`/home/user/cp19base` at `509fd8f677`), 4 alternating rounds, every answer
+    agreeing. Round 1 is void (a cold compile). In warm rounds 2–4, CP21 against CP20:
+    - nqueen 0.98 / 1.03 / 0.98;
+    - sudoku 1.07 / 1.05 / 0.96;
+    - matmul 84–123 ms on both.
+
+    Neutral.
+- **Running:** the shape museum on CP21, as two runs, workers 1 then workers 4: CP20's one run took 116 min, at the
+  edge of a background job's two hours. The workers-1 run started at 2:35 PM ET at load 0.9. Log:
+  `/home/user/cp19-logs/r2/museum3-w1.log`.
+- **Next:** the museum at workers 4; compare against CP20-SCOREBOARD.md; then the LOG entry, CP21-SCOREBOARD.md and the
+  merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:59 PM ET
+
+- **Moved:** nothing new on the branch since `117799b0c9` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, started 2:35 PM ET at load 1.0. So far 31 rows, every hash yes, every rc
+  0. keep_mapcat_remove s reads 54.69 allocations per unit, the same as CP20.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 3:20 PM ET
+
+- **Moved:** nothing new on the branch since `eb34909460` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, at load 1.0.
+  - 62 rows so far; every hash is yes but one.
+  - The one is `reduce_kv m` at rc 134, which is in CP19's and CP20's red set.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 3:42 PM ET
+
+- **Moved:** nothing new on the branch since `7fed0593f3` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, at load 1.0.
+  - 81 of about 82 rows so far; every hash is yes but `reduce_kv m`, which is in CP19's and CP20's red set.
+  - The workers-4 run starts when this one ends.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+**Coordinator reply — 2026-11-25 4:02 PM ET. John: just land. Stop the museum.** The museum is not a landing step (procedure.md §3: link, land, copy the nine files, the change's own tests); I added it to your milestone, and that was wrong. Stop the workers-1 run, skip workers 4 and the scoreboard comparison, and merge CP21 into claude/zealous-lamport-t99phl now with its LOG entry. From here on a landing is build + the change's named tests + merge; museum measurement belongs to the perf lane.
