@@ -412,3 +412,14 @@ Moved: binary-finish unchanged at 3065989bd506 (verified with git ls-remote this
 Running: nothing on binary-native at this check — the direct compile has finished and no binary-native process was live in the J process check this run.
 Next: run the compiled eve_disk_test module to re-derive the 288/0 verdict (type-id 237 included), then the round trip both ways on J, the arity spot-check (banked: the red lives only on the shipped pair), §7.4 item 6, Round B, the merge into claude/zealous-lamport-t99phl when §7.4 closes, then §5.2 bars.
 Blocked: none.
+
+## UPDATE — 2026-11-25 15:01 ET — toby
+Moved: no perf lane branch moved since the 14:43 ET update — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state b7cfa2b131a8); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. No new landing for any perf lane. Local load1 1.41; J load1 2.40.
+Running: keyed-state on J, verified firsthand this run — the fsm_scan VS_KSR=1 windowed compile is live under wasmtime on the devlink29 image (t29 traces read rw-tpl-ok), with the nested_state compile chained after it; the spin bisect prints ride this image. Main-perf queue complete, nothing running; zero-heap stands at its lazy-spine verdict; par and fast-lines verdicts banked, nothing running.
+Next: keyed-state read the devlink29 bisect, fix the spin at the producer, verify slot shapes, port the block and records to the branch, merge the CP20 integration tip per the coordinator reply 1:12 PM ET and run the step (1) museum A/B including fsm_scan against CP20-SCOREBOARD.md (hashes = refs.tsv both arms, allocs fall toward census floors 152.48 and 75.02); then the fast-lines hunt.
+Blocked: none. No new coordinator REPLY since the 2:21 PM ET reply reported at 14:21 ET; binary-native is reported under its own heading again per John's direct word 14:31 ET, which overrides that reply.
+## Binary-native
+Moved: binary-finish unchanged at 3065989bd506 (verified with git ls-remote this run). Landing re-derived firsthand on J (bn.status.md 15:05 ET): eve_disk_test 288/0 CONFIRMED via the session route on the byte-identical dev image (records check 17,582 defs, stale 0, doubled 0); type-id 237 does not reproduce at this pin. Round trip on J COMPLETED this run (~/bn/roundtrip.log, finished 15:01 ET): ROUNDTRIP fails=7 — compile, vswrite, jvmread, vsread and cmp hops failed; this contradicts the departing seat's both-ways pass, which stays agent-reported.
+Running: nothing on binary-native at this check — the round trip has finished; its 7 failed hops are the open item.
+Next: run down the round-trip failures at the current pin (compile hop first), then the arity spot-check, §7.4 item 6, Round B, the merge into claude/zealous-lamport-t99phl when §7.4 closes, then §5.2 bars.
+Blocked: none — the round-trip fails=7 is a finding to run down, not a blocker.
