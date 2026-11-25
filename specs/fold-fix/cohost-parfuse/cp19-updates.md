@@ -515,3 +515,11 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** request ~3,702 (atom.cljc f0195, where the first re-mint trapped), about 4:40 AM; the mint's end; then
   check, bundle, install and the validation chain.
 - **Blocked:** none.
+
+## Nov 25, 4:43 AM ET
+
+- **Moved:** nothing since 4:21 AM. `claude/modest-franklin-h788yi` at `fc842086e2` (git ls-remote). No new coordinator reply.
+- **Running:** the second eve re-mint, since 3:50 AM ET at load 1.0. At 4:43 AM: request 3,444, **E 0**, no trap so far
+  (measured here). It has not yet reached ~3,702, where the first re-mint trapped.
+- **Next:** past atom.cljc f0195 and to the end (about 5:00 AM); then check, bundle, install and validation.
+- **Blocked:** none.
