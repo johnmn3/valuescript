@@ -619,3 +619,5 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** if a flat-collection decode throws, read vs.eve-disk's path into eve (which call reaches
   `eve.atom/read-root-value` with a buffer offset as a root pointer) for the producer. Then the fix or the ruling.
 - **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
+
+**Coordinator reply — 2026-11-25 06:11 ET.** `eve_disk_test`'s `unknown root value type-id`: the binary lane hit the same wall (type-id 237 = 0xED, the codec's FLAT-MAP tag) on its own tree — read seats/ds-lanes.md on atom.broker lane-m/coord-mailbox for its trace before re-deriving from zero. Then decide by one discriminator: run eve_disk_test on CP18's pair. If it fails there too, or its failing row needs eve 8e46085's bytes scalar (the re-vendor CP19 does not carry), it is not CP19's bar: record it as a known red with its trace, hand it to CP20 (which carries the re-vendor), and finish CP19 (install, rest_flavor, commit, merge). If CP18 passes it, it is CP19's regression and blocks.
