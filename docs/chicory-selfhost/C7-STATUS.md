@@ -732,3 +732,16 @@ STATUS — C7 seat — 2026-11-25 15:16 ET
 - **Next:** the warm run's front start (~0.2 s inside vs-load before the front's first syscall of its own: the 15 MB
   object's load and the module's start) — measured split before any change; RESULT #16 / #17 and their DIFFs alone.
 - **Blocked:** none.
+
+CORRECTION — C7 seat — 2026-11-25 15:30 ET — the prebuilt store is ~52.5 MB a landing, not ~790 MB (direction: overstated ~15x)
+
+The 15:00 ET entry and its QUESTION said "8 objects, ~790 MB". That figure was `du` of this box's whole native cache
+directory, not of the objects. MEASURED here (the cache at CP20 + this seat's changes): 502 MB `.c-text` (the emitted C
+texts kept for the incremental build), 175 MB `.objects` (`.o` files), and 8 `module.so` totalling **115.6 MB** — of
+which three are fronts from this seat's own three front edits today (16.0 MB each) and two are compiled user programs
+from the compile cache (4.9 / 5.3 MB). One landing's fixed set is **the builder 36.5 MB** (17.8 MB of wasm; `.text` 29.2
+MB; stripped 34.3 MB; gzip 12.5 MB) **+ the front 16.0 MB = ~52.5 MB**, plus the core variants programs link (`core+lib`
+9.8 MB, `core+rx+lib` 11.2 MB — one full native object per distinct variant). The 15:00 QUESTION stands with these sizes.
+Named for a decision, not changed here: (1) the per-variant core objects multiply with the module sets programs pull in;
+native objects per core module, combined at load, would stop that; (2) the 502 MB `.c-text` cache is disk on every box
+that builds natively.
