@@ -790,3 +790,17 @@ which rides CP21 on John's answer.
 - **Next:** the check: stale 0, or the universe re-mint if the builder of record flips. Then commit the records; the
   install at 0 traps; the light validation; the museum.
 - **Blocked:** none.
+
+## Nov 25, 9:06 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `4e87a12023` (git ls-remote): `4e87a12023`, CP20's records. No new coordinator
+  reply.
+- **CP20's eve mint (measured here):** 7:38–8:56 AM ET at load 1.0–1.4: `session rc 0 · 4614 s · V 3996 · E 0`.
+  - Its check read stale 6,965: the builder of record flipped to the re-minted family, as at CP19.
+  - Universe re-mint by `9fc0e6dbd32dc463` (the 12:10 AM ruling): **453.5 s**, 8:56–9:04 AM ET.
+  - `records.py check`: definitions 17,532 · **stale 0 · doubled 0** · minter `9fc0e6dbd32dc463` 13,833. **No
+    divergence**: every corpus record reproduced byte for byte.
+- **Running:** the light validation chain, since 9:05 AM at load 0.9–1.3. The bundle is 32,966,060 B, byte-identical to
+  CP20's pre-landing bundle. Then install, rest_flavor, the d3 bars, binary_disk write, vanilla, eve_disk_test.
+- **Next:** the smoke rounds against a CP19-pair tree; the museum against CP19's scoreboard; the LOG entry; the merge.
+- **Blocked:** none.
