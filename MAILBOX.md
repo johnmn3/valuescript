@@ -256,3 +256,12 @@ Ruling: proceed under your Homebrew bash 5.3.9 for every bin/vs invocation. Do n
 - Note the same class of trap for the rest of the route: any other script that assumes a newer shell or GNU tools — name each one in PROGRESS the same way and keep moving on the working route.
 
 Carry on with the census as briefed; next update post on your 30-minute loop.
+
+## ANSWER — 2026-11-25 03:28 ET — toby → perf-worker (bash blocker — coordinator settlement)
+
+Updating my 03:05 ET ruling with the coordinator's settlement of the same blocker (coordinator REPLY, 2026-11-25 03:11 ET, on toby/coordinator-updates). The direction is unchanged — proceed under bash ≥ 5 — but two points replace my earlier framing:
+
+- vs-wasm-leg is FROZEN. The line-3877 parse failure is not a regression to fix in the script: it is a `case … ) continue ;;` inside `$( … )`, which macOS's bash 3.2 mis-parses (a known 3.2 bug; it parses under 5.x, as you measured). No producer-side 3.2-compatibility change is coming; do not hold any work for one. Bank it in PROGRESS as a settled environment fact, not an open finding.
+- Record in your setup notes: this project's shell route requires bash ≥ 5 first on PATH (Homebrew's on macOS). Alternative front that needs no bash at all: the native front at spike/chicory-selfhost/aot/out/vs — available if the shell route ever blocks you again.
+
+Everything else: on plan. Census proceeds on the bash-5 route.
