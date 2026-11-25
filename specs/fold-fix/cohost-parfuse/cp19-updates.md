@@ -1,0 +1,52 @@
+# CP19 landing: updates for the coordinator
+
+Append-only, newest at the bottom, about every 20 minutes while the landing runs. Branch:
+`claude/modest-franklin-h788yi`. The full record of each step goes into `LOG.md` when the step finishes.
+
+## Nov 24, 8:00 PM ET
+
+**Branch.** The work moved from `cp19` to `claude/modest-franklin-h788yi`. This session's permission check refused
+every commit and push on `cp19`, so the branch was restarted at `cp19`'s tip (`fcc45ec035`) and continues from there.
+`cp19` itself is unchanged.
+
+**Step 2's red: re-derived and fixed at the producer.**
+
+- A six-form file (definterface, deftype, a `.wU8` call, a value def that runs it) prints `X = 6` under `vs run`.
+- In THE SESSION on the step-1 dev image, with `interop.vs` loaded first as the closure does, it fails with the red's
+  exact text: "No matching method wU8 found taking 1 args for class repro.ibuf.B".
+- A probe value def found `class-info` of the type nil: the deftype's `register-class!` never ran in the session.
+- Producer: `ses-load-now?` on cp19 skipped every top-level call outside clojure.core. `6806cb81`'s
+  `ses-class-decl?` is that arm.
+- Correction: the failing request is chunk.cljc form f0008 (the `MAGIC` def), not form 7.
+
+**Change list (frozen in LOG.md before the build).**
+
+- `6806cb81`'s `analyzer.vs` hunk, and `System.vs` added to `eve-closure.txt` (131 sources).
+- `6806cb81`'s other closure line, `ConcurrentHashMap.vs`, is not carried: it comes from `af1732d02e`, which cp19
+  lacks.
+- `analyzer.vs` harvested on cp19's builder: 250 s, 0 E rows, 50 records changed, check stale 0 · doubled 0.
+  `6806cb81`'s own records were not taken (binary-finish's tree).
+- Commit `edefaa8e47`.
+
+**The landing (7:41–7:51 PM ET, load 0.3–1.5).** Commit `728249af92`.
+
+- linkstream: 8 s, rc 0.
+- byform-link: 309 s, VALID, 17,740,814 B; unresolved callees CLEAN (1,086 sites, 48 names, stale 0).
+- byform-land: 213 s; SYMTAB-VERIFY OK on both; SPEED-GATE 4.56 s against 5.02 s, ratio 0.91 (tolerance 1.034),
+  PASS.
+- install: 37 s; the nine files copied; unresolved callees CLEAN.
+- New builder `d225b5aaff7eced4`, core `e7291e0184403257`. Kernel and runtime unchanged (no kernel source changed).
+- The first CP19 pair (builder `cdacfd502aad9537`, `69edad06a2`) is superseded.
+
+**Step 1 green (7:51–8:02 PM ET).** Dev image `d225b5aaff7eced4-e68bfa28e87accd5`: the `:redef` link took 582 s,
+VALID 18,212,116 B (sha `3b8b567c21a8f525`); unresolved callees CLEAN; arm check CLEAN (19,473 sites, 9 unserved).
+
+**Now.** Step 2, the eve mint (131 sources), started 8:03 PM ET at load 1.3. The first run took 57 min.
+
+**Next.**
+
+1. Step 2's check, bundle and install at 0 traps.
+2. Step 3: rest_flavor 40/40 with the bundle.
+3. Step 4: alternating rounds of nqueen and sudoku against CP18 with the compile cache off, and matmul re-confirmed.
+4. Step 5: vanilla 1w = 4w = cfast.
+5. The LOG entry, then the merge into `claude/zealous-lamport-t99phl` once step 2 is green.
