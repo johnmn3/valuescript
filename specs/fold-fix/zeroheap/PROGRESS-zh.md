@@ -452,3 +452,57 @@ complete: the fix changes no battery row, and the item-1 evidence
 Provenance: pair builder b0121fec794f7676, core 9f218e056fc1, kernel
 6cc7602c (CP19 K1); wabt 1.0.39, wasmtime 45.0.1, J (load1 ~4-5
 during the runs; rows are pass/fail counts, not timings).
+
+## C22 lazy-chain discriminator — classification (2026-11-25, successor seat)
+
+Method: deaths reproduced on the exhibit tree (~/zh-work/base-vs,
+builder a1e26109de831770, pin main b14aafbcf9) through the museum
+runner at size m, then bracketed by direct runs on the harness's own
+invocation (bin/vs run <probe> <n>, VS_F6=0; route proven at
+fib_lazy n=100000: allocs 25,605,215 = the desk 256.05/unit).
+Signatures read from the trap output the runner files
+(museum-work/fail-<probe>-<n>.err). The slab ceiling is the shipped
+module's memory maximum: 32768 pages = 2 GiB (wasm-objdump -x on
+base-vs valuescript.wasm). wabt 1.0.39, wasmtime 45.0.1, J.
+
+- **fib_lazy — MEMORY OOM (the lazy-chain mode).** rc 134 at m;
+  trap output carries "out of memory". Bracket: passes at 250000
+  (allocs 64,321,099), dies at 500000 with the same OOM signature —
+  death between 64M and 128M allocations, against the 2 GiB ceiling.
+- **seq_combinators — MEMORY OOM.** rc 134 at m, "out of memory"
+  present. Passes at 500000 with 208,760,408 allocations — the
+  highest passing total measured on any probe tonight, which kills
+  any allocation-count-cap theory: the wall is retained BYTES, not
+  allocation count. Death bracket (500000, 1000000] units.
+- **lazy_seq_deep — MEMORY OOM.** rc 134 at m (baseline row and
+  tonight's repro agree), "out of memory" present. Passes at
+  500000 (allocs 125,694,630); death bracket (500000, 1000000].
+- **reduce_kv — ZIPMAP MODE, not a lazy-chain death.** rc 134 at
+  m; NO "out of memory" text; the trap backtrace names
+  program/zipmap, called from museum.reduce-kv/run at
+  reduce_kv.vs:6 — the probe dies inside its zipmap construction,
+  at CP20's array->hash promotion defect, before any reduce-kv
+  work runs. It leaves the lazy-chain set and joins the zipmap
+  exhibit; nothing about its death is an accumulator finding.
+  zipmap_big (the control) shows the identical signature: rc 134,
+  program/zipmap in the backtrace, no OOM text.
+- **iterate_nth — NOT A TRAP at this pin (correction).** rc 0 at
+  m in the Nov 24 baseline row AND in tonight's repro. The c22
+  catalog groups it with the failing rows; the rows themselves say
+  otherwise. Discriminator: results.tsv baseline row 2026-11-24
+  03:31 PM ET rc=0, reproduced 2026-11-25 12:59 AM ET rc=0.
+  fib_lazy's iterate half alone reaches 1M — the fib death needs
+  the lazy-seq half's retention combined with it.
+
+The three OOM deaths share one shape: a lazy chain consumed once
+whose realized prefix stays resident in the slab while the consumer
+walks it, so retained bytes grow linearly to the 2 GiB ceiling,
+where memory.grow fails and the allocator traps. On the JVM the
+same probes stream and pass (their refs.tsv hashes are the JVM
+answers). The fix path is this lane's, per the ruling: the
+linearity treatment ZH already applies to accumulators, extended
+to the singly-consumed lazy spine so walked cells are reclaimed as
+the walk passes. Judged on fib_lazy, seq_combinators and
+lazy_seq_deep passing at size m with hash = refs.tsv and no other
+museum row changing. No fix code is in this classification; the
+classification is the deliverable.
