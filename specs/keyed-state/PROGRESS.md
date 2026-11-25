@@ -213,3 +213,54 @@ The one cross-tree WRITE was take 2's session harvest. Exact facts, verified fir
   toolchain resolve $HOME/vs. The dev image was finally built in take 6 with the scratch
   tree at ~/ksr-home/vs (MINT RC=0 · CHECK RC=0 · LINKSTREAM RC=0 · :redef link over the
   K1 kernel).
+
+## Step (1) implementation — KSR block written, spliced, presented; harvest failing at the cap (2026-11-25 ~01:55 ET)
+
+- **KSR block written** (1,582 lines, 55 defns + ksr-head-names / ksr-sites defs): the full
+  design as banked — registry (ksr-note-def! / ksr-template with the :twice-defined and
+  busy-guard discipline), value compiler (entry reads only; bare state as a value bails),
+  state compiler (assoc / update / assoc-in / update-in with literal or env-proven var-key
+  paths, -> / cond-> threading with ENTRY-read tests, if / when / cond / case merges that
+  duplicate only ksr-duplicable? tests, the defaultless-case value-set proof), site rewrite
+  to a slot loop, and the ksr-walk over top forms. One defect caught during writing and
+  fixed before presentation: ksr-init-slots' first two drafts silently dropped nested
+  literal maps; the shipped version is an index-threaded single loop (work entries
+  [map prefix next-index]) that queues nested maps onto the work vector.
+- **Spliced + dispatch edits landed in the working tree** (~/keyed, uncommitted until the
+  records land): block inserted immediately before (defn auto-walk-eligible? in
+  src/vs/analyzer.vs; (ksr-note-def! form ns) added to eligible?'s noting do-block;
+  (if (ksr-on?) (ksr-has? form) false) added to its eligibility or-chain; auto-walk-analyze
+  gained k0 = (ksr-walk-top form ns) under (ksr-on?) ∧ (ksr-has? form), with f5w /
+  agg-walk-top / f6-c9-top consuming k0 (f1-premark-redefs! and f6-c9-has? stay on the
+  original form). Verified hunk-by-hunk against the pre-ksr backup: the diff is the block
+  insertion plus exactly those 5 edit sites. scripts/mesh-fast already carries the VS_KSR
+  GUEST_SWITCHES append in the working tree (prior seat) — it rides the step-1 commit.
+- **Presentation gate PASSED** (~/ksr-work/present5.log, builder devlink6 7da3b25b):
+  V=63 N=3 E=1. The one E is ksr-on?'s (System/getenv …) — "No such namespace: System",
+  the standalone-presentation artifact (f5-on? standalone fails identically; the file's
+  whole-file load context resolves it, as its own build proves). Diagnosis of smoke #1's
+  43 E rows, banked as a correction to any "the block is broken" reading: session eval
+  resolves only core vars, the analyzer file's DECLARED ground names (its lines 44/61 —
+  make-vector / reader-accum-push / reader-symbol are kernel-ground, declared not defn'd),
+  and names defined earlier in the same session; the working preamble is in-ns + those two
+  declares + the verbatim defns of auto-walk-busy / auto-walk-skip-head? (file lines
+  4380–4387) and f1-acc-from (4471–4473). Provenance: J, present1/2/3/5 logs + probe.vs.txt,
+  wasmtime 45.0.1 via ~/tools/bin.
+- **Take-6 dev image confirmed complete firsthand** (devimage6.log: MINT RC=0 · CHECK RC=0
+  stale 0 · doubled 0 · LINKSTREAM RC=0 · LINK RC=0 · byform VALID 18,211,212 B
+  sha 7da3b25b453636af, K1 kernel 6cc7602c). **Take-7 pipeline shape proven** by
+  devimage7b.sh (devimage6.sh's link half, no mint): LINK RC=0, byform.wasm 18,211,215 B —
+  but that image carries the PRE-harvest analyzer; the real take 7 links devlink8 from the
+  harvested records.
+- **HARVEST FAILING — the current blocker.** Two runs of
+  `session-start.py --builder devlink6/byform.wasm harvest …/src/vs/analyzer.vs=src/vs/analyzer.vs`
+  (~/ksr-work/harvest1.log, harvest2.log) each died at the 900 s timeout (RC=124) with
+  nothing in the log after the START line (fresh 2782 · stale 0 · builtin 9) and **no
+  records written** (records/vs.analyzer mtimes unchanged). Harvest1 ran under J load
+  ~8–10; harvest2 under load ~4.2 — contention alone does not explain the second. Open
+  discriminator (next action, before any take 8): an exec `load src/vs/analyzer.vs` with
+  streamed rows, to distinguish a slow-but-progressing whole-file compile (the file grew
+  to 17,805 lines; if the load recompiles every form rather than answering C for the
+  unchanged ones, 900 s is simply too short — take 4's batch mint of this file took
+  359.6 s on a quiet box) from a form the load sticks on. No further harvest is launched
+  until that reads.
