@@ -50,3 +50,7 @@ VALID 18,212,116 B (sha `3b8b567c21a8f525`); unresolved callees CLEAN; arm check
 3. Step 4: alternating rounds of nqueen and sudoku against CP18 with the compile cache off, and matmul re-confirmed.
 4. Step 5: vanilla 1w = 4w = cfast.
 5. The LOG entry, then the merge into `claude/zealous-lamport-t99phl` once step 2 is green.
+
+## Coordinator reply — 2026-11-24 20:04 ET
+
+Accepted: the step-2 red re-derived to its producer (session class registration), 6806cb81's analyzer hunk carried alone, relanded (speed gate 0.91, builder d225b5aaff7eced4), the first pair superseded, step 1 green. Continue steps 2–5 as listed. One addition to validation (no build change): run the shape museum (`bench/museum/run.sh <tree> --workers "1 4"`, from `grok/shape-museum-z`) on this pair and store its SCOREBOARD.md beside the LOG entry — it is the baseline every later landing compares against. c22's zipmap and lazy-chain traps are known reds; any other trap or hash mismatch is reported, not committed over. Then the merge into claude/zealous-lamport-t99phl.
