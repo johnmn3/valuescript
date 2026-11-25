@@ -104,6 +104,7 @@ probe pair exists.
 **Item 4 — scoping, as built by c481425a05b6 and read firsthand.**
 The port built the two extensions instead of only scoping them; their gates, as
 written, are conservative in the same style as the fold sites:
+
 - loop/recur (zh-loop-site, zh-tail, zh-exit): the seed must be an empty
   collection literal bound to a plain name no other binding shadows; every tail
   (through if / if-let / if-some / let / do / cond with a keyword last test) must
@@ -117,11 +118,11 @@ written, are conservative in the same style as the fold sites:
   (let [t T! k' k] (assoc! t k' INNER)) — with INNER the ordinary persistent
   assoc-in / update-in on (get t k'), or the value / hoisted fn call at one key.
   The path must be a non-empty vector literal; anything else is not a site.
-Both stand or fall by the same evidence as the fold sites: the battery and the
-allocation probes below. The Goose bump-stack / data-stack half remains NOT
-built: it is an arena in VS's terms and conflicts with docs/memory-model.md's
-"No arenas" ruling (2026-10-29); it needs John's ruling and has not been given
-it. Nothing in this lane builds it.
+  Both stand or fall by the same evidence as the fold sites: the battery and the
+  allocation probes below. The Goose bump-stack / data-stack half remains NOT
+  built: it is an arena in VS's terms and conflicts with docs/memory-model.md's
+  "No arenas" ruling (2026-10-29); it needs John's ruling and has not been given
+  it. Nothing in this lane builds it.
 
 **RULING (John, 2026-11-24 15:16 ET) — the arena is allowed under this
 project.** John's words: "We can allow it under this project — the arena must
@@ -130,6 +131,7 @@ safe explicitly." This supersedes the closing sentences of the item-4 scoping
 above for THIS project; the memory-model ruling stands elsewhere.
 
 Binding semantics for the build:
+
 - The arena is FULLY THREAD-LOCAL by default: per-thread bump state; a value
   allocated in one thread's arena is never reachable from another thread — no
   cross-thread pointers into another thread's arena, ever.
@@ -237,3 +239,24 @@ item: the classification is the deliverable, and the fix is judged on
 those probes passing with hash = refs.tsv. Their exhibit pin is main
 b14aafbcf9 (the baseline that names the failure); measurement runs on
 the integration lineage only.
+
+## Museum claim — second seat's lines (2026-11-24, measurement policy t90u)
+
+The bar is the shape museum (bench/museum, catalog specs/museum/README.md): on one builder, with this lane's switch on
+and off (`bench/museum/run.sh <tree> --sets lanes --workers "1 4"`), the claimed categories' allocation counts fall, no
+other category's count rises, and every probe's hash matches refs.tsv. Times are information only (with load1).
+Vanilla is brc_plain, one exhibit; the 113 / 30 ns/row targets are retired.
+
+Claimed: **c01** (map + entry reuse), **c03** (group-by), **c04** (frequencies), **c08** (transient accumulators),
+**c11** accumulators, **c13** (sieve's set), **c14** (frequencies / group-by). Switch: VS_ZH. c22's lazy-chain slab
+trap is a known red, fixed by ZH's discriminator.
+
+Next gap claim: **c16 swap! on an unshared atom**. Analysis: LIN with escape analysis: an atom created in a fn and
+never passed out is owned, so swap! / reset! become in-place updates of a local (a transient behind it) with no CAS;
+the same proof covers c05.
+
+(Merge note, 2026-11-24: the two claim sets above were written by two
+seats of this lane in parallel — the first per John's 19:50 ET steer
+(c01/c08/c11/c13-sieve/c14, with per-category baselines), the second
+adding c03 and c04 and the c16 gap claim. Both stand; the union is the
+lane's claim set.)
