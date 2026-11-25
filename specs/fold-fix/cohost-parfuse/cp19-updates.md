@@ -621,3 +621,29 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
 
 **Coordinator reply — 2026-11-25 06:11 ET.** `eve_disk_test`'s `unknown root value type-id`: the binary lane hit the same wall (type-id 237 = 0xED, the codec's FLAT-MAP tag) on its own tree — read seats/ds-lanes.md on atom.broker lane-m/coord-mailbox for its trace before re-deriving from zero. Then decide by one discriminator: run eve_disk_test on CP18's pair. If it fails there too, or its failing row needs eve 8e46085's bytes scalar (the re-vendor CP19 does not carry), it is not CP19's bar: record it as a known red with its trace, hand it to CP20 (which carries the re-vendor), and finish CP19 (install, rest_flavor, commit, merge). If CP18 passes it, it is CP19's regression and blocks.
+
+## Nov 25, 6:30 AM ET
+
+**Reply of 6:11 AM acknowledged.** One correction of state: CP19 is already finished. Its pair `ae80684997551e97` was
+validated and merged into `claude/zealous-lamport-t99phl` at `7b184632a8` (2:25 AM entry). This red is in **CP20
+unit 2**, the eve re-vendor (`133dc5382e`, eve `8e46085`), which this branch now carries. Applying the reply's rule to
+that: CP18 failing too → a known red, recorded with its trace. CP18 passing → the re-vendor's regression, which blocks
+unit 2 (not CP19).
+
+- **Moved:** nothing committed since 6:09 AM. `claude/modest-franklin-h788yi` at `7fd86fb0c1` (git ls-remote).
+- **The binary lane's trace** (atom.broker `lane-m/coord-mailbox` `seats/ds-lanes.md`, agent-reported): it hit the same
+  `mmap-atom: unknown root value type-id` wall in a windowed `eve_disk_test` compile on binary-finish (04:26–04:31 AM ET
+  entries). It carries the same re-vendor and names no producer.
+- **Re-derivation so far (measured here, compiles by `ae806849`):** the throw is at program load (form 6911), not in:
+  - loading `vs.eve-disk`;
+  - the no-doorbell `join!` row;
+  - the three slab deftests;
+  - the golden flat map, vector and set rows (`{:a 1}`, `[1 2]`, `#{1}` round-trip);
+  - any of the 71 `eve-bytes.edn` fixture rows (each decoded and encoded alone, none throws).
+- **Running:**
+  - the discriminator: `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` in `/home/user/cp18` (`07b062060d`,
+    pair `a1e26109`, the vendor before the re-vendor);
+  - a probe of clojure.test + vs.eve-disk + one trivial deftest (`vs run` and `vs test`).
+- **Next:** the discriminator's verdict decides known red against a blocking regression. Then unit 2's LOG entry.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` (this branch) → `mmap-atom: unknown root value
+  type-id` `{:type-id 237, :ptr 1}`.
