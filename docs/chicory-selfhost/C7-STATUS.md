@@ -904,3 +904,21 @@ STATUS — C7 seat — 2026-11-25 17:12 ET — jit perf gate CLOSED; the eve DOM
 - **Running:** bilbo chunk 2 / frodo chunk 4.
 - **Next:** read eve.dom.{codec,proxy,screen,app} and eve.opfs in full; then items 1-5 on eve, 6-8 here.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 16:56 ET — the eve DOM/OPFS unit STOPPED at a semantic conflict between eve's two lines
+
+- **CORRECTION (direction: stamped late):** the entry headed "17:12 ET" was written at 16:53 ET (`date`); content stands.
+- **Moved:** claude/zealous-lamport-t99phl `0623f1c268` → this entry (ls-remote below); no new Coordinator reply.
+- **Found (MEASURED, read-only in eve):** eve `main` (tip `6f52953`, re-rooted 2026-11-24 at `49f5f8a`) and eve
+  `claude/zealous-lamport-t99phl` (`6a67f76`, what VS vendors) share NO history (`git merge-base` rc 1; merge refused:
+  unrelated histories; 50 / 538 commits). adapters/dom and adapters/opfs exist only on main; eve.bin only on the branch.
+  John chose to port the adapters onto the branch. Their closure: 9 namespaces missing on the branch (eve.dom.{codec,
+  proxy,screen,app}, eve.opfs.{*,mount,relay,boot,follow}, eve.region.{opfs,sab}) — those copy whole — AND seams that
+  exist only in main's versions of five SHARED files: `src/eve/atom.cljc` (+100 −41: main's `*request-id*` /
+  `applied-request-seq` for OPFS follow; the branch's jlog anchor/recovery and swap-vals delivery), `thread_host.cljs`
+  (+143 −41: `kernel`, `kernel-ready`, `share!`, page/worker messaging), `mem.cljc` (+14: `IFreshRegion`),
+  `deftype_proto/wasm.cljs` (+42 −4: `slab-capacity`, `webkit?`), `wire.cljc` (+7 −2). Both lines changed eve.atom and
+  thread-host: a semantic conflict (procedure.md §2: stop and report; never pick a side). Nothing was changed in eve.
+- **Running:** bilbo chunk 2 / frodo chunk 4.
+- **Next:** John's call on eve.atom / thread-host (asked); meanwhile chunks 2 / 4's DIFFs when they land.
+- **Blocked:** the DOM/OPFS unit, on the decision above.
