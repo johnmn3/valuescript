@@ -260,3 +260,101 @@ seats of this lane in parallel — the first per John's 19:50 ET steer
 (c01/c08/c11/c13-sieve/c14, with per-category baselines), the second
 adding c03 and c04 and the c16 gap claim. Both stand; the union is the
 lane's claim set.)
+
+## The fold_par fix — judgment and re-prove (2026-11-25, successor seat)
+
+**Authorship, plainly:** the fix is the grok seat's commit b032ae7419c
+("zero-heap: guard cloned step vars and hoisted builders against runtime
+redefinition"). This lane wrote no second fix. This lane's re-derivation
+— at its own pin, firsthand, before the fix landed — agreed on the
+producer (ZH's rewrite) and the site (the synthesized
+`merge-stats__zh` clone at the merge reduce sites), and the dead seat's
+switch probes named the hop precisely: pre-fix, with VS_ZH=1, the
+wr_probe R5-mergestats row reads false at default switches, **true**
+with VS_F6=0, **true** with VS_F1=0, false with VS_PAR=0, false for the
+pmap→map variant. The rebind leak at the ZH-rewritten site requires F1
+and F6 both active. WAT shape: the zh1 build calls the `merge-stats__zh`
+thunk directly (×4) where zh0 applies the combine step as a value
+(utility.apply-value-2 ×4).
+
+**What the fix does.** Every var ZH's rewrite consumes by substitution
+is registered (`zh-push-var!`): step fns cloned by zh-step, and hoisted
+builder heads plus their symbol args. Per unit, the fix emits one
+capture def per registered var, `NAME__zhcap = (deref (var NAME))`, and
+wraps each rewritten reduce/reduce-kv site and each rewritten loop site
+in a guard: if every consumed var's current root is `identical?` to its
+capture, the fast (rewritten) form runs; otherwise the ORIGINAL site
+runs — for reduce sites with the step replaced by `(deref (var STEP))`,
+so F1/F6/PAR cannot capture-freeze the step in the fallback branch
+either. Hoisting additionally refuses, statically, any head or argument
+carrying the analyzer's own `--vs-redef/` marker (the mark
+`with-redefs`/`with-redefs-fn` targets already carry per namespace), and
+`zh-const-arg?` refuses marked args.
+
+**Judgment: the fix closes the mechanism, not just the fold_par
+shape.** The substitution points in the ZH pass are exactly three —
+zh-step clones at reduce/reduce-kv sites, zh-step clones inside loop
+bodies, and zh-hoist at update/get sites — and each is covered: clones
+are guarded at runtime at their consuming site (the loop guard collects
+vars from the whole body walk, so sites nested in a loop body are
+covered by the loop's guard with the original loop as fallback), and
+hoists are guarded when they occur inside a reduce/loop site and
+refused statically everywhere else via the `--vs-redef/` marker.
+**One bounded residual, named for the coordinator, not silently
+patched:** a hoist at a bare (non-site) position whose builder or
+argument var is rebind-targeted only from a *different* namespace
+carries no marker in this namespace, so the static refusal cannot see
+it and no runtime guard encloses it. That visibility limit is the tip's
+own — the analyzer's other redef consumers (the F1 purity gate among
+them) consult the same per-namespace marker — so the fix's coverage
+matches the discipline the tip itself keeps. If a cross-namespace
+rebind of a core builder at a bare update site is ever shown to matter,
+the closing move is to give zh-hoist's registration a top-form guard as
+well; no evidence names that shape today.
+
+**Re-prove (this seat, firsthand, on the rebuilt pair — builder
+b0121fec794f7676 · core 9f218e056fc18496 · kernel 6cc7602c7d4de711;
+records after harvest: stale 0 · doubled 0, 15,435 defs, +8 over
+pre-fix, exactly the fix's new defns):**
+
+- fold_par_test standalone: VS_ZH=1 **67 passed / 1 failed** (pre-fix
+  66/2); VS_ZH=0 67/1. The 1 is `par_spawned-waits-3s` in both modes —
+  ZH-independent (it is the pre-fix zh0 battery's 1 as well).
+- zh_with_redefs_test (the fix's own regression test): 14/0 with
+  VS_ZH=1; 14/0 with VS_ZH=0.
+- wr_probe: R5-mergestats **true** with VS_ZH=1 (false pre-fix); all
+  rows true in both modes.
+- Allocation A/B, hashes equal on/off: freq_p 3,812,771 vs 7,257,471
+  (−47.5%); vec_p 725,928 vs 1,309,009 (−44.5%); merge_p 195,874 vs
+  323,098 (−39.4%) — the item-1 numbers reproduced on the fixed pair.
+- Item-1 compiles (file_range_test, idiomatic_1brc_fold): rc=0 in both
+  modes.
+- Vanilla, NK1 inputs, all hashes against the cfast references: ZH on
+  — m5 1w/4w 4ca733e3dfa80073, v500k 1w/4w 9259dd6c5f124c92; ZH off —
+  identical hashes. All 8 rows match.
+- Battery (pair7, this staging): zh1 fold_par-original 67/1 and
+  fold_par-rewrites 67/1 — back to the control reading; zh0 on the same
+  pair and staging reads fold_par 67/1 in both variants as well. The
+  remaining non-pass rows are the known ZH-independent set
+  (pscr_cce_probe, hint_census m1, ctime-v4, door-absent staging gap,
+  w12 gated, ladder env). The zh0 control battery on the same pair and
+  staging was still running when this was banked; every row it had
+  completed was row-identical to zh1 — ladder (env fail), fold_par
+  67/1 ×2, fold_site 30/0, agg_splice 28/0 ×2, pscr_cce_probe
+  FORM-OK=7 / stop-at-106=0, pscr_agg-removals 167/0,
+  split_lines_contract 92/0, file_range 38/0, file_range_row14 FWD
+  lines=0, bytewin_d 126/0 (13 of 26 rows; the hint/idiomatic/canonical
+  tail was still running and its diff completes with that run).
+
+**Vehicle notes (staging/env defects, not pair defects).** (1) A zh0
+battery launch that inherits a bare PATH dies instantly at every
+consumer — `bin/vs` exits 4, "wasmtime absent" — that run is void; the
+control battery above was relaunched with PATH set. (2) The pair7
+ladder's transform step fails in this staging unless the lane's pyshim
+leads PATH (`python3 -I` hides the user-site wasmtime module the
+transform falls back to, and the wasm-hosted wat2wasm 1.0.39 chokes on
+the 43 MB WAT); the same failure litters every prior seat's J checks
+logs (16 TCB-sidecar crashes apiece). The vanilla rows above were run
+by repairing that env by hand — same ladder, same built wasms, pyshim
+on PATH.
+
