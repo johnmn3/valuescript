@@ -13,7 +13,6 @@ b0+166 2 -13 34 -13 65
 b0+172 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
 b0+174 2 5 20 5 37 vs.jit-wasm/ir-if-then
 b0+182 2 5 5 5 45 vs.jit-wasm/w5-emit-as
-b0+184 2 -137 48 -137 59
 b0+407 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed
 b0+408 2 -8 36 -8 88
 b0+414 2 -75 13 -75 40 vs.jit-wasm/w5-emit-typed

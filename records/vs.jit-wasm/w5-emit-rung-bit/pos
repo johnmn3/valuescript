@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+11 2 2 3 2 54
 b0+13 2 2 32 2 49 vs.jit-wasm/call-arg
 b0+58 2 2 3 2 54
-b0+64 2 -12 20 -12 37 vs.jit-wasm/call-arg
+b0+64 0 0 0 0 0
 b0+65 2 4 5 4 14
 b0+155 2 -12 20 -12 37 vs.jit-wasm/call-arg
 b0+157 2 4 15 4 56

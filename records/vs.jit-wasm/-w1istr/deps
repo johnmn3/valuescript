@@ -1,6 +1,8 @@
+=
 vs.jit-wasm/-u5-strget
 vs.jit-wasm/-u5-w1-text
 vs.jit-wasm/-w1-lit-mark
 vs.jit-wasm/ir-get
 vs.jit-wasm/wasm-intern-str
+vs.macros/and-core
 vs.macros/defn-core

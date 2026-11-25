@@ -15796,9 +15796,13 @@
           s)
         s))))
 (defn -w1istr [node]
-  (let [k (ir-get node "kind")]
-    (wasm-intern-str
-      (-w1-lit-mark k (-u5-w1-text k (-u5-strget (ir-get node "value")))))))
+  (let [k (ir-get node "kind")
+        s (-u5-w1-text k (-u5-strget (ir-get node "value")))]
+    ;; QSYM (program_runtime.vs $irlitq): kind 4 with valueHi 1 is a quoted symbol's leaf — never marked, so the linked
+    ;; program's leg!intern interns it back to the symbol, not a fresh TXT1 leaf
+    (if (and (= k 4) (= (ir-get node "valueHi") 1))
+      (wasm-intern-str s)
+      (wasm-intern-str (-w1-lit-mark k s)))))
 ;; ir-get-field: the field offset an ir-get call names -- 24 "internId" ("args" is not folded: see -u5-irget-field-for)
 (defn -wirgf [node]
   (let [args (ir-get node "args")]

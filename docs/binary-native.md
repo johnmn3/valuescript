@@ -865,3 +865,27 @@ multi-arity fn answers no 0-arg arity in THE SESSION (re-derive with one request
 row, or the closure's file that registers it). The JVM half of (a) is ready (`binary_disk_jvm.clj chunk` ran on eve
 with eve.bin: codec `eedb28060100ffc32880`, key hash 67316247; its chunk's bytes 32-63 differ from the pin in
 `binary_disk.vs`, which compares that pin with itself, so no row there reads the difference).
+
+### 7.4 Round B, step 1 — generation 1's quoted-symbol literal (QSYM) (2026-11-24, from 6:35 PM ET)
+
+**The defect (MEASURED on generation 1, `677a1aac16333e5b` and `2edf4adcfddbcac2`).** A quoted symbol in loaded code reads
+back as the wrong leaf: `(defmacro m [] (list 'quote 'zz))` → `Unable to resolve symbol: rn:2`; `(str 'abc)` →
+`"r/ls"`; `(string? 'zz)` false; `(symbol "zz")` is right. defcore's `names` `'[…]` is exactly that, hence the eve-mint's
+E rows from request 1,009 on (`name: not a string, symbol or keyword: ()`, then `extend-default`'s arity rows).
+
+**The producer.** `irquotefromenc` (and `qnode`'s leaf arm, a symbol inside quoted data) emit a quoted symbol as
+`irlitstr`: a kind-4 LIT_STRING of the symbol's 0x01-led marker leaf. The intern table is content-addressed, so at
+`$lit_mark` / `-w1-lit-mark` a symbol and a 0x01-led string are one leaf of one kind. Round 3's 0x01 arm (§7.2.3 item
+
+1. escapes it `0x03 0x01 name`; `leg!intern` strips the 0x03, sees the 0x01 and answers `leaf_of_buf` — a fresh TXT1
+   text, never the interned symbol.
+
+**The change list (rule 22: frozen at 7:20 PM ET, before the re-encode; a generation-1 item):**
+
+1. `src/vs/kernel/wasm/program_runtime.vs`: `$irlitq` (the module's last defn, so no defn's index moves) — a quoted
+   string leaf that is 0x01-led and not TXT1 is a symbol: kind 4 with `valueHi` 1 (QSYM); `irquotefromenc` and `qnode`
+   use it; `$w1istr` never marks a QSYM. K1 re-encode: census · dsl-emit · wat2wasm · parity · kernel-records.
+2. `src/vs/jit_wasm.vs` `-w1istr`: never marks a QSYM; harvested.
+3. `valueHi` is hashed by `$cid_rawf`, so an IR content id with a quoted symbol moves: generation 2's re-mint (§7.3
+   round B item 2) carries it.
+4. Not 7de190a6ca's revert: generation 1 stays; the fix is at the producer.

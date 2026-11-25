@@ -14,6 +14,8 @@ b0+814 2 5 76 5 94 vs.jit-wasm/bind-init
 b0+868 2 5 63 5 95
 b0+872 2 5 36 5 96
 b0+876 2 5 24 5 97 vs.jit-wasm/-vconj
+b0+1022 2 -101 67 -101 78 vs.jit-wasm/-wsrn
+b0+1204 2 5 24 5 97 vs.jit-wasm/-vconj
 b0+1361 2 -2 3 0 86
 b0+1433 2 5 24 5 97 vs.jit-wasm/-vconj
 b0+1790 2 4 7 6 13

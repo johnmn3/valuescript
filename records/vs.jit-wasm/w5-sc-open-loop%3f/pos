@@ -8,7 +8,7 @@ b0+345 2 -8 31 -8 99
 b0+347 2 -17 11 -17 33
 b0+431 2 3 33 3 53 vs.jit-wasm/w5-rung-frame?
 b0+450 2 -17 11 -17 33
-b0+536 2 -9 82 -9 95 vs.jit-wasm/nbinds
+b0+536 2 3 58 3 76 vs.jit-wasm/w5-guard-on?
 b0+555 2 3 54 3 101 or
 b0+644 2 3 82 3 99 vs.jit-wasm/w5-guarded?
 b0+1020 2 3 77 3 100

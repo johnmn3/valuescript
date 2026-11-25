@@ -39,7 +39,7 @@ b0+611 2 -1 73 -1 88 vs.jit-wasm/w5-op
 b0+613 2 7 19 7 34 vs.jit-wasm/w5-op
 b0+623 2 7 15 7 61
 b0+624 2 7 35 7 47 vs.jit-wasm/w5-op
-b0+634 2 7 15 7 61
+b0+634 2 -108 16 -108 35
 b0+635 2 7 48 7 60 vs.jit-wasm/w5-op
 b0+645 2 -1 73 -1 88 vs.jit-wasm/w5-op
 b0+646 2 8 15 8 30 vs.jit-wasm/w5-op

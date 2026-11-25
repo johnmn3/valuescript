@@ -1,6 +1,10 @@
 == fn
 vs-pos 1 relative
 b0+19 2 2 11 2 29 vs.jit-wasm/forms-count
+b0+29 2 -184 33 -184 93 and
+b0+57 2 -301 28 -301 45 vs.jit-wasm/call-arg
+b0+62 2 -184 33 -184 93 and
+b0+84 2 -181 28 -181 65
 b0+180 2 2 3 10 59
 b0+182 2 3 9 3 16
 b0+272 2 3 5 10 58

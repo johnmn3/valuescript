@@ -2,24 +2,8 @@
 vs-pos 1 relative
 b0+15 2 1 23 1 32 vs.jit-wasm/-vempty
 b0+478 2 1 15 1 35 vs.jit-wasm/-vconj
-b0+480 2 -202 41 -202 58 vs.jit-wasm/call-arg
-b0+810 2 1 15 1 35 vs.jit-wasm/-vconj
-b0+909 2 -202 28 -202 59
-b0+954 2 1 15 1 35 vs.jit-wasm/-vconj
 b0+1047 2 -5 23 -5 39 vs.jit-wasm/-acc-handle?
 b0+1060 2 1 15 1 35 vs.jit-wasm/-vconj
-b0+1082 2 -201 21 -200 51
-b0+1084 2 1 15 1 35 vs.jit-wasm/-vconj
-b0+1098 2 -194 19 -190 91 when
-b0+1132 2 -199 26 -199 33
-b0+1137 2 -194 19 -190 91 when
-b0+1143 2 1 15 1 35 vs.jit-wasm/-vconj
-b0+1151 2 -192 23 -190 89
-b0+1155 2 -190 25 -190 88
-b0+1159 2 -193 21 -190 90
-b0+1164 2 -190 25 -190 88
-b0+1172 2 -192 23 -190 89
-b0+1174 2 1 15 1 35 vs.jit-wasm/-vconj
 b0+1181 2 -6 23 -6 39 vs.jit-wasm/-acc-handle?
 b0+1379 2 1 15 1 35 vs.jit-wasm/-vconj
 b0+1392 0 0 0 0 0

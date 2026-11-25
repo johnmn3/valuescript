@@ -27,6 +27,8 @@ b0+720 2 14 20 14 92
 b0+724 2 5 9 15 104
 b0+726 2 15 18 15 25
 b0+738 2 15 30 15 53 vs.jit-wasm/w5-typekey-call?
+b0+816 2 -74 50 -74 63
+b0+823 2 15 30 15 53 vs.jit-wasm/w5-typekey-call?
 b0+1084 2 15 26 15 102
 b0+1086 2 15 54 15 97
 b0+1088 2 15 70 15 94 vs.jit-wasm/w5-typekey-marker

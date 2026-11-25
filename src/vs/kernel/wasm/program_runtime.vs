@@ -6772,7 +6772,7 @@
          (wasm/when (wasm/= tk 1801812343) (wasm/return (irlitkw v)))
          (wasm/when (wasm/= tk 1667787878) (wasm/return (irlitchar v)))   ;; a CHAR (UP1 A1)
          (wasm/when (wasm/= tk 1919383664) (wasm/return (qrgxcall (rgx_src v))))   ;; a REGEX (UP1 D5)
-         (wasm/when (kernel/string_is_string v) (wasm/return (irlitstr v)))
+         (wasm/when (kernel/string_is_string v) (wasm/return (irlitq v)))
          ;; a wrapper {t tag, i items}: a 4-slot 'map ' record whose second key is "i" (a marker's is "n")
          (wasm/when (wasm/zero? (is_map_blk v)) (wasm/return 0))
          (wasm/when (wasm/not= (wasm/i32-load (wasm/+ v 16)) 4) (wasm/return 0))
@@ -6870,7 +6870,7 @@
          ;; literal: the symbol's marker-string leaf as LIT_STRING (the rep a symbol value has on this
          ;; substrate), which every frame emits (w1-emit-interned). MEASURED: `(println 'zero?)` gapped at
          ;; w5-emit-typed's IRQuote arm, and `is` quotes its predicate for the failure message.
-         (wasm/when (kernel/string_is_string (uzp e)) (wasm/return (irlitstr (uzp e))))
+         (wasm/when (kernel/string_is_string (uzp e)) (wasm/return (irlitq (uzp e))))
          ;; a LARGE quoted collection rides as its reader text — `(vs--readq "<text>")`, read at
          ;; run time — not as constructor code (a call per node). MEASURED: the wasm-leg kernel driver's quoted
          ;; module bodies (alloc.vs's is 69,770 B of source) gapped at emit with memory at 28,689 pages of the
@@ -20075,6 +20075,9 @@
          (wasm/set! v (uzp node))
          (wasm/set! k (uzp (irget v (bake/kind))))
          (wasm/set! s (strget (irget v (bake/value))))
+         ;; QSYM ($irlitq): a quoted symbol's leaf, never marked — leg!intern's no-mark arm interns it back to the symbol
+         (wasm/when (wasm/bit-and (wasm/= k 4) (wasm/= (uzp (irget v (bake/valueHi))) 1))
+           (wasm/when s (wasm/return (strid s))))
          (wasm/when (wasm/zero? s)
            (wasm/when (wasm/= k 5)
              (wasm/return (strid (lit_mark k (u5_lit_unknown)))))
@@ -92711,6 +92714,16 @@
          (wasm/set! r (kernel/tks s (wasm/+ n 1)))
          (free_sized s (wasm/+ n 1))
          r))
+     ;; irLitQ [v] (gen-1 QSYM; last in the module so no defn's index moves): a QUOTED string leaf as its literal (irquotefromenc's scalar arm, qnode's leaf arm). The intern table is
+     ;; content-addressed, so a symbol's 0x01-led marker leaf and a 0x01-led TEXT intern to one entry and kind 4 alone cannot
+     ;; tell them apart at $lit_mark. The producer can: a 0x01-led leaf that is not TXT1 is a SYMBOL, carried as kind 4 with
+     ;; valueHi 1 (QSYM), which $w1istr / jit_wasm.vs -w1istr never escape. MEASURED on gen-1 img 677a1aac: B1 round 3's
+     ;; 0x01 escape turned every quoted symbol into a fresh TXT1 leaf — `(str 'abc)` -> "r/ls", `(list 'quote 'zz)` -> rn:2
+     (wasm/defn- irlitq [v]
+       (wasm/if (wasm/bit-and (wasm/zero? (txt1p v))
+                  (wasm/bit-and (wasm/> (kernel/string_length v) 0) (wasm/= (pg_string_byte_at v 0) 1)))
+         (irlit (intern_leaf v) 4 1)
+         (irlitstr v)))
      ;; ── B1 ROUND 3: TXT1 ── end (the module's close follows)
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
