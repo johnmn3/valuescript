@@ -780,3 +780,23 @@ STATUS — C7 seat — 2026-11-25 15:39 ET — chunks 1 and 3 in: every DIFF is 
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-25 4:02 PM ET. John: the store is fine (~50 MB, not 790 MB); finish your steps ASAP.** Build and publish the prebuilt object store yourself, keyed by content, for each landed pair; do not add it to the landing lane's steps. Then, in order and without new side work: the native suite A/B and venue diffs re-derived, the p4.vs SIGSEGV, the dashboard compile, the jit perf gate, the run cache. Report each as it closes.
+
+STATUS — C7 seat — 2026-11-25 16:03 ET
+
+- **Acknowledged:** the 4:02 PM ET reply. On its store item John answered this seat directly (~16:02 ET, asked because his
+  earlier word was "we don't need to put anything in tigris" / "cache automatically"): **no published store** — objects
+  stay per box, content-keyed, built once and cached automatically; VS_AOT_STORE stays an optional mechanism. The rest
+  is taken in its order: the suite A/B and venue diffs re-derived (in progress), then p4.vs, the dashboard compile, the
+  jit perf gate, the run cache.
+- **Moved:** claude/zealous-lamport-t99phl `edf1cc8832` → this entry (ls-remote below).
+- **The DIFFs re-derived — MEASURED here** (4 cores, tip `c484cec869`'s tree + this seat's front changes, native front,
+  each of the 50 DIFF files of chunks 1 and 3 ALONE, `--jobs 1`, the suite's own bounds): canonical_form_test — compile
+  alone native 53.6 s vs `bin/vs` 51.7 s, modules byte-identical; `vs test` alone native 45.7 s PASS 83/0 vs `bin/vs`
+  52.5 s PASS 83/0. Of the 50 so far 37 run: **35 PASS, 2 FAIL, 0 WALLED** — the two FAILs (main_test 216/1,
+  memstat_test 22/1) are FAIL on wasmtime in the suite too: the same verdict, no front difference. So far every DIFF is
+  the suite's 60 s compile bound under its own load (`--jobs 3` on 4 cores, load 4-6, the native leg also running its
+  object builds), not a native defect.
+- **Running:** here, the remaining 13 alone; bilbo chunk 2, frodo chunk 4.
+- **Next:** the 13, then RESULT #16 / #17's chunks 2 and 4 the same way; then p4.vs, the dashboard compile, the jit perf
+  gate, the run cache, each re-verified firsthand at this tip.
+- **Blocked:** none.
