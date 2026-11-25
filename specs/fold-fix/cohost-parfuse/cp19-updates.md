@@ -226,3 +226,33 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** the mint's rc, the records check (stale 0 · doubled 0), the bundle and the install trap count. Then step 3,
   rest_flavor 40/40 with the bundle.
 - **Blocked:** none.
+
+## Nov 25, 12:12 AM ET — step 2: the session is green; the records check is red on provenance. Needs a ruling
+
+- **Moved:** `claude/modest-franklin-h788yi` at `f2fbe333ab` (git ls-remote). The minted eve records are **not committed**
+  (red check).
+- **The session (measured here):** `eve-mint: session rc 0 · 4001 s · V 3811 · E 0`, 10:58 PM–12:06 AM ET at load
+  1.0–1.2. No slab OOM this time. All three CP19 reds are cleared at their producers (`ses-class-decl?`,
+  `ses-type-decl?`, the defprotocol arm).
+- **Red, the exact failing command:** `python3 toolchain/records.py check records` (inside `toolchain/eve-mint`) gives
+  `RECORDS-CHECK: definitions 17194 · stale 6964 · doubled 0 … minter ae80684997551e97 6613`.
+  - Every stale record is a **corpus** record: vs.core 2791, vs.jit-wasm 1227, vs.analyzer 1112, vs.macros 612, …
+  - The reason given: "minted by 3535c2e5e08b2e71, unverified: no record of <file> shows it reproducing the output of
+    the tree's builder of record ae80684997551e97".
+- **Cause (measured here):** `records.py check` takes the builder of record to be whichever minter minted the most
+  records (records.py:1884).
+  - Minter counts after the mint: `ae806849` 6,613 (the eve family, replaced), `3535c2e5` 6,240, `a1e26109` 4,143,
+    `9556c54e` 125, `cdacfd50` 49.
+  - Before the mint, `3535c2e5` led (11,679), with the newer builders shown equivalent file by file. Replacing the eve
+    family under this pair's builder flipped the builder of record.
+  - The tree is a hybrid by construction: the corpus minted by `3535c2e5`, eve by `ae806849`. CP18 avoided this by
+    minting the universe with the installed builder before its eve mint (land-cp18.sh phase `mint`).
+- **Options:**
+  - (a) a universe mint by `ae806849` into the tree, then the check;
+  - (b) `records.py check --builder-of-record 3535c2e5e08b2e71`, which would leave the eve family unverified instead.
+  - I recommend (a). The build rules say a universe mint is not a landing step and runs only when the operator asks
+    for it by name, so I have not run it.
+- **Running:** step 2's bundle (`served-stream` from the minted records) and the install trap count, as measurements.
+  Nothing is committed over the red.
+- **Next:** on a ruling: (a) the universe mint, the check, commit; or the ruling's alternative. Then steps 3–5.
+- **Blocked:** `python3 toolchain/records.py check records` → stale 6964 (above), pending the ruling.
