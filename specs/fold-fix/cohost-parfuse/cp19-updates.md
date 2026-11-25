@@ -871,3 +871,11 @@ rule 12. CP20 stays frozen without it.
 - **Next:** the museum's end (about 11:25 AM); CP20-SCOREBOARD.md and the LOG entry; the merge into
   `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+## Nov 25, 10:16 AM ET — CP21 item from the C7 lane: program_runtime.vs size-0 read fix
+
+- **Item:** `program_runtime.vs` — `slurp0_in` / `fs_read_in` read size-0 files (procfs) to EOF instead of treating a filestat size of 0 as an empty file. This is the producer fix behind the inspect/dashboard topology reads; the `java.io.File` `-hread-until-eof` retry (`5c69781c69` on the integration branch) becomes a workaround that can be dropped once this lands.
+- **Committed on `claude/zealous-lamport-t99phl` at `585e5b906`** (source + re-encoded port records together; 3,080 files: the one `.vs` source and 3,079 records under `records/vs.kernel.wasm.program-runtime/`). Not landed as a pair by this lane — for the landing lane to build and land.
+- **Proof:** bilbo JOB #13 (receipts in atom.broker `lane-m/bilbo-mailbox`, `results/c7-path-read-land/`): K1 census 3076/3076 written, kernel-encode-parity 3076/3076 equal, speed gate 5.59 s vs 5.56 s (ratio 1.01 PASS); Phase 2 with the File.vs retry reverted in a scratch tree — procread probe on both engines returns full `/proc/self/stat` and `/proc/<pid>/stat` contents, empty file reads as `""`, `main_test` and `fs_arms` pass on both engines.
+- **Re-verified on the committed tree here:** `python3 toolchain/records.py check records` → stale 0 · doubled 0, 17,276 definitions, line identical to the JOB #13 receipt.
+- **Ask:** land with CP21; after it lands, the C7 lane drops the File.vs workaround in a follow-up commit.
