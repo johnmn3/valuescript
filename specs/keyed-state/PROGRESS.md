@@ -177,3 +177,39 @@ re-derivation is my own variants at my pin, per the phantom-defect clause.
 
 Noted, not adopted: their fallback granularity (materialize at the escape point) vs this
 design's whole-site bail — a design choice, not a measurement; the banked design stands.
+
+## Disclosure — cross-tree records write (2026-11-24, successor seat)
+
+During the dev-image takes (see the lane status file for the full sequence), the toolchain's
+tree resolution (two levels above vs/toolchain) sent takes 2–5's tools to the wrong tree.
+The one cross-tree WRITE was take 2's session harvest. Exact facts, verified firsthand
+2026-11-24 ~22:1x ET (J logs + git state of the tree):
+
+- **Tree:** /home/john/vs on J — a checkout of johnmn3/valuescript on branch
+  grok/par-fused-reduce-z @ dcf84d3602 (the PAR lane's J tree).
+- **What was written:** the harvest's RECORDS-WRITE (~/ksr-work/devimage2.log) changed
+  exactly 3 records, all in vs.wasm.encode: **no-fall-through?**, **ftype**, **enc-form!**
+  (diverged 0).
+- **Overwrite, not additive:** all three record files
+  (records/vs.wasm.encode/no-fall-through%3f/record, records/vs.wasm.encode/ftype/record,
+  records/vs.wasm.encode/enc-form%21/record) already existed and are git-tracked in that
+  tree; each now shows modified vs HEAD. ftype/record's mtime (11-25 02:06) matches the
+  take-2 window.
+- **Dirty, not poisoned:** the overwriting records were compiled by that tree's own builder
+  of record (a1e26109, the sha of ~/vs's shipped pair) from that tree's own current sources.
+  The committed ftype record was itself stale for its source (span 17946 B → refreshed
+  18667 B; its module digest changed with it). The harvest refreshed stale records; it
+  injected no foreign content. Mechanical side effect: the write's stamps pass pruned
+  dependents' built/ stamps naming the old ftype/enc-form! digests (deleted stamp files in
+  that tree's git status under records/vs.wasm.encode).
+- **Not done by this lane:** no records.py check was run on ~/vs, and nothing there was
+  cleaned or reverted — reconciliation is the owning (PAR) seat's, with these facts.
+- **Attribution boundary:** ~/vs/records shows ~770 uncommitted paths in total; only the 3
+  encode records and their stamp prunings are take 2's. This lane's take-3 session also ran
+  mis-resolved in that tree and reported records changed 0. The remainder (e.g. vs.analyzer
+  pos files at 02:17) is the owning seat's own activity, separable by path + mtime. Takes
+  4–6 wrote only into this lane's own out-roots and trees.
+- **Root cause and fix:** a flattened scratch tree (~/ksr-tree, no vs/ path level) makes the
+  toolchain resolve $HOME/vs. The dev image was finally built in take 6 with the scratch
+  tree at ~/ksr-home/vs (MINT RC=0 · CHECK RC=0 · LINKSTREAM RC=0 · :redef link over the
+  K1 kernel).
