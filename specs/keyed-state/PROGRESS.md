@@ -775,3 +775,17 @@ orphans before every launch. Instrument change riding devlink31: all
 KSRTRACE points now go through ksr-tap (spit "ksr-trace.txt" :append,
 catch :default fallback to println) — an unbuffered file channel in the
 compile cwd.
+
+## SPIN BISECTION (crash-probes) — 2026-11-25 ~17:5x ET (successor seat 2)
+The ksr-tap file channel is dead: the compile sandbox refuses spit at
+load level (X row "spit", RC=75 on devlink32). Method switched to
+crash-probes — a (throw "KSRPROBE ...") at a defn entry in the scratch
+image; the minimal fsm_symparam compile reaches the site in ~1 min, so
+each verdict is cheap. Verdicts: devlink34 (probe at ksr-state-seq
+entry) — probe never fires in 4:21 CPU-min: state-seq is never entered.
+devlink35 (probe at ksr-collect-writes entry) — never fires in 4:31:
+collect-writes is never entered. The non-terminating computation is
+therefore in rewrite-sites guard span (ksr-all-bound / shadow and free
+scans / ksr-all-syms / ksr-form-has-sym?) or in the slots/gens/keys-ok
+bindings — all bounded on paper, so one of them differs at runtime from
+its source reading. Probe at ksr-all-bound entry rides devlink36.
