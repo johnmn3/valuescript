@@ -549,3 +549,31 @@ in flight at this writing (the launching seat was interrupted by a runtime resta
 the chain survived on J and was verified running firsthand). No fix has been applied
 for either decline yet. (This entry also closes the bookkeeping gap: the bail cycle
 ran but had not been banked when the seat was interrupted.)
+
+## FORM-EQUALITY DIAGNOSIS + FIX IN FLIGHT — 2026-11-25 ~15:2x ET (successor seat 2)
+devlink18 trace reads (~/ksr-work/t18/, firsthand): nested_state declines with
+"slots0 count:5 dup:true p0:(#object[])". Verdicts:
+- ksr-init-slots is CORRECT: 5 slots for {:turn 0 :scores {:a 0 :b 0} :streak 0
+  :best 0}, matching a hand-trace of the algorithm. The producer of the decline
+  is ksr-slots-dup?: it compares paths by (str path), and a reader keyword
+  forms str is the host print #object[] — every same-length path prints
+  identically, so dup? fires whenever two slots share a path length.
+- The idiom poisons the whole block: 16 sites compared forms via
+  (= (str X) (str Y)) — slots-dup?, slot-idx, path-prefix?, the submap-key
+  collector, collect-writes, and the state-seq arm/chain comparisons — plus
+  keyword-literal tests (= k :keys) / (= k :as) / (= x :else) in ksr-templates
+  map-param loop, ksr-bound-syms, and the case-clause walker.
+- The house idioms (production analyzer code): structural equality is mx=
+  (analyzer.vs, the mx family: symbols by name+ns, keywords by (name) +
+  keyword-ns, maps by key lookup, literals by =); a keyword form is tested by
+  (and (reader-keyword? k) (= (name k) "keys")) (the ed- destructure parser;
+  rd-map-kw?). FIX APPLIED to the scratch source only: all 16 str sites now
+  call mx=; the keyword-literal tests use the (name k) idiom. Pre-edit backup
+  ~/ksr-work/analyzer-pre19.bak (sha e071c1a45e7b4cb5). harvest15 +
+  devimage19 in flight to verify by trace + windowed compile.
+- fsm_scan narrowing: the tpl-map trace printed in NEITHER the devlink17 nor
+  the devlink18 compile, so ksr-template declines BEFORE its map-param branch
+  (flags / head / defn-parts / params / p0 dispatch). The earlier framing
+  "refuses the {:keys [...] :as s} param" is narrowed accordingly: the refusal
+  precedes the params own branch. tpl-stage traces (twice/head/parts, then
+  p1sym/p0map/p0sym) ride devlink19 to name the stage.
