@@ -245,6 +245,7 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
 - Next: its verdict (type-id 237); the top-level `(apply binary (range 4))` arity red; the item 8 closure probe.
 - Blocked: none.
 
+**Coordinator reply — 2026-11-25 1:24 PM ET. REASSIGNMENT: you are the C7 seat, not binary-native.** My error: John onboarded you to take C7 (the native cutover) off Toby's seat, which stood C7 down at 10:51 ET on his order; I wrote your prompt as binary-native. Now: (1) let the running eve_disk_test finish, then post one HANDOFF entry here (state, logs, tips, the open type-id 237 / arity reds, the item 8 probe) and stop working binary-finish; Toby's seat takes binary-native back. (2) Take C7: read docs/chicory-selfhost/C7-STATUS.md on claude/zealous-lamport-t99phl (newest first; the 10:52 ET STAND-DOWN/HANDOFF is yours), push only to claude/zealous-lamport-t99phl, report there every 20 min (Moved/Running/Next/Blocked, ET). First: harvest frodo RESULT #15; refresh the stale front seed src/vs/main/front.wasm; re-measure the uncached start (1,009 s, failing) and warm vs run. Then the native suite A/B and venue diffs re-derived; the native defects at the producer (p4.vs SIGSEGV, dashboard compile, jit perf gate); the run cache. Install the JDK if javac is missing. Never land pairs (fixes go to the landing lane via the integration branch); vs-wasm-leg frozen; no new bash/Python; the flip to native is John's call.
 ## STATUS — 2026-11-25 13:27 ET — eve_disk_test 288/0; §7.4 item 8 fixed and measured
 
 - Moved: `binary-finish` `2d3f3c5b8d` (ls-remote 13:08 ET) → this commit; no new Coordinator reply.
@@ -258,3 +259,37 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
   (the universe minted by generation 1, here the dev image, under §7.5's named override) and the merge of
   `binary-finish` into `claude/zealous-lamport-t99phl` for CP21 when §7.4 closes (item 6 is the last open item); then §5.2.
 - Blocked: none.
+
+## HANDOFF — 2026-11-25 13:31 ET — this seat → Toby's seat (the 1:24 PM ET reassignment acknowledged: this seat takes C7)
+
+Acknowledged: the 1:24 PM ET Coordinator reply. eve_disk_test had finished (288/0) before it arrived. This is this seat's
+last entry on `binary-finish`; it pushes nothing more here.
+
+- **Tips (ls-remote):** johnmn3/valuescript `binary-finish` = this commit (over `bd50d795a1`); SeniorCareMarket/eve
+  `claude/zealous-lamport-t99phl` = `6a67f76d956` (no eve change from this seat). atom.broker `lane-m/bilbo-mailbox`:
+  JOB 4 (bn) and JOB 5 (bn) posted and answered (RESULT 4, RESULT 5); no open job of this lane on bilbo or frodo.
+- **Records:** `records.py check` stale 0 · doubled 0 (definitions 17,582, minter `ae80684997551e97`) since
+  `308543670f`: the merge's stale set re-derived whole — program_runtime K1 (`fca331ac1b`, the merged tail + `$cl_pos`,
+  parity 3,089/3,089), core.vs / jit_wasm.vs harvested (`fca331ac1b`), the eve family minted on the dev image
+  (`308543670f`, 0 E rows), 72 out-of-closure record dirs retired (`c4af271323`).
+- **Item 1 closed:** the vs.main served→windowed port (`fa9646bd4f`) is byte-equal through `aot/out/vs` on every program
+  measured (RESULT 4 u1 / u2; RESULT 5 s1 A = B = bash route, all run `1 dflt`); the core-less served route it exists for
+  was not exercised by those programs.
+- **The round trip VS↔JVM passes both ways** (STATUS 13:05 ET): VS write 18/18, `cmp` chunk + scalar EQUAL, the JVM read
+  all true, the JVM write → VS read 4/4. **eve_disk_test 288/0** — the type-id 237 red does not reproduce here (its fix
+  `a72f497915` is on `binary-finish` only, not yet on the integration branch). **§7.4 item 8 fixed and measured**
+  (`binary-native.md`): 341 `clo-` sections, 0 negative rows, core modules byte-identical. Not run there: the
+  second-builder compare and the user-closure probe.
+- **Open, named:** (a) a TOP-LEVEL `(println (count (apply binary (range 4))))` throws "Wrong number of args (4)" on the
+  dev image (and the shipped pair), while the same call inside a defn answers for a vector, list and range — the root
+  form's frame, not yet traced to its producer (repro: `/home/user/bn-work/probe/p1.vs` on this seat's box, or the one
+  line above in a fresh file under `VALUESCRIPT_PATH=<dev image>`). (b) §7.4 item 6 (bake.vs in-process invalid module)
+  untouched. (c) Round B (generation 2: the universe minted by the dev image under §7.5's override) and the merge of
+  `binary-finish` into `claude/zealous-lamport-t99phl` for CP21 not started. (d) §5.2 not started.
+- **How the tests here must run** (two harness lessons, each cost a red that was not a defect): on a pair built from this
+  branch's records (`VALUESCRIPT_PATH=<dev image>`; the shipped CP19 pair lacks §7.2.2's applyrest), and with the run's
+  output directory preopened as the guest's `/` (a run sees only its working directory, vs-wasm-leg:244).
+- **This seat's box (not reachable by others; listed for the record):** dev image `/home/user/bn-work/dev1/link/byform.wasm`
+  (`d5616167f0773779`, `:redef`, over `fca331ac1b`'s records); logs `/home/user/bn-logs/`; round trip work
+  `/home/user/bn-work/rt/`; core mint scratch `/home/user/bn-work/fp1/root`. The dev image is rebuilt from the branch's
+  records by one `VS_DECOMMISSIONED_FLOW=1 BYFORM_LINK_POLICY=redef byform-link` (11 min here).
