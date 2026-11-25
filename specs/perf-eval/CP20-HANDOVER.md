@@ -1,7 +1,7 @@
 # CP20 HANDOVER — SBV+ZH package
 
-**Status: DRAFT — awaiting the museum SCOREBOARDs (§6) and the prices.tsv row. Do not land on this draft.**
-Everything else in this document is final. Prepared by the main-perf lane, 2026-11-25.
+**Status: FINAL — museum runs complete (section 6); ready for the landing lane.**
+Prepared by the main-perf lane, 2026-11-25.
 
 ## 1. What is being handed over
 
@@ -35,13 +35,13 @@ sbv_static_binding_vecs, fold_site, linear_accumulator, line_chunk, pscr_agg, ra
 - **Fixed at the producer:** `grok/zero-heap-z` @ b032ae7419c, carried here as 930cfdfbc6 + records 71cb22f532.
 - **Re-proof on the fix pair** (0d10843839ce868c): fold_par 68/68 with ZH on AND pass with ZH off; zh_with_redefs pass; adjacent named tests fold_site, linear_accumulator, sbv_static_binding_vecs pass. The 21:11 ET gate conditions are all met — re-derived, fixed at the producer, fold_par green on the rebuilt pair — and the package assembles with **no open fold_par row**.
 
-## 6. Museum — PENDING
+## 6. Museum — COMPLETE
 
-- Candidate run: builder 0b6d8199064bddd5 (the rebased pair), `bench/museum/run.sh <tree> --sets lanes --workers "1 4"`, sizes s m — IN FLIGHT on J (started 2026-11-24 20:21 ET).
-- Baseline run: the CP19 pair 963f15a1d29e021d (built from integration tip f86f75bf3b's own stale-0 records + the K1 kernel; reproduced byte-identically on a second link; speed gate 0.86) — TO RUN when the candidate run completes.
-- Both SCOREBOARD.md snapshots (candidate, CP19 baseline) attach to this section when the runs land.
-- Known reds reproduce on the candidate pair: reduce_kv m n=500000 traps rc 134 in all three switch arms — a banked c22 baseline red (one of the five baseline failing rows on the a1e26109 lineage), not a new trap. Per John's ruling, the c22 lazy-chain traps are ZH's discriminator's fix path and zipmap is a CP20 program_runtime unit.
-- First whole-museum run's wall time → a `toolchain/prices.tsv` row: PENDING the candidate run's completion.
+- Candidate run: builder `0b6d8199064bddd5` (the rebased pair), `bench/museum/run.sh <tree> --sets lanes --workers "1 4"`, sizes s m, on J. START 2026-11-24 08:21:30 PM ET, END 2026-11-25 02:10:32 AM ET — wall 20,942 s. 276 rows: 266 hash-yes, 10 hash-fail, every fail an rc-134 trap inside the banked c22 known-red set (reduce_kv m in all three switch arms; fib_lazy m; seq_combinators m w1+w4; zipmap_big m; lazy_seq_deep m; zipmap_threshold s n=190686 + m n=190687). No new trap. Snapshot: `specs/perf-eval/CP20-SCOREBOARD-candidate.md` (builders a1e26109 + 0b6d8199).
+- Baseline run: the CP19 pair `963f15a1d29e021d` (integration tip f86f75bf3b records + K1 kernel; byte-identical second link; speed gate 0.86), same run shape. START 2026-11-25 02:13:43 AM ET, END 2026-11-25 04:54:43 AM ET — wall 9,660 s. 164 rows (the CP19 tree serves no lane switches, so it has no SBV/ZH arms; 164 is its full manifest): 156 hash-yes, 8 hash-fail — the same known-red set minus the two lane-arm reduce_kv rows. No new trap. Snapshot: `specs/perf-eval/CP20-SCOREBOARD-baseline.md` (all three builders). Note: the baseline first launch (the run-chain waiter's, 02:10 ET) ran without ~/tools/bin on PATH and produced 15 rc=4 "wasmtime absent" rows; those rows were removed from results.tsv before the relaunch and are not results (the lane holds the pre-clean backup).
+- Headline cells (c01, m, w=1, vanilla switches): brc_plain 41.72 a/u on the CP19 baseline → 21.31 a/u on the candidate (ZH on). The candidate's own VS_ZH=0 arm reads 41.72 — digit-identical to the CP19 baseline — so the whole brc_plain delta is ZH's, and the two runs cross-validate each other. sales_rollup: 396.22 a/u on a1e26109 → 294.22 on BOTH the CP19 baseline and the candidate — that win rides in the rebased sources, not the switches.
+- Prices: the candidate run's wall is receipted in `toolchain/prices.tsv` as the `museum-run` row (20,942 s, measured 2026-11-25) — the first whole-museum run on this lineage.
+- Known reds: per John's ruling the c22 lazy-chain traps are ZH's discriminator's fix path and zipmap is a CP20 program_runtime unit; both reproduce identically on the CP19 baseline and the candidate, so neither is a package regression.
 
 ## 7. Named open item for the landing lane
 
