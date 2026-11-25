@@ -4406,7 +4406,7 @@ The first eve re-mint ran 2:54–3:49 AM ET on the shipped pair's dev image (134
 **Amendment.** Add `src/java/util/concurrent/ConcurrentHashMap.vs` after `Callable.vs` (binary-finish's position):
 135 sources. Then the family is re-minted with the same command.
 
-## Nov 25, 7:05 AM ET — CP20 unit 2 (the eve re-vendor): green but for `eve_disk_test`, a KNOWN RED with its trace
+## Nov 25, 6:43 AM ET — CP20 unit 2 (the eve re-vendor): green but for `eve_disk_test`, a KNOWN RED with its trace
 
 **What is green (measured here, branch `claude/modest-franklin-h788yi`).**
 

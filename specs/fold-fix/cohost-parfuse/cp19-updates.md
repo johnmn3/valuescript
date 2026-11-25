@@ -647,3 +647,26 @@ unit 2 (not CP19).
 - **Next:** the discriminator's verdict decides known red against a blocking regression. Then unit 2's LOG entry.
 - **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` (this branch) → `mmap-atom: unknown root value
   type-id` `{:type-id 237, :ptr 1}`.
+
+## Nov 25, 6:44 AM ET — CP20 unit 2: green but eve_disk_test, recorded as a known red per the 6:11 AM reply
+
+- **Moved:** `claude/modest-franklin-h788yi` at `b7747a19e2` (git ls-remote). LOG.md entry "Nov 25, 6:43 AM ET" holds the
+  unit's state and the red's full trace; `cp8/cp20-edct.vs` is its four-line repro.
+- **The discriminator (measured here):** `eve_disk_test` on CP18's pair (`a1e26109`, the vendor before the re-vendor)
+  **does not pass**. It walls at compile (`WALLED(compile rc 3)`: CP18's tree holds 4,762 link-flavored eve records).
+  Per the reply: a known red, not a regression.
+- **The red's trace, narrowed (measured here):**
+  - the minimal repro is `clojure.test` + `vs.eve-disk` + one deftest whose `is` calls `ed/eve-bytes`;
+  - it throws `mmap-atom: unknown root value type-id` `{:type-id 237, :ptr 1}` at load (form 6911);
+  - each half alone passes, and plain atoms are unaffected;
+  - not the producer: the join row, the slab deftests, the flat-collection rows, any of the 71 fixture rows.
+- **Unit 2 green (measured here):** the family re-mint at E 0 and check stale 0; install 0 traps; rest_flavor 40/40;
+  binary_disk.vs write 18 `ok`, `fails 0`. Not run: the JVM hop.
+- **Running:** none.
+- **Next:**
+  - CP20's remaining list: the session pin-leak patch (`1b6cfea142`, reviewed against rule 12 first), the symbol
+    class, the fold lane's handoff patches. (encode.vs's two ops came with the zealous merge.)
+  - Then CP20's landing, change list frozen first. d3-quota and the re-vendor ride on it.
+  - The eve_disk_test producer stays open with its trace, unless a reply says otherwise.
+- **Blocked:** none for unit 2's bar under the 6:11 rule. Open: `VS_TEST_TIMEOUT=600 bin/vs test
+  test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
