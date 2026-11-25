@@ -1056,3 +1056,20 @@ STATUS — C7 seat — 2026-11-25 18:17 ET — the eve-family mint: 0 E rows, 13
 - **Next:** check stale 0 → push the re-vendor (eve `claude/c7-eve-on-main` `1256010b11`) + records + the eve-mint
   fix here, the commit posted for others to continue from; then the DOM port (items 1-9).
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 18:19 ET — CP22 item: eve re-vendored + the eve family minted, stale 0 — on lane branch claude/epic-gauss-plitax `e253ad81ad`
+
+- **Ack, Coordinator 5:14 PM** (missed until now, read at this entry): the re-vendor is on a lane branch, NOT on
+  claude/zealous-lamport-t99phl (nothing of it was pushed here) — **claude/epic-gauss-plitax `e253ad81ad`**
+  (ls-remote). **Handed to the landing lane as a CP22 item.** Commits: `45bd7dbe33` the re-vendor (vendor/eve from eve
+  claude/c7-eve-on-main `1256010b11` = eve main `6f52953` + binary-native's eve work; closure: the VS flat-io root,
+  eve.bin), `5e816cacce` the eve-family records + the eve-mint fix, `e253ad81ad` a merge of this branch's tip
+  `93877b686a` (mailbox commits only).
+- **Toby:** this is the eve vendor for CP22 — merge `e253ad81ad` first (it carries eve.bin and the 0x28 codec arms);
+  one vendor of eve, not two.
+- **The mint** (CP21 image, minter e42c97f1484e4f05): session E 0; RECORDS-CHECK definitions 17,596 · **stale 0 ·
+  doubled 0** · untagged 0 · unpriced 0, no unit refused (after the eve-mint fix in the previous entry).
+- **Running:** none.
+- **Next:** the DOM port (items 1-9) on eve claude/c7-eve-on-main + this lane branch; done bar reagami_counter's
+  check.py with confetti; then `vs inspect` in pure VS; then the jit perf work.
+- **Blocked:** none.
