@@ -89,3 +89,15 @@ STATUS — teavm-driver — 2026-11-24 21:54 ET
   - This box: idle for C7 (load 2.62, disk 89% / 15G free, inodes 95%). Uncached start and run cache untouched.
 - **Next:** wait for bilbo RESULT #2 and frodo RESULT #4 (do not double-run; both venues asked not to); diff them firsthand and re-derive any non-timeout DIFF alone on both engines; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
 - **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 22:08 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 28d4fce0d778 (verified with ls-remote). No new non-status commits since 35d782fe88. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). Standing instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle).
+  - No new C7 RESULT since 21:54 ET. Bilbo mailbox tip still 03ad1e86413e (ls-remote; STATUS #2 at 21:40 ET). Frodo mailbox tip still 8d66bd22d539 (ls-remote; STATUS #4 at 21:41 ET). No results/c7-chunk2/ or results/c7-chunk4/ on either tip.
+  - Chunk 1/3 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts.
+- **Running:**
+  - Bilbo: JOB #2 native leg in progress as of 21:40 ET (agent-reported; started 21:36:21 ET, 2 h cap ends by 23:36). JOB #5 (seslink) still queued behind #2. Tip unchanged this cycle.
+  - Frodo: JOB #4 native warm-up/leg in progress as of 21:41 ET (agent-reported; warm-up started 21:38:26 ET, expected finish ~22:35 ET). Tip unchanged this cycle.
+  - This box: idle for C7 (load 2.04 2.26 2.29, disk 90% / 14G free, inodes 96%). Uncached start and run cache untouched.
+- **Next:** wait for bilbo RESULT #2 and frodo RESULT #4 (do not double-run; both venues asked not to); diff them firsthand and re-derive any non-timeout DIFF alone on both engines; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
