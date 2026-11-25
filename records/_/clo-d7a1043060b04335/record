@@ -1,7 +1,7 @@
 vs-record 1
 name clo-d7a1043060b04335
 source vendor/eve/src/eve/vec.cljc
-span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
 module clo-d7a1043060b04335 clo-d7a1043060b04335.wasm sha256:0cc270bb726e932522cf7651a7eea1d45c06e077849dfc2f3a12dadc7ebe4077 971 kind=1 cid=clo-d7a1043060b04335 capc=0 argc=1 arity=65
 leaf clo-d7a1043060b04335 0 "\x02:sio__"
 leaf clo-d7a1043060b04335 1 "vs.core/prog-h-raw-get"

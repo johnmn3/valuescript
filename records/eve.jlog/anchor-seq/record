@@ -1,0 +1,31 @@
+vs-record 1
+name eve.jlog/anchor-seq
+source vendor/eve/src/eve/jlog.cljc
+span sha256:5eed23b8fc376427b925272315e3672d2d65e38c24276f9b20d75be983a63523 118
+module meta meta.wasm sha256:8792eaa178c79f0c94158639386352be5ce1dbe2c074c32df6c8e36701bb122f 820 kind=0
+module fn fn.wasm sha256:9002a817117a5060b037de170bebea2577d57092ba56b63ccaefa24ade4b95a2 577 kind=1 arity=65
+leaf meta 0 "eve.jlog/anchor-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01anchor-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The seq of the newest durable ANCHOR (-1: none yet)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "eve.jlog/H_ANCHOR"
+leaf fn 3 "lookup-value"
+leaf fn 4 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 5 "vs.core/rt-ptab-call2"
+inline eve.mem/-load-i32
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

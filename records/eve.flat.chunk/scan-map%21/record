@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/scan-map!
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:2ff687829aa93ce8c310c6596adce491bb1f828d3de775e5231be297afb8744c 4372
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 1000000
 module fn fn.wasm sha256:456de51b979f7d868425a73be8b11f5f5da3b91cfe01a100ed99af14d9285721 1272 kind=1 arity=68
 leaf fn 0 "seq"

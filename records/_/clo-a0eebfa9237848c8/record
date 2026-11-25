@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a0eebfa9237848c8
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:8d025509d87c82d88d067fa7488afaefc75d3f1bf05de38effa67208d31df952 3476
+span sha256:6b6576f9eba08f70979c5ed8b008bf3b99f62059adeefdac70b5bf146b2556bf 3499
 module clo-a0eebfa9237848c8 clo-a0eebfa9237848c8.wasm sha256:65a56cb5265ed38e398160b12bb99ffc8fbb467783b6fb1d060f9fc779f805dc 922 kind=1 cid=clo-a0eebfa9237848c8 capc=0 argc=1 arity=65
 leaf clo-a0eebfa9237848c8 0 "coll?"
 leaf clo-a0eebfa9237848c8 1 "vs.core/prog-h-vs-type"

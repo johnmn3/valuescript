@@ -8,6 +8,7 @@ eve.flat.chunk/convert-nominal-rep
 eve.flat.chunk/convert-rep
 eve.flat.chunk/flat-handle?
 eve.flat.chunk/host-bytes?
+eve.flat.chunk/host-object-array?
 eve.flat.chunk/typed-rep
 into
 list

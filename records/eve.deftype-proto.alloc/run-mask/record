@@ -1,9 +1,31 @@
 vs-record 1
 name eve.deftype-proto.alloc/run-mask
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
-order 1000000
+span sha256:3d8786254de762d1569d6a11ff8a8ac3d4f8844599d19465dbf8b5933e583616 475
+module meta meta.wasm sha256:1895cc575edebf2df8fb84f437fb21fd2a1105cb3b76080632ebff1b66d22332 1168 kind=0
 module fn fn.wasm sha256:4f17d34bafa98622da07f435f12c9e7e6cd7846f33a3acbbb33731a3938727f3 2686 kind=1 arity=67
+leaf meta 0 "eve.deftype-proto.alloc/run-mask"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.deftype-proto.alloc"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-mask"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The bits of the run [s, e) inside the bitmap word starting at wstart,\x0a        as an int mask (0 when the word holds none of the run)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01long"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01e"
+leaf meta 17 "\x01wstart"
+leaf meta 18 "\x02:private"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-sub"

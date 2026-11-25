@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3a6506ef1ac04674
 source vendor/eve/src/eve/guard.clj
-span sha256:46460f625937db8aa6127c81869a555a7732a605f02eac27c2a00ef62cbdaa41 1332
+span sha256:5c47b966510cd2b33c3485f869f2e4479957ff30969564dd9d62c30284e6f096 1277
 module clo-3a6506ef1ac04674 clo-3a6506ef1ac04674.wasm sha256:8a0fa36592243321f8a9696f8276448821cc646aaa498ecbd9e6e3e07000b82e 1976 kind=1 cid=clo-3a6506ef1ac04674 capc=0 argc=1 arity=65
 leaf clo-3a6506ef1ac04674 0 "\x02:vs-lay--1183633495"
 leaf clo-3a6506ef1ac04674 1 "vs.core/rt-slot-ref"

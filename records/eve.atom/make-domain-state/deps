@@ -3,6 +3,7 @@ clojure.core/merge
 clojure.core/volatile!
 eve.atom/park-fn
 eve.host/token
+eve.host/volatile!
 eve.mem/-atomic-rmw?
 eve.tally/register-parker!
 list

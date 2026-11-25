@@ -1,7 +1,7 @@
 vs-record 1
 name clo-01aa696ef65e6cbb
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
 module clo-01aa696ef65e6cbb clo-01aa696ef65e6cbb.wasm sha256:cf2312b83ddaeb29ec900dddd6bcc2e6eaccd42658e8a188132502ebc7a48705 491 kind=1 cid=clo-01aa696ef65e6cbb capc=0 argc=2 arity=66
 leaf clo-01aa696ef65e6cbb 0 "eve.deftype-proto.alloc/ctx-free!"
 layout value

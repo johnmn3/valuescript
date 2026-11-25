@@ -1,7 +1,7 @@
 vs-record 1
 name eve.codec/put-i32-le!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:2d1b560195f723bd9bae172d0e6d8faf567d5105972662eebb5524b522f03a4c 297
+span sha256:c738454df45c9a5fcab7e612b368887572ac59ab77f997fe4ff7e980bec4237c 391
 module meta meta.wasm sha256:5d762410b8247230b6162275d0dfdb07b993009e5e541c0725cc8673c953dc42 980 kind=0
 module fn fn.wasm sha256:386f19777ec2f1dc8460ebb41f9553a7c25fbbf307bb03c6c3ca89f3ae84ccf1 2860 kind=1 arity=67
 leaf meta 0 "eve.codec/put-i32-le!"

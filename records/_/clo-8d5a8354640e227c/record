@@ -1,7 +1,7 @@
 vs-record 1
 name clo-8d5a8354640e227c
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:561e4c6af9793ac40397d37550bd3ecc67ec07cb0d5e7b9d46aa2d79c11fe6c3 3401
+span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
 module clo-8d5a8354640e227c clo-8d5a8354640e227c.wasm sha256:66333905a8c07d053ecbc16faf87619bc541fea9907d15ccc7fa79e416ba9e03 589 kind=1 cid=clo-8d5a8354640e227c capc=0 argc=1 arity=65
 leaf clo-8d5a8354640e227c 0 "nth"
 leaf clo-8d5a8354640e227c 1 "\x02:protocol"

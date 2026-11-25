@@ -1,7 +1,7 @@
 vs-record 1
 name clo-6b08aa4dd8b80928
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
 module clo-6b08aa4dd8b80928 clo-6b08aa4dd8b80928.wasm sha256:e5ee9c8709112f527b072cddbc46ccbc9a2b252dce27a50091b073b6c786c227 1089 kind=1 cid=clo-6b08aa4dd8b80928 capc=0 argc=3 arity=67
 leaf clo-6b08aa4dd8b80928 0 "#eve/obj "
 leaf clo-6b08aa4dd8b80928 1 "vs.core/rt-kvmap-own"

@@ -1,0 +1,36 @@
+vs-record 1
+name eve.jlog/slot-off
+source vendor/eve/src/eve/jlog.cljc
+span sha256:423ec3eb2d8be031420fc6222e8b2b5ad01043bcac4aad2ee98c24a0593c1a6f 85
+module meta meta.wasm sha256:5991e99ffaf05c35ba436acbf6626b9aecd4f89e19c8438c61a2bef8052a0ffd 872 kind=0
+module fn fn.wasm sha256:8e74b144dec9c39fc60aacdd13b6b5dba37125de950c640b6da17e9a177d030a 803 kind=1 arity=67
+leaf meta 0 "eve.jlog/slot-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slot-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:keys"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01data-off"
+leaf meta 12 "zipmap"
+leaf meta 13 "\x01k"
+leaf meta 14 "\x01i"
+leaf meta 15 "\x02:private"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:n"
+leaf fn 3 "get"
+leaf fn 4 "\x02:data-off"
+leaf fn 5 "eve.jlog/SLOT_BYTES"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

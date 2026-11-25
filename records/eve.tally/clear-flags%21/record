@@ -3,7 +3,7 @@ name eve.tally/clear-flags!
 source vendor/eve/src/eve/tally.cljc
 span sha256:8991e0716f62ccc8d4f7ff3a44186b7ea9f9c346fb717c9225748468cd8cdc37 204
 module meta meta.wasm sha256:3b52777c059d735ddd57bbb597c060b36334406c6198af0cb640acd8947398e4 891 kind=0
-module fn fn.wasm sha256:521525b850977605f88156d1306392dbc2672fdf14cb98a1a28fec5057c47964 3211 kind=1 arity=66
+module fn fn.wasm sha256:c3aada36232dab33b5fd6d7d2c121af382042178a436a6843fc4bae1a9ca48d6 3147 kind=1 arity=66
 leaf meta 0 "eve.tally/clear-flags!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

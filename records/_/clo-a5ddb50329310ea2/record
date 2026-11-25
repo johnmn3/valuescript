@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a5ddb50329310ea2
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:eb13a6338da6d441380bef3533c9c4e651add11ce4315e491cfd8fb06f769bc6 754
+span sha256:52eaf0eea2ad49a1f7b30cb7431095fe6188a66b4bb0fe2809cc5f2748fbc51f 277
 module clo-a5ddb50329310ea2 clo-a5ddb50329310ea2.wasm sha256:34f315c44c38922c02371ff135e70a9a58838e6c20d28e5838842510636acf46 521 kind=1 cid=clo-a5ddb50329310ea2 capc=1 argc=0 arity=65
 leaf clo-a5ddb50329310ea2 0 "vs.core/num-max"
 leaf clo-a5ddb50329310ea2 1 "lookup-value"

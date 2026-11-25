@@ -1,7 +1,7 @@
 vs-record 1
 name clo-5f3c4f31ee106caf
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
 module clo-5f3c4f31ee106caf clo-5f3c4f31ee106caf.wasm sha256:4a4ecbae6deb57131fd79d1ed75192a25dd3c6779e23ed1241a0647c81ad6977 542 kind=1 cid=clo-5f3c4f31ee106caf capc=2 argc=1 arity=67
 leaf clo-5f3c4f31ee106caf 0 "-sio-read-u16"
 leaf clo-5f3c4f31ee106caf 1 "get"

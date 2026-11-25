@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bf879767d532ed85
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-bf879767d532ed85 clo-bf879767d532ed85.wasm sha256:7d5fda04de5fd7e98d712ca6a8c470bfb71e7b3a04487b8e6ad110a05f241640 697 kind=1 cid=clo-bf879767d532ed85 capc=0 argc=2 arity=66
 leaf clo-bf879767d532ed85 0 "\x02:eve.flat.chunk/absent"
 leaf clo-bf879767d532ed85 1 "eve.flat.chunk/IMapSource--vs-t--lookup"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-4f04e9522b6cf394
 source vendor/eve/src/eve/set.cljc
-span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
 module clo-4f04e9522b6cf394 clo-4f04e9522b6cf394.wasm sha256:4a3b222e2e5d4cdc95a1168b08972682d5f57ebab5b370c814537be5679d5ae9 841 kind=1 cid=clo-4f04e9522b6cf394 capc=0 argc=3 arity=67
 leaf clo-4f04e9522b6cf394 0 "\x02:sio__"
 leaf clo-4f04e9522b6cf394 1 "vs.core/prog-h-raw-get"

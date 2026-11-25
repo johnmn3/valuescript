@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat-io/varint-len
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
+span sha256:974dea68d63fc4b64d7de584ad9c0bee9542c7aaca7cd3ae5021f9d163209153 2565
 order 1000000
 module fn fn.wasm sha256:c23cc3f7ea60f5587ba4010f923607ea0c2f5983ae7eea53400ef8adebdcf7a1 1116 kind=1 arity=65
 leaf fn 0 "vs.core/rt-lng-bits"

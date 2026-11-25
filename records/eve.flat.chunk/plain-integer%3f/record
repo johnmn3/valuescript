@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/plain-integer?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:90375c61c67298eecb077911db05d469f28d74c6b4cc19cec02974e6f9322641 774
+span sha256:94f68d41e671094aee3e7d01000ca15a0ea5e08f42045077ac02478c3a428683 834
 order 1000000
 module fn fn.wasm sha256:386ad68a445aba7cb465fce1ffeddccbe0c5307426df58ac798b5a75f12ac880 3444 kind=1 arity=65
 leaf fn 0 "vs.core/num-integer?"

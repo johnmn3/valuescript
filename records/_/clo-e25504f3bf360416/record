@@ -1,7 +1,7 @@
 vs-record 1
 name clo-e25504f3bf360416
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:ded6e5f40f6b12aea20fd75a685bb3e1dc993e47552fd6e1dcb9a580bbcaef6f 2096
+span sha256:d2dd9c31e8acbcfe243ba626d3aa5c6e88f876fd7687e73a04a60a55538b5299 2155
 module clo-e25504f3bf360416 clo-e25504f3bf360416.wasm sha256:435550ff9ab8ffed548341d367f78b0e1b13437e0cf6258bc5693b5acb0ef671 1393 kind=1 cid=clo-e25504f3bf360416 capc=0 argc=1 arity=65
 leaf clo-e25504f3bf360416 0 "java.lang/Float"
 leaf clo-e25504f3bf360416 1 "vs.core/prog-h-type-object"

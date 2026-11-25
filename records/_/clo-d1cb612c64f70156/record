@@ -1,7 +1,7 @@
 vs-record 1
 name clo-d1cb612c64f70156
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:75f6a9cd4e045febe746357281e1aa4007d6739e05dfc9fd5ef2591c1870a7cf 690
+span sha256:19f4440122c0efcad293cd9a434267797bc8c94cd7cce56c5628436db191f297 729
 module clo-d1cb612c64f70156 clo-d1cb612c64f70156.wasm sha256:affa036ee60424444e614f84072e60478ec8c83489b6bc7eb142a5a6e6301523 9754 kind=1 cid=clo-d1cb612c64f70156 capc=4 argc=0 arity=68
 leaf clo-d1cb612c64f70156 0 "\x02:vs-lay--1363630886"
 leaf clo-d1cb612c64f70156 1 "vs.core/rt-slot-ref"

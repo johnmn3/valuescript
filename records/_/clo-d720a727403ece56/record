@@ -2,7 +2,7 @@ vs-record 1
 name clo-d720a727403ece56
 source vendor/eve/src/eve/tally.cljc
 span sha256:920918cd3f28f4d128559696e7b4d9b5c1abc2d41942caa4d35a5cb6a039a7fb 2436
-module clo-d720a727403ece56 clo-d720a727403ece56.wasm sha256:fbff41547675d4e4d71849b248c5daaa945d9dd45459007c3a1142322224b71d 4479 kind=1 cid=clo-d720a727403ece56 capc=2 argc=1 arity=67
+module clo-d720a727403ece56 clo-d720a727403ece56.wasm sha256:29b7e0e8ebeda002b38828c90b4b2004626795f9ef1633ed298e449d1d166b43 4576 kind=1 cid=clo-d720a727403ece56 capc=2 argc=1 arity=67
 leaf clo-d720a727403ece56 0 "nth"
 leaf clo-d720a727403ece56 1 "number?"
 leaf clo-d720a727403ece56 2 "vs.core/rt-lng-bits"
@@ -15,7 +15,8 @@ leaf clo-d720a727403ece56 8 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf clo-d720a727403ece56 9 "vs.core/num-long"
 leaf clo-d720a727403ece56 10 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
 leaf clo-d720a727403ece56 11 "lookup-value"
-leaf clo-d720a727403ece56 12 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
-leaf clo-d720a727403ece56 13 "vs.core/num-lt"
+leaf clo-d720a727403ece56 12 "vs.core/num-ulong"
+leaf clo-d720a727403ece56 13 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf clo-d720a727403ece56 14 "vs.core/num-lt"
 layout value collection
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

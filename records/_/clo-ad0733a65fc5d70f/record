@@ -1,7 +1,7 @@
 vs-record 1
 name clo-ad0733a65fc5d70f
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
+span sha256:211fa8512ffe850eb282b19e56066e8923007a62438f2cce669e285ab49d1e94 3611
 module clo-ad0733a65fc5d70f clo-ad0733a65fc5d70f.wasm sha256:5b59d175019c951a6ce5168b1c17b36c4d8196ff0514bf30cf283d1e31de77ce 609 kind=1 cid=clo-ad0733a65fc5d70f capc=0 argc=1 arity=65
 leaf clo-ad0733a65fc5d70f 0 "java.lang.Throwable"
 leaf clo-ad0733a65fc5d70f 1 "vs.core/prog-h-catch?"

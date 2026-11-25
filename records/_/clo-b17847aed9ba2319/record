@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b17847aed9ba2319
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:ded6e5f40f6b12aea20fd75a685bb3e1dc993e47552fd6e1dcb9a580bbcaef6f 2096
+span sha256:d2dd9c31e8acbcfe243ba626d3aa5c6e88f876fd7687e73a04a60a55538b5299 2155
 module clo-b17847aed9ba2319 clo-b17847aed9ba2319.wasm sha256:7e476454d814fa311613ca4d13cf4c1addefef1ffe2760a44ddb470f490b3899 484 kind=1 cid=clo-b17847aed9ba2319 capc=1 argc=1 arity=66
 leaf clo-b17847aed9ba2319 0 "\x02:sym"
 leaf clo-b17847aed9ba2319 1 "get"

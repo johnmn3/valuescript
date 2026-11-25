@@ -3,7 +3,7 @@ name eve.flat.chunk/write-typetab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:364a39521a1dcc325c6ca4a64c53c23fa9b42ca4b621fab9b62c730fd9b18b9d 583
 module meta meta.wasm sha256:3ca08738aad41d8b2fc61a9ec26489906f6d75210bc885e6633e0eb1b942e03e 810 kind=0
-module fn fn.wasm sha256:6e371bab99ba82501f256b40e8bde19729ab4dc95076b87b89e266f913f33ae9 3957 kind=1 arity=66
+module fn fn.wasm sha256:806dd022efa05ddb40b82f682d1851d44a270bd1a9b88fb067e3a81f3a1fdf3e 4133 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/write-typetab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,31 +52,31 @@ leaf fn 28 "vs.core/num-inc"
 leaf fn 29 "alength"
 leaf fn 30 "vs.core/num-ulong"
 leaf fn 31 "wBytes"
-leaf fn 32 "eve.flat.chunk/fp-cell"
+leaf fn 32 "vs.core/num-long"
 leaf fn 33 "wI64"
 leaf fn 34 "\x02:name"
 leaf fn 35 "\x02:class"
 leaf fn 36 "\x02:sym"
-leaf fn 37 "vs.core/num-long"
-leaf fn 38 "nth"
-leaf fn 39 "\x02:prim"
-leaf fn 40 "vs.core/num-equals"
-leaf fn 41 "\x02:ref"
-leaf fn 42 "\x02:ser"
-leaf fn 43 "java.lang.IllegalArgumentException"
-leaf fn 44 "No matching clause: "
-leaf fn 45 "cons"
-leaf fn 46 "seq-rest"
-leaf fn 47 "vs.interop/java-str"
-leaf fn 48 "vs.core/prog-h-throwable"
-leaf fn 49 "throw-error"
-leaf fn 50 "wU8"
-leaf fn 51 "next"
+leaf fn 37 "nth"
+leaf fn 38 "\x02:prim"
+leaf fn 39 "vs.core/num-equals"
+leaf fn 40 "\x02:ref"
+leaf fn 41 "\x02:ser"
+leaf fn 42 "java.lang.IllegalArgumentException"
+leaf fn 43 "No matching clause: "
+leaf fn 44 "cons"
+leaf fn 45 "seq-rest"
+leaf fn 46 "vs.interop/java-str"
+leaf fn 47 "vs.core/prog-h-throwable"
+leaf fn 48 "throw-error"
+leaf fn 49 "wU8"
+leaf fn 50 "next"
 inline eve.encoding/utf8-bytes
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-i64
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
 inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/fp-cell
 layout value
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

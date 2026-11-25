@@ -3,7 +3,7 @@ name eve.flat.chunk/typed-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4a3fdca90e33c111463b8768b4e5462d9dcea2498e6576138ed9c16e84622806 245
 module meta meta.wasm sha256:4234af5d690403c462663cdd364afba261a8a0cd247535fa9acd8717c599edac 805 kind=0
-module fn fn.wasm sha256:e478e03c85bfc293755d02014a730081de1511593e0b95a2f9399e1fada629e5 1423 kind=1 arity=66
+module fn fn.wasm sha256:a40c4a22d1ef4f2d9980e419062b5e0f39265db0f2f143fe26e39f9e60745027 1426 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/typed-shape"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,8 +30,8 @@ leaf fn 6 "\x02:vs-lay--1536169871"
 leaf fn 7 "vs.core/rt-slot-ref"
 leaf fn 8 "\x02:tkey"
 leaf fn 9 "vs.core/rt-field"
-leaf fn 10 "\x02:fp"
-leaf fn 11 "eve.flat.chunk/fp-key"
+leaf fn 10 "identity"
+leaf fn 11 "\x02:fp"
 leaf fn 12 "\x02:shapes"
 leaf fn 13 "keys"
 leaf fn 14 "eve.flat.chunk/sort-by-key-bytes"

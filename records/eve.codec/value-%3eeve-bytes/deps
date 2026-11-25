@@ -28,10 +28,12 @@ eve.codec/TAG-SYMBOL-SHORT
 eve.codec/TAG-UUID
 eve.codec/bigdec->eve-bytes
 eve.codec/bigint->eve-bytes
+eve.codec/bytes->eve-bytes
 eve.codec/check-symbol-len!
 eve.codec/flat-map->eve-bytes
 eve.codec/flat-set->eve-bytes
 eve.codec/flat-vec->eve-bytes
+eve.codec/host-bytes?
 eve.codec/kw-encode-cache
 eve.codec/put-f64-le!
 eve.codec/put-i32-le!
@@ -39,8 +41,6 @@ eve.codec/put-i64-le!
 eve.codec/ratio->eve-bytes
 eve.codec/ref->eve-bytes
 eve.codec/small-int-cache
-eve.deftype-proto.data/-plain
-eve.deftype-proto.data/IPlain
 eve.encoding/arraycopy
 eve.encoding/big-integer?
 eve.encoding/bigdec?
@@ -67,7 +67,6 @@ map?
 name
 namespace
 nil?
-satisfies?
 seq?
 sequential?
 set?

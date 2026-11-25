@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/pop-flat
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:f7bcc4d218f59ef83f4896ff573312a24b8079f8a669351d9b81096820954ee7 1134
+span sha256:345eec82d6f9f4fa71715889a4106cf0eaa6825edf59916ac3e24d014c8e5f66 1258
 module meta meta.wasm sha256:f7cd4a2e40db5d95a1cf15091e899430c60c6a503f87c71c5b7eb58ee83d1cef 721 kind=0
 module value value.wasm sha256:7f7ced83d203d1a5a903d33d309fc49b6801ba36fadea0ddb1c006c1c9137d1e 475 kind=2
 module meta.1 meta.1.wasm sha256:2dd882f37d55d7e94e2de00a54913a74957a811cf881e09a4e51b99786edf2c5 698 kind=0

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f0fe0afbbe231ef9
 source vendor/eve/src/eve/list.cljc
-span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
 module clo-f0fe0afbbe231ef9 clo-f0fe0afbbe231ef9.wasm sha256:4669018a0351a35b33381c5434dc093aa33ad24edd2f3eee0a6430d825dfc007 731 kind=1 cid=clo-f0fe0afbbe231ef9 capc=0 argc=1 arity=65
 leaf clo-f0fe0afbbe231ef9 0 "\x02:sio__"
 leaf clo-f0fe0afbbe231ef9 1 "vs.core/prog-h-raw-get"

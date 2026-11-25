@@ -1,7 +1,7 @@
 vs-record 1
 name clo-c5665f2bf30e7ab2
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:75f6a9cd4e045febe746357281e1aa4007d6739e05dfc9fd5ef2591c1870a7cf 690
+span sha256:19f4440122c0efcad293cd9a434267797bc8c94cd7cce56c5628436db191f297 729
 module clo-c5665f2bf30e7ab2 clo-c5665f2bf30e7ab2.wasm sha256:e2af32214364c8b8bd8f9d25ef2e51fe05f846f7b7f7f0b80d1fb3e12c83f298 500 kind=1 cid=clo-c5665f2bf30e7ab2 capc=2 argc=1 arity=67
 leaf clo-c5665f2bf30e7ab2 0 "assoc"
 layout value collection

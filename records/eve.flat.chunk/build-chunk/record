@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/build-chunk
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
+span sha256:211fa8512ffe850eb282b19e56066e8923007a62438f2cce669e285ab49d1e94 3611
 module meta meta.wasm sha256:32b74366b8d101ef7e0dccde6a7a7615ebe6853743a20a1861948c77e45228bd 1832 kind=0
 module fn fn.wasm sha256:94faa1fc0d373bcd039c558d5b400972c1991c7a310bd82347e5f07257ec12a5 5274 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/build-chunk"

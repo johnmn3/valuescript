@@ -1,7 +1,7 @@
 vs-record 1
 name eve.array/EveArray--vs-new
 source vendor/eve/src/eve/array.cljc
-span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
 order 1000000
 module fn fn.wasm sha256:0c174b22a8b6f2bdb67db6c5df158057f10edd0680fb600174dc1468235e94a3 908 kind=1 arity=70
 leaf fn 0 "\x02:vs-type"

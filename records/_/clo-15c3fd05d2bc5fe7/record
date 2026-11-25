@@ -1,0 +1,18 @@
+vs-record 1
+name clo-15c3fd05d2bc5fe7
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-15c3fd05d2bc5fe7 clo-15c3fd05d2bc5fe7.wasm sha256:bef72bb4a72d78c2ed2bf6ea683d76cee9ea397764383331980bd2138e7f3a89 1212 kind=1 cid=clo-15c3fd05d2bc5fe7 capc=0 argc=1 arity=65
+leaf clo-15c3fd05d2bc5fe7 0 "\x01_h"
+leaf clo-15c3fd05d2bc5fe7 1 "\x01_d"
+leaf clo-15c3fd05d2bc5fe7 2 "vs.core/rt-setof-own"
+leaf clo-15c3fd05d2bc5fe7 3 "\x02:unsynchronized-mutable"
+leaf clo-15c3fd05d2bc5fe7 4 "zipmap"
+leaf clo-15c3fd05d2bc5fe7 5 "with-meta"
+leaf clo-15c3fd05d2bc5fe7 6 "\x01ctx"
+leaf clo-15c3fd05d2bc5fe7 7 "vs.core/num-equals"
+leaf clo-15c3fd05d2bc5fe7 8 "\x02:tag"
+leaf clo-15c3fd05d2bc5fe7 9 "\x01Ctx"
+leaf clo-15c3fd05d2bc5fe7 10 "vs.core/rt-kvmap-own"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

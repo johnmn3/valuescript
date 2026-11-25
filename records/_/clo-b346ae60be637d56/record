@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b346ae60be637d56
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:176ab13a71c9f601601b46785c805b21e0273e0adc71ffde2a7493f4a4c6fd99 1771
+span sha256:1e4380e99ff56780996d537629aac49095311e666a02ac2fa9263843e1d4c96b 2270
 module clo-b346ae60be637d56 clo-b346ae60be637d56.wasm sha256:22c7f1a9a3679b5dc44483a226e9dd3adcdad0687b558a023830e93586692eab 498 kind=1 cid=clo-b346ae60be637d56 capc=1 argc=0 arity=65
 leaf clo-b346ae60be637d56 0 "eve.flat.chunk"
 leaf clo-b346ae60be637d56 1 "name"

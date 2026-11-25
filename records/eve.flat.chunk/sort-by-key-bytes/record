@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/sort-by-key-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:6008f8bcba7c6393f97a64196b185fb3c15013ca25c2e77741f3d225a282e488 758
+span sha256:89c12ab6d4abaa1eea1df1169b0783c2b9ae4a68e63670ebf435afbcb9247cb2 844
 module meta meta.wasm sha256:d27e9d275f8f1969fbd98f14f748a69c4db404dfdf6632d70c527d9382e17aad 1293 kind=0
 module fn fn.wasm sha256:8c8fdb15ae3857a88bfd09e8045d0f9481ce2a97b5de0ca29520932397afef06 677 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sort-by-key-bytes"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f025ab4f2317bbbd
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:ded6e5f40f6b12aea20fd75a685bb3e1dc993e47552fd6e1dcb9a580bbcaef6f 2096
+span sha256:d2dd9c31e8acbcfe243ba626d3aa5c6e88f876fd7687e73a04a60a55538b5299 2155
 module clo-f025ab4f2317bbbd clo-f025ab4f2317bbbd.wasm sha256:b2c3585ca9fee1d33bb28e631e8cbda0f51a7cb5cc6a847dc6b34788ce5db0dc 499 kind=1 cid=clo-f025ab4f2317bbbd capc=1 argc=1 arity=66
 leaf clo-f025ab4f2317bbbd 0 "\x02:sym"
 leaf clo-f025ab4f2317bbbd 1 "get"

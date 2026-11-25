@@ -1,7 +1,7 @@
 vs-record 1
 name eve.deftype-proto.serialize/get-header-constructor
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
-span sha256:801054d17a1ef7ca050ad2033296b9c4d55ed24c346422b9344b85ba2721240f 149
+span sha256:557d7b9caadc37b27cc08f63608dd48ab8f81588e9a9a58556a2ac4c85c996a3 306
 module meta meta.wasm sha256:fe0f28c4cf51f35c6a08eae55462133e686d8f27ed5b642485f921377cb62553 889 kind=0
 module fn fn.wasm sha256:8580dee6ef9ff2446f492dacf7e250d5f24c9278532a0cd97de7b630c27a5d28 549 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/get-header-constructor"

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-75ada5317aba7510
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:ffcbdd04ae9af3f1c3bad4d7e5f67d98bb5641ce719eada36dbf21751cd044eb 293
+span sha256:9dd6668af026f93f31a5e11d6e6b45d699268936e40bfc2ebb5e53a543f9cfb7 309
 module clo-75ada5317aba7510 clo-75ada5317aba7510.wasm sha256:65d86b6713e4a65c2f779c173a4699efbeeca66c909fb1096c491deae227dd5f 818 kind=1 cid=clo-75ada5317aba7510 capc=0 argc=2 arity=66
 leaf clo-75ada5317aba7510 0 "seq"
 leaf clo-75ada5317aba7510 1 "peek"

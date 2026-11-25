@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3c710ef01905c634
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-3c710ef01905c634 clo-3c710ef01905c634.wasm sha256:978bb6afb9cfd132900ac1bebbda4034ab3884d7cf5c9a96225cb1b24a9f9267 577 kind=1 cid=clo-3c710ef01905c634 capc=0 argc=3 arity=67
 leaf clo-3c710ef01905c634 0 "java.lang.UnsupportedOperationException"
 leaf clo-3c710ef01905c634 1 "vs.interop/construct"

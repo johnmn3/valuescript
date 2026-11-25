@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b8ef7500c0b797ba
 source vendor/eve/src/eve/atom.cljc
-span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
 module clo-b8ef7500c0b797ba clo-b8ef7500c0b797ba.wasm sha256:100534003a1eefc3bb45011ec8257991be24366adfc236bcbd8241ae48bba708 715 kind=1 cid=clo-b8ef7500c0b797ba capc=0 argc=3 arity=67
 leaf clo-b8ef7500c0b797ba 0 "\x01eve.atom\x00MmapAtomDomain"
 leaf clo-b8ef7500c0b797ba 1 "eve.type-readers/ITypeFields--vs-t--type-fields"

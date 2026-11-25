@@ -1,7 +1,7 @@
 vs-record 1
 name clo-82b263fe3bb53f9a
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:918195ba567365a2b5a0bc331fb4f9778316d38e0185937c2aba043338c06444 2181
+span sha256:3ea9ce6327382a1dcd71c61727bd485e3c7e38f1144fa3ea03b4862415b0a41a 2186
 module clo-82b263fe3bb53f9a clo-82b263fe3bb53f9a.wasm sha256:c6d1861a596a15c6bbb05119d5849329b4127c47f1a5798b61131ffd0000f3fd 9435 kind=1 cid=clo-82b263fe3bb53f9a capc=2 argc=1 arity=67
 leaf clo-82b263fe3bb53f9a 0 "eve.flat-io/buf"
 leaf clo-82b263fe3bb53f9a 1 "vs.core/rt-lng-bits"

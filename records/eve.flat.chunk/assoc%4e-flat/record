@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/assocN-flat
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:75f6a9cd4e045febe746357281e1aa4007d6739e05dfc9fd5ef2591c1870a7cf 690
+span sha256:19f4440122c0efcad293cd9a434267797bc8c94cd7cce56c5628436db191f297 729
 module meta meta.wasm sha256:876c66f0ede7ca476bf6466a849a2497058cbb12eacdd01f3b7e865c743f121a 759 kind=0
 module value value.wasm sha256:112e6d10dfb77cc5dfd1b72e2465ae25403d5bb3ce42717ff1131da5480bf8a9 478 kind=2
 module meta.1 meta.1.wasm sha256:cf2962199074bb13227b7a6a94258cb5828d561a408374cc7cf24ebafdb2fc03 704 kind=0

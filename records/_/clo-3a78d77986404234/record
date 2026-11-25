@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3a78d77986404234
 source vendor/eve/src/eve/atom.cljc
-span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
 module clo-3a78d77986404234 clo-3a78d77986404234.wasm sha256:bae7487bb86cae713e7ad74c151785ccce4e6fe61a369dd0360a87fff94b74d6 1119 kind=1 cid=clo-3a78d77986404234 capc=0 argc=3 arity=67
 leaf clo-3a78d77986404234 0 "\x02:domain-state"
 leaf clo-3a78d77986404234 1 "vs.core/prog-h-raw-get"

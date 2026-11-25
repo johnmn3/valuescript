@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat-io/varint-next
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
+span sha256:974dea68d63fc4b64d7de584ad9c0bee9542c7aaca7cd3ae5021f9d163209153 2565
 order 1000000
 module fn fn.wasm sha256:1928ed02cfe5fb4ccccddd1b2ba0a2c84bce33cfab765a98a75314b7a8c7ff31 2885 kind=1 arity=66
 leaf fn 0 "vs.core/rt-scope-open-mark"

@@ -1,0 +1,75 @@
+vs-record 1
+name eve.atom/jlog-open!
+source vendor/eve/src/eve/atom.cljc
+span sha256:2a2bff0a32aa18b1bd2c53bb8630fb31cf651db03d2b148fb57506fda74ccb7a 1511
+module meta meta.wasm sha256:4bf9a7a00dc0629cacd8d2c487b645e45667379e1f19d09f91fc7757894854ae 1262 kind=0
+module fn fn.wasm sha256:9efbf9e59bc2155d51fc116264f4a141521715a7029166758e1264d33398b40c 2587 kind=1 arity=69
+leaf meta 0 "eve.atom/jlog-open!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-open!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The jlog side of opening a domain. A creator \xe2\x80\x94 whose root went down under HOLD_RECOVERING (init-domain-root!) \xe2\x80\x94\x0a   lays the log down with its first ANCHOR, claims its slot, then lets the hold go. A joiner takes the recovery hold: a\x0a   live domain is joined as it stands; a domain no process holds is recovered (jlog-recover!). Answers {:log\x0a   :slot-idx}."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01sio"
+leaf meta 13 "\x01base-path"
+leaf meta 14 "\x01create?"
+leaf meta 15 "\x01opts"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf fn 0 ".jlog"
+leaf fn 1 "str"
+leaf fn 2 "\x02:jlog-slots"
+leaf fn 3 "get"
+leaf fn 4 "eve.jlog/DEFAULT_SLOTS"
+leaf fn 5 "lookup-value"
+leaf fn 6 "identity"
+leaf fn 7 "\x02:slots"
+leaf fn 8 "\x02:region"
+leaf fn 9 "\x02:lustre?"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "eve.jlog/create!"
+leaf fn 12 "eve.atom/jlog-anchor-fresh!"
+leaf fn 13 "eve.atom/claim-live-slot!"
+leaf fn 14 "eve.mem/IHostAtomics--vs-t--atomic-rmw?"
+leaf fn 15 "vs.core/rt-ptab-call1"
+leaf fn 16 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
+leaf fn 17 "eve.atom/HOLD_RECOVERING"
+leaf fn 18 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 19 "vs.core/rt-ptab-fn"
+leaf fn 20 "apply"
+leaf fn 21 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 22 "vs.core/rt-ptab-call3"
+leaf fn 23 "\x02:log"
+leaf fn 24 "\x02:slot-idx"
+leaf fn 25 "clo-01872766842c4bd4"
+leaf fn 26 "eve.atom/with-recovery-hold*"
+leaf fn 27 "\x02:eve.atom/live"
+leaf fn 28 "vs.core/num-equals"
+leaf fn 29 "wasi/path-filestat"
+leaf fn 30 "number?"
+leaf fn 31 "eve: "
+leaf fn 32 " is live without a jlog (a legacy journal domain in use);"
+leaf fn 33 " it can move to the jlog only on an open no other process holds"
+leaf fn 34 "\x02:base-path"
+leaf fn 35 "ex-info"
+leaf fn 36 "throw-error"
+leaf fn 37 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 38 "eve.jlog/open"
+inline eve.atom/jlog-create-opts
+inline eve.atom/jlog-path
+inline eve.atom/jlog-region-opts
+inline eve.mem/-atomic-rmw?
+inline eve.mem/-cas-i32!
+inline eve.mem/-store-i32!
+inline eve.process/file-exists?
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

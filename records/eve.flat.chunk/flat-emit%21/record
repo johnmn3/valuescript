@@ -1,8 +1,8 @@
 vs-record 1
 name eve.flat.chunk/flat-emit!
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:918195ba567365a2b5a0bc331fb4f9778316d38e0185937c2aba043338c06444 2181
-module meta meta.wasm sha256:05eac0cbe84d9d7b76034f1b003fb408518a63cbe5fbf52378d044437cfa2905 878 kind=0
+span sha256:3ea9ce6327382a1dcd71c61727bd485e3c7e38f1144fa3ea03b4862415b0a41a 2186
+module meta meta.wasm sha256:e5f440b6c60c2de6fdc27eb405b433f10c446f135fd7d0392eaa0fa5877a9bca 954 kind=0
 module value value.wasm sha256:9b3ffbfd395ad9887245164caae8a5f9f03b91e6ab8ce57c0e94d9193d0cc7fa 477 kind=2
 module meta.1 meta.1.wasm sha256:8bbae6f19d752f10533549c95fac69e4c7bbe0777b47f075631f814b6011f1a0 702 kind=0
 module fn fn.wasm sha256:fcd08add4b876ec07627e38febc40b8d63eb19144ce5dde9337fc94ce52cb57a 25535 kind=1 arity=67
@@ -18,12 +18,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "Write the flat (eve.codec) bytes of the node at off into out."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x01out"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x01out"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/flat-emit!"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/flat-emit!"

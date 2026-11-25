@@ -1,7 +1,7 @@
 vs-record 1
 name clo-2bf24ecac322c535
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+span sha256:b845699cf33b20dbe165aa394ca5b9e560b40a1d6ba2ec37354c25a8bec81af4 1597
 module clo-2bf24ecac322c535 clo-2bf24ecac322c535.wasm sha256:f71bbf80d49ccc6a856de2fa160eff95dea11c4574ee501a01098865ea08d4a2 703 kind=1 cid=clo-2bf24ecac322c535 capc=2 argc=2 arity=68
 leaf clo-2bf24ecac322c535 0 "aget"
 layout value collection

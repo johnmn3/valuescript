@@ -1,0 +1,49 @@
+vs-record 1
+name eve.jlog/claim-seal!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:14f2c852d2f75ef7cec1a26595463351872a77bca96f90ae51799ef0dd23b41d 346
+module meta meta.wasm sha256:bf85696e9f87ded3c1b395a20c73f30ed9b097ff389cf0c77a7c7be95215d78d 953 kind=0
+module fn fn.wasm sha256:7488da6c8e5929766c23c2afc3714bfc7944eaaec6061e512492fca5491cd071 3304 kind=1 arity=67
+leaf meta 0 "eve.jlog/claim-seal!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-seal!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Win the body of SEQ's slot for its reserver ME before writing its record: false when a resolver voided the slot\x0a   (the reserver was judged dead)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01seq"
+leaf meta 13 "\x01me"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:mask"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "seq?"
+leaf fn 4 "seq-to-map-for-destructuring"
+leaf fn 5 "\x02:n"
+leaf fn 6 "\x02:s"
+leaf fn 7 "eve.jlog/STATE_BASE"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "\x02:r"
+leaf fn 14 "eve.jlog/OWNER_SEALING"
+leaf fn 15 "eve.mem/IMemRegion--vs-t--cas-i32!"
+leaf fn 16 "vs.core/rt-ptab-fn"
+leaf fn 17 "apply"
+leaf fn 18 "=="
+inline eve.int32/i32
+inline eve.jlog/owner-word
+inline eve.jlog/sowner-off
+inline eve.mem/-cas-i32!
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

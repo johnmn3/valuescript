@@ -1,7 +1,7 @@
 vs-record 1
 name clo-4bfec78dc1662cbc
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+span sha256:4d5985ff110102ce009fda067680841b0c16baf52459120ffcbd3ca86b7b340c 1420
 module clo-4bfec78dc1662cbc clo-4bfec78dc1662cbc.wasm sha256:33e8cbde7b06209491170a703f8b7c5d64eaee8d4fbb6f9386cc58839cf0ab14 974 kind=1 cid=clo-4bfec78dc1662cbc capc=1 argc=1 arity=66
 leaf clo-4bfec78dc1662cbc 0 "vs.core/rt-lng-bits"
 leaf clo-4bfec78dc1662cbc 1 "vs.core/num-mul"

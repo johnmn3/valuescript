@@ -1,8 +1,8 @@
 vs-record 1
 name eve.flat.chunk/flat-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fd1b7769839250f9e5aec241e7967dbd9fde60cb90d162b096e67e691dcc740d 317
-module meta meta.wasm sha256:2a08cb04e514f856809aaa54988ce55e66d8d7309e40d5f4eeeaa62b02642165 788 kind=0
+span sha256:4d5b4f159f0dd242dc97dc7e0dec18500070c0ef51303bb4f2222a4687082c75 529
+module meta meta.wasm sha256:80669561cb92bf9481f678003fbc4eb98d79749bb720d28071b45aa67eb91036 989 kind=0
 module fn fn.wasm sha256:6bb220e0461895ed45335d7b0ef64d943dfcf52977eeb1a67cbc564e13015b64 5310 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/flat-handle?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -12,13 +12,14 @@ leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
 leaf meta 6 "\x01flat-handle?"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x02:private"
-leaf meta 11 "zipmap"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "THE FAST HANDLE TEST: x implements IFlatHandle. On the JVM one instanceof for every eve handle type, a per-class\x0a   remembered answer for anything else; satisfies? where protocols generate no JVM interface."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
 leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IFlatHandle"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"

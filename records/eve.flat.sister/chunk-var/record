@@ -1,11 +1,20 @@
 vs-record 1
 name eve.flat.sister/chunk-var
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:176ab13a71c9f601601b46785c805b21e0273e0adc71ffde2a7493f4a4c6fd99 1771
+span sha256:1e4380e99ff56780996d537629aac49095311e666a02ac2fa9263843e1d4c96b 2270
 order 1000000
-module fn fn.wasm sha256:728b4db7bf44185de78b1cdcf4a031ec507def44bea6bfb00adb11515f04cb2d 595 kind=1 arity=65
-leaf fn 0 "clo-b346ae60be637d56"
-leaf fn 1 "clo-e05a8dec63968c1f"
-leaf fn 2 "try-runtime"
+module fn fn.wasm sha256:6617641323a6ce3a7c35aa700805ae9d4ed59dd91c985f741925a7d57f9e50b2 1064 kind=1 arity=65
+leaf fn 0 "eve.flat.sister/chunk-vars"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "get"
+leaf fn 4 "clo-b346ae60be637d56"
+leaf fn 5 "clo-6edcb9c3156eb1b6"
+leaf fn 6 "try-runtime"
+leaf fn 7 "vs.core/rt-win-open"
+leaf fn 8 "vs.core/rt-win-q1"
+leaf fn 9 "vs.core/rt-win-q2"
+leaf fn 10 "assoc"
+leaf fn 11 "vs.core/prog-h-state-swap-stmt4"
 layout value
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

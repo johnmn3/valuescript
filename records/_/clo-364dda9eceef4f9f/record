@@ -1,0 +1,15 @@
+vs-record 1
+name clo-364dda9eceef4f9f
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-364dda9eceef4f9f clo-364dda9eceef4f9f.wasm sha256:80e01cce6df69bbe937897e76afdd42fe90182bbae571bf85a5598276705f8e7 896 kind=1 cid=clo-364dda9eceef4f9f capc=0 argc=1 arity=65
+leaf clo-364dda9eceef4f9f 0 "\x02:sio__"
+leaf clo-364dda9eceef4f9f 1 "vs.core/prog-h-raw-get"
+leaf clo-364dda9eceef4f9f 2 "identity"
+leaf clo-364dda9eceef4f9f 3 "\x02:offset__"
+leaf clo-364dda9eceef4f9f 4 "\x02:subtype__"
+leaf clo-364dda9eceef4f9f 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-364dda9eceef4f9f 6 "vs.core/num-pos?"
+leaf clo-364dda9eceef4f9f 7 "clo-027e99792084ba58"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

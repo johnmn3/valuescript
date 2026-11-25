@@ -1,7 +1,7 @@
 vs-record 1
 name clo-6479bb7013a888ba
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:a83c0f56c25eddf3bb859579cdd79ddd7d53203918d91dc100d7db84294808ea 505
+span sha256:137512df12b11ed473326432f332c4f0545bd46748b2b7b40f8a585a7ce19915 728
 module clo-6479bb7013a888ba clo-6479bb7013a888ba.wasm sha256:d77f18dc7d1ed25c45a041f3737431d22379c88e1cc9df58da9f9352e611863c 680 kind=1 cid=clo-6479bb7013a888ba capc=2 argc=0 arity=66
 leaf clo-6479bb7013a888ba 0 "eve.flat-io/buf"
 leaf clo-6479bb7013a888ba 1 "eve.flat.chunk/flat-emit!"

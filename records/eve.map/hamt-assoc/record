@@ -1,7 +1,7 @@
 vs-record 1
 name eve.map/hamt-assoc
 source vendor/eve/src/eve/map.cljc
-span sha256:1e199cf7c79c855aae6b00c253b948238262f50cda05348deac1ecdafb46c59c 8492
+span sha256:3a36598ccabfa941c06bb6d9216f76e36c66a561ec2365b94f35f3f023312e90 8613
 module meta meta.wasm sha256:8d2f60b44f23c4100057f8abef56da3bddcf43183d8a3cc5fd8f4a440a4bb522 914 kind=0
 module fn fn.wasm sha256:8d4ee4e6bd497ba364dd8f66dafa05377fa304870db195d9e24594b188a1bd45 123372 kind=1 arity=70
 leaf meta 0 "eve.map/hamt-assoc"

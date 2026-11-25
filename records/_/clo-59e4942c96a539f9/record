@@ -1,7 +1,7 @@
 vs-record 1
 name clo-59e4942c96a539f9
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
 module clo-59e4942c96a539f9 clo-59e4942c96a539f9.wasm sha256:8cfd462a2644a2a97693b7f1a4c10cdbc4c42d49cc55c2c3a2f9a52db1a03238 591 kind=1 cid=clo-59e4942c96a539f9 capc=0 argc=2 arity=66
 leaf clo-59e4942c96a539f9 0 "key"
 leaf clo-59e4942c96a539f9 1 "val"

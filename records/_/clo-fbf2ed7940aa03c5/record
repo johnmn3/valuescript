@@ -1,7 +1,7 @@
 vs-record 1
 name clo-fbf2ed7940aa03c5
 source vendor/eve/src/eve/atom.cljc
-span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
 module clo-fbf2ed7940aa03c5 clo-fbf2ed7940aa03c5.wasm sha256:4d7292d4f80d9612e03b42f0be8383b63b33810f880dbf2cade4764cce28b9bd 648 kind=1 cid=clo-fbf2ed7940aa03c5 capc=0 argc=1 arity=65
 leaf clo-fbf2ed7940aa03c5 0 "\x02:vs-lay--965737891"
 leaf clo-fbf2ed7940aa03c5 1 "vs.core/rt-slot-ref"

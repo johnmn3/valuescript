@@ -1,0 +1,10 @@
+vs-record 1
+name clo-2bcc1161f8cfc403
+source vendor/eve/src/eve/atom.cljc
+span sha256:6c8e9e4d4f903b6b49cfab1ffaded26ee48ef6e32fe7846ce63c24825b5e6e82 664
+module clo-2bcc1161f8cfc403 clo-2bcc1161f8cfc403.wasm sha256:af8f7f400d6cb672dd1d7c82e356aede7e23a2bc286a635dcb1b83adda1e5686 491 kind=1 cid=clo-2bcc1161f8cfc403 capc=0 argc=1 arity=65
+leaf clo-2bcc1161f8cfc403 0 "\x02:off"
+leaf clo-2bcc1161f8cfc403 1 "\x02:flags"
+leaf clo-2bcc1161f8cfc403 2 "vs.core/rt-kvmap-own"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

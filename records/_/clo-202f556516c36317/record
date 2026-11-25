@@ -1,7 +1,7 @@
 vs-record 1
 name clo-202f556516c36317
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:c06ad9890f2c5accb2a4ff237ff8482adcdd2f6eb1e16c32035facf1038a2c76 5563
+span sha256:a42681cb2e67456e2341aca0bf3c9a95492038a1754b97365508ad9aa66d5655 6825
 module clo-202f556516c36317 clo-202f556516c36317.wasm sha256:364e6c2977ef1c8cc5ba1eac9c819c4600fb639937bd5b50819e324817ea88ba 2967 kind=1 cid=clo-202f556516c36317 capc=0 argc=4 arity=68
 leaf clo-202f556516c36317 0 "\x02:b"
 leaf clo-202f556516c36317 1 "vs.core/prog-h-raw-get"

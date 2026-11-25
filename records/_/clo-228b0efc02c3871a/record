@@ -1,7 +1,7 @@
 vs-record 1
 name clo-228b0efc02c3871a
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:f7bcc4d218f59ef83f4896ff573312a24b8079f8a669351d9b81096820954ee7 1134
+span sha256:345eec82d6f9f4fa71715889a4106cf0eaa6825edf59916ac3e24d014c8e5f66 1258
 module clo-228b0efc02c3871a clo-228b0efc02c3871a.wasm sha256:fb36630d61b1a692a92546a0cc18bc018e70909ddebce7d2db269a1d89591cde 11252 kind=1 cid=clo-228b0efc02c3871a capc=2 argc=0 arity=66
 leaf clo-228b0efc02c3871a 0 "\x02:vs-lay--1363630886"
 leaf clo-228b0efc02c3871a 1 "vs.core/rt-slot-ref"

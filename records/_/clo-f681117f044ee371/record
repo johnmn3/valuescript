@@ -1,14 +1,12 @@
 vs-record 1
 name clo-f681117f044ee371
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-module clo-f681117f044ee371 clo-f681117f044ee371.wasm sha256:f970dfa8d47ddeb55de26766876fad15dd0a7087f3d56ef0ffd4c15c39bbec40 684 kind=1 cid=clo-f681117f044ee371 capc=0 argc=1 arity=65
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-f681117f044ee371 clo-f681117f044ee371.wasm sha256:cb751f7025590e4df678b277603aff051c761244fcbdc3cf8c97608270abcc69 616 kind=1 cid=clo-f681117f044ee371 capc=0 argc=1 arity=65
 leaf clo-f681117f044ee371 0 "vs.core/rt-setof-own"
 leaf clo-f681117f044ee371 1 "clo-b0e0a484364ccb5e"
 leaf clo-f681117f044ee371 2 "map"
-leaf clo-f681117f044ee371 3 "eve.flat.chunk/IMapSource--vs-t--entries"
-leaf clo-f681117f044ee371 4 "lookup-value"
-leaf clo-f681117f044ee371 5 "vs.core/rt-ptab-call1"
-leaf clo-f681117f044ee371 6 "into"
+leaf clo-f681117f044ee371 3 "eve.flat.chunk/-entries"
+leaf clo-f681117f044ee371 4 "into"
 layout value
 minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,7 +1,7 @@
 vs-record 1
 name clo-440f54ca58dd5fe5
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:79913aee1c9d16285cf7b5eed5cf7e993a5946e0057443c02a4db7823e884067 3663
+span sha256:8d88bc6233a8c864fc008a49a13344f51579d52625da62a67b7ab3127bf39b88 4316
 module clo-440f54ca58dd5fe5 clo-440f54ca58dd5fe5.wasm sha256:b442573d9369c04be973d6fcd763815bc294a38eb6822019471bf98bc3197beb 505 kind=1 cid=clo-440f54ca58dd5fe5 capc=0 argc=1 arity=65
 leaf clo-440f54ca58dd5fe5 0 "\x02:name"
 leaf clo-440f54ca58dd5fe5 1 "get"

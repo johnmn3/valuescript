@@ -1,7 +1,7 @@
 vs-record 1
 name clo-5a5cfde50a0bd3f5
 source vendor/eve/src/eve/vec.cljc
-span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
 module clo-5a5cfde50a0bd3f5 clo-5a5cfde50a0bd3f5.wasm sha256:3a02c1ea96746108bce91e59269fd77b3f43c61ca22cd7444a10c7f74f65dfc1 1039 kind=1 cid=clo-5a5cfde50a0bd3f5 capc=0 argc=3 arity=67
 leaf clo-5a5cfde50a0bd3f5 0 "\x02:sio__"
 leaf clo-5a5cfde50a0bd3f5 1 "vs.core/prog-h-raw-get"

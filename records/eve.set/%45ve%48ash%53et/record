@@ -1,7 +1,7 @@
 vs-record 1
 name eve.set/EveHashSet
 source vendor/eve/src/eve/set.cljc
-span sha256:ae25a4c7e4407539801eba87ab5d100563527e19660165aa80c98f1ef94ff100 4569
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
 module value value.wasm sha256:8de168ec57855232b2961b6ef225c486359e3011bf9eaac7fdf305a98a54ba61 488 kind=2
 module meta meta.wasm sha256:1616f28960001029ba874bbdc0f534007d90c4a9ec7065acef4aedc37cca2f55 483 kind=0
 leaf value 0 "eve.set/EveHashSet"
@@ -15,7 +15,6 @@ inline eve.core/-hash
 inline eve.core/-seq
 inline eve.core/first
 inline eve.core/rest
-inline eve.core/seq
 inline eve.set/EveHashSet--vs-new
 inline eve.set/root-digest-verdict
 inline eve.set/serialize-val-bytes

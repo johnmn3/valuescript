@@ -1,0 +1,25 @@
+vs-record 1
+name clo-d4393da4374259b0
+source vendor/eve/src/eve/crc32.cljc
+span sha256:f6798ef8c2e72706894e64789fe248d32f0c4c39c713ecd4c7cdb02f99ff06aa 397
+module clo-d4393da4374259b0 clo-d4393da4374259b0.wasm sha256:79d82403efcedec48a9e36ddedcca5bba0acb27843a01d1b9331737c3dbd54ad 5420 kind=1 cid=clo-d4393da4374259b0 capc=1 argc=0 arity=65
+leaf clo-d4393da4374259b0 0 "vs.core/rt-lng-bits"
+leaf clo-d4393da4374259b0 1 "seq"
+leaf clo-d4393da4374259b0 2 "chunked-seq?"
+leaf clo-d4393da4374259b0 3 "chunk-first"
+leaf clo-d4393da4374259b0 4 "vs.core/char-count"
+leaf clo-d4393da4374259b0 5 "chunk-buffer"
+leaf clo-d4393da4374259b0 6 "nth"
+leaf clo-d4393da4374259b0 7 "vs.core/num-bnot"
+leaf clo-d4393da4374259b0 8 "vs.core/num-inc"
+leaf clo-d4393da4374259b0 9 "chunk-append"
+leaf clo-d4393da4374259b0 10 "vs.core/num-add"
+leaf clo-d4393da4374259b0 11 "chunk"
+leaf clo-d4393da4374259b0 12 "chunk-rest"
+leaf clo-d4393da4374259b0 13 "clo-ab622cc637d22cda"
+leaf clo-d4393da4374259b0 14 "chunk-cons"
+leaf clo-d4393da4374259b0 15 "first"
+leaf clo-d4393da4374259b0 16 "rest"
+leaf clo-d4393da4374259b0 17 "cons"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

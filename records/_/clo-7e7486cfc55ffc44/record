@@ -1,7 +1,7 @@
 vs-record 1
 name clo-7e7486cfc55ffc44
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-7e7486cfc55ffc44 clo-7e7486cfc55ffc44.wasm sha256:894bd5945ccfe130586f6872c8add4e76c04235a84aad077bb979ee1129147d3 1854 kind=1 cid=clo-7e7486cfc55ffc44 capc=0 argc=1 arity=65
 leaf clo-7e7486cfc55ffc44 0 "\x02:v"
 leaf clo-7e7486cfc55ffc44 1 "vs.core/prog-h-raw-get"

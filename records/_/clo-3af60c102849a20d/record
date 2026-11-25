@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3af60c102849a20d
 source vendor/eve/src/eve/list.cljc
-span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
 module clo-3af60c102849a20d clo-3af60c102849a20d.wasm sha256:f7bd19ba8c328d5dfaf85e6e4bb4b9158a5453762101104127b529d543ad64dd 10625 kind=1 cid=clo-3af60c102849a20d capc=0 argc=2 arity=66
 leaf clo-3af60c102849a20d 0 "\x02:sio__"
 leaf clo-3af60c102849a20d 1 "vs.core/prog-h-raw-get"

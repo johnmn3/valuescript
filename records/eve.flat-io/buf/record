@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat-io/buf
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:c06ad9890f2c5accb2a4ff237ff8482adcdd2f6eb1e16c32035facf1038a2c76 5563
+span sha256:a42681cb2e67456e2341aca0bf3c9a95492038a1754b97365508ad9aa66d5655 6825
 order 1000000
 module fn fn.wasm sha256:50240c841e16e9481215b75ac32b77b8d966bc8c1007d92dbc362630b302fbbd 659 kind=1 arity=65
 leaf fn 0 "byte-array"

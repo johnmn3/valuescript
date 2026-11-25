@@ -1,7 +1,7 @@
 vs-record 1
 name clo-7f2a5b063aa3192c
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:eb13a6338da6d441380bef3533c9c4e651add11ce4315e491cfd8fb06f769bc6 754
+span sha256:22c4395b5c897c23182150c6534625fcdcdc8f49af80a9d637a5c23a02f9dcfd 277
 module clo-7f2a5b063aa3192c clo-7f2a5b063aa3192c.wasm sha256:08f09f498e6cee2a910f8ce084a6cbe7decf6f8e90a291c224aa49daccb9e34d 521 kind=1 cid=clo-7f2a5b063aa3192c capc=1 argc=0 arity=65
 leaf clo-7f2a5b063aa3192c 0 "vs.core/num-min"
 leaf clo-7f2a5b063aa3192c 1 "lookup-value"

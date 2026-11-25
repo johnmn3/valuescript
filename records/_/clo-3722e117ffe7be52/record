@@ -1,7 +1,7 @@
 vs-record 1
 name clo-3722e117ffe7be52
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+span sha256:0350def25137fc82b61180bfca2f5f863468de017b517720341e3462c3c0d5b7 3000
 module clo-3722e117ffe7be52 clo-3722e117ffe7be52.wasm sha256:bc2e6cdcdf8949ea4e3f35e583b43396b82e6514b90e2a512c459044421102a3 7058 kind=1 cid=clo-3722e117ffe7be52 capc=1 argc=0 arity=65
 leaf clo-3722e117ffe7be52 0 "\x02:vs-lay--1267614709"
 leaf clo-3722e117ffe7be52 1 "vs.core/rt-slot-ref"

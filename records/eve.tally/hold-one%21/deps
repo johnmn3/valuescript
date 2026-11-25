@@ -1,7 +1,7 @@
 ==
 clojure.core/merge
 eve.deftype-proto.alloc/allocated?
-eve.deftype-proto.alloc/desc-of
+eve.deftype-proto.alloc/desc-row
 eve.int32/i32
 eve.slab-io/region-add-i32!
 eve.tally/CDEAD

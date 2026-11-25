@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.sister/instance->typed-rep
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:95c0b5eb374beccb5277e924f8c32bc2577d094b2f773585cb175d3b199af933 980
+span sha256:30429fdcb54bcb26f6ac51e77c1b5e9559ed64097d023eed48eaf2dca337c44b 1291
 module meta meta.wasm sha256:bfc0fa58633ee679c08b54f31a3b6f563d755adccee26d59dc902c8f7c3c30f4 1070 kind=0
-module fn fn.wasm sha256:ac2ae9e042f63e3c66a95648f993335a7c045c841b17d0dc44183af22f49ef19 5085 kind=1 arity=65
+module fn fn.wasm sha256:302dd9b093d858a4d8c3aec2b344aae5e57418d7e30acf1b8f970801502e975c 5515 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/instance->typed-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,20 +56,26 @@ leaf fn 32 "clojure.lang."
 leaf fn 33 "eve.flat.sister/flat-rep-hook"
 leaf fn 34 "lookup-value"
 leaf fn 35 "deref"
-leaf fn 36 "eve.flat.source/ISister"
+leaf fn 36 "eve.deftype-proto.data/ISabpType"
 leaf fn 37 "satisfies?"
-leaf fn 38 "eve.flat.source/ISister--vs-t--sister-type-key"
-leaf fn 39 "vs.core/rt-ptab-call1"
-leaf fn 40 "eve.flat.sister/descriptors"
-leaf fn 41 "\x02:fingerprint"
-leaf fn 42 "eve.flat.source/ISister--vs-t--sister-source"
-leaf fn 43 "eve.flat.source/IFieldSource--vs-t--field-map"
-leaf fn 44 "eve.flat.sister/typed-rep-of"
-leaf fn 45 "eve.deftype-proto.data/ISabpType"
-leaf fn 46 "eve.deftype-proto.data/IEveSio"
-leaf fn 47 "eve.deftype-proto.data/IEveRoot"
-leaf fn 48 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
-leaf fn 49 "eve.flat.sister/field-values"
+leaf fn 38 "eve/ValueArray"
+leaf fn 39 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
+leaf fn 40 "vs.core/rt-ptab-call1"
+leaf fn 41 "vs.core/num-equals"
+leaf fn 42 "\x01to-rep"
+leaf fn 43 "eve.flat.sister/chunk-var"
+leaf fn 44 "seq"
+leaf fn 45 "vec"
+leaf fn 46 "eve.flat.source/ISister"
+leaf fn 47 "eve.flat.source/ISister--vs-t--sister-type-key"
+leaf fn 48 "eve.flat.sister/descriptors"
+leaf fn 49 "\x02:fingerprint"
+leaf fn 50 "eve.flat.source/ISister--vs-t--sister-source"
+leaf fn 51 "eve.flat.source/IFieldSource--vs-t--field-map"
+leaf fn 52 "eve.flat.sister/typed-rep-of"
+leaf fn 53 "eve.deftype-proto.data/IEveSio"
+leaf fn 54 "eve.deftype-proto.data/IEveRoot"
+leaf fn 55 "eve.flat.sister/field-values"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.flat.sister/descriptor
 inline eve.flat.sister/plain-value?

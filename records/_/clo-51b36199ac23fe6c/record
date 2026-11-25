@@ -1,7 +1,7 @@
 vs-record 1
 name clo-51b36199ac23fe6c
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
 module clo-51b36199ac23fe6c clo-51b36199ac23fe6c.wasm sha256:8d3ad5d30d95b722b50efabf13b3096eb9e6dcb97c607eaca71bac7d83669084 1975 kind=1 cid=clo-51b36199ac23fe6c capc=0 argc=1 arity=65
 leaf clo-51b36199ac23fe6c 0 "\x02:vs-lay-1198488566"
 leaf clo-51b36199ac23fe6c 1 "vs.core/rt-slot-ref"

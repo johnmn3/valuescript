@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat-io/buf-raw
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:ece229ed9652269a792417ae8eed419b023fe662b4011faff2aeb47c1c53e642 181
+span sha256:94a4d775a9b08a12a003a326fe4dec5531b8b65c1fb7a33df02840c572e9e236 238
 module meta meta.wasm sha256:878b8f9dd4be6254aef4b5c91a62fd44e8a974c6f063765172b52d62bf2f48c3 841 kind=0
 module value value.wasm sha256:cd5a62bee54ae91695c42245a23be30d25fa49af974fff0e8081a554ae01fc84 471 kind=2
 module meta.1 meta.1.wasm sha256:5f52c7fb676d6fac88cbd9a4ff28d6edb11b980534178feed471bd1bd6ecb8e8 690 kind=0

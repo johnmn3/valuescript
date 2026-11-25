@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/plain-non-handle?
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:8b341e60ea1e426f31dd18f0e6bb75e7357688b620d2f499963b16861502f3a0 318
+span sha256:f3ce97456aad8579bb8f18aa3ed4d31c0cdc4c6d378102fd79182f99ed840411 373
 order 1000000
 module fn fn.wasm sha256:ada5a969d74cc8c7091f59f19e64ecc4a832b573905760964cf4a7c700a1abfe 3212 kind=1 arity=65
 leaf fn 0 "string?"

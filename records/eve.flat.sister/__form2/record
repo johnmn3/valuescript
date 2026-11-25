@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.sister/__form2
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:79913aee1c9d16285cf7b5eed5cf7e993a5946e0057443c02a4db7823e884067 3663
+span sha256:8d88bc6233a8c864fc008a49a13344f51579d52625da62a67b7ab3127bf39b88 4316
 module meta meta.wasm sha256:ac54aaebd6adafa52c8e8dd135388a779f40f2c72c3b359d8183868b5d90463b 1292 kind=0
 leaf meta 0 "eve.flat.sister/layout-fingerprint"
 leaf meta 1 "vs.core/rt-var-of-fn"

@@ -1,0 +1,50 @@
+vs-record 1
+name eve.codec/bytes->eve-bytes
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:2802c4d0c6e3289e88166ec40661bd3d4f3ef499963791b53f973ac7c3544194 498
+module meta meta.wasm sha256:629f30efa14b40fc1d60c14e6a5092149c31f1691835becfbee0709c115aabdb 979 kind=0
+module fn fn.wasm sha256:8734b8a835e73153f563959ac5b61a6eae8a9a699447406077ad752e7ad3dbdb 3541 kind=1 arity=65
+leaf meta 0 "eve.codec/bytes->eve-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.codec"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes->eve-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "BYTES: [0xEE][0xDB][0x28][len varint][raw] \xe2\x80\x94 the raw bytes copied once."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-inc"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "byte-array"
+leaf fn 6 "eve.codec/MAGIC-0"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/rt-store!"
+leaf fn 9 "vs.core/rt-acc-set"
+leaf fn 10 "aset"
+leaf fn 11 "eve.codec/MAGIC-1"
+leaf fn 12 "eve.codec/TAG-BYTES"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-ubyte"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.core/rt-scope-open-mark"
+leaf fn 17 "vs.core/num-double"
+leaf fn 18 "aget"
+leaf fn 19 "vs.core/rt-drop-own"
+inline eve.codec/varint-len
+inline eve.encoding/arraycopy
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

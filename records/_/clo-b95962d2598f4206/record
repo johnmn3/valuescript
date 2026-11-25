@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b95962d2598f4206
 source vendor/eve/src/eve/atom.cljc
-span sha256:a1da84485f40933a24d9fcf5883a5e481f2b3c3c3a131e988b08ec91ca6b1212 437
+span sha256:aec0ee1a92e423ccf3030e7337d5f1b95ed67c6e3dc52e175d4bd0883b601695 704
 module clo-b95962d2598f4206 clo-b95962d2598f4206.wasm sha256:5f861b2fd0460576b6ea08cdbb0a9ffbb713839db23a921cc333109a3d601a08 1516 kind=1 cid=clo-b95962d2598f4206 capc=1 argc=0 arity=65
 leaf clo-b95962d2598f4206 0 "vs.core/rt-lng-bits"
 leaf clo-b95962d2598f4206 1 "vs.core/num-add"

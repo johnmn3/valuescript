@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b4820b23eea9bc31
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
 module clo-b4820b23eea9bc31 clo-b4820b23eea9bc31.wasm sha256:ed93e952730117c0042eebcb3fd119701a26b2f2dc4d62a0827769c32d1de31f 539 kind=1 cid=clo-b4820b23eea9bc31 capc=2 argc=1 arity=67
 leaf clo-b4820b23eea9bc31 0 "-sio-free!"
 leaf clo-b4820b23eea9bc31 1 "get"

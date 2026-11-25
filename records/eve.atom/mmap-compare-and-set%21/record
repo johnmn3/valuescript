@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/mmap-compare-and-set!
 source vendor/eve/src/eve/atom.cljc
-span sha256:aec221f3f6fdf5c8596c723e61b446525d20e395c0db15fac3722e6928a0054b 697
+span sha256:beea57ae46256a2f3336705e1e994f4423baada20bd2bb932cb5013a41983e77 710
 module meta meta.wasm sha256:cd6c31c814b7172bde4758636c543c27f621929aea2d31cad43e96be43b02c95 1042 kind=0
-module fn fn.wasm sha256:cf70ddbbe452a15b8c4cf48edaadbfc1d7ff353d741008d28eeb2870b28c135c 760 kind=1 arity=68
+module fn fn.wasm sha256:234bf7e589ae11dcf0b8108e2d216053ecc2defd74a8a6fb99b6fa8725994219 760 kind=1 arity=68
 leaf meta 0 "eve.atom/mmap-compare-and-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "volatile!"
 leaf fn 1 "identity"
-leaf fn 2 "clo-2cef7f9783d0977e"
+leaf fn 2 "clo-62f4c05560a1296e"
 leaf fn 3 "eve.atom/mmap-swap!"
 leaf fn 4 "deref"
 layout value collection

@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.sister/plain-value?
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:42e6884a44bb148caf629725fa2ddb33eb119bfa1e4121691165be2f4fd84103 318
+span sha256:214d10a293f5c18986917f0f9532b66faccf5ac5d13c015ccd2b803058bc2201 370
 module meta meta.wasm sha256:bb516d030a4b99ac4ed69e89a339fb6a8deb92902e2e664ef4734fb1a33ac702 790 kind=0
 module fn fn.wasm sha256:327fe959e1df5fd5289c764dbd17ad39fac9a1cabfcbcecfe927bd2d5e7dc891 3359 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/plain-value?"

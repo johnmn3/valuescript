@@ -1,9 +1,9 @@
 vs-record 1
 name eve.deftype-proto.vocab/cljs-object-impls
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:ff8c1a1372d950370dde9ad4cfff4ae7e0687b15b3348834cd483f8bae2b97f1 1311
+span sha256:d24d19debc9f04f57318aa7a2ae083a0ede64ff7e7f6b4313e1ba093b3308fd5 1320
 module meta meta.wasm sha256:93fc2341325326e1bc56487ed8929d873746c9f031e6619a37f42efb471de049 1081 kind=0
-module fn fn.wasm sha256:f1e48e60944d2e1af99c4f8dfcf8921eee22aa9c14ff056f77dc3b034de414b3 1338 kind=1 arity=65
+module fn fn.wasm sha256:cf6f5577a9580cc855a418ae35f17fd4e7fb6f65d06568fffefd14bf961592b8 1338 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/cljs-object-impls"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-a6f8f1c926239a20"
+leaf fn 0 "clo-af30ceb64315076c"
 leaf fn 1 "\x02:methods"
 leaf fn 2 "filter"
 leaf fn 3 "mapcat"

@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/i64->host
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:437198efc7429e4916a081da72ca632dbfc60336e2eec9bbbc5deb0e68779544 2150
+span sha256:89db10fdeeeca1560f42d804d95671a2a8443da13726b2c6d65ba532811d708c 314
 order 1000000
 module fn fn.wasm sha256:5e83baf9ab813c636b1faf08d0d909a82f477d0dd4752568248dd58299081dcd 411 kind=1 arity=65
 layout value

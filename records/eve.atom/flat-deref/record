@@ -3,7 +3,7 @@ name eve.atom/flat-deref
 source vendor/eve/src/eve/atom.cljc
 span sha256:e4d8b8c34cb569290e7372eee0c9a25d1076af30fc1528f4f5b8d379994e54e4 1153
 module meta meta.wasm sha256:51a30e29b8ddaebbdf2f1ba0789b9a5912b0fc80a3948560062e743dd5c16d12 1422 kind=0
-module fn fn.wasm sha256:653b6758aca99ab5d961a3ad407320a84486942a7bdda737a52e25f10f2c7240 4595 kind=1 arity=66
+module fn fn.wasm sha256:90c2468b467b28689d92eb090764400a94f7e97160bf109ebcdf0125eb1127c2 4491 kind=1 arity=66
 leaf meta 0 "eve.atom/flat-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,7 +83,7 @@ leaf fn 53 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
 leaf fn 54 "eve.mem/IMemRegion--vs-t--load-i32"
 leaf fn 55 "vs.core/rt-ptab-call2"
 leaf fn 56 "eve.atom/pin-epoch!"
-leaf fn 57 "clo-7adaf82c2e0d2948"
+leaf fn 57 "clo-d958f27bb9641dce"
 leaf fn 58 "clo-bc2ba9416d1f21f3"
 leaf fn 59 "try-runtime"
 leaf fn 60 "eve.atom/plain-deref"
