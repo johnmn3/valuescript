@@ -861,3 +861,13 @@ rule 12. CP20 stays frozen without it.
 - **Next:** the museum's end (about 11:25 AM; CP19's took 112 min), compared with CP19-SCOREBOARD.md; the LOG entry and
   CP20-SCOREBOARD.md; the merge into `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+## Nov 25, 10:12 AM ET
+
+- **Moved:** nothing since 9:49 AM. `claude/modest-franklin-h788yi` at `8983f6df73` (git ls-remote). No new coordinator reply.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.2–1.4. At 10:12 AM: 68 rows (measured
+  here). The only red is `reduce_kv m` (rc 134), the same as on `ae806849` and `a1e26109`. Every other row has its
+  hash equal and rc 0.
+- **Next:** the museum's end (about 11:25 AM); CP20-SCOREBOARD.md and the LOG entry; the merge into
+  `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
