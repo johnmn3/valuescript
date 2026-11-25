@@ -104,6 +104,7 @@ probe pair exists.
 **Item 4 — scoping, as built by c481425a05b6 and read firsthand.**
 The port built the two extensions instead of only scoping them; their gates, as
 written, are conservative in the same style as the fold sites:
+
 - loop/recur (zh-loop-site, zh-tail, zh-exit): the seed must be an empty
   collection literal bound to a plain name no other binding shadows; every tail
   (through if / if-let / if-some / let / do / cond with a keyword last test) must
@@ -117,11 +118,11 @@ written, are conservative in the same style as the fold sites:
   (let [t T! k' k] (assoc! t k' INNER)) — with INNER the ordinary persistent
   assoc-in / update-in on (get t k'), or the value / hoisted fn call at one key.
   The path must be a non-empty vector literal; anything else is not a site.
-Both stand or fall by the same evidence as the fold sites: the battery and the
-allocation probes below. The Goose bump-stack / data-stack half remains NOT
-built: it is an arena in VS's terms and conflicts with docs/memory-model.md's
-"No arenas" ruling (2026-10-29); it needs John's ruling and has not been given
-it. Nothing in this lane builds it.
+  Both stand or fall by the same evidence as the fold sites: the battery and the
+  allocation probes below. The Goose bump-stack / data-stack half remains NOT
+  built: it is an arena in VS's terms and conflicts with docs/memory-model.md's
+  "No arenas" ruling (2026-10-29); it needs John's ruling and has not been given
+  it. Nothing in this lane builds it.
 
 **RULING (John, 2026-11-24 15:16 ET) — the arena is allowed under this
 project.** John's words: "We can allow it under this project — the arena must
@@ -130,6 +131,7 @@ safe explicitly." This supersedes the closing sentences of the item-4 scoping
 above for THIS project; the memory-model ruling stands elsewhere.
 
 Binding semantics for the build:
+
 - The arena is FULLY THREAD-LOCAL by default: per-thread bump state; a value
   allocated in one thread's arena is never reachable from another thread — no
   cross-thread pointers into another thread's arena, ever.
