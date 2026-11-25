@@ -764,3 +764,17 @@ STATUS — C7 seat — 2026-11-25 15:45 ET — the store QUESTION withdrawn; cor
 - **Next:** with John: bound the native cache's disk (`.c-text` once its `.o` stands, or an LRU cap) rather than
   split the core into separately loaded objects; the front's own start (~0.15 s in vs-load); RESULT #16 / #17.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 15:39 ET — chunks 1 and 3 in: every DIFF is a native compile wall
+
+- **Moved:** claude/zealous-lamport-t99phl `e526ad524e` → this entry (ls-remote below); no new Coordinator reply.
+- **Harvested** (_agent-reported_ receipts, tree `c484cec869` both): **native front warm-up 70 s (bilbo) / 81 s (frodo)**
+  (2026-11-24: 650-712 s — the seed adoption holds on the venues). Chunk 1 (bilbo, 210 files, lists equal): wasmtime
+  PASS 151 / FAIL 5 / WALLED 54 (1,918 s), native 132 / 5 / 73 (2,787 s); VERDICT-DIFF same 177 · differ 33. Chunk 3
+  (frodo, 150 files, lists equal): wasmtime 92 / 7 / 51 (2,023 s), native 89 / 4 / 57 (2,850 s); same 133 · differ 17.
+  **Every chunk-1 DIFF and 16 of chunk 3's 17 are the native side `WALLED(compile rc 124: timeout 60s)`** where
+  wasmtime PASSes (or FAILs) — no engine result differs. Loads 4-6 (the suite's own `--jobs 3`).
+- **Running:** bilbo chunk 2, frodo chunk 4 (_agent-reported_).
+- **Next:** the native compile's speed against `bin/vs`'s on one walled file, here (RESULT 5's s1: native 75 s, the bash
+  route 6 s — the same shape), to its producer.
+- **Blocked:** none.
