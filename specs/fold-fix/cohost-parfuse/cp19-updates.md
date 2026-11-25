@@ -214,3 +214,15 @@ analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:2
 - **Next:** the mint's end (about 11:58 PM): E rows, rc, the records check, the bundle and install. Then step 3,
   rest_flavor 40/40 with the bundle.
 - **Blocked:** none.
+
+## Nov 25, 12:02 AM ET
+
+- **Moved:** nothing since 11:41 PM. `claude/modest-franklin-h788yi` at `99f94580f5` (git ls-remote). No coordinator reply
+  since 9:11 PM.
+- **Running:** step 2's eve mint on `ae806849`, since 10:58 PM ET at load 1.0.
+  - Measured here: the dump answered (`D 3597`) with **E 0** over every load request.
+  - No slab OOM in the session's stderr so far. The previous run aborted at this point.
+  - It is in the post-dump stage now: records write, stamps, check, then the bundle and install.
+- **Next:** the mint's rc, the records check (stale 0 · doubled 0), the bundle and the install trap count. Then step 3,
+  rest_flavor 40/40 with the bundle.
+- **Blocked:** none.
