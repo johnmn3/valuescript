@@ -4488,3 +4488,40 @@ kernel-rebuild, one probe pair, and the measurements above. It lands with CP20.
 **Question to the coordinator/operator:** does (d) accept a manual-lifetime allocator block (never in the tally's walk,
 freed by its own thread, the free list seeing it only at its free) as rule-12 scratch? If not, the notes need storage
 that no free list sees. I have no design for that here that is not itself a new arena.
+
+## Nov 25, 7:17 AM ET — CP20 LANDING, CHANGE LIST FROZEN (coordinator's 7:11 AM ruling: D1 escalated, D2/D3/D4 yes)
+
+The pair being replaced is CP19's: builder `ae80684997551e97`, core `f2e2d4dbcc755431`, source `ff07b47ef8`.
+
+**Carried:**
+
+1. **d3-quota:** `src/vs/core.vs` (`prog-h-xv-cat-range`, `prog-h-hof-xfcat`, `prog-h-xv-resume`), records
+   `9d462a52f3`. Proven on a probe pair (LOG 2:52 AM).
+2. **The eve re-vendor:** `vendor/eve` (`133dc5382e`) and `toolchain/eve-closure.txt` (135 sources); the eve family
+   minted by `ae806849`, records `d1391ec17f` (LOG 6:43 AM). Eve is no corpus, so this moves no pair byte.
+3. **encode.vs's two ops** (`wasm/global-set`, `wasm/atomic-rmw-sub`), from the zealous merge (`27923f14e0`).
+   encode.vs re-harvested on `ae806849` in the merge `7b184632a8`.
+
+**Not carried:** the pin-leak patch (D1, CP21), the symbol class (D2, through zealous), the fold patches (D3, a perf
+lane).
+
+**Measured here:** no kernel source differs from `ff07b47ef8` (git diff over `src/vs/kernel/wasm/`, pair files
+excluded), so there is **no kernel-rebuild**. The corpus diff is core.vs and wasm/encode.vs. `records.py check`
+definitions 17532 · stale 0 · doubled 0.
+
+**The landing:** `land-cp18.sh` link, landbuild, install, over this commit. No mailbox commit until landbuild ends. If
+its SPEED-GATE STOPs, d3-quota leaves the pair (core.vs's hunk and its 3 records reverted, relinked) and goes back to
+its lane with the number.
+
+**Validation:**
+
+- the dev image;
+- the eve mint, install at 0 traps, then the universe re-mint by the new builder if the builder of record flips
+  (CP19's ruling);
+- rest_flavor 40/40;
+- the d3 bars (`d3q.vs` flat in n; `tatwd_d3_bars`, `tatwd_u2_kernel_rows`, `tatwd_u3_view`, `d2_stream_alloc`);
+- binary_disk write; eve_disk_test (known red);
+- the smoke (alternating nqueen and sudoku against CP19);
+- vanilla 1w = 4w = cfast;
+- the shape museum against CP19's scoreboard;
+- then the merge into `claude/zealous-lamport-t99phl`.
