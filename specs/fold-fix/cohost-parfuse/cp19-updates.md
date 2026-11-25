@@ -451,3 +451,17 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** CP20's next unit from its list (the CP19 handoff entry). The `d3-quota` unit lands with the next landing,
   whose speed gate must pass.
 - **Blocked:** none. Open: the probe pair's 1.04 gate.
+
+## Nov 25, 2:55 AM ET — CP20 unit 2 (the eve re-vendor) started
+
+- **Moved:** `claude/modest-franklin-h788yi` at `97093d7f30` (git ls-remote): `97093d7f30`.
+  - `133dc5382e` re-applied (eve `8e46085`; 52 files; it was reverted on the lane).
+  - `eve-closure.txt` 131 → 134: journal_file out; fast_proto, crc32, fsync and jlog in, at `binary-finish`'s positions.
+  - LOG entry "Nov 25, 2:54 AM ET" is the frozen change list. Its heading is corrected from 3:00 AM to its clock reading.
+  - No new coordinator reply.
+- **Running:** `toolchain/eve-mint` over the 134 sources on the shipped pair's dev image
+  `ae80684997551e97-a34ed3528bd572c2`, started 2:54 AM ET at load 0.9. Request 150 at 2:55 AM, E 0. Then the check,
+  bundle and install, chained.
+- **Next:** check stale 0; install at 0 traps; rest_flavor 40/40; `eve_disk_test`'s `binary-is-eves-bytes-scalar`;
+  the `binary_disk.vs` round trip; its JVM hop (`java` is on the box, the `clojure` CLI is not).
+- **Blocked:** none.

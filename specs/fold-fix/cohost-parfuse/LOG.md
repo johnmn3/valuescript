@@ -4364,7 +4364,7 @@ The bytes, `vs run --workers 1 cp8/cp19-d3q.vs`, for the first output of `(seque
 **Status.** The unit's bars are met on a probe pair. It lands with the next landing, whose speed gate must pass; the
 1.04 above is open. The source (`74c81e6826`) and records (`9d462a52f3`) are on `claude/modest-franklin-h788yi`.
 
-## Nov 25, 3:00 AM ET — CP20 unit 2: the eve re-vendor (`8e46085`, `133dc5382e`). CHANGE LIST FROZEN
+## Nov 25, 2:54 AM ET — CP20 unit 2: the eve re-vendor (`8e46085`, `133dc5382e`). CHANGE LIST FROZEN
 
 The coordinator's unit, from the "~4:10 AM ET" entry of Nov 24 (CP19's change list) and CP20's list. `133dc5382e` is in
 this tree's history but was reverted on the lane, so `vendor/eve` was the older vendor.
