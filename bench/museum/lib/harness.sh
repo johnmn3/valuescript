@@ -62,7 +62,7 @@ exec_probe() {
   if [ -n "$PEER_PID" ] && [ -z "$port" ]; then kill "$PEER_PID" 2>/dev/null; echo "91 no-peer 0 0 0"; return; fi
   engine_cmd "$eng" "$mode" "$w" "$file"
   local so="$MUSEUM_DATA/.so-$tag" se="$MUSEUM_DATA/.se-$tag"
-  (cd "$MUSEUM_DATA" && timeout "$MUSEUM_TIMEOUT" "${CMD[@]}" "${args[@]}" > "$so" 2> "$se" < /dev/null)
+  (cd "$MUSEUM_DATA" && VS_MESH_PREOPEN="$MUSEUM_DATA" timeout "$MUSEUM_TIMEOUT" "${CMD[@]}" "${args[@]}" > "$so" 2> "$se" < /dev/null)
   rc=$?
   if [ -n "$PEER_PID" ]; then
     local k
