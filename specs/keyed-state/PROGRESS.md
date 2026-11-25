@@ -400,3 +400,28 @@ the invoke/d0 evidence.
   builder in the tree; new images are installed only for museum runs.
   The KSR fix ships in its helper form (ksr-qname) — exonerated by
   this bisect — via harvest + devlink13.
+
+## 2026-11-25 ~04:35 ET — harvest span-staleness: mechanism found and worked around; provenance residue remains
+
+- Harvest7 (post-fix source, builder devlink6) wrote only the two NEW
+  units (ksr-qname, __form0). The three edited defns (ksr-note-def!,
+  ksr-rewrite-site, ksr-walk) were refused: "its span matches no form
+  of the current source". Their records had last been written by
+  harvests of differently-assembled source files (the V3 and re-spliced
+  pre-fix assemblies), and the write pass updates a record only when
+  its stored span matches a current form span.
+- Workaround (harvest8): move the three unit directories out of
+  records/vs.analyzer/ (backed up at ~/ksr-work/stale-records-backup/)
+  and re-harvest — missing units are written fresh from the current
+  source. Verified: the fresh ksr-rewrite-site and ksr-walk records
+  reference ksr-qname in record/deps/pos — the fix is in the set.
+- Residue: records check reads stale 5, all one kind — the five KSR
+  units touched by these harvests (ksr-qname, __form0, ksr-note-def!,
+  ksr-rewrite-site, ksr-walk) are minted by devlink6 (7da3b25b) and no
+  vs.analyzer record shows that minter reproducing the builder of
+  record (3535c2e5). Content is correct; the flag is provenance only.
+  Devlink13 tests whether the link accepts the set as-is; the formal
+  stale-0 discharge belongs to stream 1 landing flow in any case.
+- Probe trap banked: pgrep -f with a pattern that also appears in the
+  probing ssh command itself self-matches and reports phantom
+  processes (three false STILL-RUNNING readings this session).
