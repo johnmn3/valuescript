@@ -188,3 +188,17 @@ STATUS — teavm-driver — 2026-11-25 00:14 ET
   - This box: load 2.78 2.70 3.19, disk 91% used, 13G free, inodes 78% used, 456369 free. No C7 job running locally.
 - **Next:** wait for bilbo RESULT #6 (corrected p4.vs seslink + inspect A/B) and frodo RESULT #8 (walls124 Half B); then bilbo walls124 Half A. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
 - **Blocked:** none on this box. Bilbo part A reports the exact command \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET (agent-reported; no receipt logs on the mailbox yet).
+
+STATUS — teavm-driver — 2026-11-25 00:31 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote). One non-status commit landed 00:23 ET after the 00:14 entry (aed1fbeef6): 99c26835c4 vs.main port of launch_repl (repl-run on repl/host.vs + repl/repl.vs). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - This box: the launch_repl port is now on the branch (99c26835c4). Those paths were not re-run on this tip this cycle. RESULT #7's main_test PASS remains on 52949b7271, not 99c26835c4 or aad59f8190.
+  - Bilbo mailbox tip 64ef6ef7c5 (ls-remote). One new commit at 00:26 ET after the 00:14 entry: 64ef6ef7c5 posts JOB #8 (heading 00:32 ET) to diagnose JOB #6 Part A \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV). JOB #8 is queued behind #7; no ACK or RESULT for #8 yet (firsthand: only MAILBOX.md changed). No RESULT #6 yet. Last venue status remains STATUS #6 at 00:05 ET (agent-reported): Part B (inspect compile + 18-route A/B) started 00:06 ET. JOB #7 (walls124 Half A) still queued behind #6.
+  - Frodo mailbox tip 5f61ea166f (ls-remote). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) was last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); not re-confirmed this cycle. bn JOB #9 still queued behind #8 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
+- **Running:**
+  - Bilbo: JOB #6 Part B last reported in progress as of 00:06 ET (agent-reported STATUS #6); no RESULT #6 this cycle. JOB #7 (walls124 Half A) queued behind #6; JOB #8 (p4.vs diag) queued behind #7. No ACK for #8 yet.
+  - Frodo: JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9). bn JOB #9 queued behind #8.
+  - This box: load 1.82 2.41 3.01, disk 91% used, 13G free, inodes 79% used, 441960 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #6 (inspect A/B) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B); then bilbo walls124 Half A. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Bilbo Part A still reports the exact command \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET (agent-reported; diagnosis posted as JOB #8, not yet ACKed).
