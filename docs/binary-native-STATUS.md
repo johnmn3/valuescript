@@ -163,3 +163,20 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
   carries them (a JOB 5 for bilbo, or here) — the port's A/B has no served row until then. s1's `unreachable` trap is
   re-derived after that on the served build. Then `records.py check` stale 0, the round trip, the item 8 probe.
 - Blocked: none.
+
+## STATUS — 2026-11-25 12:27 ET
+
+- Moved: `binary-finish` `088f39af4b` (ls-remote 12:25 ET); no new Coordinator reply. bilbo RESULT 4 (bn) (12:08 ET,
+  receipts `lane-m/bilbo-mailbox` `results/bn-job4/`, _agent-reported_): u1 and u2 byte-equal A vs B (the port changes no
+  unserved compile — the A/B's first half PASSES); s1 not served on either tree (no closure records for
+  `ConcurrentHashMap.vs`), so its A/B equality (`20ddf648…`) does not exercise the port, and its 20-byte difference from
+  the bash route compares two different routes (the bash route windowed 3 + the library stream; native the minimal
+  core's one window) — no verdict on the served row yet.
+- CORRECTION (direction: a defect claimed that was not one): 12:05 ET's "both runs trap … not the port's" was this seat's
+  dispatch error — JOB 4 ran `vs run <module.wasm>`; `vs run` takes a source. bilbo: the same modules run fine through
+  `vs-aot --host`. No trap is claimed.
+- Running: here, the eve-mint (from 11:22 ET): 0 E rows, W 11,128 at 12:25 ET.
+- Next: when it lands (stale 0), JOB 5 for bilbo: the served row at the tip carrying the closure records — B (the tip) vs A
+  (the tip with the port reverted, one line), native `vs compile s1.clj`, `vs-aot --host` runs; plus the bash
+  `VS_COMPILE_WINDOW_BYTES=1` route. Here: the round trip and the item 8 probe.
+- Blocked: none.
