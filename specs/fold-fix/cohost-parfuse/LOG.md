@@ -4127,3 +4127,47 @@ Results:
    - step 5: vanilla 1w = 4w = cfast.
 
 The first CP19 pair (69edad06a2, builder `cdacfd502aad9537`) is superseded once item 5 installs.
+
+## Nov 24, 9:23 PM ET — CP19's second rebuild: `ses-type-decl?`. CHANGE LIST (one hunk), and the pair it landed
+
+**Why a second rebuild.** The first rebuild (`edefaa8e47`, `6806cb818d`'s `ses-class-decl?`, pair `d225b5aaff7eced4`)
+did not clear step 2. Its eve mint gave `session rc 0 · 3656 s · V 3811 · E 1`, the same wU8 red at
+`e112_f0008_chunk.cljc` (8:03–9:04 PM ET, load 1.0). The six-form repro on its dev image still found
+`(vs.interop/class-info "repro.ibuf.B")` nil.
+
+**The producer.** A deftype with a Java block is not a macro. The analyzer rewrites it to `(do <deftype>
+(vs.interop/register-class! …))` inside its own analysis (`java-deftype-form`, analyzer.vs:13200). `ses-load-now?` sees
+only the reader form `(deftype …)`, a core head with no load arm, so `ses-class-decl?` never meets the registration.
+`ses-class-decl?` covers the class files' explicit top-level calls only.
+
+**CHANGE LIST (one hunk), `82043951de`.** `src/vs/analyzer.vs`:
+
+- a new `ses-type-decl?`, which uses the analyzer's own tests (`java-type-part form 3 ns 3`, or the CLJS host-block test);
+- `ses-load-now?` gains the arm `(= hn "deftype") (ses-type-decl? form)`.
+
+Nothing else changed. A defrecord's expansion is its deftype, asked in its turn.
+
+**Records.** `session-start.py harvest src/vs/analyzer.vs` on `d225b5aa`, 9:04–9:08 PM ET at load 0.9–1.1:
+
+- RECORDS-WRITE units 1112 · records changed 2 · diverged 0;
+- RECORDS-CHECK stale 0 · doubled 0;
+- commit `bb9f12adca`.
+
+**The landing (`land-cp18.sh` link, landbuild, install).**
+
+- linkstream 4 s.
+- byform-link 310 s, VALID 17,744,704 B; unresolved callees CLEAN.
+- byform-land, first gate: SPEED-GATE STOP at ratio 1.06 (new 5.00 / 4.47 / 4.49 s against previous 4.36 / 4.20 / 4.63 s,
+  load 1.3).
+- That stop was noise. The two probe modules differ only in three `i32.const` values set once in `_start`
+  (1056→1057, 1078→1079, 1079→1080: the builder's one extra definition), not in the timed hashing loop.
+- byform-land re-run over the same link (CP19's first landing did the same): SPEED-GATE new 4.61 s · previous 4.68 s ·
+  ratio 0.99 → PASS. SYMTAB-VERIFY OK on both.
+- Installed: builder `57a116925c9a1b71`, core `f2e2d4dbcc755431`, commit `1b25e90efa`. Kernel and runtime unchanged.
+
+**Order, owned here.** The coordinator's 9:11 PM reply asked for the repro to load X on a probe image carrying the
+harvested analyzer *before* link, land and install. The relink had started at 9:08 PM, before that reply was read, so the
+pair landed first. The proof is now this pair's dev image plus the six-form repro. If X does not load there, `57a11692` is
+superseded like `d225b5aa`.
+
+**Superseded:** `d225b5aaff7eced4` (`728249af92`).
