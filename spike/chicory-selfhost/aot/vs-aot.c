@@ -720,6 +720,67 @@ static void compile_native(const char *cdir, const char *hostdir, const char *ob
 
 /* ---- the native object of a module: tiers 3 and 2 as needed; its path in `obj`. With `build` 0 nothing is built:
  * the answer is whether tier 1 stands (1) or not (0) — `--built`, the run engine's question (vs.main.build) ---- */
+/* ---- content-keyed prebuilt object store (VS_AOT_STORE: comma/semicolon-separated dirs or http(s):// URLs, plus
+ * <aot>/prebuilt if present): fetches <store>/<key>/<HOST>.<recipe8>/module.so into `obj` before building ---- */
+static int fetch_one_store(const char *store, const char *key, const char *rhex, const char *hostdir, const char *obj) {
+  char base[4096], rel[160], part[4600];
+  size_t len = strlen(store);
+  if (!len || len >= sizeof base) return 0;
+  memcpy(base, store, len + 1);
+  while (len > 1 && base[len - 1] == '/') base[--len] = 0;
+  snprintf(rel, sizeof rel, "%s/" HOST ".%.8s/module.so", key, rhex);
+  snprintf(part, sizeof part, "%s.part.%ld", obj, (long) getpid());
+  if (!strncmp(base, "http://", 7) || !strncmp(base, "https://", 8)) {
+    char url[4600], log[4600];
+    mkdirs(hostdir);
+    snprintf(url, sizeof url, "%s/%s", base, rel);
+    snprintf(log, sizeof log, "%s/fetch.log", hostdir);
+    char *argv[] = {"curl", "-fsSL", "-o", part, url, 0};
+    if (run(argv, log, 0) && exists(part)) {
+      chmod(part, 0755);
+      if (rename(part, obj) == 0 || exists(obj)) { remove(part); remove(log); return 1; }
+    }
+    remove(part);
+    return 0;
+  } else {
+    char src[4600];
+    snprintf(src, sizeof src, "%s/%s", base, rel);
+    if (!strcmp(src, obj) || !exists(src)) return 0;
+    mkdirs(hostdir);
+    if (copy_file(src, part)) {
+      chmod(part, 0755);
+      if (rename(part, obj) == 0 || exists(obj)) { remove(part); return 1; }
+    }
+    remove(part);
+    return 0;
+  }
+}
+static int fetch_from_store(const char *key, const char *rhex, const char *hostdir, const char *obj) {
+  const char *env = getenv("VS_AOT_STORE");
+  char prebuilt[4300];
+  if (env && *env) {
+    const char *p = env;
+    while (*p) {
+      while (*p == ',' || *p == ';' || *p == ' ' || *p == '\t') p++;
+      if (!*p) break;
+      const char *q = p;
+      while (*q && *q != ',' && *q != ';' && *q != ' ' && *q != '\t') {
+        if (*q == ':' && !(q[1] == '/' && q[2] == '/')) break;
+        q++;
+      }
+      if (q > p && (size_t) (q - p) < 4096) {
+        char item[4096];
+        memcpy(item, p, (size_t) (q - p));
+        item[q - p] = 0;
+        if (fetch_one_store(item, key, rhex, hostdir, obj)) return 1;
+      }
+      p = (*q == ':' || *q == ',' || *q == ';' || *q == ' ' || *q == '\t') ? q + 1 : q;
+    }
+  }
+  snprintf(prebuilt, sizeof prebuilt, "%s/prebuilt", aot_dir());
+  if (exists(prebuilt) && fetch_one_store(prebuilt, key, rhex, hostdir, obj)) return 1;
+  return 0;
+}
 static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   char cache[4096], keydir[4200], built[4400], hostdir[4300], mhex[65], key[65], rhex[65], tid[65], line[512],
        names[4200], nhex[65], objcache[4300];
@@ -742,6 +803,10 @@ static int native_object(const char *wasm, char *obj, size_t objn, int build) {
   snprintf(obj, objn, "%s/module.so", hostdir);
   if (exists(obj)) return 1;
   if (!build) return 0;
+  if (fetch_from_store(key, rhex, hostdir, obj)) {
+    fprintf(stderr, "vs-aot: fetched module %.12s (key %.12s) from store\n", mhex, key);
+    return 1;
+  }
   if (!exists(built)) {
     char failed[4400];
     const char *retry = getenv("VS_AOT_RETRY");
