@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/auto-walk-analyze
 source src/vs/analyzer.vs
-span sha256:7413e534e6472e55d7cb4f72db8116551733e329f8fbfd20869df0d0cc564d25 1215
-module fn fn.wasm sha256:6b8fbbdaf3cab3720e56f4743d39b4e7a6fe5fb4274aaf8b19653549a86780cf 3499 kind=1
+span sha256:dced0f26c6ffcc0d00ee6197e613ac2e5aaa35b6b1f771fd2515d33df414fe59 1530
+module fn fn.wasm sha256:fd6b4c5e6ae79affc0826a64c3d768e298392e6f0eacbbc1e12b7bfdfabb613b 4883 kind=1
 leaf fn 0 "vs.analyzer/auto-walk-busy"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -30,13 +30,29 @@ leaf fn 23 "vs.analyzer/make-vector"
 leaf fn 24 "vs.analyzer/agg-emit-names-ok?"
 leaf fn 25 "vs.analyzer/f6-direct-top"
 leaf fn 26 "js-nth"
-leaf fn 27 "vs.analyzer/f1-has?"
-leaf fn 28 "vs.analyzer/f1-walk-top"
-leaf fn 29 "vs.analyzer/auto-walk-has?"
-leaf fn 30 "vs.macros/auto-walk-form"
-leaf fn 31 "vs.analyzer/vs-analyze"
+leaf fn 27 "vs.analyzer/zh-mode"
+leaf fn 28 "VS_ZH"
+leaf fn 29 "vs.analyzer/zh-helpers"
+leaf fn 30 "vs.analyzer/zh-site-vars"
+leaf fn 31 "vs.analyzer/zh-n"
+leaf fn 32 "vs.analyzer/zh-top"
+leaf fn 33 "vs.analyzer/zh-walk"
+leaf fn 34 "vs.analyzer/f1-has?"
+leaf fn 35 "vs.analyzer/f1-walk-top"
+leaf fn 36 "do"
+leaf fn 37 "vs.reader-host/sym"
+leaf fn 38 "vs.analyzer/accumulator-1"
+leaf fn 39 "form-count"
+leaf fn 40 "vs.analyzer/reader-accum-push"
+leaf fn 41 "vs.analyzer/make-list"
+leaf fn 42 "vs.analyzer/auto-walk-has?"
+leaf fn 43 "vs.macros/auto-walk-form"
+leaf fn 44 "vs.analyzer/vs-analyze"
 inline vs.analyzer/f1-on?
 inline vs.analyzer/f5-on?
 inline vs.analyzer/f6-c9-top
+inline vs.analyzer/zh-on?
+inline vs.analyzer/zh-splice
+inline vs.analyzer/zh-walk-top
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b

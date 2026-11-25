@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/zh-capture-head?
+source src/vs/analyzer.vs
+span sha256:71db1aaea2c50507bdd9cda336317d857212061b127ac32c18b440a3f9fda45c 687
+module fn fn.wasm sha256:57811564fff4b1c4070f3f1d202de721f25a65c4c55e2fe4c4289d2b74f54247 3420 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "fn"
+leaf fn 3 "values-equal"
+leaf fn 4 "fn*"
+leaf fn 5 "letfn"
+leaf fn 6 "lazy-seq"
+leaf fn 7 "lazy-cat"
+leaf fn 8 "delay"
+leaf fn 9 "future"
+leaf fn 10 "for"
+leaf fn 11 "reify"
+leaf fn 12 "proxy"
+leaf fn 13 "quote"
+leaf fn 14 "syntax-quote"
+leaf fn 15 "binding"
+leaf fn 16 "bound-fn"
+leaf fn 17 "set!"
+leaf fn 18 "var"
+leaf fn 19 "deftype"
+leaf fn 20 "defrecord"
+leaf fn 21 "loop"
+leaf fn 22 "loop*"
+leaf fn 23 "recur"
+leaf fn 24 "try"
+leaf fn 25 "vs.analyzer/mx-macro-for-head"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488,b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b

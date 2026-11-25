@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/zh-sp-lazy
+source src/vs/analyzer.vs
+span sha256:a260362abed5a85df28e5a8b8c6bc4c56253794c20a9832da16ebcd4c9be66d8 55
+module fn fn.wasm sha256:729d304cc9336bea4530c083e3178d475c34460e28b1a926abb27a0625735260 459 kind=1
+leaf fn 0 "lazy-seq"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vs.analyzer/accumulator-2"
+leaf fn 3 "vs.analyzer/make-list"
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-u
+layout none
+minter b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f cutoff=66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b

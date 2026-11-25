@@ -1,0 +1,8 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 74 1 97
+b0+23 2 1 55 1 100
+b0+29 2 1 36 1 103
+b0+35 2 1 30 1 104 vs.analyzer/zh-l
+b0+37 2 0 28 0 80 vs.analyzer/zh-l
+b0+43 0 0 0 0 0

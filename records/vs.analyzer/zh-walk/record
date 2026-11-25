@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/zh-walk
+source src/vs/analyzer.vs
+span sha256:4ad02d305ac019a810a297d967320f425dc50340f655da4e9c8d7e3f21f9de2d 977
+module fn fn.wasm sha256:fdc82fc29880c75a66ace2fea485398cf54d64598b318d0e1c6e3b9e15f8de18 5992 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 4 "comment"
+leaf fn 5 "is"
+leaf fn 6 "are"
+leaf fn 7 "assert"
+leaf fn 8 "vs.analyzer/mx-macro-for-head"
+leaf fn 9 "fn"
+leaf fn 10 "fn*"
+leaf fn 11 "vs.analyzer/zh-body-lit-wrap"
+leaf fn 12 "loop"
+leaf fn 13 "vs.analyzer/zh-loop-site"
+leaf fn 14 "vs.analyzer/zh-site"
+leaf fn 15 "reduce"
+leaf fn 16 "count"
+leaf fn 17 "last"
+leaf fn 18 "vs.analyzer/zh-sp-site"
+leaf fn 19 "vs.analyzer/f1-form-locals"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/zh-walk"
+leaf fn 22 "vs.analyzer/reader-accum-push"
+leaf fn 23 "vs.analyzer/make-list"
+leaf fn 24 "vs.analyzer/make-vector"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/zh-site-or-spine
+inline vs.analyzer/zh-walk-kids
+layout value
+minter 4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b

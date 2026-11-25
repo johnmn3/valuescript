@@ -1,22 +1,22 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -5 19 -5 40 vs.analyzer/f6-direct-sym
+b0+11 2 2 11 2 35 vs.analyzer/f6-direct-sym
 b0+21 2 2 3 14 67
 b0+23 2 3 16 3 36 vs.analyzer/f6-direct-sym
 b0+33 2 2 3 14 67
 b0+35 2 4 19 4 51 vs.analyzer/f6-direct-sym
-b0+45 2 4 5 14 66 vs.analyzer/f6-direct-l3
+b0+45 2 -5 75 -5 89 vs.analyzer/f6-direct-l3
 b0+47 2 5 33 5 54 vs.analyzer/f6-direct-sym
 b0+57 2 5 19 5 83 vs.analyzer/f6-direct-l2
-b0+59 2 5 55 5 82
+b0+59 2 -5 45 -5 71
 b0+67 2 5 19 5 83 vs.analyzer/f6-direct-l2
-b0+81 2 4 5 14 66 vs.analyzer/f6-direct-l3
+b0+81 2 -5 75 -5 89 vs.analyzer/f6-direct-l3
 b0+83 2 6 33 6 53 vs.analyzer/f6-direct-sym
 b0+93 2 6 19 14 65 vs.analyzer/f6-direct-l3
 b0+95 2 7 46 7 63
 b0+101 2 7 33 7 64
 b0+105 2 6 19 14 65 vs.analyzer/f6-direct-l3
-b0+107 2 9 61 9 94 vs.analyzer/f6-direct-core
+b0+107 2 -5 41 -5 101 vs.analyzer/f6-direct-core
 b0+115 2 9 47 9 97 vs.analyzer/f6-direct-l2
 b0+129 2 8 33 14 64 vs.analyzer/f6-direct-l4
 b0+131 2 10 61 10 97 vs.analyzer/f6-direct-core
@@ -30,5 +30,5 @@ b0+187 2 13 61 13 117 vs.analyzer/f6-direct-l2
 b0+201 2 11 47 14 63 vs.analyzer/f6-direct-l4
 b0+219 2 8 33 14 64 vs.analyzer/f6-direct-l4
 b0+237 2 6 19 14 65 vs.analyzer/f6-direct-l3
-b0+253 2 4 5 14 66 vs.analyzer/f6-direct-l3
+b0+253 2 -5 75 -5 89 vs.analyzer/f6-direct-l3
 b0+269 0 0 0 0 0

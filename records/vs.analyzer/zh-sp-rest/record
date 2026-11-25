@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/zh-sp-rest
+source src/vs/analyzer.vs
+span sha256:1bdd6a6111f1e7b9e74844bbb3376f0b33dacfbcbc6a8f0a3ca593589b7e3903 50
+module fn fn.wasm sha256:a915f4ccaf0978fcd3e10b10989ec6d2e05c5cd8d976c7151e246cb7e0e23996 457 kind=1
+leaf fn 0 "rest"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer/accumulator-2"
+leaf fn 4 "vs.analyzer/make-list"
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sym
+layout none
+minter b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f cutoff=66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b

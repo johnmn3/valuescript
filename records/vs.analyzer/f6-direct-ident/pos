@@ -7,10 +7,10 @@ b0+29 2 3 17 3 114 vs.analyzer/f6-direct-l2
 b0+31 2 3 89 3 110 vs.analyzer/f6-direct-sym
 b0+41 2 3 75 3 113 vs.analyzer/f6-direct-l2
 b0+55 2 3 17 3 114 vs.analyzer/f6-direct-l2
-b0+57 2 -8 17 -8 42
 b0+69 2 2 3 4 72 vs.analyzer/f6-direct-l3
 b0+71 2 4 37 4 59
 b0+94 2 4 32 4 70
 b0+100 2 4 17 4 71 vs.analyzer/f6-direct-sym
 b0+112 2 2 3 4 72 vs.analyzer/f6-direct-l3
+b0+114 2 -54 29 -54 52
 b0+128 0 0 0 0 0

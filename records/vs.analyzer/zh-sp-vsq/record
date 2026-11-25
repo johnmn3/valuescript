@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/zh-sp-vsq
+source src/vs/analyzer.vs
+span sha256:228c0737e47eb5bfba2a439bf3feab29d8e586510ad5f0fe06adb9ebfa9e3b59 53
+module fn fn.wasm sha256:0dd34228e10087a06537b1b57bc474e2e66292323466751d4bbb3c4f1958a93f 364 kind=1
+leaf fn 0 "vs.core"
+leaf fn 1 "vs.reader-host/sym"
+layout none
+minter b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f cutoff=66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b

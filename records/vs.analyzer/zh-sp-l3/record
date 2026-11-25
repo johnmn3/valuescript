@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/zh-sp-l3
+source src/vs/analyzer.vs
+span sha256:25409aec757e6b204b3dfc9958386cfc5cf27601347952594c2a33534e00c987 52
+module fn fn.wasm sha256:bfb77bab8a0b8eb31f43237d9014fc95becf1db14c90ccae361af1e3fdbd5304 397 kind=1
+leaf fn 0 "vs.analyzer/accumulator-3"
+leaf fn 1 "vs.analyzer/make-list"
+inline vs.analyzer/zh-l
+layout none
+minter b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f cutoff=66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b

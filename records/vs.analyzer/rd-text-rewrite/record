@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-text-rewrite
 source src/vs/analyzer.vs
 span sha256:ba34ec469c6a73452ed2937b794d87ba40d15dd5a14d4aca081cce50a9575736 1063
-module fn fn.wasm sha256:075a8af2846f9658aaf1a6e6f18ab47201657d1f67660d31f39b82ae430d8f8f 6172 kind=1
+module fn fn.wasm sha256:cd842a3667bc97fa62e44054e1c8c9693842180eb5d7181bafaa8f8e4ab9209b 6160 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 2 "fn"
@@ -55,4 +55,4 @@ inline vs.analyzer/rd-name-ok?
 inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter d569eba85816b462d05219f2a88aea54f5f5e781ceac8f74e7bde1814eaba488 cutoff=b0121fec794f7676eecee0983483f7fc71984c3700c9cb6b41cf5537293ae88f,66a27095b7a2aa2ef518a6d955f303164f70a4b9886418eee7e2ac589f1b159f,7a5edcc38df5d4c856f432065dc3626f856cec65bd23e425e04fe2c25addbad3,4bbbbbffd5f34344f148723690a16dcbca65a8a9c56714d4f5d1bbc2bdf4b73b
