@@ -535,7 +535,7 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   `binary_disk.vs` under vs-eve-host.
 - **Blocked:** none.
 
-## Nov 25, 5:22 AM ET — CP20 unit 2: the eve family re-minted (stale 0, 0 traps); eve_disk_test red, needs a look at the change list
+## Nov 25, 5:20 AM ET — CP20 unit 2: the eve family re-minted (stale 0, 0 traps); eve_disk_test red, needs a look at the change list
 
 - **Moved:** `claude/modest-franklin-h788yi` at `d1391ec17f` (git ls-remote): `d1391ec17f`, the eve family re-minted after the
   re-vendor (135 sources). No new coordinator reply.
@@ -564,3 +564,19 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   `.work/eve-mmap/vs-eve-host`). The JVM hop is not runnable here (no clojure CLI or eve checkout).
 - **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`
   (above), pending re-derivation or the closure ruling.
+
+## Nov 25, 5:25 AM ET
+
+- **Moved:** nothing since 5:20 AM (that entry's heading is corrected from 5:22, its clock reading).
+  `claude/modest-franklin-h788yi` at `b5f0fc216b` (git ls-remote). No new coordinator reply.
+- **`rest_flavor`, measured here: 40/40.** `vs-aot` rebuilt (17 s; vs-load now ABI 6), then rest_flavor with the
+  re-vendored eve bundle (`eve6`, 32,966,060 B) on `ae806849`'s dev image: `HOST-TEST: session checks=40 pass=40
+  fail=0`, 112 s, load 1.6. The rc 70 was the stale host binary.
+- **Running:** `binary_disk.vs` (`bin/vs compile`, then `vs-eve-host` write mode; read mode needs the JVM's write),
+  started 5:22 AM ET.
+- **Still red:** `eve_disk_test`, root ptr 1 (5:20 entry). The closure question (binary-finish's `flat_io.vs` and
+  `eve.bin`) is open.
+- **Next:** binary_disk's write facts. Then re-derive eve_disk_test on a minimal repro, unless a reply rules on the
+  closure first.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`
+  `{:type-id 237, :ptr 1}`.
