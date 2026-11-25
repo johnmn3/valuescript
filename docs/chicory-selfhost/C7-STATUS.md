@@ -1013,3 +1013,15 @@ STATUS — C7 seat — 2026-11-25 17:33 ET
 - **Running:** here, the eve-family re-mint (from 17:02 ET; 0 E rows) for the re-vendor; frodo #19.
 - **Next:** the mint → the re-vendor + records in one push; then the DOM port items 1-3 on eve.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:53 ET — the DOM port's acceptance (John)
+
+- **John:** "A quick way to know that dom port works — that reagami example should work, with the confetti-js working at
+  the end of the example." That is `ex/reagami_counter` (cljs-thread's demo compiled by VS: a counter, a d3 bar a tenth a
+  click, canvas-confetti at the tenth click) and its end-to-end driver `ex/reagami_counter/check.py` (Chromium: ten
+  clicks, the bar, the confetti). **Added to the frozen list as item 9, the unit's done bar:** check.py green on the
+  eve.dom stack, with the README's platform-forced change 2 taken back — d3 and `js/confetti` called as page globals
+  through eve's proxies (eve's own demo does exactly this), not `dom/px-call` / `px-global` (vs.dom's executor, deleted
+  in item 7). A baseline run of check.py on today's stack first (this box has Chromium + Playwright), after the mint.
+- **Running:** the eve-family re-mint; frodo #19.
+- **Blocked:** none.
