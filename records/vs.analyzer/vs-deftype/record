@@ -33,4 +33,4 @@ leaf fn 26 "vs.macros/expand-deftype-leg-kh"
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/leg-field-names
 layout value
-minter cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185
+minter cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185 cutoff=d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d

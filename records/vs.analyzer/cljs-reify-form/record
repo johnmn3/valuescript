@@ -14,4 +14,4 @@ leaf fn 7 "vs.analyzer/cljs-type-part"
 leaf fn 8 "vs.macros/expand-cljs-reify-leg"
 inline vs.analyzer/java-reify-site!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185,d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d
