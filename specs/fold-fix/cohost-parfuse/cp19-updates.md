@@ -392,3 +392,26 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
   merge into `claude/zealous-lamport-t99phl`.
 - **Blocked:** none.
+
+## Nov 25, 2:27 AM ET — CP19 validated and merged
+
+- **Moved (git ls-remote):**
+  - `claude/modest-franklin-h788yi` at `0ac1ca9f53`: `0ac1ca9f53`, the LOG entry "Nov 25, 2:22 AM ET", CP19-SCOREBOARD.md beside
+    it, and prices.tsv `mint-universe` 395.6 s (receipt LOG.md:4205);
+  - **`claude/zealous-lamport-t99phl` at `7b184632a8`**, the merge.
+- **The shape museum (measured here):** 164 rows, 12:30–2:22 AM ET at load 1.0–1.5; every row that ran to completion
+  has its hash equal.
+  - The reds are all rc 134: c22's known `zipmap_big m`, `lazy_seq_deep m`, `zipmap_threshold s` and `m`; and
+    `reduce_kv m`, `fib_lazy m`, `seq_combinators m` (1 and 4 workers).
+  - The 1-worker non-c22 three are rc 134 on `a1e26109` too (results.tsv, agent-reported). Reported, not committed
+    over.
+- **The merge:** 293 conflicts, all under `records/vs.wasm.encode`, resolved to zealous's side (its `27923f14e0`
+  encode.vs edit). Then encode.vs was harvested by `ae806849` on the merged tree: 22 records changed; `records.py check`
+  definitions 17276 · **stale 0 · doubled 0**. The merged tree's builder is `ae80684997551e97`.
+  The pair does not carry zealous's encode.vs edit; it reads STALE until the next landing.
+- **Not done:** `scripts/check-prices` cannot run in this standalone clone (it reads atom.broker's ../CLAUDE.md). The
+  prices.tsv row keeps the five-column format.
+- **Running:** none.
+- **Next:** CP20's first unit, branch `d3-quota` (`271d44773f`): its probe pair per its LOG entry; the bar is
+  `tatwd_d3_bars` 76/76 and the byte table flat in n.
+- **Blocked:** none.
