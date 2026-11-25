@@ -314,3 +314,25 @@ allocs/unit. Note the base levels differ from the census builder a1e26109 (fsm_s
 75.02, nested_state m 152.48): fsm_scan reads ~4× higher on this lineage's engine — a
 builder-vintage difference in the string/reduce path with KSR off, not a KSR effect.
 The step-(1) verdict is the same-builder on/off delta, next entry.
+
+## Museum arm 1, first row: KSR did NOT fire — registry key defect, re-derived and fixed (2026-11-25 ~02:4x ET)
+
+Arm 1 (VS_KSR=1) fsm_scan s on builder 886e66f0: hash yes, allocs **301.74/unit —
+identical to arm 0**. A rewrite that eliminates the state map cannot produce an identical
+allocation count; the rewrite never ran. Re-derivation (tree: ~/keyed analyzer.vs + the
+ksr block; discriminator: the registry's key construction at write vs read):
+ksr-note-def! keys entries by `(vs.analyzer-scope/nsc-name ns)` — the analyzer's one
+construction, used by every qualified name in the file — but ksr-rewrite-site and
+ksr-walk's defn arm looked entries up with `(str ns "/" …)` on the namespace OBJECT,
+whose printed form is not its name. The lookup therefore always missed, ksr-template
+returned nil, and every site kept its source reduce — silently, with correct output
+throughout. Provenance: block lines 58 (note) vs 1380/1480 (lookups) at the pre-fix
+pin; grep `(str ns` over the pre-ksr analyzer returns no such construction on an nsc.
+**Fix (producer, not the probes):** one helper, `(defn ksr-qname [ns nm] (str
+(vs.analyzer-scope/nsc-name ns) "/" nm))`, now used at all three sites; the qualified-step
+check in ksr-rewrite-site compares against `(vs.analyzer-scope/nsc-name ns)` likewise.
+Block re-spliced (1,588 lines, 56 ksr defns; analyzer.vs 17,811 lines, sha 56f52f5633a3e034
+in ~/keyed and the scratch tree). Note for what follows: because the rewrite never ran,
+NONE of the downstream machinery (template extraction, the two compilers, the site
+rewrite) has executed yet — the next A/B is its first exercise, and a further per-probe
+no-fire is bisected, not assumed away.
