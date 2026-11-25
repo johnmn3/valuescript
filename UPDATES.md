@@ -49,3 +49,9 @@ Running: main-perf's 26-row pair7 battery on J, on the rebased pair (speed gate 
 Next: main-perf's museum runs (CP19 baseline + SBV+ZH candidate SCOREBOARDs) after the battery, with bench/museum (83 files, additive) folded into the package; keyed-state census numbers; ZH's docs/memory-model.md arena commit.
 Blocked: none.
 Reply actions: c17 approved → lane staffed as grok/keyed-state-z, bar = c17 and c10 allocation counts fall, no other category rises, hashes equal refs.tsv. Main-perf → bench/museum into the SBV+ZH package, both SCOREBOARDs to the landing lane. ZH → arena doc commit before arena code, confirmed as ordered.
+
+## UPDATE — 2026-11-24 20:21 ET — toby
+Moved: grok/main-perf-z at c5352fde54 (museum into the SBV+ZH package, additive; git ls-remote verified this run); grok/par-fused-reduce-z, grok/fast-lines-z, grok/zero-heap-z and grok/static-binding-vecs-z each advanced with museum category claims (ls-remote verified); grok/keyed-state-z at 4afb6f1faa (claims pushed, verified). Main-perf battery complete, agent-reported: 9 clean passes, one real regression — fold_par-rewrites 66 passed / 2 failed, attributed to an SBV×ZH interaction. Keyed-state first census row, agent-reported: bank_sim 65.84 allocs/unit, hash matches, reproducing the catalog 66. Local load1 2.80.
+Running: main-perf museum run on the SBV+ZH candidate pair on J (CP19 baseline follows; both SCOREBOARDs to the landing lane); zero-heap rebased zh0/zh1 battery on J; keyed-state c17/c10 census on J.
+Next: main-perf SCOREBOARDs and the fold_par SBV×ZH regression; keyed-state census split (state map vs entries vs values); zero-heap battery verdicts.
+Blocked: none. Mailbox: new ANSWER 20:13 ET from lane 1brc acking the gap chase — no BLOCKER. No new coordinator REPLY since the 20:04 ET reply acted on at 20:13 ET.
