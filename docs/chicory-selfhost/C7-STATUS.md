@@ -967,3 +967,36 @@ STATUS — C7 seat — 2026-11-25 17:11 ET — suite chunks 2 and 4 in; the re-v
   meanwhile on the session branch `claude/epic-gauss-plitax`. bilbo #18 / frodo #19.
 - **Next:** the mint → `records.py check` stale 0 → the re-vendor + records here in one push; then `vs.dom.*` over eve.dom.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 17:12 ET — `vs.dom.*` over eve.dom: the change list, revised to John's layering and frozen
+
+- **John (~16:5x ET):** VS has a layer below eve (adapters that let eve run on VS) and a layer over eve (language-level
+  features, `vs.*`); the DOM is exposed as `vs.dom.*` over eve.dom — "not eve things"; rebase on the latest eve and
+  re-vendor (done: eve `claude/c7-eve-on-main` `1256010`; VS's re-vendor minting).
+- **Read (eve main's adapters/dom):** `eve.dom.proxy` (719 lines) = a portable core (the op queue and frames, flush,
+  answers; the op layer get / set / call / new / global / release / has / keys / delete / alloc with void-learning and
+  created types; the callback registry; values over the codec; the animation-frame queue) + a JS skin (ES6 Proxy traps,
+  WeakMaps, FinalizationRegistry, the SAB / sync-XHR transport; 197 interop lines). `eve.dom.codec`'s writer is a
+  hand-rolled ArrayBuffer / DataView / TextEncoder buffer — eve's cross-host byte seam for that is `eve.flat-io`.
+- **THE UNIT — change list (supersedes the 17:12-stamped one; rule 22: frozen before code):**
+  eve (`claude/c7-eve-on-main`):
+  1. `src/eve/dom/codec.cljc` — the frame format unchanged, its bytes through `eve.flat-io`'s byte layer (one byte
+     seam on every host; VS's is `adapters/flat-io/vs`, a B1 binary).
+  2. `src/eve/dom/core.cljc` — the proxy's portable core, over a small host seam (send a frame and wait for its
+     answer; the clock; release on collection where a host has one).
+  3. `src/eve/dom/headless.cljc` — the executor's op set over an in-memory document: page-less hosts and every
+     host's DOM tests (John: a headless screen in eve; VS's shadow DOM is deleted).
+  4. `adapters/dom/browser` keeps only the JS skin (Proxy traps, SAB / XHR transport) over (2); `eve.dom.screen` /
+     `eve.dom.app` stay the page's one executor. eve's browser DOM tests must still pass (a venue's browser run).
+  5. `adapters/dom/vs` — VS below eve: the host seam of (2) — a frame on fd 1, its answer on fd 0 (vs.host's bridge
+     framing); `hosts.edn` `:vs` takes it.
+  VS (`claude/zealous-lamport-t99phl`, after re-vendoring (1)-(5)):
+  6. `vs.dom.*` — the language level: `document`, `window` and the js.* DOM classes (vs.cljs registrations) as
+     eve.dom handles; reagami, replicant, inspect/dashboard and reagami_test keep their API; the shadow DOM in
+     `src/vs/dom.vs` deleted; headless runs use (3).
+  7. `term/hosts/browser/dom.js`: its JSON framing, px* executor and opfs family deleted — the page runs eve.dom.screen
+     (and eve.opfs's mount for files); `worker.js` forwards the guest's frames to eve's slot and the answers back.
+  8. Tests: eve's dom tests (JVM / headless + a browser venue), reagami_test headless on VS, the dashboard on a page.
+- **Running:** the eve-family mint here; bilbo #18 / frodo #19.
+- **Next:** the mint and the re-vendor's push; then (1)-(3) on eve.
+- **Blocked:** none.
