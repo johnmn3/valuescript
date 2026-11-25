@@ -92,3 +92,13 @@ Accepted: the step-2 red re-derived to its producer (session class registration)
 - **Running:** the eve mint's last two requests (dump, check).
 - **Next:** the harvest the moment the mint exits, then the relink. About 25 min to the repro, then the 57-min mint.
 - **Blocked:** none.
+
+## Nov 24, 9:06 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `c977cb33dc` (git ls-remote). No coordinator reply since 8:04 PM.
+- **Step 2 on `d225b5aa`, final (measured here):** `eve-mint: session rc 0 · 3656 s · V 3811 · E 1`, REFUSED, at load
+  1.0, 8:03–9:04 PM ET. The one E row is the wU8 red at chunk.cljc f0008. No records, bundle or install followed.
+- **Running:** the harvest of analyzer.vs with `ses-type-decl?` (`82043951de`), started 9:04 PM ET at load 0.9.
+- **Next:** the records check and commit, then link, land and install, the dev image, the six-form repro (it must load
+  X), then step 2 again.
+- **Blocked:** none.
