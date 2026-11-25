@@ -431,3 +431,23 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   `tatwd_u2_kernel_rows`, `tatwd_u3_view` and `d2_stream_alloc` against CP19; ROW9–ROW11 against the entry's JVM
   answers (ROW1–8 and 12–14 were never committed as a probe, so they are not compared).
 - **Blocked:** none.
+
+## Nov 25, 2:52 AM ET — CP20 unit 1 (`d3-quota`): bars met on a probe pair; its speed gate STOP 1.04 (open)
+
+- **Moved:** `claude/modest-franklin-h788yi` (before this push at `1573593f48`, git ls-remote). LOG.md, entry "Nov 25, 2:52 AM ET".
+- **Probe pair `9fc0e6dbd32dc463`** (not installed), measured here: byform-link 518 s VALID; SYMTAB-VERIFY OK.
+  - **SPEED-GATE STOP 1.04** (4.58 s against `ae806849`'s 4.39 s, tolerance 1.034, load 1.2). The runs overlap (new
+    5.18 / 4.58 / 4.68, previous 4.95 / 4.63 / 4.39). The timed module differs (+28 KB), so it is open, not called
+    noise.
+  - Lost step, owned: my mailbox commit during the link tripped landbuild's HEAD check. Land was re-run over the same
+    link with its source commit.
+- **Bars (measured here, load 0.6–1.3):**
+  - `d3q.vs` first-output bytes, CP19 → probe: 4,863,920 → 18,080 (n=100,000); 133,232 → 17,280 (10,000); 47,136 →
+    17,248 (1,000). **Flat in n, under 1 MB.**
+  - `tatwd_d3_bars`: **76/76** (pass=1 fail=0; the file holds 76 assertions; CP19 read 75/1).
+  - ROW9–11 equal the JVM (ROW1–8 and 12–14 were never committed).
+  - `tatwd_u2_kernel_rows`, `tatwd_u3_view` and `d2_stream_alloc` pass on both pairs.
+- **Running:** none.
+- **Next:** CP20's next unit from its list (the CP19 handoff entry). The `d3-quota` unit lands with the next landing,
+  whose speed gate must pass.
+- **Blocked:** none. Open: the probe pair's 1.04 gate.

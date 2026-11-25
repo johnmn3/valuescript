@@ -4314,3 +4314,52 @@ records were linked with), then the shipped kernel restored: `records.py linkstr
 `VALUESCRIPT_PATH=<P>/link/land/valuescript.wasm`: `vs run --workers 1 d3q.vs` (bar: flat in n, < 1 MB at 100,000),
 the ROW probe against the JVM lines above, and `vs test` of tatwd_d3_bars (bar 76/76; CP19 75/1), tatwd_u2_kernel_rows,
 tatwd_u3_view, d2_stream_alloc (unchanged against CP19, measured the same way).
+
+## Nov 25, 2:52 AM ET — CP20 unit 1 (`d3-quota`) PROVEN on a probe pair: the bytes flat in n, `tatwd_d3_bars` 76/76; the probe pair's speed gate STOP 1.04 (open)
+
+**The probe pair** (not installed). Built over `9d462a52f3`: core.vs's `prog-h-xv-cat-range` carried onto CP19, with its
+records harvested on `ae806849` (3 changed; stale 0 · doubled 0).
+
+- linkstream 5 s.
+- byform-link 518 s, VALID 17,804,327 B, sha `9fc0e6dbd32dc463` (2:30–2:38 AM ET, load 0.7–1.3).
+- byform-land over that link: SYMTAB-VERIFY OK on both (builder `9fc0e6dbd32dc463` 9,920 rows; core `c62b6bb0574cd91f`
+  4,184 rows).
+- **SPEED-GATE STOP**: new 4.58 s · previous `ae806849` 4.39 s · ratio 1.04 (tolerance 1.034), at load 1.2.
+  - The runs overlap: new 5.18 / 4.58 / 4.68 s, previous 4.95 / 4.63 / 4.39 s.
+  - Unlike CP19's 1.06 stop, the timed module really differs: the new probe module is 1,644,430 B against 1,616,235 B,
+    with indices shifted throughout.
+  - **Open**: not re-run, not attributed. The pair is not landed; this unit's landing must pass the gate.
+- The land wrote all nine files before the gate, so the bars below run on them (`VALUESCRIPT_PATH` /
+  `VALUESCRIPT_CORE_PATH`, `VS_COMPILE_CACHE=0`).
+
+**Lost step, owned.** The first landbuild died "HEAD moved since the link": I committed the mailbox file
+(`1573593f48`, cp19-updates.md only) while the link ran. byform-land was then run directly over the same link, with
+the link's own source commit `9d462a52f3` as its argument. Mailbox commits wait until a land finishes.
+
+**The bars (measured here, 2:43–2:51 AM ET, load 0.6–1.3).**
+
+The bytes, `vs run --workers 1 cp8/cp19-d3q.vs`, for the first output of `(sequence (mapcat (fn [_] (range n))) [1 2 3])`:
+
+| pair                      | n = 100,000 (1st / 2nd run) | 10,000  | 1,000  |
+| ------------------------- | --------------------------- | ------- | ------ |
+| CP19 (`ae806849`)         | 4,863,920 / 2,713,008       | 133,232 | 47,136 |
+| probe (`9fc0e6dbd32dc463`) | 18,080 / 17,568             | 17,280  | 17,248 |
+
+**Flat in n, under 1 MB at 100,000.** Bar met.
+
+- **ROW9–ROW11** equal the JVM answers in the entry above:
+  - ROW9 3 486 70: first, last and count of `(take 70 (sequence (mapcat #(range % 1000 7)) [3 5]))`, my reading of the
+    entry's "take 70 of (mapcat …)";
+  - ROW10 4999950048;
+  - ROW11 [4 2 0 -2 -4 6 4 2 0].
+  - ROW1–8 and ROW12–14 are not compared: their probe was never committed.
+- **`tatwd_d3_bars`** on the probe pair: `VS-TEST: files=1 pass=1 fail=0 walled=0`, 50 s.
+  - The file holds 76 `is`/`are` assertions. The runner prints counts only on a failure (CP19's run: FAIL 75/1).
+  - **76/76.** Bar met.
+- Unchanged against CP19, each `pass=1 fail=0` on both pairs:
+  - `tatwd_u2_kernel_rows`: probe 20 s, CP19 17 s;
+  - `tatwd_u3_view`: 16 s against 13 s;
+  - `d2_stream_alloc`: 154 s against 155 s.
+
+**Status.** The unit's bars are met on a probe pair. It lands with the next landing, whose speed gate must pass; the
+1.04 above is open. The source (`74c81e6826`) and records (`9d462a52f3`) are on `claude/modest-franklin-h788yi`.
