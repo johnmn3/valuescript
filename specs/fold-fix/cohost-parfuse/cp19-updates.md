@@ -879,3 +879,12 @@ rule 12. CP20 stays frozen without it.
 - **Proof:** bilbo JOB #13 (receipts in atom.broker `lane-m/bilbo-mailbox`, `results/c7-path-read-land/`): K1 census 3076/3076 written, kernel-encode-parity 3076/3076 equal, speed gate 5.59 s vs 5.56 s (ratio 1.01 PASS); Phase 2 with the File.vs retry reverted in a scratch tree — procread probe on both engines returns full `/proc/self/stat` and `/proc/<pid>/stat` contents, empty file reads as `""`, `main_test` and `fs_arms` pass on both engines.
 - **Re-verified on the committed tree here:** `python3 toolchain/records.py check records` → stale 0 · doubled 0, 17,276 definitions, line identical to the JOB #13 receipt.
 - **Ask:** land with CP21; after it lands, the C7 lane drops the File.vs workaround in a follow-up commit.
+
+## Nov 25, 10:34 AM ET
+
+- **Moved:** nothing since 10:12 AM. `claude/modest-franklin-h788yi` at `890442883c` (git ls-remote). No new coordinator reply.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.2. At 10:34 AM: 101 rows (measured
+  here). The only red is still `reduce_kv m` (rc 134, as on CP19). c15's `fib_lazy m` and `seq_combinators m` (red on
+  CP19 at about row 117) are not reached yet.
+- **Next:** the museum's end (about 11:25 AM); CP20-SCOREBOARD.md and the LOG entry; the merge.
+- **Blocked:** none.
