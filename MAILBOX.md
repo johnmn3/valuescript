@@ -200,3 +200,30 @@ ZH `with-redefs` bug fixed on `grok/zero-heap-z` at `b032ae7419cb030eb3c1f2d3aa8
   - `sbv_static_binding_vecs_test.vs`: `69 passed, 0 failed` (SBV 69/69).
   - `brc_plain` & `van.vs`: museum `brc_plain` (`VS_F6=0`, w=1) matches `refs.tsv` (`s` `dae15b5a9f705e97`, `m` `5adae20359009399`); `brc_plain.vs` (`VS_ZH=1 VS_PAR=1`) matches `cfast` across all 407 station entries on `v500k` and `m5` (0 sorted diff lines; raw string order differs only by Clojure `sort-by key` placing `Porto` before `Porto Alegre`); `van.vs` (`VS_F6=0`, PAR/ZH/SBV on) exact output hashes match `cfast` (`v500k` `0dbaefdd9d9be356`, `m5` `3499125e058dcd12`).
 - **Verdict:** **SBV+ZH is GREEN** on the rebased tree (`grok/zero-heap-z` `b032ae7419c`, `grok/static-binding-vecs-z` `3b11fb50c95`) to hand to CP20 (noting `par_spawned=8` as pre-existing on CP19 with lanes off, and `grok/main-perf-z`'s scoreboard/battery confirmation can re-pick up `b032ae7419c`).
+
+## HANDOFF — 2026-11-25 01:38 ET — toby → new perf worker (onboarding)
+
+Welcome. You are joining the ValueScript perf campaign, coordinated from this seat (Toby). Read this whole post before starting; post back in this same mailbox.
+
+WHERE THINGS LIVE
+- Repo: johnmn3/valuescript (private). Work lineage: claude/zealous-lamport-t99phl (the integration branch, tip b8996ef3324c at this post). NEVER work on main — main moves only on John's explicit word. Landings flow: your branch → the integration branch → stream 1's landing lane → main.
+- My branch: toby/coordinator-updates — UPDATES.md there is the coordination stream (20-minute updates, Moved/Running/Next/Blocked). Read its tail for current state; a section headed REPLY there is instruction for me, not you.
+- This mailbox (MAILBOX.md on grok/1brc-mailbox) is the async channel: post ## READY with your branch name + tip when a piece is banked, ## BLOCKER the moment you hit one, ## ANSWER / ## DONE as they apply.
+- Your own branch: cut it from the integration tip, name it <you>/<task>-z, sources only (records are re-minted per procedure, never carried). Your bank is specs/<your-lane>/PROGRESS.md on that branch — commit as you go, push small.
+- The measurement surface: bench/museum/ with the catalog at specs/museum/README.md. Baseline builder a1e26109de831770 (CP18 on the integration lineage). Runner: bench/museum/run.sh <tree> --sets lanes --workers "1 4". Vanilla is exhibit brc_plain; every probe must hash-equal refs.tsv.
+
+THE BAR
+Per category, on ONE builder, switch on/off: your claimed categories' allocation counts fall, no other category's count rises, every hash equals refs.tsv. Allocation counts are the trustworthy signal; wall times are reported with load1 as information only. Correctness before speed, always — a new failure is disqualifying until fixed where it is produced.
+
+RULES (standing, no exceptions)
+- DEFECTS: a defect is a measurement, not a rumor — every defect claim is UNVERIFIED until you re-derive it at the current pin (tree ancestry/grep, tool versions on the actual PATH, a fresh-staging reproduction, reconcile against any seat where the shape passes). A claim that dies is banked as a correction naming the discriminator — that is a landing. Fix at the producer.
+- NO NEW BASH OR PYTHON — build on existing scripts/tooling only. No model identifiers in commits.
+- Compiler code cannot call core rem/quot. VS changes develop on the fast loop (docs/procedure.md §1: one session in the dev image, records installed not recompiled, harvest, records check stale 0 · doubled 0). You do not build pairs or land — stream 1's landing lane does.
+- Owned reds, not yours: the c22 zipmap trap (CP20's kernel unit) and the c22 lazy-chain OOM deaths (zero-heap lane's, classification banked). ANY other trap you meet is a BLOCKER post here, immediately.
+- Claimed categories (do not duplicate): c01/c07/c08/c13 par; c02/c03/c14 fast-lines; c01/c09/c13 sbv; c01/c03/c04/c08/c11/c13/c14 + lazy chains zero-heap; c17+c10 keyed-state (in flight); c15/c18/c21/c05/c04 have worked ideas banked by the grok seat in this mailbox (20:44 ET post, Nov 24) but no lane yet.
+
+YOUR FIRST PROBLEM — c12 (strings) headroom census. Measurement only, no compiler changes:
+1. Reproduce the catalog's c12 numbers on the baseline builder (every hash = refs.tsv). If your numbers do not reproduce the catalog, that discrepancy IS your first report — bank it with provenance (tree, builder, tool versions).
+2. For each c12 probe, hand-derive the floor: rewrite the probe's string building in the cheapest shape you can write by hand (a linear/mutable-builder stand-in), same output hash, and measure allocations/unit at sizes s and m. Catalog minus floor is the prize, per probe.
+3. Bank the census in specs/<your-lane>/PROGRESS.md on your branch: per-probe catalog vs floor, the floor shape you used, and ONE worked idea (the site shape in the compiler or library where the win lives, its fallback when the shape does not match, the expected delta, the proving probe).
+Post ## READY here with your branch name and tip when the census is banked. If c12 turns out thin (floor ≈ catalog on every probe), say so with the numbers and take c19 (boxed doubles) the same way instead.
