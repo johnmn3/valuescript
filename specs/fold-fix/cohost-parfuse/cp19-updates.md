@@ -534,3 +534,33 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
 - **Next:** check stale 0 and commit the records; install at 0 traps; rest_flavor 40/40; `eve_disk_test`;
   `binary_disk.vs` under vs-eve-host.
 - **Blocked:** none.
+
+## Nov 25, 5:22 AM ET — CP20 unit 2: the eve family re-minted (stale 0, 0 traps); eve_disk_test red, needs a look at the change list
+
+- **Moved:** `claude/modest-franklin-h788yi` at `d1391ec17f` (git ls-remote): `d1391ec17f`, the eve family re-minted after the
+  re-vendor (135 sources). No new coordinator reply.
+- **The second re-mint (measured here):** 3:50–5:08 AM ET at load 0.6–1.0: `session rc 0 · 4626 s · V 3996 · E 0`.
+  - The first re-mint's trap at atom.cljc f0195 is gone: a knock-on of E 1080.
+  - The check read stale 12: `eve.journal-file`'s records, whose source the re-vendor deleted and the closure dropped.
+    "Family replaced" removes only the list's sources' records, so these were orphans. Removed, the check reads
+    **stale 0 · doubled 0** (17,532 definitions).
+  - Bundle 32,966,060 B (135 sources, 6,868 definitions). Installed alone: L 8,872, **ran-trapped 0, E 0**.
+- **`rest_flavor` rc 70 is a tooling phantom:** "module ABI 6, loader ABI 5". The box's `vs-aot` was built before the
+  zealous merge brought `52949b7271` (VSMOD_ABI 6). It is being rebuilt and re-run now.
+- **`eve_disk_test` RED (measured here):** `WALLED(run: … "mmap-atom: unknown root value type-id" {:type-id 237,
+  :ptr 1})`, 383 s, rc 1.
+  - The throw is eve's `read-root-value` (vendor/eve/src/eve/atom.cljc:1497) on **ptr 1**, which is no block: 237 is a
+    byte read from a bogus root, not a real type.
+  - Freshness: the test runs in one fresh process with no on-disk state (its domain row needs `EVE_DISK_TEST_STATE` and
+    a doorbell, both absent). So it is not stale state.
+  - Not yet re-derived to a producer.
+  - **A lead for the change list:** binary-finish, which ran this re-vendor, also swaps
+    `adapters/flat-io/portable/src/eve/flat_io.cljc` for `adapters/flat-io/vs/src/eve/flat_io.vs` and adds
+    `eve.bin` in its closure. I left both out because the 4:10 AM entry did not name them. They may be what VS needs
+    for the re-vendored eve's root and bytes encoding. **Coordinator: should this unit carry binary-finish's
+    `flat_io.vs` and `eve.bin` closure lines?**
+- **Running:** the `vs-aot` rebuild and rest_flavor again.
+- **Next:** re-derive eve_disk_test's ptr-1 root on a minimal repro; then `binary_disk.vs` under vs-eve-host (built:
+  `.work/eve-mmap/vs-eve-host`). The JVM hop is not runnable here (no clojure CLI or eve checkout).
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`
+  (above), pending re-derivation or the closure ruling.
