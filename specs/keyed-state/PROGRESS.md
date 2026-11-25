@@ -264,3 +264,29 @@ The one cross-tree WRITE was take 2's session harvest. Exact facts, verified fir
   unchanged ones, 900 s is simply too short — take 4's batch mint of this file took
   359.6 s on a quiet box) from a form the load sticks on. No further harvest is launched
   until that reads.
+
+## Harvest verdict — LANDED, despite both wrappers reporting the cap (2026-11-25 ~02:0x ET)
+
+Correction to the entry above: the harvest did not fail. Both wrapper runs reported RC=124
+(900 s timeout) with only the START line logged, and the vs.analyzer records dir's mtime
+looked untouched — but the records themselves tell the fuller story, verified firsthand
+this seat: **60 ksr-* record directories exist** under records/vs.analyzer (55 defns +
+ksr-mode / ksr-defs / ksr-temps / ksr-head-names / ksr-sites), **1,170 record files** under
+vs.analyzer carry mtimes from the harvest window, and **records.py check over the scratch
+tree reads stale 0 · doubled 0 · 15,436 definitions** (take 6: 15,376; the delta is exactly
+the 60 new names). One of the two runs completed mode_harvest's cmd_write before the
+wrapper's timeout killed it during the stamps/verdict phase — the write won the race; only
+the HARVEST verdict line was lost. Provenance: J, ~/ksr-home/vs/records (ls + find -newermt
++ records.py check run by this seat), builder devlink6 7da3b25b453636af.
+Why the load is slow, as now understood: the harvest's single `load` recompiles every form
+whose record the mid-file insertion span-shifted (~1,170 vs.analyzer records rewritten),
+not just the ~62 new/changed forms — at session compile pace under J load that is a
+>900 s job. Any future harvest of this file should be launched detached with a multi-hour
+cap, never under a 900 s wrapper. (The exec `load` verb is not a usable probe for this:
+it takes a basename from the session's own work dir and errored instantly on a path
+payload — a malformed probe on my part, banked here so it is not re-read as a load defect.)
+**Take-7 link launched** as devimage8.sh (devimage6.sh's link half verbatim, devlink8):
+linkstream + byform-link :redef over the harvested records, K1 kernel 6cc7602c confirmed
+in the scratch tree. Its verdict banks here when it lands; then the image installs as the
+scratch tree's valuescript.wasm and the museum A/B (nested_state + fsm_scan, VS_KSR 0/1)
+runs.
