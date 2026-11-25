@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f1-walk
 source src/vs/analyzer.vs
 span sha256:596fafcb2ba39a1031c5d312aca87f08e33f2f1fb72d688c45ce97940a0ba75f 2073
-module fn fn.wasm sha256:18fc5b06ed63fd3f760a0f5565c624427a524d44b3102af2f99da62e5a22eb86 7262 kind=1
+module fn fn.wasm sha256:e5bf04d6535a3397922c1838225e465f9ecd2a536307a4d821a76ed5f5ca96ed 7258 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -39,4 +39,4 @@ inline vs.analyzer/f1-thread-form?
 inline vs.analyzer/f1-walk-kids
 inline vs.analyzer/f1-why-off!
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185

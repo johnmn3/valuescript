@@ -20,6 +20,7 @@ src/java/util/Collection.vs
 src/java/util/List.vs
 src/java/util/Map$Entry.vs
 src/java/util/concurrent/Callable.vs
+src/java/lang/System.vs
 src/clojure/lang/PersistentList.vs
 src/java/lang/Character.vs
 src/java/lang/Number.vs

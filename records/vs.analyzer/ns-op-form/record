@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ns-op-form
 source src/vs/analyzer.vs
 span sha256:e02b6069c95de3ec360db4439a95f908c34f1243ebc705e1392cf90e21addf2f 2723
-module fn fn.wasm sha256:2dd37d20c8586b032bcc30765bef17045ec8d1fae96894f9858036a1f2f3a826 6611 kind=1
+module fn fn.wasm sha256:bb5e08d28e04b49384af771c2b6f82cd0fb0639a54358d7d5772e943802b1a61 6647 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -38,17 +38,18 @@ leaf fn 31 "vs.analyzer-scope/nsc-register!"
 leaf fn 32 "vs.analyzer/ns-op-alias!"
 leaf fn 33 "refer"
 leaf fn 34 "refer: a namespace computed at run time needs the REPL (vs compile --repl)"
-leaf fn 35 "vs.analyzer-scope/nsc-missing-public"
-leaf fn 36 " does not exist"
-leaf fn 37 "java.lang.IllegalAccessError"
-leaf fn 38 "vs.analyzer-scope/nsc-refer-ns!"
-leaf fn 39 "only"
-leaf fn 40 "vs.analyzer-scope/name-list"
-leaf fn 41 "exclude"
-leaf fn 42 "refer-clojure"
-leaf fn 43 "vs.analyzer/ns-op-require"
+leaf fn 35 "vs.core/rt-scope-open-mark"
+leaf fn 36 "vs.analyzer-scope/nsc-missing-public"
+leaf fn 37 " does not exist"
+leaf fn 38 "java.lang.IllegalAccessError"
+leaf fn 39 "vs.analyzer-scope/nsc-refer-ns!"
+leaf fn 40 "only"
+leaf fn 41 "vs.analyzer-scope/name-list"
+leaf fn 42 "exclude"
+leaf fn 43 "refer-clojure"
+leaf fn 44 "vs.analyzer/ns-op-require"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/ns-loaded?
 inline vs.analyzer/ns-op-throw
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185

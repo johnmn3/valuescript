@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
+b0+7 2 -14 48 -14 95 vs.analyzer/accumulator-4
+b0+9 0 0 0 0 0
 b0+11 2 2 22 2 108
 b0+17 2 2 57 2 75 vs.analyzer/wit-token-line
 b0+49 2 2 22 2 108
 b0+51 2 2 80 2 97 vs.analyzer/wit-token-col
-b0+74 2 -33 44 -33 83
-b0+78 2 2 80 2 97 vs.analyzer/wit-token-col
 b0+83 2 2 22 2 108
 b0+91 2 2 3 2 109 vs.analyzer/vs-compile-error!
 b0+103 0 0 0 0 0

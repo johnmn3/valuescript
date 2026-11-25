@@ -2,11 +2,12 @@ vs-record 1
 name vs.analyzer/vs-attach-struct-path
 source src/vs/analyzer.vs
 span sha256:00cabe89bd4acc8c5e3e4b8a112482b6e0f4cf0c01ca363379e7a55dd8c1b7dd 235
-module fn fn.wasm sha256:48c7e51b32f8eef9d266f7c0eed59c10d0b3370eb9527e5e3bc1f41e0d48d264 817 kind=1
-leaf fn 0 "_structPath"
-leaf fn 1 "structPath"
-leaf fn 2 "vs.analyzer/set-property"
-leaf fn 3 "_defName"
-leaf fn 4 "defName"
+module fn fn.wasm sha256:a139ab36fb61f93fc0a4029865c426a8e79ba375e76dff21d1d336c88de68e3d 851 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_structPath"
+leaf fn 2 "structPath"
+leaf fn 3 "vs.analyzer/set-property"
+leaf fn 4 "_defName"
+leaf fn 5 "defName"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185

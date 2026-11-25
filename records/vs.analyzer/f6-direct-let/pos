@@ -1,8 +1,11 @@
 == fn
 vs-pos 1 relative
-b0+19 2 2 15 2 43 vs.analyzer/f6-direct-head?
+b0+19 2 -66 9 -11 61 vs.analyzer/f6-direct-head?
 b0+423 2 2 11 2 74 or
-b0+512 2 2 44 2 73 vs.analyzer/f6-direct-head?
+b0+425 2 -68 7 -11 62
+b0+507 2 2 11 2 74 or
+b0+512 2 -21 46 -21 53
+b0+806 2 2 44 2 73 vs.analyzer/f6-direct-head?
 b0+916 2 2 11 2 74 or
 b0+997 2 2 7 2 102
 b0+999 2 2 78 2 92
@@ -16,11 +19,13 @@ b0+1212 2 3 5 13 14
 b0+1214 2 4 11 4 28
 b0+1330 2 4 7 13 13
 b0+1332 2 5 50 5 64
-b0+1415 2 5 33 5 65 vs.analyzer/f1-acc-from
+b0+1415 2 -67 17 -67 38 vs.analyzer/f1-acc-from
 b0+1580 2 5 20 5 66
 b0+1584 2 5 9 12 18
 b0+1586 2 6 44 6 59
 b0+1618 2 6 17 6 60 vs.analyzer/f6-apar-merge-all
+b0+1671 2 -51 75 -51 82
+b0+1681 2 6 17 6 60 vs.analyzer/f6-apar-merge-all
 b0+1944 2 5 9 12 18
 b0+1946 2 7 15 7 29
 b0+2058 2 7 11 12 17

@@ -4066,3 +4066,64 @@ worktree is not on this box). Load 0.3–1.5 throughout.
 
 Not merged into claude/zealous-lamport-t99phl: step 2 is red. Open: step 2's root cause (who: this lane or CP20's eve
 re-vendor); step 3's two `installed` checks wait on it; step 4's rounds. CP20 (d3-quota 271d44773f) not started.
+
+## Nov 24, 7:25 PM ET — step 2's red re-derived: THE SESSION never ran the deftype's class registration. CP19 re-landing, CHANGE LIST FROZEN (rule 22)
+
+**Corrections to the entry above.** (1) Request 2517 is chunk.cljc's form f0008 (0-based), `(def ^:private MAGIC (let
+[w (fio/buf 4)] (fio/buf-u8 w 0xEE) …))`, not form 7 `off-at`. The discriminator is the request's own payload,
+`load 2517 21\ne111_f0008_chunk.cljc`. MAGIC is a value def, so THE SESSION loads it and its init runs `fio/buf-u8` →
+`(.wU8 ^IBuf w v)` at load. (2) That entry's header date is Nov 24, not Nov 24–25 (the clock read 7:21 PM ET Nov 24
+when this entry began).
+
+**Re-derivation.** Tree cp19 fcc45ec035. Step 1's dev image `cdacfd502aad9537-5f3a742172b3213c`. THE SESSION run as
+eve-mint runs it (vs-embed `--exec-load abi … session lazy macros library`), on a fresh work dir. The repro is a
+six-form file:
+
+- `(ns repro.ibuf)`
+- `(definterface IB (wU8 [^long v]))`
+- `(deftype B [^:unsynchronized-mutable p] IB (wU8 [_ v] (set! p (+ p v)) p))`
+- `(defn b-u8 [w v] (.wU8 ^IB w v))`
+- `(def X (let [b (B. 1)] (b-u8 b 5)))`
+- `(println "X =" X)`
+
+Results:
+
+- `bin/vs run` on cp19's shipped pair prints `X = 6` (66 s).
+- THE SESSION loads `src/vs/interop.vs` and `src/java/lang/Object.vs` first (the closure's order), then the repro. X's def
+  gives `E … java.lang.IllegalArgumentException "No matching method wU8 found taking 1 args for class repro.ibuf.B"`.
+  That is the red's exact shape.
+- A probe value def after the deftype found `(vs.interop/class-info "repro.ibuf.B")` nil. `java.lang.Object`'s info
+  was present and `vs.interop/registry` was an atom, so B's class never registered.
+- Without interop.vs loaded first, calls into vs.interop throw their own name (`vs.interop/invoke`,
+  `vs.interop/class-info`). That is a probe artifact, not this red.
+
+**Producer.**
+
+- A deftype expands to a top-level `(vs.interop/register-class! "<ns>.<T>" {…})` (macros.vs:9190).
+- THE SESSION asks `ses-load-now?` of each spliced form. On cp19 the non-core arm returns false (`(not core?) false`),
+  so the registration is emitted and never run.
+- `6806cb818d` on binary-finish adds `ses-class-decl?`, which loads that arm.
+
+**CHANGE LIST, FROZEN (one rebuild).**
+
+1. `src/vs/analyzer.vs`: 6806cb818d's hunk, applied clean. It adds the new `ses-class-decl?` and changes
+   `ses-load-now?` to `(not core?) (ses-class-decl? hs hn)`. Its dependencies (`nsc-registered`, `nsc-resolve-alias`,
+   `prog-h-load-ns`) are in cp19.
+2. `toolchain/eve-closure.txt`: add `src/java/lang/System.vs` after Callable.vs (131 sources). 6806cb818d's other
+   closure line, ConcurrentHashMap.vs, comes from af1732d02e, which cp19 lacks, so it is not carried.
+3. Records: harvested on cp19's shipped builder `cdacfd502aad9537` with `session-start.py harvest
+   src/vs/analyzer.vs=src/vs/analyzer.vs`, 0 E rows; records.py check stale 0 · doubled 0. 6806cb818d's own 371 record
+   files are not carried: they belong to binary-finish's tree, whose analyzer.vs is about 1,000 lines longer.
+4. Commit the sources, the records and this entry.
+5. The landing over that commit: land-cp18.sh's `link`, `landbuild` and `install` phases, with `T` made overridable.
+   They run linkstream, byform-link, byform-land (its SPEED-GATE against cdacfd50), the nine files and
+   check-unresolved-callees. No kernel source changed, so there is no kernel-rebuild.
+6. Steps 1–5 on the new pair:
+   - step 1: the dev image;
+   - step 2: eve-mint (131 sources, family replaced) and install at 0 traps;
+   - step 3: rest_flavor 40/40 with the bundle;
+   - step 4: the smoke, with alternating rounds of nqueen and sudoku (CP18 against the new pair, `VS_COMPILE_CACHE=0`)
+     and matmul re-confirmed;
+   - step 5: vanilla 1w = 4w = cfast.
+
+The first CP19 pair (69edad06a2, builder `cdacfd502aad9537`) is superseded once item 5 installs.
