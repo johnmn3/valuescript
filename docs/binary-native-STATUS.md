@@ -135,3 +135,18 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
   route the vs.main port takes — `VS_COMPILE_WINDOW_BYTES=1` on the frozen bash front — and `binary_disk_jvm.clj` read /
   write against the same domain, `cmp` and `=` at every hop).
 - Blocked: GitHub fetch / push (503, above) — retried at the next step.
+
+## STATUS — 2026-11-25 11:43 ET
+
+- Moved: `binary-finish` `0bb6e57cf3` → `add2afc29e` (ls-remote 11:42 ET): `claude/zealous-lamport-t99phl` `3bb852bc3d` merged
+  (C7-STATUS docs only). The dev image over the merged records finished clean: byform VALID 18,275,379 B
+  `d5616167f0773779`, UNRESOLVED-CALLEES CLEAN (1,084 sites), ARM-CHECK CLEAN (unserved 9), link 11:10-11:21 ET.
+  Coordinator reply (toby 11:11 ET, ea68b403bf) acknowledged: the §7.4 item 8 proof is this seat's; the perf seat stops
+  committing here. The perf seat's handoff (11:22 ET, relayed by John) holds nothing unpushed; its census + parity over
+  the pre-`$cl_pos` merged source (3,088/3,088 equal) is an independent reproduction of this seat's `fca331ac1b` encode.
+- Running: here, `toolchain/eve-mint toolchain/eve-closure.txt records` on that image (from 11:22 ET, 136 sources, 3,934
+  requests; log `/home/user/bn-logs/evemint1.log`): at 11:42 ET 0 E rows, 5,354 modules written. bilbo: JOB 4 (bn)
+  started ~11:25 ET after GitHub's 11:11-11:25 outage (bilbo STATUS 4, _agent-reported_).
+- Next: eve-mint E 0 → `records.py check` stale 0 → commit the eve family; then the round trip here and the item 8
+  closure probe on the dev image.
+- Blocked: none.
