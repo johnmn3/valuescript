@@ -1102,3 +1102,13 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
   CP21-SCOREBOARD.md and the merge into zealous.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 3:20 PM ET
+
+- **Moved:** nothing new on the branch since `eb34909460` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, at load 1.0.
+  - 62 rows so far; every hash is yes but one.
+  - The one is `reduce_kv m` at rc 134, which is in CP19's and CP20's red set.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
