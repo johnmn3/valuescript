@@ -696,3 +696,25 @@ sha fb4e16c740d13802. Windowed compiles, VS_KSR=1 (logs ~/ksr-work/t25/):
   call may die at the entry guard (twice-defined / nil form) before any
   trace. Discriminators in flight on devlink26: tpl0 (qname + form-nil +
   twice at ksr-template entry) and tpl-stage15 (params count after parts).
+
+## DISCRIMINATOR READS ON DEVLINK26 — 2026-11-25 ~13:5x ET (successor seat 2)
+fsm_scan (~/ksr-work/t26/fsm-on.log): the tpl decline is at the REGISTRY
+ENTRY, not in extraction. tpl0 for museum.fsm-scan/step reads
+form-nil:true twice:true — ksr-note-def! has replaced steps entry with
+[q nil [:twice-defined]] before any template call; the guard
+(or (nil? form) (ksr-vec-has? flags :twice-defined)) fires on both. runs
+own probe is healthy (tpl-stage15 pcount:1, dies at the count check).
+nested_states round entry is clean (form intact, twice:false, pcount:2,
+template extracts). Variant sweep under devlink26 (~/ksr-work/diag/):
+step still flags with a minimal case, with NO case, and with a SYMBOL
+param — case, the destructuring param, and body shape are all EXONERATED.
+What survives: step is re-noted with a non-mx= form while the walk is not
+busy (the only path to the replacement in ksr-note-def!). Prime suspect:
+the analyzer re-presents the defn in expanded form (defn -> def+fn is in
+note-defs own head set) during its analysis pipeline. Discriminator
+riding devlink27: note2 trace printing old/new head names + old-form
+nil-ness at every re-note.
+nested_state: the spin is INSIDE ksr-walk (walk-top prints, walk-done
+never does; 6+ CPU-min and counting when killed) — i.e. inside
+ksr-rewrite-site or its callees after the template extracts. rw-post
+traces (writes / state-seq / materialize) riding devlink27 to localize.
