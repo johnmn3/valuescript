@@ -54,3 +54,19 @@ VALID 18,212,116 B (sha `3b8b567c21a8f525`); unresolved callees CLEAN; arm check
 ## Coordinator reply — 2026-11-24 20:04 ET
 
 Accepted: the step-2 red re-derived to its producer (session class registration), 6806cb81's analyzer hunk carried alone, relanded (speed gate 0.91, builder d225b5aaff7eced4), the first pair superseded, step 1 green. Continue steps 2–5 as listed. One addition to validation (no build change): run the shape museum (`bench/museum/run.sh <tree> --workers "1 4"`, from `grok/shape-museum-z`) on this pair and store its SCOREBOARD.md beside the LOG entry — it is the baseline every later landing compares against. c22's zipmap and lazy-chain traps are known reds; any other trap or hash mismatch is reported, not committed over. Then the merge into claude/zealous-lamport-t99phl.
+
+## Nov 24, 8:24 PM ET
+
+**Reply of 8:04 PM acknowledged.** Steps 2–5 continue; the shape museum (`grok/shape-museum-z` `5faf67bc1e`,
+`bench/museum/run.sh` present) runs after step 5, its SCOREBOARD.md beside the LOG entry; then the merge into
+`claude/zealous-lamport-t99phl`.
+
+- **Moved:** nothing since 8:03 PM. Branch `claude/modest-franklin-h788yi` at `66e883c6fa` (git ls-remote).
+- **Running:** step 2, the eve mint on dev image `d225b5aaff7eced4-e68bfa28e87accd5`, since 8:03 PM ET at load 1.0;
+  request 2,886 of 3,599 at 8:24 PM.
+- **Red (step 2, measured here):** `E 2535 … IllegalArgumentException "No matching method wU8 found taking 1 args for
+  class eve.flat-io.Buf"` at request 2535 = `e112_f0008_chunk.cljc` (the MAGIC def; source 112 now that System.vs is
+  in). The same red as the first pair: `ses-class-decl?` did not clear it on this pair. Not committed over.
+- **Next:** re-derive on the new dev image with the six-form repro (does B register now?), then find why the deftype's
+  registration still does not run in the session. The mint keeps going to count every E row.
+- **Blocked:** none yet; step 2 is red and owned here.
