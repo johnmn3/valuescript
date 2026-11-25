@@ -982,3 +982,12 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Next:** the universe re-mint if the builder of record flips, then rest_flavor, the d3 bars, binary_disk, vanilla,
   the pin-leak proofs, C7's main_test and fs_arms, the smoke against CP20, and the museum.
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 12:49 PM ET
+
+- **Moved:** nothing new on the branch since `2a38d7fd0a` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, started 12:26 PM ET. At 22 min it has V 2,846 and E 0; CP20's whole mint was V 3,996.
+  Load 1.0. Log: `/home/user/cp19-logs/r2/cp21-eve.log`.
+- **Next:** the records check, the bundle and the install alone (0 traps); the universe re-mint if the builder of
+  record flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
