@@ -291,7 +291,9 @@
       (is (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"]
              (take 3 (c/default-libs cctx deps))))
       (is (= "/src/vs/eve_disk.vs" (last (c/default-libs cctx deps))))
-      (is (= 19 (count (c/default-libs cctx deps))))
+      ;; 21: the bash's default_libs on this fixture, re-read 2026-11-25 after eve's re-vendor (97093d7f30) put
+      ;; eve/fsync.cljc and eve/fast_proto.cljc on vs.eve-disk's chain (19 before it)
+      (is (= 21 (count (c/default-libs cctx deps))))
       (is (= ["N" "R vs.eve-disk" "M getName" (str "F java" ".io.File") "S Long parseLong"]
              (j/java-scan (fs/read-text deps))))
       (is (= ["/src/vs/interop.vs" "/src/java/io/IOException.vs" "/src/java/io/File.vs" "/src/java/lang/Character.vs"
