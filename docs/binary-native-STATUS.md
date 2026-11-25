@@ -150,3 +150,16 @@ time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1
 - Next: eve-mint E 0 → `records.py check` stale 0 → commit the eve family; then the round trip here and the item 8
   closure probe on the dev image.
 - Blocked: none.
+
+## STATUS — 2026-11-25 12:05 ET
+
+- Moved: `binary-finish` `42b972b321` (ls-remote 12:04 ET), no new commit of this seat's; no new Coordinator reply.
+- Running: here, the eve-mint (from 11:22 ET): 0 E rows, 12,351 modules written at 12:04 ET. bilbo JOB 4 (bn),
+  _agent-reported_ (STATUS 4, 11:57 ET): front warm-ups A 505 s / B 511 s; `s1.clj` NOT decided served on either tree —
+  both log `evestream: no records for 1 closure sources (first src/java/util/concurrent/ConcurrentHashMap.vs) — eve-mint
+  them`, so A and B compiled it the same unserved way (modules byte-identical, `20ddf648…`), and both runs trap
+  `vs-load: trap: unreachable` (rc 134; the same on both: not the port's). u1 / u2 and the bash route still running there.
+- Next: the eve-mint's records give `ConcurrentHashMap.vs` its records; then the served row is re-run on the tip that
+  carries them (a JOB 5 for bilbo, or here) — the port's A/B has no served row until then. s1's `unreachable` trap is
+  re-derived after that on the served build. Then `records.py check` stale 0, the round trip, the item 8 probe.
+- Blocked: none.
