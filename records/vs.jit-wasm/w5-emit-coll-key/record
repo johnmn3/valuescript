@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-coll-key
 source src/vs/jit_wasm.vs
 span sha256:ac1c44fe43cc9749235d751fc9f22ccf32e8ae382d4de9775adb1b693e5f5869 387
-module fn fn.wasm sha256:99edde94b5f65b29b9f94aa3b7eefa9d52db4203825d72afbc2391e8a5a366c5 1428 kind=1
+module fn fn.wasm sha256:032df49412ab33f50c18028b43252a52df51dfa3c62e92e000a283d25f33aaee 1430 kind=1
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "values-equal"
 leaf fn 2 "kind"
@@ -18,4 +18,4 @@ leaf fn 11 "\x02:ok"
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-emit-typed
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

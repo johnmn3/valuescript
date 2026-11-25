@@ -2,8 +2,8 @@ vs-record 1
 name vs.net.bytes/kernel-tail
 source src/vs/net/bytes.vs
 span sha256:177369b439a053b2706a37182397cb6e90aab9cee55177efb3358944ad652fdb 817
-order 1009064
-module fn fn.wasm sha256:7e05ca28f3751a55e091e47dc60ca55ca58f3f45baa14dc2c506a61dab77fe60 1853 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:bf45291eac86b57020bbc9af12423990071e5d690c0d157ac55600c97f94ddd9 1951 kind=1 arity=65
 leaf fn 0 "vs.net.bytes/len"
 leaf fn 1 "number-positive?"
 leaf fn 2 "vs.net.bytes/at"
@@ -14,4 +14,4 @@ leaf fn 6 "vs.core/rt-b64-decode"
 leaf fn 7 "some?"
 leaf fn 8 "quot"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

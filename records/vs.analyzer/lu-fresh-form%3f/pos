@@ -1,8 +1,9 @@
 == fn
 vs-pos 1 relative
-b0+19 2 3 5 3 17 vs.analyzer/lu-coll?
+b0+19 2 -2 43 -2 61
+b0+55 2 3 5 3 17 vs.analyzer/lu-coll?
 b0+395 2 2 3 6 17 cond
-b0+397 2 3 18 3 34 vs.analyzer/lu-live-lit?
+b0+397 2 -16 13 -16 35 vs.analyzer/lu-live-lit?
 b0+975 2 2 3 6 17 cond
 b0+976 2 4 10 4 24
 b0+1009 2 4 5 4 78 and

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-1f56799b24a9c900
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
+module clo-1f56799b24a9c900 clo-1f56799b24a9c900.wasm sha256:8bc8be3c6e43216a2a93122ae4c723b80a02ab04a5f2146cbd6efa3228c354bc 814 kind=1 cid=clo-1f56799b24a9c900 capc=2 argc=1 arity=67
+leaf clo-1f56799b24a9c900 0 "seq?"
+leaf clo-1f56799b24a9c900 1 "seq-to-map-for-destructuring"
+leaf clo-1f56799b24a9c900 2 "\x02:protocol"
+leaf clo-1f56799b24a9c900 3 "get"
+leaf clo-1f56799b24a9c900 4 "\x02:methods"
+leaf clo-1f56799b24a9c900 5 "clo-f9c18e8f7421386d"
+leaf clo-1f56799b24a9c900 6 "map"
+leaf clo-1f56799b24a9c900 7 "cons"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

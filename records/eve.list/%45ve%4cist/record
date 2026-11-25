@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/EveList
 source vendor/eve/src/eve/list.cljc
 span sha256:5e684615a8b61a60f40755f8b45909846fc4723a3d9102de42d930cd941719ce 3756
-module value value.wasm sha256:b945876817c43e6aa0cd3907d8de165044ee097b041815d9cae9fbaa308cf320 408 kind=2
-module meta meta.wasm sha256:e4a4dbac597707ea4daaff37761ed2fe74fd144d2271e5965a058eefde26e786 403 kind=0
+module value value.wasm sha256:270d8649679cae0480391a4333d65886c96d34be1544b7e5b1110bf12b8628f6 486 kind=2
+module meta meta.wasm sha256:26a176b2a48fee8ea4d0e59639f31a6ae95f6df30c192979dd9c0752c9040b23 481 kind=0
 leaf value 0 "eve.list/EveList"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -23,5 +23,5 @@ inline eve.list/read-node-value
 inline eve.list/root-digest-verdict
 inline eve.list/serialize-element-bytes
 inline eve.platform/throw!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

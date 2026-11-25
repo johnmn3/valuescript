@@ -4,7 +4,7 @@ b0+11 2 2 11 2 23 vs.analyzer-scope/sc-child
 b0+726 2 2 3 5 7
 b0+728 2 3 5 3 24 vs.analyzer-scope/sc-set-fn!
 b0+964 2 2 3 5 7
-b0+969 2 -1 5 -1 41 vs.analyzer-scope/-sframe-new
+b0+969 2 4 16 4 33
 b0+1026 2 4 11 4 34
 b0+1187 2 2 3 5 7
 b0+1405 0 0 0 0 0

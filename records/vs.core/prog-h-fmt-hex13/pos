@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-341 2 0 31 0 52 vs.core/prog-h-fmt-strip0
-354 2 1 28 1 72 vs.core/prog-h-fmt-hex-trim
-665 0 0 0 0 0
+b0+11 2 1 49 1 71
+b0+21 2 1 28 1 72 vs.core/prog-h-fmt-hex-trim
+b0+323 0 0 0 0 0

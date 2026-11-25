@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 3 2 49
 b0+21 0 0 0 0 0
-b0+22 2 3 19 3 42 vs.jit-wasm/wasm-buffer-length
+b0+22 2 -6 7 -6 53 vs.jit-wasm/wasm-buffer-length
 b0+28 2 3 3 8 9
 b0+30 2 4 19 4 50
 b0+60 2 4 30 4 49 vs.jit-wasm/-vnth

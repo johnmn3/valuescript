@@ -2,10 +2,8 @@ vs-record 1
 name java.util.AbstractList/-last-or-throw
 source src/java/util/AbstractList.vs
 span sha256:a9c5fcc898e8861b4737df96773c58ac9d1910ac9d7fe88f6877d29f7c8bd90c 125
-order 1007187
-module fn fn.wasm sha256:0e35d4859d5ec5390f13c632c7ce39fc2f1330871c31e2d47844266a9f7bd23a 664 kind=1 arity=65
-module clo-81edc014dac6e69c clo-81edc014dac6e69c.wasm sha256:92114afd4c5cfd11a3b8c2a57604e051ed8776fd4c6e0c220fbd0b2ff4a3408d 468 kind=1 cid=clo-81edc014dac6e69c capc=0 argc=0 arity=64
-module clo-b6e7e6e0021b7b7d clo-b6e7e6e0021b7b7d.wasm sha256:5bdb5062139a71cacac7c93c9bf2e708c6bca913a7a8b12614e695603fc3c924 2886 kind=1 cid=clo-b6e7e6e0021b7b7d capc=0 argc=1 arity=65
+order 1000000
+module fn fn.wasm sha256:d14dd58a3aba67a8abe82d275715d95b3923ccfd101dd6a7dad6f388128f2b9e 762 kind=1 arity=65
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -17,46 +15,5 @@ leaf fn 7 "\x02:cause"
 leaf fn 8 "vs.core/rt-kvmap-own"
 leaf fn 9 "throw-error"
 leaf fn 10 "peek"
-leaf clo-81edc014dac6e69c 0 "\x02:state"
-leaf clo-81edc014dac6e69c 1 "vec"
-leaf clo-81edc014dac6e69c 2 "atom"
-leaf clo-81edc014dac6e69c 3 "vs.core/rt-kvmap-own"
-leaf clo-81edc014dac6e69c 4 "\x02:vs-type"
-leaf clo-81edc014dac6e69c 5 "java.util.ArrayList"
-leaf clo-81edc014dac6e69c 6 "assoc"
-leaf clo-b6e7e6e0021b7b7d 0 "number?"
-leaf clo-b6e7e6e0021b7b7d 1 "Illegal Capacity: "
-leaf clo-b6e7e6e0021b7b7d 2 "str"
-leaf clo-b6e7e6e0021b7b7d 3 "\x02:vs-type"
-leaf clo-b6e7e6e0021b7b7d 4 "java.lang.IllegalArgumentException"
-leaf clo-b6e7e6e0021b7b7d 5 "\x02:message"
-leaf clo-b6e7e6e0021b7b7d 6 "\x02:cause"
-leaf clo-b6e7e6e0021b7b7d 7 "vs.core/rt-kvmap-own"
-leaf clo-b6e7e6e0021b7b7d 8 "throw-error"
-leaf clo-b6e7e6e0021b7b7d 9 "\x02:state"
-leaf clo-b6e7e6e0021b7b7d 10 "vec"
-leaf clo-b6e7e6e0021b7b7d 11 "atom"
-leaf clo-b6e7e6e0021b7b7d 12 "java.util.ArrayList"
-leaf clo-b6e7e6e0021b7b7d 13 "assoc"
-leaf clo-b6e7e6e0021b7b7d 14 "java.lang.NullPointerException"
-leaf clo-b6e7e6e0021b7b7d 15 "map?"
-leaf clo-b6e7e6e0021b7b7d 16 "get"
-leaf clo-b6e7e6e0021b7b7d 17 "string?"
-leaf clo-b6e7e6e0021b7b7d 18 "vs.interop/class-name-of"
-leaf clo-b6e7e6e0021b7b7d 19 "#"
-leaf clo-b6e7e6e0021b7b7d 20 "toArray"
-leaf clo-b6e7e6e0021b7b7d 21 "vs.interop/-methods"
-leaf clo-b6e7e6e0021b7b7d 22 "lookup-value"
-leaf clo-b6e7e6e0021b7b7d 23 "deref"
-leaf clo-b6e7e6e0021b7b7d 24 "contains?"
-leaf clo-b6e7e6e0021b7b7d 25 "vs.interop/find-method*"
-leaf clo-b6e7e6e0021b7b7d 26 "vs.core/rt-win-open"
-leaf clo-b6e7e6e0021b7b7d 27 "vs.core/rt-win-q1"
-leaf clo-b6e7e6e0021b7b7d 28 "vs.core/rt-win-q2"
-leaf clo-b6e7e6e0021b7b7d 29 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-b6e7e6e0021b7b7d 30 "vs.interop/invoke"
-leaf clo-b6e7e6e0021b7b7d 31 "entrySet"
-leaf clo-b6e7e6e0021b7b7d 32 "vector?"
-leaf clo-b6e7e6e0021b7b7d 33 "seq"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

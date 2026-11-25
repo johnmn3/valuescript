@@ -2,9 +2,9 @@ vs-record 1
 name eve.deftype-proto.alloc/ctx-alloc!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
-module value value.wasm sha256:a31cedfd94f313ae5862e8224d23cf21faa30020b39f3fca19ae26eb8b71915c 408 kind=2
-module meta meta.wasm sha256:397192f2119f3d760ac3c0e2ef06eaeaab09088d4cb3caa759e869182f9cbaaa 642 kind=0
-module fn fn.wasm sha256:5c2cb403a74c4cb8398e21ec4c9be5841f8238bc4bf0f81779021b891a2dd9fd 8439 kind=1 arity=66
+module value value.wasm sha256:f7ded09ff0c459b4864db0c10bd951ce00001d94222596e8bcb3cb84016ec104 486 kind=2
+module meta meta.wasm sha256:22944a9046c91870215724ad1dc9680c1c616eb9a7ade375b118dbd1b4b7d05b 720 kind=0
+module fn fn.wasm sha256:67483bb789b3a7f1c593485ea5068ab19a106004117ac340d1c675e80bbb93ff 9035 kind=1 arity=66
 leaf value 0 "eve.deftype-proto.alloc/ctx-alloc!"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.deftype-proto.alloc/ctx-alloc!"
@@ -51,18 +51,19 @@ leaf fn 28 "make-variadic-fn"
 leaf fn 29 "clo-ce0069c8fb11b99a"
 leaf fn 30 "clo-878764a4eb0ad805"
 leaf fn 31 "vector"
-leaf fn 32 "clo-befede07919f48b7"
+leaf fn 32 "clo-c63bae9392c656a7"
 leaf fn 33 "vreset!"
 leaf fn 34 "conj"
-leaf fn 35 "clo-e93a5b1e7be3c214"
-leaf fn 36 "clo-50f89d36276896b4"
+leaf fn 35 "clo-e1fd8a927abcb424"
+leaf fn 36 "clo-dc205403a87c8884"
 leaf fn 37 "vs.core/num-inc"
 leaf fn 38 "eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX"
-leaf fn 39 "aget"
-leaf fn 40 "JvmSlabCtx: all slab classes full"
-leaf fn 41 "\x02:class-idx"
-leaf fn 42 "vs.core/rt-kvmap-own"
-leaf fn 43 "ex-info"
-leaf fn 44 "throw-error"
+leaf fn 39 "vs.core/num-double"
+leaf fn 40 "aget"
+leaf fn 41 "JvmSlabCtx: all slab classes full"
+leaf fn 42 "\x02:class-idx"
+leaf fn 43 "vs.core/rt-kvmap-own"
+leaf fn 44 "ex-info"
+leaf fn 45 "throw-error"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

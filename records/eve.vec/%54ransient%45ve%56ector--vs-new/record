@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/TransientEveVector--vs-new
 source vendor/eve/src/eve/vec.cljc
 span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
-order 1009705
-module fn fn.wasm sha256:dcaf8ed864da025097d1d7d41309f168614a364cc111204a926ff793c1b1e392 517 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:b6ee97008d8c0f34f4b7448e416e76e7929548554a0f38567798cb7d9c57b241 643 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.vec/TransientEveVector"
 leaf fn 2 "\x02:v"
@@ -11,5 +11,5 @@ leaf fn 3 "vs.core/prog-h-field-cell"
 leaf fn 4 "\x02:sio"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "vs.core/rt-typed-t"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

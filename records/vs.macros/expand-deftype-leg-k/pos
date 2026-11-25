@@ -2,6 +2,4 @@
 vs-pos 1 relative
 b0+15 2 2 52 2 102
 b0+23 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
-b0+116 2 -2 49 -2 113 vs.macros/-acc-into
-b0+128 2 2 3 2 103 vs.macros/expand-deftype-leg-k*
 b0+418 0 0 0 0 0

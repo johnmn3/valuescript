@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/collect-retire-diff-offsets
 source vendor/eve/src/eve/array.cljc
 span sha256:a30fa5069241fcdf1b7bf15bd8024e5d22c286cfd767a0be030bff29faeec0de 408
-module meta meta.wasm sha256:c7a46503b1366d5355c587eda2422a114483313469385b35313cbe941f3874b8 823 kind=0
-module fn fn.wasm sha256:6b0d65b1fdd86eecb457a40a9eeeb266f164a7dd8801c7720d490236baffe80d 1066 kind=1 arity=66
+module meta meta.wasm sha256:f3bbb2413fd259b2bb532cc82aea78498e7e4fbc647dcd8e78c483d60bcfa864 901 kind=0
+module fn fn.wasm sha256:e4efd2bb253d65ca6e5d1c7a498653631fc6f09097a92a63750af26f23e5b10d 1191 kind=1 arity=66
 leaf meta 0 "eve.array/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 9 "eve.deftype-proto.alloc/NIL_OFFSET"
 leaf fn 10 "vs.core/num-not-equals"
 inline eve.deftype-proto.data/-root-header-off
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

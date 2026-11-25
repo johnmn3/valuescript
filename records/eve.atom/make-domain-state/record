@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/make-domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:7afc8e4c2dfde5571bac0bcd808abbb3078a4115be1229cd4dd8c8eb4d1e9742 1603
-module meta meta.wasm sha256:90dbad277067445bb2abb1ff3f6a00ad79c07e0d98b113ad39a66fd4ab11a45d 824 kind=0
-module fn fn.wasm sha256:5578d003b1c5656eb909e8c78af09c650a75df918bd7dc4570f7e01ca7393f9e 1163 kind=1 arity=70
+module meta meta.wasm sha256:7ce93e3948ca324c7b1a77d3c9653c61620186d21bc1140780741b06c60ded21 902 kind=0
+module fn fn.wasm sha256:74f61c7c40d0b52a771bc4a25d26eb4f5bd4e0baf148f4a6f16dbe09c61ea878 1446 kind=1 arity=70
 leaf meta 0 "eve.atom/make-domain-state"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,5 +52,5 @@ leaf fn 24 "eve.atom/park-fn"
 leaf fn 25 "eve.tally/register-parker!"
 leaf fn 26 "vs.core/rt-drop-own"
 inline eve.mem/-atomic-rmw?
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

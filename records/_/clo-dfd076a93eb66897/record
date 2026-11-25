@@ -1,0 +1,10 @@
+vs-record 1
+name clo-dfd076a93eb66897
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-dfd076a93eb66897 clo-dfd076a93eb66897.wasm sha256:bb58e13639f1a6a8e26351af67d2abd98fd569d355a74fb0edb333611e32aaad 520 kind=1 cid=clo-dfd076a93eb66897 capc=0 argc=1 arity=65
+leaf clo-dfd076a93eb66897 0 "UTF-8"
+leaf clo-dfd076a93eb66897 1 "java.nio.charset.Charset/-encode"
+leaf clo-dfd076a93eb66897 2 "java.nio.charset.Charset/-byte-array"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

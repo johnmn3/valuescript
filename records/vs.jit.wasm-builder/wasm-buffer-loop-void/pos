@@ -1,4 +1,4 @@
 == fn
 vs-pos 1 relative
-325 2 1 41 1 67 vs.jit.wasm-builder/wasm-buffer-loop
-373 0 0 0 0 0
+b0+9 2 1 41 1 67 vs.jit.wasm-builder/wasm-buffer-loop
+b0+42 0 0 0 0 0

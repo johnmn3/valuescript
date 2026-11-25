@@ -2,8 +2,7 @@ vs-record 1
 name clo-0ce7ec467726fef7
 source vendor/eve/src/eve/set.cljc
 span sha256:498976f1a13f9164a5486ea501653dcc397a2952f9f09b8842cdfe625b50e95c 301
-order 1011210
-module clo-0ce7ec467726fef7 clo-0ce7ec467726fef7.wasm sha256:d34341dadf80ddc8aec1a14f1f1641c13f6fffad0950dc401e549d9aa4c26b0c 337 kind=1 cid=clo-0ce7ec467726fef7 capc=0 argc=2 arity=66
+module clo-0ce7ec467726fef7 clo-0ce7ec467726fef7.wasm sha256:9395e8e6c98bfb25ff2b9e5f540613a83977b6945c877807fe0b33127e3c2b80 462 kind=1 cid=clo-0ce7ec467726fef7 capc=0 argc=2 arity=66
 leaf clo-0ce7ec467726fef7 0 "conj"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,10 +2,9 @@ vs-record 1
 name eve.obj.impl/obj-array
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:9ef01ae109f872f472a6a2b3be227f80051719442a947f45e28c4b15d1a14b86 418
-module meta meta.wasm sha256:5c3c8d1a9d202c5d774c5a84db0c12d4e370630e2ac79104456935722c7f79f3 721 kind=0
+module meta meta.wasm sha256:670ff16314abb21c466a0ea0d81197c48361071aa99cb425bd469499fc4d86b5 799 kind=0
 module fn fn.wasm sha256:140bf0a346e5beec2381445331e0cec6815c164cdc2a5ac119a3ffb68a5b00ae 498 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:b5de09cdbd77d7aed3f6bcfa451b8ddca6c254d61396c89483a6d633d1f55c69 1380 kind=1 arity=67
-module clo-862b3a618e08d010 clo-862b3a618e08d010.wasm sha256:0c2ba6b6eb20f83d2dddc30b57855f393e85d83d49c8c8542b0e4f644acd159a 716 kind=1 cid=clo-862b3a618e08d010 capc=2 argc=1 arity=67
 leaf meta 0 "eve.obj.impl/obj-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,11 +40,7 @@ leaf fn.1 15 "lookup-value"
 leaf fn.1 16 "\x02:vs-lay--1756735819"
 leaf fn.1 17 "vs.core/rt-struct-alloc-t"
 leaf fn.1 18 "vs.core/rt-struct-set-mut"
-leaf clo-862b3a618e08d010 0 "nth"
-leaf clo-862b3a618e08d010 1 "eve.array/int32-array"
-leaf clo-862b3a618e08d010 2 "\x02:int32"
-leaf clo-862b3a618e08d010 3 "eve.array/eve-array"
 inline eve.obj.impl/->ObjArray
 inline eve.obj.impl/->schema
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

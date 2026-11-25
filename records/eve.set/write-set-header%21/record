@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/write-set-header!
 source vendor/eve/src/eve/set.cljc
 span sha256:0ff1cda7c66f0597eb17748bf8bc295a5943046499a05d4b985fa7bf7379c48e 348
-module meta meta.wasm sha256:4437e0929ff4ad827bcfc8028ed86844a8be03b5249527aa5991b46470b38dbb 689 kind=0
-module fn fn.wasm sha256:4db8b8ef5ada7667a59807e6bf3c7f3ef966cfd80fc209a1109e727a8b5e6e08 16607 kind=1 arity=67
+module meta meta.wasm sha256:549d12b4377fc5d3919a6ca9f498dbf1b9cdaf99e9d5f45edffe4a69a9f40e28 768 kind=0
+module fn fn.wasm sha256:6106b40e6874b895d0298d8c3efb3e156ffea5c28ed10971264310e18984aeed 16734 kind=1 arity=67
 leaf meta 0 "eve.set/write-set-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,5 @@ inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

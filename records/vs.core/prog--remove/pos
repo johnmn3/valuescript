@@ -2,7 +2,5 @@
 vs-pos 1 relative
 b0+11 2 1 26 1 63
 b0+17 2 1 44 1 60 vs.core/prog-h-jview
-b0+518 2 -1 65 -1 102
-b0+520 2 1 44 1 60 vs.core/prog-h-jview
 b0+525 2 1 26 1 63
 b0+533 0 0 0 0 0

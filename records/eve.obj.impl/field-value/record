@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/field-value
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:9cc4a67ccf0fe0a03662bb453ce01ed6d85feceaab9f9092ac3effccfc6dd0d2 237
-module meta meta.wasm sha256:03c41b368f7295b2acc9ee2680afc0470a7aaa2d9a91a837f512d011c1b0994c 684 kind=0
-module fn fn.wasm sha256:811dc778bfb1cd204af8dc4ecabaa9075899367b32d76b086644c7eb0e6133ec 753 kind=1 arity=67
+module meta meta.wasm sha256:c8d448d8e23853f96bcc013da6ee97667af3c36b1694f523479ad371a5d57640 763 kind=0
+module fn fn.wasm sha256:ab82a0485acabd2c7e11fd004aa04ae3ac8d7457f011c5ebbd57486d58f5601a 912 kind=1 arity=67
 leaf meta 0 "eve.obj.impl/field-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,5 @@ leaf fn 7 "vs.core/num-add"
 leaf fn 8 "\x02:type"
 leaf fn 9 "eve.obj.impl/read-field"
 inline eve.obj.impl/-obj-parts
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

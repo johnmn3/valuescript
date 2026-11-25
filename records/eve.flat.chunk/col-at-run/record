@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/col-at-run
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:283d78227782bb0081081f41b13e6af5de499f3223f976634073443e8e11e62b 817
-module meta meta.wasm sha256:5c34642f938784e013438f56117e7c570bd60002b88492f51ac1e96bb6b9526d 1270 kind=0
-module fn fn.wasm sha256:bd2dd86b0f2599a9abb17ac13ada0ed91e36e5218e55d6f96da1ca9fb8df59fe 4434 kind=1 arity=67
+module meta meta.wasm sha256:d0fa4c84f71d5b066b23389e35c08651138a9a53264c61d19fbc63d237b24b81 1348 kind=0
+module fn fn.wasm sha256:7f784c69670d94addf08a4c6509026f62e27d4a5b8402cbec813ce65b4c527f5 4593 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/col-at-run"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 16 "vs.core/num-inc"
 leaf fn 17 "\x02:values-col"
 leaf fn 18 "eve.flat.chunk/col-at"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

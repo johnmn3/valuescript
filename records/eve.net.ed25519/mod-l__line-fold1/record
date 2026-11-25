@@ -2,9 +2,9 @@ vs-record 1
 name eve.net.ed25519/mod-l__line-fold1
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:10838d176b5886b5c25948d09937d1cee98b2e2f0049249f8b26286bf929a5fd 1332
-module meta meta.wasm sha256:23ccb9a5ceefb521730acb43c930b5c921f25715fcce06f0940d053ee0ba1a4b 737 kind=0
-module meta.1 meta.1.wasm sha256:b5e9d8853b223f4b11adec5d96bef73030c56367e4291277598244f82c8f123c 785 kind=0
-module fn fn.wasm sha256:6508e580d6244c375435e3b94a71746158579924310c7a6710256d4222f003d1 5458 kind=1 arity=68
+module meta meta.wasm sha256:a24e5c91efefd1528424b91593f9f83bd31c2ee1de02563bd71878cbbd6cea48 815 kind=0
+module meta.1 meta.1.wasm sha256:bffff461c70a0c138055c4456ddc536cc270883a54fb1d04cb5a52825c83adc9 863 kind=0
+module fn fn.wasm sha256:ec70713ce1c3993bfa757e6498fee79e12f6a687ff0cbb403de17cb07ae7e323 4123 kind=1 arity=68
 leaf meta 0 "eve.net.ed25519/mod-l__line-fold1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,23 +37,17 @@ leaf meta.1 12 "list"
 leaf meta.1 13 "zipmap"
 leaf meta.1 14 "merge"
 leaf meta.1 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "\x02:vs-lay-1981831716"
-leaf fn 1 "vs.core/rt-slot-ref"
-leaf fn 2 "\x02:leaf"
-leaf fn 3 "vs.core/rt-field"
-leaf fn 4 "\x02:hi"
-leaf fn 5 "vs.core/rt-long-of"
-leaf fn 6 "\x02:lim"
-leaf fn 7 "vs.core/rt-addr"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "\x02:lo"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "vs.core/num-dec"
-leaf fn 13 "vs.core/bw-view"
-leaf fn 14 "reduced?"
-leaf fn 15 "unreduced"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-dec"
+leaf fn 7 "vs.core/bw-view"
+leaf fn 8 "reduced?"
+leaf fn 9 "unreduced"
 inline eve.net.ed25519/fdiv
 inline eve.net.ed25519/mod-l__line-fold1
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/arraycopy
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2e758ae0ae4d26b33f48771ea4cfacb155e72e6a6cf0967666b023d8dd76d895 132
-module meta meta.wasm sha256:f3cf5e9434b5e16dcb3d269dff84b7e12623655ebebe44635599fe214a3aa9db 718 kind=0
-module fn fn.wasm sha256:88181a2ab4e1bd63204f22b516aedc1cbc8014a7d5a5104a7fc027dc3b4aeba0 1423 kind=1 arity=69
+module meta meta.wasm sha256:c8380f3d1d87c913e1988b66050bba6004277b1540fd90993cbe5ef976f0f272 796 kind=0
+module fn fn.wasm sha256:d89d2f719c6b83233e70df344d284be6ea910930fe743e06ba7ae071ec679c11 2313 kind=1 arity=69
 leaf meta 0 "eve.encoding/arraycopy"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,11 +21,13 @@ leaf meta 13 "\x01len"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "aget"
-leaf fn 3 "aset"
-leaf fn 4 "vs.core/num-inc"
-leaf fn 5 "vs.core/num-lt"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "aget"
+leaf fn 5 "aset"
+leaf fn 6 "vs.core/num-inc"
+leaf fn 7 "vs.core/num-lt"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

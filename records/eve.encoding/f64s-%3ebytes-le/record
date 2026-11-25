@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/f64s->bytes-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:af3308cd18e245e5cf458fd128b67fbc621c3548e756158f416172025db80563 153
-module meta meta.wasm sha256:609d84181419dd4c6bfa99d5c4731fcef6f42e19fd0b13b4b44c8afa6f1fe06b 651 kind=0
-module fn fn.wasm sha256:a386138c3e79ebb330c31246f5faa43908af1b7d424cd37afdf087e60dc6bea2 2450 kind=1 arity=65
+module meta meta.wasm sha256:76d2b2a403cceb9dc6a3865bd3a32b996eb63770cde74d41c2c219f861eb61ae 730 kind=0
+module fn fn.wasm sha256:7c901198cbc4712a866a67981ccd5c7c56bd2938318a709286e88c32f35f1a0e 2948 kind=1 arity=65
 leaf meta 0 "eve.encoding/f64s->bytes-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,25 +20,27 @@ leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "byte-array"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "aget"
-leaf fn 6 "eve.encoding/-cell"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "eve.encoding/CELL_BYTES"
-leaf fn 10 "mmap/reserve!"
-leaf fn 11 "reset!"
-leaf fn 12 "mmap/f64!"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "mmap/u8"
-leaf fn 15 "vs.core/num-ubyte"
-leaf fn 16 "vs.core/rt-store!"
-leaf fn 17 "vs.core/rt-acc-set"
-leaf fn 18 "aset"
-leaf fn 19 "vs.core/num-inc"
-leaf fn 20 "vs.core/rt-drop-own"
+leaf fn 3 "vs.core/rt-scope-open-mark"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "aget"
+leaf fn 8 "eve.encoding/-cell"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "eve.encoding/CELL_BYTES"
+leaf fn 12 "mmap/reserve!"
+leaf fn 13 "reset!"
+leaf fn 14 "mmap/f64!"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "mmap/u8"
+leaf fn 17 "vs.core/num-ubyte"
+leaf fn 18 "vs.core/rt-store!"
+leaf fn 19 "vs.core/rt-acc-set"
+leaf fn 20 "aset"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "vs.core/rt-drop-own"
 inline eve.encoding/arraycopy
 inline eve.encoding/f64-le-bytes
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

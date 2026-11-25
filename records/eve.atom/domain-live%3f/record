@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/domain-live?
 source vendor/eve/src/eve/atom.cljc
 span sha256:6060fb48a652e75b596ca8cbc7fb926175986e0f78598015cad963981d2bfa30 396
-module meta meta.wasm sha256:ecc97e9270b3e34c8b84683d61f17963753c4a73ab468c3eb17d703a9317f7da 838 kind=0
-module fn fn.wasm sha256:e1736bbff797024d46048e2cedf9c1cb5e1557e05f7a9df172b00216e1c56354 1926 kind=1 arity=65
+module meta meta.wasm sha256:c4b1a5aa5b689216d199a5c59ea999bc7ff154c563d5d2a32c87e40ee7a5b0dc 916 kind=0
+module fn fn.wasm sha256:adee256242d24bff61e92aeee1ab01f8f9be59ec48aad958396c6b82a53db5c9 2024 kind=1 arity=65
 leaf meta 0 "eve.atom/domain-live?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.atom/heartbeat-stale?
 inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

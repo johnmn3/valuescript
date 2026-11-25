@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/__form64
 source vendor/eve/src/eve/atom.cljc
 span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
-module meta meta.wasm sha256:afb703b81c9f79a50895f76c580ea2f825fa1bf13625c10ec2c89ce53e3933a7 1412 kind=0
+module meta meta.wasm sha256:b4b625722bfb9b7165d8f7efecf588db2668c7d30037fa46002557b756e04a87 1490 kind=0
 leaf meta 0 "eve.atom/guard-deref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,5 +31,5 @@ inline eve.guard/current-cell
 inline eve.guard/hold!
 inline eve.guard/wrap
 inline eve.mem/-load-i32
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

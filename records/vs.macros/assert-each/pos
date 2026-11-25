@@ -5,14 +5,14 @@ b0+29 2 2 3 7 15
 b0+31 2 3 5 7 14
 b0+36 2 3 20 3 27 vs.macros/-vec0
 b0+413 2 3 5 7 14
-b0+434 2 4 11 4 18
-b0+467 2 -11 9 -9 45
+b0+434 2 -15 9 -15 22 vs.macros/-val-eq
+b0+467 2 4 7 7 13
 b0+469 2 5 16 5 23
-b0+475 2 -14 7 -14 78 vs.macros/-core-sym
+b0+475 2 6 38 6 58 vs.macros/-core-sym
 b0+483 2 6 30 6 71 vs.macros/-list2
 b0+485 2 6 59 6 70
 b0+540 2 6 30 6 71 vs.macros/-list2
-b0+931 2 -15 9 -15 22 vs.macros/arr-push
-b0+941 2 -11 9 -9 45
+b0+931 2 6 16 6 72 vs.macros/arr-push
+b0+941 2 4 7 7 13
 b0+975 2 3 5 7 14
 b0+976 0 0 0 0 0

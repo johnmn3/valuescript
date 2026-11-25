@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/read-value-block
 source vendor/eve/src/eve/vec.cljc
 span sha256:3c0a378aee1c6e3f12079144c98f01d4ae3feafba4fd29423650de683e14ba3c 227
-module meta meta.wasm sha256:cbc812091ce8e6d410545b4d50b2ddb1f040229e9930756638b11bb8f81bd94d 729 kind=0
-module fn fn.wasm sha256:7d1fcdbff65598a05f771f37d54e3cd3ae637ec567613266aa034da973d4dbe4 4317 kind=1 arity=66
+module meta meta.wasm sha256:c88e1ba72179c4bb1a4ec6282a8fcb1905a0c4ef316aa10c06f6ff578e320339 807 kind=0
+module fn fn.wasm sha256:af1c825e179c8ccbd7bb917c681ada4e66a8aa8a7e4f150769629c37a709e5d8 4442 kind=1 arity=66
 leaf meta 0 "eve.vec/read-value-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,4 +43,4 @@ leaf fn 19 "mmap/i32"
 inline eve.slab-io/read-bytes
 inline eve.vec/deserialize-element-bytes
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

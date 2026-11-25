@@ -2,17 +2,17 @@ vs-record 1
 name eve.flat.chunk/IFlatHandle--vs-t--rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
-order 4
-module value value.wasm sha256:0142ab64035570346e3c3c9337d321695690aa1cbab33e87e5a7a76bd08ba76b 420 kind=2
-module meta meta.wasm sha256:8a8883aedbbb4fa7bca220d1cb0015dde68004f2388d34d39ac6791223ab4d2d 424 kind=0
-module meta.1 meta.1.wasm sha256:c583be7f3d958ab33c3f796982644c9a699cef97216da2720f0bbc309ac9f98f 497 kind=0
-module meta.2 meta.2.wasm sha256:6de60d6f80d4a03f606d9efe241c84e59e1ab07b6ea2755ce3388f902ab3108c 470 kind=0
-module meta.3 meta.3.wasm sha256:60144634cdfb0d063e56da6c0951c1b3ea456e677d841e75e76e5252241d3774 637 kind=0
-module value.1 value.1.wasm sha256:0e44d0f5b59f6bee9974670a44ce7079e3373e0393cca04bb1ec8cf2ef7b2cd7 428 kind=2 fname=eve.flat.chunk%2f%49%46lat%48andle--vs-t--chunk-bytes
-module meta.4 meta.4.wasm sha256:ceeda952824b586cf7dd95a37f4443f6f56f14101c62bbdbcc480b55db796cfe 432 kind=0
-module meta.5 meta.5.wasm sha256:de534e60039b21924e5f486426a9976c0d9264f98ff6835cd89e9d6e4ba2755c 505 kind=0
-module meta.6 meta.6.wasm sha256:b21b2cd37c1b027778db7768275afb2a15fe5a541c30880d56684754e9b4c45e 486 kind=0
-module meta.7 meta.7.wasm sha256:5a61ad8169678d6cf657ecba7ffafc5b1d1e756c64354b8a3e879ee96e3a93f1 653 kind=0
+order 1
+module value value.wasm sha256:526e66026c23fdddefbdeaeebda7a73e07c6fb9d731491063e0a05d5f9654b1d 498 kind=2
+module meta meta.wasm sha256:2493801771044219e837f83be671f621c8c9e07f42930302d8834fd93718f7b4 502 kind=0
+module meta.1 meta.1.wasm sha256:045b13a77929a0a90ee6722fc2dc45af4cd003906efd438fa2cd96f4a6a76bb8 599 kind=0
+module meta.2 meta.2.wasm sha256:35960d97dcec0e08c37abbdfe221d88c6ec0e2b671b09f6e2e6bec39fe5c03cc 548 kind=0
+module meta.3 meta.3.wasm sha256:9c7e848e422cf5aaf1113d13a169b04a60dcc603f3300d1fc89daac2258826e0 716 kind=0
+module value.1 value.1.wasm sha256:5efabdf3d259fd0e1d0557d00cc63d8babe10fb2245c950ff0d20c39529034e5 506 kind=2 fname=eve.flat.chunk%2f%49%46lat%48andle--vs-t--chunk-bytes
+module meta.4 meta.4.wasm sha256:3422ed2c5a5437411a64a72967f2db5bcdf8f170780af9061a116aa6bdcabea4 510 kind=0
+module meta.5 meta.5.wasm sha256:b4e61b359d3eea1dbebff387dc362d797100e78d22bc9e02b15eb2085dbd2434 607 kind=0
+module meta.6 meta.6.wasm sha256:e40fdafd2d370e8601c97c610a2c75c350394a22f9ed049b0fc598beb4c6eaa9 564 kind=0
+module meta.7 meta.7.wasm sha256:6529517634ad77225ab2be2fec022bd4430e197fb09cf9643a325692dbec850d 732 kind=0
 leaf value 0 "eve.flat.chunk/IFlatHandle--vs-t--rep"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -69,5 +69,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

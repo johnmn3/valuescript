@@ -1,0 +1,13 @@
+vs-record 1
+name clo-92bfb798d5cb3235
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-92bfb798d5cb3235 clo-92bfb798d5cb3235.wasm sha256:3b845f05c81c5d621aabb68ff21967a26bfc8dc049e11e7eb837cc165be48471 654 kind=1 cid=clo-92bfb798d5cb3235 capc=0 argc=2 arity=66
+leaf clo-92bfb798d5cb3235 0 "\x02:v"
+leaf clo-92bfb798d5cb3235 1 "vs.core/prog-h-raw-get"
+leaf clo-92bfb798d5cb3235 2 "vs.core/prog-h-cell-get"
+leaf clo-92bfb798d5cb3235 3 "eve.core/ILookup--vs-t--lookup"
+leaf clo-92bfb798d5cb3235 4 "lookup-value"
+leaf clo-92bfb798d5cb3235 5 "vs.core/rt-ptab-fn"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ed25519/well-formed?
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:3d8e97dfd554b0f67a767672accad056a0313748d55af4c53e6c37d8aa1051cd 770
-module meta meta.wasm sha256:463c0f6501ad8c080cec8fb852d1cbe0702b9537e9b864d449484b0b46a88ca9 1087 kind=0
-module fn fn.wasm sha256:27e67db1fa03684bc8ebca8615ad132dcc7972db63e872b568b61bac8c95f21a 1932 kind=1 arity=66
+module meta meta.wasm sha256:ffd6131878c2d16a894c473f47dc1340efb034a27fb2dfe7be22ca6a3bc63321 1165 kind=0
+module fn fn.wasm sha256:8fe9f4c0c955638acd2ff2848af7de92b04a020deb5ebbc68677252bc5ee682b 2057 kind=1 arity=66
 leaf meta 0 "eve.net.ed25519/well-formed?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,4 +41,4 @@ leaf fn 16 "contains?"
 leaf fn 17 "eve.net.ed25519/SMALL-ORDER"
 inline eve.net.ed25519/below-l?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

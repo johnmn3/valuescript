@@ -18,7 +18,6 @@ reduce
 vec
 vs.core/bw-view
 vs.core/char-count
-vs.core/line-range?
 vs.core/num-add
 vs.core/num-dec
 vs.core/num-equals
@@ -30,8 +29,8 @@ vs.core/num-mod
 vs.core/num-mul
 vs.core/num-sub
 vs.core/prog-h-def-meta!
+vs.core/prog-h-line-parts
 vs.core/rt-addr
-vs.core/rt-field
 vs.core/rt-indexed?
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of

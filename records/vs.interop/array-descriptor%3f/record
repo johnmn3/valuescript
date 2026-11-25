@@ -3,7 +3,7 @@ name vs.interop/array-descriptor?
 source src/vs/interop.vs
 span sha256:34ef99af0981a78d5529b71ed9581d1dc80147b2d218ccd1fcfb54f2a05769fa 621
 order 1000000
-module fn fn.wasm sha256:9ce6f5e89a44afb813db5fa529d18d923fb54e530d4e451157dbdaadd7de1e78 2366 kind=1 arity=65
+module fn fn.wasm sha256:48dda3d68acc951b2719797b87936d6bfa23553c2ea949bdd4d4ff2e22b4e702 2464 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "count"
 leaf fn 2 "greater-than"
@@ -32,4 +32,4 @@ leaf fn 24 "vs.interop/registry"
 leaf fn 25 "merge"
 leaf fn 26 "vs.interop/array-descriptor?"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

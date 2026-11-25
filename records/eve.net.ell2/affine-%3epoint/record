@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/affine->point
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:32f982a16175c49bfc3d1f037f8f8d8f3670f8b8372b8f061973e3132eb7bee7 179
-module meta meta.wasm sha256:e61ddca9cc1d72b2d9de19423df641640f536a7b041fdeb70c883d2fe6c1c29f 858 kind=0
-module fn fn.wasm sha256:e1905930b1253345ab4a2227be713dee89b1c03492e3ecfdc7cc10df1bfd7657 794 kind=1 arity=66
+module meta meta.wasm sha256:3fe8c889099a8eee6a25d223ebb5c41b0627e864398d249a111328696ded8f76 936 kind=0
+module fn fn.wasm sha256:7fdb3559da1c286fc85e07af33cb096579e6d74fa0bd8044b6b006a4ce27107e 919 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/affine->point"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,5 +36,5 @@ leaf fn 7 "eve.net.ed25519/unpack25519"
 leaf fn 8 "eve.net.ed25519/fmul"
 leaf fn 9 "eve.net.ed25519/gf1"
 inline eve.net.ell2/finv
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

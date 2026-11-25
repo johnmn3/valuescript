@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/sum
 source src/java/lang/Double.vs
 span sha256:9b107bb84a9c95437d2e4d6996b1313e4953932428e2ff3c997855e032e33b4f 37
-order 1007064
-module fn fn.wasm sha256:de4a45cfc9c6247cbb3bced6ec3c82d973ed5963729ad59a0a9b5f082a588037 457 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:b4c8cb27293a2fe9af75e9aefd668e8786bfaa15894329f6cf8dd73cb9fa21cb 582 kind=1 arity=66
 leaf fn 0 "vs.core/rt-dbl"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

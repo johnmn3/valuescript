@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype-proto.type-io/type-io-spec
 source vendor/eve/src/eve/deftype_proto/type_io.cljc
 span sha256:6235716378a65c53391199b3f1fcee1eed7ac627d6d7457dcb556f8a7e9dda61 2056
-module meta meta.wasm sha256:48beab7e389ed960b468525b1c3bfe45ea91346dc495afdd775cf76c52b20251 919 kind=0
+module meta meta.wasm sha256:a25f2e930f343d3cc82c8549b92796dd3d5a66acc750c18ccab1de408a75de40 997 kind=0
 module fn fn.wasm sha256:0094f3baed1e2f874d5af5456315f777ad744f71b8b44f9e4ab3c05682b30523 4301 kind=1 arity=67
 leaf meta 0 "eve.deftype-proto.type-io/type-io-spec"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -85,4 +85,4 @@ leaf fn 59 "\x02:field-map"
 leaf fn 60 "\x02:method"
 inline eve.deftype-proto/parse-protocol-impls
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

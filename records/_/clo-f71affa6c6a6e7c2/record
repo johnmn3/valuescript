@@ -2,13 +2,12 @@ vs-record 1
 name clo-f71affa6c6a6e7c2
 source vendor/eve/src/eve/tally.cljc
 span sha256:7862d9109b10ec0d722a91a75b891dff908bd0056a9dc341f43df645a23a6166 1183
-order 1010887
-module clo-f71affa6c6a6e7c2 clo-f71affa6c6a6e7c2.wasm sha256:a8b24fe2bf4101b0c66a90249b503106056393ff4a69bf25a2dab718791220af 522 kind=1 cid=clo-f71affa6c6a6e7c2 capc=4 argc=1 arity=69
+module clo-f71affa6c6a6e7c2 clo-f71affa6c6a6e7c2.wasm sha256:2c11603f78507f21d134095c9a0be37d77d74e37ff3c8e4c842d8c2919f63c75 805 kind=1 cid=clo-f71affa6c6a6e7c2 capc=4 argc=1 arity=69
 leaf clo-f71affa6c6a6e7c2 0 "clo-35431b9acd59beca"
 leaf clo-f71affa6c6a6e7c2 1 "filterv"
 leaf clo-f71affa6c6a6e7c2 2 "\x02:blocks"
 leaf clo-f71affa6c6a6e7c2 3 "\x02:edges"
 leaf clo-f71affa6c6a6e7c2 4 "vs.core/rt-kvmap-own"
 leaf clo-f71affa6c6a6e7c2 5 "conj"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

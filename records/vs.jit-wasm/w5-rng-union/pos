@@ -11,13 +11,13 @@ b0+302 2 1 80 1 89
 b0+312 2 1 68 1 100 vs.jit-wasm/w5-rng-min
 b0+314 2 1 90 1 99
 b0+324 2 1 68 1 100 vs.jit-wasm/w5-rng-min
-b0+395 2 1 57 1 134 vs.jit-wasm/w5-rng-mk
+b0+395 2 -7 28 -7 37 vs.jit-wasm/-vempty
 b0+397 2 1 113 1 122
 b0+407 2 1 101 1 133 vs.jit-wasm/w5-rng-max
 b0+409 2 1 123 1 132
 b0+419 2 1 101 1 133 vs.jit-wasm/w5-rng-max
-b0+421 2 -4 23 -4 54 or
-b0+482 2 1 101 1 133 vs.jit-wasm/w5-rng-max
-b0+490 2 1 57 1 134 vs.jit-wasm/w5-rng-mk
+b0+490 2 -7 28 -7 37 vs.jit-wasm/-vempty
+b0+492 2 -4 19 -2 81
+b0+500 2 -7 28 -7 37 vs.jit-wasm/-vempty
 b0+906 2 1 26 1 135
 b0+907 0 0 0 0 0

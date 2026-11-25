@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+15 2 4 39 4 49 vs.wasm.backend/cx-mb
 b0+25 2 4 20 4 50
-b0+29 2 -2 112 -2 125
+b0+29 2 4 17 4 53
 b0+63 2 4 11 4 54 vs.wasm.backend/lsym
 b0+128 2 4 3 24 69
 b0+134 2 4 62 4 84

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--defmethod-add--3
 source src/vs/core.vs
 span sha256:6873ce048cbf2714aad6cb7a8415fb8f44a563558a5f9928fafa922f9377eb44 239
-module fn fn.wasm sha256:1bb27f5b0619fbc7b096b381dbac3103c548519617a3be83c1023b9b4067b24f 1512 kind=1
+module fn fn.wasm sha256:92638c187e769040cd85dc8697e1aece19d7fce4945ec4df1307650952a403ba 1513 kind=1
 module clo-cb104adc4e10fb03 clo-cb104adc4e10fb03.wasm sha256:95e095dec5b04c530578a04e88a6b79ca2a32d0ca47bac495bd61e02f0286c65 356 kind=1 cid=clo-cb104adc4e10fb03 capc=0 argc=3
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "vs.core/prog-h-mm-atom"
@@ -23,4 +23,4 @@ leaf fn 15 "throw-error"
 leaf clo-cb104adc4e10fb03 0 "vs.core/prog-h-mm-add"
 inline vs.core/prog--swap!--4
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

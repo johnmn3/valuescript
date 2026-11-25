@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/region-store-i64!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:f873099f59a0fd0dcda6f6f840f852ae0a16b0781e40b8df9c133a69c4459291 180
-module meta meta.wasm sha256:7f99b6ed87fe8581a76086d328db4ca32f64766b40c4929fd00bd0b15be723f6 688 kind=0
-module fn fn.wasm sha256:755340a29b68a17dc93ae1cf0f92973d69f90b19597d6f0fda1588f1963761eb 1300 kind=1 arity=67
+module meta meta.wasm sha256:92e12dbcded954a0d86564eccb7bea4c07726adb26143f88240ebbf75498f06e 767 kind=0
+module fn fn.wasm sha256:f73b3714c2e9dd58a888e43d9ba71bda81b5784d71f7bf5c46c531e6fad6940b 1459 kind=1 arity=67
 leaf meta 0 "eve.slab-io/region-store-i64!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 3 "eve.mem/-store-i64!"
 leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "mmap/store-i64!"
 leaf fn 6 "mmap/i64!"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,15 +2,16 @@
 vs-pos 1 relative
 b0+11 2 5 32 5 52
 b0+47 2 5 13 5 57 vs.wasm.backend/d-host-operand
+b0+49 2 -138 50 -138 88
 b0+63 2 5 3 8 78
 b0+65 2 6 14 8 66
 b0+71 2 6 62 6 80
 b0+77 2 6 45 6 81 vs.wasm.backend/call-fi
 b0+93 2 7 24 7 40 vs.wasm.backend/pred-box-fi
-b0+107 2 7 12 7 75 vs.wasm.backend/call-fi
+b0+107 2 -63 42 -63 57 vs.wasm.backend/call-fi
 b0+109 2 7 55 7 73
 b0+117 2 7 41 7 74
-b0+121 2 7 12 7 75 vs.wasm.backend/call-fi
+b0+121 2 -63 42 -63 57 vs.wasm.backend/call-fi
 b0+137 2 8 27 8 45
 b0+143 2 8 12 8 65 vs.wasm.backend/dcall-form
 b0+145 2 8 51 8 64

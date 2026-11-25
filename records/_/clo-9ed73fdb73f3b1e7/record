@@ -1,0 +1,17 @@
+vs-record 1
+name clo-9ed73fdb73f3b1e7
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-9ed73fdb73f3b1e7 clo-9ed73fdb73f3b1e7.wasm sha256:0dd68344d035ac7101263df83e56e1d71a2f23e1102adbd5ea7b3b10a0de362c 2119 kind=1 cid=clo-9ed73fdb73f3b1e7 capc=0 argc=3 arity=67
+leaf clo-9ed73fdb73f3b1e7 0 "byte-array"
+leaf clo-9ed73fdb73f3b1e7 1 "vs.core/rt-lng-bits"
+leaf clo-9ed73fdb73f3b1e7 2 "vs.core/num-add"
+leaf clo-9ed73fdb73f3b1e7 3 "mmap/u8"
+leaf clo-9ed73fdb73f3b1e7 4 "vs.core/num-ubyte"
+leaf clo-9ed73fdb73f3b1e7 5 "vs.core/rt-store!"
+leaf clo-9ed73fdb73f3b1e7 6 "vs.core/rt-acc-set"
+leaf clo-9ed73fdb73f3b1e7 7 "aset"
+leaf clo-9ed73fdb73f3b1e7 8 "vs.core/num-inc"
+leaf clo-9ed73fdb73f3b1e7 9 "vs.core/num-lt"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

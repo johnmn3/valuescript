@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/write-placed-counts!
 source vendor/eve/src/eve/tally.cljc
 span sha256:75a316c05efd4b8b68d292274da669eb5a53ab559fb342ab8925b499b1dee024 1388
-module meta meta.wasm sha256:b742e03c498eb353ccf287dcf94c574f36c27c55eedcf894cab2d62f095a99d1 1524 kind=0
-module fn fn.wasm sha256:c292a358898fc2e860519dd11323bfc4dc1daae81b3253afe5d7a55d034f9b0f 28160 kind=1 arity=67
+module meta meta.wasm sha256:344ced0822b0b15809c538a95c2b20fb4f60aa6f9c496c48053aaf5194ba3228 1602 kind=0
+module fn fn.wasm sha256:a1e258933991c68a045ca9cdd1717247a7ead6dbac9689d5099b100d119952ae 28142 kind=1 arity=67
 leaf meta 0 "eve.tally/write-placed-counts!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -122,4 +122,4 @@ inline eve.tally/note-touch!
 inline eve.tally/readable?
 inline eve.tally/set-flag!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

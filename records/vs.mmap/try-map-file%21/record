@@ -2,8 +2,8 @@ vs-record 1
 name vs.mmap/try-map-file!
 source src/vs/mmap.vs
 span sha256:4762cbd591a8efdd6182cc3b243450a6ffd8106cd80448594861ef1911546203 421
-order 1008467
-module fn fn.wasm sha256:2ef373611a5644ead51b97f57254f48f8a35c920bcc8c474c34b3760e89b71d1 2622 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:10206e5a9c5c389eb16dbb97544786f22c624cd1600bed3fb1d87cf0e101be35 2781 kind=1 arity=67
 leaf fn 0 "vs.mmap/WASM_PAGE"
 leaf fn 1 "lookup-value"
 leaf fn 2 "quot"
@@ -31,5 +31,5 @@ leaf fn 23 "cannot map "
 leaf fn 24 ": errno "
 leaf fn 25 "str"
 leaf fn 26 "\x02:errno"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

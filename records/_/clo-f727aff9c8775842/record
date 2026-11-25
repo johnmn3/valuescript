@@ -2,13 +2,12 @@ vs-record 1
 name clo-f727aff9c8775842
 source vendor/eve/src/eve/map.cljc
 span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
-order 1011146
-module clo-f727aff9c8775842 clo-f727aff9c8775842.wasm sha256:72978be2cca3f6895a6bfc6519a809e137dbbd706b16fb762b8631edd5c9d913 590 kind=1 cid=clo-f727aff9c8775842 capc=2 argc=3 arity=69
+module clo-f727aff9c8775842 clo-f727aff9c8775842.wasm sha256:043bcb549f44714ba218eb935e521ed7a009cd48d92afef382ae9b2c3befbb83 848 kind=1 cid=clo-f727aff9c8775842 capc=2 argc=3 arity=69
 leaf clo-f727aff9c8775842 0 "vs.core/rt-kvmap-own"
 leaf clo-f727aff9c8775842 1 "first"
 leaf clo-f727aff9c8775842 2 "\x02:eve.map/none"
 leaf clo-f727aff9c8775842 3 "deref"
 leaf clo-f727aff9c8775842 4 "identical?"
 leaf clo-f727aff9c8775842 5 "vreset!"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

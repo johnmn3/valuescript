@@ -1,0 +1,41 @@
+vs-record 1
+name clo-613ae1f187841348
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-613ae1f187841348 clo-613ae1f187841348.wasm sha256:ddbb507a04255c64b60fa5b651dd23f7d94f3a500f9c9b95d25d5a04fced083b 3262 kind=1 cid=clo-613ae1f187841348 capc=0 argc=3 arity=67
+leaf clo-613ae1f187841348 0 "java.lang.String/units"
+leaf clo-613ae1f187841348 1 "string?"
+leaf clo-613ae1f187841348 2 "Cannot invoke \"java.lang.CharSequence.toString()\" because \""
+leaf clo-613ae1f187841348 3 "prefix"
+leaf clo-613ae1f187841348 4 "\" is null"
+leaf clo-613ae1f187841348 5 "str"
+leaf clo-613ae1f187841348 6 "\x02:vs-type"
+leaf clo-613ae1f187841348 7 "java.lang.NullPointerException"
+leaf clo-613ae1f187841348 8 "\x02:message"
+leaf clo-613ae1f187841348 9 "\x02:cause"
+leaf clo-613ae1f187841348 10 "vs.core/rt-kvmap-own"
+leaf clo-613ae1f187841348 11 "throw-error"
+leaf clo-613ae1f187841348 12 "map?"
+leaf clo-613ae1f187841348 13 "get"
+leaf clo-613ae1f187841348 14 "some?"
+leaf clo-613ae1f187841348 15 "java.lang.CharSequence"
+leaf clo-613ae1f187841348 16 "java.lang.Class"
+leaf clo-613ae1f187841348 17 "values-equal"
+leaf clo-613ae1f187841348 18 "\x02:name"
+leaf clo-613ae1f187841348 19 "vs.interop/class-name-of"
+leaf clo-613ae1f187841348 20 "vs.interop/linearize"
+leaf clo-613ae1f187841348 21 "empty?"
+leaf clo-613ae1f187841348 22 "first"
+leaf clo-613ae1f187841348 23 "rest"
+leaf clo-613ae1f187841348 24 "toString"
+leaf clo-613ae1f187841348 25 "vs.interop/invoke"
+leaf clo-613ae1f187841348 26 "class "
+leaf clo-613ae1f187841348 27 " cannot be cast to class java.lang.String"
+leaf clo-613ae1f187841348 28 "java.lang.ClassCastException"
+leaf clo-613ae1f187841348 29 "greater-or-equal"
+leaf clo-613ae1f187841348 30 "count"
+leaf clo-613ae1f187841348 31 "less-or-equal"
+leaf clo-613ae1f187841348 32 "nth"
+leaf clo-613ae1f187841348 33 "values-not-equal"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

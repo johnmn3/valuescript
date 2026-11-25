@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/map-entry
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:217a058e564818549b68991780a943da9f05712e0d5c26068140712a3216eb97 36
-module meta meta.wasm sha256:b6885616db72d4fbd54e7b50d77525817048ee51cf60d5eec0c715289b355c16 656 kind=0
-module fn fn.wasm sha256:361a472ec9a525e144d24ee6b7e56929d078759b8d676ce09119b672abc42f96 374 kind=1 arity=66
+module meta meta.wasm sha256:a8c9352f62db291a35d3a6b9737c9004b2974fb45b25f555a5c03d65afff801e 735 kind=0
+module fn fn.wasm sha256:23c81505d0e10dbb841ee3fe8d66ddd797ba6c819927726f9e73df78740c2f2e 499 kind=1 arity=66
 leaf meta 0 "eve.encoding/map-entry"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "first"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

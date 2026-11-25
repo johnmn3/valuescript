@@ -2,12 +2,12 @@ vs-record 1
 name eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1270a9ccb144d4abac65eedd8737d0ef7eb8a77ad19a605dbdfc8e884662cd5c 49
-order 4
-module value value.wasm sha256:c59eca03ae572292c15be90405b7820738ff273e52c0b1c3fd862f3772d67daf 436 kind=2
-module meta meta.wasm sha256:ba860f4fff8b10f00fe44558240ed7ebaffafc90c11e7967db55c53cda70869a 440 kind=0
-module meta.1 meta.1.wasm sha256:ffffddc68be59cec68c9b1c422334c0cf5b39fce76be297b85335a902d7131ed 513 kind=0
-module meta.2 meta.2.wasm sha256:b28d8f3187a16e1deeaa0f5dc02debd065cdeb4efee67ea61247efcdf0f21f1c 502 kind=0
-module meta.3 meta.3.wasm sha256:625c00cc0f72ef86c4bf74074f61e97fa5234c5e3e2c4bd5f795fcc03823f644 673 kind=0
+order 1
+module value value.wasm sha256:d5f1e2f9350cc2f1a9a7ba980f8f7ad471d60e283be6ca1e08a591aedb78ded4 514 kind=2
+module meta meta.wasm sha256:ed4d094a43cd06e14585dd8eeece39a3a37353586deeaa1a99caf5c6711a246b 518 kind=0
+module meta.1 meta.1.wasm sha256:e027f6fdfda89d93b55acce05e53bc543858fb23989a24c7099e41dfc1d66002 615 kind=0
+module meta.2 meta.2.wasm sha256:1f83a557334b238aaa671c0dcd661d13c253b7c7ebfb99f074382e32622af265 580 kind=0
+module meta.3 meta.3.wasm sha256:2cfa4a7fce96b7c53ea2327397bd911b6287f6c94f9ee66d0e635569fe743c45 752 kind=0
 leaf value 0 "eve.deftype-proto.data/ISabpType--vs-t--sabp-type-key"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

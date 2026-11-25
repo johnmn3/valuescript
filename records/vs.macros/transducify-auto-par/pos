@@ -3,17 +3,18 @@ vs-pos 1 relative
 b0+27 2 2 11 2 44
 b0+33 2 2 3 11 45
 b0+35 2 3 5 11 44
-b0+40 2 -18 11 -18 18
-b0+44 2 3 23 3 30 vs.macros/-vec0
-b0+46 2 -7 9 -7 22 vs.macros/-val-eq
-b0+54 2 -13 19 -13 27
-b0+148 2 -7 9 -7 22 vs.macros/-val-eq
-b0+236 2 -7 9 -7 22 vs.macros/-val-eq
-b0+242 2 -8 11 -8 34 vs.macros/-group-par-prefix
-b0+244 2 -9 3 -4 47
-b0+409 2 -7 9 -7 22 vs.macros/-val-eq
+b0+40 2 3 23 3 30 vs.macros/-vec0
+b0+378 2 -45 29 -45 46 vs.macros/-sym
+b0+386 2 3 23 3 30 vs.macros/-vec0
 b0+417 2 3 5 11 44
 b0+419 2 3 35 3 42 vs.macros/-vec0
+b0+425 2 -5 33 -5 46
+b0+431 2 -7 9 -7 22 vs.macros/-val-eq
+b0+607 2 3 35 3 42 vs.macros/-vec0
+b0+609 2 -4 9 -4 44
+b0+613 2 3 35 3 42 vs.macros/-vec0
+b0+615 2 -14 13 -13 55
+b0+621 2 3 35 3 42 vs.macros/-vec0
 b0+796 2 3 5 11 44
 b0+826 2 4 11 4 18
 b0+859 2 4 7 11 43

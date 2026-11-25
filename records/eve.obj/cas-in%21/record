@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/cas-in!
 source vendor/eve/src/eve/obj.cljc
 span sha256:3e4758be8dd16dab69d50f9d1f63aeba04857050c4c7b24fd62ebca0f7856178 95
-module meta meta.wasm sha256:2f9b3742b08f4b795a8907a6a0dd9590e6761f62cf3f0d551119e5f0598161bb 717 kind=0
-module fn fn.wasm sha256:84c02c21691759aadec7ca1a4e66e54d83b7eca6dd4b05c07d5ccea4643de10e 774 kind=1 arity=68
+module meta meta.wasm sha256:7acc1441ba828830cfa381a51cdc429880716744e99150e7ca51c8b810d9c43f 795 kind=0
+module fn fn.wasm sha256:2a3e6ff5fc4d98fa4841624e9c07b2f91e5defb0a088e74d1f1ccdcc0bc07545 1007 kind=1 arity=68
 leaf meta 0 "eve.obj/cas-in!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,5 @@ leaf fn 9 "ex-info"
 leaf fn 10 "throw-error"
 leaf fn 11 "eve.array/cas!"
 inline eve.obj/column!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

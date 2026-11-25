@@ -2,8 +2,8 @@ vs-record 1
 name vs.mmap/extend-file!
 source src/vs/mmap.vs
 span sha256:e86453c440e9a629603e83f682f1df67850b5a83e3c701cccdc855bbe4440e3b 251
-order 1008468
-module fn fn.wasm sha256:c33fa7ecdea02675d3212097c0138490d4e7a1d42be25553ae9cb51b07b767a4 1270 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:ca0b1c23302c444359e8a907366b64b71353deabc8f80912cb2ead27c19d79a7 1395 kind=1 arity=66
 leaf fn 0 "\x02:len"
 leaf fn 1 "get"
 leaf fn 2 "vs.mmap: "
@@ -26,4 +26,4 @@ leaf fn 18 "cannot extend "
 leaf fn 19 ": errno "
 leaf fn 20 "\x02:errno"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

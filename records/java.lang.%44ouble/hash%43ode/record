@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/hashCode
 source src/java/lang/Double.vs
 span sha256:f629ea92aafb54cebf7fe3c4d01cd78b517f90320d05de92ee8618b565d29a82 161
-order 1007063
-module fn fn.wasm sha256:2ff1a89694a5ff5962405c12d0e77a2a0a748b63a2102d27887fa864ec99d868 941 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:c856738af83c223d80270a582d61af090557efb77a52d1d3c2c4d5fbf5ec8540 1039 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -19,4 +19,4 @@ leaf fn 11 "throw-error"
 leaf fn 12 "java.lang.Double/double-limbs"
 leaf fn 13 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

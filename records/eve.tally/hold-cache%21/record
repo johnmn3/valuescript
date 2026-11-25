@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/hold-cache!
 source vendor/eve/src/eve/tally.cljc
 span sha256:f3fd084ddaa9e895a3f725a93d770075402cde58798fcd8a1a196d7ea21c67db 749
-module meta meta.wasm sha256:74e62307affba01cb9ea46f6d4492f9fbc5f9626ad9896a311555614d09c42ea 1312 kind=0
-module fn fn.wasm sha256:b6e4e9c2c770999bde74ba5ee6d90e413dc4790d27c883cd9fbfe57ea90ade82 4997 kind=1 arity=67
+module meta meta.wasm sha256:eff396302088a74b02ded778c136193e52b1c44d53fdffcbca40887f72002ff3 1390 kind=0
+module fn fn.wasm sha256:57dec0ec882a10b3a13a18a76bee43b4f2be1c6e9c99c9c887217ec38ad9e288 5156 kind=1 arity=67
 leaf meta 0 "eve.tally/hold-cache!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -80,5 +80,5 @@ leaf fn 54 "\x02:leaf"
 leaf fn 55 "eve.tally/hold!"
 inline eve.deftype-proto.alloc/desc-of
 inline eve.tally/flags
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.host/lock!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:002dce6d54df2b5de22229d6d09616e8b240d7c1cca50c30e760a3ec4cad5fcc 437
-module meta meta.wasm sha256:9675984d306bb930f8b4e17382161502d10e6a3534a7e6415005602595f2ae7f 757 kind=0
-module fn fn.wasm sha256:cfd6c9b44a4c0b070a2b6ed0507501a37a006300971c65c42279bcd0840e3974 3238 kind=1 arity=65
+module meta meta.wasm sha256:fd4b45502f7db5c27153ec725841f5e51b6b8d90ae04337fd583744837952eee 835 kind=0
+module fn fn.wasm sha256:bead71329a6151aa40ec9e2e9b7e0b09415bd52ea5f62d555a06b98af2e1015e 3336 kind=1 arity=65
 leaf meta 0 "eve.host/lock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ leaf fn 23 "mmap/wait-i32"
 inline eve.host/lock-slot
 inline vs.thread/worker-id
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

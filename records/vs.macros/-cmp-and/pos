@@ -2,14 +2,16 @@
 vs-pos 1 relative
 b0+11 2 2 16 2 46
 b0+17 2 2 7 2 49 vs.macros/-val-eq
-b0+111 2 -6 5 -2 59
+b0+111 2 -6 9 -6 18 vs.macros/-num?
 b0+115 2 2 7 2 49 vs.macros/-val-eq
-b0+116 2 -8 7 -8 25
-b0+253 2 2 7 2 49 vs.macros/-val-eq
+b0+116 2 -6 5 -2 59
+b0+183 2 -13 5 -13 23 vs.macros/-val-eq
+b0+193 2 -6 5 -2 59
+b0+320 2 2 7 2 49 vs.macros/-val-eq
 b0+401 2 2 3 4 34
 b0+403 2 3 5 3 17
 b0+413 2 2 3 4 34
-b0+414 2 -15 5 -15 23 vs.macros/-val-eq
+b0+414 2 -16 3 -12 17 cond
 b0+424 2 4 5 4 33
 b0+430 2 2 3 4 34
 b0+431 0 0 0 0 0

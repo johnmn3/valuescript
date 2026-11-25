@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/xor-bytes
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:e9df557f026101d3353d498f05f3fd65471b11931df8cec9ddc56ef3be0c05cd 42
-module meta meta.wasm sha256:e0328d629339d37481fdaff5333490fa3f1d2ac7ce19c3ab1ebefd1628c22332 715 kind=0
-module fn fn.wasm sha256:3c015b5a253e83006cb58bc0a18a6a8afef64905f951a8f2381fac9f289da1d5 383 kind=1 arity=66
+module meta meta.wasm sha256:7ae3355af50b8674d730fcb409ca9acbfb59947f74d4353c5ede10331039b8b0 793 kind=0
+module fn fn.wasm sha256:ae1934da4d410c5ea52af3e1028e7024d5f42376c2262e7c9ac6d56db4387eb2 508 kind=1 arity=66
 leaf meta 0 "eve.net.gcm/xor-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bxor"
 leaf fn 1 "lookup-value"
 leaf fn 2 "mapv"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

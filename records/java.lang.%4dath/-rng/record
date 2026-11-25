@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.Math/-rng
+source src/java/lang/Math.vs
+span sha256:13af8213d5f0712d847fb0adbd8eb1d314079076449410f78ffd10250d6ed276 21
+module value value.wasm sha256:c8cca0f4cfc12417565604771b7784cd15bc6523f23be0a9e780445be4959465 485 kind=2
+leaf value 0 "java.lang.Math/-rng"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

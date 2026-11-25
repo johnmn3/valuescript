@@ -1,0 +1,8 @@
+vs-record 1
+name clo-559306ed1a52d922
+source vendor/eve/src/eve/guard.clj
+span sha256:46460f625937db8aa6127c81869a555a7732a605f02eac27c2a00ef62cbdaa41 1332
+module clo-559306ed1a52d922 clo-559306ed1a52d922.wasm sha256:20a8a13eec8c3bfa5cafb5d8f074501a1a13d94acf5cd1586273bfeccf677354 615 kind=1 cid=clo-559306ed1a52d922 capc=2 argc=2 arity=68
+leaf clo-559306ed1a52d922 0 "eve.guard/wrap"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

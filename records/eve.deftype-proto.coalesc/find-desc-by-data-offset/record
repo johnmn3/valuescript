@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/find-desc-by-data-offset
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:042815b3328625cd465c8a53309eee8725edba420a4c5a594e5d31a9eec2f57b 470
-module meta meta.wasm sha256:6609d6288a0012ba751e7ba538dff7ea3a6228822de1db9c58a6ec7dbcdffdb2 964 kind=0
-module fn fn.wasm sha256:e071dea8981df6c32bec17cd8d083703c79b3bfbe41307dbe7478aba1f100962 8851 kind=1 arity=68
+module meta meta.wasm sha256:5ea63a45b5fdf7aacd90d9ded5df79055bcdcdfd6c7ddd4e929db34cee51a4ec 1042 kind=0
+module fn fn.wasm sha256:119b26c0f86633e774d1234682300e6b844ac240fb124175eb41bb6b41d3121e 9084 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.coalesc/find-desc-by-data-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,5 @@ leaf fn 18 "vs.core/num-inc"
 leaf fn 19 "vs.core/num-ge"
 leaf fn 20 "vs.core/num-bnot"
 inline eve.deftype-proto.coalesc/desc-load
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

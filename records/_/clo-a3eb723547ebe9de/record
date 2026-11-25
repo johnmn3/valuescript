@@ -2,11 +2,10 @@ vs-record 1
 name clo-a3eb723547ebe9de
 source src/vs/net/bytes.vs
 span sha256:fc95311884fcddd5b80a347870b6504518c804d622ff9a5890b40f28ac1c30c8 86
-order 1
 module clo-a3eb723547ebe9de clo-a3eb723547ebe9de.wasm sha256:b1bf347e6d137aadd38c568b8a5cf0ceb56ae9d3d7c602b8a0b04cf536d4df97 485 kind=1 cid=clo-a3eb723547ebe9de capc=0 argc=1 arity=65
 leaf clo-a3eb723547ebe9de 0 "vs.net.bytes/HEX"
 leaf clo-a3eb723547ebe9de 1 "lookup-value"
 leaf clo-a3eb723547ebe9de 2 "charCodeAt"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

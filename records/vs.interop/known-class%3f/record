@@ -3,7 +3,7 @@ name vs.interop/known-class?
 source src/vs/interop.vs
 span sha256:1ec8690fcab747616181750664f917efa5fbf013cbbd91ba91fb454003d67c4f 138
 order 1000000
-module fn fn.wasm sha256:6017dc0c414b5f6530827df4fa83b0ddd8905fc2a0d94865e6ac7628eff1949b 1103 kind=1 arity=65
+module fn fn.wasm sha256:552595fbe80e1784b2679d99352bc8cc3671a1d9cbddf9f88b8fe862e11e1d5c 1201 kind=1 arity=65
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,4 +13,4 @@ leaf fn 5 "get"
 leaf fn 6 "vs.interop/registry"
 leaf fn 7 "merge"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/journal-close!
 source vendor/eve/src/eve/atom.cljc
 span sha256:860023b6d7cf01993b7cf88ada04c059314bfda6338e3ad9331225a405a6df19 89
-module meta meta.wasm sha256:13eb41013c151ae03a0f05fc8b074e94cb5fa60c0d738dc0395edc56c248424c 707 kind=0
-module fn fn.wasm sha256:d764fba0a11669877aa349b2532793fd15fa8335711b4d79363e8a4ddfc9eb10 460 kind=1 arity=65
+module meta meta.wasm sha256:c478cb973ee4b5c8bb03b156d7740551df27315cb375c72e76bf734fe036f3e7 786 kind=0
+module fn fn.wasm sha256:74eabbfc8fd1b6844cc66227c9f42da5cf4af0a985ea5993e0b0a2a0a892c9b1 559 kind=1 arity=65
 leaf meta 0 "eve.atom/journal-close!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf fn 0 "\x02:file"
 leaf fn 1 "get"
 inline eve.journal-file/journal-close!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

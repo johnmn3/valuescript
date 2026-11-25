@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.data/slab-bitmap-path
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:a8c471f21374357519494cc42ec6b4ac49058cd9bf3bd44d9d9e994d50c99e7d 167
-module meta meta.wasm sha256:6de795cb4cda7655e9b32ccf16f6d1b7a564dcf06c4015303483bb21f993eaa8 832 kind=0
-module fn fn.wasm sha256:3805957f3a33492b8ae7082647be70c4c69dbabd52185afa606899b69ec6e4a4 360 kind=1 arity=66
+module meta meta.wasm sha256:2e2f7b6a0c97b6fb8de6b82d8fabbde5b19574e157a194aca5254be125bd4066 910 kind=0
+module fn fn.wasm sha256:de33946d5b7b0d80f5ce8e24924afb764a023e1752d001f0922db40b662aac8c 485 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.data/slab-bitmap-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 ".slab"
 leaf fn 1 ".bm"
 leaf fn 2 "str"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/hamt-seq
 source vendor/eve/src/eve/map.cljc
 span sha256:286ab957094bbfd6793ddd7d53e52aeb7a27a55b4e11c26c4ca8e21da9ce86f2 359
-module meta meta.wasm sha256:6bc091d533ca25d39f1d10bd28902448c95814b2637d59db0dd03e2607f1f54a 883 kind=0
-module fn fn.wasm sha256:c5e19265dc6b22ada801b5d155d55ff865621a6e01b4814f9ee99129594c3017 1152 kind=1 arity=66
+module meta meta.wasm sha256:c7f30639b914a57018423542e8e1301f7f10825e61c727d18a5d1ce10f39d449 961 kind=0
+module fn fn.wasm sha256:af991c1d62c5b0a8b151c957ef4bed1847ca9aa241910742cae24c44e4d6d536 1319 kind=1 arity=66
 leaf meta 0 "eve.map/hamt-seq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,4 +36,4 @@ leaf fn 7 "persistent!"
 leaf fn 8 "seq"
 leaf fn 9 "vs.core/num-long"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

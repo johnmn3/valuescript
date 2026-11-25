@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-recur
 source src/vs/jit_wasm.vs
 span sha256:265f8649bdadbf398b4d7c9b5795f82b5fa26d6909ed3b9cb7cf0adc5863ae98 2153
-module fn fn.wasm sha256:bccb53618ce9d6810f1bf2a56f7eb373d429cda9f81532762e983b001eeda0de 9260 kind=1
+module fn fn.wasm sha256:308a5d029b9e339ef69a0d98d7b98bb22075136990f8231ceaf60d156bd22859 9257 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
@@ -50,4 +50,4 @@ inline vs.jit-wasm/w5-holdmark
 inline vs.jit-wasm/w5-sc-base
 inline vs.jit-wasm/w5-sc-depth
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

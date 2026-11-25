@@ -2,8 +2,8 @@
 vs-pos 1 relative
 b0+15 2 2 18 2 50
 b0+25 2 2 3 2 56 vs.macros/path-thread
-b0+35 2 -12 20 -12 69 vs.macros/arr-push
-b0+63 2 -14 20 -14 27
-b0+96 2 -14 35 -14 54 vs.macros/arr-push
-b0+203 2 -12 20 -12 69 vs.macros/arr-push
+b0+98 2 -16 9 -11 30
+b0+161 2 -66 29 -66 46 vs.macros/-sym
+b0+165 2 -16 9 -11 30
+b0+191 2 2 3 2 56 vs.macros/path-thread
 b0+204 0 0 0 0 0

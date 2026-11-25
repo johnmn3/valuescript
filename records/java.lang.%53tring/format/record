@@ -2,16 +2,16 @@ vs-record 1
 name java.lang.String/format
 source src/java/lang/String.vs
 span sha256:7e65f11bc798ac3e15f321a6ec26b931b253ee06b2ea0cc715806ca359927171 305
-order 1007543
-module fn fn.wasm sha256:926d94e31ad893f1ddc51fc6c03750ee4b0136e8554b5a807578fddbaf8350cc 337 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4d4da473ec6eb9dfb3ae7603b2ca066d4ae94667c6163c5a1a06dfa242ae3562 339 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:760a23d068833bb1cd2dd011bcbf3300e820abf67657674bcdea22fdc0fd035c 341 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:df3723e71d0fc2fe18b6e23acbeb53679ff4875179d42e93fc1ec03a14a3c799 343 kind=1 arity=68
-module fn.4 fn.4.wasm sha256:0ac2b3157192bdd7bb4411117c5c45345fc4e0c45d0bf4fad1223fe755399afb 345 kind=1 arity=69
+order 1000000
+module fn fn.wasm sha256:39afb5612aebd9a0960728df24937fc78a5294cba1dbcb0a7031d7280b42db3a 435 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:5ae51fc397ab98ec40185be465205a9ef2ceeb19881cc97f69ed2fd872e386c3 464 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:17b9cffbde3a73a510e8176d3b01fdcce8d886b322455f19925f3661d811b966 501 kind=1 arity=67
+module fn.3 fn.3.wasm sha256:bdf934654a1ee81ccd2bc7d467acf8a5ed67ea32a3bef2a8213cbf708efd9e51 577 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:5b25e923a07138062d2684a5ec21ceb16cf786d66c13a07a71d59b2c5bc578d3 604 kind=1 arity=69
 leaf fn 0 "format"
 leaf fn.1 0 "format"
 leaf fn.2 0 "format"
 leaf fn.3 0 "format"
 leaf fn.4 0 "format"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

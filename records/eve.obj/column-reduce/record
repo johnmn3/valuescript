@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/column-reduce
 source vendor/eve/src/eve/obj.cljc
 span sha256:832089e3059999222b1449982f875930b8b3640ca6dc679c032eb063db213773 74
-module meta meta.wasm sha256:c9381130a95581f8bc9be7689c742f2847ab06945e9c669f2e7777cb36147569 692 kind=0
-module fn fn.wasm sha256:e21a59cfc5f2cd096258c012b7f5ea9609dba4c36fa8e293349e2a2505becb9e 2719 kind=1 arity=68
+module meta meta.wasm sha256:f67d91f12fa73851bfeba0d04f31b3cc2206d060462a7e022036d46cce9c89e4 770 kind=0
+module fn fn.wasm sha256:5a8942563b6133254b8c0f6e7ee8c7da27e819446cc033dd0ec5e98a2e966dad 2952 kind=1 arity=68
 leaf meta 0 "eve.obj/column-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,5 @@ leaf fn 23 "deref"
 leaf fn 24 "vs.core/num-inc"
 inline eve.array/areduce
 inline eve.obj/column!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

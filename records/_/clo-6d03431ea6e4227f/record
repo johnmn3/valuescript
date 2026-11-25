@@ -1,0 +1,19 @@
+vs-record 1
+name clo-6d03431ea6e4227f
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:411dc360aeb3236799b1622e423acef2ce478bf7da6e9ca73b51367df31824a8 2483
+module clo-6d03431ea6e4227f clo-6d03431ea6e4227f.wasm sha256:9f8c870628f841ee407e20eb1688f0f1f65a56300ad2da58e3aa50f75ee55a1d 3822 kind=1 cid=clo-6d03431ea6e4227f capc=0 argc=3 arity=67
+leaf clo-6d03431ea6e4227f 0 "\x02:vs-lay--1679067756"
+leaf clo-6d03431ea6e4227f 1 "vs.core/rt-slot-ref"
+leaf clo-6d03431ea6e4227f 2 "\x02:inner"
+leaf clo-6d03431ea6e4227f 3 "vs.core/rt-field"
+leaf clo-6d03431ea6e4227f 4 "number?"
+leaf clo-6d03431ea6e4227f 5 "vs.core/rt-lng-bits"
+leaf clo-6d03431ea6e4227f 6 "vs.core/num-mul"
+leaf clo-6d03431ea6e4227f 7 "vs.core/num-add"
+leaf clo-6d03431ea6e4227f 8 "mmap/i32"
+leaf clo-6d03431ea6e4227f 9 "vs.core/num-bnot"
+leaf clo-6d03431ea6e4227f 10 "mmap/load-i32"
+leaf clo-6d03431ea6e4227f 11 "eve.deftype-proto.alloc/-sio-read-i32"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

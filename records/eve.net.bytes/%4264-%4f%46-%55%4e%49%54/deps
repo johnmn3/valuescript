@@ -8,6 +8,9 @@ reduce
 repeat
 vec
 vs.core/prog-h-def-meta!
+vs.core/prog-h-lin-asis?
+vs.core/prog-h-lin-assoc
+vs.core/prog-h-lin-seal
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of

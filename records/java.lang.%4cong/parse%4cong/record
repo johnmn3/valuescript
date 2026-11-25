@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.Long/parseLong
 source src/java/lang/Long.vs
 span sha256:304b26bc5d97808ebe4612816d4a3b75a788ef746ab2941e223a739be9d5ad2e 272
-order 1007213
-module fn fn.wasm sha256:883008fc14a4c53b0671d04d89ce54afed628319aae8b92ed82e81d04d0f6a8c 1763 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:63dbd3ac9565053008f630e054a875c2fbd7a1e5d9f41b49331005532d18c1b2 1815 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:3855b7a6f7d4c3bb0fd757f95de5947949df3f39c38eb529b6b52ff354f1b3f4 1861 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:8129e0a9fe64c0e806b28b250f67adc47cba60fbc01cdf18796aef434375b8b6 1940 kind=1 arity=66
 leaf fn 0 "java.lang.Long/pos-hi"
 leaf fn 1 "lookup-value"
 leaf fn 2 "java.lang.Long/pos-lo"
@@ -60,4 +60,4 @@ leaf fn.1 24 "For input string: \""
 leaf fn.1 25 "\""
 leaf fn.1 26 "\" under radix "
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

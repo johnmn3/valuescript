@@ -2,17 +2,19 @@ vs-record 1
 name vs.core/print-hash-map
 source src/vs/core.vs
 span sha256:60fae9eb1b0f0cd10d4523d308fd22bb86d9b0b45635fcc9cb9d800c7e6aa6d1 880
-module fn fn.wasm sha256:99b68634ab52b216343392fb258c5e4e6d70690c7853f6611c39186c50dfc40a 3527 kind=1
-leaf fn 0 "aget"
-leaf fn 1 "vs.core/vs-pr-str"
-leaf fn 2 " "
-leaf fn 3 "vs.core/__vs-strConcat"
-leaf fn 4 "vs.core/prog-h-tuple?"
-leaf fn 5 "vs.core/rt-hm-get3"
-leaf fn 6 "vs.core/hash-map-get-arm"
-leaf fn 7 "alength"
-leaf fn 8 "{"
-leaf fn 9 "}"
-leaf fn 10 ", "
+module fn fn.wasm sha256:7dbfa600f3fafe8f966348a09276eed7bd851e9905ecd473a0464aa01ed410ec 4161 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/num-double"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/vs-pr-str"
+leaf fn 4 " "
+leaf fn 5 "vs.core/__vs-strConcat"
+leaf fn 6 "vs.core/prog-h-tuple?"
+leaf fn 7 "vs.core/rt-hm-get3"
+leaf fn 8 "vs.core/hash-map-get-arm"
+leaf fn 9 "alength"
+leaf fn 10 "{"
+leaf fn 11 "}"
+leaf fn 12 ", "
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

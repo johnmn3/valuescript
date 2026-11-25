@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/IVector--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:966be2f3fb60d13a47b036d3342e65b223fd0f216f47c4445f29e74976d41a9a 45
-order 1008109
-module fn fn.wasm sha256:73436ecc1e93f237ed5f012c11c2f42614374c8459f4d9fab1c06869aa2cf2a8 5367 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:1da98a195daffd0a2d1b528afe1011ca83a25b3e6590487040eae67fbb773796 5492 kind=1 arity=66
 leaf fn 0 "eve.core/IVector"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

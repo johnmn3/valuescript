@@ -2,8 +2,8 @@ vs-record 1
 name eve.journal-file/journal-scan
 source vendor/eve/adapters/journal-file/unsupported/src/eve/journal_file.cljc
 span sha256:a72fb934029c99d2e138e4c491436afea4fd37d48886854cad389584f8b80f62 37
-module meta meta.wasm sha256:cdfa6adb7d67c614bd2d24153012505d05eeec55376722b092952e7548b0276c 654 kind=0
-module fn fn.wasm sha256:01f3a39cc4591dfe242cca7bd3557de756c4ed00b0a39fa84559a52f5f494feb 477 kind=1 arity=65
+module meta meta.wasm sha256:b6b30e1578afb69332a5dfc2676732a8eabb47369facd1804d6c0224635dc414 733 kind=0
+module fn fn.wasm sha256:2d7b12e7768a46fbf1b9c2be94acf6fa7a2fbb8af301e9205fa4f69d3abc462c 575 kind=1 arity=65
 leaf meta 0 "eve.journal-file/journal-scan"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "ex-info"
 leaf fn 3 "throw-error"
 inline eve.journal-file/unsupported
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

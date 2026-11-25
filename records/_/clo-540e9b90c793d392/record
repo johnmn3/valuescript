@@ -2,8 +2,7 @@ vs-record 1
 name clo-540e9b90c793d392
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:4d543bcc6ec1f2405c59207b6c49bdd5849e96a868db85760fd4b90468cfee61 3159
-order 1011086
-module clo-540e9b90c793d392 clo-540e9b90c793d392.wasm sha256:86fb188e1d7723fe175e6bedd5004d09a7b371cc0cc0f91ccf1313c6e4ca0b63 337 kind=1 cid=clo-540e9b90c793d392 capc=1 argc=1 arity=66
+module clo-540e9b90c793d392 clo-540e9b90c793d392.wasm sha256:6bde0c33138275f08184145f1912bc8daaeae1c42abfc665578c90cde7e163db 462 kind=1 cid=clo-540e9b90c793d392 capc=1 argc=1 arity=66
 leaf clo-540e9b90c793d392 0 "conj"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

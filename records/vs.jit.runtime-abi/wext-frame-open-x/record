@@ -2,31 +2,30 @@ vs-record 1
 name vs.jit.runtime-abi/wext-frame-open-x
 source src/vs/jit/runtime_abi.vs
 span sha256:2e33dcddd9d8b6084ed7a3b7777b8fa728a9526bbbfa9c997887ef64c0ff94c1 3921
-module fn fn.wasm sha256:1842a6a3f96d29c43bca45b09e6a87f90342545f26453d71cf1554fff6a1163d 3488 kind=1
+module fn fn.wasm sha256:86ee1f49bc4e5c97589508d5a7edd490895041657efd89fa5dd10ad34aa66907 3451 kind=1
 leaf fn 0 "vs.jit-wasm/mark-host-abi"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "vs.jit-wasm/mark-host-call-abi"
-leaf fn 3 "vs.jit-wasm/mark-boolbox"
-leaf fn 4 "vs.jit-wasm/mark-self-funcidx"
-leaf fn 5 "vs.jit.wasm-builder/header"
-leaf fn 6 "vs.jit.runtime-abi/wext-functypes"
-leaf fn 7 "vs.jit.wasm-builder/type-section-many"
-leaf fn 8 "vs.jit.wasm-builder/import-section-begin-wide"
-leaf fn 9 "vs.jit.wasm-builder/import-mem"
-leaf fn 10 "vs.jit.wasm-builder/import-func"
-leaf fn 11 "vs.jit.runtime-abi/wu-d0"
-leaf fn 12 "vs.jit.runtime-abi/wu-d1"
-leaf fn 13 "vs.jit.runtime-abi/wu-d2"
-leaf fn 14 "vs.jit.runtime-abi/wu-d3"
-leaf fn 15 "vs.jit.runtime-abi/wu-d4"
-leaf fn 16 "vs.jit.runtime-abi/wu-d5"
-leaf fn 17 "vs.jit.runtime-abi/wu-d6"
-leaf fn 18 "vs.jit.runtime-abi/wu-d7"
-leaf fn 19 "vs.jit.runtime-abi/wu-d8"
-leaf fn 20 "vs.jit.runtime-abi/import-hold-legs"
-leaf fn 21 "vs.jit.wasm-builder/import-section-end-wide"
-leaf fn 22 "vs.jit.wasm-builder/func-section-many"
-leaf fn 23 "vs.jit.runtime-abi/invoke-export-section"
+leaf fn 1 "vs.jit-wasm/mark-host-call-abi"
+leaf fn 2 "vs.jit-wasm/mark-boolbox"
+leaf fn 3 "vs.jit-wasm/mark-self-funcidx"
+leaf fn 4 "vs.jit.wasm-builder/header"
+leaf fn 5 "vs.jit.runtime-abi/wext-functypes"
+leaf fn 6 "vs.jit.wasm-builder/type-section-many"
+leaf fn 7 "vs.jit.wasm-builder/import-section-begin-wide"
+leaf fn 8 "vs.jit.wasm-builder/import-mem"
+leaf fn 9 "vs.jit.wasm-builder/import-func"
+leaf fn 10 "vs.jit.runtime-abi/wu-d0"
+leaf fn 11 "vs.jit.runtime-abi/wu-d1"
+leaf fn 12 "vs.jit.runtime-abi/wu-d2"
+leaf fn 13 "vs.jit.runtime-abi/wu-d3"
+leaf fn 14 "vs.jit.runtime-abi/wu-d4"
+leaf fn 15 "vs.jit.runtime-abi/wu-d5"
+leaf fn 16 "vs.jit.runtime-abi/wu-d6"
+leaf fn 17 "vs.jit.runtime-abi/wu-d7"
+leaf fn 18 "vs.jit.runtime-abi/wu-d8"
+leaf fn 19 "vs.jit.runtime-abi/import-hold-legs"
+leaf fn 20 "vs.jit.wasm-builder/import-section-end-wide"
+leaf fn 21 "vs.jit.wasm-builder/func-section-many"
+leaf fn 22 "vs.jit.runtime-abi/invoke-export-section"
 inline vs.jit.runtime-abi/def-name-bytes
 inline vs.jit.runtime-abi/def-store-bytes
 inline vs.jit.runtime-abi/frame-hold-legs
@@ -52,4 +51,4 @@ inline vs.jit.runtime-abi/wh-n0
 inline vs.jit.runtime-abi/wh-n1
 inline vs.jit.runtime-abi/wh-n2
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

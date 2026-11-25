@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.StrictMath/-ldexp
+source src/java/lang/StrictMath.vs
+span sha256:90b5890df69c3429567f10d8f4f74ae4f21d648c74d5e2f41d293ea7d5bda20e 178
+order 1000000
+module fn fn.wasm sha256:26d1e5a12d67c0b0ae8c2c2af13c76c50b2ffb812f8202b9296ea18609b8ed37 801 kind=1 arity=66
+leaf fn 0 "java.lang.StrictMath/-pow2"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

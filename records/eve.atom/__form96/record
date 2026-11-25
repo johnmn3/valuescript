@@ -2,13 +2,12 @@ vs-record 1
 name eve.atom/__form96
 source vendor/eve/src/eve/atom.cljc
 span sha256:730a5fef223eb8e9511700b8979f795078d7e55b3763bab67b4d3047332ddb55 1319
-order 21
-module meta meta.wasm sha256:41db1b43654bdd332bf965a64f3539010000f0c43ec67b4afca2b7286f23ed10 488 kind=0
+module meta meta.wasm sha256:105f55d1dedfc38d55417854a4b773a37a498d95c2c5bff2cbfb0feaaebef844 566 kind=0
 leaf meta 0 "eve.atom/MmapAtomDomain"
 leaf meta 1 "lookup-value"
 leaf meta 2 "\x02:storage"
 leaf meta 3 "\x02:process-local"
 leaf meta 4 "zipmap"
 leaf meta 5 "eve.deftype.registry/register-host-type!"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

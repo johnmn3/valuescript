@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/compute-digest
 source vendor/eve/src/eve/digest.cljc
 span sha256:0421275a6f1f3b72ef9beecf122c320abca4c2712ec188a01e3719f4d312753b 827
-module meta meta.wasm sha256:135c8367594f1e192a465178d3a587a64560126750af92c44ecdc044f6e0a9a8 1029 kind=0
-module fn fn.wasm sha256:5e83e30c3d5c450bda514b909bb10a43fd44ce4491e197a33aba4d286d193dfb 572 kind=1 arity=65
+module meta meta.wasm sha256:5f4e709c77ec2b0a0f28e71c91e4d798ceb3454bc6a9d14ab48412aa5ffb68c2 1107 kind=0
+module fn fn.wasm sha256:f6de74f2185bfd7c128c765a32a0ae4a19a6611fdf5d96859774124535fbdf53 694 kind=1 arity=65
 leaf meta 0 "eve.digest/compute-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 0 "clo-969e84b388240f4e"
 leaf fn 1 "eve.thread-host/attempt"
 leaf fn 2 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

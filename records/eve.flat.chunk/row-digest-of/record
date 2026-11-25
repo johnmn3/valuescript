@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/row-digest-of
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:22c9313cf51c7f45321f6d7827dec4df45ba0dee0e33c152558d690662383efa 183
-module meta meta.wasm sha256:3c264ed8cb2160732dbe8860d2bf8ef76677920210ee0a8ac1ae5b5e2ee7c40e 711 kind=0
-module fn fn.wasm sha256:7e3d887e44949a45ed5e294c3228cc0667a7d7674ae1139e31edd2cdef7c3d04 455 kind=1 arity=65
+module meta meta.wasm sha256:87acad069c722fe9536df04ceb8bdad70662a51eac478480a1ab20ef09c625a3 790 kind=0
+module fn fn.wasm sha256:9fe54449105186728cd07454924ca127b157947abbeb7773353611fbc5a1dd5c 595 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/row-digest-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-eae4258e5608b41e"
 leaf fn 1 "clo-95941770cb37dd83"
 leaf fn 2 "try-runtime"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

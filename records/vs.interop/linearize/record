@@ -3,7 +3,7 @@ name vs.interop/linearize
 source src/vs/interop.vs
 span sha256:6f07c626afff88caec6d47a6f2b06f8581947021b21d251f159efb51c2dffc85 243
 order 1000000
-module fn fn.wasm sha256:1c28775075ad684e8b198bc8f927d9252403222144766f50f07a32d7eb439477 1322 kind=1 arity=65
+module fn fn.wasm sha256:c5b2c778b011df6e82a106798e94cdbf24ac42eeabc874b39b76f4580d014279 1420 kind=1 arity=65
 leaf fn 0 "vs.interop/-chains"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,4 +24,4 @@ leaf fn 16 "vs.core/rt-win-q2"
 leaf fn 17 "assoc"
 leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

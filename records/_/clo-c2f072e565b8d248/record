@@ -1,0 +1,19 @@
+vs-record 1
+name clo-c2f072e565b8d248
+source src/clojure/lang/SeqIterator.vs
+span sha256:aaa4b5e78c192bb18bac9303aee002e10703ef8e26316150fc4536ab4cb709bc 968
+module clo-c2f072e565b8d248 clo-c2f072e565b8d248.wasm sha256:d6896e10542b0fbdeaaef9db76d52d4243871948140ab377690507b6060e5e57 842 kind=1 cid=clo-c2f072e565b8d248 capc=0 argc=1 arity=65
+leaf clo-c2f072e565b8d248 0 "\x02:rest"
+leaf clo-c2f072e565b8d248 1 "get"
+leaf clo-c2f072e565b8d248 2 "deref"
+leaf clo-c2f072e565b8d248 3 "\x02:vs-type"
+leaf clo-c2f072e565b8d248 4 "java.util.NoSuchElementException"
+leaf clo-c2f072e565b8d248 5 "\x02:message"
+leaf clo-c2f072e565b8d248 6 "\x02:cause"
+leaf clo-c2f072e565b8d248 7 "vs.core/rt-kvmap-own"
+leaf clo-c2f072e565b8d248 8 "throw-error"
+leaf clo-c2f072e565b8d248 9 "next"
+leaf clo-c2f072e565b8d248 10 "reset!"
+leaf clo-c2f072e565b8d248 11 "first"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,10 +2,8 @@ vs-record 1
 name eve.deftype-proto.emission/sister-fields
 source vendor/eve/src/eve/deftype_proto/emission.cljc
 span sha256:3b927039adfecaae8abcff7c7c860c9e5295826e953f43ad619f453e1b91d6c1 806
-module meta meta.wasm sha256:3e877c3ae34ac78361f2c88cee1dcb49bfc269dd68bb5a816d4ccbffb20846d8 1225 kind=0
+module meta meta.wasm sha256:70b7dec72fe0a7e5324bb951468515f7ff67467ab17a7becf3624d887eec0d4c 1303 kind=0
 module fn fn.wasm sha256:37c7b32e7fa4db7958980228916156de33b4dac1b16b7be97dce423e240d1d33 536 kind=1 arity=65
-module clo-6768a679843b7d14 clo-6768a679843b7d14.wasm sha256:bd076818acc32af4f3aa0f2b53925e727479f1b9449ccd62aa706fde85cbff36 551 kind=1 cid=clo-6768a679843b7d14 capc=0 argc=1 arity=65
-module clo-bf668f861fe55bde clo-bf668f861fe55bde.wasm sha256:14cb9c387fbc2ea5cb52654654937f11a91bd3e2ccc0e2c87799ecf49720e7e8 543 kind=1 cid=clo-bf668f861fe55bde capc=0 argc=1 arity=65
 leaf meta 0 "eve.deftype-proto.emission/sister-fields"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,14 +22,5 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-ba2136b9d82e210f"
 leaf fn 1 "mapv"
-leaf clo-6768a679843b7d14 0 "\x02:cached?"
-leaf clo-6768a679843b7d14 1 "get"
-leaf clo-bf668f861fe55bde 0 "\x02:protocol"
-leaf clo-bf668f861fe55bde 1 "get"
-leaf clo-bf668f861fe55bde 2 "IEveRoot"
-leaf clo-bf668f861fe55bde 3 "IEveSio"
-leaf clo-bf668f861fe55bde 4 "set"
-leaf clo-bf668f861fe55bde 5 "name"
-leaf clo-bf668f861fe55bde 6 "contains?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

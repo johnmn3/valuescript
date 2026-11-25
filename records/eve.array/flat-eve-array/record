@@ -2,7 +2,7 @@ vs-record 1
 name eve.array/flat-eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:5a92f1a613a6e8387fc11c4fdb93471b90ee836f617d003613b302b13286a89b 1176
-module meta meta.wasm sha256:d7921e9ce2f47d8624a7a05178b41050284a8d5bd34a5ab2f04b1c22fd55981c 1170 kind=0
+module meta meta.wasm sha256:25af70f5cb2f4743278ab00bf0d3e13c77b365196e64a1fbc84e38b75fb3c4d6 1248 kind=0
 module fn fn.wasm sha256:6c15b39417cf0abaefc1218b2ac8a677dfc374903c13e0886a3326a4883f0b1f 1483 kind=1 arity=67
 leaf meta 0 "eve.array/flat-eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -42,4 +42,4 @@ leaf fn 15 "zipmap"
 leaf fn 16 "ex-info"
 leaf fn 17 "throw-error"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

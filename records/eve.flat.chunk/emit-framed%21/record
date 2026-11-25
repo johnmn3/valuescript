@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/emit-framed!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e35d6ce876e7e04e084200794626a1dfb32811547582e2ce44d800a1cde40572 196
-module meta meta.wasm sha256:8bff494ae38c3bd816780e2ca97b947b2330def537a0ea5991d721c3933d25b5 729 kind=0
-module value value.wasm sha256:b7eba9dc155f6659102343fed00b676d999bf0232d3c405d166ab092a9388685 401 kind=2
-module meta.1 meta.1.wasm sha256:ff160af8d401cf4ffbfbbdf32f3f6a8849be7c72887d8ec5765aa44e576847b9 628 kind=0
-module fn fn.wasm sha256:a83ecfb5dbb0df44656a0959a3b3ee00b35de4bdf5abd030a707e28939a800e2 1676 kind=1 arity=66
+module meta meta.wasm sha256:811ddc91ffb9e1ce08ef31da49f0fe7c43917f9273d89f3abf9c388aa6bf1a86 807 kind=0
+module value value.wasm sha256:b5cc5174af04c05132b5949f8f42d6815ba9d674c2e4a41d53e6dea8259fe3f2 479 kind=2
+module meta.1 meta.1.wasm sha256:1ff452dc54ec02c62834bd1eb14380f45d01afa07882de2a09b33427e570c214 706 kind=0
+module fn fn.wasm sha256:9de96b8c80de959b4e91cf401748a9e7cfa752b52b41e715dfb0058dcf91c316 1801 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/emit-framed!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/emit-flat-value!
 inline eve.flat.chunk/emit-i32le
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

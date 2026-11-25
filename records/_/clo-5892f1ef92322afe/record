@@ -1,0 +1,30 @@
+vs-record 1
+name clo-5892f1ef92322afe
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
+module clo-5892f1ef92322afe clo-5892f1ef92322afe.wasm sha256:9ce5aaa01198d035175a3653bacd570b1369e4cba8ee345c98ea90bbac8f4761 2370 kind=1 cid=clo-5892f1ef92322afe capc=0 argc=1 arity=65
+leaf clo-5892f1ef92322afe 0 "clo-b46359c457db8b2b"
+leaf clo-5892f1ef92322afe 1 "transient"
+leaf clo-5892f1ef92322afe 2 "eve.flat.chunk/IMapSource--vs-t--entries"
+leaf clo-5892f1ef92322afe 3 "lookup-value"
+leaf clo-5892f1ef92322afe 4 "vs.core/rt-ptab-call1"
+leaf clo-5892f1ef92322afe 5 "vs.core/rt-indexed?"
+leaf clo-5892f1ef92322afe 6 "vs.core/char-count"
+leaf clo-5892f1ef92322afe 7 "vs.core/rt-lng-bits"
+leaf clo-5892f1ef92322afe 8 "nth"
+leaf clo-5892f1ef92322afe 9 "conj!"
+leaf clo-5892f1ef92322afe 10 "reduced?"
+leaf clo-5892f1ef92322afe 11 "unreduced"
+leaf clo-5892f1ef92322afe 12 "vs.core/num-inc"
+leaf clo-5892f1ef92322afe 13 "identity"
+leaf clo-5892f1ef92322afe 14 "vs.core/rt-range-parts"
+leaf clo-5892f1ef92322afe 15 "vs.core/num-mul"
+leaf clo-5892f1ef92322afe 16 "vs.core/num-add"
+leaf clo-5892f1ef92322afe 17 "vs.core/num-lt"
+leaf clo-5892f1ef92322afe 18 "vs.core/num-gt"
+leaf clo-5892f1ef92322afe 19 "seq"
+leaf clo-5892f1ef92322afe 20 "first"
+leaf clo-5892f1ef92322afe 21 "next"
+leaf clo-5892f1ef92322afe 22 "persistent!"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

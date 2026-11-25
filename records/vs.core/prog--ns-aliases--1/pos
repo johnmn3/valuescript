@@ -2,4 +2,8 @@
 vs-pos 1 relative
 b0+11 2 1 46 1 62 vs.core/prog-h-ns-of
 b0+21 2 1 31 1 73 vs.core/prog-h-ns-get
+b0+23 2 -16 18 -16 39
+b0+147 2 -1 9 -1 101
+b0+151 2 -16 18 -16 39
+b0+155 2 1 31 1 73 vs.core/prog-h-ns-get
 b0+253 0 0 0 0 0

@@ -6,7 +6,7 @@ b0+520 2 3 12 3 32 vs.jit-wasm/w5-rng-lo-key
 b0+557 2 2 3 11 50
 b0+559 2 3 36 3 56 vs.jit-wasm/w5-rng-hi-key
 b0+596 2 2 3 11 50
-b0+598 2 3 60 3 81 vs.jit-wasm/w5-rng-has-key
+b0+598 2 -4 7 -3 65 vs.jit-wasm/w5-rng-has-key
 b0+635 2 2 3 11 50
 b0+637 2 4 13 10 22
 b0+642 2 4 28 4 37 vs.jit-wasm/-vempty
@@ -26,9 +26,13 @@ b0+2517 2 8 28 8 35
 b0+2523 2 7 19 9 81
 b0+2548 2 9 28 9 35
 b0+2554 2 9 44 9 58 vs.jit-wasm/-vconj
+b0+3037 2 -56 12 -56 22
+b0+3109 2 9 44 9 58 vs.jit-wasm/-vconj
 b0+3466 2 9 36 9 79 vs.jit-wasm/-vconj
 b0+3468 2 9 70 9 77
 b0+3474 2 9 59 9 78 vs.jit-wasm/-vnth
+b0+4113 2 -33 13 -33 21
+b0+4343 2 9 59 9 78 vs.jit-wasm/-vnth
 b0+4403 2 9 36 9 79 vs.jit-wasm/-vconj
 b0+5317 2 7 19 9 81
 b0+5340 2 5 15 10 21

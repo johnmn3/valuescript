@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/node-byte-size
 source vendor/eve/src/eve/map.cljc
 span sha256:103b50e31b376db90093c9e338b4a1477073169478abea9b0d4b82714038b65f 262
-module meta meta.wasm sha256:eef3b3b808fa4702014a78e20b1d7f13518fd63ee8ab9eb769c932ba29a83193 1009 kind=0
-module fn fn.wasm sha256:5db4ab3ef551ada4bc2c74d9aaa24883a69d08df7d17e17e34ddeecf2fb34f12 3832 kind=1 arity=68
+module meta meta.wasm sha256:c6ff445c5eec2334f0a493a625fddb099ff77bf11eba186283a3a9f403581646 1087 kind=0
+module fn fn.wasm sha256:4ddc4cb774a19338f701ee6f2a89d25d804836946f3cd53dcbcf5180fc9ab798 4065 kind=1 arity=68
 leaf meta 0 "eve.map/node-byte-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,5 @@ leaf fn 6 "vs.core/num-ulong"
 leaf fn 7 "eve.map/node-kv-total-size"
 leaf fn 8 "vs.core/num-long"
 inline eve.hamt-util/popcount32
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/sub-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:3825d4a51b6edc8dac15cabac1eab16ce636b4c1fa511f33105f21d4e44622c4 79
-module meta meta.wasm sha256:0a20e92f13dae24445acacf111d33a295232802bf8a74116ecc55816fe3009de 671 kind=0
-module fn fn.wasm sha256:81117fdb5f70b85520d5abae2a99b35dca7da861adc512ec86fe7d0ef8725c1a 420 kind=1 arity=67
+module meta meta.wasm sha256:396079ef515ae28b93ec1c77654a951119f3483c78324ec13c068e3f5418c445 750 kind=0
+module fn fn.wasm sha256:b5de7e73ae8ef7a68dffbd4cff5f14dee6e403878de32b1e7f2ec444ac02506c 580 kind=1 arity=67
 leaf meta 0 "eve.mem/sub-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf fn 0 "eve.mem/IMemRegion--vs-t--sub-i32!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"
 inline eve.mem/-sub-i32!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

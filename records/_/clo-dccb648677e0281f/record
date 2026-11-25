@@ -1,0 +1,24 @@
+vs-record 1
+name clo-dccb648677e0281f
+source vendor/eve/src/eve/vec.cljc
+span sha256:77859bc9553c4a27b2a41ac436f10fb7afe86c030611691b31c826d3bf746aff 6606
+module clo-dccb648677e0281f clo-dccb648677e0281f.wasm sha256:72a7966c003546c2709da9fa205f64d7e93eed31ba784b21383c0c1058a6f87e 1412 kind=1 cid=clo-dccb648677e0281f capc=0 argc=2 arity=66
+leaf clo-dccb648677e0281f 0 "\x02:vs-lay--163166450"
+leaf clo-dccb648677e0281f 1 "vs.core/rt-slot-ref"
+leaf clo-dccb648677e0281f 2 "\x02:sio__"
+leaf clo-dccb648677e0281f 3 "vs.core/rt-field"
+leaf clo-dccb648677e0281f 4 "\x02:offset__"
+leaf clo-dccb648677e0281f 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-dccb648677e0281f 6 "vs.core/num-neg?"
+leaf clo-dccb648677e0281f 7 "vs.core/num-ge"
+leaf clo-dccb648677e0281f 8 "Index out of bounds: "
+leaf clo-dccb648677e0281f 9 "cons"
+leaf clo-dccb648677e0281f 10 "seq-rest"
+leaf clo-dccb648677e0281f 11 "vs.interop/java-str"
+leaf clo-dccb648677e0281f 12 "\x02:eve/index-out-of-bounds"
+leaf clo-dccb648677e0281f 13 "zipmap"
+leaf clo-dccb648677e0281f 14 "ex-info"
+leaf clo-dccb648677e0281f 15 "throw-error"
+leaf clo-dccb648677e0281f 16 "eve.vec/nth-impl"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

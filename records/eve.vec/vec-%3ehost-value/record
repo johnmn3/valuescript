@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/vec->host-value
 source vendor/eve/src/eve/vec.cljc
 span sha256:d839e834f5d7678c10d2025c5b8ccc87f3d1b90d08abf0f5efa07fe20b819ab3 419
-module meta meta.wasm sha256:cd0e01091394e3e84e420ee5203cd10e377be82eef07067bf5e53987f481d437 912 kind=0
-module fn fn.wasm sha256:4cb80bf583225b06eb58bcd270600587cffae9c9f10bbf5c2291056542c16bc5 923 kind=1 arity=66
+module meta meta.wasm sha256:01e3557d58169492d988298c32b3dc17cca3cec6d8625282a960c4263d79074e 990 kind=0
+module fn fn.wasm sha256:38ed381420b6983bd3690674c213f2df26e65515f8f58e5b4ee3c2b982936c32 1048 kind=1 arity=66
 leaf meta 0 "eve.vec/vec->host-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 6 "vs.core/num-inc"
 leaf fn 7 "eve.vec/nth-impl"
 leaf fn 8 "conj!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

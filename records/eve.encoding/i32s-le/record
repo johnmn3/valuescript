@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/i32s-le
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:c37a9cfda857fec053e333da33977dffb9cb982cfe69c4434aca326111a3d7cd 401
-module meta meta.wasm sha256:6fcc9c60440c713918c76ea6027aaec534ba7f4ae533c0af7b115b7d3f8ff25d 670 kind=0
-module fn fn.wasm sha256:89f57a06fc39ccf39e2e79f779a6008c7590dab71f0cdde024b64c2edbb6ecb3 5574 kind=1 arity=67
+module meta meta.wasm sha256:35d5c8e84bd6860f35bba997bf052403913bc44f5790f789954c411b542b1e58 749 kind=0
+module fn fn.wasm sha256:51c2a07279cabad9c80bb86ae7ab10d45c70d15be74dca5ee9000b8bfda1737c 7617 kind=1 arity=67
 leaf meta 0 "eve.encoding/i32s-le"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,18 +20,20 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "int-array"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.core/num-mul"
-leaf fn 4 "vs.core/num-add"
-leaf fn 5 "aget"
-leaf fn 6 "vs.core/num-bnot"
-leaf fn 7 "vs.core/num-bor"
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "vs.core/rt-store!"
-leaf fn 11 "vs.core/rt-acc-set"
-leaf fn 12 "aset"
-leaf fn 13 "vs.core/num-inc"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-bor"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/rt-store!"
+leaf fn 13 "vs.core/rt-acc-set"
+leaf fn 14 "aset"
+leaf fn 15 "vs.core/num-inc"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

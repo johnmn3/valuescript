@@ -4,7 +4,7 @@ b0+15 2 2 11 2 23 vs.jit-wasm/-acc-len
 b0+87 2 2 3 3 63
 b0+89 2 3 35 3 48 vs.jit-wasm/-acc-data
 b0+161 2 3 22 3 53
-b0+171 2 3 5 3 62 vs.jit-wasm/-acc-handle-new
+b0+171 2 -9 16 -7 49 vs.jit-wasm/-acc-handle-new
 b0+173 2 3 54 3 61
-b0+186 2 3 5 3 62 vs.jit-wasm/-acc-handle-new
+b0+186 2 -9 16 -7 49 vs.jit-wasm/-acc-handle-new
 b0+508 0 0 0 0 0

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/compareToIgnoreCase*
 source src/java/lang/String.vs
 span sha256:b69a8cba2eba94e66c10ee1f1a5feea412ac22d9a083f03f33f0dd103a9b2986 77
-order 1007524
-module fn fn.wasm sha256:387c462ef694b5ded0c2a7d0a71d6af2ed1446fc990d6585389a19521c412a23 1823 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:d5409f13f6fb16a59b4964a80504c7b9ea3eded1a48407e2717fe7922efcd01a 1948 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.NullPointerException"
@@ -24,4 +24,4 @@ leaf fn 16 "count"
 leaf fn 17 "values-equal"
 leaf fn 18 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

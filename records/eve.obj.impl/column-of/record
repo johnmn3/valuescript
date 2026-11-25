@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/column-of
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:a46ec3b976c1fccf5a4706647cf76c05de902e444e08f7b87d140683b90c24a9 125
-module meta meta.wasm sha256:8b4740d09db6df828280274058f2a41537e5c9146b2ab75930248c1c0531007b 753 kind=0
-module fn fn.wasm sha256:7e307cb0c4f517509b86aa4732ec1fd1c76c6f0ec007fdd1beb97a3c8679f922 462 kind=1 arity=66
+module meta meta.wasm sha256:05238373ece3331c3781ba9b0941efa0a93762e7849091d65af92d539d336e26 831 kind=0
+module fn fn.wasm sha256:9f27b41306b12bd691cacceb0708913e735e2d2d279c28ce445e9b1f7d921ab1 587 kind=1 arity=66
 leaf meta 0 "eve.obj.impl/column-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,5 @@ leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "nth"
 leaf fn 4 "get"
 inline eve.obj.impl/-obj-array-parts
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

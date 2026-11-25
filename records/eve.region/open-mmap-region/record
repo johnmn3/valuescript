@@ -2,9 +2,9 @@ vs-record 1
 name eve.region/open-mmap-region
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:3c42d09bd522bb969cb56b7e098a1b11f68838758ca0fe116bc7011c53a08d60 609
-module meta meta.wasm sha256:b0254a78e7e815f1b3b8a4be7c2d864086f02299b4dc401146d9098c7e2f1d55 1094 kind=0
-module fn fn.wasm sha256:6ca0efffe6ff341135328ef2fd061326fbb1401d4295b2ced17b0de04cdf5a94 378 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:b203c09f187e7c37b7fde2929ba4676e7a3747cf85ea891271ab35d7b796c75f 810 kind=1 arity=67
+module meta meta.wasm sha256:0edb02a86e0b2cc7d7fae77168521a2c56cc911827067f2902cd0387ef1eb58f 1172 kind=0
+module fn fn.wasm sha256:4fd9d2f2d128ea883f5d8c1da098d6066d583353a43a574f634523f33495e9d5 503 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:00cd2f5631bfef6f89fe2bb4057f5f5e7073492a87c6236c02a5795772d25143 970 kind=1 arity=67
 leaf meta 0 "eve.region/open-mmap-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,5 +40,5 @@ leaf fn.1 12 "vs.core/prog-h-state-swap-stmt4"
 leaf fn.1 13 "eve.region/file-backed"
 leaf fn.1 14 "conj"
 leaf fn.1 15 "vs.core/prog-h-state-swap-stmt3"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

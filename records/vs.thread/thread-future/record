@@ -2,10 +2,10 @@ vs-record 1
 name vs.thread/thread-future
 source src/vs/thread.vs
 span sha256:4ae2cbea8ae405f51d366b324f0bb715d4e4117ef395fc869477efaf6338721c 945
-order 1007608
-module fn fn.wasm sha256:043606790ea6b4f45f3684e40b5f3a50aeda588bb50475e71b9c31b2fa51f5a5 1673 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:deea3d5fd0e2262998fe1307e4c25501cae6df315aa7385ca03efa24070732b9 449 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:f652c248bbb91fcbb05d079417324b11a3d9e654e690317e933ac991fb7a6f91 451 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:730e3c1d33db0337c604a97f1c4f54a3c52061b3779ba6008004bb8f722049ac 1795 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0c9529eea3cba24e0b45cbfe75297835a29bd2d59de69c1e5b5824901d622736 598 kind=1 arity=66
+module fn.2 fn.2.wasm sha256:e43175cc4feb36a95bb47f8ea5b7a404fa25efb6cb07a910f4fdea84b49b7130 635 kind=1 arity=67
 leaf fn 0 "vs.thread/pool-state"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -33,5 +33,5 @@ leaf fn.1 0 "clo-bd6f7f9daaf5a7bf"
 leaf fn.1 1 "vs.thread/thread-future"
 leaf fn.2 0 "clo-2f5af183ff01a7f5"
 leaf fn.2 1 "vs.thread/thread-future"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

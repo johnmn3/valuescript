@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/mul64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:bf4bc4f8365917da6f600afefe715709472c50a9f0af5e839a7a5099dbd196f8 111
-module meta meta.wasm sha256:3315271810c772008aa65061bf2475ce34a10aaae75480b73fa5ca9ad584a466 813 kind=0
-module fn fn.wasm sha256:4590d3e2ea256e748392754b9c4277c27db587c0e6cbc1a751a92474462a5da2 369 kind=1 arity=66
+module meta meta.wasm sha256:563bafbc5ced91a4924a18c35cbc182505a612f9d724b491b159bbc5c4b080b4 891 kind=0
+module fn fn.wasm sha256:fa51e90afcbb5581933593acdb907cb3704bc883941da38b2c95913c9d9b12e0 494 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/mul64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.hamt-util/mul128"
 leaf fn 1 "second"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

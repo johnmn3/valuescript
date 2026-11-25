@@ -1,0 +1,19 @@
+vs-record 1
+name clo-b0fa055bb7e52aaf
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
+module clo-b0fa055bb7e52aaf clo-b0fa055bb7e52aaf.wasm sha256:4575ec51fcfcf71bce3e73191d3892bdd40d72cb2fa25958112eff6880832d05 969 kind=1 cid=clo-b0fa055bb7e52aaf capc=0 argc=1 arity=65
+leaf clo-b0fa055bb7e52aaf 0 "#eve/obj "
+leaf clo-b0fa055bb7e52aaf 1 "vs.core/rt-kvmap-own"
+leaf clo-b0fa055bb7e52aaf 2 "eve.core/ISeqable--vs-t--seq"
+leaf clo-b0fa055bb7e52aaf 3 "lookup-value"
+leaf clo-b0fa055bb7e52aaf 4 "vs.core/rt-ptab-call1"
+leaf clo-b0fa055bb7e52aaf 5 "seq?"
+leaf clo-b0fa055bb7e52aaf 6 "eve.core/host-seq"
+leaf clo-b0fa055bb7e52aaf 7 "eve.core/into"
+leaf clo-b0fa055bb7e52aaf 8 "pr-str"
+leaf clo-b0fa055bb7e52aaf 9 "cons"
+leaf clo-b0fa055bb7e52aaf 10 "seq-rest"
+leaf clo-b0fa055bb7e52aaf 11 "vs.interop/java-str"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

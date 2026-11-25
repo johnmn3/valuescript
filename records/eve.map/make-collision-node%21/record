@@ -2,10 +2,8 @@ vs-record 1
 name eve.map/make-collision-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:8e11a2cb8e9903bd49e31127ff5bb07c1f971c79ebe139fbb35a6f8160080238 608
-module meta meta.wasm sha256:906812e030bb8177010466632811c7500b141c656d365de0c4b5531490fe23a3 925 kind=0
-module fn fn.wasm sha256:2ee4a443087cb96d76d0c301b79fde6bfe19c753eb6a30599ea1f5001cb9848e 15310 kind=1 arity=67
-module clo-cff45180c9e171f1 clo-cff45180c9e171f1.wasm sha256:00f9c9141dce3987fede29b4f7eecef27c886cdb1b213d2a33425b464c5894d5 1404 kind=1 cid=clo-cff45180c9e171f1 capc=1 argc=1 arity=66
-module clo-f3a83b97e4d1e5de clo-f3a83b97e4d1e5de.wasm sha256:4f5c1b8d32cfa1f65655b2000ae9465c57b04b120217ddda6932b7ea52712b02 4426 kind=1 cid=clo-f3a83b97e4d1e5de capc=3 argc=2 arity=69
+module meta meta.wasm sha256:ed1bfc3583b59096efb46e360685a9cc1f42f8487b88070a10d2bf8a8f069493 1003 kind=0
+module fn fn.wasm sha256:50576839b3e8407248750c1bf45773eebba555de5fe1a968f934c1556848bf66 15292 kind=1 arity=67
 leaf meta 0 "eve.map/make-collision-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,24 +53,9 @@ leaf fn 23 "mmap/i32!"
 leaf fn 24 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 25 "clo-6c8958af04c63109"
 leaf fn 26 "vs.core/num-long"
-leaf clo-cff45180c9e171f1 0 "first"
-leaf clo-cff45180c9e171f1 1 "vs.core/num-long"
-leaf clo-cff45180c9e171f1 2 "vs.core/rt-lng-bits"
-leaf clo-cff45180c9e171f1 3 "vs.core/num-ulong"
-leaf clo-f3a83b97e4d1e5de 0 "nth"
-leaf clo-f3a83b97e4d1e5de 1 "ffirst"
-leaf clo-f3a83b97e4d1e5de 2 "vs.core/num-long"
-leaf clo-f3a83b97e4d1e5de 3 "vs.core/rt-lng-bits"
-leaf clo-f3a83b97e4d1e5de 4 "vs.core/num-ulong"
-leaf clo-f3a83b97e4d1e5de 5 "vs.core/num-bnot"
-leaf clo-f3a83b97e4d1e5de 6 "vs.core/char-count"
-leaf clo-f3a83b97e4d1e5de 7 "first"
-leaf clo-f3a83b97e4d1e5de 8 "conj"
-leaf clo-f3a83b97e4d1e5de 9 "vs.core/num-add"
-leaf clo-f3a83b97e4d1e5de 10 "eve.hamt-batch/build"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

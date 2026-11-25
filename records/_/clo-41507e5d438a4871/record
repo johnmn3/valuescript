@@ -1,0 +1,9 @@
+vs-record 1
+name clo-41507e5d438a4871
+source src/java/nio/charset/Charset.vs
+span sha256:47e994b40d0eb27b5506f460e03e6b652c910396c5cce4295b9ded8700a36551 102
+module clo-41507e5d438a4871 clo-41507e5d438a4871.wasm sha256:a353e3e6e77710302ef9159e34f4c1ba1e3def6d094e76af556a97a876121ce2 515 kind=1 cid=clo-41507e5d438a4871 capc=1 argc=2 arity=67
+leaf clo-41507e5d438a4871 0 "first"
+leaf clo-41507e5d438a4871 1 "assoc"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

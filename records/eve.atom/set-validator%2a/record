@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/set-validator*
 source vendor/eve/src/eve/atom.cljc
 span sha256:bbc1bc477bdcb428ae437480e785932af1dc564d04e759eeee5d2a71cb79f793 740
-module meta meta.wasm sha256:0592df7f42de9e61e3c8330d8932565c7cbd34be32a3259f8ae84b8c8c84e745 1278 kind=0
-module fn fn.wasm sha256:91faac0c1b7c950ce8aef2614c3dbda4d8e920614463ab5bc7ed9b9c209f62c0 919 kind=1 arity=66
+module meta meta.wasm sha256:4b4540c1102b302b3def1953b01be37a1f2fa159f8f2e151430acf70dbef3674 1356 kind=0
+module fn fn.wasm sha256:9e0bef7018642666992f6ea807db58d76f59d8ab632c69c7ecbc1b8ef0cdebf7 1068 kind=1 arity=66
 leaf meta 0 "eve.atom/set-validator*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,4 +38,4 @@ leaf fn 13 "vs.core/prog-h-state-swap-stmt4"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

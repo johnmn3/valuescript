@@ -1,0 +1,9 @@
+vs-record 1
+name clo-6b597d8d6c4d9eca
+source src/java/util/Collections.vs
+span sha256:b3ccc7e27d98f4567b481bc24fde540a5bd5e5bacf01f3bf72598ab9eb5f0f49 135
+module clo-6b597d8d6c4d9eca clo-6b597d8d6c4d9eca.wasm sha256:bfa0054f96edd23eb146119b6ea19c3d4cc9a250069b9eafc493e8a1b5fcad06 558 kind=1 cid=clo-6b597d8d6c4d9eca capc=0 argc=1 arity=65
+leaf clo-6b597d8d6c4d9eca 0 "clo-0780ac7d0739564c"
+leaf clo-6b597d8d6c4d9eca 1 "make-variadic-fn"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

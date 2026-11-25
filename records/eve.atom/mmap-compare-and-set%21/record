@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/mmap-compare-and-set!
 source vendor/eve/src/eve/atom.cljc
 span sha256:aec221f3f6fdf5c8596c723e61b446525d20e395c0db15fac3722e6928a0054b 697
-module meta meta.wasm sha256:fa117703f3a9cdb7e8f3479d1d0267481e1293a991b9dd25a3674bfad1c61883 964 kind=0
-module fn fn.wasm sha256:0aa1ea33586c197fbd2f1440cac2059799f441127385dfbbf5f4ac66440d2f93 502 kind=1 arity=68
+module meta meta.wasm sha256:cd6c31c814b7172bde4758636c543c27f621929aea2d31cad43e96be43b02c95 1042 kind=0
+module fn fn.wasm sha256:cf70ddbbe452a15b8c4cf48edaadbfc1d7ff353d741008d28eeb2870b28c135c 760 kind=1 arity=68
 leaf meta 0 "eve.atom/mmap-compare-and-set!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 1 "identity"
 leaf fn 2 "clo-2cef7f9783d0977e"
 leaf fn 3 "eve.atom/mmap-swap!"
 leaf fn 4 "deref"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

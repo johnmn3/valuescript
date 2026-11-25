@@ -1,6 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+19 2 2 13 3 95
+b0+19 2 -151 49 -151 80 vs.macros/-list2
+b0+73 2 2 13 3 95
 b0+109 2 2 3 8 17
 b0+111 2 4 11 4 42
 b0+117 2 2 3 8 17
@@ -9,6 +10,10 @@ b0+130 2 6 11 6 18
 b0+163 2 6 7 8 15
 b0+165 2 7 43 7 56
 b0+220 2 7 13 7 57 vs.macros/-agg-defs-name?
+b0+486 2 -158 38 -157 57 vs.macros/-list3
+b0+498 2 7 13 7 57 vs.macros/-agg-defs-name?
+b0+771 2 -161 46 -161 70 vs.macros/-core-sym
+b0+776 2 7 13 7 57 vs.macros/-agg-defs-name?
 b0+1036 2 7 9 7 79
 b0+1047 2 7 70 7 77
 b0+1053 2 7 9 7 79

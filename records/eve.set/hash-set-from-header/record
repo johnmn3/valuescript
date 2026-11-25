@@ -2,12 +2,12 @@ vs-record 1
 name eve.set/hash-set-from-header
 source vendor/eve/src/eve/set.cljc
 span sha256:795ed24275fa3a0232ccb15af1e8031fd0f5d9e90ebb37a0a41e51290638acef 1063
-order 1010077
-module fn fn.wasm sha256:95bfe9d62d22b9bcadeced0785e6f0167f32546476f8d5ea14f377dad20f6a18 514 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:90260038d01cd75870f7d4092e5e35d34b7734cd75deba27d2486beafce7140f 640 kind=1 arity=66
 leaf fn 0 "eve.set/EveHashSet--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1936406032"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

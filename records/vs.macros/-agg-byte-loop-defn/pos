@@ -33,38 +33,51 @@ b0+408 2 7 42 7 118 vs.macros/-acc6
 b0+450 2 7 31 8 55 vs.macros/-acc-push
 b0+452 2 8 42 8 54
 b0+462 2 7 31 8 55 vs.macros/-acc-push
-b0+472 2 7 17 8 56 vs.macros/-make-vector
+b0+472 2 -84 42 -84 101
 b0+871 2 5 7 29 48
 b0+873 2 9 17 9 81
 b0+875 2 9 50 9 79 vs.macros/-acc5
-b0+909 2 -19 49 -19 118 vs.macros/-make-vector
+b0+909 2 9 36 9 80 vs.macros/-make-vector
 b0+1308 2 9 17 9 81
 b0+1312 2 5 7 29 48
 b0+1314 2 10 26 10 37 vs.macros/-sym
 b0+1324 2 10 18 10 93 vs.macros/-list4
-b0+1326 2 10 52 10 66 vs.macros/-sym
+b0+1326 2 -74 15 -74 44
 b0+1336 2 10 44 10 92 vs.macros/-list2
 b0+1338 2 10 75 10 85 vs.macros/-sym
 b0+1348 2 10 67 10 91 vs.macros/-list3
+b0+1578 2 -74 15 -74 44
+b0+1584 2 10 67 10 91 vs.macros/-list3
 b0+1773 2 10 44 10 92 vs.macros/-list2
+b0+2069 2 -69 89 -69 100
+b0+2075 2 10 44 10 92 vs.macros/-list2
+b0+2077 2 -69 69 -69 103 vs.macros/-list3
+b0+2139 2 10 44 10 92 vs.macros/-list2
 b0+2190 2 10 18 10 93 vs.macros/-list4
 b0+2619 2 5 7 29 48
 b0+2621 2 11 17 11 30 vs.macros/-sym
 b0+2631 2 11 31 11 40 vs.macros/-sym
 b0+2641 2 12 47 12 61 vs.macros/-sym
-b0+2651 2 12 31 12 102 vs.macros/-acc6
+b0+2651 2 -90 14 -90 27 vs.macros/-agg-head
 b0+2653 2 12 62 12 74 vs.macros/-sym
-b0+2663 2 12 31 12 102 vs.macros/-acc6
+b0+2663 2 -90 14 -90 27 vs.macros/-agg-head
 b0+2665 2 12 75 12 87 vs.macros/-sym
-b0+2675 2 12 31 12 102 vs.macros/-acc6
-b0+2677 2 12 88 12 101 vs.macros/-sym
-b0+2687 2 12 31 12 102 vs.macros/-acc6
+b0+2675 2 -90 14 -90 27 vs.macros/-agg-head
+b0+2677 2 -95 59 -95 72 vs.macros/-sym
+b0+2687 2 -90 14 -90 27 vs.macros/-agg-head
+b0+2689 2 -101 79 -101 89 vs.macros/-sym
+b0+2711 2 -114 29 -114 36
+b0+2723 2 -90 14 -90 27 vs.macros/-agg-head
 b0+2729 2 12 17 12 103 vs.macros/-make-vector
+b0+2934 2 -106 33 -106 40
+b0+2940 2 12 17 12 103 vs.macros/-make-vector
 b0+3145 2 13 25 13 37 vs.macros/-sym
 b0+3155 2 14 59 14 72 vs.macros/-sym
 b0+3165 2 14 51 14 88 vs.macros/-list2
 b0+3168 2 14 73 14 87 vs.macros/-sym
 b0+3178 2 14 51 14 88 vs.macros/-list2
+b0+3212 2 -105 41 -105 52 vs.macros/-sym
+b0+3315 2 14 51 14 88 vs.macros/-list2
 b0+3624 2 14 39 16 87 vs.macros/-acc6
 b0+3627 2 15 57 15 70 vs.macros/-sym
 b0+3637 2 15 49 15 84 vs.macros/-list2

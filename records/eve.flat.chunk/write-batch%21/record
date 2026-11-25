@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/write-batch!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
-module meta meta.wasm sha256:e117c82f1dd59796e3f17d89fa802fa15714e30408f29eaeb101165b6945b1ae 848 kind=0
-module fn fn.wasm sha256:e3aa473622f84e05ed06f1c9e4b6251d7c8db55d338bf26582bf8670c59e87bc 2167 kind=1 arity=68
+module meta meta.wasm sha256:dc81bf80451a7155093270bd82d704c3219cab72a5ab71a63c446dc49f4d686c 926 kind=0
+module fn fn.wasm sha256:77d0b8c2ed28910e350403fee9e8fb5f567a1baf7643c29af6394fc6b42ebb5c 2442 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,5 +48,5 @@ inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

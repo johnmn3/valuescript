@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/xxh3-128
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:6dedffb7f4e89f34108f581f87e2e833e496f337f3f19380a5728c92b2958a43 89
-module meta meta.wasm sha256:da1dfa44abfa37dc925b4b84dbae49531d0106bff698b367cc30c591787bcc57 739 kind=0
-module fn fn.wasm sha256:40f7b1e9eaf277148505003c48226d153abaf939320a19c3d71110d7fb096dce 3119 kind=1 arity=65
+module meta meta.wasm sha256:c1fd5ae4276fa180fe9965a568a49f79425a64a17edb0c68c6d85b6bf21c0917 817 kind=0
+module fn fn.wasm sha256:2eda6670d9770675cfbcd10f612d21f93014dc8863caab1b906ce9d26a5abf80 3217 kind=1 arity=65
 leaf meta 0 "eve.crypto/xxh3-128"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 18 "eve.net.u64/be-bytes"
 leaf fn 19 "into"
 inline eve.net.portable-crypto/xxh3-128
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

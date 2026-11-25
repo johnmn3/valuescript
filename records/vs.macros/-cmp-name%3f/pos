@@ -4,12 +4,13 @@ b0+9 2 3 5 3 23 vs.macros/-val-eq
 b0+387 2 2 3 6 17 cond
 b0+394 2 3 33 3 52 vs.macros/-val-eq
 b0+772 2 2 3 6 17 cond
-b0+779 2 2 3 6 17 vs.macros/-val-eq
+b0+779 2 4 5 4 23 vs.macros/-val-eq
 b0+1157 2 2 3 6 17 cond
 b0+1164 2 4 33 4 52 vs.macros/-val-eq
 b0+1542 2 2 3 6 17 cond
 b0+1549 2 5 5 5 23 vs.macros/-val-eq
 b0+1927 2 2 3 6 17 cond
 b0+1934 2 5 33 5 54 vs.macros/-val-eq
-b0+2312 2 2 3 6 17 cond
+b0+2312 2 -33 9 -33 22 vs.macros/-val-eq
+b0+2324 2 2 3 6 17 cond
 b0+2329 0 0 0 0 0

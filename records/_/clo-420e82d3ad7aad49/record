@@ -1,0 +1,10 @@
+vs-record 1
+name clo-420e82d3ad7aad49
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-420e82d3ad7aad49 clo-420e82d3ad7aad49.wasm sha256:5e838279af2a94b51ac9f071f3c9c7b570a085d03e0efe902afdae989c9fbd32 538 kind=1 cid=clo-420e82d3ad7aad49 capc=2 argc=1 arity=67
+leaf clo-420e82d3ad7aad49 0 "-sub-i32!"
+leaf clo-420e82d3ad7aad49 1 "get"
+leaf clo-420e82d3ad7aad49 2 "assoc"
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

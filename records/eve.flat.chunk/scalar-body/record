@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/scalar-body
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a211a8f33e416604e7b52c6fb513dcb707401a5c3ed3ce95ba90d5e10df5c74b 1160
-module meta meta.wasm sha256:6f43433e13bd798561cddaec8721c589afad237877372f8b9b09c74be8152ed2 1175 kind=0
-module fn fn.wasm sha256:dc6e4716971fcab65bd04e3f2cd9a2f0188645751771f04c25377c53c953b49f 9639 kind=1 arity=65
+module meta meta.wasm sha256:f573092e684b5d0a7a8e75e0b6668c70a672aa70404c0f46fb3c9f97045767bf 1253 kind=0
+module fn fn.wasm sha256:708ec1b75d42201411a576e78d3e559b6092c97d032f611e2dfd6bc4784f008b 11977 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/scalar-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,23 +53,25 @@ leaf fn 26 "eve.codec/value->eve-bytes"
 leaf fn 27 "eve.flat-io/chunk"
 leaf fn 28 "eve.flat-io/chunk-len"
 leaf fn 29 "vs.core/num-gt"
-leaf fn 30 "vs.core/num-int"
-leaf fn 31 "aget"
-leaf fn 32 "vs.core/num-long"
-leaf fn 33 "=="
-leaf fn 34 "flat chunk: a value held by reference cannot be packed"
-leaf fn 35 "\x02:type"
-leaf fn 36 "\x02:eve.flat.chunk/unwritable"
-leaf fn 37 "\x02:value"
-leaf fn 38 "vs.core/rt-kvmap-own"
-leaf fn 39 "ex-info"
-leaf fn 40 "throw-error"
-leaf fn 41 "vs.core/num-sub"
-leaf fn 42 "vs.core/num-lt"
-leaf fn 43 "vs.core/num-add"
-leaf fn 44 "aset"
-leaf fn 45 "vs.core/num-inc"
-leaf fn 46 "vs.core/rt-drop-own"
+leaf fn 30 "vs.core/rt-scope-open-mark"
+leaf fn 31 "vs.core/num-int"
+leaf fn 32 "vs.core/num-double"
+leaf fn 33 "aget"
+leaf fn 34 "vs.core/num-long"
+leaf fn 35 "=="
+leaf fn 36 "flat chunk: a value held by reference cannot be packed"
+leaf fn 37 "\x02:type"
+leaf fn 38 "\x02:eve.flat.chunk/unwritable"
+leaf fn 39 "\x02:value"
+leaf fn 40 "vs.core/rt-kvmap-own"
+leaf fn 41 "ex-info"
+leaf fn 42 "throw-error"
+leaf fn 43 "vs.core/num-sub"
+leaf fn 44 "vs.core/num-lt"
+leaf fn 45 "vs.core/num-add"
+leaf fn 46 "aset"
+leaf fn 47 "vs.core/num-inc"
+leaf fn 48 "vs.core/rt-drop-own"
 inline eve.encoding/make-bytes
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-chunk
@@ -82,4 +84,4 @@ inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/flat-bytes-of-plain
 inline eve.flat.chunk/host-bytes?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

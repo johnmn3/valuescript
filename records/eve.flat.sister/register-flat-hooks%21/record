@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/register-flat-hooks!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:1704d5df781b8d2df751db176c2789344900b1ae8403a4f65391a3d53f80b555 251
-module meta meta.wasm sha256:a0d02dabca6787d75d1c8b69086c1c7d3656c6e2219c7df94385a097dbe8ba6e 891 kind=0
-module fn fn.wasm sha256:9026856a6d430aa568a86b42008354e642702487029838f7df9999e8cfb5e9c3 438 kind=1 arity=66
+module meta meta.wasm sha256:994ea6c1506f8c461ac2b67d97bfbfb1db75061e2cd909e265799cea8bb01d48 969 kind=0
+module fn fn.wasm sha256:b1097de2b6bb4760daa37016eba96b0653f6b80f30b8127eeedb8c637e4c2433 563 kind=1 arity=66
 leaf meta 0 "eve.flat.sister/register-flat-hooks!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 0 "eve.flat.sister/freeze-hook"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
 leaf fn 3 "eve.flat.sister/thaw-hook"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

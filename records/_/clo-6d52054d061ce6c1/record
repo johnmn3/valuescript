@@ -2,7 +2,6 @@ vs-record 1
 name clo-6d52054d061ce6c1
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-order 1006519
 module clo-6d52054d061ce6c1 clo-6d52054d061ce6c1.wasm sha256:26b507ceccdf4cb02d097bff0c081dced45d7ea88b3d28bd81e0414b52c3232e 1066 kind=1 cid=clo-6d52054d061ce6c1 capc=1 argc=1 arity=66
 leaf clo-6d52054d061ce6c1 0 "nth"
 leaf clo-6d52054d061ce6c1 1 "keyword?"
@@ -16,4 +15,4 @@ leaf clo-6d52054d061ce6c1 8 "eve.map/KEY-MEMO-MAX"
 leaf clo-6d52054d061ce6c1 9 "eve.encoding/cache-put!"
 leaf clo-6d52054d061ce6c1 10 "eve.codec/value+sio->eve-bytes"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

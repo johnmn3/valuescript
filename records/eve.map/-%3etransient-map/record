@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/->transient-map
 source vendor/eve/src/eve/map.cljc
 span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
-order 1005320
-module value value.wasm sha256:7dfe724c17dab29161bbd0851d4f45f479519efacc4546177581f9caa1b862b9 397 kind=2
-module meta meta.wasm sha256:9d067a33f516bae4ed513ddec259c0365028953814f28bbcc9cfe583a86c86d6 620 kind=0
-module fn fn.wasm sha256:a65d0d50f8310e6c5ff45282c94e325759f1195e8c9621ff66e743610c64b82a 2120 kind=1 arity=65
+order 1000000
+module value value.wasm sha256:a5e024aa473097f922f2c13d0f882a97499875b47c2624904646c9a683305129 475 kind=2
+module meta meta.wasm sha256:a6b1e363e5747e6788da08c9fe71916314fd33b125d5cca76c59b2921ff65c3a 698 kind=0
+module fn fn.wasm sha256:611b4d428e8d2f1577e2937984023b20bce8c6cbf09b25152b9acba27727e75a 2218 kind=1 arity=65
 leaf value 0 "eve.map/->transient-map"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/->transient-map"
@@ -53,4 +53,4 @@ leaf fn 29 "\x02:pending"
 leaf fn 30 "vs.core/rt-kvmap-own"
 leaf fn 31 "vs.core/rt-typed-t"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

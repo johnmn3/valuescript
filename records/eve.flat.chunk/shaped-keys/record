@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/shaped-keys
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93c13f690976e49bb26ede642f4689c26e8f2ad0b7de756efde958201a39c8e3 253
-module meta meta.wasm sha256:29f6f2a5daf592b2691dcfa81387d13beb4bb31597d49df4fd81975328b5ef6e 862 kind=0
-module fn fn.wasm sha256:553ace2c13141e74cab77b77da4a0dc18a75ba1ed921e0e8f84cc8a696a41db4 567 kind=1 arity=65
+module meta meta.wasm sha256:365d277811704c6de8e6baf83cde06aedc7633f0ecc968386c9a3bc6991a3a02 940 kind=0
+module fn fn.wasm sha256:392212ff1cbdc1e818424a6ebd75e7a3a14f0973f1b1f3de7643308666f43048 690 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/shaped-keys"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 1 "keys"
 leaf fn 2 "every?"
 leaf fn 3 "eve.flat.chunk/sort-by-key-bytes"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,20 +2,21 @@ vs-record 1
 name vs.core/keys-vals-nonslab
 source src/vs/core.vs
 span sha256:db6a3971ba47a01a710fa06682f4642852b8cc46615f979d87baef1b3704b171 964
-module fn fn.wasm sha256:65d6c0497809efd6c2af924532d0f810e7bde699ad2c7c4f34b70be1c1c38e27 1898 kind=1
-leaf fn 0 "vs.core/js-typeof"
-leaf fn 1 "number"
-leaf fn 2 "string"
-leaf fn 3 "boolean"
-leaf fn 4 "object"
-leaf fn 5 "values-equal"
-leaf fn 6 "length"
-leaf fn 7 "java.lang.IllegalArgumentException"
-leaf fn 8 "Don't know how to create ISeq from: string"
-leaf fn 9 "vs.core/prog-h-throwable"
-leaf fn 10 "throw-error"
-leaf fn 11 "js/Array.isArray"
-leaf fn 12 "vs.core/coll-keys-heap"
-leaf fn 13 "vs.core/coll-vals-heap"
+module fn fn.wasm sha256:801a84bda89c340d9c9c239f91dd264a801c6edb86d4046fda72e908263a390b 1932 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/js-typeof"
+leaf fn 2 "number"
+leaf fn 3 "string"
+leaf fn 4 "boolean"
+leaf fn 5 "object"
+leaf fn 6 "values-equal"
+leaf fn 7 "length"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "Don't know how to create ISeq from: string"
+leaf fn 10 "vs.core/prog-h-throwable"
+leaf fn 11 "throw-error"
+leaf fn 12 "js/Array.isArray"
+leaf fn 13 "vs.core/coll-keys-heap"
+leaf fn 14 "vs.core/coll-vals-heap"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

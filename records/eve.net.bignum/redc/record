@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/redc
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:40306f4537a9d9775beebfa6a60dd012670a3760f0cf70613f82f51283d958e6 1169
-module meta meta.wasm sha256:a7bf44e01e40dccfcafb44e7a3db184db0dff7307093da9b4282b0a02ca83230 859 kind=0
-module fn fn.wasm sha256:91a7c51237b8e07a6f9e8e979289410e369ba33169b905507e35345aec39bb01 4678 kind=1 arity=66
+module meta meta.wasm sha256:3af8ee7ddaf35b25299a07add3097fd8a5143470f1e352732356ddefb93df0c2 937 kind=0
+module fn fn.wasm sha256:edfb7a7b7551c02e2400918ca2ff8b964bfe71bc98db31579643953d0523a860 4803 kind=1 arity=66
 leaf meta 0 "eve.net.bignum/redc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,4 +69,4 @@ inline eve.net.bignum/cmp
 inline eve.net.bignum/norm
 inline eve.net.bignum/sub
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

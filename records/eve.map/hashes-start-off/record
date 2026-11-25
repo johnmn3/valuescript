@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/hashes-start-off
 source vendor/eve/src/eve/map.cljc
 span sha256:6fb22cd5336f5f8f4eeaa112e5feac36315e3adbc12f1f25b4fa3577d771a7a2 169
-module meta meta.wasm sha256:91c2053d48fe67115d0d0698ac0fc4fe998838dd519d67ffcf17865d4ad1561b 934 kind=0
-module fn fn.wasm sha256:4086f7f529db3307266a384327bbda24175ae1a2de3a6f379c515add9af3ade3 1927 kind=1 arity=65
+module meta meta.wasm sha256:37b9825a6aea11123c54cdc24c0716febb6642bd4fd380b198d7d8da08e14229 1012 kind=0
+module fn fn.wasm sha256:e4c2dae43ed679a686ad952f0ed7fd05bed436c283d2b59b1f4941b5eec46de2 2025 kind=1 arity=65
 leaf meta 0 "eve.map/hashes-start-off"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 6 "vs.core/num-ulong"
 leaf fn 7 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

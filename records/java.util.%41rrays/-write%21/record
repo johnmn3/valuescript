@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Arrays/-write!
 source src/java/util/Arrays.vs
 span sha256:69d390b53ff611113c8d48f3efc4e3fc8746bbcd7bda4956ace3cb8449a85e55 112
-order 1007104
-module fn fn.wasm sha256:6e9e27a1832cc0c6cd3382c9692eed9d982e897a961faf819149a992774ee553 738 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:e19f13d398c3bcc05498cc55c06611fd8eba9c0c4bb04657f45b1b54f1c03836 897 kind=1 arity=67
 leaf fn 0 "vector"
 leaf fn 1 "lookup-value"
 leaf fn 2 "map-indexed"
@@ -12,5 +12,5 @@ leaf fn 4 "first"
 leaf fn 5 "second"
 leaf fn 6 "aset"
 leaf fn 7 "next"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

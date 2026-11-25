@@ -2,8 +2,7 @@ vs-record 1
 name clo-c4d2caa63946d4bc
 source vendor/eve/src/eve/map.cljc
 span sha256:6af56ceff76abd21e3511e4be9d1798d5ee6321ee440f1713222ee36ee94f849 5360
-order 1011148
-module clo-c4d2caa63946d4bc clo-c4d2caa63946d4bc.wasm sha256:c2bbd8395a80a4cdf6e4305099135046b360fff2f7076ad102f0eeace876d0fd 349 kind=1 cid=clo-c4d2caa63946d4bc capc=0 argc=3 arity=67
+module clo-c4d2caa63946d4bc clo-c4d2caa63946d4bc.wasm sha256:ccef681b276cc69ffb3b4471cd9b973f2c11f32b77113cd6cc1d2ac8cd2d160e 509 kind=1 cid=clo-c4d2caa63946d4bc capc=0 argc=3 arity=67
 leaf clo-c4d2caa63946d4bc 0 "eve.core/assoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

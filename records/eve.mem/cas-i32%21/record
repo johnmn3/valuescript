@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/cas-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:75c071b7702804682bc03b87a0db33f45dd918b3c5a624a08e71ad07901f901d 81
-module meta meta.wasm sha256:6cf2d1f5241ce800d87ef5b538405868ca47338545ed90a1408dbc40a7d27f2f 688 kind=0
-module fn fn.wasm sha256:13741e7a524546c8a82fc758f38096f676ac4ca0b86bcaaa957809ed34a961b5 446 kind=1 arity=68
+module meta meta.wasm sha256:638ab46e8df3d267ad70b7d4318bc5497aecd04abb420dbf9817bb6adf1e66f1 766 kind=0
+module fn fn.wasm sha256:fe6fcea5f6205607e13d2d916b455e6e29863e5c4e0ebe1258040c29fa4d38b6 680 kind=1 arity=68
 leaf meta 0 "eve.mem/cas-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-fn"
 leaf fn 3 "apply"
 inline eve.mem/-cas-i32!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

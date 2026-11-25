@@ -1,11 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -81 28 -81 64
-b0+15 2 2 7 2 18
-b0+39 2 -45 7 -45 24
-b0+51 2 -77 28 -77 67 vs.jit-wasm/-u37-hash-handle-field
-b0+63 2 -45 7 -45 24
-b0+64 2 2 7 2 18
+b0+11 2 2 7 2 18
 b0+148 2 2 3 2 43
 b0+153 2 2 21 2 42 vs.jit-wasm/-ir-slab-count
 b0+645 2 2 3 2 43

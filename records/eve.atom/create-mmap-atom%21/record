@@ -2,7 +2,7 @@ vs-record 1
 name eve.atom/create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
 span sha256:5d45a4c5115f018530b6acec5c65f89d6481cf2b8d59251e79c112673df62b09 998
-module meta meta.wasm sha256:18d4587faa6b1886f187931e57b543e10711c5de1cf1408a661b0531a9fe7034 1198 kind=0
+module meta meta.wasm sha256:cd39af051c8fe109b5384a6ddcac99720e2022d8d0920d909878407155316755 1276 kind=0
 module fn fn.wasm sha256:dfd58c4a370c401efbf2f649822560ccdf6461a9ce57bfec84c31bbf4f3be61b 1609 kind=1 arity=67
 leaf meta 0 "eve.atom/create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -50,4 +50,4 @@ inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

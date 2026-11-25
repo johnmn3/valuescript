@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Long/toHexString
 source src/java/lang/Long.vs
 span sha256:f85088c433a18734b500b7feedb4d0c8a59e4b64b59254978287c8924d88677c 67
-order 1007220
-module fn fn.wasm sha256:9d342bbae85a12c8efe5235429caf46ad925ac85f566c0f6f999302ba8334ad4 3586 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:63f7e89cfaf3b7a4d1706084cad209979bf518ca580334f171aca29fc61c6b21 3684 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -32,4 +32,4 @@ leaf fn 24 "subs"
 leaf fn 25 "cons"
 leaf fn 26 "apply"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

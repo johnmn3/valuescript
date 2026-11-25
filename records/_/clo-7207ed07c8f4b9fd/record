@@ -1,0 +1,9 @@
+vs-record 1
+name clo-7207ed07c8f4b9fd
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-7207ed07c8f4b9fd clo-7207ed07c8f4b9fd.wasm sha256:36b6df0ed1a061f25cd194bd0b6ec354fdcf262c9162c92c9cb7b83998deab2a 446 kind=1 cid=clo-7207ed07c8f4b9fd capc=0 argc=1 arity=65
+leaf clo-7207ed07c8f4b9fd 0 "\x02:uuid"
+leaf clo-7207ed07c8f4b9fd 1 "get"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

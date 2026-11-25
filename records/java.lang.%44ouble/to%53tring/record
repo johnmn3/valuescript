@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Double/toString
 source src/java/lang/Double.vs
 span sha256:70951a795efffdc814c21b47fbd46e599290f955323883ef4394e48f557f77fa 510
-order 1007039
-module fn fn.wasm sha256:ebe42a7cdcb7626fde16de0a2df940eb5eda5a64b01504cccb1e1d76439136a5 6488 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:ff775f1a335817bd4e3e88a38f5fc493f74d180670aa07ecd08aa03238cd2dd6 6586 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -48,4 +48,4 @@ leaf fn 40 ".0"
 leaf fn 41 "0."
 leaf fn 42 "-"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

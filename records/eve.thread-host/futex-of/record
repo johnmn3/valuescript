@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/futex-of
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:4593f86186d18002c01b232638e26e357ff7988c46d953c71659deaf7f8273c2 47
-module meta meta.wasm sha256:389bd60a3a9c804494ba3d2c4a0f3f8a2c13c593b79a81f939aa90d7b752db1a 706 kind=0
-module fn fn.wasm sha256:85c80979222f1ceaec1da59a810a6c919d3a49bff96a9d1ccf4ddd8f3d37a91e 435 kind=1 arity=65
+module meta meta.wasm sha256:245957487736d9fbbff75adb16f337eb1d54246c14243137c356484687c93ffb 785 kind=0
+module fn fn.wasm sha256:d5130df0669171a63803c32c7c6c48ccb9f56fd2c16e1c31077aa32bc0a70812 533 kind=1 arity=65
 leaf meta 0 "eve.thread-host/futex-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf fn 0 "eve.thread-host/window"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

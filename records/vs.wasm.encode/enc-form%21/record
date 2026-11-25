@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/enc-form!
 source src/vs/wasm/encode.vs
 span sha256:ea983fd9e6925d3065898ce8ac69375b54faab59085e9864b985d175c9824898 18667
-module fn fn.wasm sha256:dc145ba0f196c80c6404de651bd23cb1c1dfc5f4665a8b3b43ae111f5e59e8d0 33961 kind=1
+module fn fn.wasm sha256:78ac290c5f4708c5603a6e2cc11a8c78f97a67886905c9ce5728ba5434117158 33956 kind=1
 leaf fn 0 "symbol?"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
@@ -193,4 +193,4 @@ inline vs.wasm.encode/typed-type
 inline vs.wasm.encode/typed?
 inline vs.wasm.encode/uleb!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/shl64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9b26e12cd1490c0fbc025da4cc3c64e5193f6f2adfd1bfd51177e115856b3410 188
-module meta meta.wasm sha256:3b541b8d4154c5758a1229ddf6353adc60f86b97f3bcfdab49b2b3c4e0e09106 815 kind=0
-module fn fn.wasm sha256:10e9ea8af6853086e22518c24aad75fdf309264a84ccb16dfe6933d27c2fb51a 1034 kind=1 arity=66
+module meta meta.wasm sha256:431da46379bdf23ab6a7c87731955d069886ca770b137c56af98ab9fddd6390a 893 kind=0
+module fn fn.wasm sha256:0b42b3dbb889b9360fc291e67078c699122612eca67e045310af4beb886a22ae 1159 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/shl64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 8 "eve.hamt-util/u32-range"
 leaf fn 9 "vs.core/num-mod"
 inline eve.hamt-util/pow2
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

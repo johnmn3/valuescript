@@ -1,0 +1,7 @@
+vs-record 1
+name clo-e6b3e31c51ccbeae
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:b9af0e319d6b2a26023ac6cf92455aa69dc64e9384a4fe19c980e39aabd722a0 624
+module clo-e6b3e31c51ccbeae clo-e6b3e31c51ccbeae.wasm sha256:1f97bef9f5ac9fcf65b5404c30028bfbfe4527d1e3863a815ccfa2106573ca42 449 kind=1 cid=clo-e6b3e31c51ccbeae capc=1 argc=0 arity=65
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

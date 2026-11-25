@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/mem-region
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:066b8c1757ef964a53b1e72e6755c1653fbd4b28c21e8cdf03c6c058a6f5fb45 92
-module meta meta.wasm sha256:5b9bf5ee0441e44a554c6509d40cb5bfaa3784eb0d997fd806f4005d8d59a997 674 kind=0
-module fn fn.wasm sha256:e3e95ff13c016ff79bf10777ca547b708d0f09486f63d06c161f287caa218d84 1164 kind=1 arity=67
+module meta meta.wasm sha256:952d11c9e78ebc655bd9501d55cf8f7b342a177502f48db03eb1e965240d2cae 753 kind=0
+module fn fn.wasm sha256:127bb340d764de80c84e19a96d3707ab6f24672f930392f88e26da2d21953311 1323 kind=1 arity=67
 leaf meta 0 "eve.slab-io/mem-region"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 6 "mmap/i32"
 leaf fn 7 "nth"
 leaf fn 8 "eve.deftype-proto.alloc/-sio-mem-region"
 inline eve.slab-io/domain-ctx
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

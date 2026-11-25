@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/try-free-retired!
 source vendor/eve/src/eve/atom.cljc
 span sha256:4ec9f2dc26e0e06452f77c8d8dae54488095a10f53e6bfbbdfc38b7db3e3ae83 385
-module meta meta.wasm sha256:df130707bae0007d760f1944e0163b6447fcbd9ad03ab75252fd4a99b9638ed0 679 kind=0
-module fn fn.wasm sha256:7f3af579dcbceb8c5c920e4b3327794cc2b25a5da6adbc9ac3df3f97d8230095 3221 kind=1 arity=66
+module meta meta.wasm sha256:43036f41e287300c2e9b41e00bd4fbaf5c2bd174e33b2c6056fa29692a0e6241 758 kind=0
+module fn fn.wasm sha256:36f87cf4d1ef951d93f28c408da37c0982fcb9511f886b468e47ef327330ee59 3346 kind=1 arity=66
 leaf meta 0 "eve.atom/try-free-retired!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ leaf fn 35 "\x02:has-readers"
 leaf fn 36 "\x02:not-retired"
 inline eve.atom/get-min-active-epoch
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

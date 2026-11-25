@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/sig-typeidx
 source src/vs/wasm/encode.vs
 span sha256:fb8d8fd52dd87d5406fcd4824eadb0db589b8982d1da0f24e35ba1cf3e9ea56e 627
-module fn fn.wasm sha256:8d5ae31599ca4b374fae8b5f8882a458e19aab6adb8fe5f950435c29e222f5f4 2440 kind=1
+module fn fn.wasm sha256:f1cffe67c00c7b5151cc4270d973af31bb36b8a4fe12b6d7326568df5e230e47 2441 kind=1
 module clo-7ec81934e8a114fd clo-7ec81934e8a114fd.wasm sha256:243c23d5ad2261029c1eb09222616fb52017fe10bb3fcf8985489a43f54c3bbd 356 kind=1 cid=clo-7ec81934e8a114fd capc=0 argc=1
 leaf fn 0 "\x02:i32"
 leaf fn 1 "values-equal"
@@ -33,4 +33,4 @@ leaf clo-7ec81934e8a114fd 0 "\x02:i32"
 leaf clo-7ec81934e8a114fd 1 "values-equal"
 inline vs.wasm.encode/refuse!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

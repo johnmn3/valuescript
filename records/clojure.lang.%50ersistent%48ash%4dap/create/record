@@ -2,13 +2,13 @@ vs-record 1
 name clojure.lang.PersistentHashMap/create
 source src/clojure/lang/PersistentHashMap.vs
 span sha256:70a54a0c7ee26dfd69e1a4af005dc474da06593b4f79d0bce99436765e5eed75 117
-order 1007413
-module fn fn.wasm sha256:baaae9b74a753b8bb30877a43cbebc8e73ba8cc33ef7add43b0a5376b9f6bc1e 476 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:49a3d7f9b9e49eddc61f74e31b9d431637ed6b13450bc85e359437667df2df01 359 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:f8cea848195873a09929d514ad52fc6dbab95d3464b021278f870da635d0501c 575 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:2dd0e0e9c6d9b2d9141cc2f7d3ab7c08b289e0459934cf0996d0dbb1b4672026 484 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "hash-map"
 leaf fn 2 "lookup-value"
 leaf fn 3 "apply"
 leaf fn.1 0 "vs.core/rt-kvmap-own"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,0 +1,7 @@
+vs-record 1
+name clo-f61b1865c2d9efe9
+source vendor/eve/src/eve/atom.cljc
+span sha256:42f75fc19b66df3cbd23526375d595b5b9b42bb65535161a7573534cd64b347c 715
+module clo-f61b1865c2d9efe9 clo-f61b1865c2d9efe9.wasm sha256:af38a93c06eeac9f1b2add8c6314e714f53f5323fd69d88caedb20fcae443efa 467 kind=1 cid=clo-f61b1865c2d9efe9 capc=1 argc=0 arity=65
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

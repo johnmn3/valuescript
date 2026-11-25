@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.StrictMath/-two-over-pi
+source src/java/lang/StrictMath.vs
+span sha256:2dddb256535e5ab0029fbc49b9031ff73f1e99e154e745cf64889da951fbd028 631
+module value value.wasm sha256:2592852db449c14eb0ced89f11ffd5bf6f17879f9d071bb77b331532a5653809 1093 kind=2
+leaf value 0 "java.lang.StrictMath/-two-over-pi"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 7 2 25 vs.jit-wasm/w2-str-lit?
+b0+11 2 -2 7 -2 25 vs.jit-wasm/w2-str-lit?
 b0+383 2 2 3 3 58 or
 b0+472 2 3 10 3 51 vs.jit-wasm/expr-machine-type
 b0+480 2 3 7 3 57

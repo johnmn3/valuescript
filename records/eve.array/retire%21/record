@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/retire!
 source vendor/eve/src/eve/array.cljc
 span sha256:145807a4ff11c82fa749362ef1249a2c7afc0f432dcd3db436b75b86359b241a 284
-module meta meta.wasm sha256:5df1d46fdbb6c4ed0edaaec27cbf059c5a2eabbdf2f553e768ce92e054d2e360 787 kind=0
-module fn fn.wasm sha256:1936e773ddefd0f2fbb4e2e44e5e229149db73fbdc05b24b3e71757e88690d63 1196 kind=1 arity=65
+module meta meta.wasm sha256:ce3e05033442ee9c3b37251e62eb40ad076df5130c3ed1787b6573498b2dc2e1 865 kind=0
+module fn fn.wasm sha256:315f1e8419f6de2d623fcce3abd60efe2f752e705e07f94384341eb32f55cc7f 1294 kind=1 arity=65
 leaf meta 0 "eve.array/retire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

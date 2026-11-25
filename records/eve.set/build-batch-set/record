@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/build-batch-set
 source vendor/eve/src/eve/set.cljc
 span sha256:269389eebcd28651ee59eb2190ca6e064c346d4451db684ba7cc87d38d31b885 1297
-module meta meta.wasm sha256:3a1d6efe9083ee907126648f42b54b35173bebcd831224bf85b3c6a176e1db5d 727 kind=0
-module fn fn.wasm sha256:c649ff4a011c2f6174684fbfaf15acc54b8680a76fbf4c1540000ed2ae33114d 792 kind=1 arity=66
+module meta meta.wasm sha256:8a76c7bbb45cea1496857216470733f9049208ed72a07cc4ac2d2dd20f243ad5 805 kind=0
+module fn fn.wasm sha256:d7ef954ddddd9c84fad3b5199e5a35832fd2ac50227b7962aa6eb54fe3f62a4c 959 kind=1 arity=66
 leaf meta 0 "eve.set/build-batch-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "vs.core/char-count"
 leaf fn 8 "eve.set/write-set-header!"
 leaf fn 9 "eve.set/hash-set-from-header"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

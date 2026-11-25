@@ -2,11 +2,10 @@ vs-record 1
 name clo-52cfe57dfd7fee41
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b48047a5863b5a39e3e97d5ddc622298936ff0573b399da6a54baf85009e703f 357
-order 1011252
-module clo-52cfe57dfd7fee41 clo-52cfe57dfd7fee41.wasm sha256:e118575d470b299226dca06446f5f114dd01b2be4a4cfff0f60ba81db6e4e72f 399 kind=1 cid=clo-52cfe57dfd7fee41 capc=0 argc=2 arity=66
+module clo-52cfe57dfd7fee41 clo-52cfe57dfd7fee41.wasm sha256:39fdf48d11af34409ee95a46e404885ba3fc5c40e164a4162acef7a9853b136d 524 kind=1 cid=clo-52cfe57dfd7fee41 capc=0 argc=2 arity=66
 leaf clo-52cfe57dfd7fee41 0 "\x02:vs-reify"
 leaf clo-52cfe57dfd7fee41 1 "get"
 leaf clo-52cfe57dfd7fee41 2 "-root-header-off"
 leaf clo-52cfe57dfd7fee41 3 "apply"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

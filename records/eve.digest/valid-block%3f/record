@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/valid-block?
 source vendor/eve/src/eve/digest.cljc
 span sha256:0bfb80ba58aa82285af174767afddd6ed2661d7c91a3f84a1a73fac4f209e1ab 394
-module meta meta.wasm sha256:283cbe69ab2f52e57d58eec6bac1dba99d5b6860ec167a2b14d5eedd2d8c543e 930 kind=0
-module fn fn.wasm sha256:7559a30d5e5f8fa210e10b9a658fbc6210d98c9090069e57f994dfa681d3198c 12886 kind=1 arity=67
+module meta meta.wasm sha256:a1ccd6cc27e0a301bb498d429cdd491357c4474d6c075d874ab72d8df7c66eb1 1008 kind=0
+module fn fn.wasm sha256:74334a36d1802125a54e702be771d073e8b934277122f2c3f638c41726211de8 13045 kind=1 arity=67
 leaf meta 0 "eve.digest/valid-block?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -86,5 +86,5 @@ leaf fn 59 "eve.digest/F_BACKPTR"
 leaf fn 60 "vs.core/num-zero?"
 inline eve.deftype-proto.alloc/allocated?
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

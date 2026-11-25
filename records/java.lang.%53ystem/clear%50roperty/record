@@ -1,0 +1,42 @@
+vs-record 1
+name java.lang.System/clearProperty
+source src/java/lang/System.vs
+span sha256:7a02dd30f3909c213b400f4640f2e400573b6a925409dbc0a67cd2d3fc01d62f 102
+order 1000000
+module fn fn.wasm sha256:259818b794040e2cabb472d477afab828af8bdb854d024121fb60f2b2d2f1e4d 2248 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "key can't be null"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "string?"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class java.lang.String"
+leaf fn 11 "str"
+leaf fn 12 "java.lang.ClassCastException"
+leaf fn 13 ""
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.IllegalArgumentException"
+leaf fn 16 "key can't be empty"
+leaf fn 17 "java.lang.System/overrides"
+leaf fn 18 "lookup-value"
+leaf fn 19 "deref"
+leaf fn 20 "contains?"
+leaf fn 21 "get"
+leaf fn 22 "user.home"
+leaf fn 23 "HOME"
+leaf fn 24 "java.lang.System/getenv"
+leaf fn 25 "/"
+leaf fn 26 "user.name"
+leaf fn 27 "USER"
+leaf fn 28 "java.lang.System/defaults"
+leaf fn 29 "vs.core/rt-win-open"
+leaf fn 30 "vs.core/rt-win-q1"
+leaf fn 31 "vs.core/rt-win-q2"
+leaf fn 32 "assoc"
+leaf fn 33 "vs.core/prog-h-state-swap-stmt4"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

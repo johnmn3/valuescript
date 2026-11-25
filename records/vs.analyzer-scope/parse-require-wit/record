@@ -2,33 +2,34 @@ vs-record 1
 name vs.analyzer-scope/parse-require-wit
 source src/vs/analyzer_scope.vs
 span sha256:f3e8864047069068a6ef2f6f4160da2fc0b65b978254a22a6617e46a4d55a59d 2224
-module fn fn.wasm sha256:e104fa83fe4a7a27edf8c27986c46b0ac50cda341a665eafc8213a727f223ead 5015 kind=1
+module fn fn.wasm sha256:d1e1d4434c506fc8a22b3a1bed804dd0965237957e742d050fc3c3f0b1b72991 5043 kind=1
 leaf fn 0 "scope-form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "greater-than"
 leaf fn 3 "."
 leaf fn 4 "str"
-leaf fn 5 ":require-wit "
-leaf fn 6 " \xe2\x80\x94 missing :from \"path.wasm\""
-leaf fn 7 "vs.analyzer-scope/sc-throw!"
-leaf fn 8 " \xe2\x80\x94 missing :wit \"path.wit\""
-leaf fn 9 ""
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.analyzer-scope/nsc-add-alias!"
-leaf fn 12 "vs.analyzer-scope/-nsmod-new"
-leaf fn 13 "vs.analyzer-scope/-nsmod-mid!"
-leaf fn 14 "vs.analyzer-scope/nsc-wit-module-add!"
-leaf fn 15 "name"
-leaf fn 16 "as"
-leaf fn 17 "vs.analyzer-scope/sc-to-str"
-leaf fn 18 "from"
-leaf fn 19 "wit"
-leaf fn 20 "world"
-leaf fn 21 "interface"
-leaf fn 22 "memory"
-leaf fn 23 "vs.analyzer-scope/sc-or-null"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 ":require-wit "
+leaf fn 7 " \xe2\x80\x94 missing :from \"path.wasm\""
+leaf fn 8 "vs.analyzer-scope/sc-throw!"
+leaf fn 9 " \xe2\x80\x94 missing :wit \"path.wit\""
+leaf fn 10 ""
+leaf fn 11 "values-equal"
+leaf fn 12 "vs.analyzer-scope/nsc-add-alias!"
+leaf fn 13 "vs.analyzer-scope/-nsmod-new"
+leaf fn 14 "vs.analyzer-scope/-nsmod-mid!"
+leaf fn 15 "vs.analyzer-scope/nsc-wit-module-add!"
+leaf fn 16 "name"
+leaf fn 17 "as"
+leaf fn 18 "vs.analyzer-scope/sc-to-str"
+leaf fn 19 "from"
+leaf fn 20 "wit"
+leaf fn 21 "world"
+leaf fn 22 "interface"
+leaf fn 23 "memory"
+leaf fn 24 "vs.analyzer-scope/sc-or-null"
 inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/ns-qual-name
 inline vs.analyzer-scope/sym-or-str
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

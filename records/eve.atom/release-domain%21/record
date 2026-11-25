@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/release-domain!
 source vendor/eve/src/eve/atom.cljc
 span sha256:6198ded904e22f7616898b8fbf0416831c9ff646820fa7487242e5cb8c85bd97 746
-module meta meta.wasm sha256:4a839ce10032dc31c2a4de6bc90af9bcd2a258354fb06b394a739828385ef741 704 kind=0
-module fn fn.wasm sha256:29a5eefb63e99c50d6ad54a702bcec9b34d1efe5ba6427d2448bab9a0e7f37de 2537 kind=1 arity=65
+module meta meta.wasm sha256:9fa38fa56953b44cc68588817d4a7243bffbd5e1897ef4c40577c01aa0bfc232 783 kind=0
+module fn fn.wasm sha256:dfec4931c7af6a4622a99e1c5b8094c074345871a49c3d217f35403195f4de24 2631 kind=1 arity=65
 leaf meta 0 "eve.atom/release-domain!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ inline eve.atom/mmap-release-slot!
 inline eve.deftype-proto.alloc/release-domain-sio!
 inline eve.process/stop-timer!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

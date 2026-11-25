@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-b0+19 2 2 11 2 24
+b0+19 2 -6 3 -2 9
 b0+25 2 2 3 10 18
 b0+27 2 4 7 4 15
 b0+164 2 3 5 10 17 cond
 b0+166 2 4 26 4 39 vs.analyzer/mx-lookup
-b0+693 2 -6 7 -4 87 or
+b0+693 2 4 20 4 40
 b0+828 2 4 16 4 77
 b0+835 2 4 56 4 75 vs.analyzer/accumulator-2
 b0+851 2 4 45 4 76
@@ -13,7 +13,7 @@ b0+855 2 4 16 4 77
 b0+856 2 3 5 10 17 cond
 b0+857 2 5 7 5 30 vs.analyzer/mx-var-flag?
 b0+1045 2 3 5 10 17 cond
-b0+1047 2 -4 46 -4 54 vs.analyzer/mx-var-flag?
+b0+1047 2 -4 61 -4 84 vs.analyzer/mx-var-flag?
 b0+1155 2 6 13 7 90 and
 b0+1241 2 7 26 7 55
 b0+1247 2 7 36 7 54 vs.analyzer/str-last-slash

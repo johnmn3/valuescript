@@ -4,7 +4,6 @@
 >
 >=
 nil?
-vs.core/rt-drop-own
 vs.jit-wasm/body-has-coll
 vs.jit-wasm/body-has-paramcall
 vs.jit-wasm/body-has-spread-call

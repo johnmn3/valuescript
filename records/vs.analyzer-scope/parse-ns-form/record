@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/parse-ns-form
 source src/vs/analyzer_scope.vs
 span sha256:818c4254c8727da4f195aa03cd0d2684193345578a3b23aa8f1a5d1e17658b8a 2353
-module fn fn.wasm sha256:7b011574e2df35f9609f9a59dd1c6f74f1103caa005551958e52a5d9ff986561 5479 kind=1
+module fn fn.wasm sha256:4180ecf42aa059dd7f51be82ebc9e7d4d692e5b929cabaa78e082fe4a926a6d8 5513 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "in-ns"
 leaf fn 2 "values-equal"
@@ -14,20 +14,21 @@ leaf fn 7 "vs.analyzer-scope/sc-to-str"
 leaf fn 8 "vs.analyzer-scope/nsc-registered"
 leaf fn 9 "vs.analyzer-scope/nsc-new"
 leaf fn 10 "scope-form-count"
-leaf fn 11 "vs.analyzer-scope/nsc-set-meta!"
-leaf fn 12 "name"
-leaf fn 13 "require"
-leaf fn 14 "vs.analyzer-scope/parse-require"
-leaf fn 15 "require-wasm"
-leaf fn 16 "vs.analyzer-scope/parse-require-wasm"
-leaf fn 17 "require-wit"
-leaf fn 18 "vs.analyzer-scope/parse-require-wit"
-leaf fn 19 "import"
-leaf fn 20 "vs.analyzer-scope/parse-import"
-leaf fn 21 "refer-macros"
-leaf fn 22 "use"
-leaf fn 23 "vs.analyzer-scope/parse-use"
-leaf fn 24 "refer-clojure"
-leaf fn 25 "vs.analyzer-scope/parse-refer-clojure"
+leaf fn 11 "vs.core/rt-scope-open-mark"
+leaf fn 12 "vs.analyzer-scope/nsc-set-meta!"
+leaf fn 13 "name"
+leaf fn 14 "require"
+leaf fn 15 "vs.analyzer-scope/parse-require"
+leaf fn 16 "require-wasm"
+leaf fn 17 "vs.analyzer-scope/parse-require-wasm"
+leaf fn 18 "require-wit"
+leaf fn 19 "vs.analyzer-scope/parse-require-wit"
+leaf fn 20 "import"
+leaf fn 21 "vs.analyzer-scope/parse-import"
+leaf fn 22 "refer-macros"
+leaf fn 23 "use"
+leaf fn 24 "vs.analyzer-scope/parse-use"
+leaf fn 25 "refer-clojure"
+leaf fn 26 "vs.analyzer-scope/parse-refer-clojure"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

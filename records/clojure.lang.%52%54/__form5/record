@@ -2,12 +2,12 @@ vs-record 1
 name clojure.lang.RT/__form5
 source src/clojure/lang/RT.vs
 span sha256:56c3bab2774bfc70ae67ae822d4bfffc9614d44dfb1afc9c3ec7b953225eb1f5 80
-module meta meta.wasm sha256:983311c88c83f8faa363f5e30d15ed817593f6243f176f39ff33da8b4ccb3e9f 467 kind=0
+module meta meta.wasm sha256:4922b9ba3f96f5db4904bd0480153cecad2a71be3ef0c99b0f7f92fc9b8945f8 545 kind=0
 leaf meta 0 "clojure.lang.RT"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
 leaf meta 3 "java.lang.Object"
 leaf meta 4 "zipmap"
 leaf meta 5 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

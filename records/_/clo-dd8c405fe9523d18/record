@@ -2,17 +2,17 @@ vs-record 1
 name clo-dd8c405fe9523d18
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
-order 1011315
-module clo-dd8c405fe9523d18 clo-dd8c405fe9523d18.wasm sha256:1cb1366a370a1748933acdb8a6f27cf4e47002db8a2eac6f1907e5bdb2b11eaf 783 kind=1 cid=clo-dd8c405fe9523d18 capc=1 argc=1 arity=66
-leaf clo-dd8c405fe9523d18 0 "vs.core/prog-h-vs-type"
-leaf clo-dd8c405fe9523d18 1 "eve.flat.chunk/TypedVal"
-leaf clo-dd8c405fe9523d18 2 "lookup-value"
-leaf clo-dd8c405fe9523d18 3 "vs.core/prog-h-type-key"
-leaf clo-dd8c405fe9523d18 4 "vs.core/num-equals"
-leaf clo-dd8c405fe9523d18 5 "vs.core/prog-h-fieldable?"
-leaf clo-dd8c405fe9523d18 6 "\x02:fields"
-leaf clo-dd8c405fe9523d18 7 "vs.core/prog-h-dot-get"
-leaf clo-dd8c405fe9523d18 8 "fields"
-leaf clo-dd8c405fe9523d18 9 "get"
+module clo-dd8c405fe9523d18 clo-dd8c405fe9523d18.wasm sha256:7b1fe923f8915d123ecfcafa6360219bfc699dee9b004f30b1735987d8a04bd8 942 kind=1 cid=clo-dd8c405fe9523d18 capc=1 argc=1 arity=66
+leaf clo-dd8c405fe9523d18 0 "vs.core/rt-scope-open-mark"
+leaf clo-dd8c405fe9523d18 1 "vs.core/prog-h-vs-type"
+leaf clo-dd8c405fe9523d18 2 "eve.flat.chunk/TypedVal"
+leaf clo-dd8c405fe9523d18 3 "lookup-value"
+leaf clo-dd8c405fe9523d18 4 "vs.core/prog-h-type-key"
+leaf clo-dd8c405fe9523d18 5 "vs.core/num-equals"
+leaf clo-dd8c405fe9523d18 6 "vs.core/prog-h-fieldable?"
+leaf clo-dd8c405fe9523d18 7 "\x02:fields"
+leaf clo-dd8c405fe9523d18 8 "vs.core/prog-h-dot-get"
+leaf clo-dd8c405fe9523d18 9 "fields"
+leaf clo-dd8c405fe9523d18 10 "get"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

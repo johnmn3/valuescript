@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/fill
 source src/java/util/Collections.vs
 span sha256:2774743f3d7e820956488f41a9c2b1f81402f215bc9e199e9eb07a20c95dd61a 66
-order 1007363
-module fn fn.wasm sha256:839c5707e900657e7c57db91c2541f2871ed68547dbb5823c2d213f8ba8ad5e2 3575 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:5d1ccf62bc19dc8e54f7d0caf5f6915404d8b7ed81fd29aa1bcb8837e88a648a 3700 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -42,4 +42,4 @@ leaf fn 34 "first"
 leaf fn 35 "second"
 leaf fn 36 "next"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-cc8a7dec5cc8911c
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-cc8a7dec5cc8911c clo-cc8a7dec5cc8911c.wasm sha256:2b66819a34ee3bbb175b3b6babb8fbe5ef59a62fc249fa13a21800b621710863 450 kind=1 cid=clo-cc8a7dec5cc8911c capc=0 argc=1 arity=65
+leaf clo-cc8a7dec5cc8911c 0 "vs.core/prog-h-var-ns"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

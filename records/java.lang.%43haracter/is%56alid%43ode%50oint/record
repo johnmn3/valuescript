@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.Character/isValidCodePoint
 source src/java/lang/Character.vs
 span sha256:5305ed90b872a64972c6ed8f0ba4f3eab9d43573c6127a5f344684744fd94d2f 57
-order 1006978
-module fn fn.wasm sha256:f9aed90ce8b8aeef5722d2609b23e3a668bd12aaa999d30b1e3d902e7c1796a8 477 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:ab4ba2d9549f98bf48d73a2974fd99d9054843fcc84783db246aa4cf2402640d 575 kind=1 arity=65
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/compare-and-set!*
 source vendor/eve/src/eve/atom.cljc
 span sha256:40611c6cf3892274262fd6a41a0d21d9196b0debb8831a3604281d2418815117 290
-module meta meta.wasm sha256:319314c9ca307981e69759ec3e1bed01302a81fcd63acbbfe1b657f423efc8f1 853 kind=0
-module fn fn.wasm sha256:753c796643e56fa8a8e8e59319c42dd3048520b6bc2f64e57add2b0a82c5a24f 519 kind=1 arity=67
+module meta meta.wasm sha256:d35cf0958f8efabb165f14d366a4927dcdae0c0585887c01b09260daf8a21c68 931 kind=0
+module fn fn.wasm sha256:8d4c163522fbbabfa6a8fbec46d2463efb9b66837e8c7f8baa14ac3fa8e3b002 679 kind=1 arity=67
 leaf meta 0 "eve.atom/compare-and-set!*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 3 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
 leaf fn 4 "eve.atom/mmap-compare-and-set!"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

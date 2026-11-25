@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/read-u8
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:eab789e02ad6b6280f61a0f5fd1ed4033c87fb2a437307495985759241234c33 115
-module meta meta.wasm sha256:219a91bfdaa10a63a12013daee9a79e5cd4765eefbc25a9e385ab53af45a2501 668 kind=0
-module fn fn.wasm sha256:894ebbf0282c093505695eb0780b55159ae1be27b19883dd0e6811782a8d221b 2644 kind=1 arity=67
+module meta meta.wasm sha256:d0033e81d3fc442aa0bbb7b03c829315d8ca3fc9e51dfaaf81c92692fa7b0877 747 kind=0
+module fn fn.wasm sha256:e33d33807119c28024a05e710c56522ff568c6d563d517d8fc27f3f2282c0179 2803 kind=1 arity=67
 leaf meta 0 "eve.slab-io/read-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u8"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "mmap/i32"
 inline eve.slab-io/addr
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

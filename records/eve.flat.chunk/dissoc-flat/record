@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/dissoc-flat
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:097732a3fc7a1ebac47082a2d019eddfde9cafe10a4c7b0269778fb487e028e5 226
-module meta meta.wasm sha256:9b514635345bc6a4b6beb4060c977fedbed26d39f1df5751eec2d09be9e2c60f 664 kind=0
-module value value.wasm sha256:40607610c504508d7a60bb9640fb3365a80351c90cf7d22b5a095590feef7714 400 kind=2
-module meta.1 meta.1.wasm sha256:b3242ccffd2aa6109bfbf612ba4dfafeec5db45d7a86133546482f273af0068d 626 kind=0
-module fn fn.wasm sha256:716e70a9da7bbe6289683b0ca301f6d4b9288258a0230c25941955ff10619004 640 kind=1 arity=66
+module meta meta.wasm sha256:48be51887f1aafff4d3ff0ea74012d862a799e4ab632855ddb34b4f13743dec6 743 kind=0
+module value value.wasm sha256:2862cd7ed288b69cc2d92afc2708bd112567b5593173349bc8e15d7c119e6ca8 478 kind=2
+module meta.1 meta.1.wasm sha256:b1cb55c35337de64f62bca37dda116bff057a2610764c594df9c568f5a9a9c33 704 kind=0
+module fn fn.wasm sha256:cb44dc5f09ae3363c7738d5c1091006e7a0efa8ab7f66bb31daa21e454d4d61a 790 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/dissoc-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,5 +42,5 @@ leaf fn 4 "eve.flat.chunk/scan"
 leaf fn 5 "eve.flat.chunk/build-chunk"
 leaf fn 6 "eve.flat.chunk/open"
 inline eve.flat.chunk/repack
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

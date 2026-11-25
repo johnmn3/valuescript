@@ -1,8 +1,8 @@
 vs-record 1
 name vaeve.core/conj
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:864715d67cff451af9cd184de2ebc9a2cc31a370212bb965d1f9059650d2c6ae 123
-order 1003219
+span sha256:9d31d5f419024afc012a1c971c35d8da98ee2d03d7b850595e4f1c4642d72c3b 1413
+order 1000000
 module fn fn.wasm sha256:de43a094cc7397d946881fe7e514c0fe6055b568c7bbdde354e1676421d9f326 639 kind=1 arity=67
 leaf fn 0 "eve.core/-conj"
 leaf fn 1 "make-fn-value"
@@ -11,4 +11,4 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/rt-ptab-call2"
 leaf fn 5 "reduce"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

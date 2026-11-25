@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/ISeq--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:878f979c5ec3dd0d083a0d7763ae38e16f0bb417f37f21359035a277b1203376 49
-order 1008113
-module fn fn.wasm sha256:70048d76a202c22b9698b1ec5bad7d62297088b430ec0ea167dca5f9bafc184d 5358 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:10027b086f4b81725e42b5fc2bdbabff828967aa239c568705b5a53453f9bac9 5483 kind=1 arity=66
 leaf fn 0 "eve.core/ISeq"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

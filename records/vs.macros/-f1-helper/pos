@@ -29,8 +29,6 @@ b0+418 2 2 3 30 29
 b0+420 2 6 22 6 35 vs.macros/-sym
 b0+430 2 6 14 9 34 vs.macros/-list3
 b0+433 2 6 36 6 47 vs.macros/-vec2
-b0+451 2 -10 21 -10 34 vs.macros/-sym
-b0+457 2 6 36 6 47 vs.macros/-vec2
 b0+848 2 6 14 9 34 vs.macros/-list3
 b0+851 2 7 30 7 41 vs.macros/-sym
 b0+861 2 7 22 9 33 vs.macros/-list4
@@ -49,8 +47,6 @@ b0+1771 2 8 96 8 143 vs.macros/-list2
 b0+1773 2 8 127 8 139 vs.macros/-sym
 b0+1783 2 8 119 8 142 vs.macros/-list2
 b0+2200 2 8 96 8 143 vs.macros/-list2
-b0+2474 2 -15 45 -15 59 vs.macros/-f1-t
-b0+2511 2 8 96 8 143 vs.macros/-list2
 b0+2643 2 8 30 8 144 vs.macros/-list4
 b0+3102 2 7 22 9 33 vs.macros/-list4
 b0+3561 2 6 14 9 34 vs.macros/-list3
@@ -79,11 +75,7 @@ b0+5914 2 12 123 12 135 vs.macros/-sym
 b0+5924 2 12 115 12 139 vs.macros/-list2
 b0+6369 2 12 28 12 143 vs.macros/-list4
 b0+6828 2 11 20 13 31 vs.macros/-list4
-b0+6831 2 -7 58 -7 68 vs.macros/-sym
-b0+6862 2 11 20 13 31 vs.macros/-list4
 b0+7287 2 10 12 14 23 vs.macros/-list4
-b0+7525 2 -59 68 -59 75
-b0+7529 2 10 12 14 23 vs.macros/-list4
 b0+7746 2 2 3 30 29
 b0+7748 2 15 23 15 36 vs.macros/-sym
 b0+7758 2 15 15 20 36 vs.macros/-list3
@@ -109,26 +101,15 @@ b0+10110 2 17 31 19 86 vs.macros/-list3
 b0+10113 2 19 39 19 85
 b0+10123 2 19 68 19 80 vs.macros/-sym
 b0+10133 2 19 60 19 84 vs.macros/-list2
-b0+10136 2 -42 33 -42 47 vs.macros/-sym
-b0+10147 2 -47 76 -47 107
-b0+10153 2 19 60 19 84 vs.macros/-list2
 b0+10578 2 19 39 19 85
 b0+10582 2 17 31 19 86 vs.macros/-list3
 b0+11035 2 16 23 20 35 vs.macros/-list4
 b0+11494 2 15 15 20 36 vs.macros/-list3
-b0+11535 2 -28 21 -28 32 vs.macros/-sym
-b0+11624 2 15 15 20 36 vs.macros/-list3
-b0+11743 2 -30 3 -25 27
-b0+11778 2 -27 29 -27 41 vs.macros/-sym
-b0+11937 2 -30 3 -25 27
-b0+11938 2 15 15 20 36 vs.macros/-list3
 b0+11947 2 2 3 30 29
 b0+11949 2 21 13 21 26 vs.macros/-sym
 b0+11959 2 21 5 30 28
 b0+11961 2 21 59 21 74 vs.macros/-acc2
-b0+11977 2 -26 29 -26 80
-b0+12063 2 -30 62 -30 75 vs.macros/-f1-t
-b0+12070 2 -26 29 -26 80
+b0+11977 2 21 48 21 82 vs.macros/-acc-into
 b0+12183 2 21 34 21 83 vs.macros/-make-vector
 b0+12608 2 22 21 22 33 vs.macros/-sym
 b0+12618 2 23 57 25 122

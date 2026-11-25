@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/-two-product
+source src/java/lang/StrictMath.vs
+span sha256:3e468dac5b8dd035b96941c9b8195bccbdf3866664182d85fbaa926763117af4 284
+order 1000000
+module fn fn.wasm sha256:e9d0c09c8370d69e0522c70f155c6e68b2504b70a7259f87ac6511189fd07c1e 1403 kind=1 arity=66
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/rt-drop-own"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

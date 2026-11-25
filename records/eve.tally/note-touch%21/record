@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/note-touch!
 source vendor/eve/src/eve/tally.cljc
 span sha256:3bedda8b4ad77f5d0118b0e122ef1f6a1ffaebaf4dc32bdf30892839b8dae60a 77
-module meta meta.wasm sha256:f3881ec077ca480c5bb0f47aed1c51aedeb9a2352c625b3bcc0b7cce9b292e50 699 kind=0
-module fn fn.wasm sha256:890fc77ff3fffcc6fe101e03f5ac2cf87b2724251f51220e5f49c8fdc76e91c7 621 kind=1 arity=65
+module meta meta.wasm sha256:327fecffeeabb515c6171b906e03663e1b43a176a8657d4a21111a24428dda48 778 kind=0
+module fn fn.wasm sha256:a27f397cf96636b51e739611205316cf7005bf8b2995ba9ab056ef5f306df0da 719 kind=1 arity=65
 leaf meta 0 "eve.tally/note-touch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "vs.core/rt-win-q2"
 leaf fn 5 "conj"
 leaf fn 6 "vs.core/prog-h-state-swap-stmt3"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

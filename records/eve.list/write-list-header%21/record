@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/write-list-header!
 source vendor/eve/src/eve/list.cljc
 span sha256:578f80ce388382ecf90dd697a8ef1b6c877a458bfc7529ccea4df9582c5fcbba 316
-module meta meta.wasm sha256:d88f279219054e1e787b8e8e084531178484a3986047621f32616ae3e850f1dd 802 kind=0
-module fn fn.wasm sha256:036d0eaf71dff66ad702acc5c9e0a865cdb1c8d503b3c79fa016eede512cf98c 10494 kind=1 arity=67
+module meta meta.wasm sha256:a1eb7812d5bf6f526b15d3fab73ddc68abd258912fd9a5744b77b7d28e85ad22 880 kind=0
+module fn fn.wasm sha256:cbcab650b7d18ea8231cfc6a613385acf0472eeb03dd75af75cd2f3b370da58b 10629 kind=1 arity=67
 leaf meta 0 "eve.list/write-list-header!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,5 @@ leaf fn 21 "vs.core/num-uint"
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u8!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

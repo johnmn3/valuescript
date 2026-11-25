@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.Murmur3/hashUnencodedChars
 source src/clojure/lang/Murmur3.vs
 span sha256:bb159660ce761f538cb7b8e6e6dcf0bd604c929901dfb0f879704ba9253af3ab 502
-order 1000529
+order 1000000
 module fn fn.wasm sha256:5016670c30fe1b0d0f1c0341d2621f0c27824e9dd98b20c0b5f9887771e6386b 2386 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "toString"
@@ -17,4 +17,4 @@ leaf fn 9 "clojure.lang.Murmur3/C2"
 leaf fn 10 "rem"
 leaf fn 11 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

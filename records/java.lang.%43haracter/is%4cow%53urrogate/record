@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/isLowSurrogate
 source src/java/lang/Character.vs
 span sha256:6000dea03a5e7d4ae051e388038b8d9b8d9ad2317d5012bf7803f73283ef626f 74
-order 1006974
-module fn fn.wasm sha256:099287a6c6f3f681d9c82d7d21dc764a794c1cd56ae39408e3e16aec844850da 1312 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:dc9000c50672661ada10be7082642f68df7ad98b64f35516813ff683d7d70e9b 1410 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -22,4 +22,4 @@ leaf fn 14 "java.lang.ClassCastException"
 leaf fn 15 "greater-or-equal"
 leaf fn 16 "less-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

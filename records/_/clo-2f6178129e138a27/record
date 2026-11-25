@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2f6178129e138a27
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:7aa0630a95fd136c462b46f029e4ba4d8cbbc417b4f89450bfa0c4235153568f 1831
+module clo-2f6178129e138a27 clo-2f6178129e138a27.wasm sha256:a2e00a4a9ecb414ebb808a4f2cdddb745eb00e3f223cc2b9d82b9bfd31cf4fde 526 kind=1 cid=clo-2f6178129e138a27 capc=1 argc=0 arity=65
+leaf clo-2f6178129e138a27 0 "clo-64edc8ff0c1eb156"
+leaf clo-2f6178129e138a27 1 "group-by"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

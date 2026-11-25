@@ -1,0 +1,17 @@
+vs-record 1
+name clo-f868a7ce3bf5ecf0
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module clo-f868a7ce3bf5ecf0 clo-f868a7ce3bf5ecf0.wasm sha256:f6ee735b788c21760f33e681ae8fd1527c42cd3a331797cc36262137508fc3b2 2531 kind=1 cid=clo-f868a7ce3bf5ecf0 capc=0 argc=1 arity=65
+leaf clo-f868a7ce3bf5ecf0 0 "values-equal"
+leaf clo-f868a7ce3bf5ecf0 1 "java.lang.Number/two32"
+leaf clo-f868a7ce3bf5ecf0 2 "lookup-value"
+leaf clo-f868a7ce3bf5ecf0 3 "vs.core/rt-litkind"
+leaf clo-f868a7ce3bf5ecf0 4 "vs.core/rt-litbits-lo"
+leaf clo-f868a7ce3bf5ecf0 5 "vs.core/rt-litbits-hi"
+leaf clo-f868a7ce3bf5ecf0 6 "quot"
+leaf clo-f868a7ce3bf5ecf0 7 "less-than"
+leaf clo-f868a7ce3bf5ecf0 8 "values-not-equal"
+leaf clo-f868a7ce3bf5ecf0 9 "nth"
+layout value
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

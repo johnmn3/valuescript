@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/read-u16
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:e9cc335ded08b2e054e6a1bc9aa963a55a0d6f210a0cd40dd0c9c53a47dccfbe 118
-module meta meta.wasm sha256:5bad218f6782c27f4df79cff8d8140b6b8de5508c75502835ab7f0af35d0dfdc 670 kind=0
-module fn fn.wasm sha256:2c5b1f7d08422e4dc91c8ec3ed18f859168daf65edd198775a8fe75eb576a4fa 2646 kind=1 arity=67
+module meta meta.wasm sha256:094447bd9d0145022571965066dc9bb3daacd4e596102d9c9b36b2b56cd9b30f 749 kind=0
+module fn fn.wasm sha256:c11a2ec50e1ae49a533b2589777a02c1a35652c5df932de076906c2f5ea4cc86 2805 kind=1 arity=67
 leaf meta 0 "eve.slab-io/read-u16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 5 "eve.deftype-proto.alloc/-sio-read-u16"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "mmap/i32"
 inline eve.slab-io/addr
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79

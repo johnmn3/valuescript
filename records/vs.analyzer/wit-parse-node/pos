@@ -1,11 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+9 2 -10 13 -10 27 vs.analyzer/wit-alpha?
-b0+15 2 -20 22 -20 29
-b0+20 2 -21 13 -21 27
-b0+25 2 -20 22 -20 29
-b0+26 2 -20 35 -20 44
-b0+29 2 -10 13 -10 27 vs.analyzer/wit-alpha?
-b0+30 2 -9 15 -7 98
-b0+40 2 -10 13 -10 27 vs.analyzer/wit-alpha?
+b0+5 2 -29 13 -29 88 and
+b0+9 2 1 26 1 40
 b0+41 0 0 0 0 0
