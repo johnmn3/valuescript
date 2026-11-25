@@ -1,11 +1,366 @@
 # Chicory self-hosting spike — Stage 3: STATUS
 
 Lane: `spike/chicory-selfhost` (valuescript). Verdicts are recorded here as they land; the newest is first.
-Last updated 2026-11-24, 11:00 AM ET (the native front's remainder: the sections below, newest first); before it,
+Last updated 2026-11-24, 3:00 PM ET (the session image linked natively: the section below); before it, 11:00 AM ET (the
+native front's remainder),
+Last updated 2026-11-24, 3:11 PM ET (`vs inspect` without Python: the host written, the A/B handed off); before it, 12:52 PM ET (`vs mesh` on the native embedder), 11:00 AM ET (the native front's remainder: the sections below it, newest first),
 5:05 AM ET (C4's last gap: a new record on the interpreter tier), 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
+Last updated 2026-11-24, 3:45 PM ET (C7's gates, the section below; the native whole suite is its handoff); before it,
+5:05 AM ET (C4's last gap: a new record on the interpreter tier, the section below); before
+it, 4:30 AM ET (C4: THE SESSION on the native embedder), 3:58 AM ET (THE LIBRARY STREAM in vs.main), 1:26 AM ET (group 5
 re-derived through the launcher), 1:16 AM ET (vs.main group 5), 12:35 AM ET (`vs` natively end to end), 12:25 AM ET (vs.main groups 3–4), 2026-11-23 7:58 PM ET (vs.main groups 1–2), 7:31 PM ET (C2: the incremental native build), 5:14 PM ET and 4:21 PM ET. Run times are the logs' own: the Chicory 1.7.5 step-1 build finished at
 12:03:51 PM ET and its step 3 at 12:05:57 PM ET; the Endive 1.2.0 build finished at 12:10:20 PM ET and its step 3 at
 12:12:09 PM ET. (An earlier revision of this line said 12:22 PM, which was not measured; corrected.)
+
+## The session image linked natively: change list (rule 22), written before the probe build (11:26 AM ET, 2026-11-24)
+
+Branch `native-seslink` (from `7de190a6ca`). The operator's ruling: the native front links THE SESSION's dev image
+itself, no bash or Python on the path. Every change the probe build must carry, frozen here:
+
+1. `src/vs/wasm/encode.vs` (corpus): `wasm/global-set` (the value at the global's type, then `0x24 <globalidx>`; a
+   statement, in `no-fall-through?` as transpile.vs's `no-fall-through-ops` has it) and `wasm/atomic-rmw-sub`
+   (`0xfe 0x25` i32 / `0xfe 0x26` i64 at natural alignment, then the offset; typed in `ftype` beside add and cas).
+   Its records harvested through THE SESSION (`session-start.py harvest`, procedure.md §1 step 5).
+2. The probe pair: `records.py linkstream` + one `byform-link` (`:direct`) over that records tree, with
+   `/home/user/w/kleg/{kernel,runtime}.wasm` swapped in for the link only and the shipped pair's restored after.
+3. Over the probe builder: `toolchain/kernel-encode.vs` compiled, `kernel-census` over `mesh.vs` (K1), held to wabt by
+   `kernel-encode-parity` (dsl-emit + wat2wasm 1.0.39), then `records/vs.kernel.wasm.mesh` by `kernel-records`;
+   `records.py check` read after.
+4. `toolchain/serving-table.py` ported into `.vs` (`vs.toolchain.serving`, beside records/served), held byte for byte to
+   C4's `serving.tsv`.
+5. vs.main's session-image fallback: the `:redef` dev image linked in-process from the records tree when none is given,
+   cached at the bash front's place (`<cache>/vs-hosts/dev-image/<artifact sha16>-<records id16>/`).
+
+**Unit 1, measured** (one heavy job at a time, private `XDG_CACHE_HOME` / `VS_AOT_CACHE`, load 8–13 on 4 shared cores):
+
+| step                                                                                   | result                                                                                                            | when (ET)            |
+| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `session-start.py harvest src/vs/wasm/encode.vs` (shipped builder a1e26109)            | 110 s · 3 records changed (`no-fall-through?`, `ftype`, `enc-form!`), the rest span moves · check **stale 0**     | 11:27:14–11:29:04 AM |
+| probe pair: `records.py linkstream` + `byform-link` (`:direct`, kleg kernel cc4bbbed)  | rc 0, **987 s** (template 345 s, pairlink 177 s) · `byform VALID 17965396 B sha 03c9f59e414cb1e0` · CLEAN · CLEAN | 11:30:24–11:46:51 AM |
+| shipped `kernel.wasm` / `runtime.wasm` restored after the link                         | ad3b0e7f423d5238 / cba89232d69736b6 (`git status` clean)                                                          | 11:46:51 AM          |
+| `kernel-encode.vs` compiled by the probe builder                                       | 21 s, `2d08d7393c195e90`                                                                                          | 11:47:16 AM          |
+| `kernel-census mesh.vs k1` (3 jobs)                                                    | 130 s · defns 81 · **written 81 · refused 0** · failed 0 (before: 76 written, 5 refused)                          | 11:47:16–11:49:26 AM |
+| `kernel-encode-parity` against dsl-emit + `wat2wasm` 1.0.39                            | **81/81 equal** · 0 refused · 0 differ; the wabt module 4,826 B, byte-equal to C4's `wat/mesh.wasm`               | 11:49:29 AM          |
+| `kernel-records … vs.kernel.wasm.mesh` (minter: the probe builder's sha256)            | 81 defns + context (82 records)                                                                                   | 11:49:29 AM          |
+| `records.py check records`                                                             | **stale 0 · doubled 0**; kernel-port records 3,691 (minter 03c9f59e414cb1e0: 82)                                  | 11:49:51 AM          |
+| `kernel-assemble k1 records:records/vs.kernel.wasm.mesh` (bake-cut's leg for the port) | 4,826 B, 82 functions, K1 — **byte-equal to wabt's module and to C4's**                                           | 11:49:51 AM          |
+
+What the landing re-mints of this: the 82 `vs.kernel.wasm.mesh` records (their `minter` is the probe builder, a pair
+that never ships — `kernel-records` again over the landed builder) and `vs.wasm.encode`'s three changed records with
+the corpus (minted by the shipped builder a1e26109, the tree's builder of record). Nothing else reads stale. With the
+records in the tree, bake-cut's loop takes `kernel-assemble` for mesh too, so no port of the template comes from WAT
+text any more. Not traced: this probe's template is 1,875,909 B where C4's was 1,875,908 B over the pre-harvest records.
+
+**Unit 2, measured:** `toolchain/serving-table.py` is now `vs.toolchain.serving` (`src/vs/toolchain/serving.vs`, beside
+records and served; the tool `toolchain/serving-table.vs`, serving-table.py's arguments and stdout). It reads bytes where
+the Python reads UTF-8 text; the two agree while the syntax the scan keys on is ASCII (its docstring names the three
+places they could differ). The Python stays: bake-cut still calls it.
+
+| run (the shipped pair; wasmtime 45.0.1)                                  | result                                                                | when (ET)            |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------- | -------------------- |
+| `vs compile toolchain/serving-table.vs`                                  | 173 s                                                                 | 11:52:11–11:55:04 AM |
+| `serving-table <C4's worktree> <out>` (C4's records, names, eve closure) | 52 s · `SERVING-TABLE: 229 rows` · **byte-equal to C4's serving.tsv** | 11:55:56 AM          |
+| `serving-table <this tree> <out>` against `serving-table.py <this tree>` | 29 s · 229 rows · **table and stdout byte-equal**                     | 11:56:25 AM          |
+
+**Unit 3, the change:** `vs.main.seslink` (`src/vs/main/seslink.vs`) is the bash's `macro_image_link` — linkstream plus
+byform-link under `:redef`, and the template bake-cut builds — with no bash or Python on the path; vs.main.build's
+`compile-session` calls it (`session-image-link!`) when `session-image` finds no image, and caches the result where the
+bash's link puts it (`<cache>/vs-hosts/dev-image/<artifact sha16>-<records id16>/byform.{wasm,symtab,names}`). The
+steps, tools, arguments and verdicts are byform-link's and bake-cut's in their order. What was Python or bash: the
+stream (`vs.toolchain.records/linkstream`, in-process), the serving table (`vs.toolchain.serving/table`, in-process), the
+seals (`vs.toolchain.seal` over the module's own `symtab -` image), the sha256 tool (the front's `file-sha`), `wasmtime
+compile` (the image's native build), cp / mv / rm (the WASI arms). Every kernel port, mesh included, comes from its
+records through `kernel-assemble.vs` (a port with none stops the link, named). The toolchain programs (wat-port.vs
+`generated`, kernel-assemble.vs, bake.vs `assemble`, dropdel.vs, the template's own `pairlink` and `symtab -`,
+unresolved.vs) are compiled by the front's `vs-tool` (`vs-tool-src` for wat-port.vs, which lives under the kernel) and
+run on the native engine. The one host program besides the engine: `ln -sfn ../.. .work/dev-image/vs`, the layout
+dropdel reads (`<repo>/vs/.dropdel-declared` and the corpus); the runtime has no symlink arm. A failed link exits 3 as
+the bash's does. `test/vs/main_test.vs` (`the-session-image-link`) pins the preflight and the serving table's two
+readers (`fn-type`, `file-sigs`, their expected values the Python's own answers on the same bytes).
+
+**Unit 3, measured** (`aot/out/vs compile twomac.vs -o …`: two defmacros, `twice` and `unless`, used at top level;
+no `VS_CLI_SESSION_IMAGE`, an empty `<cache>/vs-hosts/dev-image`, `VS_COMPILE_CACHE=0`, private caches; the kleg kernel
+leg swapped in for the runs, since the committed `kernel.wasm` ad3b0e7f predates `hm_cur_init`, which program_runtime's
+records import — the bash's link needs the same leg — and the shipped one restored after each; load 11–21 on 4 cores
+shared with other agents' builds):
+
+| step                                                                         | result                                                                                                                                                       | when (ET)            |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| `aot/build` (C launcher, loader, embedder, interpreter)                      | 24 s                                                                                                                                                         | 11:57:12–11:57:36 AM |
+| the front rebuilt from these sources (`vs --help`)                           | 2,815 s — the builder's own native build inside it (982 C files), then the front's compile and its native build                                              | 11:57:36–12:44:31 PM |
+| run 1: the link's stream, in-process                                         | 142 s · **byte-equal to records.py linkstream's** (7,525 modules, all.rec)                                                                                   | 12:44:46–12:47:08 PM |
+| run 1: the template (every tool compiled and natively built cold)            | 1,316 s · **276a6aab6ac3b6ce, byte-equal to the bash probe's template**, its `.names` and its in-process seal byte-equal too                                 | to 1:09 PM           |
+| run 1: the serving table, in-process                                         | 23 s · byte-equal to serving-table.py's                                                                                                                      |                      |
+| run 1: pairlink `:redef` (native)                                            | rc 0, 175 s, `L 18433143 16601 5 9077`                                                                                                                       |                      |
+| run 1: the image's native build (for its `symtab -`)                         | **failed: the disk** — `error writing to /tmp/cchM6P0Q.s: No space left on device` (the volume at 100 %, 3.7 MB free). Not a product defect                  | 1:27:22 PM           |
+| run 2 (my finished-build C dirs and probe scratch freed): **the first link** | **2,104 s** (its own clock) · `byform VALID: 18433143 B sha 8b219f0337910ae1` · dropdel `--verify` 22,656 of 22,656 reachable · arm check rc 0               | from 1:28:52 PM      |
+| … of which                                                                   | stream 192 s · template 79 s (tools warm) · pairlink 200 s · the image's native build (1,121 C files) and its `symtab -` ~1,150 s · the rest the tools' runs |                      |
+| run 2: THE SESSION's compile over it (vs-embed-native) and the program link  | rc 0, the whole compile **2,209 s** · `twomac.out.wasm` 1,560,529 B · `vs-session-renumber: 14 records renumbered (base 0)`                                  | 1:28:52–2:05:41 PM   |
+
+**The bar, against `bin/vs`** (its own cache, `XDG_CACHE_HOME` empty of images; the same program, the same kernel leg):
+
+| step                                                                                                | result                                                                                                                                                                                          | when (ET)          |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| bash run 1: `bin/vs compile` links its own image (`records.py linkstream` + `byform-link` `:redef`) | **stopped by its price guard** at 1,048 s (2× `link-redef`): its template 878 s, its tools compiled cold — this harness's `VS_COMPILE_CACHE=0` reached bake-cut's own `vs compile`s; load 17–20 | 2:05:58–2:23:53 PM |
+| the bash cache warmed (bake-cut's three compiles, the link's four tools), the leak removed          | 451 s                                                                                                                                                                                           | 2:25:14–2:32:45 PM |
+| bash run 2                                                                                          | **stopped by its price guard** again (1,066 s): template 497 s, pairlink 350 s at load 18–20, killed in the seal's VS sha256 of the image                                                       | 2:33:11–2:50:57 PM |
+| bash run 2's pairlink output against the native link's image                                        | **`all.wasm` byte-equal to the native `byform.wasm` (8b219f0337910ae1), its `.names` too**                                                                                                      | 2:49 PM            |
+| its last two steps run as byform-link runs them (`all.wasm symtab -`, the symtab tool's `seal`)     | 139 s · **`all.symtab` byte-equal to the native link's in-process seal**; the three placed in the bash's cache, where its link would put them                                                   | 2:51:19–2:53:38 PM |
+| `bin/vs compile twomac.vs -o …` over it (vs-embed)                                                  | rc 0, 150 s                                                                                                                                                                                     | 2:53:38–2:56:08 PM |
+| **the two modules**                                                                                 | **byte-identical**: 1,560,529 B, sha 8eaa6a1962f4f0b9, `.names` identical, the session's stderr rows equal; the module prints `42`, `two macros`                                                | 2:56 PM            |
+
+So the bar holds on the bytes: the native front's own link makes the image the bash's link makes (byte for byte,
+through pairlink and the seal), and the module compiled over it is bin/vs's. What the bash run did not finish on this
+box is its own price guard's, at a load the ledger's `link-redef` row (524 s) was not measured under; its image was
+already made. **The first link, natively: 2,104 s** at load 18–21, of which the image's native build (~1,150 s) is the
+object THE SESSION loads anyway; with the tools already built and compiled (run 2) the template is 79 s.
+
+**The change's own test, not green here:** `bin/vs test main_test` (2:56:59–3:08:15 PM ET) **WALLED** at its 600 s compile
+bound, `VS-TEST: files=1 pass=0 fail=0 walled=1`, at load 20–31 (the file's header measured its compile at 133–185 s at
+load 6–11). Not re-run at the same load (rule 7). A program with the test's serving assertions was stopped at the
+wind-down before it printed.
+
+**Handoff (wind-down, 3:12 PM ET), the remaining steps:**
+
+1. `vs test main_test` on a quieter box: `the-session-image-link` (the preflight, `ports`, `fn-type`, `file-sigs`;
+   expected values the Python's own) and the file's other deftests.
+2. The `vs-tool-src` names fix runs at the front's next rebuild (any `aot/out/vs` launch rebuilds it: its sources
+   changed); check that a tool's first run then hits vs-aot's cache (one `--build` per tool, not two).
+3. A bash `macro_image_link` end to end on a box where its price guard holds (`link-redef` 524 s): both runs here
+   stopped at 1,048 s (2x the row) at load 17–20; the image they made up to the stop is byte-equal to the native one.
+4. CP19 (the landing) carries this branch's corpus change: `vs.wasm.encode`'s two ops, its three changed records, and
+   the 82 `vs.kernel.wasm.mesh` records re-minted by `kernel-records` over the landed builder (their minter now is
+   the probe builder 03c9f59e414cb1e0). The committed `kernel.wasm` (ad3b0e7f) predates `hm_cur_init`; until the
+   landing's kernel rebuild, every link of these records (bash or native) needs the kleg leg (cc4bbbed) swapped in.
+5. `toolchain/serving-table.py` stays while bake-cut calls it; bake-cut's call can move to `serving-table.vs`.
+
+**A defect found and fixed at the producer** (`vs-tool-src`, src/vs/main/build.vs): a tool's compile validated it
+with its `.names` beside it — vs-aot keys such a module on both (`names:<sha256>`) — and the tool cache then dropped
+the names, so its first run built the whole module again, unnamed. MEASURED in run 1 (the `vs-aot --build` processes, watched): wat-port.wasm,
+kernel-assemble.wasm, bake.wasm and dropdel.wasm each natively built twice (bake: 12:59–1:02 PM as `bake-<key>.<n>.wasm`,
+then 1:03–1:06 PM as `bake-<key>.wasm`). The
+names now move with the module. Read from vs-aot's key code (vs-aot.c native_object); not yet run (the front's
+rebuild is the next launch's).
+
+## `vs inspect` without Python: the host in VS (`inspect/launch.vs`) — written, compiled; the A/B against launch.py NOT run (handoff) (12:54 PM–3:11 PM ET, 2026-11-24)
+
+Branch `native-mesh`. This unit was stopped at the coordinator's wind-down. What is done is measured below; the bar (the
+HTTP answers diffed against launch.py's) is **not met**, and the steps that remain are at the end.
+
+**Written:**
+
+- **`inspect/launch.vs`** (`vs-inspect-launch`): launch.py's host in VS, on `vs-aot --host --inherit-env --dir /::/
+  launch.wasm <vsroot> <dashboard.wasm> [port] [--open]`. It does what launch.py does, in the same order:
+  - starts `bb net:local --no-open --no-build --port P --threads 3` in eve's tree (VS_INSPECT_EVE, else `<vsroot>/../eve`)
+    through the bridge's proc family, P being the first of five consecutive free ports (net-listen probes);
+  - reads its ready line, domain and API key with launch.py's patterns, polling with `timer-wait` 200 ms for up to
+    600 s;
+  - serves `/`, `/index.html`, `/api/topology`, `/api/store`, `/api/broker-log`, `POST /api/eval` and `POST /api/job`,
+    with launch.py's own-page checks (403), answers (400, 404) and key order. The JSON is written as json.dumps writes
+    it: an ordered emitter over vs.browser.serve's `py-str`, and an ordered reader for `/health` and the POST bodies;
+  - hands every other request to the browser host's server.
+
+  pids and liveness are read from `/proc` (bb's own pid is the host's child named `bb`). The two subprocesses get
+  launch.py's 120 s bound from coreutils `timeout`, whose exit 124 is launch.py's timeout answer. Its docstring names
+  every difference from launch.py:
+  - one request is answered at a time;
+  - the network's stdout and stderr go to two files, so the log lists stdout's lines before stderr's;
+  - the network is not its own process group;
+  - the host does not notice the network exiting;
+  - a `/health` fetch has no 1.5 s bound;
+  - `started` and `uptime_s` are written from millisecond clocks;
+  - the server node names `vs/inspect/launch.vs`.
+
+  The embedded bb program's lines are indented (bb ignores the whitespace): unindented, its column-0 `(` lines were
+  the suspect for the compile failure below, which turned out to be the library order.
+- **`src/vs/browser/serve.vs`** (`vs.browser.serve`): serve.vs as a library, so launch.vs composes its `handler` the
+  way launch.py subclassed serve.py's Handler. `with-isolation` and `open-page!` are now public.
+  `term/hosts/browser/serve.vs` is its three-line program, with the same command line.
+  **Defect found and fixed:** as a library it is composed _before_ THE JAVA PRELUDE's `java/lang/System.vs` (it
+  followed it as a program). Its `System/getenv` then failed the compile: `X 2 0 2257 No such namespace: System`, 3 runs,
+  1:26–1:33 PM ET; `vs compile --print-sources` shows the order. It now requires `[java.lang.System :as System]`.
+- **vs.main**: `vs inspect` is planned as work (`{:do :inspect}`), no longer THE WAIT, and `test/vs/main_test.vs` moves
+  it to the-work. `vs.main.run/inspect-run` does what cli_inspect does:
+  - checks bb on PATH (exit 4, the bash's text);
+  - compiles `inspect/dashboard.vs` and `inspect/launch.vs` into `<XDG cache>/vs-edit` (`edit-compile`: keyed by the
+    source, the builder, the core, VS_FRONT and the lib_chain sources);
+  - runs the host on the native launcher with VS_BIN set to the native `vs` unless already set.
+
+  The dashboard is compiled with **VS_EVE_STREAM=0**: it composes the vendored eve, which the bash serves through THE
+  SERVED STREAM (Python); natively compile-here refuses that, exit 69 (measured 12:54:15–12:54:56 PM ET).
+
+**Measured** (this box, private VS_AOT_CACHE / XDG_CACHE_HOME / TMPDIR under `.work/ab`):
+
+| step                                                                                      | result                                                                                                                                                                                                                                                       | ET, 2026-11-24                      |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| `aot/out/vs compile inspect/launch.vs`                                                    | rc 0, 443 s, then 220 s after the fixes; the link names one unresolved callee, `vs.core/prog-h-lines-source` in `vs.interop/line-source`, which launch.vs does not call (its own `str/split-lines` call, which also reached it, was replaced)                | 1:33:39–1:41:02, 1:41:35–1:45:15 PM |
+| native `vs inspect`, the dashboard with the stream off, no session image                  | refused: `no macro image for THE SESSION … the native front does not link one` (the session-image gap recorded below)                                                                                                                                        | 12:55:25–12:57:10 PM                |
+| the same with VS_CLI_SESSION_IMAGE = the C4 `:redef` dev image (726e80500e27dbad, copied) | the image's native object (1,121 C files) failed in cc: **ENOSPC**, the box's disk at 99 % (907 MB free) from other jobs; my failed build was deleted                                                                                                        | 12:59:25–1:25:36 PM                 |
+| `bin/vs inspect` (the reference), cold cache                                              | also fails: eve's records make no stream (`4762 link-flavored fn modules … re-mint with toolchain/eve-mint`), and the macro image's link fails in bake-cut's template: `bake: kernel.hm_cur_init not a kernel export` — a defect at this pin, not fixed here | 1:45:28–1:58:53 PM                  |
+| `bin/vs inspect` with VS_CLI_SESSION_IMAGE = the dev image                                | the dashboard compile was still running after 86 min (windowed, load 15–18), and was stopped at the wind-down                                                                                                                                                | 1:45 PM start; stopped 3:11 PM      |
+
+**Handoff: what remains, in order.**
+
+1. A dashboard.wasm: `bin/vs inspect` with `VS_CLI_SESSION_IMAGE=<a :redef dev image>` (its compile is over 86 min at
+   load 15+), or fix one of the two pin defects above (the eve stream's link-flavored records, or bake's missing
+   `kernel.hm_cur_init` export) so the reference compiles from a cold cache.
+2. The A/B on the same input: start `python3 inspect/launch.py <dashboard.wasm> P1` and
+   `vs-aot --host --inherit-env --dir /::/ <launch.wasm> <vsroot> <dashboard.wasm> P2` in turn (VS_INSPECT_EVE=/home/user/eve,
+   the same VS_BIN), probe each route launch.py serves (`.work/ab/probe2.sh` in this worktree: 18 requests — the page,
+   /index.html, /program.wasm, dom.js, worker.js, a missing file, the three GET /api routes, an unknown /api route, a
+   foreign Host, POST /api/eval good / not-JSON / foreign Origin, POST /api/job bad x / x=7, an unknown POST, DELETE),
+   normalise the per-run values (ports, pid, domain, API key, uptime_s, started, ms, Server/Date headers — the last two
+   serve.vs's named difference) and diff. launch.vs is not yet run end to end: its first run is that A/B.
+3. Natively, `vs inspect` needs the dashboard compiled: today that means a session image (the session-image unit's
+   link half) or THE SERVED STREAM's port; either unblocks inspect-run unchanged. On a box with disk to spare,
+   `VS_CLI_SESSION_IMAGE` plus the image's native build (about 1 GB of C and objects) is the measured path.
+
+launch.py and serve.py are not deleted: launch.py is the bash's `vs inspect` host and the A/B's reference.
+
+## `vs mesh` on the native embedder: `vs-embed-native mesh`, and vs.main's mesh host points at it (11:21 AM–12:52 PM ET, 2026-11-24)
+
+Branch `native-mesh` (from `7de190a6ca`). The `vs mesh` section further down left the mesh host on wasmtime: `vs mesh` and THE DEFAULT MESH
+ran `term/hosts/c/vs-embed mesh`, because vs-embed-native had no mesh mode. Now it has one, and vs.main runs it:
+
+- **`vs-embed-native mesh <module.threads.wasm> [--workers N] [--no-alloc-id] [-- args…]`**
+  (`spike/chicory-selfhost/aot/vs-embed-native-mesh.c`, included by vs-embed-native.c; `main` dispatches on the verb).
+  It follows term/hosts/c/mesh.c step for step, with wasmtime replaced by the module runtime the embedder's session
+  already runs on. There is one shared memory, sized from the sidecar's `mem_initial`/`mem_maximum` and grown to hold
+  the TCB. There is one native object, `vs-aot --build <module>`: the launcher's cache law, with the `.threads.names`
+  beside it joining the key. Its build lines are shown only if it fails. There are N+1 OS threads. Each thread
+  instantiates the module over that memory with `instantiate_with` and runs the init and the start function, as a
+  wasmtime instantiation does. The spawn/xcall workers use the same thread state, protected calls (`pcall`), trap
+  causes and fault handler. Each thread then stamps its ids (`vs_mesh_set_worker_id`, then the sidecar's setters), and
+  the threads meet at READY and GO. Main calls `vs_thread_init(N)` and `_start`; each worker calls
+  `vs_worker_loop(tcb, w)`. After main ends, the host calls `vs_mesh_shutdown`, waits up to 2 s for the workers, and
+  exits with main's code. Carried over as they are: THE EVE-MMAP DOORBELL (ops 10/4/12/11, on unless VS_MESH_MMAP=0),
+  THE BOOT SNAPSHOT (a module that exports vs_boot/vs_run/vs_restore), VS_MESH_PRECOMPILE_ONLY, VS_MESH_STATS and
+  VS_MESH_THP. Their store is `~/.cache/vs-hosts/vs-embed-native-mesh` (or VS_MESH_CWASM_DIR), keyed by the module's
+  sha256, which is memoised by dev, inode, size and mtime as mesh.c does. Not carried: `--cache-entry` (THE MESH RUN
+  CACHE's hit test, which execs the bash leg on a miss) is refused with its name, and VS_MESH_PROFILER is wasmtime's
+  JIT perf map.
+- **vs.main** (`src/vs/main/run.vs`): `mesh-host-argv`'s default host `embed` is now
+  `<aot>/out/vs-embed-native mesh …`. `--host wasmtime` is term/hosts/c/vs-embed, the old default, still built by
+  `embed-build!` when it is stale. `--host node` is unchanged. If the native embedder is absent, `vs mesh` exits 4 with
+  its name, and THE DEFAULT MESH runs on one thread and says so. `test/vs/main_hosts_test.vs`'s embed pin is updated to
+  the new argv.
+
+**On the embedders directly** (bin/vs compiled with VS_LINK_MESH=1; `mh.vs` prints the sum of a `pmap` over
+`(range 100)`, its arguments and a line on stderr; `mt.vs` prints a line, then recurses without bound):
+
+| run (`--workers 2 -- a --b`)                  | vs-embed (wasmtime)                                 | vs-embed-native                                           | compared                                                                                                              |
+| --------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `mh.threads.wasm`, first                      | rc 0, 2.73 s (its `.cwasm` compiled)                | rc 0, 34.26 s (the native object built: `vs-aot --build`) | stdout (`sum 328350`, `args [a --b]`), stderr (`to stderr`) and rc **equal**                                          |
+| `mt.threads.wasm`, first                      | rc 134, 3.11 s                                      | rc 134, 54.82 s (built)                                   | stdout (`before`) and rc **equal**; stderr not (below)                                                                |
+| `mh.threads.wasm`, 7 warm runs, alternating   | 40.0–59.3 ms, median 48.5                           | 53.5–108.2 ms, median 58.3                                | 11:33:01–11:33:02 AM ET, load 9.8                                                                                     |
+| the same, VS_MESH_STATS=1 (ms from the start) | module 2.9 · ready 6.9 · main ends 73.8 · exit 74.1 | module 65.2 · ready 71.1 · main ends 98.2 · exit 98.4     | the program's run (ready → main ends): **native 27.0 ms, wasmtime 66.9 ms**; the native front cost is the module step |
+
+The native module step is `vs-aot --build`'s cache hit, 19.9–27.9 ms measured alone (it hashes the toolchain's inputs
+and the module on every call), plus the dlopen and binding of the program's object. wasmtime maps its `.cwasm` in
+2.9 ms. Nothing memoises the native object's path past vs-aot: such a memo would outlive a change to the toolchain id's
+inputs that vs-aot itself would notice.
+
+**The trap's text differs:** wasmtime stops ``mt`` at its 64 MiB wasm stack: ``call stack exhausted``, after a 19-frame
+``wasm backtrace`` (1,082 B). Natively, the guest thread's stack is 1 GiB (VS_LOAD_STACK_MB), so the program reaches a
+wasm ``unreachable`` first: ``vs-mesh: crash: main trapped: wasm trap: wasm \``unreachable\` instruction executed``. Both
+exit 134. With no backtrace in the native text, vs.main's ``trap-frames``reads nothing, so it adds nothing. This is the
+native engine's own gap, the one the``vs run`` section records (``vs-load: trap: unreachable` on one thread). It is not
+the mesh's.
+
+`aot/out/embed-ab --cold` (wasm-tools 1.263.0, `/home/user/valuescript/term/hosts/c/vs-embed`): **ROWS MATCH**,
+11:33:20–11:33:26 AM ET.
+
+**A/B through `aot/out/vs`** against `bin/vs`. Settings: VSROOT unset, a private VS_AOT_CACHE, XDG_CACHE_HOME and
+TMPDIR under `.work/ab`, VS_COMPILE_CACHE=0, VS_LIB_STREAM=0 and VS_MESH_RUN_CACHE=0, so the bash takes the slow path,
+as the native front always does. The box has 4 CPUs.
+
+The launcher rebuilt the front from the committed seed in 18 min 10 s (12:04:15–12:22:25 PM ET, load up to 27.9: two
+other agents' builds were running). The first attempt, started at 11:33 AM ET, was stopped at its 30-minute background
+bound before the front was published. That front also carries the next section's vs.main change (`vs inspect`), since
+the launcher compiles the tree's sources; the mesh code it runs is this commit's.
+
+| argv                              | bash                                           | native                                        | compared                                                                                                                                   | ended (ET), load |
+| --------------------------------- | ---------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
+| `mesh mh.vs --workers 2 -- a --b` | rc 0, 215.7 s (first: the bash built vs-embed) | rc 0, 259.1 s (first: builder, core, program) | stdout and rc **equal**; stderr equal except the bash's 5 lines building `term/hosts/c/vs-embed` (its first use in this worktree)          | 12:30:20, 21.1   |
+| `run mh.vs a --b` (default mesh)  | rc **1**, 8.6 s                                | rc 0, 6.5 s                                   | stdout equal; stderr equal except the bash's two lines after the program: `line 4466: $!: unbound variable`, `line 1: t: unbound variable` | 12:30:35, 22.4   |
+| `run mt.vs` (default mesh)        | rc **1**, 10.0 s                               | rc 134, 112.7 s (first: its objects built)    | stdout (`before`) equal; stderr: the trap text as above (the native line against wasmtime's backtrace), then the bash's same two lines     | 12:32:38, 22.4   |
+
+The bash's rc 1 is the frozen-script defect recorded in the section below (scripts/vs-wasm-leg:4466, `wait $!` under
+`set -u`). It was re-derived here on the same lines: the program's own answer is rc 0 for `mh` and 134 for `mt`, which
+is what the native front exits with. The comparison is against the program's own output and exit code.
+
+`vs test -v main_hosts_test` through `aot/out/vs` (its mesh pin: the embed host's argv) WALLED twice at the runner's 180 s compile bound (12:32:51–12:36:12 and 12:36:32–12:39:55 PM ET, load 19–22). The same file compiled by `aot/out/vs compile` with no bound took 738 s (12:40:05–12:52:23 PM ET, load 15–20), and its module, run by `vs-aot`, answered **9 passed, 0 failed** (12:52:24 PM ET). The bound was left as it is.
+
+## C7's gates — the speed gate PASS; the native whole suite not run (wind-down); three producer fixes (10:17 AM–3:45 PM ET, 2026-11-24)
+
+Branch `native-c7` (spike `6843e538c5`, then `6bd5a52e26` merged at 10:35 AM ET: ABI 5 — every native figure below is
+ABI 5 in a fresh private cache unless named). This box: 4 cores shared with other agents' builds; one-minute load
+1.7–27 across the day, each row gives its window. Both sides with VSROOT unset; native: a private `VS_AOT_CACHE`,
+`XDG_CACHE_HOME`, `TMPDIR`; wasmtime: its own private `XDG_CACHE_HOME`, `TMPDIR`; both with `VS_CLI_SESSION_IMAGE` a copy
+of the `:redef` dev image 726e80500e27dbad. wasmtime 45.0.1; `aot/out/build` from this tree. No default was flipped.
+
+**The gate table** (C7's bar, BUILD-CUTOVER §5: "native warm ≥ wasmtime warm on the speed gate; every §4 gate green"):
+
+| gate                                                   | bar                                                                               | measured                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | verdict                                                  | receipt (this commit's `c7-receipts/` unless named)                                 |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 1. the whole suite, `vs test -v --jobs 3`, both fronts | every file's verdict equal on both, or re-derived alone on both; both legs        | **wasmtime side: all 745 files**, in three runs (the first capped at the harness's 2 h: 388 files 11:02 AM–1:02 PM ET; the rest by exact patterns, `--list`-checked to the file: 173 files 1:03–2:34 PM, 184 files 2:34–3:41 PM ET): PASS 411 · FAIL 42 · WALLED 292, of which 278 are compile timeouts (rc 124; 257 at the default 60 s bound, the rest at their files' own markers; load 13–27). **Native side: not run** (wind-down). Legs: eval-parity **native PASS** (rows 334 · same 256 · listed 78 · diff 0, 4,658 s, 11:53 AM–1:10 PM); wasmtime rows 334 · same 255 · listed 78 · diff 1 (5,823 s, 1:11–2:48 PM) — the one DIFF (`bit-or e`: `attach-sourcemap: write-file: cannot write …`) re-derived alone twice at 2:50 PM: `14`, rc 0, the bank's; up1-smoke: FAIL by construction on both, `test/up1-conformance` is absent from this tree (the leg reads `<vsroot>/../test/up1-conformance/run`) | **NOT RUN** (the native half)                            | `suite-w.log`, `suite-w2a.log`, `suite-w2b.log`, `ep-native.log`, `ep-wasmtime.log` |
+| 2. speed: native warm ≥ wasmtime warm                  | `toolchain/speed-gate`'s probe and input, fastest of 3, native ≤ wasmtime × 1.034 | the probe (`toolchain/speed-probe.vs`, compiled once by `bin/vs`, 1,608,289 B) over the gate's 1,000,000 B: `wasmtime run` (cache warm) 6.125 · 6.237 · 5.699 s; `vs-aot` (object built: 21.3 s, 115 of 528 C files) 4.335 · 4.352 · 4.912 s, alternating, 10:56:51–10:57:35 AM, load 5.3–5.9; every digest the input's. **Fastest: native 4.335 s, wasmtime 5.699 s, ratio 0.76.** At ABI 4 before the merge: 5.230 against 6.553 s                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | **PASS**                                                 | `speed-gate.log`                                                                    |
+| 3a. fresh start, cached                                | the image's first `_start`, `t-fresh` 0.823 s (`count three.vs`)                  | through the commands, 5 rounds alternating (10:55:56 AM, load 6.2–6.4): `aot/out/vs count three.vs` 0.641–0.850 s (median 0.760), `bin/vs count three.vs` 0.694–0.805 (median 0.766), both print `3`; the engine alone (10:56:10 AM): `vs-aot valuescript.wasm count` 0.331–0.550 s (median 0.375), `wasmtime run` 0.615–0.709 (median 0.659)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | **PASS** (at par through the command)                    | this section                                                                        |
+| 3b. fresh start, uncached                              | the same, from empty caches                                                       | `aot/out/vs count three.vs` from an empty `VS_AOT_CACHE`: **1,008.7 s** (10:37:54–10:54:43 AM, load 6.2–7.6: the front rebuilt from its seed — the builder's native build, the seed's compile of the front, the front's native build); the wasmtime builder from nothing (`wasmtime run -C cache=n … count three.vs`): 26.4 and 27.1 s (10:54:51 AM, load 6.9–7.1)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | **FAIL** (37×)                                           | this section                                                                        |
+| 4. procedure current                                   | CURRENT                                                                           | `PROCEDURE CURRENT` (10:22 AM)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | PASS                                                     | `gates4.log`                                                                        |
+| 4. records one lineage                                 | `stale 0 · doubled 0`                                                             | `definitions 15311 · stale 0 · doubled 0` (10:22 AM)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | PASS                                                     | `gates4.log`                                                                        |
+| 4. records byte-identical (fixed-point)                | `equal` = all                                                                     | not run (C4's harvest byte-identity stands: STATUS "C4")                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | NOT RUN                                                  |                                                                                     |
+| 4. artifact freshness                                  | FRESH                                                                             | exit 2: `no vs/src/vs/kernel/wasm/vs1.manifest.json at HEAD` — the frozen pair's manifest is gone since (A)(ii); §4: "must learn to read a manifest image — new". Engine-independent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | FAIL (standing; not native)                              | `gates4.log`                                                                        |
+| 4. price rows                                          | `CHECK-PRICES: OK`                                                                | `python3 -I scripts/check-prices`: FileNotFoundError on `<repo>/../CLAUDE.md` — it reads the parent's root files, absent in this standalone layout. Engine-independent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | FAIL (standing; not native)                              | this section                                                                        |
+| 4. unresolved callees                                  | 0 UNRESOLVED, 0 STALE                                                             | `sites=1102 names=49 allowed=1084 stale=0 -> 1 UNRESOLVED` (`vs.analyzer-scope/char-code-at-0` ×18) on the shipped builder. Engine-independent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | FAIL (standing; not native)                              | `gates4.log`                                                                        |
+| 4. the arm check                                       | `unresolved arms` clean inside `byform-link`                                      | not run: no link in a C7 gate run                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | NOT RUN                                                  |                                                                                     |
+| 4. named tests                                         | the 14 CP18 names PASS on the new path                                            | inside gate 1: wasmtime side in its logs; native side not run                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | NOT RUN (native)                                         |                                                                                     |
+| 4. native ≡ wasmtime                                   | same stdout and exit code for every module the corpus tests compile               | gate 1's native half (not run). THE TRAP REPORT: decided **not counted** — §4 reads stdout and exit code; wasmtime's backtrace is stderr; the test verdict that reads a trap's innermost frame is gate 1's per-file diff (vs.main.test reruns a trapping file natively with `--names`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | NOT RUN                                                  |                                                                                     |
+| 4. hooks                                               | `check-wasm-ratchet`, `check-js`, `check-import-dag` OK                           | `check-wasm-ratchet OK: 0 JavaScript files and 0 __vs_* bridges`; `CHECK-JS: js-files=85 all admitted -> OK`; `check-import-dag` after `scripts/dsl-port-gate` (`DSL-PORT: 6/6 emitted`, 2:49–3:17 PM, load ~25): `-> FAILED (DOC UNRESOLVED)`, upward 0 — 10 UNRESOLVED, the kernel ports' emitted WATs importing `tally_*` / `hm_cur_*` that the shipped `kernel.wasm` does not export (the unlanded kernel of tatwd_d3_bars, STATUS below: CP19). Engine-independent                                                                                                                                                                                                                                                                                                                                                                                                                                            | ratchet, js PASS; import-dag FAIL (standing; not native) | `gates4.log`, `dslport.log`, `importdag2.log`                                       |
+
+The receipts' logs are committed at `docs/chicory-selfhost/c7-receipts/` (the wasmtime verdicts are the next run's
+baseline). Times are ET; loads are one-minute averages read at the row's start and end.
+
+**Fixed on the way** (each its own commit, with its receipt):
+
+- `2258ae88cf` — **warm `vs run` runs native.** (1) `vs.main/env-names` lacked `VS_RUN_ENGINE`, `VS_PROMOTE` and
+  `VS_INTERP`, which vs.main.build reads: `VS_RUN_ENGINE=native vs run` ran vs-interp (strace). (2) On the interpreter
+  tier a module whose native object was built still ran interpreted from its start; the probe's loop is one invocation
+  (no on-stack replacement), so every warm `vs run` spent 5.4 s of 10.5 s in vs-interp. `vs-aot --built <m>` (new:
+  tier 1's answer, nothing built) decides; a built module runs native.
+- `98fc50c012` — **vs-aot keeps emitted C once per text** (`<cache>/.c-text`, hard links): ten cached modules held
+  718,371,419 B of C, 131,967,923 B unique; a test module's C is 27–70 MB beside its 11 MB object, so a native whole suite
+  would not fit this box's 12–13 GB free.
+- `db5211aa29` — **the native eval-parity leg checks the native command** (`VS_EVAL_PARITY_VS`): it drove `bin/vs`
+  under both fronts.
+
+**Measured, not fixed — warm `vs run` end to end** (not the speed gate's definition, which times the module): the probe
+through the commands, 11:11 AM ET at load 8–10, `aot/out/vs run` 9.9–11.0 s against `bin/vs run` 5.9–7.0 s. Where the
+native one goes (strace, after `2258ae88cf`): the front's start to its compile 1.4–2.1 s; the compile on every run
+(windowed compile, link, source map) ≈ 2.7 s; the module 4.9 s on its native object. `bin/vs run`'s warm path is THE
+MESH RUN CACHE (no compile; §5a group 6, not in the native front, which says so on stderr: `vs: no mesh host in the
+native front (§5a group 6): running on one thread`).
+
+**Handoff — the remaining C7 gate steps, in order:**
+
+1. **The native whole suite**, in the four chunks the harness's 2 h cap allows (each `--list`-checked on both fronts to
+   the same files: 210 · 201 · 150 · 184 = 745), one at a time, never beside a wasmtime suite:
+   `env -u VSROOT VS_AOT_CACHE=<private> XDG_CACHE_HOME=<private> TMPDIR=<private> VS_CLI_SESSION_IMAGE=<copy of
+   726e80500e27dbad> aot/out/vs test -v --jobs 3 <patterns>` with the patterns
+   `'/test/(cljs|core-census|veil|src-editing|reader-analyzer|perf|memstat)/' '/test/vs/[^/]+/' '/test/vs/[a-c][^/]*$'`,
+   then `'/test/vs/[d-l][^/]*$'`, `'/test/vs/[m-q][^/]*$'`, `'/test/vs/[r-z][^/]*$'`. The private cache needs about
+   1 GB a hundred modules' objects (11 MB each) plus the shared C text; watch `df`.
+2. **Diff the per-file verdicts** against `c7-receipts/suite-w*.log` (the path after the verdict word is the key).
+   Every differing file: re-derive alone on both (`vs test -v '<its path>$'`), then fix its producer.
+3. **The load-bound walls:** 278 of the wasmtime side's verdicts are `WALLED(compile rc 124: …)` (257 at 60 s) at
+   load 13–27 — the box, not the engine. Rerun that set on both fronts at a quiet hour (or both with one equal
+   `VS_TEST_TIMEOUT`) before reading any of them as a product verdict.
+4. **3b, uncached start:** 1,008.7 s is the front rebuilt from its seed on an empty cache. It closes with the front's and
+   the builder's objects shipped or fetched by key (BUILD-CUTOVER §5b P0), not inside C7's lane; measure again then.
+5. **The warm `vs run` gap** (above): a run cache in the native front (the mesh run cache's port, §5a group 6) and the
+   front's own start.
+6. The standing tree gates (freshness, prices, unresolved callees) fail the same on any engine; they are not C7's to
+   flip, but §4 says "every gate green".
 
 ## ModC and the interpreter tier: multi-value — `multi` on every tier, aot/test/run 162 passed, 0 failed (10:29–10:31 AM ET, 2026-11-24)
 
@@ -145,6 +500,9 @@ core, the launcher, the lib_chain sources). eve's network itself stays bb (eve's
 ported here; the A/B it would take is the endpoints' answers against launch.py's over one `bb net:local`.
 
 ## The session image when none is given: the link half is not finished in .vs — what is missing, measured (10:20–10:30 AM ET, 2026-11-24)
+
+**Closed 2026-11-24, 3:00 PM ET** by the section at the top ("The session image linked natively"): encode.vs's two ops,
+the mesh records, the serving table in .vs and vs.main.seslink — the front links the image itself.
 
 Branch `native-front` (from `6843e538c5`). With no `VS_CLI_SESSION_IMAGE` and no image in the box cache, vs.main's
 compile-session still exits 3 where the bash links one (`macro_image_link`: `records.py linkstream` +

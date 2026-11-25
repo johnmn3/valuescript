@@ -15,7 +15,9 @@
             [vs.main.fs :as fs]
             [vs.main.java :as j]
             [vs.main.read :as rd]
-            [vs.main.test :as t]))
+            [vs.main.seslink :as seslink]
+            [vs.main.test :as t]
+            [vs.toolchain.serving :as serving]))
 
 (def ctx (main/context "" "/" {}))
 
@@ -163,9 +165,24 @@
       (is (= {:err "multi-run stream — out of scope"} (b/session-moves (bytes [5 3 0 5 3]))))
       (is (= {:err "unknown tag 9"} (b/session-moves (bytes [5 3 9])))))))
 
+(deftest the-session-image-link
+  (testing "the native link's preflight: bytes.vs is bake.vs's byte layer (byform-link's cmp over the two sed ranges)"
+    (is (seslink/bytes-layer-equal? ""))
+    (is (= ["boot" "slab-io" "vars" "program-runtime" "closures" "mesh"] seslink/ports)))
+  (testing "THE SERVING TABLE's pieces (serving-table.py fn_type and file_sigs): a module's first function type, and
+            a source's defn heads classified by the head only — `-` plain, `r` one arglist with a bare &, `m` multi"
+    (let [bytes (fn [xs] (apply str (map char xs)))]
+      ;; \0asm v1 · type section: one (i32 i32) -> (i32) · function section: one function of type 0
+      (is (= [2 1] (serving/fn-type (bytes [0 97 115 109 1 0 0 0 1 7 1 96 2 127 127 1 127 3 2 1 0]))))
+      (is (nil? (serving/fn-type (bytes [0 97 115 109 1 0 0 0 1 4 1 96 0 0]))))
+      (is (nil? (serving/fn-type "not a module"))))
+    (is (= {"a" "-" "b" "r" "c" "m" "d" "-" "e" "r" "f" "-"}
+           (serving/file-sigs (str "(defn a [x] x)\n(defn b \"doc\" {:k 1} [x & r] r)\n(defn- c ([x] x) ([x y] y))\n"
+                                   "(def d 1)\n(defn e ([x & ys] ys))\n(defn f [x&y] \"[a & b]\")\n"))))))
+
 (deftest the-wait
   (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
-    (doseq [argv [["edit" fx] ["inspect" "--port" "8000"] []]]
+    (doseq [argv [["edit" fx] []]]
       (let [p (main/plan ctx argv)]
         (is (= 69 (:exit p)) (pr-str argv))
         (is (str/includes? (:err p) "§5a group") (pr-str argv))
@@ -176,6 +193,7 @@
 (deftest the-work
   (testing "the verbs groups 3 and 4 port are planned as work (vs.main.run/execute), not waited on"
     (doseq [[argv w] [[["run" fx] :run] [["mesh" fx] :mesh] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
+                      [["inspect" "--port" "8000"] :inspect]
                       [["compile" fx "--aot"] :compile] [["compile" fx "--print-sources"] :print-sources]
                       [["-e" "1"] :eval-form] [["src" "f.vs"] :src] [["dwarf" fx] :dwarf] [["detranspile" fx] :detranspile]
                       [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]

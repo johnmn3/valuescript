@@ -435,17 +435,23 @@
 
 (defn- embed-dir [ctx] (str (:vsroot ctx) "/term/hosts/c"))
 
+(defn- native-embedder
+  "vs-embed-native, beside the native launcher (aot/build.c builds both)."
+  [ctx]
+  (str (fs/dirname (b/aot ctx)) "/vs-embed-native"))
+
 (defn mesh-host-argv
   "cli_mesh's host run: the threads module `threads` (the mesh link's) on `workers` workers, the program's `args` after
-   `--`. embed (the default) and wasmtime are the C embedder, term/hosts/c/vs-embed mesh — the wasmtime engine through
-   its C library; wasmtime was the Python host vs-mesh, retired (its answers equal the embedder's: wip/ui-hosts'
-   mesh receipts); node is wasm-threads/mesh.mjs."
+   `--`. embed (the default) is the native embedder, vs-embed-native mesh (spike/chicory-selfhost/aot: vs-embed mesh's
+   protocol over the module's native object); wasmtime is the C embedder over wasmtime's C library, term/hosts/c/vs-embed
+   mesh (the bash's embed host; the Python host vs-mesh that named it is retired); node is wasm-threads/mesh.mjs."
   [ctx host threads workers args]
   (let [tail (if (seq args) (into ["--"] args) [])
         w (str workers)]
-    (if (= host "node")
-      (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
-      (into [(str (embed-dir ctx) "/vs-embed") "mesh" threads "--workers" w] tail))))
+    (case host
+      "node" (into ["node" (str (:vsroot ctx) "/wasm-threads/mesh.mjs") threads "--workers" w] tail)
+      "wasmtime" (into [(str (embed-dir ctx) "/vs-embed") "mesh" threads "--workers" w] tail)
+      (into [(native-embedder ctx) "mesh" threads "--workers" w] tail))))
 
 (defn embed-build!
   "term/hosts/c/build --if-stale: true when vs-embed exists and no source beside it (a .c file, `build`) is newer, else
@@ -509,8 +515,12 @@
   (let [host (or (:host options) "embed")
         one (fn [why] (b/errln! ctx (str "vs: " why ": running on one thread")) :fallback)]
     (cond
-      (and (= host "embed") (not (embed-build! ctx)))
-      (if fallback (one "no mesh host here (term/hosts/c/build failed)") (die "mesh: vs-embed did not build (term/hosts/c/build)" 4))
+      (and (= host "embed") (not (fs/file? (native-embedder ctx))))
+      (if fallback
+        (one (str "no mesh host here (" (native-embedder ctx) " is absent: spike/chicory-selfhost/aot/out/build)"))
+        (die (str "mesh: the native embedder is absent (" (native-embedder ctx) "): spike/chicory-selfhost/aot/out/build") 4))
+      (and (= host "wasmtime") (not (embed-build! ctx)))
+      (die "mesh: vs-embed did not build (term/hosts/c/build)" 4)
       :else
       (do
         (when (and (= host "wasmtime") (let [v (env ctx "VS_INLINING")] (and v (not= v "0"))))
@@ -559,6 +569,61 @@
       (let [rc (mesh-run ctx file {:workers w} args true)]
         (when-not (= rc :fallback) rc)))))
 
+;; ── vs inspect (cli_inspect, inspect_program, edit_compile) ──────────────────────────────────────────────────────────
+;; The dashboard (inspect/dashboard.vs) and its host (inspect/launch.vs: launch.py's routes in VS over the browser host's
+;; server vs.browser.serve) compiled into the edit cache, then the host run by the native launcher with the bridge on —
+;; no python3. eve's network itself is bb's (`bb net:local`, eve's own runtime), started by the host.
+
+(defn edit-compile
+  "edit_compile: the program `src` compiled once per key into <cache>/vs-edit as <stem>-<key>.wasm (its .names beside)
+   — the key the SHA-256 of the program, the builder, the core, the running front (VS_FRONT: the bash keyed on its own
+   script) and the sources lib_chain composes in front of it — `say` on stderr while it compiles; its path. A program
+   that does not compile: its compile output on stderr, then `what` named, exit 1."
+  [ctx src stem say what]
+  (let [cache (str (b/cache-home ctx) "/vs-edit")
+        files (concat [src (b/artifact ctx) (b/core ctx)] (when-let [f (env ctx "VS_FRONT")] [f]) (c/lib-chain ctx src))
+        key (.slice (b/sha256-hex (str/join (map (fn [f] (str (or (b/file-sha ctx f) "-") "\n")) files))) 0 16)
+        out (str cache "/" stem "-" key ".wasm")]
+    (if (and (fs/size out) (pos? (fs/size out)))
+      out
+      (do (fs/mkdirs cache)
+          (b/errln! ctx (str say " (once per build) ..."))
+          (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
+                tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
+                r (b/compile-file ctx src {:out tmp :quiet true})]
+            (if (and (= 0 (:exit r)) (fs/file? tmp))
+              (do (fs/rename tmp out)
+                  (when (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names")))
+                  out)
+              (do (b/err! ctx (:log r)) (fs/unlink tmp) (fs/unlink tn) (die what 1))))))))
+
+(defn- on-path? [ctx exe]
+  (some (fn [d] (fs/file? (str d "/" exe))) (remove (fn [d] (= d "")) (str/split (or (env ctx "PATH") "") #":"))))
+
+(defn inspect-run
+  "cli_inspect: bb on PATH, the dashboard and its host compiled (edit-compile), then the host — inspect/launch.vs on
+   the native launcher with the bridge on, `/` preopened: <vsroot> <dashboard.wasm> <port> [--open] — with VS_BIN the
+   native `vs` unless set (the bash set its own bin/vs); the host's exit code."
+  [ctx options]
+  (let [root (:vsroot ctx)
+        dash (str root "/inspect/dashboard.vs")
+        hsrc (str root "/inspect/launch.vs")]
+    (cond
+      (not (on-path? ctx "bb")) (die "inspect: babashka (bb) absent — the local network runs on it (https://babashka.org)" 4)
+      (not (fs/file? dash)) (die (str "inspect: the dashboard's program is absent: " dash) 3)
+      (not (fs/file? hsrc)) (die (str "inspect: the dashboard's host is absent: " hsrc) 3)
+      :else
+      ;; the dashboard composes the vendored eve, which the bash compiles over THE SERVED STREAM (toolchain/served-stream,
+      ;; Python; compile-here refuses it natively): here it is composed from eve's sources, the stream's own off switch
+      (let [wasm (edit-compile (assoc-in ctx [:env "VS_EVE_STREAM"] "0") dash "inspect" "vs inspect: compiling the dashboard"
+                               (str "edit: the editor did not compile (" dash ")"))
+            host (edit-compile ctx hsrc "inspect-host" "vs inspect: compiling the dashboard's host"
+                               (str "inspect: the dashboard's host did not compile (" hsrc ")"))
+            argv (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" host root wasm (or (:port options) "0")]
+                       (if (:no-open options) [] ["--open"]))]
+        (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit
+                                 :env {"VS_BIN" (or (env ctx "VS_BIN") (str (fs/dirname (b/aot ctx)) "/vs"))}}))))))
+
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
    detranspile, dwarf, src; the exit code. A die anywhere below ends it with its message on stderr."
@@ -570,6 +635,7 @@
       :run (or (default-mesh ctx (:file p) (:workers p) (:args p))   ; THE DEFAULT MESH, else one thread
                (:exit (run-program ctx (:file p) :run (:args p) false)))
       :mesh (mesh-run ctx (:file p) (:options p) (:args p) false)
+      :inspect (inspect-run ctx (:options p))
       :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"
                    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))
