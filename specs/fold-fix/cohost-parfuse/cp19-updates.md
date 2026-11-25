@@ -680,9 +680,9 @@ unit 2 (not CP19).
   against rule 12 first, then a change list. After it: the symbol class, the fold lane's handoff patches, CP20's landing.
 - **Blocked:** none. Open: eve_disk_test's known red (LOG "Nov 25, 6:43 AM ET").
 
-## Nov 25, 7:04 AM ET — CP20 unit 3: the pin-leak patch reviewed; one rule-12 question
+## Nov 25, 6:55 AM ET — CP20 unit 3: the pin-leak patch reviewed; one rule-12 question
 
-- **Moved:** `claude/modest-franklin-h788yi` (before this push at `65ff69c829`, git ls-remote). LOG.md entry "Nov 25, 7:04 AM
+- **Moved:** `claude/modest-franklin-h788yi` (before this push at `65ff69c829`, git ls-remote). LOG.md entry "Nov 25, 6:55 AM
   ET" has the review.
 - **Review (read here; the patch's measurements are agent-reported):** `session-trip-unpin.patch` applies clean
   (`git apply --check` rc 0). Rule 12's clauses (a), (b) and (c) hold.

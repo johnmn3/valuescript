@@ -4451,7 +4451,7 @@ The trace, each a fresh compile by `ae806849`, measured here:
   into vs.eve-disk. The producer is between clojure.test's `is` / report path and eve's root read. Not found.
   binary-finish's `flat_io.vs` and `eve.bin` closure lines, asked about at 5:20 AM, are untested here.
 
-## Nov 25, 7:04 AM ET — CP20 unit 3: the session pin-leak patch (`1b6cfea142`, session-trip-unpin.patch) reviewed against rule 12
+## Nov 25, 6:55 AM ET — CP20 unit 3: the session pin-leak patch (`1b6cfea142`, session-trip-unpin.patch) reviewed against rule 12
 
 **What it is** (read here; its measurements are agent-reported, from its commit's 2026-11-24 entry). A trip skips every
 `finally`, so a `swap!` whose fn trips leaves its epoch-ring pin counted. THE SESSION goes on, min-safe sticks, nothing
