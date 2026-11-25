@@ -901,3 +901,13 @@ the literal IS a text, and only the producer can tell (the intern table is conte
 5. (frozen 8:12 PM ET, before the re-encode) `program_runtime.vs` `$irlitstr`: `valueHi` 2 (QTXT) when its leaf is a TXT1
    text; `$w1istr` and `jit_wasm.vs` `-w1istr` escape a 0x01-led kind-4 literal only when `valueHi` is 2 — a symbol
    (QSYM) or a private 0x01 leaf is a name and is never escaped. K1 re-encode, harvest, relink, eve-mint.
+6. (OPEN, recorded 2026-11-25 12:03 AM ET; a generation-1 item, not yet re-derived to its producer) generation 1
+   (`bc30d78d4951ab74`, the `:redef` link of `7c3dc25ec4`'s records) compiling `toolchain/bake.vs` IN-PROCESS (its
+   core is not usable: no manifest names it) writes an invalid module — `the linked module does not validate:
+   function[5089] invoke/d0: type mismatch: expected i32 but nothing on stack` (wasm-validate: `type mismatch in return`
+   at 0x1b3cfe, 0x1b3d30; bake.wasm sha `fccf3fc36b340569`, on every records tree and with `VS_EVE_STREAM=0`). The
+   shipped pair compiles the same file valid both ways (over its core `db0b14243a8fb0cc`, `VS_LINK_CORE=0` in-process
+   `932fe3af250490f1`). Repro: `VALUESCRIPT_PATH=<g1t>/byform.wasm bin/vs compile toolchain/bake.vs`. The function at
+   5089 holds a 13,341-byte body under the `invoke/d0` entry's name (the entries are runtime_abi.vs
+   `invoke-bodies`), so a body or the code section's count is out of step in that emit; the gen-2 link (which bakes with
+   the shipped pair) is unaffected.
