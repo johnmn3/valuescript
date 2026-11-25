@@ -523,3 +523,14 @@ procedure.md §1. Its wall time goes into prices.tsv as a receipt.
   (measured here). It has not yet reached ~3,702, where the first re-mint trapped.
 - **Next:** past atom.cljc f0195 and to the end (about 5:00 AM); then check, bundle, install and validation.
 - **Blocked:** none.
+
+## Nov 25, 5:04 AM ET
+
+- **Moved:** nothing since 4:43 AM. `claude/modest-franklin-h788yi` at `2a606e0600` (git ls-remote). No new coordinator reply.
+- **The second eve re-mint (measured here):** the dump answered (`D 3916`, every request) with **E 0**. The session went
+  past atom.cljc f0195 without the trap, so the first re-mint's trap was a knock-on of E 1080 (the ConcurrentHashMap
+  class file), now fixed. No other producer was needed.
+- **Running:** its post-dump stage (records write, stamps, check), then the bundle and the install.
+- **Next:** check stale 0 and commit the records; install at 0 traps; rest_flavor 40/40; `eve_disk_test`;
+  `binary_disk.vs` under vs-eve-host.
+- **Blocked:** none.
