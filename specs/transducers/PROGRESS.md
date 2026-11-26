@@ -244,3 +244,45 @@ brc_plain.vs is the museum's own file on grok/shape-museum-z).
 - Each step: fast loop only, the change's own tests, records check
   stale 0 · doubled 0, museum proof on one builder, push small. Landings
   via stream 1.
+
+## Step 2 — FINISH THE FUSION QUESTION WHERE IT IS LIVE — design banked 2026-11-26 (before any run)
+
+Question: on multi-stage pipelines over non-materialized sources — where
+traversal itself allocates per stage, the case step 1 explicitly did not
+decide — does the definitional (transduce) spelling beat the as-written
+spelling, and does the analyzer (F6) close the gap on the as-written
+spelling?
+
+Shapes (one computation each, spelled several ways — step 1 method):
+1. c07 map_filter_sum computation: `(->> (range n) (map #(* % %)) (filter
+   even?) (map #(mod % 1000003)) (reduce +))`. NOTE: the museums own
+   transduce_xf probe is a DIFFERENT pipeline (different stages, plus an
+   into/distinct leg) — it is not this computations transduce spelling and
+   cannot answer the question; the pair is built by respelling.
+2. c20 iterate_chain computation: `(->> (iterate lcg 1) (map #(quot %
+   65536)) (filter even?) (take n) (reduce + 0))` — multi-stage over an
+   infinite lazy source.
+
+Arms per shape (one builder c8bc69ea0e1ade17, `bin/vs run` w=1, cwd =
+h2h data dir; hash = sha256 of stdout minus the #museum line, first 16
+hex, must equal the museum probes refs.tsv hash — map_filter_sum
+47c18db64f5c87c8 @s / f7e2dfcc2156d8e1 @m; iterate_chain 0290a96263fea33b
+@s / 0ab1a21c04e57547 @m; allocations/unit primary, ns/unit with load1 as
+information):
+- A0 — as written, VS_F6=0. A1 — as written, default switches.
+- B0 — transduce spelling, VS_F6=0. B1 — transduce spelling, default.
+  (B for shape 1: `(transduce (comp (map #(* % %)) (filter even?) (map
+  #(mod % 1000003))) + 0 (range n))`; for shape 2 the same comp with
+  (take n) as the last stage over the iterate source.)
+- C1 — sequence spelling, default: `(reduce + 0 (sequence (comp ...)
+  source))` (shape 1 as-written reduce has no init; init 0 is the same
+  sum over a non-empty range).
+- A0R — A0 repeated last (repeatability / cache guard, as step 1).
+Sizes: shape 1 s=100000, m=1000000; shape 2 s=20000, m=200000.
+
+Verdict rule: if A1 ~ B1 on both shapes, definitional fusion is a
+measured null even where traversal allocates — closed, no rewrite build
+belongs in the plan. If B1 is materially below A1 on either shape, price
+the differential and name the build it justifies. A1 vs A0 prices what
+the analyzer already does for the written spelling; B0 vs B1 tests
+whether Bs cost is definitional (step 1 found it was, on c01).
