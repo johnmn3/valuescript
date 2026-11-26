@@ -60,7 +60,7 @@ src/java/nio/charset/Charset.vs
 src/java/lang/String.vs
 src/java/lang/StrictMath.vs
 src/java/lang/Math.vs
-src/vs/thread.vs
+src/vs/base/thread.vs
 vendor/eve/adapters/core/vs/src/eve/host.vs
 vendor/eve/src/eve/fast_proto.cljc
 vendor/eve/src/eve/deftype_proto/data.cljc

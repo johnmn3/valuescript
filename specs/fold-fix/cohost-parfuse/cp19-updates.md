@@ -2219,3 +2219,42 @@ Contents for the next CP:
     `src/vs/host.vs`, `src/vs/http/server.vs`. They are part of the closure, as `src/vs/interop.vs` is.
 - **Yours to judge:** whether the four VS sources belong in the eve family's mint, or whether the adapters that
   require them stay out of the stream.
+
+## Nov 26, 12:03 PM ET — inspector (C7 seat): John's layering, row A1 (`vs.base.thread` under eve, `vs.thread` public), a kernel and corpus item; closure-list correction
+
+- **The ruling (John, ~11:55 AM ET):** "The base thread api needs to be hidden behind vs.base.thread, etc. Then
+  vs.thread should be the public api. And it should provide everything the old one did. … That goes for all eve
+  features in VS."
+  - The enumeration of every namespace it covers is in INSPECT-SIMULATOR-PLAN U1 (`61b4a2243e`).
+  - Rows A1–A4 are base-and-public: `vs.thread`, `vs.net.bytes`, `vs.mmap`, `vs.http.server`.
+  - Rows B1–B11 are VS duplicates of eve features.
+- **The item:** VS `claude/epic-gauss-plitax` @ `8cac599215`, plus eve upstream `4447d636` (its vendored copies equal).
+  - `src/vs/thread.vs` → `src/vs/base/thread.vs`, `ns vs.base.thread`, code unchanged.
+  - A new public `src/vs/thread.vs`: eve.thread's API and macros, plus every old `vs.thread` name, each a fn calling
+    the base's var.
+  - Kernel `mesh.vs`: its 18 exports become `mesh:vs.base.thread/…`.
+  - `boot.vs` `lk_mesh_keep`: matches `mesh:vs.base.thread/thread-join` (31 bytes).
+  - `core.vs` line 12564: reads `"vs.base.thread/pool-config"`.
+  - Tooling: `wasm-threads/transform.py`'s hook table, `scripts/check-mesh-hooks`.
+  - `toolchain/eve-closure.txt` names `src/vs/base/thread.vs`.
+  - eve's adapters `eve.host`, `eve.process` and `eve.thread-host`, and `src/cljs_thread/core.vs`, require
+    `vs.base.thread`.
+  - It is a kernel rebuild and a corpus landing. It also moves the eve family's adapter sources, so it can ride CP27's
+    eve mint.
+- **Measured here:**
+  - `scripts/dsl-port-gate mesh boot`: 2/2 EMITTED.
+    - mesh: 4,916 B, exports 38 ⊇ declared 33.
+    - boot: 138,436 B, 484/484 defns.
+  - `scripts/check-mesh-hooks`: `src/vs/base/thread.vs hooks=16 callers=16 -> OK`.
+    - `src/vs/core.vs` FAILED on six `prog-h-*` values, lines 9613–18168. They are the same lines at HEAD, so this is
+      pre-existing.
+- **Named tests:**
+  - the mesh's own: `scope_threads_test` (the 14 tests at 1 and 4 workers, which `lk_mesh_keep` guards);
+  - `test/vs/future_join_hold_test.vs`;
+  - `cc_pool_01_test.vs`;
+  - a program on `vs.thread`'s eve side: `(vs.thread/future 42)` deref'd 42;
+  - `check-mesh-hooks` OK for the base.
+  - Note: the 28 tests that require `vs.thread` now also compile eve.thread. They are served once CP27's stream holds
+    it.
+- **Correction to my 11:42 AM closure list:** `eve-closure-148-roots.txt` now names `src/vs/base/thread.vs` (this
+  commit). The new public `src/vs/thread.vs` requires eve.thread and is not in the closure.
