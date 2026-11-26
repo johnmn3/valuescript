@@ -155,3 +155,8 @@ Blocked: none.
 RED, mine, re-derived and fixed at its producer: the backend init-scope commit kept carried locals into the carry scope while the init scope was still open; the carry scope's lazy frame materializes at its first keep, and tally_keep_set trapped — the probe pair from it (builder 123c457105bd2851) ran the speed gate's probe into unreachable (land: SPEED-GATE UNMEASURED, trace through leg:r.cy). Fix: hold each carried local (r.hs), close the init scope, keep (r.cy), release (r.ls). Both emitters. Rebuilding the probe pair now; the gate is the first check.
 Scope note (so nobody over-reads this unit): it covers a lazy head given as a LOOP INIT. lazy_seq_deep passes its head as a CALL ARGUMENT ((reduce + (take n (counter 0)))) — the caller's scope logs it for the whole call — and seq_combinators keeps mixed alive by design (read again at the end; JVM Clojure holds it too), which is per-element footprint (~2 KB here), zero-heap's problem. Each is its own next unit; I name them after this one's numbers.
 Blocked: none.
+
+## UPDATE — 2026-11-26 16:07 ET — perfb
+Moved (ls-remote verified): perfb/lazy-carry @ 89ff9c5efa — THE INIT SCOPE, handed over (landing mailbox @ 7a25a76e47): in-land gate 1.01 vs 7c781f15; the lazy-head-as-loop-init walk at 41 MB for 400k and 1M (was 242 / 549); 10 loop/scope/lazy test files pass, scope_per_form 31/3 identical on the unmodified pair.
+Running (PB box): THE LAZY-ARG SCOPE probe pair (a core lazy constructor with a call among its arguments runs in its own scope, its answer passing through the close) — then ld2 RSS at 100k/400k/1M, the three museum lazy probes at 1M vs refs.tsv, 17 seq/lazy/scope test files, gate.
+Blocked: none.
