@@ -842,3 +842,13 @@ Moved: binary-finish unchanged at 515e8135dc03 (verified with git ls-remote this
 Running: binary-native item 3 on J, verified firsthand this run — a stream-on compile of eve_disk_test is in its link stage at check (the compile whose unresolved-callee count names the 142 drop point).
 Next: read the stream-on compile's unresolved-callee count and name the drop point; B2/B6 runtime work behind bar (ii).
 Blocked: bar (ii) stands at 6.7x against the within-2x bar.
+## UPDATE — 2026-11-26 05:04 ET — toby
+Moved: no branch moved — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state a32787a6d865); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Keyed-state step (2): the regression battery is DONE on J (step2/battery.log, REGRESS-DONE + BATTERY-DONE, read firsthand) and the museum A/B runs over the six claimed exhibits completed in both arms (scoreboards rendered 04:35, 04:37 and 05:02 ET, step2 logs) — the lane has not yet banked the A/B verdict in its status file, so no rows are claimed here. Local load1 3.12; J load1 3.52.
+Running: keyed-state follow-on museum run on J (fsm47.sh: sizes s, base set, fsm_scan|record_reduce, 1 worker, fsm_scan compile in flight at check). Main-perf queue complete, nothing running; par, fast-lines and zero-heap verdicts banked, nothing running.
+Next: keyed-state bank the museum A/B verdict (hashes against the reference set, allocation counts on the six claimed exhibits), port step (2) to the branch only when both loop exhibits pass, then the fast-lines hunt on main-perf.
+Blocked: none named. No new coordinator REPLY since the 4:12 AM ET reply quoted verbatim in the 04:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 515e8135dc03 (verified with git ls-remote this run); no landing since the 04:21 ET update — §7.4 item 4 stands convicted and fixed at the producer and §5.2 bar (iii) c02 stands met, as reported there.
+Running: binary-native item 3 on J, verified firsthand this run — the stream-on eve_disk_test compile has finished its run (output produced, no unresolved-callee lines in its error log at check) and a session compile of the i3d probe is in its one-time macro-image link; the lane has not yet banked an item-3 verdict in bn.status.md.
+Next: read the item-3 drop-point verdict from the completed compiles and bank it; B2/B6 runtime work behind bar (ii).
+Blocked: bar (ii) stands at 6.7x against the within-2x bar.
