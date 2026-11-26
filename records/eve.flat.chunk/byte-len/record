@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/byte-len
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:3b11c2d4350286fbbfff462f60950518480fba6312ef2de51c6bac44b0ceb8b5 462
+span sha256:b8d39fc8b95c09b4d6f1e25e7cd1b889e1c9ed00425f2772e44845a48e26c00c 484
 module meta meta.wasm sha256:c3a86a818dbd412c9cdfb4c2b68939f18e5d388d36bd22b0b159ac4669094843 1307 kind=0
 module fn fn.wasm sha256:d4d729004967ea45c2c6053f3dc36645bedd3471219265eb8c8737d54c14b20a 497 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/byte-len"

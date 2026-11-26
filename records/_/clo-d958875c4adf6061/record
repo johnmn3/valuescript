@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d958875c4adf6061
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-d958875c4adf6061 clo-d958875c4adf6061.wasm sha256:61c83b0a597ed2f3af30ba9d8bbb5ec045d78b7683d6d1b374bf7c19aed0e03d 644 kind=1 cid=clo-d958875c4adf6061 capc=0 argc=2 arity=66
+leaf clo-d958875c4adf6061 0 "eve.bin/ubyte"
+leaf clo-d958875c4adf6061 1 "vs.core/num-lt"
+leaf clo-d958875c4adf6061 2 "vs.core/num-sub"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

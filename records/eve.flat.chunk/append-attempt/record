@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/append-attempt
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:a86088d0e10d82bf849ef95d2a3c4a227621ee28a046657578113ff1940269a4 627
+span sha256:67a6b3c556d4b865751f33009c0e2262883ed69fd0004d30ddaf343b3fb2bcd2 668
 module meta meta.wasm sha256:d3ad29c10c27e904bca52f35633328aa37431a97361a6c7f2a040adc847d6510 943 kind=0
 module fn fn.wasm sha256:d003ab66f8708f7c3d7e18570ee333ce0680de2ecf9b93ec76bcbe08a58d29bf 623 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/append-attempt"

@@ -1,0 +1,23 @@
+vs-record 1
+name eve.flat.chunk/__form76
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:19f2bbc5467e1158e816535967dfe48e562eeb384327f42a2a8edec1b8c29966 271
+module meta meta.wasm sha256:99102b0254d4279ff9aa85924ca9164ef92756c0d327c6f42ca1d1ff4da8e0c4 801 kind=0
+leaf meta 0 "eve.flat.chunk/col-range"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01col-range"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mn"
+leaf meta 10 "\x01mx"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-faae113ea3fbf0b9
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+module clo-faae113ea3fbf0b9 clo-faae113ea3fbf0b9.wasm sha256:06909532fdafc39d49cdfac371fd47b8241b47dce66ba900460302b830b94cd3 683 kind=1 cid=clo-faae113ea3fbf0b9 capc=0 argc=3 arity=67
+leaf clo-faae113ea3fbf0b9 0 "#eve/bytes \""
+leaf clo-faae113ea3fbf0b9 1 "eve.bin/bin-hex"
+leaf clo-faae113ea3fbf0b9 2 "\""
+leaf clo-faae113ea3fbf0b9 3 "cons"
+leaf clo-faae113ea3fbf0b9 4 "seq-rest"
+leaf clo-faae113ea3fbf0b9 5 "vs.interop/java-str"
+leaf clo-faae113ea3fbf0b9 6 "write"
+leaf clo-faae113ea3fbf0b9 7 "str"
+leaf clo-faae113ea3fbf0b9 8 "vs.interop/invoke"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

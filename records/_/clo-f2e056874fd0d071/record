@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f2e056874fd0d071
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
-span sha256:a6f3cf8adae20ffb22525517eb36290fe523d0982f847983233d80ba86df2e4e 4913
+span sha256:2bb69986670411e69c51b6c03832ae052e77ba378e2b2e488f091b991ab98de0 4926
 module clo-f2e056874fd0d071 clo-f2e056874fd0d071.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-f2e056874fd0d071 capc=1 argc=1 arity=66
 leaf clo-f2e056874fd0d071 0 "eve.codec/value+sio->eve-bytes"
 layout value

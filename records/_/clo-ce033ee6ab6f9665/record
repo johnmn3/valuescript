@@ -1,7 +1,7 @@
 vs-record 1
 name clo-ce033ee6ab6f9665
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-ce033ee6ab6f9665 clo-ce033ee6ab6f9665.wasm sha256:0abeb4da744e25fed70d2a72f2cd656f2dfff23aa57a563adf64477e061069b9 845 kind=1 cid=clo-ce033ee6ab6f9665 capc=0 argc=1 arity=65
 leaf clo-ce033ee6ab6f9665 0 "vs.core/rt-map?"
 leaf clo-ce033ee6ab6f9665 1 "\x02:vs-type"

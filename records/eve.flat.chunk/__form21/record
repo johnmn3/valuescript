@@ -1,20 +1,20 @@
 vs-record 1
 name eve.flat.chunk/__form21
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:578198fefd1a5425d2b54cbdf5e898dd23a4a333dc3f75a2e7ebc0fc2695c191 391
-module meta meta.wasm sha256:bfbec7808f7158dfb088b6e3d092197cf5a15b274c2a86401f4d1b234e0dbb28 882 kind=0
-leaf meta 0 "eve.flat.chunk/fp-key"
+span sha256:43fbc7e276d6db784780fd662d5521534229256de95f025dddfbee2ab0a14cf2 382
+module meta meta.wasm sha256:3b5dd7f2c2bb587873d7c5a797c32d7d3a3f5eb29f162eca3fab397ca1f62f47 1018 kind=0
+leaf meta 0 "eve.flat.chunk/f32->host"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.flat.chunk"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fp-key"
+leaf meta 6 "\x01f32->host"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "A layout fingerprint as a registry / scan key: the long itself."
+leaf meta 9 "An f32 cell as this host's float: a Float on the JVM and bb (fio's f32\x0a   answers it widened to a double, exactly); jank's and glojure's f32 is\x0a   already the value the column always read back."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01fp"
+leaf meta 11 "\x01x"
 leaf meta 12 "\x02:private"
 leaf meta 13 "zipmap"
 leaf meta 14 "list"

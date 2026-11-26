@@ -2,12 +2,14 @@
 clojure.core/merge
 contains?
 distinct
+eve.atom/*request-id*
 eve.atom/u32
 eve.deftype-proto.alloc/OVERFLOW_CLASS_IDX
 eve.deftype-proto.alloc/decode-class-idx
 eve.deftype-proto.alloc/desc-row
 eve.deftype-proto.data/slab-size
 eve.jlog/REC_MAX_BODY
+eve.jlog/RID_BYTES
 eve.slab-io/region-load-i32
 eve.tally/F_PUB
 filterv

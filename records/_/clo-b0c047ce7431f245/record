@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b0c047ce7431f245
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:05288f66048435b086e420c9a773a3717997a7d8ae1917dcf89ebf3bd4274040 675
+span sha256:e0eb33bbeed80a6f8b00699e9eaccc7b47935f5b346078d1f2cf32679e23bb77 934
 module clo-b0c047ce7431f245 clo-b0c047ce7431f245.wasm sha256:7aa1c2bb0543dd9304e663f0d7b54ff31e827c09626a4a41676918a6c6da8527 680 kind=1 cid=clo-b0c047ce7431f245 capc=0 argc=1 arity=65
 leaf clo-b0c047ce7431f245 0 "vs.core/num-bnot"
 leaf clo-b0c047ce7431f245 1 "vs.core/rt-lng-bits"

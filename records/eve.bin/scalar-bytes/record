@@ -1,0 +1,55 @@
+vs-record 1
+name eve.bin/scalar-bytes
+source vendor/eve/src/eve/bin.cljc
+span sha256:80d89dbffbfbb8af431629b81c0033487bb68cbf1c6474d6af2721a5e0cb1fca 598
+module meta meta.wasm sha256:1df04d6132693e20c9d61632c4e0a8d181a234ed68e087488d3fc56b9a782a38 880 kind=0
+module fn fn.wasm sha256:76415cdebe7e3615ca88b452749b6907f5a19a3946fd2df95f4cc6d5f0deaf41 4684 kind=1 arity=65
+leaf meta 0 "eve.bin/scalar-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.bin"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scalar-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Binary b's eve bytes: [EE DB 28][len varint][run] \xe2\x80\x94 its value bytes, key bytes and hash input (FORMAT-V1 \xc2\xa73)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01b"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:vs-lay-1414753326"
+leaf fn 1 "vs.core/rt-slot-ref"
+leaf fn 2 "\x02:n"
+leaf fn 3 "vs.core/rt-field"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "byte-array"
+leaf fn 10 "\x02:c"
+leaf fn 11 "some?"
+leaf fn 12 "eve.bin/host-bytes-type"
+leaf fn 13 "lookup-value"
+leaf fn 14 "vs.interop/type-of"
+leaf fn 15 "identical?"
+leaf fn 16 "\x02:off"
+leaf fn 17 "eve.bin/->bytes"
+leaf fn 18 "vs.core/num-ubyte"
+leaf fn 19 "vs.core/rt-store!"
+leaf fn 20 "vs.core/rt-acc-set"
+leaf fn 21 "aset"
+leaf fn 22 "nth"
+leaf fn 23 "vs.core/rt-scope-open-mark"
+leaf fn 24 "vs.core/num-double"
+leaf fn 25 "aget"
+leaf fn 26 "vs.core/rt-drop-own"
+inline eve.bin/run
+inline eve.bin/varint-len
+inline eve.encoding/arraycopy
+inline eve.encoding/make-bytes
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

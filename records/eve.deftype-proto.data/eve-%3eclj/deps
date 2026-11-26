@@ -4,11 +4,13 @@ char?
 clojure.core/merge
 clojure.core/nth
 deref
+eve.deftype-proto.data/collection-preds
 eve.deftype-proto.data/eve-slab-value?
 eve.deftype-proto.data/flat-of-fn
 eve.deftype-proto.data/seq->host
 eve.deftype-proto.data/unwrap-hook
 ex-info
+get
 identical?
 into
 keyword?
@@ -35,6 +37,7 @@ vs.core/rt-ns-of
 vs.core/rt-setof-own
 vs.core/rt-var-of-fn
 vs.interop/type-of
+vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/expand-by-name

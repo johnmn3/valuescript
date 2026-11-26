@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/pop-flat
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:345eec82d6f9f4fa71715889a4106cf0eaa6825edf59916ac3e24d014c8e5f66 1258
+span sha256:fed4eb52bba47e87c2b51527ebe6cb1b1528cf8ec4d9a1f5ec54eb4c1fa35ac2 1542
 module meta meta.wasm sha256:f7cd4a2e40db5d95a1cf15091e899430c60c6a503f87c71c5b7eb58ee83d1cef 721 kind=0
 module value value.wasm sha256:7f7ced83d203d1a5a903d33d309fc49b6801ba36fadea0ddb1c006c1c9137d1e 475 kind=2
 module meta.1 meta.1.wasm sha256:2dd882f37d55d7e94e2de00a54913a74957a811cf881e09a4e51b99786edf2c5 698 kind=0
-module fn fn.wasm sha256:ccb563ec4dd112a41d1aede5bc362db16ebb2730b7c087be9a6f0f61d7bf51e5 3435 kind=1 arity=65
+module fn fn.wasm sha256:4d101a60faa7711f21385b907eca55c75d7fda326acf290d67fbe92e0de557f3 2592 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/pop-flat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,29 +43,26 @@ leaf fn 6 "\x02:vs-lay--1363630886"
 leaf fn 7 "vs.core/rt-slot-ref"
 leaf fn 8 "\x02:b"
 leaf fn 9 "vs.core/rt-field"
-leaf fn 10 "vs.core/rt-scope-open-mark"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-int"
-leaf fn 13 "vs.core/num-double"
-leaf fn 14 "aget"
-leaf fn 15 "vs.core/num-ulong"
-leaf fn 16 "=="
-leaf fn 17 "eve.flat.chunk/child-offsets-of"
-leaf fn 18 "empty?"
-leaf fn 19 "java.lang.IllegalStateException"
-leaf fn 20 "Can't pop empty vector"
-leaf fn 21 "vs.interop/construct"
-leaf fn 22 "throw-error"
-leaf fn 23 "clo-9451104991d65cec"
-leaf fn 24 "eve.flat.chunk/append-attempt"
-leaf fn 25 "clo-a6464606b77322c5"
-leaf fn 26 "eve.flat.chunk/IFlatHandle--vs-t--rep"
-leaf fn 27 "eve.flat.chunk/scan"
-leaf fn 28 "eve.flat.chunk/build-chunk"
-leaf fn 29 "eve.flat.chunk/open"
-leaf fn 30 "Can't pop empty list"
-leaf fn 31 "clo-228b0efc02c3871a"
-leaf fn 32 "clo-93f1a65a040e2e35"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "binary-ubyte"
+leaf fn 12 "vs.core/num-ulong"
+leaf fn 13 "=="
+leaf fn 14 "eve.flat.chunk/child-offsets-of"
+leaf fn 15 "empty?"
+leaf fn 16 "java.lang.IllegalStateException"
+leaf fn 17 "Can't pop empty vector"
+leaf fn 18 "vs.interop/construct"
+leaf fn 19 "throw-error"
+leaf fn 20 "clo-9451104991d65cec"
+leaf fn 21 "eve.flat.chunk/append-attempt"
+leaf fn 22 "clo-a6464606b77322c5"
+leaf fn 23 "eve.flat.chunk/IFlatHandle--vs-t--rep"
+leaf fn 24 "eve.flat.chunk/scan"
+leaf fn 25 "eve.flat.chunk/build-chunk"
+leaf fn 26 "eve.flat.chunk/open"
+leaf fn 27 "Can't pop empty list"
+leaf fn 28 "clo-87cc69b3dbd783d6"
+leaf fn 29 "clo-93f1a65a040e2e35"
 inline eve.flat.chunk/handle-ctx
 inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack

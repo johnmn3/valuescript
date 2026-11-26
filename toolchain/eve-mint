@@ -72,8 +72,11 @@ out, lst, vs = sys.argv[1:]
 s = importlib.util.spec_from_file_location('records', os.path.join(vs, 'toolchain', 'records.py'))
 R = importlib.util.module_from_spec(s); s.loader.exec_module(R)
 srcs = {l.strip() for l in open(lst) if l.strip()}; gone = 0
+# and every record of an eve source that LEFT the list (a root swapped: the closure took adapters/flat-io/vs in place of
+# portable, 2026-11-25 — the 59 portable records held their names, so write's rehome refused the VS root's 40 units)
 for _ns, _n, d in list(R.all_defs(out)):
-    if R.read_record(d).get('source') in srcs: shutil.rmtree(d); gone += 1
+    s_ = R.read_record(d).get('source') or ''
+    if s_ in srcs or s_.startswith('vendor/eve/'): shutil.rmtree(d); gone += 1
 print(f'eve-mint: {gone} records of the list\'s sources removed from {out} before the write', file=sys.stderr)
 PY2
 python3 "$VS/toolchain/records.py" write "$SES" "$W/rows" "$OUT" "${map[@]}" --forms "--minter=$MINTER" && \

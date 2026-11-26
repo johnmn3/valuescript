@@ -12,6 +12,7 @@ eve.deftype-proto.data/-eve-sio
 eve.deftype-proto.data/-root-header-off
 eve.deftype-proto.data/IBackingArray
 eve.deftype-proto.data/IEveRoot
+eve.deftype-proto.serialize/bin?
 eve.deftype-proto.serialize/coll-writers
 eve.deftype-proto.serialize/flat-embed-fn
 eve.deftype-proto.serialize/presented-backing

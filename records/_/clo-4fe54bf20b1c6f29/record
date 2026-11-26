@@ -1,7 +1,7 @@
 vs-record 1
 name clo-4fe54bf20b1c6f29
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-4fe54bf20b1c6f29 clo-4fe54bf20b1c6f29.wasm sha256:69057be3ca32573bc4149016575401cc80eea8270aaac1997ba14b6e6ec44d41 8551 kind=1 cid=clo-4fe54bf20b1c6f29 capc=0 argc=3 arity=67
 leaf clo-4fe54bf20b1c6f29 0 "\x02:ctx"
 leaf clo-4fe54bf20b1c6f29 1 "vs.core/prog-h-raw-get"

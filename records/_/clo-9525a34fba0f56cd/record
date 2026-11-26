@@ -1,7 +1,7 @@
 vs-record 1
 name clo-9525a34fba0f56cd
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:89c12ab6d4abaa1eea1df1169b0783c2b9ae4a68e63670ebf435afbcb9247cb2 844
+span sha256:490988b38c8a097daca24565f963cbc9411911c6b7989415dd4cb968792ec6ed 868
 module clo-9525a34fba0f56cd clo-9525a34fba0f56cd.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 cid=clo-9525a34fba0f56cd capc=1 argc=0 arity=65
 leaf clo-9525a34fba0f56cd 0 "eve.codec/value->eve-bytes"
 layout value

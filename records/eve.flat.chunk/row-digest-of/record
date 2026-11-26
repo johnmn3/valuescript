@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/row-digest-of
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:81d4d1bf6a28bcf0001ca48ecd38a5d883a3b66427a19a93e3beead32b89ddb1 228
+span sha256:4a1209be67a4cf71841e4280d6dad8208ef6b4795da02da4ce8ac72e8eab6eb9 252
 module meta meta.wasm sha256:87acad069c722fe9536df04ceb8bdad70662a51eac478480a1ab20ef09c625a3 790 kind=0
 module fn fn.wasm sha256:9fe54449105186728cd07454924ca127b157947abbeb7773353611fbc5a1dd5c 595 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/row-digest-of"

@@ -1,10 +1,25 @@
 vs-record 1
 name eve.flat-io/chunk-len
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:974dea68d63fc4b64d7de584ad9c0bee9542c7aaca7cd3ae5021f9d163209153 2565
-order 1000000
-module fn fn.wasm sha256:d4d729004967ea45c2c6053f3dc36645bedd3471219265eb8c8737d54c14b20a 497 kind=1 arity=65
-leaf fn 0 "alength"
-leaf fn 1 "vs.core/num-ulong"
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:339605dcaa955f6187073417ad662223e392fc8fe4b2383962ea721d54254c6a 60
+module meta meta.wasm sha256:e2d1faef95dae249208f688c67f3e853bcaafa6c37d1e2107ba0350ce8321b55 797 kind=0
+module fn fn.wasm sha256:62e6113fc69b703c03ee71ba1993265c68aff33084c60871104cc7289c6f3432 447 kind=1 arity=65
+leaf meta 0 "eve.flat-io/chunk-len"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01chunk-len"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The byte length of chunk c."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01c"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/char-count"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

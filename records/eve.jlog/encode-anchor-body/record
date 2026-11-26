@@ -1,9 +1,10 @@
 vs-record 1
 name eve.jlog/encode-anchor-body
 source vendor/eve/src/eve/jlog.cljc
-span sha256:2c523275a739f7c0f8d81435c1e816f33d268261fbc0ef7b22a7d52fa4f0d705 162
-module meta meta.wasm sha256:a2da1b57f72e093bc8a196fb1e2d777dff176add006bccd2b4b223687cf4c2c7 902 kind=0
-module fn fn.wasm sha256:7a725037ed339e669bec3763b171499a0ab6aa0e3abb092dccac39b015c26589 579 kind=1 arity=65
+span sha256:4500fdc2b49990c8c4ca131f20fe8b04ec1b22ad84cf406a23bb9493c051c1a6 566
+module meta meta.wasm sha256:33f61ee5f0683c25127229d8e0133b048c5814acb450e084f33ec416cf1a5d69 1055 kind=0
+module fn fn.wasm sha256:96418ab0df30dd5f23a13abfaa0cfef3bcd82b67e1e429d6854aba8b41e6b3e9 474 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:b4e014b23a430a16f9d8643fc89c7bb9f6f449d1dc4fb079501659ac5977ed56 1775 kind=1 arity=66
 leaf meta 0 "eve.jlog/encode-anchor-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,18 +14,35 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01encode-anchor-body"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "An ANCHOR body: the whole atom table."
+leaf meta 9 "An ANCHOR body: the whole atom table; with RIDS ({client seq}, at most ANCHOR_RIDS_MAX clients: the highest\x0a   clients kept), the request-id table after it."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01table"
 leaf meta 12 "\x02:tag"
 leaf meta 13 "\x01bytes"
 leaf meta 14 "zipmap"
 leaf meta 15 "with-meta"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "alength"
-leaf fn 1 "eve.jlog/body-writer"
-leaf fn 2 "nth"
+leaf meta 16 "\x01rids"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.jlog/encode-anchor-body"
+leaf fn.1 0 "seq"
+leaf fn.1 1 "eve.jlog/ANCHOR_RIDS_MAX"
+leaf fn.1 2 "lookup-value"
+leaf fn.1 3 "vs.core/num-sub"
+leaf fn.1 4 "key"
+leaf fn.1 5 "comp"
+leaf fn.1 6 "sort-by"
+leaf fn.1 7 "take"
+leaf fn.1 8 "alength"
+leaf fn.1 9 "vs.core/char-count"
+leaf fn.1 10 "vs.core/rt-lng-bits"
+leaf fn.1 11 "vs.core/num-mul"
+leaf fn.1 12 "vs.core/num-add"
+leaf fn.1 13 "eve.jlog/body-writer"
+leaf fn.1 14 "nth"
+leaf fn.1 15 "eve.jlog/RID_TAG"
+leaf fn.1 16 "first"
+leaf fn.1 17 "next"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

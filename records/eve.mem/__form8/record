@@ -1,69 +1,42 @@
 vs-record 1
 name eve.mem/__form8
 source vendor/eve/src/eve/mem.cljc
-span sha256:314ba5876112c3626da98e4effa9d42288bcb499d14d72bf53c1ae5b1e5024b5 1243
-module meta meta.wasm sha256:9b80d03adcb0afa865801a1aa7f822eb87d5dd13a6f594376a50c67019017281 510 kind=0
-module meta.1 meta.1.wasm sha256:0cdd14968e7e84afb9bdce5b606e827e29239b2bbbe4b7a0fbd9c1a2b0073e92 832 kind=0
-module meta.2 meta.2.wasm sha256:1c4de20c5cf2d767f2063d249e032347cc14dc01d6c82e33592c58a574182810 817 kind=0
-module meta.3 meta.3.wasm sha256:65a62673a103ad02a52e1b438e7e9acd5d8216e4a46aade0b9e4331fddd9b00c 514 kind=0
-module meta.4 meta.4.wasm sha256:1e66f0d6cd53cc5fda5e3e05bbb501610038a0310e85348a28b1b387a7da2954 836 kind=0
-module meta.5 meta.5.wasm sha256:5036f221c7e7ecaec428f0d371ee600d6d859cd307a33df834873b8de7735e4d 821 kind=0
-leaf meta 0 "eve.mem/IPlainLoad"
+span sha256:fc4c7e9324ea565fa2a576651e722d774a86cb17c60a1cd005667238f8323a82 51
+module meta meta.wasm sha256:bc702891ef9dadfcbe9b112d07093051b30e70500df554f14da9956dffd02c67 510 kind=0
+module meta.1 meta.1.wasm sha256:5b7eefd842f17202a97e1d90372c55dfe706507b635222b7ec13b2c3e1df034f 828 kind=0
+module meta.2 meta.2.wasm sha256:1e550a20b257ba9613dbf4e51fa6540ca88e33ade0f8c1251f411235bf42eed5 514 kind=0
+module meta.3 meta.3.wasm sha256:7dc46ab07f5961686df0e08194b331ddc65a8f3b9d658e79a62058528ad526e8 832 kind=0
+leaf meta 0 "eve.mem/IHeapBytes"
 leaf meta 1 "lookup-value"
 leaf meta 2 "nil"
 leaf meta 3 "vs.core/prog-h-proto-type!"
 leaf meta.1 0 "nil"
 leaf meta.1 1 "identity"
-leaf meta.1 2 "clo-f4e0c75d3c93d292"
+leaf meta.1 2 "clo-35f46c02048bd5cb"
 leaf meta.1 3 "vs.core/rt-win-open"
 leaf meta.1 4 "vs.core/rt-win-q1"
 leaf meta.1 5 "vs.core/rt-win-q2"
-leaf meta.1 6 "eve.mem/IPlainLoad"
+leaf meta.1 6 "eve.mem/IHeapBytes"
 leaf meta.1 7 "lookup-value"
-leaf meta.1 8 "clo-84a6590e468c0b01"
+leaf meta.1 8 "clo-8a343137f07532c1"
 leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.1 10 "-plain-load-i32"
+leaf meta.1 10 "-heap-bytes"
 leaf meta.1 11 "vs.core/prog-h-ptab-put!"
-leaf meta.2 0 "nil"
-leaf meta.2 1 "identity"
-leaf meta.2 2 "clo-ceb574d2d94cb221"
-leaf meta.2 3 "vs.core/rt-win-open"
-leaf meta.2 4 "vs.core/rt-win-q1"
-leaf meta.2 5 "vs.core/rt-win-q2"
-leaf meta.2 6 "eve.mem/IPlainLoad"
-leaf meta.2 7 "lookup-value"
-leaf meta.2 8 "clo-518f8f5005bab6b1"
-leaf meta.2 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.2 10 "-plain-load-u8"
-leaf meta.2 11 "vs.core/prog-h-ptab-put!"
-leaf meta.3 0 "eve.mem/IPlainLoad"
-leaf meta.3 1 "lookup-value"
-leaf meta.3 2 "default"
-leaf meta.3 3 "vs.core/prog-h-proto-type!"
-leaf meta.4 0 "default"
-leaf meta.4 1 "identity"
-leaf meta.4 2 "clo-f4e0c75d3c93d292"
-leaf meta.4 3 "vs.core/rt-win-open"
-leaf meta.4 4 "vs.core/rt-win-q1"
-leaf meta.4 5 "vs.core/rt-win-q2"
-leaf meta.4 6 "eve.mem/IPlainLoad"
-leaf meta.4 7 "lookup-value"
-leaf meta.4 8 "clo-84a6590e468c0b01"
-leaf meta.4 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.4 10 "-plain-load-i32"
-leaf meta.4 11 "vs.core/prog-h-ptab-put!"
-leaf meta.5 0 "default"
-leaf meta.5 1 "identity"
-leaf meta.5 2 "clo-ceb574d2d94cb221"
-leaf meta.5 3 "vs.core/rt-win-open"
-leaf meta.5 4 "vs.core/rt-win-q1"
-leaf meta.5 5 "vs.core/rt-win-q2"
-leaf meta.5 6 "eve.mem/IPlainLoad"
-leaf meta.5 7 "lookup-value"
-leaf meta.5 8 "clo-518f8f5005bab6b1"
-leaf meta.5 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.5 10 "-plain-load-u8"
-leaf meta.5 11 "vs.core/prog-h-ptab-put!"
-inline eve.mem/-read-bytes
+leaf meta.2 0 "eve.mem/IHeapBytes"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "default"
+leaf meta.2 3 "vs.core/prog-h-proto-type!"
+leaf meta.3 0 "default"
+leaf meta.3 1 "identity"
+leaf meta.3 2 "clo-35f46c02048bd5cb"
+leaf meta.3 3 "vs.core/rt-win-open"
+leaf meta.3 4 "vs.core/rt-win-q1"
+leaf meta.3 5 "vs.core/rt-win-q2"
+leaf meta.3 6 "eve.mem/IHeapBytes"
+leaf meta.3 7 "lookup-value"
+leaf meta.3 8 "clo-8a343137f07532c1"
+leaf meta.3 9 "vs.core/prog-h-state-swap-stmt2"
+leaf meta.3 10 "-heap-bytes"
+leaf meta.3 11 "vs.core/prog-h-ptab-put!"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

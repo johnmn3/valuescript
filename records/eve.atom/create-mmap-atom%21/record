@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/create-mmap-atom!
 source vendor/eve/src/eve/atom.cljc
-span sha256:cb6f10640f1b5082bb5313f6b1b55711f55159eb0fe857dc1ff7e5ff42941a42 1166
+span sha256:8c6ebfa157a85152e20ff153a94ff0bf93e9ae8f74ebc8333afeeda78db81e5d 1190
 module meta meta.wasm sha256:cd39af051c8fe109b5384a6ddcac99720e2022d8d0920d909878407155316755 1276 kind=0
-module fn fn.wasm sha256:035040dc0f0aee3788c6eed387c507c5620d46044fa2efe754d1513e8df95eab 1765 kind=1 arity=67
+module fn fn.wasm sha256:e66302c1f16817a39e1dbcd1b57154d738e413c01d7c9a8130cdba2bd6e5b299 2517 kind=1 arity=67
 leaf meta 0 "eve.atom/create-mmap-atom!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,24 +33,44 @@ leaf fn 6 "clo-9d1b90d626175364"
 leaf fn 7 "eve.atom/with-domain-write"
 leaf fn 8 "\x02:journal"
 leaf fn 9 "some?"
-leaf fn 10 "eve.atom/jlog-note-claim!"
-leaf fn 11 "constantly"
-leaf fn 12 "eve.atom/mmap-swap!"
-leaf fn 13 "eve.atom/register-name!"
-leaf fn 14 "=="
-leaf fn 15 "vs.core/rt-win-open"
-leaf fn 16 "vs.core/rt-win-q1"
-leaf fn 17 "vs.core/rt-win-q2"
-leaf fn 18 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
-leaf fn 19 "assoc"
-leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 21 "eve.atom/MmapAtom--vs-shape"
-leaf fn 22 "\x02:vs-lay--1739884453"
-leaf fn 23 "vs.core/rt-struct-alloc-t"
-leaf fn 24 "vs.core/rt-struct-set-mut"
+leaf fn 10 "eve.atom/jlog-reserve!"
+leaf fn 11 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 12 "eve.atom/CLAIMED_SENTINEL"
+leaf fn 13 "eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET"
+leaf fn 14 "eve.deftype-proto.data/ATOM_TABLE_START"
+leaf fn 15 "eve.deftype-proto.data/ATOM_SLOT_SIZE"
+leaf fn 16 "vs.core/num-mul"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 19 "vs.core/rt-ptab-call2"
+leaf fn 20 "\x02:slot"
+leaf fn 21 "\x02:old"
+leaf fn 22 "\x02:new"
+leaf fn 23 "\x02:hash"
+leaf fn 24 "vs.core/rt-kvmap-own"
+leaf fn 25 "eve.jlog/K_NOREDO"
+leaf fn 26 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 27 "eve.jlog/encode-commit-body"
+leaf fn 28 "eve.atom/jlog-write!"
+leaf fn 29 "eve.atom/jlog-await!"
+leaf fn 30 "constantly"
+leaf fn 31 "eve.atom/mmap-swap!"
+leaf fn 32 "eve.atom/register-name!"
+leaf fn 33 "=="
+leaf fn 34 "vs.core/rt-win-open"
+leaf fn 35 "vs.core/rt-win-q1"
+leaf fn 36 "vs.core/rt-win-q2"
+leaf fn 37 "eve.atom/IEveAtomDomain--vs-t--registry-cache"
+leaf fn 38 "assoc"
+leaf fn 39 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 40 "eve.atom/MmapAtom--vs-shape"
+leaf fn 41 "\x02:vs-lay--1739884453"
+leaf fn 42 "vs.core/rt-struct-alloc-t"
+leaf fn 43 "vs.core/rt-struct-set-mut"
 inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
+inline eve.atom/jlog-note-claim!
 inline eve.atom/jlog?
 layout value collection
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

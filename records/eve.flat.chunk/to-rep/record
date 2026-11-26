@@ -1,11 +1,11 @@
 vs-record 1
 name eve.flat.chunk/to-rep
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fbbd1e618f666bba13dffc1c43c48112787da25931a1ad88e2d8974afb94ceca 1173
+span sha256:daa243e2ba88f29529ea7389ed9c5f1550ed1d58e3958e410d620a82092cec18 1680
 module meta meta.wasm sha256:c9033d1a577c82f4817cfe60096a85f0b3cfe892e23d9cab1aa4cbaf8c55790f 817 kind=0
 module value value.wasm sha256:0627737761c3388f54af6a866c1366d938ed046f92c10c04e8201e990c029bbb 473 kind=2
 module meta.1 meta.1.wasm sha256:50e80394f9a714d2ebfa69708727c53665bead360187dceabc414a619b5a3bdf 694 kind=0
-module fn fn.wasm sha256:da35d12a6f5174f927185e52edc78a0423505cfd03c3cb383365dbeef9a544ea 4944 kind=1 arity=65
+module fn fn.wasm sha256:74f42405c2b93f4e5786533b39b12b2181fc08144941c0510b39d59e6be97046 7006 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/to-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,31 +58,57 @@ leaf fn 18 "eve.flat.chunk/BytesVal--vs-shape"
 leaf fn 19 "\x02:vs-lay-910311519"
 leaf fn 20 "vs.core/rt-struct-alloc-t"
 leaf fn 21 "vs.core/rt-struct-set-mut"
-leaf fn 22 "eve.flat.chunk/object-array-class"
-leaf fn 23 "eve.flat.chunk/to-rep"
-leaf fn 24 "make-fn-value"
-leaf fn 25 "mapv"
-leaf fn 26 "record?"
-leaf fn 27 "eve.flat.chunk/typed-rep"
-leaf fn 28 "vs.core/rt-kvmap-own"
-leaf fn 29 "clo-68bdb3937e5ab2e9"
-leaf fn 30 "map"
-leaf fn 31 "into"
-leaf fn 32 "set?"
-leaf fn 33 "vs.core/rt-setof-own"
-leaf fn 34 "vector?"
-leaf fn 35 "sequential?"
-leaf fn 36 "list"
-leaf fn 37 "apply"
-leaf fn 38 "eve.flat.chunk/convert-rep"
-leaf fn 39 "clojure.lang/IObj"
-leaf fn 40 "vs.core/prog-h-type-object"
-leaf fn 41 "meta"
-leaf fn 42 "eve.flat.chunk/MetaVal--vs-shape"
-leaf fn 43 "\x02:vs-lay--249236041"
+leaf fn 22 "eve.deftype-proto.serialize/bin-impl"
+leaf fn 23 "deref"
+leaf fn 24 "\x02:bin?"
+leaf fn 25 "boolean"
+leaf fn 26 "\x02:run"
+leaf fn 27 "nth"
+leaf fn 28 "vs.core/char-count"
+leaf fn 29 "vs.core/num-zero?"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "alength"
+leaf fn 32 "vs.core/num-ulong"
+leaf fn 33 "=="
+leaf fn 34 "vs.core/num-add"
+leaf fn 35 "vs.core/num-sub"
+leaf fn 36 "byte-array"
+leaf fn 37 "vs.core/rt-scope-open-mark"
+leaf fn 38 "vs.core/num-lt"
+leaf fn 39 "vs.core/num-double"
+leaf fn 40 "aget"
+leaf fn 41 "aset"
+leaf fn 42 "vs.core/num-inc"
+leaf fn 43 "vs.core/rt-drop-own"
+leaf fn 44 "eve.flat.chunk/object-array-class"
+leaf fn 45 "eve.flat.chunk/to-rep"
+leaf fn 46 "make-fn-value"
+leaf fn 47 "mapv"
+leaf fn 48 "record?"
+leaf fn 49 "eve.flat.chunk/typed-rep"
+leaf fn 50 "vs.core/rt-kvmap-own"
+leaf fn 51 "clo-68bdb3937e5ab2e9"
+leaf fn 52 "map"
+leaf fn 53 "into"
+leaf fn 54 "set?"
+leaf fn 55 "vs.core/rt-setof-own"
+leaf fn 56 "vector?"
+leaf fn 57 "sequential?"
+leaf fn 58 "list"
+leaf fn 59 "apply"
+leaf fn 60 "eve.flat.chunk/convert-rep"
+leaf fn 61 "clojure.lang/IObj"
+leaf fn 62 "vs.core/prog-h-type-object"
+leaf fn 63 "meta"
+leaf fn 64 "eve.flat.chunk/MetaVal--vs-shape"
+leaf fn 65 "\x02:vs-lay--249236041"
+inline eve.deftype-proto.serialize/bin-run
+inline eve.deftype-proto.serialize/bin?
 inline eve.flat.chunk/-rep
 inline eve.flat.chunk/BytesVal--vs-new
 inline eve.flat.chunk/MetaVal--vs-new
+inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/bytes-range
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/host-object-array?
 inline vs.interop/instance-of?

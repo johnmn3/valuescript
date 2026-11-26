@@ -1,11 +1,9 @@
 vs-record 1
 name eve.flat-io/buf-f64
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:7555f4856f073a24b0ce20358c9ffd1a8b15fbefe4d818dfd505980b7e3a1503 180
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:34fd7b3b3319bdda638e8978e5554bd2459522ab69efc4c976751b2a82b686a4 58
 module meta meta.wasm sha256:c3fd15dbdde54ddcab886fde5210d742223076196f3354e488f006fd3afda2fe 729 kind=0
-module value value.wasm sha256:5b2d44a708cb8c181707502b876d966d0eac3d38024badf20c169964b67e8118 471 kind=2
-module meta.1 meta.1.wasm sha256:fb9bde67f8dfc3c934c44bafc65e32c78b52a7d1b83f7f893b910bfb6b7d6def 690 kind=0
-module fn fn.wasm sha256:293d3a561f611dcc38ce70240fa9c7f3407910d2d798d33087c0721ca32f535d 487 kind=1 arity=66
+module fn fn.wasm sha256:d3e816a454ecca8ae3cfa6ca58acbc8ce443e36be6b4b5379230cccc3a1197ff 1037 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,21 +18,18 @@ leaf meta 10 "\x01v"
 leaf meta 11 "list"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-leaf value 0 "eve.flat-io/buf-f64"
-leaf value 1 "vs.core/rt-def-set!"
-leaf meta.1 0 "eve.flat-io/buf-f64"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat-io"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01buf-f64"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:declared"
-leaf meta.1 9 "zipmap"
-leaf meta.1 10 "merge"
-leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "wF64"
-leaf fn 1 "vs.interop/invoke"
+leaf fn 0 "eve.encoding/-cell"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "eve.encoding/CELL_BYTES"
+leaf fn 4 "mmap/reserve!"
+leaf fn 5 "reset!"
+leaf fn 6 "mmap/f64!"
+leaf fn 7 "mmap/i64"
+leaf fn 8 "eve.flat-io/buf-u32"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "vs.core/rt-lng-bits"
+inline eve.encoding/double->long-bits
+inline eve.flat-io/buf-i64
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

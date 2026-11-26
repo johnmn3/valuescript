@@ -3,7 +3,7 @@ name eve.flat.chunk/scalar-len
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2b95cd0c0c023b7399ba2fa24c9df9cfe81a69ede1082d8106d6b596b9490dfc 878
 module meta meta.wasm sha256:1482ca03961d6eed7ffa88251ad009444c215b207f7e070e5fa759f2d187f677 1026 kind=0
-module fn fn.wasm sha256:c0e765d82f7ac2c19bb91c2e76205eb05b72f3ec3acffb22866f61ccff3446a7 13925 kind=1 arity=66
+module fn fn.wasm sha256:1cb497640a907a8fc5366d28817d082a2e03510df3c8c32e8c691595a7218f44 35792 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,28 +25,28 @@ leaf meta 17 "\x02:private"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "binary-ubyte"
 leaf fn 2 "vs.core/num-int"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "vs.core/num-ulong"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "vs.core/num-inc"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "eve.flat-io/u32"
-leaf fn 10 "eve.flat-io/varint"
-leaf fn 11 "nth"
-leaf fn 12 "vs.core/num-sub"
-leaf fn 13 "flat chunk: a scalar tag this reader does not size"
-leaf fn 14 "\x02:type"
-leaf fn 15 "\x02:eve.flat.chunk/bad-tag"
-leaf fn 16 "\x02:tag"
-leaf fn 17 "\x02:offset"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "ex-info"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.core/num-double"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "flat chunk: a scalar tag this reader does not size"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:eve.flat.chunk/bad-tag"
+leaf fn 13 "\x02:tag"
+leaf fn 14 "\x02:offset"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/num-ulong"
+leaf fn 19 "vs.core/num-long"
+inline eve.flat-io/u32
 inline eve.flat-io/u8
+inline eve.flat-io/varint
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

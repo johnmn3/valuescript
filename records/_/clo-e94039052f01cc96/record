@@ -1,7 +1,7 @@
 vs-record 1
 name clo-e94039052f01cc96
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:a86088d0e10d82bf849ef95d2a3c4a227621ee28a046657578113ff1940269a4 627
+span sha256:67a6b3c556d4b865751f33009c0e2262883ed69fd0004d30ddaf343b3fb2bcd2 668
 module clo-e94039052f01cc96 clo-e94039052f01cc96.wasm sha256:1ebc1e69c714a33c9d3ebeb3aeb9fd7b8191bb314dc1272545e0128004b070f6 825 kind=1 cid=clo-e94039052f01cc96 capc=0 argc=1 arity=65
 leaf clo-e94039052f01cc96 0 "clojure.lang.ExceptionInfo"
 leaf clo-e94039052f01cc96 1 "vs.core/prog-h-catch?"

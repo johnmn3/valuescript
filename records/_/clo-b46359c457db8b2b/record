@@ -1,7 +1,7 @@
 vs-record 1
 name clo-b46359c457db8b2b
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-b46359c457db8b2b clo-b46359c457db8b2b.wasm sha256:e97819c9c3119b5001f3529d00643b6eb21a1fa7dac42750353989585d7844a7 436 kind=1 cid=clo-b46359c457db8b2b capc=0 argc=1 arity=65
 leaf clo-b46359c457db8b2b 0 "nth"
 layout value

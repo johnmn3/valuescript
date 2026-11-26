@@ -1,0 +1,13 @@
+vs-record 1
+name eve.bin/->Bin
+source vendor/eve/src/eve/bin.cljc
+span sha256:a3271d86b97e2bca4d3b6b5feae84ca1e1159eaff4ac29758602fbd58df26a3d 756
+order 1000000
+module fn fn.wasm sha256:646ff4491f2b50c797ffd593a518fda6ced314973bcb701d808c0c0c97d8774d 843 kind=1 arity=70
+leaf fn 0 "eve.bin/Bin--vs-shape"
+leaf fn 1 "lookup-value"
+leaf fn 2 "\x02:vs-lay-1414753326"
+leaf fn 3 "vs.core/rt-struct-alloc-t"
+leaf fn 4 "vs.core/rt-struct-set-mut"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-1a161c2957518930
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:d83f7cca2a90804cdd66dbc87d10662bd702170a4f40df93ffbc507d01b30857 404
+module clo-1a161c2957518930 clo-1a161c2957518930.wasm sha256:8353caf739f3c975fef0157ef5ef9fe9fb4dc89e08b9bb26ea8a45cd907ddf4a 847 kind=1 cid=clo-1a161c2957518930 capc=1 argc=0 arity=65
+leaf clo-1a161c2957518930 0 "nth"
+leaf clo-1a161c2957518930 1 "\x02:vs-lay--1363630886"
+leaf clo-1a161c2957518930 2 "vs.core/rt-slot-ref"
+leaf clo-1a161c2957518930 3 "\x02:shapes"
+leaf clo-1a161c2957518930 4 "vs.core/rt-field"
+leaf clo-1a161c2957518930 5 "clo-351fbadd0bdf1e57"
+leaf clo-1a161c2957518930 6 "\x02:ks"
+leaf clo-1a161c2957518930 7 "get"
+leaf clo-1a161c2957518930 8 "vs.core/char-count"
+leaf clo-1a161c2957518930 9 "range"
+leaf clo-1a161c2957518930 10 "mapv"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

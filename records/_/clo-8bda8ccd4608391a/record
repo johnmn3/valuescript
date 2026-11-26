@@ -1,12 +1,29 @@
 vs-record 1
 name clo-8bda8ccd4608391a
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:345eec82d6f9f4fa71715889a4106cf0eaa6825edf59916ac3e24d014c8e5f66 1258
-module clo-8bda8ccd4608391a clo-8bda8ccd4608391a.wasm sha256:b7dc68ab01067301b164f3b5a7e82708a21365db86b8e61349e6f44633e978c0 763 kind=1 cid=clo-8bda8ccd4608391a capc=2 argc=0 arity=66
+span sha256:fed4eb52bba47e87c2b51527ebe6cb1b1528cf8ec4d9a1f5ec54eb4c1fa35ac2 1542
+module clo-8bda8ccd4608391a clo-8bda8ccd4608391a.wasm sha256:fd292ea32ab850cad6d49b3ea6902d78b3358e033d9c1f3ca6504b1541cf105f 3161 kind=1 cid=clo-8bda8ccd4608391a capc=2 argc=0 arity=66
 leaf clo-8bda8ccd4608391a 0 "vs.core/char-count"
 leaf clo-8bda8ccd4608391a 1 "vs.core/rt-lng-bits"
 leaf clo-8bda8ccd4608391a 2 "vs.core/num-dec"
-leaf clo-8bda8ccd4608391a 3 "wVarint"
-leaf clo-8bda8ccd4608391a 4 "vs.interop/invoke"
+leaf clo-8bda8ccd4608391a 3 "\x02:p"
+leaf clo-8bda8ccd4608391a 4 "get"
+leaf clo-8bda8ccd4608391a 5 "deref"
+leaf clo-8bda8ccd4608391a 6 "vs.core/num-inc"
+leaf clo-8bda8ccd4608391a 7 "\x02:b"
+leaf clo-8bda8ccd4608391a 8 "alength"
+leaf clo-8bda8ccd4608391a 9 "vs.core/num-gt"
+leaf clo-8bda8ccd4608391a 10 "vs.core/num-mul"
+leaf clo-8bda8ccd4608391a 11 "vs.core/num-max"
+leaf clo-8bda8ccd4608391a 12 "byte-array"
+leaf clo-8bda8ccd4608391a 13 "vs.core/rt-scope-open-mark"
+leaf clo-8bda8ccd4608391a 14 "vs.core/num-lt"
+leaf clo-8bda8ccd4608391a 15 "vs.core/num-add"
+leaf clo-8bda8ccd4608391a 16 "vs.core/num-double"
+leaf clo-8bda8ccd4608391a 17 "aget"
+leaf clo-8bda8ccd4608391a 18 "aset"
+leaf clo-8bda8ccd4608391a 19 "vs.core/rt-drop-own"
+leaf clo-8bda8ccd4608391a 20 "reset!"
+leaf clo-8bda8ccd4608391a 21 "vs.core/num-ubyte"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

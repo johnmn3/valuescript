@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/jlog-open!
 source vendor/eve/src/eve/atom.cljc
-span sha256:2a2bff0a32aa18b1bd2c53bb8630fb31cf651db03d2b148fb57506fda74ccb7a 1511
-module meta meta.wasm sha256:4bf9a7a00dc0629cacd8d2c487b645e45667379e1f19d09f91fc7757894854ae 1262 kind=0
-module fn fn.wasm sha256:9efbf9e59bc2155d51fc116264f4a141521715a7029166758e1264d33398b40c 2587 kind=1 arity=69
+span sha256:e41354b252d020a4aa0ceec5c71ad642b434bbe59f319c76b352f43cf613a75b 1766
+module meta meta.wasm sha256:3697f7a80851573343641b1c84c4c08b86b1626d9060b04a8c6401a39997b21b 1428 kind=0
+module fn fn.wasm sha256:8c579fd2a4819e1a08fc96bc68db3ecdb4a2a73b4223b684fd443c5a581f5916 2587 kind=1 arity=69
 leaf meta 0 "eve.atom/jlog-open!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01jlog-open!"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "The jlog side of opening a domain. A creator \xe2\x80\x94 whose root went down under HOLD_RECOVERING (init-domain-root!) \xe2\x80\x94\x0a   lays the log down with its first ANCHOR, claims its slot, then lets the hold go. A joiner takes the recovery hold: a\x0a   live domain is joined as it stands; a domain no process holds is recovered (jlog-recover!). Answers {:log\x0a   :slot-idx}."
+leaf meta 9 "The jlog side of opening a domain. A creator \xe2\x80\x94 whose root went down under HOLD_RECOVERING (init-domain-root!) \xe2\x80\x94\x0a   lays the log down with its first ANCHOR, claims its slot, then lets the hold go. A joiner takes the recovery hold: a\x0a   live domain is joined as it stands; a domain no process holds is recovered (jlog-recover!) \xe2\x80\x94 and so is one whose\x0a   root this open read fresh from storage (eve.mem/fresh-region?: a browser's OPFS file no live worker holds), whatever\x0a   its heartbeats say. Answers {:log\x0a   :slot-idx}."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01root-r"
 leaf meta 12 "\x01sio"
@@ -50,7 +50,7 @@ leaf fn 21 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf fn 22 "vs.core/rt-ptab-call3"
 leaf fn 23 "\x02:log"
 leaf fn 24 "\x02:slot-idx"
-leaf fn 25 "clo-01872766842c4bd4"
+leaf fn 25 "clo-61aec7f606641f5a"
 leaf fn 26 "eve.atom/with-recovery-hold*"
 leaf fn 27 "\x02:eve.atom/live"
 leaf fn 28 "vs.core/num-equals"

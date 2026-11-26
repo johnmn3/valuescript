@@ -1,7 +1,7 @@
 vs-record 1
 name clo-75c57855d87a6a2f
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:6b6576f9eba08f70979c5ed8b008bf3b99f62059adeefdac70b5bf146b2556bf 3499
+span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 3523
 module clo-75c57855d87a6a2f clo-75c57855d87a6a2f.wasm sha256:4241dfcbeb4472820a28420f946f464cdd99aff4691ba9a58121cfffd82a9127 589 kind=1 cid=clo-75c57855d87a6a2f capc=0 argc=1 arity=65
 leaf clo-75c57855d87a6a2f 0 "vs.core/prog-h-vs-type"
 leaf clo-75c57855d87a6a2f 1 "eve.flat.chunk/BytesVal"

@@ -1,15 +1,33 @@
 vs-record 1
 name eve.flat-io/hb
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:974dea68d63fc4b64d7de584ad9c0bee9542c7aaca7cd3ae5021f9d163209153 2565
-order 1000000
-module fn fn.wasm sha256:8a83333c0ade2d57a8afa454e79a2ce8647a5404f6f650743f390ae4179eebe8 2096 kind=1 arity=66
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:64efeeb30ecfba22e36083afb2fe170048ebb88bf235e70257bcde3850a35d93 180
+module meta meta.wasm sha256:a27b1c6b03ae16cec027991468fc0e477e3c0c9b2153647ed18c92fd688f4a49 911 kind=0
+module fn fn.wasm sha256:566e398d0ec0dae1f7690925bded40e6b3817855396fba17763982be211a4ce6 1387 kind=1 arity=66
+leaf meta 0 "eve.flat-io/hb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Byte i of host bytes bs, unsigned: a binary's through binary-ubyte, a byte-array's masked."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01i"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-int"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "vs.core/num-ulong"
-leaf fn 6 "vs.core/num-double"
+leaf fn 1 "binary?"
+leaf fn 2 "binary-ubyte"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "aget"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/rt-lng-bits"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

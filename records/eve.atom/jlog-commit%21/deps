@@ -7,11 +7,13 @@ conj
 deref
 eve.atom/*flush-log*
 eve.atom/*flush-timing*
+eve.atom/*request-id*
 eve.atom/jlog-await!
 eve.atom/jlog-checkpoint!
 eve.atom/jlog-drop-pending!
 eve.atom/jlog-redo
 eve.atom/jlog-write!
+eve.atom/note-rid!
 eve.atom/now-ms
 eve.atom/park-fn
 eve.deftype-proto.data/ATOM_SLOT_HASH_OFFSET

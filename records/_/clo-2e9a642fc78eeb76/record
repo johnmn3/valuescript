@@ -1,7 +1,7 @@
 vs-record 1
 name clo-2e9a642fc78eeb76
 source vendor/eve/src/eve/flat/sister.cljc
-span sha256:4216097bc36922169b937630d8f6df8b605843bb8fbeaa6ff98238d30c75ee34 378
+span sha256:90320fd0b0354381a4bb83adb3f2475caed4e91aa6a6a066e1bf5747956b1c37 401
 module clo-2e9a642fc78eeb76 clo-2e9a642fc78eeb76.wasm sha256:26ba0d5c2e0fdc25321c56f23a37612771c080b72ae2e3b012c5bdbb9637b9bb 919 kind=1 cid=clo-2e9a642fc78eeb76 capc=0 argc=0 arity=64
 leaf clo-2e9a642fc78eeb76 0 "\x01register-rep-converter!"
 leaf clo-2e9a642fc78eeb76 1 "eve.flat.sister/chunk-var"

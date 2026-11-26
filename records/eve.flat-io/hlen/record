@@ -1,0 +1,26 @@
+vs-record 1
+name eve.flat-io/hlen
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:f116290f060f553eef086315ab373427fc422a036b322b2be9f01136b5da0603 59
+module meta meta.wasm sha256:e348d6084507469a39b65405d19779c0a7e76b046766594819c8ab515f3c0466 767 kind=0
+module fn fn.wasm sha256:3cac00704799ebd5967a2a2641a4d475a5fd64da0be8b470d70be210aab26824 570 kind=1 arity=65
+leaf meta 0 "eve.flat-io/hlen"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat-io"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hlen"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "binary?"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "alength"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

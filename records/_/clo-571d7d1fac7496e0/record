@@ -1,7 +1,7 @@
 vs-record 1
 name clo-571d7d1fac7496e0
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 module clo-571d7d1fac7496e0 clo-571d7d1fac7496e0.wasm sha256:796713411c4329b795ade2e09d63f43d7c2710dce1f7faa9bcee0b8914b3fc34 720 kind=1 cid=clo-571d7d1fac7496e0 capc=0 argc=2 arity=66
 leaf clo-571d7d1fac7496e0 0 "write"
 leaf clo-571d7d1fac7496e0 1 "\x02:vs-lay--249236041"

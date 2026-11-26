@@ -1,7 +1,7 @@
 vs-record 1
 name clo-03e40739d7fbf6ed
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:6b6576f9eba08f70979c5ed8b008bf3b99f62059adeefdac70b5bf146b2556bf 3499
+span sha256:6d041100829c3a3455f568658cece5bac7ada4c592eb441f4cd30ba2830295fe 3523
 module clo-03e40739d7fbf6ed clo-03e40739d7fbf6ed.wasm sha256:70db5899aa7f9c42939bc786994ce9281e0b485abce05cf9614cc46c6b1cb633 2540 kind=1 cid=clo-03e40739d7fbf6ed capc=0 argc=2 arity=66
 leaf clo-03e40739d7fbf6ed 0 "first"
 leaf clo-03e40739d7fbf6ed 1 "alength"

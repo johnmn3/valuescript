@@ -1,7 +1,7 @@
 vs-record 1
 name eve.flat.chunk/equiv-any
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:d0d7aff3b078675e3f232de32a94495916ae789a76883402171969bb9921ee43 1003
+span sha256:dfdf11ad81261de53615350be69899db5e39fc369b2761a46137a79a576cb6a2 1051
 module meta meta.wasm sha256:f26865845df887d0ed4bf7dc674e9d5cd642332c019140ab932572d58ed369df 1111 kind=0
 module fn fn.wasm sha256:fc6e5f67ebadaa3bb896571427b2ee9c7cb8626ef8d7a2e6a651457e7d72113d 9266 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/equiv-any"

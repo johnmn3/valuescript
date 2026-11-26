@@ -3,7 +3,7 @@ name eve.atom/jlog-note-claim!
 source vendor/eve/src/eve/atom.cljc
 span sha256:8b61d0dbcba5f07821eb32fc880140d08199ae8f47c9d55b8c626f27b245e6d2 659
 module meta meta.wasm sha256:efebbcf260f55a9072d1db023a34cbf2930eb54f5842e3a24488f7701799a240 1069 kind=0
-module fn fn.wasm sha256:e3bfda849ca71d1f9fd7ecf308bda796ccba8462b6a52d163aa07c265f9d3e92 4326 kind=1 arity=66
+module fn fn.wasm sha256:c36e343a2032f999294d29bdadde8637fc1288a94bf86ce51cf206a26eb508c3 1576 kind=1 arity=66
 leaf meta 0 "eve.atom/jlog-note-claim!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,24 +43,10 @@ leaf fn 17 "\x02:hash"
 leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "eve.jlog/K_NOREDO"
 leaf fn 20 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
-leaf fn 21 "seq?"
-leaf fn 22 "seq-to-map-for-destructuring"
-leaf fn 23 "eve.jlog/commit-body-size"
-leaf fn 24 "eve.jlog/body-writer"
-leaf fn 25 "nth"
-leaf fn 26 "vs.core/char-count"
-leaf fn 27 "seq"
-leaf fn 28 "first"
-leaf fn 29 "\x02:off"
-leaf fn 30 "\x02:flags"
-leaf fn 31 "\x02:pointer"
-leaf fn 32 "\x02:bytes"
-leaf fn 33 "alength"
-leaf fn 34 "next"
-leaf fn 35 "eve.atom/jlog-write!"
-leaf fn 36 "eve.atom/jlog-await!"
+leaf fn 21 "eve.jlog/encode-commit-body"
+leaf fn 22 "eve.atom/jlog-write!"
+leaf fn 23 "eve.atom/jlog-await!"
 inline eve.deftype-proto.data/atom-slot-offset
-inline eve.jlog/encode-commit-body
 inline eve.mem/-load-i32
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

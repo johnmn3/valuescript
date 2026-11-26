@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat-io/bytes-cmp
-source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:2d6d1bf07cd702fdd5609dbcc6066cfac4697dedad86b25ac46d2bb80c10e57a 480
-module meta meta.wasm sha256:e786369908a19a3d5b72bb4e051abab89020c0bc6a38e1cc87f8e260e1271094 1002 kind=0
-module fn fn.wasm sha256:b13f2718289d3d659ac15da73953aac756d5b711bc4c3101d0d721d253d80c7c 4474 kind=1 arity=70
+source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
+span sha256:cb2a6998e1246c9e9ced37723e4a7ccaaa91dac571aef6cbd843eabca7f93b6d 416
+module meta meta.wasm sha256:66012c5f11537fa1b978fa8e011330902d88198814db1c185045d3200730d6dc 1002 kind=0
+module fn fn.wasm sha256:aea2ca09d6cd3ae6906df4ce5faf1291e19a2e82e0d6ba18b1561cad74cea0f6 4127 kind=1 arity=70
 leaf meta 0 "eve.flat-io/bytes-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01bytes-cmp"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "-1 / 0 / 1: the n bytes of chunk c at off against the bn host bytes of bs\x0a   from boff, unsigned and lexicographically, a shorter prefix first."
+leaf meta 9 "-1 / 0 / 1: the n bytes of chunk c at off against the bn host bytes of bs from boff, unsigned and lexicographically,\x0a   a shorter prefix first."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01c"
 leaf meta 12 "\x01off"
@@ -25,18 +25,18 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-add"
-leaf fn 2 "vs.core/rt-scope-open-mark"
-leaf fn 3 "vs.core/num-int"
-leaf fn 4 "aget"
-leaf fn 5 "vs.core/num-long"
-leaf fn 6 "vs.core/num-ulong"
-leaf fn 7 "eve.flat-io/hb"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "binary-ubyte"
+leaf fn 4 "binary?"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "aget"
+leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-gt"
 leaf fn 10 "vs.core/num-inc"
-leaf fn 11 "vs.core/num-double"
+inline eve.flat-io/hb
 inline eve.flat-io/u8
 layout value collection
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
