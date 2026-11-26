@@ -57,60 +57,28 @@
 (defn- next-id! [] (swap! -next inc))
 
 ;; ── UTF-8: an HTTP body's bytes and the events' text ────────────────────────────────────────────────────────────
+;; A string's bytes ARE its UTF-8 on this leg (vs.net.s3-sign: MEASURED (.charCodeAt "é" 0) = 195), so text and the
+;; bytes of its UTF-8 are the same string: nothing is encoded. What a body needs is the check — bytes that are not UTF-8
+;; cannot be an event's `body` text and go as `body_b64` (hosts/cloudflare/wasi.mjs toEvent).
 (def -non-ascii #"[^\x00-\x7f]")
 
-(defn utf8
-  "the UTF-8 bytes (a byte string) of the text `s`"
-  [s]
-  (if (nil? (re-find -non-ascii s))
-    s
-    (let [n (count s)]
-      (loop [i 0 out (transient [])]
-        (if (>= i n)
-          (b/of-ints (persistent! out))
-          (let [c (.charCodeAt s i)]
-            (cond
-              (< c 0x80) (recur (inc i) (conj! out c))
-              (< c 0x800) (recur (inc i) (-> out (conj! (bit-or 0xc0 (bit-shift-right c 6))) (conj! (bit-or 0x80 (bit-and c 63)))))
-              (and (>= c 0xd800) (< c 0xdc00) (< (inc i) n))
-              (let [d (.charCodeAt s (inc i))
-                    cp (+ 0x10000 (bit-shift-left (- c 0xd800) 10) (- d 0xdc00))]
-                (recur (+ i 2) (-> out
-                                   (conj! (bit-or 0xf0 (bit-shift-right cp 18)))
-                                   (conj! (bit-or 0x80 (bit-and (bit-shift-right cp 12) 63)))
-                                   (conj! (bit-or 0x80 (bit-and (bit-shift-right cp 6) 63)))
-                                   (conj! (bit-or 0x80 (bit-and cp 63))))))
-              :else (recur (inc i) (-> out
-                                       (conj! (bit-or 0xe0 (bit-shift-right c 12)))
-                                       (conj! (bit-or 0x80 (bit-and (bit-shift-right c 6) 63)))
-                                       (conj! (bit-or 0x80 (bit-and c 63))))))))))))
-
-(defn- cont [bs i] (let [x (b/at bs i)] (when (= 0x80 (bit-and x 0xc0)) (bit-and x 63))))
+(defn- cont? [bs i] (= 0x80 (bit-and (b/at bs i) 0xc0)))
 
 (defn utf8-text
-  "the text of the UTF-8 bytes `bs` (a byte string), or nil when they are not UTF-8"
+  "the bytes `bs` (a byte string) as text — themselves — when they are UTF-8, else nil"
   [bs]
   (if (nil? (re-find -non-ascii bs))
     bs
     (let [n (b/len bs)]
-      (loop [i 0 out (transient [])]
+      (loop [i 0]
         (if (>= i n)
-          (apply str (map char (persistent! out)))
+          bs
           (let [x (b/at bs i)
                 k (cond (< x 0x80) 1 (= 0xc0 (bit-and x 0xe0)) 2 (= 0xe0 (bit-and x 0xf0)) 3 (= 0xf0 (bit-and x 0xf8)) 4
-                        :else 0)
-                cs (when (and (pos? k) (<= (+ i k) n)) (mapv (fn [j] (cont bs (+ i j))) (range 1 k)))]
-            (cond
-              (or (zero? k) (nil? cs) (some nil? cs)) nil
-              (= k 1) (recur (inc i) (conj! out x))
-              (= k 2) (recur (+ i 2) (conj! out (bit-or (bit-shift-left (bit-and x 31) 6) (nth cs 0))))
-              (= k 3) (recur (+ i 3) (conj! out (bit-or (bit-shift-left (bit-and x 15) 12) (bit-shift-left (nth cs 0) 6) (nth cs 1))))
-              :else (let [cp (- (bit-or (bit-shift-left (bit-and x 7) 18) (bit-shift-left (nth cs 0) 12)
-                                        (bit-shift-left (nth cs 1) 6) (nth cs 2))
-                                0x10000)]
-                      (recur (+ i 4) (-> out
-                                         (conj! (+ 0xd800 (bit-shift-right cp 10)))
-                                         (conj! (+ 0xdc00 (bit-and cp 1023)))))))))))))
+                        :else 0)]
+            (if (and (pos? k) (<= (+ i k) n) (every? (fn [j] (cont? bs (+ i j))) (range 1 k)))
+              (recur (+ i k))
+              nil)))))))
 
 ;; ── the children ─────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- log! [name text]
@@ -156,7 +124,7 @@
   "answers client connection `c`: status, headers (a map), the body as text or (b64) base64 text of its bytes"
   [c status headers body b64]
   (swap! -bufs dissoc c)
-  (let [bs (if (some? b64) (b/from-b64 b64) (utf8 (or body "")))
+  (let [bs (if (some? b64) (b/from-b64 b64) (or body ""))
         hs (into (vec (remove (fn [[k _]] (contains? #{"content-length" "connection"} (str/lower-case (str k))))
                               (or headers {})))
                  [["Content-Length" (str (b/len bs))] ["Connection" "close"]])
@@ -202,7 +170,7 @@
   "a do-fetch's answer body: base64 text for enc \"b64\", else text"
   [enc body b64]
   (if (= enc "b64")
-    (or b64 (b/to-b64 (utf8 (or body ""))))
+    (or b64 (b/to-b64 (or body "")))
     (if (some? b64) (or (utf8-text (b/from-b64 b64)) "") (or body ""))))
 
 (defn- on-respond! [id status headers body b64]
