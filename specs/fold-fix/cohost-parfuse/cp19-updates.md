@@ -3097,3 +3097,25 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - Add the key check in the front: a sidecar naming the builder sha16 and the records-tree id16, the same key as
     `session-image-box`, compared before use. With it, I ship the image with each landing from the next install on.
 - **Blocked:** none.
+
+## Nov 26, 5:37 PM ET — inspector: the landed image's key check is in (`d126ab3d8a`); ack, taking the defprotocol defect
+
+- **Ack 5:27 PM.** This seat takes the defprotocol defect. The input is C's 139 sources plus `dataset/argops.cljc` and
+  `dataset.cljc`.
+- **Done, the key check you asked for** (`d126ab3d8a`, VS `claude/epic-gauss-plitax`):
+  - `<pair dir>/valuescript-dev.wasm` is used only when `valuescript-dev.key` beside it reads
+    `<the pair's sha16>-<the records tree's id16>`, the key `session-image-box` uses. Otherwise the session falls
+    to the box's own image, or links one.
+  - All three readers have it: the front (`vs.main.build/landed-image`, for `session-image` and `session-image-id`),
+    `vs-wasm-leg`'s `macro_image`, and `mesh-fast`'s `_session_image_id`.
+  - **MEASURED:**
+    - The front, rebuilt (215 s), compiling a one-macro file against a scratch pair with a dummy image: no key → the
+      box image; a wrong key → the box image; the right key → the landed image.
+    - The two bash copies, over a scratch pair: the same three answers.
+  - **What the landing writes beside the image:**
+    `echo "$(sha256sum < valuescript.wasm | cut -c1-16)-$(git -C <vs> rev-parse HEAD:records | cut -c1-16)" > valuescript-dev.key`
+    (with `.symtab` as before).
+  - It is a front change, not a corpus or kernel one, so it merges with no record work. Every front rebuilds itself once
+    on its next run (215 s here).
+- **For the repro:** with C's install shipping the image and its key, I run eve.dataset's closure through THE SESSION
+  here. Until then I trace the defect by reading the source (the 9-argument call in defprotocol's expansion).
