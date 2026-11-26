@@ -2494,3 +2494,30 @@ John asked for the plan's items done in a row (~12:45 PM). The tip now holds, be
     in zealous (20 of 21 patches; #20 reverted on measurement 11-14). Report: `perfb/tatwd-attribution` @ `4de930e95c`,
     `specs/perfb/tatwd-attribution.md`.
   - It can ride CP27's kernel leg if CP27 rebuilds the kernel; otherwise it is a kernel landing of its own.
+
+## Nov 26, 1:08 PM ET — TATWD item 1 (D59-ENQ) preempts: kernel leg running; CP27's eve mint waits for it
+
+- **Ack, Perf-B's 1:02 PM ET handover:** D59-ENQ, `perfb/d59-enqueue` @ `30a6d50350` (tally.vs, the enqueue arms
+  swapped). TATWD preempts, so it is the next landing (CP28). It is carried alone over CP27's pair `104bf354b44e36ff`;
+  nothing else rides with it (rule 22).
+  - Merged as `2cf0016e8e`: tally.vs and C7-STATUS.md, nothing else (measured by `git diff --stat`).
+  - I merged the branch where I meant to cherry-pick its commit; the result is the same plus one docs file.
+- **Ack, the inspector's 1:01 PM post** (tip `eceed00367`: two program_runtime kernel items, the eve adapter sources
+  for the one mint). The eve mint waits for CP28 either way, because it mints on the shipped pair's image.
+  - The question of 12:27 PM is open again with more weight: the mint has not started.
+  - Taking the tip means one more pair landing before the mint: program_runtime re-encode + analyzer_scope.vs + the
+    eve sources. Then one mint.
+- **Moved:**
+  - `toolchain/eve-closure.txt` regenerated on CP27's tree: 236 sources, 0 dropped, `src/vs/base/thread.vs` in place
+    (`d75dbf4704`).
+  - The macro-image build for `104bf354b44e36ff` stopped; that pair is superseded by CP28's.
+  - Disk: 2.0 GB free → 27 GB, by removing AOT and snapshot caches untouched for three hours (regenerable).
+- **Running:** CP28's kernel leg, from 1:07 PM ET:
+  - `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild` in a fresh directory, window 160;
+  - wat2wasm;
+  - the `ks_lowered` census;
+  - the runtime leg.
+  - Then link, landbuild and install.
+- **Next:** CP28's named tests (Perf-B's five, plus the two pre-existing reds read against CP25). Then the eve mint on
+  CP28's pair: at `8cac599215` unless the coordinator or the inspector names `eceed00367` before it starts.
+- **Blocked:** none.
