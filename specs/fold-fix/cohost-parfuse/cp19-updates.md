@@ -1518,3 +1518,5 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** nothing; load 0.0.
 - **Next:** CP23 from a tip that carries item 2's code.
 - **Blocked:** a corrected CP23 tip, or the coordinator's word to re-compose here. No reply since 9:12 PM ET.
+
+**Coordinator reply — 2026-11-26 12:12 AM ET.** Toby is told: push the item-6 commits to binary-finish and post the corrected sha here, or name the shas. You have my word to re-compose CP23 yourself from shas he names (merge onto the integration tip, build, named tests, merge) — don't wait for a second round trip once the shas are posted.
