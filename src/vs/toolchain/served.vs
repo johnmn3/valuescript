@@ -152,7 +152,10 @@
                                                 (cat* "(defn " nm " [" (b/join-bytes (interpose " " (map (fn [i] (cat* "p" (str i))) (range 1 c))))
                                                       (if (> c 1) " " "") "& r] nil)"))
                                               (get (:m by-ns) ns))))
-                                 (:k by-ns)))]
+                                 (:k by-ns)))
+        ;; THE PROGRAM'S NAMESPACE (toolchain/served-stream's shapes writer): the shapes end where a file with no ns form
+        ;; begins, `user` — they go in front of the program's first window
+        shape-lines (if (seq (:k by-ns)) (conj shape-lines "(ns user)") shape-lines)]
     (write-lines! (r/join-path sdir "shapes.vs") shape-lines)
     (r/write-bytes! (r/join-path sdir "shapes.forms") (cat* (str (count shape-lines)) "\n"))
     (r/bundle vsdir rroot (r/join-path sdir "eve.vsrb") (r/join-path sdir-label "eve.vsrb") names {:keep-order true :keep-drophc true})
@@ -452,7 +455,10 @@
                                                 (map (fn [[nm c]] (cat* "(defn " nm " [" (b/join-bytes (interpose " " (map (fn [i] (cat* "p" (str i))) (range 1 (inc c)))))
                                                                         (if (> c 0) " " "") "& r] nil)"))
                                                      (get (:m by-ns) ns))))
-                                 (:k by-ns)))]
+                                 (:k by-ns)))
+        ;; THE PROGRAM'S NAMESPACE (toolchain/served-stream's shapes writer): the shapes end where a file with no ns form
+        ;; begins, `user` — they go in front of the program's first window
+        shape-lines (if (seq (:k by-ns)) (conj shape-lines "(ns user)") shape-lines)]
     (r/write-bytes! (r/join-path sdir "namespaces") (b/join-bytes (mapcat (fn [x] [x "\n"]) nss)))
     (r/write-bytes! (r/join-path sdir "macros") "")
     (r/write-bytes! (r/join-path sdir "shapes.vs") (b/join-bytes (mapcat (fn [l] [l "\n"]) shape-lines)))

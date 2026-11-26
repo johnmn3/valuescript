@@ -13,6 +13,8 @@ b0+271 2 -18 5 -18 16 vs.jit-wasm/-cid-i32
 b0+273 2 7 23 7 44
 b0+281 2 -18 5 -18 16 vs.jit-wasm/-cid-i32
 b0+282 2 8 11 8 30 vs.jit-wasm/-ir-node-block?
+b0+446 2 -8 60 -8 69
+b0+448 2 8 11 8 30 vs.jit-wasm/-ir-node-block?
 b0+691 2 -6 26 -1 57 cond
 b0+693 2 8 31 8 57
 b0+701 2 -6 26 -1 57 cond
