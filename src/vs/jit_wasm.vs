@@ -11409,19 +11409,31 @@
         ps    (if (>= hf 0) (w5-cx-positions hf fl mts nb) (-vempty))
         cx    (and (w5-cx-carry? mb env (-vcount ps)) (not (w5-sc-elide? node env)))   ;; L24 K7: the loop carries
         d0    (w5-sc-depth env)]
+    ;; THE INIT SCOPE (perf-B 2026-11-26): when the loop carries, the carry scope opens at the loop's depth FIRST and the
+    ;; inits run in a scope of their own one above it (the depth the iteration's scope takes at the loop head), closed
+    ;; (r.sc with no value) once the carry has kept each carried local. A carried value is then counted by its carry slot
+    ;; alone — as a value made inside an iteration is — so the recur that replaces it frees it; an init's temporaries no
+    ;; holder took are freed at that close. A named local's value was minted outside the init scope, which never touches it.
+    ;; MEASURED before (CP25 c8bc69ea, PB box): (loop [s (counter 0) …] (recur (rest s) …)) over a lazy-seq chain kept the
+    ;; head in the enclosing scope for the loop's life and, through the head's realized state, every cell: max RSS 87 /
+    ;; 242 / 549 MB at 100k / 400k / 1M; the same walk with the head made inside the iteration stayed at 40 / 41 / 41 MB.
+    ;; The c15 / c22 museum lazy shapes ran out of the slab at 1M on this.
+    (when cx
+      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) (ir-body node))
+      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) (+ d0 1)) nil))
     ;; init each loop local: emit init coerced to its FINAL (joined) type, hold it when it is a slab offset (and the loop
     ;; does not carry), set.
-    (loop [i 0 e env]
+    (loop [i 0 e (if cx (w5-sc-open-env (w5-sc-open-env env)) env)]
       (if (< i nb)
         (do (w5-emit-as mb (bind-init node i) e (-vnth mts i))
             (when (and (not cx) (w5-hold-loop-slot? hf fl mts i)) (w5-emit-hold mb env))
             (vs.jit.wasm-builder/local-set mb (windex mb (-vnth slots i)))   ;; remapped (slot+1 under wmulti; = slot otherwise)
             (recur (inc i) (w5-env-put e (-vnth slots i) (-vnth mts i))))
         :ok))
-    ;; L24 K7: the carry scope opens at the loop's depth, each carried local kept at its slot
+    ;; L24 K7: each carried local kept at its slot of the carry scope; then the init scope closes
     (when cx
-      (w5-emit-sc-open-for mb env (+ (w5-sc-base mb env) d0) (ir-body node))
-      (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps))
+      (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps)
+      (w5-emit-sc-close-neutral mb env (+ (w5-sc-base mb env) (+ d0 1))))
     (w5-loop-open mb (w6-valtype rmt))             ;; loop (result rmt) — w6-valtype maps an offset/FLOAT-box rmt → i32; identity for scalars
     ;; L24: the ITERATION's scope opens at the loop head (re-entered by every recur's br), one above the carry scope when
     ;; the loop carries; a recur closes the iteration with no value, a leaf closes down to the loop's base with the value

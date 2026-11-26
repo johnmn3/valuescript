@@ -5,17 +5,12 @@ b0+22 2 2 18 2 27 vs.jit-wasm/-vempty
 b0+485 2 2 3 5 12
 b0+506 2 3 9 3 26
 b0+508 2 3 14 3 25 vs.jit-wasm/-vcount
-b0+749 2 0 53 0 60
-b0+821 2 3 14 3 25 vs.jit-wasm/-vcount
-b0+917 2 0 38 0 47 vs.jit-wasm/-vempty
-b0+989 2 3 14 3 25 vs.jit-wasm/-vcount
 b0+999 2 3 9 3 26
 b0+1030 2 3 5 5 11
 b0+1032 2 4 14 4 21
 b0+1044 2 4 38 4 45
 b0+1179 2 4 34 4 88
-b0+1181 2 0 25 0 93
-b0+1318 2 4 60 4 71 vs.jit-wasm/-vnth
+b0+1181 2 4 60 4 71 vs.jit-wasm/-vnth
 b0+2108 2 4 46 4 75
 b0+2114 2 4 34 4 88
 b0+2115 2 4 76 4 87 vs.jit-wasm/-vnth

@@ -1,35 +1,17 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -29 58 -29 66
-b0+21 2 2 14 2 34 vs.jit-wasm/w5-guard-params
-b0+186 2 -97 50 -97 77 vs.jit-wasm/w5-guard-param-local?
-b0+239 2 -75 63 -75 83 vs.jit-wasm/ir-local-slot
-b0+264 2 -97 50 -97 77 vs.jit-wasm/w5-guard-param-local?
-b0+268 2 2 14 2 34 vs.jit-wasm/w5-guard-params
-b0+347 2 -102 59 -102 69
-b0+359 2 2 14 2 34 vs.jit-wasm/w5-guard-params
-b0+435 2 -96 44 -96 76 vs.jit-wasm/w5-guard-bit
-b0+440 2 2 14 2 34 vs.jit-wasm/w5-guard-params
+b0+11 2 2 14 2 34 vs.jit-wasm/w5-guard-params
 b0+571 2 2 3 14 22
-b0+573 2 -2 9 -2 17 vs.jit-wasm/w5-guard-sparams
-b0+691 2 -96 58 -96 75 vs.jit-wasm/ir-local-slot
-b0+716 2 -2 9 -2 17 vs.jit-wasm/w5-guard-sparams
-b0+1033 2 -78 43 -77 79 and
-b0+1043 2 -2 9 -2 17 vs.jit-wasm/w5-guard-sparams
+b0+573 2 2 41 2 62 vs.jit-wasm/w5-guard-sparams
 b0+1129 2 2 3 14 22
 b0+1131 2 3 16 3 30 vs.jit-wasm/w5-rung-why?
-b0+1335 2 -57 22 -57 29
-b0+1360 2 3 16 3 30 vs.jit-wasm/w5-rung-why?
 b0+1365 2 3 11 3 74 and
 b0+1451 2 3 31 3 41
-b0+1461 2 -2 18 -2 42
+b0+1461 2 3 11 3 74 and
 b0+1547 2 3 42 3 53
-b0+1557 2 -4 12 -4 105
-b0+1559 2 -2 5 -2 45
+b0+1557 2 3 11 3 74 and
 b0+1643 2 3 54 3 73
-b0+1649 2 -2 5 -2 45
-b0+1653 2 -2 18 -2 42
-b0+1657 2 3 11 3 74 and
+b0+1649 2 3 11 3 74 and
 b0+1741 2 2 3 14 22
 b0+1743 2 4 31 4 48 vs.jit-wasm/w5-why-frame
 b0+2067 2 2 3 14 22
@@ -49,16 +31,11 @@ b0+2540 2 8 20 8 57 and
 b0+2628 2 8 16 8 89
 b0+2630 2 8 58 8 84
 b0+2644 2 8 16 8 89
-b0+2645 2 -97 41 -97 49
-b0+2649 2 8 16 8 89
 b0+2650 2 7 7 14 20
 b0+2652 2 9 20 9 34 vs.jit-wasm/w5-rung-why?
 b0+2886 2 9 15 9 44 and
-b0+2972 2 -78 43 -77 79 and
-b0+2976 2 9 35 9 43
+b0+2972 2 9 35 9 43
 b0+3029 2 9 15 9 44 and
-b0+3084 2 -102 54 -102 81 and
-b0+3089 2 9 15 9 44 and
 b0+3113 2 7 7 14 20
 b0+3115 2 10 35 10 52 vs.jit-wasm/w5-why-frame
 b0+3439 2 7 7 14 20
@@ -67,9 +44,9 @@ b0+3578 2 10 53 10 125
 b0+3586 2 7 7 14 20
 b0+3601 2 12 16 12 24
 b0+3658 2 12 11 12 25
-b0+3819 2 9 15 9 44 and
+b0+3819 2 11 9 14 19 cond
 b0+3824 2 13 16 13 25
 b0+3881 2 13 11 13 26
-b0+4042 2 9 15 9 44 and
+b0+4042 2 11 9 14 19 cond
 b0+4051 2 5 5 14 21
 b0+4052 0 0 0 0 0
