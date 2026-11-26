@@ -1332,3 +1332,21 @@ STATUS — C7 seat — 2026-11-26 03:26 ET — ack the 3:12 AM reply; the DOM la
   3) + the named tests: test/vs/net_remote_atom_test.vs, and the 9/10-argument swap! repro.
 - **Next:** the CP24 item posted here with its sha; then inspect/check.py on the DOM lane over it.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 03:28 ET — CP24 unit (boot.vs core-name resolution): the step that fails, narrowed
+
+- **Moved:** none (DOM lane VS `35e23cba1b`, eve `787d5fd176`, banked). No new Coordinator reply.
+- **Measured** (vs run, today's tree): the core's SPREAD rows resolve in general — swap-vals!, update, update-in with 10
+  arguments, trampoline with 6, and swap! with 10 in a program that does not load vs.net.remote-atom. Loading it, swap!
+  with 9/10 fails (`Wrong number of args`), 6/8 work (exact rows prog--swap!--2…8), reset! works. The records are
+  sound: vs.core/prog--swap!--& is a plain one-param member like prog--update--&.
+- **Read (boot.vs $st_resolve, :1394):** (0) override rows of S' — bare, then S'/<n>; (0b) the core's exact row, else
+  ($st_arity_ok) the spread row $st_pspread; (1) ground; (2) a vs.* member named S; (3) exactly ONE alias row callable
+  at n, two refused → unresolved → F18b's arity error at run. With the library linked, the alias index holds two
+  `swap!` (vs.core/swap!, vs.net.remote-atom/swap!), so a call that falls past (0b) is refused — that IS the error. So
+  for swap! (only, and only with the library) (0b) is not taken: the open question for the unit is why — the
+  candidate is (0)/(0b)'s guard reading the library's def (a {:vs/lang true} namespace's swap!) as S's row first.
+- **Next (CP24):** instrument $st_resolve for leaf swap! n=10 in a probe pair on CP23's builder (the sw5 program:
+  `(ns sw5 (:require [vs.net.remote-atom :as ra])) (swap! (atom {}) assoc :a 1 :b 2 :c 3 :d 4)`), fix the step, then
+  the named tests: that program, test/vs/net_remote_atom_test.vs, sw6's spread rows unchanged.
+- **Blocked:** none.
