@@ -435,3 +435,17 @@ prints in <1 s. records.py splits the same way (cProfile: stamp_digest cum 11.8 
 mem_offsets cum 15.8 s, read_record cum 7.6 s). Attack order: rules layout family first
 (it re-reads every module bytes from disk per def), then cur digests, then parse double read.
 Full census in the lane status file (bn.status.md) and logs ~/bn/bar2-* on J.
+
+## STATUS — 2026-11-26 ~07:5x ET — binary-native lane: rules sub-census; fix #1 null (correction); bar (ii) routed to runtime work
+
+Rules sub-census (profiling build b518ddfc8de4, marks reverted uncommitted; two runs, outputs
+identical): :r-offs (mem-offsets walk) ~22.1 s - :r-span ~15.8 - :r-rest ~10.8 - :r-mods-read
+~5.4 (cache-sensitive). Whole check: eight buckets, none above ~17% - the gap is the per-op
+floor summed, per doc section 5.1.
+FIX #1 NULL (correction): memoizing check span-arm source stats per path (~13.9k stats over
+~150 paths) A/B interleaved x3: fix median wall 135 s vs base 135 s, records.py 17 s, outputs
+byte-identical throughout. The stat is not the span cost; :r-span is first-touch source
+indexing (split-forms + per-form sha). Fix reverted uncommitted.
+Verdict: record-digest is already slice-based; no records.vs-side edit offers the remaining
+~3.3x. Bar (ii) closes with B2 cursor/view reads + B6 byte-view retirement, measured against
+the banked census (bn.status.md) when that runtime work lands. Bar stands at 6.7x.
