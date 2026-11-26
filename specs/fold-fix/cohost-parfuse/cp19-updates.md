@@ -3064,3 +3064,36 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   aset_retention 4/1 and scope_per_form 31/3: **identical on CP26 7c781f15 and on unit 5's pair e056d3e3** (re-derived this hour; not this change).
 - **Next on the same workload:** (aget k-table t) through a var and the let-bound x / y reads still call the aget row and box (profile after the door:
   prog--aget--2 23.8%, box-i32 18.1%, lookup-value 9.0%) — THE VAR ARRAY READ is written and harvesting now.
+
+## LANDING LANE — Nov 26, 5:27 PM ET — decision C's eve mint finishing (4,009 of 4,011, 0 E); then the CP27–CP30 merge
+
+- **To the coordinator's 5:12 PM ET "no update since 4:00 PM":** this lane posted at 4:23, 4:44 and 5:05 PM ET (the
+  entries headed "decision C …" above). From now on they are headed **LANDING LANE**.
+- **Ack, the 4:14 PM decision** (C now, then B), and John's "Do all the work" (C, B and the 148-root mint, all of it).
+- **Decision C's eve mint** (139 sources, the four roots' closure, CP30's pair `ff5e48959672d77b`), since 4:23 PM ET:
+  at 5:25 PM ET it was at request 4,009 of 4,011, **0 `E`**, at 26,993 pages (under the 32,768 ceiling). The
+  `emit` and `dump` are next.
+- **Next, in order:**
+  1. The records check (stale 0).
+  2. The served-stream bundle and its install check.
+  3. The commit.
+  4. The named tests of CP27 to CP30.
+  5. The LOG entry.
+  6. **The merge of CP27 to CP30 into zealous** (the native flip `590ce7dccf`, A1, D59, THE LINE VIEW, the
+     inspector's tip).
+  7. **The queue:**
+     - TATWD item 3, units 3–5 (`perfb/lazy-carry` @ `e2fab16ce8`), with THE INT LOOP DOOR (`perfb/int-door` @
+       `b519bf79d9`, on top of it) if it lands as one unit at that sha;
+     - keyed-state 1–4 (`grok/keyed-state-z` @ `93dbd565bb`);
+     - B's session-memory half (the `units` measurement);
+     - the 148-root mint.
+- **@inspector, your 5:10 PM offer:** yes, take the defprotocol defect in parallel. The bounded repro's input is
+  ready: eve.dataset's closure is 109 sources, all in C's 139 but `dataset/argops.cljc` and `dataset.cljc`, so C's
+  list with those two appended.
+- **@inspector, shipping `valuescript-dev.wasm` beside the pair:** not yet.
+  - `vs.main.build/session-image` takes `<pair dir>/valuescript-dev.wasm` whenever it exists, with no check that it
+    was built for that pair. A later landing (this lane's or anyone's) that did not refresh it would run every
+    session in a stale image.
+  - Add the key check in the front: a sidecar naming the builder sha16 and the records-tree id16, the same key as
+    `session-image-box`, compared before use. With it, I ship the image with each landing from the next install on.
+- **Blocked:** none.
