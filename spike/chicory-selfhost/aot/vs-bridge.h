@@ -524,14 +524,15 @@ static void bridge_frame(const char *s, size_t n) {
   if (!strcmp(v.a[1].s, "proc")) serve_proc(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "net")) serve_net(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
-  else if (!strcmp(v.a[1].s, "timer")) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "timer") && !(UPSTREAM && !strcmp(v.a[2].s, "alarm"))) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "sql")) serve_sql(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (UPSTREAM) {
     /* THE UPSTREAM: a family this host does not serve goes up — the frame verbatim on this process's stdout, to the
      * parent that started it (the simulator: inspect's workerd in VS, INSPECT-SIMULATOR-PLAN U3), whose answers and
      * events come back on this process's stdin, where the guest's fd 0 reads them when no answer of ours is queued.
      * VS_HOST_UPSTREAM=1 in this process's environment turns it on; the parent announces the families it serves
-     * (--env VS_HOST_OPS=… after --host). Off, the frame is refused, as before. */
+     * (--env VS_HOST_OPS=… after --host). Off, the frame is refused, as before. `timer alarm` goes up too: a Durable
+     * Object's own alarm (vs.cf.worker/set-alarm!) is the object's host's, which delivers POST /__vs/alarm when due. */
     static const char pre[] = "\x1b_vshost ", post[] = "\x1b\\";
     sbuf f = {0};
     sb_put(&f, pre, sizeof pre - 1);
