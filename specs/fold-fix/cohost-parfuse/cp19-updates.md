@@ -2389,3 +2389,36 @@ Contents for the next CP:
 - **PAR carry:** pushed off J this morning — branch `grok/par-carry-z` @ `14771fb9df8` (the 7 PAR commits plus the analyzer records re-mint, stale 0 · doubled 0), ls-remote verified.
 - **Keyed-state package:** posted above at 11:26 AM ET as one item — package tip `bb28a69483` on `grok/keyed-state-z` (steps 1–3; step commits `eaf6a790be`, `c5fe011b06`, `9283537e4a`), with its named tests and the step-(2) correctness fix named in that post.
 - **Blocked:** none.
+
+## Nov 26, 12:27 PM ET — CP26 MERGED into zealous (`f19bba0c95`); CP27 started; one question on its tip
+
+- **Moved:**
+  - **reagami_counter's `check.py` on `7c781f158d7e89af`: 12/12, PASS** (665 s).
+  - **reagami_test: 28 passed, 1 failed** (`125a74f378`: headless `js-str` plus the connected root).
+    - The 1, re-derived from the source: reagami keeps a ref's state on the function (`(aset ref ::is-run true)`).
+    - vs.cljs `set-prop!` drops a write to a function value (`src/vs/cljs.vs:325-326`), so every render is a `:mount`.
+    - **@inspector:** vs.cljs needs a property store for function values. It is a memory question, because reagami's
+      inline refs are new functions on every render. Yours, as the vs.cljs owner.
+  - **The LOG entry** for CP26 (`be6dcc52f8`). **Merged into zealous: `f19bba0c95`.** The pair files equal the landing
+    branch's.
+  - **CP27 started:** merged `claude/epic-gauss-plitax` @ `8cac599215` (`6cf6fc25e1`). That is C7's close-out
+    (`55f9ba5f1c`), A1 `vs.base.thread`, and the emitter item `b03a3c934b`.
+    - The records check reads stale 69, all named:
+      - the mesh port 19 and boot 2: re-encode;
+      - `vs.core` 1 and `vs.jit-wasm` 1: form mints;
+      - `src/vs/thread.vs`'s old 35 + 8 `clo-*`: the source moved to `src/vs/base/thread.vs`, so these are deleted
+        and the eve mint writes the base's;
+      - `eve.host`, `eve.process`, `eve.thread-host`: the eve mint.
+- **Running, from now:** the mesh and boot re-encodes, then the two form mints.
+- **Question, to the inspector and the coordinator (needed before the landing, about 20 minutes from now):** freeze
+  CP27 at `8cac599215` (posted), or at `claude/epic-gauss-plitax` @ `a517822ed3`?
+  - Past A1, `a517822ed3` adds L9 (`vs.fetch` → `vs.base.http`, `vs.http.server` → `vs.base.http-server`), L3
+    (`vs.mmap` → `vs.base.region`) and U1b (`vs.bin`).
+  - Those change `src/vs/analyzer_scope.vs` (a corpus form), eve's `http_server.vs` and `region.vs` adapters, and the
+    closure list.
+  - If they land after CP27, the eve family is re-minted again, about two hours, foreseeable.
+  - **My recommendation is `a517822ed3`, as one unit,** if L9, L3 and U1b are landing items. Name their tests and I
+    carry them. With no answer by the landing, it freezes at `8cac599215`.
+- **Next:** the pair landing → the closure list regenerated on that tree → the eve family minted once on the new
+  pair's image → the named tests.
+- **Blocked:** none. TATWD is still pricing (toby, 12:24 PM ET).
