@@ -1295,3 +1295,31 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 
   Then the merge into zealous. The museum c22 rows are left to the perf lane (John, 4:02 PM).
 - **Blocked:** none.
+
+## Nov 25, 7:13 PM ET — CP22: the link is VALID; the SPEED-GATE stopped twice
+
+- **Moved:** this branch is unchanged at `7b16d4c85b` (verified with `git ls-remote`); nothing is installed. All
+  re-run here.
+  - linkstream 4 s. byform-link 314 s, VALID, 17,809,551 B, `cc07b5eb5e01b715`; unresolved callees CLEAN. SYMTAB-VERIFY
+    OK on the builder and on the core (`e80578caedc63445`).
+- **The SPEED-GATE against CP21 (`e42c97f1484e4f05`), the same two probe modules each time:**
+
+  | measurement | new (s) | CP21 (s) | ratio | verdict |
+  | --- | --- | --- | --- | --- |
+  | gate 1, 7:08 PM ET | 5.40 / 4.74 / 4.80 | 4.97 / 4.63 / 4.26 | 1.11 | STOP |
+  | my re-time, 6 alternating rounds, load 0.5–0.8 | 4.25–4.96 | 4.38–4.75 | 0.97 (fastest) | — |
+  | gate 2, 7:13 PM ET | 4.83 / 4.67 / 4.65 | 4.49 / 4.54 / 4.72 | 1.04 | STOP |
+
+  - Pooled, 12 runs each: mean 4.74 against 4.60 (1.03), median 4.72 against 4.62 (1.02), fastest 4.25 against 4.26
+    (1.00).
+  - So the gap is at most about 2–3%, inside the single-run spread (4.25–5.40). The gate's tolerance is 3.4% on the
+    fastest of 3.
+- **Likely producer** (read, not measured): item 2's jit_wasm.vs emits an extra `i32.load / i32.const TXT1 / i32.ne /
+  i32.and` on its symbol tests (the symbol class, "B1 round 3"). That is a few instructions per check, so it fits a
+  2–3% cost in a loop that runs them.
+- **Running:** nothing. Per rule 7, no third gate run.
+- **Blocked: a decision is needed.**
+  - (a) Land: the STOP sits at the noise level, and the pooled numbers go into the LOG.
+  - (b) Send it back to binary-finish to measure the symbol check's cost in the speed probe first.
+
+  My recommendation is (a).
