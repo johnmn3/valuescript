@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/local-fnidx
 source src/vs/jit_wasm.vs
 span sha256:1313a2d3fb0c73b0ccf7cca55c84a8bc12da50322edbded60a94875fe4538023 117
-module fn fn.wasm sha256:1c9e8f1a07a6a9fd1165bf815b1c7a8b0458229434ceabdda5b9f509571edb2b 439 kind=1
-leaf fn 0 "_slotFnEnv"
-leaf fn 1 "slot"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
+module fn fn.wasm sha256:f1f1759e964eb77a3f530789f145abc2e75c3c3bec134cca8fd4dc50e24dbf42 473 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "_slotFnEnv"
+leaf fn 2 "slot"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
 layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

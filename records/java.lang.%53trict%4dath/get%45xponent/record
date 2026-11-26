@@ -1,0 +1,24 @@
+vs-record 1
+name java.lang.StrictMath/getExponent
+source src/java/lang/StrictMath.vs
+span sha256:4bac42bcf8b21124f2173674328ebfab016dc6f02dc6068b7f301755cf80b5cf 63
+order 1000000
+module fn fn.wasm sha256:569376f99c8288ddcea263ccf54c4bab2b036aa38ce1c37c8546504c31a9bd66 1458 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "getExponent"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "values-equal"
+leaf fn 14 "java.lang.StrictMath/-bexp"
+leaf fn 15 "nth"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

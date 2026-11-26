@@ -3,7 +3,7 @@ name vs.interop/construct*
 source src/vs/interop.vs
 span sha256:2f69c7a10e6c7060530968ec06388c588c50a23d92f4363606502e695a6d9341 1235
 order 1000000
-module fn fn.wasm sha256:0781d22c9d09656dd2286fa01de2fe77d1819044734fd38529eb609a800ec370 3107 kind=1 arity=66
+module fn fn.wasm sha256:b51a8476c87a46fb610f7e3da5b0c495afd5bb2205f3a4dd0864f6a3273e976e 3232 kind=1 arity=66
 leaf fn 0 "vs.interop/-builtin"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -37,4 +37,4 @@ leaf fn 29 " args"
 leaf fn 30 "java.lang.IllegalArgumentException"
 leaf fn 31 "throw-error"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

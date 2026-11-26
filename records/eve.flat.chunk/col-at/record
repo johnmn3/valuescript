@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/col-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0c7e7ba89f8e72703d349f30a663fa0a78913a188d73cb4aa719a1d705cbf23c 2318
-module meta meta.wasm sha256:ecfc33f53a26dd0b4d8a5d7f472e41d25b6a9ddff0b621ea8e7cbf3a04f9df47 1215 kind=0
-module value value.wasm sha256:a5142e5c4f89babdd096ae819820d3ed220d77a7ef34a9fd455a109f1666837c 395 kind=2
-module meta.1 meta.1.wasm sha256:b3d4a01411be86a746d9056820a1a8bae3896988f27f5dd61168d2e4821f8c3d 616 kind=0
-module fn fn.wasm sha256:8f1062608226a7ccdbe2572fef8438e515b9f1933b5526eb7829d08a0e7d9926 29778 kind=1 arity=67
+module meta meta.wasm sha256:daf10a7ff986d3dc6f9d49dd3e887e1cbaa666b527d1fe89507317ec8fc3dc0e 1293 kind=0
+module value value.wasm sha256:425ef4397f51b2f46b79b6ce7b5dd3232b51855953e7532795e7609b40cedba0 473 kind=2
+module meta.1 meta.1.wasm sha256:f89194418aff7b690002d7892505a0acf31096d084eaca44dd792387677c918f 694 kind=0
+module fn fn.wasm sha256:6c5f14b552bdc20472506d6a7391a9742072ca3ea67b9e3c5f45f18d2e9bd9bb 33512 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/col-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,41 +55,41 @@ leaf fn 8 "\x02:valid"
 leaf fn 9 "\x02:n"
 leaf fn 10 "vs.core/num-quot"
 leaf fn 11 "vs.core/num-add"
-leaf fn 12 "vs.core/num-int"
-leaf fn 13 "aget"
-leaf fn 14 "vs.core/num-ulong"
-leaf fn 15 "vs.core/num-bnot"
-leaf fn 16 "vs.core/num-rem"
-leaf fn 17 "\x02:kind"
-leaf fn 18 "vs.core/num-equals"
-leaf fn 19 "vs.core/num-mul"
-leaf fn 20 "eve.flat-io/i32"
-leaf fn 21 "eve.flat-io/i64"
-leaf fn 22 "eve.flat.chunk/i64->host"
-leaf fn 23 "eve.flat-io/f32"
-leaf fn 24 "eve.flat.chunk/f32->host"
-leaf fn 25 "eve.flat-io/f64"
-leaf fn 26 "\x02:syms"
-leaf fn 27 "nth"
-leaf fn 28 "eve.flat-io/u16"
-leaf fn 29 "eve.flat-io/u32"
-leaf fn 30 "vs.core/num-inc"
-leaf fn 31 "vs.core/num-sub"
-leaf fn 32 "eve.flat-io/utf8"
-leaf fn 33 "\x02:wide?"
-leaf fn 34 "eve.flat.chunk/read-value"
-leaf fn 35 "\x02:batch-off"
-leaf fn 36 "eve.flat.chunk/row-handle"
-leaf fn 37 "\x02:width"
-leaf fn 38 "\x02:base"
-leaf fn 39 "java.lang.IllegalArgumentException"
-leaf fn 40 "No matching clause: "
-leaf fn 41 "cons"
-leaf fn 42 "seq-rest"
-leaf fn 43 "vs.interop/java-str"
-leaf fn 44 "vs.core/prog-h-throwable"
-leaf fn 45 "throw-error"
-leaf fn 46 "eve.flat.chunk/i64-add"
+leaf fn 12 "vs.core/rt-scope-open-mark"
+leaf fn 13 "vs.core/num-int"
+leaf fn 14 "vs.core/num-double"
+leaf fn 15 "aget"
+leaf fn 16 "vs.core/num-ulong"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "vs.core/num-rem"
+leaf fn 19 "\x02:kind"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "vs.core/num-mul"
+leaf fn 22 "eve.flat-io/i32"
+leaf fn 23 "eve.flat-io/i64"
+leaf fn 24 "eve.flat-io/f32"
+leaf fn 25 "float"
+leaf fn 26 "eve.flat-io/f64"
+leaf fn 27 "\x02:syms"
+leaf fn 28 "nth"
+leaf fn 29 "eve.flat-io/u16"
+leaf fn 30 "eve.flat-io/u32"
+leaf fn 31 "vs.core/num-inc"
+leaf fn 32 "vs.core/num-sub"
+leaf fn 33 "eve.flat-io/utf8"
+leaf fn 34 "\x02:wide?"
+leaf fn 35 "eve.flat.chunk/read-value"
+leaf fn 36 "\x02:batch-off"
+leaf fn 37 "eve.flat.chunk/row-handle"
+leaf fn 38 "\x02:width"
+leaf fn 39 "\x02:base"
+leaf fn 40 "java.lang.IllegalArgumentException"
+leaf fn 41 "No matching clause: "
+leaf fn 42 "cons"
+leaf fn 43 "seq-rest"
+leaf fn 44 "vs.interop/java-str"
+leaf fn 45 "vs.core/prog-h-throwable"
+leaf fn 46 "throw-error"
 leaf fn 47 "\x02:ends"
 leaf fn 48 "\x02:runs"
 leaf fn 49 "vs.core/num-dec"
@@ -102,6 +102,9 @@ leaf fn 55 "vs.core/rt-kvmap-own"
 leaf fn 56 "ex-info"
 inline eve.flat-io/u8
 inline eve.flat.chunk/col-at-run
+inline eve.flat.chunk/f32->host
+inline eve.flat.chunk/i64->host
+inline eve.flat.chunk/i64-add
 inline eve.flat.chunk/off-at
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

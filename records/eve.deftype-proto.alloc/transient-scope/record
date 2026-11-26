@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/transient-scope
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:da224f500b2ccec6e1dbe40352e0f7d9ae0d2cb5d89cf7e6410b224725d505d9 506
-module meta meta.wasm sha256:7c5a9fd6cc61c40d7ae4bdf4ecc4220bed14aeec2f3990e59a52e1da43365a12 1019 kind=0
-module fn fn.wasm sha256:30f4b0c0bb29ca5cf3ddc6f7e8116ed28787c8559e2416e628f986866fc97b6d 1177 kind=1 arity=65
+module meta meta.wasm sha256:0d79ae41abd028438aa89e73b6a3fd604d972a9957f169c578097c481a124f0a 1097 kind=0
+module fn fn.wasm sha256:4189c887c12419e9e94bd196584b629e09a9986d067491dbd8e01b57db7acda5 1275 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.alloc/transient-scope"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 13 "vs.core/rt-struct-alloc-t"
 leaf fn 14 "vs.core/rt-struct-set-mut"
 inline eve.deftype-proto.alloc/scope-sio
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

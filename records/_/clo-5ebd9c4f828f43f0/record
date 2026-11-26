@@ -2,12 +2,8 @@ vs-record 1
 name clo-5ebd9c4f828f43f0
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:913068137cb8bc7e27dc973cd9c9ac5d6dc3d1251499b25136d64dc6c7eff412 298
-order 1010953
-module clo-5ebd9c4f828f43f0 clo-5ebd9c4f828f43f0.wasm sha256:aac5305fbcc539fd89fd8f9267a47b88c287c554b129ed02126591ebfb1f8570 581 kind=1 cid=clo-5ebd9c4f828f43f0 capc=0 argc=1 arity=65
-module clo-5ebd9c4f828f43f0.1 clo-5ebd9c4f828f43f0.1.wasm sha256:aac5305fbcc539fd89fd8f9267a47b88c287c554b129ed02126591ebfb1f8570 581 kind=1 cid=clo-5ebd9c4f828f43f0 capc=0 argc=1 arity=65
+module clo-5ebd9c4f828f43f0 clo-5ebd9c4f828f43f0.wasm sha256:44bb428d792a4c4676bc7bf6125e5c15fc2f07bdbde3cec6263e12e12db2ae74 679 kind=1 cid=clo-5ebd9c4f828f43f0 capc=0 argc=1 arity=65
 leaf clo-5ebd9c4f828f43f0 0 "vs.core/num-bnot"
 leaf clo-5ebd9c4f828f43f0 1 "vs.core/rt-lng-bits"
-leaf clo-5ebd9c4f828f43f0.1 0 "vs.core/num-bnot"
-leaf clo-5ebd9c4f828f43f0.1 1 "vs.core/rt-lng-bits"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

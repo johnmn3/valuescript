@@ -1,0 +1,18 @@
+vs-record 1
+name clo-ba2136b9d82e210f
+source vendor/eve/src/eve/deftype_proto/emission.cljc
+span sha256:3b927039adfecaae8abcff7c7c860c9e5295826e953f43ad619f453e1b91d6c1 806
+module clo-ba2136b9d82e210f clo-ba2136b9d82e210f.wasm sha256:10f5f1b23c58a4a7544f0501331dcc1854efffa25000e62ee8dd529433b5cc2f 880 kind=1 cid=clo-ba2136b9d82e210f capc=0 argc=1 arity=65
+leaf clo-ba2136b9d82e210f 0 "\x02:name"
+leaf clo-ba2136b9d82e210f 1 "get"
+leaf clo-ba2136b9d82e210f 2 "identity"
+leaf clo-ba2136b9d82e210f 3 "keyword"
+leaf clo-ba2136b9d82e210f 4 "\x02:type-class"
+leaf clo-ba2136b9d82e210f 5 "\x02:type-hint"
+leaf clo-ba2136b9d82e210f 6 "name"
+leaf clo-ba2136b9d82e210f 7 "\x02:keyword"
+leaf clo-ba2136b9d82e210f 8 "\x02:mutability"
+leaf clo-ba2136b9d82e210f 9 "\x02:offset"
+leaf clo-ba2136b9d82e210f 10 "vs.core/rt-kvmap-own"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

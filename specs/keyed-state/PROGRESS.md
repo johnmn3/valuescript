@@ -897,3 +897,17 @@ rule to ~/vs (PARs tree) and reports a phantom stale 68; that reading
 is an invocation defect, not a tree state. Next: merge the CP21
 integration tip 48a3ecf8db (coordinator steer 16:12 ET), then the
 step-(1) museum A/B vs the CP21 scoreboard lineage.
+
+## CP21 MERGED — 2026-11-25 ~23:5x ET (successor seat 2)
+Merged the CP21 integration tip 48a3ecf8db (coordinator steer 16:12
+ET) into grok/keyed-state-z. Zero source conflicts (analyzer.vs
+auto-merged: CP21s SBV/ZH regions and the KSR block are disjoint;
+verified 56 ksr defns + VS_KSR in GUEST_SWITCHES post-merge). All
+1,523 conflicts were records: resolved to CP21s versions, then the
+analyzer and core records re-derived in-tree (session harvests;
+two vs.core span-stale orphans cleared by delete + re-mint). Records
+check on the merged tree: 17,594 definitions, stale 0 / doubled 0
+(read through the vs-named lane-check layout). Next: the step-(1)
+museum A/B on nested_state + fsm_scan against the CP21 scoreboard
+lineage — allocations must fall from the census floors (152.48 /
+75.02 per unit), no other category rises, hashes = refs.tsv.

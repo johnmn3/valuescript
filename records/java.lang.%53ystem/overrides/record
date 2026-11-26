@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.System/overrides
+source src/java/lang/System.vs
+span sha256:343b78f8d1ca59dea4d6043ddcf9df229305e53118bc0a175398d18f54ad1713 25
+module value value.wasm sha256:5563b58ad4a6d037283e450614d99abaf857b789819625c4253ad1aeb2a5bb4b 522 kind=2
+leaf value 0 "java.lang.System/overrides"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,29 +2,27 @@ vs-record 1
 name eve.atom/atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:cf099240cb350a6b45bac04c9804abf3f47eeb9ec57015c84bb7713c1123eba7 481
-module meta meta.wasm sha256:e4268211bb8d037def6ea2d403eed30825b5eca806c76b3720d09e9c4f856baf 1022 kind=0
-module fn fn.wasm sha256:28a709a939c16ac35b44308adb87e4b57dc2ff6f26c4fc8dc38a1b5be32e9809 2060 kind=1 arity=66 rest=1
+module meta meta.wasm sha256:47d3f69eb682b9862200c6eca8e7878e51a3cd4fd717120e1e14589f303fe3f2 1044 kind=0
+module fn fn.wasm sha256:04f60b9c804ed12b441e5f641be18601ce0db686d568dc40a9b4fa8428bf0f44 2181 kind=1 arity=66 rest=1
 leaf meta 0 "eve.atom/atom-domain"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "eve.atom"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01atom-domain"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:doc"
-leaf meta 11 "A fresh in-process atom domain holding initial-value. Returns an\x0a   MmapAtomDomain. Domain options (:capacities, :coalesc-descriptors,\x0a   :mem-budget) pass through to the domain's slab I/O."
-leaf meta 12 "\x02:arglists"
-leaf meta 13 "\x01initial-value"
-leaf meta 14 "\x01&"
-leaf meta 15 "\x02:as"
-leaf meta 16 "\x01opts"
-leaf meta 17 "zipmap"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01atom-domain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A fresh in-process atom domain holding initial-value. Returns an\x0a   MmapAtomDomain. Domain options (:capacities, :coalesc-descriptors,\x0a   :mem-budget) pass through to the domain's slab I/O."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01initial-value"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x02:as"
+leaf meta 14 "\x01opts"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq"
 leaf fn 1 "seq-to-map-for-destructuring"
 leaf fn 2 "seq?"
@@ -61,4 +59,4 @@ inline eve.atom/MmapAtomDomain--vs-new
 inline eve.atom/create-atom-domain!
 inline eve.deftype-proto.alloc/init-domain-views!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

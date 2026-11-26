@@ -1,0 +1,25 @@
+vs-record 1
+name eve.fsync/file-syscalls
+source vendor/eve/src/eve/fsync.cljc
+span sha256:6acd164690c0ebc43647a378a5a818bffaae92f82ddd734dc89e89599d6d5a12 53
+module meta meta.wasm sha256:0204cb675ae856f18573dba964d2fb9030dda32f7f7dcfdce8749618f3a0bfa2 764 kind=0
+module fn fn.wasm sha256:574acabc5dd893d5f794b37180f6a43689eba35ce3ac96acbce5667272b6e738 605 kind=1 arity=64
+leaf meta 0 "eve.fsync/file-syscalls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.fsync"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-syscalls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.fsync/provider"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

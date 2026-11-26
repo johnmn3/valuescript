@@ -1,0 +1,10 @@
+vs-record 1
+name java.lang.StrictMath/-nz
+source src/java/lang/StrictMath.vs
+span sha256:2cfc9493f785b0cadaf6182a356d0bdf5562fe2e11a367483d70b76c7936014d 14
+module value value.wasm sha256:094d4ce0594c96238ddd0e342ef47905f47216809cdea152847d091ec2e2806a 480 kind=2
+leaf value 0 "java.lang.StrictMath/-nz"
+leaf value 1 "vs--neg-zero"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/get
 source vendor/eve/src/eve/obj.cljc
 span sha256:8d525c5f34c7fdf3c6cf9fca535c78a17daad61413856874678308dbcfbc79cc 80
-module meta meta.wasm sha256:5f02613a367bb4ea2da17db88b2b346daff6184281c2d4cc8a6eea26474205c0 714 kind=0
+module meta meta.wasm sha256:c91a45b7f82419ddf6f07ac9c0c36ba3fcfa485dda93519360511e4cac02eace 792 kind=0
 module fn fn.wasm sha256:54ab39a4ebbbea6b6d35f27e08436caaf41b7b5800d70fe3431fbe9563b70190 880 kind=1 arity=66
 leaf meta 0 "eve.obj/get"
 leaf meta 1 "vs.core/rt-var-of"
@@ -33,4 +33,4 @@ leaf fn 8 "\x02:type"
 leaf fn 9 "eve.obj.impl/read-field"
 inline eve.obj.impl/field-value
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

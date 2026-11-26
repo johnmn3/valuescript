@@ -18,18 +18,6 @@ b0+513 2 5 7 22 64
 b0+515 2 6 18 6 27
 b0+549 2 5 7 22 64
 b0+551 2 7 13 7 44 vs.analyzer/wit-at?
-b0+579 2 -50 44 -50 83
-b0+611 2 7 13 7 44 vs.analyzer/wit-at?
-b0+631 2 -42 13 -42 21
-b0+635 2 7 13 7 44 vs.analyzer/wit-at?
-b0+832 2 -53 75 -53 82
-b0+836 2 7 13 7 44 vs.analyzer/wit-at?
-b0+847 2 -53 41 -53 87
-b0+865 2 -39 48 -39 96 vs.analyzer/accumulator-4
-b0+870 2 -53 41 -53 87
-b0+891 2 7 13 7 44 vs.analyzer/wit-at?
-b0+1084 2 -53 27 -53 40
-b0+1096 2 7 13 7 44 vs.analyzer/wit-at?
 b0+1101 2 7 9 22 63
 b0+1103 2 8 23 8 64
 b0+1105 2 8 49 8 59
@@ -39,8 +27,6 @@ b0+1166 2 9 22 9 44 vs.analyzer/wit-parse-node
 b0+1198 2 8 11 19 90
 b0+1200 2 10 22 10 77
 b0+1202 2 10 39 10 60 vs.analyzer/wit-parse-pos
-b0+1208 2 -48 54 -48 68
-b0+1213 2 10 39 10 60 vs.analyzer/wit-parse-pos
 b0+1234 2 10 22 10 77
 b0+1244 2 8 11 19 90
 b0+1246 2 11 23 11 47 vs.analyzer/accumulator-count
@@ -56,7 +42,6 @@ b0+1528 2 13 36 13 53
 b0+1560 2 13 20 13 58
 b0+1566 2 8 11 19 90
 b0+1568 2 15 15 15 28
-b0+1576 2 -50 75 -50 82
 b0+1656 2 14 13 19 89 cond
 b0+1658 2 15 49 15 74 vs.analyzer/accumulator-2
 b0+1674 2 15 31 15 80 vs.analyzer/wit-parse-result

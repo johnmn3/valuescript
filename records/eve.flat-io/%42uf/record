@@ -1,13 +1,12 @@
 vs-record 1
 name eve.flat-io/Buf
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:c06ad9890f2c5accb2a4ff237ff8482adcdd2f6eb1e16c32035facf1038a2c76 5563
-order 1
-module value value.wasm sha256:933a2d160627f9dcdbdbe56514d3857c99abcf36bd7f3e62327ac8d5ed011494 407 kind=2
-module meta meta.wasm sha256:9e1339d003cdb7235f3babb1bc79eb2c261fda22f4bf9727958c0dca4d79fc7c 402 kind=0
-module meta.1 meta.1.wasm sha256:4946fcfcaf549d81da20f05bc0819c799f7043c567d0f7ce523a7ddf040fc831 678 kind=0
-module meta.2 meta.2.wasm sha256:ed1cc65da0cefaff23c70109fa3a73a5c729959de26cd8f5b77606badcd883ae 666 kind=0
-module meta.3 meta.3.wasm sha256:d8ba28d5294a9dd24bac121824f1e0aff7595f1c6925b7d8072a487e89e80669 1159 kind=0
+span sha256:a42681cb2e67456e2341aca0bf3c9a95492038a1754b97365508ad9aa66d5655 6825
+module value value.wasm sha256:536923ada7ca6c43aacb50718a849bee3f54a9810b4049faf1097bd268f2133c 485 kind=2
+module meta meta.wasm sha256:565e0a4d0252d228eb1e63a654ddb0728cc53bf5ac4328aac21bf3de021cd291 480 kind=0
+module meta.1 meta.1.wasm sha256:b0d66d5c58f20a1ee19a902e2fddfbf3c6110d5fab34f448a3e77f9ef55429d2 757 kind=0
+module meta.2 meta.2.wasm sha256:49938de34f58fa6121bb46e360373542648e63561eec94b30df049cbe93b7520 745 kind=0
+module meta.3 meta.3.wasm sha256:8da321a3a713bb3043c9d32c8b67d434f32209af62db0a4342ce105c32719b65 1459 kind=0
 leaf value 0 "eve.flat-io/Buf"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -80,5 +79,5 @@ leaf meta.3 32 "vs.interop/register-class!"
 inline eve.encoding/arraycopy
 inline eve.flat-io/Buf--vs-new
 inline java.lang.Double/doubleToRawLongBits
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

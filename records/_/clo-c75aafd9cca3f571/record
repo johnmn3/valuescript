@@ -1,0 +1,10 @@
+vs-record 1
+name clo-c75aafd9cca3f571
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:87e7a80b0a2e29f4bcb68145bef26f926643d0936d978fd2f2f7aa69654285f2 139
+module clo-c75aafd9cca3f571 clo-c75aafd9cca3f571.wasm sha256:feda6b571fa0392275553d9611f22297decfcd1e0493c94abc11374aa1a16f9d 534 kind=1 cid=clo-c75aafd9cca3f571 capc=2 argc=1 arity=67
+leaf clo-c75aafd9cca3f571 0 "-rest"
+leaf clo-c75aafd9cca3f571 1 "get"
+leaf clo-c75aafd9cca3f571 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

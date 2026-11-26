@@ -1,0 +1,14 @@
+vs-record 1
+name clo-2b59f9122d8a6857
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-2b59f9122d8a6857 clo-2b59f9122d8a6857.wasm sha256:681869e5dd3175de3572adfd62056d64930a7de09c9beadc98e24ba3dc1af1d3 855 kind=1 cid=clo-2b59f9122d8a6857 capc=0 argc=2 arity=66
+leaf clo-2b59f9122d8a6857 0 "eve.flat.chunk/IMapSource--vs-t--lookup"
+leaf clo-2b59f9122d8a6857 1 "lookup-value"
+leaf clo-2b59f9122d8a6857 2 "\x02:eve.flat.chunk/absent"
+leaf clo-2b59f9122d8a6857 3 "vs.core/rt-ptab-call3"
+leaf clo-2b59f9122d8a6857 4 "identical?"
+leaf clo-2b59f9122d8a6857 5 "clojure.lang.MapEntry"
+leaf clo-2b59f9122d8a6857 6 "vs.interop/construct"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

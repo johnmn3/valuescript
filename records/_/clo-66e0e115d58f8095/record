@@ -1,0 +1,13 @@
+vs-record 1
+name clo-66e0e115d58f8095
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-66e0e115d58f8095 clo-66e0e115d58f8095.wasm sha256:2652553e1757d82ba137e05873d44f1ec119710d8f1ba9fb2884ec6012ca98bc 547 kind=1 cid=clo-66e0e115d58f8095 capc=0 argc=0 arity=64
+leaf clo-66e0e115d58f8095 0 "System/currentTimeMillis"
+leaf clo-66e0e115d58f8095 1 "\x02:millis"
+leaf clo-66e0e115d58f8095 2 "vs.core/rt-kvmap-own"
+leaf clo-66e0e115d58f8095 3 "\x02:vs-type"
+leaf clo-66e0e115d58f8095 4 "java.util.Date"
+leaf clo-66e0e115d58f8095 5 "assoc"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

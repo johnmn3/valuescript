@@ -1,0 +1,8 @@
+vs-record 1
+name clo-10f6eee4aee8f25c
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+module clo-10f6eee4aee8f25c clo-10f6eee4aee8f25c.wasm sha256:5ec8bc5729e5db8e2b924c40e63a32daaa3685aff47917d9d91962e3559dedd1 498 kind=1 cid=clo-10f6eee4aee8f25c capc=0 argc=3 arity=67
+leaf clo-10f6eee4aee8f25c 0 "get"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

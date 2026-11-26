@@ -1,12 +1,13 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 7 2 19
-b0+101 2 2 3 2 84
+b0+101 2 -1 35 -1 63 vs.core/prog-h-lzdrop
 b0+103 2 2 52 2 62
 b0+109 2 -1 52 -1 62 vs.core/prog-h-lzdrop
 b0+519 2 -1 7 -1 19
+b0+523 2 2 20 2 74
 b0+524 2 2 65 2 73
-b0+528 2 2 3 2 84
+b0+528 2 -1 35 -1 63 vs.core/prog-h-lzdrop
 b0+529 2 2 75 2 83
-b0+533 2 2 3 2 84
+b0+533 2 -1 35 -1 63 vs.core/prog-h-lzdrop
 b0+534 0 0 0 0 0

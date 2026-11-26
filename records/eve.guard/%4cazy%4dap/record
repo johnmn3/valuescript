@@ -1,9 +1,9 @@
 vs-record 1
 name eve.guard/LazyMap
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
-module value value.wasm sha256:c1cfd896b8e64ad2dfae14722ffed326e64a60f750fe734bc93fc98a77950a43 409 kind=2
-module meta meta.wasm sha256:aeb9646b3ea1acede5c4572d12834ed7283fe4823ca3117862ff0d4891eccc34 404 kind=0
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module value value.wasm sha256:160395af8dd41edab2cb4c441c638d4f32389f811d3d145c5cda25fe0cc45799 487 kind=2
+module meta meta.wasm sha256:1c2986c5a6064caf962a71aa06db78b538d98f18b7d1b4a6f52451cab7fa65d5 482 kind=0
 leaf value 0 "eve.guard/LazyMap"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -18,5 +18,5 @@ inline eve.guard/check!
 inline eve.guard/read-only!
 inline vs.interop/instance-of?
 inline vs.interop/java-hash
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

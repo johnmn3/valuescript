@@ -1,29 +1,29 @@
 vs-record 1
 name eve.deftype-proto.alloc/JvmSlabCtx--vs-shape
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
-span sha256:7c3008ea09d3ecf0aa59c12b84e35ffb1a6818a6a6d08ee2fb6de5a3af3f80b5 68572
-order 8
-module value value.wasm sha256:8139c991eaeb01ab71ffeec057e177788a38a5ab35ff6dd9396e02ab61a4649e 911 kind=2
-module meta meta.wasm sha256:184263429353d22a609a25feb9dd294f7925cff07db80c427bf8f6a4e89077ea 431 kind=0
-module meta.1 meta.1.wasm sha256:c44b79f8abc89734cf923acf3e6b4703d67b326b522f2c1e7fb10220ecc5f75e 1134 kind=0
-module meta.2 meta.2.wasm sha256:60434117c6e955eb850aea5f1d8f1657c9e4a5d3d17629e0b62076361843eeaf 1122 kind=0
-module meta.3 meta.3.wasm sha256:b8d94148d3afe1ac76197e412cdbed6a131ad1fd8c8e95b1baa3c27ff750060a 513 kind=0
-module meta.4 meta.4.wasm sha256:8ccf76fb28df604eba5f3712e806913dd3f685c21d8698d080440432d84bce2e 775 kind=0
-module meta.5 meta.5.wasm sha256:d3864329107c98a63384557c894f9313fd45a47d468dc68f60be94969c09bdda 777 kind=0
-module meta.6 meta.6.wasm sha256:92215bb33a7743fad8ca076ee9fb35e1e6c7044491217732eb8316c093619a34 776 kind=0
-module meta.7 meta.7.wasm sha256:deec852d737388c8df3b584e69c4cdc43ff52cdffb219568c447ee49c032531a 778 kind=0
-module meta.8 meta.8.wasm sha256:8daa41d28642aa4b55c06fdc7e16a95dcbf6c06d73014f45fb0c941915244b35 790 kind=0
-module meta.9 meta.9.wasm sha256:6177da30305cf2f8d235f1267dfc513342d1a45c4be4a822550d7f5b8f61dbf7 778 kind=0
-module meta.10 meta.10.wasm sha256:b8e5a1df8aafd11e282cab779130b6bfd575c79b47b0a10522e775983f5eeafc 776 kind=0
-module meta.11 meta.11.wasm sha256:3b9d0e7fc6492f653d9183bd720dbf9b4272fb6ffc2719b993eaf935293606f3 778 kind=0
-module meta.12 meta.12.wasm sha256:491fc5f9d0a853529f061fafbb715a02d95c0b744032e33c8721fce66120b8bc 780 kind=0
-module meta.13 meta.13.wasm sha256:83648d13c1beb8385243132a89435aab11b58d14a1d2cf910a18f1e9e9530010 774 kind=0
-module meta.14 meta.14.wasm sha256:e6e273e87de8c546d738aede2558064a6e1b116899b820929c11ab02c361570c 779 kind=0
-module meta.15 meta.15.wasm sha256:73ff640f15a8418380eab8782bb361c1c95cdef567f2d3b870a4ad9e55f4a50d 773 kind=0
-module meta.16 meta.16.wasm sha256:4219168db2d2d2f6024124e6b18dfe61bc5578c22151081f9b1056c006315a6d 519 kind=0
-module meta.17 meta.17.wasm sha256:51cdbc388d69b801bdc0134a2ccefd6dfe33bf486c09bf56e515ae1fd850c6cb 784 kind=0
-module meta.18 meta.18.wasm sha256:ecc31b355414c466b55f2d7b579d18d3a829373d2ce0fb0727303aeefcfb305c 517 kind=0
-module meta.19 meta.19.wasm sha256:a34f90ac44cf9647ff0bd0519bcd85f9c57f9f79d9961e2eff4573bd7fdf30c0 782 kind=0
+span sha256:58e92ff57d74abede39424a93679b18e13543b61f3ab04c37e37b870702d79f5 10730
+order 1
+module value value.wasm sha256:1253a5c7dbcffd6fa7ea368b0ff7d28af5a7827f689f914cd39fcf6308940df1 989 kind=2
+module meta meta.wasm sha256:f0e6807656da0d1798e269d028a02ec4e9348b2dce53867f5f1af052a35499cf 509 kind=0
+module meta.1 meta.1.wasm sha256:c1a26950540e29c08495f39490fea13a2cae4b16e3311dad3b707645ddfc0364 1156 kind=0
+module meta.2 meta.2.wasm sha256:55925c19c774f2f87556858bea7eaf5a6fad3b6f5461cbf946aa1990b515bc5d 1144 kind=0
+module meta.3 meta.3.wasm sha256:beae848640baef0faace63043dbd1ab16d62fef1717b99fc440fd8c7c3e6c745 591 kind=0
+module meta.4 meta.4.wasm sha256:d1a80c2fab0882c03f7c684616a103a95231e155b80258c2cb9d7f32891c9c20 896 kind=0
+module meta.5 meta.5.wasm sha256:22cbec1d6d2376325072b2f47fb7d70b517a33579ff45c88216b744955d30d06 898 kind=0
+module meta.6 meta.6.wasm sha256:1499cb62aa13ad1603d67c0a79e98f6988555caa8389a9b7c075d0ddbfb28ec2 897 kind=0
+module meta.7 meta.7.wasm sha256:e98ccb0cec44e7627d5c37f1cf6a6a37456998349d57db53ea528d9ea59f3482 899 kind=0
+module meta.8 meta.8.wasm sha256:de18f12c6aeb47d0a3eaeab4fc1c8d359e90896c515d7ccd4fe3852da29a8895 897 kind=0
+module meta.9 meta.9.wasm sha256:dd35bda24c54d2e69beb45572b38692329e621a437ffc7cd5c2f236a4944747a 899 kind=0
+module meta.10 meta.10.wasm sha256:c6560abb5b806a74038c17355c59bd7672e24eaacabd2905de654102918b778e 897 kind=0
+module meta.11 meta.11.wasm sha256:b9e4545496184632c7a9d04a75de6eb4022d0159794ad4bac49d79c809ccf171 899 kind=0
+module meta.12 meta.12.wasm sha256:88a863d1b07ba38d0cd3f4804692182de90c171fc5a3e8e9e85b6d1e7b10dbc0 901 kind=0
+module meta.13 meta.13.wasm sha256:11127001e9e7def453b369234ebe0b3e99672e1a121d44cc587ea60d076d7461 895 kind=0
+module meta.14 meta.14.wasm sha256:5a493f7e0bd518bfbbcb403df335b0a07366f2a6d31f1712c45ad592421af7c3 900 kind=0
+module meta.15 meta.15.wasm sha256:92f5864f3ae5bbcfd0b4a76511b9dbc4b6c666ab9e5d25cc831b9aa1e77997c9 894 kind=0
+module meta.16 meta.16.wasm sha256:3ece7b15db91942916c42e3bf1c0a2ea1b96b35a78ef8d05121772c4cd3c049f 597 kind=0
+module meta.17 meta.17.wasm sha256:f62a6816df33e2591f6d06a909c48eb1a24759c6f32169d5e488b8a1700bab2a 905 kind=0
+module meta.18 meta.18.wasm sha256:3cafa8cc76fbca91dc70a2b8539fa63ac9c136026bb26c4f321df75dcd2a9e89 595 kind=0
+module meta.19 meta.19.wasm sha256:d32eea5df225f2a6c6d5aa86f742cd2af487bd821ad757fc3c190463534abf60 903 kind=0
 leaf value 0 "eve.deftype-proto.alloc/JvmSlabCtx--vs-shape"
 leaf value 1 "eve.deftype-proto.alloc/JvmSlabCtx"
 leaf value 2 "regions"
@@ -47,63 +47,59 @@ leaf meta 0 "eve.deftype-proto.alloc/JvmSlabCtx--vs-shape"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf meta.1 0 "eve.deftype-proto.alloc/JvmSlabCtx--vs-new"
-leaf meta.1 1 "make-fn-value"
-leaf meta.1 2 "make-variadic-fn"
-leaf meta.1 3 "vs.core/rt-var-of-fnv"
-leaf meta.1 4 "\x02:ns"
-leaf meta.1 5 "eve.deftype-proto.alloc"
-leaf meta.1 6 "vs.core/rt-ns-of"
-leaf meta.1 7 "\x02:name"
-leaf meta.1 8 "\x01JvmSlabCtx--vs-new"
-leaf meta.1 9 "vs.core/rt-kvmap-own"
-leaf meta.1 10 "\x02:arglists"
-leaf meta.1 11 "\x01regions"
-leaf meta.1 12 "\x01bitmap-regions"
-leaf meta.1 13 "\x01data-offsets"
-leaf meta.1 14 "\x01bitmap-offsets"
-leaf meta.1 15 "\x01total-blocks"
-leaf meta.1 16 "\x01block-sizes"
-leaf meta.1 17 "\x01file-paths"
-leaf meta.1 18 "\x01bitmap-paths"
-leaf meta.1 19 "\x01max-blocks"
-leaf meta.1 20 "\x01desc-regions"
-leaf meta.1 21 "\x01desc-flags-regions"
-leaf meta.1 22 "\x01desc-pointer-regions"
-leaf meta.1 23 "\x01desc-offsets"
-leaf meta.1 24 "\x01mem-budget"
-leaf meta.1 25 "\x01segment-bytes"
-leaf meta.1 26 "list"
-leaf meta.1 27 "merge"
-leaf meta.1 28 "vs.core/prog-h-def-meta!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.deftype-proto.alloc"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01JvmSlabCtx--vs-new"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01regions"
+leaf meta.1 10 "\x01bitmap-regions"
+leaf meta.1 11 "\x01data-offsets"
+leaf meta.1 12 "\x01bitmap-offsets"
+leaf meta.1 13 "\x01total-blocks"
+leaf meta.1 14 "\x01block-sizes"
+leaf meta.1 15 "\x01file-paths"
+leaf meta.1 16 "\x01bitmap-paths"
+leaf meta.1 17 "\x01max-blocks"
+leaf meta.1 18 "\x01desc-regions"
+leaf meta.1 19 "\x01desc-flags-regions"
+leaf meta.1 20 "\x01desc-pointer-regions"
+leaf meta.1 21 "\x01desc-offsets"
+leaf meta.1 22 "\x01mem-budget"
+leaf meta.1 23 "\x01segment-bytes"
+leaf meta.1 24 "list"
+leaf meta.1 25 "merge"
+leaf meta.1 26 "vs.core/prog-h-def-meta!"
 leaf meta.2 0 "eve.deftype-proto.alloc/->JvmSlabCtx"
-leaf meta.2 1 "make-fn-value"
-leaf meta.2 2 "make-variadic-fn"
-leaf meta.2 3 "vs.core/rt-var-of-fnv"
-leaf meta.2 4 "\x02:ns"
-leaf meta.2 5 "eve.deftype-proto.alloc"
-leaf meta.2 6 "vs.core/rt-ns-of"
-leaf meta.2 7 "\x02:name"
-leaf meta.2 8 "\x01->JvmSlabCtx"
-leaf meta.2 9 "vs.core/rt-kvmap-own"
-leaf meta.2 10 "\x02:arglists"
-leaf meta.2 11 "\x01regions"
-leaf meta.2 12 "\x01bitmap-regions"
-leaf meta.2 13 "\x01data-offsets"
-leaf meta.2 14 "\x01bitmap-offsets"
-leaf meta.2 15 "\x01total-blocks"
-leaf meta.2 16 "\x01block-sizes"
-leaf meta.2 17 "\x01file-paths"
-leaf meta.2 18 "\x01bitmap-paths"
-leaf meta.2 19 "\x01max-blocks"
-leaf meta.2 20 "\x01desc-regions"
-leaf meta.2 21 "\x01desc-flags-regions"
-leaf meta.2 22 "\x01desc-pointer-regions"
-leaf meta.2 23 "\x01desc-offsets"
-leaf meta.2 24 "\x01mem-budget"
-leaf meta.2 25 "\x01segment-bytes"
-leaf meta.2 26 "list"
-leaf meta.2 27 "merge"
-leaf meta.2 28 "vs.core/prog-h-def-meta!"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.deftype-proto.alloc"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01->JvmSlabCtx"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01regions"
+leaf meta.2 10 "\x01bitmap-regions"
+leaf meta.2 11 "\x01data-offsets"
+leaf meta.2 12 "\x01bitmap-offsets"
+leaf meta.2 13 "\x01total-blocks"
+leaf meta.2 14 "\x01block-sizes"
+leaf meta.2 15 "\x01file-paths"
+leaf meta.2 16 "\x01bitmap-paths"
+leaf meta.2 17 "\x01max-blocks"
+leaf meta.2 18 "\x01desc-regions"
+leaf meta.2 19 "\x01desc-flags-regions"
+leaf meta.2 20 "\x01desc-pointer-regions"
+leaf meta.2 21 "\x01desc-offsets"
+leaf meta.2 22 "\x01mem-budget"
+leaf meta.2 23 "\x01segment-bytes"
+leaf meta.2 24 "list"
+leaf meta.2 25 "merge"
+leaf meta.2 26 "vs.core/prog-h-def-meta!"
 leaf meta.3 0 "eve.deftype-proto.alloc/ISlabIO"
 leaf meta.3 1 "lookup-value"
 leaf meta.3 2 "eve.deftype-proto.alloc/JvmSlabCtx"
@@ -113,7 +109,7 @@ leaf meta.4 0 "eve.deftype-proto.alloc/JvmSlabCtx"
 leaf meta.4 1 "lookup-value"
 leaf meta.4 2 "vs.core/prog-h-type-key"
 leaf meta.4 3 "identity"
-leaf meta.4 4 "clo-46f82c1379be99db"
+leaf meta.4 4 "clo-54e54ab2599a8c0f"
 leaf meta.4 5 "vs.core/rt-win-open"
 leaf meta.4 6 "vs.core/rt-win-q1"
 leaf meta.4 7 "vs.core/rt-win-q2"
@@ -126,7 +122,7 @@ leaf meta.5 0 "eve.deftype-proto.alloc/JvmSlabCtx"
 leaf meta.5 1 "lookup-value"
 leaf meta.5 2 "vs.core/prog-h-type-key"
 leaf meta.5 3 "identity"
-leaf meta.5 4 "clo-e89310b5921948ff"
+leaf meta.5 4 "clo-1b2b1a49e3f2ded1"
 leaf meta.5 5 "vs.core/rt-win-open"
 leaf meta.5 6 "vs.core/rt-win-q1"
 leaf meta.5 7 "vs.core/rt-win-q2"
@@ -165,7 +161,7 @@ leaf meta.8 0 "eve.deftype-proto.alloc/JvmSlabCtx"
 leaf meta.8 1 "lookup-value"
 leaf meta.8 2 "vs.core/prog-h-type-key"
 leaf meta.8 3 "identity"
-leaf meta.8 4 "clo-a1200275f452a66a"
+leaf meta.8 4 "clo-d05b54a5f5f5e903"
 leaf meta.8 5 "vs.core/rt-win-open"
 leaf meta.8 6 "vs.core/rt-win-q1"
 leaf meta.8 7 "vs.core/rt-win-q2"
@@ -178,7 +174,7 @@ leaf meta.9 0 "eve.deftype-proto.alloc/JvmSlabCtx"
 leaf meta.9 1 "lookup-value"
 leaf meta.9 2 "vs.core/prog-h-type-key"
 leaf meta.9 3 "identity"
-leaf meta.9 4 "clo-bc0eddf5731e1be3"
+leaf meta.9 4 "clo-fb0493179122f391"
 leaf meta.9 5 "vs.core/rt-win-open"
 leaf meta.9 6 "vs.core/rt-win-q1"
 leaf meta.9 7 "vs.core/rt-win-q2"
@@ -301,5 +297,5 @@ leaf meta.19 9 "clo-f0eb674537475de1"
 leaf meta.19 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.19 11 "-sio-mem-region"
 leaf meta.19 12 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

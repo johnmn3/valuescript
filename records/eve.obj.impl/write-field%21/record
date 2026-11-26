@@ -2,10 +2,8 @@ vs-record 1
 name eve.obj.impl/write-field!
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:16af62317c44387107fb36585e97c3a187482ee25d59b421454d748b8319e824 543
-module meta meta.wasm sha256:3898a45c654700bc1b125373b15dff4bac3d45bacc4772c332333a65cfde5482 845 kind=0
-module fn fn.wasm sha256:3669807fd1b98490ecaf2e41ebcbf26f46e212babc6151bdc9c287429733d417 23861 kind=1 arity=69
-module clo-9c85c8f02d28a55c clo-9c85c8f02d28a55c.wasm sha256:97fdca05c7c3d3ddfa72ef5ceafbc1c0078ff0cdbaf60749990f8a9c1d9e3e4a 2798 kind=1 cid=clo-9c85c8f02d28a55c capc=0 argc=1 arity=65
-module clo-b63cd2f73a859bca clo-b63cd2f73a859bca.wasm sha256:62a1be878e97f9dc08a9867a9a2c4679b90993a5bf66525584ad673ee990d284 530 kind=1 cid=clo-b63cd2f73a859bca capc=0 argc=1 arity=65
+module meta meta.wasm sha256:5c85c055288c082f1df65fafdaba211432d48bbdae9ffb05bf1d26c9ea3444ea 923 kind=0
+module fn fn.wasm sha256:52744dba5be657dc6fef6b9fa6d89d5118afb2edfba70a884bee3decd1e42755 25345 kind=1 arity=69
 leaf meta 0 "eve.obj.impl/write-field!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,59 +61,21 @@ leaf fn 33 "vs.core/rt-store!"
 leaf fn 34 "vs.core/rt-acc-set"
 leaf fn 35 "aset"
 leaf fn 36 "alength"
-leaf fn 37 "vs.core/num-lt"
-leaf fn 38 "aget"
-leaf fn 39 "vs.core/num-inc"
-leaf fn 40 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 41 "\x02:float64"
-leaf fn 42 "mmap/f64!"
-leaf fn 43 "java.lang.IllegalArgumentException"
-leaf fn 44 "No matching clause: "
-leaf fn 45 "str"
-leaf fn 46 "vs.core/prog-h-throwable"
-leaf fn 47 "throw-error"
-leaf fn 48 "mmap/i32"
-leaf fn 49 "vs.core/num-long"
-leaf clo-9c85c8f02d28a55c 0 "nth"
-leaf clo-9c85c8f02d28a55c 1 "name"
-leaf clo-9c85c8f02d28a55c 2 "eve.encoding/-cell"
-leaf clo-9c85c8f02d28a55c 3 "lookup-value"
-leaf clo-9c85c8f02d28a55c 4 "deref"
-leaf clo-9c85c8f02d28a55c 5 "eve.encoding/CELL_BYTES"
-leaf clo-9c85c8f02d28a55c 6 "mmap/reserve!"
-leaf clo-9c85c8f02d28a55c 7 "reset!"
-leaf clo-9c85c8f02d28a55c 8 "mmap/bytes!"
-leaf clo-9c85c8f02d28a55c 9 "byte-array"
-leaf clo-9c85c8f02d28a55c 10 "vs.core/rt-lng-bits"
-leaf clo-9c85c8f02d28a55c 11 "vs.core/num-lt"
-leaf clo-9c85c8f02d28a55c 12 "vs.core/num-add"
-leaf clo-9c85c8f02d28a55c 13 "mmap/u8"
-leaf clo-9c85c8f02d28a55c 14 "vs.core/num-ubyte"
-leaf clo-9c85c8f02d28a55c 15 "vs.core/rt-store!"
-leaf clo-9c85c8f02d28a55c 16 "vs.core/rt-acc-set"
-leaf clo-9c85c8f02d28a55c 17 "aset"
-leaf clo-9c85c8f02d28a55c 18 "vs.core/num-inc"
-leaf clo-9c85c8f02d28a55c 19 "identity"
-leaf clo-9c85c8f02d28a55c 20 "\x02:int8"
-leaf clo-9c85c8f02d28a55c 21 "vs.core/num-equals"
-leaf clo-9c85c8f02d28a55c 22 "\x02:uint8"
-leaf clo-9c85c8f02d28a55c 23 "\x02:int16"
-leaf clo-9c85c8f02d28a55c 24 "\x02:uint16"
-leaf clo-9c85c8f02d28a55c 25 "\x02:int32"
-leaf clo-9c85c8f02d28a55c 26 "\x02:uint32"
-leaf clo-9c85c8f02d28a55c 27 "\x02:float32"
-leaf clo-9c85c8f02d28a55c 28 "\x02:float64"
-leaf clo-9c85c8f02d28a55c 29 "\x02:obj"
-leaf clo-9c85c8f02d28a55c 30 "\x02:array"
-leaf clo-9c85c8f02d28a55c 31 "Unknown Obj field type: "
-leaf clo-9c85c8f02d28a55c 32 "str"
-leaf clo-9c85c8f02d28a55c 33 "\x02:eve/illegal-argument"
-leaf clo-9c85c8f02d28a55c 34 "zipmap"
-leaf clo-9c85c8f02d28a55c 35 "ex-info"
-leaf clo-9c85c8f02d28a55c 36 "throw-error"
-leaf clo-b63cd2f73a859bca 0 "nth"
-leaf clo-b63cd2f73a859bca 1 "alength"
-leaf clo-b63cd2f73a859bca 2 "vs.core/num-add"
+leaf fn 37 "vs.core/rt-scope-open-mark"
+leaf fn 38 "vs.core/num-lt"
+leaf fn 39 "vs.core/num-double"
+leaf fn 40 "aget"
+leaf fn 41 "vs.core/num-inc"
+leaf fn 42 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 43 "\x02:float64"
+leaf fn 44 "mmap/f64!"
+leaf fn 45 "java.lang.IllegalArgumentException"
+leaf fn 46 "No matching clause: "
+leaf fn 47 "str"
+leaf fn 48 "vs.core/prog-h-throwable"
+leaf fn 49 "throw-error"
+leaf fn 50 "mmap/i32"
+leaf fn 51 "vs.core/num-long"
 inline eve.encoding/f32-le-bytes
 inline eve.encoding/f64-le-bytes
 inline eve.slab-io/write-bytes!
@@ -123,4 +83,4 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

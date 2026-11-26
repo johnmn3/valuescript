@@ -1,0 +1,8 @@
+vs-record 1
+name clo-e5524ac8dd9b8d23
+source vendor/eve/src/eve/atom.cljc
+span sha256:3efa563111a2f9311082e0eeb0f004bfa10c79b6e686560fe3e57864c18842b0 1427
+module clo-e5524ac8dd9b8d23 clo-e5524ac8dd9b8d23.wasm sha256:5e7c15f0114cb12209baabeea7b82ef927fd938f896c5a2951e77885ad841c70 649 kind=1 cid=clo-e5524ac8dd9b8d23 capc=1 argc=2 arity=67
+leaf clo-e5524ac8dd9b8d23 0 "vs.core/num-gt"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

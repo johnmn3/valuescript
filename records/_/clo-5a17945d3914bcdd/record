@@ -1,0 +1,24 @@
+vs-record 1
+name clo-5a17945d3914bcdd
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-5a17945d3914bcdd clo-5a17945d3914bcdd.wasm sha256:6e54700a2dde6621825d702546c8dfc722d7f2334a2c083e8b8f71333cb3561f 784 kind=1 cid=clo-5a17945d3914bcdd capc=0 argc=1 arity=65
+leaf clo-5a17945d3914bcdd 0 "\x02:ctx"
+leaf clo-5a17945d3914bcdd 1 "vs.core/prog-h-raw-get"
+leaf clo-5a17945d3914bcdd 2 "\x02:off"
+leaf clo-5a17945d3914bcdd 3 "#{"
+leaf clo-5a17945d3914bcdd 4 "vs.interop/java-str"
+leaf clo-5a17945d3914bcdd 5 "make-fn-value"
+leaf clo-5a17945d3914bcdd 6 "make-variadic-fn"
+leaf clo-5a17945d3914bcdd 7 " "
+leaf clo-5a17945d3914bcdd 8 "pr-str"
+leaf clo-5a17945d3914bcdd 9 "lookup-value"
+leaf clo-5a17945d3914bcdd 10 "eve.flat.chunk/set-elements"
+leaf clo-5a17945d3914bcdd 11 "map"
+leaf clo-5a17945d3914bcdd 12 "interpose"
+leaf clo-5a17945d3914bcdd 13 "apply"
+leaf clo-5a17945d3914bcdd 14 "}"
+leaf clo-5a17945d3914bcdd 15 "cons"
+leaf clo-5a17945d3914bcdd 16 "seq-rest"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

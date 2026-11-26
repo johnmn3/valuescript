@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/ISeqable--vs-t--seq
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:7f8b1db98bedba9a4bafaa5137bab1597920dd54ca97d0be05123d6888a59788 33
-order 4
-module value value.wasm sha256:2104ea639dca2530f5e91c6de8808a4e267b2e9724a93f039a99dd4536ac3740 411 kind=2
-module meta meta.wasm sha256:71ad9c48024cf5f3feacfe2e3c541ae8cbaa66e6d6378cbd06385917c2c4a8b7 415 kind=0
-module meta.1 meta.1.wasm sha256:177f8b0445cb2534f436e7b09aaeceaad1a2a8d0ce9da3291f7e929ac87ed3f2 488 kind=0
-module meta.2 meta.2.wasm sha256:409db5dbd0ec5bc5d1a97aa5ba6d4122f0afa784f068374e1cc79348c5193a67 452 kind=0
-module meta.3 meta.3.wasm sha256:3f4f853695689e859ea5d0dc2e6d4296685a686750256cf7bbaa53b4d5622321 625 kind=0
+order 1
+module value value.wasm sha256:efc3fb1e4561c943f81b483c10db68c1f7ee5615d60bf74659c25b7cab88fd6a 489 kind=2
+module meta meta.wasm sha256:fdf2e6ec42226a6d6e8f9d9d164ebd7eb91ea06ce80465b8c921c03d4025efda 493 kind=0
+module meta.1 meta.1.wasm sha256:a321ce7a6097210a24f3f45cfcacfa516ab163d7f8b4c10c3131e53dcada99d0 590 kind=0
+module meta.2 meta.2.wasm sha256:77bdb2075f3d381be2fc1ce818a3fc96a5f0a52bd263a5452a25bc48e2759a23 530 kind=0
+module meta.3 meta.3.wasm sha256:fca3784491021b46267715a4c5b84c0a2dc2723a669d8a910ba3bf8437343df7 704 kind=0
 leaf value 0 "eve.core/ISeqable--vs-t--seq"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

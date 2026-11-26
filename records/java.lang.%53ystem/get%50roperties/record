@@ -1,0 +1,28 @@
+vs-record 1
+name java.lang.System/getProperties
+source src/java/lang/System.vs
+span sha256:ec0e3868f71f7eb591b6555010c05f89142992a6840542f7f891c1281eb8f1dd 217
+order 1000000
+module fn fn.wasm sha256:736169abc89f498fc673ebbaab891c59138eb074ceabcd43df12c16e2c4f3d5d 1881 kind=1 arity=64
+leaf fn 0 "java.lang.System/defaults"
+leaf fn 1 "lookup-value"
+leaf fn 2 "java.lang.System/overrides"
+leaf fn 3 "deref"
+leaf fn 4 "user.home"
+leaf fn 5 "contains?"
+leaf fn 6 "get"
+leaf fn 7 "values-equal"
+leaf fn 8 "HOME"
+leaf fn 9 "java.lang.System/getenv"
+leaf fn 10 "/"
+leaf fn 11 "user.name"
+leaf fn 12 "USER"
+leaf fn 13 ""
+leaf fn 14 "identity"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "clo-d3cbd8db7a144017"
+leaf fn 17 "remove"
+leaf fn 18 "into"
+leaf fn 19 "merge"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

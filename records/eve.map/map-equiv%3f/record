@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/map-equiv?
 source vendor/eve/src/eve/map.cljc
 span sha256:639554329e9776f9fcade50dff80ce2be94e8f83d2ede8da48142ed3f91abb4b 277
-module meta meta.wasm sha256:51e98d6033be522ca5001a2acbd76254b66b6326e504f4c119b17130b365b7fd 756 kind=0
-module fn fn.wasm sha256:c60a078394c4b4a8f2af1c9a44c5278ebdcbd88866bf18689f7c78ac971dee24 664 kind=1 arity=68
+module meta meta.wasm sha256:a4c024447d1f80a39061ec1fedb271c3f529f0bc8ce7961e16cf4061aaa349d8 834 kind=0
+module fn fn.wasm sha256:9590fd5167451342e375a8855f122149f2274a8848cb7329772d5f385ecaea00 921 kind=1 arity=68
 leaf meta 0 "eve.map/map-equiv?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,5 @@ leaf fn 1 "vs.core/char-count"
 leaf fn 2 "=="
 leaf fn 3 "clo-e51f85e4ed5e31a2"
 leaf fn 4 "every?"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/forDigit
 source src/java/lang/Character.vs
 span sha256:6223983de9461f44c7024cd3b1f0c4603723f95112587ef2004dcdcc97e6a6b8 255
-order 1006960
-module fn fn.wasm sha256:c15edb5e74b9cada513b6b466f92d1372b5f69b81dcd85fc292dd6657311869d 847 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:aaf951a390bf246234cc868725b425082f7992b453da6d809fa0af1c9ac8eb8b 972 kind=1 arity=66
 leaf fn 0 "less-than"
 leaf fn 1 "greater-than"
 leaf fn 2 "greater-or-equal"
@@ -11,4 +11,4 @@ leaf fn 3 "char"
 leaf fn 4 "0123456789abcdefghijklmnopqrstuvwxyz"
 leaf fn 5 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

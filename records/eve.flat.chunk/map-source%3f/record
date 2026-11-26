@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/map-source?
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:93e5c7eb683ad345a3945f2b33edfd27f20563be138979c5e9b7a87bdfc08820 577
-order 1009272
-module fn fn.wasm sha256:282cb2405ce8913651ea59d0f004443d56bf5dbaa2cc3cbea921c146955decd8 5210 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:48be352639f3dc41527c35f97370be619e5c1fa459089bc72c087ea033541e9a 5308 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IMapSource"
 leaf fn 1 "vs.core/prog-h-type-object"
 leaf fn 2 "map?"
@@ -52,4 +52,4 @@ leaf fn 44 "assoc"
 leaf fn 45 "vs.core/prog-h-state-swap-stmt4"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

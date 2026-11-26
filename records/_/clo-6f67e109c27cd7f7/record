@@ -2,8 +2,7 @@ vs-record 1
 name clo-6f67e109c27cd7f7
 source vendor/eve/src/eve/set.cljc
 span sha256:93f7b31888efc91da8033970b8f775dbcc8cd3677c8174c540263a7411cd9971 576
-order 1011178
-module clo-6f67e109c27cd7f7 clo-6f67e109c27cd7f7.wasm sha256:391404a99e881171f38de8943c9ddbd54c3b081dccd820b25ad055b2f4cd92fa 7322 kind=1 cid=clo-6f67e109c27cd7f7 capc=2 argc=2 arity=68
+module clo-6f67e109c27cd7f7 clo-6f67e109c27cd7f7.wasm sha256:716d7defc008566d52a41a9d1ebb246de9ee768e3e4704a66c0f1838773f4439 8277 kind=1 cid=clo-6f67e109c27cd7f7 capc=2 argc=2 arity=68
 leaf clo-6f67e109c27cd7f7 0 "nth"
 leaf clo-6f67e109c27cd7f7 1 "alength"
 leaf clo-6f67e109c27cd7f7 2 "number?"
@@ -16,11 +15,13 @@ leaf clo-6f67e109c27cd7f7 8 "mmap/store-i32!"
 leaf clo-6f67e109c27cd7f7 9 "mmap/i32!"
 leaf clo-6f67e109c27cd7f7 10 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf clo-6f67e109c27cd7f7 11 "vs.core/num-pos?"
-leaf clo-6f67e109c27cd7f7 12 "vs.core/num-lt"
-leaf clo-6f67e109c27cd7f7 13 "aget"
-leaf clo-6f67e109c27cd7f7 14 "mmap/u8!"
-leaf clo-6f67e109c27cd7f7 15 "vs.core/num-inc"
-leaf clo-6f67e109c27cd7f7 16 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf clo-6f67e109c27cd7f7 17 "mmap/i32"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+leaf clo-6f67e109c27cd7f7 12 "vs.core/rt-scope-open-mark"
+leaf clo-6f67e109c27cd7f7 13 "vs.core/num-lt"
+leaf clo-6f67e109c27cd7f7 14 "vs.core/num-double"
+leaf clo-6f67e109c27cd7f7 15 "aget"
+leaf clo-6f67e109c27cd7f7 16 "mmap/u8!"
+leaf clo-6f67e109c27cd7f7 17 "vs.core/num-inc"
+leaf clo-6f67e109c27cd7f7 18 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf clo-6f67e109c27cd7f7 19 "mmap/i32"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

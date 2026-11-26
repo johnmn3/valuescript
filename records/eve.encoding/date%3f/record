@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/date?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:19f829d562aee31781b0898e199a678ad72998e9c61860ff24d1165e7a436c40 115
-module meta meta.wasm sha256:59586380b8c6dda0bba08da6224aa5864771c5b740dde9f5759d908706008419 772 kind=0
-module fn fn.wasm sha256:291117c592be8660a1214eb8d0ca3176d0b79e9e8860ec4b7a749661b0b0af8f 336 kind=1 arity=65
+module meta meta.wasm sha256:68c9a8f05d189f2ce405f775d31b22d7e8ece583baceccdbb69e51cbf2f9df28 850 kind=0
+module fn fn.wasm sha256:1597755c87847569fd1c5a132a41c0423307780f9a5bfdf38553805cdb282b45 434 kind=1 arity=65
 leaf meta 0 "eve.encoding/date?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "inst?"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

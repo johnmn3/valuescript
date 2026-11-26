@@ -31,4 +31,4 @@ leaf fn 23 "vs.core/struct-get-arm"
 leaf fn 24 "vs.core/rt-call3"
 leaf fn 25 "vs.core/coll-get-rest"
 layout value collection
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

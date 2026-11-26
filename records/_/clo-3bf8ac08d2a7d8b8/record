@@ -1,0 +1,17 @@
+vs-record 1
+name clo-3bf8ac08d2a7d8b8
+source src/java/util/concurrent/ConcurrentHashMap.vs
+span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
+module clo-3bf8ac08d2a7d8b8 clo-3bf8ac08d2a7d8b8.wasm sha256:c2956675faf4b58f47c01d23a0f6d869ab4622286c6e0e4f8655b0a76dcc4c5a 1108 kind=1 cid=clo-3bf8ac08d2a7d8b8 capc=0 argc=3 arity=67
+leaf clo-3bf8ac08d2a7d8b8 0 "java.util.AbstractMap/-methods"
+leaf clo-3bf8ac08d2a7d8b8 1 "lookup-value"
+leaf clo-3bf8ac08d2a7d8b8 2 "computeIfAbsent"
+leaf clo-3bf8ac08d2a7d8b8 3 "get"
+leaf clo-3bf8ac08d2a7d8b8 4 "\x02:vs-type"
+leaf clo-3bf8ac08d2a7d8b8 5 "java.lang.NullPointerException"
+leaf clo-3bf8ac08d2a7d8b8 6 "\x02:message"
+leaf clo-3bf8ac08d2a7d8b8 7 "\x02:cause"
+leaf clo-3bf8ac08d2a7d8b8 8 "vs.core/rt-kvmap-own"
+leaf clo-3bf8ac08d2a7d8b8 9 "throw-error"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

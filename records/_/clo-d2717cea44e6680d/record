@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d2717cea44e6680d
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-d2717cea44e6680d clo-d2717cea44e6680d.wasm sha256:1f88364da49f952243391f9821914c5ef5dd4e6630b3ab01eacd7798f17f589c 478 kind=1 cid=clo-d2717cea44e6680d capc=0 argc=1 arity=65
+leaf clo-d2717cea44e6680d 0 "meta"
+leaf clo-d2717cea44e6680d 1 "\x02:macro"
+leaf clo-d2717cea44e6680d 2 "get"
+leaf clo-d2717cea44e6680d 3 "boolean"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

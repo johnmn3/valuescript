@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IPrintWithWriter--vs-t--pr-writer
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:53416717313ef7a3da7a0e1c9243fa7655e0a62183b8d60aa5756c17f4cc06fe 59
-order 4
-module value value.wasm sha256:b1e83c00d8922be5368af5db39b0ade037c067053d6211f5b2230fa895fedcb3 425 kind=2
-module meta meta.wasm sha256:5ed380b0467386b78f73a386021ed2cc5a99a5d90eeb74a89d5dbab879c9205b 429 kind=0
-module meta.1 meta.1.wasm sha256:729b8a149daf338676534aea00c01a921fcfb05dc78fb03a0ef531f4e35595c8 502 kind=0
-module meta.2 meta.2.wasm sha256:2fe3ae22a62d48c06af998199cb0aeaaae603f852721ed0ada08061e7f05528e 480 kind=0
-module meta.3 meta.3.wasm sha256:fe71248f362038ec77c4a7a27b1fb30cce189e6149f10763c285f4262d3e7f66 675 kind=0
+order 1
+module value value.wasm sha256:0038e765403be1d95b7f802d2f7b4d8487ec1144db3be73642bd85571a662ae9 503 kind=2
+module meta meta.wasm sha256:2d713d6e139cb0890fa213d6a150ec4e91a4bb2d72dd1e93136794e47f03650d 507 kind=0
+module meta.1 meta.1.wasm sha256:61daba0e8e949ba6b83584ec628ab6949c8de2b7e58830e35e107e2bd25d7b03 604 kind=0
+module meta.2 meta.2.wasm sha256:783b5b6ac0204d0a5f83c34b24e0512e15b612c969832dc74b57603641028bc8 558 kind=0
+module meta.3 meta.3.wasm sha256:680cc1affe757512a9dc0fc5127ecbef96f648258d7517675df065ba5708deb6 754 kind=0
 leaf value 0 "eve.core/IPrintWithWriter--vs-t--pr-writer"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -38,5 +38,5 @@ leaf meta.3 11 "\x01a2__"
 leaf meta.3 12 "list"
 leaf meta.3 13 "merge"
 leaf meta.3 14 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

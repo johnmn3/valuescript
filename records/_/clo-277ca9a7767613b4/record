@@ -1,0 +1,9 @@
+vs-record 1
+name clo-277ca9a7767613b4
+source vendor/eve/src/eve/deftype_proto/data.cljc
+span sha256:04a70c5a5273bca5be0e84de257a5cd18fe804e3adadb372c4e0a736d587c4bc 1725
+module clo-277ca9a7767613b4 clo-277ca9a7767613b4.wasm sha256:bd9ba4278115756fe3a4f41c248a96fce3ac21acd419242a6ecc3faec6032afc 612 kind=1 cid=clo-277ca9a7767613b4 capc=0 argc=2 arity=66
+leaf clo-277ca9a7767613b4 0 "identical?"
+leaf clo-277ca9a7767613b4 1 "reduced"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 65 1 87 vs.core/prog-h-arr-default
+b0+11 2 -27 9 -27 16
+b0+45 2 1 65 1 87 vs.core/prog-h-arr-default
 b0+290 2 -7 38 -7 47
 b0+294 2 1 65 1 87 vs.core/prog-h-arr-default
 b0+295 2 -5 38 -5 47
 b0+299 2 1 65 1 87 vs.core/prog-h-arr-default
 b0+303 2 1 44 1 88 vs.core/prog-h-coll-mkarr
-b0+305 2 -10 9 -10 20
 b0+313 2 -7 27 -7 75
 b0+347 2 -5 27 -5 75
 b0+387 2 -10 9 -10 20

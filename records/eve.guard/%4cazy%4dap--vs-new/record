@@ -1,13 +1,13 @@
 vs-record 1
 name eve.guard/LazyMap--vs-new
 source vendor/eve/src/eve/guard.clj
-span sha256:c4f46977ab5d2b59fe8b7122b35ad5bafe924c3545f41ef90163e4c0fad28344 1664
-order 1007935
-module fn fn.wasm sha256:a12755918434ba2a2658da054a051c8289a51c60906f32262418c04da13220a0 516 kind=1 arity=66
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+order 1000000
+module fn fn.wasm sha256:18efd815a8b6cbde260e121124f911fb4a4d3d7b2041c3aa849671982ddd0b56 642 kind=1 arity=66
 leaf fn 0 "eve.guard/LazyMap--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1198488566"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

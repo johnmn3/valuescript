@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/trim-by
 source src/java/lang/String.vs
 span sha256:62562f3552774d8ad04384ea81d48b1378f7c802b170f735f0105030d541f904 482
-order 1007518
-module fn fn.wasm sha256:a45d0a4ddb07d0bbfb48ce8a27c9913d04f61454c52a83d3943cbd3c3295be0a 3006 kind=1 arity=68
+order 1000000
+module fn fn.wasm sha256:d276cbaaf22f8380381fabaef699eb32af856b7be79a358c8a5174f8067a652b 3239 kind=1 arity=68
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "less-than"
@@ -22,5 +22,5 @@ leaf fn 14 "conj"
 leaf fn 15 "vs.core/rt-supersede"
 leaf fn 16 "map"
 leaf fn 17 "apply"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

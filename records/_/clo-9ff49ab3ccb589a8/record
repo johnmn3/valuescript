@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9ff49ab3ccb589a8
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-9ff49ab3ccb589a8 clo-9ff49ab3ccb589a8.wasm sha256:6c26ac9581e9d64a92466ae70e2a6cf9728c6eeab958aa606f0cb0d8106a8b44 803 kind=1 cid=clo-9ff49ab3ccb589a8 capc=0 argc=1 arity=65
+leaf clo-9ff49ab3ccb589a8 0 "\x02:sio__"
+leaf clo-9ff49ab3ccb589a8 1 "vs.core/prog-h-raw-get"
+leaf clo-9ff49ab3ccb589a8 2 "\x02:offset__"
+leaf clo-9ff49ab3ccb589a8 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-9ff49ab3ccb589a8 4 "vs.core/num-pos?"
+leaf clo-9ff49ab3ccb589a8 5 "vs.core/num-dec"
+leaf clo-9ff49ab3ccb589a8 6 "eve.vec/nth-impl"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

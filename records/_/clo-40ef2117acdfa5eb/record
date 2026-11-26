@@ -2,8 +2,7 @@ vs-record 1
 name clo-40ef2117acdfa5eb
 source vendor/eve/src/eve/set.cljc
 span sha256:b28481d69c170ef220b4abae56e9540ff454ebde3313e07ef85996cde8494e9c 1198
-order 1011209
-module clo-40ef2117acdfa5eb clo-40ef2117acdfa5eb.wasm sha256:74cfa2ec895567cb392ec8feaa73d8b0f6f15324b3181a1449d9c4e5c4377478 1929 kind=1 cid=clo-40ef2117acdfa5eb capc=1 argc=2 arity=67
+module clo-40ef2117acdfa5eb clo-40ef2117acdfa5eb.wasm sha256:4aa9f2aa1114ec5aa932b612e56f68239591d43ee9da05e36289e7f17fb614be 2088 kind=1 cid=clo-40ef2117acdfa5eb capc=1 argc=2 arity=67
 leaf clo-40ef2117acdfa5eb 0 "nth"
 leaf clo-40ef2117acdfa5eb 1 "eve.set/hamt-conj"
 leaf clo-40ef2117acdfa5eb 2 "transient"
@@ -22,5 +21,5 @@ leaf clo-40ef2117acdfa5eb 14 "mmap/i32"
 leaf clo-40ef2117acdfa5eb 15 "eve.deftype-proto.alloc/ctx-free!"
 leaf clo-40ef2117acdfa5eb 16 "eve.deftype-proto.alloc/-sio-free!"
 leaf clo-40ef2117acdfa5eb 17 "next"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

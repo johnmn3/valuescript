@@ -1,0 +1,13 @@
+vs-record 1
+name clo-253df25fc9bfb182
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-253df25fc9bfb182 clo-253df25fc9bfb182.wasm sha256:5c96c022d1e75e5470f09124cea5a0288f900c067c078f5256821bad037ea66c 1551 kind=1 cid=clo-253df25fc9bfb182 capc=0 argc=1 arity=65
+leaf clo-253df25fc9bfb182 0 "\x02:millis"
+leaf clo-253df25fc9bfb182 1 "get"
+leaf clo-253df25fc9bfb182 2 "quot"
+leaf clo-253df25fc9bfb182 3 "values-equal"
+leaf clo-253df25fc9bfb182 4 "number-negative?"
+leaf clo-253df25fc9bfb182 5 "mod"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.set/set-equiv?
 source vendor/eve/src/eve/set.cljc
 span sha256:1d1a98906a5eeb5b67b73a1bcec934b028d52a9f640c230c8a49935fe5c4a2fc 507
-module meta meta.wasm sha256:6af0a520d32c742b051f1cbd6f08c68ba557613475ada62255f6d8c80a13d1f3 897 kind=0
-module fn fn.wasm sha256:e8b5356690f7564bc10202b33e39ec99cecf224c6e191da356ad3890351b0e7a 1063 kind=1 arity=68
+module meta meta.wasm sha256:cd38948308272935481628676b5ee4926509e32f31709a049b34eb58f954168f 975 kind=0
+module fn fn.wasm sha256:bed514c6609b27f8859d25f95d9d6cbbd56ce9c5122d79a73cff9ca3353eed15 1320 kind=1 arity=68
 leaf meta 0 "eve.set/set-equiv?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,5 +36,5 @@ leaf fn 8 "eve.core/host-seq"
 leaf fn 9 "every?"
 inline eve.core/count
 inline eve.core/seq
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

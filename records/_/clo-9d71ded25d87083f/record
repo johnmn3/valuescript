@@ -1,0 +1,11 @@
+vs-record 1
+name clo-9d71ded25d87083f
+source src/java/util/concurrent/ConcurrentHashMap.vs
+span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
+module clo-9d71ded25d87083f clo-9d71ded25d87083f.wasm sha256:5a8218c38464fd6b94d246c7d75c4eaeff414672fe7976c63fd4259ec29cfc49 534 kind=1 cid=clo-9d71ded25d87083f capc=0 argc=1 arity=65
+leaf clo-9d71ded25d87083f 0 "java.util.AbstractMap/-methods"
+leaf clo-9d71ded25d87083f 1 "lookup-value"
+leaf clo-9d71ded25d87083f 2 "size"
+leaf clo-9d71ded25d87083f 3 "get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

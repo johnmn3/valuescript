@@ -2,11 +2,11 @@ vs-record 1
 name vs.thread/thread-pcalls
 source src/vs/thread.vs
 span sha256:a6ee11f555cc0895b33d4487480e9d71d3c67827f065e3131b4d1b90c52c3be5 125
-order 1007617
-module fn fn.wasm sha256:56a18ec9f29867284eed343d7bf2fddc605042e6d4f1d4088e18decf81681728 462 kind=1 arity=65 rest=1
+order 1000000
+module fn fn.wasm sha256:e14b7462cd341c22cde00886d84c2e732a03fba1196cb81289b7916250188a4f 584 kind=1 arity=65 rest=1
 leaf fn 0 "clo-a78e1cf8b44647bc"
 leaf fn 1 "mapv"
 leaf fn 2 "vs.thread/thread-join"
 leaf fn 3 "make-fn-value"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

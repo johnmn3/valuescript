@@ -1,0 +1,15 @@
+vs-record 1
+name clo-e5ce8de6f62b11f5
+source src/vs/interop.vs
+span sha256:ebe790efa37f85d342f2096fa3d699cdcdfa646c1221f08dbc2172b9b31d4cc1 879
+module clo-e5ce8de6f62b11f5 clo-e5ce8de6f62b11f5.wasm sha256:de6c2cafe9717a5e6ae3d3c58c42283bbd65529b7f871dc88591492bae517df5 820 kind=1 cid=clo-e5ce8de6f62b11f5 capc=2 argc=1 arity=67
+leaf clo-e5ce8de6f62b11f5 0 "get"
+leaf clo-e5ce8de6f62b11f5 1 "merge"
+leaf clo-e5ce8de6f62b11f5 2 "\x02:methods"
+leaf clo-e5ce8de6f62b11f5 3 "\x02:interfaces"
+leaf clo-e5ce8de6f62b11f5 4 "concat"
+leaf clo-e5ce8de6f62b11f5 5 "distinct"
+leaf clo-e5ce8de6f62b11f5 6 "vec"
+leaf clo-e5ce8de6f62b11f5 7 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

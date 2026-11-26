@@ -2,13 +2,8 @@ vs-record 1
 name java.nio.charset.Charset/availableCharsets
 source src/java/nio/charset/Charset.vs
 span sha256:18467b6ce0830c0098fa32c44845a2bb00a110b149d6a3e5086d33f78891a6d5 87
-order 1007486
-module fn fn.wasm sha256:ac444ac36ef72e6b7047a73f46a2df82d3f856b3e634e85302c82d4465edd74c 534 kind=1 arity=64
-module clo-42af6abf7821319d clo-42af6abf7821319d.wasm sha256:f0c3cde9d453aa83690d01c983234038fd31f53645449cbed2a9a5ccb2135a1b 348 kind=1 cid=clo-42af6abf7821319d capc=0 argc=1 arity=65
-module clo-d6fba36e7e05ae78 clo-d6fba36e7e05ae78.wasm sha256:dbc11d71498851b00d437caab8f82bfe7897c4b76f471056bc2dbc801ce3e9f5 348 kind=1 cid=clo-d6fba36e7e05ae78 capc=0 argc=2 arity=66
-module clo-db288ba160ce0e38 clo-db288ba160ce0e38.wasm sha256:7eb2b31f5e71071cff63417f756f3a1045be93a916b86151c25592b9823dc84c 426 kind=1 cid=clo-db288ba160ce0e38 capc=0 argc=1 arity=65
-module clo-66d4407855536914 clo-66d4407855536914.wasm sha256:81d28f63a80c1dc8e8da625c6cd11e70c66a3a8cf4567675cb2579bd8d210048 329 kind=1 cid=clo-66d4407855536914 capc=0 argc=1 arity=65
-module clo-432074b49868b66d clo-432074b49868b66d.wasm sha256:0af9486a9b092594d36fd8795d1f5cb519977240ee61968a55889da5abecf1eb 412 kind=1 cid=clo-432074b49868b66d capc=0 argc=2 arity=66
+order 1000000
+module fn fn.wasm sha256:34b3c70dadcbe4b5a71fbe5d8b267acfc4032dda0bed3af7afb8ddf0d1fb80de 636 kind=1 arity=64
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "clo-f15bbc2d03ff90fa"
 leaf fn 2 "java.nio.charset.Charset/-names"
@@ -16,18 +11,5 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "keys"
 leaf fn 5 "map"
 leaf fn 6 "into"
-leaf clo-42af6abf7821319d 0 "\x02:name"
-leaf clo-42af6abf7821319d 1 "get"
-leaf clo-d6fba36e7e05ae78 0 "\x02:name"
-leaf clo-d6fba36e7e05ae78 1 "get"
-leaf clo-db288ba160ce0e38 0 "java.nio.charset.Charset/-names"
-leaf clo-db288ba160ce0e38 1 "lookup-value"
-leaf clo-db288ba160ce0e38 2 "\x02:name"
-leaf clo-db288ba160ce0e38 3 "get"
-leaf clo-db288ba160ce0e38 4 "set"
-leaf clo-432074b49868b66d 0 "\x02:name"
-leaf clo-432074b49868b66d 1 "get"
-leaf clo-432074b49868b66d 2 "clojure.string/lower-case"
-leaf clo-432074b49868b66d 3 "compare"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/write-heartbeat!
 source vendor/eve/src/eve/atom.cljc
 span sha256:2f3b0bb940d029887a8fd2c61172f372d8f831c6997bdc58a2271ae232f19eed 607
-module meta meta.wasm sha256:3b629e917b4492197e9a1b7ecfdd6770b236f6dac21b990fc1012ede65011f87 999 kind=0
-module fn fn.wasm sha256:7b1dea4c3d268168e6dcb47faeaa1926d725c6082cf957afc0d4558d1aa4709d 2053 kind=1 arity=66
+module meta meta.wasm sha256:724488aaa19b4844820db658c5a01e88db43cc6c7313c0284861aa46a6afafec 1077 kind=0
+module fn fn.wasm sha256:725805b9103159238fbde49dbc8d2968c611652815aaaae834e9edbd547f69e9 2178 kind=1 arity=66
 leaf meta 0 "eve.atom/write-heartbeat!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ inline eve.int32/i32
 inline eve.mem/-store-i32!
 inline eve.process/now-ms
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

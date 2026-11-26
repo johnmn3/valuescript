@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mkclo
 source src/vs/jit_wasm.vs
 span sha256:2b0d35fef60784107a9629b3289f999782c8fe3960a71ccd5e0c3ebeb0436897 2256
-module fn fn.wasm sha256:1b5f3340ad2235190d7b1d8207e41367239c7e99366eab478f270e46eee3b6c3 2033 kind=1
+module fn fn.wasm sha256:3cdcd85b358e1e8dfdb9720253266ba5cc930564d7523a67d4c34ebaafb13cda 2036 kind=1
 leaf fn 0 "vs.jit-wasm/closed-count"
 leaf fn 1 "vs.jit-wasm/intern-closure-cid"
 leaf fn 2 "less-than"
@@ -23,4 +23,4 @@ leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 17 "vs.jit-wasm/w6-mt-host"
 inline vs.jit-wasm/w5-rung-type?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

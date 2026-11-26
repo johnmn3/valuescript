@@ -1,0 +1,11 @@
+vs-record 1
+name clo-709765fb21ec550f
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-709765fb21ec550f clo-709765fb21ec550f.wasm sha256:eca7b48ccb675130a7c420d3cea2a3e1f6289bdcbb204ac4e600bb74ff00590e 643 kind=1 cid=clo-709765fb21ec550f capc=0 argc=1 arity=65
+leaf clo-709765fb21ec550f 0 "\x02:vs-lay--1756735819"
+leaf clo-709765fb21ec550f 1 "vs.core/rt-slot-ref"
+leaf clo-709765fb21ec550f 2 "\x02:length"
+leaf clo-709765fb21ec550f 3 "vs.core/rt-field"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

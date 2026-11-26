@@ -2,11 +2,11 @@ vs-record 1
 name eve.flat.chunk/TypedVal--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5506761282da26ae1c2043cc43d5707c24e53c15245513b4e7921943b6c8c401 35
-order 2
-module value value.wasm sha256:8cff9de356bbd74dfe99d97839709915995bd1020f072a8725ef920beaa43580 520 kind=2
-module meta meta.wasm sha256:8450ba5c9883ec53813bd9fc7647d7367ad4fe6f4657221d4dfa9e2880326a19 420 kind=0
-module meta.1 meta.1.wasm sha256:72e23f8e1172411a72ffe329ec5a3953e0852a5138279b0ba0c308712bfeba67 699 kind=0
-module meta.2 meta.2.wasm sha256:e9aa2697930cb7e14fe925d751791fbda4e90370a90f020542704f54e19f0da2 687 kind=0
+order 1
+module value value.wasm sha256:748d5a18faa59b0703f74867a468194ef1ec9b73ce7babc8cfdd298c36e76b19 598 kind=2
+module meta meta.wasm sha256:2a6d9f57ee7a21b49a7efc83bc3ffab18bfb73402a0badd33eca800eaa846a43 498 kind=0
+module meta.1 meta.1.wasm sha256:026a62df7118df6f330ebe74ec8413345a51edb46e40fb2ac1bf7ac9f37355c5 778 kind=0
+module meta.2 meta.2.wasm sha256:7d4b9fd2f0733b42c2d0521c89b2f7791de2a8661c13c5fe9583d1c43f2220ea 766 kind=0
 leaf value 0 "eve.flat.chunk/TypedVal--vs-shape"
 leaf value 1 "eve.flat.chunk/TypedVal"
 leaf value 2 "tkey"
@@ -47,5 +47,5 @@ leaf meta.2 11 "\x01fields"
 leaf meta.2 12 "list"
 leaf meta.2 13 "merge"
 leaf meta.2 14 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

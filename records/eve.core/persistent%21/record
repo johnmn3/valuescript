@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/persistent!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d2a9ff7139c242f963b9ac77be3242a9d63f4cf5f8964141f718721cd9f940b0 47
-module meta meta.wasm sha256:3d9e797661e409fed5827302df6e575be412c850389c2f9b75e3519b2e4d6e2d 637 kind=0
-module value value.wasm sha256:0d55df61c281ba2d7b28a6d4c933e5356bf6c95b7951fb84e80e15c8da90c602 394 kind=2
-module meta.1 meta.1.wasm sha256:c7119dd6898fcdd28134c20f3550eacf76f2ecb52144c47aeb5e4ca07522a437 611 kind=0
+module meta meta.wasm sha256:c6b422177aff9480700404a6a817afc513ead29602baa5eb1b1dabc18a28bff3 716 kind=0
+module value value.wasm sha256:3a34e85d48a3b930e5460934a674cfac639fda79f0f70ba25b6d7d566f80919c 472 kind=2
+module meta.1 meta.1.wasm sha256:ecf35219e3f6a98219f6a27552abece26b4bb67bb575529e4e56abe4a0431828 689 kind=0
 module fn fn.wasm sha256:c16355875b14d9a11a1970d31825331381e999b364f290d68057335603a75eee 528 kind=1 arity=65
 leaf meta 0 "eve.core/persistent!"
 leaf meta 1 "vs.core/rt-var-of"
@@ -38,4 +38,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.core/-persistent!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

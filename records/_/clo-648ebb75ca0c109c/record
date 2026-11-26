@@ -1,0 +1,11 @@
+vs-record 1
+name clo-648ebb75ca0c109c
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+module clo-648ebb75ca0c109c clo-648ebb75ca0c109c.wasm sha256:f71a0509e100a3cb363639092d8ef7c85166df6a534b112892f6a3905b7d904f 640 kind=1 cid=clo-648ebb75ca0c109c capc=0 argc=1 arity=65
+leaf clo-648ebb75ca0c109c 0 "\x02:vs-lay--885134282"
+leaf clo-648ebb75ca0c109c 1 "vs.core/rt-slot-ref"
+leaf clo-648ebb75ca0c109c 2 "\x02:meta"
+leaf clo-648ebb75ca0c109c 3 "vs.core/rt-field"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,12 +2,13 @@ vs-record 1
 name vs.core/nth-list
 source src/vs/core.vs
 span sha256:ae44ca08a54baed3a4bae879f9e658d052ffbfaf055f442dcbaec4a566a92a54 210
-module fn fn.wasm sha256:4d3b23d5fc0c67c7abfcdb6d3dc67c3b1756d9c5dd799a051c3c51c40cbca647 1000 kind=1
+module fn fn.wasm sha256:11bc6c1f9dc806dae7d35af1def6e096fc77939124af1f81f7fb841b950b952e 1310 kind=1
 leaf fn 0 "vs.core/__vs-listSeqArm"
 leaf fn 1 "alength"
 leaf fn 2 "less-than"
 leaf fn 3 "greater-or-equal"
 leaf fn 4 "vs.core/coll-nth-oob"
-leaf fn 5 "aget"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "aget"
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

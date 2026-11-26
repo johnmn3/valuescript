@@ -2,13 +2,13 @@
 vs-pos 1 relative
 b0+11 2 2 7 2 25 vs.core/prog-h-future?
 b0+799 2 2 3 7 141
-b0+804 2 -2 7 -2 26 vs.core/prog-h-vfuture?
+b0+804 2 -2 3 0 88
 b0+890 2 4 5 7 140
 b0+892 2 5 65 5 73
 b0+896 2 5 14 5 74 vs.core/prog-h-throwable
 b0+918 2 4 5 7 140
 b0+923 2 7 41 7 81
-b0+925 2 0 20 0 60
+b0+925 2 0 61 0 86 vs.core/prog-h-future-failed?
 b0+931 2 7 41 7 81
 b0+935 2 7 32 7 137
 b0+941 2 6 14 7 138 vs.core/prog-h-throwable

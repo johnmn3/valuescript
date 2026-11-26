@@ -2,10 +2,10 @@ vs-record 1
 name eve.array/array-subtype-code
 source vendor/eve/src/eve/array.cljc
 span sha256:c84c5995a814e2e903d3ab0b3678edb785924c7316115af5a088d148abbb9573 175
-module meta meta.wasm sha256:f4f0b6b479dd6cefcd1e7c33f235136b632ae00e694edabaf9ffaa48070f8137 828 kind=0
-module value value.wasm sha256:6636c1bc4bd0b5e77ef83069fa9cf27ef5f4bf043c638dd3dc78f31eeb926180 402 kind=2
-module meta.1 meta.1.wasm sha256:aab53c072f7458c3a854ac4942168df20dfa1980abc07f98f6be0d35599a25a9 630 kind=0
-module fn fn.wasm sha256:5597c892b50994af2b3dfea4f578b7e53b8a520d923749f2e4023bb0501a5b02 416 kind=1 arity=65
+module meta meta.wasm sha256:474795d8881ed61652f51618eda73aabb2e3c9b3b93089436e4e2b6b71c8253b 906 kind=0
+module value value.wasm sha256:e079f48de44da1d15aece16da2fdef50ac108757322487a0a64e9cfe5eab2f40 480 kind=2
+module meta.1 meta.1.wasm sha256:e8a1de72c7913a5f33d32e90b1b0dd59d977124843dbc74e5ce526fbb9521801 708 kind=0
+module fn fn.wasm sha256:c9b8e010a875780fcf999a0f13d131f30d607484f6265a0c2ba32b5cbb099125 514 kind=1 arity=65
 leaf meta 0 "eve.array/array-subtype-code"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,5 +40,5 @@ leaf fn 0 "eve.array/IEveArray--vs-t--subtype"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.array/-subtype
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.coll/vector-index-out-of-bounds
 source vendor/eve/src/eve/coll.cljc
 span sha256:dd2c78a4fd057cb5caff50ac1fffbd56ed068df56eb971be1ec66c32ceaf2234 124
-module meta meta.wasm sha256:22e4a899bc1835c89d7a0d84df5a84896d2de5beb16da6116354083d457f3457 684 kind=0
-module fn fn.wasm sha256:5fc42fd13d86d1643c326e0170a68cf533ff1fedc7f3725bef4c213cb4789ea6 500 kind=1 arity=66
+module meta meta.wasm sha256:242f329b065a4a1f37e78d4651b5e9e16551790b1263ccc76cd82783b86995bb 763 kind=0
+module fn fn.wasm sha256:87e7e8aa9ad65746bde69bd9bff88c9690e9ceaab22402eb7db29e175908d99c 626 kind=1 arity=66
 leaf meta 0 "eve.coll/vector-index-out-of-bounds"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 4 "zipmap"
 leaf fn 5 "ex-info"
 leaf fn 6 "throw-error"
 inline eve.encoding/index-out-of-bounds
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -11,7 +11,7 @@
 # EVERY heavy step runs under `flock /home/user/w/landing.lock` (the landing's own lock, coordinator 2026-11-23); its wall is measured from the moment
 # the lock is held. Leashes: 2x the prices.tsv row, or 2x the step's receipt where it has no row (LOG.md). A failure writes DIE.
 set -uo pipefail
-T=/home/user/valuescript/.claude/worktrees/lane-land; R=$T/.work/dev-image; K=$T/src/vs/kernel/wasm
+T=${T:-/home/user/valuescript/.claude/worktrees/lane-land}; R=$T/.work/dev-image; K=$T/src/vs/kernel/wasm
 D=$(mkdir -p "${1:?work}" && cd "$1" && pwd); PH=${2:?phase}
 LOCK=/home/user/w/landing.lock
 export TMPDIR=$D/tmp PATH=/root/.local/opt/wabt-1.0.39/bin:$HOME/.local/bin:$PATH; mkdir -p $D/tmp $D/logs

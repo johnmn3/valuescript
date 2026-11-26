@@ -1,0 +1,15 @@
+vs-record 1
+name clo-c190940826bd16ba
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-c190940826bd16ba clo-c190940826bd16ba.wasm sha256:c2570fea2a25ef0de78f7b301518b25c68fe3cda566d6554a6ab96077111e2af 899 kind=1 cid=clo-c190940826bd16ba capc=0 argc=1 arity=65
+leaf clo-c190940826bd16ba 0 "\x02:vs-lay-955158652"
+leaf clo-c190940826bd16ba 1 "vs.core/rt-slot-ref"
+leaf clo-c190940826bd16ba 2 "\x02:ci"
+leaf clo-c190940826bd16ba 3 "vs.core/rt-field"
+leaf clo-c190940826bd16ba 4 "\x02:i"
+leaf clo-c190940826bd16ba 5 "eve.core/IIndexed--vs-t--nth"
+leaf clo-c190940826bd16ba 6 "lookup-value"
+leaf clo-c190940826bd16ba 7 "vs.core/rt-ptab-fn"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

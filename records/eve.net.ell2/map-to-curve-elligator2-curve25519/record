@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.ell2/map-to-curve-elligator2-curve25519
 source vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 span sha256:8f247faec6f9aee1d59a010d727c4d6ce41bdd17fee9abc5d42b5cc67ec9f263 1207
-module meta meta.wasm sha256:5a16e505dd0c34b39bd1bb1373370446329e5a2ec2cedd3c224a28eb052a5453 809 kind=0
-module fn fn.wasm sha256:2b30744bbf451d65e1efc981e2042daac8cef5d6685e578b36b5f1c7930a6a79 1799 kind=1 arity=66
+module meta meta.wasm sha256:42d2c9a81d6b2903d74dacbc1b67d5349267c3c5f3f24dc722a6543b3f0df8bf 887 kind=0
+module fn fn.wasm sha256:23326ab05df9cd94e3661a12841762981b1aaffb88e5631cbc328aac83ff9282 1924 kind=1 arity=66
 leaf meta 0 "eve.net.ell2/map-to-curve-elligator2-curve25519"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -50,4 +50,4 @@ inline eve.net.ell2/fneg
 inline eve.net.ell2/fpow2523
 inline eve.net.ell2/sgn0
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

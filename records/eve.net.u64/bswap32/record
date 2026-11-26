@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/bswap32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:ad3a2b6c3a718972407f8a97f71a435be73167ac199a8fa70c50dedafa292fb4 158
-module meta meta.wasm sha256:0fc4c37addd1b3395977c1477186651a97e1fc2d9d63e855017c9d1cf818f97a 710 kind=0
-module fn fn.wasm sha256:300959003c77bef78ed909131c64163a51e8b98c0cdd56566ba780f75224b35a 521 kind=1 arity=65
+module meta meta.wasm sha256:267113198602cd9dad0528da61ba0af56d01dd0ca504b16f8562227b82dad5cd 788 kind=0
+module fn fn.wasm sha256:76509ae2a8b9a45cd4e1677a5a2953338f061ab3355e76969c0573c10d509007 619 kind=1 arity=65
 leaf meta 0 "eve.net.u64/bswap32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 0 "vs.core/num-mod"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-add"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

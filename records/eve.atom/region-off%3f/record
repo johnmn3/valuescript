@@ -1,0 +1,25 @@
+vs-record 1
+name eve.atom/region-off?
+source vendor/eve/src/eve/atom.cljc
+span sha256:dee57c2d6e421b01f8e12b6043bedd21e73e71a20b31f131f396bf0273be697c 34
+module meta meta.wasm sha256:f568bc233b0a2176ae9a4471baf68c4d2c2e22b42390f84a117af438d43c1aa7 758 kind=0
+module fn fn.wasm sha256:0c4a37c7c43b51d210e1a28e98bc49e7da593b495312ec6d891d823461bf07ab 461 kind=1 arity=64
+leaf meta 0 "eve.atom/region-off?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01region-off?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x02:private"
+leaf meta 10 "zipmap"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.atom/region-off"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

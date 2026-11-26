@@ -1,0 +1,24 @@
+vs-record 1
+name clo-3a78d77986404234
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-3a78d77986404234 clo-3a78d77986404234.wasm sha256:bae7487bb86cae713e7ad74c151785ccce4e6fe61a369dd0360a87fff94b74d6 1119 kind=1 cid=clo-3a78d77986404234 capc=0 argc=3 arity=67
+leaf clo-3a78d77986404234 0 "\x02:domain-state"
+leaf clo-3a78d77986404234 1 "vs.core/prog-h-raw-get"
+leaf clo-3a78d77986404234 2 "\x02:registry-cache"
+leaf clo-3a78d77986404234 3 "deref"
+leaf clo-3a78d77986404234 4 "namespace"
+leaf clo-3a78d77986404234 5 "/"
+leaf clo-3a78d77986404234 6 "name"
+leaf clo-3a78d77986404234 7 "cons"
+leaf clo-3a78d77986404234 8 "seq-rest"
+leaf clo-3a78d77986404234 9 "vs.interop/java-str"
+leaf clo-3a78d77986404234 10 "eve.core/ILookup--vs-t--lookup"
+leaf clo-3a78d77986404234 11 "lookup-value"
+leaf clo-3a78d77986404234 12 "vs.core/rt-ptab-fn"
+leaf clo-3a78d77986404234 13 "eve.atom/MmapAtom--vs-shape"
+leaf clo-3a78d77986404234 14 "\x02:vs-lay--1739884453"
+leaf clo-3a78d77986404234 15 "vs.core/rt-struct-alloc-t"
+leaf clo-3a78d77986404234 16 "vs.core/rt-struct-set-mut"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

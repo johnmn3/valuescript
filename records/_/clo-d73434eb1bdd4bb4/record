@@ -2,8 +2,7 @@ vs-record 1
 name clo-d73434eb1bdd4bb4
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:a31fc850dbea3815ffb74628a6c822c65f4d6e179ff3b64e2cc82578458d3959 445
-order 1011109
-module clo-d73434eb1bdd4bb4 clo-d73434eb1bdd4bb4.wasm sha256:e21761e211f486340914bddbe014a59213518a51679a39625cbdd7a295878824 1888 kind=1 cid=clo-d73434eb1bdd4bb4 capc=4 argc=0 arity=68
+module clo-d73434eb1bdd4bb4 clo-d73434eb1bdd4bb4.wasm sha256:d088bb58eabd1568de6f47b5e18c00426823d617063f1daee8c188249bef32f2 2181 kind=1 cid=clo-d73434eb1bdd4bb4 capc=4 argc=0 arity=68
 leaf clo-d73434eb1bdd4bb4 0 "clo-bc24a9c1a008874a"
 leaf clo-d73434eb1bdd4bb4 1 "clo-481cdd6c1c4c4747"
 leaf clo-d73434eb1bdd4bb4 2 "try-runtime"
@@ -28,5 +27,5 @@ leaf clo-d73434eb1bdd4bb4 20 "vs.core/num-add"
 leaf clo-d73434eb1bdd4bb4 21 "mmap/add-i32!"
 leaf clo-d73434eb1bdd4bb4 22 "mmap/notify!"
 leaf clo-d73434eb1bdd4bb4 23 "dissoc"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

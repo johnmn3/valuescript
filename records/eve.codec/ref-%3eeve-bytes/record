@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/ref->eve-bytes
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:368acb6c7327856fc5fbeea04a94c38ba25068a934ea5fa2ace34f7a4b052862 375
-module meta meta.wasm sha256:9bed948b3ec690b5f50c4762d5f22721aafbfd1e2b1779e01ecd6dbd32208ed6 886 kind=0
-module fn fn.wasm sha256:a6aaf0958b0b92f8ee5264eedf6b188cba78e98d820b2b58100956bca5ac08ff 3834 kind=1 arity=65
+module meta meta.wasm sha256:b97e4fdb061364bc3b52316bb21e4089947803debe0cc8f3b4e32871b91927f3 964 kind=0
+module fn fn.wasm sha256:7b76ebb925f2674ec3ea9d2636eb2a097db9fa04a3122500e750d9c7940e11a6 3932 kind=1 arity=65
 leaf meta 0 "eve.codec/ref->eve-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ inline eve.deftype-proto.serialize/ref-realm
 inline eve.deftype-proto.serialize/refuse-reference!
 inline eve.deftype-proto.serialize/shared-domain?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

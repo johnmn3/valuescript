@@ -1,26 +1,26 @@
 vs-record 1
 name eve.map/__form67
 source vendor/eve/src/eve/map.cljc
-span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
-order 22
-module meta meta.wasm sha256:2de1f9b09340fd6cd68fd298296076932690ca3462eb14af907a39e5dfa28ef8 642 kind=0
-leaf meta 0 "eve.map/->transient-map"
+span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
+module meta meta.wasm sha256:b205cebf1487f38ca7787a0818b9dd5a10b202fbb8339f1b37ae0fcc636e443e 957 kind=0
+leaf meta 0 "eve.map/into-hash-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
 leaf meta 3 "eve.map"
 leaf meta 4 "vs.core/rt-ns-of"
 leaf meta 5 "\x02:name"
-leaf meta 6 "\x01->transient-map"
+leaf meta 6 "\x01into-hash-map"
 leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
-inline eve.deftype-proto.alloc/transient-scope
-inline eve.deftype-proto.data/-eve-sio
-inline eve.deftype-proto.data/-root-header-off
-inline eve.map/->TransientEveHashMap
-inline eve.map/hash-map-from-header
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Create an Eve hash map from a collection of [k v] entries.\x0a   1-arity: uses platform default sio (fresh heap domain on JVM).\x0a   2-arity: explicit sio."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01sio"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline eve.map/default-sio
+inline eve.map/empty-hash-map
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

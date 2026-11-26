@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/floating?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:aaf9db74c8221ee215f412aaeb2408aedfef649735f14d4caaf305a8b14b57cd 32
-module meta meta.wasm sha256:09db976fd76437fc67538a861cbea7ba0209fd5603105091b326e9751ab0d7c9 640 kind=0
-module fn fn.wasm sha256:670f6a131d2f28b291c6d4056cfe36ecf9f673db80928c6c8ddc14bf8c8bc6b7 349 kind=1 arity=65
+module meta meta.wasm sha256:2f426e96f338f8b76eef0e4345390439cdb8535114d41be792e89317adb1eb4d 719 kind=0
+module fn fn.wasm sha256:96e11f1d5e42d56363710475c59e9268c27d90e2c04a5160b3b0e88871d15030 447 kind=1 arity=65
 leaf meta 0 "eve.encoding/floating?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +18,5 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-float?"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

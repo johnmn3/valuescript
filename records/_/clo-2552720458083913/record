@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2552720458083913
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:c7433a33d921a9a441e9a2f7ed903e3e902e6757f0e463c436b713eb4473037d 901
+module clo-2552720458083913 clo-2552720458083913.wasm sha256:2560d49d540a46d9c67a258ee36b1568e51d466f3e444f5174d3a199dcf2fb66 473 kind=1 cid=clo-2552720458083913 capc=0 argc=1 arity=65
+leaf clo-2552720458083913 0 "\x02:length"
+leaf clo-2552720458083913 1 "vs.core/prog-h-raw-get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

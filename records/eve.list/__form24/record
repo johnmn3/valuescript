@@ -2,9 +2,8 @@ vs-record 1
 name eve.list/__form24
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 3
-module meta meta.wasm sha256:cdba626919190d92633d113996b5269559f49312bf00669e32da981d6bcb5757 500 kind=0
-module meta.1 meta.1.wasm sha256:9dac0933a784bf259490d615d8706445a025e0b394af987dfcf39b2e268bac0f 781 kind=0
+module meta meta.wasm sha256:abcc63615d9b75907533473e2a9b05ea63afc11afff5ca072fbd545475309bf3 578 kind=0
+module meta.1 meta.1.wasm sha256:20333e9223ed53079d48467dab25ccc641ec14b128454993501eee74008c445d 902 kind=0
 leaf meta 0 "eve.deftype-proto.data/ISabRetirable"
 leaf meta 1 "lookup-value"
 leaf meta 2 "eve.list/EveList"
@@ -27,5 +26,5 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.list/dispose!
 inline eve.list/retire-replaced-chain!
 inline eve.slab-io/read-i32
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

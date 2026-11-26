@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/cell
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:55edee2d056387bc04a4944cc6c39003af2e9536d5c59486b2a16512b21921c6 78
-module meta meta.wasm sha256:fd0d2b73598545513cc7655b110e2f98d5a63764e6e3595d9b5e428a7f89a61f 673 kind=0
-module fn fn.wasm sha256:b8ae74cdbf21ace49b52d1d5b3a8506ba8ed114cca1bdff22797cda70abe77cb 556 kind=1 arity=64
+module meta meta.wasm sha256:722d68902a2d6bbe3544986cf5515fcc1481c3f4353066090628c128f178b629 752 kind=0
+module fn fn.wasm sha256:971a7bffada206e7be566f369038ae76768607c446155bacfb836dead38e248a 634 kind=1 arity=64
 leaf meta 0 "eve.encoding/cell"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,4 +25,4 @@ leaf fn 3 "eve.encoding/CELL_BYTES"
 leaf fn 4 "mmap/reserve!"
 leaf fn 5 "reset!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

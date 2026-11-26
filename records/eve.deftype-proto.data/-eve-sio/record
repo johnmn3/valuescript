@@ -2,15 +2,10 @@ vs-record 1
 name eve.deftype-proto.data/-eve-sio
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:1fef8481871623f941a73134e2e4542e19a173a347cf2f1c1b4cd7c5ecf6cab1 223
-order 1007722
-module fn fn.wasm sha256:be1e9d7bca29151918de87e8d7b33b07adfec5cd49872e1df10d6681f091cefc 427 kind=1 arity=65
-module clo-35f46c02048bd5cb clo-35f46c02048bd5cb.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 cid=clo-35f46c02048bd5cb capc=0 argc=1 arity=65
-module clo-adaa98e8663d0b59 clo-adaa98e8663d0b59.wasm sha256:bd332453544c06b7087934ffbc40ee6938f6cbb87121344507952592dd83f330 377 kind=1 cid=clo-adaa98e8663d0b59 capc=2 argc=1 arity=67
+order 1000000
+module fn fn.wasm sha256:7bb109e486d5c7de010e29da48e1e70070cb0ab42c4ec78c36f0adcf48db65dd 525 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-leaf clo-adaa98e8663d0b59 0 "-eve-sio"
-leaf clo-adaa98e8663d0b59 1 "get"
-leaf clo-adaa98e8663d0b59 2 "assoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

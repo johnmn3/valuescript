@@ -2,7 +2,7 @@ vs-record 1
 name java.util.AbstractMap/-clear
 source src/java/util/AbstractMap.vs
 span sha256:3735942901f9daf6e13d17b85b50303f39b85097e6019cbfde5489d07f5079ce 72
-order 1000191
+order 1000000
 module fn fn.wasm sha256:b682dd342f6b3d48f6c601b3ed675f3d2a359a4264ff706b6253a036facc5b24 737 kind=1 arity=65
 leaf fn 0 "\x02:sorted"
 leaf fn 1 "get"
@@ -15,4 +15,4 @@ leaf fn 7 "\x02:ks"
 leaf fn 8 "zipmap"
 leaf fn 9 "identity"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name vs.net.bytes/u8
 source src/vs/net/bytes.vs
 span sha256:d7b266ad062061db0577fc6287597c7a852ca33c9c1460ef2a2b140fd41a29e8 58
-order 1009048
-module fn fn.wasm sha256:161cb265a145fc230b1c25cdbefd8ce24f1fd99d8a469fdd2a9248278f6e3768 418 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:eb6ea8b04192dc2313457b8ea44316a5854b19185a8f36a781b62d539518462f 517 kind=1 arity=65
 leaf fn 0 "vs.core/rt-byte"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

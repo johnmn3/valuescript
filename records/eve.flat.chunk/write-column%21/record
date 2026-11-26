@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/write-column!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f39a8021c605105c705252d921958f42197baaff38e164f085b833b53f310433 3195
-module meta meta.wasm sha256:cc010e3e1c271aa235ec938a9dd772afc2d585aa6ad5ed99b3155f3dded07ac8 972 kind=0
-module fn fn.wasm sha256:d47ceeb65e67ff6e5e372ee42bc447305e8431c1b1ff55c12599f5f5094015c8 8811 kind=1 arity=69
+module meta meta.wasm sha256:28af108c717dc6bc62c8cc52d6fd5b305e8117f71e1fec65bc4abafcd16cfb3c 1050 kind=0
+module fn fn.wasm sha256:61ccbc18f9f4244201dc7bbe183716ad0962e5d2c7e4da92763f603b96d4a2f7 9745 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/write-column!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -84,23 +84,24 @@ leaf fn 55 "vs.core/num-ulong"
 leaf fn 56 "wOff"
 leaf fn 57 "\x02:base"
 leaf fn 58 "\x02:width"
-leaf fn 59 "eve.flat.chunk/i64-delta"
-leaf fn 60 "java.lang.IllegalArgumentException"
-leaf fn 61 "No matching clause: "
-leaf fn 62 "cons"
-leaf fn 63 "seq-rest"
-leaf fn 64 "vs.interop/java-str"
-leaf fn 65 "vs.core/prog-h-throwable"
-leaf fn 66 "throw-error"
-leaf fn 67 "\x02:runs"
-leaf fn 68 "\x02:base-plan"
-leaf fn 69 "wVarint"
-leaf fn 70 "assoc"
-leaf fn 71 "eve.flat.chunk/write-column!"
-leaf fn 72 "clo-6c63559aced5e3c4"
-leaf fn 73 "flat chunk: no writer for column kind"
-leaf fn 74 "vs.core/rt-kvmap-own"
-leaf fn 75 "ex-info"
+leaf fn 59 "vs.core/num-long"
+leaf fn 60 "vs.core/num-sub"
+leaf fn 61 "java.lang.IllegalArgumentException"
+leaf fn 62 "No matching clause: "
+leaf fn 63 "cons"
+leaf fn 64 "seq-rest"
+leaf fn 65 "vs.interop/java-str"
+leaf fn 66 "vs.core/prog-h-throwable"
+leaf fn 67 "throw-error"
+leaf fn 68 "\x02:runs"
+leaf fn 69 "\x02:base-plan"
+leaf fn 70 "wVarint"
+leaf fn 71 "assoc"
+leaf fn 72 "eve.flat.chunk/write-column!"
+leaf fn 73 "clo-6c63559aced5e3c4"
+leaf fn 74 "flat chunk: no writer for column kind"
+leaf fn 75 "vs.core/rt-kvmap-own"
+leaf fn 76 "ex-info"
 inline eve.encoding/f32-le-bytes
 inline eve.flat-io/buf-align
 inline eve.flat-io/buf-bytes
@@ -113,5 +114,6 @@ inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
 inline eve.flat.chunk/byte-len
 inline eve.flat.chunk/host-num
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+inline eve.flat.chunk/i64-delta
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

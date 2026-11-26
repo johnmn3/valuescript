@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.slab-runtime/ref-stored!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:88b77f3137a5c030bcc60a92401faaa13c81c21fc1f585a982643c6dfc1d7420 293
-module meta meta.wasm sha256:3c8331c96365ede678542c444d3e2e326d22da37e75b1f8619c899b1bf7330ca 1005 kind=0
-module fn fn.wasm sha256:8fe23924a452c421e5f9587ee7c0a8b75158f80fb91b2fe33adab638f3cbd95b 355 kind=1 arity=69
+module meta meta.wasm sha256:16619a22e79477e3492396e099bb661d0ce6453af210cb12795b3310bdd5a877 1083 kind=0
+module fn fn.wasm sha256:c8b2da17ce0d37266f53eb5e2808f8cf16ae0da6a26d039cd92e967e78bf719b 5600 kind=1 arity=69
 leaf meta 0 "eve.deftype.slab-runtime/ref-stored!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,6 +24,34 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.tally/store!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+leaf fn 0 "=="
+leaf fn 1 "eve.tally/*touches*"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-win-open"
+leaf fn 4 "vs.core/rt-win-q1"
+leaf fn 5 "vs.core/rt-win-q2"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/prog-h-state-swap-stmt3"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "eve.deftype-proto.alloc/desc-row"
+leaf fn 10 "nth"
+leaf fn 11 "number?"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "mmap/load-i32"
+leaf fn 15 "mmap/i32"
+leaf fn 16 "eve.mem/-load-i32"
+leaf fn 17 "eve.tally/F_PUB"
+leaf fn 18 "eve.tally/F_LEAF"
+leaf fn 19 "eve.tally/hold!"
+leaf fn 20 "eve.tally/parker"
+leaf fn 21 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-ulong"
+leaf fn 24 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "eve.tally/drop-one!"
+leaf fn 27 "vs.core/num-long"
+inline eve.tally/store!
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

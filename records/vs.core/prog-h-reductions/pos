@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -21 7 -21 75 vs.core/prog-h-reduced?
+b0+11 2 -22 5 -21 76 vs.core/prog-h-reduced?
 b0+311 2 2 3 9 109
 b0+313 2 3 20 3 45 vs.core/prog--unreduced--1
 b0+691 2 3 5 3 46 vs.core/prog--list--1
 b0+707 2 2 3 9 109
 b0+708 2 5 27 9 106
-b0+718 2 -21 57 -21 71
-b0+722 2 4 5 9 108 vs.core/lazy-cell
+b0+718 2 5 16 9 107
+b0+722 2 -21 11 -21 41 vs.core/lazy-cell
 b0+950 2 2 3 9 109
 b0+951 0 0 0 0 0

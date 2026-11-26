@@ -1,0 +1,68 @@
+vs-record 1
+name eve.atom/jlog-recover!
+source vendor/eve/src/eve/atom.cljc
+span sha256:86eda67395db71017b2840a9335174bb0dcaaed7ca02f3a30acacebe7bbebf47 806
+module meta meta.wasm sha256:2b3ef5e250965b3ce38a91a640e3ff55f67b22bfb201a4d07d7030f8ae6e32e4 1212 kind=0
+module fn fn.wasm sha256:88cc52f671f1f1c11d713fd38a5244437bbd5e5a34057ac2f5f784213e79b12c 2461 kind=1 arity=68
+leaf meta 0 "eve.atom/jlog-recover!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-recover!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Recovery of a non-live journaled domain, under the recovery hold: repair a leaked in-flight count (H5); open the log\x0a   (or lay one down, after migrating a legacy <base>.journal); replay its prefix (jlog-replay!); rename a migrated\x0a   legacy journal aside; claim this process's slot inside the hold. Answers {:log :slot-idx}."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01root-r"
+leaf meta 12 "\x01sio"
+leaf meta 13 "\x01base-path"
+leaf meta 14 "\x01opts"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
+leaf fn 1 "lookup-value"
+leaf fn 2 "eve.mem/IMemRegion--vs-t--store-i32!"
+leaf fn 3 "vs.core/rt-ptab-call3"
+leaf fn 4 ".jlog"
+leaf fn 5 "str"
+leaf fn 6 ".journal"
+leaf fn 7 "wasi/path-filestat"
+leaf fn 8 "number?"
+leaf fn 9 "eve.region/open-mmap-region"
+leaf fn 10 "eve.jlog/H_MAGIC"
+leaf fn 11 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 12 "vs.core/rt-ptab-call2"
+leaf fn 13 "vs.core/num-zero?"
+leaf fn 14 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 15 "\x02:lustre?"
+leaf fn 16 "get"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "eve.jlog/open"
+leaf fn 19 "eve.atom/legacy-install!"
+leaf fn 20 "\x02:jlog-slots"
+leaf fn 21 "eve.jlog/DEFAULT_SLOTS"
+leaf fn 22 "identity"
+leaf fn 23 "\x02:slots"
+leaf fn 24 "\x02:region"
+leaf fn 25 "eve.jlog/create!"
+leaf fn 26 "eve.atom/jlog-replay!"
+leaf fn 27 ".migrated"
+leaf fn 28 "eve.process: rename-file! is not on this host"
+leaf fn 29 "\x02:from"
+leaf fn 30 "\x02:to"
+leaf fn 31 "ex-info"
+leaf fn 32 "throw-error"
+leaf fn 33 "\x02:log"
+leaf fn 34 "\x02:slot-idx"
+leaf fn 35 "eve.atom/claim-live-slot!"
+inline eve.atom/jlog-for-recovery
+inline eve.mem/-store-i32!
+inline eve.process/file-exists?
+inline eve.process/rename-file!
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

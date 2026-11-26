@@ -1,0 +1,24 @@
+vs-record 1
+name eve.flat.chunk/object-array-class
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:735844e3e0ce9665cd47e51685315464d84c622d7eb925b7c04cab9aa9c0ef4e 220
+module value value.wasm sha256:71764f95e6f8ddf952a1047bdfee464ba2948b59a15af133fd5730e2fe9f9616 523 kind=2
+module meta meta.wasm sha256:4d026845ee9049a5ad155c5789c6b11fc668d5666d434e764878d0d3f3509823 714 kind=0
+leaf value 0 "eve.flat.chunk/object-array-class"
+leaf value 1 "[Ljava.lang.Object;"
+leaf value 2 "vs.interop/for-name"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.flat.chunk/object-array-class"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.flat.chunk"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01object-array-class"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

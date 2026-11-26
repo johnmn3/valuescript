@@ -1,0 +1,20 @@
+vs-record 1
+name clo-839deb1347e6927b
+source src/java/util/Enumeration.vs
+span sha256:5a7a47542cc20146a755544a628bf0470e59b5027477ba539398c50901b71e9e 617
+module clo-839deb1347e6927b clo-839deb1347e6927b.wasm sha256:2bc6b78bd8981ec2b743c2b521a3faaecb5d69dbad0e7df6e2c9793e1f86c5dc 705 kind=1 cid=clo-839deb1347e6927b capc=0 argc=1 arity=65
+leaf clo-839deb1347e6927b 0 "\x02:items"
+leaf clo-839deb1347e6927b 1 "get"
+leaf clo-839deb1347e6927b 2 "\x02:pos"
+leaf clo-839deb1347e6927b 3 "deref"
+leaf clo-839deb1347e6927b 4 "subvec"
+leaf clo-839deb1347e6927b 5 "vec"
+leaf clo-839deb1347e6927b 6 "atom"
+leaf clo-839deb1347e6927b 7 "\x02:last"
+leaf clo-839deb1347e6927b 8 "\x02:remove"
+leaf clo-839deb1347e6927b 9 "vs.core/rt-kvmap-own"
+leaf clo-839deb1347e6927b 10 "\x02:vs-type"
+leaf clo-839deb1347e6927b 11 "java.util.Iterator"
+leaf clo-839deb1347e6927b 12 "assoc"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

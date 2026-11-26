@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.edwards/ed25519-rows
 source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
 span sha256:90f12e5890cebd8138039f0c4855472aad6e26a2c964ce9e3e09e752787f67b8 1576
-module meta meta.wasm sha256:750cb672fec2a3a5d5014a4ebc71367b37d89fdb7a9568a04d360281d02362df 1110 kind=0
-module fn fn.wasm sha256:06e1dae0706ea2680341dba4b03f470050fe90e1d8a745455c877c84fd7e62a1 1098 kind=1 arity=67
+module meta meta.wasm sha256:29bdfcba82b6d11de9268f880f85c144e265c22500f996c9fc6a0e1572522bf4 1188 kind=0
+module fn fn.wasm sha256:66fcf440000229a6be084952b92f1443d1d7246fa3a704e3cce041f55e6fbdd2 1371 kind=1 arity=67
 leaf meta 0 "eve.net.edwards/ed25519-rows"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,5 +44,5 @@ leaf fn 18 "vector"
 leaf fn 19 "conj"
 leaf fn 20 "clo-ba6785d5023d4b0f"
 leaf fn 21 "vs.core/rt-kvmap-own"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

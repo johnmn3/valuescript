@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/K_ANCHOR
+source vendor/eve/src/eve/jlog.cljc
+span sha256:c9068e6543c8736fa9ce6aacd3e913a8cb4f6874acc46a1ba9afb2f942685aaa 24
+module value value.wasm sha256:c2cb86abae9db07082b1db2b3d19bc3e792d70317cc4096064e37cdd4269ccaa 455 kind=2
+module meta meta.wasm sha256:a25c6fe031487cca23bc301e6b037ef3467af151cc46e40f1a66f4abba5227f4 680 kind=0
+leaf value 0 "eve.jlog/K_ANCHOR"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/K_ANCHOR"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01K_ANCHOR"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

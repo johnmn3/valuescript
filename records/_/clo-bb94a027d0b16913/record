@@ -1,0 +1,8 @@
+vs-record 1
+name clo-bb94a027d0b16913
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:87e7a80b0a2e29f4bcb68145bef26f926643d0936d978fd2f2f7aa69654285f2 139
+module clo-bb94a027d0b16913 clo-bb94a027d0b16913.wasm sha256:dd1ecbe5c079693b6fed276ac474f20242969b9630c42db9858c5c60bd53833e 433 kind=1 cid=clo-bb94a027d0b16913 capc=0 argc=1 arity=65
+leaf clo-bb94a027d0b16913 0 "rest"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

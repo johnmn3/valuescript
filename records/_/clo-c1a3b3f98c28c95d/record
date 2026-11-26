@@ -1,0 +1,11 @@
+vs-record 1
+name clo-c1a3b3f98c28c95d
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:c19c99091a2e4c002b742eb4b3cf28127cf5f810841d054ceb37448800b7172f 3438
+module clo-c1a3b3f98c28c95d clo-c1a3b3f98c28c95d.wasm sha256:65f1f56303b2c4916390694912b91c9924742dd3733ab333ba3cf3dc1c8e8c62 501 kind=1 cid=clo-c1a3b3f98c28c95d capc=1 argc=1 arity=66
+leaf clo-c1a3b3f98c28c95d 0 "name"
+leaf clo-c1a3b3f98c28c95d 1 "--"
+leaf clo-c1a3b3f98c28c95d 2 "str"
+leaf clo-c1a3b3f98c28c95d 3 "symbol"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

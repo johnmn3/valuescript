@@ -1,0 +1,9 @@
+vs-record 1
+name clo-21ff695a6ed451a5
+source src/java/nio/charset/Charset.vs
+span sha256:47e994b40d0eb27b5506f460e03e6b652c910396c5cce4295b9ded8700a36551 102
+module clo-21ff695a6ed451a5 clo-21ff695a6ed451a5.wasm sha256:98dd5c8e97f115a0a682c68e4190e22011d83e98f89bf786fd144927f3a3e9fe 534 kind=1 cid=clo-21ff695a6ed451a5 capc=1 argc=2 arity=67
+leaf clo-21ff695a6ed451a5 0 "first"
+leaf clo-21ff695a6ed451a5 1 "vs.core/prog-h-lin-assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

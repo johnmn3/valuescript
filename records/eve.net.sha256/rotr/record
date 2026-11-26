@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/rotr
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:bd4dda8c4ca05a847f3a54b3d20735f533386322a823395eea1142b849fba67c 40
-module meta meta.wasm sha256:8d0105660ea0646bcb8b492f29b09cb91478b40fc0402aa3258dbb450f6593f9 711 kind=0
-module fn fn.wasm sha256:a82836100ba8081a004d6d0bcd972d97d709fc3ee185bf39f43034f64aecd22e 1210 kind=1 arity=66
+module meta meta.wasm sha256:afa35508ac43f78bf7be6bf5e477281ff73b2688e3753c7cc6f656285724f39e 789 kind=0
+module fn fn.wasm sha256:303e2031dbffcd06986fb1c35260f252217e653b396eb258d67cc81415e28733 1335 kind=1 arity=66
 leaf meta 0 "eve.net.sha256/rotr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 8 "vs.core/num-add"
 leaf fn 9 "eve.net.u64/TWO32"
 inline eve.net.u64/rotl32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

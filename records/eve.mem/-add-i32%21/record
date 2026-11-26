@@ -1,0 +1,11 @@
+vs-record 1
+name eve.mem/-add-i32!
+source vendor/eve/src/eve/mem.cljc
+span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1000000
+module fn fn.wasm sha256:3e87b3d2f749f3c9e5ebeea75538c6df5b3ac25d51f8765cf7a12014605d4881 580 kind=1 arity=67
+leaf fn 0 "eve.mem/IMemRegion--vs-t--add-i32!"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call3"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

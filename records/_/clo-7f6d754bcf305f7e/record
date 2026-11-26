@@ -1,10 +1,9 @@
 vs-record 1
 name clo-7f6d754bcf305f7e
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:470e324f8f859930b5ff9511cf435ba82af06e5fa93532d17cfa2c5b8973635b 181
-order 1011041
-module clo-7f6d754bcf305f7e clo-7f6d754bcf305f7e.wasm sha256:54a0c34ff4ee1a75d33cfd4725ea5ce9b837f8c7b8af9346d2dc08e8d8951a6a 389 kind=1 cid=clo-7f6d754bcf305f7e capc=1 argc=0 arity=65
+span sha256:fb1ab09f0bb43db85772b79bb33292f07a2e596f85dd289b610055f9934c8d57 226
+module clo-7f6d754bcf305f7e clo-7f6d754bcf305f7e.wasm sha256:b355861515a2a46cd522f08d8005b04bc250c04935e46eb7b5ef2406b411d514 487 kind=1 cid=clo-7f6d754bcf305f7e capc=1 argc=0 arity=65
 leaf clo-7f6d754bcf305f7e 0 "eve.codec/value->eve-bytes"
 leaf clo-7f6d754bcf305f7e 1 "eve.flat.chunk/sha-vec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

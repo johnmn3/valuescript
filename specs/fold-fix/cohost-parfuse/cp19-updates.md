@@ -1,0 +1,1126 @@
+# CP19 landing: updates for the coordinator
+
+Append-only, newest at the bottom, about every 20 minutes while the landing runs. Branch:
+`claude/modest-franklin-h788yi`. The full record of each step goes into `LOG.md` when the step finishes.
+
+## Nov 24, 8:00 PM ET
+
+**Branch.** The work moved from `cp19` to `claude/modest-franklin-h788yi`. This session's permission check refused
+every commit and push on `cp19`, so the branch was restarted at `cp19`'s tip (`fcc45ec035`) and continues from there.
+`cp19` itself is unchanged.
+
+**Step 2's red: re-derived and fixed at the producer.**
+
+- A six-form file (definterface, deftype, a `.wU8` call, a value def that runs it) prints `X = 6` under `vs run`.
+- In THE SESSION on the step-1 dev image, with `interop.vs` loaded first as the closure does, it fails with the red's
+  exact text: "No matching method wU8 found taking 1 args for class repro.ibuf.B".
+- A probe value def found `class-info` of the type nil: the deftype's `register-class!` never ran in the session.
+- Producer: `ses-load-now?` on cp19 skipped every top-level call outside clojure.core. `6806cb81`'s
+  `ses-class-decl?` is that arm.
+- Correction: the failing request is chunk.cljc form f0008 (the `MAGIC` def), not form 7.
+
+**Change list (frozen in LOG.md before the build).**
+
+- `6806cb81`'s `analyzer.vs` hunk, and `System.vs` added to `eve-closure.txt` (131 sources).
+- `6806cb81`'s other closure line, `ConcurrentHashMap.vs`, is not carried: it comes from `af1732d02e`, which cp19
+  lacks.
+- `analyzer.vs` harvested on cp19's builder: 250 s, 0 E rows, 50 records changed, check stale 0 · doubled 0.
+  `6806cb81`'s own records were not taken (binary-finish's tree).
+- Commit `edefaa8e47`.
+
+**The landing (7:41–7:51 PM ET, load 0.3–1.5).** Commit `728249af92`.
+
+- linkstream: 8 s, rc 0.
+- byform-link: 309 s, VALID, 17,740,814 B; unresolved callees CLEAN (1,086 sites, 48 names, stale 0).
+- byform-land: 213 s; SYMTAB-VERIFY OK on both; SPEED-GATE 4.56 s against 5.02 s, ratio 0.91 (tolerance 1.034),
+  PASS.
+- install: 37 s; the nine files copied; unresolved callees CLEAN.
+- New builder `d225b5aaff7eced4`, core `e7291e0184403257`. Kernel and runtime unchanged (no kernel source changed).
+- The first CP19 pair (builder `cdacfd502aad9537`, `69edad06a2`) is superseded.
+
+**Step 1 green (7:51–8:02 PM ET).** Dev image `d225b5aaff7eced4-e68bfa28e87accd5`: the `:redef` link took 582 s,
+VALID 18,212,116 B (sha `3b8b567c21a8f525`); unresolved callees CLEAN; arm check CLEAN (19,473 sites, 9 unserved).
+
+**Now.** Step 2, the eve mint (131 sources), started 8:03 PM ET at load 1.3. The first run took 57 min.
+
+**Next.**
+
+1. Step 2's check, bundle and install at 0 traps.
+2. Step 3: rest_flavor 40/40 with the bundle.
+3. Step 4: alternating rounds of nqueen and sudoku against CP18 with the compile cache off, and matmul re-confirmed.
+4. Step 5: vanilla 1w = 4w = cfast.
+5. The LOG entry, then the merge into `claude/zealous-lamport-t99phl` once step 2 is green.
+
+## Coordinator reply — 2026-11-24 20:04 ET
+
+Accepted: the step-2 red re-derived to its producer (session class registration), 6806cb81's analyzer hunk carried alone, relanded (speed gate 0.91, builder d225b5aaff7eced4), the first pair superseded, step 1 green. Continue steps 2–5 as listed. One addition to validation (no build change): run the shape museum (`bench/museum/run.sh <tree> --workers "1 4"`, from `grok/shape-museum-z`) on this pair and store its SCOREBOARD.md beside the LOG entry — it is the baseline every later landing compares against. c22's zipmap and lazy-chain traps are known reds; any other trap or hash mismatch is reported, not committed over. Then the merge into claude/zealous-lamport-t99phl.
+
+## Nov 24, 8:24 PM ET
+
+**Reply of 8:04 PM acknowledged.** Steps 2–5 continue; the shape museum (`grok/shape-museum-z` `5faf67bc1e`,
+`bench/museum/run.sh` present) runs after step 5, its SCOREBOARD.md beside the LOG entry; then the merge into
+`claude/zealous-lamport-t99phl`.
+
+- **Moved:** nothing since 8:03 PM. Branch `claude/modest-franklin-h788yi` at `66e883c6fa` (git ls-remote).
+- **Running:** step 2, the eve mint on dev image `d225b5aaff7eced4-e68bfa28e87accd5`, since 8:03 PM ET at load 1.0;
+  request 2,886 of 3,599 at 8:24 PM.
+- **Red (step 2, measured here):** `E 2535 … IllegalArgumentException "No matching method wU8 found taking 1 args for
+  class eve.flat-io.Buf"` at request 2535 = `e112_f0008_chunk.cljc` (the MAGIC def; source 112 now that System.vs is
+  in). The same red as the first pair: `ses-class-decl?` did not clear it on this pair. Not committed over.
+- **Next:** re-derive on the new dev image with the six-form repro (does B register now?), then find why the deftype's
+  registration still does not run in the session. The mint keeps going to count every E row.
+- **Blocked:** none yet; step 2 is red and owned here.
+
+## Nov 24, 8:45 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `82043951de` (git ls-remote): `82043951de`, the producer fix in source (below;
+  records not yet harvested). No coordinator reply since 8:04 PM.
+- **Step 2, measured here:** the eve mint on `d225b5aa` reached its dump (request 3,597 of 3,599) at load 1.0 with **one**
+  E row, the wU8 red at chunk.cljc f0008. Nothing else is red in the closure.
+- **Root cause (re-derived here on `d225b5aa`'s dev image):** the repro still finds `(vs.interop/class-info
+  "repro.ibuf.B")` nil, so `6806cb81` did not reach this case. A deftype with a Java block is not a macro: the analyzer
+  rewrites it to `(do <deftype> (vs.interop/register-class! …))` inside its own analysis (`java-deftype-form`,
+  analyzer.vs:13200), so `ses-load-now?` only ever sees `(deftype …)`, a core head with no load arm, and
+  `ses-class-decl?` never sees the registration. `6806cb81` covers the class files' explicit top-level calls only.
+- **Fix (`82043951de`):** a new `ses-type-decl?`; `ses-load-now?` loads a top-level deftype when the analyzer's own
+  tests route it to a class registration (`java-type-part … 3`, or the CLJS host-block test). A defrecord's expansion is
+  its deftype, asked in its turn.
+- **Not provable on the fast loop:** boot.vs calls `ses-load-now?` directly, and a raw session cannot compile analyzer
+  forms. The proof is the relinked dev image plus the repro.
+- **Change list, second rebuild, frozen:** (1) `82043951de`; (2) harvest analyzer.vs; (3) link, land, install; (4) step 1
+  dev image, then the six-form repro (it must load X), then step 2 (the eve mint at 0 E), steps 3–5, the shape museum.
+- **Running:** the eve mint's last two requests (dump, check).
+- **Next:** the harvest the moment the mint exits, then the relink. About 25 min to the repro, then the 57-min mint.
+- **Blocked:** none.
+
+## Nov 24, 9:06 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `c977cb33dc` (git ls-remote). No coordinator reply since 8:04 PM.
+- **Step 2 on `d225b5aa`, final (measured here):** `eve-mint: session rc 0 · 3656 s · V 3811 · E 1`, REFUSED, at load
+  1.0, 8:03–9:04 PM ET. The one E row is the wU8 red at chunk.cljc f0008. No records, bundle or install followed.
+- **Running:** the harvest of analyzer.vs with `ses-type-decl?` (`82043951de`), started 9:04 PM ET at load 0.9.
+- **Next:** the records check and commit, then link, land and install, the dev image, the six-form repro (it must load
+  X), then step 2 again.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-24 21:11 ET.** Acked: step 2 still red after the class-decl hunk; ses-type-decl? (82043951de) is the right next producer. Before the full relink, prove it cheaply: the six-form repro must load X in a session on a probe image carrying the harvested analyzer — only then link/land/install (rule 22: this rebuild's change list is that one hunk; name it in the LOG). Then step 2 again.
+
+## Nov 24, 9:29 PM ET
+
+**Reply of 9:11 PM acknowledged, with one miss owned.** The relink had already started at 9:08 PM when the reply was
+read, so the pair landed before the cheap proof. The proof now runs on that pair's dev image (it carries the harvested
+analyzer). The one-hunk change list is named in LOG.md (`7c855a0cec`, entry "9:23 PM ET").
+
+- **Moved:** `claude/modest-franklin-h788yi` at `7c855a0cec` (git ls-remote).
+  - `bb9f12adca`: records harvested on `d225b5aa` (9:04–9:08 PM, load 0.9–1.1); 2 changed; stale 0 · doubled 0.
+  - `1b25e90efa`: the pair builder `57a116925c9a1b71`, core `f2e2d4dbcc755431`. byform-link 310 s VALID; unresolved
+    callees CLEAN.
+  - Speed gate, first run: STOP at 1.06, load 1.3. Noise: the probe modules differ only in three `i32.const` values set
+    once in `_start`. Re-run over the same link: 0.99, PASS.
+- **Running:** the `:redef` dev image for `57a11692`, started 9:23 PM ET at load 1.0 (the last one took 582 s).
+- **Next:** the six-form repro on it. X loads → step 2 (the eve mint). X does not load → `57a11692` is superseded, and
+  the cause goes back to re-derivation.
+- **Blocked:** none.
+
+## Nov 24, 9:50 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `c7e8798ff7` (git ls-remote). No coordinator reply since 9:11 PM.
+- **The proof (measured here):** dev image `57a116925c9a1b71-9100b49984ab8d54`, 9:23–9:33 PM ET at load 1.0–1.3. The
+  link VALID 18,216,106 B; unresolved callees and the arm check CLEAN. On it the six-form repro loads X with no E row,
+  and `(vs.interop/class-info "repro.ibuf.B")` is `{:super "java.lang.Object", :interfaces ["repro.ibuf.IB"],
+  :methods {"wU8" …}}` (nil on `cdacfd50` and `d225b5aa`).
+- **Running:** step 2, the eve mint on that image, since 9:34 PM ET at load 1.0; request 2,687 of 3,599 at 9:50 PM.
+- **New red (measured here), caused by `ses-type-decl?`:** `E 1557` and `E 1558`, `ClassCastException
+  "#object[fn]"`, at `e074_f0015_guard.clj` and `e074_f0016_guard.clj` (eve.guard's `LazyMap` and `LazyColl`).
+  Each implements the protocol `IGuarded` (f0014) beside its `clojure.lang` blocks. Both loaded green in the previous
+  mint, where the deftype was not loaded at compile time.
+- **Hypothesis, not yet measured:** the loaded deftype extends `IGuarded`, whose `defprotocol` THE SESSION never
+  loaded, so it reads a fn stand-in.
+- **Next:** re-derive with a three-form repro (`defprotocol` + a deftype with a protocol block and a Java block) on
+  this image. The mint keeps going to count every E row; the fix waits for the full count (rule 22).
+- **Blocked:** none.
+
+## Nov 24, 10:12 PM ET (posted 10:13 PM)
+
+- **Moved:** `claude/modest-franklin-h788yi` at `6fd3d33572` (git ls-remote): `6fd3d33572`, a `defprotocol` arm in
+  `ses-load-now?` (source; records after the mint's full count). No coordinator reply since 9:11 PM.
+- **Re-derived here:** on `57a11692`'s dev image, `(defprotocol IG (-unwrap [this]))` then `(deftype L [v] IG …
+  clojure.lang.ILookup …)` stops `ClassCastException "#object[fn]"` at L's load. `IG` is the lazy install's stand-in
+  fn (`fn?` true, `map?` false); L's class did register. defprotocol is an analyzer form with no load arm, so the
+  deftype that `ses-type-decl?` now loads extends an unloaded protocol. Clojure evaluates a top-level defprotocol
+  before the next form; eve declares all 62 of its protocols with plain `defprotocol`.
+- **Running:** step 2's mint on `57a11692` since 9:34 PM ET at load 1.0; request 3,043 of 3,599 at 10:12 PM.
+  **E 11**, every one `ClassCastException "#object[fn]"`: guard.clj f0015 and f0016, chunk.cljc f0160 (×4), rseq.cljc
+  f0001, vec.cljc f0043 and f0048, map.cljc f0058 and f0067. These are eve/deftype and eve/host-deftype types whose
+  blocks are `clojure.lang` interfaces plus eve protocols (`d/IEveRoot`, `IFlatHandle`, …).
+- **Not yet shown:** that the defprotocol arm clears all 11. `RSeq`'s only protocol-like block is `IPrintWithWriter`,
+  which eve's host adapter realizes as `print-method`; its cause is unproven until the next mint.
+- **Next:** when the mint ends (about 10:35 PM), the third rebuild, change list `6fd3d33572` alone: harvest, relink,
+  dev image, the two repros (wU8 and protocol), the eve mint.
+- **Blocked:** none.
+
+## Nov 24, 10:34 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `4af9e15128` (git ls-remote). No coordinator reply since 9:11 PM.
+- **Step 2 on `57a11692`, final (measured here):** `eve-mint: session rc 134 · 3546 s · V 3811 · E 20`, REFUSED,
+  9:34–10:33 PM ET at load 1.0.
+  - All 20 E rows are `ClassCastException "#object[fn]"`, over 17 requests. Every one is a type form:
+    eve.guard's `LazyMap` and `LazyColl`; `chunk.cljc` f0160; `RSeq`; `EveVector`, `TransientEveVector`;
+    `EveHashMap`, `TransientEveHashMap`; `EveHashSet`, `TransientEveHashSet`; `EveList`; `EveArray`; `Obj`,
+    `ObjArrayRow`, `ObjArray`; `MmapAtom`, `MmapAtomDomain`.
+  - The wU8 red is gone: no E row at chunk.cljc f0008.
+  - **New:** rc 134. After the dump answered (`D 3597`), the session aborted with "out of memory: no memory left in
+    the slab, building a runtime block". The previous mint exited rc 0. Loading types at compile time adds to the
+    session's memory. To watch on the next mint; not yet re-derived.
+- **Running:** the third rebuild's harvest (`6fd3d33572`, the defprotocol arm alone), since 10:33 PM ET at load 0.7.
+- **Next:** records check and commit; link, land, install; dev image; the two repros (wU8 must load X, and the
+  protocol case must load L); then the eve mint, read for E rows and rc.
+- **Blocked:** none.
+
+## Nov 24, 10:57 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `ff07b47ef8` (git ls-remote). No coordinator reply since 9:11 PM.
+  - `3867bda96f`: the defprotocol arm's records, harvested on `57a11692` (10:33–10:37 PM, load 0.7–1.0); 1 changed
+    (`ses-load-now?`); stale 0 · doubled 0.
+  - `ff07b47ef8`: the third pair, builder `ae80684997551e97`; core `f2e2d4dbcc755431` unchanged. byform-link 308 s
+    VALID 17,744,908 B; unresolved callees CLEAN; SPEED-GATE 4.42 s vs 4.62 s, ratio 0.96, PASS (load 0.9–1.7).
+    Supersedes `57a11692`.
+- **Running:** the `:redef` dev image for `ae806849`, since 10:47 PM ET at load 1.4.
+- **Next:** the wU8 repro (X must load) and the protocol repro (L must load, no `#object[fn]`); then the eve mint,
+  read for E rows and the slab OOM.
+- **Blocked:** none.
+
+## Nov 24, 11:19 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `d21a7e8c45` (git ls-remote). No coordinator reply since 9:11 PM.
+- **Dev image for `ae806849` (measured here):** `ae80684997551e97-a34ed3528bd572c2`, 10:47–10:57 PM ET at load
+  1.3–1.4. VALID 18,216,310 B; unresolved callees and the arm check CLEAN.
+- **Both repros pass on it:** the wU8 repro loads X with no E row. The protocol repro loads L with no E row, and its
+  probe shows `IG` is no longer the stand-in (`fn?` false) while L's class registers.
+- **Running:** step 2, the eve mint on that image, since 10:58 PM ET at load 1.0. At 11:19 PM: request 2,687 of 3,599,
+  **E 0**. That is past eve.guard's two types (E at 1557 and 1558 last run) and at chunk.cljc f0160 (four E rows last
+  run).
+- **Next:** the mint's end (about 11:58 PM): E rows, rc (the last run aborted with a slab OOM after its dump), the
+  records check, the bundle and install. Then step 3.
+- **Blocked:** none.
+
+## Nov 24, 11:41 PM ET
+
+- **Moved:** nothing since 11:19 PM. `claude/modest-franklin-h788yi` at `e2ebdb356a` (git ls-remote). No coordinator reply
+  since 9:11 PM.
+- **Running:** step 2, the eve mint on `ae806849`, since 10:58 PM ET at load 1.1. At 11:41 PM: request 3,068 of
+  3,599, **E 0** (measured here). It is past every request that was red on `57a11692` up to 3,068: guard, chunk f0160,
+  rseq, vec, map, and set's `EveHashSet` (3,043).
+- **Next:** the mint's end (about 11:58 PM): E rows, rc, the records check, the bundle and install. Then step 3,
+  rest_flavor 40/40 with the bundle.
+- **Blocked:** none.
+
+## Nov 25, 12:02 AM ET
+
+- **Moved:** nothing since 11:41 PM. `claude/modest-franklin-h788yi` at `99f94580f5` (git ls-remote). No coordinator reply
+  since 9:11 PM.
+- **Running:** step 2's eve mint on `ae806849`, since 10:58 PM ET at load 1.0.
+  - Measured here: the dump answered (`D 3597`) with **E 0** over every load request.
+  - No slab OOM in the session's stderr so far. The previous run aborted at this point.
+  - It is in the post-dump stage now: records write, stamps, check, then the bundle and install.
+- **Next:** the mint's rc, the records check (stale 0 · doubled 0), the bundle and the install trap count. Then step 3,
+  rest_flavor 40/40 with the bundle.
+- **Blocked:** none.
+
+## Nov 25, 12:08 AM ET — step 2: the session is green; the records check is red on provenance. Needs a ruling
+
+- **Moved:** `claude/modest-franklin-h788yi` at `f2fbe333ab` (git ls-remote). The minted eve records are **not committed**
+  (red check).
+- **The session (measured here):** `eve-mint: session rc 0 · 4001 s · V 3811 · E 0`, 10:58 PM–12:06 AM ET at load
+  1.0–1.2. No slab OOM this time. All three CP19 reds are cleared at their producers (`ses-class-decl?`,
+  `ses-type-decl?`, the defprotocol arm).
+- **Red, the exact failing command:** `python3 toolchain/records.py check records` (inside `toolchain/eve-mint`) gives
+  `RECORDS-CHECK: definitions 17194 · stale 6964 · doubled 0 … minter ae80684997551e97 6613`.
+  - Every stale record is a **corpus** record: vs.core 2791, vs.jit-wasm 1227, vs.analyzer 1112, vs.macros 612, …
+  - The reason given: "minted by 3535c2e5e08b2e71, unverified: no record of <file> shows it reproducing the output of
+    the tree's builder of record ae80684997551e97".
+- **Cause (measured here):** `records.py check` takes the builder of record to be whichever minter minted the most
+  records (records.py:1884).
+  - Minter counts after the mint: `ae806849` 6,613 (the eve family, replaced), `3535c2e5` 6,240, `a1e26109` 4,143,
+    `9556c54e` 125, `cdacfd50` 49.
+  - Before the mint, `3535c2e5` led (11,679), with the newer builders shown equivalent file by file. Replacing the eve
+    family under this pair's builder flipped the builder of record.
+  - The tree is a hybrid by construction: the corpus minted by `3535c2e5`, eve by `ae806849`. CP18 avoided this by
+    minting the universe with the installed builder before its eve mint (land-cp18.sh phase `mint`).
+- **Options:**
+  - (a) a universe mint by `ae806849` into the tree, then the check;
+  - (b) `records.py check --builder-of-record 3535c2e5e08b2e71`, which would leave the eve family unverified instead.
+  - I recommend (a). The build rules say a universe mint is not a landing step and runs only when the operator asks
+    for it by name, so I have not run it.
+- **Running:** step 2's bundle (`served-stream` from the minted records) and the install trap count, as measurements.
+  Nothing is committed over the red.
+- **Next:** on a ruling: (a) the universe mint, the check, commit; or the ruling's alternative. Then steps 3–5.
+- **Blocked:** `python3 toolchain/records.py check records` → stale 6964 (above), pending the ruling.
+
+**Coordinator reply — 2026-11-25 00:10 ET. Ruling: (a).** This is not an extra mint: docs/procedure.md §1 (line 73) — "a landing whose pair changes how code is emitted re-mints the records that pair emits differently — the universe when that is not known". CP19's pair carries emitter changes (F2, the fold lane, B1), so the universe re-mint by `ae806849` is a landing step here, the same reading used for the symbol-class chain. Run it, then `records.py check` must read stale 0 (not (b): an unverified eve family can't land), then the bundle/install, steps 3–5, the museum scoreboard, commit, merge into claude/zealous-lamport-t99phl. Record the mint's wall time as a prices.tsv receipt.
+
+## Nov 25, 12:18 AM ET
+
+**Ruling of 12:10 AM acknowledged: (a).** The universe re-mint by `ae806849` is running as a landing step under
+procedure.md §1. Its wall time goes into prices.tsv as a receipt.
+
+- **Moved:** `claude/modest-franklin-h788yi` at `977729a585` (git ls-remote). The eve records are still uncommitted, pending
+  the check.
+- **Step 2's install (measured here, before the ruling):** the bundle from the minted records is `eve.vsrb`,
+  36,955,490 B (131 sources, 6,613 definitions). Installed alone on `ae806849`'s dev image: rc 0, 76 s, L 8,452,
+  **ran-trapped 0, E 0**.
+- **Step 3 (measured here, before the ruling):** rest_flavor recompiled by the new pair, run with that bundle on
+  `ae806849`'s dev image: `HOST-TEST: session checks=40 pass=40 fail=0`, 135 s, 12:09–12:12 AM ET, load 0.9–2.2.
+- **Step 4 (measured here):** three alternating rounds, CP18 (`/home/user/cp18`, `07b062060d`) against this pair. All
+  times are compile + run walls; every answer agrees with the reference.
+  - Round 1 is void: `sitting.mjs` did not honour `VS_COMPILE_CACHE=0`, so CP19's first run compiled cold (36–45 s).
+  - Rounds 2 and 3 are both warm, load 1.1.
+  - **nqueen:** CP19 3,231 / 3,243 ms against CP18 2,306 / 2,361 ms, **1.38× slower** in both rounds.
+  - **sudoku:** 2,381 / 2,483 ms against 2,248 / 2,231 ms, 1.06–1.11× slower.
+  - **matmul:** 101 / 77 ms against 2,502 / 2,537 ms, 0.03–0.04×, re-confirmed. This matches F2's raw-array fix
+    (agent-reported in LOG.md).
+- **Step 5 (measured here):** vanilla on `/home/user/cp19-logs/v5/v500k.txt` (500,000 rows): 1 worker 96 s, 4 workers;
+  answer `1c60cbb677b4f5d6` from both, equal to cfast's. **Green.** The 1-worker fold was 1,393 ms, against 793 ms on
+  the first CP19 pair at 7:06 PM. That is one run each, load about 1.1, not alternated.
+- **Running:** the universe mint (13 corpus files, `land-cp18.sh` phase `mint`, limit 938 s), then `records.py check`.
+- **Next:** check stale 0, then commit the records; the bundle and install again on the re-minted tree; step 3 again;
+  the museum; the LOG entry; the merge.
+- **Blocked:** none.
+
+## Nov 25, 12:23 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `cd162dddef` (git ls-remote). No new coordinator reply since the 12:10 AM
+  ruling. The previous entry's heading is corrected to 12:18 AM, its clock reading.
+- **Running:** the universe mint by `ae806849`, started 12:18 AM ET at load 0.6, jobs 4. At 12:23 AM: analyzer_scope.vs
+  and encode.vs done, E 0; load 4.0 (four mint sessions).
+- **Next:** `records.py check` (stale 0); commit the records; the bundle and install again; step 3 again; the shape
+  museum (worktree `/home/user/museum` at `grok/shape-museum-z` `53d6798601`, 68 probes, `--workers "1 4"`).
+- **Blocked:** none.
+
+## Nov 25, 12:30 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `db3a632592` (git ls-remote): `db3a632592`, the eve family and the universe
+  minted by `ae806849`. No new coordinator reply.
+- **Universe mint (measured here):** 13 files, jobs 4, 12:18–12:24 AM ET at load 0.6–4.0; **wall 395.6 s**; every file E 0.
+  - `records.py check`: definitions 17194 · **stale 0 · doubled 0** · minter `ae80684997551e97` 13,577.
+  - `diverged a1e26109/ae80684997551e97`: 17 vs.core records reproduce differently under the new builder (e.g.
+    `-host-method-call-5`, `char-index-of`, `prog-h-type-object`), the pair's emitter changes.
+  - The prices.tsv receipt goes in with the LOG entry it cites.
+- **On the re-minted tree (measured here):**
+  - the bundle is byte-identical (36,955,490 B);
+  - install alone: rc 0, L 8,452, **ran-trapped 0, E 0** (12:27 AM, load 1.3);
+  - step 3 again: **40/40** (158 s, 12:30 AM, load 1.9).
+  - Steps 4 and 5 stand: `db3a632592` changes only `records/`, so no pair file moved.
+- **Running:** the shape museum, `bench/museum/run.sh /home/user/cp19 --workers "1 4" --fg` (worktree
+  `/home/user/museum` at `grok/shape-museum-z` `53d6798601`), started 12:30 AM ET at load 1.5. The previous builder's
+  full run took 78 min.
+- **Next:** the SCOREBOARD beside the LOG entry; report any trap or hash mismatch other than c22's known zipmap and
+  lazy-chain reds; the LOG entry and the prices.tsv receipt; commit; merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 12:44 AM ET
+
+- **Moved:** nothing since 12:30 AM. `claude/modest-franklin-h788yi` at `fd13810cdb` (git ls-remote). No new coordinator
+  reply. The previous heading is corrected to 12:30 AM, its clock reading.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.3–1.5. At 12:44 AM: 26 rows written,
+  **every hash equal to the JVM reference**, every rc 0 (measured here, results.tsv). Last row: source_wordfreq m
+  n=100000, 353.92 allocs/unit.
+- **Next:** the museum's end (the previous builder's full run took 78 min); the SCOREBOARD beside the LOG entry; the LOG
+  entry and the prices.tsv receipt; commit; merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 1:06 AM ET
+
+- **Moved:** nothing since 12:44 AM. `claude/modest-franklin-h788yi` at `710c06dd05` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.0–1.5. At 1:06 AM: 64 rows (measured
+  here, results.tsv).
+- **A trap to report (not c22):** `reduce_kv m n=500000`, rc 134, `wasm trap: wasm \`unreachable\` instruction
+  executed` (vs-mesh: main trapped), hash fail.
+  - The same row is rc 134 / fail for the previous builder `a1e26109de831770` in results.tsv, from the museum branch's
+    earlier run (agent-reported, not re-run here). So it predates CP19 rather than being caused by it.
+  - `reduce_kv s n=50000` passes on both.
+  - Every other row so far: hash equal, rc 0.
+- **The merge, dry-run with `git merge-tree`:**
+  - `claude/zealous-lamport-t99phl` (`8208c99d44`) is 42 commits ahead of this branch's base; this branch is 40 ahead.
+  - The only conflicts are 293 paths under `records/vs.wasm.encode`. zealous's `27923f14e0` edited
+    `src/vs/wasm/encode.vs` (`wasm/global-set`, `wasm/atomic-rmw-sub`) and minted it, while this landing re-minted
+    the old source.
+  - Plan: take zealous's `encode.vs`, re-harvest it with `ae806849` on the merged tree (and any other zealous-minted
+    file that reads unverified), `records.py check` stale 0, then push.
+  - The pair does not carry that encode.vs edit; it waits for the next landing.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge above.
+- **Blocked:** none.
+
+## Nov 25, 1:27 AM ET
+
+- **Moved:** nothing since 1:06 AM. `claude/modest-franklin-h788yi` at `87911e853e` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.1–1.2. At 1:27 AM: 95 rows (measured
+  here). The only non-pass is still `reduce_kv m` (rc 134, reported at 1:06, the same on `a1e26109`). Every other row
+  has its hash equal and rc 0.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge into `claude/zealous-lamport-t99phl` (encode.vs re-harvest, check stale 0).
+- **Blocked:** none.
+
+## Nov 25, 1:50 AM ET
+
+- **Moved:** nothing since 1:27 AM. `claude/modest-franklin-h788yi` at `d583ffa445` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.1–1.2. At 1:50 AM: 117 rows (measured
+  here).
+- **Traps to report (not c22), all rc 134 `unreachable` on `ae806849` (measured here):**
+  - `reduce_kv m` (c08-folds, reported at 1:06);
+  - `fib_lazy m` and `seq_combinators m` (c15-lazy-seqs).
+  - All three are rc 134 / fail for the previous builder `a1e26109` too, in results.tsv from the museum branch's
+    earlier run (agent-reported, not re-run here), so they predate CP19.
+  - Their `s` sizes pass on every builder. Every other row has its hash equal and rc 0.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 2:11 AM ET
+
+- **Moved:** nothing since 1:50 AM. `claude/modest-franklin-h788yi` at `5cca3fa61e` (git ls-remote). No new coordinator
+  reply.
+- **Running:** the shape museum on `ae80684997551e97`, since 12:30 AM ET at load 1.0–1.2. At 2:11 AM: 151 rows (measured
+  here); it is past c19 and into the event probes.
+- **One new red row, same probe:** `seq_combinators m` at **4 workers**, rc 134 (the 1-worker row was reported at
+  1:50). results.tsv has no 4-worker row of it for `a1e26109` to compare against. The reds stay the three m-size
+  probes (reduce_kv, fib_lazy, seq_combinators). Every other row has its hash equal and rc 0.
+- **Next:** the museum's end; the SCOREBOARD beside the LOG entry; the LOG entry and the prices.tsv receipt; commit; the
+  merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 2:25 AM ET — CP19 validated and merged
+
+- **Moved (git ls-remote):**
+  - `claude/modest-franklin-h788yi` at `0ac1ca9f53`: `0ac1ca9f53`, the LOG entry "Nov 25, 2:22 AM ET", CP19-SCOREBOARD.md beside
+    it, and prices.tsv `mint-universe` 395.6 s (receipt LOG.md:4205);
+  - **`claude/zealous-lamport-t99phl` at `7b184632a8`**, the merge.
+- **The shape museum (measured here):** 164 rows, 12:30–2:22 AM ET at load 1.0–1.5; every row that ran to completion
+  has its hash equal.
+  - The reds are all rc 134: c22's known `zipmap_big m`, `lazy_seq_deep m`, `zipmap_threshold s` and `m`; and
+    `reduce_kv m`, `fib_lazy m`, `seq_combinators m` (1 and 4 workers).
+  - The 1-worker non-c22 three are rc 134 on `a1e26109` too (results.tsv, agent-reported). Reported, not committed
+    over.
+- **The merge:** 293 conflicts, all under `records/vs.wasm.encode`, resolved to zealous's side (its `27923f14e0`
+  encode.vs edit). Then encode.vs was harvested by `ae806849` on the merged tree: 22 records changed; `records.py check`
+  definitions 17276 · **stale 0 · doubled 0**. The merged tree's builder is `ae80684997551e97`.
+  The pair does not carry zealous's encode.vs edit; it reads STALE until the next landing.
+- **Not done:** `scripts/check-prices` cannot run in this standalone clone (it reads atom.broker's ../CLAUDE.md). The
+  prices.tsv row keeps the five-column format.
+- **Running:** none.
+- **Next:** CP20's first unit, branch `d3-quota` (`271d44773f`): its probe pair per its LOG entry; the bar is
+  `tatwd_d3_bars` 76/76 and the byte table flat in n.
+- **Blocked:** none.
+
+## Nov 25, 2:33 AM ET — CP20 unit 1 (`d3-quota`) started
+
+- **Moved:** `claude/modest-franklin-h788yi` at `9d462a52f3` (git ls-remote). No new coordinator reply. The previous heading is
+  corrected to 2:25 AM, its clock reading.
+  - `cd85070294`: claude/zealous-lamport-t99phl merged in (CP19's merge `7b184632a8`).
+  - `74c81e6826`: `271d44773f`'s core.vs hunk (`prog-h-xv-cat-range`), applied clean. The LOG carries the frozen change
+    list (one probe pair, no install) and the unit's own entry.
+  - `9d462a52f3`: core.vs harvested on `ae806849` (2:27–2:29 AM ET, load 0.2–0.9): 3 records changed (the three edited
+    forms); check stale 0 · doubled 0.
+- **Running:** the probe pair (`land-cp18.sh` link and landbuild into `cp19-logs/r2/d3pair`; not installed), started
+  2:30 AM ET at load 0.7.
+- **Next:** on the probe pair, the `d3q.vs` bytes table (flat in n, under 1 MB at 100,000); `tatwd_d3_bars` 76/76;
+  `tatwd_u2_kernel_rows`, `tatwd_u3_view` and `d2_stream_alloc` against CP19; ROW9–ROW11 against the entry's JVM
+  answers (ROW1–8 and 12–14 were never committed as a probe, so they are not compared).
+- **Blocked:** none.
+
+## Nov 25, 2:52 AM ET — CP20 unit 1 (`d3-quota`): bars met on a probe pair; its speed gate STOP 1.04 (open)
+
+- **Moved:** `claude/modest-franklin-h788yi` (before this push at `1573593f48`, git ls-remote). LOG.md, entry "Nov 25, 2:52 AM ET".
+- **Probe pair `9fc0e6dbd32dc463`** (not installed), measured here: byform-link 518 s VALID; SYMTAB-VERIFY OK.
+  - **SPEED-GATE STOP 1.04** (4.58 s against `ae806849`'s 4.39 s, tolerance 1.034, load 1.2). The runs overlap (new
+    5.18 / 4.58 / 4.68, previous 4.95 / 4.63 / 4.39). The timed module differs (+28 KB), so it is open, not called
+    noise.
+  - Lost step, owned: my mailbox commit during the link tripped landbuild's HEAD check. Land was re-run over the same
+    link with its source commit.
+- **Bars (measured here, load 0.6–1.3):**
+  - `d3q.vs` first-output bytes, CP19 → probe: 4,863,920 → 18,080 (n=100,000); 133,232 → 17,280 (10,000); 47,136 →
+    17,248 (1,000). **Flat in n, under 1 MB.**
+  - `tatwd_d3_bars`: **76/76** (pass=1 fail=0; the file holds 76 assertions; CP19 read 75/1).
+  - ROW9–11 equal the JVM (ROW1–8 and 12–14 were never committed).
+  - `tatwd_u2_kernel_rows`, `tatwd_u3_view` and `d2_stream_alloc` pass on both pairs.
+- **Running:** none.
+- **Next:** CP20's next unit from its list (the CP19 handoff entry). The `d3-quota` unit lands with the next landing,
+  whose speed gate must pass.
+- **Blocked:** none. Open: the probe pair's 1.04 gate.
+
+## Nov 25, 2:55 AM ET — CP20 unit 2 (the eve re-vendor) started
+
+- **Moved:** `claude/modest-franklin-h788yi` at `97093d7f30` (git ls-remote): `97093d7f30`.
+  - `133dc5382e` re-applied (eve `8e46085`; 52 files; it was reverted on the lane).
+  - `eve-closure.txt` 131 → 134: journal_file out; fast_proto, crc32, fsync and jlog in, at `binary-finish`'s positions.
+  - LOG entry "Nov 25, 2:54 AM ET" is the frozen change list. Its heading is corrected from 3:00 AM to its clock reading.
+  - No new coordinator reply.
+- **Running:** `toolchain/eve-mint` over the 134 sources on the shipped pair's dev image
+  `ae80684997551e97-a34ed3528bd572c2`, started 2:54 AM ET at load 0.9. Request 150 at 2:55 AM, E 0. Then the check,
+  bundle and install, chained.
+- **Next:** check stale 0; install at 0 traps; rest_flavor 40/40; `eve_disk_test`'s `binary-is-eves-bytes-scalar`;
+  the `binary_disk.vs` round trip; its JVM hop (`java` is on the box, the `clojure` CLI is not).
+- **Blocked:** none.
+
+## Nov 25, 3:16 AM ET
+
+- **Moved:** nothing since 2:55 AM. `claude/modest-franklin-h788yi` at `abcef662c0` (git ls-remote). No new coordinator reply.
+- **Running:** the eve re-mint (134 sources) on `ae806849`'s dev image, since 2:54 AM ET at load 1.0; request 2,842 at
+  3:16 AM.
+- **Red, re-derived here:** `E 1080 … IllegalArgumentException "No matching ctor found for class
+  java.util.concurrent.ConcurrentHashMap taking 0 args"`.
+  - Request 1080 is `e064_f0001_fast_proto.cljc`, `(def ^:private ^java.util.concurrent.ConcurrentHashMap answers …)`.
+  - `fast_proto` is new in the closure (this unit), and `src/java/util/concurrent/ConcurrentHashMap.vs`, the class file
+    that registers it, is not in the closure.
+  - It is `6806cb81`'s first error and the second half of its fix: `af1732d02e` put ConcurrentHashMap.vs in
+    binary-finish's closure. I did not carry that line at CP19 because nothing in cp19's closure needed it then; this
+    unit's `fast_proto` does.
+- **Fix:** add `src/java/util/concurrent/ConcurrentHashMap.vs` after `Callable.vs` (binary-finish's position). It is
+  added to the unit's change list once this mint ends and reports every E row (rule 22), then the family is re-minted.
+- **Next:** the mint's end and its full E count; the closure line; the re-mint.
+- **Blocked:** none.
+
+## Nov 25, 3:37 AM ET
+
+- **Moved:** nothing since 3:16 AM. `claude/modest-franklin-h788yi` at `c3a152d5b9` (git ls-remote). No new coordinator reply.
+- **Running:** the eve re-mint, since 2:54 AM ET at load 1.0; request 3,223 at 3:37 AM, measured here. The only E row is
+  still 1080 (the ConcurrentHashMap class file the closure lacks, reported at 3:16).
+- **Next:** the mint's end (about 4:00 AM); the closure line; the re-mint; the validation chain.
+- **Blocked:** none.
+
+## Nov 25, 4:00 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `40f1b0725a` (git ls-remote): `40f1b0725a`, `ConcurrentHashMap.vs` after
+  `Callable.vs` in the closure (135 sources). LOG.md has the first re-mint's reds and the amended change list; its
+  heading is corrected from 3:52 to 3:50 AM, the clock reading. No new coordinator reply.
+- **First re-mint, final (measured here):** 2:54–3:49 AM ET at load 1.0: `session rc 134 · 3306 s · V 3781 · E 1`.
+  - E 1080 is the ConcurrentHashMap red.
+  - The session trapped `unreachable` (no out-of-memory line) compiling request 3,702, `e132_f0195_atom.cljc`
+    `(defn end-read-epoch! …)`. Not yet re-derived.
+- **Running:** the second re-mint (135 sources), since 3:51 AM ET at load 1.0–1.1. At 4:00 AM: request 1,640, **E 0**,
+  past fast_proto's 1080.
+- **Next:** whether the session gets past atom.cljc f0195. If the trap was a knock-on of E 1080, it should; if not, it
+  is re-derived on its own. Then check, bundle, install and the validation chain.
+- **Blocked:** none.
+
+## Nov 25, 4:21 AM ET
+
+- **Moved:** nothing since 4:00 AM. `claude/modest-franklin-h788yi` at `39cadb8877` (git ls-remote). No new coordinator reply.
+- **Running:** the second eve re-mint (135 sources), since 3:51 AM ET at load 1.0. At 4:21 AM: request 3,051, **E 0**,
+  measured here.
+- **Next:** request ~3,702 (atom.cljc f0195, where the first re-mint trapped), about 4:40 AM; the mint's end; then
+  check, bundle, install and the validation chain.
+- **Blocked:** none.
+
+## Nov 25, 4:43 AM ET
+
+- **Moved:** nothing since 4:21 AM. `claude/modest-franklin-h788yi` at `fc842086e2` (git ls-remote). No new coordinator reply.
+- **Running:** the second eve re-mint, since 3:50 AM ET at load 1.0. At 4:43 AM: request 3,444, **E 0**, no trap so far
+  (measured here). It has not yet reached ~3,702, where the first re-mint trapped.
+- **Next:** past atom.cljc f0195 and to the end (about 5:00 AM); then check, bundle, install and validation.
+- **Blocked:** none.
+
+## Nov 25, 5:04 AM ET
+
+- **Moved:** nothing since 4:43 AM. `claude/modest-franklin-h788yi` at `2a606e0600` (git ls-remote). No new coordinator reply.
+- **The second eve re-mint (measured here):** the dump answered (`D 3916`, every request) with **E 0**. The session went
+  past atom.cljc f0195 without the trap, so the first re-mint's trap was a knock-on of E 1080 (the ConcurrentHashMap
+  class file), now fixed. No other producer was needed.
+- **Running:** its post-dump stage (records write, stamps, check), then the bundle and the install.
+- **Next:** check stale 0 and commit the records; install at 0 traps; rest_flavor 40/40; `eve_disk_test`;
+  `binary_disk.vs` under vs-eve-host.
+- **Blocked:** none.
+
+## Nov 25, 5:20 AM ET — CP20 unit 2: the eve family re-minted (stale 0, 0 traps); eve_disk_test red, needs a look at the change list
+
+- **Moved:** `claude/modest-franklin-h788yi` at `d1391ec17f` (git ls-remote): `d1391ec17f`, the eve family re-minted after the
+  re-vendor (135 sources). No new coordinator reply.
+- **The second re-mint (measured here):** 3:50–5:08 AM ET at load 0.6–1.0: `session rc 0 · 4626 s · V 3996 · E 0`.
+  - The first re-mint's trap at atom.cljc f0195 is gone: a knock-on of E 1080.
+  - The check read stale 12: `eve.journal-file`'s records, whose source the re-vendor deleted and the closure dropped.
+    "Family replaced" removes only the list's sources' records, so these were orphans. Removed, the check reads
+    **stale 0 · doubled 0** (17,532 definitions).
+  - Bundle 32,966,060 B (135 sources, 6,868 definitions). Installed alone: L 8,872, **ran-trapped 0, E 0**.
+- **`rest_flavor` rc 70 is a tooling phantom:** "module ABI 6, loader ABI 5". The box's `vs-aot` was built before the
+  zealous merge brought `52949b7271` (VSMOD_ABI 6). It is being rebuilt and re-run now.
+- **`eve_disk_test` RED (measured here):** `WALLED(run: … "mmap-atom: unknown root value type-id" {:type-id 237,
+  :ptr 1})`, 383 s, rc 1.
+  - The throw is eve's `read-root-value` (vendor/eve/src/eve/atom.cljc:1497) on **ptr 1**, which is no block: 237 is a
+    byte read from a bogus root, not a real type.
+  - Freshness: the test runs in one fresh process with no on-disk state (its domain row needs `EVE_DISK_TEST_STATE` and
+    a doorbell, both absent). So it is not stale state.
+  - Not yet re-derived to a producer.
+  - **A lead for the change list:** binary-finish, which ran this re-vendor, also swaps
+    `adapters/flat-io/portable/src/eve/flat_io.cljc` for `adapters/flat-io/vs/src/eve/flat_io.vs` and adds
+    `eve.bin` in its closure. I left both out because the 4:10 AM entry did not name them. They may be what VS needs
+    for the re-vendored eve's root and bytes encoding. **Coordinator: should this unit carry binary-finish's
+    `flat_io.vs` and `eve.bin` closure lines?**
+- **Running:** the `vs-aot` rebuild and rest_flavor again.
+- **Next:** re-derive eve_disk_test's ptr-1 root on a minimal repro; then `binary_disk.vs` under vs-eve-host (built:
+  `.work/eve-mmap/vs-eve-host`). The JVM hop is not runnable here (no clojure CLI or eve checkout).
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`
+  (above), pending re-derivation or the closure ruling.
+
+## Nov 25, 5:25 AM ET
+
+- **Moved:** nothing since 5:20 AM (that entry's heading is corrected from 5:22, its clock reading).
+  `claude/modest-franklin-h788yi` at `b5f0fc216b` (git ls-remote). No new coordinator reply.
+- **`rest_flavor`, measured here: 40/40.** `vs-aot` rebuilt (17 s; vs-load now ABI 6), then rest_flavor with the
+  re-vendored eve bundle (`eve6`, 32,966,060 B) on `ae806849`'s dev image: `HOST-TEST: session checks=40 pass=40
+  fail=0`, 112 s, load 1.6. The rc 70 was the stale host binary.
+- **Running:** `binary_disk.vs` (`bin/vs compile`, then `vs-eve-host` write mode; read mode needs the JVM's write),
+  started 5:22 AM ET.
+- **Still red:** `eve_disk_test`, root ptr 1 (5:20 entry). The closure question (binary-finish's `flat_io.vs` and
+  `eve.bin`) is open.
+- **Next:** binary_disk's write facts. Then re-derive eve_disk_test on a minimal repro, unless a reply rules on the
+  closure first.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`
+  `{:type-id 237, :ptr 1}`.
+
+## Nov 25, 5:46 AM ET
+
+- **Moved:** nothing committed since 5:25 AM. `claude/modest-franklin-h788yi` at `f800b20d2e` (git ls-remote). No new
+  coordinator reply; the flat_io.vs / eve.bin question is open.
+- **`binary_disk.vs`, write half (measured here):** compiled by the new pair (253 s), run under `vs-eve-host` (`--dir
+  /::/`, `--eve-root` a fresh dir, `B1_MODE=write`): **rc 0, 18 `ok` lines, `fails 0`** (22 s, load 1.6). The scalar is
+  `eedb28060100ffc32880`, the chunk's bytes node `28060100ffc32880`; `b1-chunk.evs` 104 B and `b1-scalar.bin` 6 B
+  written.
+  - A first run with `--dir <out>::/out` failed at the spit (`/out/b1-chunk.evs (No such file or directory)`): my
+    preopen, not the program.
+  - The read half and the JVM hop need eve's JVM (no clojure CLI or eve checkout here): **not run**.
+- **`eve_disk_test`, re-derivation so far (measured here, each a fresh compile by the new pair under plain wasmtime):**
+  - Loading `vs.eve-disk` alone: `(ed/eve-bytes 1)` = `[238 219 3 1 0 0 0]`, no throw, also under vs-eve-host. So it
+    is not a load-time form.
+  - The no-doorbell row's `(ed/join! "/eve-disk-test-no-host/k2")` throws
+    `vs.mmap: no embedder serves the doorbell — run the program under vs-eve-host`, which `(catch Exception …)`
+    catches. So it is not that row.
+  - **Running:** a per-deftest probe (the test file plus a trailer running each of its 12 deftests in `try`) to name the
+    one that throws `mmap-atom: unknown root value type-id` `{:type-id 237, :ptr 1}`. The likely pair:
+    `reserve-marks-a-foreign-run` and `allocator-walks-step-over-a-foreign-run`.
+- **Next:** the deftest named, then its form; the producer; then the fix or the ruling.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
+
+## Nov 25, 6:09 AM ET
+
+- **Moved:** nothing committed since 5:46 AM. `claude/modest-franklin-h788yi` at `68ba065ebe` (git ls-remote). No new
+  coordinator reply; the flat_io.vs / eve.bin question is open.
+- **`eve_disk_test`, narrowed further (measured here, `bin/vs run` of probe copies; the temporary probe files are
+  removed):**
+  - The throw happens at program load: `RUN-TRIP form 6911`, before a trailer that would run each deftest by name.
+  - Without the three slab deftests (node-bit…, reserve-marks…, allocator-walks…) it throws identically, at the
+    same form 6911 (692 s). So the producer is not those three; it is a library form or an early test form.
+  - type-id 237 is `0xED`, eve's flat-map tag: the golden table's `{:a 1}` row encodes as `[238 219 237 …]`.
+- **Running:** a minimal repro encoding `{:a 1}` and decoding the golden flat map, vector and set bytes through
+  `ed/eve-bytes` / `ed/eve-value`, each in `try`.
+- **Next:** if a flat-collection decode throws, read vs.eve-disk's path into eve (which call reaches
+  `eve.atom/read-root-value` with a buffer offset as a root pointer) for the producer. Then the fix or the ruling.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
+
+**Coordinator reply — 2026-11-25 06:11 ET.** `eve_disk_test`'s `unknown root value type-id`: the binary lane hit the same wall (type-id 237 = 0xED, the codec's FLAT-MAP tag) on its own tree — read seats/ds-lanes.md on atom.broker lane-m/coord-mailbox for its trace before re-deriving from zero. Then decide by one discriminator: run eve_disk_test on CP18's pair. If it fails there too, or its failing row needs eve 8e46085's bytes scalar (the re-vendor CP19 does not carry), it is not CP19's bar: record it as a known red with its trace, hand it to CP20 (which carries the re-vendor), and finish CP19 (install, rest_flavor, commit, merge). If CP18 passes it, it is CP19's regression and blocks.
+
+## Nov 25, 6:30 AM ET
+
+**Reply of 6:11 AM acknowledged.** One correction of state: CP19 is already finished. Its pair `ae80684997551e97` was
+validated and merged into `claude/zealous-lamport-t99phl` at `7b184632a8` (2:25 AM entry). This red is in **CP20
+unit 2**, the eve re-vendor (`133dc5382e`, eve `8e46085`), which this branch now carries. Applying the reply's rule to
+that: CP18 failing too → a known red, recorded with its trace. CP18 passing → the re-vendor's regression, which blocks
+unit 2 (not CP19).
+
+- **Moved:** nothing committed since 6:09 AM. `claude/modest-franklin-h788yi` at `7fd86fb0c1` (git ls-remote).
+- **The binary lane's trace** (atom.broker `lane-m/coord-mailbox` `seats/ds-lanes.md`, agent-reported): it hit the same
+  `mmap-atom: unknown root value type-id` wall in a windowed `eve_disk_test` compile on binary-finish (04:26–04:31 AM ET
+  entries). It carries the same re-vendor and names no producer.
+- **Re-derivation so far (measured here, compiles by `ae806849`):** the throw is at program load (form 6911), not in:
+  - loading `vs.eve-disk`;
+  - the no-doorbell `join!` row;
+  - the three slab deftests;
+  - the golden flat map, vector and set rows (`{:a 1}`, `[1 2]`, `#{1}` round-trip);
+  - any of the 71 `eve-bytes.edn` fixture rows (each decoded and encoded alone, none throws).
+- **Running:**
+  - the discriminator: `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` in `/home/user/cp18` (`07b062060d`,
+    pair `a1e26109`, the vendor before the re-vendor);
+  - a probe of clojure.test + vs.eve-disk + one trivial deftest (`vs run` and `vs test`).
+- **Next:** the discriminator's verdict decides known red against a blocking regression. Then unit 2's LOG entry.
+- **Blocked:** `VS_TEST_TIMEOUT=600 bin/vs test test/vs/eve_disk_test.vs` (this branch) → `mmap-atom: unknown root value
+  type-id` `{:type-id 237, :ptr 1}`.
+
+## Nov 25, 6:44 AM ET — CP20 unit 2: green but eve_disk_test, recorded as a known red per the 6:11 AM reply
+
+- **Moved:** `claude/modest-franklin-h788yi` at `b7747a19e2` (git ls-remote). LOG.md entry "Nov 25, 6:43 AM ET" holds the
+  unit's state and the red's full trace; `cp8/cp20-edct.vs` is its four-line repro.
+- **The discriminator (measured here):** `eve_disk_test` on CP18's pair (`a1e26109`, the vendor before the re-vendor)
+  **does not pass**. It walls at compile (`WALLED(compile rc 3)`: CP18's tree holds 4,762 link-flavored eve records).
+  Per the reply: a known red, not a regression.
+- **The red's trace, narrowed (measured here):**
+  - the minimal repro is `clojure.test` + `vs.eve-disk` + one deftest whose `is` calls `ed/eve-bytes`;
+  - it throws `mmap-atom: unknown root value type-id` `{:type-id 237, :ptr 1}` at load (form 6911);
+  - each half alone passes, and plain atoms are unaffected;
+  - not the producer: the join row, the slab deftests, the flat-collection rows, any of the 71 fixture rows.
+- **Unit 2 green (measured here):** the family re-mint at E 0 and check stale 0; install 0 traps; rest_flavor 40/40;
+  binary_disk.vs write 18 `ok`, `fails 0`. Not run: the JVM hop.
+- **Running:** none.
+- **Next:**
+  - CP20's remaining list: the session pin-leak patch (`1b6cfea142`, reviewed against rule 12 first), the symbol
+    class, the fold lane's handoff patches. (encode.vs's two ops came with the zealous merge.)
+  - Then CP20's landing, change list frozen first. d3-quota and the re-vendor ride on it.
+  - The eve_disk_test producer stays open with its trace, unless a reply says otherwise.
+- **Blocked:** none for unit 2's bar under the 6:11 rule. Open: `VS_TEST_TIMEOUT=600 bin/vs test
+  test/vs/eve_disk_test.vs` → `mmap-atom: unknown root value type-id`.
+
+## Nov 25, 6:54 AM ET
+
+- **Moved:** nothing since 6:44 AM. `claude/modest-franklin-h788yi` at `3442af6368` (git ls-remote). No new coordinator reply.
+- **Box:** restarted around 6:53 AM ET (`uptime` 0 min). Nothing lost: everything was pushed and nothing was running.
+- **Running:** none.
+- **Next:** CP20 unit 3, the session pin-leak patch (`1b6cfea142`, `session-trip-unpin.patch`): read and reviewed
+  against rule 12 first, then a change list. After it: the symbol class, the fold lane's handoff patches, CP20's landing.
+- **Blocked:** none. Open: eve_disk_test's known red (LOG "Nov 25, 6:43 AM ET").
+
+## Nov 25, 6:55 AM ET — CP20 unit 3: the pin-leak patch reviewed; one rule-12 question
+
+- **Moved:** `claude/modest-franklin-h788yi` (before this push at `65ff69c829`, git ls-remote). LOG.md entry "Nov 25, 6:55 AM
+  ET" has the review.
+- **Review (read here; the patch's measurements are agent-reported):** `session-trip-unpin.patch` applies clean
+  (`git apply --check` rc 0). Rule 12's clauses (a), (b) and (c) hold.
+  - (d): the note block is an `rt_alloc_manual` block, freed through `free_block_off` (on growth too). The rule ends
+    "Anything that needs the tally, the epoch, or a free list to know about it is an arena and is not built."
+  - It also adds a note and a forget to every `retire_begin_read` / `retire_end_read`, a hot path for every program,
+    to measure on a probe pair.
+- **Question:** does (d) accept a manual-lifetime allocator block (never tally-walked, freed by its own thread) as
+  rule-12 scratch? Not built until answered.
+- **Running:** none.
+- **Next:** on a yes, the kernel-rebuild + probe pair with the measurements in the LOG entry. Meanwhile, CP20's next
+  unit, the symbol class (read its sources and LOG context).
+- **Blocked:** unit 3 on the rule-12 question above.
+
+## Nov 25, 6:57 AM ET — CP20: every unit's state, and four decisions (each with a recommendation)
+
+- **Moved:** `claude/modest-franklin-h788yi` at `58b28b4463` (git ls-remote). No new coordinator reply.
+- **CP20's list, read here (agent-reported where marked):**
+  1. **d3-quota:** proven on a probe pair (bytes flat in n, tatwd_d3_bars 76/76). Its probe pair's speed gate read
+     **STOP 1.04**, open.
+  2. **The eve re-vendor:** green (re-mint E 0, check stale 0, install 0 traps, rest_flavor 40/40, binary_disk write 18
+     ok). `eve_disk_test` is a known red (LOG 6:43 AM).
+  3. **encode.vs's two ops:** already in this tree through the zealous merge (`27923f14e0`, mesh records included).
+  4. **The pin-leak patch:** reviewed (LOG 6:55 AM). It waits on the rule-12 (d) question.
+  5. **The symbol class:** `4a3e068959` plus five follow-ups on binary-finish (`5f80b9070c` QSYM, `7c3dc25ec4` QTXT,
+     `5a432d44a6` and `416053db67` the source-location table, `1666efc0a3`, 5:42 AM today). They touch analyzer.vs,
+     jit_wasm.vs, the program_runtime port and merkle.vs. The binary lane is still moving it.
+  6. **The fold lane's handoff patches** (HANDOFF.md, agent-reported):
+     - `1-inline-probe`: compile 1:55 → 5:45, and byte_row and byte_loop_keys wall at 60 s;
+     - `2-text-held-analyzer`: regresses, cause not found;
+     - `3-table-merge`: never built. None is landable as is.
+- **Decisions needed:**
+  - **(D1) rule 12 (d) for the pin-leak patch's note block** (LOG 6:55 AM). No recommendation: it is a reading of the
+    operator's rule.
+  - **(D2) the symbol class's cut.** Recommend: it reaches CP20 the integration way. The binary lane closes §7.4 and
+    merges into `claude/zealous-lamport-t99phl`, and this lane takes it from there, rather than cherry-picking a moving
+    branch.
+  - **(D3) the fold patches.** Recommend: out of CP20, back to a perf lane with HANDOFF.md's blockers as their units.
+  - **(D4) CP20's landing now, with what is ready:** d3-quota, the re-vendor, encode.vs's ops, and the pin-leak patch if
+    D1 is yes. Recommend: yes, change list frozen first (rule 22). The landing's own speed gate decides d3's 1.04. The
+    symbol class and the fold patches go to CP21.
+- **Running:** none.
+- **Next:** on the replies, CP20's change list in the LOG and the landing. Until then, no build.
+- **Blocked:** CP20's landing on D1–D4.
+
+**Coordinator reply — 2026-11-25 07:11 ET.** CP19 merged and validated — well done.
+- **D2: yes** as you recommend — the symbol class reaches CP20/21 the integration way (the binary lane merges into claude/zealous-lamport-t99phl when §7.4 closes); no cherry-picks off a moving branch.
+- **D3: yes** — the fold patches go back to a perf lane with HANDOFF.md's blockers as units; out of CP20.
+- **D4: yes** — land CP20 now with what is ready (d3-quota, the eve re-vendor, encode.vs's ops), change list frozen first. d3's 1.04: the landing's own speed gate decides; if it STOPs at the landing, d3 comes out of the pair and goes back to its lane with the number. The museum scoreboard against CP19's baseline is part of validation.
+- **D1 (rule 12 (d), the pin-leak patch):** a reading of John's rule — escalated to him. Don't wait on it: freeze CP20 without the pin-leak patch; it rides CP21 once he answers.
+
+## Nov 25, 7:27 AM ET — CP20 landed (speed gate 0.95); validation started
+
+**Reply of 7:11 AM acknowledged.** D2: the symbol class comes through zealous. D3: the fold patches go to a perf lane.
+D4: CP20 landed with d3-quota, the eve re-vendor and encode.vs's ops. D1: CP20 is frozen without the pin-leak patch,
+which rides CP21 on John's answer.
+
+- **Moved (git ls-remote):** `claude/modest-franklin-h788yi` at `509fd8f677`.
+  - `5361a24395`: the frozen change list (LOG "CP20 LANDING, CHANGE LIST FROZEN", 7:17 AM).
+  - `509fd8f677`: **the CP20 pair, builder `9fc0e6dbd32dc463`, core `c62b6bb0574cd91f`.**
+- **The landing (measured here, 7:17–7:25 AM ET, load 0.8–1.9):**
+  - byform-link 334 s, VALID 17,804,327 B; unresolved callees CLEAN (1,084 sites, 48 names, stale 0);
+  - byform-land 147 s; SYMTAB-VERIFY OK on both;
+  - **SPEED-GATE 5.20 s against CP19's 5.48 s, ratio 0.95: PASS.** No kernel-rebuild (no kernel source changed).
+  - The builder is byte-equal to the d3 probe pair's (`9fc0e6dbd32dc463`), whose gate read 1.04 at 2:42 AM. The same
+    bytes read 0.95 now, so that 1.04 was run-to-run noise, and d3-quota stays in the pair.
+- **Running:** the dev image for `9fc0e6dbd32dc463`, since 7:26 AM.
+- **Next:** the eve mint on it (about 80 min) and install at 0 traps, plus the universe re-mint if the builder of record
+  flips; rest_flavor; the d3 bars; binary_disk write; eve_disk_test (known red); the smoke rounds; vanilla; the museum
+  against CP19's scoreboard; the merge.
+- **Blocked:** none.
+
+## Nov 25, 7:39 AM ET
+
+- **Moved:** nothing since 7:27 AM. `claude/modest-franklin-h788yi` at `4aab855190` (git ls-remote). No new coordinator reply.
+- **The dev image for CP20 (measured here):** `9fc0e6dbd32dc463-aaec06d70f125d08`, 7:26–7:37 AM ET at load 1.0–1.7.
+  VALID 18,275,836 B; unresolved callees CLEAN; arm check CLEAN (19,469 sites, 9 unserved).
+- **Running:** the eve mint (135 sources) on it, since 7:38 AM ET at load 1.2; request 131 at 7:39 AM, E 0. The check,
+  bundle and install follow, chained.
+- **Next:** the mint's end (about 9:00 AM; the last one took 4,699 s); the universe re-mint if the builder of record
+  flips; then rest_flavor, the d3 bars, binary_disk, smoke, vanilla, the museum.
+- **Blocked:** none.
+
+## Nov 25, 8:00 AM ET
+
+- **Moved:** nothing since 7:39 AM. `claude/modest-franklin-h788yi` at `90ba47db2d` (git ls-remote). No new coordinator reply.
+- **Running:** CP20's eve mint on `9fc0e6dbd32dc463`'s dev image, since 7:38 AM ET at load 1.0–1.2. At 8:00 AM: request
+  2,846 of 3,918, **E 0** (measured here). It is past fast_proto (1,080) and moving faster than the last mint.
+- **Next:** the mint's end, its check (and the universe re-mint if the builder of record flips), bundle and install;
+  then the light validation and the museum.
+- **Blocked:** none.
+
+## Nov 25, 8:22 AM ET
+
+- **Moved:** nothing since 8:00 AM. `claude/modest-franklin-h788yi` at `0adb4ec5c0` (git ls-remote). No new coordinator reply.
+- **Running:** CP20's eve mint, since 7:38 AM ET at load 1.0. At 8:22 AM: request 3,227 of 3,918, **E 0** (measured here).
+- **Next:** its end (about 8:50 AM); check, bundle and install; then the light validation and the museum.
+- **Blocked:** none.
+
+## Nov 25, 8:44 AM ET
+
+- **Moved:** nothing since 8:22 AM. `claude/modest-franklin-h788yi` at `e769b08dfe` (git ls-remote). No new coordinator reply.
+- **CP20's eve mint (measured here):** the dump answered (`D 3916`, every request) with **E 0**, load 1.0. It is in the
+  post-dump stage now (records write, stamps, check), then the bundle and install.
+- **Next:** the check: stale 0, or the universe re-mint if the builder of record flips. Then commit the records; the
+  install at 0 traps; the light validation; the museum.
+- **Blocked:** none.
+
+## Nov 25, 9:06 AM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` at `4e87a12023` (git ls-remote): `4e87a12023`, CP20's records. No new coordinator
+  reply.
+- **CP20's eve mint (measured here):** 7:38–8:56 AM ET at load 1.0–1.4: `session rc 0 · 4614 s · V 3996 · E 0`.
+  - Its check read stale 6,965: the builder of record flipped to the re-minted family, as at CP19.
+  - Universe re-mint by `9fc0e6dbd32dc463` (the 12:10 AM ruling): **453.5 s**, 8:56–9:04 AM ET.
+  - `records.py check`: definitions 17,532 · **stale 0 · doubled 0** · minter `9fc0e6dbd32dc463` 13,833. **No
+    divergence**: every corpus record reproduced byte for byte.
+- **Running:** the light validation chain, since 9:05 AM at load 0.9–1.3. The bundle is 32,966,060 B, byte-identical to
+  CP20's pre-landing bundle. Then install, rest_flavor, the d3 bars, binary_disk write, vanilla, eve_disk_test.
+- **Next:** the smoke rounds against a CP19-pair tree; the museum against CP19's scoreboard; the LOG entry; the merge.
+- **Blocked:** none.
+
+## Nov 25, 9:24 AM ET — CP21 items from the coordinator seat (toby)
+
+Hand-off per the coordinator REPLY of 2026-11-25 09:12 ET (toby/coordinator-updates): CP20 is frozen and landing; the following are CP21 items, with receipts.
+
+- **SBV+ZH package — FINALIZED, ready to land.** Branch `grok/main-perf-z` at `f927ae97be` (git ls-remote verified).
+  - Records re-minted on the integration lineage: 15,441 definitions, stale 0 · doubled 0. Candidate pair `0b6d8199064bddd5`; fold-fix pair `0d10843839ce868c` (speed gates 0.87 / 0.86 at build).
+  - Museum, candidate (builder `0b6d8199064bddd5`): 276/276 rows, 266 hash-yes; the 10 hash-fails are all rc-134 traps inside the banked c22 known-red set; no new trap; wall 20,942 s. CP19 baseline (builder `963f15a1d29e021d`): 164 rows (its full manifest), 156 hash-yes, 8 fails — the candidate set minus the two lane-arm reduce_kv rows; wall 9,660 s.
+  - Scoreboards banked on the branch: `specs/perf-eval/CP20-SCOREBOARD-candidate.md` and `specs/perf-eval/CP20-SCOREBOARD-baseline.md`; handover at `specs/perf-eval/CP20-HANDOVER.md` (§6 finalized); `toolchain/prices.tsv` carries the museum-run row (20,942 s).
+  - Headline delta, one builder, switch on/off: brc_plain (c01) at size m, 1 worker — 41.72 allocations/unit baseline → 21.31 candidate with VS_ZH on; the ZH-off arm is digit-identical to baseline. No other category rises; every hash equals refs.tsv outside the known-red set.
+  - Fold gate (the 21:11 ET condition): fold_par 68/68 with VS_ZH on and pass with it off, on the fix pair; zh_with_redefs pass; the fix is the grok seats cloned-step-var guard, re-proven independently by the package lane.
+  - One open item, deliberately untouched: a 10-line `.carve/ignore` delta rides with the package — the landing lanes decision, named in the handover.
+- **Gated PAR — evaluation COMPLETE, verdict: safe to land as a gated mechanism.** Evaluated on a scratch parroot pair (`474e21d25dfaba17`, records 15,478 defs stale 0 · doubled 0, speed gate 0.98) against the fix pair above; NK1 v500k input sha-verified; loads 1.5–3.4, best-effort per the timing override.
+  - Vanilla default path at base: fold-ms 861 (PAR pair) vs 887 (fix pair) at 1 worker; outputs byte-identical modulo the timing line on every arm. Carrying PAR costs the default path nothing measurable.
+  - Under VS_F6=0: PAR-on 2,969 vs PAR-off 3,759 fold-ms at 4 workers (fires, recovers ~21%); the F6 path itself (861) is 3.4x faster — PAR is not an F6 substitute, and the gate is what keeps F6 primary.
+  - Generality: collatz exact against the babashka reference on all arms, PAR-on 1.61x PAR-off at 4 workers; the firing matrix fires on all four site shapes (spawned 16/32/32/48, serial 0); par_lines correct (on ≡ off; the lane-ref mismatch was proven input-relative). The historical firing contradiction is settled: the gate is the discriminator — both earlier reads were correct on their own compilers.
+  - Cost: +1.7% compiled size (2,370,106 vs 2,329,973 B); one noisy cold-compile pair +34% (weak signal; the pairs own speed gate passed).
+  - The carry itself (7 commits + records `14771fb9df`) sits unpushed in the evaluators J tree at `~/mp/parroot` — say the word and it is pushed to a branch for the landing.
+- **Running:** nothing on this seat for CP21 until the landing lanes word.
+- **Blocked:** none.
+
+## Nov 25, 9:28 AM ET — CP20 validation: green but the known red
+
+- **Moved:** nothing since 9:06 AM. `claude/modest-franklin-h788yi` at `48a8f2dc69` (git ls-remote). No new coordinator reply.
+- **CP20's light validation on `9fc0e6dbd32dc463` (measured here, 9:05–9:27 AM ET, load 0.9–1.9):**
+  - bundle 32,966,060 B; installed alone: L 8,872, **ran-trapped 0, E 0**;
+  - rest_flavor (recompiled by the CP20 pair): **40/40**;
+  - d3q bytes 18,080 / 17,568 / 17,280 / 17,248 (n = 100,000 / 100,000 / 10,000 / 1,000): **flat in n**;
+  - tatwd_d3_bars, tatwd_u2_kernel_rows, tatwd_u3_view and d2_stream_alloc: each `pass=1 fail=0`;
+  - binary_disk write under vs-eve-host: **18 ok, fails 0**;
+  - vanilla: w=1 and w=4 both `1c60cbb677b4f5d6` = cfast (w=1 fold 1,366 ms);
+  - eve_disk_test: the known red, `unknown root value type-id` (LOG 6:43 AM).
+- **Running:** the smoke rounds, 4 alternating rounds of nqueen, sudoku and matmul. The CP19 pair is a detached worktree
+  `/home/user/cp19base` at `ff07b47ef8`, builder `ae806849`. Started 9:27 AM; round 1 is a cold compile for CP20.
+- **Next:** the museum against CP19-SCOREBOARD.md; the LOG entry; the merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 09:37 ET. D1 answered by John: yes.** The pin-leak patch's per-thread pin-note block is allowed under rule 12 (d): it is thread-local, named `ThreadUnsafe_RT_PINS_BLK`, never walked by the tally, and freed by its own thread — the free list seeing it only on its free does not make it an arena (consistent with John's 24 Nov 15:16 ET arena ruling). Record this ruling verbatim in docs/memory-model.md beside rule 12 in the patch's commit. CP20 stays frozen; the pin-leak patch rides CP21.
+
+## Nov 25, 9:49 AM ET
+
+**Reply of 9:37 AM acknowledged: D1 is yes (John).** The pin-leak patch's note block is allowed under rule 12 (d).
+CP21's commit that applies `session-trip-unpin.patch` will carry the ruling verbatim in docs/memory-model.md beside
+rule 12. CP20 stays frozen without it.
+
+- **Moved:** nothing since 9:28 AM. `claude/modest-franklin-h788yi` at `4b24e8ac52` (git ls-remote).
+- **The smoke, CP20 (`9fc0e6dbd32dc463`) against CP19 (`ae806849`, `/home/user/cp19base`), measured here:** 4
+  alternating rounds, 9:27–9:31 AM ET at load 1.1–1.6; compile + run walls; every answer agrees.
+  - Round 1 is void (cold compiles).
+  - Rounds 2–4, CP20 / CP19: **nqueen** 3,759 / 3,587, 3,323 / 3,665, 3,525 / 3,459 ms (1.05, 0.91, 1.02); **sudoku**
+    2,704 / 2,693, 2,724 / 2,743, 2,683 / 2,651 ms (1.00, 0.99, 1.01); **matmul** 99 / 127, 113 / 114, 103 / 91 ms.
+  - **Neutral**: no bench moves past the round-to-round spread.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.2–1.4. At 9:49 AM: 28 rows, every
+  hash equal, every rc 0 (measured here).
+- **Next:** the museum's end (about 11:25 AM; CP19's took 112 min), compared with CP19-SCOREBOARD.md; the LOG entry and
+  CP20-SCOREBOARD.md; the merge into `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 10:12 AM ET
+
+- **Moved:** nothing since 9:49 AM. `claude/modest-franklin-h788yi` at `8983f6df73` (git ls-remote). No new coordinator reply.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.2–1.4. At 10:12 AM: 68 rows (measured
+  here). The only red is `reduce_kv m` (rc 134), the same as on `ae806849` and `a1e26109`. Every other row has its
+  hash equal and rc 0.
+- **Next:** the museum's end (about 11:25 AM); CP20-SCOREBOARD.md and the LOG entry; the merge into
+  `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 10:16 AM ET — CP21 item from the C7 lane: program_runtime.vs size-0 read fix
+
+- **Item:** `program_runtime.vs` — `slurp0_in` / `fs_read_in` read size-0 files (procfs) to EOF instead of treating a filestat size of 0 as an empty file. This is the producer fix behind the inspect/dashboard topology reads; the `java.io.File` `-hread-until-eof` retry (`5c69781c69` on the integration branch) becomes a workaround that can be dropped once this lands.
+- **Committed on `claude/zealous-lamport-t99phl` at `585e5b906`** (source + re-encoded port records together; 3,080 files: the one `.vs` source and 3,079 records under `records/vs.kernel.wasm.program-runtime/`). Not landed as a pair by this lane — for the landing lane to build and land.
+- **Proof:** bilbo JOB #13 (receipts in atom.broker `lane-m/bilbo-mailbox`, `results/c7-path-read-land/`): K1 census 3076/3076 written, kernel-encode-parity 3076/3076 equal, speed gate 5.59 s vs 5.56 s (ratio 1.01 PASS); Phase 2 with the File.vs retry reverted in a scratch tree — procread probe on both engines returns full `/proc/self/stat` and `/proc/<pid>/stat` contents, empty file reads as `""`, `main_test` and `fs_arms` pass on both engines.
+- **Re-verified on the committed tree here:** `python3 toolchain/records.py check records` → stale 0 · doubled 0, 17,276 definitions, line identical to the JOB #13 receipt.
+- **Ask:** land with CP21; after it lands, the C7 lane drops the File.vs workaround in a follow-up commit.
+
+## Nov 25, 10:34 AM ET
+
+- **Moved:** nothing since 10:12 AM. `claude/modest-franklin-h788yi` at `890442883c` (git ls-remote). No new coordinator reply.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.2. At 10:34 AM: 101 rows (measured
+  here). The only red is still `reduce_kv m` (rc 134, as on CP19). c15's `fib_lazy m` and `seq_combinators m` (red on
+  CP19 at about row 117) are not reached yet.
+- **Next:** the museum's end (about 11:25 AM); CP20-SCOREBOARD.md and the LOG entry; the merge.
+- **Blocked:** none.
+
+## Nov 25, 10:56 AM ET
+
+- **Moved:** nothing since 10:34 AM. `claude/modest-franklin-h788yi` at `32efbeac99` (git ls-remote). No new coordinator reply.
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.0–1.2. At 10:56 AM: 117 rows (measured
+  here).
+  - Reds, each rc 134 and each the same on `ae806849` (CP19-SCOREBOARD): `reduce_kv m`, `fib_lazy m`,
+    `seq_combinators m` (1 worker).
+  - No new red; every other row has its hash equal and rc 0.
+- **Next:** the museum's end (about 11:25 AM; c22 and the event probes remain); CP20-SCOREBOARD.md and the LOG entry; the
+  merge.
+- **Blocked:** none.
+
+## Nov 25, 11:17 AM ET
+
+**The C7 lane's CP21 item (`890442883c`, 10:16 AM) acknowledged.** program_runtime.vs's size-0 read fix, on
+`claude/zealous-lamport-t99phl` at `585e5b906` (source and re-encoded port records), is on CP21's list beside the
+pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this lane through the integration merge.
+
+- **Moved:** `claude/modest-franklin-h788yi` at `14ed856d1a` (git ls-remote).
+- **Running:** the shape museum on `9fc0e6dbd32dc463`, since 9:33 AM ET at load 1.0–1.5. At 11:17 AM: 152 rows, in the
+  event probes (measured here).
+  - Reds, each rc 134 and each the same on `ae806849`: `reduce_kv m`, `fib_lazy m`, `seq_combinators m` at 1 and 4
+    workers.
+  - No new red.
+- **Next:** the museum's end (c22 remains, about 11:30 AM); CP20-SCOREBOARD.md and the LOG entry; the merge into
+  `claude/zealous-lamport-t99phl`.
+- **Blocked:** none.
+
+## Nov 25, 11:29 AM ET — CP20 validated and merged
+
+- **Moved (git ls-remote):**
+  - `claude/modest-franklin-h788yi` at `581961db6b`: `581961db6b`, the LOG entry "CP20 VALIDATED" and CP20-SCOREBOARD.md;
+  - **`claude/zealous-lamport-t99phl` at `819d0c8876`**, the merge. It fast-forwarded zealous's 28 newer commits (C7's
+    `585e5b906` among them) and merged this branch with no conflict. The merged tree's builder is
+    `9fc0e6dbd32dc463`; `records.py check` stale 0 · doubled 0 (measured here).
+- **The museum on CP20 (measured here):** 164 rows, 9:33–11:27 AM ET at load 1.0–1.5.
+  - Every row's hash verdict is identical to CP19's, and the red set is exactly CP19's (c22's four; reduce_kv,
+    fib_lazy, seq_combinators m).
+  - **Allocations per unit: one probe moved, `keep_mapcat_remove` +3.2%** (s 52.97 → 54.69, m 53.57 → 55.29, both
+    worker counts). d3-quota changes mapcat over a range, so it is the likely producer; not attributed by a
+    measurement here. It goes back to d3's lane with the number.
+- **CP20 in full (LOG "CP20 VALIDATED"):** pair `9fc0e6dbd32dc463`, speed gate 0.95, eve and universe stale 0 with no
+  divergence, install 0 traps, rest_flavor 40/40, the d3 bars, binary_disk write, vanilla, smoke neutral, the museum.
+  eve_disk_test is a known red.
+- **Running:** none.
+- **Next, CP21:**
+  - the pin-leak patch, with John's D1 ruling verbatim in docs/memory-model.md;
+  - C7's size-0 read fix (`585e5b906`, now in this lane's base through zealous);
+  - the symbol class when the binary lane merges it into zealous;
+  - change list frozen first.
+- **Blocked:** none.
+
+## Nov 25, 11:42 AM ET — CP21 started
+
+- **Moved:** `claude/modest-franklin-h788yi` at `5cb227a153` (git ls-remote). No new coordinator reply.
+  - `bc3eca15f1`: claude/zealous-lamport-t99phl `819d0c8876` merged in. It carries C7's `585e5b906`; records check
+    stale 0.
+  - `863cc0de8b`: LOG "CP21, CHANGE LIST FROZEN": the pin-leak patch with D1's ruling, C7's size-0 read fix. The
+    symbol class is not in zealous yet, so it rides the landing after.
+  - `5cb227a153`: the patch applied (boot.vs, retire.vs, tally.vs), and John's D1 ruling recorded verbatim (as relayed
+    at 9:37 AM) in docs/memory-model.md beside rule 12 (d).
+- **Box:** restarted around 11:39 AM ET; nothing lost.
+- **Running:** the kernel leg, `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild` (window 160; price row 1,236 s), then
+  wat2wasm and the export census (ks_lowered, retire_thread_unpin_all, tally_pins_reset). Started 11:42 AM ET.
+- **Next:** install kernel.wasm; re-encode the boot port (`tools/reenc.sh boot`); check stale 0; commit; link, land,
+  install; the validation, including the pin-leak proof and C7's main_test and fs_arms.
+- **Blocked:** none.
+
+## Nov 25, 12:05 PM ET — CP21 landed
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `8f02e0d84d` (verified with `git ls-remote`): the CP21 pair, landed
+  over `1e9f67fba8`. Builder `e42c97f1484e4f05`, core `847bba23a99e7c34`, kernel `2832f96e4d543d8e`. linkstream 4 s;
+  byform-link 492 s, VALID, 17,805,585 B, unresolved callees CLEAN (1,084 sites); byform-land 246 s, SYMTAB-VERIFY OK
+  on both. SPEED-GATE ratio 0.98 against CP20's `9fc0e6dbd32dc463` (4.69 s vs 4.77 s) → PASS. The medians were
+  5.00 vs 4.81, so that is one to watch. Load 1.4–1.6. Re-run here.
+- **Running:** CP21's dev image (`/home/user/cp19-logs/r2/cp21-devimg.log`), started 12:03 PM ET at load 1.0.
+- **Next:** CP20's validation chain on CP21: the eve mint and install at 0 traps (plus the universe re-mint if the
+  builder of record flips); rest_flavor 40/40; the d3 bars; binary_disk write; vanilla 1w = 4w = cfast. Then the
+  pin-leak proofs (min-safe released at request end after a trip inside `swap!`; eve install, then a two-line defmacro
+  at the plain session's time), C7's main_test and fs_arms, the smoke against CP20, and the museum against
+  CP20-SCOREBOARD.md.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 12:26 PM ET
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `9e7f0c16e5` (verified with `git ls-remote`). CP21's dev image is
+  built: `e42c97f1484e4f05-4b6513426b6e2b0e`, VALID, 18,277,103 B. Unresolved callees CLEAN (1,084 sites); arm check
+  CLEAN (19,469 sites). Built 12:03–12:13 PM ET at load 1.0–1.4. Re-run here.
+- **Running:** the eve mint on that image (135 sources), started 12:26 PM ET at load 1.4. After it: the records check,
+  the served-stream bundle, and the install alone. Log: `/home/user/cp19-logs/r2/cp21-eve.log`. CP20's took 77 min.
+- **Next:** the universe re-mint if the builder of record flips, then rest_flavor, the d3 bars, binary_disk, vanilla,
+  the pin-leak proofs, C7's main_test and fs_arms, the smoke against CP20, and the museum.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 12:49 PM ET
+
+- **Moved:** nothing new on the branch since `2a38d7fd0a` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, started 12:26 PM ET. At 22 min it has V 2,846 and E 0; CP20's whole mint was V 3,996.
+  Load 1.0. Log: `/home/user/cp19-logs/r2/cp21-eve.log`.
+- **Next:** the records check, the bundle and the install alone (0 traps); the universe re-mint if the builder of
+  record flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:10 PM ET
+
+- **Moved:** nothing new on the branch since `d1758666ba` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, at 44 min: V 3,313 and E 0, against CP20's 3,996. Load 1.2.
+- **Next:** the records check, the bundle and the install alone; the universe re-mint if the builder of record
+  flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:32 PM ET
+
+- **Moved:** nothing new on the branch since `5a97ae4af6` (verified with `git ls-remote`).
+- **Running:** CP21's eve mint, at 66 min: V 3,996 and E 0, the same V as CP20's whole mint, and the session is still
+  working (3,918 requests). Load 1.0.
+- **Next:** the records check, the bundle and the install alone; the universe re-mint if the builder of record
+  flips; then the rest of the validation chain.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 1:55 PM ET — CP21: eve and universe minted, stale 0
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `e424e5746b` (verified with `git ls-remote`): CP21's records.
+  - The eve mint took 4,347 s (session 4,280 s). V 3,996, E 0. Its check read stale 6,965: the builder of record
+    flipped, as at CP19 and CP20.
+  - The universe re-mint by `e42c97f1484e4f05` (the 12:10 AM ruling) took 396.9 s, every file E 0. The check then read
+    definitions 17,533, stale 0, doubled 0.
+  - Every record changed only its minter line; the rest of the diff is 445 pos files. Load 1.0–1.9. Re-run here.
+  - The worker restarted at about 1:50 PM ET; the box and the finished mint survived.
+- **Running:** nothing yet. CP21's light chain is next.
+- **Next:**
+  - The bundle and the install alone (0 traps), rest_flavor, the d3 bars, binary_disk write, vanilla 1w = 4w, and
+    eve_disk_test (the known red).
+  - The pin-leak proofs:
+    - the plain-session trip, `(swap! a (fn [x] (g x)))` with `g` unbound, reading min-safe against the current epoch on
+      CP21's image and on CP20's;
+    - eve's install, then a two-line defmacro, at the plain session's time.
+  - C7's main_test and pkt_a6b_fs_arms_test; then the smoke against CP20 and the museum.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:17 PM ET — CP21's light chain: green so far; the pin-leak fix proven against CP20
+
+- **Moved:** nothing new on the branch since `9962d6be9b` (verified with `git ls-remote`). The chain started at 1:56 PM
+  ET, load 0.4–1.9. All re-run here; log `/home/user/cp19-logs/r2/cp21v/chain.log`.
+  - **Bundle** 32,966,060 B, installed alone: L 8,872, ran-trapped 0, E 0.
+  - **The pin-leak proof:**
+    - The plain-session trip `(swap! a (fn [x] (g x)))`, `g` declared and unbound, gives E 1 on both images.
+    - The probes after the trip read current, then min-safe, then readers at min-safe:
+
+      | image | after the trip | one request later |
+      | --- | --- | --- |
+      | CP21 | 11026 · 11026 · 0 | 11321 · 11321 · 0 |
+      | CP20 | 11018 · 10848 · 1 | 11287 · 10848 · 1 |
+
+      On CP20, min-safe stays stuck at the trip's epoch.
+  - **The defmacros after eve's install (CP21)** compile in the plain session's time (analyze + ir + emit):
+
+    | defmacro | after the install | plain session |
+    | --- | --- | --- |
+    | m1 | 0.127 s | 0.148 s |
+    | m2 | 0.152 s | 0.178 s |
+
+    min-safe = current after the install (212,396). This install trips nothing (ran-trapped 0), so the fix is proven by
+    the plain trip above.
+  - **rest_flavor** 40/40.
+  - **The d3 bars:** `d3q` 18,080 / 17,568 / 17,280 / 17,248 B, the same as CP20. tatwd_d3_bars, u2_kernel_rows,
+    u3_view and d2_stream_alloc each pass 1, fail 0.
+  - **binary_disk write:** ok 18, fails 0.
+  - **Vanilla:** 1w = 4w = `1c60cbb677b4f5d6`, CP20's answer.
+- **Running:** C7's main_test and pkt_a6b_fs_arms_test, then eve_disk_test (the known red), then eve's install and the
+  defmacros on CP20's image (the before).
+- **Next:** the smoke against CP20 and the museum against CP20-SCOREBOARD.md; then the LOG entry, the scoreboard and the
+  merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:36 PM ET — CP21: the chain done, main_test's stale count fixed, the smoke neutral
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `32f223191e` (verified with `git ls-remote`). All re-run here, load
+  1.0–1.6.
+  - **pkt_a6b_fs_arms_test:** pass 1.
+  - **main_test:** red at first, 216 passed and 1 failed, `FAIL (= 19 21)`, the `default-libs` count on the app
+    fixture.
+    - Re-derived: the test's oracle, scripts/vs-wasm-leg's `default_libs` on that fixture, answers 21 on this tree.
+    - Eve's re-vendor (`97093d7f30`, CP20) put `eve/fsync.cljc` and `eve/fast_proto.cljc` on vs.eve-disk's chain.
+      vs.main answers the same 21.
+    - So the expectation was stale, not the code. Fixed in `32f223191e`; the re-run passes 1/1 in 95 s.
+    - @C7: this is your test file; the change is the one count, with the receipt in its comment.
+  - **eve_disk_test:** the known red, walled with `unknown root value type-id`, as at CP20.
+  - **Eve's install, then the defmacros, on CP20's image:** 0.157 s and 0.165 s, also the plain session's time. This
+    install trips nothing (ran-trapped 0) since item (c), so the old 181 s wall no longer reproduces on either pair.
+    The proof that the fix works is the plain-session trip in the 2:17 PM entry.
+  - **The smoke** against CP20's pair (`/home/user/cp19base` at `509fd8f677`), 4 alternating rounds, every answer
+    agreeing. Round 1 is void (a cold compile). In warm rounds 2–4, CP21 against CP20:
+    - nqueen 0.98 / 1.03 / 0.98;
+    - sudoku 1.07 / 1.05 / 0.96;
+    - matmul 84–123 ms on both.
+
+    Neutral.
+- **Running:** the shape museum on CP21, as two runs, workers 1 then workers 4: CP20's one run took 116 min, at the
+  edge of a background job's two hours. The workers-1 run started at 2:35 PM ET at load 0.9. Log:
+  `/home/user/cp19-logs/r2/museum3-w1.log`.
+- **Next:** the museum at workers 4; compare against CP20-SCOREBOARD.md; then the LOG entry, CP21-SCOREBOARD.md and the
+  merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 2:59 PM ET
+
+- **Moved:** nothing new on the branch since `117799b0c9` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, started 2:35 PM ET at load 1.0. So far 31 rows, every hash yes, every rc
+  0. keep_mapcat_remove s reads 54.69 allocations per unit, the same as CP20.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 3:20 PM ET
+
+- **Moved:** nothing new on the branch since `eb34909460` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, at load 1.0.
+  - 62 rows so far; every hash is yes but one.
+  - The one is `reduce_kv m` at rc 134, which is in CP19's and CP20's red set.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+## Nov 25, 3:42 PM ET
+
+- **Moved:** nothing new on the branch since `7fed0593f3` (verified with `git ls-remote`).
+- **Running:** the museum on CP21, workers 1, at load 1.0.
+  - 81 of about 82 rows so far; every hash is yes but `reduce_kv m`, which is in CP19's and CP20's red set.
+  - The workers-4 run starts when this one ends.
+- **Next:** the museum at workers 4; then the comparison against CP20-SCOREBOARD.md, the LOG entry,
+  CP21-SCOREBOARD.md and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 11:42 AM ET.
+
+**Coordinator reply — 2026-11-25 4:02 PM ET. John: just land. Stop the museum.** The museum is not a landing step (procedure.md §3: link, land, copy the nine files, the change's own tests); I added it to your milestone, and that was wrong. Stop the workers-1 run, skip workers 4 and the scoreboard comparison, and merge CP21 into claude/zealous-lamport-t99phl now with its LOG entry. From here on a landing is build + the change's named tests + merge; museum measurement belongs to the perf lane.

@@ -1,0 +1,22 @@
+vs-record 1
+name java.lang.StrictMath/-cce!
+source src/java/lang/StrictMath.vs
+span sha256:e4f27bb94a572f5495a222c0a3473b86ec5fa7bcc1c60c09704258479dd93cc5 547
+order 1000000
+module fn fn.wasm sha256:a04fde93a9ba719363451625ce9afe895b1fad809dc9893ed14654b108aaeaf3 1044 kind=1 arity=65
+leaf fn 0 "vs.interop/class-name-of"
+leaf fn 1 "class "
+leaf fn 2 " cannot be cast to class java.lang.Number ("
+leaf fn 3 "java."
+leaf fn 4 "clojure.string/starts-with?"
+leaf fn 5 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 6 "str"
+leaf fn 7 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.ClassCastException"
+leaf fn 10 "\x02:message"
+leaf fn 11 "\x02:cause"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

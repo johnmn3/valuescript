@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/IHash--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:1b5a57c5305d6c01e74408d18086063c5adba0e2244085987892c6c2633255c9 31
-order 1008060
-module fn fn.wasm sha256:3bf0feafd2d3b822c2b5b817bad7b7ae2b01caf7530201d7590eedd96b102300 5361 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:f212c2dd6a93275d20376b5c09d1f7b6084bff7e56e60dd761f138b3d33f6b7d 5486 kind=1 arity=66
 leaf fn 0 "eve.core/IHash"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

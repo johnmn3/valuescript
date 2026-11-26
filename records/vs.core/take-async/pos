@@ -18,6 +18,7 @@ b0+670 2 2 3 7 67
 b0+671 0 0 0 0 0
 == clo-e5f42aed9bd9ff92
 vs-pos 1 relative
-b0+5 2 3 5 3 36
-b0+9 2 4 5 7 66
+b0+5 2 5 7 7 65
+b0+7 0 0 0 0 0
+b0+9 2 2 7 2 36 vs.core/prog-h-async-iterable?
 b0+19 0 0 0 0 0

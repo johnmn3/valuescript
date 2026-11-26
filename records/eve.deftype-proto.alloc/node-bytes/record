@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/node-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:7d905d053fd49ad9b413b8f7b6f7232f105a6229cc4219f3e0f316d148b6c474 552
-module meta meta.wasm sha256:960d198ff0fadc04bbf8fd9abf9fa95ea860ad20ecb4eb6e9b0e62d9ad5c3bf2 1079 kind=0
-module fn fn.wasm sha256:04651e600b3bb21872b0719efd1e48a96a89a9701ff3ee6a7f3d8cdf95672765 6379 kind=1 arity=68
+module meta meta.wasm sha256:543e279becdb60b9bb586564a9bb31e1297f70079afbf1ca24483d256f5237a9 1157 kind=0
+module fn fn.wasm sha256:1fb9de6463a9beb61e380cde1c8a571b3adbc8f0588f07f309412ed6f87424f3 6612 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/node-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,4 +61,4 @@ inline eve.deftype-proto.alloc/node-at
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.mem/-read-bytes
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

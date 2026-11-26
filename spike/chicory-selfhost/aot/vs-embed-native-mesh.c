@@ -57,7 +57,8 @@ static uint8_t *mbase(void) { return mshm->base; }
 static size_t msize(void) { return (size_t) __atomic_load_n(&mshm->size, __ATOMIC_SEQ_CST); }
 static int mgrow_to(uint64_t bytes) {
   if (msize() >= bytes) return 1;
-  vs_inst g = {.memory = mshm};
+  vs_memory *gm[1] = {mshm};
+  vs_inst g = {.memory = mshm, .memories = gm, .nmemories = 1};
   return vs_memory_grow(&g, (uint32_t) ((bytes - msize() + 65535) / 65536)) >= 0;
 }
 static void msha(const uint8_t *b, size_t n, char out[65]) {
@@ -380,7 +381,7 @@ static void msnap_write(const char *path) {
 static int mesh_bind(void *ctx, const module *m, vs_inst *I, const vsmod_import *im, uint32_t kidx, char **why) {
   (void) ctx;
   (void) m;
-  if (im->kind == VSMOD_MEMORY && !strcmp(im->module, "env") && !strcmp(im->name, "memory")) { I->memory = mshm; return 1; }
+  if (im->kind == VSMOD_MEMORY && !strcmp(im->module, "env") && !strcmp(im->name, "memory")) { I->memories[kidx] = mshm; if (kidx == 0) I->memory = mshm; return 1; }
   if (im->kind == VSMOD_FUNC) {
     void *fn = wasi_fn(im);
     if (fn) { I->fimp[kidx] = (vs_ref) {vs_sigcode(im->sig), fn, I}; return 1; }

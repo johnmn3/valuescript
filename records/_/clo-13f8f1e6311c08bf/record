@@ -1,0 +1,33 @@
+vs-record 1
+name clo-13f8f1e6311c08bf
+source src/java/util/Set.vs
+span sha256:8e1ecd64f94552d97cf933a10b190a3e498e94d6ac2f2466f0c6ba990071aa28 296
+module clo-13f8f1e6311c08bf clo-13f8f1e6311c08bf.wasm sha256:90014d3d1cee6f4f745b12dac583f9dd9ce70cd77bc395ab8b547b9a1b7ca503 2070 kind=1 cid=clo-13f8f1e6311c08bf capc=0 argc=2 arity=66
+leaf clo-13f8f1e6311c08bf 0 "\x02:vs-type"
+leaf clo-13f8f1e6311c08bf 1 "java.lang.NullPointerException"
+leaf clo-13f8f1e6311c08bf 2 "\x02:message"
+leaf clo-13f8f1e6311c08bf 3 "\x02:cause"
+leaf clo-13f8f1e6311c08bf 4 "vs.core/rt-kvmap-own"
+leaf clo-13f8f1e6311c08bf 5 "throw-error"
+leaf clo-13f8f1e6311c08bf 6 "contains?"
+leaf clo-13f8f1e6311c08bf 7 "duplicate element: "
+leaf clo-13f8f1e6311c08bf 8 "null"
+leaf clo-13f8f1e6311c08bf 9 "string?"
+leaf clo-13f8f1e6311c08bf 10 "vs.interop/class-name-of"
+leaf clo-13f8f1e6311c08bf 11 "#"
+leaf clo-13f8f1e6311c08bf 12 "toString"
+leaf clo-13f8f1e6311c08bf 13 "str"
+leaf clo-13f8f1e6311c08bf 14 "vs.interop/-methods"
+leaf clo-13f8f1e6311c08bf 15 "lookup-value"
+leaf clo-13f8f1e6311c08bf 16 "deref"
+leaf clo-13f8f1e6311c08bf 17 "get"
+leaf clo-13f8f1e6311c08bf 18 "vs.interop/find-method*"
+leaf clo-13f8f1e6311c08bf 19 "vs.core/rt-win-open"
+leaf clo-13f8f1e6311c08bf 20 "vs.core/rt-win-q1"
+leaf clo-13f8f1e6311c08bf 21 "vs.core/rt-win-q2"
+leaf clo-13f8f1e6311c08bf 22 "assoc"
+leaf clo-13f8f1e6311c08bf 23 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-13f8f1e6311c08bf 24 "java.lang.IllegalArgumentException"
+leaf clo-13f8f1e6311c08bf 25 "conj"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

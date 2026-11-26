@@ -1,0 +1,30 @@
+vs-record 1
+name java.lang.Math/toDegrees
+source src/java/lang/Math.vs
+span sha256:7dbcd063197fa99b36f7e84e6e853da561d626384180ac0b07953063e2413151 47
+order 1000000
+module fn fn.wasm sha256:c24576a64a2b3780d2bb805608968bd4b94612ec2782a956dd4c093dff2c8840 2222 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "Cannot invoke \"java.lang.Number.doubleValue()\" because \"x\" is null"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.interop/class-name-of"
+leaf fn 9 "class "
+leaf fn 10 " cannot be cast to class java.lang.Number ("
+leaf fn 11 "java."
+leaf fn 12 "clojure.string/starts-with?"
+leaf fn 13 " and java.lang.Number are in module java.base of loader 'bootstrap')"
+leaf fn 14 "str"
+leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
+leaf fn 16 "java.lang.ClassCastException"
+leaf fn 17 "less-than"
+leaf fn 18 "values-equal"
+leaf fn 19 "java.lang.StrictMath/-nz"
+leaf fn 20 "lookup-value"
+leaf fn 21 "vs.core/rt-dbl"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

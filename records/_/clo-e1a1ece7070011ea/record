@@ -1,0 +1,22 @@
+vs-record 1
+name clo-e1a1ece7070011ea
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:50008a95430c32aa195746fe7898352d0823b1ce1b79edbcacafa982c82e9e17 1123
+module clo-e1a1ece7070011ea clo-e1a1ece7070011ea.wasm sha256:8258e813306d17b587c898dfe39fedc404e6c95bc81a259087f1a91808a2c95c 1348 kind=1 cid=clo-e1a1ece7070011ea capc=2 argc=1 arity=67
+leaf clo-e1a1ece7070011ea 0 "\x02:type-io"
+leaf clo-e1a1ece7070011ea 1 "get"
+leaf clo-e1a1ece7070011ea 2 "identity"
+leaf clo-e1a1ece7070011ea 3 "vs.core/rt-kvmap-own"
+leaf clo-e1a1ece7070011ea 4 "vs.core/prog-h-lin-asis?"
+leaf clo-e1a1ece7070011ea 5 "clo-3a3e56144a5ed520"
+leaf clo-e1a1ece7070011ea 6 "reduce-kv"
+leaf clo-e1a1ece7070011ea 7 "clo-140c28534e7926c2"
+leaf clo-e1a1ece7070011ea 8 "vs.core/prog-h-lin-seal"
+leaf clo-e1a1ece7070011ea 9 "\x02:reader-active?"
+leaf clo-e1a1ece7070011ea 10 "assoc-in"
+leaf clo-e1a1ece7070011ea 11 "merge"
+leaf clo-e1a1ece7070011ea 12 "lookup-value"
+leaf clo-e1a1ece7070011ea 13 "update"
+leaf clo-e1a1ece7070011ea 14 "\x02:type-key"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

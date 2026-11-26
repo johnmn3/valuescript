@@ -2,8 +2,8 @@ vs-record 1
 name eve.process/create-exclusive!
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:83c8beeadf405f124fd4a214799749baba44b70875151fc4d9143598113557bf 542
-module meta meta.wasm sha256:e960fc6e50abb6d11119557aca37fbc55eadbec1ea7662e67947a644fe6323c1 929 kind=0
-module fn fn.wasm sha256:2c3f6be6ef3ef5a9b92a8e4f70743cd0a91576953a6b1a4b8f6a80cd2dd8927d 817 kind=1 arity=65
+module meta meta.wasm sha256:69d536d7a6bf09704a7bb5a8fd7934795533662f4a12c88ae26c49d9dfd367d5 1007 kind=0
+module fn fn.wasm sha256:26ef080b2b85a3f7bce1f83eb16fe27dd0d4160ca48192af216c06635bb69322 915 kind=1 arity=65
 leaf meta 0 "eve.process/create-exclusive!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 9 "vs.core/rt-kvmap-own"
 leaf fn 10 "ex-info"
 leaf fn 11 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

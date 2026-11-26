@@ -1,0 +1,13 @@
+vs-record 1
+name clo-92f8a06e41403bb4
+source vendor/eve/src/eve/atom.cljc
+span sha256:aec0ee1a92e423ccf3030e7337d5f1b95ed67c6e3dc52e175d4bd0883b601695 704
+module clo-92f8a06e41403bb4 clo-92f8a06e41403bb4.wasm sha256:86abe2806b82c82d04c6426a9d76b57c3a8b458c284c22d3afaa8bc45bc6b611 722 kind=1 cid=clo-92f8a06e41403bb4 capc=3 argc=0 arity=67
+leaf clo-92f8a06e41403bb4 0 "vs.thread/worker-id*"
+leaf clo-92f8a06e41403bb4 1 "vs.core/num-inc"
+leaf clo-92f8a06e41403bb4 2 "identity"
+leaf clo-92f8a06e41403bb4 3 "clo-fb1bfc7a67ae6f67"
+leaf clo-92f8a06e41403bb4 4 "swap!"
+leaf clo-92f8a06e41403bb4 5 "eve.atom/slot-pin!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-27a444b9eebe8b50
+source vendor/eve/src/eve/deftype/macros.cljc
+span sha256:f32f88d9da5a5e4f2b5cb3d9d4e0cead6c8747678c86fcc88eaad715c4b2b621 1028
+module clo-27a444b9eebe8b50 clo-27a444b9eebe8b50.wasm sha256:dfc301eb47cb8429f62ef000ba6e9be63151ce68b0abc50675493882953eb457 454 kind=1 cid=clo-27a444b9eebe8b50 capc=0 argc=1 arity=65
+leaf clo-27a444b9eebe8b50 0 "\x02:name"
+leaf clo-27a444b9eebe8b50 1 "get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

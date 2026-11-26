@@ -1,0 +1,10 @@
+vs-record 1
+name clo-bbbe49d022bad74a
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
+module clo-bbbe49d022bad74a clo-bbbe49d022bad74a.wasm sha256:65453be679f68507786ced71b6ac47afe4b5e033c065cb51f84b6a134a8a0b41 565 kind=1 cid=clo-bbbe49d022bad74a capc=1 argc=2 arity=67
+leaf clo-bbbe49d022bad74a 0 "get"
+leaf clo-bbbe49d022bad74a 1 "eve.flat.chunk/to-rep"
+leaf clo-bbbe49d022bad74a 2 "vs.core/prog-h-lin-assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

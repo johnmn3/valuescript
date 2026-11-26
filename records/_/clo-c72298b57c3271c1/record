@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c72298b57c3271c1
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-c72298b57c3271c1 clo-c72298b57c3271c1.wasm sha256:5ffaa8a6c8a2e4f89d55e6dd14e7245c9e2a9c63815bbcb0d62fb1604f73be1b 754 kind=1 cid=clo-c72298b57c3271c1 capc=0 argc=2 arity=66
+leaf clo-c72298b57c3271c1 0 "map?"
+leaf clo-c72298b57c3271c1 1 "\x02:vs-type"
+leaf clo-c72298b57c3271c1 2 "get"
+leaf clo-c72298b57c3271c1 3 "java.util.Date"
+leaf clo-c72298b57c3271c1 4 "values-equal"
+leaf clo-c72298b57c3271c1 5 "\x02:millis"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

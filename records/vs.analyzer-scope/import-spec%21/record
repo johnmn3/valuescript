@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer-scope/import-spec!
 source src/vs/analyzer_scope.vs
 span sha256:c0a015568f39fbb9449f172463b6de48cbb52bb64af263f8dd8ecec5d880fa86 1008
-module fn fn.wasm sha256:79f8dd71830ca2ef69c7c06c9b503b0213f01f8c1112ce4069e355928636cd39 2365 kind=1
+module fn fn.wasm sha256:4e0a00dc7f4689530b6f10ffeb6bf7a745016841a59fe427a3dc3ed5fbe27ca7 2361 kind=1
 leaf fn 0 "vs.analyzer-scope/-last-dot"
 leaf fn 1 "."
 leaf fn 2 "str"
@@ -15,4 +15,4 @@ leaf fn 8 "values-equal"
 leaf fn 9 "vs.analyzer-scope/import-spec!"
 inline vs.analyzer-scope/ns-qual-name
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

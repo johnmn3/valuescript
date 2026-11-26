@@ -2,9 +2,9 @@ vs-record 1
 name clojure.lang.PersistentHashSet/__form5
 source src/clojure/lang/PersistentHashSet.vs
 span sha256:0942bd3dac9efb5456ef516bae364255c65b64657cc720b5d94603c204160d14 56
-module meta meta.wasm sha256:02a0025216f2e75d04f328837315e00065fa1e7ddbd1a6375ac08fbbdc8189ab 422 kind=0
+module meta meta.wasm sha256:1e23f55c1cf174953715aa3d527d87643899cf48314503ef757bcc676579a210 500 kind=0
 leaf meta 0 "java.util.Set"
 leaf meta 1 "java.util.Collection"
 leaf meta 2 "clojure.lang.PersistentVector/interface!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -5,4 +5,7 @@ java.nio.charset.Charset/-cp1252-hi
 nth
 range
 reduce
+vs.core/prog-h-lin-asis?
+vs.core/prog-h-lin-assoc
+vs.core/prog-h-lin-seal
 vs.core/rt-kvmap-own

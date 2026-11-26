@@ -2,10 +2,10 @@ vs-record 1
 name eve.obj.impl/obj-hash
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:4eeea032a02b92ae73a08049d9c07fbc93091ec986c58e28a7c6f1404007de5a 153
-module meta meta.wasm sha256:916d0c809ba0cc54961ea0fd5921395041ffb5bb4a155181cb0a9a3f1ff3eb99 697 kind=0
-module value value.wasm sha256:f305b305bb897bd47e37f4b51ab12e653de96a73a465aed12e4bdd31d5dc3698 395 kind=2
-module meta.1 meta.1.wasm sha256:37f471b63a438a984cf1a0016ee0b248c94ca513d2da135727debc8b5c62ed82 616 kind=0
-module fn fn.wasm sha256:5ce74719274a1cf956ba24a5eb96d5753f20ccadeaf1606e468751d91332b7d5 568 kind=1 arity=65
+module meta meta.wasm sha256:62bc4e7328a43cb4c135a06f16bf9ff9cebf8f0fd7b82e996a9d540b2efc8912 776 kind=0
+module value value.wasm sha256:6f4d985edce0f1468943190a323e0a591b9982377b884da3dce65d039f7533e1 473 kind=2
+module meta.1 meta.1.wasm sha256:bcf3b880483164e95866ff3c551bb20f5dc92ca9890cd635b15c114e4093e332 694 kind=0
+module fn fn.wasm sha256:0790f830d38eb75996a30bd3c060a920f5493216b289a9ea151ced974ae800bd 690 kind=1 arity=65
 leaf meta 0 "eve.obj.impl/obj-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,5 +44,5 @@ leaf fn 5 "\x02:field-keys"
 leaf fn 6 "get"
 leaf fn 7 "reduce"
 inline eve.obj.impl/-obj-parts
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

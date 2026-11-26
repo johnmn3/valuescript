@@ -1,23 +1,15 @@
 vs-record 1
 name eve.core/-nth
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:40f6b167ead439807d2e49f55c5adf0b2291ccf0cb3694636aee9b2c3a4bf3ab 181
-order 16
+span sha256:69a40147e5243f3cd11efb65212d270016d0db444e064a0c2b1df0ecd7c03383 57
+order 1000000
 module fn fn.wasm sha256:642715dd7dc776a1aa3918dd971d2a1ff3a764db95377bac782ab170558c489c 566 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:526c40da2520c338ebdabe373aa86351a08b10043fd565005fea2b3208ad8523 603 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:1ba7f687e6744ab39295312cad8c3c35b75a07533aa96fa9a06cfd884f91ee80 568 kind=1 arity=66 fname=eve.core%2f-lookup
-module fn.3 fn.3.wasm sha256:448321a325be0a9d510eba4e0e92ae416b7b20018a250a19b152bf19bc1e9a0f 605 kind=1 arity=67 fname=eve.core%2f-lookup
 leaf fn 0 "eve.core/IIndexed--vs-t--nth"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-fn"
 leaf fn.1 0 "eve.core/IIndexed--vs-t--nth"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "vs.core/rt-ptab-fn"
-leaf fn.2 0 "eve.core/ILookup--vs-t--lookup"
-leaf fn.2 1 "lookup-value"
-leaf fn.2 2 "vs.core/rt-ptab-fn"
-leaf fn.3 0 "eve.core/ILookup--vs-t--lookup"
-leaf fn.3 1 "lookup-value"
-leaf fn.3 2 "vs.core/rt-ptab-fn"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

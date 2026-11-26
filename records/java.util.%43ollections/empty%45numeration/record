@@ -2,8 +2,8 @@ vs-record 1
 name java.util.Collections/emptyEnumeration
 source src/java/util/Collections.vs
 span sha256:b3593b503bc9b7a9d3284d13318e9bcd722570633768fcf06139df3b3ccb19c7 40
-order 1007351
-module fn fn.wasm sha256:9bfc41d903b2c1f7f75d9149ef247b4cac25d5398e9f8e5d5befa36832af7319 491 kind=1 arity=64
+order 1000000
+module fn fn.wasm sha256:e549ec97c4f74cdd6f41e35a430ff21658672594955f44084b24bd96f750a4eb 569 kind=1 arity=64
 leaf fn 0 "\x02:items"
 leaf fn 1 "vec"
 leaf fn 2 "\x02:pos"
@@ -12,5 +12,5 @@ leaf fn 4 "vs.core/rt-kvmap-own"
 leaf fn 5 "\x02:vs-type"
 leaf fn 6 "java.util.Enumeration"
 leaf fn 7 "assoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

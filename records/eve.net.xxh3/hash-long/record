@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/hash-long
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:8f2020cd01f0412ef2c36cf629a3977d99e401db270339ecd471b04000c49021 666
-module meta meta.wasm sha256:7f77a83bd1de43d99de5f3a52f0da0568c0cd2279621e7ee7d7183d99ac84e1e 718 kind=0
-module fn fn.wasm sha256:9edb448e98f0c987aa9334d123cd82d5dba9bc71e69ff2d40c04737c7e950d8d 1272 kind=1 arity=66
+module meta meta.wasm sha256:b1bd33ab90d8a545289454083436bf2231a5fd71f36b00a713b864ab05f0a2fe 796 kind=0
+module fn fn.wasm sha256:9a23a964f7a5c1717c25bd2fd092a045764ae11cddabd4960055cbd4c6180ddd 1439 kind=1 arity=66
 leaf meta 0 "eve.net.xxh3/hash-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,5 @@ leaf fn 22 "eve.net.xxh3/merge-accs"
 leaf fn 23 "nth"
 inline eve.net.u64/from-int
 inline eve.net.u64/not*
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

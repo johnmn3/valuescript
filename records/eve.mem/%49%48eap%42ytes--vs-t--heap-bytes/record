@@ -2,12 +2,12 @@ vs-record 1
 name eve.mem/IHeapBytes--vs-t--heap-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:b8b2ab233ffb6d69ca30450bca6b5086166e71cb8864fb9a2c7d2dc2d62fab25 118
-order 4
-module value value.wasm sha256:aa8fbea4003d49b52c407ee2e27d5e9480af77bf3387ef337619f0c613d9ae80 419 kind=2
-module meta meta.wasm sha256:c6680fd2be4bc39fdb849931ad44fe76c100c95f967bb0cd341e086f0b87f2fa 423 kind=0
-module meta.1 meta.1.wasm sha256:f033b938487a2c65ae94e43a7be995fce6b330dc62a48b54a539e0954cf41911 496 kind=0
-module meta.2 meta.2.wasm sha256:bc983cc5686d7170d403002f9c804966d206c1b0e8bb7dfe114c00718b7adf6d 468 kind=0
-module meta.3 meta.3.wasm sha256:cb19638b8d4992f315aae0d3359e42c8751ffa08d1760a140aa290cf29b83106 637 kind=0
+order 1
+module value value.wasm sha256:3e3ff84df0cf2957fffbdc5fdf6cf45821d1a698431dc77298c2da9dc3588f63 497 kind=2
+module meta meta.wasm sha256:987c97ad41986511d5a6d63aca4e652be7a1ee2e1ce28ea489cb4c64c9c04fa2 501 kind=0
+module meta.1 meta.1.wasm sha256:c6db8a2c9bc3a8fe1bfa2241b9b210feb17a8c16dc5e9fc5ef1ada027ad825b9 598 kind=0
+module meta.2 meta.2.wasm sha256:ad381e6554ef39788bf4b3b6d1745301534c7f38e5fddbef118665c0705c2ff6 546 kind=0
+module meta.3 meta.3.wasm sha256:223b3daf9994e8687d14964485e565b3e2b149c9a01a8837924e1a2eaa5ad5fc 716 kind=0
 leaf value 0 "eve.mem/IHeapBytes--vs-t--heap-bytes"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

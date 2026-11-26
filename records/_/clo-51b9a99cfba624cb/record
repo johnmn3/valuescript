@@ -1,0 +1,19 @@
+vs-record 1
+name clo-51b9a99cfba624cb
+source vendor/eve/src/eve/set.cljc
+span sha256:cfb3a246c67af89594ce83d09d75cde4c6158894fe35471a2769cb6d37baa7a8 4354
+module clo-51b9a99cfba624cb clo-51b9a99cfba624cb.wasm sha256:e8f712d82e5bf287589d7c00933eb1dfb32c8d76ea01e53ae59dd66f78064ab3 1303 kind=1 cid=clo-51b9a99cfba624cb capc=0 argc=2 arity=66
+leaf clo-51b9a99cfba624cb 0 "\x02:vs-lay-1936406032"
+leaf clo-51b9a99cfba624cb 1 "vs.core/rt-slot-ref"
+leaf clo-51b9a99cfba624cb 2 "\x02:sio__"
+leaf clo-51b9a99cfba624cb 3 "vs.core/rt-field"
+leaf clo-51b9a99cfba624cb 4 "\x02:offset__"
+leaf clo-51b9a99cfba624cb 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-51b9a99cfba624cb 6 "eve.codec/value->eve-bytes"
+leaf clo-51b9a99cfba624cb 7 "eve.hamt-util/portable-hash-bytes"
+leaf clo-51b9a99cfba624cb 8 "eve.set/hamt-conj"
+leaf clo-51b9a99cfba624cb 9 "nth"
+leaf clo-51b9a99cfba624cb 10 "vs.core/num-inc"
+leaf clo-51b9a99cfba624cb 11 "eve.set/make-hash-set"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

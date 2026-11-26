@@ -4,26 +4,14 @@ b0+15 2 5 40 5 50 vs.wasm.backend/cx-mb
 b0+25 2 5 21 5 51
 b0+29 2 5 18 5 54
 b0+63 2 5 12 5 55 vs.wasm.backend/lsym
-b0+92 2 -176 56 -176 68
-b0+101 2 5 12 5 55 vs.wasm.backend/lsym
-b0+105 2 -176 37 -176 69
-b0+108 2 5 12 5 55 vs.wasm.backend/lsym
-b0+128 2 -109 79 -109 146
+b0+128 2 5 3 10 22
 b0+130 2 6 5 10 21
 b0+136 2 6 36 6 107
 b0+138 2 6 60 6 95
 b0+148 2 6 96 6 106 vs.wasm.backend/slab-end
-b0+190 2 -184 21 -184 32
-b0+261 2 6 96 6 106 vs.wasm.backend/slab-end
-b0+264 2 -106 27 -106 88
-b0+273 2 -184 16 -184 60 and
-b0+282 2 -106 27 -106 88
-b0+333 2 6 96 6 106 vs.wasm.backend/slab-end
-b0+388 2 -175 35 -175 81
-b0+393 2 6 96 6 106 vs.wasm.backend/slab-end
 b0+566 2 6 36 6 107
 b0+570 2 6 5 10 21
-b0+572 2 -8 16 -8 24 vs.wasm.backend/lsym
+b0+572 2 8 11 10 20
 b0+578 2 8 42 8 108
 b0+580 2 8 64 8 96
 b0+588 2 8 42 8 108
@@ -32,8 +20,8 @@ b0+604 2 9 17 9 144 vs.wasm.backend/call-fi
 b0+606 2 9 62 9 142
 b0+608 2 9 98 9 141
 b0+622 2 9 62 9 142
-b0+626 2 9 48 9 143
+b0+626 2 -11 12 -11 22 vs.wasm.backend/cx-mb
 b0+630 2 9 17 9 144 vs.wasm.backend/call-fi
-b0+646 2 -8 16 -8 24 vs.wasm.backend/lsym
+b0+646 2 8 11 10 20
 b0+652 2 6 5 10 21
 b0+656 0 0 0 0 0

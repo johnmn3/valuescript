@@ -1,0 +1,13 @@
+vs-record 1
+name clo-91ae9fd66e99a09b
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-91ae9fd66e99a09b clo-91ae9fd66e99a09b.wasm sha256:6ccd95dce19c6e03d3a9003f30e7adccf70b2529bc2ca0cbe247b3b7472a717c 852 kind=1 cid=clo-91ae9fd66e99a09b capc=0 argc=2 arity=66
+leaf clo-91ae9fd66e99a09b 0 "vs.core/rt-map?"
+leaf clo-91ae9fd66e99a09b 1 "\x02:vs-type"
+leaf clo-91ae9fd66e99a09b 2 "get"
+leaf clo-91ae9fd66e99a09b 3 "vs.core/rt-var?"
+leaf clo-91ae9fd66e99a09b 4 "vs.interop/invoke"
+leaf clo-91ae9fd66e99a09b 5 "coll?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

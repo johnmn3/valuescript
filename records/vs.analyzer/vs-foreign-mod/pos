@@ -2,16 +2,10 @@
 vs-pos 1 relative
 b0+19 2 -1 15 -1 53
 b0+25 2 2 11 2 72 vs.analyzer/vs-foreign-find
-b0+27 2 -46 53 -46 100
-b0+33 2 2 11 2 72 vs.analyzer/vs-foreign-find
-b0+138 2 -102 9 -102 62
-b0+257 2 2 11 2 72 vs.analyzer/vs-foreign-find
 b0+268 2 2 3 3 82
 b0+270 2 3 9 3 17
 b0+407 2 3 5 3 81
 b0+409 2 3 35 3 73
 b0+415 2 3 18 3 78 vs.analyzer/vs-foreign-find
-b0+622 2 -44 26 -44 33
-b0+628 2 3 18 3 78 vs.analyzer/vs-foreign-find
 b0+658 2 3 5 3 81
 b0+662 0 0 0 0 0

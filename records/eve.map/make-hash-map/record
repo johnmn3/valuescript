@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/make-hash-map
 source vendor/eve/src/eve/map.cljc
 span sha256:1c4e430187533287b86a3886b8f2020d763c6da4482eb1fc3f11e6f1beb2b122 1921
-order 1005318
-module value value.wasm sha256:0990f42bd0bc95debc7a01246028f561db49247f8dff0a38faf79bca19b8301b 395 kind=2
-module meta meta.wasm sha256:ff094e94b52f71f6d32e8b48d65b1ea5d577e22cd9b172efe96e2d1740a11208 616 kind=0
-module fn fn.wasm sha256:05f54b0fc51b445e7f8251b2cea03c975fd102192a2047596d5e067f55d041e5 1527 kind=1 arity=67
+order 1000000
+module value value.wasm sha256:38f00dc0361e4823e8c40ebf2ae566b8da78ea6eb6e6c759411b6b43c17e468f 473 kind=2
+module meta meta.wasm sha256:6a411dbe6da8ea504ee89d124d3a1be70ef175990a9a665b6687a4f5a1871436 694 kind=0
+module fn fn.wasm sha256:6711051078c71a4937be071d3d0a6e2fc9805b2bf0916aff10781e7805fe543a 1686 kind=1 arity=67
 leaf value 0 "eve.map/make-hash-map"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta 0 "eve.map/make-hash-map"
@@ -28,5 +28,5 @@ leaf fn 4 "\x02:vs-lay-184380227"
 leaf fn 5 "vs.core/rt-struct-alloc-t"
 leaf fn 6 "vs.core/rt-struct-set-mut"
 leaf fn 7 "vs.core/num-long"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

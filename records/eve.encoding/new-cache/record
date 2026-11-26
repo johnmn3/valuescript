@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/new-cache
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:b613256d1115e7d33221b0dbbbb64bb199478cdcf46ca0ccd898fe2007de6f78 29
-module meta meta.wasm sha256:fbea3d561604c6757561a48aa89376771ed901f5671c74a1053cf828e97e4e15 624 kind=0
-module fn fn.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=1 arity=64
+module meta meta.wasm sha256:5cc3dc2ceca625ded808acbb5b92c84f5a011d56be87cbdc4048cfa6687cce10 702 kind=0
+module fn fn.wasm sha256:dbe4f03af994bf7fc09f7dc73557194219ac08f9d567fe5676a098ba64a0dd5e 459 kind=1 arity=64
 leaf meta 0 "eve.encoding/new-cache"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +18,5 @@ leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "atom"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

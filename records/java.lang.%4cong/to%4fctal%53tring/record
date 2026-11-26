@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Long/toOctalString
 source src/java/lang/Long.vs
 span sha256:461e0398cb50da364dbd2f2db9953050d7feb4146b124934721def2d00b75799 68
-order 1007221
-module fn fn.wasm sha256:c154af1377989e236cd09632a6513c520b265ba75ede413b819c9d5f4b339594 3586 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:6e71c8b6975bfb0f545ab1a2f21afee85d6fd0325abeb06361825defa2cd23ca 3684 kind=1 arity=65
 leaf fn 0 "number?"
 leaf fn 1 "class "
 leaf fn 2 "vs.interop/class-name-of"
@@ -32,4 +32,4 @@ leaf fn 24 "subs"
 leaf fn 25 "cons"
 leaf fn 26 "apply"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

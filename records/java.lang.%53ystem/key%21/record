@@ -1,0 +1,25 @@
+vs-record 1
+name java.lang.System/key!
+source src/java/lang/System.vs
+span sha256:b14c549516ab26138869e2b707dc386d68cc055a35f31bb79436fa94bc39b130 512
+order 1000000
+module fn fn.wasm sha256:f78e2664236105afd27bb78a4b85246403f12ed1075dd9c62db38a53c5e90efd 1343 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "key can't be null"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "string?"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class java.lang.String"
+leaf fn 11 "str"
+leaf fn 12 "java.lang.ClassCastException"
+leaf fn 13 ""
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.IllegalArgumentException"
+leaf fn 16 "key can't be empty"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

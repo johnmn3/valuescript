@@ -1,0 +1,42 @@
+vs-record 1
+name clo-bdce5e1317087542
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-bdce5e1317087542 clo-bdce5e1317087542.wasm sha256:d610eb0ec4ce2abd961c6d117e9ba57b307a18134e7f9494f37a3f1641fc8c02 2752 kind=1 cid=clo-bdce5e1317087542 capc=0 argc=1 arity=65
+leaf clo-bdce5e1317087542 0 "\x02:v"
+leaf clo-bdce5e1317087542 1 "vs.core/prog-h-raw-get"
+leaf clo-bdce5e1317087542 2 "\x02:sio"
+leaf clo-bdce5e1317087542 3 "vs.core/prog-h-cell-get"
+leaf clo-bdce5e1317087542 4 "eve.core/pop"
+leaf clo-bdce5e1317087542 5 "make-fn-value"
+leaf clo-bdce5e1317087542 6 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf clo-bdce5e1317087542 7 "lookup-value"
+leaf clo-bdce5e1317087542 8 "vs.core/rt-ptab-call1"
+leaf clo-bdce5e1317087542 9 "=="
+leaf clo-bdce5e1317087542 10 "eve.vec/collect-retire-diff-offsets"
+leaf clo-bdce5e1317087542 11 "vs.core/prog-h-vs-type"
+leaf clo-bdce5e1317087542 12 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-bdce5e1317087542 13 "vs.core/prog-h-type-key"
+leaf clo-bdce5e1317087542 14 "vs.core/num-equals"
+leaf clo-bdce5e1317087542 15 "\x02:vs-lay--1679067756"
+leaf clo-bdce5e1317087542 16 "vs.core/rt-slot-ref"
+leaf clo-bdce5e1317087542 17 "\x02:keep"
+leaf clo-bdce5e1317087542 18 "vs.core/rt-field"
+leaf clo-bdce5e1317087542 19 "deref"
+leaf clo-bdce5e1317087542 20 "\x02:log"
+leaf clo-bdce5e1317087542 21 "seq"
+leaf clo-bdce5e1317087542 22 "first"
+leaf clo-bdce5e1317087542 23 "vs.core/num-long"
+leaf clo-bdce5e1317087542 24 "vs.core/rt-lng-bits"
+leaf clo-bdce5e1317087542 25 "contains?"
+leaf clo-bdce5e1317087542 26 "number?"
+leaf clo-bdce5e1317087542 27 "eve.slab-io/domains"
+leaf clo-bdce5e1317087542 28 "vs.core/num-add"
+leaf clo-bdce5e1317087542 29 "mmap/i32"
+leaf clo-bdce5e1317087542 30 "nth"
+leaf clo-bdce5e1317087542 31 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-bdce5e1317087542 32 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-bdce5e1317087542 33 "next"
+leaf clo-bdce5e1317087542 34 "vs.core/prog-h-cell-put!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

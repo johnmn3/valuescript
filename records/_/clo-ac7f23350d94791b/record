@@ -1,0 +1,14 @@
+vs-record 1
+name clo-ac7f23350d94791b
+source vendor/eve/src/eve/atom.cljc
+span sha256:71d00edda5c8d4cea1176314fc1e794993fa9bfa7d8663c8507d9859db0733f7 714
+module clo-ac7f23350d94791b clo-ac7f23350d94791b.wasm sha256:db329ed57d0bed063902c84c4b23e8ed30a3e02fa6ddb844973bd834a74beef1 838 kind=1 cid=clo-ac7f23350d94791b capc=1 argc=1 arity=66
+leaf clo-ac7f23350d94791b 0 "\x02:eve.atom/views"
+leaf clo-ac7f23350d94791b 1 "get"
+leaf clo-ac7f23350d94791b 2 "vs.core/num-dec"
+leaf clo-ac7f23350d94791b 3 "vs.core/num-pos?"
+leaf clo-ac7f23350d94791b 4 "assoc"
+leaf clo-ac7f23350d94791b 5 "dissoc"
+leaf clo-ac7f23350d94791b 6 "vs.core/char-count"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

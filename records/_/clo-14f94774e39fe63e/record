@@ -1,0 +1,16 @@
+vs-record 1
+name clo-14f94774e39fe63e
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-14f94774e39fe63e clo-14f94774e39fe63e.wasm sha256:98e4401410c078409758a1a6d31f342f094ac352a7b37b2d4a57a8f7c7d56607 980 kind=1 cid=clo-14f94774e39fe63e capc=0 argc=2 arity=66
+leaf clo-14f94774e39fe63e 0 "\x02:vs-lay-955158652"
+leaf clo-14f94774e39fe63e 1 "vs.core/rt-slot-ref"
+leaf clo-14f94774e39fe63e 2 "\x02:ci"
+leaf clo-14f94774e39fe63e 3 "vs.core/rt-field"
+leaf clo-14f94774e39fe63e 4 "\x02:i"
+leaf clo-14f94774e39fe63e 5 "eve.rseq/RSeq--vs-shape"
+leaf clo-14f94774e39fe63e 6 "lookup-value"
+leaf clo-14f94774e39fe63e 7 "vs.core/rt-struct-alloc-t"
+leaf clo-14f94774e39fe63e 8 "vs.core/rt-struct-set-mut"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

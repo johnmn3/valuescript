@@ -1,0 +1,49 @@
+vs-record 1
+name eve.jlog/sync-seqs!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:6ae5f6a57a41f3b0136b01f6132f0e1d2309d9e991d4e372c03c96f4ba338b2b 465
+module meta meta.wasm sha256:f7ae4a90b6f31918b2b3e7cea84286445717c54034b954c7ba4b09bf8c4e274c 945 kind=0
+module fn fn.wasm sha256:deb23a83e794ecb2bc7b3f856fdd71baa827d0b4e20c311dfde17ccbd9d0a512 2700 kind=1 arity=67
+leaf meta 0 "eve.jlog/sync-seqs!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sync-seqs!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Force the slots of seqs [from, to): contiguous pages, one msync per run up to the ring's end."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01to"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:r"
+leaf fn 1 "get"
+leaf fn 2 "\x02:n"
+leaf fn 3 "\x02:mask"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-uint"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/num-pos?"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-min"
+leaf fn 11 "seq?"
+leaf fn 12 "seq-to-map-for-destructuring"
+leaf fn 13 "\x02:data-off"
+leaf fn 14 "eve.jlog/SLOT_BYTES"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.core/num-mul"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "eve.mem/sync-region!"
+inline eve.int32/i32
+inline eve.jlog/serial-
+inline eve.jlog/slot-off
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-140c28534e7926c2
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:50008a95430c32aa195746fe7898352d0823b1ce1b79edbcacafa982c82e9e17 1123
+module clo-140c28534e7926c2 clo-140c28534e7926c2.wasm sha256:41486e05744b083f05b3219058793a38b70189607c63df5970dcffd7dadbd7f4 851 kind=1 cid=clo-140c28534e7926c2 capc=1 argc=3 arity=68
+leaf clo-140c28534e7926c2 0 "\x02:tag"
+leaf clo-140c28534e7926c2 1 "get"
+leaf clo-140c28534e7926c2 2 "\x02:type-io"
+leaf clo-140c28534e7926c2 3 "get-in"
+leaf clo-140c28534e7926c2 4 "vs.core/num-equals"
+leaf clo-140c28534e7926c2 5 "\x02:reader-active?"
+leaf clo-140c28534e7926c2 6 "assoc-in"
+leaf clo-140c28534e7926c2 7 "vs.core/prog-h-lin-assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

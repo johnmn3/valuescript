@@ -1,0 +1,40 @@
+vs-record 1
+name eve.core/IChunk--vs-t--drop-first
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:71d09f5a2d34abc14d6121e44846a0ea7893fec4b092c6c1e4564f671f69cf50 41
+order 1
+module value value.wasm sha256:381c64f4021d7c88daebf86298d20c038021fba4d7d268f8af8eb553916900d6 494 kind=2
+module meta meta.wasm sha256:52674c247697f6017a82aab32a369135787f1ac290e71bda0161948ffa9b60fe 498 kind=0
+module meta.1 meta.1.wasm sha256:fc3c219a38f1a5e540e1808365756ea45701c3ca6106ee187e2d9e456f887d83 595 kind=0
+module meta.2 meta.2.wasm sha256:d9cbf9326d9f4bdb30d1c8367d5c21a7c301135d7221e639b8d08e24bb64b0d2 540 kind=0
+module meta.3 meta.3.wasm sha256:f98bfa0cf9d03930885a3bb767226f651f54be98fca1ccbbb94f3a8687fa632b 718 kind=0
+leaf value 0 "eve.core/IChunk--vs-t--drop-first"
+leaf value 1 "object-array"
+leaf value 2 "vs.core/rt-def-set!"
+leaf meta 0 "eve.core/IChunk--vs-t--drop-first"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.core/IChunk--vs-t--drop-first"
+leaf meta.1 1 "lookup-value"
+leaf meta.1 2 "clo-ed0825ff04f90ee2"
+leaf meta.1 3 "aset"
+leaf meta.2 0 "eve.core/IChunk"
+leaf meta.2 1 "lookup-value"
+leaf meta.2 2 "-drop-first"
+leaf meta.2 3 "eve.core/IChunk--vs-t--drop-first"
+leaf meta.2 4 "vs.core/prog-h-ptab-reg!"
+leaf meta.3 0 "eve.core/-drop-first"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf meta.3 2 "\x02:ns"
+leaf meta.3 3 "eve.core"
+leaf meta.3 4 "vs.core/rt-ns-of"
+leaf meta.3 5 "\x02:name"
+leaf meta.3 6 "\x01-drop-first"
+leaf meta.3 7 "vs.core/rt-kvmap-own"
+leaf meta.3 8 "\x02:arglists"
+leaf meta.3 9 "\x01this"
+leaf meta.3 10 "list"
+leaf meta.3 11 "merge"
+leaf meta.3 12 "vs.core/prog-h-def-meta!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

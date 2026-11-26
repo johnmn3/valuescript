@@ -1,0 +1,58 @@
+vs-record 1
+name eve.fast-proto/fast-satisfies?-impl
+source vendor/eve/src/eve/fast_proto.cljc
+span sha256:9c03a6fbb55f7eb3bc85cff63d8617d415cc47bdfe61de47d205e465b90754cd 1037
+module meta meta.wasm sha256:c30dd5ab275b87d30b012d2d9720aae5b711dce3bacc88b9e937ec9fc89354d1 1219 kind=0
+module fn fn.wasm sha256:d6b7d88192883ac50331b95ec868bfce2747e1ec9253e1270f646020b9f48b14 3230 kind=1 arity=66
+leaf meta 0 "eve.fast-proto/fast-satisfies?-impl"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.fast-proto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fast-satisfies?-impl"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The runtime arm of fast-satisfies? (the macro below is the entry point): satisfies?'s answer, in one\x0a   instanceof for an inline implementation and one lookup for any other class (the JVM); satisfies?\x0a   itself on the hosts whose satisfies? is a runtime fn. Never call this with a runtime protocol value\x0a   from ClojureScript-compiled code \xe2\x80\x94 there the answer is the macro's, expanded at the call site."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01x"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:on-interface"
+leaf fn 1 "get"
+leaf fn 2 "isInstance"
+leaf fn 3 "vs.interop/invoke"
+leaf fn 4 "satisfies?"
+leaf fn 5 "boolean"
+leaf fn 6 "\x02:impls"
+leaf fn 7 "eve.fast-proto/answers"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/rt-map?"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "vs.core/rt-var?"
+leaf fn 12 "coll?"
+leaf fn 13 "aget"
+leaf fn 14 "identical?"
+leaf fn 15 "java.util.concurrent.ConcurrentHashMap"
+leaf fn 16 "vs.interop/construct"
+leaf fn 17 "put"
+leaf fn 18 "object-array"
+leaf fn 19 "vs.core/prog-h-vs-type"
+leaf fn 20 "string?"
+leaf fn 21 "/"
+leaf fn 22 "clojure.string/includes?"
+leaf fn 23 "vs.core/rt-typed-kind"
+leaf fn 24 "less-than"
+leaf fn 25 "vs.core/prog-h-struct?"
+leaf fn 26 "vs.core/prog-h-type-object"
+leaf fn 27 "vs.interop/class-name-of"
+leaf fn 28 "java.lang.Class"
+leaf fn 29 "\x02:name"
+leaf fn 30 "vs.core/rt-kvmap-own"
+inline eve.fast-proto/remembered
+inline vs.interop/class-of
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

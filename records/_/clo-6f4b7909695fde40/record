@@ -1,0 +1,11 @@
+vs-record 1
+name clo-6f4b7909695fde40
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-6f4b7909695fde40 clo-6f4b7909695fde40.wasm sha256:0ad74e44a1cc1eb1b9de1ec847220f6f176c60e9dc5f02029e61ea2d5fea0189 524 kind=1 cid=clo-6f4b7909695fde40 capc=0 argc=1 arity=65
+leaf clo-6f4b7909695fde40 0 "\x02:cached"
+leaf clo-6f4b7909695fde40 1 "\x02:type-class"
+leaf clo-6f4b7909695fde40 2 "get"
+leaf clo-6f4b7909695fde40 3 "vs.core/num-not-equals"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

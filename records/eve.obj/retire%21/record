@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/retire!
 source vendor/eve/src/eve/obj.cljc
 span sha256:4ec67745df20a22567b6c658893175229275c4527fb3e3232785fab8399fd1d7 163
-module meta meta.wasm sha256:e13d40a1b06ac77943cd0e0846abb90c192c5aa59ad0fadc6fc09e3648969047 741 kind=0
-module fn fn.wasm sha256:b3066b86059653bd9d04912d4e6d6145e6370d1bff3db4a6ba451f75e0d9b156 887 kind=1 arity=65
+module meta meta.wasm sha256:9699e785797fbee90f649b9adfae58490300c3e3ebed62f9c7e6b6a042a39b83 819 kind=0
+module fn fn.wasm sha256:bb0d5dd877b4e0d3b494fcbd929745781fa419d4c27052ba71b856f7d9ef6663 985 kind=1 arity=65
 leaf meta 0 "eve.obj/retire!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 10 "eve.deftype-proto.alloc/-sio-free!"
 inline eve.obj.impl/-obj-parts
 inline eve.slab-io/free!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

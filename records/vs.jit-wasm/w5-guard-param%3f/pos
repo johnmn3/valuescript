@@ -3,8 +3,6 @@ vs-pos 1 relative
 b0+15 2 1 39 1 57 vs.jit-wasm/w5-guard-on?
 b0+34 2 1 34 1 99 and
 b0+120 2 1 73 1 92 vs.jit-wasm/w5-guard-mask
-b0+133 2 0 23 0 30
-b0+167 2 1 73 1 92 vs.jit-wasm/w5-guard-mask
 b0+208 2 1 58 1 98 vs.jit-wasm/w5-guard-has?
 b0+608 2 1 34 1 99 and
 b0+612 0 0 0 0 0

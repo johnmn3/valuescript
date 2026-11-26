@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/record-basis
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:7c1e1fe8544035a91ea9f0cc4da34ca97c815b270ba54d97863cf9f008512df8 1428
-order 1009118
-module fn fn.wasm sha256:9b01d6cd525d1e4f9d840708e70747300274304e327ee7d21baf36d413e244e8 455 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:e49f6fbbd512c3761ee00457e1e0d418c69ea870728a637e73502cfa04a34168 595 kind=1 arity=65
 leaf fn 0 "clo-f03954588f33f527"
 leaf fn 1 "clo-95941770cb37dd83"
 leaf fn 2 "try-runtime"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,23 @@
+vs-record 1
+name clo-7bd96c7edade5b5f
+source src/java/lang/Object.vs
+span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
+module clo-7bd96c7edade5b5f clo-7bd96c7edade5b5f.wasm sha256:8211cbef91e73e8a3995927b1c9eb695cbd4627287206af0ed4a6bebfcde4684 1416 kind=1 cid=clo-7bd96c7edade5b5f capc=0 argc=1 arity=65
+leaf clo-7bd96c7edade5b5f 0 "\x02:name"
+leaf clo-7bd96c7edade5b5f 1 "get"
+leaf clo-7bd96c7edade5b5f 2 "java.lang.Class/interface-names"
+leaf clo-7bd96c7edade5b5f 3 "lookup-value"
+leaf clo-7bd96c7edade5b5f 4 "contains?"
+leaf clo-7bd96c7edade5b5f 5 "vs.interop/-builtin"
+leaf clo-7bd96c7edade5b5f 6 "deref"
+leaf clo-7bd96c7edade5b5f 7 "vs.interop/-read-builtin"
+leaf clo-7bd96c7edade5b5f 8 "reset!"
+leaf clo-7bd96c7edade5b5f 9 "vs.interop/registry"
+leaf clo-7bd96c7edade5b5f 10 "merge"
+leaf clo-7bd96c7edade5b5f 11 "\x02:interface"
+leaf clo-7bd96c7edade5b5f 12 "true?"
+leaf clo-7bd96c7edade5b5f 13 "interface "
+leaf clo-7bd96c7edade5b5f 14 "class "
+leaf clo-7bd96c7edade5b5f 15 "str"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

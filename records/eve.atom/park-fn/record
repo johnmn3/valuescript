@@ -1,11 +1,11 @@
 vs-record 1
 name eve.atom/park-fn
 source vendor/eve/src/eve/atom.cljc
-span sha256:e5dc8146b2891c463d82dd0c52c042ae092dbf6732e66f16f84f148a908ca3fb 258
-module meta meta.wasm sha256:5d242be449aedb7c9f795f4d773967d776312d99983f52aa8f0cf857bc724cc6 898 kind=0
-module value value.wasm sha256:a7c4c52b6722be64e6070e392edf0172a22954f46d2623d4752a55108b643e28 390 kind=2
-module meta.1 meta.1.wasm sha256:76d1216fa8764fb2d4266c18204ffb73eda01854c8e7a538e509f0873c1d2c3a 606 kind=0
-module fn fn.wasm sha256:cf2b6c30e4ed257dded25766e54679a3218160f951628a6b8ad856096100aee2 743 kind=1 arity=65
+span sha256:617866177770f5a087cf58a1d07e2871b2b4734c708d7dd69327c4db312200a3 293
+module meta meta.wasm sha256:9a413209455e3f3134e7d6af78c8a0a34d8248c79ef90374b56d4b931f4a1f1e 901 kind=0
+module value value.wasm sha256:3bbba0f2b99d5b401ab30b72c6f3e966ac2b963b5622c57a75c9430f4d8827c5 468 kind=2
+module meta.1 meta.1.wasm sha256:024281eedf82dd02c55c2b7889b46b64ab1a2285f0aef06caf60a646ca8e3dd2 684 kind=0
+module fn fn.wasm sha256:1382df8724a8bb66af3fab43ebc2f63ff127642389c9f2d245ccab614ea7d8a0 593 kind=1 arity=65
 leaf meta 0 "eve.atom/park-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,14 +17,12 @@ leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
 leaf meta 9 "The domain's park!: a block whose count reached 0 queued on the zero queue at the epoch now."
 leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x02:keys"
-leaf meta 12 "\x01root-r"
-leaf meta 13 "\x01retire-q"
-leaf meta 14 "zipmap"
-leaf meta 15 "\x02:private"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.atom/park-fn"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.atom/park-fn"
@@ -39,12 +37,10 @@ leaf meta.1 8 "\x02:declared"
 leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
-leaf fn 0 "seq?"
-leaf fn 1 "seq-to-map-for-destructuring"
-leaf fn 2 "\x02:root-r"
-leaf fn 3 "get"
-leaf fn 4 "identity"
-leaf fn 5 "\x02:retire-q"
-leaf fn 6 "clo-9f481bb8066fa183"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "\x02:retire-q"
+leaf fn 4 "clo-61b21bdda7b8cc83"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

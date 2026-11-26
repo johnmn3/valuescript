@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.macros/residence-protocol?
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:97490f0aab4180ed09672a1bca52569e6c6047cbd29b99cca57fcb3a6a810687 406
-module meta meta.wasm sha256:11197bad0923d707d6f3061bff1537315dc28725ac122c14ef7ef053cce857af 1097 kind=0
-module fn fn.wasm sha256:492a7973d80c062086f2c25d7a714d2aed2d4721afaec7803f273ebedd80cbd2 404 kind=1 arity=65
+module meta meta.wasm sha256:9f1f04ac172220a99ca0922735e1f760f2dfeabe260c56d02e9c4418a5454945 1175 kind=0
+module fn fn.wasm sha256:e6500737d413dfcb01c0c9fb7c27b26177857540f9f428c015d81171ac058d16 502 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.macros/residence-protocol?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 1 "IEveSio"
 leaf fn 2 "set"
 leaf fn 3 "name"
 leaf fn 4 "contains?"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

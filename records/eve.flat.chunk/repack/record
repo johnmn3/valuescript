@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/repack
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b7cc266e898365be9bb38c848dda10ff370d75014ca07a241ce7370ce8d2813a 162
-module meta meta.wasm sha256:f818b2547ed2491d8057d98cef1472c212ae36756ea26b516de5b82cf490bddb 858 kind=0
-module fn fn.wasm sha256:391278cd302811110137d9f1ba84492b9c7cec6498fc2fc0b1b02964b8ccb6ec 571 kind=1 arity=66
+module meta meta.wasm sha256:7c0e6b0abfe5d5eef406f9a6b853e60c9662833e82f8bb39137d0a876a75bf34 936 kind=0
+module fn fn.wasm sha256:cbc38099bd03673ff88c75615a520b94b1a0f326ff98dc639372c57c6bb8d60d 697 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/repack"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,5 @@ leaf fn 4 "eve.flat.chunk/build-chunk"
 leaf fn 5 "eve.flat.chunk/open"
 inline eve.flat.chunk/-rep
 inline eve.flat.chunk/pack-rep
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

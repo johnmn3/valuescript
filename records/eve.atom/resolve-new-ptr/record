@@ -2,14 +2,9 @@ vs-record 1
 name eve.atom/resolve-new-ptr
 source vendor/eve/src/eve/atom.cljc
 span sha256:60ec74c439f75463ed00ff1626317a3d2c53769a9b8e37e6139976d84b48cfd4 1775
-module meta meta.wasm sha256:b73d49304528f45b19673f82762cb96ef50d420a8663289afcf2da8421c649ab 1499 kind=0
+module meta meta.wasm sha256:5cfadba48f6be88dfe6676e48b6eefe147cfbd58af6b68103a13cf3198e1704c 1577 kind=0
 module fn fn.wasm sha256:225de4d89e74044643313b3bacaffbd4081934a45d41779c00a3db3615d94753 497 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:fbb76169cb1ac6fc332363de2227a305a043e7e41f92e1e8717a4fc2c9300d4f 16482 kind=1 arity=67
-module clo-a20f746de4dfe31b clo-a20f746de4dfe31b.wasm sha256:505d82eb69f203e8571565468d03e10c8c1f0ff4edbbd6341c864ee9c9438042 832 kind=1 cid=clo-a20f746de4dfe31b capc=2 argc=0 arity=66
-module clo-bc30b6322f0d979a clo-bc30b6322f0d979a.wasm sha256:5f861b2fd0460576b6ea08cdbb0a9ffbb713839db23a921cc333109a3d601a08 1516 kind=1 cid=clo-bc30b6322f0d979a capc=1 argc=0 arity=65
-module clo-bc30b6322f0d979a.1 clo-bc30b6322f0d979a.1.wasm sha256:5f861b2fd0460576b6ea08cdbb0a9ffbb713839db23a921cc333109a3d601a08 1516 kind=1 cid=clo-bc30b6322f0d979a capc=1 argc=0 arity=65
-module clo-49835456e9b09e09 clo-49835456e9b09e09.wasm sha256:08a3db6ac816ecc2bc1cb4e09dbae89e22549a5bce749e39471997664bcd14bc 628 kind=1 cid=clo-49835456e9b09e09 capc=1 argc=1 arity=66
-module clo-6112c74aa4a8492b clo-6112c74aa4a8492b.wasm sha256:3bffc7e3a3809da976e4740c6a29d28eec876d611ed8710368e3788d05cb39b2 549 kind=1 cid=clo-6112c74aa4a8492b capc=1 argc=1 arity=66
+module fn.1 fn.1.wasm sha256:6cd014c5a230ec0f25c2b298d5b154efd2b0e060c41eae108f4e8bd86e0d7024 17204 kind=1 arity=67
 leaf meta 0 "eve.atom/resolve-new-ptr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -89,36 +84,14 @@ leaf fn.1 54 "vs.core/num-bnot"
 leaf fn.1 55 "vs.core/num-mul"
 leaf fn.1 56 "mmap/u8!"
 leaf fn.1 57 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn.1 58 "vs.core/num-lt"
-leaf fn.1 59 "aget"
-leaf fn.1 60 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf clo-a20f746de4dfe31b 0 "eve.tally/placed-registrations"
-leaf clo-a20f746de4dfe31b 1 "lookup-value"
-leaf clo-a20f746de4dfe31b 2 "deref"
-leaf clo-a20f746de4dfe31b 3 "clo-30e228afa6c190e1"
-leaf clo-a20f746de4dfe31b 4 "some"
-leaf clo-a20f746de4dfe31b 5 "clo-e5de284b07b5b9d6"
-leaf clo-a20f746de4dfe31b 6 "filterv"
-leaf clo-a20f746de4dfe31b 7 "reset!"
-leaf clo-bc30b6322f0d979a 0 "vs.core/rt-lng-bits"
-leaf clo-bc30b6322f0d979a 1 "vs.core/num-add"
-leaf clo-bc30b6322f0d979a 2 "mmap/notify!"
-leaf clo-bc30b6322f0d979a 3 "mmap/i32"
-leaf clo-bc30b6322f0d979a 4 "mmap/i32!"
-leaf clo-bc30b6322f0d979a 5 "mmap/store-i32!"
-leaf clo-bc30b6322f0d979a.1 0 "vs.core/rt-lng-bits"
-leaf clo-bc30b6322f0d979a.1 1 "vs.core/num-add"
-leaf clo-bc30b6322f0d979a.1 2 "mmap/notify!"
-leaf clo-bc30b6322f0d979a.1 3 "mmap/i32"
-leaf clo-bc30b6322f0d979a.1 4 "mmap/i32!"
-leaf clo-bc30b6322f0d979a.1 5 "mmap/store-i32!"
-leaf clo-49835456e9b09e09 0 "nth"
-leaf clo-49835456e9b09e09 1 "contains?"
-leaf clo-6112c74aa4a8492b 0 "nth"
-leaf clo-6112c74aa4a8492b 1 "eve.tally/fresh-placed-block?"
+leaf fn.1 58 "vs.core/rt-scope-open-mark"
+leaf fn.1 59 "vs.core/num-lt"
+leaf fn.1 60 "vs.core/num-double"
+leaf fn.1 61 "aget"
+leaf fn.1 62 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.atom/write-plain-collection!
 inline eve.deftype-proto.alloc/value->scalar-block!
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

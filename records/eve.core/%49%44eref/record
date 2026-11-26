@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IDeref
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:9485d26a53e3da4e4ca8d94212cd9b0b717d2f2dd3a47679c9aab5d6d7fde702 33
-module value value.wasm sha256:bb853571ba5575ac9edb642ac817283a2dec2b0191e4683c9e22f3f0d64292ea 403 kind=2
-module meta meta.wasm sha256:8959cec5c7b75ae5af0476d9f2a8f6c6e922be030e197beffdb7bec72552e7d7 402 kind=0
-module meta.1 meta.1.wasm sha256:724cd895946227ab4c6a7ae622ea48c0bb6aacee64ea0d6a7036093d91b41ca1 661 kind=0
-module meta.2 meta.2.wasm sha256:ac9ebb4c2fc72eb1607d29a228a10dfefa63290577e365eebb1b81addfdf7c41 647 kind=0
+module value value.wasm sha256:c781b3e610ef2f19886bd32375bb70ca25830aa3c67cd64878124543c8346b1e 481 kind=2
+module meta meta.wasm sha256:110879cb8604de9034694d27dc1db1e890290a90a7d8268be9f81988d828155b 480 kind=0
+module meta.1 meta.1.wasm sha256:38e2c4a60a574ee4e483a073ca25f0b7ec84fddc942d5c55907a6e29f5c4c58f 740 kind=0
+module meta.2 meta.2.wasm sha256:d55098d8b76293dff37d3a8195d51717862ca9c048a3ef31d86b4705a6595b0d 726 kind=0
 leaf value 0 "eve.core/IDeref"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IDeref--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

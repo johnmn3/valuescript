@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/digest-verdict
 source vendor/eve/src/eve/digest.cljc
 span sha256:1f2ca289003a606933fcc22579306d65571e78dd3b80352bdf10ba0bf77e4950 571
-module meta meta.wasm sha256:cb58f5db926362546a812e83ed44a290fb48e8edb1db016db195a27d7094ab20 1137 kind=0
-module fn fn.wasm sha256:140cc477d4f1ee82ac9808e4c2b0565f0ab7288e8cbb260d9f7768572c925c2a 843 kind=1 arity=70
+module meta meta.wasm sha256:be80a9ec5cc2cf682e741543519b49bc369411916d6725ca48e4e985d3e42dc1 1215 kind=0
+module fn fn.wasm sha256:b2d867b5ae2513b2a66ce1443db9af6d68c9490ce73637f8360df0104191a629 1126 kind=1 arity=70
 leaf meta 0 "eve.digest/digest-verdict"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,5 +30,5 @@ leaf fn 1 "\x02:walk"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x02:equal"
 leaf fn 4 "\x02:unequal"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

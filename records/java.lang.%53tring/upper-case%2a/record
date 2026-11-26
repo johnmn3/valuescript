@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/upper-case*
 source src/java/lang/String.vs
 span sha256:27d5d66440b2ef687b01a4031b3ef15f7b0c24182c21090eb7e2b2c0e8ed7432 278
-order 1007516
-module fn fn.wasm sha256:614410f4f2a7d847252c25748713ada11f8e5b9af6b666d947254ad45fd86658 1851 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:22be2a692d7a6a8366bd0ff2e5729110a8c3faa225ec5d8fc6e137815ff67ff4 1973 kind=1 arity=65
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "values-equal"
@@ -20,4 +20,4 @@ leaf fn 12 "vs.core/rt-supersede"
 leaf fn 13 "map"
 leaf fn 14 "apply"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

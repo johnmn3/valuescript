@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.StrictMath/-log
+source src/java/lang/StrictMath.vs
+span sha256:7ee8607b8909eac2689f0d5fd5763e1977b52cec10a87c5e2a76a08b99147ed0 1731
+order 1000000
+module fn fn.wasm sha256:ba08fa5c4b30bc4d42b340f8dd4694ff6ebb4ae333d3b6f8a87a8f78da00fe16 2898 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.lang.StrictMath/-bexp"
+leaf fn 3 "nth"
+leaf fn 4 "quot"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

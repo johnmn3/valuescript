@@ -1,13 +1,13 @@
 vs-record 1
 name eve.flat.chunk/handle-digest
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:a83c0f56c25eddf3bb859579cdd79ddd7d53203918d91dc100d7db84294808ea 505
-module meta meta.wasm sha256:1ce992a9279abddae713e1b4a9bc1c3259198b023100248a0e61c95fcfc1caf0 910 kind=0
-module value value.wasm sha256:ae1f4d058ece1a74c4bf05e46390cf1ae28f29faba37945e64a2d473a924ea9e 402 kind=2
-module meta.1 meta.1.wasm sha256:de506b84f9273865e121936b7e035da8c76bea34249439c4fc616dfc0ae1098b 630 kind=0
-module value.1 value.1.wasm sha256:ae1f4d058ece1a74c4bf05e46390cf1ae28f29faba37945e64a2d473a924ea9e 402 kind=2
-module meta.2 meta.2.wasm sha256:de506b84f9273865e121936b7e035da8c76bea34249439c4fc616dfc0ae1098b 630 kind=0
-module fn fn.wasm sha256:9e15f77a5d6efc90f73b000622ef533be3d51e678cb38322e102b11dedc05cf7 1135 kind=1 arity=66
+span sha256:137512df12b11ed473326432f332c4f0545bd46748b2b7b40f8a585a7ce19915 728
+module meta meta.wasm sha256:4a162e096fd661b8179b827033445641f5969c8834ea8a990c880a7bf8cfca90 1064 kind=0
+module value value.wasm sha256:7b00434869a220ae895705ff70e4bfdf1567f03fffa06c3f5e6ff1e28364dc1c 480 kind=2
+module meta.1 meta.1.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
+module value.1 value.1.wasm sha256:7b00434869a220ae895705ff70e4bfdf1567f03fffa06c3f5e6ff1e28364dc1c 480 kind=2
+module meta.2 meta.2.wasm sha256:968e63ed828a95b965515ba69423cec7c662e730cda7c24298e9bfb6775a5da9 708 kind=0
+module fn fn.wasm sha256:5629f72c0e837976239161c5268999ec52dd5fd5b5c39d6e77e1005074db9565 1302 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/handle-digest"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,12 +20,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The content digest of the node at off, or nil when any leaf has none\x0a   (a value Eve cannot digest: the walk decides equality instead)."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01ctx"
-leaf meta 12 "\x01off"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Ctx"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01off"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf value 0 "eve.flat.chunk/handle-digest"
 leaf value 1 "vs.core/rt-def-set!"
 leaf meta.1 0 "eve.flat.chunk/handle-digest"
@@ -65,4 +68,4 @@ leaf fn 7 "clo-6479bb7013a888ba"
 leaf fn 8 "clo-279dcd4409f53d93"
 leaf fn 9 "try-runtime"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

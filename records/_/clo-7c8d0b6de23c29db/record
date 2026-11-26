@@ -1,0 +1,33 @@
+vs-record 1
+name clo-7c8d0b6de23c29db
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-7c8d0b6de23c29db clo-7c8d0b6de23c29db.wasm sha256:07c40a0ff49d9be573f7947cc6463d2cde40e539a8bfe9b347854133e06b8d4e 3326 kind=1 cid=clo-7c8d0b6de23c29db capc=0 argc=1 arity=65
+leaf clo-7c8d0b6de23c29db 0 "\x02:sio__"
+leaf clo-7c8d0b6de23c29db 1 "vs.core/prog-h-raw-get"
+leaf clo-7c8d0b6de23c29db 2 "\x02:offset__"
+leaf clo-7c8d0b6de23c29db 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-7c8d0b6de23c29db 4 "eve.vec/NODE_SIZE"
+leaf clo-7c8d0b6de23c29db 5 "lookup-value"
+leaf clo-7c8d0b6de23c29db 6 "vs.core/num-mul"
+leaf clo-7c8d0b6de23c29db 7 "number?"
+leaf clo-7c8d0b6de23c29db 8 "eve.slab-io/domains"
+leaf clo-7c8d0b6de23c29db 9 "deref"
+leaf clo-7c8d0b6de23c29db 10 "vs.core/num-add"
+leaf clo-7c8d0b6de23c29db 11 "mmap/i32"
+leaf clo-7c8d0b6de23c29db 12 "nth"
+leaf clo-7c8d0b6de23c29db 13 "eve.deftype-proto.alloc/ctx-alloc!"
+leaf clo-7c8d0b6de23c29db 14 "eve.deftype-proto.alloc/-sio-alloc!"
+leaf clo-7c8d0b6de23c29db 15 "vs.core/rt-lng-bits"
+leaf clo-7c8d0b6de23c29db 16 "vs.core/num-lt"
+leaf clo-7c8d0b6de23c29db 17 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-7c8d0b6de23c29db 18 "vs.core/num-bnot"
+leaf clo-7c8d0b6de23c29db 19 "vs.core/num-uint"
+leaf clo-7c8d0b6de23c29db 20 "mmap/store-i32!"
+leaf clo-7c8d0b6de23c29db 21 "mmap/i32!"
+leaf clo-7c8d0b6de23c29db 22 "eve.deftype-proto.alloc/-sio-write-i32!"
+leaf clo-7c8d0b6de23c29db 23 "vs.core/num-inc"
+leaf clo-7c8d0b6de23c29db 24 "eve.vec/SHIFT_STEP"
+leaf clo-7c8d0b6de23c29db 25 "eve.vec/make-vec-impl"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

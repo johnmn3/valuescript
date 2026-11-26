@@ -1,0 +1,9 @@
+vs-record 1
+name clo-0827dca63e41bb46
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:348757495d275be81c906436e8b5876b8754906c8aaceb5155d2ee24ed310fe2 2317
+module clo-0827dca63e41bb46 clo-0827dca63e41bb46.wasm sha256:19e146e07b16503b41edc52d585444c76fdd82dc458e06349addac3bb50a3326 455 kind=1 cid=clo-0827dca63e41bb46 capc=1 argc=0 arity=65
+leaf clo-0827dca63e41bb46 0 "\x02:protocol"
+leaf clo-0827dca63e41bb46 1 "group-by"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

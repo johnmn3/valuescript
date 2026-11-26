@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/dispose!
 source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
-order 1010210
-module fn fn.wasm sha256:9e8f0a5ef96149914bd29ee5fddc06e844003ad51bb9e2cef8a0f6070e5b253e 5157 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:fec56bd54a7713fc5896f51bc4f438c59e68737842c58eea605397c71e4d9e4f 5255 kind=1 arity=65
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.list/EveList"
 leaf fn 2 "lookup-value"
@@ -32,4 +32,4 @@ leaf fn 24 "nth"
 leaf fn 25 "eve.deftype-proto.alloc/ctx-free!"
 leaf fn 26 "eve.deftype-proto.alloc/-sio-free!"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

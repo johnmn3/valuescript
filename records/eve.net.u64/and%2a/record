@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/and*
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:c159e136879e8cf0c40809d8acb662af0f3d67b5ca98d34a8a20baaebb2135cc 75
-module meta meta.wasm sha256:d4f56b8f9f0a6620c193431a67860db80e122e68319ac04ad3f77d491c47b3c4 698 kind=0
-module fn fn.wasm sha256:f4e3463e2c6f58a26760df362afb30755cbcb522ead59174efbf4d2480d9fdfe 1375 kind=1 arity=66
+module meta meta.wasm sha256:85e8b892770d52488f9b92efab1ac622849251a806148162f8a4ef8007721c8e 776 kind=0
+module fn fn.wasm sha256:ae5028110b6470cd373e6604a7b5857b8eaad04023fbea67fa0dea1e33bc7c03 1500 kind=1 arity=66
 leaf meta 0 "eve.net.u64/and*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,4 +29,4 @@ leaf fn 5 "vs.core/num-mod"
 leaf fn 6 "identity"
 inline eve.net.u64/u32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

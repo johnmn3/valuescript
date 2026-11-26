@@ -1,0 +1,13 @@
+vs-record 1
+name clo-af30ceb64315076c
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:d24d19debc9f04f57318aa7a2ae083a0ede64ff7e7f6b4313e1ba093b3308fd5 1320
+module clo-af30ceb64315076c clo-af30ceb64315076c.wasm sha256:befea94dff0b63a76f421595bd7d7cefb9b17a2e6ecd5b955372e2bb6da58e21 533 kind=1 cid=clo-af30ceb64315076c capc=0 argc=1 arity=65
+leaf clo-af30ceb64315076c 0 "\x01java.lang.Object"
+leaf clo-af30ceb64315076c 1 "\x01Object"
+leaf clo-af30ceb64315076c 2 "hash-set"
+leaf clo-af30ceb64315076c 3 "\x02:protocol"
+leaf clo-af30ceb64315076c 4 "get"
+leaf clo-af30ceb64315076c 5 "contains?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/digit-cp?
 source src/java/lang/Character.vs
 span sha256:d525d239fa8708ae08d5e901c8578546effd3689b718466cbda1670bc7c88591 45
-order 1006964
-module fn fn.wasm sha256:a79db991fb82e9567cd06d6a218c617e2111b5df8897467b3009eeb608b61d8b 1388 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:7e4b6188cfcaa5e5e7fe0f49255ce7fbf39330ba7563497f4c1cd5c0cb43e417 1486 kind=1 arity=65
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-or-equal"
 leaf fn 2 "java.lang.Character/digit-zeros"
@@ -12,4 +12,4 @@ leaf fn 4 "count"
 leaf fn 5 "values-equal"
 leaf fn 6 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

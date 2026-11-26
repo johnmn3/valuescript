@@ -2,14 +2,11 @@ vs-record 1
 name clojure.lang.Murmur3/hashOrdered
 source src/clojure/lang/Murmur3.vs
 span sha256:ef5afad0c67ae1b06e4d03ebbbbe6c49bde10ec492bca4fe80864438d8bf0409 260
-order 1000531
+order 1000000
 module fn fn.wasm sha256:e20abbf53bac32415fa0908bb95b765095e7c819739cb47015675b417c6bde4d 644 kind=1 arity=65
-module clo-42d1563ac0e6aa2e clo-42d1563ac0e6aa2e.wasm sha256:00d6464b30f13d47706b035704d76a9b6e504c03f9c8676ed9adb3306cee3bdc 884 kind=1 cid=clo-42d1563ac0e6aa2e capc=0 argc=2 arity=66
 leaf fn 0 "clo-f8131faf05cb69af"
 leaf fn 1 "reduce"
 leaf fn 2 "nth"
 leaf fn 3 "clojure.lang.Murmur3/mixCollHash"
-leaf clo-42d1563ac0e6aa2e 0 "quot"
-leaf clo-42d1563ac0e6aa2e 1 "rem"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

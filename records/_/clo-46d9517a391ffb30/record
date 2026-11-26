@@ -1,0 +1,10 @@
+vs-record 1
+name clo-46d9517a391ffb30
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:e47edaa6afb032a718ee6101bffe34c2e27bf165477e07bb20ec39df30f89ea3 5481
+module clo-46d9517a391ffb30 clo-46d9517a391ffb30.wasm sha256:dac92aed959595aaf7684120fa2d90ef751aba4c43a75eb337e733470d4cf337 491 kind=1 cid=clo-46d9517a391ffb30 capc=1 argc=1 arity=66
+leaf clo-46d9517a391ffb30 0 ".slab"
+leaf clo-46d9517a391ffb30 1 ".bm"
+leaf clo-46d9517a391ffb30 2 "str"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

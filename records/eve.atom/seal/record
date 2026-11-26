@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/seal
 source vendor/eve/src/eve/atom.cljc
 span sha256:6232fd8c337062582df3a833b07f593266c5d28036d4a0d41ce39e3e967416d3 1568
-module meta meta.wasm sha256:780ba024563ba2f6fa3ffe32a73870f07674320ee2191f9e3e67e8ff8ab053c0 1116 kind=0
-module fn fn.wasm sha256:70c95b0478407b646504d0c60614ebc945a5bda3a7c64b9036547d066e04a190 4382 kind=1 arity=65
+module meta meta.wasm sha256:d3a9468d45c7419759b37a04b0790c8a9818e45012216b83701300d5af89cc39 1194 kind=0
+module fn fn.wasm sha256:3ae7c1adf70129a804bed1f6882fc50e7b0e527e3eacb5bb696c56a67eb85ee1 4415 kind=1 arity=65
 leaf meta 0 "eve.atom/seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -86,4 +86,4 @@ inline eve.atom/atom-domain-state
 inline eve.atom/refresh-slabs!
 inline eve.mem/-load-i32
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

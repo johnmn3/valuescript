@@ -1,0 +1,33 @@
+vs-record 1
+name eve.jlog/file-bytes
+source vendor/eve/src/eve/jlog.cljc
+span sha256:cf0d02bb1703566e0a66a2757bfd65569e84a4ff3c4663d67e63f7bb5aa039da 132
+module meta meta.wasm sha256:9c055bba60fe0331cc44a4da0b13cb77554a61b8d610492ca5eeff8afdbd41d8 839 kind=0
+module fn fn.wasm sha256:2fc01454646f22f29a0ec195c4eb663c33af2417e815892d89ad691b391dba50 1313 kind=1 arity=66
+leaf meta 0 "eve.jlog/file-bytes"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The .jlog file's size for N slots per stripe and S stripes."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x01s"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.jlog/STATE_BASE"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "eve.jlog/SLOT_BYTES"
+inline eve.jlog/data-offset
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

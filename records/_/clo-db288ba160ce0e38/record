@@ -1,0 +1,12 @@
+vs-record 1
+name clo-db288ba160ce0e38
+source src/java/nio/charset/Charset.vs
+span sha256:577c76060a13c77bb521376b45c2884b6c81839de88e4c06c08c955832aaf712 652
+module clo-db288ba160ce0e38 clo-db288ba160ce0e38.wasm sha256:3be347f1f26d2dc520eb65e341f5edaa0e27fa9cfc486a5418ca5e490b3b65ac 524 kind=1 cid=clo-db288ba160ce0e38 capc=0 argc=1 arity=65
+leaf clo-db288ba160ce0e38 0 "java.nio.charset.Charset/-names"
+leaf clo-db288ba160ce0e38 1 "lookup-value"
+leaf clo-db288ba160ce0e38 2 "\x02:name"
+leaf clo-db288ba160ce0e38 3 "get"
+leaf clo-db288ba160ce0e38 4 "set"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

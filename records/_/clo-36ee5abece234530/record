@@ -1,0 +1,21 @@
+vs-record 1
+name clo-36ee5abece234530
+source vendor/eve/src/eve/vec.cljc
+span sha256:7cd5c5f507d81706ef6dd5e4f907083fc346e600da81e31b488352b77e218af5 6395
+module clo-36ee5abece234530 clo-36ee5abece234530.wasm sha256:e3879fc7b2ecce046d8874ac4fde7a9da40e59f71a1b709895a7843de99ac353 1784 kind=1 cid=clo-36ee5abece234530 capc=0 argc=2 arity=66
+leaf clo-36ee5abece234530 0 "\x02:vs-lay--163166450"
+leaf clo-36ee5abece234530 1 "vs.core/rt-slot-ref"
+leaf clo-36ee5abece234530 2 "\x02:sio__"
+leaf clo-36ee5abece234530 3 "vs.core/rt-field"
+leaf clo-36ee5abece234530 4 "\x02:offset__"
+leaf clo-36ee5abece234530 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-36ee5abece234530 6 "vs.core/num-int"
+leaf clo-36ee5abece234530 7 "vs.core/num-equals"
+leaf clo-36ee5abece234530 8 "eve.vec/nth-impl"
+leaf clo-36ee5abece234530 9 "vs.core/rt-lng-bits"
+leaf clo-36ee5abece234530 10 "vs.core/num-ge"
+leaf clo-36ee5abece234530 11 "reduced?"
+leaf clo-36ee5abece234530 12 "deref"
+leaf clo-36ee5abece234530 13 "vs.core/num-inc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

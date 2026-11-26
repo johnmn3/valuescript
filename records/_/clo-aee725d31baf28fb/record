@@ -1,0 +1,23 @@
+vs-record 1
+name clo-aee725d31baf28fb
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+module clo-aee725d31baf28fb clo-aee725d31baf28fb.wasm sha256:eb1db476735a447969a5fe93375b61fb9f86331835480c069b1ba53741cd1941 2114 kind=1 cid=clo-aee725d31baf28fb capc=0 argc=2 arity=66
+leaf clo-aee725d31baf28fb 0 "\x02:vs-lay--885134282"
+leaf clo-aee725d31baf28fb 1 "vs.core/rt-slot-ref"
+leaf clo-aee725d31baf28fb 2 "\x02:v"
+leaf clo-aee725d31baf28fb 3 "vs.core/rt-field"
+leaf clo-aee725d31baf28fb 4 "\x02:start"
+leaf clo-aee725d31baf28fb 5 "\x02:end"
+leaf clo-aee725d31baf28fb 6 "vs.core/num-sub"
+leaf clo-aee725d31baf28fb 7 "vs.core/num-lt"
+leaf clo-aee725d31baf28fb 8 "vs.core/num-add"
+leaf clo-aee725d31baf28fb 9 "eve.core/IIndexed--vs-t--nth"
+leaf clo-aee725d31baf28fb 10 "lookup-value"
+leaf clo-aee725d31baf28fb 11 "vs.core/rt-ptab-fn"
+leaf clo-aee725d31baf28fb 12 "java.lang.IndexOutOfBoundsException"
+leaf clo-aee725d31baf28fb 13 "vs.interop/construct"
+leaf clo-aee725d31baf28fb 14 "throw-error"
+leaf clo-aee725d31baf28fb 15 "vs.core/num-le"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

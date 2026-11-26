@@ -1,0 +1,45 @@
+vs-record 1
+name eve.mem/IPlainStore
+source vendor/eve/src/eve/mem.cljc
+span sha256:054272d00f84494eaa709c7fc9283d2e96e0af4922dd6a96e9db17d54de3fa35 296
+module value value.wasm sha256:bd39d8a2832c1b095a2603f83f8b7dd6a251a690a075fa2926d2f0ed8420d66d 485 kind=2
+module meta meta.wasm sha256:cf5b5ddbe7c2fe8156a078cf76f3578001d9d84a14f49f4a7d832764a209ad84 484 kind=0
+module meta.1 meta.1.wasm sha256:4bc6979780bb2eab22ea8227b5f9b1937b04e14900011aa7473cca3cc025174a 748 kind=0
+module meta.2 meta.2.wasm sha256:a5323369b27a123c272e2350fc132ec042a860cde780b34dff0a40e90c085914 734 kind=0
+leaf value 0 "eve.mem/IPlainStore"
+leaf value 1 "hash-map"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+leaf meta 0 "eve.mem/IPlainStore"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta.1 0 "eve.mem/IPlainStore--vs-fn"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.mem"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01IPlainStore--vs-fn"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01m__"
+leaf meta.1 10 "\x01this"
+leaf meta.1 11 "list"
+leaf meta.1 12 "merge"
+leaf meta.1 13 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.mem/IPlainStore--vs-sat?"
+leaf meta.2 1 "vs.core/rt-var-of-fn"
+leaf meta.2 2 "\x02:ns"
+leaf meta.2 3 "eve.mem"
+leaf meta.2 4 "vs.core/rt-ns-of"
+leaf meta.2 5 "\x02:name"
+leaf meta.2 6 "\x01IPlainStore--vs-sat?"
+leaf meta.2 7 "vs.core/rt-kvmap-own"
+leaf meta.2 8 "\x02:arglists"
+leaf meta.2 9 "\x01this"
+leaf meta.2 10 "list"
+leaf meta.2 11 "merge"
+leaf meta.2 12 "vs.core/prog-h-def-meta!"
+inline eve.mem/IPlainStore--vs-fn
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

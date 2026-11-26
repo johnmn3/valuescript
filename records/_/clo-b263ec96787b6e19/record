@@ -1,0 +1,26 @@
+vs-record 1
+name clo-b263ec96787b6e19
+source src/java/util/TimeZone.vs
+span sha256:13f1154a5cd518adfa7c8768f71f9147b114c4d89b4dda07b6dd9d7170865f44 2206
+module clo-b263ec96787b6e19 clo-b263ec96787b6e19.wasm sha256:b754f8f7e18ea61eed2c202ca5f28a5d30c7bcaa2da729f2cdfe681933cf084e 1490 kind=1 cid=clo-b263ec96787b6e19 capc=0 argc=1 arity=65
+leaf clo-b263ec96787b6e19 0 "string?"
+leaf clo-b263ec96787b6e19 1 "\x02:id"
+leaf clo-b263ec96787b6e19 2 "get"
+leaf clo-b263ec96787b6e19 3 "java.util.TimeZone/-zones"
+leaf clo-b263ec96787b6e19 4 "lookup-value"
+leaf clo-b263ec96787b6e19 5 "java.util.TimeZone/-fixed"
+leaf clo-b263ec96787b6e19 6 "java.util.TimeZone/-custom-offset"
+leaf clo-b263ec96787b6e19 7 "GMT"
+leaf clo-b263ec96787b6e19 8 "\x02:raw"
+leaf clo-b263ec96787b6e19 9 "\x02:dst"
+leaf clo-b263ec96787b6e19 10 "\x02:rule"
+leaf clo-b263ec96787b6e19 11 "\x02:names"
+leaf clo-b263ec96787b6e19 12 "vs.core/rt-kvmap-own"
+leaf clo-b263ec96787b6e19 13 "sun.util.calendar.ZoneInfo[id=\""
+leaf clo-b263ec96787b6e19 14 "\",offset="
+leaf clo-b263ec96787b6e19 15 "str"
+leaf clo-b263ec96787b6e19 16 ",dstSavings="
+leaf clo-b263ec96787b6e19 17 ",useDaylight="
+leaf clo-b263ec96787b6e19 18 "]"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

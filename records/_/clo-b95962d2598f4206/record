@@ -1,0 +1,13 @@
+vs-record 1
+name clo-b95962d2598f4206
+source vendor/eve/src/eve/atom.cljc
+span sha256:aec0ee1a92e423ccf3030e7337d5f1b95ed67c6e3dc52e175d4bd0883b601695 704
+module clo-b95962d2598f4206 clo-b95962d2598f4206.wasm sha256:5f861b2fd0460576b6ea08cdbb0a9ffbb713839db23a921cc333109a3d601a08 1516 kind=1 cid=clo-b95962d2598f4206 capc=1 argc=0 arity=65
+leaf clo-b95962d2598f4206 0 "vs.core/rt-lng-bits"
+leaf clo-b95962d2598f4206 1 "vs.core/num-add"
+leaf clo-b95962d2598f4206 2 "mmap/notify!"
+leaf clo-b95962d2598f4206 3 "mmap/i32"
+leaf clo-b95962d2598f4206 4 "mmap/i32!"
+leaf clo-b95962d2598f4206 5 "mmap/store-i32!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

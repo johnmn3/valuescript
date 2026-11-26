@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/ctx-of
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:2c16e2f083140daed5cb21fc27033743d533b2f52d58f012b1a342dd51a2a369 61
-module meta meta.wasm sha256:cac4a99f01c6387e9bf7e3ddd35390fb071cf4754ef1aa5fe34962bbcc7ec1da 691 kind=0
-module fn fn.wasm sha256:65bcc9377d3e4d5b6dd5693a300f0d2bebf959d2de024fefa2e8b7d3aeb1ac22 906 kind=1 arity=65
+module meta meta.wasm sha256:acac873d78b7f83a54b52b73776c3c6cd5765eb10a2d885de0cb6242a5d09099 770 kind=0
+module fn fn.wasm sha256:281c378c242854aa2db94dcdf230a2e50315092200ed76b063c00713bc8a6fbb 1004 kind=1 arity=65
 leaf meta 0 "eve.slab-io/ctx-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "mmap/i32"
 leaf fn 6 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

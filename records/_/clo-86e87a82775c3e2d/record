@@ -1,0 +1,11 @@
+vs-record 1
+name clo-86e87a82775c3e2d
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-86e87a82775c3e2d clo-86e87a82775c3e2d.wasm sha256:df211410daf9968ebc092da2818b102d2409951610c6c5954e8c83a327220c38 589 kind=1 cid=clo-86e87a82775c3e2d capc=0 argc=3 arity=67
+leaf clo-86e87a82775c3e2d 0 "\x02:v"
+leaf clo-86e87a82775c3e2d 1 "vs.core/prog-h-raw-get"
+leaf clo-86e87a82775c3e2d 2 "vs.core/prog-h-cell-get"
+leaf clo-86e87a82775c3e2d 3 "eve.core/get"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

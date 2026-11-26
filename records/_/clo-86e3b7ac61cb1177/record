@@ -1,0 +1,10 @@
+vs-record 1
+name clo-86e3b7ac61cb1177
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:348757495d275be81c906436e8b5876b8754906c8aaceb5155d2ee24ed310fe2 2317
+module clo-86e3b7ac61cb1177 clo-86e3b7ac61cb1177.wasm sha256:00195b0828c74853155b94174f19f92d1eb52e0e51a1c634209ceb6f95a4c3f0 494 kind=1 cid=clo-86e3b7ac61cb1177 capc=0 argc=1 arity=65
+leaf clo-86e3b7ac61cb1177 0 "eve.types/rewrite-method"
+leaf clo-86e3b7ac61cb1177 1 "make-fn-value"
+leaf clo-86e3b7ac61cb1177 2 "mapv"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

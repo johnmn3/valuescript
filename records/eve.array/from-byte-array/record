@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/from-byte-array
 source vendor/eve/src/eve/array.cljc
 span sha256:81d577ed1a2ff887077e981d8ba1a7a3b887910bd71d01d818c7c5d62ccde33a 283
-module meta meta.wasm sha256:9ff6ba016ffd12165f51da65bf811fa8f443aced55776f57d565d60911119bc6 855 kind=0
-module fn fn.wasm sha256:7660fb00e96accefbce3e306cd73eeeab712fc31b9f8e419bff6b64c8923f51b 3253 kind=1 arity=65
+module meta meta.wasm sha256:d0be865d449db7acbf193910dc41a3a971d9090d6b3c763f017bb89e28af3a98 933 kind=0
+module fn fn.wasm sha256:50d0cad1d990ac7f684540b81b5f104a88943c945403b2bece4893d18d44941b 3769 kind=1 arity=65
 leaf meta 0 "eve.array/from-byte-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,15 +39,17 @@ leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/num-mul"
 leaf fn 14 "vs.core/num-add"
 leaf fn 15 "mmap/i32"
-leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "aget"
-leaf fn 18 "mmap/u8!"
-leaf fn 19 "vs.core/num-inc"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 21 "clo-df969231f296839d"
-leaf fn 22 "range"
-leaf fn 23 "mapv"
-leaf fn 24 "eve.array/flat-eve-array"
+leaf fn 16 "vs.core/rt-scope-open-mark"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "aget"
+leaf fn 20 "mmap/u8!"
+leaf fn 21 "vs.core/num-inc"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 23 "clo-df969231f296839d"
+leaf fn 24 "range"
+leaf fn 25 "mapv"
+leaf fn 26 "eve.array/flat-eve-array"
 inline eve.array/from-element-bytes
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

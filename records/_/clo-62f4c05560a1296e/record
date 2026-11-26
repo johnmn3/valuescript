@@ -1,0 +1,10 @@
+vs-record 1
+name clo-62f4c05560a1296e
+source vendor/eve/src/eve/atom.cljc
+span sha256:beea57ae46256a2f3336705e1e994f4423baada20bd2bb932cb5013a41983e77 710
+module clo-62f4c05560a1296e clo-62f4c05560a1296e.wasm sha256:fa5e6c0815419fdefad57b5e1f0986f555312e0b2781623e6a2d0a5f61ae1ea8 765 kind=1 cid=clo-62f4c05560a1296e capc=3 argc=1 arity=68
+leaf clo-62f4c05560a1296e 0 "eve.deftype-proto.data/eve->clj"
+leaf clo-62f4c05560a1296e 1 "vs.core/num-equals"
+leaf clo-62f4c05560a1296e 2 "vreset!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

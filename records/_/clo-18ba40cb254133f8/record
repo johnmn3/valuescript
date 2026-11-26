@@ -1,0 +1,16 @@
+vs-record 1
+name clo-18ba40cb254133f8
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-18ba40cb254133f8 clo-18ba40cb254133f8.wasm sha256:3c493e4bf36433b70919470c0a84b707388bfdc03bffbd3d486f905311ac11c7 938 kind=1 cid=clo-18ba40cb254133f8 capc=0 argc=1 arity=65
+leaf clo-18ba40cb254133f8 0 "\x02:vs-lay-184380227"
+leaf clo-18ba40cb254133f8 1 "vs.core/rt-slot-ref"
+leaf clo-18ba40cb254133f8 2 "\x02:sio__"
+leaf clo-18ba40cb254133f8 3 "vs.core/rt-field"
+leaf clo-18ba40cb254133f8 4 "\x02:offset__"
+leaf clo-18ba40cb254133f8 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-18ba40cb254133f8 6 "eve.map/NIL_OFFSET"
+leaf clo-18ba40cb254133f8 7 "lookup-value"
+leaf clo-18ba40cb254133f8 8 "eve.map/make-hash-map"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

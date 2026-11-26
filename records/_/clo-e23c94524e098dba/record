@@ -1,0 +1,8 @@
+vs-record 1
+name clo-e23c94524e098dba
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-e23c94524e098dba clo-e23c94524e098dba.wasm sha256:c1ff9ddbc87a776d6e61e10f267539ce6474b9953a129b95afe2616e90a9ab41 452 kind=1 cid=clo-e23c94524e098dba capc=0 argc=1 arity=65
+leaf clo-e23c94524e098dba 0 "eve.flat.chunk/pop-flat"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

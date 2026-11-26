@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/-write
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:436a8b8a029581517962b12de8c6993d57b842b413df824d511719bcc397d5be 36
-module meta meta.wasm sha256:01af05bc82f58a8c96299078a1e18047b282762b5195b52f266336baac7e68c3 642 kind=0
-module fn fn.wasm sha256:db56c325c7b32a8891abe8da340d8396303a39f87df9c72fa0afb91909dfb7e5 376 kind=1 arity=66
+module meta meta.wasm sha256:13bc937f8deb64d64f71aa92f3da78f9d33a1f25010dba1938bc6c6c491cb550 721 kind=0
+module fn fn.wasm sha256:a00fd6604b9a6cc63af446bcf72ccb8ed61fb11fe441b8418466128697b37a32 501 kind=1 arity=66
 leaf meta 0 "eve.core/-write"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf fn 0 "write"
 leaf fn 1 "str"
 leaf fn 2 "vs.interop/invoke"
 inline eve.encoding/write!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-32a1791059410832
+source src/java/util/Collections.vs
+span sha256:0ef5908ad9b6255f354fceb7ea3f0c45412f42cef57a1d1d29b875c20bf360a9 282
+module clo-32a1791059410832 clo-32a1791059410832.wasm sha256:ba16a73f6c451b1473280f52e3db9cfe94f742964001cfbfb9ac7323ded107ca 692 kind=1 cid=clo-32a1791059410832 capc=3 argc=1 arity=68
+leaf clo-32a1791059410832 0 "mod"
+leaf clo-32a1791059410832 1 "nth"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

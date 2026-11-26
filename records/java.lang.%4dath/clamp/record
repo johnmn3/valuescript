@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Math/clamp
+source src/java/lang/Math.vs
+span sha256:d7f7161af8e3c81c7cb9ff64338c101a5df732859bd0a98b3b7b66b63e1610b8 49
+order 1000000
+module fn fn.wasm sha256:7a6304fdabbc219708d4c6f1fe5429914a1a4637a6b20ba70c3f236cc7b0d916 521 kind=1 arity=67
+leaf fn 0 "java.lang.StrictMath/clamp"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

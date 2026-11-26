@@ -1,0 +1,16 @@
+vs-record 1
+name clo-4b18c80483d3a6ae
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:4a81fda54576089cc2307582ec2d090161278773fe644628ce33c778e3d5a152 2246
+module clo-4b18c80483d3a6ae clo-4b18c80483d3a6ae.wasm sha256:44379e1377a41ae1bbd2076351ea05b0efcc9dd8ca4d56e49a3c7294615fefdb 890 kind=1 cid=clo-4b18c80483d3a6ae capc=0 argc=1 arity=65
+leaf clo-4b18c80483d3a6ae 0 "\x01IPrintWithWriter"
+leaf clo-4b18c80483d3a6ae 1 "\x02:protocol"
+leaf clo-4b18c80483d3a6ae 2 "get"
+leaf clo-4b18c80483d3a6ae 3 "symbol?"
+leaf clo-4b18c80483d3a6ae 4 "cljs.core"
+leaf clo-4b18c80483d3a6ae 5 "namespace"
+leaf clo-4b18c80483d3a6ae 6 "vs.core/num-equals"
+leaf clo-4b18c80483d3a6ae 7 "name"
+leaf clo-4b18c80483d3a6ae 8 "symbol"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

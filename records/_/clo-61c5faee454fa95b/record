@@ -1,0 +1,9 @@
+vs-record 1
+name clo-61c5faee454fa95b
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-61c5faee454fa95b clo-61c5faee454fa95b.wasm sha256:d5a48568fd31dc22a5113f6df51ead7784e662b47abe13ef95b7693c4b6d1dab 470 kind=1 cid=clo-61c5faee454fa95b capc=0 argc=1 arity=65
+leaf clo-61c5faee454fa95b 0 "\x02:off"
+leaf clo-61c5faee454fa95b 1 "vs.core/prog-h-raw-get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/ISequential
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:813cca143b414e33895aa156ae74f36457002b53eec45601820f348bb979a75c 25
-module value value.wasm sha256:83a10b4fb9165d256cd7488d59bd2cb2a068b6dabbe09ab0ccc1ad4bc5a4064e 408 kind=2
-module meta meta.wasm sha256:6eeea2984d61f47afa623025600a9f674027e6a18568b7d0a689954ed2340105 407 kind=0
-module meta.1 meta.1.wasm sha256:3a4fbd444db3cd7b4d53894fc4e5ea3fa53721a6ab6292f5e21530902c927ef4 671 kind=0
-module meta.2 meta.2.wasm sha256:45974647e6e9f6d6d80b0ba78b5c8374854748d30670ffb30c5249fb76e7a8a2 657 kind=0
+module value value.wasm sha256:990fc6e6ad10650d5439f4b42c45c5ec6153e35c4272c848a1a5118400be3c93 486 kind=2
+module meta meta.wasm sha256:d29540b90a9e81736e1bb7c1aa02a8f46d45f71b9c893dbaa2fe155402a95276 485 kind=0
+module meta.1 meta.1.wasm sha256:45650b61a38c11d86c589872cc58e20450a0c99801cc04601542be628a2bce00 750 kind=0
+module meta.2 meta.2.wasm sha256:23aa2979ef98b53ee9a226b86467be75c225ffd4e9eeb7665f9f41ba6f7adfe0 736 kind=0
 leaf value 0 "eve.core/ISequential"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -40,5 +40,5 @@ leaf meta.2 9 "\x01this"
 leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

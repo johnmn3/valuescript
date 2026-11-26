@@ -1,0 +1,11 @@
+vs-record 1
+name clo-054c9743e8b572ee
+source vendor/eve/src/eve/atom.cljc
+span sha256:cd1d1f41f7a2b5433ab9e21635f406ba9cde368a25c5f590cec121e3cbb4c740 1181
+module clo-054c9743e8b572ee clo-054c9743e8b572ee.wasm sha256:f9b470da155f0b13009dab3c7b13af9265251f16fc63d623536a5725597f8629 879 kind=1 cid=clo-054c9743e8b572ee capc=1 argc=1 arity=66
+leaf clo-054c9743e8b572ee 0 "vs.core/rt-lng-bits"
+leaf clo-054c9743e8b572ee 1 "vs.core/num-add"
+leaf clo-054c9743e8b572ee 2 "vs.core/num-uint"
+leaf clo-054c9743e8b572ee 3 "vs.core/num-long"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

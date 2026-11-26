@@ -1,0 +1,15 @@
+vs-record 1
+name clo-83dca7addb34c63d
+source src/java/nio/charset/cjk.vs
+span sha256:245728552e1ec05ebb198e194f3014aad8137478afaf72c2a01dde4e446e60d3 398
+module clo-83dca7addb34c63d clo-83dca7addb34c63d.wasm sha256:f9d7de8954c19d0331f72c4285e97dc2929c3932773b43bd86dfb874a154102f 1952 kind=1 cid=clo-83dca7addb34c63d capc=0 argc=1 arity=65
+leaf clo-83dca7addb34c63d 0 "byte"
+leaf clo-83dca7addb34c63d 1 "greater-or-equal"
+leaf clo-83dca7addb34c63d 2 "less-or-equal"
+leaf clo-83dca7addb34c63d 3 "bytes"
+leaf clo-83dca7addb34c63d 4 "zipmap"
+leaf clo-83dca7addb34c63d 5 "get"
+leaf clo-83dca7addb34c63d 6 "first"
+leaf clo-83dca7addb34c63d 7 "second"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

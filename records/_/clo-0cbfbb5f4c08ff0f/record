@@ -1,0 +1,10 @@
+vs-record 1
+name clo-0cbfbb5f4c08ff0f
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module clo-0cbfbb5f4c08ff0f clo-0cbfbb5f4c08ff0f.wasm sha256:1af9edc81d14622acf1b099f33f77771cb5b7d6b428fc5cd3e1b37753bb33bac 625 kind=1 cid=clo-0cbfbb5f4c08ff0f capc=0 argc=2 arity=66
+leaf clo-0cbfbb5f4c08ff0f 0 "vs.interop/class-name-of"
+leaf clo-0cbfbb5f4c08ff0f 1 "java.lang.Long"
+leaf clo-0cbfbb5f4c08ff0f 2 "values-equal"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

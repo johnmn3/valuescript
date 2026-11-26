@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 7 2 26 vs.analyzer/rd-def-head?
-b0+672 2 -50 29 -50 71
-b0+695 2 2 7 2 26 vs.analyzer/rd-def-head?
 b0+1283 2 2 3 16 11
 b0+1285 2 3 40 3 57
 b0+1317 2 3 58 3 68 vs.analyzer/rd-cx

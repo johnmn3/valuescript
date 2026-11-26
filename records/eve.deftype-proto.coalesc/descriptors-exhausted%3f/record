@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/descriptors-exhausted?
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:d25009c0c8de4cb4bd22a652aaf0323356c9b7d25e1b43fbb4bda0ff057c0b4c 533
-module meta meta.wasm sha256:ad4a39d8054569cc6713520814c24bd05ec51c4f8f58e7301c4244693994e48d 1156 kind=0
-module fn fn.wasm sha256:eabc6b40ba5ec85cd36712ae908d7d655150864f83cd08a9b57a58bebbb2d3d7 8102 kind=1 arity=65
+module meta meta.wasm sha256:1cdf63c0f67edc5ebe891955769110c92df6a281ae1601bdb0d7ee340d86fc20 1234 kind=0
+module fn fn.wasm sha256:943614bf3ebe0d88e9a848c42481190e757dc1b451f3af3b84558d993e347e49 8200 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.coalesc/descriptors-exhausted?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.deftype-proto.coalesc/desc-table-offset
 inline eve.deftype-proto.coalesc/find-zeroed-slot
 inline eve.deftype-proto.coalesc/max-descs
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

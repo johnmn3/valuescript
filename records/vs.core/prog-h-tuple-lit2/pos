@@ -1,6 +1,8 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 28 2 48 vs.core/prog-h-tup-class
+b0+35 2 -67 86 -67 106 vs.core/prog--str--2
+b0+45 2 2 28 2 48 vs.core/prog-h-tup-class
 b0+385 2 2 11 2 70 vs.core/prog-h-tup-join
 b0+387 2 2 49 2 69 vs.core/prog-h-tup-class
 b0+761 2 2 11 2 70 vs.core/prog-h-tup-join

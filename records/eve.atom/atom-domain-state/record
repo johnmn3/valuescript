@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/atom-domain-state
 source vendor/eve/src/eve/atom.cljc
 span sha256:6d0b5a3d1542a2f2ffbfb28ba03e52c42cb626e3d245c76a40889b93d2e58d57 49
-module meta meta.wasm sha256:12d97af77f992150395d5e184f1ed91930530f8c47648588d1e5a0577f83c546 707 kind=0
-module fn fn.wasm sha256:ec5e0fa6aafe3a8b9ff8438da73697b06393468debf75b24df59e42cd44d6361 419 kind=1 arity=65
+module meta meta.wasm sha256:b9ab802ced79ae55d9c3b54d4b825c8700e04da2ff902fde0f369fb734931caa 786 kind=0
+module fn fn.wasm sha256:991500b2446e0a2bd69021d6af33ecdf79995e3f610da1fa08d7128983bbbd58 517 kind=1 arity=65
 leaf meta 0 "eve.atom/atom-domain-state"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf fn 0 "eve.atom/IEveAtom--vs-t--domain-state"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.atom/-domain-state
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

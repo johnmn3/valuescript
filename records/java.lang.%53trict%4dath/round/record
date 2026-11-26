@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.StrictMath/round
+source src/java/lang/StrictMath.vs
+span sha256:f9474955c0dbf78b63f56d4d05113019ec6ddf8aa55c804655d672446819e950 45
+order 1000000
+module fn fn.wasm sha256:cdaaaecb682134865e8292edbcc9d4be6c56d569b1913cbd1981641e87ee9352 2415 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "round"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "values-equal"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "greater-or-equal"
+leaf fn 16 "less-or-equal"
+leaf fn 17 "quot"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

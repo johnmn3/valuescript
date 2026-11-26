@@ -1,0 +1,11 @@
+vs-record 1
+name clo-331f4fbe4100e4d1
+source src/java/nio/charset/cjk.vs
+span sha256:f3bf5c9988cd75203e95d505655db6ee563883369eddc6ddb01271f8f320561f 118
+module clo-331f4fbe4100e4d1 clo-331f4fbe4100e4d1.wasm sha256:298e2164fe98cc51d1cee4e0cb988341065206a043bff7336949979ffeede273 687 kind=1 cid=clo-331f4fbe4100e4d1 capc=0 argc=1 arity=65
+leaf clo-331f4fbe4100e4d1 0 "greater-or-equal"
+leaf clo-331f4fbe4100e4d1 1 "less-or-equal"
+leaf clo-331f4fbe4100e4d1 2 "\xef\xbf\xbd"
+leaf clo-331f4fbe4100e4d1 3 "char"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

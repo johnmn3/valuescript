@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj.impl/IEveObj--vs-fn
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:6bfbc41ff024e2af05645f22adf3272fd3695c5847fef0432eba8b1c335fec08 182
-order 1010404
-module fn fn.wasm sha256:e19a28c0391505537fbf4a7fd31d3b81fdb23927bedecb61dcfb1b6f53cde283 5379 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:fcec007f0e76d4682f0394138a95eb70afcd6ab3fe343e01ecef94ea95ca4b08 5504 kind=1 arity=66
 leaf fn 0 "eve.obj.impl/IEveObj"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

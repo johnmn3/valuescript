@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/make-bytes
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:62eb38a7a1c0aeb6c7c3222df81b480ac09fa9ccbbf3899a31339ec82c1164b6 36
-module meta meta.wasm sha256:704c71c1cac46b671ae33b10201b6e4e656795a2a99d5d07711b282ed3e3a19a 642 kind=0
-module fn fn.wasm sha256:694509b015c72a2bd9565157ca5828363d01bb754cc10524dfe9d9c65bdc942c 341 kind=1 arity=65
+module meta meta.wasm sha256:f7dc39516c11dab6aa2939b515a8a5ffbd20033a56ba2cfb6e6b63b33bc4d625 721 kind=0
+module fn fn.wasm sha256:21488c275945ebfdb5d3920d3adc83d4fe8bcca3b98d95f11f69712a172d526b 439 kind=1 arity=65
 leaf meta 0 "eve.encoding/make-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -18,5 +18,5 @@ leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

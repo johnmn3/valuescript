@@ -1,9 +1,9 @@
 vs-record 1
 name eve.tally/flags
 source vendor/eve/src/eve/tally.cljc
-span sha256:58500d43a939e61f51cf29427958da5fea2b606d0673b715f60eef0ae3c751e5 82
-module meta meta.wasm sha256:e8256eb0aa1a5c4596bc4f56c62f1d3cf98222918120d91117ab98afba7346fe 687 kind=0
-module fn fn.wasm sha256:3ac90f039d7cb19c5f9a267c3de1f55d0be49ae5f12e803f82801800b06be062 978 kind=1 arity=65
+span sha256:afc03aee12df74c08d150b28be0d823bebbc2a3d6b2ee05194cde03c9d92aea8 66
+module meta meta.wasm sha256:be5c6b4df30d2997f16ea755213f26856094c3438bdeeb4f50e6587350283ae1 766 kind=0
+module fn fn.wasm sha256:30ac6420ad58830d970b6f839d95a905367dd2a5c5e215bfb6e9f9e944c5ab55 1060 kind=1 arity=65
 leaf meta 0 "eve.tally/flags"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 5 "mmap/i32"
 leaf fn 6 "eve.mem/-load-i32"
 inline eve.slab-io/region-load-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

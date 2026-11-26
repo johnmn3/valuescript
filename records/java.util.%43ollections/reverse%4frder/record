@@ -2,11 +2,11 @@ vs-record 1
 name java.util.Collections/reverseOrder
 source src/java/util/Collections.vs
 span sha256:a9bf1bb0bb40c5ce56c53547aab411095c7b9a07da4e9630cee4f0708a63688b 224
-order 1007379
-module fn fn.wasm sha256:f423b0050cd4572847c05e541ffb9390e4e66445abb54226b422c867a10dcffc 384 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:2bdadbe62a793641800dcdf0a4c94d4f5772d79181613e13a4835ffc500be4e7 587 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:4791326f70a6d1b9851c5b955562e940e3e7df54fad4c23cf0bac2bf98f92649 486 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:e7896e8660e23e578da79f41f48c3e7aa25deb606e55511c69f3e2babfadec16 709 kind=1 arity=65
 leaf fn 0 "clo-11a62f42a2fe9a57"
 leaf fn.1 0 "java.util.Collections/reverseOrder"
 leaf fn.1 1 "clo-c173b120faa3c149"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

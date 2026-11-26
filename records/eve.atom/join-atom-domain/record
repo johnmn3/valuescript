@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/join-atom-domain
 source vendor/eve/src/eve/atom.cljc
 span sha256:8dba670fc500c9d9fc5e9d12a6eff5b174f5560226fa489b1a05b07eee4a62da 153
-module meta meta.wasm sha256:79848df8eb7b90989f08dc325ad18e385c75961d4e7d20730d60385b9ac1b1d0 782 kind=0
-module fn fn.wasm sha256:b3807ef35b81713e756da1ee1034224db387e73e169e4941adfae82a4270119b 398 kind=1 arity=65
+module meta meta.wasm sha256:f1900bb6d6599cec82864b7e0adc4642a9200b1cd4194bfbb84ba656aa20e992 860 kind=0
+module fn fn.wasm sha256:6db53c2a0ebc2d7b9458b3f0e70663ca9436a257faeb5df00b171b6863b0fd07 496 kind=1 arity=65
 leaf meta 0 "eve.atom/join-atom-domain"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq-rest"
 leaf fn 1 "eve.atom/persistent-atom-domain"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

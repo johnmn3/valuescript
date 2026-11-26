@@ -1,0 +1,21 @@
+vs-record 1
+name clo-a4212917b08302c8
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-a4212917b08302c8 clo-a4212917b08302c8.wasm sha256:0bb4bd65698da645ff2a29266a5b034f5920bba3c2bf89e089f6e247ca0466ce 1386 kind=1 cid=clo-a4212917b08302c8 capc=0 argc=1 arity=65
+leaf clo-a4212917b08302c8 0 "\x02:vs-lay--965737891"
+leaf clo-a4212917b08302c8 1 "vs.core/rt-slot-ref"
+leaf clo-a4212917b08302c8 2 "\x02:domain-state"
+leaf clo-a4212917b08302c8 3 "vs.core/rt-field"
+leaf clo-a4212917b08302c8 4 "eve.read-region/*region*"
+leaf clo-a4212917b08302c8 5 "lookup-value"
+leaf clo-a4212917b08302c8 6 "some?"
+leaf clo-a4212917b08302c8 7 "eve.atom/region-deref"
+leaf clo-a4212917b08302c8 8 "eve.guard/*extent*"
+leaf clo-a4212917b08302c8 9 "eve.atom/guard-deref"
+leaf clo-a4212917b08302c8 10 "eve.atom/view-read-fn"
+leaf clo-a4212917b08302c8 11 "eve.deftype-proto.data/*parent-atom*"
+leaf clo-a4212917b08302c8 12 "eve.atom/view-deref"
+leaf clo-a4212917b08302c8 13 "eve.atom/flat-deref"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

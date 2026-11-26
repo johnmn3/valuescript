@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d4dcc1b941da0b3f
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:9a0043289a2be34bdb3203e0fbd97bc4290e84f30221904f304727007c0b7831 123
+module clo-d4dcc1b941da0b3f clo-d4dcc1b941da0b3f.wasm sha256:99128110ab98287cf0e4ba0c740f2d1e109b1024b1b1a7f196efa901f0bb1389 551 kind=1 cid=clo-d4dcc1b941da0b3f capc=0 argc=1 arity=65
+leaf clo-d4dcc1b941da0b3f 0 "\x01Object"
+leaf clo-d4dcc1b941da0b3f 1 "\x01java.lang.Object"
+leaf clo-d4dcc1b941da0b3f 2 "vs.core/rt-setof-own"
+leaf clo-d4dcc1b941da0b3f 3 "\x02:protocol"
+leaf clo-d4dcc1b941da0b3f 4 "get"
+leaf clo-d4dcc1b941da0b3f 5 "contains?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

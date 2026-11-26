@@ -2,5 +2,11 @@
 vs-pos 1 relative
 b0+11 2 1 60 1 74
 b0+94 2 1 40 1 75 vs.analyzer/mx-acc-from
+b0+96 2 -65 26 -65 57
+b0+143 2 1 40 1 75 vs.analyzer/mx-acc-from
+b0+155 2 -81 7 -81 31
+b0+164 2 1 40 1 75 vs.analyzer/mx-acc-from
+b0+179 2 -63 37 -63 67
+b0+293 2 1 40 1 75 vs.analyzer/mx-acc-from
 b0+294 2 1 29 1 76
 b0+298 0 0 0 0 0

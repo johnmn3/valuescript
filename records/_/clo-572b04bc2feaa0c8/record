@@ -2,10 +2,9 @@ vs-record 1
 name clo-572b04bc2feaa0c8
 source src/java/util/Collections.vs
 span sha256:887f9adf900dcf71c2ada4eb3bf7db3b17e555a1e9d2d0e5de5bf08d6f102255 585
-order 1011281
-module clo-572b04bc2feaa0c8 clo-572b04bc2feaa0c8.wasm sha256:7dd5109f9478c8ca7ac0b9cc29b6bceed21aee716c7d7ab0deaf08ce18f09aec 382 kind=1 cid=clo-572b04bc2feaa0c8 capc=1 argc=2 arity=67
+module clo-572b04bc2feaa0c8 clo-572b04bc2feaa0c8.wasm sha256:50b9aa2258deda17ebdadfff5792d2411ee27e7885850ca7e5029745261bde4a 542 kind=1 cid=clo-572b04bc2feaa0c8 capc=1 argc=2 arity=67
 leaf clo-572b04bc2feaa0c8 0 "\x02:backing"
 leaf clo-572b04bc2feaa0c8 1 "get"
 leaf clo-572b04bc2feaa0c8 2 "vs.interop/invoke"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

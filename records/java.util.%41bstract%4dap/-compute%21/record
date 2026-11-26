@@ -2,8 +2,8 @@ vs-record 1
 name java.util.AbstractMap/-compute!
 source src/java/util/AbstractMap.vs
 span sha256:18891ba05cc88374b84f399aec63adea9bf1195203ab086e5b66c2fb7494b94c 217
-order 1006935
-module fn fn.wasm sha256:6e09d145f3997d4522a73f678828f01ad772237631cdf614a0761b7a8e2a6a93 2935 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:64c8d58e196b57891b821da1b2d21603c51f87c158065a0bb0fa3afeb0e887ce 3094 kind=1 arity=67
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -31,5 +31,5 @@ leaf fn 23 "contains?"
 leaf fn 24 "apply"
 leaf fn 25 "java.util.AbstractMap/-remove!"
 leaf fn 26 "java.util.AbstractMap/-put!"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

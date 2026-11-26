@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/record-entries-rep
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:da4d6a9955ae458b570f7cbe442edaa74bf9dee7e31aa19c15def87aae7ed047 213
-module meta meta.wasm sha256:c11a5c44f8ea3178415e0e0cd90c3b16cee0c82cd47258a5f9909957d61c4a7e 866 kind=0
-module fn fn.wasm sha256:69e05e3d8a1e2717e9efa0d1d4a60d1a895af8661e54d2332104e0d21ebbd955 651 kind=1 arity=67
+module meta meta.wasm sha256:3a61fafab0311b3ac882bd9c24590d1a00b1c7a4e72f88986e262ffb7b1a9d3d 944 kind=0
+module fn fn.wasm sha256:f7e86ee1501087cb4f583b38f792627c121c4ec687732785313f5fc70af7147c 1055 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/record-entries-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,14 +23,17 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-d7cb130bac0d71ea"
-leaf fn 1 "array-map"
-leaf fn 2 "reduce"
-leaf fn 3 "eve.flat.chunk/TypedVal--vs-shape"
-leaf fn 4 "lookup-value"
-leaf fn 5 "\x02:vs-lay--1536169871"
-leaf fn 6 "vs.core/rt-struct-alloc-t"
-leaf fn 7 "vs.core/rt-struct-set-mut"
+leaf fn 0 "array-map"
+leaf fn 1 "vs.core/prog-h-lin-asis?"
+leaf fn 2 "clo-7505858d8d79ccb8"
+leaf fn 3 "reduce"
+leaf fn 4 "clo-6b2f0293a43899da"
+leaf fn 5 "vs.core/prog-h-lin-seal"
+leaf fn 6 "eve.flat.chunk/TypedVal--vs-shape"
+leaf fn 7 "lookup-value"
+leaf fn 8 "\x02:vs-lay--1536169871"
+leaf fn 9 "vs.core/rt-struct-alloc-t"
+leaf fn 10 "vs.core/rt-struct-set-mut"
 inline eve.flat.chunk/TypedVal--vs-new
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

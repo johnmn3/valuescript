@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/tail-offset
 source vendor/eve/src/eve/tally.cljc
 span sha256:b23637c35a81796a54b57fdd4010dca334fa34410c48e7778ab1adfc528cf2be 197
-module meta meta.wasm sha256:6ca366f0e095e86faffc9c9fd48c859205c7fa8f6416f2c7a5c5921f5c2bae11 829 kind=0
-module fn fn.wasm sha256:2dd94072b673c6f96a93023f1747366913fa89701c4344c747e99d11d506ba68 966 kind=1 arity=65
+module meta meta.wasm sha256:937e579a2865ae062c4d66c5c206c03dda571be2109b54fe527d0ec55ec9bebd 907 kind=0
+module fn fn.wasm sha256:e368aaa84e802ebc748f8e8f1a496778b9f119ec465b1c20cbf3db20936864c7 1064 kind=1 arity=65
 leaf meta 0 "eve.tally/tail-offset"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,4 +26,4 @@ leaf fn 1 "vs.core/num-dec"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-bnot"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

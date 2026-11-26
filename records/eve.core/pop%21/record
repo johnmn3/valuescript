@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/pop!
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:499c370ab810adbf9f1a679b6008f9ed9e62cca4aa2540cb57d5d2814cc75f19 33
-module meta meta.wasm sha256:3bceac3228216e44843d7cd48f34c9da69f9315bd2fc0334e070100156676bc1 623 kind=0
-module value value.wasm sha256:5910feb936f27ea387462f5092bbd917de151189036bc02419574cb8f596098d 387 kind=2
-module meta.1 meta.1.wasm sha256:51115fa83b0b0c8d7473422ae7d4994a0fba24d6498cf65c3722987ea009762d 597 kind=0
-module fn fn.wasm sha256:3ec11507c579895d91f0e4f6a386418f208ab9869d2afaaa09ebd50596788f92 419 kind=1 arity=65
+module meta meta.wasm sha256:98654f5d919a2201a4ad87f44a61eb82047c21ca9f04f4a4a90f3be85ce9776e 702 kind=0
+module value value.wasm sha256:b08974e486fc40cb21abc6122d8df49e28473f22abdfa6c774c2da04eabd9570 465 kind=2
+module meta.1 meta.1.wasm sha256:2e2fb5dc31dc5d6b99a7bd532bd7d13f2aa1b9f826406b0987936f2f604dd3f5 675 kind=0
+module fn fn.wasm sha256:9eaf2d565b371c23fe8cae933f4ecf373226a45c3c4a6697fd421164281d1c2c 517 kind=1 arity=65
 leaf meta 0 "eve.core/pop!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -37,5 +37,5 @@ leaf fn 0 "eve.core/ITransientVector--vs-t--pop!"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.core/-pop!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

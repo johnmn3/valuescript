@@ -2,8 +2,7 @@ vs-record 1
 name clo-691f86cbc90f0cd3
 source src/clojure/lang/ASeq.vs
 span sha256:e99d2d9d103903fcc0e57e2731af20ac8965b2703ec59b24b2b9ecdc95cec8a7 964
-order 50
 module clo-691f86cbc90f0cd3 clo-691f86cbc90f0cd3.wasm sha256:dc7ba3776f155ca635bf98d50ec6c2a3ab56eca0b2f98c18e1298de29f3b7da2 470 kind=1 cid=clo-691f86cbc90f0cd3 capc=1 argc=1 arity=66
 leaf clo-691f86cbc90f0cd3 0 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

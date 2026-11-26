@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2609f2c815e0346e
+source vendor/eve/src/eve/deftype_proto.cljc
+span sha256:0b8f33e9e965aaf70c45b155de5da9c34f3fb8ac7a424daa4fd52c9d5b1efb71 2445
+module clo-2609f2c815e0346e clo-2609f2c815e0346e.wasm sha256:0b655bcfc7663e2d72943801dcd42360ebafbc2c3ba1dfc5e5a63642214a9b86 612 kind=1 cid=clo-2609f2c815e0346e capc=2 argc=1 arity=67
+leaf clo-2609f2c815e0346e 0 "nth"
+leaf clo-2609f2c815e0346e 1 "eve.deftype-proto/jvm-rewrite-set!-forms"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

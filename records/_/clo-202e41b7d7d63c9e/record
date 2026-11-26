@@ -1,0 +1,8 @@
+vs-record 1
+name clo-202e41b7d7d63c9e
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module clo-202e41b7d7d63c9e clo-202e41b7d7d63c9e.wasm sha256:23236a2d3aee5b5a4e6009667470594a732b3b4d3d645b2100fdc81fe5f7deba 488 kind=1 cid=clo-202e41b7d7d63c9e capc=1 argc=1 arity=66
+leaf clo-202e41b7d7d63c9e 0 "java.util.AbstractSet/-remove!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

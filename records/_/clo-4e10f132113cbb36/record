@@ -2,8 +2,7 @@ vs-record 1
 name clo-4e10f132113cbb36
 source src/vs/net/bytes.vs
 span sha256:15e2b0cac0bc558e89a7f39ede7d616731492b6a3b7aa2cf9c33ba74af39a507 358
-order 1010954
-module clo-4e10f132113cbb36 clo-4e10f132113cbb36.wasm sha256:5ddd6127304d9c81c0c4d5b2f7002e13215b0769b3f38169d940e32e25d05b04 346 kind=1 cid=clo-4e10f132113cbb36 capc=0 argc=1 arity=65
+module clo-4e10f132113cbb36 clo-4e10f132113cbb36.wasm sha256:f3805bb09cbffcef1c21472ee11d9015766d98e2a8d7b06dad0912ca106f92de 444 kind=1 cid=clo-4e10f132113cbb36 capc=0 argc=1 arity=65
 leaf clo-4e10f132113cbb36 0 "vs.core/rt-byte"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

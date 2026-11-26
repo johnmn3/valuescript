@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/write-typetab!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:364a39521a1dcc325c6ca4a64c53c23fa9b42ca4b621fab9b62c730fd9b18b9d 583
-module meta meta.wasm sha256:46cab41f9dc16238aec077649b87c4f5e179de801a399bfd9a4fb7a3bf4efe71 732 kind=0
-module fn fn.wasm sha256:697dc4ec2b639c9cd46cbe4f539e9d3f98b3fe30e3763b82fd2784cd63796d21 3837 kind=1 arity=66
+module meta meta.wasm sha256:3ca08738aad41d8b2fc61a9ec26489906f6d75210bc885e6633e0eb1b942e03e 810 kind=0
+module fn fn.wasm sha256:806dd022efa05ddb40b82f682d1851d44a270bd1a9b88fb067e3a81f3a1fdf3e 4133 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/write-typetab!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,31 +52,31 @@ leaf fn 28 "vs.core/num-inc"
 leaf fn 29 "alength"
 leaf fn 30 "vs.core/num-ulong"
 leaf fn 31 "wBytes"
-leaf fn 32 "eve.flat.chunk/fp-cell"
+leaf fn 32 "vs.core/num-long"
 leaf fn 33 "wI64"
 leaf fn 34 "\x02:name"
 leaf fn 35 "\x02:class"
 leaf fn 36 "\x02:sym"
-leaf fn 37 "vs.core/num-long"
-leaf fn 38 "nth"
-leaf fn 39 "\x02:prim"
-leaf fn 40 "vs.core/num-equals"
-leaf fn 41 "\x02:ref"
-leaf fn 42 "\x02:ser"
-leaf fn 43 "java.lang.IllegalArgumentException"
-leaf fn 44 "No matching clause: "
-leaf fn 45 "cons"
-leaf fn 46 "seq-rest"
-leaf fn 47 "vs.interop/java-str"
-leaf fn 48 "vs.core/prog-h-throwable"
-leaf fn 49 "throw-error"
-leaf fn 50 "wU8"
-leaf fn 51 "next"
+leaf fn 37 "nth"
+leaf fn 38 "\x02:prim"
+leaf fn 39 "vs.core/num-equals"
+leaf fn 40 "\x02:ref"
+leaf fn 41 "\x02:ser"
+leaf fn 42 "java.lang.IllegalArgumentException"
+leaf fn 43 "No matching clause: "
+leaf fn 44 "cons"
+leaf fn 45 "seq-rest"
+leaf fn 46 "vs.interop/java-str"
+leaf fn 47 "vs.core/prog-h-throwable"
+leaf fn 48 "throw-error"
+leaf fn 49 "wU8"
+leaf fn 50 "next"
 inline eve.encoding/utf8-bytes
 inline eve.flat-io/buf-bytes
 inline eve.flat-io/buf-i64
 inline eve.flat-io/buf-u8
 inline eve.flat-io/buf-varint
 inline eve.flat.chunk/byte-len
+inline eve.flat.chunk/fp-cell
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

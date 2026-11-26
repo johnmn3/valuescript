@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/write-u16!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:0fbe21f702477eb72a0c4f4a75932527fae5a6f8f7328b04c1beba31c60238a6 163
-module meta meta.wasm sha256:fa72a18f6bfbd5c15bc6ecae040b5d3416291cc4bef1eaa096566c0566cb1faf 691 kind=0
-module fn fn.wasm sha256:6772ef06a3d71e37e0a35b1b619d370f5823ad90edc66a3b27b6fc118b0aaa21 3217 kind=1 arity=68
+module meta meta.wasm sha256:6c335d67c61321c2dfbd7c35a1350d0de4bb11d0abdc9905314eeaf3595ed14e 769 kind=0
+module fn fn.wasm sha256:bcdbaca5ba2c55467459c9db61f6d7394a6916775216d34f5a8ca2dcb7f0fb24 3450 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-u16!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 5 "eve.deftype-proto.alloc/-sio-write-u16!"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "mmap/i32"
 inline eve.slab-io/addr
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

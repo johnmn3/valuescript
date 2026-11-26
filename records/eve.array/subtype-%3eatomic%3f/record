@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/subtype->atomic?
 source vendor/eve/src/eve/array.cljc
 span sha256:a9828a89ae9cef6fb7ea21149c44eb6d537c882b3fb03e16cd78dc9b092e2cbb 164
-module meta meta.wasm sha256:347f42bd01627a626825553c83e7a5519200c9561e39c4b7ea7d6c74bd0bf5e7 786 kind=0
-module fn fn.wasm sha256:3c4d38cbc680eb1ce692d1ff3554038a72988a6b6364b77d05b6f5415fb001c7 528 kind=1 arity=65
+module meta meta.wasm sha256:6ede935b84580f9d6446235b5e2f692726f8edc7f2e9b5d0831dd45fbaed685e 864 kind=0
+module fn fn.wasm sha256:856b4fc8d6f07394e9c46e059d88bbe0eb64f767628aead9b63230eca3bfb20d 626 kind=1 arity=65
 leaf meta 0 "eve.array/subtype->atomic?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,4 +24,4 @@ leaf fn 0 "vs.core/num-int"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-not-equals"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

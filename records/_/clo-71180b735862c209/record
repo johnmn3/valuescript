@@ -1,0 +1,10 @@
+vs-record 1
+name clo-71180b735862c209
+source vendor/eve/adapters/crypto/portable/src/eve/net/edwards.cljc
+span sha256:1b61c763fe8ec68ff186000358a81049a10a3fbbcf808b612b49319c95f4e73a 4443
+module clo-71180b735862c209 clo-71180b735862c209.wasm sha256:d5d4a4aa31d421c162d7781d5cfe2e6dd29c14b4742b18f7be3fd2fdfdb68633 1390 kind=1 cid=clo-71180b735862c209 capc=3 argc=2 arity=69
+leaf clo-71180b735862c209 0 "vs.core/rt-lng-bits"
+leaf clo-71180b735862c209 1 "vs.core/num-equals"
+leaf clo-71180b735862c209 2 "vs.core/num-dec"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

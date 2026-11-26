@@ -1,0 +1,24 @@
+vs-record 1
+name clo-cab1b1951b792165
+source vendor/eve/src/eve/guard.clj
+span sha256:7004ee7152676721ec2972ffbdbbd32227b7968ac788b3613f1d67f8797b76d2 1609
+module clo-cab1b1951b792165 clo-cab1b1951b792165.wasm sha256:b14e29a4236777985e0df133bb6d05ee8e1afacf426f5c4e915764641cbafc4f 1723 kind=1 cid=clo-cab1b1951b792165 capc=0 argc=1 arity=65
+leaf clo-cab1b1951b792165 0 "\x02:v"
+leaf clo-cab1b1951b792165 1 "vs.core/prog-h-raw-get"
+leaf clo-cab1b1951b792165 2 "\x02:cell"
+leaf clo-cab1b1951b792165 3 "\x02:vs-lay--536323654"
+leaf clo-cab1b1951b792165 4 "vs.core/rt-slot-ref"
+leaf clo-cab1b1951b792165 5 "\x02:open?"
+leaf clo-cab1b1951b792165 6 "vs.core/rt-field"
+leaf clo-cab1b1951b792165 7 "deref"
+leaf clo-cab1b1951b792165 8 "\x02:parent"
+leaf clo-cab1b1951b792165 9 "eve.guard: lazy eve value used after its guard extent closed (materialize it inside the extent)"
+leaf clo-cab1b1951b792165 10 "\x02:eve.guard/closed"
+leaf clo-cab1b1951b792165 11 "zipmap"
+leaf clo-cab1b1951b792165 12 "ex-info"
+leaf clo-cab1b1951b792165 13 "throw-error"
+leaf clo-cab1b1951b792165 14 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf clo-cab1b1951b792165 15 "lookup-value"
+leaf clo-cab1b1951b792165 16 "vs.core/rt-ptab-call1"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,11 @@
+vs-record 1
+name clo-cff45180c9e171f1
+source vendor/eve/src/eve/hamt_batch.cljc
+span sha256:64173f01a8c9b49a78600e5862d08caeddf3e8b09be4e4abfb82d2a2bac529c8 949
+module clo-cff45180c9e171f1 clo-cff45180c9e171f1.wasm sha256:00f9c9141dce3987fede29b4f7eecef27c886cdb1b213d2a33425b464c5894d5 1404 kind=1 cid=clo-cff45180c9e171f1 capc=1 argc=1 arity=66
+leaf clo-cff45180c9e171f1 0 "first"
+leaf clo-cff45180c9e171f1 1 "vs.core/num-long"
+leaf clo-cff45180c9e171f1 2 "vs.core/rt-lng-bits"
+leaf clo-cff45180c9e171f1 3 "vs.core/num-ulong"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

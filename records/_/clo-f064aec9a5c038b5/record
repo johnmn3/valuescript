@@ -1,0 +1,9 @@
+vs-record 1
+name clo-f064aec9a5c038b5
+source src/clojure/lang/APersistentMap.vs
+span sha256:d0583b6c6b4860321019d517d92091dd00f55753240f0483a59db78a8f785bfc 1463
+module clo-f064aec9a5c038b5 clo-f064aec9a5c038b5.wasm sha256:1f7469a11213060f5d86818dc6c4ba608c54312d818186a74ad66cbca849ad45 486 kind=1 cid=clo-f064aec9a5c038b5 capc=1 argc=1 arity=66
+leaf clo-f064aec9a5c038b5 0 "second"
+leaf clo-f064aec9a5c038b5 1 "values-equal"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

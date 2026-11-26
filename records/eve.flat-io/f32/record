@@ -1,19 +1,20 @@
 vs-record 1
 name eve.flat-io/f32
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:f4edf15e5a789d6041240b439a129b8d194e9a5c77a7954b50ee595995084b73 2428
-order 1004676
-module fn fn.wasm sha256:1ae1ff8bfd280d587b7e06b06db10957dfdb09ea095f57ec16ecfead626350d7 7930 kind=1 arity=66
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-int"
-leaf fn 2 "aget"
-leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "vs.core/num-add"
-leaf fn 8 "vs.core/num-uint"
-leaf fn 9 "java.lang.Float/intBitsToFloat"
-leaf fn 10 "vs.core/num-double"
+span sha256:974dea68d63fc4b64d7de584ad9c0bee9542c7aaca7cd3ae5021f9d163209153 2565
+order 1000000
+module fn fn.wasm sha256:44e293e2e3f8c10ec28c11bf04ba3bba81acfbdac4064401324dd0662ac3dbf0 9130 kind=1 arity=66
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-int"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-uint"
+leaf fn 10 "java.lang.Float/intBitsToFloat"
+leaf fn 11 "vs.core/num-double"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/new-path
 source vendor/eve/src/eve/vec.cljc
 span sha256:c7e66d643a80cf277ff2e985ffcc7eba4462b73d233917ab3b00c99e59a6a777 212
-module meta meta.wasm sha256:9d7fb7fab271e7eef47143395029a39ef6d31af8c5291b496b064feb18b56c38 737 kind=0
-module fn fn.wasm sha256:154b5f0a8824b5d4e1a7db539d2349674bdd36282907a8339dc2a3d0f1a0e7d7 8399 kind=1 arity=67
+module meta meta.wasm sha256:0afeec7ee959c238e0ab5a55696dcacc893fe94f562a1a4cc1cb1e8d8423e473 815 kind=0
+module fn fn.wasm sha256:62984e62714fe8d8099f51d8e204c217298f8c31d3f47b7e7adbdf6f32f25291 8542 kind=1 arity=67
 leaf meta 0 "eve.vec/new-path"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,5 +47,5 @@ leaf fn 22 "eve.vec/new-path"
 leaf fn 23 "vs.core/num-zero?"
 inline eve.vec/alloc-node!
 inline eve.vec/node-set!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,28 +2,29 @@ vs-record 1
 name java.nio.charset.Charset/isSupported
 source src/java/nio/charset/Charset.vs
 span sha256:3d819d7b23bbf607d32390957fb8d8816332ffdbf227d19f059972299bf949d5 49
-order 1007485
-module fn fn.wasm sha256:5a55acac45678b62701dc8cb6ab619df1c6f238b9fedb0f01b873601883b72c8 3050 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:ef777b5f11383fa6766a4827cd9e76eefa981900abda2bb19ffb0d2f8b70e57b 3182 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "count"
 leaf fn 2 "greater-than"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "get"
-leaf fn 7 "charCodeAt"
-leaf fn 8 "vs.interop/invoke"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-or-equal"
-leaf fn 11 "java.nio.charset.Charset/-by-alias"
-leaf fn 12 "lookup-value"
-leaf fn 13 "clojure.string/lower-case"
-leaf fn 14 "str"
-leaf fn 15 "java.nio.charset.IllegalCharsetNameException"
-leaf fn 16 "\x02:message"
-leaf fn 17 "\x02:cause"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "throw-error"
+leaf fn 3 "vs.core/rt-scope-open-mark"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.core/rt-map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "get"
+leaf fn 8 "charCodeAt"
+leaf fn 9 "vs.interop/invoke"
+leaf fn 10 "greater-or-equal"
+leaf fn 11 "less-or-equal"
+leaf fn 12 "java.nio.charset.Charset/-by-alias"
+leaf fn 13 "lookup-value"
+leaf fn 14 "clojure.string/lower-case"
+leaf fn 15 "str"
+leaf fn 16 "java.nio.charset.IllegalCharsetNameException"
+leaf fn 17 "\x02:message"
+leaf fn 18 "\x02:cause"
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

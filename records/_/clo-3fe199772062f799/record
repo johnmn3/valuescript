@@ -1,0 +1,21 @@
+vs-record 1
+name clo-3fe199772062f799
+source src/java/util/TimeZone.vs
+span sha256:31a585b335fd33e09645021f0f09a56fe6896e40fd3d270b6344236cba722291 272
+module clo-3fe199772062f799 clo-3fe199772062f799.wasm sha256:ea84ca0f1ce8969b605c873d0758f59ab6d83dfdd3f70b5c67bd165941e379aa 1250 kind=1 cid=clo-3fe199772062f799 capc=1 argc=1 arity=66
+leaf clo-3fe199772062f799 0 "string?"
+leaf clo-3fe199772062f799 1 "\x02:id"
+leaf clo-3fe199772062f799 2 "get"
+leaf clo-3fe199772062f799 3 "java.util.TimeZone/-zones"
+leaf clo-3fe199772062f799 4 "lookup-value"
+leaf clo-3fe199772062f799 5 "java.util.TimeZone/-fixed"
+leaf clo-3fe199772062f799 6 "java.util.TimeZone/-custom-offset"
+leaf clo-3fe199772062f799 7 "GMT"
+leaf clo-3fe199772062f799 8 "\x02:raw"
+leaf clo-3fe199772062f799 9 "\x02:dst"
+leaf clo-3fe199772062f799 10 "\x02:rule"
+leaf clo-3fe199772062f799 11 "\x02:names"
+leaf clo-3fe199772062f799 12 "vs.core/rt-kvmap-own"
+leaf clo-3fe199772062f799 13 "values-equal"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

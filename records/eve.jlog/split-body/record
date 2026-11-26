@@ -1,0 +1,43 @@
+vs-record 1
+name eve.jlog/split-body
+source vendor/eve/src/eve/jlog.cljc
+span sha256:46ee224b94ef3d36cdb2399ba4bbe15622eeb7c8a2aa50bafc33ede1bd9af434 606
+module meta meta.wasm sha256:f58dce1901de9697d2dedf0cd4c43b2d090d199a9142a3eb8521b259011daddc 970 kind=0
+module fn fn.wasm sha256:212d3e8708b027229f8436cbe717a705c1c15fea0f17369532e4e9ec65d334cb 1259 kind=1 arity=66
+leaf meta 0 "eve.jlog/split-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01split-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "BODY in CNT parts of at most REC_MAX_BODY bytes each, in order (the last ones empty when it is shorter)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01body"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01bytes"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01cnt"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "identity"
+leaf fn 2 "eve.jlog/REC_MAX_BODY"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "eve.jlog: a record body past its reserved run"
+leaf fn 7 "\x02:len"
+leaf fn 8 "\x02:parts"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "ex-info"
+leaf fn 11 "throw-error"
+leaf fn 12 "clo-c466490ce849a147"
+leaf fn 13 "range"
+leaf fn 14 "mapv"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

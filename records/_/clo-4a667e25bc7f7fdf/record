@@ -1,0 +1,10 @@
+vs-record 1
+name clo-4a667e25bc7f7fdf
+source vendor/eve/src/eve/deftype_proto/macros.cljc
+span sha256:e651a51ca8c865b9b287ea799102103858d2801355b01ddd460d828728f5f1b5 13911
+module clo-4a667e25bc7f7fdf clo-4a667e25bc7f7fdf.wasm sha256:c6e0219a40d583b160161dc7299cbc52cadbf81e844d03af254207dcc3c3ace1 462 kind=1 cid=clo-4a667e25bc7f7fdf capc=0 argc=1 arity=65
+leaf clo-4a667e25bc7f7fdf 0 "\x02:name"
+leaf clo-4a667e25bc7f7fdf 1 "get"
+leaf clo-4a667e25bc7f7fdf 2 "symbol"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

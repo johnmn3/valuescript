@@ -1,0 +1,10 @@
+vs-record 1
+name clo-2741fe664d0474e9
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-2741fe664d0474e9 clo-2741fe664d0474e9.wasm sha256:be6a0ce400bc4928c17f17250b4127dc9365e5ad1d5b52c8dd43da8ff7278c18 533 kind=1 cid=clo-2741fe664d0474e9 capc=2 argc=1 arity=67
+leaf clo-2741fe664d0474e9 0 "-rep"
+leaf clo-2741fe664d0474e9 1 "get"
+leaf clo-2741fe664d0474e9 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

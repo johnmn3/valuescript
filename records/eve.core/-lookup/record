@@ -1,0 +1,15 @@
+vs-record 1
+name eve.core/-lookup
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:2da0ea00b4596aa44a8028a38682cf4c7f466b44f1a28833cae86e21b6c769cf 53
+order 1000000
+module fn fn.wasm sha256:1ba7f687e6744ab39295312cad8c3c35b75a07533aa96fa9a06cfd884f91ee80 568 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:448321a325be0a9d510eba4e0e92ae416b7b20018a250a19b152bf19bc1e9a0f 605 kind=1 arity=67
+leaf fn 0 "eve.core/ILookup--vs-t--lookup"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-fn"
+leaf fn.1 0 "eve.core/ILookup--vs-t--lookup"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.core/rt-ptab-fn"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

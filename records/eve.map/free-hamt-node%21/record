@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/free-hamt-node!
 source vendor/eve/src/eve/map.cljc
 span sha256:0e43c67957d1b2c4872e19d350c3310a958fb87c5b86e84def437bb3ab5860d8 823
-module meta meta.wasm sha256:8f2c8e554ab11012a2c1528c91085465d1654c3e5c711765f45b2a2444584202 831 kind=0
-module fn fn.wasm sha256:b38264bab8a1877d4764c86fb55731f7c76d971120467c3559dea4c77cda5f1f 10282 kind=1 arity=66
+module meta meta.wasm sha256:4b94076e38c42727d663a8285477794d3fdc37d73a7ecaeb1c91173aa68d7929 909 kind=0
+module fn fn.wasm sha256:c467a184ffc121813c8df088dcb71164d709ec2613724f718e07e5b8c2935387 10449 kind=1 arity=66
 leaf meta 0 "eve.map/free-hamt-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,4 +57,4 @@ inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

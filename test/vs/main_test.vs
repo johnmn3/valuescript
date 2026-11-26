@@ -181,19 +181,13 @@
                                    "(def d 1)\n(defn e ([x & ys] ys))\n(defn f [x&y] \"[a & b]\")\n"))))))
 
 (deftest the-wait
-  (testing "a verb whose work is a host the front launches is parsed, then waits on its §5a group (exit 69)"
-    (doseq [argv [["edit" fx] []]]
-      (let [p (main/plan ctx argv)]
-        (is (= 69 (:exit p)) (pr-str argv))
-        (is (str/includes? (:err p) "§5a group") (pr-str argv))
-        (is (nil? (:do p)) (pr-str argv)))))
-  (is (str/includes? (:err (main/plan ctx [])) "§5a group 6"))
-  (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"])))))
+  (testing "no verb in vs.main waits on §5a anymore; test pattern parsing holds"
+    (is (= ["cli_test"] (:patterns (main/plan ctx ["test" "-v" "cli_test"]))))))
 
 (deftest the-work
   (testing "the verbs groups 3 and 4 port are planned as work (vs.main.run/execute), not waited on"
-    (doseq [[argv w] [[["run" fx] :run] [["mesh" fx] :mesh] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
-                      [["inspect" "--port" "8000"] :inspect]
+    (doseq [[argv w] [[[] :repl] [["run" fx] :run] [["mesh" fx] :mesh] [["count" fx] :count] [["eval" fx] :eval] [[fx "a"] :run]
+                      [["edit" fx] :edit] [["inspect" "--port" "8000"] :inspect]
                       [["compile" fx "--aot"] :compile] [["compile" fx "--print-sources"] :print-sources]
                       [["-e" "1"] :eval-form] [["src" "f.vs"] :src] [["dwarf" fx] :dwarf] [["detranspile" fx] :detranspile]
                       [["-M" fx] :clj] [["-M" "-e" "1"] :clj] [["-M" "-"] :clj]
@@ -297,7 +291,9 @@
       (is (= ["/src/vs/mmap.vs" "/src/vs/thread.vs" "/vendor/eve/adapters/core/vs/src/eve/host.vs"]
              (take 3 (c/default-libs cctx deps))))
       (is (= "/src/vs/eve_disk.vs" (last (c/default-libs cctx deps))))
-      (is (= 19 (count (c/default-libs cctx deps))))
+      ;; 21: the bash's default_libs on this fixture, re-read 2026-11-25 after eve's re-vendor (97093d7f30) put
+      ;; eve/fsync.cljc and eve/fast_proto.cljc on vs.eve-disk's chain (19 before it)
+      (is (= 21 (count (c/default-libs cctx deps))))
       (is (= ["N" "R vs.eve-disk" "M getName" (str "F java" ".io.File") "S Long parseLong"]
              (j/java-scan (fs/read-text deps))))
       (is (= ["/src/vs/interop.vs" "/src/java/io/IOException.vs" "/src/java/io/File.vs" "/src/java/lang/Character.vs"

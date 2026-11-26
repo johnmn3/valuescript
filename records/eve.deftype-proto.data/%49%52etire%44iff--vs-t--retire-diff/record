@@ -2,12 +2,12 @@ vs-record 1
 name eve.deftype-proto.data/IRetireDiff--vs-t--retire-diff
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:d8cbb014155aaa45b05be2c2ce3a8d9507f18e75f9613595a10d6be2d1167ca2 642
-order 4
-module value value.wasm sha256:ba91b2540f510e36a0e53cd62e7fd7dcce00e55e961e1b80b140915fc8b9daeb 436 kind=2
-module meta meta.wasm sha256:89b7eb0c1dfbb42bbf4981a5d14b70c88e25224e9b612896ed228b9945aedec7 440 kind=0
-module meta.1 meta.1.wasm sha256:58df675cc5e948def284457d402dcc5122f276f30206f8b1593e8301182abdb2 513 kind=0
-module meta.2 meta.2.wasm sha256:a9663c9648d1d832a7880808686c8ccfb68b0b8ecb1bc5ecc390050209a5c486 502 kind=0
-module meta.3 meta.3.wasm sha256:06cdc7e8953e23672a3f4b3ea4719fc2701ff59a9f0c8f9bc1462a9774ef37c6 688 kind=0
+order 1
+module value value.wasm sha256:eb9010e9834086e82f84f6d62a9fd4eda4904f7aeca31b3640d9e3eec0011d21 514 kind=2
+module meta meta.wasm sha256:9e6c49e7191d49e8bb1f052a60dbbd37bcfa531d4685aea2a365d88d46d2cef3 518 kind=0
+module meta.1 meta.1.wasm sha256:cc91fd424a5ce0f8104d137d81819784b3a8d9176fe7c4e172774c0aa1ea11a2 615 kind=0
+module meta.2 meta.2.wasm sha256:db03b311470ce46d7fb61f1028bb1ebab6c3c623f574dd72df4c7de706554aee 580 kind=0
+module meta.3 meta.3.wasm sha256:880500d70ae7096608a7838804ba0fe8e2afeae8e32aa82a97063480c02929c8 767 kind=0
 leaf value 0 "eve.deftype-proto.data/IRetireDiff--vs-t--retire-diff"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -37,5 +37,5 @@ leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "list"
 leaf meta.3 12 "merge"
 leaf meta.3 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

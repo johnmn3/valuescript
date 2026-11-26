@@ -1,0 +1,40 @@
+vs-record 1
+name eve.fast-proto/fast-satisfies?
+source vendor/eve/src/eve/fast_proto.cljc
+span sha256:5400c91a0f6f391ced7f5668a5cfe8bc724e607a4db7fa225f0867a7b5586cee 706
+module meta meta.wasm sha256:03762cd465fead4f3f7e9439402df9b5a633e6db329675e89402feef7237e18a 458 kind=0
+module meta.1 meta.1.wasm sha256:119b75518c87a40a41ce46952b18649acc68aed02e412d487f169541961d26f2 1380 kind=0
+module meta.2 meta.2.wasm sha256:03762cd465fead4f3f7e9439402df9b5a633e6db329675e89402feef7237e18a 458 kind=0
+module meta.3 meta.3.wasm sha256:7b47103580e2f3580bd3d15f6b93df495f11b48dcd74834bcb235fa5cbf85a98 465 kind=0
+module fn fn.wasm sha256:d3ec07de7f86d1b36a1817f6c234541c07461445a7309d61e9b139a7fe755820 763 kind=1 arity=68
+leaf meta 0 "eve.fast-proto/fast-satisfies?"
+leaf meta 1 "make-fn-value"
+leaf meta.1 0 "eve.fast-proto/fast-satisfies?"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.fast-proto"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01fast-satisfies?"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01p"
+leaf meta.1 10 "\x01x"
+leaf meta.1 11 "list"
+leaf meta.1 12 "\x02:doc"
+leaf meta.1 13 "True when x satisfies protocol p \xe2\x80\x94 satisfies?'s answer, without its cost on a miss (see the ns\x0a   docstring). A macro for one host's sake: under the ClojureScript compiler (whose expansion env\x0a   carries :ns) it expands to cljs.core/satisfies? at the call site, where the protocol must be the\x0a   literal symbol satisfies? itself requires; on every other host it expands to the runtime fn\x0a   fast-satisfies?-impl, which takes the protocol's value. The protocol argument is therefore a\x0a   literal protocol symbol at every call site, exactly as with satisfies?."
+leaf meta.1 14 "zipmap"
+leaf meta.1 15 "merge"
+leaf meta.1 16 "\x02:macro"
+leaf meta.1 17 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "eve.fast-proto/fast-satisfies?"
+leaf meta.2 1 "make-fn-value"
+leaf meta.3 0 "eve.fast-proto/fast-satisfies?"
+leaf meta.3 1 "vs.core/rt-var-of-fn"
+leaf fn 0 "\x02:ns"
+leaf fn 1 "get"
+leaf fn 2 "\x01cljs.core\x00satisfies?"
+leaf fn 3 "list"
+leaf fn 4 "\x01eve.fast-proto\x00fast-satisfies?-impl"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

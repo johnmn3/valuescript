@@ -2,11 +2,11 @@ vs-record 1
 name java.lang.Character/codePointAt
 source src/java/lang/Character.vs
 span sha256:3ae8d223372ce2c4d9f662a02837230e497e3ee74c024c0c7528fbbc9f009e18 173
-order 1006999
-module fn fn.wasm sha256:cf429c78d6f6a5ff7e0385d2cc38725a45ac7e60d3cc2f4cd9fb4c1b0e4cb738 401 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:166392e8dfe967e26088f239bcb6a8487d90437ccd38b264f99f9749faeb413a 526 kind=1 arity=66
 leaf fn 0 "toCharArray"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "nth"
 leaf fn 3 "int"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

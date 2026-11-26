@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/now-ms
 source vendor/eve/src/eve/atom.cljc
-span sha256:487490a39850e0be8c5d0a8de1d3e9b394fc66f8905b2596fae1a9af38d783db 375
-module meta meta.wasm sha256:f7f586feec147893c7e1dce2188f24652cac06b416a49a960dcf81ffb88d706d 669 kind=0
-module fn fn.wasm sha256:7894001800a5fdf08bc4a624390d1a65754ea5c764f9f66538e689dc47caaa54 353 kind=1 arity=64
+span sha256:b98181caa838da39c4c5bfb8f9c5b29ddd314a3ef8a71baf2e79b1386c6e82df 362
+module meta meta.wasm sha256:de6148feb7ad1096ab6bb365cb113f86506f196751d0e14fe921239a6eb50c84 748 kind=0
+module fn fn.wasm sha256:ae326aa592a55fe929aa82b4474dcbaf7236e8180f5354da82e022c9fd1df2fc 431 kind=1 arity=64
 leaf meta 0 "eve.atom/now-ms"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 inline eve.process/now-ms
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/key-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:b1cce125e1b6a10a01f27ddff0d06b21d2d2cda5035042d3bb42fadb920ae211 156
-module meta meta.wasm sha256:2a469fdab1c29a79e93fa3d6a29bfe13c64f0e8c0046d3aff0b0ebc004ef97d9 922 kind=0
-module fn fn.wasm sha256:a93fcd52b95097cfe023542914ec3f31972876eba4887c95f25662379e03516f 357 kind=1 arity=65
+module meta meta.wasm sha256:dbcf4d20c6f6c59390dfa1a7112b58a3e7d5a58160c0cdb9a56b18355853e61f 1000 kind=0
+module fn fn.wasm sha256:04f7de6547e886fca9dd7624f071d47c88b6b96a2112a6fc45de14aabfed250f 455 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/key-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
 inline eve.codec/encode-key
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

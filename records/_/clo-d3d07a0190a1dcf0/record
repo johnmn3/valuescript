@@ -2,7 +2,6 @@ vs-record 1
 name clo-d3d07a0190a1dcf0
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-order 14
 module clo-d3d07a0190a1dcf0 clo-d3d07a0190a1dcf0.wasm sha256:252afe9956f86981ae78d35ee26ff54525354fcf86f758584e34cf4f20a9dd59 655 kind=1 cid=clo-d3d07a0190a1dcf0 capc=0 argc=1 arity=65
 leaf clo-d3d07a0190a1dcf0 0 "java.util.AbstractMap/-clear"
 leaf clo-d3d07a0190a1dcf0 1 "make-fn-value"
@@ -13,4 +12,4 @@ leaf clo-d3d07a0190a1dcf0 5 "\x02:state"
 leaf clo-d3d07a0190a1dcf0 6 "get"
 leaf clo-d3d07a0190a1dcf0 7 "vs.core/prog-h-state-swap-stmt2"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

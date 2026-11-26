@@ -2,9 +2,9 @@ vs-record 1
 name eve.array/wait!
 source vendor/eve/src/eve/array.cljc
 span sha256:bc7391079d550e1eff5942b0f04ef382d0529728c756b3dde9cee1e74aa82f92 429
-module meta meta.wasm sha256:67082be8a99fd6e6b2665ed17421080a9c42a86bea205ede32d76388e65e61a9 922 kind=0
-module fn fn.wasm sha256:b4a7a39fca3fe75b1871a2aa52557032ad3d84605a9785984200137326d3d53c 394 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:8a62cf1e0f0bde1ff126ecf29fd747b5f616abd74595131de1d6170f9a297db2 2940 kind=1 arity=68
+module meta meta.wasm sha256:ed98ff0662dff563cd96df1af894040990072c6827bf0c4a5b3bb33fc6611407 1000 kind=0
+module fn fn.wasm sha256:960e49e002e7e749e411d53d73da35dba56ef908efe826e5820a0b98bffcc124 554 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:2972323c0209987cad0cd7c5cd7548bc4d9a1f8c145fadd9c0d792a8b29a0c34 3165 kind=1 arity=68
 leaf meta 0 "eve.array/wait!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -66,5 +66,5 @@ inline eve.array/bounds-check!
 inline eve.array/element-region
 inline eve.array/require-int32!
 inline eve.mem/-wait-i32!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

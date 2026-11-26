@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.StrictMath/-signed
+source src/java/lang/StrictMath.vs
+span sha256:dc01226c420ddc9167deeae06ebe39e5f78ac65ea40f780f6e881f0e3307073f 134
+order 1000000
+module fn fn.wasm sha256:cf63bd7e9ef588b38e94d21a1dfedd5f04292e110f7b0cf46612b1949e246f8e 708 kind=1 arity=66
+leaf fn 0 "values-equal"
+leaf fn 1 "java.lang.StrictMath/-nz"
+leaf fn 2 "lookup-value"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

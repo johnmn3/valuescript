@@ -1,0 +1,18 @@
+vs-record 1
+name clo-6015b4a939228de0
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-6015b4a939228de0 clo-6015b4a939228de0.wasm sha256:1cea57f843dfdf8c0660d77ad9b936d36ea75235c9bdf8eca357b6efb6d870c3 1313 kind=1 cid=clo-6015b4a939228de0 capc=0 argc=2 arity=66
+leaf clo-6015b4a939228de0 0 "\x02:vs-lay--96311099"
+leaf clo-6015b4a939228de0 1 "vs.core/rt-slot-ref"
+leaf clo-6015b4a939228de0 2 "\x02:schema"
+leaf clo-6015b4a939228de0 3 "vs.core/rt-field"
+leaf clo-6015b4a939228de0 4 "\x02:sio"
+leaf clo-6015b4a939228de0 5 "\x02:slab-off"
+leaf clo-6015b4a939228de0 6 "\x02:data-off"
+leaf clo-6015b4a939228de0 7 "eve.obj.impl/Obj--vs-shape"
+leaf clo-6015b4a939228de0 8 "lookup-value"
+leaf clo-6015b4a939228de0 9 "vs.core/rt-struct-alloc-t"
+leaf clo-6015b4a939228de0 10 "vs.core/rt-struct-set-mut"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

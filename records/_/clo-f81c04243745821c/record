@@ -1,0 +1,17 @@
+vs-record 1
+name clo-f81c04243745821c
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8c3fab8ebc206029c288e1d678f96da35d3e21c8513fbd7852e72021ba34811d 578
+module clo-f81c04243745821c clo-f81c04243745821c.wasm sha256:5cdc2222fe62b28ad87bc7c173e03a135d6320a9b1492a72c4784b543b9be043 1143 kind=1 cid=clo-f81c04243745821c capc=0 argc=2 arity=66
+leaf clo-f81c04243745821c 0 "\x02:vs-lay--885134282"
+leaf clo-f81c04243745821c 1 "vs.core/rt-slot-ref"
+leaf clo-f81c04243745821c 2 "\x02:v"
+leaf clo-f81c04243745821c 3 "vs.core/rt-field"
+leaf clo-f81c04243745821c 4 "\x02:start"
+leaf clo-f81c04243745821c 5 "\x02:end"
+leaf clo-f81c04243745821c 6 "eve.core/Subvec--vs-shape"
+leaf clo-f81c04243745821c 7 "lookup-value"
+leaf clo-f81c04243745821c 8 "vs.core/rt-struct-alloc-t"
+leaf clo-f81c04243745821c 9 "vs.core/rt-struct-set-mut"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

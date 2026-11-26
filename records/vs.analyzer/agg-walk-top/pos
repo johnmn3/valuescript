@@ -30,9 +30,9 @@ b0+1045 2 12 19 12 38
 b0+1055 2 10 17 12 39
 b0+1056 2 3 5 30 61
 b0+1058 2 13 60 13 74
-b0+1090 2 -41 18 -41 56 vs.analyzer/agg-join-defs
-b0+1092 2 -21 5 -21 21
-b0+1124 2 -41 18 -41 56 vs.analyzer/agg-join-defs
+b0+1090 2 -20 13 -20 34 vs.analyzer/agg-join-defs
+b0+1092 2 13 75 13 89
+b0+1124 2 -20 13 -20 34 vs.analyzer/agg-join-defs
 b0+1626 2 13 30 13 107 vs.analyzer/agg-join-defs
 b0+1628 2 13 91 13 106
 b0+1660 2 13 30 13 107 vs.analyzer/agg-join-defs

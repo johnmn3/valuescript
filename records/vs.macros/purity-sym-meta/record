@@ -2,14 +2,16 @@ vs-record 1
 name vs.macros/purity-sym-meta
 source src/vs/macros.vs
 span sha256:901985ce9e6c767089365c2668da6135e653cb927704901e27729c7e1a6a4b9d 266
-module fn fn.wasm sha256:a48529ebdcb1cd4e37ee21bf16303c0722632fc4593493141d8b9db0cdf015ed 2851 kind=1
-leaf fn 0 "vs.reader-host/symMeta"
-leaf fn 1 "vs.macros/-strict-eq"
-leaf fn 2 ""
-leaf fn 3 "pure"
-leaf fn 4 "aget"
-leaf fn 5 "impure"
+module fn fn.wasm sha256:b77bc0784e9d9fbe489b386623f6e745647e092411f08e03d3da592fdcefb8f6 3481 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.reader-host/symMeta"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 ""
+leaf fn 4 "pure"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "aget"
+leaf fn 7 "impure"
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
 layout value
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907 cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

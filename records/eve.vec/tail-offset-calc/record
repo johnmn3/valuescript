@@ -2,8 +2,8 @@ vs-record 1
 name eve.vec/tail-offset-calc
 source vendor/eve/src/eve/vec.cljc
 span sha256:102cc07292c9586ac7f969d5b16b29175efe1aa617077211dff455e6598bb12b 141
-module meta meta.wasm sha256:35d366bfebe4f1cedf140fc73960b921572dbaa7321e8117376ded46ac07ebf0 705 kind=0
-module fn fn.wasm sha256:acf53277aa667d7a6db6ee4b74087f1af1629f58e2c6189d986e5229f616a5ce 1835 kind=1 arity=65
+module meta meta.wasm sha256:5c467616de92c0016851fd39adeabad6b3e15e59a7ae20301b6d3ed451e9de23 784 kind=0
+module fn fn.wasm sha256:a9c675f169771c61c7aa75d51ac6e529e984c220337e4d2bbd5a1b19e29e1eae 1933 kind=1 arity=65
 leaf meta 0 "eve.vec/tail-offset-calc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 4 "vs.core/num-dec"
 leaf fn 5 "eve.vec/SHIFT_STEP"
 leaf fn 6 "vs.core/num-bnot"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Long/signum
 source src/java/lang/Long.vs
 span sha256:3d49eee65e408f6ff52db11304fa540b547e15559fbcd5d8d3e9cd00e34db0ed 53
-order 1007226
-module fn fn.wasm sha256:03eb426dd92c1fd1a1bea0d39c544a840dfb0ef3c95a8f3fb504452d9693b701 417 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:6347973ee62d6846172d4eca0ab2c84929f5d47c5ae628d0c838332213072383 516 kind=1 arity=65
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

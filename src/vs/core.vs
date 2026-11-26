@@ -7692,7 +7692,8 @@
 ;; THE PULL'S QUOTA (lane D3, TATWD U3's `mapcat` bounded by the quota; docs/transducers-from-the-ground-up.md §5.4): a
 ;; view's run (prog--sequence--2's descriptor arm) gives each mapcat stage a PAUSE CELL in its state slot, a builder
 ;; [quota kind payload index]: the stage stops its inner reduce once the chunk it fills holds the quota — the remainder
-;; parked in the cell (kind 1 a seq left, kind 2 an indexed input and its next index) — and the next pull drains the
+;; parked in the cell (kind 1 a seq left, kind 2 an indexed input and its next index, kind 3 a Long range and its next
+;; index: prog-h-xv-cat-range) — and the next pull drains the
 ;; parked remainders, the latest stage first, before it reads the source again; so the buffer is the chunk plus one
 ;; inner step, never a whole inner input. MEASURED before on CP17 9556c54e: (first (sequence (mapcat (fn [_] (range
 ;; 100000))) [1 2 3])) allocated 59,165,408 B (its bar 1 MB) — the construction's one buffered output reduced the whole
@@ -7727,11 +7728,33 @@
               (do (prog-h-xv-park pc 2 it (+ j 1)) a2)
               (recur (+ j 1) a2))))
         a))))
+;; a Long range's numbers from index k0 through stages i.. from acc, as prog-h-xv-cat-seq — c a kind-1 generator carrier
+;; ([start step count], read as prog-h-reduce-range reads them), parked as kind 3 (the carrier and its next index).
+;; Clojure's cat reduces its input, and a LongRange's reduce walks its numbers: no seq of the range is made. Before, the
+;; input went to (prog--seq y), which forces the carrier, and a range of up to 2^20 numbers forces to ONE builder of all
+;; of them (prog-h-coll-range's eager arm) — the quota stopped the walk only after the whole inner range was made.
+;; MEASURED on CP19 (builder cdacfd502aad9537): the first output of (sequence (mapcat (fn [_] (range n))) [1 2 3])
+;; allocated 47,136 B at n = 1,000, 133,232 B at 10,000 and 4,822,960 B at 100,000 (tatwd_d3_bars' bar 1 MB)
+(defn prog-h-xv-cat-range [r i acc c k0 pc]
+  (let [a0 (num-long (frame-slot-int c 5))
+        s (num-long (frame-slot-int c 6))
+        n (num-long (frame-slot-int c 7))]
+    (loop [k (num-long k0) x (+ a0 (* (num-long k0) s)) a acc]
+      (if (< k n)
+        (let [a2 (prog-h-hof-xfstep r i a (num-long x))]
+          (if (prog-h-reduced? a2)
+            a2
+            (if (prog-h-xv-full? pc a2)
+              (do (prog-h-xv-park pc 3 c (+ k 1)) a2)
+              (recur (inc k) (+ x s) a2))))
+        a))))
 (defn prog-h-hof-xfcat [r i acc y]
   (let [pc (rt-seqat r 3 (+ (* 5 (- i 1)) 2))]
-    (if (not (prog-h-lzchunked? y))
-      (prog-h-xv-cat-seq r i acc (prog--seq y) pc)
-      (prog-h-xv-cat-ix r i acc (rt-lix (rt-items y)) 0 pc))))
+    (if (= 1 (prog-h-gen-kind y))
+      (prog-h-xv-cat-range r i acc y 0 pc)
+      (if (not (prog-h-lzchunked? y))
+        (prog-h-xv-cat-seq r i acc (prog--seq y) pc)
+        (prog-h-xv-cat-ix r i acc (rt-lix (rt-items y)) 0 pc)))))
 ;; the view run's pause cells: one builder [0 0 nil 0] in each mapcat stage's state slot; answers r
 (defn prog-h-xv-cells! [r]
   (let [m (- (rt-hof-len r) 1)]
@@ -7771,7 +7794,9 @@
                 _ (prog-h-xv-park pc 0 (rt-nil) 0)
                 a (if (= kind 1)
                     (prog-h-xv-cat-seq r (+ st 1) items payload pc)
-                    (prog-h-xv-cat-ix r (+ st 1) items payload j pc))]
+                    (if (= kind 2)
+                      (prog-h-xv-cat-ix r (+ st 1) items payload j pc)
+                      (prog-h-xv-cat-range r (+ st 1) items payload j pc)))]
             (if (prog-h-reduced? a)
               (do (prog-h-hof-xfdone r items) true)
               (if (= 0 (rt-hof-at pc 0 1)) (recur (- st 1)) false))))))))

@@ -1,13 +1,13 @@
 vs-record 1
 name eve.flat.chunk/MetaVal--vs-shape
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:1fa64c862854e582c731cea7f2db7dbecc802b653fd65da916b105a0fcf4aeb5 278
-order 2
-module value value.wasm sha256:f83a4deca686d904d2be190207b66149e5369af18d8af4e2f366031f41b7783c 503 kind=2
-module meta meta.wasm sha256:6a8a48aee395a31f7c6d0b440626bf6853174e3b9decd035a1588e90452ab2a2 419 kind=0
-module meta.1 meta.1.wasm sha256:c88c6c3e65430ecc294296022ad1d8a15f2de82c5604dd4e4609c75c0522d2e9 683 kind=0
-module meta.2 meta.2.wasm sha256:6a1ac27ce7499e9c65dd5dba36c849b87011b5295eabd01114c083ea1019f7de 671 kind=0
-module meta.3 meta.3.wasm sha256:087f2b8f9e134346ffac100267bce28e5612192a78d3c8069d6319974e010fa4 612 kind=0
+span sha256:22ea0f06b8519452e2a6dfa066a9fbda268448ebe8b166355f3aa8d84dd860df 951
+order 1
+module value value.wasm sha256:9d27d513002055000d5637f42b4def632ab2e6c0808fd3eb298e7eabeb01665d 581 kind=2
+module meta meta.wasm sha256:8a904e5f0c018746b19cdd1dd87e86f799c0a26ffb6bfa5d2e63c16f5b7db500 497 kind=0
+module meta.1 meta.1.wasm sha256:c27f2a4a26aa6af90104526d542d4ccf54422d98b4aca35cdd9432f8a96e659f 762 kind=0
+module meta.2 meta.2.wasm sha256:65e4a5b64cfea1476acdafc30886f7181e6ed22d3290f144c05c29d54c723b2a 750 kind=0
+module meta.3 meta.3.wasm sha256:fee22825c85e09198b884044c1f7e7cfd52a3ee667b74e3b7ac551683fc2a4db 714 kind=0
 leaf value 0 "eve.flat.chunk/MetaVal--vs-shape"
 leaf value 1 "eve.flat.chunk/MetaVal"
 leaf value 2 "inner"
@@ -55,5 +55,5 @@ leaf meta.3 6 "clo-ed8cf09e379d0702"
 leaf meta.3 7 "vs.core/rt-kvmap-own"
 leaf meta.3 8 "zipmap"
 leaf meta.3 9 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

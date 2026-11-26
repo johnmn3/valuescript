@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.StrictMath/-pio2-chunks
+source src/java/lang/StrictMath.vs
+span sha256:b1dcf29d4c8064d2cd8f592fa0f9b7e518b5dcb722ed047c1929ff0fb849b731 241
+module value value.wasm sha256:4f181a705269f7f12ba09c2858bba3bfc63371180629ee1aa715bf8265fe8c2a 935 kind=2
+leaf value 0 "java.lang.StrictMath/-pio2-chunks"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

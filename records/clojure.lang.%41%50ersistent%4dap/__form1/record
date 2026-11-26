@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.APersistentMap/__form1
 source src/clojure/lang/APersistentMap.vs
 span sha256:d0583b6c6b4860321019d517d92091dd00f55753240f0483a59db78a8f785bfc 1463
-module meta meta.wasm sha256:1bc1a0e847e9ccdfb920ec246aecd9a792420fc2a2d7ce22caf304026c71c2c2 1607 kind=0
+module meta meta.wasm sha256:bb3d118e5d03b2ca73f27023877da149d442ce515fcde706a55273d222e874e4 2123 kind=0
 leaf meta 0 "clojure.lang.APersistentMap"
 leaf meta 1 "\x02:methods"
 leaf meta 2 "count"
@@ -53,5 +53,5 @@ leaf meta 46 "vs.core/rt-kvmap-own"
 leaf meta 47 "zipmap"
 leaf meta 48 "vs.interop/register-class!"
 inline clojure.lang.SeqIterator/iterator-of
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

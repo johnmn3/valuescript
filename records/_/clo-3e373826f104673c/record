@@ -2,8 +2,7 @@ vs-record 1
 name clo-3e373826f104673c
 source src/java/util/AbstractList.vs
 span sha256:3ca8669029f986de3fc7157ff72df3bb9df16d9671eaa125759f66c3b359c5e7 4087
-order 35
 module clo-3e373826f104673c clo-3e373826f104673c.wasm sha256:a7a12310de470f08ca07d42bf878cecfc44503f97472880b00e4340682ddadab 488 kind=1 cid=clo-3e373826f104673c capc=0 argc=2 arity=66
 leaf clo-3e373826f104673c 0 "java.util.AbstractList/-equals"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,17 @@
+vs-record 1
+name clo-f90b2c85144b3c7c
+source vendor/eve/src/eve/deftype/registry.cljc
+span sha256:c125a78c0e6887d2caf2d0c2834b5d0c824440045024cadf90b1f7926defba55 293
+module clo-f90b2c85144b3c7c clo-f90b2c85144b3c7c.wasm sha256:9dda023277849f1773f704962e71146b34f8c9b4adebf9b0db0e723e1c8d2cc6 973 kind=1 cid=clo-f90b2c85144b3c7c capc=0 argc=1 arity=65
+leaf clo-f90b2c85144b3c7c 0 "nth"
+leaf clo-f90b2c85144b3c7c 1 "seq?"
+leaf clo-f90b2c85144b3c7c 2 "seq-to-map-for-destructuring"
+leaf clo-f90b2c85144b3c7c 3 "\x02:type-key"
+leaf clo-f90b2c85144b3c7c 4 "get"
+leaf clo-f90b2c85144b3c7c 5 "\x02:type-io"
+leaf clo-f90b2c85144b3c7c 6 "vs.core/num-equals"
+leaf clo-f90b2c85144b3c7c 7 "\x02:reader-active?"
+leaf clo-f90b2c85144b3c7c 8 "\x02:tag"
+leaf clo-f90b2c85144b3c7c 9 "\x02:read"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

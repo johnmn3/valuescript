@@ -1,0 +1,30 @@
+vs-record 1
+name clo-0689a83743e63a68
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-0689a83743e63a68 clo-0689a83743e63a68.wasm sha256:1a43cf9230aab485e2345b771906151cb4243fea3843e635e6711e1e8ada12b2 1249 kind=1 cid=clo-0689a83743e63a68 capc=0 argc=1 arity=65
+leaf clo-0689a83743e63a68 0 "\x02:uuid"
+leaf clo-0689a83743e63a68 1 "get"
+leaf clo-0689a83743e63a68 2 "-"
+leaf clo-0689a83743e63a68 3 ""
+leaf clo-0689a83743e63a68 4 "clojure.string/replace"
+leaf clo-0689a83743e63a68 5 "subs"
+leaf clo-0689a83743e63a68 6 "java.util.UUID/-hex-digits"
+leaf clo-0689a83743e63a68 7 "lookup-value"
+leaf clo-0689a83743e63a68 8 "clojure.string/lower-case"
+leaf clo-0689a83743e63a68 9 "clojure.string/index-of"
+leaf clo-0689a83743e63a68 10 "values-equal"
+leaf clo-0689a83743e63a68 11 "\x02:vs-type"
+leaf clo-0689a83743e63a68 12 "java.lang.UnsupportedOperationException"
+leaf clo-0689a83743e63a68 13 "\x02:message"
+leaf clo-0689a83743e63a68 14 "Not a time-based UUID"
+leaf clo-0689a83743e63a68 15 "\x02:cause"
+leaf clo-0689a83743e63a68 16 "vs.core/rt-kvmap-own"
+leaf clo-0689a83743e63a68 17 "throw-error"
+leaf clo-0689a83743e63a68 18 "identity"
+leaf clo-0689a83743e63a68 19 "clo-9f35a209e4f2268b"
+leaf clo-0689a83743e63a68 20 "range"
+leaf clo-0689a83743e63a68 21 "reduce"
+leaf clo-0689a83743e63a68 22 "mod"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

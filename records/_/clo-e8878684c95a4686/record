@@ -1,0 +1,9 @@
+vs-record 1
+name clo-e8878684c95a4686
+source vendor/eve/src/eve/deftype_proto/serialize.cljc
+span sha256:77345e942ff407729ce17e0324ecb6d308fd56b1aa8d3fd8216c85a135dd0b14 92
+module clo-e8878684c95a4686 clo-e8878684c95a4686.wasm sha256:9a2e7ac7676b8edc0c29225d34f33d8e6cb0ea7de53bd879f141d2d4268441c4 621 kind=1 cid=clo-e8878684c95a4686 capc=1 argc=1 arity=66
+leaf clo-e8878684c95a4686 0 "nth"
+leaf clo-e8878684c95a4686 1 "identical?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

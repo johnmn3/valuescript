@@ -3,7 +3,8 @@ vs-pos 1 relative
 b0+11 2 -29 34 -29 91
 b0+17 2 3 5 3 22
 b0+178 2 2 3 8 60 cond
-b0+183 2 2 3 8 60 vs.analyzer/sq-nested?
+b0+183 2 -6 3 -2 17 cond
+b0+216 2 2 3 8 60 vs.analyzer/sq-nested?
 b0+1098 2 2 3 8 60 cond
 b0+1100 2 4 31 4 45
 b0+1132 2 4 20 4 72

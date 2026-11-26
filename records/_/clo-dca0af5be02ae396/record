@@ -2,10 +2,9 @@ vs-record 1
 name clo-dca0af5be02ae396
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:5a1dce810b5b0fbaaf6d333df3350c59efe187db53c01124848a82f6cfdb2fe9 377
-order 1011304
-module clo-dca0af5be02ae396 clo-dca0af5be02ae396.wasm sha256:6a968c3166a3ba5cee33cc885d70419725513662dd57a8231cf3a293a2e3b404 483 kind=1 cid=clo-dca0af5be02ae396 capc=2 argc=1 arity=67
+module clo-dca0af5be02ae396 clo-dca0af5be02ae396.wasm sha256:60f838c8245179db536fb96fc136271f8921b24bf2ac4240f583c1eb4abfa4a7 642 kind=1 cid=clo-dca0af5be02ae396 capc=2 argc=1 arity=67
 leaf clo-dca0af5be02ae396 0 "vs.core/num-add"
 leaf clo-dca0af5be02ae396 1 "nth"
 leaf clo-dca0af5be02ae396 2 "vs.core/num-mul"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -8,7 +8,7 @@ b0+667 2 3 9 3 55 or
 b0+748 2 3 5 10 74
 b0+761 2 5 15 5 35 vs.analyzer/wit-token
 b0+798 2 5 7 10 73
-b0+800 2 6 15 6 33 vs.analyzer/wit-token-kind
+b0+800 2 -18 85 -18 103 vs.analyzer/wit-token-kind
 b0+832 2 5 7 10 73
 b0+834 2 7 15 7 33 vs.analyzer/wit-token-text
 b0+866 2 5 7 10 73

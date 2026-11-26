@@ -1,24 +1,24 @@
 vs-record 1
 name eve.core/__form65
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
-span sha256:a4eaa1b3147bf16eb8d64610f02a16f62c7d3bb5d6447fbe96ffac4d6f1484e4 69
-module meta meta.wasm sha256:605efd8f14bb42b836930f2c7d77c7a83b8b5eb2c2558602f8a34c7970f3bb9c 438 kind=0
-module meta.1 meta.1.wasm sha256:38b79fd3edf36f66b42450b5846b9e8095d3349fb78e2566f1263b2baa1057a9 696 kind=0
-leaf meta 0 "eve.core/IComparable"
+span sha256:c3ed3ab121fd567a1770ef6bec4cfe643264c0a7947df22a143b69a045f59695 72
+module meta meta.wasm sha256:133382ca6005c41c01acca22f83cdda9f990fd4b1daeb45c22fde7ad888ba017 516 kind=0
+module meta.1 meta.1.wasm sha256:49007563304b084635a8f89db1e59f7a02e086b2d6895da8c774622815e0a7c9 814 kind=0
+leaf meta 0 "eve.core/IReversible"
 leaf meta 1 "lookup-value"
 leaf meta 2 "default"
 leaf meta 3 "vs.core/prog-h-proto-type!"
 leaf meta.1 0 "default"
 leaf meta.1 1 "identity"
-leaf meta.1 2 "clo-9817831511a5a44f"
+leaf meta.1 2 "clo-ab3914d42fcad7ac"
 leaf meta.1 3 "vs.core/rt-win-open"
 leaf meta.1 4 "vs.core/rt-win-q1"
 leaf meta.1 5 "vs.core/rt-win-q2"
-leaf meta.1 6 "eve.core/IComparable"
+leaf meta.1 6 "eve.core/IReversible"
 leaf meta.1 7 "lookup-value"
-leaf meta.1 8 "clo-f19f637d24e4b0a9"
+leaf meta.1 8 "clo-77c58fefc4ceb217"
 leaf meta.1 9 "vs.core/prog-h-state-swap-stmt2"
-leaf meta.1 10 "-compare"
+leaf meta.1 10 "-rseq"
 leaf meta.1 11 "vs.core/prog-h-ptab-put!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

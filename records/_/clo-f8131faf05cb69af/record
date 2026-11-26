@@ -1,0 +1,11 @@
+vs-record 1
+name clo-f8131faf05cb69af
+source src/clojure/lang/Murmur3.vs
+span sha256:ef5afad0c67ae1b06e4d03ebbbbe6c49bde10ec492bca4fe80864438d8bf0409 260
+module clo-f8131faf05cb69af clo-f8131faf05cb69af.wasm sha256:3fda47fa6bf77ecad2374184da211e61c2578f2ce2ebd0980999899e4849be8d 821 kind=1 cid=clo-f8131faf05cb69af capc=0 argc=2 arity=66
+leaf clo-f8131faf05cb69af 0 "first"
+leaf clo-f8131faf05cb69af 1 "clojure.lang.Murmur3/hasheq*"
+leaf clo-f8131faf05cb69af 2 "identity"
+leaf clo-f8131faf05cb69af 3 "second"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

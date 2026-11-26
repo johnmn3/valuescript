@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ce1b716f8ddf6dc3
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:7722c54d3a803fb765a77d96ce26dfa5a1e50354b08d759d8bdb184dd64a14c8 1663
+module clo-ce1b716f8ddf6dc3 clo-ce1b716f8ddf6dc3.wasm sha256:f456a8b7ca2babef39582e61e61e45707e1280355ed3ba653a51028810742e73 540 kind=1 cid=clo-ce1b716f8ddf6dc3 capc=2 argc=1 arity=67
+leaf clo-ce1b716f8ddf6dc3 0 "-store-i32!"
+leaf clo-ce1b716f8ddf6dc3 1 "get"
+leaf clo-ce1b716f8ddf6dc3 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

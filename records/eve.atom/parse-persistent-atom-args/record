@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/parse-persistent-atom-args
 source vendor/eve/src/eve/atom.cljc
 span sha256:d1dab0a94b22bc345b4660a53c9069f93e6221456c0cbb4f0fa5467870e0c235 506
-module meta meta.wasm sha256:6ed9aab7d0e75087b9d2f430e07296833087f58667596f3768fee385dd0f985d 905 kind=0
-module fn fn.wasm sha256:3764f4389faab77cf82744c8fd24a3b33f74e0274e92569cb34ab5567542ed49 1167 kind=1 arity=65
+module meta meta.wasm sha256:80fdd86754fbe71afa794afe32ebf08d02bcf58e47fae8f344b569eae34a6ce7 983 kind=0
+module fn fn.wasm sha256:87788617ff728795c946f0bcaac486021655dc7956ef6222f9a6617625948b29 1265 kind=1 arity=65
 leaf meta 0 "eve.atom/parse-persistent-atom-args"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 8 "namespace"
 leaf fn 9 "\x02:id"
 leaf fn 10 "map?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

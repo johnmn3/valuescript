@@ -1,0 +1,9 @@
+vs-record 1
+name clo-bcad60d6b37d860a
+source vendor/eve/src/eve/read_region.cljc
+span sha256:1a5ac2106ff56d15889c4b3909bfb8b6cc079a987d4863f363d07429e4bc2066 376
+module clo-bcad60d6b37d860a clo-bcad60d6b37d860a.wasm sha256:703a7cb4e97d461fed3f01cb0d3088154a3a591c8bb76a8b9e7b3a1e03a3da9c 530 kind=1 cid=clo-bcad60d6b37d860a capc=1 argc=1 arity=66
+leaf clo-bcad60d6b37d860a 0 "nth"
+leaf clo-bcad60d6b37d860a 1 "identical?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/bytes-header-tag
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:857912312e92cf72bdf613dcd47f740c07ee21d516fbed50049c2d3ddb04ff80 283
-module meta meta.wasm sha256:e20de5b5d7ef75f4f6ecf0a4678524e94257596513793fc5a2b0cd0e87b15e84 910 kind=0
-module fn fn.wasm sha256:80315841d9f062e81466c4f611b65992d8981cfb350537ce2dbaaeae168e88a5 497 kind=1 arity=65
+module meta meta.wasm sha256:83d4940c0520e3cd4186897a36d7e590c0c3aeb4e3e5e37579fd5617dc745092 988 kind=0
+module fn fn.wasm sha256:0bd6e8fda2cb04932b12400a40658de809a67b48fff20344f58e1bf9d7709754 595 kind=1 arity=65
 leaf meta 0 "eve.codec/bytes-header-tag"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,5 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "aset"
 leaf fn 4 "eve.codec/MAGIC-1"
 leaf fn 5 "vs.core/num-ubyte"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

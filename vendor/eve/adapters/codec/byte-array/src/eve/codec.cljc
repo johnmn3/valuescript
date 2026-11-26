@@ -17,7 +17,9 @@
                      const-objects]]
    [eve.deftype-proto.data :as d]
    [eve.deftype-proto.serialize :as ser]
-   [eve.encoding :as enc]))
+   [eve.encoding :as enc]
+   [eve.fast-proto :as fp]
+   #?(:jolt [jolt.scheme :as scheme])))
 
 (defn encode-sab-pointer
   "Encode a slab pointer: [0xEE 0xDB tag off0 off1 off2 off3], a fresh byte
@@ -71,6 +73,7 @@
 (def ^:private ^:const TAG-BIGINT         (unchecked-byte 0x16))
 (def ^:private ^:const TAG-RATIO          (unchecked-byte 0x17))
 (def ^:private ^:const TAG-BIGDEC         (unchecked-byte 0x18))
+(def ^:private ^:const TAG-BYTES          (unchecked-byte 0x28))
 ;; Flat collection tags — cross-process binary encoding (no SAB pointers)
 (def ^:private ^:const TAG-FLAT-MAP       (unchecked-byte 0xED))
 (def ^:private ^:const TAG-FLAT-SET       (unchecked-byte 0xEE))
@@ -85,53 +88,96 @@
 
 (def ^:private ^:const KW_CACHE_MAX 4096)
 
+;; jolt: the little-endian words below as Chez's bytevector-u32-ref / -s32-ref / -s64-ref / -ieee-double-ref and their
+;; setters, on the byte array's own bytevector (a jolt byte array is one). jolt's bit-shift-left never open-codes: each
+;; shift masks with a 2^64 bignum and wraps to 64 bits (wrap64), so read-u32-le was three of those per word; the codec's
+;; word reads were 13-19% of eve.db.ds's runtime and sorted-set-build-200 on jolt (jolt.profile, 2026-11-22 ET). The
+;; same values and bytes as the :default arms; an index out of range throws, as aget does.
+#?(:jolt
+   (do
+     (scheme/eval-string
+      "(begin
+         (define (eve-codec-u32 a i) (bytevector-u32-ref (jolt-array-vec a) i (endianness little)))
+         (define (eve-codec-s32 a i) (bytevector-s32-ref (jolt-array-vec a) i (endianness little)))
+         (define (eve-codec-s64 a i) (bytevector-s64-ref (jolt-array-vec a) i (endianness little)))
+         (define (eve-codec-f64 a i) (bytevector-ieee-double-ref (jolt-array-vec a) i (endianness little)))
+         (define (eve-codec-put-u32! a i v)
+           (bytevector-u32-set! (jolt-array-vec a) i (if (fixnum? v) (fxand v #xFFFFFFFF) (bitwise-and v #xFFFFFFFF))
+                                (endianness little)))
+         (define (eve-codec-put-s64! a i v) (bytevector-s64-set! (jolt-array-vec a) i v (endianness little)))
+         (define (eve-codec-i32-fix? v) (and (fixnum? v) (fx<= -2147483648 v 2147483647)))
+         (define (eve-codec-i32-bytes n cache)
+           (if (fx<= -128 n 127)
+               (vector-ref (jolt-array-vec cache) (fx+ n 128))
+               (let ((bv (make-bytevector 7)))
+                 (bytevector-u8-set! bv 0 #xEE) (bytevector-u8-set! bv 1 #xDB) (bytevector-u8-set! bv 2 #x03)
+                 (bytevector-s32-set! bv 3 n (endianness little))
+                 (make-jolt-array bv 'byte))))
+         #t)")
+     (def ^:private u32-le* (scheme/proc "eve-codec-u32"))
+     (def ^:private i32-le* (scheme/proc "eve-codec-s32"))
+     (def ^:private i64-le* (scheme/proc "eve-codec-s64"))
+     (def ^:private f64-le* (scheme/proc "eve-codec-f64"))
+     (def ^:private put-u32-le* (scheme/proc "eve-codec-put-u32!"))
+     (def ^:private put-i64-le* (scheme/proc "eve-codec-put-s64!"))
+     ;; value->eve-bytes' INT32 arm for a fixnum in int32 range in one call: the fixed-integer?/big-integer?
+     ;; protocol checks before it were 7% of atom-swap-counter on jolt (2026-11-23 ET). Same bytes, same cache.
+     (def ^:private i32-fix?* (scheme/proc "eve-codec-i32-fix?"))
+     (def ^:private i32-bytes* (scheme/proc "eve-codec-i32-bytes"))))
+
 ;; --- EVE binary format — manual LE byte helpers (no ByteBuffer alloc) ---
 
 (defn- read-u8  [^bytes b ^long i]
   (bit-and (aget b i) 0xFF))
 
 (defn- read-u32-le  [^bytes b ^long i]
-  (bit-or (bit-and (long (aget b i)) 0xFF)
-          (bit-shift-left (bit-and (long (aget b (+ i 1))) 0xFF) 8)
-          (bit-shift-left (bit-and (long (aget b (+ i 2))) 0xFF) 16)
-          (bit-shift-left (bit-and (long (aget b (+ i 3))) 0xFF) 24)))
+  #?(:jolt (u32-le* b i)
+     :default (bit-or (bit-and (long (aget b i)) 0xFF)
+                      (bit-shift-left (bit-and (long (aget b (+ i 1))) 0xFF) 8)
+                      (bit-shift-left (bit-and (long (aget b (+ i 2))) 0xFF) 16)
+                      (bit-shift-left (bit-and (long (aget b (+ i 3))) 0xFF) 24))))
 
 (defn- read-i32-le  [^bytes b ^long i]
-  (let [u (read-u32-le b i)]
-    (if (>= u 0x80000000)
-      (- u 0x100000000)
-      u)))
+  #?(:jolt (i32-le* b i)
+     :default (let [u (read-u32-le b i)]
+                (if (>= u 0x80000000)
+                  (- u 0x100000000)
+                  u))))
 
 (defn- read-i64-le  [^bytes b ^long i]
-  (bit-or (bit-and (long (aget b i)) 0xFF)
-          (bit-shift-left (bit-and (long (aget b (+ i 1))) 0xFF) 8)
-          (bit-shift-left (bit-and (long (aget b (+ i 2))) 0xFF) 16)
-          (bit-shift-left (bit-and (long (aget b (+ i 3))) 0xFF) 24)
-          (bit-shift-left (bit-and (long (aget b (+ i 4))) 0xFF) 32)
-          (bit-shift-left (bit-and (long (aget b (+ i 5))) 0xFF) 40)
-          (bit-shift-left (bit-and (long (aget b (+ i 6))) 0xFF) 48)
-          (bit-shift-left (long (aget b (+ i 7))) 56)))
+  #?(:jolt (i64-le* b i)
+     :default (bit-or (bit-and (long (aget b i)) 0xFF)
+                      (bit-shift-left (bit-and (long (aget b (+ i 1))) 0xFF) 8)
+                      (bit-shift-left (bit-and (long (aget b (+ i 2))) 0xFF) 16)
+                      (bit-shift-left (bit-and (long (aget b (+ i 3))) 0xFF) 24)
+                      (bit-shift-left (bit-and (long (aget b (+ i 4))) 0xFF) 32)
+                      (bit-shift-left (bit-and (long (aget b (+ i 5))) 0xFF) 40)
+                      (bit-shift-left (bit-and (long (aget b (+ i 6))) 0xFF) 48)
+                      (bit-shift-left (long (aget b (+ i 7))) 56))))
 
 (defn- read-f64-le  [^bytes b ^long i]
-  (enc/long-bits->double (read-i64-le b i)))
+  #?(:jolt (f64-le* b i)
+     :default (enc/long-bits->double (read-i64-le b i))))
 
 ;; --- LE write helpers (eliminates ByteBuffer alloc for fixed-size types) ---
 
 (defn- put-i32-le! [^bytes b ^long off ^long v]
-  (aset b off       (unchecked-byte v))
-  (aset b (+ off 1) (unchecked-byte (unsigned-bit-shift-right v 8)))
-  (aset b (+ off 2) (unchecked-byte (unsigned-bit-shift-right v 16)))
-  (aset b (+ off 3) (unchecked-byte (unsigned-bit-shift-right v 24))))
+  #?@(:jolt [(put-u32-le* b off v)]
+      :default [(aset b off       (unchecked-byte v))
+                (aset b (+ off 1) (unchecked-byte (unsigned-bit-shift-right v 8)))
+                (aset b (+ off 2) (unchecked-byte (unsigned-bit-shift-right v 16)))
+                (aset b (+ off 3) (unchecked-byte (unsigned-bit-shift-right v 24)))]))
 
 (defn- put-i64-le! [^bytes b ^long off ^long v]
-  (aset b off       (unchecked-byte v))
-  (aset b (+ off 1) (unchecked-byte (unsigned-bit-shift-right v 8)))
-  (aset b (+ off 2) (unchecked-byte (unsigned-bit-shift-right v 16)))
-  (aset b (+ off 3) (unchecked-byte (unsigned-bit-shift-right v 24)))
-  (aset b (+ off 4) (unchecked-byte (unsigned-bit-shift-right v 32)))
-  (aset b (+ off 5) (unchecked-byte (unsigned-bit-shift-right v 40)))
-  (aset b (+ off 6) (unchecked-byte (unsigned-bit-shift-right v 48)))
-  (aset b (+ off 7) (unchecked-byte (unsigned-bit-shift-right v 56))))
+  #?@(:jolt [(put-i64-le* b off v)]
+      :default [(aset b off       (unchecked-byte v))
+                (aset b (+ off 1) (unchecked-byte (unsigned-bit-shift-right v 8)))
+                (aset b (+ off 2) (unchecked-byte (unsigned-bit-shift-right v 16)))
+                (aset b (+ off 3) (unchecked-byte (unsigned-bit-shift-right v 24)))
+                (aset b (+ off 4) (unchecked-byte (unsigned-bit-shift-right v 32)))
+                (aset b (+ off 5) (unchecked-byte (unsigned-bit-shift-right v 40)))
+                (aset b (+ off 6) (unchecked-byte (unsigned-bit-shift-right v 48)))
+                (aset b (+ off 7) (unchecked-byte (unsigned-bit-shift-right v 56)))]))
 
 (defn- put-f64-le! [^bytes b ^long off ^double v]
   (put-i64-le! b off (enc/double->long-bits v)))
@@ -189,6 +235,43 @@
                             (do (reset! frozen-ctor-hook ::none) nil)))))))
 
 ;; --- EVE binary format — deserializer ---
+
+;; --- bytes: the one binary scalar, [0xEE][0xDB][0x28][len varint][raw] ---
+
+(def ^:private bytes-type
+  ;; the host's byte array type (the JVM's [B, babashka's, the CLR's byte[], ...),
+  ;; taken from eve.encoding's own constructor so every byte-array host names its own
+  (type (enc/make-bytes 0)))
+
+(defn host-bytes?
+  "v is a host byte array: written as the bytes scalar (tag 0x28), never as a
+   reference or an eve array."
+  [v]
+  (and (some? v) (identical? bytes-type (type v))))
+
+(defn- read-varint
+  "[value next-offset] of the unsigned LEB128 varint at i."
+  [^bytes b ^long i]
+  (loop [i i v 0 sh 0]
+    (let [x (read-u8 b i)
+          v (bit-or v (bit-shift-left (bit-and x 0x7F) sh))]
+      (if (< x 0x80) [v (inc i)] (recur (inc i) v (+ sh 7))))))
+
+(defn- varint-len [^long n]
+  (loop [n n k 1] (if (< n 0x80) k (recur (unsigned-bit-shift-right n 7) (inc k)))))
+
+(defn- bytes->eve-bytes
+  "BYTES: [0xEE][0xDB][0x28][len varint][raw] — the raw bytes copied once."
+  [^bytes v]
+  (let [n (alength v) k (varint-len n) b (byte-array (+ 3 k n))]
+    (aset b 0 MAGIC-0) (aset b 1 MAGIC-1) (aset b 2 TAG-BYTES)
+    (loop [n n i 3]
+      (if (< n 0x80)
+        (aset b i (unchecked-byte n))
+        (do (aset b i (unchecked-byte (bit-or 0x80 (bit-and n 0x7F))))
+            (recur (unsigned-bit-shift-right n 7) (inc i)))))
+    (enc/arraycopy v 0 b (+ 3 k) n)
+    b))
 
 (defn eve-bytes->value
   "Decode an EVE-format byte array into a Clojure value.
@@ -271,6 +354,9 @@
           0x16 (first (read-twos b 3))   ; TAG-BIGINT
           0x17 (let [[n o] (read-twos b 3) [d _] (read-twos b o)] (enc/make-ratio n d))   ; TAG-RATIO
           0x18 (enc/make-bigdec (first (read-twos b 7)) (read-i32-le b 3))   ; TAG-BIGDEC
+
+          ;; a run of bytes (ser/FAST_TAG_BYTES): a fresh host byte array
+          0x28 (let [[n p] (read-varint b 3)] (enc/copy-of-range b p (+ p n)))
 
           ;; a reference (§9): the value this process's table names, or a refusal
           0x15 (ser/handle->ref (read-u32-le b 3) (read-u32-le b 7))   ; TAG-REF
@@ -509,8 +595,10 @@
 
    Fixed-size types use manual LE byte writes (no ByteBuffer allocation).
    nil, booleans, and small integers [-128,127] return cached arrays (zero alloc)."
-   [v]
+  [v]
   (cond
+    #?@(:jolt [(i32-fix?* v) (i32-bytes* v small-int-cache)])
+
     (nil? v)
     BYTES-NIL
 
@@ -649,6 +737,9 @@
     (enc/bigdec? v)
     (bigdec->eve-bytes v)
 
+    (host-bytes? v)
+    (bytes->eve-bytes v)
+
     (map? v)
     (flat-map->eve-bytes v)
 
@@ -657,16 +748,6 @@
 
     (or (vector? v) (sequential? v) (seq? v))
     (flat-vec->eve-bytes v)
-
-    ;; an Eve collection on a host whose core predicates cannot see Eve
-    ;; types (jank: map?/set?/vector? are false for them): it carries its
-    ;; own plain conversion (d/IPlain) — encode that, whose flat bytes
-    ;; are the same canonical bytes the branches above write on a host
-    ;; where the predicates can see the type. Without this branch the
-    ;; value falls to the by-reference stub, and a digest over a shared
-    ;; root silently has no digest at all.
-    (satisfies? d/IPlain v)
-    (value->eve-bytes (d/-plain v))
 
     ;; no eve bytes: by reference, in this process only (§9)
     :else
@@ -714,7 +795,7 @@
 
       (or (nil? v) (boolean? v) (integer? v) (float? v) (string? v)
           (keyword? v) (symbol? v) (enc/host-char? v)
-          (uuid? v) (enc/date? v) (enc/ratio? v) (enc/bigdec? v))
+          (uuid? v) (enc/date? v) (enc/ratio? v) (enc/bigdec? v) (host-bytes? v))
       (value->eve-bytes v)
 
       ;; A host value presenting an Eve value (babashka's map entry, a
@@ -731,7 +812,7 @@
       ;; (the RB tree's SortedSet) is not an EveHashSet. The HAMT map and
       ;; set headers (0xED, 0xEE) take their pointer tags (0x10, 0x11);
       ;; every other type-id (vector 0x12, list 0x13, user types) is its own.
-      (satisfies? d/IEveRoot v)
+      (fp/fast-satisfies? d/IEveRoot v)
       (let [vs  (d/-eve-sio v)
             _   (when (and vs (not (ser/same-domain? vs sio)))
                   ;; its offset means nothing in sio's domain: written,

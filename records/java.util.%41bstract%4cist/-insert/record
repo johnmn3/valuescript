@@ -2,10 +2,10 @@ vs-record 1
 name java.util.AbstractList/-insert
 source src/java/util/AbstractList.vs
 span sha256:1a3816f55c3e6dc435a81615af4efa4b3f409ab9c8f22d0ef9cf91efa7e69026 81
-order 1007180
-module fn fn.wasm sha256:12d9b904448b1e0b877b7a013c7d239d2de7c612aef33f69bd408d71fe70e87e 382 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:88015f2f00325670b83851c96ce8296772bcbb710b700e452855b82255a27380 542 kind=1 arity=67
 leaf fn 0 "subvec"
 leaf fn 1 "concat"
 leaf fn 2 "vec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

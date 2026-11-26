@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/hash-ordered-coll
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:365afeb8a60bb03732103aecfe7a969a6c542c5761ed9ec2756bcc590cde9224 55
-module meta meta.wasm sha256:5146618cb95370a24e0df4209d40f9abb09d6e380fa42805e7b05c4b4bfc065d 648 kind=0
-module value value.wasm sha256:2652c5f1b0d8b0a8c8bb1a1f67ae334ace93a2e2e0f6bcf125578acc049d9281 400 kind=2
-module meta.1 meta.1.wasm sha256:784ed9596bda33bb0a4ff6a1b491fbc3f0993dfbccda9ee43c5dedd1c9a08f26 623 kind=0
-module fn fn.wasm sha256:07230426b4a2e073dc920413948538c32f584085c9dda99c09ed0a0f161db30d 356 kind=1 arity=65
+module meta meta.wasm sha256:eacb4577c1a8a9a84526d2c695a81cc07d23f09f21b23364862f5a285be4ecb6 727 kind=0
+module value value.wasm sha256:7ccb0d1e7887e29a86b9368d85f1bd678bcae5977dfd8217185f5d8eabbf1550 478 kind=2
+module meta.1 meta.1.wasm sha256:5f97b4cf2dcc40e952035006c7778a2606115e6669976cfec88aa43b3158a3e6 701 kind=0
+module fn fn.wasm sha256:225262b60a6a24e6959e12849257a6a95ded208761cca6ba60cbd5562556a4a8 454 kind=1 arity=65
 leaf meta 0 "eve.core/hash-ordered-coll"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,5 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/seq-hash-ordered"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

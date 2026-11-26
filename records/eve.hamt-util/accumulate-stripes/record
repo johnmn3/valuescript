@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/accumulate-stripes
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:958338ef1b7b4f8e932e33924b4eb283bf15bca3b8bf65e80708ffe11ca50fdb 191
-module meta meta.wasm sha256:383e747d793e171700aee0f7c5e23277e41da1a9d0b7db7259b7dbbf3834b9a6 784 kind=0
-module fn fn.wasm sha256:ab8dc9a106ad3f534cdf58937928e05db224a9f4b1d50cd24233045ad3b8bdd0 1812 kind=1 arity=68
+module meta meta.wasm sha256:84570caa8e29c8fa6121fe2a1c293a294055b70bd69f6953da708f76e732ed25 862 kind=0
+module fn fn.wasm sha256:5f9844e7f881f372cc70b9f723f0652a9468da332757cba4f99224c77f537529 2045 kind=1 arity=68
 leaf meta 0 "eve.hamt-util/accumulate-stripes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,5 +28,5 @@ leaf fn 2 "vs.core/num-mul"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "eve.hamt-util/accumulate-512"
 leaf fn 5 "vs.core/num-lt"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

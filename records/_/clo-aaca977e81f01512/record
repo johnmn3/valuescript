@@ -1,0 +1,10 @@
+vs-record 1
+name clo-aaca977e81f01512
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:be9b39dbb763b4c6d323a1d3ffce536aa3fcd64ffc56779961a72cf1bd72d8ab 136
+module clo-aaca977e81f01512 clo-aaca977e81f01512.wasm sha256:1eff80cdb5e81f6bb95ddff9f3066a91d81a18bf961a97776213b37617df217f 566 kind=1 cid=clo-aaca977e81f01512 capc=1 argc=2 arity=67
+leaf clo-aaca977e81f01512 0 "vs.core/num-sub"
+leaf clo-aaca977e81f01512 1 "vs.core/num-mul"
+leaf clo-aaca977e81f01512 2 "vs.core/num-add"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

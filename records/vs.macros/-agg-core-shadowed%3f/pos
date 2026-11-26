@@ -1,14 +1,19 @@
 == fn
 vs-pos 1 relative
-b0+19 2 2 13 3 95
+b0+19 2 -107 31 -107 51 vs.macros/-val-eq
+b0+45 2 2 13 3 95
 b0+109 2 2 3 8 17
-b0+111 2 4 11 4 42
+b0+111 2 -148 53 -148 65 vs.macros/-sym
 b0+117 2 2 3 8 17
 b0+119 2 5 5 8 16
 b0+130 2 6 11 6 18
 b0+163 2 6 7 8 15
 b0+165 2 7 43 7 56
-b0+220 2 7 13 7 57 vs.macros/-agg-defs-name?
+b0+220 2 -56 46 -56 75 vs.macros/-agg-defs-name?
+b0+351 2 -146 61 -144 89 vs.macros/-list3
+b0+439 2 -56 46 -56 75 vs.macros/-agg-defs-name?
+b0+675 2 -143 61 -143 80 vs.macros/-agg-pscr
+b0+727 2 -56 46 -56 75 vs.macros/-agg-defs-name?
 b0+1036 2 7 9 7 79
 b0+1047 2 7 70 7 77
 b0+1053 2 7 9 7 79

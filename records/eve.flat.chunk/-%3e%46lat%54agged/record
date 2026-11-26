@@ -2,16 +2,8 @@ vs-record 1
 name eve.flat.chunk/->FlatTagged
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c03b62774792a67aacb4f0c769e9ac890cd8c76009f56f53ca7200b955458473 211
-order 1009363
-module fn fn.wasm sha256:0bb2baaad74324309a36bee4c5828fb93f200ccdf26a296755f76235875221d2 614 kind=1 arity=71
-module clo-3a2eea4061ef7674 clo-3a2eea4061ef7674.wasm sha256:b9476c6c2e0e6df7d75a17cc6d8cde01266c304d14eeb76cf603f54af62aa95f 751 kind=1 cid=clo-3a2eea4061ef7674 capc=0 argc=2 arity=66
-module clo-4972b561dd36bd16 clo-4972b561dd36bd16.wasm sha256:8e8815dda25ec6b78c99ac423aae77231152f978ebda9fafa165698f343e6a2a 946 kind=1 cid=clo-4972b561dd36bd16 capc=0 argc=1 arity=65
-module clo-01ffe4da5f8d752f clo-01ffe4da5f8d752f.wasm sha256:c1084ee0a03424470599c6abd8e796efd8fd2fe69c36808f357c57a87bab2b8a 1073 kind=1 cid=clo-01ffe4da5f8d752f capc=0 argc=1 arity=65
-module clo-86b09d6c888df469 clo-86b09d6c888df469.wasm sha256:6df9d2448039044b9fa33ba7beb5f12ff56e5e24f63c3b889b8ce24e529685eb 435 kind=1 cid=clo-86b09d6c888df469 capc=0 argc=1 arity=65
-module clo-6fce1aff60e89529 clo-6fce1aff60e89529.wasm sha256:3bc568c45f850816f6c9a693fbdaf45fb3f617991db6660ac564c41da3bec52e 435 kind=1 cid=clo-6fce1aff60e89529 capc=0 argc=3 arity=67
-module clo-d72618abb30f7378 clo-d72618abb30f7378.wasm sha256:25b81207461e245b01c71cd8ccfb5427e18fb5187db881f20e2299b5a71b0e4e 463 kind=1 cid=clo-d72618abb30f7378 capc=0 argc=1 arity=65
-module clo-d993afbc8031da6e clo-d993afbc8031da6e.wasm sha256:54665e559b082fbcb2752d8366d5bc9bc9a72ef9966badf1e70aced37680d261 373 kind=1 cid=clo-d993afbc8031da6e capc=0 argc=1 arity=65
-module clo-fd33bdab637c3959 clo-fd33bdab637c3959.wasm sha256:97b13e21b6c47bc8773515191b25a77ee6e343a7805fc0d931882dc75a57cea0 371 kind=1 cid=clo-fd33bdab637c3959 capc=0 argc=1 arity=65
+order 1000000
+module fn fn.wasm sha256:39c87152db1a7bbbcc58802875bb663e82c7f2ce76526842f08ca23efe6455bf 923 kind=1 arity=71
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat.chunk/FlatTagged"
 leaf fn 2 "\x02:ctx"
@@ -24,62 +16,5 @@ leaf fn 8 "\x02:tkey"
 leaf fn 9 "\x02:fp"
 leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "vs.core/rt-typed-t"
-leaf clo-3a2eea4061ef7674 0 "\x02:ctx"
-leaf clo-3a2eea4061ef7674 1 "vs.core/prog-h-raw-get"
-leaf clo-3a2eea4061ef7674 2 "\x02:off"
-leaf clo-3a2eea4061ef7674 3 "\x02:_h"
-leaf clo-3a2eea4061ef7674 4 "\x02:_d"
-leaf clo-3a2eea4061ef7674 5 "\x02:tkey"
-leaf clo-3a2eea4061ef7674 6 "\x02:fp"
-leaf clo-3a2eea4061ef7674 7 "vs.core/prog-h-cell-get"
-leaf clo-3a2eea4061ef7674 8 "\x02:vs-type"
-leaf clo-3a2eea4061ef7674 9 "eve.flat.chunk/FlatTagged"
-leaf clo-3a2eea4061ef7674 10 "\x02:mm"
-leaf clo-3a2eea4061ef7674 11 "vs.core/prog-h-field-cell"
-leaf clo-3a2eea4061ef7674 12 "vs.core/rt-kvmap-own"
-leaf clo-3a2eea4061ef7674 13 "vs.core/rt-typed-t"
-leaf clo-4972b561dd36bd16 0 "\x02:mm"
-leaf clo-4972b561dd36bd16 1 "vs.core/prog-h-raw-get"
-leaf clo-4972b561dd36bd16 2 "eve.flat.chunk/IRecordInfo--vs-t--tkey"
-leaf clo-4972b561dd36bd16 3 "lookup-value"
-leaf clo-4972b561dd36bd16 4 "vs.core/rt-ptab-call1"
-leaf clo-4972b561dd36bd16 5 "eve.flat.chunk/IRecordInfo--vs-t--fp"
-leaf clo-4972b561dd36bd16 6 "eve.flat.chunk/IMapSource--vs-t--entries"
-leaf clo-4972b561dd36bd16 7 "eve.flat.chunk/record-entries-rep"
-leaf clo-4972b561dd36bd16 8 "some?"
-leaf clo-4972b561dd36bd16 9 "eve.flat.chunk/to-rep"
-leaf clo-4972b561dd36bd16 10 "eve.flat.chunk/MetaVal--vs-shape"
-leaf clo-4972b561dd36bd16 11 "\x02:vs-lay--249236041"
-leaf clo-4972b561dd36bd16 12 "vs.core/rt-struct-alloc-t"
-leaf clo-4972b561dd36bd16 13 "vs.core/rt-struct-set-mut"
-leaf clo-01ffe4da5f8d752f 0 "\x02:_d"
-leaf clo-01ffe4da5f8d752f 1 "vs.core/prog-h-raw-get"
-leaf clo-01ffe4da5f8d752f 2 "vs.core/prog-h-cell-get"
-leaf clo-01ffe4da5f8d752f 3 "some?"
-leaf clo-01ffe4da5f8d752f 4 "\x02:eve.flat.chunk/none"
-leaf clo-01ffe4da5f8d752f 5 "identical?"
-leaf clo-01ffe4da5f8d752f 6 "eve.flat.chunk/IHandlePos--vs-t--hctx"
-leaf clo-01ffe4da5f8d752f 7 "lookup-value"
-leaf clo-01ffe4da5f8d752f 8 "vs.core/rt-ptab-call1"
-leaf clo-01ffe4da5f8d752f 9 "eve.flat.chunk/IHandlePos--vs-t--hoff"
-leaf clo-01ffe4da5f8d752f 10 "eve.flat.chunk/handle-digest"
-leaf clo-01ffe4da5f8d752f 11 "vs.core/prog-h-cell-put!"
-leaf clo-86b09d6c888df469 0 "\x02:ctx"
-leaf clo-86b09d6c888df469 1 "vs.core/prog-h-raw-get"
-leaf clo-86b09d6c888df469 2 "\x02:off"
-leaf clo-86b09d6c888df469 3 "eve.flat.chunk/entries-of-node"
-leaf clo-6fce1aff60e89529 0 "\x02:ctx"
-leaf clo-6fce1aff60e89529 1 "vs.core/prog-h-raw-get"
-leaf clo-6fce1aff60e89529 2 "\x02:off"
-leaf clo-6fce1aff60e89529 3 "eve.flat.chunk/lookup-node"
-leaf clo-d72618abb30f7378 0 "\x02:ctx"
-leaf clo-d72618abb30f7378 1 "vs.core/prog-h-raw-get"
-leaf clo-d72618abb30f7378 2 "\x02:off"
-leaf clo-d72618abb30f7378 3 "eve.flat.chunk/entries-of-node"
-leaf clo-d72618abb30f7378 4 "vs.core/char-count"
-leaf clo-d993afbc8031da6e 0 "\x02:tkey"
-leaf clo-d993afbc8031da6e 1 "vs.core/prog-h-raw-get"
-leaf clo-fd33bdab637c3959 0 "\x02:fp"
-leaf clo-fd33bdab637c3959 1 "vs.core/prog-h-raw-get"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

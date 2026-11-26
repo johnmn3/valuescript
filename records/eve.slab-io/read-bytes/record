@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/read-bytes
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:eff645680282b0361b83dcfa3a8d65e2ac37587d0f355edb81569c862cc60f81 262
-module meta meta.wasm sha256:494bc8c0719b2b23bfe623314b94f01b0f7f2e1f255ca7430f40e4cc19439c04 693 kind=0
-module fn fn.wasm sha256:5b8a6cbcdc9ce10fabccb98453caf4105a1081bc484b962bf526e4bc2e4ca97c 3666 kind=1 arity=68
+module meta meta.wasm sha256:1cdef6d02dba4b061bf4bfb83777998a4b587e3120d57c58e115b6b94e28fc4e 771 kind=0
+module fn fn.wasm sha256:432df4e3d8d971c70ff8e7055fd16567cf36bef8bfe3a9beaae43304e044f645 3899 kind=1 arity=68
 leaf meta 0 "eve.slab-io/read-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,5 +36,5 @@ leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "mmap/i32"
 leaf fn 14 "vs.core/num-lt"
 inline eve.slab-io/addr
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

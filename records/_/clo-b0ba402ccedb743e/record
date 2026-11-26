@@ -1,0 +1,9 @@
+vs-record 1
+name clo-b0ba402ccedb743e
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-b0ba402ccedb743e clo-b0ba402ccedb743e.wasm sha256:8d8049108b2f750ea0ecbc0ef46ff6141d25356895ed88fbb196b13368b2645d 464 kind=1 cid=clo-b0ba402ccedb743e capc=0 argc=1 arity=65
+leaf clo-b0ba402ccedb743e 0 "java.lang.String/units"
+leaf clo-b0ba402ccedb743e 1 "seq"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

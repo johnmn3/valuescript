@@ -2,11 +2,8 @@ vs-record 1
 name eve.deftype-proto.sio/eve-type
 source vendor/eve/src/eve/deftype_proto/sio.cljc
 span sha256:e8bfb4b0126e655790e61f978bdcda02ce15955439c781aeded3add10e0ff0be 6788
-module meta meta.wasm sha256:3bbaf35e7861b47a34df53fbcde8595076c40ab12303a3565d6813df2a850b1c 1440 kind=0
-module fn fn.wasm sha256:386386d8891ec47f8d00ee716b33837c65b8060d0cb7cace7f491907dec9c2a8 6479 kind=1 arity=66
-module clo-1051368fd94bde7f clo-1051368fd94bde7f.wasm sha256:db3bba53cf0fa870f4003adf4ed0288db5bcc5385201771befdaf7a3c7410b22 1029 kind=1 cid=clo-1051368fd94bde7f capc=0 argc=1 arity=65
-module clo-01f6703d2501a692 clo-01f6703d2501a692.wasm sha256:6f189b9a31cdcf8b71e8fd21d6372be2f3cf134ee16540a1e69ddbe4081a8e61 1212 kind=1 cid=clo-01f6703d2501a692 capc=0 argc=1 arity=65
-module clo-9e23204a3001c41c clo-9e23204a3001c41c.wasm sha256:4ee7f373218e1810e5674a1ff6aaf563c0d011a519b2b9406e0352580e85cd94 498 kind=1 cid=clo-9e23204a3001c41c capc=1 argc=1 arity=66
+module meta meta.wasm sha256:83ac961967fa2da3fbe1be772d7c93854d69f3ff32d1967a571e99ae0f5f18d9 1518 kind=0
+module fn fn.wasm sha256:323ed153886ce1f49b2101e572bcee9f5ab55219ca0bc043210cfa75e4964eaa 6501 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.sio/eve-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -152,37 +149,13 @@ leaf fn 104 "clo-f1df9736a83fcbb2"
 leaf fn 105 "map-indexed"
 leaf fn 106 "__from-header"
 leaf fn 107 "symbol"
-leaf fn 108 "\x01sio__71__auto__"
-leaf fn 109 "\x01header-off__72__auto__"
+leaf fn 108 "\x01sio__f1707834931_0__auto__"
+leaf fn 109 "\x01header-off__f1707834931_1__auto__"
 leaf fn 110 "\x01eve.deftype-proto.serialize\x00register-deftype-constructor!"
 leaf fn 111 "-offset"
 leaf fn 112 "\x01inst"
 leaf fn 113 "-type-id"
 leaf fn 114 "-nil"
-leaf clo-1051368fd94bde7f 0 "\x02:type-class"
-leaf clo-1051368fd94bde7f 1 "get"
-leaf clo-1051368fd94bde7f 2 "\x02:eve-type"
-leaf clo-1051368fd94bde7f 3 "vs.core/num-equals"
-leaf clo-1051368fd94bde7f 4 "\x02:offset"
-leaf clo-1051368fd94bde7f 5 "\x02:ref"
-leaf clo-1051368fd94bde7f 6 "\x02:serialized"
-leaf clo-1051368fd94bde7f 7 "\x02:value"
-leaf clo-1051368fd94bde7f 8 "\x02:primitive"
-leaf clo-1051368fd94bde7f 9 "\x02:pointer?"
-leaf clo-01f6703d2501a692 0 "\x02:type-class"
-leaf clo-01f6703d2501a692 1 "get"
-leaf clo-01f6703d2501a692 2 "\x02:eve-type"
-leaf clo-01f6703d2501a692 3 "vs.core/num-equals"
-leaf clo-01f6703d2501a692 4 "\x02:deftype"
-leaf clo-01f6703d2501a692 5 "\x02:serialized"
-leaf clo-01f6703d2501a692 6 "\x02:vval"
-leaf clo-01f6703d2501a692 7 "\x02:primitive"
-leaf clo-01f6703d2501a692 8 "\x02:ref?"
-leaf clo-01f6703d2501a692 9 "\x02:pointer?"
-leaf clo-01f6703d2501a692 10 "\x02:offset"
-leaf clo-9e23204a3001c41c 0 "get"
-leaf clo-9e23204a3001c41c 1 "meta"
-leaf clo-9e23204a3001c41c 2 "with-meta"
 inline eve.deftype-proto/parse-protocol-impls
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

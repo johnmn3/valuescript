@@ -2732,6 +2732,13 @@
        (wasm/when (wasm/> (wasm/global-get ThreadUnsafe_TALLY_PINS) 0)
          (wasm/global-set ThreadUnsafe_TALLY_PINS (wasm/- (wasm/global-get ThreadUnsafe_TALLY_PINS) 1)))
        1)
+     ;; THE SESSION'S TRIP RECOVERY (retire.vs, THIS THREAD'S OPEN PINS): a trip crossing rt-epoch-pin's region leaves its
+     ;; count up (rt-epoch-unpin never runs), and while it is up tally_handout keeps nothing — the session holds no writer
+     ;; pin at a request's end, so it clears what a trip left. Answers the count cleared
+     (wasm/defn tally_pins_reset {:export true} []
+       (wasm/let [n :- :i32 (wasm/global-get ThreadUnsafe_TALLY_PINS)]
+         (wasm/global-set ThreadUnsafe_TALLY_PINS 0)
+         n))
      (wasm/defn tally_handout {:export true} [v]
        (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_PINS))
          (wasm/drop (tally_scope_keep v)))
@@ -2966,6 +2973,9 @@
          (wasm/global-set ThreadUnsafe_TALLY_RMASK 0)
          (wasm/global-set ThreadUnsafe_TALLY_FLR 0)
          (wasm/global-set ThreadUnsafe_TALLY_MAIN 0)
+         ;; THIS THREAD'S OPEN PINS (retire.vs): any still noted are released, and the note block is thrown away
+         (wasm/drop (retire_thread_unpin_all 1))
+         (wasm/global-set ThreadUnsafe_TALLY_PINS 0)
          freed))
 
      ;; a materialized scope's parent (+4), depth (+8) and log marker (+12)

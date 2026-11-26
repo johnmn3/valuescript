@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/sym-cmp
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:0beeafe27a5b0cebe2fb7fd10b76ff653adc841c9d262b4a0ee30c60a968806f 420
-module meta meta.wasm sha256:3e75d6660d47b9254c9e218eaf5c1e6e0ca93ff8cd976adcef8288a80e8c19bd 1021 kind=0
-module fn fn.wasm sha256:0cc3644af1e6f22a72f702853fce154d9f59840a8b266b92f9e9a80e06c71052 14145 kind=1 arity=68
+module meta meta.wasm sha256:6c783c36ac2edbaf29f5c794968cdf89199e6ac19f824e9e6a27a0f4907aaa4a 1099 kind=0
+module fn fn.wasm sha256:f4c1792a4db140ffcf5ca50e8bfd65b906dc44cb0aa47172b8bc42c5e6ea0c84 16284 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/sym-cmp"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,16 +42,18 @@ leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/num-long"
 leaf fn 12 "vs.core/num-ulong"
 leaf fn 13 "vs.core/num-sub"
-leaf fn 14 "vs.core/num-int"
-leaf fn 15 "aget"
-leaf fn 16 "string?"
-leaf fn 17 "=="
-leaf fn 18 "eve.flat-io/key-cmp"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "alength"
-leaf fn 21 "eve.flat-io/hb"
-leaf fn 22 "vs.core/num-gt"
+leaf fn 14 "vs.core/rt-scope-open-mark"
+leaf fn 15 "vs.core/num-int"
+leaf fn 16 "vs.core/num-double"
+leaf fn 17 "aget"
+leaf fn 18 "string?"
+leaf fn 19 "=="
+leaf fn 20 "eve.flat-io/key-cmp"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "alength"
+leaf fn 23 "eve.flat-io/hb"
+leaf fn 24 "vs.core/num-gt"
 inline eve.flat.chunk/body-cmp
 inline eve.flat.chunk/off-at
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

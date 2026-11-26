@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/rest
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:443a5052563ebb3c4f8e0875ded3b0b5b7d8f1301d2d8987ad610bc312232ee0 49
-module meta meta.wasm sha256:6fae68640783ee826b44d7fc1f7c27a34b9841275f347c1d44f937a9affc9628 622 kind=0
-module value value.wasm sha256:350eed136b1e6d6ab3c70124b846b16417e508c8ebcf30ccc6090079cc8745d6 387 kind=2
-module meta.1 meta.1.wasm sha256:69e7139941ba1a57a51e532f909a2775dc84ec42e85abc214e11f2e849fe5d12 597 kind=0
+module meta meta.wasm sha256:204df089512e346e686f1799dc7277b97048ae81e8e6eb7d976fc9900970fec6 701 kind=0
+module value value.wasm sha256:f65207b5d4f67bee43ff610e9f1ef0a8a75daad1d5655a928478afdc22c1d4c0 465 kind=2
+module meta.1 meta.1.wasm sha256:b1828195e7b4a9c12ca6f592ef55989a5b09511ac3df013f5947cb918d513d67 675 kind=0
 module fn fn.wasm sha256:d96f063404d239e2920e15165c182bae967fad0c2960ed895e92017f0f17c092 820 kind=1 arity=65
 leaf meta 0 "eve.core/rest"
 leaf meta 1 "vs.core/rt-var-of"
@@ -41,4 +41,4 @@ leaf fn 4 "eve.core/host-seq"
 leaf fn 5 "rest"
 inline eve.core/seq
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

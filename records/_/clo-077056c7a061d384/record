@@ -1,0 +1,27 @@
+vs-record 1
+name clo-077056c7a061d384
+source vendor/eve/src/eve/map.cljc
+span sha256:733ea8700d751a12dc5804492d7e2963544168a21601464ac25bad85f3c67f51 2000
+module clo-077056c7a061d384 clo-077056c7a061d384.wasm sha256:4d7611ba4e9e9227068ca2da697a9744567efd970060bbc6a001303b00a80ed7 1357 kind=1 cid=clo-077056c7a061d384 capc=0 argc=1 arity=65
+leaf clo-077056c7a061d384 0 "\x02:m"
+leaf clo-077056c7a061d384 1 "vs.core/prog-h-raw-get"
+leaf clo-077056c7a061d384 2 "\x02:sio"
+leaf clo-077056c7a061d384 3 "\x02:pending"
+leaf clo-077056c7a061d384 4 "vs.core/prog-h-cell-get"
+leaf clo-077056c7a061d384 5 "eve.core/ITransientCollection--vs-t--persistent!"
+leaf clo-077056c7a061d384 6 "lookup-value"
+leaf clo-077056c7a061d384 7 "vs.core/rt-ptab-call1"
+leaf clo-077056c7a061d384 8 "eve.map/build-batch-map"
+leaf clo-077056c7a061d384 9 "vs.core/prog-h-cell-put!"
+leaf clo-077056c7a061d384 10 "vs.core/prog-h-vs-type"
+leaf clo-077056c7a061d384 11 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-077056c7a061d384 12 "vs.core/prog-h-type-key"
+leaf clo-077056c7a061d384 13 "vs.core/num-equals"
+leaf clo-077056c7a061d384 14 "\x02:vs-lay--1679067756"
+leaf clo-077056c7a061d384 15 "vs.core/rt-slot-ref"
+leaf clo-077056c7a061d384 16 "\x02:log"
+leaf clo-077056c7a061d384 17 "vs.core/rt-field"
+leaf clo-077056c7a061d384 18 "reset!"
+leaf clo-077056c7a061d384 19 "vs.core/rt-drop-own"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,7 @@ vs-record 1
 name clo-cb6e677db3366da8
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
-order 1010845
-module clo-cb6e677db3366da8 clo-cb6e677db3366da8.wasm sha256:bb4e5f3e621ffab37f2188c449adba9c6d4ccce8951749e91a137d953ac755a8 482 kind=1 cid=clo-cb6e677db3366da8 capc=0 argc=0 arity=64
+module clo-cb6e677db3366da8 clo-cb6e677db3366da8.wasm sha256:fbdef0fe48eb3d092302dc853ff88f8814d18fd4f41845bdde639418276f5e58 560 kind=1 cid=clo-cb6e677db3366da8 capc=0 argc=0 arity=64
 leaf clo-cb6e677db3366da8 0 "\x01next"
 leaf clo-cb6e677db3366da8 1 "\x01this"
 leaf clo-cb6e677db3366da8 2 "\x01.seq"
@@ -13,5 +12,5 @@ leaf clo-cb6e677db3366da8 5 "\x02:tag"
 leaf clo-cb6e677db3366da8 6 "\x01clojure.lang.ISeq"
 leaf clo-cb6e677db3366da8 7 "zipmap"
 leaf clo-cb6e677db3366da8 8 "with-meta"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

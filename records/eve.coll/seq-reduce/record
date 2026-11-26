@@ -2,9 +2,9 @@ vs-record 1
 name eve.coll/seq-reduce
 source vendor/eve/src/eve/coll.cljc
 span sha256:211e0da1c52f6e94a34e45efc4eaca32a78bdd2851b692e689cca0d4e8ed10e8 408
-module meta meta.wasm sha256:a2bfc0f0e3ba3a540fe424a80d31a23dfaadd9792590304110103c5e3e351e8a 842 kind=0
-module fn fn.wasm sha256:011bfeb4b852bcb281bf174f96a120f5695d16480d39fd685901e81d75447070 1410 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:ff6443c42e0f0a162813fdb4bd6765c1013ed818480e22bd126fcd9e893d65f9 1584 kind=1 arity=67
+module meta meta.wasm sha256:23e9aea8b60448dff8f506d9326001dc0e80eb202f3b54957a2422f4a67ac3d5 920 kind=0
+module fn fn.wasm sha256:bc6aa5a13cde78f370645d761edd83c1387947c56b0c3278a14e5217512feb67 1535 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:a66323346cc80032de7be8d5d1bafb83f9137370966468b227371c23eae59509 1743 kind=1 arity=67
 leaf meta 0 "eve.coll/seq-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,5 +43,5 @@ leaf fn.1 8 "next"
 inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,8 @@
+vs-record 1
+name java.lang.StrictMath/-fabs
+source src/java/lang/StrictMath.vs
+span sha256:5ed53402034361b306376969e3981a5547fc28912b5d40f2b158f3c124585aae 88
+order 1000000
+module fn fn.wasm sha256:d6c802e7cba729666e7d2669277959c675b7ea874a9be7ff81cbe4a68c9aadb0 554 kind=1 arity=65
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

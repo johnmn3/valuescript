@@ -1,0 +1,11 @@
+vs-record 1
+name clo-1bdf6d123cc5256f
+source vendor/eve/src/eve/fsync.cljc
+span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
+module clo-1bdf6d123cc5256f clo-1bdf6d123cc5256f.wasm sha256:41f5de368d863d7110dfc73dcb27422b957737422e8e34da54d0b45a4cd52df1 733 kind=1 cid=clo-1bdf6d123cc5256f capc=2 argc=0 arity=66
+leaf clo-1bdf6d123cc5256f 0 "seq"
+leaf clo-1bdf6d123cc5256f 1 "first"
+leaf clo-1bdf6d123cc5256f 2 "nth"
+leaf clo-1bdf6d123cc5256f 3 "next"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/-hmeta
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
-order 1009169
-module fn fn.wasm sha256:e9eb5a397db015d55f7394644f4066f06685474d8a6986477a8b9d5e437cb108 421 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:e05c98fc93f3a537daf4d41b8a7868b9dee5e9d55d5117ba719155e526694a3b 519 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IAttachMeta--vs-t--hmeta"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

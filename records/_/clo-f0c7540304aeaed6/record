@@ -1,0 +1,24 @@
+vs-record 1
+name clo-f0c7540304aeaed6
+source src/java/util/Arrays.vs
+span sha256:6586342bc509678b4820908528b095a51bfef0804ef41ee3e240dd5b7b9757fa 287
+module clo-f0c7540304aeaed6 clo-f0c7540304aeaed6.wasm sha256:89c070667e987e98d5e924ad88b1343106849fa8ee7031ef90e87deaa46b5c94 1525 kind=1 cid=clo-f0c7540304aeaed6 capc=0 argc=2 arity=66
+leaf clo-f0c7540304aeaed6 0 "vs.interop/class-name-of"
+leaf clo-f0c7540304aeaed6 1 "#"
+leaf clo-f0c7540304aeaed6 2 "equals"
+leaf clo-f0c7540304aeaed6 3 "str"
+leaf clo-f0c7540304aeaed6 4 "vs.interop/-methods"
+leaf clo-f0c7540304aeaed6 5 "lookup-value"
+leaf clo-f0c7540304aeaed6 6 "deref"
+leaf clo-f0c7540304aeaed6 7 "contains?"
+leaf clo-f0c7540304aeaed6 8 "get"
+leaf clo-f0c7540304aeaed6 9 "vs.interop/find-method*"
+leaf clo-f0c7540304aeaed6 10 "vs.core/rt-win-open"
+leaf clo-f0c7540304aeaed6 11 "vs.core/rt-win-q1"
+leaf clo-f0c7540304aeaed6 12 "vs.core/rt-win-q2"
+leaf clo-f0c7540304aeaed6 13 "assoc"
+leaf clo-f0c7540304aeaed6 14 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-f0c7540304aeaed6 15 "values-equal"
+leaf clo-f0c7540304aeaed6 16 "true?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

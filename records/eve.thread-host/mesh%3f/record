@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/mesh?
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:e9f076aa7995d93e2b3f2a1b43caa5b51675d1b4abd3c3edfd1cff057cad1dbf 243
-module meta meta.wasm sha256:955c5245402c94bc5f0a9b70e0993fc4b02905ab33baa63af77397b15e3ec4fa 909 kind=0
-module fn fn.wasm sha256:14bf747cd5da95e3cfe92c50d39294c5035b84568312c172e2cf5304c9895db1 458 kind=1 arity=64
+module meta meta.wasm sha256:7f6cc1628caa10d7f7b9f4d6ec8dc77334e9415647a900c0e21fa946ed323329 987 kind=0
+module fn fn.wasm sha256:e524f7f0f9639b6ef0da706ec4d38488bfab29d586a165ab52d8325e43341686 537 kind=1 arity=64
 leaf meta 0 "eve.thread-host/mesh?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.thread/mesh-active?*"
 inline vs.thread/mesh-active?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

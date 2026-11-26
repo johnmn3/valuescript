@@ -2,9 +2,9 @@ vs-record 1
 name eve.vec/retire-replaced-trie-path!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d738c927ae45df3f67b59f11003141f972cf9ecadd18ead7c3ed2df7a3e1addd 1364
-module meta meta.wasm sha256:b05ddbe848d7736cfa89aac656c051df7d60b15a55e95404abe5dc33d5405d03 1242 kind=0
-module fn fn.wasm sha256:09a30cee03e1e8ee63ffe5656b7e5acd77796798acee5ad2e2447da5898e330d 387 kind=1 arity=69
-module fn.1 fn.1.wasm sha256:2d31410cf07b9080c7bd1a0dc719bc36424f5e6318e13c0325ddcc3293f3ae40 5123 kind=1 arity=70
+module meta meta.wasm sha256:f04d51766dc872258cca5c55aa14850efd86560238e502fba8730add69a51506 1320 kind=0
+module fn fn.wasm sha256:991948c56c1bab05cba5d7e3f42ac876e791da5833f174600d41ad5c6fbea45f 646 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:9463732b9a465c445d74a5b7629c53bce69a6125cc9e24f5f71fc4eb20565b17 5406 kind=1 arity=70
 leaf meta 0 "eve.vec/retire-replaced-trie-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,5 +51,5 @@ leaf fn.1 19 "vs.core/num-sub"
 leaf fn.1 20 "vs.core/num-ge"
 inline eve.slab-io/free!
 inline eve.vec/node-get
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

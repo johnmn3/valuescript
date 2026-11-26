@@ -2,7 +2,6 @@ vs-record 1
 name vaeve.host/vswap!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
-order 260
 module meta meta.wasm sha256:23f92ebc9e580c7539cd21a3c71ab1a75513739645fdad917f4c6ec25b610f20 539 kind=0
 module meta.1 meta.1.wasm sha256:2f6cf66d52491b86c45a82ff8913132cf5cf10947203b6a73ebbe377ff22e5fb 780 kind=0
 module meta.2 meta.2.wasm sha256:23f92ebc9e580c7539cd21a3c71ab1a75513739645fdad917f4c6ec25b610f20 539 kind=0
@@ -46,4 +45,4 @@ leaf fn 4 "\x01clojure.core\x00deref"
 leaf fn 5 "list"
 leaf fn 6 "list*"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

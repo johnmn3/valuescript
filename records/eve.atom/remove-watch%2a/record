@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/remove-watch*
 source vendor/eve/src/eve/atom.cljc
 span sha256:143471a0443974215806dacf53ad925c562543f8ee5152c73074088579b24343 322
-module meta meta.wasm sha256:94217c316990e4bddcdaa518511c3fb4e0a4501f24a03e91eb1481d32be16feb 777 kind=0
-module fn fn.wasm sha256:63d4c65563480dcbf8a12cf855e41d56941ed7120c816177566806a7c2ab92ad 723 kind=1 arity=66
+module meta meta.wasm sha256:90bc4f7fb45a3907260c2b8143a1ec7c9ffc3a064c48f82fcb7d7829f9ae6bb3 855 kind=0
+module fn fn.wasm sha256:f048f2813babf0c67f41063ea817043953c9c801e116d662f909ce453538a632 873 kind=1 arity=66
 leaf meta 0 "eve.atom/remove-watch*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,5 +35,5 @@ leaf fn 10 "clo-5b6f8d027c908301"
 leaf fn 11 "vs.core/prog-h-state-swap-stmt2"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

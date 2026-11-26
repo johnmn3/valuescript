@@ -1,0 +1,11 @@
+vs-record 1
+name clo-d641d5011d519624
+source vendor/eve/adapters/types/vs/src/eve/types.vs
+span sha256:b888df4ab57926dc67b730c456330d0fc39a0c900de824cdaeb25575d1f61125 83
+module clo-d641d5011d519624 clo-d641d5011d519624.wasm sha256:c19b95338b1a84fa08e9d9538a57445aad77ab6ccd8a667492d5d9432a7a603e 536 kind=1 cid=clo-d641d5011d519624 capc=0 argc=1 arity=65
+leaf clo-d641d5011d519624 0 "\x01eve.core\x00IPrintWithWriter"
+leaf clo-d641d5011d519624 1 "\x02:protocol"
+leaf clo-d641d5011d519624 2 "get"
+leaf clo-d641d5011d519624 3 "vs.core/num-equals"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

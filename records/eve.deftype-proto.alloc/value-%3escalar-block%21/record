@@ -2,10 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/value->scalar-block!
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:f12922df68d52b661c0d471d7a4f488421e63d292cae5c14cc0718ed75835cee 326
-module meta meta.wasm sha256:3cbaa345ac275ad4b011fa9efca9030573614711ec0a8084db8a1bd852cd82cb 829 kind=0
-module fn fn.wasm sha256:40ba34280d152a57a6c0c5fa810724a0b489a55c4708f0e5a8b6298839577d20 9370 kind=1 arity=66
-module clo-c9990a7cfe81630a clo-c9990a7cfe81630a.wasm sha256:63e8f72105ab18c8663100e76751d1330fe807654044c1dcaae90f2b39f3155e 3873 kind=1 cid=clo-c9990a7cfe81630a capc=0 argc=3 arity=67
-module clo-e5ee6f79da15fbc8 clo-e5ee6f79da15fbc8.wasm sha256:3b35c94f1ccad307feead22025bd9c09776d1cdeb4f0b5e4b3f731291c02d6ba 9314 kind=1 cid=clo-e5ee6f79da15fbc8 capc=0 argc=2 arity=66
+module meta meta.wasm sha256:99a474e0149d951423906280656924f41caf4c193ea344093e30552d007668a7 907 kind=0
+module fn fn.wasm sha256:554bad255f6487e952f9d038110a6091772a376129c04043f93f4d4d059198fc 10217 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/value->scalar-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,47 +39,14 @@ leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "vs.core/num-mul"
 leaf fn 16 "mmap/u8!"
 leaf fn 17 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf fn 18 "vs.core/num-lt"
-leaf fn 19 "aget"
-leaf fn 20 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf clo-c9990a7cfe81630a 0 "number?"
-leaf clo-c9990a7cfe81630a 1 "vs.core/rt-lng-bits"
-leaf clo-c9990a7cfe81630a 2 "vs.core/num-mul"
-leaf clo-c9990a7cfe81630a 3 "vs.core/num-add"
-leaf clo-c9990a7cfe81630a 4 "byte-array"
-leaf clo-c9990a7cfe81630a 5 "mmap/u8"
-leaf clo-c9990a7cfe81630a 6 "vs.core/num-ubyte"
-leaf clo-c9990a7cfe81630a 7 "vs.core/rt-store!"
-leaf clo-c9990a7cfe81630a 8 "vs.core/rt-acc-set"
-leaf clo-c9990a7cfe81630a 9 "aset"
-leaf clo-c9990a7cfe81630a 10 "vs.core/num-inc"
-leaf clo-c9990a7cfe81630a 11 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-c9990a7cfe81630a 12 "vs.core/num-bnot"
-leaf clo-c9990a7cfe81630a 13 "mmap/i32"
-leaf clo-c9990a7cfe81630a 14 "vs.core/num-lt"
-leaf clo-e5ee6f79da15fbc8 0 "alength"
-leaf clo-e5ee6f79da15fbc8 1 "vs.core/num-inc"
-leaf clo-e5ee6f79da15fbc8 2 "number?"
-leaf clo-e5ee6f79da15fbc8 3 "eve.slab-io/domains"
-leaf clo-e5ee6f79da15fbc8 4 "lookup-value"
-leaf clo-e5ee6f79da15fbc8 5 "deref"
-leaf clo-e5ee6f79da15fbc8 6 "vs.core/rt-lng-bits"
-leaf clo-e5ee6f79da15fbc8 7 "vs.core/num-add"
-leaf clo-e5ee6f79da15fbc8 8 "mmap/i32"
-leaf clo-e5ee6f79da15fbc8 9 "nth"
-leaf clo-e5ee6f79da15fbc8 10 "eve.deftype-proto.alloc/ctx-alloc!"
-leaf clo-e5ee6f79da15fbc8 11 "eve.deftype-proto.alloc/-sio-alloc!"
-leaf clo-e5ee6f79da15fbc8 12 "eve.deftype-proto.serialize/SCALAR_BLOCK_TYPE_ID"
-leaf clo-e5ee6f79da15fbc8 13 "vs.core/num-bnot"
-leaf clo-e5ee6f79da15fbc8 14 "vs.core/num-mul"
-leaf clo-e5ee6f79da15fbc8 15 "mmap/u8!"
-leaf clo-e5ee6f79da15fbc8 16 "eve.deftype-proto.alloc/-sio-write-u8!"
-leaf clo-e5ee6f79da15fbc8 17 "vs.core/num-lt"
-leaf clo-e5ee6f79da15fbc8 18 "aget"
-leaf clo-e5ee6f79da15fbc8 19 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 18 "vs.core/rt-scope-open-mark"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-double"
+leaf fn 21 "aget"
+leaf fn 22 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.codec/encode-value
 inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-u8!
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

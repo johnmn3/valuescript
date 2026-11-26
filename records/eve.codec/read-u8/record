@@ -2,8 +2,8 @@ vs-record 1
 name eve.codec/read-u8
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:f7f411e4b6ad7e9c4991a185f4a78de5354952cbb6c339633af34fba607c5cb8 63
-module meta meta.wasm sha256:78c10669191cab7aab9814443c80926c5dc11cf3700ddba07b37d9bd0bc6b212 836 kind=0
-module fn fn.wasm sha256:7f004daf00d00c2f53cbc955e4798a1e780aa2dd28636668bb697717d1a50aa9 1429 kind=1 arity=66
+module meta meta.wasm sha256:c6da96e0a533c514edd86f2a96307613e510cc2d7ebe60b8b856baf23707266a 914 kind=0
+module fn fn.wasm sha256:03c221dabd24061398614d25bd361d3d059137bca7473d218236fe11e8bed37c 1786 kind=1 arity=66
 leaf meta 0 "eve.codec/read-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,9 +24,11 @@ leaf meta 16 "\x02:private"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "aget"
-leaf fn 2 "vs.core/num-bnot"
-leaf fn 3 "vs.core/num-long"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-double"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

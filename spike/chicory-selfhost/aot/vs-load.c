@@ -106,8 +106,8 @@ static vs_memory *memory_new(uint32_t initial, uint32_t max, int shared) {
   return m;
 }
 
-__attribute__((visibility("default"))) int32_t vs_memory_grow(vs_inst *I, uint32_t delta) {
-  vs_memory *m = I->memory;
+__attribute__((visibility("default"))) int32_t vs_memory_grow_idx(vs_inst *I, uint32_t midx, uint32_t delta) {
+  vs_memory *m = I->memories[midx];
   pthread_mutex_lock(&MEM_MU);
   uint32_t prev = m->pages;
   int32_t r = (int32_t) prev;
@@ -121,6 +121,10 @@ __attribute__((visibility("default"))) int32_t vs_memory_grow(vs_inst *I, uint32
   }
   pthread_mutex_unlock(&MEM_MU);
   return r;
+}
+
+__attribute__((visibility("default"))) int32_t vs_memory_grow(vs_inst *I, uint32_t delta) {
+  return vs_memory_grow_idx(I, 0u, delta);
 }
 
 __attribute__((visibility("default"))) int32_t vs_table_grow(vs_inst *I, vs_table *t, uint32_t delta, const vs_ref *init) {
@@ -869,11 +873,16 @@ static int bind_import(const module *m, vs_inst *I, const vsmod_import *im, uint
       I->tags[kidx] = p->I->tags[ex->index];
       return 1;
     case VSMOD_MEMORY:
-      if (ex) { I->memory = p->I->memory; return 1; }
+      if (ex) {
+        I->memories[kidx] = p->I->memories[ex->index];
+        if (kidx == 0) I->memory = I->memories[0];
+        return 1;
+      }
       /* no provider: the embedder creates the memory with the import's own limits (the session copy's case,
        * dynamic-link ABI §5) */
-      I->memory = memory_new(m->d->mem_initial, m->d->mem_max, m->d->mem_shared);
-      return I->memory != 0;
+      I->memories[kidx] = memory_new(m->d->mem_initials[kidx], m->d->mem_maxes[kidx], m->d->mem_shareds[kidx]);
+      if (kidx == 0) I->memory = I->memories[0];
+      return I->memories[kidx] != 0;
   }
   return 0;
 }
@@ -916,10 +925,14 @@ static vs_inst *instantiate_with(const module *m, vs_thread *thr, binder_fn bind
   }
   I->dropped = zalloc(d->ndata, 1);
   I->edropped = zalloc(d->nelem, 1);
-  if (d->has_memory && !d->memory_imported && !(I->memory = memory_new(d->mem_initial, d->mem_max, d->mem_shared))) {
-    if (why) *why = strdup("cannot reserve its memory");
-    refused("%s: cannot reserve its memory", m->path);
-    return 0;
+  I->nmemories = d->nmemories;
+  I->memories = zalloc(d->nmemories, sizeof *I->memories);
+  for (uint32_t mm = d->nmemories_imported; mm < d->nmemories; mm++) {
+    if (!(I->memories[mm] = memory_new(d->mem_initials[mm], d->mem_maxes[mm], d->mem_shareds[mm]))) {
+      if (why) *why = strdup("cannot reserve its memory");
+      refused("%s: cannot reserve its memory", m->path);
+      return 0;
+    }
   }
   uint32_t kix[5] = {0, 0, 0, 0, 0};
   for (uint32_t k = 0; k < d->nimports; k++) {
@@ -933,6 +946,7 @@ static vs_inst *instantiate_with(const module *m, vs_thread *thr, binder_fn bind
       return 0;   /* (an instance refused is not freed: its host ends, or reports and goes on) */
     }
   }
+  I->memory = d->nmemories ? I->memories[0] : 0;
   I->mem = I->memory ? I->memory->base : 0;
   I->host = &H;
   return I;
@@ -995,6 +1009,11 @@ static void on_segv(int sig, siginfo_t *si, void *uc) {
   term_restore();
   if (oob ? write(2, m1, sizeof m1 - 1) : write(2, m2, sizeof m2 - 1)) {}
   _exit(134);
+}
+
+static void on_host_signal(int s) {
+  proc_signal_kids(SIGINT, SIGKILL);
+  _exit(128 + s);
 }
 
 /* VSRT_NO_MAIN: another host (the native embedder, the interpreter tier) includes this file for its runtime —
@@ -1078,6 +1097,17 @@ int main(int argc, char **argv) {
   sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
   sigaction(SIGSEGV, &sa, 0);
   sigaction(SIGBUS, &sa, 0);
+  /* --host without --term: the term pump is off, so SIGTERM used to take the default and leave the proc family's
+   * children running (MEASURED: vs-aot SIGTERM left eve's bb net:local and its thread servers). */
+  if (BRIDGE && !TERM_ON) {
+    struct sigaction hs;
+    memset(&hs, 0, sizeof hs);
+    hs.sa_handler = on_host_signal;
+    sigemptyset(&hs.sa_mask);
+    sigaction(SIGTERM, &hs, 0);
+    sigaction(SIGHUP, &hs, 0);
+    sigaction(SIGINT, &hs, 0);
+  }
   const char *mb = getenv("VS_LOAD_STACK_MB");
   size_t stack = (size_t) (mb ? strtoul(mb, 0, 10) : 1024) << 20;
   pthread_attr_t at;
@@ -1089,6 +1119,7 @@ int main(int argc, char **argv) {
   if (pthread_create(&th, &at, run_guest, 0) != 0) { term_restore(); fprintf(stderr, "vs-load: cannot start the guest thread\n"); return 70; }
   pthread_join(th, 0);
   term_restore();
+  if (BRIDGE) proc_signal_kids(SIGINT, SIGKILL);
   if (!T_END) T_END = now_ms();
   fflush(stdout);
   if (getenv("VS_LOAD_TIMES"))

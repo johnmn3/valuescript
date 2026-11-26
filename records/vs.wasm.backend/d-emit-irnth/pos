@@ -1,12 +1,38 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -1 50 -1 70
+b0+11 2 5 32 5 52
 b0+47 2 5 13 5 57 vs.wasm.backend/d-host-operand
 b0+63 2 5 3 6 125
 b0+65 2 6 81 6 101
 b0+101 2 6 66 6 106 vs.wasm.backend/d-emit-idx
-b0+482 2 6 43 6 109 vs.wasm.backend/elem-addr-form
-b0+514 2 -1 5 -1 90 vs.wasm.backend/ld32
-b0+634 2 6 14 6 113 vs.wasm.backend/slab-guard-form
+b0+130 2 -27 13 -27 29
+b0+140 2 6 66 6 106 vs.wasm.backend/d-emit-idx
+b0+146 2 -37 32 -37 53
+b0+158 2 -28 13 -28 37
+b0+197 2 -33 15 -33 34
+b0+198 2 6 66 6 106 vs.wasm.backend/d-emit-idx
+b0+204 2 -19 11 -19 58 or
+b0+213 2 6 66 6 106 vs.wasm.backend/d-emit-idx
+b0+345 2 -16 61 -16 93
+b0+354 2 -26 32 -26 53
+b0+356 2 6 66 6 106 vs.wasm.backend/d-emit-idx
+b0+405 2 -19 15 -19 36
+b0+410 2 6 66 6 106 vs.wasm.backend/d-emit-idx
+b0+482 2 -1 5 -1 90 vs.wasm.backend/elem-addr-form
+b0+514 2 6 37 6 112 vs.wasm.backend/ld32
+b0+520 2 -24 33 -24 52
+b0+524 2 6 37 6 112 vs.wasm.backend/ld32
+b0+634 2 -23 29 -23 48
+b0+636 2 6 14 6 113 vs.wasm.backend/slab-guard-form
+b0+688 2 -146 51 -146 94 or
+b0+718 2 -152 74 -152 90
+b0+730 2 -146 51 -146 94 or
+b0+759 2 6 14 6 113 vs.wasm.backend/slab-guard-form
+b0+784 2 -125 9 -121 51 and
+b0+787 2 6 14 6 113 vs.wasm.backend/slab-guard-form
+b0+833 2 -112 11 -112 33
+b0+886 2 -152 48 -152 91 or
+b0+891 2 -112 11 -112 33
+b0+915 2 6 14 6 113 vs.wasm.backend/slab-guard-form
 b0+1078 2 6 5 6 124
 b0+1088 0 0 0 0 0

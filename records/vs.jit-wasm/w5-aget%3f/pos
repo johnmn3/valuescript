@@ -20,18 +20,16 @@ b0+1045 2 -4 3 0 94
 b0+1131 2 5 38 5 52
 b0+1135 2 5 34 5 55
 b0+1143 2 -4 3 0 94
-b0+1145 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
 b0+1229 2 6 15 6 32
 b0+1235 2 6 10 6 33
-b0+1316 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+1316 2 -4 3 0 94
 b0+1402 2 7 28 7 45 vs.jit-wasm/call-arg
-b0+1447 2 7 10 7 50 vs.jit-wasm/w5-arr-local?
-b0+1717 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
+b0+1447 2 -1 34 -1 59 vs.jit-wasm/w5-arr-local?
+b0+1717 2 -4 3 0 94
 b0+1803 2 7 63 7 89
 b0+1813 2 7 54 7 90 vs.jit-wasm/-vcount
 b0+2306 2 7 51 7 93
-b0+2314 2 -10 86 -10 98 vs.jit-wasm/w5-rung-simple?
-b0+2326 2 -4 3 0 94
+b0+2314 2 -4 3 0 94
 b0+2338 2 4 5 7 94 and
 b0+2346 2 2 3 7 95
 b0+2347 0 0 0 0 0

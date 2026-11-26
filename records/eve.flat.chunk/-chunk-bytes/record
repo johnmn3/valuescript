@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/-chunk-bytes
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:d20ad0016ae35981840ab4f94c983d2cb2335c05d4a89b6a4435774bf36f89ae 152
-order 1009113
-module fn fn.wasm sha256:70d45d93a74941f2d6d4f77c47caeafc01c67149d5dc9306813fa2be5ced0ec0 427 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:673c73be077a39def41c87c2e4aa7e2cfa2612c97b3f0cea87434a20b510d0df 525 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IFlatHandle--vs-t--chunk-bytes"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

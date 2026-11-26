@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.portable-crypto/ed25519-public-key
 source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
 span sha256:301d7f0bd2a2a33048d4cbc75b2012a410ebdc354e925715ab9201b46b778170 122
-module meta meta.wasm sha256:b35a8e99c8723217924b7347cdd21b6efd0b9f75a7d19e65359ef1fcf7434b4a 803 kind=0
-module fn fn.wasm sha256:c083c1d3c635e469a68a57568c8ed535eb1422ab50df53a171f0aa729b5f6d58 1359 kind=1 arity=65
+module meta meta.wasm sha256:8612bea922a2c026a57fde56c81139fc0aa76d1207b3e8d2c986824a66ba9079 881 kind=0
+module fn fn.wasm sha256:b02350e612e3f6cfe56c2e9ca6cffa8055c3f1c1fad7c45e6e854692abe322df 1457 kind=1 arity=65
 leaf meta 0 "eve.net.portable-crypto/ed25519-public-key"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ leaf fn 24 "eve.net.ed25519/pack25519"
 leaf fn 25 "vs.core/num-mul"
 inline eve.net.ed25519/public-key
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

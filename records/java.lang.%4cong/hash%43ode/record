@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Long/hashCode
 source src/java/lang/Long.vs
 span sha256:b5b60d3f64029cb80099405ce3053aecfdec460f2e1f957fc324e107c6433b35 125
-order 1007227
-module fn fn.wasm sha256:b116cfd984ecaeb8eabe0812e76c48ebf9ce77dc373d84b338bb1c79db5ecc53 1636 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:e78f77d6e92549148555b774fd8bf4d77510f5fadb210725c0f776102187501a 1734 kind=1 arity=65
 leaf fn 0 "vs.core/rt-litkind"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-litbits-lo"
@@ -15,4 +15,4 @@ leaf fn 7 "less-than"
 leaf fn 8 "values-not-equal"
 leaf fn 9 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

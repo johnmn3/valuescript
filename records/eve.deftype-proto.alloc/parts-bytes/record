@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/parts-bytes
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:0fdfbc17f41c6ee5ced02d64c64d588d408fd753ff487027bd709b80fb7865fa 307
-module meta meta.wasm sha256:bb0d044453a9cafb4df578f8fb1b1990c2132f10b8aad4d9c92c868176430d55 1108 kind=0
-module fn fn.wasm sha256:2a698f4d9476c8d6cdca93de97c836118752baf22bb69a921cb38c33835adec3 1407 kind=1 arity=68
+module meta meta.wasm sha256:2809f026da290f5f620853854a694514af5d0f816b54a4119a319d23394ac577 1186 kind=0
+module fn fn.wasm sha256:93d2ffafee9336ea39b77ee2073208e8cbb069884dd5ba41124df01e08573d24 1640 kind=1 arity=68
 leaf meta 0 "eve.deftype-proto.alloc/parts-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/rt-ptab-call3"
 leaf fn 4 "vs.core/num-long"
 inline eve.mem/-read-bytes
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

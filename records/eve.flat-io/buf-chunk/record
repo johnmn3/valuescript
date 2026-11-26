@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat-io/buf-chunk
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
 span sha256:bdbd4dc34203b3af39f937b4df063793a68d933e4f86c392b13d9cbf397f5202 188
-module meta meta.wasm sha256:f65f39909dabd51590e243467ab33322b1d62f1ceda0083c4c637309d18df20b 770 kind=0
-module fn fn.wasm sha256:b65148e3b4e3a36f9f6ec40c96ad683fae6830cbbcaea825695a33263bbf8363 394 kind=1 arity=66
+module meta meta.wasm sha256:daa7b4d724e96c8f3bee8d2262a7676a34c354614dbfe9f8123fa13658ab5c5a 848 kind=0
+module fn fn.wasm sha256:0d5400b921b5b6ff105bfedd1bed97fac0758d5601f76cd2f565e7f50e629b21 519 kind=1 arity=66
 leaf meta 0 "eve.flat-io/buf-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 0 "wRaw"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "eve.flat-io/ba-copy-of"
 inline eve.flat-io/buf-raw
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

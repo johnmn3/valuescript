@@ -2,15 +2,10 @@ vs-record 1
 name eve.mem/-heap-bytes
 source vendor/eve/src/eve/mem.cljc
 span sha256:b8b2ab233ffb6d69ca30450bca6b5086166e71cb8864fb9a2c7d2dc2d62fab25 118
-order 1008392
-module fn fn.wasm sha256:a5088f64c56e26bce4cb47a2a8ecb645b7feeed000da106df7224cee1ec4b550 418 kind=1 arity=65
-module clo-35f46c02048bd5cb clo-35f46c02048bd5cb.wasm sha256:4dc6ca38298c21e4bf2fe9dfc176a140009795723e42307866839dbfbd2e92ee 329 kind=1 cid=clo-35f46c02048bd5cb capc=0 argc=1 arity=65
-module clo-8a343137f07532c1 clo-8a343137f07532c1.wasm sha256:47a40b195105fc622dfa6f8db951ca34c24358fb45c9eaceb72bf64c0ad771c5 380 kind=1 cid=clo-8a343137f07532c1 capc=2 argc=1 arity=67
+order 1000000
+module fn fn.wasm sha256:c61232d04f24493836a0dea1b88581a459b513c2ffbbe9b8758032458d50fe46 516 kind=1 arity=65
 leaf fn 0 "eve.mem/IHeapBytes--vs-t--heap-bytes"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-leaf clo-8a343137f07532c1 0 "-heap-bytes"
-leaf clo-8a343137f07532c1 1 "get"
-leaf clo-8a343137f07532c1 2 "assoc"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

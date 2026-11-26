@@ -1,0 +1,29 @@
+vs-record 1
+name java.lang.StrictMath/nextUp
+source src/java/lang/StrictMath.vs
+span sha256:671250b66353273a39174ee328f33f395315ca4ce82008576b7c1db18cac1404 55
+order 1000000
+module fn fn.wasm sha256:f16423f8505173ce4d5c67b9fe05669ada404b99a053068b4a51331a56ad0462 3064 kind=1 arity=65
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "nextUp"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "values-equal"
+leaf fn 14 "java.lang.StrictMath/-bexp"
+leaf fn 15 "nth"
+leaf fn 16 "java.lang.StrictMath/-pow2"
+leaf fn 17 "greater-than"
+leaf fn 18 "java.lang.StrictMath/-nz"
+leaf fn 19 "lookup-value"
+leaf fn 20 "vs.core/rt-dbl"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

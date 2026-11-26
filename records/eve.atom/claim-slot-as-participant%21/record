@@ -2,12 +2,8 @@ vs-record 1
 name eve.atom/claim-slot-as-participant!
 source vendor/eve/src/eve/atom.cljc
 span sha256:ca044ec175d72c06a693ab837378566a39b5fe798388c41119e8adc9c6705e08 333
-module meta meta.wasm sha256:506bdf072c277181f67d016cf9f42df8afd65b2ec43e29b3c970b9c8ef4a35b3 910 kind=0
+module meta meta.wasm sha256:342bdcaeac87319ffd4dd3b3f1146a20105c18624119ed1a1b6c40582ec0f8b0 988 kind=0
 module fn fn.wasm sha256:42d913e9da5f98259f83745f1e63a746bebdc2bbb0b2c437a027b2246020b125 783 kind=1 arity=65
-module clo-e6a7513f9531d6be clo-e6a7513f9531d6be.wasm sha256:bd6713cc794e3d5bcdc390c17f8caf0503ede0e75d800b78113b52fff2d1f269 2178 kind=1 cid=clo-e6a7513f9531d6be capc=2 argc=0 arity=66
-module clo-9438c5e28598ae24 clo-9438c5e28598ae24.wasm sha256:307dc45c7d3803f85c47c061be9fc3adc06b7e288e7cde481367ead47fe10a7d 1581 kind=1 cid=clo-9438c5e28598ae24 capc=3 argc=0 arity=67
-module clo-ed7d2e03c01ddafc clo-ed7d2e03c01ddafc.wasm sha256:3d571ab5530fe6c52e766bc4b7e94be250cf0722932ec8403c80db9f3e714cfc 612 kind=1 cid=clo-ed7d2e03c01ddafc capc=1 argc=1 arity=66
-module clo-ec5ffda2b77ada22 clo-ec5ffda2b77ada22.wasm sha256:086e4712b2380fb229dfccb57a5a456b77a4539773489355ab2399df31697fd3 751 kind=1 cid=clo-ec5ffda2b77ada22 capc=2 argc=1 arity=67
 leaf meta 0 "eve.atom/claim-slot-as-participant!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,41 +27,6 @@ leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "eve.atom/HOLD_JOINING"
 leaf fn 4 "clo-1698b8d9df930f9c"
 leaf fn 5 "eve.atom/with-root-write*"
-leaf clo-e6a7513f9531d6be 0 "System/currentTimeMillis"
-leaf clo-e6a7513f9531d6be 1 "vs.core/rt-lng-bits"
-leaf clo-e6a7513f9531d6be 2 "vs.core/num-quot"
-leaf clo-e6a7513f9531d6be 3 "vs.core/num-mul"
-leaf clo-e6a7513f9531d6be 4 "vs.core/num-sub"
-leaf clo-e6a7513f9531d6be 5 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_LO"
-leaf clo-e6a7513f9531d6be 6 "lookup-value"
-leaf clo-e6a7513f9531d6be 7 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf clo-e6a7513f9531d6be 8 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf clo-e6a7513f9531d6be 9 "vs.core/num-add"
-leaf clo-e6a7513f9531d6be 10 "vs.core/num-uint"
-leaf clo-e6a7513f9531d6be 11 "vs.core/num-long"
-leaf clo-e6a7513f9531d6be 12 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf clo-e6a7513f9531d6be 13 "vs.core/rt-ptab-call3"
-leaf clo-e6a7513f9531d6be 14 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
-leaf clo-9438c5e28598ae24 0 "\x02:closed?"
-leaf clo-9438c5e28598ae24 1 "get"
-leaf clo-9438c5e28598ae24 2 "deref"
-leaf clo-9438c5e28598ae24 3 "eve.deftype-proto.data/OFFSET_WS_CURRENT_EPOCH"
-leaf clo-9438c5e28598ae24 4 "lookup-value"
-leaf clo-9438c5e28598ae24 5 "eve.deftype-proto.data/ROOT_WORKER_REGISTRY_START"
-leaf clo-9438c5e28598ae24 6 "eve.deftype-proto.data/WORKER_SLOT_SIZE"
-leaf clo-9438c5e28598ae24 7 "vs.core/num-mul"
-leaf clo-9438c5e28598ae24 8 "vs.core/num-add"
-leaf clo-9438c5e28598ae24 9 "eve.mem/IMemRegion--vs-t--store-i32!"
-leaf clo-9438c5e28598ae24 10 "vs.core/rt-ptab-call3"
-leaf clo-9438c5e28598ae24 11 "eve.deftype-proto.data/OFFSET_WS_STATUS"
-leaf clo-9438c5e28598ae24 12 "eve.deftype-proto.data/WORKER_STATUS_INACTIVE"
-leaf clo-ed7d2e03c01ddafc 0 "nth"
-leaf clo-ed7d2e03c01ddafc 1 "identical?"
-leaf clo-ec5ffda2b77ada22 0 "get"
-leaf clo-ec5ffda2b77ada22 1 "nth"
-leaf clo-ec5ffda2b77ada22 2 "vs.core/num-min"
-leaf clo-ec5ffda2b77ada22 3 "vs.core/num-inc"
-leaf clo-ec5ffda2b77ada22 4 "assoc"
 inline eve.mem/-atomic-rmw?
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

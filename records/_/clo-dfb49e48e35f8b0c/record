@@ -2,8 +2,7 @@ vs-record 1
 name clo-dfb49e48e35f8b0c
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35ee03a8a3d396d4ab938ddfc7605f6bcc73b48166d057d1edeb57490aa8a4c3 830
-order 1010894
-module clo-dfb49e48e35f8b0c clo-dfb49e48e35f8b0c.wasm sha256:1a3a4aff670ba889667ab0e729623c38734a05021c56b2abd25dc9306cb84663 354 kind=1 cid=clo-dfb49e48e35f8b0c capc=0 argc=1 arity=65
+module clo-dfb49e48e35f8b0c clo-dfb49e48e35f8b0c.wasm sha256:6d9735795cbc453c00737adf65b586b205bdb375086c33bc94d9a8537fb98f7d 452 kind=1 cid=clo-dfb49e48e35f8b0c capc=0 argc=1 arity=65
 leaf clo-dfb49e48e35f8b0c 0 "vs.core/num-add"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.u64/rotl32
 source vendor/eve/src/eve/net/u64.cljc
 span sha256:1090dc67b5887fbcdc4f8cfa1dcb8239501431c47febaef8497a07c2efccd36c 130
-module meta meta.wasm sha256:393a60696ba045a1bae68597574324b59680e9544cadd13deebb0429183b3ee1 754 kind=0
-module fn fn.wasm sha256:90abf68516acfb964d132ad2d2140abd92d961061a1339ca4d11391d870db212 589 kind=1 arity=66
+module meta meta.wasm sha256:7b8681e55519414091faf0d84a1a2baa56f50ba4d257bb4ef9435b16370bd678 832 kind=0
+module fn fn.wasm sha256:51ee6ce2782208ffe62046a2109e12bfc25b91f5f888f35b25f1cc267d32c601 715 kind=1 arity=66
 leaf meta 0 "eve.net.u64/rotl32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 7 "vs.core/num-add"
 leaf fn 8 "eve.net.u64/TWO32"
 inline eve.net.u64/shl32
 inline eve.net.u64/u32
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

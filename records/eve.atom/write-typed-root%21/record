@@ -2,10 +2,8 @@ vs-record 1
 name eve.atom/write-typed-root!
 source vendor/eve/src/eve/atom.cljc
 span sha256:3cb357db6ef841a9d3277f7c979239890b4dafabdd258ecbae1c9fa19a79a97d 400
-module meta meta.wasm sha256:e12d509885dcaf3a5170e9ec9077c5b5b954110a9a008e881853e581e9a99f9a 916 kind=0
-module fn fn.wasm sha256:69d69b3bec911c1d42835893711b2b802d0145cada0c1243edc53492e77161b7 9427 kind=1 arity=66
-module clo-30e228afa6c190e1 clo-30e228afa6c190e1.wasm sha256:2ce8b03dd59531e241642b881ff37d7ea738dd477a1f3f7dd187f4f3e020752d 777 kind=1 cid=clo-30e228afa6c190e1 capc=2 argc=1 arity=67
-module clo-e5de284b07b5b9d6 clo-e5de284b07b5b9d6.wasm sha256:80c6152f6a0f19994e3776e56320bc426c5bd529688e55f7311a2465b8ab6318 768 kind=1 cid=clo-e5de284b07b5b9d6 capc=2 argc=1 arity=67
+module meta meta.wasm sha256:6099be4b30e3d146ed4cc5a2c2ac8d5457b08c957b0372f9d361e1a47bed234d 994 kind=0
+module fn fn.wasm sha256:0f0618d37c6908bdf972df1584e44c79032ed1d451061cb3c45862491bf5c95e 10159 kind=1 arity=66
 leaf meta 0 "eve.atom/write-typed-root!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,20 +57,16 @@ leaf fn 31 "number?"
 leaf fn 32 "vs.core/num-mul"
 leaf fn 33 "vs.core/num-add"
 leaf fn 34 "mmap/i32"
-leaf fn 35 "vs.core/num-lt"
-leaf fn 36 "aget"
-leaf fn 37 "mmap/u8!"
-leaf fn 38 "vs.core/num-inc"
-leaf fn 39 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf clo-30e228afa6c190e1 0 "nth"
-leaf clo-30e228afa6c190e1 1 "identical?"
-leaf clo-30e228afa6c190e1 2 "=="
-leaf clo-e5de284b07b5b9d6 0 "nth"
-leaf clo-e5de284b07b5b9d6 1 "identical?"
-leaf clo-e5de284b07b5b9d6 2 "=="
+leaf fn 35 "vs.core/rt-scope-open-mark"
+leaf fn 36 "vs.core/num-lt"
+leaf fn 37 "vs.core/num-double"
+leaf fn 38 "aget"
+leaf fn 39 "mmap/u8!"
+leaf fn 40 "vs.core/num-inc"
+leaf fn 41 "eve.deftype-proto.alloc/-sio-write-bytes!"
 inline eve.array/write-host-array!
 inline eve.deftype-proto.data/-backing-array
 inline eve.deftype-proto.data/-backing-subtype
 inline eve.encoding/host-array?
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

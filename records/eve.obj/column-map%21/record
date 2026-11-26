@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/column-map!
 source vendor/eve/src/eve/obj.cljc
 span sha256:154052974e4c48952a593ecafcbc6e87b539adf62466c67e1d1c4d5bd35387da 60
-module meta meta.wasm sha256:4af2199274489d2841f2d40b897889adc869d3e37391779b24b3ccaf7b593e03 668 kind=0
-module fn fn.wasm sha256:8349d8bbb9612c478575a56044f966fd92da8185a49e25c5d08b8079618162b1 1970 kind=1 arity=67
+module meta meta.wasm sha256:0b1c2da02da80f6d04d44b92ff07789a0a4b069bc969abed71545dfa556106c6 747 kind=0
+module fn fn.wasm sha256:f0209b6af3773c67fd2795284bd80885fc76ddf19a215f43ce3582e7c9586102 2129 kind=1 arity=67
 leaf meta 0 "eve.obj/column-map!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,5 @@ leaf fn 23 "vs.core/rt-ptab-call3"
 leaf fn 24 "vs.core/num-inc"
 inline eve.array/amap!
 inline eve.obj/column!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

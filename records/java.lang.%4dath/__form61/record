@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.Math/__form61
+source src/java/lang/Math.vs
+span sha256:c430942b5cd668d1e1b5c69bb3cb0f318ac09f00b42518e52a8503e612696596 79
+module meta meta.wasm sha256:a0e26a29af48f9fcf1255a9192bb4988b93ca5a209f74d1e7a1da617111d0435 544 kind=0
+leaf meta 0 "java.lang.Math"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "java.lang.Object"
+leaf meta 4 "zipmap"
+leaf meta 5 "vs.interop/register-class!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

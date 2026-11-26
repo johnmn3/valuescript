@@ -2,23 +2,8 @@ vs-record 1
 name java.util.Random/-new
 source src/java/util/Random.vs
 span sha256:747aacea533911b39c2d0eb9bf6208bf2c45d6185637d084c3a85d9f3f2703cd 106
-order 1006801
-module fn fn.wasm sha256:ee1ae70beb15e9346cfff679be626d7cd5e83f5886511a702d63b94e3f2c80d0 1122 kind=1 arity=65
-module clo-9200a1a9cf0ed2e2 clo-9200a1a9cf0ed2e2.wasm sha256:967f9b21f12aaf901c820a6c7c21e61b5beb7b66cae92a64126dbcd66bd699e0 1432 kind=1 cid=clo-9200a1a9cf0ed2e2 capc=0 argc=0 arity=64
-module clo-582b36e388873a07 clo-582b36e388873a07.wasm sha256:91038ae6a6f658d17b2aa2244d8206c88597f8433d7095d3529702f167fa33f9 1122 kind=1 cid=clo-582b36e388873a07 capc=0 argc=1 arity=65
-module clo-0f0a5ba643be6466 clo-0f0a5ba643be6466.wasm sha256:8d1415053de86679e4df88a4ec4e4c210a5244104ab9926fb2f9d2bf3cb27ba5 1074 kind=1 cid=clo-0f0a5ba643be6466 capc=0 argc=2 arity=66
-module clo-a721b11622fdf699 clo-a721b11622fdf699.wasm sha256:0f527a4bb3a844da29a02820abb9c3b3d40913d2b92c564e0f0f9eb5b3c5395d 358 kind=1 cid=clo-a721b11622fdf699 capc=0 argc=1 arity=65
-module clo-581df86ea23e9ab5 clo-581df86ea23e9ab5.wasm sha256:f835465d4949737142d9fafcba9514e4fd680c5201bfe381add12c3a6d8bfdc9 1072 kind=1 cid=clo-581df86ea23e9ab5 capc=0 argc=2 arity=66
-module clo-9339a1b90d53024b clo-9339a1b90d53024b.wasm sha256:93364c99019d9030c9646f9e1c0dcfd0829c077338d9f1c4de26b96690a0a93a 368 kind=1 cid=clo-9339a1b90d53024b capc=0 argc=3 arity=67
-module clo-b39f94fbfa11ed53 clo-b39f94fbfa11ed53.wasm sha256:dd85b662d4857a9b2684762b283f2b78217a84741d0f00db6c7f21cb96eb7445 488 kind=1 cid=clo-b39f94fbfa11ed53 capc=0 argc=1 arity=65
-module clo-ba709de7ff3d017a clo-ba709de7ff3d017a.wasm sha256:60f3daa14ecdbf9a29ad2f29eb41a5df35f03d0ad8c521758deaf70d7a014674 543 kind=1 cid=clo-ba709de7ff3d017a capc=0 argc=2 arity=66
-module clo-63470704ae71b898 clo-63470704ae71b898.wasm sha256:a994a018512c9940e97bd437f5bd99e918071ec33784a890dc48e8373b26a814 551 kind=1 cid=clo-63470704ae71b898 capc=0 argc=3 arity=67
-module clo-550d62aa9bf15bd0 clo-550d62aa9bf15bd0.wasm sha256:d9eeca89335a46035ba19e776d345dfac6bd595ff78318530a4408d3445966f3 505 kind=1 cid=clo-550d62aa9bf15bd0 capc=0 argc=1 arity=65
-module clo-a0506c886042a81d clo-a0506c886042a81d.wasm sha256:3ff63728e08a887d8dce7e36e9457f2a603c3614e10066c069387febf6d08e0a 536 kind=1 cid=clo-a0506c886042a81d capc=0 argc=2 arity=66
-module clo-0f430e06a0b4f178 clo-0f430e06a0b4f178.wasm sha256:c81fb611822e6b5c838d996e01cf93d8ac40343b2a1b96a1f748ebc0cd4d0dd3 598 kind=1 cid=clo-0f430e06a0b4f178 capc=0 argc=3 arity=67
-module clo-9430dcd3a6e60196 clo-9430dcd3a6e60196.wasm sha256:6134345d7c3b4dbbe61d78b4949d37edaf10d8d6d980914d1bc72a4bba9871de 445 kind=1 cid=clo-9430dcd3a6e60196 capc=0 argc=1 arity=65
-module clo-adab33691aed55f9 clo-adab33691aed55f9.wasm sha256:3a8553f56f67661b39dd7034aadbca07a781a90fa7c609e1c81fafe80b78da03 479 kind=1 cid=clo-adab33691aed55f9 capc=0 argc=1 arity=65
-module clo-dbeb64842c97ba70 clo-dbeb64842c97ba70.wasm sha256:882586cee39ec576bb4728ab6a5c4b85b1345808c2f729a52b37f535795da3c2 363 kind=1 cid=clo-dbeb64842c97ba70 capc=0 argc=1 arity=65
+order 1000000
+module fn fn.wasm sha256:d78c5b6c59a0dd11414fb4edbd69ffb6fe93b8b6d496e62ce135616ce0a286be 1220 kind=1 arity=65
 leaf fn 0 "\x02:state"
 leaf fn 1 "java.util.Random/-p48"
 leaf fn 2 "lookup-value"
@@ -35,93 +20,5 @@ leaf fn 12 "atom"
 leaf fn 13 "\x02:vs-type"
 leaf fn 14 "java.util.Random"
 leaf fn 15 "assoc"
-leaf clo-9200a1a9cf0ed2e2 0 "java.util.Random/-uniquifier"
-leaf clo-9200a1a9cf0ed2e2 1 "lookup-value"
-leaf clo-9200a1a9cf0ed2e2 2 "clo-1bbf86875aa16011"
-leaf clo-9200a1a9cf0ed2e2 3 "swap!"
-leaf clo-9200a1a9cf0ed2e2 4 "java.util.Random/-p32"
-leaf clo-9200a1a9cf0ed2e2 5 "mod"
-leaf clo-9200a1a9cf0ed2e2 6 "System/nanoTime"
-leaf clo-9200a1a9cf0ed2e2 7 "\x02:state"
-leaf clo-9200a1a9cf0ed2e2 8 "java.util.Random/-p48"
-leaf clo-9200a1a9cf0ed2e2 9 "java.util.Random/-p24"
-leaf clo-9200a1a9cf0ed2e2 10 "quot"
-leaf clo-9200a1a9cf0ed2e2 11 "java.util.Random/-mult-hi"
-leaf clo-9200a1a9cf0ed2e2 12 "java.util.Random/-mult-lo"
-leaf clo-9200a1a9cf0ed2e2 13 "identity"
-leaf clo-9200a1a9cf0ed2e2 14 "\x02:seed"
-leaf clo-9200a1a9cf0ed2e2 15 "\x02:gauss"
-leaf clo-9200a1a9cf0ed2e2 16 "vs.core/rt-kvmap-own"
-leaf clo-9200a1a9cf0ed2e2 17 "atom"
-leaf clo-9200a1a9cf0ed2e2 18 "\x02:vs-type"
-leaf clo-9200a1a9cf0ed2e2 19 "java.util.Random"
-leaf clo-9200a1a9cf0ed2e2 20 "assoc"
-leaf clo-582b36e388873a07 0 "\x02:state"
-leaf clo-582b36e388873a07 1 "java.util.Random/-p48"
-leaf clo-582b36e388873a07 2 "lookup-value"
-leaf clo-582b36e388873a07 3 "mod"
-leaf clo-582b36e388873a07 4 "java.util.Random/-p24"
-leaf clo-582b36e388873a07 5 "quot"
-leaf clo-582b36e388873a07 6 "java.util.Random/-mult-hi"
-leaf clo-582b36e388873a07 7 "java.util.Random/-mult-lo"
-leaf clo-582b36e388873a07 8 "identity"
-leaf clo-582b36e388873a07 9 "\x02:seed"
-leaf clo-582b36e388873a07 10 "\x02:gauss"
-leaf clo-582b36e388873a07 11 "vs.core/rt-kvmap-own"
-leaf clo-582b36e388873a07 12 "atom"
-leaf clo-582b36e388873a07 13 "\x02:vs-type"
-leaf clo-582b36e388873a07 14 "java.util.Random"
-leaf clo-582b36e388873a07 15 "assoc"
-leaf clo-0f0a5ba643be6466 0 "\x02:state"
-leaf clo-0f0a5ba643be6466 1 "get"
-leaf clo-0f0a5ba643be6466 2 "java.util.Random/-p48"
-leaf clo-0f0a5ba643be6466 3 "lookup-value"
-leaf clo-0f0a5ba643be6466 4 "mod"
-leaf clo-0f0a5ba643be6466 5 "java.util.Random/-p24"
-leaf clo-0f0a5ba643be6466 6 "quot"
-leaf clo-0f0a5ba643be6466 7 "java.util.Random/-mult-hi"
-leaf clo-0f0a5ba643be6466 8 "java.util.Random/-mult-lo"
-leaf clo-0f0a5ba643be6466 9 "identity"
-leaf clo-0f0a5ba643be6466 10 "\x02:seed"
-leaf clo-0f0a5ba643be6466 11 "\x02:gauss"
-leaf clo-0f0a5ba643be6466 12 "vs.core/rt-kvmap-own"
-leaf clo-0f0a5ba643be6466 13 "reset!"
-leaf clo-a721b11622fdf699 0 "java.util.Random/-next!"
-leaf clo-581df86ea23e9ab5 0 "\x02:vs-type"
-leaf clo-581df86ea23e9ab5 1 "java.lang.IllegalArgumentException"
-leaf clo-581df86ea23e9ab5 2 "\x02:message"
-leaf clo-581df86ea23e9ab5 3 "bound must be positive"
-leaf clo-581df86ea23e9ab5 4 "\x02:cause"
-leaf clo-581df86ea23e9ab5 5 "vs.core/rt-kvmap-own"
-leaf clo-581df86ea23e9ab5 6 "throw-error"
-leaf clo-581df86ea23e9ab5 7 "java.util.Random/-next!"
-leaf clo-581df86ea23e9ab5 8 "values-equal"
-leaf clo-581df86ea23e9ab5 9 "quot"
-leaf clo-581df86ea23e9ab5 10 "mod"
-leaf clo-9339a1b90d53024b 0 "java.util.Random/-next-int-range!"
-leaf clo-b39f94fbfa11ed53 0 "java.util.Random/-next!"
-leaf clo-b39f94fbfa11ed53 1 "vs.core/num-mul"
-leaf clo-b39f94fbfa11ed53 2 "vs.core/num-add"
-leaf clo-ba709de7ff3d017a 0 "\x02:vs-type"
-leaf clo-ba709de7ff3d017a 1 "java.lang.UnsupportedOperationException"
-leaf clo-ba709de7ff3d017a 2 "\x02:message"
-leaf clo-ba709de7ff3d017a 3 "Random.nextLong(bound) is not carried"
-leaf clo-ba709de7ff3d017a 4 "\x02:cause"
-leaf clo-ba709de7ff3d017a 5 "vs.core/rt-kvmap-own"
-leaf clo-ba709de7ff3d017a 6 "throw-error"
-leaf clo-63470704ae71b898 0 "\x02:vs-type"
-leaf clo-63470704ae71b898 1 "java.lang.UnsupportedOperationException"
-leaf clo-63470704ae71b898 2 "\x02:message"
-leaf clo-63470704ae71b898 3 "Random.nextLong(origin, bound) is not carried"
-leaf clo-63470704ae71b898 4 "\x02:cause"
-leaf clo-63470704ae71b898 5 "vs.core/rt-kvmap-own"
-leaf clo-63470704ae71b898 6 "throw-error"
-leaf clo-550d62aa9bf15bd0 0 "java.util.Random/-next!"
-leaf clo-a0506c886042a81d 0 "java.util.Random/-next!"
-leaf clo-0f430e06a0b4f178 0 "java.util.Random/-next!"
-leaf clo-9430dcd3a6e60196 0 "java.util.Random/-next!"
-leaf clo-adab33691aed55f9 0 "java.util.Random/-next!"
-leaf clo-adab33691aed55f9 1 "values-equal"
-leaf clo-dbeb64842c97ba70 0 "java.util.Random/-next-gaussian!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

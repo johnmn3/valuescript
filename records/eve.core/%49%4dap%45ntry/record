@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/IMapEntry
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:70b7cfdd201d23b95f2fec9c9d1c9b2eb0acf65b162b8904f55a0ce6b7c073e9 51
-module value value.wasm sha256:c3184f116fd8865a925ffccbf1cddd70ed519cd9f8650cdda78e70072e83e830 406 kind=2
-module meta meta.wasm sha256:3398e3a7e8329922aeed7b4cab10b229bd9fa519294c9dd2606a183f5ddfb2be 405 kind=0
-module meta.1 meta.1.wasm sha256:02b5d45ac5cf1226abc8f9e879ec1078f39edb69e304d435b3b7ec20560e9512 667 kind=0
-module meta.2 meta.2.wasm sha256:35f73dde8ad4b77308c5e86eff18ea40906f9d8af324ac92f959ed8d522ef128 653 kind=0
+module value value.wasm sha256:fe1669ff938f5301f04fb8c35d019183302ef31ea76acc9f057bae009ce58c34 484 kind=2
+module meta meta.wasm sha256:88adc8d4a5df64a8777a8e27f1681c74657eb2b40062855da4e55ddb86ca37d7 483 kind=0
+module meta.1 meta.1.wasm sha256:172d1f96396de45641af0ee1f8b614ec5e0ba42d7f274a371225be83daef6d04 746 kind=0
+module meta.2 meta.2.wasm sha256:363c0d73695ca1135fa2b19f8bea6f9f7c69d5b7343ddaeff5f50b80683ceff8 732 kind=0
 leaf value 0 "eve.core/IMapEntry"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.core/IMapEntry--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

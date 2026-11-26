@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/amap!
 source vendor/eve/src/eve/array.cljc
 span sha256:1727d0d33b96da8a81978ea8f6c859e944d7fd8faa942a9ffc065477d27c30fe 246
-module meta meta.wasm sha256:1cb308a815477e9815a97572c2d79f348320e7d70eae5b95ef281aa20ab892d3 892 kind=0
-module fn fn.wasm sha256:6f1c003c291152309960a0159b08803405f749cb99c757b4a610907796999cda 1684 kind=1 arity=66
+module meta meta.wasm sha256:09feda06b06a026588dedc425ce08a97a65924783ed6ce1a3dd620cc627b81f7 970 kind=0
+module fn fn.wasm sha256:7c5fe660d93c506228e9c6db402bc7ee718f966a1236d5ce8390935291c91466 1809 kind=1 arity=66
 leaf meta 0 "eve.array/amap!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,4 +47,4 @@ inline eve.array/aget
 inline eve.array/aset!
 inline eve.core/count
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

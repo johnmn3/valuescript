@@ -2,16 +2,8 @@ vs-record 1
 name java.lang.Throwable/add-suppressed
 source src/java/lang/Throwable.vs
 span sha256:62e3bc33d5b49c42735e03bddb04bf743ac349c2c08670bda062ad45c4f29232 418
-order 1006777
-module fn fn.wasm sha256:c038d11817c8e95852fca72ef728ab6f5d71480f6e879eba7a54ef2f382dbde6 1216 kind=1 arity=66
-module clo-2a7b3ac48c35466e clo-2a7b3ac48c35466e.wasm sha256:83ea5d0f836f386a91d3aad12dba69b0408065cb2830ad65d4547387c01f02cc 351 kind=1 cid=clo-2a7b3ac48c35466e capc=0 argc=1 arity=65
-module clo-e6cb8851961dfffa clo-e6cb8851961dfffa.wasm sha256:d9802f43c2fd119fe629d1bcceebdc1692944b53a08c4c36e5648af7a3517e17 366 kind=1 cid=clo-e6cb8851961dfffa capc=0 argc=1 arity=65
-module clo-29c551c950498a4c clo-29c551c950498a4c.wasm sha256:b4b55695a8e16a82c05a9d2862e5949eca1b48919c5896f0fe4c190864cfaa2b 598 kind=1 cid=clo-29c551c950498a4c capc=0 argc=1 arity=65
-module clo-5b0beeadbd4a1d82 clo-5b0beeadbd4a1d82.wasm sha256:13660e25ca8d281a91b14fb0829644ce156d47608166249e3d2ae1379140f115 1408 kind=1 cid=clo-5b0beeadbd4a1d82 capc=0 argc=2 arity=66
-module clo-be689fb0695537c6 clo-be689fb0695537c6.wasm sha256:22508b782637bdd19aa83866ea1c42b9055b4e9073f023b06db6f702e80e64a5 603 kind=1 cid=clo-be689fb0695537c6 capc=0 argc=1 arity=65
-module clo-3ef319f67bfac53d clo-3ef319f67bfac53d.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-3ef319f67bfac53d capc=0 argc=1 arity=65
-module clo-b8d4530aacdb7952 clo-b8d4530aacdb7952.wasm sha256:ed4631d90d3151c0dd38d70568902278b3992808d542d88c822cbe1c61c3874d 420 kind=1 cid=clo-b8d4530aacdb7952 capc=0 argc=1 arity=65
-module clo-2cc1fd51e5402b1a clo-2cc1fd51e5402b1a.wasm sha256:e3e723e5f06865396d402f57cb86629b2050a99e60da8452fb7f5d4d7ff215b6 367 kind=1 cid=clo-2cc1fd51e5402b1a capc=0 argc=2 arity=66
+order 1000000
+module fn fn.wasm sha256:0f3d8f97d35ca4066d80df1e600c21d1efcd27b8a814347d91c3b24286a7453e 1365 kind=1 arity=66
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -31,45 +23,5 @@ leaf fn 15 "lookup-value"
 leaf fn 16 "update"
 leaf fn 17 "clo-9a053bd4b3c75272"
 leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-2a7b3ac48c35466e 0 "\x02:message"
-leaf clo-2a7b3ac48c35466e 1 "get"
-leaf clo-e6cb8851961dfffa 0 "getMessage"
-leaf clo-e6cb8851961dfffa 1 "vs.interop/invoke"
-leaf clo-29c551c950498a4c 0 "\x02:cause"
-leaf clo-29c551c950498a4c 1 "get"
-leaf clo-29c551c950498a4c 2 "java.lang.Throwable/recorded-causes"
-leaf clo-29c551c950498a4c 3 "lookup-value"
-leaf clo-29c551c950498a4c 4 "deref"
-leaf clo-5b0beeadbd4a1d82 0 "\x02:cause"
-leaf clo-5b0beeadbd4a1d82 1 "get"
-leaf clo-5b0beeadbd4a1d82 2 "java.lang.Throwable/recorded-causes"
-leaf clo-5b0beeadbd4a1d82 3 "lookup-value"
-leaf clo-5b0beeadbd4a1d82 4 "deref"
-leaf clo-5b0beeadbd4a1d82 5 "some?"
-leaf clo-5b0beeadbd4a1d82 6 "java.lang.IllegalStateException"
-leaf clo-5b0beeadbd4a1d82 7 "Can't overwrite cause with "
-leaf clo-5b0beeadbd4a1d82 8 "a null"
-leaf clo-5b0beeadbd4a1d82 9 "toString"
-leaf clo-5b0beeadbd4a1d82 10 "vs.interop/invoke"
-leaf clo-5b0beeadbd4a1d82 11 "str"
-leaf clo-5b0beeadbd4a1d82 12 "vs.interop/throw!"
-leaf clo-5b0beeadbd4a1d82 13 "values-equal"
-leaf clo-5b0beeadbd4a1d82 14 "java.lang.IllegalArgumentException"
-leaf clo-5b0beeadbd4a1d82 15 "Self-causation not permitted"
-leaf clo-5b0beeadbd4a1d82 16 "vs.core/rt-win-open"
-leaf clo-5b0beeadbd4a1d82 17 "vs.core/rt-win-q1"
-leaf clo-5b0beeadbd4a1d82 18 "vs.core/rt-win-q2"
-leaf clo-5b0beeadbd4a1d82 19 "assoc"
-leaf clo-5b0beeadbd4a1d82 20 "vs.core/prog-h-state-swap-stmt4"
-leaf clo-be689fb0695537c6 0 "getLocalizedMessage"
-leaf clo-be689fb0695537c6 1 "vs.interop/invoke"
-leaf clo-be689fb0695537c6 2 "vs.interop/class-name-of"
-leaf clo-be689fb0695537c6 3 ": "
-leaf clo-be689fb0695537c6 4 "str"
-leaf clo-b8d4530aacdb7952 0 "java.lang.Throwable/recorded-suppressed"
-leaf clo-b8d4530aacdb7952 1 "lookup-value"
-leaf clo-b8d4530aacdb7952 2 "deref"
-leaf clo-b8d4530aacdb7952 3 "get"
-leaf clo-2cc1fd51e5402b1a 0 "java.lang.Throwable/add-suppressed"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

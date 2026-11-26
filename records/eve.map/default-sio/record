@@ -2,8 +2,8 @@ vs-record 1
 name eve.map/default-sio
 source vendor/eve/src/eve/map.cljc
 span sha256:8537a4e8f296d09b9a640e768248e4877d373d3c71af976b47571f8a49e1325c 195
-module meta meta.wasm sha256:8de01b27b08de2e31c83808d5af1bd3d9ec710d363c2aace08d5a993325f7d36 865 kind=0
-module fn fn.wasm sha256:33b30925cccde16ec51fdf0ec4592d6ff444b010fe0d0d17409ab5ed0c86c0fe 679 kind=1 arity=64
+module meta meta.wasm sha256:132bbaac8af957c73f0eb31dcc3e9d3254e907e27c9d889291d3a2cc321edd79 943 kind=0
+module fn fn.wasm sha256:8a9782ca7f65a112c48a27c61a2abb044d19ba62aaabf98fec59246f404e0bec 757 kind=1 arity=64
 leaf meta 0 "eve.map/default-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 6 "ex-info"
 leaf fn 7 "throw-error"
 inline eve.deftype-proto.alloc/current-sio
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

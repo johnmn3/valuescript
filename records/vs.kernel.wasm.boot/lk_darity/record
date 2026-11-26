@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/lk_darity
 source src/vs/kernel/wasm/boot.vs
 span sha256:f23b5ae0ba6ac0b2ff6861990fd8d86f71ceeb099ffc3162abc4d629f545e384 1124
-module kbody k1.body sha256:5a98137ee0e86501685165241967d479e2c81c73a1705aaeaeed4203148c01d7 225 mode=k1
+module kbody k1.body sha256:2908217da252e397936ee652a9cb8e6b7e510460dbf98ea88a19a7e3b084c0e2 225 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e

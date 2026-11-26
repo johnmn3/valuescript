@@ -1,0 +1,12 @@
+vs-record 1
+name clo-be258081d14470ec
+source vendor/eve/src/eve/tally.cljc
+span sha256:e59ce2cb084be68368857e3ec1e11f07b53fa674a3f066b43de2af91c718a37b 1001
+module clo-be258081d14470ec clo-be258081d14470ec.wasm sha256:ec94bf9270c090f05ac72a37b8c4bd6a85da9cac6371283eb3d0ad968a41bbc5 578 kind=1 cid=clo-be258081d14470ec capc=0 argc=2 arity=66
+leaf clo-be258081d14470ec 0 "nth"
+leaf clo-be258081d14470ec 1 "conj"
+leaf clo-be258081d14470ec 2 "lookup-value"
+leaf clo-be258081d14470ec 3 "fnil"
+leaf clo-be258081d14470ec 4 "update"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

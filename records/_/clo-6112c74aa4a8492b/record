@@ -1,0 +1,26 @@
+vs-record 1
+name clo-6112c74aa4a8492b
+source vendor/eve/src/eve/tally.cljc
+span sha256:0e7572d147fec9512ed7d7b79bffe44b0c60bbc384402633e420e96d986cf7cc 1373
+module clo-6112c74aa4a8492b clo-6112c74aa4a8492b.wasm sha256:42441758dc32c5e501538fa0de193fabfe85ace2f4e769dd6d45539500dd1057 3080 kind=1 cid=clo-6112c74aa4a8492b capc=1 argc=1 arity=66
+leaf clo-6112c74aa4a8492b 0 "nth"
+leaf clo-6112c74aa4a8492b 1 "vs.core/num-long"
+leaf clo-6112c74aa4a8492b 2 "eve.deftype-proto.alloc/BLOCK_IDX_BITS"
+leaf clo-6112c74aa4a8492b 3 "lookup-value"
+leaf clo-6112c74aa4a8492b 4 "vs.core/num-bnot"
+leaf clo-6112c74aa4a8492b 5 "vs.core/rt-lng-bits"
+leaf clo-6112c74aa4a8492b 6 "vs.core/num-ulong"
+leaf clo-6112c74aa4a8492b 7 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
+leaf clo-6112c74aa4a8492b 8 "vs.core/num-lt"
+leaf clo-6112c74aa4a8492b 9 "eve.deftype-proto.alloc/allocated?"
+leaf clo-6112c74aa4a8492b 10 "eve.deftype-proto.alloc/desc-row"
+leaf clo-6112c74aa4a8492b 11 "number?"
+leaf clo-6112c74aa4a8492b 12 "vs.core/num-add"
+leaf clo-6112c74aa4a8492b 13 "mmap/load-i32"
+leaf clo-6112c74aa4a8492b 14 "mmap/i32"
+leaf clo-6112c74aa4a8492b 15 "eve.mem/-load-i32"
+leaf clo-6112c74aa4a8492b 16 "eve.tally/F_PUB"
+leaf clo-6112c74aa4a8492b 17 "vs.core/num-zero?"
+leaf clo-6112c74aa4a8492b 18 "boolean"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

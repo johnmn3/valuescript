@@ -1,0 +1,8 @@
+vs-record 1
+name clo-ac3a46988e75eaa2
+source vendor/eve/src/eve/atom.cljc
+span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
+module clo-ac3a46988e75eaa2 clo-ac3a46988e75eaa2.wasm sha256:75b13cdf014b4583c4a8a8218be889e337858d0960ab97feb3653f00eb61b7a0 436 kind=1 cid=clo-ac3a46988e75eaa2 capc=0 argc=1 arity=65
+leaf clo-ac3a46988e75eaa2 0 "#eve/MmapAtomDomain"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

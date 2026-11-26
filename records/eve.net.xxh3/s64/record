@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/s64
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:0f8e815b3344f7066610150f1887bcf82a88af7b283f41637bf7239e94f205d0 36
-module meta meta.wasm sha256:5b8bec9bc309b8967ee497dc87883ba935fd3d0fdbfeabc755c49f9ee14c24cf 687 kind=0
-module fn fn.wasm sha256:eb86bac3820f84960c71fb96dfc502132f3b95e5bcd80bc51f0f52947203b6ed 399 kind=1 arity=65
+module meta meta.wasm sha256:5b31f90f54f94d44af7df0066443284749a1ab0563f1a5226117cd810b344497 766 kind=0
+module fn fn.wasm sha256:53ed98e94a80a9b6e9e431ec88fd4111d70534171c7e80d35c23218e7d1de211 497 kind=1 arity=65
 leaf meta 0 "eve.net.xxh3/s64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.xxh3/SECRET"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.net.u64/from-le"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

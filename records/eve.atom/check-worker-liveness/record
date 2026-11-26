@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/check-worker-liveness
 source vendor/eve/src/eve/atom.cljc
 span sha256:b42f4feca815e6cd28fae00e3953e7adff89bc7b8a87888f066520a49f637de9 93
-module meta meta.wasm sha256:9167650c1333721a860208f8346d531ca314b830578aa1d21a32178b539ba3e4 681 kind=0
-module fn fn.wasm sha256:5493823fec3ec8d06adf17b76327eb116458be9ca13f6ad065f0a9d6b30cb733 1643 kind=1 arity=66
+module meta meta.wasm sha256:68d3fee7a827d3ff062063fd7db433df514b82f6d4876f6b546fc891262edc8e 760 kind=0
+module fn fn.wasm sha256:e52168fa7f1423ac95932cb3d73ea8ec7c6c6efa305692af8262b95ae9c88d74 1768 kind=1 arity=66
 leaf meta 0 "eve.atom/check-worker-liveness"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ leaf fn 15 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 16 "vs.core/num-gt"
 inline eve.atom/heartbeat-stale?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

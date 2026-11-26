@@ -1,0 +1,30 @@
+vs-record 1
+name eve.jlog/read-record
+source vendor/eve/src/eve/jlog.cljc
+span sha256:0ee97c72f2d911f5afc58a8c6c27081e19d8acaef70d1eca529b5019feb8d572 177
+module meta meta.wasm sha256:3be7bd4bb9fddd714f72ad12f6c4b46e8ba322f9c6320eabdb71b2e9d5d376bb 883 kind=0
+module fn fn.wasm sha256:6943ddb547cc1f0dd28db491a0a9b688525876537c63fbc2c89c9dc49ec02f47 948 kind=1 arity=66
+leaf meta 0 "eve.jlog/read-record"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-record"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The valid record of SEQ (in its slot), or nil: unwritten, torn, another lap's, another file's."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01log"
+leaf meta 12 "\x01seq"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "\x02:mask"
+leaf fn 2 "get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "eve.jlog/decode-at"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/read-node-next
 source vendor/eve/src/eve/list.cljc
 span sha256:bf0cddf0cd11bd46d2aa4ddc6ab40197f89f082744b77e44539f776da90bdb5c 130
-module meta meta.wasm sha256:004ab12df1f0e793ac8fdbddf6fdda2370014a7d107b4652582f8b87caedaca3 761 kind=0
-module fn fn.wasm sha256:3438579e89950d89101f94cb4bdf42ea9e3a90335e0bbd3a85446295c7aa2cf2 3124 kind=1 arity=66
+module meta meta.wasm sha256:183ca0cfda69c6d387e324a28ecacede131bd41a3f18e1f82c4ecc307ffd75e6 839 kind=0
+module fn fn.wasm sha256:823c019d7d9fac9e997566294055de1742d41e82c027e655ee9064e19734b7d0 3249 kind=1 arity=66
 leaf meta 0 "eve.list/read-node-next"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ leaf fn 8 "mmap/load-i32"
 leaf fn 9 "eve.deftype-proto.alloc/-sio-read-i32"
 inline eve.slab-io/read-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

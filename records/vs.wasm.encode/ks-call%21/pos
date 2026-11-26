@@ -1,17 +1,15 @@
 == fn
 vs-pos 1 relative
 b0+11 2 4 11 4 26 vs.wasm.encode/fn-row
-b0+87 2 -4 19 -4 113 when
+b0+70 2 -2 17 -2 34
+b0+80 2 4 11 4 26 vs.wasm.encode/fn-row
+b0+87 2 4 3 6 47
 b0+89 2 5 11 5 19
-b0+226 2 -4 19 -4 113 when
-b0+228 2 5 29 5 65
-b0+236 2 -8 11 -8 43 vs.wasm.encode/fn-row
-b0+338 2 -2 7 -2 35 vs.wasm.encode/uleb!
-b0+435 2 -6 35 -6 61
-b0+439 2 -8 11 -8 43 vs.wasm.encode/fn-row
-b0+465 2 -4 19 -4 113 when
-b0+468 2 -5 54 -5 94 vs.wasm.encode/b!
-b0+486 2 -4 19 -4 113 when
-b0+487 2 6 28 6 45
-b0+497 2 6 18 6 46 vs.wasm.encode/uleb!
-b0+515 0 0 0 0 0
+b0+226 2 4 3 6 47
+b0+228 2 -5 59 -5 79
+b0+236 2 4 3 6 47
+b0+469 2 6 5 6 17 vs.wasm.encode/b!
+b0+487 2 4 3 6 47
+b0+488 2 6 28 6 45
+b0+498 2 -4 19 -4 113 vs.wasm.encode/uleb!
+b0+516 0 0 0 0 0

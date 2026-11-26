@@ -1,0 +1,9 @@
+vs-record 1
+name clo-53a4fd84b7e29663
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:ceddd17c91729863c98eafc55e37b59796bf9a475c9c5fa6affc030f203299b6 1008
+module clo-53a4fd84b7e29663 clo-53a4fd84b7e29663.wasm sha256:4eb121b9d332d9ea73c6019b8cbb1a1a01dfa3e278f5871fc6331ea723cdbe1c 1081 kind=1 cid=clo-53a4fd84b7e29663 capc=0 argc=2 arity=66
+leaf clo-53a4fd84b7e29663 0 "vs.core/num-bnot"
+leaf clo-53a4fd84b7e29663 1 "vs.core/rt-lng-bits"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

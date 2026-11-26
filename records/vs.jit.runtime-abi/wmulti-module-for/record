@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:7279bc30ca9dea7df6ac066b1dc899fe2a99557c7716f4bd00273df7415ee18f 6335
-module fn fn.wasm sha256:d80b5eaf69919da74a55310d58c92774b2791d575f1853b29562cd431b7cc784 8836 kind=1
+module fn fn.wasm sha256:69ef7f8d5dc734aca83211f0ba1a2a8e6da1fba8fdd96598b293743b1e989120 8808 kind=1
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/emit-gap"
@@ -13,12 +13,12 @@ leaf fn 6 "values-equal"
 leaf fn 7 "vs.jit.runtime-abi/wmulti-cond"
 leaf fn 8 "vs.jit-wasm/w5-sc-need"
 leaf fn 9 "vs.jit-wasm/mark-host-abi"
-leaf fn 10 "vs.core/rt-drop-own"
-leaf fn 11 "vs.jit-wasm/uni-mark"
-leaf fn 12 "vs.jit-wasm/mark-boolbox"
-leaf fn 13 "vs.jit-wasm/mark-boxfi"
-leaf fn 14 "vs.jit-wasm/mb-fn-begin"
-leaf fn 15 "vs.jit-wasm/mb-set-remap"
+leaf fn 10 "vs.jit-wasm/uni-mark"
+leaf fn 11 "vs.jit-wasm/mark-boolbox"
+leaf fn 12 "vs.jit-wasm/mark-boxfi"
+leaf fn 13 "vs.jit-wasm/mb-fn-begin"
+leaf fn 14 "vs.jit-wasm/mb-set-remap"
+leaf fn 15 "vs.core/rt-drop-own"
 leaf fn 16 "vs.jit.runtime-abi/mb-set-multi"
 leaf fn 17 "vs.jit-wasm/mark-self-funcidx"
 leaf fn 18 "vs.jit.wasm-builder/header"
@@ -89,4 +89,4 @@ inline vs.jit.runtime-abi/wu-r1
 inline vs.jit.runtime-abi/wu-tr
 inline vs.jit.runtime-abi/wuni-arity-typeidx
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

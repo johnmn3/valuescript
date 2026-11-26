@@ -1,0 +1,35 @@
+vs-record 1
+name eve.atom/jlog-await!
+source vendor/eve/src/eve/atom.cljc
+span sha256:001d7fe4a116d4d5fc4f113cb16576fcca39ee60a501799d1226c96d1abfff48 359
+module meta meta.wasm sha256:21c5e874503934d24e2f7428ca90c58bf3c7391b4a9d84157158a43744d50176 1013 kind=0
+module fn fn.wasm sha256:c29ce045723346bce4729753a9e4e27ab6ffb3b37e5c3beabeb1ebbdcdae4409 745 kind=1 arity=66
+leaf meta 0 "eve.atom/jlog-await!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-await!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Return once the log's prefix watermark has passed SEQ (eve.jlog/await-durable!: this process forces what is\x0a   ready; a dead writer's hole is voided after a whole-domain force)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01seq"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:journal"
+leaf fn 1 "get"
+leaf fn 2 "\x02:log"
+leaf fn 3 "\x02:root-r"
+leaf fn 4 "eve.atom/jlog-stale?"
+leaf fn 5 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
+leaf fn 6 "lookup-value"
+leaf fn 7 "clo-7224e524ff269912"
+leaf fn 8 "eve.jlog/await-durable!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

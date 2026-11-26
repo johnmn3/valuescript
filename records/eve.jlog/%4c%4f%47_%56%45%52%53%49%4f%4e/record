@@ -1,0 +1,22 @@
+vs-record 1
+name eve.jlog/LOG_VERSION
+source vendor/eve/src/eve/jlog.cljc
+span sha256:6d3d9019bd1e8520eec660c5f7fa8cfb713358aad1a8a833fe7e888e0205995f 27
+module value value.wasm sha256:60a643345b69e63a5449d1a81d2e2cfb95a68a20ed1aa812cf50bb5b4e85ac4e 458 kind=2
+module meta meta.wasm sha256:7dd172b309cfa426a1a82da3d5117a7b2139c4da390bc6af1e96f42986b08497 686 kind=0
+leaf value 0 "eve.jlog/LOG_VERSION"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.jlog/LOG_VERSION"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01LOG_VERSION"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

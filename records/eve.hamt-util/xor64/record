@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xor64
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:9fd6497df06839f7e4294b62ab604747f6ac2f2a33cacabb678c7aaf70c0ec48 63
-module meta meta.wasm sha256:3ea7fde84e786ec5a64125376c7eccedd2ae94a1f826b5f6767b7643c9cfb62d 763 kind=0
-module fn fn.wasm sha256:49f47c43e3f10eb807ebd384bf1ed9f66f44617b9bc720ab3bb59f625ee71ae6 1335 kind=1 arity=66
+module meta meta.wasm sha256:0653614881b61425e4154c554fec90b1e0f9f44633950d78aa4dfcfec1a9879f 841 kind=0
+module fn fn.wasm sha256:1b898e02e97c286c7c99d645aa33458ee8500c5d07b35743dd262d4338a8ea1b 1460 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xor64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,4 +28,4 @@ leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "identity"
 inline eve.hamt-util/xor32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

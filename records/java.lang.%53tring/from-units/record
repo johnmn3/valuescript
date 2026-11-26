@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/from-units
 source src/java/lang/String.vs
 span sha256:1f123bf5eac0e5335be33e3152b79c3c15bf18a791be8933615461230b03a56d 109
-order 1007495
-module fn fn.wasm sha256:a0f0c0f1dde250969240cd718a85addfec3a2c09b8a291d2345792cadbb4f5d9 1611 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:498955371ba2d93878955886714bed2ae0857475b5ec382a19f3efa3310ccf1e 1709 kind=1 arity=65
 leaf fn 0 "str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "char"
@@ -17,4 +17,4 @@ leaf fn 9 "vs.core/rt-supersede"
 leaf fn 10 "map"
 leaf fn 11 "apply"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

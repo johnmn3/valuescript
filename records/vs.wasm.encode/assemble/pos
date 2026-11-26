@@ -7,7 +7,7 @@ b0+77 2 2 3 9 78
 b0+79 2 2 51 2 63
 b0+89 2 2 3 9 78
 b0+91 2 3 18 4 95
-b0+93 2 0 34 0 36 vs.wasm.encode/od-byte-str
+b0+93 2 3 19 3 37 vs.wasm.encode/od-byte-str
 b0+115 2 3 18 4 95
 b0+117 2 3 38 3 56 vs.wasm.encode/od-byte-str
 b0+140 2 3 18 4 95

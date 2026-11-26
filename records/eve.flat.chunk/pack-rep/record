@@ -1,10 +1,10 @@
 vs-record 1
 name eve.flat.chunk/pack-rep
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:e3aa713c3daf07ef03b9db6787e2ec8852047acbb2a5666ce665e3c5937ca7fd 304
-module meta meta.wasm sha256:625764a6e420e040a4e0b429f588f5dfc9462889553c9ee984af9a16cbc39004 1031 kind=0
-module fn fn.wasm sha256:91c6577367c2a846f60a55a6bb89b6942239b97feabfb99b69fc2ad7b2dd3216 406 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:6d3a4316a8891f9dce427f8f715be9f0a534525176c9139c5dfbc95902e8fbe0 390 kind=1 arity=66
+span sha256:15d6902668c9518db18a5f443ff2745e4cddc18a8741ff4a02ac58ce0785703b 613
+module meta meta.wasm sha256:db6ecbcbbce28a1f3542593f22533f655b0f01f3178369c8a72a00c917d0e00a 1298 kind=0
+module fn fn.wasm sha256:bce24fda84d0bd58104ccb61df11338d274f0c96b326b54ce2c3cec730245cbd 504 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:0d6b0b40a0ca9e7798770995288da52943c1dea4581c209d4ec9ba9160875641 515 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/pack-rep"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -14,7 +14,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01pack-rep"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "A rep as chunk bytes. Public for eve.flat.sister's construction\x0a   path, which reaches it by requiring-resolve on the runtime-require\x0a   hosts and by a static table on ClojureScript."
+leaf meta 9 "A rep as chunk bytes. Public for eve.flat.sister's construction\x0a   path, which reaches it by requiring-resolve on the runtime-require\x0a   hosts and by a static table on ClojureScript.\x0a   On ClojureScript (and nbb) a plain EDN rep is packed by a native\x0a   JS FORMAT-V1 writer (eve.flat.pack-plain): the same bytes as the\x0a   scan/build-chunk path, including the root recipe."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01rep"
 leaf meta 12 "\x02:tag"
@@ -29,5 +29,5 @@ leaf fn 0 "eve.flat.chunk/scan"
 leaf fn 1 "eve.flat.chunk/build-chunk"
 leaf fn.1 0 "eve.flat.chunk/scan"
 leaf fn.1 1 "eve.flat.chunk/build-chunk"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-ef8c28ca4b24b83d
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:f2ed57f4d49c532bc7617930f334efdabe2474e4738e8aff4175616c636ec9b5 425
+module clo-ef8c28ca4b24b83d clo-ef8c28ca4b24b83d.wasm sha256:c7d2a86836881a8fee554da90e48d462ae0262176b627442f5e3290db39197b3 541 kind=1 cid=clo-ef8c28ca4b24b83d capc=2 argc=1 arity=67
+leaf clo-ef8c28ca4b24b83d 0 "-sync-range!"
+leaf clo-ef8c28ca4b24b83d 1 "get"
+leaf clo-ef8c28ca4b24b83d 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

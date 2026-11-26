@@ -1,0 +1,13 @@
+vs-record 1
+name clo-992204f843b2df55
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:0970be047a7e3bb5b939ef437b88ff6ad275ff212c428e359cededde164e62dc 1176
+module clo-992204f843b2df55 clo-992204f843b2df55.wasm sha256:466c4f0c1f04798c7167b3aac9a08acca2b3e4afd2f9c826ee9ed19b249b99ad 606 kind=1 cid=clo-992204f843b2df55 capc=0 argc=1 arity=65
+leaf clo-992204f843b2df55 0 "nth"
+leaf clo-992204f843b2df55 1 "eve.obj.impl/type-alignments"
+leaf clo-992204f843b2df55 2 "lookup-value"
+leaf clo-992204f843b2df55 3 "get"
+leaf clo-992204f843b2df55 4 "vs.core/num-sub"
+leaf clo-992204f843b2df55 5 "str"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

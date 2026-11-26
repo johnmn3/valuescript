@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f3578cffe1e8dc5f
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:c8b8a8d46964ee3814ffd093291edf3e05887bcbc2748d414c9b04ec9c516a8a 1597
+module clo-f3578cffe1e8dc5f clo-f3578cffe1e8dc5f.wasm sha256:f445be00a6d1ef180d0bbbd04f31f73081aeabe3b1f3bce71988a5300309e559 469 kind=1 cid=clo-f3578cffe1e8dc5f capc=0 argc=1 arity=65
+leaf clo-f3578cffe1e8dc5f 0 "clojure.core"
+leaf clo-f3578cffe1e8dc5f 1 "name"
+leaf clo-f3578cffe1e8dc5f 2 "symbol"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,24 @@
+vs-record 1
+name clo-dabd92868dd920a7
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-dabd92868dd920a7 clo-dabd92868dd920a7.wasm sha256:2cb275756007af653878c707f8662aaa566172885c1d3c6e3fb5d3acd51314a4 2281 kind=1 cid=clo-dabd92868dd920a7 capc=0 argc=1 arity=65
+leaf clo-dabd92868dd920a7 0 "meta"
+leaf clo-dabd92868dd920a7 1 "\x02:tag"
+leaf clo-dabd92868dd920a7 2 "get"
+leaf clo-dabd92868dd920a7 3 "symbol?"
+leaf clo-dabd92868dd920a7 4 "str"
+leaf clo-dabd92868dd920a7 5 "java.lang."
+leaf clo-dabd92868dd920a7 6 "vs.interop/-builtin"
+leaf clo-dabd92868dd920a7 7 "lookup-value"
+leaf clo-dabd92868dd920a7 8 "deref"
+leaf clo-dabd92868dd920a7 9 "vs.interop/-read-builtin"
+leaf clo-dabd92868dd920a7 10 "reset!"
+leaf clo-dabd92868dd920a7 11 "vs.interop/registry"
+leaf clo-dabd92868dd920a7 12 "merge"
+leaf clo-dabd92868dd920a7 13 "\x02:vs-type"
+leaf clo-dabd92868dd920a7 14 "java.lang.Class"
+leaf clo-dabd92868dd920a7 15 "\x02:name"
+leaf clo-dabd92868dd920a7 16 "vs.core/rt-kvmap-own"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

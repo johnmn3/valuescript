@@ -2,8 +2,8 @@ vs-record 1
 name vs.mmap/file-size
 source src/vs/mmap.vs
 span sha256:d5d45af6308e82bbf568f6aa389cf243442fda71b113920e970bf6bbf042ebd2 93
-order 1008469
-module fn fn.wasm sha256:b6b0bd04c942b921323455901eaa26708da6c7307ad821b5b62c7a7d0f4f3023 1031 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:d7817cb790744cd11e8856e79ca279f2f6c61508f3192928273ece2e5ad1d3bb 1129 kind=1 arity=65
 leaf fn 0 "\x02:path"
 leaf fn 1 "get"
 leaf fn 2 "vs.mmap/OP_SIZE"
@@ -21,4 +21,4 @@ leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "ex-info"
 leaf fn 15 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

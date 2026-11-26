@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/cache-block
 source vendor/eve/src/eve/digest.cljc
 span sha256:7f4d17636cb0b9b40e55290ade62c976686bd4f79823cb542f07029ab2deb649 214
-module meta meta.wasm sha256:d183e71f0578446374a0b87d9dfcb56a78c9295f0caff08941f5277ceecce96e 782 kind=0
-module fn fn.wasm sha256:568dd26d1ebf89c6b4749a78238ffebca5575f1bea0b7c3f9e720d9075a758bd 4695 kind=1 arity=66
+module meta meta.wasm sha256:9ea68d47ab54383447e5809414636250401e8cdf89e127c2d36694134f2ebbe8 860 kind=0
+module fn fn.wasm sha256:6f1d26be512abd6691106679dd3f74a2866122bb5f75280e1aa9805df10a170b 15275 kind=1 arity=66
 leaf meta 0 "eve.digest/cache-block"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -74,8 +74,18 @@ leaf fn 49 "eve.deftype-proto.alloc/host-op"
 leaf fn 50 "vs.core/num-bnot"
 leaf fn 51 "mmap/load-i32"
 leaf fn 52 "eve.mem/-load-i32"
-leaf fn 53 "eve.digest/valid-block?"
+leaf fn 53 "vs.core/num-zero?"
+leaf fn 54 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf fn 55 "=="
+leaf fn 56 "eve.deftype-proto.alloc/allocated?"
+leaf fn 57 "eve.digest/MAGIC"
+leaf fn 58 "eve.digest/F_MAGIC"
+leaf fn 59 "vs.core/rt-lng-bits"
+leaf fn 60 "vs.core/num-mul"
+leaf fn 61 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf fn 62 "eve.digest/F_BACKPTR"
 inline eve.deftype-proto.alloc/desc-of
 inline eve.digest/ptr-word
+inline eve.digest/valid-block?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

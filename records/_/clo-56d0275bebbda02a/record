@@ -1,0 +1,10 @@
+vs-record 1
+name clo-56d0275bebbda02a
+source vendor/eve/src/eve/hamt_util.cljc
+span sha256:b51a7da3429b58469a4177fd04674c6e45a2429081e5411efcbb0dd08c08f61c 870
+module clo-56d0275bebbda02a clo-56d0275bebbda02a.wasm sha256:404be5d084e4cfb5628cdf72f601605316933e2e1524fbc30f28896afdb76af3 713 kind=1 cid=clo-56d0275bebbda02a capc=2 argc=2 arity=68
+leaf clo-56d0275bebbda02a 0 "clo-5b490bf25cb44703"
+leaf clo-56d0275bebbda02a 1 "range"
+leaf clo-56d0275bebbda02a 2 "reduce"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

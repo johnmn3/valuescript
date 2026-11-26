@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--aset-byte--3
 source src/vs/core.vs
 span sha256:04578407f2b6f42bd082e8c0ea425fad71cd5bae73dd6f7a8bce1dab7bdbf051 68
-module fn fn.wasm sha256:e944079af6d18e75e9f181717e2814ce6f57b86f8c7d303deeb9c3d4e1656247 1126 kind=1
+module fn fn.wasm sha256:88e2a8a444c45ec6da04ff04698a378ef0de8c1d8c996fa8e4f81b17fe5a26c7 1128 kind=1
 leaf fn 0 "vs.core/num-byte"
 leaf fn 1 "vs.core/rt-acc?"
 leaf fn 2 "vs.core/rt-store!"
@@ -21,4 +21,4 @@ leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 inline vs.core/prog--aset--3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

@@ -2,12 +2,12 @@ vs-record 1
 name java.lang.Throwable/cause
 source src/java/lang/Throwable.vs
 span sha256:13ab1a1a24bf3894dd4528d90a661175b66fcf278de64ebf4194684f7e5925db 174
-order 1006774
-module fn fn.wasm sha256:54de24dbd5c2b94be5ff60eae1997ada36044f67d5db16551962d517fa8f0390 598 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:ff5d4c7612bd4d1af038741f9948886dc6ff82801bdba41d50e7a1747bb57deb 696 kind=1 arity=65
 leaf fn 0 "\x02:cause"
 leaf fn 1 "get"
 leaf fn 2 "java.lang.Throwable/recorded-causes"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

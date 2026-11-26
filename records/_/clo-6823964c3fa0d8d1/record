@@ -1,0 +1,10 @@
+vs-record 1
+name clo-6823964c3fa0d8d1
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:d362276e5b84208668f94e2333d1d31e3b2cfd32a755a56d94a498442af2e169 71
+module clo-6823964c3fa0d8d1 clo-6823964c3fa0d8d1.wasm sha256:7fdb6afecd17437177b7b8e7c5b1821ab6f6208b1959f2b243c8bb6e36d2e802 537 kind=1 cid=clo-6823964c3fa0d8d1 capc=2 argc=1 arity=67
+leaf clo-6823964c3fa0d8d1 0 "-dissoc!"
+leaf clo-6823964c3fa0d8d1 1 "get"
+leaf clo-6823964c3fa0d8d1 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

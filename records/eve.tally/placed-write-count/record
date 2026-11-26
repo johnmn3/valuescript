@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/placed-write-count
 source vendor/eve/src/eve/tally.cljc
 span sha256:a0c77eee06963ee3d2605b2667a3500fac3d8542056911985379a995a9ee8ee7 250
-module meta meta.wasm sha256:256a4385caa1bed96bd68274bfdaaebba59e124b425601a316c1bfa511f3dd75 881 kind=0
-module fn fn.wasm sha256:6a4f3970dd52d29813729d82fe21840a71d6e9680b023f9a970b4c97727a0666 394 kind=1 arity=64
+module meta meta.wasm sha256:0cda5b576810de1080b64e071154365e031a7e4b59ba19ec8876706435079d35 960 kind=0
+module fn fn.wasm sha256:58941a736c63c1da8c4aa6cb72052346a7549fe57bd0946d42f082dbd7e98c08 472 kind=1 arity=64
 leaf meta 0 "eve.tally/placed-write-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,5 +22,5 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.tally/placed-write-counter"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

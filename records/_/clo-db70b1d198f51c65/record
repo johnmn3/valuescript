@@ -1,0 +1,10 @@
+vs-record 1
+name clo-db70b1d198f51c65
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-db70b1d198f51c65 clo-db70b1d198f51c65.wasm sha256:a55b7f120e5b2910571daf8459b8ae3f5839d4c4c229d2c9130ab07151969831 515 kind=1 cid=clo-db70b1d198f51c65 capc=0 argc=1 arity=65
+leaf clo-db70b1d198f51c65 0 "java.lang.UnsupportedOperationException"
+leaf clo-db70b1d198f51c65 1 "vs.interop/construct"
+leaf clo-db70b1d198f51c65 2 "throw-error"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

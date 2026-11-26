@@ -1,0 +1,13 @@
+vs-record 1
+name java.lang.StrictMath/-next-down-pos
+source src/java/lang/StrictMath.vs
+span sha256:01e0ef8f7d00cc06518b9e1ed9a211747b8b6edb6c120d0f88fd418e736069b9 257
+order 1000000
+module fn fn.wasm sha256:867c9fd1c28db1a55444b8f97f512738570dc4eb831a5e098d55bf4f2c069b68 1130 kind=1 arity=65
+leaf fn 0 "java.lang.StrictMath/-bexp"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "greater-than"
+leaf fn 4 "java.lang.StrictMath/-pow2"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

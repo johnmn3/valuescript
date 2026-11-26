@@ -2,10 +2,10 @@ vs-record 1
 name eve.deftype-proto.data/ISabRetirable
 source vendor/eve/src/eve/deftype_proto/data.cljc
 span sha256:c44e597bd4c6e68af85dc498a27bda90e64d705c2d148d5c8ba32d1c82c9024a 85
-module value value.wasm sha256:d92e63a8e523b47adab6401ad4b4fd7b915bdd42fc5885217100afefbeb31a02 424 kind=2
-module meta meta.wasm sha256:a57c5aa3f31203c90b58bb141ddd46af1708e42f42d6e7f57c463f06a35cd4b5 423 kind=0
-module meta.1 meta.1.wasm sha256:12df78d1619a121cea9dd5b550625ba449c0c95a57547298cf119157a6d8437e 703 kind=0
-module meta.2 meta.2.wasm sha256:1d4e8b772737a48db29207caf516e28387828319e68c8c1f09db2fd1cca9d7fc 689 kind=0
+module value value.wasm sha256:3b248af9f411972c0ca89170cd3cff0e2bd8bd407b118a9ec4bcf4b2199f050c 502 kind=2
+module meta meta.wasm sha256:0889e297d7861a4f5c1a66060226d2d7dc390c5f80f11145a935acd73a4230d0 501 kind=0
+module meta.1 meta.1.wasm sha256:16cb0f46431b3b8f94307fa976128703fd6263e62004d2fbcbf8e2413554a6b0 782 kind=0
+module meta.2 meta.2.wasm sha256:3587aaec41931ecd78a9330c498b5c859970b23396cc04f5862e7a0621d1ee14 768 kind=0
 leaf value 0 "eve.deftype-proto.data/ISabRetirable"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.deftype-proto.data/ISabRetirable--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

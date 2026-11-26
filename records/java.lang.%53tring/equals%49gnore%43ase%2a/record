@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.String/equalsIgnoreCase*
 source src/java/lang/String.vs
 span sha256:16ace8941233fe91e836f36712411357c327ffb5579df70e0112b4ceaf1e47ab 128
-order 1007525
-module fn fn.wasm sha256:4364b6dc56b8510329fa0661bd3f221b659921011cc0cf019730ae84f07f5b88 1401 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:341695ecd04affa98d266578e6bd922983e72b1d9f490163f4bf37c5d15eba89 1526 kind=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "java.lang.String/units"
 leaf fn 2 "count"
@@ -12,4 +12,4 @@ leaf fn 4 "java.lang.String/fold-case"
 leaf fn 5 "make-fn-value"
 leaf fn 6 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

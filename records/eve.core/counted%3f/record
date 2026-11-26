@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/counted?
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:3714f194efed0fddf8295cd046556b5c5de5d70ab5b057e26edada2bc12ec0b7 74
-module meta meta.wasm sha256:85f42f64081fab0310190c5890f599b2b7e12ab00c054231821d15813452c84e 627 kind=0
-module value value.wasm sha256:fbe7727dd53f0c8dd2670ed9e125326778e4b89aa6d812507aee13c051195700 391 kind=2
-module meta.1 meta.1.wasm sha256:7072a61b3b38703778720b43dcb16c30e83c9c08fec294437e4a352bab4c55f1 605 kind=0
-module fn fn.wasm sha256:4ac4b8327a01f925ccc2e66692152c01a82e66a440e4d0ebccdbc28a77fcae97 2858 kind=1 arity=65
+module meta meta.wasm sha256:0421576f2ae8b843b98c162f3eab259c3205e3babbf714f0ccefc81a95950d73 706 kind=0
+module value value.wasm sha256:c2ad2fbf2aa26626972892911a5b35403005eeb85e61253a2a8c12b39dcdbd36 469 kind=2
+module meta.1 meta.1.wasm sha256:cc76ae9b7d75a2a5328c5eed5015e992902401e27d723d6dd6ac5c8aa0ce8464 683 kind=0
+module fn fn.wasm sha256:899e0c2e6936d989166c3942cd4a90651f9bc7a514b0789ce0f2409a698cf51f 2956 kind=1 arity=65
 leaf meta 0 "eve.core/counted?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ leaf fn 36 "default"
 leaf fn 37 "rest"
 inline eve.core/ICounted--vs-sat?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

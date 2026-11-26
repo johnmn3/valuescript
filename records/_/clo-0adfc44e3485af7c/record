@@ -2,8 +2,7 @@ vs-record 1
 name clo-0adfc44e3485af7c
 source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
 span sha256:fe64ce742826a98d84397f9d616497ad70a51124863b4526fcb54e914aaa5dba 421
-order 1010905
-module clo-0adfc44e3485af7c clo-0adfc44e3485af7c.wasm sha256:8d00fb5df2fd552aac19f2c39921f5774dbfb8452122c5e1fdda7a8f8ce65296 2062 kind=1 cid=clo-0adfc44e3485af7c capc=2 argc=1 arity=67
+module clo-0adfc44e3485af7c clo-0adfc44e3485af7c.wasm sha256:c12853c5831245acb9de39192fcbdf398b72cca245ce8fc50a9e816f00874691 2221 kind=1 cid=clo-0adfc44e3485af7c capc=2 argc=1 arity=67
 leaf clo-0adfc44e3485af7c 0 "vs.core/rt-lng-bits"
 leaf clo-0adfc44e3485af7c 1 "vs.core/num-inc"
 leaf clo-0adfc44e3485af7c 2 "nth"
@@ -12,5 +11,5 @@ leaf clo-0adfc44e3485af7c 4 "vs.core/num-mul"
 leaf clo-0adfc44e3485af7c 5 "vs.core/num-add"
 leaf clo-0adfc44e3485af7c 6 "vs.core/num-le"
 leaf clo-0adfc44e3485af7c 7 "vs.core/num-lt"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

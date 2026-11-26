@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.coalesc/try-reuse-rung!
 source vendor/eve/src/eve/deftype_proto/coalesc.cljc
 span sha256:a4945f349df31fff6d180e928b43e41e8ddbf49b7df4b73ef74fe70765bafe5a 1237
-module meta meta.wasm sha256:af9392a356ad58ec2f318a624dd95595322dd3145ef3220e6eb187c9af8e2c4b 1146 kind=0
-module fn fn.wasm sha256:367051a9475f706e78115944cf10c26627d72daeb82eba6d291e5cd3602c455d 57296 kind=1 arity=70
+module meta meta.wasm sha256:62159aefefafbf48bb43bb0cced5b55d41e73f27aa57aafcf709411a0b9dc6c5 1224 kind=0
+module fn fn.wasm sha256:ed080bc56e2402dc9d700ad29c38ff5862a18447a2a49fd389124987e298a810 57547 kind=1 arity=70
 leaf meta 0 "eve.deftype-proto.coalesc/try-reuse-rung!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,5 +63,5 @@ inline eve.deftype-proto.coalesc/desc-rung-field
 inline eve.deftype-proto.coalesc/desc-store!
 inline eve.deftype-proto.coalesc/try-lock!
 inline eve.deftype-proto.coalesc/unlock!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

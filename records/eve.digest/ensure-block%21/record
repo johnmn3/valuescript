@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/ensure-block!
 source vendor/eve/src/eve/digest.cljc
 span sha256:5a5454ebd469c0859be4250146c2fe19e4c1ad92db4407f6a5b520b5afa8ec60 1172
-module meta meta.wasm sha256:c4685206497771b34c41adc8281e710b3aed29c51e4bf417f8657779179ac63e 1194 kind=0
-module fn fn.wasm sha256:3119d12fe87f5c055c824a65fafef9c9f006d35a4f7fe83d0c2bacf5855f9a80 700 kind=1 arity=66
+module meta meta.wasm sha256:5d6e2f3527dbae598f74ab086b8b5fcb6bbabbfe4352e366a589c13fc7a61941 1272 kind=0
+module fn fn.wasm sha256:121bcc5a64bdd3a86a3cb054e4f3593767d665b6ccb6cc4cf52ed3e090199ec1 849 kind=1 arity=66
 leaf meta 0 "eve.digest/ensure-block!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 1 "clo-18d89039cd3681ef"
 leaf fn 2 "eve.thread-host/attempt"
 leaf fn 3 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,13 @@
+vs-record 1
+name clo-5a7a77451571904c
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-5a7a77451571904c clo-5a7a77451571904c.wasm sha256:d74ec34c70a4d2a07b06fe16c48fcf654583e6b17d1a55bb96ee5be7029c5901 706 kind=1 cid=clo-5a7a77451571904c capc=0 argc=2 arity=66
+leaf clo-5a7a77451571904c 0 "containsKey"
+leaf clo-5a7a77451571904c 1 "vs.interop/invoke"
+leaf clo-5a7a77451571904c 2 "clojure.lang.MapEntry"
+leaf clo-5a7a77451571904c 3 "vs.core/num-long"
+leaf clo-5a7a77451571904c 4 "nth"
+leaf clo-5a7a77451571904c 5 "vs.interop/construct"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

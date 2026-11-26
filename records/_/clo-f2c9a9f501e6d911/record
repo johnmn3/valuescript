@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f2c9a9f501e6d911
+source vendor/eve/adapters/region/vs/src/eve/region.vs
+span sha256:f2ed57f4d49c532bc7617930f334efdabe2474e4738e8aff4175616c636ec9b5 425
+module clo-f2c9a9f501e6d911 clo-f2c9a9f501e6d911.wasm sha256:cb16c5c8ac33ee18c9e2d5a1db236a524c5446c2f431c08687fdd781e731bd78 535 kind=1 cid=clo-f2c9a9f501e6d911 capc=2 argc=1 arity=67
+leaf clo-f2c9a9f501e6d911 0 "-sync!"
+leaf clo-f2c9a9f501e6d911 1 "get"
+leaf clo-f2c9a9f501e6d911 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

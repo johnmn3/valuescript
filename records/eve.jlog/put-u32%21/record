@@ -1,0 +1,35 @@
+vs-record 1
+name eve.jlog/put-u32!
+source vendor/eve/src/eve/jlog.cljc
+span sha256:aacf5473aa9b5370ca92aec7c4cd80718e9215b6d9b383da308e1baa9b6b09f1 342
+module meta meta.wasm sha256:9336d265ae2543be49b4a9719090f25091ebfa5dc989626945b5cbc5fa43f492 881 kind=0
+module fn fn.wasm sha256:3b56e2a960fdb29455ef9b62e5ba315ab2e381fa71fc8d52363222944c2c5ec7 1792 kind=1 arity=67
+leaf meta 0 "eve.jlog/put-u32!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.jlog"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01put-u32!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x02:tag"
+leaf meta 11 "\x01bytes"
+leaf meta 12 "zipmap"
+leaf meta 13 "with-meta"
+leaf meta 14 "\x01off"
+leaf meta 15 "\x01v"
+leaf meta 16 "\x02:private"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ubyte"
+leaf fn 3 "vs.core/rt-store!"
+leaf fn 4 "vs.core/rt-acc-set"
+leaf fn 5 "aset"
+leaf fn 6 "vs.core/num-add"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

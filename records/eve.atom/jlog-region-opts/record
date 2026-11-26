@@ -1,0 +1,28 @@
+vs-record 1
+name eve.atom/jlog-region-opts
+source vendor/eve/src/eve/atom.cljc
+span sha256:4a29051f4fa06b118623bc1e1fb370d069e1dbeea35ddf36dfe5a37e4e27dd10 218
+module meta meta.wasm sha256:b2773b43c16525b0328bfd3c650f221f804b9842f13697e1d63c90922b63cab6 981 kind=0
+module fn fn.wasm sha256:50bd2c7df94873d30faefa1066f3de5dc50d71b5637b114a7c26d59c9a78f779 487 kind=1 arity=65
+leaf meta 0 "eve.atom/jlog-region-opts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-region-opts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The log's region options: the domain's own (a Lustre domain's log is a Lustre region, its atomics byte-range\x0a   locks across nodes, as its root's are)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01opts"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:lustre?"
+leaf fn 1 "get"
+leaf fn 2 "vs.core/rt-kvmap-own"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

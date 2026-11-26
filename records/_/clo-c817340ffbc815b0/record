@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c817340ffbc815b0
+source vendor/eve/src/eve/net/bytes.cljc
+span sha256:0928a8e9109e06761cfc02555bbbd49777819f9027e96a0622fbe03186b4b855 136
+module clo-c817340ffbc815b0 clo-c817340ffbc815b0.wasm sha256:bf8913822a29eadceaad3b5fc73a5734e11d20fa371ef90847bd725f24ea5f0f 534 kind=1 cid=clo-c817340ffbc815b0 capc=1 argc=2 arity=67
+leaf clo-c817340ffbc815b0 0 "nth"
+leaf clo-c817340ffbc815b0 1 "vs.core/prog-h-lin-assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

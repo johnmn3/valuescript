@@ -1,0 +1,11 @@
+vs-record 1
+name vs.interop/__form90
+source src/vs/interop.vs
+span sha256:aa4cb7e0d86bae93e0e0314ff7520507d21752a4532a43752853e411951b935e 48
+module meta meta.wasm sha256:595e7fdb34f5f0030982c13fe911999a1340c721d8c5c498287d26cab6298576 499 kind=0
+leaf meta 0 " vs-pm-writer"
+leaf meta 1 "vs.interop/-pm-writer"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

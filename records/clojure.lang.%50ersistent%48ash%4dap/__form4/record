@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.PersistentHashMap/__form4
 source src/clojure/lang/PersistentHashMap.vs
 span sha256:74a261a602bac9e4788441c841f522f6f2573960be2243b7419d8a501ce7f63d 218
-module meta meta.wasm sha256:1a47545b75f032815e837043bcdde0621c62b9a9a9223eff05a96a5a17a1b9b0 629 kind=0
+module meta meta.wasm sha256:c5396433fea750e924ae7b551ead0c683befcc8285ad3b523a4459055bf15200 707 kind=0
 leaf meta 0 "clojure.lang.PersistentHashMap"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -13,5 +13,5 @@ leaf meta 6 "clojure.lang.IMapIterable"
 leaf meta 7 "clojure.lang.IKVReduce"
 leaf meta 8 "zipmap"
 leaf meta 9 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

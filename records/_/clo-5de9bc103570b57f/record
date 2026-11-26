@@ -1,0 +1,11 @@
+vs-record 1
+name clo-5de9bc103570b57f
+source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
+span sha256:5790770a8e5d69f81a2118a609a0bfd747748d200424aa0180b3560642f38e75 1099
+module clo-5de9bc103570b57f clo-5de9bc103570b57f.wasm sha256:18308dde01ac9d5f5608b227406b8d276800e1985574b416dd8c12b1d604c63f 562 kind=1 cid=clo-5de9bc103570b57f capc=0 argc=2 arity=66
+leaf clo-5de9bc103570b57f 0 "vs.core/num-mulp"
+leaf clo-5de9bc103570b57f 1 "vs.core/num-int"
+leaf clo-5de9bc103570b57f 2 "vs.core/num-sub"
+leaf clo-5de9bc103570b57f 3 "vs.core/num-addp"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

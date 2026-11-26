@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/atom-sio
 source vendor/eve/src/eve/atom.cljc
 span sha256:13eadfdd98d73cdfb04744b49ee1dfe69126213e22bd17969736c5419e22fc2a 301
-module meta meta.wasm sha256:3cecda2310795ab1a259ad7cf3983962a84d14b4c04814b76424976567feb8eb 927 kind=0
-module fn fn.wasm sha256:a4e8dc4ce8c9968996610df6bdf9ed4569be3460981b96eab648f1d3f151ea83 445 kind=1 arity=65
+module meta meta.wasm sha256:bdfb13151f5ac7c52893d7279d261ecdcdf778d55bf4571d1a21a81046e1df9e 1005 kind=0
+module fn fn.wasm sha256:cc91d2285058bff054d612f5b25b67791bef4effa06159f82958897d71bd9a61 543 kind=1 arity=65
 leaf meta 0 "eve.atom/atom-sio"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 2 "vs.core/rt-ptab-call1"
 leaf fn 3 "\x02:sio"
 leaf fn 4 "get"
 inline eve.atom/atom-domain-state
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

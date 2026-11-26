@@ -2,10 +2,10 @@ vs-record 1
 name clojure.lang.PersistentList/create
 source src/clojure/lang/PersistentList.vs
 span sha256:229c25dec81cdf664932abeb2be497d8f23561f8341145a59fb9883548a7435b 40
-order 1006954
-module fn fn.wasm sha256:d5a0f5c1d59273fba4de2d946b5decfafdcc3ab43f00dddf7eee39b8b84c2bd7 370 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:059bc8a7e1b43f32da11fee96f39e2071793129e901fd3cf310b4cdf1075eea2 468 kind=1 arity=65
 leaf fn 0 "list"
 leaf fn 1 "lookup-value"
 leaf fn 2 "apply"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

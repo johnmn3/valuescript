@@ -2,7 +2,7 @@ vs-record 1
 name eve.obj/get-in
 source vendor/eve/src/eve/obj.cljc
 span sha256:5222974ed9c0b0fa0eeadf7dd0d1e3e8919a07e26e0f0dee270ca1ea0b4693a7 176
-module meta meta.wasm sha256:acddff76bdc51a3eee9c8bb04963f153b91d16b7300785ae393541d7fa6d3804 830 kind=0
+module meta meta.wasm sha256:6a6fc8b97e4c73b0d0bd8874d9fe66581aeb3792b9182c863df1639834ba30e6 908 kind=0
 module fn fn.wasm sha256:c41ad7a60c6d35476fe3c14a365fce9b16a615dd2e4cf6ecf30b42a4044dd27b 490 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:4c18c1be71b8eb9ee38803700aa43bd1abb4920daad1920d3316ee5cf585939d 1549 kind=1 arity=67
 leaf meta 0 "eve.obj/get-in"
@@ -46,4 +46,4 @@ leaf fn.1 16 "eve.array/IEveArray--vs-t--aget"
 leaf fn.1 17 "vs.core/rt-ptab-call2"
 inline eve.obj.impl/row-value
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

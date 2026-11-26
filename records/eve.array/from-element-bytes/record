@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/from-element-bytes
 source vendor/eve/src/eve/array.cljc
 span sha256:5295c6ee7d3f21863954acbfc3dab3a5dff75a78882273f151430721e21663fa 195
-module meta meta.wasm sha256:2748a7e7887c6d8ba0f394d58aaf618d74da71018ca2a7b2bfb7984e143407b9 752 kind=0
-module fn fn.wasm sha256:d7bcb911e6cbd12ffc901281633c551a322ee60c96524805147e7a3846970998 5103 kind=1 arity=67
+module meta meta.wasm sha256:01952f70a12aa47bf750283bf78df8db78726215409a0862e1fd7b6d4161e191 830 kind=0
+module fn fn.wasm sha256:cf438a775eb4fd95da7a38d9f4a006b6da010712f5cfad3b36a8d00081434bac 5994 kind=1 arity=67
 leaf meta 0 "eve.array/from-element-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,14 +34,16 @@ leaf fn 9 "vs.core/num-mul"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "mmap/i32"
 leaf fn 12 "alength"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "aget"
-leaf fn 15 "mmap/u8!"
-leaf fn 16 "vs.core/num-inc"
-leaf fn 17 "eve.deftype-proto.alloc/-sio-write-bytes!"
-leaf fn 18 "vs.core/num-pos?"
+leaf fn 13 "vs.core/rt-scope-open-mark"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-double"
+leaf fn 16 "aget"
+leaf fn 17 "mmap/u8!"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "eve.deftype-proto.alloc/-sio-write-bytes!"
+leaf fn 20 "vs.core/num-pos?"
 inline eve.deftype-proto.data/-eve-sio
 inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/write-bytes!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

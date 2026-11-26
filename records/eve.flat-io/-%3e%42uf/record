@@ -1,21 +1,9 @@
 vs-record 1
 name eve.flat-io/->Buf
 source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
-span sha256:c06ad9890f2c5accb2a4ff237ff8482adcdd2f6eb1e16c32035facf1038a2c76 5563
-order 1008799
-module fn fn.wasm sha256:1eaf72209749cb341a81152be9e2d4ab7404d92d0a1939c2d654d0c736116307 529 kind=1 arity=67
-module clo-b97b6d4a8b210453 clo-b97b6d4a8b210453.wasm sha256:2134a8b2a56f67097aa11afb3c2e1dc80c3783f068385998d6726b7788516f53 403 kind=1 cid=clo-b97b6d4a8b210453 capc=0 argc=1 arity=65
-module clo-5a2801b0300af829 clo-5a2801b0300af829.wasm sha256:e53b17e08771566999c158af813a3ad62faeaba241d83dd9ec37462f21270417 403 kind=1 cid=clo-5a2801b0300af829 capc=0 argc=1 arity=65
-module clo-a1e05448c68c9ea6 clo-a1e05448c68c9ea6.wasm sha256:ed2559d1d0315fb0165f7e5081ca0b21b044bdbc3d35ea14665b75a0c4696efa 406 kind=1 cid=clo-a1e05448c68c9ea6 capc=0 argc=2 arity=66
-module clo-4d6240d28bf20b4b clo-4d6240d28bf20b4b.wasm sha256:4f07de865fe288204e92f76cffc1be161dd62b1935ddefaecb493baf5391202c 805 kind=1 cid=clo-4d6240d28bf20b4b capc=0 argc=2 arity=66
-module clo-8521142a4186f259 clo-8521142a4186f259.wasm sha256:3af36ba4910209f869f395e502f26c1edb5e39a8327a3c0d88b26c469596fbaa 628 kind=1 cid=clo-8521142a4186f259 capc=0 argc=2 arity=66
-module clo-f1533e66f5caa951 clo-f1533e66f5caa951.wasm sha256:db7d45686e5a66849c768a684c2255f6acd95bea6255b7b031001294d473b80f 629 kind=1 cid=clo-f1533e66f5caa951 capc=0 argc=2 arity=66
-module clo-8eaa738da1e544ed clo-8eaa738da1e544ed.wasm sha256:3f4c6bba5a500ef9a5bc03c2eceebbe688782e5e3244ba78c99dc375c0834671 629 kind=1 cid=clo-8eaa738da1e544ed capc=0 argc=2 arity=66
-module clo-4a2c0c1a41fa49d6 clo-4a2c0c1a41fa49d6.wasm sha256:b04376539bbe3f58900a7ba2b5bbf7423df31648d2de8758c7faefd85ecbcfe3 1472 kind=1 cid=clo-4a2c0c1a41fa49d6 capc=0 argc=2 arity=66
-module clo-567a4a56144cfd97 clo-567a4a56144cfd97.wasm sha256:6ff03be545f321ced7cfe0ceef8b42aa5fba475553e1240fdb0e1457a828f0ea 1257 kind=1 cid=clo-567a4a56144cfd97 capc=0 argc=2 arity=66
-module clo-202f556516c36317 clo-202f556516c36317.wasm sha256:e13c6729e6017b514110eb5d2a4357c56423151c3a89811754579f44e825a183 2102 kind=1 cid=clo-202f556516c36317 capc=0 argc=4 arity=68
-module clo-75bb07f3a33cdd57 clo-75bb07f3a33cdd57.wasm sha256:ebe09375362b939056be6b30bc4041120d80d5daa31dc5c3e6bf750fed583237 542 kind=1 cid=clo-75bb07f3a33cdd57 capc=0 argc=2 arity=66
-module clo-d22aa0613e2c9ac5 clo-d22aa0613e2c9ac5.wasm sha256:49c67bd693051332d718ed2080a178e9c6b069d4687f603794a9279fc9a3164f 1285 kind=1 cid=clo-d22aa0613e2c9ac5 capc=0 argc=3 arity=67
+span sha256:a42681cb2e67456e2341aca0bf3c9a95492038a1754b97365508ad9aa66d5655 6825
+order 1000000
+module fn fn.wasm sha256:478b3f54905291d9f3b3803b6ee943ae9a38b92443defd44b8f6a263a6c6c26a 689 kind=1 arity=67
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat-io/Buf"
 leaf fn 2 "\x02:b"
@@ -24,90 +12,5 @@ leaf fn 4 "\x02:p"
 leaf fn 5 "\x02:width"
 leaf fn 6 "vs.core/rt-kvmap-own"
 leaf fn 7 "vs.core/rt-typed-t"
-leaf clo-b97b6d4a8b210453 0 "\x02:b"
-leaf clo-b97b6d4a8b210453 1 "vs.core/prog-h-raw-get"
-leaf clo-b97b6d4a8b210453 2 "vs.core/prog-h-cell-get"
-leaf clo-5a2801b0300af829 0 "\x02:p"
-leaf clo-5a2801b0300af829 1 "vs.core/prog-h-raw-get"
-leaf clo-5a2801b0300af829 2 "vs.core/prog-h-cell-get"
-leaf clo-a1e05448c68c9ea6 0 "\x02:p"
-leaf clo-a1e05448c68c9ea6 1 "vs.core/prog-h-raw-get"
-leaf clo-a1e05448c68c9ea6 2 "vs.core/prog-h-cell-put!"
-leaf clo-4d6240d28bf20b4b 0 "\x02:b"
-leaf clo-4d6240d28bf20b4b 1 "vs.core/prog-h-raw-get"
-leaf clo-4d6240d28bf20b4b 2 "\x02:p"
-leaf clo-4d6240d28bf20b4b 3 "vs.core/prog-h-cell-get"
-leaf clo-4d6240d28bf20b4b 4 "alength"
-leaf clo-4d6240d28bf20b4b 5 "vs.core/num-ge"
-leaf clo-4d6240d28bf20b4b 6 "vs.core/num-mul"
-leaf clo-4d6240d28bf20b4b 7 "eve.flat-io/ba-copy-of"
-leaf clo-4d6240d28bf20b4b 8 "vs.core/prog-h-cell-put!"
-leaf clo-4d6240d28bf20b4b 9 "vs.core/num-int"
-leaf clo-4d6240d28bf20b4b 10 "vs.core/num-ubyte"
-leaf clo-4d6240d28bf20b4b 11 "aset"
-leaf clo-4d6240d28bf20b4b 12 "vs.core/num-inc"
-leaf clo-8521142a4186f259 0 "eve.flat-io/buf-u8"
-leaf clo-8521142a4186f259 1 "vs.core/num-bnot"
-leaf clo-8521142a4186f259 2 "vs.core/rt-lng-bits"
-leaf clo-f1533e66f5caa951 0 "eve.flat-io/buf-u16"
-leaf clo-f1533e66f5caa951 1 "vs.core/num-bnot"
-leaf clo-f1533e66f5caa951 2 "vs.core/rt-lng-bits"
-leaf clo-8eaa738da1e544ed 0 "eve.flat-io/buf-u32"
-leaf clo-8eaa738da1e544ed 1 "vs.core/num-bnot"
-leaf clo-8eaa738da1e544ed 2 "vs.core/rt-lng-bits"
-leaf clo-4a2c0c1a41fa49d6 0 "number?"
-leaf clo-4a2c0c1a41fa49d6 1 "class "
-leaf clo-4a2c0c1a41fa49d6 2 "vs.interop/class-name-of"
-leaf clo-4a2c0c1a41fa49d6 3 " cannot be cast to class "
-leaf clo-4a2c0c1a41fa49d6 4 "java.lang.Number"
-leaf clo-4a2c0c1a41fa49d6 5 "str"
-leaf clo-4a2c0c1a41fa49d6 6 "\x02:vs-type"
-leaf clo-4a2c0c1a41fa49d6 7 "java.lang.ClassCastException"
-leaf clo-4a2c0c1a41fa49d6 8 "\x02:message"
-leaf clo-4a2c0c1a41fa49d6 9 "\x02:cause"
-leaf clo-4a2c0c1a41fa49d6 10 "vs.core/rt-kvmap-own"
-leaf clo-4a2c0c1a41fa49d6 11 "throw-error"
-leaf clo-4a2c0c1a41fa49d6 12 "java.lang.Double/double-limbs"
-leaf clo-4a2c0c1a41fa49d6 13 "nth"
-leaf clo-4a2c0c1a41fa49d6 14 "java.lang.Number/two32"
-leaf clo-4a2c0c1a41fa49d6 15 "lookup-value"
-leaf clo-4a2c0c1a41fa49d6 16 "less-than"
-leaf clo-4a2c0c1a41fa49d6 17 "vs.core/rt-lng-bits"
-leaf clo-4a2c0c1a41fa49d6 18 "eve.flat-io/buf-i64"
-leaf clo-567a4a56144cfd97 0 "vs.core/rt-lng-bits"
-leaf clo-567a4a56144cfd97 1 "eve.flat-io/buf-u8"
-leaf clo-567a4a56144cfd97 2 "vs.core/num-lt"
-leaf clo-567a4a56144cfd97 3 "vs.core/num-bnot"
-leaf clo-202f556516c36317 0 "\x02:b"
-leaf clo-202f556516c36317 1 "vs.core/prog-h-raw-get"
-leaf clo-202f556516c36317 2 "\x02:p"
-leaf clo-202f556516c36317 3 "vs.core/prog-h-cell-get"
-leaf clo-202f556516c36317 4 "vs.core/num-add"
-leaf clo-202f556516c36317 5 "alength"
-leaf clo-202f556516c36317 6 "vs.core/num-gt"
-leaf clo-202f556516c36317 7 "vs.core/num-mul"
-leaf clo-202f556516c36317 8 "vs.core/num-max"
-leaf clo-202f556516c36317 9 "eve.flat-io/ba-copy-of"
-leaf clo-202f556516c36317 10 "vs.core/prog-h-cell-put!"
-leaf clo-202f556516c36317 11 "vs.core/rt-lng-bits"
-leaf clo-202f556516c36317 12 "aget"
-leaf clo-202f556516c36317 13 "aset"
-leaf clo-202f556516c36317 14 "vs.core/num-inc"
-leaf clo-202f556516c36317 15 "vs.core/rt-drop-own"
-leaf clo-202f556516c36317 16 "vs.core/num-lt"
-leaf clo-75bb07f3a33cdd57 0 "\x02:width"
-leaf clo-75bb07f3a33cdd57 1 "vs.core/prog-h-raw-get"
-leaf clo-75bb07f3a33cdd57 2 "=="
-leaf clo-75bb07f3a33cdd57 3 "eve.flat-io/buf-u16"
-leaf clo-75bb07f3a33cdd57 4 "eve.flat-io/buf-u32"
-leaf clo-d22aa0613e2c9ac5 0 "\x02:b"
-leaf clo-d22aa0613e2c9ac5 1 "vs.core/prog-h-raw-get"
-leaf clo-d22aa0613e2c9ac5 2 "vs.core/prog-h-cell-get"
-leaf clo-d22aa0613e2c9ac5 3 "vs.core/num-int"
-leaf clo-d22aa0613e2c9ac5 4 "vs.core/num-ubyte"
-leaf clo-d22aa0613e2c9ac5 5 "aset"
-leaf clo-d22aa0613e2c9ac5 6 "vs.core/num-add"
-leaf clo-d22aa0613e2c9ac5 7 "vs.core/num-bnot"
-leaf clo-d22aa0613e2c9ac5 8 "vs.core/rt-lng-bits"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,25 @@
+vs-record 1
+name clo-825ae72df15ab6ae
+source src/java/util/Collections.vs
+span sha256:1c31cc7e960a8567604cb09469622fab7351f0d12b1a2c70ce6f0203fe7a2165 122
+module clo-825ae72df15ab6ae clo-825ae72df15ab6ae.wasm sha256:584419a04d25e0c0e657118fcc80faba78fc118c34262016d55bf2799e554c2b 1768 kind=1 cid=clo-825ae72df15ab6ae capc=3 argc=1 arity=68
+leaf clo-825ae72df15ab6ae 0 "nth"
+leaf clo-825ae72df15ab6ae 1 "vs.interop/class-name-of"
+leaf clo-825ae72df15ab6ae 2 "#"
+leaf clo-825ae72df15ab6ae 3 "equals"
+leaf clo-825ae72df15ab6ae 4 "str"
+leaf clo-825ae72df15ab6ae 5 "vs.interop/-methods"
+leaf clo-825ae72df15ab6ae 6 "lookup-value"
+leaf clo-825ae72df15ab6ae 7 "deref"
+leaf clo-825ae72df15ab6ae 8 "contains?"
+leaf clo-825ae72df15ab6ae 9 "get"
+leaf clo-825ae72df15ab6ae 10 "vs.interop/find-method*"
+leaf clo-825ae72df15ab6ae 11 "vs.core/rt-win-open"
+leaf clo-825ae72df15ab6ae 12 "vs.core/rt-win-q1"
+leaf clo-825ae72df15ab6ae 13 "vs.core/rt-win-q2"
+leaf clo-825ae72df15ab6ae 14 "assoc"
+leaf clo-825ae72df15ab6ae 15 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-825ae72df15ab6ae 16 "values-equal"
+leaf clo-825ae72df15ab6ae 17 "true?"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

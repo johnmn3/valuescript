@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.Character/pair-upper
 source src/java/lang/Character.vs
 span sha256:cdc4dbf2ee20ac6a5f6d865c8c65ccdf809369b01e14c3262ee469ad0c4b30e1 239
-order 1006982
-module fn fn.wasm sha256:8d4370c91f8a424ab6f5e2cb3c113fb92e6f0d306bfd74efca0bd684d6375269 651 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:3377aa493db4f8ec4111f171c4d657cdabfa7c51a146151a4f36a97c3fc8bcb6 810 kind=1 arity=67
 leaf fn 0 "rem"
 leaf fn 1 "values-equal"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

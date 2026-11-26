@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype.registry/compute-layout
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:ca5606ffedc51c03bf4dcc6e17f7f7bcbbb4cfca1f3847f2ca5acc5ae408da84 1148
-module meta meta.wasm sha256:5c6727c872f39652492b09847a0887b427787066241b3edb3bc3d5c5f63ba98b 903 kind=0
-module fn fn.wasm sha256:b285044a6020012bd031c9ae87948870f229784d58d14c6728a3a70b912d2f22 4117 kind=1 arity=65
+module meta meta.wasm sha256:90252e88cb182fb00b752c76675691760f05a37e37313c54a0d24800cc666874 981 kind=0
+module fn fn.wasm sha256:26db60f8b66075098825c0616f2cda18590329cac522ab556fafa7acc1947eda 4215 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/compute-layout"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ leaf fn 27 "\x02:size"
 leaf fn 28 "assoc"
 inline eve.deftype.registry/field-size
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,40 +2,9 @@ vs-record 1
 name java.util.AbstractCollection/-set-hash
 source src/java/util/AbstractCollection.vs
 span sha256:ac258fad08de86f4a9cd13b981c53bcbb5151717af2cf128373f14492707fd17 139
-order 1000466
+order 1000000
 module fn fn.wasm sha256:34172a9ebec6d2fe04ce402448c30132741078204a4bc0340071898afa571464 528 kind=1 arity=65
-module clo-712b01867a104a7c clo-712b01867a104a7c.wasm sha256:78c6ec4c84bfc19295de21830661e236608ac45ab4db0ad07304efa607dcfc62 2607 kind=1 cid=clo-712b01867a104a7c capc=1 argc=1 arity=66
-module clo-4bd308bde446e97f clo-4bd308bde446e97f.wasm sha256:f3d4dde5723d07179a6cf80637016f48ca2b74444d35819e34520068761882c8 484 kind=1 cid=clo-4bd308bde446e97f capc=1 argc=1 arity=66
 leaf fn 0 "clo-ec7631b654a7b902"
 leaf fn 1 "reduce"
-leaf clo-712b01867a104a7c 0 "\x02:sorted"
-leaf clo-712b01867a104a7c 1 "get"
-leaf clo-712b01867a104a7c 2 "true?"
-leaf clo-712b01867a104a7c 3 "\x02:es"
-leaf clo-712b01867a104a7c 4 "\x02:cmp"
-leaf clo-712b01867a104a7c 5 "\x02:vs-type"
-leaf clo-712b01867a104a7c 6 "java.lang.NullPointerException"
-leaf clo-712b01867a104a7c 7 "\x02:message"
-leaf clo-712b01867a104a7c 8 "\x02:cause"
-leaf clo-712b01867a104a7c 9 "vs.core/rt-kvmap-own"
-leaf clo-712b01867a104a7c 10 "throw-error"
-leaf clo-712b01867a104a7c 11 "count"
-leaf clo-712b01867a104a7c 12 "quot"
-leaf clo-712b01867a104a7c 13 "nth"
-leaf clo-712b01867a104a7c 14 "first"
-leaf clo-712b01867a104a7c 15 "compare"
-leaf clo-712b01867a104a7c 16 "fn?"
-leaf clo-712b01867a104a7c 17 "false?"
-leaf clo-712b01867a104a7c 18 "vs.interop/invoke"
-leaf clo-712b01867a104a7c 19 "second"
-leaf clo-712b01867a104a7c 20 "assoc"
-leaf clo-712b01867a104a7c 21 "subvec"
-leaf clo-712b01867a104a7c 22 "concat"
-leaf clo-712b01867a104a7c 23 "vec"
-leaf clo-712b01867a104a7c 24 "\x02:m"
-leaf clo-712b01867a104a7c 25 "contains?"
-leaf clo-712b01867a104a7c 26 "\x02:ks"
-leaf clo-712b01867a104a7c 27 "conj"
-leaf clo-4bd308bde446e97f 0 "java.util.AbstractMap/-del"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-8663299245886f6f
+source src/clojure/lang/ExceptionInfo.vs
+span sha256:4a156c8f8521ae5cd48a81a02c9f8bee60bfe5c08530e6357dd01decf41fb8bb 402
+module clo-8663299245886f6f clo-8663299245886f6f.wasm sha256:d6cd5c7d556e18545e2d56fb9a9f9872c2d4e1010254220836c5a62cb6ddd0f1 543 kind=1 cid=clo-8663299245886f6f capc=0 argc=1 arity=65
+leaf clo-8663299245886f6f 0 "clojure.lang.ExceptionInfo: "
+leaf clo-8663299245886f6f 1 "\x02:message"
+leaf clo-8663299245886f6f 2 "get"
+leaf clo-8663299245886f6f 3 " "
+leaf clo-8663299245886f6f 4 "\x02:data"
+leaf clo-8663299245886f6f 5 "pr-str"
+leaf clo-8663299245886f6f 6 "str"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

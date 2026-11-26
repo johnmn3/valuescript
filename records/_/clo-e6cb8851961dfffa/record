@@ -1,0 +1,9 @@
+vs-record 1
+name clo-e6cb8851961dfffa
+source src/java/lang/Throwable.vs
+span sha256:85a9c64ca7a9cadd8a53ff5b5cfa80098a9097fd0d92ef3f3fdf5bd970415855 830
+module clo-e6cb8851961dfffa clo-e6cb8851961dfffa.wasm sha256:3f5744ecf376ce9f78db99a483616554cd4739748b8f0ac4831e701b25af0baf 464 kind=1 cid=clo-e6cb8851961dfffa capc=0 argc=1 arity=65
+leaf clo-e6cb8851961dfffa 0 "getMessage"
+leaf clo-e6cb8851961dfffa 1 "vs.interop/invoke"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-325 2 0 7 0 25 vs.core/flat-map-rec
-327 2 -6 12 -6 28
-336 2 0 7 0 25 vs.core/flat-map-rec
-343 0 0 0 0 0
+b0+9 2 -2 7 -1 79
+b0+11 2 -5 12 -5 28
+b0+17 2 -2 7 -1 79
+b0+21 0 0 0 0 0

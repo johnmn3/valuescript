@@ -1,0 +1,18 @@
+vs-record 1
+name clo-5c9f68daab907405
+source src/clojure/lang/PersistentHashSet.vs
+span sha256:dfbdd53cdd044c92616d343c225a236ee5e949ac9ac3822adf977710e064330b 315
+module clo-5c9f68daab907405 clo-5c9f68daab907405.wasm sha256:6196814932468e9e7fff99016aa97d201140ceed68962300cb74027054026163 805 kind=1 cid=clo-5c9f68daab907405 capc=0 argc=2 arity=66
+leaf clo-5c9f68daab907405 0 "contains?"
+leaf clo-5c9f68daab907405 1 "Duplicate key: "
+leaf clo-5c9f68daab907405 2 "pr-str"
+leaf clo-5c9f68daab907405 3 "str"
+leaf clo-5c9f68daab907405 4 "\x02:vs-type"
+leaf clo-5c9f68daab907405 5 "java.lang.IllegalArgumentException"
+leaf clo-5c9f68daab907405 6 "\x02:message"
+leaf clo-5c9f68daab907405 7 "\x02:cause"
+leaf clo-5c9f68daab907405 8 "vs.core/rt-kvmap-own"
+leaf clo-5c9f68daab907405 9 "throw-error"
+leaf clo-5c9f68daab907405 10 "conj"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

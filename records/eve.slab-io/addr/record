@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/addr
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:0d3aa1d1ee42acc094600370d0efdd47412cd92b6bc172d1ef53ce0c85ddeedc 172
-module meta meta.wasm sha256:98b46a9c5a8587c593a19be5797ece9dc2426d0f5fbc42805c4db8437a963815 723 kind=0
-module fn fn.wasm sha256:6e4c1069a45c4e8dfce037fa162b1b3e1aca63868eefbfaa1f159b53a96cad86 2030 kind=1 arity=67
+module meta meta.wasm sha256:7bd1cf46fce0a979b4e1834b57dd43eeccc7f1f957413664fd0d66c62e4ef394 801 kind=0
+module fn fn.wasm sha256:928acdf57541b4f4dcf593696d168c32ff8c36d5fea0b9742913568ce82a3ad5 2189 kind=1 arity=67
 leaf meta 0 "eve.slab-io/addr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,5 +26,5 @@ leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "mmap/i32"
 leaf fn 4 "vs.core/num-bnot"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

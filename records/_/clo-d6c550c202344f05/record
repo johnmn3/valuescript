@@ -1,0 +1,17 @@
+vs-record 1
+name clo-d6c550c202344f05
+source src/vs/interop.vs
+span sha256:cbab9157f9e8d07a36009f0513c63992d88d963a78147f2d4606896f3c57c62e 684
+module clo-d6c550c202344f05 clo-d6c550c202344f05.wasm sha256:e23e5380af6bbe0ae1416f5e5c66d0e25d3cb32566108b06790f5a0c82489188 1002 kind=1 cid=clo-d6c550c202344f05 capc=1 argc=1 arity=66
+leaf clo-d6c550c202344f05 0 "clojure.lang.ArityException"
+leaf clo-d6c550c202344f05 1 "\x02:vs-type"
+leaf clo-d6c550c202344f05 2 "get"
+leaf clo-d6c550c202344f05 3 "values-equal"
+leaf clo-d6c550c202344f05 4 "ex-message"
+leaf clo-d6c550c202344f05 5 "Wrong number of args ("
+leaf clo-d6c550c202344f05 6 "> 20"
+leaf clo-d6c550c202344f05 7 ") passed to a fn"
+leaf clo-d6c550c202344f05 8 "str"
+leaf clo-d6c550c202344f05 9 "throw-error"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

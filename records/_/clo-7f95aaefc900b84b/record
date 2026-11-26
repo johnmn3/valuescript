@@ -1,9 +1,8 @@
 vs-record 1
 name clo-7f95aaefc900b84b
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
-order 1011237
-module clo-7f95aaefc900b84b clo-7f95aaefc900b84b.wasm sha256:50c38f689eb4f404e023eef88964f6d7353b87072eb55d99dcd32ec3d901d62a 930 kind=1 cid=clo-7f95aaefc900b84b capc=0 argc=3 arity=67
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-7f95aaefc900b84b clo-7f95aaefc900b84b.wasm sha256:e5ee9c8709112f527b072cddbc46ccbc9a2b252dce27a50091b073b6c786c227 1089 kind=1 cid=clo-7f95aaefc900b84b capc=0 argc=3 arity=67
 leaf clo-7f95aaefc900b84b 0 "#eve/obj "
 leaf clo-7f95aaefc900b84b 1 "vs.core/rt-kvmap-own"
 leaf clo-7f95aaefc900b84b 2 "eve.core/ISeqable--vs-t--seq"
@@ -19,5 +18,5 @@ leaf clo-7f95aaefc900b84b 11 "vs.interop/java-str"
 leaf clo-7f95aaefc900b84b 12 "write"
 leaf clo-7f95aaefc900b84b 13 "str"
 leaf clo-7f95aaefc900b84b 14 "vs.interop/invoke"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Integer/hashCode
 source src/java/lang/Integer.vs
 span sha256:6e88fb2b3bdd3fb97796d936c81b43777ce2a61ef9e30077558436b33e305dea 38
-order 1007263
-module fn fn.wasm sha256:c9e5c55c6746ad0ddd25d9d79ba0047f893b966f25b44ddc853b20d12de554e7 2433 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:f6ee735b788c21760f33e681ae8fd1527c42cd3a331797cc36262137508fc3b2 2531 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "java.lang.Number/two32"
 leaf fn 2 "lookup-value"
@@ -15,4 +15,4 @@ leaf fn 7 "less-than"
 leaf fn 8 "values-not-equal"
 leaf fn 9 "nth"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

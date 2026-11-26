@@ -1,0 +1,14 @@
+vs-record 1
+name clo-c2b895e174e9e119
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:7f6b6467396e47f682867911b8de815e06d50ed9d09f11c869ea663a49f12359 254
+module clo-c2b895e174e9e119 clo-c2b895e174e9e119.wasm sha256:03d35f0dd7fb61e15cab6a9cff3aadb24e90e2ef46f53891dfd05e99f204101b 665 kind=1 cid=clo-c2b895e174e9e119 capc=0 argc=1 arity=65
+leaf clo-c2b895e174e9e119 0 "seq?"
+leaf clo-c2b895e174e9e119 1 "seq-to-map-for-destructuring"
+leaf clo-c2b895e174e9e119 2 "\x02:name"
+leaf clo-c2b895e174e9e119 3 "get"
+leaf clo-c2b895e174e9e119 4 "\x02:args"
+leaf clo-c2b895e174e9e119 5 "\x02:body"
+leaf clo-c2b895e174e9e119 6 "list*"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

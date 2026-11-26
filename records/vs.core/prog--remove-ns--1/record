@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--remove-ns--1
 source src/vs/core.vs
 span sha256:dff9ebcbc544f97c58a3d251c7af646926c6a041d9ba360759b0b8b2486fee02 590
-module fn fn.wasm sha256:d03896d3359e8c516d856fe20b9262f40645752e4bae7bcec13b19a5eef37f91 2209 kind=1
+module fn fn.wasm sha256:4d9225df6e5ad39f988eba01d10bbeabc8cfcd84b864614efb8a99903b9f8bc3 2227 kind=1
 module clo-d42285cd426074d7 clo-d42285cd426074d7.wasm sha256:2abce8a6311d41d5ef65b1417a5d763ed8e807a339b4ce7ca359f9d67fa25ce0 499 kind=1 cid=clo-d42285cd426074d7 capc=1 argc=1
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
@@ -18,25 +18,26 @@ leaf fn 10 "java.lang.IllegalArgumentException"
 leaf fn 11 "Cannot remove clojure.core namespace"
 leaf fn 12 "vs.core/prog-h-throwable"
 leaf fn 13 "throw-error"
-leaf fn 14 "vs.core/prog-h-ns-db"
-leaf fn 15 "gone"
-leaf fn 16 "vs.core/rt-map0"
-leaf fn 17 "vs.core/-c2-get3"
-leaf fn 18 "vs.core/prog--contains?--2"
-leaf fn 19 "user"
-leaf fn 20 "nss"
+leaf fn 14 "vs.core/prog-h-ns-gone"
+leaf fn 15 "vs.core/prog--contains?--2"
+leaf fn 16 "user"
+leaf fn 17 "vs.core/prog-h-ns-db"
+leaf fn 18 "nss"
+leaf fn 19 "vs.core/rt-map0"
+leaf fn 20 "vs.core/-c2-get3"
 leaf fn 21 "vs.core/rt-nil"
 leaf fn 22 "vs.core/rt-ns-find"
 leaf fn 23 "clo-d42285cd426074d7"
 leaf fn 24 "vs.core/rt-passoc"
 leaf fn 25 "order"
 leaf fn 26 "vs.core/rt-vec0"
-leaf fn 27 " vs-ns-db"
-leaf fn 28 "vs.core/rt-var-find"
-leaf fn 29 "vs.core/rt-atom-new"
-leaf fn 30 "vs.core/rt-var-put-absent!"
-leaf fn 31 "vs.core/prog-h-place-swap!"
-leaf fn 32 "vs.core/rt-ns-of"
+leaf fn 27 "gone"
+leaf fn 28 " vs-ns-db"
+leaf fn 29 "vs.core/rt-var-find"
+leaf fn 30 "vs.core/rt-atom-new"
+leaf fn 31 "vs.core/rt-var-put-absent!"
+leaf fn 32 "vs.core/prog-h-place-swap!"
+leaf fn 33 "vs.core/rt-ns-of"
 leaf clo-d42285cd426074d7 0 "nss"
 leaf clo-d42285cd426074d7 1 "vs.core/rt-map0"
 leaf clo-d42285cd426074d7 2 "vs.core/-c2-get3"
@@ -47,4 +48,4 @@ inline vs.core/prog-h-ns-db-swap!
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

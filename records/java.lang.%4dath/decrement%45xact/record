@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.Math/decrementExact
+source src/java/lang/Math.vs
+span sha256:44f78990641c776fd7ea9bdca455bb4159b75b51aa8341af797a4736315c3168 47
+order 1000000
+module fn fn.wasm sha256:98d673e4ae1979d16e118bb0b0a6e232f9e77fc16e5c5b3ec6b93f51909580dd 852 kind=1 arity=65
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "No matching method "
+leaf fn 2 "decrementExact"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-subx"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/append-vec-node
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:6e709cfc2ce512188f798bd1cc15ffebbf78aec2f012f58e14d6cb1e73b82465 202
-module meta meta.wasm sha256:bb638b678ada42413762879206d66ebfbbfea010a774f7d5fc28b7d1fe9858eb 924 kind=0
-module fn fn.wasm sha256:8fcf62636dd6094f8f181f1b289e628eceb73e395f043ba0494bccaa8f49d826 1175 kind=1 arity=66
+module meta meta.wasm sha256:96efd23b5f347cdf0669767a18981acf5ff45626d545b9c0e6518e89b6c0e6e5 1002 kind=0
+module fn fn.wasm sha256:73465598c464cea91f752a5524a5e0817c32e02c1962060c56e67efb42920efd 1324 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/append-vec-node"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 10 "next"
 leaf fn 11 "vs.core/num-ulong"
 inline eve.flat.chunk/write-offsets-node!
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,9 +1,9 @@
 vs-record 1
 name eve.flat.chunk/build-chunk
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:fea92458042cccfd5fbe77fe9ab9b09ebdc6538d27a70205ecd5fe32c50f4b37 3521
-module meta meta.wasm sha256:8995a5259ca70e0a1c0befc887f8c62af0c6edb8dbaab760cdf4455edbaab094 1754 kind=0
-module fn fn.wasm sha256:2e2969eb65e71113d788502774e3e1c5f58c38f97b68b827b042011fb5a0630f 5037 kind=1 arity=67
+span sha256:211fa8512ffe850eb282b19e56066e8923007a62438f2cce669e285ab49d1e94 3611
+module meta meta.wasm sha256:32b74366b8d101ef7e0dccde6a7a7615ebe6853743a20a1861948c77e45228bd 1832 kind=0
+module fn fn.wasm sha256:94faa1fc0d373bcd039c558d5b400972c1991c7a310bd82347e5f07257ec12a5 5274 kind=1 arity=67
 leaf meta 0 "eve.flat.chunk/build-chunk"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -83,5 +83,5 @@ inline eve.flat-io/buf-u16
 inline eve.flat-io/buf-u32
 inline eve.flat-io/buf-u8
 inline eve.flat.chunk/write-symtab!
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

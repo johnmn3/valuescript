@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/pop
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:22357fd32fedbb1459aaa60a0bf8a8dc35936ee0b62cbc9635782d3b546e2046 29
-module meta meta.wasm sha256:2be94038a7b53c233f81b195e150f2c9ebc7c2ba20daec5a5af58357a311e299 620 kind=0
-module value value.wasm sha256:04b61f0fbc48f00bd0e665e3f88b6ed4a3ef2ac89706c7d9322076f4c449fa44 386 kind=2
-module meta.1 meta.1.wasm sha256:5bbe117d19cc58b9cf5f52a6cb64c4dcf13f7546ef65390c018ebb4718af31a2 595 kind=0
+module meta meta.wasm sha256:2fe9c19181fce7e7341e0f931adb3df5572b93324269bffedd9b7bc32690736b 699 kind=0
+module value value.wasm sha256:31bd14e70f8154b5eafb4df6bc56411759726ee38fae791f29dd3103c11d2d18 464 kind=2
+module meta.1 meta.1.wasm sha256:a1fd4c033a3548c8b7c13e514675d4146d9ec9fe560ee35a5ed932483255ceb1 673 kind=0
 module fn fn.wasm sha256:14bfc678d3c55b71b5fe6ad7bf39c096fdebb4ec44b421a8714dd994da6d8681 506 kind=1 arity=65
 leaf meta 0 "eve.core/pop"
 leaf meta 1 "vs.core/rt-var-of"
@@ -38,4 +38,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
 inline eve.core/-pop
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

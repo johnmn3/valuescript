@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bigops/modpow-by
 source vendor/eve/adapters/crypto/portable/src/eve/net/bigops.cljc
 span sha256:6036fe81c067e60bf7c76590e4cf0b9abbe980428a35a6654ddee011e0cfc242 366
-module meta meta.wasm sha256:ecf4304d1e7524d8b3fcd7093c9e96afb0ca167b40b57f056c09f97ca8b2514e 799 kind=0
-module fn fn.wasm sha256:6280efb2bee96868c8904b1babcc60b1525fe563e98feb2cb9868562af0bbf3d 985 kind=1 arity=68
+module meta meta.wasm sha256:73df5ca7a317579ecb320281efb27fa7be7c460da739a2dc016c4fa6a41a1f3a 877 kind=0
+module fn fn.wasm sha256:99b441dfb31d3dd65dd2c19fc17a35e9bf7d61e4ae448d56fcaf104b2d4642e6 1218 kind=1 arity=68
 leaf meta 0 "eve.net.bigops/modpow-by"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,5 +32,5 @@ leaf fn 5 "\x02:mod"
 leaf fn 6 "\x02:quot"
 leaf fn 7 "\x02:even?"
 leaf fn 8 "\x02:zero?"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

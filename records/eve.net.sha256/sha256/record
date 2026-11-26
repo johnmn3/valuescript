@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha256/sha256
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
 span sha256:6474e2e3559d219c3f46ee23f6317e26c8094b135784ece1a27601f497b73651 310
-module meta meta.wasm sha256:fa952750cdeaae105c46ada41d38457a550e20357727680bd7e71b8f3abb3fdc 747 kind=0
-module fn fn.wasm sha256:dc36a86b57456748b027f4e70e5d8df733f7fa09f0e536abe4e4031f8599c57c 2422 kind=1 arity=65
+module meta meta.wasm sha256:b7aea8892faaf6335f35dd98bf431ae3c68d950359c3ad963611ee03cf143e65 825 kind=0
+module fn fn.wasm sha256:27ef7dfad469ba642d5e8e6bbf7a4cae79f0d98f7ba93f0947f9993973b44c13 2562 kind=1 arity=65
 leaf meta 0 "eve.net.sha256/sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ leaf fn 16 "clo-960c51d6984cb4ec"
 leaf fn 17 "mapcat"
 inline eve.net.sha256/pad
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

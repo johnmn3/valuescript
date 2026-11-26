@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.StrictMath/-krem-q
+source src/java/lang/StrictMath.vs
+span sha256:d8cf96e702e9eaeeabf1436064779b90b4b19b0d22de87a2320bc4ceba5d3e37 204
+order 1000000
+module fn fn.wasm sha256:9a048df679026dd8ac64ba6381d3818af493db841a38e2a76afa4ccbcd478e82 952 kind=1 arity=68
+leaf fn 0 "nth"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

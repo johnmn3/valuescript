@@ -2,12 +2,8 @@ vs-record 1
 name clojure.lang.SeqIterator/iterator-of
 source src/clojure/lang/SeqIterator.vs
 span sha256:0a33d1d16f4880c367cb4276e77b5ad95a401a35c80de4dfda985ac37aa7a3f7 93
-order 1006852
-module fn fn.wasm sha256:2ae262001e790e8ffac1a70c34176c20034e358464a96d7c759348c6e9476350 468 kind=1 arity=65
-module clo-a18e80f4bef3ad39 clo-a18e80f4bef3ad39.wasm sha256:dd02228f38fc8d3b4e66d14d9d8f8f5d7f09981d9768c7a7ef71ff53dd661eaf 378 kind=1 cid=clo-a18e80f4bef3ad39 capc=0 argc=1 arity=65
-module clo-c2f072e565b8d248 clo-c2f072e565b8d248.wasm sha256:9988117e0c8c67ff9495270ef353f5b73440717cef2a74f5bfddf69a012aa069 744 kind=1 cid=clo-c2f072e565b8d248 capc=0 argc=1 arity=65
-module clo-f56d65a66d05d003 clo-f56d65a66d05d003.wasm sha256:db486c10100a01dd06c61337464ef73c1c6d5012b349642759e132c9b6d5206c 502 kind=1 cid=clo-f56d65a66d05d003 capc=0 argc=1 arity=65
-module clo-75d6c4bef7d77da9 clo-75d6c4bef7d77da9.wasm sha256:e54fdc27c17aae4902b3050f5bbd2e430cd696dbf02bd767465aec762bc18eef 639 kind=1 cid=clo-75d6c4bef7d77da9 capc=0 argc=2 arity=66
+order 1000000
+module fn fn.wasm sha256:3c95872af75886a516e1e2eadb3a40247789ca98a7f7f1f621b387883fe60620 566 kind=1 arity=65
 leaf fn 0 "\x02:rest"
 leaf fn 1 "seq"
 leaf fn 2 "atom"
@@ -15,33 +11,5 @@ leaf fn 3 "vs.core/rt-kvmap-own"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "clojure.lang.SeqIterator"
 leaf fn 6 "assoc"
-leaf clo-a18e80f4bef3ad39 0 "\x02:rest"
-leaf clo-a18e80f4bef3ad39 1 "get"
-leaf clo-a18e80f4bef3ad39 2 "deref"
-leaf clo-a18e80f4bef3ad39 3 "some?"
-leaf clo-c2f072e565b8d248 0 "\x02:rest"
-leaf clo-c2f072e565b8d248 1 "get"
-leaf clo-c2f072e565b8d248 2 "deref"
-leaf clo-c2f072e565b8d248 3 "\x02:vs-type"
-leaf clo-c2f072e565b8d248 4 "java.util.NoSuchElementException"
-leaf clo-c2f072e565b8d248 5 "\x02:message"
-leaf clo-c2f072e565b8d248 6 "\x02:cause"
-leaf clo-c2f072e565b8d248 7 "vs.core/rt-kvmap-own"
-leaf clo-c2f072e565b8d248 8 "throw-error"
-leaf clo-c2f072e565b8d248 9 "next"
-leaf clo-c2f072e565b8d248 10 "reset!"
-leaf clo-c2f072e565b8d248 11 "first"
-leaf clo-f56d65a66d05d003 0 "\x02:vs-type"
-leaf clo-f56d65a66d05d003 1 "java.lang.UnsupportedOperationException"
-leaf clo-f56d65a66d05d003 2 "\x02:message"
-leaf clo-f56d65a66d05d003 3 "\x02:cause"
-leaf clo-f56d65a66d05d003 4 "vs.core/rt-kvmap-own"
-leaf clo-f56d65a66d05d003 5 "throw-error"
-leaf clo-75d6c4bef7d77da9 0 "\x02:rest"
-leaf clo-75d6c4bef7d77da9 1 "get"
-leaf clo-75d6c4bef7d77da9 2 "deref"
-leaf clo-75d6c4bef7d77da9 3 "next"
-leaf clo-75d6c4bef7d77da9 4 "reset!"
-leaf clo-75d6c4bef7d77da9 5 "first"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

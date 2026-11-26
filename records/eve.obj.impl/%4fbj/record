@@ -1,9 +1,9 @@
 vs-record 1
 name eve.obj.impl/Obj
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
-module value value.wasm sha256:bec6b354a04614a439e2026f01370c79c29aec8a876146b69b31985c960d356e 408 kind=2
-module meta meta.wasm sha256:13538e7ec6f639769e4a60817d208519d3fcff64e6ecfe1a8e78e85b76d9f475 403 kind=0
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module value value.wasm sha256:dc5a76d8388840609d72d30a346dd4354b62710b73e4fd02d786fa702d86b288 486 kind=2
+module meta meta.wasm sha256:caf31d3dddbd8bbb7de90420ea8e8e25e4cf820a91ae7a16a293d26f4e57f4d3 481 kind=0
 leaf value 0 "eve.obj.impl/Obj"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -17,5 +17,5 @@ inline eve.core/seq
 inline eve.encoding/throw-unsupported
 inline eve.obj.impl/Obj--vs-new
 inline eve.obj.impl/field-value
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,20 @@
+vs-record 1
+name clo-9d78c9b0d3abadff
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-9d78c9b0d3abadff clo-9d78c9b0d3abadff.wasm sha256:819a1742da38f5a04ff821fd6f34e0ed34c346cac8ce399f9db3a3e717616636 2151 kind=1 cid=clo-9d78c9b0d3abadff capc=0 argc=2 arity=66
+leaf clo-9d78c9b0d3abadff 0 "\x02:sio__"
+leaf clo-9d78c9b0d3abadff 1 "vs.core/prog-h-raw-get"
+leaf clo-9d78c9b0d3abadff 2 "\x02:offset__"
+leaf clo-9d78c9b0d3abadff 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-9d78c9b0d3abadff 4 "eve.deftype-proto.serialize/FAST_TAG_EVE_ARRAY"
+leaf clo-9d78c9b0d3abadff 5 "lookup-value"
+leaf clo-9d78c9b0d3abadff 6 "byte-array"
+leaf clo-9d78c9b0d3abadff 7 "vs.core/num-long"
+leaf clo-9d78c9b0d3abadff 8 "vs.core/num-ubyte"
+leaf clo-9d78c9b0d3abadff 9 "vs.core/rt-store!"
+leaf clo-9d78c9b0d3abadff 10 "vs.core/rt-acc-set"
+leaf clo-9d78c9b0d3abadff 11 "aset"
+leaf clo-9d78c9b0d3abadff 12 "vs.core/rt-lng-bits"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

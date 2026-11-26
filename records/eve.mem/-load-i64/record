@@ -1,0 +1,11 @@
+vs-record 1
+name eve.mem/-load-i64
+source vendor/eve/src/eve/mem.cljc
+span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
+order 1000000
+module fn fn.wasm sha256:3d96266713919ff09444251620d8dcd50aedb47bd35ccc9ce76160f7d4a31fd1 543 kind=1 arity=66
+leaf fn 0 "eve.mem/IMemRegion--vs-t--load-i64"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-ptab-call2"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,17 +2,17 @@ vs-record 1
 name eve.mem/ISyncableRegion--vs-t--sync!
 source vendor/eve/src/eve/mem.cljc
 span sha256:aa5e64a0b0ed1c51a5014c06b9e875a19fa735e03d567dffdc2b61a766282dc3 465
-order 4
-module value value.wasm sha256:49cefb2d8cd3a051c2f7e986d61143ddd4679c29dd5249bca26cb4f95c930712 419 kind=2
-module meta meta.wasm sha256:00a3803ba75888dbc2408cd82e9672d74f4114a2a3ad518f1e4360c02d8ecbc8 423 kind=0
-module meta.1 meta.1.wasm sha256:6f410ef24d2dd68e4561758ed90dede84f88b136b0ae109f785bd8db7eed1899 496 kind=0
-module meta.2 meta.2.wasm sha256:a7c2aa32e5068e78c56964ad9e75eff3c9e5dcbe4bc7fbea4e33c2bc1fa3413f 468 kind=0
-module meta.3 meta.3.wasm sha256:86085d56a945ba1da47f1b2ce3cc059e6fc01f39276fe910320793c5d0a768e8 627 kind=0
-module value.1 value.1.wasm sha256:9537de93e387580c359c2d3ae4485c007dcade707e68866459e5b30d088861c4 425 kind=2 fname=eve.mem%2f%49%53yncable%52egion--vs-t--sync-range%21
-module meta.4 meta.4.wasm sha256:c0a8294e7211470be42f4942247140e8c6cf72fc091bf773c37833ef56250c45 429 kind=0
-module meta.5 meta.5.wasm sha256:0ea88e7240b04c1fe18e98aa5f6da419b09f14ac944b69f7999129f8be7ba933 502 kind=0
-module meta.6 meta.6.wasm sha256:aa9addc693fc0f67a2b3ee98c15c8ae8805b2cb81f6c0629abe671fa7cba5ec0 480 kind=0
-module meta.7 meta.7.wasm sha256:977dd699e3594010f3ffe758e16d4ef2b3f7ea67ee6a871270b0c291a80a6793 677 kind=0
+order 1
+module value value.wasm sha256:81e4fe55440477ccee8ae32996dcf2702a4feccb0c409019628af853c34cb06d 497 kind=2
+module meta meta.wasm sha256:b2613d3c6a8d08a2d893aea8320d97cf814c131c43ef2809ec236ecd5aeed3d1 501 kind=0
+module meta.1 meta.1.wasm sha256:d9f3823ec79e16aa73c3ea5dcb18afe94262959a34094ed46123cd3ec3616091 598 kind=0
+module meta.2 meta.2.wasm sha256:3c208e23ebb46339580cca31db98a463c35a69cce605f77cc24d23bf4aab18b3 546 kind=0
+module meta.3 meta.3.wasm sha256:afabe90d42a9bfa5c6937bcec3f18542fb21bffbb58d6fb03eb87b2c370355ff 706 kind=0
+module value.1 value.1.wasm sha256:384e947fd2454e3137e553bfc798ca5fc07b0960446b47e7103ec3bd9e9ad0ae 503 kind=2 fname=eve.mem%2f%49%53yncable%52egion--vs-t--sync-range%21
+module meta.4 meta.4.wasm sha256:4199fcdce79719c70f051a16cf6ca29a5b8318652ea10d83993183189d84737b 507 kind=0
+module meta.5 meta.5.wasm sha256:b4435f2a07d71d706f4edc805f56275462131cec2f76a072e87f3b622ad0a6bd 604 kind=0
+module meta.6 meta.6.wasm sha256:347938ec5afe61744620b65734fef1d614e91aabfe905524b8ee30c773e449f8 558 kind=0
+module meta.7 meta.7.wasm sha256:fa711e59740e0b6c03643dae7eab0ab37bfd071fc183700653cd2b9fd421cc39 756 kind=0
 leaf value 0 "eve.mem/ISyncableRegion--vs-t--sync!"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -71,5 +71,5 @@ leaf meta.7 11 "\x01a2__"
 leaf meta.7 12 "list"
 leaf meta.7 13 "merge"
 leaf meta.7 14 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

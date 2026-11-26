@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.bignum/bytes-len
 source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
 span sha256:6a011f263503e78aaa757bcb8721935333d7d7bc2db3b1b1801bfd154147a395 31
-module meta meta.wasm sha256:04ee163a2810d936d9443c7a8e1665938df18ccd5ca8c970de0fb52b2ab5b361 703 kind=0
-module fn fn.wasm sha256:2e1b33860e9a23a8eacd87c97eda520063d24405f4c27c3eb575d0cfdd089bde 349 kind=1 arity=65
+module meta meta.wasm sha256:38634c3e3a5e28fd4e1e2f03c41fc088598d78c03fff76e8fb2c9fc01f752035 782 kind=0
+module fn fn.wasm sha256:62e6113fc69b703c03ee71ba1993265c68aff33084c60871104cc7289c6f3432 447 kind=1 arity=65
 leaf meta 0 "eve.net.bignum/bytes-len"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/char-count"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

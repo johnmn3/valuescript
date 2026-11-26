@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/ISet--vs-t--disjoin
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d3d2452d7af63f4a64bf11d375ee7755832c74612fd677891c5cbb4a0cdead3f 38
-order 4
-module value value.wasm sha256:748d820aacf306b3bcbddbb7d4ba1b897051970eb0d0b9a8e6c15be78c6b4ac5 411 kind=2
-module meta meta.wasm sha256:0fcbb460ff1989f8d91d628dbdb32e07737b3f3e7904839391f7f09fae8a2d1a 415 kind=0
-module meta.1 meta.1.wasm sha256:7624571a3a752c0f9b9d3f34accdec877c3310cf577a65178e044b07c7501179 488 kind=0
-module meta.2 meta.2.wasm sha256:7774b7429022c959ed76120b3de2fea449a50eb3367ba49dce0ff7912291d3cc 452 kind=0
-module meta.3 meta.3.wasm sha256:d3b2eb9b32773c6e9a822dd363743668953632dd28dcb498d92b04e71339fbc6 652 kind=0
+order 1
+module value value.wasm sha256:e665972378e40a33f3f90d951e4c80393524a9cf974dc92336e5e19cda866035 489 kind=2
+module meta meta.wasm sha256:be4a5e7804dd16490bbcf75ff328b0df7db94648ec680c5cbbd06153c74ffd7b 493 kind=0
+module meta.1 meta.1.wasm sha256:aee49018bbbe5a566fcee865ceb90cc8284e16f3fb8d56316ba8f85a54e26fe4 590 kind=0
+module meta.2 meta.2.wasm sha256:a6c556bc885cc5c17e8ea35790c68c39782f2c5390bb5fa8b5e95af7cccd0bb9 530 kind=0
+module meta.3 meta.3.wasm sha256:5321854d12ea3f271fb864ec4e37ea382124185bbceb82721d4fa64c2c753438 731 kind=0
 leaf value 0 "eve.core/ISet--vs-t--disjoin"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -37,5 +37,5 @@ leaf meta.3 10 "\x01a1__"
 leaf meta.3 11 "list"
 leaf meta.3 12 "merge"
 leaf meta.3 13 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

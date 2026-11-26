@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Long/min
 source src/java/lang/Long.vs
 span sha256:ada90566f879b67ed82a7f7e1785587dc39f4f064c496906b3e4e1651fdc6aec 34
-order 1007235
-module fn fn.wasm sha256:3671c56935beb62961ae30abed6b1f04098479dc5a90efa80a1cf9eb6c41edf6 402 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:48aaa18bea294f94750ae20d0a0f64357e961020200b078799e166c5168ba6ed 528 kind=1 arity=66
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

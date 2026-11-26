@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/register-flat-rep-hook!
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:ec44cbf72780bf11674c781e022ed8a8cd501c1fcf298c8158eba0d36b2cc72e 480
-module meta meta.wasm sha256:836e79daa40047d72af9de5846da9843e2c8987bf2370c76a4277c6a52c77cbc 1141 kind=0
-module fn fn.wasm sha256:5e4421898550de02b0bfd7ca698fefb245d43583a7e9bea539674a0c0bccb93a 396 kind=1 arity=65
+module meta meta.wasm sha256:2e9dd1f25f12b54e00d90205314a8c6225c055bd9bcfd0a03216422c3715d199 1219 kind=0
+module fn fn.wasm sha256:f8b3556f9083d6367f7eb158f89504977671bb0440b6a86fa59152f6bae3af40 494 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/register-flat-rep-hook!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.sister/flat-rep-hook"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

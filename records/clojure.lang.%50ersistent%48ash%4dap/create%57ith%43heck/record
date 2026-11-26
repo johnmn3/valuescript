@@ -2,8 +2,8 @@ vs-record 1
 name clojure.lang.PersistentHashMap/createWithCheck
 source src/clojure/lang/PersistentHashMap.vs
 span sha256:5bdbd0a98cefeacf73ce664092293a1cfb943cef6aa0516f05e66c2c27878046 53
-order 1007415
-module fn fn.wasm sha256:f8226d13740087a14ba22d57c2c5542a5824d20c82f6edee52df682b6b463f01 994 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:2a9602233d0dbd63ffe846e869aa4b632f18261390768a59dda5e340b0089e77 1092 kind=1 arity=65
 leaf fn 0 "vec"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "count"
@@ -20,4 +20,4 @@ leaf fn 12 "throw-error"
 leaf fn 13 "assoc"
 leaf fn 14 "vs.core/rt-supersede"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

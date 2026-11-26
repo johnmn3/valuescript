@@ -1,0 +1,22 @@
+vs-record 1
+name eve.atom/FLUSH_COMMIT_THRESHOLD
+source vendor/eve/src/eve/atom.cljc
+span sha256:4f5b7edb8abda91b76aa186af4b616ffc91012ac5137cae1bc90f63d352e5fca 39
+module value value.wasm sha256:81a8ef4a491313f0b76f8e56bf5b99760c3215549646696d61d71f7063c859bc 469 kind=2
+module meta meta.wasm sha256:ba1a662f6a051a473924b82991ce7a6cfa075329f9acd931af00e697bba2cc7b 708 kind=0
+leaf value 0 "eve.atom/FLUSH_COMMIT_THRESHOLD"
+leaf value 1 "vs.core/rt-def-set!"
+leaf meta 0 "eve.atom/FLUSH_COMMIT_THRESHOLD"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01FLUSH_COMMIT_THRESHOLD"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:const"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-6b552281f51ac0fa
+source vendor/eve/src/eve/map.cljc
+span sha256:0307834f6971044bec6edc4eb16f97ed81a563d5eb7847d455b7238f2886638d 5330
+module clo-6b552281f51ac0fa clo-6b552281f51ac0fa.wasm sha256:7c4621f98d36b9369ce756e2c3238a0e784393e8105f56d236381f7f420adc04 435 kind=1 cid=clo-6b552281f51ac0fa capc=0 argc=1 arity=65
+leaf clo-6b552281f51ac0fa 0 "eve.map/EveHashMap"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

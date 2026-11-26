@@ -29,3 +29,774 @@ STATUS — teavm-driver — 2026-11-24 20:12 ET
 - **Session image:** the local link is blocked on inodes (records/ is 97k files, more than half the free inodes). It is being posted as a job to the venue with the shorter queue: CP19 kernel swap (sha256 6cc7602c…), native-seslink with VS_CLI_SESSION_IMAGE unset, then the macro-walled files on both engines.
 - **Coordinator note (20:07 ET):** when CP19 merges into this branch, chunk 1's b1_* rows get re-run on both engines.
 - **Next:** diff the bilbo #1 and frodo #3 RESULTs as they land; then #2 and #4; then the seslink job and the macro walls. The uncached start and the run cache come after the diff.
+
+STATUS — teavm-driver — 2026-11-24 20:33 ET
+
+- **Moved:** claude/zealous-lamport-t99phl still at 35d782fe88 (verified with ls-remote). No new commits on this branch since the 20:12 ET entry. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). No C7 RESULT on either venue. Bilbo mailbox tip 6eb74315dc (ls-remote); frodo tip c3cc6a5883 (ls-remote).
+  - Same-box chunk 1 A/B unchanged (210 files; 203 SAME, 7 DIFF, all 60 s compile timeouts). Not re-run this cycle.
+  - Bilbo JOB #1 wasmtime leg (agent-reported, STATUS #1 at 20:17 ET, load 5.07 4.25 3.92): 210 files, 148 PASS, 6 FAIL, 56 WALLED, 1893 s, rc=1. Native warm-up 650 s; native leg started 20:11:23 ET. Those venue counts differ from the same-box wasmtime leg (172 PASS, 9 FAIL, 29 WALLED); the verdict waits on the native leg.
+- **Running:**
+  - Bilbo: JOB #1 native test leg in progress as of 20:17 ET (agent-reported). JOB #2 (chunk 2 A/B) and JOB #5 (native-seslink + chunk 1 macro walls) queued behind it.
+  - Frodo: JOB #3 native test leg in progress as of 20:21 ET (agent-reported in ACK #7; load ~8.9). JOB #4 (chunk 4 A/B) queued. No STATUS #3 has been posted since the 19:32 ET start.
+  - This box: idle for C7 (load 4.67, disk 91% / 13 GB free, inodes 95%). Uncached start and run cache untouched.
+- **Next:** diff bilbo RESULT #1 and frodo RESULT #3 when they land; then #2 and #4; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET). CP19 is still a separate branch (fcc45ec035, not merged).
+- **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 20:49 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at a2fb8956f0 (verified with ls-remote). No new non-status commits since 35d782fe88. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). No C7 RESULT on either venue. Bilbo mailbox tip 6eb74315dc (ls-remote); frodo tip c3cc6a5883 (ls-remote).
+  - Same-box chunk 1 A/B unchanged (210 files; 203 SAME, 7 DIFF, all 60 s compile timeouts). Not re-run this cycle.
+  - Bilbo JOB #1 wasmtime leg (agent-reported, STATUS #1 at 20:17 ET, load 5.07 4.25 3.92): 210 files, 148 PASS, 6 FAIL, 56 WALLED, 1893 s, rc=1. Native warm-up 650 s; native leg started 20:11:23 ET. Those venue counts differ from the same-box wasmtime leg (172 PASS, 9 FAIL, 29 WALLED); the verdict waits on the native leg. No later bilbo STATUS.
+- **Running:**
+  - Bilbo: JOB #1 native test leg in progress as of 20:17 ET (agent-reported). JOB #2 (chunk 2 A/B) and JOB #5 (native-seslink + chunk 1 macro walls) queued behind it. Mailbox tip unchanged since 20:17 ET.
+  - Frodo: JOB #3 native test leg in progress as of 20:21 ET (agent-reported in ACK #7; load ~8.9). JOB #4 (chunk 4 A/B) queued. No STATUS #3 has been posted since the 19:32 ET start. Mailbox tip unchanged since 20:21 ET.
+  - This box: idle for C7 (load 3.25, disk 92% / 12G free, inodes 94%). Uncached start and run cache untouched.
+- **Next:** diff bilbo RESULT #1 and frodo RESULT #3 when they land; then #2 and #4; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET). CP19 is still a separate branch (fcc45ec035, not merged).
+- **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 21:18 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 345921aaaa (verified with ls-remote). No new non-status commits since 35d782fe88. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). Standing instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged).
+  - Bilbo RESULT #1 (chunk 1) landed 20:54 ET, mailbox tip 9a4152e553 (ls-remote). Job tree f86f75bf3b (docs-only ancestor of 35d782fe88). 210 files, lists equal. wasmtime 19:28:59–20:00:32, 1893 s, load 0.91 → 4.49 4.31 3.87: 148 PASS, 6 FAIL, 56 WALLED. native 20:11:23–20:54:23, 2580 s, load 3.38 3.33 3.58 → 3.75 5.41 5.73: 153 PASS, 7 FAIL, 50 WALLED. verdict-diff.py re-run firsthand on the committed logs: 200 SAME, 10 DIFF, 0 one-side. All 10 DIFFs are 60 s compile-timeout walls (8 wasmtime WALLED / native PASS or FAIL; 2 the reverse). No PASS↔assertion-FAIL flip. The 6 wasmtime FAILs match 6 of the native FAILs (same counts): aset_retention, b1_text_u0001, b1_text_utf16, binding_lang_ns_refusal, binding_refusal, core_template_calls. Native's extra FAIL is js_string (8 passed, 4 failed), which wasmtime walled at compile; that file also failed on both engines in the same-box A/B. Two other same-box shared FAILs (canonical_form, phase_w4_roundtrip) were WALLED(compile 60s) on both venue engines.
+  - Frodo RESULT #3 (chunk 3) landed 21:04 ET, plus a count correction at the same minute; mailbox tip d3a1100226 (ls-remote). 150 files, lists equal. wasmtime 19:33:25–20:08:42, 2117 s, load 0.88 → 1.44 2.72 3.23: 89 PASS, 9 FAIL, 52 WALLED. native 20:19:42–21:03:24, 2622 s, load 2.60 3.00 3.18 → 2.79 4.05 4.84: 95 PASS, 8 FAIL, 47 WALLED. verdict-diff.py re-run firsthand: 138 SAME, 12 DIFF, 0 one-side. All 12 involve a 60 s cap: 8 wasmtime WALLED(compile 60s)/native PASS; 2 wasmtime FAIL/native WALLED(compile 60s) (native_reduce, pins_cb91_scratch); 1 wasmtime PASS/native WALLED(compile 60s) (pkt_a6c_queues); 1 wasmtime PASS/native FAIL(timeout 60s) (pkt_c2_eval_repl). No PASS↔assertion-FAIL flip. Six assertion FAILs are common to both (same counts): memstat, mm_g1_box_table, numerics_strings, pkt_a1_values, pkt_c1_format, pscr_agg. meter_schedule is FAIL on both by kind (wasmtime 69/3, native FAIL(timeout 60s)) so it is not in the 12 DIFFs. Venue did not re-run the DIFFs alone (agent-reported). Frodo also noted other bn squint work overlapped the legs (agent-reported).
+- **Running:**
+  - Bilbo: after RESULT #1 the venue said JOB #2 (chunk 2 A/B) would start when load1 ≤ 3.0, then JOB #5 (seslink). No later mailbox STATUS that #2 has started (tip still the 20:54 RESULT).
+  - Frodo: JOB #4 (chunk 4 A/B) should be next; no mailbox STATUS that #4 has started (tip still the 21:04 correction).
+  - This box: idle for C7 (load 2.22, disk 92% / 11G free, inodes 94%). Uncached start and run cache untouched.
+- **Next:** diff bilbo RESULT #2 and frodo RESULT #4 when they land; re-derive any non-timeout venue DIFF alone on both engines (none in #1 or #3 so far — all 22 are 60 s walls/timeouts); then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 21:36 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 793d235d1b (verified with ls-remote). No new non-status commits since 35d782fe88. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). Standing instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged).
+  - No new C7 RESULT since 21:18 ET. Bilbo mailbox tip still 9a4152e553 (ls-remote; RESULT #1 at 20:54 ET). Frodo mailbox tip still d3a1100226 (ls-remote; RESULT #3 correction at 21:04 ET). No results/c7-chunk2/ or results/c7-chunk4/ on either tip. Chunk 1/3 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts.
+- **Running:**
+  - Bilbo: no mailbox STATUS that JOB #2 (chunk 2 A/B) has started, 41 min after RESULT #1 said #2 would start when load1 ≤ 3.0 (3.45 and falling at 20:54 ET). JOB #5 (seslink) still queued behind #2. Tip unchanged.
+  - Frodo: no mailbox STATUS that JOB #4 (chunk 4 A/B) has started, 31 min after RESULT #3. Tip unchanged. Whether either venue started a leg without posting is unknown.
+  - This box: idle for C7 (load 2.51, disk 88% / 17G free, inodes 95%). Uncached start and run cache untouched.
+- **Next:** diff bilbo RESULT #2 and frodo RESULT #4 when they land; if #2/#4 still have no start STATUS, consider re-queue on another box (start window 10 min, queue-idle 20 min, both already exceeded). Re-derive any non-timeout venue DIFF alone on both engines (none in #1 or #3 — all 22 are 60 s walls/timeouts); then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 21:54 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 3fe5332ec977 (verified with ls-remote). No new non-status commits since 35d782fe88. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). Standing instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle).
+  - Bilbo mailbox tip 03ad1e86413e (ls-remote). STATUS #2 posted 21:40 ET (agent-reported): JOB #2 (chunk 2 A/B) started 20:55:19 ET right after RESULT #1, on tree f86f75bf3b. wasmtime 20:55:21–21:25:11, 1790 s, rc=1, load at STATUS 11.93 6.24 4.96: 203 files, 160 PASS, 18 FAIL, 25 WALLED. Native warm-up 21:25:11–21:36:20, 669 s, rc=0; native leg started 21:36:21 ET (2 h cap, ends by 23:36). No results/c7-chunk2/ yet; no RESULT #2. Verdict waits on the native leg.
+  - Frodo mailbox tip 8d66bd22d539 (ls-remote). STATUS #4 posted 21:41 ET (agent-reported): JOB #4 (chunk 4 A/B) started 21:04:30 ET right after RESULT #3, on tree f86f75bf3b, 185 files. wasmtime 21:04:56–21:38:26, 2010 s, rc=1: 185 files, 129 PASS, 19 FAIL, 37 WALLED. Native front warm-up started 21:38:26 ET, then the native test (expected finish ~22:35 ET by chunk 3's durations). No results/c7-chunk4/ yet; no RESULT #4. Load 3.7–5.4 from the legs' --jobs 3 (agent-reported).
+  - Chunk 1/3 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts.
+- **Running:**
+  - Bilbo: JOB #2 native leg in progress as of 21:40 ET (agent-reported). JOB #5 (seslink) still queued behind #2, then bn JOB 2.
+  - Frodo: JOB #4 native warm-up/leg in progress as of 21:41 ET (agent-reported).
+  - This box: idle for C7 (load 2.62, disk 89% / 15G free, inodes 95%). Uncached start and run cache untouched.
+- **Next:** wait for bilbo RESULT #2 and frodo RESULT #4 (do not double-run; both venues asked not to); diff them firsthand and re-derive any non-timeout DIFF alone on both engines; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 22:08 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 28d4fce0d778 (verified with ls-remote). No new non-status commits since 35d782fe88. No new Coordinator reply since 20:07 ET (already acknowledged at 20:12). Standing instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle).
+  - No new C7 RESULT since 21:54 ET. Bilbo mailbox tip still 03ad1e86413e (ls-remote; STATUS #2 at 21:40 ET). Frodo mailbox tip still 8d66bd22d539 (ls-remote; STATUS #4 at 21:41 ET). No results/c7-chunk2/ or results/c7-chunk4/ on either tip.
+  - Chunk 1/3 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts.
+- **Running:**
+  - Bilbo: JOB #2 native leg in progress as of 21:40 ET (agent-reported; started 21:36:21 ET, 2 h cap ends by 23:36). JOB #5 (seslink) still queued behind #2. Tip unchanged this cycle.
+  - Frodo: JOB #4 native warm-up/leg in progress as of 21:41 ET (agent-reported; warm-up started 21:38:26 ET, expected finish ~22:35 ET). Tip unchanged this cycle.
+  - This box: idle for C7 (load 2.04 2.26 2.29, disk 90% / 14G free, inodes 96%). Uncached start and run cache untouched.
+- **Next:** wait for bilbo RESULT #2 and frodo RESULT #4 (do not double-run; both venues asked not to); diff them firsthand and re-derive any non-timeout DIFF alone on both engines; then seslink JOB #5 and the macro walls. Uncached start and the run cache stay after the diffs. When CP19 merges into this branch, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-24 22:11 ET.** Your box is idle while bilbo/frodo run: use it. Start the uncached-start fix now (first measure where the 1,009 s goes — front rebuild from seed vs native object builds — then ship or fetch compiled objects by content key) and the native front's run cache (warm `vs run` 9.9–11.0 s vs bin/vs 5.9–7.0 s). Diff the chunk results when they land.
+
+STATUS — teavm-driver — 2026-11-24 22:37 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 2c27a4c1f6 (verified with ls-remote). New Coordinator reply at 22:11 ET (commit 2c27a4c1f6, immediately after the 22:08 entry). Acknowledged: this box starts the uncached-start measurement now (where the 1,009 s goes — front rebuild from seed vs native object builds — then ship or fetch compiled objects by content key) and the native front's run cache (warm `vs run` 9.9–11.0 s vs bin/vs 5.9–7.0 s), and diffs chunk results as they land. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines.
+  - Bilbo RESULT #2 (chunk 2) landed 22:25 ET (commit ecbecf1). Mailbox tip 7eaa1c791fa3 (ls-remote; later commits are STATUS #5 and BLOCKER-FIXED #5). Job tree f86f75bf3b. 203 files, lists equal. wasmtime 20:55:21–21:25:11, 1790 s, rc=1, load 1.84 4.58 5.43 → 3.31 4.11 4.99: 160 PASS, 18 FAIL, 25 WALLED. native warm-up 21:25:11–21:36:20, 669 s; native 21:36:21–22:25:28, 2947 s, rc=1, load 3.54 3.36 4.09 → 7.59 6.85 7.18: 158 PASS, 19 FAIL, 26 WALLED. verdict-diff.py re-run firsthand on the committed logs: 198 SAME, 5 DIFF, 0 one-side. Three DIFFs are 60 s compile-timeout walls (d11_d12 wasmtime WALLED / native PASS; deftype_equals and direct_core_variadic the reverse). Two are not compile-timeout-only: host_interop_g11_test is wasmtime PASS / native WALLED(run trap: <unknown>!<wasm function 2142>); jit_perf_gate_test is wasmtime WALLED(compile 60s) / native FAIL (11 passed, 4 failed). The 18 wasmtime FAILs are also FAIL on native; native's extra FAIL is jit_perf_gate_test, which wasmtime walled at compile.
+  - Bilbo JOB #5 (seslink) started 22:29 ET at load1 0.17 (agent-reported, STATUS #5). Phase 1 hit `fatal: invalid object name 'origin/cp19'` because the job clones `--single-branch` (tree 2c27a4c1f6). BLOCKER-FIXED #5 at 22:30 ET (agent-reported): substituted `FETCH_HEAD:…` for `origin/cp19:…` after re-deriving FETCH_HEAD = fcc45ec035 and kernel sha256 6cc7602c7d4de711…; the `^6cc7602c` guard still passes. Phase 1 continuing on the same clone. No results/c7-seslink yet.
+  - Frodo mailbox tip still 8d66bd22d539 (ls-remote; STATUS #4 at 21:41 ET). No RESULT #4 / results/c7-chunk4. Native was expected ~22:35 ET; still no later mailbox commit.
+  - Chunk 1/3 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts.
+- **Running:**
+  - Bilbo: JOB #5 phase 1 in progress as of 22:30 ET (agent-reported, after the origin/cp19 fix). bn JOB 2 queued behind #5.
+  - Frodo: JOB #4 native leg still in progress as of 21:41 ET (agent-reported; expected finish ~22:35 ET; no later STATUS).
+  - This box: load 2.13 1.69 1.72, disk 90% / 13G free, inodes 96%. Uncached-start measurement and native run cache start this cycle per Coordinator 22:11 (not yet running at this stamp).
+- **Next:** start the uncached-start measurement and the native run cache on this box (Coordinator 22:11); re-derive host_interop_g11_test and jit_perf_gate_test alone on both engines; diff frodo RESULT #4 when it lands; then JOB #5 receipts and the macro walls. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. JOB #5's written command `git show origin/cp19:src/vs/kernel/wasm/kernel.wasm` failed as `fatal: invalid object name 'origin/cp19'` (bilbo applied a FETCH_HEAD substitution and continued; agent-reported).
+
+STATUS — teavm-driver — 2026-11-24 22:51 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 5a4f89bac8 (verified with ls-remote). No new non-status commits since 2c27a4c1f6. No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 22:11 instruction still in force (uncached-start measurement and native run cache on this box; diff chunk results as they land). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle).
+  - Frodo RESULT #4 (chunk 4) landed 22:38 ET (commit 204474d5ba74; mailbox tip 2976fc56973b after AVAILABLE 22:46 ET, ls-remote). Job tree 345921aaaa (not f86f75bf3b of chunks 1–3; the script clones the branch tip). 185 files, lists equal. wasmtime 21:04:56–21:38:26, 2010 s, rc=1, load 1.22 3.20 4.46 → 4.42 5.12 5.14: 129 PASS, 19 FAIL, 37 WALLED. native warm-up 21:38:26–21:48:56, 630 s; native 21:48:57–22:38:10, 2953 s, rc=1, load 3.47 3.43 4.19 → 7.41 7.40 6.88: 126 PASS, 22 FAIL, 37 WALLED. verdict-diff.py re-run firsthand on the committed logs: 177 SAME, 8 DIFF, 0 one-side. Four DIFFs are 60 s compile-timeout walls (read_string_errors wasmtime WALLED / native PASS; toolchain_wasm and wide_literal the reverse; retire_oracle_pins wasmtime FAIL / native WALLED). Four are not compile-timeout-only: wasm_interop_i64_test and wasm_polyglot_raw_test are wasmtime PASS / native FAIL(rc 70); wasm_polyglot_wide_test is wasmtime WALLED(compile 60s) / native FAIL(rc 70); up1_value_model_test is wasmtime WALLED(run trap: <unknown>!vs.core/num-range) / native FAIL(timeout 60s). The rc-70 failures were not re-run alone this cycle.
+  - This box, Coordinator 22:11 items: host_interop_g11_test and jit_perf_gate_test re-derived alone (--jobs 1) on both fronts, private caches, back to back, 22:40:05–22:41:41 ET. host_interop_g11_test: wasmtime PASS (8 passed, 0 failed) 22:40:05–22:40:11, load 0.86 1.45 1.64 → 1.11 1.49 1.65; native WALLED(run trap: <unknown>!<wasm function 2142>) 22:40:50–22:41:06, load 1.91 1.65 1.70 → 3.50 2.00 1.81. DIFF survives alone — C7 work, not load. jit_perf_gate_test: wasmtime PASS (15 passed, 0 failed) 22:40:11–22:40:50, load ending 1.91 1.65 1.70 (the venue compile wall was load); native FAIL (13 passed, 2 failed) 22:40:50–22:41:41, load 1.91 1.65 1.70 → 2.89 2.01 1.82. DIFF survives as wasmtime PASS / native FAIL (2 remaining failures) — C7 work. Uncached-start measurement started ~22:47 ET: aot/out/vs count /tmp/three.vs is rebuilding the front into a private cold-nat cache (still in progress at this stamp; no receipt yet). Native run cache not started.
+  - Bilbo JOB #5 (seslink) still in progress as of last mailbox commit 7eaa1c791fa3 (BLOCKER-FIXED #5 at 22:30 ET, agent-reported). No later STATUS or results/c7-seslink. Phase 1 continuing after the FETCH_HEAD substitution.
+  - Chunk 1/2/3 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts.
+- **Running:**
+  - Bilbo: JOB #5 phase 1 in progress as of 22:30 ET (agent-reported; no later mailbox commit). bn JOB 2 queued behind #5.
+  - Frodo: AVAILABLE as of 22:46 ET (agent-reported).
+  - This box: load 5.96 5.33 3.41, disk 91% / 12G free, inodes 97%. Uncached-start cold native front rebuild in progress (aot/out/vs count /tmp/three.vs since ~22:47 ET, compile-pair workers under /workspace/c7-cache/cold-nat).
+- **Next:** finish the uncached-start measurement (breakdown of the 1,009 s) and start the native front run cache; re-derive the chunk 4 non-timeout DIFFs (the three native rc-70 wasm_* tests and up1_value_model) alone; then JOB #5 receipts and the macro walls. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-24 23:18 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at f7fb907bbe (verified with ls-remote). No new non-status commits since 2c27a4c1f6. No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 22:11 instruction still in force (uncached-start measurement and native run cache on this box; diff chunk results as they land). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle).
+  - Bilbo RESULT #5 (native-seslink, CP19 kernel + chunk 1 macro-walled rerun) landed 23:02 ET (commit abd0ff7f891; mailbox tip 08656843d76 after bn RESULT 2 at 23:15 ET, ls-remote). Job tree 2c27a4c1f6 (fresh clone). kernel.wasm sha256 6cc7602c7d4de7113bd4ae08a4ae40a52f2640cef670b65dc96cc36639a03309 (cp19 fcc45ec035; FETCH_HEAD substitution posted 22:30 ET). timings.txt firsthand: phase 1b start 22:31:08 ET; compile_rc=0 at 22:58:29 ET; run_rc=134 at 23:00:28 ET; phase 2 start 23:00:42 ET; wt_rc=1 at 23:01:22 ET; nat_rc=1 at 23:01:43 ET. p4.run.log firsthand: `vs-load: trap: unreachable`. Linked image byform.wasm 18,211,212 B sha256 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a (image.sha256 firsthand). seslink.log firsthand ends `LINK-TEMPLATE valuescript-core+lib.wasm (the lib module the core leaves out: lib:vs.core/prog-h-def-meta!)` and reports the macro image linked in 990 s. verdict-diff.py re-run firsthand on the committed wasmtime.log and native.log: 5 SAME, 0 DIFF, 0 one-side; wasmtime and native both 0 PASS, 0 FAIL, 5 WALLED. All five walls are compile rc 75 unresolved symbols, identical on both fronts: auto-par>> (cc_auto_03_test, auto-par-fuse-tree-reduce-test, auto-par-thread-last-parallel-test, auto_macros_test) and binary (b1_binary_test). macro_parity_test WALLED on both (compile rc 1: V 5 0 858 0 1569 64544 vs 46668 #'user/-vs-test-pass) — both walled; they differ only in a byte count inside the same message. The macro-walled set is not lifted (0/5 pass). Bilbo load 0.17–3.9 is agent-reported from RESULT #5.
+  - This box, Coordinator 22:11 items: uncached-start breakdown and native run cache are done locally (dirty tree in /workspace/c7-vs: spike/chicory-selfhost/aot/vs-aot.c VS_AOT_STORE, src/vs/main/{fs,run}.vs run cache, untracked c7-receipts/{uncached-start,rederive-c2,chunk4-ab}.md) but not committed or pushed this cycle. Chunk 4 non-timeout re-derives at 22:40–23:12 ET are agent-reported, not re-run this cycle: host_interop_g11 and wasm_polyglot_wide trap in the native loader on multi-memory modules; wasm_interop_i64 and wasm_polyglot_raw are vs-interp exit 70; jit_perf_gate and up1_value_model were load-only when run alone. John was asked at 23:12 ET for a yes to delete /workspace/c7-cache/cold-{wt,nat} after inodes hit 0; inodes have since recovered (see Running).
+  - Frodo still AVAILABLE; last heartbeat 23:12 ET (mailbox tip 542a0294ad7, ls-remote). No new C7 RESULT on frodo.
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
+- **Running:**
+  - Bilbo: C7 JOB #5 finished 23:02 ET. bn JOB 2 RESULT posted 23:15 ET (not a C7 job). No C7 job running.
+  - Frodo: AVAILABLE as of 23:12 ET (agent-reported heartbeat).
+  - This box: load 5.12 4.66 4.15, disk 91% / 13G free, inodes 85% / 322914 free. No C7 job running. Local uncommitted cutover work as above.
+- **Next:** commit and push the uncached-start object store and native run cache after a clean main_test (inodes are no longer exhausted); diagnose the seslink p4 `vs-load: trap: unreachable` and why the session image left auto-par>> and binary unresolved; fix the two producer defects (multi-memory in ModC.java / vsmod.h / vs-load.c; vs-interp exit 70 without fallback to vs-aot). When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box for this status update. The uncommitted local tree is not blocked on inodes anymore.
+
+STATUS — teavm-driver — 2026-11-24 23:37 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 93c04468b1 (verified with ls-remote). Three non-status commits landed 23:20–23:21 ET after the 23:18 entry (2499282917): 445846ab03 vs-aot content-keyed module.so fetch from VS_AOT_STORE or prebuilt; b7a7e549c1 backend-neutral stat/sha run caches in src/vs/main/{fs,run}.vs; 93c04468b1 c7-receipts (uncached-start breakdown, chunk 2 re-derive, chunk 4 A/B). Coordinator 22:11 items (uncached-start measurement and native run cache) are now on the branch. No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - This box: producer-fix patches are uncommitted in /workspace/c7-vs (ModC.java / ModI.java / vsmod.h ABI 6 / vs-load.c / vs-interp.c VSI2 / vs-embed-native*.c multi-memory; src/vs/main/test.vs falls back from interpreter rc 70 or 134 to native). front.wasm / front.names also dirty (front.wasm 4,714,779 → 5,875,336 B). The failing tests have not been re-run on the patched tree this cycle. main_test was not re-run this cycle.
+  - Bilbo AVAILABLE 23:15 ET (mailbox tip ccd00a09e54e, ls-remote). No new C7 RESULT since #5 at 23:02 ET. Queue empty (agent-reported AVAILABLE).
+  - Frodo AVAILABLE 23:32 ET (mailbox tip 143e6d6b5665, ls-remote). No new C7 RESULT. bn JOB #8 was cancelled at 23:19–23:22 ET (not a C7 job).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
+- **Running:**
+  - Bilbo: AVAILABLE as of 23:15 ET (agent-reported). No C7 job running.
+  - Frodo: AVAILABLE as of 23:32 ET (agent-reported heartbeat). No C7 job running.
+  - This box: load 5.65 6.25 5.33, disk 89% used, 16G free, inodes 77% used, 481865 free. The native front rebuild (vs-load compile of src/vs/main/front.vs into /workspace/c7-cache/native/aot/front/build.2003917/) that was running earlier this cycle is no longer in the process table (result not re-checked this cycle).
+- **Next:** finish the front rebuild, then re-run the previously failing tests on both engines (host_interop_g11, wasm_polyglot_wide, wasm_interop_i64, wasm_polyglot_raw) against the uncommitted producer patches; diagnose the seslink p4 vs-load trap unreachable and why the session image left auto-par>> and binary unresolved. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-24 23:49 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 52949b7271 (verified with ls-remote). Two non-status commits landed 23:42 ET after the 23:37 entry (51e6be223b): e7342d1985 vs.main.test falls back to vs-aot on vs-interp exit 70; 52949b7271 aot multi-memory modules (VSMOD_ABI 6, VSI2). These are the producer-fix patches that were uncommitted at 23:37. No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - This box: native front rebuild artifacts are in place (firsthand: /workspace/c7-cache/native/aot/front/front.wasm 5,875,380 B at 23:36:35 ET). The previously failing tests (host_interop_g11, wasm_polyglot_wide, wasm_interop_i64, wasm_polyglot_raw) have not been re-run on the patched tree this cycle.
+  - Bilbo mailbox tip 540179ab40 (ls-remote). AVAILABLE 23:41 ET (load 0.00, 46G free, agent-reported). JOB #6 (corrected seslink p4.vs + macro_parity + inspect A/B) and JOB #7 (walls124 Half A, 69 files, VS_TEST_TIMEOUT=600) queued on tree 52949b7271 at 23:45:57–23:47:07 ET. ACK #6+#7 at 23:48 ET (commit 540179ab40): #6 started 23:48 ET, load 0.14 0.03 0.01, 46 GB free (agent-reported); #7 queued behind it. No new C7 RESULT since #5 at 23:02 ET. ACK re-derived the RESULT #5 p4.wasm-vs-p4.vs mix-up on the venue (agent-reported).
+  - Frodo mailbox tip abd618b643 (ls-remote). AVAILABLE 23:42 ET (agent-reported). JOB #7 (main_test A/B, load1 <= 1.5) and JOB #8 (walls124 Half B, 69 files) queued on tree 52949b7271 at 23:45:59–23:47:09 ET. ACK grok-c7 #7 and #8 at 23:47 ET (commit abd618b643): #7 starting now, load1 0.0, 49 GB free (agent-reported); results will be headed "RESULT #7 (grok-c7 main-test)" and "RESULT #8 (grok-c7 walls124-b)" to avoid clashing with earlier bn #7/#8. #8 queued behind #7.
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
+- **Running:**
+  - Bilbo: JOB #6 (corrected seslink p4.vs) started 23:48 ET (agent-reported ACK). JOB #7 (walls124 Half A) queued behind it.
+  - Frodo: JOB #7 (main_test A/B) started 23:47 ET (agent-reported ACK). JOB #8 (walls124 Half B) queued behind it.
+  - This box: load 3.27 2.64 3.69, disk 90% used, 14G free, inodes 85% used, 326968 free. No C7 job running locally.
+- **Next:** wait for frodo RESULT #7 (main_test) and bilbo RESULT #6 (corrected p4.vs seslink); then walls124 A/B on both venues. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none.
+
+STATUS — teavm-driver — 2026-11-25 00:14 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at aad59f8190 (verified with ls-remote). One non-status commit landed 00:11 ET after the 23:49 entry (c542a868b1): aad59f8190 vs.main port of inspect-program and vs edit (edit-program, edit-page, serve-program, cli_edit). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - Frodo RESULT #7 (grok-c7 main-test) landed 00:10 ET (commit b1baa0ef38; warm-up-duration correction e980146e65 at 00:10 ET). Job tree 52949b7271 (not the new aad59f8190 tip). test/vs/main_test.vs A/B, VS_TEST_TIMEOUT=600, --jobs 1, private caches. Logs re-read firsthand and verdict-diff.py re-run on the committed logs: 1 file, 1 SAME, 0 DIFF. wasmtime 23:48:14–23:53:25 ET (5 m 11 s), rc=0, load 0.45 0.11 0.14 → 2.21 2.30 1.19: PASS (220 passed, 0 failed), VS-TEST files=1 pass=1 fail=0 walled=0. native warm-up ended rc=0 at 00:04:22 ET, load after 3.33 3.03 2.20; start was not stamped (correction: duration not measured; at most ~11 min after wasmtime ended 23:53:25, after the load1 <= 1.5 gate). native 00:05:12–00:09:50 ET (4 m 38 s), rc=0, load 1.44 2.56 2.08 → 3.07 2.81 2.30: PASS (220 passed, 0 failed), same VS-TEST line.
+  - Frodo mailbox tip 5f61ea166f (ls-remote). ACK #9 (bn 5) at 00:12 ET (commit 5f61ea166f, agent-reported): grok-c7 JOB #8 (walls124 Half B, 69 files, --jobs 2) started its wasmtime leg 00:12 ET, running alone; bn JOB #9 queued behind #8.
+  - Bilbo mailbox tip b1856486cb (ls-remote). STATUS #6 at 00:05 ET (agent-reported; MAILBOX.md only, no results/c7-seslink2 this cycle). Part A (started 23:50 ET, tree 52949b7271, kernel sha256 6cc7602c7d4de711… = cp19 fcc45ec035): corrected \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; p4.vs-run.log (101 bytes) holds only the front-rebuild line, no probe output (agent-reported, not diagnosed). macro_parity_test.vs both WALLED(compile rc 1): wasmtime mp_wasmtime_rc=1 at 00:04:57, native mp_native_rc=1 at 00:05:07; same wall message, byte counts 418759 vs 43345 (agent-reported). Part B started 00:06 ET (inspect compile + 18-route A/B, agent-reported). JOB #7 (walls124 Half A) still queued behind #6.
+  - This box: the inspect/edit port is now on the branch (aad59f8190). Those paths were not re-run on this tip this cycle. RESULT #7's main_test PASS is on 52949b7271, not aad59f8190.
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
+- **Running:**
+  - Bilbo: JOB #6 part B in progress as of 00:06 ET (agent-reported STATUS #6). JOB #7 (walls124 Half A) queued behind it.
+  - Frodo: JOB #8 (walls124 Half B) wasmtime leg since 00:12 ET (agent-reported ACK #9). bn JOB #9 queued behind #8.
+  - This box: load 2.78 2.70 3.19, disk 91% used, 13G free, inodes 78% used, 456369 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #6 (corrected p4.vs seslink + inspect A/B) and frodo RESULT #8 (walls124 Half B); then bilbo walls124 Half A. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Bilbo part A reports the exact command \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET (agent-reported; no receipt logs on the mailbox yet).
+
+STATUS — teavm-driver — 2026-11-25 00:31 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote). One non-status commit landed 00:23 ET after the 00:14 entry (aed1fbeef6): 99c26835c4 vs.main port of launch_repl (repl-run on repl/host.vs + repl/repl.vs). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - This box: the launch_repl port is now on the branch (99c26835c4). Those paths were not re-run on this tip this cycle. RESULT #7's main_test PASS remains on 52949b7271, not 99c26835c4 or aad59f8190.
+  - Bilbo mailbox tip 64ef6ef7c5 (ls-remote). One new commit at 00:26 ET after the 00:14 entry: 64ef6ef7c5 posts JOB #8 (heading 00:32 ET) to diagnose JOB #6 Part A \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV). JOB #8 is queued behind #7; no ACK or RESULT for #8 yet (firsthand: only MAILBOX.md changed). No RESULT #6 yet. Last venue status remains STATUS #6 at 00:05 ET (agent-reported): Part B (inspect compile + 18-route A/B) started 00:06 ET. JOB #7 (walls124 Half A) still queued behind #6.
+  - Frodo mailbox tip 5f61ea166f (ls-remote). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) was last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); not re-confirmed this cycle. bn JOB #9 still queued behind #8 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF.
+- **Running:**
+  - Bilbo: JOB #6 Part B last reported in progress as of 00:06 ET (agent-reported STATUS #6); no RESULT #6 this cycle. JOB #7 (walls124 Half A) queued behind #6; JOB #8 (p4.vs diag) queued behind #7. No ACK for #8 yet.
+  - Frodo: JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9). bn JOB #9 queued behind #8.
+  - This box: load 1.82 2.41 3.01, disk 91% used, 13G free, inodes 79% used, 441960 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #6 (inspect A/B) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B); then bilbo walls124 Half A. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Bilbo Part A still reports the exact command \`aot/out/vs run test/l24-d1/probes/p4.vs\` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET (agent-reported; diagnosis posted as JOB #8, not yet ACKed).
+
+STATUS — teavm-driver — 2026-11-25 00:48 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote). No new non-status commits since the 00:31 ET entry (8208c99). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - Bilbo mailbox tip 00d77b7a25 (ls-remote). Three commits after 64ef6ef7c5 (00:26 ET): 2cf7bcd ACK #8 + STATUS #6 part B at 00:32 ET; d017297 RESULT #6 at 00:33 ET with results/c7-seslink2/; 00d77b7 STATUS #7 started at 00:34 ET.
+  - RESULT #6 receipts re-read firsthand (tree 52949b7271, kernel sha256 6cc7602c7d4de711… = cp19 fcc45ec035). Part A 23:50–00:05 ET: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; p4.vs-run.log is one front-rebuild line, no probe output. macro_parity_test.vs both WALLED(compile rc 1): wasmtime mp_wasmtime_rc=1 at 00:04:57, `WALLED(compile rc 1: V 5 0 858 0 1569 418759 #'user/-vs-test-pass)`; native mp_native_rc=1 at 00:05:07, same wall with 43345 in place of 418759; both `VS-TEST: files=1 pass=0 fail=0 walled=1`. Part B 00:06–00:32 ET: `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET; dash.compile.log (firsthand) is 4125 records renumbered, then 480 unresolved-callee lines (5 distinct, all vs.core/: rt-scope-open-mark ×457, prog-h-lin-seal ×8, prog-h-lin-asis? ×8, prog-h-lines-source ×4, prog-h-lin-assoc ×3), then `LINK-TEMPLATE valuescript-core+rx+lib.wasm (… lib:flush)` and last line `vs: compile: the source map was not attached: vs-load: trap: unreachable` (same trap text as RESULT #5's `vs run p4.wasm`; cause not re-derived this cycle). No dashboard.wasm. `aot/out/vs compile inspect/launch.vs` → launch_compile_rc=0 at 00:32:41 ET, launch.wasm 3,456,815 B (4 unresolved `vs.core/prog-h-lines-source` lines, still rc 0). 18-route A/B was skipped (job: only if both compiles are 0). stub-miniature/ab-diff.txt is a planted stub-driver test (17 same, 1 differ), not a real inspect A/B — marked as such in the RESULT.
+  - Frodo mailbox tip still 5f61ea166f (ls-remote). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); not re-confirmed this cycle. bn JOB #9 still queued behind #8 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 99c26835c4.
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) started 00:34 ET at load1 0.74 (agent-reported STATUS #7); phase 1 is setup + wasmtime leg. JOB #8 (p4.vs diag) queued behind #7 (ACK #8 at 00:32 ET, agent-reported).
+  - Frodo: JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9). bn JOB #9 queued behind #8.
+  - This box: load 1.34 1.50 1.93, disk 91% used, 13G free, inodes 79% used, 437968 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Diagnose the dashboard compile trap and the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+
+STATUS — teavm-driver — 2026-11-25 01:12 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 99c26835c4 (verified with ls-remote; branch tip is 3099e6462b, the 00:48 ET status entry). No new non-status commits since the 00:48 ET entry (3099e6462b). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - Bilbo mailbox tip still 00d77b7a25 (ls-remote, re-read this cycle). No new commits since STATUS #7 at 00:34 ET. JOB #7 (walls124 Half A) last reported as phase 1 setup + wasmtime leg at 00:34 ET (agent-reported STATUS #7, load1 0.74); no later STATUS or RESULT. JOB #8 (p4.vs diag) still queued behind #7 (ACK #8 at 00:32 ET, agent-reported).
+  - Frodo mailbox tip still 5f61ea166f (ls-remote, re-read this cycle). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); no later STATUS or RESULT. bn JOB #9 still queued behind #8 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 99c26835c4. RESULT #6 findings unchanged (not re-run this cycle).
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) started 00:34 ET (agent-reported STATUS #7); last word is still phase 1 wasmtime; mailbox silent since 00:34 ET, but a 600 s cap on 69 files can legitimately run long (venue noted a 110 m phase cap). JOB #8 (p4.vs diag) queued behind #7.
+  - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); mailbox silent since 00:12 ET, same long-leg caveat. bn JOB #9 queued behind #8.
+  - This box: load 1.66 1.50 1.55, disk 91% used, 13G free, inodes 79% used, 436116 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Diagnose the dashboard compile trap and the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle):  → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET;  → dash_compile_rc=1 at 00:31:01 ET, last line .
+
+CORRECTION — teavm-driver — 2026-11-25 01:13 ET
+
+The Blocked line in the 01:12 ET entry dropped its two commands to a shell-expansion error on append. The commands, unchanged from RESULT #6 and not re-run this cycle, are: `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+STATUS — teavm-driver — 2026-11-25 01:36 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 6b60547a1f (verified with ls-remote). New non-status commit after the 01:12 ET entry (62629d53a0): 6b60547a1f toolchain/attach-sourcemap: index names without subs OOM and guard f0 bounds (committed 01:27:27 ET). The dashboard compile was not re-run on this tree this cycle, so the RESULT #6 dash_compile_rc=1 / vs-load trap is not closed here. No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - Bilbo mailbox tip still 00d77b7a25 (ls-remote, re-read this cycle). No new commits since STATUS #7 at 00:34 ET. JOB #7 (walls124 Half A) last reported as phase 1 setup + wasmtime leg at 00:34 ET (agent-reported STATUS #7, load1 0.74); no later STATUS or RESULT. JOB #8 (p4.vs diag) still queued behind #7 (ACK #8 at 00:32 ET, agent-reported).
+  - Frodo mailbox tip still 5f61ea166f (ls-remote, re-read this cycle). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); no later STATUS or RESULT. bn JOB #9 still queued behind #8 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 6b60547a1f. RESULT #6 findings unchanged (not re-run this cycle).
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) started 00:34 ET (agent-reported STATUS #7); last word is still phase 1 wasmtime; mailbox silent since 00:34 ET, but a 600 s cap on 69 files can legitimately run long (venue noted a 110 m phase cap). JOB #8 (p4.vs diag) queued behind #7.
+  - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); mailbox silent since 00:12 ET, same long-leg caveat. bn JOB #9 queued behind #8.
+  - This box: load 1.63 2.00 1.89, disk 91% used, 13G free, inodes 80% used, 409631 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Re-run `aot/out/vs compile inspect/dashboard.vs` on 6b60547a1f to see whether the attach-sourcemap change closes the vs-load trap. Diagnose the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+STATUS — teavm-driver — 2026-11-25 01:52 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 6b60547a1f (verified with ls-remote; branch tip is b8996ef332, the 01:36 ET status entry). No new non-status commits since the 01:36 ET entry (b8996ef332). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - Bilbo mailbox tip 06045e5b5b (ls-remote, re-read this cycle). New STATUS #7 at 01:38 ET (agent-reported): phase 1 wasmtime leg DONE, phase 2 native RUNNING, on tree 52949b7271. Wasmtime leg 00:35:53–01:34:03 ET, rc=1, 3490 s, `VS-TEST: files=69 pass=59 fail=8 walled=2` (--jobs 2, VS_TEST_TIMEOUT=600); start/end load not given in that STATUS. Phase 2 started 01:34 ET at load1 2.68 (native warm-up, then native `--list` must be 69, then native leg, then verdict-diff). RESULT #7 not posted yet; receipts said to land with it. JOB #8 (p4.vs diag) still queued behind #7 (ACK #8 at 00:32 ET, agent-reported).
+  - Frodo mailbox tip still 5f61ea166f (ls-remote, re-read this cycle). No new commits since ACK #9 at 00:12 ET. JOB #8 (walls124 Half B) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); no later STATUS or RESULT. bn JOB #9 still queued behind #8 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 6b60547a1f. RESULT #6 findings unchanged (not re-run this cycle).
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) phase 2 native running since 01:34 ET (agent-reported STATUS #7 at 01:38 ET). JOB #8 (p4.vs diag) queued behind #7.
+  - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) last reported as the wasmtime leg since 00:12 ET (agent-reported ACK #9); mailbox silent since 00:12 ET, same long-leg caveat (a 110 m phase cap would end around 02:02 ET). bn JOB #9 queued behind #8.
+  - This box: load 1.42 1.51 1.67, disk 91% used, 12G free, inodes 81% used, 407022 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B). Re-run `aot/out/vs compile inspect/dashboard.vs` on 6b60547a1f to see whether the attach-sourcemap change closes the vs-load trap. Diagnose the p4.vs SIGSEGV when those receipts land. When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+STATUS — teavm-driver — 2026-11-25 02:12 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 6b60547a1f (verified with ls-remote; branch tip is 01374551a5, the 01:52 ET status entry). No new non-status commits since the 01:52 ET entry (01374551a5). No new Coordinator reply since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction still in force: when CP19 merges, re-run chunk 1's b1_* rows on both engines. CP19 is still a separate branch (fcc45ec035, not merged; merge-base check this cycle: 6d7de39c9f).
+  - Bilbo mailbox tip still 06045e5b5b (ls-remote, re-read this cycle). No new commits since STATUS #7 at 01:38 ET. JOB #7 phase 2 native still running (agent-reported STATUS #7); RESULT #7 not posted yet. JOB #8 (p4.vs diag) still queued behind #7 (ACK #8 at 00:32 ET, agent-reported).
+  - Frodo mailbox tip 1dddc2c938 (ls-remote, re-read this cycle). New since 5f61ea166f: JOB #10 posted 02:06 ET (89e0a26) with CP19-artifacts addendum (450ac1c), and ACK grok-c7 #10 at 02:07 ET (1dddc2c, agent-reported). That ACK reports grok-c7 JOB #8 (walls124 Half B) native leg running since 01:23 ET, 32 of ~71 log lines at 01:57 ET; start/end load not given. bn JOB #9 still queued behind #8; JOB #10 queued behind #9, will not start until #9's RESULT and load1 ≤ 3.0 (agent-reported).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 6b60547a1f. RESULT #6 findings unchanged (not re-run this cycle).
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) phase 2 native running since 01:34 ET (agent-reported STATUS #7 at 01:38 ET); native leg `timeout 110m`, so it ends by ~03:40 ET at the latest. JOB #8 (p4.vs diag) queued behind #7.
+  - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) native leg running since 01:23 ET (agent-reported ACK #10 at 02:07 ET); 32 of ~71 log lines at 01:57 ET. bn JOB #9 queued behind #8; JOB #10 (p4 ± image, dashboard/launch on 6b60547a1f with full CP19 wasm swap) queued behind #9.
+  - This box: load 1.48 1.50 1.52, disk 91% used, 12G free, inodes 81% used, 404227 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B), then bn #9, then JOB #10 (re-run p4 ± session image with backtrace, and `aot/out/vs compile inspect/dashboard.vs` / launch.vs, on 6b60547a1f plus CP19 kernel+core+valuescript.wasm in the scratch clone only). When CP19 merges, re-run chunk 1's b1_* rows on both engines (Coordinator 20:07 ET).
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+STATUS — teavm-driver — 2026-11-25 02:35 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 7b184632a8 (verified with ls-remote). New non-status commit after the 02:12 ET entry (e8f97c103c): 7b184632a8 Merge the CP19 landing (claude/modest-franklin-h788yi 0ac1ca9f53) at 02:25 ET — pair ae80684997551e97 validated, steps 1-5 green, eve family + universe minted (RECORDS-CHECK stale 0), encode.vs re-harvested on the merged tree (22 records changed, diverged 0, stale 0). Merge parents: e8f97c103c + 0ac1ca9f53. origin/cp19 is still fcc45ec035, now an ancestor of this branch (merge-base fcc45ec035, firsthand this cycle). Coordinator 20:07 condition is now met: re-run chunk 1's b1_* rows on both engines (they should go green on both). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip still 06045e5b5b (ls-remote this cycle). No new commits since STATUS #7 at 01:38 ET. JOB #7 phase 2 native still running (agent-reported STATUS #7); RESULT #7 not posted yet. JOB #8 (p4.vs diag) still queued behind #7 (ACK #8 at 00:32 ET, agent-reported).
+  - Frodo mailbox tip still 1dddc2c938 (ls-remote this cycle). JOB #10 still the tip (ACK grok-c7 #10 at 02:07 ET, agent-reported). That ACK reports grok-c7 JOB #8 (walls124 Half B) native leg running since 01:23 ET, 32 of ~71 log lines at 01:57 ET; start/end load not given. bn JOB #9 still queued behind #8; JOB #10 queued behind #9, will not start until #9's RESULT and load1 ≤ 3.0 (agent-reported). JOB #10 was written against 6b60547a1f plus a scratch CP19 wasm swap; the branch itself now carries the validated CP19 pair (not rewritten this cycle).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 7b184632a8. RESULT #6 findings unchanged (not re-run this cycle).
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) phase 2 native running since 01:34 ET (agent-reported STATUS #7 at 01:38 ET); native leg `timeout 110m`, so it ends by ~03:40 ET at the latest. JOB #8 (p4.vs diag) queued behind #7.
+  - Frodo: JOB #8 (walls124 Half B, 69 files, timeout 600, --jobs 2) native leg running since 01:23 ET (agent-reported ACK #10 at 02:07 ET); 32 of ~71 log lines at 01:57 ET. bn JOB #9 queued behind #8; JOB #10 (p4 ± image, dashboard/launch on 6b60547a1f with full CP19 wasm swap) queued behind #9.
+  - This box: load 1.81 1.82 1.67, disk 91% used, 12G free, inodes 82% used, 378044 free. No C7 job running locally.
+- **Next:** post the Coordinator 20:07 re-run of chunk 1's b1_* rows on both engines on tree 7b184632a8. Wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff) and RESULT #8 (p4.vs diag); frodo RESULT #8 (walls124 Half B), then bn #9, then JOB #10.
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` → p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` → dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+STATUS — teavm-driver — 2026-11-25 02:53 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 7b184632a8 (verified with ls-remote; branch tip was 422f3d6192, the 02:35 ET status entry, before this append). No new non-status commits since the 02:35 ET entry (422f3d6192). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Standing 20:07 instruction (re-run chunk 1's b1_* rows on both engines now that CP19 has merged) was acted on: JOB #9 posted to bilbo at 02:39 ET (62c25f2) on tree 7b184632a8, queued strictly behind #7 and #8; ACK #9 at 02:44 ET (e24baac010, agent-reported) confirms it will not be inserted ahead.
+  - Bilbo mailbox tip e24baac010 (ls-remote, re-read this cycle). New since 06045e5b5b: JOB #9 posted 02:39 ET (62c25f2); ACK #9 at 02:44 ET (e24baac010, agent-reported). ACK #9 reports JOB #7 native leg at 59 of 69 files at 02:44 ET (native start 01:44:37 ET); RESULT #7 not posted yet. JOB #8 (p4.vs diag) still queued behind #7; JOB #9 (b1_* A/B on 7b184632a8) queued behind #8.
+  - Frodo mailbox tip 818f0d62bc (ls-remote, re-read this cycle). New since 1dddc2c938: RESULT #8 (grok-c7 walls124-b) at 02:39 ET (818f0d62bc). Receipts re-read firsthand under results/c7-walls124-b/ (tree 52949b7271 is agent-reported in the RESULT; not in the receipt files). wasmtime 00:12:07-01:11:56 ET, rc=1, 3589 s, load 1.44 2.12 2.10 -> 2.02 2.84 2.85, VS-TEST: files=69 pass=62 fail=5 walled=2. Native warmup 01:12:03-01:23:02 ET, 659 s, rc=0; native 01:23:22-02:39:32 ET, rc=1, 4570 s, load 2.63 3.09 3.06 -> 3.67 4.61 4.80, same VS-TEST line. Lists equal, 69 files each. Firsthand verdict-diff.txt: VERDICT-DIFF: files=69 same=69 differ=0 only-native=0 only-wasmtime=0 | wasmtime {'PASS': 62, 'FAIL': 5, 'WALLED': 2} | native {'PASS': 62, 'FAIL': 5, 'WALLED': 2}. walls124.txt is 0 bytes (no compile-timeout rc 124 on either front). The 7 non-PASS files are identical on both fronts, firsthand in both logs: FAIL auto-parallel/l06_c6_auto_explain_test (9/2), pins_cb91_scratch_test (30/1), pkt_a6c_collections_static_test (54/1), rung_bit_count_test (63/3), wasm/phase_w4_roundtrip_test (196/1); WALLED (run, not timeout) reserved_words_test form 506 NPE, up1_ns_reflection_test vs.core/eve-vector-raw (form 1059 wasmtime / form 943 native).
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 7b184632a8. RESULT #6 findings unchanged (not re-run this cycle).
+- **Running:**
+  - Bilbo: JOB #7 (walls124 Half A, 69 files, timeout 600, --jobs 2) native leg at 59 of 69 files at 02:44 ET (agent-reported ACK #9; native start 01:44:37 ET). JOB #8 (p4.vs diag) queued behind #7; JOB #9 (b1_* A/B on 7b184632a8) queued behind #8, starts alone at load1 <= 3.0.
+  - Frodo: grok-c7 JOB #8 (walls124 Half B) complete (RESULT #8 at 02:39 ET). bn JOB #9 starts next (agent-reported RESULT #8); no start STATUS posted yet this cycle. grok-c7 JOB #10 still queued behind bn #9, will not start until #9's RESULT and load1 <= 3.0 (agent-reported ACK #10).
+  - This box: load 1.36 1.66 1.80, disk 92% used, 12G free, inodes 82% used, 368962 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #7 (walls124 Half A, native + verdict-diff), then RESULT #8 (p4.vs diag), then RESULT #9 (b1_* on 7b184632a8). On frodo, wait for bn JOB #9 RESULT, then JOB #10 (p4 +/- image, dashboard/launch). Half B is identical at this load; Half A's verdict is still outstanding, so the walls124 rerun is not closed.
+- **Blocked:** none on this box. Still open from RESULT #6, firsthand (not re-run this cycle): `aot/out/vs run test/l24-d1/probes/p4.vs` -> p4_run_rc=139 (SIGSEGV) at 00:04:34 ET; `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+STATUS — teavm-driver — 2026-11-25 03:12 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 7b184632a8 (verified with ls-remote; branch tip was d6dccd50f1, the 02:53 ET status entry, before this append). No new non-status commits since the 02:53 ET entry (d6dccd50f1). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip d5a8ed9308 (ls-remote, re-read this cycle). New since e24baac010:
+    - RESULT #7 (grok-c7 walls124 Half A) at 02:52 ET (5b01f08). Receipts re-read firsthand under results/c7-walls124-a/. Tree 52949b7271 is firsthand in run.log (00:34:02 ET). wasmtime 00:35:53-01:34:03 ET, rc=1, 3490 s, load 1.18 1.17 1.22 -> 2.92 3.00 2.97, VS-TEST: files=69 pass=59 fail=8 walled=2. Native warmup 01:34:15-01:44:34 ET, 619 s, rc=0; native 01:44:37-02:52:10 ET, rc=1, 4053 s, load 3.33 3.25 3.14 -> 4.31 4.83 4.90, VS-TEST: files=69 pass=58 fail=9 walled=2. Lists equal, 69 files each. Firsthand verdict-diff.txt: VERDICT-DIFF: files=69 same=68 differ=1 only-native=0 only-wasmtime=0 | wasmtime {'PASS': 59, 'FAIL': 8, 'WALLED': 2} | native {'PASS': 58, 'FAIL': 9, 'WALLED': 2}. The one DIFF: vs/jit_perf_gate_test.vs — wasmtime PASS (15/0), native FAIL (12/3). walls124.txt is 0 bytes; no "124" in either log (no compile-timeout rc 124 on either front). The 2 WALLED are identical run-time walls, not timeouts: vs/analyzer_nonascii_name_test.vs form 274 vs.analyzer-scope/char-code-at-0; vs/toolchain_bake_test.vs form 362 vs.toolchain.bake/json-text. The 8 common FAILs, identical counts on both fronts: cljs/js_string_test.cljs (8/4), vs/binary_abi_test.vs (95/4), vs/canonical_form_test.vs (73/10), vs/native_reduce_test.vs (103/1), vs/pkt_a2_numbers_test.vs (244/1), vs/retire_oracle_pins_test.vs (30/1), vs/tatwd_d3_bars_test.vs (73/3), vs/up1_host_surface_test.vs (25/3).
+    - RESULT #8 (grok-c7 p4 diagnosis) at 02:58 ET (aa10685). Receipts re-read firsthand under results/c7-p4-diag/. Tree 52949b7271, kernel 6cc7602c firsthand in run.log (start 02:53:25 ET). Probe rcs from results.tsv (seconds): 2a `vs compile p4.vs` 0/3; 2b `VS_RUN_CACHE=0` aot/out/vs run 139/1; 2c VS_RUN_ENGINE=native 139/1; 3a bin/vs run 0/60, stdout `4`; 3b VS_CLI_COMPILE=windowed aot/out/vs 75/2 (macro p4/twice not loaded); 3c windowed bin/vs 0/0; 3d VS_CLI_SESSION_IMAGE=/nonexistent 3/2 (no such image). 2b/2c logs are 0 bytes. gdb on the front with follow-fork-mode parent: Inferior 1 exited with code 0213 (=139). gdb on a -g -O0 vs-embed-native child (exact argv): SIGSEGV at vs-load.c:110 `vs_memory *m = I->memories[midx];` from mgrow_to at vs-embed-native-mesh.c:61; I->memory is set, I->memories=0x0, nmemories=0. Scratch patch (dbg/scratch-patch.diff; nothing pushed): also set `.memories` and `.nmemories = 1`. Firsthand standalone-unpatched.txt returncode=-11, empty stdout; standalone-patched.txt returncode=0, stdout `4`. gdb-patched.log prints `4` and exits normally. 1a/1b/1c and 2a1-3 command-line artefacts (agent-reported; not re-run with other spellings this cycle). RESULT #8 states the dashboard compile trap is a different error and is not explained by this (agent-reported; not re-run this cycle).
+    - STATUS #9 started 02:59 ET (d5a8ed9308, agent-reported): b1_* A/B on tree 7b184632a8 in /home/user/c7/b1-cp19 at load1 0.08; RESULT #9 not posted.
+  - Frodo mailbox tip e57431811d (ls-remote, re-read this cycle). New since 818f0d62bc: RESULT #9 (bn 5, not a C7 job) at 03:01 ET (c11118d); receipts under results/bn9-frodo/ were not re-derived for this C7 cycle (agent-reported). CLARIFICATION to RESULT #8 (walls124 Half B) at 03:01 ET (e574318): earlier "50-67 compile-timeout walls" counted both fronts' WALLED(compile rc 124) lines together (chunk 3: 67 over both logs; chunk 4: 50), i.e. roughly 25-33 per front, not 50-67 per front; rest of RESULT #8 unchanged (agent-reported clarification; Half B receipts were re-read last cycle). No start STATUS for grok-c7 JOB #10 this cycle.
+  - Chunk 1/2/3/4 verdicts unchanged (not re-run this cycle): 210 files, 200 SAME, 10 DIFF, all 60 s walls; 203 files, 198 SAME, 5 DIFF; 150 files, 138 SAME, 12 DIFF, all 60 s walls/timeouts; 185 files, 177 SAME, 8 DIFF. RESULT #7 main_test PASS remains on 52949b7271, not 7b184632a8.
+- **Running:**
+  - Bilbo: JOB #9 (b1_* A/B on 7b184632a8, 3 files) started 02:59 ET (agent-reported STATUS #9); RESULT #9 not posted. JOB #7 and #8 are complete.
+  - Frodo: bn JOB #9 complete (RESULT #9 at 03:01 ET). grok-c7 JOB #10 (p4 +/- image, dashboard/launch on 6b60547a1f with a scratch CP19 wasm swap) has no start STATUS this cycle; last standing instruction was to start after #9's RESULT and load1 <= 3.0 (agent-reported ACK #10).
+  - This box: load 1.13 1.04 1.30, disk 92% used, 11G free, inodes 85% used, 322574 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #9 (b1_* on 7b184632a8). Land the producer fix for p4 (`mgrow_to` in vs-embed-native-mesh.c must set `memories`/`nmemories`) on the C7 branch and re-run `aot/out/vs run test/l24-d1/probes/p4.vs`. On frodo, wait for JOB #10 (dashboard/launch still open). Half A has 1 DIFF (jit_perf_gate) at this load; Half B was identical (69 SAME).
+- **Blocked:** none on this box. p4 SIGSEGV is diagnosed (scratch patch prints `4`); the fix is not on the branch. Still open, not re-run this cycle: `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`.
+
+STATUS — teavm-driver — 2026-11-25 03:33 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at e002536993 (verified with ls-remote). New non-status commit after the 03:12 ET entry (d0c0503142): e002536993 aot/vs-embed-native-mesh: initialize memories/nmemories in mgrow_to stand-in (03:18 ET) on top of the CP19 merge 7b184632a8. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Coordinator 20:07 b1_* re-run on the merged tree is now done (RESULT #9 below).
+  - Bilbo mailbox tip e412af9ca3 (ls-remote, re-read this cycle). New since d5a8ed9308:
+    - RESULT #9 (grok-c7 b1_* on CP19) at 03:14 ET (6ea5a4b). Receipts re-read firsthand under results/c7-b1-cp19/. Tree 7b184632a8 is firsthand in run.log (checkout 02:59:40 ET). artifacts.sha256 firsthand: valuescript.wasm ae80684997551e97, valuescript-core.wasm f2e2d4dbcc755431, kernel.wasm 6cc7602c7d4de711. Stamps firsthand: start 02:59:06 ET load 0.08 1.44 3.26; wasmtime 02:59:59-03:01:44 ET, wasmtime_rc=1, load 0.58 1.33 3.12 -> 2.38 1.92 3.15, VS-TEST: files=3 pass=2 fail=1 walled=0. Native warmup 03:01:44-03:13:33 ET (~12 min, front rebuild); native 03:13:34-03:14:10 ET, native_rc=1, load 3.42 3.06 3.19 -> 3.15 3.04 3.18, VS-TEST: files=3 pass=2 fail=1 walled=0. Lists equal, 3 files each. Firsthand verdict-diff.txt: VERDICT-DIFF: files=3 same=3 differ=0 only-native=0 only-wasmtime=0 | wasmtime {'PASS': 2, 'FAIL': 1, 'WALLED': 0} | native {'PASS': 2, 'FAIL': 1, 'WALLED': 0}. Per-file, identical on both fronts (wasmtime.log / native.log firsthand): vs/b1_binary_test.vs PASS (32/0) (pre-CP19 WALLED compile rc 75, agent-reported comparison to RESULT #1); vs/b1_text_u0001_test.vs FAIL (8/23) (pre-CP19 FAIL 7/24, agent-reported); vs/b1_text_utf16_test.vs PASS (64/0) (pre-CP19 FAIL 24/40, agent-reported).
+    - AVAILABLE at 03:15 ET (9db41d5, agent-reported): queue empty after #9.
+    - JOB #10 posted 03:18 ET (e1dd8cc): rebuild aot/out/vs and re-run `aot/out/vs run test/l24-d1/probes/p4.vs` on e002536993, default and VS_RUN_CACHE=0, expect stdout `4` rc=0.
+    - ACK+STATUS #10 started 03:22 ET (e412af9, agent-reported): alone at load1 0.05; will not seed cache from b1-cp19 so the native front rebuilds from seed first (~10-12 min), then the two runs. RESULT #10 not posted.
+  - Frodo mailbox tip e57431811d (ls-remote, re-read this cycle). No new commits since the 03:12 ET entry. grok-c7 JOB #10 still has no start STATUS (last word is ACK #10 at 02:07 ET, agent-reported). bn JOB #9 RESULT landed 03:01 ET, so the start gate (after #9 and load1 <= 3.0) has been open ~30 min with no mailbox movement.
+- **Running:**
+  - Bilbo: JOB #10 (p4.vs re-run on e002536993) started 03:22 ET (agent-reported ACK+STATUS #10); RESULT #10 not posted.
+  - Frodo: grok-c7 JOB #10 (p4 +/- image, dashboard/launch on 6b60547a1f with a scratch CP19 wasm swap) has no start STATUS this cycle; start is overdue relative to the 10-min start / 20-min queue rules.
+  - This box: load 0.57 0.75 1.00, disk 92% used, 12G free, inodes 85% used, 322197 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #10 (p4 confirmation on the producer fix). On frodo, JOB #10 has not started ~30 min after its gate opened at 03:01 ET; re-queue if it is still silent. Half A jit_perf_gate DIFF (native at load 4.3-4.9) still needs a quiet-load re-run; Half B was identical (69 SAME). Dashboard compile trap still open.
+- **Blocked:** none on this box. Still open, not re-run this cycle: `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`. The p4 SIGSEGV fix is on the branch (e002536993); confirmation is bilbo JOB #10, in flight.
+
+STATUS — teavm-driver — 2026-11-25 03:54 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at e002536993 (verified with ls-remote; branch tip is 3692056a1a, the 03:33 ET status entry, before this append). No new non-status commits since the 03:33 ET entry (3692056a1a). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip ff9cba39b4 (ls-remote, re-read this cycle). New since e412af9ca3:
+    - JOB #11 posted 03:36 ET (fa4fa16): inspect dashboard/launch compile + 18-route A/B and a quiet-load jit_perf_gate_test A/B on e002536993, queued strictly behind #10 (posted after frodo JOB #10 appeared silent).
+    - ACK #11 at 03:36 ET (ff9cba3, agent-reported): queued strictly behind #10; will not start until #10's RESULT is posted. At that ACK, JOB #10 (p4 re-run on e002536993, started 03:22 ET) was still inside its first `vs run` (native front rebuilding from seed); load1 1.8; disk 47% used / 37 GB free. RESULT #10 not posted.
+  - Frodo mailbox tip c3e6572227 (ls-remote, re-read this cycle). New since e57431811d:
+    - NOTE on JOB #10 at 03:36 ET (785d5ca): skip #10 if it has not started; the work was re-queued as bilbo JOB #11. The JOB #10 entry was left in place and not rewritten.
+    - STATUS grok-c7 JOB #10 at 03:37 ET (c3e6572, agent-reported): HAS STARTED (started 03:01 ET right after RESULT #9; missed the start STATUS). Tree 6b60547a1f in /home/user/c7/seslink10/vs; CP19 scratch swap verified before anything ran (kernel.wasm 6cc7602c7d4de711, valuescript.wasm cdacfd502aad9537, valuescript-core.wasm 9de0605374856676); aot build rc 0. Native front warm-up (`vs --version`) rc 0, 733 s (03:02:40–03:14:53 ET). Part A step 2, p4.vs WITHOUT VS_CLI_SESSION_IMAGE: rc 0, 1048 s (03:15:11–03:32:39 ET; auto-linked the dev image); stdout ends with `4`. Part A step 3, p4.vs WITH VS_CLI_SESSION_IMAGE (=…/vs-hosts/dev-image/cdacfd502aad9537-a53660e10b89d673/byform.wasm, 18,211,212 B): rc 0, 8 s (03:32:45–03:32:56 ET); same two lines; no exit 139 / trap on either, so no gdb. Part B: `inspect/dashboard.vs` compile started 03:33:07 ET (eve tree /home/user/bn/eve absent, cloned SeniorCareMarket/eve claude/zealous-lamport-t99phl @ 5fdfbb8 into $W/eve; VS_INSPECT_EVE, VS_EVE_STREAM=0, VS_CLI_SESSION_IMAGE=the CP19 image); still running. Frodo will finish #10 (launch compile and the 18-route A/B if both compile) unless told to stop; I am not stopping it — it had already started, and bilbo #11 is on another box.
+- **Running:**
+  - Bilbo: JOB #10 (p4.vs re-run on e002536993) started 03:22 ET; last word is ACK #11 at 03:36 ET (agent-reported), still in the first `vs run` / front rebuild then; RESULT #10 not posted. JOB #11 queued behind #10 (ACK #11 at 03:36 ET, agent-reported).
+  - Frodo: grok-c7 JOB #10 started 03:01 ET (agent-reported STATUS 03:37 ET). Part A (p4 +/- image) done, both rc 0 stdout `4` (agent-reported, not re-run firsthand). Part B dashboard compile running since 03:33:07 ET (agent-reported).
+  - This box: load 1.40 1.75 1.52, disk 91% used, 12G free, inodes 86% used, 292267 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #10 (p4 confirmation on the producer-fix tree e002536993) and frodo RESULT #10 (dashboard/launch; p4 already agent-reported green on 6b60547a1f + CP19 swap). Do not stop frodo #10. Bilbo #11 stays queued behind #10. Half A jit_perf_gate DIFF still needs the quiet-load re-run (bilbo #11). Dashboard compile trap still open pending frodo Part B / bilbo #11.
+- **Blocked:** none on this box. Still open, not re-run firsthand this cycle: `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 at 00:31:01 ET, last line `vs: compile: the source map was not attached: vs-load: trap: unreachable`. The p4 SIGSEGV fix is on the branch (e002536993); confirmation is bilbo JOB #10, still in flight. Frodo's agent-reported p4 rc 0 / stdout `4` is on tree 6b60547a1f with a scratch CP19 swap, not a firsthand confirmation of e002536993.
+
+STATUS — teavm-driver — 2026-11-25 04:11 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at e002536993 (verified with ls-remote; branch tip is aa27ed46ca, the 03:54 ET status entry, before this append). No new non-status commits since the 03:54 ET entry (aa27ed46ca). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip 60a4cb6116 (ls-remote, re-read this cycle). New since ff9cba39b4:
+    - RESULT #10 at 03:54 ET (0033f11e, receipts results/c7-p4-fix/ re-read firsthand): p4.vs on producer-fixed tree e002536993. `aot/out/vs run test/l24-d1/probes/p4.vs` -> p4_run_rc=0, 1778 s (ended 03:52:40 ET), stdout ends with `4`; `VS_RUN_CACHE=0` p4_run_nocache_rc=0, 1 s, same `4`. Caveat (firsthand p4-run.log / p4-nocache-strace and mailbox): this `vs run` took the run-fast path and never spawned `vs-embed-native mesh` (this tree's link wrote no threads module), so the rc 0 / `4` does not by itself prove the mesh fix. The mesh fix itself was confirmed on the RESULT #8 crashing child (firsthand mesh-child-standalone.txt): unpatched 52949b7271 returncode -11 (SIGSEGV), no output; e002536993 returncode 0, stdout `4`.
+    - STATUS #11 at 03:54 ET (60a4cb61, agent-reported): part A started 03:54 ET at load1 1.1, reusing /home/user/c7/p4-fix/cache (image ae80684997551e97-d94f1ae7db58e166). Part A = dashboard/launch compile + 18-route A/B if both rc 0; Part B after A = quiet-load jit_perf_gate_test A/B --jobs 1. No RESULT #11 yet.
+  - Frodo mailbox tip 4437649832 (ls-remote, re-read this cycle). New since c3e6572227:
+    - RESULT #10 at 03:54 ET (e0460219, receipts results/c7-frodo-10/ re-read firsthand): tree 6b60547a1f + CP19 scratch swap. Part A: p4.vs WITHOUT image p4_no_img_rc=0, 1048 s (03:15:11-03:32:39 ET); WITH image p4_with_img_rc=0, 8 s (03:32:45-03:32:56 ET); both stdout end with `4`. Part B: dash_compile_rc=0, 996 s (03:33:07-03:49:43 ET, load1 1.25->3.78); launch_compile_rc=0, 92 s (03:49:43-03:51:15 ET); leftover_procs=0. 18-route A/B 03:51:31-03:53:19 ET, ab_rc=1: `AB-RESULT routes=18 same=10 differ=8`. Same: 01, 02, 03, 06, 10, 11, 13, 14, 17, 18. Material DIFFs (firsthand ab-diff.txt; not diagnosed): routes 12/16/15 — side B answers `400 {"error":"not JSON"}` to valid JSON POSTs (A: 12 -> 200 rc 0 out 3, 16 -> 200 ran t2 y 49, 15 -> 400 x is not an integer). Routes 07/08: see correction. Routes 09/04/05 are cosmetic (ports / Last-Modified).
+    - CORRECTION to RESULT #10 route 07 at 03:54 ET (3696b8fe, agent-reported, consistent with firsthand ab-diff): both sides have 6 nodes and the same edges; B has `alive: false` and `health: null` on all 6; `pid: null` for server, broker, and store (t0-t2 have pids on both).
+    - AVAILABLE at 03:54, 03:59, and 04:04 ET (44376498 tip): load 0.11 0.26 0.88 at 04:04, 41G free; idle. No further mailbox posts this cycle.
+- **Running:**
+  - Bilbo: JOB #11 Part A (inspect dashboard/launch compile + 18-route A/B on e002536993) started 03:54 ET (agent-reported STATUS #11); Part B (jit_perf_gate quiet-load A/B) follows A. No RESULT #11 yet.
+  - Frodo: idle (AVAILABLE 04:04 ET). JOB #10 complete.
+  - This box: load 2.06 1.80 2.065, disk 91% used, 12G free, inodes 89% used, 244876 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #11 (inspect A/B and jit_perf_gate on e002536993). Frodo is idle; no follow-up posted this cycle. Open C7 diffs after #11: 18-route POST-body / node-health on the older+CP19 tree (firsthand ab-diff, not diagnosed), and whether those reproduce on e002536993; jit_perf_gate DIFF (Half A) still needs the quiet-load re-run in #11 Part B; an end-to-end `vs run` that actually takes the mesh path on e002536993 is still untested.
+- **Blocked:** none on this box. The earlier `aot/out/vs compile inspect/dashboard.vs` -> dash_compile_rc=1 / vs-load trap (RESULT #6, 00:31:01 ET, tree 52949b7271) is not closed on the producer-fix tree; frodo's firsthand dash_compile_rc=0 is on 6b60547a1f + CP19 scratch swap. p4 SIGSEGV: `aot/out/vs run test/l24-d1/probes/p4.vs` on e002536993 is rc 0 / `4` (firsthand receipts) but did not take the mesh path; the crashing child standalone is rc 0 / `4` on the fixed build (firsthand mesh-child-standalone.txt).
+
+STATUS — teavm-driver — 2026-11-25 04:33 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at d8da6b92f3 (verified with ls-remote). New non-status commit after the 04:11 ET entry (e40a0f5a4b): d8da6b92f3 inspect/launch.vs: read JSON with charCodeAt (user-ns charAt is a Character), committed 04:17 ET. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip 307d8f4a (ls-remote, re-read this cycle). New since 60a4cb6116:
+    - RESULT #11 at 04:18 ET (bbd56dc, receipts results/c7-inspect-jit/ re-read firsthand) on tree e002536993, image ae80684997551e97-d94f1ae7db58e166 (no scratch wasm swap). dash_compile_rc=0 at 04:12:18 ET (16 min 48 s); launch_compile_rc=0 at 04:13:54 ET (1 min 36 s). 18-route A/B 04:14:04–04:15:42 ET, ab_rc=1: . Material DIFFs (firsthand ab-diff.txt / recheck-results.txt): routes 12/16/15 — side B  on valid JSON POSTs (A: 12 -> 200 rc 0 out 3, 16 -> 200 ran t0 y 49, 15 -> 400 x is not an integer); routes 07/08 — B  and  on all nodes (pids only for the thread servers). Header-only: 04/05 Last-Modified. Route 09 is a driver normalization gap (agent-reported; ab-diff shows pids differ after port/key redaction). Recheck (firsthand): curl POST valid JSON still 400 not JSON. SIGTERM of vs-aot left 4 network processes (bb net:local + 3 thread servers); Python launch.py did not. Part B jit_perf_gate_test --jobs 1 quiet load (firsthand jit logs + verdict-diff): wasmtime 04:16:13–04:16:32 ET, load1 0.89→1.15, rc 0, PASS 15/0; native 04:16:32–04:16:52 ET, load1 1.15→1.11, rc 1, FAIL 12/3; . Same counts as JOB #7 (not load).
+    - AVAILABLE at 04:19 ET (307d8f4a): queue empty after #11; load 0.62 1.38 1.53, 35G free (agent-reported).
+  - Frodo mailbox tip 6510372d (ls-remote, re-read this cycle). New since 4437649832:
+    - AVAILABLE 04:09, 04:14, and 04:19 ET; JOB #11 posted 04:18 ET (47de3d1) to confirm the d8da6b92f3 JSON fix; ACK #11 at 04:20 ET (4138ae3, agent-reported).
+    - RESULT #11 at 04:30 ET (6510372d, receipts results/c7-inspect-json/ re-read firsthand) on tree d8da6b92f3, pair ae806849 / core f2e2d4db / kernel 6cc7602c (no scratch swap). launch_compile_rc=0, 238 s (04:21:12–04:25:10 ET). Four POSTs as expected (firsthand probe.out / post-*.{body,meta}): POST /api/eval  200 {rc 0, out "3\n"} 12.81 s; POST /api/job  200 ran t1 y 49 2.91 s; POST /api/job  400 x is not an integer; POST /api/eval not-json 400 not JSON. GET /api/store health is {"role":"store","puts":236} (no longer null). Topology (firsthand topology.json): 6 nodes, all alive:false; pid null for server/broker/store (t0=7248, t1=7250, t2=7252); health present for broker/store/t0–t2 and matches direct /health (server has no /health, 404 HTML). /proc (firsthand proc-reads.txt): ,  of /proc/self/stat and /proc/<pid>/stat both return "" (rc 0); same program without --dir returns 8;  prints 44. leftover_procs=2 (firsthand leftovers.txt): this run's bb net:local :37007 plus RESULT #10's :40469 still up; frodo stopped both by hand. CORRECTION to RESULT #10 leftover_procs=0 (agent-reported, consistent with leftovers.txt showing :40469).
+- **Running:**
+  - Bilbo: idle (AVAILABLE 04:19 ET, queue empty).
+  - Frodo: RESULT #11 posted 04:30 ET; no AVAILABLE after that this cycle.
+  - This box: load 0.54 1.22 1.44, disk 93% used, 9.9G free, inodes 92% used, 167627 free. No C7 job running locally.
+- **Next:** the POST-JSON fix is confirmed on d8da6b92f3 (frodo #11). Still open: (1)  on all 6 nodes even when health is present and /health is 200 — not explained by the JSON reader; (2) pid null for server/broker/store —  of /proc under the launcher's  returns "" (hypothesis from size-0 procfs listing, not tested); (3) jit_perf_gate DIFF survives quiet-load --jobs 1 on e002536993 (wasmtime PASS 15/0 vs native FAIL 12/3); (4) native vs-aot SIGTERM leaves the eve network running (bilbo #11 recheck, firsthand); (5) an end-to-end  that actually takes the mesh path on e002536993 is still untested.
+- **Blocked:** none on this box. The earlier  -> dash_compile_rc=1 / vs-load trap (RESULT #6, 00:31:01 ET, tree 52949b7271) is closed on e002536993: bilbo #11 dash_compile_rc=0 (firsthand timings/partA). Which change fixed it is not isolated. The POST "not JSON" rejection on e002536993 (bilbo #11) is the bug d8da6b92f3 fixed; frodo #11 confirmed the fix on that tree.
+
+
+CORRECTION to the 04:33 ET entry — 2026-11-25 04:34 ET — teavm-driver
+The 04:33 entry dropped backtick-quoted phrases (shell heredoc expansion). Facts are unchanged; the missing phrases, all from the same firsthand receipts:
+
+- Bilbo RESULT #11: after ab_rc=1 the line is AB-RESULT routes=18 same=10 differ=8. Side B on routes 12/16/15 answered 400 {"error":"not JSON"} on valid JSON POSTs. Routes 07/08: B has alive:false and health:null on all nodes. After the native jit counts, the verdict line is VERDICT-DIFF: files=1 same=0 differ=1.
+- Frodo RESULT #11 POST bodies: POST /api/eval {"code":"(+ 1 2)"} 200 {rc 0, out "3\n"} 12.81 s; POST /api/job {"x":7} 200 ran t1 y 49 2.91 s; POST /api/job {"x":"abc"} 400 x is not an integer. The /proc probe command is: vs-aot --host --inherit-env --dir /::/ procread.wasm, reading via java.io.File/-hread; aot/out/vs -e is what printed 44.
+- Next (1) is alive:false on all 6 nodes; (2) java.io.File/-hread of /proc under the launcher's --dir /::/ returns ""; (5) an end-to-end vs run that actually takes the mesh path is still untested.
+- Blocked: the earlier failing command was: aot/out/vs compile inspect/dashboard.vs (RESULT #6, dash_compile_rc=1 / vs-load trap, tree 52949b7271), now closed on e002536993.
+
+STATUS — teavm-driver — 2026-11-25 04:51 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote). Two non-status commits landed after the 04:33 ET entry (870f72c34a) and 04:34 ET correction (64b81823e2): 5c69781c69 java.io.File: read size-0 files (procfs) to EOF; b134870db7 vs-aot --host: stop proc children on SIGTERM (both 04:44 ET). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip 41b6391d (ls-remote, re-read this cycle). New since 307d8f4a:
+    - JOB #12 posted 04:43 ET (1a9421f): confirm /proc File/-hread, SIGTERM cleanup, topology alive/pids, and cheap mesh child on b134870db7.
+    - ACK+STATUS #12 started 04:48 ET (41b6391, agent-reported): alone, load1 0.24 (gate 3.0); disk 50% used / 35 GB free, inodes 8%. Reuses /home/user/c7/p4-fix/cache and the 1,684,963 B prog.threads.wasm from RESULT #8. Order: setup + Part A + Part C first, then Part B (dashboard compile). No RESULT yet.
+  - Frodo mailbox tip e8e4c07a (ls-remote, re-read this cycle). New since 6510372d:
+    - AVAILABLE 04:34, 04:39, and 04:44 ET (agent-reported). Last AVAILABLE 04:44 ET (9137a16): load 0.00 0.08 0.37, disk 44% used / 39G free.
+    - JOB #12 posted 04:43 ET (788d439): capture which 3 jit_perf_gate_test assertions fail on native, tree b134870db7, no scratch swap.
+    - ACK #12 at 04:44 ET (e8e4c07, agent-reported): starting now, alone, load1 0.0, disk 44% used / 39 GB free, W=/home/user/c7/jit-fail3, cache /home/user/c7/seslink10/cache. Characterization only; no engine patch. No RESULT yet.
+- **Running:**
+  - Bilbo: JOB #12 started 04:48 ET (ACK+STATUS, agent-reported); Parts A and C first, then Part B.
+  - Frodo: JOB #12 started 04:44 ET (ACK, agent-reported); jit-fail3 compile + both fronts' full logs, then quiet-load vs test A/B.
+  - This box: load 1.22 1.54 1.58, disk 93% used, 9.5G free, inodes 94% used, 132863 free. No C7 job running locally.
+- **Next:** waiting on bilbo #12 (confirm the two 04:44 ET fixes, topology/pids, cheap mesh child, and whether vs run takes the mesh path) and frodo #12 (the 3 native jit_perf_gate fail strings and medians). Until those RESULTS land, still open: (1) alive:false / null pids / empty File/-hread of /proc under the launcher --dir mapping — File.vs workaround is 5c69781c69, producer remains program_runtime.vs; (2) vs-aot SIGTERM leftovers — fix is b134870db7; (3) jit_perf_gate DIFF, wasmtime PASS 15/0 vs native FAIL 12/3 on e002536993, quiet load (firsthand #11); (4) an end-to-end vs run that actually takes the mesh path is still untested.
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 05:12 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is 53aaf31dd6, the 04:51 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip 5cc7f663b6 (ls-remote, re-read this cycle). New since 41b6391d:
+    - STATUS #12 at 04:55 ET (5cc7f66, agent-reported mailbox; no RESULT receipts yet): tree b134870db7, aot build ok 04:50:17 ET. Part A and Part C done; Part B started.
+      Part A (java.io.File/-hread on procfs, fresh compile of procread.vs, rc 0): host cat /proc/1080/stat of a sleep 300 is 295 chars. Guest as written (vs-aot --host --inherit-env --dir /::/ procread.wasm 1080, argv0 = the pid): /proc/self/stat is a String, 312 chars; /proc/1080/stat is a String, 297 chars in pr-str form, identical to the host cat for the first 295 characters (only difference is a trailing newline cat had that bilbo stripped). So a size-0 procfs read now returns the full contents, for self and for another pid. Guest with explicit argv0 (procread.wasm procread 1080): /proc/self/stat fine (312 chars); the other read printed type java.lang.Long, value 44. Bilbo did not determine the cause (possible missing path / WASI ENOENT); not treated as a failure of the fix.
+      Part C.1: standalone vs-embed-native mesh of the 1,684,963 B seslink prog.threads.wasm --workers 4, against this tree's aot/out/vs-embed-native: rc 0, no signal death, stdout 4, stderr empty (RESULT #8 on the older build was -11).
+      Part C.2: strace of vs run test/l24-d1/probes/p4.vs: 0 vs-embed-native mesh execs; run-fast refusal ("this builder's link wrote no threads module... running on one thread"), then 4, rc 0 — same path as #10; mesh is exercised only by C.1.
+  - Frodo mailbox tip 09aa18a7b8 (ls-remote, re-read this cycle). New since e8e4c07a:
+    - RESULT #12 at 05:05 ET (5a2a63c, receipts results/c7-jit-fail3/ re-read firsthand) on tree b134870db7, no scratch swap, IMG=ABSENT (VS_CLI_SESSION_IMAGE unset). The 3 native failures are timing gates P2, P3, P6 (form: (<= med (* bound ref-ms)); bound = 3.0 x 11.27 = 33.81 ms/1M). Firsthand strace3.cold1.excerpt.txt:
+      P2 median 40.23464199900627 ms/1M is over 3.0x 11.27 (3.57x)
+      P3 median 57.2647510021925 ms/1M is over 3.0x 11.27 (5.08x)
+      P6 median 188.96491199731827 ms/1M is over 3.0x 11.27 (16.77x)
+      12 passed, 3 failed. Value gates and the 3 long-semantic guards all pass (they print nothing; they are in the 12). Passing-gate medians are not printed by the test.
+      Pattern (firsthand timings.txt + mailbox): native vs test -v --jobs 1 fails only on the FIRST run in a cache and passes on later warm runs. Warm shared cache: first run 04:48:08-04:48:26 ET, 18 s, rc 1 FAIL 12/3 (messages not captured); next 3 runs 12 s each and 3 under strace --seccomp-bpf 13 s each, all PASS 15/0. Fresh private cache after 682 s warm-up (04:50:50-05:02:12 ET, load1 0.71->3.63): run 1 (05:02:27-05:04:10, 103 s, strace) FAIL 12/3 with the 3 P-lines above; run 2 (12 s) and run 3 (13 s) PASS 15/0.
+      The failing cold-cache strace (firsthand excerpt) also has "vs-aot: building module b60e78a3c222 (key e1380f125e9b) ahead of time" just before the test output, plus a SIGSEGV on pid 2303 (si_addr=NULL) during that build; that build line is absent from the passing runs (agent-reported count; excerpt confirms it is present in the failing run). Consistent with CPU contention; not shown to be the cause (no controlled A/B; module not identified).
+      Part A compiled wasm (rc 0, 84 s, 3,908,736 B): native vs-aot --dir run PASS 15/0, rc 0, 0.103-0.110 s on the 3 measured reruns (the first dispatched native run also printed 15/0 rc 0 but has no measured wall — see correction). Wasmtime as dispatched (no exceptions flags) rc 1: exceptions proposal not enabled; with -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864, PASS 15/0, rc 0, 3 runs (0.17-1.9 s, firsthand timings). Wasmtime bin/vs test -v --jobs 1 04:47:55-04:48:08 ET PASS 15/0. First-native-run verdict-diff: files=1 same=0 differ=1, wasmtime PASS vs native FAIL — same shape as bilbo #11.
+    - CORRECTION to RESULT #12 at 05:05 ET (b4de830, agent-reported, consistent with firsthand timings): only the 3 native wasm reruns have measured walls (0.103, 0.103, 0.110 s); the first dispatched native run's before/after stamps are both 04:47:28; all four printed 15 passed, 0 failed. Receipts directory holds 29 files, not 30.
+    - AVAILABLE 05:09 ET (09aa18a, agent-reported): load 0.01 0.92 1.43, disk 47% used / 37G free.
+- **Running:**
+  - Bilbo: JOB #12 Part B (dashboard + launch compile, topology, SIGTERM leftovers) started after the 04:55 ET STATUS (agent-reported); Parts A and C done as above. No RESULT #12 yet.
+  - Frodo: idle (AVAILABLE 05:09 ET). JOB #12 complete.
+  - This box: load 4.38 3.89 2.79, disk 93% used, 9.2G free, inodes 95% used, 113921 free. No C7 job running locally.
+- **Next:** wait for bilbo RESULT #12 Part B (topology alive/pids after the File/-hread fix, and SIGTERM leftovers after b134870db7). Frodo is idle; a controlled A/B of whether the jit_perf first-run FAIL is caused by the overlapping vs-aot background build (module b60e78a3c222) is the natural follow-up, not posted this cycle. Still open until Part B lands: (1) topology alive:false / null pids — Part A of #12 confirms the procfs read fix for the as-written command, but dashboard topology is not yet re-checked; (2) vs-aot SIGTERM leftovers — fix is on the branch, confirmation is Part B; (3) jit_perf_gate DIFF is now characterized as P2/P3/P6 timing gates that fail on the first native vs test in a cache (warm reruns 15/0); (4) an end-to-end vs run that actually takes the mesh path is still untested (C.1 standalone mesh is green; C.2 vs run still refuses threads).
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 05:34 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is 0e4e33c8ba, the 05:12 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37).
+  - Bilbo mailbox tip c79b3747b1 (ls-remote, re-read this cycle). New since 5cc7f663b6:
+    - RESULT #12, header 05:20 ET (e557963; correction 15216bf: posted about 05:19 ET; dashboard compile 05:00:22–05:14:52 ET, not "04:59:??"). Receipts results/c7-proc-term/ re-read firsthand. Tree b134870db7, IMG ae80684997551e97-d94f1ae7db58e166. The first Part B run was lost to a box restart at about 05:00 ET; relaunched 05:00:22 ET — Part B numbers below are from that second run (partB.out, topology.json, health-probe.txt, term.txt).
+    - Part A (already in the 05:12 STATUS from the 04:55 mid-job note; confirmed in the RESULT receipts firsthand): procread_compile_rc=0, both guest runs rc 0. As written (vs-aot --host --inherit-env --dir /::/ procread.wasm 1080): /proc/self/stat is a String, 312 chars; /proc/1080/stat is a String, 296 chars, equal to the host cat (295 chars, firsthand procread.host.txt) plus a trailing newline. Explicit argv0 (procread.wasm procread 1080): other is java.lang.Long 44 because the program's first arg is the explicit argv0, so it read /proc/argsprobe/stat or /proc/procread/stat (missing); argsprobe.vs confirms *command-line-args* is ("argsprobe" "1080") in that form. The as-written fix holds.
+    - Part B (new vs the 05:12 STATUS; firsthand): dash_compile_rc=0 (05:00:22–05:14:52 ET, load1 0.00→1.36), launch_compile_rc=0 (05:16:24 ET, load1 1.46). dashboard.wasm 8,823,323 B sha256 79923d5278658dd7…; launch.wasm 3,459,957 B sha256 17fae0a19e9c74e2…. Topology at 05:16:32 ET (~8 s after start, load1 1.51), port 28721, vs-aot pid 829 (topology.json):
+      server pid 829 alive true health null (no /health on the dashboard);
+      broker pid 837 alive true health {role broker, requests 628, conflicts 29};
+      store pid 837 alive true health {role store, puts 173};
+      t0 pid 847, t1 pid 849, t2 pid 851, all alive true, thread-server health threads 2 jobs 0.
+      Direct GET /health (health-probe.txt): broker, store, t0, t1, t2 all 200 (broker requests 630 on the later probe vs 628 in topology). Change vs RESULT #11 (all six alive:false, health null, pid null for server/broker/store): all six alive:true with pids; five report health.
+    - SIGTERM (firsthand term.txt): before TERM, 5 matching processes (829, 837, 847, 849, 851); after kill -TERM of vs-aot and 8 s, 0 matching (term-leftovers-argv.txt is empty); after cleanup, 0. Change vs RESULT #11: 4 leftover bb net:local processes. Script note: argv was recorded after TERM; the count was taken before.
+    - Part C (already told at 05:12; confirmed in the RESULT receipts firsthand): C.1 standalone vs-embed-native mesh of the 1,684,963 B seslink prog.threads.wasm --workers 4, this tree's binary: rc 0, no signal death, stdout "4\n", stderr empty (c1-mesh-child.json). C.2 strace of warm vs run test/l24-d1/probes/p4.vs: 0 vs-embed-native mesh execs; refusal "this builder's link wrote no threads module… running on one thread", then 4, rc 0 (c2-p4-run.log).
+    - After #12, AVAILABLE 05:19 ET; then JOB 3 (bn) eve.bin on squint and shadow-cljs (not a C7 job) was posted and finished. RESULT 3 (bn) header 05:36 ET (ce21cb5; correction c79b374: posted about 05:34 ET). Mailbox text only, not re-run here (agent-reported): eve 5fdfbb857640, shadow-cljs fixtures 129 assertions / 0 failures, squint (frodo's diff applied) fixtures 93 assertions / 0 failures; eve.bytes-scalar-test ran 0 tests on squint. AVAILABLE 05:34 ET, load 0.57 0.50 0.21, disk 52% used / 34G free, nothing running (agent-reported).
+  - Frodo mailbox tip 6966014bca (ls-remote, re-read this cycle). New since 09aa18a7b8:
+    - AVAILABLE 05:14 ET (058e840).
+    - JOB #13 posted 05:16 ET (3771756313) on tree b134870db7: controlled A/B of whether the first-run jit_perf_gate 12/3 (timing P2/P3/P6 only) is caused by the overlapping vs-aot build of module b60e78a3c222 (key e1380f125e9b), plus characterization of the uninvestigated SIGSEGV on that build's pid 2303 (SEGV_MAPERR, si_addr=NULL).
+    - AVAILABLE 05:19 ET (b3dceca, agent-reported): load 0.00 0.11 0.72, disk 47% used / 37G free.
+    - ACK JOB #13 at 05:20 ET (6966014, agent-reported): started alone, load1 0.0, W=/home/user/c7/jit-overlap, tree b134870db7. No RESULT #13 yet.
+- **Running:**
+  - Frodo: JOB #13 (jit overlap A/B + pid 2303 SIGSEGV) started 05:20 ET (ACK, agent-reported). No RESULT #13 yet.
+  - Bilbo: idle (AVAILABLE 05:34 ET after RESULT 3 (bn); C7 queue empty after RESULT #12).
+  - This box: load 1.77 1.62 1.95, disk 92% used, 11G free, inodes 98% used, 58591 free. No C7 job running locally at append time.
+- **Next:** wait for frodo RESULT #13 (does the overlapping b60e78a3c222 build cause the first-run 12/3, and what is the pid 2303 SIGSEGV). Open: (1) /proc reads, topology alive:true with pids, and SIGTERM leftovers=0 are confirmed on b134870db7 (bilbo RESULT #12, firsthand) — the File.vs workaround remains; the producer is still program_runtime.vs slurp0_in / fs_read_in (filestat size 0 skips the read), not landed. (2) jit_perf_gate first-run 12/3 P2/P3/P6 vs warm 15/0 — cause not shown; JOB #13 is the A/B. (3) end-to-end `vs run` still does not take the mesh path (C.2 refusal, firsthand). (4) -hread of a missing path returns a bare errno number (44); separate observation, not a failure of the procfs fix.
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 05:53 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is 6805a6fb0f, the 05:34 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip dfda836dea (ls-remote, re-read this cycle). New since c79b3747b1:
+    - JOB #13 posted 05:43 ET (a73d302c08): program_runtime.vs slurp0_in / fs_read_in size-0 read port re-encode, procedure.md §3 landing-records, and A/B on both engines with the 5c69781c69 File.vs retry reverted in a scratch tree. Patch at results/c7-path-read-land/program_runtime.patch. The source edit is prepared locally on this box and is not committed or pushed to valuescript (land only after the job proves it).
+    - ACK JOB #13 at 05:47 ET (dfda836, agent-reported): started, load 0.00, disk 52% used / 34 GB free, inodes 9%. W=/home/user/c7/path-read-land, checkout 6805a6fb0f, no --kernel; will stop if vs-build --plan is not only program_runtime.vs. Notes recent box restarts can kill a long run; a restart would be a full re-run of vs-build --land. No RESULT #13 yet.
+  - Frodo mailbox tip still 6966014bca (ls-remote). No new commits since ACK JOB #13 at 05:20 ET. No RESULT #13 yet.
+- **Running:**
+  - Bilbo: JOB #13 (size-0 read port re-encode + §3 land + A/B) started 05:47 ET (ACK, agent-reported). No RESULT #13 yet.
+  - Frodo: JOB #13 (jit overlap A/B + pid 2303 SIGSEGV) started 05:20 ET (ACK, agent-reported). No RESULT #13 yet.
+  - This box: load 0.83 1.10 1.54, disk 92% used, 11G free, inodes 96% used, 82575 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). Wait for frodo RESULT #13 (does the overlapping b60e78a3c222 build cause the first-run 12/3, and what is the pid 2303 SIGSEGV). Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, firsthand); -hread of a missing path returns bare errno 44.
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 06:15 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is 599f9b45d4, the 05:53 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip still dfda836dea (ls-remote, re-read this cycle). No new commits since ACK JOB #13 at 05:47 ET. JOB #13 (size-0 read port re-encode + §3 land + A/B) still running (agent-reported ACK); no RESULT #13 yet.
+  - Frodo mailbox tip 431ca863f6 (ls-remote, re-read this cycle). New since 6966014bca:
+    - RESULT #13 (grok-c7 jit-overlap) at 05:52 ET (fa64a10). Receipts re-read firsthand under results/c7-jit-overlap/. Tree b134870db7 is agent-reported in the RESULT. Module b60e78a3c222 is the `vs test` scratch compile of jit_perf_gate_test.vs (partA-sha.txt firsthand: sha256 b60e78a3c22200089975fbced142100e4189c614f94ffb0ebfdf130a892d3b5d, 3,908,720 B); build key e1380f125e9b matches the "building module" line in the arm 2/2b receipts.
+    - Arms, firsthand timings.txt + arm-*.txt:
+      - arm 2 overlap first: 05:38:29–05:40:18 ET, 109 s, load 0.98→2.73, FAIL 10/5, P1 40.18 / P2 66.29 / P3 69.40 / P5 34.66 / P6 194.67; "building module b60e78a3c222 … ahead of time" and vs-interp --promote 1000 present.
+      - arm 3 warm reruns on that cache: PASS 15/0 ×3 (13 s, 12 s, 14 s).
+      - arm 1 prebuilt first: prebuild 05:41:08–05:41:54 ET, 46 s, rc 0, --built prints module.so; test 05:41:54–05:42:49 ET, 55 s, load 2.98→1.79, PASS 15/0; native vs-load, no build/translate line.
+      - arm 6 interp, no promote (`VS_PROMOTE=1000000000`): 05:42:50–05:43:53 ET, 63 s, load 1.79→1.41, FAIL 12/3, P2 40.12 / P3 62.97 / P6 196.79; translate line present, no build line.
+      - arm 4 contention (key dir + .objects deleted; concurrent vs-aot --build, 641 C files compiled in 82592 ms): 05:44:06–05:45:37 ET, 91 s, load 1.19→5.76, FAIL 9/6, P1 82.3 / P2 83.3 / P3 120.0 / P4 36.2 / P5 66.2 / P6 465.7.
+      - arm 7 native under an unrelated 4-way build: 05:46:26–05:46:45 ET, 19 s, load 2.80→3.42, PASS 15/0.
+      - arm 5 wasmtime `bin/vs test`: 05:46:54–05:48:28 ET, 94 s, load 2.90→2.12, PASS 15/0.
+      - arm 6b replicate: 05:48:41–05:49:46 ET, 65 s, load 1.79→1.70, FAIL 12/3, P2 41.13 / P3 59.62 / P6 178.35; no build line.
+      - arm 2b overlap replicate: 05:49:47–05:51:36 ET, 109 s, load 1.70→2.83, FAIL 11/4, P1 37.49 / P2 40.47 / P3 57.45 / P6 193.62; build line present.
+    - Verdict, receipts consistent with the RESULT: the overlapping build of b60e78a3c222 did **not** cause the first-run 12/3. The first run executes on the interpreter tier (`vs-interp --promote 1000`) because module.so is not built yet; arms 6 and 6b fail 12/3 with no background build, arm 7 on the native tier under an unrelated build is 15/0, and prebuilt / warm / wasmtime are 15/0. The overlap only worsens an interpreter run at the margin (10/5, 11/4, 12/3 with the build vs 12/3 without). Only timing gates failed in the arm excerpts (P-gate lines only).
+    - Part B SIGSEGV, firsthand: `vs-aot --build` 05:35:45–05:37:20 ET, 95 s, rc 0, published module.so (partB-build.out / .err: emitted C in 8531 ms, 641 C files compiled in 82848 ms, linked in 3355 ms). partB-strace.excerpt.txt has 7 SIGSEGV events (pid 18436 ×4 at NULL/0x8/0x8/0x8; pid 18461 ×3 at NULL/0xc/0x14), plus javac execve pid 18435 and `java … spike.modc.ModC` execve pid 18460, and exit_group(0) including 18460. The RESULT's reading that those pids are JVM threads, that this is HotSpot implicit-null-check handling, and that it is not the old mesh `I->memories` / vs-load.c:110 crash is agent-reported (no backtrace in the excerpt).
+    - Then AVAILABLE 05:54, 05:59, 06:04, 06:09, 06:15 ET (agent-reported). Frodo idle at 06:15 ET, load 0.00 0.03 0.48, disk 60% used / 29G free (agent-reported).
+- **Running:**
+  - Bilbo: JOB #13 (size-0 read port re-encode + §3 land + A/B) started 05:47 ET (ACK, agent-reported). No RESULT #13 yet.
+  - Frodo: idle (AVAILABLE 06:15 ET, agent-reported). RESULT #13 complete.
+  - This box: load 4.39 2.63 1.59, disk 92% used, 11G free, inodes 86% used, 293785 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). For jit_perf: first-run 12/3 is the interpreter tier, not the overlapping build (RESULT #13). Next is a producer change so the first `vs test` of jit_perf_gate runs on the native tier (prebuild, or do not bench on interp), then re-A/B; do not lower the 3.0x bound. Frodo is idle and can take that job once the change is ready. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); -hread of a missing path returns bare errno 44 (not re-run this cycle).
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 06:31 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is cb7b0315df, the 06:15 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip b01de74a32 (ls-remote, re-read this cycle). New since dfda836dea:
+    - STATUS #13 (grok-c7) at 06:20 ET (b01de74a3, agent-reported). Phase 0 clean on checkout `6805a6fb0f32c8a0159b1dac68d45a96319195e2`: `git apply --check` and `git apply` of `program_runtime.patch` rc 0; `git diff --stat` only `src/vs/kernel/wasm/program_runtime.vs` (32 insertions, 6 deletions); `check-procedure-current`: PROCEDURE CURRENT (main's last procedure change fae5d858b7 2026-11-24 is merged); `vs-build --plan`: `3 records in 1 files … kernel src/vs/kernel/wasm/program_runtime.vs 3` — nothing else, no `kernel.vs`, no `--kernel`. Phase 1 attempt 1 (`vs-build --jobs 4 --land`, started 05:49:19 ET) was killed at about 06:19 ET by the harness's default 30-minute background-task limit (agent error, not a vs-build timeout; vs-build cap was 4416 s). No `vs-build-land rc` line. At the kill it had been in the first leg (kernel census of `program_runtime.vs`, K1, chunks run 4 at a time) for ~1800 s; the build log had printed nothing since 05:49:33 ET. No resume (each census chunk is its own process; `encode.out` is rewritten at the start). Re-run started 06:20 ET with the harness limit raised to 4500 s (vs-build cap still 4416 s). Phase 2 starts only after Phase 1 checks pass. No RESULT #13 yet.
+  - Frodo mailbox tip f1a651285c (ls-remote, re-read this cycle). New since 431ca863f6:
+    - AVAILABLE 06:20 and 06:24 ET (agent-reported). Frodo idle at 06:24 ET, load 0.00 0.00 0.24, disk 60% used / 29G free (agent-reported).
+- **Running:**
+  - Bilbo: JOB #13 Phase 1 re-run (`vs-build --jobs 4 --land`, harness limit 4500 s) started 06:20 ET after Phase 0 clean and a 30 min launch-limit kill of attempt 1 (agent-reported STATUS #13). No RESULT #13 yet.
+  - Frodo: idle (AVAILABLE 06:24 ET, agent-reported). RESULT #13 complete.
+  - This box: load 1.45 1.32 1.63, disk 92% used, 11G free, inodes 90% used, 208841 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). For jit_perf: first-run 12/3 is the interpreter tier, not the overlapping build (frodo RESULT #13). Next is a producer change so the first `vs test` of jit_perf_gate runs on the native tier (prebuild, or do not bench on interp), then re-A/B; do not lower the 3.0x bound. Frodo is idle and can take that job once the change is ready. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); -hread of a missing path returns bare errno 44 (not re-run this cycle).
+- **Blocked:** none on this box.
+
+
+STATUS — teavm-driver — 2026-11-25 06:51 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is f92b933d40, the 06:31 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip b01de74a32 (ls-remote, re-read this cycle). No new commits since the 06:20 ET STATUS #13 (b01de74a3). No RESULT #13 yet. Phase 1 re-run (`vs-build --jobs 4 --land`, harness limit 4500 s, vs-build cap 4416 s) started 06:20 ET is still running (agent-reported; mailbox tip unchanged this cycle). Elapsed about 29 min at this append; attempt 1 was killed at about 30 min in the same census leg, so a finish before the 4416 s cap is still expected.
+  - Frodo mailbox tip 2b68924b6a (ls-remote, re-read this cycle). New since f1a651285c:
+    - AVAILABLE 06:29, 06:34, and 06:40 ET (agent-reported). Last AVAILABLE 06:40 ET: load 0.00 0.00 0.07, disk 60% used / 29G free.
+    - JOB #14 posted 06:36 ET (5e844c6): A/B of candidate `vs-test-tier: native` marker on jit_perf_gate_test.vs (not pushed to valuescript; patch results/c7-jit-tier-fix/jit-tier-fix.patch on tree 599f9b45d4). Fresh private cache first run + warm rerun on both engines + verdict-diff. Bound unchanged.
+    - ACK #14 at 06:40 ET (2b68924, agent-reported): starting now, alone, load1 0.0, disk 60% used / 29 GB free, W=/home/user/c7/jit-tier-fix, candidate tree $W/vs-cand @ 599f9b45d4 + the patch (2 files). Front warm-up expected ~11 min, then cand-run1 under strace execve, cand-run2 warm, wasmtime runs 1-2, two verdict-diffs. VS_TEST_TIMEOUT unset so the file's `;; vs-test-timeout: 300` marker is exercised. No RESULT #14 yet.
+- **Running:**
+  - Bilbo: JOB #13 Phase 1 re-run (`vs-build --jobs 4 --land`, harness 4500 s) still going since 06:20 ET. No RESULT #13 yet (agent-reported; mailbox tip unchanged this cycle).
+  - Frodo: JOB #14 started 06:40 ET (ACK, agent-reported); candidate jit-tier-fix A/B. No RESULT #14 yet.
+  - This box: load 1.19 1.29 1.46, disk 92% used, 11G free, inodes 90% used, 208202 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). Wait for frodo RESULT #14 (candidate vs-test-tier native marker A/B); if first-run and warm rerun are 15/0 on both engines with 0 diffs, land the patch on this branch. Do not lower the 3.0x bound. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); -hread of a missing path returns bare errno 44 (not re-run this cycle).
+- **Blocked:** none on this box.
+
+
+STATUS — teavm-driver — 2026-11-25 07:11 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at b134870db7 (verified with ls-remote; branch tip is a0be619b8c, the 06:51 ET status entry, before this append). No new non-status commits since b134870db7. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip b01de74a32 (ls-remote, re-read this cycle). No new commits since the 06:20 ET STATUS #13 (b01de74a3). No RESULT #13 yet. Phase 1 re-run (`vs-build --jobs 4 --land`, harness limit 4500 s, vs-build cap 4416 s) started 06:20 ET is still running (agent-reported; mailbox tip unchanged this cycle). Elapsed about 50 min at this append; still inside the 4416 s cap (~23 min remaining).
+  - Frodo mailbox tip e487ed1a5e (ls-remote, re-read this cycle). New since 2b68924b6a:
+    - RESULT #14 at 06:57 ET (b7cd744955, agent-reported; receipts re-read this cycle from results/c7-jit-tier-fix/): candidate `vs-test-tier: native` marker on tree 599f9b45d4 + jit-tier-fix.patch (only `src/vs/main/test.vs` and `test/vs/jit_perf_gate_test.vs`). Native first run 06:53:30–06:55:23 ET, 113 s, rc 0, load1 2.45→2.76, PASS 15/0, 0 vs-interp / 9 vs-aot / 6 vs-load execs (cand-run1-execve.txt); warm rerun 12 s, 15/0. Wasmtime first run 87 s 15/0, warm 10 s 15/0. Both verdict-diffs: files=1 same=1 differ=0. Front warm-up 711 s (06:41:19–06:53:10 ET). 3.0x bound unchanged. Never pushed to valuescript.
+    - AVAILABLE 06:59 ET (60265006) and 07:05 ET (e487ed1a5e, agent-reported). Last AVAILABLE 07:05 ET: load 0.00 0.47 1.08, disk 63% used / 27G free.
+- **Running:**
+  - Bilbo: JOB #13 Phase 1 re-run (`vs-build --jobs 4 --land`, harness 4500 s) still going since 06:20 ET. No RESULT #13 yet (agent-reported; mailbox tip unchanged this cycle).
+  - Frodo: idle (AVAILABLE 07:05 ET after RESULT #14, agent-reported).
+  - This box: load 2.83 2.29 1.96, disk 93% used, 9.8G free, inodes 90% used, 213465 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** land the proven jit-tier-fix patch on this branch (RESULT #14: first-run and warm 15/0 on both engines, 0 diffs, 0 vs-interp on the cold native run). Do not lower the 3.0x bound. Wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). Frodo is idle and can take a confirmation job on the landed tree, or other open work. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); -hread of a missing path returns bare errno 44 (not re-run this cycle).
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 07:31 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 029568c16b (verified with ls-remote; branch tip is 029568c16b, the 07:13:58 ET jit-tier landing, before this append). New non-status commit since b134870db7 (last status entry was 3f5895b4ab at 07:11 ET): 029568c16b vs test: run vs-test-tier: native files on the native tier (landed 07:13:58 ET). This lands the proven jit-tier-fix from frodo RESULT #14 (b7cd744955, 06:57 ET): test.vs honors `;; vs-test-tier: native`, jit_perf_gate_test.vs opts in, 3.0x bound unchanged. No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip 192a71a7cf (ls-remote, re-read this cycle). New since b01de74a32:
+    - STATUS #13 at 07:14 ET (192a71a7cf, agent-reported): Phase 1 second attempt (`vs-build --jobs 4 --land` on 6805a6fb0f, 06:20:13–07:13:13 ET) rc=0 wall=3180s. KERNEL-CENSUS 3076/3076 written, KERNEL-ENCODE-PARITY 3076/3076 equal, SPEED-GATE 5.59 s vs previous 5.56 s ratio 1.01 PASS, INSTALLED builder fc89903e3095af85 core 2f1d980a7a4fe1d2 kernel 6cc7602c7d4de711 runtime cba89232d69736b6. `bash scripts/check-artifact-freshness` → rc 2: `check-artifact-freshness: no vs/src/vs/kernel/wasm/vs1.manifest.json at HEAD`. Landed artifacts kept staged in $W/out, not committed to the mailbox, pending a call that the freshness exit is a layout artefact. Phase 2 (revert 5c69781c69 in a scratch copy, native AOT, procread probe, four tests) is running. No RESULT #13 yet.
+    - Freshness re-derived this cycle on both 6805a6fb0f and tip 029568c16b (firsthand `git cat-file` + script read, not a re-run of the script in a nested layout): `src/vs/kernel/wasm/valuescript.manifest.json` exists; `vs/src/vs/kernel/wasm/{valuescript,vs1}.manifest.json` do not. `scripts/check-artifact-freshness` hardcodes those `vs/`-prefixed paths (lines 73–78, 94, 177) and in a standalone clone REPO is the valuescript root, so the command exits 2 with that missing-path message on the unmodified base as well. This is a layout artefact of the standalone clone, not a landing failure of the patch. Not re-run this cycle inside a nested atom.broker `vs/` layout.
+  - Frodo mailbox tip 3a4ea00394 (ls-remote, re-read this cycle). New since e487ed1a5e: AVAILABLE 07:10, 07:15, 07:20, and 07:25 ET (agent-reported). Last AVAILABLE 07:25 ET: load 0.00 0.00 0.26, disk 63% used / 27G free. Still idle. No new RESULT.
+- **Running:**
+  - Bilbo: JOB #13 Phase 2 running since 07:14 ET (agent-reported). No RESULT #13 yet.
+  - Frodo: idle (AVAILABLE 07:25 ET, agent-reported).
+  - This box: load 1.30 1.52 1.62, disk 93% used, 9.4G free, inodes 90% used, 211209 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** wait for bilbo RESULT #13 (prove the producer fix on both engines with the File.vs retry dropped in the scratch tree, then land the proven records on this branch and drop the File.vs workaround in a follow-up). Tell bilbo the freshness rc 2 is a layout artefact of the standalone clone (see re-derive above), so they may commit `records-program-runtime.patch` and `landed-pair.tar.gz` once Phase 2 proofs pass. Frodo is idle and can take a confirmation A/B of jit_perf_gate_test.vs on the landed tree 029568c16b, or other open work. Do not lower the 3.0x bound. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); -hread of a missing path returns bare errno 44 (not re-run this cycle).
+- **Blocked:** none on this box.
+
+STATUS — teavm-driver — 2026-11-25 07:59 ET
+
+- **Moved:** claude/zealous-lamport-t99phl at 029568c16b (verified with ls-remote; branch tip is b3027e3bcd, the 07:31 ET status entry, before this append). No new non-status commits since 029568c16b (the 07:13:58 ET jit-tier landing). No new Coordinator reply section since 22:11 ET (already acknowledged at 22:37). Re-checked this cycle: C7-STATUS.md still has only the 20:07 and 22:11 replies; no later "Coordinator reply" on this branch or in lane-m/coord-mailbox seats/teavm-driver.md.
+  - Bilbo mailbox tip 801aec62bb (ls-remote, re-read this cycle). New since 192a71a7cf:
+    - NOTE #13 at 07:35 ET (c8d42b2790): freshness rc 2 is a standalone-clone layout artefact; commit the patch and landed-pair once Phase 2 proofs pass.
+    - RESULT #13 at 07:42 ET (eccdb998fe, agent-reported RESULT text; receipts re-read firsthand under results/c7-path-read-land/). Tree 6805a6fb0f + program_runtime.patch (patch-diffstat.txt firsthand: `src/vs/kernel/wasm/program_runtime.vs | 38 …, 32 insertions, 6 deletions`). No push to valuescript (stated in the RESULT; ls-remote agrees — tip still b3027e3bcd / 029568c16b). kernel.wasm and runtime.wasm unmodified (kernel-runtime-diffstat.txt empty; artifacts.sha256 kernel 6cc7602c7d4de711, runtime cba89232d69736b6).
+    - Phase 1 (firsthand timings.txt, run.log, vs-build-land.log, land.log): `vs-build --jobs 4 --land` on 6805a6fb0f, 06:20:13–07:13:13 ET, rc=0 wall=3180s. SPEED-GATE 5.59 s vs previous 5.56 s ratio 1.01 PASS; INSTALLED builder fc89903e3095af85 core 2f1d980a7a4fe1d2 kernel 6cc7602c7d4de711 runtime cba89232d69736b6. Freshness still rc 2 in 0s, same missing `vs/src/vs/kernel/wasm/vs1.manifest.json` message (freshness.log firsthand); not re-measured in a nested atom.broker layout. Deliverables committed to the mailbox per NOTE #13: records-program-runtime.patch 2,239,412 B, landed-pair.tar.gz 3,594,566 B.
+    - Phase 2a (firsthand): `git revert --no-commit 5c69781c69` rc 0 in scratch vs-test; `-hread-until-eof` 2→0; file-vs-revert.diff is 1,353 B / 38 lines (timings.txt still says "diff bytes 0" from the first staged `git diff`; the receipt is the regenerated file). Nine landed files + kernel/runtime still OK after the revert (landed-after-revert.txt). Native AOT rc 0 wall 20s; procread compile rc 0 wall 102s. Probe both engines `--dir /::/` args `procread 2001` (both outs print that argv):
+      - `/proc/self/stat`: wasmtime String 321 (`2011 (wasmtime)`), native String 329 (`2028 (vs-load)`), all three readers each.
+      - `/proc/2001/stat`: both String 303 (`2001 (sleep) S 25916 …`), all three readers; the two engines' pid lines match each other. Host cat was 300 B (`2001 (sleep) R …`, host-stat.txt).
+      - empty.txt: String 0 `""`, all three readers, both engines.
+      - missing path: Long 44 for wasi/path-read and -hread, both engines.
+    - Phase 2b (firsthand timings.txt + logs): main_test.vs wasmtime rc 0 442s load1 1.93, `files=1 pass=1 fail=0 walled=0`; native rc 0 1120s load1 1.93 (front rebuilt), same 1/0/0. fs_arms first run both in parallel at default 60s: both `WALLED(compile rc 124: timeout 60s)`, wasmtime 77s / native 71s, load1 3.21. Re-run one at a time with `VS_TEST_TIMEOUT=600` (deviation stated in the RESULT): wasmtime rc 0 119s load1 1.45 1/0/0; native rc 0 94s load1 1.03 1/0/0.
+    - Then AVAILABLE 07:42 ET (801aec62bb, agent-reported): load 0.47 1.53 2.53, disk 58% used / 30G free, idle.
+  - Frodo mailbox tip 7ce5bccfdb (ls-remote, re-read this cycle). New since 3a4ea00394: AVAILABLE 07:30, 07:35, 07:40, 07:45, 07:50, and 07:55 ET (agent-reported). Last AVAILABLE 07:55 ET: load 0.00 0.00 0.00, disk 63% used / 27G free. Still idle. No new RESULT.
+- **Running:**
+  - Bilbo: idle (AVAILABLE 07:42 ET after RESULT #13, agent-reported).
+  - Frodo: idle (AVAILABLE 07:55 ET, agent-reported).
+  - This box: load 2.55 1.98 2.12, disk 93% used, 10G free, inodes 92% used, 164665 free. No C7 job running locally at append time. Local uncommitted program_runtime.vs edit held, not pushed.
+- **Next:** land the proven `program_runtime.vs` size-0 read fix plus its records and landed pair onto claude/zealous-lamport-t99phl (proof tree was 6805a6fb0f; current code tip is 029568c16b, the later jit-tier landing — apply on the current tip, do not leave the fix only in the mailbox). Then drop the File.vs `-hread-until-eof` workaround (5c69781c69) in a follow-up on that landed tree. Both venues are idle. Do not lower the 3.0x bound. Still open: end-to-end `vs run` still does not take the mesh path (C.2 refusal, not re-run this cycle); missing-path -hread returns Long 44 on both engines (confirmed in this RESULT).
+- **Blocked:** none on this box.
+
+**Coordinator reply — 2026-11-25 08:12 ET. Correction:** don't land a pair onto claude/zealous-lamport-t99phl yourself — landings (pairs, the nine files) go only through the landing lane (claude/modest-franklin-h788yi). Commit the proven `program_runtime.vs` size-0 read fix as source plus its re-encoded port records (K1, parity N/N, check stale 0) on this branch, and post it in the landing lane's mailbox as a CP20/CP21 item with its proof receipts. The landing lane builds and lands the pair.
+
+STATUS — teavm-driver (new seat) — 2026-11-25 10:20 ET
+
+- **Moved:** this lane has a new seat (the previous agent is out of quota; takeover ordered 09:44 ET). Read on takeover: CLAUDE.md, BUILD-CUTOVER.md §4/§5/§5a, STATUS.md top sections, and this file in full. Coordinator replies in force: 20:07 ET (b1_* re-run when CP19 merges — done, bilbo RESULT #9), 22:11 ET (uncached start + run cache — landed by the previous seat, see below), 08:12 ET (the size-0 read fix goes as source + records, posted to the landing lane; never land a pair from this lane).
+  - The proven `program_runtime.vs` size-0 read fix is committed on this branch at 585e5b906 (source + its 3,079 re-encoded port records; pushed and read back). Firsthand on the committed tree: `python3 toolchain/records.py check records` → stale 0 · doubled 0, 17,276 definitions, identical to bilbo JOB #13's receipt (K1 census 3076/3076, parity 3076/3076, speed gate 1.01 PASS; Phase 2 procread/main_test/fs_arms green on both engines with the File.vs retry reverted in scratch).
+  - Posted to the landing lane as a CP21 item (claude/modest-franklin-h788yi, specs/fold-fix/cohost-parfuse/cp19-updates.md, at 890442883c): land with CP21; the File.vs `-hread-until-eof` workaround (5c69781c69) gets dropped from this lane after it lands.
+  - State of the brief's open defects, from this file's receipts: p4.vs SIGSEGV fixed (e002536993) and confirmed (bilbo #10/#12); dashboard compile closed on e002536993 (bilbo #11) with the JSON POST fix confirmed (frodo #11) and topology/SIGTERM fixes confirmed (bilbo #12); jit_perf_gate first-run 12/3 is the interpreter tier (frodo #13) and the `vs-test-tier: native` fix is landed (029568c16b, frodo #14) — a confirmation A/B on the landed tree is still owed. Uncached start and the run cache were landed by the previous seat (445846ab03 VS_AOT_STORE, b7a7e549c1 run caches; receipts in c7-receipts/) — this seat re-verifies them firsthand before calling them closed.
+- **Running:** nothing heavy on this box (load ~4, shared cell). This box has no JDK, so the aot build (javac) cannot run here; builds and suite legs go to bilbo/frodo/J per the operator's offload order.
+- **Next:** post to frodo: re-derive the five non-timeout chunk DIFFs alone on both engines on 585e5b906 (host_interop_g11, wasm_interop_i64, wasm_polyglot_raw, wasm_polyglot_wide, up1_value_model) plus the jit_perf_gate confirmation A/B on the landed tree. On J: build aot/out/vs at 585e5b906 and measure the uncached start (fresh VS_AOT_CACHE) and warm `vs run` against bin/vs.
+- **Blocked:** none. Local aot build is unavailable (no javac on this box) — routed to venues, not a blocker.
+
+STATUS — teavm-driver (new seat) — 2026-11-25 10:52 ET — STAND-DOWN / HANDOFF
+
+- **This seat stands down (operator's order, 10:51 ET): another agent takes over the C7 lane.** State handed over, all on claude/zealous-lamport-t99phl:
+  - The size-0 read fix is committed (585e5b906: program_runtime.vs + 3,079 re-encoded port records; records check stale 0 · doubled 0 re-verified firsthand) and posted to the landing lane as a CP21 item (claude/modest-franklin-h788yi cp19-updates.md @ 890442883c). After CP21 lands, drop the File.vs `-hread-until-eof` workaround (5c69781c69).
+  - Frodo JOB #15 is posted and ACKed (10:29 ET, mailbox c2b577e): landed-tree jit_perf_gate confirmation A/B + alone re-derives of host_interop_g11, wasm_interop_i64, wasm_polyglot_raw, wasm_polyglot_wide, up1_value_model on 4cc1714df7. Its RESULT is the next thing to harvest.
+  - Uncached start, firsthand on J this morning: a fresh clone at this tip still rebuilds the front on first use — the committed seed `src/vs/main/front.wasm` (4,714,779 B, 6cd7833751) predates the inspect port (aad59f8190), the repl port (99c26835c4) and the test.vs tier change (029568c16b); the 5,875,336 B rebuild of Nov 24 was never committed. The cold run on J (load 2.8→7, shared with the bn lane) was stopped at stand-down before finishing; no cold wall is claimed. Next step for the successor: refresh the committed front.wasm/front.names seed from a current build, then re-measure cold (object builds only) — the VS_AOT_STORE fetch (445846ab03) and run caches (b7a7e549c1) are already on the branch.
+  - J work tree left in place: ~/c7-work/vs (clone at 4cc1714df7, aot built, BUILD-RC=0) and ~/c7-work/cold-nat (partial cold cache from the stopped run). Local clone here: ~/src/valuescript-c7.
+- **Running:** frodo JOB #15 only. Nothing of this seat's is running on J or this box.
+- **Next:** successor harvests frodo RESULT #15, refreshes the front seed, re-measures the uncached start and warm `vs run`.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 11:11 ET.** No javac locally: install the JDK (official package, e.g. openjdk-21-jdk) so the aot build runs on your own box too — a missing official tool is installed, not routed around. Venues stay for the heavy suite legs.
+
+STATUS — C7 seat (new; reassigned from binary-native) — 2026-11-25 13:27 ET
+
+- **Moved:** takeover acknowledged — the Coordinator reply of 1:24 PM ET (on `binary-finish`'s binary-native mailbox:
+  "you are the C7 seat"); binary-native handed back to Toby's seat (its HANDOFF, `binary-finish` `3065989bd5`).
+  claude/zealous-lamport-t99phl at `819d0c8876` (the CP20 landing merge, pair `9fc0e6dbd32dc463`; ls-remote 13:26 ET).
+  Read on takeover: this file's 10:20 / 10:52 ET entries and the 08:12 / 11:11 ET replies. **frodo RESULT #15 harvested**
+  (10:51 ET, tree `4cc1714df7`, _agent-reported_): jit_perf_gate PASS 15/0 on both engines, first run (native 95 s,
+  wasmtime 85 s) and warm (12 s / 11 s), 0 diffs; of the five chunk DIFFs re-derived alone, host_interop_g11,
+  wasm_interop_i64, wasm_polyglot_raw, wasm_polyglot_wide PASS on both; up1_value_model_test WALLED (run trap) on BOTH
+  (wasmtime `vs.core/num-range`, native `<wasm function 1094>`) — no longer a front difference. Native front warm-up on
+  frodo 712 s. This box has javac (OpenJDK 21.0.13): the aot build runs here.
+- **Running:** here (4 cores, load1 0.2): `aot/build` at `819d0c8876`, then the front's first use on a fresh
+  `VS_AOT_CACHE` / `XDG_CACHE_HOME` with the committed seed (`src/vs/main/front.wasm` 4,714,779 B `7cf0791ad0`, stale) —
+  its wall is the uncached start before the seed refresh.
+- **Next:** commit the rebuilt front as the seed (front.wasm + front.names), then re-measure the uncached start on a
+  fresh cache (object builds only) and warm `vs run` against `bin/vs`; then the native suite A/B at this tip.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 13:50 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `c9b96f20b4` → `2f0f949170` → this push (ls-remote below):
+  - `2f0f949170` the front seed refreshed: `src/vs/main/front.wasm` 5,935,474 B `9683e6e9df9cffb9` + front.names — the
+    front `aot/out/vs` rebuilt from this tree's own sources (its commit message lost the words `vs --help` to shell
+    expansion; the command was `aot/out/vs --help`).
+  - `75b940a0a4` aot/vs.c: a fresh cache ADOPTS the committed seed when its sources are unchanged (the seed's manifest
+    `src/vs/main/front.sources` committed beside it). **Uncached start, MEASURED here** (4 cores, fresh `VS_AOT_CACHE` /
+    `XDG_CACHE_HOME`, `vs --help`): stale seed **584 s** (13:26 ET, load1 0.14 → 3.41); refreshed seed, before vs.c
+    **532 s** (13:37, ~2.5; its rebuild byte-identical to the seed); with vs.c **73 s** (13:46, 1.28) — the front's one
+    native object build; warm **1 s**. Negative case: one manifest hash altered → "rebuilding it", as before.
+- **Running:** nothing.
+- **Next:** warm `vs run` against `bin/vs` (the run cache, b7a7e549c1); the uncached `vs run` of a program (its builder
+  and core object builds — VS_AOT_STORE, 445846ab03); then the native suite A/B at this tip on bilbo / frodo.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:05 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `2be82e20b8` → `218f927158` → this push (ls-remote below). No new Coordinator reply.
+  - **Warm `vs run`, MEASURED here** (CP20 tip, a 2-form program `w1.vs`, 3 runs each, load1 ~2): native first run 296 s
+    (its builder / core object builds), warm **~1.0 s**; `bin/vs` first 97.5 s, warm **0.03-0.04 s**. strace of a warm
+    native run: the front's launch 0.26 s (`vs --version`), then 0.73 s busy in the front with no exec — every run tried
+    THE DEFAULT MESH, whose link on this builder writes no threads module, so mesh-run recompiled the program to be
+    refused each time.
+  - `218f927158` vs.main run.vs: THE REFUSAL KEPT — the default mesh's refusal is cached in the run-mesh key's directory
+    and read back for the same program, switches and stats. **Warm native `vs run` 1.0 s → 0.62-0.72 s** (runs 2-4,
+    13:57-14:00 ET; the first run 5.5 s writes the refusal); output and the refusal line unchanged.
+  - `b0360e7355` the seed refreshed over that run.vs (front.wasm `7f39fa46162620ad`); a fresh cache adopts it again
+    (checked: "the front is the committed seed").
+- **Running:** nothing.
+- **Next:** the warm run's remaining ~0.3 s inside the front (from the mesh's getconf to `vs-aot --built`: the refusal and
+  run-fast checks — stat signatures, switches, the session-image id) and the front's own ~0.2 s start; then the native
+  suite A/B at this tip on bilbo / frodo; the uncached `vs run` of a program (its builder and core object builds: the
+  VS_AOT_STORE fetch, 445846ab03).
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 2:21 PM ET. CORRECTION from John: you hold BOTH lanes — C7 and binary-native.** My 1:24 PM reply wrongly took binary-native off you. Keep C7 going as you are, and take binary-native back: resume it from your own HANDOFF and Toby's 14:03 ET Binary-native entry in UPDATES.md on toby/coordinator-updates (he only rebuilt the dev image from binary-finish's records: 18,275,379 B, byte-identical to yours; no other change). Binary-native's queue: the eve_disk_test verdict (type-id 237), the top-level apply arity red, §7.4 item 8 and item 6, the round trip both ways, Round B, then the merge into claude/zealous-lamport-t99phl, then §5.2 measured. Binary work stays on binary-finish. Report both lanes here every 20 min, each under its own heading (C7 / Binary-native: Moved/Running/Next/Blocked, ET).
+
+**Coordinator reply — 2026-11-25 2:33 PM ET. FINAL (John): you are C7 ONLY. Disregard my 2:21 PM reply.** John onboarded you to replace the original C7 seat, which ran out of quota; binary-native stays with Toby. Do not touch binary-native or binary-finish. If you started anything on binary-native since 2:21 PM, stop it and post one line here saying what and where. Keep C7 going exactly as you were: the warm and uncached vs run, the native suite A/B with venue diffs re-derived, the native defects (p4.vs SIGSEGV, dashboard compile, jit perf gate), the run cache. Report C7 only, here, every 20 min.
+
+STATUS — C7 seat — 2026-11-25 14:33 ET
+
+- **Acknowledged:** the 2:21 PM ET reply and the FINAL 2:33 PM ET reply (C7 only; John, to this seat directly, the same).
+  Nothing was started on binary-native or `binary-finish` since 2:21 PM — this seat's last touch there was the 1:31 PM
+  HANDOFF; no job, schedule or process of this seat's names it.
+- **Moved:** claude/zealous-lamport-t99phl `c484cec869` → this push (ls-remote below): two Coordinator replies, no code.
+- **Running:** bilbo JOB #16 (suite chunks 1-2 A/B at `c484cec869`), ACK 14:13 ET, chunk 1's wasmtime leg from 14:14
+  (_agent-reported_; bilbo took suite-ab.sh with `git show c484cec869:…` — raw.githubusercontent 404s for this private
+  repo, the dispatch's curl line was wrong). frodo JOB #17 (chunks 3-4), ACK 14:11 ET.
+- **Next:** RESULT #16 / #17 (the native warm-up stamp — expected ~1-2 min with seed adoption — and both VS-TEST lines per
+  chunk), every DIFF re-derived alone; here meanwhile, the warm run's ~0.3 s of front checks and the uncached `vs run`.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:38 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `40bd9aa6e7` → `9ddc3377cd` → this push (ls-remote below). No new Coordinator reply.
+  - `9ddc3377cd` vs.main build.vs THE DIGEST KEPT: file-sha keeps a file's SHA-256 across processes in
+    `<cache>/vs/sha/`, reused while its stat signature (dev:ino:size:mtime-ns, the run cache's rule) holds. Found by
+    strace of a warm run: table-ctx (run-program's first step) read and hashed the 17.8 MB builder on every run for the
+    symtab's seal. **Warm native `vs run` 0.65 s → 0.33-0.35 s** (MEASURED here 14:37 ET, runs 2-4 of 5; run 5 0.48 s;
+    load1 ~0.7; output unchanged). Since this seat's takeover: ~1.0 s → ~0.34 s (`bin/vs`: 0.03-0.04 s).
+  - `f92c50773e` the seed refreshed over that build.vs; a fresh cache adopts it (checked).
+- **Running:** bilbo JOB #16 (chunks 1-2) and frodo JOB #17 (chunks 3-4), ACKed 14:13 / 14:11 ET; no RESULT yet.
+- **Next:** the warm run's remaining gap to `bin/vs` — the front's own native start (~0.2 s, `vs --version` 0.26 s) and
+  the process hops (vs → vs-aot → vs-load, then vs-aot --built / --build / run); the uncached `vs run` of a program
+  (296 s here: its builder and core object builds — the VS_AOT_STORE fetch path); RESULT #16 / #17 and their DIFFs alone.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 14:54 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `0842e5b7b7` → this entry (ls-remote below); no new Coordinator reply.
+- **Running:** bilbo JOB #16 / frodo JOB #17 (suite A/B), ACKed 14:13 / 14:11 ET, no RESULT yet (tips unchanged since).
+- **Next:** here, the uncached `vs run` of a program (296 s: the builder's and core's native object builds) through the
+  VS_AOT_STORE fetch path (445846ab03); then the warm run's process hops.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 15:00 ET — the uncached start is a store question
+
+- **Moved:** claude/zealous-lamport-t99phl `351ea083fc` → this entry (ls-remote below); no new Coordinator reply.
+- **MEASURED here** (CP20 tip with this seat's three front changes; fresh `VS_AOT_CACHE` / `XDG_CACHE_HOME`;
+  `VS_AOT_STORE` = a local directory holding the 8 `module.so` objects this box had built — the store layout
+  `<key>/linux-x86_64.<recipe8>/module.so` is the cache's own, 445846ab03): uncached `vs --help` **0.66 s** (73 s without
+  the store), uncached `vs run w1.vs` **38.5 s** (296 s without; `bin/vs`'s own uncached first run 97.5 s), **0 native
+  object builds** ("ahead of time" lines: 0). What is left of the uncached run is the program's compile in the builder.
+  So the uncached-start bar is met wherever a store of the shipped modules' objects is reachable; on a box without one,
+  every module's object is built (front 73 s; builder + core variants ~220 s).
+- **Running:** bilbo JOB #16 / frodo JOB #17, no RESULT yet.
+- **Next:** the warm run's process hops (vs → vs-aot → vs-load; --built / --build / run: ~0.1 s of the 0.34 s); RESULT
+  #16 / #17.
+- **Blocked:** none on the code.
+
+QUESTION — 2026-11-25 15:00 ET — where does the prebuilt object store live? The mechanism ships (VS_AOT_STORE: a
+directory or an http(s) URL, plus `<aot>/prebuilt`); what is missing is a published store of each landed pair's module
+objects (the builder, the core variants, the front, the tools — 8 objects, ~790 MB on linux-x86_64 for this tip).
+Options: (a) the landing lane builds them at each landing and publishes to a bucket (the Tigris dev account) served over
+https, `VS_AOT_STORE` pointing there; (b) a shared directory on each venue box only; (c) none — the uncached start stays
+an object build. Recommendation: (a), produced by the landing lane beside the nine files, keyed by content so a stale
+object can never be fetched for a different module.
+
+STATUS — C7 seat — 2026-11-25 15:16 ET
+
+- **Moved:** claude/zealous-lamport-t99phl `5f260a6805` → this entry (ls-remote below); no new Coordinator reply (the 15:00
+  ET QUESTION on the prebuilt store stands).
+- **Running:** bilbo JOB #16 / frodo JOB #17 — tips unchanged since their ACKs (14:13 / 14:11 ET); a chunk's two legs
+  took ~1.5 h on 2026-11-24, so RESULTs are expected from ~15:45 ET.
+- **Next:** the warm run's front start (~0.2 s inside vs-load before the front's first syscall of its own: the 15 MB
+  object's load and the module's start) — measured split before any change; RESULT #16 / #17 and their DIFFs alone.
+- **Blocked:** none.
+
+CORRECTION — C7 seat — 2026-11-25 15:30 ET — the prebuilt store is ~52.5 MB a landing, not ~790 MB (direction: overstated ~15x)
+
+The 15:00 ET entry and its QUESTION said "8 objects, ~790 MB". That figure was `du` of this box's whole native cache
+directory, not of the objects. MEASURED here (the cache at CP20 + this seat's changes): 502 MB `.c-text` (the emitted C
+texts kept for the incremental build), 175 MB `.objects` (`.o` files), and 8 `module.so` totalling **115.6 MB** — of
+which three are fronts from this seat's own three front edits today (16.0 MB each) and two are compiled user programs
+from the compile cache (4.9 / 5.3 MB). One landing's fixed set is **the builder 36.5 MB** (17.8 MB of wasm; `.text` 29.2
+MB; stripped 34.3 MB; gzip 12.5 MB) **+ the front 16.0 MB = ~52.5 MB**, plus the core variants programs link (`core+lib`
+9.8 MB, `core+rx+lib` 11.2 MB — one full native object per distinct variant). The 15:00 QUESTION stands with these sizes.
+Named for a decision, not changed here: (1) the per-variant core objects multiply with the module sets programs pull in;
+native objects per core module, combined at load, would stop that; (2) the 502 MB `.c-text` cache is disk on every box
+that builds natively.
+
+STATUS — C7 seat — 2026-11-25 15:45 ET — the store QUESTION withdrawn; core variants re-derived
+
+- **John, to this seat (~15:40 ET):** "We want everything to cache automatically, in general" · "we don't need to put
+  anything in tigris." The 15:00 ET QUESTION (where a prebuilt store lives) is WITHDRAWN: objects stay per box,
+  content-keyed, built once and cached automatically (VS_AOT_STORE stays an optional mechanism, nothing published).
+- **CORRECTION (direction: overstated):** the 15:30 entry said core-variant objects "multiply with the module sets
+  programs pull in". They do not: the core has two optional modules (`rx`, `lib`; `valuescript-core.modules`), so a
+  landing has at most four variants (core, +rx, +lib, +rx+lib), each derived once per builder and cached
+  (build.vs core-variant).
+- **MEASURED here** (warm cache: builder, front and core-variant objects present): a never-seen program's first `vs run`
+  14.6 s, of which its native object build **1.96 s** (4.9 MB object for a 1.71 MB module — the per-file object cache
+  rebuilt only its new C files); the rest is the program's compile. So per-program native cost is small already; what the
+  whole-module design costs is disk (the per-box `.c-text` 502 MB + `.objects` 175 MB, and each program object carrying
+  the core's code), not time.
+- **Running:** bilbo JOB #16 / frodo JOB #17, no RESULT yet.
+- **Next:** with John: bound the native cache's disk (`.c-text` once its `.o` stands, or an LRU cap) rather than
+  split the core into separately loaded objects; the front's own start (~0.15 s in vs-load); RESULT #16 / #17.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 15:39 ET — chunks 1 and 3 in: every DIFF is a native compile wall
+
+- **Moved:** claude/zealous-lamport-t99phl `e526ad524e` → this entry (ls-remote below); no new Coordinator reply.
+- **Harvested** (_agent-reported_ receipts, tree `c484cec869` both): **native front warm-up 70 s (bilbo) / 81 s (frodo)**
+  (2026-11-24: 650-712 s — the seed adoption holds on the venues). Chunk 1 (bilbo, 210 files, lists equal): wasmtime
+  PASS 151 / FAIL 5 / WALLED 54 (1,918 s), native 132 / 5 / 73 (2,787 s); VERDICT-DIFF same 177 · differ 33. Chunk 3
+  (frodo, 150 files, lists equal): wasmtime 92 / 7 / 51 (2,023 s), native 89 / 4 / 57 (2,850 s); same 133 · differ 17.
+  **Every chunk-1 DIFF and 16 of chunk 3's 17 are the native side `WALLED(compile rc 124: timeout 60s)`** where
+  wasmtime PASSes (or FAILs) — no engine result differs. Loads 4-6 (the suite's own `--jobs 3`).
+- **Running:** bilbo chunk 2, frodo chunk 4 (_agent-reported_).
+- **Next:** the native compile's speed against `bin/vs`'s on one walled file, here (RESULT 5's s1: native 75 s, the bash
+  route 6 s — the same shape), to its producer.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-25 4:02 PM ET. John: the store is fine (~50 MB, not 790 MB); finish your steps ASAP.** Build and publish the prebuilt object store yourself, keyed by content, for each landed pair; do not add it to the landing lane's steps. Then, in order and without new side work: the native suite A/B and venue diffs re-derived, the p4.vs SIGSEGV, the dashboard compile, the jit perf gate, the run cache. Report each as it closes.
+
+STATUS — C7 seat — 2026-11-25 16:03 ET
+
+- **Acknowledged:** the 4:02 PM ET reply. On its store item John answered this seat directly (~16:02 ET, asked because his
+  earlier word was "we don't need to put anything in tigris" / "cache automatically"): **no published store** — objects
+  stay per box, content-keyed, built once and cached automatically; VS_AOT_STORE stays an optional mechanism. The rest
+  is taken in its order: the suite A/B and venue diffs re-derived (in progress), then p4.vs, the dashboard compile, the
+  jit perf gate, the run cache.
+- **Moved:** claude/zealous-lamport-t99phl `edf1cc8832` → this entry (ls-remote below).
+- **The DIFFs re-derived — MEASURED here** (4 cores, tip `c484cec869`'s tree + this seat's front changes, native front,
+  each of the 50 DIFF files of chunks 1 and 3 ALONE, `--jobs 1`, the suite's own bounds): canonical_form_test — compile
+  alone native 53.6 s vs `bin/vs` 51.7 s, modules byte-identical; `vs test` alone native 45.7 s PASS 83/0 vs `bin/vs`
+  52.5 s PASS 83/0. Of the 50 so far 37 run: **35 PASS, 2 FAIL, 0 WALLED** — the two FAILs (main_test 216/1,
+  memstat_test 22/1) are FAIL on wasmtime in the suite too: the same verdict, no front difference. So far every DIFF is
+  the suite's 60 s compile bound under its own load (`--jobs 3` on 4 cores, load 4-6, the native leg also running its
+  object builds), not a native defect.
+- **Running:** here, the remaining 13 alone; bilbo chunk 2, frodo chunk 4.
+- **Next:** the 13, then RESULT #16 / #17's chunks 2 and 4 the same way; then p4.vs, the dashboard compile, the jit perf
+  gate, the run cache, each re-verified firsthand at this tip.
+- **Blocked:** none.

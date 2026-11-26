@@ -2,10 +2,10 @@ vs-record 1
 name eve.atom/IEveAtom
 source vendor/eve/src/eve/atom.cljc
 span sha256:42309dc9797afe7896337bb7557cf73ee57af40be242e78131f7da2fcb4e084b 144
-module value value.wasm sha256:bb8042028acfa7897f03a111373346b5e366251f2a6ad82b322192e45cc8de80 405 kind=2
-module meta meta.wasm sha256:44c3904e286f9ed7c8f6ec6b4b7a9ee5493767754d741a16448e7dc41b62400d 404 kind=0
-module meta.1 meta.1.wasm sha256:bad68bda2f7ad2809e35fa3d7823b7041ebe8605172117176ffad71321625219 665 kind=0
-module meta.2 meta.2.wasm sha256:03dffbb7858546dbf9aa3a74a6862cf012e50e3048f31b68a4219bb0de7aa7b5 651 kind=0
+module value value.wasm sha256:eab9db3263b597bb822f4fd0de4200a1e42fc348c06173f92bd6a1c9ba384859 483 kind=2
+module meta meta.wasm sha256:85d644738912d619f3dc7fe5f8d15a9a9c3dc7f842a92dc714c6fcadaf65b885 482 kind=0
+module meta.1 meta.1.wasm sha256:7e03a5dcc421cc25ad0c552c46f786601b56feb204bb39698915f419fa86d266 744 kind=0
+module meta.2 meta.2.wasm sha256:c6f6b817faa99d76d3aba8b19b88a0e9f75bacd3fbc05150f3ec2826bde205ce 730 kind=0
 leaf value 0 "eve.atom/IEveAtom"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.atom/IEveAtom--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

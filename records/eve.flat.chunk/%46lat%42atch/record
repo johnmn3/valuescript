@@ -1,27 +1,26 @@
 vs-record 1
 name eve.flat.chunk/FlatBatch
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 74
-module value value.wasm sha256:fa1ea40ee89f47f852fca0c472f47e44e79f30848e34c81ce98d00c1dfa30063 416 kind=2
-module meta meta.wasm sha256:972c6dd16a21e84a645e7a60c510c37b698c5327e3de0803ae144a37d67a1364 411 kind=0
-module meta.1 meta.1.wasm sha256:638ef85f76b3f3db64409e2b047b360ae0707fa9623ba5cc8a37c8c614ecfb8d 733 kind=0
-module meta.2 meta.2.wasm sha256:38217d5e11647da8eefd454778c8866d45f605a85529f2bfaea4d00182d1d158 721 kind=0
-module meta.3 meta.3.wasm sha256:e97f8229ca335df002c23448f8ee280422c56c65232fa2702f0cc632062ef6b8 498 kind=0
-module meta.4 meta.4.wasm sha256:3f95b36b1027e0fd5a0fa17c7e1ff2e66bb68597aeb367d7ac86021489a7ac27 497 kind=0
-module meta.5 meta.5.wasm sha256:b9c48c8620f5f19a190acffb93fee247ed0f666b818bbbbeb5b1bd84f0f746ab 498 kind=0
-module meta.6 meta.6.wasm sha256:9bc62f697f3b9eb5788bbec3f36c3408545b50cfcf01fa9218c8ddcfedad21d6 498 kind=0
-module meta.7 meta.7.wasm sha256:8eb14efbbe86f2a2edb17f2d119971ce13112c1abfef403810dee3743f374304 760 kind=0
-module meta.8 meta.8.wasm sha256:b05a8435986f8d333b7807947648c4d8328dccfaf2ba696467b02fb38a777335 754 kind=0
-module meta.9 meta.9.wasm sha256:e97f8229ca335df002c23448f8ee280422c56c65232fa2702f0cc632062ef6b8 498 kind=0
-module meta.10 meta.10.wasm sha256:778bcb736b242c24e20aecf5c7fe895c602292e0df07c14aea76e840174963dd 752 kind=0
-module meta.11 meta.11.wasm sha256:f77602fb1920b593a246b7cb661a75bcff92b39cfb02c519f1026d11128b2419 760 kind=0
-module meta.12 meta.12.wasm sha256:3f95b36b1027e0fd5a0fa17c7e1ff2e66bb68597aeb367d7ac86021489a7ac27 497 kind=0
-module meta.13 meta.13.wasm sha256:ccbf9b580601c3b516dcc34c0485361d53b6683ded25597b2368218e9381cbfa 752 kind=0
-module meta.14 meta.14.wasm sha256:53534e81fca0f05ba5537e954a254a48db7bc2ede8485fa97d7a36449c88ad91 752 kind=0
-module meta.15 meta.15.wasm sha256:b9c48c8620f5f19a190acffb93fee247ed0f666b818bbbbeb5b1bd84f0f746ab 498 kind=0
-module meta.16 meta.16.wasm sha256:6a4a3b766dbf9c253674cb757521edc8ca455ca6de69d57d1d365a92648863f7 769 kind=0
-module meta.17 meta.17.wasm sha256:4481205a8e6b678f63bb46d67b726f75d5840561813535a78ba58a6a7e178adc 3525 kind=0
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module value value.wasm sha256:f5e02a1966b8709d3c29bdee69201eb62a60f3a04a249accd2f78dfc2d8403c5 494 kind=2
+module meta meta.wasm sha256:7acfd85fd19e0e8765193d7a7f07bb1b8342bee3ef3a4d65e49d46fec9e5e390 489 kind=0
+module meta.1 meta.1.wasm sha256:1759f92182626ccb7938ddfedd7a09fe2d00a6af98a53383b92c15f5a99c3ad5 811 kind=0
+module meta.2 meta.2.wasm sha256:eeaa27a61054f8b3f9f7b5df94c1e54aa68d143b6a619655216eee8d1f3d080e 799 kind=0
+module meta.3 meta.3.wasm sha256:17d9a39970b51b23b362e8b7d16a42e862e64b68dccbfccc07460420977dec54 576 kind=0
+module meta.4 meta.4.wasm sha256:abbdec235bd76b49edde185aece9e237c8dfaced711de1e3ab32e0711c052be3 575 kind=0
+module meta.5 meta.5.wasm sha256:f7c85904d1ab8f2040f4a61aa24c5bbd402aa26050172a0f6b7486117282d38b 576 kind=0
+module meta.6 meta.6.wasm sha256:12772b6bd7829908a31d1917fd00c5dbaf003cf589729597d1997854c1cb5df7 576 kind=0
+module meta.7 meta.7.wasm sha256:ae1c4abc62fb5bce282b6c0f388293232943ed504641542535cd460957caf1f6 881 kind=0
+module meta.8 meta.8.wasm sha256:65e8846a1d1a8af3c0b1b790db0cb98a8a447218b99c36978a9b114215cecb6f 875 kind=0
+module meta.9 meta.9.wasm sha256:17d9a39970b51b23b362e8b7d16a42e862e64b68dccbfccc07460420977dec54 576 kind=0
+module meta.10 meta.10.wasm sha256:e75dd319da5b8ba900c0163558306861175e31fab36e4206211c6bcad567ed9d 873 kind=0
+module meta.11 meta.11.wasm sha256:06b3d760f66fc1c0314b5bb91b6358600cfb4aae03a57d3c525a1526e2dc2598 881 kind=0
+module meta.12 meta.12.wasm sha256:abbdec235bd76b49edde185aece9e237c8dfaced711de1e3ab32e0711c052be3 575 kind=0
+module meta.13 meta.13.wasm sha256:37a4aa3ba8b4bd1b7313ac720dbe008b339e866dd3ed11d679d9b72b367ded99 873 kind=0
+module meta.14 meta.14.wasm sha256:20d5f2bc86a2e5b5c8f3f16b94dfe47d479817de0cd1a3667552392c6274d819 873 kind=0
+module meta.15 meta.15.wasm sha256:f7c85904d1ab8f2040f4a61aa24c5bbd402aa26050172a0f6b7486117282d38b 576 kind=0
+module meta.16 meta.16.wasm sha256:56ddf03e34a44d2abb8db2ad8a5e3cc0c66e934e7bdfe70cd22d942de055ed73 890 kind=0
+module meta.17 meta.17.wasm sha256:6356a4bec7f04af25ec96c26cad477f0b3826d0ff0830a5e7403c7770773ad95 4563 kind=0
 leaf value 0 "eve.flat.chunk/FlatBatch"
 leaf value 1 "vs.core/prog-h-type-def!"
 leaf value 2 "vs.core/rt-def-set!"
@@ -309,5 +308,5 @@ inline eve.flat.chunk/node-equiv
 inline eve.flat.chunk/node-hasheq
 inline eve.flat.chunk/row-handle
 inline java.util.Collections/unmodifiableList
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,16 @@
+vs-record 1
+name clo-00850263c1c55517
+source src/java/util/Date.vs
+span sha256:bea44f7bff506d39c69c5c7bcf8c9e20161e144c3d3651894856b009a25fc5c6 213
+module clo-00850263c1c55517 clo-00850263c1c55517.wasm sha256:b2ece4b77a1f65d5a4c5cae8d03b16f7920a023f50c24223cacc0ab0a81ee12b 773 kind=1 cid=clo-00850263c1c55517 capc=1 argc=2 arity=67
+leaf clo-00850263c1c55517 0 "Date."
+leaf clo-00850263c1c55517 1 ": a java.util.Date is an immutable value in ValueScript; build a new Date"
+leaf clo-00850263c1c55517 2 "str"
+leaf clo-00850263c1c55517 3 "\x02:vs-type"
+leaf clo-00850263c1c55517 4 "java.lang.UnsupportedOperationException"
+leaf clo-00850263c1c55517 5 "\x02:message"
+leaf clo-00850263c1c55517 6 "\x02:cause"
+leaf clo-00850263c1c55517 7 "vs.core/rt-kvmap-own"
+leaf clo-00850263c1c55517 8 "throw-error"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

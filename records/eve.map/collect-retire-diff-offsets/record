@@ -2,10 +2,10 @@ vs-record 1
 name eve.map/collect-retire-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 1819
-module meta meta.wasm sha256:de499711e42c88e0a2623d476fe2645379dee32a0b50689f26c538585ddf2ce1 936 kind=0
-module value value.wasm sha256:8e458e8a620af10acd2d75ddccc8b4ab106d14b37f601dadeb7f99074a062b83 409 kind=2
-module meta.1 meta.1.wasm sha256:4b72ae4b42da5ee70e4b8d2504ece9b52ced0b957be8d7cfebb3fd907b5027a5 644 kind=0
-module fn fn.wasm sha256:14d8d37783f17586941ff64d3ad2d6dcff88e611aa6a416c269fa095830c2c6a 4480 kind=1 arity=66
+module meta meta.wasm sha256:b77b1d70244cc2cc6fd29daf3ec92387b6ea84d996def0b420c5684c457fd805 1014 kind=0
+module value value.wasm sha256:5e9fb5a0c1647d50d27af32b81c171a48645cf01ff71e5883c4f337c90feeee9 487 kind=2
+module meta.1 meta.1.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
+module fn fn.wasm sha256:ab644da04cb42011e58a97396e61f14c42f831ab227076503b0e730d719800a5 4629 kind=1 arity=66
 leaf meta 0 "eve.map/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,7 +62,7 @@ leaf fn 21 "vs.core/num-not-equals"
 leaf fn 22 "conj"
 leaf fn 23 "transient"
 leaf fn 24 "volatile!"
-leaf fn 25 "clo-6a6d64e605d68de9"
+leaf fn 25 "clo-83f2d8919b4bed49"
 leaf fn 26 "deref"
 leaf fn 27 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
@@ -70,4 +70,4 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.map/eve-hash-map?
 inline eve.slab-io/read-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

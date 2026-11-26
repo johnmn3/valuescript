@@ -2,7 +2,7 @@ vs-record 1
 name eve.deftype.registry/claim-type-id!
 source vendor/eve/src/eve/deftype/registry.cljc
 span sha256:3fa83ec6db47a308312ac861c90d49c3b34eb2bce4f56921bdbf6d9360cc1c41 539
-module meta meta.wasm sha256:6f408601ca2d97a9380765e098ad1be307dbec7e6342e186bfe286a2a8da6f4e 846 kind=0
+module meta meta.wasm sha256:840249bbea807c7c503ee3b3a4041ca68625ad589e8d6f26e15aae9c31a466fe 924 kind=0
 module fn fn.wasm sha256:59c7fa380e018c156561b422ea3e13d213d00f35285cd998ef2214b6818c24e1 2630 kind=1 arity=65
 leaf meta 0 "eve.deftype.registry/claim-type-id!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -51,4 +51,4 @@ leaf fn 27 "throw-error"
 inline eve.deftype.registry/name-hash-of
 inline eve.deftype.registry/type-id-of
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,7 @@ vs-record 1
 name clo-2182df65aedd46fd
 source vendor/eve/src/eve/map.cljc
 span sha256:0c784fe69af5e52c19f23c61d61b641958a61f186a085a293450ad1598f0431d 1270
-order 1011176
-module clo-2182df65aedd46fd clo-2182df65aedd46fd.wasm sha256:82e2c5a43e762e5a6268d57a12e312914c7297bb86c2671a7754462bb0a51b79 1869 kind=1 cid=clo-2182df65aedd46fd capc=1 argc=2 arity=67
+module clo-2182df65aedd46fd clo-2182df65aedd46fd.wasm sha256:134331ab12bc1c369af99f3e40a2541add08b6aae98996fcc8310f04e24b633c 2028 kind=1 cid=clo-2182df65aedd46fd capc=1 argc=2 arity=67
 leaf clo-2182df65aedd46fd 0 "nth"
 leaf clo-2182df65aedd46fd 1 "eve.map/hamt-assoc"
 leaf clo-2182df65aedd46fd 2 "eve.map/collect-tree-diff-offsets"
@@ -19,5 +18,5 @@ leaf clo-2182df65aedd46fd 11 "mmap/i32"
 leaf clo-2182df65aedd46fd 12 "eve.deftype-proto.alloc/ctx-free!"
 leaf clo-2182df65aedd46fd 13 "eve.deftype-proto.alloc/-sio-free!"
 leaf clo-2182df65aedd46fd 14 "next"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

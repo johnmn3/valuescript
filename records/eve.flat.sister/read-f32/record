@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/read-f32
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:662f3c761686a4e54b8eb06077ef191cdf1633e4e1230252605231f831867463 226
-module meta meta.wasm sha256:7623e3d6f23ac43d5262b16bce28a4e98e4b46af989b8f42113cf0a4e73736cd 741 kind=0
-module fn fn.wasm sha256:abb3aa5f0a1f2775fd994e2e2badf4f3d76bbabe293247a29e895663c3ff190a 3388 kind=1 arity=67
+module meta meta.wasm sha256:ce9266c72d794e9bb759cc494557fafbef4f900dc10a29710a2e0bd6d9becb1c 819 kind=0
+module fn fn.wasm sha256:71d791e54ada8c64f18bb4ec2cc0c224a41202de546ca337517d3d79176c103a 3547 kind=1 arity=67
 leaf meta 0 "eve.flat.sister/read-f32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,5 +38,5 @@ leaf fn 13 "float"
 leaf fn 14 "vs.core/num-bnot"
 leaf fn 15 "mmap/i32"
 inline eve.slab-io/read-bytes
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/require-int32!
 source vendor/eve/src/eve/array.cljc
 span sha256:4b19010abc2beced2a2beba9b7a231f8618fc5e3bd907a02d9da41ac5c1d48f3 175
-module meta meta.wasm sha256:042300a96250d39fa0659085e57f14b55f997752c63d6903ba2beb7467ac615a 724 kind=0
-module fn fn.wasm sha256:815d5b70d6921c38d2b660ee7cdbe5c6350c2b197ac2a4070e5c869f2c56b0e8 770 kind=1 arity=66
+module meta meta.wasm sha256:4c7de722d7870717f4d8cc32d5c2007851c8f16ef7cc79dfd6c4940d3318e30e 802 kind=0
+module fn fn.wasm sha256:064992eecf683417f662e35ae336fb29729809cd992ac786cb3d8acd343e7db0 895 kind=1 arity=66
 leaf meta 0 "eve.array/require-int32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ leaf fn 10 "throw-error"
 inline eve.array/-subtype
 inline eve.encoding/illegal-argument
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

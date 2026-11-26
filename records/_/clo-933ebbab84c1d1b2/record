@@ -2,8 +2,7 @@ vs-record 1
 name clo-933ebbab84c1d1b2
 source src/clojure/lang/AFn.vs
 span sha256:dce3b43aa5990957d92e0d94e98c8f961a72f464a5f7455928b165a6ecf50c78 381
-order 5
 module clo-933ebbab84c1d1b2 clo-933ebbab84c1d1b2.wasm sha256:bed506630c4b71365a693fb2286ad864c6111f2dd7b5db90de9a40f22e8afc59 613 kind=1 cid=clo-933ebbab84c1d1b2 capc=0 argc=5 arity=69
 leaf clo-933ebbab84c1d1b2 0 "apply"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

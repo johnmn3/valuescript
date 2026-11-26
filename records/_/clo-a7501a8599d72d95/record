@@ -1,0 +1,11 @@
+vs-record 1
+name clo-a7501a8599d72d95
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-a7501a8599d72d95 clo-a7501a8599d72d95.wasm sha256:4c518d33ee66d44532b7de19ca0ffb10b73d06194482ca31e112545c5635944a 611 kind=1 cid=clo-a7501a8599d72d95 capc=0 argc=2 arity=66
+leaf clo-a7501a8599d72d95 0 "\x02:millis"
+leaf clo-a7501a8599d72d95 1 "get"
+leaf clo-a7501a8599d72d95 2 "number?"
+leaf clo-a7501a8599d72d95 3 "greater-than"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,10 @@
+vs-record 1
+name clo-8eaa738da1e544ed
+source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
+span sha256:a42681cb2e67456e2341aca0bf3c9a95492038a1754b97365508ad9aa66d5655 6825
+module clo-8eaa738da1e544ed clo-8eaa738da1e544ed.wasm sha256:2797ab69af3a727e2759fd054c807033ab8982de48370372feb6c6e5ed13ce92 754 kind=1 cid=clo-8eaa738da1e544ed capc=0 argc=2 arity=66
+leaf clo-8eaa738da1e544ed 0 "eve.flat-io/buf-u32"
+leaf clo-8eaa738da1e544ed 1 "vs.core/num-bnot"
+leaf clo-8eaa738da1e544ed 2 "vs.core/rt-lng-bits"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.serialize/get-coll-writer
 source vendor/eve/src/eve/deftype_proto/serialize.cljc
 span sha256:099871f19c9f1a65d9bbbfd4c2366effe0e4fc9b9adc8538c2aee13253ba8070 109
-module meta meta.wasm sha256:fd33d46476978b44b224b90f10b1dd39bdf3db49dd02eb767ac989bdbe775467 786 kind=0
-module fn fn.wasm sha256:defb17e4f3efcb1dcbd156dc2553fd0cb7e64ca6870817ff51274b1de45668a6 419 kind=1 arity=65
+module meta meta.wasm sha256:2e6a30f9b908038dbc2f2e0ee351c5a185ba38ea16100369b65249d24890a3a1 864 kind=0
+module fn fn.wasm sha256:ecede93d9ff5768fc871fb2024587c93b4b2d52339174e8713d0c6b920a942ff 517 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.serialize/get-coll-writer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 0 "eve.deftype-proto.serialize/coll-writers"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,9 +2,8 @@ vs-record 1
 name clo-24e63142cdd896a8
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:90b8423165206547f87d3e6e1c76034f832ed9f7a0c7e3e9b84b1fa9d80a793d 922
-order 1010836
-module clo-24e63142cdd896a8 clo-24e63142cdd896a8.wasm sha256:3610565ed5b0b07c32ed7e97d88c8f18f083cf8e9ac97c13e1503472e31fe220 357 kind=1 cid=clo-24e63142cdd896a8 capc=1 argc=0 arity=65
+module clo-24e63142cdd896a8 clo-24e63142cdd896a8.wasm sha256:19e146e07b16503b41edc52d585444c76fdd82dc458e06349addac3bb50a3326 455 kind=1 cid=clo-24e63142cdd896a8 capc=1 argc=0 arity=65
 leaf clo-24e63142cdd896a8 0 "\x02:protocol"
 leaf clo-24e63142cdd896a8 1 "group-by"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

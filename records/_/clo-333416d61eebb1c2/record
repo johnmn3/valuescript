@@ -1,0 +1,11 @@
+vs-record 1
+name clo-333416d61eebb1c2
+source vendor/eve/src/eve/atom.cljc
+span sha256:df7569c19eab8d7edf6f907d34ae2053acb0f0ef5d2cbf2bcbb5baac8b166fd9 2216
+module clo-333416d61eebb1c2 clo-333416d61eebb1c2.wasm sha256:ca010f26c9abd4426d1a69b78e7d7fe8812d3664a8e44e3174a9013206d26288 650 kind=1 cid=clo-333416d61eebb1c2 capc=0 argc=1 arity=65
+leaf clo-333416d61eebb1c2 0 "\x02:vs-lay--1739884453"
+leaf clo-333416d61eebb1c2 1 "vs.core/rt-slot-ref"
+leaf clo-333416d61eebb1c2 2 "\x02:atom-slot-idx"
+leaf clo-333416d61eebb1c2 3 "vs.core/rt-field"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

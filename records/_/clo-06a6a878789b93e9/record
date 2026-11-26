@@ -1,0 +1,29 @@
+vs-record 1
+name clo-06a6a878789b93e9
+source src/java/nio/charset/Charset.vs
+span sha256:3cca773798cd37da563ae3f7d4c123ca38f1695b4315de0b728bc5553d82564c 691
+module clo-06a6a878789b93e9 clo-06a6a878789b93e9.wasm sha256:c60cc09a8ee2381798c584b4ca3b68446b2b0a33ab5fefde19bd16a74d7bb840 3046 kind=1 cid=clo-06a6a878789b93e9 capc=1 argc=0 arity=65
+leaf clo-06a6a878789b93e9 0 "string?"
+leaf clo-06a6a878789b93e9 1 "count"
+leaf clo-06a6a878789b93e9 2 "greater-than"
+leaf clo-06a6a878789b93e9 3 "vs.core/rt-scope-open-mark"
+leaf clo-06a6a878789b93e9 4 "values-equal"
+leaf clo-06a6a878789b93e9 5 "vs.core/rt-map?"
+leaf clo-06a6a878789b93e9 6 "\x02:vs-type"
+leaf clo-06a6a878789b93e9 7 "get"
+leaf clo-06a6a878789b93e9 8 "charCodeAt"
+leaf clo-06a6a878789b93e9 9 "vs.interop/invoke"
+leaf clo-06a6a878789b93e9 10 "greater-or-equal"
+leaf clo-06a6a878789b93e9 11 "less-or-equal"
+leaf clo-06a6a878789b93e9 12 "java.nio.charset.Charset/-by-alias"
+leaf clo-06a6a878789b93e9 13 "lookup-value"
+leaf clo-06a6a878789b93e9 14 "clojure.string/lower-case"
+leaf clo-06a6a878789b93e9 15 "str"
+leaf clo-06a6a878789b93e9 16 "java.nio.charset.IllegalCharsetNameException"
+leaf clo-06a6a878789b93e9 17 "\x02:message"
+leaf clo-06a6a878789b93e9 18 "\x02:cause"
+leaf clo-06a6a878789b93e9 19 "vs.core/rt-kvmap-own"
+leaf clo-06a6a878789b93e9 20 "throw-error"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

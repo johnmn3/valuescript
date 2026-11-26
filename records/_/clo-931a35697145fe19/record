@@ -1,0 +1,10 @@
+vs-record 1
+name clo-931a35697145fe19
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:08cf17a7eac2df276a76ad2d5c3b1fe135426566edf4f785cc283f8e3f1975b3 135
+module clo-931a35697145fe19 clo-931a35697145fe19.wasm sha256:5a9a7030150c701b738d39aa43d6de20d27c390b90d340dc9e7f00cbea331333 535 kind=1 cid=clo-931a35697145fe19 capc=2 argc=1 arity=67
+leaf clo-931a35697145fe19 0 "-conj!"
+leaf clo-931a35697145fe19 1 "get"
+leaf clo-931a35697145fe19 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

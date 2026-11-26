@@ -1,0 +1,31 @@
+vs-record 1
+name clo-84e178f3aaadc059
+source src/java/util/Arrays.vs
+span sha256:90e654ce53f1b50d20b360362ca60c46b41e3614b253ed1050d4bf1b827af434 296
+module clo-84e178f3aaadc059 clo-84e178f3aaadc059.wasm sha256:d07082647333c8ccde9af199454ef08165322ed69773bdc6ba8b797cf4dc529b 2179 kind=1 cid=clo-84e178f3aaadc059 capc=2 argc=1 arity=67
+leaf clo-84e178f3aaadc059 0 "identical?"
+leaf clo-84e178f3aaadc059 1 "[...]"
+leaf clo-84e178f3aaadc059 2 "map?"
+leaf clo-84e178f3aaadc059 3 "vector?"
+leaf clo-84e178f3aaadc059 4 "vs.core/rt-arr-kind"
+leaf clo-84e178f3aaadc059 5 "less-than"
+leaf clo-84e178f3aaadc059 6 "java.util.Arrays/-deep-str"
+leaf clo-84e178f3aaadc059 7 "null"
+leaf clo-84e178f3aaadc059 8 "string?"
+leaf clo-84e178f3aaadc059 9 "vs.interop/class-name-of"
+leaf clo-84e178f3aaadc059 10 "#"
+leaf clo-84e178f3aaadc059 11 "toString"
+leaf clo-84e178f3aaadc059 12 "str"
+leaf clo-84e178f3aaadc059 13 "vs.interop/-methods"
+leaf clo-84e178f3aaadc059 14 "lookup-value"
+leaf clo-84e178f3aaadc059 15 "deref"
+leaf clo-84e178f3aaadc059 16 "contains?"
+leaf clo-84e178f3aaadc059 17 "get"
+leaf clo-84e178f3aaadc059 18 "vs.interop/find-method*"
+leaf clo-84e178f3aaadc059 19 "vs.core/rt-win-open"
+leaf clo-84e178f3aaadc059 20 "vs.core/rt-win-q1"
+leaf clo-84e178f3aaadc059 21 "vs.core/rt-win-q2"
+leaf clo-84e178f3aaadc059 22 "assoc"
+leaf clo-84e178f3aaadc059 23 "vs.core/prog-h-state-swap-stmt4"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

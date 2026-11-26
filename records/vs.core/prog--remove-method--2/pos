@@ -2,7 +2,6 @@
 vs-pos 1 relative
 b0+11 2 2 35 2 56 vs.core/prog-h-mfn-check
 b0+131 2 2 19 2 57
-b0+135 2 2 3 2 90 vs.core/prog--swap!--3
+b0+135 0 0 0 0 0
 b0+137 2 2 58 2 87
-b0+141 2 2 3 2 90 vs.core/prog--swap!--3
-b0+277 0 0 0 0 0
+b0+141 0 0 0 0 0

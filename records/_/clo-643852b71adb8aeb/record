@@ -1,0 +1,8 @@
+vs-record 1
+name clo-643852b71adb8aeb
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:8e0cd8641e4c7a4da93129196ed7f497e8b4d28701b3d143b2be83715f04b879 359
+module clo-643852b71adb8aeb clo-643852b71adb8aeb.wasm sha256:a140ee4b4c4abb025d3c80e804a8f129766e31575807d494e16a186633e9a640 461 kind=1 cid=clo-643852b71adb8aeb capc=2 argc=0 arity=66
+leaf clo-643852b71adb8aeb 0 "nth"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

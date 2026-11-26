@@ -2,7 +2,7 @@ vs-record 1
 name java.util.List/__form4
 source src/java/util/List.vs
 span sha256:c8e8447d6ccceca7284975d5322818523037c9c70312db949516e70a16290e2f 144
-module meta meta.wasm sha256:2fc6229163f143480377835236e6eda474e5d2e75f6f88d4d4eaa76364885041 557 kind=0
+module meta meta.wasm sha256:468b390b76eabc1b95a1bd7db79072ca4f1ba5c6d6b3799bc6204449a654d84e 635 kind=0
 leaf meta 0 "java.util.List"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -11,5 +11,5 @@ leaf meta 4 "java.util.Collection"
 leaf meta 5 "java.lang.Iterable"
 leaf meta 6 "zipmap"
 leaf meta 7 "vs.interop/register-class!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

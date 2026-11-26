@@ -2,8 +2,8 @@ vs-record 1
 name clojure.lang.RT/classForNameNonLoading
 source src/clojure/lang/RT.vs
 span sha256:a96801c6f82ef3c52c4b0e79770d66ea7e3691259156da98759d7f05894888ae 47
-order 1007425
-module fn fn.wasm sha256:4e29f1cd0cc120adec09c0ea1c797b3450f2fa92bb8a54938b6b6e695df8ce2b 1969 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:acfe5dd0684ed50382ccd4d929646a594d63e928c72dfb0bfe73fb1407bbbead 2067 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -29,4 +29,4 @@ leaf fn 21 "\x02:name"
 leaf fn 22 "str"
 leaf fn 23 "java.lang.ClassNotFoundException"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

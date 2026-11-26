@@ -2,10 +2,10 @@ vs-record 1
 name clojure.lang.Murmur3/mix-k1
 source src/clojure/lang/Murmur3.vs
 span sha256:129417312c83caa25b29d4a27899684f4a4a504f87f85829584ea50ffc637c2b 51
-order 1007297
-module fn fn.wasm sha256:e7e1539d428e8b465ae56a4682484e95626a1b186b1133805de118b3a824ae3f 783 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:96ed0ca91f396dc4a0073933268d928a8be2c88b64a5d36fbfa78e7f42d806bc 881 kind=1 arity=65
 leaf fn 0 "clojure.lang.Murmur3/C1"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clojure.lang.Murmur3/C2"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

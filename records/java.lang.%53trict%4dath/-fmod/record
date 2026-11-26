@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.StrictMath/-fmod
+source src/java/lang/StrictMath.vs
+span sha256:7d2266ca562818acfe70cbb9c74f32997122607dc5d761521a154730a3cf736c 836
+order 1000000
+module fn fn.wasm sha256:f98f6ff099fe16e10b631ca20f80239922248af8fd8d984f1ef1fab72eff66aa 1762 kind=1 arity=66
+leaf fn 0 "java.lang.StrictMath/-bexp"
+leaf fn 1 "nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "java.lang.StrictMath/-pow2"
+leaf fn 4 "less-than"
+leaf fn 5 "java.lang.StrictMath/-nz"
+leaf fn 6 "lookup-value"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

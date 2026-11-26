@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha512/sha384
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:5577e41594c6e39a7daf94d64a9d897cc01e16477bdc481fc56a8de33d2d3193 280
-module meta meta.wasm sha256:ff7ca60abe8a821ac2ffc4b8349328073b1de0f3a01ef55bfb333d9b4a63d2be 914 kind=0
-module fn fn.wasm sha256:83d45bb12e983687a804a8f5adb9f9498d48b62c9a332e566a47ce293a3d9413 427 kind=1 arity=65
+module meta meta.wasm sha256:264fca87d94a38d4b654b98099a9fdcc5284e71632b904f6bb990066ab21b07a 992 kind=0
+module fn fn.wasm sha256:773dc50aa4adc2f29640643e7d2a885c725208a535db50b52b7c6456ef25560f 525 kind=1 arity=65
 leaf meta 0 "eve.net.sha512/sha384"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 0 "eve.net.sha512/H0-384"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.net.sha512/digest"
 leaf fn 3 "subvec"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

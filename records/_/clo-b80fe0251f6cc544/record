@@ -1,0 +1,8 @@
+vs-record 1
+name clo-b80fe0251f6cc544
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:87e7a80b0a2e29f4bcb68145bef26f926643d0936d978fd2f2f7aa69654285f2 139
+module clo-b80fe0251f6cc544 clo-b80fe0251f6cc544.wasm sha256:5f4e56169159d4ce7478a75e3e8e75756f244ebd8cefc7d6dac1493b2c8b1619 434 kind=1 cid=clo-b80fe0251f6cc544 capc=0 argc=1 arity=65
+leaf clo-b80fe0251f6cc544 0 "first"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

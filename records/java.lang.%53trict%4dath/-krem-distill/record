@@ -1,0 +1,11 @@
+vs-record 1
+name java.lang.StrictMath/-krem-distill
+source src/java/lang/StrictMath.vs
+span sha256:60a3cef108c66e24dc82e5ccc6f1f9f5f6a5222ecd2eface98848cf2f139fb44 348
+order 1000000
+module fn fn.wasm sha256:449e389d38b102e6f45903e9d713381cfde3eb52b9bd53621e2f18de66343098 1040 kind=1 arity=66
+leaf fn 0 "nth"
+leaf fn 1 "quot"
+leaf fn 2 "conj"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

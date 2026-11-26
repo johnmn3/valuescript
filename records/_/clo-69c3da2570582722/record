@@ -1,0 +1,9 @@
+vs-record 1
+name clo-69c3da2570582722
+source src/java/util/Random.vs
+span sha256:3d9571c062c5f9afc13b055ea51386375e41e9c043a495a0d56cecabf8b554b8 521
+module clo-69c3da2570582722 clo-69c3da2570582722.wasm sha256:c137128784368a0a93ae31cba3901b33fd73ff10842e7608ea304a48d02816dd 467 kind=1 cid=clo-69c3da2570582722 capc=0 argc=1 arity=65
+leaf clo-69c3da2570582722 0 "\x02:gauss"
+leaf clo-69c3da2570582722 1 "assoc"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

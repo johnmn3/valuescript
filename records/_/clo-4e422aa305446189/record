@@ -1,0 +1,13 @@
+vs-record 1
+name clo-4e422aa305446189
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-4e422aa305446189 clo-4e422aa305446189.wasm sha256:3e0e5d66c3e0ee0b85f19f3bbc834ea5c707f089aa8911cf584e125cf4c257d6 654 kind=1 cid=clo-4e422aa305446189 capc=0 argc=2 arity=66
+leaf clo-4e422aa305446189 0 "\x02:v"
+leaf clo-4e422aa305446189 1 "vs.core/prog-h-raw-get"
+leaf clo-4e422aa305446189 2 "vs.core/prog-h-cell-get"
+leaf clo-4e422aa305446189 3 "eve.core/ILookup--vs-t--lookup"
+leaf clo-4e422aa305446189 4 "lookup-value"
+leaf clo-4e422aa305446189 5 "vs.core/rt-ptab-fn"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

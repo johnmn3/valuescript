@@ -1,0 +1,8 @@
+vs-record 1
+name clo-5cd1bf1a3c7f13fd
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:a3d385e5d0a5c48bda1ccbbf2d0e323b458b56b718fc0dba62ad445ee1c6732a 397
+module clo-5cd1bf1a3c7f13fd clo-5cd1bf1a3c7f13fd.wasm sha256:907efbcaaae1a4484709ac6da5975f3e95c9242551770d97a787ea27e8a16cdb 488 kind=1 cid=clo-5cd1bf1a3c7f13fd capc=1 argc=1 arity=66
+leaf clo-5cd1bf1a3c7f13fd 0 "eve.codec/value+sio->eve-bytes"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

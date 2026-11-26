@@ -2,8 +2,8 @@ vs-record 1
 name eve.host/unlock!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:07b22c742abb27a91a0d7209abb3e04b4ff2ceb0687ecfa5d3c9f29d4cf41b96 250
-module meta meta.wasm sha256:370edfb0f5667505ffd3efeb58cb4ef34dac231522483439cb87606ccf853fd4 752 kind=0
-module fn fn.wasm sha256:f89b6f8763ae0370677855c0f4e32ceeab7898fc4425fea5ebefb8ca917863c6 1414 kind=1 arity=65
+module meta meta.wasm sha256:c5ca5e7c15ad21af70758dc9b24ddd7403c3c3e50dec2bb647c040c19fddfff7 830 kind=0
+module fn fn.wasm sha256:df2a0edc81ff4e883d9ebd1574d188e1c6bd9972af589816f59937add14f08c4 1512 kind=1 arity=65
 leaf meta 0 "eve.host/unlock!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 3 "mmap/i32"
 leaf fn 4 "mmap/i32!"
 leaf fn 5 "mmap/store-i32!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

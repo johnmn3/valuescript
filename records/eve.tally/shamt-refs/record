@@ -2,11 +2,8 @@ vs-record 1
 name eve.tally/shamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:727222f655bb9a49f56fb48f86a100b9797384b5251b63d53fe5fac3f1043f93 221
-module meta meta.wasm sha256:340479442a93b7c4bd82186be18e0f2b0e201016d9cc333a3d9767a5a7728edb 826 kind=0
-module fn fn.wasm sha256:44d0b087ee192e0054cc39247681436db7f9a33f1d661cf53918dc60c29fe138 12578 kind=1 arity=66
-module clo-c87fe40e7fef5183 clo-c87fe40e7fef5183.wasm sha256:e710747abfe1365ee7148539538a37c7e6c3bdc52d78ad1d1ed0e842179427bb 423 kind=1 cid=clo-c87fe40e7fef5183 capc=0 argc=1 arity=65
-module clo-8e41a167d8ac6151 clo-8e41a167d8ac6151.wasm sha256:8e30f4c042977e6ba4bbf1b4112cb6ea3147dd520f866e5c5b4eaa387a9619ec 696 kind=1 cid=clo-8e41a167d8ac6151 capc=4 argc=1 arity=69
-module clo-ecad3d64d9981f81 clo-ecad3d64d9981f81.wasm sha256:e710747abfe1365ee7148539538a37c7e6c3bdc52d78ad1d1ed0e842179427bb 423 kind=1 cid=clo-ecad3d64d9981f81 capc=0 argc=1 arity=65
+module meta meta.wasm sha256:0314986c201fc02893c7bb8a73435d07567bca609e42ec94469745355ba3c2f6 904 kind=0
+module fn fn.wasm sha256:74ee75a931a21b63756028c7021c593170909dbc2054d637e65817277abb1187 12652 kind=1 arity=66
 leaf meta 0 "eve.tally/shamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -47,15 +44,9 @@ leaf fn 18 "eve.deftype-proto.alloc/SENTINEL_CLASS_IDX"
 leaf fn 19 "vs.core/num-lt"
 leaf fn 20 "\x02:shamt"
 leaf fn 21 "conj"
-leaf clo-c87fe40e7fef5183 0 "\x02:vval"
-leaf clo-8e41a167d8ac6151 0 "\x02:vnode"
-leaf clo-8e41a167d8ac6151 1 "vs.core/num-sub"
-leaf clo-8e41a167d8ac6151 2 "vs.core/num-mul"
-leaf clo-8e41a167d8ac6151 3 "vs.core/num-add"
-leaf clo-ecad3d64d9981f81 0 "\x02:vval"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/children
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

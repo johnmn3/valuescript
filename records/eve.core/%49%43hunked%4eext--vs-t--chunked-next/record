@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/IChunkedNext--vs-t--chunked-next
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:bc549123ffaa8f78f118061454d878fa20b2ed3837a99a683535adb2c900f414 49
-order 4
-module value value.wasm sha256:f24d7cbb4355cfded2dbcb055d0976859dd9a19ae89b010e8c619aca30db84a4 424 kind=2
-module meta meta.wasm sha256:9d5e9fa645180c48977ff58f6c2ab5d9f88ac2200589010130c67771a81201c9 428 kind=0
-module meta.1 meta.1.wasm sha256:75d6373d3f772c02d73310c91c5b913e1e4e2baf09bc0c251c491eeb8354eade 501 kind=0
-module meta.2 meta.2.wasm sha256:11d7ce67b633b12c13684d89fe2a27228fab17fc4e8d4523d4a781ba27b03c4b 478 kind=0
-module meta.3 meta.3.wasm sha256:fd510fd8b2bf29ce7a040da9419047a032a45be1d4d8c4b364a67e4e6d513fed 643 kind=0
+order 1
+module value value.wasm sha256:19203fbdcbb17a4578c13ee15e49c402620eb2e5c66ce0e4a7d790f9f9701bd4 502 kind=2
+module meta meta.wasm sha256:5769118be4ec6eebd26a89748361a624c370c1087c9edb558041c0378b62060d 506 kind=0
+module meta.1 meta.1.wasm sha256:7dbd30a0fa8af24099e8e5468d0e145ab0a95dce8c02f4b6f78261a14fb13aa0 603 kind=0
+module meta.2 meta.2.wasm sha256:b99fde05f71692e4ae8bf4ef53a0420745fb22989c1d92b5744dd426ce0191b6 556 kind=0
+module meta.3 meta.3.wasm sha256:9e9ece25aa04a18ae2e3a6d84bb979fadc02b981440b1d504798db59d937230b 722 kind=0
 leaf value 0 "eve.core/IChunkedNext--vs-t--chunked-next"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -36,5 +36,5 @@ leaf meta.3 9 "\x01this"
 leaf meta.3 10 "list"
 leaf meta.3 11 "merge"
 leaf meta.3 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

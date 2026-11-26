@@ -1,0 +1,8 @@
+vs-record 1
+name clo-04afbbec58475ac5
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-04afbbec58475ac5 clo-04afbbec58475ac5.wasm sha256:667c0fd38a36c42e3698f105c4aee381f3893cfe56a67b838a2c9c332f2a5f43 457 kind=1 cid=clo-04afbbec58475ac5 capc=0 argc=1 arity=65
+leaf clo-04afbbec58475ac5 0 "java.lang.String/lower-case*"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

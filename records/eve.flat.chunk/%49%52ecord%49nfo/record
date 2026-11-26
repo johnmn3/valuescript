@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/IRecordInfo
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
-module value value.wasm sha256:a1552b794c1dfee59614d97c18bf614568bfba1482d6b2cb729ffac18ad6e18e 414 kind=2
-module meta meta.wasm sha256:09c813f2706ca6ec913e2701e132f90a95484a34eca9471790b1b239fd4be5fe 413 kind=0
-module meta.1 meta.1.wasm sha256:406dc76a5d480bb3ac017da8f3871153a8cfe535c7dec3b34b8b1fcaa76a2724 683 kind=0
-module meta.2 meta.2.wasm sha256:e94c6658946a1345c4732aa9b4c9bd061831a90b49b45f036c73e8f572b75cd5 669 kind=0
+module value value.wasm sha256:5c3ccaa8b29fcafe6eefb8198efd74906a6f5f63a778382ee888d19e14a98773 492 kind=2
+module meta meta.wasm sha256:62fef508e48f7a90ba619753dc07d6aa63980d0382c2d33d9fc130777a4c20c6 491 kind=0
+module meta.1 meta.1.wasm sha256:5bbe0494a62adf6e5524e65950bfeca03009e2953eccdb1283facb0a13a3011b 762 kind=0
+module meta.2 meta.2.wasm sha256:8efa750fe80f5e0d4b687e154e86c41cc3b6ea28c5191f006a9096400ba38137 748 kind=0
 leaf value 0 "eve.flat.chunk/IRecordInfo"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/IRecordInfo--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/emit-magic!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:a0d2f6fb47a26d0eb9f32a464f35f87e55fcab78f6fa542479116a9a42017251 57
-module meta meta.wasm sha256:765780a707469823600041bf99a293f25f1d1ba35bee56bafcde4573a9f4d43b 709 kind=0
-module fn fn.wasm sha256:dd1e4b91d9b600fb4c8600f2e1ffbd5fa40ad2834c7ab2e84376ec5e468835f7 426 kind=1 arity=65
+module meta meta.wasm sha256:8e1cdbe54f735756916e6f887580cc72ae08bdf87f4a33b5c8aa798343e7a40d 788 kind=0
+module fn fn.wasm sha256:ce94bc958c289603d1820cca9640a45cdf239ee556914a91a8c5f34cc83915e6 524 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/emit-magic!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,5 +24,5 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "wBytes"
 leaf fn 3 "vs.interop/invoke"
 inline eve.flat-io/buf-bytes
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

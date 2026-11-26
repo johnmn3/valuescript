@@ -2,17 +2,17 @@ vs-record 1
 name eve.flat.chunk/IRecordInfo--vs-t--tkey
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:69af2f7e18db7227da69ffbc3442c6555e6c8a2d3c38ea425889480848b0f8cc 47
-order 4
-module value value.wasm sha256:abab362495664888828d00c0babd16b4d47d6ab5027be67813ff52e7758b5a74 421 kind=2
-module meta meta.wasm sha256:eab8af65b33b71952ddee862b58a3dd9f0cc44bd7a149a85200f02794d27b099 425 kind=0
-module meta.1 meta.1.wasm sha256:2c0ab1643d9dd7f41a18014a02306ca13a8d683fa5503ab92e4cc6dbc20ae559 498 kind=0
-module meta.2 meta.2.wasm sha256:4a645ce375d65ab052dd7189623dd54dfaeddda4d6a9728b4be577e9117b3242 472 kind=0
-module meta.3 meta.3.wasm sha256:c32be33c74e0fea2d7570e5697ab394eba7363b4fee6b79fdcb06edfc1f86860 639 kind=0
-module value.1 value.1.wasm sha256:d6df559a16c04f69a1d0815c9c3a3586c105bcaf8c1d6179e6a0e5469ebdaeca 419 kind=2 fname=eve.flat.chunk%2f%49%52ecord%49nfo--vs-t--fp
-module meta.4 meta.4.wasm sha256:dd9f991cc5986b1f0bce5a4ca38b50d1d8995696316b96388392025fefe09ada 423 kind=0
-module meta.5 meta.5.wasm sha256:d3a5cfb9bbf8c1026814099e9e7df32bc12dc88b3e271a82f1e7b2047c15df52 496 kind=0
-module meta.6 meta.6.wasm sha256:993c34060759bf4c8a6e7c090d0bc6d65633a07568679c8f8abfb099684eba8c 468 kind=0
-module meta.7 meta.7.wasm sha256:2f3a1a7a558b0850ed307e9d293bd9cf82ce0a89c2577821b8b5ee4be4d9eb11 635 kind=0
+order 1
+module value value.wasm sha256:572c8aaededd06b95a4026ff3af69619487ace7be36851e2cb86e31b1e71d9f7 499 kind=2
+module meta meta.wasm sha256:1bf7e16facae86807cc15ff0615e2426f694b6d765cd00b4d835ed93552925e6 503 kind=0
+module meta.1 meta.1.wasm sha256:3ad5d42a8b618660ca91155d5a9184bc8db79906854145f1eedc5189d2bce9fb 600 kind=0
+module meta.2 meta.2.wasm sha256:21654f4722124b7ef6e204f919b930fbbeb0c7106af94da000cece6a0dce2959 550 kind=0
+module meta.3 meta.3.wasm sha256:80c8f6672e71f6517ab7505250e6fa2d259ef7b7c0d6a784dc8410745d0c1ed0 718 kind=0
+module value.1 value.1.wasm sha256:c4964cdce380047861e3ee214d6cd5308a558ba07e980a1e1f670639df62a07e 497 kind=2 fname=eve.flat.chunk%2f%49%52ecord%49nfo--vs-t--fp
+module meta.4 meta.4.wasm sha256:2d38a738e7c52db4b320392c960cf32df80eae4f7961d4b85d3b8035e49deb91 501 kind=0
+module meta.5 meta.5.wasm sha256:4dd1a87c14891ee76f66b71c54de07a4577a9208da518b8234881b522fadac0c 598 kind=0
+module meta.6 meta.6.wasm sha256:f9330cd445eb0d308a5607b741ae77e31503590adcb92678b5f65d7b388ad56d 546 kind=0
+module meta.7 meta.7.wasm sha256:0b861124c391e70cd8306558cbc6f90cd8e9d19d545bcdff2fc60c775cd06e80 714 kind=0
 leaf value 0 "eve.flat.chunk/IRecordInfo--vs-t--tkey"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -69,5 +69,5 @@ leaf meta.7 9 "\x01this"
 leaf meta.7 10 "list"
 leaf meta.7 11 "merge"
 leaf meta.7 12 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

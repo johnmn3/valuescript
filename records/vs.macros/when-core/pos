@@ -2,11 +2,11 @@
 vs-pos 1 relative
 b0+23 2 2 11 2 22 vs.macros/-sym
 b0+33 2 2 3 3 55 vs.macros/-list3
-b0+35 2 -10 21 -10 72 vs.macros/-sym
-b0+37 2 -15 39 -15 68
-b0+41 2 -10 21 -10 72 vs.macros/-sym
+b0+35 2 3 35 3 46 vs.macros/-sym
 b0+45 2 3 28 3 47 vs.macros/-acc1
-b0+57 2 3 17 3 53 vs.macros/-acc-into
+b0+57 2 -16 7 -10 76
+b0+138 2 -12 28 -12 89
+b0+193 2 -16 7 -10 76
 b0+232 2 3 5 3 54 vs.macros/-make-list
 b0+605 2 2 3 3 55 vs.macros/-list3
 b0+1002 0 0 0 0 0

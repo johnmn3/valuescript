@@ -2,10 +2,10 @@ vs-record 1
 name eve.flat.chunk/IAttachMeta
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:9cfacf828a06357d3e4abf9aa8309ab7e2f58bb22b861721bc967ada591a7c47 393
-module value value.wasm sha256:19e9bb69799ea2c4d671ef0d63a4d4da44d42c045fa1f367a26ade5c64dfde7a 414 kind=2
-module meta meta.wasm sha256:9e4fb3998c1382f4bc7e690f2394ae8a4e00e32223764abf29ff83130b541a2a 413 kind=0
-module meta.1 meta.1.wasm sha256:f612bf5b76244e034c8a486f117c5e1ead1a196b14cccd569dfdea19adb7c983 683 kind=0
-module meta.2 meta.2.wasm sha256:fd238b0f860d932f15b2a746b63821eb053375b5b6f51bb8661b9f1cee29ba3f 669 kind=0
+module value value.wasm sha256:480654b3a0b7b1422bd580e7a9df64efeaeee813bde9a5dfdfeac05d34699ce6 492 kind=2
+module meta meta.wasm sha256:197f18e5360726b72a177f5a7b1fc42135064d3bae6b3939533085d4b4e7d2e7 491 kind=0
+module meta.1 meta.1.wasm sha256:f457fdf261fd8b8bc44cc1510d71a4bd5ef7db87f0a731f7b750fd2b6cf8cb6f 762 kind=0
+module meta.2 meta.2.wasm sha256:faf633c21fd01a9543da1da49121ac9ed121616ee6b612e26604e721ba7bfb0b 748 kind=0
 leaf value 0 "eve.flat.chunk/IAttachMeta"
 leaf value 1 "hash-map"
 leaf value 2 "atom"
@@ -41,5 +41,5 @@ leaf meta.2 10 "list"
 leaf meta.2 11 "merge"
 leaf meta.2 12 "vs.core/prog-h-def-meta!"
 inline eve.flat.chunk/IAttachMeta--vs-fn
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,27 @@
+vs-record 1
+name clo-e597d98717f39cf5
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module clo-e597d98717f39cf5 clo-e597d98717f39cf5.wasm sha256:823cec9ca3d39f0d6304edb4d86c4075ad5e8c6320c9a7237d21584809634bd5 2043 kind=1 cid=clo-e597d98717f39cf5 capc=2 argc=2 arity=68
+leaf clo-e597d98717f39cf5 0 "count"
+leaf clo-e597d98717f39cf5 1 "nth"
+leaf clo-e597d98717f39cf5 2 "vs.interop/class-name-of"
+leaf clo-e597d98717f39cf5 3 "#"
+leaf clo-e597d98717f39cf5 4 "equals"
+leaf clo-e597d98717f39cf5 5 "str"
+leaf clo-e597d98717f39cf5 6 "vs.interop/-methods"
+leaf clo-e597d98717f39cf5 7 "lookup-value"
+leaf clo-e597d98717f39cf5 8 "deref"
+leaf clo-e597d98717f39cf5 9 "contains?"
+leaf clo-e597d98717f39cf5 10 "get"
+leaf clo-e597d98717f39cf5 11 "vs.interop/find-method*"
+leaf clo-e597d98717f39cf5 12 "vs.core/rt-win-open"
+leaf clo-e597d98717f39cf5 13 "vs.core/rt-win-q1"
+leaf clo-e597d98717f39cf5 14 "vs.core/rt-win-q2"
+leaf clo-e597d98717f39cf5 15 "assoc"
+leaf clo-e597d98717f39cf5 16 "vs.core/prog-h-state-swap-stmt4"
+leaf clo-e597d98717f39cf5 17 "values-equal"
+leaf clo-e597d98717f39cf5 18 "true?"
+leaf clo-e597d98717f39cf5 19 "java.util.AbstractSet/-remove!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

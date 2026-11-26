@@ -2,9 +2,8 @@ vs-record 1
 name vaeve.deftype-proto.macros/host-deftype
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:2274459287e68d5d6204d50073110af5542bc20d25f98bebe41aa006156854fb 1485
-order 4
+order 1
 module fn fn.wasm sha256:559cc866196d0685a63144d88618ee6afb08e1784a9f73df70f3650ea6061eec 2549 kind=1 arity=69
-module fn.1 fn.1.wasm sha256:8f582ec5f0fc5dcfe3ad9b44df03c0f8b735387807c35eafdc94260b75a164a9 536 kind=1 arity=66 fname=eve.core%2f-dissoc
 leaf fn 0 "eve.deftype-proto.type-io/type-io-spec"
 leaf fn 1 "\x01do"
 leaf fn 2 "\x02:body"
@@ -45,8 +44,5 @@ leaf fn 36 "/"
 leaf fn 37 "name"
 leaf fn 38 "str"
 leaf fn 39 "\x01quote"
-leaf fn.1 0 "eve.core/IMap--vs-t--dissoc"
-leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "vs.core/rt-ptab-call2"
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

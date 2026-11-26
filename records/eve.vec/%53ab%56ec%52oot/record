@@ -2,7 +2,6 @@ vs-record 1
 name eve.vec/SabVecRoot
 source vendor/eve/src/eve/vec.cljc
 span sha256:196f367e64c251bd94c0115be91b7d6989547aef480bc5da492595839c063e67 574
-order 2
 module value value.wasm sha256:ffc42ce2ccaaa939fb0c5ed24e1fedbeb026310e8c618beb9fba88b109198663 499 kind=2
 module meta meta.wasm sha256:a3d5bfe1bb52f8826e7abb3fb7cd84a47ecc794092325e20504aa5be34532733 483 kind=0
 leaf value 0 "eve.vec/SabVecRoot"
@@ -13,4 +12,4 @@ leaf meta 0 "eve.vec/SabVecRoot"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

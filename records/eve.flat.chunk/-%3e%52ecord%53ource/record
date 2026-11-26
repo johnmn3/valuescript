@@ -2,50 +2,13 @@ vs-record 1
 name eve.flat.chunk/->RecordSource
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:5323305f6c9b72b325dccb768dfb7dfd98f74e2e1dbd58f18f181a82f5d46116 207
-order 1009217
-module fn fn.wasm sha256:dc10ce07e7f720d56ec8973c5f90faab8a5e69af8497935a7ad4f1cc682b6040 554 kind=1 arity=66
-module clo-2f4272dd0f43ca0a clo-2f4272dd0f43ca0a.wasm sha256:ed5b5bfa00ac99175edac40a59de334f5913fec2beb4daee486185f26cd9909a 628 kind=1 cid=clo-2f4272dd0f43ca0a capc=0 argc=2 arity=66
-module clo-2a86f7d8bb03a185 clo-2a86f7d8bb03a185.wasm sha256:f9bf582896801801bf440181e666a78ae60e2064168ee013dbd4fb367bc2e175 375 kind=1 cid=clo-2a86f7d8bb03a185 capc=2 argc=1 arity=67
-module clo-d3e03a82fbae1466 clo-d3e03a82fbae1466.wasm sha256:5662dc747948a7d8548b6593aad6d43ff32a02aaf2d74650871c9e4a0cc12a72 645 kind=1 cid=clo-d3e03a82fbae1466 capc=0 argc=1 arity=65
-module clo-83f150098e03dc71 clo-83f150098e03dc71.wasm sha256:56877be39e14b08914519112d6c0c864782dd24ff815b7811b2ec8b6f3b4a77e 379 kind=1 cid=clo-83f150098e03dc71 capc=2 argc=1 arity=67
-module clo-0dda77a332d90a29 clo-0dda77a332d90a29.wasm sha256:c111e47988205c247815165842099f699e8b2184553a8295da24b4ebb17afa45 797 kind=1 cid=clo-0dda77a332d90a29 capc=0 argc=1 arity=65
-module clo-083b9aeb6dcd2f1f clo-083b9aeb6dcd2f1f.wasm sha256:70d6b4d1fd72caaadc1ee3c94dce684bdae84872ceb1dcb8b92b30b21e46fc87 382 kind=1 cid=clo-083b9aeb6dcd2f1f capc=2 argc=1 arity=67
+order 1000000
+module fn fn.wasm sha256:5393e1ed94088aacd2ae0136a81fd4c41b59c0208e0faa632cb75f549953a010 680 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/RecordSource--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1192910741"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/num-long"
-leaf clo-2f4272dd0f43ca0a 0 "\x02:vs-lay--1192910741"
-leaf clo-2f4272dd0f43ca0a 1 "vs.core/rt-slot-ref"
-leaf clo-2f4272dd0f43ca0a 2 "\x02:ctx"
-leaf clo-2f4272dd0f43ca0a 3 "vs.core/rt-field"
-leaf clo-2f4272dd0f43ca0a 4 "\x02:off"
-leaf clo-2f4272dd0f43ca0a 5 "eve.flat.chunk/lookup-node"
-leaf clo-2a86f7d8bb03a185 0 "-field"
-leaf clo-2a86f7d8bb03a185 1 "get"
-leaf clo-2a86f7d8bb03a185 2 "assoc"
-leaf clo-d3e03a82fbae1466 0 "\x02:vs-lay--1192910741"
-leaf clo-d3e03a82fbae1466 1 "vs.core/rt-slot-ref"
-leaf clo-d3e03a82fbae1466 2 "\x02:ctx"
-leaf clo-d3e03a82fbae1466 3 "vs.core/rt-field"
-leaf clo-d3e03a82fbae1466 4 "\x02:off"
-leaf clo-d3e03a82fbae1466 5 "array-map"
-leaf clo-d3e03a82fbae1466 6 "eve.flat.chunk/entries-of-node"
-leaf clo-d3e03a82fbae1466 7 "into"
-leaf clo-83f150098e03dc71 0 "-field-map"
-leaf clo-83f150098e03dc71 1 "get"
-leaf clo-83f150098e03dc71 2 "assoc"
-leaf clo-0dda77a332d90a29 0 "\x02:vs-lay--1192910741"
-leaf clo-0dda77a332d90a29 1 "vs.core/rt-slot-ref"
-leaf clo-0dda77a332d90a29 2 "\x02:ctx"
-leaf clo-0dda77a332d90a29 3 "vs.core/rt-field"
-leaf clo-0dda77a332d90a29 4 "\x02:vs-lay--1363630886"
-leaf clo-0dda77a332d90a29 5 "\x02:vs-lay-910311519"
-leaf clo-0dda77a332d90a29 6 "\x02:bs"
-leaf clo-0dda77a332d90a29 7 "vs.core/rt-field2"
-leaf clo-083b9aeb6dcd2f1f 0 "-source-bytes"
-leaf clo-083b9aeb6dcd2f1f 1 "get"
-leaf clo-083b9aeb6dcd2f1f 2 "assoc"
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

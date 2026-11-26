@@ -1,9 +1,8 @@
 vs-record 1
 name clo-a0eebfa9237848c8
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:8d025509d87c82d88d067fa7488afaefc75d3f1bf05de38effa67208d31df952 3476
-order 1011008
-module clo-a0eebfa9237848c8 clo-a0eebfa9237848c8.wasm sha256:2bfd9ea48499a094b5d91286e2c103f8397c70d1899b47847c6197cee75d67f6 824 kind=1 cid=clo-a0eebfa9237848c8 capc=0 argc=1 arity=65
+span sha256:6b6576f9eba08f70979c5ed8b008bf3b99f62059adeefdac70b5bf146b2556bf 3499
+module clo-a0eebfa9237848c8 clo-a0eebfa9237848c8.wasm sha256:65a56cb5265ed38e398160b12bb99ffc8fbb467783b6fb1d060f9fc779f805dc 922 kind=1 cid=clo-a0eebfa9237848c8 capc=0 argc=1 arity=65
 leaf clo-a0eebfa9237848c8 0 "coll?"
 leaf clo-a0eebfa9237848c8 1 "vs.core/prog-h-vs-type"
 leaf clo-a0eebfa9237848c8 2 "eve.flat.chunk/BytesVal"
@@ -11,4 +10,4 @@ leaf clo-a0eebfa9237848c8 3 "lookup-value"
 leaf clo-a0eebfa9237848c8 4 "vs.core/prog-h-type-key"
 leaf clo-a0eebfa9237848c8 5 "vs.core/num-equals"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

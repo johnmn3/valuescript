@@ -1,8 +1,7 @@
 vs-record 1
 name eve.array/EveArray-type-key
 source vendor/eve/src/eve/array.cljc
-span sha256:696f4ee99d996bbe44d27ae6a9ebb18c5a3051fb130161595789c8f9ea541209 4764
-order 57
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
 module value value.wasm sha256:fcb33e0b79e39206b61b25ba037c8a8c834f8a0612cc27282cf81fe276a5e25e 487 kind=2
 module meta meta.wasm sha256:cbe862d3022d70fe8963606043971aaf96c34f8236a8305140c505f3cd916912 492 kind=0
 leaf value 0 "eve.array/EveArray-type-key"
@@ -12,4 +11,4 @@ leaf meta 0 "eve.array/EveArray-type-key"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

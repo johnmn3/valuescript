@@ -1,0 +1,53 @@
+vs-record 1
+name eve.fsync/sync-files!__line-fold1
+source vendor/eve/src/eve/fsync.cljc
+span sha256:64438c35657206e35d46fbe58ec1cb21359b7d257c402be28c2a6cacff4c095e 1487
+module meta meta.wasm sha256:07f64260581eb5b99b9f6400bdfc16871b52cbec594e77b5afd2e802f7945023 792 kind=0
+module meta.1 meta.1.wasm sha256:d87f49fe8b8c80f601ea2ec70664d4d7b3d498066fc5ac734fd1ab63366332e7 1104 kind=0
+module fn fn.wasm sha256:5c8ff0594b8a218955f6eb3229e6885f79c65ff22eda0d1eb7664a1eb4784ec7 4538 kind=1 arity=67
+leaf meta 0 "eve.fsync/sync-files!__line-fold1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.fsync"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sync-files!__line-fold1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lr__f1"
+leaf meta 10 "\x01acc0__f1"
+leaf meta 11 "\x01fp__f1_1"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf meta.1 0 "eve.fsync/sync-files!"
+leaf meta.1 1 "vs.core/rt-var-of-fn"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.fsync"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01sync-files!"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:doc"
+leaf meta.1 9 "Force the files at PATHS (those that exist) to durable storage: trusted files written back with sync_file_range\x0a   and made durable by one fdatasync, every other file by its own fdatasync. Answers the fdatasync calls made (the\x0a   device flushes), or nil when the host has no file syscalls (the caller forces its regions instead)."
+leaf meta.1 10 "\x02:arglists"
+leaf meta.1 11 "\x01paths"
+leaf meta.1 12 "list"
+leaf meta.1 13 "zipmap"
+leaf meta.1 14 "merge"
+leaf meta.1 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "nth"
+leaf fn 1 "vs.core/num-long"
+leaf fn 2 "vs.core/rt-addr"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "vs.core/num-dec"
+leaf fn 7 "vs.core/bw-view"
+leaf fn 8 "conj!"
+leaf fn 9 "reduced?"
+leaf fn 10 "unreduced"
+inline eve.fsync/file-syscalls
+inline eve.fsync/sync-files!__line-fold1
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

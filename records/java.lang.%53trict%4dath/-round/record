@@ -1,0 +1,14 @@
+vs-record 1
+name java.lang.StrictMath/-round
+source src/java/lang/StrictMath.vs
+span sha256:9467828a9134b311d94fc691307b1cbad19acdc1e31a08010715b9be738a5248 713
+order 1000000
+module fn fn.wasm sha256:608437d9ce13f11bcbb22912c7de7709e32c504db8ae0daae535d8ecec4ff45d 2052 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "greater-or-equal"
+leaf fn 4 "less-or-equal"
+leaf fn 5 "quot"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

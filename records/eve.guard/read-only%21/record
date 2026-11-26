@@ -2,8 +2,8 @@ vs-record 1
 name eve.guard/read-only!
 source vendor/eve/src/eve/guard.clj
 span sha256:d7f8a9aed9835639497fcaa7508e656565a8e0500ec13e430c44567308a0c9dd 180
-module meta meta.wasm sha256:16d8a5299c3b78f7fedab8e8d67cf2f6c27b0182bd3dbf89efa6ac489fb5379d 696 kind=0
-module fn fn.wasm sha256:1fe0d2e2216c5c63b7de4c4c43a71a155dc4689a168d149a658872c1b37f7fd2 611 kind=1 arity=65
+module meta meta.wasm sha256:e5efc715efede16937f8c8716a760becade11469d69e7222fd09d53c8c42023a 775 kind=0
+module fn fn.wasm sha256:cb6d64ac9df60329a353b08234c20ede122ee1e62c8e62faf0b501195d9c95ea 709 kind=1 arity=65
 leaf meta 0 "eve.guard/read-only!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,5 +27,5 @@ leaf fn 4 "seq-rest"
 leaf fn 5 "vs.interop/java-str"
 leaf fn 6 "vs.interop/construct"
 leaf fn 7 "throw-error"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

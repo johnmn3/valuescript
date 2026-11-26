@@ -1,0 +1,10 @@
+vs-record 1
+name clo-dd54c3fa30826f4a
+source vendor/eve/src/eve/tally.cljc
+span sha256:95fa8163925d85aa842553c3c00607912ed06cabc08189b96aa4d6a937784ab3 471
+module clo-dd54c3fa30826f4a clo-dd54c3fa30826f4a.wasm sha256:beffbeb4ecb6678c0b8932ad60400f078a75aa55b5d87ec84e36904643103204 768 kind=1 cid=clo-dd54c3fa30826f4a capc=2 argc=1 arity=67
+leaf clo-dd54c3fa30826f4a 0 "nth"
+leaf clo-dd54c3fa30826f4a 1 "identical?"
+leaf clo-dd54c3fa30826f4a 2 "=="
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

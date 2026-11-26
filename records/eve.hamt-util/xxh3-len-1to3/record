@@ -2,8 +2,8 @@ vs-record 1
 name eve.hamt-util/xxh3-len-1to3
 source vendor/eve/src/eve/hamt_util.cljc
 span sha256:a6cbd8daefef825acfcc92a2b7bea2f790637c148bd374a23d37e58e27b9dda2 451
-module meta meta.wasm sha256:2ef41c53dc73af54cc164c154c52f6f018dc5bd20e55e440c91fe03bea4160b0 731 kind=0
-module fn fn.wasm sha256:a6c01884e153ddc963e2123b05e148c417687eae17d684481da9e233c82e6197 23051 kind=1 arity=66
+module meta meta.wasm sha256:91b1f3d9f7f97f788b8d3e1fa61c0d1782a8c11fc6f21dd0f5e39bfad5e9c399 809 kind=0
+module fn fn.wasm sha256:6c2dc89711619371b2ebe62fba32557697f60697a8128f6e93c302a28b5f50d2 29538 kind=1 arity=66
 leaf meta 0 "eve.hamt-util/xxh3-len-1to3"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,26 +20,28 @@ leaf meta 12 "zipmap"
 leaf meta 13 "list"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "aget"
-leaf fn 2 "vs.core/num-bnot"
-leaf fn 3 "vs.core/num-quot"
-leaf fn 4 "vs.core/num-dec"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "eve.hamt-util/u32-range"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-mod"
-leaf fn 10 "eve.hamt-util/pow2-table"
-leaf fn 11 "nth"
-leaf fn 12 "eve.hamt-util/xxh3-secret"
-leaf fn 13 "identity"
-leaf fn 14 "eve.hamt-util/xxh64-avalanche"
-leaf fn 15 "vs.core/num-long"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "aget"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-quot"
+leaf fn 5 "vs.core/num-dec"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "eve.hamt-util/u32-range"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-mod"
+leaf fn 11 "eve.hamt-util/pow2-table"
+leaf fn 12 "nth"
+leaf fn 13 "eve.hamt-util/xxh3-secret"
+leaf fn 14 "vs.core/num-double"
+leaf fn 15 "identity"
+leaf fn 16 "eve.hamt-util/xxh64-avalanche"
+leaf fn 17 "vs.core/num-long"
 inline eve.hamt-util/bswap32
 inline eve.hamt-util/rotl32
 inline eve.hamt-util/s32
 inline eve.hamt-util/ubyte
 inline eve.hamt-util/xor32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

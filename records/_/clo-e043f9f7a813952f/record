@@ -1,0 +1,25 @@
+vs-record 1
+name clo-e043f9f7a813952f
+source vendor/eve/src/eve/atom.cljc
+span sha256:f4af8535cd599d3f491bd7ca4eebee18e827d3ba8f23962fc58adee400473717 1069
+module clo-e043f9f7a813952f clo-e043f9f7a813952f.wasm sha256:1d296838cee0bf45d5e5d5628c8e0947d9a5ff48d77adfde775d01ce2550b1f8 1366 kind=1 cid=clo-e043f9f7a813952f capc=2 argc=0 arity=66
+leaf clo-e043f9f7a813952f 0 "eve.deftype-proto.data/ROOT_INFLIGHT_OFFSET"
+leaf clo-e043f9f7a813952f 1 "lookup-value"
+leaf clo-e043f9f7a813952f 2 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf clo-e043f9f7a813952f 3 "vs.core/rt-ptab-call2"
+leaf clo-e043f9f7a813952f 4 "vs.core/num-neg?"
+leaf clo-e043f9f7a813952f 5 "exclusive-hold protocol: ROOT_INFLIGHT count is corrupt"
+leaf clo-e043f9f7a813952f 6 "eve.deftype-proto.data/ROOT_HOLD_OFFSET"
+leaf clo-e043f9f7a813952f 7 "identity"
+leaf clo-e043f9f7a813952f 8 "\x02:op"
+leaf clo-e043f9f7a813952f 9 "\x02:hold"
+leaf clo-e043f9f7a813952f 10 "\x02:inflight-before"
+leaf clo-e043f9f7a813952f 11 "vs.core/rt-kvmap-own"
+leaf clo-e043f9f7a813952f 12 "ex-info"
+leaf clo-e043f9f7a813952f 13 "throw-error"
+leaf clo-e043f9f7a813952f 14 "vs.core/num-gt"
+leaf clo-e043f9f7a813952f 15 "Thread/sleep"
+leaf clo-e043f9f7a813952f 16 "vs.core/rt-lng-bits"
+leaf clo-e043f9f7a813952f 17 "vs.core/num-inc"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

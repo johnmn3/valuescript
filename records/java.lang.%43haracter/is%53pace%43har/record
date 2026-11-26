@@ -2,8 +2,8 @@ vs-record 1
 name java.lang.Character/isSpaceChar
 source src/java/lang/Character.vs
 span sha256:d95dc86e69934edeac71ea591d3927f8054583f92093438e2e58077d44162bab 55
-order 1006971
-module fn fn.wasm sha256:bda9055a07fad266c7ce746fa12069e9e3bef8c46bff5b7727bc39f66a068f59 1674 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:077508ddd3a396308cf5fc815671cf980cc96ef8b1b16a7935b94eeb9d8419d0 1772 kind=1 arity=65
 leaf fn 0 "char?"
 leaf fn 1 "int"
 leaf fn 2 "string?"
@@ -26,4 +26,4 @@ leaf fn 18 "nth"
 leaf fn 19 "greater-or-equal"
 leaf fn 20 "less-or-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

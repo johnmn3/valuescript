@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.alloc/view-i32
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:48c6012e92c79c4b9b50ead5f5d517cbadc90ffa3d20863ecdd9a94f3e75c6fa 283
-module meta meta.wasm sha256:31c494bc3587137c0baa5b27d78b76fc42b13d82169d4a772b57209c0b21ae62 869 kind=0
-module fn fn.wasm sha256:430dde65f518dffaadd8ec421ef836d18ca9a39edfa2f62c78bd33796a0f649a 5980 kind=1 arity=66
+module meta meta.wasm sha256:4b9ad32c3c82c3e356225ce8cb6236aba49655d58a806db54e8bcd50fcb4e1b1 947 kind=0
+module fn fn.wasm sha256:a15673d18697a81117607627f41033ad513e8d7a53e9b1da1c39d642eec5f608 8417 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.alloc/view-i32"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,12 +32,13 @@ leaf fn 4 "eve.mem/IPlainLoad--vs-t--plain-load-i32"
 leaf fn 5 "lookup-value"
 leaf fn 6 "vs.core/rt-ptab-call2"
 leaf fn 7 "vs.core/num-int"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/num-uadd-int"
-leaf fn 10 "vs.core/num-bor"
-leaf fn 11 "vs.core/num-uint"
-leaf fn 12 "vs.core/num-ulong"
+leaf fn 8 "vs.core/num-double"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/num-uadd-int"
+leaf fn 11 "vs.core/num-bor"
+leaf fn 12 "vs.core/num-uint"
+leaf fn 13 "vs.core/num-ulong"
 inline eve.deftype-proto.alloc/bytes-i32
 inline eve.mem/-plain-load-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

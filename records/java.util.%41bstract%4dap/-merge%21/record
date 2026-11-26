@@ -2,8 +2,8 @@ vs-record 1
 name java.util.AbstractMap/-merge!
 source src/java/util/AbstractMap.vs
 span sha256:8c98529c582260d6be8c38f8a2989e9f2d10623fac15a21b5eda922f00346758 265
-order 1006938
-module fn fn.wasm sha256:3c5fbc876d2e79835f57137bff730f20490edf8af441ba28fb328bd04e575153 3032 kind=1 arity=68
+order 1000000
+module fn fn.wasm sha256:8cda6e0e3561bcf367c18060e110a06c88bffe68b4fbd9407c7f3de8093b1e4f 3265 kind=1 arity=68
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "\x02:message"
@@ -31,5 +31,5 @@ leaf fn 23 "contains?"
 leaf fn 24 "apply"
 leaf fn 25 "java.util.AbstractMap/-remove!"
 leaf fn 26 "java.util.AbstractMap/-put!"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

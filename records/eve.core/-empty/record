@@ -2,10 +2,10 @@ vs-record 1
 name eve.core/-empty
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d068a12d08e94b30b4644d3c20604bd5cfe0dc9a284ac6d811d490bf6ac1a783 50
-order 1008055
-module fn fn.wasm sha256:cdb35d25b85d414dd6ed167f2d5d72815b0901bbd8d9e8e28bf02938e0e4754d 424 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:296b88a2b3c4881aa87829e73c919ee87ec962ec801eb359ab5265d8e11bd999 522 kind=1 arity=65
 leaf fn 0 "eve.core/IEmptyableCollection--vs-t--empty"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call1"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-15802b44248b4c51
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-15802b44248b4c51 clo-15802b44248b4c51.wasm sha256:c58c7767a4c0d8ad02d0335aa67d6104697dc40ab08674662fac460477e2fa3e 780 kind=1 cid=clo-15802b44248b4c51 capc=0 argc=2 arity=66
+leaf clo-15802b44248b4c51 0 "number?"
+leaf clo-15802b44248b4c51 1 "vs.interop/class-name-of"
+leaf clo-15802b44248b4c51 2 "java.lang.Double"
+leaf clo-15802b44248b4c51 3 "values-equal"
+leaf clo-15802b44248b4c51 4 "java.lang.Double/double-limbs"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

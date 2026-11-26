@@ -2,8 +2,8 @@ vs-record 1
 name java.util.AbstractCollection/-java-hash
 source src/java/util/AbstractCollection.vs
 span sha256:2911713a4e3079ecbb01fce0969ca5b69d9207c8333134dd2d7ed2514641d4e5 143
-order 1006902
-module fn fn.wasm sha256:b36eb717662abbd33670281bbd904eff304f9fe28b6c7aaf883f9bee51ca4937 1322 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:32a3e9186e5c0ec1b0bd7432bfa5c23cf466f504b416c7f794518dbd2a3afb19 1420 kind=1 arity=65
 leaf fn 0 "vs.interop/class-name-of"
 leaf fn 1 "#"
 leaf fn 2 "hashCode"
@@ -21,4 +21,4 @@ leaf fn 13 "assoc"
 leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 15 "hash"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

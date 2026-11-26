@@ -1,0 +1,26 @@
+vs-record 1
+name clo-68da0dd41953ba22
+source src/java/lang/String.vs
+span sha256:f5e91d4b7ee239510108611e6bd6b3ad468edbdecdc2f37bbcb65206317ec360 249
+module clo-68da0dd41953ba22 clo-68da0dd41953ba22.wasm sha256:32a9b73554937ae48cefe6b3482dccbc1249e1f2628a48f0fd72179b950b80e7 1948 kind=1 cid=clo-68da0dd41953ba22 capc=0 argc=2 arity=66
+leaf clo-68da0dd41953ba22 0 "string?"
+leaf clo-68da0dd41953ba22 1 "\x02:vs-type"
+leaf clo-68da0dd41953ba22 2 "java.lang.NullPointerException"
+leaf clo-68da0dd41953ba22 3 "\x02:message"
+leaf clo-68da0dd41953ba22 4 "Cannot read field \"value\" because \"anotherString\" is null"
+leaf clo-68da0dd41953ba22 5 "\x02:cause"
+leaf clo-68da0dd41953ba22 6 "vs.core/rt-kvmap-own"
+leaf clo-68da0dd41953ba22 7 "throw-error"
+leaf clo-68da0dd41953ba22 8 "class "
+leaf clo-68da0dd41953ba22 9 "vs.interop/class-name-of"
+leaf clo-68da0dd41953ba22 10 " cannot be cast to class java.lang.String"
+leaf clo-68da0dd41953ba22 11 "str"
+leaf clo-68da0dd41953ba22 12 "java.lang.ClassCastException"
+leaf clo-68da0dd41953ba22 13 "java.lang.String/fold-case"
+leaf clo-68da0dd41953ba22 14 "make-fn-value"
+leaf clo-68da0dd41953ba22 15 "java.lang.String/units"
+leaf clo-68da0dd41953ba22 16 "count"
+leaf clo-68da0dd41953ba22 17 "values-equal"
+leaf clo-68da0dd41953ba22 18 "nth"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

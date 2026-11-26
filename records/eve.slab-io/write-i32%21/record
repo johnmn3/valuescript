@@ -2,8 +2,8 @@ vs-record 1
 name eve.slab-io/write-i32!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:9909725e11d72c247c28bccdb763c8f6fafea52103b014ce5f6875d64cac2ede 246
-module meta meta.wasm sha256:5634e9665d62d1d7e0186b6d722a6e30f3da194ddd03838018ba573c7b8137c6 691 kind=0
-module fn fn.wasm sha256:b51fa0825a96df42f33c2fbe3e80c887ed769fd1b49f399ab37d194129802707 3297 kind=1 arity=68
+module meta meta.wasm sha256:0b31d148bca796bc010e94bdce57906a13aa79f299f90e172022535bdcf4796c 769 kind=0
+module fn fn.wasm sha256:792ec9711b0f230dec21d8b92db559b719eaebe05a3be737868d7d3ddd34f39d 3530 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,5 +31,5 @@ leaf fn 7 "eve.deftype-proto.alloc/-sio-write-i32!"
 leaf fn 8 "mmap/i32"
 leaf fn 9 "vs.core/num-uint"
 inline eve.slab-io/addr
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

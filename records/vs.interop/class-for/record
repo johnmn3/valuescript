@@ -3,10 +3,10 @@ name vs.interop/class-for
 source src/vs/interop.vs
 span sha256:02bfb4067382ea44e67342474041fc7d40068e0c1fa62f78bc7fdce4d9f7f1d0 172
 order 1000000
-module fn fn.wasm sha256:2e58d790150fcec52932dc0684e75d8364e9ee80fa8bee5589f39ce361f402a3 415 kind=1 arity=65
+module fn fn.wasm sha256:7d60d440b724b3fc41e90f6323f9b9c1e8498184a46760405c7fde1d8e020e45 513 kind=1 arity=65
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "java.lang.Class"
 leaf fn 2 "\x02:name"
 leaf fn 3 "vs.core/rt-kvmap-own"
-layout none
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

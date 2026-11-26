@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.System/lineSeparator
+source src/java/lang/System.vs
+span sha256:d9c073e0d4f449472de5bb07bd3e06ed67ad85a4434a00acdb6b8a9504a9bcf6 28
+order 1000000
+module fn fn.wasm sha256:9e1ce70549a64066cc35ef5821f501a7ffcc9c53f8b52547b03a448b9f69002e 398 kind=1 arity=64
+leaf fn 0 "\x0a"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

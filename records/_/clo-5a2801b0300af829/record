@@ -1,0 +1,10 @@
+vs-record 1
+name clo-5a2801b0300af829
+source vendor/eve/adapters/flat-io/portable/src/eve/flat_io.cljc
+span sha256:a42681cb2e67456e2341aca0bf3c9a95492038a1754b97365508ad9aa66d5655 6825
+module clo-5a2801b0300af829 clo-5a2801b0300af829.wasm sha256:a9a35fa816082c91ed89d2f651e7eac5fd27505a5e386c6eb1022384790bf843 501 kind=1 cid=clo-5a2801b0300af829 capc=0 argc=1 arity=65
+leaf clo-5a2801b0300af829 0 "\x02:p"
+leaf clo-5a2801b0300af829 1 "vs.core/prog-h-raw-get"
+leaf clo-5a2801b0300af829 2 "vs.core/prog-h-cell-get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

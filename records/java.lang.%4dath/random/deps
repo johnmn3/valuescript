@@ -1,0 +1,8 @@
+deref
+java.lang.Math/-rng
+java.lang.StrictMath/-dbl
+nil?
+reset!
+vs.interop/construct
+vs.interop/invoke
+vs.macros/defn-core

@@ -1,0 +1,17 @@
+vs-record 1
+name java.lang.StrictMath/-sinh
+source src/java/lang/StrictMath.vs
+span sha256:a59541e2e4abb5cf843adc9b7fcdac5dd0fd05221a22cbde583d19ab516121a9 667
+order 1000000
+module fn fn.wasm sha256:fb2147bf109aeea29f4cf2b14fb7a0a2195ba1278519febc5a497f4280ca9e10 5834 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "less-than"
+leaf fn 3 "quot"
+leaf fn 4 "java.lang.StrictMath/-bexp"
+leaf fn 5 "nth"
+leaf fn 6 "java.lang.StrictMath/-expm1"
+leaf fn 7 "java.lang.StrictMath/-exp"
+leaf fn 8 "less-or-equal"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

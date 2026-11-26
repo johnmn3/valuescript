@@ -1,13 +1,12 @@
 vs-record 1
 name clo-7f2a5b063aa3192c
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:eb13a6338da6d441380bef3533c9c4e651add11ce4315e491cfd8fb06f769bc6 754
-order 1010983
-module clo-7f2a5b063aa3192c clo-7f2a5b063aa3192c.wasm sha256:13f64661570ffa69a3a683546304227a4ba947524d85e449f4c595a2ea66fc99 423 kind=1 cid=clo-7f2a5b063aa3192c capc=1 argc=0 arity=65
+span sha256:22c4395b5c897c23182150c6534625fcdcdc8f49af80a9d637a5c23a02f9dcfd 277
+module clo-7f2a5b063aa3192c clo-7f2a5b063aa3192c.wasm sha256:08f09f498e6cee2a910f8ce084a6cbe7decf6f8e90a291c224aa49daccb9e34d 521 kind=1 cid=clo-7f2a5b063aa3192c capc=1 argc=0 arity=65
 leaf clo-7f2a5b063aa3192c 0 "vs.core/num-min"
 leaf clo-7f2a5b063aa3192c 1 "lookup-value"
 leaf clo-7f2a5b063aa3192c 2 "vs.core/num-long"
 leaf clo-7f2a5b063aa3192c 3 "map"
 leaf clo-7f2a5b063aa3192c 4 "reduce"
-layout none
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

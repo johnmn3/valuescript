@@ -2,12 +2,12 @@ vs-record 1
 name eve.core/ILookup--vs-t--lookup
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:2da0ea00b4596aa44a8028a38682cf4c7f466b44f1a28833cae86e21b6c769cf 53
-order 4
-module value value.wasm sha256:efc9100f7255818c1a6c8dea20ad0a62c1eec9874d00f9cf451928d2fe7a83ff 413 kind=2
-module meta meta.wasm sha256:c4124d3857f22652d3b948c21fb072d2252ed57dc68b0e583af820d7774a2351 417 kind=0
-module meta.1 meta.1.wasm sha256:1c90acb3b38e7345c30111eb807888fe8a43d7578ae21d63f6d28ae6cbe99f74 595 kind=0
-module meta.2 meta.2.wasm sha256:65966aea786fb14d5f5932eeba3d1229377621600a14b2de5e2c9a89d7a16a6b 456 kind=0
-module meta.3 meta.3.wasm sha256:fe472abc025c896481e7c0e5508c780fce3a6f4e9404c63711ed59cf92cf9f74 693 kind=0
+order 1
+module value value.wasm sha256:34b4766b3730a25b87a43aa150b47dc6337fb225d8a7cf30c68898b6a1584c20 491 kind=2
+module meta meta.wasm sha256:97c8c7a014320a806faa58ca50f3623c4dc0170e126d7a3200695f27c932322b 495 kind=0
+module meta.1 meta.1.wasm sha256:82854a8a1cec9d05ee3fde38e5e0401be6dbe0732cd0c7cf78dd1a977e45e174 716 kind=0
+module meta.2 meta.2.wasm sha256:63a989a2d00ebd77bfab34571fa7a24eba976eba155151d6b272e94464db43dd 534 kind=0
+module meta.3 meta.3.wasm sha256:dd9ef74a70fed537e45d3f18e1fdc88dde27e86bc2f5ceae048a3a6bbc40d9a8 771 kind=0
 leaf value 0 "eve.core/ILookup--vs-t--lookup"
 leaf value 1 "object-array"
 leaf value 2 "vs.core/rt-def-set!"
@@ -41,5 +41,5 @@ leaf meta.3 11 "\x01a2__"
 leaf meta.3 12 "list"
 leaf meta.3 13 "merge"
 leaf meta.3 14 "vs.core/prog-h-def-meta!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

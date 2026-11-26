@@ -1,0 +1,28 @@
+vs-record 1
+name java.lang.StrictMath/clamp
+source src/java/lang/StrictMath.vs
+span sha256:9ec3040d143654d7f8b8879ceab337c4a60f47fbd92bf7d46b0677930ee55947 788
+order 1000000
+module fn fn.wasm sha256:ae871b8089e7e5f20cff92e9f2d91f402f0244146b18849cd2a6c460c97aec06 4511 kind=1 arity=67
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "clamp"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "vs.core/num-float?"
+leaf fn 13 "NaN?"
+leaf fn 14 "min is NaN"
+leaf fn 15 "max is NaN"
+leaf fn 16 "greater-than"
+leaf fn 17 "values-equal"
+leaf fn 18 " > "
+leaf fn 19 "vs.core/rt-dbl"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

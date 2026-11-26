@@ -1,0 +1,18 @@
+vs-record 1
+name java.lang.StrictMath/-nomatch!
+source src/java/lang/StrictMath.vs
+span sha256:dfae471df2f93117de2f23c7938d364687d87b92e3ac662d8d91f52769bf3843 209
+order 1000000
+module fn fn.wasm sha256:2919196e2a89a1a568da41253b7bdb25b77fce94a0b70171760b266f5ab1f8b8 704 kind=1 arity=66
+leaf fn 0 "No matching method "
+leaf fn 1 " found taking "
+leaf fn 2 " args"
+leaf fn 3 "str"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.IllegalArgumentException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

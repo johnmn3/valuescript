@@ -1,0 +1,10 @@
+vs-record 1
+name clo-d3f0f48f424d2dc2
+source vendor/eve/src/eve/deftype_proto.cljc
+span sha256:c9ea825652cf2705e54ec3f0a2069747fdecc9397c960b77f80c78e30f157818 108
+module clo-d3f0f48f424d2dc2 clo-d3f0f48f424d2dc2.wasm sha256:0d4a24ec97e0dc6d1673e65ce702412a81ac63e0a147ccf50bdadfe410644bd0 531 kind=1 cid=clo-d3f0f48f424d2dc2 capc=1 argc=1 arity=66
+leaf clo-d3f0f48f424d2dc2 0 "\x02:protocol"
+leaf clo-d3f0f48f424d2dc2 1 "get"
+leaf clo-d3f0f48f424d2dc2 2 "vs.core/num-equals"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

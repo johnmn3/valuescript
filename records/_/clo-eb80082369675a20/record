@@ -1,9 +1,8 @@
 vs-record 1
 name clo-eb80082369675a20
 source vendor/eve/src/eve/obj/impl.cljc
-span sha256:d8576d8d222888fe8f3a9418754749e7a39e021d5997cf210a106ab6abc98791 1540
-order 1011241
-module clo-eb80082369675a20 clo-eb80082369675a20.wasm sha256:a4412fce86c47f7563708dfb21269395c736cee6bfeb452224fe5a77813bbb5f 812 kind=1 cid=clo-eb80082369675a20 capc=1 argc=1 arity=66
+span sha256:5e806a0f525f42f0fb8530c07004081214bf9923a572196a183ba03f8b571a34 1418
+module clo-eb80082369675a20 clo-eb80082369675a20.wasm sha256:7aebe004f7eb2ca4ef769e785c6541c447693c5d344843dc1e24dc3218d2fe7b 937 kind=1 cid=clo-eb80082369675a20 capc=1 argc=1 arity=66
 leaf clo-eb80082369675a20 0 "eve.obj.impl/IEveObj--vs-t--obj-parts"
 leaf clo-eb80082369675a20 1 "lookup-value"
 leaf clo-eb80082369675a20 2 "vs.core/rt-ptab-call1"
@@ -17,4 +16,4 @@ leaf clo-eb80082369675a20 9 "eve.obj.impl/read-field"
 leaf clo-eb80082369675a20 10 "vs.core/rt-kvmap-own"
 leaf clo-eb80082369675a20 11 "first"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

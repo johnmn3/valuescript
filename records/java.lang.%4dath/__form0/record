@@ -1,0 +1,12 @@
+vs-record 1
+name java.lang.Math/__form0
+source src/java/lang/Math.vs
+span sha256:f37f233618d352344f4f412b66e2be6cd8a9f5bbeaa27f41f1cde06cf206774e 1080
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:8c6832f351d8dd0f7583c7a4e967f9ccb81c41248a5fac5e2a5ef64dde4abbf6 508 kind=0
+leaf meta.1 0 "java.lang.Math"
+leaf meta.1 1 "i vs.interop sm java.lang.StrictMath"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,21 @@
+vs-record 1
+name java.lang.StrictMath/ceilMod
+source src/java/lang/StrictMath.vs
+span sha256:d1b15deee95c48d5fb7d56b6171a0d22afbeef65d01f5c3218fe9dc296b00e5e 222
+order 1000000
+module fn fn.wasm sha256:25fc681da200827d2911f498238ec8a9448446c42f016e826309c3c786db27b4 1178 kind=1 arity=66
+leaf fn 0 "ceilMod"
+leaf fn 1 "java.lang.StrictMath/-longs!"
+leaf fn 2 "values-equal"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.ArithmeticException"
+leaf fn 5 "\x02:message"
+leaf fn 6 "/ by zero"
+leaf fn 7 "\x02:cause"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "throw-error"
+leaf fn 10 "rem"
+leaf fn 11 "values-not-equal"
+leaf fn 12 "less-than"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

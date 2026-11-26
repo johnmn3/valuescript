@@ -2,8 +2,8 @@ vs-record 1
 name eve.thread-host/self
 source vendor/eve/adapters/thread/vs/src/eve/thread_host.vs
 span sha256:bf09f9b259d5da007c3f0887d907e5889a869f8111651b69b9ff7dc3b527dd92 230
-module meta meta.wasm sha256:303611f574d851f7eb0503586536b768784a4c9ad69f1da2d5b44c0fadbb7c28 620 kind=0
-module fn fn.wasm sha256:6e19dcc3c2680b63f9bab3a6f5bdd7c85fe5d9bd51eed148ebb731790f4bfad7 1510 kind=1 arity=64
+module meta meta.wasm sha256:4ad05d7f4192f7d2f3a83dc2f297bcc9fd0ad9cceefc3a896ffcb6e5a73a0ee9 698 kind=0
+module fn fn.wasm sha256:0741a08eec9d4847a8d0f555b576f1406b96de3af38da0d6e252e8f3f2ec4f1e 1588 kind=1 arity=64
 leaf meta 0 "eve.thread-host/self"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,4 +40,4 @@ inline eve.thread-host/alloc-addr!
 inline eve.thread-host/register!
 inline vs.thread/worker-id
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

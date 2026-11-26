@@ -2,7 +2,7 @@ vs-record 1
 name eve.encoding/bytes->uuid
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:ae92b3fa2237c38c17a835ceae6c8a5496fcc6a08f6f45e522475c8610c05aaa 367
-module meta meta.wasm sha256:8d6f3be6834161f35742e746a72f8a46492e9234a5ca8adb3f7e68f33651bb00 662 kind=0
+module meta meta.wasm sha256:45866c243bf811868bbbe89d5346c25d9dbc5f611bd110e683ea7409d3fe44d7 741 kind=0
 module fn fn.wasm sha256:b630bacc4281f27603fa514362a5f8ae412ed7f64d4cd8bb1674ff30b99f4982 828 kind=1 arity=66
 leaf meta 0 "eve.encoding/bytes->uuid"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -31,4 +31,4 @@ leaf fn 9 "-"
 leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 "uuid"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

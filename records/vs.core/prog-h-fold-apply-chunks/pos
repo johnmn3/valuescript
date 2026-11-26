@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -4 5 -4 13 vs.core/file-range?
+b0+11 2 7 7 7 25 vs.core/file-range?
 b0+654 2 7 3 13 43
 b0+656 2 8 34 8 61 vs.core/fr-materialise-lines
 b0+672 2 8 5 8 62 vs.core/prog--partition-all--2

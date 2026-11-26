@@ -2,8 +2,8 @@ vs-record 1
 name eve.retire/inline-pointer
 source vendor/eve/src/eve/retire.cljc
 span sha256:f13cc502f0a79fba599087bb28534665d9da432722bf335208431e8ca4e25d9d 407
-module meta meta.wasm sha256:2b8bfc3a9852d1ff0c5fbb561f499e1bc92cbbf2cdd383ab882ac2c59877e261 959 kind=0
-module fn fn.wasm sha256:a47c2d474ec098c4d0bb4fdf9fdb58d21268ce06e4a81efe70e599b597dff615 7239 kind=1 arity=67
+module meta meta.wasm sha256:68c662112086a026e8b71b7c1803f7f611e3999d20f41ca91934066c1a0ff7b0 1037 kind=0
+module fn fn.wasm sha256:606e2b46eaa264794754d2f0a9fa05beacd46727c86f8201bbcc8c7395fed37a 7398 kind=1 arity=67
 leaf meta 0 "eve.retire/inline-pointer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,5 @@ leaf fn 7 "eve.deftype-proto.alloc/-sio-read-i32"
 leaf fn 8 "=="
 inline eve.retire/pointer-tag?
 inline eve.slab-io/read-i32
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

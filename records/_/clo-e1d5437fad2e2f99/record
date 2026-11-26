@@ -1,0 +1,17 @@
+vs-record 1
+name clo-e1d5437fad2e2f99
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-e1d5437fad2e2f99 clo-e1d5437fad2e2f99.wasm sha256:903a5307a5233013c2b3575456c9a0ba782f399414a893fcd661fb7fa0205849 653 kind=1 cid=clo-e1d5437fad2e2f99 capc=0 argc=1 arity=65
+leaf clo-e1d5437fad2e2f99 0 "{"
+leaf clo-e1d5437fad2e2f99 1 "str"
+leaf clo-e1d5437fad2e2f99 2 "lookup-value"
+leaf clo-e1d5437fad2e2f99 3 ", "
+leaf clo-e1d5437fad2e2f99 4 "clo-d54f6e727c725f65"
+leaf clo-e1d5437fad2e2f99 5 "eve.flat.chunk/-entries"
+leaf clo-e1d5437fad2e2f99 6 "map"
+leaf clo-e1d5437fad2e2f99 7 "interpose"
+leaf clo-e1d5437fad2e2f99 8 "apply"
+leaf clo-e1d5437fad2e2f99 9 "}"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,35 @@
+vs-record 1
+name clo-bcec1935dff72d60
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-bcec1935dff72d60 clo-bcec1935dff72d60.wasm sha256:676c0cf0967cea3c16ef88362b68649d64d83aec48c1acc1a652eaffc3a4e171 2231 kind=1 cid=clo-bcec1935dff72d60 capc=0 argc=1 arity=65
+leaf clo-bcec1935dff72d60 0 "\x02:millis"
+leaf clo-bcec1935dff72d60 1 "get"
+leaf clo-bcec1935dff72d60 2 "java.util.TimeZone/-default"
+leaf clo-bcec1935dff72d60 3 "lookup-value"
+leaf clo-bcec1935dff72d60 4 "deref"
+leaf clo-bcec1935dff72d60 5 "TZ"
+leaf clo-bcec1935dff72d60 6 "System/getenv"
+leaf clo-bcec1935dff72d60 7 "string?"
+leaf clo-bcec1935dff72d60 8 "java.util.TimeZone/-zones"
+leaf clo-bcec1935dff72d60 9 "contains?"
+leaf clo-bcec1935dff72d60 10 "java.util.TimeZone/-aliases"
+leaf clo-bcec1935dff72d60 11 "UTC"
+leaf clo-bcec1935dff72d60 12 "\x02:id"
+leaf clo-bcec1935dff72d60 13 "vs.core/rt-kvmap-own"
+leaf clo-bcec1935dff72d60 14 "\x02:vs-type"
+leaf clo-bcec1935dff72d60 15 "java.util.TimeZone"
+leaf clo-bcec1935dff72d60 16 "assoc"
+leaf clo-bcec1935dff72d60 17 "reset!"
+leaf clo-bcec1935dff72d60 18 "java.util.TimeZone/-fixed"
+leaf clo-bcec1935dff72d60 19 "java.util.TimeZone/-custom-offset"
+leaf clo-bcec1935dff72d60 20 "GMT"
+leaf clo-bcec1935dff72d60 21 "\x02:raw"
+leaf clo-bcec1935dff72d60 22 "\x02:dst"
+leaf clo-bcec1935dff72d60 23 "\x02:rule"
+leaf clo-bcec1935dff72d60 24 "\x02:names"
+leaf clo-bcec1935dff72d60 25 "java.util.TimeZone/-in-dst?"
+leaf clo-bcec1935dff72d60 26 "java.util.TimeZone/-fields"
+leaf clo-bcec1935dff72d60 27 "\x02:month"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

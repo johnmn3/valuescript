@@ -1,0 +1,9 @@
+vs-record 1
+name java.lang.Math/TAU
+source src/java/lang/Math.vs
+span sha256:9dca0d8f5f972f1cec86e0b9306a7df27cbfcfe18675c9dd2bc8584a00401d46 27
+module value value.wasm sha256:6fbccec9a56d20df5696fd3f012e41ddba31436caf58d0a1a9aafa62586fc094 508 kind=2
+leaf value 0 "java.lang.Math/TAU"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

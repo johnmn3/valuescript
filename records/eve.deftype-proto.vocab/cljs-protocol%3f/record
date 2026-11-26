@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/cljs-protocol?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:b2f6680c8a53ef4f7da6775e0ac59b4c7deee3084d9fbbe4092ca60a05fd704b 173
-module meta meta.wasm sha256:db4330dc3499dac23db8142e843d1463c0d548ff136ab7694d665a34ccd7549f 798 kind=0
-module fn fn.wasm sha256:ed4cc19fd09b9fc4984660ed56f9a81b05f955a060e6fe96b78e2be96c483883 816 kind=1 arity=65
+module meta meta.wasm sha256:3472065429af1840a5d8efb354e7e3222d29bd36a12de8b9d4bbe81ea3186521 876 kind=0
+module fn fn.wasm sha256:86334410c9f3f3be3748168d943612b86574c2971fc96c98ded9f0da6bf208f3 914 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/cljs-protocol?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ leaf fn 7 "symbol"
 leaf fn 8 "contains?"
 inline eve.deftype-proto.vocab/strip-cljs-core
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/big-integer?
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:2d90b01d2b029622745fa10d310027aa2144fb5731c1dff6e8f88758e4c94238 173
-module meta meta.wasm sha256:45fa6f440b186f92305504db95cdf3a9f0a0d29b05a86cb260c0522a9cd0af10 807 kind=0
-module fn fn.wasm sha256:4dca96add5f4a3c5e3a704e7187217c3938998442c68adbb4c1d3d7d7f827009 568 kind=1 arity=65
+module meta meta.wasm sha256:b16203e4286faa861ee0c10adca89044d861e869177efd4807c338117b8e7681 885 kind=0
+module fn fn.wasm sha256:09e7f42855dab850e010319f0d7b96d4ffbad39ddb18bba459803d8a9a80d9c4 666 kind=1 arity=65
 leaf meta 0 "eve.encoding/big-integer?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,4 +23,4 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "vs.core/num-int?"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

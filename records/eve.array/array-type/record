@@ -2,8 +2,8 @@ vs-record 1
 name eve.array/array-type
 source vendor/eve/src/eve/array.cljc
 span sha256:cde9f945e541848700879c367e4fd6d9b7f58fc6d1053cc4ab652546b9ab04f0 127
-module meta meta.wasm sha256:5b8ce75baa0f1fa47aaaeee2f045f1d726f5985048b047a85f849879a1026537 753 kind=0
-module fn fn.wasm sha256:db2e525a5b44981d76f8d3320f75dcd3a565ce65c44cc19ea3dd2f3f4406059e 1627 kind=1 arity=65
+module meta meta.wasm sha256:d0a58acc7dbd17d60c18c303b9cfe2356f19d09df63acbf2ac7e64f221a69da5 831 kind=0
+module fn fn.wasm sha256:fc57d1198ebeb952cf72564337f314924ea7817d8a170cdf59cc3b844af62ad1 1725 kind=1 arity=65
 leaf meta 0 "eve.array/array-type"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ leaf fn 18 "throw-error"
 inline eve.array/-subtype
 inline eve.array/subtype->type-kw
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

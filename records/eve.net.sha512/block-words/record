@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.sha512/block-words
 source vendor/eve/adapters/crypto/portable/src/eve/net/sha512.cljc
 span sha256:5a1dce810b5b0fbaaf6d333df3350c59efe187db53c01124848a82f6cfdb2fe9 377
-module meta meta.wasm sha256:75146d5472480f13a6fd44a1a5ce45eb9ba4422f5cb77335cf5627bb2476fac5 845 kind=0
-module fn fn.wasm sha256:249030c8192fb93f047449ac50653f7ae540153acf04913476e8e675f574eed1 449 kind=1 arity=66
+module meta meta.wasm sha256:1ee1bf44a32c2a91a0dbd0f48d058ebc4b9140460aa8d25f2c92f5ce56dc5aa5 923 kind=0
+module fn fn.wasm sha256:f76748ee1546afc98fb048a9c74cef70c55cdcab734739d249d84d0bd2cea0c0 598 kind=1 arity=66
 leaf meta 0 "eve.net.sha512/block-words"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-0e070919a729888e"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

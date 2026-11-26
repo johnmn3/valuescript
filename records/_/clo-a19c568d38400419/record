@@ -1,0 +1,19 @@
+vs-record 1
+name clo-a19c568d38400419
+source src/java/util/HashSet.vs
+span sha256:89519542e982e16d86d93494a21cebb31b6d3f78e39769211ab3d2eeb8e4b74e 307
+module clo-a19c568d38400419 clo-a19c568d38400419.wasm sha256:fb8660190def02abc2397525723a423fcad9ad502c91ab433bd86e9706837a7c 774 kind=1 cid=clo-a19c568d38400419 capc=1 argc=0 arity=65
+leaf clo-a19c568d38400419 0 "\x02:state"
+leaf clo-a19c568d38400419 1 "\x02:sorted"
+leaf clo-a19c568d38400419 2 "\x02:cmp"
+leaf clo-a19c568d38400419 3 "\x02:es"
+leaf clo-a19c568d38400419 4 "vs.core/rt-kvmap-own"
+leaf clo-a19c568d38400419 5 "\x02:m"
+leaf clo-a19c568d38400419 6 "\x02:ks"
+leaf clo-a19c568d38400419 7 "zipmap"
+leaf clo-a19c568d38400419 8 "identity"
+leaf clo-a19c568d38400419 9 "atom"
+leaf clo-a19c568d38400419 10 "\x02:vs-type"
+leaf clo-a19c568d38400419 11 "assoc"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

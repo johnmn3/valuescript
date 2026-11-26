@@ -1,0 +1,13 @@
+vs-record 1
+name clo-b61b25249cc09301
+source vendor/eve/adapters/core/vs/src/eve/host.vs
+span sha256:c8b8a8d46964ee3814ffd093291edf3e05887bcbc2748d414c9b04ec9c516a8a 1597
+module clo-b61b25249cc09301 clo-b61b25249cc09301.wasm sha256:b9a15c498d44d7964f45d50451cc572352c60760fdb09c449b3f3e2cd1d2d98e 577 kind=1 cid=clo-b61b25249cc09301 capc=1 argc=1 arity=66
+leaf clo-b61b25249cc09301 0 "\x01defmacro"
+leaf clo-b61b25249cc09301 1 "\x01&"
+leaf clo-b61b25249cc09301 2 "\x01args"
+leaf clo-b61b25249cc09301 3 "\x01cons"
+leaf clo-b61b25249cc09301 4 "\x01quote"
+leaf clo-b61b25249cc09301 5 "list"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

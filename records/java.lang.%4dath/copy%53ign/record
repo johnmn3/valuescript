@@ -1,0 +1,26 @@
+vs-record 1
+name java.lang.Math/copySign
+source src/java/lang/Math.vs
+span sha256:83acb8bdf2442809c60e6b7a0e0401e50b3f6bd29cba0b2f3ef9e40cdda07d65 61
+order 1000000
+module fn fn.wasm sha256:63d30fb28c1c382cd222c893a44e11be01b2cb1c822651a5ac15d7709c98221b 2473 kind=1 arity=66
+leaf fn 0 "number?"
+leaf fn 1 "No matching method "
+leaf fn 2 "copySign"
+leaf fn 3 " found taking "
+leaf fn 4 " args"
+leaf fn 5 "str"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.IllegalArgumentException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "NaN?"
+leaf fn 13 "less-than"
+leaf fn 14 "values-equal"
+leaf fn 15 "java.lang.StrictMath/-nz"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/rt-dbl"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

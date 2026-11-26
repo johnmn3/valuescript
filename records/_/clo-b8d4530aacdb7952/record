@@ -1,0 +1,11 @@
+vs-record 1
+name clo-b8d4530aacdb7952
+source src/java/lang/Throwable.vs
+span sha256:85a9c64ca7a9cadd8a53ff5b5cfa80098a9097fd0d92ef3f3fdf5bd970415855 830
+module clo-b8d4530aacdb7952 clo-b8d4530aacdb7952.wasm sha256:0f1e2ee035d8102bf76d895f08f56d86a987056752d84494ba3bd2c02da5bd32 518 kind=1 cid=clo-b8d4530aacdb7952 capc=0 argc=1 arity=65
+leaf clo-b8d4530aacdb7952 0 "java.lang.Throwable/recorded-suppressed"
+leaf clo-b8d4530aacdb7952 1 "lookup-value"
+leaf clo-b8d4530aacdb7952 2 "deref"
+leaf clo-b8d4530aacdb7952 3 "get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

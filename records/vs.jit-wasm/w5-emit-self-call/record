@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-self-call
 source src/vs/jit_wasm.vs
 span sha256:5c21f594980041391c2e81812cf5c65a2311062e4c8946f1306a4a1bee2c34b8 1613
-module fn fn.wasm sha256:d69a1eba5c743e88f62be9084d7814a129e76c12d639a9fcd3c5eb66c3e34e19 2117 kind=1
+module fn fn.wasm sha256:fd7d7d88005568d0579d5c3315a6013c6c732b51a874f17a2babb15a1ecbd9a9 2119 kind=1
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -22,4 +22,4 @@ inline vs.jit-wasm/call-self-slot
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-emit-as
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79 cutoff=9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

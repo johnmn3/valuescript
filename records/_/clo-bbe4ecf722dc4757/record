@@ -1,0 +1,30 @@
+vs-record 1
+name clo-bbe4ecf722dc4757
+source src/java/util/UUID.vs
+span sha256:193a5b448162697b30cddd8b3c6982b7e95fe4b291d5a1e5f6b93f70e055437a 1639
+module clo-bbe4ecf722dc4757 clo-bbe4ecf722dc4757.wasm sha256:0d17b3868c4c9e0e9c3099ee9b5a495e712373cba9a48f59846517a0b55f4f11 1283 kind=1 cid=clo-bbe4ecf722dc4757 capc=0 argc=1 arity=65
+leaf clo-bbe4ecf722dc4757 0 "\x02:uuid"
+leaf clo-bbe4ecf722dc4757 1 "get"
+leaf clo-bbe4ecf722dc4757 2 "-"
+leaf clo-bbe4ecf722dc4757 3 ""
+leaf clo-bbe4ecf722dc4757 4 "clojure.string/replace"
+leaf clo-bbe4ecf722dc4757 5 "subs"
+leaf clo-bbe4ecf722dc4757 6 "java.util.UUID/-hex-digits"
+leaf clo-bbe4ecf722dc4757 7 "lookup-value"
+leaf clo-bbe4ecf722dc4757 8 "clojure.string/lower-case"
+leaf clo-bbe4ecf722dc4757 9 "clojure.string/index-of"
+leaf clo-bbe4ecf722dc4757 10 "values-equal"
+leaf clo-bbe4ecf722dc4757 11 "\x02:vs-type"
+leaf clo-bbe4ecf722dc4757 12 "java.lang.UnsupportedOperationException"
+leaf clo-bbe4ecf722dc4757 13 "\x02:message"
+leaf clo-bbe4ecf722dc4757 14 "Not a time-based UUID"
+leaf clo-bbe4ecf722dc4757 15 "\x02:cause"
+leaf clo-bbe4ecf722dc4757 16 "vs.core/rt-kvmap-own"
+leaf clo-bbe4ecf722dc4757 17 "throw-error"
+leaf clo-bbe4ecf722dc4757 18 "str"
+leaf clo-bbe4ecf722dc4757 19 "identity"
+leaf clo-bbe4ecf722dc4757 20 "clo-c50f0ffc9e0427d7"
+leaf clo-bbe4ecf722dc4757 21 "range"
+leaf clo-bbe4ecf722dc4757 22 "reduce"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

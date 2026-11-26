@@ -2,7 +2,6 @@ vs-record 1
 name clo-127df2b20ec1b6e7
 source src/java/util/AbstractMap.vs
 span sha256:487020e483335564e08149dc207dbf5372e7a840fce3682ad6bcfaeda9344702 2808
-order 16
 module clo-127df2b20ec1b6e7 clo-127df2b20ec1b6e7.wasm sha256:0e7862775336d1ddf124ae44f8bc6c251144bd1f11564ebd1fda812323e38d90 552 kind=1 cid=clo-127df2b20ec1b6e7 capc=0 argc=1 arity=65
 leaf clo-127df2b20ec1b6e7 0 "second"
 leaf clo-127df2b20ec1b6e7 1 "lookup-value"
@@ -12,4 +11,4 @@ leaf clo-127df2b20ec1b6e7 4 "deref"
 leaf clo-127df2b20ec1b6e7 5 "java.util.AbstractMap/-entries"
 leaf clo-127df2b20ec1b6e7 6 "mapv"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

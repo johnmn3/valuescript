@@ -1,0 +1,46 @@
+vs-record 1
+name eve.atom/read-answer
+source vendor/eve/src/eve/atom.cljc
+span sha256:209fad762246ea996616213e5a3a8e7f348461853855cde3a62e35205e1f6025 1151
+module meta meta.wasm sha256:82dac7d9ea5eb1d0b48580829799077a2fbd31e7d7ead59262992a393590181f 1063 kind=0
+module fn fn.wasm sha256:156a2d35c381a42d92142a7dfa3a06b0d8a32e12ba17b67c92c6652b686513b5 1354 kind=1 arity=68
+leaf meta 0 "eve.atom/read-answer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-answer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The answer a read gives for raw, read now under the caller's pin: a view\x0a   holding a pin of its own at pin-e (answer-epoch) when views are built here,\x0a   else raw delivered flat."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x01atom-slot-idx"
+leaf meta 13 "\x01raw"
+leaf meta 14 "\x01pin-e"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:root-r"
+leaf fn 1 "get"
+leaf fn 2 "identity"
+leaf fn 3 "eve.atom/view-read-fn"
+leaf fn 4 "eve.deftype-proto.data/ROOT_EPOCH_OFFSET"
+leaf fn 5 "lookup-value"
+leaf fn 6 "eve.mem/IMemRegion--vs-t--load-i32"
+leaf fn 7 "vs.core/rt-ptab-call2"
+leaf fn 8 "\x02:epoch"
+leaf fn 9 "\x02:hold"
+leaf fn 10 "clo-8bd99649db5367e3"
+leaf fn 11 "\x02:enter"
+leaf fn 12 "clo-15a9f517d527ac55"
+leaf fn 13 "\x02:exit"
+leaf fn 14 "clo-a244a804b3069c25"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "eve.atom/deref-deliver"
+inline eve.mem/-load-i32
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

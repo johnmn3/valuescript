@@ -1,0 +1,24 @@
+vs-record 1
+name clo-762692579cb4ec18
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-762692579cb4ec18 clo-762692579cb4ec18.wasm sha256:d066f46726e54b7582d28abfcdb4a74a7603ac02a9a14155992cd1b78f48ee6a 1301 kind=1 cid=clo-762692579cb4ec18 capc=0 argc=3 arity=67
+leaf clo-762692579cb4ec18 0 "java.util.ArrayList"
+leaf clo-762692579cb4ec18 1 "clo-9e7d601dd529e54c"
+leaf clo-762692579cb4ec18 2 "range"
+leaf clo-762692579cb4ec18 3 "map"
+leaf clo-762692579cb4ec18 4 "vs.interop/construct"
+leaf clo-762692579cb4ec18 5 "\x02:vs-type"
+leaf clo-762692579cb4ec18 6 "java.lang.NullPointerException"
+leaf clo-762692579cb4ec18 7 "\x02:message"
+leaf clo-762692579cb4ec18 8 "\x02:cause"
+leaf clo-762692579cb4ec18 9 "vs.core/rt-kvmap-own"
+leaf clo-762692579cb4ec18 10 "throw-error"
+leaf clo-762692579cb4ec18 11 "map?"
+leaf clo-762692579cb4ec18 12 "get"
+leaf clo-762692579cb4ec18 13 "string?"
+leaf clo-762692579cb4ec18 14 "\x02:backing"
+leaf clo-762692579cb4ec18 15 "java.util.Collections$UnmodifiableList"
+leaf clo-762692579cb4ec18 16 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

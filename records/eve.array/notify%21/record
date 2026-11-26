@@ -2,9 +2,9 @@ vs-record 1
 name eve.array/notify!
 source vendor/eve/src/eve/array.cljc
 span sha256:a7a614c8d171d2d010124b93a12c05fedd5de9110ff4bf1ddcaf0a216598c162 397
-module meta meta.wasm sha256:76f8d144a35de779c71a03664531f46a45e1961baa6df0b764319cf11b7ed7a1 898 kind=0
-module fn fn.wasm sha256:c600cd1b7c7c4a87a398606c1567e61487f17b1ef4374f43b483b8e41626d1cb 394 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:95d2a94199014973a268fcb36fd8b5bb7f3a4c1c928cf6532c9db2682f254df8 2900 kind=1 arity=67
+module meta meta.wasm sha256:8fc8433e90934d2f762f083227c305e4ba148f37d27627ee4551c7aaa130713c 976 kind=0
+module fn fn.wasm sha256:462b511e2a4006cdad5876f497071fd7a28fb5ad76dd9b36fffc4ab7e634f3d5 519 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:55c52c253483487b8c29308fad8a4c71bcc34024a03b5d71b0c6d0626a7f6bcb 3051 kind=1 arity=67
 leaf meta 0 "eve.array/notify!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,5 +64,5 @@ inline eve.array/bounds-check!
 inline eve.array/element-region
 inline eve.array/require-int32!
 inline eve.mem/-notify-i32!
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

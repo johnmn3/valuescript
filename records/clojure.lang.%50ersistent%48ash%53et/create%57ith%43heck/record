@@ -2,10 +2,10 @@ vs-record 1
 name clojure.lang.PersistentHashSet/createWithCheck
 source src/clojure/lang/PersistentHashSet.vs
 span sha256:dfbdd53cdd044c92616d343c225a236ee5e949ac9ac3822adf977710e064330b 315
-order 1007417
-module fn fn.wasm sha256:eb4e73bebd0b719162ea2b7dc94a92a12840377e103e7e4883b97de72edd33b1 450 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:6469255aae5505483cc920af630e7424a5b0bf5870fd54a5d3cbc629456fe770 572 kind=1 arity=65
 leaf fn 0 "clo-5c9f68daab907405"
 leaf fn 1 "vs.core/rt-setof-own"
 leaf fn 2 "reduce"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

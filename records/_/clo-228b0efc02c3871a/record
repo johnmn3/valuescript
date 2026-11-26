@@ -1,9 +1,8 @@
 vs-record 1
 name clo-228b0efc02c3871a
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:f7bcc4d218f59ef83f4896ff573312a24b8079f8a669351d9b81096820954ee7 1134
-order 1011092
-module clo-228b0efc02c3871a clo-228b0efc02c3871a.wasm sha256:61844d6a517cee6c22be21135ce1799d421e9d187f1b6e5e85d2b4f0f31438cb 10419 kind=1 cid=clo-228b0efc02c3871a capc=2 argc=0 arity=66
+span sha256:345eec82d6f9f4fa71715889a4106cf0eaa6825edf59916ac3e24d014c8e5f66 1258
+module clo-228b0efc02c3871a clo-228b0efc02c3871a.wasm sha256:fb36630d61b1a692a92546a0cc18bc018e70909ddebce7d2db269a1d89591cde 11252 kind=1 cid=clo-228b0efc02c3871a capc=2 argc=0 arity=66
 leaf clo-228b0efc02c3871a 0 "\x02:vs-lay--1363630886"
 leaf clo-228b0efc02c3871a 1 "vs.core/rt-slot-ref"
 leaf clo-228b0efc02c3871a 2 "\x02:vs-lay-910311519"
@@ -43,19 +42,21 @@ leaf clo-228b0efc02c3871a 35 "throw-error"
 leaf clo-228b0efc02c3871a 36 "wPatchU32"
 leaf clo-228b0efc02c3871a 37 "wSeek"
 leaf clo-228b0efc02c3871a 38 "\x02:b"
-leaf clo-228b0efc02c3871a 39 "vs.core/num-int"
-leaf clo-228b0efc02c3871a 40 "aget"
-leaf clo-228b0efc02c3871a 41 "wRaw"
-leaf clo-228b0efc02c3871a 42 "eve.flat-io/ba-copy-of"
-leaf clo-228b0efc02c3871a 43 "eve.flat-io/chunk-bytes"
-leaf clo-228b0efc02c3871a 44 "\x02:syms"
-leaf clo-228b0efc02c3871a 45 "\x02:shapes"
-leaf clo-228b0efc02c3871a 46 "\x02:types"
-leaf clo-228b0efc02c3871a 47 "\x02:decodes"
-leaf clo-228b0efc02c3871a 48 "\x02:plans"
-leaf clo-228b0efc02c3871a 49 "cons"
-leaf clo-228b0efc02c3871a 50 "seq-rest"
-leaf clo-228b0efc02c3871a 51 "eve.flat.chunk/->Ctx"
-leaf clo-228b0efc02c3871a 52 "eve.flat.chunk/read-value"
+leaf clo-228b0efc02c3871a 39 "vs.core/rt-scope-open-mark"
+leaf clo-228b0efc02c3871a 40 "vs.core/num-int"
+leaf clo-228b0efc02c3871a 41 "vs.core/num-double"
+leaf clo-228b0efc02c3871a 42 "aget"
+leaf clo-228b0efc02c3871a 43 "wRaw"
+leaf clo-228b0efc02c3871a 44 "eve.flat-io/ba-copy-of"
+leaf clo-228b0efc02c3871a 45 "eve.flat-io/chunk-bytes"
+leaf clo-228b0efc02c3871a 46 "\x02:syms"
+leaf clo-228b0efc02c3871a 47 "\x02:shapes"
+leaf clo-228b0efc02c3871a 48 "\x02:types"
+leaf clo-228b0efc02c3871a 49 "\x02:decodes"
+leaf clo-228b0efc02c3871a 50 "\x02:plans"
+leaf clo-228b0efc02c3871a 51 "cons"
+leaf clo-228b0efc02c3871a 52 "seq-rest"
+leaf clo-228b0efc02c3871a 53 "eve.flat.chunk/->Ctx"
+leaf clo-228b0efc02c3871a 54 "eve.flat.chunk/read-value"
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

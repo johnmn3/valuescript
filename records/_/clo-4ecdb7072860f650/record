@@ -1,0 +1,40 @@
+vs-record 1
+name clo-4ecdb7072860f650
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-4ecdb7072860f650 clo-4ecdb7072860f650.wasm sha256:c52a1563d35c7e06076043ab7daab25185aadf6dddf7f9ea77595e230d0e473a 11455 kind=1 cid=clo-4ecdb7072860f650 capc=0 argc=3 arity=67
+leaf clo-4ecdb7072860f650 0 "\x02:vs-lay-466857137"
+leaf clo-4ecdb7072860f650 1 "vs.core/rt-slot-ref"
+leaf clo-4ecdb7072860f650 2 "\x02:sio__"
+leaf clo-4ecdb7072860f650 3 "vs.core/rt-field"
+leaf clo-4ecdb7072860f650 4 "\x02:offset__"
+leaf clo-4ecdb7072860f650 5 "eve.deftype-proto.alloc/node-i32"
+leaf clo-4ecdb7072860f650 6 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-4ecdb7072860f650 7 "lookup-value"
+leaf clo-4ecdb7072860f650 8 "=="
+leaf clo-4ecdb7072860f650 9 "vs.core/rt-lng-bits"
+leaf clo-4ecdb7072860f650 10 "vs.core/num-ge"
+leaf clo-4ecdb7072860f650 11 "reduced?"
+leaf clo-4ecdb7072860f650 12 "unreduced"
+leaf clo-4ecdb7072860f650 13 "eve.list/NODE_VLEN_OFFSET"
+leaf clo-4ecdb7072860f650 14 "number?"
+leaf clo-4ecdb7072860f650 15 "vs.core/num-bnot"
+leaf clo-4ecdb7072860f650 16 "vs.core/num-mul"
+leaf clo-4ecdb7072860f650 17 "vs.core/num-add"
+leaf clo-4ecdb7072860f650 18 "mmap/i32"
+leaf clo-4ecdb7072860f650 19 "mmap/load-i32"
+leaf clo-4ecdb7072860f650 20 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-4ecdb7072860f650 21 "eve.list/NODE_VDATA_OFFSET"
+leaf clo-4ecdb7072860f650 22 "byte-array"
+leaf clo-4ecdb7072860f650 23 "vs.core/num-lt"
+leaf clo-4ecdb7072860f650 24 "mmap/u8"
+leaf clo-4ecdb7072860f650 25 "vs.core/num-ubyte"
+leaf clo-4ecdb7072860f650 26 "vs.core/rt-store!"
+leaf clo-4ecdb7072860f650 27 "vs.core/rt-acc-set"
+leaf clo-4ecdb7072860f650 28 "aset"
+leaf clo-4ecdb7072860f650 29 "vs.core/num-inc"
+leaf clo-4ecdb7072860f650 30 "eve.deftype-proto.alloc/-sio-read-bytes"
+leaf clo-4ecdb7072860f650 31 "eve.codec/eve-bytes->value"
+leaf clo-4ecdb7072860f650 32 "eve.list/NODE_NEXT_OFFSET"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

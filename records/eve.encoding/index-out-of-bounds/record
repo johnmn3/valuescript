@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/index-out-of-bounds
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:af8d23494a8f3a414300761fa0906773255cf038bb0548f5680bdf72c5c0dee7 78
-module meta meta.wasm sha256:313713e08dd1d0fcfae0a143696f797f123d01bf48399bc71074488642d1fcfb 662 kind=0
-module fn fn.wasm sha256:486c22cbf6107ccd8def53051414911e235170eaa287a046d95d4bc1f8e0bf46 413 kind=1 arity=65
+module meta meta.wasm sha256:9df22b799aec29c77316a99cbbdd9a950d03e37e71454735a01e05d360831643 741 kind=0
+module fn fn.wasm sha256:67f46006a5b88c3fd0b0fd9e07772f7961a0a21a0b421ad896b4c75fddf13111 511 kind=1 arity=65
 leaf meta 0 "eve.encoding/index-out-of-bounds"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,5 +20,5 @@ leaf meta 12 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:eve/index-out-of-bounds"
 leaf fn 1 "zipmap"
 leaf fn 2 "ex-info"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

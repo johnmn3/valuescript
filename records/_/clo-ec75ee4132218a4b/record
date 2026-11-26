@@ -1,0 +1,30 @@
+vs-record 1
+name clo-ec75ee4132218a4b
+source src/java/lang/Long.vs
+span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
+module clo-ec75ee4132218a4b clo-ec75ee4132218a4b.wasm sha256:ce6abf225f391b651d76b288789d9557e57de2becc8a10491db184528a6d9a3b 1637 kind=1 cid=clo-ec75ee4132218a4b capc=0 argc=2 arity=66
+leaf clo-ec75ee4132218a4b 0 "empty?"
+leaf clo-ec75ee4132218a4b 1 "vs.core/rt-dbl"
+leaf clo-ec75ee4132218a4b 2 "number?"
+leaf clo-ec75ee4132218a4b 3 "class "
+leaf clo-ec75ee4132218a4b 4 "vs.interop/class-name-of"
+leaf clo-ec75ee4132218a4b 5 " cannot be cast to class "
+leaf clo-ec75ee4132218a4b 6 "java.lang.Number"
+leaf clo-ec75ee4132218a4b 7 "str"
+leaf clo-ec75ee4132218a4b 8 "\x02:vs-type"
+leaf clo-ec75ee4132218a4b 9 "java.lang.ClassCastException"
+leaf clo-ec75ee4132218a4b 10 "\x02:message"
+leaf clo-ec75ee4132218a4b 11 "\x02:cause"
+leaf clo-ec75ee4132218a4b 12 "vs.core/rt-kvmap-own"
+leaf clo-ec75ee4132218a4b 13 "throw-error"
+leaf clo-ec75ee4132218a4b 14 "NaN?"
+leaf clo-ec75ee4132218a4b 15 "NaN"
+leaf clo-ec75ee4132218a4b 16 "values-equal"
+leaf clo-ec75ee4132218a4b 17 "Infinity"
+leaf clo-ec75ee4132218a4b 18 "-Infinity"
+leaf clo-ec75ee4132218a4b 19 "0"
+leaf clo-ec75ee4132218a4b 20 "java.lang.Double/js-number-str"
+leaf clo-ec75ee4132218a4b 21 "first"
+leaf clo-ec75ee4132218a4b 22 "java.lang.Double/toPrecision"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

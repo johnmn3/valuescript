@@ -1,0 +1,20 @@
+vs-record 1
+name clo-bb78969a3de19bd5
+source src/java/util/Enumeration.vs
+span sha256:5a7a47542cc20146a755544a628bf0470e59b5027477ba539398c50901b71e9e 617
+module clo-bb78969a3de19bd5 clo-bb78969a3de19bd5.wasm sha256:c029dd025328a4634e92911737f42ab72a341e190d04a606dab508eb31b463f3 872 kind=1 cid=clo-bb78969a3de19bd5 capc=0 argc=1 arity=65
+leaf clo-bb78969a3de19bd5 0 "\x02:pos"
+leaf clo-bb78969a3de19bd5 1 "get"
+leaf clo-bb78969a3de19bd5 2 "deref"
+leaf clo-bb78969a3de19bd5 3 "\x02:items"
+leaf clo-bb78969a3de19bd5 4 "count"
+leaf clo-bb78969a3de19bd5 5 "reset!"
+leaf clo-bb78969a3de19bd5 6 "nth"
+leaf clo-bb78969a3de19bd5 7 "\x02:vs-type"
+leaf clo-bb78969a3de19bd5 8 "java.util.NoSuchElementException"
+leaf clo-bb78969a3de19bd5 9 "\x02:message"
+leaf clo-bb78969a3de19bd5 10 "\x02:cause"
+leaf clo-bb78969a3de19bd5 11 "vs.core/rt-kvmap-own"
+leaf clo-bb78969a3de19bd5 12 "throw-error"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

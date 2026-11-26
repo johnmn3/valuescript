@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/live-slots
 source vendor/eve/src/eve/tally.cljc
 span sha256:5c55a1326953ceb4546c640c19ea29e26082959fdc3760057b639b92ab2642a2 273
-module meta meta.wasm sha256:80e4f4f93f4851a46bb805a80fc4e5a98f038f5071f83f71073967c6d473c9e8 880 kind=0
-module fn fn.wasm sha256:ee4483aaed952e04cd1a7b4621493a386809d09a5d19ec8dc29c5f5d2fbecdad 1683 kind=1 arity=67
+module meta meta.wasm sha256:246b17ffe310674ba867bfe92ddab0a016e2b74dc71b9b5fea2b0aaf7249f999 958 kind=0
+module fn fn.wasm sha256:101a5460ba08a974ce5769f1883efa0fcfdf2b841aa064c32e33e0a6627d8871 1842 kind=1 arity=67
 leaf meta 0 "eve.tally/live-slots"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,5 +31,5 @@ leaf fn 4 "vs.core/num-quot"
 leaf fn 5 "vs.core/num-le"
 leaf fn 6 "vs.core/num-bnot"
 leaf fn 7 "vs.core/num-min"
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

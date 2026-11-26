@@ -2,15 +2,8 @@ vs-record 1
 name eve.codec/shared-guarded
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:c66d09a3d87a533300c1af5f116e54f0b8c921564da100f403f81607a3b8c977 305
-module meta meta.wasm sha256:b22f6b3b05a963e262db876f3ee972c1ad437bdfc5955db0fe569c1d6678a9a0 918 kind=0
+module meta meta.wasm sha256:6c1563316e4d2201dc3ad7a2e624860fde27157d23d724af32c983ba020b2cd3 996 kind=0
 module fn fn.wasm sha256:22d5aa64c5329e602bb0d4f817e4920b802abb2792497c28c91a048355620792 1266 kind=1 arity=66
-module clo-4ad390519155c9e8 clo-4ad390519155c9e8.wasm sha256:f1a0abee51bec06458e97a73322bd6195fe1a6a44df7e95f6b1f8f4eb581465c 606 kind=1 cid=clo-4ad390519155c9e8 capc=3 argc=0 arity=67
-module clo-052d5dc2d2f0bd4e clo-052d5dc2d2f0bd4e.wasm sha256:f1a0abee51bec06458e97a73322bd6195fe1a6a44df7e95f6b1f8f4eb581465c 606 kind=1 cid=clo-052d5dc2d2f0bd4e capc=3 argc=0 arity=67
-module clo-0d2370a493379241 clo-0d2370a493379241.wasm sha256:f1a0abee51bec06458e97a73322bd6195fe1a6a44df7e95f6b1f8f4eb581465c 606 kind=1 cid=clo-0d2370a493379241 capc=3 argc=0 arity=67
-module clo-788558c4b93b0ef2 clo-788558c4b93b0ef2.wasm sha256:8c42b244512c15d13e125ff3d8507c6bd3e6059843f96e32d17c6224e0886ce1 715 kind=1 cid=clo-788558c4b93b0ef2 capc=0 argc=1 arity=65
-module clo-7b015a01799b4884 clo-7b015a01799b4884.wasm sha256:44fa67619bfc3a2329a3cc88515f97a3fd2d38a4ec8ced390742c1597c2bcdc8 472 kind=1 cid=clo-7b015a01799b4884 capc=1 argc=0 arity=65
-module clo-de029654f9cff66d clo-de029654f9cff66d.wasm sha256:28d26e11185d4815bce7b55d97e58fdaf4f576a42b5042a199ea90817b6cedac 590 kind=1 cid=clo-de029654f9cff66d capc=0 argc=2 arity=66
-module clo-62c9b448f5a50704 clo-62c9b448f5a50704.wasm sha256:53ef109ade40cea73bb3872fd91d3f8564deb74616c871b13986ed09c6de1a32 667 kind=1 cid=clo-62c9b448f5a50704 capc=2 argc=2 arity=68
 leaf meta 0 "eve.codec/shared-guarded"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,21 +34,6 @@ leaf fn 8 "push-thread-bindings"
 leaf fn 9 "clo-c13912a58bea9191"
 leaf fn 10 "clo-162e40408396c845"
 leaf fn 11 "try-runtime"
-leaf clo-4ad390519155c9e8 0 "clo-f2e056874fd0d071"
-leaf clo-052d5dc2d2f0bd4e 0 "clo-f2e056874fd0d071"
-leaf clo-0d2370a493379241 0 "clo-f2e056874fd0d071"
-leaf clo-788558c4b93b0ef2 0 "nth"
-leaf clo-788558c4b93b0ef2 1 "vs.core/char-count"
-leaf clo-788558c4b93b0ef2 2 "clo-e1300e82bdc9cb36"
-leaf clo-788558c4b93b0ef2 3 "reduce"
-leaf clo-7b015a01799b4884 0 "first"
-leaf clo-7b015a01799b4884 1 "lookup-value"
-leaf clo-7b015a01799b4884 2 "group-by"
-leaf clo-de029654f9cff66d 0 "nth"
-leaf clo-de029654f9cff66d 1 "alength"
-leaf clo-de029654f9cff66d 2 "vs.core/num-add"
-leaf clo-62c9b448f5a50704 0 "nth"
-leaf clo-62c9b448f5a50704 1 "eve.map/write-kv!"
 inline eve.deftype-proto.serialize/shared-domain?
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

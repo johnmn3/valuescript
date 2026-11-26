@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.gcm/tag
 source vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 span sha256:0a68b9a70ef35c285b2020301eda531e91699809597d63ee9c79da2a0a29ecbc 182
-module meta meta.wasm sha256:2297f8a0d56930bd4c2f1443dae07d461ec469b7c1dfc482aa7ef900b29689b1 775 kind=0
-module fn fn.wasm sha256:b83eb4013bb563626dcc7a854358606d359dad162ce616afc7438006ce6b7cb4 6130 kind=1 arity=70
+module meta meta.wasm sha256:c1c6aba3a78067fd5d8b820568f8d869098ed825f5d51a71599242b45c29ce2a 853 kind=0
+module fn fn.wasm sha256:edd77bc2a7b7ac624f78d09b4d43ea4e2e57a9f34789b652495b96aeb52b4d3d 6413 kind=1 arity=70
 leaf meta 0 "eve.net.gcm/tag"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,5 +48,5 @@ leaf fn 20 "eve.net.gcm/R-BLOCK"
 leaf fn 21 "vs.core/num-inc"
 inline eve.net.gcm/ghash
 inline eve.net.gcm/pad16
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/ed25519-sign
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:a03eaa8999016c8e692ae7ce235243a54b0d0f377888bc6743c036c6bc60e9c4 123
-module meta meta.wasm sha256:3e4de651280799af34ad07f1ed598a174c422ba1a40f2fad988213b454adcf65 782 kind=0
-module fn fn.wasm sha256:a13675c4b7cedaab271c6c325e4d4d15830e4f50f93fc468741ee67b6b74f0bd 353 kind=1 arity=66
+module meta meta.wasm sha256:5485c3ce82897feaeda18183116f81feb398832ba4b74c944a0b7ab984dd55e8 860 kind=0
+module fn fn.wasm sha256:0368bbf95faaf8d86810bdad6ec8a3af7ff1a7224fd5e3e9031795144bafa07e 478 kind=1 arity=66
 leaf meta 0 "eve.crypto/ed25519-sign"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -23,5 +23,5 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/sign"
 inline eve.net.portable-crypto/ed25519-sign
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

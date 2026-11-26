@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/cached?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:ce4c0557d4b6f85c9615f455069ca27c29550f3d9c4d62104a2ecc7b4879a2c5 395
-module meta meta.wasm sha256:58c8c1d99b61e7650753132c846bf3110acf2dd4edbe10e21927923c1958c81e 975 kind=0
-module fn fn.wasm sha256:1c6f56f0b214ac782f6af9f0790ef5e7f9b4dea0a2f1b3d67689c77acc4fbf82 786 kind=1 arity=65
+module meta meta.wasm sha256:0f30dc85eb6fa56ba78e40f4450c8c85333fc3ee49232a747133df7f51335626 1053 kind=0
+module fn fn.wasm sha256:e05658020f0939023cf091b55a99472a65465e567e0fe865fcfbc5f3c2e0ddfb 884 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/cached?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 6 "\x02:eve-type"
 leaf fn 7 "vs.core/num-not-equals"
 inline eve.deftype-proto.vocab/host-local?
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -2,8 +2,8 @@ vs-record 1
 name eve.deftype-proto.vocab/interface-sym?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:ea1b1c773f2f5462eea5a664b0ea7384e0f493ec914ead4d578c1c68540e6222 262
-module meta meta.wasm sha256:1549708d3d2ae9b194eed942a3dda12773d7c725a9bae40a1e16d3dc5ab0ae74 828 kind=0
-module fn fn.wasm sha256:081ba81acb767f9b892bcd9e0cc67da3114d794ed0d7f1f6622fcb0aceab1429 659 kind=1 arity=65
+module meta meta.wasm sha256:d25983e1179ee3694b9a99d4fcd6a2974bfa0ea1d59bae9400cf3e2f2104f700 906 kind=0
+module fn fn.wasm sha256:f23f5834d0acfe91f994a05c0ecda4e315ccca1981a7f25d72d03a9096a3189c 757 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/interface-sym?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -27,4 +27,4 @@ leaf fn 3 "clojure.lang."
 leaf fn 4 "vs.core/char-starts-with?"
 leaf fn 5 "java."
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

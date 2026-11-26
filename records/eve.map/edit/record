@@ -2,9 +2,9 @@ vs-record 1
 name eve.map/edit
 source vendor/eve/src/eve/map.cljc
 span sha256:6b0b7ef47ad38dd12352e04ec20735f7e0d6eb37f1763ea00cdea3f02fa96f5c 725
-module meta meta.wasm sha256:fce6c0747b48a30cc28ce774d7ac66e9e571fef7f99cb0dc5f131e2d2f588037 1224 kind=0
-module fn fn.wasm sha256:09defa0ca28f4e53861761d3bcf1189c887621fbef9c5e47a03cc91116463f1a 412 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:a54f271349aea50b95666c44d8761789df09865b581522e6988d94935b013141 4118 kind=1 arity=68
+module meta meta.wasm sha256:c51ea768a63e95fe3af588539eeb03edeca68b1c5d6f5648f33f0a34576fbdfc 1302 kind=0
+module fn fn.wasm sha256:af65502f66b35c5cc8f07b0cedb881ae2417fe515de44cee15fe73cf13efe7d9 572 kind=1 arity=67
+module fn.1 fn.1.wasm sha256:b9eab049a08f85ef717a30b7fe704f7a441929ae93332ae9b7eeaf40f8c7617b 4333 kind=1 arity=68
 leaf meta 0 "eve.map/edit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -58,4 +58,4 @@ leaf fn.1 26 "next"
 inline eve.deftype-proto.alloc/free-owned!
 inline eve.deftype-proto.data/-root-header-off
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

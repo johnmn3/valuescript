@@ -1,9 +1,9 @@
 vs-record 1
 name eve.atom/mmap-min-safe-epoch
 source vendor/eve/src/eve/atom.cljc
-span sha256:2436634ebe2715d8f32f6e9f013d1454a0fa4de2119a13200cbd5a44cb511969 649
-module meta meta.wasm sha256:dbb7bf0472e690423e5cf61bef37690cc3a5ba765dc1fa705b8450efa3d05292 875 kind=0
-module fn fn.wasm sha256:e2d01828e362332f430a4b6c43757e7e96ea1f79954fb9b7999f2ca2a8cf5587 2557 kind=1 arity=65
+span sha256:837a49ebd535f4b6943fb54ae15a08dcac19b65c2dc4c69518a11c2d22f93f5e 1059
+module meta meta.wasm sha256:76c27d7b41639b78349d917c374305ab28dad990ae6de6414a066eda5cdfdf34 953 kind=0
+module fn fn.wasm sha256:beaf768687f2a7754a0ee7e0ca3b26d56b0868afdd5a6dd66db202237d61240f 2657 kind=1 arity=65
 leaf meta 0 "eve.atom/mmap-min-safe-epoch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,8 +45,6 @@ leaf fn 20 "eve.deftype-proto.data/HEARTBEAT_TIMEOUT_MS"
 leaf fn 21 "vs.core/num-gt"
 leaf fn 22 "vs.core/num-inc"
 leaf fn 23 "vs.core/num-min"
-inline eve.atom/heartbeat-stale?
-inline eve.atom/worker-slot-offset
-inline eve.mem/-load-i32
+inline eve.atom/mmap-min-safe-epoch-loop
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

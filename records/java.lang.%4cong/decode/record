@@ -2,13 +2,13 @@ vs-record 1
 name java.lang.Long/decode
 source src/java/lang/Long.vs
 span sha256:38019bf93459b4570bb7a76254bfdffb5f4377ce75b0abf261b8f1fc4c6b6d77 172
-order 1007217
-module fn fn.wasm sha256:c27123d63512f02c3c94026965c6df73ee123a7a567f2ec0f96d21f707a52fd8 514 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:b4c009fe10d23d7a21e5b7247ec2d610de673173748c659d9450bed524ff53f6 612 kind=1 arity=65
 leaf fn 0 "java.lang.Long/pos-hi"
 leaf fn 1 "lookup-value"
 leaf fn 2 "java.lang.Long/pos-lo"
 leaf fn 3 "java.lang.Long/neg-hi"
 leaf fn 4 "java.lang.Long/neg-lo"
 leaf fn 5 "java.lang.Number/decode-integral!"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,8 @@
+vs-record 1
+name clo-11a62f42a2fe9a57
+source src/java/util/Collections.vs
+span sha256:a9bf1bb0bb40c5ce56c53547aab411095c7b9a07da4e9630cee4f0708a63688b 224
+module clo-11a62f42a2fe9a57 clo-11a62f42a2fe9a57.wasm sha256:a9e017b3f7a15d928c1dbb61651a1ecc6df0e244d62ee2428901c29b35d860b8 465 kind=1 cid=clo-11a62f42a2fe9a57 capc=0 argc=2 arity=66
+leaf clo-11a62f42a2fe9a57 0 "compare"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

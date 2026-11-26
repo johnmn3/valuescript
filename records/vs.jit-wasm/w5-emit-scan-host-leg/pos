@@ -1,11 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 28 2 45 vs.jit-wasm/call-arg
-b0+56 2 2 3 2 50 vs.jit-wasm/w6-emit-host-operand
-b0+72 0 0 0 0 0
-b0+73 2 -14 40 -14 72 vs.jit-wasm/call-arg
-b0+118 2 3 3 3 50 vs.jit-wasm/w6-emit-host-operand
-b0+134 0 0 0 0 0
-b0+135 2 4 21 4 34
+b0+56 2 -184 7 -184 30
+b0+73 2 3 28 3 45 vs.jit-wasm/call-arg
+b0+118 2 -184 7 -184 30
+b0+135 2 -4 28 -4 45 vs.jit-wasm/call-arg
 b0+141 2 4 3 4 46 vs.jit-wasm/w5-emit-dcall
 b0+162 0 0 0 0 0

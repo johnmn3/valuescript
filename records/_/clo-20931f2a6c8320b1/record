@@ -1,0 +1,10 @@
+vs-record 1
+name clo-20931f2a6c8320b1
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-20931f2a6c8320b1 clo-20931f2a6c8320b1.wasm sha256:9cffeb6963dbffd734b284703ed3f4cd9df741de527b15112ecf071a917c6ca4 541 kind=1 cid=clo-20931f2a6c8320b1 capc=2 argc=1 arity=67
+leaf clo-20931f2a6c8320b1 0 "-chunk-bytes"
+leaf clo-20931f2a6c8320b1 1 "get"
+leaf clo-20931f2a6c8320b1 2 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

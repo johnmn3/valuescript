@@ -1,0 +1,13 @@
+vs-record 1
+name clo-5ef66ced1357cae0
+source src/java/nio/charset/Charset.vs
+span sha256:b0b7e68b3adbde22f0999c7eb8719bf461197aa69cd18219fe4740122c18b0f7 1364
+module clo-5ef66ced1357cae0 clo-5ef66ced1357cae0.wasm sha256:089f37d9e946ecd82099e37379e1f1ececdaa49a6f80ceb4917276139af05c5d 748 kind=1 cid=clo-5ef66ced1357cae0 capc=1 argc=1 arity=66
+leaf clo-5ef66ced1357cae0 0 "vs.core/rt-map?"
+leaf clo-5ef66ced1357cae0 1 "\x02:vs-type"
+leaf clo-5ef66ced1357cae0 2 "get"
+leaf clo-5ef66ced1357cae0 3 "charCodeAt"
+leaf clo-5ef66ced1357cae0 4 "vs.interop/invoke"
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

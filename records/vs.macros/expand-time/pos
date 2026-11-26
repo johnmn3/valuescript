@@ -5,6 +5,12 @@ b0+33 2 2 3 5 38 vs.macros/-list2
 b0+35 2 3 13 3 25 vs.macros/-sym
 b0+45 2 3 5 5 37 vs.macros/-list3
 b0+47 2 4 32 4 39 vs.macros/-vec0
+b0+237 2 -5 11 -5 74 vs.macros/-list2
+b0+416 2 4 32 4 39 vs.macros/-vec0
 b0+424 2 3 5 5 37 vs.macros/-list3
+b0+450 2 -32 68 -32 75 vs.macros/-make-list
+b0+456 2 3 5 5 37 vs.macros/-list3
+b0+545 2 -2 3 -2 93 vs.macros/-list3
+b0+551 2 3 5 5 37 vs.macros/-list3
 b0+821 2 2 3 5 38 vs.macros/-list2
 b0+1212 0 0 0 0 0

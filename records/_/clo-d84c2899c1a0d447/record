@@ -1,0 +1,17 @@
+vs-record 1
+name clo-d84c2899c1a0d447
+source vendor/eve/adapters/crypto/portable/src/eve/net/ed25519.cljc
+span sha256:a948849d926a91f8adae5f24c77bfd67a6deac091f1c3a41363c60574974d217 757
+module clo-d84c2899c1a0d447 clo-d84c2899c1a0d447.wasm sha256:1abdb26866382f9556967c17ee3343c020baaa3e2f337200fcba7b31ba0fa22c 1050 kind=1 cid=clo-d84c2899c1a0d447 capc=0 argc=2 arity=66
+leaf clo-d84c2899c1a0d447 0 "vs.core/rt-lng-bits"
+leaf clo-d84c2899c1a0d447 1 "nth"
+leaf clo-d84c2899c1a0d447 2 "eve.net.ed25519/P"
+leaf clo-d84c2899c1a0d447 3 "lookup-value"
+leaf clo-d84c2899c1a0d447 4 "vs.core/num-sub"
+leaf clo-d84c2899c1a0d447 5 "vs.core/num-mod"
+leaf clo-d84c2899c1a0d447 6 "vs.core/num-quot"
+leaf clo-d84c2899c1a0d447 7 "vs.core/num-inc"
+leaf clo-d84c2899c1a0d447 8 "conj"
+leaf clo-d84c2899c1a0d447 9 "eve.net.ed25519/select"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

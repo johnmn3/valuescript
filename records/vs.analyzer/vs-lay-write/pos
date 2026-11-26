@@ -34,8 +34,6 @@ b0+590 2 7 7 7 35 or
 b0+671 2 4 5 10 60 cond
 b0+673 2 7 59 7 81
 b0+681 2 7 36 7 82 vs.analyzer/vs-acc-call
-b0+683 2 -35 32 -35 45
-b0+691 2 7 36 7 82 vs.analyzer/vs-acc-call
 b0+717 2 4 5 10 60 cond
 b0+718 2 8 7 8 18
 b0+806 2 4 5 10 60 cond

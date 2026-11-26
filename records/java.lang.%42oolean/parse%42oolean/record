@@ -2,11 +2,11 @@ vs-record 1
 name java.lang.Boolean/parseBoolean
 source src/java/lang/Boolean.vs
 span sha256:4942ca62672c973b31b9eae43e72a47863e7f802821566a51e9c4e832e70573d 173
-order 1007269
-module fn fn.wasm sha256:a94812ce73c6b313330ad7db3a51fe72af1b33af6403909ffc61ee97c6a23ef3 501 kind=1 arity=65
+order 1000000
+module fn fn.wasm sha256:8dd7e06f638a5d47fdea706955df05c8242c078250d9055f98a9163e59805cf3 600 kind=1 arity=65
 leaf fn 0 "string?"
 leaf fn 1 "clojure.string/lower-case"
 leaf fn 2 "true"
 leaf fn 3 "values-equal"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

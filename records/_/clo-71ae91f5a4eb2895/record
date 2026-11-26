@@ -1,0 +1,7 @@
+vs-record 1
+name clo-71ae91f5a4eb2895
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:45891ebb03a5d903671d05fd83ee29d646dce9ea94bc2cdefb58e02fdbcbca1a 8015
+module clo-71ae91f5a4eb2895 clo-71ae91f5a4eb2895.wasm sha256:384134012b6f84a43ef03fbbe0d8b914224715bcb0a63ab7b982738539cc9d72 519 kind=1 cid=clo-71ae91f5a4eb2895 capc=2 argc=1 arity=67
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

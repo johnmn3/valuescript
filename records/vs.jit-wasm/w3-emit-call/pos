@@ -2,14 +2,12 @@
 vs-pos 1 relative
 b0+11 2 2 14 2 35 vs.jit-wasm/call-core-name
 b0+17 2 2 3 23 25
-b0+19 2 3 14 3 33 vs.jit-wasm/ir-call-argc
+b0+19 2 -1 12 -1 22 vs.jit-wasm/ir-call-argc
 b0+180 2 2 3 23 25
 b0+182 2 5 12 5 22
 b0+192 2 5 7 5 40 and
-b0+194 2 -2 7 -2 77 and
 b0+278 2 5 23 5 39
-b0+286 2 -2 7 -2 77 and
-b0+290 2 5 7 5 40 and
+b0+286 2 5 7 5 40 and
 b0+370 2 4 5 23 24 cond
 b0+372 2 5 41 5 69
 b0+386 2 4 5 23 24 cond

@@ -1,12 +1,11 @@
 vs-record 1
 name clo-9c8ab1b986e95baf
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
-span sha256:ff8c1a1372d950370dde9ad4cfff4ae7e0687b15b3348834cd483f8bae2b97f1 1311
-order 1010828
-module clo-9c8ab1b986e95baf clo-9c8ab1b986e95baf.wasm sha256:2705833b8cba624c86d4c442080eb473ef88c5c791295925e6848ca53f4507e7 415 kind=1 cid=clo-9c8ab1b986e95baf capc=0 argc=1 arity=65
+span sha256:d24d19debc9f04f57318aa7a2ae083a0ede64ff7e7f6b4313e1ba093b3308fd5 1320
+module clo-9c8ab1b986e95baf clo-9c8ab1b986e95baf.wasm sha256:50503e2f745aaedd5dc7c8c590405ce7e88b2496ce90291e61dde5f91fbbec04 513 kind=1 cid=clo-9c8ab1b986e95baf capc=0 argc=1 arity=65
 leaf clo-9c8ab1b986e95baf 0 "\x01equals"
 leaf clo-9c8ab1b986e95baf 1 "\x02:name"
 leaf clo-9c8ab1b986e95baf 2 "get"
 leaf clo-9c8ab1b986e95baf 3 "vs.core/num-equals"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

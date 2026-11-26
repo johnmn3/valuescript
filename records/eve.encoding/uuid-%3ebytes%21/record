@@ -2,8 +2,8 @@ vs-record 1
 name eve.encoding/uuid->bytes!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:b5b0e579a908a14eb4d7b50c98a3462060a7fa04f559cb9170b75a646f46569c 211
-module meta meta.wasm sha256:d2f85f3c5527568bed0e7c076cf5018e72451c8b4d3fd3c4b3a5fd9ce4399275 680 kind=0
-module fn fn.wasm sha256:282bbca063b30848b5ac67cc092f1bc66a93fcd7a42d57cfd5cd1f5bf80f852c 2090 kind=1 arity=67
+module meta meta.wasm sha256:9140568eb6732dd7cc48ec0c0b61104ca4032733e695d0c65a4777e5f5c1ae83 759 kind=0
+module fn fn.wasm sha256:ac0e4aa83c5341292dd398b1446948e684f286f966923b569be5cf3d26169f27 2249 kind=1 arity=67
 leaf meta 0 "eve.encoding/uuid->bytes!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,5 +34,5 @@ leaf fn 11 "vs.core/num-inc"
 leaf fn 12 "vs.core/num-ubyte"
 leaf fn 13 "aset"
 inline eve.encoding/nibble
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

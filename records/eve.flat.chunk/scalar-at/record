@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.chunk/scalar-at
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:1102e0b11446d5ef143abcd1f987a13d673199c27be9630e91f3d1a5529093f1 483
-module meta meta.wasm sha256:693981882c7d6fbdb54cb9bcda6f3e76877ba5e5071d54c0bc9002a62dcb3bee 813 kind=0
-module fn fn.wasm sha256:602cce3424d0c96f70a46a8c865c3502320de2555da593b74301524e2368765d 5656 kind=1 arity=66
+module meta meta.wasm sha256:ff20d57b4654ce23283b572b47edcb3a2aaa59c49d163cfc38bbaea3a40ad8cb 891 kind=0
+module fn fn.wasm sha256:330b38c5a5e71a0a6bc1c7ec78e74427318ff617a8c4bf39cada456936888730 7509 kind=1 arity=66
 leaf meta 0 "eve.flat.chunk/scalar-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,30 +22,32 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-int"
-leaf fn 2 "aget"
-leaf fn 3 "vs.core/num-long"
-leaf fn 4 "vs.core/num-ulong"
-leaf fn 5 "=="
-leaf fn 6 "vs.core/num-inc"
-leaf fn 7 "eve.flat-io/varint"
-leaf fn 8 "nth"
-leaf fn 9 "eve.flat-io/chunk-bytes"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "byte-array"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "aset"
-leaf fn 15 "vs.core/rt-drop-own"
-leaf fn 16 "eve.flat.chunk/scalar-len"
-leaf fn 17 "eve.flat.chunk/MAGIC"
-leaf fn 18 "lookup-value"
-leaf fn 19 "eve.codec/eve-bytes->value"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-int"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/num-ulong"
+leaf fn 6 "=="
+leaf fn 7 "vs.core/num-inc"
+leaf fn 8 "eve.flat-io/varint"
+leaf fn 9 "nth"
+leaf fn 10 "eve.flat-io/chunk-bytes"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "byte-array"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-double"
+leaf fn 16 "aset"
+leaf fn 17 "vs.core/rt-drop-own"
+leaf fn 18 "eve.flat.chunk/scalar-len"
+leaf fn 19 "eve.flat.chunk/MAGIC"
+leaf fn 20 "lookup-value"
+leaf fn 21 "eve.codec/eve-bytes->value"
 inline eve.codec/decode
 inline eve.encoding/arraycopy
 inline eve.encoding/make-bytes
 inline eve.flat-io/u8
 inline eve.flat.chunk/bytes-range
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

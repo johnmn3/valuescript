@@ -1,15 +1,10 @@
 vs-record 1
 name clo-8334c0aba5716f59
 source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:9f2aa21ca5d5343809932c300754ed700aad68c8a806f0546b9f2b409d61209a 22933
-order 1011060
-module clo-8334c0aba5716f59 clo-8334c0aba5716f59.wasm sha256:928bc7d48ab0512d87604edefdc51c4c42c56ad829173f5fb08f2850656a5f79 407 kind=1 cid=clo-8334c0aba5716f59 capc=0 argc=1 arity=65
-module clo-8334c0aba5716f59.1 clo-8334c0aba5716f59.1.wasm sha256:928bc7d48ab0512d87604edefdc51c4c42c56ad829173f5fb08f2850656a5f79 407 kind=1 cid=clo-8334c0aba5716f59 capc=0 argc=1 arity=65
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-8334c0aba5716f59 clo-8334c0aba5716f59.wasm sha256:c7bae4811cc5cdfc371de3efba8a1af653e6ab18aa8381cc08216a2ac085d0a7 505 kind=1 cid=clo-8334c0aba5716f59 capc=0 argc=1 arity=65
 leaf clo-8334c0aba5716f59 0 "clojure.lang.MapEntry"
 leaf clo-8334c0aba5716f59 1 "nth"
 leaf clo-8334c0aba5716f59 2 "vs.interop/construct"
-leaf clo-8334c0aba5716f59.1 0 "clojure.lang.MapEntry"
-leaf clo-8334c0aba5716f59.1 1 "nth"
-leaf clo-8334c0aba5716f59.1 2 "vs.interop/construct"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

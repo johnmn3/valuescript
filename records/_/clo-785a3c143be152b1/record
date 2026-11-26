@@ -1,0 +1,10 @@
+vs-record 1
+name clo-785a3c143be152b1
+source vendor/eve/src/eve/atom.cljc
+span sha256:c9b1d8108c5aec658b1017cf3ec0fceaa9b632da06a5697f9cf205fa6f5cade9 880
+module clo-785a3c143be152b1 clo-785a3c143be152b1.wasm sha256:471e6d45cfc81a5c044b30fb6a2604c26a3529706a3670498f05376ab1946c3e 693 kind=1 cid=clo-785a3c143be152b1 capc=4 argc=0 arity=68
+leaf clo-785a3c143be152b1 0 "clo-c456e5dd7eefe12f"
+leaf clo-785a3c143be152b1 1 "swap!"
+leaf clo-785a3c143be152b1 2 "eve.atom/slot-pin!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

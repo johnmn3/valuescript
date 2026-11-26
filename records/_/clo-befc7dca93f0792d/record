@@ -1,0 +1,14 @@
+vs-record 1
+name clo-befc7dca93f0792d
+source vendor/eve/src/eve/list.cljc
+span sha256:dd9398c863fa97b2ba38669ea4d8acf36fea0e886f8643302d6843d9318c3f8f 3537
+module clo-befc7dca93f0792d clo-befc7dca93f0792d.wasm sha256:10953f86826aa34270521c2015c755cb26343e5a1ff4205877dac86ea36cf84d 661 kind=1 cid=clo-befc7dca93f0792d capc=0 argc=1 arity=65
+leaf clo-befc7dca93f0792d 0 "\x02:sio__"
+leaf clo-befc7dca93f0792d 1 "vs.core/prog-h-raw-get"
+leaf clo-befc7dca93f0792d 2 "\x02:offset__"
+leaf clo-befc7dca93f0792d 3 "eve.deftype-proto.alloc/node-i32"
+leaf clo-befc7dca93f0792d 4 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-befc7dca93f0792d 5 "lookup-value"
+leaf clo-befc7dca93f0792d 6 "eve.list/make-list"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

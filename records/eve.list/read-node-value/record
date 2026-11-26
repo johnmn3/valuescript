@@ -2,8 +2,8 @@ vs-record 1
 name eve.list/read-node-value
 source vendor/eve/src/eve/list.cljc
 span sha256:fbec399789b606ff196c1d6c9e5dfc83ca183babac877ec2089fdf7e7a68f658 260
-module meta meta.wasm sha256:21f985855a6e15480d760af4abbf7cf2ce20be2edac36d18c1e60c7b56b3972c 772 kind=0
-module fn fn.wasm sha256:57050dbc4e7eea7c05a85d1234fc764f5d74c4e04967c748f332c329cd6c2dd7 6142 kind=1 arity=66
+module meta meta.wasm sha256:9e9c888154511a37e83a1808c3f98913b51c8b0a96c721a5755b47dc81d46a0c 850 kind=0
+module fn fn.wasm sha256:68c7276222ec136f1265caa2759339135064aef627050b804e15809d2dce1298 6267 kind=1 arity=66
 leaf meta 0 "eve.list/read-node-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,4 +46,4 @@ inline eve.list/deserialize-element-bytes
 inline eve.slab-io/read-bytes
 inline eve.slab-io/read-i32
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

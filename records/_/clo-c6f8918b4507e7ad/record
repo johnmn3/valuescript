@@ -1,0 +1,13 @@
+vs-record 1
+name clo-c6f8918b4507e7ad
+source src/java/util/AbstractSet.vs
+span sha256:67851be58e7f0219f1129dd6152bf3ec62ed42ee56cf75e8fb5d770dff31d2a2 1563
+module clo-c6f8918b4507e7ad clo-c6f8918b4507e7ad.wasm sha256:17c5aba8bb60f9564cf2b56f260bc137622ef15fb325d55907263cc0084042ba 986 kind=1 cid=clo-c6f8918b4507e7ad capc=2 argc=2 arity=68
+leaf clo-c6f8918b4507e7ad 0 "fn?"
+leaf clo-c6f8918b4507e7ad 1 "test"
+leaf clo-c6f8918b4507e7ad 2 "vs.interop/invoke"
+leaf clo-c6f8918b4507e7ad 3 "boolean"
+leaf clo-c6f8918b4507e7ad 4 "true?"
+leaf clo-c6f8918b4507e7ad 5 "java.util.AbstractSet/-remove!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

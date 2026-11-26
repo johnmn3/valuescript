@@ -2,9 +2,9 @@ vs-record 1
 name java.lang.String/valueOf
 source src/java/lang/String.vs
 span sha256:929f1c0935a60d42b8dcc0dd1cc71be5665344fceb23d346fac4f0b5d4e9ec83 291
-order 1007535
-module fn fn.wasm sha256:68bff5e5b6192ad1b7a6003f49fb80aba0646ec28b4b22a4ca1bff17b8447a71 2678 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:b222b04501754df4c720902139fa00d8d58798ffda0db8a7227921f923bed96e 1783 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:176fa6021ed3b461460ea6aed77f4321c791619940f7a8d76a3ee4b17860dd1e 2776 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:a6ede3e7eb4ae16f95844b818436511f1fcfa615b3268ff08119e143c4d4aedd 1942 kind=1 arity=67
 leaf fn 0 "vector?"
 leaf fn 1 "char?"
 leaf fn 2 "lookup-value"
@@ -49,5 +49,5 @@ leaf fn.1 12 "conj"
 leaf fn.1 13 "vs.core/rt-supersede"
 leaf fn.1 14 "map"
 leaf fn.1 15 "apply"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

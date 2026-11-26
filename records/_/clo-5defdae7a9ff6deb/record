@@ -1,0 +1,21 @@
+vs-record 1
+name clo-5defdae7a9ff6deb
+source vendor/eve/src/eve/guard.clj
+span sha256:6a550c752d173a7439d80d8dfc69c54b21a5bfe62f3fd027bb7f730aa9604776 795
+module clo-5defdae7a9ff6deb clo-5defdae7a9ff6deb.wasm sha256:2ab4a93e3e16d6a447d0aa7d8453c68f572cfd0f1edad6b2237e5d12e433f569 1016 kind=1 cid=clo-5defdae7a9ff6deb capc=1 argc=0 arity=65
+leaf clo-5defdae7a9ff6deb 0 "\x02:cell"
+leaf clo-5defdae7a9ff6deb 1 "get"
+leaf clo-5defdae7a9ff6deb 2 "\x02:vs-lay--536323654"
+leaf clo-5defdae7a9ff6deb 3 "vs.core/rt-slot-ref"
+leaf clo-5defdae7a9ff6deb 4 "\x02:open?"
+leaf clo-5defdae7a9ff6deb 5 "vs.core/rt-field"
+leaf clo-5defdae7a9ff6deb 6 "vreset!"
+leaf clo-5defdae7a9ff6deb 7 "\x02:held"
+leaf clo-5defdae7a9ff6deb 8 "deref"
+leaf clo-5defdae7a9ff6deb 9 "rseq"
+leaf clo-5defdae7a9ff6deb 10 "seq"
+leaf clo-5defdae7a9ff6deb 11 "first"
+leaf clo-5defdae7a9ff6deb 12 "nth"
+leaf clo-5defdae7a9ff6deb 13 "next"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

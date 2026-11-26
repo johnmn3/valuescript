@@ -2,8 +2,8 @@ vs-record 1
 name eve.process/identity-hash
 source vendor/eve/adapters/process/vs/src/eve/process.vs
 span sha256:4cd37d52769bc663d358b87b54cdcc1d5b7f70749b93b8425e5c24b3d992470e 455
-module meta meta.wasm sha256:f2ddd7edb7381e36329b6a5c6502cd30d99511508e65b9c8fc59cdb568511c05 852 kind=0
-module fn fn.wasm sha256:815c6839712b2da7e108f2722351e0dc3aa8b28e7068d504b839e222101d1596 346 kind=1 arity=65
+module meta meta.wasm sha256:c301cf986ad48cd2ae70731720e812fa1e6460bf801d042e84bce4eaaf62c286 930 kind=0
+module fn fn.wasm sha256:b385eca614daf8ea1860b39c13c97e349a68c4d520fabd3d43d872f0b4fe7715 444 kind=1 arity=65
 leaf meta 0 "eve.process/identity-hash"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,5 +21,5 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/rt-addr"
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

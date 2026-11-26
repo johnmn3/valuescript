@@ -1,36 +1,37 @@
 == fn
 vs-pos 1 relative
+b0+9 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+118 2 3 3 3 54
 b0+120 2 3 37 3 53 vs.jit-wasm/w6k-scratch
 b0+160 2 3 3 3 54
-b0+211 0 0 0 0 0
+b0+211 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+212 2 4 3 4 35
-b0+218 0 0 0 0 0
+b0+218 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+219 2 5 3 5 41
-b0+225 0 0 0 0 0
+b0+225 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+226 2 6 3 6 40
-b0+236 0 0 0 0 0
+b0+236 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+237 2 7 3 7 44
-b0+243 0 0 0 0 0
+b0+243 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+375 2 9 3 9 41
-b0+381 0 0 0 0 0
+b0+381 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+382 2 10 3 10 40
-b0+392 0 0 0 0 0
+b0+392 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+393 2 11 3 11 44
-b0+399 0 0 0 0 0
+b0+399 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+531 2 13 3 13 41
-b0+537 0 0 0 0 0
+b0+537 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+538 2 14 3 14 54
 b0+540 2 14 37 14 53 vs.jit-wasm/w6k-scratch
 b0+580 2 14 3 14 54
-b0+631 0 0 0 0 0
+b0+631 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+632 2 15 3 15 44
-b0+638 0 0 0 0 0
+b0+638 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+639 2 16 3 16 40
-b0+649 0 0 0 0 0
+b0+649 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+650 2 17 3 17 43
-b0+656 0 0 0 0 0
+b0+656 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+657 2 18 3 18 43
-b0+663 0 0 0 0 0
+b0+663 2 -6 37 -6 53 vs.jit-wasm/w6k-scratch
 b0+664 2 19 3 19 43
 b0+670 0 0 0 0 0

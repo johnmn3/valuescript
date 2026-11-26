@@ -1,0 +1,10 @@
+vs-record 1
+name clo-aea1fb2ac40fe094
+source src/java/util/Collections.vs
+span sha256:725e33e12dd48e1ba1f28f363350fa4e8f043b35af6d1e29b3847f36e423e948 452
+module clo-aea1fb2ac40fe094 clo-aea1fb2ac40fe094.wasm sha256:aa37ee1ec1d6e7c58134c99dc2dd31f524c7c634bbf8b4bb6cb870bda4214632 630 kind=1 cid=clo-aea1fb2ac40fe094 capc=1 argc=2 arity=67
+leaf clo-aea1fb2ac40fe094 0 "add"
+leaf clo-aea1fb2ac40fe094 1 "vs.interop/invoke"
+leaf clo-aea1fb2ac40fe094 2 "true?"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

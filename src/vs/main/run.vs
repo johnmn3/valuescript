@@ -158,47 +158,177 @@
 
 ;; ── run_program ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
+;; ── run cache (vs/run-fast, vs/run, vs/run-mesh) ───────────────────────────────────────────────────────────────────
+
+(defn- run-cache-on? [ctx]
+  (and (not= "0" (env ctx "VS_RUN_CACHE")) (not= "0" (env ctx "VS_COMPILE_CACHE"))))
+
+(def ^:private run-cache-env-keys
+  ["VS_SOURCE_DIR" "VS_LIB_ROOTS" "VS_REPL" "VS_LINK_CORE" "VS_SOURCEMAP" "VS_UNI_FRAME"
+   "VS_UNRESOLVED" "VS_COMPILE_WINDOW_BYTES" "VS_COMPILE_WINDOW_SLICE" "VS_EVE_STREAM"
+   "VS_EVE_STREAM_USE" "VS_LIB_STREAM" "VS_CLI_SESSION_IMAGE" "VS_FRONT" "VALUESCRIPT_PATH"
+   "VS_CORE_WASM" "VS_RUN_ENGINE"])
+
+(defn- run-switches-base [ctx extra]
+  (str (str/join (map (fn [n] (str " " n "=" (or (env ctx n) ""))) (concat b/guest-switches run-cache-env-keys)))
+       extra))
+
+(defn- run-switches-current [ctx abs extra]
+  (str (run-switches-base ctx extra)
+       (when (b/session-route? ctx abs) (str " session-image=" (b/session-image-id ctx)))))
+
+(defn- run-switches-match? [ctx saved extra]
+  (let [base (run-switches-base ctx extra)
+        want (if (str/includes? saved " session-image=")
+               (str base " session-image=" (b/session-image-id ctx))
+               base)]
+    (= saved want)))
+
+(defn- run-fast-key [ctx abs]
+  (str (str/replace (:vsroot ctx) #"/" "%") "@@" (str/replace abs #"/" "%")))
+
+(defn- run-paths-stats [ctx abs]
+  (let [ps (vec (distinct (filter (fn [p] (and p (fs/file? p)))
+                                  (concat [abs (b/artifact ctx) (b/core ctx) (b/core-modules-file ctx)]
+                                          (when-let [f (env ctx "VS_FRONT")] [f])
+                                          (when (b/repl-mode? ctx abs)
+                                            (let [e (str (:vsroot ctx) "/src/vs/repl/embed.vs")]
+                                              (conj (c/lib-chain ctx e) e)))
+                                          (c/lib-chain ctx abs)))))
+        ss (mapv (fn [p] (or (fs/stat-sig p) "-")) ps)]
+    [ps ss]))
+
+(defn- run-stats-hit? [d]
+  (when-let [pt (fs/read-text (str d "/paths"))]
+    (when-let [st (fs/read-text (str d "/stats"))]
+      (let [ps (rd/source-lines pt)
+            ss (rd/source-lines st)]
+        (and (seq ps)
+             (= (count ps) (count ss))
+             (every? (fn [[p s]] (= (fs/stat-sig p) s)) (map vector ps ss)))))))
+
+(defn- trim-cache-dir! [root]
+  (let [es (remove (fn [nm] (str/starts-with? nm ".")) (or (fs/list-names root) []))]
+    (when (> (count es) 80)
+      (doseq [e (drop 64 (sort-by (fn [e] (- (or (fs/mtime (str root "/" e)) 0))) es))]
+        (fs/rm-rf (str root "/" e))))))
+
+(defn- run-module-exec [ctx file module args capture]
+  ;; THE RUN ENGINE: the interpreter tier with promotion (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET)
+  (let [opts (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")])
+        argv (b/program-argv ctx opts module args "interp")
+        _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
+        r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
+    (if (and (= 70 (:exit r)) (not= (first argv) (b/aot ctx)))
+      (let [nav (vec (concat [(b/aot ctx)] opts [module] args))]
+        (b/native-build! ctx module)
+        (let [r2 (h/proc-run nav {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
+          {:exit (:exit r2) :out (or (:out r2) "")}))
+      {:exit (:exit r) :out (or (:out r) "")})))
+
+(defn- run-cache-emit-unres! [ctx n]
+  (when (pos? n)
+    (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)"))))
+
+(defn- run-fast-hit [ctx abs]
+  (when (run-cache-on? ctx)
+    (let [d (str (b/cache-home ctx) "/vs/run-fast/" (run-fast-key ctx abs))]
+      (when (and (fs/file? (str d "/out.wasm"))
+                 (when-let [sw (fs/read-text (str d "/switches"))]
+                   (run-switches-match? ctx sw ""))
+                 (run-stats-hit? d))
+        {:module (str d "/out.wasm")
+         :unres (or (parse-long (str/trim (or (fs/read-text (str d "/out.unres")) "0"))) 0)}))))
+
+(defn- run-fast-put! [ctx abs module names unres]
+  (when (and (run-cache-on? ctx) (fs/file? module))
+    (let [root (str (b/cache-home ctx) "/vs/run-fast")
+          k (run-fast-key ctx abs)
+          tmp (str root "/.tmp." k "." (fs/unique))
+          dst (str root "/" k)
+          [ps ss] (run-paths-stats ctx abs)
+          sw (run-switches-current ctx abs "")]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file module (str tmp "/out.wasm"))
+                 (or (not (fs/file? names)) (fs/copy-file names (str tmp "/out.names")))
+                 (fs/write-file (str tmp "/out.unres") (str unres "\n"))
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
+                 (fs/write-file (str tmp "/switches") sw))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
+(defn- run-sha-get [ctx key]
+  (when (and (run-cache-on? ctx) key)
+    (let [d (str (b/cache-home ctx) "/vs/run/" key)]
+      (when (fs/file? (str d "/out.wasm"))
+        {:module (str d "/out.wasm")
+         :unres (or (parse-long (str/trim (or (fs/read-text (str d "/out.unres")) "0"))) 0)}))))
+
+(defn- run-sha-put! [ctx key module names unres]
+  (when (and (run-cache-on? ctx) key (fs/file? module))
+    (let [root (str (b/cache-home ctx) "/vs/run")
+          tmp (str root "/.tmp." key "." (fs/unique))
+          dst (str root "/" key)]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file module (str tmp "/out.wasm"))
+                 (or (not (fs/file? names)) (fs/copy-file names (str tmp "/out.names")))
+                 (fs/write-file (str tmp "/out.unres") (str unres "\n")))
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
 (defn run-program
-  "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`): a scratch copy of `file` (eval: of its
-   eval_source) compiled and linked (compile_here, the receipts kept, shown only on a failure), then run on the native
-   engine with the working directory preopened at / and `args` as its arguments; stdin and stderr the front's, stdout
-   the front's or (`capture`) captured. {:exit n :out s}."
+  "run_program: the CLI's `run` (and with `mode` :eval its `eval` / `-e`): uses the native run cache when warm
+   (vs/run-fast by stat signature for :run, vs/run by compile-cache-key SHA-256 otherwise); on a miss, compiles a
+   scratch copy (compile_here) and caches the module, then runs it on the native engine with `/` preopened."
   [ctx file mode args capture]
   (let [ctx (b/table-ctx ctx)
         _ (b/check-env* ctx)
-        base (let [bn (fs/basename file)] (if (str/ends-with? bn ".vs") bn (str bn ".vs")))
-        stem (.slice base 0 (- (.-length base) 3))
-        tmp (or (fs/temp-dir (b/tmpdir ctx) "vs-run") (die "run: no scratch directory" 1))
-        src (str tmp "/" base)
-        text (or (fs/read-text (b/path ctx file)) "")]
-    (try
-      (when-not (fs/write-file src (if (= mode :eval) (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")) text))
-        (die (if (= mode :eval) (str "eval: cannot write the program into " tmp) (str "run: cannot copy " file " into " tmp)) 1))
-      (let [ctx (-> ctx
-                    (assoc-in [:env "VS_SOURCE_DIR"] (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file))))
-                    (assoc-in [:env "VS_RUN_COPY"] src))
-            cout (atom "") cerr (atom "")
-            rc (try (b/compile-here (assoc ctx :sink-out cout :sink-err cerr) src)
-                    (catch :default e
-                      (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))]
-        (cond
-          (or (not= rc 0) (not (fs/file? (str tmp "/" stem ".wasm"))))
-          (do (b/err! ctx @cerr)
-              (when (= rc 0)
-                (die (str "run: the compile completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
-              {:exit rc :out ""})
-          :else
-          (let [n (count (filter (fn [l] (str/starts-with? l "unresolved callee ")) (rd/source-lines @cerr)))]
-            (when (pos? n)
-              (b/errln! ctx (str "unresolved callees: " n " (VS_UNRESOLVED=strict to refuse; `vs compile <file>` lists them)")))
-            (let [module (str tmp "/" stem ".wasm")
-                  ;; THE RUN ENGINE: the interpreter tier with promotion (b/run-engine's measurements, 2026-11-24 4:18–4:25 AM ET)
-                  argv (b/program-argv ctx (concat (b/repl-source-args ctx file) ["--dir" (str (:pwd ctx) "::/")]) module args "interp")
-                  _ (when (= (first argv) (b/aot ctx)) (b/native-build! ctx module))
-                  r (h/proc-run argv {:in :inherit :out (if capture :capture :inherit) :err :inherit})]
-              {:exit (:exit r) :out (or (:out r) "")}))))
-      (finally (fs/rm-rf tmp)))))
-
+        abs (fs/abs-file (:pwd ctx) file)
+        sdir (or (env ctx "VS_SOURCE_DIR") (fs/cd-pwd (:pwd ctx) (fs/dirname file)))
+        cctx (assoc-in ctx [:env "VS_SOURCE_DIR"] sdir)]
+    (if-let [hit (when (= mode :run) (run-fast-hit cctx abs))]
+      (do (run-cache-emit-unres! ctx (:unres hit))
+          (run-module-exec ctx file (:module hit) args capture))
+      (let [base (let [bn (fs/basename file)] (if (str/ends-with? bn ".vs") bn (str bn ".vs")))
+            stem (.slice base 0 (- (.-length base) 3))
+            tmp (or (fs/temp-dir (b/tmpdir ctx) "vs-run") (die "run: no scratch directory" 1))
+            src (str tmp "/" base)
+            text (or (fs/read-text (b/path ctx file)) "")]
+        (try
+          (when-not (fs/write-file src (if (= mode :eval) (eval-source text (or (fs/read-text (str (:vsroot ctx) "/scripts/eval-render.vs")) "")) text))
+            (die (if (= mode :eval) (str "eval: cannot write the program into " tmp) (str "run: cannot copy " file " into " tmp)) 1))
+          (let [skey (when (run-cache-on? cctx)
+                       (b/compile-cache-key cctx src {:run true :smap (not= "0" (env cctx "VS_SOURCEMAP"))} base))]
+            (if-let [hit (run-sha-get cctx skey)]
+              (do (when (= mode :run)
+                    (let [hdir (str (b/cache-home cctx) "/vs/run/" skey)]
+                      (run-fast-put! cctx abs (:module hit) (str hdir "/out.names") (:unres hit))))
+                  (run-cache-emit-unres! ctx (:unres hit))
+                  (run-module-exec ctx file (:module hit) args capture))
+              (let [kctx (assoc-in cctx [:env "VS_RUN_COPY"] src)
+                    cout (atom "") cerr (atom "")
+                    rc (try (b/compile-here (assoc kctx :sink-out cout :sink-err cerr) src)
+                            (catch :default e
+                              (if-let [x (:vs.main/exit (ex-data e))] (do (swap! cerr str (ex-message e) "\n") x) (throw e))))]
+                (cond
+                  (or (not= rc 0) (not (fs/file? (str tmp "/" stem ".wasm"))))
+                  (do (b/err! ctx @cerr)
+                      (when (= rc 0)
+                        (die (str "run: the compile completed (rc 0) but wrote no " stem ".wasm — the compile contract (scripts/vs-wasm-leg --help) is unmet by this artifact") 65))
+                      {:exit rc :out ""})
+                  :else
+                  (let [n (count (filter (fn [l] (str/starts-with? l "unresolved callee ")) (rd/source-lines @cerr)))
+                        module (str tmp "/" stem ".wasm")
+                        names (str tmp "/" stem ".names")]
+                    (run-sha-put! cctx skey module names n)
+                    (when (= mode :run) (run-fast-put! cctx abs module names n))
+                    (run-cache-emit-unres! ctx n)
+                    (run-module-exec ctx file module args capture))))))
+          (finally (fs/rm-rf tmp)))))))
 (defn run-eval-file-bb
   "run_eval_file_bb: `-e`'s run of an already-written file — run_program's eval with its output read as the bash's
    $(…) reads it (trailing newlines dropped) and a final `nil` line dropped (bb-style); the run's exit code."
@@ -506,6 +636,84 @@
     (h/net-close (:err ph))
     (:exit (h/proc-wait (:id ph)))))
 
+(defn- run-mesh-cache-on? [ctx]
+  (and (run-cache-on? ctx) (not= "0" (env ctx "VS_MESH_RUN_CACHE"))))
+
+(defn- run-mesh-hit [ctx abs mlink host]
+  (when (and (run-mesh-cache-on? ctx) (= mlink "1"))
+    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-fast-key ctx abs))
+          tw (str d "/prog.threads.wasm")]
+      (when (and (fs/file? tw)
+                 (fs/file? (str tw ".tcb.json"))
+                 (when-let [sw (fs/read-text (str d "/switches"))]
+                   (run-switches-match? ctx sw (str " mesh-link=" mlink " host=" host)))
+                 (run-stats-hit? d))
+        {:tw tw :tn (str d "/prog.threads.names")}))))
+
+(defn- run-mesh-put! [ctx abs mlink host tw tn]
+  (when (and (run-mesh-cache-on? ctx) (= mlink "1") (fs/file? tw) (fs/file? (str tw ".tcb.json")))
+    (let [root (str (b/cache-home ctx) "/vs/run-mesh")
+          k (run-fast-key ctx abs)
+          tmp (str root "/.tmp." k "." (fs/unique))
+          dst (str root "/" k)
+          [ps ss] (run-paths-stats ctx abs)
+          sw (run-switches-current ctx abs (str " mesh-link=" mlink " host=" host))]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/copy-file tw (str tmp "/prog.threads.wasm"))
+                 (fs/copy-file (str tw ".tcb.json") (str tmp "/prog.threads.wasm.tcb.json"))
+                 (or (not (fs/file? tn)) (fs/copy-file tn (str tmp "/prog.threads.names")))
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
+                 (fs/write-file (str tmp "/switches") sw))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
+;; THE REFUSAL KEPT: a mesh the build refused (no threads module from this builder's link) is refused again for the same
+;; program, switches and file stats, so THE DEFAULT MESH's fallback reads the refusal instead of compiling the program
+;; once more to learn it. MEASURED before (2026-11-25, 4-core box, CP20 tip, a warm `vs run` of a 2-form program): 1.0 s
+;; native against `bin/vs`'s 0.03 s — 0.73 s of it this compile, each run, before the run cache's hit (strace: the front
+;; busy with no exec from the mesh's getconf to `vs-aot --built`). An entry is the run-mesh key's directory holding
+;; `refused` (the reason) instead of a threads module; any changed input misses it, as a module's entry does.
+(defn- run-mesh-refused [ctx abs mlink host]
+  (when (run-mesh-cache-on? ctx)
+    (let [d (str (b/cache-home ctx) "/vs/run-mesh/" (run-fast-key ctx abs))]
+      (when (and (fs/file? (str d "/refused"))
+                 (when-let [sw (fs/read-text (str d "/switches"))]
+                   (run-switches-match? ctx sw (str " mesh-link=" mlink " host=" host)))
+                 (run-stats-hit? d))
+        (fs/read-text (str d "/refused"))))))
+
+(defn- run-mesh-refuse-put! [ctx abs mlink host why]
+  (when (run-mesh-cache-on? ctx)
+    (let [root (str (b/cache-home ctx) "/vs/run-mesh")
+          k (run-fast-key ctx abs)
+          tmp (str root "/.tmp." k "." (fs/unique))
+          dst (str root "/" k)
+          [ps ss] (run-paths-stats ctx abs)
+          sw (run-switches-current ctx abs (str " mesh-link=" mlink " host=" host))]
+      (fs/rm-rf tmp)
+      (when (and (fs/mkdirs tmp)
+                 (fs/write-file (str tmp "/refused") why)
+                 (fs/write-file (str tmp "/paths") (str (str/join "\n" ps) "\n"))
+                 (fs/write-file (str tmp "/stats") (str (str/join "\n" ss) "\n"))
+                 (fs/write-file (str tmp "/switches") sw))
+        (fs/rm-rf dst)
+        (when-not (fs/rename tmp dst) (fs/rm-rf tmp))
+        (trim-cache-dir! root)))))
+
+(defn- mesh-exec [ctx host tw tn workers args fallback]
+  (let [argv (mesh-host-argv ctx host tw workers args)]
+    (if (and fallback (= host "embed"))
+      (let [ef (str (b/tmpdir ctx) "/vs-mesh-err." (fs/unique))]
+        (try
+          (let [rc (run-teeing ctx argv {"VS_MESH_PREOPEN" (:pwd ctx) "VS_MESH_FALLBACK" "1"} ef)]
+            (when (not= rc 0) (trap-frames ctx tw ef tn))
+            rc)
+          (finally (fs/unlink ef))))
+      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
+
 (defn mesh-run
   "cli_mesh: the program `file` compiled (vs compile, its output kept and shown only on a failure) with THE MESH LINK's
    threads module, then run by the mesh host on `workers` workers with `args` after `--`. Under `fallback` (THE DEFAULT
@@ -530,31 +738,34 @@
                             (or (when (= 0 (:exit r)) (str/trim (or (:out r) ""))) "2")))
               _ (when-not (and (re-matches #"[0-9]+" workers) (pos? (parse-long workers)))
                   (die (str "mesh: --workers is a count >= 1, not '" workers "'") 2))
+              abs (fs/abs-file (:pwd ctx) file)
               base (fs/basename file)
               stem (if (str/ends-with? base ".vs") (.slice base 0 (- (.-length base) 3)) base)
               mlink (if (or (= "0" (env ctx "VS_MESH_LINK")) (= "1" (env ctx "VS_MESH_TRANSFORM"))) "0" "1")]
-          (with-scratch ctx "vs-mesh"
-            (fn [t]
-              (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] mlink) (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
-                    c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
-                    tw (str t "/" stem ".threads.wasm")
-                    linked (and (= mlink "1") (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0)))]
-                (cond
-                  (not= 0 (:exit c)) (do (b/err! ctx (:log c)) (:exit c))
-                  (not linked)
-                  (let [why (if (= mlink "0")
-                              "VS_MESH_LINK=0 asks for the thread transform, wasm-threads/transform.py (Python), which the native front does not run"
-                              "this builder's link wrote no threads module, and the thread transform (wasm-threads/transform.py, Python) is not run natively")]
-                    (if fallback (one (str "the thread transform refused " file " (" why ")")) (die (str "mesh: " why) 1)))
-                  :else
-                  (let [argv (mesh-host-argv ctx host tw workers args)]
-                    (if (and fallback (= host "embed"))
-                      (let [ef (str t "/run.err")
-                            rc (run-teeing ctx argv {"VS_MESH_PREOPEN" (:pwd ctx) "VS_MESH_FALLBACK" "1"} ef)]
-                        (when (not= rc 0) (trap-frames ctx tw ef (str t "/" stem ".threads.names")))
-                        rc)
-                      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))))))))))
-
+          (if-let [hit (run-mesh-hit ctx abs mlink host)]
+            (mesh-exec ctx host (:tw hit) (:tn hit) workers args fallback)
+            (if-let [why (when fallback (run-mesh-refused ctx abs mlink host))]
+              (one (str "the thread transform refused " file " (" why ")"))
+            (with-scratch ctx "vs-mesh"
+              (fn [t]
+                (let [cctx (-> ctx (assoc-in [:env "VS_LINK_MESH"] mlink) (assoc-in [:env "VS_SOURCEMAP_SOURCE"] base))
+                      c (b/compile-file cctx file {:out (str t "/" stem ".wasm") :quiet true})
+                      tw (str t "/" stem ".threads.wasm")
+                      tn (str t "/" stem ".threads.names")
+                      linked (and (= mlink "1") (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0)))]
+                  (cond
+                    (not= 0 (:exit c)) (do (b/err! ctx (:log c)) (:exit c))
+                    (not linked)
+                    (let [why (if (= mlink "0")
+                                "VS_MESH_LINK=0 asks for the thread transform, wasm-threads/transform.py (Python), which the native front does not run"
+                                "this builder's link wrote no threads module, and the thread transform (wasm-threads/transform.py, Python) is not run natively")]
+                      (if fallback
+                        (do (run-mesh-refuse-put! ctx abs mlink host why)
+                            (one (str "the thread transform refused " file " (" why ")")))
+                        (die (str "mesh: " why) 1)))
+                    :else
+                    (do (run-mesh-put! ctx abs mlink host tw tn)
+                        (mesh-exec ctx host tw tn workers args fallback)))))))))))))
 (defn default-mesh
   "run_default_mesh: the run's workers (--workers, else VS_WORKERS, else the online CPUs, `getconf _NPROCESSORS_ONLN`)
    — more than one, no THE INLINER's run row (VS_INLINING, any word but 0) and no named wasmtime (WASMTIME_BIN) — run
@@ -569,60 +780,198 @@
       (let [rc (mesh-run ctx file {:workers w} args true)]
         (when-not (= rc :fallback) rc)))))
 
-;; ── vs inspect (cli_inspect, inspect_program, edit_compile) ──────────────────────────────────────────────────────────
-;; The dashboard (inspect/dashboard.vs) and its host (inspect/launch.vs: launch.py's routes in VS over the browser host's
-;; server vs.browser.serve) compiled into the edit cache, then the host run by the native launcher with the bridge on —
-;; no python3. eve's network itself is bb's (`bb net:local`, eve's own runtime), started by the host.
+;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
+;; edit_compile caches each compiled UI/host program once per key in <cache>/vs-edit. For `inspect`, inspect-program
+;; compiles inspect/dashboard.vs (with VS_EVE_STREAM=0) and inspect-run launches inspect/launch.vs natively (no python3);
+;; eve's network itself is bb's (`bb net:local`), started by the host. For `edit`, edit-run launches vs-term, or serve.vs
+;; on vs-aot --host (`--browser` / `--dom`).
 
 (defn edit-compile
   "edit_compile: the program `src` compiled once per key into <cache>/vs-edit as <stem>-<key>.wasm (its .names beside)
    — the key the SHA-256 of the program, the builder, the core, the running front (VS_FRONT: the bash keyed on its own
-   script) and the sources lib_chain composes in front of it — `say` on stderr while it compiles; its path. A program
-   that does not compile: its compile output on stderr, then `what` named, exit 1."
-  [ctx src stem say what]
-  (let [cache (str (b/cache-home ctx) "/vs-edit")
-        files (concat [src (b/artifact ctx) (b/core ctx)] (when-let [f (env ctx "VS_FRONT")] [f]) (c/lib-chain ctx src))
-        key (.slice (b/sha256-hex (str/join (map (fn [f] (str (or (b/file-sha ctx f) "-") "\n")) files))) 0 16)
-        out (str cache "/" stem "-" key ".wasm")]
-    (if (and (fs/size out) (pos? (fs/size out)))
-      out
-      (do (fs/mkdirs cache)
-          (b/errln! ctx (str say " (once per build) ..."))
-          (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
-                tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
-                r (b/compile-file ctx src {:out tmp :quiet true})]
-            (if (and (= 0 (:exit r)) (fs/file? tmp))
-              (do (fs/rename tmp out)
-                  (when (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names")))
-                  out)
-              (do (b/err! ctx (:log r)) (fs/unlink tmp) (fs/unlink tn) (die what 1))))))))
+   script), the sources lib_chain composes in front of it and any `extra-texts` (e.g. Veil's composed prelude) —
+   `say` on stderr while it compiles; its path. A program that does not compile: its compile output on stderr, then
+   `what` named, exit 1."
+  ([ctx src stem say what] (edit-compile ctx src stem say what nil))
+  ([ctx src stem say what extra-texts]
+   (let [cache (str (b/cache-home ctx) "/vs-edit")
+         files (concat [src (b/artifact ctx) (b/core ctx)] (when-let [f (env ctx "VS_FRONT")] [f]) (c/lib-chain ctx src))
+         key (.slice (b/sha256-hex
+                      (str (str/join (map (fn [f] (str (or (b/file-sha ctx f) "-") "\n")) files))
+                           (when (seq extra-texts)
+                             (str "extra\n" (str/join (map (fn [t] (str (b/sha256-hex (or t "")) "\n")) extra-texts))))))
+                     0 16)
+         out (str cache "/" stem "-" key ".wasm")]
+     (if (and (fs/size out) (pos? (fs/size out)))
+       out
+       (do (fs/mkdirs cache)
+           (b/errln! ctx (str say " (once per build) ..."))
+           (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
+                 tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
+                 r (b/compile-file ctx src {:out tmp :quiet true})]
+             (if (and (= 0 (:exit r)) (fs/file? tmp))
+               (do (fs/rename tmp out)
+                   (when (fs/file? tn) (fs/rename tn (str (.slice out 0 (- (.-length out) 5)) ".names")))
+                   out)
+               (do (b/err! ctx (:log r)) (fs/unlink tmp) (fs/unlink tn) (die what 1)))))))))
+
+(defn edit-host-argv
+  "cli_edit's exec: `vs edit`'s host. `edit` is the compiled program (the editor's .wasm — its debug copy
+   <stem>.debug.wasm under --debug, whose names are <stem>.names — or, under --dom, Veil's page), `serve` the browser
+   host's server (serve.vs compiled; --browser and --dom), `file` the edited file's absolute path, `options` the
+   parsed options."
+  [ctx {:keys [edit serve file options]}]
+  (let [port (or (:port options) "0")
+        open (if (:no-open options) [] ["--open"])
+        served [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" serve
+                (str (:vsroot ctx) "/term/hosts/browser") edit port]
+        names (str (if (str/ends-with? edit ".debug.wasm")
+                     (.slice edit 0 (- (.-length edit) (.-length ".debug.wasm")))
+                     (.slice edit 0 (- (.-length edit) (.-length ".wasm"))))
+                   ".names")]
+    (cond
+      (:dom options) (into served (concat ["--project" file "--css" (str (:vsroot ctx) "/veil/src/veil/app/veil.css")] open))
+      (:browser options) (into served (concat ["--file" file] open))
+      :else [(str (:vsroot ctx) "/spike/chicory-selfhost/aot/out/vs-term")
+             "--names" names "--dir" (str (fs/dirname file) "::/") edit (fs/basename file)])))
+
+(defn repl-host-argv
+  "launch_repl's exec: the REPL's host (repl/host.vs compiled: `host`) on vs-aot with the bridge and the terminal on,
+   over the engine (repl/repl.vs compiled, or VS_REPL_ENGINE: `engine`), VS's library sources its classpath's tail."
+  [ctx host engine]
+  [(b/aot ctx) "--host" "--term" "--inherit-env" "--dir" "/::/" host (b/aot ctx)
+   (str (:vsroot ctx) "/src") "--engine" engine])
+
+(defn edit-program
+  "edit_program: veil/edit.vs linked once per key into <cache>/vs-edit; with `debug?` true, its .names attached as
+   <stem>.debug.wasm. Its path."
+  [ctx debug?]
+  (let [src (str (:vsroot ctx) "/veil/edit.vs")]
+    (when-not (fs/file? src)
+      (die (str "edit: the editor's program is absent: " src) 3))
+    (let [out (edit-compile ctx src "edit" "vs edit: compiling the editor"
+                            (str "edit: the editor did not compile (" src ")"))]
+      (if debug?
+        (let [stem (.slice out 0 (- (.-length out) 5))
+              dbg (str stem ".debug.wasm")
+              names (str stem ".names")]
+          (when-not (fs/file? dbg)
+            (when-not (fs/file? names)
+              (die (str "edit --debug: the editor's names are absent (" names ")") 1))
+            (b/errln! ctx "vs edit: attaching the editor's names (once per build) ...")
+            (b/attach-names ctx "edit --debug" out names dbg))
+          dbg)
+        out))))
+
+(defn edit-page
+  "edit_page: THE VEIL PAGE (veil/src/veil/app/page.vs over the CLJS shims) linked once per key into <cache>/vs-edit;
+   its path."
+  [ctx]
+  (let [veil-src (str (:vsroot ctx) "/veil/src")
+        src (str veil-src "/veil/app/page.vs")]
+    (when-not (fs/file? src)
+      (die (str "edit: Veil's page is absent: " src " (`vs edit --browser` serves the text editor)") 3))
+    (let [cur (env ctx "VS_CLJS_ROOTS")
+          ctx2 (assoc-in ctx [:env "VS_CLJS_ROOTS"] (if cur (str veil-src ":" cur) veil-src))
+          comp (b/compose ctx2 src false)]
+      (edit-compile ctx2 src "veil-page" "vs edit: compiling the editor"
+                    (str "edit: the editor did not compile (" src ")")
+                    [(:pre-text comp)]))))
+
+(defn serve-program
+  "serve_program: the browser host's server (term/hosts/browser/serve.vs) linked once per key into <cache>/vs-edit;
+   its path."
+  [ctx]
+  (let [src (str (:vsroot ctx) "/term/hosts/browser/serve.vs")]
+    (when-not (fs/file? src)
+      (die (str "edit: the browser host's server is absent: " src) 3))
+    (edit-compile ctx src "serve" "vs edit: compiling the browser host's server"
+                  (str "edit: the editor did not compile (" src ")"))))
+
+(defn edit-run
+  "cli_edit: check env and native hosts (`vs-term`, `vs-aot`), compile the editor (or Veil's page under `--dom`)
+   and serve.vs (`--browser` / `--dom`), then run the host with stdio inherited; its exit code."
+  [ctx file options]
+  (let [root (:vsroot ctx)
+        nterm (str root "/spike/chicory-selfhost/aot/out/vs-term")
+        naot (b/aot ctx)
+        abs (fs/abs-file (:pwd ctx) file)]
+    (b/check-env* ctx)
+    (when-not (and (fs/file? nterm) (fs/file? naot))
+      (die (str "edit: the native hosts are not built (" nterm ", " naot "): cc -o "
+                root "/spike/chicory-selfhost/aot/out/build " root "/spike/chicory-selfhost/aot/build.c && "
+                root "/spike/chicory-selfhost/aot/out/build") 4))
+    (let [argv (cond
+                 (:dom options)
+                 (let [wasm (edit-page ctx)
+                       _ (b/errln! ctx "vs edit --dom: Veil's page runs out of memory within a few dozen keystrokes on a real file — measured 2026-10-13: the 40th on the 141-line veil/src/veil/app/page.vs, none in the 80 tried on a 5-line file (a compiled program has no collector: vs/term/SCOPE-DECISIONS.md, decision 9); Ctrl+S saves, and what is unsaved is lost then")
+                       srv (serve-program ctx)]
+                   (edit-host-argv ctx {:edit wasm :serve srv :file abs :options options}))
+                 (:browser options)
+                 (let [wasm (edit-program ctx (:debug options))
+                       srv (serve-program ctx)]
+                   (edit-host-argv ctx {:edit wasm :serve srv :file abs :options options}))
+                 :else
+                 (let [wasm (edit-program ctx (:debug options))]
+                   (edit-host-argv ctx {:edit wasm :file abs :options options})))]
+      (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit})))))
 
 (defn- on-path? [ctx exe]
   (some (fn [d] (fs/file? (str d "/" exe))) (remove (fn [d] (= d "")) (str/split (or (env ctx "PATH") "") #":"))))
 
+(defn inspect-program
+  "inspect_program: the dashboard (inspect/dashboard.vs) linked, once per key, into the edit cache; its path."
+  [ctx]
+  (let [src (str (:vsroot ctx) "/inspect/dashboard.vs")]
+    (when-not (fs/file? src)
+      (die (str "inspect: the dashboard's program is absent: " src) 3))
+    ;; the dashboard composes the vendored eve, which the bash compiles over THE SERVED STREAM (toolchain/served-stream,
+    ;; Python; compile-here refuses it natively): here it is composed from eve's sources, the stream's own off switch
+    (edit-compile (assoc-in ctx [:env "VS_EVE_STREAM"] "0") src "inspect" "vs inspect: compiling the dashboard"
+                  (str "edit: the editor did not compile (" src ")"))))
+
 (defn inspect-run
-  "cli_inspect: bb on PATH, the dashboard and its host compiled (edit-compile), then the host — inspect/launch.vs on
-   the native launcher with the bridge on, `/` preopened: <vsroot> <dashboard.wasm> <port> [--open] — with VS_BIN the
-   native `vs` unless set (the bash set its own bin/vs); the host's exit code."
+  "cli_inspect: check env, bb on PATH, dashboard and host compiled (inspect-program / edit-compile), then the host —
+   inspect/launch.vs on the native launcher with the bridge on, `/` preopened: <vsroot> <dashboard.wasm> <port>
+   [--open] — with VS_BIN the native `vs` unless set; the host's exit code."
   [ctx options]
   (let [root (:vsroot ctx)
         dash (str root "/inspect/dashboard.vs")
         hsrc (str root "/inspect/launch.vs")]
+    (b/check-env* ctx)
     (cond
       (not (on-path? ctx "bb")) (die "inspect: babashka (bb) absent — the local network runs on it (https://babashka.org)" 4)
       (not (fs/file? dash)) (die (str "inspect: the dashboard's program is absent: " dash) 3)
       (not (fs/file? hsrc)) (die (str "inspect: the dashboard's host is absent: " hsrc) 3)
       :else
-      ;; the dashboard composes the vendored eve, which the bash compiles over THE SERVED STREAM (toolchain/served-stream,
-      ;; Python; compile-here refuses it natively): here it is composed from eve's sources, the stream's own off switch
-      (let [wasm (edit-compile (assoc-in ctx [:env "VS_EVE_STREAM"] "0") dash "inspect" "vs inspect: compiling the dashboard"
-                               (str "edit: the editor did not compile (" dash ")"))
+      (let [wasm (inspect-program ctx)
             host (edit-compile ctx hsrc "inspect-host" "vs inspect: compiling the dashboard's host"
                                (str "inspect: the dashboard's host did not compile (" hsrc ")"))
             argv (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" host root wasm (or (:port options) "0")]
                        (if (:no-open options) [] ["--open"]))]
         (:exit (h/proc-run argv {:in :inherit :out :inherit :err :inherit
                                  :env {"VS_BIN" (or (env ctx "VS_BIN") (str (fs/dirname (b/aot ctx)) "/vs"))}}))))))
+
+(defn repl-run
+  "launch_repl: compile repl/host.vs and repl/repl.vs (or VS_REPL_ENGINE) into <cache>/vs-edit and exec the REPL host
+   (repl-host-argv) on vs-aot --host --term; its exit code."
+  [ctx]
+  (let [root (:vsroot ctx)
+        hsrc (str root "/repl/host.vs")
+        eng-env (env ctx "VS_REPL_ENGINE")
+        esrc (or eng-env (str root "/repl/repl.vs"))]
+    (b/check-env* ctx)
+    (when-not (fs/file? hsrc)
+      (die (str "repl: the REPL's host is absent: " hsrc) 3))
+    (let [engine (if (and eng-env (str/ends-with? eng-env ".wasm") (fs/file? (b/path ctx eng-env)))
+                   (b/path ctx eng-env)
+                   (do (when-not (fs/file? esrc)
+                         (die (str "repl: the REPL's engine is absent: " esrc) 3))
+                       (edit-compile ctx esrc "repl" "vs: compiling the REPL's engine"
+                                     (str "repl: the engine did not compile (" esrc ")"))))
+          host (edit-compile ctx hsrc "repl-host" "vs: compiling the REPL's host"
+                             (str "repl: the host did not compile (" hsrc ")"))]
+      (:exit (h/proc-run (repl-host-argv ctx host engine) {:in :inherit :out :inherit :err :inherit})))))
 
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
@@ -635,6 +984,8 @@
       :run (or (default-mesh ctx (:file p) (:workers p) (:args p))   ; THE DEFAULT MESH, else one thread
                (:exit (run-program ctx (:file p) :run (:args p) false)))
       :mesh (mesh-run ctx (:file p) (:options p) (:args p) false)
+      :repl (repl-run ctx)
+      :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
       :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"

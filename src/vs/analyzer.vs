@@ -16292,6 +16292,39 @@
             nil)
           true)
       false)))
+;; A CLASS DECLARATION LOADS (ses-load-now?'s one non-core head): a top-level `(vs.interop/register-class! "C" {…})` —
+;; or vs.cljs's, the JS classes' — is the class file's definition of C, not program work: Clojure's compiler has every
+;; JDK class before it compiles a form, so a value def a compile loads may construct one. MEASURED before (2026-11-24,
+;; gen-1 dev image 677a1aac16333e5b, `session lazy macros library` over eve-closure's first 23 files + a probe): the
+;; registry was EMPTY — `(count (keys @vs.interop/registry))` 0, `java.util.Random` and `ConcurrentHashMap` unregistered —
+;; so eve.fast-proto's `(def answers (java.util.concurrent.ConcurrentHashMap.))` stopped `No matching ctor found for
+;; class java.util.concurrent.ConcurrentHashMap taking 0 args` (the eve mint's request 1,062 / 1,066), while `vs run`,
+;; which runs every top-level form, constructed one. hs is the head's namespace as written: an alias is resolved in the
+;; namespace being loaded (its ns form loaded first, above).
+(defn ses-class-decl? [hs hn]
+  (if (and (= hn "register-class!") (not (nil? hs)))
+    (if (or (= hs "vs.interop") (= hs "vs.cljs"))
+      true
+      (let [c (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))
+            a (if (nil? c) nil (vs.analyzer-scope/nsc-resolve-alias c hs))]
+        (or (= a "vs.interop") (= a "vs.cljs"))))
+    false))
+;; A CLASS-DECLARING TYPE LOADS (ses-load-now?'s deftype arm; a defrecord's expansion is its deftype, asked in its turn):
+;; a top-level deftype with a Java block registers `<ns>.<T>` with vs.interop — the analyzer rewrites it to
+;; `(do <the deftype> (vs.interop/register-class! …))` inside its own analysis (java-deftype-form), so ses-class-decl? never
+;; sees that call — and a CLJS host block registers with vs.cljs (cljs-deftype-form). Either is the class's declaration, as
+;; Clojure's compiler defines a deftype's class before it compiles the next form; this asks the analyzer's own tests.
+;; MEASURED before (2026-11-24, CP19 dev images cdacfd50 and d225b5aa, `session lazy macros library`, interop.vs first):
+;; a definterface + a deftype implementing it + a value def calling the method stopped `No matching method wU8 found
+;; taking 1 args for class repro.ibuf.B` — (vs.interop/class-info "repro.ibuf.B") nil — while `vs run` printed X = 6; the
+;; eve mint stopped there at eve.flat.chunk's MAGIC (eve.flat-io.Buf, IBuf a :clj definterface), E 2517 / E 2535.
+(defn ses-type-decl? [form]
+  (let [ns (vs.analyzer-scope/nsc-registered (vs.core/prog-h-load-ns))]
+    (cond
+      (nil? ns) false
+      (and (cljs-lowering? ns) (cljs-type-form? form ns)) true
+      (java-type-part form 3 ns 3) true
+      :else false)))
 ;; ── WHAT A COMPILE LOADS BEFORE THE NEXT FORM (U2.5 × U2.4 K1) ──
 ;; ses-load-now? [form]: is the top-level READER form one THE MACROS POSTURE (boot.vs, the CLI's session compile) loads
 ;; into the running compiler before the next form is analyzed? An expansion calls the macro's fn, which may read what the
@@ -16310,7 +16343,7 @@
             hs (reader-symbol-ns h)
             core? (or (nil? hs) (= hs "clojure.core") (= hs "cljs.core"))]
         (cond
-          (not core?) false
+          (not core?) (ses-class-decl? hs hn)
           (= hn "defmacro") true
           (= hn "def")
             (if (< (form-count form) 3)
@@ -16352,6 +16385,15 @@
           ;; (def EveVector-type-id 0x12), so eve/deftype emitted a second def of it, derived from its type key
           (= hn "ns") true
           (= hn "in-ns") true
+          ;; a deftype that declares a class loads (ses-type-decl?, above)
+          (= hn "deftype") (ses-type-decl? form)
+          ;; … and so does every defprotocol, the declaration such a deftype's protocol blocks extend: Clojure's compiler
+          ;; has evaluated a top-level defprotocol before the next form. MEASURED before (2026-11-24, CP19 dev image
+          ;; 57a116925c9a1b71, `session lazy macros library`, interop.vs first): `(defprotocol IG (-unwrap [this]))` then
+          ;; `(deftype L [v] IG (-unwrap [_] v) clojure.lang.ILookup (valAt [_ k] k) (valAt [_ k nf] nf))` stopped
+          ;; `ClassCastException "#object[fn]"` at L's load — IG was the lazy install's stand-in fn (fn? true, map? false)
+          ;; while L's class registered; the eve mint stopped so at eve.guard's LazyMap and LazyColl (E 1557, E 1558)
+          (= hn "defprotocol") true
           :else false))
       false)))
 ;; ── THE TOP-LEVEL FORM (Clojure's Compiler.eval, 1.12.0 :7658-7711, and compile1, :8232-8262; the macro lane) ──

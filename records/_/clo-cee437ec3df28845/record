@@ -1,0 +1,19 @@
+vs-record 1
+name clo-cee437ec3df28845
+source src/java/lang/Double.vs
+span sha256:c595345c8c10b5d894c01a247da2d5d0c24170da2cd413290464ae275d4b8c45 1493
+module clo-cee437ec3df28845 clo-cee437ec3df28845.wasm sha256:2e4eb240411e49b894136d9c33fba3c3579c320458862a62367266a16ed12b42 2856 kind=1 cid=clo-cee437ec3df28845 capc=0 argc=1 arity=65
+leaf clo-cee437ec3df28845 0 "number?"
+leaf clo-cee437ec3df28845 1 "NaN?"
+leaf clo-cee437ec3df28845 2 "quot"
+leaf clo-cee437ec3df28845 3 "values-equal"
+leaf clo-cee437ec3df28845 4 "java.lang.Number/two32"
+leaf clo-cee437ec3df28845 5 "lookup-value"
+leaf clo-cee437ec3df28845 6 "vs.core/rt-litkind"
+leaf clo-cee437ec3df28845 7 "vs.core/rt-litbits-lo"
+leaf clo-cee437ec3df28845 8 "vs.core/rt-litbits-hi"
+leaf clo-cee437ec3df28845 9 "less-than"
+leaf clo-cee437ec3df28845 10 "values-not-equal"
+leaf clo-cee437ec3df28845 11 "nth"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

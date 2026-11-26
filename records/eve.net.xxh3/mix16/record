@@ -2,8 +2,8 @@ vs-record 1
 name eve.net.xxh3/mix16
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:cef772c4b423088421ebe7dd5b5b268c5ded0b7210a23db4743f8c88a56b9510 102
-module meta meta.wasm sha256:16b9a7831d831a87bdf6141fc4393bcfaa3239a77304f56456c3716d9880b1e6 727 kind=0
-module fn fn.wasm sha256:4fe8835b5b17e621c0544be8f6e14950d9658593608fa5b93c7867bcf41050ec 6645 kind=1 arity=67
+module meta meta.wasm sha256:d30ef86cdb1727dd06632304680a995a60c380ccb7ca68368884ea596b34e71e 805 kind=0
+module fn fn.wasm sha256:864b136c4cf171358a18231725777009862099de635b4a2f1d84914721ba8b9b 6804 kind=1 arity=67
 leaf meta 0 "eve.net.xxh3/mix16"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,5 +36,5 @@ inline eve.net.u64/xor
 inline eve.net.xxh3/fold64
 inline eve.net.xxh3/r64
 inline eve.net.xxh3/s64
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

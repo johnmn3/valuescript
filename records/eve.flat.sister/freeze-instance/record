@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/freeze-instance
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:44d0919ca9122493b3546365fb8e757dfd9332eb51e80d00def98b06c42da7a2 266
-module meta meta.wasm sha256:d3f9164150a982df4f7b8080f8655b409dc4bc31f9e915999546fdd84f8c2b75 845 kind=0
-module fn fn.wasm sha256:9832f9578283cfc32263184e5ad94351d23c636009b6cc11212527c44777eb7d 659 kind=1 arity=66
+module meta meta.wasm sha256:230de02c87a2560025e69785439fa7f7a8a1d5f2a515ba3408031539724b4ace 923 kind=0
+module fn fn.wasm sha256:4d4fafe09321a4f97b9827b964ada0922c3fd6a52854b019deb5bc15b6730e68 784 kind=1 arity=66
 leaf meta 0 "eve.flat.sister/freeze-instance"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "ex-info"
 leaf fn 7 "throw-error"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

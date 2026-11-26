@@ -2,7 +2,7 @@ vs-record 1
 name eve.codec/put-twos!
 source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
 span sha256:7b1ef3fbce18d69b352fb3b680e3755960c6e9b40347c2ef7ee3860d014e4308 221
-module meta meta.wasm sha256:e6f51e05117d1d0531031ca31c0531296bc9f0df4d4194e3831775cfa8a26475 922 kind=0
+module meta meta.wasm sha256:fb7c1c36eb4b73b69ff607d8e700a6f669503493555c1c6af1ac161bfb3f9367 1000 kind=0
 module fn fn.wasm sha256:2ed6711b33228a71bfe45190fa91610c0733662b3c4e837d2031e4a4ac7fdfc0 3111 kind=1 arity=67
 leaf meta 0 "eve.codec/put-twos!"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -38,4 +38,4 @@ leaf fn 8 "vs.core/rt-store!"
 leaf fn 9 "vs.core/rt-acc-set"
 inline eve.codec/put-i32-le!
 layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

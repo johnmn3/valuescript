@@ -1,0 +1,54 @@
+vs-record 1
+name eve.atom/same?
+source vendor/eve/src/eve/atom.cljc
+span sha256:2aa356a393845282558eae219dd6073c3f18b384c041e80e0fc09573ef4d7125 610
+module meta meta.wasm sha256:da849d5aa3bb773aa641b079750e113367881da7467fcf79323d6516d2b08289 960 kind=0
+module fn fn.wasm sha256:5d5e283f152b7ca274a4fe623ce862673c33b40d453fe9d5313d1d09e7106fe5 3876 kind=1 arity=66
+leaf meta 0 "eve.atom/same?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01same?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Inside an atom (a swap! fn or a $ region): true when x and y are the same\x0a   block of the same domain. Outside every atom values have no identity, and\x0a   same? throws (:eve/no-identity)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.read-region/*region*"
+leaf fn 1 "lookup-value"
+leaf fn 2 "some?"
+leaf fn 3 "eve.deftype-proto.data/*parent-atom*"
+leaf fn 4 "eve/same?: values have no identity outside an atom (use it inside swap! or $)"
+leaf fn 5 "\x02:type"
+leaf fn 6 "\x02:eve/no-identity"
+leaf fn 7 "zipmap"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+leaf fn 10 "string?"
+leaf fn 11 "number?"
+leaf fn 12 "keyword?"
+leaf fn 13 "symbol?"
+leaf fn 14 "boolean?"
+leaf fn 15 "eve.deftype-proto.data/IEveRoot"
+leaf fn 16 "satisfies?"
+leaf fn 17 "eve.deftype-proto.data/IEveSio"
+leaf fn 18 "eve.deftype-proto.data/IEveSio--vs-t--eve-sio"
+leaf fn 19 "vs.core/rt-ptab-call1"
+leaf fn 20 "eve.deftype-proto.data/IEveRoot--vs-t--root-header-off"
+leaf fn 21 "=="
+leaf fn 22 "boolean"
+leaf fn 23 "eve.deftype-proto.alloc/sio-root"
+leaf fn 24 "identical?"
+inline eve.atom/persistent?
+inline eve.deftype-proto.data/-eve-sio
+inline eve.deftype-proto.data/-root-header-off
+inline eve.read-region/active?
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

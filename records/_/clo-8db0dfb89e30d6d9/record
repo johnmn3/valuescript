@@ -1,0 +1,8 @@
+vs-record 1
+name clo-8db0dfb89e30d6d9
+source vendor/eve/src/eve/obj/impl.cljc
+span sha256:b301d1e25497ac75f97a5c378aa90064f784f0b1ff04e23d9331a755fec17998 681
+module clo-8db0dfb89e30d6d9 clo-8db0dfb89e30d6d9.wasm sha256:7dbebc03d5627eda231208b42f131f992ad4c489367702022760d3804b2c944d 618 kind=1 cid=clo-8db0dfb89e30d6d9 capc=0 argc=3 arity=67
+leaf clo-8db0dfb89e30d6d9 0 "clo-676076b11cb8dee3"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

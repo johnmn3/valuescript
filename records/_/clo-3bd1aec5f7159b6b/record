@@ -1,0 +1,9 @@
+vs-record 1
+name clo-3bd1aec5f7159b6b
+source vendor/eve/src/eve/guard.clj
+span sha256:666b59f3fac9fcacc4b9288305f3616a8a8db8ee579769afb642eb666904d84e 174
+module clo-3bd1aec5f7159b6b clo-3bd1aec5f7159b6b.wasm sha256:8d8a6d0de309241e52383dd07381498c097788c530304ea1982cbe87790e8851 530 kind=1 cid=clo-3bd1aec5f7159b6b capc=1 argc=1 arity=66
+leaf clo-3bd1aec5f7159b6b 0 "nth"
+leaf clo-3bd1aec5f7159b6b 1 "identical?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

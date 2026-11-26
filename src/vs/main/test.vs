@@ -169,6 +169,14 @@
   (some (fn [l] (when-let [m (re-find #"vs-test-timeout: ([0-9]+)" l)] (parse-long (second m))))
         (take 20 (lines text))))
 
+(defn- marker-tier
+  "The file's `;; vs-test-tier: <tier>` (or `vs-test-engine: <tier>`) in its first 20 lines, or nil."
+  [text]
+  (some (fn [l]
+          (or (when-let [m (re-find #"vs-test-tier: +(native|interp)" l)] (second m))
+              (when-let [m (re-find #"vs-test-engine: +(native|interp)" l)] (second m))))
+        (take 20 (lines text))))
+
 (defn- bounded
   "`timeout <s> argv…`: its exit code, stdout and stderr captured; {:exit :out :err}."
   [ctx s argv opts]
@@ -234,11 +242,12 @@
                 {:kind "WALLED" :nrow nrow :line (line (str "WALLED(compile rc " rc (if why (str ": " why) "") ")") nil)})
               (let [names (str t "/" stem ".names")
                     opts (vec (concat (b/repl-source-args ctx f) ["--dir" (str (:pwd ctx) "::/")]))
-                    argv (b/program-argv ctx opts module [] "interp")
+                    argv (b/program-argv ctx opts module [] (or (marker-tier text) "interp"))
                     native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
                     r (bounded ctx ftmo (if (= (first argv) (b/aot ctx)) (native) argv) {})
-                    ;; a trap on the interpreter tier is run again natively for THE TRAP REPORT's frames
-                    r (if (and (= 134 (:exit r)) (not= (first argv) (b/aot ctx)) (fs/file? names))
+                    ;; an uninterpretable module (rc 70) or a trap (rc 134) on the interpreter tier falls back to native
+                    r (if (and (not= (first argv) (b/aot ctx))
+                               (or (= 70 (:exit r)) (and (= 134 (:exit r)) (fs/file? names))))
                         (bounded ctx ftmo (native) {})
                         r)
                     rc (:exit r)

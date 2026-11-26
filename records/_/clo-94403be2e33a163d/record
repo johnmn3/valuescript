@@ -1,0 +1,10 @@
+vs-record 1
+name clo-94403be2e33a163d
+source src/clojure/lang/APersistentVector.vs
+span sha256:17422b5b435b9e7f95e12a79945d6217d3114b4cf97f7733985171d79e156430 1982
+module clo-94403be2e33a163d clo-94403be2e33a163d.wasm sha256:99eb4dff3d2e0b3b4b912664babac9ec83b9c8882b7417dd9b02bbe6f1fb1fcf 795 kind=1 cid=clo-94403be2e33a163d capc=0 argc=2 arity=66
+leaf clo-94403be2e33a163d 0 "count"
+leaf clo-94403be2e33a163d 1 "nth"
+leaf clo-94403be2e33a163d 2 "values-equal"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

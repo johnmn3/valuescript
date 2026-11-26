@@ -2,8 +2,8 @@ vs-record 1
 name eve.flat.sister/IFreezeThaw--vs-fn
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:59d6d5f06dc78c8307ea532c69c88aed19d9eadfb729ac3fefed023b5e2773a5 519
-order 1009472
-module fn fn.wasm sha256:2d9d3dfa2b843792d54643cc48ceba8e30ef9a358f071762b32fc872db78b5bd 5400 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:9e863e965edff475af3718360140c6039e9278ee4e0a5c69483bd022ae518ab1 5525 kind=1 arity=66
 leaf fn 0 "eve.flat.sister/IFreezeThaw"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

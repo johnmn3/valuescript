@@ -5,10 +5,6 @@ span sha256:c4d91e7fb762724609c2d087f61c7d63dc4db2a090988204dd409e33ca1659f0 374
 order 1000000
 module fn fn.wasm sha256:3413394a069947163ce679d107e18b0b10c2a4959e30885b11f8a9634e3d5b6b 1141 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:65e27b488abae739777c74a1d05e541282a190255cd9d6500eede1f7e52d52d2 774 kind=1 arity=68
-module clo-506aef7a72433f7a clo-506aef7a72433f7a.wasm sha256:29c811496c74bc7213eeefcac62c0a24484b002221033a1a7c4158187db47734 620 kind=1 cid=clo-506aef7a72433f7a capc=0 argc=2 arity=66
-module clo-9cb18682d26ce46f clo-9cb18682d26ce46f.wasm sha256:b6d5c50b93d50c4d824eee85e5c9e1707f274a11d4884279db8c17fcc5ca7b02 526 kind=1 cid=clo-9cb18682d26ce46f capc=0 argc=1 arity=65
-module clo-fbc315dde97e9c86 clo-fbc315dde97e9c86.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 cid=clo-fbc315dde97e9c86 capc=0 argc=1 arity=65
-module clo-34454dc0b20439e7 clo-34454dc0b20439e7.wasm sha256:21e5b83b508b945690040215f64b4dfb34aed153ee3aa8712cfd90adc9d1b5d8 528 kind=1 cid=clo-34454dc0b20439e7 capc=1 argc=1 arity=66
 leaf fn 0 "string?"
 leaf fn 1 "vs.interop/-pm-append"
 leaf fn 2 "number?"
@@ -29,20 +25,5 @@ leaf fn.1 2 "seq"
 leaf fn.1 3 "apply"
 leaf fn.1 4 "subs"
 leaf fn.1 5 "vs.interop/-pm-append"
-leaf clo-506aef7a72433f7a 0 "number?"
-leaf clo-506aef7a72433f7a 1 "char"
-leaf clo-506aef7a72433f7a 2 "str"
-leaf clo-506aef7a72433f7a 3 "vs.interop/-pm-append"
-leaf clo-9cb18682d26ce46f 0 "str"
-leaf clo-9cb18682d26ce46f 1 "lookup-value"
-leaf clo-9cb18682d26ce46f 2 "\x02:st"
-leaf clo-9cb18682d26ce46f 3 "get"
-leaf clo-9cb18682d26ce46f 4 "deref"
-leaf clo-9cb18682d26ce46f 5 "\x02:parts"
-leaf clo-9cb18682d26ce46f 6 "apply"
-leaf clo-34454dc0b20439e7 0 "\x02:parts"
-leaf clo-34454dc0b20439e7 1 "get"
-leaf clo-34454dc0b20439e7 2 "conj"
-leaf clo-34454dc0b20439e7 3 "vs.core/rt-kvmap-own"
 layout value collection
-minter 9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

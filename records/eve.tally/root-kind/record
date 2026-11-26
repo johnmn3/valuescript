@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/root-kind
 source vendor/eve/src/eve/tally.cljc
 span sha256:b6c2f9712e2d58f64f30b075d30afa2b6266d31293c29c5872d4dd6944bd2cd0 569
-module meta meta.wasm sha256:52c6d58f6ffeb9b78c2e8f5faebf52535f889a6737a309a1b3d327d5fb7167b2 804 kind=0
-module fn fn.wasm sha256:08add5bb907832275ddbd27b88614ca5c6c082128519082daecb55f5de4829b1 7408 kind=1 arity=66
+module meta meta.wasm sha256:b687541b467a6b31f5bc559f32e03219655d7148f49a34739c0bba379a255044 882 kind=0
+module fn fn.wasm sha256:27d8d4eab8139dc105f1c18e097fd6681fbbc90d1e693352ffa98371e0842645 7533 kind=1 arity=66
 leaf meta 0 "eve.tally/root-kind"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,4 +44,4 @@ leaf fn 19 "vs.core/num-bnot"
 leaf fn 20 "mmap/i32"
 inline eve.slab-io/read-u8
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

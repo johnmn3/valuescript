@@ -2,8 +2,8 @@ vs-record 1
 name eve.digest/latch-digest-words!
 source vendor/eve/src/eve/digest.cljc
 span sha256:0681cd1fa3cfb24d4a0fcc92d41e1a5675a48fa90cae7bf15ff5b1e45cee2b84 855
-module meta meta.wasm sha256:dc3d3bcab1ccd4e40cf848e2b377e604c5131d0d2c517fdaa56c888c865877d8 1207 kind=0
-module fn fn.wasm sha256:4ab269184f68c45bfafa669f03f688025155fb5066b9a0df32d67703a484e4a1 11391 kind=1 arity=67
+module meta meta.wasm sha256:b19d2bf63b73a6e5956b792efeea8f0912c5561d294e32b4cc61f93d628c31d1 1285 kind=0
+module fn fn.wasm sha256:8db1a26407860b49d9fc35e7ccd7bae12325239f7b3a5b280aa784c49699289e 11628 kind=1 arity=67
 leaf meta 0 "eve.digest/latch-digest-words!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,5 +46,5 @@ leaf fn 20 "eve.deftype-proto.alloc/-sio-cas-i32!"
 leaf fn 21 "=="
 inline eve.digest/latch!
 inline eve.digest/latched?
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,41 @@
+vs-record 1
+name eve.atom/jlog-force-domain!
+source vendor/eve/src/eve/atom.cljc
+span sha256:c63a94f4091a0126d31276e8646b304ffa734d87604a809dff902d9fa552a71c 199
+module meta meta.wasm sha256:80d84baf8a1f1f39a8e2038964b6a91be3f601b18361559eb78d2dc648d80a8f 940 kind=0
+module fn fn.wasm sha256:e3bfc909f0b8eb90ea2f28affa658e7de8cd8fc1f787d30615b3b8f6b6cc0315 1252 kind=1 arity=65
+leaf meta 0 "eve.atom/jlog-force-domain!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.atom"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01jlog-force-domain!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The whole domain forced: every slab region (data, bitmap, the three descriptor columns, the coalesced class)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ds"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "seq?"
+leaf fn 1 "seq-to-map-for-destructuring"
+leaf fn 2 "\x02:unforced"
+leaf fn 3 "get"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "compare-and-set!"
+leaf fn 7 "vals"
+leaf fn 8 "\x02:sio"
+leaf fn 9 "eve.deftype-proto.alloc/host-slab"
+leaf fn 10 "lookup-value"
+leaf fn 11 "\x02:sync-domain-sio!"
+leaf fn 12 "eve.deftype-proto.alloc/sio-root"
+leaf fn 13 "eve.deftype-proto.alloc/sync-jvm-slab-regions!"
+inline eve.atom/take-unforced!
+inline eve.deftype-proto.alloc/sync-sio!
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

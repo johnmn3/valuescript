@@ -1,0 +1,12 @@
+vs-record 1
+name clo-8132d254e78d164b
+source vendor/eve/adapters/codec/byte-array/src/eve/codec.cljc
+span sha256:7b1ef3fbce18d69b352fb3b680e3755960c6e9b40347c2ef7ee3860d014e4308 221
+module clo-8132d254e78d164b clo-8132d254e78d164b.wasm sha256:3de0af67a424ab77f6b3e2e933a26aac83c20b4308d974dfea4b1ffe9ad4e77f 788 kind=1 cid=clo-8132d254e78d164b capc=1 argc=2 arity=67
+leaf clo-8132d254e78d164b 0 "vs.core/num-ubyte"
+leaf clo-8132d254e78d164b 1 "vs.core/rt-store!"
+leaf clo-8132d254e78d164b 2 "vs.core/rt-acc-set"
+leaf clo-8132d254e78d164b 3 "aset"
+leaf clo-8132d254e78d164b 4 "vs.core/num-inc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

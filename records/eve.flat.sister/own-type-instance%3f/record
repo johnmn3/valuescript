@@ -2,10 +2,8 @@ vs-record 1
 name eve.flat.sister/own-type-instance?
 source vendor/eve/src/eve/flat/sister.cljc
 span sha256:3de258549b9af27bc3182d03c5c526c8e7505d5a3e0d795ed8f92908be90ac46 719
-module meta meta.wasm sha256:a9881193c1483c1efa685966d08b9b42a17a8f56a5f2f5a4afa8c014a5d2aa1f 922 kind=0
-module fn fn.wasm sha256:223196268ea16c8750ed14862743eee665db43723b2e2b87c5dbac3510ebe8b0 5252 kind=1 arity=65
-module clo-32df52cf4c341931 clo-32df52cf4c341931.wasm sha256:163eec64ba175d085451e156428e097f38d372fbc24952a47b53893f7e00ff9a 548 kind=1 cid=clo-32df52cf4c341931 capc=1 argc=1 arity=66
-module clo-4c4a69cae09af966 clo-4c4a69cae09af966.wasm sha256:9380c7618e8daf509fb5280062878d21647f70be9898993bbe331e5c35248fb3 11165 kind=1 cid=clo-4c4a69cae09af966 capc=2 argc=1 arity=67
+module meta meta.wasm sha256:3a887ce98a0daff6e3629ea52312ca28c68f8226b9e7f8a8e63e17fd055ad361 1000 kind=0
+module fn fn.wasm sha256:9304496c0b5153a646049b2e41c6e3c2c45595bc8d32e26feb0a7c1387eb0d36 5367 kind=1 arity=65
 leaf meta 0 "eve.flat.sister/own-type-instance?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,53 +66,23 @@ leaf fn 42 "deref"
 leaf fn 43 "\x02:eve-deftype"
 leaf fn 44 "\x02:generated-by"
 leaf fn 45 "vs.core/num-equals"
-leaf fn 46 "vs.core/rt-setof-own"
-leaf fn 47 "\x02:keyword"
-leaf fn 48 "map"
-leaf fn 49 "\x02:fields"
-leaf fn 50 "into"
-leaf fn 51 "\x02:record-extmap__"
-leaf fn 52 "contains?"
-leaf fn 53 "\x02:record-meta__"
-leaf fn 54 "vs.interop/type-of"
-leaf fn 55 "eve.deftype.registry/registry"
-leaf fn 56 "\x02:host-type"
-leaf clo-32df52cf4c341931 0 "nth"
-leaf clo-4c4a69cae09af966 0 "\x02:keyword"
-leaf clo-4c4a69cae09af966 1 "get"
-leaf clo-4c4a69cae09af966 2 "identity"
-leaf clo-4c4a69cae09af966 3 "\x02:type-class"
-leaf clo-4c4a69cae09af966 4 "\x02:primitive"
-leaf clo-4c4a69cae09af966 5 "vs.core/num-equals"
-leaf clo-4c4a69cae09af966 6 "eve.flat.sister/read-primitive"
-leaf clo-4c4a69cae09af966 7 "\x02:eve-type"
-leaf clo-4c4a69cae09af966 8 "eve.flat.sister/read-nested"
-leaf clo-4c4a69cae09af966 9 "\x02:serialized"
-leaf clo-4c4a69cae09af966 10 "\x02:offset"
-leaf clo-4c4a69cae09af966 11 "number?"
-leaf clo-4c4a69cae09af966 12 "vs.core/rt-lng-bits"
-leaf clo-4c4a69cae09af966 13 "vs.core/num-mul"
-leaf clo-4c4a69cae09af966 14 "vs.core/num-add"
-leaf clo-4c4a69cae09af966 15 "mmap/i32"
-leaf clo-4c4a69cae09af966 16 "vs.core/num-bnot"
-leaf clo-4c4a69cae09af966 17 "mmap/load-i32"
-leaf clo-4c4a69cae09af966 18 "eve.deftype-proto.alloc/-sio-read-i32"
-leaf clo-4c4a69cae09af966 19 "vs.core/num-not-equals"
-leaf clo-4c4a69cae09af966 20 "byte-array"
-leaf clo-4c4a69cae09af966 21 "vs.core/num-lt"
-leaf clo-4c4a69cae09af966 22 "mmap/u8"
-leaf clo-4c4a69cae09af966 23 "vs.core/num-ubyte"
-leaf clo-4c4a69cae09af966 24 "vs.core/rt-store!"
-leaf clo-4c4a69cae09af966 25 "vs.core/rt-acc-set"
-leaf clo-4c4a69cae09af966 26 "aset"
-leaf clo-4c4a69cae09af966 27 "vs.core/num-inc"
-leaf clo-4c4a69cae09af966 28 "eve.deftype-proto.alloc/-sio-read-bytes"
-leaf clo-4c4a69cae09af966 29 "eve.codec/eve-bytes->value"
+leaf fn 46 "\x02:record?"
+leaf fn 47 "contains?"
+leaf fn 48 "vs.core/rt-setof-own"
+leaf fn 49 "\x02:keyword"
+leaf fn 50 "map"
+leaf fn 51 "\x02:fields"
+leaf fn 52 "into"
+leaf fn 53 "\x02:record-extmap__"
+leaf fn 54 "\x02:record-meta__"
+leaf fn 55 "vs.interop/type-of"
+leaf fn 56 "eve.deftype.registry/registry"
+leaf fn 57 "\x02:host-type"
 inline eve.deftype-proto.data/-sabp-type-key
 inline eve.deftype.registry/lookup-type
 inline eve.flat.sister/descriptor
 inline eve.flat.sister/plain-value?
 inline eve.flat.sister/record-descriptor?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-layout value collection
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

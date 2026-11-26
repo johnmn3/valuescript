@@ -1,0 +1,13 @@
+vs-record 1
+name clo-75d6c4bef7d77da9
+source src/clojure/lang/SeqIterator.vs
+span sha256:aaa4b5e78c192bb18bac9303aee002e10703ef8e26316150fc4536ab4cb709bc 968
+module clo-75d6c4bef7d77da9 clo-75d6c4bef7d77da9.wasm sha256:9b56a46816f88ad50112a0826588029d94c558b021baa96ac2cd7432d4da787c 764 kind=1 cid=clo-75d6c4bef7d77da9 capc=0 argc=2 arity=66
+leaf clo-75d6c4bef7d77da9 0 "\x02:rest"
+leaf clo-75d6c4bef7d77da9 1 "get"
+leaf clo-75d6c4bef7d77da9 2 "deref"
+leaf clo-75d6c4bef7d77da9 3 "next"
+leaf clo-75d6c4bef7d77da9 4 "reset!"
+leaf clo-75d6c4bef7d77da9 5 "first"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

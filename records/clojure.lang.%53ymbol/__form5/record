@@ -2,7 +2,7 @@ vs-record 1
 name clojure.lang.Symbol/__form5
 source src/clojure/lang/Symbol.vs
 span sha256:66ad83f5eda13c0dad3ffad85b0449790aedf6be5b070debb926e9872e856731 679
-module meta meta.wasm sha256:8eea72b102e8ad38f6c20d912ab91f695a170dd792ff0685ea167f9d2755f802 1207 kind=0
+module meta meta.wasm sha256:57bf1d8e75d87d0462f7b1e22ad62808ca0bf4132b2bfd380d3b7fc58901e143 1453 kind=0
 leaf meta 0 "clojure.lang.Symbol"
 leaf meta 1 "\x02:super"
 leaf meta 2 "\x02:interfaces"
@@ -36,5 +36,5 @@ leaf meta 29 "vs.core/rt-kvmap-own"
 leaf meta 30 "zipmap"
 leaf meta 31 "vs.interop/register-class!"
 inline clojure.lang.Symbol/compare-symbols
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

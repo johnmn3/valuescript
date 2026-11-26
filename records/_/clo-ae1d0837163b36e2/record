@@ -1,0 +1,22 @@
+vs-record 1
+name clo-ae1d0837163b36e2
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-ae1d0837163b36e2 clo-ae1d0837163b36e2.wasm sha256:857b0c4fbb0b2bc83f468398ef6b1856cb260defa7bf39763004132f6c8e685a 1058 kind=1 cid=clo-ae1d0837163b36e2 capc=0 argc=1 arity=65
+leaf clo-ae1d0837163b36e2 0 "\x02:v"
+leaf clo-ae1d0837163b36e2 1 "vs.core/prog-h-raw-get"
+leaf clo-ae1d0837163b36e2 2 "\x02:sio"
+leaf clo-ae1d0837163b36e2 3 "vs.core/prog-h-vs-type"
+leaf clo-ae1d0837163b36e2 4 "eve.deftype-proto.alloc/LoggingSlabIO"
+leaf clo-ae1d0837163b36e2 5 "lookup-value"
+leaf clo-ae1d0837163b36e2 6 "vs.core/prog-h-type-key"
+leaf clo-ae1d0837163b36e2 7 "vs.core/num-equals"
+leaf clo-ae1d0837163b36e2 8 "\x02:vs-lay--1679067756"
+leaf clo-ae1d0837163b36e2 9 "vs.core/rt-slot-ref"
+leaf clo-ae1d0837163b36e2 10 "\x02:log"
+leaf clo-ae1d0837163b36e2 11 "vs.core/rt-field"
+leaf clo-ae1d0837163b36e2 12 "reset!"
+leaf clo-ae1d0837163b36e2 13 "vs.core/rt-drop-own"
+leaf clo-ae1d0837163b36e2 14 "vs.core/prog-h-cell-get"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

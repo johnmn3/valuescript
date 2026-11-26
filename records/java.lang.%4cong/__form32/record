@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.Long/__form32
 source src/java/lang/Long.vs
 span sha256:36baf86d334bf88a9d83e28200f6014422f116f017227fdbd57e70c644306e38 1398
-module meta meta.wasm sha256:07f2d1b3b808557ec0eae155fcd25ec84f54e453216d4cb2d1cb39248b1ea261 1305 kind=0
+module meta meta.wasm sha256:73915c08f5faf696c6cbcf064ac4bb42b34cfa2893a5a3f4c94df4fa90e4b70b 1641 kind=0
 leaf meta 0 "java.lang.Long"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Number"
@@ -47,5 +47,5 @@ inline java.lang.Long/toString
 inline java.lang.Number/->double
 inline java.lang.Number/number-arg!
 inline java.lang.Number/wrap-bits
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

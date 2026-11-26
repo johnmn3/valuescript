@@ -2,35 +2,10 @@ vs-record 1
 name eve.mem/-plain-load-u8
 source vendor/eve/src/eve/mem.cljc
 span sha256:9709b9fa939ee4c35f36f0002a29d4a83fe31ec771405b305c4bda77bd2466eb 307
-order 1008400
-module fn fn.wasm sha256:9851190382dd0fc2f00325b1206b08c2ebb2bc6b3df5e48925f2df54a1ee6a5f 423 kind=1 arity=66
-module clo-f4e0c75d3c93d292 clo-f4e0c75d3c93d292.wasm sha256:0022c7fa3bb49db309d2cc6e8bfd58d7d8100fc9cbabe496a4bcded957cc4463 2075 kind=1 cid=clo-f4e0c75d3c93d292 capc=0 argc=2 arity=66
-module clo-84a6590e468c0b01 clo-84a6590e468c0b01.wasm sha256:30e76bb301984ecda8a7f4b6a592ecc99588023bff1fcb9bd094a5071958f372 384 kind=1 cid=clo-84a6590e468c0b01 capc=2 argc=1 arity=67
-module clo-ceb574d2d94cb221 clo-ceb574d2d94cb221.wasm sha256:4ca7c7418f1d11eb3b7652dceac13d183949da1171a80c4d25d1f448602e3a51 711 kind=1 cid=clo-ceb574d2d94cb221 capc=0 argc=2 arity=66
-module clo-518f8f5005bab6b1 clo-518f8f5005bab6b1.wasm sha256:855d37c0199341b413c263b5c28e0ba20bc09b473110d0455acdad8b4468e283 383 kind=1 cid=clo-518f8f5005bab6b1 capc=2 argc=1 arity=67
+order 1000000
+module fn fn.wasm sha256:3fb782fe579257f09f2f9f8bc7b3cea8a50d1571cdb17c638d67a0bfa09bd800 548 kind=1 arity=66
 leaf fn 0 "eve.mem/IPlainLoad--vs-t--plain-load-u8"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call2"
-leaf clo-f4e0c75d3c93d292 0 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf clo-f4e0c75d3c93d292 1 "lookup-value"
-leaf clo-f4e0c75d3c93d292 2 "vs.core/rt-ptab-call3"
-leaf clo-f4e0c75d3c93d292 3 "vs.core/rt-lng-bits"
-leaf clo-f4e0c75d3c93d292 4 "aget"
-leaf clo-f4e0c75d3c93d292 5 "vs.core/num-bnot"
-leaf clo-f4e0c75d3c93d292 6 "vs.core/num-bor"
-leaf clo-f4e0c75d3c93d292 7 "vs.core/num-ge"
-leaf clo-f4e0c75d3c93d292 8 "vs.core/num-sub"
-leaf clo-84a6590e468c0b01 0 "-plain-load-i32"
-leaf clo-84a6590e468c0b01 1 "get"
-leaf clo-84a6590e468c0b01 2 "assoc"
-leaf clo-ceb574d2d94cb221 0 "eve.mem/IMemRegion--vs-t--read-bytes"
-leaf clo-ceb574d2d94cb221 1 "lookup-value"
-leaf clo-ceb574d2d94cb221 2 "vs.core/rt-ptab-call3"
-leaf clo-ceb574d2d94cb221 3 "aget"
-leaf clo-ceb574d2d94cb221 4 "vs.core/num-bnot"
-leaf clo-ceb574d2d94cb221 5 "vs.core/rt-lng-bits"
-leaf clo-518f8f5005bab6b1 0 "-plain-load-u8"
-leaf clo-518f8f5005bab6b1 1 "get"
-leaf clo-518f8f5005bab6b1 2 "assoc"
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 diverged=a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

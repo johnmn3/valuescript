@@ -1,0 +1,11 @@
+vs-record 1
+name clo-b92c8248e498200b
+source src/java/util/Date.vs
+span sha256:94663887ad1bbbf03571ccbeef751c93089c64752330158ef342a6c10a121417 2545
+module clo-b92c8248e498200b clo-b92c8248e498200b.wasm sha256:1bc41719fdab36dcb185916634d654d8a5e565f76e2413a160043badba7e083b 608 kind=1 cid=clo-b92c8248e498200b capc=0 argc=2 arity=66
+leaf clo-b92c8248e498200b 0 "\x02:millis"
+leaf clo-b92c8248e498200b 1 "get"
+leaf clo-b92c8248e498200b 2 "number?"
+leaf clo-b92c8248e498200b 3 "less-than"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

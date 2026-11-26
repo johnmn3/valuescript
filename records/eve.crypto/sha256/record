@@ -2,8 +2,8 @@ vs-record 1
 name eve.crypto/sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:65a6d61ca61c22817c45ebdbb4e1506221ed012e46271f0cd2dffa3938b20f39 92
-module meta meta.wasm sha256:1b77fabca8a25cecee0f77992c5d5f1916700bcc0a9b47c0511d3c48cc4b3e82 703 kind=0
-module fn fn.wasm sha256:170d9ca0bc983c2460ec17afbdb9624352dc07b9a0bf2e0852ee18462aa58a61 1315 kind=1 arity=65
+module meta meta.wasm sha256:9a763145bdfbdb87b0670594054bb6cabb17f934598b03400dfe497444c97cb8 781 kind=0
+module fn fn.wasm sha256:a8985cffe6fd385eb92f1aa2d24072e3fac5fa12857fdc3f3cdd5da3e0972ec1 1413 kind=1 arity=65
 leaf meta 0 "eve.crypto/sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,4 +39,4 @@ leaf fn 15 "persistent!"
 inline vs.net.bytes/ints
 inline vs.net.bytes/of-ints
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

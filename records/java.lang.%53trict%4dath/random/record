@@ -1,0 +1,17 @@
+vs-record 1
+name java.lang.StrictMath/random
+source src/java/lang/StrictMath.vs
+span sha256:51146bf51977aea48a883500a281dca1650d9786f9f25780bbd67262ee072507 280
+order 1000000
+module fn fn.wasm sha256:331429f4831a8d05a597d8a41f38da924b265e06e5356efa2e94c99e78335573 783 kind=1 arity=64
+leaf fn 0 "java.lang.StrictMath/-rng"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "java.util.Random"
+leaf fn 4 "vs.interop/construct"
+leaf fn 5 "reset!"
+leaf fn 6 "nextDouble"
+leaf fn 7 "vs.interop/invoke"
+leaf fn 8 "vs.core/rt-dbl"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

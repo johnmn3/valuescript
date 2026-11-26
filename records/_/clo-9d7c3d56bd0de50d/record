@@ -1,0 +1,14 @@
+vs-record 1
+name clo-9d7c3d56bd0de50d
+source src/clojure/lang/Keyword.vs
+span sha256:c850a916ff54472e231869acb58ba0ad83fbf8ed63c1a83d993321c42a073fc1 773
+module clo-9d7c3d56bd0de50d clo-9d7c3d56bd0de50d.wasm sha256:9dd683538c94f609bab89fe5f3024eec12139844b176f6f51331bbd2b9be1809 1405 kind=1 cid=clo-9d7c3d56bd0de50d capc=0 argc=2 arity=66
+leaf clo-9d7c3d56bd0de50d 0 "namespace"
+leaf clo-9d7c3d56bd0de50d 1 "name"
+leaf clo-9d7c3d56bd0de50d 2 "symbol"
+leaf clo-9d7c3d56bd0de50d 3 "values-equal"
+leaf clo-9d7c3d56bd0de50d 4 "some?"
+leaf clo-9d7c3d56bd0de50d 5 "values-not-equal"
+leaf clo-9d7c3d56bd0de50d 6 "compare"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

@@ -1,0 +1,27 @@
+vs-record 1
+name clo-6753c943ba6e9316
+source src/java/util/HashMap.vs
+span sha256:98336bb12e09830580b299c73b81f369216d4668f1b17016aaa535dd54ace436 498
+module clo-6753c943ba6e9316 clo-6753c943ba6e9316.wasm sha256:d9c903588043ca7c50f736614920bde430496b82972e83f7bcfb62edede1a868 1163 kind=1 cid=clo-6753c943ba6e9316 capc=1 argc=1 arity=66
+leaf clo-6753c943ba6e9316 0 "number?"
+leaf clo-6753c943ba6e9316 1 "Illegal initial capacity: "
+leaf clo-6753c943ba6e9316 2 "str"
+leaf clo-6753c943ba6e9316 3 "\x02:vs-type"
+leaf clo-6753c943ba6e9316 4 "java.lang.IllegalArgumentException"
+leaf clo-6753c943ba6e9316 5 "\x02:message"
+leaf clo-6753c943ba6e9316 6 "\x02:cause"
+leaf clo-6753c943ba6e9316 7 "vs.core/rt-kvmap-own"
+leaf clo-6753c943ba6e9316 8 "throw-error"
+leaf clo-6753c943ba6e9316 9 "\x02:state"
+leaf clo-6753c943ba6e9316 10 "\x02:sorted"
+leaf clo-6753c943ba6e9316 11 "\x02:cmp"
+leaf clo-6753c943ba6e9316 12 "\x02:es"
+leaf clo-6753c943ba6e9316 13 "\x02:m"
+leaf clo-6753c943ba6e9316 14 "\x02:ks"
+leaf clo-6753c943ba6e9316 15 "zipmap"
+leaf clo-6753c943ba6e9316 16 "identity"
+leaf clo-6753c943ba6e9316 17 "atom"
+leaf clo-6753c943ba6e9316 18 "assoc"
+leaf clo-6753c943ba6e9316 19 "java.util.AbstractMap/-from"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

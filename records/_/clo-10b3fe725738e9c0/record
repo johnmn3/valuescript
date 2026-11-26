@@ -1,0 +1,10 @@
+vs-record 1
+name clo-10b3fe725738e9c0
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-10b3fe725738e9c0 clo-10b3fe725738e9c0.wasm sha256:3920c8ba101990405d3671584ef52de25a677458f242f161663fed9dfe0a7340 497 kind=1 cid=clo-10b3fe725738e9c0 capc=0 argc=1 arity=65
+leaf clo-10b3fe725738e9c0 0 "\x02:i"
+leaf clo-10b3fe725738e9c0 1 "vs.core/prog-h-raw-get"
+leaf clo-10b3fe725738e9c0 2 "vs.core/num-inc"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

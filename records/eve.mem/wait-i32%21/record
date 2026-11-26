@@ -2,8 +2,8 @@ vs-record 1
 name eve.mem/wait-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:e966d4fefc2f3590d71da621dfb77785bc1aaec8f393ad84e90cd3d4e7e96249 79
-module meta meta.wasm sha256:96f34d9333cd81609f4af4d56a3b4413bbb4b6245f454425c18ecaab830a22fe 688 kind=0
-module fn fn.wasm sha256:3342d963499e923a2acf7eb1cac82fa3053afc9ef2a8d6187919c0272cbae488 447 kind=1 arity=68
+module meta meta.wasm sha256:4c7e979fb05856029c18706bd9481885c9bdbbdd04a6aefac929380331dc5338 766 kind=0
+module fn fn.wasm sha256:4376a1b380e2ab8041dd7190cddf232c50da3f66170f0a5d740bf4db1d650903 681 kind=1 arity=68
 leaf meta 0 "eve.mem/wait-i32!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,5 +25,5 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-fn"
 leaf fn 3 "apply"
 inline eve.mem/-wait-i32!
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

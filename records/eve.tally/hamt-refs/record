@@ -2,8 +2,8 @@ vs-record 1
 name eve.tally/hamt-refs
 source vendor/eve/src/eve/tally.cljc
 span sha256:902a42944e95e963031f5a9364caba57f7bfb34535ff3ca065b72ee791fef5f3 488
-module meta meta.wasm sha256:9424c32c1a1fb9de05657304be859d257c37fb2c4705a4eef09c6d9890d95139 862 kind=0
-module fn fn.wasm sha256:fe05c05e3d644338ddb2d5a5e70b3e3dd2ac9dd9f9fe03985a6066139d841b85 34164 kind=1 arity=66
+module meta meta.wasm sha256:19d7d9f7e7802ec5e9ac597461c8b2a6bbaa8e9059feed402291fa5d729cc57f 940 kind=0
+module fn fn.wasm sha256:ae80f3ff2e354adde2b57ffb3bdc73db9ce772ca096687ab20d473d05af0e53a 34252 kind=1 arity=66
 leaf meta 0 "eve.tally/hamt-refs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ inline eve.slab-io/read-u8
 inline eve.tally/children
 inline eve.tally/kv-refs
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

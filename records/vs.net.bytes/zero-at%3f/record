@@ -2,9 +2,9 @@ vs-record 1
 name vs.net.bytes/zero-at?
 source src/vs/net/bytes.vs
 span sha256:5421062d1ded896bee77cfa36f95c19a1045a3fb19d72b054299f48b72e21bbc 155
-order 1009058
-module fn fn.wasm sha256:c855fa36fee40e9a546a02cce5e29916737563b52dbdf4a29b67405e2f65987d 679 kind=1 arity=67
+order 1000000
+module fn fn.wasm sha256:51326f8bf8ae073f73a6eb7d826fee968d996813578624e3b0e4764804409fca 838 kind=1 arity=67
 leaf fn 0 "vs.net.bytes/at"
 leaf fn 1 "number-zero?"
-layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

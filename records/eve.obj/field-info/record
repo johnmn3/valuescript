@@ -2,8 +2,8 @@ vs-record 1
 name eve.obj/field-info
 source vendor/eve/src/eve/obj.cljc
 span sha256:a262c7be69e79824be6a4d15b3eea3c58c77800ea96717be91420ae18008b146 153
-module meta meta.wasm sha256:889aa7603a5de32583e973d829479f5c771b0f6e34254b9159813a4807ae99a9 709 kind=0
-module fn fn.wasm sha256:c6cfcb1e140ceacbd0e346a0e8484b703e75ec60820b29063a8a7cbd684c4107 715 kind=1 arity=66
+module meta meta.wasm sha256:19fcf60a9f31ee76a610f86349590a9c2c060623755f771a855f1cd1f7b84358 787 kind=0
+module fn fn.wasm sha256:63ba4c370e97e3a2129ebdfdda701732d0ad5dbd5d94a9a9640d4c622ed334a0 840 kind=1 arity=66
 leaf meta 0 "eve.obj/field-info"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,4 +35,4 @@ leaf fn 11 "throw-error"
 inline eve.encoding/illegal-argument
 inline eve.obj.impl/-obj-parts
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

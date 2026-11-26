@@ -1,0 +1,8 @@
+vs-record 1
+name clo-f7670170bf5d2eca
+source vendor/eve/adapters/coll/protocols/src/eve/core.clj
+span sha256:b1fc2162ea772656f01351fd25f7c9098d822dedf9a161182950e95d92462f4d 74
+module clo-f7670170bf5d2eca clo-f7670170bf5d2eca.wasm sha256:5c6ebb327ca23d7a4ca9a3329c9d079855ebf2a72d71b92c7d5573d66adee8f8 439 kind=1 cid=clo-f7670170bf5d2eca capc=0 argc=1 arity=65
+leaf clo-f7670170bf5d2eca 0 "chunk-next"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

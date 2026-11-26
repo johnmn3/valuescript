@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/registered-name
 source vendor/eve/src/eve/atom.cljc
 span sha256:219ff805a445bb640c0104702e2092a61173ed2dc4c88e263c9bc9d3bb1052f9 294
-module meta meta.wasm sha256:4c3ad44652c8f6111e48e6150fd650412594d83de6348beefe9fa2f0410da1e1 812 kind=0
-module fn fn.wasm sha256:008d0ba224270d42af08fd6629b479781c7ad1e82cc94e0a9f1b7fc41d4bfe1e 834 kind=1 arity=65
+module meta meta.wasm sha256:75d2c67737e23b4ad1196a447bdf0fb8b4261eb959882e0866bbf51fbb671615 890 kind=0
+module fn fn.wasm sha256:124ab2198734e209ee9dc904053a55a3ab7321a927704c1ade6e24148144eea0 956 kind=1 arity=65
 leaf meta 0 "eve.atom/registered-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
 inline eve.atom/read-registry
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

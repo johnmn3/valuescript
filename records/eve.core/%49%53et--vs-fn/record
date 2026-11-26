@@ -2,8 +2,8 @@ vs-record 1
 name eve.core/ISet--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:d3d2452d7af63f4a64bf11d375ee7755832c74612fd677891c5cbb4a0cdead3f 38
-order 1008099
-module fn fn.wasm sha256:5a8f3dd217587634150c92c79c9db01feeb4c22d59873df4adeda456bc833932 5358 kind=1 arity=66
+order 1000000
+module fn fn.wasm sha256:f2251f6151acdd61c0d7db34de2ff5f9022de5efd30725c376400e530adf01be 5483 kind=1 arity=66
 leaf fn 0 "eve.core/ISet"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -73,4 +73,4 @@ leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

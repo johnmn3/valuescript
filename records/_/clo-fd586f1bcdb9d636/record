@@ -1,0 +1,8 @@
+vs-record 1
+name clo-fd586f1bcdb9d636
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-fd586f1bcdb9d636 clo-fd586f1bcdb9d636.wasm sha256:c9d8ae06a646b87b713a17a897533ac7faea4cbe4c3cfb46e2248ef3efd3a2fe 436 kind=1 cid=clo-fd586f1bcdb9d636 capc=0 argc=1 arity=65
+leaf clo-fd586f1bcdb9d636 0 "var-get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

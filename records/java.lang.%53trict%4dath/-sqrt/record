@@ -1,0 +1,15 @@
+vs-record 1
+name java.lang.StrictMath/-sqrt
+source src/java/lang/StrictMath.vs
+span sha256:38cf560d303e2212a4a3f27a8733438773a4ea8fa852aa7f940ccd02a0b88a05 1343
+order 1000000
+module fn fn.wasm sha256:97b791fbd284f94ac5d5ed7555d2f06aa114ae8856b716ae71319bd84104a14e 2954 kind=1 arity=65
+leaf fn 0 "NaN?"
+leaf fn 1 "values-equal"
+leaf fn 2 "java.lang.StrictMath/-bexp"
+leaf fn 3 "nth"
+leaf fn 4 "quot"
+leaf fn 5 "vs.core/rt-drop-own"
+leaf fn 6 "java.lang.StrictMath/-pow2"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

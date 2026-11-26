@@ -2,9 +2,9 @@ vs-record 1
 name eve.core/reduce-kv
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:22045cc2ec8494a8a98b6fce12468d65e21fe329db2c49c7278c34a12018d276 55
-module meta meta.wasm sha256:2bbfd44418806685c3084ce9d5700155d2b4d43e05f7536310793c90fdc8ae36 667 kind=0
-module value value.wasm sha256:cac256cefa4cb185be7c246a8c557a0728c402a1676c40e9f98099e925855fb0 392 kind=2
-module meta.1 meta.1.wasm sha256:2cea79a2d1d35aa80c42d29ea431ce470c5978f8d7c961faeeda453a0bd6cf92 607 kind=0
+module meta meta.wasm sha256:bc132192b00422eb4cc29d1156b727e367b53980e4a25fd6541464fe6f48d09a 746 kind=0
+module value value.wasm sha256:dd5505e795b2357fd4c3c153f20430f219999e801aa73972bb229e1af41ff921 470 kind=2
+module meta.1 meta.1.wasm sha256:3c45cbe6d881c32e4ef96c241e7802132c8855bef7fd3a7215938be0d401f74c 685 kind=0
 module fn fn.wasm sha256:57eee3f2b8166eed744e4d114e7c34786e5c25f9bac1842b1f91ef32f322154a 581 kind=1 arity=67
 leaf meta 0 "eve.core/reduce-kv"
 leaf meta 1 "vs.core/rt-var-of"
@@ -40,4 +40,4 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-ptab-call3"
 inline eve.core/-kv-reduce
 layout value collection
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

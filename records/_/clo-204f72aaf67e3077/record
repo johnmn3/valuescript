@@ -1,0 +1,10 @@
+vs-record 1
+name clo-204f72aaf67e3077
+source src/clojure/lang/Var.vs
+span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 1791
+module clo-204f72aaf67e3077 clo-204f72aaf67e3077.wasm sha256:0c6986ebee6ba78c1644712e0c1c2c90473b3256b966fe3cbc907cb464bba346 559 kind=1 cid=clo-204f72aaf67e3077 capc=0 argc=1 arity=65
+leaf clo-204f72aaf67e3077 0 "meta"
+leaf clo-204f72aaf67e3077 1 "\x02:private"
+leaf clo-204f72aaf67e3077 2 "get"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

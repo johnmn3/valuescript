@@ -2,8 +2,8 @@ vs-record 1
 name eve.read-region/on-exit!
 source vendor/eve/src/eve/read_region.cljc
 span sha256:cd8d349a4d963154b7c0ba982f4b25b2e3736fbdd75135407b364dfb587ead62 231
-module meta meta.wasm sha256:3c88945e9e2d276cc237ea0a167aa0f3d6121c965834a6bf7e35b5015b7a1ba6 815 kind=0
-module fn fn.wasm sha256:1b763510c9228ad0af7cf1931d2c594fb2eb402cd9968c8c89d1495b1ca19e33 819 kind=1 arity=65
+module meta meta.wasm sha256:8aac881db024a99ad6abb086cb314e2ea318ce7549eeef931aeea65cc4d5c81b 893 kind=0
+module fn fn.wasm sha256:141004cd983fb9e59920e16da47d6ca762861ce42875ed64ae948408f181a3df 917 kind=1 arity=65
 leaf meta 0 "eve.read-region/on-exit!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,4 +32,4 @@ leaf fn 8 "vs.core/rt-win-q2"
 leaf fn 9 "conj"
 leaf fn 10 "vs.core/prog-h-state-swap-stmt3"
 layout value
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

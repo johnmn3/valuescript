@@ -1,0 +1,29 @@
+vs-record 1
+name clo-bf424efd2e92d79d
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:c6aef2379ec49f05646a14dc2191caa9df5e1364496ef2d09a8757a858614b90 23716
+module clo-bf424efd2e92d79d clo-bf424efd2e92d79d.wasm sha256:93988389cc02a9368f8ac7990f6d7a0945a8dfb2d0f26b895321cdd0962c3dfe 1510 kind=1 cid=clo-bf424efd2e92d79d capc=0 argc=2 arity=66
+leaf clo-bf424efd2e92d79d 0 "clojure.lang/MapEntry"
+leaf clo-bf424efd2e92d79d 1 "vs.core/prog-h-type-object"
+leaf clo-bf424efd2e92d79d 2 "instance?"
+leaf clo-bf424efd2e92d79d 3 "key"
+leaf clo-bf424efd2e92d79d 4 "vs.interop/invoke"
+leaf clo-bf424efd2e92d79d 5 "val"
+leaf clo-bf424efd2e92d79d 6 "eve.flat.chunk/IMapSource--vs-t--assoc-entry"
+leaf clo-bf424efd2e92d79d 7 "lookup-value"
+leaf clo-bf424efd2e92d79d 8 "vs.core/rt-ptab-call3"
+leaf clo-bf424efd2e92d79d 9 "vector?"
+leaf clo-bf424efd2e92d79d 10 "vs.core/char-count"
+leaf clo-bf424efd2e92d79d 11 "=="
+leaf clo-bf424efd2e92d79d 12 "nth"
+leaf clo-bf424efd2e92d79d 13 "java.lang.IllegalArgumentException"
+leaf clo-bf424efd2e92d79d 14 "Vector arg to map conj must be a pair"
+leaf clo-bf424efd2e92d79d 15 "vs.interop/construct"
+leaf clo-bf424efd2e92d79d 16 "throw-error"
+leaf clo-bf424efd2e92d79d 17 "java.util/Map"
+leaf clo-bf424efd2e92d79d 18 "clo-3bbc8b0a5e483abb"
+leaf clo-bf424efd2e92d79d 19 "entrySet"
+leaf clo-bf424efd2e92d79d 20 "reduce"
+leaf clo-bf424efd2e92d79d 21 "clo-59e4942c96a539f9"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

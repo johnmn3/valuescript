@@ -2,8 +2,8 @@ vs-record 1
 name eve.atom/get-validator
 source vendor/eve/src/eve/atom.cljc
 span sha256:3f4560babc6931664fad6d6416fe505099fe80846a2355c72c16b73543bc045a 130
-module meta meta.wasm sha256:e5ff557b57d095c2dccbd83e3e57fb4ec13c6470f6b55c814dccfeeeefead590 726 kind=0
-module fn fn.wasm sha256:ebe434bd893621b4b802abf91c96e8436c4826188e2c775fd9f954e2773c8612 527 kind=1 arity=65
+module meta meta.wasm sha256:0bb2d3f092704f85eb0ee943a63e602f4a78365afb4cc01095164b6f0851271d 804 kind=0
+module fn fn.wasm sha256:9b74fca6ec0ea7f80526c4a7c98f50ec9f34b28d442cd5115b422185a1e37412 625 kind=1 arity=65
 leaf meta 0 "eve.atom/get-validator"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -29,5 +29,5 @@ leaf fn 5 "deref"
 leaf fn 6 "eve.atom/IEveAtom--vs-t--atom-slot-idx"
 inline eve.atom/-atom-slot-idx
 inline eve.atom/atom-domain-state
-layout none
-minter a5e9a058a72782f3e285ca79c9c9820936da7caca85dc1c05591522503221b26 cutoff=3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

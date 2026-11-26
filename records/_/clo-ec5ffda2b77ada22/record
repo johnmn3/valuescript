@@ -1,0 +1,12 @@
+vs-record 1
+name clo-ec5ffda2b77ada22
+source vendor/eve/src/eve/atom.cljc
+span sha256:aecbc5133e47b3761136d59475193758d5ba4b1d632372e1e2ca300da77ffe28 805
+module clo-ec5ffda2b77ada22 clo-ec5ffda2b77ada22.wasm sha256:086e4712b2380fb229dfccb57a5a456b77a4539773489355ab2399df31697fd3 751 kind=1 cid=clo-ec5ffda2b77ada22 capc=2 argc=1 arity=67
+leaf clo-ec5ffda2b77ada22 0 "get"
+leaf clo-ec5ffda2b77ada22 1 "nth"
+leaf clo-ec5ffda2b77ada22 2 "vs.core/num-min"
+leaf clo-ec5ffda2b77ada22 3 "vs.core/num-inc"
+leaf clo-ec5ffda2b77ada22 4 "assoc"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
