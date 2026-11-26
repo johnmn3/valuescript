@@ -1,0 +1,19 @@
+vs-record 1
+name vs.macros/b1-fold-walk
+source src/vs/macros.vs
+span sha256:269eaa5ef5429712eb4e55a14a901a7c4c95f5de6dc148c42053e3bd4be76808 330
+module fn fn.wasm sha256:7bbe7aafacc43507bc70d05947d2909cb46ecfe1158167419713ef44b8c532fe 2276 kind=1
+leaf fn 0 "vs.macros/-defined?"
+leaf fn 1 "fn?"
+leaf fn 2 "vs.form-runtime/isNumberForm"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.form-runtime/formCount"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.macros/-b1-walk-range"
+leaf fn 7 "vs.macros/-re-tag"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.macros/b1-fold-walk-list"
+inline vs.macros/-js-obj?
+inline vs.macros/-val-eq
+layout value
+minter c8bc69ea0e1ade1766ddd0856bcb6c76a9cefc82ec48fbb69e74ee10631fa559

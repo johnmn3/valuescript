@@ -1,3 +1,5 @@
+nil?
 vs.macros/defn-core
 vs.macros/path-thread
+vs.macros/transduce-direct
 vs.macros/transducify-thread

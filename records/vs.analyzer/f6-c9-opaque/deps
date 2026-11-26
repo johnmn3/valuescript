@@ -2,11 +2,8 @@ form-count
 form-nth
 nil?
 vs.analyzer/f1-acc-from
-vs.analyzer/f1-thread-form?
-vs.analyzer/f1-thread-last-expand
 vs.analyzer/f6-direct-cx
 vs.analyzer/f6-direct-kids
-vs.analyzer/f6-direct-walk
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-push

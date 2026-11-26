@@ -5647,8 +5647,19 @@
                     (if (nil? acc) nil (make-list acc)))
                   w))
             (if (f1-thread-form? f locals ns)
-              ;; the threaded shape: walk the expansion; nil (no site in it) leaves the form as written
-              (f1-walk (f1-thread-last-expand f) locals ns top)
+              ;; PROFILE B (B-1, transduce-direct): a threaded chain whose
+              ;; expansion is a reduce site at its root is left as written
+              ;; for the arrow walk, whose auto>> emission is the canonical
+              ;; (transduce (comp ...) f init src). The nested spelling of
+              ;; the same site keeps F1's route (the walk never sees it);
+              ;; a chain whose expansion holds its sites elsewhere (in a
+              ;; step, in the seed) is walked as before.
+              (let [exp (f1-thread-last-expand f)
+                    eh (if (form-list? exp) (form-nth exp 0) nil)]
+                (if (and (f1-core-head? eh "reduce" locals ns)
+                         (not (nil? (f1-site exp locals ns))))
+                  nil
+                  (f1-walk exp locals ns top)))
               (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
                 (if (nil? acc) nil (make-list acc)))))
             (f1-emit site locals ns top f)))))
@@ -8150,9 +8161,15 @@
       (= hn "doto") (= hn "..") (= hn "case") (= hn "defprotocol") (= hn "definterface") (= hn "deftype")
       (= hn "defrecord") (= hn "reify") (= hn "extend-type") (= hn "extend-protocol") (= hn "proxy") (= hn "letfn")))
 (defn f6-c9-opaque [x cx]
-  (let [t (if (f1-thread-form? x (form-nth cx 0) (form-nth cx 5))
-            (f6-direct-walk (f1-thread-last-expand x) cx)
-            nil)]
+  ;; PROFILE B (B-1, transduce-direct): a thread form is NOT read as its
+  ;; expansion here. The chain is left as written for the arrow walk,
+  ;; whose auto>> emission for a fold-shaped chain is the canonical
+  ;; (transduce (comp ...) f init src). Profile A reads the expansion
+  ;; and substitutes the direct rewrite -- the two profiles part
+  ;; exactly here. The kids walk below (C-9 off under an opaque head)
+  ;; is unchanged, so a site in a step or in the seed keeps every other
+  ;; route it had.
+  (let [t nil]
     (if (nil? t)
       (let [bd (form-nth cx 0)
             a (f6-direct-kids x (f6-direct-cx (make-vector (reader-accum-push (f1-acc-from bd 0 (form-count bd)) " c9-off")) cx))]
@@ -8853,19 +8870,26 @@
 (defn auto-walk-analyze [form scope ns opts]
   (let [_ (reset! auto-walk-busy true)
         _ (reset! rd-walk-held nil)
-        f5w (if (f5-on?) (agg-has? form) false)
+        ;; PROFILE B (B-1): the fold-chain front rewrite -- a ->> chain
+        ;; transduce-direct accepts becomes the canonical (transduce
+        ;; (comp ...) f init src) in the source, before any site
+        ;; machinery reads the form, so the pipeline treats it exactly
+        ;; as the hand-spelled form. Chains it refuses pass through
+        ;; rebuilt unchanged and keep every route they had.
+        f0 (vs.macros/b1-fold-walk form)
+        f5w (if (f5-on?) (agg-has? f0) false)
         ;; F1's premark only. Premarking under VS_F1=0 (the fix agent's `(or (f1-on?) f5w)`) rerouted a with-redefs'd
         ;; name's EARLIER calls in the root form through var-get — D61's wrong answers for a variadic defn (the fix
         ;; review, 2026-11-10, verified on 756da5f9). With F1 off, agg-walk-shifts refuses the root form's splices instead.
-        _ (if (f1-on?) (f1-premark-redefs! form ns) nil)
-        tn (f1-top-name form)
+        _ (if (f1-on?) (f1-premark-redefs! f0 ns) nil)
+        tn (f1-top-name f0)
         _ (reset! f1-walk-q
                   (if (nil? tn)
                     nil
                     (str (vs.analyzer-scope/nsc-name ns) "/" tn)))
         f5 (if f5w
-             (agg-walk-top form ns)
-             (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top form ns) form) form))
+             (agg-walk-top f0 ns)
+             (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? f0) (f6-c9-top f0 ns) f0) f0))
         f1 (if (if (f1-on?) (f1-has? f5) false) (f1-walk-top f5 ns) f5)
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]

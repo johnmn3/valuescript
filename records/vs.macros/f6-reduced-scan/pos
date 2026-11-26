@@ -3,19 +3,15 @@ vs-pos 1 relative
 b0+11 2 3 5 3 26
 b0+142 2 2 3 15 17 cond
 b0+144 2 3 27 3 57 vs.macros/f6-sym-named?
-b0+197 2 -11 32 -11 39
-b0+201 2 3 27 3 57 vs.macros/f6-sym-named?
-b0+598 2 -100 25 -100 50 vs.macros/f6-sym-named?
-b0+602 2 3 27 3 57 vs.macros/f6-sym-named?
 b0+1006 2 2 3 15 17 cond
 b0+1007 2 4 9 4 38
-b0+1013 2 -166 37 -166 113 vs.macros/-vec2
+b0+1013 2 4 5 5 54 or
 b0+1102 2 4 39 4 70
-b0+1108 2 -166 37 -166 113 vs.macros/-vec2
+b0+1108 2 4 5 5 54 or
 b0+1197 2 5 9 5 25
-b0+1233 2 -166 37 -166 113 vs.macros/-vec2
+b0+1233 2 4 5 5 54 or
 b0+1322 2 5 26 5 53
-b0+1328 2 -166 37 -166 113 vs.macros/-vec2
+b0+1328 2 4 5 5 54 or
 b0+1411 2 2 3 15 17 cond
 b0+1413 2 6 9 6 21
 b0+1448 2 6 5 14 12

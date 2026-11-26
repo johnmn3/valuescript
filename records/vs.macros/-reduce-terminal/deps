@@ -1,0 +1,15 @@
+nil?
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+str
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.macros/-acc0
+vs.macros/-core-head-name
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-val-eq
+vs.macros/-vec2
+vs.macros/cond-core
+vs.macros/defn-core

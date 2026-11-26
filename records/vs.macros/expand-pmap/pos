@@ -5,19 +5,11 @@ b0+460 2 2 7 2 25
 b0+621 2 2 3 8 76
 b0+636 2 4 14 4 29 vs.macros/-truthy?
 b0+1081 2 4 9 4 30
-b0+1188 2 -59 57 -59 91 vs.macros/-list3
-b0+1193 2 4 9 4 30
 b0+1242 2 4 5 8 75
 b0+1257 2 6 20 6 53
 b0+1263 2 6 11 6 56 vs.macros/-val-eq
-b0+1301 2 -72 37 -72 83 vs.macros/-acc-into
-b0+1306 2 6 11 6 56 vs.macros/-val-eq
-b0+1313 2 -60 27 -59 99 vs.macros/-list4
-b0+1318 2 6 11 6 56 vs.macros/-val-eq
-b0+1338 2 -83 16 -83 39 vs.macros/-extend-inline?
-b0+1350 2 6 11 6 56 vs.macros/-val-eq
 b0+1647 2 6 7 8 74
-b0+1649 2 -16 19 -16 40 vs.macros/-sym
+b0+1649 2 7 17 7 37 vs.macros/-sym
 b0+1659 2 7 9 7 45 vs.macros/-list3
 b0+2056 2 6 7 8 74
 b0+2057 2 8 21 8 33 vs.macros/-sym

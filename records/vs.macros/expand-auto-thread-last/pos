@@ -1,7 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 18 2 50
-b0+25 2 2 3 2 56 vs.macros/path-thread
-b0+98 2 -16 9 -11 30
-b0+191 2 2 3 2 56 vs.macros/path-thread
-b0+204 0 0 0 0 0
+b0+15 2 2 12 2 38
+b0+23 2 2 3 5 11
+b0+25 2 3 9 3 18
+b0+162 2 3 5 5 10
+b0+164 2 4 22 4 54
+b0+174 2 4 7 4 60 vs.macros/path-thread
+b0+353 2 3 5 5 10
+b0+357 0 0 0 0 0

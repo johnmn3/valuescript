@@ -1,0 +1,45 @@
+vs-record 1
+name vs.macros/transduce-direct
+source src/vs/macros.vs
+span sha256:2c5a4f72c1ae251e389962e32f08db727f30f32e537748b1b8be53f48d48b06b 3184
+module fn fn.wasm sha256:45729f04e875bc713bcdcd96c28e2d77aff1b71c7796018a4f44d9e2a631e07b 9133 kind=1
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.macros/-reduce-terminal"
+leaf fn 3 "vs.macros/-prefix-of"
+leaf fn 4 "vs.macros/is-transducible?"
+leaf fn 5 "completing"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "/"
+leaf fn 13 "str"
+leaf fn 14 "vs.macros/-last-segment"
+leaf fn 15 "vs.macros/-val-eq"
+leaf fn 16 "clojure.core/"
+leaf fn 17 "cljs.core/"
+leaf fn 18 "+"
+leaf fn 19 "vs.macros/-strict-eq"
+leaf fn 20 "*"
+leaf fn 21 "min"
+leaf fn 22 "max"
+leaf fn 23 "conj"
+leaf fn 24 "bit-and"
+leaf fn 25 "bit-or"
+leaf fn 26 "bit-xor"
+leaf fn 27 "merge"
+leaf fn 28 "fn"
+leaf fn 29 "fn*"
+leaf fn 30 "transduce"
+leaf fn 31 "vs.macros/compose-xfs"
+inline vs.macros/-acc-push
+inline vs.macros/-acc1
+inline vs.macros/-core-head-name
+inline vs.macros/-make-list
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+layout value
+minter c8bc69ea0e1ade1766ddd0856bcb6c76a9cefc82ec48fbb69e74ee10631fa559

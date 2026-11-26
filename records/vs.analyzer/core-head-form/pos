@@ -8,15 +8,7 @@ b0+67 2 3 32 3 49
 b0+99 2 3 12 3 50
 b0+102 2 2 3 9 44
 b0+104 2 5 12 5 35 vs.analyzer/special-form-name?
-b0+618 2 -29 16 -29 23
-b0+626 2 5 12 5 35 vs.analyzer/special-form-name?
-b0+668 2 -22 19 -22 43 vs.analyzer/local-head?
-b0+673 2 5 12 5 35 vs.analyzer/special-form-name?
-b0+905 2 -21 28 -21 43
-b0+910 2 5 12 5 35 vs.analyzer/special-form-name?
 b0+1202 2 5 7 5 83 and
-b0+1204 2 -25 9 -21 45 and
-b0+1286 2 5 7 5 83 and
 b0+1288 2 5 36 5 82
 b0+1290 2 5 63 5 78
 b0+1322 2 5 36 5 82

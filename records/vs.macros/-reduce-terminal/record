@@ -1,0 +1,35 @@
+vs-record 1
+name vs.macros/-reduce-terminal
+source src/vs/macros.vs
+span sha256:bc9a584e7d05d1e82e336a9119ae2a37493e305e78f109dfb496815c245bccdd 1595
+module fn fn.wasm sha256:3d33843d792e03f2f9cab5cc619e23fc925fc2556de4c167ad6f79f8e6b8ce53 10360 kind=1
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.macros/-fnth"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "/"
+leaf fn 4 "str"
+leaf fn 5 "vs.macros/-last-segment"
+leaf fn 6 "vs.macros/-val-eq"
+leaf fn 7 "clojure.core/"
+leaf fn 8 "cljs.core/"
+leaf fn 9 "reduce"
+leaf fn 10 "vs.macros/-strict-eq"
+leaf fn 11 "vs.kernel-collections/reader_accum_new"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/isVector"
+leaf fn 14 "vs.form-runtime/makeVector"
+leaf fn 15 "+"
+leaf fn 16 "*"
+leaf fn 17 "bit-and"
+leaf fn 18 "bit-or"
+leaf fn 19 "bit-xor"
+leaf fn 20 "concat"
+leaf fn 21 "vs.form-runtime/makeList"
+leaf fn 22 "merge"
+inline vs.macros/-acc0
+inline vs.macros/-core-head-name
+inline vs.macros/-make-list
+inline vs.macros/-val-eq
+inline vs.macros/-vec2
+layout value
+minter c8bc69ea0e1ade1766ddd0856bcb6c76a9cefc82ec48fbb69e74ee10631fa559

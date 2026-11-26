@@ -2873,17 +2873,200 @@
 ;; and its gate (which downgraded a walked ->> to the sequential shape
 ;; when a compile-time estimate fell below the min-size threshold) are
 ;; gone. A walked ->> takes the sequential shape unconditionally here,
-;; a reduce-shaped one is claimed by the analyzer's normaliser before
-;; this walk runs, and parallel work goes only through the F6 engine,
-;; never through a threaded expansion.
+;; and parallel work goes only through the F6 engine, never through a
+;; threaded expansion. PROFILE B (B-1): a reduce-shaped ->> chain is
+;; NOT claimed by the analyzer's normaliser on this branch -- f1-walk
+;; leaves it as written (vs.analyzer), and this walk's emission for it
+;; is transduce-direct (below).
 
+;; B-1 TRANSDUCE-DIRECT (profile B): a thread-last chain whose steps are
+;; one transducible group closed by a (reduce f init) terminal is emitted
+;; as the canonical fold itself -- (transduce (comp ...) f init x) --
+;; instead of (reduce f init (sequence (comp ...) x)). VSv1's phase-4b
+;; emission (_rewindGroups) in this tree's dialect. The terminal's head
+;; must name clojure.core's reduce through the walk's own head reading
+;; (-core-head-name, the is-transducible? idiom). A non-transducible
+;; step, or no step at all, leaves the chain to path-thread exactly as
+;; before.
+;; The 2-arity terminal (reduce f) is admitted only where (f) is a
+;; defined identity for f -- the combiner roster + * bit-and bit-or
+;; bit-xor concat merge (min / max / conj are NOT admitted: their
+;; 0-arity is not an identity -- (min) and (conj) do not even
+;; answer). It emits the FOUR-arity transduce with the identity
+;; spelled as the init form, so the pipeline reads the emission
+;; exactly as it reads a hand-spelled (transduce xf f init coll) --
+;; the only transduce spelling F1's view-site recogniser takes.
+;; Any other 2-arity terminal leaves the chain to path-thread.
+;; COMPLETION RULE (measured defect, pairs 2 and 4): a reduce terminal
+;; has no completion step, but transduce calls (f result) when the
+;; source is exhausted -- an RF with no 1-arity (museum add-row) throws
+;; ArityException (RUN-TRIP form 684, rc 1). The emission therefore
+;; wraps the RF in (completing f) unless it is provably
+;; completion-safe: a bare symbol of the identity-1-arity roster
+;; + * min max conj bit-and bit-or bit-xor merge ((f x) = x), or a fn
+;; literal with a visible 1-arg arity. completing's completion is the
+;; identity -- exactly reduce behaviour -- so the wrap is
+;; unobservable where it is not needed. + stays bare (c07/c20 prices
+;; untouched); add-row takes the wrap, the shape the hand-spelled
+;; brc_xd control proved in step 1.
+(defn- -reduce-terminal [form]
+  ;; [arity init-form] for a reduce terminal, nil for none: arity 3
+  ;; takes the written init; arity 2 the roster identity as a form
+  (if (vs.form-runtime/isList form)
+    (let [hd (-fnth form 0)
+          cnt (vs.form-runtime/formCount form)]
+      (if (reader-symbol? hd)
+        (let [hns (reader-symbol-ns hd)
+              h (-core-head-name (if (nil? hns)
+                                   (reader-symbol-name hd)
+                                   (str hns "/" (reader-symbol-name hd))))]
+          (if (-val-eq h "reduce")
+            (if (-val-eq cnt 3)
+              (-vec2 3 (-fnth form 2))
+              (if (-val-eq cnt 2)
+                (let [f (-fnth form 1)]
+                  (if (reader-symbol? f)
+                    (let [fns (reader-symbol-ns f)
+                          fh (-core-head-name (if (nil? fns)
+                                                (reader-symbol-name f)
+                                                (str fns "/" (reader-symbol-name f))))]
+                      (cond
+                        (-val-eq fh "+") (-vec2 2 0)
+                        (-val-eq fh "*") (-vec2 2 1)
+                        (-val-eq fh "bit-and") (-vec2 2 -1)
+                        (-val-eq fh "bit-or") (-vec2 2 0)
+                        (-val-eq fh "bit-xor") (-vec2 2 0)
+                        (-val-eq fh "concat") (-vec2 2 (-make-list (-acc0)))
+                        (-val-eq fh "merge") (-vec2 2 nil)
+                        :else nil))
+                    nil))
+                nil))
+            nil))
+        nil))
+    nil))
+
+(defn transduce-direct [x forms]
+  (let [n (vs.form-runtime/formCount forms)]
+    (if (< n 2)
+      nil
+      (let [term (-fnth forms (- n 1))
+            tinfo (-reduce-terminal term)]
+        (if (nil? tinfo)
+          nil
+          (let [steps (-prefix-of forms (- n 1))
+                sn (- n 1)]
+            (if (loop [i 0]
+                  (if (< i sn)
+                    (if (is-transducible? (-fnth steps i))
+                      (recur (+ i 1))
+                      false)
+                    true))
+              (let [rf0 (-fnth term 1)
+                    wrap (-make-list (-acc-push (-acc1 (-sym "completing")) rf0))
+                    rf (if (reader-symbol? rf0)
+                         (let [fns (reader-symbol-ns rf0)
+                               fh (-core-head-name (if (nil? fns)
+                                                     (reader-symbol-name rf0)
+                                                     (str fns "/" (reader-symbol-name rf0))))]
+                           (if (or (-val-eq fh "+") (-val-eq fh "*")
+                                   (-val-eq fh "min") (-val-eq fh "max")
+                                   (-val-eq fh "conj") (-val-eq fh "bit-and")
+                                   (-val-eq fh "bit-or") (-val-eq fh "bit-xor")
+                                   (-val-eq fh "merge"))
+                             rf0
+                             wrap))
+                         (if (vs.form-runtime/isList rf0)
+                           (let [h0 (-fnth rf0 0)]
+                             (if (and (reader-symbol? h0)
+                                      (let [hn (reader-symbol-name h0)]
+                                        (or (-val-eq hn "fn") (-val-eq hn "fn*"))))
+                               (let [a1 (-fnth rf0 1)]
+                                 (if (vs.form-runtime/isVector a1)
+                                   (if (-val-eq (vs.form-runtime/formCount a1) 1)
+                                     rf0
+                                     wrap)
+                                   (if (loop [i 1]
+                                         (if (< i (vs.form-runtime/formCount rf0))
+                                           (let [ar (-fnth rf0 i)]
+                                             (if (and (vs.form-runtime/isList ar)
+                                                      (vs.form-runtime/isVector (-fnth ar 0))
+                                                      (-val-eq (vs.form-runtime/formCount (-fnth ar 0)) 1))
+                                               true
+                                               (recur (+ i 1))))
+                                           false))
+                                     rf0
+                                     wrap)))
+                               wrap))
+                           wrap))]
+                (-make-list
+                  (-acc-push
+                    (-acc-push
+                      (-acc-push
+                        (-acc-push (-acc1 (-sym "transduce"))
+                                   (compose-xfs steps))
+                        rf)
+                      (-fnth tinfo 1))
+                    x)))
+              nil)))))))
 ;; (auto>> x & forms) -- like x>>: fused sequential threading
 (defn expand-auto-thread-last [x forms]
-  (path-thread x (transducify-thread forms false) true))
+  (let [td (transduce-direct x forms)]
+    (if (nil? td)
+      (path-thread x (transducify-thread forms false) true)
+      td)))
 
 ;; (auto> x & forms) -- like x>: fused thread-first
 (defn expand-auto-thread-first [x forms]
   (fused-thread-first x (transducify-thread forms false)))
+
+;; B-1 FRONT WALK (profile B): the fold-chain rewrite applied to a root
+;; form BEFORE the analyzer's site machinery (vs.analyzer/auto-walk-
+;; analyze calls this first). A ->> chain transduce-direct accepts is
+;; replaced by the canonical (transduce (comp ...) f init src) in the
+;; source itself, so the pipeline downstream reads it exactly as it
+;; reads the hand-spelled form -- F1's view-site lowering included.
+;; (The same emission at the arrow walk, expand-auto-thread-last,
+;; comes too late for that lowering and runs the generic runner.)
+;; Everything else is rebuilt unchanged: vectors and lists walked
+;; element-wise, quoted / no-fuse / syntax-quote forms not entered --
+;; the auto-walk's own discipline, minus its -> / ->> retargeting,
+;; which stays the arrow walk's business for the chains this walk
+;; refuses.
+(declare b1-fold-walk)
+(defn- -b1-walk-range [form k n]
+  (-make-vector
+    (loop [j k acc (-acc0)]
+      (if (< j n)
+        (recur (+ j 1) (-acc-push acc (b1-fold-walk (-fnth form j))))
+        acc))))
+
+(defn- b1-fold-walk-list [form]
+  (let [n (vs.form-runtime/formCount form)
+        head (-fnth form 0)
+        head-name (if (reader-symbol? head) (reader-symbol-name head) nil)]
+    (if (or (-val-eq head-name "quote") (-val-eq head-name "no-fuse")
+            (-val-eq head-name "syntax-quote"))
+      form
+      (if (-val-eq head-name "->>")
+        (if (< n 3)
+          form
+          (let [seed (b1-fold-walk (-fnth form 1))
+                steps (-b1-walk-range form 2 n)
+                td (transduce-direct seed steps)]
+            (if (nil? td)
+              (-make-list (-acc-into (-acc2 (-sym "->>") seed) steps))
+              td)))
+        (-make-list (-acc-into (-acc1 head) (-b1-walk-range form 1 n)))))))
+
+(defn b1-fold-walk [form]
+  (if (or (not (-js-obj? form))
+          (-val-eq (vs.form-runtime/formCount form) 0))
+    form
+    (if (vs.form-runtime/isVector form)
+      (-re-tag form (-b1-walk-range form 0 (vs.form-runtime/formCount form)))
+      (if (vs.form-runtime/isList form)
+        (b1-fold-walk-list form)
+        form))))
 
 ;; U2.2 HOOK (CF-D5 (iii)): (auto-par>> x & forms) is deleted — the shape
 ;; dies with the walk's use of it, and a user-typed auto-par>> no longer

@@ -2,29 +2,33 @@ vs-record 1
 name vs.analyzer/f6-s1-top
 source src/vs/analyzer.vs
 span sha256:687a86e750d5950b79d2ccca204c8b1ef440d7e3f358d6a6b98d502ad7a441d0 1891
-module fn fn.wasm sha256:a9290756f367b26d51e2dc98cdff342a7e1538da36d6c01792fd5b1e8f9d851c 3989 kind=1
-leaf fn 0 "vs.macros/f6-on?"
-leaf fn 1 "vs.macros/f6-site-rf"
-leaf fn 2 "vs.macros/f6-root-lowered?"
-leaf fn 3 "__f6cap"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/f6-pa-emitted"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "vs.analyzer/f6-emitted"
-leaf fn 11 "form-count"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.macros/f6-descriptor"
-leaf fn 16 "vs.macros/f6-identity-wrap"
-leaf fn 17 "reset!"
-leaf fn 18 "do"
-leaf fn 19 "vs.reader-host/sym"
-leaf fn 20 "vs.macros/f6-cap-defn"
-leaf fn 21 "vs.analyzer/make-list"
+module fn fn.wasm sha256:aeedded80aa7b9aef2ca3900b8b122550cc70caf58acb6553a11d9816d793115 4339 kind=1
+leaf fn 0 "vs.macros/f6-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_F6"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.macros/f6-site-rf"
+leaf fn 9 "vs.macros/f6-root-lowered?"
+leaf fn 10 "__f6cap"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/f6-pa-emitted"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/f6-emitted"
+leaf fn 16 "form-count"
+leaf fn 17 "js-nth"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf fn 19 "vs.macros/f6-descriptor"
+leaf fn 20 "vs.macros/f6-identity-wrap"
+leaf fn 21 "do"
+leaf fn 22 "vs.reader-host/sym"
+leaf fn 23 "vs.macros/f6-cap-defn"
+leaf fn 24 "vs.analyzer/make-list"
 inline vs.analyzer/agg-join-defs
+inline vs.macros/f6-on?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185,d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d,57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter c8bc69ea0e1ade1766ddd0856bcb6c76a9cefc82ec48fbb69e74ee10631fa559

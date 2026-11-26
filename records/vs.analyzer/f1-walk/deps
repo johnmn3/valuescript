@@ -10,6 +10,7 @@ reader-symbol-name
 reader-symbol-ns
 reader-symbol?
 vs.analyzer/auto-walk-skip-head?
+vs.analyzer/f1-core-head?
 vs.analyzer/f1-emit
 vs.analyzer/f1-emit-names-culprit
 vs.analyzer/f1-emit-names-ok?
@@ -23,6 +24,7 @@ vs.analyzer/f1-why-off!
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/mx-macro-for-head
+vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

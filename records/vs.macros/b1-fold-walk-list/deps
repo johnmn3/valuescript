@@ -1,0 +1,17 @@
+<
+nil?
+reader-symbol-name
+reader-symbol?
+vs.form-runtime/formCount
+vs.macros/-acc-into
+vs.macros/-acc1
+vs.macros/-acc2
+vs.macros/-b1-walk-range
+vs.macros/-fnth
+vs.macros/-make-list
+vs.macros/-sym
+vs.macros/-val-eq
+vs.macros/b1-fold-walk
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/transduce-direct

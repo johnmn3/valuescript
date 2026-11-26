@@ -1,0 +1,11 @@
+not
+vs.form-runtime/formCount
+vs.form-runtime/isList
+vs.form-runtime/isVector
+vs.macros/-b1-walk-range
+vs.macros/-js-obj?
+vs.macros/-re-tag
+vs.macros/-val-eq
+vs.macros/b1-fold-walk-list
+vs.macros/defn-core
+vs.macros/or-core

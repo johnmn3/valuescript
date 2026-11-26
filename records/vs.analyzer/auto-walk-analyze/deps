@@ -18,5 +18,6 @@ vs.analyzer/f6-c9-top
 vs.analyzer/rd-walk-held
 vs.analyzer/vs-analyze
 vs.macros/auto-walk-form
+vs.macros/b1-fold-walk
 vs.macros/defn-core
 vs.macros/f6-on?
