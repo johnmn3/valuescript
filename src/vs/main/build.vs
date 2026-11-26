@@ -738,22 +738,6 @@
                   out)
               (do (fs/rm-rf tmp) nil))))))))
 
-(defn warm-natives!
-  "THE NATIVE WARM-UP: the native objects a compile can need built ahead — the builder's, the core's, and each core
-   variant's (rx, lib, rx+lib: derived, then built) — so a caller that bounds its compiles (vs test's per-file bound)
-   does not pay them inside a bound. Each step is a cache hit once done (vs-aot's cache law; core-variant's file), so a
-   warm box pays only the lookups. Answers the count of objects checked.
-   MEASURED before (2026-11-25, frodo #19, a fresh clone and caches, the native suite A/B's 17 DIFFs): 6 files walled
-   at their 60 s compile bound on the first native compiles — the front's object was built by its warm-up, the
-   builder's and the core variants' inside the files' bounds; the same files with the caches warm all passed."
-  [ctx]
-  (native-build! ctx (artifact ctx))
-  (if (and (core-usable? ctx) (fs/file? (path ctx (core-modules-file ctx))))
-    (do (native-build! ctx (core ctx))
-        (+ 2 (count (keep (fn [mods] (when-let [v (core-variant ctx mods)] (native-build! ctx v)))
-                          ["rx" "lib" "rx+lib"]))))
-    1))
-
 ;; ── the link (link_stream, unres_policy) ─────────────────────────────────────────────────────────────────────────────
 
 (defn unres-policy
@@ -959,6 +943,28 @@
    A tool that does not compile: its compile output on stderr, nil."
   [ctx name]
   (vs-tool-src ctx name (str (:vsroot ctx) "/toolchain/" name ".vs")))
+
+(defn warm-natives!
+  "THE NATIVE WARM-UP: the native objects a compile can need built ahead — the builder's, the core's, and each core
+   variant's (rx, lib, rx+lib: derived, then built) — so a caller that bounds its compiles (vs test's per-file bound)
+   does not pay them inside a bound — and the source map's tool (toolchain/attach-sourcemap.vs, compiled once by
+   vs-tool, then built), which every compile's link runs unless VS_SOURCEMAP=0. Each step is a cache hit once done
+   (vs-aot's cache law; core-variant's file; vs-tool's), so a warm box pays only the lookups. Answers the count of
+   objects checked.
+   MEASURED before (2026-11-25, frodo #19, a fresh clone and caches, the native suite A/B's 17 DIFFs): 6 files walled
+   at their 60 s compile bound on the first native compiles — the front's object was built by its warm-up, the
+   builder's and the core variants' inside the files' bounds; the same files with the caches warm all passed. MEASURED
+   (2026-11-26 5:27-5:38 AM ET, this box, fresh caches, a one-deftest file needing the lib variant) with the builder,
+   core and variants warmed: still WALLED(compile rc 124: timeout 60s) on every run — the windowed compile 30 s, then
+   the attach-sourcemap tool's first native build, killed at the bound each time, so never kept."
+  [ctx]
+  (native-build! ctx (artifact ctx))
+  (+ (if (= "0" (env ctx "VS_SOURCEMAP")) 0 (if-let [t (vs-tool ctx "attach-sourcemap")] (do (native-build! ctx t) 1) 0))
+     (if (and (core-usable? ctx) (fs/file? (path ctx (core-modules-file ctx))))
+       (do (native-build! ctx (core ctx))
+           (+ 2 (count (keep (fn [mods] (when-let [v (core-variant ctx mods)] (native-build! ctx v)))
+                             ["rx" "lib" "rx+lib"]))))
+       1)))
 
 (defn attach-sourcemap
   "attach_begin + attach_end, in sequence: the source map's tool over the windows <lk>/r<i>/ and the linked
