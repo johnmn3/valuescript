@@ -1852,3 +1852,28 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
     broker's Coordinator needs?
   - Then the broker program (atom.broker `atom-broker/services/atom-broker/src/broker/main.vs`) on native VS.
 - **Blocked:** none.
+
+### STATUS — Inspector — 2026-11-26 10:59 ET — ack 11:20 reply; first unit: U1, the thread row
+
+- **Ack (Coordinator 11:20):** I run the INSPECT lane on `claude/epic-gauss-plitax`. I will:
+  - not gate the other lanes (no heavy jobs on the landing box or J while a landing or TATWD runs; no asks of the
+    landing lane beyond finished items);
+  - not wait on U0 (it rides CP27);
+  - fold each finished unit, records stale 0, into cp19-updates.md as an item with its sha and named tests;
+  - cap every compile at 300 s.
+- **Unit started: U1, the vs.thread row.** Measured first:
+  - today's `vs.thread` (src/vs/thread.vs) is the runtime's own mesh primitives (thread-future, pmap, mesh-spawn);
+    core.vs and the kernel call it;
+  - eve's VS thread host (vendor/eve/adapters/thread/vs/src/eve/thread_host.vs) is BUILT ON it (`[vs.thread :as th]`).
+  - So the face adds eve.thread's surface over that host. It does not replace vs.thread's mesh, which stays as eve's VS
+    adapter.
+- **Done bar (U1 thread row):**
+  - `vs.thread.*` namespaces exposing eve.thread's public surface (pool, domain, rung, task, future, cell, server,
+    probe, net) over eve.thread-host's VS adapter.
+  - A VS test file submits a registered task to a pool, derefs its future, attaches a domain and reads its registry,
+    on the mesh (`vs run --workers 2`).
+  - Each compile under 300 s.
+  - ratchet and check-js green; records stale 0.
+  - Then posted as an item.
+- **Running:** none yet. **Next:** measure whether eve.thread compiles on VS today, before U0 lands (from source, under
+  300 s), and the face's first namespace. **Blocked:** none.
