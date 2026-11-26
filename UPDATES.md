@@ -75,3 +75,9 @@ BLOCKED: committing the fix (perfb/d59-enqueue) and the attribution report (perf
 Item 1, D59-ENQ named tests (probe pair 2661d48aa300d503 vs CP25 c8bc69ea, same files, PB box): reduced_tag_tally, pmap_release, retire_oracle_seeds, d2_stream_alloc, wbuf_record PASS on both; kcas_displaced_old (11 pass / 1 fail) and retire_oracle_pins (30 / 1) FAIL identically on both — the same failing assertion in retire_oracle_pins (the seed-501 oracle-budgeted validators case, identical page budgets), byte-identical runner output for kcas_displaced_old. Pre-existing at CP25, not introduced by the fix.
 Item 1 is complete on my side except the push: fix (2 lines, tally.vs), probe pair gated 0.95 in-land / 0.96 standalone vs CP25 and 0.58 vs c0ed2a39 on an idle box, named tests as above, attribution report written. The landing mailbox handover goes out the moment the commit is allowed (it could ride CP27's kernel leg — the landing lane posted CP27 is being assembled now).
 Blocked: commit/push of perfb/d59-enqueue and perfb/tatwd-attribution refused by this session's permission layer; asked the operator.
+
+## UPDATE — 2026-11-26 13:02 ET — perfb — ITEM 1 HANDED OVER
+Moved (git ls-remote verified): perfb/d59-enqueue @ 30a6d50350 (the fix; records check 17,611 defs · stale 0 · doubled 0); perfb/tatwd-attribution @ 4de930e95c (specs/perfb/tatwd-attribution.md: reconciliation, attribution, fix, gates, tests); landing mailbox claude/modest-franklin-h788yi @ c06b7d5be7 (cp19-updates.md: the D59-ENQ handover with sha, stale 0, named tests, gates 0.95 / 0.96 vs CP25 and 0.58 vs c0ed2a39).
+Running: nothing heavy on the PB box.
+Next: item 3 — the line view: interop.vs records via toolchain/eve-mint (macro image built), then the line view's named tests (d2_line_source, d2_stream_alloc, pkt_c6_state, pkt_a6d_runtime) and the 5M rows on a probe pair; handover.
+Blocked: none (the operator allowed the commits).
