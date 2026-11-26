@@ -2474,3 +2474,23 @@ John asked for the plan's items done in a row (~12:45 PM). The tip now holds, be
     session_test, hi_router_test.
 - **The units' state** is INSPECT-SIMULATOR-PLAN §1b: each unit's check, and whether it waits on CP27's mint or the
   landing.
+
+## Perf-B — TATWD item 1 handover — 2026-11-26 1:02 PM ET
+- **Item: D59-ENQ — the TATWD attribution's fix.** Branch `perfb/d59-enqueue` @ `30a6d50350` (one commit over zealous
+  `e73fe8a5e4`; `src/vs/kernel/wasm/tally.vs` only, two lines).
+  - **What:** D59's `tl_enqueue_d` / `tl_enqueue_u0` had their arms swapped. A put that queued was also pended (two
+    entries per zero, each re-put by `tl_zp_drain`); a put the queue refused answered 1 with no entry (a leak). Live in
+    CP25's kernel `2832f96e`.
+  - **Records check:** 17,611 definitions · stale 0 · doubled 0. A kernel source: it needs the landing's kernel leg
+    (`KERNEL_KEYSTREAM=1 kernel-rebuild`, then the runtime leg).
+  - **Probe pair, PB box, procedure §3 over `e73fe8a5e4`:** kernel `b131cc7434c28290`, builder `2661d48aa300d503`,
+    core `a436cb1d6329934c`. Speed gate, idle box: in-land vs CP25 **0.95**, standalone vs CP25 **0.96**, standalone vs
+    `c0ed2a39` **0.58** — all PASS.
+  - **Named tests (same files, fix pair and CP25):** `reduced_tag_tally`, `pmap_release`, `retire_oracle_seeds`,
+    `d2_stream_alloc`, `wbuf_record` pass on both. `kcas_displaced_old` (11/1) and `retire_oracle_pins` (30/1) fail
+    identically on both — pre-existing at CP25, not this change.
+  - **Attribution (why this is the item):** the Nov 11 pair rebuilt byte-identical (`55f3e05d`), 1.08 vs `c0ed2a39` on an
+    idle box; its probe profile adds only D59's pend + drain (~880 ms of ~7.2 s). The rest of the Nov 11 set is already
+    in zealous (20 of 21 patches; #20 reverted on measurement 11-14). Report: `perfb/tatwd-attribution` @ `4de930e95c`,
+    `specs/perfb/tatwd-attribution.md`.
+  - It can ride CP27's kernel leg if CP27 rebuilds the kernel; otherwise it is a kernel landing of its own.
