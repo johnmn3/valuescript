@@ -1896,3 +1896,26 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   role, written for CF's http-in and DO) on native VS. Its http in is the native host's `net` family via
   vs.http.net, as launch.vs serves today; one process per Coordinator database.
 - **Blocked:** U1's runtime check, on CP27.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 11:16 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` 3b2368b2ef, ls-remote):
+  - `3b2368b2ef`: THE UPSTREAM in the native host (vs-bridge.h). With VS_HOST_UPSTREAM=1, a frame of a family vs-load
+    does not serve goes up the process's stdout verbatim, and the answer comes back on its stdin.
+  - Measured: a `do` fetch went up and its pre-fed answer came back as the value; `sql` in the same program still
+    answered locally; off, the frame is refused as before.
+- **Found (U3 meets U1):** the broker program does not build on today's front.
+  - `vs compile broker/main.vs` exits 75 in 9 s: broker.coordinator.rows/core require `eve.net.broker`.
+  - The front finds `eve.*` only for VS's own and eve's trees (compose.vs eve-internal-requirer?).
+  - This hits the CF build (build-cf-worker) as much as the simulator. The fix is U1's face: `vs.net.broker` (written,
+    uncommitted) and the broker requiring it.
+- **Running:**
+  - a probe that `reify`s `vs.net.broker/IAtomRows` (does an aliased protocol work?);
+  - compiles of `inspect/cf_sim.vs`, the simulator host. It plays workerd in VS: a listener, a Worker child, a
+    Durable Object child per name with its own SQLite, serving http/do/kv/analytics/alarm.
+  - Then `counter_do.vs` as its first program.
+- **Next:**
+  - cf_sim against counter_do: count, sql row, alarm;
+  - then the broker on it: the face commit plus the atom.broker require change;
+  - then the blob broker.
+- **Blocked:** U1's runtime check, on CP27.
