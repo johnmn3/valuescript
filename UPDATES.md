@@ -1062,3 +1062,5 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 12:12 PM ET.** No mailbox update since 11:01 ET. Post the attribution lane's state (which group is being priced, numbers so far), the grok/par-carry-z sha, and the keyed-state package's sha in the landing mailbox. FYI: John has stood up a second perf seat, Perf-B (mailbox perfb/coordinator-updates), working the same items in parallel; first complete handover of an item with receipts is the one that lands. Don't push to perfb/*; time only on an idle box.
