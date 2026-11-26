@@ -154,7 +154,7 @@ require `vs.*`.
 | L10 | **dom**: eve.dom.{core,codec,headless,vs-host} | the page bridge (vs.host's dom family; `term/hosts/browser`) | eve.dom.vs-host | `vs.dom` (and `vs.dom.<eve sub-ns>`) | facade exists; names to normalize |
 | L11 | **datasets**: eve.dataset, eve.dataset.{argops,batch,functional}, eve.alpha, eve.alpha.{col,ds,tensor}, eve.tensor | none (eve only) | — | `vs.dataset.*`, `vs.alpha.*`, `vs.tensor` | to do (plain facades) |
 
-**Bytes: one value, the binary (CORRECTION, 2026-11-26 12:40 PM ET).** At 12:08 PM, and again at 12:30 PM in a
+**Bytes: one value, the binary (CORRECTION, 2026-11-26 ~12:08 PM ET).** At 12:08 PM, and again in a
 question to John, I set `vs.net.bytes`'s byte strings against eve.net.bytes's byte vectors, as if one had to be
 chosen. That framing was wrong: both are representations from before the binary work (binary-native.md §7, B1;
 eve's `eve.bin`), and this tree already holds the answer.
@@ -176,7 +176,7 @@ eve's `eve.bin`), and this tree already holds the answer.
     deleted when the last one moves.
   - The callers are the vs.net stack, `vs.http.net`, `vs.tier`, `vs.merkle`, `vs.aegis.header`,
     `vs.meter.input`, the tests, and this lane's own `inspect/cf_sim.vs` and `inspect/blob_broker.vs`.
-- **No question remains for John here.** The 12:30 PM question is withdrawn.
+- **No question remains for John here.** The question I put to John is withdrawn.
 
 **`vs.mmap`** (12:08 PM: "not the same API as eve.region") is under the 12:10 ruling all the same. It moved to
 `vs.base.region` with `vs.region` as the facade (`14594b83a5`).
