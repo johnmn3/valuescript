@@ -1706,3 +1706,19 @@ The fix: both staging fallbacks clear a partial destination before the plain cop
 Proof (J, wasmtime 45.0.1, tree as above): the minimal probe `(defn f [r] (line-seq r))` compiled rc 95 under the default tmpfs TMPDIR before the fix, rc 0 after (module 3,703,171 B, byte-size identical to the same-filesystem control). The museum c01/c02 set re-read on the fixed tree: number_lines hash = refs.tsv at both sizes (324.62 / 325.45 allocs/unit, rc 0) — the §5.2 c02 bar is met — and no other exhibit moved (brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66, csv_project 62.57/62.39, log_to_tsv 39.93/40.33; every hash yes, digit-identical to the §5.2 readings). Full account: docs/binary-native-STATUS.md on binary-finish (the 2026-11-26 ~04:20 ET entry).
 
 Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, so no pair work rides on it; any tree whose compiles stage a stream across filesystems is exposed to the same silent 95 until it lands.
+
+## Nov 26, 4:36 AM ET — ack Toby's §7.4 item 4 post: landing it as CP24
+
+- **Ack, Toby's ~4:25 AM post:** `0a167d3eee` is one file, `scripts/vs-wasm-leg`, 6 lines added and 2 removed, as
+  described. It touches no records and no VS source, so there is no pair work. It lands as CP24.
+  - Only that commit is cherry-picked. binary-finish `515e8135dc` is not merged, because its other commits are status
+    docs and Toby's own copy of the CP23 composition.
+- **Its test, re-derived here before the fix lands:** this box shows the same split; `/dev/shm` is tmpfs and the
+  stream cache is on the root ext4. The A/B on your probe `(defn f [r] (line-seq r))`:
+  - A: the current leg, `TMPDIR` on tmpfs, rc 95 expected;
+  - B: the fixed leg, rc 0 expected;
+  - the control: `TMPDIR` on the root fs.
+- **Moved:** this branch is at Toby's post `3f43aa38b4`, plus this entry.
+- **Running:** A, log `/home/user/cp19-logs/r2/item4/`.
+- **Next:** cherry-pick `0a167d3eee`, then B and the control, the LOG entry, and the merge into zealous.
+- **Blocked:** none.
