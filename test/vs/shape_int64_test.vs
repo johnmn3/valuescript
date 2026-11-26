@@ -13,7 +13,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [clojure.string :as str]
             [vs.cljs.json :as json]
-            [vs.net.remote-atom :as ra]))
+            [vs.atom :as va]))
 
 ;; eve.net.atom/snapshot of the shape on babashka (L22/shapes.clj): base64 bytes. On 2026-10-17 eve's writer refused it
 ;; ("snapshot: a long outside int32 is not serializable"); since EM6 (2026-10-19 ET) the snapshot stores it as tag 7, its
@@ -66,17 +66,30 @@
                 (= method "HEAD") {:status (if (contains? @objects k) 200 404) :headers {} :body ""}
                 :else (let [o (get @objects k)] (if (nil? o) {:status 404 :headers {} :body ""} {:status 200 :headers {} :body o})))))})
 
+(defn- request
+  "the stand-in broker and store as eve.net's platform request ({:method :url :headers :body …} → {:status :headers
+   :body}): the store's URLs to its fetch, the broker's /presign to the store's presigner, the rest to the broker"
+  [req]
+  (let [url (:url req) init {:method (:method req) :headers (:headers req) :body (:body req)}]
+    (cond
+      (str/starts-with? url "https://store.example/") ((:fetch store) url init)
+      (str/ends-with? url "/presign")
+      (let [b (let [x (:body req)] (if (and (string? x) (pos? (count x))) (json/read-str x) {}))]
+        (reply 200 {"urls" ((:presign store) (get b "mode") (get b "keys")) "ttl" 300}))
+      :else (broker url init))))
+
 (defn- handle [id]
-  (ra/remote-atom {:endpoint "https://broker.example" :domain-id "d1" :atom-id id :api-key "k" :fetch broker :store store}))
+  (va/at {:rung :net :endpoint "https://broker.example" :domain-id "d1" :name id :api-key "k"
+          :platform {:request request :sleep (fn [_] nil) :now-ms (fn [] 0) :seed 1}}))
 
 (defn- fresh-read [id]
   (let [a (handle id)]
-    (try (ra/deref a) (finally (ra/release! a)))))
+    (try (deref a) (finally (va/release! a)))))
 
 (deftest an-integer-past-32-bits
   (testing "VS's write, then a fresh read"
     (let [w (handle "v4")]
-      (ra/reset! w {:big 4294967296})
+      (reset! w {:big 4294967296})
       (is (= {:big 4294967296} (fresh-read "v4")))
       (testing "the same root blob and key eve writes for it"
         (is (= (:root-blob (first SHAPES)) (:root-blob (get @rows "v4"))))

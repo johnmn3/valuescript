@@ -21,7 +21,7 @@
             [vs.dom :as dom]
             [vs.host :as host]
             [vs.net.coordinator :as coord]
-            [vs.net.remote-atom :as ra]))
+            [vs.atom :as va]))
 
 (def POLL-MS 2000)
 (def ATOMS ["counter" "app-state"])
@@ -88,9 +88,14 @@
     (note! (str "deref " id) (nil? (:error dr)) ms (:error dr))
     (swap! -st assoc-in [:atoms id :meta] {:epoch (:epoch dr) :root-key (:root-key dr) :ms ms :error (:error dr)})))
 
+(defn- atom-at
+  "the broker's atom a cfg names, as an ordinary atom (vs.atom/at: the core's deref / swap! / reset! on it)"
+  [c]
+  (va/at {:rung :net :endpoint (:endpoint c) :domain-id (:domain-id c) :name (:atom-id c) :api-key (:api-key c)}))
+
 (defn- atom-value! [id]
-  (let [a (ra/remote-atom (atom-cfg id))
-        v (timed (str "value " id) (fn [] (try (ra/deref a) (finally (ra/release! a)))))]
+  (let [a (atom-at (atom-cfg id))
+        v (timed (str "value " id) (fn [] (try (deref a) (finally (va/release! a)))))]
     (swap! -st assoc-in [:atoms id :value] v)))
 
 (defn- details! []
@@ -115,19 +120,19 @@
 ;; ── the actions ───────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- ensure-atoms! []
   (doseq [id ATOMS] (timed (str "create " id) (fn [] (coord/create-atom (atom-cfg id)))))
-  (let [a (ra/remote-atom (atom-cfg "counter"))]
-    (timed "init counter" (fn [] (try (when (empty? (ra/deref a)) (ra/reset! a {:n 0})) (finally (ra/release! a))))))
-  (let [a (ra/remote-atom (atom-cfg "app-state"))]
+  (let [a (atom-at (atom-cfg "counter"))]
+    (timed "init counter" (fn [] (try (when (empty? (deref a)) (reset! a {:n 0})) (finally (va/release! a))))))
+  (let [a (atom-at (atom-cfg "app-state"))]
     (timed "swap! app-state"
-           (fn [] (try (ra/swap! a (fn [v] (-> v
+           (fn [] (try (swap! a (fn [v] (-> v
                                                (assoc :boots (inc (get v :boots 0)))
                                                (assoc :last-boot (now))
                                                (assoc :page "vs inspect"))))
-                       (finally (ra/release! a)))))))
+                       (finally (va/release! a)))))))
 
 (defn- swap-counter! []
-  (let [a (ra/remote-atom (atom-cfg "counter"))]
-    (timed "swap! counter" (fn [] (try (ra/swap! a (fn [v] (assoc v :n (inc (get v :n 0))))) (finally (ra/release! a))))))
+  (let [a (atom-at (atom-cfg "counter"))]
+    (timed "swap! counter" (fn [] (try (swap! a (fn [v] (assoc v :n (inc (get v :n 0))))) (finally (va/release! a))))))
   (refresh!))
 
 (defn- run-job! []

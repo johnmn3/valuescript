@@ -9,7 +9,7 @@
      update!, edit!, the e-* path edits …), served by vs.base.atom.
    close! closes either: a vs.base.atom domain (a map with :slot) through the base, anything else through eve.atom.
    A program names vs.atom, never eve.atom, eve.net.atom or vs.base.atom."
-  (:refer-clojure :exclude [init-domain-root! register-view-read! register-deref-deliver! register-notify-listener! watch-add watch-remove validator-check! fire-watches! IEveAtom IEveAtomDomain persistent? eve->clj same? set-region-off! $* set-foreign-policy! read-pinned add-watch* remove-watch* get-watches set-validator* get-validator compare-and-set!* SharedAtom domain-lookup MEM-BUDGET-DESKTOP MEM-BUDGET-BROWSER MEM-BUDGET-WORKERD persistent-atom-domain applied-request-seq join-atom-domain close-atom-domain! close! sync! lookup-or-create-mmap-atom! registered-name meta-atom version seal persistent-atom atom atom-sio shared-atom? global-domain atom-domain register-worker! unregister-worker! update-heartbeat! check-worker-liveness get-current-epoch increment-epoch! begin-read! end-read-epoch! with-read-epoch get-min-active-epoch retire-block! try-free-retired! sweep-retired-blocks! mark-stale-workers! imul murmur3 mask-hash node-bit eve-bytes eve-value key-hash read-coll join! e-get-in e-assoc-in e-update-in e-dissoc-in slot-capacity named-atom value get-in* update! reset-value! edit! update-in! assoc-in! dissoc-in! at])
+  (:refer-clojure :exclude [init-domain-root! register-view-read! register-deref-deliver! register-notify-listener! watch-add watch-remove validator-check! fire-watches! IEveAtom IEveAtomDomain persistent? eve->clj same? set-region-off! $* set-foreign-policy! read-pinned add-watch* remove-watch* get-watches set-validator* get-validator compare-and-set!* SharedAtom domain-lookup MEM-BUDGET-DESKTOP MEM-BUDGET-BROWSER MEM-BUDGET-WORKERD persistent-atom-domain applied-request-seq join-atom-domain close-atom-domain! close! sync! lookup-or-create-mmap-atom! registered-name meta-atom version seal persistent-atom atom atom-sio shared-atom? global-domain atom-domain register-worker! unregister-worker! update-heartbeat! check-worker-liveness get-current-epoch increment-epoch! begin-read! end-read-epoch! with-read-epoch get-min-active-epoch retire-block! try-free-retired! sweep-retired-blocks! mark-stale-workers! imul murmur3 mask-hash node-bit eve-bytes eve-value key-hash read-coll join! e-get-in e-assoc-in e-update-in e-dissoc-in slot-capacity named-atom value get-in* update! reset-value! edit! update-in! assoc-in! dissoc-in! at release!])
   (:require [eve.atom :as e]
             [eve.net.atom :as net]
             [vs.base.atom :as b]))
@@ -75,6 +75,11 @@
 (def mark-stale-workers! e/mark-stale-workers!)
 
 
+(defn release!
+  "drops a broker-rooted atom's reader lease (eve.net.atom/release!); nil for any other atom"
+  [a]
+  (try (net/release! a) (catch :default _ nil)))   ; a NetAtom's lease; any other atom has none to drop
+
 ;; close!: a vs.base.atom domain or an eve atom
 (defn close! [x] (if (and (map? x) (contains? x :slot)) (b/close! x) (e/close! x)))
 
@@ -105,12 +110,14 @@
 
 ;; the location
 (defn at
-  "the atom `loc` names: {:rung :net :endpoint :domain-id :name :api-key [:gak]} or {:rung :disk|:window :domain path
-   :name n [:init v]}"
+  "the atom `loc` names: {:rung :net :endpoint :domain-id :name :api-key [:gak] [:platform p]} or {:rung :disk|:window
+   :domain path :name n [:init v]}. :platform (eve.net.platform's {:request :sleep :now-ms :seed}) stands in for the
+   host's own — a test's broker and store in process."
   [loc]
   (case (:rung loc)
-    :net (net/remote-atom (cond-> {:endpoint (:endpoint loc) :domain-id (:domain-id loc) :atom-id (:name loc)
-                                   :api-key (:api-key loc)}
-                            (:gak loc) (assoc :gak (:gak loc))))
+    :net (let [cfg (cond-> {:endpoint (:endpoint loc) :domain-id (:domain-id loc) :atom-id (:name loc)
+                            :api-key (:api-key loc)}
+                     (:gak loc) (assoc :gak (:gak loc)))]
+           (if-let [p (:platform loc)] (net/remote-atom cfg p) (net/remote-atom cfg)))
     (:disk :window) (e/lookup-or-create-mmap-atom! (e/persistent-atom-domain (:domain loc)) (:name loc) (:init loc))
     (throw (ex-info (str "vs.atom/at: no rung " (pr-str (:rung loc)) " (:net, :disk or :window)") {:loc loc}))))
