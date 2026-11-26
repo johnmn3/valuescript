@@ -1136,3 +1136,14 @@ STATUS — C7 seat — 2026-11-25 19:31 ET — reagami baseline 12/12 on today's
 - **Next:** done bar → the shadow DOM's other callers (replicant, inspect/dashboard, reagami_test, test-browser pages,
   dombench) → item 3 (eve's headless executor) → dom.js's old vsdom / px executor deleted → `vs inspect` → jit perf.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 19:53 ET — upstream reagami's CLJS forms harvested; the done bar's check running on the eve.dom stack
+
+- **Moved:** VS `claude/epic-gauss-plitax` `1fa96dd118` (ls-remote): `bc97beb62f` (cljs-dots forward-declared — the
+  first harvest refused the edit, `Unable to resolve symbol: cljs-dots`, fixed at its source) and `1fa96dd118` (records:
+  cljs-set-form, vs-analyze-symbol, cljs-local-dotted?; RECORDS-CHECK definitions 17597 · stale 0 · doubled 0). No
+  new Coordinator reply.
+- **Running:** ex/reagami_counter/check.py on vs.dom-over-eve.dom + upstream reagami (a fresh dev image for these records,
+  then the compile and the page).
+- **Next:** its result → the shadow DOM's other callers → item 3 (headless) → dom.js's old executor deleted.
+- **Blocked:** none.
