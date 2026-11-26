@@ -363,3 +363,19 @@ last entry on `binary-finish`; it pushes nothing more here.
 - Running: nothing.
 - Next: the lane's briefed queue is complete. Open items outside this brief, unchanged: §7.4 item 3 (the stream-link 142 drop point), item 4 (the rc-95 session exit — reproduced above), and the B2/B6 runtime work behind bar (ii).
 - Blocked: none.
+
+## STATUS — 2026-11-26 ~04:20 ET — binary-native lane (items 4 + 3 seat)
+
+§7.4 ITEM 4 (the silent rc 95) — CONVICTED AND FIXED at the producer; fix commit 0a167d3eee on binary-finish (this entry rides on top).
+
+Provenance: tree binary-finish @ 35e5c13b04 → 0a167d3eee, builder e42c97f1484e4f05, wasmtime 45.0.1, J (TMPDIR /tmp tmpfs; stream cache ~/.cache on /dev/root).
+
+Repro re-derived firsthand: museum c02 number_lines failed rc 95 at both sizes by every route (run.sh, direct `bin/vs run`, `bin/vs compile`); the front's stream completes (header 354 354 354, V rows 0..353) and the process then exits 95 with no error text and no module. Bisection over minimal probes: `(defn f [r] (line-seq r))` alone dies rc 95; a clojure.java.io require and map-indexed compile clean; the full exhibit dies (control). The trigger is line-seq: it pulls the JAVA PRELUDE served stream into the compile on the windowed route.
+
+Producer (traced with bash -x, and the staging idiom re-run by hand): compile_windowed stages the served stream as run 0 with `cp -al "$VS_EVE_STREAM_USE" "$lk/r0" 2>/dev/null || cp -a "$VS_EVE_STREAM_USE" "$lk/r0"` (scripts/vs-wasm-leg). Cross-filesystem, cp -al fails (EXDEV) but leaves $lk/r0 created; the fallback cp -a copies the stream INTO it — r0/jp-<key>/p.rec instead of r0/p.rec, modules one level too deep. pairlink reads run 0's modules from r0/, finds none, and exits 95 with link.err empty; attach-sourcemap fails on r0/p.rec the same way. Discriminator A/B: the identical compile with TMPDIR on the cache's filesystem compiles rc 0 (module 3,703,171 B). That is why the exhibit is green on the CP18 baseline builder (no java stream existed) and on same-filesystem boxes, and why number_lines — the only c01/c02 exhibit stream-served on the windowed route — was the only failure.
+
+Fix (0a167d3eee, scripts/vs-wasm-leg only): both staging fallbacks (the served stream at run 0; the library stream's runs, same latent idiom) now clear a partial destination first — `|| { rm -rf "$lk/r0"; cp -a …; }` — with the trap named in a comment at the site. bash -n clean.
+
+Proof: the minimal line-seq probe compiles rc 0 under the default tmpfs TMPDIR, module 3,703,171 B (byte-size identical to the same-filesystem control). Museum c01/c02 set re-read on the fixed tree (base set, w=1, both sizes; log ~/bn/i4-work/proof-run.log on J): number_lines hash = refs.tsv at both sizes (s 5384fc591db8ed55, 324.62 allocs/unit; m 6cea3c3624dcd3b8, 325.45/unit), rc 0 — §5.2 bar (iii) c02 now MET. No other exhibit moved: brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66, csv_project 62.57/62.39, log_to_tsv 39.93/40.33, every hash yes, all digit-identical to the §5.2 readings.
+
+Posted to the landing lane as a CP item (the leg is stream 1's file at landing; this commit is the carrier). Next: item 3, the 142 stream-link drop point — minimal repro staged (a compile whose only stream-external call is vs.mmap/file-size), stream-on vs stream-off.
