@@ -1209,3 +1209,18 @@ STATUS — C7 seat — 2026-11-25 21:20 ET — idle since the done bar; the port
 - **Next:** inspect/dashboard, test-browser pages, dombench; eve's headless executor (item 3); dom.js's old executor
   deleted; #js array printing; first paint; then `vs inspect`, then jit perf.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 21:42 ET — `vs inspect` on eve.dom: network up, dashboard loads; two reds fixed
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `b1fb847e7c`, eve `787d5fd176`. No new Coordinator reply.
+  `d833a60ca5` inspect/dashboard.vs on page objects (its 6 shadow-DOM calls; vs.dom/page-set! for the page-read ready
+  flag); eve `787d5fd` a number crosses as its double.
+- **inspect/check.py:** `vs inspect --no-open` starts the network and serves (15 s), Ctrl+C stops every node — green; the
+  page then never set __INSPECT_READY__. Re-derived: (1) a box tool — eve's net:local needs babashka >= 1.12.214
+  (`:eve/babashka-too-old`; scratch bb now 1.12.215, outside the repos); (2) the dashboard's form 47 threw
+  `ClassCastException 745/2` — a .vs file's `/` is Clojure's (a ratio), and eve.dom's codec wrote numbers as f64 as
+  they came: now (double v) at the crossing.
+- **Running:** the inspector page again on these.
+- **Next:** inspect/check.py green → the remaining shadow-DOM callers (replicant/Veil, reagami_test, test-browser
+  pages, dombench), item 3 (headless), dom.js's old executor deleted, #js printing, first paint; then jit perf.
+- **Blocked:** none.
