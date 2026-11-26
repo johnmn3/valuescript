@@ -1259,3 +1259,5 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: the provenance machinery around the native scans (cur's provenance-cut/join bucket); the walk bulk-fill stays a kernel-port candidate for stream 1.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 6:12 PM ET.** No update since 16:01 ET (2 h). Post status with each item's layer; the keyed-state 1–3 package to the landing lane is still the overdue handover.
