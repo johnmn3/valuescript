@@ -7566,10 +7566,61 @@
             (vs.jit.wasm-builder/f64-convert-i32-s mb)
             (vs.jit.wasm-builder/wasm-buffer-end mb))))
     (w5-emit-as mb a env 0x7c)))
+;; THE VAR ARRAY READ (perf-B 2026-11-26): THE RAW READ of `(aget V i)` whose array is no frame local but a symbol's value
+;; (a var: SHA-256's round-constant table `(aget k-table t)`) and whose index is re-read freely — a non-negative i32 literal or
+;; an i32 local that is no nil / bool (w5-raw-ix-kind 1 / 2). V's value is read once into the derived i32 scratch, which then
+;; stands where THE RAW READ's array local stands: a raw short / int / float / double array whose length bounds the index
+;; answers the element as the consumer's type; anything else calls the row by name over that value and the boxed index, then
+;; the consumer's unbox — what the call did before, the same operands in the same order. MEASURED before (probe pair
+;; c77af542, PB box, guest profile of the speed probe over 1,000,000 B): vs.core/prog--aget--2 23.8%, box-i32 18.1% and
+;; prog:lookup-value 9.0% of all samples, one aget call and one fresh box per compression round from this read.
+(defn w5-raw-read-var? [mb node env]
+  (if (< (numbox-scratch mb) 0)
+    false
+    (if (= (ir-type-key node) 0x4e43414c)
+      (and (w5-f3j?) (uni-flag mb) (not (w5-rung-frame? env)) (= (ir-call-argc node) 2)
+           (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+           (= (ir-type-key (call-arg node 0)) 0x4e53594d)
+           (let [ix (call-arg node 1) k (w5-raw-ix-kind mb ix env)]
+             (or (= k 1) (and (= k 2) (= (w5-nilbool-kind ix env) 0))))
+           (= (-vcount (w5-ah-locals mb node env)) 0))
+      false)))
+;; want 0: the element as a bit operand (ToInt32) · 1: as an f64. Leaves that raw number on the stack
+(defn w5-emit-raw-read-var [mb node env want]
+  (let [ix (call-arg node 1) t (w5-mmap-scratch mb) nb (numbox-scratch mb)
+        ik (w5-raw-ix-kind mb ix env) li (if (= ik 2) (local-windex mb ix) -1)]
+    (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
+    (vs.jit.wasm-builder/local-set mb t)
+    (w5-emit-raw-test mb t)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-ix-ok mb ix env ik li t)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-kind2 mb t 2) (w5-emit-raw-kind2 mb t 5) (vs.jit.wasm-builder/i32-or mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    (w5-emit-raw-kind2 mb t 2)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    (w5-emit-raw-addr mb ix env ik li t) (w5-raw-mem mb 0x29 24)
+    (if (= want 0) (w5-op mb 0xa7) (w5-op mb 0xb9))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-raw-addr mb ix env ik li t) (w5-raw-mem mb 0x2b 24)
+    (when (= want 0) (w5-emit-f64-toint32 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb t)
+    (w5-emit-as-boxed mb ix env (w6-mt-host))
+    (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
+    (if (= want 0) (w5-uni-unbox-bits mb) (w5-uni-unbox-f64 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-num-f64 [mb a env]
-  (if (w5-raw-read? mb a env)
-    (w5-emit-raw-read mb a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
-    (w5-emit-num-f64-host mb a env)))
+  (cond (w5-raw-read? mb a env) (w5-emit-raw-read mb a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
+        (w5-raw-read-var? mb a env) (w5-emit-raw-read-var mb a env 1)   ;; THE VAR ARRAY READ
+        :else (w5-emit-num-f64-host mb a env)))
 (defn w5-emit-bitwise [mb name]
   (cond (= name "bit-and") (vs.jit.wasm-builder/i32-and mb) (= name "bit-or") (vs.jit.wasm-builder/i32-or mb)
         (= name "bit-xor") (vs.jit.wasm-builder/i32-xor mb) (= name "bit-shift-left") (vs.jit.wasm-builder/i32-shl mb)
@@ -8724,9 +8775,9 @@
     :ok))
 
 (defn w5-emit-bit-operand [mb node env]
-  (if (w5-raw-read? mb node env)
-    (do (w5-emit-raw-read mb node env 0) :ok)   ;; THE RAW READ: an array element's ToInt32, no box
-    (w5-emit-bit-operand-at mb node env)))
+  (cond (w5-raw-read? mb node env) (do (w5-emit-raw-read mb node env 0) :ok)   ;; THE RAW READ: an array element's ToInt32, no box
+        (w5-raw-read-var? mb node env) (do (w5-emit-raw-read-var mb node env 0) :ok)   ;; THE VAR ARRAY READ
+        :else (w5-emit-bit-operand-at mb node env)))
 
 ;; ── nested string concat over the str block (string-concat-3) ──
 ;; A right fold calling runtime_str_flat (r.scf, str-fi+3), a RAW join that renders
