@@ -196,3 +196,9 @@ Blocked: none.
 Moved: perfb/int-door @ 74c04971db (pushed). Root cause of THE VAR ARRAY READ never firing, found by bisecting copies of the probe compiled by pair 4: program_runtime's stage-4 pre-pass rewrites every value-position symbol as (lookup-value "<name>"), so the arm's IRSymRef test never matched (pair 4 ef236793: probe hex byte-identical to pair 2; its gate 0.59 vs pair 3's 0.43 on equal code — this box's gate swings ±30%, so the handover will carry interleaved timings). Pair 5 (recognising lookup-value) was REFUSED by its own land: core walk coarse fallback E 1683 36912 33657057 0 — the compiler's "lookup-value" literal is relocated by text into a by-name reference (mint rule off via var-or-fn-value → clo-new). Fixed: name compared code by code, no literal. Harvest + pair 6 running.
 Pairs 2–4 named tests: 16/18 each (two reds pre-existing on CP26).
 Blocked: none.
+
+## UPDATE — 2026-11-26 18:31 ET — perfb — speed gate 0.31, handed over
+Moved (ls-remote verified): perfb/int-door @ aab4dfa07e handed over (landing mailbox @ 08ee596c5c) — THE INT LOOP DOOR + THE VAR ARRAY READ + THE BIT LET, layer vs.base (emitters). Pair 879fa737: land clean, **SPEED-GATE 1.13 s vs 7c781f15 3.69 s = 0.31**; interleaved on the gate's input: CP26-compiled probe 3,692–4,373 ms → this pair 592–641 ms (~6x); digest = sha256sum; 16/18 named tests, both reds identical on CP26.
+Running: THE CHAR CODE OPERAND (the probe's message reads boxed their f64 index and called the host: box-i32 16.6% of samples) — committed, harvest + pair 7 building; expectations of its new test verified on the pre-change pair's host path.
+Next: the per-round var read (prog:lookup-value 27.5%: identity-cache hit still pins, derefs and keeps into the iteration scope) — a program_runtime change, probe-pair route.
+Blocked: none.
