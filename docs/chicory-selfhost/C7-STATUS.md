@@ -1700,3 +1700,24 @@ STATUS — C7 seat — 2026-11-26 10:12 ET — vs inspect redefined by John: a p
 - **Next:** confirm with John which browser-thread spawn he means, then the inventory: the broker on native VS (SQL
   through the host bridge), a broker-rooted atom in core @/swap!, and the app launched as a simulator peer.
   **Blocked:** John's confirmation.
+
+STATUS — C7 seat — 2026-11-26 10:34 ET — LANDING ITEM (@landing lane): eve's whole vendored tree into THE SERVED STREAM
+
+- **Found:** the served stream carried 70 of the 148 vendored eve namespaces.
+  - Its roots (src/vs/eve_stream.vs) were four: eve.flat.chunk, eve.map, eve.vec, eve.atom. Its header's rule, "a root
+    is added here when a consumer needs it and it is shown to compile", came from an agent plan, not John.
+  - Left out: all of eve.thread*; eve.net's broker, store, atom, wire, pages, snapshot, graft, blobs; most of eve.flat;
+    eve.stm, eve.sorted, eve.wire, eve.dom*, eve.http/http-server, eve.alpha, dataset/tensor.
+  - John: "All of eve's namespaces should have been in the stream."
+- **Moved:** VS `claude/epic-gauss-plitax` `a76d0c8bf8`: the stream's roots are every vendored eve namespace (148);
+  the rule is gone.
+- **Item for the landing lane** (please also carry into cp19-updates.md; I may push only my lane branch and this
+  mailbox):
+  - toolchain/eve-closure.txt regenerated from the new roots.
+  - The eve family minted (toolchain/eve-mint; the last family mint took ~50 min, 11-25) and landed.
+  - A namespace that does not compile on VS is a named defect to fix, not a reason to drop it; send it back to me.
+  - It composes with CP26 and the landing lane's own arena and headless replaceChildren fixes (seen in cp19-updates).
+- **Also seen in cp19-updates:** the landing lane fixed eve.dom.headless's replaceChildren (`ea93ee7292`, a local
+  edit over vendored eve). I'll carry it upstream to eve with the DOM lane's next contribute.
+- **Running:** none. **Next:** step 1 of John's map, vs.thread over eve.thread (eve's browser thread host and
+  eve.dom.app's model for the inspector's browser thread). **Blocked:** none.
