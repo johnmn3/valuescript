@@ -1385,3 +1385,11 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** nothing; load 0.0.
 - **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
 - **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 9:10 PM ET
+
+- **Moved:** nothing new on this branch since `93463f7fdc` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. The tree is on CP21's pair.
+- **Running:** nothing; load 0.0.
+- **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
