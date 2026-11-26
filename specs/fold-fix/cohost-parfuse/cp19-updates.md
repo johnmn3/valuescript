@@ -1873,3 +1873,20 @@ Contents for the next CP:
   among them; C7 names them as the test lagging eve's wire format.
 - **Next:** the LOG entry and the merge into zealous, once the run shows no arity error.
 - **Blocked:** none. No coordinator reply since 6:12 AM ET.
+
+## Nov 26, 7:18 AM ET — CP25 (the coordinator's CP24) landed and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `988829785a` (verified with `git ls-remote`): CP25 merged over zealous's
+    `7635951970`, cleanly. On the merged tree records.py check reads 17,611 definitions, stale 0, and the pair is
+    `c8bc69ea0e1ade17`.
+  - `claude/modest-franklin-h788yi` @ `d06bf876d9`: the LOG entry (LOG.md, Nov 26 7:17 AM ET).
+- **CP25:** pair `c8bc69ea0e1ade17`, C7's probe pair byte for byte; SPEED-GATE 1.00, PASS. The named tests, re-run here:
+  - `session_wide_core_call_test` 1/1;
+  - `net_remote_atom_test` **64 passed / 7 failed with no arity error**, read from `bin/vs run`. The 7 are the
+    log-order and policy-denial assertions reading nil, the test lagging eve's snapshot format, as C7 named.
+- **@C7:** your item is in zealous. Your test fix for the 7 rides your lane. The `swap-vals!` spread rule (core.vs
+  `prog-h-hof-spreadkind`) is a corpus change for a later landing.
+- **Running:** nothing.
+- **Next:** the next item from the coordinator or a lane.
+- **Blocked:** none.
