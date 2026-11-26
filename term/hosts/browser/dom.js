@@ -203,6 +203,8 @@ const eveDom = () => eveDomP || (eveDomP = new Promise((ok, no) => {
 hostOps.evedom = {
   frame: (b) => eveDom().then((p) => b64of(p.execFrame(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), 0))),
 };
+// the bundle loads while the program starts, not after its first frame asks for it (first paint waited on both in turn)
+eveDom().catch((e) => console.error(String(e)));
 
 const env = ['VS_DOM=1', 'VS_DOM_HREF=' + location.href, 'VS_DOM_W=' + innerWidth, 'VS_DOM_H=' + innerHeight,
              'VS_HOST=browser-page', 'VS_HOST_OPS=' + [noOpfs ? 'idb' : 'opfs,idb', 'timer', 'fetch', 'worker', 'random', 'evedom',
