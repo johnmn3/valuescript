@@ -13,6 +13,8 @@
 
 (defn- bits-at [i] (bit-or (aget ints i) 0))
 (defn- sum-ints [] (loop [i 0 s 0] (if (< i 5) (recur (inc i) (+ s (aget ints i))) s)))
+(defn- sum-ints-plus [] (loop [t 0 s 0] (if (< t 5) (recur (+ t 1) (+ s (aget ints t))) s)))   ;; a counter (+ t 1) widens: an f64 index
+(defn- mix-ints [] (loop [t 0 s 0] (if (< t 5) (recur (+ t 1) (bit-xor s (aget ints t))) s)))
 (defn- xor-shorts [] (bit-xor (aget shorts 0) (aget shorts 1)))
 (defn- add-doubles [] (+ (aget doubles 0) (aget doubles 1)))
 (defn- scale [i] (* 2 (aget doubles i)))
@@ -23,6 +25,8 @@
   (is (= 4 (bits-at 2)))
   (is (= -16 (bits-at 4)))
   (is (= -1 (sum-ints)))
+  (is (= -1 (sum-ints-plus)))
+  (is (= -1 (mix-ints)))
   (is (= 6 (xor-shorts)))
   (is (= 2.75 (add-doubles)))
   (is (= 4.5 (scale 1))))

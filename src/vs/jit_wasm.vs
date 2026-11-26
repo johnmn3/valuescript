@@ -7567,8 +7567,9 @@
             (vs.jit.wasm-builder/wasm-buffer-end mb))))
     (w5-emit-as mb a env 0x7c)))
 ;; THE VAR ARRAY READ (perf-B 2026-11-26): THE RAW READ of `(aget V i)` whose array is no frame local but a symbol's value
-;; (a var: SHA-256's round-constant table `(aget k-table t)`) and whose index is re-read freely — a non-negative i32 literal or
-;; an i32 local that is no nil / bool (w5-raw-ix-kind 1 / 2). V's value is read once into the derived i32 scratch, which then
+;; (a var: SHA-256's round-constant table `(aget k-table t)`) and whose index is re-read freely — a non-negative i32 literal,
+;; an i32 local that is no nil / bool, or an f64 local (w5-raw-ix-kind 1 / 2 / 3: a counter `(+ t 1)` widened is an f64, and
+;; THE RAW READ's own tests take it — integral and below the length). V's value is read once into the derived i32 scratch, which then
 ;; stands where THE RAW READ's array local stands: a raw short / int / float / double array whose length bounds the index
 ;; answers the element as the consumer's type; anything else calls the row by name over that value and the boxed index, then
 ;; the consumer's unbox — what the call did before, the same operands in the same order. MEASURED before (probe pair
@@ -7582,13 +7583,13 @@
            (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
            (= (ir-type-key (call-arg node 0)) 0x4e53594d)
            (let [ix (call-arg node 1) k (w5-raw-ix-kind mb ix env)]
-             (or (= k 1) (and (= k 2) (= (w5-nilbool-kind ix env) 0))))
+             (or (= k 1) (= k 3) (and (= k 2) (= (w5-nilbool-kind ix env) 0))))
            (= (-vcount (w5-ah-locals mb node env)) 0))
       false)))
 ;; want 0: the element as a bit operand (ToInt32) · 1: as an f64. Leaves that raw number on the stack
 (defn w5-emit-raw-read-var [mb node env want]
   (let [ix (call-arg node 1) t (w5-mmap-scratch mb) nb (numbox-scratch mb)
-        ik (w5-raw-ix-kind mb ix env) li (if (= ik 2) (local-windex mb ix) -1)]
+        ik (w5-raw-ix-kind mb ix env) li (if (or (= ik 2) (= ik 3)) (local-windex mb ix) -1)]
     (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
     (vs.jit.wasm-builder/local-set mb t)
     (w5-emit-raw-test mb t)
