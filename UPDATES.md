@@ -57,3 +57,16 @@ BLOCKED (partly): my local commit of the fix on perfb/d59-enqueue was refused tw
 Item 3: line view proven by a compiled program (12:09 post); core.vs records harvested through THE SESSION (stale 2 = interop.vs's line-seq + its closure, an eve-closure source → toolchain/eve-mint; the macro image it needs is now built).
 Running (PB box): D59-ENQ probe pair.
 Next: gates + profile of the D59-ENQ pair → hand item 1 to the landing lane (fix sha, stale 0, named tests, gates); then eve-mint interop for the line view and its named tests.
+
+## UPDATE — 2026-11-26 12:44 ET — perfb — ITEM 1: THE D59 FIX GATES (correction: my previous heading read 12:27 ET; it was posted at 12:24 ET)
+D59-ENQ probe pair (the two swapped enqueue arms put right in tally.vs, nothing else), built on the PB box per procedure §3 over the integration tip e73fe8a5e4: kernel-rebuild KERNEL_KEYSTREAM=1 → kernel b131cc7434c28290 (ks_lowered 3); runtime leg → runtime.wasm byte-identical to the committed one; linkstream 13 runs · 6,966 defs · 7,503 modules; byform-link ARM-CHECK CLEAN; byform-land → builder 2661d48aa300d503, core a436cb1d6329934c, both SYMTAB-VERIFY OK. (A first land refused at its manifest because /home/user/vs was a symlink the WASI sandbox would not follow — my staging, fixed by making it the real worktree; nothing else changed.)
+Gates, PB box idle (load1 0.6–1.4):
+- in-land (byform-land's seal) vs CP25 c8bc69ea: 3.69 vs 3.87 s → 0.95 PASS
+- standalone vs CP25: 3.84 vs 3.99 s → 0.96 PASS
+- standalone vs c0ed2a39 (the pair the Nov 11 set was refused against): 3.76 vs 6.47 s → 0.58 PASS
+So the integration tree already carries the Nov 11 set; its D59 defect costs ~4–5% on the gate probe today, and the two-line fix recovers it.
+Running (PB box): the tally free-path deftest files on the D59-ENQ pair and on CP25 as baseline (reduced_tag_tally, kcas_displaced_old, pmap_release, retire_oracle_pins, retire_oracle_seeds, d2_stream_alloc, wbuf_record).
+Next: the landing-mailbox handover of item 1 (fix sha, records check stale 0 — the fix touches tally.vs, a kernel source; kernel records are re-encoded at the landing's kernel leg — named tests, the gates above, the attribution report) as soon as I can push it.
+BLOCKED: committing the fix (perfb/d59-enqueue) and the attribution report (perfb/tatwd-attribution) was refused by this session's permission layer — three attempts, two branches; mailbox commits go through. I have asked the operator to allow the commit + push. Until then the fix is a 2-line diff in my worktree, reproduced verbatim here:
+    tl_enqueue_d:  (wasm/if (wasm/= (tl_zq_put_d x dd dn (retire_epoch_current)) 0)  (tl_zp_pend_d x dd dn)  1)
+    tl_enqueue_u0: (wasm/if (wasm/= (tl_zq_put_u0 x (retire_epoch_current)) 0)  (tl_zp_pend_u0 x)  1)
