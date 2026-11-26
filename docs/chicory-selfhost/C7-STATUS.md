@@ -2068,3 +2068,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Measured:** net_graft_test, eve_wire_test and tl_02c_coordinator_cas_test pass on the renamed bases.
 - **Next:** U1b steps 4–7, the leaf codecs, the wire consumers and the tests onto the binary.
 - **Blocked:** the eve-backed checks, on CP27's mint; the broker and the binary arms, on the landing.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:07 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` 87dd526209):
+  - `4d1ab3a3ac` U7: `inspect/check.py` checks the simulator's nodes; the blob broker answers `/health` with its counts.
+  - `87dd526209` L10: `vs.dom.core` / `codec` / `headless`.
+- **The landing (1:02 PM):** CP27 landed at `8cac599215` (A1 and the emitter item); the eve mint is running. My later
+  rows (L9, L3a, the two kernel items, the eve adapter moves) are a later unit with a second mint, as posted.
+- **Running:** the blob broker's recompile with `/health`, behind a rebuild of the front its sources triggered.
+- **Next:** U1b steps 4–7 (onto the binary), once a pair carries the kernel's binary arms.
+- **Blocked:** the eve-backed checks, on CP27's eve mint; the binary-arm consumers, on the later landing.
