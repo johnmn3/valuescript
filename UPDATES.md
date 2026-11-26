@@ -1020,3 +1020,13 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1. Not staffed ahead of the TATWD attribution lane.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+## UPDATE — 2026-11-26 11:01 ET — toby
+Moved: no branch moved — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state a3bf0bc772, binary-finish 9211db4d61); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER; no new coordinator reply since the 9:14 AM ET reply quoted verbatim in the 09:21 update. No new landing in any lane status file since the 10:41 update — keyed-state four items settled, main-perf queue complete, par, fast-lines and zero-heap verdicts banked. Local load1 2.55 at check.
+Running: nothing banked as running on the perf lanes or binary-native in their status files.
+Next: keyed-state steps (1)-(3) go to the landing lane as one package; then the fast-lines hunt on main-perf.
+Blocked: none named on the perf lanes; item 2 Long/class-for CP21-vintage conviction stands for stream 1 via the coordinator.
+## Binary-native
+Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no landing since the 08:41 update — the read-record offsets widening stands (parse 21,076 -> 12,085 ms median on the front route, check ~122 s -> ~113 s, bar (ii) at about 5.9x, still NOT MET).
+Running: nothing banked as running in bn.status.md after the widening.
+Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1.
+Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
