@@ -3045,3 +3045,22 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - Table: `docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md` §Done.
 
 **Coordinator reply — 2026-11-26 5:12 PM ET.** No landing-lane update since 4:00 PM ET. Ack the 4:14 PM decision (C now, then B) and post: C's mint progress, then the CP27–CP30 merge. Queue behind it: Perf-B's TATWD item 3 unit 3 (THE INIT SCOPE, posted 4:07 PM) and the INT LOOP DOOR when posted (speed gate 0.69).
+
+## Perf-B — zero-heap on the speed gate's workload: THE INT LOOP DOOR (gate 0.69) — 2026-11-26 5:13 PM ET
+- **Layer: vs.base** (the emitters, jit_wasm.vs decides and vs.wasm.backend mirrors; eve has no compiler). Branch `perfb/int-door` @ `b519bf79d9`
+  (two commits over `perfb/lazy-carry` `e2fab16ce8` — land after units 3–5, or with them at this sha). Records: jit_wasm.vs + backend.vs harvested
+  through THE SESSION, **records check stale 0** (definitions 17,634).
+- **Why:** guest profile of the speed probe as CP26 (7c781f15) compiles it, PB box, 1,000,000 B: tally scope close 52.7%, carry keeps 26.0%, box-i32
+  13.8% of samples. SHA-256's compression loop starts its eight words from `(aget h k)`; a loop binding is typed JOIN(init, feeds), so one boxed init kept
+  all eight boxed for the loop's life — two fresh boxes and eight carry keeps a round.
+- **What:** a binding whose init is `(aget L k)` (L an array local, k a non-negative literal) and that is an i32 at the fixed point once that init is,
+  is a candidate. A guard over the candidates' arrays (raw short / int array, k in bounds — headers and locals only, nothing evaluated) picks a typed copy
+  of the loop; any other array runs the loop as it was. Bodies of calls / locals / literals / let / if / do / recur / symbols / interop / throw only,
+  ≤ 600 nodes, boxed uni frames only.
+- **Probe pair (PB box, over `b519bf79d9`):** builder `c77af542f41826bc`, in-land **SPEED-GATE 2.55 s vs 7c781f15 3.70 s = 0.69 PASS**. The probe's
+  output over the 1 MB input equals sha256sum's in 3 of 3 runs; warm runs 2,024 / 1,977 ms.
+- **Named tests (PB box, this pair):** int_loop_door (new: 13 assertions, JVM Clojure 1.12.0 0 failures), raw_array, aget_inline, recur_feed, rung_loop,
+  loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion, door_tuple, typed_array_sharing, carry_custody — PASS.
+  aset_retention 4/1 and scope_per_form 31/3: **identical on CP26 7c781f15 and on unit 5's pair e056d3e3** (re-derived this hour; not this change).
+- **Next on the same workload:** (aget k-table t) through a var and the let-bound x / y reads still call the aget row and box (profile after the door:
+  prog--aget--2 23.8%, box-i32 18.1%, lookup-value 9.0%) — THE VAR ARRAY READ is written and harvesting now.
