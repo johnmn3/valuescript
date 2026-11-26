@@ -147,21 +147,39 @@ require `vs.*`.
 | L3 | **memory and allocator**: eve.mem, eve.region, eve.slab-io, eve.deftype-proto.{alloc,coalesc,data}, eve.tally, eve.retire, eve.gc, eve.digest | kernel `alloc.vs`, `tally.vs`, `retire.vs`, `slab_io.vs`, `merkle.vs` / `digest_module.vs`; `vs.mmap` → `vs.base.mmap`; `vs.merkle` → `vs.base.digest`; `vs.memstat` (reads the kernel) | eve.region, eve.slab-io, eve.gc (none) | `vs.mem`, `vs.region`, `vs.tally`, `vs.retire`, `vs.digest` | to do |
 | L4 | **collections and types**: eve.map, eve.vec, eve.set, eve.list, eve.map-entry, eve.rseq, eve.sorted, eve.hamt-util, eve.hamt-batch, eve.coll, eve.core, eve.array, eve.obj, eve.obj.impl, eve.record, eve.record-context, eve.deftype, eve.deftype.*, eve.deftype-proto.*, eve.type, eve.type-readers, eve.types, eve.protocol, eve.fast-proto | kernel `kmap.vs`, `vec.vs`, `vec_transient.vs`, `list.vs`, `hamt.vs`, `eve_hamt_util.vs`, `kcoll.vs`, `kval.vs`, `rb.vs`, `sarr.vs`, `sstruct.vs`, `node_shapes.vs`; `src/vs/kernel_collections.vs`; `vs.interop` (eve.types) | eve.host, eve.types, eve.host-completion | `vs.map`, `vs.vec`, `vs.set`, `vs.list`, `vs.sorted`, `vs.array`, `vs.obj`, `vs.record`, `vs.deftype`, `vs.type`, `vs.protocol` | to do; **open:** below |
 | L5 | **numbers and values**: eve.numeric, eve.math, eve.int32, eve.compare, eve.uuid, eve.clock, eve.platform, eve.host | kernel `numtower.vs`, `string.vs`; core's numbers, compare, uuid, clock | eve.int32, eve.host | `vs.numeric`, `vs.math`, `vs.compare`, `vs.uuid`, `vs.clock` | to do |
-| L6 | **codec, wire, flat**: eve.codec, eve.wire, eve.bin, eve.edn, eve.encoding, eve.crc32, eve.flat, eve.flat.* (17) | kernel `serial.vs`, `extcid.vs`, `enc.vs`, `kval.vs`; `vs.net.eve-wire` → `vs.base.wire`; core's EDN reader | eve.encoding, eve.flat-io | `vs.codec`, `vs.wire`, `vs.bin`, `vs.edn`, `vs.encoding`, `vs.flat.*` | to do |
+| L6 | **codec, wire, flat, the binary**: eve.codec, eve.wire, eve.bin (THE bytes value: §Bytes below), eve.edn, eve.encoding, eve.crc32, eve.flat, eve.flat.* (17) | kernel `serial.vs`, `extcid.vs`, `enc.vs`, `kval.vs`; `vs.net.eve-wire` → `vs.base.wire`; core's EDN reader | eve.encoding, eve.flat-io | `vs.codec`, `vs.wire`, `vs.bin`, `vs.edn`, `vs.encoding`, `vs.flat.*` | to do |
 | L7 | **crypto**: eve.crypto, eve.net.{sha256,sha512,aes,gcm,ed25519,edwards,ell2,bignum,bigops,u64,xxh3,portable-crypto} | kernel `sha256.vs`, `sha512.vs`, `aes.vs`, `gcm.vs`, `ed25519.vs`, `hkdf.vs`, `xxhash.vs`; `vs.crypto` → `vs.base.crypto` | eve.crypto | `vs.crypto`, `vs.net.<eve name>` | to do |
 | L8 | **network atoms**: eve.net.{atom,wire,blobs,snapshot,graft,pages,codec,crypto,store,presign,broker,broker-disk,gateway,run,platform,json,bytes} | `vs.net.coordinator` → `vs.base.net.wire`; `vs.net.blob-io` + `vs.net.walk` → `vs.base.net.blobs`; `vs.net.snapshot`, `vs.net.graft` → `vs.base.net.*`; `vs.net.blob-crypto` → `vs.base.net.crypto`; `vs.tier` → `vs.base.net.pages`; `vs.net.bytes` → `vs.base.net.bytes`; `vs.cljs.json` (json); `vs.net.remote-atom` **deleted** (U2) | eve.http (on vs.host) | `vs.net.<eve name>` (written: broker, store, presign, wire, run, blobs); the atom is `vs.atom/at` | partly written |
 | L9 | **http**: eve.http, eve.http-server | `vs.fetch` → `vs.base.http`; `vs.http.server` → `vs.base.http-server` (+ `vs.http.net`, the net-family server) | eve.http, eve.http-server | `vs.http`, `vs.http-server` | `vs.base.http-server` under eve.http-server measured 12:15 PM (counter_do under cf_sim: 1, 2, sql row) |
 | L10 | **dom**: eve.dom.{core,codec,headless,vs-host} | the page bridge (vs.host's dom family; `term/hosts/browser`) | eve.dom.vs-host | `vs.dom` (and `vs.dom.<eve sub-ns>`) | facade exists; names to normalize |
 | L11 | **datasets**: eve.dataset, eve.dataset.{argops,batch,functional}, eve.alpha, eve.alpha.{col,ds,tensor}, eve.tensor | none (eve only) | — | `vs.dataset.*`, `vs.alpha.*`, `vs.tensor` | to do (plain facades) |
 
-**What 12:08 PM said and the 12:10 ruling changes.** At 12:08 PM I measured `vs.net.bytes` (byte strings) against
-eve.net.bytes (byte vectors) and `vs.mmap` against eve.region (regions, not file maps), found different APIs, and left
-both in place. Under the 12:10 ruling every VS implementation goes to the base anyway:
-- `vs.net.bytes` → `vs.base.net.bytes` (VS's internal libraries keep byte strings there), and the public
-  `vs.net.bytes` is eve's, byte vectors;
-- `vs.mmap` → `vs.base.mmap`, under eve.region; the public face of regions is `vs.region` / `vs.mem`.
-A program that used the byte-string names moves to the facade's byte vectors. That is a representation change, and it
-is named here so no caller meets it unawares.
+**Bytes: one value, the binary (CORRECTION, 2026-11-26 12:40 PM ET).** At 12:08 PM, and again at 12:30 PM in a
+question to John, I set `vs.net.bytes`'s byte strings against eve.net.bytes's byte vectors, as if one had to be
+chosen. That framing was wrong: both are representations from before the binary work (binary-native.md §7, B1;
+eve's `eve.bin`), and this tree already holds the answer.
+- **The binary is one value on every host.**
+  - VS's core has it as `binary` / `binary?` / `binary-ubyte` / `slurp-bytes` (B1): immutable, `=` by content and
+    never to text, a signed `nth`.
+  - eve's `Bin` (`eve.bin`, FORMAT-V1's 0x28 scalar) is a view over it.
+  - On VS, eve's host bytes ARE B1 binaries (`adapters/flat-io/vs`: "on VS, eve's host bytes become B1's binary").
+  - Text is UTF-8 bytes with UTF-16 unit semantics, which is Java's.
+- **`vs.net.bytes`** says so in its own ns doc: "binary values on this leg, as byte strings … `count` / `nth` /
+  `subs` see UTF-8 characters". It is the pre-B1 workaround, so its callers move to the binary.
+- **eve.net.bytes's byte vectors** are eve.net's portable form from before `eve.bin`. Moving it onto `eve.bin` is
+  eve's side of the same change (upstream eve).
+- **So L6/L8's bytes row is a migration, not a choice.**
+  - The public bytes API is `vs.bin`: eve.bin over the core's binary.
+  - It carries what `vs.net.bytes` offered (hex, base64 in and out, join, slice, u32le, read-u32le) as operations on
+    binaries.
+  - `vs.net.bytes` goes to `vs.base.net.bytes` only while its internal callers still hold byte strings, and is
+    deleted when the last one moves.
+  - The callers are the vs.net stack, `vs.http.net`, `vs.tier`, `vs.merkle`, `vs.aegis.header`,
+    `vs.meter.input`, the tests, and this lane's own `inspect/cf_sim.vs` and `inspect/blob_broker.vs`.
+- **No question remains for John here.** The 12:30 PM question is withdrawn.
+
+**`vs.mmap`** (12:08 PM: "not the same API as eve.region") is under the 12:10 ruling all the same. It moved to
+`vs.base.region` with `vs.region` as the facade (`14594b83a5`).
 
 **Stays as it is, VS-only, no eve counterpart:**
 - the language itself: `vs.core`, the compiler, `vs.main`;
