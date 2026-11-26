@@ -4,6 +4,9 @@ b0+11 2 2 22 2 108
 b0+17 2 2 57 2 75 vs.analyzer/wit-token-line
 b0+49 2 2 22 2 108
 b0+51 2 2 80 2 97 vs.analyzer/wit-token-col
+b0+57 2 -18 72 -18 86
+b0+71 2 2 80 2 97 vs.analyzer/wit-token-col
 b0+83 2 2 22 2 108
 b0+91 2 2 3 2 109 vs.analyzer/vs-compile-error!
-b0+103 0 0 0 0 0
+b0+103 2 -23 24 -23 38
+b0+107 0 0 0 0 0

@@ -3,17 +3,33 @@ vs-pos 1 relative
 b0+23 2 2 15 2 46
 b0+29 2 2 3 6 103
 b0+31 2 3 56 3 73
-b0+63 2 3 41 3 110 vs.analyzer/accumulator-3
+b0+63 2 -3 3 -3 82 vs.analyzer/accumulator-3
 b0+65 2 3 74 3 91
-b0+97 2 3 41 3 110 vs.analyzer/accumulator-3
+b0+71 2 -88 70 -88 86
+b0+82 2 3 74 3 91
+b0+97 2 -3 3 -3 82 vs.analyzer/accumulator-3
 b0+99 2 3 92 3 109
-b0+131 2 3 41 3 110 vs.analyzer/accumulator-3
+b0+131 2 -3 3 -3 82 vs.analyzer/accumulator-3
 b0+155 2 3 26 4 85 vs.analyzer/__vs-jsConcat
 b0+157 2 4 53 4 81
 b0+173 2 4 41 4 84 vs.analyzer/form-slice
+b0+240 2 -88 87 -88 102
+b0+311 2 4 41 4 84 vs.analyzer/form-slice
+b0+427 2 -84 97 -84 119
+b0+473 2 -88 40 -88 53
+b0+477 2 -86 40 -86 60
+b0+496 2 -84 97 -84 119
+b0+517 2 -85 7 -85 23
+b0+521 2 -84 97 -84 119
 b0+566 2 3 26 4 85 vs.analyzer/__vs-jsConcat
-b0+573 2 -86 76 -86 92
-b0+579 2 3 26 4 85 vs.analyzer/__vs-jsConcat
+b0+600 2 -89 39 -89 52
+b0+683 2 3 26 4 85 vs.analyzer/__vs-jsConcat
+b0+809 2 -86 93 -86 113
+b0+811 2 3 26 4 85 vs.analyzer/__vs-jsConcat
+b0+824 2 -87 68 -87 84
+b0+828 2 3 26 4 85 vs.analyzer/__vs-jsConcat
+b0+917 2 -98 9 -98 113 and
+b0+1011 2 3 26 4 85 vs.analyzer/__vs-jsConcat
 b0+1052 2 3 15 4 86
 b0+1056 2 2 3 6 103
 b0+1058 2 5 40 5 63

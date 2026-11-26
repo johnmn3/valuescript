@@ -1,0 +1,7 @@
++
+<
+form-count
+form-map?
+form-nth
+form-vector?
+vs.macros/defn-core

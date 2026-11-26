@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ksr-val
 source src/vs/analyzer.vs
-span sha256:c522258970446c8e6b58f1ec411aec22a82669743cc6b148f5a6bf02d01f6f65 9556
-module fn fn.wasm sha256:183581f44b156b1817f82f37fd32ac03dada01d8eb01cc015f16824daf4c9b6e 39455 kind=1
+span sha256:94de7d774a652982b938b271c12af31321f124f5359a3e2b5306e00c3e9aea46 9847
+module fn fn.wasm sha256:0cc174b8dfbfab5b8b028f90001d75d17f1d9de806abac043cae16a627f0b7e5 40817 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "form-count"
@@ -63,9 +63,10 @@ leaf fn 56 "letfn"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-acc-cat
 inline vs.analyzer/ksr-entry-chain
+inline vs.analyzer/ksr-env-form
 inline vs.analyzer/ksr-keylocal-path
 inline vs.analyzer/ksr-sym-named?
 inline vs.analyzer/ksr-val-call
 inline vs.analyzer/ksr-val-seq
 layout value
-minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

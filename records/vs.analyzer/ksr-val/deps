@@ -26,6 +26,7 @@ vs.analyzer/ksr-acc-cat
 vs.analyzer/ksr-ctx-bind
 vs.analyzer/ksr-entry-chain
 vs.analyzer/ksr-entry-read
+vs.analyzer/ksr-env-form
 vs.analyzer/ksr-keylocal-path
 vs.analyzer/ksr-materialize
 vs.analyzer/ksr-state

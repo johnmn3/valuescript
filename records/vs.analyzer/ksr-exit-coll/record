@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ksr-exit-coll
+source src/vs/analyzer.vs
+span sha256:5905a48ae2230ff47e56275bafb00cc1fb3b9fefb85b8fe5f8769b72cc57ed10 495
+module fn fn.wasm sha256:94e030b6e1e2cf10e3426b4341704732a9a03134de0d6f307a24d32f4beeda37 1424 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/ksr-exit-form"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/reader-map"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

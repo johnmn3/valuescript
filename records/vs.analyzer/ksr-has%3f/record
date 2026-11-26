@@ -1,14 +1,16 @@
 vs-record 1
 name vs.analyzer/ksr-has?
 source src/vs/analyzer.vs
-span sha256:9cb3c3823bedb2136b6603763a531c47244f94cf81e22e4485eb9ded9ff76af6 794
-module fn fn.wasm sha256:d7ef05e00bfff88f967d3dd5e28a3eb42816c598ea6b2629f856ddee61c9a90d 2477 kind=1
+span sha256:6bc2022835364a8d978dc25067c43e7c0c6ace47fde5cff1d3fd55242b438729 882
+module fn fn.wasm sha256:1c01b892b424a6ad9561f073178bee5dc3a416d007d2554e014a23887ee53ad8 3256 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "reduce"
 leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/auto-walk-skip-head?"
-leaf fn 5 "comment"
-leaf fn 6 "vs.analyzer/ksr-has?"
+leaf fn 4 "loop"
+leaf fn 5 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 6 "comment"
+leaf fn 7 "vs.analyzer/ksr-has?"
+inline vs.analyzer/ksr-loop-map-init?
 layout value
-minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

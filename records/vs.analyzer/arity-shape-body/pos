@@ -1,4 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+9 2 1 28 1 42
+b0+32 2 -99 53 -99 71 vs.analyzer/wit-token-text
+b0+36 2 1 28 1 42
 b0+41 0 0 0 0 0

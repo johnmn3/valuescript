@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 8 2 27 vs.analyzer/java-lowering?
-b0+279 2 -5 3 -5 72
+b0+11 2 -5 7 -5 26 vs.analyzer/java-lowering?
+b0+279 2 2 3 2 70 and
 b0+365 2 2 28 2 69
-b0+371 2 -5 3 -5 72
+b0+371 2 2 3 2 70 and
 b0+375 0 0 0 0 0
