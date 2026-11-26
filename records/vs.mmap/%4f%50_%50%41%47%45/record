@@ -1,9 +1,0 @@
-vs-record 1
-name vs.mmap/OP_PAGE
-source src/vs/mmap.vs
-span sha256:8ceb98884bf1563cff518ee639dc24dc7fd15c6c8be84ed5a86e50eb96fbe834 25
-module value value.wasm sha256:9f33f3cabd0ba70f5ad8a1fda4e2eed733313d052d5280956ecd1bcb5f8ce223 453 kind=2
-leaf value 0 "vs.mmap/OP_PAGE"
-leaf value 1 "vs.core/rt-def-set!"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

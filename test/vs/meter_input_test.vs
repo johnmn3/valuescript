@@ -22,7 +22,7 @@
    apart from the literal it equals (MD-3's F1)."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.meter.input :as in]
-            [vs.net.bytes :as bytes]))
+            [vs.base.net.bytes :as bytes]))
 
 (def n 200)
 (defn K [i] (keyword (str "k" i)))

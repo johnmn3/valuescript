@@ -5,13 +5,13 @@
    encodes it into its blocks (eve.net.codec: each one's wire image under its key, WIRE.md §7) and PUTs them to the
    object-store stand-in at $STORE_PORT by presigned URL from its /presign (vs.net.blob-io; never a /blob/<sha>
    endpoint), then prints `blobs:<n>` and `root:<key>`. PT_MODE=read starts from that key alone
-   ($ROOT): the tree fetched level by level (vs.net.blob-io/fetch-tree: one presign call a level, every block checked
+   ($ROOT): the tree fetched level by level (vs.base.net.blobs/fetch-tree: one presign call a level, every block checked
    against its key) and decoded (eve.net.codec). $PT_N sets the map's size (default 300). One line per result; the
    driver checks them and the store's request log. (PT_MODE=bound — the working-set bound over block pages the block
    tier adopted, Phase 3 unit 3.2 — went with the block tier: EM6.)"
-  (:require [vs.net.coordinator :as coord]
-            [vs.net.blob-io :as blob-io]
-            [vs.net.bytes :as bytes]
+  (:require [vs.net.wire :as coord]
+            [vs.net.blobs :as blob-io]
+            [vs.base.net.bytes :as bytes]
             [eve.net.codec :as codec]))
 
 (def store {:presign (coord/presigner {:endpoint (str "http://127.0.0.1:" (System/getenv "STORE_PORT")) :domain-id "store" :api-key ""})})

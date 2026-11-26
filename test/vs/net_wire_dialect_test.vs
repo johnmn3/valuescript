@@ -5,7 +5,7 @@
    root_key / new_root_key), a 409 is read from current_key / current_epoch, a 403 from reason / detail, an existing
    atom's create answers its epoch, and the skeleton blob's counts are little-endian (§4)."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.coordinator :as c]
+            [vs.base.net.wire :as c]
             [vs.net.s3-sign :as s3]
             [net-wire-stand-in :as fx]))
 

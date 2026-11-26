@@ -10,18 +10,20 @@
    answers them, HEAD answers 200 when held (404 when not), DELETE forgets (204). A missing, foreign, expired or wrong
    signature is a 403 with S3's error code. Every answer carries Access-Control-Allow-Origin: * and OPTIONS is a
    preflight, so a page reaches the store direct. There is no unsigned route and no /blob/<sha> route: a client holds
-   a URL, never the store's key.
+   a URL, never the store's key. GET /health answers the store's counts — {role puts gets heads deletes refused objects},
+   CORS open — the dashboard's map reads them (as eve's store's /health); it carries no blob.
 
    THE BLOBS live in this process (an atom of [bucket key] -> bytes), as long as the simulator runs.
 
    ENVIRONMENT. BLOB_PORT (default 9980) · TIGRIS_ACCESS_KEY_ID and TIGRIS_SECRET_ACCESS_KEY, the credential it
    accepts (the broker's, as the simulator hands the same bindings to both) · TIGRIS_REGION (default auto)."
   (:require [vs.http.net :as hn]
-            [vs.net.bytes :as b]
+            [vs.base.net.bytes :as b]
             [vs.net.s3-sign :as s3]
             [clojure.string :as str]))
 
 (def -blobs (atom {}))   ; [bucket key] -> the bytes (a byte string)
+(def -counts (atom {"puts" 0 "gets" 0 "heads" 0 "deletes" 0 "refused" 0}))   ; what /health answers
 
 (def CORS [["Access-Control-Allow-Origin" "*"]
            ["Access-Control-Allow-Methods" "GET, PUT, HEAD, DELETE, OPTIONS"]
@@ -48,7 +50,7 @@
   [s]
   (if (nil? (str/index-of s "%"))
     s
-    (let [n (count s)]
+    (let [n (.-length s)]                          ; bytes: the loop reads bytes (.charCodeAt); `count` is UTF-16 units here
       (loop [i 0 out (transient [])]
         (if (>= i n)
           (b/of-ints (persistent! out))
@@ -129,12 +131,17 @@
           k (second seg)]
       (cond
         (= method "OPTIONS") (answer 204)
+        (and (= method "GET") (= path "/health"))
+        (answer 200 [["Content-Type" "application/json"]]
+                (str "{\"role\":\"blob broker\",\"objects\":" (count (deref -blobs))
+                     (apply str (map (fn [[k v]] (str ",\"" k "\":" v)) (deref -counts))) "}"))
         (or (nil? bucket) (= bucket "") (nil? k) (= k "")) (s3-error 404 "NoSuchKey" "a path names /<bucket>/<key>")
         :else
         (let [bad (check cred method path (get (:headers req) "host" "") (query-params (:query-string req)) (now-ms))
               id [(pct-decode bucket) (pct-decode k)]]
+          (swap! -counts update (case method "PUT" "puts" "GET" "gets" "HEAD" "heads" "DELETE" "deletes" "refused") inc)
           (if bad
-            (apply s3-error bad)
+            (do (swap! -counts update "refused" inc) (apply s3-error bad))
             (case method
               "PUT" (let [body (or (:body req) "")]
                       (swap! -blobs assoc id body)

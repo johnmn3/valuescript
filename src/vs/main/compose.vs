@@ -479,7 +479,7 @@
 
 (def default-modules
   "THE DEFAULT MODULES (ruling D1, 2026-10-19): composed when a program spells a name of theirs."
-  ["vs.eve-disk" "vs.mmap"])
+  ["vs.atom" "vs.region"])   ; the public names (John's layering, INSPECT-SIMULATOR-PLAN U1 L2/L3; were vs.eve-disk / vs.mmap)
 
 (defn default-libs
   "default_libs, THE DEFAULT MODULES: for each default module whose namespace the file or a Clojure-dialect library of

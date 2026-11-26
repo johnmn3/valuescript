@@ -45,7 +45,7 @@
    one definition):
    no block is written, nothing is freed (rule 12 — the
    retire walk stays positional; a seal prunes a diff, never a reclamation)."
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.net.bytes :as bytes]))
 
 (def ^:private BASE 65536)
 (def ^:private T-MAP 0xED)
@@ -146,8 +146,8 @@
 (defn- seal= "do the blocks at x and y carry the same SHA (a pending one sealed first)" [x y] (= (node-sha x) (node-sha y)))
 
 ;; ── keys ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-;; A key's text comes back as a byte string (vs.net.bytes/slice). The kernel's string form types a leaf by its lead
-;; byte — ':' a keyword, 0x01 a symbol (vs.net.bytes/byte-string?) — so a text that leads with one of them cannot come
+;; A key's text comes back as a byte string (vs.base.net.bytes/slice). The kernel's string form types a leaf by its lead
+;; byte — ':' a keyword, 0x01 a symbol (vs.base.net.bytes/byte-string?) — so a text that leads with one of them cannot come
 ;; back as a STRING this way: those strings ($str_key escapes them, [1][0x03 …]) and chars ([1][0x04 …]) are left to the
 ;; fall-back with the other leaves. A text whose first byte is 0x01 (B1 round 3: TXT1 in its index word) keys as
 ;; [1][0x03 0x01 …] (program_runtime.vs $txt1_key), never as the symbol's [1][0x01 …]: decode-key leaves it to the fall-back
@@ -640,7 +640,7 @@
 ;; its slot's address band). The layouts are the ones the walks above read; each child is resolved through the kernel
 ;; (slot-child, rt-slot-value: M1) before a byte of it is read. A slot whose page in? does not answer true for — a block
 ;; the receiver holds, named by its own page or by its digest (CID zero) — is neither marked nor entered. A relaxed
-;; vector node or a list root is marked and not entered: no writer posts one (vs.tier/write-pages refuses both), so what
+;; vector node or a list root is marked and not entered: no writer posts one (vs.base.net.pages/write-pages refuses both), so what
 ;; it names in the set stays unmarked. A read, not a collector — nothing is written or freed (rule 12); the mark set is a
 ;; volatile local to one call.
 (defn- in-slot? "does the 64-B slot at slab offset at name a page of the set" [in? at]

@@ -4,10 +4,10 @@ b0+11 2 2 11 2 19 vs.analyzer-scope/-nx
 b0+73 2 2 3 5 9
 b0+75 2 3 5 4 119
 b0+152 2 3 50 3 73
-b0+224 2 -2 50 -2 161 vs.analyzer-scope/-nsmod-tail
+b0+224 2 3 32 4 118 vs.analyzer-scope/-list-append-off
 b0+226 2 4 63 4 99 vs.analyzer-scope/-nsmod-head!
 b0+619 2 4 50 4 117 vs.analyzer-scope/-nsmod-tail
-b0+1416 2 -2 50 -2 161 vs.analyzer-scope/-nsmod-tail
+b0+1416 2 3 32 4 118 vs.analyzer-scope/-list-append-off
 b0+2283 2 3 5 4 119
 b0+2306 2 2 3 5 9
 b0+2311 0 0 0 0 0

@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 120
 (ns clojure.attestation-lang {:vs/lang true}
   ;; the launcher composes the libraries the FIRST ns form requires (vs-wasm-leg lib_chain), so they are named here
-  (:require [vs.net.bytes] [vs.aegis.header]))
+  (:require [vs.base.net.bytes] [vs.aegis.header]))
 
 ;; A LANGUAGE namespace: its `=` is strict 0 (MD-1 C2: eve_seal_eq with neg 0 never decides false by an unequal seal),
 ;; so a row below asks it whether two records attested in two epochs are equal — invariant H must hold in both modes
@@ -10,7 +10,7 @@
 
 (ns attestation-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.aegis.header :as h]))
 
 ;; ExtCID v3 work A2: the attestation through vs.aegis.header, over attest.vs's

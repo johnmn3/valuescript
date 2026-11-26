@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 -3 10 -3 23 vs.analyzer-scope/nsc-name
-b0+21 2 2 30 2 38 vs.analyzer-scope/-nx
+b0+15 2 2 30 2 38 vs.analyzer-scope/-nx
 b0+77 2 2 11 2 41
 b0+147 2 2 3 7 102
 b0+149 2 3 9 3 16

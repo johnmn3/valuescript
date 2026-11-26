@@ -1246,7 +1246,7 @@ alias_libs() {
 # composes that module, as a `(:require [vs.eve-disk])` would — the sources lib_chain answers for it, then its own. The
 # default modules: vs.eve-disk (on-disk atoms) and the vs.mmap it stands on. Nothing resident: the template carries
 # neither (vs/toolchain/core-set.tsv keeps no row of either), and a program that spells neither composes nothing.
-DEFAULT_MODULES="vs.eve-disk vs.mmap"
+DEFAULT_MODULES="vs.atom vs.region"   # the public names (INSPECT-SIMULATOR-PLAN U1 L2/L3; were vs.eve-disk / vs.mmap)
 default_libs() {
   [ -f "$1" ] || return 0
   local ns p f files=()
@@ -2083,7 +2083,7 @@ compose_argv() {
       # core's (link_core_first); over an older link it and the libraries only it requires are not composed, and the
       # REPL names the miss: `Unable to resolve symbol: vs.fetch/fetch in this context` (vs.repl.eval c-js-var) — a
       # `vs.` require is the link's to serve, so embed's require of it raises nothing (analyzer.vs THE TOP-LEVEL NS OPS)
-      local rskip=""; link_core_first || rskip="vs.fetch"
+      local rskip=""; link_core_first || rskip="vs.http"
       while IFS= read -r l; do
         [ -n "$l" ] || continue
         case " ${libs[*]} " in *" $l "*) continue ;; esac

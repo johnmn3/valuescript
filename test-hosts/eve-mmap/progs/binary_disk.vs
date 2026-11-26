@@ -4,7 +4,7 @@
    the same domain then read by eve on the JVM (binary_disk_jvm.clj read), and the JVM's write read back here (mode
    read). Run under vs-eve-host: EVE_BASE names the domain, B1_OUT a preopened directory for the files, B1_MODE write or
    read. One line a fact; `ok` lines are the checks, and the program exits 1 when any fails."
-  (:require [vs.eve-disk :as ed]))
+  (:require [vs.atom :as ed]))
 
 (def base (System/getenv "EVE_BASE"))
 (def out (System/getenv "B1_OUT"))

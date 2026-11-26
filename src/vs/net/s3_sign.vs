@@ -28,7 +28,7 @@
    hexToBytes, resetSigningKeyCache. A multi-arity defn does not run in a
    linked program on this leg (MEASURED `RUN-TRIP … g2`), so the optional
    trailing arguments are a variadic tail." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.net.bytes :as bytes]))
 
 ;; ── config ──────────────────────────────────────────────────────────
 

@@ -31,6 +31,37 @@ target, and the units in order with their done bars. Read the rulings first; eve
 9. "All of eve's namespaces should have been in the stream."
 10. Standing: never run anything over 600 s (cap runs at 300 s); `vs` has no Python or babashka dependency.
 
+## 1b. The units' state (2026-11-26 1:40 PM ET, VS `claude/epic-gauss-plitax` 1998f8eb7c; eve 6ab5ee7d)
+
+Read this table before the rest. Each row: what is written, what was measured here, and what its runtime check waits on.
+There are two waits, both now in the landing lane's order of 1:30 PM: CP29 (the line view), CP30 (this tip,
+`1998f8eb7c`), then the one eve mint on CP30's pair.
+- **The eve mint:** until the eve family is minted, every program requiring eve compiles eve from source, past this
+  seat's 290 s cap. The renamed bases also leave the served stream unmade on this tree.
+- **CP30, the landing of kernel and corpus:** the binary arms and L9's analyzer edit run only on a pair that carries
+  them. A1's mesh names and the emitter fix landed in CP27 (`8cac599215`, builder 104bf354b44e36ff).
+
+| unit | written | measured here | waits on |
+|---|---|---|---|
+| U1 L1 threads | `vs.base.thread`; `vs.thread` = eve.thread + old names; `vs.thread.*`; kernel/boot/core names | dsl-port-gate mesh, boot 2/2; check-mesh-hooks base OK | LANDED in CP27; the eve mint for `vs.thread`'s face |
+| U1 L2 atoms | `vs.base.atom` (was vs.eve-disk); `vs.atom` = eve.atom + `at` + `release!` + old names; default modules → `vs.atom` / `vs.region` | — | CP27 |
+| U1 L3 regions | `vs.base.region` (was vs.mmap); `vs.region` | — | CP27 (eve adapter) |
+| U1 L4–L6, L11 | 56 plain facades (`vs.map` … `vs.flat.*`, `vs.dataset.*`, `vs.alpha.*`, `vs.codec`) | — | CP27 |
+| U1 L7 crypto | `vs.base.crypto`; `vs.crypto` = eve.crypto + old names, `sha256` by representation | — | landing (binary arms) for a binary; CP27 |
+| U1 L8 net | `vs.base.net.{wire,blobs,walk,snapshot,graft,crypto,pages}`, `vs.base.wire`, `vs.base.net.bytes`; facades `vs.net.*`, `vs.wire` | net_graft_test, eve_wire_test, tl_02c_coordinator_cas_test pass on the bases | CP27 for the facades |
+| U1 L9 http | `vs.base.http`, `vs.base.http-server`; `vs.http`, `vs.http-server`; js/fetch → `vs.http/fetch` | counter_do under cf_sim (1, 2, sql row); `vs.http` fetch/get/request vs the blob broker; analyzer_scope harvested (`1998f8eb7c`), linkstream clean | CP30 |
+| U1 L10 dom | `vs.dom` over eve.dom (earlier) | reagami_counter 12/12 (earlier) | names to normalize |
+| U1b step 1 | the sites B1 broke, fixed | HMAC = Python's; paths cut right; session_test, hi_router_test pass | — |
+| U1b step 2 | kernel: crypto/base64 binary arms (item 1); block/slot binary arms and twins (item 2) | dsl-port-gate program-runtime EMITTED both (3,095 → 3,103 defns) | landing; named test `u1b_crypto_binary_test.vs` |
+| U1b step 3 | eve.encoding's VS codec slots filled (kernel base64, hex table); `vs.bin` over the core's binary | `vs.bin`'s bodies with bytes ≥ 0x80 (count, hex, b64, nth/ubyte, slice, join, u32, compare) | CP27 (eve.host) |
+| U1b steps 4–7 | inventory `U1b-BYTE-STRINGS-INVENTORY.md`; `vs.net.bytes` → base (42 callers); blob crypto's AES on the kernel row (`a6e4914f0d`) | blob_enc_test (the AES change) | CP30's binary arms for the leaf codecs, the wire consumers and the tests; then the toolchain |
+| U2 | `vs.atom/at`; `vs.net.remote-atom` deleted; dashboard, shape tests on `at` | — | CP27; landing (emitter) for the broker |
+| U3 | sql family, the upstream pass-through, `cf_sim`, `blob_broker`, `vs.net.broker`, `broker_sim_rows.vs` | counter_do under cf_sim; blob broker's signature checks and `/health`; cf_sim (245 s) and broker_sim_rows (39 s) compile on CP27's pair | the broker's compile needs this builder's `:redef` macro image (`link-redef`, 524 s, past the 300 s cap): the eve mint's image on CP30's pair |
+| U4 | `inspect/thread_runtime.vs` under cf_sim | — | CP27 |
+| U5 | the dashboard is the page host's worker thread and a peer on `vs.atom/at` | reagami_counter (earlier) | CP27; its metadata reads still on `vs.base.net.wire` |
+| U6 | `vs inspect` starts the simulator (no bb): blob broker, broker under cf_sim, thread runtimes; job as a peer | — | the two above |
+| U7 | `inspect/check.py` checks the simulator's nodes (blob broker, broker, thread runtimes) | blob broker `/health` | U6 |
+
 ## 2. Where it stands (measured or read, with sources)
 
 | piece | today | source |
@@ -111,51 +142,136 @@ on VS is a defect to fix and land, not a reason to drop it. Done: the stream's `
 Done per row: the face's own tests (ported eve tests where eve has them), every caller of the retired duplicate moved,
 the duplicate deleted, `scripts/check-wasm-ratchet` and `check-js` green.
 
-*U1's layering (John, 2026-11-26 ~11:55 AM ET, near-verbatim: "The base thread api needs to be hidden behind
-vs.base.thread, etc. Then vs.thread should be the public api. And it should provide everything the old one did. Users
-should not have to know about the base impls. That goes for all eve features in VS. The apis that eve sits on, if they
-re-expose the same apis, they need to hide their base impls behind a base ns, then have the eve impls live on those,
-and then have the public impls sit in the one-true-place that users know as the api.")* Three layers: **`vs.base.X`**
-(the VS substrate an eve adapter is built on) ← **eve's adapter and eve's portable namespace** ← **`vs.X`**, the one
-public API: eve's implementation, plus whatever the old `vs.X` offered that eve does not. Enumerated by measurement
-(2026-11-26 11:58 AM ET: each adapter under `vendor/eve/adapters/*/vs`, its `:require`s and fully qualified `vs.*` calls;
-then every `vs.*` namespace against eve's 148 roots by feature):
+*U1 — THE LAYERING (John, 2026-11-26, two rulings, near-verbatim).*
+- **~11:55 AM ET:** "The base thread api needs to be hidden behind vs.base.thread, etc. Then vs.thread should be the
+  public api. And it should provide everything the old one did. Users should not have to know about the base impls.
+  That goes for all eve features in VS."
+- **~12:10 PM ET:** "All of this stuff has a base vs impl. All of it has a eve impl. We're plugging some of the base
+  impls into eve adapters to make it go. We have not yet finished wrapping the VS surface api back over the eve impl.
+  … Every VS impl becomes the 'base impl' that goes behind `vs.base.*` and all `vs.*` becomes mostly a facade over
+  eve over vs.base." Also: "we need to normalize the names. None of this weird stuff."
 
-| # | VS namespace today | what eve builds on it (adapter) | the public API it must become | base |
-|---|---|---|---|---|
-| A1 | `vs.thread` (the mesh) | `eve.thread-host`, `eve.process`, `eve.host` | `vs.thread` = eve.thread + every old `vs.thread` name | `vs.base.thread` — kernel and core bind its names (`mesh.vs` exports `mesh:vs.thread/…`, boot's `lk_mesh_keep`, core's `"vs.thread/pool-config"`): a landing |
-| A2 | `vs.net.bytes` | `eve.crypto` | `vs.net.bytes` = eve.net.bytes + the old names | `vs.base.bytes` |
-| A3 | `vs.mmap` | `eve.region` | `vs.mmap` = eve.region (eve.read-region) + the old names | `vs.base.mmap` |
-| A4 | `vs.http.server` | `eve.http-server` | `vs.http.server` = eve.http-server + the old names | `vs.base.http.server` (and `vs.http.net`, the net-family server it sits beside) |
+**The rule.** Three layers, for every eve feature:
+1. **`vs.base.<name>`**: VS's own implementation as it is today. That includes the kernel's modules where the
+   implementation lives there. No program names it.
+2. **eve's implementation**: eve's portable namespace, on VS through eve's adapter, which plugs the base in.
+3. **`vs.<name>`**: the one public API, a facade over eve that also keeps every name the old VS namespace offered.
 
-Bases eve builds on that eve does NOT re-expose under the same API (they stay where they are): `vs.core` (the
-language), `vs.host` (the bridge's frames: `eve.http`, `eve.dom.vs-host`; eve.host is a different API, the host
-contract, and is no face of it), `vs.cljs` (`eve.dom.vs-host`), `vs.interop` (`eve.types`).
+**Names are normalized.** The facade is eve's name with `eve.` → `vs.`, and the base is `vs.base.` + that. A VS name
+that does not mirror eve's is retired with its callers moved, not aliased: `vs.fetch`, `vs.tier`, `vs.eve-disk`,
+`vs.net.remote-atom`, `vs.net.coordinator`, `vs.net.blob-io`, `vs.net.walk`, `vs.net.blob-crypto`, `vs.net.eve-wire`,
+`vs.http.server`, `vs.thread.api`.
 
-VS public namespaces that duplicate an eve feature with no base role. VS's own implementation is retired and the
-name becomes eve's face, keeping its old names:
+**Internal callers sit on the base.** VS's own libraries and eve's adapters require `vs.base.*`. Programs and tests
+require `vs.*`.
 
-| # | VS today | eve | note |
-|---|---|---|---|
-| B1 | `vs.fetch` (over vs.host) | `eve.http` (client) | eve.http's adapter sits on vs.host directly |
-| B2 | `vs.crypto` | `eve.crypto` | |
-| B3 | `vs.tier` | `eve.net.pages` | |
-| B4 | `vs.net.snapshot` | `eve.net.snapshot` | |
-| B5 | `vs.net.graft` | `eve.net.graft` | |
-| B6 | `vs.net.blob-io`, `vs.net.walk` | `eve.net.blobs` | one public name, `vs.net.blobs` (its face is written) |
-| B7 | `vs.net.blob-crypto` | `eve.net.crypto` | |
-| B8 | `vs.net.coordinator` | `eve.net.wire` | one public name, `vs.net.wire` (its face is written) |
-| B9 | `vs.net.remote-atom` | `eve.net.atom` | deleted; the program API is `vs.atom/at` + the core's `@`/`swap!` (U2) |
-| B10 | `vs.eve-disk` | `eve.atom` (disk atoms) | `vs.atom` |
-| B11 | `vs.net.eve-wire` | `eve.wire` / `eve.codec` | |
-| — | `vs.dom` | `eve.dom` | already this shape (eve.dom is the impl; vs.dom the API) |
+**The map.** Measured 2026-11-26 12:12 PM ET:
+- eve's 148 namespaces (`src/vs/eve_stream.vs`'s roots, each ns doc read);
+- the `vs.*` namespaces of `src/vs`;
+- the kernel's modules (`src/vs/kernel/wasm`);
+- eve's VS adapters (`vendor/eve/adapters/*/vs`) and what each requires.
 
-Kept, no eve counterpart: `vs.net.s3-sign` (SigV4; eve's presign is HMAC), `vs.merkle`, `vs.meter`, `vs.memstat`,
-`vs.watcher`, `vs.nexus`, `vs.http.router`, `vs.http.url`, `vs.cf.*`. eve features with no `vs.*` name yet get one
-where a program names them (`vs.atom`, `vs.thread.*`, `vs.net.*` are written; eve.stm, eve.sorted, eve.flat.*,
-eve.dataset.*, eve.alpha.*, eve.edn, eve.digest … follow the same rule). The faces written today under other names fold
-into this: `vs.thread.api` becomes `vs.thread` itself (A1); `vs.thread.pool`, `.server`, `.net`, `.domain` and `.probe`
-are its sub-namespaces, as eve.thread's are.
+| # | family: eve namespaces | VS base today → `vs.base.*` | eve's VS adapter (the plug) | `vs.*` facade | state |
+|---|---|---|---|---|---|
+| L1 | **threads**: eve.thread, eve.thread.{pool,cell,descriptor,domain,fold,future,meta,net,probe,rung,server,task}, eve.thread-host, eve.process | `vs.thread` (the mesh) → `vs.base.thread`; kernel `mesh.vs`, `thread_word.vs` | eve.thread-host, eve.process, eve.host | `vs.thread` (+ `vs.thread.<eve sub-ns>`) | **source done** `8cac599215`; landing (kernel + corpus) posted 12:03 PM |
+| L2 | **atoms and domains**: eve.atom, eve.view, eve.read-region, eve.stm, eve.process-slab, eve.jlog, eve.fsync, eve.keyring, eve.guard | core's atom (kernel `atom.vs`, `eve.vs`, `eve_core.vs`); `vs.eve-disk` → `vs.base.atom` | eve.region (on `vs.mmap`), eve.slab-io, eve.flat-io | `vs.atom` (`at` written, `542f2eefb3`), `vs.view`, `vs.stm`, `vs.jlog`, `vs.keyring` | `vs.atom/at` written |
+| L3 | **memory and allocator**: eve.mem, eve.region, eve.slab-io, eve.deftype-proto.{alloc,coalesc,data}, eve.tally, eve.retire, eve.gc, eve.digest | kernel `alloc.vs`, `tally.vs`, `retire.vs`, `slab_io.vs`, `merkle.vs` / `digest_module.vs`; `vs.mmap` → `vs.base.mmap`; `vs.merkle` → `vs.base.digest`; `vs.memstat` (reads the kernel) | eve.region, eve.slab-io, eve.gc (none) | `vs.mem`, `vs.region`, `vs.tally`, `vs.retire`, `vs.digest` | to do |
+| L4 | **collections and types**: eve.map, eve.vec, eve.set, eve.list, eve.map-entry, eve.rseq, eve.sorted, eve.hamt-util, eve.hamt-batch, eve.coll, eve.core, eve.array, eve.obj, eve.obj.impl, eve.record, eve.record-context, eve.deftype, eve.deftype.*, eve.deftype-proto.*, eve.type, eve.type-readers, eve.types, eve.protocol, eve.fast-proto | kernel `kmap.vs`, `vec.vs`, `vec_transient.vs`, `list.vs`, `hamt.vs`, `eve_hamt_util.vs`, `kcoll.vs`, `kval.vs`, `rb.vs`, `sarr.vs`, `sstruct.vs`, `node_shapes.vs`; `src/vs/kernel_collections.vs`; `vs.interop` (eve.types) | eve.host, eve.types, eve.host-completion | `vs.map`, `vs.vec`, `vs.set`, `vs.list`, `vs.sorted`, `vs.array`, `vs.obj`, `vs.record`, `vs.deftype`, `vs.type`, `vs.protocol` | to do; **open:** below |
+| L5 | **numbers and values**: eve.numeric, eve.math, eve.int32, eve.compare, eve.uuid, eve.clock, eve.platform, eve.host | kernel `numtower.vs`, `string.vs`; core's numbers, compare, uuid, clock | eve.int32, eve.host | `vs.numeric`, `vs.math`, `vs.compare`, `vs.uuid`, `vs.clock` | to do |
+| L6 | **codec, wire, flat, the binary**: eve.codec, eve.wire, eve.bin (THE bytes value: §Bytes below), eve.edn, eve.encoding, eve.crc32, eve.flat, eve.flat.* (17) | kernel `serial.vs`, `extcid.vs`, `enc.vs`, `kval.vs`; `vs.net.eve-wire` → `vs.base.wire`; core's EDN reader | eve.encoding, eve.flat-io | `vs.codec`, `vs.wire`, `vs.bin`, `vs.edn`, `vs.encoding`, `vs.flat.*` | to do |
+| L7 | **crypto**: eve.crypto, eve.net.{sha256,sha512,aes,gcm,ed25519,edwards,ell2,bignum,bigops,u64,xxh3,portable-crypto} | kernel `sha256.vs`, `sha512.vs`, `aes.vs`, `gcm.vs`, `ed25519.vs`, `hkdf.vs`, `xxhash.vs`; `vs.crypto` → `vs.base.crypto` | eve.crypto | `vs.crypto`, `vs.net.<eve name>` | to do |
+| L8 | **network atoms**: eve.net.{atom,wire,blobs,snapshot,graft,pages,codec,crypto,store,presign,broker,broker-disk,gateway,run,platform,json,bytes} | `vs.net.coordinator` → `vs.base.net.wire`; `vs.net.blob-io` + `vs.net.walk` → `vs.base.net.blobs`; `vs.net.snapshot`, `vs.net.graft` → `vs.base.net.*`; `vs.net.blob-crypto` → `vs.base.net.crypto`; `vs.tier` → `vs.base.net.pages`; `vs.net.bytes` → `vs.base.net.bytes`; `vs.cljs.json` (json); `vs.net.remote-atom` **deleted** (U2) | eve.http (on vs.host) | `vs.net.<eve name>` (written: broker, store, presign, wire, run, blobs); the atom is `vs.atom/at` | partly written |
+| L9 | **http**: eve.http, eve.http-server | `vs.fetch` → `vs.base.http`; `vs.http.server` → `vs.base.http-server` (+ `vs.http.net`, the net-family server) | eve.http, eve.http-server | `vs.http`, `vs.http-server` | `vs.base.http-server` under eve.http-server measured 12:15 PM (counter_do under cf_sim: 1, 2, sql row) |
+| L10 | **dom**: eve.dom.{core,codec,headless,vs-host} | the page bridge (vs.host's dom family; `term/hosts/browser`) | eve.dom.vs-host | `vs.dom` (and `vs.dom.<eve sub-ns>`) | facade exists; names to normalize |
+| L11 | **datasets**: eve.dataset, eve.dataset.{argops,batch,functional}, eve.alpha, eve.alpha.{col,ds,tensor}, eve.tensor | none (eve only) | — | `vs.dataset.*`, `vs.alpha.*`, `vs.tensor` | to do (plain facades) |
+
+**Bytes: one value, the binary (CORRECTION, 2026-11-26 ~12:08 PM ET).** At 12:08 PM, and again in a
+question to John, I set `vs.net.bytes`'s byte strings against eve.net.bytes's byte vectors, as if one had to be
+chosen. That framing was wrong: both are representations from before the binary work (binary-native.md §7, B1;
+eve's `eve.bin`), and this tree already holds the answer.
+- **The binary is one value on every host.**
+  - VS's core has it as `binary` / `binary?` / `binary-ubyte` / `slurp-bytes` (B1): immutable, `=` by content and
+    never to text, a signed `nth`.
+  - eve's `Bin` (`eve.bin`, FORMAT-V1's 0x28 scalar) is a view over it.
+  - On VS, eve's host bytes ARE B1 binaries (`adapters/flat-io/vs`: "on VS, eve's host bytes become B1's binary").
+  - Text is UTF-8 bytes with UTF-16 unit semantics, which is Java's.
+- **`vs.net.bytes`** says so in its own ns doc: "binary values on this leg, as byte strings … `count` / `nth` /
+  `subs` see UTF-8 characters". It is the pre-B1 workaround, so its callers move to the binary.
+- **eve.net.bytes's byte vectors** are eve.net's portable form from before `eve.bin`. Moving it onto `eve.bin` is
+  eve's side of the same change (upstream eve).
+- **So L6/L8's bytes row is a migration, not a choice.**
+  - The public bytes API is `vs.bin`: eve.bin over the core's binary.
+  - It carries what `vs.net.bytes` offered (hex, base64 in and out, join, slice, u32le, read-u32le) as operations on
+    binaries.
+  - `vs.net.bytes` goes to `vs.base.net.bytes` only while its internal callers still hold byte strings, and is
+    deleted when the last one moves.
+  - The callers are the vs.net stack, `vs.http.net`, `vs.tier`, `vs.merkle`, `vs.aegis.header`,
+    `vs.meter.input`, the tests, and this lane's own `inspect/cf_sim.vs` and `inspect/blob_broker.vs`.
+- **No question remains for John here.** The question I put to John is withdrawn.
+
+**`vs.mmap`** (12:08 PM: "not the same API as eve.region") is under the 12:10 ruling all the same. It moved to
+`vs.base.region` with `vs.region` as the facade (`14594b83a5`).
+
+**U1b — UN-WORK-AROUND THE BYTE STRINGS (John, 2026-11-26 ~12:15 PM ET, near-verbatim).** "For many, many months,
+VS has been designed around byte strings. We just flipped to binary and there will be many, many places where there
+were work arounds to deal with the byte strings that need to now be un-worked around and optimized. Finding and
+fixing all those cases must be part of your impl plan too."
+- **The workarounds' shapes**, what the old representation forced:
+  - binary held as a string, read with `.charCodeAt` / `.-length`, built with `rt-byte` / `rt-bytes`, and the
+    `vs.net.bytes` helper library (`of-ints` / `ints` conversions, `join`, `slice`, `u32le`, hex, base64);
+  - binary carried as TEXT across a boundary: base64 or hex in host frames (`:as :b64`, `body_b64`, `"b64"`, net
+    reads `:b64`), in JSON bodies, in files;
+  - wasm module bytes built as strings in the toolchain (`vs.toolchain.bytes`, `bake.vs`);
+  - eve.net's byte vectors.
+- **First measurement** (2026-11-26 12:14 PM ET; `grep -E` over those patterns, hits and files per area):
+  - toolchain 411 / 20; tests 300 / 73; vendor/eve/src 133 / 21; src/vs/net 106 / 10; src/vs/main (the front) 102 / 7;
+  - vendor/eve/apps 63 / 9; src_api 58; cst 44; inspect 38 / 3; core.vs 37; src/vs/wasm 31 / 6;
+    eve adapters 24 / 8; test-hosts 23 / 8; host.vs 17; cljs 17 + 17; jit_wasm 16; kernel 14 / 5; repl 13 / 5;
+    browser 13; analyzer 11; http 9; others under 10.
+  - `.charCodeAt` also reads real text (the reader, cst, src_api), so these counts bound the work and are not the
+    list. The classified, line-cited inventory is `U1b-BYTE-STRINGS-INVENTORY.md` (beside this file), made by
+    reading each site. Its order:
+    1. the category-4 sites (broken by B1);
+    2. the kernel rows' binary arms and twins;
+    3. eve.bin's VS host bytes as B1, eve.encoding's codec slots, `vs.bin` / `vs.crypto`;
+    4. the leaf codecs, then the wire consumers;
+    5. the tests with each library, and `vs.net.bytes` retired;
+    6. last, the toolchain and `byte`/`bytes` (B6).
+    JSON frames keep base64 until the frame format carries binary: a host-protocol decision across five wrappers.
+- **The hazard to settle first:** where B1 made a string's `count` / `subs` / `nth` see UTF-16 units, any byte-string
+  code that reads bytes ≥ 0x80 through text operations is wrong, not just slow. Those sites are fixed first, each with
+  a test that holds a byte ≥ 0x80.
+- **Per site,** one of four outcomes:
+  1. becomes the binary value (`vs.bin` / the core's `binary`);
+  2. a text boundary is kept only where the channel is text by nature (a JSON frame field), named as such;
+  3. the binary crosses as bytes where the channel can carry them;
+  4. the workaround is deleted.
+  Optimizations follow the measurement: a site that copied bytes into a string to read them reads the binary in
+  place.
+- **Done:**
+  - no `vs.net.bytes` caller left, and `vs.base.net.bytes` deleted;
+  - no byte read through a text operation;
+  - every boundary that encodes bytes as text either justified in one line or converted;
+  - the tests of each moved site pass, with bytes ≥ 0x80 in their data.
+
+**Stays as it is, VS-only, no eve counterpart:**
+- the language itself: `vs.core`, the compiler, `vs.main`;
+- `vs.host` (the bridge's frames; eve.host is a different contract);
+- `vs.cljs`, `vs.interop`, `vs.net.s3-sign` (SigV4; eve's presign is HMAC), `vs.meter`, `vs.memstat`, `vs.watcher`,
+  `vs.nexus`, `vs.http.router`, `vs.http.url`, `vs.cf.*`, `vs.dom`'s page side.
+
+**Open (one question, L4):** the language's own literals and core fns — `{}`, `[]`, `#{}`, `atom`, `swap!` — are the
+kernel's implementation, which is the base.
+- Do clojure.core's literals stay the kernel's, with `vs.map` / `vs.atom` … the facade a program names when it wants
+  eve's API (`at`, domains, views)?
+- Or does the core itself become a facade over eve.map / eve.atom?
+- Recommended: the first. The kernel is eve's memory model natively, the same layouts eve.net.codec reads ("the
+  kernel's own layouts"), and every core call would otherwise pay an adapter hop.
+
+**Order:** L1 (landing) → L9 → L8 (with U2/U3) → L2–L3 (U2's atom) → L6–L7 → L4–L5 → L10–L11. Each row is one change
+set: the base moved, internal callers moved, the facade written over eve keeping the old names, the old odd name's
+callers moved, and the row's own tests run. A row that moves a kernel- or core-bound name (L1–L5) is a landing item; the
+others are lane commits, plus the eve family's re-mint when an adapter's require moves.
 
 **U2 — the atom on the broker.** An ordinary atom whose root lives at a broker: core `@` and `swap!` on it go deref
 root → `f` on the peer's slab → new blocks to the store → CAS the root (409 backs off and retries), the network tier
