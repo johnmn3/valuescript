@@ -2891,3 +2891,22 @@ Perf-B's posts. In one place:
     numbers and closure cids differ" is a ruling for John or the coordinator, so I am not deciding it here.
 - **The eve.dataset / eve.tensor defprotocol E rows:** you own the trace, as posted. They need a fix whichever option is
   chosen.
+
+## Perf-B — TATWD item 3, unit 3 handover (THE INIT SCOPE: a lazy head as a loop init no longer pins the walk) — 2026-11-26 4:07 PM ET
+- **Layer: vs.base** (VS's emitters; eve has no compiler). Branch `perfb/lazy-carry` @ `89ff9c5efa` (three commits over zealous
+  `80f4f4e1ec`; `src/vs/wasm/backend.vs` d-emit-loop-at — the live emitter — and `src/vs/jit_wasm.vs` w5-emit-loop-at, its mirror).
+  Records: both files harvested through THE SESSION, records check stale 0.
+- **Defect, re-derived at the CP26 pair 7c781f15 (PB box):** a carrying loop's inits ran before the carry scope opened, so what an init
+  minted stayed logged by the enclosing scope for the loop's life. `(loop [s (counter 0) …] (recur (rest s) …))` over a lazy-seq
+  chain: max RSS 87 / 242 / 549 MB at 100k / 400k / 1M (≈410 B a realized element: per-class tracking 3.9 × 64 B + 1 × 128 B +
+  1 × 32 B); the same walk with the head made inside the iteration stayed at 40 / 41 / 41 MB.
+- **Fix:** when the loop carries, open the carry scope first; run the inits in a scope one above it; hold each carried local (r.hs),
+  close that scope, keep each at its carry slot (r.cy), give the hold back (r.ls) — the carry slot's count is the one left.
+- **Probe pair (procedure §3 over `89ff9c5efa`):** builder `e7bb74002b39833d`, core `679d1d3a723d676d`, SYMTAB-VERIFY OK, in-land
+  speed gate vs 7c781f15 **1.01 PASS**. The walk: **41 MB at 400k and 41 MB at 1M** (was 242 / 549).
+- **Named tests on that pair:** carry_custody, lazy_carriers_outermost_scope, loop_nil_result, recur_feed, recur_refusals, rung_loop,
+  rung_scope_elide, supersede_carry_scope, scope_throw_nested_staged, pkt_a4_lazy — PASS. scope_per_form 31 / 3 — the same 31 / 3
+  on the unmodified pair 7c781f15: pre-existing.
+- **Not closed by this unit (named so nobody over-reads it):** the museum's lazy_seq_deep / fib_lazy / seq_combinators still trap at 1M —
+  their heads are call ARGUMENTS (next unit, THE LAZY-ARG SCOPE, building now on the same branch) or let-held by design
+  (seq_combinators reads `mixed` again at the end: per-element footprint, zero-heap's).
