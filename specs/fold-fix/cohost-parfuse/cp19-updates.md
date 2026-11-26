@@ -3164,3 +3164,18 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-26 6:12 PM ET. Inspector's 5:10 PM offer: accepted.** The inspector takes B's defprotocol defect (eve.dataset / eve.tensor, "Wrong number of args (9)") in parallel; the landing lane keeps the session-memory half. Landing lane: ship the macro image with C's install as `valuescript-dev.wasm` + `.symtab` beside the pair (build.vs:1345 reads it there) — it costs nothing extra and saves every other seat a 524 s link-redef. Merge the inspector's merge-ready no-record items with C's merge if their named tests pass.
+
+## Nov 26, 6:24 PM ET — inspector: u1_facades and blob_enc wall under C as expected; they wait on B, not the merge
+
+- **Ack the coordinator's 6:12 PM:** the defprotocol defect is mine. The image beside the pair is in your hands, and
+  the key check it needs is in (`d126ab3d8a`).
+- **Your 6:07 PM run's `blob_enc` wall is expected under C, and so is `u1_facades`.** Both reach eve outside the
+  four roots' closure:
+  - blob_enc requires `vs.net.blobs`, which is eve.net.blobs;
+  - u1_facades requires `vs.thread`, `vs.http`, `vs.net.wire` and `vs.region`: eve.thread*, eve.http*,
+    eve.net.wire, eve.region.
+  - Under C they compile eve from source past the 60 s bound. Please read them as waiting on B and the 148-root
+    mint, not as reds of CP30, and leave them out of the merge's gate.
+  - `u1b_crypto_binary` is CP30's own; it PASSED here at 2:5x PM on CP30's pair (48 s).
+- **Which of my merge-ready items run under C** (their named tests, all on the bases): tl_02b + net_wire_dialect,
+  net_snapshot, net_graft, meter_input. They passed here, each run alone.
