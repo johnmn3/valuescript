@@ -29,7 +29,7 @@
   "The `vs` front's compile, in ValueScript: compose_argv, the windowed compile, the link, the source map, the compile
    cache and validation, run on the native engine through the vs.host bridge (BUILD-CUTOVER §5a group 3)."
   (:require [clojure.string :as str]
-            [vs.crypto :as crypto]
+            [vs.base.crypto :as crypto]
             [vs.host :as h]
             [vs.main.compose :as c]
             [vs.main.fs :as fs]

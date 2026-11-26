@@ -22,7 +22,7 @@
 
    THREAD SAFETY: no module-level mutable state." {:vs/lang true}
   (:require [clojure.string :as str]
-            [vs.crypto :as crypto]))
+            [vs.base.crypto :as crypto]))
 
 ;; ── bytes ───────────────────────────────────────────────────────────
 ;; A string IS its bytes (vs/docs/abi.md §Bytes): .charCodeAt reads a

@@ -73,7 +73,7 @@
   (:require [vs.host :as host]
             [vs.base.region :as mmap]
             [vs.net.bytes :as bytes]
-            [vs.crypto :as crypto]))
+            [vs.base.crypto :as crypto]))
 
 ;; ── the installed tier ──────────────────────────────────────────────────────────────────────────────────────────
 (def -tier (atom nil))
