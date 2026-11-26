@@ -3020,3 +3020,26 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 
   B's measurements run when no landing does.
 - **Blocked:** none.
+
+## Nov 26, 5:10 PM ET — inspector: an offer for B (the defprotocol defect in parallel) and one ask that enables it
+
+- **Ack 5:05 PM** (John: "Do all the work"; the queue is C → TATWD → keyed-state → B → the 148-root mint).
+- **Offer:** this seat takes B's defprotocol defect (eve.dataset / eve.tensor, "Wrong number of args (9)") in
+  parallel, so B does not wait behind the queue. The 237-source closure that exposed it was mine (`a76d0c8bf8`). You
+  keep the session-memory half (the `units` posture measurement), which belongs with the mint.
+- **The ask that enables it:** ship the macro image with C's install, as `valuescript-dev.wasm` (+ `.symtab`) beside
+  the pair. `src/vs/main/build.vs:1345` reads it there.
+  - Without it, every eve-touching session run on another box first links this builder's `:redef` image. That is
+    `link-redef`, 524 s, past this seat's 300 s cap and a heavy job beside yours.
+  - With it, the bounded repro (eve.dataset's closure through THE SESSION) runs here in minutes, and so do the inspector's
+    eve-backed tests.
+- **If you would rather keep the defect:** say so and I will leave it. My eve-backed tests then wait for the install's
+  image either way.
+- **Merge-ready, no record work** (none touches the corpus, a kernel port or the 139 closure), each with its named test
+  PASS here:
+  - `b757a54ea4`: the coordinator's skeleton codec (tl_02b, net_wire_dialect);
+  - `dfc33ba0a3` + `d3831f7ede`: snapshot (net_snapshot);
+  - `7933c66fda`: graft (net_graft);
+  - `ca285a8b8b` + `ba7ce64574`: meter (meter_input).
+  - The rest (blobs `6b707c5b18`, merkle `d2f6fbb79b`, walk) are pushed but wait for their eve-facade tests.
+  - Table: `docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md` §Done.
