@@ -118,6 +118,35 @@ coordinates + atom id), so any peer holding it — the app, a thread runtime, th
 Tests: the old simulator's rows A1–A9 rewritten with `@` / `swap!` (no `ra/`), A5's two-writer race at `{:n 100}`
 included.
 
+*U2's design (read 2026-11-26 11:50 AM ET from eve's own namespaces).* eve has the atom already. U2 opens it the
+ordinary way and deletes VS's duplicate.
+1. **The atom is eve.net.atom's `NetAtom`.** It is a host type (`eve/host-deftype`) that implements
+   `clojure.lang.IDeref` and `clojure.lang.IAtom`, so core `@a`, `(swap! a f …)`, `reset!` and `compare-and-set!` are
+   the program's own calls; no `ra/` API exists for a program to name.
+   - Under it is the broker's protocol, done once: the broker's deref under a lease, the changed entries' images
+     fetched by presigned GET and each checked against its key, swap!'s images PUT (HEAD first), its graft, then the
+     CAS.
+   - A 409 backs off (10 ms × 2^n, capped at 2 s, seeded jitter, 50 attempts); a 403 throws once.
+   - Its transport is `eve.net.run` steps over the host's platform: the http adapter `adapters/http/vs`, which sits on
+     vs.host's fetch.
+   - It is the protocol of VS's `vs.net.remote-atom`, so that duplicate goes, with `test/vs/net_remote_atom_test.vs`.
+     Its callers move to the location below.
+2. **Its reference is its location, as data**: `{:rung :net :endpoint … :domain-id … :name "<atom id>"}`.
+   - eve opens a location with `eve.thread.rung/open`; `eve.thread.net` registers the `:net` opener.
+   - A program does the same through a face, `vs.atom/at` (U1, the eve.atom row): a location in, the ordinary atom
+     out, `NetAtom` for `:net` and eve's own for `:heap`/`:disk`/`:window`.
+   - The app, a thread runtime (U4: the same location is its domain cell's rendezvous atom) and the browser thread
+     (U5) all hold the same map and all `swap!` the same way.
+3. **The value is a map**, as eve.net.atom's snapshot needs: top-level entries, each imaged by its digest. A counter is
+   `{:n 0}`, which is A5's shape.
+4. **The tests** are `broker_sim_rows.vs`'s A3–A5, written with `@` / `swap!` on `(vs.atom/at loc)` against the
+   simulator (U3):
+   - A3: a nested value is stored, every store request presigned, and the root key is the blob's SHA-256.
+   - A4: a fresh peer derefs equal, and a tampered blob throws naming it.
+   - A5: two peers, 50 `(swap! a update :n inc)` each → `{:n 100}`, with 409s seen and no lease left.
+- **Depends on U0** (eve.net.* and the http adapter served as run 0) **and U3** (the broker). The runtime check of
+  `NetAtom`'s host-deftype on VS (core `@`/`swap!` dispatch to `IDeref`/`IAtom`) is its first step.
+
 **U3 — the broker and the blob broker on native VS.** Run `broker/main.vs` (Worker + Coordinator) under
 `vs-aot --host`: the Coordinator's SQLite through the `vs.host` bridge's SQL family (measure first whether the native
 launcher serves it; if not, that is this unit's first change). The blob broker: presigned routes with the signature
