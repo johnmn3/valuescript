@@ -94,7 +94,7 @@
 (defn- slot-child
   "the offset in this slab of the block the 64-B slot at slab offset at names; 0 for an empty slot"
   [at]
-  (let [v (vs.core/rt-slot-value (vs.core/rt-b64-encode (rd at CPS)))]
+  (let [v (vs.core/rt-slot-value (binary (rd at CPS)))]
     (if (nil? v) 0 (vs.core/rt-addr v))))
 
 ;; ── state: the paths in walk order (a transient vector), the nodes read, the levels compared entry by entry — each in a
@@ -554,7 +554,7 @@
 
 (defn- pages-slot! "a value's slot at `at` (an entry's, an element's): counted, and the value it names walked" [px at]
   (when (page! px at)
-    (let [v (vs.core/rt-slot-value (vs.core/rt-b64-encode (rd at CPS)))]
+    (let [v (vs.core/rt-slot-value (binary (rd at CPS)))]
       (when (some? v) (pages-value! px v)))))
 
 (defn- pages-hamt! "the HAMT or collision node at off: its child nodes, then its entries' value slots" [px off]
@@ -625,7 +625,7 @@
   (let [px [held? (volatile! []) (volatile! #{}) (volatile! #{})]
         t (vs.core/rt-slot-text v)
         cid (when (string? t)
-              (let [c (bytes/slice (bytes/from-b64 t) 0 16)] (when-not (bytes/zero-at? c 0 16) (bytes/hex c))))]
+              (let [c (bytes/from-b64 t)] (when-not (bytes/zero-at? c 0 16) (bytes/hex-at c 0 16))))]
     (when (and (some? cid) (not (held? cid)))
       (vswap! (nth px 1) conj cid)
       (vswap! (nth px 2) conj cid)
@@ -653,7 +653,7 @@
 
 (defn- reach-slot! "the value slot at `at`: the block it names marked, and walked, when its page is in the set" [in? mk at]
   (when (in-slot? in? at)
-    (let [v (vs.core/rt-slot-value (vs.core/rt-b64-encode (rd at CPS)))
+    (let [v (vs.core/rt-slot-value (binary (rd at CPS)))
           off (vs.core/rt-addr v)]
       (when (and (number? off) (>= off BASE)) (reach-value! in? mk v off)))))
 
@@ -713,7 +713,7 @@
         mk (volatile! #{})
         t (vs.core/rt-slot-text v)
         cid (when (string? t)
-              (let [c (bytes/slice (bytes/from-b64 t) 0 16)] (when-not (bytes/zero-at? c 0 16) (bytes/hex c))))
+              (let [c (bytes/from-b64 t)] (when-not (bytes/zero-at? c 0 16) (bytes/hex-at c 0 16))))
         off (vs.core/rt-addr v)]
     (when (and (some? cid) (in? cid) (number? off) (>= off BASE))
       (reach-value! in? mk v off))
