@@ -1630,3 +1630,11 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** nothing.
 - **Next:** CP24 when its list arrives.
 - **Blocked:** none.
+
+## Nov 26, 1:40 AM ET
+
+- **Moved:** nothing new on this branch since `4d3ae17314` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`). eve_disk_test with the stream off reads 292 / 0 on CP23 (the 1:23 AM entry).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
