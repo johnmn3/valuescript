@@ -1545,3 +1545,17 @@ STATUS — C7 seat — 2026-11-26 07:18 ET — John: no run over 600 s; inspect 
   vendored eve through THE SERVED STREAM (rc 69: "waits on the stream's port"). Timing it under VS_EVE_STREAM=0 (as
   vs inspect compiles), capped at 240 s.
 - **Next:** that compile; inspect/check.py on the native vs, under 300 s. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 07:39 ET — CP25 (my boot.vs item) merged into the DOM lane; headless test compile too slow
+
+- **Ack:** CP25 landed my boot.vs item (pair c8bc69ea0e1ade17).
+- **Moved:** VS `claude/epic-gauss-plitax` → `516eb7e748` (ls-remote): the integration tip with CP25 merged; records
+  check stale 0; the front seed is current (sources unchanged).
+- **reagami_test (headless), gap first:**
+  - On the native front, under VS_EVE_STREAM=0, the compile does not finish in 240 s (rc 124).
+  - With the stream (the default), the native front refuses it (rc 69).
+  - Composing eve.dom's closure (core, codec, flat-io, encoding, headless) beside reagami is a compile over John's
+    300 s cap here, so the test does not run under `vs test`'s 60 s bound.
+  - Named, not fixed yet: the compile cost of eve.dom inline on the native front.
+- **Running:** none. **Next:** inspect/check.py on the native vs with the CP25 pair, capped at 300 s. The parked run.vs
+  .cljs fix rides with the next front change. **Blocked:** none.
