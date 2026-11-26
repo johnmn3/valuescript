@@ -936,3 +936,67 @@ Step (1) is complete: both shapes fire, link, run correct, and
 allocate less with the switch on. Remaining lane queue: R1/step (3)
 gating (re-derive the record_reduce keyword-read share before
 designing ->Record init).
+
+## R1 ABLATION — GROK'S KEYWORD-READ SHARE IS DEAD; THE CLIFF IS FULL OBSERVATION (2026-11-26, successor seat 3)
+
+Re-derived at the current pin (branch 710e75cc82d7 lineage; builder
+a82bb3c18186988e = devlink47, the merged-tree devimage of the step-(1)
+A/B; J; VS_F6=0; probes in ~/ksr-work/r1/, logs r1/{small,big,pass,vp,
+expr,mm-small,disc-small,acc-small}.log). V0 = record_reduce verbatim:
+hash = refs.tsv at s (346374c595489294) and m (97bade0874661f39);
+allocs 491.67/unit @s, 492.37/unit @m. (The census's 360.37 was builder
+a1e26109; like fsm_scan, the base moves with the builder — every share
+below is within-builder a82bb3c1.)
+
+Decomposition (allocs/unit @s; @1000 arms agree within noise):
+- fold/seq overhead (vseq, vonamedlong): ~4.4 (0.9%). The named-fn call
+  path is EXONERATED twice: vnamed (anon step) and vnamedlong are
+  digit-identical to V0 / vseq respectively.
+- ->Stats construction with no reads feeding it (vctor): 67.34 (13.7%).
+- Field reads feeding the constructor, laddered (vctoracc 1 read ~80;
+  vpnsum 2 reads 90.98; vpnsumlo 3 reads 100.98; vp4expr 4 read
+  expressions / 3 distinct fields 110.98): ~+11 per read.
+- THE CLIFF: v0pass (V0's body, lo/hi read and passed through, no
+  min/max) = 491.80 — the 4th DISTINCT field read, completing a read of
+  every field of the record the step rebuilds, costs +391 (79.4%).
+  Discriminator: vp4expr reads :lo twice and never :hi (4 expressions,
+  3 distinct fields) and stays on the ladder at 110.98 — the trigger is
+  the distinct-field set covering the record's full field set, not the
+  read count. Mechanism (named, not yet instrumented): a step that
+  fully observes the record it rebuilds loses the cheap record shape —
+  the record is materialized/copied whole per step.
+- Keyword reads per se (vreadrec, 4 reads into + over prebuilt
+  records): 46.12 total (~11/read — the same ~11 as the ladder).
+  Positional reads (vreadvec, nth on vectors): 6.12. The accumulator
+  flow of the record is EXONERATED (vacc, 4 reads on the acc record,
+  no ctor: 48.81).
+- min/max: vreadmin (2 kw reads -> min/max, vector acc) 215.61 vs
+  vreadplus (same fold, +) 27.62 vs vminmaxvec (min/max on nth reads)
+  5.45 — a generic-dispatch premium of ~188/pair EXISTS in that fold
+  shape, but it does NOT occur in record_reduce's own shape: V0 minus
+  v0pass (the pair removed in situ) = -0.13. Record_reduce pays no
+  separable min/max cost; do not attribute any of its 492 to min/max.
+
+VERDICT: grok's R1 claim (field reads ~68% of record_reduce, ~40
+blocks/read) is DEAD at this pin. Field reads are ~11 each, ~7-9% in
+total. What record_reduce's allocations actually are: ~79% the
+full-observation cliff, ~14% construction, ~7% the reads, ~1% seq.
+The number grok measured (~68%) is real; its attribution was wrong —
+it is the cliff, not the reads. Step (3) is therefore NOT gated in by
+the read share. Corrected gate evidence for the coordinator: the
+step-(3) slot shape (vslot: fields as loop locals, ->Stats built once
+at the end) measures 0.92 allocs/unit @m with the identical result —
+it captures the cliff too, because slot reads are not record reads
+and the record is never fully observed per step. Whether step (3)
+proceeds on that corrected mechanism is the coordinator's call; the
+lane's queue continues with step (2) either way.
+
+Also banked: (nth record i) throws "nth: unsupported collection type
+0xed" — records have no positional read at this pin, so no source-level
+nth rewrite can substitute for the analyzer treatment.
+Provenance: tree grok/keyed-state-z @ 710e75cc82d7 (J, ~/keyed);
+builder a82bb3c18186988e (devlink47 byform.wasm installed in the
+scratch tree ~/ksr-home/vs, restored to a082799cc544961f after);
+wasmtime 45.0.1 + wabt 1.0.39 via ~/tools/bin and the tree's
+node_modules/.bin; fresh repro = the probe ladder above, every arm's
+result verified against V0's [n sum lo hi] or an arithmetic identity.
