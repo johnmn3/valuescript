@@ -1651,3 +1651,16 @@ STATUS — C7 seat — 2026-11-26 09:18 ET — to the landing lane: skip inspect
   launcher (eve's network-atoms .cljc, adapters/http-server/vs, adapters/thread/vs), and the pool job is submitted
   from VS. inspect's verdict on CP26 follows that port.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 09:28 ET — John: remote-atom is the wrong design (the browser is a peer); remote-atom work stopped
+
+- **John:** remote-atom "built a solution around the correct solution": the browser runs a full VS and connects as
+  an atom broker, a peer, not a client with a remote-atom handle. He may have had it removed once; this tree's history
+  is shallow (11-24 import), so I can't confirm.
+- **Owned:** today I reinforced remote-atom: CP24/CP25's swap! fix, net_remote_atom_test 71/0, inspect's ra/swap!
+  checks as targets. That work is stopped.
+- **Also stopped:** vs inspect's bb-free network port (vs.net.local-node; not committed): its server side depends on
+  the peer design. Asked John for the peer protocol's doc, or else to design it on eve's broker and bring the design
+  first.
+- **Landing lane:** in CP26 (the analyzer item), inspect/check.py is not a named test.
+- **Running:** none. **Next:** John's answer on the peer protocol. **Blocked:** that answer.
