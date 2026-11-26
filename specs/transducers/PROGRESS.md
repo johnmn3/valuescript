@@ -102,3 +102,60 @@ C. **The VSv1 injest shape is a different mechanism from the tree's stack.**
 Step 1 — the head-to-head: VSv1-shape transducification vs the tree's F6
 stack on the museum c01 (brc_plain) shape, one builder, hashes = refs.tsv
 both arms, allocations/unit primary, times with load1 as information.
+
+## Step 1 — THE HEAD-TO-HEAD — design banked 2026-11-26 (before any run)
+
+Question: on one real fold shape, does the current tree's analyzer stack
+(F1/F6 recognition over the pipeline as written) reach the cost of the
+VSv1 injest shape (the pipeline rewritten, macro-time, into one composed
+transducer over a fold)? This verdict decides what the lane builds on.
+
+Shape: museum c01 brc_plain — lines "Name;-12.3" folded into per-station
+[min sum max count] over a persistent map. As written, its run is
+`(reduce add-row {} (map parse-line lines))` over
+`lines = (str/split-lines (slurp file))`. The maximal transducible run is
+the single stage `map parse-line` feeding the fold; add-row is a plain
+2-arity reducing fn, not a known combiner, so even VSv1's rewrite keeps
+this fold sequential (its parallel arm needs a `^{:combiner}`-class
+reducer) — the head-to-head is the sequential fusion question. The
+parallel question already has a banked verdict elsewhere (the gated PAR
+mechanism loses to F6's own path) and is not re-litigated here.
+
+Arms (one builder: the tdz tree at acc4968589d0, builder = first 16 hex of
+sha256 of its src/vs/kernel/wasm/valuescript.wasm; `bin/vs run`, w=1;
+museum exec_probe contract: cwd = data dir, hash = sha256 of stdout minus
+the #museum line, first 16 hex, must equal refs.tsv — s 20000 rows
+dae15b5a9f705e97, m 100000 rows 5adae20359009399; allocations/unit is the
+primary number, ns/unit with load1 as information):
+
+- A0 — brc_plain exactly as written, VS_F6=0. The shape with the
+  analyzer's fusion off (the museum's own base-set posture).
+- A1 — brc_plain exactly as written, default switches (VS_F6 on). The
+  current stack on the shape as a programmer writes it.
+- B1 — the injest/x>> spelling, default switches: run's fold replaced by
+  `(transduce (map parse-line) (completing add-row) {} lines)` — one
+  composed transducer over the fold, in this tree's idiom (completing
+  supplies the rf completion arity stock transduce asks for; it is one
+  call at the end, not machinery). Everything else byte-identical.
+- B0 — the injest spelling, VS_F6=0. Control: the transduce spelling
+  builds the canonical form in the macro (macros.vs:1468), not via the
+  analyzer, so its cost should not depend on F6. If B0 ≈ B1, B's cost is
+  definitional; if B0 >> B1, the analyzer is doing B's work too and the
+  distinction collapses.
+- C1 — the sequence spelling, default switches:
+  `(reduce add-row {} (sequence (map parse-line) lines))` — the run as
+  the xv view (cursor + descriptor run + chunk cells) with a plain reduce
+  over it. This prices the view machinery on the same run.
+
+Both B and C keep the same source (`lines`, the eager split-lines vector)
+as A — the shared split-lines cost is census gap B, held constant here,
+not this step's variable. A0 is run first through the museum's own run.sh
+(base set) as the staging sanity check, and re-run last by the direct
+route as a repeatability check (guards the mesh-run cache: if A0's two
+readings agree, no cross-arm cache collision is in play).
+
+Verdict rule: if A1 ≈ B1 (allocations/unit within noise), the stack
+subsumes the injest shape on this shape and the lane builds on the stack.
+If B1 is materially below A1, definitional fusion wins where the analyzer
+declines or pays more, and the lane builds the rewrite. C1 locates the
+view's price between the two.
