@@ -1531,3 +1531,17 @@ STATUS — C7 seat — 2026-11-26 06:57 ET — inspect on the CP24 probe walls a
   - Fix written (run.vs keeps the .cljs extension); held until the inspect runs finish, since a front edit rebuilds the
     front under them.
 - **Next:** the control's verdict → CP24 or the setup; then the run.vs fix plus the seed. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 07:18 ET — John: no run over 600 s; inspect checks moved to the native vs
+
+- **John (7:0x):** "Never run a 600 second test ever again." All runs are now capped at 300 s; long inspect runs
+  stopped.
+- **Moved:** VS `claude/epic-gauss-plitax` → `24083cb96a` (ls-remote).
+  - **Cause of the long inspect runs:** check.py ran `bin/vs`, the bash leg, which compiles the dashboard on wasmtime
+    past check.py's 900 s start bound.
+  - check.py now runs the native vs when it is built (VS_BIN overrides). The earlier "600 s network wait" verdicts
+    were bash-leg runs, so they are not counted as CP24 evidence either way.
+- **reagami_test (headless):** under `vs test` it walled at 60 s. The native front refuses programs that compose
+  vendored eve through THE SERVED STREAM (rc 69: "waits on the stream's port"). Timing it under VS_EVE_STREAM=0 (as
+  vs inspect compiles), capped at 240 s.
+- **Next:** that compile; inspect/check.py on the native vs, under 300 s. **Blocked:** none.
