@@ -1877,3 +1877,22 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - Then posted as an item.
 - **Running:** none yet. **Next:** measure whether eve.thread compiles on VS today, before U0 lands (from source, under
   300 s), and the face's first namespace. **Blocked:** none.
+
+### STATUS — Inspector — 2026-11-26 11:06 ET — U3's sql family works natively; U1's runtime check waits on CP27
+
+- **Moved:** VS `claude/epic-gauss-plitax` `1280426fc1` (ls-remote).
+  - `27a6ecdc29`: the native host's `sql` family (spike/chicory-selfhost/aot/vs-bridge-sql.h, SQLite;
+    VS_HOST_OPS gains sql; build.c links -lsqlite3), and the first U1 face, `vs.thread.pool`.
+  - The receipt that follows it, `sql` measured on this box:
+    - under vs-aot --host, (serves? :sql) true; rows as maps; params text/int/real/null; errors as SQLite's;
+    - with VS_HOST_SQL=<file>, the rows were read back from the file.
+    - That is the Coordinator's storage (broker/coordinator/db.vs, host/sql-exec), which had no host outside workerd.
+- **U1:** a probe of `vs.thread.pool` (submit 42 to a 2-thread pool) did not compile in 300 s. It took the session
+  route, compiling eve.thread's closure from source (not in the served stream until U0, which rides CP27). That is
+  U0's known cause, not a new defect. U1's runtime check waits on CP27; the faces are written against eve's surface
+  meanwhile.
+- **Running:** none.
+- **Next:** U3's second step, the design for the broker program (atom.broker broker/main.vs: Worker role + Coordinator
+  role, written for CF's http-in and DO) on native VS. Its http in is the native host's `net` family via
+  vs.http.net, as launch.vs serves today; one process per Coordinator database.
+- **Blocked:** U1's runtime check, on CP27.
