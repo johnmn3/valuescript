@@ -6,7 +6,7 @@ b0+41 2 3 20 3 43 vs.jit-wasm/ir-call-fn
 b0+49 2 2 3 35 26
 b0+51 2 4 20 4 35 vs.jit-wasm/ir-body
 b0+59 2 2 3 35 26
-b0+61 2 -12 13 -12 53 vs.jit-wasm/param-count
+b0+61 2 5 20 5 39 vs.jit-wasm/param-count
 b0+222 2 2 3 35 26
 b0+224 2 6 20 6 39 vs.jit-wasm/ir-call-argc
 b0+385 2 2 3 35 26
@@ -50,7 +50,7 @@ b0+2816 2 16 11 35 22
 b0+2817 2 19 13 19 44
 b0+2823 2 16 11 35 22
 b0+2824 2 20 13 20 86
-b0+2826 2 -22 9 -22 67 vs.jit-wasm/wclo-uniform-functypes
+b0+2826 2 20 55 20 85 vs.jit-wasm/wclo-uniform-functypes
 b0+2987 2 20 13 20 86
 b0+2991 2 16 11 35 22
 b0+2992 2 21 13 21 65

@@ -15,7 +15,40 @@ b0+377 2 5 18 5 40
 b0+383 2 3 7 5 41 vs.jit-wasm/w5-any-n?
 b0+614 2 2 3 5 42 or
 b0+615 0 0 0 0 0
+== clo-994c6f9e8d3d337c
+vs-pos 1 relative
+b0+9 2 2 26 2 59
+b0+11 2 2 39 2 58
+b0+19 2 2 26 2 59
+b0+23 0 0 0 0 0
+== clo-37a6478c21078d01
+vs-pos 1 relative
+b0+9 2 2 69 2 91
+b0+21 0 0 0 0 0
 == clo-96afb687955df3e0
 vs-pos 1 relative
-b0+9 2 2 3 5 42 or
+b0+9 2 3 26 3 58
+b0+11 2 3 39 3 57
+b0+19 2 3 26 3 58
 b0+23 0 0 0 0 0
+== clo-959425ba796cc681
+vs-pos 1 relative
+b0+11 2 4 36 4 44
+b0+68 2 4 31 4 45
+b0+149 2 4 26 4 125 and
+b0+235 2 4 57 4 78
+b0+241 2 4 46 4 124 vs.jit-wasm/w5-any-n?
+b0+243 2 4 79 4 110
+b0+249 2 4 46 4 124 vs.jit-wasm/w5-any-n?
+b0+251 2 4 111 4 123
+b0+257 2 4 46 4 124 vs.jit-wasm/w5-any-n?
+b0+488 2 4 26 4 125 and
+b0+492 0 0 0 0 0
+== clo-03068f2541c20b28
+vs-pos 1 relative
+b0+9 2 4 65 4 77
+b0+106 0 0 0 0 0
+== clo-a7f6d31e69a7e371
+vs-pos 1 relative
+b0+9 2 4 87 4 109
+b0+21 0 0 0 0 0

@@ -1,19 +1,21 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 11 2 26 vs.jit-wasm/-vcount
-b0+506 2 2 3 6 27
-b0+508 2 4 7 6 25 when
-b0+519 2 4 13 4 20
-b0+552 2 4 7 6 25 when
-b0+554 2 5 34 5 49 vs.jit-wasm/-vnth
-b0+1329 2 -1 93 -1 105 vs.jit-wasm/-vnth
-b0+1338 2 5 34 5 49 vs.jit-wasm/-vnth
-b0+1481 2 5 17 5 50 vs.jit-wasm/w5-cx-index
-b0+1650 2 4 7 6 25 when
-b0+1652 2 5 58 5 66
-b0+1658 2 4 7 6 25 when
-b0+1660 2 5 96 5 111 vs.jit-wasm/-vnth
-b0+2587 2 4 7 6 25 when
-b0+2824 2 6 16 6 23
-b0+2836 2 4 7 6 25 when
-b0+2858 0 0 0 0 0
+b0+19 2 2 11 2 26 vs.jit-wasm/-vcount
+b0+510 2 2 3 8 27
+b0+512 2 3 5 8 26
+b0+523 2 4 13 4 20
+b0+556 2 4 7 8 25 when
+b0+558 2 5 17 5 32 vs.jit-wasm/-vnth
+b0+1485 2 4 7 8 25 when
+b0+1487 2 6 17 6 36 vs.jit-wasm/w5-cx-index
+b0+1654 2 4 7 8 25 when
+b0+1656 2 7 22 7 30
+b0+1713 2 7 17 7 64 and
+b0+1799 2 7 44 7 62
+b0+1807 2 7 31 7 63 vs.jit-wasm/w5-hold-mt?
+b0+1921 2 7 17 7 64 and
+b0+2005 2 4 7 8 25 when
+b0+2242 2 8 16 8 23
+b0+2254 2 4 7 8 25 when
+b0+2275 2 3 5 8 26
+b0+2276 0 0 0 0 0

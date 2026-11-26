@@ -2,11 +2,8 @@
 vs-pos 1 relative
 b0+11 2 1 32 1 51 vs.jit-wasm/w5-guard-mask
 b0+99 2 1 29 1 54
-b0+154 2 0 11 0 48
-b0+156 2 0 62 0 70
+b0+154 2 1 25 1 82 or
 b0+243 2 1 58 1 78 vs.jit-wasm/w5-guard-smask
 b0+331 2 1 55 1 81
-b0+352 2 -148 62 -148 83 vs.jit-wasm/ir-bind-slot
-b0+364 2 1 55 1 81
-b0+386 2 0 62 0 70
+b0+386 2 1 25 1 82 or
 b0+387 0 0 0 0 0

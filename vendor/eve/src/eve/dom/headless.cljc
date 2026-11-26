@@ -64,12 +64,21 @@
   (obj {:class :element :tag (if ns tag (str/lower-case tag)) :ns ns :attrs [] :props {} :children [] :parent nil
         :listeners {}}))
 
-(defn- text-node [s] (obj {:class :text :text (str s) :parent nil :listeners {}}))
+(defn- js-str
+  "JavaScript's String(v) for a value the page stores as text: every number reaches the page as a double (codec: f64),
+   and a whole one below 1e21 prints without a fraction as JavaScript's does (150, not 150.0; -0 as 0); NaN, the
+   infinities and every other value as str writes them.
+   MEASURED before (CP26 pair 7c781f158d7e89af, test/vs/reagami_test.vs): [:input {:value 150 …}] read back \"150.0\",
+   [:svg {:width 10}] wrote width=\"10.0\" — 5 of its 6 failures."
+  [v]
+  (if (and (number? v) (< -1e21 v 1e21) (== v (long v))) (str (long v)) (str v)))
+
+(defn- text-node [s] (obj {:class :text :text (js-str s) :parent nil :listeners {}}))
 
 (defn- attr [n k] (some (fn [[ak av]] (when (= ak k) av)) (:attrs @n)))
 
 (defn- set-attr! [n k v]
-  (let [v (str v)]
+  (let [v (js-str v)]
     (swap! n update :attrs (fn [as] (if (some (fn [[ak _]] (= ak k)) as)
                                       (mapv (fn [[ak av]] (if (= ak k) [ak v] [ak av])) as)
                                       (conj as [k v]))))))
@@ -255,7 +264,7 @@
 
 (defn- set-decl! [s k v]
   (swap! s update :decls (fn [ds] (let [ds (filterv (fn [[dk _]] (not= dk k)) ds)]
-                                    (if (or (nil? v) (= "" v)) ds (conj ds [k (str v)])))))
+                                    (if (or (nil? v) (= "" v)) ds (conj ds [k (js-str v)])))))
   (sync-style! s))
 
 (defn- class-list-of [n]
@@ -315,20 +324,20 @@
   (let [m @n]
     (case k
       "textContent" (if (= :text (:class m))
-                      (swap! n assoc :text (str v))
+                      (swap! n assoc :text (js-str v))
                       (do (doseq [ch (:children m)] (swap! ch assoc :parent nil))
                           (swap! n assoc :children [])
                           (when (and (some? v) (not= "" v)) (insert! n (text-node v) nil))))
       "innerText" (el-set! n "textContent" v)
-      "data" (swap! n assoc :text (str v))
-      "nodeValue" (swap! n assoc :text (str v))
+      "data" (swap! n assoc :text (js-str v))
+      "nodeValue" (swap! n assoc :text (js-str v))
       ;; markup is not parsed: an innerHTML write keeps its text (empty clears the children)
       "innerHTML" (el-set! n "textContent" v)
       "id" (set-attr! n "id" v)
       "className" (set-attr! n "class" v)
       "style" (parse-style! (style-of n) v)
       ;; the user's state: set apart from the attribute once written
-      ("value" "checked" "selected") (swap! n assoc-in [:props k] (if (= "value" k) (if (nil? v) "" (str v)) (boolean v)))
+      ("value" "checked" "selected") (swap! n assoc-in [:props k] (if (= "value" k) (if (nil? v) "" (js-str v)) (boolean v)))
       (if (contains? reflected-bool k)
         (if v (set-attr! n k "") (remove-attr! n k))
         (swap! n assoc-in [:props k] v)))
@@ -351,6 +360,14 @@
    "removeAttributeNS" (fn [n [_ k]] (remove-attr! n (str k)) ::undefined)
    "appendChild" (fn [n [ch]] (insert! n ch nil))
    "append" (fn [n chs] (doseq [ch chs] (insert! n (if (string? ch) (text-node ch) ch) nil)) ::undefined)
+   ;; ParentNode.replaceChildren: every child out, then the arguments in, in order (a string as a text node).
+   ;; MEASURED before (CP26 pair 36670ea8fb6b7002, test/vs/reagami_test.vs): reagami's
+   ;; (.apply parent.replaceChildren parent …) read the property as ::undefined and walled at run form 7659,
+   ;; "Cannot read properties of null (reading 'apply')".
+   "replaceChildren" (fn [n chs]
+                       (doseq [ch (:children @n)] (detach! ch))
+                       (doseq [ch chs] (insert! n (if (string? ch) (text-node ch) ch) nil))
+                       ::undefined)
    "insertBefore" (fn [n [ch ref]] (insert! n ch ref))
    "removeChild" (fn [n [ch]]
                    (when-not (identical? n (:parent @ch))

@@ -4959,3 +4959,134 @@ C7's `1e1cf75976` alone (`9cd5bf064d`). The builder is byte-equal to C7's probe 
 core.vs `prog-h-hof-spreadkind` corpus change for a later landing.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 26, 8:31 AM ET — CORRECTION: "Long/MAX_VALUE resolves to a fn on CP21 records" does not reproduce on the product
+
+This is the coordinator's 8:30 AM ET stream-1 item: perf's keyed-state seat 5, item 2, "on CP21-lineage records,
+Long/MAX_VALUE and Long/MIN_VALUE resolve to the java.lang.Long method object (#object[fn])… the resolution-path def
+vs.interop/class-for changed". It was re-derived here before any fix.
+
+**TREE.** `vs.interop/class-for`'s source span is unchanged. Its fn.wasm changed once, at CP19's universe re-mint
+(`db3a632592`, minter `ae80684997551e97`): 415 → 513 B, layout `none` → `value`. It is byte-identical at CP20, CP21,
+CP23 and CP25.
+
+**FRESHNESS and RECONCILE** (`bin/vs run`, fresh, this box):
+
+| program | pair | result |
+| --- | --- | --- |
+| `(println Long/MAX_VALUE) (println Long/MIN_VALUE)` | CP25 `c8bc69ea0e1ade17` | `9223372036854775807` / `-9223372036854775808` |
+| the same plus a `defmacro`, via THE SESSION | CP25 | correct |
+| perf's exhibit `c17-keyed-state/record_reduce.vs 1000` (defrecord + `->Stats … Long/MAX_VALUE Long/MIN_VALUE`) | CP25 | `[1000 11652 -10000 9992]` |
+| `c09-literal-tuples/minmax_reduce.vs 1000` | CP25 | `[-10000 9992 11652]` |
+| **`record_reduce.vs 1000`** | **CP21's own pair `e42c97f1484e4f05`** (tree `8f02e0d84d`, the records perf names) | **`[1000 11652 -10000 9992]`** |
+
+**The discriminator:** the same exhibit over the same records lineage is correct on the shipped pair. Perf's failing
+configuration loaded those records under the image `a1e26109`, a CP18-era baker that predates the `value` layout the
+CP19+ builders mint. That is the kit's image and records vintage mismatch, not a product defect. Nothing is fixed or
+landed for it.
+
+If a perf route must read records minted by a newer builder, its image has to be linked from those records (a dev image
+of the same builder), not an older baker's.
+
+## Nov 26, 9:14 AM ET — CP26, CHANGE LIST FROZEN: C7's DOM-lane analyzer item (`claude/epic-gauss-plitax` @ `36dff67a33`)
+
+The coordinator, 9:14 AM ET: "CP26 = C7's analyzer item; land it now." The pair being replaced is CP25's: builder
+`c8bc69ea0e1ade17`, core `ae58ecbc9c92b980`. The base is `17726fc060`. The TATWD set preempts this if attribution
+posts first.
+
+**Carried:** the branch at the named sha, merged in `17726fc060`.
+
+- **The corpus change is `src/vs/analyzer.vs` alone,** in seven commits:
+  - `mx-var-of`'s language-namespace fallback;
+  - `mx-macro-ref`'s lang-ns defmacro;
+  - CLJS `(set! o -p v)`;
+  - dotted locals (`parent.replaceChildren`).
+
+  Its records are `records/vs.analyzer`, 414 changed.
+- **Merged rather than cherry-picked:** the named tests compile the DOM lane's libraries. Those are `cljs.vs`, `dom.vs`,
+  `replicant.vs`, `src/js/Map.vs` and `Set.vs`, and `vendor/cljs/reagami`, which `f750a1f8ae` added and which is not in
+  the integration tree. The cherry-pick of `aab569844d` conflicted on exactly that vendor directory.
+- **No kernel, toolchain, scripts or other corpus file changes.** On the merged tree records.py check reads definitions
+  17,612 · stale 0 · doubled 0.
+
+**The build (one build, rule 22):** `land-cp18.sh` link, landbuild and install, with the SPEED-GATE against CP25. No
+commit while the link or the land runs.
+
+**The named tests,** per C7 and the coordinator, each capped at 300 s per C7:
+
+- `test/vs/reagami_test.vs`, headless;
+- the dashboard (`inspect/dashboard.vs`) windowed compile over eve's stream. On the shipped builder it stops at
+  `X 2 0 3601 Unable to resolve symbol: parent.replaceChildren`;
+- `ex/reagami_counter/check.py`;
+- `inspect/check.py`.
+
+The last two are Python Playwright drivers, and inspect also needs `bb`; neither is installed on this box. They run
+here if the tools can be set up from the package registries, else on C7's box against the landed pair, reported as
+agent-reported.
+
+## Nov 26, 12:23 PM ET — CP26 LANDED on pair `7c781f158d7e89af`: C7's DOM-lane analyzer item + THE LINK ARENA GROWS
+
+**The pair:** builder `7c781f158d7e89af`, core `e3412017b826c807` (`9f8478d573`), kernel `2832f96e4d543d8e`, runtime
+`cba89232d69736b6` (both unchanged). It supersedes CP25's `c8bc69ea0e1ade17` and CP26's first pair `36670ea8fb6b7002`
+(`4802f69a49`, landed 9:28 AM, never merged).
+
+**What it carries:**
+
+1. **C7's analyzer item,** `claude/epic-gauss-plitax` @ `36dff67a33` (9:14 AM ET entry):
+   - mx-var-of's language-namespace fallback;
+   - mx-macro-ref's lang-ns defmacro;
+   - CLJS `(set! o -p v)` and dotted locals.
+2. **The link arena grows** (boot.vs port, `c99d17befa` + `942b07ba0e`; records `dbd208f2cb`, then the `G` row's):
+   - **MEASURED on `36670ea8fb6b7002`:** `inspect/dashboard.vs` (a program with macros, compiled through THE SESSION)
+     exited 110 at `$lk_alloc` after 1,457 s: `A 216072192 487223720 490143744 3145728`, 3 MB short of the fixed
+     ~274 MB arena (template + 256 MB).
+     - The windowed compile exited 110 at the same place (`… 803847`).
+     - John, on the framing: "Macros should not be a 'route' — they're the default."
+   - **`$lk_grow`:** a request past the arena's end grows memory while the arena's end is memory's end (the need +
+     16 MB, within 32,768 pages).
+     - Called from `$lk_alloc` and the body-room check before `$lk_rewrite`'s write.
+     - Appended after every function, so no index moves.
+     - A declined grow prints `G <memory pages> <arena end pages> <arena end> 32768` before the `A` / `R` row.
+   - Re-encode: census 484/484 written, KERNEL-ENCODE-PARITY 484/484 equal; records check stale 0.
+   - **The dev image could not prove it:** the session's final link runs `pairlink` in the shipped pair's core
+     (vs-wasm-leg `link_stream`: `tmpl=$CORE`). A probe on the dev image `1ff19a4e7db32f01` exited 110 unchanged.
+     That lost about 25 minutes; the landing was the proof.
+
+**The landing, 10:47–10:57 AM ET, load 0.5–1.3:**
+
+- linkstream 4 s;
+- byform-link 315 s; unresolved callees CLEAN (sites 1084, names 48, stale 0);
+- **SPEED-GATE 4.64 against 4.84 s, ratio 0.96, PASS** on the first run;
+- install CLEAN.
+
+**The named tests,** re-run here on the landed pair (11:00 AM – 12:22 PM ET; `inspect/check.py` dropped per
+C7-STATUS 09:18 ET):
+
+1. **The dashboard through THE SESSION** (`bin/vs compile inspect/dashboard.vs`):
+   - rc 0, 30,905,753 B, wasm-validate rc 0;
+   - 1,551 s, including the one-time macro-image link for this builder.
+   - It was rc 110 on `36670ea8fb6b7002`.
+2. **The dashboard forced windowed** (`VS_CLI_COMPILE=windowed`):
+   - rc 0, 30,933,769 B, wasm-validate rc 0, 0 `X` rows, 420 s.
+   - On the base pair it stopped at form 3601 (`parent.replaceChildren`, C7's report).
+3. **`test/vs/reagami_test.vs`:** **28 passed, 1 failed** (`VS_TEST_TIMEOUT=900`; 394 s, of which the compile is about
+   396 s alone).
+   - **Before:** walled at run form 7659 (`.apply` on nil). Three producer fixes since, all library code compiled with
+     the program, so no pair byte moves:
+     - eve.dom.headless's `replaceChildren` (`ea93ee7292`);
+     - headless page text as JavaScript's `String(n)` (`125a74f378`): `"150.0"` for 150 and `width="10.0"`, 5 failures;
+     - on-render-refs rendering into a root attached to `document.body` (`125a74f378`). A detached root is not
+       `isConnected`, in a browser too.
+   - **Under the default 60 s bound it walls at compile.** Composing eve.dom and vs.cljs from source is the 396 s; the
+     stream that serves them is CP27's.
+   - **The 1 left, re-derived from the source, not fixed here:**
+     - on-render-refs reads `[[:mount nil] [:mount nil] [:unmount nil]]`. reagami keeps a ref's state on the function
+       (`(aset ref ::is-run true)`, `(aset ref ::data data)`).
+     - vs.cljs `set-prop!` drops a write to a function value as it drops one to a primitive
+       (`src/vs/cljs.vs:325-326`). In JavaScript a function is an object that holds properties.
+     - The fix is a property store keyed by the function, which is a memory question (reagami's inline refs are new
+       functions on every render). It goes to the vs.cljs owner, the inspector seat.
+4. **`python3 ex/reagami_counter/check.py`:** **REAGAMI-COUNTER 12/12, PASS** (665 s): canvas-confetti fired, in a
+   Web Worker, no page errors, no failed requests.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`, then CP27 as one unit (the 12:08 PM ET mailbox entry).

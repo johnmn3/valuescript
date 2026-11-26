@@ -1,9 +1,0 @@
-vs-record 1
-name vs.thread/mesh-rethrow
-source src/vs/thread.vs
-span sha256:9754f76b557044b4d4c3ff761b8f22798c7248cb72afed640e154413e2fb71be 41
-order 1000000
-module fn fn.wasm sha256:a7796b13f1c5224b437da31807f9cbc8449c80888cf1f459f015aaf3f3e527b4 452 kind=1 arity=65
-leaf fn 0 "vs.thread/mesh-rethrow*"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

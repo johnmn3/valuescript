@@ -6,7 +6,5 @@ b0+19 2 2 37 2 45
 b0+156 2 2 33 2 74
 b0+163 2 2 57 2 72 vs.jit-wasm/w7i-am-caps
 b0+1000 2 2 48 2 73 vs.jit-wasm/-vcount
-b0+1243 2 0 37 0 45
-b0+1327 2 2 48 2 73 vs.jit-wasm/-vcount
 b0+1493 2 2 33 2 74
 b0+1494 0 0 0 0 0

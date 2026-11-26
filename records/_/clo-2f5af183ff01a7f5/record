@@ -1,7 +1,0 @@
-vs-record 1
-name clo-2f5af183ff01a7f5
-source src/vs/thread.vs
-span sha256:4ae2cbea8ae405f51d366b324f0bb715d4e4117ef395fc869477efaf6338721c 945
-module clo-2f5af183ff01a7f5 clo-2f5af183ff01a7f5.wasm sha256:40b442cafc75316924e79596ebf354b7370f08266a8211686cb94cc915c9020e 515 kind=1 cid=clo-2f5af183ff01a7f5 capc=3 argc=0 arity=67
-layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

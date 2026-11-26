@@ -125,8 +125,11 @@
     (do (j/invoke (btn) "click") (dom/flush!))
     (is (= [:first :second] @hits) "one listener; the last render's handler")))
 
+;; the root is attached to the document, as the demo's #app is: reagami runs a ref's :mount / :update only on a node
+;; whose isConnected is true and calls :unmount otherwise (reagami.core render), as the DOM answers for a node of a
+;; detached tree. MEASURED before (pair 7c781f158d7e89af): over a detached (root), [[:unmount nil]].
 (deftest on-render-refs
-  (let [el (root)
+  (let [el (doto (root) (->> (j/invoke (j/get-prop (doc) "body") "appendChild")))
         calls (atom [])
         ref (fn [_node what data] (swap! calls conj [what data]) (inc (or data 0)))
         ui (fn [show?] [:div (if show? [:p {:on-render ref} "x"] [:span "y"])])]

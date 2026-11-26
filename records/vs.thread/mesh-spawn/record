@@ -1,9 +1,0 @@
-vs-record 1
-name vs.thread/mesh-spawn
-source src/vs/thread.vs
-span sha256:524c583ea607f154ee646f7e77f69363dbeece0c506f2c8f7be5c64c483076c1 37
-order 1000000
-module fn fn.wasm sha256:b81074c976581126e1f6ad472badd28e95e35bcbbcbca5efd30acefe42dc9a07 450 kind=1 arity=65
-leaf fn 0 "vs.thread/mesh-spawn*"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
