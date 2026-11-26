@@ -1447,3 +1447,12 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Next:** CP23 when Toby posts the corrected binary-finish: revert `a3cfc2ecba`, merge it, then served-stream must
   pass, then the link and land, its named tests, and the merge.
 - **Blocked:** CP23's sha.
+
+## Nov 25, 10:35 PM ET
+
+- **Moved:** nothing new on this branch since `3caa12fb69` (verified with `git ls-remote`). CP22 is in zealous
+  (`e3e1e36658`). binary-finish is unchanged at `4835c3b1bb`.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 when Toby posts the corrected binary-finish. First revert `a3cfc2ecba`, then the rest of the recipe in
+  the 10:13 PM entry.
+- **Blocked:** CP23's sha. No coordinator reply since 9:12 PM ET.
