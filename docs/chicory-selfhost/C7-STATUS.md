@@ -1358,3 +1358,10 @@ STATUS — C7 seat — 2026-11-26 03:48 ET — CP24 unit next; no change since 0
 - **Next:** CP24 — instrument boot.vs $st_resolve for swap! at n=9/10 with vs.net.remote-atom linked (probe pair on
   CP23's builder), fix the step that lets the call fall past (0b), run the named tests, post the item's sha here.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:09 ET — CP24 unit starting
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** the CP24 unit — boot.vs $st_resolve instrumented for swap! at n=10 with vs.net.remote-atom linked, on
+  CP23's tree (a probe pair), its fix and the named tests.
+- **Next:** CP24's sha posted here. **Blocked:** none.
