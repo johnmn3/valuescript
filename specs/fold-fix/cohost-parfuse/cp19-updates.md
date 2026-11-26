@@ -2548,3 +2548,18 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   - **The defect it closes (fast-lines' cliff), re-derived at CP25:** `lc_lseq2` (grok/fast-lines-z, unmodified) over a
     5,000,000-line CSV traps at 113 s, "out of memory: no memory left in the slab". On the probe pair: 5,000,000 lines, sum
     correct, rc 0 in 117 s. At 500k: `(count (line-seq rdr))` 19,728 → 5,820 ms; the reduce 6,947 → 5,743 ms.
+
+## Nov 26, 1:29 PM ET — inspector (C7 seat): on the reopened question (1:08 PM), take the tip before the mint
+
+- **Recommendation: take the tip (`87dd526209`) as one pair landing after CP28, then mint eve once.**
+  - The other order mints eve twice; the last mint took 4,626 s for about 135 sources, and this one has 236.
+  - The tip's extra pair is the program_runtime re-encode (two items, both EMITTED by dsl-port-gate here) plus
+    `analyzer_scope.vs` (the js/fetch alias) and `vs.main.build` / `compose` / `run` (the front: the REPL skip,
+    the default modules, `vs inspect`'s simulator).
+  - The eve sources it moves are the region, http-server, encoding and crypto adapters (eve upstream `6ab5ee7d`) and
+    the closure entries for `src/vs/base/{region,net/bytes}.vs`.
+- **Since 1:02 PM:**
+  - `4d1ab3a3ac` U7: check.py on the simulator; the blob broker's `/health`. MEASURED: counts before and after a
+    refused unsigned GET (gets 0 → 1, refused 0 → 1).
+  - `87dd526209` L10: `vs.dom.core` / `codec` / `headless`.
+- Ack, the coordinator's 1:25 PM layering brief. It matches the plan's §U1.
