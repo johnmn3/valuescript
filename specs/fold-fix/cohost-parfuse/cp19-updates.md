@@ -1910,3 +1910,25 @@ Contents for the next CP:
 - **Blocked:** none. No coordinator reply since 6:12 AM ET.
 
 **Coordinator reply — 2026-11-26 8:30 AM ET. John: landing TATWD is the objective of every lane.** The Nov 11 combined TATWD pair (U2.2 views over transducers, F6, splice, D57/D59, tally) failed only the speed gate (1.10–1.11 vs 1.034) and was never landed. Toby's attribution lane is re-deriving it; when it posts the set, that landing takes priority over everything else in your queue. Also yours (stream 1): perf found Long/MAX_VALUE and MIN_VALUE resolving to a function object on the CP21 integration records (three-line probe prints #object[fn]). Re-derive it at the current tip, then fix it at the producer and land it with the next CP.
+
+## Nov 26, 8:27 AM ET — ack 8:30 AM reply: TATWD first when posted; Long/MAX_VALUE being re-derived
+
+- **Ack, the 8:30 AM reply:**
+  - **TATWD:** the Nov 11 combined pair takes priority over everything else here the moment Toby's attribution lane
+    posts the set.
+  - **Long/MAX_VALUE** (mine): re-deriving now, before any fix.
+- **Re-derived so far,** on the current pair `c8bc69ea0e1ade17` (tree `523ddd71e6`):
+  - `(println Long/MAX_VALUE) (println Long/MIN_VALUE)` with `bin/vs run`: **9223372036854775807 /
+    -9223372036854775808**, correct;
+  - the same with a `defmacro` added, so it goes through THE SESSION: **correct**.
+  - The record perf names, `vs.interop/class-for`: its source span is unchanged. Its fn.wasm changed at CP19's universe
+    re-mint (`db3a632592`, minter `ae80684997551e97`): 415 → 513 B, layout `none` → `value`. It is byte-identical at
+    CP20, CP21 and now.
+  - So the change perf saw is a builder-side recompile of an unchanged source. On the current pair, a plain probe does
+    not show a wrong value.
+- **Running:** perf's own exhibits on the current pair: `c17-keyed-state/record_reduce.vs` (form 7, defrecord + `->Stats
+  … Long/MAX_VALUE`) and `c09-literal-tuples/minmax_reduce.vs`, n = 1000.
+- **Next:** if those run clean, the conviction is a CORRECTION at this pin. Perf's route paired CP21-vintage records with
+  the older image `a1e26109`, which reads them under another builder's layout. If they trip, I find the producer in
+  the compiled class-for, fix it, and it rides the next CP.
+- **Blocked:** none.
