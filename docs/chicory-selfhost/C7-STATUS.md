@@ -1971,3 +1971,34 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:**
   - the broker under the simulator, on the emitter item;
   - U1's runtime checks, on CP27.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 12:00 ET
+
+- **John's layering ruling (~11:55 AM, widened ~12:10 PM):** every VS implementation becomes a base, `vs.base.*`; eve
+  sits on it through its adapters; every `vs.*` becomes the facade over eve, keeping the old names. Names mirror eve's
+  (`vs.<eve name>`), and the odd ones retire.
+  - The plan now carries it: INSPECT-SIMULATOR-PLAN U1, map L1–L11, measured over eve's 148 namespaces, `src/vs` and
+    the kernel's modules.
+  - One open question there, L4: do the core's literals stay the kernel's?
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` f2f8c71fd9; eve `claude/epic-gauss-plitax` c1bd2857):
+  - L1 `8cac599215`: `vs.base.thread`, and `vs.thread` as eve.thread plus the old names.
+    - Kernel `mesh.vs`, boot `lk_mesh_keep` and core changed in step.
+    - dsl-port-gate `mesh boot` 2/2 EMITTED; check-mesh-hooks OK for the base.
+    - Posted to the landing at 12:03 PM.
+  - L9 `f2f8c71fd9`: `vs.fetch` → `vs.base.http`, `vs.http.server` → `vs.base.http-server`; facades `vs.http` and
+    `vs.http-server`.
+    - The analyzer's js/fetch alias moved too, so this is a corpus item.
+    - Before the rename: counter_do served through the facade under cf_sim (1, 2, sql row).
+  - Earlier this hour:
+    - `vs.atom/at` (U2's program API); U2's and U4's designs in the plan;
+    - the `vs.net` faces: store, presign, wire, run, blobs. Measured: PUT 200, GET bytes, tampered 403, wrong mode 403.
+- **Running:** the renamed L9 set, compiling: an http probe and counter_do. The front is rebuilding first, since
+  `vs.main.build` changed.
+- **Next:**
+  - L9's run;
+  - the L9 landing item (analyzer_scope);
+  - L8 (the `vs.net` bases);
+  - then L2/L3 with U2.
+- **Blocked:**
+  - the broker under the simulator, on the emitter item (11:40);
+  - runtime checks of eve-backed facades past 300 s, on CP27 (U0).
