@@ -24,6 +24,8 @@ test/tour-output/
 k7-ref/
 # Debris from src_papercuts_test (see the parent repo's .gitignore note).
 /test_p6*.js
+# b1_binary_test's round-trip file (test/vs/b1_binary_test.vs spits it in the cwd, `vs test` run here).
+/b1_binary_round_trip.bin
 # a scratch directory for progress notes.
 .work/
 # Agent-generated probe artifacts at repo root (ephemeral).

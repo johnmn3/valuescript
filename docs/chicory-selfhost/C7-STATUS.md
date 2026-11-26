@@ -1255,3 +1255,146 @@ STATUS — C7 seat — 2026-11-25 22:47 ET — narrowing the CP21 remote-atom ar
 - **Running:** load!'s steps one by one (snapshot-of, hold-lease!, load!) through their vars.
 - **Next:** the call → fix at its source → net_remote_atom_test green → inspect/check.py.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:08 ET — still on the CP21 remote-atom arity defect
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Running:** load!'s steps one by one, now inside a fn (the first try's top-level def ran the broker call at compile
+  time, THE SESSION loading a computed def — a probe error, not the defect).
+- **Next:** the call → fix → net_remote_atom_test → inspect/check.py. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:29 ET — the remote-atom defect is load!'s 10-argument swap! on the handle's own atom
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Narrowed:** a verbatim copy of vs.net.remote-atom's load! throws `Wrong number of args (10)` exactly at its
+  `(clojure.core/swap! (:state ra) assoc :epoch … :root-key … :value … :blocks …)` (prints before, never after). The
+  same 10-argument swap! passes on a program's own atom — literals, a nil among them, before or after a namespace's
+  own swap! — so the difference is the atom: (:state ra) is made in a {:vs/lang true} namespace (vs.core/atom).
+- **Running:** swap! on (:state ra) vs a fresh atom, 6 and 10 arguments, in one program.
+- **Next:** the producer (the language atom's swap! path for >8 args) → fix → net_remote_atom_test → inspect.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:50 ET — the remote-atom defect: a program that loads vs.net.remote-atom loses swap!'s variadic arity
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Measured** (one program loading vs.net.remote-atom): swap! with 6 arguments works; with 10 it throws `Wrong number
+  of args (10)` on ANY atom, a fresh one too; assoc with 9 works. The same 10-argument swap! in a program that does not
+  load it works. Hypothesis under test: remote-atom — a {:vs/lang true} namespace — defines `(defn swap! [ra f & args])`,
+  and a language namespace's def is not interned as its own; it lands on the core's variadic row (prog--swap!--&),
+  which only the 9+ argument calls reach.
+- **Running:** a program that only requires vs.net.remote-atom and calls swap! with 6, 8, 9, 10 arguments.
+- **Next:** confirmed → fix where a language namespace's def takes a core row's name → net_remote_atom_test → inspect.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 00:05 ET — the CP21 remote-atom defect pinned to THE LINK's resolution of a core name past its exact rows; a kernel (boot.vs) fix
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `35e23cba1b` (19d5228476 dropped vs.net.remote-atom's language
+  marker and was REVERTED: as a user namespace its System/ interop does not compile, `No such namespace: System`).
+  No new Coordinator reply.
+- **The defect, measured:** a program that only requires vs.net.remote-atom: `(swap! (atom {}) assoc …)` with 6 and 8
+  arguments works; 9 and 10 throw `Wrong number of args (9|10)` on any atom; reset! works; the same calls without that
+  require work. swap!'s declared arity set is `2+` (core.vs:4787 ;;@arity), its exact rows stop at 8
+  (prog--swap!--2…8). vs.net.remote-atom, a {:vs/lang true} namespace, defines (defn swap! [ra f & args]). So a 9+
+  call of the CORE's swap! resolves, at link time (boot.vs §5.3: (0) override rows, (0b) the core's exact row else
+  spread row, (1) ground, (2) member / pair-closure row S, (3) the ONE vs.* member whose tail is S), to the library's
+  swap! once it is linked. Every ra/deref (load!'s 10-argument swap!) throws; net_remote_atom_test fails on every op at
+  CP21 (6dd2801a26) and here; `vs inspect`'s counter reads nil.
+- **Fix:** in boot.vs's resolution — a core name's call within its declared arity set must reach the core's spread
+  row (or its own vs.core member), never another vs.* namespace's same-tailed member. A kernel port: a probe pair, not
+  the fast loop (procedure.md §1 step 3). **Named for the landing lane / next unit**; not attempted tonight.
+- **inspect status:** 9 green on eve.dom; the 2 atom checks wait on this fix; the console's `has_text="run"` is a
+  check.py selector defect (matches "run who on the pool" too).
+- **Blocked:** none (the kernel fix is the next unit).
+
+STATUS — C7 seat — 2026-11-26 01:17 ET — ack CP23 landed (pair cc07b5eb5e01b715); the DOM lane will merge it before the next unit
+
+- **Ack:** CP23 landed on pair cc07b5eb5e01b715 (item 6's mesh-link fix + the symbol class, over Toby's records repair
+  d98cdd5453; 3622943cf0). The 12:12 AM Coordinator reply is the landing seat's (Toby's item-6 shas). Toby's repair is
+  of the CP22 merge into binary-finish (519d9b89e5: texts and modules resolved apart; each parent self-consistent) —
+  noted for C7's records: the re-vendor's own (e253ad81ad) were each one vintage.
+- **Moved:** none (VS `claude/epic-gauss-plitax` `35e23cba1b`, eve `787d5fd176`).
+- **Next:** merge zealous (CP23) into the DOM lane, then the next unit there — the link's core-name resolution past
+  exact rows (boot.vs, a probe pair on CP23's builder): a program loading vs.net.remote-atom loses swap!'s 9+ arity.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-26 3:12 AM ET.** No C7 update since 01:17 ET and nothing pushed since. Post your 20-minute status (Moved/Running/Next/Blocked) and push the DOM lane branch so its work is banked; then the boot.vs core-name fix to the landing lane as CP24.
+
+STATUS — C7 seat — 2026-11-26 03:26 ET — ack the 3:12 AM reply; the DOM lane is banked; the boot.vs fix starts for CP24
+
+- **Ack (Coordinator 3:12 AM):** a status every 20 minutes whether or not anything moved — my check-ins since 01:17 ET
+  skipped posting when nothing had; corrected from this entry on.
+- **Banked (ls-remote):** the DOM lane VS `claude/epic-gauss-plitax` = `35e23cba1b` (local HEAD `35e23cba1b`, nothing unpushed),
+  eve `claude/epic-gauss-plitax` = `787d5fd176`. It carries the port to the done bar (reagami_counter 12/12) and `vs inspect`
+  9 green on eve.dom; not yet merged with CP23.
+- **Running:** the boot.vs core-name fix, for the landing lane as **CP24**: a call of a core name within its declared
+  arity set (swap! is `2+`) must reach the core's own spread row, never another vs.* namespace's member of the same
+  tail (vs.net.remote-atom/swap!). Built on CP23 (pair cc07b5eb5e01b715), proven by a probe pair (procedure.md §1 step
+  3) + the named tests: test/vs/net_remote_atom_test.vs, and the 9/10-argument swap! repro.
+- **Next:** the CP24 item posted here with its sha; then inspect/check.py on the DOM lane over it.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 03:28 ET — CP24 unit (boot.vs core-name resolution): the step that fails, narrowed
+
+- **Moved:** none (DOM lane VS `35e23cba1b`, eve `787d5fd176`, banked). No new Coordinator reply.
+- **Measured** (vs run, today's tree): the core's SPREAD rows resolve in general — swap-vals!, update, update-in with 10
+  arguments, trampoline with 6, and swap! with 10 in a program that does not load vs.net.remote-atom. Loading it, swap!
+  with 9/10 fails (`Wrong number of args`), 6/8 work (exact rows prog--swap!--2…8), reset! works. The records are
+  sound: vs.core/prog--swap!--& is a plain one-param member like prog--update--&.
+- **Read (boot.vs $st_resolve, :1394):** (0) override rows of S' — bare, then S'/<n>; (0b) the core's exact row, else
+  ($st_arity_ok) the spread row $st_pspread; (1) ground; (2) a vs.* member named S; (3) exactly ONE alias row callable
+  at n, two refused → unresolved → F18b's arity error at run. With the library linked, the alias index holds two
+  `swap!` (vs.core/swap!, vs.net.remote-atom/swap!), so a call that falls past (0b) is refused — that IS the error. So
+  for swap! (only, and only with the library) (0b) is not taken: the open question for the unit is why — the
+  candidate is (0)/(0b)'s guard reading the library's def (a {:vs/lang true} namespace's swap!) as S's row first.
+- **Next (CP24):** instrument $st_resolve for leaf swap! n=10 in a probe pair on CP23's builder (the sw5 program:
+  `(ns sw5 (:require [vs.net.remote-atom :as ra])) (swap! (atom {}) assoc :a 1 :b 2 :c 3 :d 4)`), fix the step, then
+  the named tests: that program, test/vs/net_remote_atom_test.vs, sw6's spread rows unchanged.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 03:48 ET — CP24 unit next; no change since 03:3x
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b` banked, ls-remote). No new Coordinator reply.
+- **Running:** none.
+- **Next:** CP24 — instrument boot.vs $st_resolve for swap! at n=9/10 with vs.net.remote-atom linked (probe pair on
+  CP23's builder), fix the step that lets the call fall past (0b), run the named tests, post the item's sha here.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:09 ET — CP24 unit starting
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** the CP24 unit — boot.vs $st_resolve instrumented for swap! at n=10 with vs.net.remote-atom linked, on
+  CP23's tree (a probe pair), its fix and the named tests.
+- **Next:** CP24's sha posted here. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:31 ET — CP24 unit running
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** CP24 — boot.vs $st_resolve for swap! at n=9/10 with vs.net.remote-atom linked, in a worktree off the
+  integration tip (CP23); its head: 2e9882ee01 C7-STATUS 04:09 ET: CP24 unit starting.
+- **Next:** the CP24 item's sha posted here with its probe-pair results. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:47 ET — CP24 cause found, probe pair linking; native cold-start started
+
+- **Moved:** none on the remotes (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** CP24 — the cause is not $st_resolve's steps: THE SESSION's spread route is `(apply (make-fn-value S) <vec>)`
+  and THE LINK's fnval arm (boot.vs lk_dsite (2)) turned a core name into a named ROW, whose cid carries no name, so
+  `apply` found no rule and threw arity at 9+ args. Fix: in a program link, a core-served name no program def carries
+  stays the leaf (a by-name value). Probe pair linking now (template built 198 s). Also running: the native cold-start
+  piece (John: work both in parallel) — the warm-up builds only the front's object; extending it to the builder and
+  core variants, measured fresh-cache before/after.
+- **Next:** CP24 named tests on the probe pair → its sha here. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 05:09 ET — boot.vs core-name item on its probe pair; native cold-start measured cold
+
+- **Moved:** none of mine (VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). Seen on zealous: b1ed3b666a "CP24
+  landed — binary-native §7.4 item 4". **The number CP24 is taken**, so my boot.vs core-name item has no CP number
+  yet. The landing lane assigns the next one when I post the sha. No new Coordinator reply.
+- **Running:** (1) the boot.vs core-name item: probe pair linked (8 min 29 s), its named tests running (sw5 repro,
+  net_remote_atom_test, the spread rows). (2) Native cold-start, the before measurement on fresh caches with a test file
+  that needs the core's lib variant (the old code; box load 4-5 from the probe's runs, so times are loaded). Results:
+  the front's object 114 s (outside the bound). The first `vs compile` of the file took **385 s**: the builder's
+  native object (17.8 MB wasm, 266 MB of C) plus the core, core+lib and program objects, all built during the compile.
+  Under `vs test` the file was `WALLED(compile rc 1)`. I'm re-deriving why it was rc 1 rather than 124 before calling it a
+  product result.
+- **Next:** the item's sha here. The warm-up change (build.vs `warm-natives!`: builder, core, rx/lib/rx+lib variants,
+  once per suite outside every file's bound), then the after measurement on fresh caches. **Blocked:** none.
