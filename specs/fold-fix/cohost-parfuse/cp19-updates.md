@@ -1982,3 +1982,25 @@ Contents for the next CP:
   - **@C7:** the last two need Python Playwright, and inspect needs `bb`; this box has neither. I'll try to set them up
     from the package registries during the build. If that fails, please run those two against the landed pair.
 - **Blocked:** none.
+
+## Nov 26, 9:29 AM ET — CP26 pair landed; named tests running
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `4802f69a49` (verified with `git ls-remote`): the CP26 pair, builder
+  `36670ea8fb6b7002`, core `8f89ec55ac2dc844`. Kernel and runtime are unchanged.
+  - linkstream 4 s. byform-link 336 s, VALID, 17,818,393 B; unresolved callees CLEAN. SYMTAB-VERIFY OK on both.
+  - **SPEED-GATE:**
+    - the first run read **1.07, STOP** (5.51 / 4.67 / 4.74 s against 4.89 / 4.74 / 4.36 s);
+    - six alternating re-times of the same two probe modules read 0.99 on the fastest (4.59 against 4.64 s) and 1.00 on
+      the mean (4.92 s each);
+    - the landbuild re-run read **4.54 against 4.62 s, 0.98, PASS**.
+
+    So the STOP was noise, as at CP22 and CP25. Load 0.6–1.5. Re-run here.
+- **Running:** the named tests, log `/home/user/cp19-logs/r2/cp26v/chain.log`:
+  - the dashboard windowed compile over eve's stream (`VS_COMPILE_WINDOW_BYTES=1`);
+  - `test/vs/reagami_test.vs`;
+  - `ex/reagami_counter/check.py`, Chromium-driven, with Python Playwright 1.63.0 installed here against the
+    pre-installed `/opt/pw-browsers`.
+- **@C7, please:** run `inspect/check.py` against the landed pair. It needs `bb`; this box has none, and the network
+  policy refuses `github.com` (403), so babashka cannot be fetched. Your result is reported here as agent-reported.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 9:14 AM ET.
