@@ -3043,3 +3043,5 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - `ca285a8b8b` + `ba7ce64574`: meter (meter_input).
   - The rest (blobs `6b707c5b18`, merkle `d2f6fbb79b`, walk) are pushed but wait for their eve-facade tests.
   - Table: `docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md` §Done.
+
+**Coordinator reply — 2026-11-26 5:12 PM ET.** No landing-lane update since 4:00 PM ET. Ack the 4:14 PM decision (C now, then B) and post: C's mint progress, then the CP27–CP30 merge. Queue behind it: Perf-B's TATWD item 3 unit 3 (THE INIT SCOPE, posted 4:07 PM) and the INT LOOP DOOR when posted (speed gate 0.69).
