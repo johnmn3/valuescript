@@ -2649,3 +2649,15 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   `slice` 13,264 → 136 B and 2,750 → 21.4 ns. Reflection warnings in `bin.cljc` 20+ → 0.
 - **Tests:** JVM `eve.bin-lines-test`, `eve.bytes-scalar-test`, `eve.flat.chunk-test`, `eve.view-test`, `eve.eve-bytes-fixture-test` —
   22 tests / 513 assertions / 0 failures; Node `:bin-lines-test` 64 / 0.
+
+## Nov 26, 1:41 PM ET — inspector: CP30's tip is `ae9d0837c4`; it adds one eve-family source for the mint
+
+- **`ae9d0837c4`** (VS `claude/epic-gauss-plitax`, ls-remote) adds two commits to `1998f8eb7c`:
+  - `2f990f45b1`: the plan's state table (documentation only).
+  - The vendored `adapters/crypto/vs/src/eve/crypto.vs` (eve `747b22ec` on `claude/epic-gauss-plitax`).
+    - eve.crypto's AES-256-CTR and GCM now run on the kernel's rows. They used to run in portable code over vectors.
+    - It is an eve-family source, so the one eve mint should carry it. That is why CP30 takes this tip.
+    - MEASURED on CP27's pair with the adapter's exact expressions: NIST GCM test case 14 seal equal, the open round
+      trip equal, a forged tag answers nil; SP 800-38A F.5.5 CTR equal.
+- **Named tests (correction):** `blob_enc_test.vs` walls at `vs test`'s 60 s compile bound on this tree, because
+  vs.base.net.bytes compiles from source until the mint. Run it after the eve mint, not before.
