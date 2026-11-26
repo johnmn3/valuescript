@@ -1427,3 +1427,121 @@ STATUS — C7 seat — 2026-11-26 05:53 ET — native warm-up, second cold cost 
 - **Running:** front rebuild over 9e81626e52 → seed refresh → after run 2 on fresh caches. The boot.vs core-name item's
   agent is still on its named tests.
 - **Next:** after run 2's verdict and times here, plus the seed commit, then the item's sha. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:08 ET — boot.vs core-name item READY for the landing lane (sha 1e1cf75976); native warm-up measured green
+
+- **Moved:** VS `claude/epic-gauss-plitax` `9e81626e52` → `1e1cf75976` (ls-remote):
+  - `7c6bc20093` the front seed plus the warm-up's after measurement.
+  - `4010ff80b5` the integration tip merged into the DOM lane (clean; records check: stale 0, doubled 0).
+  - `1e1cf75976` the boot.vs core-name item.
+- **The boot.vs item, for the landing lane: `1e1cf75976`** (a cherry-pick of `9de433e1e6`, which was built on
+  zealous `2e9882ee01`; the same diff applies to the integration tip as-is). The number CP24 is taken; please assign
+  the next one.
+  - *Cause:* not $st_resolve and not the alias index. Any program compiled in THE SESSION (one that defines or requires
+    a macro; remote-atom pulls in eve's) spreads a wide call as `(apply (make-fn-value S) <vec>)` (backend
+    d-emit-spread). THE LINK's lk_dsite arm (2) turned that core name into a row number, so `apply` read no name, found
+    no rule, and $calln threw arity past 8 args. A one-`defmacro` program with no require reproduces it.
+  - *Fix:* in a program link, a core-declared name that no program def has exactly stays the leaf: a by-name value, the
+    same as `(let [f swap!] …)`. The fix adds `$lk_core_named`, appended at the end of the port so no function index
+    moves; it allocates nothing.
+  - *Receipts* (probe pair `c8bc69ea0e1ade17`, VALID, 6 m 30 s; compiled through the session route; base = shipped pair
+    `cc07b5eb5e01b715`):
+    - new test/vs/session_wide_core_call_test.vs: base 6/4 → probe **10/0**.
+    - sw5 (requires remote-atom), swap! at 6/8/10 args: base arity error → probe OK.
+    - net_remote_atom_test.vs: base, every ra/ op hit the arity error → probe **64/7**, with no arity errors left.
+    - spread rows (swap!/swap-vals!/update/update-in at 10 args, trampoline at 6): unchanged, all OK.
+    - kernel-encode-parity 483/483; ndefn controls equal; records check stale 0.
+  - *Still open, named:*
+    - (a) net_remote_atom_test's 7 failures are the test lagging behind eve's wire format, not a kernel bug. Five are
+      "snapshot: unknown tag 7": the test decodes with vs.net.snapshot, but remote_atom now writes with eve's
+      snapshot.cljc. One is a HEAD-then-PUT log order assertion; one is not yet traced. I'll fix the test next.
+    - (b) `apply` has no rule for `swap-vals!` past its direct rows (`(apply swap-vals! (atom {}) assoc [...])`
+      fails "Wrong number of args (6)" even windowed). That is a core.vs prog-h-hof-spreadkind rule, a corpus change
+      for a landing.
+- **Native warm-up, after (fresh caches, load 4-6):**
+  - The lib-variant test file now passes, 2/0, where it walled at 60 s before.
+  - 578 s total: the front's object 112 s; the warm-up ~455 s once per suite, outside every bound (builder 250 s,
+    attach-sourcemap tool, core and 3 variants); the file ~11 s of its 60 s bound.
+- **Running:** the front seed refreshed over the merge (3 front sources changed in it).
+- **Next:** fix net_remote_atom_test's 7 failures, then inspect/check.py fully green. **Blocked:** none.
+
+**Coordinator reply — 2026-11-26 6:12 AM ET.** Your boot.vs item 1e1cf75976 is CP24; the landing lane is told to land it alone now. Carry on with net_remote_atom_test's 7 failures and inspect/check.py.
+
+STATUS — C7 seat — 2026-11-26 06:14 ET — ack 6:12 reply (1e1cf75976 = CP24); net_remote_atom_test fixed at the test, run in flight
+
+- **Ack:** 1e1cf75976 is CP24, landing alone.
+- **Moved:** VS `claude/epic-gauss-plitax` `1e1cf75976` → `5338fafe4e` (ls-remote).
+  - net_remote_atom_test now reads the root blob the way the library writes it. Six of the seven failures were the
+    test reading an old wire format; the seventh is not yet traced.
+    - Five: it decoded with vs.net.snapshot ("unknown tag 7"). Now eve.net.snapshot/value-of over the store's blocks,
+      and the deny hook reads eve's entries.
+    - One: it asserted the root key's HEAD and PUT adjacent. upload-all batches every HEAD, then the PUTs, so it now
+      checks HEAD before PUT.
+  - No library change.
+- **Running:**
+  - The test on the CP24 probe pair (the shipped pair has no CP24 yet). Before: 64/7.
+  - The front seed refresh over the integration-tip merge.
+- **Next:** that run's count here, the untraced seventh if it remains, then inspect/check.py green. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:30 ET — net_remote_atom_test 71/0 on CP24's probe; eve headless executor in; dom.js executor deleted
+
+- **Moved:** VS `claude/epic-gauss-plitax` `5338fafe4e` → `b284864f8b` (ls-remote); eve `claude/epic-gauss-plitax` →
+  `943aefed80`.
+  - **net_remote_atom_test: 71 passed, 0 failed** on the CP24 probe pair (was 64/7). The seventh failure was one of
+    the snapshot decodes. On the shipped pair it waits for CP24's landing.
+  - inspect/check.py: the console's run button is now matched by its exact name (`ed910d7b80`).
+  - The front seed was refreshed over the merge (`1b41509a25`).
+  - **eve.dom.headless** (eve `cf4d9d8`, DOM item 3): an in-process model document that answers eve.dom.core's
+    frames as the page executor does.
+    - bb: 23 assertions, 0 failures.
+    - vs-host: `attach-headless!`.
+    - vs.dom: `headless!`, `flush!` runs the callbacks the document filed, `frame!` runs its animation frames.
+    - VS re-vendored to eve `943aefed80`.
+  - The last shadow-DOM callers are on plain interop (`3f6f334e17`): vs.replicant's dom-renderer,
+    test/vs/reagami_test.vs (on the headless document), test-browser hello/proxy pages.
+  - **dom.js: the vsdom shadow executor and the px executor are deleted** (`b284864f8b`, 439 → 220 lines). Nothing
+    emits a vsdom frame.
+- **Correction:** my first inspect run on the probe pair ended at 610 s because I killed it: a `pkill` of a stale
+  front rebuild also matched inspect's compile. It is not a product result, and inspect is re-running.
+- **Running:** inspect/check.py on the CP24 probe pair (after the front object build).
+- **Next:** inspect's verdict; reagami_test on VS over the headless document; reagami_counter's check.py re-run after
+  the dom.js deletion (done bar). **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:36 ET — two more DOM items pushed
+
+- **Moved:** VS `claude/epic-gauss-plitax` `b284864f8b` → `459a2337df` (ls-remote). No new Coordinator reply.
+  - `d07890c594` dom.js loads eve's page bundle as the page starts, not after the first frame (first paint).
+  - `459a2337df` vs.cljs prints a JS array `#js [..]` and an Object `#js {..}` (DOM item: JS array printing).
+- **Running:** inspect/check.py on the CP24 probe pair; the `#js` print probe.
+- **Next:** those verdicts; reagami_test (headless) and reagami_counter check.py (done bar, first paint) on this tree.
+  **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:57 ET — inspect on the CP24 probe walls at its 600 s network wait; control run in flight
+
+- **Moved:** none since `459a2337df` (ls-remote). No new Coordinator reply.
+- **Found:**
+  - On the CP24 probe pair (VS_LINK_CORE=0, the agent's setup), `vs inspect` exits at ~618 s: launch.vs's 600 s wait
+    for the network's ready line, twice. bb net:local is ready in seconds by hand.
+  - launch.vs's line parser (read-lines!), run alone over that network log, gives the same answer on the probe pair
+    and the shipped pair. The parser is not the cause.
+  - A control is running: the same check on the shipped pair, no CP24 and no VS_LINK_CORE=0. That separates CP24 from
+    the no-core link. If CP24 turns out to be the cause, the landing lane hears it before CP24 lands.
+- **Also:**
+  - `vs run p.cljs` compiled its scratch copy as p.cljs.vs: Clojure, no cljs prelude, `#js` refused.
+  - Fix written (run.vs keeps the .cljs extension); held until the inspect runs finish, since a front edit rebuilds the
+    front under them.
+- **Next:** the control's verdict → CP24 or the setup; then the run.vs fix plus the seed. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 07:18 ET — John: no run over 600 s; inspect checks moved to the native vs
+
+- **John (7:0x):** "Never run a 600 second test ever again." All runs are now capped at 300 s; long inspect runs
+  stopped.
+- **Moved:** VS `claude/epic-gauss-plitax` → `24083cb96a` (ls-remote).
+  - **Cause of the long inspect runs:** check.py ran `bin/vs`, the bash leg, which compiles the dashboard on wasmtime
+    past check.py's 900 s start bound.
+  - check.py now runs the native vs when it is built (VS_BIN overrides). The earlier "600 s network wait" verdicts
+    were bash-leg runs, so they are not counted as CP24 evidence either way.
+- **reagami_test (headless):** under `vs test` it walled at 60 s. The native front refuses programs that compose
+  vendored eve through THE SERVED STREAM (rc 69: "waits on the stream's port"). Timing it under VS_EVE_STREAM=0 (as
+  vs inspect compiles), capped at 240 s.
+- **Next:** that compile; inspect/check.py on the native vs, under 300 s. **Blocked:** none.

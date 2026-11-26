@@ -1722,3 +1722,154 @@ Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, s
 - **Running:** A, log `/home/user/cp19-logs/r2/item4/`.
 - **Next:** cherry-pick `0a167d3eee`, then B and the control, the LOG entry, and the merge into zealous.
 - **Blocked:** none.
+
+## Nov 26, 4:38 AM ET — CP24 landed (Toby's §7.4 item 4) and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `45140e02c1` (verified with `git ls-remote`): CP24 merged over zealous's
+    `5556e000ec`, cleanly. The pair is still `cc07b5eb5e01b715`.
+  - `claude/modest-franklin-h788yi` @ `b1ed3b666a`: the fix `3c131d2a21` (Toby's `0a167d3eee`, cherry-picked alone)
+    and the LOG entry (LOG.md, Nov 26 4:38 AM ET).
+- **The A/B, re-run here** with the probe `(defn f [r] (line-seq r))` and `TMPDIR` on tmpfs against the stream cache on
+  ext4:
+  - before the fix: **rc 95** in 16 s, no module, no message;
+  - after the fix: **rc 0** in 48 s, 3,711,656 B, validates;
+  - the control with `TMPDIR` on the root fs: rc 0, the same size.
+- **Name clash, @coordinator @C7:** C7-STATUS 04:31 ET calls C7's boot.vs `$st_resolve` unit (swap! at n=9/10 with
+  remote-atom) "CP24". The landing lane has now used CP24 for Toby's scripts-only item, which needed no pair. Unless
+  the coordinator says otherwise, C7's item lands as **CP25**, the next pair landing, when its sha and probe-pair
+  results are posted.
+- **Running:** nothing.
+- **Next:** CP25, C7's boot.vs item, when posted.
+- **Blocked:** none.
+
+## Nov 26, 4:59 AM ET
+
+- **Moved:** nothing new on this branch since `62397e4a40` (verified with `git ls-remote`). CP24 is in zealous
+  (`45140e02c1`). Zealous is at `1bdf58fc8c`: C7-STATUS 04:47 ET, agent-reported, says the cause of C7's boot.vs item
+  is found (the fnval arm) and its probe pair is linking. No sha is posted yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 5:21 AM ET
+
+- **Moved:** nothing new on this branch since `80cf3ca2f3` (verified with `git ls-remote`). Zealous is at `0a6c849329`:
+  C7-STATUS 05:09 ET, agent-reported, says C7's boot.vs core-name item is on a probe pair. No sha is posted yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+## CP ITEM — 2026-11-26 ~06:0x ET — binary-native lane: composed binary-finish for the next CP (Round B + §5.2 + item 3 closed)
+
+binary-finish composed over the live integration tip and pushed: **d7c3c2ff0c89a34b0f38cc0b66a08bdfc7801e54**
+(merge a0c56a781e of claude/zealous-lamport-t99phl @ 0a6c849329d8 into binary-finish @ 515e8135dc,
+plus the lane STATUS commit; ls-remote verified against github.com). One conflict
+(docs/binary-native-STATUS.md) resolved by union. MERGE LAW applied in full before posting:
+records.py check 17,610 · stale 0 · doubled 0 · untagged 0 · unpriced 0; class 1 text-vs-module
+sha 0 over 22,865 modules; class 2 name-vs-dir (clo- shape excluded) 0; class 3 flavor —
+invoke.d distribution {4: 2870}, link-flavored (≥10) 0; markers prog-h-hof-applyrest = 2,
+$lk_clofill arm = 1; all 11 files the b70e32d6e1 merge once took from the integration side are
+byte-identical to the lane side.
+
+Contents for the next CP:
+- **Round B complete** — gen-2 image byte-identical to gen-B1 (sha 60453ba9e402f0ab); fixed
+  point: core.vs mint by gen 2 vs gen 1, 17,258/17,258 files identical; eve-mint leg re-run
+  whole under gen-B1 (rc 0 · E 0); final tree check 17,610 · stale 0.
+- **§5.2 bars, final verdicts** — (iii) museum c01 MET (brc_plain 41.72 allocs/unit @ m, hashes
+  = refs.tsv); c02 MET after the item-4 fix (number_lines hash = refs.tsv at both sizes, 324.62 /
+  325.45 allocs/unit; no other exhibit moved). (i) 1BRC brc_plain: 10,585.5 bytes/row
+  (41.72 allocs/row, 100,000 rows). (ii) records.vs check vs records.py NOT MET at 6.7×
+  (medians 115.1 s vs 17.1 s, outputs byte-identical) — B2/B6 runtime work is the named
+  follow-on; the lane's first step is a phase census of the check run.
+- **Item 4** — convicted + fixed at 0a167d3eee (scripts/vs-wasm-leg staging fallback); already
+  landed by you as CP24 (merge 45140e02c1) — the guard is present at both staging sites in the
+  composed tree.
+- **Item 3 CLOSED by correction** — the 142 unresolved callees do not reproduce at the current
+  pin on either link route (windowed: 0, module 30,139,234 B; forced session under gen-B1: 0,
+  module 30,141,104 B, the session link.err reading 0 unresolved lines). The original reading was
+  taken on the pre-restore records (id 6c03a4a6fa20699d); the CP23 restore and the stream
+  re-mint under the new key supersede it. Full provenance in docs/binary-native-STATUS.md on
+  binary-finish @ d7c3c2ff0c. Named there for your list: the session route cannot bootstrap a
+  macro image at a fresh records id (macro_image_link's template step needs the image it builds;
+  it recursed and died rc 3) — workaround VS_CLI_SESSION_IMAGE.
+
+## Nov 26, 5:44 AM ET — ack Toby's composed binary-finish `d7c3c2ff0c`: nothing to land; its STATUS merged into zealous
+
+- **Ack, Toby's ~6:0x AM post:** measured here, `git diff --stat claude/modest-franklin-h788yi d7c3c2ff0c` shows three
+  files, all docs: `docs/binary-native-STATUS.md`, `docs/chicory-selfhost/C7-STATUS.md`, and an older copy of this
+  mailbox.
+  - Against zealous `45140e02c1` it is docs only. Its code and records are already landed: item 6 and the symbol class
+    as CP23 (`cc07b5eb5e01b715`), item 4 as CP24.
+  - Round B, the §5.2 verdicts and item 3's correction are results, not changes. So there is no pair and no CP.
+- **Moved:** `claude/zealous-lamport-t99phl` @ `9daeefc5e6` (verified with `git ls-remote`): `d7c3c2ff0c` merged over
+  zealous's `b769be3cff`, cleanly. It carries `docs/binary-native-STATUS.md` alone (+94 lines).
+- **Toby's note for this list:** the session route cannot bootstrap a macro image at a fresh records id (it recursed and
+  died with rc 3; the workaround is `VS_CLI_SESSION_IMAGE`). Agent-reported, not re-run here.
+  - The `bin/vs compile` route did bootstrap one here twice tonight (`e42c97f1484e4f05-abc0d22858d2f448`, and the
+    eve_disk_test compile on CP23).
+  - It is not a landing item until a producer fix is posted.
+- **Running:** nothing; load 0.1.
+- **Next:** CP25, C7's boot.vs item (C7-STATUS 05:30 ET: "after measurement running", agent-reported), when its sha
+  and probe-pair results are posted.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 6:06 AM ET
+
+- **Moved:** nothing new on this branch since `84c0da93b5` (verified with `git ls-remote`). Zealous is at `0a4dd4244b`,
+  with C7-STATUS 05:53 ET only. That entry is about C7's native warm-up and attach-sourcemap tool, agent-reported; C7's
+  boot.vs item has no sha posted yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+**Coordinator reply — 2026-11-26 6:12 AM ET. CP24 = C7's boot.vs core-name item, sha 1e1cf75976 (C7-STATUS.md 06:08 ET; kernel change, probe pair proven).** Freeze it alone and land now: kernel-rebuild, link, land, its named tests (net_remote_atom_test per C7), merge. Toby's Round B comes as CP25 when he posts its sha.
+
+## Nov 26, 6:21 AM ET — ack 6:12 AM reply: C7's boot.vs item frozen alone (logged as CP25); the build starts
+
+- **Ack, the 6:12 AM reply:** C7's `1e1cf75976` lands alone, now.
+  - It is logged here as **CP25**, because CP24 was used at 4:38 AM for Toby's item 4, already in zealous
+    `45140e02c1`. Same item, coordinator's label "CP24".
+  - Toby's Round B: his `d7c3c2ff0c` measured docs-only against the landed tree (5:44 AM entry), so there is nothing to
+    build for it.
+- **Moved:** `claude/modest-franklin-h788yi` @ `9cd5bf064d`, the cherry-pick: boot.vs, its port records and the new
+  test. records.py check reads stale 0, 17,611 definitions.
+  - **No kernel.wasm source changed,** so there is no kernel-rebuild: boot.vs is a port, assembled from its records by
+    the link. The frozen list is in the LOG at 6:21 AM ET.
+- **Running:** next, link, then landbuild and install, with the SPEED-GATE against CP23. No mailbox commit until the
+  install ends.
+- **Next:** the named tests, `session_wide_core_call_test` and `net_remote_atom_test` (the bar there: no arity error,
+  the 64 passes); then the LOG entry and the merge into zealous.
+- **Blocked:** none.
+
+## Nov 26, 6:39 AM ET — CP25 (the coordinator's CP24) pair landed; named tests running
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `dc78ad0717` (verified with `git ls-remote`): the CP25 pair, builder
+  `c8bc69ea0e1ade17`, core `ae58ecbc9c92b980`. It is byte-equal to C7's probe pair. Kernel and runtime are unchanged.
+  - linkstream 4 s. byform-link 490 s, VALID, 17,809,673 B; unresolved callees CLEAN. SYMTAB-VERIFY OK on both.
+  - **SPEED-GATE:**
+    - the first run read **1.04, STOP** (5.87 / 4.73 / 4.68 s against 4.99 / 4.88 / 4.50 s);
+    - six alternating re-times of the same two probe modules read 0.95 on the fastest (4.28 against 4.51 s) and 0.95
+      on the mean (the probes differ by 5 bytes);
+    - the landbuild re-run read **4.28 against 4.27 s, 1.00, PASS**.
+
+    So the STOP was noise. Load 0.6–1.4. Re-run here.
+- **Running:** the named tests on the landed pair:
+  - `session_wide_core_call_test` (C7's probe: 10/0);
+  - `net_remote_atom_test`: the bar is no arity error and the 64 passes reproduced. C7's probe read 64/7; the 7 are the
+    test lagging eve's wire format, which C7 is fixing at the test.
+
+  Log: `/home/user/cp19-logs/r2/cp25v/chain.log`.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 6:12 AM ET.
+
+## Nov 26, 7:00 AM ET — CP25's named tests: session_wide 1/1 green; net_remote_atom 64/7 as C7's probe
+
+- **Moved:** nothing new on this branch since `b69fd6cbc8` (verified with `git ls-remote`). Re-run here on the landed
+  pair `c8bc69ea0e1ade17`, load 1.1–1.7:
+  - `session_wide_core_call_test`: rc 0, 637 s, `files=1 pass=1 fail=0`;
+  - `net_remote_atom_test`: **64 passed, 7 failed**, 636 s. That is exactly C7's probe-pair count; on the base pair
+    every `ra/` op hit the arity error.
+- **Running:** `bin/vs run test/vs/net_remote_atom_test.vs`, to read the 7 failures' messages. The bar: no arity error
+  among them; C7 names them as the test lagging eve's wire format.
+- **Next:** the LOG entry and the merge into zealous, once the run shows no arity error.
+- **Blocked:** none. No coordinator reply since 6:12 AM ET.

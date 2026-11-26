@@ -4893,3 +4893,69 @@ Toby's museum c01/c02 re-read (number_lines green at both sizes, no other exhibi
 measurement is the perf lane's (John, 4:02 PM ET, Nov 25).
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 26, 6:21 AM ET — CP25 (the coordinator's "CP24"), CHANGE LIST FROZEN: C7's boot.vs core-name item alone
+
+**The numbering.** The coordinator's 6:12 AM ET reply calls this item CP24. The landing lane had already used CP24 at
+4:38 AM ET for Toby's scripts-only §7.4 item 4 (merged in zealous `45140e02c1`). This entry and the next call it CP25.
+It is the same item.
+
+The pair being replaced is CP23's: builder `cc07b5eb5e01b715`, core `e80578caedc63445`. The base is `9cd5bf064d`.
+
+**Carried:** C7's `1e1cf75976`, cherry-picked alone from `claude/epic-gauss-plitax` as `9cd5bf064d` (C7-STATUS 06:08
+ET).
+
+- **The defect:** a program compiled in THE SESSION spreads a wide call as `(apply (make-fn-value S) <vec>)`. THE
+  LINK's `lk_dsite` arm (2) turned that core name into a row number, so `apply` found no rule and `$calln` threw arity
+  past 8 args.
+- **The fix:** in a program link, a core-declared name that no program def has stays the leaf, a by-name value.
+  `$lk_core_named` is appended at the end of the boot port, so no function index moves.
+- **The change:** boot.vs and its re-encoded port records (`lk_core_named` new; `lk_dsite` and `module-form` changed),
+  and the new test `test/vs/session_wide_core_call_test.vs`.
+- **No kernel.wasm source changed,** so there is no kernel leg. The boot port reaches the pair through its records and
+  the link, like CP21's `ses_unpin`.
+
+On this tree records.py check reads definitions 17,611 · stale 0 · doubled 0; kernel-port records 3,714.
+
+**The build (one build, rule 22):** `land-cp18.sh` link, landbuild and install, with the SPEED-GATE against CP23. No
+commit while the link or the land runs.
+
+**The named tests**, per C7 and the coordinator:
+
+- `test/vs/session_wide_core_call_test.vs`: C7's probe pair read 10/0, the base 6/4.
+- `test/vs/net_remote_atom_test.vs`: C7's probe pair read 64/7 with no arity errors, the base an arity error on every
+  `ra/` op. C7 names the 7 as the test lagging eve's wire format, not a kernel bug, and is fixing them at the test.
+  The bar here is no arity error, and the 64 passes reproduced.
+
+## Nov 26, 7:17 AM ET — CP25 (the coordinator's "CP24") LANDED on pair `c8bc69ea0e1ade17`: C7's boot.vs core-name item
+
+**The pair:** builder `c8bc69ea0e1ade17`, core `ae58ecbc9c92b980` (`dc78ad0717`), kernel `2832f96e4d543d8e`, runtime
+`cba89232d69736b6` (both unchanged). It supersedes CP23's `cc07b5eb5e01b715`. It carries the 6:21 AM ET frozen list:
+C7's `1e1cf75976` alone (`9cd5bf064d`). The builder is byte-equal to C7's probe pair.
+
+**The landing, 6:22–6:39 AM ET, load 0.6–1.4:**
+
+- linkstream 4 s;
+- byform-link 490 s, VALID, 17,809,673 B; unresolved callees CLEAN;
+- SYMTAB-VERIFY OK on both;
+- **SPEED-GATE:**
+  - the first run read 1.04, STOP (5.87 / 4.73 / 4.68 s against 4.99 / 4.88 / 4.50 s);
+  - six alternating re-times of the same two probe modules (they differ by 5 bytes) read fastest 4.28 against 4.51 s
+    and mean 4.65 against 4.92 s, both 0.95;
+  - the landbuild re-run read **4.28 against 4.27 s, 1.00, PASS**.
+
+  The first STOP was run-to-run noise.
+
+**The named tests** (re-run here on the landed pair, 6:39–7:17 AM ET):
+
+- **`session_wide_core_call_test`:** `files=1 pass=1 fail=0`. C7's probe read 10/0; the base 6/4.
+- **`net_remote_atom_test`:** **64 passed, 7 failed, no arity error** (`bin/vs run`, the messages read).
+  - On the base, every `ra/` op hit the arity error.
+  - The 7 are the ones C7 names: the HEAD-then-PUT log-order assertion, and the policy-denial assertions that read nil
+    (`:policy-denied`, `spec-write-denied`, `path /secret`, the swap! denial message). That is the test decoding with
+    vs.net.snapshot while remote_atom writes eve's snapshot format, not a kernel defect. C7 is fixing them at the test.
+
+**Still open, named by C7, not in this landing:** `apply` has no rule for `swap-vals!` past its direct rows. That is a
+core.vs `prog-h-hof-spreadkind` corpus change for a later landing.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.
