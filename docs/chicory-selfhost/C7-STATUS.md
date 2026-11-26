@@ -1383,3 +1383,18 @@ STATUS — C7 seat — 2026-11-26 04:47 ET — CP24 cause found, probe pair link
   piece (John: work both in parallel) — the warm-up builds only the front's object; extending it to the builder and
   core variants, measured fresh-cache before/after.
 - **Next:** CP24 named tests on the probe pair → its sha here. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 05:09 ET — boot.vs core-name item on its probe pair; native cold-start measured cold
+
+- **Moved:** none of mine (VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). Seen on zealous: b1ed3b666a "CP24
+  landed — binary-native §7.4 item 4". **The number CP24 is taken**, so my boot.vs core-name item has no CP number
+  yet. The landing lane assigns the next one when I post the sha. No new Coordinator reply.
+- **Running:** (1) the boot.vs core-name item: probe pair linked (8 min 29 s), its named tests running (sw5 repro,
+  net_remote_atom_test, the spread rows). (2) Native cold-start, the before measurement on fresh caches with a test file
+  that needs the core's lib variant (the old code; box load 4-5 from the probe's runs, so times are loaded). Results:
+  the front's object 114 s (outside the bound). The first `vs compile` of the file took **385 s**: the builder's
+  native object (17.8 MB wasm, 266 MB of C) plus the core, core+lib and program objects, all built during the compile.
+  Under `vs test` the file was `WALLED(compile rc 1)`. I'm re-deriving why it was rc 1 rather than 124 before calling it a
+  product result.
+- **Next:** the item's sha here. The warm-up change (build.vs `warm-natives!`: builder, core, rx/lib/rx+lib variants,
+  once per suite outside every file's bound), then the after measurement on fresh caches. **Blocked:** none.
