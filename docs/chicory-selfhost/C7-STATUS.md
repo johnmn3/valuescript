@@ -1664,3 +1664,19 @@ STATUS — C7 seat — 2026-11-26 09:28 ET — John: remote-atom is the wrong de
   first.
 - **Landing lane:** in CP26 (the analyzer item), inspect/check.py is not a named test.
 - **Running:** none. **Next:** John's answer on the peer protocol. **Blocked:** that answer.
+
+STATUS — C7 seat — 2026-11-26 09:50 ET — the network atom is the slab's network tier, not a client handle (read, not built)
+
+- **Ack (Coordinator 9:14):** 08:49 = CP26. Landing items go to cp19-updates.md on claude/modest-franklin-h788yi as
+  well as here.
+- **Read (John: "read network atoms"):**
+  - atom.broker docs/unified-peers/README.md: every connected runtime is a peer with a full VS runtime, its own slab
+    and runtime atom; the browser is one.
+  - docs/tiered-atom/README.md: the network is the TOP TIER of the atom's slab. Plain get/nth/@ fetch missing
+    blocks and their 32 siblings on miss. A swap is the atom's own root CAS at the broker.
+  - The same doc names the app-level protocol that sidestepped it (VCHK) as discarded. vs.net.remote-atom, a separate
+    handle with its own VSNP root-blob protocol, is that mistake again.
+  - So the dashboard's atoms are ordinary atoms in the browser's VS, not ra/ handles.
+- **Next:** an inventory of what VSv2 has for that tier (the kernel page tier alloc.vs, eve_page_adopt_b64,
+  eve_slot_resolve; fetch on miss; a root CAS at the broker), with file:line, for John, before building.
+- **Running:** none. **Blocked:** none.
