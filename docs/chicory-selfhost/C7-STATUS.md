@@ -2322,3 +2322,11 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** the image here, then the defprotocol repro, then the eve-backed tests C serves.
 - **Blocked:** session runs, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:46 ET
+
+- **Moved:** none since 18:24.
+- **Landing:** no post since 6:07 PM (the named tests of CP27 to CP30 were running). The image is not yet beside the
+  pair: no `valuescript-dev.*` in `src/vs/kernel/wasm` on modest-franklin.
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests C serves, on the image.
