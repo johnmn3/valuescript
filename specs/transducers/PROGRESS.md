@@ -23,6 +23,47 @@ methods together later, into one method that leverages both methods."
   The rewrite profile is built and maintained regardless of the
   anchor result; the decision is deferred to downstream evidence.
 
+## STANDING NOTES 2026-11-26 (coordinator + John)
+
+- Perf-B: a second perf seat (mailbox perfb/coordinator-updates)
+  works the same items in parallel; the first complete handover of
+  an item with receipts is the one that lands. This lane pushes
+  nothing to perfb/*.
+- Timing counts only from an idle box. Allocation counts are the
+  primary signal (load-independent); timing lines taken under load
+  are informational only.
+- Namespace layering (John, 2026-11-26 ~13:20 ET;
+  INSPECT-SIMULATOR-PLAN.md §U1 on claude/epic-gauss-plitax): every
+  eve feature in VS has three layers — vs.base.<name> (VS's own
+  implementation, unchanged; programs/tests never require it), eve's
+  vendored implementation in vendor/eve running through eve's VS
+  adapters (which require vs.base.*), and vs.<name>, the one public
+  API, a facade over eve's namespace keeping every old VS name
+  (eve's version wins collisions). Programs and tests require vs.*
+  only, never eve.* and never vs.base.*; no new code against
+  retired names; never add names to a base — a name missing from
+  its facade is reported to the inspector seat (C7), not added
+  locally. Bytes are the binary value: the public bytes API is
+  vs.bin; never hold binary data as a string, never join bytes with
+  str, never cut bytes at str/index-of positions.
+- Migration state: CP27 landed (thread layer + emitter fix); the
+  later unit (http, region, the kernel binary items, adapter moves,
+  net renames, the facades) awaits its eve mint — until it lands,
+  eve-backed programs compile eve from source and exceed the 300 s
+  cap; that is not a regression. This lane does not rebase onto the
+  new pair mid-flight; when the later unit lands, this lane moves
+  its requirers to the new names per the write-up's table and
+  composes then.
+- Eve-first (John's perf directive, 2026-11-26): optimizations that
+  can work across all eve targets ship as eve capabilities first —
+  including this lane's transducer work wherever it can be expressed
+  at the eve level (parfuse carries John's caveat: it may not port,
+  given its runtime requirements). Only after the eve-level
+  capability exists do we drop to the vs.base layer for further
+  VS-specific gains. Byte-handling perf targets the binary path
+  (vs.bin, the kernel rows' binary arms); the byte-string path is
+  being retired — do not tune it.
+
 ## THE MARRIAGE SEAM — standing note for both profiles
 
 The canonical form `(rt-reduce CTX SRC XF RF INIT)` is the shared
@@ -609,3 +650,115 @@ anticipates. Capability cross-note (maintenance law): profile B
 has no equivalent of this candidate yet — B-1 reaches the same
 emission only for chains the walk sees (threaded spellings); the
 nested-call spelling is F1's ground on both profiles today.
+
+## CORRECTION to Step 2b item 1 — banked 2026-11-26 (during B-1)
+
+F1 was never isolated in the step-2b ladder — arm X had F1 and F6
+off together. Isolated in the profile-B tree at the same pin
+acc4968589d0 and builder c8bc69ea0e1ade17 (run8/run10 arms):
+VS_F1=0 leaves the mfs price digit-identical (14,217,681 @1M). F1
+is NOT part of the admission for defn-nested chains. The claimant
+is named exactly: f6-direct-top's C-9 rewriting (analyzer.vs
+f6-c9-*/f6-direct-*; f6-c9-site :8127, f6-c9-opaque :8163,
+f6-direct-walk :8343, f6-direct-top :8372). It runs only inside
+the F5 arm — as agg-walk-top's wd step (analyzer.vs:8378ff) or as
+f6-c9-top when the form holds a C-9 site but no agg site
+(auto-walk-analyze's f5 binding) — it expands the ->> chain itself
+(f6-c9-opaque read a thread form as its thread-last expansion),
+proves the combiner table op + stage purity, and substitutes the
+C-9 emission. F5 off or F6 off leaves the chain as written
+(digit-identical at every ladder rung); F1's walk governs
+root-level sites and does not reach the defn-nested chain. Items
+2–6 of the step-2b mechanism stand.
+
+## B-1 — TRANSDUCE-DIRECT AS THE WALK'S EMISSION (profile B) — banked 2026-11-26
+
+The branch change is sources + their records; the pairs below are
+lane proof compiles in a scratch tree, not landings.
+
+Design (three coordinated changes, macros.vs + analyzer.vs):
+1. transduce-direct (+ -reduce-terminal): a thread-last chain
+   whose steps are ALL transducible (is-transducible?) closed by a
+   reduce terminal emits (transduce (compose-xfs steps) RF INIT
+   x) — VSv1's phase-4b emission in this tree's dialect. Terminal
+   rules: 3-arity (reduce f init) takes the written init; 2-arity
+   (reduce f) is admitted only for the combiner roster whose (f)
+   is a defined identity — + * bit-and bit-or bit-xor concat
+   merge — emitting the FOUR-arity transduce with the identity
+   spelled as a literal init form (+ → 0, * → 1, bit-and → -1,
+   bit-or → 0, bit-xor → 0, concat → (), merge → nil). min/max/
+   conj are NOT admitted ((min)/(conj) do not answer; no
+   identity). The four-arity form is required: F1's transduce arm
+   (analyzer.vs:4749) takes only count 5; the 3-arity emission
+   priced at the generic runner (7.92/unit, pair 2) — measured,
+   not assumed.
+2. b1-fold-walk (front rewrite): auto-walk-analyze computes
+   f0 = (b1-fold-walk form) FIRST; every downstream consumer
+   (agg-has?, f1-premark-redefs!, f1-top-name, agg-walk-top /
+   f6-c9-top) reads f0. An accepted chain is replaced in the
+   SOURCE by the canonical form before any site machinery runs,
+   so the pipeline reads it exactly as a hand-spelled transduce.
+   Quote / no-fuse / syntax-quote are not entered.
+3. Analyzer declines so the chain survives to the walk: f1-walk's
+   thread arm returns nil when the thread-last expansion is itself
+   a root reduce site; f6-c9-opaque no longer reads a thread form
+   as its expansion.
+Why the front walk is necessary (measured): an emission made only
+at the arrow walk arrives AFTER F1 has read the root form, so the
+emitted transduce is never F1-recognised and runs the generic
+runner (pair 3: mfs 7.76/unit @s ≈ pair 2's 7.92).
+
+COMPLETION RULE (measured defect, pairs 2 and 4; fixed at the
+producer in transduce-direct): a reduce terminal has no completion
+step, but transduce calls (f result) when the source is exhausted
+— an RF with no 1-arity throws ArityException (museum brc_thread:
+RUN-TRIP form 684, rc 1, both pairs). The emission wraps the RF in
+(completing f) unless it is provably completion-safe: a bare
+symbol of the identity-1-arity roster (+ * min max conj bit-and
+bit-or bit-xor merge — (f x) = x), or a fn literal with a visible
+1-arg arity. completing's completion is the identity — exactly
+reduce's behaviour — so the wrap is unobservable where it is not
+needed. + stays bare; add-row takes the wrap (the shape the
+hand-spelled brc_xd control proved in step 1).
+
+Proof (probe pairs in scratch tree /home/john/j/tdr-pair/vs,
+bin/vs run w=1, exec_probe contract; every arm's hash = refs.tsv;
+allocations are the signal — the batch ran at load1 2.9–41.7, so
+the ns lines are informational only):
+- Pair 4 (byform VALID 17,849,998 B sha b17f9344969bd9af,
+  DROPDEL-VERIFY OK; pre-completion-fix): mfs 437,769 @100k /
+  4,458,412 @1M (4.38 / 4.46 per unit — digit-identical to step
+  2's hand-spelled B, THROUGH THE WALK); itc 3,967,287 @200k
+  (19.84/unit, digit-identical); brct rc 1 (the completion
+  defect); brc nested control unchanged (41.72, hash ✓).
+- Pair 5 (byform VALID 17,864,585 B sha 8bd362f596ce5eb6, verify
+  rc 0; the completion fix — harvest records change confined to
+  vs.macros/transduce-direct, 17,616 defs stale 0 · doubled 0):
+  mfs-s 437,769, mfs-m 4,458,412, itc-m 3,967,287 — digit-
+  identical to pair 4; brct-s rc 0, hash dae15b5a9f705e97,
+  849,441 allocs @20,000 = 42.47/unit; brct-m rc 0, hash
+  5adae20359009399, 4,272,520 @100,000 = 42.73/unit (step 1's B
+  prices for the threaded c01 spelling); brc-m control rc 0,
+  hash 5adae20359009399, 4,172,492 = 41.72/unit, digit-identical
+  to the shipped-builder baseline.
+- B-2 parity battery (run under pair 5 with VS_TEST_TIMEOUT=600
+  — the runner's own knob, main.vs test-verb; the default 60 s
+  compile bound walls on this loaded box on BOTH builders:
+  fold_par_test walled identically in the profile-A tree at 60):
+  auto_par_fuse PASS, canonical_form PASS, fold_par PASS,
+  fold_fusion PASS, agg_splice_barrier PASS, pscr_agg PASS;
+  agg_stage_splice FAIL (118 passed, 2 failed) — the IDENTICAL
+  tally under the shipped builder in the profile-A tree (control
+  run, same bound, no B-1 changes): the 2 failures are
+  pre-existing at pin acc4968589d0, not B-1's. Correction banked:
+  the U2.2 battery is not green at this pin independent of this
+  lane's work (the step-0 census recorded it as presence-only,
+  none run).
+
+Capability cross-note (maintenance law): profile A has no
+equivalent of the front rewrite — its chain sites still take the
+C-9 route at the step-2b prices (14.22/unit on c07 by default).
+The step-2b candidate fix and B-1 are the same emission reached
+from opposite sides — the seam working as designed. Profile B
+still has no aggregation-recognition equivalent (F5 + the splice
+remain profile-A-only capabilities).
