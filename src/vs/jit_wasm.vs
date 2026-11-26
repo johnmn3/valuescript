@@ -7591,11 +7591,19 @@
       :else 0)))
 ;; a var's value read: a symbol in value position — which program_runtime's stage-4 pre-pass rewrites as
 ;; `(lookup-value "<name>")`, an IRCall of that name over one literal (MEASURED: SHA-256's k-table reached the emitter so,
-;; and the arm, asking for the IRSymRef alone, never fired) — or the IRSymRef itself where no pre-pass ran
+;; and the arm, asking for the IRSymRef alone, never fired) — or the IRSymRef itself where no pre-pass ran.
+;; The callee's name is compared code by code, never against a literal of its text: THE LINK relocates a leaf by its text,
+;; and a leaf spelling prog:lookup-value's name is a by-name reference the core walk follows into the closure chains
+;; (MEASURED, probe pair 9d04fce8: `FATAL the core verb's walk took a coarse fallback: E 1683 36912 33657057 0`, the
+;; mint rule off along lookup-value → var-or-fn-value → clo0 → clo-new)
+(defn w5-lookup-value-name? [nm]
+  (let [cs [108 111 111 107 117 112 45 118 97 108 117 101]]   ;; l o o k u p - v a l u e
+    (and (= (count nm) 12)
+         (loop [i 0] (if (< i 12) (if (= (.charCodeAt nm i) (nth cs i)) (recur (inc i)) false) true)))))
 (defn w5-var-read-node? [a]
   (let [tk (ir-type-key a)]
     (or (= tk 0x4e53594d)
-        (and (= tk 0x4e43414c) (= (ir-call-argc a) 1) (= (uni-callee-name a) "lookup-value")
+        (and (= tk 0x4e43414c) (= (ir-call-argc a) 1) (w5-lookup-value-name? (uni-callee-name a))
              (= (ir-type-key (call-arg a 0)) 0x4e4c4954)))))
 (defn w5-raw-read-var? [mb node env]
   (if (< (numbox-scratch mb) 0)
