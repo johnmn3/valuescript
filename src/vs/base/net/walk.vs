@@ -1,5 +1,5 @@
-(ns vs.net.walk
-  "vs.net.walk — P4 (eve's doc/network-atoms/IMPL-PLAN.md §4.2, §9 A9): the blocks of a value as the wire carries them
+(ns vs.base.net.walk
+  "vs.base.net.walk (was vs.net.walk; the base — a program names vs.net.blobs, the facade over eve.net.blobs that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.walk — P4 (eve's doc/network-atoms/IMPL-PLAN.md §4.2, §9 A9): the blocks of a value as the wire carries them
    (WIRE.md §7). A collection block's blob is its WIRE IMAGE — the bytes its own SHA (@32, ExtCID v3)
    is the SHA-256 of, cut by the kernel (vs.core/rt-block-image: its seal
    image, [tag][payload] with every inner 64-byte slot imaged by the 32-byte image it carries @32 — and a deferred slot's
@@ -34,7 +34,7 @@
    block that breaks a rule alone; this is the whole tree's check (a count, where an entry lies, a node below another
    adopted after it). A fetched block is one the kernel's SHA table holds; each is checked once a walk." {:vs/lang true}
   (:require [vs.base.net.bytes :as bytes]
-            [vs.net.blob-io :as blob-io]))
+            [vs.base.net.blobs :as blob-io]))
 
 (def base 65536)
 (def T-MAP 0xED)
@@ -376,7 +376,7 @@
      :retired (vec (sort (remove (fn [k] (contains? new-keys k)) old)))}))
 
 (defn upload!
-  "PUTs the blobs of w named in `ks` (default all) to the store (vs.net.blob-io/upload-blob: a HEAD first, the PUT only
+  "PUTs the blobs of w named in `ks` (default all) to the store (vs.base.net.blobs/upload-blob: a HEAD first, the PUT only
    for a blob the store lacks); the count"
   ([store w] (upload! store w (keys (:blocks w))))
   ([store w ks]

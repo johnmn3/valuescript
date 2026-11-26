@@ -1,5 +1,5 @@
-(ns vs.tier
-  "vs.tier — the page tier of a program's slab (L14 C6 / C18; VSv1's network tier and fetch-on-miss, the 'invariant D' of
+(ns vs.base.net.pages
+  "vs.base.net.pages (was vs.tier; the base — a program names vs.net.pages, the facade over eve.net.pages that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.tier — the page tier of a program's slab (L14 C6 / C18; VSv1's network tier and fetch-on-miss, the 'invariant D' of
    the eve memory model, 1b37d45e:src/vs/eve/sio.js:713). A stored child reference names its child by the CID of the page
    it was written in and its offset there (kernel eve.vs, L14 C5); a page this slab does not hold is a PAGE FAULT the read row
    catches (program_runtime.vs pm_serve): it asks the installed tier for the page by its CID, adopts the bytes into a

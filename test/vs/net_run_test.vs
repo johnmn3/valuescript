@@ -5,10 +5,10 @@
    shapes of the coordinator against a stand-in broker passed as the config's :fetch (the host's `fetch` op is the
    production transport). VSv1 contract: test/vs/net/coordinator_test.vs, blob_io_test.vs @ 1b37d45e."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.coordinator :as c]
-            [vs.net.blob-io :as b]
+            [vs.base.net.wire :as c]
+            [vs.net.blobs :as b]
             [vs.base.net.bytes :as bytes]
-            [vs.net.walk :as walk]
+            [vs.net.blobs :as walk]
             [vs.net.s3-sign :as s3]))
 
 (def abc-sha "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
@@ -41,7 +41,7 @@
   (is (= (b/sha256-hex "abc") (s3/sha256Hex "abc")))
   (is (not= (b/sha256-hex "abc") (b/sha256-hex "abd"))))
 
-;; a VALUE blob (vs.net.walk/string-blob): the only bytes the kernel adopts are a block's wire form (WIRE.md §7)
+;; a VALUE blob (vs.base.net.walk/string-blob): the only bytes the kernel adopts are a block's wire form (WIRE.md §7)
 (def abc-blob (walk/string-blob "abc"))
 (def abc-key (b/sha256-hex abc-blob))
 

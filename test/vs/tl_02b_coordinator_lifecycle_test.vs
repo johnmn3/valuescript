@@ -12,7 +12,7 @@
    deref-empty-atom-test, deref-response-shape-test, release-reader-test, sync-deref-test, deref-nonexistent-test,
    auth-failure-test, skeleton-parse-test, skeleton-round-trip-test, base64-round-trip-test)."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.coordinator :as c]
+            [vs.base.net.wire :as c]
             [tl-fixtures :as fx]))
 
 (def ^:private base-config

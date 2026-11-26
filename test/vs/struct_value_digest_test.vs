@@ -20,7 +20,7 @@
    and vs.merkle/block-pages (vs.net.walk's are net_walk_test.vs's). Fails on a pair without them."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.merkle :as vm]
-            [vs.tier :as tier]
+            [vs.base.net.pages :as tier]
             [vs.base.net.bytes :as bytes]
             [vs.crypto :as crypto]))
 

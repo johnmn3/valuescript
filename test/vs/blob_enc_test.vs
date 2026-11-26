@@ -5,10 +5,10 @@
    the plaintext, a flipped ciphertext byte fails authentication (the plaintext's SHA-256, the blob's address, no longer
    matches). VSv1: src/vs/eve/crypto.js encryptBlob / decryptBlob / deriveBlockKey @ 1b37d45e."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.blob-crypto :as bc]
-            [vs.net.blob-io :as b]
+            [vs.base.net.crypto :as bc]
+            [vs.net.blobs :as b]
             [vs.base.net.bytes :as bytes]
-            [vs.net.walk :as walk]
+            [vs.net.blobs :as walk]
             [vs.net.s3-sign :as s3]))
 
 (defn- hex [v] (s3/bytesToHex v))
@@ -84,7 +84,7 @@
         sha (b/sha256-hex blob)
         stored (bc/encrypt-blob ctx blob)
         cfg {:presign (fn [mode shas] (into {} (map (fn [s] [s (str "https://store.example/bkt/" s "?sig")]) shas)))
-             :fetch (fn [_ _] {:status 200 :headers {} :body (vs.net.coordinator/base64-encode stored)})}]
+             :fetch (fn [_ _] {:status 200 :headers {} :body (vs.base.net.wire/base64-encode stored)})}]
     (let [off (b/fetch-blob nil sha cfg ctx)]
       (is (= (bytes/hex blob) (bytes/hex (b/read-block-bytes nil off (bytes/len blob))))
           "fetched, decrypted, checked against its address, adopted"))
@@ -100,7 +100,7 @@
                       (if (= "HEAD" (:method init))
                         {:status 404 :headers {} :body ""}
                         (do (swap! objs assoc (last (clojure.string/split (first (clojure.string/split url #"\?")) #"/"))
-                                   (vs.net.coordinator/base64-decode (:body init)))
+                                   (vs.base.net.wire/base64-decode (:body init)))
                             {:status 200 :headers {} :body ""})))}]
     (b/upload-blob :enc3 cfg sha plain ctx)
     (let [stored (get (deref objs) sha)]

@@ -1,5 +1,5 @@
-(ns vs.net.blob-io
-  "vs.net.blob-io — blob I/O by SHA against an S3-compatible object store through presigned URLs: fetch blobs into the slab,
+(ns vs.base.net.blobs
+  "vs.base.net.blobs (was vs.net.blob-io; the base — a program names vs.net.blobs, the facade over eve.net.blobs that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.blob-io — blob I/O by SHA against an S3-compatible object store through presigned URLs: fetch blobs into the slab,
    upload a swap!'s new blobs, fetch a network atom's blocks for its reader (fetch-images, not adopted: eve.net.codec
    decodes them), the kernel's SHA table as the index, and the
    ExtCID slot's encode/decode (L14 C1/C2/C8). Blobs go DIRECT to the object store; the coordinator relays small JSON only
@@ -29,8 +29,8 @@
    (PAGE_CID@0..15, INNER_OFFSET@16..21, VERSION@22, FLAGS@24, SHA-256@32..63; FORMAT.md §2.1)." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.net.s3-sign :as s3]
-            [vs.net.blob-crypto :as crypto]
-            [vs.net.coordinator :as coord]
+            [vs.base.net.crypto :as crypto]
+            [vs.base.net.wire :as coord]
             [vs.base.net.bytes :as bytes]
             [eve.net.codec :as codec]))
 
@@ -120,7 +120,7 @@
 (defn- -urls [s3-config mode shas]
   (let [p (-opt s3-config :presign nil)]
     (if (nil? p)
-      (throw (ex-info "blob store config has no :presign (vs.net.coordinator/presigner)" {:mode mode}))
+      (throw (ex-info "blob store config has no :presign (vs.base.net.wire/presigner)" {:mode mode}))
       (p mode shas))))
 
 (defn- -url [s3-config mode sha]

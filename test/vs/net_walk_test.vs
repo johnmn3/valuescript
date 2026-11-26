@@ -5,9 +5,9 @@
    a subvec — the strict trie since MD-1 — is such a tree."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.base.net.bytes :as bytes]
-            [vs.net.walk :as walk]
-            [vs.net.blob-io :as blob-io]
-            [vs.net.snapshot :as snap]))
+            [vs.net.blobs :as walk]
+            [vs.net.blobs :as blob-io]
+            [vs.base.net.snapshot :as snap]))
 
 (def fixture-paths ["test/vs/fixtures/vsv2-blocks.edn" "vs/test/vs/fixtures/vsv2-blocks.edn"])
 

@@ -640,7 +640,7 @@
 ;; its slot's address band). The layouts are the ones the walks above read; each child is resolved through the kernel
 ;; (slot-child, rt-slot-value: M1) before a byte of it is read. A slot whose page in? does not answer true for — a block
 ;; the receiver holds, named by its own page or by its digest (CID zero) — is neither marked nor entered. A relaxed
-;; vector node or a list root is marked and not entered: no writer posts one (vs.tier/write-pages refuses both), so what
+;; vector node or a list root is marked and not entered: no writer posts one (vs.base.net.pages/write-pages refuses both), so what
 ;; it names in the set stays unmarked. A read, not a collector — nothing is written or freed (rule 12); the mark set is a
 ;; volatile local to one call.
 (defn- in-slot? "does the 64-B slot at slab offset at name a page of the set" [in? at]

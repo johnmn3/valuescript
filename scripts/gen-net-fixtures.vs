@@ -18,7 +18,7 @@
    program writes — Clojure's model, whose doubles and longs are the boxed kinds the kernel images as UPA2dbl / UPA2lng —
    and the consumers read each row's printed value in that model."
   (:require [vs.base.net.bytes :as bytes]
-            [vs.net.walk :as walk]))
+            [vs.net.blobs :as walk]))
 
 (def -where (atom nil))
 

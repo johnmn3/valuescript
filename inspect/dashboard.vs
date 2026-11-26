@@ -20,7 +20,7 @@
             [vs.cljs.json :as json]
             [vs.dom :as dom]
             [vs.host :as host]
-            [vs.net.coordinator :as coord]
+            [vs.base.net.wire :as coord]
             [vs.atom :as va]))
 
 (def POLL-MS 2000)

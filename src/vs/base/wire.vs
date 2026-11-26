@@ -1,5 +1,5 @@
-(ns vs.net.eve-wire
-  "vs.net.eve-wire — eve's flat EVE form (eve's doc/unification/FORMAT-DECISIONS.md §2-§4) over byte strings: the wire
+(ns vs.base.wire
+  "vs.base.wire (was vs.net.eve-wire; the base — a program names vs.wire, the facade over eve.wire that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.eve-wire — eve's flat EVE form (eve's doc/unification/FORMAT-DECISIONS.md §2-§4) over byte strings: the wire
    every aegis body travels in (B2's publication). One value, all
    integers little-endian, every form led by the magic 0xEE 0xDB:
      nil zero bytes · false 01 · true 02 · int32 03 i32 · int64 0F i64 · string 05 u8 length · bytes (≤ 255) or

@@ -2,12 +2,12 @@
   "tl-01b blob-upload-download-roundtrip — a blob adopted by the kernel (`loadBlobIntoSlab`, the kernel's adopt row)
    reads back byte-identical (`readBlockBytes`), for a 1 KB deterministic payload, the empty payload and a 1-byte one.
    A blob is a block's wire form (eve's doc/network-atoms/WIRE.md §7): each payload travels as a string VALUE blob
-   (vs.net.walk/string-blob), which the kernel rebuilds as that string. VSv1 contract: test/vs/net/blob_io_test.vs
+   (vs.base.net.walk/string-blob), which the kernel rebuilds as that string. VSv1 contract: test/vs/net/blob_io_test.vs
    @ 1b37d45e (its injected slab platform is gone: the kernel's rows are the one form, IMPL-PLAN.md §4.4)."
   (:require [clojure.test :refer [deftest testing is]]
-            [vs.net.blob-io :as b]
+            [vs.net.blobs :as b]
             [vs.base.net.bytes :as bytes]
-            [vs.net.walk :as walk]
+            [vs.net.blobs :as walk]
             [tl-fixtures :as fx]))
 
 (deftest tl-01b-blob-upload-download-roundtrip

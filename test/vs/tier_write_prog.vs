@@ -10,7 +10,7 @@
 ;;        built value's>` (seal equality: equal content seals equal however it was built)
 ;;   w0 and w1 also print `digest <hex>`: the root digest of the value they write, before writing (the client's)
 (ns tier-write-prog
-  (:require [vs.tier :as tier]
+  (:require [vs.base.net.pages :as tier]
             [vs.merkle :as vm]
             [vs.base.net.bytes :as bytes]
             [vs.crypto :as crypto]

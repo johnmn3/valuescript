@@ -1,5 +1,5 @@
-(ns vs.net.coordinator
-  "vs.net.coordinator — client of the network atom's broker wire protocol (L14 C1/C2; eve's doc/network-atoms/WIRE.md).
+(ns vs.base.net.wire
+  "vs.base.net.wire (was vs.net.coordinator; the base — a program names vs.net.wire, the facade over eve.net.wire that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L8) — vs.net.coordinator — client of the network atom's broker wire protocol (L14 C1/C2; eve's doc/network-atoms/WIRE.md).
    Talks to the broker for atom lifecycle, root pointer CAS, reader leases and credential refresh. Small JSON only by design:
    blobs ride presigned object-store URLs (vs.net.blob-io), never this wire.
 

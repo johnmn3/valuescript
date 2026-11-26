@@ -4,7 +4,7 @@
    0621c9989:src/vs/net/remote_atom.js:170-245's layout, written by hand here, never read back from the codec."
   (:require [clojure.test :refer [deftest testing is]]
             [vs.base.net.bytes :as bytes]
-            [vs.net.snapshot :as snap]))
+            [vs.base.net.snapshot :as snap]))
 
 (defn- ints [s] (bytes/ints s))
 

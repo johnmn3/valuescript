@@ -5,7 +5,7 @@
    read Bloom (rt-read-tracking!) marking a lookup's node by the same rule."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.base.net.bytes :as bytes]
-            [vs.net.graft :as graft]))
+            [vs.base.net.graft :as graft]))
 
 (defn- sha [label] (bytes/hex (vs.core/rt-crypto-sha256 (str label))))
 
