@@ -2,7 +2,7 @@
 # file by file (git blob ids). A file whose bytes differ is a local edit (vendor.py status / contribute).
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
-commit dbe4e4f151f31c064b12939e45d62f11e898861c
+commit 787d5fd176f5e244628dda71dbdb9fc8addce925
 version 0.9.3.2
 d2a45fad298e186142ee670cc6f378242ee789af LICENSE
 fe9f681755ddc0cac3ecac5730aafe5f5f872a20 NOTICE
@@ -90,7 +90,7 @@ e410b07b6217c3f281e2f4b0790cf77f59aaffd9 src/eve/deftype_proto/alloc.cljc
 71fd4cd05c5ba57a410f13f26fe689fcce11ea83 src/eve/deftype_proto/vocab.cljc
 58811e5ca61b6fad4b532096f5f35acbff64b100 src/eve/digest.cljc
 50fe7cd14f800ecc432e606e78cd06eb0ff08069 src/eve/dom/codec.cljc
-ca3cd82f1a4b0a3bc0fde0deb7a54ef855fdb747 src/eve/dom/core.cljc
+f5ff9d3c670afd36153cb2952bd51f46d5cb553c src/eve/dom/core.cljc
 3643bb4dd8741e735343745fa756fd073c688397 src/eve/edn.cljc
 6d8d577b826bc06137350eb4061529cb6219df5d src/eve/fast_proto.cljc
 25dbb3e75fea5a4cca2ee4f68fd08cf38872a56d src/eve/flat.cljc
