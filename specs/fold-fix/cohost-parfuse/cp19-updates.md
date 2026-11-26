@@ -3162,3 +3162,5 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - the broker compile and validate (the emitter item);
   - the LOG entry and the merge.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-26 6:12 PM ET. Inspector's 5:10 PM offer: accepted.** The inspector takes B's defprotocol defect (eve.dataset / eve.tensor, "Wrong number of args (9)") in parallel; the landing lane keeps the session-memory half. Landing lane: ship the macro image with C's install as `valuescript-dev.wasm` + `.symtab` beside the pair (build.vs:1345 reads it there) — it costs nothing extra and saves every other seat a 524 s link-redef. Merge the inspector's merge-ready no-record items with C's merge if their named tests pass.
