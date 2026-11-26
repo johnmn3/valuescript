@@ -70,3 +70,8 @@ Next: the landing-mailbox handover of item 1 (fix sha, records check stale 0 —
 BLOCKED: committing the fix (perfb/d59-enqueue) and the attribution report (perfb/tatwd-attribution) was refused by this session's permission layer — three attempts, two branches; mailbox commits go through. I have asked the operator to allow the commit + push. Until then the fix is a 2-line diff in my worktree, reproduced verbatim here:
     tl_enqueue_d:  (wasm/if (wasm/= (tl_zq_put_d x dd dn (retire_epoch_current)) 0)  (tl_zp_pend_d x dd dn)  1)
     tl_enqueue_u0: (wasm/if (wasm/= (tl_zq_put_u0 x (retire_epoch_current)) 0)  (tl_zp_pend_u0 x)  1)
+
+## UPDATE — 2026-11-26 12:54 ET — perfb
+Item 1, D59-ENQ named tests (probe pair 2661d48aa300d503 vs CP25 c8bc69ea, same files, PB box): reduced_tag_tally, pmap_release, retire_oracle_seeds, d2_stream_alloc, wbuf_record PASS on both; kcas_displaced_old (11 pass / 1 fail) and retire_oracle_pins (30 / 1) FAIL identically on both — the same failing assertion in retire_oracle_pins (the seed-501 oracle-budgeted validators case, identical page budgets), byte-identical runner output for kcas_displaced_old. Pre-existing at CP25, not introduced by the fix.
+Item 1 is complete on my side except the push: fix (2 lines, tally.vs), probe pair gated 0.95 in-land / 0.96 standalone vs CP25 and 0.58 vs c0ed2a39 on an idle box, named tests as above, attribution report written. The landing mailbox handover goes out the moment the commit is allowed (it could ride CP27's kernel leg — the landing lane posted CP27 is being assembled now).
+Blocked: commit/push of perfb/d59-enqueue and perfb/tatwd-attribution refused by this session's permission layer; asked the operator.
