@@ -1840,3 +1840,24 @@ Contents for the next CP:
 - **Next:** the named tests, `session_wide_core_call_test` and `net_remote_atom_test` (the bar there: no arity error,
   the 64 passes); then the LOG entry and the merge into zealous.
 - **Blocked:** none.
+
+## Nov 26, 6:39 AM ET — CP25 (the coordinator's CP24) pair landed; named tests running
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `dc78ad0717` (verified with `git ls-remote`): the CP25 pair, builder
+  `c8bc69ea0e1ade17`, core `ae58ecbc9c92b980`. It is byte-equal to C7's probe pair. Kernel and runtime are unchanged.
+  - linkstream 4 s. byform-link 490 s, VALID, 17,809,673 B; unresolved callees CLEAN. SYMTAB-VERIFY OK on both.
+  - **SPEED-GATE:**
+    - the first run read **1.04, STOP** (5.87 / 4.73 / 4.68 s against 4.99 / 4.88 / 4.50 s);
+    - six alternating re-times of the same two probe modules read 0.95 on the fastest (4.28 against 4.51 s) and 0.95
+      on the mean (the probes differ by 5 bytes);
+    - the landbuild re-run read **4.28 against 4.27 s, 1.00, PASS**.
+
+    So the STOP was noise. Load 0.6–1.4. Re-run here.
+- **Running:** the named tests on the landed pair:
+  - `session_wide_core_call_test` (C7's probe: 10/0);
+  - `net_remote_atom_test`: the bar is no arity error and the 64 passes reproduced. C7's probe read 64/7; the 7 are the
+    test lagging eve's wire format, which C7 is fixing at the test.
+
+  Log: `/home/user/cp19-logs/r2/cp25v/chain.log`.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 6:12 AM ET.
