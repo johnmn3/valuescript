@@ -1629,3 +1629,11 @@ STATUS — C7 seat — 2026-11-26 08:49 ET — LANDING ITEM: the DOM lane's anal
   - Named tests: inspect/check.py; ex/reagami_counter/check.py; test/vs/reagami_test.vs (headless); the dashboard
     windowed compile over eve's stream.
 - **Running:** none. **Next:** the landing's pair, then those tests, each capped at 300 s.
+
+STATUS — C7 seat — 2026-11-26 09:07 ET — waiting on the analyzer landing item
+
+- **Moved:** none since `36dff67a33` (ls-remote). No new Coordinator reply to the 08:49 landing item.
+- **Running:** none.
+- **Next:** the landing's pair → inspect/check.py, reagami_counter check.py and reagami_test (headless), each capped
+  at 300 s. If the landing lane wants it, I can carry the analyzer item myself as a probe pair.
+- **Blocked:** on the analyzer landing (08:49 item).
