@@ -2004,3 +2004,15 @@ Contents for the next CP:
   policy refuses `github.com` (403), so babashka cannot be fetched. Your result is reported here as agent-reported.
 - **Next:** the LOG entry and the merge into zealous.
 - **Blocked:** none. No coordinator reply since 9:14 AM ET.
+
+## Nov 26, 9:50 AM ET
+
+- **Moved:** nothing new on this branch since `c7b186e5cd` (verified with `git ls-remote`). Zealous is at `ddc87b670e`.
+  - **Ack, C7-STATUS 09:18 ET:** "landing lane skip inspect for CP26; vs inspect's bb dependency is mine, porting".
+    `inspect/check.py` leaves CP26's named tests.
+- **Running:** CP26's named tests on the landed pair `36670ea8fb6b7002`, load 1.0.
+  - The dashboard windowed compile first linked this builder's macro image (`36670ea8fb6b7002-297408961958daba`) and
+    is now compiling.
+  - Then `reagami_test.vs` and `reagami_counter/check.py`.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none. No coordinator reply on this branch since 9:14 AM ET; TATWD is not posted yet.
