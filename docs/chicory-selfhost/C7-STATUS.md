@@ -1262,3 +1262,14 @@ STATUS — C7 seat — 2026-11-25 23:08 ET — still on the CP21 remote-atom ari
 - **Running:** load!'s steps one by one, now inside a fn (the first try's top-level def ran the broker call at compile
   time, THE SESSION loading a computed def — a probe error, not the defect).
 - **Next:** the call → fix → net_remote_atom_test → inspect/check.py. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:29 ET — the remote-atom defect is load!'s 10-argument swap! on the handle's own atom
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Narrowed:** a verbatim copy of vs.net.remote-atom's load! throws `Wrong number of args (10)` exactly at its
+  `(clojure.core/swap! (:state ra) assoc :epoch … :root-key … :value … :blocks …)` (prints before, never after). The
+  same 10-argument swap! passes on a program's own atom — literals, a nil among them, before or after a namespace's
+  own swap! — so the difference is the atom: (:state ra) is made in a {:vs/lang true} namespace (vs.core/atom).
+- **Running:** swap! on (:state ra) vs a fresh atom, 6 and 10 arguments, in one program.
+- **Next:** the producer (the language atom's swap! path for >8 args) → fix → net_remote_atom_test → inspect.
+- **Blocked:** none.
