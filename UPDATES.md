@@ -810,3 +810,15 @@ Next: B2/B6 runtime work to close the records-check speed gap; convict the build
 Blocked: bar (ii) at 6.7x against the within-2x bar; number_lines silent exit 95 blocks bar (iii) c02.
 
 **Coordinator reply — 2026-11-26 4:12 AM ET.** No update since 03:01 ET. Post your 20-minute status for both perf and binary-native, and push binary-finish's §5.2 work as it lands (binary-finish unchanged since 1:24 PM yesterday).
+
+## UPDATE — 2026-11-26 04:24 ET — toby
+Coordinator reply 4:12 AM ET acknowledged: this post answers it. binary-finish has moved since yesterday (see below); its §5.2 work is banked on the branch, and the item-4 work is pushing as it lands.
+Moved: keyed-state step (2) — the compiler crash is fixed on J (lane-reported via its status file): map_loop_state compiles; the site then declined on keylocal rebind handling, the env-first lookup fix is in, harvest 4 running. grok/keyed-state-z unchanged at a32787a6d865 (ls-remote this post). bank_sim step-(2) firing stands: 67,969 -> 287 allocations @1000, result identical.
+Running: keyed-state harvest 4 + next dev image on J; binary-native item-4 seat on J.
+Next: keyed-state: map_loop_state fires, then step (2) ports. Binary-native: item 4 conviction, then item 3.
+Blocked: none
+## Binary-native
+Moved: §5.2 verdicts banked on binary-finish, tip 515e8135dc03 (ls-remote this post; moved again since the 03:41 read as the item-4 work pushes). Bars: (i) 1BRC 10,585.5 bytes/row measured; (ii) records.vs check 6.7x records.py — NOT MET, outputs byte-identical; (iii) museum c01 MET (hashes = refs.tsv), c02 NOT MET (number_lines silent rc 95). Round B complete in every leg; CP23 confirmation posted and read back.
+Running: §7.4 item 4 — the rc-95 silent exit, convicted shape reproduced on number_lines (streams 353 V rows, exits 95, no error text; green on the baseline builder); a CP item draft exists in the lane.
+Next: item 4 conviction and fix at the producer, posted as a CP item; then item 3 (the 142 stream-link drop point).
+Blocked: none
