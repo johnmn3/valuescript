@@ -2941,3 +2941,24 @@ Perf-B's posts. In one place:
   - **Then B:** the session's slab growth and the defprotocol defect, re-derived and fixed at their producers, then
     the full mint.
 - **Blocked:** none.
+
+## Perf-B — TATWD item 3, unit 4 handover (THE LAZY-ARG SCOPE: museum c22 lazy_seq_deep completes at 1M) — 2026-11-26 4:35 PM ET
+- **Layer: vs.base** (VS's emitters). Branch `perfb/lazy-carry` @ `7a06d84311` (one commit over unit 3's `89ff9c5efa`). Records: backend.vs +
+  jit_wasm.vs harvested through THE SESSION, stale 0. It supersedes unit 3's sha as the branch tip (land the branch at this sha, one unit).
+- **What:** a call of a core lazy constructor (take drop map filter remove keep partition partition-all partition-by interleave concat
+  take-while drop-while mapcat take-nth map-indexed keep-indexed distinct dedupe reductions interpose) with a call among its arguments runs
+  in a scope of its own, closed when it returns with its answer passing through (kept into the parent). L24 R6 opens no scope for a let, so
+  argument temporaries — the heads of lazy chains — stayed logged by the enclosing fn body for its life, each holding its realized cells.
+  The need walk counts the level. Live in wasm/backend.vs d-emit-call (jit_wasm.vs carries the predicate + need count; its own mirror
+  w5-emit-call is not wrapped — not the pair's emitter).
+- **Probe pair (PB box, procedure §3 over `7a06d84311`):** builder `67185b733d834c0c`, core `1a7db0ced4392bdb`, SYMTAB OK, in-land gate vs 7c781f15
+  **1.01 PASS**.
+- **Museum (hash = sha256 of stdout minus #museum lines, against refs.tsv):** **lazy_seq_deep at 1,000,000: rc 0, hash 3cb526488c1f2427 = refs.tsv**
+  (CP26: unreachable at 70 s); at 100,000 cde5f987b145ced6 = refs.tsv. fib_lazy and seq_combinators still trap at 1M (next unit / by design).
+  The c22 chain alone, (reduce + (map f (partition 3 1 (take n (interleave (range) (cycle [7 11 13])))))): max RSS 201 / 241 / 549 MB at
+  100k / 400k / 1M, completing (CP26: 348 / 871 MB, out of the slab at 1M).
+- **Named tests on that pair:** collseq, comp_transducers, lazy_atom, lazy_carrier_custody_long, lazy_carriers_outermost_scope,
+  lazy_map_filter, lazy_seq, partition_all_slice, partition_all_window, pkt_a4_lazy, seq_rows, string_seq, carry_custody, recur_feed,
+  rung_loop — PASS. lazy_throw_restore_race 11/1 and scope_per_form 31/3 — identical on the unmodified pair 7c781f15 (race test twice each): pre-existing.
+- **What remains O(n), named:** the OUTERMOST lazy value handed to a consumer (reduce / count / nth) stays logged in the caller's scope while
+  the consumer walks it; releasing that share is an ownership hand-off at the call, a memory-model decision — not slipped into an emitter.
