@@ -2,30 +2,32 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-uni-mcN
 source src/vs/wasm/backend.vs
 span sha256:cbbda8ef571ccf1c3c4bdb096c5fa1d4bfe620f4a38b96dd84b9979ac828173a 469
-module fn fn.wasm sha256:f5372be53c4d6bea144cd90c6aa510a5a2af44e928924e547c15fa6e5bdc97ff 1289 kind=1
+module fn fn.wasm sha256:5032f68f9757e5985bff9a6105b4ee6f5dc4034aa5ce3035a28d8b6c3a63a24f 1292 kind=1
 module clo-c070afeda2744915 clo-c070afeda2744915.wasm sha256:3246f45531e8b9ff0a16e8c7bc6dcf7690a26b5fb7691ad411dac330f2c9750b 361 kind=1 cid=clo-c070afeda2744915 capc=1 argc=1
-leaf fn 0 "vs.jit-wasm/ir-interop-target"
-leaf fn 1 "vs.wasm.backend/d-host-operand-c"
-leaf fn 2 "vs.compiler-utils/form-nth"
-leaf fn 3 "vs.jit-wasm/uni-mcn-fi"
-leaf fn 4 "vs.jit-wasm/uni-mcn-gname-off"
-leaf fn 5 "vs.jit-wasm/uni-mcn-elempos"
-leaf fn 6 "vs.jit-wasm/uni-mcn-ncaps"
-leaf fn 7 "clo-c070afeda2744915"
-leaf fn 8 "vs.jit-wasm/wu-fi-vc"
-leaf fn 9 "vs.compiler-utils/dsl-list0"
-leaf fn 10 "vs.wasm.backend/callee"
-leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "vs.jit-wasm/wu-fi-vj"
-leaf fn 13 "vs.compiler-utils/dsl-list2"
-leaf fn 14 "vs.compiler-utils/dsl-list4"
-leaf fn 15 "vs.wasm.backend/host-type"
-leaf fn 16 "lookup-value"
-leaf fn 17 "vs.compiler-utils/pair"
+leaf fn 0 "target"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 4 "vs.jit-wasm/uni-mcn-fi"
+leaf fn 5 "vs.jit-wasm/uni-mcn-gname-off"
+leaf fn 6 "vs.jit-wasm/uni-mcn-elempos"
+leaf fn 7 "vs.jit-wasm/uni-mcn-ncaps"
+leaf fn 8 "clo-c070afeda2744915"
+leaf fn 9 "vs.jit-wasm/wu-fi-vc"
+leaf fn 10 "vs.compiler-utils/dsl-list0"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "vs.jit-wasm/wu-fi-vj"
+leaf fn 14 "vs.compiler-utils/dsl-list2"
+leaf fn 15 "vs.compiler-utils/dsl-list4"
+leaf fn 16 "vs.wasm.backend/host-type"
+leaf fn 17 "lookup-value"
+leaf fn 18 "vs.compiler-utils/pair"
 leaf clo-c070afeda2744915 0 "vs.jit-wasm/uni-mcn-cap-node"
+inline vs.jit-wasm/ir-interop-target
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.jit-wasm/w5-idoor-size-kids
+source src/vs/jit_wasm.vs
+span sha256:339cebdf8d4a370d6e807126f26ff01a2197ce10e0c03131dff84f3593a5dd0d 780
+module fn fn.wasm sha256:517712d5166fbe95e82616dc604bfa389a8ca2c63117fbf448b6a83500cabf78 2357 kind=1
+leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 1 "less-than"
+leaf fn 2 "greater-or-equal"
+leaf fn 3 "vs.jit-wasm/w7i-node-ref"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/w5-idoor-size"
+leaf fn 6 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 7 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 8 "vs.jit-wasm/ir-count"
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

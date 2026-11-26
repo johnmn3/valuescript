@@ -2,164 +2,160 @@
 vs-pos 1 relative
 b0+13 2 3 12 3 22 vs.wasm.backend/cx-mb
 b0+23 2 3 3 40 51
-b0+25 2 4 16 4 38
-b0+52 2 4 5 40 50
-b0+54 2 6 14 6 24
-b0+66 2 6 9 6 95 and
-b0+158 2 6 25 6 50
-b0+166 2 6 9 6 95 and
-b0+258 2 6 55 6 76
-b0+264 2 6 51 6 94 or
-b0+359 2 6 77 6 93
-b0+365 2 6 51 6 94 or
-b0+366 2 6 9 6 95 and
-b0+460 2 5 7 40 49 cond
-b0+462 2 7 40 7 60
-b0+498 2 7 21 7 65 vs.wasm.backend/d-host-operand
-b0+514 2 7 11 8 66
-b0+516 2 8 45 8 58 vs.wasm.backend/ld32
-b0+640 2 8 22 8 59 vs.wasm.backend/slab-guard-form
-b0+1109 2 8 13 8 65
-b0+1118 2 5 7 40 49 cond
-b0+1119 2 9 14 9 24
-b0+1131 2 9 9 14 55 and
-b0+1225 2 10 15 10 49
-b0+1233 2 10 11 13 47 or
-b0+1331 2 11 13 11 49
-b0+1339 2 10 11 13 47 or
-b0+1437 2 12 13 12 44
-b0+1445 2 10 11 13 47 or
-b0+1540 2 13 13 13 46
-b0+1548 2 10 11 13 47 or
-b0+1551 2 9 9 14 55 and
-b0+1645 2 14 15 14 36
-b0+1651 2 14 11 14 54 or
-b0+1749 2 14 37 14 53
-b0+1755 2 14 11 14 54 or
-b0+1756 2 9 9 14 55 and
-b0+1852 2 5 7 40 49 cond
-b0+1854 2 15 40 15 60
-b0+1890 2 15 21 15 65 vs.wasm.backend/d-host-operand
-b0+1906 2 15 11 20 128
-b0+1909 2 16 25 16 59
-b0+2003 2 16 19 19 34 cond
-b0+2008 2 17 25 17 61
-b0+2102 2 16 19 19 34 cond
-b0+2107 2 18 25 18 56
-b0+2201 2 16 19 19 34 cond
-b0+2211 2 15 11 20 128
-b0+2214 2 20 88 20 108
-b0+2250 2 20 73 20 113 vs.wasm.backend/d-emit-idx
-b0+2649 2 20 51 20 117 vs.wasm.backend/elem-addr-form
-b0+2683 2 20 45 20 120 vs.wasm.backend/ld32
-b0+2809 2 20 22 20 121 vs.wasm.backend/slab-guard-form
-b0+3279 2 20 13 20 127
-b0+3288 2 5 7 40 49 cond
-b0+3289 2 21 14 21 24
-b0+3301 2 21 9 21 101 and
-b0+3395 2 21 25 21 56
-b0+3403 2 21 9 21 101 and
-b0+3497 2 21 61 21 82
-b0+3503 2 21 57 21 100 or
-b0+3601 2 21 83 21 99
-b0+3607 2 21 57 21 100 or
-b0+3608 2 21 9 21 101 and
-b0+3704 2 5 7 40 49 cond
-b0+3706 2 22 40 22 60
-b0+3742 2 22 21 22 65 vs.wasm.backend/d-host-operand
-b0+3758 2 22 11 24 107
-b0+3761 2 23 66 23 86
-b0+3797 2 23 51 23 91 vs.wasm.backend/d-emit-idx
-b0+4196 2 23 28 23 95 vs.wasm.backend/elem-addr-form
-b0+4229 2 23 22 23 98 vs.wasm.backend/ld32
-b0+4355 2 22 11 24 107
-b0+4358 2 24 67 24 80 vs.wasm.backend/ld32
-b0+4484 2 24 51 24 91 vs.wasm.backend/elem-addr-form
-b0+4517 2 24 45 24 94 vs.wasm.backend/ld32
-b0+4643 2 24 22 24 95 vs.wasm.backend/slab-guard-form
-b0+5113 2 24 13 24 106
-b0+5123 2 5 7 40 49 cond
-b0+5124 2 25 14 25 24
-b0+5136 2 25 9 25 102 and
-b0+5230 2 25 25 25 57
-b0+5238 2 25 9 25 102 and
-b0+5332 2 25 62 25 83
-b0+5338 2 25 58 25 101 or
-b0+5436 2 25 84 25 100
-b0+5442 2 25 58 25 101 or
-b0+5443 2 25 9 25 102 and
-b0+5539 2 5 7 40 49 cond
-b0+5541 2 26 40 26 60
-b0+5577 2 26 21 26 65 vs.wasm.backend/d-host-operand
-b0+5593 2 26 11 27 133
-b0+5596 2 27 89 27 109
-b0+5632 2 27 74 27 114 vs.wasm.backend/d-emit-idx
-b0+6031 2 27 51 27 117 vs.wasm.backend/elem-addr-form
-b0+6064 2 27 45 27 120 vs.wasm.backend/ld32
-b0+6190 2 27 22 27 121 vs.wasm.backend/slab-guard-form
-b0+6660 2 27 13 27 132
-b0+6670 2 5 7 40 49 cond
-b0+6671 2 28 14 28 24
-b0+6683 2 28 9 30 55 and
-b0+6777 2 29 15 29 39
-b0+6785 2 29 11 29 69 or
-b0+6883 2 29 40 29 68
-b0+6891 2 29 11 29 69 or
-b0+6892 2 28 9 30 55 and
-b0+6986 2 30 15 30 36
-b0+6992 2 30 11 30 54 or
-b0+7090 2 30 37 30 53
-b0+7096 2 30 11 30 54 or
-b0+7097 2 28 9 30 55 and
-b0+7193 2 5 7 40 49 cond
-b0+7195 2 31 40 31 60
-b0+7231 2 31 21 31 65 vs.wasm.backend/d-host-operand
-b0+7247 2 31 11 32 99
-b0+7250 2 32 59 32 83
-b0+7344 2 32 55 32 90
-b0+7352 2 32 45 32 91 vs.wasm.backend/ld32
-b0+7480 2 32 22 32 92 vs.wasm.backend/slab-guard-form
-b0+7950 2 32 13 32 98
-b0+7959 2 5 7 40 49 cond
-b0+7960 2 33 14 33 24
-b0+7972 2 33 9 33 91 and
-b0+8066 2 33 25 33 46
-b0+8074 2 33 9 33 91 and
-b0+8168 2 33 51 33 72
-b0+8174 2 33 47 33 90 or
-b0+8272 2 33 73 33 89
-b0+8278 2 33 47 33 90 or
-b0+8279 2 33 9 33 91 and
-b0+8375 2 5 7 40 49 cond
-b0+8377 2 34 40 34 60
-b0+8413 2 34 21 34 65 vs.wasm.backend/d-host-operand
-b0+8429 2 34 11 35 71
-b0+8432 2 35 45 35 58 vs.wasm.backend/ld32
-b0+8558 2 35 22 35 59 vs.wasm.backend/slab-guard-form
-b0+9028 2 35 13 35 70
-b0+9038 2 5 7 40 49 cond
-b0+9039 2 36 14 36 24
-b0+9051 2 36 9 36 97 and
-b0+9145 2 36 25 36 52
-b0+9153 2 36 9 36 97 and
-b0+9247 2 36 57 36 78
-b0+9253 2 36 53 36 96 or
-b0+9351 2 36 79 36 95
-b0+9357 2 36 53 36 96 or
-b0+9358 2 36 9 36 97 and
-b0+9454 2 5 7 40 49 cond
-b0+9456 2 37 40 37 60
-b0+9492 2 37 21 37 65 vs.wasm.backend/d-host-operand
-b0+9508 2 37 11 38 143
-b0+9511 2 38 67 38 80 vs.wasm.backend/ld32
-b0+9637 2 38 51 38 127 vs.wasm.backend/elem-addr-form
-b0+9639 2 38 99 38 119
-b0+9675 2 38 84 38 124 vs.wasm.backend/d-emit-idx
-b0+10074 2 38 51 38 127 vs.wasm.backend/elem-addr-form
-b0+10106 2 38 45 38 130 vs.wasm.backend/ld32
-b0+10232 2 38 22 38 131 vs.wasm.backend/slab-guard-form
-b0+10702 2 38 13 38 142
-b0+10712 2 5 7 40 49 cond
-b0+10713 2 40 11 40 48
-b0+10727 2 5 7 40 49 cond
-b0+10734 0 0 0 0 0
+b0+25 2 4 16 4 38 vs.jit-wasm/ir-call-argc
+b0+196 2 4 5 40 50
+b0+198 2 6 14 6 24
+b0+208 2 6 9 6 95 and
+b0+300 2 6 25 6 50
+b0+308 2 6 9 6 95 and
+b0+400 2 6 55 6 76
+b0+406 2 6 51 6 94 or
+b0+501 2 6 77 6 93
+b0+507 2 6 51 6 94 or
+b0+508 2 6 9 6 95 and
+b0+602 2 5 7 40 49 cond
+b0+604 2 7 40 7 60 vs.jit-wasm/call-arg
+b0+649 2 7 21 7 65 vs.wasm.backend/d-host-operand
+b0+665 2 7 11 8 66
+b0+668 2 8 45 8 58 vs.wasm.backend/ld32
+b0+794 2 8 22 8 59 vs.wasm.backend/slab-guard-form
+b0+1264 2 8 13 8 65
+b0+1273 2 5 7 40 49 cond
+b0+1274 2 9 14 9 24
+b0+1284 2 9 9 14 55 and
+b0+1378 2 10 15 10 49
+b0+1386 2 10 11 13 47 or
+b0+1484 2 11 13 11 49
+b0+1492 2 10 11 13 47 or
+b0+1590 2 12 13 12 44
+b0+1598 2 10 11 13 47 or
+b0+1693 2 13 13 13 46
+b0+1701 2 10 11 13 47 or
+b0+1704 2 9 9 14 55 and
+b0+1798 2 14 15 14 36
+b0+1804 2 14 11 14 54 or
+b0+1902 2 14 37 14 53
+b0+1908 2 14 11 14 54 or
+b0+1909 2 9 9 14 55 and
+b0+2005 2 5 7 40 49 cond
+b0+2007 2 15 40 15 60 vs.jit-wasm/call-arg
+b0+2052 2 15 21 15 65 vs.wasm.backend/d-host-operand
+b0+2068 2 15 11 20 128
+b0+2071 2 16 25 16 59
+b0+2165 2 16 19 19 34 cond
+b0+2170 2 17 25 17 61
+b0+2264 2 16 19 19 34 cond
+b0+2269 2 18 25 18 56
+b0+2363 2 16 19 19 34 cond
+b0+2373 2 15 11 20 128
+b0+2376 2 20 88 20 108 vs.jit-wasm/call-arg
+b0+2421 2 20 73 20 113 vs.wasm.backend/d-emit-idx
+b0+2820 2 20 51 20 117 vs.wasm.backend/elem-addr-form
+b0+2854 2 20 45 20 120 vs.wasm.backend/ld32
+b0+2980 2 20 22 20 121 vs.wasm.backend/slab-guard-form
+b0+3450 2 20 13 20 127
+b0+3459 2 5 7 40 49 cond
+b0+3460 2 21 14 21 24
+b0+3470 2 21 9 21 101 and
+b0+3564 2 21 25 21 56
+b0+3572 2 21 9 21 101 and
+b0+3666 2 21 61 21 82
+b0+3672 2 21 57 21 100 or
+b0+3770 2 21 83 21 99
+b0+3776 2 21 57 21 100 or
+b0+3777 2 21 9 21 101 and
+b0+3873 2 5 7 40 49 cond
+b0+3875 2 22 40 22 60 vs.jit-wasm/call-arg
+b0+3920 2 22 21 22 65 vs.wasm.backend/d-host-operand
+b0+3936 2 22 11 24 107
+b0+3939 2 23 66 23 86 vs.jit-wasm/call-arg
+b0+3984 2 23 51 23 91 vs.wasm.backend/d-emit-idx
+b0+4383 2 23 28 23 95 vs.wasm.backend/elem-addr-form
+b0+4416 2 23 22 23 98 vs.wasm.backend/ld32
+b0+4542 2 22 11 24 107
+b0+4545 2 24 67 24 80 vs.wasm.backend/ld32
+b0+4671 2 24 51 24 91 vs.wasm.backend/elem-addr-form
+b0+4704 2 24 45 24 94 vs.wasm.backend/ld32
+b0+4830 2 24 22 24 95 vs.wasm.backend/slab-guard-form
+b0+5300 2 24 13 24 106
+b0+5310 2 5 7 40 49 cond
+b0+5311 2 25 14 25 24
+b0+5321 2 25 9 25 102 and
+b0+5415 2 25 25 25 57
+b0+5423 2 25 9 25 102 and
+b0+5517 2 25 62 25 83
+b0+5523 2 25 58 25 101 or
+b0+5621 2 25 84 25 100
+b0+5627 2 25 58 25 101 or
+b0+5628 2 25 9 25 102 and
+b0+5724 2 5 7 40 49 cond
+b0+5726 2 26 40 26 60 vs.jit-wasm/call-arg
+b0+5771 2 26 21 26 65 vs.wasm.backend/d-host-operand
+b0+5787 2 26 11 27 133
+b0+5790 2 27 89 27 109 vs.jit-wasm/call-arg
+b0+5835 2 27 74 27 114 vs.wasm.backend/d-emit-idx
+b0+6234 2 27 51 27 117 vs.wasm.backend/elem-addr-form
+b0+6267 2 27 45 27 120 vs.wasm.backend/ld32
+b0+6393 2 27 22 27 121 vs.wasm.backend/slab-guard-form
+b0+6863 2 27 13 27 132
+b0+6873 2 5 7 40 49 cond
+b0+6874 2 28 14 28 24
+b0+6884 2 28 9 30 55 and
+b0+6978 2 29 15 29 39
+b0+6986 2 29 11 29 69 or
+b0+7084 2 29 40 29 68
+b0+7092 2 29 11 29 69 or
+b0+7093 2 28 9 30 55 and
+b0+7187 2 30 15 30 36
+b0+7193 2 30 11 30 54 or
+b0+7291 2 30 37 30 53
+b0+7297 2 30 11 30 54 or
+b0+7298 2 28 9 30 55 and
+b0+7394 2 5 7 40 49 cond
+b0+7396 2 31 40 31 60 vs.jit-wasm/call-arg
+b0+7441 2 31 21 31 65 vs.wasm.backend/d-host-operand
+b0+7457 2 31 11 32 99
+b0+7460 2 32 59 32 83
+b0+7554 2 32 55 32 90
+b0+7562 2 32 45 32 91 vs.wasm.backend/ld32
+b0+7690 2 32 22 32 92 vs.wasm.backend/slab-guard-form
+b0+8160 2 32 13 32 98
+b0+8169 2 5 7 40 49 cond
+b0+8170 2 33 14 33 24
+b0+8180 2 33 9 33 91 and
+b0+8274 2 33 25 33 46
+b0+8282 2 33 9 33 91 and
+b0+8376 2 33 51 33 72
+b0+8382 2 33 47 33 90 or
+b0+8487 2 33 9 33 91 and
+b0+8583 2 5 7 40 49 cond
+b0+8585 2 34 40 34 60 vs.jit-wasm/call-arg
+b0+8630 2 34 21 34 65 vs.wasm.backend/d-host-operand
+b0+8646 2 34 11 35 71
+b0+8649 2 35 45 35 58 vs.wasm.backend/ld32
+b0+8775 2 35 22 35 59 vs.wasm.backend/slab-guard-form
+b0+9245 2 35 13 35 70
+b0+9255 2 5 7 40 49 cond
+b0+9256 2 36 14 36 24
+b0+9266 2 36 9 36 97 and
+b0+9462 2 36 57 36 78
+b0+9468 2 36 53 36 96 or
+b0+9566 2 36 79 36 95
+b0+9572 2 36 53 36 96 or
+b0+9573 2 36 9 36 97 and
+b0+9669 2 5 7 40 49 cond
+b0+9671 2 37 40 37 60 vs.jit-wasm/call-arg
+b0+9716 2 37 21 37 65 vs.wasm.backend/d-host-operand
+b0+9734 2 37 11 38 143
+b0+9737 2 38 67 38 80 vs.wasm.backend/ld32
+b0+9863 2 38 51 38 127 vs.wasm.backend/elem-addr-form
+b0+9866 2 38 99 38 119 vs.jit-wasm/call-arg
+b0+9911 2 38 84 38 124 vs.wasm.backend/d-emit-idx
+b0+10316 2 38 51 38 127 vs.wasm.backend/elem-addr-form
+b0+10351 2 38 45 38 130 vs.wasm.backend/ld32
+b0+10480 2 38 22 38 131 vs.wasm.backend/slab-guard-form
+b0+10958 2 38 13 38 142
+b0+10968 2 5 7 40 49 cond
+b0+10969 2 40 11 40 48
+b0+10983 2 5 7 40 49 cond
+b0+10990 0 0 0 0 0
