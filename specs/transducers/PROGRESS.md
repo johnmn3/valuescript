@@ -1,5 +1,57 @@
 # Transducers lane — PROGRESS
 
+## OPERATOR RULING 2026-11-26 ~09:29 ET — TWO PROFILES, BOTH MAINTAINED
+
+John: "Support both profiles, and maintain parallel branches of both,
+and maintain both, because we wont know if its a good decision until
+much later, downstream decisions. And we may end up marrying the two
+methods together later, into one method that leverages both methods."
+
+- Profile A — ANALYZER: branch grok/transducers-z (this branch). The
+  F1/F6 recognition stack as it lives in the tree.
+- Profile B — REWRITE: branch grok/transducers-rewrite-z, cut from the
+  same integration pin (acc4968589d0). The injest/VSv1 auto-par-fuse
+  shape as a first-class implementation in the current tree.
+- Maintenance law: both branches stay current against the integration
+  tip (merge forward, sources only, records re-derived); both keep
+  passing the same proofs; neither is deprecated, parked, or
+  second-class. When one profile gains a capability, PROGRESS notes
+  the other profiles equivalent or that it has none yet.
+- The step-1 verdict stands as a MEASUREMENT (c01: profiles tie;
+  injest spelling +1.00/unit, definitional). It no longer stands as a
+  decision: "no VSv1 port justified by c01" is SUPERSEDED as a gate.
+  The rewrite profile is built and maintained regardless of the
+  anchor result; the decision is deferred to downstream evidence.
+
+## THE MARRIAGE SEAM — standing note for both profiles
+
+The canonical form `(rt-reduce CTX SRC XF RF INIT)` is the shared
+target: profile A recognizes source and emits it; profile B rewrites
+source into it. Profile Bs output must stay in exactly that form so a
+later merger is a composition, not a translation.
+
+Seam findings (banked 2026-11-26):
+- SEAM-1 (partial, mid-thread): the seam HOLDS at fold terminals —
+  VSv1s phase-4b transduce-direct emits `(transduce (comp ...) f init
+  coll)`, and the current trees macro layer builds exactly that
+  spelling as the canonical form (macros.vs:1468). It does NOT hold
+  mid-thread: VSv1 flushes a run with no fold terminal to
+  `(sequence (comp ...) coll)` — the xv view, not the canonical form.
+  A later fold over that view reaches the canonical form only if the
+  analyzer recognizes the site. Recorded as the seam s known gap.
+- SEAM-2 (the lineage is already partly married): the current tree
+  contains the rewrite machinery (macros.vs transducify-thread :2685,
+  transducify-auto-par :2860, x>/x>>, =>/=>>, auto>>/auto>, the
+  auto-walk) AND runs the walk by default over program namespaces
+  (analyzer.vs:4371ff; opt-out ^{:vs/auto-walk false}), with the
+  analyzer s F1 normaliser claiming reduce-shaped ->> chains BEFORE
+  the walk (the U2.2 HOOK retarget, macros.vs:2898ff). The parallel
+  shapes (auto-par>>) were deleted in this lineage (CF-D5). So the
+  two profiles are not two trees today — they are two routes through
+  one tree, divided by the F1 claim. Profile Bs distinct build
+  surface is the definitional route standing on its own for
+  fold-shaped chains (see Profile B section).
+
 Branch grok/transducers-z, cut from the integration tip below. Owner:
 transducers seat (successor, 2026-11-26). Landings go through stream 1's
 landing lane; this lane builds no pairs and never touches main.
@@ -286,3 +338,176 @@ belongs in the plan. If B1 is materially below A1 on either shape, price
 the differential and name the build it justifies. A1 vs A0 prices what
 the analyzer already does for the written spelling; B0 vs B1 tests
 whether Bs cost is definitional (step 1 found it was, on c01).
+
+## Step 2 — RESULTS + VERDICT, banked 2026-11-26 (profile A branch; protocol = step 1)
+
+Provenance: builder c8bc69ea0e1ade17 (tdz tree at acc4968589d0),
+`bin/vs run` w=1, staging /home/john/j/tdz/h2h/work2 on J. Every arms
+hash equals refs.tsv at both sizes, both shapes. Allocations/unit
+(primary); ns/unit with load1 as information in the run summaries.
+
+Shape 1 — c07 map_filter_sum computation (range source; s=100000,
+m=1000000; refs 47c18db64f5c87c8 / f7e2dfcc2156d8e1):
+| arm | spelling | posture | @s | @m |
+|---|---|---|---|---|
+| A0 | as written | VS_F6=0 | 8.46 | 8.58 |
+| A1 | as written | F6 on | 12.42 | 14.22 |
+| Adef | as written | VS_F6 unset | — | 14.22 |
+| B0 | transduce | VS_F6=0 | 4.38 | 4.46 |
+| B1 | transduce | F6 on | 4.38 | 4.46 |
+| C1 | sequence + reduce | F6 on | 4.38 | 4.46 |
+
+Shape 2 — c20 iterate_chain computation (infinite iterate source;
+s=20000, m=200000; refs 0290a96263fea33b / 0ab1a21c04e57547):
+| arm | spelling | posture | @s | @m |
+|---|---|---|---|---|
+| A0 | as written | VS_F6=0 | 62.77 | 61.79 |
+| A1 | as written | F6 on | 145.22 | 146.82 |
+| Adef | as written | VS_F6 unset | — | 146.82 |
+| B0 | transduce | VS_F6=0 | 20.16 | 19.84 |
+| B1 | transduce | F6 on | 20.16 | 19.84 |
+| C1 | sequence + reduce | F6 on | 62.77 | 61.79 |
+
+Guards: A0R digit-identical to A0 at m on both shapes (8,577,442;
+12,358,697). Adef = A1 (digit-identical on itc; Delta 10 in 14.2M on
+mfs) — explicit VS_F6=1 is the default posture. B0 vs B1 differ by
+<=4 allocations in millions on both shapes — Bs price is definitional,
+independent of the analyzer, as on c01.
+
+Discriminator arms (the walk): A0W/A1W = the museum files with
+^{:vs/auto-walk false} on the ns form, @m. mfs A0W 8,577,442 =
+A0 digit-identical; A1W 14,217,681 ~ A1. itc A0W 12,358,697 = A0
+digit-identical; A1W 29,363,289 = A1 digit-identical. The auto-walk
+contributes nothing measurable on these files; the whole A1-A0
+differential is the F6 route s own cost. (Whether the walk does not
+reach bin/vs run programs or its rewrite is allocation-identical here
+is not distinguished by this arm; either way it carries none of the
+differential.)
+
+### Verdict
+
+1. **Definitional fusion wins decisively where traversal allocates**
+   — the case step 1 left open, and the opposite of the c01 anchor.
+   The transduce spelling beats the as-written spelling under every
+   posture: vs A0 by 1.9x (mfs) and 3.1x (itc); vs the default A1 by
+   3.2x and 7.4x. Per the operator ruling this does not gate profile
+   B (B is maintained regardless); it prices what B s emission is
+   worth on real shapes and what A currently leaves on the table.
+2. **Profile A s default route is the most expensive route measured
+   on these shapes.** F6 on costs +66% (mfs @m) and +138% (itc @m)
+   over F6 off, on chains of the form (->> source (map..) (filter..)
+   ... (reduce ..)). On c01 the same switch was a wash. The
+   differential is carried entirely by the F6 route (walk excluded
+   by digit-identity, above); the mechanism inside the route is NOT
+   decomposed by these arms — that decomposition is profile A s next
+   measurement, not a claim made here.
+3. **The sequence view reaches the definitional price on the range
+   source (C1 = B on mfs) but not on the lazy source (C1 = A0 on
+   itc, digit-near-identical).** Over an iterate source, sequence +
+   plain reduce costs exactly what the as-written lazy chain costs —
+   the view s chunk machinery over a per-cell source buys nothing
+   until the source itself is a cursor (gap A s territory, from the
+   consumer side). The transduce fold does not pay that toll: it
+   drives the source directly.
+4. What this means for the plan: gap A stays the center build (it is
+   the lazy source s shape, and finding 3 is its consumer-side
+   evidence). Profile A owes the F6-route decomposition. Profile B s
+   first build unit is named in its section below.
+
+Arm probes banked at specs/transducers/h2h/ (mfs_xd.vs, mfs_seq.vs,
+itc_xd.vs, itc_seq.vs, mfs_nowalk.vs, itc_nowalk.vs).
+
+## Profile B — REWRITE — stand-up + port census, banked 2026-11-26
+
+Branch grok/transducers-rewrite-z, cut from acc4968589d0; J tree
+/home/john/j/tdr/vs; builder c8bc69ea0e1ade17 (same builder as profile
+A — the profiles carry comparable numbers from the start).
+
+Opening measurements (c01 protocol, step 1 arms, carried as profile
+Bs baseline): the injest transduce spelling on brc_plain reads
+42.73 allocs/unit @m (42.47 @s) against the written spelling s 41.72 —
++1.00/unit, definitional (B0~B1). Step 2 prices Bs emission where
+traversal allocates: 4.46/unit (c07 shape) and 19.84/unit (c20 shape)
+— the numbers profile A s routes are compared against above.
+
+### Port census — VSv1 auto-par-fuse form-by-form vs the current tree
+
+VSv1 read at ~/src/atom.broker commit e3acd6dad, src/vs/macros.js
+(4,185 lines) + docs/auto-par-fuse/. The machinery, in pipeline order:
+1. `_unwindToSteps` (:2281) — flattens nested call chains and
+   threading into [seed, step...]; transducible heads and pipeline
+   terminals both unwind.
+2. `_classifySteps` (:2328) — groups steps into xf / par /
+   split-merge / other over the TRANSDUCIBLES set (:1154), PAR_SAFE
+   (:1824), STATEFUL_MERGE_RECIPES (:3230); a purityFn downgrades
+   par -> xf (phase 2).
+3. `_rewindGroups` (:3323) — emission: phase-1 cost gate (estimated
+   seed size vs AUTO_PAR_MIN_SIZE downgrades par -> xf); phase-4
+   tree-reduce lookahead (par group + associative reducer); phase-4c
+   fold-with-combiner (^{:combiner} reduce parallelises even bare);
+   **phase-4b transduce-direct** (xf/par group + terminal
+   (reduce f [init]) -> `(transduce (comp ...) f init coll)`;
+   (into to) -> `(into to xf coll)`); phase-5 split-merge emission;
+   par groups -> par_thread_last (pmap over partition-all); xf
+   groups -> xf_thread_last.
+4. `xf_thread_last` / `_transducifyThread` (:1645, :1595) — a run
+   with no fold terminal flushes to `(sequence (comp ...) coll)`.
+5. `_autoWalk` (:3520) + analyzer wiring — walked every top-level
+   form by default in VSv1 (analyzer.js, _AUTO_WALK = true);
+   x>> / =>> / auto>> / auto-par>> are the user spellings.
+
+The current tree s macro layer CAN express all of it — because the
+U2.2 campaign already ported it once, into the native expander
+dialect: transducify-thread (macros.vs:2685), transducify-auto-par
+(:2860), the fused-thread/path-thread emitters, x>/x>>, =>/=>>,
+auto>>/auto>, and the auto-walk (macros.vs:2898ff, header cites the
+VSv1 lines it ports), hooked into the analyzer at analyzer.vs:4371ff
+and ON by default over program namespaces. Deliberate deviations
+recorded in-tree: quoted forms are not walked; the phase-3
+nested-call-chain unwinder was not ported (emission shape only);
+auto-par>> was deleted as a shape (CF-D5) and the walk s ->> target
+retargeted: a reduce-shaped chain is claimed by F1 BEFORE the walk,
+every other chain takes the sequential auto>> shape.
+
+So profile B is NOT a from-scratch port. Its build surface, in the
+tree s own terms:
+- B-1 (first unit): the definitional route for fold-shaped chains —
+  transduce-direct as the emission for (->> src xf-steps... (reduce
+  f [init])) and the nested-call spelling, i.e. the walk claims what
+  F1 currently claims, emitting `(transduce (comp ...) f init src)`,
+  which the macro layer builds as the canonical (rt-reduce ...) form
+  (seam holds). Priced by step 2: worth 3.2x-7.4x against the current
+  default route on the c07/c20 shapes, 1.9x-3.1x against F6-off.
+  Includes the phase-1 cost gate posture (unknown-size seeds keep
+  their emission) and the D1 escape valves ((no-fuse ...) already
+  respected by the walk; ^{:vs/auto-walk false} already exists).
+- B-2: parity proofs — the U2.2 battery (auto_par_fuse_test and kin)
+  run under the B route as the default for fold chains; museum c07/
+  c20/c01 hashes = refs.tsv with allocations at the B prices above.
+- Named later units (not built, not parked — sequenced): the
+  parallel arms (phases 4/4c/5: tree-reduce, combiner folds,
+  split-merge) — in this lineage parallelism is the gated PAR
+  mechanism s ground and the banked verdict there (PAR loses to F6
+  on the fold shapes measured) stands until downstream evidence
+  reopens it; phase 6 interprocedural fusion; phase 3 cross-binding
+  fusion (single-use let-elimination — the tree s walk does not do
+  it today).
+- Capability cross-note (maintenance law): profile A has F5
+  aggregation recognition + the splice, and the F6 fold engine;
+  profile B has no equivalent of aggregation recognition yet. Profile
+  B has the definitional emission for fold chains (B-1); profile A
+  reaches the same canonical form only through F1 recognition, at
+  the prices step 2 measured. Gap A (the lazy view) belongs to both:
+  whichever profile lands it first, the other inherits the
+  obligation to match it.
+
+## Revised plan (both profiles; supersedes the port plan below where they differ)
+
+- Profile A: (a) decompose the F6-route differential on ->>...reduce
+  chains (which stage of the route carries the +66%/+138%; the walk
+  is excluded); (b) step 3 gap A — the lazy view — as previously
+  planned; (c) step 4 gap B — the line view.
+- Profile B: B-1 transduce-direct for fold-shaped chains on the fast
+  loop, proven on c01/c07/c20 (hashes = refs.tsv; allocations at or
+  below the B spellings prices); then B-2 parity battery.
+- Both: merge the integration tip forward as it moves; same proofs.
