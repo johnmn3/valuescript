@@ -27,4 +27,5 @@ vs.jit.wasm-builder/local-set
 vs.jit.wasm-builder/wasm-buffer-else
 vs.jit.wasm-builder/wasm-buffer-end
 vs.macros/defn-core
+vs.macros/or-core
 vs.macros/when-core

@@ -11,6 +11,7 @@ vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-raw-ix-kind
 vs.jit-wasm/wu-fi-d2
 vs.macros/defn-core
+vs.macros/or-core
 vs.wasm.backend/cx-mb
 vs.wasm.backend/d-emit-as-boxed
 vs.wasm.backend/d-raw-addr

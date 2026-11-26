@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-raw-read-var
 source src/vs/jit_wasm.vs
-span sha256:79ce29d456fb6d398d1a7a6a517aafcfc1429121dd145fb8f6a75337b9e7ee54 1652
-module fn fn.wasm sha256:ee097fdd96224428517fa2c19c1b5dd29760b9c0bdeb5978e35edbae60ce0956 3267 kind=1
+span sha256:86b2a96d9005cc83de2959b011f5ae6905e0382d907f35eab07cdfb64af83adc 1666
+module fn fn.wasm sha256:377fe5caf711eff1b74fc1e894d221e016e8ad82882ec1dc2505032d95af8797 3367 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"

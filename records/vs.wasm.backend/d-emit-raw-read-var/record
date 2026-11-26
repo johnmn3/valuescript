@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-raw-read-var
 source src/vs/wasm/backend.vs
-span sha256:0f476a6c0e0bc567eff8901cd8ee0afa7d464145dfe55e8157455fc91c2afa5f 1514
-module fn fn.wasm sha256:81281a2319a05e941d392c969c4a40ec546c11bc313996079fe85badde0aaa71 2572 kind=1
+span sha256:5211e97fff66ab0b59f2282bfc6bee6348fbc21af197da5241dc542859d7f619 1528
+module fn fn.wasm sha256:560b506940ee0c02925a51ed8be1fd2dfce4feaac666a3564019887fd3e586f0 2672 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"

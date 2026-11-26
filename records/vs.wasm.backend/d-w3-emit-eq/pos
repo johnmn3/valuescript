@@ -80,9 +80,10 @@ b0+3477 2 23 11 25 137
 b0+3478 2 25 51 25 77 vs.wasm.backend/d-host-operand
 b0+3492 2 25 78 25 104 vs.wasm.backend/d-host-operand
 b0+3506 2 25 37 25 105
-b0+3510 2 25 13 25 136
+b0+3510 2 25 22 25 125 vs.wasm.backend/dcall-form
 b0+3512 2 25 111 25 124
-b0+3516 2 25 13 25 136
+b0+3516 2 25 22 25 125 vs.wasm.backend/dcall-form
+b0+3542 2 25 13 25 136
 b0+3552 2 23 11 25 137
 b0+3553 2 15 7 26 109 cond
 b0+3554 2 26 15 26 108 vs.wasm.backend/gap!

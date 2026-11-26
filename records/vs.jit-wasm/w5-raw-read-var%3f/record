@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-raw-read-var?
 source src/vs/jit_wasm.vs
-span sha256:38a26a704cc32fb604223bcc44f05165523d8d20238206e5a8c5a90bb2f3fd1b 547
-module fn fn.wasm sha256:243422846dd4cefa7624f85a089d659411a2edd7834dab01f0c5a3b925cb096c 3543 kind=1
+span sha256:d676a60f71e08a1756c030ea23256f9bab7cbe9c15709177e8b8d627eafe5ab7 555
+module fn fn.wasm sha256:a1c1ff94d4cd60a82ed1983af5cfff8a99c6b9f425fec72a0b777fdd3b966b51 3643 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
