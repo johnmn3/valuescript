@@ -32,7 +32,8 @@
         (bytes/byte-string? x) (mapv (fn [i] (.charCodeAt x i)) (range (.-length x)))   ; .-length: count is the character count
         :else (vec x)))
 
-(defn- -bytes-str [v] (apply str (map byte v)))
+(defn- -bytes-str [v] (bytes/of-ints v))   ;; a byte join (U1b: `str` is a text join, which drops a leading 0x01 and rewrites a split surrogate pair)
+(defn- -bs [x] (if (bytes/byte-string? x) x (bytes/of-ints (-ints x))))
 
 ;; ── AES-256 (FIPS-197) ──────────────────────────────────────────────
 
@@ -113,7 +114,13 @@
         (if (not= b 0) c2 (recur (- i 1) c2))))))
 
 (defn aes256-ctr
-  "data XOR the AES-256-CTR keystream from the 16-byte iv under a 32-byte key: the cipher in both directions"
+  "data XOR the AES-256-CTR keystream from the 16-byte iv under a 32-byte key: the cipher in both directions — a
+   vector of bytes, as before. The kernel's AES-256-CTR row does the work (U1b inventory: this ran the cipher in VS over
+   persistent vectors, a block at a time, though the kernel has the row); -aes256-ctr-vs is the reference it replaced."
+  [key iv data]
+  (bytes/ints (vs.core/rt-crypto-aes-ctr (-bs key) (-bs iv) (-bs data))))
+
+(defn- -aes256-ctr-vs
   [key iv data]
   (let [rks (-expand-key key)
         n (count data)
@@ -185,7 +192,7 @@
   (let [k (ctx-block-key ctx)]
     (if (nil? k)
       (throw (ex-info "blob-crypto: the block's nonce is all zero (crypto-shredded): no key" {}))
-      (-bytes-str (aes256-ctr k (blob-iv k) (-ints bytes))))))
+      (vs.core/rt-crypto-aes-ctr (-bs k) (-bs (blob-iv k)) (-bs bytes)))))   ;; the kernel's row, byte string out
 
 (defn encrypt-blob [ctx plain] (crypt-blob ctx plain))
 
