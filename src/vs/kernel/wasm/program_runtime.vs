@@ -30827,9 +30827,9 @@
      ;; refused), -5 when x is no block or ctx is not a 128-byte string
      (wasm/defn pm_attest {:export "prog:vs.core/rt-attest!"} [x ctx mask]
        (wasm/when (wasm/<u x 65536) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/zero? (kernel/string_is_string ctx)) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/not= (kernel/string_length ctx) 128) (wasm/return (cbox_i32 -5)))   ;; EXTCID_ATTEST_SIZE
-       (cbox_i32 (kernel/seal_block_attested x (str_flat ctx) (uzp mask))))
+       (wasm/when (wasm/zero? (bytesp ctx)) (wasm/return (cbox_i32 -5)))
+       (wasm/when (wasm/not= (bytes_len ctx) 128) (wasm/return (cbox_i32 -5)))   ;; EXTCID_ATTEST_SIZE
+       (cbox_i32 (kernel/seal_block_attested x (bytes_flat ctx) (uzp mask))))
      ;; (vs.core/rt-root-stamp! x prev epoch spec-id evaluator) — attest.vs root_stamp over the atom root x: prev nil (genesis)
      ;; or the 32-byte digest it replaced (EXTCID_PREV_ROOT_SIZE), epoch a number, spec-id 32 bytes (EXTCID_SPEC_ID_SIZE),
      ;; evaluator 16 bytes (EXTCID_EVALUATOR_SIZE); its code (0 stamped · -1 an attested record · -2 not a root), -5 when x
@@ -30837,14 +30837,14 @@
      (wasm/defn pm_root_stamp {:export "prog:vs.core/rt-root-stamp!"} [x prev epoch sid ev]
        (wasm/when (wasm/<u x 65536) (wasm/return (cbox_i32 -5)))
        (wasm/when (wasm/zero? (nilp prev))
-         (wasm/when (wasm/zero? (kernel/string_is_string prev)) (wasm/return (cbox_i32 -5)))
-         (wasm/when (wasm/not= (kernel/string_length prev) 32) (wasm/return (cbox_i32 -5))))   ;; EXTCID_PREV_ROOT_SIZE
-       (wasm/when (wasm/zero? (kernel/string_is_string sid)) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/not= (kernel/string_length sid) 32) (wasm/return (cbox_i32 -5)))   ;; EXTCID_SPEC_ID_SIZE
-       (wasm/when (wasm/zero? (kernel/string_is_string ev)) (wasm/return (cbox_i32 -5)))
-       (wasm/when (wasm/not= (kernel/string_length ev) 16) (wasm/return (cbox_i32 -5)))   ;; EXTCID_EVALUATOR_SIZE
-       (cbox_i32 (kernel/root_stamp x (wasm/if (nilp prev) 0 (str_flat prev)) (wasm/i64-extend-i32-u (uzp epoch))
-                                    (str_flat sid) (str_flat ev))))
+         (wasm/when (wasm/zero? (bytesp prev)) (wasm/return (cbox_i32 -5)))
+         (wasm/when (wasm/not= (bytes_len prev) 32) (wasm/return (cbox_i32 -5))))   ;; EXTCID_PREV_ROOT_SIZE
+       (wasm/when (wasm/zero? (bytesp sid)) (wasm/return (cbox_i32 -5)))
+       (wasm/when (wasm/not= (bytes_len sid) 32) (wasm/return (cbox_i32 -5)))   ;; EXTCID_SPEC_ID_SIZE
+       (wasm/when (wasm/zero? (bytesp ev)) (wasm/return (cbox_i32 -5)))
+       (wasm/when (wasm/not= (bytes_len ev) 16) (wasm/return (cbox_i32 -5)))   ;; EXTCID_EVALUATOR_SIZE
+       (cbox_i32 (kernel/root_stamp x (wasm/if (nilp prev) 0 (bytes_flat prev)) (wasm/i64-extend-i32-u (uzp epoch))
+                                    (bytes_flat sid) (bytes_flat ev))))
      ;; (vs.core/rt-header-ext x) — x's own header bytes 64..255, the extension (attest.vs eve_hdr_ext), as a byte string;
      ;; nil when x is no block
      (wasm/defn pm_header_ext {:export "prog:vs.core/rt-header-ext"} [x]
@@ -31007,10 +31007,10 @@
      ;; verifier's reason code, negated — rt-check-canonical's codes)
      (wasm/defn pm_block_adopt {:export "prog:vs.core/rt-block-adopt!"} [img sha]
        (wasm/let [c 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string img)) (wasm/return (cbox_i32 -5)))
+         (wasm/when (wasm/zero? (bytesp img)) (wasm/return (cbox_i32 -5)))
          (wasm/set! c (pm_sha_bytes sha))
          (wasm/when (wasm/zero? c) (wasm/return (cbox_i32 -5)))
-         (wasm/set! r (kernel/eve_block_adopt (str_flat img) (kernel/string_length img) c))
+         (wasm/set! r (kernel/eve_block_adopt (bytes_flat img) (bytes_len img) c))
          (wasm/drop (kernel/free_block_off c))
          (cbox_i32 r)))
      ;; (vs.core/rt-block-lookup sha-hex) — the offset of the block adopted under sha, or nil
@@ -31431,10 +31431,17 @@
      ;; text that is not one slot.
      (wasm/defn pm_slot_value {:export "prog:vs.core/rt-slot-value"} [t]
        (wasm/let [s 0 n 0 r 0]
-         (wasm/when (wasm/zero? (kernel/string_is_string t)) (wasm/return 0))
+         (wasm/when (wasm/zero? (bytesp t)) (wasm/return 0))
          (wasm/set! s (kernel/alloc_block 4))   ;; class 4, 64 B: one slot
          (wasm/when (wasm/< s 0) (oom_blk))
-         (wasm/set! n (kernel/eve_b64_decode (str_flat t) (kernel/string_length t) s 64))   ;; EXTCID_CORE
+         ;; U1b: a binary is the slot's 64 bytes themselves (no base64 hop); text is its base64, as before
+         (wasm/if (binp t)
+           (wasm/do
+             (wasm/set! n -1)
+             (wasm/when (wasm/= (bytes_len t) 64)
+               (wasm/memory-copy s (wasm/+ t 24) 64)
+               (wasm/set! n 64)))
+           (wasm/set! n (kernel/eve_b64_decode (str_flat t) (kernel/string_length t) s 64)))   ;; EXTCID_CORE
          (wasm/when (wasm/not= n 64)   ;; EXTCID_CORE
            (wasm/drop (kernel/free_block_off s))
            (wasm/return 0))
@@ -31713,6 +31720,18 @@
          (wasm/memory-copy (wasm/+ r 24) buf len)
          r))
      (wasm/defn- out_of [x buf len] (wasm/if (binp x) (bin_of_buf buf len) (leaf_of_buf buf len)))
+     (wasm/defn- bytes_flat [x] (wasm/if (binp x) (wasm/+ x 24) (str_flat x)))
+     ;; a row's byte-string answer as a binary (one copy); nil and any non-string answer as they are
+     (wasm/defn- leaf_bin [x]
+       (wasm/when (wasm/<u x 65536) (wasm/return x))
+       (wasm/if (kernel/string_is_string x) (bin_of_buf (str_flat x) (kernel/string_length x)) x))
+     ;; U1b: the BINARY TWINS — the rows that answered a byte string, answering the binary (B1) of the same bytes
+     (wasm/defn pm_block_image_bin {:export "prog:vs.core/rt-block-image-bin"} [off] (leaf_bin (pm_block_image off)))
+     (wasm/defn pm_child_image_bin {:export "prog:vs.core/rt-child-image-bin"} [c] (leaf_bin (pm_child_image c)))
+     (wasm/defn pm_header_ext_bin {:export "prog:vs.core/rt-header-ext-bin"} [x] (leaf_bin (pm_header_ext x)))
+     (wasm/defn pm_block_text_bin {:export "prog:vs.core/rt-block-text-bin"} [off n] (leaf_bin (pm_block_text off n)))
+     (wasm/defn pm_b64_decode_bin {:export "prog:vs.core/rt-b64-decode-bin"} [t] (leaf_bin (pm_b64_decode t)))
+     (wasm/defn pm_slot_bin {:export "prog:vs.core/rt-slot-bin"} [v] (leaf_bin (pm_b64_decode (pm_slot_text v))))
      (wasm/defn rt_crypto_sha256 {:export "prog:vs.core/rt-crypto-sha256"} [s]
        (wasm/let [n 0 blk 0 msg 0 r 0]
          (wasm/when (wasm/zero? (bytesp s)) (wasm/unreachable))
