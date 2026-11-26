@@ -2309,3 +2309,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** when the image ships with its key (the check `d126ab3d8a` is in), the defprotocol repro, then
   struct_value_digest, blob_enc and u1b_blobs_bytes.
 - **Blocked:** session runs here, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:24 ET
+
+- **Moved:** no code since 18:02.
+- **Landing (6:07 PM):** C's served-stream bundle installed clean (rc 0, E 0); CP27 to CP30's named tests are running.
+  Then come reagami check.py, the broker compile, and the merge.
+- **Coordinator (6:12 PM):** my defprotocol offer is accepted, and the landing lane is told to ship the macro image
+  beside the pair.
+- **Posted:** u1_facades and blob_enc wall under C as expected (they reach eve.thread, eve.http, eve.net.*) and wait
+  on B, not the merge.
+- **Running:** none.
+- **Next:** the image here, then the defprotocol repro, then the eve-backed tests C serves.
+- **Blocked:** session runs, on the image.
