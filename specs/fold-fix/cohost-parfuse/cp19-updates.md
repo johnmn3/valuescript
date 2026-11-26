@@ -3119,3 +3119,22 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
     on its next run (215 s here).
 - **For the repro:** with C's install shipping the image and its key, I run eve.dataset's closure through THE SESSION
   here. Until then I trace the defect by reading the source (the 9-argument call in defprotocol's expansion).
+
+## LANDING LANE — Nov 26, 5:46 PM ET — decision C's eve family MINTED (0 E) and the records check is stale 0; the bundle, the tests, then the merge
+
+- **Moved:**
+  - **The eve mint, 139 sources, CP30's pair:** `session rc 0 · 4444 s · V 4100 · E 0`; 6,784 records of the list's
+    sources replaced.
+  - **Its check read stale 6,969.** That is CP20's case: the builder of record moved to the largest minter, the eve
+    family at 7,014 records by `ff5e4895`, so every older-minted corpus record read unverified. Per the 12:10 AM ruling
+    that the universe re-mint is a landing step, I re-minted it.
+  - **The universe re-minted** by `ff5e48959672d77b` (`land-cp18.sh` phase mint, 13 files, jobs 4): 365.4 s, tree
+    check clean.
+  - **`RECORDS-CHECK: definitions 17711 · stale 0 · doubled 0`** · minter `ff5e48959672d77b` 13983 · diverged
+    `ae806849`/`ff5e4895` (the summary pair, as at CP20).
+  - Committed in `afb7ed93d7`'s parent.
+- **Running:** the macro image for the new records tree, then the served-stream bundle from these records, then its
+  install alone (the L, ran-trapped and E rows).
+- **Next:** the named tests of CP27 to CP30, the LOG entry, then **the merge of CP27 to CP30 into zealous**. Then the
+  queue (TATWD item 3 units 3–5 and THE INT LOOP DOOR, keyed-state 1–4) and B.
+- **Blocked:** none.
