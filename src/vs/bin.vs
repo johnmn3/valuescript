@@ -18,12 +18,18 @@
    What vs.net.bytes offered over byte strings (the workaround before the binary: its own ns doc) is here over
    binaries; vs.net.bytes's callers move to this namespace (§Bytes). A program names vs.bin, never eve.bin.
 
-   TODAY (measured 2026-11-26 by U1b's inventory, re-derived in source): eve.bin cannot take a B1 binary on VS — its
-   host byte type is eve.encoding's array (bin.cljc host-bytes-type) and eve.encoding's VS codec slots are nil
-   (adapters/encoding/vs: bytes->b64 … nil). So the operations here run on the core's binary directly (binary-ubyte,
-   count, the core's `binary`), reaching the kernel's byte-string rows through rt-bin-str / rt-bin-of (one copy each)
-   until the rows take binaries (U1b step 2); eve.bin's own API is passed through for eve's Bin values (its codec's,
-   its slabs'). When eve.bin's VS host bytes are B1 (U1b step 3, eve's side), these delegate to it."
+   HOW (re-derived 2026-11-26, U1b): eve.bin's VS host byte type is eve.encoding's array, not the B1 binary, so the
+   operations here run on the core's binary directly (binary-ubyte, count, the core's `binary`), reaching the kernel's
+   rows through rt-bin-str / rt-bin-of (one copy each) until the rows take binaries (U1b step 2, landing with CP30);
+   eve.bin's own API is passed through for eve's Bin values (its codec's, its slabs'). eve.encoding's codec slots are
+   the kernel's base64 and a hex table since eve 6ab5ee7d.
+
+     (len b) (at b i)                 the byte count; the byte at i, unsigned
+     (of-ints v) (ints b)             a vector of 0..255 ⇄ a binary
+     (hex-at b off n) (zero-at? b off n)   the hex of n bytes at off, in place; are they all zero
+     (read-i32le b off)               the signed little-endian i32 at off
+
+   With these, vs.bin covers what vs.base.net.bytes offers (U1b inventory: its retirement into this namespace)."
   (:refer-clojure :exclude [compare])
   (:require [eve.bin :as b]
             [vs.base.net.bytes :as nb]))
@@ -65,3 +71,17 @@
           (bit-and (bit-shift-right n 24) 255)))
 (defn read-u32le "the unsigned little-endian u32 at off of binary x" [x off]
   (+ (ubyte x off) (* 256 (ubyte x (+ off 1))) (* 65536 (ubyte x (+ off 2))) (* 16777216 (ubyte x (+ off 3)))))
+
+;; the rest of what vs.base.net.bytes offers (U1b: its retirement into this namespace), on the binary
+(defn len "the number of bytes of binary x" [x] (count x))
+(defn at "the byte at i of binary x, unsigned 0..255" [x i] (ubyte x i))
+(defn of-ints "the binary of a sequence of integers, each taken mod 256" [v] (ofstr (nb/of-ints v)))
+(defn ints "the bytes of binary x as a vector of 0..255" [x]
+  (let [n (count x)] (loop [i 0 acc (transient [])] (if (< i n) (recur (inc i) (conj! acc (ubyte x i))) (persistent! acc)))))
+(def ^:private HEX2 (vec (for [b (range 256)] (str (nth "0123456789abcdef" (quot b 16)) (nth "0123456789abcdef" (mod b 16))))))
+(defn hex-at "the lower-case hex text of the n bytes of binary x at off, read in place" [x off n]
+  (loop [i off acc (transient [])] (if (< i (+ off n)) (recur (inc i) (conj! acc (nth HEX2 (ubyte x i)))) (apply str (persistent! acc)))))
+(defn zero-at? "are the n bytes of binary x at off all zero" [x off n]
+  (loop [i off] (cond (>= i (+ off n)) true (zero? (ubyte x i)) (recur (inc i)) :else false)))
+(defn read-i32le "the signed little-endian i32 at off of binary x" [x off]
+  (let [u (read-u32le x off)] (if (>= u 2147483648) (- u 4294967296) u)))
