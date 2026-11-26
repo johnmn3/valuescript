@@ -1890,3 +1890,12 @@ Contents for the next CP:
 - **Running:** nothing.
 - **Next:** the next item from the coordinator or a lane.
 - **Blocked:** none.
+
+## Nov 26, 7:40 AM ET
+
+- **Moved:** nothing new on this branch since `63073fe9f7` (verified with `git ls-remote`). Zealous is at `9397286c32`,
+  with C7-STATUS entries only. Agent-reported: C7 merged CP25 into its DOM lane (`516eb7e748`). The CP25 pair
+  `c8bc69ea0e1ade17` is in zealous (`988829785a`).
+- **Running:** nothing; load 0.0.
+- **Next:** the next item from the coordinator or a lane.
+- **Blocked:** none. No coordinator reply since 6:12 AM ET.
