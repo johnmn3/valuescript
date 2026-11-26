@@ -67,12 +67,16 @@
                       [] (str/split p #"/"))]
     (str (if abs "/" "") (str/join "/" parts))))
 
+(defn- blast "the byte index of the last sub in s, or nil — the index rt-ssub cuts at (str/last-index-of counts UTF-16
+   units here under B1: a non-ASCII path was cut at the wrong byte; U1b-BYTE-STRINGS-INVENTORY.md item 3)"
+  [s sub] (let [i (.lastIndexOf s sub)] (when (>= i 0) i)))
+
 (defn dirname [p]
-  (let [i (str/last-index-of p "/")]
+  (let [i (blast p "/")]
     (cond (nil? i) "" (= i 0) "/" :else (vs.core/rt-ssub p 0 i))))
 
 (defn basename [p]
-  (let [i (str/last-index-of p "/")]
+  (let [i (blast p "/")]
     (if (nil? i) p (vs.core/rt-ssub p (inc i) (.-length p)))))
 
 (defn- join-path [a b] (if (str/ends-with? a "/") (str a b) (str a "/" b)))
@@ -207,7 +211,7 @@
             "svg" "image/svg+xml" "png" "image/png" "py" "text/x-python" "map" "application/json"})
 
 (defn- type-of [p]
-  (let [b (basename p) i (str/last-index-of b ".")]
+  (let [b (basename p) i (blast b ".")]
     (get TYPES (if (and i (pos? i)) (str/lower-case (vs.core/rt-ssub b (inc i) (.-length b))) "") "application/octet-stream")))
 
 (defn- static [root req]
@@ -281,7 +285,7 @@
       (number? raw) (throw (ex-info (os-error raw p) {:errno raw}))
       (not (utf8? raw)) (do (swap! -undecodable conj p) nil)
       :else
-      (let [nl (str/index-of raw "\n")]
+      (let [nl (let [k (.indexOf raw "\n")] (when (>= k 0) k))]   ; a byte index: .charCodeAt reads bytes
         (swap! -undecodable disj p)
         (if (and nl (pos? nl) (= 13 (.charCodeAt raw (dec nl)))) (swap! -crlf conj p) (swap! -crlf disj p))
         (str/replace (str/replace raw "\r\n" "\n") "\r" "\n")))))

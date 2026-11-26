@@ -46,8 +46,10 @@
         k  (-str-of-bytes
              (concat (map (fn [i] (-byte k0 i)) (range (-len k0)))
                      (repeat (- -block-size (-len k0)) 0)))]
-    (crypto/sha256 (str (-xor-pad k 92)
-                        (crypto/sha256 (str (-xor-pad k 54) msg))))))
+    ;; byte joins (rt-bytes: verbatim), never `str` — a text join rewrites a split surrogate pair at a piece boundary
+    ;; (B1) and drops a leading 0x01 byte (a pad starts 0x01 for a key beginning `7` or `]`): U1b inventory item 5
+    (crypto/sha256 (vs.core/rt-bytes (-xor-pad k 92)
+                                     (crypto/sha256 (vs.core/rt-bytes (-xor-pad k 54) msg))))))
 
 (defn- -ct-equal?
   "Constant-time equality of two byte strings: length first, then

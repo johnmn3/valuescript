@@ -84,6 +84,11 @@
 
 (defn- ends-with-byte? [s c] (and (pos? (.-length s)) (= c (.charCodeAt s (dec (.-length s))))))
 (defn- ssub [s a z] (vs.core/rt-ssub s a z))
+;; byte indexes, as ssub cuts (the host's .indexOf / .lastIndexOf count bytes; under B1 str/index-of counts UTF-16 units
+;; in this namespace, which cut a buffer holding non-ASCII output at the wrong byte — U1b-BYTE-STRINGS-INVENTORY.md item 1)
+(defn- bidx [s sub] (let [i (.indexOf s sub)] (when (>= i 0) i)))
+(defn- bidx-from [s sub from] (let [i (bidx (ssub s from (.-length s)) sub)] (when i (+ from i))))
+(defn- blast [s sub] (let [i (.lastIndexOf s sub)] (when (>= i 0) i)))
 
 (defn marks-feed
   "buf (bytes held from before) and data -> [buf' parts]: parts [:data bytes] / [:mark text] in stream order; an
@@ -93,7 +98,7 @@
     (let [n (.-length s)]
       (if (= n 0)
         ["" out]
-        (let [i (str/index-of s (str ESC "_"))]
+        (let [i (bidx s (str ESC "_"))]
           (cond
             (nil? i) (if (ends-with-byte? s 27)
                        [(str ESC) (if (> n 1) (conj out [:data (ssub s 0 (dec n))]) out)]
@@ -103,7 +108,7 @@
                                     [s out]
                                     (recur (ssub s 2 n) (conj out [:data (ssub s 0 2)])))
             (not (str/starts-with? s OPEN)) (recur (ssub s 2 n) (conj out [:data (ssub s 0 2)]))
-            :else (let [j (str/index-of s CLOSE (.-length OPEN))]
+            :else (let [j (bidx-from s CLOSE (.-length OPEN))]
                     (if (nil? j)
                       [s out]
                       (recur (ssub s (+ j 2) n) (conj out [:mark (ssub s (.-length OPEN) j)]))))))))))
@@ -117,10 +122,10 @@
   (if (some? (:report st))
     [(update st :report (fn [r] (b/join [r data]))) ""]
     (let [s (b/join [(:buf st) data])
-          i (first (keep (fn [h] (str/index-of s h)) HEADERS))]
+          i (first (keep (fn [h] (bidx s h)) HEADERS))]
       (if (some? i)
         [(assoc st :buf "" :report (ssub s i (.-length s))) (ssub s 0 i)]
-        (let [j (str/last-index-of s "\n")]
+        (let [j (blast s "\n")]
           (if (nil? j)
             [(assoc st :buf s) ""]
             [(assoc st :buf (ssub s (inc j) (.-length s))) (ssub s 0 (inc j))]))))))

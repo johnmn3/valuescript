@@ -153,7 +153,8 @@
   "[pid comm state ppid] of /proc/<pid>/stat, or nil"
   [pid]
   (when-let [s (text (str "/proc/" pid "/stat"))]
-    (let [a (str/index-of s "(") b (str/last-index-of s ")")]
+    (let [a (let [k (.indexOf s "(")] (when (>= k 0) k))       ; byte indexes, as rt-ssub cuts (str/index-of counts
+          b (let [k (.lastIndexOf s ")")] (when (>= k 0) k))]   ; UTF-16 units here under B1: a non-ASCII comm broke it)
       (when (and a b)
         (let [rest-f (str/split (str/trim (vs.core/rt-ssub s (inc b) (.-length s))) #" ")]
           [(parse-long (str/trim (vs.core/rt-ssub s 0 a))) (vs.core/rt-ssub s (inc a) b) (first rest-f)
