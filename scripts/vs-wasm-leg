@@ -2786,8 +2786,12 @@ compile_windowed() {
   if [ -n "${VS_EVE_STREAM_USE:-}" ]; then
     # THE SERVED STREAM is run 0 (its modules hard-linked, copied where the cache is another filesystem); the program's
     # runs follow, their forms numbered after the stream's (toolchain/served-stream join)
+    # A hard-link copy refused across filesystems leaves the run's directory standing, and a plain copy into it
+    # NESTS the stream one level down: run 0 then has no p.rec or modules where the link reads them, and the
+    # link dies silent (exit 95; binary-native item 4, 2026-11-26). The fallback clears the directory first;
+    # the library stream's staging below carries the same guard.
     local precs=()
-    cp -al "$VS_EVE_STREAM_USE" "$lk/r0" 2>/dev/null || cp -a "$VS_EVE_STREAM_USE" "$lk/r0" \
+    cp -al "$VS_EVE_STREAM_USE" "$lk/r0" 2>/dev/null || { rm -rf "$lk/r0"; cp -a "$VS_EVE_STREAM_USE" "$lk/r0"; } \
       || die "compile: cannot stage the served stream $VS_EVE_STREAM_USE" 1
     i=1
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
@@ -2798,7 +2802,7 @@ compile_windowed() {
     # THE LIBRARY STREAM's runs r0 … r<k-1> (hard-linked; copied where the cache is another filesystem), the program's after
     local precs=() j
     for ((j = 0; j < LIB_STREAM_RUNS; j++)); do
-      cp -al "$lsd/r$j" "$lk/r$j" 2>/dev/null || cp -a "$lsd/r$j" "$lk/r$j" || die "compile: cannot stage the library stream $lsd" 1
+      cp -al "$lsd/r$j" "$lk/r$j" 2>/dev/null || { rm -rf "$lk/r$j"; cp -a "$lsd/r$j" "$lk/r$j"; } || die "compile: cannot stage the library stream $lsd" 1
     done
     i=$LIB_STREAM_RUNS
     for wc in "${wins[@]}"; do mv "$lk/s${wc%%:*}" "$lk/r$i"; precs+=("$lk/r$i/p.rec"); i=$((i + 1)); done
