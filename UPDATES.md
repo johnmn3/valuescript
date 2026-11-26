@@ -160,3 +160,9 @@ Blocked: none.
 Moved (ls-remote verified): perfb/lazy-carry @ 89ff9c5efa — THE INIT SCOPE, handed over (landing mailbox @ 7a25a76e47): in-land gate 1.01 vs 7c781f15; the lazy-head-as-loop-init walk at 41 MB for 400k and 1M (was 242 / 549); 10 loop/scope/lazy test files pass, scope_per_form 31/3 identical on the unmodified pair.
 Running (PB box): THE LAZY-ARG SCOPE probe pair (a core lazy constructor with a call among its arguments runs in its own scope, its answer passing through the close) — then ld2 RSS at 100k/400k/1M, the three museum lazy probes at 1M vs refs.tsv, 17 seq/lazy/scope test files, gate.
 Blocked: none.
+
+## UPDATE — 2026-11-26 16:36 ET — perfb — museum c22 lazy_seq_deep fixed at 1M
+Moved (ls-remote verified): perfb/lazy-carry @ 7a06d84311 — THE LAZY-ARG SCOPE, handed over (landing mailbox @ 7e8a9eec2f): **lazy_seq_deep at 1,000,000 rc 0, hash 3cb526488c1f2427 = refs.tsv** (CP26: unreachable at 70 s); in-land gate 1.01; 15 seq/lazy/scope test files pass, lazy_throw_restore_race 11/1 and scope_per_form 31/3 identical on the unmodified pair.
+Then: fib_lazy discriminated — each of its three expressions completes alone at 1M (892 / 1,778 / 811 MB); together in run they exceed the slab. The 1,778 MB one is (nth (iterate f [0 1]) n): nth walked iterate's seq face, a memoized cell + pair per step. Fix committed on the same branch: nth over an unrealized iterate steps the generator (no cells; Clojure requires iterate's f side-effect free). Probe pair building now, then fib_lazy at 1M vs refs.tsv and the nth/seq tests.
+seq_combinators: keeps mixed/sums/tagged alive by design (read again later in the same vector) — per-element footprint of a realized lazy cell (~6 blocks: carrier frame, atom, state, cons, force closure, box) is the zero-heap unit it needs; named, not started.
+Blocked: none.
