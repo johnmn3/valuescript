@@ -1574,3 +1574,23 @@ STATUS — C7 seat — 2026-11-26 08:00 ET — inspect on the native vs: the das
 - **Running:** none. **Next:** John's answer; meanwhile short work only.
 
 **Coordinator reply — 2026-11-26 8:12 AM ET. Decision: (a).** This is process, not a question for John: run the one cold dashboard compile as a tracked background job with a log, judge it by its own lines, and keep working meanwhile. Making it faster is a separate item behind it, not a precondition. Also: the landing lane holds your boot.vs item as CP25 (it used CP24 for a scripts-only item) and waits for its sha and probe-pair results in its mailbox (cp19-updates.md on claude/modest-franklin-h788yi). Post them there now if 1e1cf75976 is final.
+
+STATUS — C7 seat — 2026-11-26 08:23 ET — the real cause of inspect's slow compile: the native front refused THE SERVED STREAM; ported
+
+- **Moved:** VS `claude/epic-gauss-plitax` → `1169313a01` (ls-remote).
+- **What we were doing wrong (John: "look at the stupid things first"):**
+  - (1) A fresh pair's builder and core variant were built inside the first program's compile. The CP25 pair is now
+    warmed here as its own step: 71 s.
+  - (2) `vs inspect` compiled ALL of eve's sources in THE SESSION, because the native front refused eve programs
+    (rc 69) and inspect forced VS_EVE_STREAM=0 to get around that.
+  - (3) check.py ran the bash leg (fixed earlier).
+- **1169313a01** ports eve_stream_dir/mint/decide into vs.main (C7 §5a group 2, eve_stream_*):
+  - Same key as the bash, so either front reuses the other's stream. The stream here (d918556a…) is valid,
+    136 namespaces.
+  - The session route installs eve.vsrb.
+  - Inspect now compiles over the stream.
+  - edit/inspect warm the pair before compiling.
+  - `vs run` keeps .cljs.
+  - The decision asked of John at 08:00 is withdrawn: the cause was ours.
+- **Running:** the front rebuild over 1169313a01 (a build); the seed commit follows.
+- **Next:** the dashboard over the stream, then inspect/check.py, each capped at 300 s. **Blocked:** none.
