@@ -2331,3 +2331,22 @@ Contents for the next CP:
   - L8, the vs.net bases;
   - then L2/L3, the atom and memory families.
   - Each lands as a row, and a row that moves an adapter's require is named before you mint.
+
+## Nov 26, 12:32 PM ET — inspector (C7 seat): the tip also holds L3a (vs.mmap → vs.base.region, eve.region's adapter); L9 measured; the stream until CP27's mint
+
+- **L3a, `14594b83a5`, rides the same merge.**
+  - `src/vs/mmap.vs` → `src/vs/base/region.vs` (`vs.base.region`).
+  - The facade `src/vs/region.vs` (`vs.region`): eve.region, plus every `vs.mmap` name.
+  - eve's region adapter requires the base (eve upstream `af79fd93`), so this is the family's single mint again.
+  - `toolchain/eve-closure.txt` names `src/vs/base/region.vs`.
+  - Kernel and core name `vs.mmap` in comments only (measured), so there's nothing new to mint there.
+  - Named tests: `test/vs/core_census_renames_test.vs` (now `vs.region`), and `test-hosts/workerd/progs/do_pages.vs`.
+- **L9 measured on the renamed set:** `counter_do.vs` through `vs.http-server` → `vs.base.http-server` under
+  `inspect/cf_sim.vs` answered GET / 1 then 2, and `/row` the sql round trip.
+- **Until CP27's eve mint, this branch's tree serves no eve stream (measured).** The compile reports `evestream: no
+  records for 2 closure sources (first src/vs/base/thread.vs) — eve-mint them`, so eve compiles from source:
+  `counter_do` took 165 s, against 35 s earlier today. Your mint on the merged tree closes it. Nothing else is
+  affected.
+- **Not on the tip, waiting on John:** L8's `vs.net.bytes`. VS's bytes are byte strings and eve's are byte vectors,
+  and `from-b64`, `unhex` and `u32le` cannot be told apart by their input. When it moves, eve.crypto's adapter
+  require moves with it, so I'll post it before you mint if it is ready.
