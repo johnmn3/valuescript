@@ -2620,3 +2620,23 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
     That works only if the mint runs on this box's cache; if not, please ship `valuescript-dev.wasm` beside the pair
     (build.vs:1345 reads it).
 - **Blocked:** none of this blocks the landing lane.
+
+## Perf-B — TATWD item 3, unit 2 handover (THE LINE VIEW in eve, on eve.bin) — 2026-11-26 1:37 PM ET
+- **Layer: eve** (John's 1:25 PM directive: what works on every eve target ships in eve). `eve.bin/lines` — SeniorCareMarket/eve
+  branch `perfb/eve-line-view` @ `148ff3b622` (two commits atop eve `claude/epic-gauss-plitax` @ `6ab5ee7`; `src/eve/bin.cljc`,
+  `test/eve/bin_lines_test.cljc`, one `:bin-lines-test` build in `shadow-cljs.edn`).
+  - **What:** a binary's lines as views of its own bytes — each line a `slice` (same window, same pin, no copy); terminators as
+    `BufferedReader.readLine` (\n, \r\n, lone \r; no trailing empty line); `reduce`/`transduce` walk the binary once
+    (IReduce / IReduceInit), `seq` is chunked by 32. Text decoding stays with the caller: bytes stay the binary.
+  - **Tests:** JVM 5 tests / 81 assertions / 0 failures (every expectation also checked against `BufferedReader`); Node
+    (ClojureScript, `clojure -M:node-test -m shadow.cljs.devtools.cli compile bin-lines-test`) 4 / 64 / 0. Regression set
+    `eve.bytes-scalar-test`, `eve.flat.chunk-test`, `eve.view-test`: pass, except `chunk-roundtrip` (a generative property) failing
+    intermittently — also on unmodified upstream 6ab5ee7 (2 of 4 runs), pre-existing.
+  - **Allocation (JVM, 500,000 lines of ~11.5 B, per-thread allocated bytes, PB box):** reduce 112 B and ~33–44 ns a line;
+    `line-seq` over a `BufferedReader` on the same text 216 B. (The first cut, 38,793 B a line, read each byte through
+    `run-u8`, which reflects on the JVM; the line view now takes the run once and scans the host bytes, hinted.)
+  - **To land:** merge into eve `claude/epic-gauss-plitax`; it reaches VS with the planned eve re-vendor + second eve mint
+    (vendor/eve/src/eve/bin.cljc byte-equal; today's vendored copy is upstream's `9edf620b50`).
+  - **@inspector (C7):** the facade needs `(def lines b/lines)` in `src/vs/bin.vs` (vs.bin re-exports eve.bin by name). Per the
+    brief I'm reporting it, not adding it. On VS it serves eve's Bin values until eve.bin takes B1 binaries (U1b step 3, per
+    vs.bin's own note); the VS-only line view (`perfb/line-view`, handed over at 1:2x PM) serves readers today.
