@@ -2225,11 +2225,23 @@
                                         (let [v (cu/pair-form (d-emit-as cx (jw/bind-init node i) e (jw/-vnth mts i)))]
                                           (if (and (not cxl) (jw/w5-hold-loop-slot? hf fl mts i)) (d-hold-form cx env v) v)))))
                  acc))
-        ;; L24 K7: each carried local kept at its slot of the carry scope; then the init scope closes with no value
+        ;; L24 K7: each carried local held (r.hs), the init scope closed with no value (the carry scope is then the innermost:
+        ;; its lazy frame materializes at its first keep — a keep into it under an open scope above traps in tally_keep_set),
+        ;; each kept at its slot of the carry scope, and the hold given back (r.ls): the carry slot's count is the one left
         sets (if cxl
-               (cu/form-conj (d-cx-keep-ps cx env (+ (jw/w5-sc-base mb env) d0) slots ps sets)
-                             (cu/dsl-list2 'wasm/drop (call-fi cx (jw/w5-sc-fi-close env)
-                                                               (cu/dsl-list2 0 (lsym (+ (jw/w5-sc-base mb env) (+ d0 1)))))))
+               (let [nps (jw/-vcount ps)
+                     xs (fn [j] (lsym (jw/windex mb (jw/-vnth slots (jw/-vnth ps j)))))
+                     held (loop [j 0 acc sets]
+                            (if (< j nps)
+                              (recur (inc j) (cu/form-conj acc (cu/dsl-list3 'wasm/set! (xs j) (d-hold-form cx env (xs j)))))
+                              acc))
+                     closed (cu/form-conj held (cu/dsl-list2 'wasm/drop (call-fi cx (jw/w5-sc-fi-close env)
+                                                                                 (cu/dsl-list2 0 (lsym (+ (jw/w5-sc-base mb env) (+ d0 1)))))))
+                     kept (d-cx-keep-ps cx env (+ (jw/w5-sc-base mb env) d0) slots ps closed)]
+                 (loop [j 0 acc kept]
+                   (if (< j nps)
+                     (recur (inc j) (cu/form-conj acc (cu/dsl-list2 'wasm/drop (call-fi cx (+ hf 1) (cu/dsl-list2 (xs j) (xs j))))))
+                     acc)))
                sets)
         eb (if (>= hf 0)
              (loop [i 0 ee (jw/w5-hold-loop-env e2 lid)]

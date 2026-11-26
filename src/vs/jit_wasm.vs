@@ -11430,10 +11430,20 @@
             (vs.jit.wasm-builder/local-set mb (windex mb (-vnth slots i)))   ;; remapped (slot+1 under wmulti; = slot otherwise)
             (recur (inc i) (w5-env-put e (-vnth slots i) (-vnth mts i))))
         :ok))
-    ;; L24 K7: each carried local kept at its slot of the carry scope; then the init scope closes
+    ;; L24 K7: each carried local held (r.hs), the init scope closed (the carry scope is then the innermost: its lazy frame
+    ;; materializes at its first keep, which traps under an open scope above it), each kept at its slot of the carry scope,
+    ;; and the hold given back (r.ls) — the carry slot's count is the one left
     (when cx
-      (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps)
-      (w5-emit-sc-close-neutral mb env (+ (w5-sc-base mb env) (+ d0 1))))
+      (let [nps (-vcount ps)]
+        (loop [j 0]
+          (when (< j nps)
+            (vs.jit.wasm-builder/local-get mb (windex mb (-vnth slots (-vnth ps j))))
+            (w5-emit-hold mb env)
+            (vs.jit.wasm-builder/local-set mb (windex mb (-vnth slots (-vnth ps j))))
+            (recur (inc j))))
+        (w5-emit-sc-close-neutral mb env (+ (w5-sc-base mb env) (+ d0 1)))
+        (w5-emit-cx-keep-ps mb env (+ (w5-sc-base mb env) d0) slots ps)
+        (loop [j 0] (when (< j nps) (w5-emit-rel-neutral mb env (-vnth slots (-vnth ps j))) (recur (inc j))))))
     (w5-loop-open mb (w6-valtype rmt))             ;; loop (result rmt) — w6-valtype maps an offset/FLOAT-box rmt → i32; identity for scalars
     ;; L24: the ITERATION's scope opens at the loop head (re-entered by every recur's br), one above the carry scope when
     ;; the loop carries; a recur closes the iteration with no value, a leaf closes down to the loop's base with the value

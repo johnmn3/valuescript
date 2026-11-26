@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-loop-at
 source src/vs/jit_wasm.vs
-span sha256:66f8d5fca49ac862af99288bed1471ab7403e916d0add9fe279d003403c052c4 4420
-module fn fn.wasm sha256:975dce26f2c83468cc7a3551ba621f8c1ff29446b154a3c5dd51d613623d5f41 15762 kind=1
+span sha256:cb8aa1e7e3ab9e9660023cccdcbe4166f22ae3879c6f5eb279f61e925e9ce9c8 5078
+module fn fn.wasm sha256:4379ee98e03040a077a352b620fad1401efd2bf9282160405d66bc8999eb8e16 22775 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -44,11 +44,11 @@ leaf fn 37 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 38 "vs.jit-wasm/windex"
 leaf fn 39 "vs.jit.wasm-builder/local-set"
 leaf fn 40 "\x02:ok"
-leaf fn 41 "vs.jit-wasm/w5-emit-cx-keep-ps"
-leaf fn 42 "vs.core/rt-drop-own"
-leaf fn 43 "vs.jit.wasm-builder/i32-const"
-leaf fn 44 "vs.jit.wasm-builder/local-get"
-leaf fn 45 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 41 "vs.jit.wasm-builder/local-get"
+leaf fn 42 "vs.jit.wasm-builder/i32-const"
+leaf fn 43 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 44 "vs.jit-wasm/w5-emit-cx-keep-ps"
+leaf fn 45 "vs.core/rt-drop-own"
 leaf fn 46 "vs.jit-wasm/w6-valtype"
 leaf fn 47 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 48 "vs.jit-wasm/w5-sc-open-loop?"
@@ -65,6 +65,7 @@ inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-cx-env
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w5-emit-hold
+inline vs.jit-wasm/w5-emit-rel-neutral
 inline vs.jit-wasm/w5-emit-sc-close-neutral
 inline vs.jit-wasm/w5-hold-fi
 inline vs.jit-wasm/w5-hold-loop-env
