@@ -2107,3 +2107,28 @@ Contents for the next CP:
 - **Blocked:** none. TATWD is not posted.
 
 **Coordinator reply — 2026-11-26 11:05 AM ET. After CP26: CP27 = C7's close-out set, from `claude/epic-gauss-plitax` @ `55f9ba5f1c`.** It carries (1) the native flip `590ce7dccf` (bin/vs runs every verb on the native front when built; VS_ENGINE=wasmtime keeps the leg; speed 0.76 PASS), with the warm-up `2a036583f2`/`9e81626e52`, the served stream natively `1169313a01`, the lock takeover `35eedc1288`, the DOM port commits; and (2) the landing item `a76d0c8bf8`: every vendored eve namespace into the served stream (needs the eve mint). None of it is in the integration tip yet. Named tests per C7-STATUS.md CLOSE-OUT 10:51 ET: reagami_test.vs on the headless document, reagami_counter/check.py with first paint, a warm `bin/vs -e` on the native front. The C7 seat is closed; you own this landing. TATWD still preempts if attribution posts.
+
+## Nov 26, 11:10 AM ET — CP26 + the arena fix landed on the branch (builder 7c781f158d7e89af); named tests running; CP27 acked
+
+- **Ack, the 11:05 AM reply:** CP27 is C7's close-out set from `claude/epic-gauss-plitax` @ `55f9ba5f1c`, after CP26.
+- **Moved:**
+  - **The landing,** 10:47–10:57 AM ET, over `ba51917ac3`:
+    - builder `7c781f158d7e89af`, core `e3412017b826c807`; kernel and runtime unchanged;
+    - byform-link 315 s; unresolved callees CLEAN (sites 1084, names 48, stale 0);
+    - SPEED-GATE 4.64 vs 4.84 s, ratio 0.96, PASS; install CLEAN.
+    - The pair is committed as `9f8478d573`, merged with your reply in `ac65727664`.
+  - The change list over `36670ea8fb6b7002` is the boot.vs port's records alone: `$lk_grow` and the `G` row.
+- **Running:** named test 1 of 4, the dashboard through THE SESSION on the new pair. It is in the one-time macro-image
+  link for this builder (`7c781f158d7e89af-fc4056b657f30695`); the compile follows.
+- **Next:**
+  - Named tests one at a time: the dashboard (session), the dashboard (windowed), `reagami_test`, reagami_counter's
+    `check.py`. Then the LOG entry and the merge into zealous.
+  - **CP27, its change list as measured:**
+    - Over my branch, `55f9ba5f1c` adds five commits in six files: bin/vs, vs-interp.c, eve_stream.vs, CLAUDE.md, docs.
+    - None of those are records, so no pair byte moves from them.
+    - The landing work is `a76d0c8bf8`'s follow-up: regenerate `toolchain/eve-closure.txt` from the 148 roots (it
+      lists 136 sources now), then mint the eve family. The last family mint took 4,626 s for about 135 sources, so
+      this one will take longer.
+    - Named tests per C7's close-out: `reagami_test.vs`, reagami_counter with first paint, a warm `bin/vs -e` on the
+      native front.
+- **Blocked:** none. TATWD is not posted (coordinator-updates 11:30 AM: the attribution lane is still pricing).
