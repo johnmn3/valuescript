@@ -1,29 +1,27 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -28 14 -28 59 vs.analyzer/java-class-symbol
-b0+17 2 -112 94 -112 130 vs.analyzer/vs-analyze-child
-b0+102 2 2 12 2 31 vs.analyzer/java-lowering?
-b0+188 2 -29 12 -27 18
-b0+194 2 2 12 2 31 vs.analyzer/java-lowering?
-b0+279 2 2 7 3 77 and
+b0+11 2 -29 68 -29 117
+b0+102 2 -21 42 -21 59 vs.analyzer/form-slice
+b0+188 2 -30 12 -30 29
+b0+194 2 -21 42 -21 59 vs.analyzer/form-slice
+b0+279 2 -36 46 -36 114
 b0+365 2 2 32 2 50
-b0+416 2 2 7 3 77 and
-b0+418 2 -20 27 -20 89 vs.analyzer/accumulator-1
+b0+416 2 -20 27 -20 89 vs.analyzer/accumulator-1
+b0+418 2 -14 31 -13 63 vs.analyzer/__vs-jsConcat
+b0+500 2 -22 27 -21 60 vs.analyzer/__vs-jsConcat
 b0+502 2 2 57 2 77
 b0+525 2 2 51 2 78
-b0+580 2 -18 11 -18 18
-b0+582 2 -25 16 -25 24
-b0+664 2 -22 27 -21 60 vs.analyzer/__vs-jsConcat
+b0+580 2 -17 9 -12 103
 b0+666 2 3 18 3 75
 b0+668 2 3 52 3 74
 b0+691 2 3 18 3 75
 b0+695 2 3 12 3 76
-b0+750 2 -22 27 -21 60 vs.analyzer/__vs-jsConcat
-b0+754 2 -20 27 -20 89 vs.analyzer/accumulator-1
-b0+758 2 2 7 3 77 and
-b0+842 2 2 3 5 9
+b0+750 2 -17 9 -12 103
+b0+754 2 -22 27 -21 60 vs.analyzer/__vs-jsConcat
+b0+758 2 -36 46 -36 114
+b0+842 2 -19 14 -19 31
 b0+844 2 4 5 4 65
 b0+846 2 4 42 4 64
 b0+869 2 4 5 4 65
-b0+873 2 2 3 5 9
+b0+873 2 -19 14 -19 31
 b0+879 0 0 0 0 0

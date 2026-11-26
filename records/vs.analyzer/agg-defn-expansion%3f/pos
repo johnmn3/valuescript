@@ -61,16 +61,16 @@ b0+2016 2 15 46 15 113
 b0+2020 2 15 21 15 120
 b0+2106 2 15 17 17 25
 b0+2108 2 16 22 16 41 vs.analyzer/agg-tail-str
+b0+2117 2 -64 21 -64 39
+b0+2119 2 16 22 16 41 vs.analyzer/agg-tail-str
+b0+2138 2 -86 50 -86 73
+b0+2142 2 16 22 16 41 vs.analyzer/agg-tail-str
 b0+2356 2 16 61 16 86 vs.analyzer/agg-defn-tail-from
-b0+2579 2 -75 20 -75 34
-b0+2591 2 16 61 16 86 vs.analyzer/agg-defn-tail-from
-b0+2699 2 -86 83 -86 106
-b0+2711 2 16 61 16 86 vs.analyzer/agg-defn-tail-from
-b0+3047 2 16 42 16 87 vs.analyzer/agg-tail-str
-b0+3061 2 -63 26 -63 48
-b0+3069 2 16 42 16 87 vs.analyzer/agg-tail-str
-b0+3205 2 -86 50 -86 73
-b0+3208 2 16 42 16 87 vs.analyzer/agg-tail-str
+b0+2554 2 -75 20 -75 34
+b0+2579 2 16 61 16 86 vs.analyzer/agg-defn-tail-from
+b0+3047 2 -86 23 -86 42
+b0+3057 2 -63 26 -63 48
+b0+3061 2 -86 23 -86 42
 b0+3296 2 16 19 16 88
 b0+3300 2 15 17 17 25
 b0+3306 2 14 15 18 23
