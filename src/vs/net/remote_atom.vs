@@ -28,6 +28,7 @@
    names the old root key and every old block the new value no longer reaches. The stored tree is named by the keys
    the store holds its blocks under, never by re-encoding the old value: a value an older writer stored (the image
    before the narrowing) re-encodes to other keys."
+  {:vs/lang true}
   (:refer-clojure :exclude [deref swap! reset!])
   (:require [vs.host :as host]
             [vs.net.coordinator :as coord]
