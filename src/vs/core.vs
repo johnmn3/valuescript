@@ -12561,7 +12561,7 @@
 ;; before any of its own code runs, so only a dynamic require after a configure reaches it; handing the early config over at compose time is
 ;; a new rule (the plan carries none), so the edge is a named limit, not a silent one.
 (defn prog-h-pool-config-place []
-  (let [m (rt-var-find "vs.thread/pool-config")]
+  (let [m (rt-var-find "vs.base.thread/pool-config")]
     (if (rt-nil? m) (prog-h-place " vs-pool-config" (rt-nil)) m)))
 (defn thread-pool-config [] (js/kr.runtime_deref (prog-h-pool-config-place)))
 ;; a pool future's value, or the body's OWN exception (VSv1's Promise.all rejects with it; vs.thread join-settled), not
