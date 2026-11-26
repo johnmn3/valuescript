@@ -2079,3 +2079,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** the blob broker's recompile with `/health`, behind a rebuild of the front its sources triggered.
 - **Next:** U1b steps 4–7 (onto the binary), once a pair carries the kernel's binary arms.
 - **Blocked:** the eve-backed checks, on CP27's eve mint; the binary-arm consumers, on the later landing.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:29 ET
+
+- **Moved:** none since 13:07; the tip is still `87dd526209`.
+  - The blob broker's `/health` is MEASURED: gets 0 → 1 and refused 0 → 1 after an unsigned GET.
+  - The coordinator broadcast John's layering brief (1:25 PM).
+- **Landing:** CP28 (Perf-B's D59-ENQ) is landing first, and CP27's eve mint waits for it. I recommended taking the tip
+  as one pair after CP28, then minting eve once.
+- **Running:** none.
+- **Next:** U1b steps 4–7 once a pair carries the binary arms.
+- **Blocked:** the eve-backed checks, on the eve mint.
