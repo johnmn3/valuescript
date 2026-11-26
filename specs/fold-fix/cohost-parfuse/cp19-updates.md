@@ -1617,3 +1617,16 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
   ET; the leash is 5,400 s. Load 1.0.
 - **Next:** CP24 when its list arrives.
 - **Blocked:** none.
+
+## Nov 26, 1:23 AM ET — eve_disk_test with the stream off: 292 / 0 on CP23
+
+- **Moved:** this branch has the result appended to the LOG (LOG.md, Nov 26 1:23 AM ET). Re-run here on the landed pair
+  `cc07b5eb5e01b715`:
+  - `VS_EVE_STREAM=0` compile rc 0 in **1,494 s**, the first measured price for it;
+  - the module validates;
+  - run under vs-eve-host per the test's own header: **292 passed, 0 failed**.
+
+  This confirms binary-finish's figure. The stream-on route stays Toby's §7.4 successor item.
+- **Running:** nothing.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
