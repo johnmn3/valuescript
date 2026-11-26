@@ -5090,3 +5090,43 @@ C7-STATUS 09:18 ET):
    Web Worker, no page errors, no failed requests.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`, then CP27 as one unit (the 12:08 PM ET mailbox entry).
+
+## Nov 26, 1:38 PM ET — CP27 + CP28 LANDED on the branch (not yet merged): A1 vs.base.thread + the emitter item; TATWD item 1 (D59-ENQ)
+
+**CP27's pair:** builder `104bf354b44e36ff`, core `ab57762b8706d416` (`076fe23163`), 12:45–1:00 PM ET, over
+`claude/epic-gauss-plitax` @ `8cac599215` merged (`6cf6fc25e1`; C7's close-out `55f9ba5f1c`, A1 `8cac599215`, the
+emitter item `b03a3c934b`).
+
+- Records:
+  - the mesh port re-encoded, 81/81 KERNEL-ENCODE-PARITY equal (736 s);
+  - boot re-encoded, 484/484 equal;
+  - `src/vs/thread.vs`'s 35 records and 8 `clo-*` removed (the namespace moved to `src/vs/base/thread.vs`, an eve
+    family source) (`7aa81072cc`);
+  - core.vs and jit_wasm.vs harvested on `7c781f158d7e89af`, 231 s (`c753af6986`).
+    - The harvest needs the `vs/` layout (session-start.py's REPO is the tree's parent), so it was run through
+      `.work/dev-image/vs`. Its first run, without that layout, read `FileNotFoundError /home/user/vs/…`.
+- Records check after: stale 11, every one an eve family source's (eve.host, eve.process, eve.thread-host,
+  `vs.mmap/-answer!`).
+- byform-link CLEAN (sites 1082); **SPEED-GATE 4.59 against 4.58 s, 1.00, PASS**; install CLEAN.
+
+**CP28's pair (TATWD item 1, D59-ENQ):** builder `714580cf40b6f852`, core `b5546a12a685a459`, kernel
+`b131cc7434c28290` (was `2832f96e4d543d8e`), runtime `cba89232d69736b6` unchanged.
+
+- Carries Perf-B's `perfb/d59-enqueue` @ `30a6d50350`, tally.vs: `tl_enqueue_d` / `tl_enqueue_u0` pend a refused put,
+  not a queued one.
+  - Merged as `2cf0016e8e`: tally.vs plus C7-STATUS.md, nothing else (a branch merge where a cherry-pick was meant).
+- **Kernel leg** (1:07–1:14 PM ET):
+  - `KERNEL_KEYSTREAM=1 scripts/kernel-rebuild`, fresh rebuild dir, window 160: 1820 bodies, 12 windows, 243 s;
+  - wat2wasm; census `ks_lowered` present (K1); 404,545 B, byte-equal to Perf-B's probe-pair kernel;
+  - runtime leg K1, 98 s, byte-identical.
+  - `kernel-provenance.json` rewritten for this kernel; it named CP15's `ad3b0e7f`, two kernels back.
+- byform-link CLEAN; **SPEED-GATE 4.52 against 4.89 s, 0.92, PASS**; install CLEAN (1:14–1:29 PM ET).
+- **Named tests,** one `vs test` over the seven files on the landed pair (459 s):
+  - `reduced_tag_tally`, `pmap_release`, `retire_oracle_seeds`, `d2_stream_alloc`, `wbuf_record`: PASS.
+  - `kcas_displaced_old` 11 passed, 1 failed, and `retire_oracle_pins` 30/1. Both are the same counts Perf-B read on
+    CP25 and on the fix pair, so they are pre-existing, not this change.
+
+**Not merged yet:** CP27's eve family (vs.base.thread and the stale four) is minted on the pair that carries every
+eve-source change: CP29 (THE LINE VIEW, TATWD item 3), then CP30 (the inspector's tip). Merging before that mint would
+leave every `vs.thread` program on the integration branch compiling eve from source. CP27 and CP28 merge with that
+mint's named tests.
