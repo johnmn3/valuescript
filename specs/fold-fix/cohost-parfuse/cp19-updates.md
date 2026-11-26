@@ -1751,3 +1751,11 @@ Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, s
 - **Running:** nothing; load 0.0.
 - **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
 - **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 5:21 AM ET
+
+- **Moved:** nothing new on this branch since `80cf3ca2f3` (verified with `git ls-remote`). Zealous is at `0a6c849329`:
+  C7-STATUS 05:09 ET, agent-reported, says C7's boot.vs core-name item is on a probe pair. No sha is posted yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
