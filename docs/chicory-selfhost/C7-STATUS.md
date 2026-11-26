@@ -1255,3 +1255,10 @@ STATUS — C7 seat — 2026-11-25 22:47 ET — narrowing the CP21 remote-atom ar
 - **Running:** load!'s steps one by one (snapshot-of, hold-lease!, load!) through their vars.
 - **Next:** the call → fix at its source → net_remote_atom_test green → inspect/check.py.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:08 ET — still on the CP21 remote-atom arity defect
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Running:** load!'s steps one by one, now inside a fn (the first try's top-level def ran the broker call at compile
+  time, THE SESSION loading a computed def — a probe error, not the defect).
+- **Next:** the call → fix → net_remote_atom_test → inspect/check.py. **Blocked:** none.
