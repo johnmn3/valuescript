@@ -2,7 +2,8 @@
 vs-pos 1 relative
 b0+11 2 2 12 2 29 vs.jit-wasm/ir-type-key
 b0+498 2 2 3 9 15
-b0+500 2 3 5 9 14
+b0+500 2 3 9 3 26
+b0+596 2 3 5 9 14
 b0+598 2 4 16 4 27 vs.jit-wasm/-wsrn
 b0+604 2 4 7 5 62
 b0+606 2 5 13 5 22

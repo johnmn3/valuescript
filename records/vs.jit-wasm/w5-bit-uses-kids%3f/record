@@ -1,0 +1,14 @@
+vs-record 1
+name vs.jit-wasm/w5-bit-uses-kids?
+source src/vs/jit_wasm.vs
+span sha256:4e42af4b1beaf97a36ba1775cdd363d8c1cdcb6361c630db007e5e0897453b73 748
+module fn fn.wasm sha256:581ffc04fee884ada29cf6dc0b81779003c54a296004cb334ea155f54a7c4434 1683 kind=1
+leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 1 "vs.jit-wasm/w7i-node-ref"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/w5-bit-uses-only?"
+leaf fn 4 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 5 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 6 "vs.jit-wasm/ir-count"
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

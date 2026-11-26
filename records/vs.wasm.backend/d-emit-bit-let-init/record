@@ -1,0 +1,12 @@
+vs-record 1
+name vs.wasm.backend/d-emit-bit-let-init
+source src/vs/wasm/backend.vs
+span sha256:887388fd68b87ccaceb55c7d48f2b0588763748135b12b3932cc4d7771ba4239 256
+module fn fn.wasm sha256:bb902649b05e24fcf6342adf9861ed23f0e0b2ee3924c7d320ec6d2b06fe1db2 598 kind=1
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w5-raw-read?"
+leaf fn 2 "vs.wasm.backend/d-emit-raw-read"
+leaf fn 3 "vs.wasm.backend/d-emit-raw-read-var"
+inline vs.wasm.backend/cx-mb
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

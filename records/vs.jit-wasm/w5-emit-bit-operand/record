@@ -1,11 +1,13 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-bit-operand
 source src/vs/jit_wasm.vs
-span sha256:a09a15fe6fa88200f914848d5abf3ff55011c9a94e6f788bc4beee997613e355 215
-module fn fn.wasm sha256:84408a7e79b6876ee1dc0c7b217424eee6f5c79d820e2ff314206a1422826817 556 kind=1
+span sha256:4ae337704ca3bfc784c9daf1c4a81d6ef2d1591f504ab748dcf0f6c9032a0559 332
+module fn fn.wasm sha256:9700a5475ecf6eff4ef3ee520ca80e5b8353629736a65426aca970d691092cec 739 kind=1
 leaf fn 0 "vs.jit-wasm/w5-raw-read?"
 leaf fn 1 "vs.jit-wasm/w5-emit-raw-read"
 leaf fn 2 "\x02:ok"
-leaf fn 3 "vs.jit-wasm/w5-emit-bit-operand-at"
+leaf fn 3 "vs.jit-wasm/w5-raw-read-var?"
+leaf fn 4 "vs.jit-wasm/w5-emit-raw-read-var"
+leaf fn 5 "vs.jit-wasm/w5-emit-bit-operand-at"
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

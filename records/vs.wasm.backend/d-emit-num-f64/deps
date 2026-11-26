@@ -1,5 +1,8 @@
+vs.jit-wasm/w5-raw-read-var?
 vs.jit-wasm/w5-raw-read?
+vs.macros/cond-core
 vs.macros/defn-core
 vs.wasm.backend/cx-mb
 vs.wasm.backend/d-emit-num-f64-host
 vs.wasm.backend/d-emit-raw-read
+vs.wasm.backend/d-emit-raw-read-var

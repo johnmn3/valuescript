@@ -1,0 +1,12 @@
+<
+inc
+vs.jit-wasm/bind-init
+vs.jit-wasm/ir-bind-slot
+vs.jit-wasm/ir-body
+vs.jit-wasm/nbinds
+vs.jit-wasm/w5-bit-uses-only?
+vs.jit-wasm/w5-raw-read-var?
+vs.jit-wasm/w5-raw-read?
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

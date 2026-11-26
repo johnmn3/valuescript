@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-tail-node
 source src/vs/wasm/backend.vs
-span sha256:ed73dcb4b802886a02a2117bdc5920188fc62febc6e8661363426be643d80b37 3382
-module fn fn.wasm sha256:658ee98bbfb22b53c3dce8c9620a6154ff9f2992092202651204e60e4fadc6fc 6590 kind=1
+span sha256:123cb4b469cc3c2f81e885801e4eb46b9e7426dd87d1c2bb43ac08e553a0e1d8 3547
+module fn fn.wasm sha256:9f8fc49b0fffb8b63fff877cb012f89c15a0acf59dd7fd8fa0fbaecaa8a087a0 7095 kind=1
 module clo-fab6dda282d9433d clo-fab6dda282d9433d.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-fab6dda282d9433d capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
@@ -49,33 +49,37 @@ leaf fn 41 "vs.wasm.backend/d-sc-open"
 leaf fn 42 "vs.compiler-utils/dsl-list1"
 leaf fn 43 "vs.compiler-utils/dsl-list0"
 leaf fn 44 "slot"
-leaf fn 45 "vs.jit-wasm/w5-binding-mt"
-leaf fn 46 "vs.jit-wasm/w5-hold-slot?"
-leaf fn 47 "vs.jit-wasm/w5-hold-scalar-node?"
-leaf fn 48 "vs.wasm.backend/callee"
-leaf fn 49 "vs.jit-wasm/w5-env-put"
-leaf fn 50 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 51 "greater-than"
-leaf fn 52 "vs.jit-wasm/w5-boolmark"
-leaf fn 53 "vs.jit-wasm/w5-nummark-env"
-leaf fn 54 "vs.jit-wasm/w5-holdmark"
-leaf fn 55 "vs.jit-wasm/w5-typekey-call?"
-leaf fn 56 "vs.jit-wasm/w5-typekey-marker"
-leaf fn 57 "\x01wasm\x00set!"
-leaf fn 58 "vs.jit-wasm/windex"
-leaf fn 59 "l"
-leaf fn 60 "str"
-leaf fn 61 "vs.reader-host/sym"
-leaf fn 62 "vs.compiler-utils/dsl-list3"
-leaf fn 63 "body"
-leaf fn 64 "vs.compiler-utils/form-count"
-leaf fn 65 "vs.jit-wasm/w5-ah-noreturn-callee?"
-leaf fn 66 "\x01wasm\x00drop"
-leaf fn 67 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 68 "vs.wasm.backend/d-ah-hook"
-leaf fn 69 "vs.wasm.backend/rt-pos-link"
-leaf fn 70 "vs.compiler-utils/dsl-list2"
-leaf fn 71 "\x01wasm\x00unreachable"
+leaf fn 45 "vs.jit-wasm/w5-bit-let?"
+leaf fn 46 "vs.jit-wasm/w5-binding-mt"
+leaf fn 47 "vs.jit-wasm/w5-hold-slot?"
+leaf fn 48 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 49 "vs.jit-wasm/w5-raw-read?"
+leaf fn 50 "vs.wasm.backend/d-emit-raw-read"
+leaf fn 51 "vs.wasm.backend/d-emit-raw-read-var"
+leaf fn 52 "vs.wasm.backend/callee"
+leaf fn 53 "vs.jit-wasm/w5-env-put"
+leaf fn 54 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 55 "greater-than"
+leaf fn 56 "vs.jit-wasm/w5-boolmark"
+leaf fn 57 "vs.jit-wasm/w5-nummark-env"
+leaf fn 58 "vs.jit-wasm/w5-holdmark"
+leaf fn 59 "vs.jit-wasm/w5-typekey-call?"
+leaf fn 60 "vs.jit-wasm/w5-typekey-marker"
+leaf fn 61 "\x01wasm\x00set!"
+leaf fn 62 "vs.jit-wasm/windex"
+leaf fn 63 "l"
+leaf fn 64 "str"
+leaf fn 65 "vs.reader-host/sym"
+leaf fn 66 "vs.compiler-utils/dsl-list3"
+leaf fn 67 "body"
+leaf fn 68 "vs.compiler-utils/form-count"
+leaf fn 69 "vs.jit-wasm/w5-ah-noreturn-callee?"
+leaf fn 70 "\x01wasm\x00drop"
+leaf fn 71 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 72 "vs.wasm.backend/d-ah-hook"
+leaf fn 73 "vs.wasm.backend/rt-pos-link"
+leaf fn 74 "vs.compiler-utils/dsl-list2"
+leaf fn 75 "\x01wasm\x00unreachable"
 leaf clo-fab6dda282d9433d 0 "forms"
 leaf clo-fab6dda282d9433d 1 "vs.jit-wasm/ir-get"
 leaf clo-fab6dda282d9433d 2 "vs.wasm.backend/d-emit-stmt"
@@ -90,6 +94,7 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/nbinds
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
+inline vs.wasm.backend/d-emit-bit-let-init
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/d-tail-release
