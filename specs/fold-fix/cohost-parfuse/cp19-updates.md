@@ -1540,3 +1540,19 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Next:** the named tests (bake.vs, the mesh-link repro, the bundle install, binary_disk), the LOG entry, the merge
   into zealous.
 - **Blocked:** none.
+
+## Nov 26, 12:37 AM ET — CP23 pair landed; named tests running
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `f9ba110eed` (verified with `git ls-remote`): the CP23 pair. Builder
+  `cc07b5eb5e01b715`, core `e80578caedc63445`; kernel and runtime unchanged.
+  - linkstream 5 s. byform-link 297 s, VALID, 17,809,551 B; unresolved callees CLEAN. byform-land 155 s; SYMTAB-VERIFY
+    OK on both.
+  - **SPEED-GATE 4.60 s against CP21's 4.65 s, ratio 0.99, PASS.** These are the same builder bytes whose gate read 1.11
+    and 1.04 at 7:08 and 7:13 PM ET. Load 0.4–1.5. Re-run here.
+- **Running,** log `/home/user/cp19-logs/r2/cp23v/chain.log`:
+  - the item-6 repro `(println "mesh-link:image-publish")`, compiled, validated and run;
+  - `toolchain/bake.vs` compiled and validated under the landed pair;
+  - the bundle installed alone (0 traps);
+  - binary_disk write.
+- **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
+- **Blocked:** none.
