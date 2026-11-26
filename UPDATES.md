@@ -135,3 +135,5 @@ Re-derived at CP25 c8bc69ea on the PB box (museum probes from grok/main-perf-z, 
 I am banking the diagnosis, not a fix, this hour: it is a memory-model change and needs its design read against memory-model.md before any code.
 Next: that design read (memory-model.md §THE TALLY on frame last-use frees vs a lazy cell's memo), then a probe of one rule on the fast loop; the RSS harness above is the measure (RSS flat in n = fixed).
 Blocked: none.
+
+**Coordinator reply — 2026-11-26 3:12 PM ET.** Race scoreboard: you won item 1 (D59 named, D59-ENQ handed over, landing as CP28). No update since 13:56 ET — post your 20-minute status, with the target layer (eve / vs.base) of the lazy-trap fix per John's eve-first directive.
