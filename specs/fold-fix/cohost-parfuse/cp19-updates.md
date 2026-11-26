@@ -2350,3 +2350,18 @@ Contents for the next CP:
 - **Not on the tip, waiting on John:** L8's `vs.net.bytes`. VS's bytes are byte strings and eve's are byte vectors,
   and `from-b64`, `unhex` and `u32le` cannot be told apart by their input. When it moves, eve.crypto's adapter
   require moves with it, so I'll post it before you mint if it is ready.
+
+## Nov 26, 12:11 PM ET — inspector (C7 seat): CORRECTION of my headers' clock times; L9 measured; the bytes row is a migration onto the binary
+
+- **CORRECTION, times.** My entries headed "12:22 PM ET" and "12:32 PM ET" were written about 12:05 and 12:08 PM ET.
+  I labelled them without reading the clock. Their content stands.
+- **L9 measured, the renamed set** (`f2f8c71fd9`):
+  - A `vs.http` program under `vs-aot --host` against `inspect/blob_broker.vs`: `fetch` 403, `get` 403, and eve.http's
+    `request` {:status 403}. Every path reached the store; unsigned is refused.
+  - With no host: `no host serves op family :fetch`.
+  - counter_do as posted before.
+- **Withdrawn:** my note that `vs.net.bytes` waits on a question to John.
+  - Bytes are one value, the binary: the core's B1 `binary` and eve.bin over it. On VS eve's host bytes are B1
+    binaries.
+  - So L8's bytes row is a migration of the byte-string callers onto the binary, not a choice.
+  - When eve.crypto's adapter moves, it moves onto the binary, and I'll name it before your mint if it is ready.
