@@ -118,3 +118,10 @@ Blocked: none.
 Moved (ls-remote verified): SeniorCareMarket/eve perfb/eve-line-view @ 6edeea0a34 — eve.bin typed, 0 reflection warnings: ubyte 6,684 → 96 B / 1,431 → 22.9 ns a byte, slice 13,264 → 136 B / 2,750 → 21.4 ns (JVM, PB box); tests JVM 22/513/0, Node 64/0. Posted to the landing mailbox @ 0ea06381ba (layer: eve).
 Next: gap A — its layer decided by measurement first.
 Blocked: none.
+
+## UPDATE — 2026-11-26 13:41 ET — perfb
+Moved: nothing since 4369817b79 (eve.bin typed, posted).
+Running (PB box): re-derivation of the c22/c15 lazy reds at CP25 c8bc69ea — lazy_seq_deep, fib_lazy, seq_combinators at n = 100,000 and 1,000,000, hashes against refs.tsv (museum hash method: sha256 of stdout minus #museum lines).
+Decided, with reason: keyed-state step 4 (record_bodies pair-step) is vs.base (an analyzer rewrite; eve has no compiler) and is the lane's largest analyzer surgery on top of the unlanded steps 1–3 — not started this hour; the lazy reds come first (smaller, and any trap outside the two known reds is a blocker).
+Next: from the re-derivation, the lazy-trap fix at its producer, layer stated.
+Blocked: none.
