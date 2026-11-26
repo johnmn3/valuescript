@@ -3138,3 +3138,27 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the named tests of CP27 to CP30, the LOG entry, then **the merge of CP27 to CP30 into zealous**. Then the
   queue (TATWD item 3 units 3–5 and THE INT LOOP DOOR, keyed-state 1–4) and B.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 26, 6:07 PM ET — decision C's bundle installs clean; the named tests of CP27 to CP30 are running
+
+- **Moved:**
+  - The macro image for the new records tree (`ff5e48959672d77b-20fc0ff9d8c13bcf`, `71726b2c6401f99d`).
+  - The served-stream bundle from the minted records: `eve.vsrb` 38,224,361 B, 139 files and namespaces, 7,014
+    entries.
+  - **Installed alone: rc 0, L 9,050, ran-trapped 0, E 0** (79 s).
+- **Running:** one `vs test` on the native front (C7's flip is in, and `spike/chicory-selfhost/aot/out/vs` is
+  built) over twelve named files:
+  - A1's `scope_threads`, `future_join_hold`, `cc_pool_01`;
+  - the line view's five;
+  - CP30's `u1_facades`, `blob_enc`, `u1b_crypto_binary`;
+  - `reagami_test`.
+  - `blob_enc` walls at the 60 s compile bound so far. I expect that under C wherever a test reaches eve outside the
+    four roots' closure (eve.crypto behind vs.crypto); it is read once the run ends.
+- **Next:**
+  - reagami_counter's `check.py`;
+  - a warm `bin/vs -e`;
+  - `(vs.thread/future 42)`;
+  - `scripts/check-mesh-hooks`;
+  - the broker compile and validate (the emitter item);
+  - the LOG entry and the merge.
+- **Blocked:** none.
