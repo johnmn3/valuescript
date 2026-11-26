@@ -2051,3 +2051,20 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - eve-backed runtime checks over 290 s until CP27's eve mint;
   - the broker under the simulator, on the emitter item;
   - CP27's pin versus the tip: my note to the coordinator is posted, no reply yet.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:01 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` eceed00367; eve c1bd2857 → 6ab5ee7d). John asked for the
+  plan's items in a row (~12:45 PM). Done since 12:39:
+  - 56 plain facades;
+  - L2 `vs.atom`, L7 `vs.crypto`, L8 the `vs.net` bases and facades;
+  - U2: `vs.net.remote-atom` deleted, its callers on `vs.atom/at`;
+  - two kernel items, the binary arms and twins (dsl-port-gate EMITTED);
+  - eve.encoding's codec slots filled;
+  - U4 thread runtime;
+  - U6: `vs inspect` is the simulator, with no bb;
+  - U5: the dashboard as the page host's worker thread and a peer on `vs.atom/at`.
+  - Each unit's state and its wait are in INSPECT-SIMULATOR-PLAN §1b.
+- **Measured:** net_graft_test, eve_wire_test and tl_02c_coordinator_cas_test pass on the renamed bases.
+- **Next:** U1b steps 4–7, the leaf codecs, the wire consumers and the tests onto the binary.
+- **Blocked:** the eve-backed checks, on CP27's mint; the broker and the binary arms, on the landing.
