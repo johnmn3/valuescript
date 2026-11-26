@@ -7575,6 +7575,20 @@
 ;; the consumer's unbox — what the call did before, the same operands in the same order. MEASURED before (probe pair
 ;; c77af542, PB box, guest profile of the speed probe over 1,000,000 B): vs.core/prog--aget--2 23.8%, box-i32 18.1% and
 ;; prog:lookup-value 9.0% of all samples, one aget call and one fresh box per compression round from this read.
+;; THE VAR ARRAY READ's index, read with no evaluation of its own (the derived scratch holds the array): w5-raw-ix-kind's 1
+;; (a non-negative i32 literal), 2 (an i32 local, no nil / bool), 3 (an f64 local) and 5 (a rung long) — and 3 for a rung
+;; Double local (its wasm local an f64, read and tested as THE RAW READ tests an f64 index), which w5-raw-ix-kind answers 0
+;; (MEASURED: SHA-256's compression counter, `(+ t 1)` from 0, is one; THE RAW READ, which classes by value type, read
+;; `(aget w t)` raw beside it while `(aget k-table t)` took the row). 0: not an index this arm reads.
+(defn w5-var-ix-kind [mb ix env]
+  (let [k (w5-raw-ix-kind mb ix env)]
+    (cond
+      (or (= k 1) (= k 3) (= k 5)) k
+      (= k 2) (if (= (w5-nilbool-kind ix env) 0) 2 0)
+      (and (= (ir-type-key ix) 0x4e4c4f43) (< (local-fnidx mb ix) 0) (>= (ir-local-slot ix) 0)
+           (let [et (w5-env-get env (ir-local-slot ix))] (or (= et 0xF3) (= et 0x7c))))   ;; a rung Double or an f64: an f64 wasm local
+      3
+      :else 0)))
 (defn w5-raw-read-var? [mb node env]
   (if (< (numbox-scratch mb) 0)
     false
@@ -7582,14 +7596,13 @@
       (and (w5-f3j?) (uni-flag mb) (not (w5-rung-frame? env)) (= (ir-call-argc node) 2)
            (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
            (= (ir-type-key (call-arg node 0)) 0x4e53594d)
-           (let [ix (call-arg node 1) k (w5-raw-ix-kind mb ix env)]
-             (or (= k 1) (= k 3) (and (= k 2) (= (w5-nilbool-kind ix env) 0))))
+           (> (w5-var-ix-kind mb (call-arg node 1) env) 0)
            (= (-vcount (w5-ah-locals mb node env)) 0))
       false)))
 ;; want 0: the element as a bit operand (ToInt32) · 1: as an f64. Leaves that raw number on the stack
 (defn w5-emit-raw-read-var [mb node env want]
   (let [ix (call-arg node 1) t (w5-mmap-scratch mb) nb (numbox-scratch mb)
-        ik (w5-raw-ix-kind mb ix env) li (if (or (= ik 2) (= ik 3)) (local-windex mb ix) -1)]
+        ik (w5-var-ix-kind mb ix env) li (if (or (= ik 2) (= ik 3)) (local-windex mb ix) -1)]
     (w5-emit-as-boxed mb (call-arg node 0) env (w6-mt-host))
     (vs.jit.wasm-builder/local-set mb t)
     (w5-emit-raw-test mb t)

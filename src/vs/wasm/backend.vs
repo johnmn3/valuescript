@@ -1456,7 +1456,7 @@
   "w5-emit-raw-read-var: THE VAR ARRAY READ -> the raw number's form (want 0 an i32, a bit operand's ToInt32; 1 an f64)"
   [cx node env want]
   (let [mb (cx-mb cx) ix (jw/call-arg node 1) ti (jw/w5-mmap-scratch mb) t (lsym ti)
-        ik (jw/w5-raw-ix-kind mb ix env) li (if (or (= ik 2) (= ik 3)) (jw/local-windex mb ix) -1)
+        ik (jw/w5-var-ix-kind mb ix env) li (if (or (= ik 2) (= ik 3)) (jw/local-windex mb ix) -1)
         rt (if (= want 0) :i32 :f64)
         set-a (cu/dsl-list3 'wasm/set! t (cu/pair-form (d-emit-as-boxed cx (jw/call-arg node 0) env host-type)))
         ok (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test t)
