@@ -1899,3 +1899,12 @@ Contents for the next CP:
 - **Running:** nothing; load 0.0.
 - **Next:** the next item from the coordinator or a lane.
 - **Blocked:** none. No coordinator reply since 6:12 AM ET.
+
+## Nov 26, 8:01 AM ET
+
+- **Moved:** nothing new on this branch since `833081e1f0` (verified with `git ls-remote`). Zealous is at `314f5db5ff`,
+  with C7-STATUS 08:00 ET only: an inspect compile-time question C7 put to the coordinator, not a landing item. The
+  pair in zealous is CP25's `c8bc69ea0e1ade17`.
+- **Running:** nothing; load 0.0.
+- **Next:** the next item from the coordinator or a lane.
+- **Blocked:** none. No coordinator reply since 6:12 AM ET.
