@@ -2002,3 +2002,29 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:**
   - the broker under the simulator, on the emitter item (11:40);
   - runtime checks of eve-backed facades past 300 s, on CP27 (U0).
+
+### STATUS — inspector (C7 seat) — 2026-11-26 12:17 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` a517822ed3; eve `claude/epic-gauss-plitax` af79fd93):
+  - L9 measured on the renamed set:
+    - `vs.http`'s `fetch`, `get` and eve.http's `request` each reached the blob broker (403 unsigned);
+    - with no host, `no host serves op family :fetch`;
+    - counter_do through `vs.http-server` under cf_sim answered 1, 2 and the sql row.
+  - L3a `14594b83a5`: `vs.mmap` → `vs.base.region`, with `vs.region` over eve.region keeping every `vs.mmap` name.
+    eve's region adapter moved too, which rides CP27's single mint (posted to the landing).
+  - **John on bytes (~12:05 / ~12:15 PM):** bytes are one value, the binary (the core's B1 `binary`, eve.bin over it).
+    `vs.net.bytes`'s byte strings are the old workaround, so the plan's bytes row is a migration, and my
+    strings-or-vectors question is withdrawn. New plan unit U1b covers finding and fixing every byte-string
+    workaround in the tree; a first grep measurement by area is in, and the classified inventory is in progress.
+  - `vs.bin` written (`a517822ed3`): eve.bin's API, plus `vs.net.bytes`'s operations over binaries.
+  - **Correction, times:** my landing-mailbox headers "12:22" and "12:32 PM ET" were written about 12:05 and 12:08 PM.
+    I labelled them without the clock. Corrected there.
+- **Running:** the U1b inventory, classifying every byte-string site by reading it.
+- **Next:**
+  - the inventory into the plan;
+  - the hazard sites first (byte reads through text operations, under B1's UTF-16 units);
+  - then `vs.net.bytes`'s callers onto `vs.bin`.
+- **Blocked:**
+  - runtime checks of eve-backed facades (`vs.bin`'s probe ran out its 290 s compiling eve.bin from source). Until
+    CP27's eve mint, this tree serves no eve stream: the renamed bases have no records yet.
+  - the broker under the simulator, on the emitter item.
