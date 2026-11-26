@@ -329,3 +329,97 @@ last entry on `binary-finish`; it pushes nothing more here.
 - **CP22 warning: do not land item 2 from bc6ed600d9 as-is** — the landing procedure's link/mint will hit the same assertion.
 - **Next (this lane):** repair — re-mint the affected sources whole with toolchain/eve-mint under the gen-1-prime image (jlog, atom, flat/chunk, array, deftype-proto macros, ConcurrentHashMap.vs), re-run the three censuses to zero, records check, full evestream + stream-on compile (re-opens the original link question on a consistent tree), then a CP22 correction post to the landing lane. Then the round trip, Round B, section 5.2 bars.
 - **Blocked:** none. One fallback leg (macro-image link for the shipped builder, from the item-4 repro) was still running at bank time; log ~/bn/i4-shipped-compile.log on J.
+
+## STATUS — 2026-11-25 23:08 ET — the binary-native seat (repair)
+
+- Moved: the item-3 repair is DONE and pushed; binary-finish tip below (ls-remote verified against github.com).
+  - Repair (d98cdd5453): the whole eve closure (136 sources) re-minted with toolchain/eve-mint under the tree's builder of record (CP21 dev image, minter e42c97f1484e4f05) — NOT gen-1-prime: records.py check's provenance rule reads a foreign-builder family mint ~2,400 stale (measured on a gen-1-prime CHM scratch: 207/207 stale), so the banked plan's image choice was corrected on that measurement. ConcurrentHashMap.vs re-minted from the LOADER posture with its java-closure context (src/vs/interop.vs, src/java/util/AbstractMap.vs); its 23 defs joined over the family mint (the two mints' CHM def sets identical). Mint sessions: family V 4,046 E 0 (6,581 s), CHM V 121 E 0. A subset mint of the 5 eve sources alone refuses (26 E rows — a subset session lacks the closure's load-time registrations; the canonical eve-mint input is the whole closure).
+  - Censuses over the repaired tree, ALL ZERO: class 1 sha (the 12 convicted files agree), class 2 name/dir sweep (every __form def in eve.atom + eve.flat.chunk), class 3 flavor (CHM -m/-nn fn.wasm + clo-f672bee94763f541 carry 12 invoke.d each; the bundle composes with no link-flavored refusal). records check 17,610 · stale 0 · doubled 0. Full evestream clean (6,931 defs · 11,649 modules · p.rec 3,418,736 B).
+  - Composition (b70e32d6e1 + the unit-restoration commit): the post-CP22 integration tip 430e02b34b merged in (CP22 = the eve re-vendor alone, landed by the landing lane). The file-level merge re-mixed 5 eve defs and dropped 2 lifted closures the composed records name; check read stale 2 and the sha census caught the mixtures. Both parents span identical source shas for the 5 defs; the repair mint's whole units + the 2 closures restored. Composed tree re-verified: 17,596 · stale 0 · doubled 0; censuses zero; evestream byte-identical in summary to the repaired tree's.
+  - The 142 question, answered on the repaired tree: the stream-on compile of eve_disk_test COMPLETES (module 18,668,006 B, validates) and still reports 142 unresolved callees — 20 distinct leaves (vs.mmap x6, Charset x8, eve.tally x4, slab-io/domain-ctx, deftype-proto.alloc/make-jvm-slab-ctx), all present in the stream's names, namespaces, sources and bundle (the front's fresh mint matches an independent served-stream run byte for byte in summary). The stream-on run trips at form 283 (vs.interop/register-class!). Verdict: the 142 is the stream-link route's own defect, NOT the records mixture — it reproduces identically on the census-clean tree. Stream-off remains the proven route (292/0). The link mechanism's exact drop point is the open section 7.4 successor item.
+- Running: nothing.
+- Next: CP23 post to the landing lane naming this tip (it replaces the 7:23 PM HOLD); then Round B (section 7.3) and the section 5.2 bars. The round trip is staffed by a parallel seat.
+- Blocked: none.
+
+## STATUS — 2026-11-26 01:2x ET — the binary-native seat (CP23 CORRECTION: item-6 code restored)
+
+- Moved: **binary-finish @ 09073066138a** (restore commit; ls-remote verified against github.com). The CP23 tip as posted (9f3ddb4368) was missing item 2's code — the landing lane's grep (`git show 9f3ddb4368:src/vs/core.vs | grep -c prog-h-hof-applyrest` = 0) re-derived firsthand and CONFIRMED.
+  - Where it was lost: the composition merge **b70e32d6e1** (post-CP22 integration tip 430e02b34b into binary-finish). Both markers (prog-h-hof-applyrest in core.vs; the $lk_clofill mesh-class arm in boot.vs) read present at fb898be4d977 (the merge base, 2/1), at the merger tip bc6ed600d9 (2/1) and at the repair commit d98cdd5453 (2/1), and 0/0 at 430e02b34b and at the merge. The integration lineage had replaced 11 files with older vintages during its own CP22 composition; the lane side was unchanged since the base, so the merge propagated them, and the records-only unit restoration (2223df5402) never brought the sources back. The composed tree still read stale 0 because its records match the wrong sources.
+  - The 11 files: src/vs/core.vs, src/vs/jit_wasm.vs, src/vs/kernel/wasm/boot.vs, src/vs/kernel/wasm/program_runtime.vs, src/vs/main/build.vs, src/vs/merkle.vs, src/vs/toolchain/records.vs, src/vs/toolchain/served.vs, toolchain/eve-mint, toolchain/mint-records, toolchain/served-stream. Every per-file diff read firsthand — in all 11 the lane's version carries the measured work (applyrest; the clofill arm; the TXT1 family; the served (ns user) shapes fix; the VS_EVE_STREAM_USE windowed arm; ship_per_def; the mem-offsets walk; eve-mint's narrower retirement rule — the flagged judgment call, restored with the lane's tree and named here again for the landing collation).
+  - Restore: sources + their record units whole from d98cdd5453, per-def replacement (core.vs 2,791→2,793 defs; jit_wasm.vs 1,227; boot.vs 483; program_runtime.vs 3,077→3,090; build/merkle/toolchain-records/toolchain-served carry no records — the bake compiles them from source), plus the dependent vs.wasm.backend/d-interned.
+  - Verified on the restored tree: records.py check **17,610 · stale 0 · doubled 0 · untagged 0 · unpriced 0**; censuses ZERO — class 1 text-vs-module sha over 22,865 modules, class 2 name-vs-dir, class 3 flavor (every eve.*/java.* fn module carries exactly 4 invoke.d exports; none link-flavored). On the pushed tip: the landing lane's grep reads **prog-h-hof-applyrest = 2**, the clofill arm = 1.
+- Running: nothing.
+- Next: CP23 CORRECTION post to the landing mailbox naming 09073066138a; then Round B's remaining leg (eve-mint under gen-B1) and the section 5.2 bars resume.
+- Blocked: none.
+
+## STATUS — 2026-11-26 04:1x ET — the binary-native seat (CP23 CONFIRMATION posted; Round B complete; §5.2 bars measured)
+
+- Moved: **CP23 CONFIRMATION posted** to the landing mailbox (specs/fold-fix/cohost-parfuse/cp19-updates.md on claude/modest-franklin-h788yi @ **915851a4e808**, pushed to the https URL from a fresh clone on J (~/bn/mb2 — the ~/rebase-z route stayed untouched per the execution-risk notice) and **read back from a fresh fetch**): binary-finish's corrected tip **21bd298d9be6**, the b70e32d6e1 loss step (11 files, mechanism), the whole-unit restore from d98cdd5453 + d-interned, verification (check 17,610 · stale 0 · doubled 0; three censuses zero, class 1 over 22,865 modules; greps prog-h-hof-applyrest = 2, $lk_clofill arm = 1), and the landing lane's own CP23 landing (pair cc07b5eb5e01b715, merged into zealous 3622943cf0) acknowledged as standing.
+- Moved: **Round B COMPLETE.** The eve-mint leg (SIGTERM'd in the steer, re-run whole) into the gen-2 tree rb2-full under gen-B1 (60453ba9e402f0ab): **session rc 0 · 5,785 s · V 4,046 · E 0**. Its first check read stale 44 — every one traced to the CP23 restore changing 4 source files (core.vs, jit_wasm.vs, boot.vs, program_runtime.vs) after rb2-full was minted; the eve family read 0 stale. Refreshed whole: the two kernel-port record dirs from the restored tree (boot 483; program-runtime 3,077→3,090) and the universe re-mint --into-existing under gen-B1 from the restored sources (RC 0 · all files E 0 · diverged 0; core.vs 4 records changed, jit_wasm.vs 5). **Final rb2-full check: 17,610 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0 · minter 60453ba9 13,897.** Round B stands in every leg: gen-B1 valid · universe diverged 0 · gen-2 image byte-identical · fixed point 17,258/17,258 · eve-mint E 0 · gen-2 tree stale 0.
+- Moved: **§5.2 bars measured** (tree @ 21bd298d9b, builder e42c97f1484e4f05, wasmtime 45.0.1, J):
+  - (iii) Museum c01/c02 (grok/shape-museum-z museum, sizes s+m, base, w=1): c01 **MET** — brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66 allocs/unit, every hash = refs.tsv. c02 **NOT MET** — csv_project 62.57/62.39 and log_to_tsv 39.93/40.33, hashes = refs.tsv; **number_lines fails both sizes, rc 95, no count** (green on baseline builder a1e26109 at 408.82/409.54). Provenance: the compile streams V rows 0–353 then the front exits 95 with no error text (stderr saved, ~/bn/museum-work/fail-number_lines-*.err on J) — §7.4 item 4's silent-exit shape on a new probe, reproduced not newly convicted; it is c02's blocker.
+  - (ii) records.vs check **NOT MET: 6.7×** records.py (median 115.1 s vs 17.1 s, interleaved ×3, same tree; outputs byte-identical all 3 runs — the port's contract holds). §5.1 baseline was 7.7×.
+  - (i) 1BRC bytes/row **MEASURED: 10,585.5 bytes/row** (brc_plain m, 100,000 rows: Σ allocs×blockSize = 1,058,551,584 B; allocs 4,172,490 vs the museum's 4,172,492, Δ2 = the variant tail's footprint; 41.72 allocs/row). No numeric threshold stands against (i) — it is the vanilla-path baseline for B2's cursor work.
+- Running: nothing.
+- Next: the lane's briefed queue is complete. Open items outside this brief, unchanged: §7.4 item 3 (the stream-link 142 drop point), item 4 (the rc-95 session exit — reproduced above), and the B2/B6 runtime work behind bar (ii).
+- Blocked: none.
+
+## STATUS — 2026-11-26 ~04:20 ET — binary-native lane (items 4 + 3 seat)
+
+§7.4 ITEM 4 (the silent rc 95) — CONVICTED AND FIXED at the producer; fix commit 0a167d3eee on binary-finish (this entry rides on top).
+
+Provenance: tree binary-finish @ 35e5c13b04 → 0a167d3eee, builder e42c97f1484e4f05, wasmtime 45.0.1, J (TMPDIR /tmp tmpfs; stream cache ~/.cache on /dev/root).
+
+Repro re-derived firsthand: museum c02 number_lines failed rc 95 at both sizes by every route (run.sh, direct `bin/vs run`, `bin/vs compile`); the front's stream completes (header 354 354 354, V rows 0..353) and the process then exits 95 with no error text and no module. Bisection over minimal probes: `(defn f [r] (line-seq r))` alone dies rc 95; a clojure.java.io require and map-indexed compile clean; the full exhibit dies (control). The trigger is line-seq: it pulls the JAVA PRELUDE served stream into the compile on the windowed route.
+
+Producer (traced with bash -x, and the staging idiom re-run by hand): compile_windowed stages the served stream as run 0 with `cp -al "$VS_EVE_STREAM_USE" "$lk/r0" 2>/dev/null || cp -a "$VS_EVE_STREAM_USE" "$lk/r0"` (scripts/vs-wasm-leg). Cross-filesystem, cp -al fails (EXDEV) but leaves $lk/r0 created; the fallback cp -a copies the stream INTO it — r0/jp-<key>/p.rec instead of r0/p.rec, modules one level too deep. pairlink reads run 0's modules from r0/, finds none, and exits 95 with link.err empty; attach-sourcemap fails on r0/p.rec the same way. Discriminator A/B: the identical compile with TMPDIR on the cache's filesystem compiles rc 0 (module 3,703,171 B). That is why the exhibit is green on the CP18 baseline builder (no java stream existed) and on same-filesystem boxes, and why number_lines — the only c01/c02 exhibit stream-served on the windowed route — was the only failure.
+
+Fix (0a167d3eee, scripts/vs-wasm-leg only): both staging fallbacks (the served stream at run 0; the library stream's runs, same latent idiom) now clear a partial destination first — `|| { rm -rf "$lk/r0"; cp -a …; }` — with the trap named in a comment at the site. bash -n clean.
+
+Proof: the minimal line-seq probe compiles rc 0 under the default tmpfs TMPDIR, module 3,703,171 B (byte-size identical to the same-filesystem control). Museum c01/c02 set re-read on the fixed tree (base set, w=1, both sizes; log ~/bn/i4-work/proof-run.log on J): number_lines hash = refs.tsv at both sizes (s 5384fc591db8ed55, 324.62 allocs/unit; m 6cea3c3624dcd3b8, 325.45/unit), rc 0 — §5.2 bar (iii) c02 now MET. No other exhibit moved: brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66, csv_project 62.57/62.39, log_to_tsv 39.93/40.33, every hash yes, all digit-identical to the §5.2 readings.
+
+Posted to the landing lane as a CP item (the leg is stream 1's file at landing; this commit is the carrier). Next: item 3, the 142 stream-link drop point — minimal repro staged (a compile whose only stream-external call is vs.mmap/file-size), stream-on vs stream-off.
+
+## STATUS — 2026-11-26 ~05:5x ET — binary-native lane (items 3 verdict + CP24 composition)
+
+ITEM 3 — THE 142 CLAIM DIES AT THE CURRENT PIN (correction, discriminator named).
+Re-derived firsthand at binary-finish 515e8135dc (builder e42c97f1484e4f05, wasmtime 45.0.1, J):
+the stream-on compile of eve_disk_test reports **0 unresolved callees on BOTH link routes** —
+windowed (module 30,139,234 B; log ~/bn/i4-work/disktest-on.* on J) and forced session under the
+gen-B1 image 60453ba9e402f0ab (module 30,141,104 B; the session's own link.err reads 0 unresolved
+lines; receipts S/E/Z/I/B/L clean; log ~/bn/i4-work/disktest-ses.log). The original reading was
+taken on the pre-restore records (records id 6c03a4a6fa20699d, gen-1′ image, module 18,668,006 B).
+Since then the CP23 restore replaced 11 source files with their record units (records id now
+eb756f52e172b4dd) and the eve stream re-minted under its new key (1faf975890a1d2fb9a1971c5).
+Which of those carried the change is not bisected — the old pin's records are superseded — but at
+the current pin no route drops a callee, so no producer remains to fix. Supporting probes, all
+clean on the windowed stream route: a program-side call to the named dropped leaf
+vs.mmap/extend-file!, a vs.eve-disk require alone, and the full disk test.
+Named alongside, for the landing lane: the session route cannot bootstrap at a fresh records id —
+macro_image_link's template step itself takes a session compile, which asks for the very image
+being linked; the link recursed through .work/dev-image/vs/… and died (FATAL the template; a
+5-line probe's forced session compile exited rc 3 after ~16 min). Every image link on this lineage
+has been cache-assisted; the workaround is VS_CLI_SESSION_IMAGE with a standing image.
+
+COORDINATOR PREMISE CORRECTED (reply 2026-11-26 5:12 AM ET): binary-finish did not read the
+1:24 PM handoff tip — it stood at 515e8135dc with Round B banked and item 4 already convicted,
+fixed (0a167d3eee) and CP-posted. The composition the reply ordered is now done:
+
+CP24 COMPOSITION — integration tip 0a6c849329d8 (live read from github.com; it carries the CP23
+landing plus the landing lane's own CP24 merge 45140e02c1, which landed this lane's item-4 fix)
+merged into binary-finish in a clean tree (~/bn/cp24/vs on J) → **a0c56a781e**. One conflict,
+docs/binary-native-STATUS.md, resolved by union (the integration side's tail was a prefix).
+MERGE LAW, all green on the composed tree: records.py check 17,610 · stale 0 · doubled 0 ·
+untagged 0 · unpriced 0; class 1 text-vs-module sha 0 over 22,865 modules; class 2 name-vs-dir
+(clo- shape excluded) 0; class 3 flavor — invoke.d distribution {4: 2870}, link-flavored (≥10) 0;
+markers prog-h-hof-applyrest = 2, $lk_clofill arm = 1, item-4 staging guard present at both
+vs-wasm-leg sites; all 11 files the b70e32d6e1 merge once took from the integration side are
+byte-identical to the lane side. The composed sha is posted to the landing mailbox as the lane's
+next CP item (Round B complete; §5.2 verdicts: c01 MET, c02 MET after item 4, bar (ii) NOT MET
+at 6.7×, 1BRC 10,585.5 B/row; item 3 closed by the correction above).
+
+NEXT — B2/B6 for bar (ii) (records.vs check vs records.py, 6.7×; outputs byte-identical).
+First measurable step: a phase census of the records.vs check run on this tree's 17,610 defs —
+per-phase timing rows (unit read/parse, digest, compare/report) from the compiled records module
+under wasmtime 45.0.1, interleaved against records.py's phases — so the runtime work starts from
+a measured split. Then the heaviest phase gets the B2/B6 treatment with the bar re-read.
