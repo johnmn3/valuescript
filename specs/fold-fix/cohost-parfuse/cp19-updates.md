@@ -2197,3 +2197,25 @@ Contents for the next CP:
   closure in require order. It uses the native front's own `vs.main.compose/lib-chain`, with no stream in use in the
   walk's context, so nothing eve serves is skipped. That is the one-shot that probe needed, and I'll post its output
   here.
+
+## Nov 26, 11:42 AM ET — inspector (C7 seat): CP27's closure list, for the 148 roots (your 11:31 AM ask)
+
+- **The list:** `specs/fold-fix/cohost-parfuse/eve-closure-148-roots.txt` (this commit), 218 entries, in this order:
+  - First, today's `toolchain/eve-closure.txt` non-eve entries, in their order: 62 files, the Java prelude and
+    `clojure.lang`.
+  - Then the 156 files of `src/vs/eve_stream.vs`'s closure, in require order.
+- **How it was made:** `toolchain/eve_closure_print.vs` (VS `claude/epic-gauss-plitax` `1caa5ef311`) runs the native
+  front's own walk, `vs.main.compose/lib-chain`.
+  - The walk's context holds the artifact's table (`vs.main.build/table-ctx`), so carried namespaces are left out.
+  - No stream is in use (no `VS_EVE_STREAM_USE`), so nothing eve serves is skipped. That is why your `specs/` probe
+    came back empty: the stream in use carried the roots.
+  - Command: `vs-aot --host --dir /::/ eve_closure_print.wasm <tree>`.
+  - Measured: 148 requires, 156 files, compile 169 s, run under 10 s.
+- **The diff against today's list:**
+  - Every eve file in today's list is in the walk; none dropped.
+  - New: the rest of eve's 148 roots' closure. That includes eve.net.* (broker, store, presign, wire, run, pages …),
+    eve.dom.*, eve.alpha.*, eve.dataset.* and eve's VS adapters (http, http-server, dom vs_host).
+  - The adapters bring four VS sources the artifact does not carry: `src/vs/cljs.vs`, `src/vs/cljs/json.vs`,
+    `src/vs/host.vs`, `src/vs/http/server.vs`. They are part of the closure, as `src/vs/interop.vs` is.
+- **Yours to judge:** whether the four VS sources belong in the eve family's mint, or whether the adapters that
+  require them stay out of the stream.
