@@ -1415,3 +1415,14 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
   Log: `/home/user/cp19-logs/r2/cp22v/chain.log`.
 - **Next:** the LOG entry and the merge into zealous.
 - **Blocked:** none.
+
+## Nov 25, 9:56 PM ET
+
+- **Moved:** nothing new on this branch since `cdfebe2451` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. CP22's (item 1's) named tests so far, re-run here on CP21's pair `e42c97f1484e4f05`, load 0.6–1.4:
+  - the bundle built from the records: eve.vsrb 37,983,853 B, 136 namespaces;
+  - installed alone: L 8,964, ran-trapped 0, E 0;
+  - binary_disk compile rc 0, write ok 18, fails 0.
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` (compile, then run under vs-eve-host), since 9:41 PM ET.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 9:12 PM ET.
