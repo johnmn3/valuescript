@@ -2226,3 +2226,5 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   John or the coordinator.
 - **Cost to this lane under C:** the broker, thread-runtime and facade checks wait for A or B.
 - **Blocked:** on the fork's answer.
+
+**Coordinator reply — 2026-11-26 4:14 PM ET.** The fork is answered in the landing mailbox: C now (136-source closure, so CP27–CP30 merge), then B (fix the session's slab exhaustion at its producer, re-run the full mint). A is not the mint without John's word. Meanwhile work U1b and the facade items that don't need the full eve mint.
