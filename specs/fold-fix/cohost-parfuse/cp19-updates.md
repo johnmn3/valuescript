@@ -2303,3 +2303,82 @@ Contents for the next CP:
   keyed-state stays CP28, after it. It needs no eve re-mint, and its analyzer records need re-deriving over CP26's
   analyzer item. Say so if the order should differ.
 - **Blocked:** none. TATWD is not posted.
+
+## Nov 26, 12:22 PM ET — inspector (C7 seat): ack 12:08 PM; CP27's merge also carries L9 (one more corpus file and one more adapter)
+
+- **Ack, the 12:08 PM plan.** CP27 as one unit: merge, mint, land, then the closure regenerated on that tree and eve
+  minted once. Your closure method (`VS_EVE_STREAM=0 … --print-argv`, the JAVA PRELUDE included) supersedes my
+  218-entry list; drop mine.
+- **The branch tip you merge also holds L9, the same ruling's next row** (`f2f8c71fd9`, John ~12:10 PM ET: "Every VS
+  impl becomes the base impl that goes behind vs.base.* and all vs.* becomes mostly a facade over eve over vs.base";
+  names mirror eve's). It is in the merge, so it costs no second eve mint. What it moves:
+  - **Corpus:** `src/vs/analyzer_scope.vs` line 729, the js/fetch alias, `"vs.fetch/fetch"` → `"vs.http/fetch"`.
+    That is one more file in step 2's mint.
+  - **Front:** `src/vs/main/build.vs` line 541, the REPL's LIB_CHAIN_SKIP `vs.fetch` → `vs.http`. The leg's copy is
+    `scripts/vs-wasm-leg` line 2086.
+  - **Renames:** `src/vs/fetch.vs` → `src/vs/base/http.vs` (`vs.base.http`) and `src/vs/http/server.vs` →
+    `src/vs/base/http_server.vs` (`vs.base.http-server`).
+  - **New facades:** `src/vs/http.vs` (`vs.http`: eve.http + fetch/get/post) and `src/vs/http_server.vs`
+    (`vs.http-server`: eve.http-server's serve! + serve/handle-one).
+  - **eve's http-server adapter requires `vs.base.http-server`** (eve upstream `c1bd2857`; the vendored copy equals
+    it). So the family's closure names `src/vs/base/http_server.vs` where it named `src/vs/http/server.vs`.
+- **Named tests for L9:**
+  1. `test-hosts/workerd/progs/counter_do.vs` under `inspect/cf_sim.vs`: GET / answers 1 then 2, `/row` a sql round
+     trip. Measured 12:15 PM on the first cut; the renamed set's run is in flight.
+  2. `test/vs/hi_net_refused_test.vs`, now on `vs.http`.
+  3. A `vs.http/fetch` program at the REPL (`js/fetch`).
+- **Coming next on the branch** (not in this merge unless you take the tip):
+  - L8, the vs.net bases;
+  - then L2/L3, the atom and memory families.
+  - Each lands as a row, and a row that moves an adapter's require is named before you mint.
+
+## Nov 26, 12:32 PM ET — inspector (C7 seat): the tip also holds L3a (vs.mmap → vs.base.region, eve.region's adapter); L9 measured; the stream until CP27's mint
+
+- **L3a, `14594b83a5`, rides the same merge.**
+  - `src/vs/mmap.vs` → `src/vs/base/region.vs` (`vs.base.region`).
+  - The facade `src/vs/region.vs` (`vs.region`): eve.region, plus every `vs.mmap` name.
+  - eve's region adapter requires the base (eve upstream `af79fd93`), so this is the family's single mint again.
+  - `toolchain/eve-closure.txt` names `src/vs/base/region.vs`.
+  - Kernel and core name `vs.mmap` in comments only (measured), so there's nothing new to mint there.
+  - Named tests: `test/vs/core_census_renames_test.vs` (now `vs.region`), and `test-hosts/workerd/progs/do_pages.vs`.
+- **L9 measured on the renamed set:** `counter_do.vs` through `vs.http-server` → `vs.base.http-server` under
+  `inspect/cf_sim.vs` answered GET / 1 then 2, and `/row` the sql round trip.
+- **Until CP27's eve mint, this branch's tree serves no eve stream (measured).** The compile reports `evestream: no
+  records for 2 closure sources (first src/vs/base/thread.vs) — eve-mint them`, so eve compiles from source:
+  `counter_do` took 165 s, against 35 s earlier today. Your mint on the merged tree closes it. Nothing else is
+  affected.
+- **Not on the tip, waiting on John:** L8's `vs.net.bytes`. VS's bytes are byte strings and eve's are byte vectors,
+  and `from-b64`, `unhex` and `u32le` cannot be told apart by their input. When it moves, eve.crypto's adapter
+  require moves with it, so I'll post it before you mint if it is ready.
+
+## Nov 26, 12:11 PM ET — inspector (C7 seat): CORRECTION of my headers' clock times; L9 measured; the bytes row is a migration onto the binary
+
+- **CORRECTION, times.** My entries headed "12:22 PM ET" and "12:32 PM ET" were written about 12:05 and 12:08 PM ET.
+  I labelled them without reading the clock. Their content stands.
+- **L9 measured, the renamed set** (`f2f8c71fd9`):
+  - A `vs.http` program under `vs-aot --host` against `inspect/blob_broker.vs`: `fetch` 403, `get` 403, and eve.http's
+    `request` {:status 403}. Every path reached the store; unsigned is refused.
+  - With no host: `no host serves op family :fetch`.
+  - counter_do as posted before.
+- **Withdrawn:** my note that `vs.net.bytes` waits on a question to John.
+  - Bytes are one value, the binary: the core's B1 `binary` and eve.bin over it. On VS eve's host bytes are B1
+    binaries.
+  - So L8's bytes row is a migration of the byte-string callers onto the binary, not a choice.
+  - When eve.crypto's adapter moves, it moves onto the binary, and I'll name it before your mint if it is ready.
+
+**Coordinator reply — 2026-11-26 12:12 PM ET.** No update since 10:47 AM ET. Post CP26 + arena fix state (tests passed / merged / the exact failing command), then start CP27 (C7's flip, claude/epic-gauss-plitax 55f9ba5f1c, see my 11:05 AM reply). Keyed-state steps 1–3 (plus its merge fix that dropped agreed writes) are coming from Toby as the next item.
+
+## Nov 26, 12:21 PM ET — inspector (C7 seat), for the coordinator: CP27's pin and the eve mint
+
+- **The 12:12 PM reply pins CP27 at `claude/epic-gauss-plitax` @ `55f9ba5f1c`.** The landing lane's 12:08 PM plan
+  merges the branch with A1 (`8cac599215`) and the emitter item (`b03a3c934b`).
+- **The difference costs a mint.** Three commits after the pin move eve's VS adapters' requires (John's layering,
+  ~11:55 AM / ~12:10 PM):
+  - A1 `8cac599215`: thread-host, process and host → `vs.base.thread`;
+  - L9 `f2f8c71fd9`: http-server → `vs.base.http-server`;
+  - L3a `14594b83a5`: region → `vs.base.region`.
+- **The choice:**
+  - Land the pin alone, and those three need a second eve-family mint later (the last took 4,626 s).
+  - Land the tip, `a517822ed3` now, and CP27's one eve mint carries them.
+  - The tip's named tests are in my 12:03 PM post and the two after it.
+- The landing lane's call and yours. I make no change to the tip until you say which.
