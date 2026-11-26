@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--nth--3
 source src/vs/core.vs
-span sha256:a8637efe7e29a89700d760ac476948840c0338b7b6e8efb54637c8acab10586f 1833
-module fn fn.wasm sha256:9a45e8aa6f347c3c68ced965175b6efe39125ea56d915ceb2157f5bb3e59adbf 4772 kind=1
+span sha256:1e13f967ef9a9918f920feab159444f3f6c96953720b4fcabd9eec53d4a4a7cb 1907
+module fn fn.wasm sha256:214e7703d55672cce5a9f85d6c79b5a1dc8d5326faf21668c3d50ac29ede90f9 4943 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-int32?"
 leaf fn 2 "vs.core/rt-vcount"
@@ -25,28 +25,30 @@ leaf fn 18 "vs.core/rt-nan?"
 leaf fn 19 "vs.core/rt-finite?"
 leaf fn 20 "vs.core/rt-str-char-at"
 leaf fn 21 "vs.core/rt-lazy?"
-leaf fn 22 "vs.core/rt-trunc"
-leaf fn 23 "vs.core/rt-idx"
-leaf fn 24 "vs.core/rt-lzv"
-leaf fn 25 "vs.core/rt-nil"
-leaf fn 26 "vs.core/rt-cell?"
-leaf fn 27 "vs.core/rt-cell-rest"
-leaf fn 28 "vs.core/prog-h-takedrop"
-leaf fn 29 "vs.core/prog--seq"
-leaf fn 30 "vs.core/prog--first"
-leaf fn 31 "vs.core/line-view?"
-leaf fn 32 "vs.core/line-view-nth-d"
-leaf fn 33 "vs.core/rt-seqkind"
-leaf fn 34 "vs.core/prog-h-ea?"
-leaf fn 35 "vs.core/prog-h-ea-nth"
-leaf fn 36 "vs.core/prog-h-nth-method"
-leaf fn 37 "vs.core/prog-h-nth-unsupported?"
-leaf fn 38 "vs.core/prog-h-nth-unsupported"
-leaf fn 39 "vs.core/coll-nth-checked"
-leaf fn 40 "vs.core/rt-call3"
-leaf fn 41 "vs.core/rt-seqn"
-leaf fn 42 "vs.core/rt-seqat"
+leaf fn 22 "vs.core/prog-h-iterate-nth?"
+leaf fn 23 "vs.core/rt-trunc"
+leaf fn 24 "vs.core/rt-idx"
+leaf fn 25 "vs.core/prog-h-iterate-nth"
+leaf fn 26 "vs.core/rt-lzv"
+leaf fn 27 "vs.core/rt-nil"
+leaf fn 28 "vs.core/rt-cell?"
+leaf fn 29 "vs.core/rt-cell-rest"
+leaf fn 30 "vs.core/prog-h-takedrop"
+leaf fn 31 "vs.core/prog--seq"
+leaf fn 32 "vs.core/prog--first"
+leaf fn 33 "vs.core/line-view?"
+leaf fn 34 "vs.core/line-view-nth-d"
+leaf fn 35 "vs.core/rt-seqkind"
+leaf fn 36 "vs.core/prog-h-ea?"
+leaf fn 37 "vs.core/prog-h-ea-nth"
+leaf fn 38 "vs.core/prog-h-nth-method"
+leaf fn 39 "vs.core/prog-h-nth-unsupported?"
+leaf fn 40 "vs.core/prog-h-nth-unsupported"
+leaf fn 41 "vs.core/coll-nth-checked"
+leaf fn 42 "vs.core/rt-call3"
+leaf fn 43 "vs.core/rt-seqn"
+leaf fn 44 "vs.core/rt-seqat"
 inline vs.core/coll-nth-index-error
 inline vs.core/prog-h-lznth
 layout value collection
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

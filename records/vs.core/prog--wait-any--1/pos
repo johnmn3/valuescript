@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 12 2 45 vs.core/prog-h-ws-members
-b0+118 2 -3 15 -3 46
-b0+122 2 2 12 2 45 vs.core/prog-h-ws-members
 b0+253 2 2 3 7 18
 b0+255 2 3 5 7 17
 b0+261 2 4 17 4 39

@@ -8,12 +8,5 @@ b0+31 2 2 66 2 85 vs.core/prog-h-sq-c
 b0+39 2 2 55 2 110 vs.core/prog-h-l2
 b0+41 2 2 86 2 109
 b0+49 2 2 55 2 110 vs.core/prog-h-l2
-b0+51 2 -3 25 -1 88 cond
-b0+57 2 -3 11 -1 89
-b0+65 2 -3 25 -1 88 cond
-b0+66 2 -4 17 -4 32
-b0+74 2 -3 25 -1 88 cond
 b0+81 2 2 3 2 111 vs.core/prog-h-l3
-b0+83 2 -8 19 -8 41 vs.core/prog-h-sq-c
-b0+87 2 2 3 2 111 vs.core/prog-h-l3
 b0+122 0 0 0 0 0

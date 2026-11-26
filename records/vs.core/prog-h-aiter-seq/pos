@@ -3,3 +3,18 @@ vs-pos 1 relative
 b0+11 2 3 4 6 83
 b0+17 2 2 3 6 84 vs.core/prog-h-aiter
 b0+39 0 0 0 0 0
+== clo-d18f1d6d05a21c10
+vs-pos 1 relative
+b0+11 2 4 10 4 21
+b0+97 2 4 6 6 82
+b0+99 2 5 8 5 26 vs.core/prog-h-aiter-end
+b0+127 2 4 6 6 82
+b0+128 2 6 29 6 80
+b0+130 2 6 30 6 45
+b0+136 2 6 29 6 80
+b0+138 2 6 64 6 78
+b0+144 2 6 46 6 79
+b0+148 2 6 29 6 80
+b0+150 2 6 8 6 81 vs.core/prog-h-vfuture-done
+b0+174 2 4 6 6 82
+b0+175 0 0 0 0 0

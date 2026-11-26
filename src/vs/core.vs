@@ -5243,6 +5243,7 @@
 ;; through to the pair's vs-nth host member and TRIPped on its unserved cons-cell leaf — uncatchable,
 ;; where (get …) at a missing count answered nil by the same fall-through (D70).
 (defn prog--nth--1 [c] (throw (prog-h-throwable "clojure.lang.ArityException" "Wrong number of args (1) passed to: nth")))
+(declare prog-h-iterate-nth? prog-h-iterate-nth)
 (defn prog--nth--2 [c i]
   ;; a kernel VEC at an INT32 index first: vector-nth2 checks the bounds itself (perf-1brc 2026-10-25: the index and
   ;; string tests ahead of the vector arm, MEASURED ~4 % of the vanilla 1BRC fold)
@@ -5272,7 +5273,7 @@
             (if (if (lazy-seq? c) true (lazy-cell? c))
           (if (if (< i 0) true (if (< i 2147483648) false true))
             (coll-nth-oob i)
-            (lazy-nth c (rt-trunc i)))
+            (if (prog-h-iterate-nth? c) (prog-h-iterate-nth c (rt-trunc i)) (lazy-nth c (rt-trunc i))))
           (if (prog-h-tuple? c)
             ;; a tuple's field (TUP-9: nth armed with rt-indexed?), as prog--nth--3's kind arm reads it; past either end
             ;; throws as a vector does. MEASURED 2026-11-09: a promoted PSCR value (a uniform long tuple) answered
@@ -5300,7 +5301,7 @@
         (if (rt-lazy? c)
           (if (if (< i 0) true (if (< i 2147483648) false true))
             d
-            (prog-h-lznth c (rt-idx (rt-trunc i)) d))
+            (if (prog-h-iterate-nth? c) (prog-h-iterate-nth c (rt-idx (rt-trunc i))) (prog-h-lznth c (rt-idx (rt-trunc i)) d)))
           (if (line-view? c)
             (if (rt-nan? i) d (line-view-nth-d c (rt-trunc i) d))
             (let [k (rt-seqkind c)]
@@ -7148,6 +7149,17 @@
         (if (prog-h-reduced? r) (frame-slot-offset r 0) (recur (+ x 1) r))))))
 ;; kind 3, iterate [f x]: x, (f x), (f (f x)) …, Clojure's Iterate.reduce: f is called for the next element only after the
 ;; reducing fn has taken this one, so a reduced answer leaves no call of f past the element it ended on
+;; nth over an `iterate` not yet walked (kind 3, its seq face unrealized): the seed through h, i times — the generator's own
+;; step (prog-h-reduce-iterate's), no cell a step. Clojure's iterate requires f free of side effects, so stepping it here
+;; and again on a later seq walk is the same value; a carrier whose seq face is realized keeps its cells (lazy-nth).
+;; MEASURED before (CP26 pair 7c781f15 + THE LAZY-ARG SCOPE, PB box): (first (nth (iterate (fn [[a b]] [b (mod (+ a b) m)])
+;; [0 1]) 1000000)) held max RSS 1,778 MB — a realized cell and its pair a step, kept from the head nth's caller holds — the
+;; part of museum c15's fib_lazy that took it out of the slab at 1M.
+(defn prog-h-iterate-nth? [c] (if (= (prog-h-gen-kind c) 3) (not (lazy-realized? c)) false))
+(defn prog-h-iterate-nth [c i]
+  (let [h (frame-slot-offset c 5)]
+    (loop [v (frame-slot-offset c 6) k i]
+      (if (< k 1) v (recur (rt-call1 h v) (- k 1))))))
 (defn prog-h-reduce-iterate [f init c seeded]
   (let [h (frame-slot-offset c 5)
         x (frame-slot-offset c 6)]

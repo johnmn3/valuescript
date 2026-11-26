@@ -1,0 +1,9 @@
+== fn
+vs-pos 1 relative
+b0+11 2 1 38 1 57 vs.core/prog-h-gen-kind
+b0+467 2 1 35 1 60
+b0+557 2 1 31 1 92
+b0+559 2 1 66 1 84 vs.core/lazy-realized?
+b0+942 2 1 61 1 85
+b0+1023 2 1 31 1 92
+b0+1029 0 0 0 0 0

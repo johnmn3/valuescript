@@ -12,3 +12,7 @@ b0+444 2 4 21 4 66 vs.core/prog-h-sc-from
 b0+468 2 4 5 4 79 vs.core/prog-h-sc-head
 b0+792 2 2 3 4 80
 b0+793 0 0 0 0 0
+== clo-b0a0c72591bcde53
+vs-pos 1 relative
+b0+9 2 3 34 3 63 vs.core/prog-h-sc-in?
+b0+137 0 0 0 0 0

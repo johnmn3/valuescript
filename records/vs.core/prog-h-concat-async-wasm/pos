@@ -3,3 +3,22 @@ vs-pos 1 relative
 b0+11 2 3 4 7 105
 b0+19 2 2 3 7 106 vs.core/prog-h-aiter
 b0+41 0 0 0 0 0
+== clo-2cb46dc1b6cf966a
+vs-pos 1 relative
+b0+11 2 4 17 4 38 vs.core/prog-h-async-step
+b0+31 2 4 6 7 104
+b0+33 2 5 12 5 26
+b0+119 2 5 8 7 103
+b0+121 2 6 39 6 60 vs.core/async-iter-source
+b0+423 2 6 20 6 61 vs.core/prog-h-async-next
+b0+437 2 6 10 6 62
+b0+441 2 5 8 7 103
+b0+442 2 7 31 7 101
+b0+444 2 7 32 7 51
+b0+458 2 7 31 7 101
+b0+460 2 7 78 7 97
+b0+474 2 7 52 7 100
+b0+480 2 7 31 7 101
+b0+482 2 7 10 7 102 vs.core/prog-h-vfuture-done
+b0+506 2 5 8 7 103
+b0+507 0 0 0 0 0
