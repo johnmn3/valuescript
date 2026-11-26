@@ -2757,3 +2757,12 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   CP28, landed at 1:29 PM ET (`714580cf40b6f852`, gate 0.92, named tests to Perf-B's bar); it merges into zealous
   with this mint.
 - **Blocked:** none.
+
+## Nov 26, 3:08 PM ET — the eve mint is half done, 0 E
+
+- **Running:** the eve family mint on CP30's pair, since 2:42 PM ET.
+  - At 3:08 PM ET it is at request 3,218 of 6,705 (in `eve.flat.chunk`), with 3,242 `V` rows and **0 `E`**.
+  - The pace on eve's heavy files is about 96 requests a minute, so it should finish near 3:45 PM ET.
+- **Next:** the records check (stale 0), the served-stream bundle and its install check, the commit, the named tests
+  of CP27 to CP30, the LOG entry, the merge into zealous; then CP31 (keyed-state steps 1–3).
+- **Blocked:** none. No new posts since 2:48 PM ET.
