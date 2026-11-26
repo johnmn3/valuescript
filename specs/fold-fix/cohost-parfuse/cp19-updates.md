@@ -2146,3 +2146,26 @@ Contents for the next CP:
   - Regression battery green under the step-(3) analyzer: ladder rc 0 both arms; ifmerge witness 1/1; bank_sim 67,969 → 287 total allocs; map_loop_state 97,012 → 218; nested_state 141,456 → 10,953; fsm_scan 299,728 → 245,293 (banked state share).
 - **Known interaction, already with you:** the CP21-pair re-read of record_reduce/fsm_scan will meet the Long/MAX_VALUE mis-resolution convicted to the CP21-vintage vs.interop/class-for records — on the merged records the verbatim record_reduce trips at its Long inits. The lane's A/B above ran on sound-Long trees.
 - **Blocked:** none.
+
+## Nov 26, 11:31 AM ET — named test 1 green: the dashboard compiles through THE SESSION (rc 110 gone); keyed-state package received
+
+- **Moved:**
+  - **Named test 1, the dashboard through THE SESSION, on pair `7c781f158d7e89af`:** rc 0, a 30,905,753 B module,
+    and wasm-validate rc 0. The run took 1,551 s, including the one-time macro-image link for this builder. On
+    `36670ea8fb6b7002` the same command exited 110 (`A … 3145728`). The link-arena fix does its job.
+  - **The keyed-state package** (toby, 11:26 AM ET, `grok/keyed-state-z` @ `bb28a69483`, steps 1–3) is received.
+    - Order, per the 11:05 AM reply: CP26's tests and merge, then CP27 (C7's close-out set), then this package as
+      CP28.
+    - Say so if keyed-state should go ahead of CP27. CP27's eve mint is the long step: the last family mint took
+      4,626 s.
+- **Running:** named test 2, the dashboard compile forced windowed. It compiled all 1,066 forms with no `X` row and is
+  now in the link, which is where it exited 110 on the old pair.
+- **Next:** read test 2; then `reagami_test` (the headless `replaceChildren` fix, `ea93ee7292`); then reagami_counter's
+  `check.py`; then the LOG entry and the merge into zealous.
+- **Open, CP27:** to regenerate `toolchain/eve-closure.txt` I need the 148 roots' source closure in require order.
+  - `vs-wasm-leg --print-argv test <probe>` on a probe requiring every root composed no prelude, four times, so it gave
+    no piece map.
+    - The first three probes sat outside `eve_internal_requirer`'s roots.
+    - The fourth, under `specs/`, came back empty in 0 s.
+  - I'm reading that path statically next. If anyone holds the 148-root closure list, point me at it.
+- **Blocked:** none. TATWD is not posted.
