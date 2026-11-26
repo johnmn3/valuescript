@@ -2191,8 +2191,32 @@
                 (cu/form-range argc (fn [i] (cu/pair-form (d-emit-as cx (jw/call-arg node i) env (jw/w5-env-get env i)))))) rb))))
 
 (defn d-emit-loop-value "w5-emit-loop-value: d-emit-loop-at at the value walk's own type" [cx node env] (d-emit-loop-at cx node env -1))
+(declare d-emit-loop-at1)
+(defn d-idoor-test
+  "w5-emit-idoor-test: one candidate's guard — L a raw array of kind 2 or 3 whose length bounds the literal k"
+  [cx init env]
+  (let [lw (lsym (jw/local-windex (cx-mb cx) (jw/call-arg init 0))) ix (jw/call-arg init 1)]
+    (cu/dsl-list6 'wasm/if :- :i32 (d-raw-test lw)
+                  (cu/dsl-list6 'wasm/if :- :i32 (d-raw-ix-ok cx ix env 1 -1 lw) (d-raw-kind2 lw 2) 0)
+                  0)))
+(defn d-emit-idoor
+  "w5-emit-idoor: THE INT LOOP DOOR (jw/w5-idoor-cands decides) — the candidates' guards ANDed, then `if (result rmt)` over
+   the typed copy and the loop as it was, each at rmt -> [form rmt]"
+  [cx node env rt cs]
+  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits node cs)
+        g (loop [j 1 g (d-idoor-test cx (jw/-vnth inits 0) env)]
+            (if (< j (jw/-vcount inits)) (recur (inc j) (cu/dsl-list3 'wasm/bit-and g (d-idoor-test cx (jw/-vnth inits j) env))) g))]
+    (cu/pair (cu/dsl-list6 'wasm/if :- (vt-kw (jw/w6-valtype rmt)) g
+                           (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-idoor-env node env cs) rmt))
+                           (cu/pair-form (d-emit-loop-at1 cx node (jw/w5-idoor-env node env (jw/-vempty)) rmt)))
+             rmt)))
 (defn d-emit-loop-at
-  "w5-emit-loop-at: each binding's init at its joined type (held when it is a slab offset), set; then `loop (result rmt)`
+  "w5-emit-loop-at: THE INT LOOP DOOR when jw/w5-idoor-cands names candidates, else d-emit-loop-at1"
+  [cx node env rt]
+  (let [cs (jw/w5-idoor-cands (cx-mb cx) node env)]
+    (if (> (jw/-vcount cs) 0) (d-emit-idoor cx node env rt cs) (d-emit-loop-at1 cx node env rt))))
+(defn d-emit-loop-at1
+  "w5-emit-loop-at1: each binding's init at its joined type (held when it is a slab offset), set; then `loop (result rmt)`
    over the tail walk, whose env carries the loop's depth and a mark on each held loop local; rmt is rt when a rung consumer
    set it (jw/w5-loop-rung-mt), else the value walk's own type"
   [cx node env rt]

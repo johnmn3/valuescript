@@ -3170,6 +3170,11 @@
           (recur (inc i) e2))
         e))))
 
+;; THE INT LOOP DOOR's marks (the door itself is at w5-emit-loop-at): the env key whose value names the loop node the door
+;; has already split, and the per-slot mark (value 1) of a binding the typed copy takes as an i32
+(defn w5-idoor-node-key [] -9100)
+(defn w5-idoor-mark [slot] (- -50000000 slot))
+
 ;; a loop's per-binding types from the init types and the recur feeds: JOIN(init-type, feeds) per binding.
 (defn w5-loop-join [node env inits feeds]
   (let [nb (nbinds node)]
@@ -3197,7 +3202,9 @@
   (let [nb (nbinds node)
         p  (loop [i 0 e env inits (-vempty)]        ;; pass 1: init types + provisional env
              (if (< i nb)
-               (let [mt (w5-init-mt (bind-init node i) e)]
+               (let [mt (if (= (w5-env-get env (w5-idoor-mark (ir-bind-slot node i))) 1)
+                          0x7f                      ;; THE INT LOOP DOOR's typed copy: the guarded (aget L k) init, an i32
+                          (w5-init-mt (bind-init node i) e))]
                  (recur (inc i) (w5-env-put e (ir-bind-slot node i) mt) (-vconj inits mt)))
                (-v2 e inits)))
         prov  (-vnth p 0)
@@ -11415,9 +11422,135 @@
   (let [nb (nbinds node)]
     (loop [i 0 v (-vempty)] (if (< i nb) (recur (inc i) (-vconj v (ir-bind-slot node i))) v))))
 
+;; ══ THE INT LOOP DOOR (perf-B 2026-11-26) ══════════════════════════════════════════════════════════════════════════════
+;; A loop binding is typed JOIN(init, feeds) (w5-loop-mts): one boxed init makes it a slab offset for the loop's life, even
+;; when every recur feeds it an i32. `(loop [a (aget h 0) … hh (aget h 7)] … (recur … (bit-or (+ t1 t2) 0) a b c …))` —
+;; SHA-256's compression loop, the speed gate's own probe — then boxed two fresh words an iteration and carried all eight
+;; (each recur's keep into the carry scope, each replaced box freed at the iteration's close). The door: a binding whose
+;; init is `(aget L k)` — L an array local of the frame, k a non-negative i32 literal — and that would be an i32 at the
+;; loop's fixed point were that init an i32, is a CANDIDATE. When every candidate's L is, at run time, a raw short / int
+;; array (kinds 2 3: every element an i32 — the raw store refuses anything else into them) whose length bounds k, the
+;; typed copy runs: the same loop with the candidates i32 (their inits read as i32: the ordinary read and unbox, exact by
+;; the guard). Otherwise the loop as it was. The guard reads locals and array headers only and evaluates nothing, so each
+;; init runs once, in the copy that runs, in its place. Only a body of calls, locals, literals, lets, ifs, dos, recurs,
+;; symbol reads, interops and throws, of at most 600 nodes, is emitted twice (no fn, no nested loop, no try: nothing an
+;; emission registers once), and only in a boxed uni frame (THE RAW READ's frames). MEASURED before (CP26 pair 7c781f15,
+;; PB box, guest profile of the speed probe over 1,000,000 B): tally scope close 52.7% and the carry's keeps 26.0% of all
+;; samples, box-i32 13.8%.
+(declare w5-idoor-size w5-emit-loop-at1)
+(defn w5-idoor-size-kids [node tk]
+  (let [nn (w7i-node-ref-count tk)
+        s0 (loop [i 0 s 0]
+             (if (or (< s 0) (>= i nn))
+               s
+               (let [c (ir-get node (w7i-node-ref tk i))]
+                 (if (nil? c) (recur (inc i) s) (let [q (w5-idoor-size c)] (recur (inc i) (if (< q 0) -1 (+ s q))))))))
+        sn (w7i-seq-ref-count tk)]
+    (loop [i 0 s s0]
+      (if (or (< s 0) (>= i sn))
+        s
+        (let [c (ir-get node (w7i-seq-ref tk i))]
+          (if (nil? c)
+            (recur (inc i) s)
+            (let [k (ir-count c)
+                  s2 (loop [j 0 ss s]
+                       (if (or (< ss 0) (>= j k)) ss (let [q (w5-idoor-size (ir-nth c j))] (recur (inc j) (if (< q 0) -1 (+ ss q))))))]
+              (recur (inc i) s2))))))))
+;; the node count of a body the door may emit twice, else -1
+(defn w5-idoor-size [node]
+  (if (nil? node)
+    0
+    (let [tk (ir-type-key node)]
+      (cond
+        (= tk 0) 0
+        (= tk 0x4e4c4554)                                                ;; a let: its inits and its body
+        (let [nb (nbinds node)]
+          (loop [i 0 s (w5-idoor-size (ir-body node))]
+            (if (or (< s 0) (>= i nb)) (if (< s 0) -1 (+ s 1))
+                (let [q (w5-idoor-size (bind-init node i))] (recur (inc i) (if (< q 0) -1 (+ s q)))))))
+        (or (= tk 0x4e43414c) (= tk 0x4e4c4f43) (= tk 0x4e4c4954) (= tk 0x4e494620) (= tk 0x4e444f20) (= tk 0x4e524543)
+            (= tk 0x4e53594d) (= tk 0x4e494e54) (= tk 0x4e544852))
+        (let [s (w5-idoor-size-kids node tk)] (if (< s 0) -1 (+ s 1)))
+        :else -1))))
+;; a candidate's init: (aget L k), L an array local of the frame, k a non-negative i32 literal
+(defn w5-idoor-init? [mb node env]
+  (and (= (ir-type-key node) 0x4e43414c) (= (ir-call-argc node) 2) (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
+       (w5-arr-local? mb (call-arg node 0) env) (= (-vcount (w5-ah-locals mb node env)) 0)
+       (= (w5-raw-ix-kind mb (call-arg node 1) env) 1)))
+(defn w5-idoor-env? [node env] (= (w5-env-get env (w5-idoor-node-key)) node))
+;; env marked as split (cs empty: the loop as it was) or as the typed copy (cs: the candidate slots)
+(defn w5-idoor-env [node env cs]
+  (loop [i 0 e (w5-env-put env (w5-idoor-node-key) node)]
+    (if (< i (-vcount cs)) (recur (inc i) (w5-env-put e (w5-idoor-mark (-vnth cs i)) 1)) e)))
+;; the candidate slots, in binding order — empty when the door does not open
+(defn w5-idoor-cands [mb node env]
+  (if (and (>= (numbox-scratch mb) 0) (w5-f3j?) (uni-flag mb) (not (w5-rung-frame? env)) (not (w5-idoor-env? node env)))
+    (let [nb (nbinds node)
+          cs (loop [i 0 v (-vempty)]
+               (if (< i nb)
+                 (recur (inc i) (let [init (bind-init node i)]
+                                  (if (and (= (w5-init-mt init env) (w6-mt-host)) (w5-idoor-init? mb init env))
+                                    (-vconj v (ir-bind-slot node i)) v)))
+                 v))]
+      (if (= (-vcount cs) 0)
+        cs
+        (let [sz (w5-idoor-size (ir-body node))]
+          (if (or (< sz 0) (> sz 600))
+            (-vempty)
+            (let [ea (w5-idoor-env node env cs)
+                  mts (w5-loop-mts node ea)
+                  ok (loop [i 0] (if (< i nb)
+                                   (if (or (not (= (w5-env-get ea (w5-idoor-mark (ir-bind-slot node i))) 1)) (= (-vnth mts i) 0x7f))
+                                     (recur (inc i)) false)
+                                   true))]
+              (if ok cs (-vempty)))))))
+    (-vempty)))
+;; one candidate's guard, an i32 0 / 1: L a raw array of kind 2 or 3 whose length bounds k
+(defn w5-emit-idoor-test [mb init env]
+  (let [lw (local-windex mb (call-arg init 0)) ix (call-arg init 1)]
+    (w5-emit-raw-test mb lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-ix-ok mb ix env 1 -1 lw)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-raw-kind2 mb lw 2)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; the candidates' inits, in binding order
+(defn w5-idoor-inits [node cs]
+  (let [nb (nbinds node)]
+    (loop [i 0 v (-vempty)]
+      (if (< i nb)
+        (recur (inc i) (if (loop [j 0] (if (< j (-vcount cs)) (if (= (-vnth cs j) (ir-bind-slot node i)) true (recur (inc j))) false))
+                         (-vconj v (bind-init node i)) v))
+        v))))
+;; the door's result class: the loop as it was, at the value walk's type unless a consumer set rt
+(defn w5-idoor-rmt [node env rt]
+  (if (>= rt 0)
+    rt
+    (let [eb (w5-idoor-env node env (-vempty))
+          r (w5-tail-result-mt (ir-body node) (w5-rng-loop-env node eb))]
+      (if (= r -1) 0x7f r))))
+(defn w5-emit-idoor [mb node env rt cs]
+  (let [rmt (w5-idoor-rmt node env rt) inits (w5-idoor-inits node cs)]
+    (w5-emit-idoor-test mb (-vnth inits 0) env)
+    (loop [j 1] (when (< j (-vcount inits)) (w5-emit-idoor-test mb (-vnth inits j) env) (vs.jit.wasm-builder/i32-and mb) (recur (inc j))))
+    (if (= (w6-valtype rmt) 0x7c) (vs.jit.wasm-builder/if-result-f64 mb) (vs.jit.wasm-builder/if-result-i32 mb))
+    (w5-emit-loop-at1 mb node (w5-idoor-env node env cs) rmt)   ;; the typed copy (answers rmt: rt is set)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-loop-at1 mb node (w5-idoor-env node env (-vempty)) rmt)   ;; the loop as it was
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    rmt))
+
 ;; rt: the loop's result class when a rung consumer set it (w5-loop-rung-mt: 0xF2 / 0xF3), else -1 — the value walk's own type
 (defn w5-emit-loop-value [mb node env] (w5-emit-loop-at mb node env -1))
 (defn w5-emit-loop-at [mb node env rt]
+  (let [cs (w5-idoor-cands mb node env)]
+    (if (> (-vcount cs) 0) (w5-emit-idoor mb node env rt cs) (w5-emit-loop-at1 mb node env rt))))
+(defn w5-emit-loop-at1 [mb node env rt]
   (let [nb    (nbinds node)
         mts   (w5-loop-mts node env)
         e2    (w5-rng-loop-env node env)
