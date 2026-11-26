@@ -6,14 +6,8 @@ b0+19 2 3 9 3 17
 b0+156 2 3 5 3 72
 b0+163 2 3 30 3 46 vs.jit-wasm/w7i-am-gname
 b0+1000 2 3 24 3 47
-b0+1081 2 -57 47 -57 65
-b0+1106 2 3 24 3 47
 b0+1135 2 3 20 3 71
 b0+1137 2 3 48 3 68 vs.jit-wasm/w7i-am-self-slot
-b0+1165 2 -61 37 -61 55
-b0+1177 2 3 48 3 68 vs.jit-wasm/w7i-am-self-slot
-b0+1204 2 -143 39 -143 50
-b0+1214 2 3 48 3 68 vs.jit-wasm/w7i-am-self-slot
 b0+1276 2 -4 35 -4 67
 b0+1280 2 3 48 3 68 vs.jit-wasm/w7i-am-self-slot
 b0+1281 2 -4 3 -4 68

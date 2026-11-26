@@ -1,5 +1,9 @@
 vs-record 1
+<<<<<<<< HEAD:records/eve.flat.chunk/__form48/record
+name eve.flat.chunk/__form48
+========
 name eve.flat.chunk/__form49
+>>>>>>>> refs/tmp/eg:records/eve.flat.chunk/__form49/record
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:08bfc8f8d3a92fe87d7642e9940ac4be589eaff1cd6522763768a78f6e3c2375 506
 module meta meta.wasm sha256:880a7ea146fd3273b0ccc458de8d58699a3439fe085bfa72f795d178c2739537 782 kind=0
