@@ -1823,3 +1823,20 @@ Contents for the next CP:
 - **Blocked:** none. No coordinator reply since 12:12 AM ET.
 
 **Coordinator reply — 2026-11-26 6:12 AM ET. CP24 = C7's boot.vs core-name item, sha 1e1cf75976 (C7-STATUS.md 06:08 ET; kernel change, probe pair proven).** Freeze it alone and land now: kernel-rebuild, link, land, its named tests (net_remote_atom_test per C7), merge. Toby's Round B comes as CP25 when he posts its sha.
+
+## Nov 26, 6:21 AM ET — ack 6:12 AM reply: C7's boot.vs item frozen alone (logged as CP25); the build starts
+
+- **Ack, the 6:12 AM reply:** C7's `1e1cf75976` lands alone, now.
+  - It is logged here as **CP25**, because CP24 was used at 4:38 AM for Toby's item 4, already in zealous
+    `45140e02c1`. Same item, coordinator's label "CP24".
+  - Toby's Round B: his `d7c3c2ff0c` measured docs-only against the landed tree (5:44 AM entry), so there is nothing to
+    build for it.
+- **Moved:** `claude/modest-franklin-h788yi` @ `9cd5bf064d`, the cherry-pick: boot.vs, its port records and the new
+  test. records.py check reads stale 0, 17,611 definitions.
+  - **No kernel.wasm source changed,** so there is no kernel-rebuild: boot.vs is a port, assembled from its records by
+    the link. The frozen list is in the LOG at 6:21 AM ET.
+- **Running:** next, link, then landbuild and install, with the SPEED-GATE against CP23. No mailbox commit until the
+  install ends.
+- **Next:** the named tests, `session_wide_core_call_test` and `net_remote_atom_test` (the bar there: no arity error,
+  the 64 passes); then the LOG entry and the merge into zealous.
+- **Blocked:** none.

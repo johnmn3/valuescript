@@ -4893,3 +4893,36 @@ Toby's museum c01/c02 re-read (number_lines green at both sizes, no other exhibi
 measurement is the perf lane's (John, 4:02 PM ET, Nov 25).
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 26, 6:21 AM ET — CP25 (the coordinator's "CP24"), CHANGE LIST FROZEN: C7's boot.vs core-name item alone
+
+**The numbering.** The coordinator's 6:12 AM ET reply calls this item CP24. The landing lane had already used CP24 at
+4:38 AM ET for Toby's scripts-only §7.4 item 4 (merged in zealous `45140e02c1`). This entry and the next call it CP25.
+It is the same item.
+
+The pair being replaced is CP23's: builder `cc07b5eb5e01b715`, core `e80578caedc63445`. The base is `9cd5bf064d`.
+
+**Carried:** C7's `1e1cf75976`, cherry-picked alone from `claude/epic-gauss-plitax` as `9cd5bf064d` (C7-STATUS 06:08
+ET).
+
+- **The defect:** a program compiled in THE SESSION spreads a wide call as `(apply (make-fn-value S) <vec>)`. THE
+  LINK's `lk_dsite` arm (2) turned that core name into a row number, so `apply` found no rule and `$calln` threw arity
+  past 8 args.
+- **The fix:** in a program link, a core-declared name that no program def has stays the leaf, a by-name value.
+  `$lk_core_named` is appended at the end of the boot port, so no function index moves.
+- **The change:** boot.vs and its re-encoded port records (`lk_core_named` new; `lk_dsite` and `module-form` changed),
+  and the new test `test/vs/session_wide_core_call_test.vs`.
+- **No kernel.wasm source changed,** so there is no kernel leg. The boot port reaches the pair through its records and
+  the link, like CP21's `ses_unpin`.
+
+On this tree records.py check reads definitions 17,611 · stale 0 · doubled 0; kernel-port records 3,714.
+
+**The build (one build, rule 22):** `land-cp18.sh` link, landbuild and install, with the SPEED-GATE against CP23. No
+commit while the link or the land runs.
+
+**The named tests**, per C7 and the coordinator:
+
+- `test/vs/session_wide_core_call_test.vs`: C7's probe pair read 10/0, the base 6/4.
+- `test/vs/net_remote_atom_test.vs`: C7's probe pair read 64/7 with no arity errors, the base an arity error on every
+  `ra/` op. C7 names the 7 as the test lagging eve's wire format, not a kernel bug, and is fixing them at the test.
+  The bar here is no arity error, and the 64 passes reproduced.
