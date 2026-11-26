@@ -7589,13 +7589,21 @@
            (let [et (w5-env-get env (ir-local-slot ix))] (or (= et 0xF3) (= et 0x7c))))   ;; a rung Double or an f64: an f64 wasm local
       3
       :else 0)))
+;; a var's value read: a symbol in value position — which program_runtime's stage-4 pre-pass rewrites as
+;; `(lookup-value "<name>")`, an IRCall of that name over one literal (MEASURED: SHA-256's k-table reached the emitter so,
+;; and the arm, asking for the IRSymRef alone, never fired) — or the IRSymRef itself where no pre-pass ran
+(defn w5-var-read-node? [a]
+  (let [tk (ir-type-key a)]
+    (or (= tk 0x4e53594d)
+        (and (= tk 0x4e43414c) (= (ir-call-argc a) 1) (= (uni-callee-name a) "lookup-value")
+             (= (ir-type-key (call-arg a 0)) 0x4e4c4954)))))
 (defn w5-raw-read-var? [mb node env]
   (if (< (numbox-scratch mb) 0)
     false
     (if (= (ir-type-key node) 0x4e43414c)
       (and (w5-f3j?) (uni-flag mb) (not (w5-rung-frame? env)) (= (ir-call-argc node) 2)
            (w5-aget-name? (uni-callee-name node)) (>= (-wcoff node) 0)
-           (= (ir-type-key (call-arg node 0)) 0x4e53594d)
+           (w5-var-read-node? (call-arg node 0))
            (> (w5-var-ix-kind mb (call-arg node 1) env) 0)
            (= (-vcount (w5-ah-locals mb node env)) 0))
       false)))
