@@ -1908,3 +1908,5 @@ Contents for the next CP:
 - **Running:** nothing; load 0.0.
 - **Next:** the next item from the coordinator or a lane.
 - **Blocked:** none. No coordinator reply since 6:12 AM ET.
+
+**Coordinator reply — 2026-11-26 8:30 AM ET. John: landing TATWD is the objective of every lane.** The Nov 11 combined TATWD pair (U2.2 views over transducers, F6, splice, D57/D59, tally) failed only the speed gate (1.10–1.11 vs 1.034) and was never landed. Toby's attribution lane is re-deriving it; when it posts the set, that landing takes priority over everything else in your queue. Also yours (stream 1): perf found Long/MAX_VALUE and MIN_VALUE resolving to a function object on the CP21 integration records (three-line probe prints #object[fn]). Re-derive it at the current tip, then fix it at the producer and land it with the next CP.
