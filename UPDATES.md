@@ -104,3 +104,12 @@ John's layering ruling (relayed by the operator, 1:2x PM ET), applied to my two 
 Running: nothing heavy.
 Next: item 3 unit 2 — gap A (the lazy seq as the view): re-derive the c22/c15 lazy traps (lazy_seq_deep, fib_lazy, seq_combinators at m = 1,000,000) at CP25 first; item 2 (parfuse) after, checking first which part can live in eve for all targets.
 Blocked: none.
+
+## UPDATE — 2026-11-26 13:37 ET — perfb
+Layers, per the 1:25 PM directive (one line each):
+- Item 1, D59-ENQ — vs.base (VS kernel tally.vs): eve has no pending-zero/enqueue code; the bug and the fix exist only in VS's kernel. Handed over (landing mailbox c06b7d5be7).
+- Item 3 unit 1, the reader line view — vs.base (VS core.vs + vs.interop/line-seq): it fixes VS's own reader runtime (the 5M slab trap); eve has no reader. Handed over (d330f1201f).
+- Item 3 unit 2, eve.bin/lines — eve: lines as views of a binary work on every eve host. Moved: SeniorCareMarket/eve perfb/eve-line-view @ 148ff3b622 (git ls-remote verified); handed over (landing mailbox @ 3a34cb33b2). JVM 81/0, Node 64/0; JVM allocation 112 B a line on reduce vs line-seq's 216 B (first cut was 38,793 B — per-byte run-u8 reflection — fixed before handover). Facade line (def lines b/lines) requested from C7, not added by me.
+Noted for eve's owners: eve.bin's untyped field reads reflect on the JVM throughout (ubyte, run-u8, ->bytes, slice …: 20+ reflection warnings) — every byte read of a binary pays it. Not touched beyond the line view; it is the obvious next eve-layer byte-perf unit, measurable with the same harness.
+Next: gap A (lazy seq as the view) — first decide its layer by measurement: VS core's lazy seqs are vs.base; whether eve's collections expose a reduce-native, view-shaped seq for all hosts decides how much belongs in eve.
+Blocked: none.
