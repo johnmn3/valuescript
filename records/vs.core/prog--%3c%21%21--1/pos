@@ -62,7 +62,22 @@ b0+1134 2 5 5 32 116
 b0+1135 0 0 0 0 0
 == clo-8ef0ae9c7a480afd
 vs-pos 1 relative
-b0+126 2 11 22 11 36
-b0+225 2 21 37 25 93
-b0+237 2 11 22 11 36
-b0+288 0 0 0 0 0
+b0+11 2 9 65 9 93 vs.core/prog-h-stream-pop-putter
+b0+289 0 0 0 0 0
+== clo-49bba6761f3996d3
+vs-pos 1 relative
+b0+11 2 22 43 22 68 vs.core/prog-h-stream-closed?
+b0+107 2 22 39 25 92
+b0+112 2 23 45 23 88
+b0+115 2 23 61 23 86 vs.core/prog-h-stream-putters
+b0+127 2 23 50 23 87
+b0+131 2 23 45 23 88
+b0+162 2 23 41 25 91
+b0+167 2 24 80 24 104 vs.core/prog-h-stream-takers
+b0+179 2 24 70 24 107
+b0+185 2 24 43 25 90 vs.core/prog-h-stream-state
+b0+187 2 25 64 25 89 vs.core/prog-h-stream-putters
+b0+199 2 24 43 25 90 vs.core/prog-h-stream-state
+b0+231 2 23 41 25 91
+b0+232 2 22 39 25 92
+b0+233 0 0 0 0 0
