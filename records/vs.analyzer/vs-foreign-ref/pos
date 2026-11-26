@@ -15,8 +15,6 @@ b0+204 2 6 73 6 90
 b0+210 2 6 58 6 93
 b0+278 2 5 5 12 107 cond
 b0+279 2 7 7 7 31 vs.analyzer/vs-bound-has?
-b0+423 2 -59 43 -59 90
-b0+701 2 7 7 7 31 vs.analyzer/vs-bound-has?
 b0+782 2 5 5 12 107 cond
 b0+784 2 7 40 7 61
 b0+794 2 -7 5 -7 25
@@ -43,8 +41,7 @@ b0+1708 2 5 5 12 107 cond
 b0+1709 2 11 28 12 105
 b0+1727 2 12 33 12 66
 b0+1733 2 11 28 12 105
-b0+1735 2 -60 38 -60 50
-b0+1742 2 12 79 12 100 vs.analyzer/vs-bound-text
+b0+1735 2 12 79 12 100 vs.analyzer/vs-bound-text
 b0+2109 2 11 28 12 105
 b0+2119 2 11 9 12 106 vs.analyzer/vs-compile-error!
 b0+2131 2 5 5 12 107 cond

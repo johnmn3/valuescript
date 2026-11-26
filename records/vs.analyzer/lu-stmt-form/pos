@@ -1,11 +1,13 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 7 2 34
+b0+31 2 -80 63 -80 99
+b0+33 2 2 7 2 34
 b0+101 2 2 3 4 7
-b0+103 2 3 31 3 75
+b0+103 2 -11 32 -11 51 vs.analyzer/lu-max
 b0+111 2 3 16 3 78 vs.analyzer/accumulator-2
-b0+113 2 -16 35 -13 42
-b0+123 2 3 16 3 78 vs.analyzer/accumulator-2
+b0+113 2 -38 11 -38 25
+b0+117 2 3 16 3 78 vs.analyzer/accumulator-2
 b0+129 2 3 5 3 79
 b0+133 2 2 3 4 7
 b0+137 0 0 0 0 0

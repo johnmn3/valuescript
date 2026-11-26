@@ -1,15 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+7 2 -72 54 -72 68
 b0+11 2 2 7 2 37 vs.analyzer/wit-at?
-b0+523 2 -80 54 -80 68
-b0+528 2 2 7 2 37 vs.analyzer/wit-at?
-b0+548 2 -61 34 -60 87
-b0+560 2 2 7 2 37 vs.analyzer/wit-at?
 b0+577 2 2 3 4 35
-b0+579 2 -15 15 -15 30
-b0+584 2 -82 27 -82 40
-b0+609 2 3 27 3 36
+b0+579 2 3 27 3 36
 b0+613 2 3 5 3 37 vs.analyzer/wit-parse-result
 b0+680 2 2 3 4 35
 b0+681 2 4 5 4 34

@@ -30,7 +30,7 @@ b0+1580 2 7 9 11 101
 b0+1582 2 9 18 9 48
 b0+1592 2 7 9 11 101
 b0+1594 2 10 36 10 54 vs.analyzer/wit-parse-pos
-b0+1626 2 -76 72 -76 86 vs.analyzer/wit-match
+b0+1626 2 10 20 10 67 vs.analyzer/wit-match
 b0+2281 2 7 9 11 101
 b0+2285 2 11 23 11 99
 b0+2287 2 11 78 11 97 vs.analyzer/wit-parse-node

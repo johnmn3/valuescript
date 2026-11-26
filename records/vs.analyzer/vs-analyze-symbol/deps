@@ -1,10 +1,14 @@
++
+<
 =
 >
+count
 deref
 make-interop-method-symbol-node
 make-interop-prop-symbol-node
 nil?
 not
+nth
 reader-symbol-name
 reader-symbol-ns
 reset!
@@ -29,6 +33,7 @@ vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer/__vs-internId
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
 vs.analyzer/call-head-argc
 vs.analyzer/class-value-node
 vs.analyzer/cljs-cell-local
@@ -36,9 +41,11 @@ vs.analyzer/cljs-cell-read
 vs.analyzer/cljs-core-name
 vs.analyzer/cljs-core-ns-sym?
 vs.analyzer/cljs-core-var-node
+vs.analyzer/cljs-dots
 vs.analyzer/cljs-goog-global?
 vs.analyzer/cljs-js-ns?
 vs.analyzer/cljs-js-symbol
+vs.analyzer/cljs-local-dotted?
 vs.analyzer/cljs-lowering?
 vs.analyzer/cljs-reserved-route
 vs.analyzer/cljs-scope-in-fn?
