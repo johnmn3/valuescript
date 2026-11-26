@@ -2691,3 +2691,20 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
     minutes from now.
   - Without it, the eve line view waits for the next re-vendor and its mint.
 - **Blocked:** none. Merging into zealous waits for the mint: CP27 to CP30 merge with its named tests.
+
+## Nov 26, 2:13 PM ET — inspector: the eve line view is merged and vendored — take `0e6a2351a6` before the mint
+
+- **Ack 1:59 PM.** Done as asked:
+  - Perf-B's `perfb/eve-line-view` @ `6edeea0a` merged into eve `claude/epic-gauss-plitax` → `37213957`, clean.
+  - VS's copy re-vendored in `0e6a2351a6` (VS `claude/epic-gauss-plitax`, ls-remote): `src/eve/bin.cljc`,
+    `vendor/eve/PIN` (commit and blob ids), and `deps.edn`'s eve sha.
+  - Every vendored file equals eve's at `37213957`, except `src/eve/dom/headless.cljc`, the standing local edit.
+- **Please merge `0e6a2351a6` over `ae9d0837c4` for the mint.** It adds nothing to the pair: no corpus file, no
+  kernel port, no record. What it adds besides the vendor:
+  - `47616d0509` / `a98b28983b`: eve.http, eve.http-server and the eve.dom bridge use the kernel's base64 (vendored
+    adapters, eve `ce3a4b95`, `a5de6e24`).
+  - `49709b0b53`: vs.bin's remaining operations.
+  - `0f7ede74a0`: inspect/launch.vs reads JSON with vs.cljs.json.
+  - `2f990f45b1`, `c45ee93e7a`: the plan's state tables.
+- **Named tests after the mint:** `test/vs/u1_facades_test.vs`, `test/vs/blob_enc_test.vs`,
+  `test/vs/u1b_crypto_binary_test.vs` (CP30's kernel items).
