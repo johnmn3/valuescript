@@ -1,5 +1,6 @@
-(ns vs.mmap
-  "vs.mmap — a file's pages mapped into the program's own linear memory, through the embedder that serves the
+(ns vs.base.region
+  "vs.base.region (was vs.mmap; the base eve.region's VS adapter, vs.tier and vs.eve-disk are built on — a program names
+   vs.region, the facade over eve.region that keeps these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L3) — a file's pages mapped into the program's own linear memory, through the embedder that serves the
    doorbell (vs/hosts/eve-mmap/NOTES.md; vs-eve-host). The program reserves a window in a run of consecutive slab
    regions ((mmap/reserve! n): no allocator ever hands a block out of them, and the allocator's region walks step
    over the run without reading it — alloc.vs FOREIGN_MAGIC), asks the host to map a file over it, and from

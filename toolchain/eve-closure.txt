@@ -79,7 +79,7 @@ vendor/eve/adapters/coll/protocols/src/eve/core.clj
 vendor/eve/src/eve/platform.cljc
 vendor/eve/src/eve/mem.cljc
 vendor/eve/src/eve/deftype_proto/coalesc.cljc
-src/vs/mmap.vs
+src/vs/base/region.vs
 vendor/eve/adapters/region/vs/src/eve/region.vs
 vendor/eve/src/eve/fsync.cljc
 vendor/eve/src/eve/deftype_proto/alloc.cljc

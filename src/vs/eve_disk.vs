@@ -44,7 +44,7 @@
    waits on this participant's zero queue until no ACTIVE, non-stale worker slot is pinned at or below its epoch
    (eve.tally/flush!). A value an eve process shares between atoms is freed only when its last holder lets it go,
    whichever participant drops it." {:vs/lang true}
-  (:require [vs.mmap :as vm]
+  (:require [vs.base.region :as vm]
             [eve.tally :as tally]
             [eve.deftype-proto.alloc :as alloc]
             [eve.slab-io :as slab]))

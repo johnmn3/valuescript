@@ -71,7 +71,7 @@
    (past slot 2046 included) maps that file PRIVATE over a window slot and answers the slot (pm_serve registers it); a
    slot is remapped only once no pinned reader can see the page it held (rt-region-evict!, then rt-region-reusable?)." {:vs/lang true}
   (:require [vs.host :as host]
-            [vs.mmap :as mmap]
+            [vs.base.region :as mmap]
             [vs.net.bytes :as bytes]
             [vs.crypto :as crypto]))
 

@@ -18,7 +18,7 @@
      with the block tier: a network value is fetched and decoded whole, vs.net.remote-atom over eve.net.codec.)"
   (:require [vs.http-server :as server]
             [vs.host :as host]
-            [vs.mmap :as mmap]
+            [vs.region :as mmap]
             [vs.tier :as tier]))
 
 (defn- want [i] (* 3 i))
