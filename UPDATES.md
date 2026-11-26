@@ -81,3 +81,10 @@ Moved (git ls-remote verified): perfb/d59-enqueue @ 30a6d50350 (the fix; records
 Running: nothing heavy on the PB box.
 Next: item 3 — the line view: interop.vs records via toolchain/eve-mint (macro image built), then the line view's named tests (d2_line_source, d2_stream_alloc, pkt_c6_state, pkt_a6d_runtime) and the 5M rows on a probe pair; handover.
 Blocked: none (the operator allowed the commits).
+
+## UPDATE — 2026-11-26 13:07 ET — perfb
+Item 1: handed over (landing mailbox @ c06b7d5be7; fix perfb/d59-enqueue @ 30a6d50350; report perfb/tatwd-attribution @ 4de930e95c). No reply yet.
+Item 3, the line view: pushed perfb/line-view @ b35ff40b0b (git ls-remote verified) = the view commit 5bd2c466a2 + a merge of zealous e73fe8a5e4. Records: core.vs through THE SESSION's harvest; interop.vs (an eve-closure source) through toolchain/eve-mint on the macro image, then merged per procedure §1 step 5 — 118 unchanged records keep their minter with c8bc69ea added as cutoff, changed exactly vs.interop/line-seq + its closure, plus line-source's built stamp. records.py check: 17,613 defs · stale 0 · doubled 0.
+Running (PB box, alone): the line view's probe pair (linkstream → byform-link → byform-land over b35ff40b0b), then on it d2_line_source, d2_stream_alloc, pkt_c6_state, pkt_a6d_runtime, pkt_a4_lazy, and the unmodified lc_lseq2 at 500k and 5M lines.
+Next: hand over item 3's first unit (the line view) with those receipts; then the generic lazy view (map/filter over a lazy source as a view over the transducer run — Toby's transducers PROGRESS names this "gap A").
+Blocked: none.
