@@ -449,3 +449,25 @@ indexing (split-forms + per-form sha). Fix reverted uncommitted.
 Verdict: record-digest is already slice-based; no records.vs-side edit offers the remaining
 ~3.3x. Bar (ii) closes with B2 cursor/view reads + B6 byte-view retirement, measured against
 the banked census (bn.status.md) when that runtime work lands. Bar stands at 6.7x.
+
+## STATUS — 2026-11-26 ~08:00 ET — binary-native lane: census re-derived; two view-read candidates die on measured prices (corrections)
+
+Census re-derived at binary-finish a377238e6051 (checker sha d0b4f7757db5f46c, wasmtime 45.0.1,
+J load1 2.1-2.9, interleaved x3): outputs byte-identical all rounds; PY median 19,471 ms, VS
+median 122,354 ms = 6.3x (the banked 6.7x was a hotter window; same band). Phase medians:
+rules 46,691 - cur 23,954 - evidence+closures 20,719 - parse 17,336 - stamps 10,039 ms. The
+census shape re-derives: no single phase carries the gap.
+Primitive prices (compiled posture, warm, checksums equal): .charCodeAt ~0.35 us/read,
+binary-ubyte ~0.71 us/read, aget ~0.020 us, aset ~0.017 us, bare loop iter ~0.014 us.
+CORRECTION 1: the B1 binary is NOT the walk view-read - binary-ubyte costs 2.0x .charCodeAt per
+read (bounds-check call + rt-bin-ubyte per read). Do not route mem-offsets through binary reads.
+CORRECTION 2: the int-array cursor walk cannot pay - aget is ~17x cheaper than charCodeAt but
+the fill is charCodeAt-bound (~0.37 us/byte) and the walk reads each code byte only ~1.4x, so
+conversion eats the win (modeled <= ~1.15x on :r-offs). No bulk string->array fill exists in the
+runtime today (grepped core + toolchain); building one is a kernel-port unit (probe-pair route),
+modeled bound :r-offs ~16 s -> ~3.5 s at this window scale if the fill were free. Named, not started.
+CORRECTION 3: find-bytes is NOT a charCodeAt loop - it delegates to clojure.string/index-of =
+rt-str-find (native WAT scan), and sha is rt-crypto-sha256 over the leaf in place. The cur/digest
+bucket cost is neither byte scans nor per-byte sha.
+NEXT: sub-census inside :c-cur (23,954 ms, largest single bucket at this window) with pm marks;
+its driver is unidentified. Full detail in bn.status.md; logs ~/bn/b2-rederive.log, ~/bn/b2-probe3.log on J.
