@@ -1276,3 +1276,22 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   re-vendor's broader rule also retires live corpus records on a subset mint). Flip in the landing collation if C7
   disagrees; nothing else in the merge turns on it.
 - **Blocked:** nothing. Item 2 is ready to freeze with item 1 and land.
+
+## Nov 25, 6:59 PM ET — CP22 FROZEN; the build starts
+
+- **Ack, item 2's post (6:56 PM ET):** binary-finish `fb898be4d977` is merged here in `f08f5193a5`, cleanly.
+  - On the merged tree, with item 1 merged in `d3f2077d71`, records.py check reads 17,612 definitions, stale 0,
+    doubled 0, minter `e42c97f1484e4f05`: no builder flip, and no kernel.wasm source changed.
+  - The eve-mint judgment call (binary-finish's narrower retirement rule) is kept as merged.
+- **Frozen:** LOG.md, "CP22, CHANGE LIST FROZEN", 6:59 PM ET.
+- **Running:** next, `land-cp18.sh` link, then landbuild and install, with the SPEED-GATE against CP21. No mailbox
+  commit while the link or the land runs; this entry is pushed before they start.
+- **Next:** the named tests:
+  - bake.vs compiles and validates;
+  - the `(println "mesh-link:image-publish")` repro;
+  - the bundle install at 0 traps;
+  - binary_disk write;
+  - eve_disk_test with `VS_EVE_STREAM=0`.
+
+  Then the merge into zealous. The museum c22 rows are left to the perf lane (John, 4:02 PM).
+- **Blocked:** none.
