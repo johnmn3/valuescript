@@ -503,11 +503,109 @@ tree s own terms:
 
 ## Revised plan (both profiles; supersedes the port plan below where they differ)
 
-- Profile A: (a) decompose the F6-route differential on ->>...reduce
-  chains (which stage of the route carries the +66%/+138%; the walk
-  is excluded); (b) step 3 gap A — the lazy view — as previously
-  planned; (c) step 4 gap B — the line view.
+- Profile A: (a) DONE — the F6-route differential is decomposed in
+  Step 2b below (banked 2026-11-26); the named candidate fix is
+  recorded there, not built inside the measurement; (b) step 3
+  gap A — the lazy view — as previously planned; (c) step 4
+  gap B — the line view.
 - Profile B: B-1 transduce-direct for fold-shaped chains on the fast
   loop, proven on c01/c07/c20 (hashes = refs.tsv; allocations at or
   below the B spellings prices); then B-2 parity battery.
 - Both: merge the integration tip forward as it moves; same proofs.
+
+## Step 2b — PROFILE A: THE F6-ROUTE DIFFERENTIAL, DECOMPOSED — banked 2026-11-26
+
+Protocol = steps 1–2 (builder c8bc69ea0e1ade17, `bin/vs run` w=1,
+staging /home/john/j/tdz/h2h/{data,work3} on J; every arm of a
+computation hash-equal; the full shapes = refs.tsv). Arms: X =
+VS_F1=0 VS_F6=0; A0 = VS_F6=0; A1 = VS_F6=1 (the default posture);
+B = the transduce spelling, default env. Ladder probes (stage count
+varied one at a time over (range n), ->> spelling, n=1,000,000):
+f6d_l0 (bare reduce), f6d_l1 (+map), f6d_l2 (+filter), f6d_l3m
+(map,map,map), f6d_l3t (the mfs stages + (take (quot n 2))),
+f6d_l1f (filter first), f6d_l2m (map,map), f6d_l3n (mfs with named
+stage fns), f6d_l3v / f6d_l3s (mfs over a prebuilt vector / a
+prebuilt realised lazy seq), f6d_l3e ((reduce + 0 (eduction
+(comp ...) (range n)))). Summaries: work3/s3-, s4-, s5-, s6-summary.txt.
+
+### The mechanism, with numbers
+
+1. **Admission is a three-switch AND.** The expensive route engages
+   only with F1, F5 and F6 all on. With any one off, the chain site
+   compiles exactly as written: X = A0 at every ladder rung
+   (digit-identical allocations), and A1 with VS_F5=0 returns
+   8,577,442 = A0 to the unit. Two more exclusions, both
+   digit-identical at L3: VS_F6_FWD=0 (14,217,698 vs A1's
+   14,217,681 — the def-elision carries none of it) and
+   VS_F5_SPLICE=0 (14,217,681 = A1 — the agg splice is not the
+   carrier). Step 2's walk exclusion stands (the auto-walk's
+   rewrite is allocation-identical here in both postures).
+2. **It is not the F6 fold emission.** f6-emit's tree-fold form,
+   (comb init (fold comb (xf rf) src)), never fires on these
+   sites: f6-classify's source gate (f6-src-inline?) requires
+   literal range bounds, and (range n) refuses. The canonical
+   (rt-reduce ...) is not what runs for a chain-read site.
+3. **It is not the descriptor step machinery.** The identical
+   stages handed to the compiler as a transducer — the eduction
+   spelling, f6d_l3e — price at 4.458 allocs/unit with F1 on in
+   BOTH F6 postures (4,458,416 / 4,458,236), digit-level with the
+   transduce spelling's 4,458,412, while F1 off pays the generic
+   runner's 7.917. The cost lives in what the pipeline produces
+   for a site it must READ as a chain of lazy calls, not in the
+   step protocol the given-transducer sites run.
+4. **Price structure** (allocs/unit over the as-written route,
+   n=1M, range source): L0 +0 (4.926 both postures — a bare range
+   reduce is never claimed); L1 +0.464; L2 +3.865; L3 (mfs)
+   +5.640; L3m +7.081. Per stage, per element ENTERING it:
+   stage 1 ~ +0.5 (map) / +1.1 (filter); stages 2–3 ~ +3.3–3.6,
+   independent of the stage's kind (stage-2 map +3.31, stage-2
+   filter +3.40) and of the stage fn's form (named defns price
+   digit-identically to anonymous literals: L3n penalty +5.640).
+   Source-independent: the L3 penalty is +5.64 (range), +6.70
+   (prebuilt vector), +5.61 (prebuilt realised lazy seq).
+5. **A stateful stage breaks the pattern.** Adding
+   (take (quot n 2)) as stage 4 raises the penalty to +16.542
+   (route total 25.120/unit — the most expensive posture measured
+   on any shape). take sits in the agg walk's grammar but outside
+   F1's step grammar (map/filter/remove/keep); which sub-route
+   carries that shape is not decomposed further here.
+6. **The penalty is retention-shaped, not a constant tax.** Per
+   unit it grows with n (+3.96 @100k, step 2; +5.64 @1M), and at
+   n=10,000,000 the default route TRAPS (rc 134, wasm
+   `unreachable`) inside the lazy HOF step path —
+   vs.core/prog-h-lzhofstep -> program/prog:frame-create — while
+   the as-written route completes at 8.589/unit and transduce at
+   4.467/unit, hashes agreeing (336aca9fe0da0e7f). The "fused"
+   program still walks per-cell lazy machinery, with a frame
+   created in the step loop; whatever it retains grows with the
+   traversal.
+
+In-window provenance: the ladder's L3 rung reproduces step 2's
+banked A0/A1/B to the unit (8,577,442 / 14,217,681 / 4,458,412),
+and run4's itc arms reproduce the c20 banked readings
+digit-identically (A0 12,358,697; A1 29,363,289; B 3,967,287 at
+n=200,000). Traces (VS_RUNG=why, VS_F5_TRACE) print on the
+compiling process and do not reach `bin/vs run`'s stdout — that
+instrument is dead on this route; the decomposition above is
+measurement-only.
+
+### Named candidate fix (NOT built — banked per the lane's order)
+
+**Route chain-read fold sites to the descriptor fold.** When F1
+has read a chain into its SPEC, emit the canonical
+(rt-reduce CTX SRC XF RF INIT) with the descriptor as data — the
+lowering the view-site path already produces for a given
+transducer — instead of the inlined-body loop lowering.
+Existence proof, measured above: the eduction spelling of the
+identical stages prices at 4.458/unit through this same pipeline.
+Expected price if it lands: c07 default route 14.22 -> ~4.5/unit;
+c20 146.82 -> ~19.8/unit (the transduce-over-generator reading;
+the descriptor fold drives the source directly, and the c20 SPEC's
+source is the iterate generator value itself — to be re-measured
+when built, not assumed). This is also exactly profile B's B-1
+emission reached from the analyzer side: the two profiles would
+meet at the seam on this site class, which the marriage note
+anticipates. Capability cross-note (maintenance law): profile B
+has no equivalent of this candidate yet — B-1 reaches the same
+emission only for chains the walk sees (threaded spellings); the
+nested-call spelling is F1's ground on both profiles today.
