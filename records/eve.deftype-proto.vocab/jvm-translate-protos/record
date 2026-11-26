@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/jvm-translate-protos
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:fd3a7af1b9d8c5fe215a724c574af9ca8c92f32e2e7e34edcc1a70f56509b75e 3410
 module meta meta.wasm sha256:050b7dd4959cb8f717d9e56de205ab6bf2d9dc25b7ca5c6483c8653da1a3cb96 1036 kind=0
-module fn fn.wasm sha256:3e3d100b5805f600f6d2018f92c32c7056988f6a0ed156c40e7a541671be3585 3242 kind=1 arity=65
+module fn fn.wasm sha256:8031742fce8c8d3ef3645ce7e2d0d51b3ebae83488992ef0a291a192d7f314ec 3242 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/jvm-translate-protos"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-ca2276b183321af4"
+leaf fn 0 "clo-fcabb20f46ffcd96"
 leaf fn 1 "boolean"
 leaf fn 2 "lookup-value"
 leaf fn 3 "comp"
@@ -28,7 +28,7 @@ leaf fn 4 "group-by"
 leaf fn 5 "seq?"
 leaf fn 6 "seq-to-map-for-destructuring"
 leaf fn 7 "get"
-leaf fn 8 "clo-e6c0d48a5dd2326b"
+leaf fn 8 "clo-b6af103bd737f64f"
 leaf fn 9 "some"
 leaf fn 10 "clo-76f3df9b5af9ff7b"
 leaf fn 11 "mapcat"

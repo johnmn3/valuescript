@@ -19,7 +19,7 @@ b0+468 2 10 23 10 47 vs.core/prog-h-lzcall
 b0+524 2 9 15 13 53
 b0+526 2 11 21 11 42 vs.core/prog-h-lzemit?
 b0+1037 2 11 17 13 52
-b0+1039 2 -23 12 -23 30 vs.core/prog-h-lzval
+b0+1039 2 12 30 12 51 vs.core/prog-h-lzval
 b0+1235 2 12 19 12 97 vs.core/lazy-cell
 b0+1237 2 12 52 12 96
 b0+1241 2 12 71 12 87

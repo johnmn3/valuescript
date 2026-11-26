@@ -1,9 +1,0 @@
-vs-record 1
-name clo-3312cf8cc27151ca
-source vendor/eve/src/eve/deftype_proto/data.cljc
-span sha256:544ef54787899de9335b1c9f3a7b7f5ecac0d4e9f5adfdb2fcae9a7aefb13c15 816
-module clo-3312cf8cc27151ca clo-3312cf8cc27151ca.wasm sha256:9d0c599fde2146ac4a99e9f2f8474f6b389ae94ad8ec1ed5b4724f7d1a5e3b77 461 kind=1 cid=clo-3312cf8cc27151ca capc=0 argc=0 arity=64
-leaf clo-3312cf8cc27151ca 0 "\x01eve.flat.freeze\x00deliver-flat"
-leaf clo-3312cf8cc27151ca 1 "requiring-resolve"
-layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

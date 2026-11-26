@@ -8505,6 +8505,19 @@
 (defn prog-h-hof-bitfn? [f]
   (let [nm (rt-clo-name f)]
     (if (if (rt-raw? nm) false (rt-str? nm)) (prog-h-hof-bitname? nm) false)))
+;; a core fn value over four or more args whose spread row is its only arm past three (no fold or spread rule): its
+;; spread row `prog--<name>--&` over every arg in one vector, as a direct call reaches it. MEASURED before (2026-11-24,
+;; the :redef dev image of the tree's records, `vs run`): `(let [f binary] (f 1 2 3 4))`, `(apply binary (range 16))`,
+;; `(let [f distinct?] (f 1 2 3 4))`, `(apply distinct? [1 2 3 4 5])` threw "Wrong number of args (n) passed to a fn"
+;; while the direct `(binary 1 2 3 4 5)` answered 5 — rt-calln gates a core fn value out of the packed call
+;; (program_runtime.vs $calln) and nothing named these
+(declare prog--binary--& prog--format--&)
+(defn prog-h-hof-applyrest [f nm o]
+  (if (= nm "binary")
+    (prog--binary--& (rt-accvec o))
+    (if (= nm "distinct?")
+      (prog--distinct?--& (rt-accvec o))
+      (if (= nm "format") (prog--format--& (rt-accvec o)) (rt-calln f o)))))
 ;; f over the four or more args a builder holds: `concat` LAZY (A4: Clojure's apply-concat over them, prog-h-lzapplycat —
 ;; before, every part was copied into one builder at the call), `str` in one pass, `vector` as one, any other fn through
 ;; the runtime's spread (rt-calln: a rest-param or multi-arity fn by its own rule, a closure or program fn of 4-8
@@ -8519,7 +8532,7 @@
           (rt-str-all o (rt-seqkind o) n)
           (if (= nm "vector")
             (prog--vec--1 (rt-seq-from o 3 0))
-            (rt-calln f o))))
+            (prog-h-hof-applyrest f nm o))))
       (rt-calln f o))))
 (defn prog-h-hof-applyn [f pre pre? it n]
   (if pre?

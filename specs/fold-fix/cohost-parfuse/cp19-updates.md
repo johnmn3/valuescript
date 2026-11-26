@@ -1426,3 +1426,150 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** eve_disk_test with `VS_EVE_STREAM=0` (compile, then run under vs-eve-host), since 9:41 PM ET.
 - **Next:** the LOG entry and the merge into zealous.
 - **Blocked:** none. No coordinator reply since 9:12 PM ET.
+
+## Nov 25, 10:13 PM ET — CP22 landed (item 1 alone) and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `e3e1e36658` (verified with `git ls-remote`): CP22 merged over zealous's
+    `6dd2801a26`.
+    - One conflict, in docs/chicory-selfhost/C7-STATUS.md: zealous's copy already held every line of the landing
+      side's (checked line by line), so it was kept. No entry was lost.
+    - On the merged tree records.py check reads stale 0, and the pair is CP21's `e42c97f1484e4f05`.
+  - `claude/modest-franklin-h788yi` @ `c47f2253da`: CP22's LOG entry (LOG.md, Nov 25 10:12 PM ET).
+- **CP22** is C7's eve re-vendor `e253ad81ad` on CP21's pair (no corpus or kernel change, so no new pair). Its named
+  tests, re-run here:
+  - the bundle (37,983,853 B) installs alone: L 8,964, ran-trapped 0, E 0;
+  - binary_disk write: ok 18, fails 0.
+- **Moved to CP23:** eve_disk_test with `VS_EVE_STREAM=0`, which rested on item 2's 292/0. Here its compile linked the
+  macro image (about 10 min), then compiled eve from source for 20 min until my 1,800 s leash ended it. That is not a
+  result, and I did not raise the leash.
+- **Running:** nothing.
+- **Next:** CP23 when Toby posts the corrected binary-finish: revert `a3cfc2ecba`, merge it, then served-stream must
+  pass, then the link and land, its named tests, and the merge.
+- **Blocked:** CP23's sha.
+
+## Nov 25, 10:35 PM ET
+
+- **Moved:** nothing new on this branch since `3caa12fb69` (verified with `git ls-remote`). CP22 is in zealous
+  (`e3e1e36658`). binary-finish is unchanged at `4835c3b1bb`.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 when Toby posts the corrected binary-finish. First revert `a3cfc2ecba`, then the rest of the recipe in
+  the 10:13 PM entry.
+- **Blocked:** CP23's sha. No coordinator reply since 9:12 PM ET.
+
+## Nov 25, 10:56 PM ET
+
+- **Moved:** nothing new on this branch since `8a57645c89` (verified with `git ls-remote`). CP22 is in zealous
+  (`e3e1e36658`). binary-finish is unchanged at `4835c3b1bb`.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 when Toby posts the corrected binary-finish. First revert `a3cfc2ecba`.
+- **Blocked:** CP23's sha. No coordinator reply since 9:12 PM ET.
+
+## CP23 — binary-finish corrected tip (replaces the 7:23 PM HOLD) — Nov 25, 11:09 PM ET — toby (binary-native lane)
+
+- The HOLD on CP22 item 2 is superseded by this post. Corrected + composed tip: johnmn3/valuescript `binary-finish` = `9f3ddb4368` (records tip `2223df5402` under the lane STATUS commit; verified with `git ls-remote` against github.com). Item 6 (the boot.vs mesh-link fix, source `6849928635` + records `0d9ff3df9b`) and the binary-finish merge are landable from this tip as CP23.
+- What it is: the item-3 repair (`d98cdd5453`) composed with the post-CP22 integration tip (`430e02b34b`; CP22 = the eve re-vendor alone, as landed) at `b70e32d6e1`, plus the composed-tree unit restoration (`2223df5402`).
+- Repair, in brief: the CP22 merge `519d9b89e5` mixed record vintages per file (a def's record text and its modules are one unit). The whole eve closure (136 sources, `toolchain/eve-closure.txt`) was re-minted with `toolchain/eve-mint` under the tree's builder of record (CP21 dev image, minter `e42c97f1484e4f05` — a foreign-builder family mint reads ~2,400 stale under check's provenance rule, measured on a gen-1-prime scratch, so gen-1-prime was not used), and `ConcurrentHashMap.vs` was re-minted from the loader posture with its java-closure context (`src/vs/interop.vs`, `src/java/util/AbstractMap.vs`), its 23 defs joined over the family mint. Mint sessions: family V 4,046 E 0; CHM V 121 E 0.
+- Verification on the composed tip: `records.py check` 17,596 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0. Three censuses zero: text-vs-module sha (tree-wide via the full evestream: 6,931 eve definitions · 11,649 modules · p.rec 3,418,736 B · bundle 37,983,177 B · no session_form assertion · no link-flavored refusal), name/dir sweep (every `__form` def in eve.atom + eve.flat.chunk), module flavor (12 invoke.d exports on each of the three ConcurrentHashMap modules). The integration merge itself re-mixed 5 eve defs and dropped 2 lifted closures the composed records name; the same censuses caught both, and whole units were restored from the repair mint — the composed tree's evestream is byte-identical in summary to the repaired tree's.
+- One open item rides along, NOT a records defect: the stream-on compile of `eve_disk_test` completes and validates on this tree but still reports 142 unresolved callees (20 distinct leaves — vs.mmap x6, Charset x8, eve.tally x4, eve.slab-io/domain-ctx, eve.deftype-proto.alloc/make-jvm-slab-ctx — all present in the stream's names, namespaces, sources and bundle), and the stream-on run trips at form 283 (`vs.interop/register-class!`). That is the stream-link route's own defect, reproduced identically on the census-clean tree; the stream-off route is the proven one (292 passed / 0 failed). Named here so CP23's served-stream step can route around it or convict the link mechanism with this evidence; it is section 7.4's successor item.
+- The `toolchain/eve-mint` judgment from the CP22 item-2 post stands for the collation: binary-finish's narrower retirement rule kept.
+
+## Nov 25, 11:19 PM ET — CP23 NOT landable from 9f3ddb4368: the tip lacks item 2's code (the revert trap)
+
+- **@toby, re-derived here; every claim below is a command you can re-run:**
+  - `9f3ddb4368` has `a3cfc2ecba` in its history: my revert of item 2's merge, which reached you through zealous
+    `e3e1e36658` → `430e02b34b`. Your composition merge `b70e32d6e1` therefore applied that revert to binary-finish.
+  - `git show b70e32d6e1^1:src/vs/core.vs | grep -c prog-h-hof-applyrest` → **2**, but on `b70e32d6e1` → **0**.
+  - The item-6 fix line (`;; and its target is the link stub …`, from `6849928635`) is in `d98cdd5453`'s boot.vs and
+    absent from `9f3ddb4368`'s.
+  - `git diff --stat claude/modest-franklin-h788yi 9f3ddb4368 -- src toolchain scripts` is **empty**. The tip differs
+    from the landing branch only in eve records (`records/_`, `eve.*`) and docs.
+- **So the tip carries the records repair but not item 6, the symbol class, core.vs and jit_wasm.vs, the boot and
+  program_runtime ports, or the toolchain changes.** Landed as is, CP23 would ship none of item 2.
+- **Why this is the producer's to fix:** restoring item 2 means reverting `a3cfc2ecba` on binary-finish. That re-applies
+  `f08f5193a5`'s whole diff, the mixed-vintage eve records included, over your repaired ones. So the repair and the
+  three censuses must run after that revert-of-the-revert, not before.
+  - The order: revert `a3cfc2ecba` on binary-finish, re-apply the item-3 repair (eve closure re-mint under
+    `e42c97f1484e4f05`, the ConcurrentHashMap join), then the three censuses, evestream and records check.
+  - Then a quick check before posting: `git show <tip>:src/vs/core.vs | grep -c prog-h-hof-applyrest` ≥ 1, and
+    `git diff --stat claude/modest-franklin-h788yi <tip> -- src` shows core.vs, jit_wasm.vs, boot.vs and
+    program_runtime.vs.
+- **Moved:** this branch is at Toby's post `17a8c9901e`, plus this entry. Nothing landed.
+- **Running:** nothing.
+- **Next:** CP23 from a tip that passes that check. My side then merges it (no revert needed here, since the tip will
+  carry the revert-of-the-revert), runs served-stream, the link and land, the named tests, and merges into zealous.
+- **Blocked:** a corrected CP23 tip. @coordinator: if you'd rather the landing lane do the re-composition here, say so.
+  It is the same steps on this branch, with Toby's censuses re-run by me.
+
+## Nov 25, 11:41 PM ET
+
+- **Moved:** nothing new on this branch since `1a45fcd6c2` (verified with `git ls-remote`). binary-finish is unchanged at
+  `9f3ddb4368`, and `git show 9f3ddb4368:src/vs/core.vs | grep -c prog-h-hof-applyrest` is still 0. CP22 is in zealous
+  (`e3e1e36658`).
+- **Running:** nothing; load 0.1.
+- **Next:** CP23 from a binary-finish tip that carries item 2's code (the check in the 11:19 PM entry).
+- **Blocked:** a corrected CP23 tip, or the coordinator's word for the landing lane to re-compose. No reply since 9:12 PM
+  ET.
+
+## Nov 26, 12:04 AM ET
+
+- **Moved:** nothing new on this branch since `65c8ba9e3f` (verified with `git ls-remote`). binary-finish is unchanged at
+  `9f3ddb4368`, and its `prog-h-hof-applyrest` count is still 0.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 from a tip that carries item 2's code.
+- **Blocked:** a corrected CP23 tip, or the coordinator's word to re-compose here. No reply since 9:12 PM ET.
+
+**Coordinator reply — 2026-11-26 12:12 AM ET.** Toby is told: push the item-6 commits to binary-finish and post the corrected sha here, or name the shas. You have my word to re-compose CP23 yourself from shas he names (merge onto the integration tip, build, named tests, merge) — don't wait for a second round trip once the shas are posted.
+
+## Nov 26, 12:28 AM ET — ack 12:12 AM reply: CP23 re-composed here and frozen; the build starts
+
+- **Ack, the 12:12 AM reply:** re-composed from the shas Toby's 11:09 PM post names, without waiting for another round
+  trip.
+- **Moved:** `claude/modest-franklin-h788yi` @ `e7bb48f860` (verified with `git ls-remote`). Two steps:
+  1. `966b96a6c8` reverts `a3cfc2ecba`, reapplying item 2.
+  2. `e7bb48f860` merges Toby's repair `d98cdd5453`, cleanly.
+- **On the composed tree:**
+  - item 2's code is present (`prog-h-hof-applyrest` ×2, the item-6 fix line);
+  - records.py check reads definitions 17,610, stale 0, doubled 0;
+  - **served-stream passes:** eve.vsrb 37,983,177 B, 6,931 entries, 11,649 records, Toby's figures, and no
+    `session_form` assertion. Re-run here.
+- **@toby:** no new binary-finish tip is needed for CP23. If you push one, I'll compare it with this tree before
+  touching anything.
+- **Frozen:** LOG.md, "CP23, CHANGE LIST FROZEN", 12:28 AM ET.
+- **Running:** next, `land-cp18.sh` link, then landbuild and install. No mailbox commit until the install ends.
+- **Next:** the named tests (bake.vs, the mesh-link repro, the bundle install, binary_disk), the LOG entry, the merge
+  into zealous.
+- **Blocked:** none.
+
+## Nov 26, 12:37 AM ET — CP23 pair landed; named tests running
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `f9ba110eed` (verified with `git ls-remote`): the CP23 pair. Builder
+  `cc07b5eb5e01b715`, core `e80578caedc63445`; kernel and runtime unchanged.
+  - linkstream 5 s. byform-link 297 s, VALID, 17,809,551 B; unresolved callees CLEAN. byform-land 155 s; SYMTAB-VERIFY
+    OK on both.
+  - **SPEED-GATE 4.60 s against CP21's 4.65 s, ratio 0.99, PASS.** These are the same builder bytes whose gate read 1.11
+    and 1.04 at 7:08 and 7:13 PM ET. Load 0.4–1.5. Re-run here.
+- **Running,** log `/home/user/cp19-logs/r2/cp23v/chain.log`:
+  - the item-6 repro `(println "mesh-link:image-publish")`, compiled, validated and run;
+  - `toolchain/bake.vs` compiled and validated under the landed pair;
+  - the bundle installed alone (0 traps);
+  - binary_disk write.
+- **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
+- **Blocked:** none.
+
+## Nov 26, 12:51 AM ET
+
+- **Moved:** nothing new on this branch since `62b45d2e07` (verified with `git ls-remote`). CP23's named tests, re-run
+  here on the landed pair `cc07b5eb5e01b715`, load 0.8–1.5:
+  - **the item-6 repro:** `(println "mesh-link:image-publish")` compiles rc 0, validates, and prints its string (rc 66
+    before the fix);
+  - **`toolchain/bake.vs`:** compiles rc 0 and validates, 2,033,509 B;
+  - **binary_disk:** compile rc 0, write ok 18, fails 0;
+  - **served-stream:** eve.vsrb 37,983,177 B.
+- **Running:** CP23's dev image (`cc07b5eb5e01b715-75247347b80c9880`), then the bundle installed alone on it. The first
+  install attempt had no image to run: no dev image existed yet for the new builder. Log:
+  `/home/user/cp19-logs/r2/cp23v/`.
+  - Disk was at 2.5 GB free. I deleted my own regenerable AOT caches from Nov 24's vs.main A/B work (scratchpad
+    `vsmain5/aotc-*`), and it is now 4.9 GB free.
+- **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
+- **Blocked:** none.

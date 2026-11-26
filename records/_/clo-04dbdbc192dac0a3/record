@@ -1,8 +1,0 @@
-vs-record 1
-name clo-04dbdbc192dac0a3
-source vendor/eve/src/eve/set.cljc
-span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
-module clo-04dbdbc192dac0a3 clo-04dbdbc192dac0a3.wasm sha256:db0e1b7167bc1db5fc7461a9214564cc584180bcef21b397bfe31da335a651f9 604 kind=1 cid=clo-04dbdbc192dac0a3 capc=0 argc=3 arity=67
-leaf clo-04dbdbc192dac0a3 0 "clo-1648c51e50b19daf"
-layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

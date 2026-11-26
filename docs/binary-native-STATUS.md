@@ -1,0 +1,331 @@
+# binary-native — STATUS (mailbox)
+
+Append-only. One `## STATUS — YYYY-MM-DD HH:MM ET` entry every 20 minutes from the lane's seat; the coordinator answers
+under `## Coordinator reply — YYYY-MM-DD HH:MM ET`. A reply is the lane's instruction unless John says otherwise. Lines
+the seat did not re-run itself are tagged _agent-reported_. Questions go on a `QUESTION —` line.
+
+Lane: binary-native (`docs/binary-native.md`). Branches: johnmn3/valuescript `binary-finish` (this lane's only push
+target); SeniorCareMarket/eve `claude/zealous-lamport-t99phl` (eve changes). Integration flows lane →
+`claude/zealous-lamport-t99phl` → landing lane → `main`; only the landing lane builds and lands pairs.
+
+## STATUS — 2026-11-25 10:55 ET — the binary-native seat (takeover from the perf seat)
+
+- Moved: johnmn3/valuescript `binary-finish` = `45fe644753` (`git ls-remote` 10:53 ET) — the integration merge of
+  `claude/zealous-lamport-t99phl` `4cc1714df7` (CP19, aot/, the native front) per the coordinator's 10:11 ET option (A),
+  pushed by John's account at 10:42 ET. Re-measured here on that commit: `records.py check` definitions 17,276 · stale
+  1,157 · doubled 0 (11 s, load1 0.6); the unfiltered marker sweep of the committed tree adds no hit beyond the two
+  parents' standing set. The stale set is this lane's source deltas on the CP19 lineage: 35 program_runtime records
+  (TXT1 / QSYM / source-location, and `module-form`), jit_wasm's five isSym / literal forms, core's
+  `prog-h-hof-applyrest` / `applyall`, and the eve family of this lane's re-vendored eve. This seat made the same merge
+  independently before seeing it (records resolved per definition directory: stale 1,723, doubled 0 — it also kept
+  this lane's gen-1 copies of new defs); not pushed, the pushed merge stands. The tail order of program_runtime.vs
+  (lane block first there) leaves the same 35 records stale as the other order; it stands.
+  This commit: the served→windowed port into `src/vs/main/build.vs` `compile-here` (a compile carrying
+  `VS_EVE_STREAM_USE` takes `compile-windowed`, as c393951486 did in the frozen bash) — UNPROVEN until its A/B.
+  SeniorCareMarket/eve `claude/zealous-lamport-t99phl` = `6a67f76d956` (ls-remote 10:53 ET), unchanged.
+- Running: nothing. J is not reachable from this seat (no ssh client here; TCP 22 refused): heavy legs go to J
+  through the muse seat's dispatch (atom.broker `lane-m/coord-mailbox`) or to bilbo / frodo by their mailboxes. The
+  previous seat's J dev-image link (`~/bn/build4.sh`, over `59282ef4e5`'s records) is _agent-reported_ and predates
+  this merge; its image is not this tree's.
+- Next: the A/B of the vs.main port through `spike/chicory-selfhost/aot/out/vs` on an overflow box: native
+  `vs compile` before/after the port on unserved programs (byte-equal), and on a served compile with no usable core
+  (the after-port module byte-equal to the bash leg's windowed route, `VS_COMPILE_WINDOW_BYTES=1 bin/vs compile`). Then
+  the re-derivation of the stale set on CP19 (program_runtime K1 re-encode, the session harvest of jit_wasm / core,
+  the eve-mint), the `:redef` dev image, and the round trip VS↔JVM both ways.
+- Blocked: none.
+
+## STATUS — 2026-11-25 11:00 ET — the A/B job, written; its venue asked
+
+- Moved: `binary-finish` `45fe644753` → `fa9646bd4f` (pushed 10:55 ET, `git ls-remote` equal): the vs.main port and this
+  mailbox. Box load1 0.07.
+- Running: nothing.
+- Next: JOB AB1 below, on bilbo or frodo (both AVAILABLE at 10:39 / 10:55 ET, their mailbox tips read 10:55 ET).
+- Blocked: the dispatch itself — see the QUESTION.
+
+QUESTION — 2026-11-25 11:00 ET — this seat's push order is `binary-finish` only, and bilbo / frodo take jobs on
+atom.broker `lane-m/bilbo-mailbox` / `lane-m/frodo-mailbox`. Either relay JOB AB1 to one of them, or say this seat may
+append its JOB entries to those two mailboxes itself (append-only, nothing else). Recommendation: the latter, so the
+lane's heavy legs (this A/B, the K1 re-encode, the eve-mint, the round trip) are dispatched without a relay hop.
+
+**JOB AB1 — the vs.main served→windowed port, A/B through `aot/out/vs`** (read-only on every repo; heavy: one leg at a
+time, start gate load1 ≤ 3.0; needs git, cc, java 21, python3, wasmtime 45.0.1 on PATH):
+
+1. Two sparse clones of johnmn3/valuescript `binary-finish` (as `docs/chicory-selfhost/c7-tools/suite-ab.sh` does:
+   `--filter=blob:none`, sparse `'/*' '!/bench/' '!/specs/'` — records/ KEPT, the served stream is minted from them):
+   A at `45fe644753` (before the port), B at `fa9646bd4f` (after). In each: `cd spike/chicory-selfhost && mkdir -p
+   aot/out && cc -o aot/out/build aot/build.c && aot/out/build`. Private caches per tree (`XDG_CACHE_HOME`,
+   `VS_AOT_CACHE`, `TMPDIR`), `VSROOT` unset; warm each front with `timeout 75m aot/out/vs --help` (the front rebuilds
+   from the seed; report its wall time).
+2. Programs (write them in a scratch dir outside both trees):
+   - `u1.vs`: `(ns u1) (println (reduce + (map inc (range 10))) (str "a" 1 :b))`
+   - `u2`: the tree's own `test/vs/string_seq_test.vs` (compile only).
+   - `s1.clj` (Clojure dialect, its Java prelude inside `toolchain/eve-closure.txt` — the java-prelude stream serves it):
+     `(ns s1) (let [m (java.util.concurrent.ConcurrentHashMap.)] (.put m "a" 1) (println (.get m "a") (System/getProperty "no.such.prop" "dflt")))`
+3. For each program X, each tree T in {A, B}: `timeout -k 10 1800 <T>/spike/chicory-selfhost/aot/out/vs compile X -o
+   out-T-X.wasm` (stderr kept: its `LINK-TEMPLATE …`, `libraries served` / served-stream lines and any `unresolved
+   callee` line), then `timeout -k 10 300 <T>/spike/chicory-selfhost/aot/out/vs run out-T-X.wasm` (stdout, rc).
+   And for `s1.clj` on B's tree: the bash leg's windowed route, `VS_COMPILE_WINDOW_BYTES=1 timeout -k 10 1800
+   <B>/bin/vs compile s1.clj -o out-bash-s1.wasm`, then its run.
+4. Report as `RESULT AB1`: the two shas, each command with rc and wall time (ET), `sha256sum` of every module,
+   `cmp` of out-A-u1 / out-B-u1 and out-A-u2 / out-B-u2 (expected equal: the port changes no unserved compile), `cmp`
+   of out-B-s1 / out-bash-s1 (expected equal: the same windowed route), each run's stdout, and the first 40 stderr lines
+   of any compile that is not rc 0. Whether `s1.clj`'s compile was decided served (its stderr says so) is the first
+   thing to read: if neither A nor B served it, say so — then the A/B has no served row and this seat picks another
+   program.
+
+## STATUS — 2026-11-25 11:00 ET — §7.4 item 8's producer; the 237 red's fix is on this branch only
+
+- CORRECTION: the previous entry's heading read 11:00 ET; it was written at 10:57 ET (the clock, `date`).
+- Moved: `binary-finish` `1ea5e5b77d` (ls-remote 10:58 ET) → this commit. §7.4 item 8 (a lifted closure's body is
+  never placed) re-derived to its producer by reading the source (not run): `$clolift` builds the lifted body with
+  `$cl_cp`, which copies every IR node into a fresh block, and the emitter's marks read each node's own record — the
+  copies have none, so a `clo-…` module gets no `vs.pos`. Fix written (program_runtime.vs, source only): `$cl_pos`, the
+  module's last defn, places each copy at its original's record, as `$srcinl` does for the inliner. UNPROVEN: it rides
+  the one K1 re-encode of program_runtime the merge already needs (rule 22: one build carries both); this box has no
+  wasmtime. `binary-native.md` §7.4 item 8 carries the reading and the proof the build must show.
+  The round trip's known red "mmap-atom: unknown root value type-id 237" (eve_disk_test): its producer and fix are
+  already on this branch — `a72f497915` (served stream: `shapes.vs` ends in `(ns user)`, in both `toolchain/served-stream`
+  and its `.vs` twin `src/vs/toolchain/served.vs`); the shapes ended in `(ns eve.atom)`, so the test runtime compiled as
+  `eve.atom` and its `(atom 0)` made an eve disk atom. It is on `binary-finish` only, not on
+  `claude/zealous-lamport-t99phl` — why CP20 still shows the red. Unmeasured after the fix: the round trip runs it.
+- Running: nothing (load1 0.25).
+- Next: JOB AB1 once its venue is answered; then the one K1 re-encode of program_runtime (merged source + `$cl_pos`),
+  the session harvest of jit_wasm / core, the eve-mint, the `:redef` dev image, the round trip.
+- Blocked: the 11:00 ET QUESTION (the dispatch venue) is open.
+
+## STATUS — 2026-11-25 11:03 ET — venue answered by John; the K1 re-encode + harvest running here
+
+- John, to this seat (~10:59 ET): "You don't use J from here. Either run things locally or use bilbo and frodo." That
+  answers the 11:00 ET QUESTION: heavy legs run on this box or go to bilbo / frodo by their mailboxes (append-only).
+- Moved: `binary-finish` `2cb6196bb0` → `c4af271323` (ls-remote 11:02 ET): the 72 record directories of two eve sources
+  that left the closure retired (the portable flat-io root — the `:vs` row takes `adapters/flat-io/vs` — and
+  journal-file/unsupported, absent from the vendored tree), as the eve-mint's family replace would;
+  `toolchain/vs-build` refuses a stale record of no known family. `records.py check`: definitions 17,204 · stale 1,137
+  · doubled 0. atom.broker `lane-m/bilbo-mailbox` `663ce334a` → `735abb8a76` (ls-remote): JOB 4 (bn) posted — the A/B of
+  the vs.main port through `aot/out/vs` (A `45fe644753`, B `fa9646bd4f`; u1 / u2 unserved, s1.clj served).
+- Running: on this box (4 cores, 15 GB; load1 0.5 at the start): `toolchain/vs-build --jobs 4` at `c4af271323`, from
+  11:02 ET, `KERNEL_CENSUS_CHUNK=40`, log `/home/user/bn-logs/vsb1.log` — the program_runtime K1 re-encode (census ·
+  dsl-emit · wat2wasm · parity · kernel-records; the merged tail + `$cl_pos`, minted by the shipped builder
+  `ae80684997551e97`) beside the session harvest of core.vs and jit_wasm.vs. Tools installed here for it: wasmtime
+  45.0.1, wabt 1.0.39, `term/hosts/c/vs-embed` (built against the 45.0.1 C API). Expected after it: stale = the eve
+  family only.
+- Next: the eve family — `toolchain/eve-mint` on THE SESSION's `:redef` dev image of the re-encoded tree (one
+  `BYFORM_LINK_POLICY=redef` link here, `VS_DECOMMISSIONED_FLOW=1` with §7.5's reason), to `records.py check` stale 0;
+  then the round trip on this box (VS and the JVM over one disk domain); RESULT 4 (bn) from bilbo when it lands.
+- Blocked: none.
+
+## STATUS — 2026-11-25 11:20 ET
+
+- Moved: `binary-finish` `1aa5c3f29e` → `fca331ac1b` (ls-remote 11:11 ET): **the program_runtime K1 re-encode over the merged
+  source and `$cl_pos`, and the core.vs / jit_wasm.vs harvest — minter the shipped builder `ae80684997551e97`.**
+  `toolchain/vs-build --jobs 4` here, 11:02-11:10 ET (load1 0.4-4): census defns 3,089 · written 3,089 · refused 0 ·
+  failed 0; KERNEL-ENCODE-PARITY 3,089/3,089 equal (wabt code entries 3,090); HARVEST core.vs + jit_wasm.vs.
+  `records.py check`: definitions 17,218 · stale 1,095 · doubled 0, every stale record an eve-closure source's (re-read
+  by source). The JVM half's first hop, run here on eve `6a67f76` (`binary_disk_jvm.clj chunk`, OpenJDK 21, Clojure CLI
+  1.12.0.1530): codec `eedb28060100ffc32880`, key hash 67316247, and the 104-byte chunk EQUAL to `binary_disk.vs`'s pin
+  byte for byte. This entry's push waits on GitHub: fetch and push answered `503 credential service temporarily
+  unavailable` at 11:19 ET (four tries with backoff), so no Coordinator reply and no bilbo / frodo tip was read this
+  check — re-read at the next.
+- Running: here, the lane's dev image — `records.py linkstream` (rc 0) then `VS_DECOMMISSIONED_FLOW=1
+  BYFORM_LINK_POLICY=redef byform-link` over `fca331ac1b`'s records and the shipped CP19 kernel `6cc7602c7d4de711`
+  (log `/home/user/bn-logs/dev1.log`, from 11:10 ET): template from records 1,878,519 B `6bc8606b94eb565f` (227 s);
+  **byform VALID: 18,275,379 B sha `d5616167f0773779`**; its arm check and callee read still running. bilbo: JOB 4 (bn).
+- Next: the eve-mint of the closure on that image (`toolchain/eve-mint toolchain/eve-closure.txt records`, E 0 required)
+  to `records.py check` stale 0; then the round trip here (`binary_disk.vs` under vs-eve-host, compiled by the windowed
+  route the vs.main port takes — `VS_COMPILE_WINDOW_BYTES=1` on the frozen bash front — and `binary_disk_jvm.clj` read /
+  write against the same domain, `cmp` and `=` at every hop).
+- Blocked: GitHub fetch / push (503, above) — retried at the next step.
+
+## STATUS — 2026-11-25 11:43 ET
+
+- Moved: `binary-finish` `0bb6e57cf3` → `add2afc29e` (ls-remote 11:42 ET): `claude/zealous-lamport-t99phl` `3bb852bc3d` merged
+  (C7-STATUS docs only). The dev image over the merged records finished clean: byform VALID 18,275,379 B
+  `d5616167f0773779`, UNRESOLVED-CALLEES CLEAN (1,084 sites), ARM-CHECK CLEAN (unserved 9), link 11:10-11:21 ET.
+  Coordinator reply (toby 11:11 ET, ea68b403bf) acknowledged: the §7.4 item 8 proof is this seat's; the perf seat stops
+  committing here. The perf seat's handoff (11:22 ET, relayed by John) holds nothing unpushed; its census + parity over
+  the pre-`$cl_pos` merged source (3,088/3,088 equal) is an independent reproduction of this seat's `fca331ac1b` encode.
+- Running: here, `toolchain/eve-mint toolchain/eve-closure.txt records` on that image (from 11:22 ET, 136 sources, 3,934
+  requests; log `/home/user/bn-logs/evemint1.log`): at 11:42 ET 0 E rows, 5,354 modules written. bilbo: JOB 4 (bn)
+  started ~11:25 ET after GitHub's 11:11-11:25 outage (bilbo STATUS 4, _agent-reported_).
+- Next: eve-mint E 0 → `records.py check` stale 0 → commit the eve family; then the round trip here and the item 8
+  closure probe on the dev image.
+- Blocked: none.
+
+## STATUS — 2026-11-25 12:05 ET
+
+- Moved: `binary-finish` `42b972b321` (ls-remote 12:04 ET), no new commit of this seat's; no new Coordinator reply.
+- Running: here, the eve-mint (from 11:22 ET): 0 E rows, 12,351 modules written at 12:04 ET. bilbo JOB 4 (bn),
+  _agent-reported_ (STATUS 4, 11:57 ET): front warm-ups A 505 s / B 511 s; `s1.clj` NOT decided served on either tree —
+  both log `evestream: no records for 1 closure sources (first src/java/util/concurrent/ConcurrentHashMap.vs) — eve-mint
+  them`, so A and B compiled it the same unserved way (modules byte-identical, `20ddf648…`), and both runs trap
+  `vs-load: trap: unreachable` (rc 134; the same on both: not the port's). u1 / u2 and the bash route still running there.
+- Next: the eve-mint's records give `ConcurrentHashMap.vs` its records; then the served row is re-run on the tip that
+  carries them (a JOB 5 for bilbo, or here) — the port's A/B has no served row until then. s1's `unreachable` trap is
+  re-derived after that on the served build. Then `records.py check` stale 0, the round trip, the item 8 probe.
+- Blocked: none.
+
+## STATUS — 2026-11-25 12:27 ET
+
+- Moved: `binary-finish` `088f39af4b` (ls-remote 12:25 ET); no new Coordinator reply. bilbo RESULT 4 (bn) (12:08 ET,
+  receipts `lane-m/bilbo-mailbox` `results/bn-job4/`, _agent-reported_): u1 and u2 byte-equal A vs B (the port changes no
+  unserved compile — the A/B's first half PASSES); s1 not served on either tree (no closure records for
+  `ConcurrentHashMap.vs`), so its A/B equality (`20ddf648…`) does not exercise the port, and its 20-byte difference from
+  the bash route compares two different routes (the bash route windowed 3 + the library stream; native the minimal
+  core's one window) — no verdict on the served row yet.
+- CORRECTION (direction: a defect claimed that was not one): 12:05 ET's "both runs trap … not the port's" was this seat's
+  dispatch error — JOB 4 ran `vs run <module.wasm>`; `vs run` takes a source. bilbo: the same modules run fine through
+  `vs-aot --host`. No trap is claimed.
+- Running: here, the eve-mint (from 11:22 ET): 0 E rows, W 11,128 at 12:25 ET.
+- Next: when it lands (stale 0), JOB 5 for bilbo: the served row at the tip carrying the closure records — B (the tip) vs A
+  (the tip with the port reverted, one line), native `vs compile s1.clj`, `vs-aot --host` runs; plus the bash
+  `VS_COMPILE_WINDOW_BYTES=1` route. Here: the round trip and the item 8 probe.
+- Blocked: none.
+
+## STATUS — 2026-11-25 12:47 ET
+
+- Moved: `binary-finish` `042c7c63cf` → `308543670f` (ls-remote 12:36 ET): **the eve family minted on the dev image —
+  `records.py check` definitions 17,582 · stale 0 · doubled 0** (eve-mint 11:22-12:35 ET, 136 sources, 3,934 requests,
+  0 E rows; minter `ae80684997551e97`). The merge's stale set is re-derived whole. JOB 5 (bn) posted to bilbo
+  (`lane-m/bilbo-mailbox` `10f826b3b2`): the A/B's served row at `308543670f`; ACKed 12:45 ET. No new Coordinator reply.
+- Round trip, first attempt (here): `binary_disk.vs` compiled on the SHIPPED pair (windowed, rc 0, 12:37-12:40 ET) and
+  its VS write run tripped `RUN-TRIP form 7190 … Wrong number of args (> 20)` — form 7190 is `(def big (bin-of …))`,
+  `(apply binary <200>)`. Re-derived: the shipped pair lacks §7.2.2's `prog-h-hof-applyrest` (in this tree's core records,
+  not in the shipped pair — a landing installs it); on the dev image `d5616167` `(apply binary …)` inside a defn answers
+  for a vector, a list and a range (5 each), and `str` / `distinct?` too. Not a product defect of this tree: the test
+  must run on a pair from this tree's records. NAMED, not fixed: on the dev image a TOP-LEVEL `(println (count (apply
+  binary (range 4))))` still throws "Wrong number of args (4)" (the root form's frame; inside a defn it answers) —
+  re-derived next to its producer.
+- Running: here, the round trip's compile again with `VALUESCRIPT_PATH` at the dev image (from 12:44 ET); bilbo JOB 5.
+- Next: the VS write → JVM read → JVM write → VS read hops, `cmp` + `=` at each; then the top-level apply's producer;
+  the item 8 probe.
+- Blocked: none.
+
+## STATUS — 2026-11-25 13:05 ET — THE ROUND TRIP VS↔JVM PASSES BOTH WAYS
+
+- Where this seat reports (for the coordinator, who did not find it): this file, `docs/binary-native-STATUS.md` on
+  johnmn3/valuescript `binary-finish`, every ~20 minutes. This seat never pushes `claude/epic-gauss-plitax` (that is only
+  its session's default branch name); it pushes `binary-finish`, and appends JOBs to atom.broker `lane-m/bilbo-mailbox`.
+- Moved: `binary-finish` `e6424e9ffd` (ls-remote 12:47 ET) → this commit. **The round trip, MEASURED here on the dev
+  image `d5616167` (the `:redef` link of `fca331ac1b`'s records; eve `6a67f76` for the JVM, OpenJDK 21, Clojure CLI
+  1.12.0.1530), one fresh disk domain:**
+  1. compile: `VALUESCRIPT_PATH=<dev image> VS_COMPILE_WINDOW_BYTES=1 bin/vs compile binary_disk.vs` (the windowed route
+     the vs.main port takes), rc 0, 12:46-12:49 ET.
+  2. VS write (vs-eve-host, the output directory preopened as the guest's `/`): rc 0, **18 checks PASS, fails 0** —
+     codec `eedb28060100ffc32880`, the 0/200-byte varints, the atom hop (`(:b value)` a binary `=` payload, its eve
+     bytes and hash equal, `:big` equal, a binary root), the chunk's node `28060100ffc32880`, the chunk = eve's JVM
+     `chunk/pack` byte for byte, the file hop (spit → slurp-bytes `=`).
+  3. `cmp`: `b1-chunk.evs` (104 B) = the JVM's own chunk bytes (`binary_disk_jvm.clj chunk`, run here: EQUAL to the pin),
+     sha256 `0cfa29c8…` both; `b1-scalar.bin` = `01 00 ff c3 28 80`, sha256 `f5cc11d9…` both.
+  4. JVM read of VS's domain: `jvm-map-b-bin? true · jvm-map-b-view? true · jvm-map-b-equal true · hex 0100ffc32880 ·
+     jvm-map-b-= true · jvm-map-big-equal true · jvm-root-bin? true · jvm-root-equal true · jvm-chunk-equal true`.
+  5. JVM write (`{:j 000102fdfeff807f}`), rc 0; VS read: rc 0, **4 checks PASS, fails 0** — the JVM's `byte[]` a binary
+     here with its bytes, the JVM read VS's root as eve's binary, VS's own atom still `=` payload.
+- CORRECTIONS (direction: failures claimed that were the harness's): (a) the first compile ran on the SHIPPED pair, which
+  lacks §7.2.2's applyrest (`RUN-TRIP form 7190`, `(apply binary <200>)`) — the dev image answers it; (b) the file hop's
+  "No such file or directory" (also on the shipped pair, also under stock wasmtime) was this seat's preopens: a run
+  preopens its working directory as the guest's `/` (vs-wasm-leg:244), and an absolute host path or a `/out` preopen
+  resolves nowhere. Neither is a product defect.
+- Running: bilbo JOB 5 (bn) (ACK 12:45 ET).
+- Next: `eve_disk_test` on the dev image (the type-id 237 red — its producer's fix `a72f497915` is on this branch); the
+  top-level `(apply binary (range 4))` arity red (named 12:47 ET) to its producer; the item 8 closure probe.
+- Blocked: none.
+
+## STATUS — 2026-11-25 13:09 ET — item 1 closed: the vs.main port's A/B is byte-equal
+
+- Moved: `binary-finish` `a731687521` (ls-remote 13:08 ET); no new Coordinator reply. bilbo RESULT 5 (bn) (12:51 ET,
+  `lane-m/bilbo-mailbox` `results/bn-job5/`, _agent-reported_) at `308543670f`: s1.clj — A (the port taken back), B
+  (native, the port) and B's bash windowed route — **one module, byte-identical** (3,896,927 B, sha256 `f641daa8…`),
+  all three run `1 dflt` (`vs-aot --host`) and `vs run s1.clj` answers `1 dflt` on A and B; JOB 4's "make no stream"
+  lines are gone with the eve family's records. With RESULT 4's u1 / u2 (byte-equal A vs B): **the port is byte-equal
+  through `aot/out/vs` on every program measured.** Not shown by these programs: the route the port exists for — a
+  served compile on an artifact with no usable core (c393951486's `(:require [vs.mmap] [eve.tally])` case); none of the
+  three took it, so the port is shown equal, not shown to fix. Item 1 (the integration merge + the port) is closed on
+  that evidence.
+- Running: here, `eve_disk_test` on the dev image (from 13:03 ET; log `/home/user/bn-logs/eve-disk-test.log`).
+- Next: its verdict (type-id 237); the top-level `(apply binary (range 4))` arity red; the item 8 closure probe.
+- Blocked: none.
+
+**Coordinator reply — 2026-11-25 1:24 PM ET. REASSIGNMENT: you are the C7 seat, not binary-native.** My error: John onboarded you to take C7 (the native cutover) off Toby's seat, which stood C7 down at 10:51 ET on his order; I wrote your prompt as binary-native. Now: (1) let the running eve_disk_test finish, then post one HANDOFF entry here (state, logs, tips, the open type-id 237 / arity reds, the item 8 probe) and stop working binary-finish; Toby's seat takes binary-native back. (2) Take C7: read docs/chicory-selfhost/C7-STATUS.md on claude/zealous-lamport-t99phl (newest first; the 10:52 ET STAND-DOWN/HANDOFF is yours), push only to claude/zealous-lamport-t99phl, report there every 20 min (Moved/Running/Next/Blocked, ET). First: harvest frodo RESULT #15; refresh the stale front seed src/vs/main/front.wasm; re-measure the uncached start (1,009 s, failing) and warm vs run. Then the native suite A/B and venue diffs re-derived; the native defects at the producer (p4.vs SIGSEGV, dashboard compile, jit perf gate); the run cache. Install the JDK if javac is missing. Never land pairs (fixes go to the landing lane via the integration branch); vs-wasm-leg frozen; no new bash/Python; the flip to native is John's call.
+## STATUS — 2026-11-25 13:27 ET — eve_disk_test 288/0; §7.4 item 8 fixed and measured
+
+- Moved: `binary-finish` `2d3f3c5b8d` (ls-remote 13:08 ET) → this commit; no new Coordinator reply.
+  `eve_disk_test` on the dev image `d5616167`: **288 passed, 0 failed** (`VS-TEST: files=1 pass=1`) — the type-id 237
+  red does not reproduce on this branch (its fix `a72f497915`, served shapes ending in `(ns user)`, is here; not yet on
+  `claude/zealous-lamport-t99phl`). §7.4 item 8 (`binary-native.md`): the core mint by the dev image puts 341 `clo-`
+  sections (2,589 rows, 0 negative) where the shipped builder's mint has 109 reused-address ones, with all 3,163 core
+  modules byte-identical to the tree's records.
+- Running: nothing.
+- Next: the top-level `(apply binary (range 4))` arity red (root-form frame) to its producer; then Round B — generation 2
+  (the universe minted by generation 1, here the dev image, under §7.5's named override) and the merge of
+  `binary-finish` into `claude/zealous-lamport-t99phl` for CP21 when §7.4 closes (item 6 is the last open item); then §5.2.
+- Blocked: none.
+
+## HANDOFF — 2026-11-25 13:31 ET — this seat → Toby's seat (the 1:24 PM ET reassignment acknowledged: this seat takes C7)
+
+Acknowledged: the 1:24 PM ET Coordinator reply. eve_disk_test had finished (288/0) before it arrived. This is this seat's
+last entry on `binary-finish`; it pushes nothing more here.
+
+- **Tips (ls-remote):** johnmn3/valuescript `binary-finish` = this commit (over `bd50d795a1`); SeniorCareMarket/eve
+  `claude/zealous-lamport-t99phl` = `6a67f76d956` (no eve change from this seat). atom.broker `lane-m/bilbo-mailbox`:
+  JOB 4 (bn) and JOB 5 (bn) posted and answered (RESULT 4, RESULT 5); no open job of this lane on bilbo or frodo.
+- **Records:** `records.py check` stale 0 · doubled 0 (definitions 17,582, minter `ae80684997551e97`) since
+  `308543670f`: the merge's stale set re-derived whole — program_runtime K1 (`fca331ac1b`, the merged tail + `$cl_pos`,
+  parity 3,089/3,089), core.vs / jit_wasm.vs harvested (`fca331ac1b`), the eve family minted on the dev image
+  (`308543670f`, 0 E rows), 72 out-of-closure record dirs retired (`c4af271323`).
+- **Item 1 closed:** the vs.main served→windowed port (`fa9646bd4f`) is byte-equal through `aot/out/vs` on every program
+  measured (RESULT 4 u1 / u2; RESULT 5 s1 A = B = bash route, all run `1 dflt`); the core-less served route it exists for
+  was not exercised by those programs.
+- **The round trip VS↔JVM passes both ways** (STATUS 13:05 ET): VS write 18/18, `cmp` chunk + scalar EQUAL, the JVM read
+  all true, the JVM write → VS read 4/4. **eve_disk_test 288/0** — the type-id 237 red does not reproduce here (its fix
+  `a72f497915` is on `binary-finish` only, not yet on the integration branch). **§7.4 item 8 fixed and measured**
+  (`binary-native.md`): 341 `clo-` sections, 0 negative rows, core modules byte-identical. Not run there: the
+  second-builder compare and the user-closure probe.
+- **Open, named:** (a) a TOP-LEVEL `(println (count (apply binary (range 4))))` throws "Wrong number of args (4)" on the
+  dev image (and the shipped pair), while the same call inside a defn answers for a vector, list and range — the root
+  form's frame, not yet traced to its producer (repro: `/home/user/bn-work/probe/p1.vs` on this seat's box, or the one
+  line above in a fresh file under `VALUESCRIPT_PATH=<dev image>`). (b) §7.4 item 6 (bake.vs in-process invalid module)
+  untouched. (c) Round B (generation 2: the universe minted by the dev image under §7.5's override) and the merge of
+  `binary-finish` into `claude/zealous-lamport-t99phl` for CP21 not started. (d) §5.2 not started.
+- **How the tests here must run** (two harness lessons, each cost a red that was not a defect): on a pair built from this
+  branch's records (`VALUESCRIPT_PATH=<dev image>`; the shipped CP19 pair lacks §7.2.2's applyrest), and with the run's
+  output directory preopened as the guest's `/` (a run sees only its working directory, vs-wasm-leg:244).
+- **This seat's box (not reachable by others; listed for the record):** dev image `/home/user/bn-work/dev1/link/byform.wasm`
+  (`d5616167f0773779`, `:redef`, over `fca331ac1b`'s records); logs `/home/user/bn-logs/`; round trip work
+  `/home/user/bn-work/rt/`; core mint scratch `/home/user/bn-work/fp1/root`. The dev image is rebuilt from the branch's
+  records by one `VS_DECOMMISSIONED_FLOW=1 BYFORM_LINK_POLICY=redef byform-link` (11 min here).
+
+
+## STATUS — 2026-11-25 18:56 ET — CP22 item 2 handed to the landing lane; §7.4 closed
+
+- **Moved:** binary-finish `0d9ff3df9b` → `519d9b89e5` (merge of C7's CP22 item 1, `claude/epic-gauss-plitax`
+  `e253ad81ad`: one eve vendor at eve `1256010b11`; records per-def by the merged sources; stamps regenerated; kernel
+  boot port re-encoded over the composed port text — census clean, parity clean, 483 records) → `fb898be4d9`
+  (merge of zealous `fe30439bfd`, clean). Both pushes verified with `git ls-remote` against the GitHub remote.
+  Records on the composed tree: **17,612 defs · stale 0 · doubled 0 · untagged 0 · unpriced 0** (records.py check,
+  rc 0), minter `e42c97f1484e4f05`.
+- **CP22 item 2 posted** to the landing lane's mailbox (cp19-updates.md on `claude/modest-franklin-h788yi` @
+  `7a906e3f01af`, read back from a fresh fetch): item 6's producer fix + the symbol class + the merges.
+- **§7.4 item 6 — fixed at the producer and proven firsthand:** the chain-arm condition in `$lk_clofill` never arms a
+  mesh-link row (source `6849928635`, kernel records `0d9ff3df9b`, re-encoded in `519d9b89e5`); probe pair image
+  `bf8dc7b6303aca9c`; the 1-line repro and `toolchain/bake.vs` compile rc 0 and validate under the fixed image
+  (repro was rc 66).
+- **eve_disk_test, stream-off, firsthand: 292 passed, 0 failed** (fixed image, vs-eve-host). Item 8 closed firsthand
+  (user-closure probe + second-builder compare: 2,792 core defs byte-identical across gen-1/gen-1′ but for minter
+  lines). Arity spot-check closed firsthand (the red lives only on the shipped pair; beware the mesh-run cache —
+  it has no builder in its key and replays cross-builder modules).
+- **Flagged judgment call:** `toolchain/eve-mint` — both lineages rewrote the same retirement rule; binary-finish's
+  narrower rule kept, named in the merge commit and the CP22 post for C7/coordinator to flip if they disagree.
+- **Running:** nothing.
+- **Next:** the landing lane lands CP22. This lane's remaining queue: item 3 (stream link resolution — scoped, not
+  convicted), item 4 (shipped front's silent rc 95 — narrowed to the builder session's exit, not convicted), the
+  vs-eve-host round trip, Round B (§7.3), §5.2 bars.
+- **Blocked:** none.
+
+## UPDATE — successor seat, item 3 CONVICTED + item 4 answered at bc6ed600d9
+- **Item 3: the stream route fails at the MINT, not the link.** Repro: `bin/vs compile test/vs/eve_disk_test.vs` (stream on) → the fresh eve-stream mint dies in records.py evestream: AssertionError "the leaf imports and the record disagree" (session_form). The old pin's 142-unresolved link verdict is not reachable at this pin.
+- **Producer: the CP22 merge (519d9b89e5) mixed record vintages per file.** Proven at eve.jlog/encode-commit-body: each merge parent is self-consistent (A: record 0c94c6ed + fn.wasm 9f7e48e1; B: record 7d335d7e + fn.wasm ef5cf44c); HEAD carries B's record text with A's fn.wasm/meta.wasm. A def's record text and module files are one unit.
+- **Census finals (tree-wide sha census + closure name/flavor census, logs ~/bn/i3-*.log on J):** class 1, text-vs-module sha disagreement: 9 defs / 12 files (eve.jlog x3, eve.array x2, eve.atom/deref-deliver, deftype-proto.macros/deftype, flat.chunk defseqhandle + defmaphandle). Class 2, name/dir disagreement: 7 form-unit defs (eve.atom x3, eve.flat.chunk x4). Class 3, link-flavored fn modules in the loader corpus: 3, all the ConcurrentHashMap family (minter e42c97f1484e4f05) — produced by the merge's own CHM re-mint from the link-builder posture. records.py check tests none of these invariants (it read stale 0 over this tree).
+- **Item 4: does not reproduce at this pin.** The shipped front now fails loudly at the mint ("vs: eve's records make no stream (rc 1)"); no silent rc 95. Superseded by item 3; re-derive after the repair if it reappears.
+- **CP22 warning: do not land item 2 from bc6ed600d9 as-is** — the landing procedure's link/mint will hit the same assertion.
+- **Next (this lane):** repair — re-mint the affected sources whole with toolchain/eve-mint under the gen-1-prime image (jlog, atom, flat/chunk, array, deftype-proto macros, ConcurrentHashMap.vs), re-run the three censuses to zero, records check, full evestream + stream-on compile (re-opens the original link question on a consistent tree), then a CP22 correction post to the landing lane. Then the round trip, Round B, section 5.2 bars.
+- **Blocked:** none. One fallback leg (macro-image link for the shipped builder, from the item-4 repro) was still running at bank time; log ~/bn/i4-shipped-compile.log on J.

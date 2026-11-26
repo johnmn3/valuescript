@@ -3,6 +3,6 @@ vs-pos 1 relative
 b0+11 2 3 17 3 36
 b0+17 2 3 14 3 41
 b0+78 2 3 3 3 62
-b0+125 2 -9 7 -9 21 vs.core/wasm-mem-bits64
+b0+125 2 3 42 3 61 vs.core/wasm-mem-bits64
 b0+459 2 3 3 3 62
 b0+463 0 0 0 0 0
