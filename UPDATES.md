@@ -191,3 +191,8 @@ CORRECTION (discriminator: same binary, two measurements): 17:29's "speed gate 0
 Why it did nothing: the compression counter t is a rung Double local (an f64 wasm local); w5-raw-ix-kind answers 0 for those, so the var arm still refused (aget k-table t). Fix: w5-var-ix-kind (literal / i32 / f64 or rung-Double / rung-long local — all re-read without evaluation). Committed perfb/int-door @ 68d29ed69e; harvest + pair 4 running.
 Pair 2/3 named tests: 16/18 PASS incl. the 3 new files; aset_retention 4/1 and scope_per_form 31/3 identical on CP26.
 Blocked: none.
+
+## UPDATE — 2026-11-26 18:13 ET — perfb
+Moved: perfb/int-door @ 74c04971db (pushed). Root cause of THE VAR ARRAY READ never firing, found by bisecting copies of the probe compiled by pair 4: program_runtime's stage-4 pre-pass rewrites every value-position symbol as (lookup-value "<name>"), so the arm's IRSymRef test never matched (pair 4 ef236793: probe hex byte-identical to pair 2; its gate 0.59 vs pair 3's 0.43 on equal code — this box's gate swings ±30%, so the handover will carry interleaved timings). Pair 5 (recognising lookup-value) was REFUSED by its own land: core walk coarse fallback E 1683 36912 33657057 0 — the compiler's "lookup-value" literal is relocated by text into a by-name reference (mint rule off via var-or-fn-value → clo-new). Fixed: name compared code by code, no literal. Harvest + pair 6 running.
+Pairs 2–4 named tests: 16/18 each (two reds pre-existing on CP26).
+Blocked: none.
