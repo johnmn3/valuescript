@@ -4867,3 +4867,29 @@ under S.
 
 This re-derives binary-finish's 292/0. The default stream-on route is still Toby's §7.4 successor item (142 unresolved
 callees, a trip at form 283), and is not part of a landing.
+
+## Nov 26, 4:38 AM ET — CP24 LANDED: binary-native §7.4 item 4, the served-stream staging fallback (`scripts/vs-wasm-leg`)
+
+**What it is:** Toby's `0a167d3eee`, cherry-picked alone from binary-finish `515e8135dc` (his ~4:25 AM ET post) as
+`3c131d2a21`. It is one file, 6 lines added and 2 removed.
+
+- compile_windowed staged the served stream (and the library stream's runs) with `cp -al … 2>/dev/null || cp -a …`.
+- Across filesystems the hard-link copy is refused but leaves the run directory standing. The plain copy then nests the
+  stream one level down, and the link exits 95 with no message.
+- Both fallbacks now clear the partial destination first.
+
+There are no records, no VS source and no pair change, so CP23's pair `cc07b5eb5e01b715` stands.
+
+**The named test, re-derived here** (this box: `/dev/shm` tmpfs, the stream cache on the root ext4). Toby's probe
+`(defn f [r] (line-seq r))`, 4:36–4:38 AM ET:
+
+| run | tree | TMPDIR | rc | module |
+| --- | --- | --- | --- | --- |
+| A | `a2212d8018`, before the fix | tmpfs | **95**, after 16 s | none written |
+| B | `3c131d2a21`, after the fix | tmpfs | **0**, 48 s | 3,711,656 B, validates |
+| control | after the fix | root fs | 0 | 3,711,656 B |
+
+Toby's museum c01/c02 re-read (number_lines green at both sizes, no other exhibit moved) is agent-reported. Museum
+measurement is the perf lane's (John, 4:02 PM ET, Nov 25).
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.
