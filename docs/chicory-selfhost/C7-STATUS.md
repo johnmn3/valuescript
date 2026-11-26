@@ -1787,3 +1787,52 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** the `#js` print probe (`.cljs` through `bin/vs run`).
 - **Next:** the DOM lane's remainder: reagami_test headless and first paint after CP26 and the eve mint land.
   **Blocked:** those two for the headless test.
+
+## CLOSE-OUT — C7 seat — 2026-11-26 10:51 ET (John: "complete your work and send up a close out report to the coordinator")
+
+**Branches (ls-remote):** VS `claude/epic-gauss-plitax` `55f9ba5f1c`; eve `claude/epic-gauss-plitax` `6278853e5c`.
+
+**Done:**
+- **C7, the CLI natively: FLIPPED** (`590ce7dccf`).
+  - bin/vs runs every verb on the native front when it is built; VS_ENGINE=wasmtime keeps the leg.
+  - Warm `bin/vs -e`: 1.25 s native, 50.1 s on the leg.
+  - Gates: speed PASS (0.76 ratio); cached start at par; the suite's native half re-derived (84/84 DIFFs converge,
+    11-25). The uncached start is met where prebuilt objects are reachable, otherwise one warm-up per pair (71 s here).
+  - The standing tree gates are not C7's (STATUS §6).
+  - Fixed on the way:
+    - vs-interp's background build race (`590ce7dccf`);
+    - stale front-rebuild locks taken over (`35eedc1288`);
+    - THE SERVED STREAM natively (`1169313a01`);
+    - `vs run` keeps .cljs (`1169313a01`, verified: `#js` prints as CLJS);
+    - edit/inspect warm the pair before compiling.
+- **Jit perf, native cold start:** THE NATIVE WARM-UP (`2a036583f2`, `9e81626e52`). Measured: the lib-variant test
+  file walled at 60 s before; after, PASS, the file ~11 s of its bound.
+- **DOM port:** the done bar met earlier (reagami_counter 12/12, `af817e9924`). Since then:
+  - eve.dom.headless (eve `cf4d9d8`, `6278853e` with replaceChildren carried up; bb 24/0);
+  - the last shadow-DOM callers on interop (`3f6f334e17`);
+  - dom.js's vsdom/px executor deleted (`b284864f8b`, 439 → 220 lines);
+  - the bundle loaded at page start (`d07890c594`);
+  - `#js` printing (`459a2337df`, verified).
+- **Landing items delivered:**
+  - CP22 (eve re-vendor);
+  - CP24/CP25 (boot.vs core-name; landed on pair c8bc69ea0e1ade17);
+  - CP26 (the DOM lane's analyzer, `36dff67a33`; landing now);
+  - every vendored eve namespace into THE SERVED STREAM (`a76d0c8bf8`; mint and landing pending).
+- **`vs inspect`: HANDED OFF** (John) to the inspector agent with its plan, docs/chicory-selfhost/
+  INSPECT-SIMULATOR-PLAN.md (`41baa5556c`: rulings, sources, units U0–U7). Its earlier work (remote-atom's swap!,
+  net_remote_atom_test 71/0) is superseded: remote-atom is to be deleted per John.
+
+**Not done (gap first, each with its reason):**
+- **reagami_test on the headless document, and reagami_counter's re-check with first paint after the dom.js deletion
+  and the bundle preload: not run.** Both compile the DOM stack. That needs CP26 (the windowed route) and the eve mint
+  (`a76d0c8bf8`), both with the landing lane; without them the compile is over John's 300 s cap. The headless
+  executor itself is verified on bb (24/0), not yet on VS.
+- **inspect/check.py: not green.** Handed off (above).
+- **The prebuilt-object store question (11-25):** John ruled no published store. The uncached start on a fresh box
+  stays one warm-up per pair; a landing that warms the pair it ships would remove that.
+
+**Owned mistakes today, for the record:**
+- remote-atom reinforced instead of questioned.
+- `vs inspect`'s bb dependency left in place (de94a1a4b7).
+- A `pkill` that killed my own inspect run, then read as evidence.
+- Questions sent to John that the code answered (corrected each time).
