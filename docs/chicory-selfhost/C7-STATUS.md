@@ -2210,3 +2210,19 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** at the install (CP27 to CP30 merged into zealous), the broker compile, broker_sim_rows, and the eve-backed
   tests, one at a time.
 - **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:03 ET
+
+- **Moved:** no code (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (4:00 PM):** the eve mint was REFUSED.
+  - 8 E rows: the defprotocol forms in eve.dataset and eve.tensor.
+  - The session ran out of slab at request 4,786 of 6,705 (about 2.04 GB).
+  - The fork is A (parallel mint), B (fix the session's memory) or C (mint the previous 136-source closure now).
+- **Owned:** the 237-source closure is `a76d0c8bf8`, from this seat. It made all 148 vendored eve namespaces roots.
+- **Measured** (forms reached per root set, over the 237 sources' requires; a lower bound):
+  - 148 roots: 5,432 forms; without alpha/dataset/tensor: 5,340; the inspector's 21 roots: 3,720; the old four: 2,888.
+  - The session ran out at 4,786, so trimming roots does not fit it.
+- **Recommended (cp19-updates):** C now, so CP27 to CP30 merge. Then A or B; A's status as THE mint is a ruling for
+  John or the coordinator.
+- **Cost to this lane under C:** the broker, thread-runtime and facade checks wait for A or B.
+- **Blocked:** on the fork's answer.
