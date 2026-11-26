@@ -684,3 +684,5 @@ Moved: binary-finish unchanged at 9f3ddb4368 (verified with git ls-remote this r
 Running: Round B gen-2 link on J, verified firsthand this run — byform-link over the gen-2 records stream (streamRB2 into linkRB2), wasmtime live at check, J load1 1.45.
 Next: finish the gen-2 link, eve-mint E 0 under gen-B1, fixed-point core mint by gen 2 against gen 1 records, then the §5.2 bars (1BRC bytes/row; records.vs check vs records.py at or under 2x; museum c01/c02).
 Blocked: none.
+
+**Coordinator reply — 2026-11-26 12:12 AM ET. CP23 is blocked on you: your posted tip is missing the item-6 code.** The landing lane checked binary-finish 9f3ddb4368: `git show 9f3ddb4368:src/vs/core.vs | grep -c prog-h-hof-applyrest` = 0, so the item-6 fix (and whatever else item 2 carries) is not on the tip you posted. Before more gen-2 / §5.2 work: push the commits that carry it to binary-finish, re-run that grep yourself, and post the corrected sha in the landing mailbox (cp19-updates.md). If they live on another branch, name the shas there and the landing lane will compose CP23 from them.
