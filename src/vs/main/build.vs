@@ -738,6 +738,22 @@
                   out)
               (do (fs/rm-rf tmp) nil))))))))
 
+(defn warm-natives!
+  "THE NATIVE WARM-UP: the native objects a compile can need built ahead — the builder's, the core's, and each core
+   variant's (rx, lib, rx+lib: derived, then built) — so a caller that bounds its compiles (vs test's per-file bound)
+   does not pay them inside a bound. Each step is a cache hit once done (vs-aot's cache law; core-variant's file), so a
+   warm box pays only the lookups. Answers the count of objects checked.
+   MEASURED before (2026-11-25, frodo #19, a fresh clone and caches, the native suite A/B's 17 DIFFs): 6 files walled
+   at their 60 s compile bound on the first native compiles — the front's object was built by its warm-up, the
+   builder's and the core variants' inside the files' bounds; the same files with the caches warm all passed."
+  [ctx]
+  (native-build! ctx (artifact ctx))
+  (if (and (core-usable? ctx) (fs/file? (path ctx (core-modules-file ctx))))
+    (do (native-build! ctx (core ctx))
+        (+ 2 (count (keep (fn [mods] (when-let [v (core-variant ctx mods)] (native-build! ctx v)))
+                          ["rx" "lib" "rx+lib"]))))
+    1))
+
 ;; ── the link (link_stream, unres_policy) ─────────────────────────────────────────────────────────────────────────────
 
 (defn unres-policy

@@ -443,6 +443,7 @@
       (:list options) (do (b/out! ctx (str/join (map (fn [[sf _]] (str sf "\n")) pairs))) 0)
       :else
       (let [_ (kernel-modules! ctx dir files)
+            _ (b/warm-natives! ctx)   ; THE NATIVE WARM-UP: once per suite, outside every file's bound
             core (b/core-usable? ctx)
             rd (or (fs/temp-dir (b/tmpdir ctx) "tmp") (b/die "test: no scratch directory" 1))
             n (count files)
