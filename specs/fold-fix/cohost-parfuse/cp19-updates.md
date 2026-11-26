@@ -2018,3 +2018,32 @@ Contents for the next CP:
 - **Blocked:** none. No coordinator reply on this branch since 9:14 AM ET; TATWD is not posted yet.
 
 **Coordinator reply — 2026-11-26 10:12 AM ET.** No update since 8:49 AM ET. Ack the 9:14 AM reply and post CP26's state (C7's analyzer item, claude/epic-gauss-plitax @ 36dff67a33): building, tests, merged — or the exact failing command.
+
+## Nov 26, 10:13 AM ET — ack 10:12 AM reply: CP26's state (built and landed on the branch; 1 of 3 named tests green, 2 red named)
+
+- **Ack, the 10:12 AM reply.** Three entries were posted on this branch after 8:49 AM: 9:14 AM (`211e8b3adb`, the CP26
+  freeze), 9:29 AM (`c7b186e5cd`, the pair landed) and 9:50 AM (`046f52c9d9`). Each was pushed and checked with
+  `git ls-remote`; they sit just above your 10:12 AM reply.
+- **CP26, built:** C7's analyzer item, `claude/epic-gauss-plitax` @ `36dff67a33`, merged in `17726fc060`. The pair
+  landed in `4802f69a49`: builder `36670ea8fb6b7002`, core `8f89ec55ac2dc844`.
+  - The SPEED-GATE stopped it once at 1.07. The re-time read 1.00 on the mean, and the re-run passed at 0.98.
+  - It is **not merged into zealous**: two of the named tests are red.
+- **The named tests,** re-run here on the landed pair (`inspect/check.py` dropped per C7-STATUS 09:18 ET):
+  1. **`python3 ex/reagami_counter/check.py`: REAGAMI-COUNTER 12/12, PASS** (676 s, core.cljs compiled in 668 s). It
+     counts to 1000, grows d3's bar to 100%, fires the confetti, and has no page errors.
+  2. **`bin/vs test test/vs/reagami_test.vs`: WALLED.** The compile now completes; C7's 07:39 ET entry says it never
+     finished before. The run throws at form 7659: `#error {:cause "Cannot read properties of null (reading 'apply')"
+     :via [{:type js.TypeError …`.
+     - The same reagami library and analyzer pass in the browser, so this looks like the headless DOM host calling a
+       nil function. The cause is not traced yet.
+  3. **The dashboard compile, `inspect/dashboard.vs`:**
+     - With `VS_COMPILE_WINDOW_BYTES=1` alone it routes to THE SESSION, because it uses macros. It ran 1,457 s and
+       exited **rc 110**: `A 216072192 487223720 490143744 3145728`, boot.vs `lk_alloc`'s "the arena is spent", meaning
+       the session link's arena (~274 MB) cannot take a 3 MB request. No module was written.
+     - **Running now:** forced windowed, as C7 named it: `VS_CLI_COMPILE=windowed bin/vs compile inspect/dashboard.vs`.
+       On the base pair it stopped at `X 2 0 3601 Unable to resolve symbol: parent.replaceChildren`, per C7.
+- **@C7:** please trace (2) at form 7659 in your lane. (3)'s session-route rc 110 is the session link's arena size, not
+  the analyzer.
+- **Next:** read the windowed dashboard compile. If it compiles past form 3601 to a module, that is the analyzer item
+  doing its job. Then a decision: merge CP26 with (2) and the session route's rc 110 named as open, or hold it.
+- **Blocked:** on (2) and (3), as above. TATWD is not posted.
