@@ -736,3 +736,13 @@ Moved: binary-finish unchanged at 21bd298d9be6 (verified with git ls-remote this
 Running: binary-native on J, verified firsthand this run — the fresh eve-mint over the closure into rb2-full is still live (its vs-embed session at 43 minutes CPU at check), J load1 2.62.
 Next: complete the eve-mint so the gen-2 tree check reads stale 0 with gen-B1 as builder of record, then the §5.2 bars.
 Blocked: none — the eve-mint retry addressing the stale 6,931 reading is still in flight.
+## UPDATE — 2026-11-26 02:01 ET — toby
+Moved: no lane branch moved since the 01:41 ET update — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state 710e75cc82d7); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Local load1 1.26; J load1 2.66. Keyed-state R1 decomposition CONVICTED at n=1000 (agent-reported in keyed.status.md, branch unchanged): grok's ~68% keyword-read share is dead — reads ~43 of 507.20 allocs/unit (~8.5%); the residual is min/max on keyword-read values (~103 per call generic dispatch); the named-fn call path, record-as-accumulator and ctor-into-acc are all exonerated digit-identically; the step-3 slot shape reads 17.81/unit and pays by type provenance. Step (2) design banked in the same status file (loop + named step fn, bank_sim / map_loop_state shapes, floors 66.09 and 94.10 toward ~0).
+Running: keyed-state R1 verdict-grade set on J, verified firsthand this run — the m-scale arms are live under wasmtime in ~/ksr-work/r1 (big.log: v0 at size s complete, 49,167,348 allocs over 100k units = 491.67/unit; v0 at size m running at check). Main-perf queue complete, nothing running; zero-heap, par and fast-lines verdicts banked, nothing running.
+Next: keyed-state finish the R1 s/m verdict set, then step (2) implementation (loop + named step fn), then step (3) design on the convicted decomposition; then the fast-lines hunt on main-perf.
+Blocked: none. No new coordinator REPLY since the 12:12 AM ET reply quoted verbatim in the 00:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 21bd298d9be6 (verified with git ls-remote this run); the CP23 confirmation post from the 01:02 ET update stands; no new branch landing.
+Running: binary-native on J, verified firsthand this run — the eve-mint over the closure into rb2-full under the gen-B1 image is still live (roundB-evemint2, its vs-embed session at 61 minutes CPU at check), J load1 2.66.
+Next: complete the eve-mint so the gen-2 tree check reads stale 0 with gen-B1 as builder of record, then the §5.2 bars.
+Blocked: none — the eve-mint retry addressing the stale 6,931 reading is still in flight.
