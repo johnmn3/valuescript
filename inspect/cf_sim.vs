@@ -31,7 +31,7 @@
    environment variables, as `System/getenv` reads them under workerd."
   (:require [vs.host :as host]
             [vs.http.net :as hn]
-            [vs.net.bytes :as b]
+            [vs.base.net.bytes :as b]
             [vs.cljs.json :as json]
             [clojure.string :as str]))
 

@@ -31,7 +31,7 @@
             [vs.net.s3-sign :as s3]
             [vs.net.blob-crypto :as crypto]
             [vs.net.coordinator :as coord]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [eve.net.codec :as codec]))
 
 ;; ── option reading ──────────────────────────────────────────────────

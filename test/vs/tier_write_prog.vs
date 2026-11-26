@@ -12,7 +12,7 @@
 (ns tier-write-prog
   (:require [vs.tier :as tier]
             [vs.merkle :as vm]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.crypto :as crypto]
             [vs.term.io :as io]))
 

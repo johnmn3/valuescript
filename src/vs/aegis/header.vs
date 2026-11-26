@@ -28,7 +28,7 @@
 
    THE LAYOUT NAMES. The defs below carry extcid.vs's names and values (invariant A's per-module form):
    scripts/check-extcid-consts rule 1 fails the tree when any of them differs from extcid.vs."
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.net.bytes :as bytes]))
 
 ;; ── extcid.vs's names, equal values (check-extcid-consts rule 1) ──────────────────────────────────────────────────
 (def EXTCID_OWN              256)

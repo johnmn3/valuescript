@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 120
 (ns attestation-branches-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.aegis.header :as h]))
 
 ;; ExtCID v3 work A2, R-A2.4: for each of the ten branches of

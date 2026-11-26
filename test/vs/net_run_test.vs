@@ -7,7 +7,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [vs.net.coordinator :as c]
             [vs.net.blob-io :as b]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.net.walk :as walk]
             [vs.net.s3-sign :as s3]))
 

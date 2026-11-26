@@ -110,7 +110,7 @@ vendor/eve/adapters/crypto/portable/src/eve/net/gcm.cljc
 vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 vendor/eve/adapters/crypto/portable/src/eve/net/ell2.cljc
 vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
-src/vs/net/bytes.vs
+src/vs/base/net/bytes.vs
 vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 vendor/eve/src/eve/flat/chunk.cljc
 vendor/eve/src/eve/flat/sister.cljc

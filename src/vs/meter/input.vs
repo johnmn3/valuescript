@@ -44,7 +44,7 @@
 
    Reads only (vs.core/rt-addr, rt-block-text, rt-block-image; the layout from rt-extcid-*, the kernel's one
    definition): nothing is written or freed (rule 12)." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.net.bytes :as bytes]))
 
 (def ^:private base 65536)
 (def ^:private T-MAP 0xED)

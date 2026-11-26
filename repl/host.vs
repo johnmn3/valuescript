@@ -29,7 +29,7 @@
    SIGTERM or SIGHUP end the host from its pump, which kills the engine and restores the terminal but leaves the
    journal's scratch directory."
   (:require [vs.host :as host]
-            [vs.net.bytes :as b]
+            [vs.base.net.bytes :as b]
             [clojure.string :as str]))
 
 (def ESC (vs.core/rt-byte 27))

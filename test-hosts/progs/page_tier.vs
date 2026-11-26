@@ -11,7 +11,7 @@
    tier adopted, Phase 3 unit 3.2 — went with the block tier: EM6.)"
   (:require [vs.net.coordinator :as coord]
             [vs.net.blob-io :as blob-io]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [eve.net.codec :as codec]))
 
 (def store {:presign (coord/presigner {:endpoint (str "http://127.0.0.1:" (System/getenv "STORE_PORT")) :domain-id "store" :api-key ""})})

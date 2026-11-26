@@ -45,7 +45,7 @@
    one definition):
    no block is written, nothing is freed (rule 12 — the
    retire walk stays positional; a seal prunes a diff, never a reclamation)."
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.net.bytes :as bytes]))
 
 (def ^:private BASE 65536)
 (def ^:private T-MAP 0xED)
@@ -146,8 +146,8 @@
 (defn- seal= "do the blocks at x and y carry the same SHA (a pending one sealed first)" [x y] (= (node-sha x) (node-sha y)))
 
 ;; ── keys ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-;; A key's text comes back as a byte string (vs.net.bytes/slice). The kernel's string form types a leaf by its lead
-;; byte — ':' a keyword, 0x01 a symbol (vs.net.bytes/byte-string?) — so a text that leads with one of them cannot come
+;; A key's text comes back as a byte string (vs.base.net.bytes/slice). The kernel's string form types a leaf by its lead
+;; byte — ':' a keyword, 0x01 a symbol (vs.base.net.bytes/byte-string?) — so a text that leads with one of them cannot come
 ;; back as a STRING this way: those strings ($str_key escapes them, [1][0x03 …]) and chars ([1][0x04 …]) are left to the
 ;; fall-back with the other leaves. A text whose first byte is 0x01 (B1 round 3: TXT1 in its index word) keys as
 ;; [1][0x03 0x01 …] (program_runtime.vs $txt1_key), never as the symbol's [1][0x01 …]: decode-key leaves it to the fall-back

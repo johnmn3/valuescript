@@ -4,7 +4,7 @@
    kind — binary data in, binary out. The data holds bytes >= 0x80 (the UTF-8 of \"héllo\", then FF 00). The expected
    digest and base64 are Python's hashlib / base64 over the same bytes."
   (:require [clojure.test :refer [deftest is]]
-            [vs.net.bytes :as nb]))
+            [vs.base.net.bytes :as nb]))
 
 (def BYTES (binary (vs.core/rt-b64-decode "aMOpbGxv/wA=")))   ; 68 c3 a9 6c 6c 6f ff 00
 (defn- hex [x] (nb/hex (if (binary? x) (vs.core/rt-bin-str x) x)))

@@ -27,7 +27,7 @@
    atom: slab-resident, safe on any thread)." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.cljs.json :as json]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.net.s3-sign :as s3]))
 
 ;; ── option reading ──────────────────────────────────────────────────

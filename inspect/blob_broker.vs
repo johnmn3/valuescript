@@ -17,7 +17,7 @@
    ENVIRONMENT. BLOB_PORT (default 9980) · TIGRIS_ACCESS_KEY_ID and TIGRIS_SECRET_ACCESS_KEY, the credential it
    accepts (the broker's, as the simulator hands the same bindings to both) · TIGRIS_REGION (default auto)."
   (:require [vs.http.net :as hn]
-            [vs.net.bytes :as b]
+            [vs.base.net.bytes :as b]
             [vs.net.s3-sign :as s3]
             [clojure.string :as str]))
 

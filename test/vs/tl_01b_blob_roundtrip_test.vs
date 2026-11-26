@@ -6,7 +6,7 @@
    @ 1b37d45e (its injected slab platform is gone: the kernel's rows are the one form, IMPL-PLAN.md §4.4)."
   (:require [clojure.test :refer [deftest testing is]]
             [vs.net.blob-io :as b]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.net.walk :as walk]
             [tl-fixtures :as fx]))
 

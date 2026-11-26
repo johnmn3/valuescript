@@ -4,7 +4,7 @@
    exactly the new blocks; a tree adopted from its blobs is checked in canonical form before the walker trusts it (MD-2), and
    a subvec — the strict trie since MD-1 — is such a tree."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.net.walk :as walk]
             [vs.net.blob-io :as blob-io]
             [vs.net.snapshot :as snap]))

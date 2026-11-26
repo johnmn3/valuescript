@@ -72,7 +72,7 @@
    slot is remapped only once no pinned reader can see the page it held (rt-region-evict!, then rt-region-reusable?)." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.base.region :as mmap]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.base.crypto :as crypto]))
 
 ;; ── the installed tier ──────────────────────────────────────────────────────────────────────────────────────────

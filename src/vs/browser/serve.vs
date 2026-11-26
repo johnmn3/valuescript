@@ -107,7 +107,7 @@
   (let [n (.-length s)]
     (loop [i 0 out []]
       (if (>= i n)
-        (vs.net.bytes/join out)
+        (vs.base.net.bytes/join out)
         (let [c (.charCodeAt s i)]
           (if (and (= c 37) (< (+ i 2) n) (>= (hexval (.charCodeAt s (inc i))) 0) (>= (hexval (.charCodeAt s (+ i 2))) 0))
             (recur (+ i 3) (conj out (vs.core/rt-byte (+ (* 16 (hexval (.charCodeAt s (inc i)))) (hexval (.charCodeAt s (+ i 2)))))))

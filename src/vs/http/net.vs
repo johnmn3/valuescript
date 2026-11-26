@@ -23,7 +23,7 @@
    vs.http-server's requests): what handling it allocated goes with it. What lives across events — the connections'
    buffers, the requests in flight — is in this namespace's atoms, which hold it past the unit." {:vs/lang true}
   (:require [vs.host :as host]
-            [vs.net.bytes :as b]
+            [vs.base.net.bytes :as b]
             [clojure.string :as str]))
 
 (def MAX-HEAD 65536)

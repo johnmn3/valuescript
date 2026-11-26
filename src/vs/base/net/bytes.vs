@@ -1,5 +1,6 @@
-(ns vs.net.bytes
-  "vs.net.bytes — binary values on this leg, as byte strings (eve's doc/network-atoms/IMPL-PLAN.md §9 A2, measured):
+(ns vs.base.net.bytes
+  "vs.base.net.bytes (was vs.net.bytes; the base, retiring — its callers move onto the binary, vs.bin: John's layering and
+   U1b, INSPECT-SIMULATOR-PLAN; the public vs.net.bytes is eve.net.bytes's facade) — binary values on this leg, as byte strings (eve's doc/network-atoms/IMPL-PLAN.md §9 A2, measured):
    `count` / `nth` / `subs` see UTF-8 characters, only `.-length` / `.charCodeAt` see bytes, `str` re-encodes binary
    pieces as text and loses bytes; the faithful rows are vs.core/rt-byte (one byte as a string) and vs.core/rt-bytes
    (two byte strings joined). Everything here is built on those two: a balanced join, a byte-string from integers, a

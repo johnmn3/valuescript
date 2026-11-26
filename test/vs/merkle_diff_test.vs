@@ -17,7 +17,7 @@
    would test the runtime's key canonicalization, not the diff."
   (:require [clojure.test :refer [deftest is testing]]
             [vs.merkle :as m]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.net.walk :as walk]))
 
 ;; ── a seeded generator (MINSTD: s' = 48271 s mod 2^31 - 1, every product under 2^53) ────────────────────────────────

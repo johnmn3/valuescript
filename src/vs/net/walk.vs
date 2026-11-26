@@ -33,7 +33,7 @@
    slab holds, since a seal decides an answer only over a tree in canonical form. The adopt row already refused each
    block that breaks a rule alone; this is the whole tree's check (a count, where an entry lies, a node below another
    adopted after it). A fetched block is one the kernel's SHA table holds; each is checked once a walk." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]
+  (:require [vs.base.net.bytes :as bytes]
             [vs.net.blob-io :as blob-io]))
 
 (def base 65536)

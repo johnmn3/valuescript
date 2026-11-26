@@ -14,7 +14,7 @@
    row, and the forms are a dozen lines. A value the kernel refuses to serialize (a char, a long outside int32, a
    number outside the int32 / float64 kinds) throws here as there (its -2). The lead-byte rule means a string that
    starts with ':' or 0x01 reads back as a keyword or symbol — the kernel form's own ambiguity (A8)." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]
+  (:require [vs.base.net.bytes :as bytes]
             [vs.net.s3-sign :as s3]))
 
 (def MAGIC 0x56534E50)   ;; the bytes 50 4E 53 56, little-endian

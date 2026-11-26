@@ -21,7 +21,7 @@
   (:require [clojure.test :refer [deftest is testing]]
             [vs.merkle :as vm]
             [vs.tier :as tier]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.crypto :as crypto]))
 
 (deftype P [^:int32 x ^:int32 y])

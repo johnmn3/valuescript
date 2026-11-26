@@ -23,7 +23,7 @@
    Speed: AES here runs on persistent vectors — the correctness path (its measured cost is in the L14 ledger); a hot
    path wants the kernel's aes.vs behind a program-level export." {:vs/lang true}
   (:require [vs.net.s3-sign :as s3]
-            [vs.net.bytes :as bytes]))
+            [vs.base.net.bytes :as bytes]))
 
 ;; ── bytes ───────────────────────────────────────────────────────────
 

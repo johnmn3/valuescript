@@ -8,7 +8,7 @@
    One line per case; the driver checks the lines and the store's request log."
   (:require [vs.net.blob-io :as b]
             [vs.net.blob-crypto :as bc]
-            [vs.net.bytes :as bytes]
+            [vs.base.net.bytes :as bytes]
             [vs.net.walk :as walk]
             [vs.net.coordinator :as coord]))
 

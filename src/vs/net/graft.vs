@@ -14,7 +14,7 @@
 
    THE BLOOM (0621c9989:src/vs/eve/bloom.js): 4,096 bits as 512 bytes (128 u32 words, little-endian); a SHA's four
    positions are the u32 LE at its bytes 0..15, each mod 4,096; bit h is bit h & 31 of word h >> 5." {:vs/lang true}
-  (:require [vs.net.bytes :as bytes]))
+  (:require [vs.base.net.bytes :as bytes]))
 
 (def MAGIC 0x47524654)
 (def VERSION 3)

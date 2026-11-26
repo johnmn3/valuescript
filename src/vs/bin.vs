@@ -26,7 +26,7 @@
    its slabs'). When eve.bin's VS host bytes are B1 (U1b step 3, eve's side), these delegate to it."
   (:refer-clojure :exclude [compare])
   (:require [eve.bin :as b]
-            [vs.net.bytes :as nb]))
+            [vs.base.net.bytes :as nb]))
 
 ;; eve.bin, for eve's Bin values (its codec's decodes, its slab views)
 (def view b/view)
