@@ -246,23 +246,6 @@ def classify_verify(text):
     return hard, mx, posoff
 
 
-
-def ship_per_def(rs, out_root):
-    """Ship the reference tree into <out-root> with PER-DEF REPLACEMENT (--into-existing's contract): each definition
-    directory the mint wrote replaces the one already there, whole. MEASURED before (universe re-mint over the gen-1 tree,
-    2026-11-24): a merging copytree kept every old built/ stamp beside the new one — the mint's own check said doubled 0,
-    the live tree's `records.py check` said doubled 12948 ('stamps two versions of vs.macros/defn-core')."""
-    for ns in sorted(os.listdir(rs)):
-        src_ns = os.path.join(rs, ns)
-        if not os.path.isdir(src_ns):
-            shutil.copy2(src_ns, os.path.join(out_root, ns)); continue
-        dst_ns = os.path.join(out_root, ns); os.makedirs(dst_ns, exist_ok=True)
-        for d in os.listdir(src_ns):
-            a, b = os.path.join(src_ns, d), os.path.join(dst_ns, d)
-            if os.path.isdir(b) and not os.path.islink(b): shutil.rmtree(b)
-            elif os.path.lexists(b): os.remove(b)
-            (shutil.copytree if os.path.isdir(a) else shutil.copy2)(a, b)
-
 def main():
     a = sys.argv[1:]
     if len(a) < 3:
@@ -374,7 +357,7 @@ def main():
         # (builder sha + source bytes unchanged) or just re-minted — so root-serial IS the tree.
         # The partitioned path below would re-derive all of it and verify it equal to itself.
         rs = os.path.join(work, 'root-serial')
-        ship_per_def(rs, out_root)
+        shutil.copytree(rs, out_root, dirs_exist_ok=True)
         print(f'MINT-RECORDS: wall {time.time() - t_all:.1f}s (file sessions {serial_s:.1f}s · '
               f'incremental: the current reference shipped as the product) · tree at {out_root}',
               flush=True)
@@ -390,7 +373,7 @@ def main():
         # reference) takes over from the next mint in this work dir.
         # No unverified tree ever ships: the cold product IS serial.
         rs = os.path.join(work, 'root-serial')
-        ship_per_def(rs, out_root)
+        shutil.copytree(rs, out_root, dirs_exist_ok=True)
         print(f'MINT-RECORDS-COLD: no reusable reference — shipped the whole-file '
               f'sessions\' tree (file-parallel, the serial reference\'s own unit) as the '
               f'product and banked the reference dump at {rs}; the next mint in this '

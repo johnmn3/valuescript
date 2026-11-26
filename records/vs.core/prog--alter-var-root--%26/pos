@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 39 2 55
+b0+11 2 0 43 0 103
 b0+25 2 2 21 2 56 vs.core/prog-h-var-check
 b0+125 2 2 57 2 73
 b0+139 2 2 74 2 103

@@ -499,41 +499,27 @@
 (defn- mem-offsets
   "the set of `offset=` immediates of every load / store / atomic access (atomic.fence has none) in a module"
   [s acc]
-  ;; the walk is step's, inlined: a LEB is skipped by a loop in place and the opcode table is read from a local, not a
-  ;; call and a var a byte (MEASURED 2026-11-25, records.wasm on this box: a call 1.5 us, a def'd array's aget 0.25 us
-  ;; over a local's, a set's contains? 1.3 us; the walk was :r-offs 23.1 s of check's 79 s over 18,913 modules). An
-  ;; offset below 512 is seen once through a local mark array; the set is asked only on a first sight
   (if (= (count s) 0)
     acc
-    (let [oc op-class seen (int-array 512)]
-      (reduce (fn [acc [id a e]]
-                (if (not= id 10) acc
-                    (each-body s a e
-                               (fn [acc _ is be]
-                                 (loop [p is acc acc]
-                                   (if (>= p be) acc
-                                       (let [op (.charCodeAt s p)]
-                                         (cond (and (>= op 0x28) (<= op 0x3e))
-                                               (let [q (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))
-                                                     o (loop [q q r 0 m 1] (let [c (.charCodeAt s q)] (if (< c 128) (+ r (* c m)) (recur (inc q) (+ r (* (- c 128) m)) (* m 128)))))
-                                                     q (loop [q q] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]
-                                                 (recur q (if (< o 512)
-                                                            (if (= (aget seen o) 1) acc (do (aset seen o 1) (if (contains? acc o) acc (conj acc o))))
-                                                            (if (contains? acc o) acc (conj acc o)))))
-                                               (= op 0xfe)
-                                               (let [q (step s p) sub (wasm/uleb s (inc p)) r (wasm/leb-end s (inc p))]
-                                                 (if (= sub 3) (recur q acc)
-                                                     (let [o (wasm/uleb s (wasm/leb-end s r))] (recur q (if (contains? acc o) acc (conj acc o))))))
-                                               :else
-                                               (let [c (aget oc op)]
-                                                 (recur (cond (= c 0) (inc p)
-                                                              (= c 1) (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))
-                                                              (= c 2) (let [q (loop [q (inc p)] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q))))]
-                                                                        (loop [q q] (if (< (.charCodeAt s q) 128) (inc q) (recur (inc q)))))
-                                                              :else (step s p))
-                                                        acc)))))))
-                               acc)))
-              acc (sections s)))))
+    (reduce (fn [acc [id a e]]
+              (if (not= id 10) acc
+                  (each-body s a e
+                             (fn [acc _ is be]
+                               (loop [p is acc acc]
+                                 (if (>= p be) acc
+                                     (let [op (.charCodeAt s p) q (step s p)]
+                                       ;; a conj only for a new immediate: a module's few distinct offsets recur
+                                       ;; across its loads and stores (MEASURED 2026-11-24: a conj a load or store
+                                       ;; cost 43.5 s over the tree's 24,852 modules)
+                                       (cond (and (>= op 0x28) (<= op 0x3e))
+                                             (let [o (wasm/uleb s (wasm/leb-end s (inc p)))] (recur q (if (contains? acc o) acc (conj acc o))))
+                                             (= op 0xfe)
+                                             (let [sub (wasm/uleb s (inc p)) r (wasm/leb-end s (inc p))]
+                                               (if (= sub 3) (recur q acc)
+                                                   (let [o (wasm/uleb s (wasm/leb-end s r))] (recur q (if (contains? acc o) acc (conj acc o))))))
+                                             :else (recur q acc))))))
+                             acc)))
+            acc (sections s))))
 
 (def ^:private layout-value #{0 4 8 12 16 20 24 28 36 40 44 48 52 328 332 336})
 (def ^:private layout-collection #{256 325 32 328 332 336})

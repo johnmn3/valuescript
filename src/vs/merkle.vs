@@ -149,9 +149,7 @@
 ;; A key's text comes back as a byte string (vs.net.bytes/slice). The kernel's string form types a leaf by its lead
 ;; byte — ':' a keyword, 0x01 a symbol (vs.net.bytes/byte-string?) — so a text that leads with one of them cannot come
 ;; back as a STRING this way: those strings ($str_key escapes them, [1][0x03 …]) and chars ([1][0x04 …]) are left to the
-;; fall-back with the other leaves. A text whose first byte is 0x01 (B1 round 3: TXT1 in its index word) keys as
-;; [1][0x03 0x01 …] (program_runtime.vs $txt1_key), never as the symbol's [1][0x01 …]: decode-key leaves it to the fall-back
-;; and plain-string? refuses its lead, so neither arm below reads it as the symbol of its bytes.
+;; fall-back with the other leaves.
 (def ^:private UNDECODED :vs.merkle/undecoded)
 
 (defn- text [leaf from] (bytes/slice leaf from (bytes/len leaf)))
