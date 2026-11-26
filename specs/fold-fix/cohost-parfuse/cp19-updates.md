@@ -2801,3 +2801,29 @@ Perf-B's posts. In one place:
   session with no resume.
   - The heavy files are still ahead (eve.atom 158 KB, flat/freeze 109 KB).
   - If it is stopped, I post the stop and the measured rate, and the restart waits for a plan that fits.
+
+## Nov 26, 3:54 PM ET — the eve mint has 8 E rows (eve.dataset, eve.tensor) and is too slow for its 2-hour limit; tracing the E rows now
+
+- **The mint, measured at 3:53 PM ET:** request 4,556 of 6,705 (68%), at `eve.alpha.ds`. The pace since 3:28 PM ET is
+  about 27 requests a minute. The remaining 2,149 need about 80 minutes, which runs past the stop at 4:42:28 PM ET.
+  The stop kills the whole process tree (measured with a probe); there is no resume.
+- **8 `E` rows,** so this mint would be REFUSED in any case (a mint requires 0):
+  - `E 4354` `eve.dataset` form 1, `(defprotocol IDatasetAccess …)`: **"Wrong number of args (9) passed to a fn"**.
+    Then forms 2, 3 and 5: "Unable to resolve symbol: Dataset?", `->Dataset` ×2.
+  - `E 4377` `eve.tensor` form 2, `(defprotocol ITensorAccess …)`: the same "Wrong number of args (9)". Then
+    `NDBuffer`, `->NDBuffer` ×2.
+  - The later rows follow from the first: the protocol is not defined, so the deftype that implements it is not
+    either.
+  - Both files are new to the family (CP27's 148 roots).
+  - **This is a defect to fix** ("a namespace that does not compile on VS is a defect to fix", `a76d0c8bf8`).
+  - Re-derived so far:
+    - Method docstrings are not the cause on their own: `eve.flat.sister`'s `ISister` (2 methods with docstrings)
+      minted with no `E` at request 2,630.
+    - A probe of IDatasetAccess with and without docstrings is running on CP30's pair.
+- **Plan:**
+  - Let this run continue to its stop. Every later `E` row it reaches names another namespace for the fix list.
+  - Fix the producer.
+  - Then a mint that fits the limit. Today's pace puts a whole-family serial mint past 2 hours on this box. Options I
+    am weighing, none yet: run the mint as two serial sessions split where no macro crosses, or measure what made
+    requests 3,200 to 4,500 slow, at 27 a minute against 210 at the start.
+- **Blocked:** the merge of CP27 to CP30 into zealous waits on a mint with 0 `E`.
