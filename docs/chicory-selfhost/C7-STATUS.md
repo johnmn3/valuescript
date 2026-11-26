@@ -1118,3 +1118,21 @@ STATUS — C7 seat — 2026-11-25 19:04 ET — reagami baseline: three defects u
   with page proxies upstream reagami runs unmodified (eve's demo: 9/9), so VS's rewrite goes with the shadow DOM and
   the others move to plain interop.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 19:31 ET — reagami baseline 12/12 on today's stack; vs.dom now over eve.dom, upstream reagami compiling
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `aab569844d`; eve `claude/epic-gauss-plitax` `16d5ec77a5` (now a merge
+  over claude/c7-eve-on-main — my first two eve.dom commits had sat on eve main 6f52953, caught when a VS vendor sync
+  dropped eve.bin; merged, not rewritten). No new Coordinator reply.
+- **Done bar, baseline (shadow DOM, today's stack + 3 fixes): `REAGAMI-COUNTER: 12/12 -> PASS`** (19:16 ET) — confetti
+  fired, d3 bar 100%, 1000 after ten clicks, no page errors.
+- **The port on VS** (WIP, named in the commits): `f83484b4b9` re-vendor of eve 16d5ec7 (eve.dom codec + core + VS
+  host + page entry; stale 0); `f750a1f8ae` src/vs/dom.vs over eve.dom (the 1,278-line shadow DOM deleted), dom.js's
+  :evedom family over eve's page bundle (term/hosts/browser/vendor/eve-dom, built from eve 16d5ec7), reagami vendored
+  unmodified (src/reagami/core.vs, its rewrite, deleted), the demo on js/d3 + js/confetti; `aab569844d` CLJS compat
+  for upstream reagami: js.Map / js.Set shims, (set! o -p v), local.a.b, reagami as .cljs (compose reads .cljc as
+  Clojure, ruling 2026-10-11; reagami's #js is ClojureScript's).
+- **Running:** the analyzer.vs harvest; then the done bar's check on this stack.
+- **Next:** done bar → the shadow DOM's other callers (replicant, inspect/dashboard, reagami_test, test-browser pages,
+  dombench) → item 3 (eve's headless executor) → dom.js's old vsdom / px executor deleted → `vs inspect` → jit perf.
+- **Blocked:** none.
