@@ -2,7 +2,7 @@
 # file by file (git blob ids). A file whose bytes differ is a local edit (vendor.py status / contribute).
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
-commit 16d5ec77a5c7369f32339a14c00db140356c6b19
+commit 374e89a3f847be5f12ccb5ad7571b215dc118237
 version 0.9.3.2
 d2a45fad298e186142ee670cc6f378242ee789af LICENSE
 fe9f681755ddc0cac3ecac5730aafe5f5f872a20 NOTICE
@@ -23,7 +23,7 @@ dd7cd27988a262ac63d44d2f89da492717d57b47 adapters/crypto/portable/src/eve/net/po
 b2ebe9c9c40371be3cc6cbe92ce0bd325f8e124b adapters/crypto/portable/src/eve/net/sha512.cljc
 3df01118e2006d6c8943d379eca89838269e8ca5 adapters/crypto/portable/src/eve/net/xxh3.cljc
 f59bb4f77ce8378a464aa8f2e0de1d8aa6d139a8 adapters/crypto/vs/src/eve/crypto.vs
-5646c3fd371c4b7147b60fad1a85ce594de1dd98 adapters/dom/vs/src/eve/dom/vs_host.vs
+29795675fb6684014a9a07337c9785f2275448c9 adapters/dom/vs/src/eve/dom/vs_host.vs
 ceea4d953ac9a0117e62a3f941e040cfb7af0432 adapters/encoding/vs/src/eve/encoding.vs
 6bd23309f290fc63d5cbfb4e5b1f6dd6a261f760 adapters/flat-io/portable/src/eve/flat_io.cljc
 12b824487b9196bc30ca0e943a60790b70f4f0f9 adapters/flat-io/portable/src/eve_flat_io_lpy.py

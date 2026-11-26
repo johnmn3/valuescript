@@ -40,12 +40,12 @@
 ;; vendor/eve/ also re-mints eve's records (docs/build.md).
 {:paths []
  :deps {cohost/cohost {:git/url "https://github.com/johnmn3/cohost.cljc"
-                       :git/sha "374e89a3f847be5f12ccb5ad7571b215dc118237"}}
+                       :git/sha "f0961074bd619a48c100f4aafa3d24801ab0b28a"}}
  :cohost/vendor-tool {:git/url "https://github.com/johnmn3/cohost.cljc"
                       :git/sha "1d8f1c8a57a8faa52ab242ae950321949d292a3d"}
  :cohost/vendor
  {eve/eve {:git/url "https://github.com/SeniorCareMarket/eve"
-           :git/sha "16d5ec77a5c7369f32339a14c00db140356c6b19"
+           :git/sha "374e89a3f847be5f12ccb5ad7571b215dc118237"
            :dest "vendor/eve"
            :paths ["src" "hosts.edn" "LICENSE" "NOTICE"]
            :paths-from {"hosts.edn" :vs}
