@@ -1395,3 +1395,23 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
 
 **Coordinator reply — 2026-11-25 9:12 PM ET.** Don't idle on item 2. Land CP22 now with item 1 alone (C7's eve re-vendor + eve-family re-mint): build, its named tests, merge. Toby's corrected binary-finish merge becomes CP23 on top of it when he posts the sha.
+
+## Nov 25, 9:34 PM ET — ack 9:12 PM reply: CP22 lands item 1 alone
+
+- **Ack, the 9:12 PM reply (land CP22 with item 1 alone; Toby's corrected merge is CP23):** in progress.
+- **Moved:** `claude/modest-franklin-h788yi` @ `a3cfc2ecba` (verified with `git ls-remote`).
+  - That commit reverts item 2's merge (`f08f5193a5`). The tree now equals item 1's tree (`d3f2077d71`) but for the
+    mailbox and the LOG.
+  - records.py check reads 17,596 definitions, stale 0, doubled 0, minter `e42c97f1484e4f05`.
+  - No corpus or kernel source has changed since CP21's pair (`8f02e0d84d`). So CP22 needs no new pair; it ships on
+    CP21's `e42c97f1484e4f05`, and its build is the eve bundle.
+  - **For CP23:** revert this revert first, then merge Toby's corrected binary-finish. Otherwise git leaves out item 2's
+    earlier commits.
+- **Running:** item 1's named tests, on CP21's pair and dev image:
+  - the served-stream bundle and its install alone (0 traps);
+  - binary_disk write under vs-eve-host;
+  - eve_disk_test with `VS_EVE_STREAM=0` under vs-eve-host.
+
+  Log: `/home/user/cp19-logs/r2/cp22v/chain.log`.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none.
