@@ -14,6 +14,7 @@ reader-symbol-name
 reader-symbol-ns
 reader-symbol?
 str
+string-length
 string-starts-with?
 substring-from
 vs.analyzer/accumulator-3

@@ -863,9 +863,14 @@
        (wasm/let [p 0]
          (wasm/set! p (wasm/bit-and (wasm/+ (wasm/i32-load L) 7) -8))
          (wasm/when (wasm/>u (wasm/+ p n) (wasm/i32-load L :offset 4))
-           ;; `A <L> <bump> <end> <n>`: the arena is spent
-           (print_x4 (wasm/+ L 700) 65 L p (wasm/i32-load L :offset 4) n)
-           (die 110))
+           ;; past the end: THE ARENA GROWS ($lk_grow) while it is the top of memory
+           (wasm/when (wasm/zero? (lk_grow L (wasm/+ p n)))
+             ;; `G <memory pages> <arena end pages> <arena end> 32768`: why it could not grow (memory past the arena:
+             ;; another grower moved the top; memory at 32,768: the ceiling) — then `A <L> <bump> <end> <n>`: spent
+             (print_x4 (wasm/+ L 700) 71 (wasm/memory-size) (wasm/shr-u (wasm/i32-load L :offset 4) 16)
+                       (wasm/i32-load L :offset 4) 32768)
+             (print_x4 (wasm/+ L 700) 65 L p (wasm/i32-load L :offset 4) n)
+             (die 110)))
          (wasm/i32-store L (wasm/+ p n))
          p))
      (wasm/defn- lk_rdu {:raw-memory true} [L p]
@@ -2607,9 +2612,17 @@
                                                        (wasm/+ (wasm/* (lk_ksg L 72) 6) 48))
                                           0 md)))
                     (wasm/i32-load L :offset 4))
-           ;; `R <o> <arena end> <memory-0 accesses> <body bytes>` on stderr before the exit, so a 113 names its body
-           (print_x4 (wasm/+ L 700) 82 o (wasm/i32-load L :offset 4) (lk_ksg L 76) (wasm/- e s))
-           (die 113))
+           ;; past the end: THE ARENA GROWS ($lk_grow) to the same room while it is the top of memory
+           (wasm/when (wasm/zero? (lk_grow L (wasm/+ o (wasm/+ (wasm/+ (wasm/shl (wasm/- e s) 1) 64)
+                                                         (wasm/select (wasm/+ (wasm/* (lk_ksg L 76) 41)
+                                                                        (wasm/+ (wasm/* (lk_ksg L 72) 6) 48))
+                                                           0 md)))))
+             ;; `G …` as $lk_alloc prints it (why the arena could not grow), then
+             ;; `R <o> <arena end> <memory-0 accesses> <body bytes>` on stderr before the exit, so a 113 names its body
+             (print_x4 (wasm/+ L 700) 71 (wasm/memory-size) (wasm/shr-u (wasm/i32-load L :offset 4) 16)
+                       (wasm/i32-load L :offset 4) 32768)
+             (print_x4 (wasm/+ L 700) 82 o (wasm/i32-load L :offset 4) (lk_ksg L 76) (wasm/- e s))
+             (die 113)))
          ;; the locals prefix, verbatim — a twin's (mode 2) with four scratch locals appended, one group each: i32 i64
          ;; f32 f64 (a store's value), the first at np + the body's locals (the block's +88)
          (wasm/set! n (lk_rdu L s))
@@ -18198,4 +18211,26 @@
        (wasm/when (wasm/>=u (wasm/i32-load k :offset 16) 1000) (wasm/return 0))
        (wasm/when (st_find L (wasm/+ k 24) (wasm/i32-load k :offset 16) 8 -1) (wasm/return 1))
        (wasm/not= (st_find L (wasm/+ k 24) (wasm/i32-load k :offset 16) 4 -1) 0))
+     ;; THE ARENA GROWS (2026-11-26). A link's arena is raw pages past the snapshot bound, grown once when the link
+     ;; starts: the template + up to 256 MB of work. MEASURED: the inspect dashboard (inspect/dashboard.vs with its
+     ;; eve.dom closure and reagami — a program with macros, so THE SESSION compiles it), on pair 36670ea8fb6b7002,
+     ;; spent it: `A 216072192 487223720 490143744 3145728`, exit 110 after 1,457 s, no module — 3 MB short of a 274 MB
+     ;; arena, the memory far under the 32,768-page ceiling. The arena is the top of memory for the whole link (the
+     ;; only memory.grow sites are the two arena set-ups; the kernel's region counter is not used past stage 4), so a
+     ;; request past its end grows memory by the pages it needs plus 16 MB and moves the end, within the 32,768-page
+     ;; ceiling. Only while the end IS memory's end: otherwise, or at the ceiling, it answers 0 and the caller's exit
+     ;; (110, 113) stands. Growing moves nothing already written: linear memory grows at its end. Answers 1 when the
+     ;; arena now reaches `need`. Appended after every function the module had, so no function index moves.
+     (wasm/defn- lk_grow {:raw-memory true} [L need]
+       (wasm/let [end 0 pg 0]
+         (wasm/set! end (wasm/i32-load L :offset 4))
+         (wasm/when (wasm/not= end (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
+         (wasm/set! pg (wasm/+ (wasm/shr-u (wasm/- need end) 16) 257))
+         (wasm/when (wasm/>u (wasm/+ (wasm/memory-size) pg) 32768)
+           (wasm/set! pg (wasm/- 32768 (wasm/memory-size))))
+         (wasm/when (wasm/zero? pg) (wasm/return 0))
+         (wasm/when (wasm/< (wasm/memory-grow pg) 0) (wasm/return 0))
+         (wasm/set! end (wasm/+ end (wasm/shl pg 16)))
+         (wasm/i32-store L end :offset 4)
+         (wasm/<=u need end)))
      ))

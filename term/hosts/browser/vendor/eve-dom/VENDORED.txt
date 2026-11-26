@@ -1,0 +1,7 @@
+eve-dom.js — eve's page bundle for eve.dom (eve.dom.page: execFrame, setSender over eve.dom.exec, the executor every eve guest
+uses, without eve's threads), built from eve, not written here. dom.js loads it on the :evedom family's first op.
+
+source: SeniorCareMarket/eve at dbe4e4f151f31c064b12939e45d62f11e898861c (claude/epic-gauss-plitax), adapters/dom/browser/src/eve/dom/page.cljs and what it
+requires, on hosts.edn's :browser roots; shadow-cljs 3.3.6, :target :browser, :optimizations :advanced, module eve-dom
+with entries [eve.dom.page]. sha256 eceab8fb40d01c447cbcce1c27ff94a189cb9d648c58dcf1d9feee4cafcbc79e
+license: eve's (vendor/eve/LICENSE)

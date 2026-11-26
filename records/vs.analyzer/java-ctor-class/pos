@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -19 11 -9 120
+b0+11 2 2 12 2 37
 b0+34 2 2 3 7 12
-b0+36 2 -69 97 -69 111 vs.analyzer/form-vec
+b0+36 2 -56 32 -53 141 vs.analyzer/accumulator-4
 b0+43 2 2 3 7 12
 b0+45 2 -6 30 -3 93 vs.analyzer/accumulator-3
 b0+55 2 -53 51 -53 62

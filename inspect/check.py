@@ -39,7 +39,10 @@ def finish():
 
 
 def main():
-    vs = os.path.join(VSROOT, "bin", "vs")      # this tree's vs, never the first on PATH (a worktree checks itself)
+    # this tree's vs, never the first on PATH (a worktree checks itself): VS_BIN, else the native `vs` when it is built
+    # (spike/chicory-selfhost/aot/out/vs), else bin/vs (the bash leg: its dashboard compile runs on wasmtime, minutes)
+    native = os.path.join(VSROOT, "spike", "chicory-selfhost", "aot", "out", "vs")
+    vs = os.environ.get("VS_BIN") or (native if os.access(native, os.X_OK) else os.path.join(VSROOT, "bin", "vs"))
     proc = subprocess.Popen([vs, "inspect", "--no-open"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                             start_new_session=True)
     out, url = [], None
@@ -137,7 +140,7 @@ def main():
             check("a pool job ran on a thread server (%s) and the map lights it" % ran, ran is not None and lit == 1,
                   aside.inner_text()[-200:])
             page.locator("aside textarea").fill("(map inc [1 2 3])")
-            page.locator("aside button", has_text="run").click()
+            page.get_by_role("button", name="run", exact=True).click()   # exactly "run": has_text also matches "run who on the pool"
             ok = False
             for _ in range(120):
                 page.wait_for_timeout(500)

@@ -41,7 +41,7 @@
 ;; nor under any post-Branch-A generation — a chain from main's tree died at gen-2 on every analyzer window
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message)
+(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -164,6 +164,17 @@
         (cljs-js-symbol (str sNs "." nm) scope ns opts)              ;; Math/PI: an implicit js/ (CLJS INTEROP)
       (and sNs (cljs-lowering? ns) (cljs-goog-global? sNs nm))
         (cljs-js-symbol (substring-from nm 7) scope ns opts)          ;; goog/global.XMLHttpRequest: js/XMLHttpRequest
+      ;; local.a.b — ClojureScript's dotted read off a local: (vs.cljs/get-prop (vs.cljs/get-prop local "a") "b"), the
+      ;; reads (.-a local) makes; a dotted name whose head is no local (a class, goog.x) is left to the arms below.
+      ;; MEASURED before: borkdude/reagami 562cf3d's (.apply parent.replaceChildren parent …) refused, `Unable to
+      ;; resolve symbol: parent.replaceChildren in this context`
+      (and (not sNs) (cljs-lowering? ns) (cljs-local-dotted? nm scope))
+        (let [segs (cljs-dots nm)]
+          (vs-analyze (loop [i 1 acc (vs.reader-host/sym (nth segs 0) nil)]
+                        (if (< i (count segs))
+                          (recur (+ i 1) (make-list (accumulator-3 (cljs-sym "get-prop") acc (nth segs i))))
+                          acc))
+                      scope ns opts))
 
       ;; a CORE DYNAMIC VAR (UP1 A5): the binding in force, else its root (core-dyn-read-form) — unless the namespace
       ;; defines the name itself (the REPL's session settings, vs.repl.eval own-names; a program's own def)
@@ -13334,6 +13345,18 @@
             (= (subs s i (+ i 1)) ".") (recur (+ i 1) (+ i 1) (conj out (subs s from i)))
             :else (recur (+ i 1) from out)))))
 
+;; is nm "a.b…" whose first segment a is a local of scope (every segment non-empty) — ClojureScript's dotted read off a
+;; local (vs-analyze-symbol's local.a.b arm)
+(defn cljs-local-dotted? [nm scope]
+  (let [n (string-length nm)]
+    (if (< n 3)
+      false
+      (let [segs (cljs-dots nm)
+            k (count segs)]
+        (and (> k 1)
+             (loop [i 0] (if (< i k) (if (= (string-length (nth segs i)) 0) false (recur (+ i 1))) true))
+             (not (nil? (scope-local scope (nth segs 0)))))))))
+
 ;; the form that reads the first k of segs: (vs.cljs/global "X"), then a get-prop per further segment
 (defn cljs-path-form [segs k]
   (loop [i 1 acc (make-list (accumulator-2 (cljs-sym "global") (nth segs 0)))]
@@ -13498,6 +13521,11 @@
   (let [t (form-nth form 1)
         v (form-nth form 2)]
     (cond
+      ;; (set! o -p v): ClojureScript's three-argument field set, (set! (.-p o) v). MEASURED before: borkdude/reagami
+      ;; 562cf3d's (set! root -textContent "") refused, `Unable to resolve symbol: -textContent in this context`
+      (and (= (form-count form) 4) (reader-symbol? v) (nil? (reader-symbol-ns v))
+           (string-starts-with? (reader-symbol-name v) "-") (> (string-length (reader-symbol-name v)) 1))
+        (make-list (accumulator-4 (cljs-sym "set-prop!") t (substring-from (reader-symbol-name v) 1) (form-nth form 3)))
       (and (reader-symbol? t) (nil? (reader-symbol-ns t)) (cljs-cell-local scope (reader-symbol-name t)))
         (make-list (accumulator-3 (cljs-sym "cell-set!") (reader-symbol (str (reader-symbol-name t) "--vs-cell")) v))
       (and (reader-symbol? t) (not (= (reader-symbol-ns t) "js")) (nil? (scope-local scope (reader-symbol-name t))))
@@ -14516,9 +14544,16 @@
       (let [nsn (subs qname 0 i)]
         (if (or (= nsn "clojure.core") (= nsn "cljs.core"))
           nil                                     ;; the core's macros are the analyzer's own (macros.vs), never a Var's fn
-          (if (vs.core/prog-h-ns-known? nsn)
-            (let [v (vs.core/prog-h-ns-own nsn (subs qname (+ i 1)))] (if (nil? v) nil v))
-            nil))))))
+          ;; the namespace's own map (a user namespace's interns, a carried library's publics), else the var registry
+          ;; by the qualified name: a language namespace's ({:vs/lang true}) defs are never interned, so a defmacro the
+          ;; session loaded there was found by neither. MEASURED before (CP21's dev image, 2026-11-25): a program
+          ;; requiring cljs-thread.core — future, spawn, in — failed its compile, `the macro cljs-thread.core/future is
+          ;; not loaded`; a two-file repro, (ns aa.lang {:vs/lang true}) (defmacro twice …), the same E row, gone with
+          ;; this fallback loaded into the running image
+          (let [v (if (vs.core/prog-h-ns-known? nsn) (vs.core/prog-h-ns-own nsn (subs qname (+ i 1))) nil)]
+            (cond (not (nil? v)) v
+                  (nil? (vs.core/rt-var-find qname)) nil
+                  :else (vs.core/rt-var-named qname))))))))
 (defn mx-var-flag? [v k] (if (vs.core/-c2-get3 (vs.core/prog--meta--1 v) k nil) true false))
 ;; a def's metadata FORM carrying :macro true — `^:macro`, `^{:macro true}`, a defn's attr map (meta-form-private?'s walk)
 (defn meta-form-macro? [mf]
@@ -14563,6 +14598,12 @@
                  (not (= (subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
           (vs-compile-error! (str "var: #'" q " is not public"))
           (make-list (accumulator-2 q q)))
+      ;; a defmacro of a language namespace ({:vs/lang true}): its Var carries no metadata (user-def-meta?), so no
+      ;; :macro flag — this compile's own defmacro table names it. MEASURED before (the session over the dev image,
+      ;; 2026-11-25): (ns aa.lang {:vs/lang true}) (defmacro spawn …) referred and called expanded the core's spawn
+      ;; (a FutureTask), and cljs-thread.core's spawn / in likewise — reagami_counter's `in renderer` threw
+      ;; `thread-dispatch: unsupported target`; a user namespace's spawn won as it should
+      (not (nil? (mx-lookup q))) (make-list (accumulator-2 q q))
       :else nil)))
 ;; the user macro a call head names: bare, this namespace's own def or a refer's; qualified, through the alias or by its
 ;; ns. A bare name that is neither is no Var of the program's (a core name, a local, a host name): nothing is looked up
