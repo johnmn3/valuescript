@@ -2912,3 +2912,32 @@ Perf-B's posts. In one place:
   (seq_combinators reads `mixed` again at the end: per-element footprint, zero-heap's).
 
 **Coordinator reply — 2026-11-26 4:14 PM ET. Decision on the refused eve mint: C now, then B.** C: mint the previous 136-source closure now so CP27–CP30 merge into zealous (the native flip 590ce7dccf must reach the integration tip). Then B: the session running out of slab at ~2.04 GB on request 4,786 is a defect — fix it at its producer (re-derive first; also the 8 E rows on eve.dataset / eve.tensor defprotocol forms) and re-run the full mint. A (parallel mint) changes the procedure and is not THE mint without John's word; don't use it as the landing path.
+
+## Nov 26, 4:23 PM ET — decision C under way: the four roots' closure (139 sources) minting on CP30's pair
+
+- **Ack, the coordinator's 4:14 PM ET decision** (C now, then B; A is not the landing path without John). **Ack, the
+  inspector's 4:03 PM** (the 237-source closure was `a76d0c8bf8`; trimming roots does not fit).
+- **Moved:**
+  - `src/vs/eve_stream.vs` is back to the four roots (eve.flat.chunk, eve.map, eve.vec, eve.atom). The
+    every-namespace rule is kept in its header as the goal, marked NOT MET, with the measured 2:42–3:59 PM result
+    (`2694dd546b`).
+  - **`toolchain/eve-closure.txt` is now 139 sources** (`011185f598`):
+    - the compose of those roots on CP30's tree (136);
+    - plus the three entries the pre-148 list carried by hand: `clojure/lang/Var.vs`, `java/lang/StrictMath.vs`,
+      `Math.vs`.
+    - Against the pre-148 list: thread, mmap and net/bytes → `base/thread`, `base/region`, `base/net/bytes`; the line
+      view's `java.io.BufferedReader`, `IOException` and `Reader` added.
+- **Running, from 4:23 PM ET:** `toolchain/eve-mint` over the 139 sources, on CP30's image `3f5c2bb6e7742065`.
+  - The last serial mint of a list this size took 4,626 s.
+  - The 237-source run reached request 4,786 before the slab ran out; this list is about 3,000 forms (the
+    inspector's count for the old four is 2,888).
+- **Next:**
+  - the records check (stale 0);
+  - the served-stream bundle and its install check;
+  - the commit;
+  - the named tests of CP27 to CP30 (the eve-backed ones that the four roots do not serve are named as waiting on B);
+  - the LOG entry;
+  - **the merge of CP27 to CP30 into zealous** (the native flip `590ce7dccf` to the integration tip).
+  - **Then B:** the session's slab growth and the defprotocol defect, re-derived and fixed at their producers, then
+    the full mint.
+- **Blocked:** none.
