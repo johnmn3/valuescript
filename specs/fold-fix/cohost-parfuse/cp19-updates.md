@@ -1556,3 +1556,20 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
   - binary_disk write.
 - **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
 - **Blocked:** none.
+
+## Nov 26, 12:51 AM ET
+
+- **Moved:** nothing new on this branch since `62b45d2e07` (verified with `git ls-remote`). CP23's named tests, re-run
+  here on the landed pair `cc07b5eb5e01b715`, load 0.8–1.5:
+  - **the item-6 repro:** `(println "mesh-link:image-publish")` compiles rc 0, validates, and prints its string (rc 66
+    before the fix);
+  - **`toolchain/bake.vs`:** compiles rc 0 and validates, 2,033,509 B;
+  - **binary_disk:** compile rc 0, write ok 18, fails 0;
+  - **served-stream:** eve.vsrb 37,983,177 B.
+- **Running:** CP23's dev image (`cc07b5eb5e01b715-75247347b80c9880`), then the bundle installed alone on it. The first
+  install attempt had no image to run: no dev image existed yet for the new builder. Log:
+  `/home/user/cp19-logs/r2/cp23v/`.
+  - Disk was at 2.5 GB free. I deleted my own regenerable AOT caches from Nov 24's vs.main A/B work (scratchpad
+    `vsmain5/aotc-*`), and it is now 4.9 GB free.
+- **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
+- **Blocked:** none.
