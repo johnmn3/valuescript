@@ -27,8 +27,7 @@
    atom: slab-resident, safe on any thread)." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.cljs.json :as json]
-            [vs.base.net.bytes :as bytes]
-            [vs.net.s3-sign :as s3]))
+            [vs.base.net.bytes :as bytes]))
 
 ;; ── option reading ──────────────────────────────────────────────────
 
@@ -54,19 +53,21 @@
 
 ;; ── bytes ───────────────────────────────────────────────────────────
 
-(defn- -ints
-  "the bytes of x as a vector of 0..255: a byte string's characters, a vector as it is, nil as empty"
+(defn- -bstr
+  "the bytes of x as a byte string, read in place by the codecs below: a byte string as it is, a binary's bytes (one
+   copy), a vector of 0..255 joined once, nil as empty (U1b: this was every blob turned into a vector of ints)"
   [x]
-  (cond (nil? x) []
-        (bytes/byte-string? x) (mapv (fn [i] (.charCodeAt x i)) (range (.-length x)))   ; .-length: count is the character count
-        :else (vec x)))
+  (cond (nil? x) ""
+        (binary? x) (vs.core/rt-bin-str x)
+        (bytes/byte-string? x) x
+        :else (bytes/of-ints x)))
 
 ;; ── base64 (vs.net.bytes: a byte string in, text out, and back) ──────
 
 (defn base64-encode
   "the base64 text of bytes (a byte string or a vector of 0..255)"
   [b]
-  (bytes/to-b64 (if (bytes/byte-string? b) b (bytes/of-ints b))))
+  (bytes/to-b64 (-bstr b)))
 
 (defn base64-decode
   "the byte string base64 text names (characters outside the alphabet are skipped; nil is empty)"
@@ -91,39 +92,34 @@
   [(bit-and v 255) (bit-and (unsigned-bit-shift-right v 8) 255)
    (bit-and (unsigned-bit-shift-right v 16) 255) (bit-and (unsigned-bit-shift-right v 24) 255)])
 
-(defn- -read-u32le [b off]
-  (+ (nth b off) (* (nth b (+ off 1)) 256) (* (nth b (+ off 2)) 65536) (* (nth b (+ off 3)) 16777216)))
-
 (defn parse-skeleton
   "the skeleton blob's {:version n :prior-shas [hex …] :branch-shas [hex …]}, nil for a blob that is shorter than its
-   header, does not open with the SKEL magic, or is shorter than the SHAs its counts promise"
+   header, does not open with the SKEL magic, or is shorter than the SHAs its counts promise. The blob (a byte string, a
+   binary or a vector of 0..255) is read in place: its counts by read-u32le, each SHA's hex by hex-at"
   [bytes]
-  (let [b (-ints bytes)]
-    (if (< (count b) 16)
+  (let [s (-bstr bytes)
+        n (bytes/len s)]
+    (if (or (< n 16)
+            (not (and (= 0x53 (bytes/at s 0)) (= 0x4B (bytes/at s 1)) (= 0x45 (bytes/at s 2)) (= 0x4C (bytes/at s 3)))))
       nil
-      (if (not= (subvec b 0 4) -SKEL-MAGIC-BYTES)
-        nil
-        (let [version (-read-u32le b 4)
-              pc (-read-u32le b 8)
-              bc (-read-u32le b 12)]
-          (if (< (count b) (+ 16 (* 32 pc) (* 32 bc)))
-            nil
-            (let [hexes (fn [from n]
-                          (mapv (fn [i] (s3/bytesToHex (subvec b (+ from (* 32 i)) (+ from (* 32 (+ i 1))))))
-                                (range n)))]
-              {:version version
-               :prior-shas (hexes 16 pc)
-               :branch-shas (hexes (+ 16 (* 32 pc)) bc)})))))))
+      (let [version (bytes/read-u32le s 4)
+            pc (bytes/read-u32le s 8)
+            bc (bytes/read-u32le s 12)]
+        (if (< n (+ 16 (* 32 pc) (* 32 bc)))
+          nil
+          (let [hexes (fn [from k] (mapv (fn [i] (bytes/hex-at s (+ from (* 32 i)) 32)) (range k)))]
+            {:version version
+             :prior-shas (hexes 16 pc)
+             :branch-shas (hexes (+ 16 (* 32 pc)) bc)}))))))
 
 (defn build-skeleton
-  "the skeleton blob (a byte string) of two vectors of 64-character hex SHAs"
+  "the skeleton blob (a byte string) of two vectors of 64-character hex SHAs: the header and each SHA's bytes, joined once"
   [prior-shas branch-shas]
   (let [p (vec (or prior-shas []))
         b (vec (or branch-shas []))]
-    (bytes/of-ints
-      (reduce into
-              (into (into (into -SKEL-MAGIC-BYTES (-u32le 1)) (-u32le (count p))) (-u32le (count b)))
-              (map s3/hexToBytes (concat p b))))))
+    (bytes/join
+      (into [(bytes/of-ints (into (into (into -SKEL-MAGIC-BYTES (-u32le 1)) (-u32le (count p))) (-u32le (count b))))]
+            (map bytes/unhex (concat p b))))))
 
 (defn parseSkeleton [bytes] (parse-skeleton bytes))
 (defn buildSkeleton [priorShas branchShas] (build-skeleton priorShas branchShas))
