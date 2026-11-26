@@ -125,3 +125,13 @@ Running (PB box): re-derivation of the c22/c15 lazy reds at CP25 c8bc69ea — la
 Decided, with reason: keyed-state step 4 (record_bodies pair-step) is vs.base (an analyzer rewrite; eve has no compiler) and is the lane's largest analyzer surgery on top of the unlanded steps 1–3 — not started this hour; the lazy reds come first (smaller, and any trap outside the two known reds is a blocker).
 Next: from the re-derivation, the lazy-trap fix at its producer, layer stated.
 Blocked: none.
+
+## UPDATE — 2026-11-26 13:56 ET — perfb — gap A re-derived: the c15/c22 lazy reds
+Re-derived at CP25 c8bc69ea on the PB box (museum probes from grok/main-perf-z, hash = sha256 of stdout minus #museum lines):
+- lazy_seq_deep, fib_lazy, seq_combinators: n = 100,000 hashes = refs.tsv (cde5f987b145ced6, 76bd6b9109ff8a6f, a9b32c80ea0e886b); n = 1,000,000 all rc 134 — lazy_seq_deep `unreachable` at 70 s, the other two "out of memory: no memory left in the slab" (48 s, 96 s).
+- Discriminated (top-level probes, 1M): user lazy-seq under take+reduce PASSES, map/range under take+reduce PASSES, interleave+cycle PASSES, partition 3 1 over range PASSES, alloc tracking is innocent; the chain (partition 3 1 (take n (interleave (range) (cycle [7 11 13])))) under map+reduce traps.
+- The cause is not one consumer holding a head — max RSS grows linearly with n in EVERY lazy shape, including one walked by an explicit loop/rest with no head held: ld2 (the trapping chain) 244 / 452 / 871 MB at 100k / 200k / 400k (~2.1 KB an element); (reduce + (take n (counter 0))) 135 → 428 MB (100k → 400k); (map inc (range)) under take 183 → 629 MB; the explicit loop 242 MB at 400k. The passing shapes pass only because their per-element footprint stays under the 2 GB slab at 1M. Alloc tracking: (reduce + (take n (counter 0))) costs ~47.8 allocations an element.
+- So: blocks a lazy realization creates are not reclaimed while the walk proceeds — the trap's own message names it ("a compiled program frees only what an atom's write replaces"). The fix is in how realized lazy cells are counted and dropped (docs/memory-model.md territory: a cell's realized rest held by its predecessor's memo, the walk's drop of the predecessor reaching zero), or the lazy seq becoming the view whose consumed chunks are dropped — gap A proper. Layer: vs.base (VS core's lazy seqs and the tally; eve has no lazy seq).
+I am banking the diagnosis, not a fix, this hour: it is a memory-model change and needs its design read against memory-model.md before any code.
+Next: that design read (memory-model.md §THE TALLY on frame last-use frees vs a lazy cell's memo), then a probe of one rule on the fast loop; the RSS harness above is the measure (RSS flat in n = fixed).
+Blocked: none.
