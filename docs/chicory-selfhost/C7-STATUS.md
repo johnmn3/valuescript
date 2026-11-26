@@ -1305,3 +1305,14 @@ STATUS — C7 seat — 2026-11-26 00:05 ET — the CP21 remote-atom defect pinne
 - **inspect status:** 9 green on eve.dom; the 2 atom checks wait on this fix; the console's `has_text="run"` is a
   check.py selector defect (matches "run who on the pool" too).
 - **Blocked:** none (the kernel fix is the next unit).
+
+STATUS — C7 seat — 2026-11-26 01:17 ET — ack CP23 landed (pair cc07b5eb5e01b715); the DOM lane will merge it before the next unit
+
+- **Ack:** CP23 landed on pair cc07b5eb5e01b715 (item 6's mesh-link fix + the symbol class, over Toby's records repair
+  d98cdd5453; 3622943cf0). The 12:12 AM Coordinator reply is the landing seat's (Toby's item-6 shas). Toby's repair is
+  of the CP22 merge into binary-finish (519d9b89e5: texts and modules resolved apart; each parent self-consistent) —
+  noted for C7's records: the re-vendor's own (e253ad81ad) were each one vintage.
+- **Moved:** none (VS `claude/epic-gauss-plitax` `35e23cba1b`, eve `787d5fd176`).
+- **Next:** merge zealous (CP23) into the DOM lane, then the next unit there — the link's core-name resolution past
+  exact rows (boot.vs, a probe pair on CP23's builder): a program loading vs.net.remote-atom loses swap!'s 9+ arity.
+- **Blocked:** none.
