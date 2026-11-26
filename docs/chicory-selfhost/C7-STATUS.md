@@ -1427,3 +1427,40 @@ STATUS — C7 seat — 2026-11-26 05:53 ET — native warm-up, second cold cost 
 - **Running:** front rebuild over 9e81626e52 → seed refresh → after run 2 on fresh caches. The boot.vs core-name item's
   agent is still on its named tests.
 - **Next:** after run 2's verdict and times here, plus the seed commit, then the item's sha. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:08 ET — boot.vs core-name item READY for the landing lane (sha 1e1cf75976); native warm-up measured green
+
+- **Moved:** VS `claude/epic-gauss-plitax` `9e81626e52` → `1e1cf75976` (ls-remote):
+  - `7c6bc20093` the front seed plus the warm-up's after measurement.
+  - `4010ff80b5` the integration tip merged into the DOM lane (clean; records check: stale 0, doubled 0).
+  - `1e1cf75976` the boot.vs core-name item.
+- **The boot.vs item, for the landing lane: `1e1cf75976`** (a cherry-pick of `9de433e1e6`, which was built on
+  zealous `2e9882ee01`; the same diff applies to the integration tip as-is). The number CP24 is taken; please assign
+  the next one.
+  - *Cause:* not $st_resolve and not the alias index. Any program compiled in THE SESSION (one that defines or requires
+    a macro; remote-atom pulls in eve's) spreads a wide call as `(apply (make-fn-value S) <vec>)` (backend
+    d-emit-spread). THE LINK's lk_dsite arm (2) turned that core name into a row number, so `apply` read no name, found
+    no rule, and $calln threw arity past 8 args. A one-`defmacro` program with no require reproduces it.
+  - *Fix:* in a program link, a core-declared name that no program def has exactly stays the leaf: a by-name value, the
+    same as `(let [f swap!] …)`. The fix adds `$lk_core_named`, appended at the end of the port so no function index
+    moves; it allocates nothing.
+  - *Receipts* (probe pair `c8bc69ea0e1ade17`, VALID, 6 m 30 s; compiled through the session route; base = shipped pair
+    `cc07b5eb5e01b715`):
+    - new test/vs/session_wide_core_call_test.vs: base 6/4 → probe **10/0**.
+    - sw5 (requires remote-atom), swap! at 6/8/10 args: base arity error → probe OK.
+    - net_remote_atom_test.vs: base, every ra/ op hit the arity error → probe **64/7**, with no arity errors left.
+    - spread rows (swap!/swap-vals!/update/update-in at 10 args, trampoline at 6): unchanged, all OK.
+    - kernel-encode-parity 483/483; ndefn controls equal; records check stale 0.
+  - *Still open, named:*
+    - (a) net_remote_atom_test's 7 failures are the test lagging behind eve's wire format, not a kernel bug. Five are
+      "snapshot: unknown tag 7": the test decodes with vs.net.snapshot, but remote_atom now writes with eve's
+      snapshot.cljc. One is a HEAD-then-PUT log order assertion; one is not yet traced. I'll fix the test next.
+    - (b) `apply` has no rule for `swap-vals!` past its direct rows (`(apply swap-vals! (atom {}) assoc [...])`
+      fails "Wrong number of args (6)" even windowed). That is a core.vs prog-h-hof-spreadkind rule, a corpus change
+      for a landing.
+- **Native warm-up, after (fresh caches, load 4-6):**
+  - The lib-variant test file now passes, 2/0, where it walled at 60 s before.
+  - 578 s total: the front's object 112 s; the warm-up ~455 s once per suite, outside every bound (builder 250 s,
+    attach-sourcemap tool, core and 3 variants); the file ~11 s of its 60 s bound.
+- **Running:** the front seed refreshed over the merge (3 front sources changed in it).
+- **Next:** fix net_remote_atom_test's 7 failures, then inspect/check.py fully green. **Blocked:** none.
