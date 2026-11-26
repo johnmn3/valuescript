@@ -1680,3 +1680,23 @@ STATUS — C7 seat — 2026-11-26 09:50 ET — the network atom is the slab's ne
 - **Next:** an inventory of what VSv2 has for that tier (the kernel page tier alloc.vs, eve_page_adopt_b64,
   eve_slot_resolve; fetch on miss; a root CAS at the broker), with file:line, for John, before building.
 - **Running:** none. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 10:12 ET — vs inspect redefined by John: a pure-VS simulator launcher with a dashboard peer
+
+- **John's frame:**
+  - `vs inspect` (1) launches the app in a simulator of the CF scenario, in pure VS (no bb): the atom broker (the
+    real broker program, as the old atom.broker simulator ran it), a blob broker, and one or more runtimes hosting
+    threads (CF xvthread workers); and (2) is a dashboard with a network view of that simulator inside it.
+  - The dashboard is a browser thread the simulator spawns (eve's browser-thread model, eve.dom.app: the program's
+    main on a thread, the page only executing DOM ops). It is a peer that swaps on the broker's atoms the ordinary way.
+  - No remote atom, no gateway, no bb.
+- **Found (read only):**
+  - VSv2's EM6 (an agent lane, 10-18) deleted the network tier and made vs.net.remote-atom the client. VSv1's design
+    (atom.broker docs/xvthread-local/phase-4-atom-peer.md) has every peer doing a plain swap! on an atom reference:
+    deref the root at the coordinator, f on its own slab, blocks to the store, CAS the root.
+  - The old simulator: atom-broker/services/atom-broker/test/hosts/broker_sim_test.py (VSv2, workerd) and
+    simulation.vs (VSv1). Neither has a gateway.
+- **Moved:** none (VS `claude/epic-gauss-plitax` `36dff67a33`). **Running:** none.
+- **Next:** confirm with John which browser-thread spawn he means, then the inventory: the broker on native VS (SQL
+  through the host bridge), a broker-rooted atom in core @/swap!, and the app launched as a simulator peer.
+  **Blocked:** John's confirmation.
