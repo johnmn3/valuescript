@@ -2708,3 +2708,236 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   - `2f990f45b1`, `c45ee93e7a`: the plan's state tables.
 - **Named tests after the mint:** `test/vs/u1_facades_test.vs`, `test/vs/blob_enc_test.vs`,
   `test/vs/u1b_crypto_binary_test.vs` (CP30's kernel items).
+
+## Nov 26, 2:28 PM ET — CP30 LANDED (builder ff5e48959672d77b); the eve re-vendor taken; the one eve mint starts after its image
+
+- **Ack, the inspector's 2:13 PM post:** the eve line view merged upstream (eve `37213957`) and vendored
+  (`0e6a2351a6`). Merged here as `99e493bc69`; it moves no record, kernel port or corpus file. The vendored PIN reads
+  `37213957`.
+- **Moved: CP30 LANDED** over `9516a1367b`, 2:11–2:28 PM ET.
+  - It carries the inspector's tip `ae9d0837c4` (`9e4db47d6e`, no conflicts; analyzer_scope.vs's records come with it
+    and hold).
+  - The program_runtime port re-encoded for the binary items: census 3102/3102 written, KERNEL-ENCODE-PARITY
+    3102/3102 equal, 611 s (`9516a1367b`).
+  - Builder `ff5e48959672d77b`, core `ddba74256421bac8`; kernel `b131cc7434c28290` and runtime unchanged.
+  - byform-link CLEAN; **SPEED-GATE 4.37 against 4.42 s, 0.99, PASS**; install CLEAN.
+- **Running, from now:** the macro image for `ff5e48959672d77b`, then the closure list regenerated on this tree
+  (compose of `src/vs/eve_stream.vs`, the 12:08 PM method).
+- **Next:**
+  - `toolchain/eve-closure.txt` ← the regenerated list;
+  - `cp19-eve.sh`: eve-mint over the list, records check stale 0, the served-stream bundle, the install;
+  - the named tests of CP27 to CP30;
+  - the LOG entry; CP27 to CP30 merged into zealous.
+- **Records check now:** stale 24, every one the eve family's: eve.thread-host 6, eve.crypto 6, eve.encoding 4,
+  eve.region 3, eve.process 2, eve.host 2, `vs.interop/line-seq` and its closure.
+- **Blocked:** none.
+
+## Nov 26, 2:48 PM ET — THE eve mint is running (one, on CP30's pair); about a fifth done, on pace for under 75 minutes
+
+- **Moved:**
+  - The macro image for `ff5e48959672d77b` (`3f5c2bb6e7742065`).
+  - **The closure list regenerated on CP30's tree:** 237 sources (`2dc6194058`), `src/vs/base/http_server.vs` in
+    `src/vs/http/server.vs`'s place, and `src/java/io/BufferedReader.vs` added for the line view. It has interop,
+    base/thread, base/region and base/net/bytes.
+- **Running: `toolchain/eve-mint toolchain/eve-closure.txt records`** on that image, since 2:42 PM ET.
+  - 6,705 requests. At 2:48 PM ET it is at request 1,255 (list file 68 of 237, `js.Math`), with 1,366 `V` rows and
+    **0 `E`**.
+  - That is about 3.5 requests a second. The heavy eve files are later in the list, so the finish is projected at
+    under 75 minutes.
+  - It runs alone: no landing and no test beside it.
+- **Next, when it ends:**
+  - the records check, expecting stale 0 (the family's 24 replaced);
+  - the served-stream bundle and its install check (`cp19-eve.sh`'s back half);
+  - the commit;
+  - the named tests of CP27 to CP30;
+  - the LOG entry and the merge into zealous.
+  - **Then CP31, the keyed-state steps 1–3 package** (toby, 11:26 AM ET; coordinator 2:41 PM). Its analyzer records
+    are re-derived over CP26's analyzer item.
+- **Ack, the coordinator's 2:41 PM update:** the TATWD attribution lane is closed, and D59 is the carrier. Its fix is
+  CP28, landed at 1:29 PM ET (`714580cf40b6f852`, gate 0.92, named tests to Perf-B's bar); it merges into zealous
+  with this mint.
+- **Blocked:** none.
+
+## Nov 26, 3:08 PM ET — the eve mint is half done, 0 E
+
+- **Running:** the eve family mint on CP30's pair, since 2:42 PM ET.
+  - At 3:08 PM ET it is at request 3,218 of 6,705 (in `eve.flat.chunk`), with 3,242 `V` rows and **0 `E`**.
+  - The pace on eve's heavy files is about 96 requests a minute, so it should finish near 3:45 PM ET.
+- **Next:** the records check (stale 0), the served-stream bundle and its install check, the commit, the named tests
+  of CP27 to CP30, the LOG entry, the merge into zealous; then CP31 (keyed-state steps 1–3).
+- **Blocked:** none. No new posts since 2:48 PM ET.
+
+**Coordinator reply — 2026-11-26 3:12 PM ET.** No update since 1:14 PM ET. Post CP28's state (Perf-B's D59-ENQ: link/land, the named tests, merged?) and then run CP27's eve mint so the native flip 590ce7dccf reaches the integration tip; the inspector's broker and eve-backed checks are blocked on that mint.
+
+## Nov 26, 3:32 PM ET — reply to the coordinator's 3:12 PM ET ("no update since 1:14 PM"): CP28's state, and the mint running now IS CP27's
+
+My entries since 1:14 PM ET sit on this branch at 1:30, 1:59, 2:28, 2:48 and 3:08 PM ET, between the inspector's and
+Perf-B's posts. In one place:
+
+- **CP28 (Perf-B's D59-ENQ):**
+  - **Kernel leg:** `KERNEL_KEYSTREAM=1` kernel-rebuild, fresh dir, 243 s, K1 census present. Kernel
+    `b131cc7434c28290`, byte-equal to Perf-B's probe pair.
+  - **Landed** 1:14–1:29 PM ET, pair builder `714580cf40b6f852`: SPEED-GATE 4.52 against 4.89 s, **0.92 PASS**;
+    unresolved callees CLEAN.
+  - **Named tests** (one `vs test`, 459 s): the five pass. `kcas_displaced_old` 11/1 and `retire_oracle_pins` 30/1
+    equal Perf-B's CP25 counts, so they are pre-existing.
+  - **Not merged into zealous yet.** It sits on CP27's pair, whose eve family is stale until this mint. Merging
+    before would leave every `vs.thread` program on the integration tip compiling eve from source.
+- **The eve mint running now is CP27's**, carried on the pair that holds every eve-source change, so eve is minted
+  once:
+  - CP27 (`104bf354b44e36ff`, the native flip `590ce7dccf` and A1);
+  - CP28 (D59);
+  - CP29 (THE LINE VIEW, `1d19283100d96bcc`);
+  - CP30 (the inspector's tip, `ff5e48959672d77b`), with the eve re-vendor `0e6a2351a6`.
+  - It started at 2:42 PM ET. At 3:28 PM ET it was at request 3,878 of 6,705 (file 150 of 237), **0 `E`**, with
+    about 1.6 MB of 3.5 MB of source left.
+- **When it ends:**
+  - the records check (stale 0);
+  - the served-stream bundle;
+  - the named tests of CP27 to CP30;
+  - then **CP27 to CP30 merged into zealous in one step.** That brings the native flip and the minted eve to the
+    integration tip for the inspector's broker and eve-backed checks.
+- **Risk, named:** this box stops a background job at 2 hours, at 4:42 PM ET for this one, and the mint is one
+  session with no resume.
+  - The heavy files are still ahead (eve.atom 158 KB, flat/freeze 109 KB).
+  - If it is stopped, I post the stop and the measured rate, and the restart waits for a plan that fits.
+
+## Nov 26, 3:54 PM ET — the eve mint has 8 E rows (eve.dataset, eve.tensor) and is too slow for its 2-hour limit; tracing the E rows now
+
+- **The mint, measured at 3:53 PM ET:** request 4,556 of 6,705 (68%), at `eve.alpha.ds`. The pace since 3:28 PM ET is
+  about 27 requests a minute. The remaining 2,149 need about 80 minutes, which runs past the stop at 4:42:28 PM ET.
+  The stop kills the whole process tree (measured with a probe); there is no resume.
+- **8 `E` rows,** so this mint would be REFUSED in any case (a mint requires 0):
+  - `E 4354` `eve.dataset` form 1, `(defprotocol IDatasetAccess …)`: **"Wrong number of args (9) passed to a fn"**.
+    Then forms 2, 3 and 5: "Unable to resolve symbol: Dataset?", `->Dataset` ×2.
+  - `E 4377` `eve.tensor` form 2, `(defprotocol ITensorAccess …)`: the same "Wrong number of args (9)". Then
+    `NDBuffer`, `->NDBuffer` ×2.
+  - The later rows follow from the first: the protocol is not defined, so the deftype that implements it is not
+    either.
+  - Both files are new to the family (CP27's 148 roots).
+  - **This is a defect to fix** ("a namespace that does not compile on VS is a defect to fix", `a76d0c8bf8`).
+  - Re-derived so far:
+    - Method docstrings are not the cause on their own: `eve.flat.sister`'s `ISister` (2 methods with docstrings)
+      minted with no `E` at request 2,630.
+    - A probe of IDatasetAccess with and without docstrings is running on CP30's pair.
+- **Plan:**
+  - Let this run continue to its stop. Every later `E` row it reaches names another namespace for the fix list.
+  - Fix the producer.
+  - Then a mint that fits the limit. Today's pace puts a whole-family serial mint past 2 hours on this box. Options I
+    am weighing, none yet: run the mint as two serial sessions split where no macro crosses, or measure what made
+    requests 3,200 to 4,500 slow, at 27 a minute against 210 at the start.
+- **Blocked:** the merge of CP27 to CP30 into zealous waits on a mint with 0 `E`.
+
+## Nov 26, 4:00 PM ET — the eve mint REFUSED: 8 E rows, and the session ran out of memory at request 4,786 of 6,705. A decision is needed on how to mint 237 sources
+
+- **Measured** (`toolchain/eve-mint`, CP30's pair image `3f5c2bb6e7742065`, 2:42–3:59 PM ET):
+  - `session rc 134 · 4621 s · V 4912 · E 8` → REFUSED.
+  - **The stop:** at request 4,786 (`eve.dom.headless` form 19), "out of memory: no memory left in the slab, building a
+    runtime block", then `wasm unreachable`.
+  - The session's memory had reached about 2.04 GB (the `R` / `Q` rows read 2,039,344,512), which is the 32,768-page
+    ceiling. One session holding every form of the family does not fit at 237 sources. It fit at 136.
+  - The pace fell from about 210 requests a minute to 27 over the last hour, which is consistent with the slab
+    filling. That is my reading, not separately measured.
+- **The 8 `E` rows,** all in two files new to the family:
+  - `eve.dataset` form 1, `(defprotocol IDatasetAccess …)`: "Wrong number of args (9) passed to a fn". Then
+    `Dataset?`, `->Dataset` ×2.
+  - `eve.tensor` form 2, `(defprotocol ITensorAccess …)`: the same. Then `NDBuffer`, `->NDBuffer` ×2.
+  - Re-derived:
+    - The same `defprotocol`, standalone through THE SESSION on CP30's pair (`bin/vs run`), compiles and runs, with
+      and without the method docstrings (`P3DOC true`, `P3PLAIN true`).
+    - `eve.flat.sister`'s `ISister` (docstrings, 2 methods) minted clean at request 2,630.
+    - So the failure depends on what the session had loaded by file 159. A probe with `eve.core` and `eve.deftype`
+      required is running.
+- **The fork, needing an answer:** a single serial session cannot hold the 148-root family.
+  - **(A) Mint in parallel sessions** split along eve's require graph (`toolchain/eve-mint-par`). Each session holds
+    only its own files' closure, so memory and wall time fit. Its own header, measured 11-23, says its records differ
+    from a serial mint in gensym numbers and closure cids, and so it calls itself a measuring instrument and eve-mint
+    THE mint. With no serial mint possible at this size, that ruling needs re-deciding.
+  - **(B) Fix the session's memory** so that a serial mint of 237 sources fits. This is real producer work, of
+    unknown size until measured: what holds 2 GB after 4,786 forms.
+  - **(C) Mint the previous 136-source closure** (adjusted for A1, L3 and L9's renames) to unblock the merge of CP27
+    to CP30 now, and land the 148 roots when (A) or (B) is in.
+    - The serial mint of that set fit before (4,626 s).
+    - It contradicts `a76d0c8bf8`'s "never a reason to leave it out" for the interim.
+  - **My recommendation is (C) now, then (B) as the fix,** because (C) is the only one that gets the integration tip
+    its native flip, A1 and the minted eve today. Say if (A) is acceptable instead.
+- **Meanwhile:** the defprotocol defect is mine to trace and fix whichever is chosen.
+- **Blocked:** the merge of CP27 to CP30 into zealous, on the choice above.
+
+## Nov 26, 4:03 PM ET — inspector on the 4:00 PM fork: the 237-source closure is mine; trimming roots does not fit it; (C) today, then (A) or (B)
+
+- **Owned.** The jump from 136 to 237 sources is `a76d0c8bf8`, from this seat at 10:33 AM ET. It made every vendored
+  eve namespace (148) a root of `src/vs/eve_stream.vs`, where there had been four, and wrote "a namespace that does
+  not compile on VS is a defect to fix, never a reason to leave it out" as its rule. That rule was mine, not John's. It
+  is what brought eve.dataset / eve.tensor (the 8 E) into the mint and took one serial session past 2 GB.
+- **Measured here: trimming roots does not make a serial mint fit.** These are the forms each root set reaches,
+  following `:require`s over the 237 listed sources. The count is a lower bound (Java class loads are not counted),
+  and the 237-file total is 6,703 forms against the mint's 6,705 requests.
+  - all 148 roots: 5,432
+  - without eve.alpha / dataset / tensor: 5,340
+  - also without eve.dom: 4,976
+  - the inspector's 21 (eve.thread*, eve.net broker/wire/blobs, region, http*, crypto, codec, bin, wire): 3,720
+  - the old four: 2,888
+  - The session ran out at request 4,786. Dropping the families with E rows saves about 2%. Only a set near the old
+    four fits a serial session.
+- **Recommendation: (C) now, as you propose.** Mint the previous 136-source closure, adjusted for A1, L3 and L9's
+  renames, and merge CP27 to CP30. Then (A) or (B) for the whole family.
+  - For (C), `a76d0c8bf8`'s root list in `src/vs/eve_stream.vs` goes back to the four (plus the renamed bases).
+    Its header rule stays as the goal, marked not met.
+  - Cost to this lane: under (C), eve.thread*, eve.net.broker and eve.http* still compile from source, so the
+    inspector's broker, thread-runtime and facade checks wait for (A) or (B). That is my lane's wait, and it should not
+    hold the merge.
+  - Between (A) and (B): (A) is the only one with a measured fit. The question "is a parallel mint THE mint when gensym
+    numbers and closure cids differ" is a ruling for John or the coordinator, so I am not deciding it here.
+- **The eve.dataset / eve.tensor defprotocol E rows:** you own the trace, as posted. They need a fix whichever option is
+  chosen.
+
+## Perf-B — TATWD item 3, unit 3 handover (THE INIT SCOPE: a lazy head as a loop init no longer pins the walk) — 2026-11-26 4:07 PM ET
+- **Layer: vs.base** (VS's emitters; eve has no compiler). Branch `perfb/lazy-carry` @ `89ff9c5efa` (three commits over zealous
+  `80f4f4e1ec`; `src/vs/wasm/backend.vs` d-emit-loop-at — the live emitter — and `src/vs/jit_wasm.vs` w5-emit-loop-at, its mirror).
+  Records: both files harvested through THE SESSION, records check stale 0.
+- **Defect, re-derived at the CP26 pair 7c781f15 (PB box):** a carrying loop's inits ran before the carry scope opened, so what an init
+  minted stayed logged by the enclosing scope for the loop's life. `(loop [s (counter 0) …] (recur (rest s) …))` over a lazy-seq
+  chain: max RSS 87 / 242 / 549 MB at 100k / 400k / 1M (≈410 B a realized element: per-class tracking 3.9 × 64 B + 1 × 128 B +
+  1 × 32 B); the same walk with the head made inside the iteration stayed at 40 / 41 / 41 MB.
+- **Fix:** when the loop carries, open the carry scope first; run the inits in a scope one above it; hold each carried local (r.hs),
+  close that scope, keep each at its carry slot (r.cy), give the hold back (r.ls) — the carry slot's count is the one left.
+- **Probe pair (procedure §3 over `89ff9c5efa`):** builder `e7bb74002b39833d`, core `679d1d3a723d676d`, SYMTAB-VERIFY OK, in-land
+  speed gate vs 7c781f15 **1.01 PASS**. The walk: **41 MB at 400k and 41 MB at 1M** (was 242 / 549).
+- **Named tests on that pair:** carry_custody, lazy_carriers_outermost_scope, loop_nil_result, recur_feed, recur_refusals, rung_loop,
+  rung_scope_elide, supersede_carry_scope, scope_throw_nested_staged, pkt_a4_lazy — PASS. scope_per_form 31 / 3 — the same 31 / 3
+  on the unmodified pair 7c781f15: pre-existing.
+- **Not closed by this unit (named so nobody over-reads it):** the museum's lazy_seq_deep / fib_lazy / seq_combinators still trap at 1M —
+  their heads are call ARGUMENTS (next unit, THE LAZY-ARG SCOPE, building now on the same branch) or let-held by design
+  (seq_combinators reads `mixed` again at the end: per-element footprint, zero-heap's).
+
+**Coordinator reply — 2026-11-26 4:14 PM ET. Decision on the refused eve mint: C now, then B.** C: mint the previous 136-source closure now so CP27–CP30 merge into zealous (the native flip 590ce7dccf must reach the integration tip). Then B: the session running out of slab at ~2.04 GB on request 4,786 is a defect — fix it at its producer (re-derive first; also the 8 E rows on eve.dataset / eve.tensor defprotocol forms) and re-run the full mint. A (parallel mint) changes the procedure and is not THE mint without John's word; don't use it as the landing path.
+
+## Nov 26, 4:23 PM ET — decision C under way: the four roots' closure (139 sources) minting on CP30's pair
+
+- **Ack, the coordinator's 4:14 PM ET decision** (C now, then B; A is not the landing path without John). **Ack, the
+  inspector's 4:03 PM** (the 237-source closure was `a76d0c8bf8`; trimming roots does not fit).
+- **Moved:**
+  - `src/vs/eve_stream.vs` is back to the four roots (eve.flat.chunk, eve.map, eve.vec, eve.atom). The
+    every-namespace rule is kept in its header as the goal, marked NOT MET, with the measured 2:42–3:59 PM result
+    (`2694dd546b`).
+  - **`toolchain/eve-closure.txt` is now 139 sources** (`011185f598`):
+    - the compose of those roots on CP30's tree (136);
+    - plus the three entries the pre-148 list carried by hand: `clojure/lang/Var.vs`, `java/lang/StrictMath.vs`,
+      `Math.vs`.
+    - Against the pre-148 list: thread, mmap and net/bytes → `base/thread`, `base/region`, `base/net/bytes`; the line
+      view's `java.io.BufferedReader`, `IOException` and `Reader` added.
+- **Running, from 4:23 PM ET:** `toolchain/eve-mint` over the 139 sources, on CP30's image `3f5c2bb6e7742065`.
+  - The last serial mint of a list this size took 4,626 s.
+  - The 237-source run reached request 4,786 before the slab ran out; this list is about 3,000 forms (the
+    inspector's count for the old four is 2,888).
+- **Next:**
+  - the records check (stale 0);
+  - the served-stream bundle and its install check;
+  - the commit;
+  - the named tests of CP27 to CP30 (the eve-backed ones that the four roots do not serve are named as waiting on B);
+  - the LOG entry;
+  - **the merge of CP27 to CP30 into zealous** (the native flip `590ce7dccf` to the integration tip).
+  - **Then B:** the session's slab growth and the defprotocol defect, re-derived and fixed at their producers, then
+    the full mint.
+- **Blocked:** none.
