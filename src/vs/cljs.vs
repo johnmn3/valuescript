@@ -122,7 +122,37 @@
 ;; int-array, object-array… answer in a CLJS namespace (UP1 finish unit 7: the core's arrays are Java arrays, no vector?),
 ;; where ClojureScript's answer a JS array. MEASURED on bake 14: the suite's core_async_test.cljs (green at BASE) read
 ;; (alength (make-array 2)) as nil, so its RingBuffer's (js-mod (inc head) (alength arr)) threw NullPointerException
-(defn -js-arr? [x] (or (vector? x) (< 0 (vs.core/rt-arr-kind x))))
+;; THE GROWABLE ARRAY (operator, 2026-11-25: "Growable arrays, backed by VS vectors"; objects are backed by VS maps, as
+;; a box's :vs-props is): a JavaScript array is {:vs-type "js.Array" :vs-items (atom <vector>)} — one identity whose
+;; vector push / pop / shift / unshift / splice replace, as a JavaScript array grows in place. The core reads it as its
+;; items (seq, count, reduce, into, vec … through vs.core's " vs-jview" hook, -install-jview! below); the core's own
+;; fixed arrays (make-array, int-array …) stay arrays too, without growth. MEASURED before: borkdude/reagami 562cf3d's
+;; (.push new-children …) on a #js [] threw `Array.prototype.push changes an array's length, which this runtime's arrays
+;; cannot` — its first render stopped after clearing its root
+(defn -js-arr-box? [x] (and (map? x) (= "js.Array" (get x :vs-type)) (contains? x :vs-items)))
+(defn arr-items
+  "the elements of a JavaScript array as a vector (a growable array's current vector; a vector or a fixed array as it is)"
+  [a]
+  (if (-js-arr-box? a) (deref (get a :vs-items)) a))
+(defn arr-reset!
+  "replaces the elements of growable array `a` with vector `v`; a"
+  [a v]
+  (reset! (get a :vs-items) (vec v))
+  a)
+(defn -js-arr? [x] (or (-js-arr-box? x) (vector? x) (< 0 (vs.core/rt-arr-kind x))))
+
+(def -jview-own (atom nil))
+(defn -install-jview!
+  "makes vs.core's collection view read a growable array as its items, ahead of the hook another library set
+   (java.util.AbstractCollection's): each one wraps the hook it found. Again only when the hook is not this one"
+  []
+  (let [cur (vs.core/rt-var-find " vs-jview")]
+    (when (or (nil? (deref -jview-own)) (not (identical? cur (deref -jview-own))))
+      (let [prev cur
+            f (fn [c] (if (-js-arr-box? c) (deref (get c :vs-items)) (if (nil? prev) c (prev c))))]
+        (reset! -jview-own f)
+        (vs.core/rt-var-set! " vs-jview" f))))
+  nil)
 
 (defn error?
   "is `x` an Error in the CLJS sense: an Error box (any Error class) or an ex-info value"
@@ -239,7 +269,7 @@
   [o p]
   (cond
     (nil? o) (throw-type-error! (str "Cannot read properties of null (reading '" p "')"))
-    (and (= p "length") (or (string? o) (-js-arr? o))) (count o)
+    (and (= p "length") (or (string? o) (-js-arr? o))) (count (arr-items o))
     (box? o) (let [m (-props o)]
                (if (contains? m p) (get m p) (-class-read o p nil)))
     (-props-map? o) (let [k (keyword p)]
@@ -291,7 +321,7 @@
   [o]
   (cond (box? o) (-prop-keys o)
         (map? o) (vec (map (fn [k] (if (keyword? k) (name k) (str k))) (keys o)))
-        (-js-arr? o) (vec (map (fn [i] (str i)) (range (count o))))
+        (-js-arr? o) (vec (map (fn [i] (str i)) (range (count (arr-items o)))))
         (string? o) (vec (map (fn [i] (str i)) (range (count o))))
         :else []))
 
@@ -481,13 +511,10 @@
 
 ;; ── arrays ───────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn array-of
-  "a fresh JavaScript array holding the elements of `xs` (any seqable)"
+  "a fresh JavaScript array holding the elements of `xs` (any seqable): growable, backed by their vector"
   [xs]
-  (let [v (vec xs)
-        n (count v)
-        a (js-array-block n)]
-    (loop [i 0] (when (< i n) (aset a i (nth v i)) (recur (inc i))))
-    a))
+  (-install-jview!)
+  {:vs-type "js.Array" :vs-items (atom (vec (arr-items xs)))})
 
 (defn js-array
   ([] (array-of []))
@@ -505,12 +532,12 @@
 ;; runtime models an Array as (vector?, count, nth). make-array marks its builder a Java Object[] (UP1 finish unit 7: a
 ;; Java array is no vector?), which every Array read here tests for: MEASURED on the b11 builder, the suite's dom_test.cljs
 ;; (.-length (.-attributes btn)) answered nil and its replicant_test.cljs failed 13 (both green at BASE)
-(defn js-array-block [n] (vs.core/rt-arr-kind! (make-array n) 0))
+(defn js-array-block [n] (array-of (vec (repeat n nil))))
 
 (defn -index? [k] (and (number? k) (>= k 0)))
 
 (defn -aget1 [o k]
-  (cond (and (-js-arr? o) (-index? k)) (if (< k (count o)) (nth o k) nil)
+  (cond (and (-js-arr? o) (-index? k)) (let [v (arr-items o)] (if (< k (count v)) (nth v k) nil))
         (and (string? o) (-index? k)) (if (< k (count o)) (subs o k (inc k)) nil)
         (nil? o) (throw-type-error! (str "Cannot read properties of null (reading '" k "')"))
         :else (get-prop o (if (string? k) k (str k)))))
@@ -523,7 +550,11 @@
   ([o k1 k2 k3 k4 & more] (reduce (fn [x k] (-aget1 x k)) (-aget1 (-aget1 (-aget1 (-aget1 o k1) k2) k3) k4) more)))
 
 (defn -aset1 [o k v]
-  (cond (and (-js-arr? o) (-index? k))
+  (cond (and (-js-arr-box? o) (-index? k))   ;; a growable array: past its end it grows, the gap undefined (nil)
+        (do (swap! (get o :vs-items)
+                   (fn [xs] (if (< k (count xs)) (assoc xs k v) (conj (into xs (repeat (- k (count xs)) nil)) v))))
+            v)
+        (and (-js-arr? o) (-index? k))
         (if (< k (count o))
           (do (aset o k v) v)
           (throw-type-error! (str "Cannot grow an array past its length (" (count o) ") on this runtime: index " k)))
@@ -535,7 +566,7 @@
   ([o k1 k2 v] (-aset1 (-aget1 o k1) k2 v))
   ([o k1 k2 k3 v] (-aset1 (-aget1 (-aget1 o k1) k2) k3 v)))
 
-(defn js-alength [o] (if (or (-js-arr? o) (string? o)) (count o) (get-prop o "length")))
+(defn js-alength [o] (if (or (-js-arr? o) (string? o)) (count (arr-items o)) (get-prop o "length")))
 
 ;; ── objects ──────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn -key-name [k] (cond (keyword? k) (name k) (string? k) k :else (str k)))
@@ -573,7 +604,7 @@
     (map? x) (if (string? (get x :vs-type))
                x
                (make-object (vec (map (fn [e] [(-key-name (-to-js-key (key e))) (to-js (val e))]) x))))
-    (or (-js-arr? x) (seq? x) (list? x) (set? x)) (array-of (map (fn [y] (to-js y)) x))
+    (or (-js-arr? x) (seq? x) (list? x) (set? x)) (array-of (map (fn [y] (to-js y)) (arr-items x)))
     (symbol? x) (str x)
     :else x))
 
@@ -588,7 +619,7 @@
      (and (box? x) (= (get x :vs-type) "js.Object"))
      (let [m (-props x)]
        (reduce (fn [acc k] (assoc acc (if kw? (keyword k) k) (to-clj (get m k) kw?))) {} (-prop-keys x)))
-     (-js-arr? x) (vec (map (fn [y] (to-clj y kw?)) x))
+     (-js-arr? x) (vec (map (fn [y] (to-clj y kw?)) (arr-items x)))
      :else x)))
 
 ;; ── JavaScript's conversions ─────────────────────────────────────────────────────────────────────────────────────
