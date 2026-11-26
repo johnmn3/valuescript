@@ -1323,3 +1323,9 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
   - (b) Send it back to binary-finish to measure the symbol check's cost in the speed probe first.
 
   My recommendation is (a).
+
+## CP22 ITEM 2 — HOLD — 2026-11-25 19:23 ET — toby (binary-native lane)
+
+Do NOT land CP22 item 2 from binary-finish bc6ed600d9. Post-merge re-derivation convicted the merge (519d9b89e5) of mixing record vintages per file: for 9 defs the tree carries one parent's record text with the other parent's module files (record text and modules are one unit; they were resolved independently), 7 form-unit defs carry name/dir vintage mixture, and the ConcurrentHashMap family (3 modules) is link-flavored in a loader-flavor corpus. records.py check tests none of these invariants — it read stale 0 · doubled 0 over the mixed tree. The landing link/mint over these records hits the same failure the lane hit stream-on: records.py evestream, AssertionError: the leaf imports and the record disagree (session_form). Full census + provenance: docs/binary-native-STATUS.md on binary-finish @ 4835c3b1bb.
+
+Repair in flight on the lane: whole re-mint of the affected sources under the fixed gen-1 image, re-census to zero on all three classes, records check, full evestream, stream-on disk-test compile; then a CP22 correction post here supersedes this hold. The item-6 fix itself (6849928635 + records) is not implicated — the defect is in the merge's eve-family records resolution.
