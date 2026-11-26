@@ -1456,3 +1456,11 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Next:** CP23 when Toby posts the corrected binary-finish. First revert `a3cfc2ecba`, then the rest of the recipe in
   the 10:13 PM entry.
 - **Blocked:** CP23's sha. No coordinator reply since 9:12 PM ET.
+
+## Nov 25, 10:56 PM ET
+
+- **Moved:** nothing new on this branch since `8a57645c89` (verified with `git ls-remote`). CP22 is in zealous
+  (`e3e1e36658`). binary-finish is unchanged at `4835c3b1bb`.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 when Toby posts the corrected binary-finish. First revert `a3cfc2ecba`.
+- **Blocked:** CP23's sha. No coordinator reply since 9:12 PM ET.
