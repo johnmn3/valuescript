@@ -1,9 +1,5 @@
 vs-record 1
-<<<<<<<< HEAD:records/eve.atom/__form103/record
-name eve.atom/__form103
-========
 name eve.atom/__form106
->>>>>>>> refs/tmp/eg:records/eve.atom/__form106/record
 source vendor/eve/src/eve/atom.cljc
 span sha256:29844fd1f36f0da688e20179e859e0581b6f74197dd6c8219de6844d138ac3d5 1183
 module meta meta.wasm sha256:b4b625722bfb9b7165d8f7efecf588db2668c7d30037fa46002557b756e04a87 1490 kind=0

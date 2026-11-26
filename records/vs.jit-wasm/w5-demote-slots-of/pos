@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+19 2 2 11 2 26 vs.jit-wasm/-vcount
-b0+510 2 -1 78 -1 93 vs.jit-wasm/-vnth
+b0+510 2 2 3 9 13
 b0+512 2 3 5 9 12
 b0+517 2 3 18 3 27 vs.jit-wasm/-vempty
 b0+980 2 3 5 9 12

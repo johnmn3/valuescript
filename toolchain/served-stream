@@ -154,12 +154,6 @@ def cmd_records(rroot, sdir, root, srcs=None):
             for nm, c in defs:
                 ps = ' '.join(f'p{i}' for i in range(1, c)) + (' ' if c > 1 else '') + '& r'
                 f.write(f'(defn {nm} [{ps}] nil)\n'); nforms += 1
-        # THE PROGRAM'S NAMESPACE: the shapes go in front of the program's first window, so they end where a file with
-        # no ns form begins (`user`). MEASURED before (2026-11-25, eve_disk_test on generation 2, windowed): the shapes
-        # ended in (ns eve.atom), so the clojure.test runtime in front of the test (no ns form) compiled as eve.atom —
-        # `(def -vs-test-pass (atom 0))` made an eve disk atom ('mmap-atom: unknown root value type-id 237', ptr 1) and
-        # the test's 306 `report-pass!` / `report-fail!` calls were unresolved
-        if by_ns: f.write('(ns user)\n'); nforms += 1
     open(os.path.join(sdir, 'shapes.forms'), 'w').write(f'{nforms}\n')
     # THE SESSION's input for a program that expands an eve macro: the same records as an install bundle (records.py
     # bundle, the stream's load order kept), `inst`-ed first under THE MACROS POSTURE, which runs them (boot.vs inst)
@@ -458,7 +452,6 @@ def cmd_lib_mint(sdir, pre, libbytes):
             for nm, c in defs:
                 fo.write(f'(defn {nm} [' + ' '.join(f'p{i}' for i in range(1, c + 1)) + (' ' if c else '') + '& r] nil)\n')
                 nforms += 1
-        if by_ns: fo.write('(ns user)\n'); nforms += 1   # THE PROGRAM'S NAMESPACE (the shapes writer above)
     open(os.path.join(sdir, 'shapes.forms'), 'w').write(f'{nforms}\n')
     print(f'LIB-STREAM: {sdir} · records {len(recs)} · forms {open(os.path.join(sdir, "forms")).read().strip()} · '
           f'namespaces {len(nss)} · rest shapes {sum(len(v) for v in by_ns.values())}')

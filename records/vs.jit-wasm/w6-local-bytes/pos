@@ -24,7 +24,7 @@ b0+2998 2 -15 23 -15 61 and
 b0+3021 2 -18 23 -18 41 vs.jit-wasm/ir-try-body
 b0+3031 2 -15 23 -15 61 and
 b0+3032 2 -16 23 -16 41 vs.jit-wasm/try-finally
-b0+3033 2 -7 51 -7 69 vs.jit-wasm/catch-body
+b0+3033 2 6 7 8 99
 b0+3035 2 8 9 8 98
 b0+3040 2 8 22 8 24
 b0+3042 2 8 9 8 98

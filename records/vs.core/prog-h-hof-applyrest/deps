@@ -1,7 +1,0 @@
-=
-vs.core/prog--binary--&
-vs.core/prog--distinct?--&
-vs.core/prog--format--&
-vs.core/rt-accvec
-vs.core/rt-calln
-vs.macros/defn-core

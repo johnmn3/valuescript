@@ -11,13 +11,15 @@ b0+562 2 3 5 20 24 cond
 b0+564 2 -52 44 -52 59 vs.jit-wasm/w5-emit-lng-lit
 b0+758 2 3 5 20 24 cond
 b0+759 2 6 12 6 20
-b0+769 2 -36 96 -36 111 vs.jit-wasm/w5-op
+b0+769 2 -34 5 -34 42
 b0+771 2 -51 52 -51 98
-b0+853 2 -57 64 -57 79 vs.jit-wasm/w5-op
-b0+855 2 -35 21 -35 33 vs.jit-wasm/ir-call-argc
+b0+853 2 -33 5 -33 43
+b0+855 2 6 24 6 43 vs.jit-wasm/ir-call-argc
+b0+948 2 -65 16 -65 35
+b0+1000 2 6 24 6 43 vs.jit-wasm/ir-call-argc
 b0+1016 2 -41 52 -41 98
-b0+1024 2 -57 64 -57 79 vs.jit-wasm/w5-op
-b0+1028 2 -36 96 -36 111 vs.jit-wasm/w5-op
+b0+1024 2 -33 5 -33 43
+b0+1028 2 -34 5 -34 42
 b0+1108 2 3 5 20 24 cond
 b0+1110 2 -12 97 -12 112 vs.jit-wasm/w5-op
 b0+1120 2 3 5 20 24 cond
