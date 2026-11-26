@@ -181,6 +181,40 @@ eve's `eve.bin`), and this tree already holds the answer.
 **`vs.mmap`** (12:08 PM: "not the same API as eve.region") is under the 12:10 ruling all the same. It moved to
 `vs.base.region` with `vs.region` as the facade (`14594b83a5`).
 
+**U1b — UN-WORK-AROUND THE BYTE STRINGS (John, 2026-11-26 ~12:15 PM ET, near-verbatim).** "For many, many months,
+VS has been designed around byte strings. We just flipped to binary and there will be many, many places where there
+were work arounds to deal with the byte strings that need to now be un-worked around and optimized. Finding and
+fixing all those cases must be part of your impl plan too."
+- **The workarounds' shapes**, what the old representation forced:
+  - binary held as a string, read with `.charCodeAt` / `.-length`, built with `rt-byte` / `rt-bytes`, and the
+    `vs.net.bytes` helper library (`of-ints` / `ints` conversions, `join`, `slice`, `u32le`, hex, base64);
+  - binary carried as TEXT across a boundary: base64 or hex in host frames (`:as :b64`, `body_b64`, `"b64"`, net
+    reads `:b64`), in JSON bodies, in files;
+  - wasm module bytes built as strings in the toolchain (`vs.toolchain.bytes`, `bake.vs`);
+  - eve.net's byte vectors.
+- **First measurement** (2026-11-26 12:14 PM ET; `grep -E` over those patterns, hits and files per area):
+  - toolchain 411 / 20; tests 300 / 73; vendor/eve/src 133 / 21; src/vs/net 106 / 10; src/vs/main (the front) 102 / 7;
+  - vendor/eve/apps 63 / 9; src_api 58; cst 44; inspect 38 / 3; core.vs 37; src/vs/wasm 31 / 6;
+    eve adapters 24 / 8; test-hosts 23 / 8; host.vs 17; cljs 17 + 17; jit_wasm 16; kernel 14 / 5; repl 13 / 5;
+    browser 13; analyzer 11; http 9; others under 10.
+  - `.charCodeAt` also reads real text (the reader, cst, src_api), so these counts bound the work and are not the
+    list. The classified, line-cited inventory follows, made by reading each site.
+- **The hazard to settle first:** where B1 made a string's `count` / `subs` / `nth` see UTF-16 units, any byte-string
+  code that reads bytes ≥ 0x80 through text operations is wrong, not just slow. Those sites are fixed first, each with
+  a test that holds a byte ≥ 0x80.
+- **Per site,** one of four outcomes:
+  1. becomes the binary value (`vs.bin` / the core's `binary`);
+  2. a text boundary is kept only where the channel is text by nature (a JSON frame field), named as such;
+  3. the binary crosses as bytes where the channel can carry them;
+  4. the workaround is deleted.
+  Optimizations follow the measurement: a site that copied bytes into a string to read them reads the binary in
+  place.
+- **Done:**
+  - no `vs.net.bytes` caller left, and `vs.base.net.bytes` deleted;
+  - no byte read through a text operation;
+  - every boundary that encodes bytes as text either justified in one line or converted;
+  - the tests of each moved site pass, with bytes ≥ 0x80 in their data.
+
 **Stays as it is, VS-only, no eve counterpart:**
 - the language itself: `vs.core`, the compiler, `vs.main`;
 - `vs.host` (the bridge's frames; eve.host is a different contract);
