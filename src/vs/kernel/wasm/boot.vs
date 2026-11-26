@@ -4565,7 +4565,17 @@
      ;;  (1) a DIRECT-CALL SITE when `call <a call-direct import>` follows: the const as the arm below writes it (the leaf
      ;;      noted, not as a value), then `call` and a padded five-byte placeholder, and the site's patch ($lk_dpatch);
      ;;  (2) a FNVAL NAME when `i32.const <"make-fn-value"> · call <u.d1>` follows: `i32.const <its named row>` (the leaf noted
-     ;;      for the row's by-name fallback, not as a value);
+     ;;      for the row's by-name fallback, not as a value) — but in a PROGRAM link (not a delta) a name the CORE
+     ;;      declares ($lk_core_named: its `arity` or ground row) that no program def carries as its exact text stays the
+     ;;      leaf, a value like any other (the walk below notes and flags it): `make-fn-value` answers the by-name value
+     ;;      clo0(name), which carries the name
+     ;;      `apply` dispatches on (core.vs prog-h-hof-spreadkind / applycoll: rt-clo-name) exactly as the program's own
+     ;;      value read of the name (`lookup-value`) does. THE SESSION's spread route is `(apply (make-fn-value S) <vec>)`
+     ;;      (vs.wasm.backend d-emit-spread); a named row's cid is a row number, so rt-clo-name read no name, `apply` found
+     ;;      no rule and $calln threw the arity error past eight args. MEASURED before (pair cc07b5eb5e01b715): a program
+     ;;      compiled in THE SESSION (one that defines or requires a macro) threw "Wrong number of args (10) passed to a
+     ;;      fn" for `(swap! (atom {}) assoc :a 1 :b 2 :c 3 :d 4)` and `(update {} :a f 1 … 7)`, the windowed compile's
+     ;;      spread site `swap! &10` answering both;
      ;;  (3) a CLOSURE CID when its text keys a closure row: `i32.const <the row>`.
      ;; A site whose name const is no leaf keeps the const verbatim and takes the trampoline tail's decision ($lk_dres): no
      ;; arm could match a name with no K-list entry, so its by-name call reached only the tail — never a link refusal.
@@ -4632,10 +4642,17 @@
              (wasm/when (wasm/= (wasm/i32-load (wasm/+ fmap (wasm/shl x 2))) -3)   ;; call-direct of arity 1
                (wasm/when (lk_leafp L y)
                  (wasm/when (lk_isfnval y)
-                   (wasm/drop (lk_note L kc))
-                   (wasm/set! o (put_s o (lk_rowadd L 2 kc 0)))
-                   (wasm/i32-store L q :offset 856)
-                   (wasm/return o))))))
+                   ;; a core name, in a program link, no program def's text: the leaf, a value (above). Nothing here
+                   ;; allocates: $lk_rewrite writes the body at the arena's bump unclaimed
+                   (wasm/when (wasm/if (wasm/bit-or (wasm/i32-load L :offset 676) (wasm/i32-load L :offset 624))
+                                1
+                                (wasm/if (lk_progfn L kc 1)
+                                  1
+                                  (wasm/zero? (lk_core_named L kc))))
+                     (wasm/drop (lk_note L kc))
+                     (wasm/set! o (put_s o (lk_rowadd L 2 kc 0)))
+                     (wasm/i32-store L q :offset 856)
+                     (wasm/return o)))))))
          ;; (3)
          (wasm/set! a (lk_rowfind L kc))
          (wasm/when a
@@ -18171,4 +18188,14 @@
        (wasm/when (wasm/<u (wasm/i32-load v :offset 16) 4) (wasm/return 0))
        (wasm/bit-and (wasm/= (wasm/i32-load8-u v :offset 24) 1)
          (wasm/bit-and (wasm/= (wasm/i32-load8-u v :offset 25) 118) (wasm/= (wasm/i32-load8-u v :offset 26) 97))))
+     ;; does the core name leaf $k's text — its declared arity set (an `arity` row, core.vs `;;@arity`: Clojure's own
+     ;; arities of the name) or a ground row (S, any n)? $lk_dsite rule (2)'s test for a core fn value by name, so it
+     ;; allocates nothing ($lk_core_serves's member probes mangle into the arena, where $lk_rewrite is writing the body:
+     ;; MEASURED on the first probe of this rule, a session program's linked form1 did not validate, "function
+     ;; references required for index reference types") — appended after every function the module had, so no function
+     ;; index moves
+     (wasm/defn- lk_core_named {:raw-memory true} [L k]
+       (wasm/when (wasm/>=u (wasm/i32-load k :offset 16) 1000) (wasm/return 0))
+       (wasm/when (st_find L (wasm/+ k 24) (wasm/i32-load k :offset 16) 8 -1) (wasm/return 1))
+       (wasm/not= (st_find L (wasm/+ k 24) (wasm/i32-load k :offset 16) 4 -1) 0))
      ))
