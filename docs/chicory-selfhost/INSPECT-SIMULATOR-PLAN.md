@@ -111,6 +111,52 @@ on VS is a defect to fix and land, not a reason to drop it. Done: the stream's `
 Done per row: the face's own tests (ported eve tests where eve has them), every caller of the retired duplicate moved,
 the duplicate deleted, `scripts/check-wasm-ratchet` and `check-js` green.
 
+*U1's layering (John, 2026-11-26 ~11:55 AM ET, near-verbatim: "The base thread api needs to be hidden behind
+vs.base.thread, etc. Then vs.thread should be the public api. And it should provide everything the old one did. Users
+should not have to know about the base impls. That goes for all eve features in VS. The apis that eve sits on, if they
+re-expose the same apis, they need to hide their base impls behind a base ns, then have the eve impls live on those,
+and then have the public impls sit in the one-true-place that users know as the api.")* Three layers: **`vs.base.X`**
+(the VS substrate an eve adapter is built on) ← **eve's adapter and eve's portable namespace** ← **`vs.X`**, the one
+public API: eve's implementation, plus whatever the old `vs.X` offered that eve does not. Enumerated by measurement
+(2026-11-26 11:58 AM ET: each adapter under `vendor/eve/adapters/*/vs`, its `:require`s and fully qualified `vs.*` calls;
+then every `vs.*` namespace against eve's 148 roots by feature):
+
+| # | VS namespace today | what eve builds on it (adapter) | the public API it must become | base |
+|---|---|---|---|---|
+| A1 | `vs.thread` (the mesh) | `eve.thread-host`, `eve.process`, `eve.host` | `vs.thread` = eve.thread + every old `vs.thread` name | `vs.base.thread` — kernel and core bind its names (`mesh.vs` exports `mesh:vs.thread/…`, boot's `lk_mesh_keep`, core's `"vs.thread/pool-config"`): a landing |
+| A2 | `vs.net.bytes` | `eve.crypto` | `vs.net.bytes` = eve.net.bytes + the old names | `vs.base.bytes` |
+| A3 | `vs.mmap` | `eve.region` | `vs.mmap` = eve.region (eve.read-region) + the old names | `vs.base.mmap` |
+| A4 | `vs.http.server` | `eve.http-server` | `vs.http.server` = eve.http-server + the old names | `vs.base.http.server` (and `vs.http.net`, the net-family server it sits beside) |
+
+Bases eve builds on that eve does NOT re-expose under the same API (they stay where they are): `vs.core` (the
+language), `vs.host` (the bridge's frames: `eve.http`, `eve.dom.vs-host`; eve.host is a different API, the host
+contract, and is no face of it), `vs.cljs` (`eve.dom.vs-host`), `vs.interop` (`eve.types`).
+
+VS public namespaces that duplicate an eve feature with no base role. VS's own implementation is retired and the
+name becomes eve's face, keeping its old names:
+
+| # | VS today | eve | note |
+|---|---|---|---|
+| B1 | `vs.fetch` (over vs.host) | `eve.http` (client) | eve.http's adapter sits on vs.host directly |
+| B2 | `vs.crypto` | `eve.crypto` | |
+| B3 | `vs.tier` | `eve.net.pages` | |
+| B4 | `vs.net.snapshot` | `eve.net.snapshot` | |
+| B5 | `vs.net.graft` | `eve.net.graft` | |
+| B6 | `vs.net.blob-io`, `vs.net.walk` | `eve.net.blobs` | one public name, `vs.net.blobs` (its face is written) |
+| B7 | `vs.net.blob-crypto` | `eve.net.crypto` | |
+| B8 | `vs.net.coordinator` | `eve.net.wire` | one public name, `vs.net.wire` (its face is written) |
+| B9 | `vs.net.remote-atom` | `eve.net.atom` | deleted; the program API is `vs.atom/at` + the core's `@`/`swap!` (U2) |
+| B10 | `vs.eve-disk` | `eve.atom` (disk atoms) | `vs.atom` |
+| B11 | `vs.net.eve-wire` | `eve.wire` / `eve.codec` | |
+| — | `vs.dom` | `eve.dom` | already this shape (eve.dom is the impl; vs.dom the API) |
+
+Kept, no eve counterpart: `vs.net.s3-sign` (SigV4; eve's presign is HMAC), `vs.merkle`, `vs.meter`, `vs.memstat`,
+`vs.watcher`, `vs.nexus`, `vs.http.router`, `vs.http.url`, `vs.cf.*`. eve features with no `vs.*` name yet get one
+where a program names them (`vs.atom`, `vs.thread.*`, `vs.net.*` are written; eve.stm, eve.sorted, eve.flat.*,
+eve.dataset.*, eve.alpha.*, eve.edn, eve.digest … follow the same rule). The faces written today under other names fold
+into this: `vs.thread.api` becomes `vs.thread` itself (A1); `vs.thread.pool`, `.server`, `.net`, `.domain` and `.probe`
+are its sub-namespaces, as eve.thread's are.
+
 **U2 — the atom on the broker.** An ordinary atom whose root lives at a broker: core `@` and `swap!` on it go deref
 root → `f` on the peer's slab → new blocks to the store → CAS the root (409 backs off and retries), the network tier
 faulting missing pages in (`vs.tier/install!` over the blob broker). Its reference travels as data (broker
