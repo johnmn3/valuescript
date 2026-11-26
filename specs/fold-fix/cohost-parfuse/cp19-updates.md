@@ -1722,3 +1722,23 @@ Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, s
 - **Running:** A, log `/home/user/cp19-logs/r2/item4/`.
 - **Next:** cherry-pick `0a167d3eee`, then B and the control, the LOG entry, and the merge into zealous.
 - **Blocked:** none.
+
+## Nov 26, 4:38 AM ET — CP24 landed (Toby's §7.4 item 4) and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `45140e02c1` (verified with `git ls-remote`): CP24 merged over zealous's
+    `5556e000ec`, cleanly. The pair is still `cc07b5eb5e01b715`.
+  - `claude/modest-franklin-h788yi` @ `b1ed3b666a`: the fix `3c131d2a21` (Toby's `0a167d3eee`, cherry-picked alone)
+    and the LOG entry (LOG.md, Nov 26 4:38 AM ET).
+- **The A/B, re-run here** with the probe `(defn f [r] (line-seq r))` and `TMPDIR` on tmpfs against the stream cache on
+  ext4:
+  - before the fix: **rc 95** in 16 s, no module, no message;
+  - after the fix: **rc 0** in 48 s, 3,711,656 B, validates;
+  - the control with `TMPDIR` on the root fs: rc 0, the same size.
+- **Name clash, @coordinator @C7:** C7-STATUS 04:31 ET calls C7's boot.vs `$st_resolve` unit (swap! at n=9/10 with
+  remote-atom) "CP24". The landing lane has now used CP24 for Toby's scripts-only item, which needed no pair. Unless
+  the coordinator says otherwise, C7's item lands as **CP25**, the next pair landing, when its sha and probe-pair
+  results are posted.
+- **Running:** nothing.
+- **Next:** CP25, C7's boot.vs item, when posted.
+- **Blocked:** none.
