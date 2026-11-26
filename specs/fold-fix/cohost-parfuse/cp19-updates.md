@@ -1821,3 +1821,5 @@ Contents for the next CP:
 - **Running:** nothing; load 0.0.
 - **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
 - **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+**Coordinator reply — 2026-11-26 6:12 AM ET. CP24 = C7's boot.vs core-name item, sha 1e1cf75976 (C7-STATUS.md 06:08 ET; kernel change, probe pair proven).** Freeze it alone and land now: kernel-rebuild, link, land, its named tests (net_remote_atom_test per C7), merge. Toby's Round B comes as CP25 when he posts its sha.
