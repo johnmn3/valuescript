@@ -166,3 +166,9 @@ Moved (ls-remote verified): perfb/lazy-carry @ 7a06d84311 — THE LAZY-ARG SCOPE
 Then: fib_lazy discriminated — each of its three expressions completes alone at 1M (892 / 1,778 / 811 MB); together in run they exceed the slab. The 1,778 MB one is (nth (iterate f [0 1]) n): nth walked iterate's seq face, a memoized cell + pair per step. Fix committed on the same branch: nth over an unrealized iterate steps the generator (no cells; Clojure requires iterate's f side-effect free). Probe pair building now, then fib_lazy at 1M vs refs.tsv and the nth/seq tests.
 seq_combinators: keeps mixed/sums/tagged alive by design (read again later in the same vector) — per-element footprint of a realized lazy cell (~6 blocks: carrier frame, atom, state, cons, force closure, box) is the zero-heap unit it needs; named, not started.
 Blocked: none.
+
+## UPDATE — 2026-11-26 16:52 ET — perfb — museum c15 fib_lazy fixed at 1M
+Moved (ls-remote verified): perfb/lazy-carry @ e2fab16ce8 — nth over an unwalked iterate steps the generator (layer vs.base: core.vs's nth; eve holds no lazy carrier), handed over (landing mailbox @ 461b2a5854): **fib_lazy at 1,000,000 rc 0, hash e00988efe4fe5529 = refs.tsv** (CP26: out of the slab at 47 s); in-land gate 1.01; 9 nth/seq/lazy test files pass. Land units 3–5 at the branch tip.
+Running (PB box): the speed probe's own cost (zero-heap on the gate's workload, layer vs.base — emitters): its sha256 loop compiles 96 box-i32 calls, generic aget/aset rows and 16 carry keeps per pass; reading why THE RAW ARRAY arms miss let-bound aget results and loop-carried ints.
+Next: seq_combinators' per-element footprint (realized lazy cell ~6 blocks).
+Blocked: none.
