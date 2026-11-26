@@ -179,3 +179,9 @@ Probe pair c77af542f41826bc (PB box, in-land): **SPEED-GATE 2.55 s vs 7c781f15 3
 Running: probe output hash check, 16 named test files (arrays, loops, recur, bit ops, scopes).
 Next: handover; then the probe's remaining allocations — (aget k-table t) through a var and the let-bound x/y reads in the schedule loop.
 Blocked: none.
+
+## UPDATE — 2026-11-26 17:28 ET — perfb — speed gate 0.63
+Moved (ls-remote verified): perfb/int-door @ 6e5f75ce7a — on top of THE INT LOOP DOOR (handed over 17:1x, landing mailbox @ 893159169f, gate 0.69): THE VAR ARRAY READ ((aget V i) of a var's array read raw as a bit / arithmetic operand) and THE BIT LET (a let-bound raw aget read only by two-operand bit ops bound as its ToInt32 — exact: that unbox is total and a function of the value). Layer vs.base (emitters). Records stale 0. Probe pair 79ef24f4: **SPEED-GATE 2.36 s vs 7c781f15 3.76 s = 0.63**; probe output = sha256sum 3/3; warm 1,551 / 1,559 ms (CP26-compiled ~2.9 s, door-only 2.0 s). New tests bit_let (13) and var_array_read (10) — JVM Clojure 0 failures, PASS on the pair.
+Found by profile of that pair: the round-constant read still took the row — the compression counter t is an f64 ((+ t 1) widens), which the var arm refused. Fix written (accept an f64 local index; THE RAW READ's tests already take it), JVM rows added.
+Running: pair-2 named tests; then harvest + probe pair 3 (the f64-index fix), then one handover of all three.
+Blocked: none.
