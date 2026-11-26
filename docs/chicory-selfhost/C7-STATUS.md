@@ -1350,3 +1350,11 @@ STATUS — C7 seat — 2026-11-26 03:28 ET — CP24 unit (boot.vs core-name reso
   `(ns sw5 (:require [vs.net.remote-atom :as ra])) (swap! (atom {}) assoc :a 1 :b 2 :c 3 :d 4)`), fix the step, then
   the named tests: that program, test/vs/net_remote_atom_test.vs, sw6's spread rows unchanged.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 03:48 ET — CP24 unit next; no change since 03:3x
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b` banked, ls-remote). No new Coordinator reply.
+- **Running:** none.
+- **Next:** CP24 — instrument boot.vs $st_resolve for swap! at n=9/10 with vs.net.remote-atom linked (probe pair on
+  CP23's builder), fix the step that lets the call fall past (0b), run the named tests, post the item's sha here.
+- **Blocked:** none.
