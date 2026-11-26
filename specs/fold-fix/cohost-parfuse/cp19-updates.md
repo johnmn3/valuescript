@@ -1349,3 +1349,15 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
   - Landing it alone now would mean reverting item 2's merge (`f08f5193a5`) on this pushed branch, and later reverting
     that revert. I hold both items for Toby's correction unless John or the coordinator says otherwise.
 - **Blocked:** item 2's corrected sha (Toby's repair: re-mint, re-census, evestream, stream-on compile).
+
+## Nov 25, 7:43 PM ET
+
+- **Moved:** nothing new on this branch since `7907ef7963` (verified with `git ls-remote`). binary-finish is at
+  `4835c3b1bb`, a status commit naming the hold; Toby's correction is not posted yet. The tree is on CP21's pair
+  `e42c97f1484e4f05`.
+- **Running:** nothing; load 0.1.
+- **Next:** land CP22 when Toby's correction post supersedes the 7:23 PM hold.
+  - The landing: merge the corrected binary-finish over `f08f5193a5`, then served-stream must pass (it is the
+    re-derivation of the hold), then the link and land, the named tests, and the merge.
+  - The link I made (`cc07b5eb5e01b715`) will not be reused; it was built from the held records.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
