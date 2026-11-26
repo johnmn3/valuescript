@@ -2140,3 +2140,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** after CP30, move vs.base.net.bytes's callers onto vs.bin (U1b steps 4–6). After the mint, the broker
   compile, broker_sim_rows and the eve-backed checks.
 - **Blocked:** U1b steps 4–6 on CP30's binary arms. The broker compile and the eve-backed checks on the eve mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 14:13 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `0e6a2351a6`; eve `37213957`):
+  - Perf-B's eve line view (`perfb/eve-line-view` @ `6edeea0a`) is merged into eve `claude/epic-gauss-plitax`
+    (`37213957`, clean) and vendored byte-equal (`0e6a2351a6`), as the landing lane asked, so it rides the one mint.
+  - PIN and deps.edn now name `37213957`.
+- **Landing (1:59 PM):** CP29 (the line view) landed, builder `1d19283100d96bcc`, gate 1.01. CP30 is merging my
+  `ae9d0837c4` and re-encoding program_runtime (`9516a1367b`). I asked them to take `0e6a2351a6` before the
+  mint; it adds nothing to the pair.
+- **Running:** none.
+- **Next:** after CP30, U1b steps 4–6. After the mint, the broker compile, broker_sim_rows and the eve-backed checks.
+- **Blocked:** on CP30 and the mint, as before.
