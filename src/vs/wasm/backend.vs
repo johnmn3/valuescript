@@ -2566,9 +2566,17 @@
   (rt-pos-link (d-emit-tail-node cx node env rmt lbl slots) node))
 
 (defn d-emit-call
-  "w5-emit-call: the callee's core name and the call arms' chain"
+  "w5-emit-call: the callee's core name and the call arms' chain — a core lazy constructor with a call among its arguments
+   inside a scope of its own (jw/w5-lazy-arg-scope?, THE LAZY-ARG SCOPE), its answer passing through the close"
   [cx node env]
-  (d-emit-call-cmp cx node env (jw/call-core-name node) (jw/-wcnm node)))
+  (let [mb (cx-mb cx)]
+    (if (jw/w5-lazy-arg-scope? mb node env)
+      (let [d (jw/w5-sc-depth env)
+            r (d-emit-call-cmp cx node (jw/w5-sc-open-env env) (jw/call-core-name node) (jw/-wcnm node))]
+        (cu/pair (cu/dsl-list3 'wasm/do (d-sc-open cx env (+ (jw/w5-sc-base mb env) d) nil)
+                               (d-sc-close-all cx env (+ d 1) d (cu/pair-form r) (cu/pair-mt r)))
+                 (cu/pair-mt r)))
+      (d-emit-call-cmp cx node env (jw/call-core-name node) (jw/-wcnm node)))))
 
 ;; ══ REGION the call arms (the w5-emit-call chain, then w5-emit-uni-call; skeletons by toolchain/dsl-skeleton.py,
 ;;    each arm a named gap until ported) ═══════════════════════════════════════════════════════════════════════════

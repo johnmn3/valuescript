@@ -28,8 +28,7 @@ b0+3001 2 7 63 7 78 vs.jit-wasm/-vconj
 b0+3998 2 7 34 7 82
 b0+4036 2 7 15 7 83
 b0+4037 2 2 3 29 70
-b0+4040 2 21 22 21 39 vs.jit-wasm/-vconj
-b0+5043 2 21 14 21 45 vs.jit-wasm/-vconj
+b0+4040 2 21 14 21 45 vs.jit-wasm/-vconj
 b0+6042 2 21 5 29 69
 b0+6045 2 22 14 22 72
 b0+6135 2 22 40 22 56 vs.jit-wasm/-vconj

@@ -11332,6 +11332,25 @@
                          mm
                          (let [q (w5-sc-need (ir-nth c j))] (recur (inc j) (if (> q mm) q mm)))))]
               (recur (inc i) m2))))))))
+;; THE LAZY-ARG SCOPE (perf-B 2026-11-26): a call of a core lazy constructor with a call among its arguments runs in a
+;; scope of its own, closed when the constructor returns with its answer passing through (kept into the parent). The lazy
+;; seq it answers holds what it needs (its thunk's captures are counted); what the argument calls minted and nothing holds
+;; is freed at that close, instead of staying logged in the enclosing fn body's or iteration's scope (L24 R6: lets open no
+;; scope) for that scope's whole life. MEASURED before (CP26 pair 7c781f15, PB box): (reduce + (map f (partition 3 1
+;; (take n (interleave (range) (cycle [7 11 13])))))) held max RSS 348 / 871 MB at 100k / 400k — every head of the chain
+;; logged in the enclosing scope, every realized cell behind it — and trapped out of the slab at 1M (museum c22's
+;; lazy_seq_deep). Only this shape opens: a constructor whose arguments are all locals or literals has nothing to free.
+(defn w5-lazy-ctor-name? [nm]
+  (or (= nm "take") (= nm "drop") (= nm "map") (= nm "filter") (= nm "remove") (= nm "keep") (= nm "partition")
+      (= nm "partition-all") (= nm "partition-by") (= nm "interleave") (= nm "concat") (= nm "take-while")
+      (= nm "drop-while") (= nm "mapcat") (= nm "take-nth") (= nm "map-indexed") (= nm "keep-indexed") (= nm "distinct")
+      (= nm "dedupe") (= nm "reductions") (= nm "interpose")))
+(defn w5-lazy-arg-call? [node]
+  (and (= (ir-type-key node) 0x4e43414c)
+       (w5-lazy-ctor-name? (call-core-name node))
+       (let [n (ir-call-argc node)]
+         (loop [i 0] (if (< i n) (if (= (ir-type-key (call-arg node i)) 0x4e43414c) true (recur (inc i))) false)))))
+(defn w5-lazy-arg-scope? [mb node env] (and (w5-lazy-arg-call? node) (w5-sc-room? mb env)))
 (defn w5-sc-need [node]
   (if (nil? node)
     0
@@ -11345,6 +11364,7 @@
         (+ (if (= tk 0x4e4c5020) 2 1) (let [nb (nbinds node)]   ;; L24 K7: a loop takes two levels (its carry scope, its iteration's)
                (loop [i 0 m (w5-sc-need (ir-body node))]
                  (if (< i nb) (recur (inc i) (let [q (w5-sc-need (bind-init node i))] (if (> q m) q m))) m))))
+        (w5-lazy-arg-call? node) (+ 1 (w5-sc-need-kids node tk))   ;; THE LAZY-ARG SCOPE: one level over its arguments
         :else (w5-sc-need-kids node tk)))))
 
 (defn w5-emit-let-value [mb node env] (w5-emit-let-at mb node env false))
