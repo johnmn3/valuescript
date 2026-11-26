@@ -925,3 +925,13 @@ Moved: binary-finish moved 8f784aafe0b4 -> 208c6d26ee37 (verified with git ls-re
 Running: nothing banked as running in bn.status.md after the sub-census.
 Next: (1) record-as-offsets parse prototype for read-record, measured against 17,555 ms with identical outputs; (2) the kernel bulk-fill row for the walk stays a probe-pair candidate for stream 1 (modeled walk ~16 s -> ~3.5 s if the fill were free).
 Blocked: bar (ii) stands at 6.3x this window (re-derived) against the within-2x bar.
+## UPDATE — 2026-11-26 08:01 ET — toby
+Moved: no branch moved — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state a3bf0bc772, binary-finish 208c6d26ee37); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER; no new coordinator reply since the 5:12 AM ET reply quoted in the 05:21 update. No new landing since the 07:21 update. Local load1 3.61 at first check, 6.33 at re-check.
+Running: nothing banked as running on the perf lanes at this run's check; keyed-state seat 5 closed its four items, main-perf queue complete, par, fast-lines and zero-heap verdicts banked.
+Next: keyed-state steps (1)–(3) go to the landing lane as one package; the step-(4) extension is dispatch-ready as its own step; then the fast-lines hunt on main-perf.
+Blocked: none named on the perf lanes; item 2's Long/class-for CP21-vintage conviction stands for stream 1 via the coordinator.
+## Binary-native
+Moved: binary-finish unchanged at 208c6d26ee37 (verified with git ls-remote this run); no landing since the 07:21 update — the cur/parse sub-census stands as the last banked work (record-digest-all 10,901 ms, raw sha 2,334 ms of it; read-record-all 17,555 ms, about the parse phase median).
+Running: nothing banked as running in bn.status.md after the sub-census.
+Next: (1) record-as-offsets parse prototype for read-record, measured against 17,555 ms with identical outputs; (2) the kernel bulk-fill row for the walk stays a probe-pair candidate for stream 1 (modeled walk ~16 s -> ~3.5 s if the fill were free).
+Blocked: bar (ii) stands at 6.3x this window (re-derived) against the within-2x bar.
