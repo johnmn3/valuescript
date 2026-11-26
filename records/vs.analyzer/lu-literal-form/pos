@@ -1,43 +1,36 @@
 == fn
 vs-pos 1 relative
 b0+19 2 2 7 2 26 vs.analyzer/lu-live-lit?
-b0+104 2 -75 55 -75 64 vs.analyzer/lu-hn
-b0+119 2 2 7 2 26 vs.analyzer/lu-live-lit?
-b0+623 2 -105 3 -55 94 vs.analyzer/lu-sup-op?
-b0+635 2 2 7 2 26 vs.analyzer/lu-live-lit?
+b0+607 2 -76 59 -76 79
+b0+609 2 2 7 2 26 vs.analyzer/lu-live-lit?
+b0+660 2 -76 53 -76 80
+b0+665 2 2 7 2 26 vs.analyzer/lu-live-lit?
 b0+677 2 2 3 6 9
-b0+679 2 3 13 3 30
-b0+735 2 -41 33 -41 110
-b0+740 2 3 13 3 30
-b0+749 2 -41 62 -41 87
-b0+754 2 3 13 3 30
-b0+762 2 3 5 5 108
-b0+764 2 -102 5 -55 93
-b0+769 2 4 53 4 92
-b0+792 2 -41 65 -41 78
-b0+817 2 -39 22 -37 50
-b0+829 2 -41 65 -41 78
-b0+843 2 4 53 4 92
+b0+679 2 -26 58 -26 65
+b0+691 2 -75 94 -75 103 vs.analyzer/lu-hn
+b0+699 2 -26 58 -26 65
+b0+735 2 -76 81 -76 108
+b0+740 2 -26 58 -26 65
+b0+762 2 -4 5 -4 79
+b0+764 2 4 53 4 92
 b0+854 2 4 33 4 103
 b0+860 2 4 18 5 106 vs.analyzer/accumulator-2
 b0+862 2 5 37 5 44
-b0+882 2 -102 21 -102 120
-b0+895 2 5 37 5 44
+b0+937 2 -75 34 -75 106
+b0+949 2 5 37 5 44
 b0+954 2 5 33 5 105
 b0+961 2 5 75 5 93
-b0+965 2 5 62 5 103 vs.analyzer/mx-acc-onto
-b0+972 2 -76 81 -76 108
-b0+976 2 -75 34 -75 106
-b0+980 2 5 62 5 103 vs.analyzer/mx-acc-onto
-b0+1047 2 -75 44 -75 66
-b0+1056 2 5 62 5 103 vs.analyzer/mx-acc-onto
-b0+1097 2 -87 84 -87 98
-b0+1106 2 5 62 5 103 vs.analyzer/mx-acc-onto
+b0+965 2 -71 72 -71 95 vs.analyzer/lu-x?
+b0+967 2 5 62 5 103 vs.analyzer/mx-acc-onto
+b0+1035 2 -19 129 -19 136
+b0+1039 2 5 62 5 103 vs.analyzer/mx-acc-onto
+b0+1079 2 -19 124 -19 137
+b0+1083 2 5 62 5 103 vs.analyzer/mx-acc-onto
+b0+1116 2 -30 9 -30 42
+b0+1122 2 5 62 5 103 vs.analyzer/mx-acc-onto
 b0+1128 2 5 49 5 104
 b0+1132 2 5 33 5 105
 b0+1133 2 4 18 5 106 vs.analyzer/accumulator-2
-b0+1135 2 -102 45 -102 52
-b0+1145 2 4 18 5 106 vs.analyzer/accumulator-2
 b0+1151 2 4 7 5 107
 b0+1155 2 2 3 6 9
 b0+1161 0 0 0 0 0

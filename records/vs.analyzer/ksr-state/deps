@@ -34,6 +34,7 @@ vs.analyzer/ksr-state-seq
 vs.analyzer/ksr-state-step
 vs.analyzer/ksr-sym-named?
 vs.analyzer/ksr-val
+vs.analyzer/ksr-val-seq
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/mx=

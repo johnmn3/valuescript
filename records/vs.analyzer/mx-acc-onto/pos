@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 3 3 74
-b0+15 2 -58 37 -57 69 vs.analyzer/__vs-jsConcat
-b0+25 2 2 3 3 74
 b0+92 2 3 9 3 17
 b0+131 2 3 5 3 73
 b0+133 2 3 25 3 32

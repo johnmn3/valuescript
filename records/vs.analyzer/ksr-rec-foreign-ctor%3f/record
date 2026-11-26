@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ksr-rec-foreign-ctor?
+source src/vs/analyzer.vs
+span sha256:06af899a72509c2ca56fde4456e72bdddd5153a199c4833a8875013fa169b04b 823
+module fn fn.wasm sha256:1cdc961268eaf3294e8c0f10ecda95dbdca14d4bca95d2addcf3a674a2140660 2553 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "quote"
+leaf fn 4 "values-equal"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "vs.analyzer/ksr-rec-foreign-ctor?"
+leaf fn 7 "vs.analyzer/form-set?"
+layout value
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ksr-state
 source src/vs/analyzer.vs
-span sha256:6c833a274e25c9c2a9a04d5bfb47d6d428bde7185b144c4961f10433076c7eb4 13525
-module fn fn.wasm sha256:2e31170e27c213df8d29f96fe4980bf5df03906f752a0e3f77509e2c8da183b2 24087 kind=1
+span sha256:ee32511ef01956648678729f217345ea1be1f8a54b8fa7a3f1fc89def5e4d73c 14260
+module fn fn.wasm sha256:5dffcced6c8060cffa9fa4f38b793de449a4da136ed32d310bab4baa188d8c28 27003 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.analyzer/accumulator-2"
@@ -46,5 +46,6 @@ leaf fn 39 "vs.analyzer/accumulator-3"
 leaf fn 40 "do"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-sym-named?
+inline vs.analyzer/ksr-val-seq
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

@@ -17,6 +17,7 @@ vs.analyzer/auto-walk-busy
 vs.analyzer/f1-acc-from
 vs.analyzer/ksr-def-entry
 vs.analyzer/ksr-defs
+vs.analyzer/ksr-note-record!
 vs.analyzer/ksr-qname
 vs.analyzer/make-vector
 vs.analyzer/mx=

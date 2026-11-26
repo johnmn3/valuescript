@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer/dots-only?
 source src/vs/analyzer.vs
 span sha256:82ab678a535d470d928a567c680fff3853b239c918be4f20a8b427275c5adc6b 142
-module fn fn.wasm sha256:a92931244d356e6da1b3ea450c043a3622ee958bbdb9b05c4015e20e16e10d2e 611 kind=1
-leaf fn 0 "charCodeAt"
-leaf fn 1 "values-equal"
+module fn fn.wasm sha256:2f4bcb8e60e5c3390d6da764e4ad8511a8a0dc67b1a448fab19dba46491cba3c 645 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "charCodeAt"
+leaf fn 2 "values-equal"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

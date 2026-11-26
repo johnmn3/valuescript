@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-held-index
 source src/vs/analyzer.vs
 span sha256:e6f207242423bed86897bbd38e82c7267e1b4fa413eeea14656d012c62bd9182 585
-module fn fn.wasm sha256:92c19a3829393b42ea4307d747cd1284330851234df061ad7622e81e7c871dad 2142 kind=1
+module fn fn.wasm sha256:5b6a4106d9f82c47ec97a101c4d440072521c92762b12588938dfdfc36f7a28a 2138 kind=1
 leaf fn 0 "vs.analyzer/rd-walk-held"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -26,4 +26,4 @@ leaf fn 19 "VS_ROW_TRACE "
 leaf fn 20 "println"
 inline vs.analyzer/rd-trace!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

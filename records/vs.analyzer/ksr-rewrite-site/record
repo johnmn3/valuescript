@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ksr-rewrite-site
 source src/vs/analyzer.vs
-span sha256:d43d257c5f0144b335a77e73b6328dc3d4b77e06e0e294b41296272d85eeaeab 6357
-module fn fn.wasm sha256:58d067618645f6eb059eecb281cced3d21da39749cef511e8016640f0e3e2c96 16421 kind=1
+span sha256:655c023b61c2d692f88fa6f9f7ec306927d63cd5863e0b59fdd1314711b5d4ee 6381
+module fn fn.wasm sha256:89e86229e74189779f4b07776896f42991367c1e6f23a74f458f42dcbb3578fa 16429 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "values-equal"
@@ -51,4 +51,4 @@ inline vs.analyzer/ksr-slots-dup?
 inline vs.analyzer/ksr-vec-has-sym?
 inline vs.analyzer/ksr-vec-push
 layout value
-minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a cutoff=a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

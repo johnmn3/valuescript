@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-build-macro-fn
 source src/vs/analyzer.vs
 span sha256:fae4f8a64b12479a5af4dcc4ad59c361836f568e614436ea164f3d9aa0fa2cd9 2586
-module fn fn.wasm sha256:38558d61a392ab1173cd1a0e06862f0f90646418ea83111b8eb7ea1a254a3e32 2965 kind=1
+module fn fn.wasm sha256:a3d27cbd6ebc17b20fd51df9e119695c2721aad0e23a59ce25d2dec35bc18aca 2957 kind=1
 module clo-0eb5a0cacc998e53 clo-0eb5a0cacc998e53.wasm sha256:0f64c67410773701af2d133ff6954aa24483f509243cece101fe2747db52adda 1831 kind=1 cid=clo-0eb5a0cacc998e53 capc=1 argc=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
@@ -33,4 +33,4 @@ leaf clo-0eb5a0cacc998e53 10 "values-equal"
 leaf clo-0eb5a0cacc998e53 11 "vs.analyzer/expand-with-shape"
 inline vs.analyzer/accumulator-from-args
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/ksr-rewrite-loop-site
 source src/vs/analyzer.vs
-span sha256:f8ff2a3ad7de2a5a6d09f0056afe288776ad007d1d1d534bbadd2ffaae3d9bb0 12051
-module fn fn.wasm sha256:cf7c5d33f7d590fe20b5bce28de7bcfb49442e9352a9bb0c2f8d01a103e16862 31374 kind=1
+span sha256:f3bf1d91ad1f4fdb0cbdb3da4f7260e3032389ba5ee0fd3038ada365de255e50 12075
+module fn fn.wasm sha256:de30a696d64bbe5d4f264bd05282e2b4942020fa8a772ebc40a83257605abfe9 31382 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
@@ -48,4 +48,4 @@ inline vs.analyzer/ksr-slot-idx
 inline vs.analyzer/ksr-slots-dup?
 inline vs.analyzer/ksr-vec-has-sym?
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

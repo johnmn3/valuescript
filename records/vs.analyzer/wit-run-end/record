@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer/wit-run-end
 source src/vs/analyzer.vs
 span sha256:daa2f81846ff74f9bff0c42c478e806be10615bd94cac7080bc9dfd3afd803ac 236
-module fn fn.wasm sha256:a1736ac6a5dbcb9e5aa1b597333c328277fffc46622568fd9a4dc9ac53f8d7d8 961 kind=1
+module fn fn.wasm sha256:4bc72f75a2e4f6cd2ca24d28a8933fe76304c41bc9aeb9e0e58c3e07fb185f3d 997 kind=1
 leaf fn 0 "length"
-leaf fn 1 "less-than"
-leaf fn 2 "charCodeAt"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
-leaf fn 5 "vs.analyzer/wit-ident-char?"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "less-than"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "greater-or-equal"
+leaf fn 5 "less-or-equal"
+leaf fn 6 "vs.analyzer/wit-ident-char?"
 inline vs.analyzer/wit-digit?
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026

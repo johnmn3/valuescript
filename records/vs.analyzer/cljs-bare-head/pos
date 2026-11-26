@@ -8,7 +8,12 @@ b0+107 2 2 82 2 120
 b0+110 2 2 67 2 121
 b0+114 2 2 29 2 122
 b0+118 2 2 14 3 49 vs.analyzer/__vs-jsConcat
-b0+120 2 3 29 3 48 vs.analyzer/form-slice
+b0+120 2 -3 41 -3 64
+b0+257 2 3 29 3 48 vs.analyzer/form-slice
 b0+511 2 2 14 3 49 vs.analyzer/__vs-jsConcat
+b0+524 2 0 43 0 67
+b0+526 2 2 14 3 49 vs.analyzer/__vs-jsConcat
+b0+862 2 -2 29 -2 52
+b0+868 2 2 14 3 49 vs.analyzer/__vs-jsConcat
 b0+997 2 2 3 3 50
 b0+1001 0 0 0 0 0
