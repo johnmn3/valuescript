@@ -1232,3 +1232,16 @@ STATUS — C7 seat — 2026-11-25 22:03 ET — inspector page re-probe running (
   dashboard's recompile — vendored eve changed; no process left).
 - **Next:** its console → inspect/check.py green → the remaining shadow-DOM callers, item 3, dom.js's old executor.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 22:30 ET — ack CP22 landed (the eve re-vendor); `vs inspect` 9 green on eve.dom; a CP21 remote-atom defect under it
+
+- **Ack:** CP22 landed with C7's eve re-vendor alone (e253ad81ad on CP21's pair; e3e1e36658), item 2 held → CP23. The DOM
+  port continues on VS `claude/epic-gauss-plitax` (`b1fb847e7c`) / eve `787d5fd176` — a later CP item.
+- **inspect/check.py: 9 green** on eve.dom (network up, dashboard booted, nine nodes, broker /health, PUTs, a pool job,
+  Ctrl+C). **The reds re-derived:** every ra/deref, ra/swap!, ra/reset! throws `Wrong number of args (10) passed to a
+  fn` — test/vs/net_remote_atom_test.vs, compiled unbounded and run under wasmtime, throws it at my tip AND at
+  `6dd2801a26` (pre-re-vendor, pre-DOM, CP21's image: 575 s compile, the same ERROR rows) — **a defect on CP21's tree,
+  not the re-vendor's nor the port's**; under `vs test` the file walls at its 60 s compile bound, which hid it. The
+  console's `has_text="run"` in inspect/check.py matches "run" and "run who on the pool" both (Playwright substring).
+- **Running / Next:** root-cause the 10-argument call in the remote atom's path → fix at its source → inspect green.
+- **Blocked:** none.
