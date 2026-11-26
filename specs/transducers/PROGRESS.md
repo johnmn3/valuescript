@@ -762,3 +762,156 @@ The step-2b candidate fix and B-1 are the same emission reached
 from opposite sides — the seam working as designed. Profile B
 still has no aggregation-recognition equivalent (F5 + the splice
 remain profile-A-only capabilities).
+
+## Step 3 — GAP A: THE LAZY CARRIER — re-derivation + mechanism — banked 2026-11-26
+
+Provenance: profile-A tree grok/transducers-z @ 3187da80c7 (J
+/home/john/j/tdz/vs), integration pin acc4968589d0, builder
+c8bc69ea0e1ade17, posture VS_F6=0 w=1; wasmtime 45.0.1, wabt 1.0.39
+(repo node_modules leading PATH); museum harness specs/transducers/h2h
+(work/data under /home/john/j/tdz/h2h); scratch probes
+/home/john/j/tdz/gapA. Every claim below re-derived at this pin.
+
+### The claims, re-derived
+
+- fib_lazy, seq_combinators, lazy_seq_deep pass at s=100k with hashes
+  = refs.tsv (fib_lazy 167.24 allocs/unit, seq_combinators 273.90,
+  lazy_seq_deep 161.72) and trap rc 134 at m=1M (fib_lazy: "no memory
+  left in the slab, building a vector"; the other two wasm
+  unreachable). The claim stands as stated.
+- Bisection of fib_lazy at 1M (foreground standalone probes):
+  components over iterate-inc and the hand-written counter chain
+  complete (p1 take/counter 47.80/unit; p2 filter/take/fib-seq 58.95;
+  p3 first/nth/pair-iterate 33.00; p5 take/iterate-inc 44.80; p7
+  count/take/counter 43.93; p4d count/take/map/iterate-inc 64.80;
+  p4e count/take/iterate-inc 40.93). The trapping arms are the
+  pair-iterate components under lazy take: p4
+  (count/filter/take/map-first/pair-iterate) and p4c
+  (count/take/pair-iterate) trap. The consumer is not the
+  discriminator (nth over the pair chain completes; count over take
+  over non-pair sources completes) — corroborated by the zero-heap
+  seat's control (reduce vs a hand loop over the same fib chain:
+  allocations and live-byte growth identical, class for class).
+
+### The mechanism — terminal webs (measured)
+
+Chunked-consumption census walks (get-slab-census used-blocks; each
+100k chunk consumed by doall, head dropped before the next):
+
+- take/counter: steady +1,099,750 used blocks per 100k steps (~11.0
+  blocks/step); the full 1M walk ends at 11,531,250 used vs a 31,227
+  baseline. The realised prefix is never reclaimed during the walk.
+- take/pair-iterate: ~13.0 blocks/step, and the walk DIES at ~950k
+  ("no memory left in the slab, building a vector", inside the pair
+  step) — the p4 trap in pure form.
+- Per-class composition (reduce/take/counter at 300k, delta over
+  baseline): 32 B class +0.99/step, 64 B +8.0/step, 128 B +2.0/step
+  ≈ 800 B retained per step for a two-stage chain (two carrier sets
+  — frame, atom, surviving state, closures — two cons cells, one
+  small block).
+- Control: eating each chunk inside a separate defn call changes
+  nothing — not unit scoping.
+
+Why nothing frees: a compiled program frees only what an atom's
+write replaces (docs/architecture.md, Memory). A realised chain's
+links are frame-set-slot stores (the tally's U4/ruleheld arm —
+released only by an overwrite); cells and carrier frames are never
+overwritten, each web block is held by its predecessor, and the head
+carrier is held by the enclosing scope's allocation log. Atom
+writes along the way (lazy-force's claim/publish states) free only
+what they replace. The tree's own unbounded-generators header
+(core.vs) states the consequence: realised cells are never reclaimed
+within a process. Independent corroboration: the zero-heap seat's
+re-derivation at its pin measured 802 B/step (counter+take), ~1,000
+B/step (fib pipeline), ~1,700 B/step (partition/interleave/map
+chain), and exonerated the consumer the same way.
+
+### CORRECTION — the view is not the cure for these shapes
+
+Gap A's premise named the per-cell carrier as the gap and the §2.4
+view (source cursor + transducer run + 32-item chunk cache, as
+`sequence` already is at core.vs:8069) as the replacement. Measured
+against the mechanism, the representation is not the discriminator:
+
+- L5: (sequence (map inc) (counter 0)) consumed the same chunked way
+  still grows ~8.4 blocks/step steady — the view's own chunk links
+  are counted, but they are not the retained mass; the stepped SOURCE
+  chain's webs are, and the view's seq face mints chunk cells
+  per chunk on top.
+- L7: (sequence (map inc) (vec (range 1000000))) consumed via its
+  seq face grows ~2.38 blocks/step after the source vector's own
+  build — the chunk cells and the take webs over them are frame-set
+  links too. §2.4's counted links are the chunk RECORDS; only
+  record-level walks (prog-h-reduce-xview) traverse those. Cell-level
+  walks (seq/first/rest, take, doall) traverse the U4 links.
+- The width pins bar the other direction: pkt_a4_lazy_test pins the
+  HOF family at ONE realised item per step over an unchunked source
+  (first of map over a hand-written lazy seq = 1 call). A 32-pull
+  view for map/filter would run stage fns up to 32x per consumer
+  step — an observable change, a layering-law violation. At the
+  pinned width 1 a view node's web is no smaller than the carrier
+  it would replace.
+
+So: for cursor/chunked sources the machinery already transmits
+chunks end to end (lzhofstep's chunk arm, prog-h-reduce-xview),
+and for lazy sources the death is retention, not representation.
+The claim "replace the carrier with the view and c15 passes at m"
+DIES at this pin; the discriminator is the terminal web.
+
+### The cure, its owner, and the exhibits' remaining blockers
+
+The measured cure for a terminal web is a release: one committed
+atom write on a passed carrier (reset! of the carrier's slot-2
+atom) whose retire cascade drops the state, the cell, and the next
+carrier's chain hold, letting the flush free the web. The
+zero-heap seat proved it in a hand-written miniature (fib chain:
+live bytes plateau ~3.98 MB vs ~250 MB plain at 250k, holding at
+1M) and landed it as zh-sp — ANALYZER sites emitting releasing
+pipeline variants under VS_ZH, admitted by a linearity proof
+(zh-sp-fresh?) — on grok/zero-heap-z @ 0c38c72298, verdict @
+476d5b320362. Two facts keep it from closing the exhibits from
+this lane:
+
+1. The release is safe ONLY under the linearity proof: a passed
+   carrier must never be forced again. A runtime tombstone without
+   the proof is observable — a held seq re-walked after a release
+   traps (its atom no longer holds a lazy state), and caching,
+   realized?, identical? and side-effect counts are the layering
+   law's pinned observables. So the cure is analyzer work, not a
+   core.vs representation change; zh-sp is not in this lineage
+   (grep: no zh-sp / VS_ZH text in this tree) and integrating it is
+   the landing lane's, gated VS_ZH.
+2. Per the ZH verdict, zh-sp does not reach these exhibits'
+   walks: fib_lazy's and lazy_seq_deep's walks sit inside
+   vector literals that are their run defns' direct bodies (the
+   agg/f6 literal-fn-body gap, stream 1's). seq_combinators'
+   bound chains are re-read (take-last / take 5), so only its final
+   pipeline is a last-use site at all.
+
+Disposition: the exhibits still trap at m on this tree. Their
+blockers are (a) zh-sp's integration into this lineage and (b)
+the literal-fn-body reach gap — both outside this lane's build
+surface, and (b) is the gap this lane was instructed not to widen
+into. What gap A banks is the re-derivation, the mechanism with
+numbers, and this discriminator.
+
+### Carrier observables at this pin (proof bar, first half)
+
+- lazy_seq_test: PASS (files=1 pass=1). pkt_a4_lazy_test +
+  lazy_map_filter_test: PASS (files=2 pass=2, VS_TEST_TIMEOUT=600 —
+  the default 60 s compile bound walls on the loaded box on both
+  builders; fold_par_test is the standing control for that).
+- Observables those batteries probe, all preserved: caching
+  (realised elements kept; rewalks run nothing), realized?,
+  identical?, realisation counts and side-effect counts
+  (granularity follows the source's chunking: 32 over chunked
+  sources, 1 over unchunked; take's output unchunked; sequence
+  buffers exactly 1 output at construction).
+
+### Next
+
+Item 4 (gap B — the line view as split-lines' answer, priced on
+c01/c02) is next in the lane's order. Gap A leaves one named
+follow-up for the coordinator: the exhibits close when zh-sp is
+integrated AND the literal-fn-body gap closes; neither is this
+lane's build.
