@@ -2298,3 +2298,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** C's install, merged. Then the defprotocol repro, and struct_value_digest, blob_enc and u1b_blobs_bytes.
 - **Blocked:** session runs on this box, on the image (or a 524 s link, over the cap).
+
+### STATUS — inspector (C7 seat) — 2026-11-26 18:02 ET
+
+- **Moved:** the landing branch merged into mine (VS `claude/epic-gauss-plitax` `afc5995740`).
+- **Landing (5:46 PM):** decision C's eve family is minted: 139 sources, 0 E, 4,444 s. The universe was re-minted by
+  ff5e4895 and the records check is stale 0. Running now: the macro image for the new records, the served-stream
+  bundle, its install. Then CP27 to CP30's named tests and the merge into zealous.
+- **Running:** none.
+- **Next:** when the image ships with its key (the check `d126ab3d8a` is in), the defprotocol repro, then
+  struct_value_digest, blob_enc and u1b_blobs_bytes.
+- **Blocked:** session runs here, on the image.
