@@ -1861,3 +1861,15 @@ Contents for the next CP:
   Log: `/home/user/cp19-logs/r2/cp25v/chain.log`.
 - **Next:** the LOG entry and the merge into zealous.
 - **Blocked:** none. No coordinator reply since 6:12 AM ET.
+
+## Nov 26, 7:00 AM ET — CP25's named tests: session_wide 1/1 green; net_remote_atom 64/7 as C7's probe
+
+- **Moved:** nothing new on this branch since `b69fd6cbc8` (verified with `git ls-remote`). Re-run here on the landed
+  pair `c8bc69ea0e1ade17`, load 1.1–1.7:
+  - `session_wide_core_call_test`: rc 0, 637 s, `files=1 pass=1 fail=0`;
+  - `net_remote_atom_test`: **64 passed, 7 failed**, 636 s. That is exactly C7's probe-pair count; on the base pair
+    every `ra/` op hit the arity error.
+- **Running:** `bin/vs run test/vs/net_remote_atom_test.vs`, to read the 7 failures' messages. The bar: no arity error
+  among them; C7 names them as the test lagging eve's wire format.
+- **Next:** the LOG entry and the merge into zealous, once the run shows no arity error.
+- **Blocked:** none. No coordinator reply since 6:12 AM ET.
