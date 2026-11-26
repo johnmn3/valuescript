@@ -1372,3 +1372,14 @@ STATUS — C7 seat — 2026-11-26 04:31 ET — CP24 unit running
 - **Running:** CP24 — boot.vs $st_resolve for swap! at n=9/10 with vs.net.remote-atom linked, in a worktree off the
   integration tip (CP23); its head: 2e9882ee01 C7-STATUS 04:09 ET: CP24 unit starting.
 - **Next:** the CP24 item's sha posted here with its probe-pair results. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:47 ET — CP24 cause found, probe pair linking; native cold-start started
+
+- **Moved:** none on the remotes (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** CP24 — the cause is not $st_resolve's steps: THE SESSION's spread route is `(apply (make-fn-value S) <vec>)`
+  and THE LINK's fnval arm (boot.vs lk_dsite (2)) turned a core name into a named ROW, whose cid carries no name, so
+  `apply` found no rule and threw arity at 9+ args. Fix: in a program link, a core-served name no program def carries
+  stays the leaf (a by-name value). Probe pair linking now (template built 198 s). Also running: the native cold-start
+  piece (John: work both in parallel) — the warm-up builds only the front's object; extending it to the builder and
+  core variants, measured fresh-cache before/after.
+- **Next:** CP24 named tests on the probe pair → its sha here. **Blocked:** none.
