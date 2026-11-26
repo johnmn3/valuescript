@@ -8,7 +8,7 @@
  * fd_write to fd 1 is the host's own code, so a frame is served inside that call and its answer queued; the guest's
  * next fd_read of fd 0 takes queued answers before any byte of the real stdin.
  *
- * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer (vs.host's `served`; with --term on a terminal,
+ * THE ANNOUNCEMENT: VS_HOST=native, VS_HOST_OPS=proc,net,fetch,timer,sql (vs.host's `served`; with --term on a terminal,
  * tty too: vs-term.h). net, fetch and timer are vs-bridge-net.h's: their answers come later, from the loop the guest's
  * next wait on fd 0 runs.
  *
@@ -231,6 +231,7 @@ static void answer_error(jv *rid, const char *why) {
 }
 
 #include "vs-bridge-net.h"   /* net, fetch, timer — and the handle table proc's pipes join */
+#include "vs-bridge-sql.h"   /* sql: a SQLite database the program owns (VS_HOST_SQL) */
 
 /* ---- proc ---- */
 typedef struct { int id; pid_t pid; int pgrp; int out_fd, err_fd; long ph[3]; } kid;   /* pgrp: :session; ph: pipes, -1 none */
@@ -522,6 +523,7 @@ static void bridge_frame(const char *s, size_t n) {
   else if (!strcmp(v.a[1].s, "net")) serve_net(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "timer")) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
+  else if (!strcmp(v.a[1].s, "sql")) serve_sql(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else {
     char why[300];
     snprintf(why, sizeof why, "no host serves op family :%s", v.a[1].s);
