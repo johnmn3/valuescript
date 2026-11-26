@@ -2992,3 +2992,31 @@ Perf-B's posts. In one place:
 
 ## Nov 26, ~4:50 PM ET — keyed-state step (4) follow-on, posted by toby
 Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 AM: grok/keyed-state-z @ 93dbd565bb (the package tip was bb28a69483; the branch tip a3bf0bc772 carried only the step-4 verdict PROGRESS). Step (4): ksr-rewrite-pair-site — a loop with two record state bindings whose recur args destructure from one call to a noted step fn now carries both records' fields as per-root slot locals, the step fn inlined at the site, both records built once at exit; layer vs.base (an analyzer mechanism in src/vs/analyzer.vs, no public surface). Museum A/B on builder devlink53 (VALID, linked under baker a1e26109), VS_F6=0: record_bodies VS_KSR=0 204.01 allocs/unit (digit-identical to the banked baseline) -> VS_KSR=1 24.00 allocs/unit at 100k and 1M, result vector identical in all arms. Records 17,620 defs, stale 0, doubled 0 (11 new defns). The steps 1–3 regression battery reproduces digit-identical on the new image: bank_sim 67,969 -> 287; map_loop_state 97,012 -> 218; nested_state 141,456 -> 10,953; fsm_scan 299,728 -> 245,293; ifmerge witness 1/1 both arms; ladder rc 0 both arms. The owed landing-time item is unchanged: the CP-pair re-proof of record_bodies/fsm_scan will meet the Long/MAX_VALUE class-for conviction banked in step (3).
+
+## Nov 26, 5:05 PM ET — decision C's mint at 82%, 0 E, within memory; John: "Do all the work" (B and the 148-root mint follow C); the queue, TATWD first
+
+- **Running:** decision C's eve mint (139 sources, CP30's pair), since 4:23 PM ET.
+  - At 5:04 PM ET it is at request 3,308 of 4,011, **0 `E`**, at 20,865 pages (about 1.37 GB).
+  - At its average of about 6.3 pages a request, it ends near 25,300 pages, under the 32,768 ceiling.
+  - Finish expected around 5:25 PM ET.
+- **John (about 4:50 PM ET), on A/B/C:** "Do all the work." So C completes and merges, then B (the session's
+  memory and the defprotocol defect, fixed at their producers), then the 148-root mint.
+- **B, measured from the refused run's own rows** (P rows: pages before, after analyze, after IR, after emit):
+  - Of 31,216 pages grown: **emit 16,528 (53%)**, between requests 10,960 (35%), analyze 2,704 (9%), IR 1,024
+    (3%).
+  - The memory model names the gap: compile data is RUN-KEPT, and "dropping such a block when nothing memoized
+    references it is U2.4's (the long-lived session); it is not built" (`docs/memory-model.md`, Act 1). The session
+    has a `units` posture (each request a scope, its frame bundle freed at the toss), and `eve-mint` does not run
+    with it.
+  - **Next measurement, after C:** the same session with `units`, over the same opening requests, page for page
+    against these rows.
+  - **The defprotocol defect:** a bounded repro, eve.dataset's closure alone through eve-mint into a scratch records
+    tree.
+- **The queue after the merge, TATWD first:**
+  1. Perf-B's TATWD item 3, units 3–5, as one unit (`perfb/lazy-carry` @ `e2fab16ce8`: THE INIT SCOPE, THE LAZY-ARG
+     SCOPE, nth over iterate).
+  2. Keyed-state steps 1–4 (`grok/keyed-state-z` @ `93dbd565bb`).
+  3. B and the 148-root mint.
+
+  B's measurements run when no landing does.
+- **Blocked:** none.
