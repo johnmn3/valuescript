@@ -487,3 +487,41 @@ only rt-* intrinsics run at native speed. Section 5.1 verdict re-derived bucket 
 NEXT: record-as-offsets parse prototype measured against read-record 17,555 ms; the kernel
 bulk-fill row for the walk stays a probe-pair candidate (modeled :r-offs ~16 s -> ~3.5 s).
 Full detail in bn.status.md; log ~/bn/b2-probe4.log on J.
+
+## STATUS — 2026-11-26 ~08:3x ET — binary-native lane: read-record offsets prototype PAYS; widened into records.vs; parse phase −9.0 s at the check
+
+Prototype (.work/b2probe5.vs, compiled posture, builder gen-B1 linkRB1, wasmtime 45.0.1, J,
+this tree's 17,610 records / 17,651,490 bytes, interleaved x3 rotating order, checksums
+[22865 486911] identical in every arm): read-record re-derived **20,076 ms** median;
+offsets-only parse **4,352 ms** (4.6x); offsets + full materialization **10,007 ms** (2.0x).
+Identity gate: the materialized maps equal read-record's on :name :source :span :order
+:link :layout :mods :lrange for **all 17,610 records, 0 mismatches**. Log ~/bn/b2-probe5.log.
+
+WIDENED (commit 862c501da1): read-record in src/vs/toolchain/records.vs is now the offsets
+parse (field1-range + parse-module-at; the line-string parse-module is deleted). Full check
+re-read, outputs **byte-identical in every round of every A/B** (vs records.py and vs the
+unmodified checker): front route, interleaved x3 — parse phase **21,076 -> 12,085 ms**
+median (−43%), walls 117,443 -> 108,271; gen-B1 route, interleaved x2 — parse 24,738 ->
+~16,000, walls ~170,600 -> ~149,100. Other phases flat in the calm rounds. On the census
+route's scale the parse saving takes the check ~122 s -> ~113 s: **bar (ii) ~5.9x, still
+NOT MET**. The parse bucket's remaining ~12 s is all-defs wasi file IO + check*'s mapv
+machinery — its floor is IO, not parsing. Logs ~/bn/b2-front.log, ~/bn/b2-disc.log,
+~/bn/b2-ab-off.log.
+
+CORRECTION (probe-4's inference dies): "read-record-all 17,555 ms ~= parse phase 17,336 ms,
+so parse IS read-record" was a coincidence of postures. In the check's own compile,
+read-record's share of :c-parse was ~9 s of ~21 s (front route); the standalone library-call
+posture overstates it ~2x. The bucket was still the right target — the win is real — but the
+two ~17 s numbers never measured the same thing.
+
+ROUTE FINDING (for stream 1): the compiled checker's absolute speed swings with the compiler
+image that builds it — identical pristine source, same tree/box class: census module walls
+110-121 s, tree-front route 112-144 s, gen-B1 session image 170-171 s, phases inflated
+uniformly. Bar-(ii) ratios are meaningful only within one compile route; every banked ratio
+stands on the census route. Trap banked: never A/B two checker modules from different
+compile routes — the first widened A/B read as a uniform regression until the same-route
+discriminator (pristine source through the gen-B1 route) reproduced the inflation exactly.
+
+NEXT: cur's provenance-cut/join machinery (~30-60 small calls per record around native
+scans, census-named) is the largest remaining records.vs-side bucket; the walk's bulk-fill
+stays a kernel-port candidate for stream 1. Bar (ii) stands at ~5.9x on the census scale.
