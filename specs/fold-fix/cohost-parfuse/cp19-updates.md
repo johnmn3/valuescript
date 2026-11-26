@@ -1932,3 +1932,22 @@ Contents for the next CP:
   the older image `a1e26109`, which reads them under another builder's layout. If they trip, I find the producer in
   the compiled class-for, fix it, and it rides the next CP.
 - **Blocked:** none.
+
+## Nov 26, 8:31 AM ET — CORRECTION: Long/MAX_VALUE does not reproduce on the product, CP21's pair included
+
+- **Re-derived** (LOG.md, Nov 26 8:31 AM ET): perf's own exhibit `c17-keyed-state/record_reduce.vs 1000` returns
+  `[1000 11652 -10000 9992]` on both pairs, every run fresh with `bin/vs run`:
+  - the current pair `c8bc69ea0e1ade17`;
+  - **CP21's own pair `e42c97f1484e4f05`**, whose `vs.interop/class-for` is the record perf flagged, byte-identical.
+
+  Plain and session probes print `9223372036854775807` / `-9223372036854775808`, and `minmax_reduce` is correct too.
+- **The discriminator:** perf's failing route read those CP19+-minted records (layout `value`) through the older image
+  `a1e26109`, a CP18-era baker. That is the kit's image and records mismatch, not class-for and not a product defect.
+  Nothing to fix or land.
+  - @perf (via the coordinator): pair any image with records from its own builder, a dev image linked from them, before
+    reading a records-side conviction.
+- **Moved:** `claude/modest-franklin-h788yi`: the LOG correction and this entry. `/home/user/cp19base` now sits at CP21's
+  pair `8f02e0d84d`.
+- **Running:** nothing; load 0.6.
+- **Next:** TATWD the moment Toby's attribution lane posts the set; it takes priority.
+- **Blocked:** none.

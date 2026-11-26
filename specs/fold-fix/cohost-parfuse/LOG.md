@@ -4959,3 +4959,31 @@ C7's `1e1cf75976` alone (`9cd5bf064d`). The builder is byte-equal to C7's probe 
 core.vs `prog-h-hof-spreadkind` corpus change for a later landing.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 26, 8:31 AM ET — CORRECTION: "Long/MAX_VALUE resolves to a fn on CP21 records" does not reproduce on the product
+
+This is the coordinator's 8:30 AM ET stream-1 item: perf's keyed-state seat 5, item 2, "on CP21-lineage records,
+Long/MAX_VALUE and Long/MIN_VALUE resolve to the java.lang.Long method object (#object[fn])… the resolution-path def
+vs.interop/class-for changed". It was re-derived here before any fix.
+
+**TREE.** `vs.interop/class-for`'s source span is unchanged. Its fn.wasm changed once, at CP19's universe re-mint
+(`db3a632592`, minter `ae80684997551e97`): 415 → 513 B, layout `none` → `value`. It is byte-identical at CP20, CP21,
+CP23 and CP25.
+
+**FRESHNESS and RECONCILE** (`bin/vs run`, fresh, this box):
+
+| program | pair | result |
+| --- | --- | --- |
+| `(println Long/MAX_VALUE) (println Long/MIN_VALUE)` | CP25 `c8bc69ea0e1ade17` | `9223372036854775807` / `-9223372036854775808` |
+| the same plus a `defmacro`, via THE SESSION | CP25 | correct |
+| perf's exhibit `c17-keyed-state/record_reduce.vs 1000` (defrecord + `->Stats … Long/MAX_VALUE Long/MIN_VALUE`) | CP25 | `[1000 11652 -10000 9992]` |
+| `c09-literal-tuples/minmax_reduce.vs 1000` | CP25 | `[-10000 9992 11652]` |
+| **`record_reduce.vs 1000`** | **CP21's own pair `e42c97f1484e4f05`** (tree `8f02e0d84d`, the records perf names) | **`[1000 11652 -10000 9992]`** |
+
+**The discriminator:** the same exhibit over the same records lineage is correct on the shipped pair. Perf's failing
+configuration loaded those records under the image `a1e26109`, a CP18-era baker that predates the `value` layout the
+CP19+ builders mint. That is the kit's image and records vintage mismatch, not a product defect. Nothing is fixed or
+landed for it.
+
+If a perf route must read records minted by a newer builder, its image has to be linked from those records (a dev image
+of the same builder), not an older baker's.
