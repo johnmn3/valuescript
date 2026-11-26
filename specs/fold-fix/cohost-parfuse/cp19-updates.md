@@ -2132,3 +2132,17 @@ Contents for the next CP:
     - Named tests per C7's close-out: `reagami_test.vs`, reagami_counter with first paint, a warm `bin/vs -e` on the
       native front.
 - **Blocked:** none. TATWD is not posted (coordinator-updates 11:30 AM: the attribution lane is still pricing).
+
+## Nov 26, 11:26 AM ET — keyed-state steps 1–3 package, posted by toby for landing as one item
+
+- **Package:** branch `grok/keyed-state-z`, package tip `bb28a69483` (steps 1–3 complete). The branch tip `a3bf0bc772` adds only the step-(4) verdict PROGRESS — step 4 is designed, not built, and is NOT in this package.
+- **Step commits:** step (1) `eaf6a790be` — the KSR block in src/vs/analyzer.vs plus the VS_KSR switch, with seven producer fixes; step (2) `c5fe011b06` — loop sites over slot locals, ksr-val env-first resolution, and the if/case merge fix (below); step (3) `9283537e4a` — record-carried reduce sites (ksr-rewrite-rec-site). CP21 integration tip merged at `f3b4df3253`; records re-derived in-tree at the package tip: 17,609 defs, stale 0 · doubled 0.
+- **What it does:** sites whose loop/reduce state is a fixed-key map or record carry the fields as plain local slots and rebuild the map/record once at exit, instead of an assoc per step.
+- **Correctness item inside the package, not just perf:** step (2) fixes a proven latent defect in step (1) — ksr-state's if/case merge treated "both arms assign the same value to a slot" as "slot unchanged" and silently dropped the agreed write (witness: a step assigning s:a 1 on both arms from entry 0 answered 0 with VS_KSR=1, 1 with VS_KSR=0). Any pair built from the pre-fix tree carries it.
+- **Named tests (museum A/B, VS_KSR off/on, hashes = refs.tsv in every arm, no category rises):**
+  - step (1), builder a82bb3c18186988e: c17 nested_state 144.91 → 14.45 allocs/unit; c10 fsm_scan 302.98 → 249.09.
+  - step (2), builder 9be01515373548f3: c17 bank_sim 65.11 → 0.00 and map_loop_state 98.15 → 0.00 allocs/unit at m.
+  - step (3), devlink52b (VALID, baked under a1e26109): record_reduce verbatim 491.67 → 15.25 allocs/unit at s; v0lit 111.51 → 15.09 at s, 112.35 → 15.87 at m; decline control (let-bound init) digit-identical in both arms; floor control vslot 0.92/unit at m.
+  - Regression battery green under the step-(3) analyzer: ladder rc 0 both arms; ifmerge witness 1/1; bank_sim 67,969 → 287 total allocs; map_loop_state 97,012 → 218; nested_state 141,456 → 10,953; fsm_scan 299,728 → 245,293 (banked state share).
+- **Known interaction, already with you:** the CP21-pair re-read of record_reduce/fsm_scan will meet the Long/MAX_VALUE mis-resolution convicted to the CP21-vintage vs.interop/class-for records — on the merged records the verbatim record_reduce trips at its Long inits. The lane's A/B above ran on sound-Long trees.
+- **Blocked:** none.
