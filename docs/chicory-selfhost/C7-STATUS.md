@@ -2090,3 +2090,19 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** U1b steps 4–7 once a pair carries the binary arms.
 - **Blocked:** the eve-backed checks, on the eve mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:37 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `1998f8eb7c`):
+  - `19127c4305`: CP27's landed pair merged.
+  - `a6e4914f0d`: blob crypto's AES runs on the kernel row; the facades' named test is added.
+  - `2944882c27`: 104 stale records of the renamed sources removed. The macro-image link had refused the tree on them.
+  - `1998f8eb7c`: analyzer_scope harvested; linkstream is clean.
+- **Landing:** CP28 landed at 1:30 PM. The order is CP29 (the line view), then CP30 (this tip, posted as
+  `1998f8eb7c`), then the one eve mint.
+- **Measured:** cf_sim compiles (245 s) and the broker_sim_rows driver compiles (39 s), both on CP27's pair.
+- **Running:** none.
+- **Next:** the broker compile and the broker_sim_rows run (U3's done bar), on the eve mint's image. Meanwhile, U1b's
+  remaining migrations from the inventory.
+- **Blocked:** the broker compile, on a macro image for the current builder: a 524 s link, past the 300 s cap, which
+  the eve mint produces. The eve-backed checks, on the mint.
