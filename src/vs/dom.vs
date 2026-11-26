@@ -11,7 +11,8 @@
    a promise reaction — and the page's call of it arrives as an :evedom event, run by run!'s loop.
 
    With no page (the host serves no :evedom) nothing is installed: a program that reads js/document there throws the
-   ReferenceError JavaScript would." {:vs/lang true}
+   ReferenceError JavaScript would — unless it asks for eve.dom's headless document (headless!): a model DOM in-process,
+   the same ops answered by eve.dom.headless instead of a page (tests, server-side renders)." {:vs/lang true}
   (:require [vs.cljs :as j]
             [vs.host :as host]
             [eve.dom.core :as core]
@@ -38,10 +39,34 @@
     (j/set-global-miss! (fn [k] (core/page-global k))))
   nil)
 
+(defn headless!
+  "eve.dom over eve.dom.headless's model document, in-process (no page): a fresh document — <html><head><body><div
+   id=\"app\"> — whose document, window and animation frames are the program's js/document, js/window and
+   requestAnimationFrame. A program with a page keeps its page."
+  []
+  (when-not (browser?)
+    (reset! -installed :headless)
+    (dh/attach-headless!)
+    (j/register-global! "document" (core/document))
+    (j/register-global! "window" (core/window))
+    (j/register-global! "requestAnimationFrame" (fn [f] (core/request-animation-frame f)))
+    (j/register-global! "cancelAnimationFrame" (fn [id] (core/cancel-animation-frame id)))
+    (j/set-global-miss! (fn [k] (core/page-global k))))
+  nil)
+
 (defn flush!
-  "sends what is queued for the page now"
+  "sends what is queued for the page now; on the headless document, then runs the program's callbacks it filed
+   (listeners an event reached)"
   []
   (when (deref -installed) (core/flush!))
+  (when (= :headless (deref -installed)) (dh/headless-pump!))
+  nil)
+
+(defn frame!
+  "on the headless document: runs the animation frames requested so far (a page would at its next frame), then the
+   callbacks they filed; with a page, nothing (the page runs its own)"
+  []
+  (when (= :headless (deref -installed)) (dh/headless-frame!))
   nil)
 
 (defn page-set!
@@ -71,7 +96,7 @@
    functions — until nothing is pending; with a page, until the page closes"
   []
   (flush!)
-  (when (deref -installed) (j/set-host! {:pending? pending? :wait wait!}))
+  (when (true? (deref -installed)) (j/set-host! {:pending? pending? :wait wait!}))
   (j/run-loop!)
   (flush!)
   nil)
