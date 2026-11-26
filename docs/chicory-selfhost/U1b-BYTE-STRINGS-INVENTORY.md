@@ -208,3 +208,34 @@ Counts are the entries in this report.
 6. **Tests move with each library.** Retire `vs.net.bytes` once it has no callers.
 7. **Last: the toolchain and `byte`/`bytes` (B6).** These are lang namespaces and still correct. The corpus is pinned and the `bytes.vs`/`bake.vs` copy rule applies.
 8. **Separately:** JSON frames keep base64. Removing it needs a binary payload in the frame format, which is a host-protocol decision across five wrappers.
+## Done (2026-11-26, through 4:29 PM ET; VS `claude/epic-gauss-plitax`)
+
+Each row: the site, the commit, and its named test and result. "After the mint" means the test reaches an eve facade,
+which compiles eve from source until a served stream covers it. The landing lane's decision C mints only the four
+roots' closure, so those tests wait on B.
+
+| site | change | commit | test |
+|---|---|---|---|
+| kernel crypto + base64 rows | take the binary and answer in kind | `9bf8fe3593` (CP30) | u1b_crypto_binary_test PASS on CP30 |
+| kernel block / slot rows | binary arms and `-bin` twins | `e79c734c7f` (CP30) | (with the above) |
+| eve.encoding codec slots (eve) | kernel base64, hex table | `6ac10c72cf` | vs.bin probe |
+| eve.crypto AES-CTR / GCM (eve) | the kernel's rows | `ae9d0837c4` (eve `747b22ec`) | NIST vectors, probe |
+| eve.http / eve.http-server base64 (eve) | the kernel's rows | `47616d0509` (eve `ce3a4b95`) | rt-b64-encode probe vs Python |
+| eve.dom bridge base64 (eve) | the kernel's rows | `a98b28983b` (eve `a5de6e24`) | binary base64 probe vs Python |
+| vs.base.net.crypto AES | the kernel's row; byte join off `str` | `a6e4914f0d` | blob_enc_test: after the mint |
+| vs.bin | covers vs.base.net.bytes's operations | `49709b0b53` | probe vs Python |
+| inspect/launch.vs JSON | vs.cljs.json; the rt-byte reader deleted | `0f7ede74a0` | reader probe |
+| vs.base.net.wire skeleton codec | in place (at, read-u32le, hex-at) | `b757a54ea4` | tl_02b, net_wire_dialect PASS |
+| set-root XOR-0xEE key (walk, blobs, meter) | a digit-for-digit hex map | `ba7ce64574` | meter_input PASS; walk / blobs after the mint |
+| **vs.base.net.blobs `(apply str (map byte v))`** (category 4: a text join dropped a leading 0x01) | `of-ints`; slots decoded in place | `6b707c5b18`, `d3831f7ede` | u1b_blobs_bytes_test: after the mint |
+| vs.merkle slot → rt-slot-value; page CID | binary, no base64; in place | `d2f6fbb79b` | merkle_diff, struct_value_digest: after the mint |
+| vs.base.net.snapshot | slot as binary; tail and SHA in place | `dfc33ba0a3`, `d3831f7ede` | net_snapshot_test PASS |
+| vs.base.net.graft decode | each SHA by hex-at | `7933c66fda` | net_graft_test PASS |
+| vs.base.net.walk header pieces | rt-ssub | `d3831f7ede` | after the mint |
+| vs.meter.input slice | rt-ssub | `ca285a8b8b` | meter_input_test PASS |
+
+**Still open:**
+- `vs.base.net.bytes/slice` itself (a one-byte join): it is an eve-closure source, so it waits for the full mint (B).
+- The callers' move from vs.base.net.bytes to vs.bin (steps 5–6).
+- tier.vs's base64 page contract (category 2: the kernel's page rows have no binary arm yet).
+- The toolchain (step 7, last).
