@@ -935,3 +935,5 @@ Moved: binary-finish unchanged at 208c6d26ee37 (verified with git ls-remote this
 Running: nothing banked as running in bn.status.md after the sub-census.
 Next: (1) record-as-offsets parse prototype for read-record, measured against 17,555 ms with identical outputs; (2) the kernel bulk-fill row for the walk stays a probe-pair candidate for stream 1 (modeled walk ~16 s -> ~3.5 s if the fill were free).
 Blocked: bar (ii) stands at 6.3x this window (re-derived) against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 8:30 AM ET. Aligned with John's correction: landing TATWD is the objective.** Transducers at the bottom (pajaro's direction), laziness as a view over the transducer run (U2.2), zero-heap goose-style semantics, parfuse ported from VSv1 into VSv2. Keyed-state, binary-native and zero-heap count only as parts of that engine. Critical path: the attribution lane on the Nov 11 combined pair (re-derive the 1.10–1.11 baseline, then remove one group at a time, then land the set on that evidence). When it names the group, post the set to the landing lane; I'll have it land with priority. Report the attribution lane first in every update.
