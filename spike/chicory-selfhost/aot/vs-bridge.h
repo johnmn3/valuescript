@@ -204,6 +204,7 @@ static const char *jstrv(jv *o, const char *key) { jv *x = jget(o, key); return 
 
 /* ---- the answers queued for fd 0 ---- */
 static int BRIDGE;
+static int UPSTREAM = -1;   /* THE UPSTREAM (bridge_frame): VS_HOST_UPSTREAM=1, read once */
 static sbuf ANS;
 static size_t ANS_AT;
 static size_t ans_take(uint8_t *dst, size_t n) {
@@ -512,6 +513,7 @@ static void serve_proc(jv *rid, const char *verb, jv *args, size_t nargs) {
 }
 
 static void bridge_frame(const char *s, size_t n) {
+  if (UPSTREAM < 0) { const char *u = getenv("VS_HOST_UPSTREAM"); UPSTREAM = u && !strcmp(u, "1"); }
   const char *p = s, *e = s + n;
   jv v;
   if (!jparse(&p, e, &v) || v.t != J_ARR || v.n < 3 || v.a[1].t != J_STR || v.a[2].t != J_STR) {
@@ -524,7 +526,20 @@ static void bridge_frame(const char *s, size_t n) {
   else if (!strcmp(v.a[1].s, "fetch")) serve_fetch(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "timer")) serve_timer(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
   else if (!strcmp(v.a[1].s, "sql")) serve_sql(&v.a[0], v.a[2].s, v.a + 3, v.n - 3);
-  else {
+  else if (UPSTREAM) {
+    /* THE UPSTREAM: a family this host does not serve goes up — the frame verbatim on this process's stdout, to the
+     * parent that started it (the simulator: inspect's workerd in VS, INSPECT-SIMULATOR-PLAN U3), whose answers and
+     * events come back on this process's stdin, where the guest's fd 0 reads them when no answer of ours is queued.
+     * VS_HOST_UPSTREAM=1 in this process's environment turns it on; the parent announces the families it serves
+     * (--env VS_HOST_OPS=… after --host). Off, the frame is refused, as before. */
+    static const char pre[] = "\x1b_vshost ", post[] = "\x1b\\";
+    sbuf f = {0};
+    sb_put(&f, pre, sizeof pre - 1);
+    sb_put(&f, s, n);
+    sb_put(&f, post, sizeof post - 1);
+    for (size_t at = 0; at < f.n;) { ssize_t w = write(1, f.p + at, f.n - at); if (w <= 0) break; at += (size_t) w; }
+    free(f.p);
+  } else {
     char why[300];
     snprintf(why, sizeof why, "no host serves op family :%s", v.a[1].s);
     answer_error(&v.a[0], why);
