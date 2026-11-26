@@ -48,7 +48,7 @@
   [s]
   (if (nil? (str/index-of s "%"))
     s
-    (let [n (count s)]
+    (let [n (.-length s)]                          ; bytes: the loop reads bytes (.charCodeAt); `count` is UTF-16 units here
       (loop [i 0 out (transient [])]
         (if (>= i n)
           (b/of-ints (persistent! out))

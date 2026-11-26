@@ -198,7 +198,15 @@ fixing all those cases must be part of your impl plan too."
     eve adapters 24 / 8; test-hosts 23 / 8; host.vs 17; cljs 17 + 17; jit_wasm 16; kernel 14 / 5; repl 13 / 5;
     browser 13; analyzer 11; http 9; others under 10.
   - `.charCodeAt` also reads real text (the reader, cst, src_api), so these counts bound the work and are not the
-    list. The classified, line-cited inventory follows, made by reading each site.
+    list. The classified, line-cited inventory is `U1b-BYTE-STRINGS-INVENTORY.md` (beside this file), made by
+    reading each site. Its order:
+    1. the category-4 sites (broken by B1);
+    2. the kernel rows' binary arms and twins;
+    3. eve.bin's VS host bytes as B1, eve.encoding's codec slots, `vs.bin` / `vs.crypto`;
+    4. the leaf codecs, then the wire consumers;
+    5. the tests with each library, and `vs.net.bytes` retired;
+    6. last, the toolchain and `byte`/`bytes` (B6).
+    JSON frames keep base64 until the frame format carries binary: a host-protocol decision across five wrappers.
 - **The hazard to settle first:** where B1 made a string's `count` / `subs` / `nth` see UTF-16 units, any byte-string
   code that reads bytes ≥ 0x80 through text operations is wrong, not just slow. Those sites are fixed first, each with
   a test that holds a byte ≥ 0x80.
