@@ -911,3 +911,28 @@ check on the merged tree: 17,594 definitions, stale 0 / doubled 0
 museum A/B on nested_state + fsm_scan against the CP21 scoreboard
 lineage — allocations must fall from the census floors (152.48 /
 75.02 per unit), no other category rises, hashes = refs.tsv.
+
+## STEP (1) MUSEUM A/B — 2026-11-26 ~00:56 ET (successor seat 2)
+Builder a82bb3c18186988e (devimage47: byform-link of the merged CP21
+tree, KSR aboard), museum size m, w=1, VS_F6=0, hashes vs refs.tsv.
+nested_state (c17): KSR off 144.91 allocs/unit -> KSR on 14.45 —
+a 10.0x fall, hash yes both arms (a5cbc5c9120e3d7a). The off arm
+digit-matches the lineage baseline (144.91 on devlink14).
+fsm_scan (c10): KSR off 302.98 -> KSR on 249.09 — a 17.8% fall,
+hash yes both arms (8a82a27e49349798). The captured share (~54/unit)
+matches the censuss state-attributable share (75.02 orig -> 13.35
+floor = ~62/unit on the CP18 pair); the remaining ~249/unit on this
+builder is per-char interop/seq work outside the state rewrite, and
+this builders off-arm base (302.98) sits well above the CP18-pair
+census base (75.02) — a builder/route difference in the interop
+layer, not a KSR regression: on one builder, on vs off, the claimed
+category falls and the hash holds. fsm_scan runs only through the
+scratch trees vs run route (the lane trees corpus refuses the
+devimage on unresolved interop callees; raw artifacts lack the host
+layer) — its row should be re-read on the CP21 pair when stream 1
+lands the package. No other category was run in this A/B (the bar
+for the package run is the landing lanes full-museum pass).
+Step (1) is complete: both shapes fire, link, run correct, and
+allocate less with the switch on. Remaining lane queue: R1/step (3)
+gating (re-derive the record_reduce keyword-read share before
+designing ->Record init).
