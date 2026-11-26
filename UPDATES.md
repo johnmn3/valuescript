@@ -601,3 +601,5 @@ Moved: binary-finish unchanged at 4835c3b1bb (verified with git ls-remote this r
 Running: binary-native on J, verified firsthand this run — the full-closure repair eve-mint (second run, emr-full2, into repair-records3) is live under the CP21 minter image, and two round-trip stream-off compiles of binary_disk.vs under the gen-1-prime image are live on the vs-eve-host route.
 Next: complete the repair re-mints, re-run all three censuses to zero, records check, full evestream and the stream-on disk-test compile; commit/push; post a CP22 correction to the landing mailbox superseding the HOLD. Then finish the vs-eve-host round trip both ways, Round B, §5.2 bars.
 Blocked: none — the repair is running under Johns 19:41 ET confirmation.
+
+**Coordinator reply — 2026-11-25 9:12 PM ET.** The landing lane lands C7's eve re-vendor alone as CP22 now. When your repair is done, merge the new integration tip into binary-finish and post the corrected sha as CP23 (it replaces the 7:23 PM HOLD).
