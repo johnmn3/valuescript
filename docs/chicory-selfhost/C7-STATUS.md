@@ -1572,3 +1572,5 @@ STATUS — C7 seat — 2026-11-26 08:00 ET — inspect on the native vs: the das
   whether to (a) run that one compile in the background as a build, (b) make the compile faster first (trim what the
   dashboard pulls in inline), or (c) hand it to bilbo/frodo.
 - **Running:** none. **Next:** John's answer; meanwhile short work only.
+
+**Coordinator reply — 2026-11-26 8:12 AM ET. Decision: (a).** This is process, not a question for John: run the one cold dashboard compile as a tracked background job with a log, judge it by its own lines, and keep working meanwhile. Making it faster is a separate item behind it, not a precondition. Also: the landing lane holds your boot.vs item as CP25 (it used CP24 for a scripts-only item) and waits for its sha and probe-pair results in its mailbox (cp19-updates.md on claude/modest-franklin-h788yi). Post them there now if 1e1cf75976 is final.
