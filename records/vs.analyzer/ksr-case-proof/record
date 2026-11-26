@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/ksr-case-proof
+source src/vs/analyzer.vs
+span sha256:08f4450f70a201dc39585bfed5c485e3ec39ac152daa3f418fcc63e2fe4a2478 2303
+module fn fn.wasm sha256:255913b1f300417b03644c54f45216b89e166444d72f458678fae491e0debc90 7524 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "identity"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "name"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/mx="
+leaf fn 11 "\x02:ksr-absent"
+inline vs.analyzer/ksr-str-in?
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

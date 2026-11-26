@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/ksr-materialize
+source src/vs/analyzer.vs
+span sha256:a9923dd6279c64dee6706ce39c7a23683e136ad8acb096d6b7a27dcd392c43e7 1675
+module fn fn.wasm sha256:7fdb86498ad7b38bda1c6cc09c0703f9fb98b792a56846929cb6de99365681db 3133 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/mx="
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 6 "vs.analyzer/ksr-materialize"
+leaf fn 7 "vs.analyzer/reader-map"
+inline vs.analyzer/ksr-slot-idx
+inline vs.analyzer/ksr-vec-push
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

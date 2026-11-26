@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/ksr-val-call
+source src/vs/analyzer.vs
+span sha256:b814bee9d034115a4239b83c794ccbf259e6d1f97c00209088cf541469a6be7e 141
+module fn fn.wasm sha256:bedd96ca37ec0ebfb45cd9b7114c6b2f40318b145d51fb4646ae8d219d3ffac9 908 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/ksr-val-seq"
+leaf fn 5 "vs.analyzer/make-list"
+inline vs.analyzer/f1-acc-from
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

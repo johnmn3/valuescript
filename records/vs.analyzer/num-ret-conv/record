@@ -2,17 +2,18 @@ vs-record 1
 name vs.analyzer/num-ret-conv
 source src/vs/analyzer.vs
 span sha256:9944e7611a39e6df0f3ba348780c21c8e1608033bcf322e2726ab721a5954734 363
-module fn fn.wasm sha256:cd3daf42955d7724801f6a0a4da825950b5c071d867e19c18715a2d7d02c2cd7 2000 kind=1
-leaf fn 0 "vs.analyzer/num-ns?"
-leaf fn 1 "_meta"
-leaf fn 2 "tag"
-leaf fn 3 "vs.analyzer-scope/meta-get"
-leaf fn 4 "long"
-leaf fn 5 "values-equal"
-leaf fn 6 "unchecked-long"
-leaf fn 7 "double"
-leaf fn 8 "unchecked-double"
-leaf fn 9 "vs.analyzer/reader-symbol-meta"
+module fn fn.wasm sha256:ead3746c54b5a662792fa1477a55a65287c85528047849e423e3634fc474ff46 2034 kind=1
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.analyzer/num-ns?"
+leaf fn 2 "_meta"
+leaf fn 3 "tag"
+leaf fn 4 "vs.analyzer-scope/meta-get"
+leaf fn 5 "long"
+leaf fn 6 "values-equal"
+leaf fn 7 "unchecked-long"
+leaf fn 8 "double"
+leaf fn 9 "unchecked-double"
+leaf fn 10 "vs.analyzer/reader-symbol-meta"
 inline vs.analyzer/num-hint-conv
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

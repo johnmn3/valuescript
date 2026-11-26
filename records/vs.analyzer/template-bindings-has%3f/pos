@@ -1,7 +1,9 @@
 == fn
 vs-pos 1 relative
 b0+11 2 1 47 1 76 vs.analyzer/template-bindings-index
-b0+239 2 -4 3 0 15
+b0+239 2 -119 53 -119 71 vs.analyzer/wit-token-text
+b0+393 2 -127 24 -127 107
+b0+398 2 -119 53 -119 71 vs.analyzer/wit-token-text
 b0+507 2 1 41 1 77
 b0+562 2 1 36 1 78
 b0+643 0 0 0 0 0

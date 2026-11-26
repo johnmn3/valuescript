@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 19 2 31
+b0+15 2 0 3 0 63
 b0+152 2 2 15 2 54
 b0+159 2 2 36 2 53 vs.analyzer/wit-types
 b0+191 2 2 15 2 54

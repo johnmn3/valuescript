@@ -877,3 +877,23 @@ the house constructor. Seventh producer fix of the seat. Remaining
 verification: vcond + fsm_scan + nested_state compile AND run correct
 on devlink45, then the port (strip taps, block + records to the branch,
 merge CP21 tip 48a3ecf8db, museum A/B vs the CP21 scoreboard lineage).
+
+## STEP (1) PORTED TO THE BRANCH — 2026-11-25 ~22:0x ET (successor seat 2)
+All seven producer fixes are on grok/keyed-state-z with harvested
+records: (1) form equality via str -> mx= + keyword-name idiom,
+(2) ksr-note-def! def-expansion clause, (3) ksr-slots-dup? cross-loop
+recur, (4) accumulator-4 -> accumulator-3 at the site return,
+(5) three bare (odd? ...) -> house parity idiom, (6) cond :else gates
+(keyword idiom) + two bare (even? ...), (7) emitted cond :else stored
+as (reader-keyword "else"). All KSRTRACE/ksr-tap instrumentation
+stripped. Verified on the stripped image (devlink46, baked under
+a1e26109): fsm_vcond compiles and runs {:words 1}; fsm_scan and
+nested_state compile with the rewrite fired. Records harvested in the
+lane tree (session-start with explicit --builder/--records; the 68
+span-stale orphans cleared by delete + re-mint). Records check reads
+stale 0 / doubled 0 — read through a vs-named layout: run from the
+repo root directly, records.py resolves sources via the two-levels
+rule to ~/vs (PARs tree) and reports a phantom stale 68; that reading
+is an invocation defect, not a tree state. Next: merge the CP21
+integration tip 48a3ecf8db (coordinator steer 16:12 ET), then the
+step-(1) museum A/B vs the CP21 scoreboard lineage.

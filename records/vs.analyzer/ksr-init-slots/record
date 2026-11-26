@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/ksr-init-slots
+source src/vs/analyzer.vs
+span sha256:a521fa83b2fe3be2a390e92217d412ab3aa00ecba3660c3c6c48d8e6e470e4cf 1113
+module fn fn.wasm sha256:5bf10a59d9f2bb796b0571ae3e9fd6d86d8982631ae0e604e5a60ba07cf9c559 3309 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "vs.analyzer/make-vector"
+leaf fn 2 "vs.analyzer/accumulator-3"
+leaf fn 3 "vs.analyzer/accumulator-1"
+leaf fn 4 "form-count"
+leaf fn 5 "values-equal"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.reader/keyword-ns"
+leaf fn 9 "vs.analyzer/accumulator-2"
+inline vs.analyzer/f1-acc-from
+inline vs.analyzer/ksr-vec-push
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

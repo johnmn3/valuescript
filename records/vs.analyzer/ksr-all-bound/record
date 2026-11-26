@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/ksr-all-bound
+source src/vs/analyzer.vs
+span sha256:2f7d25cb34b3ac39514f3a06323d75367aed2d1c36a946ea8f13ab14c467bd55 5022
+module fn fn.wasm sha256:d467f0d5b8e92a3681dfba6f1f1aa36a576e80c5ff9d73dcf046e65468d06a06 9845 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 ""
+leaf fn 3 "quote"
+leaf fn 4 "values-equal"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "let"
+leaf fn 9 "loop"
+leaf fn 10 "vs.analyzer/ksr-bound-syms"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/ksr-all-bound"
+leaf fn 13 "fn"
+leaf fn 14 "catch"
+leaf fn 15 "vs.analyzer/accumulator-1"
+leaf fn 16 "defn"
+leaf fn 17 "defn-"
+leaf fn 18 "def"
+leaf fn 19 "letfn"
+leaf fn 20 "vs.analyzer/form-set?"
+inline vs.analyzer/ksr-acc-cat
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

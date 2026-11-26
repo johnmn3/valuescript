@@ -1,0 +1,54 @@
+vs-record 1
+name vs.analyzer/ksr-rewrite-site
+source src/vs/analyzer.vs
+span sha256:d43d257c5f0144b335a77e73b6328dc3d4b77e06e0e294b41296272d85eeaeab 6357
+module fn fn.wasm sha256:58d067618645f6eb059eecb281cced3d21da39749cef511e8016640f0e3e2c96 16421 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer-scope/nsc-name"
+leaf fn 2 "values-equal"
+leaf fn 3 "/"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer/ksr-defs"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "form-count"
+leaf fn 9 "identity"
+leaf fn 10 "vs.analyzer/ksr-template"
+leaf fn 11 "vs.analyzer/ksr-init-slots"
+leaf fn 12 "vs.analyzer/mx="
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/ksr-slot-sym"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "ksr$xs$"
+leaf fn 19 "vs.analyzer/reader-symbol"
+leaf fn 20 "greater-or-equal"
+leaf fn 21 "vs.analyzer/ksr-path-prefix?"
+leaf fn 22 "vs.analyzer/ksr-all-bound"
+leaf fn 23 "vs.analyzer/ksr-all-syms"
+leaf fn 24 "vs.analyzer/ksr-head-names"
+leaf fn 25 "vs.analyzer/ksr-form-has-sym?"
+leaf fn 26 "vs.analyzer/ksr-collect-writes"
+leaf fn 27 "vs.analyzer/ksr-state-seq"
+leaf fn 28 "seq"
+leaf fn 29 "vs.analyzer/accumulator-2"
+leaf fn 30 "vs.analyzer/make-list"
+leaf fn 31 "next"
+leaf fn 32 "let"
+leaf fn 33 "first"
+leaf fn 34 "recur"
+leaf fn 35 "vs.analyzer/ksr-materialize"
+leaf fn 36 "loop"
+leaf fn 37 "if"
+leaf fn 38 "vs.analyzer/accumulator-4"
+inline vs.analyzer/ksr-acc-cat
+inline vs.analyzer/ksr-def-entry
+inline vs.analyzer/ksr-entry-chain
+inline vs.analyzer/ksr-qname
+inline vs.analyzer/ksr-slot-idx
+inline vs.analyzer/ksr-slots-dup?
+inline vs.analyzer/ksr-vec-has-sym?
+inline vs.analyzer/ksr-vec-push
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

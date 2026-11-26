@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ksr-form-has-sym?
+source src/vs/analyzer.vs
+span sha256:364f5b09d2471a40e1dabf964a49ce5bed9cb5eb84f7c084f9baa2b5278cd165 340
+module fn fn.wasm sha256:d013c57a2e43b828a2537f717b30fb2c40c805db37e67a2f95ee238770ee24f7 1455 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.analyzer/form-set?"
+leaf fn 2 "form-count"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/ksr-form-has-sym?"
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/ksr-acc-cat
+source src/vs/analyzer.vs
+span sha256:a25ae427e67b4a2d77ab0243a010bc23dd0a8c947dab0047a64df5c7e44bd6ed 153
+module fn fn.wasm sha256:b4a723d74759552c42051818d1f76f35630a708e36cf26a5fd23e95109035c1e 651 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/reader-accum-push"
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

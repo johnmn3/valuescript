@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/ksr-head-names
+source src/vs/analyzer.vs
+span sha256:8927b8ace297927bf9d17ae7cf38edd1d05486d63d5af382a794ca279ceb3823 482
+module value value.wasm sha256:811377bca2036417775910d726a3974c647b1a63cbe0f592764f61e825fd0a37 1114 kind=2
+leaf value 0 "vs.analyzer/reader-accum-new"
+leaf value 1 "let"
+leaf value 2 "loop"
+leaf value 3 "fn"
+leaf value 4 "if"
+leaf value 5 "do"
+leaf value 6 "case"
+leaf value 7 "cond"
+leaf value 8 "when"
+leaf value 9 "when-not"
+leaf value 10 "->"
+leaf value 11 "->>"
+leaf value 12 "cond->"
+leaf value 13 "cond->>"
+leaf value 14 "quote"
+leaf value 15 "syntax-quote"
+leaf value 16 "try"
+leaf value 17 "catch"
+leaf value 18 "finally"
+leaf value 19 "throw"
+leaf value 20 "recur"
+leaf value 21 "var"
+leaf value 22 "new"
+leaf value 23 "set!"
+leaf value 24 "def"
+leaf value 25 "defn"
+leaf value 26 "defn-"
+leaf value 27 "ns"
+leaf value 28 "declare"
+leaf value 29 "letfn"
+leaf value 30 "count"
+leaf value 31 "nth"
+leaf value 32 "vs.analyzer/reader-symbol"
+leaf value 33 "vs.analyzer/reader-accum-push"
+leaf value 34 "vs.analyzer/make-vector"
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

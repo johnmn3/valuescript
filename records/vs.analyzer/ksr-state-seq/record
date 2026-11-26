@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/ksr-state-seq
+source src/vs/analyzer.vs
+span sha256:4021cc50a53d3418fc6d3a6943e2652b2d8feb83eb242b6735a9bdd926433663 504
+module fn fn.wasm sha256:c67a42401191b8314a2492163aaf4d0aae298026f7ca2eef5246070d59f1b1a8 1541 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/ksr-val"
+leaf fn 4 "vs.analyzer/ksr-temps"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "reset!"
+leaf fn 8 "ksr$t"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer/reader-symbol"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/ksr-state"
+inline vs.analyzer/ksr-temp!
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

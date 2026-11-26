@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/ksr-template
+source src/vs/analyzer.vs
+span sha256:7e45ba6899d598035580222a2f644deaa4929ee6fbb21801596932c771d5a568 3249
+module fn fn.wasm sha256:b67a1a8ba8472203e7a530578dfa7b939c6858f2306e1ba8d11d7200fdcd1530 5558 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "\x02:twice-defined"
+leaf fn 3 "values-equal"
+leaf fn 4 "defn"
+leaf fn 5 "defn-"
+leaf fn 6 "vs.analyzer/ksr-defn-parts"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/accumulator-4"
+leaf fn 10 "name"
+leaf fn 11 "keys"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "as"
+leaf fn 14 "vs.analyzer/accumulator-3"
+leaf fn 15 "vs.analyzer/accumulator-1"
+leaf fn 16 "vs.analyzer/accumulator-2"
+inline vs.analyzer/ksr-acc-cat
+inline vs.analyzer/ksr-sym-named?
+inline vs.analyzer/ksr-vec-has?
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a

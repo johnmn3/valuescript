@@ -1,0 +1,23 @@
+vs-record 1
+name vs.analyzer/ksr-apply-update
+source src/vs/analyzer.vs
+span sha256:560768b9fc657d903bb6c515e5a1356da98ee620e2bedd5505c8f6327c1d3c20 527
+module fn fn.wasm sha256:d5213ebc1d517e88937aa7ee62717bc954710f8d4804fc3e38ae19de881ff9b7 3147 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "vs.analyzer/accumulator-1"
+leaf fn 2 "vs.analyzer/make-vector"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.analyzer/mx="
+leaf fn 5 "identity"
+leaf fn 6 "vs.analyzer/ksr-val"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "values-equal"
+leaf fn 11 "vs.analyzer/accumulator-2"
+inline vs.analyzer/ksr-acc-cat
+inline vs.analyzer/ksr-chain-put
+inline vs.analyzer/ksr-slot-idx
+inline vs.analyzer/ksr-val-seq
+layout value
+minter 7da3b25b453636afe9d70c22b1ec705c6aff5a5bada6270de611156d941b988a
