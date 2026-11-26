@@ -202,3 +202,10 @@ Moved (ls-remote verified): perfb/int-door @ aab4dfa07e handed over (landing mai
 Running: THE CHAR CODE OPERAND (the probe's message reads boxed their f64 index and called the host: box-i32 16.6% of samples) — committed, harvest + pair 7 building; expectations of its new test verified on the pre-change pair's host path.
 Next: the per-round var read (prog:lookup-value 27.5%: identity-cache hit still pins, derefs and keeps into the iteration scope) — a program_runtime change, probe-pair route.
 Blocked: none.
+
+## UPDATE — 2026-11-26 18:48 ET — perfb — speed gate 0.29, handed over
+Moved (ls-remote verified): perfb/int-door @ 370f7d2bea handed over (landing mailbox @ a0dbb06532) — THE CHAR CODE OPERAND on top of units 1–2, layer vs.base (emitters). Pair 1db1edbe: land clean, **SPEED-GATE 1.04 s vs 7c781f15 3.61 s = 0.29**; interleaved on the gate's input: unit 2 578–599 ms → 367–374 ms (CP26-compiled probe 3,692–4,373 ms, ~10x); 17/19 named tests, both reds identical on CP26.
+Probe parked: what remains is the per-round var read (lookup-value 48%, its keep tossed at the iteration close 36%) — needs a pinned no-keep read row in program_runtime (kernel probe-pair route); named, not started.
+Lazy footprint measured (pair 7, memstat live blocks per held element): map-inc 2.4 · interleave 5.0 · partition 7.3. A realized carrier keeps LZSQ frame + per-carrier force closure + atom + LZST state + cons + box; the atom/state are the D5-62 ruling's; the force closure (slot 0, never cleared) is the one non-ruled block — a protocol change with $cv_lzhead (kernel). seq_combinators stays a named unit.
+Running (PB box, alone): item 5 — records.vs check compiled by CP26 vs by pair 7 vs records.py, interleaved x2 on this tree (the emitter arms target exactly the check's per-op floor: charCodeAt in compares/arith, raw reads).
+Blocked: none.
