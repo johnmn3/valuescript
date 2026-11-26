@@ -538,7 +538,7 @@
          [libs rstart] (if repl?
                          (let [udefs (program-defs ctx (vec (concat (when names-test [ctest]) libs [file])))
                                embed (str v "/src/vs/repl/embed.vs")
-                               ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.fetch"))
+                               ctx2 (if (link-core-first? ctx) ctx (assoc-in ctx [:env "LIB_CHAIN_SKIP"] "vs.http"))
                                libs (dedupe-into libs (conj (c/lib-chain ctx2 embed) embed))
                                nsf (rd/ns-form-src (or (c/read-source ctx file) ""))]
                            [libs (if (seq nsf)

@@ -1,5 +1,6 @@
-(ns vs.fetch
-  "vs.fetch — the HTTP client (L15 C25, gap G7; VSv1's vs.fetch, 1b37d45e:src/vs/stdlib/fetch.js) over the host
+(ns vs.base.http
+  "vs.base.http — the HTTP client (the base, was vs.fetch; a program names vs.http, the facade over eve.http that keeps
+   these names: John's layering, INSPECT-SIMULATOR-PLAN U1 L9) — (L15 C25, gap G7; VSv1's vs.fetch, 1b37d45e:src/vs/stdlib/fetch.js) over the host
    bridge's fetch family (vs.host, L18 C1). A program's request is one `fetch` op; the host makes the platform call
    (Node's fetch, the Python host's urllib, a Worker's fetch) and answers the response. The call blocks until it is
    answered — no Promise: the host suspends or waits.

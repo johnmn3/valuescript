@@ -3,7 +3,7 @@
    a KV put and get, and a Durable Object stub call — and answers all three results in one JSON response. The DO
    stub's target is this same program running as the object: it answers GET /do-target. The KV put is then listed
    through vs.cf.kv's client (connect's `list`: the page the facade builds from the host's answer)."
-  (:require [vs.http.server :as server]
+  (:require [vs.http-server :as server]
             [vs.host :as host]
             [vs.cf.kv :as kv]
             [vs.cljs.json :as json]))

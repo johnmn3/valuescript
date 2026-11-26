@@ -111,51 +111,76 @@ on VS is a defect to fix and land, not a reason to drop it. Done: the stream's `
 Done per row: the face's own tests (ported eve tests where eve has them), every caller of the retired duplicate moved,
 the duplicate deleted, `scripts/check-wasm-ratchet` and `check-js` green.
 
-*U1's layering (John, 2026-11-26 ~11:55 AM ET, near-verbatim: "The base thread api needs to be hidden behind
-vs.base.thread, etc. Then vs.thread should be the public api. And it should provide everything the old one did. Users
-should not have to know about the base impls. That goes for all eve features in VS. The apis that eve sits on, if they
-re-expose the same apis, they need to hide their base impls behind a base ns, then have the eve impls live on those,
-and then have the public impls sit in the one-true-place that users know as the api.")* Three layers: **`vs.base.X`**
-(the VS substrate an eve adapter is built on) ← **eve's adapter and eve's portable namespace** ← **`vs.X`**, the one
-public API: eve's implementation, plus whatever the old `vs.X` offered that eve does not. Enumerated by measurement
-(2026-11-26 11:58 AM ET: each adapter under `vendor/eve/adapters/*/vs`, its `:require`s and fully qualified `vs.*` calls;
-then every `vs.*` namespace against eve's 148 roots by feature):
+*U1 — THE LAYERING (John, 2026-11-26, two rulings, near-verbatim).*
+- **~11:55 AM ET:** "The base thread api needs to be hidden behind vs.base.thread, etc. Then vs.thread should be the
+  public api. And it should provide everything the old one did. Users should not have to know about the base impls.
+  That goes for all eve features in VS."
+- **~12:10 PM ET:** "All of this stuff has a base vs impl. All of it has a eve impl. We're plugging some of the base
+  impls into eve adapters to make it go. We have not yet finished wrapping the VS surface api back over the eve impl.
+  … Every VS impl becomes the 'base impl' that goes behind `vs.base.*` and all `vs.*` becomes mostly a facade over
+  eve over vs.base." Also: "we need to normalize the names. None of this weird stuff."
 
-| # | VS namespace today | what eve builds on it (adapter) | the public API it must become | base |
-|---|---|---|---|---|
-| A1 | `vs.thread` (the mesh) | `eve.thread-host`, `eve.process`, `eve.host` | `vs.thread` = eve.thread + every old `vs.thread` name | `vs.base.thread` — kernel and core bind its names (`mesh.vs` exports `mesh:vs.thread/…`, boot's `lk_mesh_keep`, core's `"vs.thread/pool-config"`): a landing |
-| A2 | `vs.net.bytes` | `eve.crypto` | `vs.net.bytes` = eve.net.bytes + the old names | `vs.base.bytes` |
-| A3 | `vs.mmap` | `eve.region` | `vs.mmap` = eve.region (eve.read-region) + the old names | `vs.base.mmap` |
-| A4 | `vs.http.server` | `eve.http-server` | `vs.http.server` = eve.http-server + the old names | `vs.base.http.server` (and `vs.http.net`, the net-family server it sits beside) |
+**The rule.** Three layers, for every eve feature:
+1. **`vs.base.<name>`**: VS's own implementation as it is today. That includes the kernel's modules where the
+   implementation lives there. No program names it.
+2. **eve's implementation**: eve's portable namespace, on VS through eve's adapter, which plugs the base in.
+3. **`vs.<name>`**: the one public API, a facade over eve that also keeps every name the old VS namespace offered.
 
-Bases eve builds on that eve does NOT re-expose under the same API (they stay where they are): `vs.core` (the
-language), `vs.host` (the bridge's frames: `eve.http`, `eve.dom.vs-host`; eve.host is a different API, the host
-contract, and is no face of it), `vs.cljs` (`eve.dom.vs-host`), `vs.interop` (`eve.types`).
+**Names are normalized.** The facade is eve's name with `eve.` → `vs.`, and the base is `vs.base.` + that. A VS name
+that does not mirror eve's is retired with its callers moved, not aliased: `vs.fetch`, `vs.tier`, `vs.eve-disk`,
+`vs.net.remote-atom`, `vs.net.coordinator`, `vs.net.blob-io`, `vs.net.walk`, `vs.net.blob-crypto`, `vs.net.eve-wire`,
+`vs.http.server`, `vs.thread.api`.
 
-VS public namespaces that duplicate an eve feature with no base role. VS's own implementation is retired and the
-name becomes eve's face, keeping its old names:
+**Internal callers sit on the base.** VS's own libraries and eve's adapters require `vs.base.*`. Programs and tests
+require `vs.*`.
 
-| # | VS today | eve | note |
-|---|---|---|---|
-| B1 | `vs.fetch` (over vs.host) | `eve.http` (client) | eve.http's adapter sits on vs.host directly |
-| B2 | `vs.crypto` | `eve.crypto` | |
-| B3 | `vs.tier` | `eve.net.pages` | |
-| B4 | `vs.net.snapshot` | `eve.net.snapshot` | |
-| B5 | `vs.net.graft` | `eve.net.graft` | |
-| B6 | `vs.net.blob-io`, `vs.net.walk` | `eve.net.blobs` | one public name, `vs.net.blobs` (its face is written) |
-| B7 | `vs.net.blob-crypto` | `eve.net.crypto` | |
-| B8 | `vs.net.coordinator` | `eve.net.wire` | one public name, `vs.net.wire` (its face is written) |
-| B9 | `vs.net.remote-atom` | `eve.net.atom` | deleted; the program API is `vs.atom/at` + the core's `@`/`swap!` (U2) |
-| B10 | `vs.eve-disk` | `eve.atom` (disk atoms) | `vs.atom` |
-| B11 | `vs.net.eve-wire` | `eve.wire` / `eve.codec` | |
-| — | `vs.dom` | `eve.dom` | already this shape (eve.dom is the impl; vs.dom the API) |
+**The map.** Measured 2026-11-26 12:12 PM ET:
+- eve's 148 namespaces (`src/vs/eve_stream.vs`'s roots, each ns doc read);
+- the `vs.*` namespaces of `src/vs`;
+- the kernel's modules (`src/vs/kernel/wasm`);
+- eve's VS adapters (`vendor/eve/adapters/*/vs`) and what each requires.
 
-Kept, no eve counterpart: `vs.net.s3-sign` (SigV4; eve's presign is HMAC), `vs.merkle`, `vs.meter`, `vs.memstat`,
-`vs.watcher`, `vs.nexus`, `vs.http.router`, `vs.http.url`, `vs.cf.*`. eve features with no `vs.*` name yet get one
-where a program names them (`vs.atom`, `vs.thread.*`, `vs.net.*` are written; eve.stm, eve.sorted, eve.flat.*,
-eve.dataset.*, eve.alpha.*, eve.edn, eve.digest … follow the same rule). The faces written today under other names fold
-into this: `vs.thread.api` becomes `vs.thread` itself (A1); `vs.thread.pool`, `.server`, `.net`, `.domain` and `.probe`
-are its sub-namespaces, as eve.thread's are.
+| # | family: eve namespaces | VS base today → `vs.base.*` | eve's VS adapter (the plug) | `vs.*` facade | state |
+|---|---|---|---|---|---|
+| L1 | **threads**: eve.thread, eve.thread.{pool,cell,descriptor,domain,fold,future,meta,net,probe,rung,server,task}, eve.thread-host, eve.process | `vs.thread` (the mesh) → `vs.base.thread`; kernel `mesh.vs`, `thread_word.vs` | eve.thread-host, eve.process, eve.host | `vs.thread` (+ `vs.thread.<eve sub-ns>`) | **source done** `8cac599215`; landing (kernel + corpus) posted 12:03 PM |
+| L2 | **atoms and domains**: eve.atom, eve.view, eve.read-region, eve.stm, eve.process-slab, eve.jlog, eve.fsync, eve.keyring, eve.guard | core's atom (kernel `atom.vs`, `eve.vs`, `eve_core.vs`); `vs.eve-disk` → `vs.base.atom` | eve.region (on `vs.mmap`), eve.slab-io, eve.flat-io | `vs.atom` (`at` written, `542f2eefb3`), `vs.view`, `vs.stm`, `vs.jlog`, `vs.keyring` | `vs.atom/at` written |
+| L3 | **memory and allocator**: eve.mem, eve.region, eve.slab-io, eve.deftype-proto.{alloc,coalesc,data}, eve.tally, eve.retire, eve.gc, eve.digest | kernel `alloc.vs`, `tally.vs`, `retire.vs`, `slab_io.vs`, `merkle.vs` / `digest_module.vs`; `vs.mmap` → `vs.base.mmap`; `vs.merkle` → `vs.base.digest`; `vs.memstat` (reads the kernel) | eve.region, eve.slab-io, eve.gc (none) | `vs.mem`, `vs.region`, `vs.tally`, `vs.retire`, `vs.digest` | to do |
+| L4 | **collections and types**: eve.map, eve.vec, eve.set, eve.list, eve.map-entry, eve.rseq, eve.sorted, eve.hamt-util, eve.hamt-batch, eve.coll, eve.core, eve.array, eve.obj, eve.obj.impl, eve.record, eve.record-context, eve.deftype, eve.deftype.*, eve.deftype-proto.*, eve.type, eve.type-readers, eve.types, eve.protocol, eve.fast-proto | kernel `kmap.vs`, `vec.vs`, `vec_transient.vs`, `list.vs`, `hamt.vs`, `eve_hamt_util.vs`, `kcoll.vs`, `kval.vs`, `rb.vs`, `sarr.vs`, `sstruct.vs`, `node_shapes.vs`; `src/vs/kernel_collections.vs`; `vs.interop` (eve.types) | eve.host, eve.types, eve.host-completion | `vs.map`, `vs.vec`, `vs.set`, `vs.list`, `vs.sorted`, `vs.array`, `vs.obj`, `vs.record`, `vs.deftype`, `vs.type`, `vs.protocol` | to do; **open:** below |
+| L5 | **numbers and values**: eve.numeric, eve.math, eve.int32, eve.compare, eve.uuid, eve.clock, eve.platform, eve.host | kernel `numtower.vs`, `string.vs`; core's numbers, compare, uuid, clock | eve.int32, eve.host | `vs.numeric`, `vs.math`, `vs.compare`, `vs.uuid`, `vs.clock` | to do |
+| L6 | **codec, wire, flat**: eve.codec, eve.wire, eve.bin, eve.edn, eve.encoding, eve.crc32, eve.flat, eve.flat.* (17) | kernel `serial.vs`, `extcid.vs`, `enc.vs`, `kval.vs`; `vs.net.eve-wire` → `vs.base.wire`; core's EDN reader | eve.encoding, eve.flat-io | `vs.codec`, `vs.wire`, `vs.bin`, `vs.edn`, `vs.encoding`, `vs.flat.*` | to do |
+| L7 | **crypto**: eve.crypto, eve.net.{sha256,sha512,aes,gcm,ed25519,edwards,ell2,bignum,bigops,u64,xxh3,portable-crypto} | kernel `sha256.vs`, `sha512.vs`, `aes.vs`, `gcm.vs`, `ed25519.vs`, `hkdf.vs`, `xxhash.vs`; `vs.crypto` → `vs.base.crypto` | eve.crypto | `vs.crypto`, `vs.net.<eve name>` | to do |
+| L8 | **network atoms**: eve.net.{atom,wire,blobs,snapshot,graft,pages,codec,crypto,store,presign,broker,broker-disk,gateway,run,platform,json,bytes} | `vs.net.coordinator` → `vs.base.net.wire`; `vs.net.blob-io` + `vs.net.walk` → `vs.base.net.blobs`; `vs.net.snapshot`, `vs.net.graft` → `vs.base.net.*`; `vs.net.blob-crypto` → `vs.base.net.crypto`; `vs.tier` → `vs.base.net.pages`; `vs.net.bytes` → `vs.base.net.bytes`; `vs.cljs.json` (json); `vs.net.remote-atom` **deleted** (U2) | eve.http (on vs.host) | `vs.net.<eve name>` (written: broker, store, presign, wire, run, blobs); the atom is `vs.atom/at` | partly written |
+| L9 | **http**: eve.http, eve.http-server | `vs.fetch` → `vs.base.http`; `vs.http.server` → `vs.base.http-server` (+ `vs.http.net`, the net-family server) | eve.http, eve.http-server | `vs.http`, `vs.http-server` | `vs.base.http-server` under eve.http-server measured 12:15 PM (counter_do under cf_sim: 1, 2, sql row) |
+| L10 | **dom**: eve.dom.{core,codec,headless,vs-host} | the page bridge (vs.host's dom family; `term/hosts/browser`) | eve.dom.vs-host | `vs.dom` (and `vs.dom.<eve sub-ns>`) | facade exists; names to normalize |
+| L11 | **datasets**: eve.dataset, eve.dataset.{argops,batch,functional}, eve.alpha, eve.alpha.{col,ds,tensor}, eve.tensor | none (eve only) | — | `vs.dataset.*`, `vs.alpha.*`, `vs.tensor` | to do (plain facades) |
+
+**What 12:08 PM said and the 12:10 ruling changes.** At 12:08 PM I measured `vs.net.bytes` (byte strings) against
+eve.net.bytes (byte vectors) and `vs.mmap` against eve.region (regions, not file maps), found different APIs, and left
+both in place. Under the 12:10 ruling every VS implementation goes to the base anyway:
+- `vs.net.bytes` → `vs.base.net.bytes` (VS's internal libraries keep byte strings there), and the public
+  `vs.net.bytes` is eve's, byte vectors;
+- `vs.mmap` → `vs.base.mmap`, under eve.region; the public face of regions is `vs.region` / `vs.mem`.
+A program that used the byte-string names moves to the facade's byte vectors. That is a representation change, and it
+is named here so no caller meets it unawares.
+
+**Stays as it is, VS-only, no eve counterpart:**
+- the language itself: `vs.core`, the compiler, `vs.main`;
+- `vs.host` (the bridge's frames; eve.host is a different contract);
+- `vs.cljs`, `vs.interop`, `vs.net.s3-sign` (SigV4; eve's presign is HMAC), `vs.meter`, `vs.memstat`, `vs.watcher`,
+  `vs.nexus`, `vs.http.router`, `vs.http.url`, `vs.cf.*`, `vs.dom`'s page side.
+
+**Open (one question, L4):** the language's own literals and core fns — `{}`, `[]`, `#{}`, `atom`, `swap!` — are the
+kernel's implementation, which is the base.
+- Do clojure.core's literals stay the kernel's, with `vs.map` / `vs.atom` … the facade a program names when it wants
+  eve's API (`at`, domains, views)?
+- Or does the core itself become a facade over eve.map / eve.atom?
+- Recommended: the first. The kernel is eve's memory model natively, the same layouts eve.net.codec reads ("the
+  kernel's own layouts"), and every core call would otherwise pay an adapter hop.
+
+**Order:** L1 (landing) → L9 → L8 (with U2/U3) → L2–L3 (U2's atom) → L6–L7 → L4–L5 → L10–L11. Each row is one change
+set: the base moved, internal callers moved, the facade written over eve keeping the old names, the old odd name's
+callers moved, and the row's own tests run. A row that moves a kernel- or core-bound name (L1–L5) is a landing item; the
+others are lane commits, plus the eve family's re-mint when an adapter's require moves.
 
 **U2 — the atom on the broker.** An ordinary atom whose root lives at a broker: core `@` and `swap!` on it go deref
 root → `f` on the peer's slab → new blocks to the store → CAS the root (409 backs off and retries), the network tier

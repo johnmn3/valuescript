@@ -3,7 +3,7 @@
    write, close), for a host that owns sockets and nothing of HTTP: the native host (vs-load --host,
    spike/chicory-selfhost/aot/vs-bridge-net.h) and the Python host's --bridge alike. What a request MEANS — its head,
    its body, the answer's bytes — is this namespace's; a socket call is the host's (vs/docs/architecture.md §Host
-   capabilities). vs.http.server serves the same Ring handlers over the http family, where a host owns HTTP itself.
+   capabilities). vs.http-server serves the same Ring handlers over the http family, where a host owns HTTP itself.
 
    (serve handler opts)   blocks, answering requests until the listener closes. opts: :host (default \"127.0.0.1\"),
                           :port (0: any), :on-listen (fn [port]) called once the socket listens.
@@ -20,7 +20,7 @@
    idle connection (a browser's speculative one) never holds up another.
 
    THE MEMORY: each event — an accept, a read, a write answered — is a unit (vs.core/rt-unit-begin / rt-unit-end, as
-   vs.http.server's requests): what handling it allocated goes with it. What lives across events — the connections'
+   vs.http-server's requests): what handling it allocated goes with it. What lives across events — the connections'
    buffers, the requests in flight — is in this namespace's atoms, which hold it past the unit." {:vs/lang true}
   (:require [vs.host :as host]
             [vs.net.bytes :as b]

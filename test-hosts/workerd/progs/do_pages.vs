@@ -16,7 +16,7 @@
                  (vs.tier/kstat-tier, the plan's rt-kstat-tier), not memory bytes.
      (GET /net-bound — Phase 3 unit 3.2's network value read through the block tier under a working-set bound — went
      with the block tier: a network value is fetched and decoded whole, vs.net.remote-atom over eve.net.codec.)"
-  (:require [vs.http.server :as server]
+  (:require [vs.http-server :as server]
             [vs.host :as host]
             [vs.mmap :as mmap]
             [vs.tier :as tier]))

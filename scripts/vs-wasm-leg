@@ -2083,7 +2083,7 @@ compose_argv() {
       # core's (link_core_first); over an older link it and the libraries only it requires are not composed, and the
       # REPL names the miss: `Unable to resolve symbol: vs.fetch/fetch in this context` (vs.repl.eval c-js-var) — a
       # `vs.` require is the link's to serve, so embed's require of it raises nothing (analyzer.vs THE TOP-LEVEL NS OPS)
-      local rskip=""; link_core_first || rskip="vs.fetch"
+      local rskip=""; link_core_first || rskip="vs.http"
       while IFS= read -r l; do
         [ -n "$l" ] || continue
         case " ${libs[*]} " in *" $l "*) continue ;; esac

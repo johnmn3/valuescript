@@ -4,7 +4,7 @@
    cases as vs/test-hosts/progs/blob_io.vs (PUT then GET by presigned URL straight to the store, the SHA index, ciphertext in
    the store, the address check, a 404), answered as one JSON object on GET /run. The binary PUT is the wrapper's
    `:body-as :b64` path (the fetch op's 8th argument). VSv1: 1b37d45e:src/vs/net/blob_io.js, src/vs/eve/crypto.js."
-  (:require [vs.http.server :as server]
+  (:require [vs.http-server :as server]
             [vs.net.blob-io :as b]
             [vs.net.bytes :as bytes]
             [vs.net.walk :as walk]

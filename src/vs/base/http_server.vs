@@ -1,5 +1,7 @@
-(ns vs.http.server
-  "vs.http.server — a Ring handler served over the host's HTTP family (L18 C3, HOST-03).
+(ns vs.base.http-server
+  "vs.base.http-server — a Ring handler served over the host's HTTP family (L18 C3, HOST-03). The base eve's VS
+   http-server adapter (eve.http-server) and vs.cf.worker are built on; a program names vs.http-server, the public API
+   (John's layering, 2026-11-26; INSPECT-SIMULATOR-PLAN U1 row L9). Was vs.http.server.
 
    VSv1's Node server (1b37d45e:src/vs/stdlib/http/server.js) was JavaScript around `node:http`: a request became a
    Ring request map, the handler answered {:status :headers :body}. Here the host (Node's vs-serve-node.mjs, a
