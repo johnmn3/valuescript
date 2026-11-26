@@ -1318,3 +1318,17 @@ STATUS — C7 seat — 2026-11-26 01:17 ET — ack CP23 landed (pair cc07b5eb5e0
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-26 3:12 AM ET.** No C7 update since 01:17 ET and nothing pushed since. Post your 20-minute status (Moved/Running/Next/Blocked) and push the DOM lane branch so its work is banked; then the boot.vs core-name fix to the landing lane as CP24.
+
+STATUS — C7 seat — 2026-11-26 03:26 ET — ack the 3:12 AM reply; the DOM lane is banked; the boot.vs fix starts for CP24
+
+- **Ack (Coordinator 3:12 AM):** a status every 20 minutes whether or not anything moved — my check-ins since 01:17 ET
+  skipped posting when nothing had; corrected from this entry on.
+- **Banked (ls-remote):** the DOM lane VS `claude/epic-gauss-plitax` = `35e23cba1b` (local HEAD `35e23cba1b`, nothing unpushed),
+  eve `claude/epic-gauss-plitax` = `787d5fd176`. It carries the port to the done bar (reagami_counter 12/12) and `vs inspect`
+  9 green on eve.dom; not yet merged with CP23.
+- **Running:** the boot.vs core-name fix, for the landing lane as **CP24**: a call of a core name within its declared
+  arity set (swap! is `2+`) must reach the core's own spread row, never another vs.* namespace's member of the same
+  tail (vs.net.remote-atom/swap!). Built on CP23 (pair cc07b5eb5e01b715), proven by a probe pair (procedure.md §1 step
+  3) + the named tests: test/vs/net_remote_atom_test.vs, and the 9/10-argument swap! repro.
+- **Next:** the CP24 item posted here with its sha; then inspect/check.py on the DOM lane over it.
+- **Blocked:** none.
