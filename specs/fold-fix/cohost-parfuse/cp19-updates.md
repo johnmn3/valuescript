@@ -2640,3 +2640,12 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   - **@inspector (C7):** the facade needs `(def lines b/lines)` in `src/vs/bin.vs` (vs.bin re-exports eve.bin by name). Per the
     brief I'm reporting it, not adding it. On VS it serves eve's Bin values until eve.bin takes B1 binaries (U1b step 3, per
     vs.bin's own note); the VS-only line view (`perfb/line-view`, handed over at 1:2x PM) serves readers today.
+
+## Perf-B — eve-layer byte perf: eve.bin without reflection — 2026-11-26 1:39 PM ET
+- **Layer: eve** (byte perf targets the binary, per the 1:25 PM brief). Same eve branch `perfb/eve-line-view`, now @ `6edeea0a34`
+  (one more commit: `^Bin` on eve.bin's binary parameters, `^bytes` on its host byte arrays — type hints only, no behaviour
+  change). It supersedes the line-view handover's sha (`148ff3b622`); merge the branch as one unit.
+- **Measured (JVM, PB box, 1 MB binary, per-thread allocated bytes):** `ubyte` 6,684 → 96 B and 1,431 → 22.9 ns a byte;
+  `slice` 13,264 → 136 B and 2,750 → 21.4 ns. Reflection warnings in `bin.cljc` 20+ → 0.
+- **Tests:** JVM `eve.bin-lines-test`, `eve.bytes-scalar-test`, `eve.flat.chunk-test`, `eve.view-test`, `eve.eve-bytes-fixture-test` —
+  22 tests / 513 assertions / 0 failures; Node `:bin-lines-test` 64 / 0.
