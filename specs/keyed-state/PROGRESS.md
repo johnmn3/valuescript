@@ -861,3 +861,19 @@ else? scan already used the house idiom — the gates did not. FIX
 (scratch, riding devlink43): both :else gates use (reader-keyword? +
 (name ...) = "else"); both even? calls use (= 0 (bit-and n 1)). No bare
 odd?/even? remain in the block. Sixth producer fix of the seat.
+
+## EMITTED-COND :else CONVICTED — 2026-11-25 ~21:2x ET (successor seat 2)
+devlink43: fsm fires (cond-gate fix holds) but the link refuses the
+rewritten form — "vs-analyze: unsupported form ?". Shape bisection:
+case-with-direct-assoc-arm compiles; cond-only-with-write fails. A
+skeleton dump of the emitted form (scratch ksr-skel, since removed)
+shows the per-slot (cond test val :else val) with its :else element a
+CODE-SIDE keyword value, not a reader keyword form: ksr-states cond
+arms loop stored the bare literal :else as the else arms test, and the
+analyzer proper has no rule for a bare host keyword inside a form (the
+same form-vs-value wall as the (= form :else) declines). FIX (scratch,
+riding devlink45): the else test is stored as (reader-keyword "else"),
+the house constructor. Seventh producer fix of the seat. Remaining
+verification: vcond + fsm_scan + nested_state compile AND run correct
+on devlink45, then the port (strip taps, block + records to the branch,
+merge CP21 tip 48a3ecf8db, museum A/B vs the CP21 scoreboard lineage).
