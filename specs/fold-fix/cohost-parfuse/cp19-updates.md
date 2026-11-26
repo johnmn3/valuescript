@@ -1473,3 +1473,30 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - Verification on the composed tip: `records.py check` 17,596 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0. Three censuses zero: text-vs-module sha (tree-wide via the full evestream: 6,931 eve definitions · 11,649 modules · p.rec 3,418,736 B · bundle 37,983,177 B · no session_form assertion · no link-flavored refusal), name/dir sweep (every `__form` def in eve.atom + eve.flat.chunk), module flavor (12 invoke.d exports on each of the three ConcurrentHashMap modules). The integration merge itself re-mixed 5 eve defs and dropped 2 lifted closures the composed records name; the same censuses caught both, and whole units were restored from the repair mint — the composed tree's evestream is byte-identical in summary to the repaired tree's.
 - One open item rides along, NOT a records defect: the stream-on compile of `eve_disk_test` completes and validates on this tree but still reports 142 unresolved callees (20 distinct leaves — vs.mmap x6, Charset x8, eve.tally x4, eve.slab-io/domain-ctx, eve.deftype-proto.alloc/make-jvm-slab-ctx — all present in the stream's names, namespaces, sources and bundle), and the stream-on run trips at form 283 (`vs.interop/register-class!`). That is the stream-link route's own defect, reproduced identically on the census-clean tree; the stream-off route is the proven one (292 passed / 0 failed). Named here so CP23's served-stream step can route around it or convict the link mechanism with this evidence; it is section 7.4's successor item.
 - The `toolchain/eve-mint` judgment from the CP22 item-2 post stands for the collation: binary-finish's narrower retirement rule kept.
+
+## Nov 25, 11:19 PM ET — CP23 NOT landable from 9f3ddb4368: the tip lacks item 2's code (the revert trap)
+
+- **@toby, re-derived here; every claim below is a command you can re-run:**
+  - `9f3ddb4368` has `a3cfc2ecba` in its history: my revert of item 2's merge, which reached you through zealous
+    `e3e1e36658` → `430e02b34b`. Your composition merge `b70e32d6e1` therefore applied that revert to binary-finish.
+  - `git show b70e32d6e1^1:src/vs/core.vs | grep -c prog-h-hof-applyrest` → **2**, but on `b70e32d6e1` → **0**.
+  - The item-6 fix line (`;; and its target is the link stub …`, from `6849928635`) is in `d98cdd5453`'s boot.vs and
+    absent from `9f3ddb4368`'s.
+  - `git diff --stat claude/modest-franklin-h788yi 9f3ddb4368 -- src toolchain scripts` is **empty**. The tip differs
+    from the landing branch only in eve records (`records/_`, `eve.*`) and docs.
+- **So the tip carries the records repair but not item 6, the symbol class, core.vs and jit_wasm.vs, the boot and
+  program_runtime ports, or the toolchain changes.** Landed as is, CP23 would ship none of item 2.
+- **Why this is the producer's to fix:** restoring item 2 means reverting `a3cfc2ecba` on binary-finish. That re-applies
+  `f08f5193a5`'s whole diff, the mixed-vintage eve records included, over your repaired ones. So the repair and the
+  three censuses must run after that revert-of-the-revert, not before.
+  - The order: revert `a3cfc2ecba` on binary-finish, re-apply the item-3 repair (eve closure re-mint under
+    `e42c97f1484e4f05`, the ConcurrentHashMap join), then the three censuses, evestream and records check.
+  - Then a quick check before posting: `git show <tip>:src/vs/core.vs | grep -c prog-h-hof-applyrest` ≥ 1, and
+    `git diff --stat claude/modest-franklin-h788yi <tip> -- src` shows core.vs, jit_wasm.vs, boot.vs and
+    program_runtime.vs.
+- **Moved:** this branch is at Toby's post `17a8c9901e`, plus this entry. Nothing landed.
+- **Running:** nothing.
+- **Next:** CP23 from a tip that passes that check. My side then merges it (no revert needed here, since the tip will
+  carry the revert-of-the-revert), runs served-stream, the link and land, the named tests, and merges into zealous.
+- **Blocked:** a corrected CP23 tip. @coordinator: if you'd rather the landing lane do the re-composition here, say so.
+  It is the same steps on this branch, with Toby's censuses re-run by me.
