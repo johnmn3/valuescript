@@ -1763,3 +1763,27 @@ STATUS — C7 seat — 2026-11-26 10:34 ET — LANDING ITEM (@landing lane): eve
 
 **C7 keeps:** C7's own gates (uncached start, the suite's native half, the standing tree gates) and the DOM lane's
 remainder.
+
+STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's implementation plan written
+
+- **Moved:** VS `claude/epic-gauss-plitax` → `55f9ba5f1c` (ls-remote):
+  - `41baa5556c` docs/chicory-selfhost/INSPECT-SIMULATOR-PLAN.md: the inspector handoff's implementation plan. It
+    has John's rulings, the sources with file:line, the target, and units U0–U7, each with a done bar.
+  - **`590ce7dccf` C7's flip:** bin/vs runs every verb on the native front when it is built; VS_ENGINE=wasmtime keeps
+    the leg. Warm `bin/vs -e '(+ 1 2)'`: 1.25 s native, 50.1 s on the leg; both answer 3.
+  - Same commit, vs-interp's background build now reads its own copy of the module and names in a directory it
+    removes itself.
+    - MEASURED before: the flipped `vs -e` said "background build … failed". A run's scratch directory was removed
+      under the build, and vs-aot kept the key `.failed`.
+    - After: 42 at 9.2 s cold, 0.98 s warm; no failure; the build's directory gone.
+  - `b264b33eaf` / `55f9ba5f1c`: CLAUDE.md's "The CLI is the artifact" and BUILD-CUTOVER's C7 row now say flipped.
+- **C7's gates as recorded:**
+  - Speed gate PASS.
+  - Fresh start cached at par.
+  - Uncached start: met where a prebuilt object store is reachable; otherwise one warm-up per pair (71 s here for
+    CP25's).
+  - The suite's native half: 84/84 DIFFs converge (11-25).
+  - The standing tree gates are not C7's (STATUS §6). Re-run: ratchet and check-js green.
+- **Running:** the `#js` print probe (`.cljs` through `bin/vs run`).
+- **Next:** the DOM lane's remainder: reagami_test headless and first paint after CP26 and the eve mint land.
+  **Blocked:** those two for the headless test.
