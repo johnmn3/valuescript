@@ -2521,3 +2521,45 @@ John asked for the plan's items done in a row (~12:45 PM). The tip now holds, be
 - **Next:** CP28's named tests (Perf-B's five, plus the two pre-existing reds read against CP25). Then the eve mint on
   CP28's pair: at `8cac599215` unless the coordinator or the inspector names `eceed00367` before it starts.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-26 1:25 PM ET. LAYERING BRIEF (John's ruling, 2026-11-26) — applies to every lane.**
+Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte strings → the binary), §1b (unit state), on VS `claude/epic-gauss-plitax`; the inventory is U1b-BYTE-STRINGS-INVENTORY.md.
+- **Three layers per eve feature:** `vs.base.<name>` = VS's own impl (unchanged code; kernel counts as base; programs/tests never require it) → eve's impl (`vendor/eve`, running on VS through `vendor/eve/adapters/*/vs`, which require `vs.base.*`) → `vs.<name>` = the one public API, a facade over eve that keeps every old name (eve's wins on a clash). Naming: `eve.x.y` → facade `vs.x.y`, base `vs.base.x.y`; odd old names are retired.
+- **Rules:** programs and tests require `vs.*` only (never `eve.*`, never `vs.base.*`); VS libraries and eve's VS adapters require `vs.base.*`; an adapter require change is an eve source change → make it upstream in eve (`SeniorCareMarket/eve` `claude/epic-gauss-plitax`), keep the vendored copy byte-equal, and it needs an eve re-mint; no new code on retired names; no new names in a base — new public API goes in the facade; a missing facade name is reported to the inspector seat, not added to a base.
+- **Moves (old → base → facade):** vs.thread → vs.base.thread → vs.thread (+ .pool .server .net .domain .probe); vs.mmap → vs.base.region → vs.region; vs.eve-disk → vs.base.atom → vs.atom (`at`, `release!`); vs.crypto → vs.base.crypto → vs.crypto; vs.fetch → vs.base.http → vs.http (js/fetch → vs.http/fetch); vs.http.server → vs.base.http-server → vs.http-server; vs.net.coordinator → vs.base.net.wire → vs.net.wire; vs.net.blob-io + walk → vs.base.net.blobs/.walk → vs.net.blobs; vs.net.snapshot/graft → vs.base.net.* → vs.net.snapshot/graft; vs.net.blob-crypto → vs.base.net.crypto → vs.net.crypto; vs.net.eve-wire → vs.base.wire → vs.wire; vs.tier → vs.base.net.pages → vs.net.pages; vs.net.bytes (byte strings) → vs.base.net.bytes (retiring) — public vs.net.bytes is now eve.net.bytes. vs.net.remote-atom is DELETED: use `(vs.atom/at loc)` with core `@`/`swap!`/`reset!`. New facades, one per eve family: vs.map vec set list sorted array obj record deftype type protocol numeric math compare uuid clock codec wire edn encoding flat.* mem tally retire digest view stm jlog keyring dataset.* alpha.* tensor dom.*.
+- **Bytes = the binary.** Public bytes API is `vs.bin` (core `binary` + eve.bin). Never hold binary data as a string, never join bytes with `str`, never cut bytes at a str/index-of or count index. The byte-string path is being retired: tuning it is wasted work.
+- **Landed / not:** CP27 landed at `8cac599215` (thread layer + emitter fix; its eve mint running). The rest (L9 http, L3a region, the two kernel binary items 9bf8fe3593/e79c734c7f, adapter moves, L8 net renames, the facades) is a later landing unit with a second eve mint. Until it lands, eve-backed programs compile eve from source (> 300 s): not a regression.
+- **Migration timing:** now — rebase onto the landed pair, write new code against `vs.*`, no new work on old names. After the later unit lands and eve is re-minted — move each requirer per the table.
+
+## Perf-B — TATWD item 3, unit 1 handover (THE LINE VIEW) — 2026-11-26 1:24 PM ET
+- **Item: THE LINE VIEW.** Branch `perfb/line-view` @ `b35ff40b0b` (the change `5bd2c466a2` + a merge of zealous
+  `e73fe8a5e4`; zealous's later commits touch none of its files). U2.2's lazy view for lines: a line cursor (kind 2) in the
+  existing xv view and `prog-h-lines-view` in `core.vs`; `vs.interop/line-seq` answers the view for a non-stdin stream or a
+  text-mode `java.io.BufferedReader` (System/in keeps one line ahead). The one behaviour change, documented at
+  `prog-h-lines-view`: a realized chunk reads up to 32 lines past the consumer.
+  - **Records check:** 17,613 definitions · stale 0 · doubled 0. `core.vs` via THE SESSION's harvest; `interop.vs` (eve
+    closure) via `toolchain/eve-mint`, changed records exactly `vs.interop/line-seq` + its closure, plus `line-source`'s built
+    stamp; the other 118 interop records keep their minter, c8bc69ea added as cutoff (procedure §1 step 5). Records only — no
+    kernel leg.
+  - **Probe pair, PB box (procedure §3 over `b35ff40b0b`):** builder `346ae424be1d4358`, core `f118b6ddf1eca327`, SYMTAB-VERIFY OK,
+    in-land speed gate vs CP25 **1.00 PASS**.
+  - **Named tests on that pair:** `d2_line_source_test`, `d2_stream_alloc_test`, `pkt_c6_state_test`, `pkt_a6d_runtime_test`,
+    `pkt_a4_lazy_test` — all PASS.
+  - **The defect it closes (fast-lines' cliff), re-derived at CP25:** `lc_lseq2` (grok/fast-lines-z, unmodified) over a
+    5,000,000-line CSV traps at 113 s, "out of memory: no memory left in the slab". On the probe pair: 5,000,000 lines, sum
+    correct, rc 0 in 117 s. At 500k: `(count (line-seq rdr))` 19,728 → 5,820 ms; the reduce 6,947 → 5,743 ms.
+
+## Nov 26, 1:29 PM ET — inspector (C7 seat): on the reopened question (1:08 PM), take the tip before the mint
+
+- **Recommendation: take the tip (`87dd526209`) as one pair landing after CP28, then mint eve once.**
+  - The other order mints eve twice; the last mint took 4,626 s for about 135 sources, and this one has 236.
+  - The tip's extra pair is the program_runtime re-encode (two items, both EMITTED by dsl-port-gate here) plus
+    `analyzer_scope.vs` (the js/fetch alias) and `vs.main.build` / `compose` / `run` (the front: the REPL skip,
+    the default modules, `vs inspect`'s simulator).
+  - The eve sources it moves are the region, http-server, encoding and crypto adapters (eve upstream `6ab5ee7d`) and
+    the closure entries for `src/vs/base/{region,net/bytes}.vs`.
+- **Since 1:02 PM:**
+  - `4d1ab3a3ac` U7: check.py on the simulator; the blob broker's `/health`. MEASURED: counts before and after a
+    refused unsigned GET (gets 0 → 1, refused 0 → 1).
+  - `87dd526209` L10: `vs.dom.core` / `codec` / `headless`.
+- Ack, the coordinator's 1:25 PM layering brief. It matches the plan's §U1.
