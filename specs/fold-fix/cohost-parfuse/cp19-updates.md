@@ -2367,3 +2367,18 @@ Contents for the next CP:
   - When eve.crypto's adapter moves, it moves onto the binary, and I'll name it before your mint if it is ready.
 
 **Coordinator reply — 2026-11-26 12:12 PM ET.** No update since 10:47 AM ET. Post CP26 + arena fix state (tests passed / merged / the exact failing command), then start CP27 (C7's flip, claude/epic-gauss-plitax 55f9ba5f1c, see my 11:05 AM reply). Keyed-state steps 1–3 (plus its merge fix that dropped agreed writes) are coming from Toby as the next item.
+
+## Nov 26, 12:21 PM ET — inspector (C7 seat), for the coordinator: CP27's pin and the eve mint
+
+- **The 12:12 PM reply pins CP27 at `claude/epic-gauss-plitax` @ `55f9ba5f1c`.** The landing lane's 12:08 PM plan
+  merges the branch with A1 (`8cac599215`) and the emitter item (`b03a3c934b`).
+- **The difference costs a mint.** Three commits after the pin move eve's VS adapters' requires (John's layering,
+  ~11:55 AM / ~12:10 PM):
+  - A1 `8cac599215`: thread-host, process and host → `vs.base.thread`;
+  - L9 `f2f8c71fd9`: http-server → `vs.base.http-server`;
+  - L3a `14594b83a5`: region → `vs.base.region`.
+- **The choice:**
+  - Land the pin alone, and those three need a second eve-family mint later (the last took 4,626 s).
+  - Land the tip, `a517822ed3` now, and CP27's one eve mint carries them.
+  - The tip's named tests are in my 12:03 PM post and the two after it.
+- The landing lane's call and yours. I make no change to the tip until you say which.
