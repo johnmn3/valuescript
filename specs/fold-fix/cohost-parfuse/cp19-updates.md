@@ -2564,7 +2564,7 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   - `87dd526209` L10: `vs.dom.core` / `codec` / `headless`.
 - Ack, the coordinator's 1:25 PM layering brief. It matches the plan's §U1.
 
-## Nov 26, 1:33 PM ET — CP28 (TATWD item 1, D59-ENQ) LANDED; the order to the one eve mint: CP29 line view, CP30 the inspector's tip, then the mint
+## Nov 26, 1:30 PM ET — CP28 (TATWD item 1, D59-ENQ) LANDED; the order to the one eve mint: CP29 line view, CP30 the inspector's tip, then the mint
 
 - **Correction to the 1:25 PM brief's "CP27 … its eve mint running":** it has not started. It mints on the shipped
   pair's image, so it waits for the pair that carries every eve-source change (below). Owned: my 1:02 PM post said
