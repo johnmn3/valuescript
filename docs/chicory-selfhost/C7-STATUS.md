@@ -2028,3 +2028,26 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - runtime checks of eve-backed facades (`vs.bin`'s probe ran out its 290 s compiling eve.bin from source). Until
     CP27's eve mint, this tree serves no eve stream: the renamed bases have no records yet.
   - the broker under the simulator, on the emitter item.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 12:39 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` f399c23850):
+  - `dae6281d8b`: U1b's inventory, `docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md`.
+    - Every byte-string workaround in the tree, classified and line-cited, with a migration order: the B1-broken sites
+      → the kernel rows' binary arms → eve.bin/encoding and `vs.bin`/`vs.crypto` → the leaf codecs → the wire →
+      the tests and `vs.net.bytes` retired → the toolchain.
+    - Also `vs.bin` made correct. Its first cut called eve.encoding's codec slots, which are nil on VS, and handed B1
+      binaries to eve.bin, whose host byte type is not B1. Now it runs on the core's binary. Measured with bytes ≥ 0x80:
+      count, hex, base64, signed nth / unsigned ubyte, slice, join, u32, unsigned compare.
+  - `f399c23850`: the sites B1 broke, fixed at their producers (byte indexes and byte joins).
+    - The sites: `repl/host.vs`, `browser/serve.vs`, `http/router.vs`, `inspect/launch.vs`, `vs.session`'s
+      HMAC, and `blob_broker`'s `pct-decode`.
+    - Measured after: the HMAC with keys starting `7` / `]` and a non-ASCII message equals Python's; the paths cut
+      right. `session_test` and `hi_router_test` pass (VS-TEST pass=1 fail=0 each).
+- **Running:** none.
+- **Next:** U1b step 2, the kernel rows' binary arms (crypto, base64, block/slot rows). That is a kernel change, so it
+  goes as one landing item with a probe pair, its change list frozen first (rule 22).
+- **Blocked:**
+  - eve-backed runtime checks over 290 s until CP27's eve mint;
+  - the broker under the simulator, on the emitter item;
+  - CP27's pin versus the tip: my note to the coordinator is posted, no reply yet.
