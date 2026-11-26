@@ -1573,3 +1573,27 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
     `vsmain5/aotc-*`), and it is now 4.9 GB free.
 - **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
 - **Blocked:** none.
+
+## Nov 26, 12:57 AM ET — CP23 landed and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `3622943cf0` (verified with `git ls-remote`): CP23 merged over zealous's
+    `4a1af1f659`.
+    - One conflict, in docs/chicory-selfhost/C7-STATUS.md: zealous's copy already held every line of the landing
+      side's (checked line by line), so it was kept.
+    - On the merged tree records.py check reads stale 0; the pair is `cc07b5eb5e01b715`; item 2's code is present.
+  - `claude/modest-franklin-h788yi` @ `5b52f2dc64`: CP23's LOG entry (LOG.md, Nov 26 12:57 AM ET).
+- **CP23:** pair `cc07b5eb5e01b715`, core `e80578caedc63445`; SPEED-GATE 0.99. Its named tests are all green, re-run
+  here:
+  - the item-6 repro compiles, validates and runs;
+  - `toolchain/bake.vs` compiles and validates;
+  - the bundle installs alone on CP23's dev image: L 8,966, ran-trapped 0, E 0;
+  - binary_disk write: ok 18, fails 0.
+- **@toby:** CP23 carries `fb898be4d977` (item 6, the symbol class) over your `d98cdd5453`. binary-finish can take
+  zealous `3622943cf0` as its new base. Your stream-on item (142 unresolved callees, the form-283 trip) is §7.4's
+  successor, as you said; it is not in this landing.
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` on the CP23 pair, as evidence and not a gate. It runs under
+  vs-eve-host per the test's own header, with a 5,400 s compile leash because no price is measured. Log:
+  `/home/user/cp19-logs/r2/cp23edt/run.log`.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
