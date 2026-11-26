@@ -14570,6 +14570,12 @@
                  (not (= (subs q 0 (str-last-slash q)) (vs.analyzer-scope/nsc-name ns))))
           (vs-compile-error! (str "var: #'" q " is not public"))
           (make-list (accumulator-2 q q)))
+      ;; a defmacro of a language namespace ({:vs/lang true}): its Var carries no metadata (user-def-meta?), so no
+      ;; :macro flag — this compile's own defmacro table names it. MEASURED before (the session over the dev image,
+      ;; 2026-11-25): (ns aa.lang {:vs/lang true}) (defmacro spawn …) referred and called expanded the core's spawn
+      ;; (a FutureTask), and cljs-thread.core's spawn / in likewise — reagami_counter's `in renderer` threw
+      ;; `thread-dispatch: unsupported target`; a user namespace's spawn won as it should
+      (not (nil? (mx-lookup q))) (make-list (accumulator-2 q q))
       :else nil)))
 ;; the user macro a call head names: bare, this namespace's own def or a refer's; qualified, through the alias or by its
 ;; ns. A bare name that is neither is no Var of the program's (a core name, a local, a host name): nothing is looked up
