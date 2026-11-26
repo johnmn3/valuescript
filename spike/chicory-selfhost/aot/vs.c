@@ -29,6 +29,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <signal.h>
 #include <spawn.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -265,10 +266,33 @@ int main(int argc, char **argv) {
     snprintf(seed, sizeof seed, "%s/src/vs/main/front.wasm", ROOT);
     mkdirs(dir);
     if (!(exists(cur) && manifest_current(man))) {
-      /* one rebuild at a time: a launch that finds the lock waits for it, then reads the manifest again */
+      /* one rebuild at a time: a launch that finds the lock waits for it, then reads the manifest again. The lock names
+       * its holder (<lock>/pid); a lock whose holder is gone — a rebuild killed, a box restarted — is taken over, not
+       * waited on. MEASURED before (2026-11-26 8:25 AM ET): a rebuild killed at 6:28 AM left <cache>/front/lock, and
+       * a later `vs -e` waited on it silently for its whole 1,200 s bound, the rebuild never started */
+      char lpid[4200];
+      snprintf(lpid, sizeof lpid, "%s/pid", lock);
+      int said = 0;
       for (;;) {
-        if (mkdir(lock, 0755) == 0) break;
+        if (mkdir(lock, 0755) == 0) {
+          FILE *pf = fopen(lpid, "w");
+          if (pf) { fprintf(pf, "%ld\n", (long) getpid()); fclose(pf); }
+          break;
+        }
         if (errno != EEXIST) die(71, lock, strerror(errno));
+        long holder = 0;
+        FILE *pf = fopen(lpid, "r");
+        if (pf) { if (fscanf(pf, "%ld", &holder) != 1) holder = 0; fclose(pf); }
+        struct stat lst;
+        int gone = holder > 0 ? (kill((pid_t) holder, 0) != 0 && errno == ESRCH)
+                              : (stat(lock, &lst) == 0 && time(0) - lst.st_mtime > 30);   /* no holder named for 30 s */
+        if (gone) {
+          fprintf(stderr, "vs: a front rebuild's lock was left by a process that is gone (%ld): taking it over\n", holder);
+          unlink(lpid);
+          rmdir(lock);
+          continue;
+        }
+        if (!said) { fprintf(stderr, "vs: waiting for the front rebuild in process %ld\n", holder); said = 1; }
         struct timespec ts = {0, 100 * 1000 * 1000};
         nanosleep(&ts, 0);
       }
@@ -276,15 +300,16 @@ int main(int argc, char **argv) {
         fprintf(stderr, "vs: the front is the committed seed %s (its sources unchanged)\n", seed);
       if (!(exists(cur) && manifest_current(man))) {
         const char *builder = exists(cur) ? cur : seed;
-        if (!exists(builder)) { rmdir(lock); die(74, "no front to build the front with (the seed)", seed); }
+        if (!exists(builder)) { unlink(lpid); rmdir(lock); die(74, "no front to build the front with (the seed)", seed); }
         fprintf(stderr, "vs: the front's sources changed; rebuilding it with %s\n", builder);
         int ok = rebuild(dir, builder, entry);
         if (!ok && builder == cur && exists(seed)) {
           fprintf(stderr, "vs: rebuilding the front with the seed %s\n", seed);
           ok = rebuild(dir, seed, entry);
         }
-        if (!ok) { rmdir(lock); die(75, "the front was not rebuilt", 0); }
+        if (!ok) { unlink(lpid); rmdir(lock); die(75, "the front was not rebuilt", 0); }
       }
+      unlink(lpid);
       rmdir(lock);
     }
     front = cur;
