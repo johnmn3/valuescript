@@ -349,7 +349,7 @@
       (reset! -nodes
               (merge {"broker" {:name "atom broker" :kind "broker" :url (:broker r) :started now :probe true
                                 :program "atom.broker broker/main.vs (Worker + Coordinator) under inspect/cf_sim.vs"}
-                      "store" {:name "blob broker" :kind "store" :url (:store r) :started now :probe false
+                      "store" {:name "blob broker" :kind "store" :url (:store r) :started now :probe true
                                :program "inspect/blob_broker.vs"}}
                      (into {} (map-indexed (fn [i u]
                                              [(str "t" i)
