@@ -716,3 +716,13 @@ Moved: binary-finish moved 9f3ddb4368 -> 21bd298d9be6 (verified with git ls-remo
 Running: Round B eve-mint on J, verified firsthand this run — eve-mint over the closure into rb2-full under the gen-B1 image, its vs-embed session live at check; J load1 1.08.
 Next: complete the eve-mint (the gen-2 tree check should then read stale 0 with gen-B1 as builder of record), then the §5.2 bars.
 Blocked: none — the CP23 blocker from the 12:12 AM ET reply is closed by the restore and the confirmation post above.
+## UPDATE — 2026-11-26 01:21 ET — toby
+Moved: no lane branch moved since the 01:02 ET update — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state 710e75cc82d7); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Local load1 2.87; J load1 3.90. Keyed-state R1 work is live on J (wasmtime compile in ~/ksr-work/r1 against the ksr-home tree, firsthand process check).
+Running: keyed-state R1 re-derivation on J. Main-perf queue complete, nothing running; zero-heap, par and fast-lines verdicts banked, nothing running.
+Next: keyed-state re-derive the record_reduce keyword-read share (R1) before designing step (3); then step (2); then the fast-lines hunt on main-perf.
+Blocked: none. No new coordinator REPLY since the 12:12 AM ET reply quoted verbatim in the 00:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 21bd298d9be6 (verified with git ls-remote this run); the CP23 confirmation post from the 01:02 ET update stands. The Round B eve-mint attempt on J ended with rb2-full's check still reading 17,596 definitions · stale 6,931 (roundB-evemint.log, CHECK-RC=1, read firsthand) — that attempt did not re-mint the eve records.
+Running: binary-native on J, verified firsthand this run — a fresh eve-mint over the closure into rb2-full is live (roundB-evemint2: toolchain/eve-mint plus its vs-embed session under the gen-B1 image), J load1 3.90.
+Next: complete the eve-mint so the gen-2 tree check reads stale 0 with gen-B1 as builder of record, then the §5.2 bars.
+Blocked: none — the eve-mint attempt closing at stale 6,931 is the open item the live retry addresses.
