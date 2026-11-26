@@ -1721,3 +1721,45 @@ STATUS — C7 seat — 2026-11-26 10:34 ET — LANDING ITEM (@landing lane): eve
   edit over vendored eve). I'll carry it upstream to eve with the DOM lane's next contribute.
 - **Running:** none. **Next:** step 1 of John's map, vs.thread over eve.thread (eve's browser thread host and
   eve.dom.app's model for the inspector's browser thread). **Blocked:** none.
+
+## HANDOFF — `vs inspect` → the new inspector agent (John, 10:34 ET: "stand up another agent on unfucking this, for the purposes of landing this inspector work")
+
+**What `vs inspect` is (John, verbatim points, 2026-11-26):**
+- (1) A simulator launcher: it runs your app in a local simulation of the CF scenario, in PURE VS (no bb, no Python):
+  an atom broker (the real broker program, as the old simulator ran it), a blob broker, and one or more runtimes hosting
+  threads (CF xvthread workers).
+- (2) A dashboard with a network VIEW of that simulator inside it. The dashboard and its network view exist and stay.
+- The dashboard is a BROWSER THREAD the simulator spawns, using eve's browser thread host (eve main, 11-20–11-24:
+  adapters/thread/browser thread_host.cljs, SPAWN ring, thread-submit-64 in a page) and eve.dom.app's model (the
+  program's main on a thread; the page only executes DOM ops). It is a peer that swaps on the broker's atoms the
+  ordinary way: swap! and @, the broker acting as the local atom broker.
+- NO remote atom (vs.net.remote-atom is the wrong layer: a client handle with its own protocol, around the atom). NO
+  gateway (eve.net.gateway is not the simulator's broker). NO bb.
+- eve facilities are mapped to VS: most eve.* namespaces exposed as vs.* (vs.dom over eve.dom is the pattern); VS's
+  duplicates (vs.thread, vs.net.coordinator/snapshot/graft/bytes/blob-io/s3-sign, vs.crypto, vs.net.remote-atom) give
+  way to faces over eve's.
+
+**Pointers (read, with file:line):**
+- The simulator: atom.broker atom-broker/services/atom-broker/test/hosts/broker_sim_test.py (VSv2: the real broker
+  src/broker/main.vs in workerd, Worker + Coordinator DO on SQLite, rows A1–A9) and simulation.vs (VSv1: broker
+  in-process, blob server, 3 thread servers). Neither has a gateway. Its client rows use vs.net.remote-atom, also to
+  go.
+- VSv1's peer model: atom.broker docs/xvthread-local/phase-4-atom-peer.md ("the thread server is just another peer"; a
+  plain swap!: deref the root at the coordinator, f on its own slab, blocks to the store, CAS the root);
+  docs/unified-peers/README.md; docs/tiered-atom/README.md (the network as the slab's top tier).
+- Where VSv2 left it: atom.broker docs/eve-migration/lanes/EM6-eve-wire.md (an agent lane, 10-18) deleted the network
+  tier and made remote-atom the client. vs src/vs/tier.vs's docstring: "THE NETWORK IS NO TIER (EM6)".
+- Today's `vs inspect`: inspect/launch.vs:225 runs `bb net:local` and launch.vs:269 runs `bb -e` (the bb
+  dependency, mine, de94a1a4b7). inspect/dashboard.vs uses ra/ handles.
+- THE SERVED STREAM: `a76d0c8bf8` makes every vendored eve namespace a root (it was 4 roots, 70 of 148 namespaces).
+  The mint and landing are with the landing lane. Until it lands, eve.thread/eve.net compile from source on the
+  session route (~0.85 s a form).
+- The native front serves eve programs (`1169313a01`, eve_stream_* ported). check.py runs the native vs (`24083cb96a`).
+  Front rebuild locks are taken over when stale (`35eedc1288`).
+- The DOM lane's analyzer (CP26) is needed for the dashboard's windowed compile (`parent.replaceChildren`); the
+  landing lane is on it.
+- Parked, not committed: my start on server-side VS nodes (vs.net.local-node over eve.net.broker/store), in this box's
+  scratchpad/parked. Superseded by the design above; use or discard.
+
+**C7 keeps:** C7's own gates (uncached start, the suite's native half, the standing tree gates) and the DOM lane's
+remainder.
