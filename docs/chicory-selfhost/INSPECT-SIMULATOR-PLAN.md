@@ -144,6 +144,30 @@ thread domain, each a peer of the broker. The pool job ("run who on the pool") i
 (`eve.thread.probe/who`), submitted from VS. Done: a submitted task runs on a thread runtime and the dashboard's
 network view lights it.
 
+*U4's design (read 2026-11-26 11:45 AM ET from eve's own namespaces).* eve already has the thread runtime; U4 runs it on
+VS inside the simulator and writes no mechanism of its own:
+1. **A thread runtime is `eve.thread.server/serve!`** (through its face `vs.thread.server`). It is an eve runtime
+   attached to a domain cell over the network rung, serving a named pool with its threads until it is stopped. It
+   holds no state of its own: what it runs and what it answers are the domain cell's. It answers `GET /health`
+   `{role rid pool threads jobs atom}` with CORS open, so the dashboard's network view maps it.
+2. **The domain cell is the meta-atom of a rendezvous atom at the simulator's broker** (`eve.thread.net/rung`,
+   rung 3). The descriptors live there, the same atom U2's peers use. Pools, the registry, leases, election and
+   adoption are `eve.thread.domain`'s moves; each is a swap of that meta-atom, so there is no coordinator. Work
+   crosses as data: a registered task's name with its form's hash (`deftask`). `eve.thread.probe/who` is always served
+   and answers which runtime and rung ran it.
+3. **The simulator starts N of them** with the `proc` family, as it starts the broker's roles. Each is a VS program,
+   `inspect/thread_runtime.vs`, under `vs-aot --host` (net, fetch and timer are native). Each gets its own rid
+   (`t0`…), the broker's endpoint and domain, and the pool `:work`.
+4. **A submission is `(t/submit (dom/pool dh :work …) 'eve.thread.probe/who [x])`** from any peer: the app, the
+   dashboard's browser thread (U5) or a check. Whichever runtime claims it runs it.
+- **Depends on U2:** the rendezvous atom is a network atom (`eve.net.atom` under the broker-rooted atom). It also
+  depends on eve's VS http adapters (`adapters/http/vs`, `adapters/http-server/vs`), which are in the 148-root
+  closure, and on U0 for all of them to be served.
+- **Faces it needs (U1):** `vs.thread.server`, `vs.thread.net`, `vs.thread.domain`, `vs.thread.probe`, beside
+  `vs.thread.api` and `vs.thread.pool`.
+- **Done (unchanged):** a `who` submitted from VS runs on a thread runtime (its receipt names the rid), and
+  `/health`'s jobs count moves.
+
 **U5 — the browser thread.** The simulator opens the inspector page; the page spawns the browser thread (eve's browser
 thread host, `:runtime :browser`, on VS's page host: `term/hosts/browser/{dom.js,worker.js}`), and the dashboard's
 code is instantiated in that thread (eve.dom.app's model; VS already runs the program in `worker.js` with eve.dom
