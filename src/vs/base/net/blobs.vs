@@ -157,8 +157,14 @@
 
 ;; ── fetch a blob by SHA ─────────────────────────────────────────────
 
+;; XOR 0xEE flips each nibble with 0xE, so a hex text's XOR-0xEE is a digit-for-digit map, one pass (U1b: this was hex →
+;; bytes → a vector of ints → bytes → hex); either case in, lower-case out
+(def ^:private -XE-DIGIT
+  (let [h "0123456789abcdef" H "0123456789ABCDEF"]
+    (into {} (mapcat (fn [i] [[(.charCodeAt h i) (.charCodeAt h (bit-xor i 14))] [(.charCodeAt H i) (.charCodeAt h (bit-xor i 14))]])
+                     (range 16)))))
 (defn- -xor-ee-hex [hex-sha]
-  (s3/bytesToHex (mapv (fn [b] (bit-xor b 0xEE)) (s3/hexToBytes hex-sha))))
+  (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-sha i))) (range (.-length hex-sha)))))
 
 (defn address-ok?
   "THE ADDRESS IS THE CHECK (WIRE.md §7): a blob's bytes hash to its key — or, for a SET root (a map-root image, tag
