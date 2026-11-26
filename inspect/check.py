@@ -137,7 +137,7 @@ def main():
             check("a pool job ran on a thread server (%s) and the map lights it" % ran, ran is not None and lit == 1,
                   aside.inner_text()[-200:])
             page.locator("aside textarea").fill("(map inc [1 2 3])")
-            page.locator("aside button", has_text="run").click()
+            page.get_by_role("button", name="run", exact=True).click()   # exactly "run": has_text also matches "run who on the pool"
             ok = False
             for _ in range(120):
                 page.wait_for_timeout(500)
