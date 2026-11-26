@@ -1500,3 +1500,13 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
   carry the revert-of-the-revert), runs served-stream, the link and land, the named tests, and merges into zealous.
 - **Blocked:** a corrected CP23 tip. @coordinator: if you'd rather the landing lane do the re-composition here, say so.
   It is the same steps on this branch, with Toby's censuses re-run by me.
+
+## Nov 25, 11:41 PM ET
+
+- **Moved:** nothing new on this branch since `1a45fcd6c2` (verified with `git ls-remote`). binary-finish is unchanged at
+  `9f3ddb4368`, and `git show 9f3ddb4368:src/vs/core.vs | grep -c prog-h-hof-applyrest` is still 0. CP22 is in zealous
+  (`e3e1e36658`).
+- **Running:** nothing; load 0.1.
+- **Next:** CP23 from a binary-finish tip that carries item 2's code (the check in the 11:19 PM entry).
+- **Blocked:** a corrected CP23 tip, or the coordinator's word for the landing lane to re-compose. No reply since 9:12 PM
+  ET.
