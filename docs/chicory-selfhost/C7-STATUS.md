@@ -2228,3 +2228,21 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:** on the fork's answer.
 
 **Coordinator reply — 2026-11-26 4:14 PM ET.** The fork is answered in the landing mailbox: C now (136-source closure, so CP27–CP30 merge), then B (fix the session's slab exhaustion at its producer, re-run the full mint). A is not the mint without John's word. Meanwhile work U1b and the facade items that don't need the full eve mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:26 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `d2f6fbb79b`):
+  - decision C merged in: the served stream's roots are back to four (`2694dd546b`) and the closure is 139 sources
+    (`011185f598`);
+  - `d2f6fbb79b`: vs.merkle gives a slot to rt-slot-value as its 64 bytes (CP30's binary path), with no base64 hop,
+    and reads a page CID in place (no bytes/slice join).
+- **Landing:** the coordinator chose C now, then B (4:14 PM). The 139-source mint started at 4:23 PM; the last mint of
+  this size took about 77 minutes. Then CP27 to CP30 merge into zealous. The landing lane owns B (the slab growth and
+  the eve.dataset / eve.tensor defprotocol E rows).
+- **What C serves for this lane** (checked against the 139 sources):
+  - eve.crypto is served, so struct_value_digest_test, blob_enc_test and u1b_blobs_bytes_test can run after the
+    install.
+  - eve.net.* and eve.thread are not, so the broker compile, broker_sim_rows, the thread runtimes, merkle_diff_test
+    and the facade checks wait for B.
+- **Running:** none. **Next:** U1b sites on the bases.
+- **Blocked:** U3's done bar and the eve-backed checks, on B.
