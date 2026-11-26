@@ -44,6 +44,13 @@
   (when (deref -installed) (core/flush!))
   nil)
 
+(defn page-set!
+  "sets property `k` of page object `o` to `v` ON THE PAGE, whatever the key: a plain (set! (.-k o) v) keeps a key the
+   program's own (\"__…\", a namespaced key) on the program's side, as eve.dom does; a page that waits for a flag it
+   reads itself (inspect's window.__INSPECT_READY__) needs it written there. Answers v"
+  [o k v]
+  (core/op-set! (core/meta-of o) k v))
+
 (defn request-animation-frame!
   "calls `f` with the timestamp of the page's next animation frame"
   [f]

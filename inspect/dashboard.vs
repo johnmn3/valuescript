@@ -33,7 +33,7 @@
                 :broker-log [] :code "(map inc [1 2 3])" :eval nil :started 0 :agent nil :ready false :job nil :jobs 0}))
 
 (defn- read-config! []
-  (let [c (or (dom/query "prop" [2 "__INSPECT__"]) {})]
+  (let [c (or (j/to-clj (j/global "__INSPECT__")) {})]
     (reset! -cfg {:broker (get c "broker") :store (get c "store") :api-key (get c "apiKey")
                   :domain (get c "domain") :server (get c "server") :threads (or (get c "threads") [])})))
 
@@ -311,7 +311,7 @@
 (defn- console [s]
   (let [e (:eval s)]
     [:div [:h2 "console — vs -e on the server"]
-     [:textarea {:rows 3 :on-input (fn [ev] (swap! -st assoc :code (dom/prop-get (j/get-prop ev "target") "value")))}
+     [:textarea {:rows 3 :on-input (fn [ev] (swap! -st assoc :code (j/get-prop (j/get-prop ev "target") "value")))}
       "(map inc [1 2 3])"]
      [:button {:on-click (fn [_] (eval!))} "run"]
      (when e
@@ -336,17 +336,17 @@
      [:aside (details s) (console s)]
      (footer s)]))
 
-(defn- render! [] (r/render (dom/handle 6) [app]))
+(defn- render! [] (r/render (j/invoke (j/global "document") "querySelector" "#app") [app]))
 
 (defn boot! []
   (read-config!)
   (swap! -st assoc :started (now)
-         :agent (try (dom/px-get (dom/px-global "navigator") "userAgent") (catch :default _ nil)))
+         :agent (try (j/get-prop (j/global "navigator") "userAgent") (catch :default _ nil)))
   (render!)
   (ensure-atoms!)
   (refresh!)
   (swap! -st assoc :ready true)
-  (dom/prop-set! (dom/handle 2) "__INSPECT_READY__" true)
+  (dom/page-set! (j/global "window") "__INSPECT_READY__" true)
   (j/set-timer! (fn [] (refresh!)) POLL-MS true))
 
 (boot!)
