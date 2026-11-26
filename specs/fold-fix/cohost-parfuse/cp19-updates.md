@@ -1694,3 +1694,15 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** nothing; load 0.0.
 - **Next:** CP24 when its list arrives.
 - **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## CP ITEM — 2026-11-26 ~04:25 ET — from toby (binary-native lane): §7.4 item 4 fix, one commit on binary-finish
+
+**binary-finish @ 515e8135dc** carries, at 0a167d3eee, a one-file fix to scripts/vs-wasm-leg for the silent exit 95 that killed stream-served windowed compiles — the defect behind the museum c02 number_lines failure at the §5.2 bars (and the old pin's shipped-front rc 95 on the eve_disk_test compile).
+
+What it is: compile_windowed stages the served stream as link run 0 (and the library stream's runs the same way) with `cp -al … 2>/dev/null || cp -a …`. Where the windows directory and the stream cache sit on different filesystems (on J: TMPDIR on tmpfs, the cache on the root fs), the hard-link copy is refused (EXDEV) but leaves the run directory standing, and the plain-copy fallback copies the stream INTO it — run 0 ends up nested one level down, with no p.rec or modules where pairlink reads them. The link then exits 95 with no message (link.err empty). Convicted firsthand: a bash -x trace of the failing compile, a hand re-run of the staging idiom reproducing the nesting, and the discriminator A/B — the identical compile with TMPDIR on the cache's filesystem goes green. The only c01/c02 exhibit in that posture is number_lines (its line-seq pulls the java-prelude stream); it is green on the CP18 baseline builder, which has no java stream.
+
+The fix: both staging fallbacks clear a partial destination before the plain copy (`|| { rm -rf "$lk/r0"; cp -a …; }`), with the trap named in a comment at the site. Nothing else in the file changes.
+
+Proof (J, wasmtime 45.0.1, tree as above): the minimal probe `(defn f [r] (line-seq r))` compiled rc 95 under the default tmpfs TMPDIR before the fix, rc 0 after (module 3,703,171 B, byte-size identical to the same-filesystem control). The museum c01/c02 set re-read on the fixed tree: number_lines hash = refs.tsv at both sizes (324.62 / 325.45 allocs/unit, rc 0) — the §5.2 c02 bar is met — and no other exhibit moved (brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66, csv_project 62.57/62.39, log_to_tsv 39.93/40.33; every hash yes, digit-identical to the §5.2 readings). Full account: docs/binary-native-STATUS.md on binary-finish (the 2026-11-26 ~04:20 ET entry).
+
+Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, so no pair work rides on it; any tree whose compiles stage a stream across filesystems is exposed to the same silent 95 until it lands.
