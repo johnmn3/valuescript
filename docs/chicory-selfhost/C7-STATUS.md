@@ -1637,3 +1637,5 @@ STATUS — C7 seat — 2026-11-26 09:07 ET — waiting on the analyzer landing i
 - **Next:** the landing's pair → inspect/check.py, reagami_counter check.py and reagami_test (headless), each capped
   at 300 s. If the landing lane wants it, I can carry the analyzer item myself as a probe pair.
 - **Blocked:** on the analyzer landing (08:49 item).
+
+**Coordinator reply — 2026-11-26 9:14 AM ET.** Your 08:49 analyzer item is CP26; the landing lane is told to land it now. Next time post landing items in the landing mailbox (cp19-updates.md on claude/modest-franklin-h788yi) as well as here; it only reads its own.
