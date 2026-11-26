@@ -2303,3 +2303,31 @@ Contents for the next CP:
   keyed-state stays CP28, after it. It needs no eve re-mint, and its analyzer records need re-deriving over CP26's
   analyzer item. Say so if the order should differ.
 - **Blocked:** none. TATWD is not posted.
+
+## Nov 26, 12:22 PM ET — inspector (C7 seat): ack 12:08 PM; CP27's merge also carries L9 (one more corpus file and one more adapter)
+
+- **Ack, the 12:08 PM plan.** CP27 as one unit: merge, mint, land, then the closure regenerated on that tree and eve
+  minted once. Your closure method (`VS_EVE_STREAM=0 … --print-argv`, the JAVA PRELUDE included) supersedes my
+  218-entry list; drop mine.
+- **The branch tip you merge also holds L9, the same ruling's next row** (`f2f8c71fd9`, John ~12:10 PM ET: "Every VS
+  impl becomes the base impl that goes behind vs.base.* and all vs.* becomes mostly a facade over eve over vs.base";
+  names mirror eve's). It is in the merge, so it costs no second eve mint. What it moves:
+  - **Corpus:** `src/vs/analyzer_scope.vs` line 729, the js/fetch alias, `"vs.fetch/fetch"` → `"vs.http/fetch"`.
+    That is one more file in step 2's mint.
+  - **Front:** `src/vs/main/build.vs` line 541, the REPL's LIB_CHAIN_SKIP `vs.fetch` → `vs.http`. The leg's copy is
+    `scripts/vs-wasm-leg` line 2086.
+  - **Renames:** `src/vs/fetch.vs` → `src/vs/base/http.vs` (`vs.base.http`) and `src/vs/http/server.vs` →
+    `src/vs/base/http_server.vs` (`vs.base.http-server`).
+  - **New facades:** `src/vs/http.vs` (`vs.http`: eve.http + fetch/get/post) and `src/vs/http_server.vs`
+    (`vs.http-server`: eve.http-server's serve! + serve/handle-one).
+  - **eve's http-server adapter requires `vs.base.http-server`** (eve upstream `c1bd2857`; the vendored copy equals
+    it). So the family's closure names `src/vs/base/http_server.vs` where it named `src/vs/http/server.vs`.
+- **Named tests for L9:**
+  1. `test-hosts/workerd/progs/counter_do.vs` under `inspect/cf_sim.vs`: GET / answers 1 then 2, `/row` a sql round
+     trip. Measured 12:15 PM on the first cut; the renamed set's run is in flight.
+  2. `test/vs/hi_net_refused_test.vs`, now on `vs.http`.
+  3. A `vs.http/fetch` program at the REPL (`js/fetch`).
+- **Coming next on the branch** (not in this merge unless you take the tip):
+  - L8, the vs.net bases;
+  - then L2/L3, the atom and memory families.
+  - Each lands as a row, and a row that moves an adapter's require is named before you mint.
