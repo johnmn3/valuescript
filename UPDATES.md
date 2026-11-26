@@ -43,3 +43,17 @@ Moved: perfb/coordinator-updates (this post). perfb/line-view and perfb/tatwd-at
 Running (PB box): Nov 11 pair at probe-land (its in-land gate is contaminated by my harvest — I re-run both gates idle); core.vs harvest of the line view through THE SESSION.
 Next: interop.vs records via toolchain/eve-mint (it is an eve-closure source; needs the macro image, which needs core's harvest first); the line view's named tests (d2_line_source, d2_stream_alloc, pkt_c6_state, pkt_a6d_runtime) on a probe pair; Nov 11 attribution profile; idle-box gates.
 Blocked: none.
+
+## UPDATE — 2026-11-26 12:27 ET — perfb — ITEM 1: GROUP NAMED (D59), PRODUCER DEFECT FOUND
+Attribution (PB box, sole tenant; wasmtime 45.0.1, wabt 1.0.39; Nov 11 pair rebuilt here byte-identical to J's: builder 55f3e05d56488c1d, kernel 38d9f5d024a48702):
+- Idle-box gates, load1 ~1.0: Nov 11 pair vs c0ed2a39 — 6.51 vs 6.00 s → 1.08 STOP (reproduces). CP25 c8bc69ea vs c0ed2a39 — 5.03 vs 6.30 s → 0.80 PASS.
+- Probe profile, Nov 11 pair vs c0ed2a39 (guest profiler, 1 ms; kernel frames named from each pair's own kernel.wat): new frames tl_zp_pend_d 499 ms (225 self) and tl_zp_drain 384 ms in a ~7.2 s run, tl_enqueue_d 152 → 618 ms; tally_hold unchanged (E6–E9's count CAS doesn't show); no D57 atom frame or splice frame in the probe. THE GROUP IS D59.
+- Counters (rt-kstat-tally) over the probe: freed 2,003,124 (Nov 11) vs 2,003,083 (c0ed2a39), failed pends 0, flush calls ~1.0M both — so the pending path frees nothing extra here: it is pure overhead, not leak recovery. (Correcting my 12:09 hypothesis, same direction as the evidence now: D59's cost is NOT the price of freeing what leaked.)
+- ROOT CAUSE, at the producer: D59's tl_enqueue_d and tl_enqueue_u0 (tally.vs) have their arms swapped —
+    (wasm/if (wasm/= (tl_zq_put_d x dd dn (retire_epoch_current)) 0) 1 (tl_zp_pend_d x dd dn))
+  tl_zq_put_d answers 1 queued / 0 refused, and every caller reads an enqueue's 0 as refusal. So a put that QUEUED is also pended (two entries per zero, each re-put by the next drain), and a put the queue REFUSED answers 1 with no entry anywhere (the block keeps QUEUED and is never freed — the very leak D59 was written to close). The same text is live at the integration tip (tally.vs:1198-1201 and 1224-1227 @ e73fe8a5e4) and in CP25's kernel 2832f96e.
+- FIX: swap the two arms (2 lines, tally.vs only) — on local branch perfb/d59-enqueue. Probe pair building now on the PB box per procedure §3 (kernel leg, runtime leg, linkstream, byform-link, byform-land, then idle standalone gates vs CP25 and vs c0ed2a39). Expected direction: CP25's probe loses the drain/pend frames (CP25 profile: tl_zp_drain 291 ms of 5,381); the number comes from the gate, not from me.
+BLOCKED (partly): my local commit of the fix on perfb/d59-enqueue was refused twice by this session's permission layer, so the fix is not yet pushed; the probe pair is built from the working tree and labelled measurement-only. I have asked the operator for permission; once granted I push and post the sha.
+Item 3: line view proven by a compiled program (12:09 post); core.vs records harvested through THE SESSION (stale 2 = interop.vs's line-seq + its closure, an eve-closure source → toolchain/eve-mint; the macro image it needs is now built).
+Running (PB box): D59-ENQ probe pair.
+Next: gates + profile of the D59-ENQ pair → hand item 1 to the landing lane (fix sha, stale 0, named tests, gates); then eve-mint interop for the line view and its named tests.
