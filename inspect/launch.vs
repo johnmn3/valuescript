@@ -24,6 +24,7 @@
                          the thread domain (vs.thread.domain over the network rung): {state ran y ms}
    /api answers only this server's own page (its Host the loopback address, a POST's Origin its own): else 403."
   (:require [vs.browser.serve :as serve]
+            [vs.cljs.json]
             [vs.http.net :as net]
             [vs.host :as host]
             [vs.thread.domain :as dom]
@@ -42,7 +43,7 @@
 (defn- now-ms [] (System/currentTimeMillis))
 (def STARTED (now-ms))
 
-;; ── JSON in launch.py's order: an object is [::obj [k v] …], a number's text [::raw text] ─────────────────────────
+;; ── JSON in launch.py's order: an object is [::obj [k v] …], a number to print as given [::raw text] ─────────────────────────
 (defn obj [& kvs] (into [::obj] (partition 2 kvs)))
 (defn- raw [t] [::raw t])
 
@@ -61,68 +62,17 @@
   [ms]
   (let [t (quot (+ ms 50) 100)] (raw (str (quot t 10) "." (rem t 10)))))
 
-;; an ordered JSON reader (the /health answers and the POST bodies): objects as obj, numbers as their text
-(defn- ws [s i] (if (and (< i (.-length s)) (contains? #{32 9 10 13} (.charCodeAt s i))) (recur s (inc i)) i))
-
-(defn- utf8 [cp]
-  (cond (< cp 128) (vs.core/rt-byte cp)
-        (< cp 2048) (str (vs.core/rt-byte (bit-or 192 (bit-shift-right cp 6))) (vs.core/rt-byte (bit-or 128 (bit-and cp 63))))
-        :else (str (vs.core/rt-byte (bit-or 224 (bit-shift-right cp 12)))
-                   (vs.core/rt-byte (bit-or 128 (bit-and (bit-shift-right cp 6) 63)))
-                   (vs.core/rt-byte (bit-or 128 (bit-and cp 63))))))
-
-;; This reader compares bytes with `.charCodeAt` (not `.charAt`). inspect/launch.vs is not a `vs.*`
-;; namespace: the analyzer lowers a user `.charAt` to `nth`, which answers a Character (UP1 A1),
-;; so `(= (.charAt s i) "{")` is never true and every object/array/string reads as not JSON.
-(defn- jstr [s i]
-  (loop [i i out []]
-    (let [c (.charCodeAt s i)]
-      (cond
-        (= c 34) [(apply str out) (inc i)]
-        (= c 92) (let [e (.charCodeAt s (inc i))]
-                   (if (= e 117)
-                     (recur (+ i 6) (conj out (utf8 (reduce (fn [a k] (+ (* 16 a) (str/index-of "0123456789abcdef"
-                                                                                                 (str/lower-case (vs.core/rt-byte (.charCodeAt s k))))))
-                                                            0 (range (+ i 2) (+ i 6))))))
-                     (let [ch (vs.core/rt-byte e)]
-                       (recur (+ i 2) (conj out (get {"n" "\n" "t" "\t" "r" "\r" "b" "\b" "f" "\f"} ch ch))))))
-        :else (recur (inc i) (conj out (vs.core/rt-byte c)))))))
-
-(defn- jval [s i]
-  (let [i (ws s i)
-        c (.charCodeAt s i)]
-    (cond
-      (= c 123) (loop [i (ws s (inc i)) acc [::obj]]
-                  (if (= 125 (.charCodeAt s i))
-                    [acc (inc i)]
-                    (let [[k i] (jstr s (inc (ws s i)))
-                          i (ws s i)
-                          _ (when-not (= 58 (.charCodeAt s i)) (throw (ex-info "not JSON" {})))
-                          [v i] (jval s (inc i))
-                          i (ws s i)
-                          acc (conj acc [k v])]
-                      (cond (= 44 (.charCodeAt s i)) (recur (ws s (inc i)) acc)
-                            (= 125 (.charCodeAt s i)) [acc (inc i)]
-                            :else (throw (ex-info "not JSON" {}))))))
-      (= c 91) (loop [i (ws s (inc i)) acc []]
-                  (if (= 93 (.charCodeAt s i))
-                    [acc (inc i)]
-                    (let [[v i] (jval s i) i (ws s i) acc (conj acc v)]
-                      (cond (= 44 (.charCodeAt s i)) (recur (inc i) acc)
-                            (= 93 (.charCodeAt s i)) [acc (inc i)]
-                            :else (throw (ex-info "not JSON" {}))))))
-      (= c 34) (jstr s (inc i))
-      (str/starts-with? (vs.core/rt-ssub s i (.-length s)) "true") [true (+ i 4)]
-      (str/starts-with? (vs.core/rt-ssub s i (.-length s)) "false") [false (+ i 5)]
-      (str/starts-with? (vs.core/rt-ssub s i (.-length s)) "null") [nil (+ i 4)]
-      :else (let [m (re-find #"^-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?" (vs.core/rt-ssub s i (.-length s)))
-                  t (if (vector? m) (first m) m)]
-              (if (or (nil? t) (= t "")) (throw (ex-info "not JSON" {})) [(raw t) (+ i (.-length t))])))))
+;; an ordered JSON reader (the /health answers and the POST bodies): vs.cljs.json's, objects as obj (their pairs in text
+;; order), numbers as Python's json.loads leaves them — an integral one a long, any other a double. (U1b: this was a hand
+;; reader that rebuilt every string a byte at a time through rt-byte and kept each number's text; json.loads keeps "3.0"
+;; a float, read-str reads it as 3.0 and it re-emits as 3 — the one difference, and no node answers such a number.)
+(defn- jnum [x] (if (and (number? x) (not (integer? x)) (== x (long x)) (< -9.0E15 x 9.0E15)) (long x) x))
+(defn- jnums [v] (mapv (fn [x] (jnum x)) v))
 
 (defn read-json
   "the value of the JSON text s, or ::bad"
   [s]
-  (try (let [[v i] (jval s 0)] (if (= (ws s i) (.-length s)) v ::bad))
+  (try (jnum (vs.cljs.json/read-str s (fn [kvs] (into [::obj] (map (fn [[k v]] [k (jnum v)]) kvs))) jnums))
        (catch Exception e ::bad)))
 
 (defn- jget [o k d] (if (and (vector? o) (= ::obj (first o))) (or (some (fn [[kk v]] (when (= kk k) [v])) (rest o)) [d]) [d]))
@@ -284,6 +234,7 @@
   (cond
     (and (vector? v) (= ::raw (first v)))
     (let [t (second v)] (if (re-find #"[.eE]" t) (long (parse-double t)) (parse-long t)))
+    (number? v) (long v)
     (true? v) 1
     (false? v) 0
     (string? v) (let [t (str/trim v)] (when (re-matches #"[+-]?[0-9]+" t) (parse-long (str/replace t #"^\+" ""))))
