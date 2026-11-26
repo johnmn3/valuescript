@@ -399,8 +399,32 @@ hostOps.worker = {
   close: (wid) => { const c = children.get(wid); if (c) { c.w.terminate(); children.delete(wid); } return null; },
 };
 
+// `evedom frame` (vs.dom over eve.dom: vendor/eve's adapters/dom/vs): one eve.dom frame of the program's page-object
+// ops, its bytes as base64 text, run by eve.dom.screen — the executor every eve guest uses, eve's page bundle
+// (vendor/eve-dom/eve-dom.js, eve.dom.page's execFrame / setSender; loaded on the family's first op). The answer is the
+// reply frame's base64. A program function the page calls later (an on* property, a listener, a timer) is a stub of
+// the screen's, whose call reaches the program's fd 0 as {"t":"evedom","op":"cb","cb":id,"args":<base64 frame>}, and
+// its release as {"t":"evedom","op":"rel","cb":id,"gen":g}.
+const b64of = (u) => { let t = ''; for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(t); };
+let eveDomP = null;
+const eveDom = () => eveDomP || (eveDomP = new Promise((ok, no) => {
+  const s = document.createElement('script');
+  s.src = 'vendor/eve-dom/eve-dom.js';
+  s.onload = () => {
+    const p = window.eve.dom.page;
+    p.setSender(0, (m) => send({ t: 'evedom', op: m.op, cb: m.cb, gen: m.gen,
+                                 args: m.args ? b64of(new Uint8Array(m.args)) : undefined }));
+    ok(p);
+  };
+  s.onerror = () => no(new Error('eve.dom: the page bundle vendor/eve-dom/eve-dom.js did not load'));
+  document.head.appendChild(s);
+}));
+hostOps.evedom = {
+  frame: (b) => eveDom().then((p) => b64of(p.execFrame(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), 0))),
+};
+
 const env = ['VS_DOM=1', 'VS_DOM_HREF=' + location.href, 'VS_DOM_W=' + innerWidth, 'VS_DOM_H=' + innerHeight,
-             'VS_HOST=browser-page', 'VS_HOST_OPS=' + [noOpfs ? 'idb' : 'opfs,idb', 'timer', 'fetch', 'worker', 'random',
+             'VS_HOST=browser-page', 'VS_HOST_OPS=' + [noOpfs ? 'idb' : 'opfs,idb', 'timer', 'fetch', 'worker', 'random', 'evedom',
                                                        ...Object.keys(modules)].join(',')];
 const exited = (code) => { window.exitCode = code; console.log('[exit ' + code + ']'); };
 if (jspiMode) {
