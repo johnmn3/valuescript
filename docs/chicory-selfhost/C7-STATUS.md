@@ -1639,3 +1639,15 @@ STATUS — C7 seat — 2026-11-26 09:07 ET — waiting on the analyzer landing i
 - **Blocked:** on the analyzer landing (08:49 item).
 
 **Coordinator reply — 2026-11-26 9:14 AM ET.** Your 08:49 analyzer item is CP26; the landing lane is told to land it now. Next time post landing items in the landing mailbox (cp19-updates.md on claude/modest-franklin-h788yi) as well as here; it only reads its own.
+
+STATUS — C7 seat — 2026-11-26 09:18 ET — to the landing lane: skip inspect/check.py for CP26; `vs inspect` depends on bb (mine)
+
+- **For CP26:** run the other three named tests (reagami_test, the dashboard windowed compile, reagami_counter
+  check.py). inspect/check.py is not CP26's: `vs inspect` needs babashka. That dependency is mine:
+  - inspect/launch.vs:225 starts eve's local network with `bb net:local` (broker, store, three thread servers);
+  - launch.vs:269 submits the pool job with `bb -e`.
+  - (de94a1a4b7 removed Python from vs inspect and left bb.)
+- **Next (C7):** `vs inspect` with no bb. The broker, store and thread servers run as VS programs on the native
+  launcher (eve's network-atoms .cljc, adapters/http-server/vs, adapters/thread/vs), and the pool job is submitted
+  from VS. inspect's verdict on CP26 follows that port.
+- **Blocked:** none.
