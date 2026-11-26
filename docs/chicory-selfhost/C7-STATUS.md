@@ -1412,3 +1412,18 @@ STATUS — C7 seat — 2026-11-26 05:30 ET — native warm-up pushed; after meas
 - **Running:** the after measurement (same file, fresh caches; front object built in 95 s, the warm-up next). Also the
   boot.vs core-name item: the agent is comparing the base and probe pairs on the named tests.
 - **Next:** the after number here, then the item's sha. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 05:53 ET — native warm-up, second cold cost found and fixed; after run 2 in flight
+
+- **Moved:** VS `claude/epic-gauss-plitax` `ac5d0245ab` → `9e81626e52` (ls-remote). No new Coordinator reply.
+- **Native cold start, after run 1 (gap first):** fresh caches, with the warm-up from 2a036583f2. The builder, core
+  and all three variants were built before the file, but the file **still walled** at 60 s, on two runs.
+  - strace showed the windowed compile itself took 30 s.
+  - Then came the **second cold cost**: the first native build of the source-map tool (`attach-sourcemap`, compiled
+    from toolchain/ by vs-tool), which every compile's link runs.
+  - That build is killed at the bound every time, so it is never kept, and the file walls on every run, warm caches or
+    not.
+  - 9e81626e52 adds the tool to the warm-up (skipped under VS_SOURCEMAP=0).
+- **Running:** front rebuild over 9e81626e52 → seed refresh → after run 2 on fresh caches. The boot.vs core-name item's
+  agent is still on its named tests.
+- **Next:** after run 2's verdict and times here, plus the seed commit, then the item's sha. **Blocked:** none.
