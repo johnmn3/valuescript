@@ -154,6 +154,29 @@
         (vs.core/rt-var-set! " vs-jview" f))))
   nil)
 
+;; a JavaScript value prints as CLJS prints it: an array #js [..], an Object #js {..} (its own keys as keywords).
+;; MEASURED before: (pr-str (array-of [1 2])) printed the box, {:vs-type "js.Array", :vs-items #object[...]}
+(def -print-own (atom nil))
+
+(declare js-object? own-keys get-prop)
+
+(defn -install-print!
+  "makes vs.core's printer write a JavaScript array or Object as CLJS does, ahead of the hook another library set
+   (vs.interop's): each one wraps the hook it found. Again only when the hook is not this one"
+  []
+  (vs.core/prog-h-pr-install!)
+  (let [cur (vs.core/rt-var-find " vs-print-object")]
+    (when (or (nil? (deref -print-own)) (not (identical? cur (deref -print-own))))
+      (let [prev cur
+            f (fn [x]
+                (cond (-js-arr-box? x) (str "#js " (pr-str (deref (get x :vs-items))))
+                      (js-object? x) (str "#js " (pr-str (into {} (map (fn [k] [(keyword k) (get-prop x k)]) (own-keys x)))))
+                      (nil? prev) nil
+                      :else (prev x)))]
+        (reset! -print-own f)
+        (vs.core/rt-var-set! " vs-print-object" f))))
+  nil)
+
 (defn error?
   "is `x` an Error in the CLJS sense: an Error box (any Error class) or an ex-info value"
   [x]
@@ -514,6 +537,7 @@
   "a fresh JavaScript array holding the elements of `xs` (any seqable): growable, backed by their vector"
   [xs]
   (-install-jview!)
+  (-install-print!)
   {:vs-type "js.Array" :vs-items (atom (vec (arr-items xs)))})
 
 (defn js-array
@@ -962,3 +986,6 @@
    is pending (no timer, no host work). A program that uses promises, timers or a host ends with this call."
   []
   (vs.core/task-loop! nil))
+
+;; a JavaScript Object or array prints as #js from the first one made (-install-print!)
+(-install-print!)
