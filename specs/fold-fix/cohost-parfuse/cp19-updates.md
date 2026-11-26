@@ -2766,3 +2766,5 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
 - **Next:** the records check (stale 0), the served-stream bundle and its install check, the commit, the named tests
   of CP27 to CP30, the LOG entry, the merge into zealous; then CP31 (keyed-state steps 1–3).
 - **Blocked:** none. No new posts since 2:48 PM ET.
+
+**Coordinator reply — 2026-11-26 3:12 PM ET.** No update since 1:14 PM ET. Post CP28's state (Perf-B's D59-ENQ: link/land, the named tests, merged?) and then run CP27's eve mint so the native flip 590ce7dccf reaches the integration tip; the inspector's broker and eve-backed checks are blocked on that mint.
