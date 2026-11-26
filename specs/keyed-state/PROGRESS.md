@@ -1000,3 +1000,100 @@ scratch tree ~/ksr-home/vs, restored to a082799cc544961f after);
 wasmtime 45.0.1 + wabt 1.0.39 via ~/tools/bin and the tree's
 node_modules/.bin; fresh repro = the probe ladder above, every arm's
 result verified against V0's [n sum lo hi] or an arithmetic identity.
+
+## STEP (2) LANDED — loop sites: map_loop_state and bank_sim to ~0 (2026-11-26, successor seat 3)
+
+The KSR rewrite now fires on the loop shape
+(loop [.. s <literal map> ..] (if test (recur .. (step s extra?) ..) exit))
+beside the step-(1) reduce shape. New in src/vs/analyzer.vs (8 defns):
+ksr-loop-map-init? (ksr-has? now also engages the walk on a loop holding a
+literal-map binding), ksr-exit-form / ksr-exit-list / ksr-exit-coll /
+ksr-exit-binds-root? (the read-walk for the test, the exit, the step call's
+extra arg and the non-state recur args: (:k s) / (get s :k) / (s :k) become
+slot reads, a bare s becomes one materialization at that position; refusal on
+fn / quote / syntax-quote / set positions, a let or loop binding the state
+name, a non-literal key, or an arity the read cannot settle),
+ksr-template-loop (ksr-template's two-param contract, or a one-param step: a
+symbol param, or a {:keys [...] :as s} param whose keylocals are the
+[name [keyword]] pairs, built exactly as ksr-template builds them),
+ksr-loop-state-idx, ksr-rewrite-loop-site; ksr-walk's loop case attempts the
+rewrite after its children are walked. The step body compiles through the
+existing ksr-state-seq over slot locals; the generated shape is
+(loop [.. slot bindings ..] (if test' (let [extra? step-temps] (recur ..
+chain' ..)) exit')).
+Capture guards beyond step (1)'s: the step body may bind a keylocal name
+(see the ksr-val fix below) but never the root, the elem, or any site local
+(the read-walked recur args evaluate inside the generated let's scope), and
+the elem name may not collide with a site local.
+
+Two shared-machinery fixes the exhibits forced, each re-derived before it
+was designed:
+
+1. ksr-val resolved a body-bound symbol through the keylocal table even
+   when an inner let had bound that name (map_loop_state's step rebinds vy,
+   a keylocal): the slot read replaced the let's value. ksr-state's let
+   case emits body bindings under their original names into the generated
+   bindvec and records them in ctx env, and ksr-value-set was already
+   env-only, so the one wrong lookup was ksr-val's. It now consults env
+   first (an env-bound symbol stays itself; a free symbol still reads its
+   keylocal). The change is a no-op for every step-(1)-admissible body —
+   step (1)'s scan refuses bodies that bind keylocal names, so their env
+   never holds one — and ksr-rewrite-site's own scan is unchanged.
+
+2. LATENT STEP-(1) DEFECT, proven at this pin: ksr-state's if merge (and
+   the case merge, same shape) treated both arms assigning mx=-equal
+   values to a slot as the slot keeping its ENTRY value, silently dropping
+   the agreed write. Provenance: tree grok/keyed-state-z at a32787a6d8,
+   builder devlink50 sha e337d618582c19c7 (baker a1e26109), wasmtime
+   45.0.1, wabt 1.0.39, J. Witnesses: a pure reduce site,
+   (if (pos? x) (assoc s :a 1) (assoc s :a 1)) over [1 -1 1] from entry
+   :a 0 — VS_KSR=0 answers 1, VS_KSR=1 answered 0; a loop ladder rung
+   whose arms spell the same :a write as update/inc and assoc/inc —
+   0 for 10; map_loop_state's :x (both arms assoc :x nx) — 0.000000 for
+   500.000000. Step (1)'s exhibits never hit it: fsm_scan merges through
+   cond and bank_sim through cond->, both of which compare against the
+   entry chain (sound), and the when merge is sound; only the if and case
+   merges shortcut on arm agreement. Fix: on agreement the merged element
+   is the agreed arm value (the then arm's, resp. the default arm's), not
+   the entry chain element. Both witnesses and the exhibit read correctly
+   on the fixed build, and the step-(1) exhibits reproduce their step-(1)
+   numbers exactly (below).
+
+MUSEUM A/B (the bar): builder 9be01515373548f3 (devlink51: this tree's
+records linked under baker a1e26109), bench/museum/run.sh on the scratch
+copy of this tree, sizes s and m, w=1, VS_KSR exported per arm (the base
+set does not unset it), hashes against refs.tsv:
+
+  probe           size   VS_KSR=0 allocs (per unit)   VS_KSR=1 allocs (per unit)   hash
+  bank_sim        s      6,485,352 (64.85)            287 (0.00)                   yes/yes
+  bank_sim        m      65,106,546 (65.11)           287 (0.00)                   yes/yes
+  map_loop_state  s      9,813,654 (98.14)            220 (0.00)                   yes/yes
+  map_loop_state  m      98,152,125 (98.15)           223 (0.00)                   yes/yes
+  nested_state    s      7,163,706 (143.27)           599,590 (11.99)              yes/yes
+  nested_state    m      72,454,317 (144.91)          7,225,512 (14.45)            yes/yes
+  record_bodies   s      20,400,584 (204.01)          20,400,584 (204.01)          yes/yes
+  record_bodies   m      204,000,576 (204.00)         204,000,576 (204.00)         yes/yes
+
+Claimed categories fall to the floor (bank_sim c10, map_loop_state c17:
+a constant few hundred allocations at any n — the one-time materialization
+and program constants); no other measured category rises (nested_state
+reproduces step (1)'s 144.91 to 14.45 exactly; record_bodies, step (4)'s
+exhibit, is digit-identical in both arms). Correctness ladder on the same
+build, identical on/off: three hand loop probes (assoc-only destructured
+step; if with asymmetric assoc arms; -> with update), the if-merge witness
+above, bank_sim's result map and map_loop_state's result vector at n=1000.
+
+fsm_scan and record_reduce do not run on this route with ANY devimage:
+both arms fail identically (rc 1/4, the probes' form-7 tripwires over
+unresolved interop callees), and the control run on the step-(1) builder
+a82bb3c18186988e (devlink47, no step-(2) code) fails the same way on this
+tree — a property of the merged tree's run route with a devimage
+installed, not of this change. Their readings remain the CP21-pair
+re-read owed at stream 1's landing, as banked in step (1).
+
+Records: 17,602 definitions (17,594 + 8 new), stale 0, doubled 0, checked
+through a vs-named layout on the ported tree. The port is analyzer.vs +
+the vs.analyzer records only (1,110 modified, 155 new, 144 stale built/
+cache files pruned — byte-identical to the scratch tree the A/B ran on).
+The branch's installed image is untouched (e42c97f1484e4f05); pair
+production stays stream 1's.
