@@ -1,36 +1,34 @@
 (ns vs-inspect-launch
-  "inspect/launch.vs — `vs inspect`'s host, in VS (it replaces launch.py): eve's local network and its dashboard.
+  "inspect/launch.vs — `vs inspect`'s host, in VS: the SIMULATOR and its dashboard (INSPECT-SIMULATOR-PLAN U6; John,
+   2026-11-26: \"vs inspect is a simulator launcher … pure vs … simulate the CF scenario, with an atom broker, a blob
+   broker, and one or more runtimes hosting threads … the inspector is a peer in that network\"). No bb, no Python.
 
        vs-aot --host --inherit-env --dir /::/ launch.wasm <vsroot> <dashboard.wasm> [port] [--open]
-       (`vs inspect` compiles this and the dashboard, then runs it)
+       (`vs inspect` compiles this, the dashboard and the simulator's programs, then runs it)
 
-   Starts eve's local network as one child process — `bb net:local --no-open --no-build` from eve's tree
-   (VS_INSPECT_EVE, default the eve/ beside <vsroot>): an atom broker and a blob store in that process, three thread
-   servers (thread server 0 is also the app host) — reads its ready line for the addresses, the domain and the run's
-   API key, then serves the dashboard page (inspect/dashboard.vs on the browser page host: dom.js, worker.js) and
-   opens the browser. babashka (`bb`) must be on PATH. The routes are launch.py's, over the browser host's server
-   vs.browser.serve (its `handler` answers everything not below, as launch.py's Handler deferred to serve.py's):
-     /                   the page (inspect/page.html with the network's settings: window.__INSPECT__)
-     /api/topology       every node — pid, url, alive, uptime — and what each one's /health answers
-     /api/store          the store's /health
-     /api/broker-log     the network's own output (bb net:local's lines)
-     POST /api/eval      {code} -> a fresh `vs -e` over it (VS_BIN, else <vsroot>/bin/vs): {rc out err ms}
-     POST /api/job       {x} -> eve.thread.probe/who submitted to the thread pool by name: {state ran y ms}
-   /api answers only this server's own page (its Host the loopback address, a POST's Origin its own): else 403. The
-   JSON is written as launch.py's json.dumps wrote it (vs.browser.serve/py-str), keys in launch.py's order.
-
-   Differences from launch.py, named: the server answers one request at a time (vs.http.net's loop: a /api/eval or
-   /api/job holds the others until it answers; launch.py's ThreadingHTTPServer ran them side by side); the network's
-   stdout and stderr are two files the log reads in turn (launch.py merged the streams into one pipe), so
-   /api/broker-log lists its stdout's lines before its stderr's; the network starts as its own process group
-   (`proc-spawn` :session true, as launch.py's start_new_session) and a SIGTERM/SIGHUP/SIGINT of this host stops
-   that group (net:local's shutdown hook, then SIGKILL), as launch.py did; this host does not notice the network
-   exiting by itself (its nodes read alive false in /api/topology); a /health fetch has no 1.5 s bound; the two
-   subprocesses' 120 s bound is coreutils `timeout` (its exit 124 is launch.py's timeout answer); `started` and
-   `uptime_s` are written from millisecond clocks; the dashboard server's node names this program, vs/inspect/launch.vs."
+   Starts the simulator, each node a child of the native host (proc), every one the same program it is on Cloudflare:
+     the blob broker      inspect/blob_broker.vs (S3 SigV4 presigned routes, the signature checked)
+     the atom broker      atom.broker's broker/main.vs under inspect/cf_sim.vs (Worker + a Coordinator Durable Object
+                          per domain, its SQLite through the sql family), bound to the blob broker as its object store
+     thread runtimes ×N   inspect/thread_runtime.vs under its own cf_sim (eve.thread.server over the network rung: the
+                          thread domain's cell at the broker)
+   The programs' paths come from `vs inspect` (VS_INSPECT_CF_SIM, VS_INSPECT_BLOB, VS_INSPECT_THREAD,
+   VS_INSPECT_BROKER_WASM, VS_AOT). Then it serves the dashboard page (inspect/dashboard.vs on the browser page host)
+   and opens the browser. The routes, over vs.browser.serve:
+     /                   the page (inspect/page.html with the simulator's settings: window.__INSPECT__)
+     /api/topology       every node — url, alive, uptime — and what each one's /health answers
+     /api/store          the blob broker
+     /api/broker-log     the simulator's output (the broker's cf_sim)
+     POST /api/eval      {code} -> a fresh `vs -e` over it: {rc out err ms}
+     POST /api/job       {x} -> eve.thread.probe/who submitted to the :work pool by name, from THIS host as a peer of
+                         the thread domain (vs.thread.domain over the network rung): {state ran y ms}
+   /api answers only this server's own page (its Host the loopback address, a POST's Origin its own): else 403."
   (:require [vs.browser.serve :as serve]
             [vs.http.net :as net]
             [vs.host :as host]
+            [vs.thread.domain :as dom]
+            [vs.thread.net :as tnet]
+            [vs.thread.probe]
             [java.io.File :as f]
             [java.lang.System :as System]
             [clojure.string :as str]))
@@ -38,24 +36,7 @@
 (def THREADS 3)
 
 ;; a job from the page: eve.thread.probe/who submitted to the :work pool by name, from a member that runs no threads
-(def JOB-CLJ "
-  (require '[babashka.classpath :as cp] '[clojure.edn :as edn] '[clojure.string :as str])
-  (cp/add-classpath (str/join \":\" (map (fn [r] (str (System/getProperty \"user.dir\") \"/\" r))
-                                       (cons \"src\" (:bb (edn/read-string (slurp \"hosts.edn\")))))))
-  (require '[eve.thread.domain :as dom] '[eve.thread.net :as net] '[eve.thread.probe])
-  (let [[e d x] *command-line-args*
-        cfg {:endpoint e :domain-id d :api-key (System/getenv \"EVE_API_KEY\")}
-        dh (dom/attach! (net/rung cfg \"eve.thread/cell\")
-                        {:rid (str \"inspect-\" (System/currentTimeMillis)) :ttl 60000 :requires '[eve.thread.probe]
-                         :transports [{:rung :net :endpoint e :domain-id d}]})
-        pool (dom/pool dh :work {:threads 0})
-        ids (dom/submit-all! pool [['eve.thread.probe/who [(parse-long x)]]])
-        [r] (dom/collect dh ids :in-order)]
-    (println (pr-str {:state (:state r) :ran (get-in r [:value :ran]) :y (get-in r [:value :y])}))
-    (flush)
-    (dom/detach! dh)
-    (System/exit 0))
-")
+;; a job from the page runs in this host as a peer of the thread domain (run-job): no external process
 
 (defn- log! [msg] (binding [*out* *err*] (println (str "vs inspect: " msg)) (flush)))
 (defn- now-ms [] (System/currentTimeMillis))
@@ -173,10 +154,10 @@
           ns)))
 
 ;; ── the network ──────────────────────────────────────────────────────────────────────────────────────────────────
-(def -net (atom {}))   ; :id the spawn id, :pid bb's, :out / :err the log files, :ready, :domain, :key
+(def -net (atom {}))   ; :ready {:broker :store :threads}, :domain, :key, :ids the spawn ids, :out / :err the logs
 
 (defn- free-base
-  "a port p with p .. p+n-1 all free (the network takes consecutive ports)"
+  "a port p with p .. p+n-1 all free (the simulator takes consecutive ports)"
   [n]
   (loop [tries 50]
     (when (pos? tries)
@@ -193,51 +174,55 @@
 
 (defn- lines-of [p] (let [t (text p)] (if (or (nil? t) (= t "")) [] (str/split t #"\n"))))
 (defn- net-lines [] (vec (concat (lines-of (:out (deref -net))) (lines-of (:err (deref -net))))))
-
-(defn- quoted [re s] (map second (re-seq re (or s ""))))
-
-(defn- read-lines!
-  "launch.py's _reader over the log so far: the domain and key, the ready line"
-  []
-  (doseq [line (net-lines)]
-    (when-let [m (re-find #"\(domain\s+([^\s,]+)\s*,\s*API key\s+([^\s)]+)\s*\)" line)]
-      (swap! -net assoc :domain (nth m 1) :key (nth m 2)))
-    (when (str/starts-with? line "{:step :ready")
-      (let [k (fn [w] (second (re-find (re-pattern (str ":" w " \"([^\"]+)\"")) line)))
-            inner (fn [w] (second (re-find (re-pattern (str ":" w " \\[([^\\]]*)\\]")) line)))]
-        (swap! -net assoc :ready
-               {:broker (k "broker") :store (k "store") :app (k "app")
-                :threads (vec (quoted #"\"(http://[^\"]+)\"" (inner "threads")))
-                :pids (mapv parse-long (remove (fn [w] (= w "")) (str/split (or (inner "pids") "") #"\s+")))
-                :hosts (vec (quoted #"\"([^\"]+)\"" (inner "hosts")))})))))
-
 (defn- tail-log [n] (str/join "\n" (take-last n (net-lines))))
 
+(defn- need [k]
+  (let [v (System/getenv k)]
+    (when (or (nil? v) (= v "")) (log! (str k " is not set — `vs inspect` sets it (the simulator's programs)")) (System/exit 2))
+    v))
+
+(defn- up?
+  "does url answer (any status): the node listens"
+  [url]
+  (number? (:status (try (host/fetch url {}) (catch Exception e {})))))
+
 (defn- start-network!
-  "bb net:local, its output in two files; its ready line, or the exit with an error naming its last output"
-  [eve tmp me]
-  (when-not (some (fn [d] (= 4 (:type (f/-hstat (str d "/bb")))))
-                  (remove (fn [d] (= d "")) (str/split (or (System/getenv "PATH") "") #":")))
-    (log! "babashka (bb) is not on PATH — the local network runs on it (https://babashka.org)") (System/exit 1))
-  (when-not (= 4 (:type (f/-hstat (str eve "/scripts/net-local.clj"))))
-    (log! (str "eve's tree is absent (" eve ") — set VS_INSPECT_EVE to it")) (System/exit 1))
-  (let [port (free-base (+ 2 THREADS))
-        out (str tmp "/net.out") err (str tmp "/net.err")
-        id (host/proc-spawn ["bb" "net:local" "--no-open" "--no-build" "--port" (str port) "--threads" (str THREADS)]
-                            {:cwd eve :in :null :out :file :out-file out :err :file :err-file err :session true})]
-    (swap! -net assoc :id id :out out :err err)
-    (let [deadline (+ (now-ms) 600000)]
+  "the simulator: the blob broker, the atom broker under cf_sim, THREADS thread runtimes each under its own cf_sim —
+   every one a child of this host (its group: proc-spawn :session), logs in tmp; {:broker :store :threads} once each
+   answers, else the exit with an error naming the broker's last output"
+  [tmp]
+  (let [aot (need "VS_AOT") cf (need "VS_INSPECT_CF_SIM") blob (need "VS_INSPECT_BLOB") thr (need "VS_INSPECT_THREAD")
+        brk (need "VS_INSPECT_BROKER_WASM")
+        port (free-base (+ 2 THREADS))
+        domain "sim"
+        key (str "sk_sim_" (now-ms))
+        store (str "http://127.0.0.1:" port)
+        broker (str "http://127.0.0.1:" (inc port))
+        threads (mapv (fn [i] (str "http://127.0.0.1:" (+ port 2 i))) (range THREADS))
+        bindings {"EVE_API_KEY" key "TIGRIS_ENDPOINT" store "TIGRIS_BUCKET" "sim" "TIGRIS_ACCESS_KEY_ID" "sim-key"
+                  "TIGRIS_SECRET_ACCESS_KEY" (str "sim-secret-" (now-ms)) "TIGRIS_REGION" "auto"}
+        out (str tmp "/sim.out") err (str tmp "/sim.err")
+        spawn (fn [wasm env o e]
+                (host/proc-spawn [aot "--host" "--inherit-env" wasm]
+                                 {:in :null :out :file :out-file o :err :file :err-file e :session true
+                                  :env (merge bindings env)}))
+        ids (into [(spawn blob {"BLOB_PORT" (str port)} (str tmp "/blob.out") (str tmp "/blob.err"))
+                   (spawn cf {"SIM_PROGRAM" brk "SIM_PORT" (str (inc port)) "SIM_DIR" tmp} out err)]
+                  (map-indexed (fn [i _]
+                                 (spawn cf {"SIM_PROGRAM" thr "SIM_PORT" (str (+ port 2 i)) "SIM_DIR" tmp
+                                            "SIM_BROKER" broker "SIM_DOMAIN" domain "THREAD_RID" (str "t" i)}
+                                        (str tmp "/t" i ".out") (str tmp "/t" i ".err")))
+                               threads))]
+    (swap! -net assoc :ids ids :out out :err err :domain domain :key key)
+    (let [deadline (+ (now-ms) 300000)
+          urls (into [(str store "/") (str broker "/health")] (map (fn [u] (str u "/health")) threads))]
       (loop []
-        (read-lines!)
-        (when-not (:pid (deref -net)) (swap! -net assoc :pid (child-pid me "bb")))
         (cond
-          (and (:ready (deref -net)) (:key (deref -net))) (:ready (deref -net))
-          (and (:pid (deref -net)) (not (pid-alive? (:pid (deref -net)))))
-          (let [r (host/proc-wait id)]
-            (log! (str "the local network exited (rc " (:exit r) "):\n" (tail-log 30))) (System/exit 1))
+          (every? up? urls) (swap! -net assoc :ready {:broker broker :store store :threads threads :app nil})
           (> (now-ms) deadline)
-          (do (log! (str "the local network was not ready in 600 s:\n" (tail-log 30))) (System/exit 1))
-          :else (do (host/timer-wait 200) (recur)))))))
+          (do (log! (str "the simulator was not up in 300 s:\n" (tail-log 30))) (System/exit 1))
+          :else (do (host/timer-wait 300) (recur))))
+      (:ready (deref -net)))))
 
 ;; ── the answers ──────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- health [url]
@@ -252,7 +237,7 @@
         pid (:pid n)
         h (when (:probe n) (health (str/replace (:url n) #"/+$" "")))]
     (obj "id" nid "name" (:name n) "kind" (:kind n) "url" (:url n) "pid" pid
-         "alive" (boolean (and (pid-alive? pid) (or (some? h) (not (:probe n)))))
+         "alive" (boolean (and (or (nil? pid) (pid-alive? pid)) (or (some? h) (not (:probe n)))))
          "uptime_s" (secs1 (- (now-ms) (:started n))) "program" (:program n) "health" h)))
 
 (defn- topology []
@@ -264,20 +249,24 @@
 
 (defn- tail-bytes [s n] (let [l (.-length s)] (if (> l n) (vs.core/rt-ssub s (- l n) l) s)))
 
-(defn- run-job [eve x]
+(defn- run-job
+  "eve.thread.probe/who of x, submitted to the :work pool by name from this host as a member that runs no threads (the
+   page's job): {rc ran y state err ms x}"
+  [_ x]
   (let [r (:ready (deref -net))
         t0 (now-ms)
-        p (host/proc-run ["timeout" "120" "bb" "-e" JOB-CLJ (:broker r) (:domain (deref -net)) (str x)]
-                         {:cwd eve :in :null :out :capture :err :capture :env {"EVE_API_KEY" (:key (deref -net))}})
-        ans (if (= 124 (:exit p))
-              [["rc" 124] ["ran" nil] ["err" "timed out after 120 s"]]
-              (let [so (str/trim (or (:out p) ""))
-                    out (if (= so "") "" (last (str/split so #"\n")))
-                    m (re-find #":ran \"([^\"]+)\"" out)
-                    y (re-find #":y ([0-9]+)" out)
-                    st (re-find #":state :([^\s,}]+)[,} ]" out)]
-                [["rc" (:exit p)] ["ran" (when m (second m))] ["y" (when y (raw (second y)))]
-                 ["state" (when st (second st))] ["err" (if (= 0 (:exit p)) "" (tail-bytes (or (:err p) "") 2000))]]))]
+        ans (try
+              (let [cfg {:endpoint (:broker r) :domain-id (:domain (deref -net)) :api-key (:key (deref -net))}
+                    dh (dom/attach! (tnet/rung cfg "eve.thread/cell")
+                                    {:rid (str "inspect-" (now-ms)) :ttl 60000 :requires '[eve.thread.probe]
+                                     :transports [{:rung :net :endpoint (:broker r) :domain-id (:domain (deref -net))}]})
+                    pool (dom/pool dh :work {:threads 0})
+                    ids (dom/submit-all! pool [['eve.thread.probe/who [x]]])
+                    [res] (dom/collect dh ids :in-order)]
+                (dom/detach! dh)
+                [["rc" 0] ["ran" (get-in res [:value :ran])] ["y" (get-in res [:value :y])]
+                 ["state" (when (:state res) (name (:state res)))] ["err" ""]])
+              (catch Exception e [["rc" 1] ["ran" nil] ["err" (str (ex-message e))]]))]
     (into [::obj] (concat ans [["ms" (- (now-ms) t0)] ["x" x]]))))
 
 (defn- run-eval [vsroot code]
@@ -351,24 +340,21 @@
         [vsroot program port] args]
     (when-not (<= 2 (count args) 3)
       (log! "usage: launch.wasm <vsroot> <dashboard.wasm> [port] [--open]") (System/exit 2))
-    (let [eve (or (System/getenv "VS_INSPECT_EVE") (str (serve/dirname vsroot) "/eve"))
-          me (own-pid)
+    (let [me (own-pid)
           tmp (str (or (System/getenv "TMPDIR") "/tmp") "/vs-inspect-" me)
           _ (f/-hmkdir tmp)
-          _ (log! "starting eve's local network (bb net:local) ...")
-          r (start-network! eve tmp me)
-          now (now-ms)
-          bb (:pid (deref -net))]
+          _ (log! "starting the simulator (blob broker, atom broker, thread runtimes) ...")
+          r (start-network! tmp)
+          now (now-ms)]
       (reset! -nodes
-              (merge {"broker" {:name "atom broker" :kind "broker" :url (:broker r) :pid bb :started now :probe true
-                                :program "eve.net.broker (bb net:local)"}
-                      "store" {:name "blob store" :kind "store" :url (:store r) :pid bb :started now :probe true
-                               :program "eve.net.store (bb net:local)"}}
+              (merge {"broker" {:name "atom broker" :kind "broker" :url (:broker r) :started now :probe true
+                                :program "atom.broker broker/main.vs (Worker + Coordinator) under inspect/cf_sim.vs"}
+                      "store" {:name "blob broker" :kind "store" :url (:store r) :started now :probe false
+                               :program "inspect/blob_broker.vs"}}
                      (into {} (map-indexed (fn [i u]
                                              [(str "t" i)
-                                              {:name (str "thread server " i (if (= i 0) " · app host" "")) :kind "thread"
-                                               :url u :pid (nth (:pids r) i nil) :started now :probe true
-                                               :program (str "eve.thread.server (" (nth (:hosts r) i "bb") ")")}])
+                                              {:name (str "thread runtime " i) :kind "thread" :url u :started now :probe true
+                                               :program "inspect/thread_runtime.vs (eve.thread.server) under inspect/cf_sim.vs"}])
                                            (:threads r)))))
       (let [st (atom nil)]
         (net/serve (fn [req] ((deref st) req))
@@ -381,7 +367,7 @@
                         (reset! serve/-origins (set (map (fn [h] (str "http://" h)) hosts))))
                       (swap! -nodes assoc "server" {:name "dashboard server" :kind "server" :url (str "http://127.0.0.1:" p "/")
                                                     :pid me :started STARTED :program "vs/inspect/launch.vs"})
-                      (reset! st (handler {:vsroot vsroot :eve eve
+                      (reset! st (handler {:vsroot vsroot :eve nil
                                            :serve {:root (str vsroot "/term/hosts/browser") :program program}
                                            :config (obj "broker" (:broker r) "store" (:store r) "apiKey" (:key (deref -net))
                                                         "domain" (:domain (deref -net)) "server" (str "http://127.0.0.1:" p)
