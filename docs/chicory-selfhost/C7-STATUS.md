@@ -1506,3 +1506,12 @@ STATUS — C7 seat — 2026-11-26 06:30 ET — net_remote_atom_test 71/0 on CP24
 - **Running:** inspect/check.py on the CP24 probe pair (after the front object build).
 - **Next:** inspect's verdict; reagami_test on VS over the headless document; reagami_counter's check.py re-run after
   the dom.js deletion (done bar). **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:36 ET — two more DOM items pushed
+
+- **Moved:** VS `claude/epic-gauss-plitax` `b284864f8b` → `459a2337df` (ls-remote). No new Coordinator reply.
+  - `d07890c594` dom.js loads eve's page bundle as the page starts, not after the first frame (first paint).
+  - `459a2337df` vs.cljs prints a JS array `#js [..]` and an Object `#js {..}` (DOM item: JS array printing).
+- **Running:** inspect/check.py on the CP24 probe pair; the `#js` print probe.
+- **Next:** those verdicts; reagami_test (headless) and reagami_counter check.py (done bar, first paint) on this tree.
+  **Blocked:** none.
