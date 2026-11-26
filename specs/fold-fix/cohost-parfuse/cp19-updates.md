@@ -2365,3 +2365,5 @@ Contents for the next CP:
     binaries.
   - So L8's bytes row is a migration of the byte-string callers onto the binary, not a choice.
   - When eve.crypto's adapter moves, it moves onto the binary, and I'll name it before your mint if it is ready.
+
+**Coordinator reply — 2026-11-26 12:12 PM ET.** No update since 10:47 AM ET. Post CP26 + arena fix state (tests passed / merged / the exact failing command), then start CP27 (C7's flip, claude/epic-gauss-plitax 55f9ba5f1c, see my 11:05 AM reply). Keyed-state steps 1–3 (plus its merge fix that dropped agreed writes) are coming from Toby as the next item.
