@@ -2153,3 +2153,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** after CP30, U1b steps 4–6. After the mint, the broker compile, broker_sim_rows and the eve-backed checks.
 - **Blocked:** on CP30 and the mint, as before.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 14:35 ET
+
+- **Moved:**
+  - CP30 landed at 2:28 PM: builder `ff5e48959672d77b`, gate 0.99. It carries my tip `ae9d0837c4` (L9, L3a, L8,
+    the facades, the binary kernel items), and the eve re-vendor `0e6a2351a6` was taken for the mint.
+  - My branch is fast-forwarded to the landing lane's `99e493bc69` (VS `claude/epic-gauss-plitax`, ls-remote).
+- **Landing:** the one eve mint is running now, on CP30's image (macro image, closure list, eve-mint).
+- **Running:** `u1b_crypto_binary_test` (the binary items' named test) on CP30's pair, compiled with its own
+  run-tests call. `vs test`'s 60 s compile bound walls it until the mint serves vs.base.net.bytes.
+- **Next:** U1b steps 4–6, moving vs.base.net.bytes's callers onto vs.bin. Then, after the mint, the broker compile,
+  broker_sim_rows and the eve-backed checks.
+- **Blocked:** the broker and the eve-backed checks, on the mint.
