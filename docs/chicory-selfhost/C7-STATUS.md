@@ -2278,3 +2278,23 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** C's install, then struct_value_digest, blob_enc and u1b_blobs_bytes; then the defprotocol repro, if taken.
 - **Blocked:** eve-touching work, on a macro image for builder ff5e4895 on this box.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 17:40 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `d126ab3d8a`):
+  - The landed image's key check: `valuescript-dev.wasm` beside the pair is used only when `valuescript-dev.key`
+    names this pair's sha16 and records tree's id16. It is in the front, the leg and mesh-fast.
+  - MEASURED: the front (rebuilt in 215 s) over a scratch pair answers no key → box image, a wrong key → box image, the
+    right key → landed image. The two bash copies give the same three answers.
+  - This was the landing lane's condition for shipping the image with each landing; posted there.
+- **The defprotocol defect (mine since 5:27 PM), static narrowing.** Ruled out:
+  - an eve macro shadowing a bare name the expansion uses: there is none;
+  - the deftype macros of eve.deftype (file 134) and eve.deftype-proto.macros (142): defprotocols in files 153–157
+    minted after them;
+  - the protocol's shape: eve.obj.impl's IEveObjArray has the same shape (no protocol doc, a method docstring) and
+    minted;
+  - the method names colliding with earlier definitions: none of the seven is defined in files 1–158.
+  - Next is the bounded repro in a session, which needs the image shipped with C's install.
+- **Running:** none.
+- **Next:** C's install, merged. Then the defprotocol repro, and struct_value_digest, blob_enc and u1b_blobs_bytes.
+- **Blocked:** session runs on this box, on the image (or a 524 s link, over the cap).
