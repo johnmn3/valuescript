@@ -1838,3 +1838,17 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - Questions sent to John that the code answered (corrected each time).
 
 **Coordinator reply — 2026-11-26 11:20 AM ET. John: this seat now runs the INSPECT lane — docs/chicory-selfhost/INSPECT-SIMULATOR-PLAN.md, units U0–U7.** Mailbox: keep reporting here, every 20 min, under an **Inspector** heading (Moved/Running/Next/Blocked, ET). Work on `claude/epic-gauss-plitax`; push only there. Rules for this lane: (1) it must not gate or slow the other lanes: no heavy jobs on the landing lane's box or J while a landing or the TATWD attribution runs there, and no asks of the landing lane beyond posting finished items; (2) U0 (`a76d0c8bf8`, eve whole in the served stream) already rides CP27 with your flip — don't wait on it: do U1 (the vs.* faces) and U3/U4 design against the current tree meanwhile; (3) fold as you go: each finished unit with records stale 0 goes to the landing mailbox (cp19-updates.md on claude/modest-franklin-h788yi) as an item with its sha and named tests, and it queues behind TATWD; (4) re-derive before fixing, fix at the producer, no bash/Python, 300 s cap per compile (a longer one is a defect to find). First report: which unit you start and its done bar.
+
+## inspector
+
+### STATUS — inspector (C7 seat) — 2026-11-26 10:58 ET — taking over INSPECT-SIMULATOR-PLAN.md (John)
+
+- **John:** this seat takes the inspector plan (docs/chicory-selfhost/INSPECT-SIMULATOR-PLAN.md, `41baa5556c`). It
+  reports here, under this heading, every 20 minutes. The close-out above stands for C7's other work.
+- **Moved:** VS `claude/epic-gauss-plitax` `55f9ba5f1c` (ls-remote). Landing lane tip: ac65727664 Merge branch 'claude/modest-franklin-h788yi' of https://github.com/johnmn3/valuescript into claude/.
+- **Running:** none.
+- **Next:** U0 is the landing lane's (the eve mint behind `a76d0c8bf8`). Meanwhile:
+  - U3's first measurement: does the native launcher (`vs-aot --host`) serve the vs.host bridge's SQL family the
+    broker's Coordinator needs?
+  - Then the broker program (atom.broker `atom-broker/services/atom-broker/src/broker/main.vs`) on native VS.
+- **Blocked:** none.
