@@ -1,0 +1,8 @@
+=
+vs.jit-wasm/call-arg
+vs.jit-wasm/ir-call-argc
+vs.jit-wasm/ir-type-key
+vs.jit-wasm/uni-callee-name
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

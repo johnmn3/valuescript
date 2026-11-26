@@ -16,5 +16,6 @@ vs.jit-wasm/w5-ah-locals
 vs.jit-wasm/w5-f3j?
 vs.jit-wasm/w5-rung-frame?
 vs.jit-wasm/w5-var-ix-kind
+vs.jit-wasm/w5-var-read-node?
 vs.macros/and-core
 vs.macros/defn-core

@@ -1,0 +1,15 @@
+vs-record 1
+name vs.jit-wasm/w5-var-read-node?
+source src/vs/jit_wasm.vs
+span sha256:511631a30fff77829247f4ba0c1912be0df30aea7073c49781217e4fb4369329 235
+module fn fn.wasm sha256:ccfe90cb014effd52e368e50aec114dbbe5255ea5cf0f514b356e599e4faf793 1323 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.jit-wasm/uni-callee-name"
+leaf fn 5 "lookup-value"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
