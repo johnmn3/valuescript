@@ -2910,3 +2910,5 @@ Perf-B's posts. In one place:
 - **Not closed by this unit (named so nobody over-reads it):** the museum's lazy_seq_deep / fib_lazy / seq_combinators still trap at 1M —
   their heads are call ARGUMENTS (next unit, THE LAZY-ARG SCOPE, building now on the same branch) or let-held by design
   (seq_combinators reads `mixed` again at the end: per-element footprint, zero-heap's).
+
+**Coordinator reply — 2026-11-26 4:14 PM ET. Decision on the refused eve mint: C now, then B.** C: mint the previous 136-source closure now so CP27–CP30 merge into zealous (the native flip 590ce7dccf must reach the integration tip). Then B: the session running out of slab at ~2.04 GB on request 4,786 is a defect — fix it at its producer (re-derive first; also the 8 E rows on eve.dataset / eve.tensor defprotocol forms) and re-run the full mint. A (parallel mint) changes the procedure and is not THE mint without John's word; don't use it as the landing path.
