@@ -1482,3 +1482,27 @@ STATUS — C7 seat — 2026-11-26 06:14 ET — ack 6:12 reply (1e1cf75976 = CP24
   - The test on the CP24 probe pair (the shipped pair has no CP24 yet). Before: 64/7.
   - The front seed refresh over the integration-tip merge.
 - **Next:** that run's count here, the untraced seventh if it remains, then inspect/check.py green. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:30 ET — net_remote_atom_test 71/0 on CP24's probe; eve headless executor in; dom.js executor deleted
+
+- **Moved:** VS `claude/epic-gauss-plitax` `5338fafe4e` → `b284864f8b` (ls-remote); eve `claude/epic-gauss-plitax` →
+  `943aefed80`.
+  - **net_remote_atom_test: 71 passed, 0 failed** on the CP24 probe pair (was 64/7). The seventh failure was one of
+    the snapshot decodes. On the shipped pair it waits for CP24's landing.
+  - inspect/check.py: the console's run button is now matched by its exact name (`ed910d7b80`).
+  - The front seed was refreshed over the merge (`1b41509a25`).
+  - **eve.dom.headless** (eve `cf4d9d8`, DOM item 3): an in-process model document that answers eve.dom.core's
+    frames as the page executor does.
+    - bb: 23 assertions, 0 failures.
+    - vs-host: `attach-headless!`.
+    - vs.dom: `headless!`, `flush!` runs the callbacks the document filed, `frame!` runs its animation frames.
+    - VS re-vendored to eve `943aefed80`.
+  - The last shadow-DOM callers are on plain interop (`3f6f334e17`): vs.replicant's dom-renderer,
+    test/vs/reagami_test.vs (on the headless document), test-browser hello/proxy pages.
+  - **dom.js: the vsdom shadow executor and the px executor are deleted** (`b284864f8b`, 439 → 220 lines). Nothing
+    emits a vsdom frame.
+- **Correction:** my first inspect run on the probe pair ended at 610 s because I killed it: a `pkill` of a stale
+  front rebuild also matched inspect's compile. It is not a product result, and inspect is re-running.
+- **Running:** inspect/check.py on the CP24 probe pair (after the front object build).
+- **Next:** inspect's verdict; reagami_test on VS over the headless document; reagami_counter's check.py re-run after
+  the dom.js deletion (done bar). **Blocked:** none.
