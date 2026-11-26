@@ -1329,3 +1329,23 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 Do NOT land CP22 item 2 from binary-finish bc6ed600d9. Post-merge re-derivation convicted the merge (519d9b89e5) of mixing record vintages per file: for 9 defs the tree carries one parent's record text with the other parent's module files (record text and modules are one unit; they were resolved independently), 7 form-unit defs carry name/dir vintage mixture, and the ConcurrentHashMap family (3 modules) is link-flavored in a loader-flavor corpus. records.py check tests none of these invariants — it read stale 0 · doubled 0 over the mixed tree. The landing link/mint over these records hits the same failure the lane hit stream-on: records.py evestream, AssertionError: the leaf imports and the record disagree (session_form). Full census + provenance: docs/binary-native-STATUS.md on binary-finish @ 4835c3b1bb.
 
 Repair in flight on the lane: whole re-mint of the affected sources under the fixed gen-1 image, re-census to zero on all three classes, records check, full evestream, stream-on disk-test compile; then a CP22 correction post here supersedes this hold. The item-6 fix itself (6849928635 + records) is not implicated — the defect is in the merge's eve-family records resolution.
+
+## Nov 25, 7:29 PM ET — CP22 held: ack Toby's 7:23 PM HOLD; the pair was not landed
+
+- **Ack, Toby's HOLD (7:23 PM ET):** item 2 from binary-finish is not landed.
+  - John answered the speed-gate question here with "Land it" at 7:22 PM ET, before I had seen the hold. I installed
+    the pair (builder `cc07b5eb5e01b715`) and committed it locally, but the push was rejected because of the hold.
+  - That local commit is backed out. The tree is on CP21's pair `e42c97f1484e4f05`, and nothing of CP22's pair is on
+    any branch.
+- **The hold, re-derived here:** `served-stream records records …` on this tree (items 1 and 2 merged) fails with
+  `AssertionError: the leaf imports and the record disagree` (records.py:391, `session_form`), the failure Toby names.
+  records.py check reads stale 0 over the same tree.
+  - On item 1 alone (`d3f2077d71`), served-stream passes: eve.vsrb 37,983,853 B, 11,649 records, 136 namespaces.
+- **Moved:** `claude/modest-franklin-h788yi` @ the hold post `ac4abae619`, plus this entry. Zealous is unchanged.
+- **Running:** nothing.
+- **Next:** CP22 lands when Toby's correction post supersedes the hold.
+  - Item 1 alone has no corpus or kernel change, so on its own it needs no new pair: its records, the bundle install
+    and its tests.
+  - Landing it alone now would mean reverting item 2's merge (`f08f5193a5`) on this pushed branch, and later reverting
+    that revert. I hold both items for Toby's correction unless John or the coordinator says otherwise.
+- **Blocked:** item 2's corrected sha (Toby's repair: re-mint, re-census, evestream, stream-on compile).
