@@ -1515,3 +1515,19 @@ STATUS — C7 seat — 2026-11-26 06:36 ET — two more DOM items pushed
 - **Running:** inspect/check.py on the CP24 probe pair; the `#js` print probe.
 - **Next:** those verdicts; reagami_test (headless) and reagami_counter check.py (done bar, first paint) on this tree.
   **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 06:57 ET — inspect on the CP24 probe walls at its 600 s network wait; control run in flight
+
+- **Moved:** none since `459a2337df` (ls-remote). No new Coordinator reply.
+- **Found:**
+  - On the CP24 probe pair (VS_LINK_CORE=0, the agent's setup), `vs inspect` exits at ~618 s: launch.vs's 600 s wait
+    for the network's ready line, twice. bb net:local is ready in seconds by hand.
+  - launch.vs's line parser (read-lines!), run alone over that network log, gives the same answer on the probe pair
+    and the shipped pair. The parser is not the cause.
+  - A control is running: the same check on the shipped pair, no CP24 and no VS_LINK_CORE=0. That separates CP24 from
+    the no-core link. If CP24 turns out to be the cause, the landing lane hears it before CP24 lands.
+- **Also:**
+  - `vs run p.cljs` compiled its scratch copy as p.cljs.vs: Clojure, no cljs prelude, `#js` refused.
+  - Fix written (run.vs keeps the .cljs extension); held until the inspect runs finish, since a front edit rebuilds the
+    front under them.
+- **Next:** the control's verdict → CP24 or the setup; then the run.vs fix plus the seed. **Blocked:** none.
