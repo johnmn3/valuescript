@@ -159,3 +159,88 @@ subsumes the injest shape on this shape and the lane builds on the stack.
 If B1 is materially below A1, definitional fusion wins where the analyzer
 declines or pays more, and the lane builds the rewrite. C1 locates the
 view's price between the two.
+
+## Step 1 — THE HEAD-TO-HEAD — RESULTS + VERDICT, banked 2026-11-26
+
+Provenance: builder c8bc69ea0e1ade17 (tdz tree at acc4968589d0), `bin/vs run`
+w=1, museum exec_probe contract, staging /home/john/j/tdz/h2h on J. Every
+arm's hash equals refs.tsv at both sizes (s dae15b5a9f705e97, m
+5adae20359009399). Allocations (the load-independent number):
+
+| arm | spelling | F6 | @s 20k | @m 100k |
+|---|---|---|---|---|
+| A0 | as written: reduce over (map parse-line) | 0 | 829,413 = 41.47/u | 4,172,492 = 41.72/u |
+| A1 | as written | on | 829,409 = 41.47/u | 4,172,488 = 41.72/u |
+| B0 | injest: transduce (map parse-line) (completing add-row) | 0 | — | 4,272,522 = 42.73/u |
+| B1 | injest: same | on | 849,437 = 42.47/u | 4,272,516 = 42.73/u |
+| C1 | sequence view + reduce | on | 829,409 = 41.47/u | 4,172,488 = 41.72/u |
+| A0R | A0 repeated by the direct route | 0 | — | 4,172,492 = 41.72/u |
+
+Guards: A0R is digit-identical to the run.sh A0 reading — the direct route
+and the museum route agree, and no cross-arm cache effect is in play. B0 vs
+B1 differ by 6 allocations in 4.27M — the transduce spelling's cost does not
+depend on the analyzer at all; its price is definitional, as the design
+predicted. (One staging artifact en route: run.sh deletes the data dir's
+.txt inputs at the end of a run; the first A1 attempt tripped on the missing
+input, inputs were regenerated and the re-run is the reading above. Not a
+tree defect.)
+
+### Verdict
+
+1. **On the c01 anchor shape, the pipeline layer's net allocation cost is
+   ~0 under every machinery.** Analyzer fusion on/off: identical. The xv
+   view spelling: digit-identical to the lazy-map spelling at both sizes.
+   The definitional transduce: +1.00 allocation/unit MORE than the written
+   spelling at both sizes (+2.4%) — its per-element step machinery is the
+   only differential any arm shows.
+2. **The injest rewrite does not win the anchor shape, and the analyzer
+   does not lose it.** brc_plain's 41.7/unit lives in the terms all arms
+   share — the eager split-lines source vector and its per-line strings,
+   parse-line's substrings and pair vector, add-row's per-row assoc and
+   accumulator-vector rebuild. (The differential is measured; that
+   decomposition of the shared term is read from the source, not
+   separately priced.) Fusing the traversal saves nothing here because
+   the traversal is not where this shape spends.
+3. **What the head-to-head does NOT decide:** shapes where traversal
+   itself allocates per stage — multi-stage pipelines over
+   non-materialized sources. The museum already carries that exact pair
+   in c07 (map_filter_sum as written vs transduce_xf "as x>> produces",
+   over a range), and c15/c20 carry the lazy-source shapes. That is the
+   remaining fusion question, and it is now precisely posed.
+4. **Consequence:** no VSv1 macro-rewrite port is justified by c01. The
+   lane builds on the tree's own stack + the view. The center stays
+   census gap A — the lazy seq as a view — because that is where
+   traversal machinery demonstrably allocates (per-cell thunk carriers,
+   retained spines, the c15/c22 memory deaths), not in fold fusion over
+   an already-materialized vector.
+
+Arm probes banked at specs/transducers/h2h/ (brc_xd.vs, brc_seq.vs;
+brc_plain.vs is the museum's own file on grok/shape-museum-z).
+
+## Port plan — banked 2026-11-26 (order; each step carries its own proof)
+
+- **Step 2 — finish the fusion question where it is live.** The c07 pair
+  (map_filter_sum vs transduce_xf) plus one c20 lazy-fusion shape, same
+  protocol (one builder, hashes = refs.tsv, allocations primary). This
+  decides whether definitional fusion wins anywhere the analyzer
+  declines — i.e. whether any rewrite mechanism belongs in the plan at
+  all — before any of it is built.
+- **Step 3 — gap A, the center: a lazy seq IS the §2.4 view.** Replace
+  the per-cell thunk carrier with source cursor + transducer run +
+  32-item chunk cache as the lazy seq's structure, under the layering
+  law: stock lazy observables (caching, realized?, identical?,
+  side-effect counts) unchanged, proven against the existing
+  lazy_seq_test battery plus realization-count probes. Museum proof on
+  the c15 shapes (fib_lazy, seq_combinators, lazy_seq_deep — today's
+  retained-spine deaths) and c20: hashes = refs.tsv, allocations fall,
+  no other category rises. This is a core.vs change through the fast
+  loop; any form the session refuses takes the probe-pair route and is
+  named as such.
+- **Step 4 — gap B: the line view as split-lines' answer.** §2.4's cheap
+  line view (O(1) to construct, a vector to every observer) behind the
+  VS_LINEVIEW door, priced on c01/c02 — it attacks the shared source
+  term every text fold pays, which step 1 showed is the anchor shape's
+  actual cost.
+- Each step: fast loop only, the change's own tests, records check
+  stale 0 · doubled 0, museum proof on one builder, push small. Landings
+  via stream 1.
