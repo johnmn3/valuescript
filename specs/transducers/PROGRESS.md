@@ -915,3 +915,154 @@ c01/c02) is next in the lane's order. Gap A leaves one named
 follow-up for the coordinator: the exhibits close when zh-sp is
 integrated AND the literal-fn-body gap closes; neither is this
 lane's build.
+
+## Step 4 — gap B: the line view as split-lines' answer — MEASURED; the flip is refused at this pin (2026-11-26)
+
+### Layer
+
+Per John's Eve-first directive (2026-11-26): a line view that can work
+across eve targets ships as an eve capability first; the VS-side
+spelling rides vs.bin (bytes are the binary value — never held as a
+string, never joined with str, never cut at str/index-of positions;
+the byte-string path is retired). What this step measures is the
+VS-side representation that already exists in vs.core (the c-speed
+U2.2 LV LineView). No program or test here requires eve.* or
+vs.base.*; no facade name was added; the eve-side capability is
+named as a follow-up at the end, not built in this lane.
+
+### The premise, re-derived (pin acc4968589d0, builder c8bc69ea0e1ade17)
+
+1. The view exists and is observer-complete. LineView (core.vs
+   §THE LINE VIEW, :18932ff): a slab struct [leaf lo hi lim] over a
+   string leaf; O(1) construction (one struct block, LV-3); line
+   offsets filled 32 at a time into a shared registry entry; each
+   line's string made once and CAS-published, so identical? holds
+   across reads and across walkers; sub-views share the parent's
+   cache. count / first / nth / get / conj / peek / pop / print /
+   rseq / seq (seqkind 5, the L-SEQPORT port arms) and the parallel
+   fold's line-aligned split all dispatch on it.
+   line_view_test.vs carries the battery.
+2. But split-lines does not answer it. prog--clojure-string--
+   split-lines (core.vs:13295) answers rt-cs-split's eager vector
+   for a string, deferred-text-range (a FileRange) for a deferred
+   text, the range itself for a file-range. line-view-of
+   (core.vs:19243) — the door the LV campaign left — has no caller
+   in split-lines. The 2026-11-09 speed-unit decision (split-lines
+   answers plain strings; pinned by line_view_test.vs's
+   split-lines-answers-strings deftest) rested on a measured read
+   cost (~52 µs a line; the fold over view lines 4× the fold over
+   strings; pair f5cf3b53). Re-derived at this pin below: it stands.
+3. In the museum pricing posture (bin/vs run, relative path) slurp
+   answers a plain string — the deferred-text / file-range arm does
+   not engage — so brc_plain's lines ARE the eager vector. Census
+   (probe gapB/census.vs over brc-100000.txt; allocations exact):
+   slurp 7; split-lines 127,114 (1.27/line — the line strings plus
+   the vector); count 6; the (map parse-line) fold 4,045,431
+   (40.45/unit); total 4,172,558 against step 1's A0 4,172,492
+   (+66, the census's own measure windows). The split is 3% of
+   brc_plain's 41.72; the fold is the price, as step 1 found.
+
+### The price (allocations primary; hashes = refs.tsv in every completed arm)
+
+Arms are the museum probes verbatim except the line source
+(gapB/brc_vec.vs, gapB/brc_view.vs, gapB/csv_view.vs on J).
+
+- c01 brc_plain @100k: vector 4,172,488 (41.72/unit — digit-identical
+  to step 1's A1; stdout hash 5adae20359009399 = refs m). The view
+  arm did not complete inside its 2,400 s wall cap (J load 44 → 5
+  across the run; the vector arm's compile + run took ~15 min at
+  load ~40) — a cap non-completion, not a time measurement.
+- c01 brc_plain @20k: view 1,423,385 (71.17/unit; stdout hash
+  dae15b5a9f705e97 = refs s) against the vector's 41.7 class
+  (step 1's s reading 835,398). +71%. Guest time 152.6 s against
+  the vector fold's ~4 s class at this scale (informational; load).
+- c02 csv_project @20k (generated corpus, 20,000 rows): as written
+  919,703 (45.99/unit); view spelling 1,610,195 (80.51/unit), +75%.
+  Output files byte-identical (sha256 69e892e5… in both arms).
+- Read-cost decomposition (gapB/readcost.vs @20k; sources built
+  outside the measure; every arm's line-length sum equal, 225,904):
+  - count: vector 5; view 152,905 (7.65/line). line-view-count
+    forces the offsets scan, and line-view-offs-grow builds the
+    offsets vector by rt-vconj per line start — persistent-conj
+    path copying, ≈7.6 blocks a start.
+  - cold seq fold (reduce + over the seq, summing (count line)):
+    vector 34,209 (1.71/line); view 541,415 (27.07/line) — per
+    line: the string, its CAS publish into the shared cache (a
+    persistent assoc), the registry entry find, the seqkind-5
+    port step.
+  - warm chunked map fold (run after the seq fold, cache warm):
+    vector 22,010; view 875 total (0.04/line). The transducer/map
+    path over a warm view is allocation-cheap; its cost is time
+    (guest ns 1.67e9 vs 0.26e9, ~6×; informational under load).
+
+### Verdict
+
+The flip — split-lines answering line-view-of — is refused at this
+pin on price. On every full-walk museum shape the view costs more
+allocations than the vector it replaces (+71% c01, +75% c02) and
+far more time, because a full walk pays the view's per-line read
+machinery (offsets-by-conj on count; registry find + claim/publish
+CAS per cold line) to save a 1.27/line split. The view's win region
+is real but is not these shapes: partial reads (first / nth over a
+huge text — O(1) construction plus the lines actually read,
+against cs-split's whole-text build) and many readers sharing one
+cache. The 2026-11-09 decision stands, re-derived. split-lines
+keeps its three current arms; nothing in core changes in this step.
+
+### What would change the verdict (named, not built here)
+
+1. Offsets growth on a linear accumulator instead of rt-vconj per
+   start: worth ≈6.6 allocs/line on count (152,905 → ~21k at 20k).
+   Alone it flips no museum shape — the cold fold dominates.
+2. The cold-read publish: a single-walker fold should not pay a
+   CAS + persistent assoc per line. That cost is the cache's
+   identical?-across-readers-and-threads contract, so cheapening
+   it is an LV design question for the c-speed lineage, not a
+   local edit.
+3. The VS_LINEVIEW runtime reader does not exist in this tree:
+   the switch is forwarded as a guest switch (main.vs:68) and read
+   by nothing; the door comment's "boot-cell row banked in
+   L-CORE-STATUS" is not here, System/getenv does not resolve
+   inside vs.core, and no rt-/kr getenv row is bound for core's
+   use. Wiring the door's runtime read is a kernel/boot-cell
+   piece — stream 1's, by the probe-pair route.
+4. The eve-side line-view capability (the layer ruling's first
+   home for this shape) is unbuilt; the VS LineView measured here
+   is the vs.base-side representation. Reported as a named gap,
+   per the layer ruling — no facade name added locally.
+
+### The fast-lines record, re-derived
+
+What this step relies on from the fast-lines bank: slurp +
+split-lines is the cheap completion over a real corpus (the seq2
+trap is a reader line-seq spelling, not this one). Re-derived at
+this pin: the census above (100k lines split eagerly for
+127,114 allocations, the whole probe completing; the fold over
+the answer is brc_plain's own 41.72). The banked cliff figures
+themselves (file-LF readLine ~1,430 B/line vs stream/CRLF shapes
+136k–178k B/line) are reader-spelling measurements and were not
+re-derived; nothing here rests on them.
+
+### Provenance
+
+Tree grok/transducers-z @ 787626584e (integration pin
+acc4968589d0), builder c8bc69ea0e1ade17. Probes and outputs at
+/home/john/j/tdz/gapB/ on J (census.vs, brc_vec.vs, brc_view.vs,
+readcost.vs, csv_view.vs, gen_csv.vs; csv corpus + outputs in
+gapB/csvdata/). J load 44 → 5 across the runs (CP28 and
+keyed-state lanes active early, idle late): allocations are
+load-independent and are the signal; every ns figure is
+informational. Tool versions: the tree's own bin/vs on builder
+c8bc69ea0e1ade17; wasmtime from /home/john/tools/bin on J.
+
+### Disposition
+
+Item 4 closes as a correction with priced blockers: the line view
+exists and is observer-complete, split-lines answering it is
+refused on measured price at this pin, and the changes that would
+re-open the question are named above with their prices or their
+owners. The lane's four items are complete. Follow-ups owed
+outside this lane: the LV read-path prices (c-speed lineage /
+stream 1), the VS_LINEVIEW boot-cell reader (stream 1), the
+eve-side line-view capability (layer ruling; C7/inspector seat
+for any facade name).
