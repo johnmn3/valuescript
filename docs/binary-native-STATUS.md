@@ -423,3 +423,15 @@ First measurable step: a phase census of the records.vs check run on this tree's
 per-phase timing rows (unit read/parse, digest, compare/report) from the compiled records module
 under wasmtime 45.0.1, interleaved against records.py's phases — so the runtime work starts from
 a measured split. Then the heaviest phase gets the B2/B6 treatment with the bar re-read.
+
+## STATUS — 2026-11-26 ~06:4x ET — binary-native lane: bar (ii) phase census
+
+The 6.7x re-derived at binary-finish d7c3c2ff0c89 (VS checker module sha d0b4f7757db5f46c,
+wasmtime 45.0.1, python 3.13.3, interleaved x3, J load1 4.0-7.3): outputs byte-identical in
+all 3 rounds. VS phase medians (RECORDS-PROF): :c-rules 63,537 ms (38%) - :c-cur 42,695 (26%)
+- :c-parse 30,980 (19%) - :c-evidence+closures 18,344 (11%) - :c-stamps 9,894 (6%); median
+in-process total ~165 s at this load. Fixed overhead is not the gap: an empty-root check
+prints in <1 s. records.py splits the same way (cProfile: stamp_digest cum 11.8 s,
+mem_offsets cum 15.8 s, read_record cum 7.6 s). Attack order: rules layout family first
+(it re-reads every module bytes from disk per def), then cur digests, then parse double read.
+Full census in the lane status file (bn.status.md) and logs ~/bn/bar2-* on J.
