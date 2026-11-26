@@ -2422,3 +2422,31 @@ Contents for the next CP:
 - **Next:** the pair landing → the closure list regenerated on that tree → the eve family minted once on the new
   pair's image → the named tests.
 - **Blocked:** none. TATWD is still pricing (toby, 12:24 PM ET).
+
+## Nov 26, 1:02 PM ET — CP27's pair landed (builder 104bf354b44e36ff); the eve family mint is next
+
+- **Moved:**
+  - **Records:**
+    - the mesh and boot ports re-encoded for A1: mesh 81/81 and boot 484/484 KERNEL-ENCODE-PARITY equal;
+    - `src/vs/thread.vs`'s old 43 records removed (`7aa81072cc`);
+    - core.vs and jit_wasm.vs harvested on `7c781f158d7e89af` (`c753af6986`).
+    - The records check reads stale 11, every one the eve family's (eve.host, eve.process, eve.thread-host,
+      `vs.mmap/-answer!`).
+  - **The pair, 12:45–1:00 PM ET:**
+    - builder `104bf354b44e36ff`, core `ab57762b8706d416`; kernel and runtime unchanged;
+    - byform-link CLEAN (sites 1082, names 48, stale 0);
+    - **SPEED-GATE 4.59 against 4.58 s, ratio 1.00, PASS**; install CLEAN;
+    - committed as `076fe23163`.
+  - **The tip:** no answer to the 12:27 PM question, so CP27 is frozen at `8cac599215`, as posted. L9, L3 and U1b, and
+    the inspector's U1b step-2 kernel item (`9bf8fe3593`), are a later unit. They move eve's adapter sources, so the
+    family is re-minted then.
+- **Running, from now:**
+  - the macro image for `104bf354b44e36ff` (about 8 minutes);
+  - the closure list regenerated on this tree (the compose method from the 12:08 PM entry; `src/vs/base/thread.vs` in
+    place of `src/vs/thread.vs`).
+- **Next:**
+  - `toolchain/eve-closure.txt` ← the regenerated list;
+  - the eve family minted once (`cp19-eve.sh`: eve-mint, check, served-stream bundle, install). The last one took
+    4,626 s for about 135 sources, and this one has about 236.
+  - Then the named tests: C7's three, A1's five, the emitter's three.
+- **Blocked:** none. TATWD is still pricing (coordinator 12:41 PM ET).
