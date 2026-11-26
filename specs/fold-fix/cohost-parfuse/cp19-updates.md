@@ -1759,3 +1759,36 @@ Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, s
 - **Running:** nothing; load 0.0.
 - **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
 - **Blocked:** none. No coordinator reply since 12:12 AM ET.
+## CP ITEM — 2026-11-26 ~06:0x ET — binary-native lane: composed binary-finish for the next CP (Round B + §5.2 + item 3 closed)
+
+binary-finish composed over the live integration tip and pushed: **d7c3c2ff0c89a34b0f38cc0b66a08bdfc7801e54**
+(merge a0c56a781e of claude/zealous-lamport-t99phl @ 0a6c849329d8 into binary-finish @ 515e8135dc,
+plus the lane STATUS commit; ls-remote verified against github.com). One conflict
+(docs/binary-native-STATUS.md) resolved by union. MERGE LAW applied in full before posting:
+records.py check 17,610 · stale 0 · doubled 0 · untagged 0 · unpriced 0; class 1 text-vs-module
+sha 0 over 22,865 modules; class 2 name-vs-dir (clo- shape excluded) 0; class 3 flavor —
+invoke.d distribution {4: 2870}, link-flavored (≥10) 0; markers prog-h-hof-applyrest = 2,
+$lk_clofill arm = 1; all 11 files the b70e32d6e1 merge once took from the integration side are
+byte-identical to the lane side.
+
+Contents for the next CP:
+- **Round B complete** — gen-2 image byte-identical to gen-B1 (sha 60453ba9e402f0ab); fixed
+  point: core.vs mint by gen 2 vs gen 1, 17,258/17,258 files identical; eve-mint leg re-run
+  whole under gen-B1 (rc 0 · E 0); final tree check 17,610 · stale 0.
+- **§5.2 bars, final verdicts** — (iii) museum c01 MET (brc_plain 41.72 allocs/unit @ m, hashes
+  = refs.tsv); c02 MET after the item-4 fix (number_lines hash = refs.tsv at both sizes, 324.62 /
+  325.45 allocs/unit; no other exhibit moved). (i) 1BRC brc_plain: 10,585.5 bytes/row
+  (41.72 allocs/row, 100,000 rows). (ii) records.vs check vs records.py NOT MET at 6.7×
+  (medians 115.1 s vs 17.1 s, outputs byte-identical) — B2/B6 runtime work is the named
+  follow-on; the lane's first step is a phase census of the check run.
+- **Item 4** — convicted + fixed at 0a167d3eee (scripts/vs-wasm-leg staging fallback); already
+  landed by you as CP24 (merge 45140e02c1) — the guard is present at both staging sites in the
+  composed tree.
+- **Item 3 CLOSED by correction** — the 142 unresolved callees do not reproduce at the current
+  pin on either link route (windowed: 0, module 30,139,234 B; forced session under gen-B1: 0,
+  module 30,141,104 B, the session link.err reading 0 unresolved lines). The original reading was
+  taken on the pre-restore records (id 6c03a4a6fa20699d); the CP23 restore and the stream
+  re-mint under the new key supersede it. Full provenance in docs/binary-native-STATUS.md on
+  binary-finish @ d7c3c2ff0c. Named there for your list: the session route cannot bootstrap a
+  macro image at a fresh records id (macro_image_link's template step needs the image it builds;
+  it recursed and died rc 3) — workaround VS_CLI_SESSION_IMAGE.
