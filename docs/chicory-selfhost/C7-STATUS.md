@@ -1147,3 +1147,18 @@ STATUS — C7 seat — 2026-11-25 19:53 ET — upstream reagami's CLJS forms har
   then the compile and the page).
 - **Next:** its result → the shadow DOM's other callers → item 3 (headless) → dom.js's old executor deleted.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 20:15 ET — the eve.dom stack compiles and drives the page; upstream reagami stops at Array.push (a decision put to John)
+
+- **Moved:** none since `1fa96dd118` (VS) / `16d5ec77a5` (eve), ls-remote. No new Coordinator reply.
+- **Measured** (ex/reagami_counter on vs.dom-over-eve.dom + upstream reagami 562cf3d, Chromium 158): compiles (848 s with
+  the dev-image link), the page host serves, eve's bundle loads (eve.dom.page.execFrame live), the program's frames run
+  through eve.dom.screen (decoded: querySelector, then SET textContent "" on #app) — then nothing renders. A variant
+  that prints render's exception: `Array.prototype.push changes an array's length, which this runtime's arrays cannot`
+  — reagami builds a vnode's children with (.push new-children …) on a #js [] (core.cljs:95-96), and VS's JS arrays
+  are fixed-length by design (src/js/Array.vs: push / pop / shift / unshift / a resizing splice refused). The deleted
+  VS reagami was a rewrite that never pushed.
+- **Decision put to John** (not mine to make: the runtime's array model): growable JS arrays (recommended — real
+  libraries unmodified), or a VS reagami over plain interop, or a patched vendored reagami.
+- **Running:** none. **Next:** on John's answer; meanwhile the shadow DOM's other callers and item 3 (headless).
+- **Blocked:** the done bar, on that decision.
