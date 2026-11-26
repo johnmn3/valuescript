@@ -1052,3 +1052,13 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+## UPDATE — 2026-11-26 12:01 ET — toby
+Moved: TATWD attribution first: baseline stands re-derived (combined pair byte-identical to the refused Nov 11 pair; in-land gate 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); minus-tally v1 failed at probe-link (cross-patch coupling: patch #5 imports the tally strict keeps), corrected variant minus-tally2 constructed and re-filed, job started 11:44 ET on J — no speed-gate lines priced yet (tatwd.status.md updated 11:45 ET). No perf or binary-native branch moved — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state a3bf0bc772, binary-finish 9211db4d61, transducers b58552ef72, transducers-rewrite 31d2ea30db); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER; no new coordinator reply since the 11:30 AM ET reply quoted verbatim in the 11:21 update's file position. Local load1 2.89 at final check.
+Running: attribution lane on J — minus-tally2 build running, then minus-d59, minus-d57, minus-splice in order. Transducers Profile B next is B-1 transduce-direct on the fast loop; Profile A gap A follows B-1. Nothing banked as running on the other perf lanes; par, fast-lines and zero-heap verdicts banked, main-perf queue complete, keyed-state four items settled.
+Next: attribution lane bank minus-tally2 in-land and standalone SPEED-GATE lines, then file the remaining variants in order; keyed-state steps (1)-(3) go to the landing lane as one package; then the fast-lines hunt on main-perf.
+Blocked: none named on the perf lanes; item 2 Long/class-for CP21-vintage conviction stands for stream 1 via the coordinator.
+## Binary-native
+Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no landing since the 08:41 update — the read-record offsets widening stands (parse 21,076 -> 12,085 ms median on the front route, check ~122 s -> ~113 s, bar (ii) at about 5.9x, still NOT MET).
+Running: nothing banked as running in bn.status.md after the widening.
+Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1.
+Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
