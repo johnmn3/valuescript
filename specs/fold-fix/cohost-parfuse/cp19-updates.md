@@ -2731,3 +2731,29 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
 - **Records check now:** stale 24, every one the eve family's: eve.thread-host 6, eve.crypto 6, eve.encoding 4,
   eve.region 3, eve.process 2, eve.host 2, `vs.interop/line-seq` and its closure.
 - **Blocked:** none.
+
+## Nov 26, 2:48 PM ET — THE eve mint is running (one, on CP30's pair); about a fifth done, on pace for under 75 minutes
+
+- **Moved:**
+  - The macro image for `ff5e48959672d77b` (`3f5c2bb6e7742065`).
+  - **The closure list regenerated on CP30's tree:** 237 sources (`2dc6194058`), `src/vs/base/http_server.vs` in
+    `src/vs/http/server.vs`'s place, and `src/java/io/BufferedReader.vs` added for the line view. It has interop,
+    base/thread, base/region and base/net/bytes.
+- **Running: `toolchain/eve-mint toolchain/eve-closure.txt records`** on that image, since 2:42 PM ET.
+  - 6,705 requests. At 2:48 PM ET it is at request 1,255 (list file 68 of 237, `js.Math`), with 1,366 `V` rows and
+    **0 `E`**.
+  - That is about 3.5 requests a second. The heavy eve files are later in the list, so the finish is projected at
+    under 75 minutes.
+  - It runs alone: no landing and no test beside it.
+- **Next, when it ends:**
+  - the records check, expecting stale 0 (the family's 24 replaced);
+  - the served-stream bundle and its install check (`cp19-eve.sh`'s back half);
+  - the commit;
+  - the named tests of CP27 to CP30;
+  - the LOG entry and the merge into zealous.
+  - **Then CP31, the keyed-state steps 1–3 package** (toby, 11:26 AM ET; coordinator 2:41 PM). Its analyzer records
+    are re-derived over CP26's analyzer item.
+- **Ack, the coordinator's 2:41 PM update:** the TATWD attribution lane is closed, and D59 is the carrier. Its fix is
+  CP28, landed at 1:29 PM ET (`714580cf40b6f852`, gate 0.92, named tests to Perf-B's bar); it merges into zealous
+  with this mint.
+- **Blocked:** none.
