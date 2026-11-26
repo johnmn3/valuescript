@@ -1162,3 +1162,20 @@ STATUS — C7 seat — 2026-11-25 20:15 ET — the eve.dom stack compiles and dr
   libraries unmodified), or a VS reagami over plain interop, or a patched vendored reagami.
 - **Running:** none. **Next:** on John's answer; meanwhile the shadow DOM's other callers and item 3 (headless).
 - **Blocked:** the done bar, on that decision.
+
+STATUS — C7 seat — 2026-11-25 20:37 ET — John's ruling: growable JS arrays backed by VS vectors (objects by VS maps); the eve.dom stack renders reagami
+
+- **John (~20:15 ET):** "Growable arrays, backed by VS vectors" · "And js objects should be backed by VS maps, obviously"
+  (they are: a js.Object box's :vs-props is an atom of a VS map + its key order).
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `3bc23e42f8`, eve `claude/epic-gauss-plitax` `6179d392ad`.
+  `540e0a873d` the growable array: {:vs-type "js.Array" :vs-items (atom <vector>)}, push / pop / shift / unshift /
+  splice / aset-past-the-end replace its vector; the core reads it as its items through vs.core's " vs-jview" hook
+  (wrapped ahead of AbstractCollection's). MEASURED (a cljs program under wasmtime): push 3 / len 3 / alias sees it,
+  unshift/pop/shift/splice, aset grows with nils, count/seq/reduce/into, .map/.filter, new Array(3), Map/Set — all as
+  JavaScript. eve `374e89a` page arrays arrive growable; `6179d39` the core calls a guest fn through the host's :call
+  (VS: call-js — a listener given an event it has no parameter for). **CORRECTION, named:** `e75e9b4781` overwrote
+  cohost's deps.edn pin with eve's sha; `fc17c128e9` restored it and pinned eve properly.
+- **Done bar on the eve.dom stack** (before the :call fix): compiles, serves, **first paint 2258 ms, Counted: 0, the
+  svg bar, the placeholder gone — 6 checks green**; clicks did not count (the ArityException above, now fixed).
+- **Running:** the done bar's check again. **Next:** green → the shadow DOM's other callers → item 3 → dom.js's old
+  executor deleted. **Blocked:** none.
