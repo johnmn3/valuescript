@@ -18,6 +18,9 @@ b0+543 2 7 5 7 94
 b0+553 0 0 0 0 0
 == clo-7e834685c97de395
 vs-pos 1 relative
-b0+5 2 5 12 5 60 vs.wasm.backend/conj-all
-b0+9 2 4 11 4 30
-b0+21 0 0 0 0 0
+b0+9 2 5 39 5 58
+b0+17 0 0 0 0 0
+== clo-d95ec7379023bc3b
+vs-pos 1 relative
+b0+9 2 6 41 6 60
+b0+17 0 0 0 0 0

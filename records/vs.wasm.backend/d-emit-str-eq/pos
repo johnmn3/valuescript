@@ -2,15 +2,7 @@
 vs-pos 1 relative
 b0+11 2 4 26 4 56
 b0+101 2 4 80 4 100
-b0+105 2 -12 15 -12 58 or
-b0+112 2 4 80 4 100
-b0+119 2 -12 41 -12 57
-b0+136 2 4 80 4 100
 b0+137 2 4 57 4 105 vs.wasm.backend/d-emit-str-operand
-b0+139 2 -11 17 -10 148
-b0+147 2 4 57 4 105 vs.wasm.backend/d-emit-str-operand
-b0+227 2 -1 7 -1 28
-b0+233 2 4 57 4 105 vs.wasm.backend/d-emit-str-operand
 b0+371 2 5 33 5 53
 b0+407 2 5 10 5 58 vs.wasm.backend/d-emit-str-operand
 b0+641 2 4 12 5 59

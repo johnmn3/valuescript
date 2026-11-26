@@ -2208,17 +2208,28 @@
         ps (if (>= hf 0) (jw/w5-cx-positions hf fl mts nb) (jw/-vempty))
         cxl (and (jw/w5-cx-carry? mb env (jw/-vcount ps)) (not (jw/w5-sc-elide? node env)))   ;; L24 K7: the loop carries
         d0 (jw/w5-sc-depth env)
-        sets (loop [i 0 e env acc (cu/dsl-list0)]
+        ;; THE INIT SCOPE (perf-B 2026-11-26; jw/w5-emit-loop-at, which this mirrors): when the loop carries, the carry scope
+        ;; opens at the loop's depth FIRST and the inits run in a scope one above it (the iteration's depth), closed with no
+        ;; value once each carried local is kept — a carried value is then counted by its carry slot alone and the recur that
+        ;; replaces it frees it; an init's temporaries no holder took are freed at the close. MEASURED before (CP25 c8bc69ea):
+        ;; a lazy-seq head as a loop init stayed in the enclosing scope for the loop's life with every realized cell behind it
+        ;; (max RSS 87 / 242 / 549 MB at 100k / 400k / 1M against 40 / 41 / 41 MB with the head made in the iteration)
+        sets (if cxl
+               (cu/form-conj (cu/form-conj (cu/dsl-list0) (d-sc-open cx env (+ (jw/w5-sc-base mb env) d0) (jw/ir-body node)))
+                             (d-sc-open cx env (+ (jw/w5-sc-base mb env) (+ d0 1)) nil))
+               (cu/dsl-list0))
+        sets (loop [i 0 e (if cxl (jw/w5-sc-open-env (jw/w5-sc-open-env env)) env) acc sets]
                (if (< i nb)
                  (recur (inc i) (jw/w5-env-put e (jw/-vnth slots i) (jw/-vnth mts i))
                         (cu/form-conj acc (cu/dsl-list3 'wasm/set! (lsym (jw/windex mb (jw/-vnth slots i)))
                                         (let [v (cu/pair-form (d-emit-as cx (jw/bind-init node i) e (jw/-vnth mts i)))]
                                           (if (and (not cxl) (jw/w5-hold-loop-slot? hf fl mts i)) (d-hold-form cx env v) v)))))
                  acc))
-        ;; L24 K7: the carry scope opens at the loop's depth, each carried local kept at its slot
+        ;; L24 K7: each carried local kept at its slot of the carry scope; then the init scope closes with no value
         sets (if cxl
-               (d-cx-keep-ps cx env (+ (jw/w5-sc-base mb env) d0) slots ps
-                             (cu/form-conj sets (d-sc-open cx env (+ (jw/w5-sc-base mb env) d0) (jw/ir-body node))))
+               (cu/form-conj (d-cx-keep-ps cx env (+ (jw/w5-sc-base mb env) d0) slots ps sets)
+                             (cu/dsl-list2 'wasm/drop (call-fi cx (jw/w5-sc-fi-close env)
+                                                               (cu/dsl-list2 0 (lsym (+ (jw/w5-sc-base mb env) (+ d0 1)))))))
                sets)
         eb (if (>= hf 0)
              (loop [i 0 ee (jw/w5-hold-loop-env e2 lid)]

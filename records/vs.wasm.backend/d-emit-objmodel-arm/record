@@ -2,23 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-emit-objmodel-arm
 source src/vs/wasm/backend.vs
 span sha256:f5925395f820746af400d3c588eeba57c8e51c4fc373da7e72526b46e3ef5e53 2852
-module fn fn.wasm sha256:6ccf4b365e8ddf44fc397df73c9c2c31b8496a8d8a6b30d8aa046989a949848d 4400 kind=1
+module fn fn.wasm sha256:75c443710ace96c7d2fd99b29dd6af082692c39df4aac05a1e38cc59a283a63d 4400 kind=1
 module clo-bd6aa53fab67a4b6 clo-bd6aa53fab67a4b6.wasm sha256:df818bb1979644ec7e4c1804dcbb66a6baeeef9fd8350fc987014983d046de24 491 kind=1 cid=clo-bd6aa53fab67a4b6 capc=3 argc=1
-module clo-ad060d9c8bc1b980 clo-ad060d9c8bc1b980.wasm sha256:88bec3613664202687998410517274b3c60770f8ffe115ca9f15d56cb4e2cccd 402 kind=1 cid=clo-ad060d9c8bc1b980 capc=0 argc=3
+module clo-81dd2b8e141d8395 clo-81dd2b8e141d8395.wasm sha256:88bec3613664202687998410517274b3c60770f8ffe115ca9f15d56cb4e2cccd 402 kind=1 cid=clo-81dd2b8e141d8395 capc=0 argc=3
 module clo-ddf58eeb8ae85915 clo-ddf58eeb8ae85915.wasm sha256:4bbf9e281ec7e0b67e91695c3103e99b1c18425875405fc1299ef789d9a7eeca 695 kind=1 cid=clo-ddf58eeb8ae85915 capc=3 argc=0
 module clo-aac30c56bb5d4776 clo-aac30c56bb5d4776.wasm sha256:09281adf0a267ce64e334c305f44b57d235c980f0ce106ec4463f61ac1448607 489 kind=1 cid=clo-aac30c56bb5d4776 capc=3 argc=0
-module clo-28681e07379cbfca clo-28681e07379cbfca.wasm sha256:488e85da8ba3fa5205ec9e87124365e9237066095dd8557101537ffb7dc7848a 408 kind=1 cid=clo-28681e07379cbfca capc=1 argc=0
+module clo-d0376cdab0fe73b7 clo-d0376cdab0fe73b7.wasm sha256:488e85da8ba3fa5205ec9e87124365e9237066095dd8557101537ffb7dc7848a 408 kind=1 cid=clo-d0376cdab0fe73b7 capc=1 argc=0
 module clo-17e4ec8c2e4e4028 clo-17e4ec8c2e4e4028.wasm sha256:6798d00eee8f96eea41e7f89e62f346b1b5a33b91c2115ae6f097871c0e4d364 616 kind=1 cid=clo-17e4ec8c2e4e4028 capc=3 argc=0
 module clo-0d9f0722c4b7b0fc clo-0d9f0722c4b7b0fc.wasm sha256:badbb8b853829be48718f44909517ded17ddf4de0fdd735d3159006a3d38efd5 403 kind=1 cid=clo-0d9f0722c4b7b0fc capc=3 argc=0
 module clo-8132fa60b0ff5179 clo-8132fa60b0ff5179.wasm sha256:019f3390252a9977524aae0c259f6c4b4a37241c58243afdbdc03d2e21123d90 406 kind=1 cid=clo-8132fa60b0ff5179 capc=3 argc=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/-wcoff"
 leaf fn 2 "clo-bd6aa53fab67a4b6"
-leaf fn 3 "clo-ad060d9c8bc1b980"
+leaf fn 3 "clo-81dd2b8e141d8395"
 leaf fn 4 "clo-ddf58eeb8ae85915"
 leaf fn 5 "identity"
 leaf fn 6 "clo-aac30c56bb5d4776"
-leaf fn 7 "clo-28681e07379cbfca"
+leaf fn 7 "clo-d0376cdab0fe73b7"
 leaf fn 8 "clo-17e4ec8c2e4e4028"
 leaf fn 9 "conj-slab-arm"
 leaf fn 10 "values-equal"
@@ -67,10 +67,10 @@ leaf fn 52 "\x02:dsl-gap"
 leaf fn 53 "vs.core/rt-kvmap-own"
 leaf fn 54 "throw-error"
 leaf clo-bd6aa53fab67a4b6 0 "vs.wasm.backend/d-host-operand-c"
-leaf clo-ad060d9c8bc1b980 0 "\x01wasm\x00if"
-leaf clo-ad060d9c8bc1b980 1 "\x02:-"
-leaf clo-ad060d9c8bc1b980 2 "\x02:i32"
-leaf clo-ad060d9c8bc1b980 3 "vs.compiler-utils/dsl-list6"
+leaf clo-81dd2b8e141d8395 0 "\x01wasm\x00if"
+leaf clo-81dd2b8e141d8395 1 "\x02:-"
+leaf clo-81dd2b8e141d8395 2 "\x02:i32"
+leaf clo-81dd2b8e141d8395 3 "vs.compiler-utils/dsl-list6"
 leaf clo-ddf58eeb8ae85915 0 "\x01wasm\x00do"
 leaf clo-ddf58eeb8ae85915 1 "\x01wasm\x00set!"
 leaf clo-ddf58eeb8ae85915 2 "vs.compiler-utils/form-nth"
@@ -84,8 +84,8 @@ leaf clo-ddf58eeb8ae85915 9 "vs.wasm.backend/d-w6k-emit-coll-abs-scratch"
 leaf clo-aac30c56bb5d4776 0 "vs.compiler-utils/form-nth"
 leaf clo-aac30c56bb5d4776 1 "vs.jit-wasm/objmodel-arm-fi"
 leaf clo-aac30c56bb5d4776 2 "vs.wasm.backend/d-w6k-emit-key-off"
-leaf clo-28681e07379cbfca 0 "\x01wasm\x00>="
-leaf clo-28681e07379cbfca 1 "vs.compiler-utils/dsl-list3"
+leaf clo-d0376cdab0fe73b7 0 "\x01wasm\x00>="
+leaf clo-d0376cdab0fe73b7 1 "vs.compiler-utils/dsl-list3"
 leaf clo-17e4ec8c2e4e4028 0 "vs.compiler-utils/dsl-list1"
 leaf clo-17e4ec8c2e4e4028 1 "vs.wasm.backend/callee"
 leaf clo-17e4ec8c2e4e4028 2 "vs.compiler-utils/dsl-list*"
@@ -102,4 +102,4 @@ inline vs.wasm.backend/d-objmodel-emit-veckey-int-off
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

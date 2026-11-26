@@ -3,19 +3,14 @@ vs-pos 1 relative
 b0+9 2 4 23 4 41
 b0+97 2 4 17 6 69 cond
 b0+102 2 4 56 4 73
-b0+190 2 -41 21 -41 65 vs.wasm.backend/d-host-operand
-b0+195 2 -53 9 -53 70 and
-b0+283 2 -40 53 -40 124 vs.wasm.backend/slab-guard-form
-b0+288 2 -52 40 -52 60
-b0+376 2 -46 9 -42 35 and
+b0+190 2 4 17 6 69 cond
+b0+195 2 4 87 4 105
+b0+283 2 4 17 6 69 cond
+b0+288 2 5 15 5 40
+b0+376 2 4 17 6 69 cond
 b0+381 2 5 51 5 77
-b0+469 2 -49 11 -47 101
+b0+469 2 4 17 6 69 cond
 b0+474 2 6 15 6 40
-b0+562 2 -58 5 -7 52
-b0+570 2 -49 11 -47 101
-b0+571 2 -46 9 -42 35 and
-b0+572 2 -40 53 -40 124 vs.wasm.backend/slab-guard-form
-b0+573 2 -41 21 -41 65 vs.wasm.backend/d-host-operand
-b0+574 2 4 17 6 69 cond
+b0+562 2 4 17 6 69 cond
 b0+575 2 4 3 7 13
 b0+583 0 0 0 0 0
