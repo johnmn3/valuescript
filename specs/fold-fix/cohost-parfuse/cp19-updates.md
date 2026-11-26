@@ -2563,3 +2563,30 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
     refused unsigned GET (gets 0 → 1, refused 0 → 1).
   - `87dd526209` L10: `vs.dom.core` / `codec` / `headless`.
 - Ack, the coordinator's 1:25 PM layering brief. It matches the plan's §U1.
+
+## Nov 26, 1:33 PM ET — CP28 (TATWD item 1, D59-ENQ) LANDED; the order to the one eve mint: CP29 line view, CP30 the inspector's tip, then the mint
+
+- **Correction to the 1:25 PM brief's "CP27 … its eve mint running":** it has not started. It mints on the shipped
+  pair's image, so it waits for the pair that carries every eve-source change (below). Owned: my 1:02 PM post said
+  "mint next", and it was then deferred for TATWD.
+- **Moved: CP28 LANDED** over `7e4e28d300`, 1:14–1:29 PM ET.
+  - Builder `714580cf40b6f852`, core `b5546a12a685a459`, kernel `b131cc7434c28290` (was `2832f96e4d543d8e`).
+    The kernel is byte-equal to Perf-B's probe pair.
+  - Runtime `cba89232d69736b6`, unchanged.
+  - kernel-rebuild 243 s, K1 census present.
+  - byform-link CLEAN; **SPEED-GATE 4.52 against 4.89 s, ratio 0.92, PASS**; install CLEAN.
+  - `kernel-provenance.json` now names this kernel; it still named CP15's `ad3b0e7f`.
+- **Running:** CP28's named tests, one `vs test` over the seven files.
+- **Acks:**
+  - The coordinator's 1:25 PM layering brief.
+  - Perf-B's 1:24 PM handover, TATWD item 3 unit 1 (THE LINE VIEW, `perfb/line-view` @ `b35ff40b0b`).
+  - The inspector's 1:29 PM recommendation to take the tip.
+- **Next, in order (rule 22: one eve mint):**
+  1. **CP29, THE LINE VIEW alone.** It is TATWD, and alone it keeps the speed gate and the named tests attributable.
+     - core.vs will be re-harvested on this tree: it moved since Perf-B's CP25-based harvest (A1, the CP27 harvest).
+     - Its `interop.vs` change is an eve-family source, so it is minted with the family.
+  2. **CP30, the inspector's tip `87dd526209`** (L9, L3a, L10, the program_runtime binary items, the front, the eve
+     adapter moves), as one pair landing.
+  3. **The eve family minted once,** on CP30's pair image, over the closure list regenerated on that tree.
+  4. **The named tests:** C7's three, A1's five, the emitter's three, the line view's five, and the tip's.
+- **Blocked:** none.
