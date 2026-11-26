@@ -247,7 +247,7 @@
 
 ;; ── the opening and the checker ─────────────────────────────────────────────────────────────────────────────────────
 
-(defn- slice [s from to] (bytes/slice s from to))
+(defn- slice [s from to] (vs.core/rt-ssub s from (min to (bytes/len s))))   ; one kernel cut, not a join of one-byte pieces (U1b)
 
 (defn- slot-image
   "the 32-byte image of the 64-B slot at offset h of the raw block s (eve.vs _ser_slot, §2.6): the image it carries
