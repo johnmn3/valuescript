@@ -1473,6 +1473,11 @@
         slow (if (= want 0) (unbox-int-form cx tail true) (unbox-f64-form cx tail))]
     (cu/dsl-list3 'wasm/do set-a (cu/dsl-list6 'wasm/if :- rt ok fast slow))))
 
+(defn d-emit-bit-let-init
+  "w5-emit-bit-let-init: THE BIT LET's init — THE RAW READ's or THE VAR ARRAY READ's ToInt32 form"
+  [cx init env]
+  (if (jw/w5-raw-read? (cx-mb cx) init env) (d-emit-raw-read cx init env 0) (d-emit-raw-read-var cx init env 0)))
+
 (defn d-mmap-op-i32
   "w5-emit-mmap-op-i32: a memory load arm's i32 over the i32 address form a (40 load-i32 41 i32 42 u8 43 u16)"
   [op a]
@@ -2065,9 +2070,10 @@
     (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li node)) (cu/dsl-list0)) held (jw/-vempty)]
       (if (< i nb)
         (let [slot (jw/ir-bind-slot node i) init (jw/bind-init node i)
-              mt (jw/w5-binding-mt init slot e)
+              bl (jw/w5-bit-let? mb node i e)   ;; THE BIT LET (jw/w5-bit-let?): the read's ToInt32, an i32
+              mt (if bl 0x7f (jw/w5-binding-mt init slot e))
               h (and (jw/w5-hold-slot? e mt) (not (jw/w5-hold-scalar-node? init e)))
-              v (cu/pair-form (d-emit-as cx init e mt))
+              v (if bl (d-emit-bit-let-init cx init e) (cu/pair-form (d-emit-as cx init e mt)))
               v (if h (d-hold-form cx e v) v)
               e1 (jw/w5-env-put e slot mt)
               bk (jw/w5-nilbool-kind init e)   ;; seen through a let / do / if init (jw/w5-let-boolmark-env, THE INLINER's copy)
@@ -2586,9 +2592,10 @@
         (loop [i 0 e env sets (if sc (cu/dsl-list1 (d-sc-open cx env li node)) (cu/dsl-list0))]
           (if (< i nb)
             (let [slot (jw/ir-bind-slot node i) init (jw/bind-init node i)
-                  mt (jw/w5-binding-mt init slot e)
+                  bl (jw/w5-bit-let? mb node i e)   ;; THE BIT LET (jw/w5-bit-let?): the read's ToInt32, an i32
+                  mt (if bl 0x7f (jw/w5-binding-mt init slot e))
                   h (and (jw/w5-hold-slot? e mt) (not (jw/w5-hold-scalar-node? init e)))
-                  v (cu/pair-form (d-emit-as cx init e mt))
+                  v (if bl (d-emit-bit-let-init cx init e) (cu/pair-form (d-emit-as cx init e mt)))
                   v (if h (d-hold-form cx e v) v)
                   e1 (jw/w5-env-put e slot mt)
                   bk (jw/w5-nilbool-kind init e)   ;; seen through a let / do / if init (jw/w5-let-boolmark-env, THE INLINER's copy)

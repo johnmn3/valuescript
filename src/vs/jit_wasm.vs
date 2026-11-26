@@ -8779,6 +8779,63 @@
         (w5-raw-read-var? mb node env) (do (w5-emit-raw-read-var mb node env 0) :ok)   ;; THE VAR ARRAY READ
         :else (w5-emit-bit-operand-at mb node env)))
 
+;; THE BIT LET (perf-B 2026-11-26): a let binding whose init is THE RAW READ's or THE VAR ARRAY READ's aget and whose every
+;; read after it — in the later bindings' inits and in the body — is an operand of a two-operand bit op (w5-bitwise?, which
+;; types i32 and lowers inline through w5-emit-bit-operand) is bound as that read's ToInt32: an i32 local, no box. Each
+;; such operand read the box through w5-uni-unbox-bits, which is total (a number's ToInt32, any other value its offset) and
+;; a function of the value alone, so taking it once at the binding answers every operand what it answered before; the read
+;; itself happens where it did. A fn anywhere in the scope disqualifies (a capture is no bit operand); so does any other
+;; read (a recur's, a call's argument, a value position). Only the emitters ask (they hold mb): the type walk keeps the
+;; binding at the read's own type, which reaches nothing but bit ops, each typed i32 whatever its operands. MEASURED
+;; before (probe pair c77af542, PB box, the speed probe): SHA-256's schedule loop binds x and y so, each an aget row call
+;; and a fresh box a round.
+(declare w5-bit-uses-only?)
+(defn w5-bit-uses-kids? [node tk slot]
+  (let [nn (w7i-node-ref-count tk)
+        ok (loop [i 0]
+             (if (>= i nn)
+               true
+               (let [c (ir-get node (w7i-node-ref tk i))]
+                 (if (or (nil? c) (w5-bit-uses-only? c slot)) (recur (inc i)) false))))
+        sn (w7i-seq-ref-count tk)]
+    (and ok
+         (loop [i 0]
+           (if (>= i sn)
+             true
+             (let [c (ir-get node (w7i-seq-ref tk i))]
+               (if (nil? c)
+                 (recur (inc i))
+                 (let [k (ir-count c)]
+                   (if (loop [j 0] (if (>= j k) true (if (w5-bit-uses-only? (ir-nth c j) slot) (recur (inc j)) false)))
+                     (recur (inc i))
+                     false)))))))))
+(defn w5-bit-operand-use? [a slot]
+  (if (and (= (ir-type-key a) 0x4e4c4f43) (= (ir-local-slot a) slot)) true (w5-bit-uses-only? a slot)))
+;; does node read slot only as a two-operand bit op's operand
+(defn w5-bit-uses-only? [node slot]
+  (if (nil? node)
+    true
+    (let [tk (ir-type-key node)]
+      (cond
+        (= tk 0) true
+        (= tk 0x4e4c4f43) (not (= (ir-local-slot node) slot))
+        (or (= tk 0x4e464e20) (= tk 0x4e4c464e)) false
+        (or (= tk 0x4e4c4554) (= tk 0x4e4c5020))
+        (let [nb (nbinds node)]
+          (and (loop [i 0] (if (< i nb) (if (w5-bit-uses-only? (bind-init node i) slot) (recur (inc i)) false) true))
+               (w5-bit-uses-only? (ir-body node) slot)))
+        (and (= tk 0x4e43414c) (= (ir-call-argc node) 2) (w5-bitwise? (call-core-name node)))
+        (and (w5-bit-operand-use? (call-arg node 0) slot) (w5-bit-operand-use? (call-arg node 1) slot))
+        :else (w5-bit-uses-kids? node tk slot)))))
+;; is binding i of let node THE BIT LET's, in the env its init is emitted in
+(defn w5-bit-let? [mb node i env]
+  (let [init (bind-init node i) slot (ir-bind-slot node i) nb (nbinds node)]
+    (and (or (w5-raw-read? mb init env) (w5-raw-read-var? mb init env))
+         (loop [j (inc i)] (if (< j nb) (if (w5-bit-uses-only? (bind-init node j) slot) (recur (inc j)) false) true))
+         (w5-bit-uses-only? (ir-body node) slot))))
+(defn w5-emit-bit-let-init [mb init env]
+  (if (w5-raw-read? mb init env) (w5-emit-raw-read mb init env 0) (w5-emit-raw-read-var mb init env 0)))
+
 ;; ── nested string concat over the str block (string-concat-3) ──
 ;; A right fold calling runtime_str_flat (r.scf, str-fi+3), a RAW join that renders
 ;; nothing (unlike `str`, cf. w5-emit-str-runs), instead of a host u.d2 call. A concat is associative and each operand is
@@ -11436,9 +11493,10 @@
     (loop [i 0 e env held (-vempty)]
       (if (< i nb)
         (let [slot (ir-bind-slot node i) init (bind-init node i)
-              mt   (w5-binding-mt init slot e)   ;; slot-reuse aware (see w5-binding-mt)
+              bl   (w5-bit-let? mb node i e)      ;; THE BIT LET: the read's ToInt32, an i32
+              mt   (if bl 0x7f (w5-binding-mt init slot e))   ;; slot-reuse aware (see w5-binding-mt)
               h    (and (w5-hold-slot? e mt) (not (w5-hold-scalar-node? init e)))]
-          (w5-emit-as mb init e mt)
+          (if bl (w5-emit-bit-let-init mb init e) (w5-emit-as mb init e mt))
           (when h (w5-emit-hold mb e))           ;; the binding-site hold (above)
           (vs.jit.wasm-builder/local-set mb (windex mb slot))   ;; remapped wasm index (= slot in production; slot+1 under wmulti)
           ;; Thread the type-key provenance marker (matches w5-let-env's
@@ -11709,9 +11767,10 @@
             e2 (loop [i 0 e env]
                  (if (< i nb)
                    (let [slot (ir-bind-slot node i) init (bind-init node i)
-                         mt   (w5-binding-mt init slot e)   ;; slot-reuse aware (see w5-binding-mt)
+                         bl   (w5-bit-let? mb node i e)      ;; THE BIT LET: the read's ToInt32, an i32
+                         mt   (if bl 0x7f (w5-binding-mt init slot e))   ;; slot-reuse aware (see w5-binding-mt)
                          h    (and (w5-hold-slot? e mt) (not (w5-hold-scalar-node? init e)))]
-                     (w5-emit-as mb init e mt)
+                     (if bl (w5-emit-bit-let-init mb init e) (w5-emit-as mb init e mt))
                      (when h (w5-emit-hold mb e))           ;; the binding-site hold (see w5-emit-let-value)
                      (vs.jit.wasm-builder/local-set mb (windex mb slot))   ;; remapped wasm index (= slot in production; slot+1 under wmulti)
                      ;; Thread the type-key provenance marker (matches w5-let-env /
