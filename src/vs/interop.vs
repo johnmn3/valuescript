@@ -827,8 +827,18 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
   "`(line-seq rdr)`: the lines of a java.io.BufferedReader (its readLine until nil), a lazy seq — of a stream
   (*in*, a with-in-str reader: vs.core's STREAMS) its lines read as read-line reads them"
   [rdr]
-  (if (vs.core/rt-stream? rdr)
+  (cond
+    ;; THE LINE VIEW (vs.core/prog-h-lines-view): a stream that is not System/in, or a java.io.BufferedReader in its text
+    ;; mode (line-source's test) — its lines as a sequence view, 32 a chunk. System/in (stream kind 4) keeps one line
+    ;; ahead: a chunk would wait for 32 lines an interactive reader has not typed yet.
+    (and (vs.core/rt-stream? rdr) (not (= 4 (vs.core/rt-stream-kind rdr))))
+    (vs.core/prog-h-lines-view rdr nil)
+    (vs.core/rt-stream? rdr)
     (vs.core/prog-h-stream-lines rdr)
+    (and (map? rdr) (= "java.io.BufferedReader" (get rdr :vs-type)) (vs.core/-atom? (get rdr :st))
+         (vs.core/rt-stream? (deref (get rdr :st))) (not (= 4 (vs.core/rt-stream-kind (deref (get rdr :st))))))
+    (vs.core/prog-h-lines-view (deref (get rdr :st)) rdr)
+    :else
     (let [line (invoke rdr "readLine")]
       (if (nil? line) nil (cons line (lazy-seq (line-seq rdr)))))))
 

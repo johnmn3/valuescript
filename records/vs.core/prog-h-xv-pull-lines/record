@@ -1,0 +1,18 @@
+vs-record 1
+name vs.core/prog-h-xv-pull-lines
+source src/vs/core.vs
+span sha256:4a53a8da4a46ac66a0263d554c99fd8c25c351a176f1d0584c56a30880c2900d 409
+module fn fn.wasm sha256:4b61801d63cba227164e7288216de028d06c1333b11dd01f91bb8b4154ad62be 1864 kind=1
+leaf fn 0 "vs.core/rt-hof-at"
+leaf fn 1 "vs.core/rt-hof-len"
+leaf fn 2 "vs.core/prog-h-lines-next"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/prog-h-hof-xfdone"
+leaf fn 7 "vs.core/rt-call2"
+leaf fn 8 "values-equal"
+leaf fn 9 "vs.core/prog-h-hof-xfstep"
+inline vs.core/prog-h-xv-step1
+layout value
+minter c8bc69ea0e1ade1766ddd0856bcb6c76a9cefc82ec48fbb69e74ee10631fa559

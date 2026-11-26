@@ -7976,6 +7976,20 @@
   (if (< n 0)
     (if (prog-h-reduced? (rt-call2 r (rt-nil) v)) (do (rt-call1 r (rt-nil)) true) false)
     (if (prog-h-reduced? (prog-h-hof-xfstep r 0 items v)) (do (prog-h-hof-xfdone r items) true) false)))
+;; THE LINE CURSOR (kind 2: [2 -1 r b], prog-h-lines-view): the source is a reader's lines — each item the next line
+;; prog-h-lines-next reads (r the stream, b its java.io.BufferedReader or nil), the run over at the first nil. Answers
+;; the count of lines read so far (a position, never false while the run goes on), or false once it is over.
+(declare prog-h-lines-next)
+(defn prog-h-xv-pull-lines [r n cur i0 items want]
+  (let [lr (rt-hof-at cur 0 2)
+        lb (rt-hof-at cur 0 3)]
+    (loop [i i0]
+      (if (>= (rt-hof-len items) want)
+        i
+        (let [l (prog-h-lines-next lr lb)]
+          (if (rt-nil? l)
+            (do (if (< n 0) (rt-call1 r (rt-nil)) (prog-h-hof-xfdone r items)) false)
+            (if (prog-h-xv-step1 r n l items) false (recur (+ i 1)))))))))
 ;; the cursor pull: items from index i0 on until items holds want — the next index, or false once the run is over (the
 ;; source's end runs the completion, as the seq pulls do)
 (defn prog-h-xv-pullix [st i0 items want]
@@ -7985,6 +7999,8 @@
         k (rt-hof-at cur 0 0)
         cnt (rt-hof-at cur 0 1)
         src (rt-hof-at cur 0 2)]
+    (if (= k 2)
+    (prog-h-xv-pull-lines r n cur i0 items want)
     (loop [i i0]
       (if (>= (rt-hof-len items) want)
         i
@@ -7995,7 +8011,7 @@
                                      (+ src (* i (rt-hof-at cur 0 3))))
                                items)
             false
-            (recur (+ i 1))))))))
+            (recur (+ i 1)))))))))
 ;; a fn transducer's bottom reducing fn: each output pushed onto the builder cell's slot 0 names (the chunk being pulled)
 (defn prog-h-xv-rb [cell]
   (rt-afn [0 (fn [] (rt-nil)) 1 (fn [a] a) 2 (fn [a x] (rt-accpush (rt-hof-at cell 0 0) x) a)]))
@@ -11851,6 +11867,23 @@
   (if (rt-nil? b)
     (prog-h-read-line r)
     (if (= -1 (rt-stream-ref r 3)) (rt-call3 (rt-var-find " vs-invoke") b "readLine" (rt-vec0)) (prog-h-read-line r))))
+;; THE LINE VIEW (Perf-B, 2026-11-26; U2.2's lazy view — a source cursor, a run, a cache of 32-item chunks): a reader's
+;; lines as a sequence view (prog-h-xv-node, kind 6) over THE LINE CURSOR, the run a fn transducer's bottom push
+;; (prog-h-xv-rb) — no stage, nothing but the line per item. Every face reads it as it reads a view: reduce its chunks by
+;; index (prog-h-reduce-xview), seq / first / rest / count the chunk's cells. Before (vs.interop/line-seq): a Cons and a
+;; LazySeq a line wherever the line seq was not the collection of a reduce (THE LINE SOURCE's one case) — MEASURED,
+;; lc_lseq2 on CP25, (count (line-seq rdr)): 39.5 us a line over 500,000 lines. nil when the reader has no line, as
+;; line-seq answers. The first line is read at construction (the view buffers one output, prog-h-xv-start's rule).
+;; READ-AHEAD: realizing a chunk reads up to 32 lines past the consumer (Clojure's line-seq reads one), so a program
+;; that mixes .read / .readLine on the reader with an unconsumed view sees the reader past the chunk. System/in keeps
+;; the one-line path for that reason (vs.interop/line-seq).
+(defn prog-h-lines-view [r b]
+  (let [cell (rt-accpush (rt-accnew) (rt-nil))
+        cur (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) 2) -1) r) b)
+        st (rt-accpush (rt-accpush (rt-accpush (rt-accpush (rt-accnew) (prog-h-xv-rb cell)) -1) cell) cur)
+        items (rt-accnew)
+        x (prog-h-xv-pull st 0 items 1)]
+    (if (< (rt-hof-len items) 1) (rt-nil) (prog-h-xv-node st x items))))
 (defn prog-h-reduce-lines [f init c seeded]
   (let [r (frame-slot-offset c 5)
         b (frame-slot-offset c 6)

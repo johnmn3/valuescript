@@ -6,4 +6,4 @@ module clo-88f4e1a3dbfb5c72 clo-88f4e1a3dbfb5c72.wasm sha256:828e76e82f30a03118d
 leaf clo-88f4e1a3dbfb5c72 0 "quot"
 leaf clo-88f4e1a3dbfb5c72 1 "rem"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c cutoff=c8bc69ea0e1ade1766ddd0856bcb6c76a9cefc82ec48fbb69e74ee10631fa559

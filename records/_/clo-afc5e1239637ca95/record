@@ -6,4 +6,4 @@ module clo-afc5e1239637ca95 clo-afc5e1239637ca95.wasm sha256:c010a6439950bea0e4f
 leaf clo-afc5e1239637ca95 0 "vs.core/rt-tuple?"
 leaf clo-afc5e1239637ca95 1 "vs.interop/-jequals"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c cutoff=c8bc69ea0e1ade1766ddd0856bcb6c76a9cefc82ec48fbb69e74ee10631fa559
