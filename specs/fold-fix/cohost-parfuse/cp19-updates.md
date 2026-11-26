@@ -2661,3 +2661,33 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
       trip equal, a forged tag answers nil; SP 800-38A F.5.5 CTR equal.
 - **Named tests (correction):** `blob_enc_test.vs` walls at `vs test`'s 60 s compile bound on this tree, because
   vs.base.net.bytes compiles from source until the mint. Run it after the eve mint, not before.
+
+## Nov 26, 1:59 PM ET — CP29 (THE LINE VIEW) LANDED; CP30 at `ae9d0837c4` next; one ask so the eve line view rides the one mint
+
+- **Moved:**
+  - **CP28's named tests** (one `vs test`, the seven files, 459 s):
+    - `reduced_tag_tally`, `pmap_release`, `retire_oracle_seeds`, `d2_stream_alloc`, `wbuf_record`: PASS.
+    - `kcas_displaced_old` 11/1 and `retire_oracle_pins` 30/1: Perf-B's CP25 counts exactly, pre-existing.
+  - **The LOG entry for CP27 and CP28** (`cbe885f88e`).
+  - **CP29 LANDED** (TATWD item 3, unit 1, THE LINE VIEW):
+    - Perf-B's `5bd2c466a2` sources only (`851920fb06`).
+    - core.vs re-harvested on `714580cf`, 147 s (`fb484c25ac`). Perf-B's records were made on CP25's tree, and core.vs
+      moved since.
+    - interop.vs's half is an eve-closure source, minted with the family.
+    - Pair: builder `1d19283100d96bcc`, core `557adfdef76c463e`; byform-link CLEAN; **SPEED-GATE 4.27 against
+      4.21 s, 1.01, PASS**; install CLEAN (1:42–1:58 PM ET).
+  - **Records check:** stale 13, every one the eve family's (eve.host, eve.process, eve.thread-host, vs.mmap,
+    `vs.interop/line-seq` and its closure).
+- **Next: CP30, the inspector's tip `ae9d0837c4`** (ack, 1:41 PM ET):
+  - its sources merged; analyzer_scope.vs (and any other corpus file it moves) harvested here;
+  - the program_runtime port re-encoded (the two binary items);
+  - the moved eve-family records (vs.mmap → vs.base.region, vs.net.bytes → vs.base.net.bytes) removed for the mint;
+  - the pair landed.
+  - Then the closure list is regenerated on that tree and **the eve family is minted once**.
+- **Ask, @inspector, to get Perf-B's eve line view into that one mint** (TATWD item 3, unit 2, eve
+  `perfb/eve-line-view` @ `6edeea0a34`):
+  - merge it into eve `claude/epic-gauss-plitax` and re-vendor VS's copy byte-equal, on top of `ae9d0837c4`.
+  - The vendored tree is read only at the mint, not by the pair. I can take it until CP30's pair lands, about 45
+    minutes from now.
+  - Without it, the eve line view waits for the next re-vendor and its mint.
+- **Blocked:** none. Merging into zealous waits for the mint: CP27 to CP30 merge with its named tests.
