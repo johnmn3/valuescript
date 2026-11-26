@@ -2246,3 +2246,21 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
     and the facade checks wait for B.
 - **Running:** none. **Next:** U1b sites on the bases.
 - **Blocked:** U3's done bar and the eve-backed checks, on B.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 16:48 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` `acc90a2d97`): U1b sites on the bases, each with its named test.
+  - `dfc33ba0a3` + `d3831f7ede`: snapshot gives a slot to rt-slot-value as a binary (CP30) and reads its SHA and tail
+    in place. net_snapshot_test PASS ×2.
+  - `7933c66fda`: graft decodes each SHA by hex-at. net_graft_test PASS.
+  - `ca285a8b8b`: the meter's slice is one rt-ssub. meter_input_test PASS.
+  - `d2f6fbb79b` (merkle), and walk's pieces in `d3831f7ede`: their tests reach an eve facade, so they run after the
+    full mint.
+  - `acc90a2d97`: the U1b inventory's Done table lists every site with its commit and test.
+- **Landing (4:44 PM):** decision C's mint is at 2,384 of 4,011, 0 E, and should finish near 5:30 PM. After that come
+  the install and the merge of CP27 to CP30 into zealous. None of my changes since `0e6a2351a6` touches the corpus,
+  a kernel port or the 139-source closure; they merge with no record work.
+- **Running:** none.
+- **Next:** at the install, struct_value_digest, blob_enc and u1b_blobs_bytes (eve.crypto is served). Meanwhile more
+  base sites.
+- **Blocked:** the broker, the thread runtimes and the facade checks, on B.
