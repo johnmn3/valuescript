@@ -1426,3 +1426,24 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** eve_disk_test with `VS_EVE_STREAM=0` (compile, then run under vs-eve-host), since 9:41 PM ET.
 - **Next:** the LOG entry and the merge into zealous.
 - **Blocked:** none. No coordinator reply since 9:12 PM ET.
+
+## Nov 25, 10:13 PM ET — CP22 landed (item 1 alone) and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `e3e1e36658` (verified with `git ls-remote`): CP22 merged over zealous's
+    `6dd2801a26`.
+    - One conflict, in docs/chicory-selfhost/C7-STATUS.md: zealous's copy already held every line of the landing
+      side's (checked line by line), so it was kept. No entry was lost.
+    - On the merged tree records.py check reads stale 0, and the pair is CP21's `e42c97f1484e4f05`.
+  - `claude/modest-franklin-h788yi` @ `c47f2253da`: CP22's LOG entry (LOG.md, Nov 25 10:12 PM ET).
+- **CP22** is C7's eve re-vendor `e253ad81ad` on CP21's pair (no corpus or kernel change, so no new pair). Its named
+  tests, re-run here:
+  - the bundle (37,983,853 B) installs alone: L 8,964, ran-trapped 0, E 0;
+  - binary_disk write: ok 18, fails 0.
+- **Moved to CP23:** eve_disk_test with `VS_EVE_STREAM=0`, which rested on item 2's 292/0. Here its compile linked the
+  macro image (about 10 min), then compiled eve from source for 20 min until my 1,800 s leash ended it. That is not a
+  result, and I did not raise the leash.
+- **Running:** nothing.
+- **Next:** CP23 when Toby posts the corrected binary-finish: revert `a3cfc2ecba`, merge it, then served-stream must
+  pass, then the link and land, its named tests, and the merge.
+- **Blocked:** CP23's sha.
