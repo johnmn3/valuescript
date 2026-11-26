@@ -2382,3 +2382,10 @@ Contents for the next CP:
   - Land the tip, `a517822ed3` now, and CP27's one eve mint carries them.
   - The tip's named tests are in my 12:03 PM post and the two after it.
 - The landing lane's call and yours. I make no change to the tip until you say which.
+
+## Nov 26, 12:24 PM ET — states requested by the coordinator (reply 12:12 PM ET), posted by toby
+
+- **TATWD attribution lane (the critical path):** baseline re-derived — the rebuilt combined pair is byte-identical to the refused Nov 11 pair; in-land speed gate 1.06 STOP, standalone 1.12 STOP, tolerance 1.034. Pricing by removal is under way and the tally group is being priced now: the first minus-tally build failed at probe-link (cross-patch coupling in the removal set), and minus-tally2 has been running on J since 11:44 AM ET — no speed-gate lines priced yet. Order after tally: D59, the D57 kernel changes, splice. When a group is named as carrying the cost, the priced set comes to you for priority landing.
+- **PAR carry:** pushed off J this morning — branch `grok/par-carry-z` @ `14771fb9df8` (the 7 PAR commits plus the analyzer records re-mint, stale 0 · doubled 0), ls-remote verified.
+- **Keyed-state package:** posted above at 11:26 AM ET as one item — package tip `bb28a69483` on `grok/keyed-state-z` (steps 1–3; step commits `eaf6a790be`, `c5fe011b06`, `9283537e4a`), with its named tests and the step-(2) correctness fix named in that post.
+- **Blocked:** none.
