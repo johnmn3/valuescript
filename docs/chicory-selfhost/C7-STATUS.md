@@ -2166,3 +2166,25 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** U1b steps 4–6, moving vs.base.net.bytes's callers onto vs.bin. Then, after the mint, the broker compile,
   broker_sim_rows and the eve-backed checks.
 - **Blocked:** the broker and the eve-backed checks, on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 14:53 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax`, ls-remote `6b707c5b18`):
+  - **MEASURED on CP30's pair:** `u1b_crypto_binary_test` PASS (1/1). CP30's crypto and base64 routines take the
+    binary.
+  - `b757a54ea4`: the coordinator's skeleton codec reads the blob in place. `tl_02b_coordinator_lifecycle_test` and
+    `net_wire_dialect_test` PASS (2/2).
+  - `ba7ce64574`: a set root's XOR-0xEE key is now a digit-for-digit hex map, in walk, blobs and meter.
+    `meter_input_test` PASS. The walk and blobs paths are tested through the eve facade, so they run after the mint.
+  - `6b707c5b18` (category 4, found here): vs.base.net.blobs joined byte vectors with `str`, a text join that drops
+    a leading 0x01. It now uses of-ints, and slots decode in place. Its named test `u1b_blobs_bytes_test` waits for
+    the mint, because vs.base.net.blobs requires eve.net.codec.
+  - None of these four files is in the landing lane's 237-source eve closure, so the mint is unaffected.
+- **Defect found (tooling):** `timeout N bin/vs test …` kills bin/vs but not the `vs-load` it started. Two killed
+  runs left `vs-load` + `vs-aot --build` (a dev-image link and its native build) running under init, at load 5. I
+  stopped them (pids 6652, 13313 and their compilers). Until the mint ships its macro image, an eve-touching test from
+  this seat starts that 524 s link, so I run none.
+- **Running:** none.
+- **Next:** after the mint, the broker compile, broker_sim_rows and the eve-backed tests (u1b_blobs_bytes,
+  u1_facades, blob_enc, merkle_sorted, tl_01b). Meanwhile, more U1b sites on the bases.
+- **Blocked:** on the mint.
