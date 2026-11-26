@@ -1199,3 +1199,13 @@ STATUS — C7 seat — 2026-11-25 20:56 ET — **DONE BAR MET: reagami_counter 1
   (replicant, inspect/dashboard, reagami_test, test-browser pages, dombench); eve's headless executor (item 3); dom.js's
   old vsdom / px executor deleted; JS array printing (#js [..]); first paint 2.2 s against the shadow DOM's 0.66 s.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 21:20 ET — idle since the done bar; the port's remainder starts now
+
+- **Moved:** none since 21:01 ET (VS `af817e9924`, eve `dbe4e4f151`, ls-remote) — I paused after reporting the done bar.
+  No new Coordinator reply.
+- **Running:** the shadow DOM's other callers to plain interop over eve.dom, first replicant (src/vs/replicant.vs) and
+  test/vs/reagami_test.vs.
+- **Next:** inspect/dashboard, test-browser pages, dombench; eve's headless executor (item 3); dom.js's old executor
+  deleted; #js array printing; first paint; then `vs inspect`, then jit perf.
+- **Blocked:** none.
