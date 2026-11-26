@@ -4926,3 +4926,36 @@ commit while the link or the land runs.
 - `test/vs/net_remote_atom_test.vs`: C7's probe pair read 64/7 with no arity errors, the base an arity error on every
   `ra/` op. C7 names the 7 as the test lagging eve's wire format, not a kernel bug, and is fixing them at the test.
   The bar here is no arity error, and the 64 passes reproduced.
+
+## Nov 26, 7:17 AM ET — CP25 (the coordinator's "CP24") LANDED on pair `c8bc69ea0e1ade17`: C7's boot.vs core-name item
+
+**The pair:** builder `c8bc69ea0e1ade17`, core `ae58ecbc9c92b980` (`dc78ad0717`), kernel `2832f96e4d543d8e`, runtime
+`cba89232d69736b6` (both unchanged). It supersedes CP23's `cc07b5eb5e01b715`. It carries the 6:21 AM ET frozen list:
+C7's `1e1cf75976` alone (`9cd5bf064d`). The builder is byte-equal to C7's probe pair.
+
+**The landing, 6:22–6:39 AM ET, load 0.6–1.4:**
+
+- linkstream 4 s;
+- byform-link 490 s, VALID, 17,809,673 B; unresolved callees CLEAN;
+- SYMTAB-VERIFY OK on both;
+- **SPEED-GATE:**
+  - the first run read 1.04, STOP (5.87 / 4.73 / 4.68 s against 4.99 / 4.88 / 4.50 s);
+  - six alternating re-times of the same two probe modules (they differ by 5 bytes) read fastest 4.28 against 4.51 s
+    and mean 4.65 against 4.92 s, both 0.95;
+  - the landbuild re-run read **4.28 against 4.27 s, 1.00, PASS**.
+
+  The first STOP was run-to-run noise.
+
+**The named tests** (re-run here on the landed pair, 6:39–7:17 AM ET):
+
+- **`session_wide_core_call_test`:** `files=1 pass=1 fail=0`. C7's probe read 10/0; the base 6/4.
+- **`net_remote_atom_test`:** **64 passed, 7 failed, no arity error** (`bin/vs run`, the messages read).
+  - On the base, every `ra/` op hit the arity error.
+  - The 7 are the ones C7 names: the HEAD-then-PUT log-order assertion, and the policy-denial assertions that read nil
+    (`:policy-denied`, `spec-write-denied`, `path /secret`, the swap! denial message). That is the test decoding with
+    vs.net.snapshot while remote_atom writes eve's snapshot format, not a kernel defect. C7 is fixing them at the test.
+
+**Still open, named by C7, not in this landing:** `apply` has no rule for `swap-vals!` past its direct rows. That is a
+core.vs `prog-h-hof-spreadkind` corpus change for a later landing.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.
