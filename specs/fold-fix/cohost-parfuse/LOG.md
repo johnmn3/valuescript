@@ -5023,3 +5023,70 @@ commit while the link or the land runs.
 The last two are Python Playwright drivers, and inspect also needs `bb`; neither is installed on this box. They run
 here if the tools can be set up from the package registries, else on C7's box against the landed pair, reported as
 agent-reported.
+
+## Nov 26, 12:23 PM ET — CP26 LANDED on pair `7c781f158d7e89af`: C7's DOM-lane analyzer item + THE LINK ARENA GROWS
+
+**The pair:** builder `7c781f158d7e89af`, core `e3412017b826c807` (`9f8478d573`), kernel `2832f96e4d543d8e`, runtime
+`cba89232d69736b6` (both unchanged). It supersedes CP25's `c8bc69ea0e1ade17` and CP26's first pair `36670ea8fb6b7002`
+(`4802f69a49`, landed 9:28 AM, never merged).
+
+**What it carries:**
+
+1. **C7's analyzer item,** `claude/epic-gauss-plitax` @ `36dff67a33` (9:14 AM ET entry):
+   - mx-var-of's language-namespace fallback;
+   - mx-macro-ref's lang-ns defmacro;
+   - CLJS `(set! o -p v)` and dotted locals.
+2. **The link arena grows** (boot.vs port, `c99d17befa` + `942b07ba0e`; records `dbd208f2cb`, then the `G` row's):
+   - **MEASURED on `36670ea8fb6b7002`:** `inspect/dashboard.vs` (a program with macros, compiled through THE SESSION)
+     exited 110 at `$lk_alloc` after 1,457 s: `A 216072192 487223720 490143744 3145728`, 3 MB short of the fixed
+     ~274 MB arena (template + 256 MB).
+     - The windowed compile exited 110 at the same place (`… 803847`).
+     - John, on the framing: "Macros should not be a 'route' — they're the default."
+   - **`$lk_grow`:** a request past the arena's end grows memory while the arena's end is memory's end (the need +
+     16 MB, within 32,768 pages).
+     - Called from `$lk_alloc` and the body-room check before `$lk_rewrite`'s write.
+     - Appended after every function, so no index moves.
+     - A declined grow prints `G <memory pages> <arena end pages> <arena end> 32768` before the `A` / `R` row.
+   - Re-encode: census 484/484 written, KERNEL-ENCODE-PARITY 484/484 equal; records check stale 0.
+   - **The dev image could not prove it:** the session's final link runs `pairlink` in the shipped pair's core
+     (vs-wasm-leg `link_stream`: `tmpl=$CORE`). A probe on the dev image `1ff19a4e7db32f01` exited 110 unchanged.
+     That lost about 25 minutes; the landing was the proof.
+
+**The landing, 10:47–10:57 AM ET, load 0.5–1.3:**
+
+- linkstream 4 s;
+- byform-link 315 s; unresolved callees CLEAN (sites 1084, names 48, stale 0);
+- **SPEED-GATE 4.64 against 4.84 s, ratio 0.96, PASS** on the first run;
+- install CLEAN.
+
+**The named tests,** re-run here on the landed pair (11:00 AM – 12:22 PM ET; `inspect/check.py` dropped per
+C7-STATUS 09:18 ET):
+
+1. **The dashboard through THE SESSION** (`bin/vs compile inspect/dashboard.vs`):
+   - rc 0, 30,905,753 B, wasm-validate rc 0;
+   - 1,551 s, including the one-time macro-image link for this builder.
+   - It was rc 110 on `36670ea8fb6b7002`.
+2. **The dashboard forced windowed** (`VS_CLI_COMPILE=windowed`):
+   - rc 0, 30,933,769 B, wasm-validate rc 0, 0 `X` rows, 420 s.
+   - On the base pair it stopped at form 3601 (`parent.replaceChildren`, C7's report).
+3. **`test/vs/reagami_test.vs`:** **28 passed, 1 failed** (`VS_TEST_TIMEOUT=900`; 394 s, of which the compile is about
+   396 s alone).
+   - **Before:** walled at run form 7659 (`.apply` on nil). Three producer fixes since, all library code compiled with
+     the program, so no pair byte moves:
+     - eve.dom.headless's `replaceChildren` (`ea93ee7292`);
+     - headless page text as JavaScript's `String(n)` (`125a74f378`): `"150.0"` for 150 and `width="10.0"`, 5 failures;
+     - on-render-refs rendering into a root attached to `document.body` (`125a74f378`). A detached root is not
+       `isConnected`, in a browser too.
+   - **Under the default 60 s bound it walls at compile.** Composing eve.dom and vs.cljs from source is the 396 s; the
+     stream that serves them is CP27's.
+   - **The 1 left, re-derived from the source, not fixed here:**
+     - on-render-refs reads `[[:mount nil] [:mount nil] [:unmount nil]]`. reagami keeps a ref's state on the function
+       (`(aset ref ::is-run true)`, `(aset ref ::data data)`).
+     - vs.cljs `set-prop!` drops a write to a function value as it drops one to a primitive
+       (`src/vs/cljs.vs:325-326`). In JavaScript a function is an object that holds properties.
+     - The fix is a property store keyed by the function, which is a memory question (reagami's inline refs are new
+       functions on every render). It goes to the vs.cljs owner, the inspector seat.
+4. **`python3 ex/reagami_counter/check.py`:** **REAGAMI-COUNTER 12/12, PASS** (665 s): canvas-confetti fired, in a
+   Web Worker, no page errors, no failed requests.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`, then CP27 as one unit (the 12:08 PM ET mailbox entry).
