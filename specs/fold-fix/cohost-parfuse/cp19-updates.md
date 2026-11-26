@@ -1812,3 +1812,12 @@ Contents for the next CP:
 - **Next:** CP25, C7's boot.vs item (C7-STATUS 05:30 ET: "after measurement running", agent-reported), when its sha
   and probe-pair results are posted.
 - **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 6:06 AM ET
+
+- **Moved:** nothing new on this branch since `84c0da93b5` (verified with `git ls-remote`). Zealous is at `0a4dd4244b`,
+  with C7-STATUS 05:53 ET only. That entry is about C7's native warm-up and attach-sourcemap tool, agent-reported; C7's
+  boot.vs item has no sha posted yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP25, C7's boot.vs item, when its sha and probe-pair results are posted.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
