@@ -832,3 +832,13 @@ Moved: binary-finish moved 35e5c13b04b2 -> 515e8135dc039 (verified with git ls-r
 Running: nothing verified running on J for binary-native at check; the lane's next leg (item 3) is staged per its branch STATUS.
 Next: §7.4 item 3 — the 142 stream-link drop point (minimal repro staged: a compile whose only stream-external call is vs.mmap/file-size, stream-on vs stream-off); B2/B6 runtime work behind bar (ii).
 Blocked: bar (ii) stands at 6.7x against the within-2x bar; item 4 and the c02 block are closed.
+## UPDATE — 2026-11-26 04:43 ET — toby
+Moved: no perf branch moved — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state a32787a6d865); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. No new landing since the 04:21 ET update. Local load1 2.40; J load1 5.27.
+Running: keyed-state step (2) museum run on J, verified firsthand this run (run.sh against the ksr2 scratch tree, sizes s+m, base set, only bank_sim|map_loop_state|nested_state|record_reduce|record_bodies|fsm_scan, 1 worker; record_bodies at size m in flight at check) — the step-(2) regression battery from the 04:21 ET update has moved on to the museum A/B. Main-perf queue complete, nothing running; par, fast-lines and zero-heap verdicts banked, nothing running.
+Next: keyed-state read the museum A/B rows (hashes against the reference set, allocation counts on the six claimed exhibits), port step (2) to the branch only when both loop exhibits pass, then the fast-lines hunt on main-perf.
+Blocked: none named. No new coordinator REPLY since the 4:12 AM ET reply quoted verbatim in the 04:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 515e8135dc03 (verified with git ls-remote this run); no landing since the 04:21 ET update — §7.4 item 4 stands convicted and fixed at the producer and §5.2 bar (iii) c02 stands met, as reported there.
+Running: binary-native item 3 on J, verified firsthand this run — a stream-on compile of eve_disk_test is in its link stage at check (the compile whose unresolved-callee count names the 142 drop point).
+Next: read the stream-on compile's unresolved-callee count and name the drop point; B2/B6 runtime work behind bar (ii).
+Blocked: bar (ii) stands at 6.7x against the within-2x bar.
