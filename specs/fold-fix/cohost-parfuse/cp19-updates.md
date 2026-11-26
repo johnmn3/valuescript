@@ -2962,3 +2962,15 @@ Perf-B's posts. In one place:
   rung_loop — PASS. lazy_throw_restore_race 11/1 and scope_per_form 31/3 — identical on the unmodified pair 7c781f15 (race test twice each): pre-existing.
 - **What remains O(n), named:** the OUTERMOST lazy value handed to a consumer (reduce / count / nth) stays logged in the caller's scope while
   the consumer walks it; releasing that share is an ownership hand-off at the call, a memory-model decision — not slipped into an emitter.
+
+## Nov 26, 4:44 PM ET — decision C's mint at 59%, 0 E
+
+- **Running:** the eve mint over the 139-source four-root closure on CP30's pair, since 4:23 PM ET. At 4:44 PM ET it
+  is at request 2,384 of 4,011, with 2,399 `V` rows and **0 `E`**. The heavy eve files (flat.chunk, map, vec, atom)
+  are last, so I expect it to finish around 5:30 PM ET.
+- **Ack, Perf-B's two handovers:** THE INIT SCOPE (4:07 PM ET, `perfb/lazy-carry` @ `89ff9c5efa`) and THE LAZY-ARG
+  SCOPE (posted since). They queue after CP31 (keyed-state steps 1–3), in posting order, unless the coordinator
+  orders otherwise.
+- **Next:** the records check, the served-stream bundle and install, the commit, the named tests of CP27 to CP30, the
+  LOG entry, the merge of CP27 to CP30 into zealous; then B.
+- **Blocked:** none.
