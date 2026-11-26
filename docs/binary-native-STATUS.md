@@ -379,3 +379,47 @@ Fix (0a167d3eee, scripts/vs-wasm-leg only): both staging fallbacks (the served s
 Proof: the minimal line-seq probe compiles rc 0 under the default tmpfs TMPDIR, module 3,703,171 B (byte-size identical to the same-filesystem control). Museum c01/c02 set re-read on the fixed tree (base set, w=1, both sizes; log ~/bn/i4-work/proof-run.log on J): number_lines hash = refs.tsv at both sizes (s 5384fc591db8ed55, 324.62 allocs/unit; m 6cea3c3624dcd3b8, 325.45/unit), rc 0 — §5.2 bar (iii) c02 now MET. No other exhibit moved: brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66, csv_project 62.57/62.39, log_to_tsv 39.93/40.33, every hash yes, all digit-identical to the §5.2 readings.
 
 Posted to the landing lane as a CP item (the leg is stream 1's file at landing; this commit is the carrier). Next: item 3, the 142 stream-link drop point — minimal repro staged (a compile whose only stream-external call is vs.mmap/file-size), stream-on vs stream-off.
+
+## STATUS — 2026-11-26 ~05:5x ET — binary-native lane (items 3 verdict + CP24 composition)
+
+ITEM 3 — THE 142 CLAIM DIES AT THE CURRENT PIN (correction, discriminator named).
+Re-derived firsthand at binary-finish 515e8135dc (builder e42c97f1484e4f05, wasmtime 45.0.1, J):
+the stream-on compile of eve_disk_test reports **0 unresolved callees on BOTH link routes** —
+windowed (module 30,139,234 B; log ~/bn/i4-work/disktest-on.* on J) and forced session under the
+gen-B1 image 60453ba9e402f0ab (module 30,141,104 B; the session's own link.err reads 0 unresolved
+lines; receipts S/E/Z/I/B/L clean; log ~/bn/i4-work/disktest-ses.log). The original reading was
+taken on the pre-restore records (records id 6c03a4a6fa20699d, gen-1′ image, module 18,668,006 B).
+Since then the CP23 restore replaced 11 source files with their record units (records id now
+eb756f52e172b4dd) and the eve stream re-minted under its new key (1faf975890a1d2fb9a1971c5).
+Which of those carried the change is not bisected — the old pin's records are superseded — but at
+the current pin no route drops a callee, so no producer remains to fix. Supporting probes, all
+clean on the windowed stream route: a program-side call to the named dropped leaf
+vs.mmap/extend-file!, a vs.eve-disk require alone, and the full disk test.
+Named alongside, for the landing lane: the session route cannot bootstrap at a fresh records id —
+macro_image_link's template step itself takes a session compile, which asks for the very image
+being linked; the link recursed through .work/dev-image/vs/… and died (FATAL the template; a
+5-line probe's forced session compile exited rc 3 after ~16 min). Every image link on this lineage
+has been cache-assisted; the workaround is VS_CLI_SESSION_IMAGE with a standing image.
+
+COORDINATOR PREMISE CORRECTED (reply 2026-11-26 5:12 AM ET): binary-finish did not read the
+1:24 PM handoff tip — it stood at 515e8135dc with Round B banked and item 4 already convicted,
+fixed (0a167d3eee) and CP-posted. The composition the reply ordered is now done:
+
+CP24 COMPOSITION — integration tip 0a6c849329d8 (live read from github.com; it carries the CP23
+landing plus the landing lane's own CP24 merge 45140e02c1, which landed this lane's item-4 fix)
+merged into binary-finish in a clean tree (~/bn/cp24/vs on J) → **a0c56a781e**. One conflict,
+docs/binary-native-STATUS.md, resolved by union (the integration side's tail was a prefix).
+MERGE LAW, all green on the composed tree: records.py check 17,610 · stale 0 · doubled 0 ·
+untagged 0 · unpriced 0; class 1 text-vs-module sha 0 over 22,865 modules; class 2 name-vs-dir
+(clo- shape excluded) 0; class 3 flavor — invoke.d distribution {4: 2870}, link-flavored (≥10) 0;
+markers prog-h-hof-applyrest = 2, $lk_clofill arm = 1, item-4 staging guard present at both
+vs-wasm-leg sites; all 11 files the b70e32d6e1 merge once took from the integration side are
+byte-identical to the lane side. The composed sha is posted to the landing mailbox as the lane's
+next CP item (Round B complete; §5.2 verdicts: c01 MET, c02 MET after item 4, bar (ii) NOT MET
+at 6.7×, 1BRC 10,585.5 B/row; item 3 closed by the correction above).
+
+NEXT — B2/B6 for bar (ii) (records.vs check vs records.py, 6.7×; outputs byte-identical).
+First measurable step: a phase census of the records.vs check run on this tree's 17,610 defs —
+per-phase timing rows (unit read/parse, digest, compare/report) from the compiled records module
+under wasmtime 45.0.1, interleaved against records.py's phases — so the runtime work starts from
+a measured split. Then the heaviest phase gets the B2/B6 treatment with the bar re-read.
