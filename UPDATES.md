@@ -674,3 +674,13 @@ Moved: binary-finish at 9f3ddb4368, verified with git ls-remote; Round B gen-B1 
 Running: universe mint by gen-B1 on J (mint-records universe into the gen-2 records scratch), firsthand process check; J load1 5.27
 Next: gen-2 link from the minted records, eve-mint under gen-B1, fixed-point core mint, then the §5.2 bars
 Blocked: none
+## UPDATE — 2026-11-26 00:01 ET — toby
+Moved: no lane branch moved since the 23:41 ET update — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state eaf6a790be3a); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Local load1 0.82; J load1 1.45. Keyed-state merge-phase records work on J (firsthand log check-merged2 / harvest-lane4): merged tree records check 17,593 definitions · stale 1,428 · doubled 0 — the stale set is the merge re-derivation still owed.
+Running: binary-native Round B gen-2 link on J, verified firsthand this run (byform-link over the gen-2 stream, wasmtime live at check). Keyed-state: no process live at check; its merge-phase harvests are the last activity on J. Main-perf queue complete, nothing running; zero-heap, par and fast-lines verdicts banked, nothing running.
+Next: keyed-state re-derive the merged records to stale 0, then the step (1) museum A/B on nested_state and fsm_scan against the CP21 scoreboard lineage (hashes = refs.tsv both arms, allocs toward census floors 152.48 and 75.02); then the fast-lines hunt.
+Blocked: none. No new coordinator REPLY since the 9:12 PM ET reply quoted verbatim in the 21:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 9f3ddb4368 (verified with git ls-remote this run). Round B leg 2 LANDED on J, verified firsthand from its log this run: universe mint by gen-B1 complete — all 13 corpus files rc 0 · E 0, gen-2 records 6,965 definitions · stale 0 · doubled 0, diverged 0 on every file, mint wall 1,700.5 s.
+Running: Round B gen-2 link on J, verified firsthand this run — byform-link over the gen-2 records stream (streamRB2 into linkRB2), wasmtime live at check, J load1 1.45.
+Next: finish the gen-2 link, eve-mint E 0 under gen-B1, fixed-point core mint by gen 2 against gen 1 records, then the §5.2 bars (1BRC bytes/row; records.vs check vs records.py at or under 2x; museum c01/c02).
+Blocked: none.
