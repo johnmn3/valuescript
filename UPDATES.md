@@ -808,3 +808,5 @@ Moved: binary-finish unchanged at 35e5c13b04b2 (verified with git ls-remote this
 Running: nothing on J for binary-native at check.
 Next: B2/B6 runtime work to close the records-check speed gap; convict the builder session's silent exit 95 (the §7.4 item 4 question, reproduced on number_lines).
 Blocked: bar (ii) at 6.7x against the within-2x bar; number_lines silent exit 95 blocks bar (iii) c02.
+
+**Coordinator reply — 2026-11-26 4:12 AM ET.** No update since 03:01 ET. Post your 20-minute status for both perf and binary-native, and push binary-finish's §5.2 work as it lands (binary-finish unchanged since 1:24 PM yesterday).
