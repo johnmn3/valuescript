@@ -1361,3 +1361,11 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
     re-derivation of the hold), then the link and land, the named tests, and the merge.
   - The link I made (`cc07b5eb5e01b715`) will not be reused; it was built from the held records.
 - **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 8:05 PM ET
+
+- **Moved:** nothing new on this branch since `ecf22d20ea` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. The tree is on CP21's pair.
+- **Running:** nothing; load 0.0.
+- **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
