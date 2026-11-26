@@ -2106,3 +2106,20 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   remaining migrations from the inventory.
 - **Blocked:** the broker compile, on a macro image for the current builder: a 524 s link, past the 300 s cap, which
   the eve mint produces. The eve-backed checks, on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:43 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `47616d0509`; eve `claude/epic-gauss-plitax` `ce3a4b95`):
+  - `ae9d0837c4` (eve `747b22ec`): eve.crypto's AES-256-CTR and GCM run on the kernel's rows.
+    - It used to be portable code over vectors.
+    - MEASURED with the adapter's expressions on CP27's pair: NIST GCM test case 14 seal and open equal, a forged tag
+      answers nil, SP 800-38A F.5.5 CTR equal.
+    - It is an eve-family source, so it rides the one mint. Posted to cp19-updates.
+  - `47616d0509` (eve `ce3a4b95`): eve.http and eve.http-server use the kernel's base64.
+    - Every request's `:body-b64` used to be UTF-8 to a vector, then base64 a byte at a time.
+    - MEASURED: `rt-b64-encode` of "héllo ✓ 😀" equals Python's base64 of its UTF-8.
+- **Measured:** blob_enc_test walls at `vs test`'s 60 s compile bound until the mint, because vs.base.net.bytes
+  compiles from source.
+- **Running:** none.
+- **Next:** more of U1b's eve-side items before the mint, then the broker on the mint's image.
+- **Blocked:** the broker compile (a 524 s macro-image link, past the cap) and the eve-backed checks, both on the mint.
