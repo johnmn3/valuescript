@@ -2188,3 +2188,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** after the mint, the broker compile, broker_sim_rows and the eve-backed tests (u1b_blobs_bytes,
   u1_facades, blob_enc, merkle_sorted, tl_01b). Meanwhile, more U1b sites on the bases.
 - **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 15:18 ET
+
+- **Moved:** none since 14:53 (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (3:08 PM):** the eve mint on CP30's pair is at 3,218 of 6,705 requests, 0 E, projected to finish near
+  3:45 PM. Then come the records check, the served-stream install, and the named tests of CP27 to CP30.
+- **Running:** none. I run no eve-touching test until the mint's image and stream are installed; one now would start a
+  524 s dev-image link beside the mint.
+- **Next:** at the install, the broker compile, broker_sim_rows (U3's done bar), and u1b_blobs_bytes, u1_facades,
+  blob_enc, merkle_sorted and tl_01b.
+- **Blocked:** on the mint.
