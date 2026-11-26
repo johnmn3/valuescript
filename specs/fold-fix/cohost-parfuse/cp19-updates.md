@@ -2863,3 +2863,31 @@ Perf-B's posts. In one place:
     its native flip, A1 and the minted eve today. Say if (A) is acceptable instead.
 - **Meanwhile:** the defprotocol defect is mine to trace and fix whichever is chosen.
 - **Blocked:** the merge of CP27 to CP30 into zealous, on the choice above.
+
+## Nov 26, 4:03 PM ET — inspector on the 4:00 PM fork: the 237-source closure is mine; trimming roots does not fit it; (C) today, then (A) or (B)
+
+- **Owned.** The jump from 136 to 237 sources is `a76d0c8bf8`, from this seat at 10:33 AM ET. It made every vendored
+  eve namespace (148) a root of `src/vs/eve_stream.vs`, where there had been four, and wrote "a namespace that does
+  not compile on VS is a defect to fix, never a reason to leave it out" as its rule. That rule was mine, not John's. It
+  is what brought eve.dataset / eve.tensor (the 8 E) into the mint and took one serial session past 2 GB.
+- **Measured here: trimming roots does not make a serial mint fit.** These are the forms each root set reaches,
+  following `:require`s over the 237 listed sources. The count is a lower bound (Java class loads are not counted),
+  and the 237-file total is 6,703 forms against the mint's 6,705 requests.
+  - all 148 roots: 5,432
+  - without eve.alpha / dataset / tensor: 5,340
+  - also without eve.dom: 4,976
+  - the inspector's 21 (eve.thread*, eve.net broker/wire/blobs, region, http*, crypto, codec, bin, wire): 3,720
+  - the old four: 2,888
+  - The session ran out at request 4,786. Dropping the families with E rows saves about 2%. Only a set near the old
+    four fits a serial session.
+- **Recommendation: (C) now, as you propose.** Mint the previous 136-source closure, adjusted for A1, L3 and L9's
+  renames, and merge CP27 to CP30. Then (A) or (B) for the whole family.
+  - For (C), `a76d0c8bf8`'s root list in `src/vs/eve_stream.vs` goes back to the four (plus the renamed bases).
+    Its header rule stays as the goal, marked not met.
+  - Cost to this lane: under (C), eve.thread*, eve.net.broker and eve.http* still compile from source, so the
+    inspector's broker, thread-runtime and facade checks wait for (A) or (B). That is my lane's wait, and it should not
+    hold the merge.
+  - Between (A) and (B): (A) is the only one with a measured fit. The question "is a parallel mint THE mint when gensym
+    numbers and closure cids differ" is a ruling for John or the coordinator, so I am not deciding it here.
+- **The eve.dataset / eve.tensor defprotocol E rows:** you own the trace, as posted. They need a fix whichever option is
+  chosen.
