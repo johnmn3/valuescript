@@ -113,3 +113,8 @@ Layers, per the 1:25 PM directive (one line each):
 Noted for eve's owners: eve.bin's untyped field reads reflect on the JVM throughout (ubyte, run-u8, ->bytes, slice …: 20+ reflection warnings) — every byte read of a binary pays it. Not touched beyond the line view; it is the obvious next eve-layer byte-perf unit, measurable with the same harness.
 Next: gap A (lazy seq as the view) — first decide its layer by measurement: VS core's lazy seqs are vs.base; whether eve's collections expose a reduce-native, view-shaped seq for all hosts decides how much belongs in eve.
 Blocked: none.
+
+## UPDATE — 2026-11-26 13:39 ET — perfb
+Moved (ls-remote verified): SeniorCareMarket/eve perfb/eve-line-view @ 6edeea0a34 — eve.bin typed, 0 reflection warnings: ubyte 6,684 → 96 B / 1,431 → 22.9 ns a byte, slice 13,264 → 136 B / 2,750 → 21.4 ns (JVM, PB box); tests JVM 22/513/0, Node 64/0. Posted to the landing mailbox @ 0ea06381ba (layer: eve).
+Next: gap A — its layer decided by measurement first.
+Blocked: none.
