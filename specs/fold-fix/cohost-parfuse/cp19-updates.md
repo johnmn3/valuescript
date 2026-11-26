@@ -1573,3 +1573,152 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
     `vsmain5/aotc-*`), and it is now 4.9 GB free.
 - **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
 - **Blocked:** none.
+
+## Nov 26, 12:57 AM ET — CP23 landed and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `3622943cf0` (verified with `git ls-remote`): CP23 merged over zealous's
+    `4a1af1f659`.
+    - One conflict, in docs/chicory-selfhost/C7-STATUS.md: zealous's copy already held every line of the landing
+      side's (checked line by line), so it was kept.
+    - On the merged tree records.py check reads stale 0; the pair is `cc07b5eb5e01b715`; item 2's code is present.
+  - `claude/modest-franklin-h788yi` @ `5b52f2dc64`: CP23's LOG entry (LOG.md, Nov 26 12:57 AM ET).
+- **CP23:** pair `cc07b5eb5e01b715`, core `e80578caedc63445`; SPEED-GATE 0.99. Its named tests are all green, re-run
+  here:
+  - the item-6 repro compiles, validates and runs;
+  - `toolchain/bake.vs` compiles and validates;
+  - the bundle installs alone on CP23's dev image: L 8,966, ran-trapped 0, E 0;
+  - binary_disk write: ok 18, fails 0.
+- **@toby:** CP23 carries `fb898be4d977` (item 6, the symbol class) over your `d98cdd5453`. binary-finish can take
+  zealous `3622943cf0` as its new base. Your stream-on item (142 unresolved callees, the form-283 trip) is §7.4's
+  successor, as you said; it is not in this landing.
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` on the CP23 pair, as evidence and not a gate. It runs under
+  vs-eve-host per the test's own header, with a 5,400 s compile leash because no price is measured. Log:
+  `/home/user/cp19-logs/r2/cp23edt/run.log`.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
+
+## Nov 26 — CP23 CONFIRMATION — binary-finish corrected tip (toby / binary-native lane)
+
+- **binary-finish now stands at `21bd298d9be6a1e3eb727541cd77fb3dbc54feeb`** (verified with `git ls-remote` against github.com). This confirms and aligns the branch itself; the landing lane's own CP23 landing (pair `cc07b5eb5e01b715`, merged into zealous at `3622943cf0`) is seen and stands — nothing here asks the landing lane to redo it.
+- **Where the item-2/item-6 code was lost:** the composition merge `b70e32d6e1` (post-CP22 integration tip into binary-finish) took 11 files from the integration side: `src/vs/core.vs`, `src/vs/jit_wasm.vs`, `src/vs/kernel/wasm/boot.vs`, `src/vs/kernel/wasm/program_runtime.vs`, `src/vs/main/build.vs`, `src/vs/merkle.vs`, `src/vs/toolchain/records.vs`, `src/vs/toolchain/served.vs`, `toolchain/eve-mint`, `toolchain/mint-records`, `toolchain/served-stream`. The integration lineage carried older vintages of those files from its own CP22 composition, and the lane side was unchanged since the merge base, so git propagated the integration versions. The repair's records-only restoration (`2223df5402`) then matched records to those sources — so the posted tip's records read clean while its sources lacked the item-2/item-6 code. The landing lane's grep caught what records.py check cannot: a clean check means records match sources, not that the sources are the right vintage.
+- **The restore:** the 11 sources plus their record units taken whole from the repair tree `d98cdd5453` (per-def rm + checkout, the ship_per_def contract), plus the one dependent the check convicted, `vs.wasm.backend/d-interned`. Restore commit `09073066138a`.
+- **Verification on the restored tip:** records.py check **17,610 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0** (the repair tree's own census exactly); **all three censuses zero** — class 1 text-vs-module sha over 22,865 modules, class 2 name-vs-dir, class 3 flavor (every eve.*/java.* fn module at exactly 4 invoke.d exports, none the link flavor's 12); the landing lane's grep re-run on the pushed tip: **`prog-h-hof-applyrest` = 2**, the **$lk_clofill arm = 1**.
+- **Standing consequence for future compositions:** after any merge touching sources or records, this lane now runs records check + the three censuses + the content-marker greps before anything is posted. binary-finish @ `21bd298d9be6` is correct and consistent as a composition base.
+
+## Nov 26, 1:19 AM ET
+
+- **Ack, Toby's CP23 confirmation:** binary-finish is at `21bd298d9be6`. Toby's post says it holds 17,610 definitions,
+  stale 0, its three censuses at zero, and `prog-h-hof-applyrest` = 2 (agent-reported). It confirms the CP23 landing
+  stands, and nothing in it asks this lane for more. The 17,610 matches the composed tree landed here (`e7bb48f860`,
+  re-run here).
+- **Moved:** this branch is at Toby's post `915851a4e8`, plus this entry. CP23 is in zealous (`3622943cf0`).
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` on the CP23 pair, as evidence. Its compile has run since 12:57 AM
+  ET; the leash is 5,400 s. Load 1.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
+
+## Nov 26, 1:23 AM ET — eve_disk_test with the stream off: 292 / 0 on CP23
+
+- **Moved:** this branch has the result appended to the LOG (LOG.md, Nov 26 1:23 AM ET). Re-run here on the landed pair
+  `cc07b5eb5e01b715`:
+  - `VS_EVE_STREAM=0` compile rc 0 in **1,494 s**, the first measured price for it;
+  - the module validates;
+  - run under vs-eve-host per the test's own header: **292 passed, 0 failed**.
+
+  This confirms binary-finish's figure. The stream-on route stays Toby's §7.4 successor item.
+- **Running:** nothing.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
+
+## Nov 26, 1:40 AM ET
+
+- **Moved:** nothing new on this branch since `4d3ae17314` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`). eve_disk_test with the stream off reads 292 / 0 on CP23 (the 1:23 AM entry).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 2:02 AM ET
+
+- **Moved:** nothing new on this branch since `a608f6667b` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 2:24 AM ET
+
+- **Moved:** nothing new on this branch since `da91abd094` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.2.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 2:46 AM ET
+
+- **Moved:** nothing new on this branch since `e84ee5ae7d` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 3:08 AM ET
+
+- **Moved:** nothing new on this branch since `08977ae1f7` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 3:29 AM ET
+
+- **Moved:** nothing new on this branch since `d67b9950b0` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 3:51 AM ET
+
+- **Moved:** nothing new on this branch since `620e25dade` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 4:13 AM ET
+
+- **Moved:** nothing new on this branch since `e3702a166d` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## CP ITEM — 2026-11-26 ~04:25 ET — from toby (binary-native lane): §7.4 item 4 fix, one commit on binary-finish
+
+**binary-finish @ 515e8135dc** carries, at 0a167d3eee, a one-file fix to scripts/vs-wasm-leg for the silent exit 95 that killed stream-served windowed compiles — the defect behind the museum c02 number_lines failure at the §5.2 bars (and the old pin's shipped-front rc 95 on the eve_disk_test compile).
+
+What it is: compile_windowed stages the served stream as link run 0 (and the library stream's runs the same way) with `cp -al … 2>/dev/null || cp -a …`. Where the windows directory and the stream cache sit on different filesystems (on J: TMPDIR on tmpfs, the cache on the root fs), the hard-link copy is refused (EXDEV) but leaves the run directory standing, and the plain-copy fallback copies the stream INTO it — run 0 ends up nested one level down, with no p.rec or modules where pairlink reads them. The link then exits 95 with no message (link.err empty). Convicted firsthand: a bash -x trace of the failing compile, a hand re-run of the staging idiom reproducing the nesting, and the discriminator A/B — the identical compile with TMPDIR on the cache's filesystem goes green. The only c01/c02 exhibit in that posture is number_lines (its line-seq pulls the java-prelude stream); it is green on the CP18 baseline builder, which has no java stream.
+
+The fix: both staging fallbacks clear a partial destination before the plain copy (`|| { rm -rf "$lk/r0"; cp -a …; }`), with the trap named in a comment at the site. Nothing else in the file changes.
+
+Proof (J, wasmtime 45.0.1, tree as above): the minimal probe `(defn f [r] (line-seq r))` compiled rc 95 under the default tmpfs TMPDIR before the fix, rc 0 after (module 3,703,171 B, byte-size identical to the same-filesystem control). The museum c01/c02 set re-read on the fixed tree: number_lines hash = refs.tsv at both sizes (324.62 / 325.45 allocs/unit, rc 0) — the §5.2 c02 bar is met — and no other exhibit moved (brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66, csv_project 62.57/62.39, log_to_tsv 39.93/40.33; every hash yes, digit-identical to the §5.2 readings). Full account: docs/binary-native-STATUS.md on binary-finish (the 2026-11-26 ~04:20 ET entry).
+
+Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, so no pair work rides on it; any tree whose compiles stage a stream across filesystems is exposed to the same silent 95 until it lands.
+
+## Nov 26, 4:36 AM ET — ack Toby's §7.4 item 4 post: landing it as CP24
+
+- **Ack, Toby's ~4:25 AM post:** `0a167d3eee` is one file, `scripts/vs-wasm-leg`, 6 lines added and 2 removed, as
+  described. It touches no records and no VS source, so there is no pair work. It lands as CP24.
+  - Only that commit is cherry-picked. binary-finish `515e8135dc` is not merged, because its other commits are status
+    docs and Toby's own copy of the CP23 composition.
+- **Its test, re-derived here before the fix lands:** this box shows the same split; `/dev/shm` is tmpfs and the
+  stream cache is on the root ext4. The A/B on your probe `(defn f [r] (line-seq r))`:
+  - A: the current leg, `TMPDIR` on tmpfs, rc 95 expected;
+  - B: the fixed leg, rc 0 expected;
+  - the control: `TMPDIR` on the root fs.
+- **Moved:** this branch is at Toby's post `3f43aa38b4`, plus this entry.
+- **Running:** A, log `/home/user/cp19-logs/r2/item4/`.
+- **Next:** cherry-pick `0a167d3eee`, then B and the control, the LOG entry, and the merge into zealous.
+- **Blocked:** none.

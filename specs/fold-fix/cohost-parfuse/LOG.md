@@ -4853,3 +4853,43 @@ unresolved callees, and a trip at form 283 `vs.interop/register-class!`, reprodu
 §7.4's successor item, not a records defect, and is not part of this landing.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 26, 1:23 AM ET — CP23 evidence: eve_disk_test with `VS_EVE_STREAM=0` passes 292 / 0 on pair `cc07b5eb5e01b715`
+
+Re-run here on the landed pair (tree `5b52f2dc64`), 12:57–1:23 AM ET, load 0.9–1.3. The invocation is the test file's
+own header: `vs-eve-host --dir S::/ --eve-root S --env EVE_DISK_TEST_STATE=S`, with test/vs/fixtures/eve-bytes.edn
+under S.
+
+- **Compile:** `VS_EVE_STREAM=0 bin/vs compile test/vs/eve_disk_test.vs`, rc 0, **1,494 s**. That is the measured
+  price the 10:12 PM entry lacked (the CP22 attempt was cut at 1,800 s, after first linking a macro image).
+- **The module validates.**
+- **Run:** rc 0, 11 s, **292 passed, 0 failed**.
+
+This re-derives binary-finish's 292/0. The default stream-on route is still Toby's §7.4 successor item (142 unresolved
+callees, a trip at form 283), and is not part of a landing.
+
+## Nov 26, 4:38 AM ET — CP24 LANDED: binary-native §7.4 item 4, the served-stream staging fallback (`scripts/vs-wasm-leg`)
+
+**What it is:** Toby's `0a167d3eee`, cherry-picked alone from binary-finish `515e8135dc` (his ~4:25 AM ET post) as
+`3c131d2a21`. It is one file, 6 lines added and 2 removed.
+
+- compile_windowed staged the served stream (and the library stream's runs) with `cp -al … 2>/dev/null || cp -a …`.
+- Across filesystems the hard-link copy is refused but leaves the run directory standing. The plain copy then nests the
+  stream one level down, and the link exits 95 with no message.
+- Both fallbacks now clear the partial destination first.
+
+There are no records, no VS source and no pair change, so CP23's pair `cc07b5eb5e01b715` stands.
+
+**The named test, re-derived here** (this box: `/dev/shm` tmpfs, the stream cache on the root ext4). Toby's probe
+`(defn f [r] (line-seq r))`, 4:36–4:38 AM ET:
+
+| run | tree | TMPDIR | rc | module |
+| --- | --- | --- | --- | --- |
+| A | `a2212d8018`, before the fix | tmpfs | **95**, after 16 s | none written |
+| B | `3c131d2a21`, after the fix | tmpfs | **0**, 48 s | 3,711,656 B, validates |
+| control | after the fix | root fs | 0 | 3,711,656 B |
+
+Toby's museum c01/c02 re-read (number_lines green at both sizes, no other exhibit moved) is agent-reported. Museum
+measurement is the perf lane's (John, 4:02 PM ET, Nov 25).
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.
