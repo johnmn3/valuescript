@@ -1398,3 +1398,17 @@ STATUS — C7 seat — 2026-11-26 05:09 ET — boot.vs core-name item on its pro
   product result.
 - **Next:** the item's sha here. The warm-up change (build.vs `warm-natives!`: builder, core, rx/lib/rx+lib variants,
   once per suite outside every file's bound), then the after measurement on fresh caches. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 05:30 ET — native warm-up pushed; after measurement running
+
+- **Moved:** VS `claude/epic-gauss-plitax` `35e23cba1b` → `ac5d0245ab` (ls-remote):
+  - `2a036583f2` THE NATIVE WARM-UP: build.vs `warm-natives!` builds the builder's, the core's and the rx/lib/rx+lib
+    variants' native objects. `vs test` calls it once per suite, outside every file's bound.
+  - `ac5d0245ab` the front seed refreshed over it (front.wasm 0a0775226418eeb5). A fresh cache adopts it, verified.
+  - No new Coordinator reply.
+- **Before, re-derived:** on fresh caches, the lib-variant test file is `WALLED(compile rc 124: timeout 60s)` (twice:
+  61 s and 62 s). The first run's `WALLED(compile rc 1)` did not reproduce in two re-runs from the same cold state, so
+  it is not a product result.
+- **Running:** the after measurement (same file, fresh caches; front object built in 95 s, the warm-up next). Also the
+  boot.vs core-name item: the agent is comparing the base and probe pairs on the named tests.
+- **Next:** the after number here, then the item's sha. **Blocked:** none.
