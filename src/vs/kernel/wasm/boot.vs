@@ -865,7 +865,10 @@
          (wasm/when (wasm/>u (wasm/+ p n) (wasm/i32-load L :offset 4))
            ;; past the end: THE ARENA GROWS ($lk_grow) while it is the top of memory
            (wasm/when (wasm/zero? (lk_grow L (wasm/+ p n)))
-             ;; `A <L> <bump> <end> <n>`: the arena is spent and cannot grow
+             ;; `G <memory pages> <arena end pages> <arena end> 32768`: why it could not grow (memory past the arena:
+             ;; another grower moved the top; memory at 32,768: the ceiling) — then `A <L> <bump> <end> <n>`: spent
+             (print_x4 (wasm/+ L 700) 71 (wasm/memory-size) (wasm/shr-u (wasm/i32-load L :offset 4) 16)
+                       (wasm/i32-load L :offset 4) 32768)
              (print_x4 (wasm/+ L 700) 65 L p (wasm/i32-load L :offset 4) n)
              (die 110)))
          (wasm/i32-store L (wasm/+ p n))
@@ -2614,7 +2617,10 @@
                                                          (wasm/select (wasm/+ (wasm/* (lk_ksg L 76) 41)
                                                                         (wasm/+ (wasm/* (lk_ksg L 72) 6) 48))
                                                            0 md)))))
+             ;; `G …` as $lk_alloc prints it (why the arena could not grow), then
              ;; `R <o> <arena end> <memory-0 accesses> <body bytes>` on stderr before the exit, so a 113 names its body
+             (print_x4 (wasm/+ L 700) 71 (wasm/memory-size) (wasm/shr-u (wasm/i32-load L :offset 4) 16)
+                       (wasm/i32-load L :offset 4) 32768)
              (print_x4 (wasm/+ L 700) 82 o (wasm/i32-load L :offset 4) (lk_ksg L 76) (wasm/- e s))
              (die 113)))
          ;; the locals prefix, verbatim — a twin's (mode 2) with four scratch locals appended, one group each: i32 i64
