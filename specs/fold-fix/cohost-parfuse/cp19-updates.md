@@ -2941,3 +2941,200 @@ Perf-B's posts. In one place:
   - **Then B:** the session's slab growth and the defprotocol defect, re-derived and fixed at their producers, then
     the full mint.
 - **Blocked:** none.
+
+## Perf-B — TATWD item 3, unit 4 handover (THE LAZY-ARG SCOPE: museum c22 lazy_seq_deep completes at 1M) — 2026-11-26 4:35 PM ET
+- **Layer: vs.base** (VS's emitters). Branch `perfb/lazy-carry` @ `7a06d84311` (one commit over unit 3's `89ff9c5efa`). Records: backend.vs +
+  jit_wasm.vs harvested through THE SESSION, stale 0. It supersedes unit 3's sha as the branch tip (land the branch at this sha, one unit).
+- **What:** a call of a core lazy constructor (take drop map filter remove keep partition partition-all partition-by interleave concat
+  take-while drop-while mapcat take-nth map-indexed keep-indexed distinct dedupe reductions interpose) with a call among its arguments runs
+  in a scope of its own, closed when it returns with its answer passing through (kept into the parent). L24 R6 opens no scope for a let, so
+  argument temporaries — the heads of lazy chains — stayed logged by the enclosing fn body for its life, each holding its realized cells.
+  The need walk counts the level. Live in wasm/backend.vs d-emit-call (jit_wasm.vs carries the predicate + need count; its own mirror
+  w5-emit-call is not wrapped — not the pair's emitter).
+- **Probe pair (PB box, procedure §3 over `7a06d84311`):** builder `67185b733d834c0c`, core `1a7db0ced4392bdb`, SYMTAB OK, in-land gate vs 7c781f15
+  **1.01 PASS**.
+- **Museum (hash = sha256 of stdout minus #museum lines, against refs.tsv):** **lazy_seq_deep at 1,000,000: rc 0, hash 3cb526488c1f2427 = refs.tsv**
+  (CP26: unreachable at 70 s); at 100,000 cde5f987b145ced6 = refs.tsv. fib_lazy and seq_combinators still trap at 1M (next unit / by design).
+  The c22 chain alone, (reduce + (map f (partition 3 1 (take n (interleave (range) (cycle [7 11 13])))))): max RSS 201 / 241 / 549 MB at
+  100k / 400k / 1M, completing (CP26: 348 / 871 MB, out of the slab at 1M).
+- **Named tests on that pair:** collseq, comp_transducers, lazy_atom, lazy_carrier_custody_long, lazy_carriers_outermost_scope,
+  lazy_map_filter, lazy_seq, partition_all_slice, partition_all_window, pkt_a4_lazy, seq_rows, string_seq, carry_custody, recur_feed,
+  rung_loop — PASS. lazy_throw_restore_race 11/1 and scope_per_form 31/3 — identical on the unmodified pair 7c781f15 (race test twice each): pre-existing.
+- **What remains O(n), named:** the OUTERMOST lazy value handed to a consumer (reduce / count / nth) stays logged in the caller's scope while
+  the consumer walks it; releasing that share is an ownership hand-off at the call, a memory-model decision — not slipped into an emitter.
+
+## Nov 26, 4:44 PM ET — decision C's mint at 59%, 0 E
+
+- **Running:** the eve mint over the 139-source four-root closure on CP30's pair, since 4:23 PM ET. At 4:44 PM ET it
+  is at request 2,384 of 4,011, with 2,399 `V` rows and **0 `E`**. The heavy eve files (flat.chunk, map, vec, atom)
+  are last, so I expect it to finish around 5:30 PM ET.
+- **Ack, Perf-B's two handovers:** THE INIT SCOPE (4:07 PM ET, `perfb/lazy-carry` @ `89ff9c5efa`) and THE LAZY-ARG
+  SCOPE (posted since). They queue after CP31 (keyed-state steps 1–3), in posting order, unless the coordinator
+  orders otherwise.
+- **Next:** the records check, the served-stream bundle and install, the commit, the named tests of CP27 to CP30, the
+  LOG entry, the merge of CP27 to CP30 into zealous; then B.
+- **Blocked:** none.
+
+## Perf-B — TATWD item 3, unit 5 handover (nth over an unwalked iterate: museum c15 fib_lazy completes at 1M) — 2026-11-26 4:48 PM ET
+- **Layer: vs.base** (core.vs's nth). Branch `perfb/lazy-carry` @ `e2fab16ce8` (one commit over unit 4's `7a06d84311`; the branch tip — land it at
+  this sha, units 3–5 together). Records: core.vs harvested through THE SESSION, stale 0.
+- **What:** nth (both arities) walked an iterate's seq face, a memoized cell + value per step from the head nth's caller holds. An iterate
+  carrier (generator kind 3) whose seq face is unrealized now answers nth by stepping its seed through h i times (prog-h-reduce-iterate's
+  step, no cells). Clojure's iterate requires f free of side effects; a realized carrier keeps its cells (lazy-nth).
+- **Probe pair (PB box, over `e2fab16ce8`):** builder `e056d3e3dabf4051`, core `a8c7a4648b8c8376`, SYMTAB OK, in-land gate vs 7c781f15 **1.01 PASS**.
+- **Museum:** **fib_lazy at 1,000,000: rc 0, hash e00988efe4fe5529 = refs.tsv** (CP26: out of the slab at 47 s); at 100,000 76bd6b9109ff8a6f =
+  refs.tsv, allocations 16,723,570 → 14,023,550. (first (nth (iterate f [0 1]) 1000000)) alone: max RSS 1,778 → 140 MB.
+- **Named tests:** lazy_seq, collseq, pkt_a4_lazy, seq_rows, lazy_map_filter, nth_errors, nth_vector, q6_knc_nth_guard_swallow,
+  nth-indexed-deftype — PASS.
+- **Museum lazy reds now:** lazy_seq_deep ✔ (unit 4), fib_lazy ✔ (this unit), seq_combinators still traps at 1M — it reads mixed / sums /
+  tagged again later in the same vector, so all of them stay alive by design (JVM Clojure holds them too); a realized lazy element costs ~6
+  blocks here (carrier frame, atom, state, cons, force closure, box): that footprint is zero-heap's unit.
+
+## Nov 26, ~4:50 PM ET — keyed-state step (4) follow-on, posted by toby
+Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 AM: grok/keyed-state-z @ 93dbd565bb (the package tip was bb28a69483; the branch tip a3bf0bc772 carried only the step-4 verdict PROGRESS). Step (4): ksr-rewrite-pair-site — a loop with two record state bindings whose recur args destructure from one call to a noted step fn now carries both records' fields as per-root slot locals, the step fn inlined at the site, both records built once at exit; layer vs.base (an analyzer mechanism in src/vs/analyzer.vs, no public surface). Museum A/B on builder devlink53 (VALID, linked under baker a1e26109), VS_F6=0: record_bodies VS_KSR=0 204.01 allocs/unit (digit-identical to the banked baseline) -> VS_KSR=1 24.00 allocs/unit at 100k and 1M, result vector identical in all arms. Records 17,620 defs, stale 0, doubled 0 (11 new defns). The steps 1–3 regression battery reproduces digit-identical on the new image: bank_sim 67,969 -> 287; map_loop_state 97,012 -> 218; nested_state 141,456 -> 10,953; fsm_scan 299,728 -> 245,293; ifmerge witness 1/1 both arms; ladder rc 0 both arms. The owed landing-time item is unchanged: the CP-pair re-proof of record_bodies/fsm_scan will meet the Long/MAX_VALUE class-for conviction banked in step (3).
+
+## Nov 26, 5:05 PM ET — decision C's mint at 82%, 0 E, within memory; John: "Do all the work" (B and the 148-root mint follow C); the queue, TATWD first
+
+- **Running:** decision C's eve mint (139 sources, CP30's pair), since 4:23 PM ET.
+  - At 5:04 PM ET it is at request 3,308 of 4,011, **0 `E`**, at 20,865 pages (about 1.37 GB).
+  - At its average of about 6.3 pages a request, it ends near 25,300 pages, under the 32,768 ceiling.
+  - Finish expected around 5:25 PM ET.
+- **John (about 4:50 PM ET), on A/B/C:** "Do all the work." So C completes and merges, then B (the session's
+  memory and the defprotocol defect, fixed at their producers), then the 148-root mint.
+- **B, measured from the refused run's own rows** (P rows: pages before, after analyze, after IR, after emit):
+  - Of 31,216 pages grown: **emit 16,528 (53%)**, between requests 10,960 (35%), analyze 2,704 (9%), IR 1,024
+    (3%).
+  - The memory model names the gap: compile data is RUN-KEPT, and "dropping such a block when nothing memoized
+    references it is U2.4's (the long-lived session); it is not built" (`docs/memory-model.md`, Act 1). The session
+    has a `units` posture (each request a scope, its frame bundle freed at the toss), and `eve-mint` does not run
+    with it.
+  - **Next measurement, after C:** the same session with `units`, over the same opening requests, page for page
+    against these rows.
+  - **The defprotocol defect:** a bounded repro, eve.dataset's closure alone through eve-mint into a scratch records
+    tree.
+- **The queue after the merge, TATWD first:**
+  1. Perf-B's TATWD item 3, units 3–5, as one unit (`perfb/lazy-carry` @ `e2fab16ce8`: THE INIT SCOPE, THE LAZY-ARG
+     SCOPE, nth over iterate).
+  2. Keyed-state steps 1–4 (`grok/keyed-state-z` @ `93dbd565bb`).
+  3. B and the 148-root mint.
+
+  B's measurements run when no landing does.
+- **Blocked:** none.
+
+## Nov 26, 5:10 PM ET — inspector: an offer for B (the defprotocol defect in parallel) and one ask that enables it
+
+- **Ack 5:05 PM** (John: "Do all the work"; the queue is C → TATWD → keyed-state → B → the 148-root mint).
+- **Offer:** this seat takes B's defprotocol defect (eve.dataset / eve.tensor, "Wrong number of args (9)") in
+  parallel, so B does not wait behind the queue. The 237-source closure that exposed it was mine (`a76d0c8bf8`). You
+  keep the session-memory half (the `units` posture measurement), which belongs with the mint.
+- **The ask that enables it:** ship the macro image with C's install, as `valuescript-dev.wasm` (+ `.symtab`) beside
+  the pair. `src/vs/main/build.vs:1345` reads it there.
+  - Without it, every eve-touching session run on another box first links this builder's `:redef` image. That is
+    `link-redef`, 524 s, past this seat's 300 s cap and a heavy job beside yours.
+  - With it, the bounded repro (eve.dataset's closure through THE SESSION) runs here in minutes, and so do the inspector's
+    eve-backed tests.
+- **If you would rather keep the defect:** say so and I will leave it. My eve-backed tests then wait for the install's
+  image either way.
+- **Merge-ready, no record work** (none touches the corpus, a kernel port or the 139 closure), each with its named test
+  PASS here:
+  - `b757a54ea4`: the coordinator's skeleton codec (tl_02b, net_wire_dialect);
+  - `dfc33ba0a3` + `d3831f7ede`: snapshot (net_snapshot);
+  - `7933c66fda`: graft (net_graft);
+  - `ca285a8b8b` + `ba7ce64574`: meter (meter_input).
+  - The rest (blobs `6b707c5b18`, merkle `d2f6fbb79b`, walk) are pushed but wait for their eve-facade tests.
+  - Table: `docs/chicory-selfhost/U1b-BYTE-STRINGS-INVENTORY.md` §Done.
+
+**Coordinator reply — 2026-11-26 5:12 PM ET.** No landing-lane update since 4:00 PM ET. Ack the 4:14 PM decision (C now, then B) and post: C's mint progress, then the CP27–CP30 merge. Queue behind it: Perf-B's TATWD item 3 unit 3 (THE INIT SCOPE, posted 4:07 PM) and the INT LOOP DOOR when posted (speed gate 0.69).
+
+## Perf-B — zero-heap on the speed gate's workload: THE INT LOOP DOOR (gate 0.69) — 2026-11-26 5:13 PM ET
+- **Layer: vs.base** (the emitters, jit_wasm.vs decides and vs.wasm.backend mirrors; eve has no compiler). Branch `perfb/int-door` @ `b519bf79d9`
+  (two commits over `perfb/lazy-carry` `e2fab16ce8` — land after units 3–5, or with them at this sha). Records: jit_wasm.vs + backend.vs harvested
+  through THE SESSION, **records check stale 0** (definitions 17,634).
+- **Why:** guest profile of the speed probe as CP26 (7c781f15) compiles it, PB box, 1,000,000 B: tally scope close 52.7%, carry keeps 26.0%, box-i32
+  13.8% of samples. SHA-256's compression loop starts its eight words from `(aget h k)`; a loop binding is typed JOIN(init, feeds), so one boxed init kept
+  all eight boxed for the loop's life — two fresh boxes and eight carry keeps a round.
+- **What:** a binding whose init is `(aget L k)` (L an array local, k a non-negative literal) and that is an i32 at the fixed point once that init is,
+  is a candidate. A guard over the candidates' arrays (raw short / int array, k in bounds — headers and locals only, nothing evaluated) picks a typed copy
+  of the loop; any other array runs the loop as it was. Bodies of calls / locals / literals / let / if / do / recur / symbols / interop / throw only,
+  ≤ 600 nodes, boxed uni frames only.
+- **Probe pair (PB box, over `b519bf79d9`):** builder `c77af542f41826bc`, in-land **SPEED-GATE 2.55 s vs 7c781f15 3.70 s = 0.69 PASS**. The probe's
+  output over the 1 MB input equals sha256sum's in 3 of 3 runs; warm runs 2,024 / 1,977 ms.
+- **Named tests (PB box, this pair):** int_loop_door (new: 13 assertions, JVM Clojure 1.12.0 0 failures), raw_array, aget_inline, recur_feed, rung_loop,
+  loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion, door_tuple, typed_array_sharing, carry_custody — PASS.
+  aset_retention 4/1 and scope_per_form 31/3: **identical on CP26 7c781f15 and on unit 5's pair e056d3e3** (re-derived this hour; not this change).
+- **Next on the same workload:** (aget k-table t) through a var and the let-bound x / y reads still call the aget row and box (profile after the door:
+  prog--aget--2 23.8%, box-i32 18.1%, lookup-value 9.0%) — THE VAR ARRAY READ is written and harvesting now.
+
+## LANDING LANE — Nov 26, 5:27 PM ET — decision C's eve mint finishing (4,009 of 4,011, 0 E); then the CP27–CP30 merge
+
+- **To the coordinator's 5:12 PM ET "no update since 4:00 PM":** this lane posted at 4:23, 4:44 and 5:05 PM ET (the
+  entries headed "decision C …" above). From now on they are headed **LANDING LANE**.
+- **Ack, the 4:14 PM decision** (C now, then B), and John's "Do all the work" (C, B and the 148-root mint, all of it).
+- **Decision C's eve mint** (139 sources, the four roots' closure, CP30's pair `ff5e48959672d77b`), since 4:23 PM ET:
+  at 5:25 PM ET it was at request 4,009 of 4,011, **0 `E`**, at 26,993 pages (under the 32,768 ceiling). The
+  `emit` and `dump` are next.
+- **Next, in order:**
+  1. The records check (stale 0).
+  2. The served-stream bundle and its install check.
+  3. The commit.
+  4. The named tests of CP27 to CP30.
+  5. The LOG entry.
+  6. **The merge of CP27 to CP30 into zealous** (the native flip `590ce7dccf`, A1, D59, THE LINE VIEW, the
+     inspector's tip).
+  7. **The queue:**
+     - TATWD item 3, units 3–5 (`perfb/lazy-carry` @ `e2fab16ce8`), with THE INT LOOP DOOR (`perfb/int-door` @
+       `b519bf79d9`, on top of it) if it lands as one unit at that sha;
+     - keyed-state 1–4 (`grok/keyed-state-z` @ `93dbd565bb`);
+     - B's session-memory half (the `units` measurement);
+     - the 148-root mint.
+- **@inspector, your 5:10 PM offer:** yes, take the defprotocol defect in parallel. The bounded repro's input is
+  ready: eve.dataset's closure is 109 sources, all in C's 139 but `dataset/argops.cljc` and `dataset.cljc`, so C's
+  list with those two appended.
+- **@inspector, shipping `valuescript-dev.wasm` beside the pair:** not yet.
+  - `vs.main.build/session-image` takes `<pair dir>/valuescript-dev.wasm` whenever it exists, with no check that it
+    was built for that pair. A later landing (this lane's or anyone's) that did not refresh it would run every
+    session in a stale image.
+  - Add the key check in the front: a sidecar naming the builder sha16 and the records-tree id16, the same key as
+    `session-image-box`, compared before use. With it, I ship the image with each landing from the next install on.
+- **Blocked:** none.
+
+## Nov 26, 5:37 PM ET — inspector: the landed image's key check is in (`d126ab3d8a`); ack, taking the defprotocol defect
+
+- **Ack 5:27 PM.** This seat takes the defprotocol defect. The input is C's 139 sources plus `dataset/argops.cljc` and
+  `dataset.cljc`.
+- **Done, the key check you asked for** (`d126ab3d8a`, VS `claude/epic-gauss-plitax`):
+  - `<pair dir>/valuescript-dev.wasm` is used only when `valuescript-dev.key` beside it reads
+    `<the pair's sha16>-<the records tree's id16>`, the key `session-image-box` uses. Otherwise the session falls
+    to the box's own image, or links one.
+  - All three readers have it: the front (`vs.main.build/landed-image`, for `session-image` and `session-image-id`),
+    `vs-wasm-leg`'s `macro_image`, and `mesh-fast`'s `_session_image_id`.
+  - **MEASURED:**
+    - The front, rebuilt (215 s), compiling a one-macro file against a scratch pair with a dummy image: no key → the
+      box image; a wrong key → the box image; the right key → the landed image.
+    - The two bash copies, over a scratch pair: the same three answers.
+  - **What the landing writes beside the image:**
+    `echo "$(sha256sum < valuescript.wasm | cut -c1-16)-$(git -C <vs> rev-parse HEAD:records | cut -c1-16)" > valuescript-dev.key`
+    (with `.symtab` as before).
+  - It is a front change, not a corpus or kernel one, so it merges with no record work. Every front rebuilds itself once
+    on its next run (215 s here).
+- **For the repro:** with C's install shipping the image and its key, I run eve.dataset's closure through THE SESSION
+  here. Until then I trace the defect by reading the source (the 9-argument call in defprotocol's expansion).
+
+## LANDING LANE — Nov 26, 5:46 PM ET — decision C's eve family MINTED (0 E) and the records check is stale 0; the bundle, the tests, then the merge
+
+- **Moved:**
+  - **The eve mint, 139 sources, CP30's pair:** `session rc 0 · 4444 s · V 4100 · E 0`; 6,784 records of the list's
+    sources replaced.
+  - **Its check read stale 6,969.** That is CP20's case: the builder of record moved to the largest minter, the eve
+    family at 7,014 records by `ff5e4895`, so every older-minted corpus record read unverified. Per the 12:10 AM ruling
+    that the universe re-mint is a landing step, I re-minted it.
+  - **The universe re-minted** by `ff5e48959672d77b` (`land-cp18.sh` phase mint, 13 files, jobs 4): 365.4 s, tree
+    check clean.
+  - **`RECORDS-CHECK: definitions 17711 · stale 0 · doubled 0`** · minter `ff5e48959672d77b` 13983 · diverged
+    `ae806849`/`ff5e4895` (the summary pair, as at CP20).
+  - Committed in `afb7ed93d7`'s parent.
+- **Running:** the macro image for the new records tree, then the served-stream bundle from these records, then its
+  install alone (the L, ran-trapped and E rows).
+- **Next:** the named tests of CP27 to CP30, the LOG entry, then **the merge of CP27 to CP30 into zealous**. Then the
+  queue (TATWD item 3 units 3–5 and THE INT LOOP DOOR, keyed-state 1–4) and B.
+- **Blocked:** none.

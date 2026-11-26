@@ -3,6 +3,7 @@ eve.region/lock-wait-word
 ex-info
 list
 mmap/wait-i32
+vs.base.region/flock!
 vs.core/num-gt
 vs.core/num-inc
 vs.core/prog-h-def-meta!
@@ -12,4 +13,3 @@ vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
-vs.mmap/flock!

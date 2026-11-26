@@ -1,8 +1,8 @@
 == fn
 vs-pos 1 relative
 b0+11 2 4 3 4 27
-b0+17 2 -1 5 -1 33 vs.core/prog-h-vfuture-new
-b0+18 2 -3 13 -3 32 vs.core/prog-h-vfuture?
+b0+17 0 0 0 0 0
+b0+18 2 5 7 5 27 vs.core/prog-h-vfuture?
 b0+304 2 5 3 12 11
 b0+306 2 6 16 6 40 vs.core/prog-h-vfuture-slot
 b0+318 2 6 5 11 53

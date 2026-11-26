@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/run
 source vendor/eve/src/eve/bin.cljc
-span sha256:b922205a7efae110ca1723fde23c3c23550c6b8c0cf56f1441b5630000f2df2b 291
-module meta meta.wasm sha256:ce5eab71367708359e49fecd2b750ade4282cf8bf8836a5d3ca3c2dfc08add2d 896 kind=0
+span sha256:8576e42bf0fec541452a0469292b1ebb7e474c819eb1016d02030d13e19a90aa 296
+module meta meta.wasm sha256:5456ae49da88810722c641a4af1bcf939cecff0c60a3a33dc1f9e69c1e4a92d1 973 kind=0
 module fn fn.wasm sha256:4b6bfb56cd66109b6f6a6b94c2f561e8dc86518a934a7331f95b4d7a906833ca 1228 kind=1 arity=65
 leaf meta 0 "eve.bin/run"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "[host-bytes off] of binary b's run: a chunk view's own host bytes (no copy), else its bytes copied once \xe2\x80\x94 what a\x0a   writer copies the run from."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:c"
@@ -34,4 +37,4 @@ leaf fn 10 "eve.bin/->bytes"
 inline eve.bin/host-bytes?
 inline eve.flat-io/chunk-bytes
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

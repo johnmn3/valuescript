@@ -1,0 +1,9 @@
+vs-record 1
+name clo-d4e1bbdbc703504a
+source src/vs/base/net/bytes.vs
+span sha256:c6ad4266a36ef58b055e4fe176790c2088acbf7d57d948fa6de235c2c87e6bd7 153
+module clo-d4e1bbdbc703504a clo-d4e1bbdbc703504a.wasm sha256:9a6a50d4515585ff7279561fdf729d4d98de49b5dbadd09de50df9436d143101 503 kind=1 cid=clo-d4e1bbdbc703504a capc=1 argc=1 arity=66
+leaf clo-d4e1bbdbc703504a 0 "vs.base.net.bytes/at"
+leaf clo-d4e1bbdbc703504a 1 "vs.core/rt-byte"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

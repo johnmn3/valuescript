@@ -1,0 +1,7 @@
+vs-record 1
+name vs.base.region/__form0
+source src/vs/base/region.vs
+span sha256:b439709ee90d056f3dea087946ec9f31dbdf3ced57e2b41d7282237d5335e742 4500
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+layout none
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

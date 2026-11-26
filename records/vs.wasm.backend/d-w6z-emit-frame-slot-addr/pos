@@ -5,18 +5,14 @@ b0+47 2 6 3 10 131
 b0+49 2 7 13 7 88
 b0+136 2 7 62 7 82
 b0+172 2 7 27 7 87 vs.wasm.backend/d-w6-emit-host-operand-unboxed
-b0+174 2 -28 137 -28 169 vs.wasm.backend/d-w6k-emit-lo-eq
-b0+184 2 7 27 7 87 vs.wasm.backend/d-w6-emit-host-operand-unboxed
-b0+325 2 -24 88 -24 100
-b0+329 2 7 27 7 87 vs.wasm.backend/d-w6-emit-host-operand-unboxed
 b0+338 2 7 13 7 88
 b0+339 2 6 3 10 131
 b0+341 2 8 17 8 36
 b0+389 2 8 14 8 48
-b0+403 2 -4 24 -4 59
+b0+403 2 8 9 8 75 and
 b0+489 2 8 52 8 71
 b0+513 2 8 49 8 74
-b0+523 2 -4 24 -4 59
+b0+523 2 8 9 8 75 and
 b0+607 2 8 5 10 130
 b0+609 2 9 7 9 65
 b0+613 2 9 33 9 64

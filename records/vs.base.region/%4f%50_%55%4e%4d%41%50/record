@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/OP_UNMAP
+source src/vs/base/region.vs
+span sha256:85483cfbc15311215f92b3159c902b49712d402fa294741f1457851f894a6fcf 26
+module value value.wasm sha256:5fb1535dd37c0f028c581d21cb2aa3a27e71c8dc9afc0d58125f6fa6743a54a8 461 kind=2
+leaf value 0 "vs.base.region/OP_UNMAP"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

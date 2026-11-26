@@ -1,0 +1,17 @@
+vs-record 1
+name vs.base.thread/thread-shutdown
+source src/vs/base/thread.vs
+span sha256:cc6b9099d266e06d2d51e38d96593c5aa2d56a51b5fa9c02f478b01a3bd3a0f6 276
+order 1000000
+module fn fn.wasm sha256:42028d5ff03056dd79c752b1978dee85f6d28daa8dfd8537ad4cd39d54a7df35 705 kind=1 arity=64
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "vs.base.thread/pool-state"
+leaf fn 4 "lookup-value"
+leaf fn 5 "assoc"
+leaf fn 6 "\x02:closed"
+leaf fn 7 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 8 "vs.core/thread-shutdown"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

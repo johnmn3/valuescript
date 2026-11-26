@@ -3,6 +3,5 @@ vs-pos 1 relative
 b0+9 2 2 7 2 25 vs.core/prog-h-stream?
 b0+201 2 2 3 3 78
 b0+206 2 3 12 3 76 vs.core/prog-h-throwable
-b0+226 2 -18 7 -13 13
-b0+230 2 2 3 3 78
+b0+226 2 2 3 3 78
 b0+231 0 0 0 0 0

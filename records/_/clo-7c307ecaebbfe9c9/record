@@ -2,7 +2,7 @@ vs-record 1
 name clo-7c307ecaebbfe9c9
 source vendor/eve/src/eve/deftype_proto/alloc.cljc
 span sha256:ca91ef213a337ad5c00c0bb1ac1b548e5759ff199c2f5856a73db670667d89cf 12104
-module clo-7c307ecaebbfe9c9 clo-7c307ecaebbfe9c9.wasm sha256:14d13d734b841a6eaf63db7c564c4f6945d66749b23a0b969fbd8732a3cafced 6572 kind=1 cid=clo-7c307ecaebbfe9c9 capc=2 argc=0 arity=66
+module clo-7c307ecaebbfe9c9 clo-7c307ecaebbfe9c9.wasm sha256:f67c1a882b524b08522d17488decac3f9a074b3dd10e80065f72f6598685caa2 6579 kind=1 cid=clo-7c307ecaebbfe9c9 capc=2 argc=0 arity=66
 leaf clo-7c307ecaebbfe9c9 0 "vs.core/rt-scope-open-mark"
 leaf clo-7c307ecaebbfe9c9 1 "nth"
 leaf clo-7c307ecaebbfe9c9 2 "aget"
@@ -14,7 +14,7 @@ leaf clo-7c307ecaebbfe9c9 7 "identity"
 leaf clo-7c307ecaebbfe9c9 8 "\x02:min"
 leaf clo-7c307ecaebbfe9c9 9 "\x02:create?"
 leaf clo-7c307ecaebbfe9c9 10 "vs.core/rt-kvmap-own"
-leaf clo-7c307ecaebbfe9c9 11 "vs.mmap/map-file!"
+leaf clo-7c307ecaebbfe9c9 11 "vs.base.region/map-file!"
 leaf clo-7c307ecaebbfe9c9 12 "\x02:addr"
 leaf clo-7c307ecaebbfe9c9 13 "get"
 leaf clo-7c307ecaebbfe9c9 14 "vs.core/rt-win-open"
@@ -55,4 +55,4 @@ leaf clo-7c307ecaebbfe9c9 48 "=="
 leaf clo-7c307ecaebbfe9c9 49 "mmap/add-i32!"
 leaf clo-7c307ecaebbfe9c9 50 "eve.mem/-add-i32!"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

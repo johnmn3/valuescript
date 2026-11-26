@@ -1,0 +1,9 @@
+vs-record 1
+name clo-c4bd6875253fc2db
+source src/vs/base/region.vs
+span sha256:d8d1bafc1deb2c2bd05d54f52e605b7b899156842cb35482534ffb9017cdce32 270
+module clo-c4bd6875253fc2db clo-c4bd6875253fc2db.wasm sha256:624a41e9d8bf5c22b6eaa0a4df1814d29498e357eba61346af3ec7b0c4311edb 657 kind=1 cid=clo-c4bd6875253fc2db capc=2 argc=0 arity=66
+leaf clo-c4bd6875253fc2db 0 "mmap/bytes!"
+leaf clo-c4bd6875253fc2db 1 "mmap/store-i32!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

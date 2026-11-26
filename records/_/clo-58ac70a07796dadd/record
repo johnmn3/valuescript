@@ -1,0 +1,33 @@
+vs-record 1
+name clo-58ac70a07796dadd
+source vendor/eve/src/eve/set.cljc
+span sha256:5af8c4ea1c277154a6731156d6b76f6b60c1b7f5a0ba8ffffc921e7fb72cd14d 1785
+module clo-58ac70a07796dadd clo-58ac70a07796dadd.wasm sha256:a3109541b8319130ef9c986ab76be9ff1715e3d1b66ecf6fafbf5bfe3b49de1e 23905 kind=1 cid=clo-58ac70a07796dadd capc=1 argc=2 arity=67
+leaf clo-58ac70a07796dadd 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-58ac70a07796dadd 1 "lookup-value"
+leaf clo-58ac70a07796dadd 2 "vs.core/num-not-equals"
+leaf clo-58ac70a07796dadd 3 "number?"
+leaf clo-58ac70a07796dadd 4 "eve.slab-io/domains"
+leaf clo-58ac70a07796dadd 5 "deref"
+leaf clo-58ac70a07796dadd 6 "vs.core/rt-lng-bits"
+leaf clo-58ac70a07796dadd 7 "vs.core/num-add"
+leaf clo-58ac70a07796dadd 8 "mmap/i32"
+leaf clo-58ac70a07796dadd 9 "nth"
+leaf clo-58ac70a07796dadd 10 "eve.deftype-proto.alloc/ctx-free!"
+leaf clo-58ac70a07796dadd 11 "eve.deftype-proto.alloc/-sio-free!"
+leaf clo-58ac70a07796dadd 12 "vs.core/num-mul"
+leaf clo-58ac70a07796dadd 13 "mmap/u8"
+leaf clo-58ac70a07796dadd 14 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-58ac70a07796dadd 15 "eve.set/NODE_TYPE_BITMAP"
+leaf clo-58ac70a07796dadd 16 "=="
+leaf clo-58ac70a07796dadd 17 "vs.core/num-bnot"
+leaf clo-58ac70a07796dadd 18 "mmap/load-i32"
+leaf clo-58ac70a07796dadd 19 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-58ac70a07796dadd 20 "vs.core/num-sub"
+leaf clo-58ac70a07796dadd 21 "eve.set/NODE_HEADER_SIZE"
+leaf clo-58ac70a07796dadd 22 "vs.core/num-dec"
+leaf clo-58ac70a07796dadd 23 "vs.core/num-ulong"
+leaf clo-58ac70a07796dadd 24 "clo-58ac70a07796dadd"
+leaf clo-58ac70a07796dadd 25 "vs.core/num-inc"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,25 @@
+vs-record 1
+name java.io.BufferedReader/-of-text
+source src/java/io/BufferedReader.vs
+span sha256:c080227d8912bab9d003d958ee675aaa8b19ae0bc0ff91e97080268e2b8679c0 417
+order 1000000
+module fn fn.wasm sha256:85882f805c1c6dfe446f8145f6d5b63e8e54527c7a9ab416f8398ebfcc3c91d7 1077 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.IllegalArgumentException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "Buffer size <= 0"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "\x0d"
+leaf fn 8 "clojure.string/includes?"
+leaf fn 9 "java.io.BufferedReader"
+leaf fn 10 "java.io.StringReader"
+leaf fn 11 "vs.interop/construct"
+leaf fn 12 "\x02:st"
+leaf fn 13 "vs.core/rt-stream-new"
+leaf fn 14 "vs.core/rt-stream-set!"
+leaf fn 15 "atom"
+leaf fn 16 "assoc"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

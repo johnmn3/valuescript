@@ -1,9 +1,9 @@
 vs-record 1
 name eve.crypto/aes256-gcm-seal
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
-span sha256:08c25106465e8ea933dbd4e4812f71f00c540d7319a0463d51920dd8265480c7 97
-module meta meta.wasm sha256:950b0589c8df92fe2bc482498a6df087d93f0c8dd353c86fe0df64d80f68314f 857 kind=0
-module fn fn.wasm sha256:91baca3b7c5af72a2f288a8ab03e7f122cbb118b78a546c7cf17ac0b63ab9ffd 640 kind=1 arity=68
+span sha256:3a64675fe9cf3d7452a6d1f486eade380805a270b90171761f12991a6d4efc18 213
+module meta meta.wasm sha256:dadf809cfe7b5a052d07a74827c94791ac631249a368072713b143af7a8ddee4 919 kind=0
+module fn fn.wasm sha256:f9ff919b2d0e53ea942f1eec13fc7ef5a0eb5720ec6379e944e12c646d20f97e 3188 kind=1 arity=68
 leaf meta 0 "eve.crypto/aes256-gcm-seal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -13,7 +13,7 @@ leaf meta 5 "\x02:name"
 leaf meta 6 "\x01aes256-gcm-seal"
 leaf meta 7 "vs.core/rt-kvmap-own"
 leaf meta 8 "\x02:doc"
-leaf meta 9 "AES-256-GCM (portable)"
+leaf meta 9 "AES-256-GCM (SP 800-38D, 96-bit iv): ciphertext \xe2\x80\x96 16-byte tag \xe2\x80\x94 the kernel's row"
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01key"
 leaf meta 12 "\x01iv"
@@ -23,9 +23,23 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.net.aes/aes256-ctr"
-leaf fn 1 "make-fn-value"
-leaf fn 2 "eve.net.gcm/seal"
-inline eve.net.portable-crypto/aes256-gcm-seal
+leaf fn 0 "vec"
+leaf fn 1 "vector?"
+leaf fn 2 "count"
+leaf fn 3 "number-zero?"
+leaf fn 4 ""
+leaf fn 5 "vs.base.net.bytes/-table"
+leaf fn 6 "vs.core/rt-strleaf"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/rt-strput"
+leaf fn 9 "vs.core/rt-strleaf-done"
+leaf fn 10 "vs.core/rt-crypto-aead-seal"
+leaf fn 11 "vs.base.net.bytes/len"
+leaf fn 12 "transient"
+leaf fn 13 "vs.base.net.bytes/at"
+leaf fn 14 "conj!"
+leaf fn 15 "persistent!"
+inline eve.crypto/run
+inline vs.base.net.bytes/ints
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

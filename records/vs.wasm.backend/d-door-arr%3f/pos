@@ -4,8 +4,6 @@ b0+11 2 4 35 4 45 vs.wasm.backend/cx-mb
 b0+21 2 4 46 4 66
 b0+57 2 4 18 4 67
 b0+61 2 4 12 4 68 vs.wasm.backend/lsym
-b0+63 2 -2 59 -2 146
-b0+71 2 4 12 4 68 vs.wasm.backend/lsym
 b0+79 2 4 3 9 22
 b0+81 2 4 72 4 92
 b0+117 2 4 3 9 22

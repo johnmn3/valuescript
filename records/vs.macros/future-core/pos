@@ -4,13 +4,13 @@ b0+23 2 2 16 2 48
 b0+29 2 2 7 2 51 vs.macros/-val-eq
 b0+413 2 2 3 7 53
 b0+428 2 4 13 4 35 vs.macros/-sym
-b0+438 2 -4 36 -4 43 vs.macros/-list2
+b0+438 2 4 5 7 52 vs.macros/-list2
 b0+440 2 5 15 5 26 vs.macros/-sym
 b0+450 2 5 7 7 51 vs.macros/-list3
-b0+452 2 -6 7 -3 54 vs.macros/-vec0
+b0+452 2 6 34 6 41 vs.macros/-vec0
 b0+829 2 5 7 7 51 vs.macros/-list3
-b0+831 2 -5 17 -5 28 vs.macros/-sym
+b0+831 2 7 34 7 50
 b0+837 2 5 7 7 51 vs.macros/-list3
-b0+1234 2 -4 36 -4 43 vs.macros/-list2
+b0+1234 2 4 5 7 52 vs.macros/-list2
 b0+1625 2 2 3 7 53
 b0+1626 0 0 0 0 0

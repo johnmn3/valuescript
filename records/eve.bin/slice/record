@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/slice
 source vendor/eve/src/eve/bin.cljc
-span sha256:0112f6f46f1726b5260c0e0c118a179bfe799025d70e524eb3034dfa5e91bb73 439
-module meta meta.wasm sha256:1628db5b90761304a14aed9a6622343db39c3842375b0146d59aadf8153ea696 893 kind=0
+span sha256:5a4f26fd3fe225fbb6cdf053cf88d66742342125780a1163838407e4ceb6cff8 449
+module meta meta.wasm sha256:e17c6632cb3de73fd6d7d30b64a5e6c8060647ecf33353bf33c344428a1f34af 1009 kind=0
 module fn fn.wasm sha256:c8ea75c87a93efc49c84acc95eb58573960243cde22b7bb19fe06708f444a411 685 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:6919518813c441852222958d50fb4aa1baf6ecd52a47dfd128c23b861ad55c7f 4161 kind=1 arity=67
 leaf meta 0 "eve.bin/slice"
@@ -17,12 +17,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The binary of bytes [from, to) of b \xe2\x80\x94 another view of the same bytes, no copy."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "\x01from"
-leaf meta 13 "\x01to"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01from"
+leaf meta 17 "\x01to"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:n"
@@ -59,4 +62,4 @@ leaf fn.1 27 "vs.core/rt-struct-set-mut"
 inline eve.bin/Bin--vs-new
 inline eve.encoding/throw-index-out-of-bounds
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

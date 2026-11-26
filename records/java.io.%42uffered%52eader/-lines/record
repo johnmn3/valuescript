@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.BufferedReader/-lines
+source src/java/io/BufferedReader.vs
+span sha256:5232a8212682f5e90ca2c938ff54ebaf15dc0f8171806ce3106134353afe610c 189
+order 1000000
+module fn fn.wasm sha256:7aeb686e3daa72b346b098943cb947ee2b5b7b48f755a0916616ab542ab05663 541 kind=1 arity=65
+leaf fn 0 "clo-0c2e116eeb27ad1d"
+leaf fn 1 "lazy-seq*"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

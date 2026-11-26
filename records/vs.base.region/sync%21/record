@@ -1,0 +1,22 @@
+vs-record 1
+name vs.base.region/sync!
+source src/vs/base/region.vs
+span sha256:60b3c46ff542426f8ca1c24d112da5cbb3266e36abc058dc4b4a29d491f15dbd 521
+order 1000000
+module fn fn.wasm sha256:b59e8aed9ec9eda56dedae8816388c9fe18db2514c4c849c0becd57e7fdc12e7 1136 kind=1 arity=66
+leaf fn 0 "vs.base.region/OP_SYNC"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.base.region/request!"
+leaf fn 3 "number?"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.mmap: "
+leaf fn 6 "cannot sync "
+leaf fn 7 ": errno "
+leaf fn 8 "str"
+leaf fn 9 "\x02:errno"
+leaf fn 10 "\x02:path"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

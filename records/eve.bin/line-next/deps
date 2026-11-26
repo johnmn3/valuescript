@@ -1,0 +1,16 @@
+==
+clojure.core/list
+clojure.core/merge
+clojure.core/with-meta
+eve.bin/u8-at
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-long
+vs.core/num-lt
+vs.core/num-ulong
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/and-core
+vs.macros/defn-core

@@ -7,8 +7,6 @@ b0+372 2 3 5 7 14
 b0+393 2 4 11 4 23
 b0+398 2 4 7 7 13
 b0+400 2 5 27 5 57 vs.core/prog-h-line-skip
-b0+622 2 -63 37 -63 68 vs.core/line-range-line
-b0+1118 2 5 27 5 57 vs.core/prog-h-line-skip
 b0+1154 2 5 9 6 77
 b0+1331 2 6 20 6 75
 b0+1333 2 6 34 6 74
@@ -26,8 +24,6 @@ b0+1823 2 3 5 7 14
 b0+1844 2 4 11 4 23
 b0+1849 2 4 7 7 13
 b0+1851 2 5 27 5 57 vs.core/prog-h-line-skip
-b0+2419 2 -63 37 -63 68 vs.core/line-range-line
-b0+2915 2 5 27 5 57 vs.core/prog-h-line-skip
 b0+2951 2 5 9 6 77
 b0+3128 2 6 20 6 75
 b0+3130 2 6 34 6 74

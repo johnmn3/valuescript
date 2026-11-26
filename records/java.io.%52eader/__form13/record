@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.Reader/__form13
+source src/java/io/Reader.vs
+span sha256:405fcec272df1d691f584b9be7125ad17385a3a6c8e6231a92c11b685e90e8ed 68
+module meta meta.wasm sha256:2aef27cea7045ac37dc2eb15c97b89eae76a87e44c7f587fbecddcae0938897b 542 kind=0
+leaf meta 0 "java.lang.Readable"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

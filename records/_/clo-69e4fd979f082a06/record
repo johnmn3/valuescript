@@ -6,4 +6,4 @@ module clo-69e4fd979f082a06 clo-69e4fd979f082a06.wasm sha256:22bdbab1848afd752aa
 leaf clo-69e4fd979f082a06 0 "str"
 leaf clo-69e4fd979f082a06 1 "vs.core/num-mod"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

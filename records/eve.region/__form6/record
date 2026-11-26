@@ -3,15 +3,15 @@ name eve.region/__form6
 source vendor/eve/adapters/region/vs/src/eve/region.vs
 span sha256:f2ed57f4d49c532bc7617930f334efdabe2474e4738e8aff4175616c636ec9b5 425
 module meta meta.wasm sha256:053ba05edfb7127192c31034a7855443f762e2dbb969974edf63857de7e19482 518 kind=0
-module meta.1 meta.1.wasm sha256:a730ab433489dc3c7541b6cab346258d1623002dfd99d6760157c7e98c31831c 831 kind=0
-module meta.2 meta.2.wasm sha256:cfba2c39ef7791a73119788ed1e87a198519cc91adf21ec8da42a98e8249bfd5 837 kind=0
+module meta.1 meta.1.wasm sha256:05d5a16aa8008c8b704f31db3ac5a4ed38f0d5b78f0eca31db05e635fa8ca74d 831 kind=0
+module meta.2 meta.2.wasm sha256:df2e3aa9da84d8f754a29c377162b0df64a8f6a1e4d128a1da46628704370d6a 837 kind=0
 leaf meta 0 "eve.mem/ISyncableRegion"
 leaf meta 1 "lookup-value"
 leaf meta 2 "number"
 leaf meta 3 "vs.core/prog-h-proto-type!"
 leaf meta.1 0 "number"
 leaf meta.1 1 "identity"
-leaf meta.1 2 "clo-ca7329159feb168e"
+leaf meta.1 2 "clo-270778e12361d1b7"
 leaf meta.1 3 "vs.core/rt-win-open"
 leaf meta.1 4 "vs.core/rt-win-q1"
 leaf meta.1 5 "vs.core/rt-win-q2"
@@ -23,7 +23,7 @@ leaf meta.1 10 "-sync!"
 leaf meta.1 11 "vs.core/prog-h-ptab-put!"
 leaf meta.2 0 "number"
 leaf meta.2 1 "identity"
-leaf meta.2 2 "clo-f7e72a9247e61262"
+leaf meta.2 2 "clo-58c5ddaa45c2183b"
 leaf meta.2 3 "vs.core/rt-win-open"
 leaf meta.2 4 "vs.core/rt-win-q1"
 leaf meta.2 5 "vs.core/rt-win-q2"
@@ -33,6 +33,6 @@ leaf meta.2 8 "clo-ef8c28ca4b24b83d"
 leaf meta.2 9 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.2 10 "-sync-range!"
 leaf meta.2 11 "vs.core/prog-h-ptab-put!"
-inline vs.mmap/sync!
+inline vs.base.region/sync!
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

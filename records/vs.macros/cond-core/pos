@@ -3,8 +3,6 @@ vs-pos 1 relative
 b0+11 2 2 11 2 46
 b0+17 2 2 3 7 36
 b0+19 2 3 9 3 22 vs.macros/-val-eq
-b0+111 2 -6 37 -6 67 vs.macros/-val-eq
-b0+115 2 3 9 3 22 vs.macros/-val-eq
 b0+401 2 3 5 7 35
 b0+408 2 5 16 5 26
 b0+414 2 5 11 5 27

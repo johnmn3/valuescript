@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/own
 source vendor/eve/src/eve/bin.cljc
-span sha256:6698f51a03039540b618a532ae8c94ddeaef9bb6914e0320782b587388249468 189
-module meta meta.wasm sha256:c59d5ccc6ffe7d46c8a5fbbb83d1e4b504231292a7dbad406922c6f8f9300088 855 kind=0
+span sha256:2934a99e7d5f8e7a8d0c8c53f5faf4f03e546ded12e3b14849e1688832c86328 194
+module meta meta.wasm sha256:fe4c7945285317be233ad4044b2a36a8e4f75093cdc3079a476af71d57f97853 932 kind=0
 module fn fn.wasm sha256:68b7e66a23a42ee3fbe9ce8d14ac681d3a4e74f5e277f8fe6efe62a1416cac15 1517 kind=1 arity=65
 leaf meta 0 "eve.bin/own"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,10 +16,13 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "b as a value that outlives every read: a chunk view is itself; a view of a domain's block is copied once."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
+leaf meta 14 "zipmap"
+leaf meta 15 "with-meta"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/prog-h-vs-type"
 leaf fn 1 "eve.bin/Bin"
 leaf fn 2 "lookup-value"
@@ -39,4 +42,4 @@ leaf fn 15 "vs.core/rt-struct-set-mut"
 inline eve.bin/slab-view?
 inline eve.bin/view-bytes
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

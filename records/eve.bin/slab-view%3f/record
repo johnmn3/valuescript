@@ -1,7 +1,7 @@
 vs-record 1
 name eve.bin/slab-view?
 source vendor/eve/src/eve/bin.cljc
-span sha256:9fba932500e596092774dc5f0fbc47fdd64c3ff4694e78f425e207e15e9b3f71 117
+span sha256:27d55157311c3d72c9d03ec29970fb175bd9b71751ef70d85088da0c403c746d 122
 module meta meta.wasm sha256:82c30c2a59a769b4ac777b44e46447825d7c4572c9c795c3fef3e9f6d52cfc77 817 kind=0
 module fn fn.wasm sha256:9cae43d4bb8b69d625721fa64dbf931fe05ac20c626832823b971ba0a119eeca 932 kind=1 arity=65
 leaf meta 0 "eve.bin/slab-view?"
@@ -31,4 +31,4 @@ leaf fn 7 "\x02:c"
 leaf fn 8 "vs.core/rt-field"
 inline eve.bin/bin?
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

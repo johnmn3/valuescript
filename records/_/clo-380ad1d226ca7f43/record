@@ -12,4 +12,4 @@ leaf clo-380ad1d226ca7f43 5 "eve.deftype-proto.alloc/node-i32"
 leaf clo-380ad1d226ca7f43 6 "clo-ec0eea02a6ca5a1a"
 leaf clo-380ad1d226ca7f43 7 "eve.digest/root-hash"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,0 +1,11 @@
+vs-record 1
+name vs.base.thread/thread-pool-config
+source src/vs/base/thread.vs
+span sha256:b469b041a17cf8db5318e94b4523910249649e13ce67e1581d34e607934b9f12 41
+order 1000000
+module fn fn.wasm sha256:cc38c5118e232718133b89a070391c1597aa9d7b797c43ef365123064216f1c3 468 kind=1 arity=64
+leaf fn 0 "vs.base.thread/pool-config"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

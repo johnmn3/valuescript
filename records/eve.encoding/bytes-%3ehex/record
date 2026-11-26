@@ -1,13 +1,37 @@
 vs-record 1
 name eve.encoding/bytes->hex
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
-span sha256:ff38558e8ad77404f2ac88dc96b51eb20347c5bb38538eb7b5baa5dff4da137a 20
-module value value.wasm sha256:c1e9f246c3aaea46c5d47e08a08187f6abf991acbd67bac7dc447e196db82ded 475 kind=2
-module meta meta.wasm sha256:672845b3b485baceb962f73c5c77507a91409098c8710a330aaa08bded118eed 488 kind=0
-leaf value 0 "eve.encoding/bytes->hex"
-leaf value 1 "vs.core/rt-def-set!"
+span sha256:44df5ecd4431a668acb2f1e61a73dfd5b0170855f3aa984e1f75bbc2970a479d 195
+module meta meta.wasm sha256:3ab6e08009bd2649488e33f33a3269f5f530f43ecfcf49709e01899fc15c03e2 721 kind=0
+module fn fn.wasm sha256:e67d11f9f27a9f9ea540171aad7e444c518ef2dabab27f27426c3af673094908 1537 kind=1 arity=65
 leaf meta 0 "eve.encoding/bytes->hex"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "vs.core/prog-h-def-var!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.encoding"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bytes->hex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+leaf fn 0 "alength"
+leaf fn 1 "transient"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-inc"
+leaf fn 6 "eve.encoding/HEX2"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/num-double"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "nth"
+leaf fn 12 "conj!"
+leaf fn 13 "str"
+leaf fn 14 "persistent!"
+leaf fn 15 "apply"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

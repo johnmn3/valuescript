@@ -4,9 +4,7 @@ b0+11 2 2 30 2 50 vs.analyzer/wit-token
 b0+105 2 2 14 2 51 vs.analyzer/wit-token-text
 b0+139 2 2 3 6 78
 b0+141 2 3 14 3 85
-b0+143 2 -3 33 -3 53 vs.analyzer/wit-token
-b0+149 2 -19 37 -19 57 vs.analyzer/wit-token-text
-b0+153 2 -3 33 -3 53 vs.analyzer/wit-token
+b0+143 2 3 31 3 68
 b0+159 2 3 14 3 85
 b0+169 2 2 3 6 78
 b0+171 2 4 12 4 42

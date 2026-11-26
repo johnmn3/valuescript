@@ -7,6 +7,7 @@ mmap/i32!
 mmap/load-i32
 mmap/wait-i32
 not
+vs.base.thread/worker-id
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-inc
@@ -19,4 +20,3 @@ vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-not-core
-vs.thread/worker-id

@@ -1,9 +1,9 @@
 clojure.core/merge
 eve.thread-host/mesh?
 list
+vs.base.thread/mesh-pool-size
 vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
 vs.core/rt-ns-of
 vs.core/rt-var-of-fn
 vs.macros/defn-core
-vs.thread/mesh-pool-size

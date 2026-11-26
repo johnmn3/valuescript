@@ -1,0 +1,27 @@
+vs-record 1
+name vs.base.region/page-window!
+source src/vs/base/region.vs
+span sha256:d6e625847d4bf4d7836604737b656eeb199c191fd6b3f522241d0a8d2bcd2cfa 461
+order 1000000
+module fn fn.wasm sha256:35dced2975c9ad04b76d000f1b4f3e8a28818b44c1aa866b274a56109c3564b0 763 kind=1 arity=64
+module fn.1 fn.1.wasm sha256:2df071d75cdf432f0ad24e6f4abda61b692f7090eaca608b7ac484662c113f2c 1423 kind=1 arity=65
+leaf fn 0 "VS_EVE_WINDOW_MB"
+leaf fn 1 "System/getenv"
+leaf fn 2 "parse-long"
+leaf fn 3 "vs.base.region/page-window!"
+leaf fn.1 0 "vs.base.region/REGION"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "vs.base.region/WASM_PAGE"
+leaf fn.1 3 "quot"
+leaf fn.1 4 "mmap/reserve!"
+leaf fn.1 5 "vs.mmap: no room for a window"
+leaf fn.1 6 "\x02:bytes"
+leaf fn.1 7 "vs.core/rt-kvmap-own"
+leaf fn.1 8 "ex-info"
+leaf fn.1 9 "throw-error"
+leaf fn.1 10 "identity"
+leaf fn.1 11 "clo-1f8448d621690260"
+leaf fn.1 12 "range"
+leaf fn.1 13 "mapv"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

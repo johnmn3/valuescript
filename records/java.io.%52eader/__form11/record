@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.Reader/__form11
+source src/java/io/Reader.vs
+span sha256:77cefe10d7818feaff0cd28c1400a14cab64d4b3969bdd13d077c4eba0fb86fd 73
+module meta meta.wasm sha256:c2d1d7a26f026f61de3c7ec205a6de5e99203453bc766040ee881e59ca4fbbee 547 kind=0
+leaf meta 0 "java.lang.AutoCloseable"
+leaf meta 1 "\x02:super"
+leaf meta 2 "\x02:interfaces"
+leaf meta 3 "zipmap"
+leaf meta 4 "vs.interop/register-class!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
