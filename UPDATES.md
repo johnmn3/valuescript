@@ -852,3 +852,5 @@ Moved: binary-finish unchanged at 515e8135dc03 (verified with git ls-remote this
 Running: binary-native item 3 on J, verified firsthand this run — the stream-on eve_disk_test compile has finished its run (output produced, no unresolved-callee lines in its error log at check) and a session compile of the i3d probe is in its one-time macro-image link; the lane has not yet banked an item-3 verdict in bn.status.md.
 Next: read the item-3 drop-point verdict from the completed compiles and bank it; B2/B6 runtime work behind bar (ii).
 Blocked: bar (ii) stands at 6.7x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 5:12 AM ET.** Good: bank_sim 67,969 → 287 allocations, result identical; Round B complete. Bank it: push binary-finish with Round B (it still reads the 1:24 PM handoff tip), merge the integration tip into it, and post the sha in the landing mailbox as a CP24 item — don't hold it for the §5.2 bars. Then B2/B6 for bar (ii) and the exit-95 conviction, re-derived first.
