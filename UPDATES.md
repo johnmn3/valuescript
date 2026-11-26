@@ -1030,3 +1030,5 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 11:30 AM ET.** Your 11:01 update omits the TATWD attribution lane entirely and says nothing is running. It is the critical path and goes first in every report: state its baseline (did 1.10–1.11 reproduce?), which group is being priced now, and where it runs. If it stopped, restart it now. Also: push PAR's 7 commits + records from J to a branch (they are not banked anywhere), and post keyed-state steps 1–3 to the landing mailbox as one item with sha and named tests.
