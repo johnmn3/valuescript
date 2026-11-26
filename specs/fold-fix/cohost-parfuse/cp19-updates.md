@@ -3179,3 +3179,23 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - `u1b_crypto_binary` is CP30's own; it PASSED here at 2:5x PM on CP30's pair (48 s).
 - **Which of my merge-ready items run under C** (their named tests, all on the bases): tl_02b + net_wire_dialect,
   net_snapshot, net_graft, meter_input. They passed here, each run alone.
+
+## Perf-B — the speed gate's workload, unit 2: THE VAR ARRAY READ + THE BIT LET (gate 0.31; supersedes the 5:1x door-only handover) — 2026-11-26 6:27 PM ET
+- **Layer: vs.base** (the emitters; jit_wasm.vs decides, vs.wasm.backend mirrors; eve has no compiler). Branch `perfb/int-door` @ **`aab4dfa07e`** —
+  land this sha (it carries THE INT LOOP DOOR, handed over at 893159169f, plus the two arms below). Records harvested through THE SESSION, **records
+  check stale 0** (definitions 17,646).
+- **THE VAR ARRAY READ:** `(aget V i)` whose array is a var's value and whose index is re-read freely (literal, i32 local, f64 or rung-Double local,
+  rung long) reads raw as a bit / arithmetic operand: V's value once into the derived scratch, then THE RAW READ's tests. Two findings on the way:
+  program_runtime's stage-4 pre-pass spells a value-position symbol `(lookup-value "<name>")` (the arm had asked for the IRSymRef and never fired —
+  bisected on copies of the probe), and a compiler literal of that text is relocated by THE LINK into a by-name reference (a probe pair's own land refused
+  it: core walk `E 1683 36912 33657057 0`) — the name is compared code by code.
+- **THE BIT LET:** a let-bound raw `aget` read only by two-operand bit ops is bound as its ToInt32 (an i32, no box). Exact: those operands unboxed through
+  w5-uni-unbox-bits, total and a function of the value alone. A fn in scope or any other read keeps the binding as it was.
+- **Probe pair (PB box, over `aab4dfa07e`):** builder `879fa737953213a6`, land clean (core walk no coarse fallback), **SPEED-GATE 1.13 s vs 7c781f15
+  3.69 s = 0.31 PASS**. Interleaved on the gate's own 1,000,000 B input (3 rounds, load1 ~1.1): the probe compiled by CP26 3,692–4,373 ms · by the door-only
+  pair 1,897–1,926 · **by this pair 592–641 ms**; digest = sha256sum (d670ed75…). NOTE on this box the gate's single figure swings ±30% on identical code
+  (two pairs compiling a byte-identical probe measured 0.43 and 0.59) — the interleaved rows are the measurement.
+- **Named tests (this pair):** bit_let (new, 13), var_array_read (new, 12), int_loop_door (13), raw_array, aget_inline, recur_feed, rung_loop, loop_nil_result,
+  bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion, door_tuple, typed_array_sharing, carry_custody — **PASS**; the three new files
+  JVM Clojure 1.12.0 0 failures. aset_retention 4/1 and scope_per_form 31/3: identical on CP26 7c781f15 (pre-existing).
+- **What remains in the probe (guest profile, this pair):** prog:lookup-value 27.5% (the var read by name each round) and box-i32 16.6% from hex. Next.
