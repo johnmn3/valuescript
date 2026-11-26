@@ -1,5 +1,6 @@
-(ns vs.eve-disk
-  "vs.eve-disk — a ValueScript participant in eve's cross-process disk atoms (github.com/SeniorCareMarket/eve,
+(ns vs.base.atom
+  "vs.base.atom (was vs.eve-disk; the base: a program names vs.atom, the facade over eve.atom that keeps these names —
+   John's layering, INSPECT-SIMULATOR-PLAN U1 L2) — a ValueScript participant in eve's cross-process disk atoms (github.com/SeniorCareMarket/eve,
    src/eve/atom.cljc): the files {base}.root .rmap .slab0-.slab5 (+ .slabN.bm, .slabN.desc-count/-flags/-pointer) .slab6 that eve's JVM, Babashka and
    Node runtimes map and CAS. Everything here is the eve protocol written byte for byte against the mapped pages
    (vs.mmap): the .root worker registry and epochs, the per-class bitmap allocator with lazy growth, the coalescing

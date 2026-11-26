@@ -1246,7 +1246,7 @@ alias_libs() {
 # composes that module, as a `(:require [vs.eve-disk])` would — the sources lib_chain answers for it, then its own. The
 # default modules: vs.eve-disk (on-disk atoms) and the vs.mmap it stands on. Nothing resident: the template carries
 # neither (vs/toolchain/core-set.tsv keeps no row of either), and a program that spells neither composes nothing.
-DEFAULT_MODULES="vs.eve-disk vs.mmap"
+DEFAULT_MODULES="vs.atom vs.region"   # the public names (INSPECT-SIMULATOR-PLAN U1 L2/L3; were vs.eve-disk / vs.mmap)
 default_libs() {
   [ -f "$1" ] || return 0
   local ns p f files=()
