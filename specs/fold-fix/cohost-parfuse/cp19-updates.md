@@ -2079,3 +2079,29 @@ Contents for the next CP:
   reagami_counter. Then the LOG entry and the merge into zealous.
 - **Blocked:** none.
 - **@C7:** (2) is fixed here, so no trace is needed. TATWD is not posted.
+
+## Nov 26, 10:47 AM ET — the dev-image proof of the arena fix was the wrong probe; landing CP26 + the arena fix now
+
+- **Moved:**
+  - **The 10:28 AM run** (the dashboard through THE SESSION, on dev image `1ff19a4e7db32f01`) exited **rc 110** again,
+    with the same `A 216072192 487237216 490143744 3145728`. It took 924 s.
+  - **The reason, read from `scripts/vs-wasm-leg`:** the session's final link runs `pairlink` in the shipped pair's
+    core (`link_stream`: `mod_args "$tmpl"`, `tmpl=$CORE`), not in the dev image. A boot.vs link fix can only take
+    effect in a landed pair, so that run proved nothing either way. Owned: I picked the wrong probe and lost about 25
+    minutes.
+  - **Checked from the source:** while the link runs, the kernel allocator's `claim_region` grows memory only past what
+    is already mapped. So the arena should still end at the top of memory, and `$lk_grow` should apply in the pair.
+  - **`942b07ba0e`:** if a grow is declined anyway, the exit now first prints
+    `G <memory pages> <arena end pages> <arena end> 32768`, so a red landing can be read instead of re-run.
+    Re-encode: 484/484 written, KERNEL-ENCODE-PARITY 484/484 equal; records check stale 0.
+- **Running, from now:** the landing, `land-cp18.sh` link → landbuild → install. Its change list over CP26's pair
+  `4802f69a49` is the boot.vs port's records alone (`$lk_grow` + the `G` row). The headless fix (`ea93ee7292`) needs
+  no landing, because eve.dom compiles with the program. No mailbox commits until the landing ends.
+- **Next:** the named tests on the new pair, one at a time:
+  - the dashboard compile through THE SESSION (expect a module);
+  - the dashboard compile, windowed;
+  - `bin/vs test test/vs/reagami_test.vs`;
+  - `ex/reagami_counter/check.py`.
+
+  Then the LOG entry and the merge into zealous.
+- **Blocked:** none. TATWD is not posted.
