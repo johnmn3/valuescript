@@ -592,13 +592,14 @@
     (cu/dsl-list2 'wasm/i32-trunc-f64-s (cu/pair-form (d-emit-as cx node env 0x7c)))
     (cu/pair-form (d-emit-as cx node env 0x7f))))
 
-(declare d-emit-raw-read d-emit-raw-read-var d-emit-num-f64-host)
+(declare d-emit-raw-read d-emit-raw-read-var d-emit-charcode-operand d-emit-num-f64-host)
 (defn d-emit-num-f64
   "w5-emit-num-f64: a numeric operand at f64 — a host offset read box-kind-aware (FLOAT box f64@+16, INT box
    i32@+16 converted), through the derived scratch when the operand is not idempotent to re-read"
   [cx a env]
   (cond (jw/w5-raw-read? (cx-mb cx) a env) (d-emit-raw-read cx a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
         (jw/w5-raw-read-var? (cx-mb cx) a env) (d-emit-raw-read-var cx a env 1)   ;; THE VAR ARRAY READ
+        (jw/w5-charcode-operand? (cx-mb cx) a env) (d-emit-charcode-operand cx a env 1)   ;; THE CHAR CODE OPERAND
         :else (d-emit-num-f64-host cx a env)))
 (defn d-emit-num-f64-host
   "w5-emit-num-f64-host"
@@ -1472,6 +1473,30 @@
         tail (dcall-form cx (cu/dsl-list2 t (cu/pair-form (d-emit-as-boxed cx ix env host-type))) (jw/-wcoff node) (jw/wu-fi-d2))
         slow (if (= want 0) (unbox-int-form cx tail true) (unbox-f64-form cx tail))]
     (cu/dsl-list3 'wasm/do set-a (cu/dsl-list6 'wasm/if :- rt ok fast slow))))
+
+(defn d-emit-charcode-operand
+  "w5-emit-charcode-operand: THE CHAR CODE OPERAND -> the raw number's form (want 0 an i32, a bit operand; 1 an f64)"
+  [cx node env want]
+  (let [mb (cx-mb cx) ix (jw/interop-arg node 0) t (lsym (jw/w5-mmap-scratch mb)) nb (lsym (jw/numbox-scratch mb))
+        noff (jw/-w6noff node) rt (if (= want 0) :i32 :f64)
+        set-ix (cu/dsl-list3 'wasm/set! nb (d-emit-num-f64 cx ix env))
+        set-t (cu/dsl-list3 'wasm/set! t (d-host-operand cx (jw/ir-interop-target node) env))
+        ixi (cu/dsl-list2 'wasm/i32-trunc-sat-f64-s nb)
+        ok (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u t (int-form 65536)) 0
+                         (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/>=u t (slab-end)) 0
+                                       (cu/dsl-list3 'wasm/bit-and
+                                                     (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load t) -1684234958)
+                                                     (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/f64-convert-i32 ixi) nb))))
+        inr (cu/dsl-list3 'wasm/bit-and
+                          (cu/dsl-list3 'wasm/>= nb (cu/dsl-list2 'wasm/f64-const "0"))
+                          (cu/dsl-list3 'wasm/< nb (cu/dsl-list2 'wasm/f64-convert-i32-u (cu/dsl-list4 'wasm/i32-load t :offset 16))))
+        byte (cu/dsl-list4 'wasm/i32-load8-u (cu/dsl-list3 'wasm/+ t ixi) :offset 24)
+        fast (cu/dsl-list6 'wasm/if :- rt inr
+                           (if (= want 0) byte (cu/dsl-list2 'wasm/f64-convert-i32-u byte))
+                           (if (= want 0) -1 (cu/dsl-list2 'wasm/f64-const "-1")))
+        call (call-fi cx (jw/wh-fi-ic1) (cu/dsl-list3 t noff (d-coerce cx nb 0x7c host-type)))
+        slow (if (= want 0) (unbox-int-form cx call true) (unbox-f64-form cx call))]
+    (cu/dsl-list4 'wasm/do set-ix set-t (cu/dsl-list6 'wasm/if :- rt ok fast slow))))
 
 (defn d-emit-bit-let-init
   "w5-emit-bit-let-init: THE BIT LET's init — THE RAW READ's or THE VAR ARRAY READ's ToInt32 form"
@@ -3482,8 +3507,10 @@
    operand unboxed with the FLOAT64 box wrapped (w5-uni-unbox-bits), anything else at i32"
   [cx node env]
   (let [mb (cx-mb cx) mt (jw/w5-value-mt node env)]
-    (if (or (jw/w5-raw-read? mb node env) (jw/w5-raw-read-var? mb node env))
-      (if (jw/w5-raw-read? mb node env) (d-emit-raw-read cx node env 0) (d-emit-raw-read-var cx node env 0))   ;; THE RAW READ · THE VAR ARRAY READ
+    (if (or (jw/w5-raw-read? mb node env) (jw/w5-raw-read-var? mb node env) (jw/w5-charcode-operand? mb node env))
+      (cond (jw/w5-raw-read? mb node env) (d-emit-raw-read cx node env 0)   ;; THE RAW READ
+            (jw/w5-raw-read-var? mb node env) (d-emit-raw-read-var cx node env 0)   ;; THE VAR ARRAY READ
+            :else (d-emit-charcode-operand cx node env 0))   ;; THE CHAR CODE OPERAND
       (if (= mt 0x7c)
         (f64-toint32-form (cu/pair-form (d-emit-as cx node env 0x7c)))
         (if (and (jw/uni-flag mb) (= mt host-type))

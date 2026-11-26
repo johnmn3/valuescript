@@ -7647,9 +7647,69 @@
     (w5-emit-dcall mb (-wcoff node) (wu-fi-d2))
     (if (= want 0) (w5-uni-unbox-bits mb) (w5-uni-unbox-f64 mb))
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; THE CHAR CODE OPERAND (perf-B 2026-11-26): THE CHAR CODE IN THE RUNG's read for a boxed uni frame — `(.charCodeAt s i)`
+;; feeding a bit operand (ToInt32) or an arithmetic operand (f64), s a local or a literal (w5-char-code-at?) and i a number of
+;; the frame (an f64, or an i32 that is no nil / bool). The index is evaluated once, as an f64 into the numbox; s into the
+;; derived scratch. A STRING_LEAF inside the slab with an integral index answers its byte at that index, -1 at or past
+;; either end (what the host call answers there: THE CHAR CODE IN THE RUNG's MEASURED rows); anything else — a non-integral
+;; index, another receiver — is the host call h.ic1 it was (the target, the name, the index boxed as the frame boxes that
+;; number), and the consumer's unbox. MEASURED before (probe pair 879fa737, PB box, the speed probe): each message word's
+;; four reads boxed their f64 index (past the 4,095-entry box table) and called the host — box-i32 16.6% of samples.
+(defn w5-charcode-operand? [mb node env]
+  (and (>= (numbox-scratch mb) 0) (w5-f3j?) (uni-flag mb) (host-abi mb) (not (w5-rung-frame? env))
+       (w5-char-code-at? node) (>= (-w6noff node) 0)
+       (let [ix (interop-arg node 0) mt (w5-value-mt ix env)]
+         (or (= mt 0x7c) (and (= mt 0x7f) (= (w5-nilbool-kind ix env) 0))))))
+(declare w5-emit-num-f64)
+;; want 0: the byte as a bit operand (an i32) · 1: as an f64. Leaves that raw number on the stack
+(defn w5-emit-charcode-operand [mb node env want]
+  (let [ix (interop-arg node 0) t (w5-mmap-scratch mb) nb (numbox-scratch mb) noff (-w6noff node)]
+    (w5-emit-num-f64 mb ix env) (vs.jit.wasm-builder/local-set mb nb)
+    (w6-emit-host-operand mb (ir-interop-target node) env) (vs.jit.wasm-builder/local-set mb t)
+    ;; a STRING_LEAF inside the slab, the index integral
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-lt-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb t)
+    (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+    (vs.jit.wasm-builder/i32-ge-u mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 0)
+    (vs.jit.wasm-builder/i32-const mb -1684234958) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/local-get mb nb) (w5-emit-trunc-sat mb) (vs.jit.wasm-builder/f64-convert-i32-s mb)
+    (vs.jit.wasm-builder/local-get mb nb) (vs.jit.wasm-builder/f64-eq mb)
+    (vs.jit.wasm-builder/i32-and mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    ;; the byte at the index, or -1 at or past either end
+    (vs.jit.wasm-builder/local-get mb nb) (vs.jit.wasm-builder/f64-const mb 0.0) (vs.jit.wasm-builder/f64-ge mb)
+    (vs.jit.wasm-builder/local-get mb nb)
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/f64-convert-i32-u mb)
+    (vs.jit.wasm-builder/f64-lt mb)
+    (vs.jit.wasm-builder/i32-and mb)
+    (if (= want 0) (vs.jit.wasm-builder/if-result-i32 mb) (vs.jit.wasm-builder/if-result-f64 mb))
+    (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/local-get mb nb) (w5-emit-trunc-sat mb) (vs.jit.wasm-builder/i32-add mb)
+    (vs.jit.wasm-builder/i32-load8-u mb 0 24)
+    (when (= want 1) (vs.jit.wasm-builder/f64-convert-i32-u mb))
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (if (= want 0) (vs.jit.wasm-builder/i32-const mb -1) (vs.jit.wasm-builder/f64-const mb -1.0))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    ;; anything else: the host call it was, then the consumer's unbox
+    (vs.jit.wasm-builder/local-get mb t)
+    (vs.jit.wasm-builder/i32-const mb noff)
+    (vs.jit.wasm-builder/local-get mb nb) (w5-coerce mb 0x7c (w6-mt-host))
+    (vs.jit.wasm-builder/wasm-buffer-call mb (wh-fi-ic1))
+    (if (= want 0) (w5-uni-unbox-bits mb) (w5-uni-unbox-f64 mb))
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-num-f64 [mb a env]
   (cond (w5-raw-read? mb a env) (w5-emit-raw-read mb a env 1)   ;; THE RAW READ: an array element as the f64 it is, no box
         (w5-raw-read-var? mb a env) (w5-emit-raw-read-var mb a env 1)   ;; THE VAR ARRAY READ
+        (w5-charcode-operand? mb a env) (w5-emit-charcode-operand mb a env 1)   ;; THE CHAR CODE OPERAND
         :else (w5-emit-num-f64-host mb a env)))
 (defn w5-emit-bitwise [mb name]
   (cond (= name "bit-and") (vs.jit.wasm-builder/i32-and mb) (= name "bit-or") (vs.jit.wasm-builder/i32-or mb)
@@ -8807,6 +8867,7 @@
 (defn w5-emit-bit-operand [mb node env]
   (cond (w5-raw-read? mb node env) (do (w5-emit-raw-read mb node env 0) :ok)   ;; THE RAW READ: an array element's ToInt32, no box
         (w5-raw-read-var? mb node env) (do (w5-emit-raw-read-var mb node env 0) :ok)   ;; THE VAR ARRAY READ
+        (w5-charcode-operand? mb node env) (do (w5-emit-charcode-operand mb node env 0) :ok)   ;; THE CHAR CODE OPERAND
         :else (w5-emit-bit-operand-at mb node env)))
 
 ;; THE BIT LET (perf-B 2026-11-26): a let binding whose init is THE RAW READ's or THE VAR ARRAY READ's aget and whose every
