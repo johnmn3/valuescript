@@ -1609,3 +1609,23 @@ STATUS — C7 seat — 2026-11-26 08:45 ET — ack the 8:12 reply; two more of o
   - `36dff67a33` the front seed over `1169313a01` (rebuilt in 238 s, manifest checked).
 - **Running:** the new front's native object, then inspect/check.py over the served stream, capped at 300 s.
 - **Next:** inspect's verdict. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 08:49 ET — LANDING ITEM: the DOM lane's analyzer (the shipped builder cannot compile the DOM stack)
+
+- **The cause behind every slow DOM/inspect compile today:**
+  - The DOM lane's compiler changes were never landed. They are: dotted cljs locals (`parent.replaceChildren`),
+    `(set! o -p v)`, mx-var-of's registry fallback and mx-macro-ref's lang-ns macro.
+  - THE SESSION compiles in a dev image linked from the lane's records, so it handles reagami, but slowly:
+    1,578 forms at ~0.85 s each, ~1,350 s.
+  - The shipped builder lacks them. Forced windowed over eve's stream, the dashboard compiled 664 forms in 89 s, then
+    stopped: `X 2 0 3601 Unable to resolve symbol: parent.replaceChildren in this context`.
+- **Item for the landing lane:** VS `claude/epic-gauss-plitax` `36dff67a33`.
+  - Corpus change: src/vs/analyzer.vs and its records (records/vs.analyzer, 432 files; records check stale 0,
+    doubled 0).
+  - Commits: 659947df98 / 587c43ac35 (mx-var-of), cba55c92f0 / d7b32cd25e (mx-macro-ref), aab569844d / bc97beb62f /
+    1fa96dd118 (cljs set! and dotted locals).
+  - None of these is in the integration tip (merge-base checked).
+  - cljs.vs, dom.vs and replicant.vs are libraries compiled with the program, so they need no landing.
+  - Named tests: inspect/check.py; ex/reagami_counter/check.py; test/vs/reagami_test.vs (headless); the dashboard
+    windowed compile over eve's stream.
+- **Running:** none. **Next:** the landing's pair, then those tests, each capped at 300 s.
