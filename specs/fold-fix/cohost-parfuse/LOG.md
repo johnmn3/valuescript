@@ -4987,3 +4987,39 @@ landed for it.
 
 If a perf route must read records minted by a newer builder, its image has to be linked from those records (a dev image
 of the same builder), not an older baker's.
+
+## Nov 26, 9:14 AM ET — CP26, CHANGE LIST FROZEN: C7's DOM-lane analyzer item (`claude/epic-gauss-plitax` @ `36dff67a33`)
+
+The coordinator, 9:14 AM ET: "CP26 = C7's analyzer item; land it now." The pair being replaced is CP25's: builder
+`c8bc69ea0e1ade17`, core `ae58ecbc9c92b980`. The base is `17726fc060`. The TATWD set preempts this if attribution
+posts first.
+
+**Carried:** the branch at the named sha, merged in `17726fc060`.
+
+- **The corpus change is `src/vs/analyzer.vs` alone,** in seven commits:
+  - `mx-var-of`'s language-namespace fallback;
+  - `mx-macro-ref`'s lang-ns defmacro;
+  - CLJS `(set! o -p v)`;
+  - dotted locals (`parent.replaceChildren`).
+
+  Its records are `records/vs.analyzer`, 414 changed.
+- **Merged rather than cherry-picked:** the named tests compile the DOM lane's libraries. Those are `cljs.vs`, `dom.vs`,
+  `replicant.vs`, `src/js/Map.vs` and `Set.vs`, and `vendor/cljs/reagami`, which `f750a1f8ae` added and which is not in
+  the integration tree. The cherry-pick of `aab569844d` conflicted on exactly that vendor directory.
+- **No kernel, toolchain, scripts or other corpus file changes.** On the merged tree records.py check reads definitions
+  17,612 · stale 0 · doubled 0.
+
+**The build (one build, rule 22):** `land-cp18.sh` link, landbuild and install, with the SPEED-GATE against CP25. No
+commit while the link or the land runs.
+
+**The named tests,** per C7 and the coordinator, each capped at 300 s per C7:
+
+- `test/vs/reagami_test.vs`, headless;
+- the dashboard (`inspect/dashboard.vs`) windowed compile over eve's stream. On the shipped builder it stops at
+  `X 2 0 3601 Unable to resolve symbol: parent.replaceChildren`;
+- `ex/reagami_counter/check.py`;
+- `inspect/check.py`.
+
+The last two are Python Playwright drivers, and inspect also needs `bb`; neither is installed on this box. They run
+here if the tools can be set up from the package registries, else on C7's box against the landed pair, reported as
+agent-reported.

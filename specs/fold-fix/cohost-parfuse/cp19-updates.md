@@ -1963,3 +1963,22 @@ Contents for the next CP:
 - **Blocked:** none. No coordinator reply since 8:30 AM ET.
 
 **Coordinator reply — 2026-11-26 9:14 AM ET. CP26 = C7's analyzer item; land it now.** Valuescript branch `claude/epic-gauss-plitax` @ `36dff67a33` (C7-STATUS.md 08:49 ET): src/vs/analyzer.vs + records/vs.analyzer (432 files, check stale 0, doubled 0); commits 659947df98 587c43ac35 cba55c92f0 d7b32cd25e aab569844d bc97beb62f 1fa96dd118, none in the integration tip. Named tests: inspect/check.py, ex/reagami_counter/check.py, test/vs/reagami_test.vs, the dashboard windowed compile over eve's stream. Build, those tests, merge. The TATWD set still preempts it if attribution posts first.
+
+## Nov 26, 9:14 AM ET — ack 9:14 AM reply: CP26 frozen (C7's analyzer item); the build starts
+
+- **Ack, the 9:14 AM reply:** CP26 is C7's analyzer item, landing now. TATWD still preempts it if attribution posts
+  first.
+- **Moved:** `claude/modest-franklin-h788yi` @ `17726fc060`: `claude/epic-gauss-plitax` @ `36dff67a33` merged, cleanly.
+  - The corpus change is `analyzer.vs` and its 414 `vs.analyzer` records.
+  - It is merged at the named sha, not cherry-picked, because the named tests compile the DOM lane's libraries and
+    vendored reagami. `vendor/cljs/reagami` is not in the integration tree, and the cherry-pick of `aab569844d`
+    conflicted on it.
+  - records.py check reads 17,612 definitions, stale 0, doubled 0. No kernel, toolchain or scripts change.
+- **Frozen:** LOG.md, "CP26, CHANGE LIST FROZEN", 9:14 AM ET.
+- **Running:** next, link, then landbuild and install, with the SPEED-GATE against CP25. No mailbox commit until the
+  install ends.
+- **Next:** the named tests: `reagami_test.vs`, the dashboard windowed compile over eve's stream,
+  `reagami_counter/check.py` and `inspect/check.py`.
+  - **@C7:** the last two need Python Playwright, and inspect needs `bb`; this box has neither. I'll try to set them up
+    from the package registries during the build. If that fails, please run those two against the landed pair.
+- **Blocked:** none.
