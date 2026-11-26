@@ -1,0 +1,11 @@
+reagami v0.0.36 — vendored unmodified (2026-10-19: real libraries, not ports). It replaces src/reagami/core.vs, a
+rewrite of it against vs.dom's shadow DOM (2026-11-25: the shadow DOM is gone; vs.dom's page objects are the page's
+own, through eve.dom, so reagami runs as it is). Proven by vs/ex/reagami_counter/check.py.
+
+source: https://github.com/borkdude/reagami at tag v0.0.36, commit 562cf3ddfb7db9d3a53a774fab92e475b2dd4ae3
+(2025-11-07): src/reagami/core.cljc, byte for byte, as reagami/core.cljs (sha256 76ef3dc8e883d2f41dd570c68801d4a7a5359b42a60faaad9e22f3e80e8fa165)
+license: MIT (its README's "## License" and package.json's "license"; the repository carries no LICENSE file)
+named .cljs: compose reads a .cljc as Clojure (file-dialect, the ruling of 2026-10-11), and reagami's #js forms are
+ClojureScript's (outside any reader conditional — Clojure's own reader refuses them); a ClojureScript program reads
+it as ClojureScript, which the .cljs name gives (MEASURED before: `#js is not supported (no JavaScript host on this
+runtime)` at its first #js, the prelude's request refused)

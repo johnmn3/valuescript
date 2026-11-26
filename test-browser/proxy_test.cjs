@@ -42,7 +42,7 @@ const server = spawn('python3', [path.join(VS, 'term', 'hosts', 'browser', 'serv
   const results = [];
   const check = (name, ok, detail) => results.push((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : ': ' + JSON.stringify(detail).slice(0, 400)));
   const nodeLine = await line(/^PX-NODE /);
-  check('creates a real node through the executor (a page-made id: negative)', !!nodeLine && /^PX-NODE id=-\d+$/.test(nodeLine), nodeLine || logs.slice(-6));
+  check('creates a real node through the executor (a page-made handle)', !!nodeLine && /^PX-NODE id=-?\d+$/.test(nodeLine), nodeLine || logs.slice(-6));
   const read = await line(/^PX-READ /);
   check('sets a property and a method-set attribute, reads both back through blocking queries',
         read === 'PX-READ id=px-node attr=yes text=hello px', read || logs.slice(-6));

@@ -45,7 +45,7 @@
                       :git/sha "1d8f1c8a57a8faa52ab242ae950321949d292a3d"}
  :cohost/vendor
  {eve/eve {:git/url "https://github.com/SeniorCareMarket/eve"
-           :git/sha "1256010b113978fb719e4051048a53e2c830af09"
+           :git/sha "943aefed80c466742dc83a36741b7d96c36d34d4"
            :dest "vendor/eve"
            :paths ["src" "hosts.edn" "LICENSE" "NOTICE"]
            :paths-from {"hosts.edn" :vs}

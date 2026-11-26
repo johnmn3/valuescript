@@ -8,6 +8,7 @@
             [vs.cljs.json :as json]
             [vs.net.coordinator :as coord]
             [vs.net.snapshot :as snap]
+            [eve.net.snapshot :as esnap]
             [vs.net.remote-atom :as ra]
             [vs.net.graft :as graft]
             [vs.net.walk :as walk]
@@ -28,6 +29,18 @@
      (coord/create-atom cfg)
      [(ra/remote-atom cfg) (:state b) store slept])))
 
+(defn- blob-value
+  "the value a root blob names, as a reader reads it: eve's VSNP snapshot (what vs.net.remote-atom writes, eve.net.snapshot),
+   each collection decoded from its block in `store`"
+  [store blob]
+  (let [objs (deref (:objects store))]
+    (esnap/value-of (bytes/ints blob) (fn [k] (bytes/ints (get objs k))))))
+
+(defn- blob-keys
+  "the top-level keys a root blob names (its entries; no block read)"
+  [blob]
+  (set (map first (esnap/entries (bytes/ints blob)))))
+
 (defn- cas-bodies [state]
   (mapv :body (filter (fn [r] (str/ends-with? (:url r) "/cas-root")) (:requests (deref state)))))
 
@@ -41,7 +54,7 @@
             blob (coord/base64-decode (:root_blob row))]
         (is (= 1 (:epoch row)))
         (is (= (snap/root-key blob) (:root_key row)) "root_key is the content address of root_blob")
-        (is (= {:n 1} (snap/snapshot-deserialize blob)))
+        (is (= {:n 1} (blob-value store blob)))
         (is (= 1 (:root_count row)))))
     (testing "the snapshot was uploaded to the store under the root key, after a HEAD (the dedup); the value's blocks and
               the graft beside it, each once"
@@ -49,7 +62,9 @@
             log (deref (:log store))
             puts (map :key (filter (fn [e] (= "PUT" (:method e))) log))]
         (is (contains? (deref (:objects store)) root))
-        (is (some (fn [[a b]] (and (= a {:method "HEAD" :key root}) (= b {:method "PUT" :key root}))) (partition 2 1 log)))
+        ;; a batch (blob-io/upload-all): every block's HEAD, then a PUT of each the HEADs did not find
+        (let [at (fn [m] (first (keep-indexed (fn [i e] (when (= e {:method m :key root}) i)) log)))]
+          (is (and (at "HEAD") (at "PUT") (< (at "HEAD") (at "PUT"))) "the root key's HEAD, then its PUT"))
         (is (= (count puts) (count (distinct puts))) "no blob PUT twice")
         (is (every? (fn [k] (= 64 (count k))) puts) "every key a bare 64-hex SHA")))
     (testing "deref reads it back; a second swap retires the old root key"
@@ -135,7 +150,7 @@
       (is (= 1 (count (deref slept))) "not graftable: one backoff"))))
 
 (deftest denied-throws-once
-  (let [[a state store slept] (setup {:deny-cas (fn [body] (when (contains? (snap/snapshot-deserialize (coord/base64-decode (get body "root_blob"))) :secret)
+  (let [[a state store slept] (setup {:deny-cas (fn [body] (when (contains? (blob-keys (coord/base64-decode (get body "root_blob"))) :secret)
                                                             {:reason "spec-write-denied" :detail "path /secret"}))})]
     (let [e (try (ra/swap! a assoc :secret 1) nil (catch Exception e e))]
       (is (some? e))
