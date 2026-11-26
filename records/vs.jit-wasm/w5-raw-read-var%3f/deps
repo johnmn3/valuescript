@@ -1,5 +1,6 @@
 <
 =
+>
 >=
 not
 vs.jit-wasm/-vcount
@@ -13,9 +14,7 @@ vs.jit-wasm/uni-flag
 vs.jit-wasm/w5-aget-name?
 vs.jit-wasm/w5-ah-locals
 vs.jit-wasm/w5-f3j?
-vs.jit-wasm/w5-nilbool-kind
-vs.jit-wasm/w5-raw-ix-kind
 vs.jit-wasm/w5-rung-frame?
+vs.jit-wasm/w5-var-ix-kind
 vs.macros/and-core
 vs.macros/defn-core
-vs.macros/or-core

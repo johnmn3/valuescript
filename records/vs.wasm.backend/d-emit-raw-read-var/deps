@@ -8,7 +8,7 @@ vs.jit-wasm/-wcoff
 vs.jit-wasm/call-arg
 vs.jit-wasm/local-windex
 vs.jit-wasm/w5-mmap-scratch
-vs.jit-wasm/w5-raw-ix-kind
+vs.jit-wasm/w5-var-ix-kind
 vs.jit-wasm/wu-fi-d2
 vs.macros/defn-core
 vs.macros/or-core

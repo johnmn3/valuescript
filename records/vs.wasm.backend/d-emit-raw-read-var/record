@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/d-emit-raw-read-var
 source src/vs/wasm/backend.vs
-span sha256:5211e97fff66ab0b59f2282bfc6bee6348fbc21af197da5241dc542859d7f619 1528
-module fn fn.wasm sha256:560b506940ee0c02925a51ed8be1fd2dfce4feaac666a3564019887fd3e586f0 2672 kind=1
+span sha256:535039091e45870888bd5e97796e463b481140aeea45f80bc2fe581fb8112cf7 1528
+module fn fn.wasm sha256:33316c3aea1bde6551b5782c6aaf07505a69c20e286addb578be4a1a4159e6fa 2672 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -10,7 +10,7 @@ leaf fn 3 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 4 "l"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.jit-wasm/w5-raw-ix-kind"
+leaf fn 7 "vs.jit-wasm/w5-var-ix-kind"
 leaf fn 8 "values-equal"
 leaf fn 9 "vs.jit-wasm/local-windex"
 leaf fn 10 "\x02:i32"

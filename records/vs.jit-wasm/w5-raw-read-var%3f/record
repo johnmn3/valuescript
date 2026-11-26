@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-raw-read-var?
 source src/vs/jit_wasm.vs
-span sha256:d676a60f71e08a1756c030ea23256f9bab7cbe9c15709177e8b8d627eafe5ab7 555
-module fn fn.wasm sha256:a1c1ff94d4cd60a82ed1983af5cfff8a99c6b9f425fec72a0b777fdd3b966b51 3643 kind=1
+span sha256:f838e2105441c2897f2dad2ec559cf65e851904e5809d7245e891e38aafb91d0 466
+module fn fn.wasm sha256:1e6c9a9dd38e18eac760faff4fe9cb1bd77d664c61d596c42efd12734a7d7043 3314 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
@@ -21,8 +21,8 @@ leaf fn 14 "clojure.core/aget"
 leaf fn 15 "vs.core/aget"
 leaf fn 16 "vs.jit-wasm/-wcoff"
 leaf fn 17 "greater-or-equal"
-leaf fn 18 "vs.jit-wasm/w5-raw-ix-kind"
-leaf fn 19 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 18 "vs.jit-wasm/w5-var-ix-kind"
+leaf fn 19 "greater-than"
 leaf fn 20 "vs.jit-wasm/w5-ah-locals"
 leaf fn 21 "vs.jit-wasm/-ACCB-TK"
 leaf fn 22 "count"

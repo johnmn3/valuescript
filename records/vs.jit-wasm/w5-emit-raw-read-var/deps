@@ -12,10 +12,10 @@ vs.jit-wasm/w5-emit-raw-kind2
 vs.jit-wasm/w5-emit-raw-test
 vs.jit-wasm/w5-mmap-scratch
 vs.jit-wasm/w5-op
-vs.jit-wasm/w5-raw-ix-kind
 vs.jit-wasm/w5-raw-mem
 vs.jit-wasm/w5-uni-unbox-bits
 vs.jit-wasm/w5-uni-unbox-f64
+vs.jit-wasm/w5-var-ix-kind
 vs.jit-wasm/w6-mt-host
 vs.jit-wasm/wu-fi-d2
 vs.jit.wasm-builder/i32-const

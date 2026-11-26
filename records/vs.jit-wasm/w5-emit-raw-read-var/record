@@ -1,12 +1,12 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-raw-read-var
 source src/vs/jit_wasm.vs
-span sha256:86b2a96d9005cc83de2959b011f5ae6905e0382d907f35eab07cdfb64af83adc 1666
-module fn fn.wasm sha256:377fe5caf711eff1b74fc1e894d221e016e8ad82882ec1dc2505032d95af8797 3367 kind=1
+span sha256:612eb651cdec8e6ef01d2b94ca6d275ed07ba16a78e270dba1e90a5295023ba1 1666
+module fn fn.wasm sha256:c9daf1aae27e6b086ce2b7d1ba9ae88dcb46943b2fb2a28cc5c68d6c70fbb04c 3367 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/numbox-scratch"
-leaf fn 3 "vs.jit-wasm/w5-raw-ix-kind"
+leaf fn 3 "vs.jit-wasm/w5-var-ix-kind"
 leaf fn 4 "values-equal"
 leaf fn 5 "vs.jit-wasm/local-windex"
 leaf fn 6 "vs.jit-wasm/w6-mt-host"
