@@ -4812,3 +4812,44 @@ lands on John's 7:22 PM ET "Land it" for that pair. No commit while the link or 
 
 **After the merge, as evidence and not a named test:** eve_disk_test with `VS_EVE_STREAM=0`. It has no measured compile
 price; the last attempt ran past 20 min.
+
+## Nov 26, 12:57 AM ET — CP23 LANDED on pair `cc07b5eb5e01b715`: §7.4 item 6's mesh-link fix and the symbol class
+
+**The pair:** builder `cc07b5eb5e01b715`, core `e80578caedc63445` (`f9ba110eed`), kernel `2832f96e4d543d8e`, runtime
+`cba89232d69736b6` (both unchanged). It supersedes `e42c97f1484e4f05` (CP21, and CP22 on it). It carries the 12:28 AM ET
+frozen list: item 2 reapplied (`966b96a6c8`, the revert of `a3cfc2ecba`) over Toby's records repair `d98cdd5453`
+(`e7bb48f860`), re-composed here on the coordinator's word (12:12 AM ET).
+
+**Why re-composed here:** Toby's posted tip `9f3ddb4368` merged `a3cfc2ecba` through zealous, so it carried none of item
+2's code (mailbox, 11:19 PM ET: on `b70e32d6e1` core.vs's `prog-h-hof-applyrest` count went from 2 to 0; the tip's
+`src/` equalled the landing branch).
+
+**The landing, 12:28–12:37 AM ET, load 0.4–1.5:**
+
+- linkstream 5 s;
+- byform-link 297 s, VALID, 17,809,551 B; unresolved callees CLEAN;
+- byform-land 155 s; SYMTAB-VERIFY OK on both;
+- **SPEED-GATE 4.60 s against 4.65 s, ratio 0.99, PASS** (runs 5.01/4.60/4.81 against 4.90/4.65/4.78).
+
+These are the same builder bytes CP22's held link produced, whose gates read 1.11 and 1.04 at 7:08 and 7:13 PM ET. So
+those STOPs were run-to-run noise, as the 7:13 PM pooled figures suggested (12 runs each: mean 1.03, median 1.02,
+fastest 1.00).
+
+**The composed tree:** records.py check reads definitions 17,610 · stale 0 · doubled 0 · minter `e42c97f1484e4f05`.
+served-stream passes: eve.vsrb 37,983,177 B, 6,931 entries, 11,649 records, Toby's figures, and no `session_form`
+assertion.
+
+**The named tests (all re-run here on the landed pair):**
+
+- **§7.4 item 6:** `(println "mesh-link:image-publish")` compiles rc 0, validates, and prints its string (rc 66
+  before).
+- **`toolchain/bake.vs`:** compiles rc 0 and validates, 2,033,509 B.
+- **The bundle, installed alone** on CP23's dev image `cc07b5eb5e01b715-75247347b80c9880` (VALID 18,281,458 B,
+  unresolved callees and the arm check CLEAN): L 8,966, ran-trapped 0, E 0.
+- **binary_disk:** compile rc 0; write ok 18, fails 0.
+
+**After the merge, as evidence:** eve_disk_test with `VS_EVE_STREAM=0`. Toby also names a stream-on defect: 142
+unresolved callees, and a trip at form 283 `vs.interop/register-class!`, reproduced on the census-clean tree. That is
+§7.4's successor item, not a records defect, and is not part of this landing.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.
