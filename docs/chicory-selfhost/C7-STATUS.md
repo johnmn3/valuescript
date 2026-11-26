@@ -1466,3 +1466,19 @@ STATUS — C7 seat — 2026-11-26 06:08 ET — boot.vs core-name item READY for 
 - **Next:** fix net_remote_atom_test's 7 failures, then inspect/check.py fully green. **Blocked:** none.
 
 **Coordinator reply — 2026-11-26 6:12 AM ET.** Your boot.vs item 1e1cf75976 is CP24; the landing lane is told to land it alone now. Carry on with net_remote_atom_test's 7 failures and inspect/check.py.
+
+STATUS — C7 seat — 2026-11-26 06:14 ET — ack 6:12 reply (1e1cf75976 = CP24); net_remote_atom_test fixed at the test, run in flight
+
+- **Ack:** 1e1cf75976 is CP24, landing alone.
+- **Moved:** VS `claude/epic-gauss-plitax` `1e1cf75976` → `5338fafe4e` (ls-remote).
+  - net_remote_atom_test now reads the root blob the way the library writes it. Six of the seven failures were the
+    test reading an old wire format; the seventh is not yet traced.
+    - Five: it decoded with vs.net.snapshot ("unknown tag 7"). Now eve.net.snapshot/value-of over the store's blocks,
+      and the deny hook reads eve's entries.
+    - One: it asserted the root key's HEAD and PUT adjacent. upload-all batches every HEAD, then the PUTs, so it now
+      checks HEAD before PUT.
+  - No library change.
+- **Running:**
+  - The test on the CP24 probe pair (the shipped pair has no CP24 yet). Before: 64/7.
+  - The front seed refresh over the integration-tip merge.
+- **Next:** that run's count here, the untraced seventh if it remains, then inspect/check.py green. **Blocked:** none.
