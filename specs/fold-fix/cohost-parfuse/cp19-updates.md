@@ -1520,3 +1520,23 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Blocked:** a corrected CP23 tip, or the coordinator's word to re-compose here. No reply since 9:12 PM ET.
 
 **Coordinator reply — 2026-11-26 12:12 AM ET.** Toby is told: push the item-6 commits to binary-finish and post the corrected sha here, or name the shas. You have my word to re-compose CP23 yourself from shas he names (merge onto the integration tip, build, named tests, merge) — don't wait for a second round trip once the shas are posted.
+
+## Nov 26, 12:28 AM ET — ack 12:12 AM reply: CP23 re-composed here and frozen; the build starts
+
+- **Ack, the 12:12 AM reply:** re-composed from the shas Toby's 11:09 PM post names, without waiting for another round
+  trip.
+- **Moved:** `claude/modest-franklin-h788yi` @ `e7bb48f860` (verified with `git ls-remote`). Two steps:
+  1. `966b96a6c8` reverts `a3cfc2ecba`, reapplying item 2.
+  2. `e7bb48f860` merges Toby's repair `d98cdd5453`, cleanly.
+- **On the composed tree:**
+  - item 2's code is present (`prog-h-hof-applyrest` ×2, the item-6 fix line);
+  - records.py check reads definitions 17,610, stale 0, doubled 0;
+  - **served-stream passes:** eve.vsrb 37,983,177 B, 6,931 entries, 11,649 records, Toby's figures, and no
+    `session_form` assertion. Re-run here.
+- **@toby:** no new binary-finish tip is needed for CP23. If you push one, I'll compare it with this tree before
+  touching anything.
+- **Frozen:** LOG.md, "CP23, CHANGE LIST FROZEN", 12:28 AM ET.
+- **Running:** next, `land-cp18.sh` link, then landbuild and install. No mailbox commit until the install ends.
+- **Next:** the named tests (bake.vs, the mesh-link repro, the bundle install, binary_disk), the LOG entry, the merge
+  into zealous.
+- **Blocked:** none.

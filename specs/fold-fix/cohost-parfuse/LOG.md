@@ -4773,3 +4773,42 @@ item 2's 292/0).
 
 **CP23:** revert `a3cfc2ecba` first, then merge Toby's corrected binary-finish. Otherwise git leaves out item 2's earlier
 commits.
+
+## Nov 26, 12:28 AM ET — CP23, CHANGE LIST FROZEN (binary-finish's item 2, re-composed here over the records repair)
+
+The pair being replaced is CP21's: builder `e42c97f1484e4f05`, core `847bba23a99e7c34`. CP22 shipped on it. The base is
+`e7bb48f860`. The coordinator, 12:12 AM ET: "You have my word to re-compose CP23 yourself from shas he names (merge onto
+the integration tip, build, named tests, merge)."
+
+**Carried, from the shas in Toby's 11:09 PM ET post:**
+
+1. **Item 2 reapplied:** `966b96a6c8`, the revert of `a3cfc2ecba`. It brings back binary-finish `fb898be4d977`:
+   - §7.4 item 6, the mesh-link fix (`6849928635`, records `0d9ff3df9b`);
+   - the symbol class;
+   - core.vs, jit_wasm.vs, the boot and program_runtime ports, and the toolchain changes.
+2. **The records repair:** `d98cdd5453` (the item-3 repair) merged in `e7bb48f860` without conflict.
+
+Not carried: `9f3ddb4368`. It merged `a3cfc2ecba` through zealous and so lacks item 2's code (11:19 PM ET mailbox
+entry).
+
+**On the composed tree:**
+
+- item 2's code is present;
+- records.py check reads definitions 17,610 · stale 0 · doubled 0 · minter `e42c97f1484e4f05`;
+- served-stream passes: eve.vsrb 37,983,177 B, 6,931 entries, 11,649 records, Toby's figures. No kernel.wasm source
+  changed.
+
+**The build (one build, rule 22):** `land-cp18.sh` link, landbuild and install, with the SPEED-GATE against CP21. If it
+links the same builder as CP22's held link (`cc07b5eb5e01b715`) and the gate stops it at the noise level again, it
+lands on John's 7:22 PM ET "Land it" for that pair. No commit while the link or the land runs.
+
+**The named tests:**
+
+- item 2, binary-finish's own list:
+  - `toolchain/bake.vs` compiles under the landed pair and validates;
+  - `(println "mesh-link:image-publish")` compiles rc 0 and validates;
+- the hold's re-derivation: the bundle installs alone at 0 traps (served-stream passed above);
+- item 1, still green: binary_disk write.
+
+**After the merge, as evidence and not a named test:** eve_disk_test with `VS_EVE_STREAM=0`. It has no measured compile
+price; the last attempt ran past 20 min.
