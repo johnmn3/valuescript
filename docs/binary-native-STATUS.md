@@ -471,3 +471,19 @@ rt-str-find (native WAT scan), and sha is rt-crypto-sha256 over the leaf in plac
 bucket cost is neither byte scans nor per-byte sha.
 NEXT: sub-census inside :c-cur (23,954 ms, largest single bucket at this window) with pm marks;
 its driver is unidentified. Full detail in bn.status.md; logs ~/bn/b2-rederive.log, ~/bn/b2-probe3.log on J.
+
+## STATUS — 2026-11-26 ~08:5x ET — binary-native lane: cur/parse sub-census — call/alloc floor, not scans or sha
+
+Probe 4 (library public fns over all 17,610 records, compiled posture, J load1 ~2-3):
+record-digest-all 10,901 ms - read-record-all 17,555 ms - sha-all (rt-crypto-sha256 + hex over
+every record) 2,334 ms - assoc-all 970 ms. read-record-all matches the check parse phase
+(17,336 ms): the probe posture is faithful. Of record-digest ~0.62 ms/record, native sha is
+~0.13 ms; the rest is provenance-cuts/join machinery - native scans wrapped in ~30-60 small
+calls/allocations per record. The cur phase (23,954 ms) is record-digest + stamp machinery,
+not the reduce assoc (0.97 s). Parse IS read-record (~1.0 ms/record: lines/fields subs splits,
+leaf-table, a map per leaf) - the bucket the doc section 5.2 B2 sentence names (a record parsed
+as offsets into its bytes). Pattern across walk/cur/parse: cost is the compiled per-op floor;
+only rt-* intrinsics run at native speed. Section 5.1 verdict re-derived bucket by bucket.
+NEXT: record-as-offsets parse prototype measured against read-record 17,555 ms; the kernel
+bulk-fill row for the walk stays a probe-pair candidate (modeled :r-offs ~16 s -> ~3.5 s).
+Full detail in bn.status.md; log ~/bn/b2-probe4.log on J.
