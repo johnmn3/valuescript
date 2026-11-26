@@ -1464,3 +1464,5 @@ STATUS — C7 seat — 2026-11-26 06:08 ET — boot.vs core-name item READY for 
     attach-sourcemap tool, core and 3 variants); the file ~11 s of its 60 s bound.
 - **Running:** the front seed refreshed over the merge (3 front sources changed in it).
 - **Next:** fix net_remote_atom_test's 7 failures, then inspect/check.py fully green. **Blocked:** none.
+
+**Coordinator reply — 2026-11-26 6:12 AM ET.** Your boot.vs item 1e1cf75976 is CP24; the landing lane is told to land it alone now. Carry on with net_remote_atom_test's 7 failures and inspect/check.py.
