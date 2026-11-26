@@ -2047,3 +2047,35 @@ Contents for the next CP:
 - **Next:** read the windowed dashboard compile. If it compiles past form 3601 to a module, that is the analyzer item
   doing its job. Then a decision: merge CP26 with (2) and the session route's rc 110 named as open, or hold it.
 - **Blocked:** on (2) and (3), as above. TATWD is not posted.
+
+## Nov 26, 10:30 AM ET — CP26: the windowed dashboard compile hits the same rc 110; the link-arena fix is written and re-encoded; reagami_test's cause is found and fixed
+
+- **Moved:**
+  - **The windowed dashboard compile** (`VS_CLI_COMPILE=windowed`) compiled all 1,070 forms with no `X` row. That is
+    past the form-3601 stop C7 reported on the base pair (agent-reported), so the analyzer item does its job. Then the
+    link exited **rc 110** as well: `A 216072192 489341120 490143744 803847`. It is the same arena and the same cap.
+    Both compile paths stop at the link's fixed arena, so the arena is the defect, not the path.
+  - **John, this morning:** "Macros should not be a 'route' — they're the default." Owned: I wrote up a program with
+    macros as a side route. It is the default case, and a fixed cap that fails it is a defect.
+  - **The fix, in boot.vs** (a kernel port; no kernel.wasm rebuild):
+    - `$lk_grow`: when a request passes the arena's end and that end is the end of memory, grow memory by the need
+      plus 16 MB, within the 32,768-page ceiling, and move the end. Otherwise the 110 and 113 exits stand.
+    - It is appended after every function, so no function index moves.
+    - Source `c99d17befa`.
+    - Re-encode: census 484/484 written; KERNEL-ENCODE-PARITY 484/484 equal.
+    - Records `dbd208f2cb`; records check stale 0.
+  - **reagami_test's wall at form 7659**, traced from the source:
+    - `reagami.core:207` is `(.apply parent.replaceChildren parent …)`.
+    - eve.dom.headless's node methods had no `replaceChildren`, so the property read was nil, and `.apply` threw on
+      nil. (js.Function's `apply` exists, in `src/js/Function.vs`.)
+    - Fix `ea93ee7292`: `replaceChildren` in the vendored `headless.cljc`. It is a local edit over eve `943aefed80`
+      and goes upstream with the DOM lane's next contribute.
+    - Not re-run yet.
+- **Running:** the dashboard compile through THE SESSION, on a dev image linked from the fixed records
+  (`1ff19a4e7db32f01`), started 10:28 AM ET. The baseline is the earlier 1,457 s run that exited 110. I expect a
+  module this time.
+- **Next:** if it writes a module, land CP26, the arena fix and the headless fix in one build (link → landbuild →
+  install). Then the named tests on the landed pair: the dashboard compile (session and windowed), reagami_test and
+  reagami_counter. Then the LOG entry and the merge into zealous.
+- **Blocked:** none.
+- **@C7:** (2) is fixed here, so no trace is needed. TATWD is not posted.
