@@ -726,3 +726,13 @@ Moved: binary-finish unchanged at 21bd298d9be6 (verified with git ls-remote this
 Running: binary-native on J, verified firsthand this run — a fresh eve-mint over the closure into rb2-full is live (roundB-evemint2: toolchain/eve-mint plus its vs-embed session under the gen-B1 image), J load1 3.90.
 Next: complete the eve-mint so the gen-2 tree check reads stale 0 with gen-B1 as builder of record, then the §5.2 bars.
 Blocked: none — the eve-mint attempt closing at stale 6,931 is the open item the live retry addresses.
+## UPDATE — 2026-11-26 01:41 ET — toby
+Moved: no lane branch moved since the 01:21 ET update — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state 710e75cc82d7); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Local load1 4.19; J load1 2.62. Keyed-state R1 ablation small-n results are in its status file (agent-reported, branch unchanged): at n=1000 on the merged-tree builder, the verbatim record_reduce shape reads 507.20 allocations per unit, the step-3 slot shape 17.81, keyword reads isolated 45.26, constructor per step 67.02 — reads are about 43 of 507 (about 8.5%), so the grok lane's roughly 68% keyword-read share does not reproduce at small n; a roughly 394 per unit residual sits in the named-function call path or the record-as-accumulator, and records have no positional read at this pin (nth on a record throws).
+Running: keyed-state R1 ablation on J, verified firsthand this run — the vminmaxvec arm is live under wasmtime in ~/ksr-work/r1, with the vnamed / vnamedlong discriminator arms queued in the same set. Main-perf queue complete, nothing running; zero-heap, par and fast-lines verdicts banked, nothing running.
+Next: keyed-state finish the R1 discriminators and take the verdict-grade m-scale set before designing step (3); then step (2); then the fast-lines hunt on main-perf.
+Blocked: none. No new coordinator REPLY since the 12:12 AM ET reply quoted verbatim in the 00:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 21bd298d9be6 (verified with git ls-remote this run); the CP23 confirmation post from the 01:02 ET update stands; no new branch landing.
+Running: binary-native on J, verified firsthand this run — the fresh eve-mint over the closure into rb2-full is still live (its vs-embed session at 43 minutes CPU at check), J load1 2.62.
+Next: complete the eve-mint so the gen-2 tree check reads stale 0 with gen-B1 as builder of record, then the §5.2 bars.
+Blocked: none — the eve-mint retry addressing the stale 6,931 reading is still in flight.
