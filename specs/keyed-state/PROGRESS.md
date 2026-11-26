@@ -845,3 +845,19 @@ serve it; parity is (= 1 (bit-and n 1)). The minimal shapes never
 exercised those paths (no case-with-default, no pairs form), which is
 why they compiled. FIX (scratch, riding devlink42): all three calls
 replaced with the house idiom. Fifth producer fix of the seat.
+
+## FSM STATE-SEQ DECLINE CONVICTED — 2026-11-25 ~20:5x ET (successor seat 2)
+devlink42: nested_state FIRES (rw-post-mat); fsm_scan declines at
+state-seq. Shape bisection on the resident image (variants of step):
+case-only fires, let-only fires, let+case fires, keylocal case test
+fires; a cond arm carrying an (assoc s ...) write inside a case arm
+DECLINES (fsm_vwrite). Producer: ksr-states cond gate tested the :else
+marker with a bare (= (form-nth form (- n 2)) :else) — a reader keyword
+FORM compared against a keyword VALUE, never true at this pin, so every
+:else cond read as :else-less and declined (correctly-shaped conds in
+value position hit the same defect in ksr-vals cond gate, which also
+used a bare (even? ...), as did one more cond walker). The arms own
+else? scan already used the house idiom — the gates did not. FIX
+(scratch, riding devlink43): both :else gates use (reader-keyword? +
+(name ...) = "else"); both even? calls use (= 0 (bit-and n 1)). No bare
+odd?/even? remain in the block. Sixth producer fix of the seat.
