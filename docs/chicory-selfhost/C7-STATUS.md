@@ -2199,3 +2199,14 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** at the install, the broker compile, broker_sim_rows (U3's done bar), and u1b_blobs_bytes, u1_facades,
   blob_enc, merkle_sorted and tl_01b.
 - **Blocked:** on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 15:40 ET
+
+- **Moved:** none (VS `claude/epic-gauss-plitax` `6b707c5b18`).
+- **Landing (3:32 PM):** the one eve mint for CP27 to CP30 is at 3,878 of 6,705 requests (file 150 of 237), 0 E. The
+  heavy eve files (eve.atom, flat/freeze) are still ahead. The landing lane names a risk: this box stops a background
+  job at 2 hours, at 4:42 PM.
+- **Running:** none. No eve-touching test until the install.
+- **Next:** at the install (CP27 to CP30 merged into zealous), the broker compile, broker_sim_rows, and the eve-backed
+  tests, one at a time.
+- **Blocked:** on the mint.
