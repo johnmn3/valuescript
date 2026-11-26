@@ -3199,3 +3199,17 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion, door_tuple, typed_array_sharing, carry_custody — **PASS**; the three new files
   JVM Clojure 1.12.0 0 failures. aset_retention 4/1 and scope_per_form 31/3: identical on CP26 7c781f15 (pre-existing).
 - **What remains in the probe (guest profile, this pair):** prog:lookup-value 27.5% (the var read by name each round) and box-i32 16.6% from hex. Next.
+
+## Perf-B — the speed gate's workload, unit 3: THE CHAR CODE OPERAND (gate 0.29; supersedes 6:3x's aab4dfa07e) — 2026-11-26 6:44 PM ET
+- **Layer: vs.base** (the emitters). Branch `perfb/int-door` @ **`370f7d2bea`** — land this sha (it carries units 1–2 and this). Records harvested through
+  THE SESSION, **records check stale 0** (definitions 17,649).
+- **What:** `(.charCodeAt s i)` as a bit or arithmetic operand in a boxed uni frame (s a local or literal, i a number of the frame) reads a STRING_LEAF's
+  byte inline — the index once as an f64, an integral index in range answers the byte, -1 at or past either end (the host's answer there, THE CHAR CODE IN
+  THE RUNG's measured rows); anything else is the h.ic1 call it was. Before: each read boxed its f64 index (past the box table) and called the host —
+  box-i32 16.6% of the probe's samples on pair 879fa737.
+- **Probe pair (PB box, over `370f7d2bea`):** builder `1db1edbeb79419cd`, land clean, **SPEED-GATE 1.04 s vs 7c781f15 3.61 s = 0.29 PASS**. Interleaved on
+  the gate's input (4 rounds, load1 ~1.1): unit 2's pair 578–599 ms → **this pair 367–374 ms** (CP26-compiled probe 3,692–4,373 ms: ~10x); digest =
+  sha256sum.
+- **Named tests (this pair):** charcode_operand (new, 10 — its expectations pass on the pre-change pair's host path), bit_let, var_array_read,
+  int_loop_door, raw_array, aget_inline, recur_feed, rung_loop, loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion,
+  door_tuple, typed_array_sharing, carry_custody — **PASS**. aset_retention 4/1, scope_per_form 31/3: identical on CP26 (pre-existing).
