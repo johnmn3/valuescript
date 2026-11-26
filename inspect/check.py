@@ -39,7 +39,10 @@ def finish():
 
 
 def main():
-    vs = os.path.join(VSROOT, "bin", "vs")      # this tree's vs, never the first on PATH (a worktree checks itself)
+    # this tree's vs, never the first on PATH (a worktree checks itself): VS_BIN, else the native `vs` when it is built
+    # (spike/chicory-selfhost/aot/out/vs), else bin/vs (the bash leg: its dashboard compile runs on wasmtime, minutes)
+    native = os.path.join(VSROOT, "spike", "chicory-selfhost", "aot", "out", "vs")
+    vs = os.environ.get("VS_BIN") or (native if os.access(native, os.X_OK) else os.path.join(VSROOT, "bin", "vs"))
     proc = subprocess.Popen([vs, "inspect", "--no-open"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                             start_new_session=True)
     out, url = [], None
