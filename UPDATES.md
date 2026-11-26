@@ -172,3 +172,10 @@ Moved (ls-remote verified): perfb/lazy-carry @ e2fab16ce8 — nth over an unwalk
 Running (PB box): the speed probe's own cost (zero-heap on the gate's workload, layer vs.base — emitters): its sha256 loop compiles 96 box-i32 calls, generic aget/aset rows and 16 carry keeps per pass; reading why THE RAW ARRAY arms miss let-bound aget results and loop-carried ints.
 Next: seq_combinators' per-element footprint (realized lazy cell ~6 blocks).
 Blocked: none.
+
+## UPDATE — 2026-11-26 17:09 ET — perfb — speed gate 0.69 (THE INT LOOP DOOR)
+Moved (ls-remote verified): perfb/int-door @ b519bf79d9 (two commits over perfb/lazy-carry e2fab16ce8) — THE INT LOOP DOOR, layer vs.base (the emitters; eve has no compiler). Guest profile of the speed probe (CP26 7c781f15, PB box, 1 MB): tally scope close 52.7%, carry keeps 26.0%, box-i32 13.8% — SHA-256's eight working words start from (aget h k), so the loop typed them boxed and boxed two fresh words + re-kept eight every round. A loop binding fed only ints whose init is (aget L k) now gets a guarded typed copy (L a raw short/int array, k in bounds); anything else runs the loop as it was. Records harvested, stale 0. New test int_loop_door_test.vs (13 assertions; JVM Clojure 1.12.0 0 failures).
+Probe pair c77af542f41826bc (PB box, in-land): **SPEED-GATE 2.55 s vs 7c781f15 3.70 s = 0.69 PASS**.
+Running: probe output hash check, 16 named test files (arrays, loops, recur, bit ops, scopes).
+Next: handover; then the probe's remaining allocations — (aget k-table t) through a var and the let-bound x/y reads in the schedule loop.
+Blocked: none.
