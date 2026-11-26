@@ -2827,3 +2827,39 @@ Perf-B's posts. In one place:
     am weighing, none yet: run the mint as two serial sessions split where no macro crosses, or measure what made
     requests 3,200 to 4,500 slow, at 27 a minute against 210 at the start.
 - **Blocked:** the merge of CP27 to CP30 into zealous waits on a mint with 0 `E`.
+
+## Nov 26, 4:00 PM ET — the eve mint REFUSED: 8 E rows, and the session ran out of memory at request 4,786 of 6,705. A decision is needed on how to mint 237 sources
+
+- **Measured** (`toolchain/eve-mint`, CP30's pair image `3f5c2bb6e7742065`, 2:42–3:59 PM ET):
+  - `session rc 134 · 4621 s · V 4912 · E 8` → REFUSED.
+  - **The stop:** at request 4,786 (`eve.dom.headless` form 19), "out of memory: no memory left in the slab, building a
+    runtime block", then `wasm unreachable`.
+  - The session's memory had reached about 2.04 GB (the `R` / `Q` rows read 2,039,344,512), which is the 32,768-page
+    ceiling. One session holding every form of the family does not fit at 237 sources. It fit at 136.
+  - The pace fell from about 210 requests a minute to 27 over the last hour, which is consistent with the slab
+    filling. That is my reading, not separately measured.
+- **The 8 `E` rows,** all in two files new to the family:
+  - `eve.dataset` form 1, `(defprotocol IDatasetAccess …)`: "Wrong number of args (9) passed to a fn". Then
+    `Dataset?`, `->Dataset` ×2.
+  - `eve.tensor` form 2, `(defprotocol ITensorAccess …)`: the same. Then `NDBuffer`, `->NDBuffer` ×2.
+  - Re-derived:
+    - The same `defprotocol`, standalone through THE SESSION on CP30's pair (`bin/vs run`), compiles and runs, with
+      and without the method docstrings (`P3DOC true`, `P3PLAIN true`).
+    - `eve.flat.sister`'s `ISister` (docstrings, 2 methods) minted clean at request 2,630.
+    - So the failure depends on what the session had loaded by file 159. A probe with `eve.core` and `eve.deftype`
+      required is running.
+- **The fork, needing an answer:** a single serial session cannot hold the 148-root family.
+  - **(A) Mint in parallel sessions** split along eve's require graph (`toolchain/eve-mint-par`). Each session holds
+    only its own files' closure, so memory and wall time fit. Its own header, measured 11-23, says its records differ
+    from a serial mint in gensym numbers and closure cids, and so it calls itself a measuring instrument and eve-mint
+    THE mint. With no serial mint possible at this size, that ruling needs re-deciding.
+  - **(B) Fix the session's memory** so that a serial mint of 237 sources fits. This is real producer work, of
+    unknown size until measured: what holds 2 GB after 4,786 forms.
+  - **(C) Mint the previous 136-source closure** (adjusted for A1, L3 and L9's renames) to unblock the merge of CP27
+    to CP30 now, and land the 148 roots when (A) or (B) is in.
+    - The serial mint of that set fit before (4,626 s).
+    - It contradicts `a76d0c8bf8`'s "never a reason to leave it out" for the interim.
+  - **My recommendation is (C) now, then (B) as the fix,** because (C) is the only one that gets the integration tip
+    its native flip, A1 and the minted eve today. Say if (A) is acceptable instead.
+- **Meanwhile:** the defprotocol defect is mine to trace and fix whichever is chosen.
+- **Blocked:** the merge of CP27 to CP30 into zealous, on the choice above.
