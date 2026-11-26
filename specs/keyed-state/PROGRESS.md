@@ -833,3 +833,15 @@ devlink41): accumulator-4 -> accumulator-3 at that one call. This is
 the fourth producer fix of the seat: (1) form equality via str ->
 mx= + keyword-name idiom (16+3 sites), (2) ksr-note-def! def-expansion
 clause, (3) ksr-slots-dup? cross-loop recur, (4) accumulator arity.
+
+## ACCUMULATOR FIX VERIFIED ON MINIMAL SHAPES; odd? CONVICTED — 2026-11-25 ~20:2x ET (successor seat 2)
+devlink41: fsm_bare and fsm_symparam COMPILE under VS_KSR=1 (RC=0) —
+the rewrite fires and links. The museum probes failed with a new X row
+naming odd?: the block called the program-side (odd? ...) in three
+places (case-walker default parity x2, a pairs-parity x1). The
+analyzers own house rule (leg-assoc-odd? comment, src/vs/analyzer.vs
+~3423) bars a bare odd? from compiler members — the pair link does not
+serve it; parity is (= 1 (bit-and n 1)). The minimal shapes never
+exercised those paths (no case-with-default, no pairs form), which is
+why they compiled. FIX (scratch, riding devlink42): all three calls
+replaced with the house idiom. Fifth producer fix of the seat.
