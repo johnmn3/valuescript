@@ -2530,3 +2530,21 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
 - **Bytes = the binary.** Public bytes API is `vs.bin` (core `binary` + eve.bin). Never hold binary data as a string, never join bytes with `str`, never cut bytes at a str/index-of or count index. The byte-string path is being retired: tuning it is wasted work.
 - **Landed / not:** CP27 landed at `8cac599215` (thread layer + emitter fix; its eve mint running). The rest (L9 http, L3a region, the two kernel binary items 9bf8fe3593/e79c734c7f, adapter moves, L8 net renames, the facades) is a later landing unit with a second eve mint. Until it lands, eve-backed programs compile eve from source (> 300 s): not a regression.
 - **Migration timing:** now — rebase onto the landed pair, write new code against `vs.*`, no new work on old names. After the later unit lands and eve is re-minted — move each requirer per the table.
+
+## Perf-B — TATWD item 3, unit 1 handover (THE LINE VIEW) — 2026-11-26 1:24 PM ET
+- **Item: THE LINE VIEW.** Branch `perfb/line-view` @ `b35ff40b0b` (the change `5bd2c466a2` + a merge of zealous
+  `e73fe8a5e4`; zealous's later commits touch none of its files). U2.2's lazy view for lines: a line cursor (kind 2) in the
+  existing xv view and `prog-h-lines-view` in `core.vs`; `vs.interop/line-seq` answers the view for a non-stdin stream or a
+  text-mode `java.io.BufferedReader` (System/in keeps one line ahead). The one behaviour change, documented at
+  `prog-h-lines-view`: a realized chunk reads up to 32 lines past the consumer.
+  - **Records check:** 17,613 definitions · stale 0 · doubled 0. `core.vs` via THE SESSION's harvest; `interop.vs` (eve
+    closure) via `toolchain/eve-mint`, changed records exactly `vs.interop/line-seq` + its closure, plus `line-source`'s built
+    stamp; the other 118 interop records keep their minter, c8bc69ea added as cutoff (procedure §1 step 5). Records only — no
+    kernel leg.
+  - **Probe pair, PB box (procedure §3 over `b35ff40b0b`):** builder `346ae424be1d4358`, core `f118b6ddf1eca327`, SYMTAB-VERIFY OK,
+    in-land speed gate vs CP25 **1.00 PASS**.
+  - **Named tests on that pair:** `d2_line_source_test`, `d2_stream_alloc_test`, `pkt_c6_state_test`, `pkt_a6d_runtime_test`,
+    `pkt_a4_lazy_test` — all PASS.
+  - **The defect it closes (fast-lines' cliff), re-derived at CP25:** `lc_lseq2` (grok/fast-lines-z, unmodified) over a
+    5,000,000-line CSV traps at 113 s, "out of memory: no memory left in the slab". On the probe pair: 5,000,000 lines, sum
+    correct, rc 0 in 117 s. At 500k: `(count (line-seq rdr))` 19,728 → 5,820 ms; the reduce 6,947 → 5,743 ms.
