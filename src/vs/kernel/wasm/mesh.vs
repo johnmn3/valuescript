@@ -490,37 +490,37 @@
        (vs_vf_signal_b))
      (wasm/defn f58 {:raw-memory true :export "mesh:vs.core/prog-h-mesh-yield"} [p0]
        (vs_vf_yield_b p0))
-     (wasm/defn f59 {:raw-memory true :export "mesh:vs.thread/mesh-active?"} []
+     (wasm/defn f59 {:raw-memory true :export "mesh:vs.base.thread/mesh-active?"} []
        (vs_mesh_active))
-     (wasm/defn f60 {:raw-memory true :export "mesh:vs.thread/mesh-pool-size"} []
+     (wasm/defn f60 {:raw-memory true :export "mesh:vs.base.thread/mesh-pool-size"} []
        (vs_vf_pool_size_b))
-     (wasm/defn f61 {:raw-memory true :export "mesh:vs.thread/mesh-spawn"} [p0]
+     (wasm/defn f61 {:raw-memory true :export "mesh:vs.base.thread/mesh-spawn"} [p0]
        (vs_vf_spawn_b p0))
-     (wasm/defn f62 {:raw-memory true :export "mesh:vs.thread/mesh-await"} [p0 p1]
+     (wasm/defn f62 {:raw-memory true :export "mesh:vs.base.thread/mesh-await"} [p0 p1]
        (vs_vf_await_b p0 p1))
-     (wasm/defn f63 {:raw-memory true :export "mesh:vs.thread/mesh-result"} [p0]
+     (wasm/defn f63 {:raw-memory true :export "mesh:vs.base.thread/mesh-result"} [p0]
        (vs_vf_result p0))
-     (wasm/defn f64 {:raw-memory true :export "mesh:vs.thread/mesh-claim"} [p0 p1]
+     (wasm/defn f64 {:raw-memory true :export "mesh:vs.base.thread/mesh-claim"} [p0 p1]
        (vs_vf_claim_b p0 p1))
-     (wasm/defn f65 {:raw-memory true :export "mesh:vs.thread/mesh-rethrow"} [p0]
+     (wasm/defn f65 {:raw-memory true :export "mesh:vs.base.thread/mesh-rethrow"} [p0]
        (vs_vf_rethrow p0))
-     (wasm/defn f66 {:raw-memory true :export "mesh:vs.thread/worker-id"} []
+     (wasm/defn f66 {:raw-memory true :export "mesh:vs.base.thread/worker-id"} []
        (vs_vf_tid_b))
-     (wasm/defn f67 {:raw-memory true :export "mesh:vs.thread/mesh-active?*"} []
+     (wasm/defn f67 {:raw-memory true :export "mesh:vs.base.thread/mesh-active?*"} []
        (vs_mesh_active))
-     (wasm/defn f68 {:raw-memory true :export "mesh:vs.thread/mesh-pool-size*"} []
+     (wasm/defn f68 {:raw-memory true :export "mesh:vs.base.thread/mesh-pool-size*"} []
        (vs_vf_pool_size_b))
-     (wasm/defn f69 {:raw-memory true :export "mesh:vs.thread/mesh-spawn*"} [p0]
+     (wasm/defn f69 {:raw-memory true :export "mesh:vs.base.thread/mesh-spawn*"} [p0]
        (vs_vf_spawn_b p0))
-     (wasm/defn f70 {:raw-memory true :export "mesh:vs.thread/mesh-await*"} [p0 p1]
+     (wasm/defn f70 {:raw-memory true :export "mesh:vs.base.thread/mesh-await*"} [p0 p1]
        (vs_vf_await_b p0 p1))
-     (wasm/defn f71 {:raw-memory true :export "mesh:vs.thread/mesh-result*"} [p0]
+     (wasm/defn f71 {:raw-memory true :export "mesh:vs.base.thread/mesh-result*"} [p0]
        (vs_vf_result p0))
-     (wasm/defn f72 {:raw-memory true :export "mesh:vs.thread/mesh-claim*"} [p0 p1]
+     (wasm/defn f72 {:raw-memory true :export "mesh:vs.base.thread/mesh-claim*"} [p0 p1]
        (vs_vf_claim_b p0 p1))
-     (wasm/defn f73 {:raw-memory true :export "mesh:vs.thread/mesh-rethrow*"} [p0]
+     (wasm/defn f73 {:raw-memory true :export "mesh:vs.base.thread/mesh-rethrow*"} [p0]
        (vs_vf_rethrow p0))
-     (wasm/defn f74 {:raw-memory true :export "mesh:vs.thread/worker-id*"} []
+     (wasm/defn f74 {:raw-memory true :export "mesh:vs.base.thread/worker-id*"} []
        (vs_vf_tid_b))
      (wasm/defn f75 {:raw-memory true :export "mesh:vs.core/prog-h-future-spawn"} [p0]
        (vs_vf_spawn_b p0))
@@ -530,7 +530,7 @@
        (vs_worker_p))
      (wasm/defn f78 {:raw-memory true :export "mesh:vs.core/prog--available-processors--0"} []
        (vs_vf_pool_size_b))
-     (wasm/defn f79 {:raw-memory true :export "mesh:vs.thread/thread-worker-loop"} []
+     (wasm/defn f79 {:raw-memory true :export "mesh:vs.base.thread/thread-worker-loop"} []
        (vs_thread_worker_loop_hook))
-     (wasm/defn f80 {:raw-memory true :export "mesh:vs.thread/thread-join"} [p0]
+     (wasm/defn f80 {:raw-memory true :export "mesh:vs.base.thread/thread-join"} [p0]
        (vs_vf_join_b p0))))

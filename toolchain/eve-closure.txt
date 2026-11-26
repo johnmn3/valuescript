@@ -59,7 +59,7 @@ src/java/nio/charset/IllegalCharsetNameException.vs
 src/java/nio/charset/cjk.vs
 src/java/nio/charset/Charset.vs
 src/java/lang/String.vs
-src/vs/thread.vs
+src/vs/base/thread.vs
 vendor/eve/adapters/core/vs/src/eve/host.vs
 vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 vendor/eve/src/eve/fast_proto.cljc

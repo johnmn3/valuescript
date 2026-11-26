@@ -314,6 +314,22 @@ static const vsmod_desc *so_open(imod *M, const char *path) {
  * one: the program's own stderr carries only the program (2026-11-24: the build's lines on it broke `vs run`'s stderr
  * parity with the bash, so the front kept `vs run` on the native engine). A host with its own build (imod.native: the
  * native embedder's resident emitter + cc into its cache) gives the object's path instead. */
+/* copy file `from` to `to`; 1 when every byte arrived */
+static int copy_file(const char *from, const char *to) {
+  FILE *i = fopen(from, "rb");
+  if (!i) return 0;
+  FILE *o = fopen(to, "wb");
+  if (!o) { fclose(i); return 0; }
+  char buf[65536];
+  size_t n;
+  int ok = 1;
+  while ((n = fread(buf, 1, sizeof buf, i)) > 0) if (fwrite(buf, 1, n, o) != n) { ok = 0; break; }
+  if (ferror(i)) ok = 0;
+  fclose(i);
+  if (fclose(o) != 0) ok = 0;
+  return ok;
+}
+
 static int engine_build(imod *M, char *so, size_t cap) {
   int pfd[2];
   char blog[4200];
@@ -322,16 +338,39 @@ static int engine_build(imod *M, char *so, size_t cap) {
     const char *b = strrchr(M->wasm, '/');
     snprintf(blog, sizeof blog, "%s/vs-interp-build.%s.log", td && *td ? td : "/tmp", b ? b + 1 : M->wasm);
   }
-  if (pipe(pfd) != 0) return 0;
+  /* the build's own copy of the module and its <stem>.names (vs-aot keys and names the object by them): the program
+   * may end, and its runner remove the module's directory, while the build still reads them. MEASURED before
+   * (2026-11-26): `vs -e` on the interpreter tier — the run's scratch directory /tmp/vs-run.<…>/ was removed under the
+   * build, ModC threw NoSuchFileException on e.names, and vs-aot kept the module's key as failed, so every later run of
+   * the same program said "failed earlier" */
+  char dir[4200], cw[4400], cn[4400], wn[4400];
+  snprintf(dir, sizeof dir, "%s/vs-interp-build.XXXXXX", td && *td ? td : "/tmp");
+  if (!mkdtemp(dir)) return 0;
+  const char *base = strrchr(M->wasm, '/');
+  base = base ? base + 1 : M->wasm;
+  snprintf(cw, sizeof cw, "%s/%s", dir, base);
+  snprintf(wn, sizeof wn, "%s", M->wasm);
+  size_t wl = strlen(wn);
+  if (wl > 5 && !strcmp(wn + wl - 5, ".wasm")) snprintf(wn + wl - 5, sizeof wn - (wl - 5), ".names");
+  snprintf(cn, sizeof cn, "%s", cw);
+  size_t cl = strlen(cn);
+  if (cl > 5 && !strcmp(cn + cl - 5, ".wasm")) snprintf(cn + cl - 5, sizeof cn - (cl - 5), ".names");
+  if (!copy_file(M->wasm, cw)) { rmdir(dir); return 0; }
+  int has_names = access(wn, R_OK) == 0 && copy_file(wn, cn);
+  if (pipe(pfd) != 0) { unlink(cw); if (has_names) unlink(cn); rmdir(dir); return 0; }
   posix_spawn_file_actions_t fa;
   posix_spawn_file_actions_init(&fa);
   posix_spawn_file_actions_adddup2(&fa, pfd[1], 1);
   posix_spawn_file_actions_addclose(&fa, pfd[0]);
   posix_spawn_file_actions_addopen(&fa, 2, blog, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-  char *argv[] = { (char *) M->engine, "--build", (char *) M->wasm, 0 };
+  /* the build removes its own copy when it ends: it outlives a program that ends first (the builder thread's cleanup
+   * below then never runs) */
+  char *argv[] = { "/bin/sh", "-c", "\"$1\" --build \"$2\"; s=$?; rm -rf \"$3\"; exit $s", "vs-interp-build",
+                   (char *) M->engine, cw, dir, 0 };
   pid_t pid;
-  if (posix_spawn(&pid, M->engine, &fa, 0, argv, environ) != 0) {
+  if (posix_spawn(&pid, "/bin/sh", &fa, 0, argv, environ) != 0) {
     fprintf(stderr, "vs-interp: cannot run %s\n", M->engine);
+    unlink(cw); if (has_names) unlink(cn); rmdir(dir);
     return 0;
   }
   close(pfd[1]);
@@ -343,6 +382,9 @@ static int engine_build(imod *M, char *so, size_t cap) {
   while (n && (so[n - 1] == '\n' || so[n - 1] == '\r')) so[--n] = 0;
   int st = 0;
   waitpid(pid, &st, 0);
+  unlink(cw);
+  if (has_names) unlink(cn);
+  rmdir(dir);
   if (!WIFEXITED(st) || WEXITSTATUS(st) != 0 || !n) {
     fprintf(stderr, "vs-interp: background build of %s failed (status %d; log %s); the module stays interpreted\n",
             M->wasm, st, blog);
