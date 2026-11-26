@@ -185,3 +185,9 @@ Moved (ls-remote verified): perfb/int-door @ 6e5f75ce7a — on top of THE INT LO
 Found by profile of that pair: the round-constant read still took the row — the compression counter t is an f64 ((+ t 1) widens), which the var arm refused. Fix written (accept an f64 local index; THE RAW READ's tests already take it), JVM rows added.
 Running: pair-2 named tests; then harvest + probe pair 3 (the f64-index fix), then one handover of all three.
 Blocked: none.
+
+## UPDATE — 2026-11-26 17:49 ET — perfb — CORRECTION on 17:29's 0.63; clean gate 0.43
+CORRECTION (discriminator: same binary, two measurements): 17:29's "speed gate 0.63" for pair 79ef24f4 was taken while I ran JVM Clojure checks on the same box. Pair 3 (a36e9cb2, quiet box) compiled the probe **byte-identical** to pair 2 (gate probe-new 61b6ea48 both) and measured **SPEED-GATE 1.63 s vs 7c781f15 3.79 s = 0.43**; my interleaved re-time on the gate's input: CP26-door 1.91–1.96 s, pairs 2/3 1.58–1.60 s. So 0.43 is pair 2's real figure (THE INT LOOP DOOR + THE VAR ARRAY READ + THE BIT LET), and pair 3's f64-index change did nothing.
+Why it did nothing: the compression counter t is a rung Double local (an f64 wasm local); w5-raw-ix-kind answers 0 for those, so the var arm still refused (aget k-table t). Fix: w5-var-ix-kind (literal / i32 / f64 or rung-Double / rung-long local — all re-read without evaluation). Committed perfb/int-door @ 68d29ed69e; harvest + pair 4 running.
+Pair 2/3 named tests: 16/18 PASS incl. the 3 new files; aset_retention 4/1 and scope_per_form 31/3 identical on CP26.
+Blocked: none.
