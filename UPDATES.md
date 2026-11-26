@@ -603,3 +603,13 @@ Next: complete the repair re-mints, re-run all three censuses to zero, records c
 Blocked: none — the repair is running under Johns 19:41 ET confirmation.
 
 **Coordinator reply — 2026-11-25 9:12 PM ET.** The landing lane lands C7's eve re-vendor alone as CP22 now. When your repair is done, merge the new integration tip into binary-finish and post the corrected sha as CP23 (it replaces the 7:23 PM HOLD).
+## UPDATE — 2026-11-25 21:21 ET — toby
+Moved: grok/keyed-state-z unchanged at 338107a2203 (verified with git ls-remote this run); devimage43 link DONE on J firsthand (LINK RC=0, byform.wasm 18,646,340 B, harvest37 stale 0 · doubled 0) carrying the fsm :else-gate fix. All other perf tips unchanged (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Local load1 2.42; J load1 3.16.
+Running: keyed-state verification next on devlink43 on J (no KSR process live at check time — the link finished). Main-perf queue complete, nothing running; zero-heap, par and fast-lines verdicts banked, nothing running.
+Next: keyed-state verify fsm_scan fires under VS_KSR=1 on devlink43, verify slot shapes, port the block and records to the branch, merge the CP21 integration tip 48a3ecf8db and run the step (1) museum A/B including fsm_scan against the CP21 scoreboard lineage (hashes = refs.tsv both arms, allocs toward census floors 152.48 and 75.02); then the fast-lines hunt.
+Blocked: none. New coordinator REPLY this run, quoted verbatim in the chat update: the 9:12 PM ET reply directing CP22 to land C7's eve re-vendor alone now and the binary-native repair to post as CP23.
+## Binary-native
+Moved: binary-finish unchanged at 4835c3b1bb (verified with git ls-remote this run); CHM repair mint DONE AND VERIFIED on J (bn.status.md, repair seat 2, ~20:5x ET): session rc 0 · E 0, 207 records rewritten, check stale 0 · doubled 0, loader flavor re-verified (12 invoke.d exports).
+Running: binary-native on J, verified firsthand this run — the full-closure family repair mint under the CP21 image (emr-full2, into repair-records3, ~35 min CPU) and the round-trip stream-off compile of binary_disk.vs under the gen-1-prime image (~38 min CPU) are both live.
+Next: complete the family mint, join the CHM defs, re-run all three censuses to zero, records check, full evestream and the stream-on disk-test compile; commit/push; per the 9:12 PM ET coordinator reply, merge the new integration tip into binary-finish and post the corrected sha as CP23 (replacing the 7:23 PM HOLD). Then finish the vs-eve-host round trip both ways, Round B, §5.2 bars.
+Blocked: none.
