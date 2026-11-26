@@ -13,7 +13,7 @@ b0+1684 2 5 5 9 9
 b0+1686 2 6 11 6 34
 b0+1692 2 6 7 8 110
 b0+1693 2 7 11 8 109
-b0+1705 2 -187 7 -187 70 vs.jit-wasm/w5-body-rung-frame?
+b0+1705 2 7 86 7 110 vs.jit-wasm/w5-body-rung-frame?
 b0+1904 2 7 60 7 111 vs.jit-wasm/-wuni-param-env-build
 b0+2409 2 7 124 7 136 vs.jit-wasm/ir-body
 b0+2417 2 7 112 7 137

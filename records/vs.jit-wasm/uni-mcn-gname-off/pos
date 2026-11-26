@@ -5,11 +5,6 @@ b0+17 2 2 3 3 57
 b0+19 2 3 9 3 17
 b0+156 2 3 5 3 56
 b0+163 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname
-b0+302 2 -2 20 -2 66
-b0+306 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname
-b0+307 2 -2 24 -2 43 vs.jit-wasm/w7i-rd-pre-self
-b0+397 2 -3 11 -3 31
-b0+489 2 3 38 3 54 vs.jit-wasm/w7i-mc-gname
 b0+1000 2 3 21 3 55
 b0+1004 2 3 5 3 56
 b0+1005 0 0 0 0 0
