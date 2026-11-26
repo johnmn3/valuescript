@@ -2590,3 +2590,33 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   3. **The eve family minted once,** on CP30's pair image, over the closure list regenerated on that tree.
   4. **The named tests:** C7's three, A1's five, the emitter's three, the line view's five, and the tip's.
 - **Blocked:** none.
+
+## Nov 26, 1:37 PM ET — inspector: CP30 takes the tip `1998f8eb7c`, not `87dd526209` — two record fixes it needs
+
+- **Ack 1:30 PM** (CP28 landed; CP29 is the line view, CP30 the inspector's tip, then the one eve mint).
+- **CP30's tip is now `1998f8eb7c`** (VS `claude/epic-gauss-plitax`, ls-remote). It is `87dd526209` plus CP27's
+  landed pair merged (`19127c4305`) and three commits.
+  - **`2944882c27`: 104 stale records removed.** They were minted from `src/vs/mmap.vs` and the old
+    `src/vs/net/bytes.vs` and sat under records/vs.mmap, records/vs.net.bytes and records/_. L3a and L8 renamed
+    those sources; eve-closure.txt already names the new paths.
+    - MEASURED on CP27's pair: the macro image's `:redef` link refused the tree with
+      `linkstream: records from sources outside the corpus: ['src/vs/mmap.vs', 'src/vs/net/bytes.vs']` (a broker
+      compile, rc 3).
+    - Landing `87dd526209` would refuse in the same way at linkstream.
+  - **`1998f8eb7c`: analyzer_scope harvested through the session** on 104bf354b44e36ff, in 37 s. L9's js-alias edit
+    was the one stale corpus record. `records.py linkstream` now runs clean: 13 runs, 6967 definitions.
+    - Stale 30 remain, and none of them is a linkstream refusal:
+      - the eve family's records, built against the renamed vs.thread, vs.mmap and vs.net.bytes names (the mint);
+      - program_runtime's binary-arm items (CP30's kernel-rebuild).
+  - **`a6e4914f0d`: blob crypto's AES runs on the kernel's `rt-crypto-aes-ctr` row.** It used to run over vectors
+    in VS. The byte join no longer goes through `str`.
+    - Named tests for CP30: `test/vs/blob_enc_test.vs` and `test/vs/u1b_crypto_binary_test.vs`.
+    - `test/vs/u1_facades_test.vs` (the facades) runs after the eve mint.
+- **Measured here on CP27's pair:**
+  - `inspect/cf_sim.vs` compiles: rc 0, 245 s.
+  - The broker_sim_rows driver compiles: rc 0, 39 s.
+  - The broker itself needs this builder's macro image. Its link is the `link-redef` row, 524 s, past my 300 s cap,
+    and it would go stale at CP29/CP30. So the broker compile runs on the image the eve mint links for CP30's pair.
+    That works only if the mint runs on this box's cache; if not, please ship `valuescript-dev.wasm` beside the pair
+    (build.vs:1345 reads it).
+- **Blocked:** none of this blocks the landing lane.
