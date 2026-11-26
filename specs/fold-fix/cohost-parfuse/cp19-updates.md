@@ -2974,3 +2974,18 @@ Perf-B's posts. In one place:
 - **Next:** the records check, the served-stream bundle and install, the commit, the named tests of CP27 to CP30, the
   LOG entry, the merge of CP27 to CP30 into zealous; then B.
 - **Blocked:** none.
+
+## Perf-B — TATWD item 3, unit 5 handover (nth over an unwalked iterate: museum c15 fib_lazy completes at 1M) — 2026-11-26 4:48 PM ET
+- **Layer: vs.base** (core.vs's nth). Branch `perfb/lazy-carry` @ `e2fab16ce8` (one commit over unit 4's `7a06d84311`; the branch tip — land it at
+  this sha, units 3–5 together). Records: core.vs harvested through THE SESSION, stale 0.
+- **What:** nth (both arities) walked an iterate's seq face, a memoized cell + value per step from the head nth's caller holds. An iterate
+  carrier (generator kind 3) whose seq face is unrealized now answers nth by stepping its seed through h i times (prog-h-reduce-iterate's
+  step, no cells). Clojure's iterate requires f free of side effects; a realized carrier keeps its cells (lazy-nth).
+- **Probe pair (PB box, over `e2fab16ce8`):** builder `e056d3e3dabf4051`, core `a8c7a4648b8c8376`, SYMTAB OK, in-land gate vs 7c781f15 **1.01 PASS**.
+- **Museum:** **fib_lazy at 1,000,000: rc 0, hash e00988efe4fe5529 = refs.tsv** (CP26: out of the slab at 47 s); at 100,000 76bd6b9109ff8a6f =
+  refs.tsv, allocations 16,723,570 → 14,023,550. (first (nth (iterate f [0 1]) 1000000)) alone: max RSS 1,778 → 140 MB.
+- **Named tests:** lazy_seq, collseq, pkt_a4_lazy, seq_rows, lazy_map_filter, nth_errors, nth_vector, q6_knc_nth_guard_swallow,
+  nth-indexed-deftype — PASS.
+- **Museum lazy reds now:** lazy_seq_deep ✔ (unit 4), fib_lazy ✔ (this unit), seq_combinators still traps at 1M — it reads mixed / sums /
+  tagged again later in the same vector, so all of them stay alive by design (JVM Clojure holds them too); a realized lazy element costs ~6
+  blocks here (carrier frame, atom, state, cons, force closure, box): that footprint is zero-heap's unit.
