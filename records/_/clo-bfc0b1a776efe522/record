@@ -1,0 +1,36 @@
+vs-record 1
+name clo-bfc0b1a776efe522
+source vendor/eve/src/eve/deftype_proto/alloc.cljc
+span sha256:ca91ef213a337ad5c00c0bb1ac1b548e5759ff199c2f5856a73db670667d89cf 12104
+module clo-bfc0b1a776efe522 clo-bfc0b1a776efe522.wasm sha256:dfe11ef675e967ba5a9eee1290ff34d30f74bd46335298ed92f64619abfb7c83 3609 kind=1 cid=clo-bfc0b1a776efe522 capc=1 argc=1 arity=66
+leaf clo-bfc0b1a776efe522 0 "nth"
+leaf clo-bfc0b1a776efe522 1 "vs.core/rt-addr"
+leaf clo-bfc0b1a776efe522 2 "vs.core/rt-lng-bits"
+leaf clo-bfc0b1a776efe522 3 "vs.core/num-mul"
+leaf clo-bfc0b1a776efe522 4 "eve.host/LOCKS"
+leaf clo-bfc0b1a776efe522 5 "lookup-value"
+leaf clo-bfc0b1a776efe522 6 "vs.core/num-ge"
+leaf clo-bfc0b1a776efe522 7 "eve.host/locking: no lock slot left"
+leaf clo-bfc0b1a776efe522 8 "\x02:slots"
+leaf clo-bfc0b1a776efe522 9 "vs.core/rt-kvmap-own"
+leaf clo-bfc0b1a776efe522 10 "ex-info"
+leaf clo-bfc0b1a776efe522 11 "throw-error"
+leaf clo-bfc0b1a776efe522 12 "eve.host/lock-table"
+leaf clo-bfc0b1a776efe522 13 "vs.core/num-add"
+leaf clo-bfc0b1a776efe522 14 "mmap/load-i32"
+leaf clo-bfc0b1a776efe522 15 "mmap/cas-i32!"
+leaf clo-bfc0b1a776efe522 16 "vs.core/num-inc"
+leaf clo-bfc0b1a776efe522 17 "vs.core/num-dec"
+leaf clo-bfc0b1a776efe522 18 "vs.core/num-bnot"
+leaf clo-bfc0b1a776efe522 19 "vs.base.thread/worker-id*"
+leaf clo-bfc0b1a776efe522 20 "vs.core/num-equals"
+leaf clo-bfc0b1a776efe522 21 "mmap/i32"
+leaf clo-bfc0b1a776efe522 22 "mmap/i32!"
+leaf clo-bfc0b1a776efe522 23 "vs.core/num-zero?"
+leaf clo-bfc0b1a776efe522 24 "mmap/wait-i32"
+leaf clo-bfc0b1a776efe522 25 "identity"
+leaf clo-bfc0b1a776efe522 26 "clo-7c307ecaebbfe9c9"
+leaf clo-bfc0b1a776efe522 27 "clo-e1a3bdedae965830"
+leaf clo-bfc0b1a776efe522 28 "try-runtime"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -3,7 +3,7 @@ name eve.crypto/sha256
 source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
 span sha256:65a6d61ca61c22817c45ebdbb4e1506221ed012e46271f0cd2dffa3938b20f39 92
 module meta meta.wasm sha256:9a763145bdfbdb87b0670594054bb6cabb17f934598b03400dfe497444c97cb8 781 kind=0
-module fn fn.wasm sha256:a8985cffe6fd385eb92f1aa2d24072e3fac5fa12857fdc3f3cdd5da3e0972ec1 1413 kind=1 arity=65
+module fn fn.wasm sha256:8683dcce7486bbf67cd698cfd60215074c8d9c0b00e8225d11c9c58ab6e14e07 1428 kind=1 arity=65
 leaf meta 0 "eve.crypto/sha256"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,18 +25,18 @@ leaf fn 1 "vec"
 leaf fn 2 "count"
 leaf fn 3 "number-zero?"
 leaf fn 4 ""
-leaf fn 5 "vs.net.bytes/-table"
+leaf fn 5 "vs.base.net.bytes/-table"
 leaf fn 6 "vs.core/rt-strleaf"
 leaf fn 7 "nth"
 leaf fn 8 "vs.core/rt-strput"
 leaf fn 9 "vs.core/rt-strleaf-done"
 leaf fn 10 "vs.core/rt-crypto-sha256"
-leaf fn 11 "vs.net.bytes/len"
+leaf fn 11 "vs.base.net.bytes/len"
 leaf fn 12 "transient"
-leaf fn 13 "vs.net.bytes/at"
+leaf fn 13 "vs.base.net.bytes/at"
 leaf fn 14 "conj!"
 leaf fn 15 "persistent!"
-inline vs.net.bytes/ints
-inline vs.net.bytes/of-ints
+inline vs.base.net.bytes/ints
+inline vs.base.net.bytes/of-ints
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

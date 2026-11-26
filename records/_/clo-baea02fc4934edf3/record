@@ -5,4 +5,4 @@ span sha256:936036f4142be9517f14430cf8874512e3b4a03cd6ac4fd4bfa49d06cb8351b9 465
 module clo-baea02fc4934edf3 clo-baea02fc4934edf3.wasm sha256:12dd5c7ca30dfa8159fba54f623142f39c52a3af5a2b2fc7b12cf6a785fbe232 517 kind=1 cid=clo-baea02fc4934edf3 capc=1 argc=2 arity=67
 leaf clo-baea02fc4934edf3 0 "eve.net.ed25519/select"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

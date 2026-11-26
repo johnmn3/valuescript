@@ -1,0 +1,26 @@
+vs-record 1
+name clo-d746f94ac0a3d293
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:26dea0652dd44c29c7052b6bea424d51fc31b83db1eb79d5d2bb1538f3e4ab37 1736
+module clo-d746f94ac0a3d293 clo-d746f94ac0a3d293.wasm sha256:abedc82791ff4a1c4df13b88f3f3845032733f0bf8e94c1df784908b73372896 1513 kind=1 cid=clo-d746f94ac0a3d293 capc=1 argc=1 arity=66
+leaf clo-d746f94ac0a3d293 0 "seq?"
+leaf clo-d746f94ac0a3d293 1 "\x01quote"
+leaf clo-d746f94ac0a3d293 2 "first"
+leaf clo-d746f94ac0a3d293 3 "vs.core/num-equals"
+leaf clo-d746f94ac0a3d293 4 "list"
+leaf clo-d746f94ac0a3d293 5 "lookup-value"
+leaf clo-d746f94ac0a3d293 6 "clo-d746f94ac0a3d293"
+leaf clo-d746f94ac0a3d293 7 "vs--closure"
+leaf clo-d746f94ac0a3d293 8 "rest"
+leaf clo-d746f94ac0a3d293 9 "map"
+leaf clo-d746f94ac0a3d293 10 "apply"
+leaf clo-d746f94ac0a3d293 11 "meta"
+leaf clo-d746f94ac0a3d293 12 "with-meta"
+leaf clo-d746f94ac0a3d293 13 "vector?"
+leaf clo-d746f94ac0a3d293 14 "mapv"
+leaf clo-d746f94ac0a3d293 15 "map?"
+leaf clo-d746f94ac0a3d293 16 "vs.core/rt-kvmap-own"
+leaf clo-d746f94ac0a3d293 17 "clo-606834147edd25f2"
+leaf clo-d746f94ac0a3d293 18 "into"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

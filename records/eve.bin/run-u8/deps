@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.deftype-proto.alloc/node-u8
 eve.flat-io/u8
 eve.host/field
-list
 some?
 vs.core/prog-h-def-meta!
 vs.core/rt-field

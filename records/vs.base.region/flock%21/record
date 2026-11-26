@@ -1,0 +1,25 @@
+vs-record 1
+name vs.base.region/flock!
+source src/vs/base/region.vs
+span sha256:fbed2ae6a39066c355f44f8032280199fcd57ad17e67db8fd46c28fe7fcde091 811
+order 1000000
+module fn fn.wasm sha256:df4e55b747f5733e52dfa03d27404c5cbb0fee1566880fd49d4515fa4586c0cf 1877 kind=1 arity=67
+leaf fn 0 "vs.base.region/OP_FLOCK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.base.region/request!"
+leaf fn 3 "number?"
+leaf fn 4 "less-than"
+leaf fn 5 "vs.base.region/EAGAIN"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.base.region/EACCES"
+leaf fn 8 "vs.mmap: "
+leaf fn 9 "cannot lock "
+leaf fn 10 ": errno "
+leaf fn 11 "str"
+leaf fn 12 "\x02:errno"
+leaf fn 13 "\x02:path"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "ex-info"
+leaf fn 16 "throw-error"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

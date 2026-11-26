@@ -1,0 +1,30 @@
+vs-record 1
+name clo-9472c7504b567ff4
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module clo-9472c7504b567ff4 clo-9472c7504b567ff4.wasm sha256:2bfcf86735b0a97f597ca6d88c8f4570853857c26ed7a18a33aefc3f4b726c8f 2244 kind=1 cid=clo-9472c7504b567ff4 capc=0 argc=1 arity=65
+leaf clo-9472c7504b567ff4 0 "\x02:vs-lay-1614440388"
+leaf clo-9472c7504b567ff4 1 "vs.core/rt-slot-ref"
+leaf clo-9472c7504b567ff4 2 "\x02:b"
+leaf clo-9472c7504b567ff4 3 "vs.core/rt-field"
+leaf clo-9472c7504b567ff4 4 "\x02:vs-lay-1414753326"
+leaf clo-9472c7504b567ff4 5 "\x02:c"
+leaf clo-9472c7504b567ff4 6 "some?"
+leaf clo-9472c7504b567ff4 7 "eve.bin/host-bytes-type"
+leaf clo-9472c7504b567ff4 8 "lookup-value"
+leaf clo-9472c7504b567ff4 9 "vs.interop/type-of"
+leaf clo-9472c7504b567ff4 10 "identical?"
+leaf clo-9472c7504b567ff4 11 "\x02:off"
+leaf clo-9472c7504b567ff4 12 "eve.bin/->bytes"
+leaf clo-9472c7504b567ff4 13 "eve.core/IIndexed--vs-t--nth"
+leaf clo-9472c7504b567ff4 14 "vs.core/rt-ptab-fn"
+leaf clo-9472c7504b567ff4 15 "vs.core/num-sub"
+leaf clo-9472c7504b567ff4 16 "\x02:n"
+leaf clo-9472c7504b567ff4 17 "vs.core/num-add"
+leaf clo-9472c7504b567ff4 18 "eve.bin/lines-seq"
+leaf clo-9472c7504b567ff4 19 "eve.core/ISeqable--vs-t--seq"
+leaf clo-9472c7504b567ff4 20 "vs.core/rt-ptab-call1"
+leaf clo-9472c7504b567ff4 21 "seq?"
+leaf clo-9472c7504b567ff4 22 "eve.core/host-seq"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

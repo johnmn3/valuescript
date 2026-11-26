@@ -1,0 +1,14 @@
+vs-record 1
+name vs.base.region/resident?
+source src/vs/base/region.vs
+span sha256:4a81b56f737c68f3337e7b93ed57bdc6a4c20bdfd00c5a8e2e479dd2219c1cf4 151
+order 1000000
+module fn fn.wasm sha256:4dc7817f7c6109446c5fb4c9fb98a2dba8732c133b3450dcee3c96fc5c7bbac6 695 kind=1 arity=66
+leaf fn 0 "\x02:bits"
+leaf fn 1 "get"
+leaf fn 2 "quot"
+leaf fn 3 "nth"
+leaf fn 4 "rem"
+leaf fn 5 "values-not-equal"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

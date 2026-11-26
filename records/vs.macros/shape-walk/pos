@@ -3,38 +3,21 @@ vs-pos 1 relative
 b0+11 2 2 13 2 41
 b0+19 2 2 3 10 12
 b0+21 2 3 14 3 28 vs.macros/-truthy?
-b0+165 2 -11 19 -2 62
-b0+167 2 -35 11 -35 42
-b0+171 2 -11 19 -2 62
-b0+359 2 -39 7 -39 45 or
-b0+447 2 -11 19 -2 62
-b0+454 2 -22 11 -2 66
-b0+462 2 -11 19 -2 62
-b0+465 2 3 14 3 28 vs.macros/-truthy?
 b0+466 2 3 9 8 53 and
 b0+552 2 4 19 4 40
 b0+560 2 4 14 4 41
 b0+641 2 3 9 8 53 and
-b0+643 2 -30 40 -30 87 vs.macros/arr-push
 b0+727 2 5 14 5 28 vs.macros/-js-obj?
-b0+815 2 -39 7 -39 45 or
-b0+843 2 -34 9 -25 20
-b0+848 2 -39 7 -39 45 or
-b0+1614 2 5 14 5 28 vs.macros/-js-obj?
-b0+1620 2 -30 40 -30 87 vs.macros/arr-push
+b0+1620 2 3 9 8 53 and
 b0+1706 2 6 14 6 29 vs.macros/-truthy?
-b0+2151 2 -27 17 -27 38
-b0+2153 2 -32 36 -32 43 vs.macros/-vec0
-b0+2235 2 -39 28 -39 43 vs.macros/-js-obj?
-b0+2237 2 -37 18 -37 50 vs.macros/-js-get
+b0+2151 2 3 9 8 53 and
+b0+2237 2 7 24 7 46 vs.macros/-js-get
 b0+2390 2 7 14 7 47 vs.macros/-truthy?
-b0+2837 2 -39 28 -39 43 vs.macros/-js-obj?
-b0+2923 2 -17 17 -14 80 vs.macros/-js-get
-b0+3076 2 -18 19 -18 53 vs.macros/-truthy?
+b0+2837 2 3 9 8 53 and
+b0+2923 2 8 29 8 50 vs.macros/-js-get
+b0+3076 2 8 19 8 51 vs.macros/-truthy?
 b0+3523 2 8 14 8 52
-b0+3604 2 -39 28 -39 43 vs.macros/-js-obj?
-b0+3612 2 -30 40 -30 87 vs.macros/arr-push
-b0+3620 2 3 9 8 53 and
+b0+3604 2 3 9 8 53 and
 b0+3704 2 3 5 10 11
 b0+3706 2 9 11 9 32
 b0+3714 2 9 7 9 37

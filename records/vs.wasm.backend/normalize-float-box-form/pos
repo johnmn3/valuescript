@@ -20,7 +20,7 @@ b0+604 2 9 17 9 144 vs.wasm.backend/call-fi
 b0+606 2 9 62 9 142
 b0+608 2 9 98 9 141
 b0+622 2 9 62 9 142
-b0+626 2 -11 12 -11 22 vs.wasm.backend/cx-mb
+b0+626 2 9 48 9 143
 b0+630 2 9 17 9 144 vs.wasm.backend/call-fi
 b0+646 2 8 11 10 20
 b0+652 2 6 5 10 21

@@ -1,0 +1,9 @@
+vs-record 1
+name clo-fc6aa70329ad0d18
+source src/vs/base/region.vs
+span sha256:d8d1bafc1deb2c2bd05d54f52e605b7b899156842cb35482534ffb9017cdce32 270
+module clo-fc6aa70329ad0d18 clo-fc6aa70329ad0d18.wasm sha256:ae3c55dbe1d0df468acba7e9003044b9e19f1f412c32ae77009a9f507e64a0fc 499 kind=1 cid=clo-fc6aa70329ad0d18 capc=1 argc=1 arity=66
+leaf clo-fc6aa70329ad0d18 0 "mmap/store-i32!"
+leaf clo-fc6aa70329ad0d18 1 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

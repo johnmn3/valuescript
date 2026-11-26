@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 13 2 22
-b0+68 2 -8 26 -8 76
+b0+68 2 2 8 2 23
 b0+149 2 2 3 3 48 and
 b0+235 2 2 24 2 47 vs.analyzer/special-form-name?
 b0+1333 2 2 3 3 48 and

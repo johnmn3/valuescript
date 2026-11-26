@@ -1,0 +1,24 @@
+vs-record 1
+name vs.base.region/unmap!
+source src/vs/base/region.vs
+span sha256:4eb24c59a85c8683b8bdf4100d56685d1440f5d40daa82adbcb2b00202e026d2 96
+order 1000000
+module fn fn.wasm sha256:9cbfadddc5d2976add091025ce2b6613baa985dbcda9e484e1d353d64dc3fc2b 1150 kind=1 arity=65
+leaf fn 0 "\x02:path"
+leaf fn 1 "get"
+leaf fn 2 "vs.base.region/OP_UNMAP"
+leaf fn 3 "lookup-value"
+leaf fn 4 "\x02:addr"
+leaf fn 5 "vs.base.region/request!"
+leaf fn 6 "number?"
+leaf fn 7 "less-than"
+leaf fn 8 "vs.mmap: "
+leaf fn 9 "cannot unmap "
+leaf fn 10 ": errno "
+leaf fn 11 "str"
+leaf fn 12 "\x02:errno"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "ex-info"
+leaf fn 15 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

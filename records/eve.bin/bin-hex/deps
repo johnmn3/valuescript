@@ -1,8 +1,9 @@
 apply
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.bin/ubyte
 eve.host/field
-list
 map
 nth
 range

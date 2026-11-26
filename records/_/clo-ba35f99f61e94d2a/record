@@ -1,0 +1,17 @@
+vs-record 1
+name clo-ba35f99f61e94d2a
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module clo-ba35f99f61e94d2a clo-ba35f99f61e94d2a.wasm sha256:9f0ef6d8038873df1eacf24f3c331f8d198ef942078e532c5ab103b1ad51149d 876 kind=1 cid=clo-ba35f99f61e94d2a capc=1 argc=1 arity=66
+leaf clo-ba35f99f61e94d2a 0 "map?"
+leaf clo-ba35f99f61e94d2a 1 "Eve tagged type expects a field map"
+leaf clo-ba35f99f61e94d2a 2 "\x02:tag"
+leaf clo-ba35f99f61e94d2a 3 "\x01eve.bin\x00Lines"
+leaf clo-ba35f99f61e94d2a 4 "\x02:value"
+leaf clo-ba35f99f61e94d2a 5 "vs.core/rt-kvmap-own"
+leaf clo-ba35f99f61e94d2a 6 "ex-info"
+leaf clo-ba35f99f61e94d2a 7 "throw-error"
+leaf clo-ba35f99f61e94d2a 8 "\x02:b"
+leaf clo-ba35f99f61e94d2a 9 "get"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

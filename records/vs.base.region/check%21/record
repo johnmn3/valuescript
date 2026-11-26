@@ -1,0 +1,18 @@
+vs-record 1
+name vs.base.region/check!
+source src/vs/base/region.vs
+span sha256:1f8710e08af08fc61d659b29aefaf2ecb1eadf4d0e016b9a9a697e72527a22b3 376
+order 1000000
+module fn fn.wasm sha256:04524fbcf035d89494aa53b1176a333154b99d64e2a2dbacf4b62644bfd2c26c 1044 kind=1 arity=67
+leaf fn 0 "number?"
+leaf fn 1 "less-than"
+leaf fn 2 "vs.mmap: "
+leaf fn 3 ": errno "
+leaf fn 4 "str"
+leaf fn 5 "\x02:errno"
+leaf fn 6 "\x02:path"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "ex-info"
+leaf fn 9 "throw-error"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

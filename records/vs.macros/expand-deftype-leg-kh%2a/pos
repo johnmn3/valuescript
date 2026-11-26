@@ -91,14 +91,8 @@ b0+5350 2 39 55 39 98
 b0+5358 2 39 47 39 123 vs.macros/-list4
 b0+5361 2 39 99 39 114 vs.macros/-make-map
 b0+5783 2 39 47 39 123 vs.macros/-list4
-b0+6118 2 -180 127 -180 134 vs.macros/-kw
-b0+6189 2 39 47 39 123 vs.macros/-list4
-b0+6217 2 -284 33 -284 107 vs.macros/-acc-into
-b0+6230 2 39 47 39 123 vs.macros/-list4
 b0+6241 2 37 45 39 124
 b0+6242 2 36 37 39 125 vs.macros/-list4
-b0+6480 2 -181 58 -181 108 vs.macros/-sym
-b0+6484 2 36 37 39 125 vs.macros/-list4
 b0+6701 2 27 26 39 126 vs.macros/-acc-push
 b0+6714 2 27 15 41 106 vs.macros/-acc-push
 b0+6717 2 40 34 40 47 vs.macros/-sym

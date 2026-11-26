@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.bin/->bytes
 eve.bin/host-bytes?
 eve.flat-io/chunk-bytes
 eve.host/field
-list
 some?
 vs.core/prog-h-def-meta!
 vs.core/rt-field

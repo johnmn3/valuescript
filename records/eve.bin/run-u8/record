@@ -1,8 +1,8 @@
 vs-record 1
 name eve.bin/run-u8
 source vendor/eve/src/eve/bin.cljc
-span sha256:88bb32cbe0a0c655108c7aa8fa491db3cbeaee779cc5806a4ba6224904f2a268 194
-module meta meta.wasm sha256:4140ca049691b7ffe0cff03b11896bc0368902abdf1feabc56be9d2e40acefc9 873 kind=0
+span sha256:d9d2f8ce1d7baf9bf1d49390edd523a23931e1d2e8186cd86f1cb89526323e17 199
+module meta meta.wasm sha256:735d73266a281767a1a3898d894c596f2a6b9138186e2213748a83a5ea611972 949 kind=0
 module fn fn.wasm sha256:3da00b90938607fd831ea666d34a6aa8ad1203e0012cd48ed3c25d72221bb5d9 1116 kind=1 arity=66
 leaf meta 0 "eve.bin/run-u8"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -16,12 +16,15 @@ leaf meta 8 "\x02:doc"
 leaf meta 9 "The unsigned byte at absolute offset i of b's source."
 leaf meta 10 "\x02:arglists"
 leaf meta 11 "\x01b"
-leaf meta 12 "\x01i"
-leaf meta 13 "\x02:private"
+leaf meta 12 "\x02:tag"
+leaf meta 13 "\x01Bin"
 leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
+leaf meta 15 "with-meta"
+leaf meta 16 "\x01i"
+leaf meta 17 "\x02:private"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:vs-lay-1414753326"
 leaf fn 1 "vs.core/rt-slot-ref"
 leaf fn 2 "\x02:c"
@@ -33,4 +36,4 @@ leaf fn 7 "\x02:blk"
 leaf fn 8 "eve.deftype-proto.alloc/node-u8"
 inline eve.flat-io/u8
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

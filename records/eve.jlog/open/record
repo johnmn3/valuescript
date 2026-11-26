@@ -5,7 +5,7 @@ span sha256:c15ee0514c5fdaa935f15e50863de46f9ed26ddde4eeb7b4cf32d279e627a2ef 123
 module meta meta.wasm sha256:ff2cec060222563b7137f858da8001345dd9983e796d8a3d959cd45493bbe8ed 1142 kind=0
 module fn fn.wasm sha256:c00ad5a0553b57d964950bae0935297a33926dafb994d1607017c21e54d34694 533 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:de61d2d5f18b19cb401e703df5828858fce522ebf5da3e530a076039ffce45ec 489 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:2545d8a233a20a1c8bff95f2955688efea7796a2ab7ce4ae3473e2d4035cda24 7192 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:c185e730fce263f2a04702c4809430717429f5e176afbb79426d933fe01ad976 7199 kind=1 arity=67
 leaf meta 0 "eve.jlog/open"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,7 +31,7 @@ leaf fn.1 0 "eve.jlog/open"
 leaf fn.2 0 "\x02:min"
 leaf fn.2 1 "\x02:create?"
 leaf fn.2 2 "vs.core/rt-kvmap-own"
-leaf fn.2 3 "vs.mmap/map-file!"
+leaf fn.2 3 "vs.base.region/map-file!"
 leaf fn.2 4 "\x02:addr"
 leaf fn.2 5 "get"
 leaf fn.2 6 "vs.core/rt-win-open"
@@ -102,4 +102,4 @@ inline eve.jlog/pow2?
 inline eve.mem/-load-i32
 inline eve.region/open-mmap-region
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

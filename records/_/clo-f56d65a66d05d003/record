@@ -1,7 +1,7 @@
 vs-record 1
 name clo-f56d65a66d05d003
-source src/clojure/lang/SeqIterator.vs
-span sha256:aaa4b5e78c192bb18bac9303aee002e10703ef8e26316150fc4536ab4cb709bc 968
+source src/java/util/Arrays.vs
+span sha256:fde10d188873670efbb9bb284b2d917c0f8d8192ce41b0474d0e51c553921e3f 1570
 module clo-f56d65a66d05d003 clo-f56d65a66d05d003.wasm sha256:b63cc548d3fdc7294e6abc9d9efe3911e3048af590a947ad64e1143113842251 600 kind=1 cid=clo-f56d65a66d05d003 capc=0 argc=1 arity=65
 leaf clo-f56d65a66d05d003 0 "\x02:vs-type"
 leaf clo-f56d65a66d05d003 1 "java.lang.UnsupportedOperationException"
@@ -10,4 +10,4 @@ leaf clo-f56d65a66d05d003 3 "\x02:cause"
 leaf clo-f56d65a66d05d003 4 "vs.core/rt-kvmap-own"
 leaf clo-f56d65a66d05d003 5 "throw-error"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

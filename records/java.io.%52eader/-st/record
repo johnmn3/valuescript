@@ -1,0 +1,10 @@
+vs-record 1
+name java.io.Reader/-st
+source src/java/io/Reader.vs
+span sha256:eede7943b51128db10756fac4fa6d0023efc452a6d72a408b185eae3b605a507 60
+order 1000000
+module fn fn.wasm sha256:f2ece7fe58a05323d5d3c2342fc218d486405ee8b8ea8035995a85737be3b843 444 kind=1 arity=65
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

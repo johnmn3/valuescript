@@ -1,0 +1,8 @@
+vs-record 1
+name clo-813273ef0cec61ba
+source vendor/eve/src/eve/bin.cljc
+span sha256:35cb32460430fbfd1c74afd3b46076de1b9f418c812e58310ac860a6e8c9d1b5 652
+module clo-813273ef0cec61ba clo-813273ef0cec61ba.wasm sha256:30d4d98515213217f802b622f62cb7322d6b740d9e7e9b9cee6c39aad04d58e1 604 kind=1 cid=clo-813273ef0cec61ba capc=0 argc=3 arity=67
+leaf clo-813273ef0cec61ba 0 "clo-03fc1bde263f45ea"
+layout value collection
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

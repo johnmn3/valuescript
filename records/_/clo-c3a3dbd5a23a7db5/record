@@ -5,4 +5,4 @@ span sha256:7346b37f40acdbf9554ebf38c998bdf83a7e1dd8b86149ff5a6729812ff8df60 110
 module clo-c3a3dbd5a23a7db5 clo-c3a3dbd5a23a7db5.wasm sha256:7d8b2806609bb4fb9b1f9ae50d1681379e5661440291b89dd0d5dde3ffc56ae1 439 kind=1 cid=clo-c3a3dbd5a23a7db5 capc=0 argc=1 arity=65
 leaf clo-c3a3dbd5a23a7db5 0 "chunk-rest"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -5 21 -5 41 vs.core/prog--string?--1
+b0+11 2 2 7 2 27 vs.core/prog--string?--1
 b0+471 2 2 3 4 40
 b0+473 2 3 21 3 41 vs.core/prog-h-fmt-lower
 b0+479 2 3 5 3 42 vs.core/prog-h-uuid-of

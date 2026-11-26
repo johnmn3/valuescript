@@ -14,11 +14,6 @@ b0+1587 2 3 5 10 18 cond
 b0+1589 2 8 15 8 38
 b0+1604 2 8 7 9 34
 b0+1606 2 9 13 9 25 vs.analyzer/num-name
-b0+1885 2 -4 19 -4 31 vs.analyzer/num-ns?
-b0+2071 2 -6 7 -6 52
-b0+2159 2 -5 5 -4 52
-b0+2547 2 -4 19 -4 31 vs.analyzer/num-ns?
-b0+2549 2 9 13 9 25 vs.analyzer/num-name
 b0+2632 2 9 9 9 33
 b0+2640 2 3 5 10 18 cond
 b0+2645 2 2 3 14 13

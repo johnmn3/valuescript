@@ -6,4 +6,4 @@ module clo-330b0ac261129a5a clo-330b0ac261129a5a.wasm sha256:6dccde0f34a83d510e9
 leaf clo-330b0ac261129a5a 0 "get"
 leaf clo-330b0ac261129a5a 1 "assoc"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

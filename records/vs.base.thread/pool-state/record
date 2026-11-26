@@ -1,0 +1,12 @@
+vs-record 1
+name vs.base.thread/pool-state
+source src/vs/base/thread.vs
+span sha256:42a387eb620374f4c7d16a5e5692a10889019da49f4fe72496ebdade8ad35f34 39
+module value value.wasm sha256:b0bba42946998efec6bc26a4a151da738d46f2f92e86d17ed78ac4f1fd720dde 531 kind=2
+leaf value 0 "vs.base.thread/pool-state"
+leaf value 1 "\x02:closed"
+leaf value 2 "zipmap"
+leaf value 3 "atom"
+leaf value 4 "vs.core/rt-def-set!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

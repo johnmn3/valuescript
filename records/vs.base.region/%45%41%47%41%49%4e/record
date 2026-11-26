@@ -1,0 +1,9 @@
+vs-record 1
+name vs.base.region/EAGAIN
+source src/vs/base/region.vs
+span sha256:e65ca8b2596a3b421e91de16ec2edcdc2be4723d142746a2c7445dec19ce7d75 25
+module value value.wasm sha256:ea5581030c7e2479c8e03b92a867f9e6973323db9bad3906ddc8959f335f7ca3 459 kind=2
+leaf value 0 "vs.base.region/EAGAIN"
+leaf value 1 "vs.core/rt-def-set!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

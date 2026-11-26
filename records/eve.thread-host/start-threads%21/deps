@@ -12,6 +12,7 @@ list
 mapv
 not
 range
+vs.base.thread/mesh-spawn
 vs.core/num-neg?
 vs.core/prog-h-def-meta!
 vs.core/prog-h-state-swap-stmt3
@@ -24,4 +25,3 @@ vs.core/rt-win-q2
 vs.macros/defn-core
 vs.macros/when-core
 vs.macros/when-not-core
-vs.thread/mesh-spawn

@@ -1,0 +1,12 @@
+vs-record 1
+name java.io.IOException/__form0
+source src/java/io/IOException.vs
+span sha256:046d4350d83b299c1ec7a49fa5c907b074ccdebeaa279d572f20903b0e404f05 247
+module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
+module meta.1 meta.1.wasm sha256:949470d6bdab5c16a52763b618bb0fd9982ac012443db848753a509893b5ddb2 489 kind=0
+leaf meta.1 0 "java.io.IOException"
+leaf meta.1 1 "i vs.interop"
+leaf meta.1 2 ""
+leaf meta.1 3 "vs.core/prog-h-ns-load!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

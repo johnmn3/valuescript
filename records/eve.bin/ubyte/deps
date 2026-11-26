@@ -1,8 +1,9 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.bin/run-u8
 eve.encoding/throw-index-out-of-bounds
 eve.host/field
-list
 vs.core/num-add
 vs.core/num-integer?
 vs.core/num-le

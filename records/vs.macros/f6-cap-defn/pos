@@ -11,19 +11,5 @@ b0+86 2 6 11 6 64 vs.macros/-list2
 b0+88 2 6 47 6 59 vs.macros/-sym
 b0+98 2 6 39 6 63 vs.macros/-list2
 b0+489 2 6 11 6 64 vs.macros/-list2
-b0+517 2 -34 12 -34 41
-b0+599 2 -8 14 -8 32
-b0+611 2 6 11 6 64 vs.macros/-list2
-b0+735 2 -9 14 -9 32
-b0+768 2 6 11 6 64 vs.macros/-list2
 b0+880 2 5 3 6 65 vs.macros/-list3
-b0+882 2 -12 12 -12 47
-b0+892 2 5 3 6 65 vs.macros/-list3
-b0+1090 2 -3 9 -3 56 vs.macros/f6-sym-named?
-b0+1094 2 5 3 6 65 vs.macros/-list3
-b0+1096 2 -25 38 -25 52
-b0+1102 2 -11 13 -11 24
-b0+1132 2 -13 7 -12 48 and
-b0+1268 2 -11 13 -11 24
-b0+1269 2 5 3 6 65 vs.macros/-list3
 b0+1277 0 0 0 0 0

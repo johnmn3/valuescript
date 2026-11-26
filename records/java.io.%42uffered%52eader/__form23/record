@@ -1,0 +1,44 @@
+vs-record 1
+name java.io.BufferedReader/__form23
+source src/java/io/BufferedReader.vs
+span sha256:84639fc0c07814d9287766a29089b00d64ed9d9ca7d61abef27cfaf664976b5e 722
+module meta meta.wasm sha256:acd20e796a007aa22e9ef2da01f6a0aa2da771bdd4938eb170c23f130ba7e23c 1533 kind=0
+leaf meta 0 "java.io.BufferedReader"
+leaf meta 1 "\x02:super"
+leaf meta 2 "java.io.Reader"
+leaf meta 3 "\x02:interfaces"
+leaf meta 4 "\x02:ctor"
+leaf meta 5 "clo-472f7091577aeaef"
+leaf meta 6 "clo-cb593444568127c3"
+leaf meta 7 "cons"
+leaf meta 8 "make-arity-fn"
+leaf meta 9 "\x02:methods"
+leaf meta 10 "-readChars"
+leaf meta 11 "java.io.BufferedReader/-read-chars"
+leaf meta 12 "make-fn-value"
+leaf meta 13 "java.io.BufferedReader/dm"
+leaf meta 14 "-ready"
+leaf meta 15 "java.io.BufferedReader/-ready"
+leaf meta 16 "read"
+leaf meta 17 "java.io.BufferedReader/-read"
+leaf meta 18 "readLine"
+leaf meta 19 "java.io.BufferedReader/read-line*"
+leaf meta 20 "ready"
+leaf meta 21 "skip"
+leaf meta 22 "java.io.BufferedReader/-skip"
+leaf meta 23 "markSupported"
+leaf meta 24 "clo-66d4407855536914"
+leaf meta 25 "mark"
+leaf meta 26 "java.io.BufferedReader/-mark"
+leaf meta 27 "reset"
+leaf meta 28 "java.io.BufferedReader/-reset"
+leaf meta 29 "close"
+leaf meta 30 "java.io.BufferedReader/-close"
+leaf meta 31 "lines"
+leaf meta 32 "java.io.BufferedReader/-lines"
+leaf meta 33 "vs.core/rt-kvmap-own"
+leaf meta 34 "vs.interop/register-class!"
+inline java.io.BufferedReader/-state
+inline vs.interop/new-object
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

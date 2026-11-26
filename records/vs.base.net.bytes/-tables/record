@@ -1,0 +1,10 @@
+vs-record 1
+name vs.base.net.bytes/-tables
+source src/vs/base/net/bytes.vs
+span sha256:68b62c5e2fe7285356ffc95f3d07366aaab1e9e0ca9579949f3a74acbce3f789 654
+module value value.wasm sha256:2d470bc539638f8c0265c252507c6621901ed9bced38dd7dd3a00adc018dd632 491 kind=2
+leaf value 0 "vs.base.net.bytes/-tables"
+leaf value 1 "atom"
+leaf value 2 "vs.core/rt-def-set!"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

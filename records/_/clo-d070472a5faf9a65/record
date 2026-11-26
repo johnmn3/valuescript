@@ -6,4 +6,4 @@ module clo-d070472a5faf9a65 clo-d070472a5faf9a65.wasm sha256:19e146e07b16503b41e
 leaf clo-d070472a5faf9a65 0 "\x02:protocol"
 leaf clo-d070472a5faf9a65 1 "group-by"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

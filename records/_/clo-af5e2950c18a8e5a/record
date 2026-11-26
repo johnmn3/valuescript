@@ -1,0 +1,14 @@
+vs-record 1
+name clo-af5e2950c18a8e5a
+source src/java/io/Reader.vs
+span sha256:af03ebdc433161610638b6591ee305d32eade66c8f9ddc41d8f1dd4cbd630280 767
+module clo-af5e2950c18a8e5a clo-af5e2950c18a8e5a.wasm sha256:d8525b04dd12816e8ccb06797c2a8c95cac44f32a87397216d20faf42afcd753 631 kind=1 cid=clo-af5e2950c18a8e5a capc=0 argc=2 arity=66
+leaf clo-af5e2950c18a8e5a 0 "\x02:vs-type"
+leaf clo-af5e2950c18a8e5a 1 "java.io.IOException"
+leaf clo-af5e2950c18a8e5a 2 "\x02:message"
+leaf clo-af5e2950c18a8e5a 3 "mark() not supported"
+leaf clo-af5e2950c18a8e5a 4 "\x02:cause"
+leaf clo-af5e2950c18a8e5a 5 "vs.core/rt-kvmap-own"
+leaf clo-af5e2950c18a8e5a 6 "throw-error"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

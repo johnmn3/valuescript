@@ -1,9 +1,10 @@
+clojure.core/list
 clojure.core/merge
+clojure.core/with-meta
 eve.bin/->bytes
 eve.bin/slab-view?
 eve.bin/view-bytes
 eve.host/field
-list
 vs.core/prog-h-def-meta!
 vs.core/rt-field
 vs.core/rt-kvmap-own

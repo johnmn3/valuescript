@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-rung-field
 source src/vs/wasm/backend.vs
 span sha256:837d97ffeb5961f32e25c69c8bb2f6b208df73f1ad0189e301e50bb2b4eab810 1879
-module fn fn.wasm sha256:7829cdb992f4eac40a2a7ee121d96a5a3a062f0ed9b0f278fa3076a1dc90a111 2822 kind=1
-module clo-c6bb9a206b7f6ae4 clo-c6bb9a206b7f6ae4.wasm sha256:9a1a5ffd9edc09c8324a288556a490c96676f12feabf22243107a46d0b8b2139 536 kind=1 cid=clo-c6bb9a206b7f6ae4 capc=1 argc=1
+module fn fn.wasm sha256:61388972ecabc4612f402c0ded02e05f548c9be5b7d2d2b04b25a254fbb92080 2822 kind=1
+module clo-88366b2e1c4e465e clo-88366b2e1c4e465e.wasm sha256:9a1a5ffd9edc09c8324a288556a490c96676f12feabf22243107a46d0b8b2139 536 kind=1 cid=clo-88366b2e1c4e465e capc=1 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "l"
@@ -11,7 +11,7 @@ leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "identity"
 leaf fn 6 "values-equal"
-leaf fn 7 "clo-c6bb9a206b7f6ae4"
+leaf fn 7 "clo-88366b2e1c4e465e"
 leaf fn 8 "\x01wasm\x00if"
 leaf fn 9 "\x02:-"
 leaf fn 10 "\x02:i64"
@@ -38,15 +38,15 @@ leaf fn 30 "\x01wasm\x00memory-size"
 leaf fn 31 "vs.compiler-utils/dsl-list1"
 leaf fn 32 "vs.compiler-utils/dsl-list2"
 leaf fn 33 "\x01wasm\x00i32-load8-u"
-leaf clo-c6bb9a206b7f6ae4 0 "\x01wasm\x00i64-extend-i32-s"
-leaf clo-c6bb9a206b7f6ae4 1 "\x01wasm\x00i32-load"
-leaf clo-c6bb9a206b7f6ae4 2 "\x02:offset"
-leaf clo-c6bb9a206b7f6ae4 3 "vs.compiler-utils/dsl-list4"
-leaf clo-c6bb9a206b7f6ae4 4 "vs.compiler-utils/dsl-list2"
+leaf clo-88366b2e1c4e465e 0 "\x01wasm\x00i64-extend-i32-s"
+leaf clo-88366b2e1c4e465e 1 "\x01wasm\x00i32-load"
+leaf clo-88366b2e1c4e465e 2 "\x02:offset"
+leaf clo-88366b2e1c4e465e 3 "vs.compiler-utils/dsl-list4"
+leaf clo-88366b2e1c4e465e 4 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-field-lay-test
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

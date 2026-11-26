@@ -7,7 +7,7 @@ module value value.wasm sha256:ac3de03015381e85a23b7818a076e5fbe7dc181e8896db943
 module meta.1 meta.1.wasm sha256:22c0cb54ca32fd299b34842cb68fc32293c6314627a9d236173a28468c2b8b18 696 kind=0
 module value.1 value.1.wasm sha256:ac3de03015381e85a23b7818a076e5fbe7dc181e8896db9433d8b425000a2f7c 474 kind=2
 module meta.2 meta.2.wasm sha256:22c0cb54ca32fd299b34842cb68fc32293c6314627a9d236173a28468c2b8b18 696 kind=0
-module fn fn.wasm sha256:449261c070e150b0278a75727adcd5a2e6edb246ec38782e6d91761fdec5b38d 1516 kind=1 arity=65
+module fn fn.wasm sha256:e19af35c75e650c1ac053205a6b5c5af6e07f8f1bfb950887ce3158dcfd8da6c 1531 kind=1 arity=65
 leaf meta 0 "eve.flat.chunk/sha-vec"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,18 +59,18 @@ leaf fn 2 "vec"
 leaf fn 3 "count"
 leaf fn 4 "number-zero?"
 leaf fn 5 ""
-leaf fn 6 "vs.net.bytes/-table"
+leaf fn 6 "vs.base.net.bytes/-table"
 leaf fn 7 "vs.core/rt-strleaf"
 leaf fn 8 "nth"
 leaf fn 9 "vs.core/rt-strput"
 leaf fn 10 "vs.core/rt-strleaf-done"
 leaf fn 11 "vs.core/rt-crypto-sha256"
-leaf fn 12 "vs.net.bytes/len"
+leaf fn 12 "vs.base.net.bytes/len"
 leaf fn 13 "transient"
-leaf fn 14 "vs.net.bytes/at"
+leaf fn 14 "vs.base.net.bytes/at"
 leaf fn 15 "conj!"
 leaf fn 16 "persistent!"
 leaf fn 17 "mapv"
 inline eve.crypto/sha256
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

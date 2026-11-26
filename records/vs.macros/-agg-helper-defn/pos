@@ -17,7 +17,7 @@ b0+113 2 7 27 7 57 vs.macros/-sym
 b0+125 2 7 5 12 24 vs.macros/-list4
 b0+127 2 8 49 8 60 vs.macros/-acc1
 b0+137 2 8 38 8 75 vs.macros/-acc-push
-b0+139 2 -34 57 -34 75 vs.macros/-sym
+b0+139 2 8 61 8 74 vs.macros/-sym
 b0+149 2 8 38 8 75 vs.macros/-acc-push
 b0+159 2 8 27 8 78 vs.macros/-acc-push
 b0+169 2 8 13 8 79 vs.macros/-make-vector

@@ -3,7 +3,7 @@ name eve.net.bytes/from-b64
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:35f8b51d569bd72877aa0dde4796b77f483354fc5d7f381f2b7b6b3547e6fb57 257
 module meta meta.wasm sha256:e5797b0473e68d3875520f7ac7483ec290a35660b5955bebf5da7b9315eabe2c 945 kind=0
-module fn fn.wasm sha256:55db783e1dd62b4056030b26f3f79725e7585dfcbd4800a5316e5c87811deacd 2387 kind=1 arity=65
+module fn fn.wasm sha256:261ca2e91afd6980b29f95c85eff69616cb0f991bff10f47689ac45f6a9932a1 3344 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/from-b64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -20,20 +20,36 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-leaf fn 0 "eve.encoding/b64->bytes"
-leaf fn 1 "lookup-value"
-leaf fn 2 "eve.encoding/utf16-units"
-leaf fn 3 "vs.core/char-count"
-leaf fn 4 "transient"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "conj!"
-leaf fn 7 "persistent!"
-leaf fn 8 "nth"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "eve.net.bytes/B64-OF-UNIT"
-leaf fn 11 "vs.core/num-neg?"
-leaf fn 12 "vs.core/num-inc"
-leaf fn 13 "vs.core/num-bnot"
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "eve.encoding/b64->bytes"
+leaf fn 2 "make-fn-value"
+leaf fn 3 "vs.core/rt-b64-decode"
+leaf fn 4 "length"
+leaf fn 5 "byte-array"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/rt-map?"
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "get"
+leaf fn 11 "charCodeAt"
+leaf fn 12 "vs.interop/invoke"
+leaf fn 13 "vs.core/num-ubyte"
+leaf fn 14 "vs.core/rt-store!"
+leaf fn 15 "vs.core/rt-acc-set"
+leaf fn 16 "aset"
+leaf fn 17 "vs.core/num-inc"
+leaf fn 18 "eve.encoding/utf16-units"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "transient"
+leaf fn 21 "conj!"
+leaf fn 22 "persistent!"
+leaf fn 23 "nth"
+leaf fn 24 "eve.net.bytes/B64-OF-UNIT"
+leaf fn 25 "lookup-value"
+leaf fn 26 "vs.core/num-neg?"
+leaf fn 27 "vs.core/num-bnot"
+inline eve.encoding/b64->bytes
 inline eve.net.bytes/from-b64-portable
+link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

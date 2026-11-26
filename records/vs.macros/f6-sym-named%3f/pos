@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 7 2 24 vs.macros/sym-named?
-b0+268 2 -19 49 -18 149 vs.macros/-acc-push
-b0+470 2 2 7 2 24 vs.macros/sym-named?
 b0+475 2 2 3 2 76 or
 b0+564 2 2 36 2 74
 b0+572 2 2 25 2 75 vs.macros/-val-eq

@@ -1,0 +1,40 @@
+vs-record 1
+name java.io.BufferedReader/-read-line
+source src/java/io/BufferedReader.vs
+span sha256:87a2a7499e417b37252ba7119db9a0a44be4c3ce68659426c48a18aa06cc6f1d 1112
+order 1000000
+module fn fn.wasm sha256:2507d520377fb30dc5589f78ecfb186ed2b6e8a5f84a6cdde5a149362a76892c 4079 kind=1 arity=66
+leaf fn 0 "\x02:st"
+leaf fn 1 "get"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:closed"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.io.IOException"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Stream closed"
+leaf fn 8 "\x02:cause"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "throw-error"
+leaf fn 11 "\x02:slf"
+leaf fn 12 "\x02:nx"
+leaf fn 13 "\x02:nc"
+leaf fn 14 "\x02:mk"
+leaf fn 15 "\x02:lim"
+leaf fn 16 "assoc"
+leaf fn 17 "\x02:cb"
+leaf fn 18 "subvec"
+leaf fn 19 "\x02:cap"
+leaf fn 20 "nth"
+leaf fn 21 "\x02:in"
+leaf fn 22 "-readChars"
+leaf fn 23 "vs.interop/invoke"
+leaf fn 24 "into"
+leaf fn 25 "count"
+leaf fn 26 "reset!"
+leaf fn 27 "greater-than"
+leaf fn 28 "java.nio.charset.Charset/-from-code-points"
+leaf fn 29 "values-equal"
+leaf fn 30 "less-than"
+leaf fn 31 "values-not-equal"
+layout value
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

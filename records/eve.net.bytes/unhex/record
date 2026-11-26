@@ -3,7 +3,7 @@ name eve.net.bytes/unhex
 source vendor/eve/src/eve/net/bytes.cljc
 span sha256:3f73e03b4cb61ae5a4fe564597ac6b05f5e977c46d563360be60103900f6add9 178
 module meta meta.wasm sha256:6197305cc8ab1b2451981a2d4677d917fa9acba950b4703b646eb32933e7e95b 869 kind=0
-module fn fn.wasm sha256:2f443ad591ee46c47fe36df68f6d5c7649f6167690c90ce3dd4065afa63ae349 601 kind=1 arity=65
+module fn fn.wasm sha256:21eb3c32e1bbf4f1924b5f5f65646f024bf1f6850d3fa73129b170a72f68f529 602 kind=1 arity=65
 leaf meta 0 "eve.net.bytes/unhex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.encoding/hex->bytes"
-leaf fn 1 "lookup-value"
+leaf fn 1 "make-fn-value"
 leaf fn 2 "eve.net.bytes/unhex-portable"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c

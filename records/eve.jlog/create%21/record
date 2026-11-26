@@ -4,7 +4,7 @@ source vendor/eve/src/eve/jlog.cljc
 span sha256:0a978c7ef4160216b1d4e6e01eccd732cb6b2f013ce8da2244796c3217bf85be 1993
 module meta meta.wasm sha256:e3a64ee7714b1ce8b058958a1fd85a57fab9111131b0a84ecfad5a2fc70fcefe 1590 kind=0
 module fn fn.wasm sha256:389631311e8bea45db9bdf9e71dce695b4a7733e5fe0fa6b65ca88ee67eef888 463 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e7b9338e7defb1493d6343342134903455c15860ca8a93cc6763aa7fe5e4db5b 5576 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:76f5d4ad99c7edfed9a4c755b6ddf045d4efd48bd0df37bc1d50ddd8c3f059c4 5583 kind=1 arity=66
 leaf meta 0 "eve.jlog/create!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,7 +56,7 @@ leaf fn.1 24 "vs.core/num-uint"
 leaf fn.1 25 "vs.core/num-long"
 leaf fn.1 26 "\x02:min"
 leaf fn.1 27 "\x02:create?"
-leaf fn.1 28 "vs.mmap/map-file!"
+leaf fn.1 28 "vs.base.region/map-file!"
 leaf fn.1 29 "\x02:addr"
 leaf fn.1 30 "vs.core/rt-win-open"
 leaf fn.1 31 "vs.core/rt-win-q1"
@@ -111,4 +111,4 @@ inline eve.mem/-store-i32!
 inline eve.mem/-write-bytes!
 inline eve.region/open-mmap-region
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
