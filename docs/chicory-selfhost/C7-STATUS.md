@@ -1559,3 +1559,16 @@ STATUS — C7 seat — 2026-11-26 07:39 ET — CP25 (my boot.vs item) merged int
   - Named, not fixed yet: the compile cost of eve.dom inline on the native front.
 - **Running:** none. **Next:** inspect/check.py on the native vs with the CP25 pair, capped at 300 s. The parked run.vs
   .cljs fix rides with the next front change. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 08:00 ET — inspect on the native vs: the dashboard's first compile is over the 300 s cap
+
+- **Moved:** none since `516eb7e748` (ls-remote). No new Coordinator reply.
+- **inspect/check.py**, on the native vs with the CP25 pair, capped at 300 s: rc 124, still in the dashboard's first
+  (uncached) compile.
+  - Every inspect attempt today was cut off before that compile finished, so nothing is cached.
+  - The page has not been reached on CP25 yet.
+- **Blocked on a decision for John:** inspect's verification needs one cold dashboard compile. It takes more than
+  300 s here; earlier runs took 6-13 min, not measured fresh. After that it is cached and starts in seconds. Asked
+  whether to (a) run that one compile in the background as a build, (b) make the compile faster first (trim what the
+  dashboard pulls in inline), or (c) hand it to bilbo/frodo.
+- **Running:** none. **Next:** John's answer; meanwhile short work only.
