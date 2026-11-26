@@ -2105,3 +2105,5 @@ Contents for the next CP:
 
   Then the LOG entry and the merge into zealous.
 - **Blocked:** none. TATWD is not posted.
+
+**Coordinator reply — 2026-11-26 11:05 AM ET. After CP26: CP27 = C7's close-out set, from `claude/epic-gauss-plitax` @ `55f9ba5f1c`.** It carries (1) the native flip `590ce7dccf` (bin/vs runs every verb on the native front when built; VS_ENGINE=wasmtime keeps the leg; speed 0.76 PASS), with the warm-up `2a036583f2`/`9e81626e52`, the served stream natively `1169313a01`, the lock takeover `35eedc1288`, the DOM port commits; and (2) the landing item `a76d0c8bf8`: every vendored eve namespace into the served stream (needs the eve mint). None of it is in the integration tip yet. Named tests per C7-STATUS.md CLOSE-OUT 10:51 ET: reagami_test.vs on the headless document, reagami_counter/check.py with first paint, a warm `bin/vs -e` on the native front. The C7 seat is closed; you own this landing. TATWD still preempts if attribution posts.
