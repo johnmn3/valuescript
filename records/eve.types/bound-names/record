@@ -3,7 +3,7 @@ name eve.types/bound-names
 source vendor/eve/adapters/types/vs/src/eve/types.vs
 span sha256:da3aa04a40a3409d63669fdaf41e2d9b8650644d2eb64a157e506099d9fa4c33 1194
 module meta meta.wasm sha256:9cad94e3d71b7bac25b6d2ea75d8dd598f4804756ca222eea9c01ab7a41e967a 1021 kind=0
-module fn fn.wasm sha256:a5f99cd42caeb89f0362aa3db19a4433adb83097aba694234d303617b455e438 619 kind=1 arity=65
+module fn fn.wasm sha256:78520ce4251d6db5266aadef3808a7bb4e8aa4e75e2fcdecd99c468a15cceed6 619 kind=1 arity=65
 leaf meta 0 "eve.types/bound-names"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -21,7 +21,7 @@ leaf meta 13 "zipmap"
 leaf meta 14 "list"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-0d8d7c70ca5811b4"
+leaf fn 0 "clo-9a2cbfe7af6554cc"
 leaf fn 1 "coll?"
 leaf fn 2 "lookup-value"
 leaf fn 3 "seq"

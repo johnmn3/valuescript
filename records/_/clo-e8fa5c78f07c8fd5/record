@@ -1,0 +1,11 @@
+vs-record 1
+name clo-e8fa5c78f07c8fd5
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:d24d19debc9f04f57318aa7a2ae083a0ede64ff7e7f6b4313e1ba093b3308fd5 1320
+module clo-e8fa5c78f07c8fd5 clo-e8fa5c78f07c8fd5.wasm sha256:dae44543c02632997d59c82c9b0931b8a4ae08b45e185a2a32e6089381a24f0a 515 kind=1 cid=clo-e8fa5c78f07c8fd5 capc=0 argc=1 arity=65
+leaf clo-e8fa5c78f07c8fd5 0 "\x01toString"
+leaf clo-e8fa5c78f07c8fd5 1 "\x02:name"
+leaf clo-e8fa5c78f07c8fd5 2 "get"
+leaf clo-e8fa5c78f07c8fd5 3 "vs.core/num-equals"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

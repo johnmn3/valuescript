@@ -1,0 +1,14 @@
+vs-record 1
+name clo-703251f2bc508422
+source vendor/eve/src/eve/vec.cljc
+span sha256:f95b18bd26c7216f7da70ec362965522050dc7b9c2d1912ae70d43ceaec7b9a1 1066
+module clo-703251f2bc508422 clo-703251f2bc508422.wasm sha256:ab1b93c7d1aa1ac6f0f69bbe444796cf91f33f36678213f893cf0f65000dc774 696 kind=1 cid=clo-703251f2bc508422 capc=0 argc=3 arity=67
+leaf clo-703251f2bc508422 0 "\x01eve.vec\x00TransientEveVector"
+leaf clo-703251f2bc508422 1 "eve.type-readers/ITypeFields--vs-t--type-fields"
+leaf clo-703251f2bc508422 2 "lookup-value"
+leaf clo-703251f2bc508422 3 "vs.core/rt-ptab-call1"
+leaf clo-703251f2bc508422 4 "\x02:v"
+leaf clo-703251f2bc508422 5 "\x02:sio"
+leaf clo-703251f2bc508422 6 "eve.type-readers/write-tagged!"
+layout value collection
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

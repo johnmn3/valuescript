@@ -1722,6 +1722,12 @@
                 bytes (+ (or (fs/size src) 0) (if (:pre comp) (inc (or (fs/size (:pre comp)) 0)) 0))
                 wb (let [v (env ctx "VS_COMPILE_WINDOW_BYTES")] (if v (parse-long v) 327680))]
             (cond
+              ;; a SERVED compile (VS_EVE_STREAM_USE) is windowed: only the windowed link joins the stream as run 0, and
+              ;; the chain (compose) already left out every namespace the stream carries. MEASURED before (the bash front,
+              ;; 2026-11-24, c393951486): an artifact with no core of its own (core-usable? false) compiled
+              ;; `(:require [vs.mmap] [eve.tally])` in-process, rc 0 with `unresolved callee vs.mmap/reserve!`, and the run
+              ;; tripped `RUN-TRIP form 45 vs.mmap/reserve!`
+              (env ctx "VS_EVE_STREAM_USE") (compile-windowed ctx src false)
               (> bytes wb) (compile-windowed ctx src false)
               (core-usable? ctx) (compile-windowed ctx src true)
               :else

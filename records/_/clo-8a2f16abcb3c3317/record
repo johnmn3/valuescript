@@ -1,0 +1,13 @@
+vs-record 1
+name clo-8a2f16abcb3c3317
+source vendor/eve/src/eve/deftype_proto/sio.cljc
+span sha256:633ae3a81ae2ae8ff3b6bb1b0035cc0f1297b3359edebcdd58e342a066f3a8e4 7895
+module clo-8a2f16abcb3c3317 clo-8a2f16abcb3c3317.wasm sha256:824032e657e62a6e06dd8895e00d6b8a9113be8508a3ee71d186b834cc40cb7a 545 kind=1 cid=clo-8a2f16abcb3c3317 capc=0 argc=1 arity=65
+leaf clo-8a2f16abcb3c3317 0 "\x01Object"
+leaf clo-8a2f16abcb3c3317 1 "\x01java.lang.Object"
+leaf clo-8a2f16abcb3c3317 2 "vs.core/rt-setof-own"
+leaf clo-8a2f16abcb3c3317 3 "\x02:protocol"
+leaf clo-8a2f16abcb3c3317 4 "get"
+leaf clo-8a2f16abcb3c3317 5 "contains?"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

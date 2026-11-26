@@ -3,7 +3,7 @@ name eve.array/flat-eve-array
 source vendor/eve/src/eve/array.cljc
 span sha256:6b704f77740e99bda277a62dd4ce2408f4a04e650d58ac0847c35da7695a4440 1452
 module meta meta.wasm sha256:25af70f5cb2f4743278ab00bf0d3e13c77b365196e64a1fbc84e38b75fb3c4d6 1248 kind=0
-module fn fn.wasm sha256:85686182f833af8d20f81edb577c6b62f01795d708c533d98b2a8bcc89852753 3292 kind=1 arity=67
+module fn fn.wasm sha256:1d4bc322006ba3d3bc3508a7366e9ad07ebf96b90875a9c44fc7e0fb18a44c3e 3292 kind=1 arity=67
 leaf meta 0 "eve.array/flat-eve-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,7 +61,7 @@ leaf fn 34 "identity"
 leaf fn 35 "\x02:eve/array-subtype"
 leaf fn 36 "vs.core/rt-kvmap-own"
 leaf fn 37 "with-meta"
-leaf fn 38 "clo-80bb41fbbb900859"
+leaf fn 38 "clo-9e8bd63ae009a36c"
 leaf fn 39 "clo-15c2f24c54ef70c8"
 leaf fn 40 "try-runtime"
 leaf fn 41 "eve-array: the flat path is unavailable on this host"

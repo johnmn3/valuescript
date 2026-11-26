@@ -3,7 +3,7 @@ name eve.atom/view-read-fn
 source vendor/eve/src/eve/atom.cljc
 span sha256:e89b304f6a3451c9c24c959a76bf4a60a343657e61b00e8fa98bf8fc3b05afd0 829
 module meta meta.wasm sha256:c61f14243343bb9c39a81df1a2b433a73875364fc674b58d2d3f8cfaa063e84d 1062 kind=0
-module fn fn.wasm sha256:e4fe842e3d7357e4d85614e3dd447678b14b91fcfb3717eb2965306ae535d815 1027 kind=1 arity=64
+module fn fn.wasm sha256:9c0328b6f860ad966ed4d2a1d1a3966ce0e117a4b6ca31ae625ad39a6c2dbbae 1027 kind=1 arity=64
 leaf meta 0 "eve.atom/view-read-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 2 "deref"
 leaf fn 3 "fn?"
 leaf fn 4 "\x02:eve.atom/none"
 leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "clo-39d6b8946fb99e3d"
+leaf fn 6 "clo-2101f6fa4a83d820"
 leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
 leaf fn 9 "reset!"

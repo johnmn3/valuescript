@@ -1,18 +1,19 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 12 2 33 vs.jit-wasm/call-self-slot
-b0+21 2 -7 31 -7 72 vs.jit-wasm/expr-machine-type
-b0+165 2 -125 55 -125 71 vs.jit-wasm/map-key
-b0+175 2 -15 84 -15 92
-b0+219 2 -7 31 -7 72 vs.jit-wasm/expr-machine-type
-b0+225 2 -9 32 -9 61 or
+b0+165 2 -30 34 -30 52 vs.jit-wasm/w5-getvar-fi
+b0+173 2 -94 53 -94 70 vs.jit-wasm/ir-if-then
+b0+175 2 -86 32 -86 51
+b0+209 2 -86 52 -86 64
+b0+219 2 2 12 2 33 vs.jit-wasm/call-self-slot
+b0+225 2 -10 7 -10 24
 b0+227 2 3 9 3 17
 b0+261 2 3 5 13 44
 b0+263 2 10 7 10 26
 b0+271 2 3 5 13 44
 b0+272 2 11 18 11 39 vs.jit-wasm/call-core-name
 b0+278 2 11 7 13 43
-b0+280 2 -86 32 -86 51
+b0+280 2 11 43 11 55
 b0+286 2 11 7 13 43
 b0+288 2 13 9 13 42
 b0+300 2 3 5 13 44

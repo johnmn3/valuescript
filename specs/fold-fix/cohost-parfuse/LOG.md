@@ -4693,3 +4693,203 @@ The symbol class is not carried; it is still not in zealous.
 belongs to the perf lane.
 
 **Next:** the merge into `claude/zealous-lamport-t99phl`. The symbol class rides the landing after it reaches zealous.
+
+## Nov 25, 6:59 PM ET — CP22, CHANGE LIST FROZEN (C7's eve re-vendor; binary-finish's §7.4 item 6 fix and the symbol class)
+
+The pair being replaced is CP21's: builder `e42c97f1484e4f05`, core `847bba23a99e7c34`. The base is `f08f5193a5`. A
+landing is now the build, the changes' named tests and the merge (John, 4:02 PM ET).
+
+**Carried:**
+
+1. **C7's eve re-vendor,** `claude/epic-gauss-plitax` `e253ad81ad` (C7-STATUS 18:19 ET), merged in `d3f2077d71`:
+   - vendor/eve from eve `claude/c7-eve-on-main` `1256010b11` (eve main `6f52953` plus binary-native's eve work);
+   - the closure edits: the VS flat-io root, eve.bin;
+   - the eve family minted on CP21's image, and an eve-mint fix.
+2. **binary-finish** `fb898be4d977` (posted here at 6:56 PM ET), merged in `f08f5193a5`:
+   - §7.4 item 6's producer fix: a mesh-link symtab row (key class 3) is never armed by `$lk_clofill`'s arm loop;
+   - the symbol class;
+   - the boot and program_runtime ports re-encoded;
+   - core.vs, jit_wasm.vs and the toolchain (records.vs, served.vs, eve-mint, mint-records, served-stream).
+
+   It carries item 1's `e253ad81ad` too, so there is one eve vendor.
+
+On the merged tree records.py check reads definitions 17,612 · stale 0 · doubled 0 · minter `e42c97f1484e4f05`. There
+is no builder flip, and no kernel.wasm source changed.
+
+**The build (one build, rule 22):** `land-cp18.sh` link, landbuild and install, with the SPEED-GATE against CP21. No
+kernel leg and no port re-encode here; both are done on the branch and checked stale 0. No commit while the link or
+the land runs.
+
+**The named tests:**
+
+- Item 2:
+  - `toolchain/bake.vs` compiles under the landed pair and validates;
+  - the 1-line repro `(println "mesh-link:image-publish")` compiles rc 0 and validates (rc 66 before).
+- Item 1:
+  - the bundle (served-stream from the records) installs alone at 0 traps;
+  - binary_disk write under vs-eve-host (eve's flat-io and eve.bin changed).
+- Both: eve_disk_test with `VS_EVE_STREAM=0`. binary-finish reports 292 passed, 0 failed (agent-reported); in the
+  default stream mode it is our known red.
+
+**Not run:** the museum c22 rows binary-finish names. Museum measurement belongs to the perf lane (John, 4:02 PM ET).
+
+## Nov 25, 10:12 PM ET — CP22 LANDED: C7's eve re-vendor alone, on CP21's pair `e42c97f1484e4f05`
+
+**What CP22 is, after the hold.** The 6:59 PM freeze above carried two items.
+
+- **Item 2,** binary-finish `fb898be4d977`, was held by its own lane at 7:23 PM ET: its merge mixed eve-family record
+  vintages.
+  - Re-derived here: `served-stream` on items 1 and 2 fails with `AssertionError: the leaf imports and the record
+    disagree` (records.py:391). records.py check read stale 0 over the same tree.
+  - Its link had been built (`cc07b5eb5e01b715`, VALID, unresolved callees CLEAN), but the speed gate stopped it twice
+    (1.11 and 1.04). I installed its pair on John's "Land it" (7:22 PM ET); the push was refused because of the hold,
+    and the commit was backed out. It was never on any branch.
+- **The coordinator, 9:12 PM ET:** "Land CP22 now with item 1 alone (C7's eve re-vendor + eve-family re-mint): build,
+  its named tests, merge. Toby's corrected binary-finish merge becomes CP23 on top of it."
+  - Item 2's merge is reverted in `a3cfc2ecba`. The tree equals `d3f2077d71` (item 1 merged) but for the mailbox and the
+    LOG.
+
+**The landing** (CP22 is `a3cfc2ecba` plus this entry):
+
+- **Item 1:** `claude/epic-gauss-plitax` `e253ad81ad`: vendor/eve from eve `claude/c7-eve-on-main` `1256010b11`, the
+  closure's VS flat-io root and eve.bin, the eve family minted on CP21's image, and an eve-mint fix.
+- **records.py check:** definitions 17,596 · stale 0 · doubled 0 · minter `e42c97f1484e4f05`. There is no builder flip.
+- **No corpus or kernel source changed since CP21's pair** (`8f02e0d84d`), so there is no new pair. CP22 ships on CP21's
+  builder `e42c97f1484e4f05`, core `847bba23a99e7c34`, kernel `2832f96e4d543d8e`. Its build is the eve bundle.
+
+**Item 1's named tests** (re-run here on CP21's pair and dev image `e42c97f1484e4f05-4b6513426b6e2b0e`, 9:34–9:41 PM ET,
+load 0.6–1.4):
+
+- **The bundle built from the records:** eve.vsrb 37,983,853 B, 136 files and namespaces.
+- **Installed alone:** L 8,964, ran-trapped 0, E 0.
+- **binary_disk:** compile rc 0; write under vs-eve-host ok 18, fails 0.
+
+**Not a result, moved to CP23:** eve_disk_test with `VS_EVE_STREAM=0` (the 6:59 PM list's "both" row, which rested on
+item 2's 292/0).
+
+- Its compile first linked the macro image for the new records: `e42c97f1484e4f05-abc0d22858d2f448`, about 10 min.
+- It then compiled eve from source for 20 min before my 1,800 s leash ended it (rc 124).
+- It goes to CP23 with item 2, with a leash set from a measured compile, not raised here.
+
+**CP23:** revert `a3cfc2ecba` first, then merge Toby's corrected binary-finish. Otherwise git leaves out item 2's earlier
+commits.
+
+## Nov 26, 12:28 AM ET — CP23, CHANGE LIST FROZEN (binary-finish's item 2, re-composed here over the records repair)
+
+The pair being replaced is CP21's: builder `e42c97f1484e4f05`, core `847bba23a99e7c34`. CP22 shipped on it. The base is
+`e7bb48f860`. The coordinator, 12:12 AM ET: "You have my word to re-compose CP23 yourself from shas he names (merge onto
+the integration tip, build, named tests, merge)."
+
+**Carried, from the shas in Toby's 11:09 PM ET post:**
+
+1. **Item 2 reapplied:** `966b96a6c8`, the revert of `a3cfc2ecba`. It brings back binary-finish `fb898be4d977`:
+   - §7.4 item 6, the mesh-link fix (`6849928635`, records `0d9ff3df9b`);
+   - the symbol class;
+   - core.vs, jit_wasm.vs, the boot and program_runtime ports, and the toolchain changes.
+2. **The records repair:** `d98cdd5453` (the item-3 repair) merged in `e7bb48f860` without conflict.
+
+Not carried: `9f3ddb4368`. It merged `a3cfc2ecba` through zealous and so lacks item 2's code (11:19 PM ET mailbox
+entry).
+
+**On the composed tree:**
+
+- item 2's code is present;
+- records.py check reads definitions 17,610 · stale 0 · doubled 0 · minter `e42c97f1484e4f05`;
+- served-stream passes: eve.vsrb 37,983,177 B, 6,931 entries, 11,649 records, Toby's figures. No kernel.wasm source
+  changed.
+
+**The build (one build, rule 22):** `land-cp18.sh` link, landbuild and install, with the SPEED-GATE against CP21. If it
+links the same builder as CP22's held link (`cc07b5eb5e01b715`) and the gate stops it at the noise level again, it
+lands on John's 7:22 PM ET "Land it" for that pair. No commit while the link or the land runs.
+
+**The named tests:**
+
+- item 2, binary-finish's own list:
+  - `toolchain/bake.vs` compiles under the landed pair and validates;
+  - `(println "mesh-link:image-publish")` compiles rc 0 and validates;
+- the hold's re-derivation: the bundle installs alone at 0 traps (served-stream passed above);
+- item 1, still green: binary_disk write.
+
+**After the merge, as evidence and not a named test:** eve_disk_test with `VS_EVE_STREAM=0`. It has no measured compile
+price; the last attempt ran past 20 min.
+
+## Nov 26, 12:57 AM ET — CP23 LANDED on pair `cc07b5eb5e01b715`: §7.4 item 6's mesh-link fix and the symbol class
+
+**The pair:** builder `cc07b5eb5e01b715`, core `e80578caedc63445` (`f9ba110eed`), kernel `2832f96e4d543d8e`, runtime
+`cba89232d69736b6` (both unchanged). It supersedes `e42c97f1484e4f05` (CP21, and CP22 on it). It carries the 12:28 AM ET
+frozen list: item 2 reapplied (`966b96a6c8`, the revert of `a3cfc2ecba`) over Toby's records repair `d98cdd5453`
+(`e7bb48f860`), re-composed here on the coordinator's word (12:12 AM ET).
+
+**Why re-composed here:** Toby's posted tip `9f3ddb4368` merged `a3cfc2ecba` through zealous, so it carried none of item
+2's code (mailbox, 11:19 PM ET: on `b70e32d6e1` core.vs's `prog-h-hof-applyrest` count went from 2 to 0; the tip's
+`src/` equalled the landing branch).
+
+**The landing, 12:28–12:37 AM ET, load 0.4–1.5:**
+
+- linkstream 5 s;
+- byform-link 297 s, VALID, 17,809,551 B; unresolved callees CLEAN;
+- byform-land 155 s; SYMTAB-VERIFY OK on both;
+- **SPEED-GATE 4.60 s against 4.65 s, ratio 0.99, PASS** (runs 5.01/4.60/4.81 against 4.90/4.65/4.78).
+
+These are the same builder bytes CP22's held link produced, whose gates read 1.11 and 1.04 at 7:08 and 7:13 PM ET. So
+those STOPs were run-to-run noise, as the 7:13 PM pooled figures suggested (12 runs each: mean 1.03, median 1.02,
+fastest 1.00).
+
+**The composed tree:** records.py check reads definitions 17,610 · stale 0 · doubled 0 · minter `e42c97f1484e4f05`.
+served-stream passes: eve.vsrb 37,983,177 B, 6,931 entries, 11,649 records, Toby's figures, and no `session_form`
+assertion.
+
+**The named tests (all re-run here on the landed pair):**
+
+- **§7.4 item 6:** `(println "mesh-link:image-publish")` compiles rc 0, validates, and prints its string (rc 66
+  before).
+- **`toolchain/bake.vs`:** compiles rc 0 and validates, 2,033,509 B.
+- **The bundle, installed alone** on CP23's dev image `cc07b5eb5e01b715-75247347b80c9880` (VALID 18,281,458 B,
+  unresolved callees and the arm check CLEAN): L 8,966, ran-trapped 0, E 0.
+- **binary_disk:** compile rc 0; write ok 18, fails 0.
+
+**After the merge, as evidence:** eve_disk_test with `VS_EVE_STREAM=0`. Toby also names a stream-on defect: 142
+unresolved callees, and a trip at form 283 `vs.interop/register-class!`, reproduced on the census-clean tree. That is
+§7.4's successor item, not a records defect, and is not part of this landing.
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.
+
+## Nov 26, 1:23 AM ET — CP23 evidence: eve_disk_test with `VS_EVE_STREAM=0` passes 292 / 0 on pair `cc07b5eb5e01b715`
+
+Re-run here on the landed pair (tree `5b52f2dc64`), 12:57–1:23 AM ET, load 0.9–1.3. The invocation is the test file's
+own header: `vs-eve-host --dir S::/ --eve-root S --env EVE_DISK_TEST_STATE=S`, with test/vs/fixtures/eve-bytes.edn
+under S.
+
+- **Compile:** `VS_EVE_STREAM=0 bin/vs compile test/vs/eve_disk_test.vs`, rc 0, **1,494 s**. That is the measured
+  price the 10:12 PM entry lacked (the CP22 attempt was cut at 1,800 s, after first linking a macro image).
+- **The module validates.**
+- **Run:** rc 0, 11 s, **292 passed, 0 failed**.
+
+This re-derives binary-finish's 292/0. The default stream-on route is still Toby's §7.4 successor item (142 unresolved
+callees, a trip at form 283), and is not part of a landing.
+
+## Nov 26, 4:38 AM ET — CP24 LANDED: binary-native §7.4 item 4, the served-stream staging fallback (`scripts/vs-wasm-leg`)
+
+**What it is:** Toby's `0a167d3eee`, cherry-picked alone from binary-finish `515e8135dc` (his ~4:25 AM ET post) as
+`3c131d2a21`. It is one file, 6 lines added and 2 removed.
+
+- compile_windowed staged the served stream (and the library stream's runs) with `cp -al … 2>/dev/null || cp -a …`.
+- Across filesystems the hard-link copy is refused but leaves the run directory standing. The plain copy then nests the
+  stream one level down, and the link exits 95 with no message.
+- Both fallbacks now clear the partial destination first.
+
+There are no records, no VS source and no pair change, so CP23's pair `cc07b5eb5e01b715` stands.
+
+**The named test, re-derived here** (this box: `/dev/shm` tmpfs, the stream cache on the root ext4). Toby's probe
+`(defn f [r] (line-seq r))`, 4:36–4:38 AM ET:
+
+| run | tree | TMPDIR | rc | module |
+| --- | --- | --- | --- | --- |
+| A | `a2212d8018`, before the fix | tmpfs | **95**, after 16 s | none written |
+| B | `3c131d2a21`, after the fix | tmpfs | **0**, 48 s | 3,711,656 B, validates |
+| control | after the fix | root fs | 0 | 3,711,656 B |
+
+Toby's museum c01/c02 re-read (number_lines green at both sizes, no other exhibit moved) is agent-reported. Museum
+measurement is the perf lane's (John, 4:02 PM ET, Nov 25).
+
+**Next:** the merge into `claude/zealous-lamport-t99phl`.

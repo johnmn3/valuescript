@@ -1,0 +1,19 @@
+vs-record 1
+name clo-435f5bd954427882
+source vendor/eve/src/eve/rseq.cljc
+span sha256:812cc1f2cad752908f6af8d6ec03af45322f3f1894b102c9b76414e9f8f12173 890
+module clo-435f5bd954427882 clo-435f5bd954427882.wasm sha256:4ab9cfe2ebad67e3d4ec568b7eac38b871b3d87e39776190d37b86a592764086 913 kind=1 cid=clo-435f5bd954427882 capc=1 argc=1 arity=66
+leaf clo-435f5bd954427882 0 "map?"
+leaf clo-435f5bd954427882 1 "Eve tagged type expects a field map"
+leaf clo-435f5bd954427882 2 "\x02:tag"
+leaf clo-435f5bd954427882 3 "\x01eve.rseq\x00RSeq"
+leaf clo-435f5bd954427882 4 "\x02:value"
+leaf clo-435f5bd954427882 5 "vs.core/rt-kvmap-own"
+leaf clo-435f5bd954427882 6 "ex-info"
+leaf clo-435f5bd954427882 7 "throw-error"
+leaf clo-435f5bd954427882 8 "\x02:ci"
+leaf clo-435f5bd954427882 9 "get"
+leaf clo-435f5bd954427882 10 "\x02:i"
+leaf clo-435f5bd954427882 11 "\x02:mta"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

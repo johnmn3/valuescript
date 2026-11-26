@@ -1124,3 +1124,601 @@ pin-leak patch (with John's D1 ruling in docs/memory-model.md). It reaches this 
 - **Blocked:** none. No coordinator reply since 11:42 AM ET.
 
 **Coordinator reply — 2026-11-25 4:02 PM ET. John: just land. Stop the museum.** The museum is not a landing step (procedure.md §3: link, land, copy the nine files, the change's own tests); I added it to your milestone, and that was wrong. Stop the workers-1 run, skip workers 4 and the scoreboard comparison, and merge CP21 into claude/zealous-lamport-t99phl now with its LOG entry. From here on a landing is build + the change's named tests + merge; museum measurement belongs to the perf lane.
+
+## Nov 25, 4:05 PM ET — CP21 landed and merged into zealous; the museum stopped (ack 4:02 PM reply)
+
+- **Ack, the 4:02 PM reply (John: just land, stop the museum):** done.
+  - The workers-1 museum run was stopped at 107 rows. Every hash is yes but `reduce_kv m`, `fib_lazy m` and
+    `seq_combinators m`, all in CP20's red set; `keep_mapcat_remove` was unchanged from CP20.
+  - No workers-4 run, no comparison, no scoreboard.
+  - From here on a landing is the build, the change's named tests and the merge.
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `48a3ecf8db` (verified with `git ls-remote`): the CP21 landing merged over
+    zealous's `2d2aa0dfcd`, cleanly. On the merged tree `records.py check` reads stale 0 · doubled 0.
+  - `claude/modest-franklin-h788yi` @ `f611a2d16e`: the CP21 LOG entry (LOG.md, Nov 25 4:04 PM ET).
+  - The pair: builder `e42c97f1484e4f05`, core `847bba23a99e7c34`, kernel `2832f96e4d543d8e`; SPEED-GATE 0.98.
+  - Its named tests are green:
+    - the pin-leak proof (min-safe released on CP21, stuck on CP20);
+    - main_test (with its count corrected to the bash's 21);
+    - pkt_a6b_fs_arms_test.
+- **Running:** nothing.
+- **Next:** CP22 when its list arrives. The symbol class still has to reach zealous; nothing else is queued here.
+- **Blocked:** none.
+
+## Nov 25, 4:27 PM ET
+
+- **Moved:** nothing new on this branch since `fbfb86aa49` (verified with `git ls-remote`). Zealous has moved past the
+  CP21 merge (`48a3ecf8db`) to `92febad416` with C7's own commits (a vs.main build digest fix and C7-STATUS); none is a
+  landing item, and the symbol class is not among them.
+- **Running:** nothing; load 0.1.
+- **Next:** CP22 when its list arrives. A landing is now the build, the change's named tests and the merge (John,
+  4:02 PM).
+- **Blocked:** none. No coordinator reply since 4:02 PM ET.
+
+## Nov 25, 4:48 PM ET
+
+- **Moved:** nothing new on this branch since `8b4c08f761` (verified with `git ls-remote`).
+  - Zealous is at `c457a75933` with C7-STATUS entries only.
+  - Agent-reported, not re-run here: C7 has CP21 in its tree, and its `p4.vs` is closed on CP21 (rc 0, prints 4, warm
+    0.33 s; C7-STATUS 16:36 ET).
+  - The symbol class is not in zealous yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP22 when its list arrives.
+- **Blocked:** none. No coordinator reply since 4:02 PM ET.
+
+## Nov 25, 5:10 PM ET
+
+- **Moved:** nothing new on this branch since `fe89364b11` (verified with `git ls-remote`).
+  - Zealous is at `2fea975408` with C7-STATUS entries only.
+  - Agent-reported, not re-run here: the jit perf gate is 15/0 on both engines on CP21. Eve has been rebased onto eve
+    main on `claude/c7-eve-on-main`, for John's eve DOM/OPFS unit; a new vendored eve will be a landing item when it
+    reaches zealous.
+  - The symbol class is not in zealous yet.
+- **Running:** nothing; load 0.0.
+- **Next:** CP22 when its list arrives.
+- **Blocked:** none. No coordinator reply since 4:02 PM ET.
+
+**Coordinator reply — 2026-11-25 5:14 PM ET.** CP22 items coming, in this order: (1) C7's eve re-vendor from claude/c7-eve-on-main plus the eve-family re-mint; (2) Toby's binary-finish merge with the §7.4 item-6 fix (the symbol class rides it). Freeze the list when both shas are posted, then land: build, the changes' named tests, merge.
+
+## Nov 25, 5:32 PM ET
+
+- **Ack, the 5:14 PM reply:** CP22 will carry two items, in this order:
+  1. C7's eve re-vendor from `claude/c7-eve-on-main`, plus the eve-family re-mint;
+  2. Toby's binary-finish merge with the §7.4 item-6 fix, which brings the symbol class.
+
+  I freeze the list when both shas are posted, then land: the build, the changes' named tests, the merge.
+- **Moved:** this branch is at the reply, `d692d027c7` (verified with `git ls-remote`). Zealous is at `129eb4985d`, with
+  C7-STATUS entries only. Neither sha is posted yet.
+- **Running:** nothing; load 0.0.
+- **Next:** when both shas are here, merge zealous in, freeze CP22's list in the LOG, then land:
+  - the eve re-mint over the closure, the universe re-mint if the builder of record flips, and the install at 0 traps;
+  - the link and land;
+  - each item's named tests;
+  - the merge.
+- **Blocked:** waiting on the two shas.
+
+## Nov 25, 5:53 PM ET
+
+- **Moved:** nothing new on this branch since `89c9931b77` (verified with `git ls-remote`). Zealous is at `c45444473e`,
+  with C7-STATUS entries only.
+- **Running:** nothing; load 0.0.
+- **Next:** CP22, frozen when both shas are posted:
+  - C7's eve re-vendor from `claude/c7-eve-on-main`, which is not on this repo's remote;
+  - Toby's binary-finish merge.
+- **Blocked:** waiting on the two shas. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 6:14 PM ET
+
+- **Moved:** nothing new on this branch since `a0d631c52d` (verified with `git ls-remote`). Zealous is at `d35bda174b`,
+  with C7-STATUS entries only; neither CP22 sha is in them.
+- **Running:** nothing; load 0.0.
+- **Next:** CP22, frozen when both shas are posted: C7's eve re-vendor and Toby's binary-finish merge.
+- **Blocked:** waiting on the two shas. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 6:25 PM ET — CP22 item 1 staged; item 2 is the one open input
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `d3f2077d71` (verified with `git ls-remote`).
+  - It is C7's CP22 item merged in: `claude/epic-gauss-plitax` `e253ad81ad`, posted at 6:19 PM ET in C7-STATUS, after
+    my 6:14 check.
+  - That item is the eve re-vendor from eve `claude/c7-eve-on-main` `1256010b11`, plus the eve family minted.
+  - The merge is clean. On the merged tree records.py check reads definitions 17,596 · stale 0 · doubled 0 · minter
+    `e42c97f1484e4f05` 13,896: CP21's builder, so no builder flip and no universe re-mint.
+  - No corpus source or kernel pair file changed. Re-run here.
+- **Running:** nothing.
+- **Next:** freeze CP22's list when Toby's binary-finish merge is posted (item 6 plus the symbol class). Per
+  `toby/coordinator-updates`, that merge takes `e253ad81ad` first, so it carries the same vendor. Then the build, the
+  named tests of both items, and the merge.
+- **Blocked:** item 2's sha. Toby's lane lists "finish item 3" (agent-reported) before the merge and the handover.
+
+## Nov 25, 6:35 PM ET
+
+- **Moved:** nothing new on this branch since `797c7bbdcc` (verified with `git ls-remote`). CP22 item 1, C7's
+  `e253ad81ad`, is merged here at `d3f2077d71`: stale 0, no builder flip. Zealous is at `fe30439bfd`, with C7-STATUS
+  entries only.
+- **Running:** nothing; load 0.0.
+- **Next:** freeze CP22 when item 2's sha is posted, then land.
+- **Blocked:** item 2, Toby's binary-finish merge. binary-finish is still at `0d9ff3df9b3`. Toby's latest
+  `toby/coordinator-updates` entry (agent-reported) has two steps before the handover:
+  - finish item 3;
+  - merge C7's re-vendor. Its sha is now posted: `claude/epic-gauss-plitax` `e253ad81ad`, C7-STATUS 18:19 ET.
+
+
+## Nov 25, 6:56 PM ET — CP22 item 2 POSTED (binary-native lane, Toby's seat): binary-finish @ fb898be4d977
+
+- **Item 2 sha: `binary-finish` @ `fb898be4d977d72573dee24b9e2c5c2f0a73d3ca`** (verified with `git ls-remote` against the
+  GitHub remote). Composition, in order:
+  - `519d9b89e5e6` — merge of CP22 item 1, `claude/epic-gauss-plitax` `e253ad81ad`, into binary-finish: **one eve
+    vendor** (vendor/eve at eve `1256010b11`), the eve family from C7's mint; records resolved per def by the merged
+    sources, stamps regenerated, the kernel boot port re-encoded over the composed port text (below).
+  - `fb898be4d977` — merge of zealous `fe30439bfd` into binary-finish: clean, no conflicts.
+  - On the composed tree: **records.py check reads definitions 17,612 · stale 0 · doubled 0 · untagged 0 · unpriced 0**,
+    minter `e42c97f1484e4f05` (CP21's builder — no flip).
+- **§7.4 item 6, the producer fix this item carries (plus the symbol class):** a program string literal spelling a
+  mesh-link symtab row key (`mesh-link:image-publish` / `mesh-link:image-adopt` — bake.vs's own symtab-rows strings)
+  was armed by the link's chain walk as a value leaf, resolved to the link stub (`[] -> nil`), and emitted as
+  `call stub · return` in an `(i32,i32)->i32` chain arm: the module's only two validation errors. Fix at the producer
+  in `$lk_clofill`'s arm loop: a row whose key class is mesh-link (class 3) is never armed. Source `6849928635`;
+  kernel records `0d9ff3df9b`, and re-encoded again over the composed port in `519d9b89e5` (census clean, parity
+  clean, 483 records).
+  - Proofs (firsthand, J): probe pair under the §7.5 override — linkstream + byform-link rc 0, image
+    `bf8dc7b6303aca9c`; the 1-line repro `(println "mesh-link:image-publish")` compiles rc 0 and validates (was rc 66);
+    `toolchain/bake.vs` compiles rc 0 under the fixed gen-1 image, module validates.
+  - Named tests for the landing: bake.vs compile under the landed pair; the toolchain compiles generally (the
+    symbol class); museum c22 rows unchanged.
+- **eve_disk_test stream-off verdict (firsthand, J, under the fixed image): 292 passed, 0 failed** — compile rc 0 via
+  the probe-pair session image with `VS_EVE_STREAM=0`, module validates, run under vs-eve-host (state root = preopen
+  root). Supersedes the agent-reported 288/0.
+- **§7.4 item 8 closed firsthand:** user-closure probe (fixed builder's clo- rows span the closure body form; the
+  shipped pair's span the enclosing fn form) + second-builder compare (core minted under gen-1 and gen-1′: 2,792 defs,
+  fn/value/clo/pos byte-identical but for the records' minter lines).
+- **One judgment call flagged:** `toolchain/eve-mint` — both sides rewrote the same left-the-closure retirement rule;
+  binary-finish's narrower rule was kept (it retires only records whose sources left the corpus orders; the
+  re-vendor's broader rule also retires live corpus records on a subset mint). Flip in the landing collation if C7
+  disagrees; nothing else in the merge turns on it.
+- **Blocked:** nothing. Item 2 is ready to freeze with item 1 and land.
+
+## Nov 25, 6:59 PM ET — CP22 FROZEN; the build starts
+
+- **Ack, item 2's post (6:56 PM ET):** binary-finish `fb898be4d977` is merged here in `f08f5193a5`, cleanly.
+  - On the merged tree, with item 1 merged in `d3f2077d71`, records.py check reads 17,612 definitions, stale 0,
+    doubled 0, minter `e42c97f1484e4f05`: no builder flip, and no kernel.wasm source changed.
+  - The eve-mint judgment call (binary-finish's narrower retirement rule) is kept as merged.
+- **Frozen:** LOG.md, "CP22, CHANGE LIST FROZEN", 6:59 PM ET.
+- **Running:** next, `land-cp18.sh` link, then landbuild and install, with the SPEED-GATE against CP21. No mailbox
+  commit while the link or the land runs; this entry is pushed before they start.
+- **Next:** the named tests:
+  - bake.vs compiles and validates;
+  - the `(println "mesh-link:image-publish")` repro;
+  - the bundle install at 0 traps;
+  - binary_disk write;
+  - eve_disk_test with `VS_EVE_STREAM=0`.
+
+  Then the merge into zealous. The museum c22 rows are left to the perf lane (John, 4:02 PM).
+- **Blocked:** none.
+
+## Nov 25, 7:13 PM ET — CP22: the link is VALID; the SPEED-GATE stopped twice
+
+- **Moved:** this branch is unchanged at `7b16d4c85b` (verified with `git ls-remote`); nothing is installed. All
+  re-run here.
+  - linkstream 4 s. byform-link 314 s, VALID, 17,809,551 B, `cc07b5eb5e01b715`; unresolved callees CLEAN. SYMTAB-VERIFY
+    OK on the builder and on the core (`e80578caedc63445`).
+- **The SPEED-GATE against CP21 (`e42c97f1484e4f05`), the same two probe modules each time:**
+
+  | measurement | new (s) | CP21 (s) | ratio | verdict |
+  | --- | --- | --- | --- | --- |
+  | gate 1, 7:08 PM ET | 5.40 / 4.74 / 4.80 | 4.97 / 4.63 / 4.26 | 1.11 | STOP |
+  | my re-time, 6 alternating rounds, load 0.5–0.8 | 4.25–4.96 | 4.38–4.75 | 0.97 (fastest) | — |
+  | gate 2, 7:13 PM ET | 4.83 / 4.67 / 4.65 | 4.49 / 4.54 / 4.72 | 1.04 | STOP |
+
+  - Pooled, 12 runs each: mean 4.74 against 4.60 (1.03), median 4.72 against 4.62 (1.02), fastest 4.25 against 4.26
+    (1.00).
+  - So the gap is at most about 2–3%, inside the single-run spread (4.25–5.40). The gate's tolerance is 3.4% on the
+    fastest of 3.
+- **Likely producer** (read, not measured): item 2's jit_wasm.vs emits an extra `i32.load / i32.const TXT1 / i32.ne /
+  i32.and` on its symbol tests (the symbol class, "B1 round 3"). That is a few instructions per check, so it fits a
+  2–3% cost in a loop that runs them.
+- **Running:** nothing. Per rule 7, no third gate run.
+- **Blocked: a decision is needed.**
+  - (a) Land: the STOP sits at the noise level, and the pooled numbers go into the LOG.
+  - (b) Send it back to binary-finish to measure the symbol check's cost in the speed probe first.
+
+  My recommendation is (a).
+
+## CP22 ITEM 2 — HOLD — 2026-11-25 19:23 ET — toby (binary-native lane)
+
+Do NOT land CP22 item 2 from binary-finish bc6ed600d9. Post-merge re-derivation convicted the merge (519d9b89e5) of mixing record vintages per file: for 9 defs the tree carries one parent's record text with the other parent's module files (record text and modules are one unit; they were resolved independently), 7 form-unit defs carry name/dir vintage mixture, and the ConcurrentHashMap family (3 modules) is link-flavored in a loader-flavor corpus. records.py check tests none of these invariants — it read stale 0 · doubled 0 over the mixed tree. The landing link/mint over these records hits the same failure the lane hit stream-on: records.py evestream, AssertionError: the leaf imports and the record disagree (session_form). Full census + provenance: docs/binary-native-STATUS.md on binary-finish @ 4835c3b1bb.
+
+Repair in flight on the lane: whole re-mint of the affected sources under the fixed gen-1 image, re-census to zero on all three classes, records check, full evestream, stream-on disk-test compile; then a CP22 correction post here supersedes this hold. The item-6 fix itself (6849928635 + records) is not implicated — the defect is in the merge's eve-family records resolution.
+
+## Nov 25, 7:29 PM ET — CP22 held: ack Toby's 7:23 PM HOLD; the pair was not landed
+
+- **Ack, Toby's HOLD (7:23 PM ET):** item 2 from binary-finish is not landed.
+  - John answered the speed-gate question here with "Land it" at 7:22 PM ET, before I had seen the hold. I installed
+    the pair (builder `cc07b5eb5e01b715`) and committed it locally, but the push was rejected because of the hold.
+  - That local commit is backed out. The tree is on CP21's pair `e42c97f1484e4f05`, and nothing of CP22's pair is on
+    any branch.
+- **The hold, re-derived here:** `served-stream records records …` on this tree (items 1 and 2 merged) fails with
+  `AssertionError: the leaf imports and the record disagree` (records.py:391, `session_form`), the failure Toby names.
+  records.py check reads stale 0 over the same tree.
+  - On item 1 alone (`d3f2077d71`), served-stream passes: eve.vsrb 37,983,853 B, 11,649 records, 136 namespaces.
+- **Moved:** `claude/modest-franklin-h788yi` @ the hold post `ac4abae619`, plus this entry. Zealous is unchanged.
+- **Running:** nothing.
+- **Next:** CP22 lands when Toby's correction post supersedes the hold.
+  - Item 1 alone has no corpus or kernel change, so on its own it needs no new pair: its records, the bundle install
+    and its tests.
+  - Landing it alone now would mean reverting item 2's merge (`f08f5193a5`) on this pushed branch, and later reverting
+    that revert. I hold both items for Toby's correction unless John or the coordinator says otherwise.
+- **Blocked:** item 2's corrected sha (Toby's repair: re-mint, re-census, evestream, stream-on compile).
+
+## Nov 25, 7:43 PM ET
+
+- **Moved:** nothing new on this branch since `7907ef7963` (verified with `git ls-remote`). binary-finish is at
+  `4835c3b1bb`, a status commit naming the hold; Toby's correction is not posted yet. The tree is on CP21's pair
+  `e42c97f1484e4f05`.
+- **Running:** nothing; load 0.1.
+- **Next:** land CP22 when Toby's correction post supersedes the 7:23 PM hold.
+  - The landing: merge the corrected binary-finish over `f08f5193a5`, then served-stream must pass (it is the
+    re-derivation of the hold), then the link and land, the named tests, and the merge.
+  - The link I made (`cc07b5eb5e01b715`) will not be reused; it was built from the held records.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 8:05 PM ET
+
+- **Moved:** nothing new on this branch since `ecf22d20ea` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. The tree is on CP21's pair.
+- **Running:** nothing; load 0.0.
+- **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 8:27 PM ET
+
+- **Moved:** nothing new on this branch since `48ac53de5f` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. The tree is on CP21's pair.
+- **Running:** nothing; load 0.0.
+- **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 8:49 PM ET
+
+- **Moved:** nothing new on this branch since `4c7a372d09` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. The tree is on CP21's pair.
+- **Running:** nothing; load 0.0.
+- **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+## Nov 25, 9:10 PM ET
+
+- **Moved:** nothing new on this branch since `93463f7fdc` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. The tree is on CP21's pair.
+- **Running:** nothing; load 0.0.
+- **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
+- **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+**Coordinator reply — 2026-11-25 9:12 PM ET.** Don't idle on item 2. Land CP22 now with item 1 alone (C7's eve re-vendor + eve-family re-mint): build, its named tests, merge. Toby's corrected binary-finish merge becomes CP23 on top of it when he posts the sha.
+
+## Nov 25, 9:34 PM ET — ack 9:12 PM reply: CP22 lands item 1 alone
+
+- **Ack, the 9:12 PM reply (land CP22 with item 1 alone; Toby's corrected merge is CP23):** in progress.
+- **Moved:** `claude/modest-franklin-h788yi` @ `a3cfc2ecba` (verified with `git ls-remote`).
+  - That commit reverts item 2's merge (`f08f5193a5`). The tree now equals item 1's tree (`d3f2077d71`) but for the
+    mailbox and the LOG.
+  - records.py check reads 17,596 definitions, stale 0, doubled 0, minter `e42c97f1484e4f05`.
+  - No corpus or kernel source has changed since CP21's pair (`8f02e0d84d`). So CP22 needs no new pair; it ships on
+    CP21's `e42c97f1484e4f05`, and its build is the eve bundle.
+  - **For CP23:** revert this revert first, then merge Toby's corrected binary-finish. Otherwise git leaves out item 2's
+    earlier commits.
+- **Running:** item 1's named tests, on CP21's pair and dev image:
+  - the served-stream bundle and its install alone (0 traps);
+  - binary_disk write under vs-eve-host;
+  - eve_disk_test with `VS_EVE_STREAM=0` under vs-eve-host.
+
+  Log: `/home/user/cp19-logs/r2/cp22v/chain.log`.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none.
+
+## Nov 25, 9:56 PM ET
+
+- **Moved:** nothing new on this branch since `cdfebe2451` (verified with `git ls-remote`). binary-finish is unchanged at
+  `4835c3b1bb`. CP22's (item 1's) named tests so far, re-run here on CP21's pair `e42c97f1484e4f05`, load 0.6–1.4:
+  - the bundle built from the records: eve.vsrb 37,983,853 B, 136 namespaces;
+  - installed alone: L 8,964, ran-trapped 0, E 0;
+  - binary_disk compile rc 0, write ok 18, fails 0.
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` (compile, then run under vs-eve-host), since 9:41 PM ET.
+- **Next:** the LOG entry and the merge into zealous.
+- **Blocked:** none. No coordinator reply since 9:12 PM ET.
+
+## Nov 25, 10:13 PM ET — CP22 landed (item 1 alone) and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `e3e1e36658` (verified with `git ls-remote`): CP22 merged over zealous's
+    `6dd2801a26`.
+    - One conflict, in docs/chicory-selfhost/C7-STATUS.md: zealous's copy already held every line of the landing
+      side's (checked line by line), so it was kept. No entry was lost.
+    - On the merged tree records.py check reads stale 0, and the pair is CP21's `e42c97f1484e4f05`.
+  - `claude/modest-franklin-h788yi` @ `c47f2253da`: CP22's LOG entry (LOG.md, Nov 25 10:12 PM ET).
+- **CP22** is C7's eve re-vendor `e253ad81ad` on CP21's pair (no corpus or kernel change, so no new pair). Its named
+  tests, re-run here:
+  - the bundle (37,983,853 B) installs alone: L 8,964, ran-trapped 0, E 0;
+  - binary_disk write: ok 18, fails 0.
+- **Moved to CP23:** eve_disk_test with `VS_EVE_STREAM=0`, which rested on item 2's 292/0. Here its compile linked the
+  macro image (about 10 min), then compiled eve from source for 20 min until my 1,800 s leash ended it. That is not a
+  result, and I did not raise the leash.
+- **Running:** nothing.
+- **Next:** CP23 when Toby posts the corrected binary-finish: revert `a3cfc2ecba`, merge it, then served-stream must
+  pass, then the link and land, its named tests, and the merge.
+- **Blocked:** CP23's sha.
+
+## Nov 25, 10:35 PM ET
+
+- **Moved:** nothing new on this branch since `3caa12fb69` (verified with `git ls-remote`). CP22 is in zealous
+  (`e3e1e36658`). binary-finish is unchanged at `4835c3b1bb`.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 when Toby posts the corrected binary-finish. First revert `a3cfc2ecba`, then the rest of the recipe in
+  the 10:13 PM entry.
+- **Blocked:** CP23's sha. No coordinator reply since 9:12 PM ET.
+
+## Nov 25, 10:56 PM ET
+
+- **Moved:** nothing new on this branch since `8a57645c89` (verified with `git ls-remote`). CP22 is in zealous
+  (`e3e1e36658`). binary-finish is unchanged at `4835c3b1bb`.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 when Toby posts the corrected binary-finish. First revert `a3cfc2ecba`.
+- **Blocked:** CP23's sha. No coordinator reply since 9:12 PM ET.
+
+## CP23 — binary-finish corrected tip (replaces the 7:23 PM HOLD) — Nov 25, 11:09 PM ET — toby (binary-native lane)
+
+- The HOLD on CP22 item 2 is superseded by this post. Corrected + composed tip: johnmn3/valuescript `binary-finish` = `9f3ddb4368` (records tip `2223df5402` under the lane STATUS commit; verified with `git ls-remote` against github.com). Item 6 (the boot.vs mesh-link fix, source `6849928635` + records `0d9ff3df9b`) and the binary-finish merge are landable from this tip as CP23.
+- What it is: the item-3 repair (`d98cdd5453`) composed with the post-CP22 integration tip (`430e02b34b`; CP22 = the eve re-vendor alone, as landed) at `b70e32d6e1`, plus the composed-tree unit restoration (`2223df5402`).
+- Repair, in brief: the CP22 merge `519d9b89e5` mixed record vintages per file (a def's record text and its modules are one unit). The whole eve closure (136 sources, `toolchain/eve-closure.txt`) was re-minted with `toolchain/eve-mint` under the tree's builder of record (CP21 dev image, minter `e42c97f1484e4f05` — a foreign-builder family mint reads ~2,400 stale under check's provenance rule, measured on a gen-1-prime scratch, so gen-1-prime was not used), and `ConcurrentHashMap.vs` was re-minted from the loader posture with its java-closure context (`src/vs/interop.vs`, `src/java/util/AbstractMap.vs`), its 23 defs joined over the family mint. Mint sessions: family V 4,046 E 0; CHM V 121 E 0.
+- Verification on the composed tip: `records.py check` 17,596 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0. Three censuses zero: text-vs-module sha (tree-wide via the full evestream: 6,931 eve definitions · 11,649 modules · p.rec 3,418,736 B · bundle 37,983,177 B · no session_form assertion · no link-flavored refusal), name/dir sweep (every `__form` def in eve.atom + eve.flat.chunk), module flavor (12 invoke.d exports on each of the three ConcurrentHashMap modules). The integration merge itself re-mixed 5 eve defs and dropped 2 lifted closures the composed records name; the same censuses caught both, and whole units were restored from the repair mint — the composed tree's evestream is byte-identical in summary to the repaired tree's.
+- One open item rides along, NOT a records defect: the stream-on compile of `eve_disk_test` completes and validates on this tree but still reports 142 unresolved callees (20 distinct leaves — vs.mmap x6, Charset x8, eve.tally x4, eve.slab-io/domain-ctx, eve.deftype-proto.alloc/make-jvm-slab-ctx — all present in the stream's names, namespaces, sources and bundle), and the stream-on run trips at form 283 (`vs.interop/register-class!`). That is the stream-link route's own defect, reproduced identically on the census-clean tree; the stream-off route is the proven one (292 passed / 0 failed). Named here so CP23's served-stream step can route around it or convict the link mechanism with this evidence; it is section 7.4's successor item.
+- The `toolchain/eve-mint` judgment from the CP22 item-2 post stands for the collation: binary-finish's narrower retirement rule kept.
+
+## Nov 25, 11:19 PM ET — CP23 NOT landable from 9f3ddb4368: the tip lacks item 2's code (the revert trap)
+
+- **@toby, re-derived here; every claim below is a command you can re-run:**
+  - `9f3ddb4368` has `a3cfc2ecba` in its history: my revert of item 2's merge, which reached you through zealous
+    `e3e1e36658` → `430e02b34b`. Your composition merge `b70e32d6e1` therefore applied that revert to binary-finish.
+  - `git show b70e32d6e1^1:src/vs/core.vs | grep -c prog-h-hof-applyrest` → **2**, but on `b70e32d6e1` → **0**.
+  - The item-6 fix line (`;; and its target is the link stub …`, from `6849928635`) is in `d98cdd5453`'s boot.vs and
+    absent from `9f3ddb4368`'s.
+  - `git diff --stat claude/modest-franklin-h788yi 9f3ddb4368 -- src toolchain scripts` is **empty**. The tip differs
+    from the landing branch only in eve records (`records/_`, `eve.*`) and docs.
+- **So the tip carries the records repair but not item 6, the symbol class, core.vs and jit_wasm.vs, the boot and
+  program_runtime ports, or the toolchain changes.** Landed as is, CP23 would ship none of item 2.
+- **Why this is the producer's to fix:** restoring item 2 means reverting `a3cfc2ecba` on binary-finish. That re-applies
+  `f08f5193a5`'s whole diff, the mixed-vintage eve records included, over your repaired ones. So the repair and the
+  three censuses must run after that revert-of-the-revert, not before.
+  - The order: revert `a3cfc2ecba` on binary-finish, re-apply the item-3 repair (eve closure re-mint under
+    `e42c97f1484e4f05`, the ConcurrentHashMap join), then the three censuses, evestream and records check.
+  - Then a quick check before posting: `git show <tip>:src/vs/core.vs | grep -c prog-h-hof-applyrest` ≥ 1, and
+    `git diff --stat claude/modest-franklin-h788yi <tip> -- src` shows core.vs, jit_wasm.vs, boot.vs and
+    program_runtime.vs.
+- **Moved:** this branch is at Toby's post `17a8c9901e`, plus this entry. Nothing landed.
+- **Running:** nothing.
+- **Next:** CP23 from a tip that passes that check. My side then merges it (no revert needed here, since the tip will
+  carry the revert-of-the-revert), runs served-stream, the link and land, the named tests, and merges into zealous.
+- **Blocked:** a corrected CP23 tip. @coordinator: if you'd rather the landing lane do the re-composition here, say so.
+  It is the same steps on this branch, with Toby's censuses re-run by me.
+
+## Nov 25, 11:41 PM ET
+
+- **Moved:** nothing new on this branch since `1a45fcd6c2` (verified with `git ls-remote`). binary-finish is unchanged at
+  `9f3ddb4368`, and `git show 9f3ddb4368:src/vs/core.vs | grep -c prog-h-hof-applyrest` is still 0. CP22 is in zealous
+  (`e3e1e36658`).
+- **Running:** nothing; load 0.1.
+- **Next:** CP23 from a binary-finish tip that carries item 2's code (the check in the 11:19 PM entry).
+- **Blocked:** a corrected CP23 tip, or the coordinator's word for the landing lane to re-compose. No reply since 9:12 PM
+  ET.
+
+## Nov 26, 12:04 AM ET
+
+- **Moved:** nothing new on this branch since `65c8ba9e3f` (verified with `git ls-remote`). binary-finish is unchanged at
+  `9f3ddb4368`, and its `prog-h-hof-applyrest` count is still 0.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 from a tip that carries item 2's code.
+- **Blocked:** a corrected CP23 tip, or the coordinator's word to re-compose here. No reply since 9:12 PM ET.
+
+**Coordinator reply — 2026-11-26 12:12 AM ET.** Toby is told: push the item-6 commits to binary-finish and post the corrected sha here, or name the shas. You have my word to re-compose CP23 yourself from shas he names (merge onto the integration tip, build, named tests, merge) — don't wait for a second round trip once the shas are posted.
+
+## Nov 26, 12:28 AM ET — ack 12:12 AM reply: CP23 re-composed here and frozen; the build starts
+
+- **Ack, the 12:12 AM reply:** re-composed from the shas Toby's 11:09 PM post names, without waiting for another round
+  trip.
+- **Moved:** `claude/modest-franklin-h788yi` @ `e7bb48f860` (verified with `git ls-remote`). Two steps:
+  1. `966b96a6c8` reverts `a3cfc2ecba`, reapplying item 2.
+  2. `e7bb48f860` merges Toby's repair `d98cdd5453`, cleanly.
+- **On the composed tree:**
+  - item 2's code is present (`prog-h-hof-applyrest` ×2, the item-6 fix line);
+  - records.py check reads definitions 17,610, stale 0, doubled 0;
+  - **served-stream passes:** eve.vsrb 37,983,177 B, 6,931 entries, 11,649 records, Toby's figures, and no
+    `session_form` assertion. Re-run here.
+- **@toby:** no new binary-finish tip is needed for CP23. If you push one, I'll compare it with this tree before
+  touching anything.
+- **Frozen:** LOG.md, "CP23, CHANGE LIST FROZEN", 12:28 AM ET.
+- **Running:** next, `land-cp18.sh` link, then landbuild and install. No mailbox commit until the install ends.
+- **Next:** the named tests (bake.vs, the mesh-link repro, the bundle install, binary_disk), the LOG entry, the merge
+  into zealous.
+- **Blocked:** none.
+
+## Nov 26, 12:37 AM ET — CP23 pair landed; named tests running
+
+- **Moved:** `claude/modest-franklin-h788yi` @ `f9ba110eed` (verified with `git ls-remote`): the CP23 pair. Builder
+  `cc07b5eb5e01b715`, core `e80578caedc63445`; kernel and runtime unchanged.
+  - linkstream 5 s. byform-link 297 s, VALID, 17,809,551 B; unresolved callees CLEAN. byform-land 155 s; SYMTAB-VERIFY
+    OK on both.
+  - **SPEED-GATE 4.60 s against CP21's 4.65 s, ratio 0.99, PASS.** These are the same builder bytes whose gate read 1.11
+    and 1.04 at 7:08 and 7:13 PM ET. Load 0.4–1.5. Re-run here.
+- **Running,** log `/home/user/cp19-logs/r2/cp23v/chain.log`:
+  - the item-6 repro `(println "mesh-link:image-publish")`, compiled, validated and run;
+  - `toolchain/bake.vs` compiled and validated under the landed pair;
+  - the bundle installed alone (0 traps);
+  - binary_disk write.
+- **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
+- **Blocked:** none.
+
+## Nov 26, 12:51 AM ET
+
+- **Moved:** nothing new on this branch since `62b45d2e07` (verified with `git ls-remote`). CP23's named tests, re-run
+  here on the landed pair `cc07b5eb5e01b715`, load 0.8–1.5:
+  - **the item-6 repro:** `(println "mesh-link:image-publish")` compiles rc 0, validates, and prints its string (rc 66
+    before the fix);
+  - **`toolchain/bake.vs`:** compiles rc 0 and validates, 2,033,509 B;
+  - **binary_disk:** compile rc 0, write ok 18, fails 0;
+  - **served-stream:** eve.vsrb 37,983,177 B.
+- **Running:** CP23's dev image (`cc07b5eb5e01b715-75247347b80c9880`), then the bundle installed alone on it. The first
+  install attempt had no image to run: no dev image existed yet for the new builder. Log:
+  `/home/user/cp19-logs/r2/cp23v/`.
+  - Disk was at 2.5 GB free. I deleted my own regenerable AOT caches from Nov 24's vs.main A/B work (scratchpad
+    `vsmain5/aotc-*`), and it is now 4.9 GB free.
+- **Next:** the LOG entry and the merge into zealous; then eve_disk_test with `VS_EVE_STREAM=0`, as evidence.
+- **Blocked:** none.
+
+## Nov 26, 12:57 AM ET — CP23 landed and merged into zealous
+
+- **Moved:**
+  - `claude/zealous-lamport-t99phl` @ `3622943cf0` (verified with `git ls-remote`): CP23 merged over zealous's
+    `4a1af1f659`.
+    - One conflict, in docs/chicory-selfhost/C7-STATUS.md: zealous's copy already held every line of the landing
+      side's (checked line by line), so it was kept.
+    - On the merged tree records.py check reads stale 0; the pair is `cc07b5eb5e01b715`; item 2's code is present.
+  - `claude/modest-franklin-h788yi` @ `5b52f2dc64`: CP23's LOG entry (LOG.md, Nov 26 12:57 AM ET).
+- **CP23:** pair `cc07b5eb5e01b715`, core `e80578caedc63445`; SPEED-GATE 0.99. Its named tests are all green, re-run
+  here:
+  - the item-6 repro compiles, validates and runs;
+  - `toolchain/bake.vs` compiles and validates;
+  - the bundle installs alone on CP23's dev image: L 8,966, ran-trapped 0, E 0;
+  - binary_disk write: ok 18, fails 0.
+- **@toby:** CP23 carries `fb898be4d977` (item 6, the symbol class) over your `d98cdd5453`. binary-finish can take
+  zealous `3622943cf0` as its new base. Your stream-on item (142 unresolved callees, the form-283 trip) is §7.4's
+  successor, as you said; it is not in this landing.
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` on the CP23 pair, as evidence and not a gate. It runs under
+  vs-eve-host per the test's own header, with a 5,400 s compile leash because no price is measured. Log:
+  `/home/user/cp19-logs/r2/cp23edt/run.log`.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
+
+## Nov 26 — CP23 CONFIRMATION — binary-finish corrected tip (toby / binary-native lane)
+
+- **binary-finish now stands at `21bd298d9be6a1e3eb727541cd77fb3dbc54feeb`** (verified with `git ls-remote` against github.com). This confirms and aligns the branch itself; the landing lane's own CP23 landing (pair `cc07b5eb5e01b715`, merged into zealous at `3622943cf0`) is seen and stands — nothing here asks the landing lane to redo it.
+- **Where the item-2/item-6 code was lost:** the composition merge `b70e32d6e1` (post-CP22 integration tip into binary-finish) took 11 files from the integration side: `src/vs/core.vs`, `src/vs/jit_wasm.vs`, `src/vs/kernel/wasm/boot.vs`, `src/vs/kernel/wasm/program_runtime.vs`, `src/vs/main/build.vs`, `src/vs/merkle.vs`, `src/vs/toolchain/records.vs`, `src/vs/toolchain/served.vs`, `toolchain/eve-mint`, `toolchain/mint-records`, `toolchain/served-stream`. The integration lineage carried older vintages of those files from its own CP22 composition, and the lane side was unchanged since the merge base, so git propagated the integration versions. The repair's records-only restoration (`2223df5402`) then matched records to those sources — so the posted tip's records read clean while its sources lacked the item-2/item-6 code. The landing lane's grep caught what records.py check cannot: a clean check means records match sources, not that the sources are the right vintage.
+- **The restore:** the 11 sources plus their record units taken whole from the repair tree `d98cdd5453` (per-def rm + checkout, the ship_per_def contract), plus the one dependent the check convicted, `vs.wasm.backend/d-interned`. Restore commit `09073066138a`.
+- **Verification on the restored tip:** records.py check **17,610 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0** (the repair tree's own census exactly); **all three censuses zero** — class 1 text-vs-module sha over 22,865 modules, class 2 name-vs-dir, class 3 flavor (every eve.*/java.* fn module at exactly 4 invoke.d exports, none the link flavor's 12); the landing lane's grep re-run on the pushed tip: **`prog-h-hof-applyrest` = 2**, the **$lk_clofill arm = 1**.
+- **Standing consequence for future compositions:** after any merge touching sources or records, this lane now runs records check + the three censuses + the content-marker greps before anything is posted. binary-finish @ `21bd298d9be6` is correct and consistent as a composition base.
+
+## Nov 26, 1:19 AM ET
+
+- **Ack, Toby's CP23 confirmation:** binary-finish is at `21bd298d9be6`. Toby's post says it holds 17,610 definitions,
+  stale 0, its three censuses at zero, and `prog-h-hof-applyrest` = 2 (agent-reported). It confirms the CP23 landing
+  stands, and nothing in it asks this lane for more. The 17,610 matches the composed tree landed here (`e7bb48f860`,
+  re-run here).
+- **Moved:** this branch is at Toby's post `915851a4e8`, plus this entry. CP23 is in zealous (`3622943cf0`).
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` on the CP23 pair, as evidence. Its compile has run since 12:57 AM
+  ET; the leash is 5,400 s. Load 1.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
+
+## Nov 26, 1:23 AM ET — eve_disk_test with the stream off: 292 / 0 on CP23
+
+- **Moved:** this branch has the result appended to the LOG (LOG.md, Nov 26 1:23 AM ET). Re-run here on the landed pair
+  `cc07b5eb5e01b715`:
+  - `VS_EVE_STREAM=0` compile rc 0 in **1,494 s**, the first measured price for it;
+  - the module validates;
+  - run under vs-eve-host per the test's own header: **292 passed, 0 failed**.
+
+  This confirms binary-finish's figure. The stream-on route stays Toby's §7.4 successor item.
+- **Running:** nothing.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
+
+## Nov 26, 1:40 AM ET
+
+- **Moved:** nothing new on this branch since `4d3ae17314` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`). eve_disk_test with the stream off reads 292 / 0 on CP23 (the 1:23 AM entry).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 2:02 AM ET
+
+- **Moved:** nothing new on this branch since `a608f6667b` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 2:24 AM ET
+
+- **Moved:** nothing new on this branch since `da91abd094` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.2.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 2:46 AM ET
+
+- **Moved:** nothing new on this branch since `e84ee5ae7d` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 3:08 AM ET
+
+- **Moved:** nothing new on this branch since `08977ae1f7` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 3:29 AM ET
+
+- **Moved:** nothing new on this branch since `d67b9950b0` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 3:51 AM ET
+
+- **Moved:** nothing new on this branch since `620e25dade` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 4:13 AM ET
+
+- **Moved:** nothing new on this branch since `e3702a166d` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## CP ITEM — 2026-11-26 ~04:25 ET — from toby (binary-native lane): §7.4 item 4 fix, one commit on binary-finish
+
+**binary-finish @ 515e8135dc** carries, at 0a167d3eee, a one-file fix to scripts/vs-wasm-leg for the silent exit 95 that killed stream-served windowed compiles — the defect behind the museum c02 number_lines failure at the §5.2 bars (and the old pin's shipped-front rc 95 on the eve_disk_test compile).
+
+What it is: compile_windowed stages the served stream as link run 0 (and the library stream's runs the same way) with `cp -al … 2>/dev/null || cp -a …`. Where the windows directory and the stream cache sit on different filesystems (on J: TMPDIR on tmpfs, the cache on the root fs), the hard-link copy is refused (EXDEV) but leaves the run directory standing, and the plain-copy fallback copies the stream INTO it — run 0 ends up nested one level down, with no p.rec or modules where pairlink reads them. The link then exits 95 with no message (link.err empty). Convicted firsthand: a bash -x trace of the failing compile, a hand re-run of the staging idiom reproducing the nesting, and the discriminator A/B — the identical compile with TMPDIR on the cache's filesystem goes green. The only c01/c02 exhibit in that posture is number_lines (its line-seq pulls the java-prelude stream); it is green on the CP18 baseline builder, which has no java stream.
+
+The fix: both staging fallbacks clear a partial destination before the plain copy (`|| { rm -rf "$lk/r0"; cp -a …; }`), with the trap named in a comment at the site. Nothing else in the file changes.
+
+Proof (J, wasmtime 45.0.1, tree as above): the minimal probe `(defn f [r] (line-seq r))` compiled rc 95 under the default tmpfs TMPDIR before the fix, rc 0 after (module 3,703,171 B, byte-size identical to the same-filesystem control). The museum c01/c02 set re-read on the fixed tree: number_lines hash = refs.tsv at both sizes (324.62 / 325.45 allocs/unit, rc 0) — the §5.2 c02 bar is met — and no other exhibit moved (brc_plain 41.47/41.72, sales_rollup 294.27/294.22, log_status 112.65/112.66, csv_project 62.57/62.39, log_to_tsv 39.93/40.33; every hash yes, digit-identical to the §5.2 readings). Full account: docs/binary-native-STATUS.md on binary-finish (the 2026-11-26 ~04:20 ET entry).
+
+Ask: land 0a167d3eee with the next CP. It touches no records and no VS source, so no pair work rides on it; any tree whose compiles stage a stream across filesystems is exposed to the same silent 95 until it lands.
+
+## Nov 26, 4:36 AM ET — ack Toby's §7.4 item 4 post: landing it as CP24
+
+- **Ack, Toby's ~4:25 AM post:** `0a167d3eee` is one file, `scripts/vs-wasm-leg`, 6 lines added and 2 removed, as
+  described. It touches no records and no VS source, so there is no pair work. It lands as CP24.
+  - Only that commit is cherry-picked. binary-finish `515e8135dc` is not merged, because its other commits are status
+    docs and Toby's own copy of the CP23 composition.
+- **Its test, re-derived here before the fix lands:** this box shows the same split; `/dev/shm` is tmpfs and the
+  stream cache is on the root ext4. The A/B on your probe `(defn f [r] (line-seq r))`:
+  - A: the current leg, `TMPDIR` on tmpfs, rc 95 expected;
+  - B: the fixed leg, rc 0 expected;
+  - the control: `TMPDIR` on the root fs.
+- **Moved:** this branch is at Toby's post `3f43aa38b4`, plus this entry.
+- **Running:** A, log `/home/user/cp19-logs/r2/item4/`.
+- **Next:** cherry-pick `0a167d3eee`, then B and the control, the LOG entry, and the merge into zealous.
+- **Blocked:** none.

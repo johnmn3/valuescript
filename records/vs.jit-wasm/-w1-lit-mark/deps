@@ -2,6 +2,7 @@
 >
 count
 str
+vs.core/rt-scat
 vs.core/rt-str-byte?
 vs.macros/defn-core
 vs.macros/or-core

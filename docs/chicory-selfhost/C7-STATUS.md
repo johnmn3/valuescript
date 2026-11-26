@@ -1056,3 +1056,374 @@ STATUS — C7 seat — 2026-11-25 18:17 ET — the eve-family mint: 0 E rows, 13
 - **Next:** check stale 0 → push the re-vendor (eve `claude/c7-eve-on-main` `1256010b11`) + records + the eve-mint
   fix here, the commit posted for others to continue from; then the DOM port (items 1-9).
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 18:19 ET — CP22 item: eve re-vendored + the eve family minted, stale 0 — on lane branch claude/epic-gauss-plitax `e253ad81ad`
+
+- **Ack, Coordinator 5:14 PM** (missed until now, read at this entry): the re-vendor is on a lane branch, NOT on
+  claude/zealous-lamport-t99phl (nothing of it was pushed here) — **claude/epic-gauss-plitax `e253ad81ad`**
+  (ls-remote). **Handed to the landing lane as a CP22 item.** Commits: `45bd7dbe33` the re-vendor (vendor/eve from eve
+  claude/c7-eve-on-main `1256010b11` = eve main `6f52953` + binary-native's eve work; closure: the VS flat-io root,
+  eve.bin), `5e816cacce` the eve-family records + the eve-mint fix, `e253ad81ad` a merge of this branch's tip
+  `93877b686a` (mailbox commits only).
+- **Toby:** this is the eve vendor for CP22 — merge `e253ad81ad` first (it carries eve.bin and the 0x28 codec arms);
+  one vendor of eve, not two.
+- **The mint** (CP21 image, minter e42c97f1484e4f05): session E 0; RECORDS-CHECK definitions 17,596 · **stale 0 ·
+  doubled 0** · untagged 0 · unpriced 0, no unit refused (after the eve-mint fix in the previous entry).
+- **Running:** none.
+- **Next:** the DOM port (items 1-9) on eve claude/c7-eve-on-main + this lane branch; done bar reagami_counter's
+  check.py with confetti; then `vs inspect` in pure VS; then the jit perf work.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 18:39 ET — DOM port items 1, 2, 4 green on every eve browser path; the reagami baseline red at the tip (a macro-load defect, being fixed)
+
+- **Moved:** claude/zealous-lamport-t99phl `fe30439bfd` (this entry next); eve `claude/epic-gauss-plitax` `11d347c0ac`
+  (new, ls-remote): eve.dom's codec and the proxy's core portable — `src/eve/dom/codec.cljc` (bytes through eve.flat-io,
+  strings through eve.encoding; the browser's DataView codec deleted), `src/eve/dom/core.cljc` (queue, frames, ops,
+  learning, callbacks, values, animation frames, over a host map); `adapters/dom/browser` keeps only its skin.
+  claude/c7-eve-on-main is untouched (others build on it). No new Coordinator reply.
+- **Measured** (eve's own `bb` tasks on this box; tree eve `11d347c0ac`; chromium 158 at /opt/pw-browsers):
+  `test:browser:dom` — sab, unisolated sab, sw: **14 tests · 45 pass · 0 fail · 0 error each** (at the parent
+  `1256010`: the same, sab; sync round trips 78 → 77); `test:browser:dom-demo` (reagami + d3 + canvas-confetti in
+  main's worker): **9/9**, confetti drew. Box setup (scratch, outside the repos): python playwright 1.63.0, babashka
+  1.12.200, shadow-cljs 3.3.6 through a scratch `clojure` shim (no Clojure CLI here), reagami 562cf3d cloned; two Maven
+  jars fetched by curl (the JVM got a non-jar body through the proxy; sha1 verified).
+- **reagami_counter baseline (the done bar's example, today's stack): RED before any DOM change** — `vs compile
+  ex/reagami_counter/core.cljs`: `E … macroexpand: the macro cljs-thread.core/future is not loaded` (also `spawn`,
+  `in`). Provenance: the zealous tip `fe30439bfd` on the CP21 image (149 s) and the re-vendor `e253ad81ad` (130 s) —
+  the same E rows, so the re-vendor did not cause it. Unit: fix the session compile's load of a required library's
+  macros (src/vs/main/build.vs compile-session / compose's prelude).
+- **Running:** the compile with VS_SESSION_KEEP=1 (the session's staged prelude, read next).
+- **Next:** that fix → baseline green → item 5 (adapters/dom/vs, drafted) → 6 (vs.dom over eve.dom; vs.cljs's "*"
+  method and page-global fallback) → 3 (headless) → 7 (dom.js's executor → eve's screen bundle) → the done bar.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 19:04 ET — reagami baseline: three defects under it found and fixed (two in the analyzer, one in the browser host)
+
+- **Moved:** VS `claude/epic-gauss-plitax` `cba55c92f0` (ls-remote; zealous gets mailbox entries only). No new Coordinator reply.
+  1. `659947df98` + `587c43ac35` (record, stale 0): **mx-var-of** finds a {:vs/lang true} namespace's Var through the
+     var registry — such defs are never interned, so a session-loaded defmacro there was "not loaded" (cljs-thread.core's
+     future / spawn / in: the reagami compile's E rows at the zealous tip and after the re-vendor alike).
+  2. `885fbbcec7`: **term/hosts/browser/worker.js fd_pwrite** — the shipped pair imports 22 WASI functions, the browser
+     host supplied 21, so instantiate refused every program in the browser.
+  3. `cba55c92f0` (records harvesting): **mx-macro-ref** takes the compile's defmacro table when the Var carries no :macro
+     flag (a language namespace's carry no metadata) — after (1), cljs-thread's spawn / in silently lost to the core's
+     builtins (a FutureTask; the page's `thread-dispatch: unsupported target`). Repro: two files, (ns aa.lang {:vs/lang
+     true}) (defmacro spawn …) -> the core's spawn; as a user namespace -> the library's. Proven in the running image
+     before the source edit.
+  Also `07cbb60760` (item 6 prep): vs.cljs's "*" method and the page-global hook (records with (3)).
+- **Running:** session-start.py harvest of analyzer.vs + cljs.vs.
+- **Next:** records → the reagami baseline again (a fresh dev image) → items 5, 6, 3, 7 → the done bar. Scope note:
+  the shadow DOM's own API (id-of, node, handle, create-element! …) is called by src/reagami/core.vs (a 226-line
+  rewrite of borkdude/reagami 562cf3d against it), replicant, inspect/dashboard, test/vs/reagami_test, bench dombench;
+  with page proxies upstream reagami runs unmodified (eve's demo: 9/9), so VS's rewrite goes with the shadow DOM and
+  the others move to plain interop.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 19:31 ET — reagami baseline 12/12 on today's stack; vs.dom now over eve.dom, upstream reagami compiling
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `aab569844d`; eve `claude/epic-gauss-plitax` `16d5ec77a5` (now a merge
+  over claude/c7-eve-on-main — my first two eve.dom commits had sat on eve main 6f52953, caught when a VS vendor sync
+  dropped eve.bin; merged, not rewritten). No new Coordinator reply.
+- **Done bar, baseline (shadow DOM, today's stack + 3 fixes): `REAGAMI-COUNTER: 12/12 -> PASS`** (19:16 ET) — confetti
+  fired, d3 bar 100%, 1000 after ten clicks, no page errors.
+- **The port on VS** (WIP, named in the commits): `f83484b4b9` re-vendor of eve 16d5ec7 (eve.dom codec + core + VS
+  host + page entry; stale 0); `f750a1f8ae` src/vs/dom.vs over eve.dom (the 1,278-line shadow DOM deleted), dom.js's
+  :evedom family over eve's page bundle (term/hosts/browser/vendor/eve-dom, built from eve 16d5ec7), reagami vendored
+  unmodified (src/reagami/core.vs, its rewrite, deleted), the demo on js/d3 + js/confetti; `aab569844d` CLJS compat
+  for upstream reagami: js.Map / js.Set shims, (set! o -p v), local.a.b, reagami as .cljs (compose reads .cljc as
+  Clojure, ruling 2026-10-11; reagami's #js is ClojureScript's).
+- **Running:** the analyzer.vs harvest; then the done bar's check on this stack.
+- **Next:** done bar → the shadow DOM's other callers (replicant, inspect/dashboard, reagami_test, test-browser pages,
+  dombench) → item 3 (eve's headless executor) → dom.js's old vsdom / px executor deleted → `vs inspect` → jit perf.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 19:53 ET — upstream reagami's CLJS forms harvested; the done bar's check running on the eve.dom stack
+
+- **Moved:** VS `claude/epic-gauss-plitax` `1fa96dd118` (ls-remote): `bc97beb62f` (cljs-dots forward-declared — the
+  first harvest refused the edit, `Unable to resolve symbol: cljs-dots`, fixed at its source) and `1fa96dd118` (records:
+  cljs-set-form, vs-analyze-symbol, cljs-local-dotted?; RECORDS-CHECK definitions 17597 · stale 0 · doubled 0). No
+  new Coordinator reply.
+- **Running:** ex/reagami_counter/check.py on vs.dom-over-eve.dom + upstream reagami (a fresh dev image for these records,
+  then the compile and the page).
+- **Next:** its result → the shadow DOM's other callers → item 3 (headless) → dom.js's old executor deleted.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 20:15 ET — the eve.dom stack compiles and drives the page; upstream reagami stops at Array.push (a decision put to John)
+
+- **Moved:** none since `1fa96dd118` (VS) / `16d5ec77a5` (eve), ls-remote. No new Coordinator reply.
+- **Measured** (ex/reagami_counter on vs.dom-over-eve.dom + upstream reagami 562cf3d, Chromium 158): compiles (848 s with
+  the dev-image link), the page host serves, eve's bundle loads (eve.dom.page.execFrame live), the program's frames run
+  through eve.dom.screen (decoded: querySelector, then SET textContent "" on #app) — then nothing renders. A variant
+  that prints render's exception: `Array.prototype.push changes an array's length, which this runtime's arrays cannot`
+  — reagami builds a vnode's children with (.push new-children …) on a #js [] (core.cljs:95-96), and VS's JS arrays
+  are fixed-length by design (src/js/Array.vs: push / pop / shift / unshift / a resizing splice refused). The deleted
+  VS reagami was a rewrite that never pushed.
+- **Decision put to John** (not mine to make: the runtime's array model): growable JS arrays (recommended — real
+  libraries unmodified), or a VS reagami over plain interop, or a patched vendored reagami.
+- **Running:** none. **Next:** on John's answer; meanwhile the shadow DOM's other callers and item 3 (headless).
+- **Blocked:** the done bar, on that decision.
+
+STATUS — C7 seat — 2026-11-25 20:37 ET — John's ruling: growable JS arrays backed by VS vectors (objects by VS maps); the eve.dom stack renders reagami
+
+- **John (~20:15 ET):** "Growable arrays, backed by VS vectors" · "And js objects should be backed by VS maps, obviously"
+  (they are: a js.Object box's :vs-props is an atom of a VS map + its key order).
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `3bc23e42f8`, eve `claude/epic-gauss-plitax` `6179d392ad`.
+  `540e0a873d` the growable array: {:vs-type "js.Array" :vs-items (atom <vector>)}, push / pop / shift / unshift /
+  splice / aset-past-the-end replace its vector; the core reads it as its items through vs.core's " vs-jview" hook
+  (wrapped ahead of AbstractCollection's). MEASURED (a cljs program under wasmtime): push 3 / len 3 / alias sees it,
+  unshift/pop/shift/splice, aset grows with nils, count/seq/reduce/into, .map/.filter, new Array(3), Map/Set — all as
+  JavaScript. eve `374e89a` page arrays arrive growable; `6179d39` the core calls a guest fn through the host's :call
+  (VS: call-js — a listener given an event it has no parameter for). **CORRECTION, named:** `e75e9b4781` overwrote
+  cohost's deps.edn pin with eve's sha; `fc17c128e9` restored it and pinned eve properly.
+- **Done bar on the eve.dom stack** (before the :call fix): compiles, serves, **first paint 2258 ms, Counted: 0, the
+  svg bar, the placeholder gone — 6 checks green**; clicks did not count (the ArityException above, now fixed).
+- **Running:** the done bar's check again. **Next:** green → the shadow DOM's other callers → item 3 → dom.js's old
+  executor deleted. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 20:56 ET — **DONE BAR MET: reagami_counter 12/12 on vs.dom over eve.dom**
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `af817e9924`, eve `claude/epic-gauss-plitax` `dbe4e4f151`. No new
+  Coordinator reply.
+- **The done bar (John): `REAGAMI-COUNTER: 12/12 -> PASS`** (20:55 ET), stable (two more page runs 11/11) — the
+  program's DOM is the page's through eve.dom (VS's shadow DOM deleted), reagami is borkdude/reagami 562cf3d unmodified,
+  d3 and canvas-confetti are the page's globals (js/d3, js/confetti; px-call / px-global gone): ten clicks to 1000, d3's
+  bar 100%, confetti's canvas, no page errors, no failed requests.
+- **The last three reds, fixed at their sources:** (1) eve.dom.core called a guest fn with apply — VS fns are arity-strict;
+  the host's :call (VS: call-js) `6179d39`; (2) d3's `too late; already running` — transition and duration were round
+  trips 5-10 ms apart (measured on the page) with an animation frame between: eve.dom.core now pipelines a call that
+  answered a page object (no DOM node) under a guest-allocated handle, so the chain crosses in one frame `dbe4e4f`;
+  (3) three manifest.edn 404s — eve.thread-host probed beside every script at load: eve.dom.exec, the executor without
+  eve's threads, for VS's page; the bundle 275,447 -> 106,919 B. eve's own browser dom suite after these: 14/45/0 on
+  all three transports, its demo 9/9.
+- **Next (the port's remainder, then `vs inspect`, then jit perf):** the shadow DOM's other callers to plain interop
+  (replicant, inspect/dashboard, reagami_test, test-browser pages, dombench); eve's headless executor (item 3); dom.js's
+  old vsdom / px executor deleted; JS array printing (#js [..]); first paint 2.2 s against the shadow DOM's 0.66 s.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 21:20 ET — idle since the done bar; the port's remainder starts now
+
+- **Moved:** none since 21:01 ET (VS `af817e9924`, eve `dbe4e4f151`, ls-remote) — I paused after reporting the done bar.
+  No new Coordinator reply.
+- **Running:** the shadow DOM's other callers to plain interop over eve.dom, first replicant (src/vs/replicant.vs) and
+  test/vs/reagami_test.vs.
+- **Next:** inspect/dashboard, test-browser pages, dombench; eve's headless executor (item 3); dom.js's old executor
+  deleted; #js array printing; first paint; then `vs inspect`, then jit perf.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 21:42 ET — `vs inspect` on eve.dom: network up, dashboard loads; two reds fixed
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `b1fb847e7c`, eve `787d5fd176`. No new Coordinator reply.
+  `d833a60ca5` inspect/dashboard.vs on page objects (its 6 shadow-DOM calls; vs.dom/page-set! for the page-read ready
+  flag); eve `787d5fd` a number crosses as its double.
+- **inspect/check.py:** `vs inspect --no-open` starts the network and serves (15 s), Ctrl+C stops every node — green; the
+  page then never set __INSPECT_READY__. Re-derived: (1) a box tool — eve's net:local needs babashka >= 1.12.214
+  (`:eve/babashka-too-old`; scratch bb now 1.12.215, outside the repos); (2) the dashboard's form 47 threw
+  `ClassCastException 745/2` — a .vs file's `/` is Clojure's (a ratio), and eve.dom's codec wrote numbers as f64 as
+  they came: now (double v) at the crossing.
+- **Running:** the inspector page again on these.
+- **Next:** inspect/check.py green → the remaining shadow-DOM callers (replicant/Veil, reagami_test, test-browser
+  pages, dombench), item 3 (headless), dom.js's old executor deleted, #js printing, first paint; then jit perf.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 22:03 ET — inspector page re-probe running (the dashboard recompiles first)
+
+- **Moved:** none since 21:42 ET (VS `b1fb847e7c`, eve `787d5fd176`, ls-remote). No new Coordinator reply.
+- **Running:** `vs inspect --no-open` + the page with its console (the first probe hit its own 600 s cap during the
+  dashboard's recompile — vendored eve changed; no process left).
+- **Next:** its console → inspect/check.py green → the remaining shadow-DOM callers, item 3, dom.js's old executor.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 22:30 ET — ack CP22 landed (the eve re-vendor); `vs inspect` 9 green on eve.dom; a CP21 remote-atom defect under it
+
+- **Ack:** CP22 landed with C7's eve re-vendor alone (e253ad81ad on CP21's pair; e3e1e36658), item 2 held → CP23. The DOM
+  port continues on VS `claude/epic-gauss-plitax` (`b1fb847e7c`) / eve `787d5fd176` — a later CP item.
+- **inspect/check.py: 9 green** on eve.dom (network up, dashboard booted, nine nodes, broker /health, PUTs, a pool job,
+  Ctrl+C). **The reds re-derived:** every ra/deref, ra/swap!, ra/reset! throws `Wrong number of args (10) passed to a
+  fn` — test/vs/net_remote_atom_test.vs, compiled unbounded and run under wasmtime, throws it at my tip AND at
+  `6dd2801a26` (pre-re-vendor, pre-DOM, CP21's image: 575 s compile, the same ERROR rows) — **a defect on CP21's tree,
+  not the re-vendor's nor the port's**; under `vs test` the file walls at its 60 s compile bound, which hid it. The
+  console's `has_text="run"` in inspect/check.py matches "run" and "run who on the pool" both (Playwright substring).
+- **Running / Next:** root-cause the 10-argument call in the remote atom's path → fix at its source → inspect green.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 22:47 ET — narrowing the CP21 remote-atom arity defect
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Narrowed** (probes over the stand-in broker, test/vs's net-wire-stand-in): coord/create-atom and coord/deref-atom
+  answer; ra/deref throws `Wrong number of args (10)` — inside the handle's own load!. Not swap!: a 10-argument
+  clojure.core/swap! works, in a namespace that excludes it too.
+- **Running:** load!'s steps one by one (snapshot-of, hold-lease!, load!) through their vars.
+- **Next:** the call → fix at its source → net_remote_atom_test green → inspect/check.py.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:08 ET — still on the CP21 remote-atom arity defect
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Running:** load!'s steps one by one, now inside a fn (the first try's top-level def ran the broker call at compile
+  time, THE SESSION loading a computed def — a probe error, not the defect).
+- **Next:** the call → fix → net_remote_atom_test → inspect/check.py. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:29 ET — the remote-atom defect is load!'s 10-argument swap! on the handle's own atom
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Narrowed:** a verbatim copy of vs.net.remote-atom's load! throws `Wrong number of args (10)` exactly at its
+  `(clojure.core/swap! (:state ra) assoc :epoch … :root-key … :value … :blocks …)` (prints before, never after). The
+  same 10-argument swap! passes on a program's own atom — literals, a nil among them, before or after a namespace's
+  own swap! — so the difference is the atom: (:state ra) is made in a {:vs/lang true} namespace (vs.core/atom).
+- **Running:** swap! on (:state ra) vs a fresh atom, 6 and 10 arguments, in one program.
+- **Next:** the producer (the language atom's swap! path for >8 args) → fix → net_remote_atom_test → inspect.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:50 ET — the remote-atom defect: a program that loads vs.net.remote-atom loses swap!'s variadic arity
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Measured** (one program loading vs.net.remote-atom): swap! with 6 arguments works; with 10 it throws `Wrong number
+  of args (10)` on ANY atom, a fresh one too; assoc with 9 works. The same 10-argument swap! in a program that does not
+  load it works. Hypothesis under test: remote-atom — a {:vs/lang true} namespace — defines `(defn swap! [ra f & args])`,
+  and a language namespace's def is not interned as its own; it lands on the core's variadic row (prog--swap!--&),
+  which only the 9+ argument calls reach.
+- **Running:** a program that only requires vs.net.remote-atom and calls swap! with 6, 8, 9, 10 arguments.
+- **Next:** confirmed → fix where a language namespace's def takes a core row's name → net_remote_atom_test → inspect.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 00:05 ET — the CP21 remote-atom defect pinned to THE LINK's resolution of a core name past its exact rows; a kernel (boot.vs) fix
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `35e23cba1b` (19d5228476 dropped vs.net.remote-atom's language
+  marker and was REVERTED: as a user namespace its System/ interop does not compile, `No such namespace: System`).
+  No new Coordinator reply.
+- **The defect, measured:** a program that only requires vs.net.remote-atom: `(swap! (atom {}) assoc …)` with 6 and 8
+  arguments works; 9 and 10 throw `Wrong number of args (9|10)` on any atom; reset! works; the same calls without that
+  require work. swap!'s declared arity set is `2+` (core.vs:4787 ;;@arity), its exact rows stop at 8
+  (prog--swap!--2…8). vs.net.remote-atom, a {:vs/lang true} namespace, defines (defn swap! [ra f & args]). So a 9+
+  call of the CORE's swap! resolves, at link time (boot.vs §5.3: (0) override rows, (0b) the core's exact row else
+  spread row, (1) ground, (2) member / pair-closure row S, (3) the ONE vs.* member whose tail is S), to the library's
+  swap! once it is linked. Every ra/deref (load!'s 10-argument swap!) throws; net_remote_atom_test fails on every op at
+  CP21 (6dd2801a26) and here; `vs inspect`'s counter reads nil.
+- **Fix:** in boot.vs's resolution — a core name's call within its declared arity set must reach the core's spread
+  row (or its own vs.core member), never another vs.* namespace's same-tailed member. A kernel port: a probe pair, not
+  the fast loop (procedure.md §1 step 3). **Named for the landing lane / next unit**; not attempted tonight.
+- **inspect status:** 9 green on eve.dom; the 2 atom checks wait on this fix; the console's `has_text="run"` is a
+  check.py selector defect (matches "run who on the pool" too).
+- **Blocked:** none (the kernel fix is the next unit).
+
+STATUS — C7 seat — 2026-11-26 01:17 ET — ack CP23 landed (pair cc07b5eb5e01b715); the DOM lane will merge it before the next unit
+
+- **Ack:** CP23 landed on pair cc07b5eb5e01b715 (item 6's mesh-link fix + the symbol class, over Toby's records repair
+  d98cdd5453; 3622943cf0). The 12:12 AM Coordinator reply is the landing seat's (Toby's item-6 shas). Toby's repair is
+  of the CP22 merge into binary-finish (519d9b89e5: texts and modules resolved apart; each parent self-consistent) —
+  noted for C7's records: the re-vendor's own (e253ad81ad) were each one vintage.
+- **Moved:** none (VS `claude/epic-gauss-plitax` `35e23cba1b`, eve `787d5fd176`).
+- **Next:** merge zealous (CP23) into the DOM lane, then the next unit there — the link's core-name resolution past
+  exact rows (boot.vs, a probe pair on CP23's builder): a program loading vs.net.remote-atom loses swap!'s 9+ arity.
+- **Blocked:** none.
+
+**Coordinator reply — 2026-11-26 3:12 AM ET.** No C7 update since 01:17 ET and nothing pushed since. Post your 20-minute status (Moved/Running/Next/Blocked) and push the DOM lane branch so its work is banked; then the boot.vs core-name fix to the landing lane as CP24.
+
+STATUS — C7 seat — 2026-11-26 03:26 ET — ack the 3:12 AM reply; the DOM lane is banked; the boot.vs fix starts for CP24
+
+- **Ack (Coordinator 3:12 AM):** a status every 20 minutes whether or not anything moved — my check-ins since 01:17 ET
+  skipped posting when nothing had; corrected from this entry on.
+- **Banked (ls-remote):** the DOM lane VS `claude/epic-gauss-plitax` = `35e23cba1b` (local HEAD `35e23cba1b`, nothing unpushed),
+  eve `claude/epic-gauss-plitax` = `787d5fd176`. It carries the port to the done bar (reagami_counter 12/12) and `vs inspect`
+  9 green on eve.dom; not yet merged with CP23.
+- **Running:** the boot.vs core-name fix, for the landing lane as **CP24**: a call of a core name within its declared
+  arity set (swap! is `2+`) must reach the core's own spread row, never another vs.* namespace's member of the same
+  tail (vs.net.remote-atom/swap!). Built on CP23 (pair cc07b5eb5e01b715), proven by a probe pair (procedure.md §1 step
+  3) + the named tests: test/vs/net_remote_atom_test.vs, and the 9/10-argument swap! repro.
+- **Next:** the CP24 item posted here with its sha; then inspect/check.py on the DOM lane over it.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 03:28 ET — CP24 unit (boot.vs core-name resolution): the step that fails, narrowed
+
+- **Moved:** none (DOM lane VS `35e23cba1b`, eve `787d5fd176`, banked). No new Coordinator reply.
+- **Measured** (vs run, today's tree): the core's SPREAD rows resolve in general — swap-vals!, update, update-in with 10
+  arguments, trampoline with 6, and swap! with 10 in a program that does not load vs.net.remote-atom. Loading it, swap!
+  with 9/10 fails (`Wrong number of args`), 6/8 work (exact rows prog--swap!--2…8), reset! works. The records are
+  sound: vs.core/prog--swap!--& is a plain one-param member like prog--update--&.
+- **Read (boot.vs $st_resolve, :1394):** (0) override rows of S' — bare, then S'/<n>; (0b) the core's exact row, else
+  ($st_arity_ok) the spread row $st_pspread; (1) ground; (2) a vs.* member named S; (3) exactly ONE alias row callable
+  at n, two refused → unresolved → F18b's arity error at run. With the library linked, the alias index holds two
+  `swap!` (vs.core/swap!, vs.net.remote-atom/swap!), so a call that falls past (0b) is refused — that IS the error. So
+  for swap! (only, and only with the library) (0b) is not taken: the open question for the unit is why — the
+  candidate is (0)/(0b)'s guard reading the library's def (a {:vs/lang true} namespace's swap!) as S's row first.
+- **Next (CP24):** instrument $st_resolve for leaf swap! n=10 in a probe pair on CP23's builder (the sw5 program:
+  `(ns sw5 (:require [vs.net.remote-atom :as ra])) (swap! (atom {}) assoc :a 1 :b 2 :c 3 :d 4)`), fix the step, then
+  the named tests: that program, test/vs/net_remote_atom_test.vs, sw6's spread rows unchanged.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 03:48 ET — CP24 unit next; no change since 03:3x
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b` banked, ls-remote). No new Coordinator reply.
+- **Running:** none.
+- **Next:** CP24 — instrument boot.vs $st_resolve for swap! at n=9/10 with vs.net.remote-atom linked (probe pair on
+  CP23's builder), fix the step that lets the call fall past (0b), run the named tests, post the item's sha here.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:09 ET — CP24 unit starting
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** the CP24 unit — boot.vs $st_resolve instrumented for swap! at n=10 with vs.net.remote-atom linked, on
+  CP23's tree (a probe pair), its fix and the named tests.
+- **Next:** CP24's sha posted here. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:31 ET — CP24 unit running
+
+- **Moved:** none (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** CP24 — boot.vs $st_resolve for swap! at n=9/10 with vs.net.remote-atom linked, in a worktree off the
+  integration tip (CP23); its head: 2e9882ee01 C7-STATUS 04:09 ET: CP24 unit starting.
+- **Next:** the CP24 item's sha posted here with its probe-pair results. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 04:47 ET — CP24 cause found, probe pair linking; native cold-start started
+
+- **Moved:** none on the remotes (DOM lane VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). No new Coordinator reply.
+- **Running:** CP24 — the cause is not $st_resolve's steps: THE SESSION's spread route is `(apply (make-fn-value S) <vec>)`
+  and THE LINK's fnval arm (boot.vs lk_dsite (2)) turned a core name into a named ROW, whose cid carries no name, so
+  `apply` found no rule and threw arity at 9+ args. Fix: in a program link, a core-served name no program def carries
+  stays the leaf (a by-name value). Probe pair linking now (template built 198 s). Also running: the native cold-start
+  piece (John: work both in parallel) — the warm-up builds only the front's object; extending it to the builder and
+  core variants, measured fresh-cache before/after.
+- **Next:** CP24 named tests on the probe pair → its sha here. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 05:09 ET — boot.vs core-name item on its probe pair; native cold-start measured cold
+
+- **Moved:** none of mine (VS `claude/epic-gauss-plitax` `35e23cba1b`, ls-remote). Seen on zealous: b1ed3b666a "CP24
+  landed — binary-native §7.4 item 4". **The number CP24 is taken**, so my boot.vs core-name item has no CP number
+  yet. The landing lane assigns the next one when I post the sha. No new Coordinator reply.
+- **Running:** (1) the boot.vs core-name item: probe pair linked (8 min 29 s), its named tests running (sw5 repro,
+  net_remote_atom_test, the spread rows). (2) Native cold-start, the before measurement on fresh caches with a test file
+  that needs the core's lib variant (the old code; box load 4-5 from the probe's runs, so times are loaded). Results:
+  the front's object 114 s (outside the bound). The first `vs compile` of the file took **385 s**: the builder's
+  native object (17.8 MB wasm, 266 MB of C) plus the core, core+lib and program objects, all built during the compile.
+  Under `vs test` the file was `WALLED(compile rc 1)`. I'm re-deriving why it was rc 1 rather than 124 before calling it a
+  product result.
+- **Next:** the item's sha here. The warm-up change (build.vs `warm-natives!`: builder, core, rx/lib/rx+lib variants,
+  once per suite outside every file's bound), then the after measurement on fresh caches. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 05:30 ET — native warm-up pushed; after measurement running
+
+- **Moved:** VS `claude/epic-gauss-plitax` `35e23cba1b` → `ac5d0245ab` (ls-remote):
+  - `2a036583f2` THE NATIVE WARM-UP: build.vs `warm-natives!` builds the builder's, the core's and the rx/lib/rx+lib
+    variants' native objects. `vs test` calls it once per suite, outside every file's bound.
+  - `ac5d0245ab` the front seed refreshed over it (front.wasm 0a0775226418eeb5). A fresh cache adopts it, verified.
+  - No new Coordinator reply.
+- **Before, re-derived:** on fresh caches, the lib-variant test file is `WALLED(compile rc 124: timeout 60s)` (twice:
+  61 s and 62 s). The first run's `WALLED(compile rc 1)` did not reproduce in two re-runs from the same cold state, so
+  it is not a product result.
+- **Running:** the after measurement (same file, fresh caches; front object built in 95 s, the warm-up next). Also the
+  boot.vs core-name item: the agent is comparing the base and probe pairs on the named tests.
+- **Next:** the after number here, then the item's sha. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 05:53 ET — native warm-up, second cold cost found and fixed; after run 2 in flight
+
+- **Moved:** VS `claude/epic-gauss-plitax` `ac5d0245ab` → `9e81626e52` (ls-remote). No new Coordinator reply.
+- **Native cold start, after run 1 (gap first):** fresh caches, with the warm-up from 2a036583f2. The builder, core
+  and all three variants were built before the file, but the file **still walled** at 60 s, on two runs.
+  - strace showed the windowed compile itself took 30 s.
+  - Then came the **second cold cost**: the first native build of the source-map tool (`attach-sourcemap`, compiled
+    from toolchain/ by vs-tool), which every compile's link runs.
+  - That build is killed at the bound every time, so it is never kept, and the file walls on every run, warm caches or
+    not.
+  - 9e81626e52 adds the tool to the warm-up (skipped under VS_SOURCEMAP=0).
+- **Running:** front rebuild over 9e81626e52 → seed refresh → after run 2 on fresh caches. The boot.vs core-name item's
+  agent is still on its named tests.
+- **Next:** after run 2's verdict and times here, plus the seed commit, then the item's sha. **Blocked:** none.
