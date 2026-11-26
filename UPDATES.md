@@ -798,3 +798,13 @@ Moved: binary-finish moved 21bd298d9be6 -> 35e5c13b04b2 (verified with git ls-re
 Running: nothing on J for binary-native at check — Round B is complete in every leg and the bars are measured; the remaining work is runtime work behind bar (ii) and the silent-exit question behind number_lines.
 Next: B2/B6 runtime work to close the records-check speed gap; convict the builder session's silent exit 95 (the §7.4 item 4 question, reproduced on number_lines).
 Blocked: bar (ii) at 6.7x against the within-2x bar; number_lines silent exit 95 blocks bar (iii) c02.
+## UPDATE — 2026-11-26 04:01 ET — toby
+Moved: no perf branch moved — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state a32787a6d865); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Keyed-state step (2) on J, verified firsthand this run: harvest 4 is CLEAN (17,602 definitions · stale 0 · doubled 0, the one changed record is ksr-rewrite-loop-site — harvest-step2-4.log) and its dev image linked VALID (devimage50: byform 18,794,495 B, LINK RC=0, DEVIMAGE50-DONE). Local load1 1.81; J load1 0.55.
+Running: keyed-state step (2) harvest 5 on J (live wasmtime session under the a1e26109 baker at check) — a further iteration of the loop-site fix before the verification compiles. Main-perf queue complete, nothing running; par, fast-lines and zero-heap verdicts banked, nothing running.
+Next: keyed-state verify map_loop_state fires with correct results on the fixed image (bank_sim already fires: 67,969 → 287 allocations at 1,000 units, result identical), port step (2) only when both exhibits pass, then the museum A/B; then the fast-lines hunt on main-perf.
+Blocked: none named. No new coordinator REPLY since the 12:12 AM ET reply quoted verbatim in the 00:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 35e5c13b04b2 (verified with git ls-remote this run); no landing since the 03:41 ET update — Round B complete and the §5.2 bars stand as reported there (bar (i) 10,585.5 bytes/row; bar (ii) not met at 6.7×; bar (iii) c01 met, c02 not met).
+Running: nothing on J for binary-native at check.
+Next: B2/B6 runtime work to close the records-check speed gap; convict the builder session's silent exit 95 (the §7.4 item 4 question, reproduced on number_lines).
+Blocked: bar (ii) at 6.7x against the within-2x bar; number_lines silent exit 95 blocks bar (iii) c02.
