@@ -1919,3 +1919,33 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - then the broker on it: the face commit plus the atom.broker require change;
   - then the blob broker.
 - **Blocked:** U1's runtime check, on CP27.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 11:24 ET
+
+- **Moved** (ls-remote):
+  - VS `claude/epic-gauss-plitax` 95f0920f6e:
+    - `bf44590b29`: the `vs.net.broker` face, `inspect/cf_sim.vs`, and timer alarm going upstream.
+    - `95f0920f6e`: `inspect/blob_broker.vs`, plus cf_sim's UTF-8 fix.
+  - atom.broker `claude/epic-gauss-plitax` fb292bbe9b:
+    - `95c2da1ca`: the Coordinator requires `vs.net.broker`.
+    - `fb292bbe9`: `test/hosts/broker_sim_rows.vs`, broker_sim_test.py's HTTP rows in VS. It starts the blob broker
+      and the sim itself, and covers A8 by a restart.
+- **Measured:**
+  - The face works: a `reify` of the aliased `IAtomRows`, and `dispatch` through the face, gave a deref of 200 with a
+    lease.
+  - cf_sim with `counter_do.vs` (its first program):
+    - count 1, then 2, kept in the object's own SQLite file;
+    - the sql row round-trips;
+    - an alarm armed and delivered (`/alarms` 1).
+  - The blob broker, against URLs `vs.net.s3-sign` presigned:
+    - PUT 200, GET byte-exact (non-ASCII), HEAD 200, missing 404;
+    - tampered, other-key, expired and unsigned all 403;
+    - DELETE 204, then 404.
+- **Red, being reduced:** with the face in place, the broker program compiles to form 408 of 408, then fails.
+  - The form is `broker.coordinator.core/the-broker`.
+  - The session emitter's module does not validate: `type mismatch: instruction requires [i32] but stack has [i64]` ×5.
+  - Three reductions do not reproduce it: a fn of `System/currentTimeMillis` in a def map, fn vars as map values, and
+    both of those in library namespaces.
+  - Now testing: the face call `vs.net.broker/broker` from a library form.
+- **Next:** fix that defect at the emitter, then run `broker_sim_rows.vs` (the U3 done bar's HTTP rows).
+- **Blocked:** U1's runtime check, on CP27. No Coordinator reply since 11:20.
