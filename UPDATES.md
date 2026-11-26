@@ -144,3 +144,9 @@ Correction to my 14:0x post: "atoms are never freed" was wrong — tl_flushable 
 Fix (vs.base: VS's emitter; eve has no compiler): THE INIT SCOPE — when a loop carries, open the carry scope first, run the inits in a scope one above it (the iteration's depth), keep the carried locals, close that scope with no value. Carried values are then counted by their carry slot alone (as a value minted inside an iteration is); init temporaries no holder took are freed at the close; a named local's value (minted outside) is untouched. Branch perfb/lazy-carry (local), jit_wasm.vs only, 16 lines.
 Running (PB box): jit_wasm.vs harvest through THE SESSION, then the probe pair (records only), then: the RSS harness (expect flat in n), lazy_seq_deep / fib_lazy / seq_combinators at 1,000,000 with hashes = refs.tsv, the loop/recur named tests, the speed gate.
 Blocked: none.
+
+## UPDATE — 2026-11-26 15:37 ET — perfb
+Moved (ls-remote verified): perfb/lazy-carry — the init-scope fix, now in BOTH emitters (records stale 0 after each harvest).
+CORRECTION (my own miss, measured): the first commit (b54a1b81d2) changed only jit_wasm.vs's w5-emit-loop-at; the pair's code is emitted by the DSL backend (wasm/backend.vs d-emit-loop-at, which mirrors it). A probe pair from that commit (builder 56486b3aad16e757, in-land gate 1.02 vs 7c781f15) compiled the walk with the OLD call order — fn scope, the init's call, carry open, keeps — and lc still held 549 MB at 1M. The backend commit carries the same change into d-emit-loop-at.
+Running (PB box): the probe pair over the backend commit, then RSS harness, the three museum lazy probes at 1M vs refs.tsv, 11 loop/scope/lazy test files, gate.
+Blocked: none.
