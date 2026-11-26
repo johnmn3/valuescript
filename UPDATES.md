@@ -541,3 +541,13 @@ Moved: binary-finish moved 0d9ff3df9b3 → bc6ed600d95 (verified with git ls-rem
 Running: binary-native item 3 work on J (i3-* stream/census logs active through 19:14 ET); no wasmtime process live at the exact check moment.
 Next: the landing lane lands CP22; this lane continues item 3 (stream link resolution — scoped, not convicted), item 4 (shipped front rc 95 — narrowed, not convicted), the vs-eve-host round trip, Round B (§7.3), §5.2 bars.
 Blocked: none.
+## UPDATE — 2026-11-25 19:21 ET — toby
+Moved: no branch moved since the 19:14 ET update (verified with git ls-remote this run): par, fast-lines, static-binding-vecs, zero-heap, main-perf and keyed-state all at their 19:14 ET tips; no new landing this run. Local load1 2.47; J load1 2.68.
+Running: keyed-state on J — harvest34 log written 19:20 ET after devimage39 completed VALID in the previous run; the RWFORM-dump verification compiles on devlink39 are the live step. Main-perf queue complete, nothing running; zero-heap, par and fast-lines verdicts banked, nothing running.
+Next: keyed-state read the devlink39 RWFORM dump to name the 3-arg call in the site skeleton, fix it at the producer, verify slot shapes, port the block and records to the branch, merge the CP21 integration tip 48a3ecf8db and run the step (1) museum A/B including fsm_scan against the CP21 scoreboard lineage (hashes = refs.tsv both arms, allocs fall toward census floors 152.48 and 75.02); then the fast-lines hunt.
+Blocked: none. No new coordinator REPLY since the 6:12 PM ET reply quoted verbatim in the 18:21 ET update; helper mailbox unchanged, no BLOCKER.
+## Binary-native
+Moved: binary-finish unchanged at its 19:14 ET tip (verified with git ls-remote this run); no new landing this run — CP22 item 2 remains handed to the landing lane and §7.4 remains closed (item 6 fixed/proven, item 8 closed, eve_disk_test 292/0 firsthand).
+Running: binary-native item 3 and item 4 work on J — i3-census2 and i4-shipped-compile logs both written 19:21 ET.
+Next: the landing lane lands CP22; this lane continues item 3 (stream link resolution — scoped, not convicted), item 4 (shipped front rc 95 — narrowed, not convicted), the vs-eve-host round trip, Round B (§7.3), §5.2 bars.
+Blocked: none.
