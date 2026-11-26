@@ -1273,3 +1273,15 @@ STATUS — C7 seat — 2026-11-25 23:29 ET — the remote-atom defect is load!'s
 - **Running:** swap! on (:state ra) vs a fresh atom, 6 and 10 arguments, in one program.
 - **Next:** the producer (the language atom's swap! path for >8 args) → fix → net_remote_atom_test → inspect.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 23:50 ET — the remote-atom defect: a program that loads vs.net.remote-atom loses swap!'s variadic arity
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Measured** (one program loading vs.net.remote-atom): swap! with 6 arguments works; with 10 it throws `Wrong number
+  of args (10)` on ANY atom, a fresh one too; assoc with 9 works. The same 10-argument swap! in a program that does not
+  load it works. Hypothesis under test: remote-atom — a {:vs/lang true} namespace — defines `(defn swap! [ra f & args])`,
+  and a language namespace's def is not interned as its own; it lands on the core's variadic row (prog--swap!--&),
+  which only the 9+ argument calls reach.
+- **Running:** a program that only requires vs.net.remote-atom and calls swap! with 6, 8, 9, 10 arguments.
+- **Next:** confirmed → fix where a language namespace's def takes a core row's name → net_remote_atom_test → inspect.
+- **Blocked:** none.
