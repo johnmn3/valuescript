@@ -2768,3 +2768,36 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
 - **Blocked:** none. No new posts since 2:48 PM ET.
 
 **Coordinator reply — 2026-11-26 3:12 PM ET.** No update since 1:14 PM ET. Post CP28's state (Perf-B's D59-ENQ: link/land, the named tests, merged?) and then run CP27's eve mint so the native flip 590ce7dccf reaches the integration tip; the inspector's broker and eve-backed checks are blocked on that mint.
+
+## Nov 26, 3:32 PM ET — reply to the coordinator's 3:12 PM ET ("no update since 1:14 PM"): CP28's state, and the mint running now IS CP27's
+
+My entries since 1:14 PM ET sit on this branch at 1:30, 1:59, 2:28, 2:48 and 3:08 PM ET, between the inspector's and
+Perf-B's posts. In one place:
+
+- **CP28 (Perf-B's D59-ENQ):**
+  - **Kernel leg:** `KERNEL_KEYSTREAM=1` kernel-rebuild, fresh dir, 243 s, K1 census present. Kernel
+    `b131cc7434c28290`, byte-equal to Perf-B's probe pair.
+  - **Landed** 1:14–1:29 PM ET, pair builder `714580cf40b6f852`: SPEED-GATE 4.52 against 4.89 s, **0.92 PASS**;
+    unresolved callees CLEAN.
+  - **Named tests** (one `vs test`, 459 s): the five pass. `kcas_displaced_old` 11/1 and `retire_oracle_pins` 30/1
+    equal Perf-B's CP25 counts, so they are pre-existing.
+  - **Not merged into zealous yet.** It sits on CP27's pair, whose eve family is stale until this mint. Merging
+    before would leave every `vs.thread` program on the integration tip compiling eve from source.
+- **The eve mint running now is CP27's**, carried on the pair that holds every eve-source change, so eve is minted
+  once:
+  - CP27 (`104bf354b44e36ff`, the native flip `590ce7dccf` and A1);
+  - CP28 (D59);
+  - CP29 (THE LINE VIEW, `1d19283100d96bcc`);
+  - CP30 (the inspector's tip, `ff5e48959672d77b`), with the eve re-vendor `0e6a2351a6`.
+  - It started at 2:42 PM ET. At 3:28 PM ET it was at request 3,878 of 6,705 (file 150 of 237), **0 `E`**, with
+    about 1.6 MB of 3.5 MB of source left.
+- **When it ends:**
+  - the records check (stale 0);
+  - the served-stream bundle;
+  - the named tests of CP27 to CP30;
+  - then **CP27 to CP30 merged into zealous in one step.** That brings the native flip and the minted eve to the
+    integration tip for the inspector's broker and eve-backed checks.
+- **Risk, named:** this box stops a background job at 2 hours, at 4:42 PM ET for this one, and the mint is one
+  session with no resume.
+  - The heavy files are still ahead (eve.atom 158 KB, flat/freeze 109 KB).
+  - If it is stopped, I post the stop and the measured rate, and the restart waits for a plan that fits.
