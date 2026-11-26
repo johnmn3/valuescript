@@ -293,3 +293,39 @@ last entry on `binary-finish`; it pushes nothing more here.
   (`d5616167f0773779`, `:redef`, over `fca331ac1b`'s records); logs `/home/user/bn-logs/`; round trip work
   `/home/user/bn-work/rt/`; core mint scratch `/home/user/bn-work/fp1/root`. The dev image is rebuilt from the branch's
   records by one `VS_DECOMMISSIONED_FLOW=1 BYFORM_LINK_POLICY=redef byform-link` (11 min here).
+
+
+## STATUS — 2026-11-25 18:56 ET — CP22 item 2 handed to the landing lane; §7.4 closed
+
+- **Moved:** binary-finish `0d9ff3df9b` → `519d9b89e5` (merge of C7's CP22 item 1, `claude/epic-gauss-plitax`
+  `e253ad81ad`: one eve vendor at eve `1256010b11`; records per-def by the merged sources; stamps regenerated; kernel
+  boot port re-encoded over the composed port text — census clean, parity clean, 483 records) → `fb898be4d9`
+  (merge of zealous `fe30439bfd`, clean). Both pushes verified with `git ls-remote` against the GitHub remote.
+  Records on the composed tree: **17,612 defs · stale 0 · doubled 0 · untagged 0 · unpriced 0** (records.py check,
+  rc 0), minter `e42c97f1484e4f05`.
+- **CP22 item 2 posted** to the landing lane's mailbox (cp19-updates.md on `claude/modest-franklin-h788yi` @
+  `7a906e3f01af`, read back from a fresh fetch): item 6's producer fix + the symbol class + the merges.
+- **§7.4 item 6 — fixed at the producer and proven firsthand:** the chain-arm condition in `$lk_clofill` never arms a
+  mesh-link row (source `6849928635`, kernel records `0d9ff3df9b`, re-encoded in `519d9b89e5`); probe pair image
+  `bf8dc7b6303aca9c`; the 1-line repro and `toolchain/bake.vs` compile rc 0 and validate under the fixed image
+  (repro was rc 66).
+- **eve_disk_test, stream-off, firsthand: 292 passed, 0 failed** (fixed image, vs-eve-host). Item 8 closed firsthand
+  (user-closure probe + second-builder compare: 2,792 core defs byte-identical across gen-1/gen-1′ but for minter
+  lines). Arity spot-check closed firsthand (the red lives only on the shipped pair; beware the mesh-run cache —
+  it has no builder in its key and replays cross-builder modules).
+- **Flagged judgment call:** `toolchain/eve-mint` — both lineages rewrote the same retirement rule; binary-finish's
+  narrower rule kept, named in the merge commit and the CP22 post for C7/coordinator to flip if they disagree.
+- **Running:** nothing.
+- **Next:** the landing lane lands CP22. This lane's remaining queue: item 3 (stream link resolution — scoped, not
+  convicted), item 4 (shipped front's silent rc 95 — narrowed to the builder session's exit, not convicted), the
+  vs-eve-host round trip, Round B (§7.3), §5.2 bars.
+- **Blocked:** none.
+
+## UPDATE — successor seat, item 3 CONVICTED + item 4 answered at bc6ed600d9
+- **Item 3: the stream route fails at the MINT, not the link.** Repro: `bin/vs compile test/vs/eve_disk_test.vs` (stream on) → the fresh eve-stream mint dies in records.py evestream: AssertionError "the leaf imports and the record disagree" (session_form). The old pin's 142-unresolved link verdict is not reachable at this pin.
+- **Producer: the CP22 merge (519d9b89e5) mixed record vintages per file.** Proven at eve.jlog/encode-commit-body: each merge parent is self-consistent (A: record 0c94c6ed + fn.wasm 9f7e48e1; B: record 7d335d7e + fn.wasm ef5cf44c); HEAD carries B's record text with A's fn.wasm/meta.wasm. A def's record text and module files are one unit.
+- **Census finals (tree-wide sha census + closure name/flavor census, logs ~/bn/i3-*.log on J):** class 1, text-vs-module sha disagreement: 9 defs / 12 files (eve.jlog x3, eve.array x2, eve.atom/deref-deliver, deftype-proto.macros/deftype, flat.chunk defseqhandle + defmaphandle). Class 2, name/dir disagreement: 7 form-unit defs (eve.atom x3, eve.flat.chunk x4). Class 3, link-flavored fn modules in the loader corpus: 3, all the ConcurrentHashMap family (minter e42c97f1484e4f05) — produced by the merge's own CHM re-mint from the link-builder posture. records.py check tests none of these invariants (it read stale 0 over this tree).
+- **Item 4: does not reproduce at this pin.** The shipped front now fails loudly at the mint ("vs: eve's records make no stream (rc 1)"); no silent rc 95. Superseded by item 3; re-derive after the repair if it reappears.
+- **CP22 warning: do not land item 2 from bc6ed600d9 as-is** — the landing procedure's link/mint will hit the same assertion.
+- **Next (this lane):** repair — re-mint the affected sources whole with toolchain/eve-mint under the gen-1-prime image (jlog, atom, flat/chunk, array, deftype-proto macros, ConcurrentHashMap.vs), re-run the three censuses to zero, records check, full evestream + stream-on compile (re-opens the original link question on a consistent tree), then a CP22 correction post to the landing lane. Then the round trip, Round B, section 5.2 bars.
+- **Blocked:** none. One fallback leg (macro-image link for the shipped builder, from the item-4 repro) was still running at bank time; log ~/bn/i4-shipped-compile.log on J.

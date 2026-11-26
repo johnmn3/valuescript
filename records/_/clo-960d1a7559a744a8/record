@@ -1,0 +1,14 @@
+vs-record 1
+name clo-960d1a7559a744a8
+source vendor/eve/src/eve/flat/sister.cljc
+span sha256:90320fd0b0354381a4bb83adb3f2475caed4e91aa6a6a066e1bf5747956b1c37 401
+module clo-960d1a7559a744a8 clo-960d1a7559a744a8.wasm sha256:26ba0d5c2e0fdc25321c56f23a37612771c080b72ae2e3b012c5bdbb9637b9bb 919 kind=1 cid=clo-960d1a7559a744a8 capc=0 argc=0 arity=64
+leaf clo-960d1a7559a744a8 0 "\x01register-rep-converter!"
+leaf clo-960d1a7559a744a8 1 "eve.flat.sister/chunk-var"
+leaf clo-960d1a7559a744a8 2 "eve.flat.sister/instance->typed-rep"
+leaf clo-960d1a7559a744a8 3 "make-fn-value"
+leaf clo-960d1a7559a744a8 4 "\x01register-nominal-rep-converter!"
+leaf clo-960d1a7559a744a8 5 "eve.flat.sister/record->typed-rep"
+leaf clo-960d1a7559a744a8 6 "eve.flat.sister/own-type->typed-rep"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

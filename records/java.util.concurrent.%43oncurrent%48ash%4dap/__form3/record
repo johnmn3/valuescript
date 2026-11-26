@@ -2,7 +2,7 @@ vs-record 1
 name java.util.concurrent.ConcurrentHashMap/__form3
 source src/java/util/concurrent/ConcurrentHashMap.vs
 span sha256:46ef3cd872151c455eb363885e4ce4a89b62a421c518d1cdb6bd8398d47b29f5 2167
-module meta meta.wasm sha256:aeabef6582f3167f47c8bb19613cace532871834f6199d62089ca2849e4fafde 1748 kind=0
+module meta meta.wasm sha256:0363b3ccbb403b64f0bf2b259c0ce4d4bf0c8287ab73cbb1b5cb5201b08d83bf 2192 kind=0
 leaf meta 0 "java.util.concurrent.ConcurrentHashMap"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.util.AbstractMap"
@@ -49,7 +49,10 @@ leaf meta 42 "mappingCount"
 leaf meta 43 "clo-9d71ded25d87083f"
 leaf meta 44 "vs.core/rt-kvmap-own"
 leaf meta 45 "vs.interop/register-class!"
+inline java.util.AbstractMap/-as-entries
+inline java.util.AbstractMap/-new
 inline java.util.concurrent.ConcurrentHashMap/-m
 inline java.util.concurrent.ConcurrentHashMap/-nn
-layout none
+inline vs.interop/throw!
+layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

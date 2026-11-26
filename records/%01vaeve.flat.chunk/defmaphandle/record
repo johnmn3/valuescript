@@ -6,7 +6,7 @@ module meta meta.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f47
 module meta.1 meta.1.wasm sha256:6be750b84baf0719082040e2fec110f3735b0c194c3f1d23ca39fd2ff3558ee9 2482 kind=0
 module meta.2 meta.2.wasm sha256:3a24b08fc5d0af45f56e093a723ddab26476e96f0e7c52d9f4729f756127122c 551 kind=0
 module meta.3 meta.3.wasm sha256:8668e6cbfc918915fc3720047846a712e5f0550f92eaafe86fe19de1e78bcc73 462 kind=0
-module fn fn.wasm sha256:1c769a631684196698e27fbabad195502b07f19d934235ce5fff58bf0ef5f721 12439 kind=1 arity=71
+module fn fn.wasm sha256:fd10bbcd7bf0db40714e9c3b996b80c884647d735a048f0e0911c83bd0435120 12439 kind=1 arity=71
 leaf meta 0 "\x01vaeve.flat.chunk/defmaphandle"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "make-variadic-fn"
@@ -63,9 +63,9 @@ leaf fn 10 "cons"
 leaf fn 11 "seq-rest"
 leaf fn 12 "vs.interop/java-str"
 leaf fn 13 "symbol"
-leaf fn 14 "clo-99ab7efaa78359e9"
+leaf fn 14 "clo-756d3c2163599025"
 leaf fn 15 "mapv"
-leaf fn 16 "clo-06f2fd8aa659fffe"
+leaf fn 16 "clo-e1fcb4f6e8f1f18e"
 leaf fn 17 "map"
 leaf fn 18 "\x01eve.flat.chunk.IFlatHandle"
 leaf fn 19 "\x01eve.flat.chunk.IHandlePos"
