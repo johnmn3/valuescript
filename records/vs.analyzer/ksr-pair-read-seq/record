@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ksr-pair-read-seq
+source src/vs/analyzer.vs
+span sha256:c3d51fc3295dee823070aead8b180b2a880bf90cd1a3a236a6ca2df4bdd90e52 340
+module fn fn.wasm sha256:5a57fcd4870c88cff945588aed1b283ee72e7b917e2f32a5cc3ea381b984e679 1183 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/ksr-pair-read"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/make-vector"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

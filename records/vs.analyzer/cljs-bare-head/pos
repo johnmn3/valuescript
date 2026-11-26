@@ -1,19 +1,39 @@
 == fn
 vs-pos 1 relative
+b0+19 2 -41 9 -41 29
 b0+23 2 2 48 2 66
 b0+27 2 2 102 2 119
 b0+59 2 2 82 2 120
 b0+75 2 2 102 2 119
 b0+107 2 2 82 2 120
-b0+110 2 2 67 2 121
+b0+110 2 -75 104 -75 118
 b0+114 2 2 29 2 122
 b0+118 2 2 14 3 49 vs.analyzer/__vs-jsConcat
-b0+120 2 -3 41 -3 64
-b0+257 2 3 29 3 48 vs.analyzer/form-slice
+b0+120 2 3 29 3 48 vs.analyzer/form-slice
+b0+262 2 -95 52 -95 91
+b0+345 2 3 29 3 48 vs.analyzer/form-slice
+b0+353 2 -82 58 -82 114
+b0+357 2 3 29 3 48 vs.analyzer/form-slice
+b0+363 2 -42 60 -42 73
+b0+372 2 3 29 3 48 vs.analyzer/form-slice
+b0+400 2 -73 12 -73 62
+b0+415 2 3 29 3 48 vs.analyzer/form-slice
+b0+418 2 -80 57 -80 77
+b0+422 2 3 29 3 48 vs.analyzer/form-slice
+b0+430 2 -72 65 -72 85
+b0+439 2 3 29 3 48 vs.analyzer/form-slice
+b0+480 2 -65 85 -65 92
+b0+489 2 -41 81 -41 96
+b0+496 2 3 29 3 48 vs.analyzer/form-slice
 b0+511 2 2 14 3 49 vs.analyzer/__vs-jsConcat
-b0+524 2 0 43 0 67
-b0+526 2 2 14 3 49 vs.analyzer/__vs-jsConcat
-b0+862 2 -2 29 -2 52
-b0+868 2 2 14 3 49 vs.analyzer/__vs-jsConcat
+b0+557 2 -40 46 -40 61
+b0+565 2 2 14 3 49 vs.analyzer/__vs-jsConcat
+b0+595 2 -73 40 -73 60
+b0+600 2 2 14 3 49 vs.analyzer/__vs-jsConcat
+b0+870 2 -120 33 -120 50
+b0+906 2 -78 33 -78 68
+b0+915 2 -120 33 -120 50
+b0+948 2 2 14 3 49 vs.analyzer/__vs-jsConcat
 b0+997 2 2 3 3 50
-b0+1001 0 0 0 0 0
+b0+1001 2 -41 9 -41 29
+b0+1005 0 0 0 0 0

@@ -1,0 +1,16 @@
+vs-record 1
+name vs.analyzer/ksr-pair-read-core
+source src/vs/analyzer.vs
+span sha256:8cc0d7bae1d30c8cd9259144a3445f80762f6106a7ad0daad7315d28a5156f26 804
+module fn fn.wasm sha256:198dad64d7cf64dc26c781aa8441f4d188abfb9f4cd5e76a07ce1907a1600159 2288 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "form-count"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/mx="
+leaf fn 4 "vs.analyzer/accumulator-1"
+leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 6 "vs.analyzer/ksr-entry-read"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "get"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

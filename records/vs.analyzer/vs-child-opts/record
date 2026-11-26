@@ -2,12 +2,11 @@ vs-record 1
 name vs.analyzer/vs-child-opts
 source src/vs/analyzer.vs
 span sha256:e307813a134ed7c9b3e165b1747b16838920fb3d344d0026ede3b3136933e16d 671
-module fn fn.wasm sha256:7c30ccc9d7eda60c484dd8b374931862286dbf46ba15f9d0891b7e26f78848cc 957 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "_defName"
-leaf fn 2 "_structPath"
-leaf fn 3 "vs.analyzer/__vs-arrPush2"
-leaf fn 4 "vs.analyzer/__vs-arr1"
-leaf fn 5 "vs.analyzer/object-assign"
+module fn fn.wasm sha256:93819453eef0fa3afad0c084da7ab8b837c3806293562558b826454c693a882b 923 kind=1
+leaf fn 0 "_defName"
+leaf fn 1 "_structPath"
+leaf fn 2 "vs.analyzer/__vs-arrPush2"
+leaf fn 3 "vs.analyzer/__vs-arr1"
+leaf fn 4 "vs.analyzer/object-assign"
 layout value
-minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

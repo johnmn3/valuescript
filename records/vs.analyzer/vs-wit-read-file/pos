@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 11 2 26
 b0+17 2 2 3 6 10
-b0+19 2 3 9 3 17
+b0+19 2 -9 22 -9 58
 b0+156 2 3 5 6 9
 b0+158 2 4 26 5 97
 b0+172 2 4 7 5 98 vs.analyzer/vs-compile-error!

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/macro-head-name
 source src/vs/analyzer.vs
 span sha256:8101cba9ca399cadb4572f067d15709410df13455adb3a74b4efe567571a0835 150
-module fn fn.wasm sha256:106f1c7c50958aa0a9d778f22d946442a1cb80bb2a0121de3d7e4c045d8b080c 717 kind=1
+module fn fn.wasm sha256:c3e3eee66cd5f90ee19cafe03e3b66708c6e52fda878171da380378ef5aa7e76 900 kind=1
 leaf fn 0 "aget"
 layout value
-minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

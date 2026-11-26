@@ -1,0 +1,12 @@
+vs-record 1
+name vs.analyzer/ksr-pair-slot-sym
+source src/vs/analyzer.vs
+span sha256:bbd9773f986464a729c2b3382aaa94a95d176c1dbc99753fd7aaa84166853b62 120
+module fn fn.wasm sha256:1685d9c3d122dc79abb3997b12d27f6d3de1054efb63f09b02ddcdce5d06e28d 410 kind=1
+leaf fn 0 "ksr$"
+leaf fn 1 "$"
+leaf fn 2 "name"
+leaf fn 3 "str"
+leaf fn 4 "vs.analyzer/reader-symbol"
+layout none
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

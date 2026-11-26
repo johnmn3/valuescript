@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ksr-pair-exit-list
+source src/vs/analyzer.vs
+span sha256:a6ec53fccdd8ffa2423319837f312e214101b790bb6c4d1d8fa6a443f458a922 448
+module fn fn.wasm sha256:6a0088313e9bd941dade98f08adcb2552d064fd127ecde35195dfc1321401f6b 1307 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/ksr-pair-exit"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/make-list"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

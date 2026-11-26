@@ -2,14 +2,13 @@ vs-record 1
 name vs.analyzer/meta-form-macro?
 source src/vs/analyzer.vs
 span sha256:044d42e7336e46863136fb19e00b41336ccb9283eec4ed7d27946727df38eb65 613
-module fn fn.wasm sha256:f6608f7c8889c31fc8f18792e38604c7a75fd00806a5550cd494339c9b0c4728 2242 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "name"
-leaf fn 4 "macro"
-leaf fn 5 "values-equal"
-leaf fn 6 "true"
-leaf fn 7 "vs.analyzer/meta-form-macro?"
+module fn fn.wasm sha256:88d0ba9928e59789c55ba4ec4cc99f5a238e76ec19dcfe7eeab43df7dea2b720 2208 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "name"
+leaf fn 3 "macro"
+leaf fn 4 "values-equal"
+leaf fn 5 "true"
+leaf fn 6 "vs.analyzer/meta-form-macro?"
 layout value
-minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

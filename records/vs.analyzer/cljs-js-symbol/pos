@@ -1,13 +1,38 @@
 == fn
 vs-pos 1 relative
 b0+19 2 2 7 2 25
+b0+65 2 -87 39 -87 85 vs.analyzer/accumulator-2
+b0+70 2 2 7 2 25
 b0+107 2 2 3 5 70
 b0+109 2 3 5 3 28
 b0+121 2 2 3 5 70
 b0+122 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+149 2 -93 75 -93 117 vs.analyzer/scope-local
+b0+158 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+164 2 -93 17 -93 119 and
+b0+189 2 -93 13 -91 19
+b0+198 2 -93 17 -93 119 and
+b0+213 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+245 2 -98 12 -98 29
+b0+257 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+309 2 -88 77 -88 89
+b0+354 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+513 2 -89 7 -89 23
+b0+525 2 -90 5 -87 93 cond
+b0+565 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+697 2 -89 24 -89 100
+b0+705 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+732 2 -93 94 -93 116
+b0+741 2 4 16 4 30 vs.analyzer/cljs-dots
+b0+748 2 -94 40 -94 59 vs.analyzer/form-slice
+b0+750 2 4 16 4 30 vs.analyzer/cljs-dots
 b0+753 2 4 5 5 69
 b0+755 2 5 40 5 52
 b0+761 2 5 19 5 53 vs.analyzer/cljs-path-form
+b0+768 2 -68 72 -68 147 vs.analyzer/accumulator-1
+b0+810 2 5 19 5 53 vs.analyzer/cljs-path-form
+b0+866 2 -94 14 -94 60
+b0+872 2 5 19 5 53 vs.analyzer/cljs-path-form
 b0+1000 2 5 7 5 68
 b0+1010 2 2 3 5 70
 b0+1011 0 0 0 0 0

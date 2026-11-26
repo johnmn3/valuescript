@@ -1,0 +1,17 @@
++
+<
+>
+form-count
+form-list?
+form-nth
+form-vector?
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+str
+vs.analyzer/ksr-qname
+vs.analyzer/ksr-rec-by-ctor
+vs.macros/and-core
+vs.macros/defn-core

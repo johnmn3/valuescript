@@ -20,6 +20,7 @@ vs.analyzer/ksr-def-entry
 vs.analyzer/ksr-defn-parts
 vs.analyzer/ksr-qname
 vs.analyzer/ksr-rewrite-loop-site
+vs.analyzer/ksr-rewrite-pair-site
 vs.analyzer/ksr-rewrite-rec-site
 vs.analyzer/ksr-rewrite-site
 vs.analyzer/ksr-sites

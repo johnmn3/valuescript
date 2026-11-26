@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/ksr-pair-slots
+source src/vs/analyzer.vs
+span sha256:b07327288bb84bfeeac24cbd6fe89663ac0916f50ac7353325e90413dcc0674e 622
+module fn fn.wasm sha256:8418f232c95c59bd464722fb9185f06e2aad32b27fd3aa1a7827f56ba1b67f6b 997 kind=1
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/accumulator-1"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "vs.analyzer/ksr-pair-slot-sym"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+layout value
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

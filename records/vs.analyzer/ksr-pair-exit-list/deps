@@ -1,0 +1,13 @@
++
+<
+form-count
+form-nth
+nil?
+vs.analyzer/accumulator-2
+vs.analyzer/ksr-pair-exit
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
+vs.macros/defn-core
+vs.macros/or-core

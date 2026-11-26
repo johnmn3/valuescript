@@ -12,5 +12,6 @@ reader-symbol-ns
 reader-symbol?
 vs.analyzer/auto-walk-skip-head?
 vs.analyzer/ksr-loop-map-init?
+vs.analyzer/ksr-loop-rec-init?
 vs.macros/defn-core
 vs.macros/or-core

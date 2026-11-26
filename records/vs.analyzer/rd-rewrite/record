@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-rewrite
 source src/vs/analyzer.vs
 span sha256:f1a7da0aa2eca4050d7b6b260c0049a6a2bf20df24430fc4221f71cba1eeda8e 2578
-module fn fn.wasm sha256:bd4b4cf996b9a7b733d006619d3c1b6c697819584d18e2920725832dd2c0fb09 7180 kind=1
+module fn fn.wasm sha256:1fec2a48ea8c8f14c7395eb76b9d5288c9961f511903c67539292fb6f0d4b181 7192 kind=1
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -48,4 +48,4 @@ inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
 inline vs.analyzer/rd-vars-vec
 layout value
-minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

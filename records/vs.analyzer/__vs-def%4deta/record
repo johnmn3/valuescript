@@ -2,10 +2,9 @@ vs-record 1
 name vs.analyzer/__vs-defMeta
 source src/vs/analyzer.vs
 span sha256:3a45a8eb9cab8b0583be5d361e71ee430d0b755b4bf3ef8b4c62e5c0635556f0 520
-module fn fn.wasm sha256:b48796009387bb8d6f9ef2f36d50cd09517f663986d5a18cdbf3219ea7ef8de3 1033 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "doc"
-leaf fn 2 "vs.analyzer/js-obj"
-leaf fn 3 "vs.analyzer/object-assign"
+module fn fn.wasm sha256:7958410824a855a8085fdeb2f847b81a1b18f942a004c5c07751ea2f22f81907 999 kind=1
+leaf fn 0 "doc"
+leaf fn 1 "vs.analyzer/js-obj"
+leaf fn 2 "vs.analyzer/object-assign"
 layout value
-minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

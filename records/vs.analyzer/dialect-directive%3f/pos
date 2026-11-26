@@ -1,15 +1,11 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -49 16 -49 41 vs.analyzer/accumulator-2
-b0+41 2 -65 17 -65 119 and
-b0+46 2 -49 16 -49 41 vs.analyzer/accumulator-2
-b0+62 2 -66 22 -66 39 vs.analyzer/form-slice
-b0+64 2 -2 55 -2 86
-b0+146 2 -66 22 -66 39 vs.analyzer/form-slice
+b0+11 2 2 8 2 29
+b0+62 2 2 3 2 106 and
 b0+148 2 2 36 2 59
 b0+171 2 2 30 2 60
-b0+226 2 -66 22 -66 39 vs.analyzer/form-slice
+b0+226 2 2 3 2 106 and
 b0+312 2 2 64 2 89
 b0+335 2 2 61 2 105
-b0+341 2 -66 22 -66 39 vs.analyzer/form-slice
+b0+341 2 2 3 2 106 and
 b0+349 0 0 0 0 0

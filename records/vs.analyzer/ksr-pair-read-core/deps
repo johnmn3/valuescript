@@ -1,0 +1,15 @@
+=
+>
+form-count
+form-nth
+reader-keyword?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/ksr-entry-read
+vs.analyzer/make-vector
+vs.analyzer/mx=
+vs.macros/and-core
+vs.macros/cond-core
+vs.macros/defn-core

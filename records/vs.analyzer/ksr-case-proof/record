@@ -2,19 +2,18 @@ vs-record 1
 name vs.analyzer/ksr-case-proof
 source src/vs/analyzer.vs
 span sha256:08f4450f70a201dc39585bfed5c485e3ec39ac152daa3f418fcc63e2fe4a2478 2303
-module fn fn.wasm sha256:255913b1f300417b03644c54f45216b89e166444d72f458678fae491e0debc90 7524 kind=1
+module fn fn.wasm sha256:fb32f927a4721611b8013886c35eab0a9419d131f71997b3f71ba2cb91825541 7486 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "values-equal"
 leaf fn 3 "identity"
 leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.core/rt-scope-open-mark"
-leaf fn 6 "name"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/accumulator-2"
-leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "vs.analyzer/mx="
-leaf fn 11 "\x02:ksr-absent"
+leaf fn 5 "name"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/mx="
+leaf fn 10 "\x02:ksr-absent"
 inline vs.analyzer/ksr-str-in?
 layout value
-minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023

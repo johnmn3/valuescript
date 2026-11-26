@@ -1,15 +1,13 @@
 == fn
 vs-pos 1 relative
+b0+7 2 -13 13 -13 29
+b0+9 0 0 0 0 0
 b0+11 2 1 37 1 56 vs.analyzer/user-def-meta?
-b0+21 2 -49 22 -49 45
-b0+34 2 1 37 1 56 vs.analyzer/user-def-meta?
-b0+64 2 -13 13 -13 29
-b0+69 2 -11 8 -11 57
-b0+76 2 1 37 1 56 vs.analyzer/user-def-meta?
-b0+109 2 -4 13 -4 32 vs.analyzer/cljs-lowering?
-b0+121 2 -13 8 -13 30
-b0+123 2 -4 13 -4 32 vs.analyzer/cljs-lowering?
-b0+149 2 -13 3 -4 34 and
-b0+154 2 -4 13 -4 32 vs.analyzer/cljs-lowering?
-b0+191 2 1 37 1 56 vs.analyzer/user-def-meta?
+b0+39 2 -10 14 -10 35
+b0+51 2 -8 8 -8 44
+b0+64 2 1 37 1 56 vs.analyzer/user-def-meta?
+b0+123 2 -11 14 -11 56
+b0+130 2 1 37 1 56 vs.analyzer/user-def-meta?
+b0+137 2 -9 8 -9 28
+b0+142 2 1 37 1 56 vs.analyzer/user-def-meta?
 b0+286 0 0 0 0 0

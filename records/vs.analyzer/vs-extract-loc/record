@@ -2,19 +2,18 @@ vs-record 1
 name vs.analyzer/vs-extract-loc
 source src/vs/analyzer.vs
 span sha256:73e2adbbb4b9e5cd5d0feb31b292a886ddaffa8743e636eb053deb9e03c7c669 435
-module fn fn.wasm sha256:773f16a0c5d53b59799a31ce7256d21db934a2150b448a1b3318373f3467f128 1731 kind=1
-leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "_meta"
-leaf fn 2 "\x02:line"
-leaf fn 3 "get"
-leaf fn 4 "line"
-leaf fn 5 "col"
-leaf fn 6 "\x02:col"
-leaf fn 7 "endLine"
-leaf fn 8 "\x02:endLine"
-leaf fn 9 "endCol"
-leaf fn 10 "\x02:endCol"
-leaf fn 11 "vs.analyzer/host-js-obj"
-leaf fn 12 "meta"
+module fn fn.wasm sha256:09f083a8a85e1706c0864418a7875f26623a405b6699202ea54c600611eebd6f 1697 kind=1
+leaf fn 0 "_meta"
+leaf fn 1 "\x02:line"
+leaf fn 2 "get"
+leaf fn 3 "line"
+leaf fn 4 "col"
+leaf fn 5 "\x02:col"
+leaf fn 6 "endLine"
+leaf fn 7 "\x02:endLine"
+leaf fn 8 "endCol"
+leaf fn 9 "\x02:endCol"
+leaf fn 10 "vs.analyzer/host-js-obj"
+leaf fn 11 "meta"
 layout value
-minter 9be01515373548f3ed225d851cde2d233dba43441fdf06eeacc4bea7c7aaf026
+minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023
