@@ -57,14 +57,15 @@ src/java/nio/charset/IllegalCharsetNameException.vs
 src/java/nio/charset/cjk.vs
 src/java/nio/charset/Charset.vs
 src/java/lang/String.vs
+src/java/io/IOException.vs
+src/java/io/Reader.vs
+src/java/io/BufferedReader.vs
 src/java/lang/System.vs
 src/java/lang/StrictMath.vs
 src/java/lang/Math.vs
 src/vs/cljs.vs
 src/js/Object.vs
 src/js/Math.vs
-src/java/io/IOException.vs
-src/java/io/Reader.vs
 src/java/io/OutputStream.vs
 src/java/io/UnsupportedEncodingException.vs
 src/java/io/ByteArrayOutputStream.vs
@@ -194,7 +195,7 @@ vendor/eve/src/eve/flat/stream.cljc
 vendor/eve/src/eve/flat/transit.cljc
 vendor/eve/adapters/completion/clojure/src/eve/host_completion.cljc
 vendor/eve/adapters/http/vs/src/eve/http.vs
-src/vs/http/server.vs
+src/vs/base/http_server.vs
 vendor/eve/adapters/http-server/vs/src/eve/http_server.vs
 vendor/eve/apps/network-atoms/src/eve/net/crypto.cljc
 vendor/eve/src/eve/keyring.cljc
