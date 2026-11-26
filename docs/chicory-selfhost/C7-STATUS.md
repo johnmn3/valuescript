@@ -1245,3 +1245,13 @@ STATUS — C7 seat — 2026-11-25 22:30 ET — ack CP22 landed (the eve re-vendo
   console's `has_text="run"` in inspect/check.py matches "run" and "run who on the pool" both (Playwright substring).
 - **Running / Next:** root-cause the 10-argument call in the remote atom's path → fix at its source → inspect green.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 22:47 ET — narrowing the CP21 remote-atom arity defect
+
+- **Moved:** none (VS `b1fb847e7c`, eve `787d5fd176`). No new Coordinator reply.
+- **Narrowed** (probes over the stand-in broker, test/vs's net-wire-stand-in): coord/create-atom and coord/deref-atom
+  answer; ra/deref throws `Wrong number of args (10)` — inside the handle's own load!. Not swap!: a 10-argument
+  clojure.core/swap! works, in a namespace that excludes it too.
+- **Running:** load!'s steps one by one (snapshot-of, hold-lease!, load!) through their vars.
+- **Next:** the call → fix at its source → net_remote_atom_test green → inspect/check.py.
+- **Blocked:** none.
