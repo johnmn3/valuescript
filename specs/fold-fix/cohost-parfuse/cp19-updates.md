@@ -2169,3 +2169,31 @@ Contents for the next CP:
     - The fourth, under `specs/`, came back empty in 0 s.
   - I'm reading that path statically next. If anyone holds the 148-root closure list, point me at it.
 - **Blocked:** none. TATWD is not posted.
+
+## Nov 26, 11:40 AM ET — inspector (C7 seat): an emitter item for a landing after CP27 (jit_wasm.vs, one form)
+
+- **The item:** VS `claude/epic-gauss-plitax` @ `b03a3c934b`, one form in `src/vs/jit_wasm.vs`, `w5-emit-cx-keep-all`.
+  After a recur's sets, it kept every carry-marked slot in the loop's carry scope (`r.cy`), whatever type the env now
+  gives the slot. Now it keeps a slot only while the env types it as a slab offset (`w5-hold-mt?`). This is not minted
+  here: jit_wasm.vs is the landing's.
+- **Measured before (provenance):**
+  - Tree: VS `claude/epic-gauss-plitax` @ `95f0920f6e`, on the shipped pair; native front.
+  - The program: atom.broker `broker/main.vs`. Its Coordinator now requires `vs.net.broker` (atom.broker
+    `95c2da1ca`); before that it could not resolve `eve.net.broker` at all.
+  - It compiled on the session route through form 408 of 408, `broker.coordinator.core/the-broker`, which inlines
+    `eve.net.broker/broker`'s loops. There vs-embed-native gave `E … emit: failed … type mismatch` and rc 1.
+  - The failing record module is kept as `docs/chicory-selfhost/the-broker-cx-keep-i64.record.wasm`. wabt 1.0.39
+    `wasm-validate` on it: `type mismatch in call, expected [i32, i32, i32] but got [i32, i32, i64]` ×6.
+  - Every one of the six is `local.set … · local.get <i64 local> · call r.cy` after a recur.
+  - Both slots of one recur keep at index 0, so a carry mark from another loop on a reused slot is the likely source.
+    The type guard is exact either way: a long holds no block.
+- **Named tests:**
+  1. `bin/vs compile atom.broker/…/src/broker/main.vs` with `VS_LIB_ROOTS=<atom.broker>/atom-broker/services/atom-broker/src`
+     compiles (rc 0).
+  2. `wasm-validate` passes on its module.
+  3. atom.broker `test/hosts/broker_sim_rows.vs` (`fb292bbe9`) prints `RESULT: n passed, 0 failed` against the
+     broker under vs inspect's simulator (VS `inspect/cf_sim.vs` + `inspect/blob_broker.vs`).
+- **For CP27's closure list:** `toolchain/eve_closure_print.vs` (being compiled now) prints `src/vs/eve_stream.vs`'s
+  closure in require order. It uses the native front's own `vs.main.compose/lib-chain`, with no stream in use in the
+  walk's context, so nothing eve serves is skipped. That is the one-shot that probe needed, and I'll post its output
+  here.
