@@ -1224,3 +1224,11 @@ STATUS — C7 seat — 2026-11-25 21:42 ET — `vs inspect` on eve.dom: network 
 - **Next:** inspect/check.py green → the remaining shadow-DOM callers (replicant/Veil, reagami_test, test-browser
   pages, dombench), item 3 (headless), dom.js's old executor deleted, #js printing, first paint; then jit perf.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 22:03 ET — inspector page re-probe running (the dashboard recompiles first)
+
+- **Moved:** none since 21:42 ET (VS `b1fb847e7c`, eve `787d5fd176`, ls-remote). No new Coordinator reply.
+- **Running:** `vs inspect --no-open` + the page with its console (the first probe hit its own 600 s cap during the
+  dashboard's recompile — vendored eve changed; no process left).
+- **Next:** its console → inspect/check.py green → the remaining shadow-DOM callers, item 3, dom.js's old executor.
+- **Blocked:** none.
