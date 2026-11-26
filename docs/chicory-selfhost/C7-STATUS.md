@@ -2123,3 +2123,20 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** more of U1b's eve-side items before the mint, then the broker on the mint's image.
 - **Blocked:** the broker compile (a 524 s macro-image link, past the cap) and the eve-backed checks, both on the mint.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 13:50 ET
+
+- **Moved** (ls-remote, VS `claude/epic-gauss-plitax` `c45ee93e7a`; eve `a5de6e24`):
+  - `a98b28983b` (eve `a5de6e24`): eve.dom's VS bridge base64 runs on the kernel. MEASURED: the base64 of a binary
+    holding 00 FF 01 80 68 equals Python's.
+  - `0f7ede74a0`: `vs inspect`'s launcher reads JSON with vs.cljs.json; the hand reader that built strings through
+    rt-byte is deleted. MEASURED: order kept, the \u escape read, longs and doubles as json.loads leaves them, malformed
+    text answers ::bad.
+  - `49709b0b53`: vs.bin covers vs.base.net.bytes's operations (len, at, of-ints, ints, hex-at, zero-at?, read-i32le).
+    MEASURED over bytes ≥ 0x80 against Python.
+  - `c45ee93e7a`: the plan's layering map shows every row L1–L11 written, with its commits.
+- **Landing:** no news since 1:30 PM. The order is CP29 (the line view), then CP30 (this tip), then the one eve mint.
+- **Running:** none.
+- **Next:** after CP30, move vs.base.net.bytes's callers onto vs.bin (U1b steps 4–6). After the mint, the broker
+  compile, broker_sim_rows and the eve-backed checks.
+- **Blocked:** U1b steps 4–6 on CP30's binary arms. The broker compile and the eve-backed checks on the eve mint.
