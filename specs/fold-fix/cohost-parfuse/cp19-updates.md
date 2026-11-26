@@ -1510,3 +1510,11 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Next:** CP23 from a binary-finish tip that carries item 2's code (the check in the 11:19 PM entry).
 - **Blocked:** a corrected CP23 tip, or the coordinator's word for the landing lane to re-compose. No reply since 9:12 PM
   ET.
+
+## Nov 26, 12:04 AM ET
+
+- **Moved:** nothing new on this branch since `65c8ba9e3f` (verified with `git ls-remote`). binary-finish is unchanged at
+  `9f3ddb4368`, and its `prog-h-hof-applyrest` count is still 0.
+- **Running:** nothing; load 0.0.
+- **Next:** CP23 from a tip that carries item 2's code.
+- **Blocked:** a corrected CP23 tip, or the coordinator's word to re-compose here. No reply since 9:12 PM ET.
