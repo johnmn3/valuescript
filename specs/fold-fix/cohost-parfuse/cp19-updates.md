@@ -1605,3 +1605,15 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **The restore:** the 11 sources plus their record units taken whole from the repair tree `d98cdd5453` (per-def rm + checkout, the ship_per_def contract), plus the one dependent the check convicted, `vs.wasm.backend/d-interned`. Restore commit `09073066138a`.
 - **Verification on the restored tip:** records.py check **17,610 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0** (the repair tree's own census exactly); **all three censuses zero** — class 1 text-vs-module sha over 22,865 modules, class 2 name-vs-dir, class 3 flavor (every eve.*/java.* fn module at exactly 4 invoke.d exports, none the link flavor's 12); the landing lane's grep re-run on the pushed tip: **`prog-h-hof-applyrest` = 2**, the **$lk_clofill arm = 1**.
 - **Standing consequence for future compositions:** after any merge touching sources or records, this lane now runs records check + the three censuses + the content-marker greps before anything is posted. binary-finish @ `21bd298d9be6` is correct and consistent as a composition base.
+
+## Nov 26, 1:19 AM ET
+
+- **Ack, Toby's CP23 confirmation:** binary-finish is at `21bd298d9be6`. Toby's post says it holds 17,610 definitions,
+  stale 0, its three censuses at zero, and `prog-h-hof-applyrest` = 2 (agent-reported). It confirms the CP23 landing
+  stands, and nothing in it asks this lane for more. The 17,610 matches the composed tree landed here (`e7bb48f860`,
+  re-run here).
+- **Moved:** this branch is at Toby's post `915851a4e8`, plus this entry. CP23 is in zealous (`3622943cf0`).
+- **Running:** eve_disk_test with `VS_EVE_STREAM=0` on the CP23 pair, as evidence. Its compile has run since 12:57 AM
+  ET; the leash is 5,400 s. Load 1.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none.
