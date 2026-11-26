@@ -31,35 +31,36 @@ target, and the units in order with their done bars. Read the rulings first; eve
 9. "All of eve's namespaces should have been in the stream."
 10. Standing: never run anything over 600 s (cap runs at 300 s); `vs` has no Python or babashka dependency.
 
-## 1b. The units' state (2026-11-26 1:00 PM ET, VS `claude/epic-gauss-plitax` 3a4402008e; eve c1bd2857 → 6ab5ee7d)
+## 1b. The units' state (2026-11-26 1:40 PM ET, VS `claude/epic-gauss-plitax` 1998f8eb7c; eve 6ab5ee7d)
 
 Read this table before the rest. Each row: what is written, what was measured here, and what its runtime check waits on.
-There are two waits.
-- **CP27's eve mint:** until the eve family is minted, every program requiring eve compiles eve from source, past this
+There are two waits, both now in the landing lane's order of 1:30 PM: CP29 (the line view), CP30 (this tip,
+`1998f8eb7c`), then the one eve mint on CP30's pair.
+- **The eve mint:** until the eve family is minted, every program requiring eve compiles eve from source, past this
   seat's 290 s cap. The renamed bases also leave the served stream unmade on this tree.
-- **A landing of kernel and corpus:** the binary arms, the emitter fix and A1's mesh names run only on a pair that
-  carries them.
+- **CP30, the landing of kernel and corpus:** the binary arms and L9's analyzer edit run only on a pair that carries
+  them. A1's mesh names and the emitter fix landed in CP27 (`8cac599215`, builder 104bf354b44e36ff).
 
 | unit | written | measured here | waits on |
 |---|---|---|---|
-| U1 L1 threads | `vs.base.thread`; `vs.thread` = eve.thread + old names; `vs.thread.*`; kernel/boot/core names | dsl-port-gate mesh, boot 2/2; check-mesh-hooks base OK | landing (A1, posted) |
+| U1 L1 threads | `vs.base.thread`; `vs.thread` = eve.thread + old names; `vs.thread.*`; kernel/boot/core names | dsl-port-gate mesh, boot 2/2; check-mesh-hooks base OK | LANDED in CP27; the eve mint for `vs.thread`'s face |
 | U1 L2 atoms | `vs.base.atom` (was vs.eve-disk); `vs.atom` = eve.atom + `at` + `release!` + old names; default modules → `vs.atom` / `vs.region` | — | CP27 |
 | U1 L3 regions | `vs.base.region` (was vs.mmap); `vs.region` | — | CP27 (eve adapter) |
 | U1 L4–L6, L11 | 56 plain facades (`vs.map` … `vs.flat.*`, `vs.dataset.*`, `vs.alpha.*`, `vs.codec`) | — | CP27 |
 | U1 L7 crypto | `vs.base.crypto`; `vs.crypto` = eve.crypto + old names, `sha256` by representation | — | landing (binary arms) for a binary; CP27 |
 | U1 L8 net | `vs.base.net.{wire,blobs,walk,snapshot,graft,crypto,pages}`, `vs.base.wire`, `vs.base.net.bytes`; facades `vs.net.*`, `vs.wire` | net_graft_test, eve_wire_test, tl_02c_coordinator_cas_test pass on the bases | CP27 for the facades |
-| U1 L9 http | `vs.base.http`, `vs.base.http-server`; `vs.http`, `vs.http-server`; js/fetch → `vs.http/fetch` | counter_do under cf_sim (1, 2, sql row); `vs.http` fetch/get/request vs the blob broker | landing (analyzer_scope) |
+| U1 L9 http | `vs.base.http`, `vs.base.http-server`; `vs.http`, `vs.http-server`; js/fetch → `vs.http/fetch` | counter_do under cf_sim (1, 2, sql row); `vs.http` fetch/get/request vs the blob broker; analyzer_scope harvested (`1998f8eb7c`), linkstream clean | CP30 |
 | U1 L10 dom | `vs.dom` over eve.dom (earlier) | reagami_counter 12/12 (earlier) | names to normalize |
 | U1b step 1 | the sites B1 broke, fixed | HMAC = Python's; paths cut right; session_test, hi_router_test pass | — |
 | U1b step 2 | kernel: crypto/base64 binary arms (item 1); block/slot binary arms and twins (item 2) | dsl-port-gate program-runtime EMITTED both (3,095 → 3,103 defns) | landing; named test `u1b_crypto_binary_test.vs` |
 | U1b step 3 | eve.encoding's VS codec slots filled (kernel base64, hex table); `vs.bin` over the core's binary | `vs.bin`'s bodies with bytes ≥ 0x80 (count, hex, b64, nth/ubyte, slice, join, u32, compare) | CP27 (eve.host) |
-| U1b steps 4–7 | inventory `U1b-BYTE-STRINGS-INVENTORY.md`; `vs.net.bytes` → base (42 callers) | — | not started: the leaf codecs, the wire consumers and the tests onto the binary, then the toolchain |
+| U1b steps 4–7 | inventory `U1b-BYTE-STRINGS-INVENTORY.md`; `vs.net.bytes` → base (42 callers); blob crypto's AES on the kernel row (`a6e4914f0d`) | blob_enc_test (the AES change) | CP30's binary arms for the leaf codecs, the wire consumers and the tests; then the toolchain |
 | U2 | `vs.atom/at`; `vs.net.remote-atom` deleted; dashboard, shape tests on `at` | — | CP27; landing (emitter) for the broker |
-| U3 | sql family, the upstream pass-through, `cf_sim`, `blob_broker`, `vs.net.broker`, `broker_sim_rows.vs` | counter_do under cf_sim; blob broker's signature checks | landing (emitter item `b03a3c934b`) for the broker's compile |
+| U3 | sql family, the upstream pass-through, `cf_sim`, `blob_broker`, `vs.net.broker`, `broker_sim_rows.vs` | counter_do under cf_sim; blob broker's signature checks and `/health`; cf_sim (245 s) and broker_sim_rows (39 s) compile on CP27's pair | the broker's compile needs this builder's `:redef` macro image (`link-redef`, 524 s, past the 300 s cap): the eve mint's image on CP30's pair |
 | U4 | `inspect/thread_runtime.vs` under cf_sim | — | CP27 |
 | U5 | the dashboard is the page host's worker thread and a peer on `vs.atom/at` | reagami_counter (earlier) | CP27; its metadata reads still on `vs.base.net.wire` |
 | U6 | `vs inspect` starts the simulator (no bb): blob broker, broker under cf_sim, thread runtimes; job as a peer | — | the two above |
-| U7 | — | — | not written |
+| U7 | `inspect/check.py` checks the simulator's nodes (blob broker, broker, thread runtimes) | blob broker `/health` | U6 |
 
 ## 2. Where it stands (measured or read, with sources)
 
