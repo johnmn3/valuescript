@@ -106,12 +106,12 @@
         n (u32 h 16)]
     (cond
       (= STRING-LEAF (head-hex h))
-      (bytes/join [(bytes/slice h 0 20) (bytes/of-ints [0 0 0 0]) (if (pos? n) (read! (+ off 24) n) "")])
+      (bytes/join [(vs.core/rt-ssub h 0 20) (bytes/of-ints [0 0 0 0]) (if (pos? n) (read! (+ off 24) n) "")])
       (and (= KEYWORD-CID (head-hex h)) (>= n 2) (< n base) (= 58 (bytes/at (read! (+ off 24) 1) 0)))
-      (bytes/join [(bytes/slice h 0 20) (bytes/of-ints [0 0 0 0]) (read! (+ off 24) n)])
+      (bytes/join [(vs.core/rt-ssub h 0 20) (bytes/of-ints [0 0 0 0]) (read! (+ off 24) n)])
       (contains? FLAT-TK tk)
-      (bytes/join [(bytes/slice h 0 4) (bytes/of-ints (repeat 12 0)) (bytes/slice h 16 20)
-                   (if (= tk CHLF) (bytes/slice h 20 24) (bytes/of-ints [0 0 0 0]))
+      (bytes/join [(vs.core/rt-ssub h 0 4) (bytes/of-ints (repeat 12 0)) (vs.core/rt-ssub h 16 20)
+                   (if (= tk CHLF) (vs.core/rt-ssub h 20 24) (bytes/of-ints [0 0 0 0]))
                    (if (pos? n) (read! (+ off 24) n) "")])
       :else nil)))
 

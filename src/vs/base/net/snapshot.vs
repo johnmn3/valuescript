@@ -65,7 +65,7 @@
 (defn slot-sha
   "the SHA-256 hex a slot (a 64-byte string) carries at its SHA offset (32)"
   [slot]
-  (bytes/hex (bytes/slice slot -SHA-OFF (+ -SHA-OFF -SHA-SIZE))))
+  (bytes/hex-at slot -SHA-OFF -SHA-SIZE))
 
 (defn serialize-value
   "the kernel serial form of v, a byte string; throws for a kind the kernel does not serialize"

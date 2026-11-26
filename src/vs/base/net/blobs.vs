@@ -383,7 +383,7 @@
    vector), read in place"
   [slot]
   (let [s (-bstr slot)]
-    {:page-cid (bytes/ints (bytes/slice s 0 -INNER-OFF))
+    {:page-cid (mapv (fn [i] (bytes/at s i)) (range -INNER-OFF))
      :inner-offset (bytes/read-u32le s -INNER-OFF)
      :version (bytes/at s -VERSION-OFF)
      :flags (bytes/read-u32le s -FLAGS-OFF)
