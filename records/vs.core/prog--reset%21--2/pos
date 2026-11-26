@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -2 7 -2 33 vs.core/prog-h-state-known4?
+b0+11 2 2 11 2 34 vs.core/prog-h-state-aset
 b0+174 2 2 3 4 7
 b0+176 2 3 5 3 46
 b0+178 2 3 22 3 45

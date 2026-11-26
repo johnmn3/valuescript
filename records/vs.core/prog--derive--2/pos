@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+11 2 -5 106 -5 171 vs.core/prog-h-named?
+b0+11 2 2 20 2 42 vs.core/prog-h-named?
 b0+191 2 2 16 2 80
 b0+193 2 2 43 2 70
 b0+199 2 2 16 2 80
@@ -10,18 +10,9 @@ b0+205 2 2 7 2 81
 b0+289 0 0 0 0 0
 b0+311 2 2 124 2 132
 b0+315 0 0 0 0 0
-b0+317 2 -1 42 -1 78
-b0+403 2 3 11 3 35 vs.core/prog-h-hier-class?
-b0+405 2 -4 11 -4 19
-b0+491 2 3 11 3 35 vs.core/prog-h-hier-class?
-b0+493 2 -7 11 -7 19
-b0+497 2 3 11 3 35 vs.core/prog-h-hier-class?
-b0+502 2 -18 11 -18 35 vs.core/prog-h-hier-class?
-b0+506 2 3 11 3 35 vs.core/prog-h-hier-class?
+b0+317 2 3 11 3 35 vs.core/prog-h-hier-class?
 b0+603 2 3 7 3 123
 b0+610 2 3 45 3 64 vs.core/prog-h-named?
-b0+642 2 -3 42 -3 51
-b0+654 2 3 45 3 64 vs.core/prog-h-named?
 b0+790 2 3 41 3 122
 b0+792 2 3 78 3 102
 b0+798 2 3 69 3 103
@@ -32,14 +23,6 @@ b0+981 0 0 0 0 0
 b0+983 2 4 5 4 13
 b0+987 0 0 0 0 0
 b0+1009 2 6 19 6 37 vs.core/prog-h-hier-atom
-b0+1017 2 -3 9 0 70
-b0+1103 2 6 19 6 37 vs.core/prog-h-hier-atom
-b0+1105 2 -15 12 -15 42
-b0+1107 2 -19 69 -19 77
-b0+1111 2 -16 30 -16 38
-b0+1141 2 -12 9 -12 49 vs.core/prog-h-hier-has?
-b0+1145 2 -15 12 -15 42
-b0+1149 2 6 19 6 37 vs.core/prog-h-hier-atom
 b0+1153 0 0 0 0 0
 b0+1155 2 6 38 6 74
 b0+1159 0 0 0 0 0
@@ -47,5 +30,5 @@ b0+1775 2 7 3 7 11
 b0+1779 0 0 0 0 0
 == clo-ec98fe47cebe9373
 vs-pos 1 relative
-b0+9 2 3 78 3 102
-b0+23 0 0 0 0 0
+b0+9 2 6 50 6 73
+b0+19 0 0 0 0 0
