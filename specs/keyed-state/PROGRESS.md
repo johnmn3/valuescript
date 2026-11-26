@@ -821,3 +821,15 @@ pairs + (seq coll); recurargs = chain elements + (next xs); inner let
 [elem (first xs) bindvec] (recur ...); (if xs inner result)) — the
 emitted form itself is being dumped via vs-form-to-string at the walk
 call site, riding devlink39, to name the bad call.
+
+## LINK ARITY CONVICTED — 2026-11-25 ~19:5x ET (successor seat 2)
+ksr-rewrite-sites return built the loop form with accumulator-4 given
+THREE arguments (loop, loopbinds, if-form) — the throw "Wrong number of
+args (3) passed to a fn" fired inside the site after materialize (hence
+rw-post-mat printed but no form ever returned; form dumps at the walk
+call site never fired because the site never returned). The X row was
+the windowed analysis reporting the sites throw. FIX (scratch, riding
+devlink41): accumulator-4 -> accumulator-3 at that one call. This is
+the fourth producer fix of the seat: (1) form equality via str ->
+mx= + keyword-name idiom (16+3 sites), (2) ksr-note-def! def-expansion
+clause, (3) ksr-slots-dup? cross-loop recur, (4) accumulator arity.
