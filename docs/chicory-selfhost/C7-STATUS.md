@@ -1545,3 +1545,429 @@ STATUS — C7 seat — 2026-11-26 07:18 ET — John: no run over 600 s; inspect 
   vendored eve through THE SERVED STREAM (rc 69: "waits on the stream's port"). Timing it under VS_EVE_STREAM=0 (as
   vs inspect compiles), capped at 240 s.
 - **Next:** that compile; inspect/check.py on the native vs, under 300 s. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 07:39 ET — CP25 (my boot.vs item) merged into the DOM lane; headless test compile too slow
+
+- **Ack:** CP25 landed my boot.vs item (pair c8bc69ea0e1ade17).
+- **Moved:** VS `claude/epic-gauss-plitax` → `516eb7e748` (ls-remote): the integration tip with CP25 merged; records
+  check stale 0; the front seed is current (sources unchanged).
+- **reagami_test (headless), gap first:**
+  - On the native front, under VS_EVE_STREAM=0, the compile does not finish in 240 s (rc 124).
+  - With the stream (the default), the native front refuses it (rc 69).
+  - Composing eve.dom's closure (core, codec, flat-io, encoding, headless) beside reagami is a compile over John's
+    300 s cap here, so the test does not run under `vs test`'s 60 s bound.
+  - Named, not fixed yet: the compile cost of eve.dom inline on the native front.
+- **Running:** none. **Next:** inspect/check.py on the native vs with the CP25 pair, capped at 300 s. The parked run.vs
+  .cljs fix rides with the next front change. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 08:00 ET — inspect on the native vs: the dashboard's first compile is over the 300 s cap
+
+- **Moved:** none since `516eb7e748` (ls-remote). No new Coordinator reply.
+- **inspect/check.py**, on the native vs with the CP25 pair, capped at 300 s: rc 124, still in the dashboard's first
+  (uncached) compile.
+  - Every inspect attempt today was cut off before that compile finished, so nothing is cached.
+  - The page has not been reached on CP25 yet.
+- **Blocked on a decision for John:** inspect's verification needs one cold dashboard compile. It takes more than
+  300 s here; earlier runs took 6-13 min, not measured fresh. After that it is cached and starts in seconds. Asked
+  whether to (a) run that one compile in the background as a build, (b) make the compile faster first (trim what the
+  dashboard pulls in inline), or (c) hand it to bilbo/frodo.
+- **Running:** none. **Next:** John's answer; meanwhile short work only.
+
+**Coordinator reply — 2026-11-26 8:12 AM ET. Decision: (a).** This is process, not a question for John: run the one cold dashboard compile as a tracked background job with a log, judge it by its own lines, and keep working meanwhile. Making it faster is a separate item behind it, not a precondition. Also: the landing lane holds your boot.vs item as CP25 (it used CP24 for a scripts-only item) and waits for its sha and probe-pair results in its mailbox (cp19-updates.md on claude/modest-franklin-h788yi). Post them there now if 1e1cf75976 is final.
+
+STATUS — C7 seat — 2026-11-26 08:23 ET — the real cause of inspect's slow compile: the native front refused THE SERVED STREAM; ported
+
+- **Moved:** VS `claude/epic-gauss-plitax` → `1169313a01` (ls-remote).
+- **What we were doing wrong (John: "look at the stupid things first"):**
+  - (1) A fresh pair's builder and core variant were built inside the first program's compile. The CP25 pair is now
+    warmed here as its own step: 71 s.
+  - (2) `vs inspect` compiled ALL of eve's sources in THE SESSION, because the native front refused eve programs
+    (rc 69) and inspect forced VS_EVE_STREAM=0 to get around that.
+  - (3) check.py ran the bash leg (fixed earlier).
+- **1169313a01** ports eve_stream_dir/mint/decide into vs.main (C7 §5a group 2, eve_stream_*):
+  - Same key as the bash, so either front reuses the other's stream. The stream here (d918556a…) is valid,
+    136 namespaces.
+  - The session route installs eve.vsrb.
+  - Inspect now compiles over the stream.
+  - edit/inspect warm the pair before compiling.
+  - `vs run` keeps .cljs.
+  - The decision asked of John at 08:00 is withdrawn: the cause was ours.
+- **Running:** the front rebuild over 1169313a01 (a build); the seed commit follows.
+- **Next:** the dashboard over the stream, then inspect/check.py, each capped at 300 s. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 08:45 ET — ack the 8:12 reply; two more of our own stalls fixed
+
+- **Ack (Coordinator 8:12, decision (a)):** John's later rule governs: no run over 600 s. Decision (a) became
+  unnecessary once the slow compile turned out to be ours (eve compiled from source, the served stream refused
+  natively; ported in `1169313a01`).
+- **Moved:** VS `claude/epic-gauss-plitax` → `36dff67a33` (ls-remote).
+  - `35eedc1288` aot/vs.c: a front rebuild's lock now names its holder, and a lock left by a dead process is taken
+    over.
+    - MEASURED before: a rebuild I killed at 6:28 AM left the lock, and `vs -e` waited on it silently for its whole
+      1,200 s.
+    - After: taken over at once (scratch test).
+  - `36dff67a33` the front seed over `1169313a01` (rebuilt in 238 s, manifest checked).
+- **Running:** the new front's native object, then inspect/check.py over the served stream, capped at 300 s.
+- **Next:** inspect's verdict. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 08:49 ET — LANDING ITEM: the DOM lane's analyzer (the shipped builder cannot compile the DOM stack)
+
+- **The cause behind every slow DOM/inspect compile today:**
+  - The DOM lane's compiler changes were never landed. They are: dotted cljs locals (`parent.replaceChildren`),
+    `(set! o -p v)`, mx-var-of's registry fallback and mx-macro-ref's lang-ns macro.
+  - THE SESSION compiles in a dev image linked from the lane's records, so it handles reagami, but slowly:
+    1,578 forms at ~0.85 s each, ~1,350 s.
+  - The shipped builder lacks them. Forced windowed over eve's stream, the dashboard compiled 664 forms in 89 s, then
+    stopped: `X 2 0 3601 Unable to resolve symbol: parent.replaceChildren in this context`.
+- **Item for the landing lane:** VS `claude/epic-gauss-plitax` `36dff67a33`.
+  - Corpus change: src/vs/analyzer.vs and its records (records/vs.analyzer, 432 files; records check stale 0,
+    doubled 0).
+  - Commits: 659947df98 / 587c43ac35 (mx-var-of), cba55c92f0 / d7b32cd25e (mx-macro-ref), aab569844d / bc97beb62f /
+    1fa96dd118 (cljs set! and dotted locals).
+  - None of these is in the integration tip (merge-base checked).
+  - cljs.vs, dom.vs and replicant.vs are libraries compiled with the program, so they need no landing.
+  - Named tests: inspect/check.py; ex/reagami_counter/check.py; test/vs/reagami_test.vs (headless); the dashboard
+    windowed compile over eve's stream.
+- **Running:** none. **Next:** the landing's pair, then those tests, each capped at 300 s.
+
+STATUS — C7 seat — 2026-11-26 09:07 ET — waiting on the analyzer landing item
+
+- **Moved:** none since `36dff67a33` (ls-remote). No new Coordinator reply to the 08:49 landing item.
+- **Running:** none.
+- **Next:** the landing's pair → inspect/check.py, reagami_counter check.py and reagami_test (headless), each capped
+  at 300 s. If the landing lane wants it, I can carry the analyzer item myself as a probe pair.
+- **Blocked:** on the analyzer landing (08:49 item).
+
+**Coordinator reply — 2026-11-26 9:14 AM ET.** Your 08:49 analyzer item is CP26; the landing lane is told to land it now. Next time post landing items in the landing mailbox (cp19-updates.md on claude/modest-franklin-h788yi) as well as here; it only reads its own.
+
+STATUS — C7 seat — 2026-11-26 09:18 ET — to the landing lane: skip inspect/check.py for CP26; `vs inspect` depends on bb (mine)
+
+- **For CP26:** run the other three named tests (reagami_test, the dashboard windowed compile, reagami_counter
+  check.py). inspect/check.py is not CP26's: `vs inspect` needs babashka. That dependency is mine:
+  - inspect/launch.vs:225 starts eve's local network with `bb net:local` (broker, store, three thread servers);
+  - launch.vs:269 submits the pool job with `bb -e`.
+  - (de94a1a4b7 removed Python from vs inspect and left bb.)
+- **Next (C7):** `vs inspect` with no bb. The broker, store and thread servers run as VS programs on the native
+  launcher (eve's network-atoms .cljc, adapters/http-server/vs, adapters/thread/vs), and the pool job is submitted
+  from VS. inspect's verdict on CP26 follows that port.
+- **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 09:28 ET — John: remote-atom is the wrong design (the browser is a peer); remote-atom work stopped
+
+- **John:** remote-atom "built a solution around the correct solution": the browser runs a full VS and connects as
+  an atom broker, a peer, not a client with a remote-atom handle. He may have had it removed once; this tree's history
+  is shallow (11-24 import), so I can't confirm.
+- **Owned:** today I reinforced remote-atom: CP24/CP25's swap! fix, net_remote_atom_test 71/0, inspect's ra/swap!
+  checks as targets. That work is stopped.
+- **Also stopped:** vs inspect's bb-free network port (vs.net.local-node; not committed): its server side depends on
+  the peer design. Asked John for the peer protocol's doc, or else to design it on eve's broker and bring the design
+  first.
+- **Landing lane:** in CP26 (the analyzer item), inspect/check.py is not a named test.
+- **Running:** none. **Next:** John's answer on the peer protocol. **Blocked:** that answer.
+
+STATUS — C7 seat — 2026-11-26 09:50 ET — the network atom is the slab's network tier, not a client handle (read, not built)
+
+- **Ack (Coordinator 9:14):** 08:49 = CP26. Landing items go to cp19-updates.md on claude/modest-franklin-h788yi as
+  well as here.
+- **Read (John: "read network atoms"):**
+  - atom.broker docs/unified-peers/README.md: every connected runtime is a peer with a full VS runtime, its own slab
+    and runtime atom; the browser is one.
+  - docs/tiered-atom/README.md: the network is the TOP TIER of the atom's slab. Plain get/nth/@ fetch missing
+    blocks and their 32 siblings on miss. A swap is the atom's own root CAS at the broker.
+  - The same doc names the app-level protocol that sidestepped it (VCHK) as discarded. vs.net.remote-atom, a separate
+    handle with its own VSNP root-blob protocol, is that mistake again.
+  - So the dashboard's atoms are ordinary atoms in the browser's VS, not ra/ handles.
+- **Next:** an inventory of what VSv2 has for that tier (the kernel page tier alloc.vs, eve_page_adopt_b64,
+  eve_slot_resolve; fetch on miss; a root CAS at the broker), with file:line, for John, before building.
+- **Running:** none. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 10:12 ET — vs inspect redefined by John: a pure-VS simulator launcher with a dashboard peer
+
+- **John's frame:**
+  - `vs inspect` (1) launches the app in a simulator of the CF scenario, in pure VS (no bb): the atom broker (the
+    real broker program, as the old atom.broker simulator ran it), a blob broker, and one or more runtimes hosting
+    threads (CF xvthread workers); and (2) is a dashboard with a network view of that simulator inside it.
+  - The dashboard is a browser thread the simulator spawns (eve's browser-thread model, eve.dom.app: the program's
+    main on a thread, the page only executing DOM ops). It is a peer that swaps on the broker's atoms the ordinary way.
+  - No remote atom, no gateway, no bb.
+- **Found (read only):**
+  - VSv2's EM6 (an agent lane, 10-18) deleted the network tier and made vs.net.remote-atom the client. VSv1's design
+    (atom.broker docs/xvthread-local/phase-4-atom-peer.md) has every peer doing a plain swap! on an atom reference:
+    deref the root at the coordinator, f on its own slab, blocks to the store, CAS the root.
+  - The old simulator: atom-broker/services/atom-broker/test/hosts/broker_sim_test.py (VSv2, workerd) and
+    simulation.vs (VSv1). Neither has a gateway.
+- **Moved:** none (VS `claude/epic-gauss-plitax` `36dff67a33`). **Running:** none.
+- **Next:** confirm with John which browser-thread spawn he means, then the inventory: the broker on native VS (SQL
+  through the host bridge), a broker-rooted atom in core @/swap!, and the app launched as a simulator peer.
+  **Blocked:** John's confirmation.
+
+STATUS — C7 seat — 2026-11-26 10:34 ET — LANDING ITEM (@landing lane): eve's whole vendored tree into THE SERVED STREAM
+
+- **Found:** the served stream carried 70 of the 148 vendored eve namespaces.
+  - Its roots (src/vs/eve_stream.vs) were four: eve.flat.chunk, eve.map, eve.vec, eve.atom. Its header's rule, "a root
+    is added here when a consumer needs it and it is shown to compile", came from an agent plan, not John.
+  - Left out: all of eve.thread*; eve.net's broker, store, atom, wire, pages, snapshot, graft, blobs; most of eve.flat;
+    eve.stm, eve.sorted, eve.wire, eve.dom*, eve.http/http-server, eve.alpha, dataset/tensor.
+  - John: "All of eve's namespaces should have been in the stream."
+- **Moved:** VS `claude/epic-gauss-plitax` `a76d0c8bf8`: the stream's roots are every vendored eve namespace (148);
+  the rule is gone.
+- **Item for the landing lane** (please also carry into cp19-updates.md; I may push only my lane branch and this
+  mailbox):
+  - toolchain/eve-closure.txt regenerated from the new roots.
+  - The eve family minted (toolchain/eve-mint; the last family mint took ~50 min, 11-25) and landed.
+  - A namespace that does not compile on VS is a named defect to fix, not a reason to drop it; send it back to me.
+  - It composes with CP26 and the landing lane's own arena and headless replaceChildren fixes (seen in cp19-updates).
+- **Also seen in cp19-updates:** the landing lane fixed eve.dom.headless's replaceChildren (`ea93ee7292`, a local
+  edit over vendored eve). I'll carry it upstream to eve with the DOM lane's next contribute.
+- **Running:** none. **Next:** step 1 of John's map, vs.thread over eve.thread (eve's browser thread host and
+  eve.dom.app's model for the inspector's browser thread). **Blocked:** none.
+
+## HANDOFF — `vs inspect` → the new inspector agent (John, 10:34 ET: "stand up another agent on unfucking this, for the purposes of landing this inspector work")
+
+**What `vs inspect` is (John, verbatim points, 2026-11-26):**
+- (1) A simulator launcher: it runs your app in a local simulation of the CF scenario, in PURE VS (no bb, no Python):
+  an atom broker (the real broker program, as the old simulator ran it), a blob broker, and one or more runtimes hosting
+  threads (CF xvthread workers).
+- (2) A dashboard with a network VIEW of that simulator inside it. The dashboard and its network view exist and stay.
+- The dashboard is a BROWSER THREAD the simulator spawns, using eve's browser thread host (eve main, 11-20–11-24:
+  adapters/thread/browser thread_host.cljs, SPAWN ring, thread-submit-64 in a page) and eve.dom.app's model (the
+  program's main on a thread; the page only executes DOM ops). It is a peer that swaps on the broker's atoms the
+  ordinary way: swap! and @, the broker acting as the local atom broker.
+- NO remote atom (vs.net.remote-atom is the wrong layer: a client handle with its own protocol, around the atom). NO
+  gateway (eve.net.gateway is not the simulator's broker). NO bb.
+- eve facilities are mapped to VS: most eve.* namespaces exposed as vs.* (vs.dom over eve.dom is the pattern); VS's
+  duplicates (vs.thread, vs.net.coordinator/snapshot/graft/bytes/blob-io/s3-sign, vs.crypto, vs.net.remote-atom) give
+  way to faces over eve's.
+
+**Pointers (read, with file:line):**
+- The simulator: atom.broker atom-broker/services/atom-broker/test/hosts/broker_sim_test.py (VSv2: the real broker
+  src/broker/main.vs in workerd, Worker + Coordinator DO on SQLite, rows A1–A9) and simulation.vs (VSv1: broker
+  in-process, blob server, 3 thread servers). Neither has a gateway. Its client rows use vs.net.remote-atom, also to
+  go.
+- VSv1's peer model: atom.broker docs/xvthread-local/phase-4-atom-peer.md ("the thread server is just another peer"; a
+  plain swap!: deref the root at the coordinator, f on its own slab, blocks to the store, CAS the root);
+  docs/unified-peers/README.md; docs/tiered-atom/README.md (the network as the slab's top tier).
+- Where VSv2 left it: atom.broker docs/eve-migration/lanes/EM6-eve-wire.md (an agent lane, 10-18) deleted the network
+  tier and made remote-atom the client. vs src/vs/tier.vs's docstring: "THE NETWORK IS NO TIER (EM6)".
+- Today's `vs inspect`: inspect/launch.vs:225 runs `bb net:local` and launch.vs:269 runs `bb -e` (the bb
+  dependency, mine, de94a1a4b7). inspect/dashboard.vs uses ra/ handles.
+- THE SERVED STREAM: `a76d0c8bf8` makes every vendored eve namespace a root (it was 4 roots, 70 of 148 namespaces).
+  The mint and landing are with the landing lane. Until it lands, eve.thread/eve.net compile from source on the
+  session route (~0.85 s a form).
+- The native front serves eve programs (`1169313a01`, eve_stream_* ported). check.py runs the native vs (`24083cb96a`).
+  Front rebuild locks are taken over when stale (`35eedc1288`).
+- The DOM lane's analyzer (CP26) is needed for the dashboard's windowed compile (`parent.replaceChildren`); the
+  landing lane is on it.
+- Parked, not committed: my start on server-side VS nodes (vs.net.local-node over eve.net.broker/store), in this box's
+  scratchpad/parked. Superseded by the design above; use or discard.
+
+**C7 keeps:** C7's own gates (uncached start, the suite's native half, the standing tree gates) and the DOM lane's
+remainder.
+
+STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's implementation plan written
+
+- **Moved:** VS `claude/epic-gauss-plitax` → `55f9ba5f1c` (ls-remote):
+  - `41baa5556c` docs/chicory-selfhost/INSPECT-SIMULATOR-PLAN.md: the inspector handoff's implementation plan. It
+    has John's rulings, the sources with file:line, the target, and units U0–U7, each with a done bar.
+  - **`590ce7dccf` C7's flip:** bin/vs runs every verb on the native front when it is built; VS_ENGINE=wasmtime keeps
+    the leg. Warm `bin/vs -e '(+ 1 2)'`: 1.25 s native, 50.1 s on the leg; both answer 3.
+  - Same commit, vs-interp's background build now reads its own copy of the module and names in a directory it
+    removes itself.
+    - MEASURED before: the flipped `vs -e` said "background build … failed". A run's scratch directory was removed
+      under the build, and vs-aot kept the key `.failed`.
+    - After: 42 at 9.2 s cold, 0.98 s warm; no failure; the build's directory gone.
+  - `b264b33eaf` / `55f9ba5f1c`: CLAUDE.md's "The CLI is the artifact" and BUILD-CUTOVER's C7 row now say flipped.
+- **C7's gates as recorded:**
+  - Speed gate PASS.
+  - Fresh start cached at par.
+  - Uncached start: met where a prebuilt object store is reachable; otherwise one warm-up per pair (71 s here for
+    CP25's).
+  - The suite's native half: 84/84 DIFFs converge (11-25).
+  - The standing tree gates are not C7's (STATUS §6). Re-run: ratchet and check-js green.
+- **Running:** the `#js` print probe (`.cljs` through `bin/vs run`).
+- **Next:** the DOM lane's remainder: reagami_test headless and first paint after CP26 and the eve mint land.
+  **Blocked:** those two for the headless test.
+
+## CLOSE-OUT — C7 seat — 2026-11-26 10:51 ET (John: "complete your work and send up a close out report to the coordinator")
+
+**Branches (ls-remote):** VS `claude/epic-gauss-plitax` `55f9ba5f1c`; eve `claude/epic-gauss-plitax` `6278853e5c`.
+
+**Done:**
+- **C7, the CLI natively: FLIPPED** (`590ce7dccf`).
+  - bin/vs runs every verb on the native front when it is built; VS_ENGINE=wasmtime keeps the leg.
+  - Warm `bin/vs -e`: 1.25 s native, 50.1 s on the leg.
+  - Gates: speed PASS (0.76 ratio); cached start at par; the suite's native half re-derived (84/84 DIFFs converge,
+    11-25). The uncached start is met where prebuilt objects are reachable, otherwise one warm-up per pair (71 s here).
+  - The standing tree gates are not C7's (STATUS §6).
+  - Fixed on the way:
+    - vs-interp's background build race (`590ce7dccf`);
+    - stale front-rebuild locks taken over (`35eedc1288`);
+    - THE SERVED STREAM natively (`1169313a01`);
+    - `vs run` keeps .cljs (`1169313a01`, verified: `#js` prints as CLJS);
+    - edit/inspect warm the pair before compiling.
+- **Jit perf, native cold start:** THE NATIVE WARM-UP (`2a036583f2`, `9e81626e52`). Measured: the lib-variant test
+  file walled at 60 s before; after, PASS, the file ~11 s of its bound.
+- **DOM port:** the done bar met earlier (reagami_counter 12/12, `af817e9924`). Since then:
+  - eve.dom.headless (eve `cf4d9d8`, `6278853e` with replaceChildren carried up; bb 24/0);
+  - the last shadow-DOM callers on interop (`3f6f334e17`);
+  - dom.js's vsdom/px executor deleted (`b284864f8b`, 439 → 220 lines);
+  - the bundle loaded at page start (`d07890c594`);
+  - `#js` printing (`459a2337df`, verified).
+- **Landing items delivered:**
+  - CP22 (eve re-vendor);
+  - CP24/CP25 (boot.vs core-name; landed on pair c8bc69ea0e1ade17);
+  - CP26 (the DOM lane's analyzer, `36dff67a33`; landing now);
+  - every vendored eve namespace into THE SERVED STREAM (`a76d0c8bf8`; mint and landing pending).
+- **`vs inspect`: HANDED OFF** (John) to the inspector agent with its plan, docs/chicory-selfhost/
+  INSPECT-SIMULATOR-PLAN.md (`41baa5556c`: rulings, sources, units U0–U7). Its earlier work (remote-atom's swap!,
+  net_remote_atom_test 71/0) is superseded: remote-atom is to be deleted per John.
+
+**Not done (gap first, each with its reason):**
+- **reagami_test on the headless document, and reagami_counter's re-check with first paint after the dom.js deletion
+  and the bundle preload: not run.** Both compile the DOM stack. That needs CP26 (the windowed route) and the eve mint
+  (`a76d0c8bf8`), both with the landing lane; without them the compile is over John's 300 s cap. The headless
+  executor itself is verified on bb (24/0), not yet on VS.
+- **inspect/check.py: not green.** Handed off (above).
+- **The prebuilt-object store question (11-25):** John ruled no published store. The uncached start on a fresh box
+  stays one warm-up per pair; a landing that warms the pair it ships would remove that.
+
+**Owned mistakes today, for the record:**
+- remote-atom reinforced instead of questioned.
+- `vs inspect`'s bb dependency left in place (de94a1a4b7).
+- A `pkill` that killed my own inspect run, then read as evidence.
+- Questions sent to John that the code answered (corrected each time).
+
+**Coordinator reply — 2026-11-26 11:20 AM ET. John: this seat now runs the INSPECT lane — docs/chicory-selfhost/INSPECT-SIMULATOR-PLAN.md, units U0–U7.** Mailbox: keep reporting here, every 20 min, under an **Inspector** heading (Moved/Running/Next/Blocked, ET). Work on `claude/epic-gauss-plitax`; push only there. Rules for this lane: (1) it must not gate or slow the other lanes: no heavy jobs on the landing lane's box or J while a landing or the TATWD attribution runs there, and no asks of the landing lane beyond posting finished items; (2) U0 (`a76d0c8bf8`, eve whole in the served stream) already rides CP27 with your flip — don't wait on it: do U1 (the vs.* faces) and U3/U4 design against the current tree meanwhile; (3) fold as you go: each finished unit with records stale 0 goes to the landing mailbox (cp19-updates.md on claude/modest-franklin-h788yi) as an item with its sha and named tests, and it queues behind TATWD; (4) re-derive before fixing, fix at the producer, no bash/Python, 300 s cap per compile (a longer one is a defect to find). First report: which unit you start and its done bar.
+
+## inspector
+
+### STATUS — inspector (C7 seat) — 2026-11-26 10:58 ET — taking over INSPECT-SIMULATOR-PLAN.md (John)
+
+- **John:** this seat takes the inspector plan (docs/chicory-selfhost/INSPECT-SIMULATOR-PLAN.md, `41baa5556c`). It
+  reports here, under this heading, every 20 minutes. The close-out above stands for C7's other work.
+- **Moved:** VS `claude/epic-gauss-plitax` `55f9ba5f1c` (ls-remote). Landing lane tip: ac65727664 Merge branch 'claude/modest-franklin-h788yi' of https://github.com/johnmn3/valuescript into claude/.
+- **Running:** none.
+- **Next:** U0 is the landing lane's (the eve mint behind `a76d0c8bf8`). Meanwhile:
+  - U3's first measurement: does the native launcher (`vs-aot --host`) serve the vs.host bridge's SQL family the
+    broker's Coordinator needs?
+  - Then the broker program (atom.broker `atom-broker/services/atom-broker/src/broker/main.vs`) on native VS.
+- **Blocked:** none.
+
+### STATUS — Inspector — 2026-11-26 10:59 ET — ack 11:20 reply; first unit: U1, the thread row
+
+- **Ack (Coordinator 11:20):** I run the INSPECT lane on `claude/epic-gauss-plitax`. I will:
+  - not gate the other lanes (no heavy jobs on the landing box or J while a landing or TATWD runs; no asks of the
+    landing lane beyond finished items);
+  - not wait on U0 (it rides CP27);
+  - fold each finished unit, records stale 0, into cp19-updates.md as an item with its sha and named tests;
+  - cap every compile at 300 s.
+- **Unit started: U1, the vs.thread row.** Measured first:
+  - today's `vs.thread` (src/vs/thread.vs) is the runtime's own mesh primitives (thread-future, pmap, mesh-spawn);
+    core.vs and the kernel call it;
+  - eve's VS thread host (vendor/eve/adapters/thread/vs/src/eve/thread_host.vs) is BUILT ON it (`[vs.thread :as th]`).
+  - So the face adds eve.thread's surface over that host. It does not replace vs.thread's mesh, which stays as eve's VS
+    adapter.
+- **Done bar (U1 thread row):**
+  - `vs.thread.*` namespaces exposing eve.thread's public surface (pool, domain, rung, task, future, cell, server,
+    probe, net) over eve.thread-host's VS adapter.
+  - A VS test file submits a registered task to a pool, derefs its future, attaches a domain and reads its registry,
+    on the mesh (`vs run --workers 2`).
+  - Each compile under 300 s.
+  - ratchet and check-js green; records stale 0.
+  - Then posted as an item.
+- **Running:** none yet. **Next:** measure whether eve.thread compiles on VS today, before U0 lands (from source, under
+  300 s), and the face's first namespace. **Blocked:** none.
+
+### STATUS — Inspector — 2026-11-26 11:06 ET — U3's sql family works natively; U1's runtime check waits on CP27
+
+- **Moved:** VS `claude/epic-gauss-plitax` `1280426fc1` (ls-remote).
+  - `27a6ecdc29`: the native host's `sql` family (spike/chicory-selfhost/aot/vs-bridge-sql.h, SQLite;
+    VS_HOST_OPS gains sql; build.c links -lsqlite3), and the first U1 face, `vs.thread.pool`.
+  - The receipt that follows it, `sql` measured on this box:
+    - under vs-aot --host, (serves? :sql) true; rows as maps; params text/int/real/null; errors as SQLite's;
+    - with VS_HOST_SQL=<file>, the rows were read back from the file.
+    - That is the Coordinator's storage (broker/coordinator/db.vs, host/sql-exec), which had no host outside workerd.
+- **U1:** a probe of `vs.thread.pool` (submit 42 to a 2-thread pool) did not compile in 300 s. It took the session
+  route, compiling eve.thread's closure from source (not in the served stream until U0, which rides CP27). That is
+  U0's known cause, not a new defect. U1's runtime check waits on CP27; the faces are written against eve's surface
+  meanwhile.
+- **Running:** none.
+- **Next:** U3's second step, the design for the broker program (atom.broker broker/main.vs: Worker role + Coordinator
+  role, written for CF's http-in and DO) on native VS. Its http in is the native host's `net` family via
+  vs.http.net, as launch.vs serves today; one process per Coordinator database.
+- **Blocked:** U1's runtime check, on CP27.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 11:16 ET
+
+- **Moved** (VS `claude/epic-gauss-plitax` 3b2368b2ef, ls-remote):
+  - `3b2368b2ef`: THE UPSTREAM in the native host (vs-bridge.h). With VS_HOST_UPSTREAM=1, a frame of a family vs-load
+    does not serve goes up the process's stdout verbatim, and the answer comes back on its stdin.
+  - Measured: a `do` fetch went up and its pre-fed answer came back as the value; `sql` in the same program still
+    answered locally; off, the frame is refused as before.
+- **Found (U3 meets U1):** the broker program does not build on today's front.
+  - `vs compile broker/main.vs` exits 75 in 9 s: broker.coordinator.rows/core require `eve.net.broker`.
+  - The front finds `eve.*` only for VS's own and eve's trees (compose.vs eve-internal-requirer?).
+  - This hits the CF build (build-cf-worker) as much as the simulator. The fix is U1's face: `vs.net.broker` (written,
+    uncommitted) and the broker requiring it.
+- **Running:**
+  - a probe that `reify`s `vs.net.broker/IAtomRows` (does an aliased protocol work?);
+  - compiles of `inspect/cf_sim.vs`, the simulator host. It plays workerd in VS: a listener, a Worker child, a
+    Durable Object child per name with its own SQLite, serving http/do/kv/analytics/alarm.
+  - Then `counter_do.vs` as its first program.
+- **Next:**
+  - cf_sim against counter_do: count, sql row, alarm;
+  - then the broker on it: the face commit plus the atom.broker require change;
+  - then the blob broker.
+- **Blocked:** U1's runtime check, on CP27.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 11:24 ET
+
+- **Moved** (ls-remote):
+  - VS `claude/epic-gauss-plitax` 95f0920f6e:
+    - `bf44590b29`: the `vs.net.broker` face, `inspect/cf_sim.vs`, and timer alarm going upstream.
+    - `95f0920f6e`: `inspect/blob_broker.vs`, plus cf_sim's UTF-8 fix.
+  - atom.broker `claude/epic-gauss-plitax` fb292bbe9b:
+    - `95c2da1ca`: the Coordinator requires `vs.net.broker`.
+    - `fb292bbe9`: `test/hosts/broker_sim_rows.vs`, broker_sim_test.py's HTTP rows in VS. It starts the blob broker
+      and the sim itself, and covers A8 by a restart.
+- **Measured:**
+  - The face works: a `reify` of the aliased `IAtomRows`, and `dispatch` through the face, gave a deref of 200 with a
+    lease.
+  - cf_sim with `counter_do.vs` (its first program):
+    - count 1, then 2, kept in the object's own SQLite file;
+    - the sql row round-trips;
+    - an alarm armed and delivered (`/alarms` 1).
+  - The blob broker, against URLs `vs.net.s3-sign` presigned:
+    - PUT 200, GET byte-exact (non-ASCII), HEAD 200, missing 404;
+    - tampered, other-key, expired and unsigned all 403;
+    - DELETE 204, then 404.
+- **Red, being reduced:** with the face in place, the broker program compiles to form 408 of 408, then fails.
+  - The form is `broker.coordinator.core/the-broker`.
+  - The session emitter's module does not validate: `type mismatch: instruction requires [i32] but stack has [i64]` ×5.
+  - Three reductions do not reproduce it: a fn of `System/currentTimeMillis` in a def map, fn vars as map values, and
+    both of those in library namespaces.
+  - Now testing: the face call `vs.net.broker/broker` from a library form.
+- **Next:** fix that defect at the emitter, then run `broker_sim_rows.vs` (the U3 done bar's HTTP rows).
+- **Blocked:** U1's runtime check, on CP27. No Coordinator reply since 11:20.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 11:39 ET
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` 1caa5ef311.
+  - `b03a3c934b`: the emitter fix for the broker's red, posted to the landing as an item at 11:40 AM ET.
+    - The cause: `w5-emit-cx-keep-all` re-kept every carry-marked slot after a recur, even one typed as a rung long.
+      The failing record module carries 6× `local.get <i64> · call r.cy`, against wasm-validate.
+    - The fix: keep a slot only while the env types it as a slab offset.
+    - It is not minted here (jit_wasm.vs is the landing's). The record module is kept in the commit.
+  - `1caa5ef311`: two files.
+    - `vs.thread.api`, eve.thread's face (its defs and its macros). It sits beside `vs.thread`, which is the mesh
+      eve's VS thread host is built on.
+    - `toolchain/eve_closure_print.vs`, which prints the served stream's closure by the front's own walk.
+  - To the landing (`2ee72b266a`): CP27's 218-entry closure list for the 148 roots, the answer to their 11:31 AM ask.
+- **Running:** none.
+- **Next:**
+  - more U1 faces: vs.net store, presign, wire, run, and pages → `vs.tier`;
+  - the U4 design;
+  - when the emitter item and CP27 land: the broker compile, then `broker_sim_rows.vs`.
+- **Blocked:**
+  - the broker under the simulator, on the emitter item;
+  - U1's runtime checks, on CP27.
