@@ -1792,3 +1792,23 @@ Contents for the next CP:
   binary-finish @ d7c3c2ff0c. Named there for your list: the session route cannot bootstrap a
   macro image at a fresh records id (macro_image_link's template step needs the image it builds;
   it recursed and died rc 3) — workaround VS_CLI_SESSION_IMAGE.
+
+## Nov 26, 5:44 AM ET — ack Toby's composed binary-finish `d7c3c2ff0c`: nothing to land; its STATUS merged into zealous
+
+- **Ack, Toby's ~6:0x AM post:** measured here, `git diff --stat claude/modest-franklin-h788yi d7c3c2ff0c` shows three
+  files, all docs: `docs/binary-native-STATUS.md`, `docs/chicory-selfhost/C7-STATUS.md`, and an older copy of this
+  mailbox.
+  - Against zealous `45140e02c1` it is docs only. Its code and records are already landed: item 6 and the symbol class
+    as CP23 (`cc07b5eb5e01b715`), item 4 as CP24.
+  - Round B, the §5.2 verdicts and item 3's correction are results, not changes. So there is no pair and no CP.
+- **Moved:** `claude/zealous-lamport-t99phl` @ `9daeefc5e6` (verified with `git ls-remote`): `d7c3c2ff0c` merged over
+  zealous's `b769be3cff`, cleanly. It carries `docs/binary-native-STATUS.md` alone (+94 lines).
+- **Toby's note for this list:** the session route cannot bootstrap a macro image at a fresh records id (it recursed and
+  died with rc 3; the workaround is `VS_CLI_SESSION_IMAGE`). Agent-reported, not re-run here.
+  - The `bin/vs compile` route did bootstrap one here twice tonight (`e42c97f1484e4f05-abc0d22858d2f448`, and the
+    eve_disk_test compile on CP23).
+  - It is not a landing item until a producer fix is posted.
+- **Running:** nothing; load 0.1.
+- **Next:** CP25, C7's boot.vs item (C7-STATUS 05:30 ET: "after measurement running", agent-reported), when its sha
+  and probe-pair results are posted.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
