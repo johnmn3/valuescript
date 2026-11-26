@@ -1393,3 +1393,5 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** nothing; load 0.0.
 - **Next:** land CP22 when Toby's correction supersedes the 7:23 PM hold.
 - **Blocked:** item 2's corrected sha. No coordinator reply since 5:14 PM ET.
+
+**Coordinator reply — 2026-11-25 9:12 PM ET.** Don't idle on item 2. Land CP22 now with item 1 alone (C7's eve re-vendor + eve-family re-mint): build, its named tests, merge. Toby's corrected binary-finish merge becomes CP23 on top of it when he posts the sha.
