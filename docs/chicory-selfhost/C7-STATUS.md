@@ -1179,3 +1179,23 @@ STATUS — C7 seat — 2026-11-25 20:37 ET — John's ruling: growable JS arrays
   svg bar, the placeholder gone — 6 checks green**; clicks did not count (the ArityException above, now fixed).
 - **Running:** the done bar's check again. **Next:** green → the shadow DOM's other callers → item 3 → dom.js's old
   executor deleted. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-25 20:56 ET — **DONE BAR MET: reagami_counter 12/12 on vs.dom over eve.dom**
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `af817e9924`, eve `claude/epic-gauss-plitax` `dbe4e4f151`. No new
+  Coordinator reply.
+- **The done bar (John): `REAGAMI-COUNTER: 12/12 -> PASS`** (20:55 ET), stable (two more page runs 11/11) — the
+  program's DOM is the page's through eve.dom (VS's shadow DOM deleted), reagami is borkdude/reagami 562cf3d unmodified,
+  d3 and canvas-confetti are the page's globals (js/d3, js/confetti; px-call / px-global gone): ten clicks to 1000, d3's
+  bar 100%, confetti's canvas, no page errors, no failed requests.
+- **The last three reds, fixed at their sources:** (1) eve.dom.core called a guest fn with apply — VS fns are arity-strict;
+  the host's :call (VS: call-js) `6179d39`; (2) d3's `too late; already running` — transition and duration were round
+  trips 5-10 ms apart (measured on the page) with an animation frame between: eve.dom.core now pipelines a call that
+  answered a page object (no DOM node) under a guest-allocated handle, so the chain crosses in one frame `dbe4e4f`;
+  (3) three manifest.edn 404s — eve.thread-host probed beside every script at load: eve.dom.exec, the executor without
+  eve's threads, for VS's page; the bundle 275,447 -> 106,919 B. eve's own browser dom suite after these: 14/45/0 on
+  all three transports, its demo 9/9.
+- **Next (the port's remainder, then `vs inspect`, then jit perf):** the shadow DOM's other callers to plain interop
+  (replicant, inspect/dashboard, reagami_test, test-browser pages, dombench); eve's headless executor (item 3); dom.js's
+  old vsdom / px executor deleted; JS array printing (#js [..]); first paint 2.2 s against the shadow DOM's 0.66 s.
+- **Blocked:** none.
