@@ -293,8 +293,11 @@
     (if-let [hit (when (= mode :run) (run-fast-hit cctx abs))]
       (do (run-cache-emit-unres! ctx (:unres hit))
           (run-module-exec ctx file (:module hit) args capture))
-      (let [base (let [bn (fs/basename file)] (if (str/ends-with? bn ".vs") bn (str bn ".vs")))
-            stem (.slice base 0 (- (.-length base) 3))
+      ;; the scratch copy keeps a .cljs program's extension: its dialect is read from it (compose's file_dialect — THE
+      ;; CLJS PRELUDE, #js, js/ shims). MEASURED before: `vs run p.cljs` compiled p.cljs.vs as Clojure — `#js` refused
+      ;; ("not supported (no JavaScript host on this runtime)"), clj->js an unresolved callee (RUN-TRIP)
+      (let [base (let [bn (fs/basename file)] (if (or (str/ends-with? bn ".vs") (str/ends-with? bn ".cljs")) bn (str bn ".vs")))
+            stem (.slice base 0 (.lastIndexOf base "."))
             tmp (or (fs/temp-dir (b/tmpdir ctx) "vs-run") (die "run: no scratch directory" 1))
             src (str tmp "/" base)
             text (or (fs/read-text (b/path ctx file)) "")]
@@ -782,7 +785,7 @@
 
 ;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
 ;; edit_compile caches each compiled UI/host program once per key in <cache>/vs-edit. For `inspect`, inspect-program
-;; compiles inspect/dashboard.vs (with VS_EVE_STREAM=0) and inspect-run launches inspect/launch.vs natively (no python3);
+;; compiles inspect/dashboard.vs (over THE SERVED STREAM) and inspect-run launches inspect/launch.vs natively (no python3);
 ;; eve's network itself is bb's (`bb net:local`), started by the host. For `edit`, edit-run launches vs-term, or serve.vs
 ;; on vs-aot --host (`--browser` / `--dom`).
 
@@ -806,6 +809,11 @@
        out
        (do (fs/mkdirs cache)
            (b/errln! ctx (str say " (once per build) ..."))
+           ;; THE NATIVE WARM-UP first (build.vs warm-natives!): the builder's, the core's and its variants' objects and
+           ;; the source map's tool, each a cache hit once built. MEASURED before (2026-11-26 7:40 AM ET, the CP25 pair
+           ;; fresh on this box): `vs inspect`'s first compile built the new builder's native object (~266 MB of C) and
+           ;; the core+lib variant inside its compile, and the run's 300 s bound expired before the dashboard compiled
+           (b/warm-natives! ctx)
            (let [tmp (str cache "/" stem "-" key "." (fs/unique) ".wasm")
                  tn (str (.slice tmp 0 (- (.-length tmp) 5)) ".names")
                  r (b/compile-file ctx src {:out tmp :quiet true})]
@@ -925,9 +933,10 @@
   (let [src (str (:vsroot ctx) "/inspect/dashboard.vs")]
     (when-not (fs/file? src)
       (die (str "inspect: the dashboard's program is absent: " src) 3))
-    ;; the dashboard composes the vendored eve, which the bash compiles over THE SERVED STREAM (toolchain/served-stream,
-    ;; Python; compile-here refuses it natively): here it is composed from eve's sources, the stream's own off switch
-    (edit-compile (assoc-in ctx [:env "VS_EVE_STREAM"] "0") src "inspect" "vs inspect: compiling the dashboard"
+    ;; the dashboard composes the vendored eve: THE SERVED STREAM serves it (build.vs eve-stream-decide) — eve's records,
+    ;; not its sources. MEASURED before: with the stream off (this line's VS_EVE_STREAM=0, when the native front refused
+    ;; eve programs) all of eve's sources compiled in THE SESSION, past a 300 s bound (2026-11-26 8:15 AM ET)
+    (edit-compile ctx src "inspect" "vs inspect: compiling the dashboard"
                   (str "edit: the editor did not compile (" src ")"))))
 
 (defn inspect-run
