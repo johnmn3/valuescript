@@ -11008,12 +11008,18 @@
 ;; the carried locals at positions ps of slots kept, in order (a loop's entry)
 (defn w5-emit-cx-keep-ps [mb env cl slots ps]
   (let [n (-vcount ps)] (loop [j 0] (when (< j n) (w5-emit-cx-keep mb env cl j (-vnth slots (-vnth ps j))) (recur (inc j))))))
-;; every slot of slots the env marks carried kept again, in slot order (a recur, after its sets)
+;; every slot of slots the env marks carried kept again, in slot order (a recur, after its sets) — only while the env still
+;; types it a slab offset (w5-hold-mt?): a carried slot the body's env types otherwise (a rung long, 0xF2 → an i64 local)
+;; holds no block, and r.cy takes an i32. MEASURED before (2026-11-26, atom.broker broker.coordinator.core/the-broker on the
+;; session route, its record module left by vs-embed-native): wasm-validate `type mismatch in call, expected [i32, i32, i32]
+;; but got [i32, i32, i64]` ×6, each `local.get <i64 local> · call r.cy` after a recur's sets — the broker did not compile
 (defn w5-emit-cx-keep-all [mb env cl slots]
   (let [n (-vcount slots)]
     (loop [i 0]
       (when (< i n)
-        (let [j (w5-cx-index env (-vnth slots i))] (when (>= j 0) (w5-emit-cx-keep mb env cl j (-vnth slots i))))
+        (let [s (-vnth slots i)
+              j (w5-cx-index env s)]
+          (when (and (>= j 0) (w5-hold-mt? (w5-env-get env s))) (w5-emit-cx-keep mb env cl j s)))
         (recur (inc i))))))
 ;; the depth a recur closes down to: above the carry scope when its loop carries, else the loop's base
 (defn w5-sc-recur-base [env]
