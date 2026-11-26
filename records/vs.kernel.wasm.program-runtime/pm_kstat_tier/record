@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_kstat_tier
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:dc331439512d0fbc03ac3f085a04845e63f511b22fcbbb35ec45cacbecbd77b9 249
-module kbody k1.body sha256:3199ab9baff9f0f81a49703003650c2dc008530fd32ad14e41d54dd7590ced86 27 mode=k1
+module kbody k1.body sha256:b5e0f235b3f857b8019131a4481be1aba50042776a7fba676ebba88a20e0b8cd 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kstat-tier"
 layout kernel
-minter ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79
+minter 1d19283100d96bcc849c72de0d3851243e88955eb7937edafc3c511d9788fd0e
