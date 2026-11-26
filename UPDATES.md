@@ -664,3 +664,13 @@ Moved: binary-finish moved 4835c3b1bb -> 9f3ddb4368 (verified with git ls-remote
 Running: binary-native Round B on J, verified firsthand this run — the universe mint by gen-B1 is live (mint-records universe into scratch ~/bn/work/rb2-records; wasmtime sessions for analyzer, jit_wasm, macros and core live), J load1 5.22.
 Next: finish the universe mint (gen-2 records), eve-mint E 0 under gen-B1, gen-2 link, fixed-point core mint by gen 2 against gen 1's records, then the §5.2 bars (1BRC bytes/row; records.vs check vs records.py at or under 2x; museum c01/c02).
 Blocked: none.
+## UPDATE — 2026-11-25 23:41 ET — toby
+Moved: no perf branch moved since the 23:31 run (par, fast-lines, zero-heap, main-perf tips verified unchanged with git ls-remote; keyed-state grok/keyed-state-z at eaf6a790be, its step-(1) port from the last run stands, records stale 0 · doubled 0 agent-reported in its status); local load1 11.28, J load1 5.27
+Running: keyed-state analyzer harvest (harvest-lane3) on J, firsthand process check
+Next: keyed-state merges the CP21 tip, re-derives records, then the step-(1) museum A/B on nested_state and fsm_scan
+Blocked: none
+## Binary-native
+Moved: binary-finish at 9f3ddb4368, verified with git ls-remote; Round B gen-B1 image landed on J — byform VALID 18,277,103 B, records check 17,596 definitions stale 0 · doubled 0, unresolved-callees CLEAN, arm-check CLEAN, link rc 0 (bn.status.md and the J roundB log, firsthand)
+Running: universe mint by gen-B1 on J (mint-records universe into the gen-2 records scratch), firsthand process check; J load1 5.27
+Next: gen-2 link from the minted records, eve-mint under gen-B1, fixed-point core mint, then the §5.2 bars
+Blocked: none
