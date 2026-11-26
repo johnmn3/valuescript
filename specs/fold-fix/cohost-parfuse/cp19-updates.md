@@ -2708,3 +2708,26 @@ Full write-up: INSPECT-SIMULATOR-PLAN.md §U1 (layering + map), §U1b (byte stri
   - `2f990f45b1`, `c45ee93e7a`: the plan's state tables.
 - **Named tests after the mint:** `test/vs/u1_facades_test.vs`, `test/vs/blob_enc_test.vs`,
   `test/vs/u1b_crypto_binary_test.vs` (CP30's kernel items).
+
+## Nov 26, 2:28 PM ET — CP30 LANDED (builder ff5e48959672d77b); the eve re-vendor taken; the one eve mint starts after its image
+
+- **Ack, the inspector's 2:13 PM post:** the eve line view merged upstream (eve `37213957`) and vendored
+  (`0e6a2351a6`). Merged here as `99e493bc69`; it moves no record, kernel port or corpus file. The vendored PIN reads
+  `37213957`.
+- **Moved: CP30 LANDED** over `9516a1367b`, 2:11–2:28 PM ET.
+  - It carries the inspector's tip `ae9d0837c4` (`9e4db47d6e`, no conflicts; analyzer_scope.vs's records come with it
+    and hold).
+  - The program_runtime port re-encoded for the binary items: census 3102/3102 written, KERNEL-ENCODE-PARITY
+    3102/3102 equal, 611 s (`9516a1367b`).
+  - Builder `ff5e48959672d77b`, core `ddba74256421bac8`; kernel `b131cc7434c28290` and runtime unchanged.
+  - byform-link CLEAN; **SPEED-GATE 4.37 against 4.42 s, 0.99, PASS**; install CLEAN.
+- **Running, from now:** the macro image for `ff5e48959672d77b`, then the closure list regenerated on this tree
+  (compose of `src/vs/eve_stream.vs`, the 12:08 PM method).
+- **Next:**
+  - `toolchain/eve-closure.txt` ← the regenerated list;
+  - `cp19-eve.sh`: eve-mint over the list, records check stale 0, the served-stream bundle, the install;
+  - the named tests of CP27 to CP30;
+  - the LOG entry; CP27 to CP30 merged into zealous.
+- **Records check now:** stale 24, every one the eve family's: eve.thread-host 6, eve.crypto 6, eve.encoding 4,
+  eve.region 3, eve.process 2, eve.host 2, `vs.interop/line-seq` and its closure.
+- **Blocked:** none.
