@@ -1662,3 +1662,11 @@ Repair in flight on the lane: whole re-mint of the affected sources under the fi
 - **Running:** nothing; load 0.0.
 - **Next:** CP24 when its list arrives.
 - **Blocked:** none. No coordinator reply since 12:12 AM ET.
+
+## Nov 26, 3:08 AM ET
+
+- **Moved:** nothing new on this branch since `08977ae1f7` (verified with `git ls-remote`). CP23 is in zealous
+  (`3622943cf0`).
+- **Running:** nothing; load 0.0.
+- **Next:** CP24 when its list arrives.
+- **Blocked:** none. No coordinator reply since 12:12 AM ET.
