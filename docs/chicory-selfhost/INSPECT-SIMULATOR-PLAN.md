@@ -124,6 +124,21 @@ launcher serves it; if not, that is this unit's first change). The blob broker: 
 check, no blob route (`/blob/<sha>` 404). Done: `broker_sim_test.py`'s rows pass against the native-VS broker instead
 of workerd.
 
+*U3's design (measured 2026-11-26 11:10 AM ET).* The broker program is one program in two roles (`broker/main.vs`): the
+entry Worker (`vs.cf.worker/serve` — the HOST owns the listener and hands each request in as an `http` event, the
+program answers with `respond!`) forwarding data-plane requests to a domain's Coordinator by `host/do-fetch` (the `do`
+family), and the Coordinator (VS_HOST `cloudflare-do`) whose storage is `host/sql-exec`. The native host serves `proc`,
+`net`, `fetch`, `timer` and — since `27a6ecdc29` — `sql` (SQLite; `VS_HOST_SQL` names a node's database). It does not
+serve `http` in or `do`: on Cloudflare, workerd does. So the simulator plays workerd, in VS:
+1. **The simulator host (a VS program on the native launcher)** listens on the broker's port (`vs.http.net` over `net`)
+   and starts the broker program's roles as child processes (`proc`): one Worker, one Coordinator per domain (its own
+   `VS_HOST_SQL` file, `VS_HOST=cloudflare-do`).
+2. **Bridge pass-through (C, small, `vs-bridge.h`)**: a child's frames for a family its own native host does not serve
+   (`http`, `do`) go up its stdio to its parent instead of answering "no host serves op family"; the parent's answers
+   come back down. The simulator serves them: an HTTP request it took becomes the Worker's `http` event; a `do-fetch`
+   becomes the named Coordinator's `http` event, its `respond!` the fetch's answer.
+3. **The broker program runs unchanged** — the same code as on Cloudflare.
+
 **U4 — thread runtimes.** N VS runtimes hosting eve threads (`vs.thread` over `eve.thread`), joined to the simulator's
 thread domain, each a peer of the broker. The pool job ("run who on the pool") is a descriptor in that domain
 (`eve.thread.probe/who`), submitted from VS. Done: a submitted task runs on a thread runtime and the dashboard's
