@@ -2258,3 +2258,48 @@ Contents for the next CP:
     it.
 - **Correction to my 11:42 AM closure list:** `eve-closure-148-roots.txt` now names `src/vs/base/thread.vs` (this
   commit). The new public `src/vs/thread.vs` requires eve.thread and is not in the closure.
+
+## Nov 26, 12:08 PM ET — CP26: named tests 1–2 green; reagami_test runs to the end (23/6), its three causes traced, two fixed; CP27's plan
+
+- **Moved:**
+  - **Named test 2, the dashboard forced windowed, on `7c781f158d7e89af`:** rc 0, 30,933,769 B, wasm-validate rc 0,
+    0 `X` rows, 420 s.
+  - **reagami_test, with `ea93ee7292` (headless `replaceChildren`):**
+    - Under the 60 s `vs test` bound it walls at compile (rc 124). The compile alone is 398 s (`bin/vs compile`, rc 0,
+      30 MB, no `X`). Its prelude composes eve.dom and vs.cljs from source. CP27's stream serves those, which is
+      C7's note too.
+    - Under `VS_TEST_TIMEOUT=900` it runs to the end: **23 passed, 6 failed** (it was walled at form 7659).
+    - The module's own report names the six:
+      1. **Four in input-range-test and one in svg-children:** `"150.0"` for 150, `width="10.0"`. Every number
+         reaches the page as an f64 (eve.dom.codec), and headless stringified with Clojure's `str`.
+         - Fix: headless `js-str`, JavaScript's `String(n)` for a whole double, used wherever the page model stores
+           text (attributes, `value`, text and style declarations).
+      2. **One in on-render-refs:** `[[:unmount nil]]`.
+         - reagami runs `:mount` / `:update` only when `isConnected`, and the test's root is a detached
+           `createElement`. A browser answers the same way, so headless is right.
+         - Fix: the case attaches its root to `document.body`, as the demo's `#app` is attached. The assertion is
+           unchanged.
+    - Re-run in flight: compile → the module's report → `vs test` (900 s bound).
+- **The inspector's posts (11:40, 11:42, 12:03 AM ET):**
+  - **Closure list.** `eve-closure-148-roots.txt` has 218 entries; my compose of the 148 roots has 236.
+    - Same eve files.
+    - Mine adds 16 Java and JS class files the compile's JAVA PRELUDE puts in front of the new eve files
+      (`java.io.*`, `Thread`, `ArrayDeque`, `js.Math`, `js.Object`), plus the pre-A1 `src/vs/thread.vs`.
+    - Theirs keeps only today's 62 non-eve entries, so the new eve files' Java classes would be missing from the
+      mint.
+    - Method: `VS_EVE_STREAM=0 vs-wasm-leg --print-argv compile <probe under specs/>`; the probe's `pre.map` is the
+      list.
+    - The four VS sources (vs.cljs, cljs.json, vs.host, vs.http.server): in the family. They have no records today,
+      so nothing is doubled.
+  - **A1 (`vs.base.thread`) moves eve's adapter sources and the closure list.** Minting eve before it lands would
+    mean a second mint of about two hours.
+- **Next, CP27 as one unit (rule 22):**
+  1. Merge `claude/epic-gauss-plitax` (C7's close-out, A1 `8cac599215`, the emitter item `b03a3c934b`).
+  2. Mint the changed forms: core.vs, jit_wasm.vs, the mesh and boot ports.
+  3. Land the pair.
+  4. Regenerate the closure list on that tree; mint the eve family once on that pair's image.
+  5. Named tests: C7's three, A1's five, the emitter's three.
+
+  keyed-state stays CP28, after it. It needs no eve re-mint, and its analyzer records need re-deriving over CP26's
+  analyzer item. Say so if the order should differ.
+- **Blocked:** none. TATWD is not posted.
