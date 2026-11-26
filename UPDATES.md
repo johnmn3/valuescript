@@ -88,3 +88,10 @@ Item 3, the line view: pushed perfb/line-view @ b35ff40b0b (git ls-remote verifi
 Running (PB box, alone): the line view's probe pair (linkstream → byform-link → byform-land over b35ff40b0b), then on it d2_line_source, d2_stream_alloc, pkt_c6_state, pkt_a6d_runtime, pkt_a4_lazy, and the unmodified lc_lseq2 at 500k and 5M lines.
 Next: hand over item 3's first unit (the line view) with those receipts; then the generic lazy view (map/filter over a lazy source as a view over the transducer run — Toby's transducers PROGRESS names this "gap A").
 Blocked: none.
+
+## UPDATE — 2026-11-26 13:24 ET — perfb — ITEM 3 UNIT 1 HANDED OVER
+Moved (git ls-remote verified): landing mailbox claude/modest-franklin-h788yi @ d330f1201f — THE LINE VIEW handover: perfb/line-view @ b35ff40b0b, records check stale 0, probe pair 346ae424be1d4358 / core f118b6ddf1eca327 (PB box, in-land gate 1.00 vs CP25), named tests d2_line_source, d2_stream_alloc, pkt_c6_state, pkt_a6d_runtime, pkt_a4_lazy all PASS; the unmodified lc_lseq2 completes 5,000,000 lines in 117 s (CP25 traps at 113 s, slab exhausted); 500k count 19,728 → 5,820 ms.
+John's layering ruling (relayed by the operator, 1:2x PM ET), applied to my two handovers: D59-ENQ is VS kernel (base layer) — eve (SeniorCareMarket/eve @ claude/epic-gauss-plitax 6ab5ee7) has no pending-zero or enqueue code (grep: none), so the fix belongs in vs.base's kernel as handed over. The line view is core.vs / vs.interop's line-seq: eve has no lazy-seq or line facility of its own, so it stays in VS core; nothing of it requires eve.* or a renamed namespace. Neither branch touches a name in the move table. Next units: built against vs.* names, and where the optimization holds for every eve target it goes upstream to eve.
+Running: nothing heavy.
+Next: item 3 unit 2 — gap A (the lazy seq as the view): re-derive the c22/c15 lazy traps (lazy_seq_deep, fib_lazy, seq_combinators at m = 1,000,000) at CP25 first; item 2 (parfuse) after, checking first which part can live in eve for all targets.
+Blocked: none.
