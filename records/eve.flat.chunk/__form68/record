@@ -1,13 +1,7 @@
 vs-record 1
-<<<<<<<< HEAD:records/eve.flat.chunk/__form65/record
-name eve.flat.chunk/__form65
-source vendor/eve/src/eve/flat/chunk.cljc
-span sha256:94f68d41e671094aee3e7d01000ca15a0ea5e08f42045077ac02478c3a428683 834
-========
 name eve.flat.chunk/__form68
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97c9ae935a4a86b66b61ac39b2c25e128c0d03c058b8a7ca4c40897d2edf9034 952
->>>>>>>> refs/tmp/eg:records/eve.flat.chunk/__form68/record
 module meta meta.wasm sha256:a6f4572f6756da3d02d2859478296cf6dc7bb8c8d727bf3e4ca9b28989dd6fee 792 kind=0
 leaf meta 0 "eve.flat.chunk/plain-integer?"
 leaf meta 1 "vs.core/rt-var-of-fn"

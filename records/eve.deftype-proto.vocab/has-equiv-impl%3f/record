@@ -3,7 +3,7 @@ name eve.deftype-proto.vocab/has-equiv-impl?
 source vendor/eve/src/eve/deftype_proto/vocab.cljc
 span sha256:d2b75911956f2e90a9e6f529079f6812bcafd644fce628ad502e4bf0a37fdd27 220
 module meta meta.wasm sha256:e0dd688aaa1acd60082a76efde8a0fd5005a8dffff18701488d10246bcd04a11 765 kind=0
-module fn fn.wasm sha256:13a60240c16684c761f528ce68a622185940ff56aa7fd05c0c7e0e9ababc5d20 536 kind=1 arity=65
+module fn fn.wasm sha256:1eda9d8b113b786230a9bfb218a68dd8898172097b0f32fbc316a1bb0ba3ad9c 536 kind=1 arity=65
 leaf meta 0 "eve.deftype-proto.vocab/has-equiv-impl?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -17,7 +17,7 @@ leaf meta 9 "\x01parsed-protos"
 leaf meta 10 "list"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-leaf fn 0 "clo-3f39f79d4964e558"
+leaf fn 0 "clo-4fa2950b74b34014"
 leaf fn 1 "some"
 layout value
 minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

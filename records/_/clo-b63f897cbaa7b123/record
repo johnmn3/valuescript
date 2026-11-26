@@ -1,0 +1,19 @@
+vs-record 1
+name clo-b63f897cbaa7b123
+source vendor/eve/src/eve/set.cljc
+span sha256:79a9702d31dfc8e628ad06e41877770cec09733c01a22bc9001c5aa1e1eac9bf 1553
+module clo-b63f897cbaa7b123 clo-b63f897cbaa7b123.wasm sha256:2882a8116a1840ca6632c6e88352993b73f21e8a28d53720995e65ba8e42d523 932 kind=1 cid=clo-b63f897cbaa7b123 capc=1 argc=1 arity=66
+leaf clo-b63f897cbaa7b123 0 "map?"
+leaf clo-b63f897cbaa7b123 1 "Eve tagged type expects a field map"
+leaf clo-b63f897cbaa7b123 2 "\x02:tag"
+leaf clo-b63f897cbaa7b123 3 "\x01eve.set\x00TransientEveHashSet"
+leaf clo-b63f897cbaa7b123 4 "\x02:value"
+leaf clo-b63f897cbaa7b123 5 "vs.core/rt-kvmap-own"
+leaf clo-b63f897cbaa7b123 6 "ex-info"
+leaf clo-b63f897cbaa7b123 7 "throw-error"
+leaf clo-b63f897cbaa7b123 8 "\x02:s"
+leaf clo-b63f897cbaa7b123 9 "get"
+leaf clo-b63f897cbaa7b123 10 "\x02:sio"
+leaf clo-b63f897cbaa7b123 11 "\x02:pending"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

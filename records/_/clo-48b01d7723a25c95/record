@@ -1,0 +1,11 @@
+vs-record 1
+name clo-48b01d7723a25c95
+source vendor/eve/src/eve/deftype_proto/vocab.cljc
+span sha256:2cac26dbef0f630ddadce221a228fe499b77c89334d5fe2acd85903ce46f5d19 4133
+module clo-48b01d7723a25c95 clo-48b01d7723a25c95.wasm sha256:cd8eb1bdb6729422cc673db0199fc493f127a37a45ad46e1185fb4df9b306fa5 464 kind=1 cid=clo-48b01d7723a25c95 capc=0 argc=0 arity=64
+leaf clo-48b01d7723a25c95 0 "\x01getValue"
+leaf clo-48b01d7723a25c95 1 "\x01this"
+leaf clo-48b01d7723a25c95 2 "\x01.val"
+leaf clo-48b01d7723a25c95 3 "list"
+layout value
+minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c

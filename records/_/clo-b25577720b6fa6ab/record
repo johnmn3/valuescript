@@ -1,8 +1,0 @@
-vs-record 1
-name clo-b25577720b6fa6ab
-source vendor/eve/src/eve/atom.cljc
-span sha256:8e7155be2807c3f0ab8d2d960fccc386931ce6b3e6048063fcc99e7077527df2 1672
-module clo-b25577720b6fa6ab clo-b25577720b6fa6ab.wasm sha256:2e2cd788cf55a6d70955e788458cd13b546c613d4bacf34288facd3744a22c61 604 kind=1 cid=clo-b25577720b6fa6ab capc=0 argc=3 arity=67
-leaf clo-b25577720b6fa6ab 0 "clo-54ace82da6f0c167"
-layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
