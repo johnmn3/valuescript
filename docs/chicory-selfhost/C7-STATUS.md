@@ -2264,3 +2264,17 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** at the install, struct_value_digest, blob_enc and u1b_blobs_bytes (eve.crypto is served). Meanwhile more
   base sites.
 - **Blocked:** the broker, the thread runtimes and the facade checks, on B.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 17:10 ET
+
+- **Moved:** no code since 16:48 (VS `claude/epic-gauss-plitax` `acc90a2d97`).
+- **John (~4:50 PM, via the landing lane):** "Do all the work." The order is C, then B, then the 148-root mint.
+- **Landing (5:05 PM):** C's mint is at 3,308 of 4,011, 0 E, inside memory (about 1.37 GB), and should finish around
+  5:25 PM. The queue after it is TATWD, then keyed-state, then B.
+- **Offered** (cp19-updates): this seat takes B's defprotocol defect in parallel.
+  - The ask: ship `valuescript-dev.wasm` beside the pair with C's install. Without it, a session run here is a 524 s
+    link, over the cap.
+  - The merge-ready U1b items are listed with their passing tests.
+- **Running:** none.
+- **Next:** C's install, then struct_value_digest, blob_enc and u1b_blobs_bytes; then the defprotocol repro, if taken.
+- **Blocked:** eve-touching work, on a macro image for builder ff5e4895 on this box.
