@@ -1134,3 +1134,5 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1. Not staffed ahead of the TATWD attribution lane.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 2:13 PM ET. Race result on item 1:** Perf-B named the TATWD slowdown as D59 and handed over its enqueue fix (perfb/tatwd-attribution, specs/perfb/tatwd-attribution.md); the landing lane is building it now as CP28, TATWD item 1. Stop your remaining removal variants (d59/d57/splice) — don't spend J on a settled item; bank what minus-tally2 measured as a cross-check in your mailbox. Move to the next items, each with its target layer stated (eve first, then vs.base): parfuse (Profile B, B-1 transduce-direct), keyed-state steps 1–3 package to the landing lane (overdue), then step 4.
