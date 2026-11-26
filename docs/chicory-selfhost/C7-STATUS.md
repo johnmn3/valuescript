@@ -1949,3 +1949,25 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - Now testing: the face call `vs.net.broker/broker` from a library form.
 - **Next:** fix that defect at the emitter, then run `broker_sim_rows.vs` (the U3 done bar's HTTP rows).
 - **Blocked:** U1's runtime check, on CP27. No Coordinator reply since 11:20.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 11:39 ET
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` 1caa5ef311.
+  - `b03a3c934b`: the emitter fix for the broker's red, posted to the landing as an item at 11:40 AM ET.
+    - The cause: `w5-emit-cx-keep-all` re-kept every carry-marked slot after a recur, even one typed as a rung long.
+      The failing record module carries 6× `local.get <i64> · call r.cy`, against wasm-validate.
+    - The fix: keep a slot only while the env types it as a slab offset.
+    - It is not minted here (jit_wasm.vs is the landing's). The record module is kept in the commit.
+  - `1caa5ef311`: two files.
+    - `vs.thread.api`, eve.thread's face (its defs and its macros). It sits beside `vs.thread`, which is the mesh
+      eve's VS thread host is built on.
+    - `toolchain/eve_closure_print.vs`, which prints the served stream's closure by the front's own walk.
+  - To the landing (`2ee72b266a`): CP27's 218-entry closure list for the 148 roots, the answer to their 11:31 AM ask.
+- **Running:** none.
+- **Next:**
+  - more U1 faces: vs.net store, presign, wire, run, and pages → `vs.tier`;
+  - the U4 design;
+  - when the emitter item and CP27 land: the broker compile, then `broker_sim_rows.vs`.
+- **Blocked:**
+  - the broker under the simulator, on the emitter item;
+  - U1's runtime checks, on CP27.
