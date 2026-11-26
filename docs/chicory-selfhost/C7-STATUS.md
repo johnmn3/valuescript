@@ -1285,3 +1285,23 @@ STATUS — C7 seat — 2026-11-25 23:50 ET — the remote-atom defect: a program
 - **Running:** a program that only requires vs.net.remote-atom and calls swap! with 6, 8, 9, 10 arguments.
 - **Next:** confirmed → fix where a language namespace's def takes a core row's name → net_remote_atom_test → inspect.
 - **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 00:05 ET — the CP21 remote-atom defect pinned to THE LINK's resolution of a core name past its exact rows; a kernel (boot.vs) fix
+
+- **Moved** (ls-remote): VS `claude/epic-gauss-plitax` `35e23cba1b` (19d5228476 dropped vs.net.remote-atom's language
+  marker and was REVERTED: as a user namespace its System/ interop does not compile, `No such namespace: System`).
+  No new Coordinator reply.
+- **The defect, measured:** a program that only requires vs.net.remote-atom: `(swap! (atom {}) assoc …)` with 6 and 8
+  arguments works; 9 and 10 throw `Wrong number of args (9|10)` on any atom; reset! works; the same calls without that
+  require work. swap!'s declared arity set is `2+` (core.vs:4787 ;;@arity), its exact rows stop at 8
+  (prog--swap!--2…8). vs.net.remote-atom, a {:vs/lang true} namespace, defines (defn swap! [ra f & args]). So a 9+
+  call of the CORE's swap! resolves, at link time (boot.vs §5.3: (0) override rows, (0b) the core's exact row else
+  spread row, (1) ground, (2) member / pair-closure row S, (3) the ONE vs.* member whose tail is S), to the library's
+  swap! once it is linked. Every ra/deref (load!'s 10-argument swap!) throws; net_remote_atom_test fails on every op at
+  CP21 (6dd2801a26) and here; `vs inspect`'s counter reads nil.
+- **Fix:** in boot.vs's resolution — a core name's call within its declared arity set must reach the core's spread
+  row (or its own vs.core member), never another vs.* namespace's same-tailed member. A kernel port: a probe pair, not
+  the fast loop (procedure.md §1 step 3). **Named for the landing lane / next unit**; not attempted tonight.
+- **inspect status:** 9 green on eve.dom; the 2 atom checks wait on this fix; the console's `has_text="run"` is a
+  check.py selector defect (matches "run who on the pool" too).
+- **Blocked:** none (the kernel fix is the next unit).
