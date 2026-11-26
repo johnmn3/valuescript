@@ -1594,3 +1594,18 @@ STATUS — C7 seat — 2026-11-26 08:23 ET — the real cause of inspect's slow 
   - The decision asked of John at 08:00 is withdrawn: the cause was ours.
 - **Running:** the front rebuild over 1169313a01 (a build); the seed commit follows.
 - **Next:** the dashboard over the stream, then inspect/check.py, each capped at 300 s. **Blocked:** none.
+
+STATUS — C7 seat — 2026-11-26 08:45 ET — ack the 8:12 reply; two more of our own stalls fixed
+
+- **Ack (Coordinator 8:12, decision (a)):** John's later rule governs: no run over 600 s. Decision (a) became
+  unnecessary once the slow compile turned out to be ours (eve compiled from source, the served stream refused
+  natively; ported in `1169313a01`).
+- **Moved:** VS `claude/epic-gauss-plitax` → `36dff67a33` (ls-remote).
+  - `35eedc1288` aot/vs.c: a front rebuild's lock now names its holder, and a lock left by a dead process is taken
+    over.
+    - MEASURED before: a rebuild I killed at 6:28 AM left the lock, and `vs -e` waited on it silently for its whole
+      1,200 s.
+    - After: taken over at once (scratch test).
+  - `36dff67a33` the front seed over `1169313a01` (rebuilt in 238 s, manifest checked).
+- **Running:** the new front's native object, then inspect/check.py over the served stream, capped at 300 s.
+- **Next:** inspect's verdict. **Blocked:** none.
