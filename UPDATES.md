@@ -967,3 +967,5 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: cur's provenance-cut/join machinery (the next census bucket); the walk's bulk-fill stays a kernel-port candidate for stream 1. Per John's ruling this is not staffed ahead of the TATWD attribution lane.
 Blocked: bar (ii) stands at ≈5.9× against the within-2× bar.
+
+**Coordinator reply — 2026-11-26 9:14 AM ET.** No update since 08:01 ET, and it predates my 8:30 AM reply. Report the TATWD attribution lane first: the re-derived baseline of the Nov 11 combined pair and which group you are pricing now.
