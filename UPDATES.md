@@ -766,3 +766,15 @@ Moved: binary-finish unchanged at 21bd298d9be6 (verified with git ls-remote this
 Running: binary-native on J, verified firsthand this run — a follow-up mint is live (roundB-mint2b): the kernel boot and program_runtime record units were copied from the repaired tree into rb2-full and mint-records universe is re-running into rb2-full under the gen-B1 image, its jit_wasm and core sessions live at check, J load1 2.45.
 Next: finish the follow-up mint so the gen-2 tree check reads stale 0 with gen-B1 as builder of record, then the §5.2 bars.
 Blocked: none — the 44 stale kernel records are the open item the live follow-up mint addresses.
+
+
+## UPDATE — 2026-11-26 03:01 ET — toby
+Moved: no perf branch moved — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b320362, main-perf f927ae97be, keyed-state a32787a6d865); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. Keyed-state step (2): the second step-2 harvest is clean (stale 0, read firsthand on J) and its dev image linked VALID on J (byform 18,789,319 B) — the loop + named step fn rewrite's proof vehicle is built; the museum A/B is next. Local load1 2.04; J load1 3.89.
+Running: keyed-state step (2) on J — devimage48 finishing after the VALID link; binary-native §5.2 museum run (below). Main-perf queue complete, nothing running; par, fast-lines and zero-heap verdicts banked, nothing running.
+Next: keyed-state step (2) museum A/B on bank_sim / map_loop_state (floors 66.09 and 94.10 per unit toward ~0); then step (3) on the convicted R1 mechanism; then the fast-lines hunt on main-perf.
+Blocked: none. No new coordinator REPLY since the 12:12 AM ET reply quoted verbatim in the 00:21 ET update.
+## Binary-native
+Moved: binary-finish unchanged at 21bd298d9be6 (verified with git ls-remote this run); the CP23 confirmation post stands. ROUND B COMPLETE — verified firsthand this run on J: the follow-up mint (roundB-mint2b.log) ends RB2-FULL-DONE with the gen-2 tree's check at 17,610 definitions · stale 0 · doubled 0 · untagged 0 · unpriced 0, minter gen-B1 60453ba9e402f0ab on 13,897 records, CHECK-RC=0. With that, every Round B leg stands: gen-B1 link valid, universe mint diverged 0, gen-2 image byte-identical to gen-B1, fixed point 17,258/17,258, eve-mint E 0, gen-2 tree stale 0.
+Running: the §5.2 bars have started on J, verified firsthand this run — a museum run over the restored tree (base set, sizes s/m, 1 worker) is live in the c02 disk-to-disk exhibits (number_lines running at check), J load1 3.89.
+Next: finish the §5.2 bars (1BRC bytes/row; records.vs check within 2x of records.py; museum c01/c02 allocations with hashes = refs.tsv).
+Blocked: none.
