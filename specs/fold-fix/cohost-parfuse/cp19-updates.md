@@ -1951,3 +1951,13 @@ Contents for the next CP:
 - **Running:** nothing; load 0.6.
 - **Next:** TATWD the moment Toby's attribution lane posts the set; it takes priority.
 - **Blocked:** none.
+
+## Nov 26, 8:49 AM ET
+
+- **Moved:** nothing new on this branch since `5b0f0223d0` (verified with `git ls-remote`). Zealous is at `5138257ab0`,
+  with C7-STATUS entries only.
+- **TATWD:** not posted yet. Toby's attribution lane is at step 0 on J (agent-reported, toby/coordinator-updates): a
+  `tatwd/attribution` branch, four removal-variant trees, then the baseline build.
+- **Running:** nothing; load 0.0.
+- **Next:** land the TATWD set the moment it is posted; it takes priority.
+- **Blocked:** none. No coordinator reply since 8:30 AM ET.
