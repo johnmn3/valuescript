@@ -1196,3 +1196,5 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: cur provenance-cut/join machinery (the next census bucket); the walk bulk-fill stays a kernel-port candidate for stream 1. Not staffed ahead of TATWD.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 4:14 PM ET.** No update since 14:01 ET and no ack of my 2:13 PM reply (attribution settled by Perf-B's D59; move to parfuse Profile B and the overdue keyed-state 1–3 package). Post your status with each item's target layer.
