@@ -1,0 +1,52 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-charcode-operand
+source src/vs/jit_wasm.vs
+span sha256:79d6165e6f4d4a4a3a4aee97412233b5e5c92d33642edebacda253f97451f500 2906
+module fn fn.wasm sha256:1f24feb8ccc87783d2d710b02f149131acfd088ce4be3f523ac8422d488b5124 3451 kind=1
+leaf fn 0 "vs.jit-wasm/-ir-node-block?"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/-ir-slab-get"
+leaf fn 3 "vs.jit-wasm/numbox-scratch"
+leaf fn 4 "vs.jit-wasm/-w6noff"
+leaf fn 5 "vs.jit-wasm/w5-emit-num-f64"
+leaf fn 6 "vs.jit.wasm-builder/local-set"
+leaf fn 7 "target"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 10 "vs.jit.wasm-builder/local-get"
+leaf fn 11 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 12 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 13 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 14 "vs.jit.wasm-builder/i32-const"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 16 "vs.jit.wasm-builder/memory-size"
+leaf fn 17 "vs.jit.wasm-builder/i32-mul"
+leaf fn 18 "vs.jit.wasm-builder/i32-ge-u"
+leaf fn 19 "vs.jit.wasm-builder/i32-load"
+leaf fn 20 "vs.jit.wasm-builder/i32-eq"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 22 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf fn 23 "vs.jit.wasm-builder/f64-eq"
+leaf fn 24 "vs.jit.wasm-builder/i32-and"
+leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 26 "values-equal"
+leaf fn 27 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 28 "vs.jit.wasm-builder/f64-const"
+leaf fn 29 "vs.jit.wasm-builder/f64-ge"
+leaf fn 30 "vs.jit.wasm-builder/f64-convert-i32-u"
+leaf fn 31 "vs.jit.wasm-builder/f64-lt"
+leaf fn 32 "vs.jit.wasm-builder/i32-add"
+leaf fn 33 "vs.jit.wasm-builder/i32-load8-u"
+leaf fn 34 "vs.jit-wasm/w6-mt-host"
+leaf fn 35 "vs.jit-wasm/w5-coerce"
+leaf fn 36 "vs.jit-wasm/wh-fi-ic1"
+leaf fn 37 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 38 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 39 "vs.jit-wasm/w5-uni-unbox-f64"
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/ir-interop-target
+inline vs.jit-wasm/w5-emit-trunc-sat
+inline vs.jit-wasm/w5-mmap-scratch
+inline vs.jit-wasm/w5-uni-unbox-bits
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

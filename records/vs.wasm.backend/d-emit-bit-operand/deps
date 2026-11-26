@@ -1,14 +1,17 @@
 =
 vs.compiler-utils/pair-form
 vs.jit-wasm/uni-flag
+vs.jit-wasm/w5-charcode-operand?
 vs.jit-wasm/w5-raw-read-var?
 vs.jit-wasm/w5-raw-read?
 vs.jit-wasm/w5-value-mt
 vs.macros/and-core
+vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core
 vs.wasm.backend/cx-mb
 vs.wasm.backend/d-emit-as
+vs.wasm.backend/d-emit-charcode-operand
 vs.wasm.backend/d-emit-raw-read
 vs.wasm.backend/d-emit-raw-read-var
 vs.wasm.backend/f64-toint32-form

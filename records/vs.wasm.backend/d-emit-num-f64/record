@@ -1,14 +1,16 @@
 vs-record 1
 name vs.wasm.backend/d-emit-num-f64
 source src/vs/wasm/backend.vs
-span sha256:ed73ac2c3ae73780190300c5b68ecbf86470bca2e36337b0bbe42e42860c2152 526
-module fn fn.wasm sha256:b3b1c5e348aefd326dae627cffa9c99263aa0f29a47cc962d471fd4fe51d21b6 785 kind=1
+span sha256:2085940dad48af8b41ed6eafd8ba70be6ab139eb6ba296ef857d43c1d3a700e6 641
+module fn fn.wasm sha256:e186a3cdd9a9317db00a8d2972790ededc73e2a1aa4c6fd6bdcb917af0e1d966 984 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-raw-read?"
 leaf fn 2 "vs.wasm.backend/d-emit-raw-read"
 leaf fn 3 "vs.jit-wasm/w5-raw-read-var?"
 leaf fn 4 "vs.wasm.backend/d-emit-raw-read-var"
-leaf fn 5 "vs.wasm.backend/d-emit-num-f64-host"
+leaf fn 5 "vs.jit-wasm/w5-charcode-operand?"
+leaf fn 6 "vs.wasm.backend/d-emit-charcode-operand"
+leaf fn 7 "vs.wasm.backend/d-emit-num-f64-host"
 inline vs.wasm.backend/cx-mb
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
