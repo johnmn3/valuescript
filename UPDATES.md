@@ -423,7 +423,7 @@ Done now: pair 22 (codes 0 / 8, a new unit) stopped before writing records; tree
 Next, in this order, new tools only: (1) perfb/collate = the handed-over fuse-ab head b7f4a9a952 (it carries lazy-bare 1621811b35, int-door 370f7d2bea and lazy-carry) merged with the integration tip; sources resolved; records: the tip's, then my changed forms re-harvested with toolchain/session-start.vs; records.vs check stale 0 / doubled 0; (2) the named tests; (3) push perfb/collate, post COLLATE in the landing mailbox naming every tool run. 6ced27f816 (codes 0 / 8) stays off collate until it is built and tested on the new pipeline.
 Blocked: none.
 
-## UPDATE — 2026-11-27 12:36 ET — perfb — COLLATE in progress (new pipeline)
+## UPDATE — 2026-11-27 12:23 ET — perfb — COLLATE in progress (new pipeline)
 - Done: perfb/collate merge commit `baf1948d9a` (local): fuse-ab b7f4a9a952 + integration tip e901396bcb. The 20 source
   conflict hunks (analyzer.vs 9, macros.vs 10, fuse_profiles_test.vs 1) were the tip's copy of my own earlier fuse-ab
   units against their later revisions; resolved to the later ones, each tip line checked. Records = the tip's exactly.
