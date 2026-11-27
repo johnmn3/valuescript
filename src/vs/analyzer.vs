@@ -5054,9 +5054,12 @@
   (let [k (f1-step-kind c len locals ns)]
     (if (nil? k)
       (if (if (form-list? c) (= (form-count c) len) false)
-        (let [h (form-nth c 0)]
-          (if (if (reader-symbol? h) (= (reader-symbol-name h) "take-while") false)
-            (if (f1-core-head? h "take-while" locals ns) "take-while" nil)
+        (let [h (form-nth c 0)
+              nm (if (reader-symbol? h) (reader-symbol-name h) "")]
+          ;; THE COUNTED STEPS: take / take-nth (the slot holds n, bound once like any fn form) and map-indexed (f of
+          ;; the index and the element) — each carries a counter through the loop (macros.vs -f1-st)
+          (if (or (= nm "take-while") (= nm "take") (= nm "take-nth") (= nm "map-indexed"))
+            (if (f1-core-head? h nm locals ns) nm nil)
             nil))
         nil)
       k)))
@@ -5672,7 +5675,11 @@
         _ (reset! f1-sites k)
         ;; arm 1 only where the seed can be a LineRange: a symbol or a call, not a literal (PLAN §2.C F1); and only in a
         ;; top-level def, whose name with k (numbered per top-level form) names the helper the same in every compile
-        helper (if (or two (nil? top) (f1-fns-capture? f fns locals))   ;; THE CAPTURE THAT BOXES: no arm 1
+        helper (if (or two (nil? top) (f1-fns-capture? f fns locals)   ;; THE CAPTURE THAT BOXES: no arm 1
+                       (let [ks (form-nth site 3)]
+                         (loop [i 0] (if (< i (form-count ks))
+                                       (let [k (form-nth ks i)] (if (or (= k "take") (= k "take-nth") (= k "map-indexed") (= k "take-while")) true (recur (+ i 1))))
+                                       false))))
                  false
                  (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
         spec (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
@@ -5681,7 +5688,13 @@
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
         ;; acceptance the capture defn is minted through the f1-helpers channel and the
         ;; fused form is identity-wrapped against the original site form, S1's discipline.
-        tw (let [ks (form-nth site 3)] (loop [i 0] (if (< i (form-count ks)) (if (= (form-nth ks i) "take-while") true (recur (+ i 1))) false)))
+        ;; a stop or counted step: no F6 offer, no arm 1 (the helper's walk carries no state)
+        tw (let [ks (form-nth site 3)]
+             (loop [i 0]
+               (if (< i (form-count ks))
+                 (let [k (form-nth ks i)]
+                   (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")) true (recur (+ i 1))))
+                 false)))
         fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)))
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)

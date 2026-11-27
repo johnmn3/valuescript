@@ -79,3 +79,16 @@
     (is (= 0 (reduce + (take-while neg? [1 2]))))
     (is (= [2 4 6] (into [] (take-while even? (map #(* 2 %) [1 2 3])))))
     (is (= 20825 (->> (range 1000) (filter odd?) (take-while #(< % 50)) (map #(* % %)) (reduce + 0))))))
+
+(deftest the-counted-steps
+  (testing "take: no element past the n-th; take-nth: every n-th from the first; map-indexed: f of the count and the element"
+    (is (= 285 (reduce + 0 (take 10 (map #(* % %) (range 1000))))))
+    (is (= 25 (->> (range) (filter odd?) (take 5) (reduce +))))
+    (is (= 63 (transduce (comp (map inc) (take 3)) + 0 [10 20 30 40 50])))
+    (is (= 0 (reduce + 0 (take 0 (range 10)))))
+    (is (= 63 (->> (range 20) (take-nth 3) (reduce + 0))))
+    (is (= [1 3 5] (into [] (take-nth 2 [1 2 3 4 5]))))
+    (is (= 285 (->> (range 10) (map-indexed (fn [i x] (* i x))) (reduce + 0))))
+    (is (= [[0 :a] [1 :b] [2 :c]] (into [] (map-indexed vector [:a :b :c]))))
+    (is (= 18 (x>> (range 100) (filter even?) (map-indexed (fn [i x] (+ i x))) (take 4) (reduce +))))
+    (is (= 148 (transduce (comp (filter odd?) (take-nth 2) (map-indexed +)) + 0 (range 30))))))
