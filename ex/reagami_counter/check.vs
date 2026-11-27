@@ -49,6 +49,13 @@
             app-text (fn [] (cdp/text pg (cdp/one pg "#app")))
             painted (cdp/wait-until pg 120000 (fn [] (cdp/one pg "#app button")))]
         (check (str "first paint: the counter rendered " (- (now-ms) t0) " ms after navigation") painted nil)
+        (when-not painted
+          ;; nothing rendered: the rest would only time out; what the page said is the evidence
+          (println (str "  page errors: " (str/join "; " (take 5 (cdp/errors pg)))))
+          (println (str "  failed requests: " (str/join "; " (take 5 (cdp/failed pg)))))
+          (println "  console (last 15):")
+          (doseq [c (take-last 15 (cdp/console pg))] (println (str "    " (subs c 0 (min 300 (count c))))))
+          (throw (ex-info "the counter never rendered" {})))
         (check "Counted: 0 before a click" (str/includes? (app-text) "Counted: 0") (app-text))
         (check "#app holds the svg bar" (= 1 (count (cdp/all pg "#app svg rect#bar"))) nil)
         (check "the page's placeholder is gone (the first render emptied #app)"
