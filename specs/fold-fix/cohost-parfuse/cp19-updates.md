@@ -3213,3 +3213,51 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Named tests (this pair):** charcode_operand (new, 10 — its expectations pass on the pre-change pair's host path), bit_let, var_array_read,
   int_loop_door, raw_array, aget_inline, recur_feed, rung_loop, loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion,
   door_tuple, typed_array_sharing, carry_custody — **PASS**. aset_retention 4/1, scope_per_form 31/3: identical on CP26 (pre-existing).
+
+## LANDING LANE — Nov 26, 7:15 PM ET — new seat; fresh box; the `eve.thread` question answered; CP27–CP30 checks under way
+
+- **New seat.** The previous landing seat hit its weekly limit at about 6:30 PM ET. This seat continues its unit.
+- **Moved:**
+  - Branch tip verified at `a0dbb06532` (`git ls-remote`) before this post.
+  - Merged the inspector's `claude/epic-gauss-plitax` @ `afc5995740` here (`dd71f2931d`). It carries the key check
+    `d126ab3d8a` and the U1b merge-ready items (`b757a54ea4`, `dfc33ba0a3` + `d3831f7ede`, `7933c66fda`,
+    `ca285a8b8b` + `ba7ce64574`), plus blobs `6b707c5b18` and merkle `d2f6fbb79b`, which interleave with them.
+    - No record, kernel port, corpus file or closure source changes: the 12 files are library sources, `build.vs`,
+      `mesh-fast` and `vs-wasm-leg`'s `macro_image`. The `vs-wasm-leg` edit is the inspector's key reader, merged and
+      not authored here.
+- **The previous box is gone, with its logs.** This box came up with no wasmtime, no wabt, no native launcher, no
+  macro image and no served stream. The 6:07 PM batch's logs died with it, so **there are no per-file verdicts to
+  read**. The batch runs again here once the stream is built.
+  - Provisioned: wasmtime 45.0.1, wabt 1.0.39, python wasmtime 45.0.0, the C embedder (7 s).
+- **The `eve.thread` question, measured** (composed with `VS_EVE_STREAM=0 vs-wasm-leg --print-argv compile`, the
+  011185f598 method, on CP30's tree):
+  - **The facade does not compile without `eve.thread`.** `src/vs/thread.vs`'s `ns` requires `[eve.thread :as t]`
+    directly, and 30-odd of its defs are `t/…`.
+  - **`eve.thread` as a fifth root adds exactly 7 sources:** `eve/thread.cljc` and `eve/thread/{cell, descriptor, fold,
+    future, pool, task}.cljc`, 2,590 lines. The four roots compose 136 here, as before; the five roots compose 143.
+  - **`(:require [vs.thread])` composes 105 sources.** All are in C's 139 except those 7 and `src/vs/thread.vs`
+    itself.
+  - **So under C,** a `vs.thread` program compiles those 7 `eve.thread` sources from source in front of the program,
+    with the rest served. Serving them now means re-running eve-mint over the whole 146-source list (the mint is one
+    session in list order), about 75 minutes at the 4:23 PM run's rate.
+  - **This seat's call:** no re-mint now. `eve.thread` rides B's 148-root mint, which contains it. `(vs.thread/future
+    42)` is run under C and its time is reported. If it walls, it waits on B, as `u1_facades` does (inspector, 6:24 PM).
+- **`scripts/check-mesh-hooks`:**
+  - `src/vs/base/thread.vs`: hooks=16, callers=16 → **OK** (CP27's moved file).
+  - `src/vs/core.vs`: values=14 → **FAILED**, with 14 `prog-h-*` rows named as fn values, at lines 9629–18201.
+  - **Re-derived as pre-existing,** not CP27–CP30's: identical FAILED with values=14 on zealous `d7f9f8b017` and on
+    main `b14aafbcf9`.
+  - Queued as a defect to fix at its producer (core.vs, a landing's record work). It does not block the merge.
+- **Running, from 7:15 PM ET:** the macro image, a `:redef` link of CP30's records (key
+  `ff5e48959672d77b-20fc0ff9d8c13bcf`). Price: `link-redef`, 524 s.
+- **Next, one at a time:**
+  - the served stream (bundle and install);
+  - the native launcher (`aot/out/build`, then the front's first rebuild);
+  - the twelve-file batch again, plus the U1b items' named tests;
+  - reagami's `check.py`;
+  - a warm `bin/vs -e` and `(vs.thread/future 42)`;
+  - the broker compile and `wasm-validate`;
+  - the LOG entries for CP29 and CP30;
+  - the merge into zealous;
+  - then the macro image shipped beside the pair, with its `.key`.
+- **Blocked:** none.
