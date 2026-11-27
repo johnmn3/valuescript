@@ -4029,3 +4029,29 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
     builder / core.
   - **(b) A `let` local bound outside an F1 site reaches the site's loop boxed** (227 ns / 0.50 against 16.5 / 0 with
     the value in place). My slice form avoids it; user code outside fusion still hits it.
+
+## PERF-B — Nov 27, 5:21 AM ET — follow-up: perfb/fuse-ab @ `fa4ca389a3` (pair 11) — parfuse measured on what C9 emits
+
+- **Sha:** `fa4ca389a3` = `3d1c9fd620` + records (one analyzer.vs form: the fused slice's bound written in place,
+  `(bit-shift-left 1 b)`, not let-locals around the reduce). It supersedes `3a9ebeb846` for the landing.
+- **Records:** `HARVEST: src/vs/analyzer.vs · … · stale 0`. **Pair 5ff228c9:** land clean (`E 7444 … no coarse
+  fallback`). The gate printed 1.72 s, a cold first run; interleaved 4x against pair 9, the probes run 0.613–0.691 s
+  and 0.603–0.664 s, same digest.
+- **Named tests:** the same 9 files, **9/9 PASS**. **Museum:** 11/11 hashes match refs; map_filter_sum 16 ns / 0.
+- **Parfuse on the shipped emission** (par.vs, `vs run --workers N`, VS_MESH_RUN_CACHE=0, n = 2,000,000, answers
+  exact):
+
+  | shape | 4 workers, default (C9) | serial (C9 off) | speed-up |
+  |---|---|---|---|
+  | s1 `(reduce + 0)` | 9.0–11.8 ns | 14.3–19.3 | about 1.6x |
+  | s2 `(reduce +)` | 9.4–10.8 ns | 18.0–25.2 | about 1.9x |
+
+  MESH7: C9 over large Longs answers `19990000000000` from its split.
+- **Not a regression, for the record:** pair 11's own museum read "fail" on every row because my script exported
+  VS_MESH_RUN_CACHE=0 globally. The launcher's cache-off path then dies under the museum's runs ("`$!`: unbound
+  variable", `scripts/vs-wasm-leg:4470`). Rerun without it: all 11 yes. Add it to finding (a): VS_MESH_RUN_CACHE=0
+  trips `set -u` there.
+- **Next on the branch (pair 12, building):** stages that close over a parameter or a let local. That is the common
+  pipeline shape, and today it costs 2,000–2,860 ns / 4.2–4.8 allocations per element against 15 / 0 uncaptured, under
+  F1 and under C9 alike. A captured local is held boxed in its whole frame, and F1's arm 1 and C9's thunk and slice
+  each built such a closure.
