@@ -4820,3 +4820,22 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 - **What remains over 300 s: a `vs.thread` program's link.** Its closure is 104 of 146 sources, so it takes the whole
   stream. Measured: front ~60 s, session ~57 s, then the link of 13,221 records (241 s native, measured earlier),
   about 6 min in all. A record-level reach is the coordinator's call (8:13 AM).
+
+## LANDING LANE — Nov 27, 12:53 PM ET — `vs-build.vs eve-mint` at request 4,093 of 4,310, 0 E; a `vs build` verb written for the front
+
+- **Running:** `vs-build.vs eve-mint`, from 11:32 AM ET. At 12:52: request 4,093, 27,697 pages, **0 `E`**. Emit and dump next;
+  done about 1:15 PM ET.
+- **Written, tested after the mint** (local; front code is pushed only once it runs): **a `vs build` verb in the front**
+  (`src/vs/main.vs` + `src/vs/main/run.vs` `build-run`).
+  - It compiles `toolchain/vs-build.vs` once per key and runs it on the native launcher with the bridge on.
+  - Measured: `vs run toolchain/vs-build.vs …` refuses with "no host serves op family :proc", so the build needs the
+    host the way `vs inspect` does.
+  - So the procedure's one command is `vs build [--plan] [--link <w>] [--land <w> <commit>] [--kernel]` (and
+    `vs build mint|eve-mint …`), with no tool path and no hand-written `vs-aot` argv. That is C9's `vs build`.
+- **Next:**
+  1. Stale 0 · doubled 0; the commit.
+  2. The front rebuilt and `vs build --plan`.
+  3. The gate's calibration.
+  4. CP33 by `vs build --link --land`.
+  5. The deletions and the procedure.md switch.
+- **Blocked:** none.
