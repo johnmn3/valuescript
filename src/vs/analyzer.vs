@@ -5059,7 +5059,7 @@
               nm (if (reader-symbol? h) (reader-symbol-name h) "")]
           ;; THE COUNTED STEPS: take / take-nth (the slot holds n, bound once like any fn form) and map-indexed (f of
           ;; the index and the element) — each carries a counter through the loop (macros.vs -f1-st)
-          (if (or (= nm "take-while") (= nm "take") (= nm "take-nth") (= nm "map-indexed"))
+          (if (or (= nm "take-while") (= nm "take") (= nm "take-nth") (= nm "map-indexed") (= nm "mapcat"))
             (if (f1-core-head? h nm locals ns) nm nil)
             nil))
         nil)
@@ -5298,13 +5298,32 @@
 ;; core's reduce of the same chain. MEASURED (pair 3d8fd691, museum c07 keep_mapcat_remove, (->> xs (keep …) (mapcat …)
 ;; (remove …) (map …) dedupe (take-while …) (reduce + 0)), n = 100,000): 13,891,343 allocations F1 on, 5,194,234 F1 off
 ;; (pair 12, without the stop step: 5,194,231); over (range n) the stop step took the same reduce 32,062 → 14.8 ns an element
+(declare f1-first-mark?)
 (defn f1-plain-source? [x locals ns]
   (cond
     (reader-symbol? x) true
     (form-vector? x) true
     (form-list? x) (if (> (form-count x) 0) (or (f1-core-head? (form-nth x 0) "range" locals ns) (f1-core-head? (form-nth x 0) "vec" locals ns)) false)
     :else false))
-(defn f1-new-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")))
+(defn f1-new-kind? [k] (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")))
+;; THE INNER WALK (perf-B 2026-11-27): a mapcat step runs an inner loop over (seq (f x)) whose exit hands its accumulator back
+;; to the outer recur, so nothing inside it may end the reduction early: taken only with a never-reduced core F (+ * - max
+;; min bit-*), no stop or counted step, and not the two-arity reduce (its flag would cross the inner loop). MEASURED before
+;; (pair 80a80af6, pb/fuse/mc.vs, n = 100,000): (reduce + 0 (map f (mapcat (fn [x] [x (inc x)]) (range n)))) 75,814 ns and
+;; 80.9 allocations an input element; (->> (range n) (mapcat g) (filter even?) (reduce + 0)) 81,134 / 74.6
+(defn f1-mapcat-ok? [site]
+  (let [ks (form-nth site 3)
+        F (form-nth site 1)
+        nored (if (reader-symbol? F)
+                (if (= (reader-symbol-ns F) "clojure.core")
+                  (let [nm (reader-symbol-name F)]
+                    (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor")))
+                  false)
+                false)
+        stops (loop [i 0] (if (< i (form-count ks))
+                            (let [k (form-nth ks i)] (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")) true (recur (+ i 1))))
+                            false))]
+    (if nored (if stops false (not (f1-first-mark? (form-nth site 2)))) false)))
 (defn f1-site [f locals ns]
   (let [site (f1-site0 f locals ns)]
     (if (nil? site)
@@ -5312,7 +5331,13 @@
       (if (if (form-vector? site) (if (>= (form-count site) 6) (or (= (form-nth site 0) "reduce") (= (form-nth site 0) "transduce")) false) false)
         (let [ks (form-nth site 3)
               nk (loop [i 0] (if (< i (form-count ks)) (if (f1-new-kind? (form-nth ks i)) true (recur (+ i 1))) false))]
-          (if (if nk (not (f1-plain-source? (form-nth site 5) locals ns)) false) nil site))
+          (if (if nk (not (f1-plain-source? (form-nth site 5) locals ns)) false)
+            nil
+            (if (if (loop [i 0] (if (< i (form-count ks)) (if (= (form-nth ks i) "mapcat") true (recur (+ i 1))) false))
+                  (not (f1-mapcat-ok? site))
+                  false)
+              nil
+              site)))
         site))))
 (declare f1-walk)
 ;; the locals f's children see: every name a binding form of f binds (over-approximated — see THE SYMBOL CHECK)
@@ -5704,7 +5729,7 @@
         helper (if (or two (nil? top) (f1-fns-capture? f fns locals)   ;; THE CAPTURE THAT BOXES: no arm 1
                        (let [ks (form-nth site 3)]
                          (loop [i 0] (if (< i (form-count ks))
-                                       (let [k (form-nth ks i)] (if (or (= k "take") (= k "take-nth") (= k "map-indexed") (= k "take-while")) true (recur (+ i 1))))
+                                       (let [k (form-nth ks i)] (if (or (= k "take") (= k "take-nth") (= k "map-indexed") (= k "take-while") (= k "mapcat")) true (recur (+ i 1))))
                                        false))))
                  false
                  (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
@@ -5719,7 +5744,7 @@
              (loop [i 0]
                (if (< i (form-count ks))
                  (let [k (form-nth ks i)]
-                   (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed")) true (recur (+ i 1))))
+                   (if (or (= k "take-while") (= k "take") (= k "take-nth") (= k "map-indexed") (= k "mapcat")) true (recur (+ i 1))))
                  false)))
         fused (if (and (vs.macros/f6-on?) (not two) (not tw) (not (reader-symbol? helper)))
                 (let [u (f6-route-u spec locals ns orig)]

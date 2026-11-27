@@ -106,3 +106,13 @@
     (is (nil? (some (partial < 100) (map inc (range 10)))))
     (is (= 2 (x>> [1 2 3 4] (map inc) (filter even?) count)))
     (is (= 3 (count (take 3 (range 10)))))))
+
+(deftest the-inner-walk
+  (testing "mapcat: an inner walk per element (a never-reduced F, no stop or counter); the refused shapes still answer"
+    (is (= 110 (reduce + 0 (map inc (mapcat (fn [x] [x x]) (range 10))))))
+    (is (= 165 (->> (range 10) (mapcat (fn [x] (repeat x x))) (filter odd?) (reduce + 0))))
+    (is (= 10 (transduce (comp (mapcat range) (map inc)) + 0 [1 2 3])))
+    (is (= 6 (->> [[1 2] [] [3]] (mapcat identity) (reduce + 0))))
+    (is (= 3 (reduce + (mapcat identity [[1] [2]]))))
+    (is (= 1 (->> (range 5) (mapcat (fn [x] [x x])) (take 3) (reduce + 0))))
+    (is (= 6 (reduce max 0 (mapcat (fn [x] [x (- x)]) (range 7)))))))

@@ -3542,6 +3542,17 @@
             (-list4 (-sym "if") (-list3 (-sym "=") (-list3 (-core-sym "rem") cs (-fnth callees (+ j 1))) 0)
                     (-f1-body cxn (+ j 1) v acc nxt)
                     (-f1-recur cxn nxt acc fl))
+          ;; THE INNER WALK (analyzer.vs f1-mapcat-ok?: no flag, no state, a never-reduced F): an inner loop over (seq (f v)),
+          ;; each element through the rest of the steps; its exit is the accumulator the outer recur carries on
+          (-val-eq kind "mapcat")
+            (let [ys (-f1-tj "ys" k j) a2 (-f1-tj "ac" k j) yy (-f1-tj "y" k j)]
+              (-f1-recur cx nxt
+                         (-list3 (-sym "loop") (-vec4 ys (-list2 (-core-sym "seq") call) a2 acc)
+                                 (-list4 (-sym "if") ys
+                                         (-list3 (-sym "let") (-vec2 yy (-list2 (-core-sym "first") ys))
+                                                 (-f1-body cx (+ j 1) yy a2 (-list2 (-core-sym "next") ys)))
+                                         a2))
+                         fl))
           (-val-eq kind "map-indexed")
             (-list3 (-sym "let") (-vec2 y (-f1-apply (-fnth callees (+ j 1)) (-fnth betas (+ j 1)) (-vec2 cs v)))
                     (-f1-body cxn (+ j 1) y acc nxt))
