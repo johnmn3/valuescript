@@ -1,0 +1,60 @@
+From faea01bbbb15dab8cd80987dcc319174384e6306 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 03:36:08 +0000
+Subject: [PATCH 05/10] U1b step 7 (toolchain): vs.toolchain.sha256/hex hashes
+ a binary in place
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The kernel's rt-crypto-sha256 row reads a binary in place (CP30) and answers in kind: a binary's digest is a
+binary, so hex reads its 32 bytes through one view. A byte string takes the path it took before.
+
+Byte-equality probe (HEAD's hex over `slurp` vs the new hex over `slurp-bytes`) over 273 files — every fixture
+module, the kernel's modules, valuescript.wasm (17.8 MB), the three .symtab and three .names sidecars, an 83 MB
+.cwasm image from the image cache, an empty file — each digest equal, and equal to sha256sum's:
+  old 1329fa86f396a198e86876ca0bbf1d13b0bcebe23854fa0805229675ca402ddf (with session/sha's lines)
+  new 1329fa86f396a198e86876ca0bbf1d13b0bcebe23854fa0805229675ca402ddf
+toolchain_linktools_test: PASS (its sha256 deftest gains `abc` and "" as binaries and a module read both ways).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018km5WuEFEJLfce8ejgR1wK
+---
+ src/vs/toolchain/sha256.vs | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/src/vs/toolchain/sha256.vs b/src/vs/toolchain/sha256.vs
+index 442a76ebf7..5371667480 100644
+--- a/src/vs/toolchain/sha256.vs
++++ b/src/vs/toolchain/sha256.vs
+@@ -1,9 +1,10 @@
+ (ns vs.toolchain.sha256
+-  "vs.toolchain.sha256 — the sha256 of a byte string, lowercase hex: the kernel's own digest (kernel/wasm/sha256.vs,
+-   reached through the `vs.core/rt-crypto-sha256` row of program_runtime.vs, as vs.crypto/sha256 reaches it), which
+-   hashes a string leaf in place, then its 32 bytes as 64 hex digits. MEASURED (Act 4 U4.1, 2026-10-30): the per-byte
+-   `.vs` loop this replaces ran 29 KB/s, linear in bytes (296 s for the 8,557,974-byte builder); digests equal to
+-   `sha256sum`'s." {:vs/lang true})
++  "vs.toolchain.sha256 — the sha256 of a binary (the core's value) or a byte string, lowercase hex: the kernel's own
++   digest (kernel/wasm/sha256.vs, reached through the `vs.core/rt-crypto-sha256` row of program_runtime.vs, as
++   vs.crypto/sha256 reaches it), which hashes a string leaf or a binary in place (a binary's digest is a binary: its
++   32 bytes are read through one view), then its 32 bytes as 64 hex digits. MEASURED (Act 4 U4.1, 2026-10-30): the
++   per-byte `.vs` loop this replaces ran 29 KB/s, linear in bytes (296 s for the 8,557,974-byte builder); digests
++   equal to `sha256sum`'s." {:vs/lang true})
+ 
+ (def ^:private hex-digits "0123456789abcdef")
+ 
+@@ -17,9 +18,9 @@
+     a))
+ 
+ (defn hex
+-  "the sha256 of the bytes of s, lowercase hex (FIPS 180-4)"
++  "the sha256 of the bytes of s (a binary or a byte string), lowercase hex (FIPS 180-4)"
+   [s]
+-  (let [d (vs.core/rt-crypto-sha256 s) out (make-array 32)]
++  (let [d (vs.core/rt-crypto-sha256 s) d (if (binary? d) (vs.core/rt-bin-str d) d) out (make-array 32)]
+     (loop [i 0]
+       (when (< i 32)
+         (aset out i (aget hex-pairs (bit-and (.charCodeAt d i) 255)))
+-- 
+2.43.0
+

@@ -1,0 +1,217 @@
+From 347edb51ebb7d0d2be36683ce13c46b205cc0085 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 27 Nov 2026 03:22:32 +0000
+Subject: [PATCH 01/10] U1b step 7 (toolchain): vs.toolchain.wasm's parse and
+ parse-code take a binary
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A module is a binary (the core's value, slurp-bytes) or a byte string still reaching the reader; a binary is read
+through ONE string view (`view`, rt-bin-str: the core has no binary sub-range row yet), in place, as vs.base.wire's
+decode does; :bytes is that view. Every accessor is unchanged.
+
+Byte-equality probe (old parse over `slurp` from HEAD under another ns, new parse over `slurp-bytes`; facts/facts of
+each, and parse-code's sections/customs/nimp/ndef/bodies) over tiny, hello, bug1_exact_test and the kernel's
+kernel, kernel-k1, runtime, vs_kernel, core, field_bn254, valuescript-core .wasm — every output equal:
+  facts, all ten:      old 66213aac05ca6dabfa85abb0686546109fc609363fb34de4f05fd5322a049b71
+                       new 66213aac05ca6dabfa85abb0686546109fc609363fb34de4f05fd5322a049b71
+  parse-code, all ten: old 9d63dd281c992e0a79639d8a8179f0b708bd83fb0d84a0085e8eb8b5e44f77da
+                       new 9d63dd281c992e0a79639d8a8179f0b708bd83fb0d84a0085e8eb8b5e44f77da
+  valuescript-core:    43dfd946956a5327b50dad3c06db7f3d071b0031b64f6cf5220fe0418844892a (both)
+
+toolchain_wasm_test: 68 passed, 1 failed (6 new assertions: the tiny module and the committed core as binaries,
+the same facts; parse-code equal; an empty binary refused). The one failure is the refusal of
+`(str "\u0000asm" …)`, pre-existing at the parent 6ddf65e845 (62 passed, 1 failed there, the same
+`FAIL: (= "not a wasm module" nil)`; the receipt's 63/0 predates this pin) — a user-namespace text join, not the reader.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_018km5WuEFEJLfce8ejgR1wK
+---
+ src/vs/toolchain/wasm.vs       | 106 ++++++++++++++++++---------------
+ test/vs/toolchain_wasm_test.vs |  20 ++++++-
+ 2 files changed, 77 insertions(+), 49 deletions(-)
+
+diff --git a/src/vs/toolchain/wasm.vs b/src/vs/toolchain/wasm.vs
+index 2a3426f411..8b3ede3c46 100644
+--- a/src/vs/toolchain/wasm.vs
++++ b/src/vs/toolchain/wasm.vs
+@@ -1,7 +1,10 @@
+ (ns vs.toolchain.wasm
+   "vs.toolchain.wasm — the wasm binary reader of the ported toolchain (vs/toolchain/README.md).
+ 
+-   A module is read from its bytes as a string (`slurp` is byte-exact; `.charCodeAt` reads one byte). `parse`
++   A module is its bytes: a binary (the core's value, `slurp-bytes`), or a byte string still reaching here (`slurp`,
++   wasi/path-read). `parse` and `parse-code` take either and read ONE string view of a binary (`view`: the core has no
++   binary sub-range row yet, so a reader that cuts many fields reads one view in place, as vs.base.wire's decode does);
++   `.charCodeAt` reads one byte of it, and the map's :bytes is that view. `parse`
+    locates every section and reads the ones the toolchain decides from: types, imports (every kind), functions,
+    globals, exports, start, elements, code bodies, custom sections by name (the LAST of a name wins). One instruction
+    decoder, `instr-end`, carries exactly what THE LINK carries (MVP, sign extension, bulk memory, reference types,
+@@ -59,6 +62,12 @@
+ 
+ (defn refuse "throws the ex-info that names a defect" [msg data] (throw (ex-info msg data)))
+ 
++(defn view
++  "module bytes b as the string the reader reads in place: a binary's one view (rt-bin-str, one copy: no binary
++   sub-range row yet), a byte string as it is"
++  [b]
++  (if (binary? b) (vs.core/rt-bin-str b) b))
++
+ (defn- limits-end [s p]
+   (let [fl (.charCodeAt s p) q (leb-end s (+ p 1))]
+     (if (odd? fl) (leb-end s q) q)))
+@@ -307,38 +316,39 @@
+     []))
+ 
+ (defn parse
+-  "the module in the bytes s -> a map: :bytes · :sections [[id start end header]] in file order · :customs {name
+-   [payload-start end section-index]} (the LAST section of a name) · :imports (maps: :module and :name byte ranges,
+-   :kind, the kind's fields) · :nimp (function imports) · :ndef (defined functions) · :start (or nil) · :elem-funcs ·
+-   :global-funcs; the per-function and per-entry tables are read through the accessors below. Refuses (ex-info)
+-   bytes that are not a module"
+-  [s]
+-  (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+-  (let [secs (read-sections s)
+-        m {:bytes s :sections secs}
+-        imports (read-imports s (section m 2))
+-        nimp (count (filter (fn [x] (= 0 (:kind x))) imports))
+-        ndef (vec-count s (section m 3))
+-        nbodies (vec-count s (section m 10))
+-        ntypes (vec-count s (section m 1))
+-        nexports (vec-count s (section m 7))
+-        nglobals (vec-count s (section m 6))
+-        [globals global-funcs] (read-globals s (section m 6) nglobals)
+-        st (section m 8)]
+-    (when (not= nbodies ndef)
+-      (refuse (str nbodies " bodies for " ndef " functions") {}))
+-    (assoc m
+-           :customs (read-customs s secs)
+-           :ntypes ntypes :types (read-types s (section m 1) ntypes)
+-           :imports imports
+-           :nimp nimp :ndef ndef
+-           :ftypes (read-ftypes s imports (section m 3) nimp ndef)
+-           :nexports nexports :exports (read-exports s (section m 7) nexports)
+-           :start (if st (uleb s (first st)) nil)
+-           :bodies (read-bodies s (section m 10) ndef)
+-           :nglobals nglobals :globals globals
+-           :elem-funcs (read-elem-funcs s (section m 9))
+-           :global-funcs global-funcs)))
++  "the module in the bytes b (a binary or a byte string: `view`) -> a map: :bytes (the view) · :sections [[id start
++   end header]] in file order · :customs {name [payload-start end section-index]} (the LAST section of a name) ·
++   :imports (maps: :module and :name byte ranges, :kind, the kind's fields) · :nimp (function imports) · :ndef (defined
++   functions) · :start (or nil) · :elem-funcs · :global-funcs; the per-function and per-entry tables are read through
++   the accessors below. Refuses (ex-info) bytes that are not a module"
++  [b]
++  (let [s (view b)]
++    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
++    (let [secs (read-sections s)
++          m {:bytes s :sections secs}
++          imports (read-imports s (section m 2))
++          nimp (count (filter (fn [x] (= 0 (:kind x))) imports))
++          ndef (vec-count s (section m 3))
++          nbodies (vec-count s (section m 10))
++          ntypes (vec-count s (section m 1))
++          nexports (vec-count s (section m 7))
++          nglobals (vec-count s (section m 6))
++          [globals global-funcs] (read-globals s (section m 6) nglobals)
++          st (section m 8)]
++      (when (not= nbodies ndef)
++        (refuse (str nbodies " bodies for " ndef " functions") {}))
++      (assoc m
++             :customs (read-customs s secs)
++             :ntypes ntypes :types (read-types s (section m 1) ntypes)
++             :imports imports
++             :nimp nimp :ndef ndef
++             :ftypes (read-ftypes s imports (section m 3) nimp ndef)
++             :nexports nexports :exports (read-exports s (section m 7) nexports)
++             :start (if st (uleb s (first st)) nil)
++             :bodies (read-bodies s (section m 10) ndef)
++             :nglobals nglobals :globals globals
++             :elem-funcs (read-elem-funcs s (section m 9))
++             :global-funcs global-funcs))))
+ 
+ (defn- func-import-count
+   "the function imports of import section sec, counted by reading its entries in place — no map, vector or string an
+@@ -369,20 +379,22 @@
+   "parse's part for a tool that reads code only (toolchain/attach-sourcemap.vs, after every link): :bytes :sections
+    :customs :nimp :ndef :bodies — func-count, body, body-start, body-end, code-start and section answer on it as on
+    parse's map; the imports (counted, never read into maps: func-import-count), types, function types, exports, globals
+-   and element segments are not read. Refuses what parse refuses of those it reads"
+-  [s]
+-  (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+-  (let [secs (read-sections s)
+-        m {:bytes s :sections secs}
+-        nimp (func-import-count s (section m 2))
+-        ndef (vec-count s (section m 3))]
+-    (when (not= (vec-count s (section m 10)) ndef)
+-      (refuse (str (vec-count s (section m 10)) " bodies for " ndef " functions") {}))
+-    (assoc m
+-           :customs (read-customs s secs)
+-           :nimp nimp
+-           :ndef ndef
+-           :bodies (read-bodies s (section m 10) ndef))))
++   and element segments are not read. Takes a binary or a byte string (`view`). Refuses what parse refuses of those it
++   reads"
++  [b]
++  (let [s (view b)]
++    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
++    (let [secs (read-sections s)
++          m {:bytes s :sections secs}
++          nimp (func-import-count s (section m 2))
++          ndef (vec-count s (section m 3))]
++      (when (not= (vec-count s (section m 10)) ndef)
++        (refuse (str (vec-count s (section m 10)) " bodies for " ndef " functions") {}))
++      (assoc m
++             :customs (read-customs s secs)
++             :nimp nimp
++             :ndef ndef
++             :bodies (read-bodies s (section m 10) ndef)))))
+ 
+ ;; ── accessors ───────────────────────────────────────────────────────────────────────────────────────────
+ 
+diff --git a/test/vs/toolchain_wasm_test.vs b/test/vs/toolchain_wasm_test.vs
+index 007dd28c71..2e6d34d834 100644
+--- a/test/vs/toolchain_wasm_test.vs
++++ b/test/vs/toolchain_wasm_test.vs
+@@ -13,6 +13,12 @@
+   (try (slurp (str "vs/toolchain/fixtures/" f))
+        (catch Exception e (slurp (str "toolchain/fixtures/" f)))))
+ 
++(defn- fixture-bin
++  "the fixture's bytes as a binary (the core's value, slurp-bytes): the reader takes it through one view"
++  [f]
++  (try (slurp-bytes (str "vs/toolchain/fixtures/" f))
++       (catch Exception e (slurp-bytes (str "toolchain/fixtures/" f)))))
++
+ (defn- refusal [bytes]
+   (try (wasm/parse bytes) nil (catch Exception e (ex-message e))))
+ 
+@@ -96,7 +102,15 @@
+                                         :slots [["link.init" 12] ["rest.new" -1]]})))))
+     (testing "every fact, byte for byte"
+       (is (= (fixture "tiny.facts") (facts/facts m nil)))
+-      (is (= (fixture "tiny.tramps.facts") (facts/facts m #{11 13}))))))
++      (is (= (fixture "tiny.tramps.facts") (facts/facts m #{11 13}))))
++    (testing "the module as a binary reads as its byte string does: parse and parse-code take one view"
++      (let [b (fixture-bin "tiny.wasm") mb (wasm/parse b) cb (wasm/parse-code b) cs (wasm/parse-code s)]
++        (is (binary? b))
++        (is (= s (:bytes mb)))
++        (is (= (fixture "tiny.facts") (facts/facts mb nil)))
++        (is (= [(:sections cs) (:customs cs) (:nimp cs) (:ndef cs) (vec (:bodies cs))]
++               [(:sections cb) (:customs cb) (:nimp cb) (:ndef cb) (vec (:bodies cb))]))
++        (is (= "not a wasm module" (refusal (binary))))))))
+ 
+ (deftest refusals
+   (let [s (fixture "tiny.wasm")]
+@@ -108,4 +122,6 @@
+ 
+ (deftest real-artifact
+   (testing "the committed core: every fact, byte for byte"
+-    (is (= (fixture "valuescript-core.facts") (facts/facts (wasm/parse (fixture "valuescript-core.wasm")) nil)))))
++    (is (= (fixture "valuescript-core.facts") (facts/facts (wasm/parse (fixture "valuescript-core.wasm")) nil))))
++  (testing "the committed core as a binary: the same facts"
++    (is (= (fixture "valuescript-core.facts") (facts/facts (wasm/parse (fixture-bin "valuescript-core.wasm")) nil)))))
+-- 
+2.43.0
+

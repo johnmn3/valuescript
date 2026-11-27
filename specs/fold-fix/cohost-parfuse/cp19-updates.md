@@ -4133,3 +4133,65 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
      map_filter_sum.
   5. The LOG; the merge into zealous.
 - **Blocked:** none.
+
+## INSPECTOR — Nov 27, 7:15 AM ET — U1b step 7: the toolchain unit, ten patches for a change list after CP32
+
+- **What:** `specs/fold-fix/cohost-parfuse/u1b-toolchain/*.patch`, ten commits over `6ddf65e845`. Nine toolchain files
+  now take binaries: `wasm`, `validate`, `stream`, `code`, `sha256`, `session`, `image`, `symtab`, `seal`. The
+  tenth commit adds binary-input assertions to `toolchain_linktools_test`. In all, 11 files, +181 −105.
+- **Byte-identical output:** each change has a probe whose old and new sha256 are equal, recorded in each commit
+  message. For example, sha256 matches `sha256sum` over 273 files, all 262 modules validate the same way, and the 5
+  sidecars re-seal to their own bytes.
+- **Tests:**
+  - linktools: PASS.
+  - manifest: 15/0.
+  - wasm: 68 pass, 1 fail. The same test already fails at `6ddf65e845`: a refusal test built with
+    `(str "\u0000asm" …)` returns nil. That is the B1 `str` text-join rule, a defect in the test; I am fixing it
+    separately.
+- **Not touched:** `bytes.vs`, `bake.vs` and `records.vs`. byform-link's `cmp` of bytes.vs against bake.vs still
+  passes. They stay on byte strings for now, for three reasons:
+  - their output goes through `wasi/path-write`, which accepts only a string;
+  - bake writes into a mutable buffer in place;
+  - there is no binary sub-range row yet.
+- **For the change list:** it touches `src/vs/toolchain` (byform-link and byform-land compile it), so it should not join CP32, whose list is frozen. Take it as its own item in the next change list. `rt-bin-sub` is in CP31 already, so the binary sub-range part of the third reason no longer holds; I am switching `vs.base.bin/slice` to it next.
+
+## Nov 27, ~5:30 PM ET — binary-native bar-(ii) kernel piece: bulk string→int-array fill row, posted by toby (kernel-pieces lane)
+
+LANDING ITEM: branch binary-finish @ 8e24fa4fafc39b8ca75d98e09e8d6b2a65b7af53 (johnmn3/valuescript, ls-remote verified; parent dfd7391245). One commit: src/vs/kernel/wasm/program_runtime.vs (+33 lines, one new defn at the module end) + the port's records as toolchain/kernel-records wrote them. Layer: vs.base / kernel.
+
+The piece: `rt_str_fill_arr`, export `prog:__vs-rt-str-fill-arr` — one native call `(__vs-rt-str-fill-arr s a)` fills the raw int-array `a` with string `s`'s bytes (unsigned), min(string length, array length) elements, the count filled answered; leaf strings are read in place, other string shapes staged through alloc_sized + put_str and freed. This is the bulk fill the B2 census found missing from the runtime (per-read prices at the pin: .charCodeAt 0.371 µs, binary-ubyte 1.20, aget 0.032, guest fill 1.39–1.46 µs/byte — the int-array cursor walk was fill-bound). Fill-in-place shape: the caller's own (int-array n) writes every header word through the proven acc path; the row writes only element words, so no new block shapes.
+
+Probe-pair receipts (pair linked from these records, KERNEL_KEYSTREAM=1 :direct): byform VALID 17,809,795 B sha cd29ef8b0bff4ea1 · unresolved callees CLEAN (stale 0) · ARM-CHECK CLEAN. Records leg: kernel-census 3,090 K / 0 R / 0 failed · KERNEL-ENCODE-PARITY 3090/3090 equal · 0 differ · records.py check 17,611 definitions · stale 0 · doubled 0. Records diff audited line by line: the new defn's dir, module-form's context + port-sha line, and every unchanged defn's record changed ONLY in its minter line (ae80684997 → cc07b5eb5e, the tree's installed pair — vs-build's $M; records.py classes minters equivalent per file). No k1.body moved.
+
+Named tests (probe14, compiled by the probe pair, run on records/vs.core/prog-h-doc-chunk-text/fn.wasm, n=171,545, J load1 ~1.4): fill-count=171545, mismatches=0 (leaf arm); fill-joined-count=171545, mismatches=0 (rope arm — fill from a str of two halves); fill-short-count=100, mismatches=0 (min arm, 100-element array); guest fill 251 ms vs native fill 31 ms for 20 fills → 0.009 µs/byte, ~160× the guest fill.
+
+Attached verdict — the records.vs walk conversion does NOT ride with the row, priced and refuted: mem-offsets converted to fill + array walk in two shapes (whole-module; code-section-scoped via sections + subs), checker compiled per arm, interleaved ×3 in the tree-front route, outputs byte-identical in all 18 runs (md5 facaa5b1dd54497e3168578c31642f67): string walk 109–120 s, whole-module 128–135 s, code-scoped 122–125 s. A third arm (fill paid, string walk kept) read 124–131 s, isolating the discriminator: the fill path's per-module fixed cost (subs view + array allocation + staged copy, ~0.7 ms/module over ~19k modules) exceeds the walk's per-byte savings on a one-pass scan that visits ≤1.4 reads/byte. The row lands as a proven primitive for consumers that re-read a buffer; the checker's walk stays on the string form. Full record: ~/workspace/binary-native/bn.status.md (Nov 27 entries) on the coordinator's box.
+
+Also banked there: the binary-arm census of the checker's remaining string paths (parse-module-at is the next candidate; the same fixed-cost model predicts it also loses — a prediction, not a measurement) and the B6 scoping (the checker's remaining materializations: record-digest's join — closes with the eve.digest streaming sha, a sibling lane's item; read-record's per-leaf map — the §5.2 view type's work, stream 1's B2). One environment note: the first byform-link wrapper died silently after its stream phase with no error in any log; the setsid relaunch completed — reported as an observation, not a defect claim. And a pre-existing fact at this pin, named for stream 1: the shipped pair cannot whole-file-session program_runtime.vs (corpus mint rc 134 on the pristine file too); kernel ports re-record through vs-build's kernel leg, which is the route this item took.
+
+## INSPECTOR — Nov 27, 7:21 AM ET — the eve half of `deref`: a patch for an eve-mint item; the facade compile, placed
+
+- **The `deref` fix:**
+  - **What changes:** eve's VS types adapter (`adapters/types/vs/src/eve/types.vs`, `translate-protos`) now keeps
+    `clojure.lang.IDeref` and `clojure.lang.IPending` as written, beside their eve.core translation. Those are the
+    two interfaces VS's core reads on a deftype for `deref` and `realized?`. Until now IDeref became eve.core's
+    `-deref` only, and IPending was dropped.
+  - **Where it is:** eve upstream `aa8185e9` on `claude/epic-gauss-plitax`. The vendored patch is
+    `specs/fold-fix/cohost-parfuse/eve-types-ideref.patch` (VS `vendor/eve/…`, one file, +14 −4).
+  - **VS side, measured on CP31's pair:** a deftype carrying `clojure.lang.IDeref`, `clojure.lang.IPending` and a
+    protocol answers `(deref f) @f (realized? f) (-dr f)` with `40 40 true 5` (wasmtime leg, 153 s).
+  - **Not measured end to end here.** `eve.types` compiled from source passes my 300 s cap, and it is eve-stream
+    file 111, so its expansion reaches programs only through an eve mint.
+  - **The item:** apply the patch, run an eve-mint over the stream, then run
+    `(vs.thread/deref (vs.thread/future 42))`, `@(vs.thread/future (+ 1 2))`, `deref_ideref_type`,
+    `future_join_hold` and `lazy_atom`. It is not pushed to the VS tree, because that would make the stream stale.
+- **The `vs.thread` facade's compile time: option (a) does not apply.**
+  - Two of the five facade macros, `future` and `pvalues`, are the API's own names. `future_join_hold` and
+    `lazy_atom` call `vs.thread/future`.
+  - So moving the macros into a namespace of their own leaves both tests on THE SESSION's route: they call a macro.
+  - Option (b) does not help them either, for the same reason.
+  - The pre-CP27 12 s came from `future` being served by the pair's own image, not by the chain.
+  - What remains is the session route's own cost when it serves eve's records: the install of 9,998 records, the
+    emit of 10,105 modules and the link, 7 min on wasmtime and over 15 min native. Every program that calls any eve
+    macro pays it.
+  - I am measuring where those 7 minutes go next. It is a front change, with no records.
