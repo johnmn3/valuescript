@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-slice-form
 source src/vs/analyzer.vs
-span sha256:1e93558f974d9f09368c315655fbe93415fdc0a1b19b621a88b1c6a5dea1c093 3964
-module fn fn.wasm sha256:39abe4c7d4f978e8124ede7334f6a9b13b280f381e91819c9401c0665ad0faea 3433 kind=1
+span sha256:345185d402ef4a7608ff61ffaac418c66e772902335107998a029952c69c05b5 4584
+module fn fn.wasm sha256:33f1e90c58b62286deabf66083366b876b9b31ccbb50f8f4fd04cd7f1e0f97c0 3986 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "s--vs-c9s"
 leaf fn 2 "vs.reader-host/sym"
@@ -30,9 +30,9 @@ leaf fn 23 "vs.analyzer/accumulator-2"
 leaf fn 24 "vs.analyzer/make-vector"
 leaf fn 25 "inc"
 leaf fn 26 "if"
-leaf fn 27 "identical?"
+leaf fn 27 "int?"
 leaf fn 28 "vs.analyzer/accumulator-4"
-leaf fn 29 "int?"
+leaf fn 29 "identical?"
 leaf fn 30 "let"
 leaf fn 31 "*"
 leaf fn 32 "+"

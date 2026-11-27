@@ -3,6 +3,9 @@
 =
 form-count
 form-nth
+nil?
+not
+nth
 reader-symbol?
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
