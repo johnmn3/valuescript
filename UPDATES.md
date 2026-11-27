@@ -1343,3 +1343,13 @@ Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no l
 Running: nothing banked as running in bn.status.md after the widening.
 Next: the provenance machinery around the native scans. Not staffed ahead of TATWD.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+## UPDATE — 2026-11-26 21:01 ET — toby
+Moved: TATWD attribution first: lane CLOSED and standing by — baseline stands re-derived (combined pair byte-identical to the refused pair; in-land 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); minus-tally cross-check banked (tally ~0.04 of the ~0.12 standalone excess, not the carrier); D59 is the carrier (Perf-B) and its fix builds as CP28 through the landing lane; tatwd.status.md stale since 14:28 ET (~6.5 h). No landing in any lane since the 20:41 ET update — all tips verified unchanged with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b3203, main-perf f927ae97be, keyed-state 93dbd565bb, binary-finish 9211db4d61, transducers 4f9efaeb5a, transducers-rewrite 8b53f59323); grok mailbox unchanged at e70b51f6ebb, no new posts, no BLOCKER. No new coordinator reply since the 7:30 PM ET reply quoted at 19:41 ET. Local load1 0.81–1.30 this run.
+Running: nothing banked as running in any lane status file this run; CP28 (the D59 enqueue fix) builds with the landing lane.
+Next: stream 1 composes keyed-state step (4) like steps 1–3 (steps 1–3 package already with the landing lane, confirmed received 11:31 AM ET); the pair re-proof of record_bodies/fsm_scan on the CP pair is owed at landing; CP28 lands through the landing lane.
+Blocked: none named on the perf lanes; the c15 exhibits still trap at 1M — closure blocked outside the transducers lane on zh-sp integration (landing lane) and the agg/f6 literal-fn-body gap (stream 1); item 2 Long/class-for CP21-vintage conviction stands for stream 1.
+## Binary-native
+Moved: binary-finish unchanged at 9211db4d61 (ls-remote verified this run); no landing since the 08:41 update — the read-record offsets widening stands (parse 21,076 -> 12,085 ms median, check ~122 s -> ~113 s, bar (ii) at about 5.9x, still NOT MET). bn.status.md stale since 08:33 ET, about 12.5 hours.
+Running: nothing banked as running in bn.status.md after the widening.
+Next: the provenance machinery around the native scans. Not staffed ahead of TATWD.
+Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
