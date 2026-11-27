@@ -5,7 +5,7 @@
 //     node vs/term/test/browser_test.cjs
 //
 // It compiles vs/term/demo/repl.vs fresh (vs/bin/vs compile; PROGRAM=<file> runs a given build instead) and serves
-// it with the host's own serve.py, and answers the page's xterm.js requests from XTERM_DIR when given (the same
+// it with the host's own server (serve.vs), and answers the page's xterm.js requests from XTERM_DIR when given (the same
 // bytes the page's SRI pins; otherwise the CDN is fetched). Summary: BROWSER-TEST: checks=N pass=P fail=F.
 const { chromium } = require('playwright');
 const { spawn, spawnSync } = require('node:child_process');
@@ -20,8 +20,15 @@ if (!process.env.PROGRAM) {
 }
 console.log('program', prog, 'sha256', crypto.createHash('sha256').update(fs.readFileSync(prog)).digest('hex'));
 
+// the page host's server is the VS one (term/hosts/browser/serve.vs on the native launcher's host); serve.py is deleted
+const serveWasm = path.join(tmp, 'serve.wasm');
+{
+  const c = spawnSync(path.join(VS, 'bin', 'vs'), ['compile', path.join(VS, 'term', 'hosts', 'browser', 'serve.vs'), '-o', serveWasm], { encoding: 'utf8' });
+  if (c.status !== 0) { console.error(c.stdout + c.stderr); console.log('BROWSER-TEST: the page host did not compile'); process.exit(1); }
+}
 const port = 20000 + Math.floor(Math.random() * 20000);
-const server = spawn('python3', [path.join(VS, 'term', 'hosts', 'browser', 'serve.py'), prog, String(port)], { stdio: ['ignore', 'pipe', 'inherit'] });
+const aot = process.env.VS_AOT || path.join(VS, 'spike', 'chicory-selfhost', 'aot', 'out', 'vs-aot');
+const server = spawn(aot, ['--host', '--inherit-env', '--dir', '/::/', serveWasm, VS, prog, String(port)], { stdio: ['ignore', 'pipe', 'inherit'] });
 const screen = (page) => page.evaluate(() => { const b = term.buffer.active, out = [];
   for (let i = 0; i < b.length; i++) out.push(b.getLine(i).translateToString(true)); return out.join('\n').replace(/\n+$/, ''); });
 async function waitFor(page, s, ms = 10000) { const end = Date.now() + ms;
