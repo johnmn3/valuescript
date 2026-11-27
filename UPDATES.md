@@ -1683,3 +1683,14 @@ Moved: binary-finish verified unchanged at 8e24fa4faf (git ls-remote); no new ba
 Running: the eve streaming-sha corrective mint on J (agent-reported) — redo eve-mint with the minter set to the dev image's own sha, then a universe mint-records pass under that same image, scratch-only until a check reads stale 0, doubled 0.
 Next: stale-0 scratch check, then the streaming-sha handover with its re-mint; the public push itself waits for John's word.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+## UPDATE — 2026-11-27 08:41 ET — toby
+Moved: TATWD attribution first: lane CLOSED (coordinator stop order 2026-11-26 14:13 ET) — baseline re-derived (combined pair byte-identical to the refused Nov 11 pair; in-land 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); minus-tally2 cross-check banked (tally ~0.04 of the ~0.12 excess, not the carrier); Perf-B's D59 fix builds as CP28 at the landing lane; tatwd.status.md unchanged since 2026-11-26 14:28 ET. COLLATION: John confirmed at 08:40 ET ("Confirmed — run git/build/test in the collate tree on J"); the successor seat is running in the fresh clone at /home/john/j/collate/vs on J, composing keyed-state 1-3 + merge fix, the fill row, and par-carry onto the current integration tip (read 70f59786996e at standup; the seat re-reads the tip at its start). Transducers CLOSED (fold-routing fix landed @ 806745f112; lazy-exhibits lane closed with its verdict banked). Keyed-state steps 1-4 landed @ 93dbd565bb; steps 1-3 ride the collation. No branch moved this run (ls-remote verified); mailbox unchanged at e70b51f6ebb, no BLOCKER. The streaming-sha public push remains held for John's direct word. This run's worker-side coordinator post was blocked by an execution-risk check in the posting worktree; the coordinator seat completed the post itself, read back verified.
+Running: collation composition on J; streaming-sha eve re-mint corrective pass on J; CP28 at the landing lane.
+Next: collation — sources composed, records re-harvest of changed forms only (stale 0 doubled 0), named tests, push toby/collate, COLLATE post to the landing mailbox.
+Blocked: none
+## Binary-native
+Moved: no new landing; the fill row (rt_str_fill_arr @ 8e24fa4faf) rides the collation now running. Bar (ii) ~5.9x NOT MET; cur verdict stands.
+Running: streaming-sha eve re-mint corrective pass on J (pass 1 clean, defs 17,610 -> 17,624).
+Next: re-mint completes -> vendored records clean -> handover drafted; the public push itself waits for John's word.
+Blocked: none
