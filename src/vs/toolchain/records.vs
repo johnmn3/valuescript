@@ -212,16 +212,29 @@
                           (recur e (conj cuts [i e]))))))))
             (if first-cut [first-cut] []) provenance)))
 
+(defn- drop-first-byte
+  "parts with the first byte of the first non-empty part left out — record-digest's (subs out 1) over the
+   joined leaf, segment-wise (the joined bytes' first byte is the first non-empty part's first byte; all-empty
+   parts answer unchanged, the joined leaf's empty case)"
+  [parts]
+  (loop [i 0]
+    (cond (>= i (count parts)) parts
+          (= (count (nth parts i)) 0) (recur (+ i 1))
+          :else (assoc parts i (subs (nth parts i) 1)))))
+
 (defn record-digest
-  "sha256 of a `record` file's bytes with its provenance lines left out (the stamps' and seals' digest)"
+  "sha256 of a `record` file's bytes with its provenance lines left out (the stamps' and seals' digest): the
+   kept segments feed the digest directly (vs.toolchain.sha256/hex-of-segments) — no joined leaf is built"
   [raw]
   (let [cuts (provenance-cuts raw)]
     (if (empty? cuts)
       (sha raw)
       (let [cuts (b/sort-by-index (fn [x y] (< (first x) (first y))) cuts)
             [parts p] (reduce (fn [[parts p] [s e]] [(if (> s p) (conj parts (subs raw p s)) parts) (if (> e p) e p)]) [[] 0] cuts)]
-        (let [out (b/join-bytes (conj parts (subs raw p)))]
-          (sha (if (and (= (first (first cuts)) 0) (> (count out) 0)) (subs out 1) out)))))))
+        (let [parts (conj parts (subs raw p))]
+          (if (= (first (first cuts)) 0)
+            (h/hex-of-segments (drop-first-byte parts))
+            (h/hex-of-segments parts)))))))
 
 (defn- parse-minter
   "[primary cutoffs diverged] from a record's minter line, nil without one"
