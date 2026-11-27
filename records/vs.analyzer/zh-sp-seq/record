@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/zh-sp-seq
+source src/vs/analyzer.vs
+span sha256:0d91dcc5b1b05236d5b3580214ca0309bd13ac9988b42a723554c82ba63607aa 48
+module fn fn.wasm sha256:dd2672a7aeb4b25d62c62f6a8bd1d7c5c2525eca1e7d330f9ad9436e12955eda 456 kind=1
+leaf fn 0 "seq"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer/accumulator-2"
+leaf fn 4 "vs.analyzer/make-list"
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sym
+layout none
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

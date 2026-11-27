@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/zh-var-check
+source src/vs/analyzer.vs
+span sha256:d7c909e0b58f9ca3bc6eaf88b637a9d22305559d2308df85375cd34a91728c79 301
+module fn fn.wasm sha256:ac72a642db386294723e023e0c57345cc94f64503d75c2ced880103d337623eb 843 kind=1
+leaf fn 0 "identical?"
+leaf fn 1 "clojure.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "deref"
+leaf fn 4 "var"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "__zhcap"
+leaf fn 8 "str"
+leaf fn 9 "zhcap_c_"
+leaf fn 10 "vs.analyzer/accumulator-3"
+inline vs.analyzer/zh-cap-sym-name
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sym
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

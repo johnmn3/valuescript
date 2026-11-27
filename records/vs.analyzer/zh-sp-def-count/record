@@ -1,0 +1,45 @@
+vs-record 1
+name vs.analyzer/zh-sp-def-count
+source src/vs/analyzer.vs
+span sha256:8c5351e5dd926728b8d8bc972a035f4a16b911f97deef421ac62e4895947124b 689
+module fn fn.wasm sha256:6c28ce1f4f4801aeb4b23ab891cc8f8900e8200b8fa0813a8d396a7c2e943dba 1272 kind=1
+leaf fn 0 "s"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "c"
+leaf fn 3 "i"
+leaf fn 4 "node"
+leaf fn 5 "t"
+leaf fn 6 "defn"
+leaf fn 7 "vs.analyzer/zh-top"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "__zhsp-"
+leaf fn 11 "count"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/accumulator-1"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "loop"
+leaf fn 16 "vs.analyzer/accumulator-4"
+leaf fn 17 "let"
+leaf fn 18 "seq"
+leaf fn 19 "clojure.core"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "if"
+leaf fn 23 "rest"
+leaf fn 24 "do"
+leaf fn 25 "rel"
+leaf fn 26 "recur"
+leaf fn 27 "inc"
+leaf fn 28 "vs.analyzer/accumulator-3"
+inline vs.analyzer/zh-sp-h
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-relc
+inline vs.analyzer/zh-sp-rest
+inline vs.analyzer/zh-sp-seq
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sym
+layout none
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

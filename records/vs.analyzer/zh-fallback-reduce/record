@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/zh-fallback-reduce
+source src/vs/analyzer.vs
+span sha256:ca6be70b6c0b6018495d0eec0062f95c3cf1def98ea16a05f374a6550d9c009f 325
+module fn fn.wasm sha256:275e1c979236772cae5fbcfb35ac2072c9c784715d2a9c37c24281fc0cdacc4f 998 kind=1
+leaf fn 0 "js-nth"
+leaf fn 1 "deref"
+leaf fn 2 "clojure.core"
+leaf fn 3 "vs.reader-host/sym"
+leaf fn 4 "var"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "vs.analyzer/accumulator-4"
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-sym
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

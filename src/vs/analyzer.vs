@@ -8773,6 +8773,1030 @@
   (if (agg-emit-names-ok? (f1-locals0) ns)
     (form-nth (f6-direct-top form form ns) 0)
     form))
+;; ══ ZH — GOOSE OWNERSHIP: THE OWNED ACCUMULATOR UPDATED IN PLACE (zero-heap item 4, box 2026-11-24) ═══════════════════
+;; Goose (github.com/aardappel/goose; spec §1.2-1.3 "every dynamic value is owned by a variable", §4.3 results built at
+;; their destination) never copies a value its one owner grows: a push writes in place. VS's reading, inside THE TALLY
+;; (no arena, no new mechanism): a reduce / reduce-kv whose seed is an EMPTY collection literal owns its accumulator —
+;; (transient INIT) is a fresh copy nothing else can name — so when the step uses that accumulator LINEARLY the fold is
+;; rewritten to its transient twin, (persistent! (reduce F! (transient INIT) C)), and every update is the kernel's
+;; in-place write (hamt.vs node_assoc_mut, vec_transient.vs) instead of a path copy. LINEAR, read off the step's AST
+;; (zh-lin): every path returns the accumulator, updated by assoc / conj / dissoc / disj (their one-update arities) or
+;; update, through if / if-let / if-some / let / do / cond with a keyword last test, or as the seed of a nested reduce /
+;; reduce-kv whose own step is linear again; any other mention only READS it — the first argument of get / count / nth —
+;; and never inside a fn, a lazy or deferred body, a quote or a user macro (zh-capture-head?), and never after an update
+;; of the same expression. A named step is a unit defn (agg-defs: one arity, one body, not dynamic / macro / redef'd)
+;; copied once per root form as NAME__zh; its other callers keep the persistent one. No shape is matched: any step that
+;; passes the analysis is rewritten, any other is left as written. Runs after F5 and before F1 (auto-walk-analyze), so
+;; F1 fuses the rewritten fold like any other; ROW (rd-hook?) sees the source form first. VS_ZH=0 turns it off.
+(def zh-mode (atom 0))
+(defn zh-on? []
+  (let [m (deref zh-mode)]
+    (if (= m 0)
+      (let [b (not (= (System/getenv "VS_ZH") "0"))]
+        (reset! zh-mode (if b 2 1))
+        b)
+      (= m 2))))
+(def zh-helpers (atom nil))
+(def zh-n (atom 0))
+(def zh-top (atom nil))
+(def zh-caps-emitted (atom nil))
+(def zh-site-vars (atom nil))
+(defn zh-sym [nm] (vs.reader-host/sym nm "clojure.core"))
+(defn zh-l [acc] (make-list acc))
+(defn zh-onto [a f from]   ;; elements [from, end) of form f pushed onto the accumulator a
+  (let [n (form-count f)]
+    (loop [i from a a] (if (< i n) (recur (+ i 1) (reader-accum-push a (form-nth f i))) a))))
+(defn zh-is? [x a]
+  (if (reader-symbol? x) (if (nil? (reader-symbol-ns x)) (= (reader-symbol-name x) a) false) false))
+(defn zh-mentions? [x a]
+  (if (reader-symbol? x)
+    (zh-is? x a)
+    (if (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x))
+      (let [n (form-count x)]
+        (loop [i 0] (if (< i n) (if (zh-mentions? (form-nth x i) a) true (recur (+ i 1))) false)))
+      false)))
+(defn zh-kids-mention? [x from a]
+  (let [n (form-count x)]
+    (loop [i from] (if (< i n) (if (zh-mentions? (form-nth x i) a) true (recur (+ i 1))) false))))
+(defn zh-core? [x nm locals ns]
+  (if (form-list? x) (if (> (form-count x) 0) (f1-core-head? (form-nth x 0) nm locals ns) false) false))
+(defn zh-binds? [b a] (f1-local? (vs.macros/add-binding-locals b (f1-locals0)) a))
+(defn zh-empty-lit? [x] (if (or (form-map? x) (form-vector? x) (form-set? x)) (= (form-count x) 0) false))
+;; a form whose body may run later or keep a name past its own evaluation
+(defn zh-capture-head? [x ns]
+  (if (form-list? x)
+    (if (> (form-count x) 0)
+      (let [h (form-nth x 0)]
+        (if (reader-symbol? h)
+          (let [nm (reader-symbol-name h)]
+            (or (= nm "fn") (= nm "fn*") (= nm "letfn") (= nm "lazy-seq") (= nm "lazy-cat") (= nm "delay") (= nm "future")
+                (= nm "for") (= nm "reify") (= nm "proxy") (= nm "quote") (= nm "syntax-quote") (= nm "binding")
+                (= nm "bound-fn") (= nm "set!") (= nm "var") (= nm "deftype") (= nm "defrecord") (= nm "loop")
+                (= nm "loop*") (= nm "recur") (= nm "try")
+                (not (nil? (mx-macro-for-head h ns)))))
+          true))
+      false)
+    false))
+(declare zh-read-ok?)
+(defn zh-kids-read-ok? [x from a locals ns]
+  (let [n (form-count x)]
+    (loop [i from] (if (< i n) (if (zh-read-ok? (form-nth x i) a locals ns) (recur (+ i 1)) false) true))))
+;; x mentions the accumulator a only to read it: as the first argument of clojure.core's get / count / nth
+(defn zh-read-ok? [x a locals ns]
+  (cond
+    (not (zh-mentions? x a)) true
+    (reader-symbol? x) false
+    (if (or (zh-core? x "get" locals ns) (zh-core? x "count" locals ns) (zh-core? x "nth" locals ns))
+      (if (> (form-count x) 1) (zh-is? (form-nth x 1) a) false)
+      false)
+      (zh-kids-read-ok? x 2 a locals ns)
+    (zh-capture-head? x ns) false
+    :else (zh-kids-read-ok? x 0 a locals ns)))
+(declare zh-lin zh-step)
+(defn zh-push-helper! [h]
+  (let [cur (deref zh-helpers)]
+    (reset! zh-helpers (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) h)))))
+(defn zh-cap-sym-name [s]
+  (let [nm (reader-symbol-name s)]
+    (if (nil? (reader-symbol-ns s)) (str nm "__zhcap") (str "zhcap_c_" nm))))
+(defn zh-push-var! [s]
+  (let [cn (zh-cap-sym-name s)
+        cur (deref zh-site-vars)
+        has (if (nil? cur)
+              false
+              (loop [i 0] (if (< i (form-count cur)) (if (= (zh-cap-sym-name (form-nth cur i)) cn) true (recur (+ i 1))) false)))]
+    (if has
+      nil
+      (reset! zh-site-vars (make-vector (reader-accum-push (if (nil? cur) (reader-accum-new) (f1-acc-from cur 0 (form-count cur))) s))))))
+(defn zh-cap! [s ns]
+  (let [cn (zh-cap-sym-name s)
+        capname (str (vs.analyzer-scope/nsc-name ns) "/" cn)
+        seen (deref zh-caps-emitted)
+        has (if (nil? seen)
+              false
+              (loop [i 0] (if (< i (form-count seen)) (if (= (form-nth seen i) capname) true (recur (+ i 1))) false)))]
+    (if has
+      nil
+      (do (reset! zh-caps-emitted
+                  (make-vector (reader-accum-push (if (nil? seen) (reader-accum-new) (f1-acc-from seen 0 (form-count seen))) capname)))
+          (zh-push-helper! (zh-l (accumulator-3 (vs.reader-host/sym "def" nil)
+                                                (vs.reader-host/sym cn nil)
+                                                (zh-l (accumulator-2 (zh-sym "deref")
+                                                                     (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) s)))))))
+          nil))))
+(defn zh-var-check [s]
+  (zh-l (accumulator-3 (zh-sym "identical?")
+                       (zh-l (accumulator-2 (zh-sym "deref")
+                                            (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) s))))
+                       (vs.reader-host/sym (zh-cap-sym-name s) nil))))
+(defn zh-guard [vars fast fallback ns]
+  (let [n (form-count vars)]
+    (loop [i 0]
+      (if (< i n)
+        (do (zh-cap! (form-nth vars i) ns) (recur (+ i 1)))
+        nil))
+    (let [tst (loop [i (- n 2) t (zh-var-check (form-nth vars (- n 1)))]
+                (if (>= i 0)
+                  (recur (- i 1) (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) (zh-var-check (form-nth vars i)) t false)))
+                  t))]
+      (zh-l (accumulator-4 (vs.reader-host/sym "if" nil) tst fast fallback)))))
+(defn zh-fallback-reduce [f c2]
+  (let [s0 (form-nth f 1)
+        s1 (if (if (reader-symbol? s0) (nil? (reader-symbol-ns s0)) false)
+             (zh-l (accumulator-2 (zh-sym "deref") (zh-l (accumulator-2 (vs.reader-host/sym "var" nil) s0))))
+             s0)]
+    (zh-l (accumulator-4 (form-nth f 0) s1 (form-nth f 2) c2))))
+;; THE HOIST (the fnil-per-row cost): update's fn argument, when it is a call of a core fn builder (fnil partial comp
+;; complement constantly juxt every-pred some-fn) whose every argument is a literal or a core fn name, is built ONCE —
+;; a def of the root form, NAME__zh-f<k> — instead of once per step. Such a call builds the same pure fn each time; any
+;; other expression is evaluated where it stands, as written.
+(defn zh-const-arg? [x locals ns]
+  (if (reader-symbol? x)
+    (if (nil? (reader-symbol-ns x))
+      (if (or (f1-local? locals (reader-symbol-name x))
+              (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name x))))
+        false
+        (vs.analyzer-scope/nsc-core-referred? ns (reader-symbol-name x)))
+      false)
+    (not (or (form-list? x) (form-vector? x) (form-map? x) (form-set? x)))))
+(defn zh-hoist [f locals ns]
+  (let [top (deref zh-top)]
+    (if (if (nil? top) false (form-list? f))
+      (if (if (> (form-count f) 1)
+            (let [h (form-nth f 0)]
+              (if (if (reader-symbol? h) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" (reader-symbol-name h))) false)
+                false
+                (or (f1-core-head? h "fnil" locals ns) (f1-core-head? h "partial" locals ns) (f1-core-head? h "comp" locals ns)
+                    (f1-core-head? h "complement" locals ns) (f1-core-head? h "constantly" locals ns)
+                    (f1-core-head? h "juxt" locals ns) (f1-core-head? h "every-pred" locals ns) (f1-core-head? h "some-fn" locals ns))))
+            false)
+        (if (loop [i 1] (if (< i (form-count f)) (if (zh-const-arg? (form-nth f i) locals ns) (recur (+ i 1)) false) true))
+          (let [k (+ (deref zh-n) 1)
+                _ (reset! zh-n k)
+                hs (vs.reader-host/sym (str top "__zh-f" k) nil)]
+            (zh-push-var! (form-nth f 0))
+            (loop [i 1]
+              (if (< i (form-count f))
+                (let [a (form-nth f i)]
+                  (if (reader-symbol? a) (zh-push-var! a) nil)
+                  (recur (+ i 1)))
+                nil))
+            (zh-push-helper! (zh-l (accumulator-3 (vs.reader-host/sym "def" nil) hs f)))
+            hs)
+          f)
+        f)
+      f)))
+;; the in-place twin of x's update at its one-update arity, nil when x is no such call
+(defn zh-mut-of [x locals ns]
+  (let [n (form-count x)]
+    (cond (if (= n 4) (zh-core? x "assoc" locals ns) false) "assoc!"
+          (if (= n 3) (zh-core? x "conj" locals ns) false) "conj!"
+          (if (= n 3) (zh-core? x "dissoc" locals ns) false) "dissoc!"
+          (if (= n 3) (zh-core? x "disj" locals ns) false) "disj!"
+          :else nil)))
+;; the target's rewrite when the rest of x (from index 2) may run after it: reads only when the target is a itself
+;; (they run before the update), no mention at all when the target updates (they would read the updated value)
+(defn zh-target [x a locals ns]
+  (let [t (form-nth x 1)
+        t2 (zh-lin t a locals ns)]
+    (if (nil? t2)
+      nil
+      (if (if (zh-is? t a) (zh-kids-read-ok? x 2 a locals ns) (not (zh-kids-mention? x 2 a))) t2 nil))))
+(defn zh-lin-mut [x m a locals ns]
+  (let [t2 (zh-target x a locals ns)]
+    (if (nil? t2) nil (zh-l (zh-onto (accumulator-2 (zh-sym m) t2) x 2)))))
+;; (update T k f args…) → (let [t T! k' k] (assoc! t k' (f (get t k') args…))) — update's own order of evaluation
+(defn zh-lin-update [x a locals ns]
+  (let [t2 (zh-target x a locals ns)]
+    (if (nil? t2)
+      nil
+      (let [k (+ (deref zh-n) 1)
+            _ (reset! zh-n k)
+            ts (vs.reader-host/sym (str "zh__t" k) nil)
+            ks (vs.reader-host/sym (str "zh__k" k) nil)
+            call (zh-l (zh-onto (accumulator-2 (zh-hoist (form-nth x 3) locals ns) (zh-l (accumulator-3 (zh-sym "get") ts ks))) x 4))]
+        (zh-l (accumulator-3 (zh-sym "let") (make-vector (accumulator-4 ts t2 ks (form-nth x 2)))
+                             (zh-l (accumulator-4 (zh-sym "assoc!") ts ks call))))))))
+;; (assoc-in T [k ks…] v) / (update-in T [k ks…] f args…) — clojure.core's own definitions, the outer level in place:
+;; (let [t T! k' k] (assoc! t k' INNER)), INNER (assoc-in (get t k') [ks…] v) / (update-in (get t k') [ks…] f args…),
+;; or with one key v / (f (get t k') args…). The inner levels are not owned and stay persistent
+(defn zh-lin-in [x a upd locals ns]
+  (let [p (form-nth x 2)]
+    (if (if (form-vector? p) (> (form-count p) 0) false)
+      (let [t2 (zh-target x a locals ns)]
+        (if (nil? t2)
+          nil
+          (let [k (+ (deref zh-n) 1)
+                _ (reset! zh-n k)
+                ts (vs.reader-host/sym (str "zh__t" k) nil)
+                ks (vs.reader-host/sym (str "zh__k" k) nil)
+                cur (zh-l (accumulator-3 (zh-sym "get") ts ks))
+                inner (if (= (form-count p) 1)
+                        (if upd (zh-l (zh-onto (accumulator-2 (zh-hoist (form-nth x 3) locals ns) cur) x 4)) (form-nth x 3))
+                        (zh-l (zh-onto (accumulator-3 (zh-sym (if upd "update-in" "assoc-in")) cur
+                                                      (make-vector (zh-onto (reader-accum-new) p 1)))
+                                       x 3)))]
+            (zh-l (accumulator-3 (zh-sym "let") (make-vector (accumulator-4 ts t2 ks (form-nth p 0)))
+                                 (zh-l (accumulator-4 (zh-sym "assoc!") ts ks inner)))))))
+      nil)))
+;; body forms [from, end) of x: every one but the last a read, the last linear — the accumulator onto acc, nil when not
+(defn zh-lin-body [acc x from a locals ns]
+  (let [n (form-count x)]
+    (if (< from n)
+      (loop [i from acc acc]
+        (if (< i (- n 1))
+          (if (zh-read-ok? (form-nth x i) a locals ns) (recur (+ i 1) (reader-accum-push acc (form-nth x i))) nil)
+          (let [l (zh-lin (form-nth x i) a locals ns)] (if (nil? l) nil (reader-accum-push acc l)))))
+      nil)))
+(defn zh-lin-if [x a locals ns]
+  (if (if (= (form-count x) 4) (zh-read-ok? (form-nth x 1) a locals ns) false)
+    (let [b1 (zh-lin (form-nth x 2) a locals ns)
+          b2 (if (nil? b1) nil (zh-lin (form-nth x 3) a locals ns))]
+      (if (nil? b2) nil (zh-l (accumulator-4 (form-nth x 0) (form-nth x 1) b1 b2))))
+    nil))
+(defn zh-lin-iflet [x a locals ns]
+  (let [bv (if (= (form-count x) 4) (form-nth x 1) nil)]
+    (if (if (nil? bv) false (if (form-vector? bv) (= (form-count bv) 2) false))
+      (if (if (zh-binds? (form-nth bv 0) a) false (zh-read-ok? (form-nth bv 1) a locals ns))
+        (let [b1 (zh-lin (form-nth x 2) a (vs.macros/add-binding-locals (form-nth bv 0) locals) ns)
+              b2 (if (nil? b1) nil (zh-lin (form-nth x 3) a locals ns))]
+          (if (nil? b2) nil (zh-l (accumulator-4 (form-nth x 0) bv b1 b2))))
+        nil)
+      nil)))
+;; let: an init binding the accumulator's own name may update it (the new value is the one owned from there on); any
+;; other init only reads it and binds no name of it
+(defn zh-lin-let [x a locals ns]
+  (let [bv (if (> (form-count x) 2) (form-nth x 1) nil)]
+    (if (if (nil? bv) false (form-vector? bv))
+      (let [nb (form-count bv)]
+        (loop [i 0 out (reader-accum-new) l locals]
+          (if (< (+ i 1) nb)
+            (let [b (form-nth bv i)
+                  init (form-nth bv (+ i 1))]
+              (if (zh-is? b a)
+                (let [i2 (zh-lin init a l ns)]
+                  (if (nil? i2) nil (recur (+ i 2) (reader-accum-push (reader-accum-push out b) i2) l)))
+                (if (if (zh-binds? b a) false (zh-read-ok? init a l ns))
+                  (recur (+ i 2) (reader-accum-push (reader-accum-push out b) init) (vs.macros/add-binding-locals b l))
+                  nil)))
+            (if (= i nb)
+              (let [acc (zh-lin-body (accumulator-2 (form-nth x 0) (make-vector out)) x 2 a l ns)]
+                (if (nil? acc) nil (zh-l acc)))
+              nil))))
+      nil)))
+(defn zh-lin-cond [x a locals ns]
+  (let [n (form-count x)]
+    (if (if (> n 2) (if (= 0 (bit-and (- n 1) 1)) (reader-keyword? (form-nth x (- n 2))) false) false)
+      (loop [i 1 acc (accumulator-1 (form-nth x 0))]
+        (if (< i n)
+          (if (zh-read-ok? (form-nth x i) a locals ns)
+            (let [v (zh-lin (form-nth x (+ i 1)) a locals ns)]
+              (if (nil? v) nil (recur (+ i 2) (reader-accum-push (reader-accum-push acc (form-nth x i)) v))))
+            nil)
+          (zh-l acc)))
+      nil)))
+;; a nested (reduce G T C) / (reduce-kv G T C) seeded by the accumulator: G linear in its own, C never names it
+(defn zh-lin-reduce [x a kv locals ns]
+  (if (= (form-count x) 4)
+    (let [g (form-nth x 1)
+          c (form-nth x 3)
+          t2 (if (or (zh-mentions? g a) (zh-mentions? c a)) nil (zh-lin (form-nth x 2) a locals ns))]
+      (if (nil? t2)
+        nil
+        (let [g2 (zh-step g (if kv 3 2) locals ns)]
+          (if (nil? g2) nil (zh-l (accumulator-4 (form-nth x 0) g2 t2 c))))))
+    nil))
+;; x, an expression the accumulator a flows out of, with every update in place; nil when x is not linear in a
+(defn zh-lin [x a locals ns]
+  (cond
+    (zh-is? x a) x
+    (not (form-list? x)) nil
+    (< (form-count x) 2) nil
+    :else
+      (let [m (zh-mut-of x locals ns)]
+        (cond
+          (not (nil? m)) (zh-lin-mut x m a locals ns)
+          (if (> (form-count x) 3) (zh-core? x "update" locals ns) false) (zh-lin-update x a locals ns)
+          (if (= (form-count x) 4) (zh-core? x "assoc-in" locals ns) false) (zh-lin-in x a false locals ns)
+          (if (> (form-count x) 3) (zh-core? x "update-in" locals ns) false) (zh-lin-in x a true locals ns)
+          (zh-core? x "if" locals ns) (zh-lin-if x a locals ns)
+          (or (zh-core? x "if-let" locals ns) (zh-core? x "if-some" locals ns)) (zh-lin-iflet x a locals ns)
+          (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns)) (zh-lin-let x a locals ns)
+          (zh-core? x "do" locals ns) (let [acc (zh-lin-body (accumulator-1 (form-nth x 0)) x 1 a locals ns)]
+                                        (if (nil? acc) nil (zh-l acc)))
+          (zh-core? x "cond" locals ns) (zh-lin-cond x a locals ns)
+          (zh-core? x "reduce" locals ns) (zh-lin-reduce x a false locals ns)
+          (zh-core? x "reduce-kv" locals ns) (zh-lin-reduce x a true locals ns)
+          :else nil))))
+;; params p of arity n whose first is a plain name no other param binds: that name, else nil
+(defn zh-acc-param [ps n]
+  (if (if (form-vector? ps) (= (form-count ps) n) false)
+    (let [p (form-nth ps 0)]
+      (if (if (reader-symbol? p) (nil? (reader-symbol-ns p)) false)
+        (let [nm (reader-symbol-name p)]
+          (if (= nm "&")
+            nil
+            (if (loop [i 1] (if (< i n) (if (or (zh-is? (form-nth ps i) "&") (zh-binds? (form-nth ps i) nm)) false (recur (+ i 1))) true))
+              nm
+              nil)))
+        nil))
+    nil))
+(defn zh-helper-has? [nm]
+  (let [hs (deref zh-helpers)]
+    (if (nil? hs)
+      false
+      (loop [i 0] (if (< i (form-count hs)) (if (= (str (form-nth (form-nth hs i) 1)) nm) true (recur (+ i 1))) false)))))
+;; the step g of arity n (2 reduce, 3 reduce-kv) with its accumulator updated in place, nil when it is not linear: a fn
+;; literal rewritten where it stands, or a bare unit defn copied as NAME__zh
+(defn zh-step [g n locals ns]
+  (cond
+    (f1-fn-literal? g locals ns)
+      (let [named (if (> (form-count g) 2) (reader-symbol? (form-nth g 1)) false)
+            pi (if named 2 1)
+            ps (form-nth g pi)
+            a (zh-acc-param ps n)]
+        (if (if (nil? a) true (if named (zh-mentions? g (reader-symbol-name (form-nth g 1))) false))
+          nil
+          (let [acc (zh-lin-body (f1-acc-from g 0 (+ pi 1)) g (+ pi 1) a (vs.macros/add-binding-locals ps locals) ns)]
+            (if (nil? acc) nil (zh-l acc)))))
+    (if (reader-symbol? g) (nil? (reader-symbol-ns g)) false)
+      (let [nm (reader-symbol-name g)
+            d (deref agg-defs)
+            e (if (or (nil? d) (f1-local? locals nm) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)))
+                nil
+                (f6-direct-def-ent d (str (vs.analyzer-scope/nsc-name ns) "/" nm)))
+            parts (if (nil? e)
+                    nil
+                    (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                            (f6-direct-flag? (form-nth e 2) :twice-defined))
+                      nil
+                      (f6-row-defn-parts (form-nth e 1))))
+            ps (if (nil? parts) nil (form-nth parts 0))
+            a (if (nil? ps) nil (zh-acc-param ps n))
+            body (if (nil? a) nil (zh-lin (form-nth parts 1) a (vs.macros/add-binding-locals ps (f1-locals0)) ns))]
+        (if (nil? body)
+          nil
+          (let [hn (str nm "__zh")
+                hs (vs.reader-host/sym hn nil)]
+            (zh-push-var! g)
+            (if (zh-helper-has? hn)
+              hs
+              (let [hdef (zh-l (accumulator-4 (vs.reader-host/sym "defn" nil) hs ps body))]
+                (zh-push-helper! hdef)
+                (agg-note-def! hdef ns)
+                (f1-note-def! hdef ns)
+                hs)))))
+    :else nil))
+;; half of an even n, counted (compiler code calls no core quot)
+(defn zh-half [n] (loop [i 0 h 0] (if (< i n) (recur (+ i 2) (+ h 1)) h)))
+;; ── THE OWNED LOOP ACCUMULATOR: (loop [… a INIT …] body), INIT an empty collection literal, is the same ownership as
+;; a fold's seed. Every tail of the body (through if / if-let / if-some / let / do / cond with a keyword last test) is
+;; either (recur … A …) — A, a's position, linear in a (zh-lin), the arguments before it only reading a, the ones after it
+;; never naming it (they would read the updated value) — or an EXIT, which holds no recur and gets a persistent value:
+;; a itself → (persistent! a); an exit naming a → (let [a (persistent! a)] exit); any other exit as written. Any other
+;; mention only reads a. The binding becomes a (transient INIT); a loop whose tails do not all qualify is left as written.
+(declare zh-tail)
+(defn zh-exit [x a]
+  (cond
+    (zh-mentions? x "recur") nil
+    (zh-is? x a) (zh-l (accumulator-2 (zh-sym "persistent!") x))
+    (not (zh-mentions? x a)) x
+    :else (zh-l (accumulator-3 (zh-sym "let")
+                               (make-vector (accumulator-2 (vs.reader-host/sym a nil)
+                                                           (zh-l (accumulator-2 (zh-sym "persistent!") (vs.reader-host/sym a nil)))))
+                               x))))
+;; (recur arg…) of a loop of nb bindings, a at position j
+(defn zh-recur [x a j nb locals ns]
+  (if (= (form-count x) (+ nb 1))
+    (loop [i 0 acc (accumulator-1 (form-nth x 0))]
+      (if (< i nb)
+        (let [y (form-nth x (+ i 1))
+              y2 (cond (= i j) (zh-lin y a locals ns)
+                       (< i j) (if (zh-read-ok? y a locals ns) y nil)
+                       :else (if (zh-mentions? y a) nil y))]
+          (if (nil? y2) nil (recur (+ i 1) (reader-accum-push acc y2))))
+        (zh-l acc)))
+    nil))
+;; body forms [from, end) of x: reads, then the tail
+(defn zh-tail-body [acc x from a j nb locals ns]
+  (let [n (form-count x)]
+    (if (< from n)
+      (loop [i from acc acc]
+        (if (< i (- n 1))
+          (if (zh-read-ok? (form-nth x i) a locals ns) (recur (+ i 1) (reader-accum-push acc (form-nth x i))) nil)
+          (let [l (zh-tail (form-nth x i) a j nb locals ns)] (if (nil? l) nil (reader-accum-push acc l)))))
+      nil)))
+(defn zh-tail-if [x a j nb locals ns]
+  (if (if (= (form-count x) 4) (zh-read-ok? (form-nth x 1) a locals ns) false)
+    (let [b1 (zh-tail (form-nth x 2) a j nb locals ns)
+          b2 (if (nil? b1) nil (zh-tail (form-nth x 3) a j nb locals ns))]
+      (if (nil? b2) nil (zh-l (accumulator-4 (form-nth x 0) (form-nth x 1) b1 b2))))
+    nil))
+(defn zh-tail-iflet [x a j nb locals ns]
+  (let [bv (if (= (form-count x) 4) (form-nth x 1) nil)]
+    (if (if (nil? bv) false (if (form-vector? bv) (= (form-count bv) 2) false))
+      (if (if (zh-binds? (form-nth bv 0) a) false (zh-read-ok? (form-nth bv 1) a locals ns))
+        (let [b1 (zh-tail (form-nth x 2) a j nb (vs.macros/add-binding-locals (form-nth bv 0) locals) ns)
+              b2 (if (nil? b1) nil (zh-tail (form-nth x 3) a j nb locals ns))]
+          (if (nil? b2) nil (zh-l (accumulator-4 (form-nth x 0) bv b1 b2))))
+        nil)
+      nil)))
+(defn zh-tail-let [x a j nb locals ns]
+  (let [bv (if (> (form-count x) 2) (form-nth x 1) nil)]
+    (if (if (nil? bv) false (form-vector? bv))
+      (let [nv (form-count bv)]
+        (loop [i 0 l locals]
+          (if (< (+ i 1) nv)
+            (if (if (zh-binds? (form-nth bv i) a) false (zh-read-ok? (form-nth bv (+ i 1)) a l ns))
+              (recur (+ i 2) (vs.macros/add-binding-locals (form-nth bv i) l))
+              nil)
+            (if (= i nv)
+              (let [acc (zh-tail-body (accumulator-2 (form-nth x 0) bv) x 2 a j nb l ns)] (if (nil? acc) nil (zh-l acc)))
+              nil))))
+      nil)))
+(defn zh-tail-cond [x a j nb locals ns]
+  (let [n (form-count x)]
+    (if (if (> n 2) (if (= 0 (bit-and (- n 1) 1)) (reader-keyword? (form-nth x (- n 2))) false) false)
+      (loop [i 1 acc (accumulator-1 (form-nth x 0))]
+        (if (< i n)
+          (if (zh-read-ok? (form-nth x i) a locals ns)
+            (let [v (zh-tail (form-nth x (+ i 1)) a j nb locals ns)]
+              (if (nil? v) nil (recur (+ i 2) (reader-accum-push (reader-accum-push acc (form-nth x i)) v))))
+            nil)
+          (zh-l acc)))
+      nil)))
+(defn zh-tail [x a j nb locals ns]
+  (cond
+    (if (form-list? x) (if (> (form-count x) 0) (zh-is? (form-nth x 0) "recur") false) false) (zh-recur x a j nb locals ns)
+    (zh-core? x "if" locals ns) (zh-tail-if x a j nb locals ns)
+    (or (zh-core? x "if-let" locals ns) (zh-core? x "if-some" locals ns)) (zh-tail-iflet x a j nb locals ns)
+    (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns)) (zh-tail-let x a j nb locals ns)
+    (zh-core? x "do" locals ns) (let [acc (zh-tail-body (accumulator-1 (form-nth x 0)) x 1 a j nb locals ns)]
+                                  (if (nil? acc) nil (zh-l acc)))
+    (zh-core? x "cond" locals ns) (zh-tail-cond x a j nb locals ns)
+    :else (zh-exit x a)))
+;; the loop f with its first owned accumulator in place, nil when it has none that qualifies
+(defn zh-loop-site [f locals ns]
+  (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)]
+    (if (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
+      (let [nv (form-count bv)
+            nb (zh-half nv)
+            l2 (vs.macros/add-binding-locals bv locals)]
+        (loop [p 0]
+          (if (< p nv)
+            (let [b (form-nth bv p)
+                  a (if (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false) (reader-symbol-name b) nil)
+                  ok (if (nil? a)
+                       false
+                       (if (zh-empty-lit? (form-nth bv (+ p 1)))
+                         (loop [q 0]
+                           (if (< q nv)
+                             (if (if (= q p) false (zh-binds? (form-nth bv q) a))
+                               false
+                               (if (if (> q p) (not (zh-read-ok? (form-nth bv (+ q 1)) a locals ns)) false) false (recur (+ q 2))))
+                             true))
+                         false))
+                  prev-vars (deref zh-site-vars)
+                  _ (if ok (reset! zh-site-vars nil) nil)
+                  body (if ok (zh-tail-body (reader-accum-new) f 2 a (zh-half p) nb l2 ns) nil)
+                  svars (if ok (deref zh-site-vars) nil)
+                  _ (if ok (reset! zh-site-vars prev-vars) nil)]
+              (if (nil? body)
+                (recur (+ p 2))
+                (let [nbv (loop [q 0 acc (reader-accum-new)]
+                            (if (< q nv)
+                              (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                                                (if (= q p) (zh-l (accumulator-2 (zh-sym "transient") (form-nth bv (+ q 1))))
+                                                                    (form-nth bv (+ q 1)))))
+                              (make-vector acc)))
+                      fast (zh-l (zh-onto (accumulator-2 (form-nth f 0) nbv) (zh-l body) 0))]
+                  (if (nil? svars) fast (zh-guard svars fast f ns)))))
+            nil)))
+      nil)))
+(declare zh-walk)
+(defn zh-walk-kids [f locals ns]   ;; f's kids walked, as an accumulator; nil when none changed
+  (let [n (form-count f)]
+    (loop [i 0 a (reader-accum-new) ch false]
+      (if (< i n)
+        (let [x (form-nth f i)
+              w (zh-walk x locals ns)]
+          (recur (+ i 1) (reader-accum-push a (if (nil? w) x w)) (if (nil? w) ch true)))
+        (if ch a nil)))))
+;; (reduce F INIT C) / (reduce-kv F INIT C), INIT an empty collection literal and F linear in its accumulator:
+;; (persistent! (reduce F! (transient INIT) C)), C walked; nil otherwise
+(defn zh-site [f locals ns]
+  (if (= (form-count f) 4)
+    (let [h (form-nth f 0)
+          kv (f1-core-head? h "reduce-kv" locals ns)]
+      (if (if (or kv (f1-core-head? h "reduce" locals ns)) (zh-empty-lit? (form-nth f 2)) false)
+        (let [prev-vars (deref zh-site-vars)
+              _ (reset! zh-site-vars nil)
+              g (zh-step (form-nth f 1) (if kv 3 2) locals ns)
+              svars (deref zh-site-vars)
+              _ (reset! zh-site-vars prev-vars)]
+          (if (nil? g)
+            nil
+            (let [c (form-nth f 3)
+                  cw (zh-walk c locals ns)
+                  c2 (if (nil? cw) c cw)
+                  fast (zh-l (accumulator-2 (zh-sym "persistent!")
+                                            (zh-l (accumulator-4 h g (zh-l (accumulator-2 (zh-sym "transient") (form-nth f 2)))
+                                                                 c2))))]
+              (if (nil? svars)
+                fast
+                (zh-guard svars fast (zh-fallback-reduce f c2) ns)))))
+        nil))
+    nil))
+;; ── THE LAZY SPINE (zh-sp): the linearity treatment on a singly-consumed lazy pipeline. Where a terminal walk
+;; (reduce / reduce with no init / count / last) consumes a pipeline whose every layer and whose source are
+;; provably fresh (zh-sp-fresh?), the walk and each pipeline layer are rewritten to releasing variants
+;; (TOP__zhsp-*): a layer, having extracted an element and the rest from the seq it was handed, drops that seq's
+;; realized state — one committed write, (reset! (vs.core/frame-slot-offset s 2) nil), on the carrier's own
+;; atom — so the tally frees the passed web as consumption advances instead of holding the whole realized
+;; prefix to the end of the walk. A passed carrier is never forced again on a linear path, so the tombstone is
+;; unobservable; values already extracted survive by their own counted stores. The site is guarded like every
+;; zh site: a with-redefs rebind of any combinator, terminal or source-producer var routes to the form as
+;; written. Anything not provably fresh — a bare symbol, a local head, an alias-returning call, a pipeline over
+;; an unproven source — is left as written. Design + hand-written proof: specs/fold-fix/zeroheap/PROGRESS-zh.md
+;; (the lazy-spine section).
+(defn zh-sp-u [n] (vs.reader-host/sym n nil))
+(defn zh-sp-vsq [n] (vs.reader-host/sym n "vs.core"))
+(defn zh-sp-h [kind] (vs.reader-host/sym (str (deref zh-top) "__zhsp-" kind) nil))
+;; the combinator heads the releasing pipeline rewrites, and each one's kind; interleave / concat are the
+;; multi-source heads, every other combinator's source is its last argument
+(defn zh-sp-comb [hn]
+  (cond (= hn "take") "take" (= hn "take-while") "take-while" (= hn "drop") "drop"
+        (= hn "filter") "filter" (= hn "map") "map" (= hn "mapcat") "mc"
+        (= hn "partition") "part" (= hn "interleave") "interleave" (= hn "concat") "concat"
+        (= hn "distinct") "distinct" :else nil))
+(defn zh-sp-comb-multi? [hn] (or (= hn "interleave") (= hn "concat")))
+;; heads whose call, as written, still yields a fresh chain (freshness of a source only; never rewritten)
+(defn zh-sp-fresh-comb? [hn]
+  (or (not (nil? (zh-sp-comb hn))) (= hn "map-indexed") (= hn "keep") (= hn "keep-indexed")
+      (= hn "reductions") (= hn "take-nth") (= hn "drop-while")))
+(defn zh-sp-ctor? [hn]
+  (or (= hn "iterate") (= hn "range") (= hn "cycle") (= hn "repeat") (= hn "repeatedly")
+      (= hn "list") (= hn "vec") (= hn "vector")))
+(declare zh-sp-fresh?)
+;; the defn a call names is a fresh-chain producer when it is a plain single-arity defn (not dynamic / macro /
+;; twice-defined / redef-marked), called in its own arity, whose one body form is a fresh chain; a recursive
+;; call to the same defn inside that body is fresh by the same induction
+(defn zh-sp-fresh-defn? [h x locals ns depth]
+  (let [nm (reader-symbol-name h)
+        qn (reader-symbol-ns h)
+        d (deref agg-defs)
+        e (if (or (nil? d) (f1-local? locals nm) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-redef/" nm)))
+            nil
+            (f6-direct-def-ent d (if (nil? qn) (str (vs.analyzer-scope/nsc-name ns) "/" nm) (str qn "/" nm))))
+        parts (if (nil? e)
+                nil
+                (if (or (f6-direct-flag? (form-nth e 2) :dynamic) (f6-direct-flag? (form-nth e 2) :macro)
+                        (f6-direct-flag? (form-nth e 2) :twice-defined))
+                  nil
+                  (f6-row-defn-parts (form-nth e 1))))
+        ps (if (nil? parts) nil (form-nth parts 0))]
+    (if (if (nil? ps) true (not (= (form-count x) (+ (form-count ps) 1))))
+      false
+      (zh-sp-fresh? (form-nth parts 1) (vs.macros/add-binding-locals ps (f1-locals0)) ns (+ depth 1) nm))))
+;; a form's value is a fresh seq chain — created by the expression itself, its cells existing only because a
+;; consumer forces them — when it is a literal, a core constructor call, a (lazy-seq …) or (cons …) with a
+;; fresh tail, a combinator call whose sources are all fresh, or a call to a fresh-chain defn. A bare symbol is
+;; never fresh: the value it names may be read again elsewhere. A local head is never fresh either.
+(defn zh-sp-fresh? [x locals ns depth self]
+  (cond (> depth 4) false
+        (not (form-list? x)) (not (reader-symbol? x))
+        :else
+        (let [h (form-nth x 0)
+              hn (if (reader-symbol? h) (reader-symbol-name h) nil)
+              n (form-count x)]
+          (cond (nil? hn) false
+                (f1-local? locals hn) false
+                (= hn "lazy-seq") (if (= n 2) (zh-sp-fresh? (form-nth x 1) locals ns (+ depth 1) self) false)
+                (= hn "cons") (if (= n 3) (zh-sp-fresh? (form-nth x 2) locals ns (+ depth 1) self) false)
+                (zh-sp-ctor? hn) (f1-core-head? h hn locals ns)
+                (zh-sp-fresh-comb? hn)
+                  (if (f1-core-head? h hn locals ns)
+                    (if (zh-sp-comb-multi? hn)
+                      (loop [i 1] (if (< i n) (if (zh-sp-fresh? (form-nth x i) locals ns (+ depth 1) self) (recur (+ i 1)) false) true))
+                      (zh-sp-fresh? (form-nth x (dec n)) locals ns (+ depth 1) self))
+                    false)
+                (reader-symbol? h)
+                  (if (= hn self) true (zh-sp-fresh-defn? h x locals ns depth))
+                :else false))))
+;; ── the releasing variants, emitted as TOP__zhsp-* defns beside the root form that holds a spine site ──
+(defn zh-sp-l1 [a] (zh-l (accumulator-1 a)))
+(defn zh-sp-l2 [a b] (zh-l (accumulator-2 a b)))
+(defn zh-sp-l3 [a b c] (zh-l (accumulator-3 a b c)))
+(defn zh-sp-l4 [a b c d] (zh-l (accumulator-4 a b c d)))
+(defn zh-sp-l5 [a b c d e] (zh-l (reader-accum-push (accumulator-4 a b c d) e)))
+(defn zh-sp-l6 [a b c d e f] (zh-l (reader-accum-push (reader-accum-push (accumulator-4 a b c d) e) f)))
+(defn zh-sp-seq [s] (zh-sp-l2 (zh-sym "seq") s))
+(defn zh-sp-relc [s] (zh-sp-l2 (zh-sp-h "rel") s))
+(defn zh-sp-first [c] (zh-sp-l2 (zh-sym "first") c))
+(defn zh-sp-rest [c] (zh-sp-l2 (zh-sym "rest") c))
+(defn zh-sp-cons [v t] (zh-sp-l3 (zh-sym "cons") v t))
+(defn zh-sp-lazy [b] (zh-sp-l2 (zh-sp-u "lazy-seq") b))
+(defn zh-sp-def-rel []
+  (let [lz (zh-sp-u "lz")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "rel") (make-vector (accumulator-1 lz))
+              (zh-sp-l3 (zh-sp-u "when") (zh-sp-l2 (zh-sp-vsq "lazy-seq?") lz)
+                        (zh-sp-l3 (zh-sym "reset!") (zh-sp-l3 (zh-sp-vsq "frame-slot-offset") lz 2) nil)))))
+(defn zh-sp-def-take []
+  (let [n (zh-sp-u "n") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "take") (make-vector (accumulator-2 n s))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "when") (zh-sp-l2 (zh-sym "pos?") n)
+          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+            (zh-sp-l3 (zh-sp-u "when") c
+              (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                          (zh-sp-cons v (zh-sp-l3 (zh-sp-h "take") (zh-sp-l2 (zh-sym "dec") n) t)))))))))))
+(defn zh-sp-def-take-while []
+  (let [p (zh-sp-u "p") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "take-while") (make-vector (accumulator-2 p s))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+          (zh-sp-l3 (zh-sp-u "when") c
+            (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+              (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                        (zh-sp-l3 (zh-sp-u "when") (zh-sp-l2 p v)
+                                  (zh-sp-cons v (zh-sp-l3 (zh-sp-h "take-while") p t)))))))))))
+(defn zh-sp-def-drop []
+  (let [n (zh-sp-u "n") s (zh-sp-u "s") c (zh-sp-u "c") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "drop") (make-vector (accumulator-2 n s))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 n n s s))
+          (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "pos?") n)
+                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                              (zh-sp-l4 (zh-sp-u "if") c
+                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 t (zh-sp-rest c)))
+                                                  (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                                            (zh-sp-l3 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "dec") n) t)))
+                                        nil))
+                    s))))))
+(defn zh-sp-def-filter []
+  (let [p (zh-sp-u "p") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "filter") (make-vector (accumulator-2 p s))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-2 s s))
+          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+            (zh-sp-l4 (zh-sp-u "if") c
+                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                          (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 p v)
+                                                    (zh-sp-cons v (zh-sp-l3 (zh-sp-h "filter") p t))
+                                                    (zh-sp-l2 (zh-sp-u "recur") t))))
+                      nil)))))))
+(defn zh-sp-def-map []
+  (let [f (zh-sp-u "f") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "map") (make-vector (accumulator-2 f s))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+          (zh-sp-l3 (zh-sp-u "when") c
+            (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+              (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                        (zh-sp-cons (zh-sp-l2 f v) (zh-sp-l3 (zh-sp-h "map") f t))))))))))
+;; mapcat is one self-recursive helper, not two: a defn inside the splice may only reference names defined
+;; before it (and itself), so mutually recursive helper pairs cannot be emitted — the state (outer seq, inner
+;; raw value) rides the loop instead; (seq inner) on nil is nil, so a nil inner means "step the outer"
+(defn zh-sp-def-mc []
+  (let [f (zh-sp-u "f") s (zh-sp-u "s") inner (zh-sp-u "inner") c (zh-sp-u "c") v (zh-sp-u "v")
+        w (zh-sp-u "w") x (zh-sp-u "x") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "mc") (make-vector (accumulator-3 f s inner))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 s s inner inner))
+          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq inner)))
+            (zh-sp-l4 (zh-sp-u "if") c
+                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) w (zh-sp-rest c)))
+                                (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc inner)
+                                          (zh-sp-cons v (zh-sp-l4 (zh-sp-h "mc") f s w))))
+                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                                (zh-sp-l4 (zh-sp-u "if") c
+                                          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 x (zh-sp-first c) t (zh-sp-rest c)))
+                                                    (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                                              (zh-sp-l3 (zh-sp-u "recur") t (zh-sp-l2 f x))))
+                                          nil)))))))))
+(defn zh-sp-def-part []
+  (let [n (zh-sp-u "n") st (zh-sp-u "st") skip (zh-sp-u "skip") buf (zh-sp-u "buf") s (zh-sp-u "s")
+        c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "part")
+              (make-vector (reader-accum-push (accumulator-4 n st skip buf) s))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "loop")
+                  (make-vector (reader-accum-push (reader-accum-push (accumulator-4 skip skip buf buf) s) s))
+          (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "pos?") skip)
+                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                              (zh-sp-l4 (zh-sp-u "if") c
+                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 t (zh-sp-rest c)))
+                                                  (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                                            (zh-sp-l4 (zh-sp-u "recur") (zh-sp-l2 (zh-sym "dec") skip) buf t)))
+                                        nil))
+                    (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<=") n (zh-sp-l2 (zh-sym "count") buf))
+                              (zh-sp-cons (zh-sp-l3 (zh-sym "apply") (zh-sym "list") buf)
+                                          (zh-sp-l6 (zh-sp-h "part") n st
+                                                    (zh-sp-l3 (zh-sym "max") 0 (zh-sp-l3 (zh-sym "-") st n))
+                                                    (zh-sp-l3 (zh-sym "subvec") buf (zh-sp-l3 (zh-sym "min") st n))
+                                                    s))
+                              (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+                                        (zh-sp-l4 (zh-sp-u "if") c
+                                                  (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                                            (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                                                      (zh-sp-l4 (zh-sp-u "recur") skip (zh-sp-l3 (zh-sym "conj") buf v) t)))
+                                                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "empty?") buf)
+                                                            nil
+                                                            (zh-sp-l3 (zh-sym "apply") (zh-sym "list") buf)))))))))))
+(defn zh-sp-def-interleave []
+  (let [ss (zh-sp-u "ss") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "interleave") (make-vector (accumulator-1 ss))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-2 ss ss))
+          (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "empty?") ss)
+                    nil
+                    (zh-sp-l3 (zh-sp-u "let")
+                              (make-vector (accumulator-4 s (zh-sp-l3 (zh-sym "nth") ss 0) c (zh-sp-seq s)))
+                              (zh-sp-l4 (zh-sp-u "if") c
+                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                                  (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                                            (zh-sp-cons v (zh-sp-l2 (zh-sp-h "interleave")
+                                                                                    (zh-sp-l3 (zh-sym "conj") (zh-sp-l3 (zh-sym "subvec") ss 1) t)))))
+                                        (zh-sp-l2 (zh-sp-u "recur") (zh-sp-l3 (zh-sym "subvec") ss 1))))))))))
+(defn zh-sp-def-concat []
+  (let [ss (zh-sp-u "ss") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "concat") (make-vector (accumulator-1 ss))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-2 ss ss))
+          (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "empty?") ss)
+                    nil
+                    (zh-sp-l3 (zh-sp-u "let")
+                              (make-vector (accumulator-4 s (zh-sp-l3 (zh-sym "nth") ss 0) c (zh-sp-seq s)))
+                              (zh-sp-l4 (zh-sp-u "if") c
+                                        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                                  (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                                            (zh-sp-cons v (zh-sp-l2 (zh-sp-h "concat")
+                                                                                    (zh-sp-l4 (zh-sym "assoc") ss 0 t)))))
+                                        (zh-sp-l2 (zh-sp-u "recur") (zh-sp-l3 (zh-sym "subvec") ss 1))))))))))
+(defn zh-sp-def-distinct []
+  (let [seen (zh-sp-u "seen") s (zh-sp-u "s") c (zh-sp-u "c") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "distinct") (make-vector (accumulator-2 seen s))
+      (zh-sp-lazy
+        (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 seen seen s s))
+          (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 c (zh-sp-seq s)))
+            (zh-sp-l4 (zh-sp-u "if") c
+                      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first c) t (zh-sp-rest c)))
+                                (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                          (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "contains?") seen v)
+                                                    (zh-sp-l3 (zh-sp-u "recur") seen t)
+                                                    (zh-sp-cons v (zh-sp-l4 (zh-sp-h "distinct") (zh-sp-l3 (zh-sym "conj") seen v) t)))))
+                      nil)))))))
+(defn zh-sp-def-reduce []
+  (let [f (zh-sp-u "f") init (zh-sp-u "init") s (zh-sp-u "s") c (zh-sp-u "c") acc (zh-sp-u "acc")
+        node (zh-sp-u "node") v (zh-sp-u "v") t (zh-sp-u "t") acc2 (zh-sp-u "acc2")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "reduce") (make-vector (accumulator-3 f init s))
+      (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 c s acc init))
+        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq c)))
+          (zh-sp-l4 (zh-sp-u "if") node
+                    (zh-sp-l3 (zh-sp-u "let")
+                              (make-vector (reader-accum-push (reader-accum-push (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)) acc2) (zh-sp-l3 f acc v)))
+                              (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc c)
+                                        (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "reduced?") acc2)
+                                                  (zh-sp-l2 (zh-sym "deref") acc2)
+                                                  (zh-sp-l3 (zh-sp-u "recur") t acc2))))
+                    acc))))))
+(defn zh-sp-def-reduce1 []
+  (let [f (zh-sp-u "f") s (zh-sp-u "s") node (zh-sp-u "node") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "reduce1") (make-vector (accumulator-2 f s))
+      (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq s)))
+        (zh-sp-l4 (zh-sp-u "if") node
+                  (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)))
+                            (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc s)
+                                      (zh-sp-l4 (zh-sp-h "reduce") f v t)))
+                  (zh-sp-l1 f))))))
+(defn zh-sp-def-count []
+  (let [s (zh-sp-u "s") c (zh-sp-u "c") i (zh-sp-u "i") node (zh-sp-u "node") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "count") (make-vector (accumulator-1 s))
+      (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 c s i 0))
+        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq c)))
+          (zh-sp-l4 (zh-sp-u "if") node
+                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 t (zh-sp-rest node)))
+                              (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc c)
+                                        (zh-sp-l3 (zh-sp-u "recur") t (zh-sp-l2 (zh-sym "inc") i))))
+                    i))))))
+(defn zh-sp-def-last []
+  (let [s (zh-sp-u "s") c (zh-sp-u "c") acc (zh-sp-u "acc") node (zh-sp-u "node") v (zh-sp-u "v") t (zh-sp-u "t")]
+    (zh-sp-l4 (zh-sp-u "defn") (zh-sp-h "last") (make-vector (accumulator-1 s))
+      (zh-sp-l3 (zh-sp-u "loop") (make-vector (accumulator-4 c s acc nil))
+        (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-2 node (zh-sp-seq c)))
+          (zh-sp-l4 (zh-sp-u "if") node
+                    (zh-sp-l3 (zh-sp-u "let") (make-vector (accumulator-4 v (zh-sp-first node) t (zh-sp-rest node)))
+                              (zh-sp-l3 (zh-sp-u "do") (zh-sp-relc c)
+                                        (zh-sp-l3 (zh-sp-u "recur") t v)))
+                    acc))))))
+(defn zh-sp-helper-def [kind]
+  (cond (= kind "rel") (zh-sp-def-rel) (= kind "take") (zh-sp-def-take)
+        (= kind "take-while") (zh-sp-def-take-while) (= kind "drop") (zh-sp-def-drop)
+        (= kind "filter") (zh-sp-def-filter) (= kind "map") (zh-sp-def-map)
+        (= kind "mc") (zh-sp-def-mc)
+        (= kind "part") (zh-sp-def-part) (= kind "interleave") (zh-sp-def-interleave)
+        (= kind "concat") (zh-sp-def-concat) (= kind "distinct") (zh-sp-def-distinct)
+        (= kind "reduce") (zh-sp-def-reduce) (= kind "reduce1") (zh-sp-def-reduce1)
+        (= kind "count") (zh-sp-def-count) (= kind "last") (zh-sp-def-last)
+        :else nil))
+(defn zh-sp-emit! [kind ns]
+  (let [nm (str (deref zh-top) "__zhsp-" kind)]
+    (if (zh-helper-has? nm)
+      nil
+      (let [d (zh-sp-helper-def kind)]
+        (zh-push-helper! d)
+        (agg-note-def! d ns)
+        (f1-note-def! d ns)
+        nil))))
+;; emission is immediate, as with zh-step's clones: a helper pushed during an attempt that is later abandoned
+;; is a harmless extra defn beside the root form, and no shared used-set can be wiped by a nested site. rel is
+;; emitted first, always: inside the splice a defn may only reference names defined before it (and itself),
+;; and every other helper references rel
+(defn zh-sp-use! [kind ns]
+  (zh-sp-emit! "rel" ns)
+  (zh-sp-emit! kind ns))
+;; ── the pipeline rewrite and the site ──
+(defn zh-sp-walked [a locals ns]
+  (let [w (zh-walk a locals ns)] (if (nil? w) a w)))
+(declare zh-sp-pipe)
+;; a pipeline position: rewritten when it is a combinator over a proven source position, else the form itself
+;; when its value is a provably fresh chain (the walk above it still releases its own carriers), else nil. A
+;; source producer's var is registered, so a rebind of it routes the whole site to the form as written.
+(defn zh-sp-pipe-or-src [x locals ns]
+  (let [p (zh-sp-pipe x locals ns)]
+    (if (not (nil? p))
+      p
+      (if (zh-sp-fresh? x locals ns 0 nil)
+        (do (if (form-list? x)
+              (let [h (form-nth x 0)]
+                (if (if (reader-symbol? h) (nil? (reader-symbol-ns h)) false)
+                  (if (f1-core-head? h (reader-symbol-name h) locals ns) nil (zh-push-var! h))
+                  nil))
+              nil)
+            x)
+        nil))))
+(defn zh-sp-pipe [x locals ns]
+  (if (form-list? x)
+    (let [h (form-nth x 0)
+          hn (if (reader-symbol? h) (reader-symbol-name h) nil)
+          n (form-count x)
+          kind (if (nil? hn) nil (zh-sp-comb hn))]
+      (if (if (nil? kind) true (not (f1-core-head? h hn locals ns)))
+        nil
+        (cond
+          (zh-sp-comb-multi? hn)
+            (let [srcs (loop [i 1 acc (reader-accum-new)]
+                         (if (< i n)
+                           (let [s2 (zh-sp-pipe-or-src (form-nth x i) locals ns)]
+                             (if (nil? s2) nil (recur (+ i 1) (reader-accum-push acc s2))))
+                           acc))]
+              (if (nil? srcs)
+                nil
+                (do (zh-sp-use! kind ns) (zh-push-var! h)
+                    (zh-sp-l2 (zh-sp-h kind) (make-vector srcs)))))
+          (= hn "partition")
+            (if (or (= n 3) (= n 4))
+              (let [src (zh-sp-pipe-or-src (form-nth x (dec n)) locals ns)]
+                (if (nil? src)
+                  nil
+                  (do (zh-sp-use! kind ns) (zh-push-var! h)
+                      (if (= n 3)
+                        (zh-sp-l6 (zh-sp-h "part") (zh-sp-walked (form-nth x 1) locals ns) (zh-sp-walked (form-nth x 1) locals ns) 0 (make-vector (reader-accum-new)) src)
+                        (zh-sp-l6 (zh-sp-h "part") (zh-sp-walked (form-nth x 1) locals ns) (zh-sp-walked (form-nth x 2) locals ns) 0 (make-vector (reader-accum-new)) src)))))
+              nil)
+          (= hn "distinct")
+            (if (= n 2)
+              (let [src (zh-sp-pipe-or-src (form-nth x 1) locals ns)]
+                (if (nil? src)
+                  nil
+                  (do (zh-sp-use! kind ns) (zh-push-var! h)
+                      (zh-sp-l3 (zh-sp-h "distinct") (zh-sp-l1 (zh-sym "hash-set")) src))))
+              nil)
+          (= n 3)
+            (let [src (zh-sp-pipe-or-src (form-nth x 2) locals ns)]
+              (if (nil? src)
+                nil
+                (do (zh-sp-use! kind ns) (zh-push-var! h)
+                    (if (= kind "mc")
+                      (zh-sp-l4 (zh-sp-h "mc") (zh-sp-walked (form-nth x 1) locals ns) src nil)
+                      (zh-sp-l3 (zh-sp-h kind) (zh-sp-walked (form-nth x 1) locals ns) src)))))
+          :else nil)))
+    nil))
+;; a terminal walk over a proven pipeline becomes the releasing walk, guarded on every var it substitutes
+(defn zh-sp-site [f locals ns]
+  (if (nil? (deref zh-top))
+    nil
+    (let [h (form-nth f 0)
+          hn (if (reader-symbol? h) (reader-symbol-name h) nil)
+          n (form-count f)
+          term (cond (and (= hn "reduce") (f1-core-head? h "reduce" locals ns))
+                       (if (= n 4) "reduce" (if (= n 3) "reduce1" nil))
+                     (and (= hn "count") (= n 2) (f1-core-head? h "count" locals ns)) "count"
+                     (and (= hn "last") (= n 2) (f1-core-head? h "last" locals ns)) "last"
+                     :else nil)]
+      (if (nil? term)
+        nil
+        (let [prev-vars (deref zh-site-vars)
+              _ (reset! zh-site-vars nil)
+              c2 (zh-sp-pipe-or-src (form-nth f (dec n)) locals ns)
+              fast (if (nil? c2)
+                     nil
+                     (do (zh-push-var! h)
+                         (cond (= term "reduce")
+                                 (zh-sp-l4 (zh-sp-h "reduce") (zh-sp-walked (form-nth f 1) locals ns)
+                                           (zh-sp-walked (form-nth f 2) locals ns) c2)
+                               (= term "reduce1")
+                                 (zh-sp-l3 (zh-sp-h "reduce1") (zh-sp-walked (form-nth f 1) locals ns) c2)
+                               (= term "count") (zh-sp-l2 (zh-sp-h "count") c2)
+                               :else (zh-sp-l2 (zh-sp-h "last") c2))))]
+          (if (nil? fast)
+            (do (reset! zh-site-vars prev-vars) nil)
+            (let [svars (deref zh-site-vars)]
+              (zh-sp-use! term ns)
+              (reset! zh-site-vars prev-vars)
+              (if (nil? svars) fast (zh-guard svars fast f ns)))))))))
+;; zh-has?'s cheap shape test for a possible spine site (a false positive only costs the walk)
+(defn zh-sp-shape? [form hn n]
+  (and (> n 1)
+       (form-list? (form-nth form (dec n)))
+       (or (= hn "count") (= hn "last")
+           (and (= hn "reduce") (= n 3)
+                (let [c (form-nth form (dec n))
+                      ch (form-nth c 0)
+                      chn (if (reader-symbol? ch) (reader-symbol-name ch) nil)]
+                  (or (nil? (zh-sp-comb chn))
+                      (zh-sp-comb-multi? chn)
+                      (not (= chn "map"))
+                      (= (form-count c) 3)))))))
+;; a literal in an fn's body position is not descended by the walk (measured: a site inside a vector or map
+;; that is an fn's direct body never fires, while the same site inside a do / let / call in the body fires).
+;; Wrapping the literal in a do is the same program (a body's value is its last form's value, and the literal
+;; evaluates identically), and the do is descended. Only a literal holding ZH-shaped content is wrapped, so
+;; literal-bodied fns without sites keep their exact form.
+(declare zh-has?)
+(defn zh-body-lit-wrap [f]
+  (let [n (form-count f)]
+    (loop [i 1 out (reader-accum-push (reader-accum-new) (form-nth f 0)) seen-params false wrapped false]
+      (if (< i n)
+        (let [x (form-nth f i)]
+          (cond (and (not seen-params) (form-vector? x))
+                  (recur (+ i 1) (reader-accum-push out x) true wrapped)
+                (and (not seen-params) (form-list? x) (> (form-count x) 0) (form-vector? (form-nth x 0)))
+                  (let [w (zh-body-lit-wrap x)]
+                    (recur (+ i 1) (reader-accum-push out w) false (or wrapped (not (= w x)))))
+                (not seen-params)
+                  (recur (+ i 1) (reader-accum-push out x) false wrapped)
+                (and (or (form-vector? x) (form-map? x)) (zh-has? x))
+                  (recur (+ i 1) (reader-accum-push out (zh-l (accumulator-2 (vs.reader-host/sym "do" nil) x))) true true)
+                :else (recur (+ i 1) (reader-accum-push out x) true wrapped)))
+        (if wrapped (make-list out) f)))))
+(defn zh-site-or-spine [f locals ns hn]
+  (let [s (zh-site f locals ns)]
+    (if (not (nil? s))
+      s
+      (if (or (= hn "reduce") (= hn "count") (= hn "last")) (zh-sp-site f locals ns) nil))))
+;; f walked: the rewritten form, nil when nothing in it changed — not entered where F1 does not enter (f1-walk)
+(defn zh-walk [f locals ns]
+  (cond
+    (form-list? f)
+      (let [n (form-count f)
+            h (if (> n 0) (form-nth f 0) nil)
+            hn (if (if (nil? h) false (reader-symbol? h)) (if (nil? (reader-symbol-ns h)) (reader-symbol-name h) nil) nil)]
+        (if (or (= n 0)
+                (if (nil? hn) false (or (auto-walk-skip-head? hn) (= hn "comment") (= hn "is") (= hn "are") (= hn "assert")))
+                (if (reader-symbol? h) (not (nil? (mx-macro-for-head h ns))) false))
+          nil
+          (let [f (if (or (= hn "fn") (= hn "fn*")) (zh-body-lit-wrap f) f) s (if (if (= hn "loop") (not (f1-local? locals "loop")) false) (zh-loop-site f locals ns) (zh-site-or-spine f locals ns hn))]
+            (if (nil? s)
+              (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
+              s))))
+    (form-vector? f)
+      (let [acc (zh-walk-kids f locals ns)] (if (nil? acc) nil (make-vector acc)))
+    :else nil))
+(defn zh-has? [form]
+  (if (form-list? form)
+    (let [n (form-count form)
+          h (if (> n 0) (form-nth form 0) nil)
+          hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
+      (if (or (if (= n 4) (or (= hn "reduce") (= hn "reduce-kv")) false) (if (> n 2) (= hn "loop") false) (zh-sp-shape? form hn n))
+        true
+        (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
+          false
+          (loop [i 0] (if (< i n) (if (zh-has? (form-nth form i)) true (recur (+ i 1))) false)))))
+    (if (form-vector? form)
+      (let [n (form-count form)] (loop [i 0] (if (< i n) (if (zh-has? (form-nth form i)) true (recur (+ i 1))) false)))
+      false)))
+;; the root form walked (zh-helpers holds its NAME__zh defns; zh-splice puts them before what F1 makes of it)
+(defn zh-walk-top [form ns]
+  (reset! zh-helpers nil)
+  (reset! zh-site-vars nil)
+  (reset! zh-n 0)
+  (reset! zh-top (f1-top-name form))
+  (let [w (zh-walk form (f1-locals0) ns)] (if (nil? w) form w)))
+(defn zh-splice [hs form]
+  (if (nil? hs) form (make-list (reader-accum-push (zh-onto (accumulator-1 (vs.reader-host/sym "do" nil)) hs 0) form))))
 (defn auto-walk-eligible? [form scope ns opts]
   (if (if (form-list? form) true (form-vector? form))
     (if (nil? (vs.analyzer-scope/sc-parent scope))
@@ -8866,7 +9890,13 @@
         f5 (if f5w
              (agg-walk-top form ns)
              (if (if (f5-on?) (vs.macros/f6-on?) false) (if (f6-c9-has? form) (f6-c9-top form ns) form) form))
-        f1 (if (if (f1-on?) (f1-has? f5) false) (f1-walk-top f5 ns) f5)
+        ;; ZH (zero-heap): an owned accumulator updated in place, after F5, before F1; its NAME__zh copies and hoisted
+        ;; fns go before what F1 makes of the form
+        zh (if (zh-on?) (zh-walk-top f5 ns) f5)
+        zhh (deref zh-helpers)
+        _ (reset! zh-helpers nil)
+        f1z (if (if (f1-on?) (f1-has? zh) false) (f1-walk-top zh ns) zh)
+        f1 (zh-splice zhh f1z)
         w (if (auto-walk-has? f1) (vs.macros/auto-walk-form f1 true) f1)
         r (vs-analyze w scope ns opts)]
     (reset! auto-walk-busy false)

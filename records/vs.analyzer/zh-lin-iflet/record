@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/zh-lin-iflet
+source src/vs/analyzer.vs
+span sha256:ec000febc9b10c26d5ee265283a274332fe165c7e50e489acd191f9e75907116 540
+module fn fn.wasm sha256:4ac06fdb2539eb3eca878da2342ce2845b848f36949f3120eaae0bd4ef4ba29b 2307 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 5 "vs.macros/add-binding-locals"
+leaf fn 6 "vs.analyzer/zh-read-ok?"
+leaf fn 7 "vs.analyzer/zh-lin"
+leaf fn 8 "vs.analyzer/accumulator-4"
+leaf fn 9 "vs.analyzer/make-list"
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-l
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

@@ -1,0 +1,9 @@
+vs-record 1
+name vs.analyzer/zh-sym
+source src/vs/analyzer.vs
+span sha256:6573d7969d6e410218b9d239dd25fa7c7d861968811aa506851ce5e637944ef3 57
+module fn fn.wasm sha256:61afa1c7fdede4ecbdf3baee583ed50f7b15b17e97477d7a236e3df8c64d17f6 369 kind=1
+leaf fn 0 "clojure.core"
+leaf fn 1 "vs.reader-host/sym"
+layout none
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

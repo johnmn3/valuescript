@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/zh-sp-fresh-defn?
+source src/vs/analyzer.vs
+span sha256:10c03874047382b35d62257a7138ec9f2781268a662d078e7974384409484fc7 926
+module fn fn.wasm sha256:23d7ab4b73f98b91bb02b5bec896e950f4e140a3c5592aabc04b7e3d5077eb72 4355 kind=1
+leaf fn 0 "vs.analyzer/agg-defs"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "values-equal"
+leaf fn 6 "--vs-redef/"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "/"
+leaf fn 11 "identity"
+leaf fn 12 "\x02:dynamic"
+leaf fn 13 "\x02:macro"
+leaf fn 14 "\x02:twice-defined"
+leaf fn 15 "vs.analyzer/f6-row-defn-parts"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.macros/add-binding-locals"
+leaf fn 19 "vs.analyzer/zh-sp-fresh?"
+inline vs.analyzer/f1-local?
+inline vs.analyzer/f1-locals0
+inline vs.analyzer/f6-direct-def-ent
+inline vs.analyzer/f6-direct-flag?
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/zh-sp-shape?
+source src/vs/analyzer.vs
+span sha256:9d48c1868113956bc2c6b7050454068fab528fe4490139d97124e30626f0bc13 520
+module fn fn.wasm sha256:78bb83a000c1db173a5f82a43fa1088abe10c4b3df445728d5852da8d356e1ba 3445 kind=1
+leaf fn 0 "greater-than"
+leaf fn 1 "js-nth"
+leaf fn 2 "count"
+leaf fn 3 "values-equal"
+leaf fn 4 "last"
+leaf fn 5 "reduce"
+leaf fn 6 "take"
+leaf fn 7 "take-while"
+leaf fn 8 "drop"
+leaf fn 9 "filter"
+leaf fn 10 "map"
+leaf fn 11 "mapcat"
+leaf fn 12 "mc"
+leaf fn 13 "partition"
+leaf fn 14 "part"
+leaf fn 15 "interleave"
+leaf fn 16 "concat"
+leaf fn 17 "distinct"
+leaf fn 18 "form-count"
+inline vs.analyzer/zh-sp-comb
+inline vs.analyzer/zh-sp-comb-multi?
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

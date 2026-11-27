@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/zh-splice
+source src/vs/analyzer.vs
+span sha256:ed86116353488b8f45e89942b0ea900c442fe95b3db62db3e90a874768166adb 146
+module fn fn.wasm sha256:9692e924044fac2b61e485f883c7e86d9d48c1b0e652716d63533184c6eb95e9 916 kind=1
+leaf fn 0 "do"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "vs.analyzer/accumulator-1"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-list"
+inline vs.analyzer/zh-onto
+layout value
+minter 659b9df582700e037a6c93d191d225b422060e4f714aa1c557e7f637e1dcc0b1

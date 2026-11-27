@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/zh-tail-if
+source src/vs/analyzer.vs
+span sha256:1d5432718a39bd3b084fe48978536fee0771bb49669075c4b654be6629b0c693 341
+module fn fn.wasm sha256:42cbe4d1fcd647dab13a6978d3f74a8c8a91490f12b851f23c370efebd1e776e 1279 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/zh-read-ok?"
+leaf fn 4 "vs.analyzer/zh-tail"
+leaf fn 5 "vs.analyzer/accumulator-4"
+leaf fn 6 "vs.analyzer/make-list"
+inline vs.analyzer/zh-l
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

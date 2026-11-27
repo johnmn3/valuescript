@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/zh-tail-let
+source src/vs/analyzer.vs
+span sha256:f7f3d33d3b1a82b7070bc7b7da249773ef7478a61a9a8450a765f31930cd4e2d 612
+module fn fn.wasm sha256:06a0c67fb3b78992dd32dfb0c710777603c942e02490c24e1dcb7174435dcb40 2348 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.analyzer/make-vector"
+leaf fn 4 "vs.macros/add-binding-locals"
+leaf fn 5 "values-equal"
+leaf fn 6 "vs.analyzer/zh-read-ok?"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/zh-tail-body"
+leaf fn 9 "vs.analyzer/make-list"
+inline vs.analyzer/zh-binds?
+inline vs.analyzer/zh-l
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

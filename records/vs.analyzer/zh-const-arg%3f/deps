@@ -1,0 +1,15 @@
+form-list?
+form-map?
+form-vector?
+nil?
+not
+reader-symbol-name
+reader-symbol-ns
+reader-symbol?
+str
+vs.analyzer-scope/nsc-core-referred?
+vs.analyzer-scope/nsc-defs-has?
+vs.analyzer/f1-local?
+vs.analyzer/form-set?
+vs.macros/defn-core
+vs.macros/or-core

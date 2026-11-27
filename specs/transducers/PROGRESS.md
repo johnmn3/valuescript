@@ -1066,3 +1066,27 @@ outside this lane: the LV read-path prices (c-speed lineage /
 stream 1), the VS_LINEVIEW boot-cell reader (stream 1), the
 eve-side line-view capability (layer ruling; C7/inspector seat
 for any facade name).
+
+
+## zhsp lane (grok/transducers-zhsp-z) — zh-sp integrated; the exhibits' binding constraint convicted to the compile pipeline (Nov 27 2026)
+
+Scope: make fib_lazy, lazy_seq_deep, seq_combinators complete at museum size m, or convict what blocks them. Pin acc4968589d0, shipped builder c8bc69ea0e1ade17, tree /home/john/j/tdzh/vs on J.
+
+LANDED on this branch:
+1. Literal-body site gap fixed at the producer (commit b8fcab07d9): f1-form-locals (src/vs/analyzer.vs) and -agg-form-locals (src/vs/macros.vs) applied a letfn-spec binding rule to every vector element of a defn, inventing a direct body vector's chain heads as locals and poisoning site admission. Gated on the head being letfn in both files. Measured at n=100000: vector-literal and veclet chain bodies now price at the list-body reading (130,416 vs 130,411 allocs; shipped builder read 6,304 for the refused vector body). Pair 3 VALID e006e46209772613; parity battery green (canonical_form, agg_splice_barrier, pscr_agg PASS).
+2. zh-sp integrated (this commit): the contiguous zh region as it stands at grok/zero-heap-z @ 0c38c72298 (analyzer.vs lines 8776–9799 of that file: base zh + the zh-sp lazy-spine block) plus the auto-walk-analyze dispatch exactly as the ZH tree has it (zh between f5 and f1). Records re-derived per procedure: 17,716 definitions, stale 0 · doubled 0. Pairs built from this tree: pair 4 VALID 9855ff9272b64be7 (zh, pre-F6-fix), pair 6 VALID 659b9df582700e03 (with the since-reverted splice declare — the committed source is the clean upstream port).
+
+VERDICT on the exhibits (all measurements on J, harness exec_probe / bin/vs, pairs above):
+- Reproduction at the pin (shipped builder, museum base set): all three pass at s with hashes = refs.tsv (167.24 / 161.72 / 273.90 allocs/unit) and trap rc 134 at m — the terminal-web deaths from the gap-A re-derivation.
+- seq_combinators: NO linear site exists in its text (chains are let-bound and re-read; Boundary 2 of the zh-sp design). s PASS (hash a9b32c80ea0e886b, 279.50/unit under pair 6), m rc 134. Its blocker is rematerialization, a different mechanism — stream 1's call, not a zh-sp widening.
+- fib_lazy / lazy_seq_deep: zh-sp's sites FIRE wherever the per-form analyzer route runs (all nest shapes incl. fib_lazy's [[chain] n] — walk reach is not the boundary), but no program compile route on this lineage both fires zh and resolves its emitted helper defns:
+  (a) Default posture: a file with an (ns …) form compiles through the F6 file pass, whose walk stack has no zh stage (zh-walk-top's only caller is auto-walk-analyze). fib_lazy's compiled wasm contains zero __zhsp strings (same for six bisection probes, list bodies included). Result: compiles plain, traps at m (rc 134).
+  (b) A file without an (ns …) form (lazy_seq_deep) compiles per-form in both postures: site fires, helpers unresolvable — rc 75 "Unable to resolve symbol: run__zhsp-reduce" via one bin/vs compile command, default posture.
+  (c) VS_F6=0 (the museum's only set: base, and lanes = F6=0 + switches) puts ns-form files on the same per-form windowed compile: fires, unresolvable. The windowed compile's def registry is source-text-only — a (declare …) in the source cures it (zhsplist2 / decldo2 pass; decldo3, identical minus the declare, fails with the same X 2 signature). Two producer fixes at two layers were built and measured: nsc-add-def! at emit time (pair 5 VALID fa93b2881cb2a410) and a declare leading the spliced do (pair 6) — both fail identically; nothing the analyzer does during the walk enters that registry.
+- Carrier observables under pair 6: lazy_seq_test PASS · pkt_a4_lazy_test PASS · lazy_map_filter_test PASS (VS_TEST_TIMEOUT=600, files=1 pass=1 walled=0 each). fold_fusion_test PASS under pair 6 (its Bank-14 wall was load). fold_par_test WALLS at the 600 s compile cap under pair 6 AND under the shipped builder at load1 ~12 — pre-existing at this pin on J, not attributable to this lane's changes.
+
+WHAT LIFTS IT (stream 1 / compiler owner; layer vs.base machinery, but the release-under-linearity mechanism is a general capability — name it eve-first if it is productized):
+(a) run the zh stage in the F6 file pass (auto-walk-analyze's dispatch, or an equivalent zh stage in the file pass's walk stack); or
+(b) give the windowed pair compile a walked-def registry channel (feed each window's walk-emitted defs into the registry its subform checks consult); or
+(c) redesign zh-sp emission to lexical (letfn) helpers — changes the mechanism the zero-heap lane proved; prices would need re-derivation.
+Until one lands, the two exhibits' m rows stay red on any analyzer-side change. Provenance: tree grok/transducers-zhsp-z, pairs 4/5/6 in ~/tdzh/pair{4,5,6} on J, probe corpus ~/tdzh/probes (zhsplist{,2}, decldo{,2,3}, zp-s1..s4, zp-n1..n3, zhbase2, zhvec), lane record ~/workspace/1brc-z/zhsp.status.md Banks 15–19.

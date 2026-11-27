@@ -1,0 +1,8 @@
+vs-record 1
+name vs.analyzer/zh-top
+source src/vs/analyzer.vs
+span sha256:b4ae33434b0fa1ffff768a92d648b48a4bd5e7d79d477560894b44781678bb85 23
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+leaf value 0 "atom"
+layout none
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

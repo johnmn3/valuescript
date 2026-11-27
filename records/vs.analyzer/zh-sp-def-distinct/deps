@@ -1,0 +1,15 @@
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-4
+vs.analyzer/make-vector
+vs.analyzer/zh-sp-cons
+vs.analyzer/zh-sp-first
+vs.analyzer/zh-sp-h
+vs.analyzer/zh-sp-l3
+vs.analyzer/zh-sp-l4
+vs.analyzer/zh-sp-lazy
+vs.analyzer/zh-sp-relc
+vs.analyzer/zh-sp-rest
+vs.analyzer/zh-sp-seq
+vs.analyzer/zh-sp-u
+vs.analyzer/zh-sym
+vs.macros/defn-core

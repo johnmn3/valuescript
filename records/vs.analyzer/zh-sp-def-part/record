@@ -1,0 +1,69 @@
+vs-record 1
+name vs.analyzer/zh-sp-def-part
+source src/vs/analyzer.vs
+span sha256:6beb147ef49f41610457d1747df2cad3ce3d828567c8352cbd362a0431095423 2454
+module fn fn.wasm sha256:e1fd5bb5901fd401a6a331bb8612bd26adeb41a405fd5f2e7e542f69761cc14d 2338 kind=1
+leaf fn 0 "n"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "st"
+leaf fn 3 "skip"
+leaf fn 4 "buf"
+leaf fn 5 "s"
+leaf fn 6 "c"
+leaf fn 7 "v"
+leaf fn 8 "t"
+leaf fn 9 "defn"
+leaf fn 10 "vs.analyzer/zh-top"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "__zhsp-"
+leaf fn 14 "part"
+leaf fn 15 "str"
+leaf fn 16 "vs.analyzer/accumulator-4"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "loop"
+leaf fn 20 "if"
+leaf fn 21 "pos?"
+leaf fn 22 "clojure.core"
+leaf fn 23 "vs.analyzer/accumulator-2"
+leaf fn 24 "vs.analyzer/make-list"
+leaf fn 25 "let"
+leaf fn 26 "seq"
+leaf fn 27 "rest"
+leaf fn 28 "do"
+leaf fn 29 "rel"
+leaf fn 30 "recur"
+leaf fn 31 "dec"
+leaf fn 32 "vs.analyzer/accumulator-3"
+leaf fn 33 "<="
+leaf fn 34 "count"
+leaf fn 35 "apply"
+leaf fn 36 "list"
+leaf fn 37 "max"
+leaf fn 38 "-"
+leaf fn 39 "subvec"
+leaf fn 40 "min"
+leaf fn 41 "cons"
+leaf fn 42 "first"
+leaf fn 43 "conj"
+leaf fn 44 "empty?"
+leaf fn 45 "vs.analyzer/zh-sp-l2"
+leaf fn 46 "vs.analyzer/zh-sym"
+leaf fn 47 "vs.analyzer/zh-sp-l3"
+leaf fn 48 "vs.analyzer/zh-sp-l4"
+leaf fn 49 "vs.analyzer/zh-sp-lazy"
+inline vs.analyzer/zh-sp-cons
+inline vs.analyzer/zh-sp-first
+inline vs.analyzer/zh-sp-h
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-l6
+inline vs.analyzer/zh-sp-relc
+inline vs.analyzer/zh-sp-rest
+inline vs.analyzer/zh-sp-seq
+inline vs.analyzer/zh-sp-u
+inline vs.analyzer/zh-sym
+layout none
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

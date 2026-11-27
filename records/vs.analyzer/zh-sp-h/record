@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/zh-sp-h
+source src/vs/analyzer.vs
+span sha256:aaf992d1bc9e5dfcb9001c211e6d28ea44073f7c60147d64a20d72858a66f0fb 82
+module fn fn.wasm sha256:89cf7222d08990a270cdd91911adaa42e1499b3e43e2d5fdf5db091c52ef43cd 458 kind=1
+leaf fn 0 "vs.analyzer/zh-top"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "__zhsp-"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+layout none
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

@@ -1,0 +1,31 @@
+vs-record 1
+name vs.analyzer/zh-tail
+source src/vs/analyzer.vs
+span sha256:777b35131fbde91771969d75859fc2119c2bf68938c7cdf5c882e5cbb85686a3 710
+module fn fn.wasm sha256:f093cce8f276e2e5441917411842b180a4193331be641edb71268c345f4cef62 4189 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "recur"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/zh-recur"
+leaf fn 5 "if"
+leaf fn 6 "vs.analyzer/f1-core-head?"
+leaf fn 7 "vs.analyzer/zh-tail-if"
+leaf fn 8 "if-let"
+leaf fn 9 "if-some"
+leaf fn 10 "vs.analyzer/zh-tail-iflet"
+leaf fn 11 "let"
+leaf fn 12 "let*"
+leaf fn 13 "vs.analyzer/zh-tail-let"
+leaf fn 14 "do"
+leaf fn 15 "vs.analyzer/accumulator-1"
+leaf fn 16 "vs.analyzer/zh-tail-body"
+leaf fn 17 "vs.analyzer/make-list"
+leaf fn 18 "cond"
+leaf fn 19 "vs.analyzer/zh-tail-cond"
+leaf fn 20 "vs.analyzer/zh-exit"
+inline vs.analyzer/zh-core?
+inline vs.analyzer/zh-is?
+inline vs.analyzer/zh-l
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

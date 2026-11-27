@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/zh-on?
+source src/vs/analyzer.vs
+span sha256:af3ceed1e115e41cded5955b1cfa91348066e7caea5d42968b6328a08523570a 175
+module fn fn.wasm sha256:5ab95189bbc533c66842d1acb92d7e20d86fd5119f557bc8b3220bd7473d76bd 774 kind=1
+leaf fn 0 "vs.analyzer/zh-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "values-equal"
+leaf fn 4 "VS_ZH"
+leaf fn 5 "System/getenv"
+leaf fn 6 "0"
+leaf fn 7 "reset!"
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

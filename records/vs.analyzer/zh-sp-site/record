@@ -1,0 +1,42 @@
+vs-record 1
+name vs.analyzer/zh-sp-site
+source src/vs/analyzer.vs
+span sha256:771d4e247597d9623ba4c2c0ee5cbec9539fba2d548910fc89529f0df3919890 1667
+module fn fn.wasm sha256:54211cba89d8606a64fe9f7595f0c15a400b4f96502818b4f7a7ed458091e12e 5142 kind=1
+leaf fn 0 "vs.analyzer/zh-top"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "js-nth"
+leaf fn 4 "form-count"
+leaf fn 5 "reduce"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/f1-core-head?"
+leaf fn 8 "reduce1"
+leaf fn 9 "count"
+leaf fn 10 "last"
+leaf fn 11 "vs.analyzer/zh-site-vars"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/zh-sp-pipe"
+leaf fn 14 "vs.analyzer/zh-sp-fresh?"
+leaf fn 15 "vs.analyzer/zh-push-var!"
+leaf fn 16 "__zhsp-"
+leaf fn 17 "str"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/zh-walk"
+leaf fn 20 "vs.analyzer/accumulator-4"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "vs.analyzer/accumulator-3"
+leaf fn 23 "vs.analyzer/accumulator-2"
+leaf fn 24 "rel"
+leaf fn 25 "vs.analyzer/zh-sp-emit!"
+leaf fn 26 "vs.core/rt-drop-own"
+leaf fn 27 "vs.analyzer/zh-guard"
+inline vs.analyzer/zh-sp-h
+inline vs.analyzer/zh-sp-l2
+inline vs.analyzer/zh-sp-l3
+inline vs.analyzer/zh-sp-l4
+inline vs.analyzer/zh-sp-pipe-or-src
+inline vs.analyzer/zh-sp-use!
+inline vs.analyzer/zh-sp-walked
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120 cutoff=9855ff9272b64be72db7a410e8dc911c662d1425ee4fa6e3ccdd7cc5f92fbc8b,fa93b2881cb2a410cdf9b705a7b792d9bc78ff3a3637f88fe10a35c409297973

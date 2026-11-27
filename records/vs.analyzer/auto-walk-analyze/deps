@@ -1,3 +1,4 @@
+deref
 nil?
 reset!
 str
@@ -17,6 +18,10 @@ vs.analyzer/f6-c9-has?
 vs.analyzer/f6-c9-top
 vs.analyzer/rd-walk-held
 vs.analyzer/vs-analyze
+vs.analyzer/zh-helpers
+vs.analyzer/zh-on?
+vs.analyzer/zh-splice
+vs.analyzer/zh-walk-top
 vs.macros/auto-walk-form
 vs.macros/defn-core
 vs.macros/f6-on?

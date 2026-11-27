@@ -1,0 +1,15 @@
++
+<
+=
+>
+form-count
+form-nth
+form-vector?
+nil?
+vs.analyzer/accumulator-2
+vs.analyzer/zh-binds?
+vs.analyzer/zh-l
+vs.analyzer/zh-read-ok?
+vs.analyzer/zh-tail-body
+vs.macros/add-binding-locals
+vs.macros/defn-core

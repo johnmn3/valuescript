@@ -1,0 +1,10 @@
+vs-record 1
+name vs.analyzer/zh-cap-sym-name
+source src/vs/analyzer.vs
+span sha256:83f53f5a211dc0f84ae6f1efe228b84fb2f1cefa4aa8517d0c0b1a74993a8f7e 138
+module fn fn.wasm sha256:1b977e2a356b1641849e9324da0d5ffd4c51980c22c0d684e4bc596561aac5cb 604 kind=1
+leaf fn 0 "__zhcap"
+leaf fn 1 "str"
+leaf fn 2 "zhcap_c_"
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

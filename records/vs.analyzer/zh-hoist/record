@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer/zh-hoist
+source src/vs/analyzer.vs
+span sha256:f33341463ddcfc6b08767aa280d2bcfb41eac23ecf3aaf612835a6d5ffc28b6d 1374
+module fn fn.wasm sha256:bc844e10b081787296241e78f6cfca4795a6d9ee55946663aa400c8d063af9b3 3875 kind=1
+leaf fn 0 "vs.analyzer/zh-top"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf fn 5 "--vs-redef/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 8 "fnil"
+leaf fn 9 "vs.analyzer/f1-core-head?"
+leaf fn 10 "partial"
+leaf fn 11 "comp"
+leaf fn 12 "complement"
+leaf fn 13 "constantly"
+leaf fn 14 "juxt"
+leaf fn 15 "every-pred"
+leaf fn 16 "some-fn"
+leaf fn 17 "vs.analyzer/zh-const-arg?"
+leaf fn 18 "vs.analyzer/zh-n"
+leaf fn 19 "reset!"
+leaf fn 20 "__zh-f"
+leaf fn 21 "vs.reader-host/sym"
+leaf fn 22 "vs.analyzer/zh-push-var!"
+leaf fn 23 "def"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/zh-helpers"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/reader-accum-push"
+leaf fn 29 "vs.analyzer/make-vector"
+inline vs.analyzer/zh-l
+inline vs.analyzer/zh-push-helper!
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

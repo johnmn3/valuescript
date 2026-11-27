@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/zh-sp-l6
+source src/vs/analyzer.vs
+span sha256:79e9916f5f1168b94e0737c163af21138af398762e48488395a1175075b3e0a8 104
+module fn fn.wasm sha256:f7161366a29f5fbcf77882a44a7a0570940d0d76b2c8c9eccf0ee2e55cba2351 446 kind=1
+leaf fn 0 "vs.analyzer/accumulator-4"
+leaf fn 1 "vs.analyzer/reader-accum-push"
+leaf fn 2 "vs.analyzer/make-list"
+inline vs.analyzer/zh-l
+layout none
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

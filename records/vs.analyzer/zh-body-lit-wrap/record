@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/zh-body-lit-wrap
+source src/vs/analyzer.vs
+span sha256:2ed7a7c45299d8e8787fdd968e89431f15301451de84f96e34a7997e9549632e 1011
+module fn fn.wasm sha256:aa3cbd073ee617e43d6e4f0d450a6b4325523815b86eb9089fba9ade97e81ffc 3004 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "vs.analyzer/reader-accum-new"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "greater-than"
+leaf fn 5 "vs.analyzer/zh-body-lit-wrap"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/zh-has?"
+leaf fn 8 "do"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-list"
+inline vs.analyzer/zh-l
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120

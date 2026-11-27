@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/zh-has?
+source src/vs/analyzer.vs
+span sha256:cdc19fd60ba83e6f4341eaad06d3bb73381bccd4dd44d039d3082fbd2edf627d 749
+module fn fn.wasm sha256:1d04e3a8dd3273f4e8034be8943cdaa1c1722d3bdee87e748d7ecb82f63c3db2 2784 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "reduce"
+leaf fn 4 "reduce-kv"
+leaf fn 5 "loop"
+leaf fn 6 "vs.analyzer/zh-sp-shape?"
+leaf fn 7 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 8 "comment"
+leaf fn 9 "vs.analyzer/zh-has?"
+layout value
+minter e006e46209772613a43e7bd3b3ef8015fee05de03ef1ac0cee64a5d862d66120
