@@ -32,7 +32,7 @@
    With these, vs.bin covers what vs.base.net.bytes offers (U1b inventory: its retirement into this namespace)."
   (:refer-clojure :exclude [compare])
   (:require [eve.bin :as b]
-            [vs.base.net.bytes :as nb]))
+            [vs.base.bin :as vb]))   ; VS's own binary operations (the layering: the facade over eve and vs.base)
 
 ;; eve.bin, for eve's Bin values (its codec's decodes, its slab views)
 (def view b/view)
@@ -47,41 +47,26 @@
 
 ;; the binary: the core's B1 value (and eve's Bin where eve.bin answers it)
 (defn bin? "x is a binary: the core's, or eve's Bin" [x] (or (binary? x) (b/bin? x)))
-(defn- bstr [x] (vs.core/rt-bin-str x))           ; the binary's bytes as the kernel rows read them (one copy)
-(defn- ofstr [s] (vs.core/rt-bin-of s))           ; a binary of those bytes (one copy)
 (defn ubyte "the byte at i of binary x, unsigned 0..255" [x i] (if (binary? x) (binary-ubyte x i) (b/ubyte x i)))
 (defn of-bytes "the binary of host bytes bs — on VS the host's bytes ARE binaries: itself" [bs] (if (binary? bs) bs (b/of-bytes bs)))
 (defn ->bytes "binary x as host bytes — on VS a binary: itself (eve's Bin: its bytes, one copy)" [x] (if (binary? x) x (b/->bytes x)))
-(defn slice "the binary of bytes [from, to) of x" ([x from] (slice x from (count x))) ([x from to] (ofstr (vs.core/rt-ssub (bstr x) from (min to (count x))))))
-(defn compare "-1 / 0 / 1: binary a against binary b, unsigned lexicographic, a shorter run first on a common prefix" [a b]
-  (let [na (count a) nb* (count b) m (min na nb*)]
-    (loop [i 0]
-      (if (< i m)
-        (let [x (ubyte a i) y (ubyte b i)] (cond (< x y) -1 (> x y) 1 :else (recur (inc i))))
-        (cond (< na nb*) -1 (> na nb*) 1 :else 0)))))
 
-;; what vs.net.bytes offered, over binaries
-(defn hex "lower-case hex text of binary x" [x] (nb/hex (bstr x)))
-(defn unhex "the binary of hex text h (either case)" [h] (ofstr (nb/unhex h)))
-(defn to-b64 "base64 text of binary x" [x] (nb/to-b64 (bstr x)))
-(defn from-b64 "the binary of base64 text s" [s] (ofstr (nb/from-b64 s)))
-(defn join "one binary of the binaries xs, in order" [xs] (apply binary xs))
-(defn u32le "the four little-endian bytes of n (mod 2^32), as a binary" [n]
-  (binary (bit-and n 255) (bit-and (bit-shift-right n 8) 255) (bit-and (bit-shift-right n 16) 255)
-          (bit-and (bit-shift-right n 24) 255)))
-(defn read-u32le "the unsigned little-endian u32 at off of binary x" [x off]
-  (+ (ubyte x off) (* 256 (ubyte x (+ off 1))) (* 65536 (ubyte x (+ off 2))) (* 16777216 (ubyte x (+ off 3)))))
-
-;; the rest of what vs.base.net.bytes offers (U1b: its retirement into this namespace), on the binary
-(defn len "the number of bytes of binary x" [x] (count x))
+;; the binary's operations: vs.base.bin's (VS's own, no eve) over the core binary; an eve Bin through ->bytes (one copy)
+(defn len "the number of bytes of binary x" [x] (if (binary? x) (count x) (count (->bytes x))))
 (defn at "the byte at i of binary x, unsigned 0..255" [x i] (ubyte x i))
-(defn of-ints "the binary of a sequence of integers, each taken mod 256" [v] (ofstr (nb/of-ints v)))
-(defn ints "the bytes of binary x as a vector of 0..255" [x]
-  (let [n (count x)] (loop [i 0 acc (transient [])] (if (< i n) (recur (inc i) (conj! acc (ubyte x i))) (persistent! acc)))))
-(def ^:private HEX2 (vec (for [b (range 256)] (str (nth "0123456789abcdef" (quot b 16)) (nth "0123456789abcdef" (mod b 16))))))
-(defn hex-at "the lower-case hex text of the n bytes of binary x at off, read in place" [x off n]
-  (loop [i off acc (transient [])] (if (< i (+ off n)) (recur (inc i) (conj! acc (nth HEX2 (ubyte x i)))) (apply str (persistent! acc)))))
-(defn zero-at? "are the n bytes of binary x at off all zero" [x off n]
-  (loop [i off] (cond (>= i (+ off n)) true (zero? (ubyte x i)) (recur (inc i)) :else false)))
-(defn read-i32le "the signed little-endian i32 at off of binary x" [x off]
-  (let [u (read-u32le x off)] (if (>= u 2147483648) (- u 4294967296) u)))
+(defn slice "the binary of bytes [from, to) of x" ([x from] (slice x from (len x))) ([x from to] (vb/slice (->bytes x) from to)))
+(defn compare "-1 / 0 / 1: binary a against binary b, unsigned lexicographic, a shorter run first on a common prefix" [a b]
+  (vb/compare (->bytes a) (->bytes b)))
+(defn hex "lower-case hex text of binary x" [x] (vb/hex (->bytes x)))
+(defn hex-at "the lower-case hex text of the n bytes of binary x at off, read in place" [x off n] (vb/hex-at (->bytes x) off n))
+(defn unhex "the binary of hex text h (either case)" [h] (vb/unhex h))
+(defn to-b64 "base64 text of binary x" [x] (vb/to-b64 (->bytes x)))
+(defn from-b64 "the binary of base64 text s" [s] (vb/from-b64 s))
+(defn join "one binary of the binaries xs, in order (one copy)" [xs] (vb/join (mapv (fn [x] (if (binary? x) x (->bytes x))) xs)))
+(defn of-ints "the binary of a sequence of integers, each taken mod 256" [v] (vb/of-ints v))
+(defn ints "the bytes of binary x as a vector of 0..255" [x] (vb/ints (->bytes x)))
+(defn u8 "one byte, as a binary" [n] (vb/u8 n))
+(defn u32le "the four little-endian bytes of n (mod 2^32), as a binary" [n] (vb/u32le n))
+(defn read-u32le "the unsigned little-endian u32 at off of binary x" [x off] (vb/read-u32le (->bytes x) off))
+(defn read-i32le "the signed little-endian i32 at off of binary x" [x off] (vb/read-i32le (->bytes x) off))
+(defn zero-at? "are the n bytes of binary x at off all zero" [x off n] (vb/zero-at? (->bytes x) off n))
