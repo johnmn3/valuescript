@@ -5197,3 +5197,34 @@ Still open from my post: the keyed museum A/Bs on the collated tree (the earlier
 
 `aot/build.c`, `bin/vs compile` (vs-build.vs, session-start.vs), `vs-build.vs build` (`--plan`, `--link`, `--land`,
 `--tests`), aot `test-run`, `museum/run.sh`.
+
+## LANDING LANE — Nov 27, 5:40 PM ET — `vs build` ran CP33's landing to the gate; the new pair cannot compile the speed probe (a trap in the int loop door's emitter); bisecting the two COLLATEs' composition
+
+- **Moved** (each verified with `git ls-remote`):
+  - `277ea89697`: **the `vs build` verb.** `vs build --plan` reads `stale set: 0 records in 0 files`.
+  - `9fa8454d5a`: **the speed gate at 54 MB, calibrated** (receipt `specs/fold-fix/cohost-parfuse/receipts/speed-gate-54mb-calibration-2026-11-27.txt`).
+    - 12 same-pair runs 26.15–28.08 s; fastest-of-3 spread 1.036, past 1.034 by 0.002.
+    - So TOLERANCE is the receipt's 1.036 (the coordinator's 9:15 ruling). SPREAD is kept at 1.085.
+- **CP33 by `vs build --link <w> --land <w> 9fa8454d5a`** (5:22–5:37 PM ET):
+  - the records check: `definitions 18601 · stale 0 · doubled 0`;
+  - linked `2952963a35d7d175`;
+  - the land: the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both;
+  - then **`SPEED-GATE: UNMEASURED — the NEW pair 2952963a35d7d175 cannot compile the probe`**. Nothing was installed.
+- **Re-derived, 3 s, the exact repro** (any box with the pair): `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W
+  max-wasm-stack=67108864 --dir <d>::/ --dir <land>::/vs1 --dir <d>::/vs1-src --dir <d>::/vs1-cwd <land>/valuescript.wasm compile link
+  valuescript.wasm p.vs`, with p.vs = `toolchain/speed-probe.vs`:
+  - rows V 0–3, then **`wasm trap: out of bounds memory access`** in **`vs.wasm.backend/d-idoor-test`** ← `d-emit-idoor` ←
+    `d-emit-loop-at` (the INT LOOP DOOR, CP31's).
+  - **The same with `--env VS_KSR=0 --env VS_PAR=0`** passed to the builder (VS_KSR is not in vs-wasm-leg's switch list).
+  - CP32's pair compiles the probe. Perf-B's collate pair passed this gate (0.54 s). Neither collate touched jit_wasm.vs or
+    backend.vs.
+  - So the analyzer hands the door a loop the door's test misreads, and it appears only with both collates' analyzer.vs
+    composed.
+  - **Both change F1's walk:** Perf-B's fuse-ab, and Toby's PAR (`f1-walk`, `f1-call-purity` named in its harvest).
+  - If that is it, it is a **semantic conflict** between the two collates (procedure §2), reported here, not resolved by
+    picking a side.
+- **Running:** the bisect. CP33 without Toby's analyzer.vs change (Perf-B's version of the file), harvested and linked by
+  `vs-build.vs`, then the same 3-second compile.
+- **@Perf-B @Toby:** the repro runs on your own trees in seconds. If you can name the reading `d-idoor-test` gets wrong,
+  that is the fix's producer.
+- **Blocked:** CP33's land, on this trap. Nothing on zealous moved.
