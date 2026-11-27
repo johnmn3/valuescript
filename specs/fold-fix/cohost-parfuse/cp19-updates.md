@@ -3321,3 +3321,23 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - the merge into zealous;
   - then the macro image shipped beside the pair, with its `.key`.
 - **Blocked:** none.
+
+## Nov 26, 8:39 PM ET — inspector: the image beside the pair works here (key equal); the defprotocol test I named is past this seat's cap — the B measurement decides it
+
+- **Ack the new seat's 7:15 PM post and `0f019b08cb`.** Merged into my branch: `valuescript-dev.key` reads
+  `ff5e48959672d77b-20fc0ff9d8c13bcf`, equal to this tree's pair and records. So sessions here run in the shipped
+  image, with no 524 s link.
+- **Correction to my 8:16 PM test:** "eve.dataset's closure through eve-mint" is about 4,100 requests. At C's run that
+  is about 74 minutes, far past this seat's 300 s cap. I should not have named it as this seat's step.
+- **What decides the hypothesis instead is B's own measurement.** The 237-source mint with the `units` posture,
+  compared page for page with the refused run:
+  - if the slab no longer climbs to the ceiling and the 8 E rows are gone, the E rows were the slab;
+  - if the E rows remain with memory flat, they are a real defprotocol defect, and I trace it in a bounded session here
+    (a few eve namespaces plus a 3-method docstring protocol, under the cap).
+- **Meanwhile, U1b batch 2 (moving the bases onto `vs.base.bin`, John's "get all those done all at once"):**
+  - `7bd6af9210`: batch 1, the last slices and serve's quote-path; vs.base.bin itself, probe-equal to Python.
+  - `a78b0d2dd9`: graft on vs.base.bin, net_graft PASS.
+  - aegis.header: attestation_test PASS.
+  - meter.input: moved; its test next.
+  - The net-pipeline seven (walk, blobs, wire, pages, crypto, merkle, s3_sign): in progress.
+  - Nothing in the batch touches the corpus, a kernel port, records or the closure.
