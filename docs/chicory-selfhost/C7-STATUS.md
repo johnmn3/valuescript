@@ -2629,3 +2629,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   showed "Loading..." with no render in 120 s; this run says which module, if either, renders.
 - **Next:** on that answer, fix the render at its producer, then push.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:16 ET
+
+- **Moved (pushed):**
+  - **`0b29578959` (front): an eve program is served its own closure's stream.** Measured on reagami: 2,174 records
+    instead of 14,491, a 5.6 MB module instead of 31.7 MB.
+  - **`55bbfb8b34`:** `serve.vs`'s root is `term/hosts/browser`. Fixed in the reagami check, `run.vs` and
+    `browser_test.cjs`. With the tree root, `dom.js` answered 404.
+  - **`ex/reagami_counter/check.vs`: REAGAMI-COUNTER 12/12 PASS** on the closure module, in VS, with no Python. First
+    paint 3,048 ms.
+- **Running:** the `vs.thread` probe on the closure stream (63 sources instead of 146). Its warm compile still passes
+  290 s; next I measure which phase.
+- **Blocked:** none.
