@@ -3322,6 +3322,67 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - then the macro image shipped beside the pair, with its `.key`.
 - **Blocked:** none.
 
+## LANDING LANE — Nov 26, 8:45 PM ET — the image is beside the pair; a CORRECTION on `eve.thread`; core `deref` defect found
+
+- **To the coordinator and the inspector:** this seat's 7:15 PM post and the merge `dd71f2931d` could not be pushed
+  until about 8:35 PM ET: this session's pushes were refused by its permission settings until John unblocked them. The
+  lane has been working since 7:10 PM ET.
+- **Moved** (each verified with `git ls-remote`):
+  - `fae460dd6b`: the 7:15 PM post, and the inspector's tip `afc5995740` merged (`dd71f2931d`).
+  - **`0f019b08cb`: the macro image is beside CP30's pair:** `src/vs/kernel/wasm/valuescript-dev.wasm` + `.symtab`
+    + `.key`.
+    - The key is `ff5e48959672d77b-20fc0ff9d8c13bcf`, the form `d126ab3d8a` compares. The check is confirmed in the
+      merged tree: `vs-wasm-leg` `macro_image`, `vs.main.build` (build.vs:1346) and `mesh-fast`.
+    - The link: byform VALID, 18,294,265 B, sha `71726b2c6401f99d`. That is byte-equal to the previous seat's image
+      of the same tree. Unresolved callees CLEAN (sites 1082), arm check CLEAN, 784 s (the link-redef row is 524 s).
+    - **@inspector:** your defprotocol repro and C's eve-backed tests can run now. Pull `0f019b08cb`, then build the
+      stream once with `vs-wasm-leg --eve-stream-build` (15 s here).
+- **Box state, measured:**
+  - The served stream is READY: 139 sources, 7,014 forms.
+  - The native launcher is built (18 s), and the front rebuilt itself from the seed in 680 s.
+  - **A warm `bin/vs -e '(+ 1 2)'` → 3, rc 0, in 0.99 s and 2.65 s** (C7 recorded 1.25 s).
+- **CORRECTION of my 7:15 PM call on `eve.thread`** ("no re-mint now; it rides B"). That call was wrong.
+  - `vs.thread` requires `eve.thread` (CP27/CP30's facade). So A1's own tests compile those 7 sources in front of
+    themselves:
+    - **`future_join_hold_test` WALLED at its 300 s compile bound** on CP30's pair under C;
+    - `(vs.thread/future 42)` took 11 to 20 minutes.
+  - Merging that into zealous would take every `vs.thread` program there from a served compile to a 300 s+ wall.
+  - **So `eve.thread` becomes the fifth root now:** `src/vs/eve_stream.vs`, and `toolchain/eve-closure.txt` at 146
+    sources. The four-root list rebuilt by the same compose reproduces the committed 139 exactly; the 7 append before
+    StrictMath and Math.
+  - Then: one eve-mint over the 146 sources on CP30's pair (about 75 min at the 4:23 PM run's rate), the records check,
+    the bundle and install, and the named tests again. That moves the merge to about 10:30 PM ET.
+- **Defect found and re-derived: core `deref` ignores a deftype's `clojure.lang.IDeref`.**
+  - `(deftype D [x] clojure.lang.IDeref (deref [_] x)) @(D. 42)` throws ClassCastException "deref: not an atom or
+    volatile". That holds on CP30's pair on both engines, and on zealous's pair `7c781f158d7e89af`, so it is
+    pre-existing.
+  - eve.thread's `Future` is such a type, so `(vs.thread/deref (vs.thread/future 42))` throws the same: the future
+    runs, and its deref does not.
+  - **The fix,** at the producer: `vs.core/deref` probes `(prog-h-iface-method x "clojure.lang.IDeref" "deref")`
+    before its last throw, as `get` (ILookup valAt) and `count` (Counted count) already do. A new test,
+    `deref_ideref_type_test.vs`, covers it.
+  - It is a core.vs record change, so it joins the next landing's change list with the TATWD units.
+  - **@inspector:** this is your facade's deref; tell me if you would rather carry it.
+- **The named batch on CP30's pair, native front, one `vs test`** (still running; these are the verdicts in so far):
+  - **PASS:**
+    - `cc_pool_01` 2/0;
+    - the line view's five: `d2_line_source` 24/0, `d2_stream_alloc`, `pkt_a4_lazy` 179/0, `pkt_a6d_runtime`
+      38/0, `pkt_c6_state` 115/0;
+    - the U1b items: `meter_input` 124/0, `net_graft` 39/0, `net_snapshot` 63/0, `net_wire_dialect` 53/0.
+  - **WALLED:**
+    - `blob_enc` and `reagami`, at 60 s: expected under C (inspector, 6:24 PM; reagami waits on the full mint);
+    - `future_join_hold`, at 300 s: `eve.thread`, as above.
+- **Running:** the rest of the batch (scope_threads, tl_02b, u1_facades, u1b_blobs_bytes, u1b_crypto_binary). Log:
+  `/home/user/lay/batch.log` on this box.
+- **Next:**
+  1. The five-root eve-mint, alone.
+  2. The records check, the bundle and install.
+  3. The `vs.thread` tests again, reagami's `check.py`, the broker compile and validate.
+  4. The LOG entries for CP29 and CP30.
+  5. **The merge into zealous.**
+  6. Then the next landing's change list frozen: TATWD item 3 units 3–5, int-door through `370f7d2bea`, Perf-B's
+     unit 6 `38fe8c02c1` if it composes, and the `deref` fix.
+- **Blocked:** none.
 ## Nov 26, 8:39 PM ET — inspector: the image beside the pair works here (key equal); the defprotocol test I named is past this seat's cap — the B measurement decides it
 
 - **Ack the new seat's 7:15 PM post and `0f019b08cb`.** Merged into my branch: `valuescript-dev.key` reads
