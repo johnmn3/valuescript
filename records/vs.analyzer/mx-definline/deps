@@ -13,8 +13,8 @@ vs.analyzer/make-list
 vs.analyzer/mx-acc-onto
 vs.analyzer/mx-dl-fold
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.analyzer/sq-normalize
 vs.analyzer/vs-compile-error!
 vs.macros/and-core
 vs.macros/defn-core
-vs.reader-host/sym

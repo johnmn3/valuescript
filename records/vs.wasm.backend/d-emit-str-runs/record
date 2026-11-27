@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-runs
 source src/vs/wasm/backend.vs
 span sha256:c07d3bfabab62f161f1596fff251ace69c66eeb740bd811063c447714fc89b45 834
-module fn fn.wasm sha256:c31cc29a3b6c98957285457808b808ed8cbbd368cbfc7bfcda433fd3a96a1123 2205 kind=1
+module fn fn.wasm sha256:bc8b587f9444cf6a1028b510bedbf11791344d32ff6f483515e47f09fa60fd23 2242 kind=1
 module clo-b310a7b53ad9ff79 clo-b310a7b53ad9ff79.wasm sha256:e1227de107de46519ec3d957a207a305805c9ca3a9213af2b91cfcb713d3b1eb 538 kind=1 cid=clo-b310a7b53ad9ff79 capc=4 argc=1
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
@@ -40,4 +40,4 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

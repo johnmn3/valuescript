@@ -1,30 +1,9 @@
 vs-record 1
 name vs.core/prog-h-c9-site
 source src/vs/core.vs
-span sha256:c515e76d0a32a55988e253a2976da8f96d2091acfa48adb4a3b362b6c5c85baf 634
-module fn fn.wasm sha256:b66be093f64b119a5c23664280a57ae46ef34f914aff812b1256b98a4611b54c 2474 kind=1
-module clo-b3bd4a39723785cb clo-b3bd4a39723785cb.wasm sha256:cbae225c3e977ef8142ff4d591c07f7859ceb82e9b8eb1b2f6be177a429a73ba 359 kind=1 cid=clo-b3bd4a39723785cb capc=2 argc=2
-module clo-8055b7c776af8b57 clo-8055b7c776af8b57.wasm sha256:d09db368f1d84f054a895d58d5134e50724dee2a8d4b49d7f0073d4ebf64fddf 360 kind=1 cid=clo-8055b7c776af8b57 capc=3 argc=1
+span sha256:c72d01088a940a1732e1ea382d117d99e7ff6379ed39456d543b7d7931964eae 105
+module fn fn.wasm sha256:028e12ce2ee06e6fb97713d6e0b9bef500aca9fa63d5a472f36256378a900d8c 428 kind=1
 leaf fn 0 "vs.core/rt-nil"
-leaf fn 1 "vs.core/prog-h-fold-slices-of"
-leaf fn 2 "values-equal"
-leaf fn 3 "\x02:vs.fold/none"
-leaf fn 4 "vs.core/rt-zipmap"
-leaf fn 5 "vs.core/rt-vec0"
-leaf fn 6 "vs.core/rt-vcount"
-leaf fn 7 "vs.core/rt-ident?"
-leaf fn 8 "vs.core/rt-num?"
-leaf fn 9 "vs.core/rt-float?"
-leaf fn 10 "vs.core/rt-xnum?"
-leaf fn 11 "vs.core/rt-num"
-leaf fn 12 "less-than"
-leaf fn 13 "clo-b3bd4a39723785cb"
-leaf fn 14 "clo-8055b7c776af8b57"
-leaf fn 15 "vs.core/prog-h-fold-site"
-leaf fn 16 "\x02:vs.fold/c9-deopt"
-leaf clo-b3bd4a39723785cb 0 "vs.core/prog-h-c9-comb"
-leaf clo-8055b7c776af8b57 0 "vs.core/prog-h-c9-slice"
-inline vs.core/prog-h-c9-seed
-inline vs.core/prog-h-c9-small?
-layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,714580cf40b6f852897019686602fb4a07018e42f17b52897a389b304b027250,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+leaf fn 1 "vs.core/prog-h-c9-site-s"
+layout none
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

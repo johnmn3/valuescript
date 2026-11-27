@@ -14,6 +14,7 @@ vs.analyzer/mx-acc-onto
 vs.analyzer/mx-defmacro-arities
 vs.analyzer/mx-register!
 vs.analyzer/reader-accum-push
+vs.analyzer/reader-symbol
 vs.core/rt-drop-own
 vs.macros/defn-core
 vs.reader-host/sym

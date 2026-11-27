@@ -73,10 +73,10 @@ b0+1431 2 20 89 20 115
 b0+1437 2 20 74 20 116 vs.analyzer/accumulator-1
 b0+1449 2 20 59 21 97 vs.analyzer/__vs-jsConcat
 b0+1451 2 21 74 21 96 vs.analyzer/form-slice
-b0+1842 2 20 59 21 97 vs.analyzer/__vs-jsConcat
-b0+2328 2 20 48 21 98
-b0+2332 2 20 33 21 99 vs.analyzer/accumulator-1
-b0+2344 2 17 18 21 100 vs.analyzer/__vs-jsConcat
-b0+2830 2 17 7 21 101
-b0+2834 2 8 5 21 102
-b0+2835 0 0 0 0 0
+b0+1866 2 20 59 21 97 vs.analyzer/__vs-jsConcat
+b0+2400 2 20 48 21 98
+b0+2404 2 20 33 21 99 vs.analyzer/accumulator-1
+b0+2416 2 17 18 21 100 vs.analyzer/__vs-jsConcat
+b0+2950 2 17 7 21 101
+b0+2954 2 8 5 21 102
+b0+2955 0 0 0 0 0

@@ -13,30 +13,30 @@ b0+655 2 23 25 24 76 vs.macros/-acc5
 b0+657 2 24 40 24 53 vs.macros/-sym
 b0+667 2 24 32 24 71 vs.macros/-list2
 b0+669 2 24 54 24 70 vs.macros/m08-quote
-b0+1096 2 24 32 24 71 vs.macros/-list2
-b0+1513 2 23 25 24 76 vs.macros/-acc5
-b0+1549 2 18 23 25 44 vs.macros/-acc-push
-b0+1551 2 25 25 25 43 vs.macros/m08-pr-str
-b0+1978 2 18 23 25 44 vs.macros/-acc-push
-b0+1988 2 17 21 26 40 vs.macros/-acc-push
-b0+1998 2 16 19 26 41 vs.macros/-make-list
-b0+2397 2 15 17 29 49
-b0+2398 2 27 27 27 39 vs.macros/-sym
-b0+2408 2 27 19 29 48
-b0+2410 2 28 29 28 41 vs.macros/-sym
-b0+2420 2 28 21 28 59 vs.macros/-list2
-b0+2422 2 28 42 28 58 vs.macros/m08-quote
-b0+2849 2 28 21 28 59 vs.macros/-list2
-b0+3266 2 27 19 29 48
-b0+3268 2 29 25 29 43 vs.macros/m08-pr-str
-b0+3701 2 27 19 29 48
-b0+3707 2 15 17 29 49
-b0+3708 2 2 3 32 49
-b0+3710 2 30 13 30 25 vs.macros/-sym
-b0+3720 2 30 5 32 48 vs.macros/-list3
-b0+3723 2 31 7 31 24 vs.macros/-vec2
-b0+4164 2 30 5 32 48 vs.macros/-list3
-b0+4167 2 32 19 32 38 vs.macros/-list2
-b0+4608 2 32 7 32 47
-b0+4614 2 30 5 32 48 vs.macros/-list3
-b0+5067 0 0 0 0 0
+b0+1122 2 24 32 24 71 vs.macros/-list2
+b0+1565 2 23 25 24 76 vs.macros/-acc5
+b0+1601 2 18 23 25 44 vs.macros/-acc-push
+b0+1603 2 25 25 25 43 vs.macros/m08-pr-str
+b0+2056 2 18 23 25 44 vs.macros/-acc-push
+b0+2066 2 17 21 26 40 vs.macros/-acc-push
+b0+2076 2 16 19 26 41 vs.macros/-make-list
+b0+2501 2 15 17 29 49
+b0+2502 2 27 27 27 39 vs.macros/-sym
+b0+2512 2 27 19 29 48
+b0+2514 2 28 29 28 41 vs.macros/-sym
+b0+2524 2 28 21 28 59 vs.macros/-list2
+b0+2526 2 28 42 28 58 vs.macros/m08-quote
+b0+2979 2 28 21 28 59 vs.macros/-list2
+b0+3422 2 27 19 29 48
+b0+3424 2 29 25 29 43 vs.macros/m08-pr-str
+b0+3887 2 27 19 29 48
+b0+3893 2 15 17 29 49
+b0+3894 2 2 3 32 49
+b0+3896 2 30 13 30 25 vs.macros/-sym
+b0+3906 2 30 5 32 48 vs.macros/-list3
+b0+3909 2 31 7 31 24 vs.macros/-vec2
+b0+4380 2 30 5 32 48 vs.macros/-list3
+b0+4383 2 32 19 32 38 vs.macros/-list2
+b0+4854 2 32 7 32 47
+b0+4860 2 30 5 32 48 vs.macros/-list3
+b0+5343 0 0 0 0 0

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/wext-sc-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:38160cdbe48c1edc63739a091d1a2a54b0a2d7fddc74918e1cceebd9cedf5445 166
-module fn fn.wasm sha256:456b8ddef98e7fd9c08f07d8aad2f2ebee0ae8ad759eeb0ecb98bd18656ba493 4310 kind=1
+module fn fn.wasm sha256:629e188035c9dff33caf688ad9e15d44fd90cc52a57d8b07781d39a1c3a4c3bb 4334 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
@@ -11,4 +11,4 @@ leaf fn 4 "vs.jit-wasm/frame-create"
 leaf fn 5 "conj"
 inline vs.jit-wasm/-vconj
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

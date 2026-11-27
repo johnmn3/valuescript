@@ -11,12 +11,12 @@ b0+73 2 5 25 5 43 vs.macros/-kw
 b0+83 2 4 18 6 67 vs.macros/-acc6
 b0+85 2 5 69 5 76 vs.macros/-acc0
 b0+89 2 5 58 5 84 vs.macros/-acc-into
-b0+264 2 5 44 5 85 vs.macros/-make-vector
-b0+637 2 4 18 6 67 vs.macros/-acc6
-b0+639 2 6 25 6 40 vs.macros/-kw
-b0+649 2 4 18 6 67 vs.macros/-acc6
-b0+651 2 6 41 6 66
-b0+657 2 4 18 6 67 vs.macros/-acc6
-b0+699 2 4 7 6 68 vs.macros/-make-map
-b0+1072 2 3 5 6 69 vs.macros/-list3
-b0+1469 0 0 0 0 0
+b0+288 2 5 44 5 85 vs.macros/-make-vector
+b0+685 2 4 18 6 67 vs.macros/-acc6
+b0+687 2 6 25 6 40 vs.macros/-kw
+b0+697 2 4 18 6 67 vs.macros/-acc6
+b0+699 2 6 41 6 66
+b0+705 2 4 18 6 67 vs.macros/-acc6
+b0+747 2 4 7 6 68 vs.macros/-make-map
+b0+1144 2 3 5 6 69 vs.macros/-list3
+b0+1565 0 0 0 0 0

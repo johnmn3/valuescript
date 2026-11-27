@@ -8,6 +8,8 @@ b0+259 2 6 49 6 134
 b0+269 2 5 34 6 135
 b0+273 2 4 18 6 136
 b0+277 2 4 3 7 94 vs.wasm.backend/dcall-form
+b0+279 2 7 15 7 31
+b0+285 2 4 3 7 94 vs.wasm.backend/dcall-form
 b0+287 2 7 39 7 61 vs.jit-wasm/ir-call-argc
 b0+448 2 7 36 7 64
 b0+536 2 7 32 7 93

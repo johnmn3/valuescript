@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f6-c9-emit
 source src/vs/analyzer.vs
-span sha256:4eb8f8e74a41dbec5a8a8f27d84d00083a94266f5a635bb86c1f12b7d3036902 1535
-module fn fn.wasm sha256:15046238a3fada11b438e0b6079bfe48ef15e7f21aa6bc151e61afe3bbf40c45 3282 kind=1
+span sha256:35f41d976e00153eaf85f14a4af92551cfd354143be405532af6d75837af410a 4538
+module fn fn.wasm sha256:1f4c92ac4ee6d2e7697381f6572fe0afe39d84c79e8f47a6a7c66fab1251b974 4796 kind=1
 leaf fn 0 "i--vs-c9"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "b--vs-c9"
@@ -12,20 +12,30 @@ leaf fn 5 "vs.analyzer/accumulator-3"
 leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "values-equal"
 leaf fn 8 "vs.analyzer/accumulator-2"
-leaf fn 9 "vs.analyzer/accumulator-4"
-leaf fn 10 "prog-h-c9-site"
-leaf fn 11 "vs.core"
-leaf fn 12 "vs.analyzer/f6-direct-walk"
-leaf fn 13 "none"
-leaf fn 14 "vs.fold"
-leaf fn 15 "vs.reader-host/keyword"
-leaf fn 16 "vs.analyzer/accumulator-6"
-leaf fn 17 "fn"
-leaf fn 18 "vs.analyzer/reader-accum-new"
-leaf fn 19 "vs.analyzer/make-vector"
-leaf fn 20 "vs.analyzer/reader-accum-push"
-leaf fn 21 "let"
+leaf fn 9 "number?"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/f6-c9-locals-of"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/f6-c9-slice-form"
+leaf fn 15 "r--vs-c9"
+leaf fn 16 "rerun"
+leaf fn 17 "vs.fold"
+leaf fn 18 "vs.reader-host/keyword"
+leaf fn 19 "prog-h-c9-site"
+leaf fn 20 "vs.core"
+leaf fn 21 "vs.analyzer/f6-direct-walk"
+leaf fn 22 "none"
+leaf fn 23 "vs.analyzer/accumulator-6"
+leaf fn 24 "fn"
+leaf fn 25 "vs.analyzer/reader-symbol"
+leaf fn 26 "vs.analyzer/reader-accum-push"
+leaf fn 27 "let"
+leaf fn 28 "prog-h-c9-site-e"
+leaf fn 29 "if"
+leaf fn 30 "identical?"
+leaf fn 31 "clojure.core"
 inline vs.analyzer/f6-c9-rebuild
 inline vs.analyzer/f6-c9-walked
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,cdacfd502aad953791f1b204bbef22002f8a4120a703e15ff160c71c16214185,d225b5aaff7eced4bb8d398d2315adb3d3da43ea8441a5c638d36e038e2bad4d,57a116925c9a1b7100f278290e8f64e7af96bbf82354dd8f3c47f4da8255c87e,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

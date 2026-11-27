@@ -1,0 +1,8 @@
+vs-record 1
+name vs.core/prog-h-c9-lim52
+source src/vs/core.vs
+span sha256:9890be4207540bca1189cf7acdb6fc0b845f2103eaca9b3cd8d8fb9c43562912 49
+module value value.wasm sha256:db9f00df17e48ee1f5a9b6a9c300b8452d1690b29ba545b533e38bbb8d7b20f9 394 kind=2
+leaf value 0 "vs.core/rt-lng-bits"
+layout none
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

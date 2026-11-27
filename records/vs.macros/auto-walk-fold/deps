@@ -3,6 +3,7 @@
 >
 nil?
 not
+number?
 reader-symbol?
 vs.form-runtime/formCount
 vs.macros/-acc-into

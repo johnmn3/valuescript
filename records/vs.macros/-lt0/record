@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-lt0
 source src/vs/macros.vs
 span sha256:f4345ce26e3b191e46bf12e76e75967cd634e341ca248cf5ca92105c5fabb223 40
-module fn fn.wasm sha256:a813c43d7091a379beae7d61b19a6be97a011d2d0c8aa31aa02e95b9bcdd657f 1010 kind=1
+module fn fn.wasm sha256:1b1c8cfe1a47f6ffb3be2a6e1eead7d652c2e915f5d63baf5e42cc3654a0e786 1034 kind=1
 leaf fn 0 "<"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -15,4 +15,4 @@ leaf fn 8 "vs.form-runtime/makeList"
 inline vs.macros/-list3
 inline vs.macros/-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

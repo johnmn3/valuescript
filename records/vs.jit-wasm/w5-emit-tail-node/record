@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-tail-node
 source src/vs/jit_wasm.vs
 span sha256:e351c81e2ef22841eb82c9ee164e379ffcf7d9b9fb2aba825403348dd06e8e37 4189
-module fn fn.wasm sha256:6eb1355c98920e9f3a7d51e53c00cbc4e06817ff1cfdaf31ab1a0f097da2c0c9 8773 kind=1
+module fn fn.wasm sha256:f4020b1f39c1ad2be6dc0beccbf5d2e83f41d66596dd0ebea44d22f153824c66 8799 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.jit-wasm/w5-emit-recur"
 leaf fn 2 "test"
@@ -86,4 +86,4 @@ inline vs.jit-wasm/w5-sc-depth
 inline vs.jit-wasm/w5-typekey-call?
 inline vs.jit-wasm/w5-typekey-marker
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

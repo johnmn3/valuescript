@@ -1,0 +1,4 @@
+vs.analyzer/accumulator-3
+vs.analyzer/make-list
+vs.macros/defn-core
+vs.reader-host/sym

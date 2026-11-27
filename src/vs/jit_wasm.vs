@@ -35,7 +35,7 @@
 ;; in this file."
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
-(declare w5-rung-simple? w5-field-int32? w5-emit-rung-mmap w5-emit-rung-field w5-rung-test? w5-rung-nilfold? w5-rung-intfold?)
+(declare w5-rung-simple? w5-field-int32? w5-emit-rung-mmap w5-emit-rung-field w5-rung-test? w5-rung-nilfold? w5-rung-intfold? w5-emit-rung-noret w7i-tail-after-slash)
 (declare rt-pos-enter rt-pos-leave wasm-intern-str core-name? symref-name emit-gap)
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
@@ -3601,14 +3601,25 @@
     (let [tn (ir-type-key node)] (or (= tn 0x4e4c4f43) (= tn 0x4e4c4954)))
     false))
 (declare w5-served-long-if?)
+;; THE ARM THAT NEVER RETURNS (perf-B 2026-11-27): an `if` one of whose arms is a call that never returns
+;; (w5-ah-noreturn-callee?) is the rung class of its other arm — the class a loop's tail walk already gives such an exit
+;; (w5-tail-rung-mt). The arm is emitted as the call, its value dropped, then `unreachable` (w5-emit-rung-noret). C9's fused
+;; slice step, (if (int? x) (if (< x hi) … (vs.core/prog-h-fold-deopt!)) (vs.core/prog-h-fold-deopt!)), then answers a rung
+;; long and its accumulator is no box
+(defn w5-rung-noret? [node] (if (nil? node) false (and (= (ir-type-key node) 0x4e43414c) (w5-ah-noreturn-callee? node))))
 (defn w5-rung-if-mt [node env]
   (let [els (ir-if-else node)]
     (if (nil? els)
       -1
-      (let [a (w5-rung-mt (ir-if-then node) env)]
-        (if (< a 0)
-          (if (w5-served-long-if? node env) 0xF2 -1)   ;; THE SERVED SHAPE IN THE RUNG (F3h, below)
-          (if (= a (w5-rung-mt els env)) a -1))))))
+      (let [thn (ir-if-then node)]
+        (cond
+          (w5-rung-noret? thn) (if (w5-rung-noret? els) -1 (let [b (w5-rung-mt els env)] (if (w5-rung-type? b) b -1)))
+          (w5-rung-noret? els) (let [a (w5-rung-mt thn env)] (if (w5-rung-type? a) a -1))
+          :else
+          (let [a (w5-rung-mt thn env)]
+            (if (< a 0)
+              (if (w5-served-long-if? node env) 0xF2 -1)   ;; THE SERVED SHAPE IN THE RUNG (F3h, below)
+              (if (= a (w5-rung-mt els env)) a -1))))))))
 ;; THE SERVED SHAPE IN THE RUNG (F3h, ported from claude/upbeat-dijkstra-yu8lmo, perf-1brc-revive2 2026-10-26): a program
 ;; namespace's `(.charCodeAt s i)` reaches the emitter as analyzer.vs java-served-node's `(if (if (rt-map? s) (get s :vs-type)
 ;; false) (vs.interop/invoke s "charCodeAt" i) (.charCodeAt s i))` — a shim instance takes the invoke, any other receiver the
@@ -3672,8 +3683,28 @@
 ;; rung class of its body under its bindings. A `(recur (inc i) (let [a (* i 2) b (+ a 1)] (+ s (- b a))))` feed then types
 ;; s long, as the same let around the recur does. MEASURED before (vs/bench/scope_cost_bench.vs let-feed row, q10): the
 ;; let-as-feed boxed s and opened two scopes an iteration, 4.006 µs and 25 allocs, the let-around-recur 0.002 µs and none
+;; THE RUNG-BOUND LET (perf-B 2026-11-27): a let whose every binding is a rung value — each init of a rung class under the
+;; bindings before it, kept at that class (not demoted) — holds nothing either, whatever its body calls: a let opens no
+;; scope (w5-sc-open?, L24 R6 — its temporaries are the enclosing fn body's or loop iteration's), and an unboxed binding is
+;; no block to keep. It is the rung class of its body. F1's beta writes each stage fn as such a let in a binding's init —
+;; (let [y (let [p i] (* p p))] …), (let [y2 (let [q y] (mod q 1000003))] …) — and the call in the body (num-mod is no
+;; pure node for w5-sc-pure?) refused the elided form, so the stage's answer, then the accumulator, boxed. MEASURED before
+;; (pair 21f7e245, PB box, n = 100,000, .../pb/fuse/hand.vs): F1's range arm for (->> (range n) (map #(* % %)) (filter
+;; even?) (map #(mod % 1000003)) (reduce + 0)) written by hand 708 ns and 1.00 allocations an element; the same loop with the
+;; two beta lets written away 15 ns and 0
+(defn w5-rung-bound-let? [node env]
+  (let [nb (nbinds node)]
+    (loop [i 0 e env]
+      (if (< i nb)
+        (let [slot (ir-bind-slot node i)
+              init (bind-init node i)
+              r (w5-rung-mt init e)]
+          (if (and (w5-rung-type? r) (= (w5-demote-type e slot r) r))
+            (recur (inc i) (w5-env-put e slot r))
+            false))
+        true))))
 (defn w5-rung-let-mt [node env]
-  (if (w5-sc-elide? node env) (w5-rung-mt (ir-body node) (w5-let-env node env)) -1))
+  (if (or (w5-sc-elide? node env) (w5-rung-bound-let? node env)) (w5-rung-mt (ir-body node) (w5-let-env node env)) -1))
 ;; a binding's / a recur feed's type: the rung class when it has one, else what the walk answers
 (defn w5-init-mt [init env]
   (let [r (w5-rung-mt init env)]
@@ -3691,14 +3722,24 @@
   (if (and (w5-f5?) (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1))
     (let [nm (call-core-name test)
           a (call-arg test 0)]
-      (and (= nm "int?")
-           (= (ir-type-key a) 0x4e4c4f43)
-           (w5-guard-param? env (ir-local-slot a))))
+      ;; a program's int? reaches here as vs.core/num-int? (analyzer.vs num-name) — MEASURED, pair 19778dc7: the fused C9
+      ;; slice's (int? x) kept the num-int? call (a box of x an element, 0.97 allocations) while "int?" alone was named
+      (and (or (= nm "int?") (= (uni-callee-name test) "vs.core/num-int?"))
+           (or (and (= (ir-type-key a) 0x4e4c4f43) (w5-guard-param? env (ir-local-slot a)))
+               ;; THE LONG IS AN INT (perf-B 2026-11-27): any operand the rung classes long (0xF2) — an unboxed i64 the
+               ;; frame computed — is an integer of the tower too (C9's fused slice step tests (int? x) of a stage's answer)
+               (= (w5-rung-mt a env) 0xF2))))
     false))
 (defn w5-rung-nilfold? [test env]
   (if (and (w5-f3f?) (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1))
-    (let [nm (call-core-name test)]
-      (and (or (= nm "nil?") (= nm "reduced?"))
+    ;; a program's reduced? reaches the emitter as the bare vocabulary word "reduced?" (VS_RUNG=why: first-impure=call:reduced?),
+    ;; which call-core-name answers "" for (the kernel's core-name? does not list it; it lists nil?) — so the fold never fired
+    ;; in a program. MEASURED, pair 62489c16 / d04ecdf4 (pb/fuse/rd2.vs, n = 100,000): (let [a (+ acc y)] (if (reduced? a) a
+    ;; (recur …))) 1,616–1,657 ns and 3.91 allocations an element, the same loop with (nil? a) 13.1–13.9 / 0. F1's non-symbol
+    ;; reducer path (every fn-literal F, C9's fused slice step) tests (reduced? a) each element. A user's own reduced? is a
+    ;; qualified name (<ns>/reduced?), never these
+    (let [nm (call-core-name test) un (uni-callee-name test)]
+      (and (or (= nm "nil?") (= nm "reduced?") (= un "reduced?") (= un "clojure.core/reduced?") (= un "nil?") (= un "clojure.core/nil?"))
            (w5-rung-type? (w5-rung-mt (call-arg test 0) env))))
     false))
 ;; the fused tests (w5-emit-test-node): a compare / sign / parity call over rung operands, a raw 0/1
@@ -6546,11 +6587,14 @@
         (w5-emit-rung-charcode mb (ir-if-else node) env)
         (= tn 0x4e494620) (do (w5-emit-test mb (ir-if-test node) env)
                               (vs.jit.wasm-builder/if-result mb (w6-valtype target))
-                              (if (= (w5-rung-mt (ir-if-then node) env) target)
-                                (w5-emit-rung mb (ir-if-then node) env target)
-                                (w5-emit-rung-boxed-long mb (ir-if-then node) env))   ;; THE SERVED SHAPE IN THE RUNG (F3h): the shim call's answer as the long
+                              (cond
+                                (w5-rung-noret? (ir-if-then node)) (w5-emit-rung-noret mb (ir-if-then node) env)   ;; THE ARM THAT NEVER RETURNS
+                                (= (w5-rung-mt (ir-if-then node) env) target) (w5-emit-rung mb (ir-if-then node) env target)
+                                :else (w5-emit-rung-boxed-long mb (ir-if-then node) env))   ;; THE SERVED SHAPE IN THE RUNG (F3h): the shim call's answer as the long
                               (vs.jit.wasm-builder/wasm-buffer-else mb)
-                              (w5-emit-rung mb (ir-if-else node) env target)
+                              (if (w5-rung-noret? (ir-if-else node))
+                                (w5-emit-rung-noret mb (ir-if-else node) env)
+                                (w5-emit-rung mb (ir-if-else node) env target))
                               (vs.jit.wasm-builder/wasm-buffer-end mb))
         (= tn 0x4e4c4554) (w5-emit-rung-let mb node env target)   ;; an elided let (w5-rung-let-mt)
         (= tn 0x4e494e54) (w5-emit-rung-charcode mb node env)    ;; (.charCodeAt s i) (w5-char-code-at?)
@@ -6558,6 +6602,10 @@
         :else (emit-gap))
       target)
     (emit-gap)))
+;; THE ARM THAT NEVER RETURNS's emission (w5-rung-if-mt): the call, its value dropped, then `unreachable` — the loop tail's form
+;; (w5-emit-tail-node), valid at any block type
+(defn w5-emit-rung-noret [mb node env]
+  (w5-emit-typed mb node env) (vs.jit.wasm-builder/wasm-buffer-drop mb) (w5-op mb 0x00))
 ;; an elided let as a rung value (w5-rung-let-mt): each binding at its own type, set; then the body raw at target — no
 ;; scope (it is elided) and no holds (its inits are pure)
 (defn w5-emit-rung-let [mb node env target]
@@ -18370,7 +18418,11 @@
 ;; value, `(throw-error (ex-info …))` as the stage-4 pre-pass spells `throw` — would keep its count and everything it
 ;; reaches past every toss (L24 R4: MEASURED 2026-10-24, +6.4 pages per eight caught throws of a 50-entry map). The
 ;; thrown value is logged in the throwing form's scope, which the catcher's close pops; the catch reads it before that.
-(defn w5-ah-noreturn-callee? [node] (= (w7i-tail-after-slash (uni-callee-name node)) "throw-error"))
+;; a call that never returns: the pre-pass's throw-error, and core's prog-h-fold-deopt! (it throws the fold deopt on every
+;; path — core.vs; C9's fused slice step calls it, analyzer.vs f6-c9-slice-form)
+(defn w5-ah-noreturn-callee? [node]
+  (let [nm (uni-callee-name node)]
+    (or (= (w7i-tail-after-slash nm) "throw-error") (= nm "vs.core/prog-h-fold-deopt!"))))
 ;; the scratch locals a subtree's calls need at once: a call's candidates are live while its arguments run, so its need is its candidate-kind
 ;; arguments plus the deepest need under it (an IRFn is its own root: its calls are another frame's)
 (defn w5-ah-need-kids [node tk]

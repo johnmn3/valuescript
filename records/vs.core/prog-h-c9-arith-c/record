@@ -1,15 +1,19 @@
 vs-record 1
 name vs.core/prog-h-c9-arith-c
 source src/vs/core.vs
-span sha256:7dc7dd2817e8e0443a1b0b662da1fd9326b76bb0a0e54d727a1e67d2410fe5a8 299
-module fn fn.wasm sha256:6baf1186eb44886c28c7e5c330ced771dc1873ff6f41a5fd95e1d3237862bd35 2520 kind=1
+span sha256:58f221c7827e230b59c4207a9add72b7e8936d3f8a9c52dbe22ec642128f0d87 275
+module fn fn.wasm sha256:b7c4d552a1509f0f569bba576167e453fdacb6613acb66ee79a400ad3f4f8246 5563 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-num?"
-leaf fn 2 "vs.core/rt-float?"
-leaf fn 3 "vs.core/rt-xnum?"
-leaf fn 4 "vs.core/rt-num"
-leaf fn 5 "less-than"
-leaf fn 6 "\x02:vs.fold/c9-deopt"
+leaf fn 2 "vs.core/rt-nkind"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/prog-h-c9-lim52"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/prog-h-c9-nlim52"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "\x02:vs.fold/c9-deopt"
 inline vs.core/prog-h-c9-small?
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/expand-cljs-type-leg
 source src/vs/macros.vs
 span sha256:e35416f05489bacce882a0c5a14bc7766b3aea6377cb7c89c2f5669d4107ce2c 199
-module fn fn.wasm sha256:8ebdd47352e0e810438286e98e2fe312fed0569a9e08e60e6e40d94dc20d614a 1159 kind=1
+module fn fn.wasm sha256:12127c3030b015102f879f29a3b0c7f377f1d5c0516ffed6a278d2a65c2cbd34 1183 kind=1
 leaf fn 0 "register-type!"
 leaf fn 1 "vs.cljs"
 leaf fn 2 "vs.reader-host/sym"
@@ -19,4 +19,4 @@ leaf fn 12 "vs.form-runtime/makeList"
 inline vs.macros/-leg-field-impls*
 inline vs.macros/-list3
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
