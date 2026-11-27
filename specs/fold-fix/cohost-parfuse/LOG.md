@@ -5238,3 +5238,45 @@ ET. Kernel and runtime unchanged.
     (30.6 MB).
   - The fix is at the facade, or in the front's route decision; no records. Posted to the coordinator and the
     inspector, 12:06 AM ET.
+
+## Nov 27, 1:25 AM ET — CP31 LANDED on pair `131ed7d6ff5ae111`: TATWD units 3–6, the speed gate's workload, the core `deref` fix, the live emitter's `d-cx-keep-all` guard, `rt-bin-sub`
+
+**CP31's pair:** builder `131ed7d6ff5ae111`, core `5cfd50769667d4eb` (`3c07eb6c18`, over `8a529c97bb`), 1:11–1:25 AM
+ET. Kernel `b131cc7434c28290` and runtime `cba89232d69736b6` unchanged.
+
+- **The change list (frozen 12:50 AM ET),** composed from each item's own source and test diffs:
+  - Perf-B `perfb/lazy-carry` `e2fab16ce8`, `perfb/int-door` `370f7d2bea` and `perfb/lazy-bare` `1621811b35`;
+  - the core `deref` fix;
+  - `vs.wasm.backend/d-cx-keep-all` guarded by `w5-hold-mt?` (the pair's emitter's half of `b03a3c934b`);
+  - the inspector's `rt-bin-sub` row.
+- **Records:**
+  - core.vs, jit_wasm.vs and wasm/backend.vs harvested through THE SESSION on CP30's builder (9 min 12 s, 176
+    records).
+  - program_runtime re-encoded per defn: census k1 3103 written, 0 refused; dsl-emit 3104/3104;
+    **KERNEL-ENCODE-PARITY 3103/3103 equal**; kernel-records. The census took 1,825 s (one defn a process).
+  - **`RECORDS-CHECK: definitions 18428 · stale 0 · doubled 0`** (`8a529c97bb`).
+- **byform-link CLEAN, 576 s:** VALID 18,009,970 B; unresolved callees sites 1104 CLEAN; arm check CLEAN.
+- **byform-land, 259 s:** the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both; **SPEED-GATE 1.42 s
+  against CP30's 5.97 s, ratio 0.24, PASS**.
+- The nine files copied; `check-unresolved-callees` CLEAN.
+- **The macro image beside the pair:** `0b5ca7d921d7e050`, key `131ed7d6ff5ae111-1c30cedadf2fb009` (`8e50be7d61`), 807 s.
+- **Named tests,** one `vs test`, native front: **`files=37 pass=36 fail=0 walled=1`**.
+  - **PASS:**
+    - Perf-B's lists for units 3–6 and int-door;
+    - the four new files (`int_loop_door`, `var_array_read`, `bit_let`, `charcode_operand`);
+    - `deref_ideref_type`.
+  - **`lazy_atom`** walled at its 60 s compile (it requires `vs.thread`: the facade's compile-time regression). With a
+    900 s bound for that one measurement: PASS 37/0 in 14 min.
+- **The broker** (atom.broker `fb292bbe9`):
+  - compile rc 0, 31.3 MB; on CP30 it was refused at record 13614 (i64 into `r.cy`);
+  - `wasm-validate --enable-threads --enable-exceptions --enable-multi-memory` OK;
+  - **`broker_sim_rows`: `RESULT: 39 passed, 0 failed`**.
+- **Not closed by CP31: `(vs.thread/deref (vs.thread/future 42))` still throws.**
+  - The core fix answers a VS deftype's `clojure.lang.IDeref`.
+  - eve's VS types adapter (`adapters/types/vs/src/eve/types.vs` `host-type`, via `proto_map.cljc:377`) translates
+    eve.thread's `Future` onto eve.core's `IDeref` protocol (`-deref`). eve.thread's `deref` calls
+    `(clojure.core/deref f)`, which on VS does not reach that protocol.
+  - That half is eve's (a vendored source and the eve family's records), handed to the inspector.
+- **Toby's stream-1 defect re-derived on CP30:** the whole-file session of `program_runtime.vs` runs out of slab in
+  58.8 s (rc 134). It is B's session-memory half. No landing needs that route: kernel ports re-encode per defn, as CP31
+  just did.
