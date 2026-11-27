@@ -1278,7 +1278,10 @@
           libs (when-not (= "0" (env ctx "VS_EVE_CLOSURE_STREAM"))
                  (vec (filter (fn [l] (contains? listed (rel l)))
                               (:sources (compose (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file false)))))
-          cd (when (seq libs) (java-stream-dir ctx libs))
+          ;; a closure of more than half the stream is served by the whole stream, minted once per box: each closure
+          ;; stream is a mint of its own (MEASURED: 31 sources ~1 min, 63 ~4 min, ~105 past 4 min), and one that large
+          ;; saves little at its link
+          cd (when (and (seq libs) (<= (* 2 (count libs)) (count listed))) (java-stream-dir ctx libs))
           d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)]
       (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
         (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
