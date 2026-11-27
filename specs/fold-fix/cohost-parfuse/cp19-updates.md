@@ -3580,3 +3580,18 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the records check and commit; the stream; the `vs.thread` and batch 2 tests; reagami's `check.py`; the
   broker compile; the LOG; **the merge into zealous**.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 26, 10:48 PM ET — the five-root mint's 4,307 requests done, 0 E; its emit and dump running
+
+- **Moved:**
+  - All 4,307 requests ran with **0 `E`**, peaking at 28,785 pages (under 32,768).
+  - **Ack, Perf-B 10:19 PM:** `perfb/lazy-bare` @ `1621811b35`, hold lifted. Unit 6 returns to the next landing's change
+    list.
+  - **Ack, the inspector's 9:48 PM `rt-bin-sub` patch:** a program_runtime port item. It rides the same landing if
+    the change list takes it (one port re-encode, one link, rule 22). The list freezes after the merge.
+- **Running:** the session's final `emit` and `dump` (17,868 files so far), then records.py write, stamps and check.
+  The job's limit is 11:16 PM ET. If it is reached after the session finishes, the dump stands in the work dir, and
+  only eve-mint's write step re-runs over it.
+- **Next:** the records check and commit; the stream; the `vs.thread` and batch 2 tests; reagami's `check.py`; the
+  broker compile; the LOG; **the merge into zealous**.
+- **Blocked:** none.
