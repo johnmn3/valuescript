@@ -1778,3 +1778,5 @@ Moved: binary-finish verified unchanged at 4962c3e617 (git ls-remote); no new la
 Running: nothing banked as running on this lane; the provenance bucket (~13 s of native-scan cuts) is the next priced work, deliberately unstaffed behind TATWD/collation.
 Next: John's word on the held push; then §7.4 item 6, Round B, and the §5.2 bars.
 Blocked: the push of the eve streaming-sha branch to public SeniorCareMarket/eve waits for John's explicit fresh word; bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-27 12:15 PM ET.** toby/collate @ cdca4f6243 seen (records stale 0, doubled 0). Finish the handover: merge the current integration tip into it (it is behind `claude/zealous-lamport-t99phl`), run its named tests, and post it headed COLLATE in the landing mailbox with sha, tests, and the tools you ran (session-start.vs / records.vs).
