@@ -14,7 +14,7 @@
 
    THE BLOOM (0621c9989:src/vs/eve/bloom.js): 4,096 bits as 512 bytes (128 u32 words, little-endian); a SHA's four
    positions are the u32 LE at its bytes 0..15, each mod 4,096; bit h is bit h & 31 of word h >> 5." {:vs/lang true}
-  (:require [vs.base.net.bytes :as bytes]))
+  (:require [vs.base.bin :as bytes]))   ; the binary (U1b: was vs.base.net.bytes, byte strings)
 
 (def MAGIC 0x47524654)
 (def VERSION 3)
@@ -29,7 +29,7 @@
         :else (throw (ex-info (str "graft: a SHA is 64 hex digits, not " (pr-str h)) {:sha h}))))
 
 (defn encode
-  "the GRFT V3 bytes (a byte string) of {:old-root :new-root (64 hex) :epoch :timestamp-ms :branch [hex…] :blobs
+  "the GRFT V3 bytes (a binary) of {:old-root :new-root (64 hex) :epoch :timestamp-ms :branch [hex…] :blobs
    [hex…] :retired [hex…]}"
   [{:keys [old-root new-root epoch timestamp-ms branch blobs retired]}]
   (let [ts (or timestamp-ms 0)
@@ -44,9 +44,10 @@
 
 (defn decode
   "{:version :flags :epoch :timestamp :old-root :new-root :branch :blobs :retired} (SHAs as 64 hex) of GRFT V3 bytes;
-   throws on a short input, a bad magic, another version or short SHA lists"
+   throws on a short input, a bad magic, another version or short SHA lists. b: a binary (a byte string is taken)"
   [b]
-  (let [n (bytes/len b)]
+  (let [b (bytes/bin b)
+        n (bytes/len b)]
     (when (< n PREFIX) (throw (ex-info (str "graftV3: truncated input (" n " < " PREFIX ")") {:len n})))
     (when (not= MAGIC (bytes/read-u32le b 0)) (throw (ex-info "graftV3: bad magic" {:magic (bytes/read-u32le b 0)})))
     (when (not= VERSION (bytes/at b 4)) (throw (ex-info (str "graftV3: expected version " VERSION ", got " (bytes/at b 4)) {})))
@@ -76,9 +77,11 @@
                          (range BLOOM-BYTES)))))
 
 (defn might-contain?
-  "may the 512-byte Bloom b hold the SHA (64 hex) — every one of its four bits set"
+  "may the 512-byte Bloom b (a binary; the kernel's byte string is taken) hold the SHA (64 hex) — every one of its
+   four bits set"
   [b sha-hex]
-  (every? (fn [h] (not (zero? (bit-and (bytes/at b (quot h 8)) (bit-shift-left 1 (mod h 8)))))) (positions sha-hex)))
+  (let [b (bytes/bin b)]
+   (every? (fn [h] (not (zero? (bit-and (bytes/at b (quot h 8)) (bit-shift-left 1 (mod h 8)))))) (positions sha-hex))))
 
 (defn possible?
   "graftPossibleV3: true when the loser's read Bloom (nil: no reads recorded) holds none of the winner's branch and

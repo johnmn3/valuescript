@@ -1,7 +1,7 @@
 ;; vs-test-timeout: 120
 (ns attestation-branches-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]
             [vs.aegis.header :as h]))
 
 ;; ExtCID v3 work A2, R-A2.4: for each of the ten branches of
@@ -60,7 +60,7 @@
           (is (= (hexb p) (hexb (:principal-commit x))))
           (is (nil? (:prev-root x)) "a record carries no PREV_ROOT"))
         (when-not group?
-          (is (bytes/zero-at? (vs.core/rt-block-text (+ (vs.core/rt-addr rec) h/EXTCID_GROUP_OFF) h/EXTCID_GROUP_SIZE)
+          (is (bytes/zero-at? (vs.core/rt-block-text-bin (+ (vs.core/rt-addr rec) h/EXTCID_GROUP_OFF) h/EXTCID_GROUP_SIZE)
                               0 h/EXTCID_GROUP_SIZE)
               "an absent GROUP_ROOT is zero in the band (it is in the digest)"))
         (is (= 1 (h/seal-verify rec)))))))

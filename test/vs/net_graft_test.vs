@@ -4,7 +4,7 @@
    byte layout asserted by offset (0621c9989:src/vs/eve/graft.js), the Bloom's four-hash rule (bloom.js), and the kernel's
    read Bloom (rt-read-tracking!) marking a lookup's node by the same rule."
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.net.bytes :as bytes]
+            [vs.base.bin :as bytes]
             [vs.base.net.graft :as graft]))
 
 (defn- sha [label] (bytes/hex (vs.core/rt-crypto-sha256 (str label))))
