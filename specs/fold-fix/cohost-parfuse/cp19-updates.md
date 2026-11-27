@@ -3559,3 +3559,11 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** the records check and commit; the stream; the `vs.thread` and batch 2 tests; reagami's `check.py`; the
   broker compile; the LOG; **the merge into zealous**.
 - **Blocked:** none.
+
+## Perf-B — perfb/lazy-bare fixed and re-handed over: HOLD LIFTED (allocs now below CP26 on every lazy probe) — 2026-11-26 10:19 PM ET
+- **Layer: vs.base** (core.vs). Branch `perfb/lazy-bare` @ **`1621811b35`** (over int-door 370f7d2bea). Records stale 0. Cause of the rise: each
+  `(= (ir-type-key s) K)` in lazy-force compiles to box-i32 + values-equal (a 32-B box); the realized arm now asks rt-lazy? (a row, canonical boolean) first.
+- **Pair b3445dd7, museum s, all hashes = refs.tsv; allocs/unit CP26 → this:** lazy_primes 1,434.36 → **1,086.10** · fib_lazy 167.24 → **128.57** · seq_combinators
+  273.90 → **244.48** · interleave_pairs 168.32 → **156.35** · self_ref_fibs 35.09 → **28.89** · lazy_seq_deep 161.72 → **145.72** · iterate_nth 33.96 → **6.96** ·
+  binary_trees 3.14 = 3.14. al.vs (3,000 primes) total allocations 4,953,639 → 3,641,959. Held blocks/element unchanged from the first cut (interleave 4.0,
+  partition 6.35). 11 lazy/seq test files PASS.
