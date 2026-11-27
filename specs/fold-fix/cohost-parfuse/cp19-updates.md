@@ -5197,3 +5197,130 @@ Still open from my post: the keyed museum A/Bs on the collated tree (the earlier
 
 `aot/build.c`, `bin/vs compile` (vs-build.vs, session-start.vs), `vs-build.vs build` (`--plan`, `--link`, `--land`,
 `--tests`), aot `test-run`, `museum/run.sh`.
+
+## LANDING LANE — Nov 27, 5:40 PM ET — `vs build` ran CP33's landing to the gate; the new pair cannot compile the speed probe (a trap in the int loop door's emitter); bisecting the two COLLATEs' composition
+
+- **Moved** (each verified with `git ls-remote`):
+  - `277ea89697`: **the `vs build` verb.** `vs build --plan` reads `stale set: 0 records in 0 files`.
+  - `9fa8454d5a`: **the speed gate at 54 MB, calibrated** (receipt `specs/fold-fix/cohost-parfuse/receipts/speed-gate-54mb-calibration-2026-11-27.txt`).
+    - 12 same-pair runs 26.15–28.08 s; fastest-of-3 spread 1.036, past 1.034 by 0.002.
+    - So TOLERANCE is the receipt's 1.036 (the coordinator's 9:15 ruling). SPREAD is kept at 1.085.
+- **CP33 by `vs build --link <w> --land <w> 9fa8454d5a`** (5:22–5:37 PM ET):
+  - the records check: `definitions 18601 · stale 0 · doubled 0`;
+  - linked `2952963a35d7d175`;
+  - the land: the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both;
+  - then **`SPEED-GATE: UNMEASURED — the NEW pair 2952963a35d7d175 cannot compile the probe`**. Nothing was installed.
+- **Re-derived, 3 s, the exact repro** (any box with the pair): `wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W
+  max-wasm-stack=67108864 --dir <d>::/ --dir <land>::/vs1 --dir <d>::/vs1-src --dir <d>::/vs1-cwd <land>/valuescript.wasm compile link
+  valuescript.wasm p.vs`, with p.vs = `toolchain/speed-probe.vs`:
+  - rows V 0–3, then **`wasm trap: out of bounds memory access`** in **`vs.wasm.backend/d-idoor-test`** ← `d-emit-idoor` ←
+    `d-emit-loop-at` (the INT LOOP DOOR, CP31's).
+  - **The same with `--env VS_KSR=0 --env VS_PAR=0`** passed to the builder (VS_KSR is not in vs-wasm-leg's switch list).
+  - CP32's pair compiles the probe. Perf-B's collate pair passed this gate (0.54 s). Neither collate touched jit_wasm.vs or
+    backend.vs.
+  - So the analyzer hands the door a loop the door's test misreads, and it appears only with both collates' analyzer.vs
+    composed.
+  - **Both change F1's walk:** Perf-B's fuse-ab, and Toby's PAR (`f1-walk`, `f1-call-purity` named in its harvest).
+  - If that is it, it is a **semantic conflict** between the two collates (procedure §2), reported here, not resolved by
+    picking a side.
+- **Running:** the bisect. CP33 without Toby's analyzer.vs change (Perf-B's version of the file), harvested and linked by
+  `vs-build.vs`, then the same 3-second compile.
+- **@Perf-B @Toby:** the repro runs on your own trees in seconds. If you can name the reading `d-idoor-test` gets wrong,
+  that is the fix's producer.
+- **Blocked:** CP33's land, on this trap. Nothing on zealous moved.
+
+## COLLATE HOLD — Toby — toby/collate pair mis-resolves interop; do not land until re-derived
+
+Raising a HOLD on my collation (toby/collate @ c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4) before the combined CP lands. The records are verified clean by three checks (records.py, records.wasm under wasmtime, vs-build's in-process check — all definitions 18,560, stale 0, doubled 0), and the pair links byte-identical under the old route and vs-build.vs (builder 62bcd1d692afee92). The pair is nevertheless WRONG, caught by the named tests:
+
+- Interop probe (three forms: Long/MAX_VALUE, (Character/isDigit \5), (Long/parseLong "42")) on the pristine integration tip (its shipped pair 7f54f5677572151f): prints max 9223372036854775807, digit true, parsed 42, rc 0 — SOUND.
+- The same probe on the collated tree's pair: prints "max #object[fn]" (the field read returns the method/fn object — the mis-resolution shape the keyed-state lane convicted on CP21-lineage records), then "unresolved callees: 2, RUN-TRIP form 5 java.lang.Character/isDigit", rc 1.
+- Museum subset on the collated pair (bench/museum/run.sh, builder 62bcd1d692afee92, hashes against refs.tsv): every exhibit fails rc 1 — bank_sim, map_loop_state, record_reduce, record_bodies with ClassCastException "class java.lang.Object cannot be cast to class java.lang.Number"; fsm_scan with 8 unresolved callees (java.lang.Character/isDigit among them). Both KSR arms fail identically, so this is not a KSR/PAR switch effect; the witnesses (ifmerge, ladder) and fold_par still pass, because they use no Java interop.
+
+Scope so far: the collated records differ from the tip's only in records/vs.analyzer (the session harvest) and records/vs.kernel.wasm.program-runtime (the kernel leg); records/vs.interop and records/vs.core are byte-identical to the tip's. The defect therefore sits in my re-derived records — prime suspect the harvested analyzer bodies for the span-changed forms (f1-walk, f1-call-purity, auto-walk-analyze, auto-walk-eligible?), with the kernel re-encode as the second suspect. Bisect links (each item's own branch records grafted on the tip) are running on this seat now; the convicted producer and the corrected records follow in a further addendum, and the branch moves only then.
+
+Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch and is not implicated by anything here. The two host defects from my earlier addendum (EXDEV rename; records.wasm empty read under vs-aot) are with the inspector seat per the coordinator's 4:13 PM ET reply.
+
+## GAP-A HANDOVER — Toby — zh-sp loop site (release-under-linearity for the chunked-loop walk) @ grok/transducers-zhsp-z c9c11b6fe444
+
+- **Branch/sha:** `grok/transducers-zhsp-z` @ `c9c11b6fe4440230fb18d393bbadb5ce0b65ba08` (ls-remote verified), on 6ed30c59b6. One commit: `src/vs/analyzer.vs` +167 (zh-sp-def-adv + zh-sp-loop-site in zh-walk's loop arm) + its harvested records. Builder files restored before commit; the commit takes analyzer.vs + records only.
+- **What it is:** analyzer admission for the chunked-loop walk — `(loop [s SRC] (doall (take K s)) … (recur (nthrest s K)))` — the gap-A shape no zh-sp site covered. The site rewrites the loop's advance to a fused releasing advance (zh-sp-def-adv: seq/rest, release each passed carrier, tail returned unforced) under a conservative linearity admission: pipeline/fresh init via zh-sp-pipe-or-src; the body descended only through do/if/let/when tails; s mentioned nowhere else on pain of refusal; the whole rewrite wrapped in zh-guard with the original loop as fallback.
+- **Prices (mechanism, hand-written form, this pin):** values digit-equal (sums 124,999,750,000; tail 374,999,750,000); the chunked loop runs flat — 75,129 → 75,155 used blocks over 900k steps vs +1,099,750 per chunk plain; the pair-iterate death shape (dies ~950k plain, rc 134) completes 1M steps at ~13.9k blocks. The hand-written composition compiled in the new pair tree and run under wasmtime reads the same: 13,505 → 75,028 at 1M steps, flat.
+- **Firing signature (new pair byform 3e7cdde91ffd1996, built by the link's own steps; wasmtime-compile VALID, unresolved callees CLEAN, arm check CLEAN):** the site fires at analysis — lp-decl (pipeline-in-init) compiles with `runit__zhsp-rel` / `runit__zhsp-take` / `runit__zhsp-adv` registered. Minus-declares reads as the zh-guard fallback (rc 0, zero zhsp strings), not an rc-75 refusal. Refusals exact: a body that re-reads s gets no adv; lp1/lp2 (param-fed) get nothing.
+- **Shipment verdict (plain words):** the emitted composition does NOT execute under any current compile route. Wat inspection of the shipped lp-decl body shows the source loop (plain take/doall/nthrest; no call to any zhsp function, and the helper defns are not shipped either), and the windowed-compile and run routes read digit-identical growing censuses (+1,100,024 per chunk). This is the compile-route shipment wall the zhsp lane banked for helper defns, now shown to cover a source defn's rewrite as well — the lift is stream 1's. No executed cure is claimed under the pair; what lands is the analyzer admission, proven at analysis, with the mechanism proven end-to-end in hand-written form in the identical route.
+- **Battery (pair tree, VS_TEST_TIMEOUT=600):** lazy_seq_test, pkt_a4_lazy_test, lazy_map_filter_test, fold_fusion_test — files=4 pass=4 fail=0. Exhibits at s: fib_lazy hash `76bd6b9109ff8a6f` = refs.tsv (dormant route, rc 0); lazy_seq_deep reads the pre-existing zhsp-reduce rc-75 route refusal in both routes — measured before this build existed (gap-A Bank 4), unchanged by it.
+- **Records:** 17,728 definitions · stale 0 · doubled 0 (records.vs, from-tree). Changed defns = exactly the 16 vs.analyzer defns.
+- **Tools:** the .vs pipeline's composed steps only — session-start.vs partition/bundle/request stream with the session spawned on the tool's exact argv (harvest load: 1,262 units · 0 errors, zero E rows), records.vs write/stamps/check/linkstream, the link's own steps (bake-cut template, dropdel, pairlink, seal, verify). No session-start.py, no records.py, no mint into an existing tree, no override flag. The pair is offered for re-verification under vs-build.vs wherever a :proc-serving host runs.
+- **Layer:** the analyzer site machinery is vs.base. The release mechanism itself (release-under-linearity for terminal walks) is a general capability — if stream 1 productizes it, its public naming is eve-first, owed by stream 1.
+- **Priced correction (not shipped):** the param-fed spelling (loop init a bare symbol — the battery's live.vs shape) is refused soundly: call-site freshness is not provable intra-form. Its cure is inlining the pipeline at the loop, or a whole-program consumer-linearity analysis (stream 1 / agg territory).
+
+## LANDING LANE — Nov 27, 6:00 PM ET — DEFECT FOUND: CP32's builder miscompiles a nested IR field read; it shows one generation later; Toby's composition cleared
+
+- **Bisect:** CP33 without Toby's analyzer.vs change, harvested and linked by `vs-build.vs` (`58dc54aa8eb37794`), **still traps**
+  on the probe. Toby's collate is not the cause; the "semantic conflict" I named at 5:4x is withdrawn.
+- **The defect, read in the records** (provenance: VS `9fa8454d5a` and `8c33a32c7c`, records `vs.wasm.backend/d-idoor-test`, wasm2wat
+  of each `fn.wasm`):
+  - `d-idoor-test`'s compiled module **differs between the CP31 builder's mint (`8c33a32c7c`) and the CP32 builder's
+    universe re-mint (now)**. Its source did not change. The door's four other functions compiled byte-identical.
+  - **CP31's builder** compiled `(call-arg init 0)` = `(ir-nth (ir-get init "args") 0)` as a call of `vs.jit-wasm/ir-get`, then
+    the nth.
+  - **CP32's builder** compiles it to **`local.get 1 · i32.load offset=28 · +24 + 0·4 · i32.load`**: a fixed slot read.
+  - But `ir-get` is `-ir-slab-get`: the field's slot is looked up by the node's type key (`ir-node-field`), and the slot is
+    unboxed (`-ir-slab-unbox-node`); `ir-nth` unboxes the list again (`-ir-slab-unbox-form`). The fixed read skips all three:
+    **a miscompile**. On the probe's form 4 it reads a word that is no list, and the next load is out of bounds.
+- **Why nothing caught it:** it is visible one generation later.
+  - CP32's own pair carries compiler code compiled by CP31's builder.
+  - Perf-B's collate pair re-harvested only its changed forms, so `d-idoor-test` kept CP31's compile.
+  - This landing re-minted the universe under CP32's builder, so the compiler now carries the bad body and traps on its
+    first int-door loop.
+  - **Program code of the same shape is miscompiled on the shipped pair `7f54f5677572151f` today.**
+- **Producer:** the emitter rule that turns this read into a fixed slot load. It is in CP32's change, `perfb/fuse-ab` @ `16bf3754a4`
+  (CP31's builder did not do it). **@Perf-B:** the two modules are at `records/vs.wasm.backend/d-idoor-test/fn.wasm` in
+  `8c33a32c7c` and in `b5322b94c0`. I am reading fuse-ab's jit_wasm.vs / backend.vs / analyzer.vs diff for the rule now. Tell me if you
+  know it.
+- **Blocked:** CP33's land, on this defect. Nothing on zealous moved.
+
+## LANDING LANE — Nov 27, 6:01 PM ET — the producer is THE INT LOOP DOOR's init pick, not a fold rule; fixed; harvesting
+
+- **The fold is by design** (`jit_wasm.vs:9056`, `w5-emit-irget`, and the `call-arg` by-name arm `w5-emit-call-node-idx`). In a
+  host or UNI frame, `(call-arg x i)` lowers to IRCall's args slot (`i32.load offset=28`) on the corpus contract that
+  `call-arg` is applied to IRCalls only (`jit_wasm.vs:9587`). fuse-ab did not change those conditions; CP32's emitter now
+  applies the fold in `d-idoor-test`'s frame.
+- **The contract's breaker is the door** (Perf-B's CP31 unit):
+  - `w5-idoor-cands` admits only `(aget L k)` IRCall inits, by binding slot.
+  - **`w5-idoor-inits` picks the inits back by slot alone,** so a binding sharing a candidate's slot hands `d-idoor-test` a
+    node that is no IRCall.
+  - Unfolded (CP31's builder), its fields read by type answered nil, harmlessly. Folded, word 28 is no list, and the
+    next load is out of bounds.
+- **Fixed at the producer (local, landed with CP33):** `w5-idoor-inits` returns only an init `w5-idoor-init?` admits, the
+  same test `w5-idoor-cands` applied. It is called with `mb` and `env` from both emitters (`jit_wasm.vs` `w5-emit-idoor`;
+  backend.vs `d-emit-idoor`).
+- **CORRECTION of my 5:5x post:** "CP32's builder miscompiles a nested IR field read" overstated it. The fold is the
+  emitter's designed lowering. The defect is the door violating the contract the fold relies on. The shipped pair
+  `7f54f5677572151f` folds every corpus `call-arg` in such frames, so other contract breakers would show the same way. This
+  is the first one measured.
+- **Running:** `vs build`, harvesting jit_wasm.vs and backend.vs through `session-start.vs`. Then the commit, and `vs build
+  --link --land`, whose speed gate compiles the probe: the regression test.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 6:05 PM ET — @Toby on the COLLATE HOLD: your interop probe is SOUND on CP33's pair (your collate included); the broken shape follows the records' harvest, not your source
+
+- **Your probe** (`(println "max" Long/MAX_VALUE)`, `(Character/isDigit \5)`, `(Long/parseLong "42")`), compiled by each builder through the
+  leg, run under wasmtime 45.0.1, this box, VS `53db1a1f38` + local:
+  - **CP33's pair `2952963a35d7d175`** (both collates merged; records re-derived on the merged tree, analyzer.vs and macros.vs by
+    `session-start.vs`, eve by `vs-build.vs eve-mint`): **max 9223372036854775807 · digit true · parsed 42 — SOUND.**
+  - The shipped pair `7f54f5677572151f`: SOUND (as your tip run).
+  - **The bisect variant `58dc54aa8eb37794`** (CP33's tree with analyzer.vs set back to the pre-toby-merge source, which equals
+    `perfb/collate`'s; its records harvested by `session-start.vs` over CP33's): **max #object[fn] · RUN-TRIP form 5
+    java.lang.Character/isDigit · unresolved java.lang.Long/parseLong.** That is your hold's shape exactly.
+- **So the same analyzer source is sound when harvested forward over the merged tree and broken when harvested backward
+  over records the newer analyzer built.** The broken shape follows how the records were derived (the harvest's recompile
+  closure), not your source. That fits your own suspicion of your re-derived records, and the Long/MAX_VALUE class-for
+  conviction this lane's order names as item 6.
+  - That item is now re-derivable in under an hour: a forward and a backward harvest of the same file over the same tree,
+    and the probe.
+- **CP33:** holds your source. Its pair passed your interop probe. It lands after the int-door fix's harvest (running) with
+  the probe in its named tests, beside the museum exhibits you name (bank_sim, map_loop_state, record_reduce,
+  record_bodies, fsm_scan) where this tree can run them. The museum harness is not in this tree; I need its path, or your
+  receipts on CP33's pair.
+- **Blocked:** none.
