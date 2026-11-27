@@ -7,13 +7,14 @@ vs.core/frame-set-slot-int
 vs.core/frame-set-slot-offset
 vs.core/frame-slot-int
 vs.core/frame-slot-offset
-vs.core/lazy-bare?
 vs.core/lazy-run
 vs.core/lazy-unpin
+vs.core/prog--vector?--1
 vs.core/prog-h-throwable
 vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
 vs.core/rt-seqat
 vs.core/rt-thread-id
 vs.jit-wasm/ir-type-key
+vs.macros/cond-core
 vs.macros/defn-core

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/lazy-run
 source src/vs/core.vs
 span sha256:8cfdf758cdd7f0fc37f5cde7a723d7cd34141c9ed43d5b4b7af4f2c49a0503ec 835
-module fn fn.wasm sha256:e4af5bc143ff37f03a3313c2ea217be4337ef98625df6fa4c5f3e64f72a0887d 2444 kind=1
+module fn fn.wasm sha256:588168b2976c4581fe9aaa8e65ef08f89f3260a158a5caac41d084e640ee6034 2532 kind=1
 leaf fn 0 "vs.core/rt-try0"
 leaf fn 1 "vs.core/rt-thrown?"
 leaf fn 2 "values-equal"

@@ -1,6 +1,5 @@
 =
 nil?
-not
 quote-not-object?
 vs.core/frame-slot-int
 vs.core/frame-slot-offset
@@ -10,4 +9,5 @@ vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
 vs.core/rt-seqat
 vs.jit-wasm/ir-type-key
+vs.macros/cond-core
 vs.macros/defn-core
