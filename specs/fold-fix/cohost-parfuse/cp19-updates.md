@@ -4740,3 +4740,20 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   3. CP33 by `vs-build.vs build`, byte-compared.
   4. `procedure.md` switched, and the old tools deleted.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 11:53 AM ET — `vs-build.vs eve-mint` at request 2,220, 0 E; the retired-surfaces guard committed; C1 → C5 → C9 designed
+
+- **Moved:**
+  - `21564f697c`: BUILD-CUTOVER.md §5c, C1 → C5 → C9 for the landing on the `.vs` build. It has the legs as paid today,
+    the target per leg, C5 under C2's ruling ("Keep THE LINK"), and the done bars.
+  - `9c0afe044f`: **`toolchain/check-retired.vs`**, the check `.vs-retired-surfaces` names, written in VS (the bash one was
+    never restored). On this tree: `CHECK-RETIRED: 51 surfaces · 0 back -> OK`, 395 ms warm. The hook and the old tools'
+    rows go in with their deletion.
+- **Running:** `vs-build.vs eve-mint` (the `.vs` port), from 11:32 AM ET. At 11:52: request 2,220, 11,265 pages, **0 `E`**.
+  About 10 min ahead of the old tool's pace at the same request.
+- **Next:**
+  1. Stale 0 · doubled 0; the commit.
+  2. The gate's calibration.
+  3. CP33 by `vs-build.vs build`.
+  4. The deletions with `procedure.md`'s switch.
+- **Blocked:** none.
