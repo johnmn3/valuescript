@@ -514,3 +514,14 @@ Blocked: none.
   SPEED-GATE stopped it (0.59 s vs 0.56 s, 1.05 > 1.034). Re-derived: the two top-level defs I added (the identity
   literals) became core template roots (8,937 → 8,939), the core grew 327 B, and the gate's probe, linked over the core,
   changed. Fix: read the literals inside f6-c9-ident, no def. Commit amended (`ff5c5247e6`, unpushed); rebuilding.
+
+## UPDATE — 2026-11-27 16:35 ET — perfb — native-pwrite: threads observed on both arms; c9-codes identity seed built and passing
+- **Threads observed** (pb/fuse/threads.sh: peak /proc/<pid>/task of each engine process; par.vs sum, n = 20,000,000,
+  every cache off; pair 51f1aff4): native pre-fix loader `--workers 4`: refused, vs-load 2 threads, 12.8-13.3 ns an
+  element · native fixed `--workers 4`: **vs-embed-native 7 threads, 3.5-4.9 ns** · native `--workers 1`: 11.9-13.0 ·
+  wasmtime arm `--workers 4`: vs-embed 15 threads, 4.5-7.6 (exit 1 after the right answers — the leg, not touched here).
+  All answers equal (4998974959060 / 7056073789292).
+- **perfb/c9-codes @ `026765bd25` pushed:** identity seed rebuilt without the defs; SPEED-GATE 0.98 PASS; records stale
+  0 · doubled 0 (session-start.vs, records.vs); named tests 9/9 PASS.
+- Running: the museum at `--workers "1 4"` on the native front (hashes against refs.tsv), then the count / max A/B on
+  51f1aff4. Then the landing item.
