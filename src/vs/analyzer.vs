@@ -8462,7 +8462,27 @@
     (or (form-list? g) (form-vector? g))
     (let [n (form-count g)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (f6-c9-locals-of (form-nth g i) locals a)) a)))
     :else acc))
-(defn f6-c9-slice-form [code ch env rf]
+;; THE IDENTITY SEED (perf-B 2026-11-27): a code-0 site with an INIT whose rf is clojure.core's max / min / bit-and / bit-or /
+;; bit-xor folds each slice from that rf's identity, a literal — every element checked a long (int?), any other deopts,
+;; as the checked + / * slice does — so the slice's accumulator stays a rung value. The extremes are read from their
+;; text, the form a program's own literal is; -2^63 is at most and 2^63 at least every long, so they are identities
+;; to every element the check admits even where the box rounds. Read here, not held by a def: a top-level def is a
+;; template root the core carries (a first build with two such defs grew the core by 327 B and changed every program
+;; linked over it — the speed gate's probe among them). MEASURED before (the native front, VS_F6=0, n =
+;; 1,000,000, pb/fuse/mxv*.vs, ns an element): the step from the seed :vs.fold/none 828, from nil 807, from a local 786;
+;; from the literal 0 or -2^63, 10-13 (the seed :vs.fold/none's slice ran (reduce max 0 …) at 4 workers 326-364 against
+;; 10-13 at one). nil when not such a site: [the rf qualified, its identity form]
+(defn f6-c9-ident [code rf init cx]
+  (if (if (= code 0) (if (nil? init) false (reader-symbol? rf)) false)
+    (cond
+      (f6-c9-core? rf "max" cx) [(vs.reader-host/sym "max" "clojure.core") (vs.reader/read-string "-9223372036854775808" nil)]
+      (f6-c9-core? rf "min" cx) [(vs.reader-host/sym "min" "clojure.core") (vs.reader/read-string "9223372036854775807" nil)]
+      (f6-c9-core? rf "bit-and" cx) [(vs.reader-host/sym "bit-and" "clojure.core") -1]
+      (f6-c9-core? rf "bit-or" cx) [(vs.reader-host/sym "bit-or" "clojure.core") 0]
+      (f6-c9-core? rf "bit-xor" cx) [(vs.reader-host/sym "bit-xor" "clojure.core") 0]
+      :else nil)
+    nil))
+(defn f6-c9-slice-form [code ch env rf ident]
   (if (or (= code 1) (= code 2) (= code 8) (if (= code 0) (reader-symbol? rf) false))
     (let [s (vs.reader-host/sym "s--vs-c9s" nil)
           ev (vs.reader-host/sym "env--vs-c9s" nil)
@@ -8487,6 +8507,12 @@
                  (= code 8)
                  (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
                                            (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+                 (if (= code 0) (not (nil? ident)) false)
+                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                           (make-list (accumulator-4 (reader-symbol "if")
+                                                                     (make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
+                                                                     (make-list (accumulator-3 (nth ident 0) a x))
+                                                                     deopt))))
                  (= code 0)
                  (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
                                            (make-list (accumulator-4 (reader-symbol "if")
@@ -8506,7 +8532,7 @@
       (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
                                 (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
                                                           (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
-                                                                                    (cond (= code 2) 1 (= code 0) none :else 0)
+                                                                                    (cond (= code 2) 1 (= code 0) (if (nil? ident) none (nth ident 1)) :else 0)
                                                                                     (f6-c9-rebuild (form-nth ch 1) s))))))))
     nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
@@ -8531,7 +8557,7 @@
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
         ;; the chain's locals, then the rf's: code 0's slice calls a symbol rf, which may be a local of the frame
         env (make-vector (f6-c9-locals-of rf0 (form-nth cx 0) (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new))))
-        sl (f6-c9-slice-form code ch env rf0)
+        sl (f6-c9-slice-form code ch env rf0 (f6-c9-ident code rf init cx))
         rv (vs.reader-host/sym "r--vs-c9" nil)
         rk (vs.reader-host/keyword "rerun" "vs.fold")
         call (if (nil? sl)
