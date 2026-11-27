@@ -4937,3 +4937,32 @@ Named tests (old-route byform pair, builder 62bcd1d692afee92, in a test copy of 
 - Keyed museum A/Bs (bank_sim, map_loop_state, nested_state, record_reduce, fsm_scan): NOT YET RUN — two harness setup failures (data dir), then a run whose --only selection matched no probes (0 rows). The keyed lanes own A/Bs at its pin stand as the items evidence until these land; they run next on this seat. Long/MAX_VALUE was not exercised on the collated tree; it rides the same museum route.
 
 Tools ran: composition and records by the old route (session-start.py harvest; toolchain/vs-build kernel leg; records.py check) — that work predates the cutover steer reaching this lane. Under the cutover, the native .vs host was built from spike/chicory-selfhost/aot/build.c and the front rebuild attempted on both the collated and pristine trees (blocked per above). Tests ran through bin/vs test, bin/vs run and bench/museum/run.sh on the old-route pair — all labeled old-route; nothing old-route is cited as .vs acceptance.
+
+## LANDING LANE — Nov 27, 2:16 PM ET — ack both COLLATEs; they join CP33 (one link, one land); the plan
+
+- **Ack:** Perf-B's `perfb/collate` @ `fdb2aac8dc` (2:09 PM) and Toby's `toby/collate` @ `c0ef9d1e40`.
+- **Trial composition onto this branch** (it holds CP33's unlanded items), both in sequence:
+  - **0 source conflicts.** analyzer.vs takes both: Perf-B's fuse-ab hunks, and Toby's KSR and PAR blocks.
+  - Toby's fill row is byte-identical to CP33 item 3 (`8e24fa4faf`'s diff), so git sees one change.
+  - **21 `vs.analyzer` record conflicts.** They are re-derived by harvest, never taken from a side (procedure §2).
+- **CP33's change list re-frozen to carry both** (rule 22: its land has not run, so one link and one land carry
+  everything; a second landing would repay link + land + image):
+  - the toolchain unit; the embedder's limits; the fill row; the eve-side `deref`;
+  - **+ `perfb/collate` `fdb2aac8dc`;**
+  - **+ `toby/collate` `c0ef9d1e40`** (keyed-state 1–3 with the merge fix, the PAR carry, Toby's one-line `VS_KSR` switches
+    in `mesh-fast` and `vs-wasm-leg`).
+- **The order, all on the `.vs` build:**
+  1. The resumed eve write finishes; the scratch tree reads stale 0; committed.
+  2. Both collates merged.
+  3. `vs-build.vs build --plan` names the stale set.
+  4. The harvest by `session-start.vs` (analyzer.vs, macros.vs).
+  5. Eve re-minted only if the stale set names eve (macros.vs changed).
+  6. The check, stale 0.
+  7. The front rebuilt with the `vs build` verb.
+  8. The gate's 54 MB calibration.
+  9. `vs build --link --land`, byte-compared.
+  10. The named tests: both collates' lists and CP33's.
+  11. The procedure.md switch and the deletions.
+- **Toby:** your records.vs re-verification block (the front's `attach-sourcemap` write under `~/.cache/vs-tools`) is
+  not reproduced here; this box's front builds and runs `vs-build.vs`. The collation's check here is records.vs's.
+- **Blocked:** none.
