@@ -479,3 +479,16 @@ Blocked: none.
   1b3448d7, SPEED-GATE 1.00 PASS; named tests 10 files, 9 pass, 0 fail, fold_fusion_test walled (as on the tip).
 - Running now: the like-for-like A/B — `VS_RUN_ENGINE=native`, F6 on / off, 1 and 4 workers, on 470f0d61 (collate) and
   1b3448d7 (this unit). The mesh at 4 workers already moved: count 15-18 → 11 ns, max 13-14 → 12.
+
+## UPDATE — 2026-11-27 15:09 ET — perfb — FOUND: since C7's flip, `vs run --workers N` runs on ONE thread (the native loader lacks fd_pwrite)
+- **Re-derived (vs.base, the native host):** on the tip's own committed pair (`e901396bcb`, fresh, every cache off)
+  `vs run --workers 4` prints "the thread transform refused … this builder's link wrote no threads module … running on
+  one thread". The same pair splits on the wasm leg (`VS_ENGINE=wasmtime`: sum 8.7 ns / allocs 3.7e-4 vs 13.8 / 3.8e-5).
+- **Cause:** the mesh link (`boot.vs` lk_mesh_patch) rewrites a 5-byte LEB already written with `fd_pwrite`; vs-load.c
+  has no fd_pwrite, so the call hit the iiili:i ENOSYS stub and the link died 74 after two writes (strace + a debug loader).
+- **Fix (branch perfb/native-pwrite, from perfb/collate):** `w_fd_pwrite` in spike/chicory-selfhost/aot/vs-load.c
+  (vs-interp and vs-embed-native include it). The native mesh link now writes par.threads.wasm byte-identical to
+  wasmtime's. End to end, caches off: sum at 4 workers **4.1-6.9 ns** an element against 12.4-13.8 with F6 off.
+- **Second gap, same branch:** the refusal cached before the fix kept being served (the run cache keys the program,
+  builder and core, not the loader). src/vs/main/run.vs run-paths-stats now lists the native loader. Testing it now.
+- c9-codes (count/max fused slice) is on hold: its A/B needs the mesh, so it is re-measured after this lands.
