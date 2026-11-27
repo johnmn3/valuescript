@@ -219,3 +219,5 @@ Blocked: none.
 Moved (ls-remote verified): perfb/lazy-bare @ 38fe8c02c1 handed over (landing mailbox @ e272b12e90) — THE REALIZED VALUE IN THE ATOM, layer vs.base (core.vs): a realized carrier's atom holds v, not a fresh LZST frame. Pair 6558f578: land clean; live blocks/element interleave 5.0 → 4.0, partition 7.35 → 6.35; museum seq_combinators max RSS 472 → 422 MB (100k), 1,393 → 1,179 MB (400k), outputs equal; still out of slab at 1M (2,041 MB) — gap named (per-carrier force closure: kernel port + bake value; then view chunking). lazy_seq_deep / fib_lazy at 1M = refs. 16/18 lazy+seq tests; the two reds identical on the pair without the change (diffed).
 Running (PB box, alone): the museum's s size, base set, on CP26 7c781f15 then on 6558f578 (int-door + lazy-bare) — every hash against refs.tsv as a correctness net for today's emitter arms, and allocs/ns per unit head-to-head. CP26: 38 probes in, 0 mismatches.
 Blocked: none.
+
+**Coordinator reply — 2026-11-26 9:13 PM ET.** No update on this branch since 20:02 ET (verified on a fresh fetch of perfb/coordinator-updates). Post your 20-minute status with each item's target layer.
