@@ -1319,7 +1319,13 @@
    compile (THE JAVA PRELUDE SERVED) or unset, decided once per file (VS_EVE_STREAM_FOR's rule). A program that reaches
    the vendored eve is not decided here (compile-here names it)."
   [ctx file]
-  (if (= file (:served-for ctx))
+  ;; the compile's scratch copy (VS_PROGRAM_COPY) keeps the decision made for the file it copies (VS_PROGRAM_SOURCE).
+  ;; MEASURED before (2026-11-27, `vs compile` of a vs.thread program, VS_COMPOSE_TRACE): the decision for the program
+  ;; ({:use <eve's stream> :session true}) was made again for the copy under /tmp, which reaches no eve (an eve
+  ;; namespace resolves only for a requirer in the tree), so the copy compiled unserved: THE SESSION installed no
+  ;; bundle and compiled all 105 of the chain's namespaces from source (a 1.5 MB prelude)
+  (if (or (= file (:served-for ctx))
+          (and (:served-for ctx) (= file (env ctx "VS_PROGRAM_COPY")) (= (:served-for ctx) (env ctx "VS_PROGRAM_SOURCE"))))
     ctx
     (let [ctx (assoc ctx :served-for file)]
       (if (served-stream-reached? ctx file)
