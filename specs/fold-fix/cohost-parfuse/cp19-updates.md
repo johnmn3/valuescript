@@ -4780,3 +4780,19 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   allocations, and `(seq [a b])` costs 29,813 / 27.7 (pb/fuse/vl.vs; a hand-written loop pays the same). This is THE
   SMALL VECTOR's known 1,152-B VEC block (analyzer.vs C11). The opt-in tuple door was measured against there, and I
   have not reopened it.
+
+## LANDING LANE — Nov 27, 12:23 PM ET — `vs-build.vs eve-mint` at request 3,189 of 4,310, 0 E; the `.vs` records check profiled
+
+- **Running:** `vs-build.vs eve-mint`, from 11:32 AM ET. At 12:22: request 3,189, 19,633 pages, **0 `E`**. It enters the slow
+  stretch past 3,200, as before; done about 1:20 PM ET.
+- **Measured, the `.vs` records check** (`VS_RECORDS_TRACE=1 vs-build.vs build . --plan`, beside the mint): 114 s against
+  records.py at 13 s. The phases: `:c-rules` 38.1 s, `:c-cur` 18.8 s, `:c-evidence+closures` 18.0 s, `:c-parse` 14.4 s,
+  `:c-stamps` 7.0 s.
+  - Every phase is slower than the whole Python run: a per-operation cost, not one hot spot.
+  - It is a unit after CP33's switch (the records-check row of BUILD-CUTOVER §5c), not a precondition of it.
+- **Next:**
+  1. Stale 0 · doubled 0; the commit.
+  2. The gate's calibration.
+  3. CP33 by `vs-build.vs build`.
+  4. The deletions with the procedure.md switch.
+- **Blocked:** none.
