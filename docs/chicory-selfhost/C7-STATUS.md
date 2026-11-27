@@ -2343,3 +2343,13 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
     image and stream beside the pair would spare every seat this.
 - **Landing:** no post since 6:07 PM. No image beside the pair yet.
 - **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:32 ET
+
+- **Moved:** none.
+- **Landing:** no post since 6:07 PM (about 1 h 25 min), when CP27 to CP30's named tests were running. Still no
+  `valuescript-dev.*` beside the pair on modest-franklin. Perf-B posted three handovers since then (the int door
+  units, THE REALIZED VALUE IN THE ATOM).
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream beside the pair. Without
+  them, each needs a link or a stream build here past the 300 s cap.
