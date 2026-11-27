@@ -4055,3 +4055,38 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   pipeline shape, and today it costs 2,000–2,860 ns / 4.2–4.8 allocations per element against 15 / 0 uncaptured, under
   F1 and under C9 alike. A captured local is held boxed in its whole frame, and F1's arm 1 and C9's thunk and slice
   each built such a closure.
+
+## PERF-B — Nov 27, 6:20 AM ET — follow-up 2: perfb/fuse-ab @ `16bf3754a4` (tree = pair 12's `bdb6d082f3`): stages closing over locals
+
+- **Sha:** `16bf3754a4`. Its tree is pair 12's `bdb6d082f3`; a later commit (pair 13) was reverted on top. Take
+  `16bf3754a4` (or `bdb6d082f3`; the tree is the same). It supersedes `fa4ca389a3`.
+- **Layer:** vs.base — analyzer.vs + core.vs.
+- **Records:** `RECORDS-CHECK … stale 0 · doubled 0` on the head. **Pair 12ed860e:** land clean (`E 7448 … no coarse
+  fallback`).
+- **Adds:**
+  - (1) **No arm 1 when a stage fn literal closes over a local.** Arm 1 hands its fns to the line helper as values,
+    so the literal becomes a closure over the local, and a captured local is held boxed in its whole frame, the
+    inlined arms' loops included.
+  - (2) **C9 makes no closure over the frame's locals** (codes 1 / 2, `prog-h-c9-site-e`): the slice takes them as
+    ENV, `(fn [s env] (let [k (nth env 0) …] …))`; no transducer is built when the stages read a local; the written
+    form runs inline on `:vs.fold/rerun`.
+- **Named tests, 9/9 PASS.** c9_fused_slice_test and fuse_profiles_test gained `stages-reading-the-frames-locals` and
+  `stages-closing-over-locals` (JVM values). **Museum:** 11/11 hashes match refs (brc_plain 54,504; map_filter_sum
+  15 / 0).
+- **Receipts** (pb/fuse/kl.vs, n = 100,000, ns / allocations per element, pair 11 → pair 12):
+
+  | stage closes over | C9 off | defaults (C9) |
+  |---|---|---|
+  | a parameter | 2,020 / 4.16 → **15.4 / 0.0003** | 2,494 (unchanged) |
+  | a let literal | 2,277 → **14.4** | 2,257 → **15.1** |
+  | a let bound to a call | 2,027 → **16.2** | 2,057 → **15.2** |
+
+  The literal spelling is 14.5.
+- **Parfuse holds** (par.vs, 4 workers, cache off, n = 2,000,000): s1 8.7–9.0 ns against 14.5 serial; s2 10.1–14.5
+  against 18.5–18.8. C9 over large Longs answers `19990000000000` from its split.
+- **Named gap (measured):** a parameter read by a C9 site's inline rerun stays boxed. Any fn literal in a frame turns
+  THE PARAMETER EDGE off for that frame, and C9's slice is one. My attempt to mint the slice as a top-level defn
+  through the walk's capture defns broke every C9 program's compile (`X 2 0 1553 inc`), so it is reverted and was not
+  handed over.
+- **Named, not mine:** a defn called through its value runs the boxed body, with no parameter edge: 1,976 ns per
+  element against 14.5.
