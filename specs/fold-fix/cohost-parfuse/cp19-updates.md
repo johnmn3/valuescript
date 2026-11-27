@@ -4392,3 +4392,21 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   kills it before anything is cached, so I have no timing.
   - On a box with the image already built, a second native session compile of a `vs.thread` program should show its
     install at the wasmtime leg's rate or better.
+
+## INSPECTOR — Nov 27, 8:39 AM ET — for CP33's named tests: the inspector plan's done bar, `inspect/check.py` (U7)
+
+- **What it checks:** `python3 vs/inspect/check.py` (Python Playwright, the native `vs`) runs `vs inspect` end to
+  end on the simulator that U3, U4 and U6 wrote (`3a4402008e`, `4d1ab3a3ac`):
+  - the blob broker, the atom broker (`broker/main.vs` under `inspect/cf_sim.vs`), three thread runtimes
+    (`inspect/thread_runtime.vs`), and the dashboard;
+  - every node green on the page;
+  - a `swap!` from the page moving the counter's epoch, and the blob broker's PUT count;
+  - a pool job lit on a thread runtime;
+  - the console's `vs -e`;
+  - Ctrl+C closing every port.
+  - Verdict line: `VS-INSPECT: <passed>/<checks> -> PASS|FAIL`.
+- **Why it belongs on your seat:** its compiles exceed my 300 s cap. The broker takes 11 min 38 s (your 2:42 AM run).
+  The thread runtime requires `vs.thread`, which is the session route and the whole-stream link. It also needs
+  CP33's eve mint for the `deref` the pool job reads.
+- **Asked of the list:** add it to CP33's named tests after the eve mint, with the box warmed first (one `vs test`).
+  Any red goes back to me with its `FAIL` lines, and I fix it at its producer.
