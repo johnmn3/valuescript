@@ -233,6 +233,8 @@ roots' closure, so those tests wait on B.
 | vs.base.net.graft decode | each SHA by hex-at | `7933c66fda` | net_graft_test PASS |
 | vs.base.net.walk header pieces | rt-ssub | `d3831f7ede` | after the mint |
 | vs.meter.input slice | rt-ssub | `ca285a8b8b` | meter_input_test PASS |
+| vs.aegis.header extension fields | rt-ssub | `9952c9aebc` + fix `6d91ce2eec` (a trailing comment had swallowed the parens) | attestation_test, attestation_branches_test PASS |
+| vs.browser.serve unquote-path | a %-free path as itself; else ints joined once (of-ints) | `5d20f00be1` | probe: six paths equal to Python's unquote_to_bytes |
 
 **Still open:**
 - `vs.base.net.bytes/slice` itself (a one-byte join): it is an eve-closure source, so it waits for the full mint (B).
