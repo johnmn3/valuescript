@@ -8462,8 +8462,8 @@
     (or (form-list? g) (form-vector? g))
     (let [n (form-count g)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (f6-c9-locals-of (form-nth g i) locals a)) a)))
     :else acc))
-(defn f6-c9-slice-form [code ch env]
-  (if (or (= code 1) (= code 2))
+(defn f6-c9-slice-form [code ch env rf]
+  (if (or (= code 1) (= code 2) (= code 8) (if (= code 0) (reader-symbol? rf) false))
     (let [s (vs.reader-host/sym "s--vs-c9s" nil)
           ev (vs.reader-host/sym "env--vs-c9s" nil)
           ne (form-count env)
@@ -8477,18 +8477,36 @@
           r (vs.reader-host/sym "r--vs-c9s" nil)
           b (if (= code 2) 31 62)
           deopt (make-list (accumulator-1 (vs.reader-host/sym "prog-h-fold-deopt!" "vs.core")))
-          step (make-list
+          none (vs.reader-host/keyword "none" "vs.fold")
+          step (cond
+                 ;; THE OTHER FAMILIES' FUSED SLICE (perf-B 2026-11-27): count (code 8) counts; an associative rf (code 0:
+                 ;; min max bit-and bit-or bit-xor …) folds from the slice's first element — the seed :vs.fold/none, which a
+                 ;; slice that met no element answers (core hands the combine an empty partial for it, as its checked slice
+                 ;; does). MEASURED before (pair 2482f2f4, pb/fuse/pc.vs, `vs run --workers 4`, n = 2,000,000): (count (filter
+                 ;; …)) 2,480–2,607 ns an element, (reduce max 0 (map …)) 2,292–2,328, against 14–16 at one worker
+                 (= code 8)
+                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                           (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+                 (= code 0)
+                 (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
+                                           (make-list (accumulator-4 (reader-symbol "if")
+                                                                     (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") a none))
+                                                                     x
+                                                                     (make-list (accumulator-3 rf a x))))))
+                 :else
+                 (make-list
                  (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
                                 (make-list (accumulator-4 (reader-symbol "if")
                                                           (make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
                                                           (f6-c9-inb x b deopt (make-list (accumulator-3 (reader-symbol "let")
                                                                                            (make-vector (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym (if (= code 2) "*" "+") "clojure.core") a x))))
                                                                                            (f6-c9-inb r b deopt r))))
-                                                          deopt))))]
+                                                          deopt)))))]
       ;; (fn [s env] (let [k (nth env 0) …] (reduce STEP SEED chain))): the locals arrive as values, never captured
       (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
                                 (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
-                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step (if (= code 2) 1 0)
+                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step
+                                                                                    (cond (= code 2) 1 (= code 0) none :else 0)
                                                                                     (f6-c9-rebuild (form-nth ch 1) s))))))))
     nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
@@ -8512,7 +8530,7 @@
                ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
         env (make-vector (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new)))
-        sl (f6-c9-slice-form code ch env)
+        sl (f6-c9-slice-form code ch env rf0)
         rv (vs.reader-host/sym "r--vs-c9" nil)
         rk (vs.reader-host/keyword "rerun" "vs.fold")
         call (if (nil? sl)
