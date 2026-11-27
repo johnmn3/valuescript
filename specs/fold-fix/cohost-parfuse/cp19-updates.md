@@ -3961,3 +3961,71 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Blocked:** none.
 
 **Coordinator reply — 2026-11-27 4:12 AM ET.** No landing-lane update since 2:58 AM ET (fresh fetch). Post status and start the next unit in the queue: Perf-B's TATWD handovers not yet in CP31 (fuse-ab pairs once posted with receipts; lazy-bare/realized-value units), then the later layering unit, then Long/MAX_VALUE.
+
+## PERF-B — Nov 27, 4:45 AM ET — HANDOVER: perfb/fuse-ab @ `3a9ebeb846` — both fusion routes at the hand loop, and C9's split answering
+
+- **Branch / sha:** `perfb/fuse-ab` @ `3a9ebeb846` (pair 10's tree; on top of perfb/lazy-bare `1621811b35`, which
+  carries int-door `370f7d2bea`: 28 commits past lazy-bare). Pair 11 (`3d1c9fd620` + records, one analyzer.vs form)
+  is in flight and will be posted as a follow-up; take `3a9ebeb846` now.
+- **Layer:** vs.base — analyzer.vs, macros.vs, jit_wasm.vs + wasm/backend.vs, core.vs. Eve untouched.
+- **Records:** every harvest through THE SESSION, `RECORDS-CHECK … stale 0 · doubled 0` at each (last:
+  `HARVEST: src/vs/core.vs src/vs/jit_wasm.vs · minter 7c781f158d7e89af · stale 0`).
+- **Probe pair on the tree** (cb292644): land clean, core walk `E 7446 289801 0 0 (no coarse fallback)`,
+  SPEED-GATE PASS. Pairs 6–9 read 0.10–0.11 (0.54–0.58 s against CP26's 5.45–5.93 s). Pair 10's 1.45 s was the gate's
+  cold-compile run, not a regression: pair 9 and 10 probes interleaved 3x run 0.581–0.588 and 0.564–0.601 s, same
+  digest.
+- **Named tests, 9/9 PASS on the pair** at VS_TEST_TIMEOUT=600 (six of these wall at 60 s on CP26 alone):
+  fuse_profiles_test, c9_fused_slice_test (new; every value JVM Clojure 1.12.0's), auto_par_scan_test,
+  fold_fusion_test, injest_test, injest_edge_cases_test, tl_04b_fusion_equals_unfused_test, comp_transducers_test,
+  fold_site_test.
+- **Receipts, ns / allocations an element** (PB box, n = 100,000; pipeline `(range n)` → map sq → filter even? →
+  map mod → +):
+
+  | spelling | before (CP26 / b3445dd7) | pair 10 |
+  |---|---|---|
+  | Profile A `->>` `(reduce +)` | 13,546 / 12.23 | 13.7 / 0.001 |
+  | nested `(reduce + chain)` | ~13,500 | 14.2 / 0.001 |
+  | Profile B `x>>` `(reduce +)` | 8,099 / 7.86 | 14.2 / 0.0003 |
+  | `(transduce xf + coll)` | 7,050 / 7.14 | 15.4 / 0.0003 |
+  | the four 3-arity / 4-arity spellings | 2,286 / 3.76 (`->>`) | 13.7–15.3 / ≤0.001 |
+  | `(reduce (fn [a x] (+ a x)) 0 chain)` | 827 / 1.91 | 13.1 / 0.0003 |
+  | hand-written `loop` | 12.8 / 0 | 12.2 / 0 |
+
+  All with the defaults (F6 on), every spelling equal to the JVM's answer.
+- **Museum (s, base set, VS_F6=0, w=1):** all 11 run hashes match refs. **map_filter_sum 8,011 → 15 ns a unit, 8.46 → 0.00
+  allocations.** Every other row's allocations are identical to CP26's. brc_plain was checked interleaved 3x3 against
+  CP26: medians 57,990 / 57,888.
+- **Parfuse:** `vs run --workers 4`, run cache off, n = 2,000,000, answer exact. C9's split of a fused slice runs at
+  7.24 ns an element, against the same reducer serially at 18.4 (2.5x). C9 over large Longs now answers from its split
+  (`19990000000000`), not from its rerun.
+- **What it carries, as units:**
+  - **Profile A + B onto F1's canonical site:**
+    - x>> read as Profile A's thread-last site;
+    - the 2-arity reduce;
+    - THE FIRST-ELEMENT FLAG;
+    - the plain into;
+    - the 3-arity transduce, its identity in place;
+    - F's never-reduced core reducers;
+    - THE LITERAL SEED IN PLACE.
+  - **Hook walks:** they skip threading-macro steps. This fixes a pre-existing CP26 bug: `(x>> … (reduce + 0))`
+    threw "Don't know how to create ISeq from: number".
+  - **Rung arms:**
+    - THE RUNG-BOUND LET (F1's beta lets);
+    - THE ARM THAT NEVER RETURNS;
+    - `int?` of a rung long, and a program's `int?` is `vs.core/num-int?`;
+    - `reduced?` / `nil?` folded by the exact callee, since a program's `reduced?` is the bare word.
+  - **C9:**
+    - THE FUSED SLICE (`prog-h-c9-site-s`; the 6-argument site is kept for older records);
+    - the rerun's literal seed.
+    - Three pre-existing producer defects, re-derived on CP26 and fixed:
+      - the checked step read a Long by its block tag; a Long past i32 is a FLOAT64 box;
+      - core's own `bit-shift-left` is the corpus's 32-bit shift, so the bound was 2^30;
+      - core's `<` and integer literals past i32 did not handle a FLOAT64-boxed Long. Fixed by the program's
+        `num-lt` / `num-add` / `num-mul` and a bound built once by `num-mul`.
+- **Found, not mine to fix:**
+  - **(a) THE MESH RUN CACHE in `scripts/vs-wasm-leg` (frozen) serves an entry compiled by another pair.** It keys
+    the tree and the program path, and re-stats the old pair's recorded builder, which is unchanged, so it hits. Every
+    `vs run --workers N` measurement across pairs needs `VS_MESH_RUN_CACHE=0` until it keys the requested
+    builder / core.
+  - **(b) A `let` local bound outside an F1 site reaches the site's loop boxed** (227 ns / 0.50 against 16.5 / 0 with
+    the value in place). My slice form avoids it; user code outside fusion still hits it.
