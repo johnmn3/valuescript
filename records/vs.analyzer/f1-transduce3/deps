@@ -1,0 +1,17 @@
+=
+form-count
+form-nth
+nil?
+not
+reader-symbol?
+vs.analyzer/accumulator-1
+vs.analyzer/accumulator-2
+vs.analyzer/accumulator-3
+vs.analyzer/accumulator-5
+vs.analyzer/f1-core-head?
+vs.analyzer/f1-emit-names-ok?
+vs.analyzer/f1-site
+vs.analyzer/make-list
+vs.analyzer/make-vector
+vs.analyzer/reader-symbol
+vs.macros/defn-core

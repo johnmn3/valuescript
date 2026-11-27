@@ -93,8 +93,7 @@ b0+10012 2 33 41 33 70 vs.macros/-list2
 b0+10457 2 34 31 34 42 vs.macros/-sym
 b0+10467 2 35 33 35 45 vs.macros/-sym
 b0+10477 2 35 63 35 82 vs.macros/-core-sym
-b0+10485 2 35 55 35 86 vs.macros/-list2
-b0+10930 2 35 46 35 87 vs.macros/-vec2
+b0+10485 2 35 46 35 87 vs.macros/-vec2
 b0+11375 2 36 35 36 46 vs.macros/-sym
 b0+11385 2 36 55 36 78 vs.macros/-core-sym
 b0+11393 2 36 47 36 84 vs.macros/-list3

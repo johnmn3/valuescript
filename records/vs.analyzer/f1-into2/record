@@ -1,0 +1,36 @@
+vs-record 1
+name vs.analyzer/f1-into2
+source src/vs/analyzer.vs
+span sha256:84d4968e1249eee950c50e01b72b1fbaa31be9e404accbd60b833f4d3756211d 1583
+module fn fn.wasm sha256:f6c31b935d621c0be531bdf480c108391af665a608ee16748e4d3207a0cee19f 4701 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "values-equal"
+leaf fn 2 "js-nth"
+leaf fn 3 "into"
+leaf fn 4 "greater-than"
+leaf fn 5 "->>"
+leaf fn 6 "vs.analyzer/f1-core-head?"
+leaf fn 7 "vs.analyzer/f1-xthread-form?"
+leaf fn 8 "vs.analyzer/f1-thread-last-expand"
+leaf fn 9 "vs.analyzer/reader-form-meta-form"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/f1-step-kind"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/accumulator-4"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "fn"
+leaf fn 16 "fn*"
+leaf fn 17 "vs.analyzer/f1-purity"
+leaf fn 18 "pure"
+leaf fn 19 "vs.analyzer/f1-arg-purity"
+leaf fn 20 "comp"
+leaf fn 21 "clojure.core"
+leaf fn 22 "vs.reader-host/sym"
+leaf fn 23 "vs.analyzer/accumulator-1"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/make-list"
+leaf fn 26 "vs.analyzer/f1-into-form"
+inline vs.analyzer/f1-any-thread-form?
+inline vs.analyzer/f1-step-pure?
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

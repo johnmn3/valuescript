@@ -16,6 +16,7 @@ vs.analyzer/accumulator-6
 vs.analyzer/f1-any-thread-form?
 vs.analyzer/f1-core-head?
 vs.analyzer/f1-fn-name
+vs.analyzer/f1-nored-f
 vs.analyzer/f1-rev
 vs.analyzer/f1-step-kind
 vs.analyzer/f1-step-pure?
