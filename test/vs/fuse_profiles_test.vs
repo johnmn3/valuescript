@@ -92,3 +92,17 @@
     (is (= [[0 :a] [1 :b] [2 :c]] (into [] (map-indexed vector [:a :b :c]))))
     (is (= 18 (x>> (range 100) (filter even?) (map-indexed (fn [i x] (+ i x))) (take 4) (reduce +))))
     (is (= 148 (transduce (comp (filter odd?) (take-nth 2) (map-indexed +)) + 0 (range 30))))))
+
+(deftest the-sinks
+  (testing "count / vec / first / some over a chain F1 reads answer what Clojure answers"
+    (is (= 5 (count (filter even? (map inc (range 10))))))
+    (is (= 50 (->> (range 100) (map #(* % %)) (filter odd?) count)))
+    (is (= 0 (count (filter neg? [1 2 3]))))
+    (is (= [2 3 4] (vec (map inc [1 2 3]))))
+    (is (= 6 (first (filter #(> % 5) (map #(* 2 %) (range 10))))))
+    (is (nil? (first (map inc []))))
+    (is (= 40 (some #(when (> % 3) (* 10 %)) (map inc [1 2 3 4 5]))))
+    (is (= true (some even? (map inc [1 3 5]))))
+    (is (nil? (some (partial < 100) (map inc (range 10)))))
+    (is (= 2 (x>> [1 2 3 4] (map inc) (filter even?) count)))
+    (is (= 3 (count (take 3 (range 10)))))))

@@ -4966,7 +4966,8 @@
       (if (if (or (= hn "->>") (= hn "x>>")) (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
         (if (if (nil? hn) false (or (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false)
-                                    (if (= n 3) (or (= hn "reduce") (= hn "into")) false)   ;; f1-reduce2 · f1-into2
+                                    (if (= n 3) (or (= hn "reduce") (= hn "into") (= hn "some")) false)   ;; f1-reduce2 · f1-into2 · f1-sink
+                                    (if (= n 2) (or (= hn "count") (= hn "vec") (= hn "first")) false)       ;; f1-sink
                                     (if (= n 4) (= hn "transduce") false)))    ;; THE THREE-ARITY TRANSDUCE (f1-reduce2)
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
@@ -5808,6 +5809,67 @@
               nil)))
         nil))
     nil))
+;; THE SINKS (perf-B 2026-11-27): a chain F1 reads ending in count / vec / first / some, rewritten as the site it equals —
+;;   (count C)   → (reduce (fn [n _] (inc n)) 0 C)              the number of elements C yields
+;;   (vec C)     → (into [] C)                                  (THE PLAIN INTO then reads it)
+;;   (first C)   → (reduce (fn [_ x] (reduced x)) nil C)        the first element, nil for none
+;;   (some P C)  → (reduce (fn [_ x] (let [r (P x)] (if r (reduced r) nil))) nil C)   P bound once first unless a symbol
+;;                 or a fn literal (Clojure evaluates it before C)
+;; each only when the rewritten form is a site F1 takes (else nil: the form as written). MEASURED before (pair b29ad2b2,
+;; pb/fuse/sk.vs, n = 100,000, ns / allocs an element): (count (filter even? (map f (range n)))) 12,355 / 10.0; ->> …
+;; count 11,492 / 9.4; (vec (map f (range n))) 3,243 / 3.5; (first (filter p …)) 9,230 / 8.8; (some p …) 8,994 / 8.3
+(defn f1-chain-arg? [c0 locals ns]
+  (let [c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+    (not (nil? (f1-step-kind-x c 3 locals ns)))))
+(defn f1-fn-lit-form? [g]
+  (if (form-list? g)
+    (if (> (form-count g) 0)
+      (let [h (form-nth g 0)] (if (reader-symbol? h) (if (nil? (reader-symbol-ns h)) (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) false) false))
+      false)
+    false))
+(defn f1-sink [f locals ns]
+  (if (if (form-list? f) (if (>= (form-count f) 2) (reader-symbol? (form-nth f 0)) false) false)
+    (let [h (form-nth f 0)
+          n (form-count f)
+          rsym (vs.reader-host/sym "reduce" "clojure.core")
+          fnsym (reader-symbol "fn")
+          a (vs.reader-host/sym "a__vs-f1s" nil)
+          x (vs.reader-host/sym "x__vs-f1s" nil)
+          r (vs.reader-host/sym "r__vs-f1s" nil)
+          site-ok? (fn [g] (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site g locals ns))) false))]
+      (cond
+        (if (= n 2) (if (f1-core-head? h "count" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
+        (let [g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-2 (vs.reader-host/sym "inc" "clojure.core") a))))
+                                          0 (form-nth f 1)))]
+          (if (site-ok? g) g nil))
+        (if (= n 2) (if (f1-core-head? h "vec" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
+        (let [g (make-list (accumulator-3 (reader-symbol "into") (make-vector (reader-accum-new)) (form-nth f 1)))]
+          (if (nil? (f1-into2 g locals ns)) nil g))
+        (if (= n 2) (if (f1-core-head? h "first" locals ns) (f1-chain-arg? (form-nth f 1) locals ns) false) false)
+        (let [g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") x))))
+                                          nil (form-nth f 1)))]
+          (if (site-ok? g) g nil))
+        (if (= n 3) (if (f1-core-head? h "some" locals ns) (f1-chain-arg? (form-nth f 2) locals ns) false) false)
+        (let [P (form-nth f 1)
+              bind? (not (or (reader-symbol? P) (f1-fn-lit-form? P)))
+              pv (if bind? (vs.reader-host/sym "p__vs-f1s" nil) P)
+              g (make-list (accumulator-4 rsym
+                                          (make-list (accumulator-3 fnsym (make-vector (accumulator-2 a x))
+                                                                    (make-list (accumulator-3 (reader-symbol "let")
+                                                                                              (make-vector (accumulator-2 r (make-list (accumulator-2 pv x))))
+                                                                                              (make-list (accumulator-4 (reader-symbol "if") r
+                                                                                                                        (make-list (accumulator-2 (vs.reader-host/sym "reduced" "clojure.core") r))
+                                                                                                                        nil))))))
+                                          nil (form-nth f 2)))]
+          (if (site-ok? g)
+            (if bind? (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 pv P)) g)) g)
+            nil))
+        :else nil))
+    nil))
 (defn f1-reduce2 [f locals ns]
   (if (if (= (form-count f) 3) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c0 (form-nth f 2)
@@ -5866,7 +5928,7 @@
                 false))
         nil
         (let [r2 (let [q (f1-reduce2 f locals ns)]
-                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (f1-into2 f locals ns) q2)) q))]
+                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (let [q3 (f1-into2 f locals ns)] (if (nil? q3) (f1-sink f locals ns) q3)) q2)) q))]
          (if (not (nil? r2))
           (f1-walk r2 locals ns top)
           (let [fi (f1-into-form f locals ns)
@@ -5896,7 +5958,7 @@
                 (let [e (f1-thread-last-expand f)]
                   (if (if (nil? (f1-site e locals ns))
                         (if (nil? (f1-reduce2 e locals ns))
-                          (if (nil? (f1-transduce3 e locals ns)) (nil? (f1-into2 e locals ns)) false)
+                          (if (nil? (f1-transduce3 e locals ns)) (if (nil? (f1-into2 e locals ns)) (nil? (f1-sink e locals ns)) false) false)
                           false)
                         false)
                     nil
