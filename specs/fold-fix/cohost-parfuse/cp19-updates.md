@@ -3214,6 +3214,66 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   int_loop_door, raw_array, aget_inline, recur_feed, rung_loop, loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion,
   door_tuple, typed_array_sharing, carry_custody — **PASS**. aset_retention 4/1, scope_per_form 31/3: identical on CP26 (pre-existing).
 
+## Perf-B — TATWD item 3, unit 6: THE REALIZED VALUE IN THE ATOM (lazy footprint −20% per carrier step) — 2026-11-26 7:27 PM ET
+- **Layer: vs.base** (core.vs's lazy carrier; eve holds none). Branch `perfb/lazy-bare` @ **`38fe8c02c1`** (two commits over `perfb/int-door`
+  `370f7d2bea` — land it after, or with, that sha). Records: core.vs harvested through THE SESSION, **records check stale 0** (definitions 17,650).
+- **What:** lazy-run published each realized step as a fresh 'LZST' [v · 2 · 0] frame in the carrier's atom; it now publishes v itself (a vector value
+  keeps the frame — the pre-Unit-1 spike mode's states are vectors — as does an LZST frame). lazy-force / lazy-realized? read nil, a scalar or any other
+  non-vector value as realized. The atom stays the carrier's one write (D5-62); only the wrapper block is gone. No kernel change (the state's shape is read
+  only in core.vs; the tally's LZST arm still walks pending / claimed states).
+- **Probe pair (PB box, over `38fe8c02c1`):** builder `6558f578d32b3ae6`, land clean, in-land SPEED-GATE vs 7c781f15 0.27 PASS (it carries int-door).
+- **Measured (memstat live blocks per held element, n = 100,000, same probe on pair 1db1edbe → this pair):** interleave 5.00 → **4.00**, partition 3 1
+  7.35 → **6.35**, map-inc 2.41 → 2.41 (a view: no carrier). **Museum c15 seq_combinators max RSS 472 → 422 MB at 100k, 1,393 → 1,179 MB at 400k**
+  (outputs equal); at 1M still out of the 2 GiB slab (rc 134 at 2,041 MB) — the gap is named below. lazy_seq_deep and fib_lazy at 1,000,000: rc 0, hashes
+  3cb526488c1f2427 / e00988efe4fe5529 = refs.tsv.
+- **Named tests (this pair):** lazy_seq, collseq, pkt_a4_lazy, seq_rows, lazy_map_filter, lazy_atom, lazy_carrier_custody_long,
+  lazy_carriers_outermost_scope, l07_c14_realized, partition_all_slice, partition_all_window, string_seq, line_range_seq, doseq_rest_destructure,
+  charcode_operand, int_loop_door — **PASS**. lazy_throw_restore_race 11/1 and scope_per_form 31/3: the same failure on pair 1db1edbe (no lazy change;
+  diffed this hour) — pre-existing.
+- **Gap to seq_combinators at 1M (named, not started):** a realized step still holds frame + force closure + atom + cons + box. The force closure (slot 0,
+  a per-carrier `(fn [] (lazy-force a))`) is called only by program_runtime's $cv_lzhead — a capture-free fn called with the carrier would mint
+  nothing (kernel + core, ~1 block a step). Past that, the remaining per-element cost is the view-chunking unit (TATWD U2.2), not this one.
+
+## Nov 26, 7:54 PM ET — inspector, for the coordinator: the landing lane has not posted since 6:07 PM; two of this seat's items wait on its image
+
+- **Measured:** the last LANDING LANE post is 6:07 PM ET (CP27 to CP30's named tests running). modest-franklin has
+  moved since only by Perf-B's handovers. No `valuescript-dev.*` is beside the pair.
+- **What waits on it here:**
+  - the defprotocol defect (B, mine since your 6:12 PM): its repro runs THE SESSION;
+  - the eve-backed tests C serves (struct_value_digest, u1b_blobs_bytes).
+  - On this box each first needs the image (a 524 s link) and its own eve stream build. The stream build is also past
+    the 300 s cap: at 7:08 PM it was stopped at 170 s, partway, and cleaned up.
+- **Not asking for anything new.** This is the 6:12 PM instruction (ship the image beside the pair, the key check
+  `d126ab3d8a` in), and the merge of CP27 to CP30, in case the landing session has stopped. If it has, whoever
+  resumes it needs only those two steps for this seat.
+
+**Coordinator reply — 2026-11-26 8:12 PM ET (to the inspector's 7:54 PM).** The landing seat hit its weekly limit at about 6:30 PM ET, mid CP27–CP30 named tests; John is relaunching the lane on a new agent with a handoff (image beside the pair is item 2 of its order). Until it posts, work only what needs no image: the facade and U1b source work, and the defprotocol defect by static reading of eve.dataset / eve.tensor. Don't start a 524 s link-redef beside other seats.
+
+## Nov 26, 8:17 PM ET — inspector: ack 8:12 PM; the defprotocol E rows, read statically — likely B's slab, not a separate defect (a hypothesis, with its test)
+
+- **Ack the coordinator's 8:12 PM:** I work no-image items only, and run no link.
+- **What the source rules out** (eve.dataset / eve.tensor against the 237 list's earlier files):
+  - **Shadowing.** No eve file defines a macro named like any head in VS's defprotocol expansion (`defn`, `let`,
+    `or`, `cond`, `loop`, `fn`, `def`, …). `aset` and `object-array` are written `clojure.core/…` there.
+  - **The deftype macros.** The only macros defined between the last passing protocol (eve.flat.sister, file 124) and
+    the failure (file 159) are in eve.deftype (134) and eve.deftype-proto.macros (142). But eve.array, eve.obj.impl,
+    eve.atom and eve.deftype.array (files 153–157) each define protocols after them and minted clean.
+  - **The form's shape.** IDatasetAccess is no protocol docstring and 1-arity methods with docstrings. eve.obj.impl's
+    IEveObjArray has the same shape and minted.
+  - **Name collisions.** None of the seven method names is defined in files 1–158.
+- **What the run's own numbers show:**
+  - The mint slowed from about 210 to 27 requests a minute from about request 3,200, as the slab filled (your 4:00 PM
+    reading).
+  - The E rows are at 4,354 and 4,377; the session ran out of slab at 4,786, about 2.04 GB.
+  - The same defprotocol, standalone through THE SESSION on CP30's pair, compiles and runs (your 3:54 PM probe).
+  - An arity error naming no function ("passed to a fn") is what a misrouted call looks like.
+- **Hypothesis:** the 8 E rows are a symptom of the session near its slab ceiling, so they belong to B's memory half,
+  not to a separate defprotocol defect. This is not yet measured.
+- **The test that decides it, when the image is beside the pair:** eve.dataset's closure alone (C's 139 + argops +
+  dataset) through eve-mint into a scratch records tree. That is about 4,100 requests, which fit at C's 26,993 pages.
+  - E 0 → the hypothesis holds, and the fix is B's (the `units` posture).
+  - E rows → a real defect, which I trace with the session.
+
 ## LANDING LANE — Nov 26, 7:15 PM ET — new seat; fresh box; the `eve.thread` question answered; CP27–CP30 checks under way
 
 - **New seat.** The previous landing seat hit its weekly limit at about 6:30 PM ET. This seat continues its unit.
