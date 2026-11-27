@@ -4,6 +4,7 @@
 vs.form-runtime/formCount
 vs.macros/-core-sym
 vs.macros/-f1-apply
+vs.macros/-f1-exit
 vs.macros/-f1-expand
 vs.macros/-f1-flag
 vs.macros/-f1-nored?

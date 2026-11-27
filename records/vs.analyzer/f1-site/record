@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-site
 source src/vs/analyzer.vs
-span sha256:e45b480b18f3f9836d1ed438af31be2e0c57e0a13c6e48445838d44cfd5f8447 4113
-module fn fn.wasm sha256:ede0f7bc28c79eb2d6c2d5d1c79efe2a8613609587948ac8ccde4a27bf993e8c 9393 kind=1
+span sha256:1da4deaa19645728a9d880cf548f9824f5a6eb492b893f983c8914510d74fdf4 4119
+module fn fn.wasm sha256:f1cbe27bf51823af750e88a4f555323d0ad55456d0f0ca6c7eb37439b4cb523b 11930 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 ""
@@ -31,26 +31,28 @@ leaf fn 24 "->>"
 leaf fn 25 "vs.analyzer/f1-xthread-form?"
 leaf fn 26 "vs.analyzer/f1-thread-last-expand"
 leaf fn 27 "vs.analyzer/f1-step-kind"
-leaf fn 28 "vs.analyzer/make-vector"
-leaf fn 29 "vs.analyzer/accumulator-4"
-leaf fn 30 "vs.analyzer/reader-accum-push"
-leaf fn 31 "fn"
-leaf fn 32 "fn*"
-leaf fn 33 "vs.analyzer/f1-purity"
-leaf fn 34 "pure"
-leaf fn 35 "vs.analyzer/f1-arg-purity"
-leaf fn 36 "vs.analyzer/f1-nored-f"
-leaf fn 37 "vs.analyzer/accumulator-6"
-leaf fn 38 "purity"
-leaf fn 39 "comp"
-leaf fn 40 "vs.analyzer/f1-why-step-off!"
-leaf fn 41 "vs.analyzer/accumulator-2"
-leaf fn 42 "identity"
-leaf fn 43 "vs.analyzer/accumulator-1"
-leaf fn 44 "vs.analyzer/f1-why-off!"
+leaf fn 28 "take-while"
+leaf fn 29 "vs.analyzer/make-vector"
+leaf fn 30 "vs.analyzer/accumulator-4"
+leaf fn 31 "vs.analyzer/reader-accum-push"
+leaf fn 32 "fn"
+leaf fn 33 "fn*"
+leaf fn 34 "vs.analyzer/f1-purity"
+leaf fn 35 "pure"
+leaf fn 36 "vs.analyzer/f1-arg-purity"
+leaf fn 37 "vs.analyzer/f1-nored-f"
+leaf fn 38 "vs.analyzer/accumulator-6"
+leaf fn 39 "purity"
+leaf fn 40 "comp"
+leaf fn 41 "vs.analyzer/f1-why-step-off!"
+leaf fn 42 "vs.analyzer/accumulator-2"
+leaf fn 43 "identity"
+leaf fn 44 "vs.analyzer/accumulator-1"
+leaf fn 45 "vs.analyzer/f1-why-off!"
 inline vs.analyzer/f1-any-thread-form?
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-rev
+inline vs.analyzer/f1-step-kind-x
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!

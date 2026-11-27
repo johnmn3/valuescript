@@ -2,6 +2,8 @@
 vs-pos 1 relative
 b0+104 2 2 12 2 24 vs.macros/-sym
 b0+114 2 2 3 15 36
+b0+116 2 2 27 2 39 vs.macros/-sym
+b0+126 2 2 3 15 36
 b0+128 2 2 42 2 54 vs.macros/-sym
 b0+138 2 2 3 15 36
 b0+140 2 2 57 2 69 vs.macros/-sym

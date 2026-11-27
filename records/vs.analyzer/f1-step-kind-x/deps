@@ -1,0 +1,10 @@
+=
+form-count
+form-list?
+form-nth
+nil?
+reader-symbol-name
+reader-symbol?
+vs.analyzer/f1-core-head?
+vs.analyzer/f1-step-kind
+vs.macros/defn-core

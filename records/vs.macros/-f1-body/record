@@ -1,8 +1,8 @@
 vs-record 1
 name vs.macros/-f1-body
 source src/vs/macros.vs
-span sha256:838cb81abad9bc677b07c642c2f88403e284762552a47f7929f10c8040c0137c 2106
-module fn fn.wasm sha256:a725121a43f712fdbb2fdc2e2a779b18f24088b2cd3414d54cdeab89215991bb 13333 kind=1
+span sha256:33375d360df59b64b6ce2b4fc1be213b064cee92c2d8c104ec03a48d083538a7 2348
+module fn fn.wasm sha256:c75197af556cfad9e9a1969af8b1b2d11a497597d7bcb63324c55824fe00453e 14368 kind=1
 module clo-d9caf13c38ecf800 clo-d9caf13c38ecf800.wasm sha256:1856843704578234c867a4da78ea45429f0f7f62b6fc2374d39ce934ced9f24f 1517 kind=1 cid=clo-d9caf13c38ecf800 capc=2 argc=1
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
@@ -29,14 +29,16 @@ leaf fn 21 "vs.macros/-f1-body"
 leaf fn 22 "filter"
 leaf fn 23 "if"
 leaf fn 24 "remove"
-leaf fn 25 "nil?"
-leaf fn 26 "clojure.core"
-leaf fn 27 "a"
-leaf fn 28 "clo-d9caf13c38ecf800"
-leaf fn 29 "vs.macros/-f1-nored?"
-leaf fn 30 "reduced?"
-leaf fn 31 "unreduced"
-leaf fn 32 "="
+leaf fn 25 "take-while"
+leaf fn 26 "vs.macros/-f1-exit"
+leaf fn 27 "nil?"
+leaf fn 28 "clojure.core"
+leaf fn 29 "a"
+leaf fn 30 "clo-d9caf13c38ecf800"
+leaf fn 31 "vs.macros/-f1-nored?"
+leaf fn 32 "reduced?"
+leaf fn 33 "unreduced"
+leaf fn 34 "="
 leaf clo-d9caf13c38ecf800 0 "recur"
 leaf clo-d9caf13c38ecf800 1 "vs.reader-host/sym"
 leaf clo-d9caf13c38ecf800 2 "vs.kernel-collections/reader_accum_new"
