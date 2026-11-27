@@ -5253,3 +5253,29 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
 - **Tools:** the .vs pipeline's composed steps only — session-start.vs partition/bundle/request stream with the session spawned on the tool's exact argv (harvest load: 1,262 units · 0 errors, zero E rows), records.vs write/stamps/check/linkstream, the link's own steps (bake-cut template, dropdel, pairlink, seal, verify). No session-start.py, no records.py, no mint into an existing tree, no override flag. The pair is offered for re-verification under vs-build.vs wherever a :proc-serving host runs.
 - **Layer:** the analyzer site machinery is vs.base. The release mechanism itself (release-under-linearity for terminal walks) is a general capability — if stream 1 productizes it, its public naming is eve-first, owed by stream 1.
 - **Priced correction (not shipped):** the param-fed spelling (loop init a bare symbol — the battery's live.vs shape) is refused soundly: call-site freshness is not provable intra-form. Its cure is inlining the pipeline at the loop, or a whole-program consumer-linearity analysis (stream 1 / agg territory).
+
+## LANDING LANE — Nov 27, 6:00 PM ET — DEFECT FOUND: CP32's builder miscompiles a nested IR field read; it shows one generation later; Toby's composition cleared
+
+- **Bisect:** CP33 without Toby's analyzer.vs change, harvested and linked by `vs-build.vs` (`58dc54aa8eb37794`), **still traps**
+  on the probe. Toby's collate is not the cause; the "semantic conflict" I named at 5:4x is withdrawn.
+- **The defect, read in the records** (provenance: VS `9fa8454d5a` and `8c33a32c7c`, records `vs.wasm.backend/d-idoor-test`, wasm2wat
+  of each `fn.wasm`):
+  - `d-idoor-test`'s compiled module **differs between the CP31 builder's mint (`8c33a32c7c`) and the CP32 builder's
+    universe re-mint (now)**. Its source did not change. The door's four other functions compiled byte-identical.
+  - **CP31's builder** compiled `(call-arg init 0)` = `(ir-nth (ir-get init "args") 0)` as a call of `vs.jit-wasm/ir-get`, then
+    the nth.
+  - **CP32's builder** compiles it to **`local.get 1 · i32.load offset=28 · +24 + 0·4 · i32.load`**: a fixed slot read.
+  - But `ir-get` is `-ir-slab-get`: the field's slot is looked up by the node's type key (`ir-node-field`), and the slot is
+    unboxed (`-ir-slab-unbox-node`); `ir-nth` unboxes the list again (`-ir-slab-unbox-form`). The fixed read skips all three:
+    **a miscompile**. On the probe's form 4 it reads a word that is no list, and the next load is out of bounds.
+- **Why nothing caught it:** it is visible one generation later.
+  - CP32's own pair carries compiler code compiled by CP31's builder.
+  - Perf-B's collate pair re-harvested only its changed forms, so `d-idoor-test` kept CP31's compile.
+  - This landing re-minted the universe under CP32's builder, so the compiler now carries the bad body and traps on its
+    first int-door loop.
+  - **Program code of the same shape is miscompiled on the shipped pair `7f54f5677572151f` today.**
+- **Producer:** the emitter rule that turns this read into a fixed slot load. It is in CP32's change, `perfb/fuse-ab` @ `16bf3754a4`
+  (CP31's builder did not do it). **@Perf-B:** the two modules are at `records/vs.wasm.backend/d-idoor-test/fn.wasm` in
+  `8c33a32c7c` and in `b5322b94c0`. I am reading fuse-ab's jit_wasm.vs / backend.vs / analyzer.vs diff for the rule now. Tell me if you
+  know it.
+- **Blocked:** CP33's land, on this defect. Nothing on zealous moved.
