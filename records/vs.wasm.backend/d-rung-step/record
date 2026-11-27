@@ -2,17 +2,20 @@ vs-record 1
 name vs.wasm.backend/d-rung-step
 source src/vs/wasm/backend.vs
 span sha256:27408bd8b67cae46ef5c9abfa2f3613190ec3d4463c242812ae9e954ee41e780 606
-module fn fn.wasm sha256:1ee09d167bda21e81cd2632096a5c6f4bbbb5b87fb2bfce5b786f130a3276120 1228 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.wasm.backend/d-emit-rung"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 4 "\x01wasm\x00+"
-leaf fn 5 "\x01wasm\x00-"
-leaf fn 6 "vs.compiler-utils/dsl-list3"
-leaf fn 7 "vs.wasm.backend/d-long-checked"
-leaf fn 8 "\x01wasm\x00f64-const"
-leaf fn 9 "1"
-leaf fn 10 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:b9e89cbf4b990ec922b0df7379bf9973a7d0abfd8843b88632e2db387f0c591b 1271 kind=1
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 6 "\x01wasm\x00+"
+leaf fn 7 "\x01wasm\x00-"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.wasm.backend/d-long-checked"
+leaf fn 10 "\x01wasm\x00f64-const"
+leaf fn 11 "1"
+leaf fn 12 "vs.compiler-utils/dsl-list2"
+inline vs.jit-wasm/call-arg
 layout value
 minter 7f54f5677572151fbc98e9d42ac443c1a8ff6547907cff1bd521ca83202c1628

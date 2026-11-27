@@ -2269,7 +2269,7 @@
   "w5-emit-idoor: THE INT LOOP DOOR (jw/w5-idoor-cands decides) — the candidates' guards ANDed, then `if (result rmt)` over
    the typed copy and the loop as it was, each at rmt -> [form rmt]"
   [cx node env rt cs]
-  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits node cs)
+  (let [rmt (jw/w5-idoor-rmt node env rt) inits (jw/w5-idoor-inits (cx-mb cx) node env cs)
         g (loop [j 1 g (d-idoor-test cx (jw/-vnth inits 0) env)]
             (if (< j (jw/-vcount inits)) (recur (inc j) (cu/dsl-list3 'wasm/bit-and g (d-idoor-test cx (jw/-vnth inits j) env))) g))]
     (cu/pair (cu/dsl-list6 'wasm/if :- (vt-kw (jw/w6-valtype rmt)) g

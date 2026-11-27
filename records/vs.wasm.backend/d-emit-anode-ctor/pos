@@ -359,8 +359,8 @@ b0+6768 2 12 5 51 82 cond
 b0+6803 0 0 0 0 0
 == clo-0fe0c13659810c1f
 vs-pos 1 relative
-b0+9 2 7 21 7 41
-b0+109 0 0 0 0 0
+b0+9 2 7 21 7 41 vs.jit-wasm/call-arg
+b0+118 0 0 0 0 0
 == clo-9a55c0f70c1d1628
 vs-pos 1 relative
 b0+11 2 8 44 8 51

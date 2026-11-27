@@ -11773,13 +11773,21 @@
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (vs.jit.wasm-builder/i32-const mb 0)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
-;; the candidates' inits, in binding order
-(defn w5-idoor-inits [node cs]
+;; the candidates' inits, in binding order — only an init w5-idoor-init? admits: a binding whose slot a candidate names
+;; but whose init is not that (aget L k) IRCall is not the candidate's. MEASURED before (the landing lane, 2026-11-27, CP33's
+;; tree: the compiler re-minted by CP32's builder 7f54f5677572151f): picked by slot alone, a binding sharing a candidate's
+;; slot handed d-idoor-test a node that is no IRCall; its `(call-arg init 0)` — folded by caller-trust to IRCall's args slot
+;; (i32.load offset=28, w5-emit-call-node-idx: the corpus applies call-arg to IRCall only) — read a word that is no list,
+;; and the builder trapped `out of bounds memory access` compiling toolchain/speed-probe.vs's fifth form. The builder of
+;; the generation before folded nothing there, and the node's own fields answered nil.
+(defn w5-idoor-inits [mb node env cs]
   (let [nb (nbinds node)]
     (loop [i 0 v (-vempty)]
       (if (< i nb)
-        (recur (inc i) (if (loop [j 0] (if (< j (-vcount cs)) (if (= (-vnth cs j) (ir-bind-slot node i)) true (recur (inc j))) false))
-                         (-vconj v (bind-init node i)) v))
+        (recur (inc i) (let [init (bind-init node i)]
+                         (if (and (loop [j 0] (if (< j (-vcount cs)) (if (= (-vnth cs j) (ir-bind-slot node i)) true (recur (inc j))) false))
+                                  (w5-idoor-init? mb init env))
+                           (-vconj v init) v)))
         v))))
 ;; the door's result class: the loop as it was, at the value walk's type unless a consumer set rt
 (defn w5-idoor-rmt [node env rt]
@@ -11789,7 +11797,7 @@
           r (w5-tail-result-mt (ir-body node) (w5-rng-loop-env node eb))]
       (if (= r -1) 0x7f r))))
 (defn w5-emit-idoor [mb node env rt cs]
-  (let [rmt (w5-idoor-rmt node env rt) inits (w5-idoor-inits node cs)]
+  (let [rmt (w5-idoor-rmt node env rt) inits (w5-idoor-inits mb node env cs)]
     (w5-emit-idoor-test mb (-vnth inits 0) env)
     (loop [j 1] (when (< j (-vcount inits)) (w5-emit-idoor-test mb (-vnth inits j) env) (vs.jit.wasm-builder/i32-and mb) (recur (inc j))))
     (if (= (w6-valtype rmt) 0x7c) (vs.jit.wasm-builder/if-result-f64 mb) (vs.jit.wasm-builder/if-result-i32 mb))

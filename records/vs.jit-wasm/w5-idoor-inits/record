@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-idoor-inits
 source src/vs/jit_wasm.vs
-span sha256:8cec865477737b960ff4c690e8bf8239d0bdd8daea684d7928fc7fc1b8a61e94 311
-module fn fn.wasm sha256:74793ed2945d9296f4a7fcf3871256b4ef707adeb4d1d5d21495e18d1d810f22 4180 kind=1
+span sha256:41e344cb9f8b644500474d8458f9896a80a52ea116b8b1b8507e741ebfae833e 432
+module fn fn.wasm sha256:0e1d2d4528359a3c4c9ea8d87c948312bcc12d2445cc05b69824a4399f1bf08b 4312 kind=1
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -17,8 +17,9 @@ leaf fn 10 "greater-or-equal"
 leaf fn 11 "vs.jit-wasm/emit-gap"
 leaf fn 12 "nth"
 leaf fn 13 "slot"
-leaf fn 14 "vs.jit-wasm/-acc-append"
-leaf fn 15 "conj"
+leaf fn 14 "vs.jit-wasm/w5-idoor-init?"
+leaf fn 15 "vs.jit-wasm/-acc-append"
+leaf fn 16 "conj"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
