@@ -4340,3 +4340,38 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 - **Not in CP33,** since they arrived or were confirmed after the freeze: fuse-ab past `16bf3754a4`; keyed-state; the
   link reach (the coordinator's call).
 - **Blocked:** none.
+
+## PERF-B — Nov 27, 8:20 AM ET — follow-up 3: perfb/fuse-ab @ `cf7c5b3990` (pair 16) — take-while and the counted steps fused
+
+- **Sha:** `cf7c5b3990`. It supersedes `16bf3754a4`.
+- **Layer:** vs.base — analyzer.vs + macros.vs.
+- **Records:** `HARVEST … stale 0` at each harvest. **Pair b29ad2b2:** land clean (`E 7448 … no coarse fallback`),
+  SPEED-GATE 0.55 s against CP26's 5.87 s (ratio 0.09), PASS.
+- **Adds**, all at F1's own sites only (C9 / F5 / apar keep the four stateless kinds):
+  - **THE STOP STEP:** take-while ends the loop with the accumulator. The predicate runs on the first failing
+    element and on none after it.
+  - **THE COUNTED STEPS:** take / take-nth / map-indexed, with loop-carried counters. take is tested at the loop head,
+    so no element past the n-th is evaluated. map-indexed's f is beta-reduced at arity 2. The n slot is bound once,
+    in Clojure's order, with no step-fn purity test.
+  - **THE PLAIN SOURCE GATE:** a site with a stop or counted step is taken only over a source written as a symbol, a
+    vector literal, `(range …)` or `(vec …)`.
+    - Over a deep lazy chain, the fused seq walk priced above core's reduce: museum keep_mapcat_remove went from 51.94
+      to 138.91 allocations a unit on my unreleased pair 14, and is back at 51.94 with the gate.
+- **Named tests, 9/9 PASS.** fuse_profiles_test gained `the-stop-step` (7) and `the-counted-steps` (10): an infinite
+  range, take 0, transduce, x>>, into; JVM values.
+- **Museum:** 11/11 hashes match refs. Every row's allocations equal CP26's, except map_filter_sum at 0.00 (CP26
+  8.46).
+- **Receipts, ns / allocations per element** (n = 100,000; before = pair 12 / 14 without these units):
+
+  | spelling | before | pair 16 |
+  |---|---|---|
+  | `->> … (take-while p) (reduce + 0)` | 32,062 / 30.8 | 15.6 / 0.0003 |
+  | x>> take-while `(reduce +)` | 13,414 / 11.5 | 15.8 |
+  | transduce take-while | 8,407 / 9.1 | 14.7 |
+  | `->>` take | 33,106 / 31.2 | 15.9 / 0.0003 |
+  | x>> take | 10,940 / 10.5 | 15.1 |
+  | take-nth 3 (per output; about 14 ns per input) | 64,351 / 54.1 | 42.7 |
+  | map-indexed | 15,080 / 10.3 | 15.4 / 0.0003 |
+
+- **Parfuse holds** (4 workers, cache off, n = 2,000,000): s1 8.2–8.4 ns against 14.4–18.3 serial; s2 9.1–9.6 against
+  18.6–29.0. C9 over large Longs answers from its split.
