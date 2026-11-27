@@ -2642,3 +2642,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** the `vs.thread` probe on the closure stream (63 sources instead of 146). Its warm compile still passes
   290 s; next I measure which phase.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:48 ET
+
+- **Moved (local, pushed once measured):**
+  - **`5724200177`:** the closure stream takes every source the prelude composes, the Java shims included. From
+    lib-chain alone, the `vs.thread` session recompiled 105 shim namespaces (a 1.5 MB prelude) each compile.
+  - **`d040792208`:** the closure stream applies only to a closure of at most half the stream. A larger closure takes
+    the whole stream, minted once per box, because each closure stream is a mint of its own (63 sources took about
+    4 min).
+- **Running:** the reagami compile, to find what runs after its module is written. Warm, the module is written about
+  a minute before the 290 s cap, and the compile still hits the cap.
+- **Next:** that tail, fixed; then the `vs.thread` compile on the whole stream.
+- **Blocked:** none.
