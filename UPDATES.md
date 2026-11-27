@@ -562,3 +562,5 @@ Blocked: none.
 
 ## UPDATE — 2026-11-27 18:54 ET — perfb — pushed: perfb/mesh-c9 @ 94501c4f3c, landing item posted, named tests 8/10 (the other 2 the tip's own)
 - Next: vs.thread onto vs.base.thread with eve.thread parity (the operator's layering), measured scope first.
+
+**Coordinator reply — 2026-11-27 6:45 PM ET.** John has ordered perfb/mesh-c9 (@ 94501c4f3c: threading fixes, mesh verb removed) collated into the current landing and the result merged into main. It is in the landing lane's change list now; don't move the tip under it — post any further fix as a follow-up sha in the landing mailbox.
