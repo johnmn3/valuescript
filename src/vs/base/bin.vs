@@ -50,8 +50,13 @@
   (binary (bit-and n 255) (bit-and (unsigned-bit-shift-right n 8) 255) (bit-and (unsigned-bit-shift-right n 16) 255)
           (bit-and (unsigned-bit-shift-right n 24) 255)))
 
-(defn join "one binary of the binaries (or byte strings) bs, in order" [bs]
-  (if (empty? bs) (binary) (apply binary bs)))
+(defn- piece [x] (if (binary? x) (vs.core/rt-bin-str x) x))
+(defn join
+  "one binary of the binaries (or byte strings) bs, in order: ONE copy of the total (the kernel's byte join, pbytes_all,
+   behind the core's variadic bytes) — the core's variadic `binary` folds rt-bytes left, a copy of the growing body per
+   piece (MEASURED: eve_wire_test's 64 MB pages map trapped encoding through it)"
+  [bs]
+  (if (empty? bs) (binary) (vs.core/rt-bin-of (apply bytes (map piece bs)))))
 
 (defn slice
   "the bytes [from, to) of b (to clamped to the length). COST: the core has no binary sub-range row yet, so this copies

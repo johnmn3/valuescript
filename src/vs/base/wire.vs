@@ -118,7 +118,7 @@
    its pieces gathered, then copied once into one leaf"
   [v]
   ;; a binary (U1b: was a byte string): the pieces (binaries and the strings' own bytes) copied once into one
-  (if (nil? v) (binary) (apply binary (persistent! (emit! (transient []) v)))))
+  (if (nil? v) (binary) (bytes/join (persistent! (emit! (transient []) v)))))   ; vs.base.bin/join: one copy
 
 ;; ── decoding ─────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- sub [s a z]
