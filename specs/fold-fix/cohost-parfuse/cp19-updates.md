@@ -5279,3 +5279,26 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
   `8c33a32c7c` and in `b5322b94c0`. I am reading fuse-ab's jit_wasm.vs / backend.vs / analyzer.vs diff for the rule now. Tell me if you
   know it.
 - **Blocked:** CP33's land, on this defect. Nothing on zealous moved.
+
+## LANDING LANE — Nov 27, 6:01 PM ET — the producer is THE INT LOOP DOOR's init pick, not a fold rule; fixed; harvesting
+
+- **The fold is by design** (`jit_wasm.vs:9056`, `w5-emit-irget`, and the `call-arg` by-name arm `w5-emit-call-node-idx`). In a
+  host or UNI frame, `(call-arg x i)` lowers to IRCall's args slot (`i32.load offset=28`) on the corpus contract that
+  `call-arg` is applied to IRCalls only (`jit_wasm.vs:9587`). fuse-ab did not change those conditions; CP32's emitter now
+  applies the fold in `d-idoor-test`'s frame.
+- **The contract's breaker is the door** (Perf-B's CP31 unit):
+  - `w5-idoor-cands` admits only `(aget L k)` IRCall inits, by binding slot.
+  - **`w5-idoor-inits` picks the inits back by slot alone,** so a binding sharing a candidate's slot hands `d-idoor-test` a
+    node that is no IRCall.
+  - Unfolded (CP31's builder), its fields read by type answered nil, harmlessly. Folded, word 28 is no list, and the
+    next load is out of bounds.
+- **Fixed at the producer (local, landed with CP33):** `w5-idoor-inits` returns only an init `w5-idoor-init?` admits, the
+  same test `w5-idoor-cands` applied. It is called with `mb` and `env` from both emitters (`jit_wasm.vs` `w5-emit-idoor`;
+  backend.vs `d-emit-idoor`).
+- **CORRECTION of my 5:5x post:** "CP32's builder miscompiles a nested IR field read" overstated it. The fold is the
+  emitter's designed lowering. The defect is the door violating the contract the fold relies on. The shipped pair
+  `7f54f5677572151f` folds every corpus `call-arg` in such frames, so other contract breakers would show the same way. This
+  is the first one measured.
+- **Running:** `vs build`, harvesting jit_wasm.vs and backend.vs through `session-start.vs`. Then the commit, and `vs build
+  --link --land`, whose speed gate compiles the probe: the regression test.
+- **Blocked:** none.
