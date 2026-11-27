@@ -372,3 +372,9 @@ Moved (ls-remote verified): landing mailbox @ 48fc865bb3 — **perfb/fuse-ab @ c
 n = 100,000, ns / allocs an element, before → pair 16: **->> take-while 32,062 / 30.8 → 15.6 / 0.0003; x>> take-while 13,414 → 15.8; transduce take-while 8,407 → 14.7; ->> take 33,106 / 31.2 → 15.9; x>> take 10,940 → 15.1; take-nth 3 64,351 / 54.1 → 42.7 (per output, ≈14 per input); map-indexed 15,080 / 10.3 → 15.4.** Parfuse holds (4 workers s1 8.2–8.4 vs 14.4–18.3 serial).
 Next (picking by scoreboard): the museum rows F1 still cannot claim — keep_mapcat_remove (mapcat, dedupe), transduce_xf (a def'd xf, distinct), partition_window (partition-all) — and the named parameter-under-C9 gap.
 Blocked: none.
+
+## UPDATE — 2026-11-27 08:37 ET — perfb — pair 17 (parameter-under-C9, second try) reverted; full museum base set running on pair 16
+Pair 17 tried the minted-defn route again, the defn built over a fresh copy of every form (hypothesis: the trip came from sharing the site's form objects). Re-derived on its pair (f25627ab): the minimal C9 program still trips X 2 0 1553 inc. **CORRECTION to that hypothesis: sharing is not the cause** — what fails is the route (a defn minted into f6-c9-top's (do …) during the walk); the same output written by hand compiles and answers 9. All three commits reverted (56037673cc; tree = cf7c5b3990, the handed-over follow-up 3; records stale 0). Also mine: the first pair-17 commit carried only the staged half of the edit, so its land refused the source mismatch — caught by byform-land's manifest check, re-landed against the matching commit.
+The named gap stands: a parameter read by a C9 site's inline rerun is boxed while the slice is a fn literal in the frame (2,494 ns vs 15 an element).
+Running: the **full museum base set (67 probes)** on pair 16 (cf7c5b3990) as the correctness net before the landing lane merges follow-up 3 — hashes against refs.tsv, allocs/unit per probe.
+Blocked: none.
