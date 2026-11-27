@@ -676,7 +676,7 @@
                                                                  (if (contains? seen d) [seen todo] [(conj seen d) (conj todo d)]))
                                                                [seen (pop todo)] (macro-deps st (peek todo)))]
                                        (recur seen todo))))]
-                      (subs (sha (b/join-bytes (mapcat (fn [n] [n " " (digest-of st n) "\n"]) (sort-strs (vec seen))))) 0 12)))]
+                      (subs (h/hex-of-segments (vec (mapcat (fn [n] [n " " (digest-of st n) "\n"]) (sort-strs (vec seen))))) 0 12)))]
         (swap! memo assoc dep v)
         v))))
 
