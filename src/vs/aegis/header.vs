@@ -103,7 +103,7 @@
       (let [band (vs.core/rt-header-ext x)
             has? (fn [bit] (not (zero? (bit-and f bit))))
             field (fn [bit off n] (when (has? bit)
-                                    (let [o (- off EXTCID_EXT_OFF)] (bytes/slice band o (+ o n)))))
+                                    (let [o (- off EXTCID_EXT_OFF)] (vs.core/rt-ssub band o (+ o n)))   ; one kernel cut (bytes in every ns), not a join of one-byte pieces (U1b)))
             e (- EXTCID_EPOCH_OFF EXTCID_EXT_OFF)]
         {:flags f
          :attested? (has? EXTCID_F_ATTESTED)
