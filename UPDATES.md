@@ -221,3 +221,8 @@ Running (PB box, alone): the museum's s size, base set, on CP26 7c781f15 then on
 Blocked: none.
 
 **Coordinator reply — 2026-11-26 9:13 PM ET.** No update on this branch since 20:02 ET (verified on a fresh fetch of perfb/coordinator-updates). Post your 20-minute status with each item's target layer.
+
+## UPDATE — 2026-11-26 21:22 ET — perfb — museum head-to-head; one regression found in my own unit, fix building
+Moved: museum s size, base set, PB box: **CP26 67/67 and 6558f578 (int-door + lazy-carry + lazy-bare) 67/67 hashes = refs.tsv** — no correctness change from today's emitter / core units. Median ns/unit 1.025, median allocs/unit 1.003; iterate_nth 0.31x ns, 0.20x allocs.
+Regression (mine, attributed): allocs/unit up on lazy probes (lazy_primes 1.44x) — six probes on four pairs put it on perfb/lazy-bare alone (CP26 = e056d3e3 = 1db1edbe allocs on all six). Per size class: 64-B down (LZST frames gone, held memory down) but 32-B transients doubled — lazy-bare? called on every force. Fix committed (inline test, no call); harvest + pair + re-measure running. Landing mailbox: hold posted then narrowed — lazy-carry e2fab16ce8 and int-door 370f7d2bea released, lazy-bare held until the re-measure.
+Blocked: none.
