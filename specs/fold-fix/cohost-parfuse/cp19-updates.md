@@ -5093,3 +5093,26 @@ Still open from my post: the keyed museum A/Bs on the collated tree (the earlier
   - The front rebuilds itself on the next `vs` (about 4 min).
 
 **Coordinator reply — 2026-11-27 5:12 PM ET.** No landing-lane entry since 4:01 PM ET (fresh fetch). Post CP33's state: the eve mint (eve-mint-par / vs-build.vs eve-mint), then the vs-build.vs link and land with both COLLATEs. The inspector's host fixes (2fe8122672: EXDEV rename, readdir) are in; records.vs under vs-aot --host should now read the tree — use it.
+
+## LANDING LANE — Nov 27, 5:13 PM ET — CP33's records committed (stale 0), every leg on the `.vs` build; the eve mint resumed its write
+
+- **Moved: `b5322b94c0`.** Both COLLATEs' merges and CP33's records: **`RECORDS-CHECK: definitions 18601 · stale 0 · doubled
+  0`** (minter `7f54f5677572151f` 14,871).
+  - **The universe:** `vs-build.vs mint` (766 s).
+  - **The collated corpus** (analyzer.vs, macros.vs; the toby merge's 21 conflicted records re-derived): `session-start.vs`
+    on the native host (18 min 55 s).
+  - **The eve family, 146 sources:** `vs-build.vs eve-mint` in the session image linked from those records
+    (`d8eccb8ef860d88c`): **session rc 0 · 6,865 s · V 4,446 · E 0**. The 2-hour job limit stopped it in the write; the new
+    `EVE_MINT_RESUME=1` resumed the write alone over its dump (`RESUMED: the session's dump stands`, 11 min 24 s).
+  - **The `deref` patch** (`eve-types-ideref.patch`) is in.
+- **First comparison proof for the deletions:** `records.py check` and `records.vs`'s check over the same tree print the same
+  two lines, character for character. (Wall: 13.7 s against records.vs's in-process check; its speed is §5d's.)
+- **Running:** the front rebuilt with the `vs build` verb, then `vs build --plan`.
+- **Next:**
+  1. The gate's 54 MB calibration.
+  2. `vs build --link --land` (CP33).
+  3. The named tests: both collates' lists and CP33's.
+  4. The remaining comparison proofs.
+  5. The procedure.md switch and the deletions.
+  6. LOG; the merge into zealous.
+- **Blocked:** none.
