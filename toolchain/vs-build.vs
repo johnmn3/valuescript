@@ -831,13 +831,25 @@
         ses (str w "/r0")
         _ (mkdirs! ses)
         [reqs m nsrc dump] (eve-requests! tree srcs ses)
-        _ (file/write-file (str w "/reqs") reqs)
-        _ (file/write-file (str w "/rows") "")
-        _ (eprint "eve-mint: " nsrc " sources, " dump " requests · image " img " · work " w " · start " (clock24 (System/currentTimeMillis)) " ET")
+        ;; THE RESUME (EVE_MINT_RESUME=1): a session whose rows already answer this list's dump (`D <dump> `) and whose
+        ;; p.rec stands is not run again — the family's removal and the write run over its dump. MEASURED before (landing
+        ;; lane, 2026-11-27): the session ended (rc 0 · 6,801 s · E 0, its dump written) and the harness's 2-hour job
+        ;; limit stopped the write after the family's removal, leaving out-root without its 7,691 eve records; a rerun
+        ;; repaid the whole session. The removal is idempotent, so a resumed write lands on the tree a full run would.
+        resume? (and (= (System/getenv "EVE_MINT_RESUME") "1")
+                     (exists? (str w "/rows")) (> (mp/file-size (str ses "/p.rec")) 0)
+                     (> (count-tag (file/read-file (str w "/rows")) (str "D " dump " ")) 0)
+                     (exists? (str w "/reqs")) (= (file/read-file (str w "/reqs")) reqs))
+        _ (when (not resume?) (file/write-file (str w "/reqs") reqs) (file/write-file (str w "/rows") ""))
+        _ (eprint "eve-mint: " nsrc " sources, " dump " requests · image " img " · work " w
+                  (if resume? " · RESUMED: the session's dump stands, the write runs over it" "")
+                  " · start " (clock24 (System/currentTimeMillis)) " ET")
         t0 (System/currentTimeMillis)
-        r (host/proc-run (-> [(str tree "/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
-                             (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
-                         {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")})
+        r (if resume?
+            {:exit 0}
+            (host/proc-run (-> [(str tree "/term/hosts/c/vs-embed") "--exec-load" "abi"] (into cwa)
+                               (into ["--dir" (str ses "::/") img "session" "lazy" "macros" "library" "e000.vs"]))
+                           {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
     (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
     (when (> (count-tag rows "E ") 0)
