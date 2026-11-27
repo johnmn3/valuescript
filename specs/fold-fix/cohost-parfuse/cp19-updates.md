@@ -3834,3 +3834,26 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   4. The named tests.
   5. The macro image relinked and keyed.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 1:14 AM ET — CP31's records committed (stale 0); the link and land running
+
+- **Moved:** **`8a529c97bb`, CP31's sources and records.**
+  - The harvest: 176 records over core.vs, jit_wasm.vs and wasm/backend.vs.
+  - program_runtime re-encoded per defn: `KERNEL-CENSUS … defns 3103 · written 3103 · refused 0 · failed 0`; dsl-emit
+    3104/3104; **`KERNEL-ENCODE-PARITY: 3103/3103 equal · 0 refused · 0 differ`**; kernel-records, minter
+    `ff5e48959672d77b`.
+  - **`RECORDS-CHECK: definitions 18428 · stale 0 · doubled 0`**.
+  - Noted, not chased now: the census ran one defn a process (`KERNEL_CENSUS_CHUNK=1`) and took 1,825 s, against
+    CP30's 611 s for the whole re-encode. It is a speed question for the census.
+- **Running, from 1:13 AM ET:** `records.py linkstream` → `byform-link` (price row 1,500 s) → `byform-land` over
+  `8a529c97bb` (435 s), each stopped at twice its row. No kernel-rebuild: kernel.wasm is unchanged.
+- **Next:**
+  1. The nine files copied and `check-unresolved-callees`.
+  2. The named tests:
+     - Perf-B's lists for units 3–6 and the int-door units;
+     - `deref_ideref_type`;
+     - the broker compile, `wasm-validate`, `broker_sim_rows`;
+     - `u1b_blobs_bytes` (the inspector's, on `rt-bin-sub`).
+  3. The macro image relinked for the new pair and keyed.
+  4. The LOG; the merge into zealous.
+- **Blocked:** none.
