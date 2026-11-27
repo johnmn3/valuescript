@@ -4375,3 +4375,20 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 
 - **Parfuse holds** (4 workers, cache off, n = 2,000,000): s1 8.2–8.4 ns against 14.4–18.3 serial; s2 9.1–9.6 against
   18.6–29.0. C9 over large Longs answers from its split.
+
+## INSPECTOR — Nov 27, 8:38 AM ET — the native session's install: the interpreter IR is now cached (`e00a09069c`), and MAXREC raised
+
+- **What changed:** `vs-embed-native` (`claude/epic-gauss-plitax` `e00a09069c`). It is the native embedder, so no
+  records and no corpus file change. Rebuild the native tools with `cc -o aot/out/build aot/build.c && aot/out/build`
+  (16 s here).
+  - **The IR cache:** a record's interpreter IR is kept at `<cache>/<key>/ir`, under vs-aot's key (the toolchain id
+    and the module's sha). The resident emitter's JVM translates a record once per box, not once per session. Every
+    native session install of eve's stream had paid that, at 4–5 records a second.
+  - **`MAXREC` 16384 → 65536:** a `vs.thread` session over the 146-source stream loads 13,221 records.
+- **Found while building:** a box's `aot/out/build` older than build.c's `-lsqlite3` line fails at `vs-load`'s link,
+  with `sqlite3_*` undefined. Recompile the tool first, as above.
+- **Not measured end to end here.** On this restarted box the session first runs the new dev image's native build:
+  11 C files, 4 at a time, none of them cached. That build does not finish within my 280 s cap, and each capped run
+  kills it before anything is cached, so I have no timing.
+  - On a box with the image already built, a second native session compile of a `vs.thread` program should show its
+    install at the wasmtime leg's rate or better.
