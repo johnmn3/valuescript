@@ -19026,7 +19026,9 @@
         (let [r (prog-h-fold-site (fn [a p] (prog-h-c9-comb code rf a p))
                                   (if (rt-nil? sl)
                                     (fn [s] (prog-h-c9-slice code rf xf s))
-                                    (fn [s] (if (file-slice-desc? s) (prog-h-c9-slice code rf xf s) (prog--vector--1 (rt-call1 sl s)))))
+                                    (fn [s] (if (file-slice-desc? s)
+                                              (prog-h-c9-slice code rf xf s)
+                                              (let [r (rt-call1 sl s)] (if (rt-ident? r :vs.fold/none--empty) (rt-vec0) (prog--vector--1 r))))))
                                   slices acc0 rerun)]
           (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
 (defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
@@ -19041,7 +19043,9 @@
   ;; slices core folds through xf, runs the written form
   (if (if (rt-nil? xf) (file-range? coll) false)
     :vs.fold/rerun
-    (prog-h-c9-site-s code rf xf init coll (fn [] :vs.fold/rerun) (fn [s] (rt-call2 sl s env)))))
+    ;; a fused slice that met no element answers :vs.fold/none (code 0's seed): an empty partial, as prog-h-c9-slice's
+    (prog-h-c9-site-s code rf xf init coll (fn [] :vs.fold/rerun)
+                      (fn [s] (let [r (rt-call2 sl s env)] (if (rt-ident? r :vs.fold/none) :vs.fold/none--empty r))))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract
