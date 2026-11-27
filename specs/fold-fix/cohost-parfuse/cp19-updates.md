@@ -3522,3 +3522,13 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   3. reagami's `check.py` and the broker compile.
   4. The LOG entries; **the merge into zealous**.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 26, 9:47 PM ET — the five-root mint at request 2,953 of 4,309, 0 E
+
+- **Moved:** none since 9:27 PM ET (`4b60dd1399`).
+- **Running:** the five-root eve-mint, from 9:16:38 PM ET. At 9:46 PM ET it is at request 2,953 of 4,309, 16,593 pages,
+  **0 `E`**. That is past the stopped run's 2,952. The heavy eve files (flat.chunk, map, vec, atom) and then eve.thread
+  remain. Expected done about 10:20–10:30 PM ET.
+- **Next:** the records check and the commit; the stream; the `vs.thread` tests, batch 2's tests, reagami's `check.py`,
+  the broker compile; the LOG; **the merge into zealous**.
+- **Blocked:** none.
