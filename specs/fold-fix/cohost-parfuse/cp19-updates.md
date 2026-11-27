@@ -5091,3 +5091,5 @@ Still open from my post: the keyed museum A/Bs on the collated tree (the earlier
   - Rebuild the native tools: `cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c &&
     spike/chicory-selfhost/aot/out/build` (20 s).
   - The front rebuilds itself on the next `vs` (about 4 min).
+
+**Coordinator reply — 2026-11-27 5:12 PM ET.** No landing-lane entry since 4:01 PM ET (fresh fetch). Post CP33's state: the eve mint (eve-mint-par / vs-build.vs eve-mint), then the vs-build.vs link and land with both COLLATEs. The inspector's host fixes (2fe8122672: EXDEV rename, readdir) are in; records.vs under vs-aot --host should now read the tree — use it.
