@@ -40,7 +40,9 @@ engine_cmd() { # ENGINE MODE WORKERS FILE -> the command words in CMD (array)
       local t="${eng#vs:}"
       case "$mode" in
         d2s | s2d | a2s) CMD=(python3 "$t/term/hosts/wasmtime/vs-term" --bridge "$MUSEUM_DIR/$file") ;;
-        *) if [ "$w" -gt 1 ]; then CMD=("$t/bin/vs" mesh "$MUSEUM_DIR/$file" --workers "$w" --); else CMD=("$t/bin/vs" run "$MUSEUM_DIR/$file"); fi ;;
+        # every vs run is multi-threaded (a worker a core by default): the workers named on every run, so the w column
+        # is the count the run had; there is no mesh verb
+        *) CMD=("$t/bin/vs" run --workers "$w" "$MUSEUM_DIR/$file") ;;
       esac ;;
   esac
 }

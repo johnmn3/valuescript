@@ -6,8 +6,8 @@
 #
 # <vs-tree>: a ValueScript checkout; its src/vs/kernel/wasm/valuescript.wasm is the builder (first 16 hex of its
 # sha256 name the builder in results). Nothing is minted, linked or landed: the tree's own builder compiles each
-# probe (`vs run`; `vs-term --bridge` for socket probes, the loopback peer is lib/peer.py; `vs mesh --workers N` for
-# N > 1 on probes in the par lane).
+# probe (`vs run --workers N`, every run naming its count — N > 1 on probes in the par lane, 1 elsewhere; `vs-term
+# --bridge` for socket probes, the loopback peer is lib/peer.py).
 #
 # Switches, set explicitly on every run: VS_ROW unset, VS_F6=0 (vanilla), every lane switch unset in the `base` set.
 # `--sets lanes` adds, per probe, each of its lanes' switch at 0 and at 1 (sbv VS_SBV, zh VS_ZH, par VS_PAR; fl has
