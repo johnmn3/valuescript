@@ -5167,6 +5167,21 @@
           acc)))
     nil))
 ;; a site: [mode F INIT kinds fns X] (kinds / fns in the order an element meets them), else nil
+;; THE REDUCING FN THAT NEVER ANSWERS REDUCED (perf-B 2026-11-26): F, when it is clojure.core's + * - max min bit-and bit-or
+;; bit-xor (THE SYMBOL CHECK: no local, def, refer or user macro of the name), is handed to the emitter qualified,
+;; clojure.core/<name> — vs.macros' site then recurs on (F acc v) with no (reduced? …) test after it (none of these ever
+;; answers a reduced), so the accumulator is a number the emitter keeps unboxed when the chain's values are. MEASURED
+;; before (pair 68f58fd1, VS_F6=0, n = 100,000): the site of (reduce + 0 (map m (filter even? (map sq (range n))))) 1.92
+;; allocations and ~1,190 ns an element, num-add / box-i32 / reduced? in its loop; the plain loop 0 and 13 ns
+(defn f1-nored-f [F locals ns]
+  (if (reader-symbol? F)
+    (let [nm (reader-symbol-name F)]
+      (if (if (or (= nm "+") (= nm "*") (= nm "-") (= nm "max") (= nm "min") (= nm "bit-and") (= nm "bit-or") (= nm "bit-xor"))
+            (f1-core-head? F nm locals ns)
+            false)
+        (vs.reader-host/sym nm "clojure.core")
+        F))
+    F))
 (defn f1-site [f locals ns]
   (let [n (form-count f)
         h (form-nth f 0)
@@ -5214,7 +5229,7 @@
                           i)
                         nil))]
             (if (nil? bad)
-              (make-vector (accumulator-6 "reduce" (form-nth f 1) (form-nth f 2)
+              (make-vector (accumulator-6 "reduce" (f1-nored-f (form-nth f 1) locals ns) (form-nth f 2)
                                           (f1-rev (form-nth ch 0)) (f1-rev gs)
                                           (form-nth ch 2)))
               (do
@@ -5252,7 +5267,7 @@
           (do
             (f1-why-xs-off! xf locals ns)
             nil)
-          (make-vector (accumulator-6 "transduce" (form-nth f 2) (form-nth f 3)
+          (make-vector (accumulator-6 "transduce" (f1-nored-f (form-nth f 2) locals ns) (form-nth f 3)
                                       (form-nth xs 0) (form-nth xs 1)
                                       (form-nth f 4)))))
       :else nil)))

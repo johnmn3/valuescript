@@ -3498,6 +3498,7 @@
 
 ;; BODY for the element v at step j. cx = [kinds callees betas k (expansions)]: callees / betas per fn, F at 0, step j at j + 1;
 ;; acc the loop's accumulator, nxt the loop's next cursor (the recur's first argument)
+(declare -f1-nored?)
 (defn- -f1-body [cx j v acc nxt]
   (let [kinds (-fnth cx 0)
         callees (-fnth cx 1)
@@ -3522,11 +3523,23 @@
           :else   ;; keep
             (-list3 (-sym "let") (-vec2 y call)
                     (-list4 (-sym "if") (-list2 (-core-sym "nil?") y) skip (-f1-body cx (+ j 1) y acc nxt)))))
-      (let [a (-f1-t "a" k)]
-        (-list3 (-sym "let") (-vec2 a (-f1-apply (-fnth callees 0) (-fnth betas 0) (-vec2 acc v)))
-                (-list4 (-sym "if") (-list2 (-core-sym "reduced?") a)
-                        (-list2 (-core-sym "unreduced") a)
-                        (-list3 (-sym "recur") nxt a)))))))
+      (let [a (-f1-t "a" k) f0 (-fnth callees 0)]
+        (if (-f1-nored? f0)
+          ;; THE REDUCING FN THAT NEVER ANSWERS REDUCED (analyzer.vs f1-nored-f qualified it): no reduced? test
+          (-list3 (-sym "recur") nxt (-f1-apply f0 (-fnth betas 0) (-vec2 acc v)))
+          (-list3 (-sym "let") (-vec2 a (-f1-apply f0 (-fnth betas 0) (-vec2 acc v)))
+                  (-list4 (-sym "if") (-list2 (-core-sym "reduced?") a)
+                          (-list2 (-core-sym "unreduced") a)
+                          (-list3 (-sym "recur") nxt a))))))))
+;; is the site's F clojure.core's + * - max min bit-and bit-or bit-xor, qualified by the analyzer (f1-nored-f)
+(defn- -f1-nored? [f]
+  (if (reader-symbol? f)
+    (if (-val-eq (reader-symbol-ns f) "clojure.core")
+      (let [nm (reader-symbol-name f)]
+        (or (-val-eq nm "+") (-val-eq nm "*") (-val-eq nm "-") (-val-eq nm "max") (-val-eq nm "min")
+            (-val-eq nm "bit-and") (-val-eq nm "bit-or") (-val-eq nm "bit-xor")))
+      false)
+    false))
 ;; ARM 2: a vector, its count hoisted, its items by index
 (defn- -f1-arm2 [cx s init]
   (let [k (-fnth cx 3) n (-f1-t "n" k) i (-f1-t "i" k) acc (-f1-t "acc" k) x (-f1-t "x" k)]
