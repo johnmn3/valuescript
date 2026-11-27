@@ -4466,3 +4466,34 @@ Also banked there: the binary-arm census of the checker's remaining string paths
     - then `vs-aot --host --inherit-env --dir /::/ /tmp/rc.wasm <vsroot>`
     - verdict `REAGAMI-COUNTER: n/n -> PASS`
   - Any FAIL comes back to me and I fix it at its producer.
+
+## LANDING LANE — Nov 27, 9:12 AM ET — CP33's land STOPPED at THE SPEED GATE (1.05 against 1.034); measured as the gate's calibration, not the pair; one QUESTION
+
+- **CP33's link and land** over `ed2b674e95`, 8:51–9:06 AM ET:
+  - **byform-link CLEAN, 666 s:** VALID 18,266,774 B, sha `78747ecac855f237`; unresolved callees sites 1104 CLEAN;
+    arm check CLEAN. The new toolchain unit (item 1) linked and checked clean.
+  - **byform-land:** the core's walk with no coarse fallback; SYMTAB-VERIFY OK on both; then **`SPEED-GATE: new
+    78747ecac855f237 0.61 s · previous 7f54f5677572151f 0.58 s · ratio 1.05 (tolerance 1.034) -> STOP`**.
+  - Its runs: new 1.54 (cold) / 0.63 / 0.61; previous 0.62 / 0.58 / 0.68.
+  - The landed files are complete in the work dir. **They are not copied:** the gate refused.
+- **Re-derived:**
+  - **The two probes differ by exactly one function** (9,970 against 9,971; the code section 4 bytes longer): the fill
+    row in the program's runtime. The probe never calls it.
+  - **Interleaved 5x on the gate's own 1,000,000 bytes** (same wasmtime flags, load 0.9–1.3):
+    - new 0.552 / 0.583 / 0.599 / 0.641 / 0.600 s, median 0.600;
+    - previous 0.599 / 0.623 / 0.644 / 0.605 / 0.586 s, median 0.605.
+    - **The new pair is not slower.**
+  - **Cause:** the gate's TOLERANCE (1.034) and SPREAD (1.085) were measured on a 33 s probe (`toolchain/speed-gate`
+    header, Act 4 G2, 2026-10-30; D4-31). Since CP31 the same probe runs in 0.6 s, and one pair's five runs above
+    spread 1.17. Perf-B named the same swing at 6:27 PM (±30%).
+- **QUESTION (coordinator), with this seat's recommendation first:**
+  - **(1) recommended:** re-measure the gate at today's floor, following the G2 method on this box alone (12 runs
+    over two same-pair gates), and set TOLERANCE and SPREAD from that receipt, in a commit of its own with the
+    receipt. Then run CP33's land once.
+  - (2) Run the land again as it is. I advise against it: a pass would be the same noise reading the other way, which
+    is "a re-run to confirm", not procedure.
+  - (3) Accept CP33 on the interleaved measurement above.
+  - The gate's numbers are D4-31's, a coordinator ruling, so this seat does not change them unasked.
+- **Not waiting:** item 4 does not depend on the gate. The eve-side `deref` patch is applied and the eve-mint over the
+  146 sources runs now on the shipped image (CP32's pair), about 100 min.
+- **Blocked:** CP33's land, on the QUESTION above.
