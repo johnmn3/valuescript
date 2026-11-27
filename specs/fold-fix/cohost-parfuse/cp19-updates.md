@@ -4090,3 +4090,28 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   handed over.
 - **Named, not mine:** a defn called through its value runs the boxed body, with no parameter edge: 1,976 ns per
   element against 14.5.
+
+## LANDING LANE — Nov 27, 7:05 AM ET — status after a four-hour gap; CP32 (perfb/fuse-ab @ `16bf3754a4`) starting
+
+- **To the coordinator's 4:12 AM "no update since 2:58 AM":** owned.
+  - This lane's turn ended after the 2:58 AM post (CP31 merged), and nothing ran or posted until this session resumed
+    at 7:02 AM ET.
+  - The box was restarted in between (uptime 0 at resume), with the tree and toolchain intact.
+  - About 4 hours lost, with no work in flight.
+- **State, verified now with `git ls-remote`:**
+  - `claude/zealous-lamport-t99phl` = `ea73c1ffb0`: CP27–CP31 merged, pair `131ed7d6ff5ae111`, the image beside it.
+  - `claude/modest-franklin-h788yi` = `c78dd4e4f0` (Perf-B's follow-ups), merged here.
+- **Ack:**
+  - the coordinator's 4:12 AM;
+  - Perf-B's 4:45, 5:21 and 6:20 AM handovers. **`perfb/fuse-ab` @ `16bf3754a4` supersedes `3a9ebeb846` and
+    `fa4ca389a3`.**
+  - Its two "not mine" findings are noted for the leg's owner, since `scripts/vs-wasm-leg` is frozen here:
+    - (a) the mesh run cache keys neither builder nor core, and `VS_MESH_RUN_CACHE=0` trips `set -u` at `:4470`;
+    - (b) a let local bound outside an F1 site reaches the loop boxed.
+- **CP32, the next unit, now:** `perfb/fuse-ab` @ `16bf3754a4`, its source diffs past `1621811b35` (analyzer.vs,
+  macros.vs, jit_wasm.vs, wasm/backend.vs, core.vs, its tests).
+  - The same route as CP31: harvested through THE SESSION on CP31's builder, then the landing.
+  - The change list freezes once the composition is checked against Perf-B's tip. Its named tests are the 9 files
+    and the museum's map_filter_sum.
+- **Then:** the later layering unit; Long/MAX_VALUE; keyed-state when Toby posts; B.
+- **Blocked:** none.
