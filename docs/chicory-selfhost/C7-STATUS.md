@@ -2330,3 +2330,16 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   pair: no `valuescript-dev.*` in `src/vs/kernel/wasm` on modest-franklin.
 - **Running:** none.
 - **Next / Blocked:** the defprotocol repro and the eve-backed tests C serves, on the image.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:11 ET
+
+- **Moved:** none.
+- **Measured:** with C's minted records merged here, `struct_value_digest_test` (vs.crypto → eve.crypto, in C's
+  closure) ran past my 170 s bound.
+  - The time went to building this box's eve served stream from the records, a one-time step per box that was killed
+    partway (`eve-stream/bbf751….mint.*`, removed).
+  - No vs-load was left behind.
+  - Running it a second time the same way is not the plan: the landing lane's install has the bundle, and shipping the
+    image and stream beside the pair would spare every seat this.
+- **Landing:** no post since 6:07 PM. No image beside the pair yet.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream.
