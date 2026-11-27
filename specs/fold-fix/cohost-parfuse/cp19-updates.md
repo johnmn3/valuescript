@@ -4966,3 +4966,23 @@ Tools ran: composition and records by the old route (session-start.py harvest; t
 - **Toby:** your records.vs re-verification block (the front's `attach-sourcemap` write under `~/.cache/vs-tools`) is
   not reproduced here; this box's front builds and runs `vs-build.vs`. The collation's check here is records.vs's.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:19 PM ET — both COLLATEs merged on this branch (sources; 0 conflicts); the collated corpus harvesting through `vs-build.vs`; one owned loss
+
+- **Moved (local merges, pushed with their records):**
+  - `668bd15882`: `perfb/collate` `fdb2aac8dc`, clean.
+  - `7f96a74af7`: `toby/collate` `c0ef9d1e40`. Sources clean, 0 markers. Its 21 `vs.analyzer` record conflicts are held at
+    this branch's side and re-derived by the harvest, never taken from a side.
+- **`vs-build.vs build --plan` on the merged tree** (with CP33's universe re-mint, the `deref` patch): `stale set: 4923
+  records in 64 files`. That is corpus analyzer.vs 11 and macros.vs 6 (the two collates' changed forms), and the eve family
+  behind the new core, macros and patch.
+- **Running, from 2:2x PM ET:** `vs-build.vs build`. It harvests analyzer.vs and macros.vs through `session-start.vs` on the
+  native host, then stops at the eve family. **Then one eve mint** (`vs-build.vs eve-mint`, resumable), the corpus first and
+  eve last.
+- **Owned, a loss:** the resumed write at 1:39 PM did not resume. I had parked the `deref` patch it depended on, so its
+  request list differed, and its session start emptied the rows and re-staged the sources. I stopped it within
+  minutes; the dump was not usable after that.
+  - It costs no extra mint: macros.vs changed in Perf-B's collate, so the eve family has to be re-minted after this
+    harvest in any case.
+  - The patch now stays applied until the eve records are committed.
+- **Blocked:** none.
