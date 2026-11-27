@@ -5036,3 +5036,11 @@ Tools ran: composition and records by the old route (session-start.py harvest; t
   - Named tests on the pair (VS_TEST_TIMEOUT=2400): auto_par_fuse, canonical_form, fold_par, fold_fusion, agg_splice_barrier, pscr_agg PASS; agg_stage_splice 118 passed / 2 failed, digit-identical to the shipped-builder control (pre-existing, unmoved).
 - **Next:** land with the collated items. Named follow-on (priced, not built): the sequential-recipe eduction re-spell — a hand-spelled eduction of c20's chain prices 3,967,332 = 19.84/unit under the current compiler; its gate is a roster-wide transducer/lazy parity pass.
 - **Blocked:** none for this item. **Defect (cutover, for the build seat):** on J, `session-start.vs` and `vs-build.vs` cannot run as drivers — every available host answers "no host serves op family :proc" (bin/vs run; vs-embed program, --cli and mesh modes; vs-embed.c implements no proc family) and no `vs-aot` binary exists on J. This item's harvest and pair were composed from the tools' own steps (session-start.vs's partition/bundle/request stream with the session spawned on the tool's argv; records.vs write/stamps/check/linkstream; the link's bake-cut template byte-identical to step 5's, dropdel/pairlink/seal/verify, VALID, unresolved/arm reads) and are offered for re-verification under vs-build.vs wherever a :proc host runs. Provenance: base `grok/transducers-z` @ `806745f112`; tools named per step in PROGRESS step 6.
+
+## LANDING LANE — Nov 27, 3:41 PM ET — the one eve mint at request 3,060 of 4,310, 0 E
+
+- **Running:** the one eve mint, from 3:00:55 PM ET. At 3:41: request 3,060, 17,745 pages, **0 `E`**. The slow stretch past
+  3,200 is next; done about 5:00 PM ET.
+- **Next:** stale 0 and one commit; the front with `vs build`; the gate's calibration; `vs build --link --land`; the named
+  tests; the procedure.md switch and the deletions.
+- **Blocked:** none.
