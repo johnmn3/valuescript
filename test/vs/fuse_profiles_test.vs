@@ -18,6 +18,9 @@
 (defn- one [v] (reduce (fn [a b] (* 10 (+ a b))) (keep #(when (pos? %) %) v)))
 (defn- x-path [m] (x>> m :xs (map inc) (reduce + 0)))
 (defn- shadowed [] (let [+ (fn [a x] (if (> a 5) (reduced a) (clojure.core/+ a x)))] (reduce + 0 (map inc (range 10)))))
+(defn- into-plain [n] (into [] (map #(* % 3) (filter odd? (map inc (range n))))))
+(defn- into-thread [n] (->> (range n) (map inc) (filter odd?) (map #(* % 3)) (into [])))
+(defn- into-x [n] (x>> (range n) (map inc) (filter odd?) (map #(* % 3)) (into [])))
 (defn- top [n] (->> (range n) (map #(mod (* % 7) 11)) (filter odd?) (reduce max 0)))
 
 (deftest the-five-spellings-agree
@@ -46,6 +49,12 @@
     (is (= 230 (one [3 -2 20]))))
   (testing "F is evaluated once"
     (is (= [9 1] (calls)))))
+
+(deftest into-a-vector
+  (is (= [3 9 15 21 27] (into-plain 10)))
+  (is (= [3 9 15 21 27] (into-thread 10)))
+  (is (= [3 9 15 21 27] (into-x 10)))
+  (is (= [] (into-plain 0))))
 
 (deftest the-reducing-fn-is-the-one-written
   (is (= 6 (shadowed)))

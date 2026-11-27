@@ -4966,7 +4966,7 @@
       (if (if (or (= hn "->>") (= hn "x>>")) (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
         (if (if (nil? hn) false (or (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false)
-                                    (if (= n 3) (= hn "reduce") false)          ;; THE TWO-ARITY REDUCE (f1-reduce2)
+                                    (if (= n 3) (or (= hn "reduce") (= hn "into")) false)   ;; f1-reduce2 · f1-into2
                                     (if (= n 4) (= hn "transduce") false)))    ;; THE THREE-ARITY TRANSDUCE (f1-reduce2)
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
@@ -5694,6 +5694,36 @@
           g (if sym? inner (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 fb F)) inner)))]
       (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false) g nil))
     nil))
+;; THE PLAIN INTO (perf-B 2026-11-26): (into [] CHAIN) — CHAIN map / filter / remove / keep steps, a ->> or an x>> of them,
+;; every step fn pure (f1-step-pure?, the gate F1's reduce chains reorder under) — is read as (into [] (comp XF…) X), the
+;; stages innermost first, which f1-into-form reads as Clojure's into/3: the plain spelling, and Profile B's
+;; (x>> X step… (into [])), reach the fused site the transducer spelling does. nil for anything else.
+(defn f1-into2 [f locals ns]
+  (if (if (= (form-count f) 3)
+        (if (reader-symbol? (form-nth f 0)) (= (reader-symbol-name (form-nth f 0)) "into") false)
+        false)
+    (let [t (form-nth f 1)
+          c0 (form-nth f 2)
+          c (if (f1-any-thread-form? c0 locals ns) (f1-thread-last-expand c0) c0)]
+      (if (if (form-vector? t) (if (= (form-count t) 0) (nil? (reader-form-meta-form t)) false) false)
+        (let [ch (loop [c c ks (reader-accum-new) gs (reader-accum-new) m 0]
+                   (let [kd (f1-step-kind c 3 locals ns)]
+                     (if (nil? kd)
+                       (make-vector (accumulator-4 (make-vector ks) (make-vector gs) c m))
+                       (recur (form-nth c 2) (reader-accum-push ks (form-nth c 0)) (reader-accum-push gs (form-nth c 1)) (+ m 1)))))
+              heads (form-nth ch 0) gs (form-nth ch 1) x (form-nth ch 2) m (form-nth ch 3)]
+          (if (= m 0)
+            nil
+            (if (loop [i 0] (if (< i m) (if (f1-step-pure? (form-nth gs i) locals ns) (recur (+ i 1)) false) true))
+              (let [xf (make-list (loop [i (- m 1) acc (accumulator-1 (vs.reader-host/sym "comp" "clojure.core"))]
+                                    (if (>= i 0)
+                                      (recur (- i 1) (reader-accum-push acc (make-list (accumulator-2 (form-nth heads i) (form-nth gs i)))))
+                                      acc)))
+                    g (make-list (accumulator-4 (form-nth f 0) t xf x))]
+                (if (nil? (f1-into-form g locals ns)) nil g))
+              nil)))
+        nil))
+    nil))
 (defn f1-reduce2 [f locals ns]
   (if (if (= (form-count f) 3) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c0 (form-nth f 2)
@@ -5737,7 +5767,8 @@
                 (not (nil? (mx-macro-for-head h ns)))
                 false))
         nil
-        (let [r2 (let [q (f1-reduce2 f locals ns)] (if (nil? q) (f1-transduce3 f locals ns) q))]
+        (let [r2 (let [q (f1-reduce2 f locals ns)]
+                   (if (nil? q) (let [q2 (f1-transduce3 f locals ns)] (if (nil? q2) (f1-into2 f locals ns) q2)) q))]
          (if (not (nil? r2))
           (f1-walk r2 locals ns top)
           (let [fi (f1-into-form f locals ns)
