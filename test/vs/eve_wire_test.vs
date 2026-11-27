@@ -1,6 +1,7 @@
 (ns eve-wire-test
   (:require [clojure.test :refer [deftest is testing]]
-            [vs.base.bin :as bytes]
+            [vs.base.net.bytes :as bytes]   ; the base64 section below tests vs.base.net.bytes itself
+            [vs.base.bin :as bin]
             [vs.base.wire :as w]))
 
 ;; vs.net.eve-wire held to eve's own bytes. Every expected vector below is eve.codec/value->eve-bytes of the same value
@@ -37,32 +38,32 @@
 (deftest encode-writes-eve-bytes
   (doseq [[v want] golden]
     (testing (pr-str v)
-      (is (= want (bytes/ints (w/encode v)))))))
+      (is (= want (bin/ints (w/encode v)))))))
 
 (deftest decode-reads-eve-bytes
   (doseq [[v want] golden]
     (testing (pr-str v)
-      (is (= v (w/decode (bytes/of-ints want)))))))
+      (is (= v (w/decode (bin/of-ints want)))))))
 
 (deftest a-long-string-takes-the-u32-form
   ;; eve.codec: (value->eve-bytes (apply str (repeat 300 "x"))) begins [238 219 6 44 1 0 0] and is 307 bytes long
   (let [s (apply str (repeat 300 "x")) e (w/encode s)]
-    (is (= [238 219 6 44 1 0 0] (subvec (bytes/ints e) 0 7)))
-    (is (= 307 (bytes/len e)))
+    (is (= [238 219 6 44 1 0 0] (subvec (bin/ints e) 0 7)))
+    (is (= 307 (bin/len e)))
     (is (= s (w/decode e)))))
 
 (deftest binary-strings-round-trip
   ;; a byte string carries any bytes (a page's base64, a digest's raw bytes): its length is its bytes
-  (let [raw (bytes/of-ints [0 1 2 254 255 238 219 7])
+  (let [raw (bin/of-ints [0 1 2 254 255 238 219 7])
         m {"raw" raw "page" (apply str (repeat 70000 "A"))}
         back (w/decode (w/encode m))]
-    (is (= [0 1 2 254 255 238 219 7] (bytes/ints (get back "raw"))))
-    (is (= 70000 (bytes/len (get back "page"))))))
+    (is (= [0 1 2 254 255 238 219 7] (bin/ints (get back "raw"))))
+    (is (= 70000 (bin/len (get back "page"))))))
 
 (deftest refusals
-  (is (thrown? Exception (w/decode (bytes/of-ints [1 2 3]))))
-  (is (thrown? Exception (w/decode (bytes/of-ints [238 219 5 9 104 105]))))
-  (is (thrown? Exception (w/decode (bytes/of-ints [238 219 3 5 0 0 0 9]))))
+  (is (thrown? Exception (w/decode (bin/of-ints [1 2 3]))))
+  (is (thrown? Exception (w/decode (bin/of-ints [238 219 5 9 104 105]))))
+  (is (thrown? Exception (w/decode (bin/of-ints [238 219 3 5 0 0 0 9]))))
   (is (thrown? Exception (w/encode 1.5))))
 
 ;; ── vs.net.bytes's base64 on the kernel rows (B0 2:10 PM ET): the text byte for byte the per-character codec's ───────
