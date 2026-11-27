@@ -18,6 +18,9 @@
 (defn- rf-loop [n] (loop [i 0 acc 0] (if (< i n) (let [a (+ acc i)] (if (reduced? a) (unreduced a) (recur (inc i) a))) acc)))
 (defn- fnlit-sum [n] (reduce (fn [a x] (+ a x)) 0 (map inc (range n))))
 (defn- fnlit-stop [n] (reduce (fn [a x] (if (> a 100) (reduced a) (+ a x))) 0 (map inc (range n))))
+(defn- ck [n k] (reduce + 0 (map #(mod (* % k) 1000003) (range n))))
+(defn- cf [n lim] (reduce + 0 (filter #(< % lim) (map inc (range n)))))
+(defn- cv [xs k] (reduce + (map #(* % k) xs)))
 (defn- guarded-sum [n]
   (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (< i 100000) (+ acc (* i i)) (throw (ex-info "too far" {})))) acc)))
 
@@ -60,3 +63,11 @@
   (testing "core's checked slice over a range slice and over Longs past i32: the partial, no deopt"
     (is (= [124750] (vs.core/prog-h-c9-slice 1 + nil (first (vs.core/split (range 2000) 500)))))
     (is (= [4995000000000] (vs.core/prog-h-c9-slice 1 + nil (vec (map #(* % 10000000) (range 1000))))))))
+
+(deftest stages-reading-the-frames-locals
+  (testing "the slice takes the locals as values; the written form reruns in the frame"
+    (is (= 34999650000 (ck 100000 7)))
+    (is (= 0 (ck 0 7)))
+    (is (= 124750 (cf 1000 500)))
+    (is (= 15 (cv [1 2 3 4 5] 1)))
+    (is (= 30 (cv [1 2 3 4 5] 2)))))

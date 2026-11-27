@@ -18990,6 +18990,18 @@
                                   slices acc0 rerun)]
           (if (rt-ident? r :vs.fold/c9-deopt) (rerun) r))))))
 (defn prog-h-c9-site [code rf xf init coll rerun] (prog-h-c9-site-s code rf xf init coll rerun (rt-nil)))
+;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (perf-B 2026-11-27; analyzer.vs f6-c9-emit): sl is the fused slice
+;; taking the locals its stages read as a vector, (fn [s env] (let [k (nth env 0) …] …)), so nothing the site builds closes
+;; over them; the answer is :vs.fold/rerun when the written form must run, which the caller runs in its own frame. A local
+;; any closure captures is held boxed in its whole frame — MEASURED (pair 5ff228c9, pb/fuse/kl.vs): (->> (range n) (map
+;; #(mod (* % k) 1000003)) (reduce + 0)) with k captured 2,000–2,860 ns and 4.16–4.77 allocations an element, uncaptured
+;; 15.3 / 0 — and the rerun thunk and the slice were such closures
+(defn prog-h-c9-site-e [code rf xf init coll sl env]
+  ;; xf nil (the stages read the program's locals, so the site did not build their transducer): a file source, whose
+  ;; slices core folds through xf, runs the written form
+  (if (if (rt-nil? xf) (file-range? coll) false)
+    :vs.fold/rerun
+    (prog-h-c9-site-s code rf xf init coll (fn [] :vs.fold/rerun) (fn [s] (rt-call2 sl s env)))))
 ;; slurp over a path string: a regular file answers its deferred text (open + stamp, no
 ;; read — the string rows materialise it, stamp-checked); anything else keeps the byte
 ;; string wasi/path-read answers, with file-bytes' error contract

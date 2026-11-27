@@ -8306,9 +8306,27 @@
 ;; checked step does); the accumulator needs no test — the seed (0 / 1) and every answer are inside the bound. Inside the
 ;; bound neither + (b 62) nor * (b 31) can overflow: the program's arithmetic is 64-bit. nil for any other code (core
 ;; keeps prog-h-c9-slice)
-(defn f6-c9-slice-form [code ch]
+;; the locals (cx's) the stage forms read, in order of mention (a name read twice is listed twice: its two bindings in the
+;; slice hold the one value) — the site's ENV
+(defn f6-c9-locals-of [g locals acc]
+  (cond
+    (reader-symbol? g)
+    (if (if (nil? (reader-symbol-ns g)) (f1-local? locals (reader-symbol-name g)) false)
+      (reader-accum-push acc (reader-symbol-name g))
+      acc)
+    (or (form-list? g) (form-vector? g))
+    (let [n (form-count g)] (loop [i 0 a acc] (if (< i n) (recur (+ i 1) (f6-c9-locals-of (form-nth g i) locals a)) a)))
+    :else acc))
+(defn f6-c9-slice-form [code ch env]
   (if (or (= code 1) (= code 2))
     (let [s (vs.reader-host/sym "s--vs-c9s" nil)
+          ev (vs.reader-host/sym "env--vs-c9s" nil)
+          ne (form-count env)
+          binds (loop [j 0 a (reader-accum-new)]
+                  (if (< j ne)
+                    (recur (+ j 1) (reader-accum-push (reader-accum-push a (vs.reader-host/sym (form-nth env j) nil))
+                                                      (make-list (accumulator-3 (vs.reader-host/sym "nth" "clojure.core") ev j))))
+                    a))
           a (vs.reader-host/sym "a--vs-c9s" nil)
           x (vs.reader-host/sym "x--vs-c9s" nil)
           r (vs.reader-host/sym "r--vs-c9s" nil)
@@ -8322,9 +8340,11 @@
                                                                                            (make-vector (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym (if (= code 2) "*" "+") "clojure.core") a x))))
                                                                                            (f6-c9-inb r b deopt r))))
                                                           deopt))))]
-      (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-1 s))
-                                (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step (if (= code 2) 1 0)
-                                                          (f6-c9-rebuild (form-nth ch 1) s))))))
+      ;; (fn [s env] (let [k (nth env 0) …] (reduce STEP SEED chain))): the locals arrive as values, never captured
+      (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 s ev))
+                                (make-list (accumulator-3 (reader-symbol "let") (make-vector binds)
+                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step (if (= code 2) 1 0)
+                                                                                    (f6-c9-rebuild (form-nth ch 1) s))))))))
     nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
@@ -8346,13 +8366,35 @@
                ;; it boxed. MEASURED before (pair aec70c6f, n = 100,000): (->> … (reduce + 0)) under C9 706 ns / 1.00
                ;; allocations an element; the 2-arity twin, whose REDO has no INIT, 13.8 / 0
                :else (make-list (accumulator-4 head rf0 (if (number? init) init i) src)))
-        sl (f6-c9-slice-form code ch)
-        call0 (reader-accum-push
-                (accumulator-6 (vs.reader-host/sym (if (nil? sl) "prog-h-c9-site" "prog-h-c9-site-s") "vs.core") code
-                               (if (nil? rf) nil (f6-c9-walked rf cx)) (form-nth ch 2)
-                               (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
-                (make-list (accumulator-3 (reader-symbol "fn") (make-vector (reader-accum-new)) redo)))
-        call (make-list (if (nil? sl) call0 (reader-accum-push call0 sl)))]
+        env (make-vector (f6-c9-locals-of (form-nth ch 1) (form-nth cx 0) (reader-accum-new)))
+        sl (f6-c9-slice-form code ch env)
+        rv (vs.reader-host/sym "r--vs-c9" nil)
+        rk (vs.reader-host/keyword "rerun" "vs.fold")
+        call (if (nil? sl)
+               (make-list (reader-accum-push
+                            (accumulator-6 (vs.reader-host/sym "prog-h-c9-site" "vs.core") code
+                                           (if (nil? rf) nil (f6-c9-walked rf cx)) (form-nth ch 2)
+                                           (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
+                            (make-list (accumulator-3 (reader-symbol "fn") (make-vector (reader-accum-new)) redo))))
+               ;; THE SITE WITH NO CLOSURE OVER THE PROGRAM'S LOCALS (core.vs prog-h-c9-site-e): the slice takes the locals
+               ;; as ENV, the transducer is not built when the stages read a local (its closures would capture them), and
+               ;; the written form runs inline on :vs.fold/rerun — nothing the site makes closes over a local of the frame
+               (make-list (accumulator-3 (reader-symbol "let")
+                                         (make-vector (accumulator-2 rv
+                                                                     (make-list (reader-accum-push
+                                                                                  (reader-accum-push
+                                                                                    (accumulator-6 (vs.reader-host/sym "prog-h-c9-site-e" "vs.core") code
+                                                                                                   (if (nil? rf) nil (f6-c9-walked rf cx))
+                                                                                                   (if (> (form-count env) 0) nil (form-nth ch 2))
+                                                                                                   (if (nil? init) (vs.reader-host/keyword "none" "vs.fold") i) b)
+                                                                                    sl)
+                                                                                  (make-vector (loop [j 0 a (reader-accum-new)]
+                                                                                                 (if (< j (form-count env))
+                                                                                                   (recur (+ j 1) (reader-accum-push a (vs.reader-host/sym (form-nth env j) nil)))
+                                                                                                   a)))))))
+                                         (make-list (accumulator-4 (reader-symbol "if")
+                                                                   (make-list (accumulator-3 (vs.reader-host/sym "identical?" "clojure.core") rv rk))
+                                                                   redo rv)))))]
     (make-list (accumulator-3 (reader-symbol "let")
                               (make-vector (if (nil? init)
                                              (accumulator-2 b (f6-c9-walked (form-nth ch 0) cx))
