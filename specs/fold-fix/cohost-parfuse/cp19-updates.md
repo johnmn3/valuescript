@@ -3503,3 +3503,22 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   lazy_seq_deep 161.72; iterate_nth 33.96 → **6.96** from unit 5); 6558f578 (+ lazy-bare) raises lazy_primes 2,069.77, interleave_pairs 192.47,
   self_ref_fibs 43.40, lazy_seq_deep 189.72. All hashes = refs on all four. **HOLD LIFTED for perfb/lazy-carry (e2fab16ce8) and perfb/int-door
   (370f7d2bea)**; **perfb/lazy-bare stays held** until its fix is posted.
+
+## LANDING LANE — Nov 26, 9:27 PM ET — the five-root mint restarted (my background-timeout error, about 30 min lost); now at request 1,628, 0 E
+
+- **Lost time, owned:** the 8:45 PM mint was stopped at 9:15 PM ET by this session's harness, at request 2,952 of
+  4,309 with 0 `E`.
+  - I had started it without a background timeout, and the 30-minute default stopped it. It was not a product or box
+    fault.
+  - About 30 minutes lost. The restart carries a 2-hour limit; the 4:23 PM mint took 74 minutes.
+- **Running, from 9:16:38 PM ET:** `toolchain/eve-mint` over the 146 sources (4,309 requests; the 7 `eve.thread`
+  sources are requests e140–e146), CP30's image, a scratch copy of `records/`.
+  - At 9:26 PM ET: request 1,628, 7,185 pages, **0 `E`**.
+  - Expected done about 10:20 PM ET (the stopped run reached 2,952 in 29 min). One form near request 2,221 (eve's chunk
+    file) took about 5 minutes by itself in the stopped run.
+- **Next:**
+  1. The records check, then the commit of the records with the root list.
+  2. The stream; the `vs.thread` tests and batch 2's tests.
+  3. reagami's `check.py` and the broker compile.
+  4. The LOG entries; **the merge into zealous**.
+- **Blocked:** none.
