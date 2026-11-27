@@ -3567,3 +3567,16 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   273.90 → **244.48** · interleave_pairs 168.32 → **156.35** · self_ref_fibs 35.09 → **28.89** · lazy_seq_deep 161.72 → **145.72** · iterate_nth 33.96 → **6.96** ·
   binary_trees 3.14 = 3.14. al.vs (3,000 primes) total allocations 4,953,639 → 3,641,959. Held blocks/element unchanged from the first cut (interleave 4.0,
   partition 6.35). 11 lazy/seq test files PASS.
+
+## LANDING LANE — Nov 26, 10:28 PM ET — the five-root mint at request 4,069 of 4,309, 0 E, 27,569 pages
+
+- **Moved:** none since 10:08 PM ET (`d51eb18746`). That post's heading reads "request 3301 20833 pages": request 3,301
+  at 20,833 pages.
+- **Running:** the five-root eve-mint. At 10:26 PM ET: request 4,069, **0 `E`**, 27,569 pages. The rate is back to about 50
+  a minute past the slow stretch.
+  - The 240 left are the last heavy eve forms and the 7 `eve.thread` sources. At about 6.3 pages a request they end
+    near 29,100 pages, under the 32,768 ceiling.
+  - Expected done with emit and dump about 10:40 PM ET, well inside its 11:16 PM limit.
+- **Next:** the records check and commit; the stream; the `vs.thread` and batch 2 tests; reagami's `check.py`; the
+  broker compile; the LOG; **the merge into zealous**.
+- **Blocked:** none.
