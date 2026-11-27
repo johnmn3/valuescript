@@ -8261,42 +8261,45 @@
 (defn f6-c9-walked [x cx]
   (let [w (f6-direct-walk x cx)] (if (nil? w) x w)))
 ;; (if (< v hi) (if (< lo v) body deopt) deopt)
-(defn f6-c9-inb [v lo hi deopt body]
+(declare f6-c9-hi f6-c9-lo)
+(defn f6-c9-inb [v b deopt body]
   (let [lt (vs.reader-host/sym "<" "clojure.core")]
-    (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt v hi))
-                              (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt lo v)) body deopt))
+    (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt v (f6-c9-hi b)))
+                              (make-list (accumulator-4 (reader-symbol "if") (make-list (accumulator-3 lt (f6-c9-lo b) v)) body deopt))
                               deopt))))
+;; the bound written in place at each use — (clojure.core/bit-shift-left 1 b) and its negation, a fresh form each time:
+;; the program's shift is 64-bit and a rung op over two int literals. MEASURED (pair cb292644, pb/fuse/st2.vs, n =
+;; 100,000): the step compared against a let-bound bound, even (let [hi 1000000000] …), 227 ns and 0.50 allocations an
+;; element (a local bound outside F1's site reached its loop boxed); against (bit-shift-left 1 62) in place 16.5 / 0
+(defn f6-c9-hi [b] (make-list (accumulator-3 (vs.reader-host/sym "bit-shift-left" "clojure.core") 1 b)))
+(defn f6-c9-lo [b] (make-list (accumulator-3 (vs.reader-host/sym "-" "clojure.core") 0 (f6-c9-hi b))))
 ;; THE FUSED SLICE (perf-B 2026-11-27; core.vs prog-h-c9-site-s): for a checked + / * site (code 1 / 2), the slice's
 ;; reduction as source — (fn [s] (clojure.core/reduce STEP SEED <the stages as written over s>)) — so F1's walk, which runs
 ;; after F6's, claims it as a fused site (F1's range arm runs a range slice by arithmetic in the rung) instead of the
 ;; stage closures core composes per element. STEP is prog-h-c9-arith inline: x a Long (int?, folded true for a rung long)
 ;; strictly inside (-2^b, 2^b), the answer too, else prog-h-fold-deopt! (the site reruns the written form, as core's
 ;; checked step does); the accumulator needs no test — the seed (0 / 1) and every answer are inside the bound. Inside the
-;; bound neither + (b 62) nor * (b 31) can overflow. nil for any other code (core keeps prog-h-c9-slice)
+;; bound neither + (b 62) nor * (b 31) can overflow: the program's arithmetic is 64-bit. nil for any other code (core
+;; keeps prog-h-c9-slice)
 (defn f6-c9-slice-form [code ch]
   (if (or (= code 1) (= code 2))
     (let [s (vs.reader-host/sym "s--vs-c9s" nil)
           a (vs.reader-host/sym "a--vs-c9s" nil)
           x (vs.reader-host/sym "x--vs-c9s" nil)
           r (vs.reader-host/sym "r--vs-c9s" nil)
-          hi (vs.reader-host/sym "hi--vs-c9s" nil)
-          lo (vs.reader-host/sym "lo--vs-c9s" nil)
+          b (if (= code 2) 31 62)
           deopt (make-list (accumulator-1 (vs.reader-host/sym "prog-h-fold-deopt!" "vs.core")))
           step (make-list
                  (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-2 a x))
                                 (make-list (accumulator-4 (reader-symbol "if")
                                                           (make-list (accumulator-2 (vs.reader-host/sym "int?" "clojure.core") x))
-                                                          (f6-c9-inb x lo hi deopt (make-list (accumulator-3 (reader-symbol "let")
+                                                          (f6-c9-inb x b deopt (make-list (accumulator-3 (reader-symbol "let")
                                                                                            (make-vector (accumulator-2 r (make-list (accumulator-3 (vs.reader-host/sym (if (= code 2) "*" "+") "clojure.core") a x))))
-                                                                                           (f6-c9-inb r lo hi deopt r))))
+                                                                                           (f6-c9-inb r b deopt r))))
                                                           deopt))))]
-      ;; the bounds are let-bound rung longs, (bit-shift-left 1 b) and its negation (an int literal past i32 is no rung value)
       (make-list (accumulator-3 (reader-symbol "fn") (make-vector (accumulator-1 s))
-                                (make-list (accumulator-3 (reader-symbol "let")
-                                                          (make-vector (accumulator-4 hi (make-list (accumulator-3 (vs.reader-host/sym "bit-shift-left" "clojure.core") 1 (if (= code 2) 31 62)))
-                                                                                      lo (make-list (accumulator-3 (vs.reader-host/sym "-" "clojure.core") 0 hi))))
-                                                          (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step (if (= code 2) 1 0)
-                                                                                    (f6-c9-rebuild (form-nth ch 1) s))))))))
+                                (make-list (accumulator-4 (vs.reader-host/sym "reduce" "clojure.core") step (if (= code 2) 1 0)
+                                                          (f6-c9-rebuild (form-nth ch 1) s))))))
     nil))
 ;; (let [i INIT b BASE] (vs.core/prog-h-c9-site CODE RF XF i b (fn [] REDO))), REDO the site as written over b: HEAD
 ;; the written head, args the written arguments before the source ([RF INIT] / [RF] / [F] / []), INIT nil for none.
