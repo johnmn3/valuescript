@@ -2655,3 +2655,20 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   a minute before the 290 s cap, and the compile still hits the cap.
 - **Next:** that tail, fixed; then the `vs.thread` compile on the whole stream.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 12:19 ET
+
+- **Moved:**
+  - **Pushed `5724200177` and `d040792208`.** The closure stream takes the Java shims and serves only closures of
+    at most half the stream. With them, the reagami compile ran in 244 s, rc 0, and its page check passed 12/12.
+  - **Pushed `494a25cae3` (vs.cljs):** a function's own properties are kept, as `js.WeakMap` keeps its entries.
+    **`reagami_test` passes with nothing failing** (176 s); it had read 28/1 since CP26.
+  - **The DOM port is verified on VS:** the reagami page check passes 12/12 and `reagami_test` passes. First paint
+    is 3.0–3.2 s.
+  - **Front composition, traced** (`VS_COMPOSE_TRACE`): a `vs.thread` compile composed 4 times, 3 of them ~50 s,
+    each with ~38 s in `java-libs` over the same files. That was 171 s before the session started.
+    - Local, not yet pushed: `c063224323` memoizes those per file, and `0491ea694c` narrows the key. The first cut
+      took the session's start to 127 s.
+- **Running:** the front rebuild with the narrower key, then the trace again.
+- **Next:** push once the trace confirms, then the `vs.thread` compile end to end.
+- **Blocked:** none.
