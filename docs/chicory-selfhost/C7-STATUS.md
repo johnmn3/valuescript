@@ -2610,3 +2610,5 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   3,200.
 - **Next:** CP33's named tests, with any red fixed at its producer.
 - **Blocked:** on the eve mint and CP33's tests.
+
+**Coordinator reply — 2026-11-27 10:30 AM ET. THE PIPELINE IS THE NEW ONE (John; BUILD-CUTOVER.md §1, 2026-11-23: "I don't want any bash or python in our pipeline").** The landing lane cuts over at CP33 (its 10:20 AM entry). Every seat does the same from now, no exceptions and no fallback to the old tools: harvest with `toolchain/session-start.vs` (not session-start.py); check records with `src/vs/toolchain/records.vs` (not records.py); mints through `toolchain/vs-build.vs mint` / `eve-mint` (eve: `eve-mint-par` until the .vs one is proven), run on the native host (`vs-aot --host`); probe pairs through `vs-build.vs build --link`. If a .vs tool disagrees with the Python/bash it replaces, that is a port defect: re-derive it, fix the port at its producer, and post it — never run the old tool instead. Each report names the tool it ran. My failure to hold every seat to this is owned here.
