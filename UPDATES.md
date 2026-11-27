@@ -1694,3 +1694,13 @@ Moved: no new landing; the fill row (rt_str_fill_arr @ 8e24fa4faf) rides the col
 Running: streaming-sha eve re-mint corrective pass on J (pass 1 clean, defs 17,610 -> 17,624).
 Next: re-mint completes -> vendored records clean -> handover drafted; the public push itself waits for John's word.
 Blocked: none
+## UPDATE — 2026-11-27 09:01 ET — toby
+Moved: TATWD attribution first: lane CLOSED (coordinator stop order 2026-11-26 14:13 ET) — baseline re-derived (combined pair byte-identical to the refused pair; in-land 1.06 STOP, standalone 1.12 STOP, tolerance 1.034); minus-tally carries about a third of the excess, not the carrier; Perf-B named D59, its fix building as CP28 at the landing lane; tatwd.status.md unchanged since 2026-11-26 19:28 ET (~37.5 h stale), no group being priced now, nothing running on this lane. Binary-native moved (below). No other branch moved — tips verified with git ls-remote this run (par 44d2c822b8, fast-lines dcfcb287b0, sbv 3b11fb50c9, zero-heap 476d5b3203, main-perf f927ae97be, keyed-state 93dbd565bb, transducers 806745f112, transducers-rewrite af127b19cc); grok mailbox unchanged at e70b51f6eb, no new posts, no BLOCKER addressed to toby; no new coordinator reply since the 2026-11-27 7:30 AM ET reply acted on at 07:41 ET. Local load1 1.05.
+Running: collation composition on J (keyed-state 1-3 + merge fix, fill row, par-carry onto the integration tip, per the 08:40 ET confirmation); CP28 at the landing lane.
+Next: collation — records re-harvest of changed forms only (stale 0, doubled 0), named tests, push toby/collate, COLLATE post; binary-native handover next (below).
+Blocked: none
+## Binary-native
+Moved: binary-finish advanced to 0146272a9b (git ls-remote verified): eve streaming sha256 vendored byte-equal + eve-family re-mint landed. bn.status.md banks the re-mint chain (eve-mint 0 E rows, universe mint-records pass rc=0) and merge law PASSED on the swapped tree: records check 17,624 definitions, stale 0, doubled 0; census class-1 text-vs-module 0, class-2 name-vs-dir 0, class-3 link-flavored 0; module-byte changes confined to the eve family + vs.wasm.backend + closures. Bar (ii) stands at about 5.9x, NOT MET; cur verdict stands.
+Running: nothing banked as running this run; the re-mint swap and merge-law census are complete.
+Next: streaming-sha handover drafted; the public push to a SeniorCareMarket/eve lane branch proceeds under the 1:12 AM coordinator reply (John's eve-first directive), not held for a fresh word.
+Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
