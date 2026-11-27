@@ -53,7 +53,11 @@
 (defn join "one binary of the binaries (or byte strings) bs, in order" [bs]
   (if (empty? bs) (binary) (apply binary bs)))
 
-(defn slice "the bytes [from, to) of b, one kernel cut (to clamped to the length)" [b from to]
+(defn slice
+  "the bytes [from, to) of b (to clamped to the length). COST: the core has no binary sub-range row yet, so this copies
+   b whole to a string view and cuts that — O(len b) per call; a caller cutting many fields of one large binary reads
+   through one view instead (vs.base.wire's decode). A kernel rt-bin-sub row is the fix (U1b inventory, open)."
+  [b from to]
   (let [b (bin b) to (min to (count b))]
     (if (<= to from) (binary) (vs.core/rt-bin-of (vs.core/rt-ssub (vs.core/rt-bin-str b) from to)))))
 

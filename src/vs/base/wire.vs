@@ -20,7 +20,8 @@
    vs.core/rt-ssub (no per-byte copy), an encoded body one leaf its pieces are copied into once (`(apply bytes pieces)`). The kernel's string form reads a byte string
    whose first byte is ':' as a keyword and one whose first byte is 0x01 as a symbol (IMPL-PLAN.md §9 A8): such a
    string decodes typed that way, the kernel form's own ambiguity." {:vs/lang true}
-  (:require [vs.base.bin :as bytes]))
+  (:require [vs.base.bin :as bytes]
+            [vs.base.net.bytes :as nb]))
 
 (def ^:private I32-MIN -2147483648)
 (def ^:private I32-MAX 2147483647)
@@ -121,24 +122,24 @@
 
 ;; ── decoding ─────────────────────────────────────────────────────────────────────────────────────────────────────
 (defn- sub [s a z]
-  (when (> z (bytes/len s)) (throw (ex-info "eve-wire: a length runs past the bytes" {:at a :to z})))
-  (vs.core/rt-bin-str (bytes/slice s a z)))   ; a decoded text field is a string: the slice's bytes as one
+  (when (> z (nb/len s)) (throw (ex-info "eve-wire: a length runs past the bytes" {:at a :to z})))
+  (vs.core/rt-ssub s a z))
 
 (declare decode-at)
 
 (defn- elements
   "the per × count framed values of the form at a (count at a+3, the first frame at a+7), within [a, end)"
   [s a end per]
-  (let [n (* per (bytes/read-u32le s (+ a 3)))]
+  (let [n (* per (nb/read-u32le s (+ a 3)))]
     (loop [p (+ a 7) i 0 acc []]
       (if (>= i n)
         (if (= p end) acc (throw (ex-info "eve-wire: bytes past a collection's last element" {:at p})))
-        (let [len (bytes/read-u32le s p) q (+ p 4)]
+        (let [len (nb/read-u32le s p) q (+ p 4)]
           (when (> (+ q len) end) (throw (ex-info "eve-wire: an element runs past its collection" {:at p})))
           (recur (+ q len) (inc i) (conj acc (decode-at s q len))))))))
 
 (defn- text [s a n-off w]
-  (let [n (if (= w 1) (bytes/at s n-off) (bytes/read-u32le s n-off)) from (+ n-off w)]
+  (let [n (if (= w 1) (nb/at s n-off) (nb/read-u32le s n-off)) from (+ n-off w)]
     [(sub s from (+ from n)) (+ from n)]))
 
 (defn- whole [s a n [v end]]
@@ -149,15 +150,15 @@
   [s a n]
   (cond
     (zero? n) nil
-    (not (and (>= n 3) (= 238 (bytes/at s a)) (= 219 (bytes/at s (inc a)))))
+    (not (and (>= n 3) (= 238 (nb/at s a)) (= 219 (nb/at s (inc a)))))
     (throw (ex-info "eve-wire: no 0xEE 0xDB magic" {:at a}))
     :else
-    (let [tag (bytes/at s (+ a 2)) end (+ a n)]
+    (let [tag (nb/at s (+ a 2)) end (+ a n)]
       (case tag
         1 (whole s a n [false (+ a 3)])
         2 (whole s a n [true (+ a 3)])
-        3 (whole s a n [(bytes/read-i32le s (+ a 3)) (+ a 7)])
-        15 (whole s a n [(+ (bytes/read-u32le s (+ a 3)) (* TWO32 (bytes/read-i32le s (+ a 7)))) (+ a 11)])
+        3 (whole s a n [(nb/read-i32le s (+ a 3)) (+ a 7)])
+        15 (whole s a n [(+ (nb/read-u32le s (+ a 3)) (* TWO32 (nb/read-i32le s (+ a 7)))) (+ a 11)])
         5 (whole s a n (text s a (+ a 3) 1))
         6 (whole s a n (text s a (+ a 3) 4))
         7 (let [[t e] (text s a (+ a 3) 1)] (whole s a n [(keyword t) e]))
@@ -172,5 +173,8 @@
 (defn decode
   "the value the eve-wire bytes s encode (one value filling them)"
   [s]
-  (let [s (bytes/bin s)]   ; a binary; a byte string is taken
-    (decode-at s 0 (bytes/len s))))
+  ;; a binary is read through ONE string view of its bytes (rt-bin-str, one copy), then in place as before: the core has
+  ;; no binary sub-range row yet, so cutting each text field from the binary would copy the whole body per field
+  ;; (MEASURED: a 64 MB pages map trapped decoding that way). Text fields are strings, cut by rt-ssub.
+  (let [s (if (binary? s) (vs.core/rt-bin-str s) s)]
+    (decode-at s 0 (nb/len s))))

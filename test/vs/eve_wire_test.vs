@@ -161,8 +161,8 @@
            "rosters" {:principals {"alice" "aa"} :groups {"chat/moderators" #{"11" "22" long-s}} :quarantine #{}}
            "n" [1 -7 2147483648 -4294967296123 nil true false :admin :eve/coop (keyword (apply str (repeat 300 "k")))]
            "l" (list "x" [] {} #{}) "u8" (bytes/of-ints [0 1 2 254 255 238 219 7])}]
-    (doseq [[x _] golden] (is (= (ref-encode x) (w/encode x)) (pr-str x)))
-    (is (= (ref-encode v) (w/encode v)) "a /deref-shaped value: every form, u8 and u32 lengths, nested")
+    (doseq [[x _] golden] (is (= (bin/bin (ref-encode x)) (w/encode x)) (pr-str x)))
+    (is (= (bin/bin (ref-encode v)) (w/encode v)) "a /deref-shaped value: every form, u8 and u32 lengths, nested")
     (let [d (w/decode (w/encode v))]
       (is (= v d))
       ;; a list travels as a vector (the wire's one sequence form): `=` holds across them, the digest is the vector's
