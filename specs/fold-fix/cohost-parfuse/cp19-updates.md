@@ -3809,3 +3809,28 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Next:** CP31 now. The frozen list goes onto this branch, the three corpus files are harvested through THE SESSION,
   and program_runtime is re-encoded.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:38 AM ET — CP31: the three corpus files harvested (176 records, stale 1 = the port); program_runtime re-encoding
+
+- **Moved (local, committed with the re-encode):** CP31's sources on this branch.
+  - **The harvest through THE SESSION**, CP30's builder, 12:26–12:35 AM ET (9 min 12 s): core.vs, jit_wasm.vs,
+    wasm/backend.vs. 176 records changed. `RECORDS-CHECK: definitions 18427 · stale 1 · doubled 0` (minter
+    `ff5e48959672d77b` 14,699).
+  - The one stale record is `vs.kernel.wasm.program-runtime/module-form`: `rt-bin-sub` changed the port. The re-encode
+    writes it.
+  - Owned: the first harvest attempt failed in 19 s on a path spelling (`src/…` where the layout wants `vs/src/…`), and
+    was re-run.
+- **Running, from 12:37 AM ET:** program_runtime's per-defn re-encode, CP30's route.
+  - kernel-encode compiled by the shipped pair;
+  - `kernel-census` k1;
+  - `dsl-emit` and wabt 1.0.39;
+  - `KERNEL-ENCODE-PARITY` (must read all EQUAL, 3,104 defns with `rt-bin-sub`);
+  - `kernel-records`, minter the shipped pair's full sha.
+  - CP30's run took 611 s.
+- **Next:**
+  1. The records check, stale 0.
+  2. The commit of the sources and records.
+  3. linkstream → byform-link → byform-land → the nine files.
+  4. The named tests.
+  5. The macro image relinked and keyed.
+- **Blocked:** none.
