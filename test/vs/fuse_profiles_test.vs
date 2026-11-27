@@ -21,6 +21,9 @@
 (defn- into-plain [n] (into [] (map #(* % 3) (filter odd? (map inc (range n))))))
 (defn- into-thread [n] (->> (range n) (map inc) (filter odd?) (map #(* % 3)) (into [])))
 (defn- into-x [n] (x>> (range n) (map inc) (filter odd?) (map #(* % 3)) (into [])))
+(defn- kd [n k] (->> (range n) (map #(mod (* % k) 1000003)) (reduce + 0)))
+(defn- kl [n] (let [k 7] (->> (range n) (map #(mod (* % k) 1000003)) (reduce + 0))))
+(defn- kf [n lim] (reduce + (filter #(< % lim) (map inc (range n)))))
 (defn- top [n] (->> (range n) (map #(mod (* % 7) 11)) (filter odd?) (reduce max 0)))
 
 (deftest the-five-spellings-agree
@@ -60,3 +63,9 @@
   (is (= 6 (shadowed)))
   (is (= 9 (top 100)))
   (is (= 0 (top 0))))
+
+(deftest stages-closing-over-locals
+  (is (= 34999650000 (kd 100000 7)))
+  (is (= 0 (kd 0 7)))
+  (is (= 3496500 (kl 1000)))
+  (is (= 124750 (kf 1000 500))))

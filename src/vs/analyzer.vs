@@ -5609,6 +5609,31 @@
                                         (make-vector (reader-accum-new))
                                         (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core") orig))))))))))))
 
+;; THE CAPTURE THAT BOXES (perf-B 2026-11-27): does the form g mention a name the site's locals bind (over-approximated: a
+;; shadowing binder inside g counts too, which only costs arm 1)
+(defn f1-mentions-local? [g locals]
+  (cond
+    (reader-symbol? g) (if (nil? (reader-symbol-ns g)) (f1-local? locals (reader-symbol-name g)) false)
+    (or (form-list? g) (form-vector? g))
+    (let [n (form-count g)] (loop [i 0] (if (< i n) (if (f1-mentions-local? (form-nth g i) locals) true (recur (+ i 1))) false)))
+    :else false))
+;; is any of the site's fns (F first, then the steps) a fn literal that closes over a local. Arm 1's call hands every
+;; non-direct fn to its helper as a VALUE, so such a literal becomes a closure over that local — and a local any closure
+;; captures is held boxed in the whole frame, the inlined arms' loops included. MEASURED (pair 5ff228c9, pb/fuse/kl.vs, kl4.vs,
+;; n = 100,000): (defn kd [n k] (->> (range n) (map #(mod (* % k) 1000003)) (reduce + 0))) 2,020–2,860 ns and 4.16–4.77
+;; allocations an element; the same site with k bound where nothing captures it 15.3 / 0; with 7 in place of k 17.3 / 0
+(defn f1-fns-capture? [f fns locals]
+  (let [lit? (fn [g] (if (form-list? g)
+                       (if (> (form-count g) 0)
+                         (let [h (form-nth g 0)]
+                           (if (reader-symbol? h)
+                             (if (nil? (reader-symbol-ns h)) (or (= (reader-symbol-name h) "fn") (= (reader-symbol-name h) "fn*")) false)
+                             false))
+                         false)
+                       false))
+        cap? (fn [g] (if (lit? g) (f1-mentions-local? g locals) false))
+        n (form-count fns)]
+    (if (cap? f) true (loop [i 0] (if (< i n) (if (cap? (form-nth fns i)) true (recur (+ i 1))) false)))))
 (declare f1-first-mark?)
 (defn f1-emit [site locals ns top orig]
   (let [two (f1-first-mark? (form-nth site 2))   ;; THE FIRST-ELEMENT FLAG (f1-reduce2): mode reduce2, the literal 0 seed
@@ -5633,7 +5658,7 @@
         _ (reset! f1-sites k)
         ;; arm 1 only where the seed can be a LineRange: a symbol or a call, not a literal (PLAN §2.C F1); and only in a
         ;; top-level def, whose name with k (numbered per top-level form) names the helper the same in every compile
-        helper (if (or two (nil? top))
+        helper (if (or two (nil? top) (f1-fns-capture? f fns locals))   ;; THE CAPTURE THAT BOXES: no arm 1
                  false
                  (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
         spec (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
