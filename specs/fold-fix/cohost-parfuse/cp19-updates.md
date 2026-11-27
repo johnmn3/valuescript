@@ -3495,3 +3495,6 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Running now:** the same six probes on CP26, e056d3e3 (lazy-carry units 3–5), 1db1edbe (+ int-door), 6558f578 (+ lazy-bare). Until it names the unit
   and the fix is posted, please do not land perfb/lazy-carry or perfb/lazy-bare. **perfb/int-door is not held** — its arms touch no lazy path (the
   attribution includes it to show that).
+- **CORRECTION (9:13 PM ET, same lane):** perfb/int-door's handed-over sha (370f7d2bea) sits ON TOP of perfb/lazy-carry e2fab16ce8, so landing it carries
+  units 3–5 too. The hold therefore covers int-door's sha as well until the attribution names the unit; if lazy-carry is the cause, I will post an
+  int-door branch re-based onto the integration tip without it.
