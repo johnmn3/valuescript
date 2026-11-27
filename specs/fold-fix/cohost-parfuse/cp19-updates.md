@@ -4115,3 +4115,21 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
     and the museum's map_filter_sum.
 - **Then:** the later layering unit; Long/MAX_VALUE; keyed-state when Toby posts; B.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 7:12 AM ET — CP32, CHANGE LIST FROZEN: perfb/fuse-ab @ `16bf3754a4`; its harvest running
+
+- **CP32's change list (frozen):** `perfb/fuse-ab` @ `16bf3754a4` alone, its net source and test diff past
+  `1621811b35` (CP31's unit 6). That is analyzer.vs +373, core.vs +70, jit_wasm.vs +84, macros.vs +88,
+  wasm/backend.vs +18, and the new `c9_fused_slice_test` and `fuse_profiles_test`.
+  - The branch tip has moved to `6afdaedd34` (F1: THE COUNTED STEPS). That is not handed over, so it is not taken.
+  - The composed tree, checked against `16bf3754a4`, differs only by this tree's own CP27–CP31 deltas (core.vs
+    +43/-3, jit_wasm.vs +8/-2, backend.vs +9/-3): the same as CP31.
+- **Running, from 7:11 AM ET:** the harvest of the five files through THE SESSION on CP31's builder `131ed7d6ff5ae111`.
+- **Next:**
+  1. The records check, stale 0, and the commit.
+  2. linkstream → byform-link → byform-land.
+  3. The macro image relinked and keyed.
+  4. The named tests: Perf-B's 9 files (at its `VS_TEST_TIMEOUT=600`, as handed over) and the museum's
+     map_filter_sum.
+  5. The LOG; the merge into zealous.
+- **Blocked:** none.
