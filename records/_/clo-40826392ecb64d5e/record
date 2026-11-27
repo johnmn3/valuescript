@@ -6,4 +6,4 @@ module clo-40826392ecb64d5e clo-40826392ecb64d5e.wasm sha256:21ac328e444c5df4b9a
 leaf clo-40826392ecb64d5e 0 "\x01eve.flat.freeze\x00frozen-value"
 leaf clo-40826392ecb64d5e 1 "requiring-resolve"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

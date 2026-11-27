@@ -2,10 +2,10 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-arith
 source src/vs/wasm/backend.vs
 span sha256:15ae48bfe6fdee558735f175d8c47f61f944636ecbea8c65b7a9a7fb407c80f7 4035
-module fn fn.wasm sha256:1e770d2629e2023ae14dec002d50ad3476eb91d10a750774181d51d3de2f7d75 10718 kind=1
+module fn fn.wasm sha256:34d167cf907bbd71450c3370549ce15215da18d5f69e6200ad7aede97c71da86 10718 kind=1
 module clo-51e5e654644ae7bd clo-51e5e654644ae7bd.wasm sha256:538b1bac085a3f29f8617ac31f84186c55850dbfa97485aa8b38947e2835cc31 1199 kind=1 cid=clo-51e5e654644ae7bd capc=4 argc=1
-module clo-be6db63ebfe55f0c clo-be6db63ebfe55f0c.wasm sha256:a37e18737a38637be46bb044a25b7f9b2637a95390d9c3881c44b49a3200ada3 378 kind=1 cid=clo-be6db63ebfe55f0c capc=0 argc=1
-module clo-3ff2a13f013a9cc1 clo-3ff2a13f013a9cc1.wasm sha256:444d5fbc91cc079360cc37f7c8339604728482a92644ad17a3154525ae249964 463 kind=1 cid=clo-3ff2a13f013a9cc1 capc=0 argc=1
+module clo-982b4ce446ff3fd9 clo-982b4ce446ff3fd9.wasm sha256:a37e18737a38637be46bb044a25b7f9b2637a95390d9c3881c44b49a3200ada3 378 kind=1 cid=clo-982b4ce446ff3fd9 capc=0 argc=1
+module clo-925e0a4e5e727f06 clo-925e0a4e5e727f06.wasm sha256:444d5fbc91cc079360cc37f7c8339604728482a92644ad17a3154525ae249964 463 kind=1 cid=clo-925e0a4e5e727f06 capc=0 argc=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "values-equal"
 leaf fn 2 "/"
@@ -60,7 +60,7 @@ leaf fn 50 "\x01wasm\x00not="
 leaf fn 51 "vs.jit-wasm/host-call-abi"
 leaf fn 52 "vs.jit-wasm/uni-flag"
 leaf fn 53 "vs.wasm.backend/d-host-operand-c"
-leaf fn 54 "clo-be6db63ebfe55f0c"
+leaf fn 54 "clo-982b4ce446ff3fd9"
 leaf fn 55 "vs.wasm.backend/boxed-float-pred-form"
 leaf fn 56 "vs.wasm.backend/host-type"
 leaf fn 57 "lookup-value"
@@ -81,7 +81,7 @@ leaf fn 71 "throw-error"
 leaf fn 72 "quote-finite?"
 leaf fn 73 "\x01wasm\x00="
 leaf fn 74 "0"
-leaf fn 75 "clo-3ff2a13f013a9cc1"
+leaf fn 75 "clo-925e0a4e5e727f06"
 leaf fn 76 "w5-emit-call-arith#9: quote-finite? over a non-raw operand in a non-host frame (the current frame gaps)"
 leaf fn 77 "vs.wasm.backend/d-emit-call-eq"
 leaf clo-51e5e654644ae7bd 0 "values-equal"
@@ -94,14 +94,14 @@ leaf clo-51e5e654644ae7bd 6 "vs.wasm.backend/d-emit-rung"
 leaf clo-51e5e654644ae7bd 7 "vs.compiler-utils/pair"
 leaf clo-51e5e654644ae7bd 8 "vs.wasm.backend/d-emit-as-boxed"
 leaf clo-51e5e654644ae7bd 9 "vs.compiler-utils/pair-form"
-leaf clo-be6db63ebfe55f0c 0 "\x01wasm\x00not="
-leaf clo-be6db63ebfe55f0c 1 "vs.compiler-utils/dsl-list3"
-leaf clo-3ff2a13f013a9cc1 0 "\x01wasm\x00="
-leaf clo-3ff2a13f013a9cc1 1 "\x01wasm\x00-"
-leaf clo-3ff2a13f013a9cc1 2 "vs.compiler-utils/dsl-list3"
-leaf clo-3ff2a13f013a9cc1 3 "\x01wasm\x00f64-const"
-leaf clo-3ff2a13f013a9cc1 4 "0"
-leaf clo-3ff2a13f013a9cc1 5 "vs.compiler-utils/dsl-list2"
+leaf clo-982b4ce446ff3fd9 0 "\x01wasm\x00not="
+leaf clo-982b4ce446ff3fd9 1 "vs.compiler-utils/dsl-list3"
+leaf clo-925e0a4e5e727f06 0 "\x01wasm\x00="
+leaf clo-925e0a4e5e727f06 1 "\x01wasm\x00-"
+leaf clo-925e0a4e5e727f06 2 "vs.compiler-utils/dsl-list3"
+leaf clo-925e0a4e5e727f06 3 "\x01wasm\x00f64-const"
+leaf clo-925e0a4e5e727f06 4 "0"
+leaf clo-925e0a4e5e727f06 5 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-arith
 inline vs.wasm.backend/d-emit-as
@@ -110,4 +110,4 @@ inline vs.wasm.backend/d-emit-num-f64
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
 layout value
-minter a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023 cutoff=ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

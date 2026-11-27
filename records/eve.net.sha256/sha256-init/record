@@ -1,0 +1,29 @@
+vs-record 1
+name eve.net.sha256/sha256-init
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:eafb923f13fa61cfbfe22eee60e1e5328b62444862244bd40efccccf0238023c 97
+module meta meta.wasm sha256:208a60cda720b1453518fbaff11dec657ef552a5f943f3df88f4ccdf99e88a79 808 kind=0
+module fn fn.wasm sha256:d7dd207733d4ce4f55b2df4d8441246f7e07b5eb091716c0444b2f9321f36690 531 kind=1 arity=64
+leaf meta 0 "eve.net.sha256/sha256-init"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256-init"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a fresh streaming SHA-256 state: nothing fed"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "list"
+leaf meta 12 "zipmap"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:h"
+leaf fn 1 "eve.net.sha256/H0"
+leaf fn 2 "lookup-value"
+leaf fn 3 "\x02:buf"
+leaf fn 4 "\x02:len"
+leaf fn 5 "vs.core/rt-kvmap-own"
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

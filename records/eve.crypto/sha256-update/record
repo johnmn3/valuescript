@@ -1,0 +1,26 @@
+vs-record 1
+name eve.crypto/sha256-update
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:7e61210763f5a2033c124b711b6ca781503c981888de34449a1624b14acd4926 117
+module meta meta.wasm sha256:d28c2f6124aad368efdfea7d7f47b191267aa5ff3e3fc45ab196c2d03db63f5d 865 kind=0
+module fn fn.wasm sha256:9395e8e6c98bfb25ff2b9e5f540613a83977b6945c877807fe0b33127e3c2b80 462 kind=1 arity=66
+leaf meta 0 "eve.crypto/sha256-update"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256-update"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the streaming state fed one segment (a byte vector, or a byte string)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01seg"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "conj"
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

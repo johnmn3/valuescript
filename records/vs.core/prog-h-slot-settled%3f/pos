@@ -2,8 +2,6 @@
 vs-pos 1 relative
 b0+11 2 1 37 1 45
 b0+21 2 1 33 1 64 or
-b0+23 2 -6 49 -6 71 vs.core/-atom-or-volatile?
-b0+105 2 1 33 1 64 or
 b0+110 2 1 46 1 54
 b0+120 2 1 33 1 64 or
 b0+209 2 1 55 1 63

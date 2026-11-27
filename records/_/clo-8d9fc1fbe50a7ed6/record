@@ -6,4 +6,4 @@ module clo-8d9fc1fbe50a7ed6 clo-8d9fc1fbe50a7ed6.wasm sha256:435fafa47828bd09092
 leaf clo-8d9fc1fbe50a7ed6 0 "name"
 leaf clo-8d9fc1fbe50a7ed6 1 "keyword"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

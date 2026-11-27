@@ -23,4 +23,4 @@ leaf clo-97c63bc9e1daa62a 16 "eve.flat.chunk/TypedVal--vs-shape"
 leaf clo-97c63bc9e1daa62a 17 "vs.core/rt-struct-alloc-t"
 leaf clo-97c63bc9e1daa62a 18 "vs.core/rt-struct-set-mut"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

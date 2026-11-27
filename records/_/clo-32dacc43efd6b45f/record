@@ -10,4 +10,4 @@ leaf clo-32dacc43efd6b45f 3 "vs.core/rt-field"
 leaf clo-32dacc43efd6b45f 4 "\x02:offset__"
 leaf clo-32dacc43efd6b45f 5 "eve.deftype-proto.alloc/node-i32"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

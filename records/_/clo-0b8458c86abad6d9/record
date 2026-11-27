@@ -6,4 +6,4 @@ module clo-0b8458c86abad6d9 clo-0b8458c86abad6d9.wasm sha256:a20b4e386999a51a432
 leaf clo-0b8458c86abad6d9 0 "\x01new"
 leaf clo-0b8458c86abad6d9 1 "list*"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

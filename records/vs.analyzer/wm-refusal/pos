@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 12 2 25 vs.analyzer/wm-cursor
-b0+21 2 -16 21 -16 42
+b0+21 2 2 3 9 18
 b0+23 2 4 12 4 26 vs.analyzer/wm-magic?
 b0+918 2 4 7 4 27
 b0+1079 2 3 5 9 17 cond

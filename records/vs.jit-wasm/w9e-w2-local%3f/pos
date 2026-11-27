@@ -1,13 +1,5 @@
 == fn
 vs-pos 1 relative
 b0+9 2 1 28 1 43 vs.jit-wasm/ir-type-key
-b0+148 2 0 3 0 50
-b0+152 2 1 28 1 43 vs.jit-wasm/ir-type-key
-b0+250 2 -3 19 -3 28 vs.jit-wasm/-wsrn
-b0+265 2 1 28 1 43 vs.jit-wasm/ir-type-key
-b0+270 2 -2 17 -2 25
-b0+282 2 1 28 1 43 vs.jit-wasm/ir-type-key
-b0+290 2 -2 13 -2 55
-b0+314 2 1 28 1 43 vs.jit-wasm/ir-type-key
 b0+496 2 1 25 1 55
 b0+510 0 0 0 0 0

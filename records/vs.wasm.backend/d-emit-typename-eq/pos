@@ -12,8 +12,6 @@ b0+273 2 7 13 7 50
 b0+281 2 4 3 8 135
 b0+283 2 8 28 8 58
 b0+373 2 8 73 8 99 vs.wasm.backend/d-emit-as
-b0+464 2 -5 39 -5 70
-b0+488 2 8 73 8 99 vs.wasm.backend/d-emit-as
 b0+505 2 8 59 8 100
 b0+509 2 8 111 8 126
 b0+515 2 8 101 8 127 vs.wasm.backend/int-form

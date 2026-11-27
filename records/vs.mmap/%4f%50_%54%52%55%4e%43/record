@@ -6,4 +6,4 @@ module value value.wasm sha256:466fe1980cc8ed9d9cd9777ca619d312df9592b2f0c3978ca
 leaf value 0 "vs.mmap/OP_TRUNC"
 leaf value 1 "vs.core/rt-def-set!"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

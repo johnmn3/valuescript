@@ -1,7 +1,6 @@
 == fn
 vs-pos 1 relative
-b0+15 2 -5 70 -5 78
-b0+23 2 2 14 2 33 vs.jit-wasm/ir-call-argc
+b0+15 2 2 14 2 33 vs.jit-wasm/ir-call-argc
 b0+176 2 2 3 8 15
 b0+178 2 2 37 2 54 vs.jit-wasm/call-arg
 b0+223 2 2 3 8 15
@@ -10,7 +9,6 @@ b0+233 2 2 3 8 15
 b0+235 2 3 5 3 32
 b0+247 2 2 3 8 15
 b0+248 2 4 5 8 14
-b0+272 2 -89 60 -89 80 vs.jit-wasm/w5-rng-subset?
 b0+276 2 5 11 5 21
 b0+309 2 5 7 8 13
 b0+311 2 6 17 6 34 vs.jit-wasm/call-arg

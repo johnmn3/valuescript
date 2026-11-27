@@ -6,4 +6,4 @@ module clo-d6fba36e7e05ae78 clo-d6fba36e7e05ae78.wasm sha256:90de7d5ad5feeccecec
 leaf clo-d6fba36e7e05ae78 0 "\x02:name"
 leaf clo-d6fba36e7e05ae78 1 "get"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

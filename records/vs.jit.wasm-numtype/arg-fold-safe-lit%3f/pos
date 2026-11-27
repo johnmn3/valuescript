@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+11 2 2 8 2 32 vs.jit.wasm-numtype/literal-int-node?
-b0+113 2 0 46 0 67 vs.jit.wasm-numtype/infer-type
-b0+123 2 2 8 2 32 vs.jit.wasm-numtype/literal-int-node?
 b0+133 2 2 3 2 67 and
 b0+219 2 2 49 2 65 vs.jit.wasm-numtype/lit-value
 b0+543 2 2 33 2 66 vs.jit.wasm-numtype/fold-safe-int?

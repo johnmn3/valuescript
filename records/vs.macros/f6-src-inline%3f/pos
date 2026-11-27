@@ -1,74 +1,42 @@
 == fn
 vs-pos 1 relative
-b0+13 2 -10 58 -10 65
+b0+13 2 3 5 3 35
 b0+105 2 2 3 19 17 cond
-b0+112 2 -50 41 -50 56
-b0+143 2 4 5 4 27
+b0+112 2 4 5 4 27
 b0+231 2 2 3 19 17 cond
 b0+238 2 5 5 5 33
 b0+330 2 2 3 19 17 cond
 b0+332 2 6 13 6 26
-b0+342 2 12 9 16 38 or
+b0+342 2 6 5 18 32
 b0+344 2 7 13 7 44
-b0+350 2 12 9 16 38 or
+b0+350 2 6 5 18 32
 b0+352 2 9 13 9 36 vs.macros/f6-sym-named?
-b0+405 2 2 3 19 17 cond
-b0+493 2 9 13 9 36 vs.macros/f6-sym-named?
 b0+1266 2 9 9 10 65 or
 b0+1361 2 9 37 9 64 vs.macros/f6-sym-named?
-b0+2220 2 -26 22 -26 39
-b0+2230 2 9 37 9 64 vs.macros/f6-sym-named?
-b0+2275 2 -14 7 -14 31 vs.macros/f6-sym-named?
+b0+2275 2 9 9 10 65 or
 b0+2370 2 10 13 10 38 vs.macros/f6-sym-named?
-b0+3284 2 -14 7 -14 31 vs.macros/f6-sym-named?
-b0+3286 2 -27 7 -25 53 and
+b0+3284 2 9 9 10 65 or
 b0+3379 2 10 39 10 64 vs.macros/f6-sym-named?
-b0+4293 2 -27 7 -25 53 and
-b0+4294 2 -14 7 -14 31 vs.macros/f6-sym-named?
-b0+4295 2 9 9 10 65 or
+b0+4293 2 9 9 10 65 or
 b0+4382 2 8 7 18 31 cond
-b0+4384 2 -8 7 -6 38 or
-b0+4388 2 8 7 18 31 cond
 b0+4389 2 12 13 12 36 vs.macros/f6-sym-named?
-b0+4984 2 -48 19 -48 44 vs.macros/-val-eq
-b0+4996 2 12 13 12 36 vs.macros/f6-sym-named?
 b0+5303 2 12 9 16 38 or
 b0+5401 2 12 37 12 63 vs.macros/f6-sym-named?
 b0+6315 2 12 9 16 38 or
-b0+6318 2 -64 13 -64 28
-b0+6362 2 -75 7 -69 19
-b0+6368 2 -64 13 -64 28
 b0+6413 2 13 13 13 39 vs.macros/f6-sym-named?
-b0+7327 2 -64 13 -64 28
+b0+7327 2 12 9 16 38 or
 b0+7425 2 13 40 13 64 vs.macros/f6-sym-named?
-b0+7508 2 -26 17 -25 51 and
-b0+7521 2 13 40 13 64 vs.macros/f6-sym-named?
-b0+7987 2 -25 27 -25 49
-b0+8000 2 13 40 13 64 vs.macros/f6-sym-named?
-b0+8339 2 -64 13 -64 28
+b0+8339 2 12 9 16 38 or
 b0+8434 2 14 13 14 39 vs.macros/f6-sym-named?
-b0+9348 2 -64 13 -64 28
+b0+9348 2 12 9 16 38 or
 b0+9443 2 14 40 14 68 vs.macros/f6-sym-named?
-b0+9526 2 -83 15 -83 49 and
-b0+9553 2 14 40 14 68 vs.macros/f6-sym-named?
-b0+10074 2 -25 22 -25 50
-b0+10101 2 14 40 14 68 vs.macros/f6-sym-named?
-b0+10357 2 -64 13 -64 28
-b0+10359 2 -58 9 -58 35 vs.macros/f6-sym-named?
+b0+10357 2 12 9 16 38 or
 b0+10452 2 15 13 15 41 vs.macros/f6-sym-named?
-b0+10900 2 -51 17 -51 24
-b0+10927 2 15 13 15 41 vs.macros/f6-sym-named?
-b0+11366 2 -58 9 -58 35 vs.macros/f6-sym-named?
+b0+11366 2 12 9 16 38 or
 b0+11461 2 15 42 15 66 vs.macros/f6-sym-named?
-b0+12375 2 -58 9 -58 35 vs.macros/f6-sym-named?
+b0+12375 2 12 9 16 38 or
 b0+12470 2 16 13 16 37 vs.macros/f6-sym-named?
-b0+13384 2 -58 9 -58 35 vs.macros/f6-sym-named?
-b0+13387 2 -64 13 -64 28
-b0+13391 2 12 9 16 38 or
-b0+13404 2 -48 19 -48 44 vs.macros/-val-eq
-b0+13414 2 12 9 16 38 or
-b0+13420 2 -29 28 -29 51 vs.macros/-val-eq
-b0+13447 2 12 9 16 38 or
+b0+13384 2 12 9 16 38 or
 b0+13478 2 8 7 18 31 cond
 b0+13480 2 17 25 17 44
 b0+13482 2 17 36 17 43

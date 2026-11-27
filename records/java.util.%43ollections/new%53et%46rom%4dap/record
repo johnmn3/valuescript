@@ -7,4 +7,4 @@ module fn fn.wasm sha256:5a94f48c1c5b88dc72aa75a248cea29e58e6a7767f3d1da5c9e9983
 leaf fn 0 "java.util.HashSet"
 leaf fn 1 "vs.interop/construct"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

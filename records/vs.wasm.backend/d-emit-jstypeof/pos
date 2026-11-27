@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 5 11 5 31
 b0+47 2 5 3 18 57
-b0+53 2 -10 25 -10 45 vs.wasm.backend/d-emit-jstype-host-leg
+b0+53 2 6 14 6 50 vs.wasm.backend/d-emit-jstype-host-leg
 b0+149 2 5 3 18 57
 b0+151 2 7 12 7 51
 b0+161 2 5 3 18 57
@@ -31,3 +31,7 @@ b0+755 2 10 12 18 44
 b0+759 2 8 14 18 45
 b0+763 2 8 5 18 56
 b0+773 0 0 0 0 0
+== clo-08f63e87d79ec210
+vs-pos 1 relative
+b0+11 2 7 20 7 50 vs.wasm.backend/d-eq-emit-word-eq
+b0+544 0 0 0 0 0

@@ -3,7 +3,7 @@ vs-pos 1 relative
 b0+11 2 2 11 2 26
 b0+59 2 2 8 2 38
 b0+73 2 2 3 6 54 and
-b0+159 2 2 3 6 54 vs.jit-wasm/w5-rung-op
+b0+159 2 2 42 2 56 vs.jit-wasm/w5-rung-op
 b0+319 2 2 39 2 59
 b0+327 2 2 3 6 54 and
 b0+413 2 2 63 2 79 vs.jit-wasm/ir-call-argc
@@ -40,14 +40,12 @@ b0+1985 2 5 17 5 60
 b0+1999 2 5 12 6 52 and
 b0+2085 2 5 79 5 93 vs.jit-wasm/call-arg
 b0+2130 2 5 64 5 94 vs.jit-wasm/ir-local-slot
-b0+2140 2 -1 18 -1 25
+b0+2140 2 5 61 5 100
 b0+2146 2 5 12 6 52 and
-b0+2148 2 -2 87 -2 94
 b0+2232 2 6 32 6 46 vs.jit-wasm/call-arg
 b0+2277 2 6 20 6 47 vs.jit-wasm/w5-rng-lit
 b0+2757 2 6 17 6 51
-b0+2765 2 -2 87 -2 94
-b0+2769 2 5 12 6 52 and
+b0+2765 2 5 12 6 52 and
 b0+2773 2 3 8 6 53 or
 b0+2774 2 2 3 6 54 and
 b0+2786 0 0 0 0 0

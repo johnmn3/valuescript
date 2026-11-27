@@ -4,4 +4,4 @@ source src/vs/thread.vs
 span sha256:4ae2cbea8ae405f51d366b324f0bb715d4e4117ef395fc869477efaf6338721c 945
 module clo-bd6f7f9daaf5a7bf clo-bd6f7f9daaf5a7bf.wasm sha256:f81e51528c62791cc574ec3e38955512cf9a9e788526ba0a963c2d9009b906ea 478 kind=1 cid=clo-bd6f7f9daaf5a7bf capc=2 argc=0 arity=66
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

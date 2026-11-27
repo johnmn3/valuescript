@@ -7,4 +7,4 @@ module fn fn.wasm sha256:4b2d288aea6f4c96de6d33f4fa38d52b36efae9c87697d60f33d56b
 leaf fn 0 "NaN?"
 leaf fn 1 "values-equal"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

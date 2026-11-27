@@ -1,0 +1,42 @@
+vs-record 1
+name eve.net.sha256/sha256-update
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:2a3c16fa4feeeb54c6114804f4d36c482d2d6c65ae31b035b9c335eb1b3ab097 498
+module meta meta.wasm sha256:396534c2feb416a4c353428e2db99833d6c076cff11846fe4bec9b65535d972a 978 kind=0
+module fn fn.wasm sha256:d426d9c6b8b746be88d5c6b32a06cc66d2e6910d0b8d38b23388f2383c945f88 1846 kind=1 arity=66
+leaf meta 0 "eve.net.sha256/sha256-update"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256-update"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the state fed one segment (a byte sequence, read as sha256 reads its\x0a   input): every complete 64-byte block of buffer + segment is compressed\x0a   now, the tail stays buffered"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01bs"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:buf"
+leaf fn 1 "get"
+leaf fn 2 "into"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "\x02:h"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "subvec"
+leaf fn 10 "eve.net.sha256/block-words"
+leaf fn 11 "eve.net.sha256/schedule"
+leaf fn 12 "eve.net.sha256/compress"
+leaf fn 13 "\x02:len"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/rt-kvmap-own"
+inline eve.net.sha256/compress-block
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

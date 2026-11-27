@@ -7,4 +7,4 @@ leaf clo-fb035a60fb38fe71 0 "\x02:name"
 leaf clo-fb035a60fb38fe71 1 "get"
 leaf clo-fb035a60fb38fe71 2 "symbol"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -6,4 +6,4 @@ order 1000000
 module fn fn.wasm sha256:b4c8cb27293a2fe9af75e9aefd668e8786bfaa15894329f6cf8dd73cb9fa21cb 582 kind=1 arity=66
 leaf fn 0 "vs.core/rt-dbl"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

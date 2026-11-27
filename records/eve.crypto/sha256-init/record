@@ -1,0 +1,23 @@
+vs-record 1
+name eve.crypto/sha256-init
+source vendor/eve/adapters/crypto/vs/src/eve/crypto.vs
+span sha256:b10daadf9126427ab53528c0c771588130710a40b125ccedd691b369bff94564 75
+module meta meta.wasm sha256:93cb2eb0274f91d8d918ce2b7ea029312e73308ce2e3b80eef50917e7bcef564 804 kind=0
+module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb36c580c01d 399 kind=1 arity=64
+leaf meta 0 "eve.crypto/sha256-init"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256-init"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a fresh streaming SHA-256 state: no segments fed"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "list"
+leaf meta 12 "zipmap"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

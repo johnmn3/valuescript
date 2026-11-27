@@ -7,4 +7,4 @@ module fn fn.wasm sha256:681111c5eea8fdee67c05855ff0cb8a2fbb31a84349eec52acc472c
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "true?"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -6,4 +6,4 @@ module clo-35fcd5d0e59623dc clo-35fcd5d0e59623dc.wasm sha256:e94782f4d319c148a9d
 leaf clo-35fcd5d0e59623dc 0 "clo-7aefb351d5b58ec1"
 leaf clo-35fcd5d0e59623dc 1 "lazy-seq*"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -9,10 +9,9 @@ b0+61 2 4 25 4 38 vs.macros/-kw
 b0+71 2 4 18 6 67 vs.macros/-acc6
 b0+73 2 5 25 5 43 vs.macros/-kw
 b0+83 2 4 18 6 67 vs.macros/-acc6
-b0+85 2 -17 3 -8 27 vs.macros/-acc0
+b0+85 2 5 69 5 76 vs.macros/-acc0
 b0+89 2 5 58 5 84 vs.macros/-acc-into
-b0+264 2 -16 5 -8 26 vs.macros/-make-vector
-b0+266 2 -11 66 -11 80
+b0+264 2 5 44 5 85 vs.macros/-make-vector
 b0+637 2 4 18 6 67 vs.macros/-acc6
 b0+639 2 6 25 6 40 vs.macros/-kw
 b0+649 2 4 18 6 67 vs.macros/-acc6

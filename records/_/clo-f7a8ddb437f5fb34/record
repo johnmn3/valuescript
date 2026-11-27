@@ -6,4 +6,4 @@ module clo-f7a8ddb437f5fb34 clo-f7a8ddb437f5fb34.wasm sha256:e7379ee145fc4e39686
 leaf clo-f7a8ddb437f5fb34 0 "nth"
 leaf clo-f7a8ddb437f5fb34 1 "assoc"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

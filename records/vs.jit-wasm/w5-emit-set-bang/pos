@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 16 2 41 vs.jit-wasm/ir-set-bang-target
 b0+19 2 2 3 28 22
-b0+21 2 -31 44 -31 60 vs.jit-wasm/ir-set-bang-val
+b0+21 2 3 16 3 38 vs.jit-wasm/ir-set-bang-val
 b0+29 2 2 3 28 22
 b0+31 2 4 12 4 32
 b0+79 2 4 9 4 44

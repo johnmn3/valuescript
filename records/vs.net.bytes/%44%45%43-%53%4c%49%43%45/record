@@ -6,4 +6,4 @@ module value value.wasm sha256:e7e6e85a15b3ffd59683070971e3aa2e9073bdbf42cae4763
 leaf value 0 "vs.net.bytes/DEC-SLICE"
 leaf value 1 "vs.core/rt-def-set!"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

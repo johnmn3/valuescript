@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2a9462e001a85ea7
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:cd67aeb8988357968005c4dd21a2b1ca72e9517dc3502ae42d51093e724fe14a 891
+module clo-2a9462e001a85ea7 clo-2a9462e001a85ea7.wasm sha256:6b3a4fcc4ab7d00b03ab0866682fee86b2d6566bb28c4102cf6c1eb73e586b2d 542 kind=1 cid=clo-2a9462e001a85ea7 capc=0 argc=1 arity=65
+leaf clo-2a9462e001a85ea7 0 "vs.core/num-quot"
+leaf clo-2a9462e001a85ea7 1 "vs.core/num-mod"
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

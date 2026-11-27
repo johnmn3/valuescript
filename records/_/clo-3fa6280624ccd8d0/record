@@ -1,0 +1,12 @@
+vs-record 1
+name clo-3fa6280624ccd8d0
+source vendor/eve/src/eve/array.cljc
+span sha256:f046ac5f02feffdb95b164f7617ca0ceefd7c9397dce3c3c79bd86257bc79953 4500
+module clo-3fa6280624ccd8d0 clo-3fa6280624ccd8d0.wasm sha256:6fe2b22f9e10340176c6e53c8058dd41c088a04c9051d520a46fccef4404c42b 622 kind=1 cid=clo-3fa6280624ccd8d0 capc=1 argc=0 arity=65
+leaf clo-3fa6280624ccd8d0 0 "nth"
+leaf clo-3fa6280624ccd8d0 1 "eve.array/read-element"
+leaf clo-3fa6280624ccd8d0 2 "vs.core/num-inc"
+leaf clo-3fa6280624ccd8d0 3 "clo-e6c0464fb087af2e"
+leaf clo-3fa6280624ccd8d0 4 "cons"
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

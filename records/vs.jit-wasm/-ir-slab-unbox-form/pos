@@ -2,14 +2,13 @@
 vs-pos 1 relative
 b0+11 2 2 11 2 19
 b0+68 2 2 7 2 28 or
-b0+157 2 -1 11 -1 47
+b0+157 2 2 20 2 27
 b0+167 2 2 7 2 28 or
 b0+248 2 2 3 7 10
 b0+253 2 4 9 4 20
 b0+339 2 4 5 7 9
-b0+341 2 -5 7 -5 28 or
-b0+357 2 5 19 5 39 vs.jit-wasm/-ir-slab-box-ref
-b0+583 2 -1 11 -1 47
+b0+341 2 5 19 5 39 vs.jit-wasm/-ir-slab-box-ref
+b0+583 2 5 7 6 74
 b0+585 2 6 17 6 39 vs.jit-wasm/-ir-slab-list?
 b0+914 2 6 13 6 64 or
 b0+1003 2 6 40 6 63 vs.jit-wasm/-ir-node-block?

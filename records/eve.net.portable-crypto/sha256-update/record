@@ -1,0 +1,42 @@
+vs-record 1
+name eve.net.portable-crypto/sha256-update
+source vendor/eve/adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+span sha256:198d8f6f8706ad9c44d46f340808fd52c6eaf5fa3ba56a4d415e8061a6b5aab2 174
+module meta meta.wasm sha256:b1007375c9cc7f5ff5391650d27f4102468cc6b3d5aaa3b0676ba2ed30e6c1fa 932 kind=0
+module fn fn.wasm sha256:c64dfee34146406846d4e6599cb36bdbe2e2c1c8aaef11adad7bdfc9aca276dd 1846 kind=1 arity=66
+leaf meta 0 "eve.net.portable-crypto/sha256-update"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.portable-crypto"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256-update"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the streaming state fed one segment: the digest of a message assembled\x0a   in pieces, without joining the pieces"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01bs"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+leaf fn 0 "\x02:buf"
+leaf fn 1 "get"
+leaf fn 2 "into"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "\x02:h"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "subvec"
+leaf fn 10 "eve.net.sha256/block-words"
+leaf fn 11 "eve.net.sha256/schedule"
+leaf fn 12 "eve.net.sha256/compress"
+leaf fn 13 "\x02:len"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/rt-kvmap-own"
+inline eve.net.sha256/sha256-update
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -4,4 +4,4 @@ source src/java/lang/Double.vs
 span sha256:21a5827ccaf280ae8f893df33e8847afd593643de3dffafd6bfe60134ff77d6f 622
 module clo-bec2c73010215b89 clo-bec2c73010215b89.wasm sha256:35b94ee7e37db943a80eb3b21409d6897edd56fa3dfd9a6611a8e0c0458b78ac 499 kind=1 cid=clo-bec2c73010215b89 capc=0 argc=1 arity=65
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -6,4 +6,4 @@ module clo-d257255d044cb13f clo-d257255d044cb13f.wasm sha256:8032bbe7bacab1f2747
 leaf clo-d257255d044cb13f 0 "char"
 leaf clo-d257255d044cb13f 1 "str"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

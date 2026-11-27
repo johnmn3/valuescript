@@ -1,6 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+9 2 1 26 1 37 vs.wasm.encode/b!
-b0+25 2 -40 35 -40 54 vs.wasm.encode/number-form?
+b0+25 0 0 0 0 0
 b0+26 2 1 38 1 52 vs.wasm.encode/uleb!
 b0+42 0 0 0 0 0

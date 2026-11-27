@@ -2,9 +2,5 @@
 vs-pos 1 relative
 b0+15 2 2 3 2 70
 b0+27 2 2 62 2 69 vs.macros/-vec0
-b0+217 2 -6 35 -1 72 vs.macros/-vec2
-b0+302 2 0 28 0 47 vs.macros/-make-vector
-b0+357 2 -6 35 -1 72 vs.macros/-vec2
-b0+396 2 2 62 2 69 vs.macros/-vec0
 b0+404 2 2 3 2 70
 b0+408 0 0 0 0 0

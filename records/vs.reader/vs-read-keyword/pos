@@ -7,7 +7,7 @@ b0+208 2 3 7 3 39
 b0+298 2 3 3 15 38
 b0+300 2 5 7 5 35
 b0+391 2 4 5 10 40
-b0+392 2 0 39 0 69 vs.reader/vs-read-token
+b0+392 2 6 19 6 41 vs.reader/vs-read-token
 b0+1254 2 6 7 10 39
 b0+1256 2 7 19 7 41 vs.reader/vs-token-slash
 b0+1559 2 6 7 10 39

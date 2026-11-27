@@ -1,8 +1,6 @@
 == fn
 vs-pos 1 relative
 b0+15 2 2 7 2 31 vs.jit.wasm-builder/-wasm-buffer-absent?
-b0+74 2 -3 13 -3 40
-b0+156 2 2 7 2 31 vs.jit.wasm-builder/-wasm-buffer-absent?
 b0+252 2 2 3 8 17
 b0+258 2 4 13 4 33
 b0+330 2 4 5 8 16

@@ -5,4 +5,4 @@ span sha256:592467eed96e492f8a2411f9cbe3f98c5ae3af51593ebd198a806b2804e980b1 55
 module clo-9f713d9a74828a3e clo-9f713d9a74828a3e.wasm sha256:6edd16b8b517c93cdbef35ea4aae821ee9bce6138cbb288f7964c64d54a21aea 452 kind=1 cid=clo-9f713d9a74828a3e capc=0 argc=1 arity=65
 leaf clo-9f713d9a74828a3e 0 "vs.core/num-mul"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -6,4 +6,4 @@ order 1
 module fn fn.wasm sha256:8014e7ad9d77976eb0d7e34ffc62123f02834c465b63914802975111de079289 604 kind=1 arity=68
 leaf fn 0 "eve.deftype.macros/eve-extend-type*"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

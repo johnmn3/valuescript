@@ -17,4 +17,4 @@ leaf clo-bf7f901388acf9b5 10 "eve.deftype-proto.data/*parent-atom*"
 leaf clo-bf7f901388acf9b5 11 "eve.atom/view-deref"
 leaf clo-bf7f901388acf9b5 12 "eve.atom/flat-deref"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

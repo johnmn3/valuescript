@@ -6,4 +6,4 @@ module clo-11022293660bcdfe clo-11022293660bcdfe.wasm sha256:55b69198bfefeac695a
 leaf clo-11022293660bcdfe 0 "valAt"
 leaf clo-11022293660bcdfe 1 "vs.interop/invoke"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -6,4 +6,4 @@ module clo-20e472608c65fb36 clo-20e472608c65fb36.wasm sha256:80e565dfe8d9cfe94b1
 leaf clo-20e472608c65fb36 0 "boolean?"
 leaf clo-20e472608c65fb36 1 "values-equal"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

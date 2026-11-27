@@ -5,4 +5,4 @@ span sha256:74195151ad08f3f4eba8da29b2559b35c67ed4569f1ae9b5ee42ba9f767dfc23 179
 module clo-23f78df7b3bf3080 clo-23f78df7b3bf3080.wasm sha256:f9319bb928100eeb6c9bf3654647a7cd680fd6fe26d53239df2d25c08d755a31 448 kind=1 cid=clo-23f78df7b3bf3080 capc=0 argc=1 arity=65
 leaf clo-23f78df7b3bf3080 0 "vs.core/rt-var-root"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -1,0 +1,27 @@
+vs-record 1
+name eve.net.sha256/compress-block
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:4ffd47ea8e3f7c9930c9e7a6048f99274e8923f4ca26407df4310e55e267f6ec 78
+module meta meta.wasm sha256:fad363ea460b5996b36e3984f8ff4fe53b0307bd3a4c4bffcf0449ea71713f04 813 kind=0
+module fn fn.wasm sha256:d41699636723be355d49371bd149d2eca3a1519a7365f5f8b436f16eabe8ca8e 554 kind=1 arity=66
+leaf meta 0 "eve.net.sha256/compress-block"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compress-block"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01block"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.sha256/block-words"
+leaf fn 1 "eve.net.sha256/schedule"
+leaf fn 2 "eve.net.sha256/compress"
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

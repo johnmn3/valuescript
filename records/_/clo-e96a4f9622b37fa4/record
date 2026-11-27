@@ -4,4 +4,4 @@ source src/java/lang/Object.vs
 span sha256:e897cba7e8d8769797530498def537f1015aeda7e08055e466576444d5d4fdcc 600
 module clo-e96a4f9622b37fa4 clo-e96a4f9622b37fa4.wasm sha256:7a210eaa4fd701cf7f0a8c2b7efe6ef4e3ddc4a23047f78082544cab161f2b85 427 kind=1 cid=clo-e96a4f9622b37fa4 capc=0 argc=1 arity=65
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

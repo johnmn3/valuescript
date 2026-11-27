@@ -1,0 +1,31 @@
+vs-record 1
+name clo-477fcb49db0b1902
+source vendor/eve/src/eve/set.cljc
+span sha256:c08d59c5fd935f05cf556a4e8c4c68ccbb7bcb3a401ad09fe3720e3c31f5fdac 1747
+module clo-477fcb49db0b1902 clo-477fcb49db0b1902.wasm sha256:c20db78140747e647b3e2243e7767005b560e25276e4ba61d85275d8a6cbc9f8 23298 kind=1 cid=clo-477fcb49db0b1902 capc=2 argc=2 arity=68
+leaf clo-477fcb49db0b1902 0 "eve.deftype-proto.alloc/NIL_OFFSET"
+leaf clo-477fcb49db0b1902 1 "lookup-value"
+leaf clo-477fcb49db0b1902 2 "vs.core/num-not-equals"
+leaf clo-477fcb49db0b1902 3 "deref"
+leaf clo-477fcb49db0b1902 4 "conj!"
+leaf clo-477fcb49db0b1902 5 "vreset!"
+leaf clo-477fcb49db0b1902 6 "number?"
+leaf clo-477fcb49db0b1902 7 "vs.core/rt-lng-bits"
+leaf clo-477fcb49db0b1902 8 "vs.core/num-mul"
+leaf clo-477fcb49db0b1902 9 "vs.core/num-add"
+leaf clo-477fcb49db0b1902 10 "mmap/u8"
+leaf clo-477fcb49db0b1902 11 "eve.deftype-proto.alloc/-sio-read-u8"
+leaf clo-477fcb49db0b1902 12 "eve.set/NODE_TYPE_BITMAP"
+leaf clo-477fcb49db0b1902 13 "=="
+leaf clo-477fcb49db0b1902 14 "vs.core/num-bnot"
+leaf clo-477fcb49db0b1902 15 "mmap/load-i32"
+leaf clo-477fcb49db0b1902 16 "mmap/i32"
+leaf clo-477fcb49db0b1902 17 "eve.deftype-proto.alloc/-sio-read-i32"
+leaf clo-477fcb49db0b1902 18 "vs.core/num-sub"
+leaf clo-477fcb49db0b1902 19 "eve.set/NODE_HEADER_SIZE"
+leaf clo-477fcb49db0b1902 20 "vs.core/num-dec"
+leaf clo-477fcb49db0b1902 21 "vs.core/num-ulong"
+leaf clo-477fcb49db0b1902 22 "clo-477fcb49db0b1902"
+leaf clo-477fcb49db0b1902 23 "vs.core/num-inc"
+layout value collection
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

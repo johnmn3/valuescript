@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 3 2 46
 b0+21 0 0 0 0 0
-b0+22 2 -8 9 -8 42 vs.jit-wasm/ir-set-count
+b0+22 2 3 11 3 30 vs.jit-wasm/ir-set-count
 b0+34 0 0 0 0 0
 b0+36 2 4 5 10 26
 b0+47 2 5 13 5 20

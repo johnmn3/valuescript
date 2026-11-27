@@ -6,4 +6,4 @@ order 1000000
 module fn fn.wasm sha256:311c5cc3b601ffa4faad065ca06a6fd0ce4703f6f2a339cc412292f7368bf08b 590 kind=1 arity=66
 leaf fn 0 "java.lang.Float/round-float"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

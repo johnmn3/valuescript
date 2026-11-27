@@ -6,4 +6,4 @@ module clo-64ad43360f818840 clo-64ad43360f818840.wasm sha256:d3f49ce74af95ec7310
 leaf clo-64ad43360f818840 0 "vs.core/rt-kvmap-own"
 leaf clo-64ad43360f818840 1 "first"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

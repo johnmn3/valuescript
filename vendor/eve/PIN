@@ -2,7 +2,7 @@
 # file by file (git blob ids). A file whose bytes differ is a local edit (vendor.py status / contribute).
 lib eve/eve
 repo https://github.com/SeniorCareMarket/eve
-commit 1256010b113978fb719e4051048a53e2c830af09
+commit 44cb2fc969c8432c6c58d99c81b557c10b92bc81
 version 0.9.3.2
 d2a45fad298e186142ee670cc6f378242ee789af LICENSE
 fe9f681755ddc0cac3ecac5730aafe5f5f872a20 NOTICE
@@ -10,7 +10,7 @@ ca559a0b4d07c056d29794b8415793e5b2c82fec adapters/codec/byte-array/src/eve/codec
 d1a54e63bec8edadc7ac6b45ce04591ec90a14e4 adapters/coll/protocols/src/eve/core.clj
 960e8474b8bdf34b6da0724f32c9aa6bee31bf8d adapters/completion/clojure/src/eve/host_completion.cljc
 01ac1edadda78e221ffb4ab3fad5daa7632240d2 adapters/core/vs/src/eve/host.vs
-501a137ba5cad587505efdf78a01f1f42fe2e901 adapters/crypto/portable/src/eve/crypto.cljc
+2237ba4cf76665d77f2d71661bab8931d40600a8 adapters/crypto/portable/src/eve/crypto.cljc
 1cac21044f7e1a374e2ecb819e28c58a58d1aa6b adapters/crypto/portable/src/eve/net/aes.cljc
 35ce44aad40ff25ab7d023d07d11f5aa1a315bd4 adapters/crypto/portable/src/eve/net/bignum.cljc
 fd316c35603da20f148077040eacb962ec4a1bca adapters/crypto/portable/src/eve/net/bigops.cljc
@@ -18,11 +18,11 @@ f8c33ad6cd7b5db1241c310e0ef56cbb3a29814f adapters/crypto/portable/src/eve/net/ed
 815a620134f51f2d4f456ffd434ebe24b6a264eb adapters/crypto/portable/src/eve/net/edwards.cljc
 3ece3f86a06c7d795ad3d839baf02913caa4d979 adapters/crypto/portable/src/eve/net/ell2.cljc
 6a1dd3ebd2873717b22422c3671cb49ca04b2203 adapters/crypto/portable/src/eve/net/gcm.cljc
-dd7cd27988a262ac63d44d2f89da492717d57b47 adapters/crypto/portable/src/eve/net/portable_crypto.cljc
-783ea80067e4318f81c46059f7a048a793fa4bad adapters/crypto/portable/src/eve/net/sha256.cljc
+fc360c9e13d7db98603dea759e5060bdff158a90 adapters/crypto/portable/src/eve/net/portable_crypto.cljc
+e9165fa8e1d8a045e772eff884cc8ab979a9b304 adapters/crypto/portable/src/eve/net/sha256.cljc
 b2ebe9c9c40371be3cc6cbe92ce0bd325f8e124b adapters/crypto/portable/src/eve/net/sha512.cljc
 3df01118e2006d6c8943d379eca89838269e8ca5 adapters/crypto/portable/src/eve/net/xxh3.cljc
-f59bb4f77ce8378a464aa8f2e0de1d8aa6d139a8 adapters/crypto/vs/src/eve/crypto.vs
+691a80ae35528e95d949a639f90ea7719a960b53 adapters/crypto/vs/src/eve/crypto.vs
 ceea4d953ac9a0117e62a3f941e040cfb7af0432 adapters/encoding/vs/src/eve/encoding.vs
 6bd23309f290fc63d5cbfb4e5b1f6dd6a261f760 adapters/flat-io/portable/src/eve/flat_io.cljc
 12b824487b9196bc30ca0e943a60790b70f4f0f9 adapters/flat-io/portable/src/eve_flat_io_lpy.py

@@ -4,4 +4,4 @@ source src/java/lang/Boolean.vs
 span sha256:a16ac0f05ad0963f5c1f8dbf141cc1b350f26899d930a08652ceeae1c5a618df 485
 module clo-3a83a7de1bd9ec37 clo-3a83a7de1bd9ec37.wasm sha256:4a1e3422ef3149d98717024e17078d841889d726ea0175329a91b92dae0d48ea 504 kind=1 cid=clo-3a83a7de1bd9ec37 capc=0 argc=1 arity=65
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

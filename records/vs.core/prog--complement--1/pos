@@ -3,3 +3,10 @@ vs-pos 1 relative
 b0+9 2 2 11 2 92
 b0+15 2 2 3 2 95
 b0+23 0 0 0 0 0
+== clo-19572ac7e37e1a47
+vs-pos 1 relative
+b0+11 2 2 58 2 66
+b0+15 2 2 38 2 78 vs.core/prog-h-hof-apply
+b0+325 2 2 26 2 79
+b0+409 2 2 22 2 91
+b0+421 0 0 0 0 0

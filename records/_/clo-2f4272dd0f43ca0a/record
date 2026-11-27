@@ -10,4 +10,4 @@ leaf clo-2f4272dd0f43ca0a 3 "vs.core/rt-field"
 leaf clo-2f4272dd0f43ca0a 4 "\x02:off"
 leaf clo-2f4272dd0f43ca0a 5 "eve.flat.chunk/lookup-node"
 layout value collection
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

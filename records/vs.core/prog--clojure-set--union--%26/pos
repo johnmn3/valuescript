@@ -2,7 +2,7 @@
 vs-pos 1 relative
 b0+11 2 2 11 2 32 vs.core/prog-h-cset-count
 b0+327 2 2 3 13 27
-b0+329 2 -670 15 -670 33
+b0+329 2 4 7 4 14
 b0+419 2 3 5 13 26 cond
 b0+421 2 4 15 4 34 vs.core/prog--hash-set--0
 b0+429 2 3 5 13 26 cond

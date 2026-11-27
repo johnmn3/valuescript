@@ -6,4 +6,4 @@ module clo-61a424cabb3fed7c clo-61a424cabb3fed7c.wasm sha256:5b3e059a426a32f8454
 leaf clo-61a424cabb3fed7c 0 "ffirst"
 leaf clo-61a424cabb3fed7c 1 "eve.map/make-collision-node!"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

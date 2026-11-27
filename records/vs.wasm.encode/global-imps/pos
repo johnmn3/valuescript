@@ -16,15 +16,15 @@ b0+146 2 4 7 9 11
 b0+148 2 5 16 5 23
 b0+160 2 5 32 5 42
 b0+215 2 5 24 8 70
-b0+217 2 -1 39 -1 51 vs.wasm.encode/item
+b0+217 2 5 45 5 70 vs.wasm.encode/item
 b0+622 2 5 24 8 70
 b0+624 2 6 26 8 69
 b0+626 2 6 42 6 58
 b0+632 2 6 35 7 117 vs.wasm.encode/bcat
 b0+638 2 6 71 6 83 vs.wasm.encode/qual
-b0+652 2 -3 28 -3 55 vs.wasm.encode/fnth
+b0+652 2 6 59 6 84
 b0+656 2 6 35 7 117 vs.wasm.encode/bcat
-b0+662 2 -5 40 -5 59 vs.wasm.encode/od-byte-str
+b0+662 2 6 85 6 103 vs.wasm.encode/od-byte-str
 b0+684 2 6 35 7 117 vs.wasm.encode/bcat
 b0+690 2 7 59 7 74 vs.wasm.encode/global-type
 b0+1225 2 7 55 7 75 vs.wasm.encode/vt

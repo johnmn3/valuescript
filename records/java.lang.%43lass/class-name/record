@@ -7,4 +7,4 @@ module fn fn.wasm sha256:d0237063e0e82abc90e2a1d99c441b52cea66ff1c1942fa3d76a1f6
 leaf fn 0 "\x02:name"
 leaf fn 1 "get"
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f

@@ -1,0 +1,35 @@
+vs-record 1
+name eve.net.sha256/sha256-segments
+source vendor/eve/adapters/crypto/portable/src/eve/net/sha256.cljc
+span sha256:d81c0f2b4fa63159522e37f9c4c2ff2e715640458be06cd580d49e2083d67a7f 202
+module meta meta.wasm sha256:0349f8370534b6bd9cf9befa7d91e2e0e76f8d419e78b90d745f8d4ed5998485 898 kind=0
+module fn fn.wasm sha256:77c1fc0ccbcd736f5280217e7af30d6bb5aeff4a08374db3e696e8bb44597072 665 kind=1 arity=65
+leaf meta 0 "eve.net.sha256/sha256-segments"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "eve.net.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sha256-segments"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the 32-byte digest of segments fed in order \xe2\x80\x94 sha256 of their\x0a   concatenation, without the concatenation"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01segs"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 0 "eve.net.sha256/sha256-update"
+leaf fn 1 "make-fn-value"
+leaf fn 2 "\x02:h"
+leaf fn 3 "eve.net.sha256/H0"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:buf"
+leaf fn 6 "\x02:len"
+leaf fn 7 "vs.core/rt-kvmap-own"
+leaf fn 8 "reduce"
+leaf fn 9 "eve.net.sha256/sha256-final"
+inline eve.net.sha256/sha256-init
+layout value
+minter 08ef6aa8f8cfe3a41baa9573511d17a1026afa273e6029fb6688080173b2cb2f
