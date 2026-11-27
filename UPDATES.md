@@ -559,3 +559,6 @@ Blocked: none.
   executor service is eve.thread's over base's mesh primitives (inverted). Named as the next unit after this lands.
 - Running: `vs-build.vs build` (harvest core.vs, check, link, land, 10 named tests, --jobs 1). Museum harness pushed on
   claude/determined-thompson-4gk3bm `a1c2e5c1f3`.
+
+## UPDATE — 2026-11-27 18:54 ET — perfb — pushed: perfb/mesh-c9 @ 94501c4f3c, landing item posted, named tests 8/10 (the other 2 the tip's own)
+- Next: vs.thread onto vs.base.thread with eve.thread parity (the operator's layering), measured scope first.
