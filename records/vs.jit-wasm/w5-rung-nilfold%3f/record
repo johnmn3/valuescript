@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-rung-nilfold?
 source src/vs/jit_wasm.vs
-span sha256:11c41a2ee7fa269d4cef52e7777aa0ae0228a91903162f835c71200e74cfa1db 748
-module fn fn.wasm sha256:a7a23f31d392ee06323cc4d8abe6ee23b536613a50bef7e06c8750cdab8a9972 1748 kind=1
+span sha256:bb10d4d4f3b9b2d34e24e36b4c41e35fbbc9fe758aa8660addade47486f62c61 1082
+module fn fn.wasm sha256:d274aba6be7f05371dd521baf655670e24a90d263c0b116e4bf859d1bc872955 2189 kind=1
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,10 +13,12 @@ leaf fn 6 "args"
 leaf fn 7 "vs.jit-wasm/ir-get"
 leaf fn 8 "vs.jit-wasm/ir-count"
 leaf fn 9 "vs.jit-wasm/-u5-core-name"
-leaf fn 10 "vs.jit-wasm/w7i-tail-after-slash"
+leaf fn 10 "vs.jit-wasm/uni-callee-name"
 leaf fn 11 "nil?"
 leaf fn 12 "reduced?"
-leaf fn 13 "vs.jit-wasm/w5-rung-mt"
+leaf fn 13 "clojure.core/reduced?"
+leaf fn 14 "clojure.core/nil?"
+leaf fn 15 "vs.jit-wasm/w5-rung-mt"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc

@@ -1,11 +1,14 @@
 vs-record 1
 name vs.core/prog-h-c9-small?
 source src/vs/core.vs
-span sha256:c4ff6119d39a33e3c98aa782116bd8feebb2a60576c0cd3837de44c3ff7e1021 235
-module fn fn.wasm sha256:ae8c11cdbbe8193abd5100758b549f850d594aa4c62896f084dfd2d060a60551 1727 kind=1
+span sha256:79be906800d6fd4b1ae85dffeeb174d5575ccf6853397f403297e982a9a172e6 233
+module fn fn.wasm sha256:25b11b4796ed7b706ab5d26211b5a436790f8e01d87c684c4170c77e260eed19 1608 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nkind"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/num-lt"
+leaf fn 3 "vs.core/prog-h-c9-lim52"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/prog-h-c9-nlim52"
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

@@ -2,22 +2,24 @@ vs-record 1
 name vs.core/prog-h-c9-arith
 source src/vs/core.vs
 span sha256:0ad5bd18c4e52aa5e301bec3faf8ebbf8a1231fcd7ff334952c53c7aad485d92 312
-module fn fn.wasm sha256:aadd08a2542a4dd4f992f0337590defa997a6ea8ccf7f1956b32d17f36f2a9ea 6397 kind=1
+module fn fn.wasm sha256:1e722124e0ac5eb5a98ab49c998e4ae0fc8ddcb35f35f29a2e70cea2fc67e6bf 5868 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-nkind"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-mul"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "fold deopt: rerun the original form"
-leaf fn 8 "vs.core/rt-map0"
-leaf fn 9 "\x02:vs.fold/deopt"
-leaf fn 10 "vs.core/prog-h-fold-deopt-mark"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.core/rt-passoc"
-leaf fn 13 "vs.core/prog--ex-info--2"
-leaf fn 14 "throw-error"
+leaf fn 4 "vs.core/prog-h-c9-lim52"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/prog-h-c9-nlim52"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "fold deopt: rerun the original form"
+leaf fn 11 "vs.core/rt-map0"
+leaf fn 12 "\x02:vs.fold/deopt"
+leaf fn 13 "vs.core/prog-h-fold-deopt-mark"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "vs.core/prog--ex-info--2"
+leaf fn 16 "throw-error"
 inline vs.core/prog-h-c9-small?
 inline vs.core/prog-h-fold-deopt!
 layout value

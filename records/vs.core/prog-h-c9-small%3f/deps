@@ -1,5 +1,7 @@
 =
 vs.core/num-lt
+vs.core/prog-h-c9-lim52
+vs.core/prog-h-c9-nlim52
 vs.core/rt-nkind
 vs.core/rt-num?
 vs.macros/defn-core
