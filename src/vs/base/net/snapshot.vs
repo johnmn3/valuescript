@@ -48,7 +48,9 @@
   "v's 64-byte slot with its page CID and inner offset zeroed: the reference by content"
   [v]
   (let [b (bytes/from-b64 (vs.core/rt-slot-text v))]
-    (bytes/join [(bytes/of-ints (repeat masked 0)) (bytes/slice b masked SLOT-SIZE)])))
+    ;; the tail cut by the kernel in one call (rt-ssub, bytes in this namespace), not bytes/slice's join of one-byte
+    ;; pieces (U1b)
+    (bytes/join [(bytes/of-ints (repeat masked 0)) (vs.core/rt-ssub b masked SLOT-SIZE)])))
 
 (defn ref-slot
   "the 64-byte slot that names a block by its key alone — CID 0, inner offset 0, VERSION 3 @22, FLAGS ACTIVE @24, the
@@ -63,7 +65,7 @@
 (defn slot-sha
   "the SHA-256 hex a slot (a 64-byte string) carries at its SHA offset (32)"
   [slot]
-  (bytes/hex (bytes/slice slot -SHA-OFF (+ -SHA-OFF -SHA-SIZE))))
+  (bytes/hex-at slot -SHA-OFF -SHA-SIZE))
 
 (defn serialize-value
   "the kernel serial form of v, a byte string; throws for a kind the kernel does not serialize"
@@ -102,7 +104,7 @@
     (cond
       (zero? n) nil
       (and (= n SLOT-SIZE) (not (and (= 0xEE (bytes/at s 0)) (= 0xDB (bytes/at s 1)))))
-      (vs.core/rt-slot-value (bytes/to-b64 s))
+      (vs.core/rt-slot-value (binary s))   ; CP30: the slot's 64 bytes as a binary, no base64 hop (U1b)
       (or (< n 3) (not= 0xEE (bytes/at s 0)) (not= 0xDB (bytes/at s 1)))
       (throw (ex-info (str "snapshot: not a serial form (" n " bytes)") {:len n}))
       :else

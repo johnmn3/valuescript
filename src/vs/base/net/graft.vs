@@ -52,7 +52,7 @@
     (when (not= VERSION (bytes/at b 4)) (throw (ex-info (str "graftV3: expected version " VERSION ", got " (bytes/at b 4)) {})))
     (let [nb (bytes/read-u32le b 88) nl (bytes/read-u32le b 92) nr (bytes/read-u32le b 96)
           need (+ PREFIX (* 32 (+ nb nl nr)))
-          sha (fn [o] (bytes/hex (bytes/slice b o (+ o 32))))
+          sha (fn [o] (bytes/hex-at b o 32))   ; read in place, not a slice joined byte by byte (U1b)
           shas (fn [from k] (mapv (fn [i] (sha (+ from (* 32 i)))) (range k)))]
       (when (< n need) (throw (ex-info (str "graftV3: short SHA lists (" n " < " need ")") {:len n :need need})))
       {:version VERSION :flags (bytes/at b 5) :epoch (bytes/read-u32le b 6)

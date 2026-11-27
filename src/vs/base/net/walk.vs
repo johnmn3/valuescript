@@ -62,8 +62,14 @@
 (defn- popcount [x] (loop [x x c 0] (if (zero? x) c (recur (bit-and x (dec x)) (inc c)))))
 (defn popcount* "the set bits of a u32 (a hamt node's bitmaps)" [x] (popcount x))
 (defn- sha-hex [s] (bytes/hex (vs.core/rt-crypto-sha256 s)))
+;; XOR 0xEE flips each nibble with 0xE, so a hex text's XOR-0xEE is a digit-for-digit map, one pass (U1b: this was hex →
+;; bytes → a vector of ints → bytes → hex); either case in, lower-case out
+(def ^:private -XE-DIGIT
+  (let [h "0123456789abcdef" H "0123456789ABCDEF"]
+    (into {} (mapcat (fn [i] [[(.charCodeAt h i) (.charCodeAt h (bit-xor i 14))] [(.charCodeAt H i) (.charCodeAt h (bit-xor i 14))]])
+                     (range 16)))))
 (defn xor-ee "a set root's key: its SHA XOR 0xEE…" [hex-sha]
-  (bytes/hex (bytes/of-ints (map (fn [b] (bit-xor b 0xEE)) (bytes/ints (bytes/unhex hex-sha))))))
+  (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-sha i))) (range (.-length hex-sha)))))
 
 ;; the 16-byte CIDs (hex, as the bytes lie) of the scalars a slot images INLINE, with their payload spans (eve.vs
 ;; _tier2_span): nil, false, true 0 · an INT32 4 · a FLOAT64 and a LONG box 8 · a program DOUBLE (a FLOAT64 box marked
@@ -100,12 +106,12 @@
         n (u32 h 16)]
     (cond
       (= STRING-LEAF (head-hex h))
-      (bytes/join [(bytes/slice h 0 20) (bytes/of-ints [0 0 0 0]) (if (pos? n) (read! (+ off 24) n) "")])
+      (bytes/join [(vs.core/rt-ssub h 0 20) (bytes/of-ints [0 0 0 0]) (if (pos? n) (read! (+ off 24) n) "")])
       (and (= KEYWORD-CID (head-hex h)) (>= n 2) (< n base) (= 58 (bytes/at (read! (+ off 24) 1) 0)))
-      (bytes/join [(bytes/slice h 0 20) (bytes/of-ints [0 0 0 0]) (read! (+ off 24) n)])
+      (bytes/join [(vs.core/rt-ssub h 0 20) (bytes/of-ints [0 0 0 0]) (read! (+ off 24) n)])
       (contains? FLAT-TK tk)
-      (bytes/join [(bytes/slice h 0 4) (bytes/of-ints (repeat 12 0)) (bytes/slice h 16 20)
-                   (if (= tk CHLF) (bytes/slice h 20 24) (bytes/of-ints [0 0 0 0]))
+      (bytes/join [(vs.core/rt-ssub h 0 4) (bytes/of-ints (repeat 12 0)) (vs.core/rt-ssub h 16 20)
+                   (if (= tk CHLF) (vs.core/rt-ssub h 20 24) (bytes/of-ints [0 0 0 0]))
                    (if (pos? n) (read! (+ off 24) n) "")])
       :else nil)))
 

@@ -3034,7 +3034,8 @@ session_route() {
 # macro_image — the image THE SESSION of a compile runs in: a `:redef` link of the tree's records with its .symtab beside
 # it (docs/procedure.md §1.1, the dev image), found without being named:
 #   VS_CLI_SESSION_IMAGE when set (a lane's own link);
-#   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it;
+#   else the one landed beside the pair, <pair dir>/valuescript-dev.wasm, when a landing ships it with its
+#   valuescript-dev.key naming this pair's sha16 and this records tree's id16;
 #   else this box's, <cache>/vs-hosts/dev-image/<the pair's sha16>-<the records tree's git id>/byform.wasm — linked there
 #   ONCE by the tree's own link (toolchain/byform-link, BYFORM_LINK_POLICY=redef: MEASURED 618 s on a 4-core box, said on stderr)
 #   when absent, then found by every later compile on the box.
@@ -3042,10 +3043,13 @@ session_route() {
 macro_image() {
   if [ -n "${VS_CLI_SESSION_IMAGE:-}" ]; then printf '%s\n' "$VS_CLI_SESSION_IMAGE"; return 0; fi
   local d c key rid
-  d="$(dirname "$ARTIFACT")/valuescript-dev.wasm"
-  if [ -f "$d" ] && [ -f "${d%.wasm}.symtab" ]; then printf '%s\n' "$d"; return 0; fi
   key="$(sha256sum < "$ARTIFACT" | cut -c1-16)"
   rid="$(git -C "$VSROOT" rev-parse HEAD:records 2>/dev/null | cut -c1-16)"
+  # the landed image counts only when its sidecar valuescript-dev.key names this pair and records tree (the same key as
+  # the box's cache dir): one a later landing did not refresh would run every session in a stale analyzer
+  d="$(dirname "$ARTIFACT")/valuescript-dev.wasm"
+  if [ -f "$d" ] && [ -f "${d%.wasm}.symtab" ] && [ -f "${d%.wasm}.key" ] \
+     && [ "$(tr -d '[:space:]' < "${d%.wasm}.key")" = "$key-${rid:-norev}" ]; then printf '%s\n' "$d"; return 0; fi
   c="${XDG_CACHE_HOME:-$HOME/.cache}/vs-hosts/dev-image/$key-${rid:-norev}"
   if [ ! -f "$c/byform.wasm" ] || [ ! -f "$c/byform.symtab" ]; then macro_image_link "$c" || return 1; fi
   printf '%s\n' "$c/byform.wasm"

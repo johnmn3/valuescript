@@ -247,7 +247,7 @@
 
 ;; ── the opening and the checker ─────────────────────────────────────────────────────────────────────────────────────
 
-(defn- slice [s from to] (bytes/slice s from to))
+(defn- slice [s from to] (vs.core/rt-ssub s from (min to (bytes/len s))))   ; one kernel cut, not a join of one-byte pieces (U1b)
 
 (defn- slot-image
   "the 32-byte image of the 64-B slot at offset h of the raw block s (eve.vs _ser_slot, §2.6): the image it carries
@@ -270,7 +270,13 @@
                             {:vs.meter.input/check :block-kind})))))
 
 (defn- key-of [s] (bytes/hex (vs.core/rt-crypto-sha256 (block-image s))))
-(defn- xor-ee [hex-key] (bytes/hex (bytes/of-ints (map (fn [b] (bit-xor b 0xEE)) (bytes/ints (bytes/unhex hex-key))))))
+;; XOR 0xEE flips each nibble with 0xE, so a hex text's XOR-0xEE is a digit-for-digit map, one pass (U1b: this was hex →
+;; bytes → a vector of ints → bytes → hex); either case in, lower-case out
+(def ^:private -XE-DIGIT
+  (let [h "0123456789abcdef" H "0123456789ABCDEF"]
+    (into {} (mapcat (fn [i] [[(.charCodeAt h i) (.charCodeAt h (bit-xor i 14))] [(.charCodeAt H i) (.charCodeAt h (bit-xor i 14))]])
+                     (range 16)))))
+(defn- xor-ee [hex-key] (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-key i))) (range (.-length hex-key)))))
 
 (defn- leaf-path
   "the argument vector's path to element i, from its root's count @257, shift @261 and tail length @265: [[slot-offset

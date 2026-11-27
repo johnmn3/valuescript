@@ -46,12 +46,17 @@
            v (if (nil? v) (get o (name k)) v)]
        (if (nil? v) dflt v)))))
 
-(defn- -ints [x]
-  (cond (nil? x) []
-        (bytes/byte-string? x) (mapv (fn [i] (.charCodeAt x i)) (range (.-length x)))   ; .-length: count is the character count
-        :else (vec x)))
+(defn- -bstr
+  "the bytes of x as a byte string, read in place below: a byte string as it is, a binary's bytes (one copy), a vector of
+   0..255 joined once by of-ints, nil as empty. (U1b: this was `(apply str (map byte v))`, a TEXT join — since B1 it
+   drops a leading 0x01 and rewrites a split surrogate pair, so a vector led by 0x01 hashed and adopted the wrong bytes)"
+  [x]
+  (cond (nil? x) ""
+        (binary? x) (vs.core/rt-bin-str x)
+        (bytes/byte-string? x) x
+        :else (bytes/of-ints x)))
 
-(defn- -bytes-str [v] (apply str (map byte v)))
+(defn- -ints [x] (bytes/ints (-bstr x)))
 
 ;; ── SHA-256 ─────────────────────────────────────────────────────────
 
@@ -61,7 +66,7 @@
    vs.net.s3-sign built a vector per byte that a compiled program never frees: a reader faulting a 300-entry map in ran
    the slab out checking 21 blobs (measured on the landing, fetch_on_miss_test.py run 2)"
   [data]
-  (bytes/hex (vs.core/rt-crypto-sha256 (if (bytes/byte-string? data) data (-bytes-str (-ints data))))))
+  (bytes/hex (vs.core/rt-crypto-sha256 (-bstr data))))
 
 (defn sha256Hex [data] (sha256-hex data))
 
@@ -99,7 +104,7 @@
   "adopts `bytes` (a byte string, a block's wire form) under `sha`: the block's offset. The kernel verifies the bytes
    against the key and rebuilds the block; throws naming the code when it cannot"
   [slab sha bytes]
-  (let [off (vs.core/rt-block-adopt! (if (bytes/byte-string? bytes) bytes (-bytes-str (-ints bytes))) sha)]
+  (let [off (vs.core/rt-block-adopt! (-bstr bytes) sha)]
     (when (< off 0)
       (throw (ex-info (str "block " (subs sha 0 (min 16 (count sha))) "… not adopted (" (get -adopt-errors off "?") ")")
                       {:sha sha :code off})))
@@ -157,8 +162,14 @@
 
 ;; ── fetch a blob by SHA ─────────────────────────────────────────────
 
+;; XOR 0xEE flips each nibble with 0xE, so a hex text's XOR-0xEE is a digit-for-digit map, one pass (U1b: this was hex →
+;; bytes → a vector of ints → bytes → hex); either case in, lower-case out
+(def ^:private -XE-DIGIT
+  (let [h "0123456789abcdef" H "0123456789ABCDEF"]
+    (into {} (mapcat (fn [i] [[(.charCodeAt h i) (.charCodeAt h (bit-xor i 14))] [(.charCodeAt H i) (.charCodeAt h (bit-xor i 14))]])
+                     (range 16)))))
 (defn- -xor-ee-hex [hex-sha]
-  (s3/bytesToHex (mapv (fn [b] (bit-xor b 0xEE)) (s3/hexToBytes hex-sha))))
+  (bytes/of-ints (mapv (fn [i] (get -XE-DIGIT (.charCodeAt hex-sha i))) (range (.-length hex-sha)))))
 
 (defn address-ok?
   "THE ADDRESS IS THE CHECK (WIRE.md §7): a blob's bytes hash to its key — or, for a SET root (a map-root image, tag
@@ -262,7 +273,7 @@
    (let [head (-http s3-config (-url s3-config "head" sha) {:method "HEAD"})]
      (if (= 200 (:status head))
        nil
-       (let [base (if (bytes/byte-string? data) data (-bytes-str (-ints data)))
+       (let [base (-bstr data)
              payload (if (-has-gak? ctx) (crypto/crypt-blob ctx base) base)
              url (-url s3-config "write" sha)
              resp (-http s3-config url {:method "PUT" :body (coord/base64-encode payload) :body-as :b64
@@ -296,7 +307,7 @@
                                 (mapv (fn [[k d]]
                                         [(-url-in wu k "write")
                                          {:method "PUT" :body-as :b64 :headers {"Content-Type" "application/octet-stream"}
-                                          :body (coord/base64-encode (if (bytes/byte-string? d) d (-bytes-str (-ints d))))}])
+                                          :body (coord/base64-encode (-bstr d))}])
                                       missing))]
             (doseq [[[k _] r] (map vector missing puts)]
               (when-not (and (>= (:status r) 200) (< (:status r) 300))
@@ -351,9 +362,6 @@
 (defn- -u32le [v] [(bit-and v 255) (bit-and (unsigned-bit-shift-right v 8) 255)
                    (bit-and (unsigned-bit-shift-right v 16) 255) (bit-and (unsigned-bit-shift-right v 24) 255)])
 
-(defn- -read-u32le [b off]
-  (+ (nth b off) (* (nth b (+ off 1)) 256) (* (nth b (+ off 2)) 65536) (* (nth b (+ off 3)) 16777216)))
-
 (defn encode-extcid
   "the 64-byte slot (a vector of 0..255) of {:page-cid <16 bytes> :inner-offset n :flags n :sha <32 bytes | 64 hex>};
    absent fields are zero (VERSION is 3, the kernel's; flags default to ACTIVE: an active slot)"
@@ -371,11 +379,12 @@
         (put -SHA-OFF (if shab shab [])))))
 
 (defn decode-extcid
-  "{:page-cid [16] :inner-offset n :version n :flags n :sha <64 hex>} of a 64-byte slot (a byte string or vector)"
+  "{:page-cid [16] :inner-offset n :version n :flags n :sha <64 hex>} of a 64-byte slot (a byte string, a binary or a
+   vector), read in place"
   [slot]
-  (let [b (-ints slot)]
-    {:page-cid (subvec b 0 -INNER-OFF)
-     :inner-offset (-read-u32le b -INNER-OFF)
-     :version (nth b -VERSION-OFF)
-     :flags (-read-u32le b -FLAGS-OFF)
-     :sha (s3/bytesToHex (subvec b -SHA-OFF (+ -SHA-OFF -SHA-SIZE)))}))
+  (let [s (-bstr slot)]
+    {:page-cid (mapv (fn [i] (bytes/at s i)) (range -INNER-OFF))
+     :inner-offset (bytes/read-u32le s -INNER-OFF)
+     :version (bytes/at s -VERSION-OFF)
+     :flags (bytes/read-u32le s -FLAGS-OFF)
+     :sha (bytes/hex-at s -SHA-OFF -SHA-SIZE)}))
