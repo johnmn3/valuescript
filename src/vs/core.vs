@@ -18860,12 +18860,17 @@
 ;; inside 2^52, so a sum stays below 2^53; for * (b 31) inside 2^26, so a product stays below 2^52. Past them the site
 ;; deopts and reruns the written form — slower, never wrong. (C9's fused slice, analyzer.vs f6-c9-slice-form, checks in
 ;; the program's own 64-bit arithmetic and keeps 2^62 / 2^31.)
+;; THE PROGRAM'S ROWS (perf-B 2026-11-27): the bound is compared, and the checked + / * computed, by the program's own
+;; num-lt / num-add / num-mul — called by name, as core's arity rows do — never by core's own < + *: a Long past i32 is a
+;; FLOAT64 box, and core's < did not order it against the bound (MEASURED, pair 62489c16: the body above answered
+;; (prog-h-c9-small? 1500000000 62) true — an INT32 box — and (prog-h-c9-small? 9000000000 62) false; the same comparison
+;; through num-lt from a program true). The rows are what (< y lim) and (+ a x) mean in a program: exact over Longs
 (defn prog-h-c9-small? [x b]
   (if (rt-num? x)
     (if (= (rt-nkind x) 0)
-      (let [lim (if (= b 31) 67108864 4503599627370496)
-            y (rt-num x)]
-        (if (< y lim) (< (- 0 lim) y) false))
+      (if (num-lt x (if (= b 31) 67108864 4503599627370496))
+        (num-lt (if (= b 31) -67108864 -4503599627370496) x)
+        false)
       false)
     false))
 ;; checked + (b 62) and * (b 31): both operands and the answer inside the bound, else a deopt
@@ -18873,7 +18878,7 @@
   (let [b (if (= code 2) 31 62)]
     (if (prog-h-c9-small? x b)
       (if (prog-h-c9-small? a b)
-        (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+        (let [r (if (= code 2) (num-mul a x) (num-add a x))]
           (if (prog-h-c9-small? r b) r (prog-h-fold-deopt!)))
         (prog-h-fold-deopt!))
       (prog-h-fold-deopt!))))
@@ -18885,7 +18890,7 @@
 (defn prog-h-c9-arith-c [code a x]
   (let [b (if (= code 2) 31 62)]
     (if (if (prog-h-c9-small? x b) (prog-h-c9-small? a b) false)
-      (let [r (if (= code 2) (* (rt-num a) (rt-num x)) (+ (rt-num a) (rt-num x)))]
+      (let [r (if (= code 2) (num-mul a x) (num-add a x))]
         (if (prog-h-c9-small? r b) r :vs.fold/c9-deopt))
       :vs.fold/c9-deopt)))
 (defn prog-h-c9-merge-c [code a p]
