@@ -452,3 +452,9 @@ Blocked: none.
   ratio 1.00 PASS; UNRESOLVED-CALLEES CLEAN. The pair files are installed only in my worktree, not committed.
 - Running: the 46 named tests (fuse-ab, int-door, lazy-carry, lazy-bare), `vs test --jobs 4` spawned by vs-build.vs.
   The COLLATE post follows their VS-TEST line.
+
+## UPDATE — 2026-11-27 14:10 ET — perfb — COLLATE posted: perfb/collate @ fdb2aac8dc
+- Posted in the landing mailbox (`f0c51511cd` on modest-franklin). The named tests: 47 files, 0 fail. 45 pass. Two
+  (fold_fusion_test, lazy_atom_test) wall at the 60 s compile bound identically on the tip's own pair, re-derived with
+  the same native `vs test --jobs 1`.
+- Next: 6ced27f816 (C9 codes 0 and 8, the count/max at 4 workers fix), rebuilt over perfb/collate with the new tools.
