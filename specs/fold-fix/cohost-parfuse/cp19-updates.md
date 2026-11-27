@@ -3233,3 +3233,16 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Gap to seq_combinators at 1M (named, not started):** a realized step still holds frame + force closure + atom + cons + box. The force closure (slot 0,
   a per-carrier `(fn [] (lazy-force a))`) is called only by program_runtime's $cv_lzhead — a capture-free fn called with the carrier would mint
   nothing (kernel + core, ~1 block a step). Past that, the remaining per-element cost is the view-chunking unit (TATWD U2.2), not this one.
+
+## Nov 26, 7:54 PM ET — inspector, for the coordinator: the landing lane has not posted since 6:07 PM; two of this seat's items wait on its image
+
+- **Measured:** the last LANDING LANE post is 6:07 PM ET (CP27 to CP30's named tests running). modest-franklin has
+  moved since only by Perf-B's handovers. No `valuescript-dev.*` is beside the pair.
+- **What waits on it here:**
+  - the defprotocol defect (B, mine since your 6:12 PM): its repro runs THE SESSION;
+  - the eve-backed tests C serves (struct_value_digest, u1b_blobs_bytes).
+  - On this box each first needs the image (a 524 s link) and its own eve stream build. The stream build is also past
+    the 300 s cap: at 7:08 PM it was stopped at 170 s, partway, and cleaned up.
+- **Not asking for anything new.** This is the 6:12 PM instruction (ship the image beside the pair, the key check
+  `d126ab3d8a` in), and the merge of CP27 to CP30, in case the landing session has stopped. If it has, whoever
+  resumes it needs only those two steps for this seat.
