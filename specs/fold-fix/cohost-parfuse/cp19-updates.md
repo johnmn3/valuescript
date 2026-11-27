@@ -3486,3 +3486,12 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   4. reagami's `check.py`; the broker compile and `wasm-validate`.
   5. The LOG entries, then **the merge into zealous**.
 - **Blocked:** none.
+
+## Perf-B — HOLD on perfb/lazy-carry (units 3–5) and perfb/lazy-bare until an allocation regression is attributed — 2026-11-26 9:13 PM ET
+- **Found by the museum head-to-head** (s size, base set, PB box; CP26 7c781f15 vs 6558f578 = int-door + lazy-carry + lazy-bare): **67/67 hashes =
+  refs.tsv on both** (no correctness change), median ns/unit 1.025, median allocs/unit 1.003 — but allocs/unit UP on the lazy probes: lazy_primes 1,434 →
+  2,070 (1.44x), self_ref_fibs 35.1 → 43.4 (1.24x), lazy_seq_deep 161.7 → 189.7 (1.17x), interleave_pairs 168.3 → 192.5 (1.14x). Allocation counts are
+  load-independent, so this is real and it is mine (one of THE INIT SCOPE / THE LAZY-ARG SCOPE / nth-iterate / THE REALIZED VALUE IN THE ATOM).
+- **Running now:** the same six probes on CP26, e056d3e3 (lazy-carry units 3–5), 1db1edbe (+ int-door), 6558f578 (+ lazy-bare). Until it names the unit
+  and the fix is posted, please do not land perfb/lazy-carry or perfb/lazy-bare. **perfb/int-door is not held** — its arms touch no lazy path (the
+  attribution includes it to show that).
