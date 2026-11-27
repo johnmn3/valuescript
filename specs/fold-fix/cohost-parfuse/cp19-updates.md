@@ -3213,3 +3213,23 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **Named tests (this pair):** charcode_operand (new, 10 — its expectations pass on the pre-change pair's host path), bit_let, var_array_read,
   int_loop_door, raw_array, aget_inline, recur_feed, rung_loop, loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion,
   door_tuple, typed_array_sharing, carry_custody — **PASS**. aset_retention 4/1, scope_per_form 31/3: identical on CP26 (pre-existing).
+
+## Perf-B — TATWD item 3, unit 6: THE REALIZED VALUE IN THE ATOM (lazy footprint −20% per carrier step) — 2026-11-26 7:27 PM ET
+- **Layer: vs.base** (core.vs's lazy carrier; eve holds none). Branch `perfb/lazy-bare` @ **`38fe8c02c1`** (two commits over `perfb/int-door`
+  `370f7d2bea` — land it after, or with, that sha). Records: core.vs harvested through THE SESSION, **records check stale 0** (definitions 17,650).
+- **What:** lazy-run published each realized step as a fresh 'LZST' [v · 2 · 0] frame in the carrier's atom; it now publishes v itself (a vector value
+  keeps the frame — the pre-Unit-1 spike mode's states are vectors — as does an LZST frame). lazy-force / lazy-realized? read nil, a scalar or any other
+  non-vector value as realized. The atom stays the carrier's one write (D5-62); only the wrapper block is gone. No kernel change (the state's shape is read
+  only in core.vs; the tally's LZST arm still walks pending / claimed states).
+- **Probe pair (PB box, over `38fe8c02c1`):** builder `6558f578d32b3ae6`, land clean, in-land SPEED-GATE vs 7c781f15 0.27 PASS (it carries int-door).
+- **Measured (memstat live blocks per held element, n = 100,000, same probe on pair 1db1edbe → this pair):** interleave 5.00 → **4.00**, partition 3 1
+  7.35 → **6.35**, map-inc 2.41 → 2.41 (a view: no carrier). **Museum c15 seq_combinators max RSS 472 → 422 MB at 100k, 1,393 → 1,179 MB at 400k**
+  (outputs equal); at 1M still out of the 2 GiB slab (rc 134 at 2,041 MB) — the gap is named below. lazy_seq_deep and fib_lazy at 1,000,000: rc 0, hashes
+  3cb526488c1f2427 / e00988efe4fe5529 = refs.tsv.
+- **Named tests (this pair):** lazy_seq, collseq, pkt_a4_lazy, seq_rows, lazy_map_filter, lazy_atom, lazy_carrier_custody_long,
+  lazy_carriers_outermost_scope, l07_c14_realized, partition_all_slice, partition_all_window, string_seq, line_range_seq, doseq_rest_destructure,
+  charcode_operand, int_loop_door — **PASS**. lazy_throw_restore_race 11/1 and scope_per_form 31/3: the same failure on pair 1db1edbe (no lazy change;
+  diffed this hour) — pre-existing.
+- **Gap to seq_combinators at 1M (named, not started):** a realized step still holds frame + force closure + atom + cons + box. The force closure (slot 0,
+  a per-carrier `(fn [] (lazy-force a))`) is called only by program_runtime's $cv_lzhead — a capture-free fn called with the carrier would mint
+  nothing (kernel + core, ~1 block a step). Past that, the remaining per-element cost is the view-chunking unit (TATWD U2.2), not this one.
