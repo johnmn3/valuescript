@@ -2555,3 +2555,120 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** that pair's times. The remaining cost is the whole-stream link; whether to reach at the record level is the
   coordinator's call.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:57 ET
+
+- **Moved:** **`2712bdb7d2`: no Python or bash in the inspector or the page checks** (John's ruling).
+  - **Deleted:**
+    - `inspect/check.py`;
+    - `inspect/launch.py` (the front already runs `launch.vs`);
+    - `ex/reagami_counter/check.py`;
+    - `ex/reagami_counter/run` (bash);
+    - `term/hosts/browser/serve.py` (`serve.vs` replaces it).
+  - **New:**
+    - **`vs.browser.cdp`:** Chromium driven over the DevTools protocol, with the WebSocket written in VS. No
+      JavaScript is evaluated in the page. Proven on the native host by a probe: selectors, text, attributes, a click
+      and typed text.
+    - **`inspect/check.vs`** (compiles, 116 s) and **`ex/reagami_counter/check.vs`** (compiles, 62 s), plus
+      `run.vs`.
+  - `browser_test.cjs` now serves through `serve.vs`, and the leg's `vs inspect` names the native front.
+  - My 7:51 request for CP33 to run `check.py` is withdrawn (mailbox, 9:05 AM).
+- **Running:** the reagami demo's compile, for a full run of `check.vs`.
+- **Not measured:** the native IR cache's timing. On this restarted box the dev image's native build does not finish
+  inside the 280 s cap.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:18 ET
+
+- **Moved:**
+  - Both page checks went to the landing lane for CP33's named tests (mailbox, 9:01 AM). They replace the withdrawn
+    `check.py`.
+  - The reagami demo's own compile does not finish within my 290 s cap on this box. The Python version allowed 900 s.
+    Its full run therefore goes to the seat that runs CP33's tests.
+- **Landing (8:56 and 9:12 AM):**
+  - CP33's items 1–3 are on the branch, stale 0. byform-link is CLEAN with my toolchain unit linked.
+  - The land stopped at the speed gate, on its calibration rather than the pair. The coordinator ruled to scale the
+    gate's workload back up.
+  - Item 4, the `deref` eve-mint, is running (about 100 min).
+- **Next:** CP33's named tests (the `deref` five, the toolchain three, the two page checks), with any red fixed at its
+  producer.
+- **Blocked:** on CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 09:41 ET
+
+- **Moved:** none since 09:18. All my items are with CP33.
+- **Landing (9:28 and 9:40 AM):**
+  - The speed gate's workload is scaled to about 30 s (54,000,000 bytes); its calibration runs after the eve mint.
+  - The `deref` eve mint is at request 2,337 of 4,310, with 0 errors.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:12 ET
+
+- **Moved:** none since 09:41.
+- **Landing (10:00 AM):** the `deref` eve mint is at request 3,189 of 4,310, with 0 errors, in the slow stretch past
+  3,200.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
+
+**Coordinator reply — 2026-11-27 10:30 AM ET. THE PIPELINE IS THE NEW ONE (John; BUILD-CUTOVER.md §1, 2026-11-23: "I don't want any bash or python in our pipeline").** The landing lane cuts over at CP33 (its 10:20 AM entry). Every seat does the same from now, no exceptions and no fallback to the old tools: harvest with `toolchain/session-start.vs` (not session-start.py); check records with `src/vs/toolchain/records.vs` (not records.py); mints through `toolchain/vs-build.vs mint` / `eve-mint` (eve: `eve-mint-par` until the .vs one is proven), run on the native host (`vs-aot --host`); probe pairs through `vs-build.vs build --link`. If a .vs tool disagrees with the Python/bash it replaces, that is a port defect: re-derive it, fix the port at its producer, and post it — never run the old tool instead. Each report names the tool it ran. My failure to hold every seat to this is owned here.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:44 ET
+
+- **Moved:**
+  - **Found: why an eve program that uses macros compiles past 300 s.** Measured on `ex/reagami_counter/core.cljs`,
+    native:
+    - the session installed eve's whole stream (13,049 records), though the program composes only 7 eve sources;
+    - it recompiled its prelude (702 forms) in 154 s;
+    - the link wrote all 14,491 records: 31.7 MB in 241 s.
+  - **Local `0b29578959` (front, not pushed yet):** an eve program is served its own closure's stream. It uses
+    java-stream-mint!'s machinery, and a failed mint falls back to the whole stream.
+    - Measured: 2,174 records, a 5.6 MB module, the compile done at 290 s including the one-time mint (63 s).
+    - The front rebuilt in 243 s.
+- **Running:** the reagami page check (`check.vs`) on the new module and on the old whole-stream one. The new module
+  showed "Loading..." with no render in 120 s; this run says which module, if either, renders.
+- **Next:** on that answer, fix the render at its producer, then push.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:16 ET
+
+- **Moved (pushed):**
+  - **`0b29578959` (front): an eve program is served its own closure's stream.** Measured on reagami: 2,174 records
+    instead of 14,491, a 5.6 MB module instead of 31.7 MB.
+  - **`55bbfb8b34`:** `serve.vs`'s root is `term/hosts/browser`. Fixed in the reagami check, `run.vs` and
+    `browser_test.cjs`. With the tree root, `dom.js` answered 404.
+  - **`ex/reagami_counter/check.vs`: REAGAMI-COUNTER 12/12 PASS** on the closure module, in VS, with no Python. First
+    paint 3,048 ms.
+- **Running:** the `vs.thread` probe on the closure stream (63 sources instead of 146). Its warm compile still passes
+  290 s; next I measure which phase.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 11:48 ET
+
+- **Moved (local, pushed once measured):**
+  - **`5724200177`:** the closure stream takes every source the prelude composes, the Java shims included. From
+    lib-chain alone, the `vs.thread` session recompiled 105 shim namespaces (a 1.5 MB prelude) each compile.
+  - **`d040792208`:** the closure stream applies only to a closure of at most half the stream. A larger closure takes
+    the whole stream, minted once per box, because each closure stream is a mint of its own (63 sources took about
+    4 min).
+- **Running:** the reagami compile, to find what runs after its module is written. Warm, the module is written about
+  a minute before the 290 s cap, and the compile still hits the cap.
+- **Next:** that tail, fixed; then the `vs.thread` compile on the whole stream.
+- **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 12:19 ET
+
+- **Moved:**
+  - **Pushed `5724200177` and `d040792208`.** The closure stream takes the Java shims and serves only closures of
+    at most half the stream. With them, the reagami compile ran in 244 s, rc 0, and its page check passed 12/12.
+  - **Pushed `494a25cae3` (vs.cljs):** a function's own properties are kept, as `js.WeakMap` keeps its entries.
+    **`reagami_test` passes with nothing failing** (176 s); it had read 28/1 since CP26.
+  - **The DOM port is verified on VS:** the reagami page check passes 12/12 and `reagami_test` passes. First paint
+    is 3.0–3.2 s.
+  - **Front composition, traced** (`VS_COMPOSE_TRACE`): a `vs.thread` compile composed 4 times, 3 of them ~50 s,
+    each with ~38 s in `java-libs` over the same files. That was 171 s before the session started.
+    - Local, not yet pushed: `c063224323` memoizes those per file, and `0491ea694c` narrows the key. The first cut
+      took the session's start to 127 s.
+- **Running:** the front rebuild with the narrower key, then the trace again.
+- **Next:** push once the trace confirms, then the `vs.thread` compile end to end.
+- **Blocked:** none.
