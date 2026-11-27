@@ -1,4 +1,7 @@
++
+<
 =
+form-count
 form-nth
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
@@ -8,6 +11,8 @@ vs.analyzer/f6-c9-inb
 vs.analyzer/f6-c9-rebuild
 vs.analyzer/make-list
 vs.analyzer/make-vector
+vs.analyzer/reader-accum-new
+vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
 vs.macros/defn-core
 vs.macros/or-core

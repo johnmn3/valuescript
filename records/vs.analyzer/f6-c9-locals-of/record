@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/f6-c9-locals-of
+source src/vs/analyzer.vs
+span sha256:cc95adefee8a3de3028b70030c1ca61b6b0cc332b9791235899e2c606a6c0cb5 398
+module fn fn.wasm sha256:a5bfc9f162666bc423d394ac98b1e66bc78fb4a4e8f7cbee68cc24a3be0adf91 1736 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/f6-c9-locals-of"
+inline vs.analyzer/f1-local?
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4

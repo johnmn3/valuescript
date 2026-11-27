@@ -1,4 +1,7 @@
++
+<
 =
+>
 form-count
 form-nth
 nil?
@@ -10,6 +13,7 @@ vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
 vs.analyzer/accumulator-6
+vs.analyzer/f6-c9-locals-of
 vs.analyzer/f6-c9-rebuild
 vs.analyzer/f6-c9-slice-form
 vs.analyzer/f6-c9-walked

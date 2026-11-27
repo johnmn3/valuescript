@@ -1,0 +1,20 @@
+vs-record 1
+name vs.analyzer/f1-fns-capture?
+source src/vs/analyzer.vs
+span sha256:b4fbe1bbad3d65efa2af898a70e3c509342a0261e81df3e2268f515ec63d7568 668
+module fn fn.wasm sha256:db407a09fe6ef0f7d0d89a1c818ec300b01601548bd6b7d7bfb43ffa06e7f25c 949 kind=1
+module clo-d4e0d61b385b7090 clo-d4e0d61b385b7090.wasm sha256:2c63e37a42465f2ea7d2d36644a70e784dc545fe2a8172c29907347c9c1f5512 1137 kind=1 cid=clo-d4e0d61b385b7090 capc=0 argc=1
+module clo-d13b1ac9db74177a clo-d13b1ac9db74177a.wasm sha256:4e481a125844cbcdb92ff5fe4881e492cbacc6d5661d7a34ae6633189e9b0f92 499 kind=1 cid=clo-d13b1ac9db74177a capc=2 argc=1
+leaf fn 0 "clo-d4e0d61b385b7090"
+leaf fn 1 "identity"
+leaf fn 2 "clo-d13b1ac9db74177a"
+leaf fn 3 "form-count"
+leaf fn 4 "js-nth"
+leaf clo-d4e0d61b385b7090 0 "form-count"
+leaf clo-d4e0d61b385b7090 1 "js-nth"
+leaf clo-d4e0d61b385b7090 2 "fn"
+leaf clo-d4e0d61b385b7090 3 "values-equal"
+leaf clo-d4e0d61b385b7090 4 "fn*"
+leaf clo-d13b1ac9db74177a 0 "vs.analyzer/f1-mentions-local?"
+layout value
+minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
