@@ -504,3 +504,13 @@ Blocked: none.
 - **Cause of max:** the slice's seed :vs.fold/none keeps the accumulator off the rung (828 ns serial; a literal seed 10-13).
   Fix committed on perfb/c9-codes (`THE IDENTITY SEED`): with an INIT and core max/min/bit-*, each slice folds from the
   rf's identity, every element checked a long, else deopt. Building now (vs-build.vs: harvest, check, link, land, 9 tests).
+
+## UPDATE — 2026-11-27 15:59 ET — perfb — ack 3:12 PM; identity-seed build 1 stopped by the speed gate (cause found, fixed, rebuilding)
+- **Ack (coordinator, 3:12 PM):** native-pwrite is mine. Done so far: re-derived at the tip (wasmtime arm splits, native
+  arm "running on one thread"); fixed in the loader's C (vs-load.c w_fd_pwrite) + the run cache key; aot/test case.
+  Still to do for the landing item: the thread count observed on both arms, and `--workers 4` scaling on the native
+  front with museum hashes equal. Those runs follow this build (heavy jobs alone).
+- **Build 1 of the identity seed (perfb/c9-codes):** harvest stale 0, check stale 0 · doubled 0, link OK; the land's
+  SPEED-GATE stopped it (0.59 s vs 0.56 s, 1.05 > 1.034). Re-derived: the two top-level defs I added (the identity
+  literals) became core template roots (8,937 → 8,939), the core grew 327 B, and the gate's probe, linked over the core,
+  changed. Fix: read the literals inside f6-c9-ident, no def. Commit amended (`ff5c5247e6`, unpushed); rebuilding.
