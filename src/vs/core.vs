@@ -1654,7 +1654,13 @@
   (loop []
     (let [e (rt-epoch-pin)
           s (rt-atom-peek a)]
-      (if (lazy-bare? s)
+      ;; the realized test inline (no defn call on this path: a call per force allocated a 32-B block — MEASURED, al.vs over
+      ;; 3,000 primes: class-3 allocations 2.63M → 5.21M with lazy-bare? called here): nil and a scalar are realized; a CONS
+      ;; or an LZSQ is realized; an LZST runs the protocol; anything else asks lazy-bare? (a vector is a pre-Unit-1 state)
+      (if (if (nil? s) true (if (quote-not-object? s) true
+                              (let [tk (vs.jit-wasm/ir-type-key s)]
+                                (if (= tk 1414748748) false
+                                  (if (= tk 1397641027) true (if (= tk 1364417100) true (lazy-bare? s)))))))
        (do (lazy-unpin e) s)
        (if (= (vs.jit-wasm/ir-type-key s) 1414748748)
         (let [t (frame-slot-int s 1)]
@@ -1729,9 +1735,11 @@
 (defn lazy-realized? [lz]
   (let [e (rt-epoch-pin)
         s (rt-atom-peek (frame-slot-offset lz 2))
-        r (if (lazy-bare? s)
-            true                                                 ;; THE REALIZED VALUE IN THE ATOM
-            (if (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2) (= (rt-seqat s 1 0) 2)))]
+        r (if (if (nil? s) true (if (quote-not-object? s) true (not (= (vs.jit-wasm/ir-type-key s) 1414748748))))
+            (if (if (nil? s) true (if (quote-not-object? s) true (not (prog--vector?--1 s))))
+              true                                               ;; THE REALIZED VALUE IN THE ATOM
+              (= (rt-seqat s 1 0) 2))                            ;; a pre-Unit-1 vector state
+            (= (frame-slot-int s 1) 2))]
     (lazy-unpin e)
     r))
 
