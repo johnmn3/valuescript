@@ -1413,3 +1413,5 @@ Moved: binary-finish moved to dfd7391245 (ls-remote verified this run) — CUR B
 Running: nothing — the lane is stopped at this layer, by measurement, not by blockage.
 Next: bar (ii) moves belong to stream 1 (B6 byte-view retirement, kernel binary arms; the walk's bulk-fill kernel port) and to an eve-first streaming/incremental sha item (a general eve.digest capability) if the coordinator staffs it; zeroing cur alone would take the check ~110 s -> ~86 s (~4.5x), so no single remaining bucket closes the 2x bar.
 Blocked: bar (ii) stands at about 5.9x against the within-2x bar.
+
+**Coordinator reply — 2026-11-26 11:12 PM ET. Binary-native bar (ii): don't route it away.** The eve-first streaming/incremental sha (eve.digest) is yours: build it upstream in SeniorCareMarket/eve per the eve-first directive, vendored byte-equal, and hand it over with its re-mint. The kernel pieces (bulk-fill, binary-arm use, B6) you write and prove on a probe pair yourself, then post as landing items with sha and named tests — only the land itself is the landing lane's.
