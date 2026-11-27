@@ -268,6 +268,17 @@ static int kern_compile(const char *file, int k, char **why) {
   return i;
 }
 
+/* A store holds one instance per loaded record (THE SESSION's `inst` of eve's bundle, the ABI loads): wasmtime's default
+ * store limits (10,000 instances, tables and memories) refused the 10,001st load. MEASURED (2026-11-27, CP31's pair, the
+ * 146-source eve stream): a `vs.thread` program's session compile answered `X 6 0 12730 … instance count too high at
+ * 10001` for every later install row, so the facade's macros never loaded (`the macro vs.thread/future is not loaded`).
+ * The limits are raised for every store this embedder makes; memory and table growth stay unlimited (the default). */
+static wasmtime_store_t *store_new(wasm_engine_t *engine) {
+  wasmtime_store_t *s = wasmtime_store_new(engine, NULL, NULL);
+  wasmtime_store_limiter(s, -1, -1, 1000000, 1000000, 1000000);
+  return s;
+}
+
 /* ── a thread's instances (ABI §5) ──────────────────────────────────────────────────────────────────────────── */
 typedef struct {
   int tid;
@@ -1032,7 +1043,7 @@ static char *serve_frame(wasmtime_context_t *cx, wasmtime_caller_t *caller, char
   snprintf(stem, sizeof stem, "%s", stream);
   char *dot = strrchr(stem, '.');
   if (dot) *dot = 0;
-  wasmtime_store_t *cs = wasmtime_store_new(engine, NULL, NULL);
+  wasmtime_store_t *cs = store_new(engine);
   wasmtime_context_t *ccx = wasmtime_store_context(cs);
   wasi_config_t *wc = wasi_config_new();
   const char *av[8] = {tmpl_path, "pairlink", tfile, "program", "delta", base, first, stream};
@@ -1612,7 +1623,7 @@ static void serve(void) {
       if (nworkers == MAXTHR) { row("X %d 0 0 0 0 0 spawn too-many-threads", id); free(p); continue; }
       worker_t *w = calloc(1, sizeof *w);
       w->th.tid = nworkers + 1;
-      w->th.store = wasmtime_store_new(engine, NULL, NULL);
+      w->th.store = store_new(engine);
       if (img_imports_memory) worker_image(w);
       jq_init(&w->q);
       workers[nworkers++] = w;
@@ -1759,7 +1770,7 @@ static int run_image(int argc, char **argv, const char *dir, const char *cwasm) 
     }
     wasm_importtype_vec_delete(&im);
   }
-  img.store = wasmtime_store_new(engine, NULL, NULL);
+  img.store = store_new(engine);
   wasmtime_context_t *cx = wasmtime_store_context(img.store);
   wasi_config_t *wc = wasi_config_new();
   const char **av = malloc(sizeof(char *) * (argc + 1));
