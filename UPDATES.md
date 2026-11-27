@@ -366,3 +366,9 @@ Pair 15 (1f7d9f0c, 23c1d758c4 + records): land clean; **9/9 named tests PASS**; 
 Counted steps, n = 100,000 (before = pair 14): **map-indexed 15,080 / 10.3 → 14.0 / 0**; take 33,106 → 9,704 and take-nth 64,351 → 20,614 — **not fused**: re-derived (VS_RUNG=why, compile cache off) — no F1 loop for any take / take-nth site, (take 50) included: f1-site0's purity loop asked f1-step-pure? of n (a value, not a fn). Fix 5ac8c2921b: that slot skips the step-fn purity test (n is bound once, in Clojure's order).
 Running pair 16 (5ac8c2921b + records; analyzer.vs). If green it is handed over as follow-up 3 (take-while, the counted steps, the gate).
 Blocked: none.
+
+## UPDATE — 2026-11-27 08:18 ET — perfb — pair 16 green, HANDED OVER as follow-up 3 (cf7c5b3990): take-while and the counted steps fused, ~700–2,000x
+Moved (ls-remote verified): landing mailbox @ 48fc865bb3 — **perfb/fuse-ab @ cf7c5b3990** (pair b29ad2b2; land clean; SPEED-GATE 0.55 s vs CP26 5.87 s, 0.09; 9/9 named tests; museum 11/11 refs, every row's allocs = CP26's but map_filter_sum 8.46 → 0.00). The landing lane's CP32 (merged into zealous f5ecffd973) carries fuse-ab through 16bf3754a4; this follow-up arrived after CP33's freeze, so it rides the next CP.
+n = 100,000, ns / allocs an element, before → pair 16: **->> take-while 32,062 / 30.8 → 15.6 / 0.0003; x>> take-while 13,414 → 15.8; transduce take-while 8,407 → 14.7; ->> take 33,106 / 31.2 → 15.9; x>> take 10,940 → 15.1; take-nth 3 64,351 / 54.1 → 42.7 (per output, ≈14 per input); map-indexed 15,080 / 10.3 → 15.4.** Parfuse holds (4 workers s1 8.2–8.4 vs 14.4–18.3 serial).
+Next (picking by scoreboard): the museum rows F1 still cannot claim — keep_mapcat_remove (mapcat, dedupe), transduce_xf (a def'd xf, distinct), partition_window (partition-all) — and the named parameter-under-C9 gap.
+Blocked: none.
