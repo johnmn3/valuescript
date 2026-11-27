@@ -7,6 +7,7 @@ form-nth
 form-vector?
 nil?
 not
+vs.analyzer/f1-mapcat-ok?
 vs.analyzer/f1-new-kind?
 vs.analyzer/f1-plain-source?
 vs.analyzer/f1-site0

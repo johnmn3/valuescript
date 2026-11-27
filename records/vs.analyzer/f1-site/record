@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/f1-site
 source src/vs/analyzer.vs
-span sha256:8fc4834790e7575dcfddbeaa53faee03a29c161065755800d9ba129b39282423 506
-module fn fn.wasm sha256:6b34fb570991566532906d3a0b86c39fb276e7624ca15fd5a860177821021266 2767 kind=1
+span sha256:f2316fd7e15be3702c4d3c3768d166aab2d095765076fa8d9ef54bc7bc59828d 742
+module fn fn.wasm sha256:ff8410c7e50c0d5e1c05058afd74cb3d5c8200789ee1ce02e94b33d869e75688 3475 kind=1
 leaf fn 0 "vs.analyzer/f1-site0"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
@@ -13,9 +13,11 @@ leaf fn 6 "take-while"
 leaf fn 7 "take"
 leaf fn 8 "take-nth"
 leaf fn 9 "map-indexed"
-leaf fn 10 "range"
-leaf fn 11 "vs.analyzer/f1-core-head?"
-leaf fn 12 "vec"
+leaf fn 10 "mapcat"
+leaf fn 11 "range"
+leaf fn 12 "vs.analyzer/f1-core-head?"
+leaf fn 13 "vec"
+leaf fn 14 "vs.analyzer/f1-mapcat-ok?"
 inline vs.analyzer/f1-new-kind?
 inline vs.analyzer/f1-plain-source?
 layout value

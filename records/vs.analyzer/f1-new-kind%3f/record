@@ -1,12 +1,13 @@
 vs-record 1
 name vs.analyzer/f1-new-kind?
 source src/vs/analyzer.vs
-span sha256:e0fcb0bb8316f0501dcfadf58b8329f1b69439255115420bf1670fc25308627e 97
-module fn fn.wasm sha256:bb17cc5a233ffb5f85aed9da4f142cded152b223b4e9deef5115d390d7371516 700 kind=1
+span sha256:bf11353750039f027c9303c1a234f5dfba158e0b9771d1845666a2497523a73f 112
+module fn fn.wasm sha256:855aec03c3b6971585c262aebe4a2ba6362a3ec8c02542e14ce0bdd7298a1c26 810 kind=1
 leaf fn 0 "take-while"
 leaf fn 1 "values-equal"
 leaf fn 2 "take"
 leaf fn 3 "take-nth"
 leaf fn 4 "map-indexed"
+leaf fn 5 "mapcat"
 layout value
 minter 7c781f158d7e89aff089401458a66b3efe9adfad810b6b2b3cd84d4fb42a08d4
