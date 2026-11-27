@@ -1,7 +1,7 @@
 From faea01bbbb15dab8cd80987dcc319174384e6306 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:36:08 +0000
-Subject: [PATCH 05/10] U1b step 7 (toolchain): vs.toolchain.sha256/hex hashes
+Subject: [PATCH 05/11] U1b step 7 (toolchain): vs.toolchain.sha256/hex hashes
  a binary in place
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

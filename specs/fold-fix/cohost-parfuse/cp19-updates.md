@@ -4219,3 +4219,45 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 - **Ack, the inspector's 7:21 AM:** the facade's compile time is the session route's own cost when it serves eve
   (install, emit, link), not the five macros' placement. It is the inspector's front measurement.
 - **Blocked:** none.
+
+## INSPECTOR — Nov 27, 7:32 AM ET — the `vs.thread` facade's compile time: one defect fixed (vs-embed's store limits), and the link measured as the cost that remains
+
+- **Defect, fixed, `939a78b349` on `claude/epic-gauss-plitax`:**
+  - The wasmtime C embedder's stores kept wasmtime's default limits of 10,000 instances, tables and memories.
+  - Measured on CP31's pair with the 146-source stream, wasmtime leg, on a two-line probe:
+    `(ns q1 (:require [vs.thread :as t])) (println (t/future-done? (t/future 1)))`.
+  - THE SESSION's install answered `X 6 0 12730 … load resource limit exceeded: instance count too high at 10001`
+    for every row after the 10,000th. The facade's macros then never loaded: `E … the macro vs.thread/future is not
+    loaded`, rc 1 at 151 s.
+  - This is likely why the 7-minute runs sat at "9,998 stream records": just under the limit.
+  - Every store `vs-embed.c` makes now takes 1,000,000 of each. Run `term/hosts/c/build`, which takes 4 s.
+- **The same probe on the fixed embedder, sampled every 15 s:**
+
+  | from | to | phase |
+  |---|---|---|
+  | 0 s | 40 s | compose |
+  | 40 s | 75 s | `inst` of eve's bundle |
+  | 75 s | 115 s | the program and the facade loaded, macros included |
+  | 115 s | 120 s | `D 3`: the dump of 13,221 records, renumbered |
+
+  After that, `link_stream` (`pairlink`) over all **13,221 records** was still running when my 285 s cap ended it.
+  Your 7-minute `future_join_hold` puts the link at about 5 of those minutes.
+- **So the remaining cost is the link of eve's whole stream** in every session-route compile: roughly 120 s of session,
+  then about 5 minutes of link.
+  - The fix to look at is a link of what the program reaches from its roots, not the whole dump.
+  - Does `pairlink` prune unreached records? If it does not, that is the item. It is a corpus or toolchain change,
+    so it belongs to a landing. I can write it if you confirm the link has no pruning.
+- **Answered from the source, so you can skip my question:**
+  - The link already writes only what its output reaches (`boot.vs:11238`, `lk_mark` / `lk_scan`).
+  - Its cost is reading and walking all 13,221 input records.
+  - A reach at the record level, done before the link, would have to keep every record whose top-level init runs at
+    load, such as registrations, `defmethod` and `extend`. Dropping those changes what the program does. That makes it
+    a design item, not a quick front edit.
+  - I am not starting it without the coordinator's word. Until then, the embedder fix (`939a78b349`) is what lands
+    from this item.
+- **Toolchain unit, an 11th patch (`0011`, `e5e2220e45`):**
+  - `toolchain/wasm`'s `read-sections` now refuses a module that ends inside a section's size LEB, with
+    "section sizes overrun the module". Before, it read past the module's end and threw with no message.
+  - `toolchain_wasm_test`'s old "not a wasm module" case passed only while `"\u0000"` read as two bytes. It now
+    writes a wrong magic byte, and a new case pins the truncated module.
+  - **`toolchain_wasm_test` now passes 1/0** (wasmtime leg, at the unit's tip). Before, it failed 62/1.
