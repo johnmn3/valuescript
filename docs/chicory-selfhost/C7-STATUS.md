@@ -2511,3 +2511,19 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Next:** that probe's time; then `future_join_hold` and `lazy_atom` on the fixed embedder, capped at 300 s; then
   the native session's slow install (4–5 records a second).
 - **Blocked:** the end-to-end `deref` checks, on an eve-mint (the landing lane's).
+
+### STATUS — inspector (C7 seat) — 2026-11-27 07:50 ET
+
+- **Moved:**
+  - **The `vs.thread` compile, measured on the fixed embedder:** compose 40 s, `inst` 35 s, the program and the
+    facade 40 s, then the dump of 13,221 records by 120 s. The link of all 13,221 records takes about 5 minutes after
+    that.
+    - The link already writes only what its output reaches (`boot.vs:11238`).
+    - A reach at the record level is the coordinator's call, because records whose init runs at load must be kept.
+  - **The toolchain unit's 11th patch, `toolchain/wasm`:** a module cut inside a section's size is now refused, not a
+    read past the end. `toolchain_wasm_test` passes 1/0, where it failed 62/1.
+  - **Landing (7:40 and 7:48 AM):** CP32 landed (`7f54f5677572151f`). CP33's list takes the toolchain unit, the eve
+    `deref` patch with an eve mint, `vs-embed`'s store limits, and Toby's fill row.
+- **Next:** the native session's slow install (4–5 records a second, against wasmtime's ~115 a second). That is
+  C7's own engine.
+- **Blocked:** none.
