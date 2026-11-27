@@ -1,7 +1,10 @@
 (ns vs.toolchain.wasm
   "vs.toolchain.wasm — the wasm binary reader of the ported toolchain (vs/toolchain/README.md).
 
-   A module is read from its bytes as a string (`slurp` is byte-exact; `.charCodeAt` reads one byte). `parse`
+   A module is its bytes: a binary (the core's value, `slurp-bytes`), or a byte string still reaching here (`slurp`,
+   wasi/path-read). `parse` and `parse-code` take either and read ONE string view of a binary (`view`: the core has no
+   binary sub-range row yet, so a reader that cuts many fields reads one view in place, as vs.base.wire's decode does);
+   `.charCodeAt` reads one byte of it, and the map's :bytes is that view. `parse`
    locates every section and reads the ones the toolchain decides from: types, imports (every kind), functions,
    globals, exports, start, elements, code bodies, custom sections by name (the LAST of a name wins). One instruction
    decoder, `instr-end`, carries exactly what THE LINK carries (MVP, sign extension, bulk memory, reference types,
@@ -58,6 +61,12 @@
         (recur v (conj out (+ c 128)))))))
 
 (defn refuse "throws the ex-info that names a defect" [msg data] (throw (ex-info msg data)))
+
+(defn view
+  "module bytes b as the string the reader reads in place: a binary's one view (rt-bin-str, one copy: no binary
+   sub-range row yet), a byte string as it is"
+  [b]
+  (if (binary? b) (vs.core/rt-bin-str b) b))
 
 (defn- limits-end [s p]
   (let [fl (.charCodeAt s p) q (leb-end s (+ p 1))]
@@ -307,38 +316,39 @@
     []))
 
 (defn parse
-  "the module in the bytes s -> a map: :bytes · :sections [[id start end header]] in file order · :customs {name
-   [payload-start end section-index]} (the LAST section of a name) · :imports (maps: :module and :name byte ranges,
-   :kind, the kind's fields) · :nimp (function imports) · :ndef (defined functions) · :start (or nil) · :elem-funcs ·
-   :global-funcs; the per-function and per-entry tables are read through the accessors below. Refuses (ex-info)
-   bytes that are not a module"
-  [s]
-  (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
-  (let [secs (read-sections s)
-        m {:bytes s :sections secs}
-        imports (read-imports s (section m 2))
-        nimp (count (filter (fn [x] (= 0 (:kind x))) imports))
-        ndef (vec-count s (section m 3))
-        nbodies (vec-count s (section m 10))
-        ntypes (vec-count s (section m 1))
-        nexports (vec-count s (section m 7))
-        nglobals (vec-count s (section m 6))
-        [globals global-funcs] (read-globals s (section m 6) nglobals)
-        st (section m 8)]
-    (when (not= nbodies ndef)
-      (refuse (str nbodies " bodies for " ndef " functions") {}))
-    (assoc m
-           :customs (read-customs s secs)
-           :ntypes ntypes :types (read-types s (section m 1) ntypes)
-           :imports imports
-           :nimp nimp :ndef ndef
-           :ftypes (read-ftypes s imports (section m 3) nimp ndef)
-           :nexports nexports :exports (read-exports s (section m 7) nexports)
-           :start (if st (uleb s (first st)) nil)
-           :bodies (read-bodies s (section m 10) ndef)
-           :nglobals nglobals :globals globals
-           :elem-funcs (read-elem-funcs s (section m 9))
-           :global-funcs global-funcs)))
+  "the module in the bytes b (a binary or a byte string: `view`) -> a map: :bytes (the view) · :sections [[id start
+   end header]] in file order · :customs {name [payload-start end section-index]} (the LAST section of a name) ·
+   :imports (maps: :module and :name byte ranges, :kind, the kind's fields) · :nimp (function imports) · :ndef (defined
+   functions) · :start (or nil) · :elem-funcs · :global-funcs; the per-function and per-entry tables are read through
+   the accessors below. Refuses (ex-info) bytes that are not a module"
+  [b]
+  (let [s (view b)]
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+    (let [secs (read-sections s)
+          m {:bytes s :sections secs}
+          imports (read-imports s (section m 2))
+          nimp (count (filter (fn [x] (= 0 (:kind x))) imports))
+          ndef (vec-count s (section m 3))
+          nbodies (vec-count s (section m 10))
+          ntypes (vec-count s (section m 1))
+          nexports (vec-count s (section m 7))
+          nglobals (vec-count s (section m 6))
+          [globals global-funcs] (read-globals s (section m 6) nglobals)
+          st (section m 8)]
+      (when (not= nbodies ndef)
+        (refuse (str nbodies " bodies for " ndef " functions") {}))
+      (assoc m
+             :customs (read-customs s secs)
+             :ntypes ntypes :types (read-types s (section m 1) ntypes)
+             :imports imports
+             :nimp nimp :ndef ndef
+             :ftypes (read-ftypes s imports (section m 3) nimp ndef)
+             :nexports nexports :exports (read-exports s (section m 7) nexports)
+             :start (if st (uleb s (first st)) nil)
+             :bodies (read-bodies s (section m 10) ndef)
+             :nglobals nglobals :globals globals
+             :elem-funcs (read-elem-funcs s (section m 9))
+             :global-funcs global-funcs))))
 
 (defn- func-import-count
   "the function imports of import section sec, counted by reading its entries in place — no map, vector or string an
@@ -369,20 +379,22 @@
   "parse's part for a tool that reads code only (toolchain/attach-sourcemap.vs, after every link): :bytes :sections
    :customs :nimp :ndef :bodies — func-count, body, body-start, body-end, code-start and section answer on it as on
    parse's map; the imports (counted, never read into maps: func-import-count), types, function types, exports, globals
-   and element segments are not read. Refuses what parse refuses of those it reads"
-  [s]
-  (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
-  (let [secs (read-sections s)
-        m {:bytes s :sections secs}
-        nimp (func-import-count s (section m 2))
-        ndef (vec-count s (section m 3))]
-    (when (not= (vec-count s (section m 10)) ndef)
-      (refuse (str (vec-count s (section m 10)) " bodies for " ndef " functions") {}))
-    (assoc m
-           :customs (read-customs s secs)
-           :nimp nimp
-           :ndef ndef
-           :bodies (read-bodies s (section m 10) ndef))))
+   and element segments are not read. Takes a binary or a byte string (`view`). Refuses what parse refuses of those it
+   reads"
+  [b]
+  (let [s (view b)]
+    (when-not (magic? s) (refuse "not a wasm module" {:bytes (count s)}))
+    (let [secs (read-sections s)
+          m {:bytes s :sections secs}
+          nimp (func-import-count s (section m 2))
+          ndef (vec-count s (section m 3))]
+      (when (not= (vec-count s (section m 10)) ndef)
+        (refuse (str (vec-count s (section m 10)) " bodies for " ndef " functions") {}))
+      (assoc m
+             :customs (read-customs s secs)
+             :nimp nimp
+             :ndef ndef
+             :bodies (read-bodies s (section m 10) ndef)))))
 
 ;; ── accessors ───────────────────────────────────────────────────────────────────────────────────────────
 
