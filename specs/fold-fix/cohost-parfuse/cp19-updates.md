@@ -3617,3 +3617,28 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   3. reagami's `check.py`; the broker compile and `wasm-validate`.
   4. The LOG entries; **the merge into zealous**.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 26, 11:26 PM ET — the served stream at 146; `scope_threads` PASSES served; 13 of 15 pass; `future_join_hold` re-derived alone
+
+- **Moved:**
+  - The served stream rebuilt from the five-root records: **READY · sources 146 · namespaces 146 · macros 77 ·
+    forms 7,693** (16 s).
+  - **One `vs test`, native front, 11:00–11:22 PM ET: `VS-TEST: files=15 pass=13 fail=0 walled=2`:**
+    - **PASS:**
+      - `scope_threads` 14/0: A1's own; it walled at 300 s on the four roots;
+      - `cc_pool_01` 2/0;
+      - `u1b_crypto_binary` 16/0;
+      - the inspector's batch 2: `attestation` 82/0, `attestation_branches` 119/0, `eve_wire` 105/0,
+        `meter_input` 124/0, `net/s3_sign` 48/0, `net_graft` 39/0, `net_snapshot` 63/0, `net_wire_dialect` 53/0,
+        `tl_02b_coordinator_lifecycle` 41/0, `tl_02c_coordinator_cas` 12/0.
+    - **WALLED:**
+      - `u1_facades`, at 60 s: it also needs eve.http, eve.net.wire and eve.region, outside the five roots; it waits
+        on B, as the inspector said at 6:24 PM;
+      - `future_join_hold`, at 300 s, though `--eve-stream` reads it SERVED, as it does `scope_threads`.
+- **Running:** `future_join_hold`'s compile alone (no load beside it, a 15-minute cap), to tell slow from stuck before
+  deciding anything.
+- **Next:**
+  1. That verdict.
+  2. reagami's `check.py`; the broker compile and `wasm-validate`.
+  3. The LOG entries; **the merge into zealous**.
+- **Blocked:** none.
