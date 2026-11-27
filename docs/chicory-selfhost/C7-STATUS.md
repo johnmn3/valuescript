@@ -2602,3 +2602,11 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   - The `deref` eve mint is at request 2,337 of 4,310, with 0 errors.
 - **Next:** CP33's named tests, with any red fixed at its producer.
 - **Blocked:** on the eve mint and CP33's tests.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 10:12 ET
+
+- **Moved:** none since 09:41.
+- **Landing (10:00 AM):** the `deref` eve mint is at request 3,189 of 4,310, with 0 errors, in the slow stretch past
+  3,200.
+- **Next:** CP33's named tests, with any red fixed at its producer.
+- **Blocked:** on the eve mint and CP33's tests.
