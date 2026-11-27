@@ -17,13 +17,13 @@ b0+271 2 4 30 5 88 vs.macros/-acc-push
 b0+281 2 4 19 6 68 vs.macros/-acc-into
 b0+283 2 6 30 6 67
 b0+297 2 4 19 6 68 vs.macros/-acc-into
-b0+472 2 4 7 6 69 vs.macros/-make-list
-b0+845 2 3 5 8 70
-b0+846 2 7 37 7 51
-b0+856 2 7 30 7 52 vs.macros/-acc1
-b0+868 2 7 19 8 68 vs.macros/-acc-into
-b0+870 2 8 30 8 67
-b0+884 2 7 19 8 68 vs.macros/-acc-into
-b0+1059 2 7 7 8 69 vs.macros/-make-list
-b0+1432 2 3 5 8 70
-b0+1433 0 0 0 0 0
+b0+496 2 4 7 6 69 vs.macros/-make-list
+b0+893 2 3 5 8 70
+b0+894 2 7 37 7 51
+b0+904 2 7 30 7 52 vs.macros/-acc1
+b0+916 2 7 19 8 68 vs.macros/-acc-into
+b0+918 2 8 30 8 67
+b0+932 2 7 19 8 68 vs.macros/-acc-into
+b0+1131 2 7 7 8 69 vs.macros/-make-list
+b0+1528 2 3 5 8 70
+b0+1529 0 0 0 0 0

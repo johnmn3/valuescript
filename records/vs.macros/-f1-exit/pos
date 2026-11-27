@@ -1,0 +1,17 @@
+== fn
+vs-pos 1 relative
+b0+23 2 2 12 2 25 vs.macros/-f1-flag
+b0+81 2 2 3 3 111
+b0+83 2 3 5 3 110
+b0+167 2 3 20 3 31 vs.macros/-sym
+b0+177 2 3 12 3 105 vs.macros/-list4
+b0+179 2 3 40 3 50 vs.macros/-sym
+b0+189 2 3 32 3 56 vs.macros/-list3
+b0+612 2 3 12 3 105 vs.macros/-list4
+b0+614 2 3 83 3 95
+b0+624 2 3 76 3 98
+b0+632 2 3 69 3 99 vs.macros/-acc1
+b0+644 2 3 57 3 100 vs.macros/-make-list
+b0+1041 2 3 12 3 105 vs.macros/-list4
+b0+1468 2 3 5 3 110
+b0+1472 0 0 0 0 0

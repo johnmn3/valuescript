@@ -1,21 +1,25 @@
 vs-record 1
 name vs.macros/-f1-bindings
 source src/vs/macros.vs
-span sha256:db598931b260af007b16a2dd6bfd7248225603cf7d271e92c1fd7f11cb4abdcf 645
-module fn fn.wasm sha256:6540edb6e430f5d4a142573c84e67efea40f90a8f27dc216d7a4167c68326814 2362 kind=1
+span sha256:8f1cf6a1c09eadce61594bb186262b1837c74ca2e3c60025587060c6137971df 776
+module fn fn.wasm sha256:ea28ef7cab65e7c4817ee418fe7b80792d6d16b7023c91a29363703bdb2ee497 2501 kind=1
+module clo-109b347aa4477c33 clo-109b347aa4477c33.wasm sha256:6ebbc3e6959b753bbdb0391934749e409d2aab91808be2ef4e0dc0a753c1b0f2 490 kind=1 cid=clo-109b347aa4477c33 capc=2 argc=1
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "transduce"
-leaf fn 2 "vs.macros/-strict-eq"
-leaf fn 3 "vs.kernel-collections/reader_accum_new"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.form-runtime/isVector"
-leaf fn 6 "vs.kernel-collections/reader_accum_push"
-leaf fn 7 "vs.form-runtime/isList"
-leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 1 "clo-109b347aa4477c33"
+leaf fn 2 "transduce"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.kernel-collections/reader_accum_new"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf clo-109b347aa4477c33 0 "number?"
+leaf clo-109b347aa4477c33 1 "vs.kernel-collections/reader_accum_push"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-f1-put
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

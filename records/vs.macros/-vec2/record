@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/-vec2
 source src/vs/macros.vs
 span sha256:52b5b3209cf412c7837804d9f8165641c95de0192a6b3b7a54fc8813a1f2f0ec 46
-module fn fn.wasm sha256:cb5ef952621dbb4cd2a56e196a73ce36acacd8cc6a835fdde8aa624a1976b3d9 961 kind=1
+module fn fn.wasm sha256:43ad91e10d4416c762b985090be579ffc782911a3cbad4021d578c245a5813db 985 kind=1
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -13,4 +13,4 @@ leaf fn 6 "vs.form-runtime/makeVector"
 inline vs.macros/-acc2
 inline vs.macros/-make-vector
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

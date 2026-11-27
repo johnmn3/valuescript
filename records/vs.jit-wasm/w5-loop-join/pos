@@ -3,18 +3,18 @@ vs-pos 1 relative
 b0+19 2 2 12 2 25 vs.jit-wasm/nbinds
 b0+247 2 2 3 9 13
 b0+249 2 3 5 9 12
-b0+254 2 3 18 3 27 vs.jit-wasm/-vempty
-b0+717 2 3 5 9 12
-b0+738 2 4 11 4 19
-b0+744 2 4 7 9 11
-b0+746 2 7 16 7 23
-b0+758 2 7 34 8 95
-b0+760 2 7 54 7 75 vs.jit-wasm/ir-bind-slot
-b0+816 2 8 62 8 77 vs.jit-wasm/-vnth
-b0+1743 2 8 78 8 93 vs.jit-wasm/-vnth
-b0+2670 2 8 48 8 94
-b0+2674 2 7 34 8 95
-b0+2678 2 7 24 8 96 vs.jit-wasm/-vconj
-b0+3592 2 4 7 9 11
-b0+3626 2 3 5 9 12
-b0+3627 0 0 0 0 0
+b0+262 2 3 18 3 27 vs.jit-wasm/-vempty
+b0+725 2 3 5 9 12
+b0+762 2 4 11 4 19
+b0+768 2 4 7 9 11
+b0+770 2 7 16 7 23
+b0+782 2 7 34 8 95
+b0+784 2 7 54 7 75 vs.jit-wasm/ir-bind-slot
+b0+840 2 8 62 8 77 vs.jit-wasm/-vnth
+b0+1767 2 8 78 8 93 vs.jit-wasm/-vnth
+b0+2694 2 8 48 8 94
+b0+2698 2 7 34 8 95
+b0+2702 2 7 24 8 96 vs.jit-wasm/-vconj
+b0+3616 2 4 7 9 11
+b0+3650 2 3 5 9 12
+b0+3651 0 0 0 0 0

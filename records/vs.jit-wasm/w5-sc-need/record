@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-sc-need
 source src/vs/jit_wasm.vs
 span sha256:730dc8b858bbbb26feda087113ba189b22cb0d4ba148cb9fff9c46ba6d0d511a 860
-module fn fn.wasm sha256:c3f3960088899a6e7f76df222c591e65403890c327f5e7d7975305e696e35034 2834 kind=1
+module fn fn.wasm sha256:f3aff82a7a02b83fe76565eb8db8ee26c43d5c7cd782173b03e21eb7ae07c385 2858 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -18,4 +18,4 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-lazy-arg-call?
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

@@ -1,0 +1,18 @@
+vs-record 1
+name vs.analyzer/f1-xthread-form?
+source src/vs/analyzer.vs
+span sha256:9af21ce66f325059c30c894c676cd49a757ee7f33e91866631104ec8199a9ad8 831
+module fn fn.wasm sha256:405c392aa1b2c645dc9abfa32d7c34b2614176aa6da164f36be304bc5419b3c7 3131 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "greater-than"
+leaf fn 2 "js-nth"
+leaf fn 3 "x>>"
+leaf fn 4 "values-equal"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 6 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 7 "injest.core/x>>"
+leaf fn 8 "injest.path/x>>"
+leaf fn 9 "vs.analyzer/mx-macro-for-head"
+inline vs.analyzer/f1-local?
+layout value
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

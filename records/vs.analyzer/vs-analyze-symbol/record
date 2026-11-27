@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/vs-analyze-symbol
 source src/vs/analyzer.vs
 span sha256:63bc74a620d3bf7a4e37edc9e844cf02cd0fb9bb334e6e0b617ef1688c7e38e7 12545
-module fn fn.wasm sha256:6f158a529dcce68fbaf702e9068e1365cf05d017ad2ef3c3aee69e42799f487b 13635 kind=1
+module fn fn.wasm sha256:756b11237ffb1fc15b69b0f413e321a30a75794d995d87cef45f538cb5084596 13659 kind=1
 leaf fn 0 "vs.analyzer/call-head-argc"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -106,4 +106,4 @@ leaf fn 99 "vs.analyzer/unresolved-served?"
 leaf fn 100 "vs.analyzer/unresolved-message"
 inline vs.analyzer/v-array-name?
 layout value
-minter e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c cutoff=ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

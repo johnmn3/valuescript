@@ -1,8 +1,7 @@
--
-<
-bit-shift-left
-vs.core/rt-float?
-vs.core/rt-num
+=
+vs.core/num-lt
+vs.core/prog-h-c9-lim52
+vs.core/prog-h-c9-nlim52
+vs.core/rt-nkind
 vs.core/rt-num?
-vs.core/rt-xnum?
 vs.macros/defn-core

@@ -16,8 +16,8 @@ vs.analyzer/mx-fold-defn-kind
 vs.analyzer/mx-fold-defn-named
 vs.analyzer/mx-macroexpand
 vs.analyzer/mx-sym-named?
+vs.analyzer/reader-symbol
 vs.analyzer/sq-normalize
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core
-vs.reader-host/sym

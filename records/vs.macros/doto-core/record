@@ -2,7 +2,7 @@ vs-record 1
 name vs.macros/doto-core
 source src/vs/macros.vs
 span sha256:edcf4cd20444e49526eae3b02bbbfec33e76803cfb731c793b41e207e122ceae 528
-module fn fn.wasm sha256:ae401282954f9f9d116390858c660005255a03bb26a1b23cfb4cf5a7086a7974 3780 kind=1
+module fn fn.wasm sha256:3ad81034a939300089270ac844152937df6ed005d8c66ec68f641d5dfbae7a34 3972 kind=1
 leaf fn 0 "doto__"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -27,4 +27,4 @@ inline vs.macros/arr-push
 inline vs.macros/form-tail
 inline vs.macros/tmp-sym
 layout value
-minter 3535c2e5e08b2e7142f7520f2c820b12ed65d8afbd9841e27d36f451e305a404 cutoff=9556c54e4560cc06c2a00043abe0c603ff411e3a97fb91715665d41d071c4907,a1e26109de831770c263de17bf4e47630a07bf9255ae8e1d11581f6ad6e5e023,ae80684997551e97ce46c7f928b32caad8f341867b774e0c8a55f2f87b15ef79,9fc0e6dbd32dc4638ba27eeab27f742a8ccbc8166e05a449a4ca3db6f139445e,e42c97f1484e4f054ebdfc5974a79df896602ebf6d072b038a8c0fdbd1c1943c,ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687

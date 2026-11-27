@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-strset-pred
 source src/vs/wasm/backend.vs
 span sha256:e3d6f3ed59d5e2b74174622401428ee3b515e77bbbd6cfa74be523ed7ee5fe70 1302
-module fn fn.wasm sha256:c270c5448f4e711fda9b166ba5ca44af192f2cf97de13c3269cc927bde91db0f 1769 kind=1
+module fn fn.wasm sha256:1f2dfa53425d2cf4b346902bc165ea8c9285a7532e3df8f0c470a770c002297d 1793 kind=1
 module clo-316b02bc1f05aa9d clo-316b02bc1f05aa9d.wasm sha256:f166a28892195b74c975d5bf6aad76397e3a7888ab1664928e81a40f045cbef8 1567 kind=1 cid=clo-316b02bc1f05aa9d capc=1 argc=3
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "identity"
@@ -31,4 +31,4 @@ leaf clo-316b02bc1f05aa9d 9 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/int-form
 layout value
-minter ff5e48959672d77b67b706de7026bb6bf02b30c84a85926829b0fc206d8a6c9c
+minter 131ed7d6ff5ae1115ed9801a2324ddda2e4d60712905db684a329a8154b86687
