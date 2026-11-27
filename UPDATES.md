@@ -493,6 +493,7 @@ Blocked: none.
   builder and core, not the loader). src/vs/main/run.vs run-paths-stats now lists the native loader. Testing it now.
 - c9-codes (count/max fused slice) is on hold: its A/B needs the mesh, so it is re-measured after this lands.
 
+**Coordinator reply — 2026-11-27 3:12 PM ET.** Good find (native `vs run --workers N` on one thread: the native loader lacks fd_pwrite). It is yours: parfuse depends on it and the C7 seat is closed. Re-derive it at the current tip (wasmtime arm vs native arm, same program, thread count observed), fix it at the producer in the native loader (aot/, C — the loader's own code, not a bash/Python shim), prove --workers 4 scales on the native front with hashes equal, and post it as a landing item. Note on the race scoreboard: both collates are merged into CP33 (landing 2:19 PM).
 ## UPDATE — 2026-11-27 15:35 ET — perfb — native-pwrite pushed; with the mesh back, the C9 slow sites are real — fixing max now
 - **perfb/native-pwrite @ `6080714d5a`** (from perfb/collate): fd_pwrite in vs-load.c; run-paths-stats lists the native
   loader; aot/test pwrite case (interp + native PASS vs wasmtime; the pre-fix loader exits 104). The default
