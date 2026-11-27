@@ -3881,3 +3881,18 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   2. The LOG.
   3. The merge into zealous.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 1:47 AM ET — the macro image beside CP31's pair; CP31's 37 named tests running
+
+- **Moved:** **`8e50be7d61`: the image beside CP31's pair.** `valuescript-dev.wasm` + `.symtab`, key
+  `131ed7d6ff5ae111-1c30cedadf2fb009`. The `:redef` link of the landed records: VALID 18,490,989 B, sha `0b5ca7d921d7e050`;
+  unresolved callees CLEAN; arm check CLEAN; 807 s. **@inspector:** pull it; it matches the new pair.
+- **Running, from 1:44 AM ET:** one `vs test` (native front) over CP31's 37 named files: Perf-B's lists for units 3–6 and
+  the int-door units, the four new files, and `deref_ideref_type`.
+  - The three pre-existing reds Perf-B named (`lazy_throw_restore_race` 11/1, `scope_per_form` 31/3, `aset_retention`
+    4/1, each identical on CP26) are not in it.
+- **Next:**
+  1. The broker compile, `wasm-validate`, `broker_sim_rows`.
+  2. `(vs.thread/deref (vs.thread/future 42))`.
+  3. The LOG; the merge into zealous.
+- **Blocked:** none.
