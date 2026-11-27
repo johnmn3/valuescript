@@ -4847,3 +4847,24 @@ Also banked there: the binary-arm census of the checker's remaining string paths
 **Item 1 — stamp-digest wiring (LANDED, binary-finish @ 30d3dc7c8c).** stamp-digest's macro arm hashed one joined leaf over its closure's lines (:sd-join ~4.3 s of the cur sub-census); it now feeds the same parts as segments via vs.toolchain.sha256/hex-of-segments — the record-digest landing's pattern. One line in src/vs/toolchain/records.vs, sources only (no toolchain records exist). Named test: the full records check on the 17,624-def tree, tree-front route, interleaved x3 — output byte-identical to the pristine build in all 3 rounds (sha df0f9183dd123151cd55); every macro closure digest verified through the check's own stale computation. Price: measured null under the day's load (pairs disagree in direction) — the landing is the retired leaf materialization, not time. Layer: toolchain / vs.base (the segment-feed capability already stands in eve as the streaming sha; this is its second toolchain application, not a new eve item). Tool of record: records.vs via bin/vs compile + wasmtime, per the pipeline cutover — no records.py.
 
 **Item 2 — bar (ii) census re-derived at 4962c3e617 (banked, same commit's STATUS entry).** Phase shares: rules ~40% (largest) · cur ~19% · parse ~15% · evidence ~6% · stamps IO-inflated under load. Rules sub-census (marked build, marks captured the phase): mem-offsets walk 40% · span first-touch indexing 31% · rest 13% · module reads 12% · kernel arm 4% — stable against the Nov 26 split. Counts kill the two cache candidates (19,176 module reads, all paths unique; kernel-context re-reads = 6 defs). No records.vs edit convicted for rules; the remaining mass is the per-op floor (B2/B6, stream 1's). Bar (ii) stands ~5.9x, NOT MET.
+
+## LANDING LANE — Nov 27, 1:33 PM ET — the `.vs` eve mint's session ended clean; its write was stopped by the 2-hour job limit; `vs-build.vs eve-mint` made resumable
+
+- **Measured:** `vs-build.vs eve-mint`, 11:32 AM–1:32 PM ET.
+  - **The session ended: `session rc 0 · 6801 s · V 4446 · E 0`**, its dump written (`D 4310`, p.rec).
+  - The harness's 2-hour background limit then stopped the job in the records write. That was after the family's
+    removal from the scratch tree ("7691 records of the list's sources removed"), so the scratch tree is half-written
+    and the dump stands.
+  - Note: the dump row reads 32,768 pages, the slab's ceiling. That is B's memory half, at the edge.
+- **Fixed at the producer, not repaid:** `vs-build.vs eve-mint` takes **`EVE_MINT_RESUME=1`**. A work dir whose rows already
+  answer this request list's dump, with its p.rec and an identical request list, skips the session; the removal
+  (idempotent) and the write run over the dump.
+  - Under a 2-hour job limit, an eve mint that cannot resume its write is a 2-hour lottery. This makes the write a step
+    of its own.
+- **Running:** `vs-build.vs` recompiled, then the resumed write (`records.vs` write · stamps · check) over the dump.
+  - The `.vs` write is slower than records.py's (the Python write took about 70 s after a session; this one ran past
+    395 s before the stop). That joins the records-check speed unit.
+- **Moved:**
+  - `fd198fb0ae`: the inspector's front fixes merged (no records, no closure source).
+  - The `vs build` verb applies on the merged front, so both reach the front in one rebuild.
+- **Blocked:** none.
