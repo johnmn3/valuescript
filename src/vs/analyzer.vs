@@ -5241,7 +5241,10 @@
           nil
           (let [bad (loop [i 0]
                       (if (< i m)
-                        (if (f1-step-pure? (form-nth gs i) locals ns)
+                        ;; take / take-nth's slot holds n, a value evaluated once in Clojure's order (the site binds it), not
+                        ;; a step fn: no purity test (MEASURED, pair 1f7d9f0c: every take / take-nth site refused, (take 50) too)
+                        (if (or (= (form-nth (form-nth ch 0) i) "take") (= (form-nth (form-nth ch 0) i) "take-nth")
+                                (f1-step-pure? (form-nth gs i) locals ns))
                           (recur (+ i 1))
                           i)
                         nil))]
