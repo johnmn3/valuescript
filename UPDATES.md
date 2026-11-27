@@ -468,3 +468,14 @@ Blocked: none.
 - Added in `12a02a280a`: a local rf now reaches the slice (it was not in ENV, so it would have been unbound);
   c9_slice_codes_test.vs (new, JVM values) in its own file, because added to c9_fused_slice_test.vs it walled at 60 s.
 - Running: `vs-build.vs build --jobs 1 --link --land --tests <10 names>` (harvest by session-start.vs, check by records.vs).
+
+## UPDATE — 2026-11-27 14:51 ET — perfb — CORRECTION (phantom): the native-front "230 ns" was the interpreter tier, not C9
+- In my 14:17 update I said the native front at one worker runs count / max at 230 / 205-215 ns because C9's slices run the
+  stage closures per element. **That is wrong.** On the new pair the same command gives 240-300 ns with F6 **off** too.
+  Discriminator: `src/vs/main/run.vs:217` — the native front's `vs run` starts on the interpreter tier and promotes a
+  function after 1000 calls (no on-stack replacement), so one long loop stays interpreted unless a native object is already
+  cached. My F6-off baseline (20 / 12) had hit a cached object.
+- perfb/c9-codes @ `c5590b7369` pushed: records stale 0 · doubled 0 (session-start.vs, records.vs); probe pair
+  1b3448d7, SPEED-GATE 1.00 PASS; named tests 10 files, 9 pass, 0 fail, fold_fusion_test walled (as on the tip).
+- Running now: the like-for-like A/B — `VS_RUN_ENGINE=native`, F6 on / off, 1 and 4 workers, on 470f0d61 (collate) and
+  1b3448d7 (this unit). The mesh at 4 workers already moved: count 15-18 → 11 ns, max 13-14 → 12.
