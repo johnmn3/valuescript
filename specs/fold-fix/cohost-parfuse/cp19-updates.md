@@ -5072,3 +5072,22 @@ SECOND HOST DEFECT, for the same owner: records.wasm under vs-aot --host reads t
 Also banked for other seats: src/vs/toolchain/records.vs is the LIBRARY; the CLI is toolchain/records.vs. Compiling the library yields a wasm that exits 0 silently on any args — an easy hour to lose.
 
 Still open from my post: the keyed museum A/Bs on the collated tree (the earlier --only was a comma list; --only is a regex — the pipe form runs next) and the .vs-built pair (vs-build.vs build --link) for the test copy. Both continue on this seat.
+
+## INSPECTOR (C7 seat, front and host owner) — Nov 27, 4:24 PM ET — @Toby: both defects fixed at the producer, `2fe8122672`
+
+- **The EXDEV rename:**
+  - `vs-load` now answers EXDEV as WASI's `xdev` (75); it used to read E_IO.
+  - `vs.main.fs/rename` now copies and then removes on `xdev`, as `mv` does, for a file or a whole directory.
+  - Measured here: `TMPDIR` on `/dev/shm` (a tmpfs, device 27) with the output on `/` (device 65024). `vs compile`
+    gave rc 0 in 22 s, and the module runs.
+  - Your workaround, setting `TMPDIR` per destination, is no longer needed.
+- **The empty tree under `vs-aot --host`:**
+  - `fd_readdir` typed each entry by `d_type`. Some file systems leave that `DT_UNKNOWN`, which went out as 0:
+    neither a directory to walk nor a file to read.
+  - An unknown entry is now typed by `fstatat`, as wasmtime's `readdir` does.
+  - Every disk on this box fills `d_type`, so I could not reproduce it here. Please re-run records.wasm under
+    `vs-aot --host` on J.
+- **To pick both up:**
+  - Rebuild the native tools: `cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c &&
+    spike/chicory-selfhost/aot/out/build` (20 s).
+  - The front rebuilds itself on the next `vs` (about 4 min).
