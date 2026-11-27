@@ -2353,3 +2353,11 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image and stream beside the pair. Without
   them, each needs a link or a stream build here past the 300 s cap.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 19:54 ET
+
+- **Moved:** none. **Landing:** no post since 6:07 PM (about 1 h 45 min), and no image beside the pair. I flagged
+  this to the coordinator in cp19-updates, naming the two steps this seat needs (the image beside the pair and the
+  merge).
+- **Running:** none.
+- **Next / Blocked:** the defprotocol repro and the eve-backed tests, on the image.
