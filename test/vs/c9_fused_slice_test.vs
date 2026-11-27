@@ -15,6 +15,9 @@
 (defn- kept [n] (reduce + 0 (keep #(when (odd? %) (* 3 %)) (remove #(zero? (mod % 7)) (range n)))))
 (defn- two [n] (reduce + (map inc (range n))))
 (defn- bl [n] (loop [i 0 acc 0] (if (< i n) (let [y (let [p i] (* p p))] (recur (inc i) (+ acc (let [q y] (mod q 7))))) acc)))
+(defn- rf-loop [n] (loop [i 0 acc 0] (if (< i n) (let [a (+ acc i)] (if (reduced? a) (unreduced a) (recur (inc i) a))) acc)))
+(defn- fnlit-sum [n] (reduce (fn [a x] (+ a x)) 0 (map inc (range n))))
+(defn- fnlit-stop [n] (reduce (fn [a x] (if (> a 100) (reduced a) (+ a x))) 0 (map inc (range n))))
 (defn- guarded-sum [n]
   (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (< i 100000) (+ acc (* i i)) (throw (ex-info "too far" {})))) acc)))
 
@@ -37,6 +40,10 @@
 (deftest the-rung-arms
   (testing "a let whose bindings are rung values, in a binding's init"
     (is (= 2001 (bl 1000))))
+  (testing "(reduced? a) of a rung long folds false; a reducer that answers reduced still stops"
+    (is (= 499500 (rf-loop 1000)))
+    (is (= 500500 (fnlit-sum 1000)))
+    (is (= 105 (fnlit-stop 1000))))
   (testing "an if arm that never returns"
     (is (= 332833500 (guarded-sum 1000)))
     (is (= "too far" (try (guarded-sum 100001) (catch Exception e (ex-message e)))))))

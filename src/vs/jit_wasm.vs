@@ -35,7 +35,7 @@
 ;; in this file."
 ;; P2.6 re-base (Branch A at-form rule): names the merge of landing A (3659ca036) uses before their defn —
 ;; census4 over the merged corpus
-(declare w5-rung-simple? w5-field-int32? w5-emit-rung-mmap w5-emit-rung-field w5-rung-test? w5-rung-nilfold? w5-rung-intfold? w5-emit-rung-noret)
+(declare w5-rung-simple? w5-field-int32? w5-emit-rung-mmap w5-emit-rung-field w5-rung-test? w5-rung-nilfold? w5-rung-intfold? w5-emit-rung-noret w7i-tail-after-slash)
 (declare rt-pos-enter rt-pos-leave wasm-intern-str core-name? symref-name emit-gap)
 
 ;; Forward declarations for the per-form compiler (Clojure semantics: a reference to a
@@ -3732,7 +3732,11 @@
     false))
 (defn w5-rung-nilfold? [test env]
   (if (and (w5-f3f?) (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1))
-    (let [nm (call-core-name test)]
+    ;; a program's reduced? reaches the emitter as clojure.core/reduced? (a core name, call-core-name's guard), never bare —
+    ;; MEASURED, pair 62489c16 (pb/fuse/rd2.vs, n = 100,000): (let [a (+ acc y)] (if (reduced? a) a (recur …))) 1,616 ns and
+    ;; 3.91 allocations an element against the same loop with (nil? a) 13.9 / 0 — F1's non-symbol reducer path (every fn
+    ;; literal F, C9's fused slice step) tests (reduced? a) each element
+    (let [nm (w7i-tail-after-slash (call-core-name test))]
       (and (or (= nm "nil?") (= nm "reduced?"))
            (w5-rung-type? (w5-rung-mt (call-arg test 0) env))))
     false))
