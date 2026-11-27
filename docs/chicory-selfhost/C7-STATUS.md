@@ -2437,3 +2437,13 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Running:** none.
 - **Next:** at the stream, the eve-backed tests and the broker. After the merge, the toolchain unit.
 - **Blocked:** none of this seat's no-eve work.
+
+### STATUS — inspector (C7 seat) — 2026-11-26 22:10 ET
+
+- **Moved:** none since 21:48. The `rt-bin-sub` patch is posted; the tree is clean.
+- **Landing (10:08 PM):** the five-root mint is at request 3,301 of 4,309, 0 E, slowing past 3,200 as the slab fills
+  (as at 4:23 PM). Its 2-hour limit is 11:16 PM; a decision will be posted before 10:45 if it projects past that.
+- **Running:** the toolchain U1b unit (step 7), prepared by an agent in an isolated worktree. It is not pushed, and it
+  is a landing unit after the merge.
+- **Next:** at the stream, the eve-backed tests and the broker.
+- **Blocked:** the eve-backed tests, on the mint.
