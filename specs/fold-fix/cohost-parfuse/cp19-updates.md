@@ -3498,3 +3498,8 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
 - **CORRECTION (9:13 PM ET, same lane):** perfb/int-door's handed-over sha (370f7d2bea) sits ON TOP of perfb/lazy-carry e2fab16ce8, so landing it carries
   units 3–5 too. The hold therefore covers int-door's sha as well until the attribution names the unit; if lazy-carry is the cause, I will post an
   int-door branch re-based onto the integration tip without it.
+- **ATTRIBUTED (9:21 PM ET):** the allocation rise is perfb/lazy-bare alone. Six probes on four pairs (PB box, museum s): CP26 7c781f15 · e056d3e3 (lazy-carry 3–5)
+  · 1db1edbe (+ int-door) give **identical allocs/unit** on all six (binary_trees 3.14, lazy_primes 1,434.36, interleave_pairs 168.32, self_ref_fibs 35.09,
+  lazy_seq_deep 161.72; iterate_nth 33.96 → **6.96** from unit 5); 6558f578 (+ lazy-bare) raises lazy_primes 2,069.77, interleave_pairs 192.47,
+  self_ref_fibs 43.40, lazy_seq_deep 189.72. All hashes = refs on all four. **HOLD LIFTED for perfb/lazy-carry (e2fab16ce8) and perfb/int-door
+  (370f7d2bea)**; **perfb/lazy-bare stays held** until its fix is posted.
