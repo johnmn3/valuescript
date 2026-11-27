@@ -264,3 +264,9 @@ Pair 4 (19778dc7, perfb/fuse-ab @ a30872a6f3 = 73a80462b8 + records; layer vs.ba
 Tests pair 4: **11/11 named files PASS** (c9_fused_slice_test new, 12 assertions JVM-verified; fuse_profiles, auto_par_scan, fold_site, fold_fusion, injest, comp_transducers, int_loop_door, bit_let, var_array_read, charcode_operand). Museum rows running.
 Running pair 5 (perfb/fuse-ab @ af5a040a1f, layer vs.base macros.vs + analyzer.vs + jit_wasm.vs), change list frozen: THE FIRST-ELEMENT FLAG (the 2-arity reduce's loop carries a 0/1 flag and a literal-0 accumulator → rung); num-int? folded; (transduce xf + coll) seeds from the literal identity. Expected: every remaining row toward the hand loop.
 Blocked: none.
+
+## UPDATE — 2026-11-27 01:41 ET — perfb — pair 5 stopped on my own defect; pair 6 building
+Pair 4 museum (11 rows, VS_F6=0, w=1): all hashes = refs; allocs/unit identical to pair 3 on every row; ns within noise.
+Pair 5 (12bd41cc): land clean (E 7443, no coarse fallback), SPEED-GATE 0.24 PASS — then the first probe threw ClassCastException "Keyword cannot be cast to Number" at (reduce + (map :allocs …)). Mine: the 2-arity reduce's marker INIT was a keyword that f1-emit compared with = against a fresh keyword, which never matched in the analyzer's runtime, so the marker became the seed. Run stopped (no results claimed from it); fix 901bbf9d52: the marker is a symbol read by name/ns — escaping F1 would be an unresolved name (compile error), never a value.
+Running pair 6 (perfb/fuse-ab @ 901bbf9d52 + records; vs.base): pair 5's list (THE FIRST-ELEMENT FLAG, num-int? folded, the transduce identity in place) + the marker fix; probes ab / hand / F6-off, plus the parfuse scaling probe (C9 split vs F1 serial, n = 2,000,000, JVM answers in hand), 9 test files, museum rows.
+Blocked: none.
