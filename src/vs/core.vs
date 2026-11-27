@@ -18865,11 +18865,17 @@
 ;; FLOAT64 box, and core's < did not order it against the bound (MEASURED, pair 62489c16: the body above answered
 ;; (prog-h-c9-small? 1500000000 62) true — an INT32 box — and (prog-h-c9-small? 9000000000 62) false; the same comparison
 ;; through num-lt from a program true). The rows are what (< y lim) and (+ a x) mean in a program: exact over Longs
+;; THE BOUND BUILT, NOT WRITTEN: an integer literal past i32 in core does not read as the number written (a program's is an
+;; rt-lng-bits call; core's is not — MEASURED, pair 62489c16 / d04ecdf4: with (num-lt x 4503599627370496), 1500000000 (an INT32
+;; box) passed and the computed 9000000000 (a FLOAT64 box, rt-nkind 0) failed). 2^52 is made once, by the program's own
+;; num-mul over two i32 literals, so it is the exact Long; 2^26 is an i32 literal
+(def prog-h-c9-lim52 (num-mul 67108864 67108864))
+(def prog-h-c9-nlim52 (num-sub 0 prog-h-c9-lim52))
 (defn prog-h-c9-small? [x b]
   (if (rt-num? x)
     (if (= (rt-nkind x) 0)
-      (if (num-lt x (if (= b 31) 67108864 4503599627370496))
-        (num-lt (if (= b 31) -67108864 -4503599627370496) x)
+      (if (num-lt x (if (= b 31) 67108864 prog-h-c9-lim52))
+        (num-lt (if (= b 31) -67108864 prog-h-c9-nlim52) x)
         false)
       false)
     false))

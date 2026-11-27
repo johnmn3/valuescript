@@ -3732,12 +3732,14 @@
     false))
 (defn w5-rung-nilfold? [test env]
   (if (and (w5-f3f?) (= (ir-type-key test) 0x4e43414c) (= (ir-call-argc test) 1))
-    ;; a program's reduced? reaches the emitter as clojure.core/reduced? (a core name, call-core-name's guard), never bare —
-    ;; MEASURED, pair 62489c16 (pb/fuse/rd2.vs, n = 100,000): (let [a (+ acc y)] (if (reduced? a) a (recur …))) 1,616 ns and
-    ;; 3.91 allocations an element against the same loop with (nil? a) 13.9 / 0 — F1's non-symbol reducer path (every fn
-    ;; literal F, C9's fused slice step) tests (reduced? a) each element
-    (let [nm (w7i-tail-after-slash (call-core-name test))]
-      (and (or (= nm "nil?") (= nm "reduced?"))
+    ;; a program's reduced? reaches the emitter as the bare vocabulary word "reduced?" (VS_RUNG=why: first-impure=call:reduced?),
+    ;; which call-core-name answers "" for (the kernel's core-name? does not list it; it lists nil?) — so the fold never fired
+    ;; in a program. MEASURED, pair 62489c16 / d04ecdf4 (pb/fuse/rd2.vs, n = 100,000): (let [a (+ acc y)] (if (reduced? a) a
+    ;; (recur …))) 1,616–1,657 ns and 3.91 allocations an element, the same loop with (nil? a) 13.1–13.9 / 0. F1's non-symbol
+    ;; reducer path (every fn-literal F, C9's fused slice step) tests (reduced? a) each element. A user's own reduced? is a
+    ;; qualified name (<ns>/reduced?), never these
+    (let [nm (call-core-name test) un (uni-callee-name test)]
+      (and (or (= nm "nil?") (= nm "reduced?") (= un "reduced?") (= un "clojure.core/reduced?") (= un "nil?") (= un "clojure.core/nil?"))
            (w5-rung-type? (w5-rung-mt (call-arg test 0) env))))
     false))
 ;; the fused tests (w5-emit-test-node): a compare / sign / parity call over rung operands, a raw 0/1
