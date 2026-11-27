@@ -15,7 +15,7 @@
      (of-ints v) (ints b)        a sequence of integers (each mod 256) ⇄ a binary
      (u8 n) (u32le n)            one byte; four little-endian bytes (mod 2^32)
      (join bs)                   one binary of the binaries (or byte strings) bs, in order
-     (slice b from to)           the bytes [from, to) — one kernel cut
+     (slice b from to)           the bytes [from, to) — one kernel cut (rt-bin-sub)
      (read-u32le b off) (read-i32le b off)   the little-endian u32 / i32 at off
      (zero-at? b off n)          are the n bytes at off all zero
      (hex b) (hex-at b off n)    lower-case hex of b; of the n bytes at off, read in place
@@ -59,12 +59,11 @@
   (if (empty? bs) (binary) (vs.core/rt-bin-of (apply bytes (mapv piece bs)))))
 
 (defn slice
-  "the bytes [from, to) of b (to clamped to the length). COST: the core has no binary sub-range row yet, so this copies
-   b whole to a string view and cuts that — O(len b) per call; a caller cutting many fields of one large binary reads
-   through one view instead (vs.base.wire's decode). A kernel rt-bin-sub row is the fix (U1b inventory, open)."
+  "the bytes [from, to) of b (to clamped to the length): the kernel's rt-bin-sub row (CP31), one copy of those bytes
+   only — before it, this copied b whole to a string view per call"
   [b from to]
   (let [b (bin b) to (min to (count b))]
-    (if (<= to from) (binary) (vs.core/rt-bin-of (vs.core/rt-ssub (vs.core/rt-bin-str b) from to)))))
+    (if (<= to from) (binary) (vs.core/rt-bin-sub b from to))))
 
 (defn read-u32le "the unsigned little-endian u32 at off" [b off]
   (+ (binary-ubyte b off) (* 256 (binary-ubyte b (+ off 1))) (* 65536 (binary-ubyte b (+ off 2)))
