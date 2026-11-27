@@ -1,7 +1,7 @@
 From a4dc6633df47daa74a97b6f49069eb95afebd5bc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:36:42 +0000
-Subject: [PATCH 09/10] U1b step 7 (toolchain): vs.toolchain.seal's readers
+Subject: [PATCH 09/11] U1b step 7 (toolchain): vs.toolchain.seal's readers
  take binaries
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,7 +1,7 @@
 From be9207c07c2e7cf2204fde97ddf875b55a5fa828 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:35:53 +0000
-Subject: [PATCH 03/10] U1b step 7 (toolchain): vs.toolchain.stream reads a
+Subject: [PATCH 03/11] U1b step 7 (toolchain): vs.toolchain.stream reads a
  record stream given as a binary; file-size by slurp-bytes
 
 read-stream takes a binary or a byte string; a binary is read through ONE string view (no binary sub-range row

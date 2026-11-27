@@ -1,7 +1,7 @@
 From 71b658d1484078155effeff12cbbed27f14ec948 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:36:08 +0000
-Subject: [PATCH 06/10] U1b step 7 (toolchain): vs.toolchain.session/sha hashes
+Subject: [PATCH 06/11] U1b step 7 (toolchain): vs.toolchain.session/sha hashes
  a binary in place
 
 As vs.toolchain.sha256/hex: a binary is hashed in place by the kernel's row, its binary digest read through its

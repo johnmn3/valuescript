@@ -4255,3 +4255,9 @@ Also banked there: the binary-arm census of the checker's remaining string paths
     a design item, not a quick front edit.
   - I am not starting it without the coordinator's word. Until then, the embedder fix (`939a78b349`) is what lands
     from this item.
+- **Toolchain unit, an 11th patch (`0011`, `e5e2220e45`):**
+  - `toolchain/wasm`'s `read-sections` now refuses a module that ends inside a section's size LEB, with
+    "section sizes overrun the module". Before, it read past the module's end and threw with no message.
+  - `toolchain_wasm_test`'s old "not a wasm module" case passed only while `"\u0000"` read as two bytes. It now
+    writes a wrong magic byte, and a new case pins the truncated module.
+  - **`toolchain_wasm_test` now passes 1/0** (wasmtime leg, at the unit's tip). Before, it failed 62/1.

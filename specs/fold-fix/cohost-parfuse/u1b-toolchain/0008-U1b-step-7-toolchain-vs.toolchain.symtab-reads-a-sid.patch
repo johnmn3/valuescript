@@ -1,7 +1,7 @@
 From ded1d3e0befe9f0add2e533ae0ad063d3820a336 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:36:42 +0000
-Subject: [PATCH 08/10] U1b step 7 (toolchain): vs.toolchain.symtab reads a
+Subject: [PATCH 08/11] U1b step 7 (toolchain): vs.toolchain.symtab reads a
  sidecar and a names file as binaries
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

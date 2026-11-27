@@ -1,7 +1,7 @@
 From 9fca9b8e2c043b15704b9e1f91584d9ba89b49c9 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:36:42 +0000
-Subject: [PATCH 10/10] U1b step 7 (toolchain): toolchain_linktools_test pins
+Subject: [PATCH 10/11] U1b step 7 (toolchain): toolchain_linktools_test pins
  the binary inputs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

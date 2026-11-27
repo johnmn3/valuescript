@@ -1,7 +1,7 @@
 From 347edb51ebb7d0d2be36683ce13c46b205cc0085 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:22:32 +0000
-Subject: [PATCH 01/10] U1b step 7 (toolchain): vs.toolchain.wasm's parse and
+Subject: [PATCH 01/11] U1b step 7 (toolchain): vs.toolchain.wasm's parse and
  parse-code take a binary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

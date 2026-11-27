@@ -1,7 +1,7 @@
 From d016d870e71ac75bd3b85682787719ebe9d5c1f4 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:36:09 +0000
-Subject: [PATCH 07/10] U1b step 7 (toolchain): vs.toolchain.image hashes a
+Subject: [PATCH 07/11] U1b step 7 (toolchain): vs.toolchain.image hashes a
  module and its .cwasm as binaries
 
 make!, check and lookup read the module and the image with slurp-bytes and hash them in place (session/sha,

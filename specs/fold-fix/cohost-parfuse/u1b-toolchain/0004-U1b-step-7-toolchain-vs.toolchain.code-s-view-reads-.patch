@@ -1,7 +1,7 @@
 From ff1dd5df8c67fe7bde51f0dd1ae34b6f81d5c74b Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 27 Nov 2026 03:35:53 +0000
-Subject: [PATCH 04/10] U1b step 7 (toolchain): vs.toolchain.code's view reads
+Subject: [PATCH 04/11] U1b step 7 (toolchain): vs.toolchain.code's view reads
  the module as a binary
 
 view reads its module with slurp-bytes (a missing file: the empty binary) and hands the binary to wasm/parse,
