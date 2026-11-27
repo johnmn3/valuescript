@@ -4757,3 +4757,26 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   3. CP33 by `vs-build.vs build`.
   4. The deletions with `procedure.md`'s switch.
 - **Blocked:** none.
+
+## PERF-B — Nov 27, 12:00 PM ET — follow-up 5: perfb/fuse-ab @ `b7f4a9a952` (pair 21) — THE INNER WALK (mapcat), and C9 leaves F1-only steps to F1
+
+- **Sha:** `b7f4a9a952`. It supersedes `5d7573ccf7`.
+- **Layer:** vs.base — analyzer.vs + macros.vs.
+- **Records:** `HARVEST … stale 0`. **Pair 2482f2f4:** land clean (`E 7454 … no coarse fallback`), SPEED-GATE 0.55 s
+  against CP26's 5.47 s (0.10), PASS. The minimal C9 program answers 9.
+- **Adds:**
+  - (1) **THE INNER WALK:** mapcat as an F1 step, an inner loop over `(seq (f x))` whose exit is the accumulator the
+    outer recur carries. It is taken only when nothing inside can end the reduction early: a never-reduced core F
+    (`+ * - max min bit-*`), no stop or counted step, not the 2-arity reduce. It also sits under THE PLAIN SOURCE GATE.
+  - (2) **C9's peel stopping at an F1-only step** (mapcat, take-while, take, take-nth, map-indexed) **leaves the site
+    to F1.** Otherwise C9's base would be that step's lazy seq.
+- **Named tests, 9/9 PASS.** fuse_profiles_test gained `the-inner-walk` (7: an empty inner, transduce, max, and the
+  refused 2-arity and take shapes still answering; JVM values). **Museum:** 11/11 hashes match refs; allocations
+  unchanged. keep_mapcat_remove is refused by design: a dedupe and a take-while follow its mapcat.
+- **Receipts** (pb/fuse/mc.vs, n = 100,000, ns / allocations per input element, defaults):
+  - `(reduce + 0 (map f (mapcat (fn [x] [x (inc x)]) (range n))))`: 75,814 / 80.9 → **38,977 / 34.5**.
+  - mapcat → filter: 81,134 / 74.6 → **36,666 / 27.9**.
+- **The floor under the rest is not F1's.** Per iteration, a 2-element vector literal costs 3,041 ns / 3.3
+  allocations, and `(seq [a b])` costs 29,813 / 27.7 (pb/fuse/vl.vs; a hand-written loop pays the same). This is THE
+  SMALL VECTOR's known 1,152-B VEC block (analyzer.vs C11). The opt-in tuple door was measured against there, and I
+  have not reopened it.
