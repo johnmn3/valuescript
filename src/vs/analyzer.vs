@@ -4965,7 +4965,9 @@
           hn (if (if (nil? h) false (reader-symbol? h)) (reader-symbol-name h) nil)]
       (if (if (or (= hn "->>") (= hn "x>>")) (> n 1) false)
         (f1-has? (f1-thread-last-expand form))
-        (if (if (nil? hn) false (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false))
+        (if (if (nil? hn) false (or (if (> n 3) (or (= hn "reduce") (= hn "transduce") (= hn "into")) false)
+                                    (if (= n 3) (= hn "reduce") false)          ;; THE TWO-ARITY REDUCE (f1-reduce2)
+                                    (if (= n 4) (= hn "transduce") false)))    ;; THE THREE-ARITY TRANSDUCE (f1-reduce2)
           true
           (if (if (nil? hn) false (if (nil? (reader-symbol-ns h)) (or (auto-walk-skip-head? hn) (= hn "comment")) false))
             false
@@ -5665,6 +5667,18 @@
 ;; it. Only when that inner reduce is a site F1 takes (else nil: the form as written). MEASURED before (pair b3445dd7, PB
 ;; box, n = 100,000): (->> (range n) (map sq) (filter even?) (map m) (reduce +)) 13,546 ns and 12.23 allocations an element
 ;; (no site: the lazy chain) against (reduce + 0) of the same 2,286 ns and 3.76 — museum c07 map_filter_sum is spelled so
+;; THE THREE-ARITY TRANSDUCE: (transduce XF F COLL) is Clojure's (transduce XF F (F) COLL) — read so, F bound once (a
+;; symbol F as written), when the four-arity form is a site F1 takes. XF is inline and its stages pure whenever it is,
+;; so evaluating F before it is not observable.
+(defn f1-transduce3 [f locals ns]
+  (if (if (= (form-count f) 4) (f1-core-head? (form-nth f 0) "transduce" locals ns) false)
+    (let [F (form-nth f 2)
+          sym? (reader-symbol? F)
+          fb (if sym? F (reader-symbol "f__vs-f1t"))
+          inner (make-list (accumulator-5 (form-nth f 0) (form-nth f 1) fb (make-list (accumulator-1 fb)) (form-nth f 3)))
+          g (if sym? inner (make-list (accumulator-3 (reader-symbol "let") (make-vector (accumulator-2 fb F)) inner)))]
+      (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false) g nil))
+    nil))
 (defn f1-reduce2 [f locals ns]
   (if (if (= (form-count f) 3) (f1-core-head? (form-nth f 0) "reduce" locals ns) false)
     (let [c0 (form-nth f 2)
@@ -5708,7 +5722,7 @@
                 (not (nil? (mx-macro-for-head h ns)))
                 false))
         nil
-        (let [r2 (f1-reduce2 f locals ns)]
+        (let [r2 (let [q (f1-reduce2 f locals ns)] (if (nil? q) (f1-transduce3 f locals ns) q))]
          (if (not (nil? r2))
           (f1-walk r2 locals ns top)
           (let [fi (f1-into-form f locals ns)
