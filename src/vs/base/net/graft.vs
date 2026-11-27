@@ -92,9 +92,9 @@
 
 ;; ── tracking a swap's reads ──────────────────────────────────────────────────────────────────────────────────────
 (defn tracking
-  "calls (thunk) with this thread's read Bloom installed: [its value, the Bloom's 512 bytes]. Every kernel map lookup
+  "calls (thunk) with this thread's read Bloom installed: [its value, the Bloom's 512 bytes (a binary)]. Every kernel map lookup
    while it runs marks the node it ended in (eve.vs _rb_note); the Bloom is uninstalled when it returns or throws"
   [thunk]
   (vs.core/rt-read-tracking! true)
   (let [v (try (thunk) (catch Exception e (vs.core/rt-read-tracking! false) (throw e)))]
-    [v (vs.core/rt-read-tracking! false)]))
+    [v (bytes/bin (vs.core/rt-read-tracking! false))]))   ; the Bloom as a binary, as every other answer here
