@@ -4607,3 +4607,26 @@ Also banked there: the binary-arm census of the checker's remaining string paths
      and no byform-link/-land. The design goes into BUILD-CUTOVER.md §5 next, posted here.
 - **Running:** `vs-build.vs` compiling on the shipped pair (10:1x AM); the eve mint at request 3,3xx, 0 `E`.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 10:28 AM ET — `vs-build.vs` runs on the native host; the old landing tools are retired as their `.vs` twins prove out
+
+- **John, this morning:** every VS build flow through the new tools, and the old tools deleted once they are. This lane's
+  standing order from now on.
+  - Retired as each `.vs` twin is proven byte-identical on a real landing: `session-start.py`, `records.py`,
+    `mint-records`, `pmint2.py`, the bash `vs-build`, `eve-mint`, `eve-mint-par`.
+  - Then `byform-link`/`-land` and `scripts/vs-wasm-leg`, as their `.vs` replacements carry the flows.
+  - `procedure.md` and the root CLAUDE.md files name only the new tools, and a check refuses a deleted tool's return.
+- **Moved:**
+  - `toolchain/vs-build.vs` compiled by the shipped pair (3 min 46 s, 4.8 MB).
+  - **`vs-build build <tree> --plan` on the native host** (`vs-aot --host --inherit-env --dir /::/`): `VS-BUILD stale set:
+    0 records in 0 files`. That agrees with `records.py check` (stale 0) on the same tree.
+  - Measured, to fix: its in-process records check (`records.vs`) took 112 s against `records.py's` 13 s. It will be on
+    every landing's path, so it is a unit of this cutover.
+- **Running:** the last serial eve mint (CP33 item 4), request 3,6xx of 4,310, 0 `E`, about 20 minutes left. Its result
+  goes into CP33.
+- **Next:**
+  1. The gate's 54 MB calibration and its commit.
+  2. **CP33 landed by `vs-build.vs build . --link <w> --land <w> <commit>`,** its nine files compared byte for byte with the
+     manual steps' nine (`.work/dev-image/w33/link/land`).
+  3. Then the first deletions with `procedure.md`'s switch.
+- **Blocked:** none.
