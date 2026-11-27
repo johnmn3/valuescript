@@ -546,3 +546,16 @@ Blocked: none.
   workers; a refusal is an error, not a one-thread run; THE REFUSAL KEPT removed; the `mesh` verb removed from main.vs and
   bin/vs; `--workers` on eval too; museum harness → `vs run --workers N`; test docstrings rewritten. vs-wasm-leg (frozen)
   still has cli_mesh on the wasmtime leg — named, not edited.
+
+## UPDATE — 2026-11-27 18:14 ET — perfb — every `vs` run multi-threaded: committed on perfb/mesh-c9 (`89421704d9`), building
+- **Operator, on the Java shims (verbatim):** "Those should all be multi threaded." Done in this unit, not a later one.
+- **Committed:** no mesh verb; run-program runs run / `<file>` / eval / -e / -M on the workers, a refusal an error;
+  THE REFUSAL KEPT deleted; Runtime.availableProcessors = workers; Thread / executors / FutureTask / CountDownLatch /
+  CompletableFuture on workers with real waits; core THE PROMISE WAIT (timed deref waits; @p waits on the workers).
+- **Measured:** jmt.vs (executor, threads, latch, CompletableFuture) under `vs run` prints JVM 1.12.0's lines; four 200 ms
+  tasks 208 ms (JVM 204), four threads 202 ms (JVM 206); vs-embed-native 7 threads.
+- **Retracted:** my "stale library cache" note — three runs (each cache alone, then defaults) answer 4; not reproduced.
+- **Operator's layering question (vs.thread → vs.base.thread; eve.thread parity both ways):** agreed; today vs.thread's
+  executor service is eve.thread's over base's mesh primitives (inverted). Named as the next unit after this lands.
+- Running: `vs-build.vs build` (harvest core.vs, check, link, land, 10 named tests, --jobs 1). Museum harness pushed on
+  claude/determined-thompson-4gk3bm `a1c2e5c1f3`.
