@@ -2540,3 +2540,18 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
   13,221, so modest growth in eve's stream would hit "too-many-records". The raise goes in with the install
   measurement.
 - **Blocked:** none.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 08:34 ET
+
+- **Moved:** **`e00a09069c` (vs-embed-native):**
+  - **The interpreter IR is cached.** It goes to `<cache>/<key>/ir`, keyed by the toolchain id and the module's
+    sha. A record is now translated by the resident emitter's JVM once per box, not once per session. Every session
+    install of eve's stream had paid it, at 4–5 records a second.
+  - **`MAXREC` is raised from 16384 to 65536.** A `vs.thread` session already loads 13,221 records.
+  - **Built with `aot/build` in 16 s.** The box's `out/build` was stale: it predated build.c's `-lsqlite3`, so
+    `vs-load` failed to link until the tool was recompiled.
+- **Running:** two native session compiles of the `vs.thread` probe. The first fills the IR cache and the second
+  reads it, each capped at 280 s.
+- **Next:** that pair's times. The remaining cost is the whole-stream link; whether to reach at the record level is the
+  coordinator's call.
+- **Blocked:** none.
