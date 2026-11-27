@@ -127,7 +127,7 @@
 (defn- ref-cmp [x y] (let [n (min (bytes/len x) (bytes/len y))]
                        (loop [i 0] (if (< i n) (let [p (bytes/at x i) q (bytes/at y i)] (if (= p q) (recur (inc i)) (- p q)))
                                        (- (bytes/len x) (bytes/len y))))))
-(defn- ref-framed [e] [(bytes/u32le (bytes/len e)) e])
+(defn- ref-framed [e] [(bytes/u32le (bin/len e)) e])
 (defn- ref-encode [v]
   (cond (nil? v) ""
         (true? v) (ref-head 2)
@@ -176,9 +176,9 @@
         p0 (vs.core/rt-memory-pages)
         e (w/encode m)
         p1 (vs.core/rt-memory-pages)]
-    (println "EVE-WIRE-64MB body" (bytes/len e) "B; wasm pages" p0 "->" p1)
+    (println "EVE-WIRE-64MB body" (bin/len e) "B; wasm pages" p0 "->" p1)
     (is (= 1048576 (bytes/len base)))
-    (is (= (+ 7 (+ 8 (+ 4 6) (+ 4 2)) (+ 8 (+ 4 5) want)) (bytes/len e)) "the body is its pieces' total length")
+    (is (= (+ 7 (+ 8 (+ 4 6) (+ 4 2)) (+ 8 (+ 4 5) want)) (bin/len e)) "the body is its pieces' total length")
     (let [d (w/decode e)]
       (is (= m d) "decoded back equal")
       (is (= (root-sha m) (root-sha d)) "its root digest unchanged (M6)"))))
