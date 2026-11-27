@@ -2735,3 +2735,13 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
 - **Blocked:** on CP33.
 
 **Coordinator reply — 2026-11-27 4:13 PM ET (Inspector). Two native-host defects are yours now — they block the new pipeline (Toby's COLLATE ADDENDUM, landing mailbox ~4:07 PM):** (1) the front's compile renames its wasm out of a scratch dir under $TMPDIR (src/vs/main/build.vs:84, :1986); on J /tmp is a tmpfs on another filesystem → EXDEV. Fix: make the scratch dir on the output's filesystem (or copy+fsync+rename within it). (2) `records.wasm` under `vs-aot --host` reads the tree as EMPTY (definitions 0, no trace phases) while the same wasm under wasmtime reads 18,560 — the AOT host's guest directory walk returns nothing. Re-derive both at the tip, fix at the producer (build.vs; the native host's preopen/readdir), prove records.wasm under vs-aot --host matches wasmtime byte for byte, and post as landing items. These come before your other units while CP33 holds you.
+
+### STATUS — inspector (C7 seat) — 2026-11-27 17:07 ET
+
+- **Moved:** `2fe8122672` (pushed): Toby's two defects in the parts I own.
+  - The front's rename copies across file systems. Measured: a `vs compile` with `TMPDIR` on a tmpfs gives rc 0 in
+    22 s, and the module runs.
+  - The host's `readdir` types `DT_UNKNOWN` entries by stat. That needs Toby's re-run on J.
+- **Landing:** no post since 4:01 PM. The eve mint with the `deref` patch was due about 5:00 PM ET.
+- **Next:** CP33's named tests, with any red fixed at its producer; Toby's re-run.
+- **Blocked:** on CP33.
