@@ -1431,7 +1431,7 @@
 ;; The type key read (`ir-type-key`, native in every frame) unboxes an INT32 box before it reads (a large
 ;; boxed int would read past the slab), so the scalar key set (`quote-not-object?`: INT32 · STRING · BOOL, a
 ;; native guarded @+0 test — no allocation on the per-step path) answers "no carrier" first.
-(declare lazy-force lazy-run lazy-cas! lazy-unpin lazy-realized?)
+(declare lazy-force lazy-run lazy-cas! lazy-unpin lazy-realized? lazy-bare?)
 (defn lazy-tag [x]
   (if (quote-not-object? x) 0 (vs.jit-wasm/ir-type-key x)))
 (defn lazy-seq? [x] (= (lazy-tag x) 1364417100))    ;; 'LZSQ'
@@ -1632,11 +1632,31 @@
 ;; vector's for a carrier born with VS_U1_OFF=lazy. The first arm is Unit 1's body as written; the second is the
 ;; pre-Unit-1 body (22f1b1c132^:vs/src/vs/core.vs lazy-force) verbatim, its claim the vector [1 tid f]. One type-key load
 ;; and one compare per loop turn is what the ON path pays for the switch; nothing reads cell 972 here.
+;; THE REALIZED VALUE IN THE ATOM (perf-B 2026-11-26): the realized state is the value itself, not a fresh 'LZST' [v · 2 · 0]
+;; frame — lazy-run publishes r bare unless r is a vector (the pre-Unit-1 carrier's states are vectors, so a vector value
+;; keeps its frame and is never read as one) or an 'LZST' frame. So a peeked state is: nil or a scalar — realized, that
+;; value; an 'LZST' frame — the protocol below (pending, claimed, or a wrapped [v 2 0]); a vector — the pre-Unit-1 body;
+;; any other value — realized, that value. The atom stays the carrier's one write (G1 Y5, D5-62): only the block its value
+;; was wrapped in is gone. MEASURED before (pair 1db1edbe, PB box, memstat live blocks per held element of a realized
+;; (doall …)): map-inc 2.4 · interleave 5.0 · partition 7.3; museum c15 seq_combinators 472 / 1,393 MB max RSS at 100k / 400k
+;; (~3 KB an element: out of the 2 GiB slab at 1M)
+(defn lazy-bare? [s]
+  (if (nil? s)
+    true
+    (if (quote-not-object? s)
+      true
+      (let [tk (vs.jit-wasm/ir-type-key s)]
+        (cond (= tk 1414748748) false                        ;; 'LZST': the protocol
+              (= tk 1397641027) true                         ;; 'CONS': the common realized value
+              (= tk 1364417100) true                         ;; 'LZSQ': a carrier
+              :else (not (prog--vector?--1 s)))))))
 (defn lazy-force [a]
   (loop []
     (let [e (rt-epoch-pin)
           s (rt-atom-peek a)]
-      (if (= (vs.jit-wasm/ir-type-key s) 1414748748)
+      (if (lazy-bare? s)
+       (do (lazy-unpin e) s)
+       (if (= (vs.jit-wasm/ir-type-key s) 1414748748)
         (let [t (frame-slot-int s 1)]
           (if (= t 2)
             (let [v (frame-slot-offset s 0)] (lazy-unpin e) v)
@@ -1665,7 +1685,7 @@
                 (do (lazy-unpin e)
                     (throw (prog-h-throwable "java.lang.IllegalStateException"
                                              "lazy seq: its thunk forced its own seq while realizing it")))
-                (do (lazy-unpin e) (recur))))))))))
+                (do (lazy-unpin e) (recur)))))))))))
 
 ;; the claimed carrier's thunk f, run outside any pin (it may run long, allocate, force other carriers): its value r
 ;; published [1 tid f] -> [2 0 r] and answered; a throw puts a fresh [0 0 f] back (Clojure's LazySeq keeps fn when
@@ -1684,8 +1704,10 @@
                            [0 f]))
           (rt-rethrow r))
       (if (lazy-cas! a c (if (= (vs.jit-wasm/ir-type-key c) 1414748748)
-                           (frame-set-slot-offset
-                             (frame-set-slot-int (frame-set-slot-int (frame-create 1414748748 3) 1 2) 2 0) 0 r)
+                           (if (lazy-bare? r)
+                             r                                   ;; THE REALIZED VALUE IN THE ATOM: published bare
+                             (frame-set-slot-offset
+                               (frame-set-slot-int (frame-set-slot-int (frame-create 1414748748 3) 1 2) 2 0) 0 r))
                            [2 r]))
         r
         (lazy-force a)))))
@@ -1707,7 +1729,9 @@
 (defn lazy-realized? [lz]
   (let [e (rt-epoch-pin)
         s (rt-atom-peek (frame-slot-offset lz 2))
-        r (if (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2) (= (rt-seqat s 1 0) 2))]
+        r (if (lazy-bare? s)
+            true                                                 ;; THE REALIZED VALUE IN THE ATOM
+            (if (= (vs.jit-wasm/ir-type-key s) 1414748748) (= (frame-slot-int s 1) 2) (= (rt-seqat s 1 0) 2)))]
     (lazy-unpin e)
     r))
 
