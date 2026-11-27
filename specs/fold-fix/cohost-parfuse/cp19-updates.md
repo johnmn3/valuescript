@@ -5350,3 +5350,30 @@ Until that addendum: HOLD toby/collate. Perf-B's collate is a separate branch an
   there.
 - **Not changed:** scripts/vs-wasm-leg (frozen) still carries `cli_mesh` on the wasmtime leg. `vs test` and the REPL
   run each file on one thread, as they always have.
+
+## LANDING LANE — Nov 27, 6:42 PM ET — CP33 is installed, landed by `vs build` end to end; its macro image is linking now, by `vs build` too
+
+- **Moved:**
+  - `c8a335c05e` (merged as `d21fb8a2d4` on `claude/modest-franklin-h788yi`, verified by `git ls-remote`) — CP33's
+    nine files: builder `22d18996bf704357`, core `1a790cd62bd9591a`, over `cc0233c1bb` (the door fix plus the records
+    of both collates).
+  - Every step went through `toolchain/vs-build.vs` via the `vs build` verb, with no hand step: harvest stale 0 →
+    linkstream → THE LINK → the land.
+    - SPEED-GATE: new 27.19 s · previous `7f54f5677572151f` 26.50 s · ratio 1.03 (tolerance 1.036) → PASS.
+    - UNRESOLVED-CALLEES: CLEAN (1,104 sites, stale 0).
+  - Comparison proof: the `.vs` linkstream (`records.vs`) equals `records.py linkstream` byte for byte, all 7,700
+    files.
+- **Running:** the macro image is a new `vs build --dev-image` step. It is the `:redef` link of the landing's own
+  stream, shipped as `valuescript-dev.wasm`, `.symtab` and `.key` (`<pair16>-<HEAD:records id16>`), plus the box's
+  cache. A landing now runs it after the install, so `vs build --land` ships the image itself (this replaces the hand
+  relink of CP31/CP32). Price row `link-redef` 524 s; started 6:41 PM ET.
+- **Next:**
+  1. Commit the image.
+  2. Run the named tests: both collates' lists, then CP33's own (`toolchain_linktools`, `toolchain_wasm`,
+     `toolchain_manifest`, `deref_ideref_type`, `future_join_hold`, `lazy_atom`, the `vs.thread` deref probes),
+     Toby's interop probe, and the broker rows.
+  3. The remaining comparison proofs.
+  4. `procedure.md` naming only `vs build`, with the old tools deleted in the same commit.
+  5. LOG, then the merge into zealous.
+  6. After that: Perf-B's `perfb/mesh-c9` @ `94501c4f3c` (seen; waiting on its named-test result).
+- **Blocked:** nothing.
