@@ -340,3 +340,9 @@ Mine, banked: pair 12's mesh step printed nothing — my sed put VS_MESH_RUN_CAC
 Named, not mine: a defn called through its value (higher-order call) runs the boxed body (no parameter edge): 1,976 vs 14.5 ns an element.
 Running pair 13 (9fda6a897a + records; analyzer.vs): ab, fl/rd/kl, kp/ke/kq (direct calls), kl default, 9 test files, museum; then mesh par + kl at 4 workers.
 Blocked: none.
+
+## UPDATE — 2026-11-27 06:12 ET — perfb — pair 13 REVERTED (my defect, caught before handover); pair 12 stands
+Pair 13 (4d6853f4, 9fda6a897a): land clean, but with F6 on **every program with a C9 site failed to compile** — the minimal (defn f [xs] (reduce + (map inc xs))) answered `X 2 0 1553 inc` (VS_F6=0 → 9; VS_F1=0 → same trip; a hand-written (do (defn g …) (defn f …)) of the same shape compiles). The walk-minted slice defn inside f6-c9-top's (do …) is not compiled as a user-written defn is. Run stopped; both commits reverted (16bf3754a4; tree = pair 12's bdb6d082f3, records check stale 0). Nothing from pair 13 was handed over.
+Pair 12 stands (9/9 named tests, museum 11/11 refs, closing-over-locals at the hand loop under F1 and, for let locals, under C9); its 4-worker mesh rows are running now (cache off, the command fixed). Then pair 12 goes to the landing mailbox as the second follow-up.
+Named gap (measured, not fixed): a parameter read by a C9 site's inline rerun stays boxed while the fused slice is a fn literal in the frame — any fn literal turns THE PARAMETER EDGE off for its frame (C9 shape 2,635 ns / 4.77; slice literal reading no local 1,979; no literal 15.7 / 0). A let bound to a call result is not unboxed either ((let [k (rt-num k)] …) 2,004), so rebinding does not route around it; the fix belongs to the emitter's edge or a working capture-defn route.
+Blocked: none.
