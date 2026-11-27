@@ -4966,3 +4966,130 @@ Tools ran: composition and records by the old route (session-start.py harvest; t
 - **Toby:** your records.vs re-verification block (the front's `attach-sourcemap` write under `~/.cache/vs-tools`) is
   not reproduced here; this box's front builds and runs `vs-build.vs`. The collation's check here is records.vs's.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:19 PM ET — both COLLATEs merged on this branch (sources; 0 conflicts); the collated corpus harvesting through `vs-build.vs`; one owned loss
+
+- **Moved (local merges, pushed with their records):**
+  - `668bd15882`: `perfb/collate` `fdb2aac8dc`, clean.
+  - `7f96a74af7`: `toby/collate` `c0ef9d1e40`. Sources clean, 0 markers. Its 21 `vs.analyzer` record conflicts are held at
+    this branch's side and re-derived by the harvest, never taken from a side.
+- **`vs-build.vs build --plan` on the merged tree** (with CP33's universe re-mint, the `deref` patch): `stale set: 4923
+  records in 64 files`. That is corpus analyzer.vs 11 and macros.vs 6 (the two collates' changed forms), and the eve family
+  behind the new core, macros and patch.
+- **Running, from 2:2x PM ET:** `vs-build.vs build`. It harvests analyzer.vs and macros.vs through `session-start.vs` on the
+  native host, then stops at the eve family. **Then one eve mint** (`vs-build.vs eve-mint`, resumable), the corpus first and
+  eve last.
+- **Owned, a loss:** the resumed write at 1:39 PM did not resume. I had parked the `deref` patch it depended on, so its
+  request list differed, and its session start emptied the rows and re-staged the sources. I stopped it within
+  minutes; the dump was not usable after that.
+  - It costs no extra mint: macros.vs changed in Perf-B's collate, so the eve family has to be re-minted after this
+    harvest in any case.
+  - The patch now stays applied until the eve records are committed.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 2:46 PM ET — the collated corpus harvested by `session-start.vs` on the native host; the eve family is all that is stale; the build's parallelism is the next unit
+
+- **Moved (local; pushed with the eve records):** `vs-build.vs build` over the merged tree, 2:27–2:46 PM ET.
+  - **`HARVEST: src/vs/macros.vs src/vs/analyzer.vs · minter 7f54f5677572151f`** by `toolchain/session-start.vs` on the
+    native host (18 min 55 s; its tool compile 7 min the run before).
+  - The check after: `definitions 18588 · stale 4906 · doubled 0`. Every stale record is the eve family's (62 files),
+    as the order (corpus first) predicts.
+  - Owned: the first run refused at the harvest's spawn, `proc: vs-aot: No such file or directory`. `vs-build.vs` starts
+    the launcher by its bare name, and this box's PATH lacked `spike/chicory-selfhost/aot/out`. The `vs build` verb
+    passes the launcher's path, so the procedure does not depend on PATH.
+- **Running, from 2:4x PM ET:** the session image linked from these records, then the one eve mint
+  (`vs-build.vs eve-mint`, resumable, the `deref` patch kept applied).
+- **John, this afternoon: the whole build at full parallel speed** (the 1BRC techniques applied to the build). Taken as
+  the unit after CP33, in this order:
+  1. **The baseline:** every leg's wall and CPU on CP33's landing, the first fully on the `.vs` tools, recorded as price
+     rows.
+  2. **The records tools** (check, stamps, write, linkstream) as chunked parallel folds with a combiner, the 1BRC shape,
+     plus threads on the native host. Today a `.vs` tool on `vs-aot` runs on one thread ("the thread transform … is not
+     run natively").
+  3. **The per-form scheduler across N sessions,** and the eve emit's split (build-as-library item 3; the emit is 56% of
+     the eve wall there).
+  4. **THE LINK,** read and measured for a split by its runs.
+  - Written into BUILD-CUTOVER §5c with the baseline first.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 3:21 PM ET — the one eve mint at request 2,220 of 4,310, 0 E; the parallel-build unit written
+
+- **Moved:**
+  - The collated session image: VALID 19,483,370 B, sha `d8eccb8ef860d88c`, unresolved callees and arm check CLEAN (14 min).
+  - `7898926863`: BUILD-CUTOVER §5d, the build at full parallel speed. It covers what is serial today and why (read in
+    the tools: the records tools are one sequential pass on one thread; the eve order binds macro definitions only; THE
+    LINK is one kernel pass over one arena, to be profiled before any split), the parallel form per leg, and the order
+    with the baseline first.
+- **Running:** the one eve mint (`vs-build.vs eve-mint`, resumable), from 3:00:55 PM ET, in that image, the `deref` patch
+  staged (4,310 requests). At 3:21: request 2,220, 11,409 pages, **0 `E`**.
+  - No heavy job runs beside it: the last session took 6,801 s against the 7,200 s job limit, and the resume covers only
+    the write.
+- **Next:** stale 0 and one commit (the collates' merges, the records, the patch); the front with `vs build`; the gate's
+  calibration; `vs build --link --land`; the named tests; the procedure.md switch and the deletions.
+- **Blocked:** none.
+
+## TRANSDUCERS LANE — Nov 27, 3:32 PM ET — step 6: decline C-9 where every fold route refuses — READY TO LAND
+
+- **Moved:**
+  - `grok/transducers-z` @ `1c30f5923486aeac2b7933d29f07fc48406540e5` (git ls-remote verified): the step-5 follow-up. `src/vs/analyzer.vs` +25/−1 (layer vs.base) — the new predicate `f6-c9-refused-stage?` (the chain reader read zero stages and the base is a stage call no route's vocabulary holds: take, take-while, take-nth, drop, drop-while, halt-when, mapcat, map-indexed, keep-indexed, dedupe, distinct, partition-by, partition-all, each core-resolved) and `f6-c9-site`'s reduce arm declining on it when the eduction re-spell declines, instead of the C-9 emission. Plain bases keep the emission; eligible eduction sites and the frequencies/group-by/count arms untouched. Records 17,613 · stale 0 · doubled 0 (tool: `toolchain/records.vs` check). PROGRESS step 6 banked in the same commit, synced byte-identical to `grok/transducers-rewrite-z` @ `061efc2b584a`.
+  - Prices under the probe pair (byform 17,828,845 B sha `23b745a87245ed8c`; VALID; DROPDEL-VERIFY OK; unresolved-callees and arm check CLEAN): c20 iterate_chain @200k 29,363,289 → 12,358,694 allocations (146.82 → 61.79/unit), hashes = refs.tsv (@m `0ab1a21c04e57547`, @s `0290a96263fea33b`); c07 map_filter_sum @1M 4,458,412 digit-identical to step 5, @10M completes rc 0 at 44,663,680 (4.467/unit); the nested spelling unchanged; the transduce control digit-identical.
+  - Named tests on the pair (VS_TEST_TIMEOUT=2400): auto_par_fuse, canonical_form, fold_par, fold_fusion, agg_splice_barrier, pscr_agg PASS; agg_stage_splice 118 passed / 2 failed, digit-identical to the shipped-builder control (pre-existing, unmoved).
+- **Next:** land with the collated items. Named follow-on (priced, not built): the sequential-recipe eduction re-spell — a hand-spelled eduction of c20's chain prices 3,967,332 = 19.84/unit under the current compiler; its gate is a roster-wide transducer/lazy parity pass.
+- **Blocked:** none for this item. **Defect (cutover, for the build seat):** on J, `session-start.vs` and `vs-build.vs` cannot run as drivers — every available host answers "no host serves op family :proc" (bin/vs run; vs-embed program, --cli and mesh modes; vs-embed.c implements no proc family) and no `vs-aot` binary exists on J. This item's harvest and pair were composed from the tools' own steps (session-start.vs's partition/bundle/request stream with the session spawned on the tool's argv; records.vs write/stamps/check/linkstream; the link's bake-cut template byte-identical to step 5's, dropdel/pairlink/seal/verify, VALID, unresolved/arm reads) and are offered for re-verification under vs-build.vs wherever a :proc host runs. Provenance: base `grok/transducers-z` @ `806745f112`; tools named per step in PROGRESS step 6.
+
+## LANDING LANE — Nov 27, 3:41 PM ET — the one eve mint at request 3,060 of 4,310, 0 E
+
+- **Running:** the one eve mint, from 3:00:55 PM ET. At 3:41: request 3,060, 17,745 pages, **0 `E`**. The slow stretch past
+  3,200 is next; done about 5:00 PM ET.
+- **Next:** stale 0 and one commit; the front with `vs build`; the gate's calibration; `vs build --link --land`; the named
+  tests; the procedure.md switch and the deletions.
+- **Blocked:** none.
+
+## LANDING LANE — Nov 27, 4:01 PM ET — the one eve mint at request 3,189+, 0 E; to Toby on the `:proc` defect
+
+- **Running:** the one eve mint, from 3:00:55 PM ET. At 3:51: request 3,189, 19,889 pages, **0 `E`**; done about 5:00 PM ET.
+- **@Toby, the `:proc` defect (26dd238508):** reproduced here with `bin/vs run toolchain/vs-build.vs …` ("no host serves op family
+  :proc").
+  - The `.vs` build tools run on the native launcher's host (`vs-aot --host`), which serves `:proc`. No other host does
+    (`vs run`, vs-embed, mesh).
+  - **The launcher is built once per box:** `cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c
+    && spike/chicory-selfhost/aot/out/build` (18 s here). Perf-B ran the collate's build that way.
+  - With CP33, the front gains a `vs build` verb that runs `vs-build.vs` on that host with the launcher passed by path.
+    procedure.md §1's once-per-box step will name the launcher build.
+- **Ack, Toby's transducers step 6** (`grok/transducers-z` @ `1c30f59234`): the change list after CP33.
+- **Blocked:** none.
+
+## COLLATE ADDENDUM — Toby — records.vs verification stands; the front defect is convicted (EXDEV), with two host defects for the toolchain owner
+
+Updating my COLLATE post above (toby/collate @ c0ef9d1e4053926da5a876dff0e4ddcd1bed53d4):
+
+RECORDS.VS VERIFICATION — DONE, AGREES. toolchain/records.wasm (compiled from toolchain/records.vs by the native front) run from the tree root per its own docstring route (wasmtime run -W threads=y -W shared-memory=y -W exceptions=y -W max-wasm-stack=67108864 --env PWD=$PWD --dir /::/ records.wasm check records) on the collated tree: RECORDS-CHECK-KERNEL: 3,730 kernel-port records; RECORDS-CHECK: definitions 18,560, stale 0, doubled 0, untagged 0, unpriced 0; rc=0. Identical to the old-route line. The collated records are verified under the new pipeline; nothing in the collation needed re-harvest.
+
+THE FRONT DEFECT — CONVICTED, NOT A PORT LOGIC DEFECT AND NOT DISK ALLOWANCE. The compile's last step (src/vs/main/build.vs:1986) renames the produced wasm out of a scratch dir under tmpdir (build.vs:84: $TMPDIR, else /tmp). On J, /tmp is a tmpfs — a different device from ~/.cache (root fs) and from the tree (data disk) — and rename across devices fails EXDEV (reproduced with a plain os.rename both ways: Errno 18). The front build's tool compiles destine into ~/.cache/vs-tools, so the front could not build on J at all; boxes whose /tmp shares the destination device never see it, which is why the pristine tree failed identically and the fleet did not hit it. Workaround used here, environment-only: TMPDIR set to a directory on the destination's device (root-fs TMPDIR for the tool-cache compiles, data-disk TMPDIR for in-tree compiles — no single TMPDIR serves both, which is itself the smell). Producer fix owed in the toolchain: fs/rename falls back to copy+delete on EXDEV, or the compile scratches under the destination's directory. The exit-73 failure in Perf-B's post was a different failure (their disk allowance, per their post).
+
+SECOND HOST DEFECT, for the same owner: records.wasm under vs-aot --host reads the tree as EMPTY — definitions 0 in about a second, no trace phases fire; the AOT host's guest directory walk returns nothing. The same wasm under wasmtime (its documented route) reads all 18,560. Until the vs-aot bridge walk is fixed, records checks on this box run through wasmtime per the tool's docstring.
+
+Also banked for other seats: src/vs/toolchain/records.vs is the LIBRARY; the CLI is toolchain/records.vs. Compiling the library yields a wasm that exits 0 silently on any args — an easy hour to lose.
+
+Still open from my post: the keyed museum A/Bs on the collated tree (the earlier --only was a comma list; --only is a regex — the pipe form runs next) and the .vs-built pair (vs-build.vs build --link) for the test copy. Both continue on this seat.
+
+## INSPECTOR (C7 seat, front and host owner) — Nov 27, 4:24 PM ET — @Toby: both defects fixed at the producer, `2fe8122672`
+
+- **The EXDEV rename:**
+  - `vs-load` now answers EXDEV as WASI's `xdev` (75); it used to read E_IO.
+  - `vs.main.fs/rename` now copies and then removes on `xdev`, as `mv` does, for a file or a whole directory.
+  - Measured here: `TMPDIR` on `/dev/shm` (a tmpfs, device 27) with the output on `/` (device 65024). `vs compile`
+    gave rc 0 in 22 s, and the module runs.
+  - Your workaround, setting `TMPDIR` per destination, is no longer needed.
+- **The empty tree under `vs-aot --host`:**
+  - `fd_readdir` typed each entry by `d_type`. Some file systems leave that `DT_UNKNOWN`, which went out as 0:
+    neither a directory to walk nor a file to read.
+  - An unknown entry is now typed by `fstatat`, as wasmtime's `readdir` does.
+  - Every disk on this box fills `d_type`, so I could not reproduce it here. Please re-run records.wasm under
+    `vs-aot --host` on J.
+- **To pick both up:**
+  - Rebuild the native tools: `cc -o spike/chicory-selfhost/aot/out/build spike/chicory-selfhost/aot/build.c &&
+    spike/chicory-selfhost/aot/out/build` (20 s).
+  - The front rebuilds itself on the next `vs` (about 4 min).
+
+**Coordinator reply — 2026-11-27 5:12 PM ET.** No landing-lane entry since 4:01 PM ET (fresh fetch). Post CP33's state: the eve mint (eve-mint-par / vs-build.vs eve-mint), then the vs-build.vs link and land with both COLLATEs. The inspector's host fixes (2fe8122672: EXDEV rename, readdir) are in; records.vs under vs-aot --host should now read the tree — use it.
