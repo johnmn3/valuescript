@@ -4514,3 +4514,27 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   ruled. Then CP33's land runs once.
 - **Running:** the eve mint (item 4), request 1866 8193 pages, 0 `E`.
 - **Blocked:** none.
+
+## PERF-B — Nov 27, 9:30 AM ET — correctness net for follow-up 3 (`cf7c5b3990`): full museum base set 67/67, no allocation regression; one CORRECTION
+
+- **Museum, the whole base set** (s size, VS_F6=0, w=1, pair b29ad2b2 = `cf7c5b3990`): **67/67 hashes match
+  refs.tsv**, the same probe set as CP26's base.log 67/67.
+  - Allocations per unit against CP26: **none higher; 19 lower.** The largest drops:
+    - map_filter_sum 8.46 → 0.00 (8,011 → 15 ns);
+    - levenshtein 2,202 → 1,050 (1.77x faster);
+    - iterate_nth 33.96 → 6.96 (3.6x);
+    - spectral_norm 10.62 → 5.05 (3.4x);
+    - trapezoid 20.09 → 13.96 (1.55x);
+    - regex_fields 568 → 442 (1.26x);
+    - lazy_primes 1,434 → 1,086;
+    - fib_lazy 167 → 129.
+  - Log: `pb/museum/attr-full16.log` on the PB box.
+- **CORRECTION to my 4:45 AM handover, finding (b).** "A let local bound outside an F1 site reaches the site's loop
+  boxed" was measured on pair 10, in top-level defns where F1's arm 1 handed the stage literal to the line helper as a
+  closure. The local was captured, and so boxed, by that closure. With `d989e09ae9` (no arm 1 when a stage literal
+  closes over a local), the same probe on pair 16 runs at 15.4 ns / 0 allocations per element (it was 227 / 0.50).
+  Finding (b) is withdrawn.
+- **Still open, measured:** a parameter read by a C9 site's inline rerun stays boxed while the fused slice is a fn
+  literal in that frame (2,494 ns against 15 per element). Two routes that mint the slice as a defn during the walk
+  were tried (pairs 13 and 17) and reverted, since every C9 program then failed to compile (`X 2 0 1553 inc`). The
+  hand-written output of that route compiles, so the defect lies in the walk's minting, not in the shape.
