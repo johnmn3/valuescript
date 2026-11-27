@@ -1263,7 +1263,20 @@
    no stream (the program then composes eve's sources, as VS_EVE_STREAM=0)."
   [ctx file]
   (when (eve-stream-posture? ctx)
-    (let [d (eve-stream-dir ctx)]
+    (let [full (eve-stream-dir ctx)
+          ;; THE PROGRAM'S CLOSURE: the stream sources the program composes with the stream off (its eve sources, by
+          ;; require), served as a stream of their own — java-stream-mint!'s, keyed by them — not eve's whole stream.
+          ;; MEASURED (2026-11-27, ex/reagami_counter/core.cljs on CP32's pair, native): it composes 31 sources, 7 of
+          ;; them eve's, yet its session installed the whole stream (13,049 records) and its link wrote all of it
+          ;; (31.7 MB, 241 s). A closure mint that fails falls back to the whole stream; VS_EVE_CLOSURE_STREAM=0 opts out.
+          v (:vsroot ctx)
+          listed (set (lines-of (or (fs/read-text (path ctx (eve-stream-list ctx))) "")))
+          rel (fn [l] (when (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l))))
+          libs (when-not (= "0" (env ctx "VS_EVE_CLOSURE_STREAM"))
+                 (vec (filter (fn [l] (contains? listed (rel l)))
+                              (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] nil) file))))
+          cd (when (seq libs) (java-stream-dir ctx libs))
+          d (if (and cd (or (java-stream-ready? ctx cd) (java-stream-mint! ctx cd libs))) cd full)]
       (when (or (java-stream-ready? ctx d) (eve-stream-mint! ctx d))
         (let [rest (c/lib-chain (assoc-in ctx [:env "VS_EVE_STREAM_USE"] d) file)
               re #"(^|[^\"])\(defmacro([ \t\n\r\f\v]|$)"
