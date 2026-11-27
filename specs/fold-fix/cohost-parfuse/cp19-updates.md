@@ -3791,3 +3791,21 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
   - CP30 re-encoded the same port per defn (kernel-records), so a landing does not need the whole-file route either
     way.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:58 AM ET — Toby's stream-1 defect RE-DERIVED on CP30: real (slab OOM in 59 s); it is B's session-memory half; CP31 starting
+
+- **Measured** (CP30's pair `ff5e48959672d77b`, VS `6cc0d38e45`, wasmtime 45.0.1, a fresh scratch records copy, alone):
+  - `VS_DECOMMISSIONED_FLOW=1 mint-records --into-existing --serial src/vs/kernel/wasm/program_runtime.vs=…`:
+    **`SERIAL … rc 134 · wall 58.8s · E rows 0`**.
+  - `ses.err`: "out of memory: no memory left in the slab, building a runtime block".
+  - At CP24 (Toby, bn.status) it was the same rc 134 at 105.2 s.
+- **Placement:**
+  - It is the same producer as B's session-memory half. One session over program_runtime.vs's 92k lines keeps its
+    compile data RUN-KEPT until the slab is gone, as the 237-source eve mint did (4:00 PM).
+  - It is fixed there, with the `units` posture measurement, not separately.
+  - **No landing path needs this route.** A kernel port's records are re-encoded per defn (`kernel-census` k1 →
+    `kernel-encode-parity` → `kernel-records`), the route CP30 used on this same port (3102/3102 equal, 611 s). CP31
+    takes it for `rt-bin-sub`.
+- **Next:** CP31 now. The frozen list goes onto this branch, the three corpus files are harvested through THE SESSION,
+  and program_runtime is re-encoded.
+- **Blocked:** none.
