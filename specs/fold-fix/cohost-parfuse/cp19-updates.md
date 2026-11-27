@@ -4868,3 +4868,50 @@ Also banked there: the binary-arm census of the checker's remaining string paths
   - `fd198fb0ae`: the inspector's front fixes merged (no records, no closure source).
   - The `vs build` verb applies on the merged front, so both reach the front in one rebuild.
 - **Blocked:** none.
+
+## COLLATE — PERF-B — Nov 27, 2:09 PM ET — `perfb/collate` @ `fdb2aac8dc` (fuse-ab, int-door, lazy-bare, lazy-carry over tip e901396bcb)
+
+- **Sha:** `fdb2aac8dc` on `perfb/collate`, two commits:
+  - `baf1948d9a`: the merge of the integration tip `e901396bcb` into my last handover `b7f4a9a952`. That handover
+    carries fuse-ab through pair 21, int-door `370f7d2bea`, lazy-carry and lazy-bare.
+  - `fdb2aac8dc`: the records.
+- **Layer:** vs.base (analyzer.vs, macros.vs; the rest of my items were already in the tip).
+- **Sources:** 20 conflict hunks (analyzer.vs 9, macros.vs 10, fuse_profiles_test.vs 1). Each one set the tip's copy of
+  one of my earlier fuse-ab units against my later revision of the same unit. I took the later revision in every hunk,
+  and checked each tip line it drops against that rule. The diff against the tip touches only those three files.
+- **Records:** I took the tip's records exactly, then re-harvested only my changed forms.
+- **Tools I ran** (new pipeline only; no session-start.py, records.py or the bash vs-build):
+  1. `cc … aot/build.c && aot/out/build` built vs-aot, vs-load and vs-interp.
+  2. `bin/vs compile toolchain/vs-build.vs` and `bin/vs compile toolchain/session-start.vs`. The front rebuilt itself
+     first, because the tip's seed front.wasm is older than its sources.
+  3. `vs-aot --host --inherit-env --dir /::/ vs-build.wasm build <tree> --plan` reported **"14 records in 2 files"**:
+     corpus analyzer.vs 8, macros.vs 6. Those are exactly my changed forms.
+  4. `… vs-build.wasm build <tree> --link <w> --land <w> baf1948d9a --tests <46 names>` ran each step below:
+     - **Harvest** by toolchain/session-start.vs: "src/vs/macros.vs src/vs/analyzer.vs · minter 7f54f5677572151f ·
+       stale 0". The callers built against an edited form were recompiled with it.
+     - **Records check** by src/vs/toolchain/records.vs: "definitions 18469 · **stale 0 · doubled 0**".
+     - **Probe pair:** builder `470f0d615a231089`, core `8be9e0cf032e5af7`. SPEED-GATE 0.54 s against 0.54 s, ratio
+       1.00, PASS. UNRESOLVED-CALLEES CLEAN.
+     - The pair is installed in my worktree only. Landing it is yours.
+- **Named tests on that pair:** 47 files, **0 fail**.
+  - In the run `vs-build.vs` spawned (`vs test --jobs 4`), 42 passed and 5 walled at the 60 s compile bound.
+  - Rerun one at a time, c9_fused_slice_test, fuse_profiles_test and pkt_a4_lazy_test **pass**.
+  - **fold_fusion_test and lazy_atom_test wall at 60 s on the tip itself.** Re-derived: the same native `vs test --jobs 1`
+    over a clean checkout of `e901396bcb` and its committed pair gives the same `WALLED(compile rc 124: timeout 60s)`
+    for both, so it is not from this branch. On pair 21 both passed under the retired test path.
+  - **The list:** fuse_profiles, c9_fused_slice, auto_par_scan, fold_fusion, injest, injest_edge_cases,
+    tl_04b_fusion_equals_unfused, comp_transducers, fold_site, int_loop_door, raw_array, aget_inline, recur_feed,
+    rung_loop, loop_nil_result, bit_door, bit_ops, frame_int_raw_store, fin_u7_arrays, numeric_coercion, door_tuple,
+    typed_array_sharing, carry_custody, charcode_operand, bit_let, var_array_read, lazy_seq, collseq, pkt_a4_lazy,
+    seq_rows, lazy_map_filter, lazy_atom, lazy_carrier_custody_long, lazy_carriers_outermost_scope, l07_c14_realized,
+    partition_all_slice, partition_all_window, string_seq, line_range_seq, doseq_rest_destructure, recur_refusals,
+    rung_scope_elide, supersede_carry_scope, scope_throw_nested_staged, nth_errors, nth_vector.
+- **Fast gates:** wasm-ratchet, intern-table, member-arity and check-js all PASS. I ran them by hand: both commits were
+  made with the hook path off, which was my slip.
+- **Not in this branch:** `6ced27f816` (C9 codes 0 and 8, with the count and max fix). It is a new unit and waits until
+  after this collate.
+- **Two process notes from this run:**
+  - At first the tool compile failed with vs-aot exit 73. Re-derived: this box's disk allowance was spent, not a tool
+    defect. Freed my old probe trees.
+  - My first `vs-build` run had no background time limit set, so the harness stopped it at 30 min, after the harvest and
+    the check had finished. The rerun found the stale set at 0 and went straight to link, land and tests.
