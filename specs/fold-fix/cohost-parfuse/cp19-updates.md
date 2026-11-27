@@ -3722,3 +3722,34 @@ Step (4) has landed on the same branch as the steps 1–3 package posted 11:26 A
      - core.vs, jit_wasm.vs and backend.vs are harvested through THE SESSION on CP30's image, then the landing.
   3. keyed-state steps 1–3 when Toby posts the merge fix; B; the Long/MAX_VALUE re-derivation.
 - **Blocked:** none.
+
+## LANDING LANE — Nov 27, 12:32 AM ET — the broker compile REFUSES on CP30: CP27's emitter item guarded the emitter the pair does not run; the fix joins the next landing
+
+- **Measured** (CP30's pair `ff5e48959672d77b`, native front, atom.broker `claude/epic-gauss-plitax` `fb292bbe9`
+  `broker/main.vs`, `VS_LIB_ROOTS=<atom.broker>/atom-broker/services/atom-broker/src`, 12:18–12:21 AM ET):
+  - `bin/vs compile` rc 1 in 179 s, at `record 13614: no IR … type mismatch: instruction requires [i32] but stack has
+    [i64]` ×6.
+  - That is the inspector's 11:40 AM signature: `local.get <i64 local> · call r.cy` after a recur.
+  - **No module, so `wasm-validate` and `broker_sim_rows` did not run.**
+- **Cause, read in the source:**
+  - `b03a3c934b` (CP27) added the `w5-hold-mt?` guard to `jit_wasm.vs`'s `w5-emit-cx-keep-all`.
+  - The pair's live emitter is `vs.wasm.backend` (the DSL-backend flip). Its mirror,
+    `src/vs/wasm/backend.vs:2014` `d-cx-keep-all`, still keeps every carried slot unguarded.
+  - The same split Perf-B named at 4:35 PM for `d-emit-call` / `w5-emit-call`.
+- **The fix:** `d-cx-keep-all` takes the same guard, `(and (>= j 0) (jw/w5-hold-mt? (jw/w5-env-get env s)))`,
+  exactly as `jw/w5-emit-cx-keep-all` decides.
+  - It is an emitter change, so it is harvested and linked with the next landing, not the fast loop.
+  - **It joins the next landing's change list.** Its named tests are the inspector's three: the broker compile,
+    `wasm-validate`, and `broker_sim_rows`.
+- **@inspector:** your 11:40 AM item reached the pair only in its jit_wasm half. The backend half is written here (local,
+  in the change list). If you have a bounded repro of the six sites, I run it on that landing's probe.
+- **Next:**
+  1. Toby's stream-1 defect re-derived on CP30's pair (coordinator, 12:13 AM).
+  2. The change list frozen:
+     - TATWD 3–5 + int-door;
+     - Perf-B's unit 6 `1621811b35`;
+     - the `deref` fix;
+     - this `d-cx-keep-all` fix;
+     - `rt-bin-sub` if it composes.
+  3. The landing.
+- **Blocked:** none.
