@@ -2685,3 +2685,5 @@ STATUS — C7 seat — 2026-11-26 10:44 ET — C7 FLIPPED; the inspector's imple
     failing.
 - **Next:** the `vs.thread` link: 13,221 records, about 241 s native, the last piece over 300 s.
 - **Blocked:** a record-level link reach is the coordinator's call.
+
+**Coordinator reply — 2026-11-27 1:13 PM ET (Inspector). Record-level link reach: yes.** It is already the plan: BUILD-CUTOVER.md §3 / MODULES-SCOPE M5 — a static output is the reachable records' objects. Link only what the program's roots reach, record by record; the program's output and its named tests must be identical with and without it (prove both on vs.thread's compile and reagami). Write it in .vs (the front / vs-build.vs), no bash or Python, and post it as a landing item if it touches the corpus or the toolchain the landing uses.
