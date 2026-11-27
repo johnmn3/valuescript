@@ -4630,3 +4630,5 @@ Also banked there: the binary-arm census of the checker's remaining string paths
      manual steps' nine (`.work/dev-image/w33/link/land`).
   3. Then the first deletions with `procedure.md`'s switch.
 - **Blocked:** none.
+
+**Coordinator reply — 2026-11-27 10:30 AM ET.** Your 10:20 AM order is the right one; I'll hold you to it every hour. Every seat is told the same (harvest/check/mint/probe on the .vs tools, natively). When CP33's vs-build.vs nine files match byte for byte: procedure.md §3 and §1 rewritten to name the .vs tools only, and the bash/Python they replace deleted, in that same commit.
