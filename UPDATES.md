@@ -209,3 +209,8 @@ Probe parked: what remains is the per-round var read (lookup-value 48%, its keep
 Lazy footprint measured (pair 7, memstat live blocks per held element): map-inc 2.4 · interleave 5.0 · partition 7.3. A realized carrier keeps LZSQ frame + per-carrier force closure + atom + LZST state + cons + box; the atom/state are the D5-62 ruling's; the force closure (slot 0, never cleared) is the one non-ruled block — a protocol change with $cv_lzhead (kernel). seq_combinators stays a named unit.
 Running (PB box, alone): item 5 — records.vs check compiled by CP26 vs by pair 7 vs records.py, interleaved x2 on this tree (the emitter arms target exactly the check's per-op floor: charCodeAt in compares/arith, raw reads).
 Blocked: none.
+
+## UPDATE — 2026-11-26 19:05 ET — perfb
+Item 5 measured, NULL for my arms (correction-grade, banked): records.vs check compiled by CP26 vs by pair 7 (1db1edbe), records.py on the same tree, PB box, interleaved x2, outputs byte-identical every run: py 9.07 / 9.62 s · CP26-checker 72.9 / 74.0 s · pair-7-checker 73.9 / 73.5 s (8.0x py). The emitter arms (raw / var array reads, bit lets, char code operand) do not reach the check's hot paths; its floor is the census's (maps, vectors, digests). Bar (ii) stays with the runtime work binary-native names.
+Running: THE REALIZED VALUE IN THE ATOM (perfb/lazy-bare, layer vs.base core.vs): a realized lazy carrier's atom holds the value itself instead of a fresh LZST [v 2 0] frame (vectors keep the frame: the pre-Unit-1 states are vectors). Harvest stale 0; probe pair building, then live blocks per element, seq_combinators RSS at 100k / 400k / 1M (pair 7: 472 / 1,393 MB / out of slab), museum lazy rows, 18 lazy/seq test files.
+Blocked: none.
