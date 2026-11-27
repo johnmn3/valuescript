@@ -5609,10 +5609,12 @@
                                         (make-vector (reader-accum-new))
                                         (f6u-l2 (vs.reader-host/sym "persistent!" "clojure.core") orig))))))))))))
 
+(declare f1-first-mark?)
 (defn f1-emit [site locals ns top orig]
-  (let [mode (form-nth site 0)
+  (let [two (f1-first-mark? (form-nth site 2))   ;; THE FIRST-ELEMENT FLAG (f1-reduce2): mode reduce2, the literal 0 seed
+        mode (if two "reduce2" (form-nth site 0))
         f (f1-walk-or (form-nth site 1) locals ns top)
-        init (f1-walk-or (form-nth site 2) locals ns top)
+        init (if two 0 (f1-walk-or (form-nth site 2) locals ns top))
         fns0 (form-nth site 4)
         nf (form-count fns0)
         fns (make-vector (loop [i 0 a (reader-accum-new)] (if (< i nf) (recur (+ i 1) (reader-accum-push a (f1-walk-or (form-nth fns0 i) locals ns top))) a)))
@@ -5631,7 +5633,7 @@
         _ (reset! f1-sites k)
         ;; arm 1 only where the seed can be a LineRange: a symbol or a call, not a literal (PLAN §2.C F1); and only in a
         ;; top-level def, whose name with k (numbered per top-level form) names the helper the same in every compile
-        helper (if (nil? top)
+        helper (if (or two (nil? top))
                  false
                  (if (or (reader-symbol? x) (form-list? x)) (vs.reader-host/sym (str top "__line-fold" k) nil) false))
         spec (make-vector (reader-accum-push (reader-accum-push (reader-accum-push (accumulator-7 mode f init (form-nth site 3) fns x direct) k) helper) bodies))
@@ -5640,7 +5642,7 @@
         ;; in play (the helper's LineRange door is F1's own shape for that site). On
         ;; acceptance the capture defn is minted through the f1-helpers channel and the
         ;; fused form is identity-wrapped against the original site form, S1's discipline.
-        fused (if (and (vs.macros/f6-on?) (not (reader-symbol? helper)))
+        fused (if (and (vs.macros/f6-on?) (not two) (not (reader-symbol? helper)))
                 (let [u (f6-route-u spec locals ns orig)]
                   (if (nil? u)
                     (vs.macros/f6-produce spec
@@ -5748,8 +5750,17 @@
               seed (make-list (accumulator-1 (vs.reader-host/sym "rt-accnew" "vs.core")))
               binds (if sym? (make-vector (accumulator-2 u seed)) (make-vector (accumulator-4 fb F u seed)))
               g (make-list (accumulator-3 (reader-symbol "let") binds body))]
-          (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false) g nil))))
+          (if (if (f1-emit-names-ok? locals ns) (not (nil? (f1-site inner locals ns))) false)
+            (if (f1-view-call? c0 locals ns)
+              g
+              ;; THE FIRST-ELEMENT FLAG (macros.vs -f1-flag): the site over the marker INIT :vs.f1/first, which f1-emit
+              ;; reads as mode "reduce2" — the loop seeds its accumulator from the first element under a flag
+              (make-list (accumulator-4 (form-nth f 0) F (vs.reader-host/keyword "first" "vs.f1") c0)))
+            nil))))
     nil))
+;; is x the two-arity reduce's marker INIT (f1-reduce2)
+(defn f1-first-mark? [x]
+  (if (reader-keyword? x) (= x (vs.reader-host/keyword "first" "vs.f1")) false))
 (defn f1-walk [f locals ns top]
   (cond
     (form-list? f)
