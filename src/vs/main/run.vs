@@ -1007,6 +1007,32 @@
                              (str "repl: the host did not compile (" hsrc ")"))]
       (:exit (h/proc-run (repl-host-argv ctx host engine) {:in :inherit :out :inherit :err :inherit})))))
 
+(defn build-run
+  "`vs build` — THE BUILD in the language (BUILD-CUTOVER §5c; the landing lane's cutover, 2026-11-27): toolchain/vs-build.vs
+   compiled once per key (edit-compile), then run on the native launcher with the bridge on and `/` preopened — the build
+   spawns its sessions, the kernel census and the link through vs.host's proc family, which `vs run` does not serve. Its
+   words: `vs build [--plan] [--jobs N] [--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]` runs
+   `vs-build build <vsroot> …` over this tree; `vs build <verb> …` for another of vs-build.vs's verbs (mint, eve-mint, plan,
+   plan2, probes, tasks) passes its words as written. The build's exit code."
+  [ctx args]
+  (let [root (:vsroot ctx)
+        src (str root "/toolchain/vs-build.vs")]
+    (b/check-env* ctx)
+    (if (not (fs/file? src))
+      (die (str "build: the build's program is absent: " src) 3)
+      (let [wasm (edit-compile ctx src "vs-build" "vs: compiling the build (toolchain/vs-build.vs)"
+                               (str "build: the build did not compile (" src ")"))
+            words (vec args)
+            words (if (or (empty? words) (str/starts-with? (first words) "-"))
+                    (into ["build" root] words)
+                    words)]
+        ;; VS_HOST_CMD: the build spawns its own sessions (session-start, the eve mint's) on the native launcher; it is
+        ;; named by path here, so a box whose PATH lacks spike/chicory-selfhost/aot/out builds as well (MEASURED before,
+        ;; 2026-11-27: `proc: vs-aot: No such file or directory` at the harvest's spawn)
+        (:exit (h/proc-run (into [(b/aot ctx) "--host" "--inherit-env" "--dir" "/::/" wasm] words)
+                           {:in :inherit :out :inherit :err :inherit
+                            :env {"VS_HOST_CMD" (str (b/aot ctx) " --host --inherit-env --dir /::/")}}))))))
+
 (defn execute
   "The work of a verb vs.main parsed (its plan's :do): compile, run, eval, -e, count, the clj grammar's runs,
    detranspile, dwarf, src; the exit code. A die anywhere below ends it with its message on stderr."
@@ -1021,6 +1047,7 @@
       :repl (repl-run ctx)
       :edit (edit-run ctx (:file p) (:options p))
       :inspect (inspect-run ctx (:options p))
+      :build (build-run ctx (:args p))
       :eval (:exit (run-program ctx (:file p) :eval (:args p) false))
       :eval-form (with-scratch ctx "vs-e"
                    (fn [t] (fs/write-file (str t "/e.vs") (str (:form p) "\n"))

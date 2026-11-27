@@ -141,8 +141,11 @@
                                         served from THE MESH RUN CACHE (no compile, no transform; VS_MESH_RUN_CACHE=0
                                         off). N defaults to the online CPU count. Exits with the program's code
                                         (134 a trap, 1 a host failure)
+  vs build [--plan] [--jobs N] [--link <work>] [--land <work> <commit>] [--kernel] [--tests <names>]
+                                        THE BUILD (toolchain/vs-build.vs, on the native launcher): the records'
+                                        stale set re-minted (kernel ports, the corpus harvest), the check, the
+                                        link and the land; `vs build mint|eve-mint …` its other verbs
   vs edit [--debug] [--browser | --dom] [--port <n>] [--no-open] <file>
-                                        edit <file> in Veil, the code editor: on this terminal, or in a browser
                                         (xterm.js); every edit is saved as it is made · C-q quit · C-z undo;
                                         --debug runs the editor with its names attached (named backtraces);
                                         --dom: Veil's own page instead (Ctrl+S saves) — it runs out of memory
@@ -699,6 +702,7 @@ Every verb executes through src/vs/kernel/wasm/valuescript.wasm. Any other verb 
       (= verb "mesh") (mesh-verb ctx args)
       (= verb "edit") (edit-verb ctx args)
       (= verb "inspect") (inspect-verb ctx args)
+      (= verb "build") {:do :build :verb "build" :args args}
       (contains? #{"src" "src!"} verb) (src-verb ctx verb args)
       (clj-word? verb) (clj ctx argv)
       ;; the front's own children (vs.main.test): a --jobs file, a bounded windowed / core compile — the bash's
